@@ -14,12 +14,12 @@ good tooling get on real work, and what it costs. Every function is checked by t
 
 | | Matched | |
 |---|---:|---|
-| **Code** | **97.32%** | 2,751,144 of 2,826,952 bytes |
-| Functions | 99.4% | 15,845 of 15,940 |
+| **Code** | **97.36%** | 2,752,412 of 2,826,952 bytes |
+| Functions | 99.4% | 15,846 of 15,940 |
 | Data | 95.57% | 1,018,608 of 1,065,808 bytes |
 | Fully linked | 48.78% | 310 of 541 source files complete |
 
-_Updated 2026-11-29 15:12 UTC by the publishing loop._
+_Updated 2026-11-29 15:20 UTC by the publishing loop._
 
 ![Progress over time, with the Christmas forecast](docs/img/progress.svg)
 

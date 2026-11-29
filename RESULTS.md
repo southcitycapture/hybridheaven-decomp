@@ -1,8 +1,8 @@
 # Research results
 
-Progress as of 2026-11-29: **97.32% of the code** (15845 of 15940 functions, including duplicates).
+Progress as of 2026-11-29: **97.36% of the code** (15846 of 15940 functions, including duplicates).
 
-**26839 model runs, $9235.56 API-equivalent in total** (local and cloud). Of the **15705 functions now in C**, **7566 were matched by AI workers** (≈ $1.221 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 239 came from decomp-permuter and 320 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**26840 model runs, $9246.88 API-equivalent in total** (local and cloud). Of the **15706 functions now in C**, **7566 were matched by AI workers** (≈ $1.222 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 240 came from decomp-permuter and 320 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -837,5 +837,6 @@ Progress as of 2026-11-29: **97.32% of the code** (15845 of 15940 functions, inc
 | `blastFableRelay` | blastFableRelay | fable-5-2 | 6 | 3 | 50% | $108.82 | $36.273 |  |
 | `unify_loop0501` | unify_loop0501 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0502` | unify_loop0502 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `blastLand17` | blastLand17 | fable-5-2 | 1 | 1 | 100% | $11.32 | $11.321 |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.
