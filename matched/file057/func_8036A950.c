@@ -1,10 +1,33 @@
-#include "context.h"
+#include "common.h"
+struct func_80369C7C_Obj3 {
+    u8 pad0[0x12];
+    s16 unk12;
+};
+struct func_80369C7C_Obj2 {
+    u8 pad0[0x2C];
+    struct func_80369C7C_Obj3 *unk2C;
+};
+struct func_80369C7C_Obj1 {
+    u8 pad0[0x24];
+    struct func_80369C7C_Obj2 *unk24;
+};
+struct func_80369C7C_Struct {
+    u8 pad0[0xDC];
+    struct func_80369C7C_Obj1 *unkDC;
+    u8 pad1[0xEC - 0xE0];
+    struct func_80369C7C_Obj1 *unkEC;
+    u8 pad2[0xB98 - 0xF0];
+    s16 unkB98;
+};
+extern struct func_80369C7C_Struct D_801BBBF0;
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+
 
 s32 func_8036A950(struct func_80369C7C_Obj1 *arg0) {
     u8 *p;
     u8 *q;
     struct func_80369C7C_Obj1 *o;
-    s32 a;
     s16 x;
     s16 y;
     s16 d;
@@ -32,7 +55,7 @@ s32 func_8036A950(struct func_80369C7C_Obj1 *arg0) {
         }
         x = ((((u32)(*(s32 *)(q + 0x30) << 11) >> 30) == 1) ? 0x1000 : 0) + o->unk24->unk2C->unk12;
         x &= 0x1FFF;
-        y = (a = ((arg0 != D_801BBBF0.unkDC) ? 0 : 0x1000)) + D_801BBBF0.unkB98;
+        y = ((arg0 != D_801BBBF0.unkDC) ? 0 : 0x1000) + D_801BBBF0.unkB98;
         y &= 0x1FFF;
         d = y - x;
         if (((d & 0x1000) ? (d & 0x1FFF) - 0x2000 : d & 0x1FFF) < 0x800) {

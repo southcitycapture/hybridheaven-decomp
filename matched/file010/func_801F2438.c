@@ -1,4 +1,5 @@
 #include "common.h"
+#define ABS(x) (((x) < 0) ? -(x) : (x))
 struct func_801F38B8_Node {
     u8 pad0[0x8];
     f32 unk8;
@@ -25,9 +26,7 @@ struct func_801F38B8_Base {
     struct func_801F38B8_Mid *unkE0;
 };
 extern struct func_801F38B8_Base D_801BBBF0;
-extern s32 D_801BBCD0;
 extern void func_800058DC(void *, void *);
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 void func_801F28C4(s32 arg0, s32 arg1);
 void func_801F38B8(f32 arg0);
 
@@ -53,16 +52,16 @@ struct func_801F2438_StructPair {
 struct func_801F2438_StructGlobalMid {
     u8 pad0[0x2C]; struct func_801F2438_StructPos *unk2C;
 };
+extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
+extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 #define POS ((struct func_801F2438_StructPos *)D_801BBBF0.unkE0->unk2C)
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-#define ABS(x) ((x) < 0 ? -(x) : (x))
 
 void func_801F2438(struct func_801F2438_StructObj *arg0, struct func_801F2438_StructPair *arg1) {
     f32 rate;
     f32 speed;
     f32 low;
-    f64 var_fv0;
     s32 temp_t0;
     s16 temp_t1;
     s16 temp_v0;
@@ -95,7 +94,7 @@ void func_801F2438(struct func_801F2438_StructObj *arg0, struct func_801F2438_St
     if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, (f32)((f32)temp_v1->unk8 / 10.0 + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f32)arg0->unk38->unk8 / 10.0 + 0.5;
         (*(struct func_801F2438_StructGlobalMid **)&D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
-        func_800058DC((s32)arg0, func_801F28C4);
+        func_800058DC(arg0, func_801F28C4);
     } else {
         POS->unk8 = (arg0->unk24->unk30->unk8 - arg0->unkA0) + 1.0;
     }

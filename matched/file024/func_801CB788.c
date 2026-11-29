@@ -40,12 +40,11 @@ extern u8 D_801CFA7C[];
 
 void func_801CB788(struct func_801CB5A0_StructArg0 *arg0, struct func_801CBCE8_Struct **arg1) {
     u32 ticks;
-    s32 h;
-    u8 a, b, c;
-    s32 pad1;
-    {
-    u8 m;
     u8 hours;
+    u8 m;
+    u32 seconds;
+    u8 a, b, c;
+    s32 i;
     ticks = D_8017DDA0;
     hours = (u8)(ticks / 108000U);
     if ((s32)((ticks / 108000U) & 0xFF) > 0) {
@@ -66,9 +65,9 @@ void func_801CB788(struct func_801CB5A0_StructArg0 *arg0, struct func_801CBCE8_S
     } else {
         func_8001B204(4, 0x50, 0x64, D_801CF9D4, 2, 1, 0);
     }
-    func_8001B204(1, 0x50, 0x74, D_801CF9F4, 2, 2, hours, 0, 2, m, 0, 2, (ticks / 30U) & 0xFF);
+    seconds = (ticks / 30U) & 0xFF;
+    func_8001B204(1, 0x50, 0x74, D_801CF9F4, 2, 2, hours, 0, 2, m, 0, 2, seconds);
     func_8001B204(2, 0x50, 0x84, D_801CFA28, 2, 2, (s32) D_8017DD9E);
-    }
     if (D_8017DD93 != 0) {
         if (arg0->unk90 == 0) { a = 1; } else { a = 0; }
         if (arg0->unk90 == 0) { b = 0; } else { b = 3; }
@@ -90,11 +89,11 @@ void func_801CB788(struct func_801CB5A0_StructArg0 *arg0, struct func_801CBCE8_S
             func_8001B204(2, 0, 0, D_801CFA74);
             func_8001B204(3, 0, 0, D_801CFA78);
             func_8001B204(4, 0, 0, D_801CFA7C);
-            pad1 = 0;
+            i = 0;
             do {
-                arg1[pad1]->unk22 = 0;
-                pad1 = (pad1 + 1) & 0xFF;
-            } while (pad1 < 9);
+                arg1[i]->unk22 = 0;
+                i = (i + 1) & 0xFF;
+            } while (i < 9);
             func_8037D508();
             func_800058DC(arg0, func_801CBB88);
         }

@@ -1,4 +1,8 @@
-#include "context.h"
+#include "common.h"
+extern void func_800058DC(void *arg0, void *arg1);
+extern s32 func_80133A24(u32, void *);
+void func_80206118(void *arg0, void **arg1);
+
 
 struct func_80205A60_Pos { u8 pad[4]; f32 x, y; s32 z; };
 struct func_80205A60_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
@@ -15,7 +19,6 @@ void func_80205A60(struct func_80205A60_Obj *arg0, struct func_80205A60_Mid **ar
     u8 sp2D;
     s32 idx;
     u8 *p;
-    f64 v;
 extern s32 func_80133A24();
 
     idx = arg0->unk38->unk10 & 0xFFFF;

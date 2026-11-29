@@ -1,20 +1,33 @@
-typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } AnimEarly0;
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_8036D30C_Anim ACAT(AnimL_, __LINE__)
-#define AnimL_58 AnimEarly0
-#define AnimL_63 AnimEarly0
-#define AnimL_195 AnimR
-#define AnimL_200 func_8036D30C_Anim
-#define AnimL_203 func_8036D30C_Anim
-#define AnimL_226 func_8036D30C_Anim
-#define AnimL_228 func_8036D30C_Anim
-#define func_80369DEC func_80369DEC_ctx
-#include "context.h"
-#undef func_80369DEC
+#include "common.h"
+struct func_80369C7C_Obj3 {
+    u8 pad0[0x12];
+    s16 unk12;
+};
+struct func_80369C7C_Obj2 {
+    u8 pad0[0x2C];
+    struct func_80369C7C_Obj3 *unk2C;
+};
+struct func_80369C7C_Obj1 {
+    u8 pad0[0x24];
+    struct func_80369C7C_Obj2 *unk24;
+};
+#include "common.h"
+struct func_80369C7C_Obj1;
+struct func_80369C7C_Struct {
+    u8 pad0[0xDC];
+    struct func_80369C7C_Obj1 *unkDC;
+    u8 pad1[0xEC - 0xE0];
+    struct func_80369C7C_Obj1 *unkEC;
+    u8 pad2[0xB98 - 0xF0];
+    s16 unkB98;
+};
+extern struct func_80369C7C_Struct D_801BBBF0;
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+s32 func_80369CF4(struct func_80369C7C_Obj1 *arg0, s16 arg1);
+
 s32 func_80369DEC(struct func_80369C7C_Obj1 *arg0, s16 arg1) {
     u8 *p;
-    s16 off;
     f64 d;
     s16 x;
 

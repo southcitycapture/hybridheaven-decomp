@@ -1,12 +1,10 @@
 #include "common.h"
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
+extern void (*D_80047E0C[])(void);
+
 extern s32 D_800498F0;
 extern u8 D_800CBAB8;
 extern u8 D_800CBBE0[];
-extern void (*D_80047E0C[])(void);
 extern void *D_800CBDA4;
-
 extern void func_8002B380(s32, void *, s32, s32);
 
 typedef struct func_80022A84_Struct {
@@ -29,8 +27,6 @@ void func_80022A84(u8 arg0) {
     s16 temp_a0;
     s16 var_v0;
     s32 temp_a3;
-    u8 *ent;
-    func_80022A84_Struct *p;
 
     temp_a3 = arg0 & 0xFF;
     if (temp_a3 < 0x10) {

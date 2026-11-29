@@ -1,10 +1,17 @@
-#include "context.h"
-/* starting point: func_801D5C18 (file025), whose assembly is 97% the same as this function's */
+#include "common.h"
+extern s32 D_801DB880;
+extern s32 D_801DB884;
+extern s32 D_801DB89C;
+extern s32 D_801DB8A0;
+extern s32 D_801DB8A8;
+extern u8 D_801E16F8;
+extern void func_800058DC(void *, void (*)(void));
+
 
 struct func_801D60C8_Struct { s32 a; s32 b; s32 c; };
 struct func_801D60C8_StructF { s32 a; s32 b; f32 c; };
-struct func_801D60C8_Obj { u8 pad[0x5C]; u8 *unk5C; };
-
+struct func_801D60C8_State { u8 pad[0x76]; u8 active; };
+struct func_801D60C8_Obj { u8 pad[0x5C]; struct func_801D60C8_State *unk5C; };
 extern s32 func_801CC540();
 extern void func_80006214(void *);
 extern s32 func_80010550(s32, void *);
@@ -18,7 +25,7 @@ extern u8 D_801BC025[];
 
 void func_801D60C8(struct func_801D60C8_Obj *arg0, s32 arg1) {
     struct func_801D60C8_StructF *p;
-    u8 *q;
+    struct func_801D60C8_State *state;
 
     if (func_801CC540() != 0) {
         func_800058DC(arg0, (void (*)(void))D_801D60C8);
@@ -27,8 +34,8 @@ void func_801D60C8(struct func_801D60C8_Obj *arg0, s32 arg1) {
     if (D_801DB89C != 0) {
         func_80006214(arg0);
         func_8013A28C(D_8008DA88, *(struct func_801D60C8_Struct *)D_801DB89C);
-        q = arg0->unk5C;
-        q[0x76] = 1;
+        state = arg0->unk5C;
+        state->active = 1;
         D_801DB89C = 0;
     }
     p = (struct func_801D60C8_StructF *)D_801DB8A0;

@@ -1,18 +1,24 @@
-#define func_801D4B68 D_801D4B68
-#include "context.h"
-#undef func_801D4B68
-
+#include "common.h"
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
+extern void func_800058DC(void *arg0, s32 arg1);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s32 func_8012C6B4(s32);
+extern void func_8012D7A8(void);
+typedef struct func_801CE5B0_Struct {
+    u8 pad[0x94];
+    u8 unk94;
+} func_801CE5B0_Struct;
+void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
+extern void func_801CE898();
+
 
 typedef struct func_801D4B68_StructE {
     u8 pad0[4];
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
+    f32 unk4, unk8, unkC;
     u8 pad10[0x3B - 0x10];
-    u8 unk3B;
-    u8 unk3C;
+    u8 unk3B, unk3C;
 } func_801D4B68_StructE;
 typedef struct func_801D4B68_StructD {
     u8 pad0[0x30];
@@ -26,12 +32,9 @@ typedef struct func_801D4B68_StructA {
     u8 pad0[0xC];
     func_801D4B68_StructI *unkC;
     u8 pad10[0x6C - 0x10];
-    f32 unk6C;
-    f32 unk70;
-    f32 unk74;
+    f32 unk6C, unk70, unk74;
     u8 pad78[0x90 - 0x78];
-    u16 unk90;
-    u16 unk92;
+    u16 unk90, unk92;
     u8 unk94;
 } func_801D4B68_StructA;
 
@@ -39,7 +42,6 @@ void func_801D4B68(func_801D4B68_StructA *arg0, func_801D4B68_StructD **arg1) {
     f32 f;
     s32 i;
     u16 a;
-    u16 t;
     s32 c;
     func_801D4B68_StructE *s;
 

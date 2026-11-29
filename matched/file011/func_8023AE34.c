@@ -37,7 +37,6 @@ s32 func_8023AE34(void *arg0) {
     u16 sp22;
     u16 sp20;
     u16 sp1E;
-    s32 temp_v0_2;
     u8 idx;
 
     temp_v0 = ((func_8023AE34_Struct *)arg0)->unk94;

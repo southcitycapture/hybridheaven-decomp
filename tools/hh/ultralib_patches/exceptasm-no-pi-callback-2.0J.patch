@@ -1,0 +1,44 @@
+Hybrid Heaven's exceptasm.s object (main/800270B0: __osExceptionPreamble, __osException, send_mesg, handle_CpU,
+__osEnqueueAndYield, __osEnqueueThread, __osPopThread, __osDispatchThread, __osCleanupThread; .rodata
+__osIntOffTable/__osIntTable; .data at 0x80049900) is a revision mix that no single BUILD_VERSION builds:
+  - the cart (IP4) handler is the 2.0J one (__osHwIntTable entries are {callback, sp} pairs; the I handler, which
+    loads leoDiskStack, is 4 words longer and differently ordered),
+  - the .data is the 2.0J one: 0x30 bytes at 0x80049900 (__osHwIntTable 5x8 + __osPiIntTable 8; thread.c's own
+    storage starts right after it at 0x80049930), where I has only 5 words,
+  - but the PI handler has no 2.0J PI-interrupt callback (the 8 instructions that load __osPiIntTable and call it):
+    with them the object is 0x920 bytes instead of the ROM's 0x900, and every later byte shifts.
+Everything else in the file is identical in I and J (the remaining #ifs are _FINALROM / VERSION_K).
+This patch keeps the J build and leaves out only the PI callback. Assembled whole like ultralib assembles it
+(IDO 5.3 as, ASFLAGS, -mips3 -32, -O1; tools/hh/libultra.json), the .text and .rodata are byte-exact against the ROM.
+
+--- a/src/os/exceptasm.s
++++ b/src/os/exceptasm.s
+@@ -12,6 +12,10 @@
+ #include "threadasm.h"
+ #include "PR/os_version.h"
+ 
++/* Hybrid Heaven: 2.0J exception handler without J's PI-interrupt callback (the cart callback and the
++   __osHwIntTable/__osPiIntTable data are J) */
++#define HH_EXCEPTASM_NO_PI_CALLBACK
++
+ #define KMC_CODE_ENTRY  0xBFF00014
+ #define KMC_WPORT       0xBFF08000
+ #define KMC_STAT        0xBFF08004
+@@ -795,7 +799,7 @@
+     li      t1, PI_STATUS_CLR_INTR
+     sw      t1, PHYS_TO_K1(PI_STATUS_REG)
+ 
+-#if BUILD_VERSION >= VERSION_J
++#if BUILD_VERSION >= VERSION_J && !defined(HH_EXCEPTASM_NO_PI_CALLBACK)
+     /* Load pi callback */
+     la      t1, __osPiIntTable
+     lw      t2, (t1)
+@@ -814,7 +818,7 @@
+     /* Post pi event message */
+     li      a0, MESG(OS_EVENT_PI)
+     jal     send_mesg
+-#if BUILD_VERSION >= VERSION_J
++#if BUILD_VERSION >= VERSION_J && !defined(HH_EXCEPTASM_NO_PI_CALLBACK)
+ 2:
+ #endif
+     beqz    s1, NoMoreRcpInts

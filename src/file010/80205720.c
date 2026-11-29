@@ -127,13 +127,37 @@ extern f32 func_8001EAD0(s16);
 extern u8 D_802179D8[];
 extern void func_801FC830(f32, f32, s32, f32, s32);
 
+#undef D_802179D8
+#undef func_8001EAD0
+#undef func_801FC830
+#undef func_80206118
+#define D_802179D8 D_802179D8__func_80205A60_7938ba68
+#define func_8001EAD0 func_8001EAD0__func_80205A60_7938ba68
+#define func_801FC830 func_801FC830__func_80205A60_7938ba68
+#define func_80205A60_Inner func_80205A60_Inner__func_80205A60_7938ba68
+#define func_80205A60_Mid func_80205A60_Mid__func_80205A60_7938ba68
+#define func_80205A60_Obj func_80205A60_Obj__func_80205A60_7938ba68
+#define func_80205A60_Out func_80205A60_Out__func_80205A60_7938ba68
+#define func_80205A60_Pos func_80205A60_Pos__func_80205A60_7938ba68
+#define func_80206118 func_80206118__func_80205A60_7938ba68
+void func_80206118(void *arg0, void **arg1);
+
+
+struct func_80205A60_Pos { u8 pad[4]; f32 x, y; s32 z; };
+struct func_80205A60_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
+struct func_80205A60_Mid { u8 pad[0x30]; struct func_80205A60_Out *unk30; };
+struct func_80205A60_Inner { u8 pad[0x10]; u32 unk10; };
+struct func_80205A60_Obj { u8 pad[0x38]; struct func_80205A60_Inner *unk38; u16 unk3C; };
+extern f32 func_8001EAD0(s16);
+extern u8 D_802179D8[];
+extern void func_801FC830(f32, f32, s32, f32, s32);
+
 void func_80205A60(struct func_80205A60_Obj *arg0, struct func_80205A60_Mid **arg1) {
     u8 sp2F;
     u8 sp2E;
     u8 sp2D;
     s32 idx;
     u8 *p;
-    f64 v;
 extern s32 func_80133A24();
 
     idx = arg0->unk38->unk10 & 0xFFFF;
@@ -160,6 +184,19 @@ extern s32 func_80133A24();
         func_800058DC(arg0, (void *)func_80206118);
     }
 }
+#undef D_802179D8
+#undef func_8001EAD0
+#undef func_801FC830
+#undef func_80205A60_Inner
+#undef func_80205A60_Mid
+#undef func_80205A60_Obj
+#undef func_80205A60_Out
+#undef func_80205A60_Pos
+#undef func_80206118
+#define D_802179D8 D_802179D8__func_80205A60
+#define func_8001EAD0 func_8001EAD0__func_80205A60
+#define func_801FC830 func_801FC830__func_80205A60
+#define func_80206118 func_80206118__func_80205A60
 #undef D_802179D8
 #undef func_8001EAD0
 #undef func_801FC830

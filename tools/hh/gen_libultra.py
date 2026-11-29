@@ -12,6 +12,10 @@ $(BUILD)/ultralib_patched/ (tools/ultralib itself is never modified). It is for 
 revision mix that no single BUILD_VERSION produces (each patch says which code it takes from which revision); the
 patched copy is still compiled whole, with the same flags, like any other part.
 
+A part may instead be "handwritten": true, with src a .s file of this repo under src/asm_sdk/ (SDK binary objects
+that have no ultralib source, such as rspboot): it is assembled with the build's GNU as and $(ASFLAGS) like every
+other .s here, and counted on the "original assembly" line as hand-written. It needs no mips/opt/patch.
+
 A part whose src is an ultralib .s file is assembled the way ultralib's ido.mk assembles it (ASFLAGS, its own "opt"
 = ido.mk's ASOPTFLAGS). Those functions were hand-written assembly in the original game: they are listed in
 queue/not_c.tsv and never counted as C; each such unit also gets build/src/<unit>.o.asm.json (bytes per section of
@@ -34,9 +38,15 @@ for unit, e in sorted(LIB.items()):
     # them separately with their own flags, then concatenate via a normal
     # relocatable link; no source/instruction rewriting is involved.
     parts = [e] + e.get("additional", [])
-    deps = " ".join("$(ULTRALIB)/" + part["src"] + (" " + part["patch"] if "patch" in part else "") for part in parts)
+    deps = " ".join(("" if part.get("handwritten") else "$(ULTRALIB)/") + part["src"] + (" " + part["patch"] if "patch" in part else "")
+                    for part in parts)
     out += ["$(BUILD)/src/%s.o: %s tools/hh/libultra.json" % (unit, deps), "\t@mkdir -p $(dir $@)"]
     for index, part in enumerate(parts):
+        target = "$(abspath $@)" if len(parts) == 1 else "$(abspath $@).part%d" % index
+        if part.get("handwritten"):   # hand-written assembly of this repo (src/asm_sdk/): GNU as, like the other .s
+            assert part["src"].startswith("src/asm_sdk/") and part["src"].endswith(".s") and "patch" not in part, part
+            out.append("\t@$(AS) $(ASFLAGS) -o %s %s" % (target, part["src"]))
+            continue
         src = "$(ULTRALIB)/" + part["src"]
         if "patch" in part:   # revision-mix SDK file: compile a patched copy, never the ultralib tree itself
             assert part["patch"].startswith("tools/hh/ultralib_patches/") and part["patch"].endswith(".patch"), part
@@ -44,13 +54,15 @@ for unit, e in sorted(LIB.items()):
             out += ["\t@mkdir -p $(dir %s)" % patched,
                     "\t@patch -s -f -o %s %s %s" % (patched, src, part["patch"])]
             src = patched
+            extra_inc = " -I $(ULTRALIB_ABS)/" + os.path.dirname(part["src"])   # its "quoted" includes stay found
+        else:
+            extra_inc = ""
         version = part.get("version", e.get("version", "J"))
         flags = (ASFLAGS if src.endswith(".s") else FLAGS).replace("VERSION_J", "VERSION_" + version).replace("2.0J", "2.0" + version)
-        target = "$(abspath $@)" if len(parts) == 1 else "$(abspath $@).part%d" % index
         out += [
             "\t@cd $(dir %s) && $(abspath $(IDO53)) %s %s %s $(notdir %s) %s -o $(abspath $@)"
              .replace("$(abspath $@)", target)
-             % (src, flags + " " + part.get("flags", e.get("flags", "")), part.get("mips", e["mips"]), part.get("opt", e["opt"]), src, INC)]
+             % (src, flags + " " + part.get("flags", e.get("flags", "")), part.get("mips", e["mips"]), part.get("opt", e["opt"]), src, INC + extra_inc)]
         if "-mips3" in part.get("mips", e["mips"]):   # as ultralib does: mark the -mips3 object o32 again
             out.append("\t@$(PYTHON) $(ULTRALIB)/tools/set_o32abi_bit.py " + target)
         if src.endswith(".s"):   # as ultralib's MODERN_LD rule does for every object: as1 leaves local symbols after
@@ -73,6 +85,9 @@ for unit, e in sorted(LIB.items()):
 os.makedirs("build", exist_ok=True); open("build/libultra.mk", "w").write("\n".join(out))
 if "--stubs" in sys.argv:
     for unit, e in LIB.items():
+        if e.get("handwritten"):
+            open("src/%s.c" % unit, "w").write("/* hand-written assembly: built from %s (tools/hh/libultra.json) */\n" % e["src"])
+            continue
         sources = ", ".join(part["src"] + (" + " + part["patch"] if "patch" in part else "")
                             for part in [e] + e.get("additional", []))
         version = e.get("version", "J")

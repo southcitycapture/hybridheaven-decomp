@@ -1,8 +1,20 @@
-#include "context.h"
-extern void func_80011198();
-extern void func_800058DC();
-struct func_8036F898_StructA;
+#include "common.h"
+typedef struct func_8036F898_StructA {
+    u8 pad0[0xDC];
+    void *unkDC;
+    u8 pad1[0x1031 - 0xE0];
+    u8 unk1031;
+} func_8036F898_StructA;
 extern struct func_8036F898_StructA D_801BBBF0;
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern s32 func_802233B0();
+typedef struct func_8036EA80_Actor {
+    u8 pad0[0x5C];
+    void *unk5C;
+} func_8036EA80_Actor;
+#include "ctxfix.h"
+extern void func_800058DC();
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
 typedef struct func_8036EA80_StructS {
     u8 pad0[2];
@@ -21,29 +33,18 @@ typedef struct func_8036EA80_StructS {
     u8 pad2[0x392 - 0x34];
     u8 unk392;
 } func_8036EA80_StructS;
-typedef struct func_8036EA80_Actor {
-    u8 pad0[0x5C];
-    void *unk5C;
-} func_8036EA80_Actor;
 extern void func_80225664(func_8036EA80_Vec *, void *, s32);
 extern s32 func_80011140(s32, void *, func_8036EA80_Vec, s32);
+extern s32 func_8022397C();
 extern void func_8036EBB8();
-typedef struct func_8036EA80_StructD {
-    u8 pad0[0xDC];
-    void *unkDC;
-    u8 pad1[0x1031 - 0xE0];
-    u8 unk1031;
-} func_8036EA80_StructD;
-#define DA ((func_8036EA80_StructD *)&D_801BBBF0)
 
 void func_8036EA80(void *arg0, s32 arg1) {
     void *sp3C;
-    u8 pad[4];
-    func_8036EA80_Vec sp2C;
     func_8036EA80_StructS *s;
+    func_8036EA80_Vec sp2C;
 
     sp3C = ((func_8036EA80_Actor *)arg0)->unk5C;
-    if (arg0 == DA->unkDC) {
+    if (arg0 == D_801BBBF0.unkDC) {
         s = (func_8036EA80_StructS *)D_801BC03C;
     } else {
         s = (func_8036EA80_StructS *)D_801BC3D8;
@@ -53,7 +54,7 @@ void func_8036EA80(void *arg0, s32 arg1) {
         func_802233B0(arg0, arg1);
         return;
     }
-    if (DA->unk1031 != 0xF) {
+    if (D_801BBBF0.unk1031 != 0xF) {
         if (s->b13 == 5) {
             func_8022397C(arg0);
             return;

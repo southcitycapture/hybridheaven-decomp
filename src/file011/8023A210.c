@@ -522,12 +522,57 @@ typedef struct func_8023AE34_Struct {
 extern u8 D_8023A3C4(u8, u16, void *);
 extern s32 D_8023A4EC(u8);
 
+#undef D_8023A3C4
+#undef D_8023A4EC
+#undef D_80240880
+#undef func_8023A210
+#undef func_8023A234
+#undef func_8023A2BC_Struct
+#define D_8023A3C4 D_8023A3C4__func_8023AE34_305c8d83
+#define D_8023A4EC D_8023A4EC__func_8023AE34_305c8d83
+#define D_80240880 D_80240880__func_8023AE34_305c8d83
+#define func_8023A210 func_8023A210__func_8023AE34_305c8d83
+#define func_8023A234 func_8023A234__func_8023AE34_305c8d83
+#define func_8023A2BC_Struct func_8023A2BC_Struct__func_8023AE34_305c8d83
+#define func_8023AE34_Struct func_8023AE34_Struct__func_8023AE34_305c8d83
+#define func_8023AE34_Struct2 func_8023AE34_Struct2__func_8023AE34_305c8d83
+struct func_8023A2BC_Struct {
+    u8 pad0[0x10];
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+    u8 unk18;
+    u8 unk19;
+    u8 unk1A;
+    u8 pad1B[0x6A - 0x1B];
+    u8 unk6A;
+    u8 unk6B;
+};
+extern struct func_8023A2BC_Struct D_80240880;
+s32 func_8023A210(void);
+s32 func_8023A234(void);
+
+
+typedef struct func_8023AE34_Struct2 {
+    u8 pad[2];
+    u16 unk2;
+    u16 unk4;
+} func_8023AE34_Struct2;
+
+typedef struct func_8023AE34_Struct {
+    u8 pad[0x94];
+    func_8023AE34_Struct2 *unk94;
+} func_8023AE34_Struct;
+
+extern u8 D_8023A3C4(u8, u16, void *);
+extern s32 D_8023A4EC(u8);
+
 s32 func_8023AE34(void *arg0) {
     func_8023AE34_Struct2 *temp_v0;
     u16 sp22;
     u16 sp20;
     u16 sp1E;
-    s32 temp_v0_2;
     u8 idx;
 
     temp_v0 = ((func_8023AE34_Struct *)arg0)->unk94;
@@ -582,6 +627,20 @@ s32 func_8023AE34(void *arg0) {
     }
     return 0;
 }
+#undef D_8023A3C4
+#undef D_8023A4EC
+#undef D_80240880
+#undef func_8023A210
+#undef func_8023A234
+#undef func_8023A2BC_Struct
+#undef func_8023AE34_Struct
+#undef func_8023AE34_Struct2
+#define D_8023A3C4 D_8023A3C4__func_8023AE34
+#define D_8023A4EC D_8023A4EC__func_8023AE34
+#define D_80240880 D_80240880__func_8023AE34
+#define func_8023A210 func_8023A210__func_8023AE34
+#define func_8023A234 func_8023A234__func_8023AE34
+#define func_8023A2BC_Struct func_8023A2BC_Struct__func_8023AE34
 #undef D_8023A3C4
 #undef D_8023A4EC
 #undef D_80240880

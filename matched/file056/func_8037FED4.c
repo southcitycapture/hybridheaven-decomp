@@ -52,7 +52,6 @@ void func_8037FED4(func_8037FED4_Obj *arg0, s32 arg1) {
     s32 var_s0;
     s8 i;
     u16 temp_a1;
-    u16 temp_v0;
     func_8037FED4_Sub *temp_v1;
     s32 var_s1;
     s32 var_s2;

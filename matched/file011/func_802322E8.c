@@ -1,4 +1,20 @@
-#include "context.h"
+#include "common.h"
+struct func_80232278_Struct {
+    u8 pad0[0xE];
+    u16 unkE;
+    u8 pad1[0x48 - 0x10];
+    u16 unk48;
+};
+typedef struct func_80233288_Struct {
+    u8 pad[4];
+    u8 count;
+    u8 pad2;
+} func_80233288_Struct;
+#include "common.h"
+
+extern u8 D_801BBBF0[];
+extern u8 D_801BC03C[];
+extern struct func_80232278_Struct D_8017DC40;
 
 typedef struct {
     u8 pad0[2];
@@ -38,7 +54,6 @@ typedef struct {
     u8 unk6;
     u8 unk7;
 } func_802322E8_Flags;
-
 extern void func_80379410(u8 *, s32, void *);
 extern struct func_80233288_Struct D_80183CE0[];
 extern u8 D_8017DC50[];
@@ -55,7 +70,6 @@ extern func_802322E8_Flags D_8017DD7C;
 
 void func_802322E8(void) {
     u8 i;
-    u32 v;
 
     DC40->unk2 = *(s16 *)(D_801BBBF0 + 0x44E);
     DC40->unk62 = D_801BBBF0[0x4EE];

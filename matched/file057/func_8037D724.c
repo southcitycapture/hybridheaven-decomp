@@ -1,4 +1,10 @@
-#include "context.h"
+#include "common.h"
+extern u8 D_801BBBF0[];
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern s32 func_800058DC(void *, void *);
+extern s32 func_80006214(void *);
+
 
 struct func_8037D724_StructC {
     u8 pad[0x98];
@@ -51,21 +57,21 @@ void func_8037D724(struct func_8037D724_Struct *arg0, s32 arg1) {
     s16 sp2E;
     u8 v;
     u8 t;
-    s32 pad[2];
+    s32 side;
 
-    var_a2 = D_801BBBF0[0x1030];
-    if (var_a2 == 0) {
+    side = D_801BBBF0[0x1030];
+    if (side == 0) {
         a = (struct func_8037D724_StructT *)D_801BC3D8;
     } else {
         a = (struct func_8037D724_StructT *)D_801BC03C;
     }
-    if (var_a2 == 0) {
+    if (side == 0) {
         b = (struct func_8037D724_StructT *)D_801BC03C;
     } else {
         b = (struct func_8037D724_StructT *)D_801BC3D8;
     }
     sp37 = 0;
-    arg0->unk90 = var_a2;
+    arg0->unk90 = side;
     arg0->unk91 = a->unk2D8;
     arg0->unk92 = a->unk2D9;
     arg0->unk93 = b->unk2D8;

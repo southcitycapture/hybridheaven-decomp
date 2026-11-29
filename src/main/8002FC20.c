@@ -1,4 +1,1 @@
-#include "common.h"
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/8002FC20/func_8002FC20.s")
-
+/* libultra 2.0J: built from ultralib's src/gu/sqrtf.s (tools/hh/libultra.json) */

@@ -1,6 +1,41 @@
-#include "context.h"
-
+#include "common.h"
+extern s32 D_800498F0;
+extern u8 D_800CBAB4;
+extern s8 D_800CBAB6;
+extern u8 D_800CBAB7;
+typedef struct func_80022B6C_Struct {
+    u16 unk0;
+    u16 unk2;
+} func_80022B6C_Struct;
+extern func_80022B6C_Struct D_800CBABC;
+extern func_80022B6C_Struct D_800CBAC0;
+extern func_80022B6C_Struct D_800CBAC4[];
+extern u16 D_800CBAC8[];
+extern s8 D_800CBACD;
+extern u8 D_800CBACE;
+extern u8 D_800CBBE0[];
+extern void (*D_80047E0C[])(void);
+extern void *D_800CBDA4;
+typedef struct func_80023BF4_Struct {
+    u8 pad0[6];
+    u8 unk6;
+    u8 pad7[0x28 - 7];
+    s32 unk28;
+    u8 pad2C[0x36 - 0x2C];
+    s16 unk36;
+    u16 unk38;
+    u8 pad3A[0xA8 - 0x3A];
+    s16 unkA8;
+    u8 padAA[0xB0 - 0xAA];
+    f32 unkB0;
+    u8 padB4[0xC6 - 0xB4];
+    s16 unkC6;
+} func_80023BF4_Struct;
+#define Q ((func_80023BF4_Struct *) D_800CBDA4)
 extern s32 func_80024114(s32, u8, s8, ...);
+void func_80026950(s32, void *, s32, s32);
+
+
 typedef struct func_80023D04_Struct {
     u32 unk0;
     u8 pad4[2];
@@ -32,9 +67,9 @@ s32 func_80023D04(void) {
     s16 modifier;
     s16 factor;
     s32 sound;
-    s32 id;
-    s32 firstId;
+    s32 rate;
     s32 scale;
+    s32 id;
     s32 i;
     u16 *ids;
     func_80022B6C_Struct *entry;
@@ -82,7 +117,7 @@ s32 func_80023D04(void) {
             break;
         default:
             value = (scale * value) >> 16;
-            sound = func_80024114(sound, scale >> 8, 4 - (D_800CBAC0.unk0 >> 8), &D_800CBAC0);
+            sound = func_80024114(sound, scale >> 8, 4 - (D_800CBAC0.unk0 >> 8));
             break;
         }
     }
@@ -90,7 +125,8 @@ s32 func_80023D04(void) {
         scale = D_800CBABC.unk2;
         if (scale != 0) {
             value = (scale * value) >> 16;
-            sound = func_80024114(sound, scale >> 8, 4 - (D_800CBABC.unk0 >> 8), &D_800CBABC);
+            rate = 4 - (D_800CBABC.unk0 >> 8);
+            sound = func_80024114(sound, scale >> 8, (u8)rate);
         }
         if (D_800CBACE != 0) {
             value = (D_800CBACE * value) >> 8;

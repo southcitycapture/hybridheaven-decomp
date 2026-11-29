@@ -47,6 +47,13 @@
   "opt": "-O1",
   "src": "src/libc/ll.c"
  },
+ "main/800270B0": {
+  "mips": "-mips3 -32",
+  "opt": "-O1",
+  "src": "src/os/exceptasm.s",
+  "patch": "tools/hh/ultralib_patches/exceptasm-no-pi-callback-2.0J.patch",
+  "storage": {".data": ["0x80049900", "0x30"]}
+ },
  "main/800279B0": {
   "mips": "-mips2 -o32",
   "opt": "-O1",
@@ -322,6 +329,11 @@
    ]
   },
   "flags": "-DNDEBUG"
+ },
+ "main/8002FC20": {
+  "mips": "-mips2 -o32",
+  "opt": "-O1",
+  "src": "src/gu/sqrtf.s"
  },
  "main/8002FC30": {
   "mips": "-mips2 -o32",
@@ -712,5 +724,9 @@
     "src": "src/io/spsetpc.c"
    }
   ]
+ },
+ "main/800350D0": {
+  "src": "src/asm_sdk/rspboot.s",
+  "handwritten": true
  }
 }

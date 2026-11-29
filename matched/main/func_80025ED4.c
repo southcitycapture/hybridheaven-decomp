@@ -142,7 +142,6 @@ void func_80025ED4(void) {
     u8 cmd;
     s32 thr;
     s32 idx;
-    s32 t;
     u16 r;
     u8 v;
     s32 count;

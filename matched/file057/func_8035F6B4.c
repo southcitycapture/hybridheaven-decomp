@@ -1,6 +1,34 @@
-#include "context.h"
+#include "common.h"
+extern u8 D_801BBBF0[];
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern void func_800058DC();
+extern s32 func_80010550(s32, s32);
+typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
+extern void func_8013A28C(s32, func_80360EF8_Struct);
+extern void func_80222708();
+extern s32 func_802233B0();
+extern void func_802237B0();
+extern s32 func_8022397C();
+typedef struct func_8035F224_StructGlobals {
+    u8 pad0[0xDC];
+    void *unkDC;
+    u8 pad1[0x1031 - 0xE0];
+    u8 unk1031;
+} func_8035F224_Globals;
+typedef struct func_8035F544_Obj {
+    u8 pad[0x5C];
+    s32 unk5C;
+} func_8035F544_Obj;
+typedef struct func_8035F994_StructAnim {
+    s32 unk0;
+    s16 unk4;
+    u16 unk6;
+    f32 unk8;
+} func_8035F994_StructAnim;
 
-typedef struct func_8035F6B4_Flags {
+
+typedef struct func_8035F6B4_StructFlags {
     u8 pad0[2];
     s16 unk2;
     u8 pad4[0x30 - 4];
@@ -18,76 +46,62 @@ typedef struct func_8035F6B4_Flags {
     u32 t38 : 1;
     u32 u38 : 2;
     u32 rest38 : 26;
-} func_8035F6B4_Flags;
-
-typedef struct func_8035F6B4_Sub {
-    s32 a;
-    s16 b;
-    s16 c;
-    f32 d;
-} func_8035F6B4_Sub;
-
-typedef struct func_8035F6B4_Arg {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_8035F6B4_Arg;
-
-extern void D_8013A28C(s32, func_8035F6B4_Arg);
+    u8 pad3C[0x392 - 0x3C];
+    u8 unk392;
+} func_8035F6B4_StructFlags;
 
 #define B38 (*((u8 *)p + 0x38))
 
-void func_8035F6B4(void *arg0, void **arg1)
+void func_8035F6B4(func_8035F544_Obj *arg0, void **arg1)
 {
-    s32 sp1C_[1];
-#define sp1C sp1C_[0]
-    func_8035F6B4_Flags *p;
-    func_8035F6B4_Sub *q;
+    s32 data;
+    func_8035F6B4_StructFlags *p;
+    func_8035F994_StructAnim *q;
 
-    sp1C = *(s32 *)((u8 *)arg0 + 0x5C);
-    if (arg0 == *(void **)(D_801BBBF0 + 0xDC)) {
-        p = (func_8035F6B4_Flags *)D_801BC03C;
+    data = arg0->unk5C;
+    q = (func_8035F994_StructAnim *)(data + 0x1C);
+    if (arg0 == ((func_8035F224_Globals *)D_801BBBF0)->unkDC) {
+        p = (func_8035F6B4_StructFlags *)D_801BC03C;
     } else {
-        p = (func_8035F6B4_Flags *)D_801BC3D8;
+        p = (func_8035F6B4_StructFlags *)D_801BC3D8;
     }
-    ((u8 *)p)[0x392] = 0;
+    p->unk392 = 0;
     if (p->unk2 <= 0 || p->b30 != 0) {
         func_802233B0(arg0, arg1);
         return;
     }
-    if (D_801BBBF0[0x1031] != 0xF) {
+    if (D_801BBBF0[0x1031] == 0xF) {
+        return;
+    }
         func_802237B0(arg0, 1);
         B38 = (B38 & 0xFF9F) | 0x40;
         if (p->f30 == 5) {
-            B38 = B38 & 0x9F;
+            B38 &= 0x9F;
             p->g32 = 0;
             func_8022397C(arg0);
             return;
         }
-        if (func_80010550((s32)arg1, (s32)sp1C) != 0) {
+        if (func_80010550((s32)arg1, data) != 0) {
             if (*(f32 *)(*(u8 **)((u8 *)*arg1 + 0x2C) + 0x50) == 0.0f) {
                 if (p->t38 == 1 && p->u38 == 2) {
-                    q = (func_8035F6B4_Sub *)(sp1C + 0x1C);
-                    q->a = 0x019000CB;
-                    q->b = 0;
-                    q->c = 0;
-                    q->d = 1.0f;
+                    q->unk0 = 0x019000CB;
+                    q->unk4 = 0;
+                    q->unk6 = 0;
+                    q->unk8 = 1.0f;
                     if (p->d30 == 3) {
-                        *(u16 *)&q->c ^= 0x10;
+                        q->unk6 ^= 0x10;
                     }
-                    D_8013A28C((s32)arg1, *(func_8035F6B4_Arg *)q);
-                    func_80010550((s32)arg1, (s32)sp1C);
+                    func_8013A28C((s32)arg1, *(func_80360EF8_Struct *)q);
+                    func_80010550((s32)arg1, data);
                     *(s16 *)(*(u8 **)((u8 *)*arg1 + 0x2C) + 0x12) += 0x1000;
                     *(s16 *)(*(u8 **)((u8 *)*arg1 + 0x2C) + 0x12) &= 0x1FFF;
                 }
             }
-            B38 = B38 & 0xFF9F;
-            B38 = B38 & 0x7F;
-            B38 = B38 & 0xEF;
+            B38 &= 0xFF9F;
+            B38 &= 0x7F;
+            B38 &= 0xEF;
             p->g32 = 0;
             func_800058DC(arg0, func_80222708);
         }
-    }
 }
-#undef sp1C
 #undef B38

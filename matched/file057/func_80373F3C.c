@@ -1,4 +1,15 @@
-#include "context.h"
+#include "common.h"
+s64 func_80373BB0(u16 arg0);
+s32 func_80373BF0(u16 arg0, u16 arg1);
+struct func_80373D14_Arg {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    u8 pad6[2];
+    f32 unk8;
+};
+f32 func_80373D14(struct func_80373D14_Arg *arg0, f32 *arg1, f32 *arg2, s16 *arg3, u16 *arg4);
+
 
 struct func_80373F3C_Struct {
     f32 f[7];
@@ -11,13 +22,12 @@ struct func_80373F3C_Big {
     s16 h;
     s16 pad;
 };
-extern void func_80373D14(void *, f32 *, f32 *, s16 *, s16 *);
 extern void func_8000DDB0(u32, void *, u32);
 extern struct func_80373F3C_Big D_8038CC70;
 
 struct func_80373F3C_Struct func_80373F3C(u16 *arg1) {
     u32 *p;
-    u8 pad[4];
+    u32 addr;
     s64 r;
     s16 sp56;
     s16 sp54;
@@ -26,11 +36,10 @@ struct func_80373F3C_Struct func_80373F3C(u16 *arg1) {
     struct func_80373F3C_Struct s;
     s32 t;
     s32 v;
-    u32 addr;
 
     r = func_80373BB0(arg1[0]);
     p = (u32 *)func_80373BF0(arg1[0], arg1[1]);
-    func_80373D14(arg1, &sp50, &sp4C, &sp56, &sp54);
+    func_80373D14((struct func_80373D14_Arg *)arg1, &sp50, &sp4C, &sp56, (u16 *)&sp54);
     addr = r + ((u64)(*p + ((u16)sp50 << 5)) & 0xFFFFFF);
     func_8000DDB0(addr, &D_8038CC70, sizeof(D_8038CC70));
     s = *(struct func_80373F3C_Struct *)&D_8038CC70;

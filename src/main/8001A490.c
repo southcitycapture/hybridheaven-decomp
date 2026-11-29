@@ -2367,6 +2367,101 @@ typedef struct func_8001E4C0_StructState {
 struct func_8001E87C_Struct;
 extern struct func_8001EA48_Struct D_801BBBF0;
 void func_8001E768(void *arg0, struct func_8001E87C_Struct **arg1);
+#define func_8001E66C func_8001E66C__decl2369
+void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1);
+void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1);
+#define S4C0 (*(func_8001E4C0_StructState *)&D_801BBBF0)
+typedef struct func_8001E4C0_StructRect {
+    s16 x, y, w, h;
+    u8 r, g, b, a;
+    u8 pad[4];
+    s16 flags, end;
+    u8 tail[0x28];
+} func_8001E4C0_StructRect;
+#define sp2C rect.x
+#define sp2E rect.y
+#define sp30 rect.w
+#define sp32 rect.h
+#define sp34 rect.r
+#define sp35 rect.g
+#define sp36 rect.b
+#define sp37 rect.a
+#define sp3C rect.flags
+#define sp3E rect.end
+typedef struct func_8001E4C0_Bits {
+    u8 flag : 1;
+    u8 mid : 3;
+    u8 lo : 4;
+} func_8001E4C0_Bits;
+#undef S4C0
+#undef func_8001E768
+#undef sp2C
+#undef sp2E
+#undef sp30
+#undef sp32
+#undef sp34
+#undef sp35
+#undef sp36
+#undef sp37
+#undef sp3C
+#undef sp3E
+#define D_800448F4 D_800448F4__func_8001E4C0
+#define D_801BBBF0 D_801BBBF0__func_8001E4C0
+#define func_8001E4C0_Bits func_8001E4C0_Bits__func_8001E4C0
+#define func_8001E4C0_StructDraw func_8001E4C0_StructDraw__func_8001E4C0
+#define func_8001E4C0_StructRect func_8001E4C0_StructRect__func_8001E4C0
+#define func_8001E4C0_StructState func_8001E4C0_StructState__func_8001E4C0
+#define func_8001E66C func_8001E66C__func_8001E4C0
+#define func_8001E768 func_8001E768__func_8001E4C0
+#define func_8001E87C func_8001E87C__func_8001E4C0
+#define func_8001E87C_Struct func_8001E87C_Struct__func_8001E4C0
+#define func_8001E87C_Sub func_8001E87C_Sub__func_8001E4C0
+#define func_8001EA48_Struct func_8001EA48_Struct__func_8001E4C0
+typedef struct func_8001E4C0_StructState {
+    u8 pad[0x154];
+    u16 unk154;
+    u16 unk156;
+    u16 unk158;
+    u8 unk15A;
+    u8 unk15B;
+    u8 unk15C;
+    u8 unk15D;
+    u8 unk15E;
+    u8 pad15F;
+    s32 unk160;
+    u8 unk164;
+} func_8001E4C0_StructState;
+struct func_8001E87C_Sub {
+    u8 pad[0xB];
+    s8 unkB;
+    u8 pad2[4];
+    s16 unk10;
+};
+struct func_8001E87C_Struct {
+    u8 pad[0x22];
+    u8 unk22;
+    u8 pad2[0xD];
+    struct func_8001E87C_Sub *unk30;
+};
+extern void func_8001E768(void *arg0, struct func_8001E87C_Struct **arg1);
+struct func_8001EA48_Struct {
+    u8 pad[0x156];
+    s16 unk156;
+    u8 pad2[0x15D - 0x158];
+    u8 unk15D;
+};
+
+
+typedef struct func_8001E4C0_StructDraw {
+    u8 pad[8];
+    u16 flags;
+    u8 padA[2];
+    void *data;
+} func_8001E4C0_StructDraw;
+extern func_8001E4C0_StructDraw D_800448F4;
+
+struct func_8001E87C_Struct;
+extern struct func_8001EA48_Struct D_801BBBF0;
 void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1);
 void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1);
 #define S4C0 (*(func_8001E4C0_StructState *)&D_801BBBF0)
@@ -2395,8 +2490,8 @@ typedef struct func_8001E4C0_Bits {
 void func_8001E4C0(s32 arg0, s32 arg1) {
     func_8001E4C0_StructRect rect;
     s32 var_v0;
-    s32 mode;
     s32 state;
+    s32 mode;
 
     sp2C = 0;
     sp2E = 0;
@@ -2418,9 +2513,10 @@ void func_8001E4C0(s32 arg0, s32 arg1) {
     }
     sp3E = 0;
     D_800448F4.data = &sp2C;
-    if (S4C0.unk15E) D_800448F4.flags = 128;
+    mode = S4C0.unk15E;
+    if (mode) D_800448F4.flags = 128;
     else D_800448F4.flags = 4;
-    if (S4C0.unk15E) var_v0 = 128;
+    if (mode) var_v0 = 128;
     else var_v0 = 4;
     func_80116E80(var_v0 & 0xFFFF, &D_800448F4, &D_801BBBF0);
     func_80005E44(arg0, &D_800448F4);
@@ -2441,6 +2537,42 @@ void func_8001E4C0(s32 arg0, s32 arg1) {
     }
     func_800058DC(arg0, (void (*)(void))func_8001E66C);
 }
+#undef func_8001E66C
+#undef S4C0
+#undef sp2C
+#undef sp2E
+#undef sp30
+#undef sp32
+#undef sp34
+#undef sp35
+#undef sp36
+#undef sp37
+#undef sp3C
+#undef sp3E
+#undef D_800448F4
+#undef D_801BBBF0
+#undef func_8001E4C0_Bits
+#undef func_8001E4C0_StructDraw
+#undef func_8001E4C0_StructRect
+#undef func_8001E4C0_StructState
+#undef func_8001E66C
+#undef func_8001E768
+#undef func_8001E87C
+#undef func_8001E87C_Struct
+#undef func_8001E87C_Sub
+#undef func_8001EA48_Struct
+#define S4C0 (*(func_8001E4C0_StructState *)&D_801BBBF0)
+#define func_8001E768 func_8001E768__merge_frozen
+#define sp2C rect.x
+#define sp2E rect.y
+#define sp30 rect.w
+#define sp32 rect.h
+#define sp34 rect.r
+#define sp35 rect.g
+#define sp36 rect.b
+#define sp37 rect.a
+#define sp3C rect.flags
+#define sp3E rect.end
 #undef S4C0
 #undef sp2C
 #undef sp2E
@@ -2485,9 +2617,63 @@ extern u8 D_80044914;
 extern s16 D_8008934C;
 #define STATE (*(struct func_8001E66C_StructState *)&D_801BBBF0)
 
+#undef STATE
+#undef func_8001E768
+#define D_801BBBF0 D_801BBBF0__func_8001E66C
+#define func_8001E4C0_StructState func_8001E4C0_StructState__func_8001E66C
+#define func_8001E66C_StructState func_8001E66C_StructState__func_8001E66C
+#define func_8001E768 func_8001E768__func_8001E66C
+#define func_8001E87C_Struct func_8001E87C_Struct__func_8001E66C
+#define func_8001E87C_Sub func_8001E87C_Sub__func_8001E66C
+#define func_8001EA48_Struct func_8001EA48_Struct__func_8001E66C
+struct func_8001E66C_StructState {
+    u8 pad[0x154];
+    u16 unk154;
+    u8 pad2[2];
+    u16 unk158;
+    u8 pad3[3];
+    u8 unk15D;
+};
+#define STATE (*(struct func_8001E66C_StructState *)&D_801BBBF0)
+struct func_8001EA48_Struct {
+    u8 pad[0x156];
+    s16 unk156;
+    u8 pad2[0x15D - 0x158];
+    u8 unk15D;
+};
+extern struct func_8001EA48_Struct D_801BBBF0;
+typedef struct func_8001E4C0_StructState {
+    u8 pad[0x154];
+    u16 unk154;
+    u16 unk156;
+    u16 unk158;
+    u8 unk15A;
+    u8 unk15B;
+    u8 unk15C;
+    u8 unk15D;
+    u8 unk15E;
+    u8 pad15F;
+    s32 unk160;
+    u8 unk164;
+} func_8001E4C0_StructState;
+struct func_8001E87C_Sub {
+    u8 pad[0xB];
+    s8 unkB;
+    u8 pad2[4];
+    s16 unk10;
+};
+struct func_8001E87C_Struct {
+    u8 pad[0x22];
+    u8 unk22;
+    u8 pad2[0xD];
+    struct func_8001E87C_Sub *unk30;
+};
+extern void func_8001E768(void *, struct func_8001E87C_Struct **);
+
+#define STATE (*(func_8001E4C0_StructState *)&D_801BBBF0)
+
 void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1) {
     s32 temp_a0;
-    u8 temp_t0;
     struct func_8001E87C_Sub *temp_v1;
 
     func_80006214(arg0);
@@ -2509,6 +2695,16 @@ void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1) {
         func_800058DC(arg0, func_8001E768);
     }
 }
+#undef STATE
+#undef D_801BBBF0
+#undef func_8001E4C0_StructState
+#undef func_8001E66C_StructState
+#undef func_8001E768
+#undef func_8001E87C_Struct
+#undef func_8001E87C_Sub
+#undef func_8001EA48_Struct
+#define STATE (*(struct func_8001E66C_StructState *)&D_801BBBF0)
+#define func_8001E768 func_8001E768__merge_frozen
 
 extern s16 D_80089354;
 void func_8001E830(s32 arg0, s32 arg1);

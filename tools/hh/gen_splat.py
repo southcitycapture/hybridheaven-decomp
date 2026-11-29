@@ -18,6 +18,11 @@ SPLITS = {k: [int(x, 16) for x in v] for k, v in json.load(open("tools/hh/file_s
 # Entire zero-only alignment blocks after otherwise complete C objects. These
 # are linker padding, not C objects or instructions (Task 31).
 TEXT_PADDING = json.load(open("tools/hh/text_padding.json"))
+# Zero-only blocks at the very start of a code segment, before its first object (tools/hh/text_lead_padding.json:
+# segment -> bytes). Linker padding, not a C object or a function: file028/032/043 begin with 0x20/0x10/0x20 zero
+# bytes, nothing refers to them, and each overlay's handler table starts at the first object after them (the
+# sibling overlays' tables start at the segment's first byte). Emitted as a splat `pad` (`. += N` in the script).
+LEAD_PADDING = json.load(open("tools/hh/text_lead_padding.json"))
 # Verified text extents for code files missed by the three-return heuristic.
 # file099: one debug stage/level selector, 0x544 bytes plus 0xC alignment;
 # the remainder is pointer tables and strings, not instructions.
@@ -25,6 +30,13 @@ TEXT_ENDS = {"file099": 0x550}
 def c_lines(seg, start, vram, end):
     starts = SPLITS.get(seg, [start])
     out = []
+    lead = LEAD_PADDING.get(seg, 0)
+    if lead:
+        assert lead > 0 and lead % 16 == 0 and starts[0] == start + lead, "lead padding must end at the first split: " + seg
+        assert img[start:start + lead] == b"\0" * lead, "nonzero lead padding: " + seg
+        out.append("      - [0x%X, pad]" % start)
+    else:
+        assert starts[0] == start, "first split of %s is not its start" % seg
     for i, o in enumerate(starts):
         unit = "%s/%08X" % (seg, vram + o - start)
         out.append("      - [0x%X, c, %s]" % (o, unit))
@@ -35,7 +47,7 @@ def c_lines(seg, start, vram, end):
             assert img[stop - pad:stop] == b"\0" * pad, "nonzero text padding: " + unit
             out.append("      - [0x%X, pad]" % (stop - pad))
     return out
-head = head.replace("      - {MAIN_C}", "\n".join(c_lines("main", 0x1060, 0x80000460, 0x35D20)))
+head = head.replace("      - {MAIN_C}", "\n".join(c_lines("main", 0x1060, 0x80000460, 0x35DA0)))
 # Library writable sections have real original storage, just like drvrnew's
 # parameter arrays and sptask's tmp_task. Do not append a second copy of them
 # to the generic main data/BSS spans. Addresses are constrained by the compiled
@@ -48,7 +60,7 @@ for unit, entry in LIBRARY.items():
         assert unit.startswith('main/') and section in ('.data', '.bss')
         address, size = (int(value, 16) for value in span)
         (data_spans if section == '.data' else bss_spans).append((address, size, unit))
-main_data, cursor = [], 0x80035120
+main_data, cursor = [], 0x800351A0
 for address, size, unit in sorted(data_spans):
     assert cursor <= address and address % 16 == size % 16 == 0
     if cursor < address:

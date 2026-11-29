@@ -1,4 +1,5 @@
-#include "context.h"
+#include "common.h"
+
 
 typedef struct func_8038CFF4_StructE {
     u8 pad0[4];
@@ -74,7 +75,6 @@ typedef struct func_8038CFF4_StructV {
     u8 pad0[0x2C];
     struct func_8038CFF4_StructW *unk2C;
 } func_8038CFF4_StructV;
-
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
@@ -98,7 +98,9 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
     func_8038CFF4_StructE *e1;
     func_8038CFF4_StructE *e2;
     void *v;
-    u8 pad[12];
+    f32 x;
+    f32 y;
+    f32 z;
     f32 f;
     f32 g;
 
@@ -168,7 +170,10 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
                     g = func_8001EAD0((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
                     {
                         func_8038CFF4_StructW *p = ((func_8038CFF4_StructV *)v)->unk2C;
-                        if (func_8010843C(p->unk4, p->unk8, p->unkC, f * 40.0f + p->unk4, p->unk8, g * 40.0f + p->unkC) != 0) {
+                        x = p->unk4;
+                        y = p->unk8;
+                        z = p->unkC;
+                        if (func_8010843C(x, y, z, f * 40.0f + x, y, g * 40.0f + z) != 0) {
                             sp4E = (s16)((s16)(func_80228C20(arg0) + sp4C + 0x800) & 0x1FFF);
                         } else {
                             sp4E = (s16)((s16)(func_80228C20(arg0) + sp4C + 0x1000) & 0x1FFF);

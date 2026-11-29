@@ -1128,14 +1128,34 @@ extern void func_80006214();
 extern void func_8012C89C();
 extern void func_8012D918();
 
+#undef D_80164F40
+#undef func_80005E44
+#undef func_80006214
+#undef func_8012C89C
+#undef func_8012D918
+#define D_80164F40 D_80164F40__func_803828BC_7849a7bd
+#define func_803828BC_StructA func_803828BC_StructA__func_803828BC_7849a7bd
+#define func_803828BC_StructIn func_803828BC_StructIn__func_803828BC_7849a7bd
+#define func_803828BC_StructOut func_803828BC_StructOut__func_803828BC_7849a7bd
+#define func_803828BC_StructV func_803828BC_StructV__func_803828BC_7849a7bd
+
+extern u8 D_80164F40[];
+struct func_803828BC_StructV { s32 a, b, c, d; };
+struct func_803828BC_StructLocal { s32 address; struct func_803828BC_StructV config; };
+struct func_803828BC_StructIn {
+    u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[0x2]; s16 unk12; s16 unk14;
+    f32 scale[3]; s32 unk24; u8 pad2[0x8]; s32 unk30; u8 pad3[0x14];
+    u8 unk48; u8 unk49; u8 unk4A; u8 unk4B; u8 unk4C; u8 unk4D; u8 unk4E;
+};
+struct func_803828BC_StructOut { u8 pad0[0x30]; struct func_803828BC_StructIn *unk30; };
+struct func_803828BC_StructA { u8 pad0[0x94]; f32 unk94; f32 unk98; f32 unk9C; };
 void func_803828BC(struct func_803828BC_StructA *arg0, struct func_803828BC_StructOut **arg1)
 {
-  struct func_803828BC_StructV sp30;
-  s32 slot[1];
-  sp30 = *(struct func_803828BC_StructV *)D_80164F40;
-  sp30.b = 0x80000300;
-  func_80005E44(arg0, &sp30);
-  func_80005E44(arg0, &sp30);
+  struct func_803828BC_StructLocal local;
+  local.config = *(struct func_803828BC_StructV *)D_80164F40;
+  local.config.b = 0x80000300;
+  func_80005E44(arg0, &local.config);
+  func_80005E44(arg0, &local.config);
   func_80006214(arg0);
   func_8012C89C(arg0, 0, 3, 2);
   func_8012D918(arg0, 1, 0, 0, 0);
@@ -1155,11 +1175,11 @@ void func_803828BC(struct func_803828BC_StructA *arg0, struct func_803828BC_Stru
   arg1[0]->unk30->unk4C = 0;
   arg1[0]->unk30->unk4D = 0x64;
   ((struct func_803828BC_StructOut **)(void *)arg1)[0]->unk30->unk4E = 0xFF;
-  slot[0] = ((s32) D_80388E98) | 0x40000000;
+  local.address = ((s32) D_80388E98) | 0x40000000;
   func_8012C89C(arg0, 1, 0x4B5, 0);
   func_8012D918(arg0, 0x4B5, 1, 1, 0);
   arg1[1]->unk30->unk24 = 0x300;
-  ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->unk30 = slot[0];
+  ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->unk30 = local.address;
   arg1[1]->unk30->unk4 = arg0->unk94;
   arg1[1]->unk30->unk8 = arg0->unk98;
   arg1[1]->unk30->unkC = arg0->unk9C;
@@ -1175,6 +1195,16 @@ void func_803828BC(struct func_803828BC_StructA *arg0, struct func_803828BC_Stru
   ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->unk4D = 0x64;
   ((struct func_803828BC_StructOut **)(void *)arg1)[1]->unk30->unk4E = 0xFF;
 }
+#undef D_80164F40
+#undef func_803828BC_StructA
+#undef func_803828BC_StructIn
+#undef func_803828BC_StructOut
+#undef func_803828BC_StructV
+#define D_80164F40 D_80164F40__func_803828BC
+#define func_80005E44 func_80005E44__func_803828BC
+#define func_80006214 func_80006214__func_803828BC
+#define func_8012C89C func_8012C89C__func_803828BC
+#define func_8012D918 func_8012D918__func_803828BC
 #undef D_80164F40
 #undef func_80005E44
 #undef func_80006214
@@ -1338,19 +1368,28 @@ struct func_80383098_Struct {
     f32 unk9C;
 };
 
+#define func_80383098_Struct func_80383098_Struct__func_80383098
+
+struct func_80383098_Struct {
+    u8 pad0[0x3C];
+    u16 unk3C;
+    u8 pad1[0x56];
+    f32 unk94;
+    f32 unk98;
+    f32 unk9C;
+};
+
 void func_80383098(struct func_80383098_Struct *arg0, s32 arg1) {
     s32 sp64;
-    u8 pad[4];
-    s32 sp5C;
 
     sp64 = arg0->unk3C;
     arg0->unk3C++;
-    sp5C = func_8012C6B4(0xC8);
-    func_80129FB8((f32) (((f64) (sp5C - 0x64) / 100.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) (func_8012C6B4(0xC8) - 0x64) / 100.0) + (f64) arg0->unk9C), 0.0f, (0.4000000059604645f), 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x82, -4, (0.03999999910593033f), 4, 0);
+    func_80129FB8((f32) (((f64) (func_8012C6B4(0xC8) - 0x64) / 100.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) (func_8012C6B4(0xC8) - 0x64) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.400000006f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x82, -4, 0.0399999991f, 4, 0);
     if (sp64 >= 0xA) {
         func_80005700(arg0);
     }
 }
+#undef func_80383098_Struct
 
 
 struct func_803831D0_Struct { u8 pad0[0x3C]; u16 unk3C; };
@@ -1365,25 +1404,49 @@ extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32
 
 #define T (D_801BBCD0->unk2C)
 
+#undef T
+#define D_801BBCD0 D_801BBCD0__func_803831D0
+#define func_803831D0_Struct func_803831D0_Struct__func_803831D0
+#define func_803831D0_Struct2 func_803831D0_Struct2__func_803831D0
+#define func_803831D0_Struct3 func_803831D0_Struct3__func_803831D0
+#define T (D_801BBCD0->unk2C)
+
+
+struct func_803831D0_Struct { u8 pad0[0x3C]; u16 unk3C; };
+struct func_803831D0_Struct2 { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
+struct func_803831D0_Struct3 { u8 pad0[0x2C]; struct func_803831D0_Struct2 *unk2C; };
+extern struct func_803831D0_Struct3 *D_801BBCD0;
+
+
+#define T (D_801BBCD0->unk2C)
+
 void func_803831D0(struct func_803831D0_Struct *arg0, s32 arg1) {
     s32 sp6C;
-    s32 pad;
+    s32 sp68;
     s32 sp64;
     s32 sp60;
 
     sp6C = arg0->unk3C++;
     sp60 = func_8012C6B4(0x258);
     sp64 = func_8012C6B4(0x258);
-    D_80129FB8((sp60 - 0x12C) / 100.0 + T->unk4, T->unk8 + 2.0f, (sp64 - 0x12C) / 100.0 + T->unkC, 0.0f, (0.6000000238418579f), 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x82, -4, func_8012C6B4(0x14) / (1000.0) + (0.04), 4, 0);
+    sp68 = func_8012C6B4(0x14);
+    D_80129FB8((sp60 - 0x12C) / 100.0 + T->unk4, T->unk8 + 2.0f, (sp64 - 0x12C) / 100.0 + T->unkC, 0.0f, 0.600000024f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x82, -4, sp68 / 1000.0 + 0.04, 4, 0);
     if ((sp6C < 5) && !(sp6C % 2)) {
         sp60 = func_8012C6B4(0x320);
         sp64 = func_8012C6B4(0x4B0);
-        D_80129FB8((sp60 - 0x190) / 100.0 + T->unk4, (sp64 - 0x258) / 100.0 + T->unk8 + 12.0, (func_8012C6B4(0x320) - 0x190) / 100.0 + T->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x7A, 0, 0xB2, 0x14, 0, 0x64, -6, (0.15000000596046448f), 3, 0);
+        sp68 = func_8012C6B4(0x320);
+        D_80129FB8((sp60 - 0x190) / 100.0 + T->unk4, (sp64 - 0x258) / 100.0 + T->unk8 + 12.0, (sp68 - 0x190) / 100.0 + T->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x7A, 0, 0xB2, 0x14, 0, 0x64, -6, 0.150000006f, 3, 0);
     }
     if (sp6C >= 0xF) {
         func_80005700(arg0);
     }
 }
+#undef T
+#undef D_801BBCD0
+#undef func_803831D0_Struct
+#undef func_803831D0_Struct2
+#undef func_803831D0_Struct3
+#define T (D_801BBCD0->unk2C)
 
 
 struct func_80383490_StructArg0 {
@@ -1438,24 +1501,32 @@ extern f32 D_80389B80;
 extern f32 D_80389B84;
 extern f32 D_80389B88;
 
-void func_80383530(struct func_80383530_Struct *arg0, s32 arg1) {
-    s32 sp6C;
-    u8 pad[8];
-    s32 sp60;
-    s32 sp5C;
+#define func_80383530_Struct func_80383530_Struct__func_80383530
 
-    sp6C = arg0->unk3C++;
-    sp5C = func_8012C6B4(0x578);
-    sp60 = func_8012C6B4(0x578);
-    func_80129FB8((f32) (((f64) (sp5C - 0x2BC) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp60 - 0x2BC) / 100.0) + (f64) (arg0->unk98 + 7.0f)), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x84, 0, 0x94, 0x14, 0, 0x64, -4, (0.07999999821186066f), 4, 0);
-    if (sp6C == 0) {
-        func_80129FB8(arg0->unk94, arg0->unk98 + 10.0f, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x84, 0, 0x94, 0x14, 0, 0xF0, -4, (0.699999988079071f), 3, 0);
-        func_80129FB8(arg0->unk94, arg0->unk98 + 15.0f, arg0->unk9C, 0.0f, (0.800000011920929f), 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xC8, -2, 0.5f, 2, 0);
+struct func_80383530_Struct {
+    u8 pad0[0x3C];
+    u16 unk3C;
+    u8 pad1[0x56];
+    f32 unk94;
+    f32 unk98;
+    f32 unk9C;
+};
+
+void func_80383530(void *arg0, s32 arg1) {
+    s32 timer;
+    struct func_80383530_Struct *obj = arg0;
+
+    timer = obj->unk3C++;
+    func_80129FB8((f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk94), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) (obj->unk98 + 7.0f)), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x84, 0, 0x94, 0x14, 0, 0x64, -4, 0.0799999982f, 4, 0);
+    if (timer == 0) {
+        func_80129FB8(obj->unk94, obj->unk98 + 10.0f, obj->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x84, 0, 0x94, 0x14, 0, 0xF0, -4, 0.699999988f, 3, 0);
+        func_80129FB8(obj->unk94, obj->unk98 + 15.0f, obj->unk9C, 0.0f, 0.800000012f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xC8, -2, 0.5f, 2, 0);
     }
-    if (sp6C >= 5) {
-        func_80005700(arg0);
+    if (timer >= 5) {
+        func_80005700(obj);
     }
 }
+#undef func_80383530_Struct
 
 
 
@@ -1703,10 +1774,58 @@ extern f32 D_80389BD0;
 extern f64 D_80389BD8;
 extern f64 D_80389BE0;
 
+#undef D_80380F94
+#undef D_80389BD0
+#undef D_80389BD8
+#undef D_80389BE0
+#undef func_8001EAD0
+#define D_80380F94 D_80380F94__func_803841EC_62857c40
+#define func_8001EAD0 func_8001EAD0__func_803841EC_62857c40
+#define func_803841EC_StructA func_803841EC_StructA__func_803841EC_62857c40
+#define func_803841EC_StructIn func_803841EC_StructIn__func_803841EC_62857c40
+#define func_803841EC_StructOut func_803841EC_StructOut__func_803841EC_62857c40
+
+extern f32 func_8001EAD0(s16);
+
+
+struct func_803841EC_StructIn {
+    u8 pad0[0x18];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    u8 pad1[0xC];
+    u32 unk30;
+    u8 pad2[0x14];
+    u8 unk48;
+    u8 unk49;
+    u8 unk4A;
+    u8 unk4B;
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+};
+struct func_803841EC_StructOut {
+    u8 pad0[0x30];
+    struct func_803841EC_StructIn *unk30;
+};
+struct func_803841EC_StructA {
+    u8 pad0[0x3C];
+    u16 unk3C;
+    u8 pad1[0x56];
+    f32 unk94;
+    f32 unk98;
+    f32 unk9C;
+    u8 pad2[0x6];
+    u16 unkA6;
+    u8 unkA8;
+};
+extern void D_80380F94(f32, f32, f32, f32, f32, f32, s32);
+
 void func_803841EC(struct func_803841EC_StructA *arg0, struct func_803841EC_StructOut **arg1) {
-    f32 sp3C;
-    s32 pad[2];
-    f32 sp30;
+    f32 angle;
+    f32 cosine;
+    s32 random;
+    f32 sine;
 
     (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
     (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
@@ -1715,10 +1834,12 @@ void func_803841EC(struct func_803841EC_StructA *arg0, struct func_803841EC_Stru
     (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
     if (!(arg0->unkA6++ & 0xF)) {
-        sp3C = func_8012C6B4(0x2000);
-        sp30 = func_8001EAD0((s16)sp3C);
-        D_80380F94((f32)(2.0 * sp30 + arg0->unk94), arg0->unk98,
-                   (f32)(2.0 * func_8001EB64((s16)sp3C) + arg0->unk9C), 0.0f, 0.3f, 0.0f, 5);
+        random = func_8012C6B4(0x2000);
+        angle = random;
+        sine = func_8001EAD0((s16)angle);
+        cosine = func_8001EB64((s16)angle);
+        D_80380F94((f32)(2.0 * sine + arg0->unk94), arg0->unk98,
+                   (f32)(2.0 * cosine + arg0->unk9C), 0.0f, 0.3f, 0.0f, 5);
     }
     if (func_80133A24(0x131) == 0) {
         (*arg1)->unk30->unk4B += 8;
@@ -1754,6 +1875,16 @@ void func_803841EC(struct func_803841EC_StructA *arg0, struct func_803841EC_Stru
         break;
     }
 }
+#undef D_80380F94
+#undef func_8001EAD0
+#undef func_803841EC_StructA
+#undef func_803841EC_StructIn
+#undef func_803841EC_StructOut
+#define D_80380F94 D_80380F94__func_803841EC
+#define D_80389BD0 D_80389BD0__func_803841EC
+#define D_80389BD8 D_80389BD8__func_803841EC
+#define D_80389BE0 D_80389BE0__func_803841EC
+#define func_8001EAD0 func_8001EAD0__func_803841EC
 #undef D_80380F94
 #undef D_80389BD0
 #undef D_80389BD8
@@ -1978,9 +2109,20 @@ struct func_80384E5C_Struct {
     f32 unk9C;
 };
 
+#define func_80384E5C_Struct func_80384E5C_Struct__func_80384E5C
+
+struct func_80384E5C_Struct {
+    u8 pad0[0x3C];
+    u16 unk3C;
+    u8 pad1[0x54];
+    f32 unk94;
+    f32 unk98;
+    f32 unk9C;
+};
+
 void func_80384E5C(struct func_80384E5C_Struct *arg0, s32 arg1) {
     s32 sp7C;
-    u8 pad[4];
+    s32 sp78;
     s32 sp74;
     s32 sp70;
     s32 sp6C;
@@ -1990,16 +2132,19 @@ void func_80384E5C(struct func_80384E5C_Struct *arg0, s32 arg1) {
         sp6C = func_8012C6B4(0xC8);
         sp70 = func_8012C6B4(0xC8);
         sp74 = func_8012C6B4(0xC8);
-        func_80129FB8((f32) (((f64) (sp6C - 0x64) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp70 - 0x64) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp74 - 0x64) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0x78, -6, (f32) (((f64) func_8012C6B4(0x28) / (1000.0)) + (0.12)), 1, 0);
+        sp78 = func_8012C6B4(0x28);
+        func_80129FB8((f32) (((f64) (sp6C - 0x64) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp70 - 0x64) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp74 - 0x64) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0, 0x78, -6, (f32) (((f64) sp78 / 1000.0) + 0.12), 1, 0);
     }
     if (sp7C == 1) {
         sp6C = func_8012C6B4(0xC8);
         sp70 = func_8012C6B4(0xC8);
         sp74 = func_8012C6B4(0xC8);
-        func_80129FB8((f32) (((f64) (sp6C - 0x64) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp70 - 0x64) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp74 - 0x64) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x64, -6, (f32) (((f64) func_8012C6B4(0x28) / (1000.0)) + (0.04)), 5, 0);
+        sp78 = func_8012C6B4(0x28);
+        func_80129FB8((f32) (((f64) (sp6C - 0x64) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp70 - 0x64) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp74 - 0x64) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x64, -6, (f32) (((f64) sp78 / 1000.0) + 0.04), 5, 0);
         func_80005700(arg0);
     }
 }
+#undef func_80384E5C_Struct
 
 
 #define func_8001EAD0 func_8001EAD0__func_80385114
@@ -2190,43 +2335,63 @@ typedef struct func_80385D08_Struct {
     f32 unk9C;
 } func_80385D08_Struct;
 
-void func_80385D08(func_80385D08_Struct *arg0, s32 arg1) {
-    s32 sp8C;
-    u8 pad[8];
-    s32 sp80;
-    s32 sp7C;
-    s32 sp78;
-    s32 sp74;
-    s32 sp70;
-    s32 sp6C;
+#undef func_80380F94
+#define func_80380F94 func_80380F94__func_80385D08
+#define func_80385D08_Struct func_80385D08_Struct__func_80385D08
+s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
-    sp8C = arg0->unk3C;
+typedef struct func_80385D08_Struct {
+    u8 pad0[0x3C];
+    u16 unk3C;
+    u8 pad1[0x56];
+    f32 unk94;
+    f32 unk98;
+    f32 unk9C;
+} func_80385D08_Struct;
+
+void func_80385D08(func_80385D08_Struct *arg0, s32 arg1) {
+    s32 timer;
+    s32 rand8;
+    s32 rand7;
+    s32 rand6;
+    s32 rand5;
+    s32 rand4;
+    s32 rand3;
+    s32 rand2;
+    s32 rand1;
+
+    timer = arg0->unk3C;
     arg0->unk3C = arg0->unk3C + 1;
-    sp6C = func_8012C6B4(0x3E8);
-    sp70 = func_8012C6B4(0x3E8);
-    sp74 = func_8012C6B4(0x3E8);
-    sp78 = func_8012C6B4(0x3C);
-    sp7C = func_8012C6B4(0x28);
-    sp80 = func_8012C6B4(0x28);
-    func_80129FB8((f32) (((f64) (sp6C - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp70 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp74 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, sp78 + 0x14, sp7C + 0xD7, sp80 + 0x76, 0xA0, -4, (f32) (((f64) func_8012C6B4(0x28) / (1000.0)) + (0.06)), 0x10, 0);
-    if (!(sp8C % 2)) {
-        sp70 = func_8012C6B4(0x3E8);
-        sp74 = func_8012C6B4(0x3E8);
-        sp78 = func_8012C6B4(0x3E8);
-        sp7C = func_8012C6B4(0x28);
-        sp80 = func_8012C6B4(0x28);
-        func_80129FB8((f32) (((f64) (sp70 - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp74 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp78 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, sp7C + 0x8E, 0, 0x94, sp80, 0, 0x78, -4, (f32) (((f64) func_8012C6B4(0x14) / (1000.0)) + (0.045)), 5, 0);
+    rand1 = func_8012C6B4(0x3E8);
+    rand2 = func_8012C6B4(0x3E8);
+    rand3 = func_8012C6B4(0x3E8);
+    rand4 = func_8012C6B4(0x3C);
+    rand5 = func_8012C6B4(0x28);
+    rand6 = func_8012C6B4(0x28);
+    rand7 = func_8012C6B4(0x28);
+    func_80129FB8((f32) (((f64) (rand1 - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (rand2 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (rand3 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, rand4 + 0x14, rand5 + 0xD7, rand6 + 0x76, 0xA0, -4, (f32) (((f64) rand7 / 1000.0) + 0.06), 0x10, 0);
+    if (!(timer % 2)) {
+        rand2 = func_8012C6B4(0x3E8);
+        rand3 = func_8012C6B4(0x3E8);
+        rand4 = func_8012C6B4(0x3E8);
+        rand5 = func_8012C6B4(0x28);
+        rand6 = func_8012C6B4(0x28);
+        rand8 = func_8012C6B4(0x14);
+        func_80129FB8((f32) (((f64) (rand2 - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (rand3 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (rand4 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, rand5 + 0x8E, 0, 0x94, rand6, 0, 0x78, -4, (f32) (((f64) rand8 / 1000.0) + 0.045), 5, 0);
     }
-    if (!(sp8C % 4)) {
+    if (!(timer % 4)) {
         func_80380F94(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x15);
     }
-    if (sp8C == 0) {
+    if (timer == 0) {
         func_80380F94(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
     }
-    if (sp8C == 0xA) {
+    if (timer == 0xA) {
         func_80005700(arg0);
     }
 }
+#undef func_80380F94
+#undef func_80385D08_Struct
+#define func_80380F94 func_80380F94__merge_frozen
 
 
 extern f64 D_80389CC8;
@@ -2234,43 +2399,42 @@ extern f64 D_80389CD0;
 extern f64 D_80389CD8;
 extern f64 D_80389CE0;
 
-void func_80386094(struct func_803837A8_StructArg0 *arg0, s32 arg1) {
-    s32 sp8C;
-    u8 pad[8];
-    s32 sp80;
-    s32 sp7C;
-    s32 sp78;
-    s32 sp74;
-    s32 sp70;
-    s32 sp6C;
+#undef func_80380F94
+#define func_80380F94 func_80380F94__func_80386094
+#define func_803837A8_StructArg0 func_803837A8_StructArg0__func_80386094
+s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+struct func_803837A8_StructArg0 {
+    u8 pad0[0x3C];
+    u16 unk3C;
+    u8 pad1[0x94 - 0x3E];
+    f32 unk94;
+    f32 unk98;
+    f32 unk9C;
+};
 
-    sp8C = arg0->unk3C;
-    arg0->unk3C = arg0->unk3C + 1;
-    sp6C = func_8012C6B4(0x578);
-    sp70 = func_8012C6B4(0x578);
-    sp74 = func_8012C6B4(0x578);
-    sp78 = func_8012C6B4(0x3C);
-    sp7C = func_8012C6B4(0x28);
-    sp80 = func_8012C6B4(0x28);
-    func_80129FB8((f32) (((f64) (sp6C - 0x2BC) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp70 - 0x2BC) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp74 - 0x2BC) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, sp78 + 0x14, sp7C + 0xD7, sp80 + 0x76, 0xA0, -4, (f32) (((f64) func_8012C6B4(0x3C) / (1000.0)) + (0.08)), 0x10, 0);
-    if (!(sp8C % 2)) {
-        sp70 = func_8012C6B4(0x578);
-        sp74 = func_8012C6B4(0x578);
-        sp78 = func_8012C6B4(0x578);
-        sp7C = func_8012C6B4(0x28);
-        sp80 = func_8012C6B4(0x28);
-        func_80129FB8((f32) (((f64) (sp70 - 0x2BC) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp74 - 0x2BC) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp78 - 0x2BC) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, sp7C + 0x8E, 0, 0x94, sp80, 0, 0x78, -4, (f32) (((f64) func_8012C6B4(0x28) / (1000.0)) + (0.055)), 5, 0);
+void func_80386094(void *arg0, s32 arg1) {
+    s32 timer;
+    struct func_803837A8_StructArg0 *obj = arg0;
+
+    timer = obj->unk3C;
+    obj->unk3C = obj->unk3C + 1;
+    func_80129FB8((f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk94), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk98), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, func_8012C6B4(0x3C) + 0x14, func_8012C6B4(0x28) + 0xD7, func_8012C6B4(0x28) + 0x76, 0xA0, -4, (f32) (((f64) func_8012C6B4(0x3C) / 1000.0) + 0.08), 0x10, 0);
+    if (!(timer % 2)) {
+        func_80129FB8((f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk94), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk98), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, func_8012C6B4(0x28) + 0x8E, 0, 0x94, func_8012C6B4(0x28), 0, 0x78, -4, (f32) (((f64) func_8012C6B4(0x28) / 1000.0) + 0.055), 5, 0);
     }
-    if (!(sp8C % 4)) {
-        func_80380F94(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x15);
+    if (!(timer % 4)) {
+        func_80380F94(obj->unk94, obj->unk98, *(s32 *)&obj->unk9C, 0.0f, 0.0f, 0.0f, 0x15);
     }
-    if (sp8C == 0) {
-        func_80380F94(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
+    if (timer == 0) {
+        func_80380F94(obj->unk94, obj->unk98, *(s32 *)&obj->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
     }
-    if (sp8C == 0xA) {
-        func_80005700(arg0);
+    if (timer == 0xA) {
+        func_80005700(obj);
     }
 }
+#undef func_80380F94
+#undef func_803837A8_StructArg0
+#define func_80380F94 func_80380F94__merge_frozen
 
 
 struct func_80386420_StructInner {
@@ -2845,36 +3009,38 @@ typedef struct func_80387230_Struct {
     f32 unk9C;
 } func_80387230_Struct;
 
+#define func_80387230_Struct func_80387230_Struct__func_80387230
+
+typedef struct func_80387230_Struct {
+    u8 pad0[0x3C];
+    u16 unk3C;
+    u8 pad1[0x94 - 0x3E];
+    f32 unk94;
+    f32 unk98;
+    f32 unk9C;
+} func_80387230_Struct;
+
 void func_80387230(func_80387230_Struct *arg0, s32 arg1) {
     s32 sp84;
-    u8 pad[12];
-    s32 sp74;
-    s32 sp70;
-    s32 sp6C;
-    s32 sp68;
-    s32 sp64;
+    s32 range;
+    s32 half;
 
     sp84 = arg0->unk3C++;
     if (!(sp84 % 2)) {
-        sp64 = func_8012C6B4(0x3E8);
-        sp68 = func_8012C6B4(0x3E8);
-        sp6C = func_8012C6B4(0x3E8);
-        sp70 = func_8012C6B4(0x28);
-        sp74 = func_8012C6B4(0x28);
-        func_80129FB8((f32) (((f64) (sp64 - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp68 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp6C - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, sp70 + 0x8E, 0, 0x94, sp74, 0, 0xB4, -4, (f32) (((f64) func_8012C6B4(0x14) / (1000.0)) + (0.02)), 0xD, 0);
+        range = 1000;
+        half = range / 2;
+        func_80129FB8((f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, func_8012C6B4(0x28) + 0x8E, 0, 0x94, func_8012C6B4(0x28), 0, 0xB4, -4, (f32) (((f64) func_8012C6B4(0x14) / 1000.0) + 0.02), 0xD, 0);
     }
     if (!(sp84 % 4)) {
-        sp64 = func_8012C6B4(0x320);
-        sp68 = func_8012C6B4(0x320);
-        sp6C = func_8012C6B4(0x320);
-        sp70 = func_8012C6B4(0x28);
-        sp74 = func_8012C6B4(0x28);
-        func_80129FB8((f32) (((f64) (sp64 - 0x190) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp68 - 0x190) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp6C - 0x190) / 100.0) + (f64) arg0->unk9C), 0.0f, (0.20000000298023224f), 0.0f, 0.0f, 0xFF, sp70 + 0x8E, 0, 0x94, sp74, 0, 0xB4, -4, (f32) (((f64) func_8012C6B4(0x28) / (1000.0)) + (0.05)), 0xD, 0);
+        range = 800;
+        half = range / 2;
+        func_80129FB8((f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.200000003f, 0.0f, 0.0f, 0xFF, func_8012C6B4(0x28) + 0x8E, 0, 0x94, func_8012C6B4(0x28), 0, 0xB4, -4, (f32) (((f64) func_8012C6B4(0x28) / 1000.0) + 0.05), 0xD, 0);
     }
     if (sp84 >= 5) {
         func_80005700(arg0);
     }
 }
+#undef func_80387230_Struct
 
 
 struct func_8038755C_Struct {
@@ -2886,15 +3052,23 @@ struct func_8038755C_Struct {
     f32 unk9C;
 };
 
+#define func_8038755C_Struct func_8038755C_Struct__func_8038755C
+
+struct func_8038755C_Struct {
+    u8 pad0[0x3C];
+    u16 unk3C;
+    u8 pad1[0x54];
+    f32 unk94;
+    f32 unk98;
+    f32 unk9C;
+};
 void func_8038755C(struct func_8038755C_Struct *arg0, s32 arg1) {
-    s32 sp8C[1];
-    s32 t;
+    s32 timer;
     s16 j;
     s32 i;
 
-    sp8C[0] = t = arg0->unk3C;
-    arg0->unk3C = t + 1;
-    if (sp8C[0] == 0) {
+    timer = arg0->unk3C++;
+    if (timer == 0) {
         i = 0;
         do {
             j = i;
@@ -2902,11 +3076,12 @@ void func_8038755C(struct func_8038755C_Struct *arg0, s32 arg1) {
             i += 0x2AA;
         } while (i != 0x22A2);
     }
-    if (sp8C[0] >= 4) {
+    if (timer >= 4) {
         func_80129FB8(arg0->unk94, arg0->unk98 + 3.0f, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.029999999329447746f, 0xFF, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0x64, -4, 0.10000000149011612f, 0xC, 0);
         func_80005700(arg0);
     }
 }
+#undef func_8038755C_Struct
 
 
 struct func_80387764_In {

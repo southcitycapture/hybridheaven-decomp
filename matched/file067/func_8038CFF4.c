@@ -6,6 +6,7 @@ typedef struct func_8038DA54_G {
     u8 unk1031;
 } func_8038DA54_G;
 extern func_8038DA54_G D_801BBBF0;
+
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -88,7 +89,6 @@ extern struct func_8038CFF4_Mov D_801BBCAC;
 
 #define G ((struct func_8038CFF4_G *)&D_801BBBF0)
 #define P ((struct func_8038CFF4_Pl *)var_a1)
-#define Q ((struct func_8038CFF4_Pl *)var_t2)
 
 void func_8038CFF4(struct func_8038CFF4_Self *arg0, s32 arg1) {
     s16 sp46;
@@ -120,7 +120,7 @@ void func_8038CFF4(struct func_8038CFF4_Self *arg0, s32 arg1) {
                     arg0->unk92 = 1;
                     return;
                 }
-                if (Q->b4 != 0 || Q->b1 == 2) {
+                if (((struct func_8038CFF4_Pl *)var_t2)->b4 != 0 || ((struct func_8038CFF4_Pl *)var_t2)->b1 == 2) {
                     if (P->unk6 >= 0x64) {
                         sp40->unk4 = 0x8000;
                     }

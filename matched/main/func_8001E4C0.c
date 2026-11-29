@@ -1,14 +1,6 @@
-#include "context.h"
-
-typedef struct func_8001E4C0_StructDraw {
-    u8 pad[8];
-    u16 flags;
-    u8 padA[2];
-    void *data;
-} func_8001E4C0_StructDraw;
-extern func_8001E4C0_StructDraw D_800448F4;
-extern void func_80116E80(s32, void *, void *);
-
+#include "common.h"
+extern void func_800058DC(s32, void (*)(void));
+extern void func_80005E44(s32, void *);
 typedef struct func_8001E4C0_StructState {
     u8 pad[0x154];
     u16 unk154;
@@ -23,9 +15,39 @@ typedef struct func_8001E4C0_StructState {
     s32 unk160;
     u8 unk164;
 } func_8001E4C0_StructState;
+struct func_8001E87C_Sub {
+    u8 pad[0xB];
+    s8 unkB;
+    u8 pad2[4];
+    s16 unk10;
+};
+struct func_8001E87C_Struct {
+    u8 pad[0x22];
+    u8 unk22;
+    u8 pad2[0xD];
+    struct func_8001E87C_Sub *unk30;
+};
+extern void func_8001E768(void *arg0, struct func_8001E87C_Struct **arg1);
+struct func_8001EA48_Struct {
+    u8 pad[0x156];
+    s16 unk156;
+    u8 pad2[0x15D - 0x158];
+    u8 unk15D;
+};
+extern s32 func_801302CC();
+
+
+typedef struct func_8001E4C0_StructDraw {
+    u8 pad[8];
+    u16 flags;
+    u8 padA[2];
+    void *data;
+} func_8001E4C0_StructDraw;
+extern func_8001E4C0_StructDraw D_800448F4;
+extern void func_80116E80(s32, void *, void *);
+
 struct func_8001E87C_Struct;
 extern struct func_8001EA48_Struct D_801BBBF0;
-void func_8001E768(void *arg0, struct func_8001E87C_Struct **arg1);
 void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1);
 void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1);
 #define S4C0 (*(func_8001E4C0_StructState *)&D_801BBBF0)
@@ -54,8 +76,8 @@ typedef struct func_8001E4C0_Bits {
 void func_8001E4C0(s32 arg0, s32 arg1) {
     func_8001E4C0_StructRect rect;
     s32 var_v0;
-    s32 mode;
     s32 state;
+    s32 mode;
 
     sp2C = 0;
     sp2E = 0;
@@ -77,9 +99,10 @@ void func_8001E4C0(s32 arg0, s32 arg1) {
     }
     sp3E = 0;
     D_800448F4.data = &sp2C;
-    if (S4C0.unk15E) D_800448F4.flags = 128;
+    mode = S4C0.unk15E;
+    if (mode) D_800448F4.flags = 128;
     else D_800448F4.flags = 4;
-    if (S4C0.unk15E) var_v0 = 128;
+    if (mode) var_v0 = 128;
     else var_v0 = 4;
     func_80116E80(var_v0 & 0xFFFF, &D_800448F4, &D_801BBBF0);
     func_80005E44(arg0, &D_800448F4);
@@ -100,14 +123,3 @@ void func_8001E4C0(s32 arg0, s32 arg1) {
     }
     func_800058DC(arg0, (void (*)(void))func_8001E66C);
 }
-#undef S4C0
-#undef sp2C
-#undef sp2E
-#undef sp30
-#undef sp32
-#undef sp34
-#undef sp35
-#undef sp36
-#undef sp37
-#undef sp3C
-#undef sp3E

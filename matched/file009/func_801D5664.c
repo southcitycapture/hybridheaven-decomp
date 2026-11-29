@@ -1,5 +1,14 @@
-#include "context.h"
-
+#include "common.h"
+extern void func_800058DC(void *arg0, s32 arg1);
+#define func_801CD5E0 D_801CD5E0
+#define func_801CD728 D_801CD728
+void func_801CD878(void *arg0, void **arg1);
+typedef struct func_801CE5B0_Struct {
+    u8 pad[0x94];
+    u8 unk94;
+} func_801CE5B0_Struct;
+void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
+extern void func_801CE898();
 typedef struct func_801D5664_StructC {
     u8 pad0[0x4C];
     u16 unk4C;
@@ -8,7 +17,16 @@ typedef struct func_801D5664_StructC {
     f32 unk70;
     f32 unk74;
 } func_801D5664_StructC;
-
+typedef struct func_801D5664_Struct {
+    u8 pad0[0xC];
+    func_801D5664_StructC *unkC;
+    u8 pad10[0x50];
+    f32 unk60;
+    u8 pad64[0x2C];
+    u16 unk90;
+    u16 unk92;
+    u8 unk94;
+} func_801D5664_Struct;
 typedef struct func_801D5664_StructObj {
     u8 pad0[4];
     f32 unk4;
@@ -22,16 +40,6 @@ typedef struct func_801D5664_StructObj {
     f32 unk20;
 } func_801D5664_StructObj;
 
-typedef struct func_801D5664_Struct {
-    u8 pad0[0xC];
-    func_801D5664_StructC *unkC;
-    u8 pad10[0x50];
-    f32 unk60;
-    u8 pad64[0x2C];
-    u16 unk90;
-    u16 unk92;
-    u8 unk94;
-} func_801D5664_Struct;
 
 extern u8 D_801BCC21;
 extern void D_801CD5E0(void *, void *, f32);
@@ -41,7 +49,6 @@ extern void D_801CD728(void *, void *, f32);
 
 void func_801D5664(func_801D5664_Struct *arg0, func_801D5664_StructObj **arg1) {
     f32 t;
-    f32 r;
     f32 q;
     s32 i;
     func_801D5664_StructObj *o;
@@ -49,7 +56,7 @@ void func_801D5664(func_801D5664_Struct *arg0, func_801D5664_StructObj **arg1) {
 
     if (D_801BCC21 != 6) {
         {
-            extern void func_801CD878();
+extern void func_801CD878();
             func_801CD878();
         }
         q = (f32)((f64)(f32)((f64)arg0->unk92 + 1.0) / ((f64)arg0->unk90 + 1.0));

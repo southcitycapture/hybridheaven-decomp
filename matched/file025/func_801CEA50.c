@@ -1,4 +1,23 @@
-#include "context.h"
+#include "common.h"
+extern u8 D_8008DA88[];
+extern u8 D_80171CF0[];
+extern u8 D_801BC025[];
+extern s32 D_801DAD10;
+extern s32 D_801DAD28;
+extern s32 D_801DAD2C;
+extern s32 D_801DAD34;
+extern s32 D_801DAD38;
+extern s32 D_801DAD3C;
+extern u8 *D_801DAD50;
+extern void func_800058DC(void *, void (*)(void));
+extern s32 func_80010550(void *, void *);
+struct func_801CF180_Struct { s32 x; s32 y; f32 z; };
+extern s32 func_80011140(void *, void *, struct func_801CF180_Struct, u32);
+extern void func_8013A28C(u8 *, struct func_801CF180_Struct);
+extern s32 func_801CC540();
+struct func_801CF180_Q { u8 pad[0x76]; u8 f; };
+struct func_801CF180_P { u8 pad[0x5C]; struct func_801CF180_Q *q; };
+
 extern s32 D_801DAD54;
 extern s32 D_801DAD58;
 extern u8 D_801E11F8;
@@ -11,18 +30,11 @@ extern void func_80006214();
 extern s32 D_801DAD60;
 extern s8 D_801DAD5C;
 void func_801CF080(s32 arg0);
-extern u8 D_8008DA88[];
-extern u8 D_80171CF0[];
 
 struct func_801CEA50_S3 {
     s32 a;
     s32 b;
     s32 c;
-};
-struct func_801CEA50_F3 {
-    s32 a;
-    s32 b;
-    f32 c;
 };
 struct func_801CEA50_P {
     u8 pad[0x5C];
@@ -34,25 +46,14 @@ struct func_801CEA50_O2 {
     u8 pad[0x2C];
     struct func_801CEA50_P *u2C;
 };
-struct func_801CEA50_O {
-    u8 pad[4];
-    struct func_801CEA50_O2 *u4;
-};
-
-extern s32 func_801CC540();
-extern void func_8013A28C(void *, struct func_801CEA50_S3);
-extern s32 func_80011140(void *, void *, struct func_801CEA50_F3, u32);
-extern s32 func_80010550(void *, void *);
 extern void func_801CEF20(void *);
-extern u8 D_801BC025[];
-extern u8 *D_801DAD50;
 extern u8 D_801DA028[];
 extern u8 D_801D9FE8[];
 
 void func_801CEA50(u8 *arg0, u8 *arg1)
 {
-  struct func_801CEA50_F3 *p;
-  u8 *new_var;
+  struct func_801CF180_Struct *p;
+  struct func_801CF180_Q *q;
   if (func_801CC540() != 0)
   {
     func_800058DC(arg0, func_801CEA50);
@@ -61,14 +62,15 @@ void func_801CEA50(u8 *arg0, u8 *arg1)
   if (D_801DAD28 != 0)
   {
     func_80006214(arg0);
-    func_8013A28C(D_8008DA88, *((struct func_801CEA50_S3 *) D_801DAD28));
-    *((u8 *) ((new_var = *((u8 **) (arg0 + 0x5C))) + 0x76)) = 1;
+    func_8013A28C(D_8008DA88, *((struct func_801CF180_Struct *) D_801DAD28));
+    q = ((struct func_801CF180_P *) arg0)->q;
+    q->f = 1;
     D_801DAD28 = 0;
   }
-  p = (struct func_801CEA50_F3 *) D_801DAD2C;
+  p = (struct func_801CF180_Struct *) D_801DAD2C;
   if (p != 0)
   {
-    if (func_80011140(arg1, *((void **) (arg0 + 0x5C)), *p, (u32) p->c) != 0)
+    if (func_80011140(arg1, *((void **) (arg0 + 0x5C)), *p, (u32) p->z) != 0)
     {
       D_801DAD2C = 0;
     }

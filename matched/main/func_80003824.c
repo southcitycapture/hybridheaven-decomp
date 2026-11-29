@@ -1,4 +1,4 @@
-#include "context.h"
+#include "common.h"
 
 extern u8 *func_80003D3C(u8 *);
 extern void func_80003DB4(void);
@@ -12,13 +12,13 @@ extern u8 D_80089518[];
 
 u8 *func_80003824(u32 arg0, u8 *arg1, s32 arg2) {
     u8 *src;
-    s32 pad[4];
+    u8 *byte1, *byte2, *byte3, *payload;
     u8 *base;
     u32 size;
     u32 end;
-    u32 bands;
     u8 cmd;
     u16 n;
+    u16 literal_count;
     u16 off;
     u8 val;
     u8 *from;
@@ -30,13 +30,14 @@ u8 *func_80003824(u32 arg0, u8 *arg1, s32 arg2) {
     func_80003DB4();
     while (D_8005D01C > 0) {
         size = *src << 24;
-        src = func_80003D3C(src);
-        size += *src << 16;
-        src = func_80003D3C(src);
-        size += *src << 8;
-        src = func_80003D3C(src);
-        size += *src;
-        src = func_80003D3C(src);
+        byte1 = func_80003D3C(src);
+        size += *byte1 << 16;
+        byte2 = func_80003D3C(byte1);
+        size += *byte2 << 8;
+        byte3 = func_80003D3C(byte2);
+        size += *byte3;
+        payload = func_80003D3C(byte3);
+        src = payload;
         end = D_8005D014 + size - 4;
         if (!(size & 0xF0000000)) {
             while (D_8005D014 < end) {
@@ -51,8 +52,8 @@ u8 *func_80003824(u32 arg0, u8 *arg1, s32 arg2) {
                         *arg1++ = *from++;
                     }
                 } else if (cmd < 0xA0) {
-                    n = cmd & 0x1F;
-                    while (n--) {
+                    literal_count = cmd & 0x1F;
+                    while (literal_count--) {
                         *arg1++ = *src;
                         src = func_80003D3C(src);
                     }

@@ -731,10 +731,24 @@ typedef struct func_8014677C_StructA {
     func_8014677C_StructB *unk30;
 } func_8014677C_StructA;
 
+#define func_8014677C_StructA func_8014677C_StructA__func_8014677C
+#define func_8014677C_StructB func_8014677C_StructB__func_8014677C
+
+
+typedef struct func_8014677C_StructB {
+    u8 pad0[0x2E];
+    s16 unk2E;
+} func_8014677C_StructB;
+typedef struct func_8014677C_StructA {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad23[0x30 - 0x23];
+    func_8014677C_StructB *unk30;
+} func_8014677C_StructA;
+
 void func_8014677C(func_8014677C_StructA **arg0, u16 arg1, u16 arg2) {
     u8 i;
-    s32 pad;
-    u8 d[4];
+    u8 d[10];
     u8 seen;
 
     seen = 0;
@@ -752,6 +766,8 @@ void func_8014677C(func_8014677C_StructA **arg0, u16 arg1, u16 arg2) {
         }
     }
 }
+#undef func_8014677C_StructA
+#undef func_8014677C_StructB
 
 
 

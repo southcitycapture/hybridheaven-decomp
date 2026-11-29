@@ -115,6 +115,133 @@ extern struct func_8038CFF4_Mov D_801BBCAC;
 #define P ((struct func_8038CFF4_Pl *)var_a1)
 #define Q ((struct func_8038CFF4_Pl *)var_t2)
 
+#undef D_801BBBF0
+#undef D_801BBC8C
+#undef D_801BBCAC
+#undef D_801BC03C
+#undef D_801BC3D8
+#undef G
+#undef P
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_8010843C
+#undef func_80228C20
+#undef func_80228D90
+#undef func_80228FD0
+#undef func_802291FC
+#undef func_802292D0
+#undef func_8038DA54_G
+#define D_801BBBF0 D_801BBBF0__func_8038CFF4_f8d61a13
+#define D_801BBC8C D_801BBC8C__func_8038CFF4_f8d61a13
+#define D_801BBCAC D_801BBCAC__func_8038CFF4_f8d61a13
+#define D_801BC03C D_801BC03C__func_8038CFF4_f8d61a13
+#define D_801BC3D8 D_801BC3D8__func_8038CFF4_f8d61a13
+#define func_8001EAD0 func_8001EAD0__func_8038CFF4_f8d61a13
+#define func_8001EB64 func_8001EB64__func_8038CFF4_f8d61a13
+#define func_8010843C func_8010843C__func_8038CFF4_f8d61a13
+#define func_80228C20 func_80228C20__func_8038CFF4_f8d61a13
+#define func_80228D90 func_80228D90__func_8038CFF4_f8d61a13
+#define func_80228FD0 func_80228FD0__func_8038CFF4_f8d61a13
+#define func_802291FC func_802291FC__func_8038CFF4_f8d61a13
+#define func_802292D0 func_802292D0__func_8038CFF4_f8d61a13
+#define func_8038CFF4_Ent func_8038CFF4_Ent__func_8038CFF4_f8d61a13
+#define func_8038CFF4_G func_8038CFF4_G__func_8038CFF4_f8d61a13
+#define func_8038CFF4_Mov func_8038CFF4_Mov__func_8038CFF4_f8d61a13
+#define func_8038CFF4_Obj func_8038CFF4_Obj__func_8038CFF4_f8d61a13
+#define func_8038CFF4_Pl func_8038CFF4_Pl__func_8038CFF4_f8d61a13
+#define func_8038CFF4_Self func_8038CFF4_Self__func_8038CFF4_f8d61a13
+#define func_8038DA54_G func_8038DA54_G__func_8038CFF4_f8d61a13
+typedef struct func_8038DA54_G {
+    u8 pad0[0xDC];
+    s32 unkDC;
+    u8 pad1[0x1031 - 0xE0];
+    u8 unk1031;
+} func_8038DA54_G;
+extern func_8038DA54_G D_801BBBF0;
+
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+
+
+struct func_8038CFF4_Obj {
+    u8 pad0[0xA0];
+    u8 unkA0;
+};
+struct func_8038CFF4_Ent {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+};
+struct func_8038CFF4_Self {
+    u8 pad0[0xC];
+    struct func_8038CFF4_Obj *unkC;
+    u8 pad10[0x90 - 0x10];
+    u8 unk90;
+    u8 unk91;
+    u8 unk92;
+    u8 pad93[2];
+    u8 unk95;
+    s16 unk96;
+    u8 pad98[2];
+    s16 unk9A;
+    s32 unk9C;
+};
+struct func_8038CFF4_Mov {
+    s16 unk0;
+    s16 unk2;
+    u16 unk4;
+    s16 unk6;
+    s16 unk8;
+};
+struct func_8038CFF4_Pl {
+    s16 unk0;
+    s16 unk2;
+    u8 pad4[2];
+    s16 unk6;
+    u8 pad8[0x30 - 8];
+    u32 b0 : 3;
+    u32 b1 : 4;
+    u32 b2 : 2;
+    u32 b3 : 2;
+    u32 b4 : 2;
+    u32 b5 : 3;
+    u32 b6 : 6;
+    u32 b7 : 2;
+    u32 b8 : 8;
+    u8 pad34[4];
+    u32 c0 : 1;
+    u32 c1 : 31;
+    u8 pad3C[0x2D8 - 0x3C];
+    u8 unk2D8;
+};
+struct func_8038CFF4_G {
+    u8 pad0[0xDC];
+    s32 unkDC;
+    struct func_8038CFF4_Ent **unkE0;
+    u8 pad0E4[0xF0 - 0xE4];
+    struct func_8038CFF4_Ent **unkF0;
+    u8 pad0F4[0x232 - 0xF4];
+    s16 unk232;
+    u8 pad234[0xB90 - 0x234];
+    f32 unkB90;
+    u8 padB94[0x1031 - 0xB94];
+    u8 unk1031;
+};
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s16 func_80228C20();
+extern s32 func_80228D90();
+extern void func_80228FD0();
+extern s32 func_802291FC();
+extern void func_802292D0();
+extern struct func_8038CFF4_Mov D_801BBC8C;
+extern struct func_8038CFF4_Mov D_801BBCAC;
+
+#define G ((struct func_8038CFF4_G *)&D_801BBBF0)
+#define P ((struct func_8038CFF4_Pl *)var_a1)
+
 void func_8038CFF4(struct func_8038CFF4_Self *arg0, s32 arg1) {
     s16 sp46;
     s16 sp44;
@@ -145,7 +272,7 @@ void func_8038CFF4(struct func_8038CFF4_Self *arg0, s32 arg1) {
                     arg0->unk92 = 1;
                     return;
                 }
-                if (Q->b4 != 0 || Q->b1 == 2) {
+                if (((struct func_8038CFF4_Pl *)var_t2)->b4 != 0 || ((struct func_8038CFF4_Pl *)var_t2)->b1 == 2) {
                     if (P->unk6 >= 0x64) {
                         sp40->unk4 = 0x8000;
                     }
@@ -243,6 +370,44 @@ void func_8038CFF4(struct func_8038CFF4_Self *arg0, s32 arg1) {
         }
     }
 }
+#undef G
+#undef P
+#undef D_801BBBF0
+#undef D_801BBC8C
+#undef D_801BBCAC
+#undef D_801BC03C
+#undef D_801BC3D8
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_8010843C
+#undef func_80228C20
+#undef func_80228D90
+#undef func_80228FD0
+#undef func_802291FC
+#undef func_802292D0
+#undef func_8038CFF4_Ent
+#undef func_8038CFF4_G
+#undef func_8038CFF4_Mov
+#undef func_8038CFF4_Obj
+#undef func_8038CFF4_Pl
+#undef func_8038CFF4_Self
+#undef func_8038DA54_G
+#define D_801BBBF0 D_801BBBF0__func_8038CFF4
+#define D_801BBC8C D_801BBC8C__func_8038CFF4
+#define D_801BBCAC D_801BBCAC__func_8038CFF4
+#define D_801BC03C D_801BC03C__func_8038CFF4
+#define D_801BC3D8 D_801BC3D8__func_8038CFF4
+#define G ((struct func_8038CFF4_G *)&D_801BBBF0)
+#define P ((struct func_8038CFF4_Pl *)var_a1)
+#define func_8001EAD0 func_8001EAD0__func_8038CFF4
+#define func_8001EB64 func_8001EB64__func_8038CFF4
+#define func_8010843C func_8010843C__func_8038CFF4
+#define func_80228C20 func_80228C20__func_8038CFF4
+#define func_80228D90 func_80228D90__func_8038CFF4
+#define func_80228FD0 func_80228FD0__func_8038CFF4
+#define func_802291FC func_802291FC__func_8038CFF4
+#define func_802292D0 func_802292D0__func_8038CFF4
+#define func_8038DA54_G func_8038DA54_G__func_8038CFF4
 #undef G
 #undef P
 #undef Q

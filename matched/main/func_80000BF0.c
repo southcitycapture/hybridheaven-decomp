@@ -1,8 +1,20 @@
-#include "context.h"
+#include "common.h"
+extern u8 D_80037358[];
+typedef struct func_80000934_Struct {
+    struct func_80000934_Struct *unk0;
+    s32 unk4;
+} func_80000934_Struct;
+typedef struct func_80000934_Head {
+    u8 pad[0x888];
+    func_80000934_Struct *unk888;
+} func_80000934_Head;
+void func_80000934(func_80000934_Head *arg0, func_80000934_Struct *arg1, s32 arg2);
+void func_80000984(u8 *arg0, s32 *arg1);
+extern void func_80026300(void *a0, void *a1, s32 a2);
+
 #if __LINE__ == 2
 void func_80000BF0_alignment(void) { D_80037358[0] = 1; }
 #endif
-
 extern void func_800266B0(void *a0, void *a1, s32 a2);
 extern s32 func_80035050();
 extern s32 func_80028F20();
@@ -35,39 +47,40 @@ typedef struct func_80000BF0_Obj {
 
 /* GGA: mainSchedGfxThread */
 void func_80000BF0(func_80000BF0_Obj *arg0) {
-    void *sp5C;
-    func_80000BF0_Msg *sp58;
-    s32 sp50[2];
-    u8 pad[8];
-    u8 *temp_s0;
+    void *msg;
+    func_80000BF0_Msg *task;
+    func_80000934_Struct client;
+    u8 *waitQ;
+    u8 *cmdQ;
 
-    sp5C = NULL;
+    msg = NULL;
+    cmdQ = (u8 *)arg0 + 0x40;
 loop_1:
-    func_800266B0((u8 *)arg0 + 0x40, &sp58, 1);
-    while (func_80035050() == sp58->unkC || func_80028F20() == sp58->unkC) {
-        func_80000934((void *)arg0, (void *)sp50, (s32)(temp_s0 = arg0->unk158));
-        func_800266B0(temp_s0, &sp5C, 1);
-        func_80000984((u8 *)arg0, sp50);
+    func_800266B0(cmdQ, &task, 1);
+    while (func_80035050() == task->unkC || func_80028F20() == task->unkC) {
+        func_80000934((void *)arg0, &client, (s32)(waitQ = arg0->unk158));
+        func_800266B0(waitQ, &msg, 1);
+        func_80000984((u8 *)arg0, (s32 *)&client);
     }
     if (arg0->unk890 != 0) {
-        arg0->unk894 = (s32)sp58;
-        func_800266B0(arg0->unk158, &sp5C, 1);
+        arg0->unk894 = (s32)task;
+        func_800266B0(arg0->unk158, &msg, 1);
         arg0->unk894 = 0;
     }
-    arg0->unk88C = (s32)sp58;
-    func_80026B0C((u8 *)sp58 + 0x10);
-    func_80026C9C((u8 *)sp58 + 0x10);
-    func_800266B0(arg0->unkE8, &sp5C, 1);
+    arg0->unk88C = (s32)task;
+    func_80026B0C((u8 *)task + 0x10);
+    func_80026C9C((u8 *)task + 0x10);
+    func_800266B0(arg0->unkE8, &msg, 1);
     arg0->unk88C = 0;
-    func_800266B0(arg0->unk120, &sp5C, 1);
+    func_800266B0(arg0->unk120, &msg, 1);
     if (arg0->unk8A0 != 0) {
         func_800295D0(0);
         arg0->unk8A0 = 0;
     }
-    if (sp58->unk8 & 0x40) {
-        func_80026300(arg0->unk78, sp58, 1);
+    if (task->unk8 & 0x40) {
+        func_80026300(arg0->unk78, task, 1);
         arg0->unk89C = arg0->unk89C - 1;
     }
-    func_80026300(sp58->unk50, sp58->unk54, 1);
+    func_80026300(task->unk50, task->unk54, 1);
     goto loop_1;
 }

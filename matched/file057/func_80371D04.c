@@ -1,4 +1,12 @@
-#include "context.h"
+#include "common.h"
+struct func_8037118C_Struct {
+    u8 pad[0x4C];
+    u16 unk4C;
+    u16 unk4E;
+};
+typedef s32 (*func_803714B4_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
+void func_8037118C(struct func_8037118C_Struct *arg0, s32 arg1);
+
 
 typedef struct func_80371D04_Struct {
     u8 pad0[0x6C];
@@ -16,14 +24,13 @@ void func_80371D04(func_80371D04_Struct *arg0, s32 arg1)
   f32 temp_fv1;
   f32 temp_fa0;
   f32 temp_fa1;
-  u8 temp_t7;
+
   temp_fv1 = arg0->unk6C;
   temp_fa0 = arg0->unk70;
   temp_fa1 = arg0->unk74;
-  ;
   if ((++arg0->unk7A) >= 5)
   {
-    func_801CE1C8(arg0, 0xE, temp_fv1, temp_fa0, temp_fa1, 0xFF, 0x6F, 0, 0x60, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, (short) 0, 0, 3, 0x12, (0.05f), (0.05f), (0.05f), 1.0f, 1);
+    func_801CE1C8(arg0, 0xE, temp_fv1, temp_fa0, temp_fa1, 0xFF, 0x6F, 0, 0x60, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0x12, 0.05f, 0.05f, 0.05f, 1.0f, 1);
     func_800058DC(arg0, &func_8037118C);
   }
 }

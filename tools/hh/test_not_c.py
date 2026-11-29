@@ -40,6 +40,28 @@ class NotCTests(unittest.TestCase):
             self.assertEqual(not_c.asm_sources(library['main/80000000']), ['src/fixture.s'])
             self.assertEqual(not_c.asm_sources(library['main/80000080']), [])
 
+    def test_sdk_handwritten_and_disassembly_are_told_apart(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); tree(root)
+            library = {'main/80000000': dict(src='src/fixture.s'),
+                       'main/80000040': dict(src='src/asm_sdk/boot.s', handwritten=True)}
+            self.assertEqual(not_c.assembled(library, td), {('main', 'func_80000010'), ('main', 'func_80000040')})
+            self.assertEqual(not_c.handwritten(library, td), {('main', 'func_80000040')})
+            self.assertEqual(not_c.sdk_assembled(library, td), {('main', 'func_80000010')})
+            self.assertEqual(not_c.disassembly(library, td), set())
+            self.assertEqual(not_c.handwritten_sources(library['main/80000040']), ['src/asm_sdk/boot.s'])
+            # without a .s source for its unit, a not-C function is still disassembly
+            del library['main/80000040']
+            self.assertEqual(not_c.disassembly(library, td), {('main', 'func_80000040')})
+            self.assertEqual(not_c.handwritten(library, td), set())
+
+    def test_repo_has_no_not_c_function_left_as_disassembly(self):
+        library = json.loads((ROOT / 'tools/hh/libultra.json').read_text())
+        if not (ROOT / 'asm/nonmatchings/main').is_dir():
+            self.skipTest('no split (make setup)')
+        self.assertEqual(not_c.disassembly(library, str(ROOT)), set())
+        self.assertEqual(not_c.check(str(ROOT)), [])
+
     def test_malformed_and_duplicate_rows_are_errors(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

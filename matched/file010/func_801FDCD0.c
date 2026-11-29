@@ -1,6 +1,8 @@
-#define func_801FDCD0 func_801FDCD0_ctx
-#include "context.h"
-#undef func_801FDCD0
+#include "common.h"
+extern u8 D_802176C0[];
+extern void func_80146088(void *, void *, s8 *);
+extern s32 (*D_802171F0[])();
+
 struct func_801FDCD0_Struct {
     s16 u24, u26, u28, u2A;
     s8 u2C; u8 u2D, u2E, u2F, u30, u31, u32, u33;
@@ -13,13 +15,16 @@ extern u8 **D_80172578;
 
 void func_801FDCD0(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s8 *arg7) {
     struct func_801FDCD0_Struct s;
-    s32 pad[2];
+    s32 width;
+    s32 height;
 
+    width = 0x20;
+    height = 0x40;
     s.u24 = arg1;
     s.u26 = arg2;
-    s.u54 = s.u28 = s.u4C = 0x20;
-    s.u4E = 0x40;
-    s.u56 = s.u2A = 0x40;
+    s.u54 = s.u28 = s.u4C = width;
+    s.u4E = height;
+    s.u56 = s.u2A = height;
     s.u2C = arg3;
     s.u2D = arg4;
     s.u2E = arg5;

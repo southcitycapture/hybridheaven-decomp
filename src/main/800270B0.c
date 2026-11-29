@@ -1,16 +1,1 @@
-#include "common.h"
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800270B0/D_8004D2A0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800270B0/func_800270B0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800270B0/func_800275E4.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800270B0/func_800276CC.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800270B0/func_800277CC.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800270B0/func_80027814.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800270B0/func_80027824.s")
-
+/* libultra 2.0J: built from ultralib's src/os/exceptasm.s + tools/hh/ultralib_patches/exceptasm-no-pi-callback-2.0J.patch (tools/hh/libultra.json) */

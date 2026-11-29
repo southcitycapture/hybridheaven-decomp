@@ -5,8 +5,10 @@ extern u8 D_801BCC20;
 extern s32 D_8023E3B8;
 extern u8 D_8038CD70[];
 extern void (*D_80216D10[])(void *, s32);
+extern void func_80002364(s32, s32, s32, u8);
 extern void func_800058DC();
 void func_80020744(s32);
+extern void func_80116E80(s32);
 s32 func_802363D8(void);
 s32 func_80236C9C(void);
 typedef struct func_80237004_Struct {
@@ -34,6 +36,7 @@ struct func_802387D4_Struct0 {
     u16 unkAC;
 };
 void func_802387D4(struct func_802387D4_Struct0 *arg0, s32 *arg1);
+extern void func_80239A5C();
 typedef struct func_80239E80_StructQ {
     u8 pad[0x31];
     u8 high : 1;
@@ -53,17 +56,7 @@ typedef struct func_80239E80_Struct {
     func_80239E80_StructQ *unk98;
 } func_80239E80_Struct;
 void func_80239E80(func_80239E80_Struct *arg0, s32 arg1);
-typedef struct func_8023A09C_StructInner {
-    u8 pad[0x31];
-    u8 high : 1;
-    u8 middle : 4;
-    u8 low : 3;
-} func_8023A09C_StructInner;
-typedef struct func_8023A09C_Struct {
-    u8 pad[0x98];
-    func_8023A09C_StructInner *unk98;
-} func_8023A09C_Struct;
-void func_8023A09C(func_8023A09C_Struct *arg0, s32 arg1);
+extern void func_8023A09C();
 typedef struct func_8023A0EC_Inner {
     u8 pad[0x74];
     u8 unk74;
@@ -72,7 +65,8 @@ typedef struct func_8023A0EC_Struct {
     u8 pad[0x90];
     func_8023A0EC_Inner *unk90;
 } func_8023A0EC_Struct;
-void func_8023A0EC(func_8023A0EC_Struct *arg0, s32 arg1);
+void func_8023A0EC(struct func_8023A0EC_Struct *arg0, s32 arg1);
+extern void func_80376B2C(void *);
 
 
 typedef struct func_80236CC0_StructR {
@@ -131,14 +125,10 @@ typedef struct func_80236CC0_Struct {
     u8 padAE[2];
     u8 *unkB0;
 } func_80236CC0_Struct;
-extern void func_80002364(s32, s32, s32, u8);
 extern void func_8001F74C();
-extern void func_80116E80(s32);
 extern s32 func_80147598(void);
 extern void func_8022ABD8();
-extern void func_80376B2C(void *);
 extern void func_8023B704();
-extern void func_80239A5C();
 
 void func_80236CC0(func_80236CC0_Struct *arg0, s32 arg1) {
     func_80236CC0_StructQ *sp2C;
@@ -147,7 +137,6 @@ void func_80236CC0(func_80236CC0_Struct *arg0, s32 arg1) {
     s32 v;
     u32 a;
     s32 hi;
-    s32 m;
 
     sp2C = arg0->unk98;
     sp28 = arg0->unk9C;

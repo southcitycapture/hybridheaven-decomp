@@ -1,6 +1,13 @@
-#define func_801D277C func_801D277C_ctx
-#include "context.h"
-#undef func_801D277C
+#include "common.h"
+extern void D_801CD924(u8 arg0, u8 arg1, u8 arg2, f32 arg3);
+extern void func_800058DC(void *arg0, s32 arg1);
+typedef struct func_801CE5B0_Struct {
+    u8 pad[0x94];
+    u8 unk94;
+} func_801CE5B0_Struct;
+void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
+extern void func_801CE898();
+
 
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
@@ -59,7 +66,8 @@ void func_801D277C(func_801D277C_Struct *arg0, func_801D277C_StructEntry **arg1)
         } while (i < arg0->count);
     }
     D_801CD924(0x30, 0x80, 0xA0, fade);
-    if (((s32) arg0->timer++ >= 0x15) || (arg0->config->flags & 0x8000)) {
+    timer = (s32) arg0->timer++ >= 0x15;
+    if (timer || (arg0->config->flags & 0x8000)) {
         func_801CE5B0((func_801CE5B0_Struct *) arg0, (s32 *) arg1);
         func_800058DC(arg0, (s32) func_801CE898);
     }

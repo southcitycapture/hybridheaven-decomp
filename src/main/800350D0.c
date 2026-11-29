@@ -1,6 +1,1 @@
-#include "common.h"
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800350D0/func_800350D0.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800350D0/func_800350D8.s")
-
+/* hand-written assembly: built from src/asm_sdk/rspboot.s (tools/hh/libultra.json) */

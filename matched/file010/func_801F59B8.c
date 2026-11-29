@@ -1,4 +1,5 @@
 #include "common.h"
+typedef struct func_801F40BC_StructB func_801F40BC_StructB;
 extern void (*D_80216D10[])(void *, s32);
 extern s32 D_8012A94C(void *, s32);
 extern s16 D_8021B0C0;
@@ -13,17 +14,17 @@ struct func_801F5BAC_Struct { u8 pad0[0xC]; struct func_801F5BAC_In *unkC; u8 pa
 void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);
+
 extern s16 B_8021B0C0;
 
 void func_801F59B8(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     s32 sp3C;
-    s16 pad;
+    s16 effectId;
     u8 sp39;
     u8 sp38;
     u8 sp37;
     f32 fa0, fa1, fv0;
     f64 temp_ft4;
-    s32 t;
 
     sp3C = *(s32 *)((u8 *)arg0->unkC + 0xA8);
     sp39 = func_8012C6B4(0xA0);
@@ -37,13 +38,14 @@ void func_801F59B8(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     fv0 = arg0->unkC->unk24->unk2C->unkC;
     fa0 = arg0->unkC->unk24->unk2C->unk4;
     fa1 = arg0->unkC->unk24->unk2C->unk8;
-    func_801FCA4C(fa0, fa1, fv0, 300.0f, 0x1D8);
-    func_801FCAE0(fa0, fa1, fv0, 0x1D8);
-    if ((t = (u16)--arg0->unk3C) == 0x2A) {
+    effectId = 0x1D8;
+    func_801FCA4C(fa0, fa1, fv0, 300.0f, effectId);
+    func_801FCAE0(fa0, fa1, fv0, effectId);
+    if (--arg0->unk3C == 0x2A) {
         func_801FA51C(sp3C);
         return;
     }
-    if (t == 0) {
+    if (arg0->unk3C == 0) {
         arg0->unk3C = 0x14;
         func_800058DC(arg0, (s32)func_801F5BAC);
     }

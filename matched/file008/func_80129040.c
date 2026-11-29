@@ -1,4 +1,8 @@
-#include "context.h"
+#include "common.h"
+extern s32 func_80005700();
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+
 
 typedef struct func_80129040_StructC {
     u8 pad0[0x18];
@@ -25,8 +29,7 @@ void func_80129040(func_80129040_StructA *arg0, func_80129040_StructB **arg1) {
     f64 k;
     f64 c;
     f64 d;
-    f64 e;
-    f64 c2, d2, k3, c3, d3, c4, d4;
+    f64 c2, k3, c3, d3;
     f32 r;
     if (arg0->unk94 < 1.0f) {
         arg0->unk94 = arg0->unk94 + (0.01);

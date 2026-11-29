@@ -1,6 +1,13 @@
-#include "context.h"
+#include "common.h"
+extern u8 D_80164F40[];
+extern u8 D_801BBBF0[];
+extern void (*D_8021793C[])();
+extern void func_80005E44(void *, void *);
+extern void func_80006214(void *);
+extern void func_8012C89C(void *, s32, s32, s32);
 
-struct func_80201F74_StructX {
+
+struct func_80201F74_StructModel {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -20,11 +27,11 @@ struct func_80201F74_StructX {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80201F74_StructO {
+struct func_80201F74_StructObj {
     u8 pad0[0x30];
-    struct func_80201F74_StructX *unk30;
+    struct func_80201F74_StructModel *unk30;
 };
-struct func_80201F74_StructA {
+struct func_80201F74_StructActor {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x44];
@@ -46,9 +53,8 @@ extern f32 func_8001EB64(s16);
 extern s32 func_8012C97C(s32, s32);
 extern void func_80020718();
 
-void func_80201F74(struct func_80201F74_StructA *arg0, struct func_80201F74_StructO **arg1) {
-    struct func_80201F74_StructX *v;
-    f32 k;
+void func_80201F74(struct func_80201F74_StructActor *arg0, struct func_80201F74_StructObj **arg1) {
+    struct func_80201F74_StructModel *v;
 
     func_80005E44(arg0, D_80164F40);
     func_80005E44(arg0, D_80164F40);

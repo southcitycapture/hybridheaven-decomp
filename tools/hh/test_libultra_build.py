@@ -84,6 +84,69 @@ class LibraryBuildTests(unittest.TestCase):
             bad = subprocess.run([sys.executable, 'tools/hh/gen_libultra.py'], cwd=root, capture_output=True, text=True)
             self.assertNotEqual(bad.returncode, 0)
 
+    def test_patched_asm_part_finds_its_quoted_includes_and_handwritten_part_uses_gnu_as(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / 'build', prefix='opus-sdkasm-test-') as td:
+            root = Path(td)
+            for folder in ('tools/hh/ultralib_patches', 'tools/ultralib/src/os', 'src/main', 'src/asm_sdk'):
+                (root / folder).mkdir(parents=True, exist_ok=True)
+            for helper in ('gen_libultra.py', 'not_c.py'):
+                shutil.copy(ROOT / 'tools/hh' / helper, root / 'tools/hh' / helper)
+            # an ultralib .s that includes a header next to it (as exceptasm.s includes "threadasm.h"): the patched
+            # copy under build/ must still find it
+            (root / 'tools/ultralib/src/os/local.h').write_text('#define VALUE 0x7F\n')
+            original = '#include "local.h"\n.text\n.globl func_80000000\nfunc_80000000:\n.set noreorder\n    jr $31\n    li $2, VALUE\n'
+            (root / 'tools/ultralib/src/os/mix.s').write_text(original)
+            (root / 'tools/hh/ultralib_patches/mix.patch').write_text(
+                'why\n\n--- a/src/os/mix.s\n+++ b/src/os/mix.s\n@@ -5,4 +5,4 @@\n .set noreorder\n     jr $31\n-    li $2, VALUE\n+    li $2, VALUE + 1\n')
+            (root / 'src/asm_sdk/boot.s').write_text('.set noreorder\n.text\n    j 0x04001064\n    addi $1, $0, 0xFC0\n')
+            library = {'main/80000000': dict(src='src/os/mix.s', patch='tools/hh/ultralib_patches/mix.patch',
+                                             mips='-mips2 -o32', opt='-O1'),
+                       'main/80000010': dict(src='src/asm_sdk/boot.s', handwritten=True)}
+            (root / 'tools/hh/libultra.json').write_text(json.dumps(library))
+            subprocess.run([sys.executable, 'tools/hh/gen_libultra.py', '--stubs'], cwd=root, check=True, capture_output=True)
+            makefile = ('BUILD := build\nULTRALIB := tools/ultralib\nIDO53 := %s\nLD := mips-linux-gnu-ld\nOBJCOPY := mips-linux-gnu-objcopy\n'
+                        'CROSS := mips-linux-gnu-\nAS := mips-linux-gnu-as\nASFLAGS := -EB -march=vr4300 -mabi=32 -G 0\nPYTHON := %s\n'
+                        'include build/libultra.mk\n') % (ROOT / 'tools/ido/5.3/cc', sys.executable)
+            (root / 'Makefile').write_text(makefile)
+            run = subprocess.run(['make', 'build/src/main/80000000.o', 'build/src/main/80000010.o'], cwd=root,
+                                 capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            self.assertEqual((root / 'tools/ultralib/src/os/mix.s').read_text(), original)
+            with (root / 'build/src/main/80000000.o').open('rb') as fh:
+                self.assertEqual(ELFFile(fh).get_section_by_name('.text').data()[:8], bytes.fromhex('03e0000824020080'))
+            # hand-written: GNU as resolves the absolute IMEM jump itself (no relocation), as rspasm encoded it
+            with (root / 'build/src/main/80000010.o').open('rb') as fh:
+                elf = ELFFile(fh)
+                self.assertEqual(elf.get_section_by_name('.text').data()[:8], bytes.fromhex('0900041920010fc0'))
+                self.assertIsNone(elf.get_section_by_name('.rel.text'))
+            self.assertEqual(json.loads((root / 'build/src/main/80000010.o.asm.json').read_text()), {'.text': 16})
+            self.assertIn('hand-written assembly: built from src/asm_sdk/boot.s', (root / 'src/main/80000010.c').read_text())
+            # a hand-written part must live in src/asm_sdk/
+            library['main/80000010']['src'] = 'elsewhere/boot.s'
+            (root / 'tools/hh/libultra.json').write_text(json.dumps(library))
+            bad = subprocess.run([sys.executable, 'tools/hh/gen_libultra.py'], cwd=root, capture_output=True, text=True)
+            self.assertNotEqual(bad.returncode, 0)
+
+    def test_exceptasm_patch_leaves_out_only_the_pi_callback(self):
+        """The reviewed exceptasm patch applies to ultralib's file and changes nothing but the two PI-callback #ifs
+        (plus the define that selects them)."""
+        patch = ROOT / 'tools/hh/ultralib_patches/exceptasm-no-pi-callback-2.0J.patch'
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td) / 'exceptasm.s'
+            subprocess.run(['patch', '-s', '-f', '-o', str(out), str(ROOT / 'tools/ultralib/src/os/exceptasm.s'), str(patch)],
+                           check=True, capture_output=True)
+            before = (ROOT / 'tools/ultralib/src/os/exceptasm.s').read_text().splitlines()
+            after = out.read_text().splitlines()
+        added = [l for l in after if l not in before]
+        self.assertEqual(sum(l == '#if BUILD_VERSION >= VERSION_J && !defined(HH_EXCEPTASM_NO_PI_CALLBACK)' for l in after), 2)
+        self.assertEqual(len(after) - len(before), 4)
+        self.assertIn('#define HH_EXCEPTASM_NO_PI_CALLBACK', added)
+        # the two guarded #ifs are the ones around the PI callback (load __osPiIntTable ... label 2)
+        text = '\n'.join(after)
+        first = text.index('!defined(HH_EXCEPTASM_NO_PI_CALLBACK)')
+        self.assertIn('la      t1, __osPiIntTable', text[first:first + 200])
+        self.assertEqual(text.count('#if BUILD_VERSION >= VERSION_J\n'), '\n'.join(before).count('#if BUILD_VERSION >= VERSION_J\n') - 2)
+
     def test_library_comparison_dumps_do_not_define_linked_address_aliases(self):
         with tempfile.TemporaryDirectory(dir=ROOT / 'build', prefix='task36-test-') as td:
             root = Path(td)

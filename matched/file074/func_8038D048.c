@@ -1,35 +1,12 @@
 #include "common.h"
-struct func_8038CFC0_S2 {
-    u8 pad[0x5C];
-    u8 *unk5C;
-};
-struct func_8038CFC0_G {
-    u8 pad[0xDC];
-    struct func_8038CFC0_S2 *unkDC;
-    u8 padE0[0xC];
-    struct func_8038CFC0_S2 *unkEC;
-};
-extern struct func_8038CFC0_G D_801BBBF0;
-extern u8 D_801BC03C[];
-extern u8 D_801BC3D8[];
-extern s32 func_8022B640(s32);
-
-
 struct func_8038D048_StructY {
     u8 pad0[0x9C];
     u8 unk9C;
 };
-
 struct func_8038D048_StructO {
     u8 pad0[0x5C];
     struct func_8038D048_StructY *unk5C;
 };
-
-struct func_8038D048_StructQ {
-    u8 pad0[0xC];
-    struct func_8038D048_StructO *unkC;
-};
-
 struct func_8038D048_StructG {
     u8 pad0[0xDC];
     struct func_8038D048_StructO *unkDC;
@@ -44,6 +21,29 @@ struct func_8038D048_StructG {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
+extern struct func_8038D048_StructG B_801BBBF0;
+#define D_801BBBF0 B_801BBBF0
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern s32 func_8022B640(s32);
+struct func_8038D048_StructQ {
+    u8 pad0[0xC];
+    struct func_8038D048_StructO *unkC;
+};
+struct func_8038D048_StructX {
+    u8 pad0[0xC];
+    struct func_8038D048_StructQ *unkC;
+    u8 pad10[0x90 - 0x10];
+    u8 unk90;
+    u8 unk91;
+    u8 unk92;
+    u8 pad93[2];
+    u8 unk95;
+    u8 pad96[6];
+    u32 unk9C_hi : 27;
+    u32 unk9C : 5;
+};
+
 
 struct func_8038D048_StructA {
     u8 pad0[4];
@@ -63,13 +63,6 @@ struct func_8038D048_StructA {
     u32 unk38 : 1;
 };
 
-struct func_8038D048_StructR {
-    u8 pad0[4];
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-};
-
 struct func_8038D048_StructV {
     u8 pad0[4];
     f32 unk4;
@@ -82,22 +75,6 @@ struct func_8038D048_StructS {
     struct func_8038D048_StructV *unk2C;
 };
 
-struct func_8038D048_StructX {
-    u8 pad0[0xC];
-    struct func_8038D048_StructQ *unkC;
-    u8 pad10[0x90 - 0x10];
-    u8 unk90;
-    u8 unk91;
-    u8 unk92;
-    u8 pad93[2];
-    u8 unk95;
-    u8 pad96[6];
-    u32 unk9C_hi : 27;
-    u32 unk9C : 5;
-};
-
-extern struct func_8038D048_StructG B_801BBBF0;
-#define D_801BBBF0 B_801BBBF0
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
@@ -117,9 +94,12 @@ void func_8038D048(struct func_8038D048_StructX *arg0, s32 arg1) {
     struct func_8038D048_StructA *a1;
     struct func_8038D048_StructA *t3;
     struct func_8038D048_StructY *sp40;
-    u8 pad[0x14];
-    f32 sp28;
     struct func_8038D048_StructV *p;
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 cosVal;
+    f32 sinVal;
 
     sp54 = (s16)(0x2800 - D_801BBBF0.unk232) & 0x1FFF;
     sp50 = (arg0->unkC->unkC == (void *)D_801BBBF0.unkDC) ? D_801BBC8C : D_801BBCAC;
@@ -246,16 +226,31 @@ void func_8038D048(struct func_8038D048_StructX *arg0, s32 arg1) {
         }
         if (a1->unk6 < 0x64) {
             if ((f64)D_801BBBF0.unkB90 < 30.0) {
-                sp28 = func_8001EB64((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
-                if (func_8010843C((p = sp4C->unk2C)->unk4, p->unk8, p->unkC, sp28 * 20.0f + p->unk4, p->unk8, p->unkC + func_8001EAD0((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF) * 20.0f) == 0) {
+                sinVal = func_8001EB64((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
+                cosVal = func_8001EAD0((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
+                p = sp4C->unk2C;
+                x = p->unk4;
+                y = p->unk8;
+                z = p->unkC;
+                if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
                     sp56 = (s16)(func_80228C20(arg0) + sp54 + 0x1000) & 0x1FFF;
                 } else {
-                    sp28 = func_8001EB64((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF);
-                    if (func_8010843C((p = sp4C->unk2C)->unk4, p->unk8, p->unkC, sp28 * 20.0f + p->unk4, p->unk8, p->unkC + func_8001EAD0((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF) * 20.0f) == 0) {
+                    sinVal = func_8001EB64((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF);
+                    cosVal = func_8001EAD0((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF);
+                    p = sp4C->unk2C;
+                    x = p->unk4;
+                    y = p->unk8;
+                    z = p->unkC;
+                    if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
                         sp56 = (s16)(func_80228C20(arg0) + sp54 + 0xC00) & 0x1FFF;
                     } else {
-                        sp28 = func_8001EB64((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF);
-                        if (func_8010843C((p = sp4C->unk2C)->unk4, p->unk8, p->unkC, sp28 * 20.0f + p->unk4, p->unk8, p->unkC + func_8001EAD0((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF) * 20.0f) == 0) {
+                        sinVal = func_8001EB64((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF);
+                        cosVal = func_8001EAD0((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF);
+                        p = sp4C->unk2C;
+                        x = p->unk4;
+                        y = p->unk8;
+                        z = p->unkC;
+                        if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
                             sp56 = (s16)(func_80228C20(arg0) + sp54 - 0xC00) & 0x1FFF;
                         }
                     }

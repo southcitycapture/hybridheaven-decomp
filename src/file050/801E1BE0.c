@@ -185,153 +185,182 @@ typedef struct func_801E1F44_StructLoopRoot {
 } func_801E1F44_StructLoopRoot;
 #define LOOPITEM (ROOT->items[i + 8])
 
-s32 func_801E1F44(s32 arg0, s32 arg1) {
-    func_801E1F44_StructData spB0 = D_801E39F4;
-    func_801E1F44_StructData spA0 = D_801E3A04;
-    func_801E1F44_StructData sp90 = D_801E3A14;
-    func_801E1F44_StructData sp80 = D_801E3A24;
-    func_801E1F44_StructData sp70 = D_801E3A34;
-    func_801E1F44_StructData sp60 = D_801E3A44;
-    func_801E1F44_StructData sp50 = D_801E3A54;
-    func_801E1F44_StructData sp40 = D_801E3A64;
-#define i arg0
-    s32 offset;
-    s32 addr;
-    s32 shared;
-    func_801E1F44_StructItem *item;
+#undef D_801D96C8
+#undef D_801D9768
+#undef D_801D9FE8
+#undef D_801DA088
+#undef D_801DA0B8
+#undef D_801E39F4
+#undef D_801E3A04
+#undef D_801E3A14
+#undef D_801E3A24
+#undef D_801E3A34
+#undef D_801E3A44
+#undef D_801E3A54
+#undef D_801E3A64
+#undef D_8038D8CC
+#undef D_8038D8D0
+#undef func_80005E44
+#undef func_80006214
+#undef func_8012C89C
+#undef func_8012CF8C
+#undef func_801D9F00
+#define D_801D96C8 D_801D96C8__func_801E1F44_a3590742
+#define D_801D9768 D_801D9768__func_801E1F44_a3590742
+#define D_801D9FE8 D_801D9FE8__func_801E1F44_a3590742
+#define D_801DA088 D_801DA088__func_801E1F44_a3590742
+#define D_801DA0B8 D_801DA0B8__func_801E1F44_a3590742
+#define D_801E39F4 D_801E39F4__func_801E1F44_a3590742
+#define D_801E3A04 D_801E3A04__func_801E1F44_a3590742
+#define D_801E3A14 D_801E3A14__func_801E1F44_a3590742
+#define D_801E3A24 D_801E3A24__func_801E1F44_a3590742
+#define D_801E3A34 D_801E3A34__func_801E1F44_a3590742
+#define D_801E3A44 D_801E3A44__func_801E1F44_a3590742
+#define D_801E3A54 D_801E3A54__func_801E1F44_a3590742
+#define D_801E3A64 D_801E3A64__func_801E1F44_a3590742
+#define D_8038D8CC D_8038D8CC__func_801E1F44_a3590742
+#define D_8038D8D0 D_8038D8D0__func_801E1F44_a3590742
+#define func_80005E44 func_80005E44__func_801E1F44_a3590742
+#define func_80006214 func_80006214__func_801E1F44_a3590742
+#define func_8012C89C func_8012C89C__func_801E1F44_a3590742
+#define func_8012CF8C func_8012CF8C__func_801E1F44_a3590742
+#define func_801D9F00 func_801D9F00__func_801E1F44_a3590742
+#define func_801E1F44_StructData func_801E1F44_StructData__func_801E1F44_a3590742
+#define func_801E1F44_StructItem func_801E1F44_StructItem__func_801E1F44_a3590742
+#define func_801E1F44_StructNode func_801E1F44_StructNode__func_801E1F44_a3590742
+#define func_801E1F44_StructRoot func_801E1F44_StructRoot__func_801E1F44_a3590742
 
-    func_80005E44(D_8038D8CC, &spA0);
-    func_80005E44(D_8038D8CC, &spA0);
-    for (i = 0; i < 2; i++) {
-        func_80005E44(D_8038D8CC, &sp60);
-    }
-    func_80005E44(D_8038D8CC, &sp60);
-    func_80005E44(D_8038D8CC, &spB0);
-    func_80005E44(D_8038D8CC, &sp70);
-    func_80005E44(D_8038D8CC, &sp60);
-    for (i = 0; i < 14; i++) {
-        func_80005E44(D_8038D8CC, &sp70);
-    }
+extern s32 D_8038D8CC;
+extern u32 D_8038D8D0;
+typedef struct func_801E1F44_StructData { s32 x[4]; } Data;
+typedef struct func_801E1F44_StructNode {
+    u8 pad0[4]; f32 x,y,z; u8 pad10[2]; s16 rot;
+    u8 pad14[4]; f32 sx,sy,sz; s32 flags; u8 pad28[8]; s32 dl;
+    u8 pad34[0xC]; u8 anim[8]; u8 color[8];
+} Node;
+typedef struct func_801E1F44_StructItem { u8 pad0[0x22]; u8 active; u8 pad23[13]; Node *node; } Item;
+typedef struct func_801E1F44_StructRoot { Item *items[8]; Item *pool[14]; } Root;
+extern void func_80005E44(s32,void *);
+extern void func_80006214(s32);
+extern void func_8012C89C(s32,s32,s32,s32);
+extern void func_8012CF8C(s32,s32,s32,s32);
+extern u8 D_801D96C8[];
+extern u8 D_801D9768[];
+extern u8 D_801D9FE8[];
+extern u8 D_801DA088[];
+extern u8 D_801DA0B8[];
+extern void func_801D9F00(void);
+extern Data D_801E39F4;
+extern Data D_801E3A04;
+extern Data D_801E3A14;
+extern Data D_801E3A24;
+extern Data D_801E3A34;
+extern Data D_801E3A44;
+extern Data D_801E3A54;
+extern Data D_801E3A64;
+#define ITEM(n) (((Root *)D_8038D8D0)->items[n])
+#define N(n) (ITEM(n)->node)
+#define POOL(n) (((Root *)D_8038D8D0)->pool[n])
+#define ORIGIN(node) ((node)->x=0.0f, (node)->y=0.0f, (node)->z=0.0f)
+#define POS(n) ORIGIN(N(n))
+#define SCALE(n) (N(n)->sx=1, N(n)->sy=1, N(n)->sz=1)
+#define COLOR(n,k,r,g,b,a) (N(n)->color[k]=r, N(n)->color[(k)+1]=g, N(n)->color[(k)+2]=b, N(n)->color[(k)+3]=a)
+#define DL(p) ((s32)(p)|segment)
+#define LOAD_PAIR(n,hi,lo) do { presets[n][1]=hi; presets[n][0]=lo; } while (0)
+#define ADD(v) func_80005E44(D_8038D8CC,&v)
+#define ADD_MANY(v,n) do { for (index=0;index<(n);index++) ADD(v); } while (0)
+#define BIND(n,a,b) func_8012C89C(D_8038D8CC,n,a,b)
+#define BIND_TRIO(n,id) do { BIND(n,id,2); BIND((n)+1,id,3); BIND((n)+2,id,4); } while (0)
+s32 func_801E1F44(s32 index,s32 arg1) {
+    Data presets[4][2];
+    s32 addr;
+    s32 segment=0x40000000;
+    s32 shared;
+    LOAD_PAIR(3,D_801E39F4,D_801E3A04); LOAD_PAIR(2,D_801E3A14,D_801E3A24);
+    LOAD_PAIR(1,D_801E3A34,D_801E3A44); LOAD_PAIR(0,D_801E3A54,D_801E3A64);
+    ADD(presets[3][0]); ADD(presets[3][0]);
+    ADD_MANY(presets[1][0],2);
+    ADD(presets[1][0]); ADD(presets[3][1]); ADD(presets[1][1]); ADD(presets[1][0]);
+    ADD_MANY(presets[1][1],14);
     func_80006214(D_8038D8CC);
-    func_8012C89C(D_8038D8CC, 0, 0x463, 0);
-    func_8012C89C(D_8038D8CC, 1, 0x463, 2);
-    func_8012C89C(D_8038D8CC, 2, 0x463, 3);
-    func_8012C89C(D_8038D8CC, 3, 0x463, 4);
-    func_8012C89C(D_8038D8CC, 4, 0x463, 5);
-    func_8012C89C(D_8038D8CC, 5, 0x464, 2);
-    func_8012C89C(D_8038D8CC, 6, 0x464, 3);
-    func_8012C89C(D_8038D8CC, 7, 0x464, 4);
-    for (i = 0; i < 14; i++) {
-        func_8012C89C(D_8038D8CC, i + 8, 0x46E, 0);
-    }
-    NODE(0)->unk4 = 0.0f;
-    NODE(0)->unk8 = 0.0f;
-    NODE(0)->unkC = 0.0f;
-    NODE(0)->unk12 = 0;
-    NODE(0)->unk18 = 1.0f;
-    NODE(0)->unk1C = 1.0f;
-    NODE(0)->unk20 = 1.0f;
-    NODE(1)->unk4 = 0.0f;
-    NODE(1)->unk8 = 0.0f;
-    NODE(1)->unkC = 0.0f;
-    NODE(1)->unk30 = (s32)D_801D9768 | 0x40000000;
-    NODE(1)->unk24 = 0x100;
-    NODE(1)->unk48 = 0xFF;
-    NODE(1)->unk49 = 0xFF;
-    NODE(1)->unk4A = 0xFF;
-    NODE(1)->unk4B = 0xFF;
-    NODE(1)->unk12 = 0;
-    NODE(1)->unk18 = 1.0f;
-    NODE(1)->unk1C = 1.0f;
-    NODE(1)->unk20 = 1.0f;
-    NODE(2)->unk4 = 0.0f;
-    NODE(2)->unk8 = 0.0f;
-    shared = (s32)D_801D9FE8 | 0x40000000;
-    NODE(2)->unkC = 0.0f;
-    NODE(2)->unk12 = 0;
-    NODE(2)->unk30 = shared;
-    NODE(2)->unk24 = 0x300;
-    NODE(2)->unk48 = 0;
-    NODE(2)->unk49 = 0xFF;
-    NODE(2)->unk4A = 0xFF;
-    NODE(2)->unk4B = 0x7F;
-    NODE(2)->unk4C = 0xFF;
-    NODE(2)->unk4D = 0xFF;
-    NODE(2)->unk4E = 0xFF;
-    NODE(2)->unk4F = 0x7F;
-    NODE(3)->unk4 = 0.0f;
-    NODE(3)->unk8 = 0.0f;
-    NODE(3)->unkC = 0.0f;
-    NODE(3)->unk12 = 0;
-    NODE(3)->unk30 = shared;
-    NODE(3)->unk24 = 0x300;
-    NODE(3)->unk48 = 0xFF;
-    NODE(3)->unk49 = 0;
-    NODE(3)->unk4A = 0;
-    NODE(3)->unk4B = 0x7F;
-    NODE(3)->unk4C = 0xFF;
-    NODE(3)->unk4D = 0xFF;
-    NODE(3)->unk4E = 0xFF;
-    NODE(3)->unk4F = 0x7F;
-    NODE(4)->unk4 = 0.0f;
-    NODE(4)->unk8 = 0.0f;
-    NODE(4)->unkC = 0.0f;
-    NODE(4)->unk12 = 0;
-    NODE(4)->unk30 = (s32)D_801DA088 | 0x40000000;
-    NODE(4)->unk24 = 0x100;
-    NODE(4)->unk48 = 0xFF;
-    NODE(4)->unk49 = 0xFF;
-    NODE(4)->unk4A = 0xFF;
-    NODE(4)->unk4B = 0x7F;
-    NODE(5)->unk4 = 0.0f;
-    NODE(5)->unk8 = 0.0f;
-    NODE(5)->unkC = 0.0f;
-    NODE(5)->unk12 = 0;
-    NODE(5)->unk18 = 1.0f;
-    NODE(5)->unk1C = 1.0f;
-    NODE(5)->unk20 = 1.0f;
-    NODE(6)->unk4 = 0.0f;
-    NODE(6)->unk8 = 0.0f;
-    NODE(6)->unkC = 0.0f;
-    NODE(6)->unk12 = 0;
-    NODE(6)->unk30 = (s32)D_801D96C8 | 0x40000000;
-    NODE(6)->unk24 = 0x100;
-    NODE(6)->unk48 = 0xFF;
-    NODE(6)->unk49 = 0xFF;
-    NODE(6)->unk4A = 0xFF;
-    NODE(6)->unk4B = 0xFF;
-    NODE(7)->unk4 = 0.0f;
-    NODE(7)->unk8 = 0.0f;
-    NODE(7)->unkC = 0.0f;
-    NODE(7)->unk12 = 0;
-    NODE(7)->unk30 = (s32)D_801DA0B8 | 0x40000000;
-    NODE(7)->unk24 = 0x300;
-    NODE(7)->unk48 = 0;
-    NODE(7)->unk49 = 0;
-    NODE(7)->unk4A = 0;
-    NODE(7)->unk4B = 0x7F;
-    NODE(7)->unk4C = 0x3F;
-    NODE(7)->unk4D = 0x5D;
-    addr = (s32)func_801D9F00 | 0x40000000;
-    NODE(7)->unk4E = 0x29;
-    NODE(7)->unk4F = 0x7F;
-    for (i = 0; i < 14; i++) {
-    func_8012CF8C(D_8038D8CC, (s32)LOOPITEM->unk30 + 0x40, 0x46F, 0);
-    LOOPITEM->unk30->unk30 = addr;
-    LOOPITEM->unk30->unk24 = 0x300;
-    LOOPITEM->unk30->unk48 = 0xFF;
-    LOOPITEM->unk30->unk49 = 0xFF;
-    LOOPITEM->unk30->unk4A = 0xFF;
-    LOOPITEM->unk30->unk4B = 0x7F;
-    LOOPITEM->unk30->unk4C = 0xFF;
-    LOOPITEM->unk30->unk4D = 0xFF;
-    LOOPITEM->unk30->unk4E = 0xFF;
-    LOOPITEM->unk30->unk4F = 0x7F;
-    LOOPITEM->unk22 = 0;
-    }
-    if (i) {} if (i) {} if (i) {} if (i) {}
+    BIND(0,0x463,0); BIND_TRIO(1,0x463); BIND(4,0x463,5);
+    BIND_TRIO(5,0x464);
+    index=0; do { BIND(index+8,0x46E,0); } while(++index<14);
+    POS(0); N(0)->rot=0; SCALE(0);
+    POS(1); N(1)->dl=DL(D_801D9768); N(1)->flags=0x100; COLOR(1,0,255,255,255,255); N(1)->rot=0; SCALE(1);
+    POS(2); N(2)->rot=0; N(2)->dl=(shared=DL(D_801D9FE8)); N(2)->flags=0x300;
+    COLOR(2,0,0,255,255,127); COLOR(2,4,255,255,255,127);
+    POS(3); N(3)->rot=0; N(3)->dl=shared; N(3)->flags=0x300; COLOR(3,0,255,0,0,127); COLOR(3,4,255,255,255,127);
+    POS(4); N(4)->rot=0; N(4)->dl=DL(D_801DA088); N(4)->flags=0x100; COLOR(4,0,255,255,255,127);
+    POS(5); N(5)->rot=0; SCALE(5);
+    POS(6); N(6)->rot=0; N(6)->dl=DL(D_801D96C8); N(6)->flags=0x100; COLOR(6,0,255,255,255,255);
+    addr=DL(func_801D9F00);
+    POS(7); N(7)->rot=0; N(7)->dl=DL(D_801DA0B8); N(7)->flags=0x300; COLOR(7,0,0,0,0,127);
+    N(7)->color[4]=0x3F; N(7)->color[5]=0x5D; N(7)->color[6]=0x29; N(7)->color[7]=127;
+    index=0;
+    do {
+        func_8012CF8C(D_8038D8CC,(s32)POOL(index)->node->anim,0x46F,0);
+        POOL(index)->node->dl=addr; POOL(index)->node->flags=0x300; POOL(index)->node->color[0]=255; POOL(index)->node->color[1]=255; POOL(index)->node->color[2]=255; POOL(index)->node->color[3]=127; POOL(index)->node->color[4]=255; POOL(index)->node->color[5]=255; POOL(index)->node->color[6]=255; POOL(index)->node->color[7]=127; POOL(index)->active=0;
+    } while (++index != 14);
     return 2;
 }
+#undef ITEM
+#undef N
+#undef POOL
+#undef ORIGIN
+#undef POS
+#undef SCALE
+#undef COLOR
+#undef DL
+#undef LOAD_PAIR
+#undef ADD
+#undef ADD_MANY
+#undef BIND
+#undef BIND_TRIO
+#undef D_801D96C8
+#undef D_801D9768
+#undef D_801D9FE8
+#undef D_801DA088
+#undef D_801DA0B8
+#undef D_801E39F4
+#undef D_801E3A04
+#undef D_801E3A14
+#undef D_801E3A24
+#undef D_801E3A34
+#undef D_801E3A44
+#undef D_801E3A54
+#undef D_801E3A64
+#undef D_8038D8CC
+#undef D_8038D8D0
+#undef func_80005E44
+#undef func_80006214
+#undef func_8012C89C
+#undef func_8012CF8C
+#undef func_801D9F00
+#undef func_801E1F44_StructData
+#undef func_801E1F44_StructItem
+#undef func_801E1F44_StructNode
+#undef func_801E1F44_StructRoot
+#define D_801D96C8 D_801D96C8__func_801E1F44
+#define D_801D9768 D_801D9768__func_801E1F44
+#define D_801D9FE8 D_801D9FE8__func_801E1F44
+#define D_801DA088 D_801DA088__func_801E1F44
+#define D_801DA0B8 D_801DA0B8__func_801E1F44
+#define D_801E39F4 D_801E39F4__func_801E1F44
+#define D_801E3A04 D_801E3A04__func_801E1F44
+#define D_801E3A14 D_801E3A14__func_801E1F44
+#define D_801E3A24 D_801E3A24__func_801E1F44
+#define D_801E3A34 D_801E3A34__func_801E1F44
+#define D_801E3A44 D_801E3A44__func_801E1F44
+#define D_801E3A54 D_801E3A54__func_801E1F44
+#define D_801E3A64 D_801E3A64__func_801E1F44
+#define D_8038D8CC D_8038D8CC__func_801E1F44
+#define D_8038D8D0 D_8038D8D0__func_801E1F44
+#define func_80005E44 func_80005E44__func_801E1F44
+#define func_80006214 func_80006214__func_801E1F44
+#define func_8012C89C func_8012C89C__func_801E1F44
+#define func_8012CF8C func_8012CF8C__func_801E1F44
+#define func_801D9F00 func_801D9F00__func_801E1F44
 #undef ROOT
 #undef NODE
 #undef LOOPITEM

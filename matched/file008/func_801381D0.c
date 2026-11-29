@@ -1,4 +1,13 @@
-#include "context.h"
+#include "common.h"
+extern s32 func_800058DC(void *, void *);
+extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_8012C6B4(s32);
+extern s32 func_80133A24(u32);
+struct func_80136E10_Struct3 {
+    u8 pad0[0x10];
+    u32 unk10;
+};
+
 
 typedef struct func_801381D0_Struct {
     u8 pad0[0x38];
@@ -17,12 +26,11 @@ void func_801383C0(s32 arg0, s32 arg1);
 
 void func_801381D0(func_801381D0_Struct *arg0, s32 arg1) {
     s32 sp6C;
-    s32 pad;
+    s32 v;
     s32 sp64;
     s32 sp60;
     s32 sp5C;
     s32 sp58;
-    s32 v;
 
     arg0->unk9E = arg0->unk9E + 1;
     if (!(arg0->unk9E % 8)) {

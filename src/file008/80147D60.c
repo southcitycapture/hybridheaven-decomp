@@ -563,15 +563,20 @@ void func_801486A8(struct func_801486A8_Obj *arg0, s16 arg1) {
 
 
 
+
+
+
 s32 func_80148768(s32 arg0) {
     s32 var_v1;
-    s32 *unused;
+    s32 *value;
     u8 *base;
+    s32 key;
 
-    unused = &arg0;
+    value = &arg0;
+    key = *value & 0xFF;
     base = D_80181ABC;
     for (var_v1 = 0; var_v1 < 0x3C; ) {
-        if ((arg0 & 0xFF) == base[var_v1 * 6 + 1]) {
+        if (key == base[var_v1 * 6 + 1]) {
             break;
         }
         var_v1 = (var_v1 + 1) & 0xFF;
@@ -851,28 +856,66 @@ extern void func_80020744();
 extern void func_801471DC(s32);
 extern s32 D_801BED28;
 
+#define func_80020744 func_80020744__func_80148CB0
+#define func_80148270_Struct func_80148270_Struct__func_80148CB0
+#define func_801482BC func_801482BC__func_80148CB0
+#define func_80148C60 func_80148C60__func_80148CB0
+#define func_80148C60_Struct func_80148C60_Struct__func_80148CB0
+#define func_80148CB0_Struct func_80148CB0_Struct__func_80148CB0
+#define func_80148CB0_StructInner func_80148CB0_StructInner__func_80148CB0
+extern void func_80020744(s32);
+typedef struct func_80148270_Struct {
+    u8 pad[0x90];
+    s8 unk90;
+    s8 unk91;
+} func_80148270_Struct;
+void func_801482BC(void *arg0, s32 arg1);
+typedef struct func_80148C60_Struct {
+    u8 pad0[0x10];
+    struct func_80148C60_Struct *unk10;
+    u8 pad14[0xE];
+    u8 unk22;
+} func_80148C60_Struct;
+void func_80148C60(func_80148270_Struct *arg0, func_80148C60_Struct *arg1, u8 arg2);
+typedef struct func_80148CB0_StructInner {
+    u8 pad[4];
+    u16 unk4;
+} func_80148CB0_StructInner;
+typedef struct func_80148CB0_Struct {
+    u8 pad[0x91];
+    s8 unk91;
+    u8 unk92;
+    s8 unk93;
+    u8 pad94[0x10];
+    func_80148CB0_StructInner *unkA4;
+} func_80148CB0_Struct;
+
 s32 func_80148CB0(func_80148CB0_Struct *arg0, s32 arg1)
 {
-  unsigned char new_var;
-  func_80148CB0_StructInner *new_var2;
-  s32 result;
-  u16 flags;
-  new_var = 0;
-  result = new_var;
-  ;
-  new_var2 = arg0->unkA4;
-  if ((new_var2->unk4 & 0x10) || (new_var2->unk4 & 0x2000))
-  {
-    func_80020744(0x300);
-    func_801471DC(D_801BED24);
-    arg0->unk91++;
-    arg0->unk91 %= arg0->unk93;
-    func_801482BC(arg0, arg1);
-    result = 1;
-  }
-  func_80148C60(arg0, D_801BED28, (u8) arg0->unk93);
-  return result;
+    unsigned char new_var;
+    func_80148CB0_StructInner *new_var2;
+    s32 result;
+    new_var = 0;
+    result = new_var;
+    new_var2 = arg0->unkA4;
+    if ((new_var2->unk4 & 0x10) || (new_var2->unk4 & 0x2000)) {
+        func_80020744(0x300);
+        func_801471DC(D_801BED24);
+        arg0->unk91++;
+        arg0->unk91 %= arg0->unk93;
+        func_801482BC(arg0, arg1);
+        result = 1;
+    }
+    func_80148C60((func_80148270_Struct *)arg0, (func_80148C60_Struct *)D_801BED28, (u8)arg0->unk93);
+    return result;
 }
+#undef func_80020744
+#undef func_80148270_Struct
+#undef func_801482BC
+#undef func_80148C60
+#undef func_80148C60_Struct
+#undef func_80148CB0_Struct
+#undef func_80148CB0_StructInner
 
 
 typedef struct func_80148D84_Struct {
@@ -1185,23 +1228,45 @@ typedef struct func_801482BC_Rec {
 s32 func_80148768(s32 arg0);
 
 
+#undef func_80147E34
+#undef func_801482BC_Rec
+#undef func_80148768
+#define func_80147E34 func_80147E34__func_801494A4_5edfcd46
+#define func_801482BC_Rec func_801482BC_Rec__func_801494A4_5edfcd46
+#define func_80148768 func_80148768__func_801494A4_5edfcd46
+s32 func_80147E34(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+typedef struct func_801482BC_Rec {
+    u8 pad0[2];
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+} func_801482BC_Rec;
+s32 func_80148768(s32 arg0);
+
+
 s32 func_801494A4(void *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
     u8 index;
-    s32 result[1];
+    s32 result;
     func_801482BC_Rec *e;
+    void *mode;
 
-    void * mode;
     index = func_80148768(arg1 & 0xFF);
     mode = (void *)(u32)*((u8 *)&arg5 + 3);
     if (*((u8 *)&arg5 + 3) == 1) {
         e = &((func_801482BC_Rec *)D_80181ABC)[index];
-        result[0] = func_80147E34(*(void **)&arg0, e->unk2, e->unk4, arg2, arg3, arg4, (s32)mode);
+        result = func_80147E34(*(void **)&arg0, e->unk2, e->unk4, arg2, arg3, arg4, (s32)mode);
     } else if (mode == (void *)2) {
         e = &((func_801482BC_Rec *)D_80181ABC)[index];
-        result[0] = func_80147E34(*(void **)&arg0, e->unk2, e->unk5, arg2, arg3, arg4, (s32)mode);
+        result = func_80147E34(*(void **)&arg0, e->unk2, e->unk5, arg2, arg3, arg4, (s32)mode);
     }
-    return result[0];
+    return result;
 }
+#undef func_80147E34
+#undef func_801482BC_Rec
+#undef func_80148768
+#define func_80147E34 func_80147E34__func_801494A4
+#define func_801482BC_Rec func_801482BC_Rec__func_801494A4
+#define func_80148768 func_80148768__func_801494A4
 #undef func_80147E34
 #undef func_801482BC_Rec
 #undef func_80148768

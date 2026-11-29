@@ -50,11 +50,13 @@ void func_802219F8(s32 arg0, s32 arg1) {
     u8 dir;
     u8 value;
     u8 raw;
-    s32 pad[2];
+    struct func_802219F8_Actor *actor;
+    s32 hit;
 
+    actor = (struct func_802219F8_Actor *)arg0;
     p = (arg0 == D_801BBBF0.unkDC) ? &D_801BC03C : &D_801BC3D8;
     other = (arg0 != D_801BBBF0.unkDC) ? &D_801BC03C : &D_801BC3D8;
-    data = ((struct func_802219F8_Actor *)arg0)->unk5C;
+    data = actor->unk5C;
     p->unk392 = 0;
     if (D_801BBBF0.unk1031 != 15) {
         if (!(*(u8 *)&other->unk30 & 1)) {
@@ -71,7 +73,7 @@ void func_802219F8(s32 arg0, s32 arg1) {
         if ((*(u32 *)&p->unk30 << 9 >> 30) == 3) {
             dir = (8 - value) & 7;
         }
-        if (((struct func_802219F8_Actor *)arg0)->unk36 == 0x11D) {
+        if (actor->unk36 == 0x11D) {
             B_802256E4(&vec, arg0, 0x20, dir);
             if (dir >= 5) {
                 ((u16 *)&vec)[3] |= 0x10;
@@ -79,7 +81,8 @@ void func_802219F8(s32 arg0, s32 arg1) {
         } else {
             B_802256E4(&vec, arg0, D_8023C280[dir], dir);
         }
-        if (func_80011140(arg1, data, vec, 1)) {
+        hit = func_80011140(arg1, data, vec, 1);
+        if (hit) {
             p->unk32 = (p->unk32 & 0xFF1F) | 0x20;
             func_800058DC(arg0, func_80221BA8);
         }

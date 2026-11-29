@@ -1,4 +1,5 @@
 #include "common.h"
+#include "common.h"
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -8,11 +9,11 @@ struct func_8022F680_Ret {
     u8 unk90;
 };
 extern struct func_8022F680_Ret *func_80005670();
-s32 func_8022B640(u16 arg0);
+s32 func_8022B640(u16);
 struct func_8022DA7C_C { u8 pad[0x12]; s16 u12; };
 struct func_8022DA7C_B { u8 pad[0x2C]; struct func_8022DA7C_C *u2C; };
 struct func_8022DA7C_A { u8 pad[0x24]; struct func_8022DA7C_B *u24; };
-s32 func_8022DA7C(struct func_8022DA7C_A *arg0);
+s32 func_8022DA7C(struct func_8022DA7C_A *);
 struct func_8022F248_Struct {
     u8 pad0[0x8E];
     u16 unk8E[6];
@@ -21,7 +22,7 @@ struct func_8022F248_Struct {
     u8 pad2[0x2F0 - 0x2C4];
     u8 unk2F0;
 };
-void func_8022F248(struct func_8022F248_Struct *arg0, u16 arg1);
+void func_8022F248(struct func_8022F248_Struct *, u16);
 
 
 extern u8 D_8038972C[];
@@ -35,11 +36,8 @@ extern void func_8023011C(u16);
 #define UHALF(p,n) (*(u16 *)((u8 *)(p)+(n)))
 #define PTR(p,n) (*(u8 **)((u8 *)(p)+(n)))
 #define FLOAT(p,n) (*(f32 *)((u8 *)(p)+(n)))
-#define SCALE(n) \
-    shift = BYTE(PTR(arg3,0x334),n); damage = (s16)((f32)damage * (f32)(u32)(u8)shift / 100.0f + 0.5); \
-    break;
 
-s32 func_80230DD4(s32 arg0, u16 arg1, u16 arg2, u8 *arg3)
+s32 func_80230DD4(s32 owner, u16 attack, u16 guard, u8 *self)
 {
     s32 fl;
     u8 *other;
@@ -48,12 +46,12 @@ s32 func_80230DD4(s32 arg0, u16 arg1, u16 arg2, u8 *arg3)
     f32 f;
     f32 g;
     u8 *info;
-    s32 shift;
+    s32 percent;
 
-    if (D_801BBBF0 == arg3 - 0x44C) other = D_801BC3D8;
+    if (D_801BBBF0 == self - 0x44C) other = D_801BC3D8;
     else other = D_801BC03C;
-    damage = arg1 - arg2;
-    if (D_801BBBF0 == arg3 - 0x44C) info = PTR(D_801BBBF0,0x444);
+    damage = attack - guard;
+    if (D_801BBBF0 == self - 0x44C) info = PTR(D_801BBBF0,0x444);
     else info = PTR(D_801BBBF0,0x448);
     if (damage < 0) damage = 0;
     if (UHALF(other,0x300) < 100 && BYTE(other,0x2D9) < 0x52) {
@@ -64,7 +62,7 @@ s32 func_80230DD4(s32 arg0, u16 arg1, u16 arg2, u8 *arg3)
         f = FLOAT(other,0x2F4);
         damage = (s16)((f32)damage * f + 0.5);
         if (f <= 0.33333) {
-            effect = (u8 *)func_80005670(arg0,D_8038972C);
+            effect = (u8 *)func_80005670(owner,D_8038972C);
             BYTE(effect,0x90) = 1;
             damage /= 2;
         } else if (f >= 1.0) {
@@ -72,7 +70,7 @@ s32 func_80230DD4(s32 arg0, u16 arg1, u16 arg2, u8 *arg3)
             if (UHALF(other,0x300) >= 100) {
                 if (((s8 *)other)[0x2D] % (64-((UHALF(other,0x302) < 20) ? 32 : 0)) == 0) {
                     damage = (s16)((f32)damage * 2.0 + 0.5);
-                    func_80005670(arg0,D_8038972C)->unk90 = 0;
+                    func_80005670(owner,D_8038972C)->unk90 = 0;
                     func_80020718(0x21B);
                 }
             }
@@ -80,38 +78,60 @@ s32 func_80230DD4(s32 arg0, u16 arg1, u16 arg2, u8 *arg3)
         if (func_8022DA7C((struct func_8022DA7C_A *)(other == D_801BBBF0+0x44C ? PTR(D_801BBBF0,0xEC) : PTR(D_801BBBF0,0xDC))) == 0) {
             damage = (s16)((f32)damage * 1.5 + 0.5);
         }
-    } else if (BYTE(arg3,0x2DB) == 0) {
+    } else if (BYTE(self,0x2DB) == 0) {
         BYTE(other,0x30C)++;
     }
     if (BYTE(other,0x2DD) && (BYTE(other,0x2D8) == 0 || BYTE(other,0x2D8) == 1)) {
         damage = (s16)(damage * 1.5);
-        BYTE(arg3,0x2DB) = 0;
+        BYTE(self,0x2DB) = 0;
     }
-    if (arg3 == D_801BBBF0+0x7E8 && BYTE(PTR(D_801BBBF0,0x448),0x74) == 3) {
+    if (self == D_801BBBF0+0x7E8 && BYTE(PTR(D_801BBBF0,0x448),0x74) == 3) {
         switch (BYTE(other,0x2D9)) {
         case 0: case 1: case 8: case 9: case 85:
-            SCALE(0x5B)
+            percent = BYTE(PTR(self,0x334),0x5B);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         case 2: case 3: case 10: case 11:
-            SCALE(0x5C)
+            percent = BYTE(PTR(self,0x334),0x5C);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         case 4: case 5: case 12: case 13: case 84:
-            SCALE(0x5E)
+            percent = BYTE(PTR(self,0x334),0x5E);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         case 6: case 7:
-            SCALE(0x5D)
+            percent = BYTE(PTR(self,0x334),0x5D);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         case 26: case 27: case 28: case 29: case 30: case 31:
-            SCALE(0x5F)
+            percent = BYTE(PTR(self,0x334),0x5F);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         case 14: case 15: case 16: case 17: case 18: case 19: case 80: case 81:
-            SCALE(0x60)
+            percent = BYTE(PTR(self,0x334),0x60);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         case 20: case 21: case 22: case 23: case 24: case 25:
-            SCALE(0x62)
+            percent = BYTE(PTR(self,0x334),0x62);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         case 32: case 33: case 35: case 36: case 82: case 83:
-            SCALE(0x61)
+            percent = BYTE(PTR(self,0x334),0x61);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         case 57: case 58: case 59: case 60: case 61:
-            SCALE(0x64)
+            percent = BYTE(PTR(self,0x334),0x64);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         case 56: case 65: case 66: case 67: case 68: case 69: case 70:
         case 71: case 72: case 73: case 74: case 75: case 76:
-            SCALE(0x65)
+            percent = BYTE(PTR(self,0x334),0x65);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         default:
-            SCALE(0x63)
+            percent = BYTE(PTR(self,0x334),0x63);
+            damage = (s16)((f32)damage * (f32)(u32)(u8)percent / 100.0f + 0.5);
+            break;
         }
     }
     if (BYTE(other,0x2D8) < 11) {
@@ -143,24 +163,24 @@ s32 func_80230DD4(s32 arg0, u16 arg1, u16 arg2, u8 *arg3)
     damage += func_8022B640(damage / 10);
     fl = BYTE(D_801BBBF0,0x1033);
     if (fl & 7) damage = damage * (8 - fl) / 8;
-    if (BYTE(arg3,0x2DB)) {
-        if (BYTE(arg3,0x2D8) == 13) damage = (s16)((f32)damage / 3.0f + 0.5);
-        else if (BYTE(arg3,0x2D8) == 18) damage = (s16)((f32)damage * 0.4 + 0.5);
-        else if (BYTE(arg3,0x2D8) != 14 && BYTE(arg3,0x2D8) != 20 && BYTE(other,0x2D8) != 16) damage = 0;
+    if (BYTE(self,0x2DB)) {
+        if (BYTE(self,0x2D8) == 13) damage = (s16)((f32)damage / 3.0f + 0.5);
+        else if (BYTE(self,0x2D8) == 18) damage = (s16)((f32)damage * 0.4 + 0.5);
+        else if (BYTE(self,0x2D8) != 14 && BYTE(self,0x2D8) != 20 && BYTE(other,0x2D8) != 16) damage = 0;
     }
     if (damage >= 10000) damage = 9999;
-    if ((fl & 8) && D_801BBBF0 == arg3 - 0x44C) damage = 0;
+    if ((fl & 8) && D_801BBBF0 == self - 0x44C) damage = 0;
     func_8023011C(damage);
-    HALF(arg3,0x40) = damage;
-    UHALF(arg3,0x9A) = damage;
-    effect = (u8 *)func_80005670(arg0,D_802176F0);
+    HALF(self,0x40) = damage;
+    UHALF(self,0x9A) = damage;
+    effect = (u8 *)func_80005670(owner,D_802176F0);
     UHALF(effect,0x94) = damage;
-    if (D_801BBBF0 == arg3 - 0x44C) BYTE(effect,0x96) = 0;
+    if (D_801BBBF0 == self - 0x44C) BYTE(effect,0x96) = 0;
     else BYTE(effect,0x96) = 1;
     BYTE(effect,0x97) = 0;
     BYTE(effect,0x98) = 1;
     damage = (s16)((f32)(u32)D_801842A5[BYTE(other,0x2D9)*28] * (f32)damage / 100.0f + 0.5);
-    func_8022F248((struct func_8022F248_Struct *)arg3, damage);
+    func_8022F248((struct func_8022F248_Struct *)self, damage);
     return (u16)damage;
 }
 

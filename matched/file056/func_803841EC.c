@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_80175C58[];
 extern u8 D_801BBBF0[];
 extern void func_80005700();
@@ -45,9 +46,10 @@ extern f64 D_80389BD8;
 extern f64 D_80389BE0;
 
 void func_803841EC(struct func_803841EC_StructA *arg0, struct func_803841EC_StructOut **arg1) {
-    f32 sp3C;
-    s32 pad[2];
-    f32 sp30;
+    f32 angle;
+    f32 cosine;
+    s32 random;
+    f32 sine;
 
     (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
     (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
@@ -56,10 +58,12 @@ void func_803841EC(struct func_803841EC_StructA *arg0, struct func_803841EC_Stru
     (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
     if (!(arg0->unkA6++ & 0xF)) {
-        sp3C = func_8012C6B4(0x2000);
-        sp30 = func_8001EAD0((s16)sp3C);
-        D_80380F94((f32)(2.0 * sp30 + arg0->unk94), arg0->unk98,
-                   (f32)(2.0 * func_8001EB64((s16)sp3C) + arg0->unk9C), 0.0f, 0.3f, 0.0f, 5);
+        random = func_8012C6B4(0x2000);
+        angle = random;
+        sine = func_8001EAD0((s16)angle);
+        cosine = func_8001EB64((s16)angle);
+        D_80380F94((f32)(2.0 * sine + arg0->unk94), arg0->unk98,
+                   (f32)(2.0 * cosine + arg0->unk9C), 0.0f, 0.3f, 0.0f, 5);
     }
     if (func_80133A24(0x131) == 0) {
         (*arg1)->unk30->unk4B += 8;

@@ -62,6 +62,14 @@ def hits(text, whole_body=None):
     def add(rule, kind, detail): out.append((rule, kind, detail))
     for m in re.finditer(r'\bif\s*\((?:[^()]|\([^()]*\))*\)\s*\{\s*\}(?!\s*else)', b): add("empty-if", "hard", m.group(0)[:60])
     for m in re.finditer(r'\belse\s*\{\s*\}', b): add("empty-else", "hard", m.group(0))
+    # 11-28: a macro inside a function body is text substitution (same code as writing it out), so it is soft (style);
+    # the stack-forcing trick it once hid is the array-of-one rule below
+    for m in re.finditer(r'(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)', b): add("macro-in-body", "soft", "#define " + m.group(1))
+    # a one-element local array used only as name[0]: forces the value into a stack slot (no one writes this)
+    for m in re.finditer(r'(?:^|(?<=[;{}]))\s*(?:struct\s+\w+\s*\**|%s\s*\**)\s*(\w+)\s*\[\s*1\s*\]\s*;' % TYPE, b):
+        nm = m.group(1); rest = b[m.end():]
+        uses = re.findall(r'(?<![\w.>])%s\b(\s*\[\s*\w*\s*\])?' % re.escape(nm), rest)
+        if uses and all(u.replace(' ', '') == '[0]' for u in uses): add("array-of-one", "hard", nm + "[1]")
     for m in re.finditer(r'(?:^|[;{}])\s*\{\s*\}', b): add("empty-block", "hard", "{ }")
     lines = b.split('\n')
     for i, l in enumerate(lines):

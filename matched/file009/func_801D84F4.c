@@ -35,7 +35,7 @@ typedef struct {
     u8 pad0[0x30];
     func_801D8948_Struct30 *unk30;
 } func_801D8948_Struct24;
-
+extern void func_801FC830(f32, f32, f32, f32, s32);
 
 typedef struct func_801D84F4_StructPos {
     u8 pad[6];
@@ -60,25 +60,20 @@ typedef struct func_801D84F4_StructTable {
     u8 padC[6];
     u16 unk12;
 } func_801D84F4_StructTable;
-extern void func_801FC830(f32, f32, f32, f32, s32);
 typedef struct func_801D84F4_StructGlobal {
     u8 pad[0x434];
     u8 state;
 } func_801D84F4_StructGlobal;
-
 #define TABLE ((func_801D84F4_StructTable *) D_8018294C)
 #define STATE (((func_801D84F4_StructGlobal *)&D_801BBBF0)->state)
-#define STATEX (((func_801D84F4_StructGlobal *)state)->state)
+#define entry ((func_801D84F4_StructTable *)state)
 
 s32 func_801D84F4(func_801D84F4_StructObj *arg0, func_801D8948_Struct24 **arg1) {
     s32 state;
-    s32 saved;
     s32 effect;
-    func_801D84F4_StructPos *pos;
     func_801D8948_Struct30 *p1;
     func_801D8948_Struct30 *p2;
     func_801D8948_Struct30 *p3;
-#define entry ((func_801D84F4_StructTable *)state)
     f32 total;
     s32 one = 1;
 
@@ -87,59 +82,58 @@ s32 func_801D84F4(func_801D84F4_StructObj *arg0, func_801D8948_Struct24 **arg1) 
     if (state == 2) goto state2;
     if (state == 3) goto state3;
     if (state != 4) goto done;
-                if (STATE != one) goto done; {
-                    STATE = 2;
-                    arg0->unk93 = 1;
-                    arg0->unk94 = 0.0f;
-                    arg0->unk98 = arg0->unk74;
-                    arg0->unk74 = 0;
-                    if ((effect = TABLE[arg0->unk90].unk12) != 0) {
-                        func_801FC830((f32)((f64)(f32)arg0->pos->x / 10.0), (f32)((f64)(f32)arg0->pos->y / 10.0), (f32)((f64)(f32)arg0->pos->z / 10.0), 500.0f, effect);
-                    }
-                }
+    if (STATE != one) goto done;
+    STATE = 2;
+    arg0->unk93 = 1;
+    arg0->unk94 = 0.0f;
+    arg0->unk98 = arg0->unk74;
+    arg0->unk74 = 0;
+    if ((effect = TABLE[arg0->unk90].unk12) != 0) {
+        func_801FC830((f32)((f64)(f32)arg0->pos->x / 10.0), (f32)((f64)(f32)arg0->pos->y / 10.0), (f32)((f64)(f32)arg0->pos->z / 10.0), 500.0f, effect);
+    }
     goto done;
 state1:
-        p1 = arg1[0]->unk30;
-        p1->unk8 += TABLE[arg0->unk90].unk8 / 3.0;
-        p2 = arg1[1]->unk30;
-        p2->unk8 += 2.0 * TABLE[arg0->unk90].unk8 / 3.0;
-        p3 = arg1[2]->unk30;
-        p3->unk8 += (f64)TABLE[arg0->unk90].unk8;
-        state = (s32)&TABLE[arg0->unk90];
-        total = (f32)((f64)arg0->unk94 + (f64)entry->unk8);
-        arg0->unk94 = total;
-        if ((f32)(u32)entry->unk6 <= total) {
-            STATE = 3;
-            arg0->unk93 = 2;
-            arg0->unk94 = 0.0f;
-        }
+    p1 = arg1[0]->unk30;
+    p1->unk8 += TABLE[arg0->unk90].unk8 / 3.0;
+    p2 = arg1[1]->unk30;
+    p2->unk8 += 2.0 * TABLE[arg0->unk90].unk8 / 3.0;
+    p3 = arg1[2]->unk30;
+    p3->unk8 += (f64)TABLE[arg0->unk90].unk8;
+    state = (s32)&TABLE[arg0->unk90];
+    total = (f32)((f64)arg0->unk94 + (f64)entry->unk8);
+    arg0->unk94 = total;
+    if ((f32)(u32)entry->unk6 <= total) {
+        STATE = 3;
+        arg0->unk93 = 2;
+        arg0->unk94 = 0.0f;
+    }
     goto done;
 state2:
-        if (STATE == 4) {
-            STATE = 5;
-            arg0->unk93 = 3;
-            arg0->unk94 = 0.0f;
-        }
-    if (1) goto done;
+    if (STATE == 4) {
+        STATE = 5;
+        arg0->unk93 = 3;
+        arg0->unk94 = 0.0f;
+    }
+    goto done;
 state3:
-                p1 = arg1[0]->unk30;
-                p1->unk8 -= TABLE[arg0->unk90].unk8 / 3.0;
-                p2 = arg1[1]->unk30;
-                p2->unk8 -= 2.0 * TABLE[arg0->unk90].unk8 / 3.0;
-                p3 = arg1[2]->unk30;
-                p3->unk8 -= (f64)TABLE[arg0->unk90].unk8;
-                state = (s32)&TABLE[arg0->unk90];
-                total = (f32)((f64)arg0->unk94 + (f64)entry->unk8);
-                arg0->unk94 = total;
-                if ((f32)(u32)entry->unk6 <= total) {
-                    STATE = 0;
-                    arg0->unk93 = 4;
-                    arg0->unk94 = 0.0f;
-                    arg0->unk74 = arg0->unk98;
-                    arg1[0]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
-                    arg1[1]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
-                    arg1[2]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
-                }
+    p1 = arg1[0]->unk30;
+    p1->unk8 -= TABLE[arg0->unk90].unk8 / 3.0;
+    p2 = arg1[1]->unk30;
+    p2->unk8 -= 2.0 * TABLE[arg0->unk90].unk8 / 3.0;
+    p3 = arg1[2]->unk30;
+    p3->unk8 -= (f64)TABLE[arg0->unk90].unk8;
+    state = (s32)&TABLE[arg0->unk90];
+    total = (f32)((f64)arg0->unk94 + (f64)entry->unk8);
+    arg0->unk94 = total;
+    if ((f32)(u32)entry->unk6 <= total) {
+        STATE = 0;
+        arg0->unk93 = 4;
+        arg0->unk94 = 0.0f;
+        arg0->unk74 = arg0->unk98;
+        arg1[0]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
+        arg1[1]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
+        arg1[2]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
+    }
 done:
     return 1;
 }

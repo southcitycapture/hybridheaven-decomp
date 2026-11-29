@@ -1,5 +1,4 @@
 #include "common.h"
-
 extern u8 D_801BBBF0[];
 typedef struct func_801300E8_Struct {
     u8 pad0[0x30];
@@ -17,10 +16,11 @@ typedef struct func_801300E8_Struct {
     f32 unk114C;
 } func_801300E8_Struct;
 #define G ((func_801300E8_Struct *)D_801BBBF0)
+
 extern void func_801518D4(s32, u8, s32);
+
 void func_801300E8(void) {
     s32 v;
-    s32 n;
     f32 a;
 
     if (G->unk112C != 0) {

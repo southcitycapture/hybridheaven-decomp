@@ -1,4 +1,29 @@
 #include "common.h"
+struct func_801E1E48_Struct {
+    u8 pad0[0xC];
+    s32 unkC;
+};
+struct func_801E4EE0_Leaf {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad1[0x2];
+    s16 unk12;
+    u8 pad2[0x4B - 0x14];
+    u8 unk4B;
+};
+struct func_801E4EE0_Mid {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad1[0x30 - 0x23];
+    struct func_801E4EE0_Leaf *unk30;
+};
+struct func_801E4EE0_Obj {
+    u8 pad0[0x1C];
+    struct func_801E4EE0_Mid *unk1C;
+};
+
 
 extern u8 func_8038D830[];
 #define A (func_8038D830 + 0x5C)
@@ -35,26 +60,22 @@ extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012CF8C(s32, s32, s32, s32);
 extern void *func_801BF6B0();
 extern u8 func_801D9F00[];
-struct func_801E1E48_Struct {
-    u8 pad0[0xC];
-    s32 unkC;
-};
 s32 func_801E38B4(s32 arg0, s32 arg1) {
     s32 var_s0;
-    s32 var_s0_2;
     s32 ta2;
     u8 *temp_s1;
 
+    temp_s1 = A;
     if (((struct func_801E1E48_Struct *)func_801BF6B0(2))->unkC < 2) {
         return 1;
     }
-    func_80005E44(Q, A);
+    func_80005E44(Q, temp_s1);
     func_80005E44(Q, B);
     func_80005E44(Q, D_801ECAD8);
     func_80005E44(Q, D_801ECAF8);
     var_s0 = 0;
     do {
-        func_80005E44(Q, A);
+        func_80005E44(Q, temp_s1);
         var_s0 += 1;
     } while (var_s0 < 3);
     var_s0 = 0;

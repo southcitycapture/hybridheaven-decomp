@@ -1,10 +1,55 @@
+#include "common.h"
 #define LP(p,l) LQ(p,l)
 #define LQ(p,l) p##_##l
-#define func_80248484 func_80248484_ctx
-#define func_80247754 LP(fA, __LINE__)
-#include "context.h"
-#undef func_80248484
-#undef func_80247754
+typedef struct func_802474E4_StructNode {
+    u8 pad0[0x4];
+    f32 unk4;
+    u8 pad8[0x4];
+    f32 unkC;
+    u8 pad10[0x2];
+    s16 unk12;
+} func_802474E4_StructNode;
+typedef struct func_802474E4_StructMid {
+    u8 pad0[0x2C];
+    func_802474E4_StructNode *unk2C;
+} func_802474E4_StructMid;
+extern struct func_802474E4_StructMid *D_801BBCD0;
+typedef struct func_802472C8_StructB {
+    u8 pad0[0x30];
+    f32 f[6];
+} func_802472C8_StructB;
+typedef struct func_802472C8_StructA {
+    u8 pad0[0x2C];
+    func_802472C8_StructB *unk2C;
+} func_802472C8_StructA;
+extern func_802472C8_StructA *D_801BBCD8;
+extern f32 D_8025C71C;
+extern f32 D_8025C720;
+extern f32 D_8025C724;
+typedef struct func_80249A58_StructTbl {
+    u8 unk0;
+    u8 pad1[0x13];
+} func_80249A58_StructTbl;
+extern struct func_80249A58_StructTbl D_8025C728[];
+extern u8 D_8025C7E8;
+#define LQ(p,l) p##_##l
+#define LP(p,l) LQ(p,l)
+extern void func_800058DC(void *, void *);
+extern s32 func_80010550();
+extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+typedef struct func_80247C54_Struct5 {
+    s32 a, b, c, d, e;
+} func_80247C54_Struct5;
+extern void *func_8012C4D0(void *, func_80247C54_Struct5, s32);
+typedef struct func_80247C54_StructE {
+    u8 unk0;
+    u8 pad1[3];
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} func_80247C54_StructE;
+
 
 typedef struct func_80248484_Struct {
     u8 pad0[0x2C];
@@ -38,7 +83,8 @@ extern void func_80248738();
 
 void func_80248484(func_80248484_Struct *arg0, s32 arg1) {
     s32 sp7C;
-    s32 pad[2];
+    func_802474E4_StructMid *m;
+    func_80248484_Obj *obj;
     f32 a;
     f32 b;
     s32 i;
@@ -46,8 +92,6 @@ void func_80248484(func_80248484_Struct *arg0, s32 arg1) {
     f32 dz;
     func_802472C8_StructB *v;
     func_80247C54_StructE *e;
-    func_80248484_Obj *obj;
-    func_802474E4_StructMid *m;
     s16 t;
 
     sp7C = arg0->unk5C;

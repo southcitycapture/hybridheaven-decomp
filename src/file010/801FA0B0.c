@@ -255,24 +255,43 @@ struct func_801FA374_Struct {
 
 extern struct func_801FA2E0_Struct D_8021703C;
 
-s32 func_801FA374(u8 arg0)
-{
-  s32 temp_v0;
-  s32 *temp_t0;
-  s32 *new_var;
-  new_var = &D_802170B4;
-  temp_t0 = new_var;
-  if ((*new_var) == 0)
-  {
-    temp_v0 = (*(&D_802170B4) = func_8012C4D0(0, D_8021703C, 8));
-    if (temp_v0 != 0)
-    {
-      ((struct func_801FA374_Struct *) temp_v0)->unkAF = arg0;
-      return 1;
+#define D_8021703C D_8021703C__func_801FA374
+#define func_8012C4D0 func_8012C4D0__func_801FA374
+#define func_801FA2E0_Struct func_801FA2E0_Struct__func_801FA374
+#define func_801FA374_Struct func_801FA374_Struct__func_801FA374
+struct func_801FA2E0_Struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+s32 func_8012C4D0(s32, struct func_801FA2E0_Struct, s32);
+
+
+struct func_801FA374_Struct {
+    u8 pad0[0xAF];
+    u8 unkAF;
+};
+
+extern struct func_801FA2E0_Struct D_8021703C;
+
+s32 func_801FA374(u8 arg0) {
+    s32 temp_v0;
+
+    if (D_802170B4 == 0) {
+        temp_v0 = D_802170B4 = func_8012C4D0(0, D_8021703C, 8);
+        if (temp_v0 != 0) {
+            ((struct func_801FA374_Struct *) temp_v0)->unkAF = arg0;
+            return 1;
+        }
     }
-  }
-  return 0;
+    return 0;
 }
+#undef D_8021703C
+#undef func_8012C4D0
+#undef func_801FA2E0_Struct
+#undef func_801FA374_Struct
 
 
 extern struct func_801FA2E0_Struct D_80217064;

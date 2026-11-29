@@ -1,4 +1,5 @@
-#include "context.h"
+#include "common.h"
+
 
 typedef struct {
     s16 x;
@@ -15,7 +16,6 @@ s32 func_803789B0(void *arg0, u8 arg1) {
     func_803789B0_Struct *p = arg0;
     u16 s0, s1, s2;
     u16 i;
-    s16 v;
 
     s0 = 0; s1 = 0; s2 = 0;
     for (i = 0; i < 14; i++) {

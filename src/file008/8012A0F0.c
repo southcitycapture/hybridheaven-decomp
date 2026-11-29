@@ -886,16 +886,16 @@ void func_8012B7C0(func_8012B7C0_Arg *arg0) {
 
 extern s32 func_8010854C(s32, s32, s32, s32, f32, f32);
 
-s32 func_8012B81C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    f32 *fp;
-    s32 *ap;
-    fp = (f32 *) &arg2;
-    ap = &arg3;
-    if (func_8010854C(arg0, arg1, arg2, arg3, fp[2], fp[3]) != 0) {
+#define func_8010854C func_8010854C__func_8012B81C
+extern s32 func_8010854C(f32, f32, f32, f32, f32, f32);
+
+s32 func_8012B81C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+    if (func_8010854C(arg0, arg1, arg2, arg3, arg4, arg5) != 0) {
         return 1;
     }
     return 0;
 }
+#undef func_8010854C
 
 /* hh-block asm/nonmatchings/file008/8012A0F0/_ro_regular_8641ecc9d1a98d43.s {"functions":[],"rodata":[],"rodata_bytes":[2149109688,5686984,8],"rodata_section":".rodata"} */
 #pragma GLOBAL_ASM("asm/nonmatchings/file008/8012A0F0/_ro_regular_8641ecc9d1a98d43.s")

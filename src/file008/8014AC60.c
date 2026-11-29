@@ -311,14 +311,14 @@ s32 func_8014B28C(u16 arg0, u8 arg1) {
 }
 
 
-s32 func_8014B2CC(s32 arg0) {
-    u8 *temp_v0;
-    s32 *temp_a;
 
-    temp_a = &arg0;
-    temp_v0 = func_8014B7CC(arg0 & 0xFFFF);
-    if (temp_v0 != NULL) {
-        return temp_v0[1];
+
+s32 func_8014B2CC(u16 arg0) {
+    u8 *entry;
+
+    entry = func_8014B7CC(arg0);
+    if (entry != NULL) {
+        return entry[1];
     }
     return 0xFF00;
 }
@@ -356,12 +356,12 @@ s32 func_8014B2FC(arg0, arg1)
 #undef func_8014B420_StructInner
 
 
-s32 func_8014B33C(s32 arg0) {
-    u8 *temp_v0;
-    s32 *temp_a;
 
-    temp_a = &arg0;
-    temp_v0 = func_8014B7CC(arg0 & 0xFFFF);
+
+s32 func_8014B33C(u16 arg0) {
+    u8 *temp_v0;
+
+    temp_v0 = func_8014B7CC(arg0);
     if (temp_v0 != NULL) {
         return *temp_v0;
     }
@@ -370,12 +370,12 @@ s32 func_8014B33C(s32 arg0) {
 
 
 
-s32 func_8014B36C(s32 arg0) {
-    u8 *temp_v0;
-    s32 *temp_a0;
 
-    temp_a0 = &arg0;
-    temp_v0 = func_8014B7CC(arg0 & 0xFFFF);
+
+s32 func_8014B36C(u16 arg0) {
+    u8 *temp_v0;
+
+    temp_v0 = func_8014B7CC(arg0);
     if (temp_v0 != NULL) {
         *temp_v0 |= 0x10;
         return 1;
@@ -397,12 +397,12 @@ s32 func_8014B3B0(u16 arg0, u8 arg1) {
 
 
 
-s32 func_8014B3F0(s32 arg0) {
-    void *temp_v0;
-    s32 *temp_a;
 
-    temp_a = &arg0;
-    temp_v0 = func_8014B7CC(arg0 & 0xFFFF);
+
+s32 func_8014B3F0(u16 arg0) {
+    void *temp_v0;
+
+    temp_v0 = func_8014B7CC(arg0);
     if (temp_v0 != NULL) {
         return ((u8 *)temp_v0)[8];
     }
@@ -1336,12 +1336,12 @@ u16 func_8014BC78(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
 
 
 
-s32 func_8014C068(s32 arg0) {
-    u8 *temp_v0;
-    s32 *arg_p;
 
-    arg_p = &arg0;
-    temp_v0 = func_8014B7CC(arg0 & 0xFFFF);
+
+s32 func_8014C068(u16 arg0) {
+    u8 *temp_v0;
+
+    temp_v0 = func_8014B7CC(arg0);
     if ((temp_v0 != NULL) && (*temp_v0 & 2)) {
         return 1;
     }
@@ -1437,17 +1437,32 @@ s32 func_8014C194(unsigned int arg0)
 
 
 
+#define func_8014B7CC func_8014B7CC__func_8014C1F0
+#define func_8014C1F0_Struct func_8014C1F0_Struct__func_8014C1F0
+extern void *func_8014B7CC(s32);
+
+
+struct func_8014C1F0_Struct {
+    u8 unk0;
+    u8 pad[3];
+    s32 unk4;
+    u8 unk8;
+    u8 unk9;
+};
+
 s32 func_8014C1F0(s32 arg0) {
     struct func_8014C1F0_Struct *temp_v0;
     s32 *temp_a;
 
     temp_a = &arg0;
-    temp_v0 = func_8014B7CC(arg0 & 0xFFFF);
+    temp_v0 = func_8014B7CC(*temp_a & 0xFFFF);
     if (temp_v0 != NULL && (temp_v0->unk0 & 2) && temp_v0->unk4 != 0) {
         return temp_v0->unk9;
     }
     return 0xFF00;
 }
+#undef func_8014B7CC
+#undef func_8014C1F0_Struct
 
 
 struct func_8014C23C_Inner {

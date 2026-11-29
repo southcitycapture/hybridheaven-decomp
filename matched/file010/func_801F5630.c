@@ -17,9 +17,8 @@ struct func_801F5630_Struct {
 
 s32 func_801F5630(struct func_801F5630_Struct *arg0) {
     struct func_801F5630_StructSub *sub;
-    s32 unused;
-    s32 value;
     s32 mask;
+    s32 value;
     u16 flags;
 
     sub = arg0->unk38;

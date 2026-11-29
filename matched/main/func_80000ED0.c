@@ -1,4 +1,7 @@
-#include "context.h"
+#include "common.h"
+extern void func_80026300(void *a0, void *a1, s32 a2);
+s32 func_800267F0();                                /* extern, unprototyped: called with 1 or 2 args */
+
 
 extern s16 D_80089356;
 
@@ -25,7 +28,8 @@ void func_80000ED0(func_80000ED0_Struct *arg0, void *arg1, func_80000ED0_StructI
                 arg0->unk898 = 0;
             }
         } else {
-            arg0->unk898 = temp_v0 ^ 1;
+            temp_t1 = temp_v0 ^ 1;
+            arg0->unk898 = temp_t1;
         }
         temp_a0 = func_800267F0(1);
         arg0->unk89C = arg0->unk89C + 1;

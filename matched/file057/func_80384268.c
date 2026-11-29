@@ -1,4 +1,14 @@
-#include "context.h"
+#include "common.h"
+void *func_800058DC(void *, void *);
+extern void func_8001B204();
+void func_80381F40(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s8 *arg7);
+typedef struct func_80384484_Struct {
+    u8 pad0[0xA9];
+    u8 unkA9;
+    u8 padAA[6];
+    s16 unkB0;
+} func_80384484_Struct;
+
 extern u8 func_80378D84();
 extern s32 func_80378E3C();
 extern u8 D_80389B64[];
@@ -22,9 +32,8 @@ void func_80384268(func_80384268_Struct *arg0, s32 arg1) {
     u8 sp67;
     u16 sp58[6];
     s32 v;
-    u8 pad;
+    u8 w;
     u8 sp52;
-    s32 w;
     func_80384268_Struct *p;
 
     sp58[0] = arg0->unk90[0];

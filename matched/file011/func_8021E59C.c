@@ -1,5 +1,4 @@
-#include "context.h"
-
+#include "common.h"
 typedef struct {
     u8 pad0[0xE];
     u16 unkE;
@@ -8,7 +7,6 @@ typedef struct {
     u8 pad75[0x9C - 0x75];
     u8 unk9C;
 } func_8021E59C_Struct3C;
-
 typedef struct {
     u8 pad0[0x2];
     u16 unk2;
@@ -16,7 +14,6 @@ typedef struct {
     s16 unk6;
     s16 unk8;
 } func_8021E59C_Struct68;
-
 typedef struct {
     u8 pad0[0x36];
     u16 unk36;
@@ -25,7 +22,14 @@ typedef struct {
     u8 pad60[0x68 - 0x60];
     func_8021E59C_Struct68 *unk68;
 } func_8021E59C_Actor;
-
+#define A ((func_8021E59C_Actor *)arg0)
+typedef struct {
+    u8 pad0[0xDC];
+    s32 unkDC;
+    u8 padE0[0x1031 - 0xE0];
+    u8 unk1031;
+} func_8021E59C_Dev;
+#define DEV ((func_8021E59C_Dev *)&D_801BBBF0)
 typedef struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -64,13 +68,26 @@ typedef struct {
     u8 pad391[0x3A8 - 0x391];
     f32 unk3A8;
 } func_8021E59C_Player;
-
-typedef struct {
+struct func_8021F9C8_Struct {
+    u8 pad0[0x2];
+    s16 unk2;
+    u8 pad1[0x30 - 0x4];
+    u16 unk30;
+    u8 unk32;
+    u8 pad2[0x328 - 0x33];
+    u8 unk328;
+    u8 pad3[0x392 - 0x329];
+    u8 unk392;
+};
+struct func_80220F60_Struct {
     u8 pad0[0xDC];
     s32 unkDC;
-    u8 padE0[0x1031 - 0xE0];
+    u8 pad1[0xEC - 0xE0];
+    s32 unkEC;
+    u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
-} func_8021E59C_Dev;
+};
+
 
 extern struct func_80220F60_Struct D_801BBBF0;
 extern struct func_8021F9C8_Struct D_801BC03C;
@@ -94,9 +111,6 @@ extern void func_8021F7AC(s32, s32);
 extern void func_8021FE14(s32, s32);
 extern void func_8021EB88(s32, s32);
 
-#define A ((func_8021E59C_Actor *)arg0)
-#define DEV ((func_8021E59C_Dev *)&D_801BBBF0)
-
 void func_8021E59C(s32 arg0, s32 arg1) {
     func_8021E59C_Struct3C *sp3C;
     func_8021E59C_Struct68 *t0;
@@ -105,11 +119,11 @@ void func_8021E59C(s32 arg0, s32 arg1) {
     f32 x;
     f32 z;
     u32 ret;
-    u8 pad[4];
+    s32 state;
     u8 ok;
     u16 flags;
 
-    sp3C = ((func_8021E59C_Actor *)arg0)->unk5C;
+    sp3C = (func_8021E59C_Struct3C *)((func_8021E59C_Actor *)arg0)->unk5C;
     t0 = ((func_8021E59C_Actor *)arg0)->unk68;
     if (arg0 == DEV->unkDC) {
         a2 = (func_8021E59C_Player *)&D_801BC03C;
@@ -125,11 +139,12 @@ void func_8021E59C(s32 arg0, s32 arg1) {
         func_802233B0(arg0, arg1);
         return;
     }
-    if (DEV->unk1031 >= 10 && DEV->unk1031 != 15) {
+    state = DEV->unk1031;
+    if (state >= 10 && state != 15) {
         func_8022310C(arg0, arg1);
         return;
     }
-    if (DEV->unk1031 != 5 || a2->unk30.f.a != 0) {
+    if (state != 5 || a2->unk30.f.a != 0) {
         return;
     }
     x = -t0->unk6 / 20.0;
@@ -174,7 +189,7 @@ void func_8021E59C(s32 arg0, s32 arg1) {
         }
     }
 done:
-    ret =func_8022560C(sp3C, a1, a2);
+    ret = func_8022560C(sp3C, a1, a2);
     if (a2->unk30.g.e == 5) {
         func_8022397C(arg0, a1, a2);
         return;
@@ -185,12 +200,12 @@ done:
         return;
     }
     flags = t0->unk4;
-    if ((flags & 0x8000) &&!(a1->unk30.b[0] & 1) && a2->unk6 >= 0x1F && ret != 6 && ret != 5 &&
+    if ((flags & 0x8000) && !(a1->unk30.b[0] & 1) && a2->unk6 >= 0x1F && ret != 6 && ret != 5 &&
         ret != 4 && ret != 9 && ret != 8 && ret != 7 && a1->unk2 != 0) {
         func_802237EC(arg0, a1, a2);
         return;
     }
-    if ((flags & 0x10) &&!(a1->unk30.b[0] & 1)) {
+    if ((flags & 0x10) && !(a1->unk30.b[0] & 1)) {
         if (func_802242D0(arg0, a1, a2) != 0) {
             a2->unk328 = 0;
             if (a1->unk30.f.d != 0) {

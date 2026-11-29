@@ -22,24 +22,23 @@ struct func_8000A780_Dst {
     struct func_8000A780_Dst2 *unk2C;
 };
 
-
-typedef struct func_8000A06C_StructGfx { u32 w0; u32 w1; } func_8000A06C_StructGfx;
-typedef struct func_8000A06C_StructData { s16 unk0; s16 unk2; u16 *unk4; } func_8000A06C_StructData;
-extern s32 func_80001060(void);
-extern u32 D_8004358C[];
-extern u32 D_800435B4[];
+typedef struct func_8000A06C_StructGfx { u32 unk0; u32 unk4; } func_8000A06C_StructGfx;
 extern func_8000A06C_StructGfx *D_8008D5BC;
-#define CMD(a,b) { func_8000A06C_StructGfx *_g = D_8008D5BC++; _g->w0 = (a); _g->w1 = (b); }
+extern s32 func_80001060(void);
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define CMD(a,b) { func_8000A06C_StructGfx *_g = D_8008D5BC++; _g->unk0 = (a); _g->unk4 = (b); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define gSPScisTextureRectangle(pkt, xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
+#define SCIS_TEXTURE_RECTANGLE(pkt,xl, yl, xh, yh, tile, s, t, dsdx, dtdy) \
 { func_8000A06C_StructGfx *_g = (pkt); \
-  _g->w0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16)(xh), 0), 12, 12) | _SHIFTL(MAX((s16)(yh), 0), 0, 12)); \
-  _g->w1 = (_SHIFTL((tile), 24, 3) | _SHIFTL(MAX((s16)(xl), 0), 12, 12) | _SHIFTL(MAX((s16)(yl), 0), 0, 12)); \
-  { func_8000A06C_StructGfx *_p = (pkt); _p->w0 = 0xE1000000; \
-    _p->w1 = (_SHIFTL(((s) - (((s16)(xl) < 0) ? (((dsdx) < 0) ? (MAX((((s16)(xl) * (dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (dsdx)) >> 7), 0))) : 0)), 16, 16) | _SHIFTL(((t) - (((yl) < 0) ? (((dtdy) < 0) ? (MAX((((s16)(yl) * (dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (dtdy)) >> 7), 0))) : 0)), 0, 16)); } \
-  { func_8000A06C_StructGfx *_p = (pkt); _p->w0 = _SHIFTL(0xF1, 24, 8); _p->w1 = (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16)); } }
+  _g->unk0 = (_SHIFTL(0xE4, 24, 8) | _SHIFTL(MAX((s16)(xh), 0), 12, 12) | _SHIFTL(MAX((s16)(yh), 0), 0, 12)); \
+  _g->unk4 = (_SHIFTL((tile), 24, 3) | _SHIFTL(MAX((s16)(xl), 0), 12, 12) | _SHIFTL(MAX((s16)(yl), 0), 0, 12)); \
+  { func_8000A06C_StructGfx *_p = (pkt); _p->unk0 = 0xE1000000; \
+    _p->unk4 = (_SHIFTL(((s) - (((s16)(xl) < 0) ? (((dsdx) < 0) ? (MAX((((s16)(xl) * (dsdx)) >> 7), 0)) : (MIN((((s16)(xl) * (dsdx)) >> 7), 0))) : 0)), 16, 16) | _SHIFTL(((t) - (((yl) < 0) ? (((dtdy) < 0) ? (MAX((((s16)(yl) * (dtdy)) >> 7), 0)) : (MIN((((s16)(yl) * (dtdy)) >> 7), 0))) : 0)), 0, 16)); } \
+  { func_8000A06C_StructGfx *_p = (pkt); _p->unk0 = _SHIFTL(0xF1, 24, 8); _p->unk4 = (_SHIFTL((dsdx), 16, 16) | _SHIFTL((dtdy), 0, 16)); } }
+typedef struct func_8000A06C_StructData { s16 unk0; s16 unk2; u16 *unk4; } func_8000A06C_StructData;
+extern u32 D_8004358C[];
+extern u32 D_800435B4[];
 #define DATA ((func_8000A06C_StructData *)arg0->unk2C)
 
 void func_8000A06C(struct func_8000A780_Dst *arg0) {
@@ -49,7 +48,8 @@ void func_8000A06C(struct func_8000A780_Dst *arg0) {
     u16 v;
     u16 *str;
     u16 c;
-    s32 pad[2];
+    s32 texS;
+    s32 texT;
 
     CMD(0xE7000000, 0);
     if (func_80001060() != 0) {
@@ -106,7 +106,9 @@ void func_8000A06C(struct func_8000A780_Dst *arg0) {
                     } else {
                         v = func_80009F8C(c);
                         if ((v & 0xC0) == (j << 6)) {
-                            gSPScisTextureRectangle(D_8008D5BC++, x << 2, y << 2, (s16)(x + 7) * 4, (s16)(y + 7) * 4, 0, ((s8)v & 0xF) * 256, ((s16)v & 0x30) * 16, 0x1000, 0x400);
+                            texS = ((s8)v & 0xF) * 256;
+                            texT = ((s16)v & 0x30) * 16;
+                            SCIS_TEXTURE_RECTANGLE(D_8008D5BC++,x << 2, y << 2, (s16)(x + 7) * 4, (s16)(y + 7) * 4, 0, texS, texT, 0x1000, 0x400);
                         }
                         x += 8;
                     }

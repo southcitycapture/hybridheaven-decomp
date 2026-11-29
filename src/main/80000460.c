@@ -511,43 +511,130 @@ typedef struct func_80000BF0_Obj {
 } func_80000BF0_Obj;
 
 /* GGA: mainSchedGfxThread */
-void func_80000BF0(func_80000BF0_Obj *arg0) {
-    void *sp5C;
-    func_80000BF0_Msg *sp58;
-    s32 sp50[2];
-    u8 pad[8];
-    u8 *temp_s0;
+#undef D_80037358
+#undef func_800266B0
+#undef func_80026B0C
+#undef func_80026C9C
+#undef func_80028F20
+#undef func_800295D0
+#undef func_80035050
+#define D_80037358 D_80037358__func_80000BF0_c083146b
+#define func_80000934 func_80000934__func_80000BF0_c083146b
+#define func_80000934_Head func_80000934_Head__func_80000BF0_c083146b
+#define func_80000934_Struct func_80000934_Struct__func_80000BF0_c083146b
+#define func_80000984 func_80000984__func_80000BF0_c083146b
+#define func_80000BF0_Msg func_80000BF0_Msg__func_80000BF0_c083146b
+#define func_80000BF0_Obj func_80000BF0_Obj__func_80000BF0_c083146b
+#define func_800266B0 func_800266B0__func_80000BF0_c083146b
+#define func_80026B0C func_80026B0C__func_80000BF0_c083146b
+#define func_80026C9C func_80026C9C__func_80000BF0_c083146b
+#define func_80028F20 func_80028F20__func_80000BF0_c083146b
+#define func_800295D0 func_800295D0__func_80000BF0_c083146b
+#define func_80035050 func_80035050__func_80000BF0_c083146b
+extern u8 D_80037358[];
+typedef struct func_80000934_Struct {
+    struct func_80000934_Struct *unk0;
+    s32 unk4;
+} func_80000934_Struct;
+typedef struct func_80000934_Head {
+    u8 pad[0x888];
+    func_80000934_Struct *unk888;
+} func_80000934_Head;
+void func_80000934(func_80000934_Head *arg0, func_80000934_Struct *arg1, s32 arg2);
+void func_80000984(u8 *arg0, s32 *arg1);
 
-    sp5C = NULL;
+#if __LINE__ == 2
+void func_80000BF0_alignment(void) { D_80037358[0] = 1; }
+#endif
+extern void func_800266B0(void *a0, void *a1, s32 a2);
+extern s32 func_80035050();
+extern s32 func_80028F20();
+extern void func_80026B0C(void *a0);
+extern void func_80026C9C(void *a0);
+extern void func_800295D0(s32 a0);
+
+typedef struct func_80000BF0_Msg {
+    u8 pad0[8];
+    u32 unk8;
+    s32 unkC;
+    u8 pad10[0x40];
+    void *unk50;
+    void *unk54;
+} func_80000BF0_Msg;
+
+typedef struct func_80000BF0_Obj {
+    u8 pad0[0x78];
+    u8 unk78[0x70];
+    u8 unkE8[0x38];
+    u8 unk120[0x38];
+    u8 unk158[0x734];
+    s32 unk88C;
+    s32 unk890;
+    s32 unk894;
+    u8 pad898[4];
+    s32 unk89C;
+    s32 unk8A0;
+} func_80000BF0_Obj;
+
+/* GGA: mainSchedGfxThread */
+void func_80000BF0(func_80000BF0_Obj *arg0) {
+    void *msg;
+    func_80000BF0_Msg *task;
+    func_80000934_Struct client;
+    u8 *waitQ;
+    u8 *cmdQ;
+
+    msg = NULL;
+    cmdQ = (u8 *)arg0 + 0x40;
 loop_1:
-    func_800266B0((u8 *)arg0 + 0x40, &sp58, 1);
-    while (func_80035050() == sp58->unkC || func_80028F20() == sp58->unkC) {
-        func_80000934((void *)arg0, (void *)sp50, (s32)(temp_s0 = arg0->unk158));
-        func_800266B0(temp_s0, &sp5C, 1);
-        func_80000984((u8 *)arg0, sp50);
+    func_800266B0(cmdQ, &task, 1);
+    while (func_80035050() == task->unkC || func_80028F20() == task->unkC) {
+        func_80000934((void *)arg0, &client, (s32)(waitQ = arg0->unk158));
+        func_800266B0(waitQ, &msg, 1);
+        func_80000984((u8 *)arg0, (s32 *)&client);
     }
     if (arg0->unk890 != 0) {
-        arg0->unk894 = (s32)sp58;
-        func_800266B0(arg0->unk158, &sp5C, 1);
+        arg0->unk894 = (s32)task;
+        func_800266B0(arg0->unk158, &msg, 1);
         arg0->unk894 = 0;
     }
-    arg0->unk88C = (s32)sp58;
-    func_80026B0C((u8 *)sp58 + 0x10);
-    func_80026C9C((u8 *)sp58 + 0x10);
-    func_800266B0(arg0->unkE8, &sp5C, 1);
+    arg0->unk88C = (s32)task;
+    func_80026B0C((u8 *)task + 0x10);
+    func_80026C9C((u8 *)task + 0x10);
+    func_800266B0(arg0->unkE8, &msg, 1);
     arg0->unk88C = 0;
-    func_800266B0(arg0->unk120, &sp5C, 1);
+    func_800266B0(arg0->unk120, &msg, 1);
     if (arg0->unk8A0 != 0) {
         func_800295D0(0);
         arg0->unk8A0 = 0;
     }
-    if (sp58->unk8 & 0x40) {
-        func_80026300(arg0->unk78, sp58, 1);
+    if (task->unk8 & 0x40) {
+        func_80026300(arg0->unk78, task, 1);
         arg0->unk89C = arg0->unk89C - 1;
     }
-    func_80026300(sp58->unk50, sp58->unk54, 1);
+    func_80026300(task->unk50, task->unk54, 1);
     goto loop_1;
 }
+#undef D_80037358
+#undef func_80000934
+#undef func_80000934_Head
+#undef func_80000934_Struct
+#undef func_80000984
+#undef func_80000BF0_Msg
+#undef func_80000BF0_Obj
+#undef func_800266B0
+#undef func_80026B0C
+#undef func_80026C9C
+#undef func_80028F20
+#undef func_800295D0
+#undef func_80035050
+#define D_80037358 D_80037358__func_80000BF0
+#define func_800266B0 func_800266B0__func_80000BF0
+#define func_80026B0C func_80026B0C__func_80000BF0
+#define func_80026C9C func_80026C9C__func_80000BF0
+#define func_80028F20 func_80028F20__func_80000BF0
+#define func_800295D0 func_800295D0__func_80000BF0
+#define func_80035050 func_80035050__func_80000BF0
 #undef D_80037358
 #undef func_800266B0
 #undef func_80026B0C
@@ -651,6 +738,22 @@ typedef struct func_80000ED0_StructInput {
     u32 unk8;
 } func_80000ED0_StructInput;
 
+#define func_80000ED0_Struct func_80000ED0_Struct__func_80000ED0
+#define func_80000ED0_StructInput func_80000ED0_StructInput__func_80000ED0
+
+
+
+typedef struct func_80000ED0_Struct {
+    u8 pad[0x898];
+    s32 unk898;
+    s32 unk89C;
+} func_80000ED0_Struct;
+
+typedef struct func_80000ED0_StructInput {
+    u8 pad[8];
+    u32 unk8;
+} func_80000ED0_StructInput;
+
 void func_80000ED0(func_80000ED0_Struct *arg0, void *arg1, func_80000ED0_StructInput *arg2) {
     s32 temp_a0;
     u32 temp_t1;
@@ -663,7 +766,8 @@ void func_80000ED0(func_80000ED0_Struct *arg0, void *arg1, func_80000ED0_StructI
                 arg0->unk898 = 0;
             }
         } else {
-            arg0->unk898 = temp_v0 ^ 1;
+            temp_t1 = temp_v0 ^ 1;
+            arg0->unk898 = temp_t1;
         }
         temp_a0 = func_800267F0(1);
         arg0->unk89C = arg0->unk89C + 1;
@@ -671,6 +775,8 @@ void func_80000ED0(func_80000ED0_Struct *arg0, void *arg1, func_80000ED0_StructI
     }
     func_80026300(arg1, arg2, 1);
 }
+#undef func_80000ED0_Struct
+#undef func_80000ED0_StructInput
 
 
 typedef struct func_80000F78_Struct {

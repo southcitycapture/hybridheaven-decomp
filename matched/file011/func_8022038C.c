@@ -1,0 +1,139 @@
+#include "common.h"
+extern s32 D_801BBCCC;
+struct func_8021F9C8_Struct {
+    u8 pad0[0x2];
+    s16 unk2;
+    u8 pad1[0x30 - 0x4];
+    u16 unk30;
+    u8 unk32;
+    u8 pad2[0x328 - 0x33];
+    u8 unk328;
+    u8 pad3[0x392 - 0x329];
+    u8 unk392;
+};
+extern struct func_8021F9C8_Struct D_801BC03C;
+extern struct func_8021F9C8_Struct D_801BC3D8;
+extern u8 D_8022560C(void *);
+extern s32 func_80010550(s32, s32);
+struct func_8021E52C_Struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+extern s32 func_80011140(s32, s32, struct func_8021E52C_Struct, s32);
+extern void func_8013A28C();
+extern void func_802237B0(s32, s32);
+extern void func_80224E00(s32, s16);
+extern void func_802256E4(struct func_8021E52C_Struct *arg0, s32 arg1, s32 arg2);
+
+
+struct func_8022038C_StructRotation { u8 pad[0x12]; s16 angle; };
+struct func_8022038C_StructNode { u8 pad[0x2C]; struct func_8022038C_StructRotation *rot; };
+struct func_8022038C_StructObject { struct func_8022038C_StructNode *node; u8 pad[0x58]; s32 data; };
+struct func_8022038C_StructValue {
+    union { struct func_8021E52C_Struct vec; struct { u8 pad[6]; u16 flags; } parts; } u;
+};
+struct func_8022038C_StructData { u8 pad[0x1C]; struct func_8022038C_StructValue value; };
+struct func_8022038C_StructFlags {
+    u8 pad[0x30];
+    union { u32 word; struct { u32 pad:9; u32 mode:2; u32 rest:21; } bits; u8 bytes[4]; } flags;
+};
+extern void func_80011328(s32, void *);
+extern void func_800111E0(s32, void *);
+
+void func_8022038C(s32 arg0, s32 arg1, s16 arg2)
+{
+    struct func_8022038C_StructRotation *rot;
+    s32 data;
+    struct func_8022038C_StructFlags *flags;
+    s16 turn;
+    struct func_8021E52C_Struct value;
+    s16 diff;
+    u8 mode;
+    s16 delta;
+    union { s32 turn2; struct func_8022038C_StructValue **ref; } local;
+    struct func_8021E52C_Struct other;
+    struct func_8022038C_StructValue *ptr;
+
+    rot = ((struct func_8022038C_StructObject *)arg1)->node->rot;
+    data = *(s32 *)(arg0 + 0x5C);
+    if ((struct func_8022038C_StructObject *)arg0 == *(struct func_8022038C_StructObject **)&D_801BBCCC) flags = (struct func_8022038C_StructFlags *)&D_801BC03C;
+    else flags = (struct func_8022038C_StructFlags *)&D_801BC3D8;
+    delta = rot->angle - arg2;
+    if (delta & 0x1000) diff = (delta & 0x1FFF) - 0x2000;
+    else diff = delta & 0x1FFF;
+    mode = D_8022560C((void *)data);
+    if (mode >= 29) {
+        if (mode != 255) goto fallback;
+        goto fallback;
+    }
+    switch (mode) {
+    case 7: case 8: case 9:
+        func_802237B0(arg0, 1);
+        flags->flags.bits.mode = 0;
+        if (func_80010550(arg1, data)) {
+            local.ref = &ptr;
+            *local.ref = &((struct func_8022038C_StructData *)data)->value;
+            func_80011328(arg1, (void *)((s32)*local.ref + 6));
+            func_802256E4(&value, arg0, 1);
+            *((u16 *)((u8 *)&value + 6)) = (*local.ref)->u.parts.flags;
+            if (mode == 7) {
+                if (*((u16 *)((u8 *)&value + 6)) & 0x10) turn = 0x800;
+                else turn = 0x1800;
+            } else if (mode == 8) {
+                if (*((u16 *)((u8 *)&value + 6)) & 0x10) turn = 0x1800;
+                else turn = 0x800;
+                *((u16 *)((u8 *)&value + 6)) ^= 0x10;
+            } else turn = 0x1000;
+            rot->angle += turn;
+            rot->angle &= 0x1FFF;
+            func_80224E00(arg0, turn);
+            (*local.ref)->u.vec = value;
+            func_8013A28C(arg1, value);
+            func_80010550(arg1, data);
+            flags->flags.bytes[2] = (flags->flags.bytes[2] & ~0xE0) | 0x80;
+        }
+        break;
+    case 1:
+        func_802237B0(arg0, 1);
+        if (diff < -0x100) rot->angle = (s16)(rot->angle + 0x100) & 0x1FFF;
+        else if (diff > 0x100) rot->angle = (s16)(rot->angle - 0x100) & 0x1FFF;
+        else rot->angle = arg2 & 0x1FFF;
+        func_80010550(arg1, data);
+        func_800111E0(arg1, (u8 *)data + 0x22);
+        flags->flags.bytes[2] = (flags->flags.bytes[2] & ~0xE0) | 0x80;
+        break;
+    case 4: case 5: case 6:
+        func_802237B0(arg0, 1);
+        local.turn2 = func_80010550(arg1, data);
+        if (local.turn2) {
+            local.turn2 = (u32)local.turn2 < 0U;
+            if (mode == 6) {
+                local.turn2 = 0x1000;
+                flags->flags.bits.mode ^= 1;
+            } else if (mode == 4) {
+                if (flags->flags.bits.mode == 3) local.turn2 = 0x800;
+                else local.turn2 = -0x800;
+            } else if (mode == 5) {
+                if (flags->flags.bits.mode != 3) local.turn2 = 0x800;
+                else local.turn2 = -0x800;
+            }
+            ((struct func_8022038C_StructObject *)arg1)->node->rot->angle += local.turn2;
+            ((struct func_8022038C_StructObject *)arg1)->node->rot->angle &= 0x1FFF;
+            func_802256E4(&other, arg0, 0);
+            func_8013A28C(arg1, other);
+            func_80010550(arg1, data);
+        }
+        break;
+    case 0: case 28: default:
+fallback:
+        if (flags->flags.bits.mode == 3) diff = -diff;
+        if (((struct func_8022038C_StructData *)data)->value.u.vec.unk0 == 0x19100AA) func_802256E4(&value, arg0, 1);
+        else if (diff < -0xC00 || diff > 0xC00) func_802256E4(&value, arg0, 9);
+        else if (diff < -0x400) func_802256E4(&value, arg0, 8);
+        else if (diff > 0x400) func_802256E4(&value, arg0, 7);
+        else func_802256E4(&value, arg0, 1);
+        func_80011140(arg1, data, value, 2);
+        break;
+    }
+}

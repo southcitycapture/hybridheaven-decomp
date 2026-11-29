@@ -1327,15 +1327,103 @@ typedef struct func_801D84F4_StructGlobal {
 #define STATE (((func_801D84F4_StructGlobal *)&D_801BBBF0)->state)
 #define STATEX (((func_801D84F4_StructGlobal *)state)->state)
 
+#undef D_8018294C
+#undef D_801BBBF0
+#undef STATE
+#undef TABLE
+#undef func_801D8948_Struct14
+#undef func_801D8948_Struct24
+#undef func_801D8948_Struct30
+#undef func_801D8948_StructBBF0
+#undef func_801D8948_StructE0
+#undef func_801FC830
+#define D_8018294C D_8018294C__func_801D84F4_d66dd2cf
+#define D_801BBBF0 D_801BBBF0__func_801D84F4_d66dd2cf
+#define func_801D84F4_StructGlobal func_801D84F4_StructGlobal__func_801D84F4_d66dd2cf
+#define func_801D84F4_StructObj func_801D84F4_StructObj__func_801D84F4_d66dd2cf
+#define func_801D84F4_StructPos func_801D84F4_StructPos__func_801D84F4_d66dd2cf
+#define func_801D84F4_StructTable func_801D84F4_StructTable__func_801D84F4_d66dd2cf
+#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D84F4_d66dd2cf
+#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D84F4_d66dd2cf
+#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D84F4_d66dd2cf
+#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D84F4_d66dd2cf
+#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D84F4_d66dd2cf
+#define func_801FC830 func_801FC830__func_801D84F4_d66dd2cf
+typedef struct {
+    u8 pad0[6];
+    u16 unk6;
+    f32 unk8;
+    u8 pad1[0x14 - 0xC];
+} func_801D8948_Struct14;
+extern func_801D8948_Struct14 D_8018294C[];
+typedef struct {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad1[2];
+    s16 unk12;
+} func_801D8948_Struct30;
+typedef struct {
+    u8 pad0[0x2C];
+    func_801D8948_Struct30 *unk2C;
+} func_801D8948_StructE0;
+typedef struct {
+    u8 pad0[0xE0];
+    func_801D8948_StructE0 *unkE0;
+    u8 pad1[0x198 - 0xE4];
+    f32 unk198;
+    u8 pad2[4];
+    f32 unk1A0;
+    u8 pad3[0x328 - 0x1A4];
+    f32 unk328;
+    f32 unk32C;
+    f32 unk330;
+} func_801D8948_StructBBF0;
+extern func_801D8948_StructBBF0 D_801BBBF0;
+typedef struct {
+    u8 pad0[0x30];
+    func_801D8948_Struct30 *unk30;
+} func_801D8948_Struct24;
+extern void func_801FC830(f32, f32, f32, f32, s32);
+
+typedef struct func_801D84F4_StructPos {
+    u8 pad[6];
+    s16 x, y, z;
+} func_801D84F4_StructPos;
+typedef struct func_801D84F4_StructObj {
+    u8 pad[0x38];
+    func_801D84F4_StructPos *pos;
+    u8 pad3C[0x38];
+    s32 unk74;
+    u8 pad78[0x18];
+    u8 unk90;
+    u8 pad91[2];
+    u8 unk93;
+    f32 unk94;
+    s32 unk98;
+} func_801D84F4_StructObj;
+typedef struct func_801D84F4_StructTable {
+    u8 pad[6];
+    u16 unk6;
+    f32 unk8;
+    u8 padC[6];
+    u16 unk12;
+} func_801D84F4_StructTable;
+typedef struct func_801D84F4_StructGlobal {
+    u8 pad[0x434];
+    u8 state;
+} func_801D84F4_StructGlobal;
+#define TABLE ((func_801D84F4_StructTable *) D_8018294C)
+#define STATE (((func_801D84F4_StructGlobal *)&D_801BBBF0)->state)
+#define entry ((func_801D84F4_StructTable *)state)
+
 s32 func_801D84F4(func_801D84F4_StructObj *arg0, func_801D8948_Struct24 **arg1) {
     s32 state;
-    s32 saved;
     s32 effect;
-    func_801D84F4_StructPos *pos;
     func_801D8948_Struct30 *p1;
     func_801D8948_Struct30 *p2;
     func_801D8948_Struct30 *p3;
-#define entry ((func_801D84F4_StructTable *)state)
     f32 total;
     s32 one = 1;
 
@@ -1344,62 +1432,86 @@ s32 func_801D84F4(func_801D84F4_StructObj *arg0, func_801D8948_Struct24 **arg1) 
     if (state == 2) goto state2;
     if (state == 3) goto state3;
     if (state != 4) goto done;
-                if (STATE != one) goto done; {
-                    STATE = 2;
-                    arg0->unk93 = 1;
-                    arg0->unk94 = 0.0f;
-                    arg0->unk98 = arg0->unk74;
-                    arg0->unk74 = 0;
-                    if ((effect = TABLE[arg0->unk90].unk12) != 0) {
-                        func_801FC830((f32)((f64)(f32)arg0->pos->x / 10.0), (f32)((f64)(f32)arg0->pos->y / 10.0), (f32)((f64)(f32)arg0->pos->z / 10.0), 500.0f, effect);
-                    }
-                }
+    if (STATE != one) goto done;
+    STATE = 2;
+    arg0->unk93 = 1;
+    arg0->unk94 = 0.0f;
+    arg0->unk98 = arg0->unk74;
+    arg0->unk74 = 0;
+    if ((effect = TABLE[arg0->unk90].unk12) != 0) {
+        func_801FC830((f32)((f64)(f32)arg0->pos->x / 10.0), (f32)((f64)(f32)arg0->pos->y / 10.0), (f32)((f64)(f32)arg0->pos->z / 10.0), 500.0f, effect);
+    }
     goto done;
 state1:
-        p1 = arg1[0]->unk30;
-        p1->unk8 += TABLE[arg0->unk90].unk8 / 3.0;
-        p2 = arg1[1]->unk30;
-        p2->unk8 += 2.0 * TABLE[arg0->unk90].unk8 / 3.0;
-        p3 = arg1[2]->unk30;
-        p3->unk8 += (f64)TABLE[arg0->unk90].unk8;
-        state = (s32)&TABLE[arg0->unk90];
-        total = (f32)((f64)arg0->unk94 + (f64)entry->unk8);
-        arg0->unk94 = total;
-        if ((f32)(u32)entry->unk6 <= total) {
-            STATE = 3;
-            arg0->unk93 = 2;
-            arg0->unk94 = 0.0f;
-        }
+    p1 = arg1[0]->unk30;
+    p1->unk8 += TABLE[arg0->unk90].unk8 / 3.0;
+    p2 = arg1[1]->unk30;
+    p2->unk8 += 2.0 * TABLE[arg0->unk90].unk8 / 3.0;
+    p3 = arg1[2]->unk30;
+    p3->unk8 += (f64)TABLE[arg0->unk90].unk8;
+    state = (s32)&TABLE[arg0->unk90];
+    total = (f32)((f64)arg0->unk94 + (f64)entry->unk8);
+    arg0->unk94 = total;
+    if ((f32)(u32)entry->unk6 <= total) {
+        STATE = 3;
+        arg0->unk93 = 2;
+        arg0->unk94 = 0.0f;
+    }
     goto done;
 state2:
-        if (STATE == 4) {
-            STATE = 5;
-            arg0->unk93 = 3;
-            arg0->unk94 = 0.0f;
-        }
-    if (1) goto done;
+    if (STATE == 4) {
+        STATE = 5;
+        arg0->unk93 = 3;
+        arg0->unk94 = 0.0f;
+    }
+    goto done;
 state3:
-                p1 = arg1[0]->unk30;
-                p1->unk8 -= TABLE[arg0->unk90].unk8 / 3.0;
-                p2 = arg1[1]->unk30;
-                p2->unk8 -= 2.0 * TABLE[arg0->unk90].unk8 / 3.0;
-                p3 = arg1[2]->unk30;
-                p3->unk8 -= (f64)TABLE[arg0->unk90].unk8;
-                state = (s32)&TABLE[arg0->unk90];
-                total = (f32)((f64)arg0->unk94 + (f64)entry->unk8);
-                arg0->unk94 = total;
-                if ((f32)(u32)entry->unk6 <= total) {
-                    STATE = 0;
-                    arg0->unk93 = 4;
-                    arg0->unk94 = 0.0f;
-                    arg0->unk74 = arg0->unk98;
-                    arg1[0]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
-                    arg1[1]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
-                    arg1[2]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
-                }
+    p1 = arg1[0]->unk30;
+    p1->unk8 -= TABLE[arg0->unk90].unk8 / 3.0;
+    p2 = arg1[1]->unk30;
+    p2->unk8 -= 2.0 * TABLE[arg0->unk90].unk8 / 3.0;
+    p3 = arg1[2]->unk30;
+    p3->unk8 -= (f64)TABLE[arg0->unk90].unk8;
+    state = (s32)&TABLE[arg0->unk90];
+    total = (f32)((f64)arg0->unk94 + (f64)entry->unk8);
+    arg0->unk94 = total;
+    if ((f32)(u32)entry->unk6 <= total) {
+        STATE = 0;
+        arg0->unk93 = 4;
+        arg0->unk94 = 0.0f;
+        arg0->unk74 = arg0->unk98;
+        arg1[0]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
+        arg1[1]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
+        arg1[2]->unk30->unk8 = (f32)((f64)(f32)arg0->pos->y / 10.0);
+    }
 done:
     return 1;
 }
+#undef TABLE
+#undef STATE
+#undef entry
+#undef D_8018294C
+#undef D_801BBBF0
+#undef func_801D84F4_StructGlobal
+#undef func_801D84F4_StructObj
+#undef func_801D84F4_StructPos
+#undef func_801D84F4_StructTable
+#undef func_801D8948_Struct14
+#undef func_801D8948_Struct24
+#undef func_801D8948_Struct30
+#undef func_801D8948_StructBBF0
+#undef func_801D8948_StructE0
+#undef func_801FC830
+#define D_8018294C D_8018294C__func_801D84F4
+#define D_801BBBF0 D_801BBBF0__func_801D84F4
+#define STATE (((func_801D84F4_StructGlobal *)&D_801BBBF0)->state)
+#define TABLE ((func_801D84F4_StructTable *) D_8018294C)
+#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D84F4
+#define func_801D8948_Struct24 func_801D8948_Struct24__func_801D84F4
+#define func_801D8948_Struct30 func_801D8948_Struct30__func_801D84F4
+#define func_801D8948_StructBBF0 func_801D8948_StructBBF0__func_801D84F4
+#define func_801D8948_StructE0 func_801D8948_StructE0__func_801D84F4
+#define func_801FC830 func_801FC830__func_801D84F4
 #undef TABLE
 #undef STATE
 #undef STATEX
@@ -2103,81 +2215,122 @@ typedef struct func_801D9F00_StructEntry {
 } func_801D9F00_StructEntry;
 extern void func_801FC830(f32, f32, f32, f32, s32);
 
+#undef D_8018294C
+#undef func_801D8948_Struct14
+#undef func_801FC830
+#define D_8018294C D_8018294C__func_801D9F00_2b432416
+#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D9F00_2b432416
+#define func_801D9F00_Struct func_801D9F00_Struct__func_801D9F00_2b432416
+#define func_801D9F00_StructCoords func_801D9F00_StructCoords__func_801D9F00_2b432416
+#define func_801D9F00_StructEntry func_801D9F00_StructEntry__func_801D9F00_2b432416
+#define func_801D9F00_StructLink func_801D9F00_StructLink__func_801D9F00_2b432416
+#define func_801FC830 func_801FC830__func_801D9F00_2b432416
+typedef struct {
+    u8 pad0[6];
+    u16 unk6;
+    f32 unk8;
+    u8 pad1[0x14 - 0xC];
+} func_801D8948_Struct14;
+extern func_801D8948_Struct14 D_8018294C[];
+extern void func_801FC830(f32, f32, f32, f32, s32);
+
+
+typedef struct { u8 pad[6]; s16 x, y, z; } func_801D9F00_StructCoords;
+typedef struct { u8 pad[0x30]; f32 *position; } func_801D9F00_StructLink;
+typedef struct {
+    u8 pad[0x24]; func_801D9F00_StructLink *link;
+    u8 pad28[0xE]; u16 id; func_801D9F00_StructCoords *coords;
+    u8 pad3C[0x54]; u8 kind, flag, pad92, state; f32 timer; s32 handle;
+} func_801D9F00_Struct;
+typedef struct {
+    u8 pad[6]; u16 limit; f32 speed; u8 padC[2]; u16 anim; u8 pad10[2]; u16 effect;
+} func_801D9F00_StructEntry;
+#define SETTINGS ((func_801D9F00_StructEntry *)D_8018294C)
+
 s32 func_801D9F00(func_801D9F00_Struct *arg0, s32 arg1)
 {
-    s32 state;
     s32 effect;
+    func_801D8948_Struct14 *setting;
     func_801D9F00_StructCoords *coords;
-    func_801D9F00_StructEntry *entry;
-    func_801D9F00_StructPos *pos;
+    f32 *pos;
     f32 value;
+    const u8 *movementKind;
 
     if (arg0->kind == 0x64 && func_80133A24(0x147) != 0) {
         func_80150314(arg0, 0x67);
         arg0->flag = 0;
-        arg0->handle = func_8012C97C(arg0->id, ((func_801D9F00_StructEntry *)D_8018294C)[arg0->kind].anim);
+        arg0->handle = func_8012C97C(arg0->id, SETTINGS[arg0->kind].anim);
         return 0;
     }
-    state = arg0->state;
-    if (state == 0) goto state0;
-    if (state == 1) goto state1;
-    if (state == 2) goto state2;
-    if (state == 3) goto state3;
+    movementKind = &arg0->kind;
+    if (arg0->state == 0) goto state0;
+    if (arg0->state == 1) goto state1;
+    if (arg0->state == 2) goto state2;
+    if (arg0->state == 3) goto state3;
     return 1;
 state0:
-        if (func_8014F330(arg0) != 0) {
-            func_801C3B7C(0);
-            arg0->state = 1;
-            arg0->timer = 0.0f;
-            effect = ((func_801D9F00_StructEntry *)D_8018294C)[arg0->kind].effect;
-            if (effect != 0) {
-                coords = arg0->coords;
-                func_801FC830((f32)((f64)(f32)coords->x / 10.0), (f32)((f64)(f32)coords->y / 10.0), (f32)((f64)(f32)coords->z / 10.0), 500.0f, effect);
-            }
-            if (arg0->kind == 0x65) {
-                func_80133980(0x141);
-                func_80020718(0x6B9);
-            }
+    if (func_8014F330(arg0) != 0) {
+        func_801C3B7C(0);
+        arg0->state = 1;
+        arg0->timer = 0.0f;
+        effect = SETTINGS[arg0->kind].effect;
+        if (effect != 0) {
+            coords = arg0->coords;
+            func_801FC830((f32)coords->x / 10.0, (f32)coords->y / 10.0, (f32)coords->z / 10.0, 500.0f, effect);
         }
-        goto done;
+        if (arg0->kind == 0x65) {
+            func_80133980(0x141);
+            func_80020718(0x6B9);
+        }
+    }
+    goto done;
 state1:
-        arg0->link->pos->y += (f64)((func_801D9F00_StructEntry *)D_8018294C)[*(volatile u8 *)&arg0->kind].speed;
-        state = (s32)&((func_801D9F00_StructEntry *)D_8018294C)[arg0->kind];
-        value = (f64)arg0->timer + (f64)((func_801D9F00_StructEntry *)state)->speed;
-        arg0->timer = value;
-        if ((f32)(u32)((func_801D9F00_StructEntry *)state)->limit <= value) {
-            arg0->state = 2;
-            arg0->timer = 0.0f;
-            func_801C3B7C(0);
-        }
-        goto done;
+    arg0->link->position[2] += (f64)D_8018294C[*movementKind].unk8;
+    setting = &D_8018294C[arg0->kind];
+    arg0->timer = value = (f64)arg0->timer + setting->unk8;
+    if ((f32)(u32)D_8018294C[arg0->kind].unk6 <= value) {
+        arg0->state = 2;
+        arg0->timer = 0.0f;
+        func_801C3B7C(0);
+    }
+    goto done;
 state2:
-        if (func_8014F330(arg0) != 0) {
-            func_801C3B7C(0);
-            arg0->state = 3;
-            arg0->timer = 0.0f;
-            effect = ((func_801D9F00_StructEntry *)D_8018294C)[arg0->kind].effect;
-            if (effect != 0) {
-                coords = arg0->coords;
-                func_801FC830((f32)((f64)(f32)coords->x / 10.0), (f32)((f64)(f32)coords->y / 10.0), (f32)((f64)(f32)coords->z / 10.0), 500.0f, effect);
-            }
+    if (func_8014F330(arg0) != 0) {
+        func_801C3B7C(0);
+        arg0->state = 3;
+        arg0->timer = 0.0f;
+        effect = SETTINGS[arg0->kind].effect;
+        if (effect != 0) {
+            coords = arg0->coords;
+            func_801FC830((f32)coords->x / 10.0, (f32)coords->y / 10.0, (f32)coords->z / 10.0, 500.0f, effect);
         }
-        goto done;
+    }
+    goto done;
 state3:
-        pos = arg0->link->pos;
-        pos->y = (f64)pos->y - (f64)((func_801D9F00_StructEntry *)D_8018294C)[*(volatile u8 *)&arg0->kind].speed;
-        state = (s32)&((func_801D9F00_StructEntry *)D_8018294C)[arg0->kind];
-        value = (f64)arg0->timer + (f64)((func_801D9F00_StructEntry *)state)->speed;
-        arg0->timer = value;
-        if ((f32)(u32)((func_801D9F00_StructEntry *)state)->limit <= value) {
-            arg0->link->pos->y = (f32)((f64)(f32)arg0->coords->y / 10.0);
-            arg0->state = 0;
-            arg0->timer = 0.0f;
-            func_801C3B7C(0);
-        }
+    pos = arg0->link->position;
+    pos[2] -= (f64)D_8018294C[*movementKind].unk8;
+    setting = &D_8018294C[arg0->kind];
+    arg0->timer = value = (f64)arg0->timer + setting->unk8;
+    if ((f32)(u32)D_8018294C[arg0->kind].unk6 <= value) {
+        arg0->link->position[2] = (f32)arg0->coords->y / 10.0;
+        arg0->state = 0;
+        arg0->timer = 0.0f;
+        func_801C3B7C(0);
+    }
 done:
     return 1;
 }
+#undef SETTINGS
+#undef D_8018294C
+#undef func_801D8948_Struct14
+#undef func_801D9F00_Struct
+#undef func_801D9F00_StructCoords
+#undef func_801D9F00_StructEntry
+#undef func_801D9F00_StructLink
+#undef func_801FC830
+#define D_8018294C D_8018294C__func_801D9F00
+#define func_801D8948_Struct14 func_801D8948_Struct14__func_801D9F00
+#define func_801FC830 func_801FC830__func_801D9F00
 #undef D_8018294C
 #undef func_801D8948_Struct14
 #undef func_801FC830

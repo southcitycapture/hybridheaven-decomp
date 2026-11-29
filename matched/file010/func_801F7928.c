@@ -1,17 +1,27 @@
-#include "context.h"
-
-struct func_801F7A5C_Struct;
-void func_801F7A5C(struct func_801F7A5C_Struct *arg0, s32 arg1);
+#include "common.h"
 struct func_801F7928_B { u8 pad0[0x30]; f32 f30; f32 f34; f32 f38; f32 f3c; f32 f40; f32 f44; };
 struct func_801F7928_A { u8 pad0[0x2C]; struct func_801F7928_B *unk2C; };
-struct func_801F7928_C { u8 pad0[0x50]; f32 unk50; };
-struct func_801F7928_D { u8 pad0[0x24]; struct func_801F3FFC_Node *unk24; u8 pad1[0x14]; s16 unk3C; u8 pad2[0x1E]; struct func_801F7928_C *unk5C; };
 extern struct func_801F7928_A *D_801BBCD8;
+extern void (*D_80216D10[])(void *, s32);
+void func_800058DC(void *, s32);                    /* extern */
 extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+struct func_801F7928_C { u8 pad0[0x50]; f32 unk50; };
+struct func_801F3FFC_Node {
+    u8 pad0[8];
+    f32 unk8;
+    u8 pad1[0x20];
+    struct func_801F3FFC_Node *unk2C;
+};
+struct func_801F7928_D { u8 pad0[0x24]; struct func_801F3FFC_Node *unk24; u8 pad1[0x14]; s16 unk3C; u8 pad2[0x1E]; struct func_801F7928_C *unk5C; };
+struct func_801F7A5C_Struct {
+    u8 pad[0x3C];
+    u16 unk3C;
+};
+void func_801F7A5C(struct func_801F7A5C_Struct *arg0, s32 arg1);
+
 
 void func_801F7928(struct func_801F7928_D *arg0, s32 arg1) {
     struct func_801F7928_C *c;
-    struct func_801F7928_B *b;
     f32 t;
 
     c = arg0->unk5C;

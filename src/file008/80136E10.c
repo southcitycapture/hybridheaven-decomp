@@ -688,9 +688,28 @@ typedef struct func_80137E10_Struct {
     u16 unk9E;
 } func_80137E10_Struct;
 
+#define func_80137180_StructInner func_80137180_StructInner__func_80137E10
+#define func_80137E10_Struct func_80137E10_Struct__func_80137E10
+#define func_801381C4 func_801381C4__func_80137E10
+typedef struct func_80137180_StructInner {
+    u8 pad0[0x10];
+    u32 unk10;
+    u32 unk14;
+} func_80137180_StructInner;
+void func_801381C4(s32 arg0, s32 arg1);
+
+typedef struct func_80137E10_Struct {
+    u8 pad0[0x38];
+    func_80137180_StructInner *unk38;
+    u8 pad1[0x94 - 0x3C];
+    f32 unk94;
+    f32 unk98;
+    u16 unk9C;
+    u16 unk9E;
+} func_80137E10_Struct;
+
 void func_80137E10(func_80137E10_Struct *arg0, s32 arg1) {
-    s32 sp7C;
-    s32 pad;
+    struct { s32 choice; s32 effect; } selection;
     s32 sp74;
     s32 sp70;
     s32 sp6C;
@@ -698,37 +717,36 @@ void func_80137E10(func_80137E10_Struct *arg0, s32 arg1) {
     s32 sp64;
     s32 sp60;
     s32 sp5C;
-    s32 v;
 
     arg0->unk9E++;
     if (!(arg0->unk9E % 2)) {
         arg0->unk9C = arg0->unk9C - 1;
-        v = func_8012C6B4(0x7B) & 3;
-        if (v == 0) goto case0;
-        if (v == 1) goto case1;
-        if (v == 2) goto case2;
-        if (v != 3) goto common;
+        selection.choice = func_8012C6B4(0x7B) & 3;
+        if (selection.choice == 0) goto case0;
+        if (selection.choice == 1) goto case1;
+        if (selection.choice == 2) goto case2;
+        if (selection.choice != 3) goto common;
         if (1) goto case3;
     case0:
         arg0->unk94 = (f32) ((f64) arg0->unk94 + (-1.9));
-        arg0->unk98 = (f32) ((f64) arg0->unk98 + (3.225));
+        arg0->unk98 = (f32) ((f64) arg0->unk98 + 3.225);
         sp6C = func_8012C6B4(0x14);
         sp70 = func_8012C6B4(0x14);
         sp74 = func_8012C6B4(0x14);
         func_80129FB8(((f32) sp6C + arg0->unk94) - 10.0f, (f32) (((f64) sp70 + 20.0) - 10.0), ((f32) sp74 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x80, 8, (f32) ((f64) (f32) func_8012C6B4(0xF) / 20.0), 0xA, 0);
         return;
     case1:
-        sp7C = 0xB;
+        selection.effect = 0xB;
         if (1) goto common;
     case2:
-        sp7C = 0xC;
+        selection.effect = 0xC;
         if (1) goto common;
     case3:
-        sp7C = 0xD;
+        selection.effect = 0xD;
         if (1) goto common;
     common:
         arg0->unk94 = (f32) ((f64) arg0->unk94 + (-1.9));
-        arg0->unk98 = (f32) ((f64) arg0->unk98 + (3.225));
+        arg0->unk98 = (f32) ((f64) arg0->unk98 + 3.225);
         sp5C = func_8012C6B4(0x14);
         sp60 = func_8012C6B4(0x14);
         sp64 = func_8012C6B4(0x14);
@@ -736,12 +754,15 @@ void func_80137E10(func_80137E10_Struct *arg0, s32 arg1) {
         sp6C = func_8012C6B4(0x1F);
         sp70 = func_8012C6B4(0x1F);
         sp74 = func_8012C6B4(0x1F);
-        func_80129FB8(((f32) sp5C + arg0->unk94) - 10.0f, (f32) (((f64) sp60 + 20.0) - 10.0), ((f32) sp64 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, sp68, sp6C + 0xE0, sp70, sp74, 0xFF, 8, (f32) ((f64) (f32) func_8012C6B4(0xF) / 40.0), sp7C, 0);
+        func_80129FB8(((f32) sp5C + arg0->unk94) - 10.0f, (f32) (((f64) sp60 + 20.0) - 10.0), ((f32) sp64 + arg0->unk98) - 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, sp68, sp6C + 0xE0, sp70, sp74, 0xFF, 8, (f32) ((f64) (f32) func_8012C6B4(0xF) / 40.0), selection.effect, 0);
     }
     if (func_80133A24(arg0->unk38->unk10 >> 0x10) == 0) {
         func_800058DC(arg0, func_801381C4);
     }
 }
+#undef func_80137180_StructInner
+#undef func_80137E10_Struct
+#undef func_801381C4
 
 
 void func_801381C4(s32 arg0, s32 arg1) {
@@ -776,14 +797,39 @@ extern f64 D_8018DCE8;
 extern f32 D_8018DCF0;
 void func_801383C0(s32 arg0, s32 arg1);
 
+#undef D_8018DCE0
+#undef D_8018DCE8
+#undef D_8018DCF0
+#undef func_80136E10_Struct3
+#undef func_801383C0
+#define func_80136E10_Struct3 func_80136E10_Struct3__func_801381D0_a931ade9
+#define func_801381D0_Struct func_801381D0_Struct__func_801381D0_a931ade9
+#define func_801383C0 func_801383C0__func_801381D0_a931ade9
+struct func_80136E10_Struct3 {
+    u8 pad0[0x10];
+    u32 unk10;
+};
+
+
+typedef struct func_801381D0_Struct {
+    u8 pad0[0x38];
+    struct func_80136E10_Struct3 *unk38;
+    u8 pad1[0x94 - 0x3C];
+    f32 unk94;
+    f32 unk98;
+    u16 unk9C;
+    u16 unk9E;
+} func_801381D0_Struct;
+
+void func_801383C0(s32 arg0, s32 arg1);
+
 void func_801381D0(func_801381D0_Struct *arg0, s32 arg1) {
     s32 sp6C;
-    s32 pad;
+    s32 v;
     s32 sp64;
     s32 sp60;
     s32 sp5C;
     s32 sp58;
-    s32 v;
 
     arg0->unk9E = arg0->unk9E + 1;
     if (!(arg0->unk9E % 8)) {
@@ -809,17 +855,25 @@ c3:
         sp6C = 5;
 join:
         arg0->unk94 = (f32) ((f64) arg0->unk94 + (-0.152));
-        arg0->unk98 = (f32) ((f64) arg0->unk98 + (0.258));
+        arg0->unk98 = (f32) ((f64) arg0->unk98 + 0.258);
         sp58 = func_8012C6B4(0x80);
         sp5C = func_8012C6B4(0x1F);
         sp60 = func_8012C6B4(0x1F);
         sp64 = func_8012C6B4(0x1F);
-        func_80129FB8(arg0->unk94, 10.0f, arg0->unk98, -0.152f, 0.0f, (0.257999986410141f), 0.0f, 0xFF, 0xFF, sp58, sp5C + 0xE0, sp60, sp64, 0xFF, 8, (f32) ((f64) (f32) func_8012C6B4(0xF) / 10.0), sp6C, 0);
+        func_80129FB8(arg0->unk94, 10.0f, arg0->unk98, -0.152f, 0.0f, 0.257999986f, 0.0f, 0xFF, 0xFF, sp58, sp5C + 0xE0, sp60, sp64, 0xFF, 8, (f32) ((f64) (f32) func_8012C6B4(0xF) / 10.0), sp6C, 0);
     }
     if (func_80133A24(arg0->unk38->unk10 >> 0x10) == 0) {
         func_800058DC(arg0, func_801383C0);
     }
 }
+#undef func_80136E10_Struct3
+#undef func_801381D0_Struct
+#undef func_801383C0
+#define D_8018DCE0 D_8018DCE0__func_801381D0
+#define D_8018DCE8 D_8018DCE8__func_801381D0
+#define D_8018DCF0 D_8018DCF0__func_801381D0
+#define func_80136E10_Struct3 func_80136E10_Struct3__func_801381D0
+#define func_801383C0 func_801383C0__func_801381D0
 #undef D_8018DCE0
 #undef D_8018DCE8
 #undef D_8018DCF0

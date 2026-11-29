@@ -2,8 +2,9 @@
 
 queue/not_c.tsv has one row per function: segment, function, reason (tab separated, '#' comments). Nothing listed
 there is ever credited as C or offered to a model:
-  - progress.py leaves them out of the C code measure and reports them on their own "original assembly" line;
-    the ones assembled from the SDK's own .s source (a libultra.json part whose src ends in .s) are counted there
+  - progress.py leaves them out of the C code measure and reports them on their own "original assembly" line:
+    the ones built from .s source (a libultra.json part whose src ends in .s: ultralib's own file, or a hand-written
+    src/asm_sdk/ file marked "handwritten") are counted there, and a "disassembly" line counts the rest (goal: 0)
   - the pickers / inventories (pick.py, pick_filters.unavailable, hq_tasks.py, score_attempts.py, terra_wave.sh)
     skip them, so no model run is spent on them again
   - merge_rodata.functions (the loop's "C identities") leaves them out
@@ -76,10 +77,31 @@ def asm_sections(unit, entry, root=None):
         return json.load(fh)
 
 
-def sdk_assembled(library, root=None):
-    """{(segment, func)} of not-C functions in units that assemble SDK .s source."""
+def handwritten_sources(entry):
+    """The repo's own hand-written .s sources (src/asm_sdk/, "handwritten": true) a libultra.json entry assembles."""
+    return [p["src"] for p in parts(entry) if is_asm_part(p) and p.get("handwritten")]
+
+
+def assembled(library, root=None):
+    """{(segment, func)} of not-C functions built from .s source (SDK or hand-written), i.e. not from disassembly."""
     units = {u for u, e in library.items() if asm_sources(e)}
     return {(seg, func) for seg, func in keys(root) if func_unit(root, seg, func) in units}
+
+
+def handwritten(library, root=None):
+    """{(segment, func)} of not-C functions in units whose assembly is hand-written in this repo (no SDK .s source)."""
+    units = {u for u, e in library.items() if asm_sources(e) and asm_sources(e) == handwritten_sources(e)}
+    return {(seg, func) for seg, func in keys(root) if func_unit(root, seg, func) in units}
+
+
+def sdk_assembled(library, root=None):
+    """{(segment, func)} of not-C functions in units that assemble SDK .s source (ultralib's own files)."""
+    return assembled(library, root) - handwritten(library, root)
+
+
+def disassembly(library, root=None):
+    """{(segment, func)} of not-C functions still built from splat's disassembly (the goal is none)."""
+    return keys(root) - assembled(library, root)
 
 
 def func_unit(root, seg, func):

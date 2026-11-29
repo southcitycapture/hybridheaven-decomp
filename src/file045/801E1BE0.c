@@ -117,13 +117,19 @@ s32 func_801E2254(s32 arg0, s32 arg1) {
 extern s32 D_801E8084;
 extern s32 D_801E8088;
 
+#define func_801CCE50 func_801CCE50__func_801E2290
+extern void func_801CCE50(s32, s32, s32);
+
+
 s32 func_801E2290()
 {
   f32 t;
   s32 v;
   s32 n;
-  s32 c;
-  extern void func_801CCE50();
+  u8 r;
+  u8 gb;
+  /* func_801CCE50 under its address name: the context prototype has only three s32 params */
+  extern void D_801CCE50(u8, u8, u8, s32 *);
   if (D_801E8084 != 0)
   {
     v = D_801E8088;
@@ -133,14 +139,15 @@ s32 func_801E2290()
     v = 0x1D - D_801E8088;
   }
   t = ((f32) v) / 30.0f;
-  ;
-  func_801CCE50(((u32) ((87.0f * t) + 40.0f)) & 0xFF, ((u32) ((215.0f * t) + 40.0f)) & 0xFF, (((u32) ((215.0f * t) + 40.0f)) & 0xFF) & 0xFF, &D_801E8084);
+  r = (u32) ((87.0f * t) + 40.0f);
+  gb = (u32) ((215.0f * t) + 40.0f);
+  D_801CCE50(r, gb, gb, &D_801E8084);
   n = (D_801E8088 = D_801E8088 + 1);
   if (n >= 0x1E)
   {
     if (D_801E8084 != 0)
     {
-      D_801E8084 = (c = 0);
+      D_801E8084 = 0;
     }
     else
     {
@@ -149,6 +156,7 @@ s32 func_801E2290()
   }
   D_801E8088 = n % 30;
 }
+#undef func_801CCE50
 
 
 extern void func_801CCE0C(s32);

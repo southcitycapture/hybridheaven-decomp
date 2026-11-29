@@ -7,8 +7,6 @@ typedef struct func_801CE5B0_Struct {
 } func_801CE5B0_Struct;
 void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
 extern void func_801CE898();
-
-
 typedef struct func_801D0C1C_StructB {
     u8 pad0[0x4C];
     u16 unk4C;
@@ -17,19 +15,6 @@ typedef struct func_801D0C1C_StructB {
     f32 unk70;
     f32 unk74;
 } func_801D0C1C_StructB;
-
-typedef struct func_801D0C1C_StructC {
-    u8 pad0[4];
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-} func_801D0C1C_StructC;
-
-typedef struct func_801D0C1C_StructD {
-    u8 pad0[0x30];
-    func_801D0C1C_StructC *unk30;
-} func_801D0C1C_StructD;
-
 typedef struct func_801D0C1C_StructA {
     u8 pad0[0xC];
     func_801D0C1C_StructB *unkC;
@@ -38,8 +23,17 @@ typedef struct func_801D0C1C_StructA {
     u16 unk92;
     u8 unk94;
 } func_801D0C1C_StructA;
+typedef struct func_801D0C1C_StructC {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} func_801D0C1C_StructC;
+typedef struct func_801D0C1C_StructD {
+    u8 pad0[0x30];
+    func_801D0C1C_StructC *unk30;
+} func_801D0C1C_StructD;
 
-extern f64 D_801E35E8;
 
 void func_801D0C1C(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1) {
     func_801D0C1C_StructB *b = arg0->unkC;
@@ -47,7 +41,6 @@ void func_801D0C1C(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1) {
     f32 y = b->unk70;
     f32 z = b->unk74;
     u8 i;
-    u16 t;
     func_801D0C1C_StructC *p;
 
     func_801CD878(arg0, (void **)arg1);

@@ -149,17 +149,17 @@ struct func_80221720_Struct {
     u8 pad3[0x392 - 0x2FA];
     u8 unk392;
 };
+void func_80221CA0(s32 arg0);
+void func_80221FF0(s32 arg0, s32 arg1);
 void func_80222370(s32 arg0, s32 arg1);
 extern void func_802256E4(struct func_8021E52C_Struct *arg0, s32 arg1, s32 arg2);
 
-
-void func_80221FF0(s32 arg0, s32 arg1);
 
 void func_80221E9C(s32 arg0, s32 arg1) {
     struct func_80221070_StructS *p;
     struct func_8021F9C8_Struct *q;
     s32 sp3C;
-    s32 pad;
+    s32 result;
     struct func_8021E52C_Struct sp2C;
 
     p = (struct func_80221070_StructS *)(arg0 == D_801BBBF0.unkDC ? &D_801BC03C : &D_801BC3D8);
@@ -180,7 +180,8 @@ void func_80221E9C(s32 arg0, s32 arg1) {
             ((struct func_80221720_Struct *)p)->u30.b.f = p->unk2F9 + 2;
         }
         func_802256E4(&sp2C, arg0, 0);
-        if (func_80011140(arg1, sp3C, sp2C, 3) != 0) {
+        result = func_80011140(arg1, sp3C, sp2C, 3);
+        if (result != 0) {
             func_80221CA0(arg0);
             func_800058DC(arg0, func_80221FF0);
         }

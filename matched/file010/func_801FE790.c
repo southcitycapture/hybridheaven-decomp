@@ -1,11 +1,23 @@
-#include "context.h"
+#include "common.h"
+extern void func_800058DC();
+struct func_801FE790_Struct {
+    u8 pad[0xAB];
+    u8 unkAB;
+    u8 padAC[4];
+    s16 unkB0;
+};
+struct func_801FE790_StructObj {
+    u8 pad[0x30];
+    s16 *unk30;
+};
+extern s32 (*D_802171F0[])();
+
 
 extern u16 D_801BBC20;
 extern void func_801FE840();
 
 void func_801FE790(struct func_801FE790_Struct *arg0, struct func_801FE790_StructObj **arg1) {
     s16 *temp;
-    s16 old;
     s32 index;
     s32 i;
 

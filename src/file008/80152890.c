@@ -118,14 +118,16 @@ u8 func_80152C68(s32 arg0) {
 extern u8 D_8017DD7C;
 extern u8 D_8017DD7D;
 
-u8 func_80152C90(s32 arg0) {
-    u8 var_v1;
-    s32 *sp;
+#define D_8017DD7C D_8017DD7C__func_80152C90
+extern u8 D_8017DD7C[];
 
-    sp = &arg0;
-    arg0 = arg0 & 0xFF;
+
+
+u8 func_80152C90(u8 arg0) {
+    u8 var_v1;
+
     if (arg0 == 0) {
-        var_v1 = D_8017DD7C;
+        var_v1 = D_8017DD7C[0];
     } else {
         var_v1 = D_8017DD7D;
     }
@@ -134,6 +136,7 @@ u8 func_80152C90(s32 arg0) {
     }
     return var_v1;
 }
+#undef D_8017DD7C
 
 
 extern s16 D_8017DD8C;

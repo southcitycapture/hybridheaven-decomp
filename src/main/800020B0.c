@@ -173,12 +173,14 @@ void func_80002364(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
 
 
 
+
+
 void func_800023A8(s32 arg0) {
     u8 *temp_v0;
     s32 *temp_p;
 
     temp_p = &arg0;
-    arg0 &= 0xFF;
+    *temp_p &= 0xFF;
     temp_v0 = (arg0 << 5) + 0x20000 + D_800692B0;
     *(s32 *)(temp_v0 + 0x1D8) = 0;
     *(s32 *)(temp_v0 + 0x1D4) = 0;

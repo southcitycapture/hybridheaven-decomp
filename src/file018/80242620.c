@@ -952,31 +952,69 @@ struct func_8024368C_Struct {
     s16 unk94;
 };
 
-void func_8024368C(struct func_8024368C_Struct *arg0, s32 arg1) {
-    struct func_8024368C_Inner *sp2C[1];
+#define D_80258DB0 D_80258DB0__func_8024368C
+#define func_8012CE9C func_8012CE9C__func_8024368C
+#define func_80242620 func_80242620__func_8024368C
+#define func_80242C60_Cfg func_80242C60_Cfg__func_8024368C
+#define func_80242E5C func_80242E5C__func_8024368C
+#define func_8024368C_Inner func_8024368C_Inner__func_8024368C
+#define func_8024368C_Struct func_8024368C_Struct__func_8024368C
+struct func_80242C60_Cfg {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+s32 func_8012CE9C(s32, void *, struct func_80242C60_Cfg, s32);
+extern s32 func_80242620();
 
-    sp2C[0] = arg0->unk5C;
+
+struct func_8024368C_Inner {
+    u8 pad0[0x78];
+    s16 unk78;
+};
+struct func_8024368C_Struct {
+    u8 pad0[0x30];
+    s32 unk30;
+    u8 pad1[0x5C - 0x34];
+    struct func_8024368C_Inner *unk5C;
+    u8 pad2[0x94 - 0x60];
+    s16 unk94;
+};
+extern struct func_80242C60_Cfg D_80258DB0;
+extern void func_80242E5C();
+
+void func_8024368C(struct func_8024368C_Struct *arg0, s32 arg1) {
+    struct func_8024368C_Inner *p = arg0->unk5C;
+    struct func_8024368C_Inner **pp = &p;
+
     if (func_80242620() == 0 && D_80242714(arg0) == 0) {
         if ((arg0->unk30 & 8) || (arg0->unk30 & 0x80)) {
-            sp2C[0]->unk78 = 1;
+            (*pp)->unk78 = 1;
             arg0->unk94 = 0x40;
             func_800058DC(arg0, (void (*)())D_802438BC);
             return;
         }
-        if (func_8012CE9C(arg1, sp2C[0], D_80258DB0, 10) == 0) {
-            func_80010550(arg1, sp2C[0]);
+        if (func_8012CE9C(arg1, p, D_80258DB0, 10) == 0) {
+            func_80010550(arg1, *pp);
             if (arg0->unk94-- == 0) {
-                sp2C[0]->unk78 = 1;
+                (*pp)->unk78 = 1;
                 func_800058DC(arg0, func_80242E5C);
                 return;
             }
             if (func_8012A564(arg0, 0x43340000) == 0) {
-                sp2C[0]->unk78 = 1;
+                (*pp)->unk78 = 1;
                 func_800058DC(arg0, func_80242E5C);
             }
         }
     }
 }
+#undef D_80258DB0
+#undef func_8012CE9C
+#undef func_80242620
+#undef func_80242C60_Cfg
+#undef func_80242E5C
+#undef func_8024368C_Inner
+#undef func_8024368C_Struct
 
 #define func_802438BC func_802438BC__func_802437C4
 

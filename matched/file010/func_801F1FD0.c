@@ -44,34 +44,21 @@ typedef struct {
     func_801F1D74_StructE0 *unkE0;
 } func_801F1D74_StructG;
 #define GG ((func_801F1D74_StructG *)&D_801BBBF0)
-typedef struct {
-    u8 pad0[8];
-    s16 unk8;
-    u8 padA[6];
-    u32 unk10;
-    u32 unk14;
-    u32 unk18;
-} func_801F19A0_Data;
-#define d ((func_801F19A0_Data *)x)
 extern void func_800058DC(void *, void *);
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 void func_801F28C4(s32 arg0, s32 arg1);
 void func_801F38B8(f32 arg0);
 
-#undef d
 typedef struct { u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC; u8 pad10[2]; s16 unk12; } func_801F1FD0_StructNode;
 typedef struct { u8 pad0[0x2C]; func_801F1FD0_StructNode *unk2C; } func_801F1FD0_StructMid;
 typedef struct { u8 pad0[0xE0]; func_801F1FD0_StructMid *unkE0; } func_801F1FD0_StructG;
 typedef struct { u8 pad0[0x30]; func_801F1FD0_StructNode *unk30; } func_801F1FD0_StructHi;
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; s32 unk14; u32 unk18; } func_801F1FD0_StructS38;
-typedef struct {
-    u8 pad0[0x24]; func_801F1FD0_StructHi *unk24; u8 pad28[0x10]; func_801F1FD0_StructS38 *unk38;
-    u8 pad3C[0x64]; f32 unkA0; f32 unkA4;
-} func_801F1FD0_StructObj;
+typedef struct { u8 pad0[0x24]; func_801F1FD0_StructHi *unk24; u8 pad28[0x10]; func_801F1FD0_StructS38 *unk38; u8 pad3C[0x64]; f32 unkA0; f32 unkA4; } func_801F1FD0_StructObj;
 typedef struct { func_801F1FD0_StructHi *unk0; func_801F1FD0_StructHi *unk4; } func_801F1FD0_StructArg1;
 typedef struct { u8 pad0[0x24]; s32 unk24; } func_801F1FD0_StructRawObj;
+#undef GG
 #define GG ((func_801F1FD0_StructG *)&D_801BBBF0)
-#define ABS(x) (((x) < 0) ? -(x) : (x))
+extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 
 void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1) {
     func_801F1FD0_StructS38 *s;
@@ -88,7 +75,6 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
     s16 t1;
     s16 t0;
     s16 d;
-    s32 sp14;
     s32 angleSign;
     s32 angleMask;
 
@@ -128,10 +114,7 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
     } else {
         GG->unkE0->unk2C->unk8 = (arg0->unkA0 + arg0->unk24->unk30->unk8) + 1.0;
     }
-    {
-        typedef struct { u8 pad[0x10]; u32 words[3]; } func_801F1FD0_StructWords;
-        t1 = arg0->unk24->unk30->unk12 - ((arg0->unk38->unk14 & 0xFF) << 8);
-    }
+    t1 = arg0->unk24->unk30->unk12 - ((arg0->unk38->unk14 & 0xFF) << 8);
     m = GG->unkE0->unk2C;
     t0 = m->unk12;
     d = t1 - t0;

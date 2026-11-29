@@ -35,7 +35,7 @@ void func_801C3468(struct func_801C3174_Obj *arg0, s32 arg1);
 void func_801C35B8(struct func_801C3174_Obj *arg0, s32 arg1);
 void func_801C3698(struct func_801C3174_Obj *arg0, s32 arg1);
 void func_801C3828(struct func_801C3174_Obj *arg0, s32 arg1);
-void func_801C3A1C(void *arg0, s32 arg1);
+extern void func_801C3A1C(void *arg0, s32 arg1);
 
 
 struct func_801C3070_StructGlobal {
@@ -48,7 +48,6 @@ struct func_801C3070_StructGlobal {
 void func_801C3070(struct func_801C3174_Obj *arg0, s32 arg1)
 {
     struct func_801C3070_StructGlobal *g;
-    void *fn;
 
     arg0->unk2C &= ~0x80;
     arg0->unk2C |= 0x20;

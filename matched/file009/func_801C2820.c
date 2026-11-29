@@ -1,4 +1,16 @@
-#include "context.h"
+#include "common.h"
+struct func_801C2E20_Struct10 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+struct func_801C2F0C_StructBBBF0 {
+    u8 pad0[0x1B4];
+    u16 unk1B4;
+    u8 pad1[0x1E0 - 0x1B6];
+    f32 unk1E0;
+};
+
 struct func_801C2820_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
 struct func_801C2820_S24 { u8 pad0[0x2C]; struct func_801C2820_S2C *unk2C; };
 struct func_801C2820_S0 { u8 pad0[0x24]; struct func_801C2820_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
@@ -7,6 +19,7 @@ extern void func_8012A7F4(void *, s32, s32, s32);
 extern s32 func_8012AE54(void *, s32, s32, s32);
 extern void func_8012AEE0(void *, s32);
 struct func_801C2820_S10 { s32 unk0; s32 unk4; s32 unk8; };
+struct func_801C2820_State { s32 done; s32 proximity; s32 saved; };
 extern s32 func_8012CE9C(s32, s32, struct func_801C2820_S10, s32);
 extern void func_801C3C3C(s32);
 extern void func_800058DC(void *, void *);
@@ -19,11 +32,9 @@ extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
 #define B ((struct func_801C2820_SB *)&D_801BBBF0)
 
 void func_801C2820(struct func_801C2820_S0 *arg0, s32 arg1) {
-    s32 sp34;
-    u8 pad[4];
-    s32 sp2C;
+    struct func_801C2820_State state;
 
-    sp34 = arg0->unk5C;
+    state.saved = arg0->unk5C;
     if (B->unk1B4 & 1) {
         B->unk1B4 = B->unk1B4 & 0xFFFE;
         func_800058DC(arg0, func_801C2580);
@@ -33,18 +44,19 @@ void func_801C2820(struct func_801C2820_S0 *arg0, s32 arg1) {
     func_8012A7F4(arg0, B->unk1B8, B->unk1BC, 0x80);
     func_8012AEE0(arg0, B->unk1C0);
     arg0->unk24->unk2C->unk12 -= B->unk1D0;
-    if (func_8012CE9C(arg1, sp34, *(struct func_801C2820_S10 *)&D_801E0B10, 0xA) == 0) {
-        func_80010550(arg1, sp34);
-        sp2C = 0;
+    if (func_8012CE9C(arg1, state.saved, *(struct func_801C2820_S10 *)&D_801E0B10, 0xA) == 0) {
+        func_80010550(arg1, state.saved);
+        state.done = 0;
         if (B->unk1D2 != 0) {
             if (--B->unk1D2 == 0) {
-                sp2C = 1;
+                state.done = 1;
                 func_801C3C3C(0);
                 arg0->unk24->unk2C->unk4 = *(f32 *)&B->unk1B8;
                 arg0->unk24->unk2C->unkC = *(f32 *)&B->unk1BC;
             }
         }
-        if (func_8012AE54(arg0, B->unk1B8, B->unk1BC, 0x3FC00000) == 0 || sp2C != 0) {
+        state.proximity = func_8012AE54(arg0, B->unk1B8, B->unk1BC, 0x3FC00000);
+        if (state.proximity == 0 || state.done != 0) {
             arg0->unk44 = 0.0f;
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0f;

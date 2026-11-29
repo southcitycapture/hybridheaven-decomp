@@ -1,4 +1,5 @@
-#include "context.h"
+#include "common.h"
+extern void func_80006214(void *);
 
 extern u8 func_80146088(s32, void *, s32, s16);
 extern void *D_80171CEC[];
@@ -17,11 +18,10 @@ typedef struct func_802169AC_Struct {
     s16 f28, f2A;
     u16 f2C, f2E;
     s16 f30, f32;
+    u8 unk34[8];
 } func_802169AC_Struct;
 
 u8 func_802169AC(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, u16 arg11) {
-    s32 k;
-    u8 pad[4];
     func_802169AC_Struct s;
     u8 sp2B;
     u8 *t;
@@ -44,35 +44,30 @@ u8 func_802169AC(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16
     s.f1C = ((s32 *)((void **)t)[1])[arg11];
     s.f28 = arg5;
     s.f2A = arg6;
-    k = *(u16 *)&arg11;
     if (id == 0x209) {
-        if (k == 0) goto a0;
-        if (k == 2) goto a2;
-        if (k != 3) goto end;
-        goto a3;
-    a2:
-        s.f2A = s.f28 = 0x20;
-        if (1) goto end;
-    a0:
-        s.f2A = s.f28 = 0x20;
-        if (1) goto end;
-    a3:
-        s.f2A = (s.f28 = 0x58) - 0x50;
-        if (1) goto end;
+        switch (arg11) {
+        case 2:
+            s.f2A = s.f28 = 0x20;
+            break;
+        case 0:
+            s.f2A = s.f28 = 0x20;
+            break;
+        case 3:
+            s.f2A = (s.f28 = 0x58) - 0x50;
+            break;
+        }
     } else if (id == 0x21C) {
-        if (k == 0) goto b0;
-        if (k != 6) goto end;
-        goto b6;
-    b0:
-        s.f2A = s.f28 = 0x20;
-        if (1) goto end;
-    b6:
-        s.f2A = (s.f28 = 0x38) - 0x31;
-        if (1) goto end;
+        switch (arg11) {
+        case 0:
+            s.f2A = s.f28 = 0x20;
+            break;
+        case 6:
+            s.f2A = (s.f28 = 0x38) - 0x31;
+            break;
+        }
     } else if (id == 0xCB) {
         s.f2A = (s.f28 = 0x10) + 0x10;
     }
-end:
     s.f2E = arg7;
     s.f2C = arg8;
     sp2B = func_80146088(arg0, (D_80181A84.p = &s, &D_80181A84), arg1, arg3);

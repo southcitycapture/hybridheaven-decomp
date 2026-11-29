@@ -25,7 +25,8 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void func_800058DC(s32, void *);                    /* extern */
 extern void func_80006214(void *);
-extern s32 func_80011590(u16);
+extern u16 D_80011590(u16);
+#define func_80011590 D_80011590
 extern void func_8013AE20(s32, s32, s32);
 extern u8 func_80222708[];
 extern void func_802237B0(void *, s32);
@@ -45,7 +46,6 @@ typedef struct func_8036BF98_Struct {
 s32 func_8036BF98(func_8036BF98_Struct *arg0);
 void func_8036C054(s32 arg0, s32 arg1, s32 arg2);
 void func_8036D30C(s32 arg0, struct func_80369C7C_Obj2 **arg1);
-
 
 typedef struct func_8036CC5C_StructAnim { s32 id; u16 frame; u8 pad[2]; f32 speed; } Anim;
 typedef struct func_8036CC5C_StructSub { u8 pad[8]; s32 unk8; } Sub;
@@ -79,7 +79,7 @@ void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
     s32 end;
     u8 *flag_pointer;
     s32 is_special;
-    f32 sp44[1];
+    f32 sp44;
     u16 a3;
     Vec sp34;
     if (arg0 == D_801BBBF0.unkDC) sp6C = D_801BBBF0.unkEC;
@@ -90,8 +90,8 @@ void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
     sp58 = (State *)(arg0 != D_801BBBF0.unkDC ? D_801BC03C : D_801BC3D8);
     func_802237B0(arg0, 1);
     sp54 = (Info *)func_8036BF98((func_8036BF98_Struct *)s0);
-    sp44[0] = s0->unk1C;
-    if ((f64)sp44[0] == 0.0) sp44[0] = s0->unk10;
+    sp44 = s0->unk1C;
+    if ((f64)sp44 == 0.0) sp44 = s0->unk10;
     if (sp68->unk80 == 0 && *sp54->id == (sp2C = &sp68->anim)->id) {
         start = func_80011590((u32)((f32)sp54->unk4 * sp2C->speed) & 0xFFFF);
         if ((start & 0xFFFFFFFFU) == sp2C->frame) {
@@ -159,7 +159,7 @@ void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
     func_8036C054((s32)&s0->unk314,(s32)arg0,(s32)arg1);
     if (((s0->flags << 9) >> 30) == 3) is_special = 1;
     else is_special = 0;
-    if (func_801DB480(arg0,(s32)arg1,sp44[0],is_special) != 0) {
+    if (func_801DB480(arg0,(s32)arg1,sp44,is_special) != 0) {
         if (sp54->unk2 != 0) ((Mode *)s0)->mode = ((s0->flags << 9) >> 30) ^ 1;
         func_800058DC((s32)arg0,func_80222708);
     }

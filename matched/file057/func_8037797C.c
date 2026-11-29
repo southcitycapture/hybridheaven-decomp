@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -51,7 +52,6 @@ struct func_8037797C_StructStats {
 #define STATS ((struct func_8037797C_StructStats *)D_80240730)
 #define BYTE(p, o) (*(u8 *)((u8 *)(p) + (o)))
 #define HALF(p, o) (*(u16 *)((u8 *)(p) + (o)))
-#define WORD(p, o) (*(u32 *)((u8 *)(p) + (o)))
 u8 func_8037797C(struct func_8037797C_StructActor *arg0)
 {
     struct func_8037797C_StructActor **argp = &arg0;
@@ -64,7 +64,6 @@ u8 func_8037797C(struct func_8037797C_StructActor *arg0)
     u16 *level;
     u16 *exp;
     u32 bits;
-    struct func_8037797C_StructActor *current;
     u8 active;
 
     result.value = 0;
@@ -101,55 +100,55 @@ u8 func_8037797C(struct func_8037797C_StructActor *arg0)
     }
     level = (*argp)->level;
     if (exp[0] >= D_80388D56[level[0]] && level[0] < func_80376D10() + 1) {
-        {
-            result.value = 1;
-            level[0]++;
-            if (base == D_801BBBF0) {
-                STATS->counts[0]++;
-                STATS->total++;
-            }
+        result.value = 1;
+        level[0]++;
+        if (base == D_801BBBF0) {
+            STATS->counts[0]++;
+            STATS->total++;
         }
-    } else { skip0:; }
+        goto check1;
+    }
+check1:
     if (exp[1] >= D_80388E1C[level[1]] && !((*argp)->locked & 0x2) && level[1] < func_80376D10() + 1) {
-        {
-            result.value |= 0x2;
-            level[1]++;
-            if (base == D_801BBBF0) {
-                STATS->counts[1]++;
-                STATS->total++;
-            }
+        result.value |= 0x2;
+        level[1]++;
+        if (base == D_801BBBF0) {
+            STATS->counts[1]++;
+            STATS->total++;
         }
-    } else { skip1:; }
+        goto check2;
+    }
+check2:
     if (exp[2] >= D_80388EE2[level[2]] && !((*argp)->locked & 0x4) && level[2] < func_80376D10() + 1) {
-        {
-            result.value |= 0x4;
-            level[2]++;
-            if (base == D_801BBBF0) {
-                STATS->counts[2]++;
-                STATS->total++;
-            }
+        result.value |= 0x4;
+        level[2]++;
+        if (base == D_801BBBF0) {
+            STATS->counts[2]++;
+            STATS->total++;
         }
-    } else { skip2:; }
+        goto check3;
+    }
+check3:
     if (exp[3] >= D_80388FA8[level[3]] && !((*argp)->locked & 0x8) && level[3] < func_80376D10() + 1) {
-        {
-            result.value |= 0x8;
-            level[3]++;
-            if (base == D_801BBBF0) {
-                STATS->counts[3]++;
-                STATS->total++;
-            }
+        result.value |= 0x8;
+        level[3]++;
+        if (base == D_801BBBF0) {
+            STATS->counts[3]++;
+            STATS->total++;
         }
-    } else { skip3:; }
+        goto check4;
+    }
+check4:
     if (exp[4] >= D_8038906E[level[4]] && !((*argp)->locked & 0x10) && level[4] < func_80376D10() + 1) {
-        {
-            result.value |= 0x10;
-            level[4]++;
-            if (base == D_801BBBF0) {
-                STATS->counts[4]++;
-                STATS->total++;
-            }
+        result.value |= 0x10;
+        level[4]++;
+        if (base == D_801BBBF0) {
+            STATS->counts[4]++;
+            STATS->total++;
         }
-    } else { skip4:; }
+        goto check5;
+    }
+check5:
     if (exp[5] >= D_80389134[level[5]] && !((*argp)->locked & 0x20)) {
         s32 maximum = func_80376D10() + 1;
         if (level[5] < maximum) {

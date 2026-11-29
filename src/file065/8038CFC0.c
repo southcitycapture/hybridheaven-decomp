@@ -74,43 +74,68 @@ extern s32 func_80228C20(void *, void *, s16);
 extern s32 func_80228D90(void *, void *, s16);
 extern void func_80228FD0(void *, void *, s32);
 
+#define D_801BBBF0 D_801BBBF0__func_8038CFF4
+#define func_8038CFF4_StructE func_8038CFF4_StructE__func_8038CFF4
+#define func_8038CFF4_StructG func_8038CFF4_StructG__func_8038CFF4
+#define func_8038CFF4_StructO2 func_8038CFF4_StructO2__func_8038CFF4
+#define func_8038CFF4_StructP func_8038CFF4_StructP__func_8038CFF4
+extern u8 D_801BBBF0[];
+
+
+struct func_8038CFF4_StructP {
+    u8 pad0[0xC]; u8 *unkC; u8 pad1[0x92 - 0x10]; u8 unk92;
+    u8 pad2[2]; u8 unk95; u8 pad3[2]; s16 unk98; u8 pad4[2]; u32 unk9C;
+};
+struct func_8038CFF4_StructG {
+    u8 pad0[0xDC]; s32 unkDC; u8 pad1[0x232 - 0xE0]; s16 unk232;
+    u8 pad2[0xB90 - 0x234]; f32 unkB90; u8 pad3[0x1031 - 0xB94]; u8 unk1031;
+};
+struct func_8038CFF4_StructO2 { u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6; s16 unk8; };
+struct func_8038CFF4_StructE {
+    u8 pad0[6]; s16 unk6; u8 pad1[0x30 - 8];
+    u32 f0 : 3; u32 f3 : 4; u32 f7 : 2; u32 f9 : 2; u32 f11 : 2;
+    u32 f13 : 3; u32 f16 : 6; u32 f22 : 2; u32 f24 : 8;
+    u8 pad3[0x312 - 0x34]; s16 unk312;
+};
+
 void func_8038CFF4(struct func_8038CFF4_StructP *arg0, s32 arg1) {
     s16 a0;
-    s16 pa;
+    s16 heading;
     s16 a2;
-    s16 pb;
+    s16 attack_angle;
     struct func_8038CFF4_StructO2 *sp24;
-    s32 pc;
+    s32 phase;
     struct func_8038CFF4_StructE *a1;
     struct func_8038CFF4_StructE *v1;
     f64 d;
     u16 t;
 
-    a2 = (s16)(0x2800 - D_801BBBF0.unk232) & 0x1FFF;
-    if (D_801BBBF0.unkDC == *(s32 *)(arg0->unkC + 0xC)) {
+    a2 = (s16)(0x2800 - ((struct func_8038CFF4_StructG *)D_801BBBF0)->unk232) & 0x1FFF;
+    attack_angle = a2;
+    if (((struct func_8038CFF4_StructG *)D_801BBBF0)->unkDC == *(s32 *)(arg0->unkC + 0xC)) {
         sp24 = (void *)D_801BBC8C;
     } else {
         sp24 = (void *)D_801BBCAC;
     }
-    if (D_801BBBF0.unkDC == *(s32 *)(arg0->unkC + 0xC)) {
+    if (((struct func_8038CFF4_StructG *)D_801BBBF0)->unkDC == *(s32 *)(arg0->unkC + 0xC)) {
         a1 = (void *)D_801BC03C;
     } else {
         a1 = (void *)D_801BC3D8;
     }
-    if (D_801BBBF0.unkDC == *(s32 *)(arg0->unkC + 0xC)) {
+    if (((struct func_8038CFF4_StructG *)D_801BBBF0)->unkDC == *(s32 *)(arg0->unkC + 0xC)) {
         v1 = (void *)D_801BC3D8;
     } else {
         v1 = (void *)D_801BC03C;
     }
     if (a1->f9 == 0) return;
     if (a1->f3 == 1) return;
-    if (D_801BBBF0.unk1031 >= 7 && D_801BBBF0.unk1031 != 0xF) {
+    if (((struct func_8038CFF4_StructG *)D_801BBBF0)->unk1031 >= 7 && ((struct func_8038CFF4_StructG *)D_801BBBF0)->unk1031 != 0xF) {
         arg0->unk95 = 0;
         arg0->unk92 = 0;
     }
-    if (D_801BBBF0.unk1031 != 5) return;
+    if (((struct func_8038CFF4_StructG *)D_801BBBF0)->unk1031 != 5) return;
     if ((a1->f13 & 7) != 0) return;
-    d = D_801BBBF0.unkB90;
+    d = ((struct func_8038CFF4_StructG *)D_801BBBF0)->unkB90;
     if ((d < 15.0 || arg0->unk95 == 1) && arg0->unk98 == 0) {
         if (arg0->unk95 == 0) {
             arg0->unk95 = 1;
@@ -118,9 +143,7 @@ void func_8038CFF4(struct func_8038CFF4_StructP *arg0, s32 arg1) {
             return;
         }
         if ((v1->f11 != 0 && v1->unk312 >= 0xB) || v1->f3 == 2) {
-            if (a1->unk6 >= 0x64) {
-                sp24->unk4 = 0x8000;
-            }
+            if (a1->unk6 >= 0x64) sp24->unk4 = 0x8000;
             return;
         }
         if (d > 20.0) {
@@ -130,7 +153,7 @@ void func_8038CFF4(struct func_8038CFF4_StructP *arg0, s32 arg1) {
         }
         if (arg0->unk92 == 1) {
             if (a1->unk6 >= 0x64) {
-                if (func_80228D90(arg0, a1, a2) != 0) {
+                if (func_80228D90(arg0, a1, attack_angle) != 0) {
                     a1->f22 = 0;
                     sp24->unk4 = 0x8000;
                     arg0->unk98 = 0x1E;
@@ -141,12 +164,12 @@ void func_8038CFF4(struct func_8038CFF4_StructP *arg0, s32 arg1) {
         }
         return;
     }
-    if (a1->f22 == 2) {
-        a1->f22 = 0;
-    }
+    if (a1->f22 == 2) a1->f22 = 0;
     t = arg0->unk9C % 0x130;
-    if (t < 0x30) {
-        a0 = (s16)(func_80228C20(arg0, a1, a2) + a2) & 0x1FFF;
+    phase = t;
+    if (phase < 0x30) {
+        heading = func_80228C20(arg0, a1, a2) + a2;
+        a0 = heading & 0x1FFF;
     } else if (t < 0x60) {
         a0 = (s16)(func_80228C20(arg0, a1, a2) + a2 + 0x800) & 0x1FFF;
     } else if (t < 0x90) {
@@ -157,16 +180,18 @@ void func_8038CFF4(struct func_8038CFF4_StructP *arg0, s32 arg1) {
         a0 = (s16)(func_80228C20(arg0, a1, a2) + a2) & 0x1FFF;
     } else if (t < 0x110) {
         a0 = (s16)(func_80228C20(arg0, a1, a2) + a2 + 0x800) & 0x1FFF;
-    } else {
-        return;
-    }
-    if (arg0->unk98 != 0) {
-        arg0->unk98 = arg0->unk98 - 1;
-    }
+    } else return;
+    if (arg0->unk98 != 0) arg0->unk98 = arg0->unk98 - 1;
     sp24->unk2 = 0x2000;
+    heading = a0;
     sp24->unk6 = -func_8001EB64(a0) * 40.0f;
-    sp24->unk8 = func_8001EAD0(a0) * 40.0f;
+    sp24->unk8 = func_8001EAD0(heading) * 40.0f;
 }
+#undef D_801BBBF0
+#undef func_8038CFF4_StructE
+#undef func_8038CFF4_StructG
+#undef func_8038CFF4_StructO2
+#undef func_8038CFF4_StructP
 
 
 struct func_8038D450_StructA {

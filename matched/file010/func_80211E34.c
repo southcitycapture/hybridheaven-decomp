@@ -10,12 +10,13 @@ struct func_8020C39C_StructPlayer {
     struct func_8020C39C_StructInner *inner;
 };
 extern struct func_8020C39C_StructPlayer *D_801BBCD0;
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
+extern f32 D_801BBF44[];
+extern f32 D_801BBF54;
+extern u16 D_80217C88[];
+extern u16 D_80217C90[];
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
-extern s32 func_8012C6B4();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -52,6 +53,7 @@ typedef struct {
 extern void func_801FCF98(func_8020FB98_Struct *);
 extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
 extern void func_801FD260(s32, void *);
+extern s16 func_801FD284(s16,s16,f32);
 extern s32 func_801FD4F4(s16, s16, s32);
 extern s32 func_801FD68C(func_8020FB98_Struct *);
 extern void func_801FDB3C(s32);
@@ -63,6 +65,9 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s32 func_8012C6B4();
 
 typedef struct func_80211E34_StructA {
     u8 pad0[0x3C]; u16 unk3C; u8 pad3E[2];
@@ -82,11 +87,6 @@ typedef struct func_80211E34_StructO {
 typedef struct func_80211E34_StructB {
     func_80211E34_StructO *unk0, *unk4;
 } func_80211E34_StructB;
-extern s16 func_801FD284(s16, s16, f32);
-extern f32 D_801BBF44[];
-extern f32 D_801BBF54;
-extern u16 D_80217C88[];
-extern u16 D_80217C90[];
 extern f64 D_8021AD48;
 
 s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
@@ -96,8 +96,7 @@ s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
     f32 speed;
     u16 sp6A;
     s32 sp64;
-    s16 angle;
-    u16 timer;
+    f32 trig;
 
     sp64 = arg0->unk3C++;
     switch (arg0->unk90) {
@@ -122,9 +121,8 @@ s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
         sp74 = func_8001EAD0((s16)sp6A) * 40.0f + D_801BBCD0->inner->x;
         sp70 = func_8001EB64((s16)sp6A) * 40.0f + D_801BBCD0->inner->z;
         sp6A = func_8001EF38(D_801BBCD0->inner->x - arg0->unk94, D_801BBCD0->inner->z - arg0->unk9C);
-        arg0->unkA2 = func_801FD284(arg0->unkA2, (s16)(u16)sp6A, 0.4f);
-        timer = sp6A;
-        if (func_801FD4F4(arg0->unkA2, (s16)(u16)timer, 0x71)) {
+        arg0->unkA2 = func_801FD284(arg0->unkA2, (s16)sp6A, 0.4f);
+        if (func_801FD4F4(arg0->unkA2, (s16)sp6A, 0x71)) {
             arg0->unk40 = (sp74 - arg0->unk94) / 9.0f;
             arg0->unk48 = (sp70 - arg0->unk9C) / 9.0f;
             arg0->unk90 = 5;
@@ -195,20 +193,20 @@ s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
     if (func_801C3D20(arg0->unk94, arg0->unk9C, 8.0f)) {
         if ((f64)arg0->unk98 - 20.0 <= (f64)D_801BBCD0->inner->y && (f64)D_801BBCD0->inner->y <= (f64)arg0->unk98 + 4.0) {
             sp6A = (s16)(func_8001EF38(arg0->unk94 - D_801BBCD0->inner->x, arg0->unk9C - D_801BBCD0->inner->z) + 0x16) & 0x1FFF;
-            speed = func_8001EAD0((s16)sp6A);
-            arg0->unk40 = (f64)D_801BBCD0->inner->x + speed * 8.0 - (f64)arg0->unk94;
-            speed = func_8001EB64((s16)(u16)sp6A);
-            arg0->unk48 = (f64)D_801BBCD0->inner->z + speed * 8.0 - (f64)arg0->unk9C;
+            trig = func_8001EAD0((s16)sp6A);
+            arg0->unk40 = (f64)D_801BBCD0->inner->x + trig * 8.0 - (f64)arg0->unk94;
+            trig = func_8001EB64((s16)sp6A);
+            arg0->unk48 = (f64)D_801BBCD0->inner->z + trig * 8.0 - (f64)arg0->unk9C;
         }
     }
     if (arg0->unk40 != 0.0f || arg0->unk44 != 0.0f) {
         sp6A = func_8001EF38(arg0->unk40, arg0->unk48);
         speed = func_8002FC20(arg0->unk48 * arg0->unk48 + arg0->unk40 * arg0->unk40);
         if ((f64)speed < 6.0) speed = 6.0f;
-        if (func_80108590(arg0->unk94, arg0->unk98, arg0->unk9C, func_8001EAD0((s16)(u16)sp6A) * speed + arg0->unk94, arg0->unk98, func_8001EB64((s16)(u16)sp6A) * speed + arg0->unk9C)) {
+        if (func_80108590(arg0->unk94, arg0->unk98, arg0->unk9C, func_8001EAD0((s16)sp6A) * speed + arg0->unk94, arg0->unk98, func_8001EB64((s16)sp6A) * speed + arg0->unk9C)) {
             sp6A = func_8001EF38(D_801BBF44[2], D_801BBF54);
             arg0->unk40 = (f64)func_8001EAD0((s16)sp6A) * 3.0;
-            arg0->unk48 = (f64)func_8001EB64((s16)(u16)sp6A) * 3.0;
+            arg0->unk48 = (f64)func_8001EB64((s16)sp6A) * 3.0;
         }
     }
     if (arg0->unk90 != 7 && arg0->unk90 != 0) {

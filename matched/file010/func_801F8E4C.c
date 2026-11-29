@@ -1,5 +1,30 @@
-#include "context.h"
-
+#include "common.h"
+extern void (*D_80216D10[])(void *, s32);
+void func_800058DC(void *, s32);                    /* extern */
+extern s32 func_801C3B3C();
+struct func_801F3FFC_Node {
+    u8 pad0[8];
+    f32 unk8;
+    u8 pad1[0x20];
+    struct func_801F3FFC_Node *unk2C;
+};
+struct func_801F3FFC_Arg {
+    u8 pad0[0x24];
+    struct func_801F3FFC_Node *unk24;
+};
+s32 func_801F3FFC(struct func_801F3FFC_Arg *arg0, f32 arg1);
+s32 func_801F49E0(s32 a0);
+struct func_801F5230_StructB {
+    u8 pad0[0x78];
+    s16 unk78;
+};
+struct func_801F5230_StructArg {
+    u8 pad0[0x5C];
+    struct func_801F5230_StructB *unk5C;
+    u8 pad1[0xAF - 0x60];
+    u8 unkAF;
+};
+void func_801F5230(struct func_801F5230_StructArg *arg0);
 typedef struct func_801F8E4C_Struct {
     u8 pad0[0x90];
     u8 unk90;
@@ -16,7 +41,6 @@ extern s32 D_801F48C8(struct func_801F3FFC_Arg *, u8);
 
 void func_801F8E4C(func_801F8E4C_Struct *arg0, s32 arg1) {
     u8 v;
-    u8 x;
 
     if (func_801C3B3C() != 0) {
         return;

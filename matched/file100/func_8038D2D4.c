@@ -1,13 +1,12 @@
 #include "common.h"
 
-s32 func_80020DAC(s32);                             /* extern */
+extern s32 func_80020DAC(s32);
 
 s32 func_8038D2D4(s32 arg0) {
     s32 var_v1;
-    s32 *unused;
+    s32 *value = &arg0;
 
-    unused = &arg0;
-    if (func_80020DAC(arg0 & 0xFFFF) != 0) {
+    if (func_80020DAC(*value & 0xFFFF) != 0) {
         var_v1 = 1;
     } else {
         var_v1 = 0;

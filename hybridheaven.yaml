@@ -229,9 +229,9 @@ segments:
       - [0x35B70, c, main/80034F70]
       - [0x35C20, c, main/80035020]
       - [0x35CD0, c, main/800350D0]
-      - [0x35D20, .data, data/main/data_80035120]
+      - [0x35DA0, .data, data/main/data_800351A0]
       - [0x4A4F0, .data, main/800267F0]
-      - [0x4A500, .data, data/main/data_80049900]
+      - [0x4A500, .data, main/800270B0]
       - [0x4A530, .data, main/800279B0]
       - [0x4A550, .data, main/80027A90]
       - [0x4A560, .data, main/80027F20]
@@ -827,7 +827,7 @@ segments:
     exclusive_ram_id: slot801E1BE0
     bss_size: 0x30
     subsegments:
-      - [0x7002A0, c, file028/801E1BE0]
+      - [0x7002A0, pad]
       - [0x7002C0, c, file028/801E1C00]
       - [0x71F800, .data, data/file028/data_80201140]
       - [0x726E00, .rodata, file028/801E1C00]
@@ -865,7 +865,7 @@ segments:
     vram: 0x801E1BE0
     exclusive_ram_id: slot801E1BE0
     subsegments:
-      - [0x738220, c, file032/801E1BE0]
+      - [0x738220, pad]
       - [0x738230, c, file032/801E1BF0]
       - [0x73FC80, .data, data/file032/data_801E9640]
       - [0x741E70, .rodata, file032/801E1BF0]
@@ -975,7 +975,7 @@ segments:
     vram: 0x801E1BE0
     exclusive_ram_id: slot801E1BE0
     subsegments:
-      - [0x78C280, c, file043/801E1BE0]
+      - [0x78C280, pad]
       - [0x78C2A0, c, file043/801E1C00]
       - [0x793510, .data, data/file043/data_801E8E70]
       - [0x794680, .rodata, file043/801E1C00]

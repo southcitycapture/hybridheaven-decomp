@@ -1081,15 +1081,174 @@ extern u8 D_8008DA88[];
 #define POINT(n) func_80006214((void *)actor); func_8013A334(&pos, D_8008DA88, *(s32 *)(actor + 0x5C), n); func_80006214(arg0)
 #define SOUND(n) func_802467B0(arg0->x, arg0->y, ZBITS(arg0->z), n)
 
+#undef D_80006214
+#undef D_8008DA88
+#undef D_80129FB8
+#undef D_80133A24
+#undef D_801BBCD0
+#undef D_801FD168
+#undef D_802499E0
+#undef D_802499EC
+#undef D_802499F8
+#undef D_80249A04
+#undef D_80249A10
+#undef D_80249A1C
+#undef D_80249A34
+#undef D_80249A40
+#undef D_80249A4C
+#undef PLAYER
+#undef POINT
+#undef SOUND
+#undef ZBITS
+#undef func_80006214
+#undef func_800208C4
+#undef func_80129FB8
+#undef func_80133980
+#undef func_8013A334
+#undef func_8013E570
+#undef func_8013E5C4
+#undef func_8014ADB4
+#undef func_8014B4A0
+#undef func_8015115C
+#undef func_8015122C
+#undef func_801512CC
+#undef func_8015133C
+#undef func_80151430
+#undef func_801517CC
+#undef func_801C2F0C
+#undef func_801C3B10
+#undef func_801C3B2C
+#undef func_801FD260
+#undef func_80242F10_Inner
+#undef func_80242F10_Outer
+#undef func_802467B0
+#define D_80006214 D_80006214__func_802432CC_fd93c59d
+#define D_8008DA88 D_8008DA88__func_802432CC_fd93c59d
+#define D_80129FB8 D_80129FB8__func_802432CC_fd93c59d
+#define D_80133A24 D_80133A24__func_802432CC_fd93c59d
+#define D_801BBCD0 D_801BBCD0__func_802432CC_fd93c59d
+#define D_801FD168 D_801FD168__func_802432CC_fd93c59d
+#define D_802499E0 D_802499E0__func_802432CC_fd93c59d
+#define D_802499EC D_802499EC__func_802432CC_fd93c59d
+#define D_802499F8 D_802499F8__func_802432CC_fd93c59d
+#define D_80249A04 D_80249A04__func_802432CC_fd93c59d
+#define D_80249A10 D_80249A10__func_802432CC_fd93c59d
+#define D_80249A1C D_80249A1C__func_802432CC_fd93c59d
+#define D_80249A34 D_80249A34__func_802432CC_fd93c59d
+#define D_80249A40 D_80249A40__func_802432CC_fd93c59d
+#define D_80249A4C D_80249A4C__func_802432CC_fd93c59d
+#define func_800208C4 func_800208C4__func_802432CC_fd93c59d
+#define func_80133980 func_80133980__func_802432CC_fd93c59d
+#define func_8013A334 func_8013A334__func_802432CC_fd93c59d
+#define func_8013E570 func_8013E570__func_802432CC_fd93c59d
+#define func_8013E5C4 func_8013E5C4__func_802432CC_fd93c59d
+#define func_8014ADB4 func_8014ADB4__func_802432CC_fd93c59d
+#define func_8014B4A0 func_8014B4A0__func_802432CC_fd93c59d
+#define func_8015115C func_8015115C__func_802432CC_fd93c59d
+#define func_8015122C func_8015122C__func_802432CC_fd93c59d
+#define func_801512CC func_801512CC__func_802432CC_fd93c59d
+#define func_8015133C func_8015133C__func_802432CC_fd93c59d
+#define func_80151430 func_80151430__func_802432CC_fd93c59d
+#define func_801517CC func_801517CC__func_802432CC_fd93c59d
+#define func_801C2F0C func_801C2F0C__func_802432CC_fd93c59d
+#define func_801C3B10 func_801C3B10__func_802432CC_fd93c59d
+#define func_801C3B2C func_801C3B2C__func_802432CC_fd93c59d
+#define func_801FD260 func_801FD260__func_802432CC_fd93c59d
+#define func_80242F10_Inner func_80242F10_Inner__func_802432CC_fd93c59d
+#define func_80242F10_Outer func_80242F10_Outer__func_802432CC_fd93c59d
+#define func_802432CC_StructInner func_802432CC_StructInner__func_802432CC_fd93c59d
+#define func_802432CC_StructObj func_802432CC_StructObj__func_802432CC_fd93c59d
+#define func_802432CC_StructOuter func_802432CC_StructOuter__func_802432CC_fd93c59d
+#define func_802467B0 func_802467B0__func_802432CC_fd93c59d
+struct func_80242F10_Inner {
+    u8 pad[4];
+    f32 unk4;
+};
+struct func_80242F10_Outer {
+    u8 pad[0x2C];
+    struct func_80242F10_Inner *unk2C;
+};
+extern struct func_80242F10_Outer *D_801BBCD0;
+extern s32 D_80006214(void *);
+#define func_80006214 D_80006214
+extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+#define func_80129FB8 D_80129FB8
+void func_802467B0(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
+
+typedef struct func_802432CC_StructInner {
+    u8 pad0[4];
+    f32 x, y, z;
+    u16 rx, ry, rz;
+} func_802432CC_StructInner;
+typedef struct func_802432CC_StructOuter {
+    u8 pad0[0x30];
+    func_802432CC_StructInner *p;
+} func_802432CC_StructOuter;
+typedef struct func_802432CC_StructObj {
+    u8 pad0[0x24];
+    func_802432CC_StructOuter *model;
+    u8 pad28[0x14];
+    u16 timer;
+    u8 pad3E[0x36];
+    s32 handle;
+    f32 oldx, oldy, oldz;
+    u16 oldrx, oldry, oldrz;
+    u8 pad8A[6];
+    u8 state, id;
+    s16 ticks;
+    f32 x, y, z;
+    u16 rx, ry, rz;
+    u8 padA6[2];
+    s32 actor;
+    u8 padAC[4];
+    u8 health;
+} func_802432CC_StructObj;
+extern s32 func_801517CC(s32);
+extern void func_80151430(s32, u16);
+extern void func_801512CC(s32, f32, f32, f32);
+extern void func_8015115C(s32, void *);
+extern void func_8015122C(s32, void *, s32);
+extern void func_8015133C(s32, void *);
+extern s32 func_8014B4A0(s32, void *);
+extern void func_8013E570(void *, s32, void *, void *, void *);
+extern void func_8013E5C4(void *, s32, void *, void *, void *);
+extern void func_801C3B2C(s32);
+extern void func_801C3B10(s32);
+extern void func_80133980(s32);
+extern void func_801C2F0C(s32, s32);
+extern void func_8013A334(void *, void *, s32, s32);
+extern void func_8014ADB4(f32, f32, f32, s32, s32, s32, s32);
+extern void func_801FD260(s32, void *);
+extern void func_800208C4(s32);
+extern s32 D_80133A24(s32);
+extern s32 D_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
+extern u8 D_802499E0[];
+extern u8 D_802499EC[];
+extern u8 D_802499F8[];
+extern u8 D_80249A04[];
+extern u8 D_80249A10[];
+extern u8 D_80249A1C[];
+extern u8 D_80249A34[];
+extern u8 D_80249A40[];
+extern u8 D_80249A4C[];
+extern u8 D_8008DA88[];
+
+#define ZBITS(v) (*(s32 *)&(v))
+#define PLAYER ((func_802432CC_StructInner *)D_801BBCD0->unk2C)
+#define POINT(n) func_80006214((void *)actor); func_8013A334(&pos, D_8008DA88, *(s32 *)(actor + 0x5C), n); func_80006214(arg0)
+#define SOUND(n) func_802467B0(arg0->x, arg0->y, ZBITS(arg0->z), n)
+
 s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
 {
     s32 actor;
     f32 out[3];
     struct { f32 x, y, z; } pos;
     s32 hit;
-    u8 padBefore[8];
-    f32 dest[3];
-    u8 pad[16];
+    struct { f32 x, y, z; u16 rx, ry, rz; } spawn;
+    s32 ready;
+    s32 eventDone;
+    s32 found;
+    s32 voice;
     s32 angle;
     s32 timer;
     s32 rem;
@@ -1100,23 +1259,29 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
     case 0:
         return 1;
     case 1:
-        if (arg0->timer++ >= 30 && func_801517CC(actor)) {
-            func_80151430(actor, arg0->ry);
-            if (!D_80133A24(0xBE)) {
-                arg0->state = 11;
+        if (arg0->timer++ >= 30) {
+            ready = func_801517CC(actor);
+            if (ready) {
+                func_80151430(actor, arg0->ry);
+                eventDone = D_80133A24(0xBE);
+                if (!eventDone) {
+                    arg0->state = 11;
+                    func_801512CC(actor, arg0->x, arg0->y, arg0->z);
+                    func_8015115C(actor, D_802499E0);
+                    func_8013E570(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
+                    return 1;
+                }
+                arg0->state = 8;
+                voice = func_8012C97C(0xF7, 3);
+                arg0->handle = voice;
+                found = func_8014B4A0(0x8075, &spawn);
+                if (found) {
+                    arg0->x = spawn.x;
+                    arg0->z = spawn.z;
+                }
                 func_801512CC(actor, arg0->x, arg0->y, arg0->z);
-                func_8015115C(actor, D_802499E0);
-                func_8013E570(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
-                return 1;
+                func_8015115C(actor, D_80249A4C);
             }
-            arg0->state = 8;
-            arg0->handle = func_8012C97C(0xF7, 3);
-            if (func_8014B4A0(0x8075, dest)) {
-                arg0->x = dest[0];
-                arg0->z = dest[2];
-            }
-            func_801512CC(actor, arg0->x, arg0->y, arg0->z);
-            func_8015115C(actor, D_80249A4C);
         }
         return 1;
     case 11:
@@ -1371,7 +1536,8 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
             func_8015122C(actor, D_80249A40, 30);
             SOUND(0x17D);
             func_80133980(0xBE);
-            arg0->handle = func_8012C97C(0xF7, 3);
+            voice = func_8012C97C(0xF7, 3);
+            arg0->handle = voice;
             func_8013E5C4(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
         }
         func_801FDB3C(hit);
@@ -1398,6 +1564,91 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
     arg0->ticks++;
     return 1;
 }
+#undef func_80006214
+#undef func_80129FB8
+#undef ZBITS
+#undef PLAYER
+#undef POINT
+#undef SOUND
+#undef D_80006214
+#undef D_8008DA88
+#undef D_80129FB8
+#undef D_80133A24
+#undef D_801BBCD0
+#undef D_801FD168
+#undef D_802499E0
+#undef D_802499EC
+#undef D_802499F8
+#undef D_80249A04
+#undef D_80249A10
+#undef D_80249A1C
+#undef D_80249A34
+#undef D_80249A40
+#undef D_80249A4C
+#undef func_800208C4
+#undef func_80133980
+#undef func_8013A334
+#undef func_8013E570
+#undef func_8013E5C4
+#undef func_8014ADB4
+#undef func_8014B4A0
+#undef func_8015115C
+#undef func_8015122C
+#undef func_801512CC
+#undef func_8015133C
+#undef func_80151430
+#undef func_801517CC
+#undef func_801C2F0C
+#undef func_801C3B10
+#undef func_801C3B2C
+#undef func_801FD260
+#undef func_80242F10_Inner
+#undef func_80242F10_Outer
+#undef func_802432CC_StructInner
+#undef func_802432CC_StructObj
+#undef func_802432CC_StructOuter
+#undef func_802467B0
+#define D_80006214 D_80006214__func_802432CC
+#define D_8008DA88 D_8008DA88__func_802432CC
+#define D_80129FB8 D_80129FB8__func_802432CC
+#define D_80133A24 D_80133A24__func_802432CC
+#define D_801BBCD0 D_801BBCD0__func_802432CC
+#define D_801FD168 D_801FD168__func_802432CC
+#define D_802499E0 D_802499E0__func_802432CC
+#define D_802499EC D_802499EC__func_802432CC
+#define D_802499F8 D_802499F8__func_802432CC
+#define D_80249A04 D_80249A04__func_802432CC
+#define D_80249A10 D_80249A10__func_802432CC
+#define D_80249A1C D_80249A1C__func_802432CC
+#define D_80249A34 D_80249A34__func_802432CC
+#define D_80249A40 D_80249A40__func_802432CC
+#define D_80249A4C D_80249A4C__func_802432CC
+#define PLAYER ((func_802432CC_StructInner *)D_801BBCD0->unk2C)
+#define POINT(n) func_80006214((void *)actor); func_8013A334(&pos, D_8008DA88, *(s32 *)(actor + 0x5C), n); func_80006214(arg0)
+#define SOUND(n) func_802467B0(arg0->x, arg0->y, ZBITS(arg0->z), n)
+#define ZBITS(v) (*(s32 *)&(v))
+#define func_80006214 D_80006214
+#define func_800208C4 func_800208C4__func_802432CC
+#define func_80129FB8 D_80129FB8
+#define func_80133980 func_80133980__func_802432CC
+#define func_8013A334 func_8013A334__func_802432CC
+#define func_8013E570 func_8013E570__func_802432CC
+#define func_8013E5C4 func_8013E5C4__func_802432CC
+#define func_8014ADB4 func_8014ADB4__func_802432CC
+#define func_8014B4A0 func_8014B4A0__func_802432CC
+#define func_8015115C func_8015115C__func_802432CC
+#define func_8015122C func_8015122C__func_802432CC
+#define func_801512CC func_801512CC__func_802432CC
+#define func_8015133C func_8015133C__func_802432CC
+#define func_80151430 func_80151430__func_802432CC
+#define func_801517CC func_801517CC__func_802432CC
+#define func_801C2F0C func_801C2F0C__func_802432CC
+#define func_801C3B10 func_801C3B10__func_802432CC
+#define func_801C3B2C func_801C3B2C__func_802432CC
+#define func_801FD260 func_801FD260__func_802432CC
+#define func_80242F10_Inner func_80242F10_Inner__func_802432CC
+#define func_80242F10_Outer func_80242F10_Outer__func_802432CC
+#define func_802467B0 func_802467B0__func_802432CC
 #undef func_80129FB8
 #undef func_80006214
 #undef ZBITS

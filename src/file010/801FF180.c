@@ -257,18 +257,56 @@ s32 func_801FF3D0(struct func_801FF3D0_Struct *arg0) {
 
 extern func_801FF438_Struct D_80217724;
 
+#define D_80217724 D_80217724__func_801FF438
+#define func_8012C4D0 func_8012C4D0__func_801FF438
+#define func_801FF180_Struct func_801FF180_Struct__func_801FF438
+#define func_801FF438_Struct func_801FF438_Struct__func_801FF438
+typedef struct func_801FF438_Struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} func_801FF438_Struct;
+extern void *func_8012C4D0(s32, func_801FF438_Struct, s32);
+struct func_801FF180_Struct {
+    u8 pad0[0x2C];
+    s32 unk2C;
+    u8 pad30[0x40 - 0x30];
+    f32 unk40;
+    f32 unk44;
+    f32 unk48;
+    u8 pad4C[0x90 - 0x4C];
+    f32 unk90;
+    f32 unk94;
+    f32 unk98;
+    s16 unk9C;
+    u8 unk9E;
+    u8 unk9F;
+    u16 unkA0;
+    u16 unkA2;
+    s32 unkA4;
+    u16 unkA8;
+};
+extern func_801FF438_Struct D_80217724;
+
 s32 func_801FF438(u8 *arg0, s32 arg1) {
-    s32 pad;
-    u16 sp2A;
+    struct func_801FF180_Struct *replacement;
+    u16 saved;
 
     if (arg0 != NULL) {
-        sp2A = arg0[0x9F];
+        saved = arg0[0x9F];
         func_80005700();
-        ((u8 *) func_8012C4D0(D_801BBC2C, D_80217724, 3))[0x9F] = sp2A;
+        replacement = func_8012C4D0(D_801BBC2C, D_80217724, 3);
+        replacement->unk9F = saved;
         return 1;
     }
     return 0;
 }
+#undef D_80217724
+#undef func_8012C4D0
+#undef func_801FF180_Struct
+#undef func_801FF438_Struct
 
 #define func_800058DC func_800058DC__func_801FF4C8
 #define func_801FF52C func_801FF52C__func_801FF4C8
@@ -2684,9 +2722,50 @@ struct func_80201F74_StructA {
 };
 
 
-void func_80201F74(struct func_80201F74_StructA *arg0, struct func_80201F74_StructO **arg1) {
-    struct func_80201F74_StructX *v;
-    f32 k;
+
+
+struct func_80201F74_StructModel {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    s16 unk10;
+    s16 unk12;
+    u8 pad14[4];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    s32 unk24;
+    u8 pad28[8];
+    s32 unk30;
+    u8 pad34[0x18];
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+    u8 unk4F;
+};
+struct func_80201F74_StructObj {
+    u8 pad0[0x30];
+    struct func_80201F74_StructModel *unk30;
+};
+struct func_80201F74_StructActor {
+    u8 pad0[0x2C];
+    s32 unk2C;
+    u8 pad30[0x44];
+    s32 unk74;
+    u8 pad78[0x18];
+    f32 unk90;
+    f32 unk94;
+    f32 unk98;
+    s16 unk9C;
+    u8 unk9E;
+    u8 pad9F;
+    u8 padA0[4];
+    u8 *unkA4;
+};
+
+void func_80201F74(struct func_80201F74_StructActor *arg0, struct func_80201F74_StructObj **arg1) {
+    struct func_80201F74_StructModel *v;
 
     func_80005E44(arg0, D_80164F40);
     func_80005E44(arg0, D_80164F40);

@@ -1,10 +1,9 @@
 #include "common.h"
+
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640();
-
-
 struct func_8038CFF4_StructR { u8 pad0[0x1C]; s32 unk1C; };
 struct func_8038CFF4_StructQ {
  u8 pad0[0xC]; struct func_8038CFF4_StructQ *unkC;
@@ -44,10 +43,10 @@ extern s32 func_80229260();
 extern void func_802292D0();
 
 void func_8038CFF4(struct func_8038CFF4_StructA *arg0,s32 arg1) {
- f32 sp4C; u8 pad[8]; s16 pad42,base;
+ f32 sp4C, scaled, component; s16 v1,base;
  struct func_8038CFF4_StructO *o;
  struct func_8038CFF4_StructE *e,*t1;
- s32 a0v; u32 w,m; s16 sp26,v1,ang; s32 d;
+ s32 a0v; u32 w,m; s16 sp26,ang; s32 d;
  struct func_8038CFF4_StructQ *q;
  base=(s16)(0x2800-G.unk232)&0x1FFF;
  q=G.unkDC;
@@ -74,11 +73,7 @@ void func_8038CFF4(struct func_8038CFF4_StructA *arg0,s32 arg1) {
    if(arg0->unk91==2) arg0->unk92=4;
    if(arg0->unk92==1) {
     w=e->unk38>>31;
-    if(w!=0){
-     arg0->unk90=0;
-     arg0->unk92=3;
-     return;
-    }
+    if(w!=0){arg0->unk90=0; arg0->unk92=3; return;}
     if(e->unk2FC%3!=0 && w==0){
      o->unk4=0x10;
      arg0->unk90=0;
@@ -136,15 +131,19 @@ void func_8038CFF4(struct func_8038CFF4_StructA *arg0,s32 arg1) {
   } else if(arg0->unk98==0){
    e->unk328=3;
    e->unk329=0;
-   sp4C=(func_8001EB64(func_80228C20(arg0)+0x1000)*80.0f)/20.0;
-   e->unk32A=(s16)(func_8001EF38(sp4C,(func_8001EAD0(func_80228C20(arg0)+0x1000)*80.0f)/20.0)-base)&0x1FFF;
+   scaled=func_8001EB64(func_80228C20(arg0)+0x1000)*80.0f;
+   sp4C=scaled/20.0;
+   component=(func_8001EAD0(func_80228C20(arg0)+0x1000)*80.0f)/20.0;
+   e->unk32A=(s16)(func_8001EF38(sp4C,component)-base)&0x1FFF;
    arg0->unk98=0x14;
   } else arg0->unk98--;
  } else if(arg0->unk98==0){
   e->unk328=3;
   e->unk329=0;
-  sp4C=(func_8001EB64(func_80228C20(arg0))*80.0f)/20.0;
-  e->unk32A=(s16)(func_8001EF38(sp4C,(func_8001EAD0(func_80228C20(arg0))*80.0f)/20.0)-base)&0x1FFF;
+  scaled=func_8001EB64(func_80228C20(arg0))*80.0f;
+  sp4C=scaled/20.0;
+  component=(func_8001EAD0(func_80228C20(arg0))*80.0f)/20.0;
+  e->unk32A=(s16)(func_8001EF38(sp4C,component)-base)&0x1FFF;
   arg0->unk98=0x28;
  } else arg0->unk98--;
 }

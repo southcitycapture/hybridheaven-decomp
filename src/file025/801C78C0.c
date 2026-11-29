@@ -1281,13 +1281,55 @@ extern u8 D_801DA798[];
 extern u8 D_801DA7A8[];
 extern u8 D_801D9FE8[];
 extern void func_801C95AC();
+#define func_801C9194 func_801C9194__decl1283
+void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1);
+
+#undef func_801C9194
+#undef func_801C95AC
+#define D_801E04E0 D_801E04E0__func_801C9194_5fe8babe
+#define func_801C7BA8_Struct func_801C7BA8_Struct__func_801C9194_5fe8babe
+#define func_801C95AC func_801C95AC__func_801C9194_5fe8babe
+#define func_801C9C48_Struct1 func_801C9C48_Struct1__func_801C9194_5fe8babe
+#define func_801C9C48_Struct30 func_801C9C48_Struct30__func_801C9194_5fe8babe
+typedef struct func_801C7BA8_Struct {
+    s32 raw[0x1B];
+} func_801C7BA8_Struct;
+extern func_801C7BA8_Struct D_801E04E0;
+
+typedef struct func_801C9C48_Struct30 {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    u8 pad16[2];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    u32 unk24;
+    u8 pad28[8];
+    u32 unk30;
+    u8 pad34[0x14];
+    u8 unk48;
+    u8 unk49;
+    u8 unk4A;
+    u8 unk4B;
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+    u8 unk4F;
+} func_801C9C48_Struct30;
+typedef struct func_801C9C48_Struct1 {
+    u8 pad0[0x30];
+    func_801C9C48_Struct30 *unk30;
+} func_801C9C48_Struct1;
+
+extern void func_801C95AC();
 void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1);
 
 void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1) {
-    u32 v;
-    f32 *q;
-    func_801C9C48_Struct30 *p;
-
     func_80005E44(arg0, D_801DA798);
     func_80005E44(arg0, D_801DA798);
     func_80005E44(arg0, D_801DA7A8);
@@ -1295,10 +1337,9 @@ void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1) {
     func_8012C89C((void *)arg0, 0, 0x447, 0);
     func_8012C89C((void *)arg0, 1, 0x447, 0);
     func_8012C89C((void *)arg0, 2, 0x447, 1);
-#define INIT(i, a, b, pre) \
+#define INIT(i, a, b) \
     arg1[i]->unk30->unk4 = 0.0f; \
     arg1[i]->unk30->unk8 = 0.0f; \
-    pre; \
     arg1[i]->unk30->unkC = 0.0f; \
     arg1[i]->unk30->unk10 = 0; \
     arg1[i]->unk30->unk12 = 0; \
@@ -1315,10 +1356,10 @@ void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1) {
     arg1[i]->unk30->unk18 = 1.0f; \
     arg1[i]->unk30->unk1C = 1.0f; \
     arg1[i]->unk30->unk20 = 1.0f; \
-    arg1[i]->unk30->unk30 = v;
-    INIT(0, 0x30, 0, v = (u32)D_801D9FE8 | 0x40000000)
-    INIT(1, 0x30, 0, (void)0)
-    INIT(2, 0x48, 8, (void)0)
+    arg1[i]->unk30->unk30 = (u32)D_801D9FE8 | 0x40000000;
+    INIT(0, 0x30, 0)
+    INIT(1, 0x30, 0)
+    INIT(2, 0x48, 8)
 #define Q(n) ((f32 *)&D_801E04E0)[n]
     Q(8) = 0.0f; Q(7) = 0.0f; Q(6) = 0.0f;
     Q(5) = 0.0f; Q(4) = 0.0f; Q(3) = 0.0f;
@@ -1331,6 +1372,14 @@ void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1) {
     Q(0x14) = 1.0f; Q(0x13) = 1.0f; Q(0x12) = 1.0f;
     func_800058DC(arg0, (void (*)(void))func_801C95AC);
 }
+#undef INIT
+#undef Q
+#undef D_801E04E0
+#undef func_801C7BA8_Struct
+#undef func_801C95AC
+#undef func_801C9C48_Struct1
+#undef func_801C9C48_Struct30
+#define func_801C95AC func_801C95AC__func_801C9194
 #undef func_801C95AC
 
 
@@ -3055,9 +3104,39 @@ typedef struct func_801CB450_StructOuter {
     func_801CB450_StructInner *unk30;
 } func_801CB450_StructOuter;
 
+#undef func_801CB450_StructArg
+#undef func_801CB450_StructInner
+#undef func_801CB450_StructOuter
+#define func_801CB450_StructArg func_801CB450_StructArg__func_801CB450_6b5d2b76
+#define func_801CB450_StructInner func_801CB450_StructInner__func_801CB450_6b5d2b76
+#define func_801CB450_StructOuter func_801CB450_StructOuter__func_801CB450_6b5d2b76
+
+
+typedef struct func_801CB450_StructArg {
+    u8 pad[0xAC];
+    f32 unkAC;
+    u16 unkB0;
+    u16 unkB2;
+} func_801CB450_StructArg;
+
+typedef struct func_801CB450_StructInner {
+    u8 pad[8];
+    f32 unk8;
+    u8 padC[4];
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    u8 pad16[0x35];
+    u8 unk4B;
+} func_801CB450_StructInner;
+
+typedef struct func_801CB450_StructOuter {
+    u8 pad[0x30];
+    func_801CB450_StructInner *unk30;
+} func_801CB450_StructOuter;
+
 void func_801CB450(func_801CB450_StructArg *arg0, func_801CB450_StructOuter **arg1) {
     f32 ratio;
-    s32 done;
 
     ratio = (f32)(u32)arg0->unkB0 / (f32)(u32)arg0->unkB2;
     (*arg1)->unk30->unk8 += arg0->unkAC * (((-0.800000012f) * ratio) + 1.0f);
@@ -3069,6 +3148,12 @@ void func_801CB450(func_801CB450_StructArg *arg0, func_801CB450_StructOuter **ar
         func_80005700((s32)arg0);
     }
 }
+#undef func_801CB450_StructArg
+#undef func_801CB450_StructInner
+#undef func_801CB450_StructOuter
+#define func_801CB450_StructArg func_801CB450_StructArg__func_801CB450
+#define func_801CB450_StructInner func_801CB450_StructInner__func_801CB450
+#define func_801CB450_StructOuter func_801CB450_StructOuter__func_801CB450
 #undef func_801CB450_StructArg
 #undef func_801CB450_StructInner
 #undef func_801CB450_StructOuter

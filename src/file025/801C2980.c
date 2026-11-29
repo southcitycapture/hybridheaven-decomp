@@ -2374,13 +2374,75 @@ typedef struct func_801C699C_Struct {
 
 extern s32 D_801DA560[];
 
+#define D_801BBCD8 D_801BBCD8__func_801C699C
+#define func_801C6580_Struct2 func_801C6580_Struct2__func_801C699C
+#define func_801C6580_Struct3 func_801C6580_Struct3__func_801C699C
+#define func_801C6580_Struct4 func_801C6580_Struct4__func_801C699C
+#define func_801C6580_Struct5 func_801C6580_Struct5__func_801C699C
+#define func_801C699C_Struct func_801C699C_Struct__func_801C699C
+typedef struct func_801C6580_Struct4 {
+    u8 pad0[0x30];
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+    f32 unk3C;
+    f32 unk40;
+    f32 unk44;
+} func_801C6580_Struct4;
+typedef struct func_801C6580_Struct5 {
+    u8 pad0[0x2C];
+    func_801C6580_Struct4 *unk2C;
+} func_801C6580_Struct5;
+extern func_801C6580_Struct5 *D_801BBCD8;
+typedef struct func_801C6580_Struct3 {
+    s16 unk0;
+    u8 pad2[2];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    s16 unk10;
+    s16 unk12;
+    u8 pad14[4];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    s32 unk24;
+    void *unk28;
+    s16 unk2C;
+    u8 pad2E[2];
+    s32 unk30;
+    u8 pad34[0xC];
+    u8 unk40[8];
+    u8 unk48;
+    u8 unk49;
+    u8 unk4A;
+    u8 unk4B;
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+    u8 unk4F;
+} func_801C6580_Struct3;
+typedef struct func_801C6580_Struct2 {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad23[0xD];
+    func_801C6580_Struct3 *unk30;
+} func_801C6580_Struct2;
+
+
+typedef struct func_801C699C_Struct {
+    u8 pad[0xB0];
+    u16 unkB0;
+    u16 unkB2;
+} func_801C699C_Struct;
+
+
 void func_801C699C(func_801C699C_Struct *arg0, func_801C6580_Struct2 **arg1) {
     f32 sp24;
     f32 sp20;
     f32 x;
     f32 z;
     f32 ratio;
-    u16 next;
     func_801C6580_Struct4 *p;
     func_801C6580_Struct3 *q;
 
@@ -2415,6 +2477,12 @@ void func_801C699C(func_801C699C_Struct *arg0, func_801C6580_Struct2 **arg1) {
         func_80005700(arg0);
     }
 }
+#undef D_801BBCD8
+#undef func_801C6580_Struct2
+#undef func_801C6580_Struct3
+#undef func_801C6580_Struct4
+#undef func_801C6580_Struct5
+#undef func_801C699C_Struct
 
 #define func_801C6CC4 func_801C6CC4__func_801C6C30
 

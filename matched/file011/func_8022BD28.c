@@ -1,4 +1,6 @@
-#include "context.h"
+#include "common.h"
+#include "common.h"
+extern u8 D_801BBBF0[];
 
 extern f32 D_8023F93C;
 extern f64 D_8023F940;
@@ -25,54 +27,39 @@ struct func_8022BD28_StructG {
     u8 unk7E8;
 };
 
-void func_8022BD28(struct func_8022BD28_Struct *arg0)
+#define func_8022BD28_G ((struct func_8022BD28_StructG *) (u32) D_801BBBF0)
+
+void func_8022BD28(struct func_8022BD28_Struct *obj)
 {
-  u8 *new_var;
-  f32 k;
-  f64 a;
-  f64 b;
-  f64 c;
-  u8 f;
-  u16 new_var2;
-  ;
-  k = 1.0f;
-  new_var = (u8 *) arg0;
-  new_var2 = ((struct func_8022BD28_StructG *) ((u32) D_801BBBF0))->unk2C;
-  if (((new_var2 != 0xA) && (new_var2 != 0xB)) && (new_var == (&((struct func_8022BD28_StructG *) ((u32) D_801BBBF0))->unk7E8)))
-  {
-    if (((struct func_8022BD28_StructG *) ((u32) D_801BBBF0))->unk1D == 1)
-    {
-      k = D_8023F93C;
+    f32 k;
+    f64 a;
+    f64 b;
+    f64 c;
+    u16 mode;
+
+    k = 1.0f;
+    mode = func_8022BD28_G->unk2C;
+    if (mode != 0xA && mode != 0xB && (u8 *) obj == &func_8022BD28_G->unk7E8) {
+        if (func_8022BD28_G->unk1D == 1) {
+            k = D_8023F93C;
+        } else if (func_8022BD28_G->unk1D == 2) {
+            k = 1.5f;
+        }
     }
-    else
-      if (((struct func_8022BD28_StructG *) ((u32) D_801BBBF0))->unk1D == 2)
-    {
-      k = 1.5f;
+    if (obj->unkA6 & 2) {
+        a = D_8023F940;
+    } else {
+        a = 0.0;
     }
-  }
-  if (arg0->unkA6 & 2)
-  {
-    a = D_8023F940;
-  }
-  else
-  {
-    a = 0.0;
-  }
-  if (arg0->unkA6 & 1)
-  {
-    b = D_8023F948;
-  }
-  else
-  {
-    b = 0.0;
-  }
-  if (arg0->unk9E != 0)
-  {
-    c = D_8023F950;
-  }
-  else
-  {
-    c = 0.0;
-  }
-  arg0->unk4E = (s16) ((u32) (((((1.0 + b) - a) - c) * ((f64) (((f32) arg0->unk58) * k))) + 0.5));
+    if (obj->unkA6 & 1) {
+        b = D_8023F948;
+    } else {
+        b = 0.0;
+    }
+    if (obj->unk9E != 0) {
+        c = D_8023F950;
+    } else {
+        c = 0.0;
+    }
+    obj->unk4E = (u32) ((1.0 + b - a - c) * (f64) (obj->unk58 * k) + 0.5);
 }

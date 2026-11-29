@@ -1,4 +1,5 @@
-#include "context.h"
+#include "common.h"
+extern void (*D_80047E0C[])(void);
 
 extern void func_80003824(void *, void *, s32);
 extern void func_80022128(u16, s32);
@@ -18,7 +19,6 @@ extern u8 D_801B8600[];
 
 void func_80022044(void) {
     s32 size;
-    u8 *source;
     s32 index;
     s32 bank;
 

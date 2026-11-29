@@ -1,17 +1,18 @@
 #include "common.h"
-
-extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-extern u8 D_80389818;
 typedef struct func_80380B30_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[0x20]; u32 unk30; } func_80380B30_SB;
 typedef struct func_80380B30_SA { u8 pad[0x2C]; func_80380B30_SB *unk2C; } func_80380B30_SA;
 extern struct func_80380B30_SA *D_8038CFB4;
+s32 func_80380140(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, s8 arg14, f32 arg15, u8 arg16, u8 arg17);
+
+
+extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern u8 D_80389818;
 extern void (*D_803897C0)(void *);
 extern void func_80005700();
 extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 extern s32 func_8012C6B4();
 extern s32 func_80147250(s32, s32, s32, s32, s32);
 extern s32 func_801472C0(s32, u8, u8, s32, s32);
-extern s32 func_80380140(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 typedef struct func_80380CD8_Struct2 {
     u8 pad0[4];
     f32 unk4;
@@ -49,7 +50,7 @@ void func_80380CD8(func_80380CD8_Struct0 *arg0, s32 arg1)
   f32 y;
   f32 z;
   f64 k;
-  float new_var;
+  s32 maxAlpha;
   arg0->unk44 = arg0->unk44 - (((f32) arg0->unk3E) / 25.0);
   if ((arg0->unk44 + arg0->unk24->unk2C->unk8) < ((func_80380CD8_Struct2 *)D_8038CFB4->unk2C)->unk8)
   {
@@ -70,7 +71,8 @@ void func_80380CD8(func_80380CD8_Struct0 *arg0, s32 arg1)
   arg0->unk24->unk2C->unk14 += arg0->unk90;
   if (arg0->unk3C <= arg0->unk94)
   {
-    a = ((new_var = 255.0f) * (arg0->unk94 - arg0->unk3C)) / arg0->unk94;
+    maxAlpha = 0xFF;
+    a = (maxAlpha * (arg0->unk94 - arg0->unk3C)) / arg0->unk94;
     func_80147250((s32) arg0->unk24, (u8) (a * (0.7)), 0, 0, 0xFF);
     func_801472C0((s32) arg0->unk24, a, a, a & 0xFF, 0xFF);
   }

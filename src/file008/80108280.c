@@ -177,12 +177,14 @@ void func_801085D4(u8 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
 #undef func_80108814
 
 
+#define func_80109560 func_80109560__decl179
 extern void func_80109560(f32, f32);
 
 void func_80108634(f32 arg0, f32 arg1, s32 arg2) {
     D_801BBAD4 = (void (*)(void)) func_80108664;
     func_80109560(arg0, arg1);
 }
+#undef func_80109560
 
 
 s32 func_80108664(s32 arg0) {
@@ -660,7 +662,340 @@ s32 func_80108868(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
 #undef func_8010B634_Struct
 #define func_80108868 func_80108868__merge_frozen
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file008/80108280/func_80109560.s")
+#define D_801BBBF0 D_801BBBF0__func_80109560
+#define D_801BBF50 D_801BBF50__func_80109560
+#define D_801BBF54 D_801BBF54__func_80109560
+#define D_801BBF64 D_801BBF64__func_80109560
+#define D_801BBF68 D_801BBF68__func_80109560
+#define D_801BBF6C D_801BBF6C__func_80109560
+#define D_801BBF70 D_801BBF70__func_80109560
+#define D_801BBF74 D_801BBF74__func_80109560
+#define D_801BBF78 D_801BBF78__func_80109560
+#define func_8001EAD0 func_8001EAD0__func_80109560
+#define func_8001EB64 func_8001EB64__func_80109560
+#define func_80108280_StructA func_80108280_StructA__func_80109560
+#define func_80108280_StructB func_80108280_StructB__func_80109560
+#define func_80108280_StructC func_80108280_StructC__func_80109560
+#define func_80108718 func_80108718__func_80109560
+#define func_80108814 func_80108814__func_80109560
+#define func_8010ACF8 func_8010ACF8__func_80109560
+#define func_8010ACF8_StructArg func_8010ACF8_StructArg__func_80109560
+#define func_8010ACF8_StructNode func_8010ACF8_StructNode__func_80109560
+#define func_8010B4D8 func_8010B4D8__func_80109560
+#define func_8010B4D8_Struct func_8010B4D8_Struct__func_80109560
+#define func_8010B634 func_8010B634__func_80109560
+#define func_80108718 func_80108718_early
+#define func_80108814 func_80108814_early
+struct func_80108280_StructA {
+    struct func_80108280_StructA *next;
+    u8 pad4[0x20];
+    s32 f24;
+    u8 pad28[4];
+    s32 f2C;
+    u8 pad30[0x44];
+    u8 *f74;
+};
+struct func_80108280_StructB { u8 pad0[8]; struct func_80108280_StructA *head; };
+struct func_80108280_StructC {
+    u8 pad0[4];
+    u16 f4;
+    u8 pad6[0x4A];
+    struct func_80108280_StructB *f50;
+};
+extern struct func_80108280_StructC D_801BBBF0;
+s32 func_80108718(s32 arg0);
+extern void func_80108814();
+typedef struct func_8010ACF8_StructNode {
+    u8 type;
+    u8 pad1[3];
+    s16 next;
+    u8 pad6[2];
+    s16 min[3];
+    s16 max[3];
+} func_8010ACF8_StructNode;
+typedef struct func_8010ACF8_StructArg {
+    func_8010ACF8_StructNode *node;
+    f32 a[3];
+    f32 b[3];
+    u8 pad1C[4];
+    f32 distance;
+} func_8010ACF8_StructArg;
+s32 func_8010ACF8(func_8010ACF8_StructArg *arg0);
+typedef struct {
+    u8 pad0[4];
+    f32 f4, f8, fC, f10, f14, f18;
+    u8 pad1c[8];
+    f32 f24, f28, f2C, f30;
+} func_8010B4D8_Struct;
+void func_8010B4D8(func_8010B4D8_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3);
+
+
+typedef struct func_80109560_StructB {
+    u8 pad0[4];
+    f32 x, y, z;
+    s16 rx, ry, rz;
+} func_80109560_StructB;
+
+typedef struct func_80109560_StructA {
+    u8 pad0[0x2C];
+    func_80109560_StructB *b2C;
+    func_80109560_StructB *b30;
+} func_80109560_StructA;
+
+typedef struct func_80109560_StructN {
+    struct func_80109560_StructN *next;
+    u8 pad4[0x20];
+    func_80109560_StructA *unk24;
+    u8 pad28[4];
+    s32 flags;
+    u8 pad30[0x44];
+    s32 unk74;
+    f32 px, py, pz;
+    s16 rx, ry, rz;
+} func_80109560_StructN;
+
+typedef struct func_80109560_StructG {
+    u8 pad0[0x50];
+    struct func_80108280_StructB *unk50;
+    u8 pad54[0x306];
+    u8 unk35A, unk35B;
+    f32 f35C, f360, f364, f368, f36C, f370, f374, f378, f37C, f380, f384, f388;
+    func_80109560_StructN *unk38C;
+} func_80109560_StructG;
+
+#define G_ ((func_80109560_StructG *)&D_801BBBF0)
+
+extern f32 D_801BBF50;
+extern f32 D_801BBF54;
+extern f32 D_801BBF64;
+extern f32 D_801BBF68;
+extern f32 D_801BBF6C;
+extern f32 D_801BBF70;
+extern f32 D_801BBF74;
+extern f32 D_801BBF78;
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern void func_8010B634(func_8010B4D8_Struct *, f32 *, f32 *, f32 *);
+
+#define ABS(x) ((x) > 0.0f ? (x) : -(x))
+
+s32 func_80109560(f32 arg0, f32 arg1, f32 arg2) {
+    s32 ret;
+    func_80109560_StructN *n;
+    func_8010B4D8_Struct s1;
+    func_8010B4D8_Struct s2;
+    f32 dx, dy, dz;
+    f32 px, py, pz;
+    f32 wx, wy, wz;
+    f32 lx, ly, lz;
+    f32 ox, oy, oz;
+    f32 sx, cx, sy, cy, sz, cz;
+    f32 bx, by, bz;
+    s16 rx, ry, rz;
+    s16 t;
+    f32 nx, ny, nz;
+    f32 m00, m01, m10, m11, m12, m20, m21, m22;
+    f32 tx, ty, tz;
+
+    ret = 0;
+    G_->unk35A = 0;
+    G_->unk35B = 0;
+    G_->unk38C = NULL;
+    G_->f35C = 0.0f;
+    G_->f360 = 0.0f;
+    G_->f364 = 0.0f;
+    G_->f368 = 0.0f;
+    G_->f36C = 0.0f;
+    G_->f370 = 0.0f;
+    G_->f374 = 0.0f;
+    G_->f378 = 0.0f;
+    G_->f37C = 0.0f;
+    G_->f380 = 0.0f;
+    G_->f384 = 0.0f;
+    G_->f388 = 0.0f;
+    for (n = (func_80109560_StructN *)G_->unk50->head; n != NULL; n = n->next) {
+        if (n->unk24 == NULL || n->unk74 == 0 || !(n->flags & 0x800)) {
+            continue;
+        }
+        if (n->unk24->b30 != NULL) {
+            bx = n->unk24->b30->x;
+            by = n->unk24->b30->y;
+            bz = n->unk24->b30->z;
+            rx = n->unk24->b30->rx;
+            ry = n->unk24->b30->ry;
+            rz = n->unk24->b30->rz;
+        } else {
+            bx = n->unk24->b2C->x;
+            by = n->unk24->b2C->y;
+            bz = n->unk24->b2C->z;
+            rx = n->unk24->b2C->rx;
+            ry = n->unk24->b2C->ry;
+            rz = n->unk24->b2C->rz;
+        }
+        dx = arg0 - n->px;
+        dy = arg1 - n->py;
+        dz = arg2 - n->pz;
+        dx = ABS(dx);
+        dy = ABS(dy);
+        dz = ABS(dz);
+        if (dx < 50.0f && dy < 50.0f && dz < 50.0f) {
+            if ((f32)(n->rz - rz) + ((n->px - bx) + (n->py - by) + (n->pz - bz) + (f32)(n->rx - rx) + (f32)(n->ry - ry)) != 0.0f) {
+                px = n->px;
+                py = n->py;
+                pz = n->pz;
+                sx = func_8001EAD0(-n->rx);
+                cx = func_8001EB64(-n->rx);
+                sy = func_8001EAD0(-n->ry);
+                cy = func_8001EB64(-n->ry);
+                sz = func_8001EAD0(-n->rz);
+                cz = func_8001EB64(-n->rz);
+                m00 = cz * cy;
+                m01 = -sz * cy;
+                m10 = sz * cx + cz * sy * sx;
+                m11 = cz * cx - sz * sy * sx;
+                m12 = -cy * sx;
+                m20 = sz * sx - cz * sy * cx;
+                m21 = cz * sx + sz * sy * cx;
+                m22 = cy * cx;
+                dx = arg0 - px;
+                dy = arg1 - py;
+                dz = arg2 - pz;
+                lx = dx * m00 + dy * m01 + dz * sy;
+                ly = dx * m10 + dy * m11 + dz * m12;
+                lz = dx * m20 + dy * m21 + dz * m22;
+
+                sx = func_8001EAD0(rx);
+                cx = func_8001EB64(rx);
+                sy = func_8001EAD0(ry);
+                cy = func_8001EB64(ry);
+                sz = func_8001EAD0(rz);
+                cz = func_8001EB64(rz);
+                wx = cy * cz * lx + (sx * sy * cz - cx * sz) * ly + (cx * sy * cz + sx * sz) * lz + bx;
+                wy = cy * sz * lx + (sx * sy * sz + cx * cz) * ly + (cx * sy * sz - sx * cz) * lz + by;
+                wz = -sy * lx + sx * cy * ly + cx * cy * lz + bz;
+
+                t = -rx;
+                sx = func_8001EAD0(t);
+                cx = func_8001EB64(t);
+                t = -ry;
+                sy = func_8001EAD0(t);
+                cy = func_8001EB64(t);
+                t = -rz;
+                sz = func_8001EAD0(t);
+                cz = func_8001EB64(t);
+
+                *(s32 *)s1.pad0 = n->unk74;
+                m00 = cz * cy;
+                m10 = sz * cx + cz * sy * sx;
+                m11 = cz * cx - sz * sy * sx;
+                m12 = -cy * sx;
+                m20 = sz * sx - cz * sy * cx;
+                m22 = cy * cx;
+                m21 = cz * sx + sz * sy * cx;
+                m01 = -sz * cy;
+                tx = -bx * m00 - by * m01 - bz * sy;
+                ty = -bx * m10 - by * m11 - bz * m12;
+                tz = -bx * m20 - by * m21 - bz * m22;
+                lx = m00 * wx + m01 * wy + sy * wz + tx;
+                ly = m10 * wx + m11 * wy + m12 * wz + ty;
+                lz = m20 * wx + m21 * wy + m22 * wz + tz;
+                ox = m00 * arg0 + m01 * arg1 + sy * arg2 + tx;
+                oy = m10 * arg0 + m11 * arg1 + m12 * arg2 + ty;
+                oz = m20 * arg0 + m21 * arg1 + m22 * arg2 + tz;
+                s1.f4 = lx;
+                s1.f8 = ly;
+                s1.fC = lz;
+                s1.f10 = ox;
+                s1.f14 = oy;
+                s1.f18 = oz;
+
+                if (func_8010ACF8((func_8010ACF8_StructArg *)&s1) != 0) {
+                    ret = 1;
+                    G_->unk35A = s1.pad1c[0] & 0x3F;
+                    G_->unk35B = s1.pad1c[0] >> 6;
+                    nx = s1.f24;
+                    ny = s1.f28;
+                    nz = s1.f2C;
+                    func_8010B634(&s1, &ox, &oy, &oz);
+                    *(s32 *)s2.pad0 = n->unk74;
+                    s2.f4 = lx;
+                    s2.f8 = ly;
+                    s2.fC = lz;
+                    s2.f10 = ox;
+                    s2.f14 = oy;
+                    s2.f18 = oz;
+                    if (func_8010ACF8((func_8010ACF8_StructArg *)&s2) != 0) {
+                        G_->unk35A = s2.pad1c[0] & 0x3F;
+                        G_->unk35B = s2.pad1c[0] >> 6;
+                        nx = s2.f24;
+                        ny = s2.f28;
+                        nz = s2.f2C;
+                        func_8010B4D8(&s1, &ox, &oy, &oz);
+                    }
+                    sx = func_8001EAD0(rx);
+                    cx = func_8001EB64(rx);
+                    sy = func_8001EAD0(ry);
+                    cy = func_8001EB64(ry);
+                    sz = func_8001EAD0(rz);
+                    cz = func_8001EB64(rz);
+
+                    m00 = cy * cz;
+                    m01 = sx * sy * cz - cx * sz;
+                    m10 = cx * sy * cz + sx * sz;
+                    m11 = cy * sz;
+                    m12 = sx * sy * sz + cx * cz;
+                    m20 = cx * sy * sz - sx * cz;
+                    D_801BBF64 = m00 * ox + m01 * oy + m10 * oz + bx;
+                    D_801BBF68 = m11 * ox + m12 * oy + m20 * oz + by;
+                    D_801BBF6C = -sy * ox + sx * cy * oy + cx * cy * oz + bz;
+                    G_->f368 = G_->f374 - arg0;
+                    G_->f36C = G_->f378 - arg1;
+                    G_->f370 = G_->f37C - arg2;
+                    func_8010B4D8(&s1, &ox, &oy, &oz);
+                    D_801BBF70 = m00 * ox + m01 * oy + m10 * oz + bx;
+                    D_801BBF74 = m11 * ox + m12 * oy + m20 * oz + by;
+                    D_801BBF78 = -sy * ox + sx * cy * oy + cx * cy * oz + bz;
+                    G_->f35C = m00 * nx + m01 * ny + m10 * nz;
+                    D_801BBF50 = m11 * nx + m12 * ny + m20 * nz;
+                    D_801BBF54 = -sy * nx + sx * cy * ny + cx * cy * nz;
+
+                    G_->unk38C = n;
+                }
+            }
+        }
+        n->px = bx;
+        n->py = by;
+        n->pz = bz;
+        n->rx = rx;
+        n->ry = ry;
+        n->rz = rz;
+    }
+    return ret;
+}
+#undef G_
+#undef ABS
+#undef D_801BBBF0
+#undef D_801BBF50
+#undef D_801BBF54
+#undef D_801BBF64
+#undef D_801BBF68
+#undef D_801BBF6C
+#undef D_801BBF70
+#undef D_801BBF74
+#undef D_801BBF78
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_80108280_StructA
+#undef func_80108280_StructB
+#undef func_80108280_StructC
+#undef func_80108718
+#undef func_80108814
+#undef func_8010ACF8
+#undef func_8010ACF8_StructArg
+#undef func_8010ACF8_StructNode
+#undef func_8010B4D8
+#undef func_8010B4D8_Struct
+#undef func_8010B634
 
 #pragma GLOBAL_ASM("asm/nonmatchings/file008/80108280/func_8010A1AC.s")
 
@@ -976,7 +1311,316 @@ void func_8010B634(func_8010B634_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3) 
 }
 #undef func_8002FC20
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file008/80108280/func_8010B73C.s")
+#define ax arg0->a.x
+#define ay arg0->a.y
+#define az arg0->a.z
+#define bx arg0->b.x
+#define by arg0->b.y
+#define bz arg0->b.z
+#define x0 p[0]
+#define x1 p[3]
+#define e1x (x1 - x0)
+#define y0 p[1]
+#define y1 p[4]
+#define e1y (y1 - y0)
+#define z0 p[2]
+#define z1 p[5]
+#define e1z (z1 - z0)
+#define x2 p[6]
+#define e2x (x2 - x0)
+#define y2 p[7]
+#define e2y (y2 - y0)
+#define z2 p[8]
+#define e2z (z2 - z0)
+#define x0f ((f32)x0)
+#define x1f ((f32)x1)
+#define x2f ((f32)x2)
+#define y0f ((f32)y0)
+#define y1f ((f32)y1)
+#define y2f ((f32)y2)
+#define z0f ((f32)z0)
+#define z1f ((f32)z1)
+#define z2f ((f32)z2)
+
+
+typedef struct {
+    u8 type;
+    u8 pad1;
+    s16 v[9];
+} func_8010B73C_Node;
+
+typedef struct func_8010B73C_StructArg {
+    func_8010B73C_Node *node;
+    f32 x, y, z;
+    f32 ex, ey, ez;
+    u8 type;
+    u8 pad[3];
+    f32 distance;
+    f32 nx, ny, nz, d;
+} func_8010B73C_StructArg;
+
+#define x0 p[0]
+#define y0 p[1]
+#define z0 p[2]
+#define x1 p[3]
+#define y1 p[4]
+#define z1 p[5]
+#define x2 p[6]
+#define y2 p[7]
+#define z2 p[8]
+#define x0f ((f32)x0)
+#define y0f ((f32)y0)
+#define z0f ((f32)z0)
+#define x1f ((f32)x1)
+#define y1f ((f32)y1)
+#define z1f ((f32)z1)
+#define x2f ((f32)x2)
+#define y2f ((f32)y2)
+#define z2f ((f32)z2)
+#define ax arg0->x
+#define ay arg0->y
+#define az arg0->z
+#define bx arg0->ex
+#define by arg0->ey
+#define bz arg0->ez
+#define e1x (x1 - x0)
+#define e1y (y1 - y0)
+#define e1z (z1 - z0)
+#define e2x (x2 - x0)
+#define e2y (y2 - y0)
+#define e2z (z2 - z0)
+
+s32 func_8010B73C(func_8010B73C_StructArg *arg0) {
+    s32 offset;
+    s32 result;
+    f32 nx;
+    f32 ny;
+    f32 nz;
+    f32 md;
+    f32 dx;
+    f32 dy;
+    f32 dz;
+    f32 ly;
+    f32 num;
+    f32 den;
+    f32 ty;
+    f32 mx1;
+    f32 my1;
+    f32 mz1;
+    f32 md1;
+    f32 s1;
+    s16 *p;
+    f32 tx;
+    f32 lx;
+    f32 tz;
+    f32 lz;
+    f32 s2;
+    f32 md2;
+    f32 minx;
+    f32 miny;
+    f32 minz;
+    f32 maxx;
+    f32 maxy;
+    f32 maxz;
+    s16 lo0, hi0, lo1, hi1, lo2, hi2;
+
+    if (arg0->x < arg0->ex) {
+        minx = arg0->x;
+        maxx = arg0->ex;
+    } else {
+        minx = arg0->ex;
+        maxx = arg0->x;
+    }
+    if (arg0->y < arg0->ey) {
+        miny = arg0->y;
+        maxy = arg0->ey;
+    } else {
+        miny = arg0->ey;
+        maxy = arg0->y;
+    }
+    if (arg0->z < arg0->ez) {
+        minz = arg0->z;
+        maxz = arg0->ez;
+    } else {
+        minz = arg0->ez;
+        maxz = arg0->z;
+    }
+    result = 0;
+    dx = bx - ax;
+    dy = by - ay;
+    dz = bz - az;
+    for (offset = 0; arg0->node[offset].type != 0xFF; offset++) {
+            p = &arg0->node[offset].v[0];
+            if (p[0] < p[3]) {
+                if (p[6] < p[3]) {
+                    hi0 = p[3];
+                    if (p[0] < p[6]) {
+                        lo0 = p[0];
+                    } else {
+                        lo0 = p[6];
+                    }
+                } else {
+                    lo0 = p[0];
+                    hi0 = p[6];
+                }
+            } else {
+                if (p[6] < p[0]) {
+                    hi0 = p[0];
+                    if (p[3] < p[6]) {
+                        lo0 = p[3];
+                    } else {
+                        lo0 = p[6];
+                    }
+                } else {
+                    lo0 = p[3];
+                    hi0 = p[6];
+                }
+            }
+            if (p[1] < p[4]) {
+                if (p[7] < p[4]) {
+                    hi1 = p[4];
+                    if (p[1] < p[7]) {
+                        lo1 = p[1];
+                    } else {
+                        lo1 = p[7];
+                    }
+                } else {
+                    lo1 = p[1];
+                    hi1 = p[7];
+                }
+            } else {
+                if (p[7] < p[1]) {
+                    hi1 = p[1];
+                    if (p[4] < p[7]) {
+                        lo1 = p[4];
+                    } else {
+                        lo1 = p[7];
+                    }
+                } else {
+                    lo1 = p[4];
+                    hi1 = p[7];
+                }
+            }
+            if (p[2] < p[5]) {
+                if (p[8] < p[5]) {
+                    hi2 = p[5];
+                    if (p[2] < p[8]) {
+                        lo2 = p[2];
+                    } else {
+                        lo2 = p[8];
+                    }
+                } else {
+                    lo2 = p[2];
+                    hi2 = p[8];
+                }
+            } else {
+                if (p[8] < p[2]) {
+                    hi2 = p[2];
+                    if (p[5] < p[8]) {
+                        lo2 = p[5];
+                    } else {
+                        lo2 = p[8];
+                    }
+                } else {
+                    lo2 = p[5];
+                    hi2 = p[8];
+                }
+            }
+            if (!(maxx < (f32)lo0) && !((f32)hi0 < minx) && !(maxy < (f32)lo1) && !((f32)hi1 < miny) &&
+                !(maxz < (f32)lo2) && !((f32)hi2 < minz) &&
+                ((s32 (*)(u8, s16 *))D_801BBAD4)(arg0->node[offset].type, p) != 0) {
+                nx = e1y * e2z - e2y * e1z;
+                ny = e2x * e1z - e1x * e2z;
+                nz = e1x * e2y - e2x * e1y;
+                den = nx * dx + ny * dy + nz * dz;
+                if (den < 0.0f) {
+                    md = -(nx * x0f + ny * y0f + z0f * nz);
+                    num = -nx * ax - ny * ay - nz * az - md;
+                    tx = dx * num;
+                    ty = dy * num;
+                    tz = dz * num;
+                    lx = dx * den;
+                    ly = dy * den;
+                    lz = dz * den;
+                    if ((tx >= 0.0f && tx <= lx) || (tx <= 0.0f && lx <= tx)) {
+                        if ((ty >= 0.0f && ty <= ly) || (ty <= 0.0f && ly <= ty)) {
+                            if ((tz >= 0.0f && tz <= lz) || (tz <= 0.0f && lz <= tz)) {
+                                tx += ax * den;
+                                ty += ay * den;
+                                tz += az * den;
+                                mx1 = (f32)e1y * nz - (f32)e1z * ny;
+                                my1 = nx * (f32)e1z - (f32)e1x * nz;
+                                mz1 = (f32)e1x * ny - (f32)e1y * nx;
+                                md1 = -(mx1 * x0f + my1 * y0f + z0f * mz1);
+                                s1 = mx1 * x2f + my1 * y2f + z2f * mz1 + md1;
+                                s2 = mx1 * tx + my1 * ty + mz1 * tz + md1 * den;
+                                if ((s1 <= 0.0f && s2 >= 0.0f) || (s1 >= 0.0f && s2 <= 0.0f)) {
+                                    mx1 = (f32)(y2 - y1) * nz - (f32)(z2 - z1) * ny;
+                                    my1 = nx * (f32)(z2 - z1) - (f32)(x2 - x1) * nz;
+                                    mz1 = (f32)(x2 - x1) * ny - (f32)(y2 - y1) * nx;
+                                    md1 = -(mx1 * x1f + my1 * y1f + z1f * mz1);
+                                    s1 = mx1 * x0f + my1 * y0f + z0f * mz1 + md1;
+                                    s2 = mx1 * tx + my1 * ty + mz1 * tz + md1 * den;
+                                    if ((s1 <= 0.0f && s2 >= 0.0f) || (s1 >= 0.0f && s2 <= 0.0f)) {
+                                        mx1 = (f32)(y0 - y2) * nz - (f32)(z0 - z2) * ny;
+                                        my1 = nx * (f32)(z0 - z2) - (f32)(x0 - x2) * nz;
+                                        mz1 = (f32)(x0 - x2) * ny - (f32)(y0 - y2) * nx;
+                                        md2 = -(mx1 * x2f + my1 * y2f + z2f * mz1);
+                                        s1 = mx1 * x1f + my1 * y1f + z1f * mz1 + md2;
+                                        s2 = mx1 * tx + my1 * ty + mz1 * tz + md2 * den;
+                                        if ((s1 <= 0.0f && s2 >= 0.0f) || (s1 >= 0.0f && s2 <= 0.0f)) {
+                                            s1 = num / den;
+                                            s2 = (dx * dx + dy * dy + dz * dz) * s1 * s1;
+                                            if (s2 < arg0->distance) {
+                                                result = 1;
+                                                arg0->distance = s2;
+                                                arg0->type = arg0->node[offset].type;
+                                                arg0->nx = nx;
+                                                arg0->ny = ny;
+                                                arg0->nz = nz;
+                                                arg0->d = md;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+    }
+    return result;
+}
+#undef ax
+#undef ay
+#undef az
+#undef bx
+#undef by
+#undef bz
+#undef x0
+#undef x1
+#undef e1x
+#undef y0
+#undef y1
+#undef e1y
+#undef z0
+#undef z1
+#undef e1z
+#undef x2
+#undef e2x
+#undef y2
+#undef e2y
+#undef z2
+#undef e2z
+#undef x0f
+#undef x1f
+#undef x2f
+#undef y0f
+#undef y1f
+#undef y2f
+#undef z0f
+#undef z1f
+#undef z2f
 
 #define ax arg0->a.x
 #define ay arg0->a.y

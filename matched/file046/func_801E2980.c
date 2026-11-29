@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern s32 D_801EA628;
 extern s32 D_801EA62C;
 extern s32 D_801EA630;
@@ -29,12 +30,13 @@ extern s32 D_80006214(s32);
 
 s32 func_801E2980() {
     f32 f;
-    u8 pad[0x18];
-    f32 f2;
+    s32 r;
+    s32 g;
+    s32 b;
     f32 f3;
     s32 t;
     s32 sw;
-    func_801E2980_StructB *p;
+    f32 f2;
 
     t = D_801EA628;
     switch (t) {
@@ -51,8 +53,14 @@ s32 func_801E2980() {
     case 1:
     {
         f = (f32)D_801EA62C / 25.0f;
-        func_801CCE88(0, (u32)(255.0f * f) & 0xFF, (u32)(103.0f * f) & 0xFF, (u32)(128.0f * f) & 0xFF);
-        func_801CCE88(1, (u32)(113.0f * f) & 0xFF, (u32)((1.0f - 1.0f) * f) & 0xFF, (u32)(246.0f * f) & 0xFF);
+        r = (u32)(255.0f * f) & 0xFF;
+        g = (u32)(103.0f * f) & 0xFF;
+        b = (u32)(128.0f * f) & 0xFF;
+        func_801CCE88(0, r, g, b);
+        r = (u32)(113.0f * f) & 0xFF;
+        g = (u32)((1.0f - 1.0f) * f) & 0xFF;
+        b = (u32)(246.0f * f) & 0xFF;
+        func_801CCE88(1, r, g, b);
         if ((t = ++D_801EA62C) >= 25) {
             D_801EA62C = 0;
             D_801EA628 = 2;
@@ -64,8 +72,14 @@ s32 func_801E2980() {
     case 2:
     {
         f2 = (f32)D_801EA62C / 25.0f;
-        func_801CCE88(0, (u32)((-255.0f * f2) + 255.0f) & 0xFF, (u32)((-103.0f * f2) + 103.0f) & 0xFF, (u32)((-128.0f * f2) + 128.0f) & 0xFF);
-        func_801CCE88(1, (u32)((-113.0f * f2) + 113.0f) & 0xFF, (u32)((1.0f - 1.0f) * f2) & 0xFF, (u32)((-246.0f * f2) + 246.0f) & 0xFF);
+        r = (u32)((-255.0f * f2) + 255.0f) & 0xFF;
+        g = (u32)((-103.0f * f2) + 103.0f) & 0xFF;
+        b = (u32)((-128.0f * f2) + 128.0f) & 0xFF;
+        func_801CCE88(0, r, g, b);
+        r = (u32)((-113.0f * f2) + 113.0f) & 0xFF;
+        g = (u32)((1.0f - 1.0f) * f2) & 0xFF;
+        b = (u32)((-246.0f * f2) + 246.0f) & 0xFF;
+        func_801CCE88(1, r, g, b);
         if ((t = ++D_801EA62C) >= 25) {
             D_801EA62C = 0;
             D_801EA628 = 0;

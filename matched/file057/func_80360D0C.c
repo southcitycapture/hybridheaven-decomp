@@ -1,23 +1,8 @@
 #include "common.h"
-#define ZQ(a, b) a##_##b
-#define ZP(a, b) ZQ(a, b)
-#define zA_513 func_8035AFEC_ctx513
-#define zA_566 func_8035AFEC
+#include "common.h"
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-typedef union func_80359F54_Flags {
-    s32 word;
-    struct {
-        u8 bit7 : 1;
-        u8 rest0 : 6;
-        u8 bit0 : 1;
-        u8 bit15 : 1;
-        u8 rest1 : 4;
-        u8 low3 : 3;
-        u8 pad[2];
-    } b;
-} func_80359F54_Flags;
 void func_800058DC(void *arg0, void *arg1);
 typedef struct func_8035F544_Copy {
     s32 unk0;
@@ -34,7 +19,6 @@ extern void func_8013A28C(s32, func_80360EF8_Struct);
 extern void func_802237B0(void *arg0, s32 arg1);
 extern s32 func_80224AC4();
 extern void func_802256E4(func_80360EF8_Struct *, s32, s32);
-extern void func_8035AFEC();
 typedef struct func_80360020_Struct0 {
     u8 pad[0x36];
     u16 unk36;
@@ -55,13 +39,12 @@ typedef struct func_80360AA8_Struct {
 } func_80360AA8_Struct;
 void func_80360EF8(s32 arg0, s32 arg1);
 extern void func_80360F9C();
-
 extern s32 func_8022560C(s32);
 extern void func_80224BEC(void *, s32);
 
 void func_80360D0C(func_80360020_Struct0 *arg0, s32 arg1) {
     s32 sp44;
-    s32 var_v0;
+    s32 mode;
     u16 var_v1;
     u8 sp3D;
     func_80360AA8_Struct *var_s0;
@@ -86,7 +69,7 @@ void func_80360D0C(func_80360020_Struct0 *arg0, s32 arg1) {
             var_s0->f = var_s0->unk2F9 + 2;
         }
         func_802256E4(&sp2C, (s32)arg0, 0);
-        var_v1 = func_80011140(arg1, sp44, *(func_8035F544_Copy *)&sp2C, (var_s0->f != 0) ? 3 : 10);
+        mode = (var_s0->f != 0) ? 3 : 10; var_v1 = func_80011140(arg1, sp44, *(func_8035F544_Copy *)&sp2C, mode);
     }
     if (var_v1 != 0) {
         if (var_s0->f == 0) {

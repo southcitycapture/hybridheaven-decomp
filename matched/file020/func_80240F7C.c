@@ -1,31 +1,30 @@
-#include "context.h"
-
-struct func_80241068_Struct;
-void func_80241068(struct func_80241068_Struct *arg0, s32 arg1);
-
-
+#include "common.h"
+extern void func_800058DC(void *arg0, void *arg1);
+struct func_80240F7C_Struct {
+    u8 pad[0x3C];
+    u16 unk3C;
+};
 struct func_80240F7C_StructInner {
     u8 pad[0x4B];
     u8 unk4B;
 };
-
 struct func_80240F7C_StructObj {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
     struct func_80240F7C_StructInner *unk30;
 };
+typedef struct func_80241068_Struct {
+    u8 pad[0x74];
+    s32 unk74;
+} func_80241068_Struct;
+void func_80241068(func_80241068_Struct *arg0, s32 arg1);
 
-struct func_80240F7C_Struct {
-    u8 pad[0x3C];
-    u16 unk3C;
-};
 
 void func_80240F7C(struct func_80240F7C_Struct *arg0, struct func_80240F7C_StructObj **arg1) {
     u8 temp_a0;
     u8 temp_a0_2;
     struct func_80240F7C_StructObj *temp_v0;
-    struct func_80240F7C_StructObj *temp_v0_3;
     struct func_80240F7C_StructInner *temp_v1;
     struct func_80240F7C_StructInner *temp_v1_2;
 

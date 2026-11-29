@@ -1,6 +1,7 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 extern void func_800058DC(void *a, void *b);
+extern void func_801C1B38();
 struct func_801C1B38_Sub {
     u8 pad[0x78];
     s16 unk78;
@@ -15,7 +16,6 @@ struct func_801C1B38_Obj {
     u8 pad2[0x10];
     struct func_801C1B38_Sub *unk5C;
 };
-void func_801C1B38(struct func_801C1B38_Obj *arg0, s32 arg1);
 struct func_801C1D90_Sub {
     u8 pad[0x78];
     s16 unk78;
@@ -31,11 +31,27 @@ struct func_801C1D90_Obj {
     struct func_801C1D90_Sub *unk5C;
 };
 void func_801C1D90(struct func_801C1D90_Obj *arg0, s32 arg1);
-void func_801C1EE0(struct func_801C1B38_Obj *arg0, s32 arg1);
-void func_801C2030(struct func_801C1B38_Obj *arg0, s32 arg1);
-void func_801C2110(struct func_801C1B38_Obj *arg0, s32 arg1);
-void func_801C22A0(struct func_801C1B38_Obj *arg0, s32 arg1);
-void func_801C2494(void *arg0, s32 arg1);
+typedef struct func_801C1EE0_StructInner {
+    u8 pad0[0x78];
+    s16 unk78;
+} func_801C1EE0_StructInner;
+typedef struct func_801C1EE0_StructArg {
+    u8 pad0[0x5C];
+    func_801C1EE0_StructInner *unk5C;
+} func_801C1EE0_StructArg;
+void func_801C1EE0(func_801C1EE0_StructArg *arg0, s32 arg1);
+void func_801C2030(func_801C1EE0_StructArg *arg0, s32 arg1);
+void func_801C2110(func_801C1EE0_StructArg *arg0, s32 arg1);
+typedef struct func_801C22A0_StructInner {
+    u8 pad0[0x78];
+    s16 unk78;
+} func_801C22A0_StructInner;
+typedef struct func_801C22A0_StructArg {
+    u8 pad0[0x5C];
+    func_801C22A0_StructInner *unk5C;
+} func_801C22A0_StructArg;
+void func_801C22A0(func_801C22A0_StructArg *arg0, s32 arg1);
+void func_801C2494(func_801C1EE0_StructArg *arg0, s32 arg1);
 
 
 struct func_801C1A34_StructGlobal {
@@ -48,7 +64,6 @@ struct func_801C1A34_StructGlobal {
 void func_801C1A34(struct func_801C1B38_Obj *arg0, s32 arg1)
 {
     struct func_801C1A34_StructGlobal *g;
-    void *fn;
 
     arg0->unk2C &= ~0x80;
     arg0->unk2C |= 0x20;

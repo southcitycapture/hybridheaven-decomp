@@ -9,9 +9,11 @@ struct func_80242F10_Outer {
 };
 extern struct func_80242F10_Outer *D_801BBCD0;
 extern f32 D_8024F4F0;
-void func_80006214(void *);
+extern s32 D_80006214(void *);
+#define func_80006214 D_80006214
 extern void func_80020718(s32);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+#define func_80129FB8 D_80129FB8
 extern s32 func_8012C6B4(s32);
 extern s32 func_8012C97C(s32, s32);
 extern void func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
@@ -21,7 +23,6 @@ extern f32 func_801FD780(u8);
 extern void func_801FDB3C(s32);
 void func_802467B0(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
-
 
 typedef struct func_802432CC_StructInner {
     u8 pad0[4];
@@ -51,10 +52,6 @@ typedef struct func_802432CC_StructObj {
     u8 padAC[4];
     u8 health;
 } func_802432CC_StructObj;
-extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-#define func_80129FB8 D_80129FB8
-extern s32 D_80006214(void *);
-#define func_80006214 D_80006214
 extern s32 func_801517CC(s32);
 extern void func_80151430(s32, u16);
 extern void func_801512CC(s32, f32, f32, f32);
@@ -96,9 +93,11 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
     f32 out[3];
     struct { f32 x, y, z; } pos;
     s32 hit;
-    u8 padBefore[8];
-    f32 dest[3];
-    u8 pad[16];
+    struct { f32 x, y, z; u16 rx, ry, rz; } spawn;
+    s32 ready;
+    s32 eventDone;
+    s32 found;
+    s32 voice;
     s32 angle;
     s32 timer;
     s32 rem;
@@ -109,23 +108,29 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
     case 0:
         return 1;
     case 1:
-        if (arg0->timer++ >= 30 && func_801517CC(actor)) {
-            func_80151430(actor, arg0->ry);
-            if (!D_80133A24(0xBE)) {
-                arg0->state = 11;
+        if (arg0->timer++ >= 30) {
+            ready = func_801517CC(actor);
+            if (ready) {
+                func_80151430(actor, arg0->ry);
+                eventDone = D_80133A24(0xBE);
+                if (!eventDone) {
+                    arg0->state = 11;
+                    func_801512CC(actor, arg0->x, arg0->y, arg0->z);
+                    func_8015115C(actor, D_802499E0);
+                    func_8013E570(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
+                    return 1;
+                }
+                arg0->state = 8;
+                voice = func_8012C97C(0xF7, 3);
+                arg0->handle = voice;
+                found = func_8014B4A0(0x8075, &spawn);
+                if (found) {
+                    arg0->x = spawn.x;
+                    arg0->z = spawn.z;
+                }
                 func_801512CC(actor, arg0->x, arg0->y, arg0->z);
-                func_8015115C(actor, D_802499E0);
-                func_8013E570(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
-                return 1;
+                func_8015115C(actor, D_80249A4C);
             }
-            arg0->state = 8;
-            arg0->handle = func_8012C97C(0xF7, 3);
-            if (func_8014B4A0(0x8075, dest)) {
-                arg0->x = dest[0];
-                arg0->z = dest[2];
-            }
-            func_801512CC(actor, arg0->x, arg0->y, arg0->z);
-            func_8015115C(actor, D_80249A4C);
         }
         return 1;
     case 11:
@@ -380,7 +385,8 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
             func_8015122C(actor, D_80249A40, 30);
             SOUND(0x17D);
             func_80133980(0xBE);
-            arg0->handle = func_8012C97C(0xF7, 3);
+            voice = func_8012C97C(0xF7, 3);
+            arg0->handle = voice;
             func_8013E5C4(*arg1, 0, &arg0->model->p->x, &arg0->model->p->y, &arg0->model->p->z);
         }
         func_801FDB3C(hit);

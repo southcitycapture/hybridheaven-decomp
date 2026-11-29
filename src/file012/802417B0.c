@@ -73,6 +73,97 @@ extern s32 func_80229260(Actor *, Info *, Control *, s32);
 extern void func_80242D80();
 
 #define DIST (*(f32 *)(D_801BC3D8 + 0x3A8))
+#undef DIST
+#undef D_801BBBF0
+#undef D_801BBC8C
+#undef D_801BBCAC
+#undef D_801BC03C
+#undef D_801BC3D8
+#undef D_801BCC21
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_8010843C
+#undef func_8012C6B4
+#undef func_802242D0
+#undef func_80228C20
+#undef func_80228D90
+#undef func_80228FD0
+#undef func_802290C8
+#undef func_802291FC
+#undef func_80229260
+#undef func_80242D80
+#define Actor Actor__func_802417E4_bb73ebbd
+#define Control Control__func_802417E4_bb73ebbd
+#define D_801BBBF0 D_801BBBF0__func_802417E4_bb73ebbd
+#define D_801BBC8C D_801BBC8C__func_802417E4_bb73ebbd
+#define D_801BBCAC D_801BBCAC__func_802417E4_bb73ebbd
+#define D_801BC03C D_801BC03C__func_802417E4_bb73ebbd
+#define D_801BC3D8 D_801BC3D8__func_802417E4_bb73ebbd
+#define D_801BCC21 D_801BCC21__func_802417E4_bb73ebbd
+#define Info Info__func_802417E4_bb73ebbd
+#define Obj Obj__func_802417E4_bb73ebbd
+#define Pos Pos__func_802417E4_bb73ebbd
+#define func_8001EAD0 func_8001EAD0__func_802417E4_bb73ebbd
+#define func_8001EB64 func_8001EB64__func_802417E4_bb73ebbd
+#define func_8010843C func_8010843C__func_802417E4_bb73ebbd
+#define func_8012C6B4 func_8012C6B4__func_802417E4_bb73ebbd
+#define func_802242D0 func_802242D0__func_802417E4_bb73ebbd
+#define func_80228C20 func_80228C20__func_802417E4_bb73ebbd
+#define func_80228D90 func_80228D90__func_802417E4_bb73ebbd
+#define func_80228FD0 func_80228FD0__func_802417E4_bb73ebbd
+#define func_802290C8 func_802290C8__func_802417E4_bb73ebbd
+#define func_802291FC func_802291FC__func_802417E4_bb73ebbd
+#define func_80229260 func_80229260__func_802417E4_bb73ebbd
+#define func_802417E4_StructActor func_802417E4_StructActor__func_802417E4_bb73ebbd
+#define func_802417E4_StructControl func_802417E4_StructControl__func_802417E4_bb73ebbd
+#define func_802417E4_StructInfo func_802417E4_StructInfo__func_802417E4_bb73ebbd
+#define func_802417E4_StructObj func_802417E4_StructObj__func_802417E4_bb73ebbd
+#define func_802417E4_StructPos func_802417E4_StructPos__func_802417E4_bb73ebbd
+#define func_80242D80 func_80242D80__func_802417E4_bb73ebbd
+extern u8 D_801BBBF0[];
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern u8 D_801BCC21;
+extern s32 func_8012C6B4(s32);
+extern s32 func_802242D0(s32);
+
+typedef struct func_802417E4_StructInfo {
+    s16 unk0, unk2, unk4, unk6, unk8, unkA;
+    u8 padC[0x24];
+    u32 unk30;
+    u8 pad34[4];
+    u32 unk38;
+    u8 pad3C[0x29C];
+    u8 unk2D8;
+} Info;
+typedef struct func_802417E4_StructActor {
+    u8 pad0[0xC];
+    struct func_802417E4_StructActor *unkC;
+    u8 pad10[0x80];
+    u8 unk90, unk91, unk92, unk93, unk94, unk95;
+    s16 unk96;
+    u8 pad98[2];
+    s16 unk9A;
+    s32 unk9C;
+    u8 unkA0;
+} Actor;
+typedef struct func_802417E4_StructControl { u16 unk0, unk2, unk4; s16 unk6, unk8; } Control;
+typedef struct func_802417E4_StructPos { f32 unk0, unk4, unk8, unkC; } Pos;
+typedef struct func_802417E4_StructObj { u8 pad0[0x2C]; Pos *unk2C; } Obj;
+extern u8 D_801BBC8C[];
+extern u8 D_801BBCAC[];
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s16 func_80228C20(Actor *);
+extern s32 func_80228D90(Actor *, Info *);
+extern void func_80228FD0(Actor *, Control *, s32);
+extern void func_802290C8(Actor *, Control *, s32, f32);
+extern s32 func_802291FC(Actor *, Info *, Control *, s32);
+extern s32 func_80229260(Actor *, Info *, Control *, s32);
+extern void func_80242D80(void);
+
+#define DIST (*(f32 *)(D_801BBBF0 + 0xB90))
 void func_802417E4(Actor *arg0, s32 arg1) {
     s16 sp46;
     s16 sp44;
@@ -86,6 +177,7 @@ void func_802417E4(Actor *arg0, s32 arg1) {
     Pos *pos;
     s32 v;
     s32 cur;
+    Info *second = (Info *)D_801BC3D8;
 
     sp44 = (s16)(0x2800 - *(s16 *)(D_801BBBF0 + 0x232)) & 0x1FFF;
     v = *(s32 *)(D_801BBBF0 + 0xDC);
@@ -93,15 +185,14 @@ void func_802417E4(Actor *arg0, s32 arg1) {
     sp40 = (v == cur) ? (void *)D_801BBC8C : (void *)D_801BBCAC;
     if (v == cur) sp3C = *(Obj **)(D_801BBBF0 + 0xE0);
     else sp3C = *(Obj **)(D_801BBBF0 + 0xF0);
-    if (v == cur) a1 = (void *)D_801BC03C;
-    else a1 = (void *)D_801BC3D8;
+    if (v == cur) a1 = (Info *)D_801BC03C;
+    else a1 = second;
     if (v != cur) t0 = (void *)D_801BC03C;
-    else t0 = (void *)D_801BC3D8;
+    else t0 = second;
     func_80242D80();
-    if (arg1) {}
     arg0->unk91 = 2;
-    if (((u32)(a1->unk30 << 9) >> 30) == 0) return;
-    if (((u32)(a1->unk30 << 3) >> 28) == 1 || ((u32)(a1->unk30 << 3) >> 28) == 4) return;
+    if ((a1->unk30 << 9 >> 30) == 0) return;
+    if ((a1->unk30 << 3 >> 28) == 1 || (a1->unk30 << 3 >> 28) == 4) return;
     if (D_801BCC21 >= 6) { arg0->unk92 = 3; arg0->unk95 = 0; }
     if (D_801BCC21 != 5) return;
     if (func_80229260(arg0, a1, sp40, 5)) return;
@@ -128,7 +219,7 @@ void func_802417E4(Actor *arg0, s32 arg1) {
             }
             if (a1->unk30 << 9 >> 30) {
                 if (func_80228D90(arg0, a1)) {
-                                        if ((f64)a1->unk6 >= 30.0) {
+                    if ((f64)a1->unk6 >= 30.0) {
                         if ((((f64)t0->unk2 < (f64)t0->unk0 * 0.1 ||
                               ((t0->unk30 << 11 >> 30) && (f64)DIST <= 19.0) ||
                               (t0->unk30 << 3 >> 28) || (f64)a1->unk2 <= (f64)a1->unk0 * 0.3) && a1->unk6 >= 100) ||
@@ -188,25 +279,73 @@ attack:
         sp46 = (s16)((s16)(arg0->unk96 + sp44) & 0x1FFF);
 movement:
         {
-        s16 energy;
-        arg0->unk96 = 0;
-        if (DIST > 30.0f) arg0->unk9A = 20;
-        energy = arg0->unk9A;
-        if (energy > 0) {
-            arg0->unk9A = energy - 1;
-            sp40->unk2 = 0x2000;
-            sp40->unk6 = (s32)(-func_8001EB64(sp46) * 40.0f);
-            sp40->unk8 = (s32)(func_8001EAD0(sp46) * 40.0f);
-            return;
-        }
-        if (!(a1->unk38 >> 31) && a1->unk6 >= 200 && (f64)a1->unk8 * 0.3 <= (f64)a1->unkA) {
-            if (func_8012C6B4(10) < 3) { sp40->unk2 = 0x10; return; }
-        }
-        sp40->unk6 = (s32)(-func_8001EB64(sp46) * 80.0f);
-        sp40->unk8 = (s32)(func_8001EAD0(sp46) * 80.0f);
+            s16 energy;
+            arg0->unk96 = 0;
+            if (DIST > 30.0f) arg0->unk9A = 20;
+            energy = arg0->unk9A;
+            if (energy > 0) {
+                arg0->unk9A = energy - 1;
+                sp40->unk2 = 0x2000;
+                sp40->unk6 = (s32)(-func_8001EB64(sp46) * 40.0f);
+                sp40->unk8 = (s32)(func_8001EAD0(sp46) * 40.0f);
+                return;
+            }
+            if (!(a1->unk38 >> 31) && a1->unk6 >= 200 && (f64)a1->unk8 * 0.3 <= (f64)a1->unkA) {
+                if (func_8012C6B4(10) < 3) { sp40->unk2 = 0x10; return; }
+            }
+            sp40->unk6 = (s32)(-func_8001EB64(sp46) * 80.0f);
+            sp40->unk8 = (s32)(func_8001EAD0(sp46) * 80.0f);
         }
     }
 }
+#undef DIST
+#undef Actor
+#undef Control
+#undef D_801BBBF0
+#undef D_801BBC8C
+#undef D_801BBCAC
+#undef D_801BC03C
+#undef D_801BC3D8
+#undef D_801BCC21
+#undef Info
+#undef Obj
+#undef Pos
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_8010843C
+#undef func_8012C6B4
+#undef func_802242D0
+#undef func_80228C20
+#undef func_80228D90
+#undef func_80228FD0
+#undef func_802290C8
+#undef func_802291FC
+#undef func_80229260
+#undef func_802417E4_StructActor
+#undef func_802417E4_StructControl
+#undef func_802417E4_StructInfo
+#undef func_802417E4_StructObj
+#undef func_802417E4_StructPos
+#undef func_80242D80
+#define DIST (*(f32 *)(D_801BC3D8 + 0x3A8))
+#define D_801BBBF0 D_801BBBF0__func_802417E4
+#define D_801BBC8C D_801BBC8C__func_802417E4
+#define D_801BBCAC D_801BBCAC__func_802417E4
+#define D_801BC03C D_801BC03C__func_802417E4
+#define D_801BC3D8 D_801BC3D8__func_802417E4
+#define D_801BCC21 D_801BCC21__func_802417E4
+#define func_8001EAD0 func_8001EAD0__func_802417E4
+#define func_8001EB64 func_8001EB64__func_802417E4
+#define func_8010843C func_8010843C__func_802417E4
+#define func_8012C6B4 func_8012C6B4__func_802417E4
+#define func_802242D0 func_802242D0__func_802417E4
+#define func_80228C20 func_80228C20__func_802417E4
+#define func_80228D90 func_80228D90__func_802417E4
+#define func_80228FD0 func_80228FD0__func_802417E4
+#define func_802290C8 func_802290C8__func_802417E4
+#define func_802291FC func_802291FC__func_802417E4
+#define func_80229260 func_80229260__func_802417E4
+#define func_80242D80 func_80242D80__func_802417E4
 #undef DIST
 #undef D_801BBBF0
 #undef D_801BBC8C

@@ -9,16 +9,9 @@ typedef struct func_801CE5B0_Struct {
     u8 unk94;
 } func_801CE5B0_Struct;
 void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE898_StructInner {
-    u8 pad0[0x4C];
-    u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
-    u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+extern void func_801CE898();
 
+extern void D_801D3060(f32 *, void *, void *);
 
 typedef struct func_801D337C_StructC {
     u8 pad0[0xC];
@@ -28,7 +21,6 @@ typedef struct func_801D337C_StructC {
     u8 pad40[0xC];
     u16 unk4C;
 } func_801D337C_StructC;
-
 typedef struct func_801D337C_StructA {
     u8 pad0[0xC];
     func_801D337C_StructC *unkC;
@@ -39,7 +31,6 @@ typedef struct func_801D337C_StructA {
     u16 unk92;
     u8 unk94;
 } func_801D337C_StructA;
-
 typedef struct func_801D337C_StructE {
     u8 pad0[0x18];
     f32 unk18;
@@ -47,7 +38,6 @@ typedef struct func_801D337C_StructE {
     f32 unk20;
     u8 pad24[0xC];
 } func_801D337C_StructE;
-
 typedef struct func_801D337C_StructD {
     u8 pad0[0x22];
     u8 unk22;
@@ -55,15 +45,12 @@ typedef struct func_801D337C_StructD {
     func_801D337C_StructE *unk30;
 } func_801D337C_StructD;
 
-extern void D_801D3060(f32 *, void *, void *);
-
 void func_801D337C(func_801D337C_StructA *arg0, func_801D337C_StructD **arg1) {
     void *s6;
     func_801D337C_StructE *s0;
     f32 sp7C[3];
     s32 i;
     u8 m;
-    s32 pad[2];
 
     s6 = arg0->unkC->unkC;
     func_8012D7A8();
@@ -86,10 +73,11 @@ void func_801D337C(func_801D337C_StructA *arg0, func_801D337C_StructD **arg1) {
             ((f32 *)s0)[3] = sp7C[2];
         }
         if (m < 10) {
-            f32 t = (f32)(arg0->unk60 * 0.5 * (1.0 + (u32)m / 20.0));
-            s0->unk20 = t;
-            s0->unk1C = t;
-            s0->unk18 = t;
+            f64 t = (u32)m / 20.0;
+            f32 scale = arg0->unk60 * 0.5 * (1.0 + t);
+            s0->unk20 = scale;
+            s0->unk1C = scale;
+            s0->unk18 = scale;
         }
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {

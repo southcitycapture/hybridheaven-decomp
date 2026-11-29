@@ -1,4 +1,5 @@
-#include "context.h"
+#include "common.h"
+
 
 typedef struct func_8014677C_StructB {
     u8 pad0[0x2E];
@@ -13,8 +14,7 @@ typedef struct func_8014677C_StructA {
 
 void func_8014677C(func_8014677C_StructA **arg0, u16 arg1, u16 arg2) {
     u8 i;
-    s32 pad;
-    u8 d[4];
+    u8 d[10];
     u8 seen;
 
     seen = 0;

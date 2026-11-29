@@ -1417,19 +1417,70 @@ struct func_803771E8_Glob {
 };
 #define G ((struct func_803771E8_Glob *)&D_801BBBF0)
 
+#undef G
+#undef func_8037741C
+#define D_801BBBF0 D_801BBBF0__func_803771E8_3e27205e
+#define func_80377140_Struct func_80377140_Struct__func_803771E8_3e27205e
+#define func_803771E8_Glob func_803771E8_Glob__func_803771E8_3e27205e
+#define func_803771E8_Sp func_803771E8_Sp__func_803771E8_3e27205e
+#define func_803771E8_Struct2C func_803771E8_Struct2C__func_803771E8_3e27205e
+#define func_803771E8_StructE0 func_803771E8_StructE0__func_803771E8_3e27205e
+#define G ((struct func_803771E8_Glob *)&D_801BBBF0)
+typedef struct func_80377140_Struct {
+    u8 pad[6];
+    u16 unk6;
+    u16 unk8;
+} func_80377140_Struct;
+extern func_80377140_Struct D_801BBBF0;
+
+struct func_803771E8_Sp {
+    f32 x;
+    f32 y;
+    f32 z;
+    s16 a;
+};
+struct func_803771E8_Struct2C {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[2];
+    s16 unk12;
+};
+struct func_803771E8_StructE0 {
+    u8 pad[0x2C];
+    struct func_803771E8_Struct2C *unk2C;
+};
+struct func_803771E8_Glob {
+    u8 pad0[8];
+    u16 unk8;
+    u8 pad0A[0xD6];
+    struct func_803771E8_StructE0 *unkE0;
+    u8 pad0E4[0xE0C];
+    u16 unkEF0;
+};
+#define G ((struct func_803771E8_Glob *)&D_801BBBF0)
+
 void func_803771E8(s32 arg0, s32 arg1) {
     struct func_803771E8_Sp sp;
-    f32 sp74;
-    f32 sp70;
-    s32 pad[4];
+    f32 eyeX;
+    f32 eyeY;
+    f32 eyeZ;
+    f32 lookX;
+    f32 lookY;
+    f32 lookZ;
     s32 v;
 
     G->unkEF0 |= 0xD0;
     if (D_8014B4A0(G->unk8, &sp.x) != 0) {
         func_801269C0();
-        sp74 = (f32)((f64)func_8001EAD0(sp.a) * (7e+01) + (f64)sp.x);
-        sp70 = (f32)((f64)sp.y + 25.0);
-        func_8011AAF4(D_8038916C, 0x1E0, arg0, 0, 1, 10.0f, sp74, sp70, (f32)((f64)func_8001EB64(sp.a) * (7e+01) + (f64)sp.z), 10.0f, sp.x, (f32)((f64)sp.y + 15.0), sp.z, 0.0f, 35.0f, -1, -1);
+        eyeX = (f32)((f64)func_8001EAD0(sp.a) * (7e+01) + (f64)sp.x);
+        eyeY = (f32)((f64)sp.y + 25.0);
+        eyeZ = (f32)((f64)func_8001EB64(sp.a) * (7e+01) + (f64)sp.z);
+        lookX = sp.x;
+        lookY = (f32)((f64)sp.y + 15.0);
+        lookZ = sp.z;
+        func_8011AAF4(D_8038916C, 0x1E0, arg0, 0, 1, 10.0f, eyeX, eyeY, eyeZ, 10.0f, lookX, lookY, lookZ, 0.0f, 35.0f, -1, -1);
         G->unkE0->unk2C->unk4 = sp.x;
         G->unkE0->unk2C->unk8 = sp.y;
         G->unkE0->unk2C->unkC = sp.z;
@@ -1450,6 +1501,15 @@ void func_803771E8(s32 arg0, s32 arg1) {
         func_800058DC((void *)arg0, (void *)func_8037741C);
     }
 }
+#undef G
+#undef D_801BBBF0
+#undef func_80377140_Struct
+#undef func_803771E8_Glob
+#undef func_803771E8_Sp
+#undef func_803771E8_Struct2C
+#undef func_803771E8_StructE0
+#define G ((struct func_803771E8_Glob *)&D_801BBBF0)
+#define func_8037741C func_8037741C__func_803771E8
 #undef func_8037741C
 
 #define func_80377644 func_80377644__func_8037741C

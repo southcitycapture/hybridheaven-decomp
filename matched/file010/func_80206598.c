@@ -1,11 +1,16 @@
-#include "context.h"
-
-struct func_80206598_Local {
+#include "common.h"
+struct func_802070F4_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
+extern struct func_802070F4_Local D_80164F40;
+extern u8 D_801BBBF0[];
+extern void func_80005E44(void *, void *);
+extern void func_80006214(void *);
+extern s32 func_8000C3B0(void *);
+extern void func_8012C89C(void *, s32, s32, s32);
 struct func_80206598_Inner {
     u8 pad0[0x18];
     f32 unk18;
@@ -24,6 +29,14 @@ struct func_80206598_Outer {
     u8 pad0[0x30];
     struct func_80206598_Inner *unk30;
 };
+
+
+struct func_80206598_Local {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+};
 struct func_80206598_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
@@ -34,17 +47,11 @@ struct func_80206598_Arg0 {
     u8 pad4C[0xA2 - 0x4C];
     s16 unkA2;
 };
-extern struct func_802070F4_Local D_80164F40;
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
-extern void func_8012C89C(void *, s32, s32, s32);
-extern s32 func_8000C3B0(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8012C6B4();
 void func_80206598(struct func_80206598_Arg0 *arg0, struct func_80206598_Outer **arg1) {
     struct func_80206598_Local loc;
-    u8 pad[4];
 
     loc = *(struct func_80206598_Local *)&D_80164F40;
     loc.unk4 = 0x80000900;

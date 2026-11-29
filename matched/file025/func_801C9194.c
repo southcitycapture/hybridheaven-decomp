@@ -1,4 +1,12 @@
-#include "context.h"
+#include "common.h"
+typedef struct func_801C7BA8_Struct {
+    s32 raw[0x1B];
+} func_801C7BA8_Struct;
+extern func_801C7BA8_Struct D_801E04E0;
+extern void func_800058DC(s32 arg0, void (*arg1)(void));
+extern s32 func_80005E44(s32, void *);
+void func_80006214(s32 arg0);
+
 typedef struct func_801C9C48_Struct30 {
     u8 pad0[4];
     f32 unk4;
@@ -37,10 +45,6 @@ extern void func_801C95AC();
 void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1);
 
 void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1) {
-    u32 v;
-    f32 *q;
-    func_801C9C48_Struct30 *p;
-
     func_80005E44(arg0, D_801DA798);
     func_80005E44(arg0, D_801DA798);
     func_80005E44(arg0, D_801DA7A8);
@@ -48,10 +52,9 @@ void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1) {
     func_8012C89C((void *)arg0, 0, 0x447, 0);
     func_8012C89C((void *)arg0, 1, 0x447, 0);
     func_8012C89C((void *)arg0, 2, 0x447, 1);
-#define INIT(i, a, b, pre) \
+#define INIT(i, a, b) \
     arg1[i]->unk30->unk4 = 0.0f; \
     arg1[i]->unk30->unk8 = 0.0f; \
-    pre; \
     arg1[i]->unk30->unkC = 0.0f; \
     arg1[i]->unk30->unk10 = 0; \
     arg1[i]->unk30->unk12 = 0; \
@@ -68,10 +71,10 @@ void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1) {
     arg1[i]->unk30->unk18 = 1.0f; \
     arg1[i]->unk30->unk1C = 1.0f; \
     arg1[i]->unk30->unk20 = 1.0f; \
-    arg1[i]->unk30->unk30 = v;
-    INIT(0, 0x30, 0, v = (u32)D_801D9FE8 | 0x40000000)
-    INIT(1, 0x30, 0, (void)0)
-    INIT(2, 0x48, 8, (void)0)
+    arg1[i]->unk30->unk30 = (u32)D_801D9FE8 | 0x40000000;
+    INIT(0, 0x30, 0)
+    INIT(1, 0x30, 0)
+    INIT(2, 0x48, 8)
 #define Q(n) ((f32 *)&D_801E04E0)[n]
     Q(8) = 0.0f; Q(7) = 0.0f; Q(6) = 0.0f;
     Q(5) = 0.0f; Q(4) = 0.0f; Q(3) = 0.0f;

@@ -1,4 +1,6 @@
-#include "context.h"
+#include "common.h"
+extern void func_80005700(s32 arg0);
+
 
 typedef struct func_801CB450_StructArg {
     u8 pad[0xAC];
@@ -27,7 +29,6 @@ extern f32 D_801DD300;
 
 void func_801CB450(func_801CB450_StructArg *arg0, func_801CB450_StructOuter **arg1) {
     f32 ratio;
-    s32 done;
 
     ratio = (f32)(u32)arg0->unkB0 / (f32)(u32)arg0->unkB2;
     (*arg1)->unk30->unk8 += arg0->unkAC * ((D_801DD300 * ratio) + 1.0f);

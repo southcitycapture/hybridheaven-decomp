@@ -1,6 +1,27 @@
-#define func_8036F0F0 D_8036F0F0
-#include "context.h"
-#undef func_8036F0F0
+#include "common.h"
+typedef struct func_8036F898_StructA {
+    u8 pad0[0xDC];
+    void *unkDC;
+    u8 pad1[0x1031 - 0xE0];
+    u8 unk1031;
+} func_8036F898_StructA;
+extern struct func_8036F898_StructA D_801BBBF0;
+typedef struct func_8036EA80_StructD {
+    u8 pad0[0xDC];
+    void *unkDC;
+    u8 pad1[0x1031 - 0xE0];
+    u8 unk1031;
+} func_8036EA80_StructD;
+#define DA ((func_8036EA80_StructD *)&D_801BBBF0)
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern void func_800058DC();
+extern void func_8021E59C();
+extern s32 func_802233B0();
+extern void func_802237EC();
+extern s32 func_8022397C();
+extern s32 func_80224AC4(void *, s32);
+#include "ctxfix.h"
 
 typedef struct func_8036F0F0_StructS {
     u8 pad0[2];
@@ -50,7 +71,6 @@ void func_8036F0F0(func_8036F0F0_Arg *arg0, s32 arg1) {
     func_8036F0F0_StructS *s;
     func_8036F0F0_StructS *o;
     s32 v;
-    s32 k;
 
     a2 = arg0->unk68;
     t0 = arg0->unk5C;

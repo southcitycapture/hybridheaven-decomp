@@ -857,9 +857,42 @@ typedef struct func_8024173C_S0 { u8 pad[0x92]; u16 unk92; } func_8024173C_S0;
 typedef struct func_8024173C_S4 { u8 pad[0x9B]; u8 b; } func_8024173C_S4;
 
 extern void *D_801BCCC0;
+#undef D_801BCCC0
+#undef func_80241854
+#define func_8024173C_S0 func_8024173C_S0__func_8024173C_da5bd197
+#define func_8024173C_S2 func_8024173C_S2__func_8024173C_da5bd197
+#define func_8024173C_S3 func_8024173C_S3__func_8024173C_da5bd197
+#define func_80241854 func_80241854__func_8024173C_da5bd197
+#define func_80241854_Struct0 func_80241854_Struct0__func_8024173C_da5bd197
+#define func_80241854_Struct1 func_80241854_Struct1__func_8024173C_da5bd197
+#define func_80241854_Struct2 func_80241854_Struct2__func_8024173C_da5bd197
+#define func_80241854_Struct3 func_80241854_Struct3__func_8024173C_da5bd197
+typedef struct func_80241854_Struct0 {
+    u8 pad[0x92];
+    u16 unk92;
+} func_80241854_Struct0;
+typedef struct func_80241854_Struct3 {
+    u8 pad[0x4B];
+    u8 unk4B;
+} func_80241854_Struct3;
+typedef struct func_80241854_Struct2 {
+    u8 pad[0x30];
+    func_80241854_Struct3 *unk30;
+} func_80241854_Struct2;
+typedef struct func_80241854_Struct1 {
+    u8 pad[0x14];
+    func_80241854_Struct2 *unk14;
+    func_80241854_Struct2 *unk18;
+} func_80241854_Struct1;
+void func_80241854(func_80241854_Struct0 *arg0, func_80241854_Struct1 *arg1);
+
+
+typedef struct func_8024173C_S3 { u8 pad0[8]; f32 unk8; u8 pad1[0x3F]; u8 unk4B; } func_8024173C_S3;
+typedef struct func_8024173C_S2 { u8 pad[0x30]; func_8024173C_S3 *unk30; } func_8024173C_S2;
+typedef struct func_8024173C_S0 { u8 pad[0x92]; u16 unk92; } func_8024173C_S0;
+
 void func_8024173C(func_8024173C_S0 *arg0, func_8024173C_S2 **arg1) {
     s32 i;
-    f32 k;
 
     for (i = 0; i < 5; i++) {
         arg1[i]->unk30->unk8 += 0.125;
@@ -877,6 +910,16 @@ void func_8024173C(func_8024173C_S0 *arg0, func_8024173C_S2 **arg1) {
         func_800058DC((s32)arg0, (void *)func_80241854);
     }
 }
+#undef func_8024173C_S0
+#undef func_8024173C_S2
+#undef func_8024173C_S3
+#undef func_80241854
+#undef func_80241854_Struct0
+#undef func_80241854_Struct1
+#undef func_80241854_Struct2
+#undef func_80241854_Struct3
+#define D_801BCCC0 D_801BCCC0__func_8024173C
+#define func_80241854 func_80241854__func_8024173C
 #undef D_801BCCC0
 #undef func_80241854
 

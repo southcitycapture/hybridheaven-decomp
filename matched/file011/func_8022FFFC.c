@@ -1,4 +1,8 @@
-#include "context.h"
+#include "common.h"
+extern u8 D_801BBBF0[];
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+
 
 struct func_8022FFFC_Struct {
     u8 pad0[0x30];
@@ -12,23 +16,22 @@ struct func_8022FFFC_Struct {
 };
 extern void func_803796E4();
 
-void func_8022FFFC(struct func_8022FFFC_Struct *arg0) {
+void func_8022FFFC(struct func_8022FFFC_Struct *obj) {
     s32 g = (s32)D_801BBBF0;
     struct func_8022FFFC_Struct *v1;
-    u16 t;
 
-    if ((s32)arg0 == g + 0x44C) {
+    if ((s32)obj == g + 0x44C) {
         v1 = (struct func_8022FFFC_Struct *)D_801BC3D8;
     } else {
         v1 = (struct func_8022FFFC_Struct *)D_801BC03C;
     }
-    if (arg0->unk9E != 0 && (*(u16 *)(g + 0x30) & 1) && !(arg0->unk30 & 7) && !(v1->unk30 & 7)) {
-        if ((arg0->unk9E % 10) == 0) {
-            arg0->unk40 = (arg0->unkA4 * 10) / 100;
+    if (obj->unk9E != 0 && (*(u16 *)(g + 0x30) & 1) && !(obj->unk30 & 7) && !(v1->unk30 & 7)) {
+        if ((obj->unk9E % 10) == 0) {
+            obj->unk40 = (obj->unkA4 * 10) / 100;
         }
-        arg0->unk9E = arg0->unk9E - 1;
-        if (arg0->unk9E == 0) {
-            func_803796E4(arg0, g);
+        obj->unk9E = obj->unk9E - 1;
+        if (obj->unk9E == 0) {
+            func_803796E4(obj, g);
         }
     }
 }

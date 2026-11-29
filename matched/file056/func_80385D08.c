@@ -1,6 +1,10 @@
-#include "context.h"
+#include "common.h"
+extern void func_80005700();
+extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_8012C6B4(s32);
+s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
 
-extern void func_80380F94(f32, f32, s32, f32, f32, f32, s32);
+
 extern f64 D_80389CA8;
 extern f64 D_80389CB0;
 extern f64 D_80389CB8;
@@ -16,39 +20,42 @@ typedef struct func_80385D08_Struct {
 } func_80385D08_Struct;
 
 void func_80385D08(func_80385D08_Struct *arg0, s32 arg1) {
-    s32 sp8C;
-    u8 pad[8];
-    s32 sp80;
-    s32 sp7C;
-    s32 sp78;
-    s32 sp74;
-    s32 sp70;
-    s32 sp6C;
+    s32 timer;
+    s32 rand8;
+    s32 rand7;
+    s32 rand6;
+    s32 rand5;
+    s32 rand4;
+    s32 rand3;
+    s32 rand2;
+    s32 rand1;
 
-    sp8C = arg0->unk3C;
+    timer = arg0->unk3C;
     arg0->unk3C = arg0->unk3C + 1;
-    sp6C = func_8012C6B4(0x3E8);
-    sp70 = func_8012C6B4(0x3E8);
-    sp74 = func_8012C6B4(0x3E8);
-    sp78 = func_8012C6B4(0x3C);
-    sp7C = func_8012C6B4(0x28);
-    sp80 = func_8012C6B4(0x28);
-    func_80129FB8((f32) (((f64) (sp6C - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp70 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp74 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, sp78 + 0x14, sp7C + 0xD7, sp80 + 0x76, 0xA0, -4, (f32) (((f64) func_8012C6B4(0x28) / D_80389CA8) + D_80389CB0), 0x10, 0);
-    if (!(sp8C % 2)) {
-        sp70 = func_8012C6B4(0x3E8);
-        sp74 = func_8012C6B4(0x3E8);
-        sp78 = func_8012C6B4(0x3E8);
-        sp7C = func_8012C6B4(0x28);
-        sp80 = func_8012C6B4(0x28);
-        func_80129FB8((f32) (((f64) (sp70 - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (sp74 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (sp78 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, sp7C + 0x8E, 0, 0x94, sp80, 0, 0x78, -4, (f32) (((f64) func_8012C6B4(0x14) / D_80389CB8) + D_80389CC0), 5, 0);
+    rand1 = func_8012C6B4(0x3E8);
+    rand2 = func_8012C6B4(0x3E8);
+    rand3 = func_8012C6B4(0x3E8);
+    rand4 = func_8012C6B4(0x3C);
+    rand5 = func_8012C6B4(0x28);
+    rand6 = func_8012C6B4(0x28);
+    rand7 = func_8012C6B4(0x28);
+    func_80129FB8((f32) (((f64) (rand1 - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (rand2 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (rand3 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, rand4 + 0x14, rand5 + 0xD7, rand6 + 0x76, 0xA0, -4, (f32) (((f64) rand7 / D_80389CA8) + D_80389CB0), 0x10, 0);
+    if (!(timer % 2)) {
+        rand2 = func_8012C6B4(0x3E8);
+        rand3 = func_8012C6B4(0x3E8);
+        rand4 = func_8012C6B4(0x3E8);
+        rand5 = func_8012C6B4(0x28);
+        rand6 = func_8012C6B4(0x28);
+        rand8 = func_8012C6B4(0x14);
+        func_80129FB8((f32) (((f64) (rand2 - 0x1F4) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (rand3 - 0x1F4) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (rand4 - 0x1F4) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, rand5 + 0x8E, 0, 0x94, rand6, 0, 0x78, -4, (f32) (((f64) rand8 / D_80389CB8) + D_80389CC0), 5, 0);
     }
-    if (!(sp8C % 4)) {
+    if (!(timer % 4)) {
         func_80380F94(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x15);
     }
-    if (sp8C == 0) {
+    if (timer == 0) {
         func_80380F94(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x14);
     }
-    if (sp8C == 0xA) {
+    if (timer == 0xA) {
         func_80005700(arg0);
     }
 }

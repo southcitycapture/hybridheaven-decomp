@@ -1,9 +1,4 @@
-#include "context.h"
-
-extern void func_800058DC();
-extern void func_801FE700();
-
-
+#include "common.h"
 struct func_801FE5F0_Sub {
     u8 pad0[0x8];
     u8 unk8;
@@ -14,17 +9,25 @@ struct func_801FE5F0_Sub {
     u8 unkD;
     u8 unkE;
 };
-
 struct func_801FE5F0_Obj {
     u8 pad0[0x30];
     struct func_801FE5F0_Sub *unk30;
 };
+struct func_801FE5F0_Struct {
+    u8 pad0[0xAB];
+    u8 unkAB;
+    u8 pad1[0xB0 - 0xAC];
+    s16 unkB0;
+};
+extern s32 (*D_802171F0[])();
+
+extern void func_800058DC();
+extern void func_801FE700();
 
 void func_801FE5F0(struct func_801FE5F0_Struct *arg0, s32 arg1) {
     s32 var_a2;
     s32 var_a3;
     u8 temp_v0;
-    u8 temp_v0_2;
     s32 temp_v1;
     s16 temp_v0_3;
 

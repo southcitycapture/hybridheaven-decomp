@@ -1,0 +1,1 @@
+{"func": "func_803622EC", "segment": "file057", "model": "openai/gpt-6.2-astra", "verified": "MATCH", "claimed": "blast lander: blastAstraHonest MATCH not landed by the loop", "checks": 22, "turns": 51, "seconds": 391, "input_tokens": 196599, "output_tokens": 6150, "exit": "0", "cost_usd_equiv": 0.0, "start_ts": "2026-11-28T18:40:21Z", "ts": "2026-11-28T18:46:52Z"}
