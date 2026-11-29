@@ -1,8 +1,8 @@
 # Research results
 
-Progress as of 2026-11-29: **97.36% of the code** (15846 of 15940 functions, including duplicates).
+Progress as of 2026-11-29: **97.44% of the code** (15847 of 15940 functions, including duplicates).
 
-**26840 model runs, $9246.88 API-equivalent in total** (local and cloud). Of the **15706 functions now in C**, **7566 were matched by AI workers** (≈ $1.222 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 240 came from decomp-permuter and 320 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**26862 model runs, $9316.59 API-equivalent in total** (local and cloud). Of the **15707 functions now in C**, **7567 were matched by AI workers** (≈ $1.231 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 240 came from decomp-permuter and 320 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -832,11 +832,19 @@ Progress as of 2026-11-29: **97.36% of the code** (15846 of 15940 functions, inc
 | `unify_loop0499` | unify_loop0499 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `blastAstraHonest` | blastAstraHonest | openai/gpt-6.2-astra | 96 | 10 | 10% | $0.00 | – |  |
 | `unify_loop0500` | unify_loop0500 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
-| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 46 | 9 | 20% | $0.00 | – |  |
 | `blastFableStruct` | blastFableStruct | fable-5-2 | 19 | 11 | 58% | $205.09 | $18.645 |  |
-| `blastFableRelay` | blastFableRelay | fable-5-2 | 6 | 3 | 50% | $108.82 | $36.273 |  |
 | `unify_loop0501` | unify_loop0501 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0502` | unify_loop0502 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `blastLand17` | blastLand17 | fable-5-2 | 1 | 1 | 100% | $11.32 | $11.321 |  |
+| `unify_loop0503` | unify_loop0503 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0504` | unify_loop0504 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0505` | unify_loop0505 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0506` | unify_loop0506 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0507` | unify_loop0507 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0508` | unify_loop0508 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `blastLand18` | blastLand18 | fable-5-2 | 1 | 1 | 100% | $5.96 | $5.965 |  |
+| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 63 | 10 | 16% | $0.00 | – |  |
+| `blastFableRelay` | blastFableRelay | fable-5-2 | 10 | 5 | 50% | $172.56 | $34.513 |  |
+| `unify_loop0509` | unify_loop0509 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.
