@@ -530,6 +530,8 @@ segments:
       - [0x6040B0, c, file014/80241580]
       - [0x6053C0, c, file014/80242890]
       - [0x609450, .data, data/file014/data_80246920]
+      - [0x60AFB0, .data, file014/80242890]
+      - [0x60AFD0, .data, data/file014/data_802484A0]
       - [0x60CDA0, .rodata, file014/802408F0]
       - [0x60CDC0, .rodata, file014/80240CE0]
       - [0x60CE80, .rodata, file014/80241320]

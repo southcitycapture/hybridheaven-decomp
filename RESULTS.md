@@ -1,8 +1,8 @@
 # Research results
 
-Progress as of 2026-11-29: **97.44% of the code** (15847 of 15940 functions, including duplicates).
+Progress as of 2026-11-30: **97.74% of the code** (15852 of 15940 functions, including duplicates).
 
-**26862 model runs, $9316.59 API-equivalent in total** (local and cloud). Of the **15707 functions now in C**, **7567 were matched by AI workers** (≈ $1.231 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 240 came from decomp-permuter and 320 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**26984 model runs, $9400.65 API-equivalent in total** (local and cloud). Of the **15712 functions now in C**, **7572 were matched by AI workers** (≈ $1.242 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 240 came from decomp-permuter and 320 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -843,8 +843,34 @@ Progress as of 2026-11-29: **97.44% of the code** (15847 of 15940 functions, inc
 | `unify_loop0507` | unify_loop0507 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0508` | unify_loop0508 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
 | `blastLand18` | blastLand18 | fable-5-2 | 1 | 1 | 100% | $5.96 | $5.965 |  |
-| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 63 | 10 | 16% | $0.00 | – |  |
-| `blastFableRelay` | blastFableRelay | fable-5-2 | 10 | 5 | 50% | $172.56 | $34.513 |  |
 | `unify_loop0509` | unify_loop0509 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0510` | unify_loop0510 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0511` | unify_loop0511 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `opusRolayout` | opusRolayout | fable-5-2 | 1 | 1 | 100% | $0.00 | – |  |
+| `unify_loop0512` | unify_loop0512 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0513` | unify_loop0513 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0514` | unify_loop0514 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0515` | unify_loop0515 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0516` | unify_loop0516 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0517` | unify_loop0517 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0518` | unify_loop0518 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0519` | unify_loop0519 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0520` | unify_loop0520 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0521` | unify_loop0521 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `blastFableRelay` | blastFableRelay | fable-5-2 | 15 | 7 | 47% | $256.63 | $36.661 |  |
+| `unify_loop0522` | unify_loop0522 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0523` | unify_loop0523 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `blastAstraMid` | blastAstraMid | openai/gpt-6.2-astra | 32 | 3 | 9% | $0.00 | – |  |
+| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 146 | 12 | 8% | $0.00 | – |  |
+| `unify_loop0524` | unify_loop0524 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
+| `blastLand19` | blastLand19 | openai/gpt-6.2-astra | 1 | 1 | 100% | $0.00 | – |  |
+| `unify_loop0525` | unify_loop0525 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0526` | unify_loop0526 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0527` | unify_loop0527 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0528` | unify_loop0528 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0529` | unify_loop0529 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0530` | unify_loop0530 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0531` | unify_loop0531 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0532` | unify_loop0532 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.

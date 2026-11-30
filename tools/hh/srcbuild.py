@@ -670,6 +670,21 @@ def file_data(seg, cfile):
     are relocated against it, so every exact check of such a unit must link it there (as file_bss for .bss)."""
     return (FILE_DATA.get((seg, cfile)) or (None,))[0]
 
+def data_hint(seg, cfile, obj):
+    """'' or a note for an 'unplaced writable storage' refusal: the unit has no owned .data span, and the object's
+    .data symbols name one place in the image (data_layout.span_hint). Diagnosis only, never an acceptance."""
+    if (seg, cfile) in FILE_DATA:
+        return ""
+    with open(obj, "rb") as fh:
+        elf = ELFFile(fh); sec = elf.get_section_by_name(".data"); index = elf.get_section_index(".data")
+        if sec is None or not sec["sh_size"]: return ""
+        syms = [(s.name, s["st_value"]) for s in elf.get_section_by_name(".symtab").iter_symbols()
+                if s["st_shndx"] == index and s["st_info"]["type"] in ("STT_OBJECT", "STT_NOTYPE") and s.name]
+        hint = data_layout.span_hint(syms, sec["sh_size"])
+    if hint is None:
+        return ""
+    return " (its symbols name 0x%X..0x%X: give the unit that span in tools/hh/data_splits.json)" % (hint[0], hint[0] + hint[1])
+
 def data_problem(seg, cfile, obj, text=None):
     """None if obj's .data is right for its unit: no .data at all, or (a source-owned span, data_layout.py) exactly
     the span's size and, linked at its address, the original bytes (relocated pointers included). `text` (the
@@ -685,7 +700,8 @@ def data_problem(seg, cfile, obj, text=None):
         why = data_layout.storage_problem(text, DATA_STORAGE[(seg, cfile)])
         if why: return why
     if span is None:
-        return "unplaced writable storage: .data=0x%X" % size if size else None
+        if not size: return None
+        return "unplaced writable storage: .data=0x%X" % size + data_hint(seg, cfile, obj)
     if size != span[1]:
         return "source-owned .data is 0x%X bytes, its span 0x%X" % (size, span[1])
     info = entries(seg, cfile)

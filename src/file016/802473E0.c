@@ -964,7 +964,136 @@ void func_802488E8(struct func_802488E8_StructArg *arg0, s32 arg1) {
     func_800058DC(arg0, func_80248C04);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file016/802473E0/func_80248970.s")
+#define D_801BBBF0 D_801BBBF0__func_80248970
+#define D_80249CB0 D_80249CB0__func_80248970
+#define D_80249D34 D_80249D34__func_80248970
+#define D_8024F51E D_8024F51E__func_80248970
+#define D_8024F51F D_8024F51F__func_80248970
+#define D_8024F520 D_8024F520__func_80248970
+#define func_80010550 func_80010550__func_80248970
+#define func_80011140 func_80011140__func_80248970
+#define func_800111E0 func_800111E0__func_80248970
+#define func_80020718 func_80020718__func_80248970
+#define func_8013A28C func_8013A28C__func_80248970
+#define func_802488E8_StructBBBF0 func_802488E8_StructBBBF0__func_80248970
+#define func_80248DE0_StructCBC func_80248DE0_StructCBC__func_80248970
+#define func_80248F3C_Struct3 func_80248F3C_Struct3__func_80248970
+#define func_80248FBC_Ent func_80248FBC_Ent__func_80248970
+struct func_802488E8_StructBBBF0 {
+    u8 pad0[0x198];
+    f32 unk198;
+    u8 pad1[0x4];
+    f32 unk1A0;
+    u8 pad2[0x39C - 0x1A4];
+    u8 unk39C;
+    u8 pad3[0xF0C - 0x39D];
+    u16 unkF0C;
+};
+extern struct func_802488E8_StructBBBF0 D_801BBBF0;
+extern u8 D_8024F51E[];
+extern u8 D_8024F51F;
+extern u8 D_8024F520;
+extern s32 func_80010550();
+typedef struct func_80248DE0_StructCBC {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} func_80248DE0_StructCBC;
+extern void func_80011140(s32, void *, func_80248DE0_StructCBC, s32);
+extern void func_800111E0();
+extern void func_80020718(s32);
+struct func_80248F3C_Struct3 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+extern void func_8013A28C(s32, struct func_80248F3C_Struct3);
+typedef struct {
+    func_80248DE0_StructCBC *p;
+    u8 b;
+} func_80248FBC_Ent;
+
+
+struct func_80248970_StructItem { s32 unk0; u16 unk4; u8 unk6[2]; };
+struct func_80248970_StructData { u8 pad0[0x1C]; struct func_80248970_StructItem item; };
+struct func_80248970_StructArg { u8 pad0[0x5C]; struct func_80248970_StructData *unk5C; };
+struct func_80248970_StructAngle { u8 pad0[0x12]; s16 unk12; };
+struct func_80248970_StructNode { u8 pad0[0x2C]; struct func_80248970_StructAngle *unk2C; };
+struct func_80248970_StructWorld { u8 pad0[0xE0]; struct func_80248970_StructNode *unkE0; };
+struct func_80248970_StructFlag { u8 byte; };
+extern s8 D_80249CB0;
+extern func_80248FBC_Ent D_80249D34[9];
+#define FLAG (((struct func_80248970_StructFlag *)D_8024F51E)->byte)
+#define INDEX (*(u8 *)&D_80249CB0)
+#define TABLE D_80249D34
+
+void func_80248970(struct func_80248970_StructArg *arg0, s32 arg1) {
+    struct func_80248970_StructData *data;
+    struct func_80248970_StructItem *item;
+    struct func_80248970_StructFrame { struct func_80248970_StructAngle *angle; u8 pad[0x18]; } frame;
+    data = arg0->unk5C;
+    item = &data->item;
+    if (INDEX == 0) {
+        (&D_8024F51F)[-1] = 1;
+    }
+    if ((item->unk0 == 0x03480027) && (item->unk4 == 0x19) && (D_8024F518 == 4)) {
+        D_8024F518 = 5;
+        func_80020718(0x218);
+    }
+    if (TABLE[INDEX].p == NULL) {
+        if (D_8024F518 == 4) {
+            D_8024F518 = 5;
+        }
+    } else if (((&D_8024F520)[-2] != 0) && (item->unk0 == TABLE[INDEX].p->unk0)) {
+        if (func_80010550(arg1, data) != 0) {
+            if (TABLE[INDEX + 1].p == NULL) {
+                if (D_8024F518 == 4) {
+                    D_8024F518 = 5;
+                }
+                func_800111E0(arg1, item->unk6);
+                return;
+            }
+            if (TABLE[INDEX].p->unk0 == TABLE[INDEX + 1].p->unk0) {
+                FLAG = 0;
+            } else {
+                FLAG = 1;
+            }
+            INDEX++;
+        }
+    } else if (TABLE[INDEX].b == 0) {
+        FLAG = 1;
+        func_8013A28C(arg1, *(struct func_80248F3C_Struct3 *)TABLE[INDEX].p);
+        func_80010550(arg1, data);
+        if ((INDEX > 0) &&
+            (TABLE[INDEX - 1].p->unk0 == 0x04100030 || TABLE[INDEX - 1].p->unk0 == 0x01680043)) {
+            frame.angle = ((struct func_80248970_StructWorld *)&D_801BBBF0)->unkE0->unk2C;
+            frame.angle->unk12 += 0x1000;
+            frame.angle = ((struct func_80248970_StructWorld *)&D_801BBBF0)->unkE0->unk2C;
+            frame.angle->unk12 &= 0x1FFF;
+            func_80010550(arg1, data);
+        }
+    } else {
+        func_80011140(arg1, data, *TABLE[INDEX].p, TABLE[INDEX].b);
+    }
+}
+#undef FLAG
+#undef INDEX
+#undef TABLE
+#undef D_801BBBF0
+#undef D_80249CB0
+#undef D_80249D34
+#undef D_8024F51E
+#undef D_8024F51F
+#undef D_8024F520
+#undef func_80010550
+#undef func_80011140
+#undef func_800111E0
+#undef func_80020718
+#undef func_8013A28C
+#undef func_802488E8_StructBBBF0
+#undef func_80248DE0_StructCBC
+#undef func_80248F3C_Struct3
+#undef func_80248FBC_Ent
 
 #define D_801BBBF0 D_801BBBF0__func_80248C04
 #define D_80249CB0 D_80249CB0__func_80248C04

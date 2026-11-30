@@ -99,6 +99,53 @@ nop
             self.assertEqual(len(T.linked_func_bytes(obj, 'func_80000000', 0x80000000, 0x80000000, want_file=True)), 2)
 
 
+class SpanHintTest(unittest.TestCase):
+    """file014 func_80242A90 (11-29): a function's C defines the object that registers it (D_80248480 in the segment's
+    .data blob). In file context that was refused only as 'unplaced writable storage'; the refusal now names the span
+    the unit would own. A hint is never an acceptance: the span still has to be declared and pass data_problem."""
+
+    def test_address_named_objects_suggest_their_span(self):
+        self.assertEqual(data_layout.span_hint([('D_80000080', 0), ('D_80000088', 8)], 0xC), (0x80000080, 0x10))
+        self.assertEqual(data_layout.span_hint([('D_80000080__func_80000000', 0)], 0x20), (0x80000080, 0x20))   # private alias
+        self.assertEqual(data_layout.span_hint([('D_80000080', 0)], 0x20, blob=(0x80000040, 0x800000C0)),
+                         (0x80000080, 0x20))
+
+    def test_no_hint_unless_the_names_agree_on_one_aligned_place(self):
+        hint = data_layout.span_hint
+        self.assertIsNone(hint([('D_80000084', 0)], 0x10))                       # not 16-aligned
+        self.assertIsNone(hint([('D_80000080', 0), ('D_80000090', 4)], 0x10))    # names disagree with offsets
+        self.assertIsNone(hint([('sTable', 0)], 0x10))                           # not an address name
+        self.assertIsNone(hint([('D_80000088', 8)], 0x10))                       # nothing named at offset 0
+        self.assertIsNone(hint([], 0x10))
+        self.assertIsNone(hint([('D_80000080', 0)], 0x20, blob=(0x80000040, 0x80000090)))   # past the blob
+
+    def test_compiled_definition_is_recognised(self):
+        """The real symbol table: an IDO-style object with an initialised address-named struct in .data."""
+        with tempfile.TemporaryDirectory(dir='build', prefix='test-data-') as td:
+            source, obj = Path(td) / 'unit.s', str(Path(td) / 'unit.o')
+            source.write_text('''.set noreorder
+.text
+.globl func_80000000
+func_80000000:
+jr $31
+nop
+.data
+.globl D_80000060
+.type D_80000060, @object
+D_80000060:
+.word 0, 0x80000000, func_80000000, 0x40A00000
+.size D_80000060, 16
+''')
+            subprocess.run(['mips-linux-gnu-as', '-EB', '-mabi=32', '-march=vr4300', '-o', obj, str(source)], check=True)
+            from elftools.elf.elffile import ELFFile
+            with open(obj, 'rb') as fh:
+                elf = ELFFile(fh); index = elf.get_section_index('.data')
+                syms = [(s.name, s['st_value']) for s in elf.get_section_by_name('.symtab').iter_symbols()
+                        if s['st_shndx'] == index and s.name]
+                size = elf.get_section_by_name('.data')['sh_size']
+            self.assertEqual(data_layout.span_hint(syms, size), (0x80000060, 0x10))
+
+
 class DataDefinitionTest(unittest.TestCase):
     def test_file_scope_data_definitions_are_recognised(self):
         import reconcile_frozen as R

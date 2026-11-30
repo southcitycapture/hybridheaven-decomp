@@ -14,12 +14,12 @@ good tooling get on real work, what each model is good at, and what it costs.
 
 | | Matched | |
 |---|---:|---|
-| **Code** | **97.44%** | 2,754,716 of 2,826,952 bytes |
-| Functions | 99.4% | 15,847 of 15,940 |
-| Data | 95.57% | 1,018,608 of 1,065,808 bytes |
-| Fully linked | 49.04% | 311 of 541 source files complete |
+| **Code** | **97.74%** | 2,763,036 of 2,826,952 bytes |
+| Functions | 99.4% | 15,852 of 15,940 |
+| Data | 95.59% | 1,018,848 of 1,065,808 bytes |
+| Fully linked | 49.08% | 312 of 542 source files complete |
 
-_Updated 2026-11-29 21:50 UTC by the publishing loop._
+_Updated 2026-11-30 18:08 UTC by the publishing loop._
 
 ![Progress over time, with the Christmas forecast](docs/img/progress.svg)
 

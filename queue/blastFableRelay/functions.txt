@@ -1,14 +1,6 @@
-func_801E5010 file010
 func_80233430 file011
-func_8022CAFC file011
-func_8000919C main
 func_80113AB4 file008
-func_80109560 file008
 func_801D7798 file025
 func_80368374 file057
-func_80242A90 file014
-func_8010DD4C file008
-func_80139894 file008
 func_801D6280 file009
 func_80129554 file008
-func_8035A120 file057

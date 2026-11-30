@@ -23,6 +23,7 @@ image byte for byte (relocated pointers included); the linker script asserts the
 """
 import json
 import os
+import re
 from pathlib import Path
 
 SPLITS = 'tools/hh/data_splits.json'
@@ -114,6 +115,34 @@ def linker_layout(text, layout):
 def asm_inputs(layout=None):
     """splat's dump of each owned span (asm/data/SEG/FILE.data.s): a comparison input, never a linked definition."""
     return {'asm/data/%s/%s.data.s' % unit for unit in (owners() if layout is None else layout)}
+
+
+ADDRESSED = re.compile(r'^[A-Z]_([0-9A-F]{8})(?:__\w+)?$')   # D_80000060, or its private alias D_80000060__func_X
+
+
+def span_hint(symbols, size, blob=None):
+    """For a candidate unit with no owned span whose .data is not empty: the span it would claim, or None.
+    symbols: [(name, st_value)] of the object's .data symbols; size: the section size. Only when every symbol is an
+    address name (D_80000060) at the same distance from its .data offset, the first one 16-aligned at offset 0, and
+    (blob = (lo, hi) vram, optional) the whole span inside the segment's generic data blob. Diagnosis only: an owned
+    span still goes through data_problem's size and byte-for-byte linked comparison."""
+    if not symbols or size <= 0:
+        return None
+    starts = set()
+    for name, value in symbols:
+        m = ADDRESSED.match(name)
+        if not m:
+            return None
+        starts.add(int(m[1], 16) - value)
+    if len(starts) != 1:
+        return None
+    start = starts.pop()
+    length = -(-size // 16) * 16
+    if start % 16 or not any(value == 0 for _, value in symbols):
+        return None
+    if blob is not None and not (blob[0] <= start and start + length <= blob[1]):
+        return None
+    return start, length
 
 
 def check_section(elf, span):

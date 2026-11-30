@@ -465,7 +465,8 @@ def verify(seg, cfile, text, names, td):
         storage += [(s.name, s['st_size']) for s in symtab.iter_symbols()
                     if s['st_shndx'] == 'SHN_COMMON'] if symtab else []
         if storage:
-            return False, 'unplaced writable storage: ' + ', '.join('%s=0x%X' % v for v in storage)
+            return False, 'unplaced writable storage: ' + ', '.join('%s=0x%X' % v for v in storage) + (
+                S.data_hint(seg, cfile, obj) if any(n == '.data' for n, _ in storage) else '')
     info = {e[0]: e for e in S.entries(seg, cfile)}
     base = min(e[4] for e in info.values()); ro = S.FILE_RODATA.get((seg, cfile))
     bss = bss_owner[0] if bss_owner else None
