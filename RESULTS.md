@@ -1,8 +1,8 @@
 # Research results
 
-Progress as of 2026-12-01: **97.81% of the code** (15853 of 15940 functions, including duplicates).
+Progress as of 2026-12-01: **97.93% of the code** (15854 of 15940 functions, including duplicates).
 
-**26989 model runs, $9435.12 API-equivalent in total** (local and cloud). Of the **15713 functions now in C**, **7573 were matched by AI workers** (≈ $1.246 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 240 came from decomp-permuter and 320 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**26997 model runs, $9531.80 API-equivalent in total** (local and cloud). Of the **15714 functions now in C**, **7574 were matched by AI workers** (≈ $1.258 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 240 came from decomp-permuter and 320 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -878,6 +878,10 @@ Progress as of 2026-12-01: **97.81% of the code** (15853 of 15940 functions, inc
 | `unify_loop0537` | unify_loop0537 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0538` | unify_loop0538 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0539` | unify_loop0539 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
-| `blastFableRelay` | blastFableRelay | fable-5-2 | 20 | 8 | 40% | $291.10 | $36.387 |  |
+| `unify_loop0540` | unify_loop0540 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0541` | unify_loop0541 | unify (no model) | 9 | 0 | 0% | $0.00 | – |  |
+| `blastFableRelay` | blastFableRelay | fable-5-2 | 26 | 10 | 38% | $353.56 | $35.356 |  |
+| `blastLand20` | blastLand20 | fable-5-2 | 2 | 2 | 100% | $34.21 | $17.106 |  |
+| `unify_loop0542` | unify_loop0542 | unify (no model) | 9 | 0 | 0% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.
