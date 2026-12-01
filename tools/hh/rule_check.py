@@ -23,8 +23,10 @@ def strip(text):
 
 
 def body_of(text):
-    """the outermost function body (text between the first '{' after a ')' at top level and its match)"""
-    m = re.search(r'\)\s*\{', text)
+    """the outermost function body (text between the first '{' after a ')' at top level and its match). An old-style
+    definition's parameter declarations may stand between them (`f(a, b) s32 a; u8 b; {`): until 12-01 they hid
+    every K&R body from the rules (the body came back empty)."""
+    m = re.search(r'\)\s*(?:[^{};]*;\s*)*\{', text)
     if not m: return ""
     i = m.end(); d = 1
     while i < len(text) and d:
@@ -55,9 +57,234 @@ def unused_locals(body):
     return out
 
 
-def hits(text, whole_body=None):
-    """[(rule, kind, detail)] for one function's source text"""
+# ---------------------------------------------------------------- cast chains (12-01, owner's ruling)
+# A chain of directly nested casts that changes nothing (`(u32)(u64)(u32)x`, `(T)((T)x)`) only steers the compiler.
+# It is hard whether written out or hidden in a file-level macro (func_8037BFB8's saved match: WORD7(x), seven nested
+# `(u32)(unsigned long long)` round trips, passed every rule because the rules saw only the macro's name).
+CAST_TYPES = {
+    'u8': 'u8', 's8': 's8', 'u16': 'u16', 's16': 's16', 'u32': 'u32', 's32': 's32', 'u64': 'u64', 's64': 's64',
+    'f32': 'f32', 'f64': 'f64', 'float': 'f32', 'double': 'f64', 'char': 'u8', 'unsigned char': 'u8',
+    'signed char': 's8', 'short': 's16', 'signed short': 's16', 'unsigned short': 'u16', 'int': 's32',
+    'signed int': 's32', 'signed': 's32', 'long': 's32', 'signed long': 's32', 'unsigned': 'u32', 'unsigned int': 'u32',
+    'unsigned long': 'u32', 'long long': 's64', 'signed long long': 's64', 'unsigned long long': 'u64', 'bool': 's32',
+    'uintptr_t': 'u32', 'intptr_t': 's32', 'size_t': 'u32', 'OSTime': 'u64',
+}
+WIDTH = {'u8': 1, 's8': 1, 'u16': 2, 's16': 2, 'u32': 4, 's32': 4, 'u64': 8, 's64': 8}
+CAST = re.compile(r'\(\s*((?:const\s+|volatile\s+)*(?:(?:struct|union)\s+\w+|(?:unsigned|signed)\s+(?:long\s+long|long|int|short|char)(?:\s+int)?|long\s+long|unsigned|signed|[A-Za-z_]\w*)\s*(?:\*\s*)*)\)')
+
+
+def norm_type(t):
+    t = ' '.join(re.sub(r'\b(?:const|volatile)\b', ' ', t).replace('*', ' * ').split())
+    stars = t.count('*'); base = t.replace('*', '').strip()
+    base = CAST_TYPES.get(base, base)
+    return base + ' ' + '*' * stars if stars else base
+
+
+def is_type(t, typedefs):
+    base = norm_type(t).split(' ')[0]
+    return base in WIDTH or base in ('f32', 'f64', 'void', 'struct', 'union') or t.split()[0] in ('struct', 'union') or base in typedefs
+
+
+def _match_paren(t, i):
+    d = 0
+    for j in range(i, len(t)):
+        d += (t[j] == '(') - (t[j] == ')')
+        if d == 0: return j
+    return -1
+
+
+def _operand_end(t, i):
+    """End of the unary/postfix expression starting at i (after spaces), or -1."""
+    n = len(t)
+    while i < n and t[i] in ' \t\n': i += 1
+    while i < n and t[i] in '&*-~!+' and not t.startswith('->', i): i += 1
+    while i < n and t[i] in ' \t\n': i += 1
+    if i < n and t[i] == '(':
+        j = _match_paren(t, i)
+        if j < 0: return -1
+        i = j + 1
+    else:
+        m = re.match(r'[A-Za-z_]\w*|0[xX][0-9A-Fa-f]+[uUlL]*|\d+(?:\.\d*)?(?:[eE][-+]?\d+)?[fFuUlL]*', t[i:])
+        if not m: return -1
+        i += m.end()
+    while True:
+        k = i
+        while k < n and t[k] in ' \t\n': k += 1
+        if k < n and t[k] in '([':
+            j = _match_paren(t, k) if t[k] == '(' else t.find(']', k)
+            if j < 0: return -1
+            i = j + 1
+        elif t.startswith('->', k) or (k < n and t[k] == '.' and not t[k + 1:k + 2].isdigit()):
+            m = re.match(r'(?:->|\.)\s*\w+', t[k:])
+            if not m: return i
+            i = k + m.end()
+        else:
+            return i
+
+
+def _chain(t, i, typedefs):
+    """(types outer -> inner, operand text, end) of the cast chain starting at t[i], through grouping parentheses;
+    None when no cast starts there."""
+    while i < len(t) and t[i] in ' \t\n': i += 1
+    m = CAST.match(t, i)
+    if m and is_type(m.group(1), typedefs):
+        rest = _chain(t, m.end(), typedefs)
+        if rest: return [norm_type(m.group(1))] + rest[0], rest[1], rest[2]
+        e = _operand_end(t, m.end())
+        if e < 0: return None
+        op = t[m.end():e].strip()
+        # a grouping parenthesis whose whole content is a cast chain: look through it
+        if op.startswith('(') and _match_paren(op, 0) == len(op) - 1:
+            inner = _chain(op[1:-1], 0, typedefs)
+            if inner and not op[1:-1][inner[2]:].strip():
+                return [norm_type(m.group(1))] + inner[0], inner[1], e
+        return [norm_type(m.group(1))], op, e
+    if i < len(t) and t[i] == '(':           # a grouping parenthesis around a whole chain (and nothing after it)
+        j = _match_paren(t, i)
+        if j > i and _operand_end(t, i) == j + 1:
+            inner = _chain(t[i + 1:j], 0, typedefs)
+            if inner and not t[i + 1:j][inner[2]:].strip(): return inner[0], inner[1], j + 1
+    return None
+
+
+def _no_op(chain, operand_type=None, same=2):
+    """Why this chain of casts (outer -> inner) is a no-op, or None: `same` adjacent casts to one type, or a round
+    trip A <- wider integers <- A (`(u32)(u64)(u32)x`; the operand's own declared type counts as the innermost)."""
+    types = list(chain) + ([operand_type] if operand_type else [])
+    run = 1
+    for a, b in zip(types, types[1:]):
+        run = run + 1 if a == b else 1
+        if run >= same: return 'same type %d times (%s)' % (run, a)
+    for i, a in enumerate(types):
+        if a not in WIDTH: continue
+        for j in range(i + 2, len(types)):
+            mid = types[i + 1:j]
+            if all(x in WIDTH and WIDTH[x] >= WIDTH[a] for x in mid) and types[j] == a:
+                return 'round trip %s' % ' <- '.join(types[i:j + 1])
+            if not all(x in WIDTH and WIDTH[x] >= WIDTH[a] for x in mid): break
+    return None
+
+
+def declared_types(text):
+    """{name: normalized type} for simple scalar declarations (`T name;`, `T name =`, parameters)."""
+    out = {}
+    for m in re.finditer(r'(?:^|(?<=[;{}(,]))\s*(?:register\s+|const\s+|static\s+)*((?:unsigned|signed)\s+(?:long\s+long|long|int|short|char)|long\s+long|%s)\s+(\w+)\s*(?=[;,=)\[])' % TYPE, text):
+        if m.group(2) not in out: out[m.group(2)] = norm_type(m.group(1))
+    return out
+
+
+def cast_chains(body, decls="", typedefs=(), same=2):
+    """[(chain text, why)] for every no-op chain of 2+ nested casts in body (`same`: how many adjacent casts to one
+    type make a chain; 3 for macro-expanded text, where a macro casting its own result and its user casting it again,
+    as gbi.h's `(u32)(_SHIFTL(..))` does, is ordinary)."""
+    types = declared_types(decls + "\n" + body)
+    out, i = [], 0
+    while True:
+        m = CAST.search(body, i)
+        if not m: break
+        c = _chain(body, m.start(), typedefs)
+        if c and len(c[0]) >= 2:
+            op = c[1] or ''
+            while op.startswith('(') and _match_paren(op, 0) == len(op) - 1: op = op[1:-1].strip()
+            why = _no_op(c[0], types.get(op) if re.fullmatch(r'\w+', op or '') else None, same)
+            if why:
+                out.append((' '.join(body[m.start():c[2]].split())[:80], why))
+                i = c[2]; continue
+        i = m.end()
+    return out
+
+
+DEFINE = re.compile(r'^[ \t]*#[ \t]*(define|undef)[ \t]+(\w+)(\([^)]*\))?[ \t]*((?:[^\n\\]|\\\n|\\.)*)$', re.M)
+
+
+def file_macros(text, upto=None):
+    """{name: (params or None, body)} for the #defines in force at offset `upto` of a C text (#undef honoured)."""
+    out = {}
+    for m in DEFINE.finditer(text):
+        if upto is not None and m.start() >= upto: break
+        if m.group(1) == 'undef': out.pop(m.group(2), None); continue
+        params = [p.strip() for p in m.group(3)[1:-1].split(',')] if m.group(3) else None
+        if params == ['']: params = []
+        out[m.group(2)] = (params, m.group(4).replace('\\\n', ' ').strip())
+    return out
+
+
+def expand(text, macros, limit=64):
+    """text with the macros expanded (function-like and object-like; no # / ##), rescanned until nothing changes.
+    A macro is not expanded inside its own expansion (C's rule), so `#define x x__y` terminates."""
+    if not macros: return text
+    word = re.compile(r'\b(%s)\b' % '|'.join(sorted(map(re.escape, macros), key=len, reverse=True)))
+    def one(t, hide):
+        out, i = [], 0
+        while True:
+            m = word.search(t, i)
+            if not m: out.append(t[i:]); break
+            name = m.group(1); params, body = macros[name]
+            out.append(t[i:m.start()])
+            if name in hide: out.append(name); i = m.end(); continue
+            if params is None:
+                out.append(' ' + one(body, hide | {name}) + ' '); i = m.end(); continue
+            k = m.end()
+            while k < len(t) and t[k] in ' \t\n': k += 1
+            if k >= len(t) or t[k] != '(':
+                out.append(name); i = m.end(); continue
+            j = _match_paren(t, k)
+            if j < 0: out.append(t[m.start():]); break
+            args, d, cur = [], 0, ''
+            for ch in t[k + 1:j]:
+                if ch == ',' and d == 0: args.append(cur); cur = ''; continue
+                d += (ch in '([') - (ch in ')]'); cur += ch
+            args.append(cur)
+            args = [one(a.strip(), hide) for a in args]
+            rep = body
+            if params:
+                rep = re.sub(r'\b(%s)\b' % '|'.join(map(re.escape, params)),
+                             lambda x: '(' + args[params.index(x.group(1))] + ')' if params.index(x.group(1)) < len(args) else x.group(1), body)
+            out.append(one(rep, hide | {name}))
+            i = j + 1
+        return ''.join(out)
+    for _ in range(limit):
+        new = one(text, frozenset())
+        if new == text: break
+        text = new
+    return text
+
+
+# rules that also run on the macro-expanded body: ones honest macros never produce. Not plus-zero / times-one (a gbi.h
+# style macro multiplies by a size argument that can be 1), bare-semicolon (`M(x);` after a braced macro), unused-local
+# or empty-block (macro-local temporaries, empty statement macros).
+THROUGH_MACROS = {"if-0", "empty-if", "empty-else", "volatile-local", "register", "self-assign", "comma-zero",
+                  "double-not", "array-of-one"}
+
+
+def hits(text, whole_body=None, macros=None, decls=""):
+    """[(rule, kind, detail)] for one function's source text. `macros` (file_macros: the file-level #defines in force
+    at the definition) are expanded and every hard rule runs on the expanded body too, so a trick hidden in a macro
+    counts like a written one (THROUGH_MACROS; 12-01: func_801CCA44's saved "match" repeats `#define Z if (0)
+    { func_80126944(); }` 22 times; func_8037BFB8's hides seven cast round trips in WORD7). `decls` (the definition's
+    header, old-style parameter declarations included) gives operand types to the cast-chain rule and is checked for
+    register (hard) and volatile (soft, volatile-param) parameters."""
     b = strip(whole_body if whole_body is not None else body_of(text))
+    out = _rules(b)
+    def add(rule, kind, detail): out.append((rule, kind, detail))
+    if macros:
+        eb = strip(expand(b, macros))
+        if eb != b:
+            have = {(r, d) for r, _, d in out}
+            for r, k, d in _rules(eb):
+                if k == "hard" and r in THROUGH_MACROS and (r, d) not in have: add(r, k, d + " (through a macro)")
+    hd = strip(decls)
+    # a volatile parameter steers like a volatile local, but 54 registered functions have one: soft until ruled on
+    if re.search(r'\bvolatile\b', hd): add("volatile-param", "soft", "volatile parameter")
+    if re.search(r'\bregister\b', hd): add("register", "hard", "register parameter")
+    seen = set()
+    for chain, why in cast_chains(b, hd) + (cast_chains(strip(expand(b, macros)), hd, same=3) if macros else []):
+        if why not in seen: seen.add(why); add("cast-chain", "hard", "%s: %s" % (why, chain))
+    return out
+
+
+def _rules(b):
+    """The pattern rules on one stripped body."""
     out = []
     def add(rule, kind, detail): out.append((rule, kind, detail))
     for m in re.finditer(r'\bif\s*\((?:[^()]|\([^()]*\))*\)\s*\{\s*\}(?!\s*else)', b): add("empty-if", "hard", m.group(0)[:60])
@@ -79,6 +306,10 @@ def hits(text, whole_body=None):
     for m in re.finditer(r'(?<![\w.>\]])(\w+)\s*=\s*\1\s*;', b): add("self-assign", "hard", m.group(0))
     for m in re.finditer(r'(?<![\w.>\]])(\w+)\s*=\s*\(\s*\1\s*=', b): add("self-assign", "hard", m.group(0))
     for m in re.finditer(r'[\w)\]]\s*\+\s*0(?![\w.])', b): add("plus-zero", "hard", m.group(0))
+    # 12-01: no-op bit operations (`x & 0` is always 0, `x | 0`, `x ^ 0`, shifts by 0 change nothing): codegen steering
+    for m in re.finditer(r'[\w)\]]\s*(?<![&|])([&|^]|<<|>>)\s*0(?![\w.xX])', b):
+        if m.group(1) in ('&', '|') and re.search(r'[&|]\s*$', b[:m.start(1)]): continue   # skip && / ||
+        add("bitop-zero", "hard", m.group(0))
     for m in re.finditer(r'[\w)\]]\s*\*\s*1(?![\w.])', b): add("times-one", "hard", m.group(0))
     for m in re.finditer(r'!!\s*[\w(]', b): add("double-not", "hard", m.group(0))
     # `(0, x)`: a comma expression that only burns a constant (not a call's first argument)
@@ -101,6 +332,32 @@ def hits(text, whole_body=None):
     return out
 
 
+def function_hits(text, fn):
+    """hits() for FN's definition in C text exactly as the gates read it (srcbuild add, blast's lander, rule_check's
+    audit): srcbuild.fn_body finds the definition, ANSI or old-style (`T f(a, b) T1 a; T2 b; {`, split over lines or
+    not), then its body is checked. None when the text has no definition of FN. Workers' honesty checks
+    (tools/swarm/run_one_oc.sh, run_one3.sh honest_ok) use this too: their own regex missed old-style definitions and
+    reported every such match as a "flagged trick" (12-01: func_8037E438, func_8037BFB8 blocked since 11-28)."""
+    cwd = os.getcwd()
+    if os.path.join(HH, "tools/hh") not in sys.path: sys.path.insert(0, os.path.join(HH, "tools/hh"))
+    try: import srcbuild            # chdirs to the repository on import
+    finally: os.chdir(cwd)
+    b = srcbuild.fn_body(text, fn)
+    if b is None: return None
+    return hits("", whole_body=body_of(b) if "{" in b else b, macros=macros_at(text, fn), decls=b.split("{", 1)[0])
+
+
+def macros_at(text, fn):
+    """file_macros in force where FN's definition starts in `text` (the whole text when it can't be located)."""
+    import srcbuild
+    at = None
+    for m in re.finditer(r'(?m)^.*\b%s\s*\(.*$' % re.escape(fn), text):
+        l = m.group(0)
+        d = srcbuild.DEFN.match(l) or srcbuild.KR_DEFN.match(l)
+        if d and d.group(1) == fn: at = m.start(); break
+    return file_macros(text, at)
+
+
 def main():
     os.chdir(HH); sys.path.insert(0, os.path.join(HH, "tools/hh"))
     import srcbuild
@@ -112,9 +369,7 @@ def main():
         if not cf: continue
         p = "src/%s/%s.c" % (seg, cf)
         if p not in srcs: srcs[p] = open(p).read() if os.path.exists(p) else ""
-        b = srcbuild.fn_body(srcs[p], fn)
-        if b is None: continue
-        h = hits("", whole_body=body_of(b) if '{' in b else b)
+        h = function_hits(srcs[p], fn)
         if not h: continue
         rows.append(dict(seg=seg, func=fn, hits=h))
         for r, k, _ in h:

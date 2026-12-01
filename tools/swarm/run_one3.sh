@@ -42,14 +42,11 @@ fi
 # HONEST=1 (honest-C repair, 11-19): a match counts only if the source passes the hard rules (tools/hh/rule_check.py);
 # otherwise the newest matching snapshot that does, else FAIL (the starting copy itself matches, tricks and all)
 honest_ok() { "$HH/.venv/bin/python" - "$1" "$FUNC" <<'PYEOF'
-import re, sys, os
+import sys, os
 sys.path.insert(0, os.environ["HH"] + "/tools/hh"); import rule_check as RC
-t = open(sys.argv[1]).read(); fn = sys.argv[2]
-m = re.search(r'(?m)^[^\n;#]*\b%s\s*\([^;{]*\)\s*\{' % re.escape(fn), t)
-if not m: sys.exit(1)
-i, d = m.end(), 1
-while i < len(t) and d: d += (t[i] == '{') - (t[i] == '}'); i += 1
-sys.exit(1 if [h for h in RC.hits("", whole_body=t[m.end():i - 1]) if h[1] == "hard"] else 0)
+# the definition as the gate finds it (srcbuild.fn_body: old-style K&R definitions too), 12-01
+h = RC.function_hits(open(sys.argv[1]).read(), sys.argv[2])
+sys.exit(1 if h is None or [x for x in h if x[1] == "hard"] else 0)
 PYEOF
 }
 if [ -n "$HONEST" ] && [ "$v" = MATCH ] && ! HH=$HH honest_ok attempt.c; then

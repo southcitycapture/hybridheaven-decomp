@@ -1,4 +1,8 @@
 #include "common.h"
+/* hh-bss-storage begin (tools/hh/bss_splits.json) */
+u8 D_80240730[0x28];
+u64 D_80240758;
+/* hh-bss-storage end */
 
 extern s8 D_801BCC21;
 
@@ -17,7 +21,21 @@ void func_8021B150(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8021B150/func_8021B1A8.s")
+extern u64 D_80240758;
+extern void func_800058DC(void *obj, void *fn);
+extern u64 func_80031190(void);
+void func_8021B200(s32 arg0, s32 arg1);
+extern void func_80126930(s32);
+extern void func_80020718(s32);
+u64 D_80240758;
+
+void func_8021B1A8(s32 arg0, s32 arg1) {
+    D_801BCC21 = 0;
+    D_80240758 = func_80031190();
+    func_80126930(1);
+    func_80020718(7);
+    func_800058DC((void *)arg0, func_8021B200);
+}
 
 #define func_8021B240 func_8021B240__func_8021B200
 
@@ -2155,4 +2173,3 @@ void func_8021D8B8(s32 arg0, s32 arg1) {
     *p0 = arg0;
     *p1 = arg1;
 }
-

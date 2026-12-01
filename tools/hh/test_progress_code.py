@@ -8,11 +8,18 @@ import unittest
 
 from elftools.elf.elffile import ELFFile
 
-from progress_code import source_units, target_source, unit_complete, c_only_source
+from progress_code import source_units, target_source, unit_complete, c_only_source, lib_symbol_names
 from progress_linked import same_function
 
 
 class CodeProgressTests(unittest.TestCase):
+    def test_library_weak_aliases_yield_to_the_sized_symbol(self):
+        # ultralib sinf.c: `#pragma weak fsin = __sinf`, `#pragma weak sinf = __sinf` (main/80029280)
+        syms = [('fsin', 0, 0, 'STB_WEAK'), ('__osSpRawStartDma', 448, 132, 'STB_GLOBAL'), ('__sinf', 0, 448, 'STB_GLOBAL'),
+                ('sinf', 0, 0, 'STB_WEAK')]
+        self.assertEqual(lib_symbol_names(syms), {0: '__sinf', 448: '__osSpRawStartDma'})
+        self.assertEqual(lib_symbol_names([('a', 0, 8, 'STB_GLOBAL')]), {0: 'a'})
+
     def test_linked_c_credit_requires_original_address_and_bytes(self):
         target = b'\x03\xe0\x00\x08' + b'\0' * 12
         expected = (0, 8, 0x80000008)

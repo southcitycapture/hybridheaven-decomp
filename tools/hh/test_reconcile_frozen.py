@@ -418,6 +418,123 @@ extern int D_80000008;
                                         'u64 D_80000010 = 0;\nvoid func_80000000(void) { D_80000010 = 0; }\n')
         self.assertIn('D_80000010', private)
 
+    def test_landing_function_own_readonly_leaves_the_kept_twin(self):
+        # file025 func_801C9E80: its kept block also carried the late float of a C neighbour; once it lands, the twin
+        # must hold only that float (its own jump table comes from its C switch), so the twin can become C data
+        block_text = ('.section .late_rodata\nnonmatching jtbl_80000020\ndlabel jtbl_80000020\n'
+                      '/* 20 80000020 80000004 */ .word .L80000004\nenddlabel jtbl_80000020\n'
+                      '.section .late_rodata\nnonmatching D_80000024\ndlabel D_80000024\n'
+                      '/* 24 80000024 3C23D70A */ .float 0.01\nenddlabel D_80000024\n'
+                      '.section .text\nglabel func_80000000\n/* 0 80000000 00000000 */ nop\n')
+        own = '.section .late_rodata\ndlabel jtbl_80000020\n.section .text\nglabel func_80000000\n'
+        written = {}
+        class Sink(io.StringIO):
+            def __init__(self, path): super().__init__(); self.path = path
+            def close(self): written[self.path] = self.getvalue(); super().close()
+        def fake_open(path, mode='r', *a):
+            return Sink(path) if 'w' in mode else io.StringIO(block_text)
+        with patch.object(R, 'open', side_effect=fake_open, create=True), \
+             patch.object(R.kept_blocks, 'rebuild'), \
+             patch.object(R.os.path, 'exists', return_value=True), \
+             patch.object(S, '_rd', return_value=own):
+            kept = R.merged_paths('asm/nonmatchings/test/file/_mrg_test.s')
+            landed = R.merged_paths('asm/nonmatchings/test/file/_mrg_test.s', 'func_80000000')
+        twins = sorted(written.values(), key=len)
+        self.assertEqual(len(kept), 2); self.assertEqual(len(landed), 2)
+        self.assertNotIn('jtbl_80000020', twins[0])
+        self.assertIn('D_80000024', twins[0])
+        self.assertIn('jtbl_80000020', twins[1])
+
+    def test_earlier_reference_gets_an_old_style_declaration(self):
+        # file057 func_803596BC / file008 func_801359C0: a neighbour takes the address before the definition, with a
+        # declaration of another type; the definition's head names types the file defines only later
+        lines = ['extern u8 func_80000010[];', 'void func_80000000(void) { use(func_80000010); }',
+                 '#pragma GLOBAL_ASM("asm/nonmatchings/test/file/func_80000010.s")']
+        snippet = 'void func_80000010(Later *arg0, void *arg1) {\n}\n'
+        fixes = dict(R.own_decl_fixes(lines, 'func_80000010', snippet, 2))
+        self.assertEqual(fixes['kr-decl'][0], 'extern void func_80000010();')
+        self.assertEqual(fixes['fix-decl'][0], 'extern void func_80000010(Later *arg0, void *arg1);')
+
+    def test_macro_defined_after_a_type_is_not_its_dependency(self):
+        # file057 func_8035E89C: a neighbour's `#define b31 u30.w.b31` follows the struct whose bit-field is b31
+        context = ('typedef struct Entry { unsigned b31 : 1; } Entry;\n'
+                   'void func_80000004(void);\n#define b31 u30.w.b31\n')
+        text = self.dependencies('#include "context.h"\nvoid func_80000000(Entry *e) { use(e); }', context)
+        self.assertIn('typedef struct Entry', text)
+        self.assertNotIn('#define b31', text)
+        # a snippet that uses the macro itself still gets it, after the type (as in context.h)
+        text = self.dependencies('#include "context.h"\nvoid func_80000000(Entry *e) { e->b31 = 1; }', context)
+        self.assertLess(text.index('typedef struct Entry'), text.index('#define b31'))
+
+    def test_snippet_data_definition_is_not_imported_from_context(self):
+        # file009 func_801C2580 defines D_801E0B10 itself; context.h declares it as another type
+        text = self.dependencies('#include "context.h"\nT D_80000010[1] = { { 0 } };\n'
+                                 'void func_80000000(void) { D_80000010[0].x = 1; }',
+                                 'struct S { int a; };\nextern struct S D_80000010;\n')
+        self.assertNotIn('extern struct S D_80000010', text)
+        self.assertEqual(R.data_definitions('T D_80000010[1] = { { 0 } };\nu64 D_80000020, D_80000028;\n'
+                                            'extern u64 D_80000030;\nvoid f(void) {\n s32 D_80000040;\n}\n'),
+                         {'D_80000010', 'D_80000020', 'D_80000028'})
+
+    def test_definition_a_later_neighbour_declares_stays_private_without_that_declaration(self):
+        sc = R.Scan('#pragma GLOBAL_ASM("x.s")\nstruct S { int a; };\nextern struct S D_80000010;\n')
+        snippet = 'T D_80000010[1] = { { 0 } };\nvoid func_80000000(void) { D_80000010[0].x = 1; }\n'
+        with patch.object(S, 'late_literals', side_effect=lambda p, t: t), \
+             patch.object(S, 'kept_rodata_block', return_value=None), \
+             patch.object(S, 'missing_decls', return_value=[]):
+            body, private = R.body_for('test', 'file', 'func_80000000', snippet, sc, 0, 'isolate')
+        self.assertIn('D_80000010', private)
+        self.assertNotIn('extern struct S D_80000010;', body)
+        self.assertNotIn('struct S { int a; };', body)
+
+    def test_storage_after_a_function_lands_right_after_its_entry(self):
+        import bss_layout
+        lines = bss_layout.after_lines('func_80000010', 'u8 D_80000048[0x18];')
+        asm = ('#include "common.h"\nextern u8 D_80000048[];\nvoid func_80000000(void) { use(D_80000048); }\n'
+               '#pragma GLOBAL_ASM("asm/nonmatchings/fx/80000000/func_80000010.s")\nvoid func_80000020(void) {}\n')
+        out = R.adopt_after(asm, 'fx', '80000000', 'func_80000010', lines)
+        self.assertLess(out.index('func_80000010.s'), out.index('u8 D_80000048[0x18];'))
+        self.assertLess(out.index('u8 D_80000048[0x18];'), out.index('void func_80000020'))
+        # the earlier declaration of another type keeps its own symbol up to the definition
+        self.assertLess(out.index('#define D_80000048 D_80000048__unit'), out.index('extern u8 D_80000048[];'))
+        self.assertLess(out.index('#undef D_80000048'), out.index('u8 D_80000048[0x18];'))
+        self.assertEqual(R.adopt_after(out, 'fx', '80000000', 'func_80000010', lines), out)
+        c = ('#define func_X func_X__merge\n#include "common.h"\nvoid func_80000010(void) {\n    static s32 n;\n}\n'
+             'void func_80000020(void) {}\n')
+        out = R.adopt_after(c, 'fx', '80000000', 'func_80000010', lines)
+        self.assertLess(out.index('static s32 n;'), out.index('u8 D_80000048[0x18];'))
+        self.assertLess(out.index('u8 D_80000048[0x18];'), out.index('void func_80000020'))
+        self.assertIsNone(bss_layout.after_problem(out, 'func_80000010', 'u8 D_80000048[0x18];'))
+        with self.assertRaises(ValueError):
+            R.adopt_after(c, 'fx', '80000000', 'func_80000030', lines)
+
+    def test_render_places_storage_after_its_function_c_or_asm(self):
+        ents = [('func_80000000', 'a.s', 0, 8, 0x80000000), ('func_80000010', 'b.s', 8, 8, 0x80000008),
+                ('func_80000020', 'c.s', 16, 8, 0x80000010)]
+        snips = {'func_80000010': 'void func_80000010(void) {\n    static s32 n;\n}\n'}
+        with patch.object(S, 'entries', return_value=ents), \
+             patch.object(S, 'rodata_blocks', return_value=[]), \
+             patch.object(S, 'late_orphans', return_value={}), \
+             patch.object(S, 'early_lates', return_value=set()), \
+             patch.object(S, 'late_literals', side_effect=lambda p, t: t), \
+             patch.object(S, 'kept_rodata_block', return_value=None), \
+             patch.object(S, 'missing_decls', return_value=[]), \
+             patch.object(S, 'is_stub', return_value=False), \
+             patch.object(S, 'asm_weights', return_value=(10, 0)), \
+             patch.object(S, 'merged_block', side_effect=lambda seg, cf, paths: '+'.join(paths)), \
+             patch.dict(S.BSS_AFTER, {('fx', '80000000'): {'func_80000010': 'u8 D_80000048[8];',
+                                                           'func_80000020': 'u8 D_80000050[8];'}}):
+            text, _ = S.render('fx', '80000000', snips)
+        order = [text.index(x) for x in ('GLOBAL_ASM("a.s")', 'static s32 n;', 'u8 D_80000048[8];',
+                                         'GLOBAL_ASM("c.s")', 'u8 D_80000050[8];')]
+        self.assertEqual(order, sorted(order))
+
+    def test_unit_storage_goes_after_the_include_even_behind_frozen_aliases(self):
+        text = '#define func_X func_X__merge_frozen\n#include "common.h"\nextern s32 D_80000040;\n'
+        out = R.adopt_storage(text, 'u8 D_80000040[8];', ['/* b */', 'u8 D_80000040[8];', '/* e */'])
+        self.assertTrue(out.startswith('#define func_X func_X__merge_frozen\n#include "common.h"\n/* b */'))
+        self.assertIn('#define D_80000040 D_80000040__unit', out)
+
     def test_hoist_drops_redeclarations_of_names_the_file_already_declares(self):
         body = ['extern f32 D_80000010;', 'extern s32 D_80000020;', 'u64 D_80000030;',
                 'void func_80000000(void) {', '    D_80000020 = D_80000010;', '}']

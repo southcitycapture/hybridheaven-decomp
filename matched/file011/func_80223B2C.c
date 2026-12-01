@@ -1,4 +1,5 @@
 #include "common.h"
+#include "common.h"
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -8,7 +9,6 @@ typedef struct func_80225664_Struct {
     u8 pad14[0x30 - 0x14];
     s32 unk30;
 } func_80225664_Struct;
-
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f64 D_8023EF70;
@@ -46,14 +46,13 @@ struct func_80223B2C_Out *arg1;
 struct func_80223B2C_V arg2;
 struct func_80223B2C_V arg3;
 {
-    s32 pad;
+    func_80225664_Struct *v;
     struct func_80223B2C_Mid *sp20;
     f32 sp1C;
     f32 fv0;
     f32 fv1;
     f32 fa0;
     f64 k;
-    func_80225664_Struct *v;
 
     sp20 = arg0->unk24->unk2C;
     sp1C = func_8001EAD0(sp20->unk12);

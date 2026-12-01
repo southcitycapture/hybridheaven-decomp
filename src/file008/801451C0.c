@@ -1587,40 +1587,63 @@ s32 func_8000C3B0(void *);                          /* extern */
 #define func_80147370 func_80147370__decl831
 s32 func_80147370(void *, s32, s32, s32, s32);      /* extern */
 
-void func_80147450(struct func_80147450_Top *arg0)
 #undef func_80147370
+#define func_80147370 func_80147370__func_80147450
+void func_80147370(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
+
+
+struct func_80147450_StructSub {
+    u8 pad0[0x24];
+    s32 unk24;
+    u8 pad1[8];
+    s32 unk30;
+};
+struct func_80147450_StructObj {
+    u8 pad0[0x10];
+    struct func_80147450_StructObj *next;
+    u8 pad1[0x18];
+    struct func_80147450_StructSub *sub;
+};
+struct func_80147450_StructFlags {
+    u8 pad[4];
+    s32 *values;
+};
+struct func_80147450_StructTop {
+    u8 pad0[0x24];
+    struct func_80147450_StructObj *first;
+    u8 pad1[0x34];
+    struct func_80147450_StructFlags *flags;
+};
+
+void func_80147450(struct func_80147450_StructTop *arg0)
 {
-  struct func_80147450_Obj *var_s0;
-  struct func_80147450_Flags *temp_v0;
-  s32 *temp_s2;
-  u32 var_s1;
-  var_s0 = arg0->unk24;
-  var_s1 = 0;
-  temp_v0 = arg0->unk5C;
-  temp_s2 = temp_v0->unk4;
-  if (var_s0 != 0)
-  {
-    do
-    {
-      if (temp_s2[var_s1] >= 0)
-      {
-        var_s0->unk2C->unk24 = D_801BEC98[var_s1];
-        if (1 == (var_s1 ^ 0))
-        {
-          var_s0->unk2C->unk30 = func_8000C3B0(var_s0) | 0x40000000;
-        }
-        else
-        {
-          var_s0->unk2C->unk30 = func_8000C3B0(var_s0);
-        }
-      }
-      var_s0 = var_s0->unk10;
-      var_s1 = (var_s1 + 1) & 0xFF;
+    struct func_80147450_StructObj *obj;
+    struct func_80147450_StructFlags *flags;
+    s32 *values;
+    u8 index;
+
+    obj = arg0->first;
+    index = 0;
+    flags = arg0->flags;
+    values = flags->values;
+    if (obj != NULL) {
+        do {
+            if (values[index] >= 0) {
+                obj->sub->unk24 = D_801BEC98[index];
+                if (1 == index) {
+                    obj->sub->unk30 = func_8000C3B0(obj) | 0x40000000;
+                } else {
+                    obj->sub->unk30 = func_8000C3B0(obj);
+                }
+            }
+            obj = obj->next;
+            index++;
+        } while (obj != NULL);
     }
-    while (var_s0 != 0);
-  }
-  func_80147370(arg0, 0xFF, 0xFF, 0xFF, 0xFF);
+    func_80147370(arg0, 0xFF, 0xFF, 0xFF, 0xFF);
 }
+#undef func_80147370
+#define func_80147370 func_80147370__decl831
 
 
 struct func_8014753C_Inner {

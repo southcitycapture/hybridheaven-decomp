@@ -169,11 +169,11 @@ void func_801C7BE4(void) {
     func_801C0D04(3, 0x20F1);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C78C0/D_801DD250.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C78C0/D_801DD278.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C78C0/D_801DD2A0.s")
+
+
+
 
 #define func_801C8AB8 func_801C8AB8__func_801C7C08
 
@@ -1585,6 +1585,7 @@ typedef struct func_801C9C48_Struct0 {
 
 extern u8 D_801D8FA0[];
 extern u8 D_801DA818[];
+#define func_801C9E80 func_801C9E80__decl1587
 extern u8 func_801C9E80[];
 
 void func_801C9C48(func_801C9C48_Struct0 *arg0, func_801C9C48_Struct1 **arg1) {
@@ -1620,9 +1621,85 @@ void func_801C9C48(func_801C9C48_Struct0 *arg0, func_801C9C48_Struct1 **arg1) {
     (*arg1)->unk30->unk30 = (u32)D_801D8FA0 | 0x40000000;
     func_800058DC((s32)arg0, (void (*)(void))func_801C9E80);
 }
+#undef func_801C9E80
 
-/* hh-block asm/nonmatchings/file025/801C78C0/_mrg_keep_a65150123a633292.s {"functions":["func_801C9E80"],"rodata":[[".late_rodata","asm/nonmatchings/file025/801C78C0/func_801C9E80.s","jtbl_801DD2E0"],[".late_rodata","asm/nonmatchings/file025/801C78C0/func_801CAE5C.s","D_801DD2F8"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C78C0/_mrg_keep_a65150123a633292.s")
+
+#define D_801DA674 D_801DA674__func_801C9E80
+#define D_801DA828 D_801DA828__func_801C9E80
+#define D_801DA834 D_801DA834__func_801C9E80
+
+
+typedef struct {
+    u8 pad0[0xB0];
+    u8 bytes[4];
+} func_801C9E80_Struct;
+
+typedef struct {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad23[0x30 - 0x23];
+    u8 *unk30;
+} func_801C9E80_Struct2;
+
+extern s32 *D_801DA674[];
+extern s32 D_801DA828[];
+extern s32 D_801DA834[];
+
+void func_801C9E80(func_801C9E80_Struct *object, func_801C9E80_Struct2 **arg1) {
+    func_801C9E80_Struct *arg0 = object;
+    s32 *var_v0;
+    u32 temp_t0;
+    u8 *state = arg0->bytes;
+    s32 temp_a3;
+    u8 frame;
+    s32 **scripts = D_801DA674;
+    u8 b0;
+    u8 b1;
+    s32 b2;
+
+    b0 = state[0];
+    b1 = state[1];
+    b2 = state[2];
+    frame = state[3]++;
+    temp_a3 = frame;
+    temp_t0 = scripts[b1][temp_a3];
+    if (!b2) {
+        var_v0 = D_801DA828;
+    } else {
+        var_v0 = D_801DA834;
+    }
+    switch (temp_t0) {
+    case 0:
+        (*arg1)->unk22 = 1;
+        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[0]);
+        break;
+    case 1:
+        (*arg1)->unk22 = 1;
+        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[1]);
+        break;
+    case 2:
+        (*arg1)->unk22 = 1;
+        func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, b2 = 0x43C, var_v0[2]);
+        break;
+    case 3:
+        (*arg1)->unk22 = 0;
+        break;
+    case 4:
+        b0 = state[0];
+        D_801E0550[b0] = 0;
+        break;
+    case 5:
+        state[3] = 0;
+        break;
+    }
+    b0 = state[0];
+    if (D_801E0550[b0] == 0) {
+        func_80005700((s32)arg0);
+    }
+}
+#undef D_801DA674
+#undef D_801DA828
+#undef D_801DA834
 
 #define func_801CA1EC func_801CA1EC__func_801C9FF0
 
@@ -2828,7 +2905,7 @@ void func_801CAE5C(func_801C7D0C_Struct *arg0, func_801CA628_Outer **arg1)
   func_80005E44((s32) arg0, D_801DA9E0);
   func_80006214((s32) arg0);
   func_8012C89C(arg0, 0, 0x373, 1);
-  k = D_801DD2F8;
+  k = (0.009999999776482582f);
   (*arg1)->unk30->unk30 = ((s32) D_801D9F00) | 0x40000000;
   (*arg1)->unk30->unk4 = arg0->unk90;
   (*arg1)->unk30->unk8 = arg0->unkA0;
@@ -3697,4 +3774,25 @@ void func_801CBFE8(func_801CBFE8_StructArg *arg0, func_801CBC50_Outer **arg1) {
 
 #undef func_801CB048
 /* Readonly constants retained after the last ASM donor became C. */
-static const f64 D_801DD2C0__rodata[] = {1000000.0};
+/* Readonly constants retained after the last ASM donor became C. */
+
+static const unsigned char rodata_801C78C0[] = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
+    0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03,
+    0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05,
+    0x41, 0x2E, 0x84, 0x80, 0x00, 0x00, 0x00, 0x00,
+};
+/* hh-owned-pool func_801C83BC 801DD2C8 801DD2CC */
+/* hh-owned-pool func_801C851C 801DD2CC 801DD2D0 */
+/* hh-owned-pool func_801C8D28 801DD2D0 801DD2DC */
+/* hh-owned-pool func_801C98B0 801DD2DC 801DD2E0 */
+/* hh-owned-pool func_801C9E80 801DD2E0 801DD2F8 */
+/* hh-owned-pool func_801CAE5C 801DD2F8 801DD2FC */
+/* hh-owned-pool func_801CB22C 801DD2FC 801DD300 */
+/* hh-owned-pool func_801CB450 801DD300 801DD304 */
+/* hh-owned-pool func_801CB5E4 801DD304 801DD308 */
+/* hh-owned-pool func_801CB85C 801DD308 801DD30C */

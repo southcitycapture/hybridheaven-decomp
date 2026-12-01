@@ -4,7 +4,12 @@
 
 Prints MATCH, or a score (matching words / total) and the first differences.
 Relocated fields (jal targets, %hi/%lo immediates) are ignored in the comparison,
-since the linker fills those in."""
+since the linker fills those in.
+
+The function is compiled as its real unit would see it (12-01): when the original unit takes its address before as1
+reaches the definition (an earlier function forms it, or a table the unit owns holds it: unit_refs), a stand-in for
+that reference is added to a temporary copy, since as1 schedules such a function differently; workers' own stand-ins
+are dropped either way. Nothing is added to the attempt itself (--alone: compile it exactly as written)."""
 import argparse, os, re, subprocess, sys, tempfile, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from elftools.elf.elffile import ELFFile
@@ -204,8 +209,13 @@ def main():
     ap.add_argument("--metrics-out", help="also write JSON {positional, aligned, shape} to this file (shape: register- and "
                     "address-blind aligned similarity, diagnose.shape_similarity; all 1.0 on MATCH)")
     ap.add_argument("--diagnose", action="store_true", help="after a non-match, print an aligned verdict and frame map (tools/hh/diagnose.py)")
+    ap.add_argument("--alone", action="store_true", help="diagnostics only: compile the file exactly as written (no "
+                    "stand-in for the unit's earlier reference to the function's address, worker stand-ins kept)")
     a = ap.parse_args()
     r = _main(a)
+    if a.v and _NOTES:
+        print("(the real unit takes this function's address before its definition (%s): checked with a stand-in for it, "
+              "tools/hh/try_func.py unit_refs)" % " and ".join("an earlier function" if n == "text" else "a table it owns" for n in _NOTES))
     if a.diagnose and r != 0 and _LAST:
         import diagnose
         for line in diagnose.diagnose(_LAST[0], _LAST[1], _LAST[2] if len(_LAST) > 2 else 0): print(line)
@@ -223,13 +233,101 @@ def main():
     if a.aligned_out and _LAST: open(a.aligned_out, "w").write("%d\n" % (1000 if r == 0 else min(999, int(1000 * aligned(*_LAST[:2])))))
     return r
 
+ASM_LINE = re.compile(r"^\s*/\* [0-9A-F]+ ([0-9A-F]{8})(?: [0-9A-F]{8})? \*/\s*(\.?\w+)\s*(.*)$")
+
+def unit_refs(name, asm, vram, root=HH):
+    """How the original translation unit holding `name` (the C file its asm lives in, asm/nonmatchings/SEG/FILE/)
+    takes its address before as1 reaches the definition: a set of "text" (an instruction of an earlier function in the
+    unit forms the address, `%hi/%lo(NAME)`) and "data" (a table the unit owns holds it: `.word NAME` in the unit's
+    .rodata, or in the .data span the unit owns per tools/hh/data_splits.json). A call (`jal NAME`) is not a reference.
+
+    IDO's as1 schedules a function whose address the unit took earlier differently (file057 func_80368374, Fable's
+    11-30 study: file008 func_801243DC matches only with one), and the standalone check compiles the function alone,
+    so it has to reproduce exactly what the unit has: nothing more (a worker's own stand-in is dropped, add_unit_refs)."""
+    kinds = set()
+    word = re.compile(r"(?:%%(?:hi|lo)\(|\.word\s+)%s\b" % re.escape(name))
+    unit_dir = os.path.dirname(asm)
+    for p in sorted(glob.glob(os.path.join(unit_dir, "*.s"))):
+        text = open(p, errors="replace").read()
+        if name not in text: continue
+        sect = ".text"
+        for l in text.splitlines():
+            if l.startswith(".section"): sect = l.split()[1].rstrip(","); continue
+            m = ASM_LINE.match(l)
+            if not m or not word.search(m.group(2) + " " + m.group(3)): continue
+            if sect == ".text":
+                if m.group(2) != ".word" and int(m.group(1), 16) < vram: kinds.add("text")
+            else: kinds.add("data")
+    parts = os.path.relpath(unit_dir, os.path.join(root, "asm/nonmatchings")).split(os.sep)
+    if len(parts) == 2 and "data" not in kinds:
+        import data_layout
+        span = data_layout.owners(os.path.join(root, data_layout.SPLITS)).get(tuple(parts))
+        if span:
+            lo, hi = span[0], span[0] + span[1]
+            for p in glob.glob(os.path.join(root, "asm/data", "**", parts[0], "*.s"), recursive=True):
+                text = open(p, errors="replace").read()
+                if name not in text: continue
+                for l in text.splitlines():
+                    m = ASM_LINE.match(l)
+                    if m and m.group(2) == ".word" and re.match(r"%s\b" % re.escape(name), m.group(3)) and lo <= int(m.group(1), 16) < hi:
+                        kinds.add("data")
+    return kinds
+
+STANDIN_NOTE = "/* try_func stand-in (not source): the real unit takes %s's address %s */"
+
+def add_unit_refs(text, name, kinds):
+    """`text` compiled as the real unit would see `name`: worker stand-ins (reconcile_frozen.drop_standins, the
+    NAME_<suffix> definitions that only take NAME's address) removed, then one stand-in per kind in `kinds`
+    (unit_refs) added: "text" a function just before the definition returning NAME's address, "data" a table at the
+    end holding it. Both are named NAME_standin_* so drop_standins strips them if one is ever copied into a snippet.
+    Only the checker's temporary copy is changed; returns (text, [notes])."""
+    cwd = os.getcwd()
+    try: import srcbuild, reconcile_frozen      # both chdir to the repository root on import
+    finally: os.chdir(cwd)
+    text = reconcile_frozen.drop_standins(text, name)
+    notes = []
+    if not kinds: return text, notes
+    lines = text.splitlines()
+    at = next((i for i, l in enumerate(lines) if (srcbuild.DEFN.match(l) or srcbuild.KR_DEFN.match(l))
+               and (srcbuild.DEFN.match(l) or srcbuild.KR_DEFN.match(l)).group(1) == name), None)
+    if at is None: return text, notes
+    if "text" in kinds:
+        head = srcbuild.definition_header(lines, at)
+        decl = head[0] if head else lines[at][:lines[at].index("(")].rstrip() + "()"     # old-style: no prototype
+        # the declaration inside the stand-in, so drop_standins takes all of it (a static function: at file scope)
+        static = re.match(r"\s*static\b", decl)
+        lines[at:at] = ([decl + ";"] if static else []) + [STANDIN_NOTE % (name, "in an earlier function"),
+                        "void *%s_standin_text(void) {" % name] + ([] if static else ["    " + decl + ";"]) + [
+                        "    return (void *)%s;" % name, "}"]
+        notes.append("text")
+    if "data" in kinds:
+        lines += [STANDIN_NOTE % (name, "in a table it owns"), "void *%s_standin_data[] = { (void *)%s };" % (name, name)]
+        notes.append("data")
+    return "\n".join(lines) + "\n", notes
+
 _LAST = []
+_NOTES = []
 def _main(a):
     off, size, vram, asm = find_func(a.func, a.asm, a.seg)
     img = open(IMG, "rb").read(); orig = img[off:off + size]
     ro_start = asm_rodata_start(asm); ro_ok = True
     with tempfile.TemporaryDirectory() as td:
-        o = os.path.join(td, "f.o"); compile_c(a.src, a.cc, a.opt, o)
+        src = a.src
+        kinds = set() if a.alone else unit_refs(a.func, asm, vram)
+        original = open(a.src, errors="replace").read()
+        staged, notes = add_unit_refs(original, a.func, kinds) if not a.alone else (original, [])
+        extra = ""
+        if staged != original:
+            # next to the attempt, so `#include "context.h"` and friends resolve as before (else: in td, with -I there)
+            try: fd, src = tempfile.mkstemp(suffix=".c", prefix=".try_func_", dir=os.path.dirname(os.path.abspath(a.src)))
+            except OSError:
+                fd, src = tempfile.mkstemp(suffix=".c", dir=td); extra = " -I " + os.path.dirname(os.path.abspath(a.src))
+            with os.fdopen(fd, "w") as fh: fh.write(staged)
+        _NOTES[:] = notes
+        try:
+            o = os.path.join(td, "f.o"); compile_c(src, a.cc, a.opt + extra, o)
+        finally:
+            if src != a.src: os.unlink(src)
         mine, rel = func_bytes(o, a.func)
         if obj_rodata_size(o) and ro_start is not None:
             got = linked_func_bytes(o, a.func, vram, rodata=ro_start, want_rodata=True)

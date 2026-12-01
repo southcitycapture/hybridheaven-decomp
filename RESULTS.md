@@ -1,8 +1,8 @@
 # Research results
 
-Progress as of 2026-12-01: **97.93% of the code** (15854 of 15940 functions, including duplicates).
+Progress as of 2026-12-01: **98.61% of the code** (15872 of 15940 functions, including duplicates).
 
-**27000 model runs, $9537.88 API-equivalent in total** (local and cloud). Of the **15714 functions now in C**, **7574 were matched by AI workers** (≈ $1.259 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 240 came from decomp-permuter and 320 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27077 model runs, $9548.61 API-equivalent in total** (local and cloud). Of the **15733 functions now in C**, **7593 were matched by AI workers** (≈ $1.258 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 241 came from decomp-permuter and 319 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -823,7 +823,6 @@ Progress as of 2026-12-01: **97.93% of the code** (15854 of 15940 functions, inc
 | `unify_loop0492` | unify_loop0492 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0493` | unify_loop0493 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0494` | unify_loop0494 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
-| `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 246 | 147 | 60% | $123.41 | $0.840 |  |
 | `blastOpusRelay` | blastOpusRelay | opus-5-5 | 64 | 9 | 14% | $199.38 | $22.153 |  |
 | `unify_loop0495` | unify_loop0495 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0496` | unify_loop0496 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
@@ -859,8 +858,6 @@ Progress as of 2026-12-01: **97.93% of the code** (15854 of 15940 functions, inc
 | `unify_loop0521` | unify_loop0521 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0522` | unify_loop0522 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0523` | unify_loop0523 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
-| `blastAstraMid` | blastAstraMid | openai/gpt-6.2-astra | 32 | 3 | 9% | $0.00 | – |  |
-| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 146 | 12 | 8% | $0.00 | – |  |
 | `unify_loop0524` | unify_loop0524 | unify (no model) | 7 | 0 | 0% | $0.00 | – |  |
 | `blastLand19` | blastLand19 | openai/gpt-6.2-astra | 1 | 1 | 100% | $0.00 | – |  |
 | `unify_loop0525` | unify_loop0525 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
@@ -883,5 +880,23 @@ Progress as of 2026-12-01: **97.93% of the code** (15854 of 15940 functions, inc
 | `blastLand20` | blastLand20 | fable-5-2 | 2 | 2 | 100% | $34.21 | $17.106 |  |
 | `unify_loop0542` | unify_loop0542 | unify (no model) | 9 | 0 | 0% | $0.00 | – |  |
 | `blastFableRelay` | blastFableRelay | fable-5-2 | 29 | 10 | 34% | $359.65 | $35.965 |  |
+| `opusAs1land` | opusAs1land | fable-5-2 | 1 | 1 | 100% | $0.00 | – |  |
+| `opusAs1landHit` | opusAs1landHit | fable-5-2 | 1 | 1 | 100% | $0.00 | – |  |
+| `unify_loop0543` | unify_loop0543 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `opusHoldouts1` | opusHoldouts1 | opus-5-5 | 3 | 3 | 100% | $0.00 | – |  |
+| `opusHoldouts2` | opusHoldouts2 | opus-5-5 | 1 | 1 | 100% | $0.00 | – |  |
+| `opusHoldouts5` | opusHoldouts5 | opus-5-5 | 1 | 1 | 100% | $0.00 | – |  |
+| `opusHoldouts6` | opusHoldouts6 | opus-5-5 | 2 | 2 | 100% | $0.00 | – |  |
+| `sonnetRepair3` | sonnetRepair3 | sonnet-5-5 | 17 | 16 | 94% | $5.33 | $0.333 |  |
+| `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 263 | 163 | 62% | $128.81 | $0.790 |  |
+| `unify_loop0544` | unify_loop0544 | unify (no model) | 8 | 0 | 0% | $0.00 | – |  |
+| `opusPlace2a` | opusPlace2a | opus-5-5 | 4 | 4 | 100% | $0.00 | – |  |
+| `opusPlace2b` | opusPlace2b | opus-5-5 | 2 | 2 | 100% | $0.00 | – |  |
+| `opusPlace2c` | opusPlace2c | opus-5-5 | 2 | 2 | 100% | $0.00 | – |  |
+| `unify_loop0545` | unify_loop0545 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `blastAstraWalls` | blastAstraWalls | openai/gpt-6.2-astra | 4 | 1 | 25% | $0.00 | – |  |
+| `blastAstraMid` | blastAstraMid | openai/gpt-6.2-astra | 40 | 4 | 10% | $0.00 | – |  |
+| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 158 | 19 | 12% | $0.00 | – |  |
+| `blastLand21` | blastLand21 | openai/gpt-6.2-astra | 2 | 2 | 100% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.

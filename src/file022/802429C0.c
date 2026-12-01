@@ -111,14 +111,16 @@ extern f32 D_80252690;
 
 #define func_8012C6B4 func_8012C6B4__func_80242C38
 extern s32 func_8012C6B4();
+#undef func_8012C6B4
+#define func_8012C6B4 func_8012C6B4__func_80242C38_c7b13904
+extern s32 func_8012C6B4();
 void func_80242C38(arg0) u16 arg0; {
-    u8 pad[8];
+    u16 temp_a0;
+    s32 temp_s0;
     s32 sp74;
     s32 sp70;
     s32 sp6C;
     s32 sp68;
-    u16 temp_a0;
-    s32 temp_s0;
 
     temp_a0 = arg0;
     if (temp_a0 >= 0x12D) {
@@ -152,6 +154,8 @@ void func_80242C38(arg0) u16 arg0; {
         func_80129FB8((f32) (((f64) (sp74 - 0x1F4) / 10.0) + (245.0)), (-7.5e+02f), (f32) ((f64) (temp_s0 - 0x1F4) / 10.0), 0.0f, 1.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xFF, -1, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 1.0), 0xA, 0);
     }
 }
+#undef func_8012C6B4
+#define func_8012C6B4 func_8012C6B4__func_80242C38
 #undef func_8012C6B4
 
 

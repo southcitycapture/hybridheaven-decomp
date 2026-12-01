@@ -1,4 +1,6 @@
 {
+  "main/80001060": {"span": ["0x80037730", "0x40"], "storage": "tools/hh/data_storage/main/80001060.c"},
+  "file008/8010DCF0": {"span": ["0x80163740", "0x10"], "function": "func_8010DD4C"},
   "file008/8010F6E0": {"span": ["0x801638A0", "0xE0"], "function": "func_8010FABC"},
   "file014/80242890": {"span": ["0x80248480", "0x20"], "function": "func_80242A90"},
   "file025/801C0A30": {"span": ["0x801D8D80", "0x30"], "storage": "tools/hh/data_storage/file025/801C0A30.c"},

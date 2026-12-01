@@ -1,4 +1,5 @@
 #include "common.h"
+#include "common.h"
 extern u8 D_801BBBF0[];
 extern int D_8021AFC8;
 s32 func_800058DC(void *arg0, void *arg1);
@@ -86,10 +87,10 @@ typedef struct func_801EBCC4_StructArg0 {
 #define HH_ANIM (*(func_801E74DC_Sub *)anim)
 #define HH_BYTE (*(u8 *)&D_8021AFC8)
 
-void func_801EBCC4(arg0, arg1, arg2, arg3)
+void func_801EBCC4(arg0, arg1, charData, arg3)
 func_801EBCC4_StructArg0 *arg0;
 s32 arg1;
-func_801EBCC4_StructArg2 *arg2;
+func_801EBCC4_StructArg2 *charData;
 s32 arg3;
 {
     u8 mode;
@@ -97,18 +98,18 @@ s32 arg3;
     f32 y;
     s32 result;
     func_801EBCC4_StructPos *pos;
-    register func_801EBCC4_StructAnim *anim;
+    func_801EBCC4_StructAnim *anim;
     f32 vec[3];
     f32 dx, dz;
     s16 saveAngle;
     f32 oldX, oldZ;
 
-    anim = (func_801EBCC4_StructAnim *)((s32)arg2 + 0x1C);
+    anim = (func_801EBCC4_StructAnim *)((s32)charData + 0x1C);
     pos = HH_POS;
     saved.x = pos->x;
     saved.y = pos->y;
     saved.z = pos->z;
-    result = func_80010550(arg1, arg2);
+    result = func_80010550(arg1, charData);
     mode = *((u8 *)&arg3 + 3);
     HH_POS->x = saved.x;
     HH_POS->y = saved.y;
@@ -129,7 +130,7 @@ s32 arg3;
                 func_8013A28C(arg1, HH_ANIM);
             } else {
                 func_801BF1A0(13);
-                arg2->unk18 = 0;
+                charData->unk18 = 0;
                 HH_GLOBAL->flags &= ~0x40;
                 arg0->x = 0.0f;
                 arg0->z = 0.0f;
@@ -171,7 +172,7 @@ s32 arg3;
                 func_8013A28C(arg1, HH_ANIM);
             } else {
                 func_801BF1A0(13);
-                arg2->unk18 = 0;
+                charData->unk18 = 0;
                 HH_GLOBAL->flags &= ~0x40;
                 arg0->x = 0.0f;
                 arg0->z = 0.0f;
@@ -347,7 +348,7 @@ s32 arg3;
             arg0->x = 0.0f;
             arg0->y = 0.0f;
             arg0->z = 0.0f;
-            func_80010550(arg1, arg2);
+            func_80010550(arg1, charData);
         } else {
             HH_POS->x = oldX;
             HH_POS->z = oldZ;

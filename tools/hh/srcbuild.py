@@ -74,6 +74,9 @@ def _file_rodata():
 FILE_RODATA = _file_rodata()
 import bss_layout
 FILE_BSS = bss_layout.owners()
+BSS_CLAIMANT = bss_layout.claimants()
+BSS_STORAGE = bss_layout.storage_blocks()     # a unit's file-scope .bss definitions (bss_layout.py)
+BSS_AFTER = bss_layout.after_blocks()         # .bss definitions that follow one function's statics (bss_layout.py)
 import data_layout
 FILE_DATA = data_layout.owners()     # source-owned .data spans of C units (tools/hh/data_splits.json)
 DATA_CLAIMANT = data_layout.claimants()
@@ -572,6 +575,11 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False):
         for l in DATA_STORAGE[(seg, cfile)].splitlines():
             m = DATA_DEF_NAME.match(l)
             if m: declared.add(m.group(1)); decl_text.setdefault(m.group(1), _norm_decl(l))
+    if (seg, cfile) in BSS_STORAGE:            # its file-scope .bss definitions (bss_layout.py), before every function
+        lines += bss_layout.storage_lines(BSS_STORAGE[(seg, cfile)]) + [""]
+        for l in BSS_STORAGE[(seg, cfile)].splitlines():
+            n = decl_name("extern " + l, 0) if l.strip() else None
+            if n: declared.add(n); decl_text.setdefault(n, _norm_decl(l))
     file_defs = {}                             # function defined in this file -> the snippet that defines it
     for n, t in snips.items():
         for l in t.splitlines():
@@ -629,6 +637,13 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False):
             t, l = asm_weights(path)
             group.append(path); gt += t; gl += l
             if 3 * gl <= gt: flush()           # this block (with any merged predecessors) satisfies asm-processor
+        after = BSS_AFTER.get((seg, cfile), {}).get(name)
+        if after is not None:                  # definitions that follow this function's statics (bss_layout.py)
+            flush()
+            lines += bss_layout.after_lines(name, after) + [""]
+            for l in after.splitlines():
+                n = decl_name("extern " + l, 0) if l.strip() else None
+                if n: declared.add(n); decl_text.setdefault(n, _norm_decl(l))
     flush()
     lines += sum((['#pragma GLOBAL_ASM("%s")' % padded_block(p), ""] for _, p in pending), [])
     if pad: lines += ['#pragma GLOBAL_ASM("%s")' % pad_asm(seg, cfile, pad), ""]
@@ -1291,11 +1306,11 @@ if __name__ == "__main__" and sys.argv[1] in ("all", "add"):
         for k in [k for k, t in new.items() if DEAD.search(t)]:
             print("refused %s %s: if (0) block (fakematch)" % k); new.pop(k)
         # source-honesty rules (11-19, tools/hh/rule_check.py): padding/unused locals, empty blocks, self-assignment,
-        # + 0 / * 1 / !!, (0, x), register/volatile steering, same-type casts
+        # + 0 / * 1 / !!, (0, x), register/volatile steering, same-type casts, no-op cast chains (also through macros)
         import rule_check
         for k in list(new):
-            b = fn_body(new[k], k[1])
-            hard = [h for h in rule_check.hits("", whole_body=rule_check.body_of(b) if b and "{" in b else (b or "")) if h[1] == "hard"] if b else []
+            # the snippet's own file-level macros are expanded for the cast-chain rule (rule_check.function_hits)
+            hard = [h for h in (rule_check.function_hits(new[k], k[1]) or []) if h[1] == "hard"]
             if hard:
                 print("refused %s %s: %s (fakematch rules)" % (k[0], k[1], ", ".join(sorted({"%s %s" % (r, d) for r, _, d in hard}))[:200]))
                 new.pop(k)

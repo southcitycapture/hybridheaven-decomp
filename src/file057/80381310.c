@@ -79,6 +79,7 @@ extern void func_8038150C();
 extern void func_80381D48();
 #define func_803821B0 func_803821B0__decl
 extern void func_803821B0(void *, s32, s32, s32, s32, s32, s32, s8 *);
+#define func_803822F0 func_803822F0__decl
 extern void func_803822F0(void *, s32, s32, s32, s32, s32, s32, s8 *);
 extern void func_80382744();
 extern void func_80382A24();
@@ -821,25 +822,50 @@ struct func_803822F0_StructFrame {
 
 extern struct func_803822F0_StructGlobal *D_8017257C;
 
-void func_803822F0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
-    void *arg0;
-    s16 arg1;
-    s16 arg2;
-    s32 arg3;
-    u8 arg4;
-    u8 arg5;
-    u8 arg6;
-    s8 *arg7;
-{
-    s32 pad[2];
-    struct func_803822F0_StructLocal l;
-    s32 pad2[2];
+#undef func_803822F0
+#undef D_8017257C
+#undef D_80389BB4
+#define D_8017257C D_8017257C__func_803822F0_0a9097ef
+#define D_80389BB4 D_80389BB4__func_803822F0_0a9097ef
+#define func_803822F0_StructGlobal func_803822F0_StructGlobal__func_803822F0_0a9097ef
+#define func_803822F0_StructInner func_803822F0_StructInner__func_803822F0_0a9097ef
+#define func_803822F0_StructLocal func_803822F0_StructLocal__func_803822F0_0a9097ef
+struct func_803822F0_StructInner {
+    u8 pad[0x38];
+    s32 unk38;
+};
+struct func_803822F0_StructGlobal {
+    u16 *unk0;
+    struct func_803822F0_StructInner *unk4;
+};
+extern struct func_803822F0_StructGlobal *D_8017257C;
+extern u8 D_80389BB4[];
 
+
+struct func_803822F0_StructLocal {
+    s16 x24, y26, w28, h2A;
+    u8 c2C, c2D, c2E, c2F, c30, c31, c32, c33;
+    s16 s34, s36;
+    u8 pad38[4];
+    u16 s3C;
+    u8 pad3E[2];
+    s32 w40;
+    u8 pad44[8];
+    s16 s4C, s4E, s50, s52, s54, s56;
+    u8 pad58[8];
+};
+
+void func_803822F0(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s8 *arg7) {
+    struct func_803822F0_StructLocal l;
+    s32 width;
+    s32 height;
+
+    width = 0x10;
+    height = 0x10;
     l.x24 = arg1;
     l.y26 = arg2;
-    ((struct func_803822F0_StructFrame *)&l)->arg3Home = arg3;
-    l.s54 = l.w28 = 0x10;
-    l.s56 = l.h2A = 0x10;
+    l.s54 = l.w28 = width;
+    l.s56 = l.h2A = height;
     l.c2C = arg3;
     l.c2D = arg4;
     l.c2E = arg5;
@@ -859,6 +885,14 @@ void func_803822F0(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
     *(void **)(D_80389BB4 + 0xC) = &l;
     func_80146088(arg0, D_80389BB4, arg7);
 }
+#undef D_8017257C
+#undef D_80389BB4
+#undef func_803822F0_StructGlobal
+#undef func_803822F0_StructInner
+#undef func_803822F0_StructLocal
+#define D_8017257C D_8017257C__func_803822F0
+#define D_80389BB4 D_80389BB4__func_803822F0
+#define func_803822F0 func_803822F0__decl
 #undef D_8017257C
 #undef D_80389BB4
 
@@ -2366,12 +2400,32 @@ struct func_80384F24_Local {
 extern struct func_80384F24_Struct *D_80172594;
 extern u8 D_80389BB4[];
 
+#define D_80172594 D_80172594__func_80384F24
+#define func_80384F24_Local func_80384F24_Local__func_80384F24
+#define func_80384F24_Struct func_80384F24_Struct__func_80384F24
+
+
+struct func_80384F24_Struct { u16 *unk0; s32 *unk4; };
+struct func_80384F24_Local {
+    s16 x24, y26, w28, h2A;
+    u8 c2C, c2D, c2E, c2F, c30, c31, c32, c33;
+    s16 s34, s36;
+    u8 pad38[4];
+    u16 s3C;
+    u8 pad3E[2];
+    s32 w40;
+    u8 pad44[8];
+    s16 s4C, s4E, s50, s52, s54, s56;
+    u8 pad58[8];
+};
+extern struct func_80384F24_Struct *D_80172594;
+
 void func_80384F24(arg0, arg1, arg2, arg3, arg4)
     void *arg0; s16 arg1; s16 arg2; u8 arg3; s8 *arg4;
 {
-    s32 pad[2];
     struct func_80384F24_Local l;
-    s32 pad2[2];
+    struct func_80384F24_Struct *res;
+    s32 id;
 
     l.x24 = arg1;
     l.y26 = arg2;
@@ -2387,13 +2441,18 @@ void func_80384F24(arg0, arg1, arg2, arg3, arg4)
     l.c33 = 0xFF;
     l.s34 = 0x66;
     l.s36 = 0;
-    l.s3C = *D_80172594->unk0;
-    l.w40 = D_80172594->unk4[arg3 & 0xFFFF];
+    res = D_80172594;
+    id = arg3;
+    l.s3C = *res->unk0;
+    l.w40 = res->unk4[(u16)id];
     l.s52 = 0;
     l.s50 = 0;
     *(void **)(D_80389BB4 + 0xC) = &l;
     func_80146088(arg0, D_80389BB4, arg4);
 }
+#undef D_80172594
+#undef func_80384F24_Local
+#undef func_80384F24_Struct
 
 #define func_80385060 func_80385060__func_80385018
 

@@ -1,4 +1,14 @@
 #include "common.h"
+#define D_801E0CF8 D_801E0CF8__unit
+/* hh-bss-storage begin (tools/hh/bss_splits.json) */
+u8 D_801E0BC0[8];
+u8 D_801E0BC8[8];
+s8 D_801E0BD0[6][16];
+u8 D_801E0C30[8];
+s32 D_801E0C38;
+/* hh-bss-storage end */
+#define D_801E0BC0 D_801E0BC0__unit
+#define D_801E0BD0 D_801E0BD0__unit
 
 extern f32 func_801CDBD4(f32 arg0, f32 arg1, f32 arg2);
 extern f64 D_801DD3F0;
@@ -450,7 +460,47 @@ end:
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801CCD20/func_801CD71C.s")
+#define D_801E0C40 D_801E0C40__func_801CD71C
+#define func_801CD5C8_Struct func_801CD5C8_Struct__func_801CD71C
+typedef struct func_801CD5C8_Struct {
+    s32 f[3];
+    s8 b0;
+    u8 pad0[3];
+    s32 v0;
+    s8 b1;
+    u8 pad1[3];
+    s32 v1;
+    s8 b2;
+    u8 pad2[3];
+    s32 v2;
+} func_801CD5C8_Struct;
+
+
+func_801CD5C8_Struct D_801E0C40[5];
+
+void func_801CD71C(void) {
+    s32 i;
+
+    for (i = 0; i < 5; i++) {
+        D_801E0C40[i].f[0] = 0;
+        D_801E0C40[i].f[1] = 0;
+        D_801E0C40[i].f[2] = 0;
+        D_801E0C40[i].b0 = 0;
+        D_801E0C40[i].v0 = 0;
+        D_801E0C40[i].b1 = 0;
+        D_801E0C40[i].v1 = 0;
+        D_801E0C40[i].b2 = 0;
+        D_801E0C40[i].v2 = 0;
+    }
+}
+#undef D_801E0C40
+#undef func_801CD5C8_Struct
+
+#undef D_801E0CF8
+/* hh-bss-storage after func_801CD71C begin (tools/hh/bss_splits.json) */
+u8 D_801E0CF8[0x18];
+/* hh-bss-storage after func_801CD71C end */
+
 
 #undef func_801CD804
 #define func_801CD8D0 func_801CD8D0_ren
@@ -586,3 +636,5 @@ f32 func_801CDBD4(f32 arg0, f32 arg1, f32 arg2) {
 static const f64 D_801DD3F0__rodata[] = {1000000.0};
 /* Readonly constants retained after the last ASM donor became C. */
 static const f64 D_801DD3F8__rodata[] = {1000000.0};
+#undef D_801E0BC0
+#undef D_801E0BD0

@@ -687,9 +687,9 @@ import json, os, sys
 repo, path, func = sys.argv[1:4]
 sys.path.insert(0, os.path.join(repo, "tools/hh"))
 import srcbuild, rule_check      # srcbuild chdirs to the repo on import
-b = srcbuild.fn_body(open(path).read(), func)
-if b is None: print(json.dumps(["no definition of " + func])); sys.exit(0)
-hard = [h for h in rule_check.hits("", whole_body=rule_check.body_of(b) if "{" in b else b) if h[1] == "hard"]
+h = rule_check.function_hits(open(path).read(), func)     # srcbuild.fn_body + hits, file-level macros expanded
+if h is None: print(json.dumps(["no definition of " + func])); sys.exit(0)
+hard = [x for x in h if x[1] == "hard"]
 print(json.dumps(["%s %s" % (r, d) for r, _, d in hard]))
 """
 

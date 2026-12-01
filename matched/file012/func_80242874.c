@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_801BC3D8[];
 extern s32 func_800058DC(s32, void *);
 extern void func_80242364(void);
@@ -52,15 +53,11 @@ u8 arg1;
 {
     struct func_80242874_StructInfo3 *a1;
     struct func_80242874_StructInfo2 *a3;
-    u32 t38;
     u32 bits;
     s32 v;
     s32 cur;
-    s32 c;
-    s32 x;
-    s32 k;
+    s32 busy;
 
-    k = 6;
     cur = arg0->unkC;
     v = *(s32 *)((u8 *)&D_801BBBF0 + 0xDC);
     a1 = (v == cur) ? (void *)D_801BC03C : (void *)D_801BC3D8;
@@ -69,16 +66,17 @@ u8 arg1;
     } else {
         a3 = (void *)D_801BC03C;
     }
-    c = ((u8 *)&D_801BBBF0)[0x1031];
-    if (k != c &&(x = arg0->unkA8) != 0) {
-        arg0->unkA8 = 0;
-        c = D_801BCC21;
+    if (D_801BBBF0[0x1031] != 6) {
+        busy = arg0->unkA8;
+        if (busy != 0) {
+            arg0->unkA8 = 0;
+        }
     }
-    if (k == c) {
+    if (D_801BBBF0[0x1031] == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (c == 7) {
+    if (D_801BBBF0[0x1031] == 7) {
         arg0->unkAC = D_80242874;
         arg0->unkB0 = (void *)func_80242364;
         func_800058DC((s32)arg0, func_8022B3E0);

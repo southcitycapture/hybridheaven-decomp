@@ -230,6 +230,8 @@ segments:
       - [0x35C20, c, main/80035020]
       - [0x35CD0, c, main/800350D0]
       - [0x35DA0, .data, data/main/data_800351A0]
+      - [0x38330, .data, main/80001060]
+      - [0x38370, .data, data/main/data_80037770]
       - [0x4A4F0, .data, main/800267F0]
       - [0x4A500, .data, main/800270B0]
       - [0x4A530, .data, main/800279B0]
@@ -350,6 +352,8 @@ segments:
       - [0x531940, c, file008/80152230]
       - [0x531FA0, c, file008/80152890]
       - [0x532780, .data, data/file008/data_80153070]
+      - [0x542E50, .data, file008/8010DCF0]
+      - [0x542E60, .data, data/file008/data_80163750]
       - [0x542FB0, .data, file008/8010F6E0]
       - [0x543090, .data, data/file008/data_80163980]
       - [0x562060, .rodata, file008/80107A50]
@@ -483,7 +487,8 @@ segments:
       - [0x5F0B50, .rodata, file011/80233430]
       - [0x5F1390, .rodata, file011/80234450]
       - [0x5F1440, .rodata, file011/8023A210]
-      - { type: bss, vram: 0x80240730 }
+      - { type: .bss, vram: 0x80240730, name: file011/8021B150 }
+      - { type: bss, vram: 0x80240760, name: file011_bss_80240760 }
   - name: file012
     type: code
     start: 0x5F1590
@@ -778,6 +783,8 @@ segments:
       - { type: bss, vram: 0x801DD670 }
       - { type: .bss, vram: 0x801E07A0, name: file025/801CC210 }
       - { type: bss, vram: 0x801E0A50, name: file025_bss_801E0A50 }
+      - { type: .bss, vram: 0x801E0BC0, name: file025/801CCD20 }
+      - { type: bss, vram: 0x801E0D10, name: file025_bss_801E0D10 }
       - { type: .bss, vram: 0x801E11E0, name: file025/801CDE80 }
       - { type: bss, vram: 0x801E11F0, name: file025_bss_801E11F0 }
       - { type: .bss, vram: 0x801E1210, name: file025/801CE760 }
@@ -788,6 +795,8 @@ segments:
       - { type: bss, vram: 0x801E1360, name: file025_bss_801E1360 }
       - { type: .bss, vram: 0x801E13E0, name: file025/801D1760 }
       - { type: bss, vram: 0x801E1430, name: file025_bss_801E1430 }
+      - { type: .bss, vram: 0x801E14A0, name: file025/801D3300 }
+      - { type: bss, vram: 0x801E1600, name: file025_bss_801E1600 }
       - { type: .bss, vram: 0x801E1610, name: file025/801D46F0 }
       - { type: bss, vram: 0x801E1620, name: file025_bss_801E1620 }
       - { type: .bss, vram: 0x801E1670, name: file025/801D4C90 }
@@ -920,6 +929,7 @@ segments:
       - [0x76B270, .data, data/file037/data_801E5C50]
       - [0x76C120, .rodata, file037/801E1BE0]
       - { type: bss, vram: 0x801E6E10 }
+      - { type: .bss, vram: 0x801E6E50, name: file037/801E1BE0 }
   - name: file038
     type: code
     start: 0x76C430
@@ -1022,7 +1032,7 @@ segments:
       - [0x7B14E0, c, file047/801E1BE0]
       - [0x7B34E0, .data, data/file047/data_801E3BE0]
       - [0x7B3700, .rodata, file047/801E1BE0]
-      - { type: bss, vram: 0x801E3E50 }
+      - { type: .bss, vram: 0x801E3E50, name: file047/801E1BE0 }
   - name: file048
     type: code
     start: 0x7B3750

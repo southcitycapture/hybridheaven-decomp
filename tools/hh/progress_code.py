@@ -40,3 +40,15 @@ def unit_complete(unit, source):
     return (bool(functions) and len(functions) == total
             and int(measures.get("matched_functions", 0)) == total
             and all(f.get("fuzzy_match_percent") == 100.0 for f in functions))
+
+
+def lib_symbol_names(symbols):
+    """{offset: name} for a library object's .text functions, from (name, value, size, bind) tuples. Several names can
+    share an offset: ultralib's `#pragma weak sinf = __sinf` gives main/80029280 a sized global __sinf plus zero-size
+    weak aliases sinf and fsin. objdiff measures the sized symbol, so that is the one progress.py renames to the
+    func_XXXXXXXX name (12-01: renaming an alias left func_80029280, really built from sinf.c, counted open)."""
+    names, rank = {}, {}
+    for name, value, size, bind in symbols:
+        r = (size > 0, bind == "STB_GLOBAL")
+        if value not in names or r > rank[value]: names[value], rank[value] = name, r
+    return names

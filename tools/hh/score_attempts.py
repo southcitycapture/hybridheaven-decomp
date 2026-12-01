@@ -12,7 +12,12 @@ blinded. near >= 90%, partial 50-90%, far < 50% (none = no saved attempt).
 
 build/attempt_best.json: {"SEG FUNC": [positional, path, line, shape, shape_path, tier]} (the first three as before).
 
-    score_attempts.py [--jobs 8] [--min-size 0] [--queue-root DIR] [--rescore]
+Since 12-01 try_func.py compiles a function whose real unit takes its address before its definition with a stand-in
+for that reference (try_func.unit_refs), and drops workers' own stand-ins. Rows carry `harness` (HARNESS) and
+`unit_refs`; a cached row from before is reused only when neither can change its result (the unit has no such
+reference and the attempt holds no NAME_<suffix> stand-in candidate).
+
+    score_attempts.py [--jobs 8] [--min-size 0] [--queue-root DIR ...] [--rescore]
     score_attempts.py --report         tiers from the saved attempt_scores.jsonl, old (positional) vs new (aligned)
 """
 import argparse, collections, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile
@@ -21,6 +26,7 @@ HH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 OUT = os.path.join(HH, "build", "attempt_scores.jsonl")
 SCORE = re.compile(r"^score (\d+)/(\d+)")
 TIERS = (("near", 0.90), ("partial", 0.50), ("far", 0.0))
+HARNESS = 2     # 2: try_func.py reproduces the unit's earlier address reference (unit_refs)
 
 
 def tier(frac):
@@ -61,8 +67,26 @@ def attempts(seg, func, root=HH):
     return list(seen.values())
 
 
+def func_unit_refs(seg, func):
+    """try_func.unit_refs for one function (sorted list; [] when its asm can't be found)."""
+    sys.path.insert(0, os.path.join(HH, "tools/hh")); import try_func
+    hits = glob.glob(os.path.join(HH, "asm/nonmatchings", seg, "**", func + ".s"), recursive=True)
+    if len(hits) != 1: return []
+    try: _, _, vram, asm = try_func.find_func(func, hits[0])
+    except SystemExit: return []
+    return sorted(try_func.unit_refs(func, asm, vram))
+
+
+def reusable(row, path, func, refs):
+    """A cached row still stands for the current harness."""
+    if row.get("harness") == HARNESS: return row.get("unit_refs", []) == refs
+    if refs: return False
+    try: return (func + "_") not in open(path, errors="replace").read()
+    except OSError: return False
+
+
 def score_one(job):
-    seg, func, path, wd, sha, root = job
+    seg, func, path, wd, sha, root, refs = job
     metrics = {}
     with tempfile.TemporaryDirectory() as td:
         for h in glob.glob(os.path.join(wd, "*.h")):
@@ -80,7 +104,8 @@ def score_one(job):
     full = s == t and t > 0 and line.startswith("MATCH")
     return dict(seg=seg, func=func, path=os.path.relpath(path, root), sha1=sha, score=s, total=t,
                 shape=1.0 if full else round(metrics.get("shape", 0.0), 4),
-                aligned=1.0 if full else round(metrics.get("aligned", 0.0), 4), line=line[:200])
+                aligned=1.0 if full else round(metrics.get("aligned", 0.0), 4), line=line[:200],
+                harness=HARNESS, unit_refs=refs)
 
 
 def best_of(rows, fns):
@@ -133,7 +158,8 @@ def load_rows(path=OUT):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--jobs", type=int, default=8); ap.add_argument("--min-size", type=int, default=0)
-    ap.add_argument("--queue-root", default=HH, help="repository whose queue/*/work holds the attempts (read only)")
+    ap.add_argument("--queue-root", action="append", help="repository whose queue/*/work holds the attempts (read only; "
+                    "repeat for several, such as an unpacked archive; default: this repository)")
     ap.add_argument("--rescore", action="store_true", help="score every attempt again (default: reuse rows with the same "
                     "seg, func and sha1 that already carry a shape figure)")
     ap.add_argument("--report", action="store_true", help="only print the tiers from the saved attempt_scores.jsonl")
@@ -143,11 +169,17 @@ def main():
         report(best_of(load_rows(), fns), fns); return
     cache = {} if a.rescore else {(r["seg"], r["func"], r["sha1"]): r for r in load_rows() if r.get("sha1") and "shape" in r}
     jobs, rows = [], []
+    roots = a.queue_root or [HH]
     for (seg, func) in fns:
-        for p, wd, h in attempts(seg, func, a.queue_root):
-            r = cache.get((seg, func, h))
-            if r: rows.append(dict(r, path=os.path.relpath(p, a.queue_root)))
-            else: jobs.append((seg, func, p, wd, h, a.queue_root))
+        refs, seen = None, set()
+        for root in roots:
+            for p, wd, h in attempts(seg, func, root):
+                if h in seen: continue
+                seen.add(h)
+                if refs is None: refs = func_unit_refs(seg, func)
+                r = cache.get((seg, func, h))
+                if r and reusable(r, p, func, refs): rows.append(dict(r, path=os.path.relpath(p, root)))
+                else: jobs.append((seg, func, p, wd, h, root, refs))
     print("%d functions, %d distinct attempts (%d cached)" % (len(fns), len(jobs) + len(rows), len(rows)), flush=True)
     tmp = OUT + ".tmp"
     with open(tmp, "w") as fh, ProcessPoolExecutor(a.jobs) as ex:

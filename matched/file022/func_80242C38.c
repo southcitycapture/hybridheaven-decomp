@@ -1,14 +1,14 @@
-#include "context.h"
+#include "common.h"
+extern s32 func_8012C6B4();
 
 extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 void func_80242C38(arg0) u16 arg0; {
-    u8 pad[8];
+    u16 temp_a0;
+    s32 temp_s0;
     s32 sp74;
     s32 sp70;
     s32 sp6C;
     s32 sp68;
-    u16 temp_a0;
-    s32 temp_s0;
 
     temp_a0 = arg0;
     if (temp_a0 >= 0x12D) {

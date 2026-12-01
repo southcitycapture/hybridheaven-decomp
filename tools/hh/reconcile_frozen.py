@@ -11,6 +11,7 @@ keeps its .text size. Falls back to from-scratch renders (plain / hoisted / unpr
 
   reconcile_frozen.py scan CANDS.json OUT.json     dry run over candidates ({seg, func, attempt, cfile} per item)
   reconcile_frozen.py apply OUT.json               write the winning src files and register their snippets
+  reconcile_frozen.py adopt-storage SEG/FILE       put the unit's declared .bss/.data storage block into its source
   (srcbuild.build_one calls reconcile_file() itself on the frozen path)
 """
 import hashlib, json, os, re, sys, tempfile
@@ -122,8 +123,13 @@ def private_names(text, decl_text, file_defs, own):
                 if tn in decl_text and decl_text[tn] != ("type", own): out.add(tn)
     return out
 
-def merged_paths(block):
-    """Asm paths a _mrg_ block was made from (their glabels, in order)."""
+def merged_paths(block, landing=None):
+    """Asm paths a _mrg_ block was made from (their glabels, in order). `landing`: the function about to replace its
+    part with C. The readonly items its own asm file holds are left out of the block's readonly twin: its C definition
+    emits them (switch tables, literals), or body_for stages the ones it still reads by name from that file
+    (kept_rodata_block). Kept in the twin they were duplicated, and a twin holding a jump table could neither compile
+    without an instruction budget nor become C data (file025 func_801C9E80's jtbl_801DD2E0 beside func_801CAE5C's
+    late float D_801DD2F8)."""
     parts = block.split("/")
     root = parts.index('nonmatchings')
     seg, cf = parts[root + 1:root + 3]
@@ -141,6 +147,11 @@ def merged_paths(block):
         paths.append(p)
     # Preserve the block's actual readonly bytes, rather than splat's ownership.
     extra = [(sect, ls) for sect, _, ls in S._ro_items(text)]
+    own_path = os.path.join("asm/nonmatchings", seg, cf, "%s.s" % landing)
+    if landing in names and os.path.exists(own_path):
+        own = set(re.findall(r"^dlabel (\w+)$", S._rd(own_path), re.M))
+        extra = [(sect, ls) for sect, ls in extra
+                 if not (own and set(re.findall(r"^dlabel (\w+)$", "\n".join(ls), re.M)) <= own)]
     if extra:
         ro = "\n".join(".section " + sect + "\n" + "\n".join(ls) for sect, ls in extra) + "\n.section .text\n"
         raw = kept_blocks.BYTE_RANGE.search(text)
@@ -159,7 +170,7 @@ def locate(lines, seg, cfile, name):
         p = m.group(1)
         if p == own: return i, [], []
         if (os.path.basename(p).startswith("_mrg_") or kept_blocks.custom(p)) and os.path.exists(p):
-            ps = merged_paths(p)
+            ps = merged_paths(p, name)
             for k, part in enumerate(ps):
                 if re.search(r'^glabel %s$' % re.escape(name), open(part).read(), re.M):
                     return i, ps[:k], ps[k + 1:]
@@ -219,6 +230,22 @@ def borrowed(sc, i, snippet, own_types):
     out.sort()
     return sum((sc.lines[st:en + 1] for st, en, _ in out), []), need
 
+MULTI_DEF = re.compile(r"^(?!\s*(?:extern|typedef|return|static\s+const)\b)\s*[A-Za-z_][\w\s]*?[\s\*]((?:D|B)_[0-9A-F]{8}(?:\s*\[[^\]]*\])*(?:\s*,\s*\**\s*(?:D|B)_[0-9A-F]{8}(?:\s*\[[^\]]*\])*)*)\s*;")
+
+def data_definitions(snippet):
+    """Address-named objects the snippet defines at file scope (`T D_X[1] = {..};`, `u64 D_X, D_Y;`): context.h's
+    declaration of such a name is no dependency, the snippet's own definition stands (file009 func_801C2580 defines
+    `func_801C2580_StructParam D_801E0B10[1]`, context.h declares `extern struct func_801C2E20_Struct10 D_801E0B10;`)."""
+    out, depth = set(), 0
+    for l in snippet.splitlines():
+        if depth == 0:
+            m = DATA_DEF.match(l)
+            if m: out.add(m.group(1))
+            m = MULTI_DEF.match(l)
+            if m: out.update(re.findall(r"\b((?:D|B)_[0-9A-F]{8})\b", m.group(1)))
+        depth += l.count("{") - l.count("}")
+    return out
+
 def context_dependencies(seg, cfile, name, snippet, sc, i, context=None):
     """Import only declarations used from context.h, including neighbours still in asm.
 
@@ -231,28 +258,38 @@ def context_dependencies(seg, cfile, name, snippet, sc, i, context=None):
         reg = S.registry()
         sources += [Scan(normalize(reg[(seg, n)])) for n, *_ in S.entries(seg, cfile) if (seg, n) in reg and n != name]
     types, decls = {}, {}
-    for source in sources:
+    # where each type block / macro comes from: a macro defined after a type block in the same source was not in force
+    # inside it, so a member that shares the macro's name is no dependency (file057 func_8035E89C: struct
+    # func_8035CDA8_Entry's bit-field `b31` before a neighbour's `#define b31 u30.w.b31`)
+    type_at, macro_at = {}, {}
+    for k, source in enumerate(sources):
         for st, en, ns in source.types:
             block = "\n".join(source.lines[st:en + 1])
-            for n in ns: types.setdefault(n, block)
+            for n in ns:
+                if n not in types: types[n] = block; type_at[block] = (k, st)
         for n, line in source.decl_line.items(): decls.setdefault(n, line)
         for n, head in source.file_defs.items(): decls.setdefault(n, "extern " + head)
         macros = {}
-        for line in source.lines:
+        for j, line in enumerate(source.lines):
             m = re.match(r"^#define\s+(\w+)\b", line)
-            if m and not ALIAS_DEF.match(line): macros[m.group(1)] = line
+            if m and not ALIAS_DEF.match(line): macros[m.group(1)] = (line, (k, j))
             m = ALIAS_UNDEF.match(line)
             if m: macros.pop(m.group(1), None)
-        decls.update(macros)
+        for n, (line, at) in macros.items():
+            decls[n] = line; macro_at[n] = at
     own = Scan(snippet)
-    available = set(sc.declared_at[i]) | set(own.decl_text) | {name}
+    available = set(sc.declared_at[i]) | set(own.decl_text) | {name} | data_definitions(snippet)
     out, visiting = [], set()
     def need(n):
         if n in available or n in visiting: return
         block = types.get(n) or decls.get(n)
         if block is None: return
         visiting.add(n)
-        for dep in sorted(set(re.findall(r"\b[A-Za-z_]\w*\b", block)) - {n}): need(dep)
+        at = type_at.get(block)
+        for dep in sorted(set(re.findall(r"\b[A-Za-z_]\w*\b", block)) - {n}):
+            later = macro_at.get(dep)
+            if at is not None and later is not None and later[0] == at[0] and later[1] > at[1]: continue
+            need(dep)
         visiting.remove(n)
         available.update(Scan(block).decl_text)
         available.add(n)
@@ -264,9 +301,43 @@ def context_dependencies(seg, cfile, name, snippet, sc, i, context=None):
     # Workers sometimes put a prerequisite typedef before context.h; imported prototypes must follow it too.
     return snippet.replace(include, deps + "\n" + include, 1) if include in snippet else deps + "\n" + snippet
 
+def drop_standins(snippet, name):
+    """The snippet without stand-in functions for an earlier same-unit reference (`void NAME_Ref(..) { f(.., NAME); }`).
+
+    A worker compiling one function alone can only reproduce the unit taking its address earlier (which changes as1's
+    scheduling) by defining a throwaway function that does it. Such a stand-in is not part of the function: the unit's
+    real neighbour supplies the reference (real_earlier_refs). Only a definition named NAME_<suffix> whose body
+    mentions NAME is dropped, with the comment block directly before it, and try_func.py's one-line stand-in table
+    `void *NAME_standin_data[] = { (void *)NAME };` with a one-line comment before it."""
+    lines, out, k = snippet.splitlines(), [], 0
+    head = re.compile(r"^[A-Za-z_][\w\s\*]*?\b%s_\w+\s*\([^;]*$" % re.escape(name))
+    # try_func.py's own stand-in table (`void *NAME_standin_data[] = { (void *)NAME };`), should one be copied
+    table = re.compile(r"^\s*void\s*\*\s*%s_standin_\w*\s*\[\s*\]\s*=\s*\{[^;]*\b%s\b[^;]*\}\s*;\s*$" % (re.escape(name), re.escape(name)))
+    while k < len(lines):
+        if table.match(lines[k]):
+            if out and out[-1].lstrip().startswith("/*") and out[-1].rstrip().endswith("*/"): out.pop()
+            k += 1
+            continue
+        if head.match(lines[k]):
+            depth, opened, j = 0, False, k
+            while j < len(lines):
+                depth += lines[j].count("{") - lines[j].count("}"); opened |= "{" in lines[j]
+                if opened and depth <= 0: break
+                j += 1
+            if opened and re.search(r"\b%s\b" % re.escape(name), "\n".join(lines[k + 1:j + 1])):
+                if out and out[-1].rstrip().endswith("*/"):           # its comment, when only comment lines
+                    c = len(out) - 1
+                    while c > 0 and not out[c].lstrip().startswith("/*") and not re.search(r"[;{}]", out[c]): c -= 1
+                    if out[c].lstrip().startswith("/*"): del out[c:]
+                k = j + 1
+                while k < len(lines) and not lines[k].strip(): k += 1
+                continue
+        out.append(lines[k]); k += 1
+    return "\n".join(out) + ("\n" if snippet.endswith("\n") else "")
+
 def read_attempt(seg, name, path):
     """Freeze the worker's used context declarations into its snippet before its neighbours change."""
-    original = open(path).read()
+    original = drop_standins(open(path).read(), name)
     snippet = normalize(original)
     parent = os.path.dirname(path)
     if os.path.basename(parent) == '.attempts': parent = os.path.dirname(parent)
@@ -384,6 +455,12 @@ def body_for(seg, cfile, name, snippet, sc, i, alias, literals=True):
     md_names = {S.decl_name(l, 0) for l in md}
     later = sorted(n for n in set(re.findall(r"\b(D_[0-9A-F]{8})\b", snippet)) - own - declared - md_names
                    if n in sc.decl_line)
+    # An object the snippet defines itself stays private when a later neighbour declares it (that neighbour's
+    # declaration may have another type), but that declaration is not copied in: it would redeclare the definition
+    # (file009 func_801C2580 defines D_801E0B10, which the file declares further down as a struct).
+    defined = data_definitions(snippet)
+    priv |= set(later) & defined
+    later = [n for n in later if n not in defined]
     extra = [file_defs[n] for n in fwd] + [sc.decl_line[n] for n in later]
     blocks, tnames = borrowed(sc, i, snippet + "\n".join(extra), own)
     priv |= set(fwd) | set(later) | tnames
@@ -451,12 +528,25 @@ def verify(seg, cfile, text, names, td):
         if data_at is not None:
             storage = [(n, size) for n, size in storage if n != '.data']
         if bss_owner:
-            storage = [(n, size) for n, size in storage if n != '.bss' or size != bss_owner[1]]
+            block = S.BSS_STORAGE.get((seg, cfile))
+            if block is not None:
+                why = bss_layout.storage_problem(text, block)
+                if why: return False, why
+            for function, block in S.BSS_AFTER.get((seg, cfile), {}).items():
+                why = bss_layout.after_problem(text, function, block)
+                if why: return False, why
             actual = elf.get_section_by_name('.bss')
-            if actual is None or actual['sh_size'] != bss_owner[1]:
-                return False, 'source-owned .bss size differs'
+            got = actual['sh_size'] if actual is not None else 0
+            # before the claiming function lands, the unit's .bss is its storage alone, at the span's start
+            pending = bss_layout.landing_pending(S.BSS_CLAIMANT.get((seg, cfile)), S.defined_functions(text))
+            if pending:
+                storage = [(n, size) for n, size in storage if n != '.bss' or size > bss_owner[1]]
+            else:
+                storage = [(n, size) for n, size in storage if n != '.bss' or size != bss_owner[1]]
+                if got != bss_owner[1]:
+                    return False, 'source-owned .bss size differs'
             expected = bss_layout.explicit_owners().get((seg, cfile))
-            if expected is not None:
+            if expected is not None and not pending:
                 try:
                     bss_layout.check_symbols(elf, bss_owner, expected)
                 except ValueError as exc:
@@ -558,6 +648,13 @@ def own_decl_fixes(lines, name, snippet, at):
     if bad:
         yield "drop-decl", [l for k, l in enumerate(lines) if k not in bad]
         yield "fix-decl", ["extern " + head if k in bad else l for k, l in enumerate(lines)]
+        # The definition's head can name types the file only declares further down (file057 func_803596BC takes a
+        # func_80359674_StructOuter *, which func_80359560's earlier `extern void func_803596BC(void);` precedes):
+        # an old-style declaration `extern RET name();` is compatible with the definition and needs none of them.
+        ret = re.match(r"^(.*?)\b%s\s*\(" % re.escape(name), head)
+        if ret and "(" not in ret.group(1):
+            kr = "extern %s %s();" % (" ".join(ret.group(1).split()), name)
+            yield "kr-decl", [kr if k in bad else l for k, l in enumerate(lines)]
 
 def _annotate(seg, cfile, text):
     """kept_blocks.annotate, or None when a kept block names a readonly label that no asm item owns any more (11-03:
@@ -719,6 +816,121 @@ def insert_variants(seg, cfile, text, name, snippet, _file_alias=False):
         frozen += "\n#undef %s\n" % name
         for how, cand in insert_variants(seg, cfile, frozen, name, snippet, _file_alias=True):
             yield "file-alias-" + how, cand
+        # An earlier neighbour that takes this function's address was isolated while it was still asm
+        # (`#define NAME NAME__func_Y`), so the unit references a different symbol before the definition. as1
+        # schedules a function whose address the unit took earlier differently (file057 func_80368374): the
+        # neighbour must reference the real name, as the original unit did.
+        for tag, real in real_earlier_refs(text, name, snippet, locate(text.splitlines(), seg, cfile, name)):
+            for how, cand in insert_variants(seg, cfile, real, name, snippet, _file_alias=True):
+                yield tag + "-" + how, cand
+
+def adopt_storage(text, block, lines):
+    """A frozen unit's text with its storage block (`lines`: bss_layout/data_layout.storage_lines(block)) right after
+    `#include "common.h"`. A name the block defines that the file already declares at file scope with another type
+    (`extern u8 D_X;` before, now `u8 D_X[12];`) is aliased for the rest of the unit (`#define D_X D_X__unit` after
+    the block .. `#undef D_X` at the end): those neighbours keep the declaration they were verified with, and the
+    alias links at the same address (gen_extern_syms), so they still reference the original address."""
+    if "\n".join(lines) in text: return text
+    sc = Scan(text)
+    clash = []
+    for l in block.splitlines():
+        n = S.decl_name("extern " + l, 0) if l.strip() else None
+        if not n: continue
+        mine = _norm_decl(l)
+        theirs = [k for k, x in enumerate(sc.lines) if S.decl_name(x, 0) == n and n not in sc.aliased_at[k]]
+        if any(_norm_decl(sc.lines[k]) != mine for k in theirs): clash.append(n)
+    head = list(lines) + ["#define %s %s__unit" % (n, n) for n in clash]
+    include = '#include "common.h"\n'
+    # a frozen unit can open with its own aliases (`#define func_X func_X__merge_frozen`) before the include
+    at = 0 if text.startswith(include) else text.find('\n' + include) + 1
+    if at <= 0 and not text.startswith(include): raise ValueError("unit has no #include \"common.h\" line")
+    at += len(include)
+    text = text[:at] + "\n".join(head) + "\n" + text[at:]
+    return text.rstrip("\n") + "\n" + "".join("#undef %s\n" % n for n in clash)
+
+def adopt_after(text, seg, cfile, function, lines):
+    """A frozen unit's text with the storage that follows `function` (`lines`: bss_layout.after_lines) right after
+    its entry: its C definition, or its own GLOBAL_ASM line (a function inside a merged block is not supported). A name
+    the block defines that the file declares before it with another type is aliased from the block to the end, as
+    adopt_storage does."""
+    if "\n".join(lines) in text: return text
+    src = text.splitlines()
+    sc = Scan(text)
+    at = None
+    for k, l in enumerate(src):
+        m = PRAGMA.match(l)
+        if m and m.group(1) == "asm/nonmatchings/%s/%s/%s.s" % (seg, cfile, function): at = k; break
+        d = S.DEFN.match(l) or S.KR_DEFN.match(l)
+        if d and d.group(1) == function:
+            depth, opened = 0, False
+            for j in range(k, len(src)):
+                depth += src[j].count("{") - src[j].count("}"); opened |= "{" in src[j]
+                if opened and depth == 0: at = j; break
+            break
+    if at is None: raise ValueError("no entry of %s in %s/%s" % (function, seg, cfile))
+    clash = []
+    for l in lines[1:-1]:
+        n = S.decl_name("extern " + l, 0) if l.strip() else None
+        if not n: continue
+        theirs = [k for k, x in enumerate(src[:at]) if S.decl_name(x, 0) == n and n not in sc.aliased_at[k]]
+        if any(_norm_decl(src[k]) != _norm_decl(l) for k in theirs): clash.append(n)
+    # a clashing earlier declaration keeps its own name up to the block: alias it there instead
+    head = ["#define %s %s__unit" % (n, n) for n in clash]
+    body = src[:at + 1] + [""] + list(lines) + [""] + src[at + 1:]
+    out = "\n".join(body).rstrip("\n") + "\n"
+    if clash:
+        include = '#include "common.h"\n'
+        at = (0 if out.startswith(include) else out.find('\n' + include) + 1) + len(include)
+        out = out[:at] + "\n".join(head) + "\n" + out[at:]
+        marker = "\n".join(lines)
+        out = out.replace(marker, "".join("#undef %s\n" % n for n in clash) + marker, 1)
+    return out
+
+NEIGHBOUR_ALIAS =r"^\s*#define\s+%s\s+%s__func_[0-9A-F]{8}\w*\s*$"
+
+def real_earlier_refs(text, name, snippet, loc):
+    """Frozen texts in which the neighbours before `name`'s entry (`loc`, locate's result) use the real `name`.
+
+    While `name` was asm, a neighbour that mentions it was isolated with a private alias (`#define NAME NAME__func_Y`
+    .. `#undef NAME`, body_for). Once `name` is C in the same unit, that alias makes the neighbour reference another
+    symbol than the definition. Yields ("real-refs", text) with those regions released, keeping the neighbour's own
+    declaration (the form the unit already uses), and ("real-refs-decl", text) with each of the released declarations
+    replaced by the definition's prototype. In either, a released region that uses `name` before any visible
+    declaration gets a forward declaration first: the unit's own declaration of `name` when it has one, else the
+    definition's prototype. Later regions keep their aliases. Nothing is yielded when there is no such region."""
+    if loc is None: return
+    lines, own = text.splitlines(), normalize(snippet).splitlines()
+    at = next((k for k, l in enumerate(own) if S.DEFN.match(l) and S.DEFN.match(l).group(1) == name), None)
+    sig = S.definition_header(own, at) if at is not None else None
+    proto = "extern %s;" % " ".join(sig[0].split()) if sig else None
+    start = re.compile(NEIGHBOUR_ALIAS % (re.escape(name), re.escape(name)))
+    end = re.compile(r"^\s*#undef\s+%s\s*$" % re.escape(name))
+    regions, open_at = [], None
+    for k, l in enumerate(lines[:loc[0]]):
+        if open_at is None and start.match(l): open_at = k
+        elif open_at is not None and end.match(l): regions.append((open_at, k)); open_at = None
+    if not regions: return
+    # the unit's own declaration of `name` (first one, inside any alias region or not)
+    unit_decl = next((l.strip() for l in lines if S.decl_name(l, 0) == name and "(" in l), None)
+    sc = Scan(text)
+    word = re.compile(r"\b%s\b" % re.escape(name))
+    for tag in ("real-refs", "real-refs-decl"):
+        if tag == "real-refs-decl" and proto is None: continue
+        out, changed = list(lines), False
+        for a, b in reversed(regions):
+            body, depth, seen_decl, fwd = [], 0, name in sc.declared_at[a], False
+            for l in out[a + 1:b]:
+                n = S.decl_name(l, depth) if depth == 0 else None
+                if n == name:
+                    seen_decl = True
+                    if tag == "real-refs-decl" and _norm_decl(l) != _norm_decl(proto): l = proto; changed = True
+                elif not seen_decl and word.search(l) and not l.lstrip().startswith("#"):
+                    fwd = seen_decl = True
+                depth += l.count("{") - l.count("}")
+                body.append(l)
+            out[a:b + 1] = ([unit_decl or proto] if fwd and (unit_decl or proto) else []) + body
+        if tag == "real-refs" or changed:
+            yield tag, "\n".join(out) + "\n"
 
 def orphan_lates(text):
     """Give scalar late data C storage when its last ASM instruction donor lands.
@@ -1007,3 +1219,16 @@ if __name__ == "__main__" and sys.argv[1] == "report":
             fh.write("## %s (%d)\n" % (kind, len(items)) + "".join(l + "\n" for l in items) + "\n")
     print("accepted %d; rejected by reason: %s; needs_model.txt: %d" % (sum(len(v["accepted"]) for v in res.values()),
           ", ".join("%s=%d" % (k, len(v)) for k, v in sorted(kinds.items())), len(model)))
+
+if __name__ == "__main__" and sys.argv[1] == "adopt-storage":
+    # reconcile_frozen.py adopt-storage SEG/FILE: put the unit's declared .bss/.data storage block
+    # (bss_splits.json / data_splits.json "storage") into its frozen source, aliasing clashing declarations
+    import data_layout
+    unit = tuple(sys.argv[2].split("/")); path = "src/%s/%s.c" % unit
+    text = open(path).read()
+    for blocks, lines in ((S.BSS_STORAGE, bss_layout.storage_lines), (S.DATA_STORAGE, data_layout.storage_lines)):
+        if unit in blocks: text = adopt_storage(text, blocks[unit], lines(blocks[unit]))
+    for function, block in S.BSS_AFTER.get(unit, {}).items():
+        text = adopt_after(text, unit[0], unit[1], function, bss_layout.after_lines(function, block))
+    open(path, "w").write(text)
+    print("wrote", path)

@@ -7,7 +7,7 @@ objdiff then diffs them function by function. Data measures are replaced using t
 actual linked layout and compiler-only byte provenance (see progress_data.py)."""
 import glob, json, os, re, subprocess, sys
 import yaml
-from progress_code import source_units, target_source, unit_complete, c_only_source
+from progress_code import source_units, target_source, unit_complete, c_only_source, lib_symbol_names
 HH = os.path.normpath(os.path.join(os.path.dirname(__file__), "../.."))
 os.chdir(HH)
 OUT = "build/progress"; os.makedirs(OUT + "/target", exist_ok=True); os.makedirs(OUT + "/base", exist_ok=True)
@@ -24,8 +24,9 @@ def lib_base(seg, funcs):
     start = int(os.path.basename(seg), 16)
     with open(src, "rb") as fh:
         e = ELFFile(fh); ti = next(i for i, x in enumerate(e.iter_sections()) if x.name == ".text")
-        names = {x["st_value"]: x.name for x in e.get_section_by_name(".symtab").iter_symbols()
-                 if x["st_info"]["type"] == "STT_FUNC" and x["st_shndx"] == ti}
+        names = lib_symbol_names((x.name, x["st_value"], x["st_size"], x["st_info"]["bind"])
+                                 for x in e.get_section_by_name(".symtab").iter_symbols()
+                                 if x["st_info"]["type"] == "STT_FUNC" and x["st_shndx"] == ti)
     ren = []
     for f in funcs:
         n = os.path.basename(f)[:-2]

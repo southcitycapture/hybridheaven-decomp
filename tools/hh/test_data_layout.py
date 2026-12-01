@@ -60,6 +60,13 @@ class SplitTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'not both'):
                 data_layout.storage(str(path))
 
+    def test_main_units_are_split_like_other_segments(self):
+        # gen_splat splits main's generic data/BSS around its own units' spans (main/80001060 since 12-01)
+        layout = {('main', '80000100'): (0x80000040, 0x10), ('main', '80000200'): (0x80000020, 0x20),
+                  ('file001', '80000300'): (0x80000060, 0x10), ('main', '80000400'): (0x80000080, 0x10)}
+        self.assertEqual(data_layout.segment_spans('main', layout, exclude={'main/80000400'}),
+                         [(0x80000020, 0x20, 'main/80000200'), (0x80000040, 0x10, 'main/80000100')])
+
     def test_linker_asserts_start_and_end(self):
         script = '        build/src/file999/80000000.o(.data);\n'
         linked = data_layout.linker_layout(script, self.LAYOUT)

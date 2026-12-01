@@ -761,7 +761,108 @@ s32 func_801E3444(s32 arg0, s32 arg1) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file047/801E1BE0/func_801E34D8.s")
+#undef OBJ
+#define func_801C1088 func_801C1088__func_801E34D8
+#define func_801C10D8 func_801C10D8__func_801E34D8
+#define func_801C1134 func_801C1134__func_801E34D8
+#define func_801E2758_Struct1 func_801E2758_Struct1__func_801E34D8
+#define func_801E2758_Struct2 func_801E2758_Struct2__func_801E34D8
+#define OBJ ((func_801E2758_Struct1 **)D_8038D8D0)
+typedef struct func_801E2758_Struct2 {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[2];
+    s16 unk12;
+    u8 pad14[4];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    s32 unk24;
+    u8 pad28[8];
+    s32 unk30;
+    u8 pad34[0x14];
+    u8 unk48;
+    u8 unk49;
+    u8 unk4A;
+    u8 unk4B;
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+    u8 unk4F;
+} func_801E2758_Struct2;
+typedef struct func_801E2758_Struct1 {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad23[0x30 - 0x23];
+    func_801E2758_Struct2 *unk30;
+} func_801E2758_Struct1;
+#define OBJ ((func_801E2758_Struct1 **)D_8038D8D0)
+extern s32 func_801C1088();
+extern s32 func_801C10D8();
+extern s32 func_801C1134();
+s32 func_801E34D8(s32 arg0, s32 arg1) {
+    static s32 D_801E3E50;
+    u32 v;
+    u32 n;
+    f32 f;
+
+    if (func_801C1088(3, 9, 0x96) != 0) {
+        func_801C10D8(3, 9);
+        return 3;
+    }
+    v = func_801C1134(3, 9);
+    switch (D_801E3D38) {
+    case 0:
+        if (v >= 0x3D) {
+            D_801E3D38 = 1;
+            break;
+        } else {
+            f = (f32)v / 60.0f;
+            OBJ[4]->unk30->unk4B = 255.0f * f;
+        }
+        break;
+    case 1:
+        break;
+    }
+    switch (D_801E3D3C) {
+    case 0:
+        if (func_801C1088(3, 9, 0xF, v) != 0) {
+            D_801E3E50 = 1;
+            D_801E3D3C = 1;
+        } else {
+            f = (f32)v / 15.0f;
+            OBJ[4]->unk30->unk1C = (0.9f) * f + (0.1f);
+        }
+        break;
+    case 1:
+        if (D_801E3E50 != 0) {
+            n = (v - 0xF) % 10;
+        } else {
+            n = 9 - (v - 0xF) % 10;
+        }
+        if ((v - 0xF) % 10 >= 9) {
+            if (D_801E3E50 != 0) {
+                D_801E3E50 = 0;
+            } else {
+                D_801E3E50 = 1;
+            }
+        }
+        f = (f32)n / 9.0f;
+        OBJ[4]->unk30->unk1C = -0.25f * f + 1.0f;
+        break;
+    }
+    OBJ[4]->unk30->unk12 += 0x88;
+    return 2;
+}
+#undef OBJ
+#undef func_801C1088
+#undef func_801C10D8
+#undef func_801C1134
+#undef func_801E2758_Struct1
+#undef func_801E2758_Struct2
+#define OBJ ((func_801E2758_Struct1 **)D_8038D8D0)
 
 
 s32 func_801E37D4(s32 arg0, s32 arg1) {

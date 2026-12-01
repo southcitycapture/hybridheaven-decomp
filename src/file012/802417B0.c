@@ -510,21 +510,87 @@ extern u8 func_8022B3E0[];
 extern s32 func_8022AB58(void *, void *);
 extern s32 func_8012C6B4(s32);
 
+#undef D_801BBBF0
+#undef D_801BC03C
+#undef D_801BC3D8
+#undef D_801BCC21
+#undef D_80242874
+#undef func_8012C6B4
+#undef func_8022AB58
+#undef func_8022B3E0
+#undef func_80242874_Struct
+#undef func_80242874_StructInfo
+#undef func_80242874_StructInfo2
+#undef func_80242874_StructInfo3
+#define D_801BBBF0 D_801BBBF0__func_80242874_5fc14322
+#define D_801BC03C D_801BC03C__func_80242874_5fc14322
+#define D_801BC3D8 D_801BC3D8__func_80242874_5fc14322
+#define D_801BCC21 D_801BCC21__func_80242874_5fc14322
+#define D_80242874 D_80242874__func_80242874_5fc14322
+#define func_8012C6B4 func_8012C6B4__func_80242874_5fc14322
+#define func_8022AB58 func_8022AB58__func_80242874_5fc14322
+#define func_8022B3E0 func_8022B3E0__func_80242874_5fc14322
+#define func_80242874_Struct func_80242874_Struct__func_80242874_5fc14322
+#define func_80242874_StructInfo func_80242874_StructInfo__func_80242874_5fc14322
+#define func_80242874_StructInfo2 func_80242874_StructInfo2__func_80242874_5fc14322
+#define func_80242874_StructInfo3 func_80242874_StructInfo3__func_80242874_5fc14322
+
+extern u8 D_801BC3D8[];
+
+
+struct func_80242874_Struct {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 pad10[0x91 - 0x10];
+    u8 unk91;
+    u8 unk92;
+    u8 unk93;
+    u8 pad94[0x9A - 0x94];
+    s16 unk9A;
+    u8 pad9C[0xA0 - 0x9C];
+    u8 unkA0;
+    u8 padA1[0xA8 - 0xA1];
+    u8 unkA8;
+    u8 padA9[3];
+    void *unkAC;
+    void *unkB0;
+};
+struct func_80242874_StructInfo {
+    s16 unk0;
+    s16 unk2;
+};
+struct func_80242874_StructInfo2 {
+    u8 pad0[0x30];
+    u32 unk30;
+};
+struct func_80242874_StructInfo3 {
+    u8 pad0[4];
+    s16 unk4;
+    s16 unk6;
+    u8 pad8[0x38 - 8];
+    u32 unk38;
+    u8 pad3C[0x2D8 - 0x3C];
+    u8 unk2D8;
+};
+extern u8 D_801BCC21;
+extern u8 D_801BBBF0[];
+extern u8 D_801BC03C[];
+extern u8 D_80242874[];
+extern u8 func_8022B3E0[];
+extern s32 func_8022AB58(void *, void *);
+extern s32 func_8012C6B4(s32);
+
 void func_80242874(arg0, arg1)
 struct func_80242874_Struct *arg0;
 u8 arg1;
 {
     struct func_80242874_StructInfo3 *a1;
     struct func_80242874_StructInfo2 *a3;
-    u32 t38;
     u32 bits;
     s32 v;
     s32 cur;
-    s32 c;
-    s32 x;
-    s32 k;
+    s32 busy;
 
-    k = 6;
     cur = arg0->unkC;
     v = *(s32 *)((u8 *)&D_801BBBF0 + 0xDC);
     a1 = (v == cur) ? (void *)D_801BC03C : (void *)D_801BC3D8;
@@ -533,16 +599,17 @@ u8 arg1;
     } else {
         a3 = (void *)D_801BC03C;
     }
-    c = ((u8 *)&D_801BBBF0)[0x1031];
-    if (k != c &&(x = arg0->unkA8) != 0) {
-        arg0->unkA8 = 0;
-        c = D_801BCC21;
+    if (D_801BBBF0[0x1031] != 6) {
+        busy = arg0->unkA8;
+        if (busy != 0) {
+            arg0->unkA8 = 0;
+        }
     }
-    if (k == c) {
+    if (D_801BBBF0[0x1031] == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (c == 7) {
+    if (D_801BBBF0[0x1031] == 7) {
         arg0->unkAC = D_80242874;
         arg0->unkB0 = (void *)func_80242364;
         func_800058DC((s32)arg0, func_8022B3E0);
@@ -592,6 +659,30 @@ u8 arg1;
         }
     }
 }
+#undef D_801BBBF0
+#undef D_801BC03C
+#undef D_801BC3D8
+#undef D_801BCC21
+#undef D_80242874
+#undef func_8012C6B4
+#undef func_8022AB58
+#undef func_8022B3E0
+#undef func_80242874_Struct
+#undef func_80242874_StructInfo
+#undef func_80242874_StructInfo2
+#undef func_80242874_StructInfo3
+#define D_801BBBF0 D_801BBBF0__func_80242874_3d8c4cb1
+#define D_801BC03C D_801BC03C__func_80242874_3d8c4cb1
+#define D_801BC3D8 D_801BC3D8__func_80242874_3d8c4cb1
+#define D_801BCC21 D_801BCC21__func_80242874_3d8c4cb1
+#define D_80242874 D_80242874__func_80242874_3d8c4cb1
+#define func_8012C6B4 func_8012C6B4__func_80242874_3d8c4cb1
+#define func_8022AB58 func_8022AB58__func_80242874_3d8c4cb1
+#define func_8022B3E0 func_8022B3E0__func_80242874_3d8c4cb1
+#define func_80242874_Struct func_80242874_Struct__func_80242874_3d8c4cb1
+#define func_80242874_StructInfo func_80242874_StructInfo__func_80242874_3d8c4cb1
+#define func_80242874_StructInfo2 func_80242874_StructInfo2__func_80242874_3d8c4cb1
+#define func_80242874_StructInfo3 func_80242874_StructInfo3__func_80242874_3d8c4cb1
 #undef D_801BBBF0
 #undef D_801BC03C
 #undef D_801BC3D8

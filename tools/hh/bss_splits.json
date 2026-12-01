@@ -1,10 +1,15 @@
 {
+  "file011/8021B150": {"span": ["0x80240730", "0x30"], "storage": "tools/hh/bss_storage/file011/8021B150.c"},
   "file025/801CC210": ["0x801E07A0", "0x2B0"],
+  "file025/801CCD20": {"span": ["0x801E0BC0", "0x150"], "storage": "tools/hh/bss_storage/file025/801CCD20.c", "function": "func_801CD71C",
+                       "after": {"func_801CD71C": "tools/hh/bss_storage/file025/801CCD20.after_801CD71C.c"}},
   "file025/801CDE80": ["0x801E11E0", "0x10"],
   "file025/801CE760": ["0x801E1210", "0x60"],
   "file025/801D0690": ["0x801E1310", "0x10"],
   "file025/801D0CD0": ["0x801E1350", "0x10"],
   "file025/801D1760": ["0x801E13E0", "0x50"],
+  "file025/801D3300": {"span": ["0x801E14A0", "0x160"], "storage": "tools/hh/bss_storage/file025/801D3300.c", "function": "func_801D38B4",
+                       "after": {"func_801D38B4": "tools/hh/bss_storage/file025/801D3300.after_801D38B4.c"}},
   "file025/801D46F0": ["0x801E1610", "0x10"],
   "file025/801D4C90": ["0x801E1670", "0x10"],
   "file025/801D5420": ["0x801E16C0", "0x30"],
@@ -13,5 +18,7 @@
     "span": ["0x801E1758", "0x10"],
     "symbols": {"D_801E1758": "0x8", "D_801E1760": "0x4"}
   },
-  "file025/801D6C80": ["0x801E1790", "0x10"]
+  "file025/801D6C80": ["0x801E1790", "0x10"],
+  "file047/801E1BE0": ["0x801E3E50", "0x10"],
+  "file037/801E1BE0": ["0x801E6E50", "0x60"]
 }

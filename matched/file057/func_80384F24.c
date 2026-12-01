@@ -1,4 +1,6 @@
-#include "context.h"
+#include "common.h"
+extern void func_80146088(void *, void *, s8 *);
+
 
 struct func_80384F24_Struct { u16 *unk0; s32 *unk4; };
 struct func_80384F24_Local {
@@ -11,6 +13,7 @@ struct func_80384F24_Local {
     s32 w40;
     u8 pad44[8];
     s16 s4C, s4E, s50, s52, s54, s56;
+    u8 pad58[8];
 };
 extern struct func_80384F24_Struct *D_80172594;
 extern u8 D_80389BB4[];
@@ -18,9 +21,9 @@ extern u8 D_80389BB4[];
 void func_80384F24(arg0, arg1, arg2, arg3, arg4)
     void *arg0; s16 arg1; s16 arg2; u8 arg3; s8 *arg4;
 {
-    s32 pad[2];
     struct func_80384F24_Local l;
-    s32 pad2[2];
+    struct func_80384F24_Struct *res;
+    s32 id;
 
     l.x24 = arg1;
     l.y26 = arg2;
@@ -36,8 +39,10 @@ void func_80384F24(arg0, arg1, arg2, arg3, arg4)
     l.c33 = 0xFF;
     l.s34 = 0x66;
     l.s36 = 0;
-    l.s3C = *D_80172594->unk0;
-    l.w40 = D_80172594->unk4[arg3 & 0xFFFF];
+    res = D_80172594;
+    id = arg3;
+    l.s3C = *res->unk0;
+    l.w40 = res->unk4[(u16)id];
     l.s52 = 0;
     l.s50 = 0;
     *(void **)(D_80389BB4 + 0xC) = &l;

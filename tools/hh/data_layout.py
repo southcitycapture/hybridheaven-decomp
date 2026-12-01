@@ -44,6 +44,14 @@ def owners(path=SPLITS):
     return out
 
 
+def segment_spans(segment, layout, exclude=()):
+    """[(vram, size, 'SEG/FILE')] of one segment's units in an owners() layout (.data or .bss), leaving out units
+    named in `exclude` (main's library storage, placed from libultra.json). gen_splat splits main's generic data and
+    BSS around these, as it does every other code segment's (main/80001060 owns .data 0x80037730+0x40)."""
+    return sorted((address, size, '/'.join(unit)) for unit, (address, size) in layout.items()
+                  if unit[0] == segment and '/'.join(unit) not in exclude)
+
+
 def claimants(path=SPLITS):
     """{(seg, cfile): function} for the spans that name the function bringing their storage."""
     return {tuple(key.split('/')): value['function'] for key, value in placements(path).items()

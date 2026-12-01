@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u16 D_8017DC40;
 s32 func_803879D0(u8 arg0, u16 arg1);
 
@@ -29,21 +30,7 @@ extern u8 D_80388F00[];
 extern func_80387A20_Struct *func_80005670(s32, s32);
 extern s32 func_8022B640(s32);
 
-#define HEALTH_CASE(n, percent, limit) \
-    amount = func_803879D0(percent, limit); \
-    ptr = func_80005670(arg0, (s32)D_80388F00); \
-    if (amount < STATS->maximum - STATS->current) { ptr->amount = amount; } \
-    else { ptr->amount = STATS->maximum - STATS->current; } \
-    ptr->kind = n
-
-#define BOOST_CASE(n, field) \
-    ptr = func_80005670(arg0, (s32)D_80388F00); \
-    ptr->kind = ptr->amount = 0; \
-    ptr->boost = n; \
-    ptr->duration = (u16)(func_8022B640(5) + 16); \
-    STATS->field = STATS->field + ptr->duration
-
-void func_80387A20(register s32 arg0, u8 arg1) {
+void func_80387A20(s32 arg0, u8 arg1) {
     func_80387A20_Struct *ptr;
     u16 amount;
 

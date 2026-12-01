@@ -99,14 +99,8 @@ if [ -n "$PREVIOUS" ] && [ -f "$PREVIOUS" ]; then
 import re, sys
 sys.path.insert(0, __import__("os").environ.get("HH", "") + "/tools/hh")
 import rule_check as RC
-t = open(sys.argv[1]).read(); fn = sys.argv[2]
-m = re.search(r'(?m)^[^\n;#]*\b%s\s*\([^;{]*\)\s*\{' % re.escape(fn), t)
-body = ""
-if m:
-    i, d = m.end(), 1
-    while i < len(t) and d: d += (t[i] == '{') - (t[i] == '}'); i += 1
-    body = t[m.end():i - 1]
-for r, k, d in RC.hits("", whole_body=body):
+# the definition as the gate finds it (srcbuild.fn_body, old-style definitions too)
+for r, k, d in RC.function_hits(open(sys.argv[1]).read(), sys.argv[2]) or []:
     if k == "hard": print("- %s: `%s`" % (r, " ".join(d.split())))
 PYEOF
     } >> "$W/prompt.md"

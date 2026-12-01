@@ -468,6 +468,28 @@ typedef struct func_802292D0_StructArg1 {
 typedef struct func_802292D0_StructRecord { u8 value; u8 pad[27]; } func_802292D0_StructRecord;
 extern func_802292D0_StructRecord D_801842A9[];
 
+#undef D_801842A9
+#define D_801842A9 D_801842A9__func_802292D0_5d096176
+#define func_802292D0_StructArg0 func_802292D0_StructArg0__func_802292D0_5d096176
+#define func_802292D0_StructArg1 func_802292D0_StructArg1__func_802292D0_5d096176
+#define func_802292D0_StructRecord func_802292D0_StructRecord__func_802292D0_5d096176
+
+
+typedef struct func_802292D0_StructArg0 {
+    u8 pad0[2];
+    u16 unk2;
+} func_802292D0_StructArg0;
+
+typedef struct func_802292D0_StructArg1 {
+    u8 pad0[0x2D9];
+    u8 unk2D9;
+    u8 pad1[0x332 - 0x2DA];
+    u8 unk332;
+} func_802292D0_StructArg1;
+
+typedef struct func_802292D0_StructRecord { u8 value; u8 pad[27]; } func_802292D0_StructRecord;
+extern func_802292D0_StructRecord D_801842A9[];
+
 void func_802292D0(func_802292D0_StructArg0 *arg0, func_802292D0_StructArg1 *arg1) {
     u8 raw;
     s32 k;
@@ -484,9 +506,8 @@ void func_802292D0(func_802292D0_StructArg0 *arg0, func_802292D0_StructArg1 *arg
         if (k >= 0xE) {
             b = 1;
         }
-        t = D_801842A9[raw].value;
         one = 1;
-        if (one == (t | 0) || t == 3) {
+        if (one == D_801842A9[raw].value || D_801842A9[raw].value == 3) {
             a = 1;
         }
         t = arg1->unk332;
@@ -523,6 +544,11 @@ void func_802292D0(func_802292D0_StructArg0 *arg0, func_802292D0_StructArg1 *arg
         }
     }
 }
+#undef D_801842A9
+#undef func_802292D0_StructArg0
+#undef func_802292D0_StructArg1
+#undef func_802292D0_StructRecord
+#define D_801842A9 D_801842A9__func_802292D0
 #undef D_801842A9
 
 

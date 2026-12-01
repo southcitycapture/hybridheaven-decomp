@@ -24,7 +24,95 @@ def owners():
 def explicit_owners():
     """Opt-in list of genuine compiler objects, keyed by their original address names."""
     return {tuple(unit.split('/')): {name: int(size, 16) for name, size in entry['symbols'].items()}
-            for unit, entry in placements().items() if isinstance(entry, dict)}
+            for unit, entry in placements().items() if isinstance(entry, dict) and 'symbols' in entry}
+
+
+# A unit's .bss holds its file-scope objects and its functions' local statics, in source order (IDO places each
+# object at the next 8-byte boundary). An entry can name both halves:
+#   "storage": "tools/hh/bss_storage/SEG/FILE.c"  the file-scope definitions (uninitialized, in address order), which
+#                srcbuild renders right after `#include "common.h"` (as data_layout's .data storage) so every function
+#                of the unit, C or still GLOBAL_ASM, sees the same definitions;
+#   "function": "func_X"   the function whose C definition brings the rest of the span (its local statics). While it
+#                is still GLOBAL_ASM the unit's .bss is only its storage, at the span's start (landing_pending): the
+#                in-file checks accept that, but the full link asserts the span's end, so declare the span in the
+#                same change that lands the function.
+# Local statics have no symbols: "symbols" lists the file-scope objects only (check_symbols).
+STORAGE_BEGIN = '/* hh-bss-storage begin (tools/hh/bss_splits.json) */'
+STORAGE_END = '/* hh-bss-storage end */'
+
+
+def claimants():
+    """{(seg, cfile): function} for the spans whose last objects come with one function's C definition."""
+    return {tuple(unit.split('/')): entry['function'] for unit, entry in placements().items()
+            if isinstance(entry, dict) and entry.get('function')}
+
+
+def storage_blocks(root='.'):
+    """{(seg, cfile): the storage definitions' text (stripped)}."""
+    out = {}
+    for unit, entry in placements().items():
+        if isinstance(entry, dict) and entry.get('storage'):
+            block = (Path(root) / entry['storage']).read_text().strip()
+            if '=' in block:
+                raise ValueError('.bss storage must be uninitialized: ' + unit)
+            out[tuple(unit.split('/'))] = block
+    return out
+
+
+def storage_lines(block):
+    return [STORAGE_BEGIN] + block.splitlines() + [STORAGE_END]
+
+
+# Objects IDO placed after a function's local statics come from definitions after that function in the source (IDO
+# lays out .bss in order of appearance: file-scope objects and each function's statics where they occur). An entry's
+#   "after": {"func_X": "tools/hh/bss_storage/SEG/FILE.after_X.c"}
+# holds those definitions; srcbuild renders each right after func_X's entry (C or GLOBAL_ASM). Such a span is only
+# right once func_X is C (its statics come first), so it is declared in the change that lands func_X, which is
+# also the entry's "function" (the claimant). file025/801D3300: func_801D38B4's static at 0x801E14D4, then
+# D_801E14D8 (0x128) which only it uses.
+AFTER_BEGIN = '/* hh-bss-storage after %s begin (tools/hh/bss_splits.json) */'
+AFTER_END = '/* hh-bss-storage after %s end */'
+
+
+def after_blocks(root='.'):
+    """{(seg, cfile): {function: the definitions placed right after it (stripped)}}."""
+    out = {}
+    for unit, entry in placements().items():
+        if isinstance(entry, dict) and entry.get('after'):
+            for function, path in entry['after'].items():
+                block = (Path(root) / path).read_text().strip()
+                if '=' in block:
+                    raise ValueError('.bss storage must be uninitialized: ' + unit)
+                out.setdefault(tuple(unit.split('/')), {})[function] = block
+    return out
+
+
+def after_lines(function, block):
+    return [AFTER_BEGIN % function] + block.splitlines() + [AFTER_END % function]
+
+
+def after_problem(text, function, block):
+    """None if `text` holds the storage that follows `function` verbatim, once, after the function's definition."""
+    want = '\n'.join(after_lines(function, block))
+    if text.count(want) != 1:
+        return "source lacks the .bss storage that follows %s (tools/hh/bss_splits.json)" % function
+    at = text.index(want)
+    if not re.search(r'(?m)^[A-Za-z_][\w\s\*]*\b%s\s*\(' % re.escape(function), text[:at]) or \
+            re.search(r'(?m)^#pragma GLOBAL_ASM\("[^"]*/%s\.s"\)' % re.escape(function), text[at:]):
+        return "the .bss storage that follows %s is not after its definition" % function
+    return None
+
+
+def storage_problem(text, block):
+    """None if `text` (a unit's source) holds the .bss storage block verbatim, once."""
+    if text.count('\n'.join(storage_lines(block))) != 1:
+        return "source lacks the unit's .bss storage block (tools/hh/bss_splits.json)"
+    return None
+
+
+def landing_pending(claimant, defined):
+    """True while the span's claiming function is not defined in the unit (`defined`: the C functions it defines)."""
+    return bool(claimant) and claimant not in defined
 
 
 def packed_segments(layout, explicit):

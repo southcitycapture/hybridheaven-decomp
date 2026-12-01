@@ -1,4 +1,5 @@
 #include "common.h"
+#include "common.h"
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -59,11 +60,7 @@ typedef struct func_80369F54_StructOffsets {
     f32 unk14;
 } func_80369F54_StructOffsets;
 
-void func_80369F54(arg0, arg1, arg2)
-s32 *arg0;
-s32 arg1;
-s32 arg2;
-{
+func_80369F54_StructVec func_80369F54(s32 arg1, s32 arg2) {
     struct func_80369C7C_Obj1 *other;
     func_80369F54_StructInfo *info;
     func_80369F54_StructState *state;
@@ -77,7 +74,7 @@ s32 arg2;
     func_80369F54_StructVec vec;
     f32 delta;
     f32 adjust;
-    u8 unused;
+    s32 type;
 
     if ((struct func_80369C7C_Obj1 *)arg1 != D_801BBBF0.unkDC) {
         other = D_801BBBF0.unkDC;
@@ -100,10 +97,11 @@ s32 arg2;
     if (func_80369CF4((struct func_80369C7C_Obj1 *)arg1, angle) != 0) {
         xoff *= -1.0f;
     }
-    if (state->unk2D8 == 4 || state->unk2D8 == 6) {
+    type = state->unk2D8;
+    if (type == 4 || type == 6) {
         delta = (f32)((f64)info->unk54 - (3.370217));
         if (state->unk2D9 != 0x41) {
-            if (state->unk2D8 == 6) {
+            if (type == 6) {
                 adjust = delta;
             } else {
                 adjust = -delta;
@@ -111,7 +109,7 @@ s32 arg2;
             zoff += adjust;
         }
     } else {
-        if (state->unk2D8 == 5) {
+        if (type == 5) {
             adjust = (f32)((f64)z - (12.663279));
         } else {
             adjust = -(f32)((f64)z - (12.663279));
@@ -121,5 +119,5 @@ s32 arg2;
     vec.x = sine * zoff + cosine * xoff;
     vec.z = cosine * zoff - sine * xoff;
     vec.y = 0.0f;
-    *(func_80369F54_StructVec *)arg0 = arg0 ? vec : vec;
+    return vec;
 }

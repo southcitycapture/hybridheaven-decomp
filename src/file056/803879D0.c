@@ -60,7 +60,48 @@ extern s32 func_8022B640(s32);
     ptr->duration = (u16)(func_8022B640(5) + 16); \
     STATS->field = STATS->field + ptr->duration
 
-void func_80387A20(register s32 arg0, u8 arg1) {
+#undef D_80388F00
+#undef STATS
+#undef func_80005670
+#undef func_8022B640
+#undef func_803879D0
+#define D_80388F00 D_80388F00__func_80387A20_51d8be94
+#define func_80005670 func_80005670__func_80387A20_51d8be94
+#define func_8022B640 func_8022B640__func_80387A20_51d8be94
+#define func_803879D0 func_803879D0__func_80387A20_51d8be94
+#define func_80387A20_Struct func_80387A20_Struct__func_80387A20_51d8be94
+#define func_80387A20_StructStats func_80387A20_StructStats__func_80387A20_51d8be94
+
+s32 func_803879D0(u8 arg0, u16 arg1);
+
+
+typedef struct func_80387A20_Struct {
+    u8 pad[0x90];
+    u16 amount;
+    u16 kind;
+    u8 pad94[4];
+    u8 boost;
+    u8 pad99[1];
+    u16 duration;
+} func_80387A20_Struct;
+
+typedef struct func_80387A20_StructStats {
+    u16 maximum;
+    u16 current;
+    u8 pad04[0x3C];
+    u16 boost40;
+    u16 boost42;
+    u16 pad44;
+    u16 boost46;
+} func_80387A20_StructStats;
+
+#define STATS ((func_80387A20_StructStats *)&D_8017DC40)
+
+extern u8 D_80388F00[];
+extern func_80387A20_Struct *func_80005670(s32, s32);
+extern s32 func_8022B640(s32);
+
+void func_80387A20(s32 arg0, u8 arg1) {
     func_80387A20_Struct *ptr;
     u16 amount;
 
@@ -157,6 +198,18 @@ void func_80387A20(register s32 arg0, u8 arg1) {
         STATS->boost46 = STATS->boost46 + ptr->duration;
     }
 }
+#undef STATS
+#undef D_80388F00
+#undef func_80005670
+#undef func_8022B640
+#undef func_803879D0
+#undef func_80387A20_Struct
+#undef func_80387A20_StructStats
+#define D_80388F00 D_80388F00__func_80387A20
+#define STATS ((func_80387A20_StructStats *)&D_8017DC40)
+#define func_80005670 func_80005670__func_80387A20
+#define func_8022B640 func_8022B640__func_80387A20
+#define func_803879D0 func_803879D0__func_80387A20
 #undef STATS
 #undef HEALTH_CASE
 #undef BOOST_CASE

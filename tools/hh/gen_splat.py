@@ -55,6 +55,9 @@ head = head.replace("      - {MAIN_C}", "\n".join(c_lines("main", 0x1060, 0x8000
 LIBRARY = json.load(open('tools/hh/libultra.json'))
 data_spans = [(0x8004AB60, 0x190, 'main/8002C850')]
 bss_spans = [(0x800CBE20, 0x40, 'main/800269F0')]
+# main's own C units with source-owned writable spans (data_splits.json / bss_splits.json), like every other segment's
+data_spans += data_layout.segment_spans('main', DATA)
+bss_spans += data_layout.segment_spans('main', BSS, exclude=LIBRARY)
 for unit, entry in LIBRARY.items():
     for section, span in entry.get('storage', {}).items():
         assert unit.startswith('main/') and section in ('.data', '.bss')

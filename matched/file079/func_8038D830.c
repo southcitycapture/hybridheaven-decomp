@@ -1,10 +1,4 @@
-#define func_8038D830 func_8038D830_ctx
-#include "context.h"
-#undef func_8038D830
-
-extern s32 func_8022AB58();
-extern u8 func_8022B3E0[];
-
+#include "common.h"
 struct func_8038D830_G {
     u8 pad0[0xDC];
     s32 unkDC;
@@ -12,6 +6,18 @@ struct func_8038D830_G {
     u8 unk1031;
 };
 extern struct func_8038D830_G D_801BBBF0;
+extern u8 D_801BC03C;
+extern u8 D_801BC3D8;
+extern s32 func_800058DC(s32, void *);
+struct func_8038D638_StructA { u8 pad[0x30]; u32 pre:11; u32 f:2; u32 post:19; };
+struct func_8038D638_StructC {
+    u8 pad0[0x92]; u8 unk92; u8 unk93; u8 pad1[6]; s16 unk9A; u8 pad2[5]; u8 unkA1; u8 unkA2;
+};
+struct func_8038D638_StructD { u8 pad[0x2D8]; u8 unk2D8; u8 unk2D9; };
+s32 func_8038D638(struct func_8038D638_StructC *a0, struct func_8038D638_StructD *a1, struct func_8038D638_StructA *a2);
+
+extern s32 func_8022AB58();
+extern u8 func_8022B3E0[];
 
 struct func_8038D830_Struct {
     u8 pad0[0xC];
@@ -45,8 +51,6 @@ s32 arg1;
     struct func_8038D830_Obj *a1;
     struct func_8038D830_Obj *a2;
     u32 a3;
-    u32 v0;
-    u32 v1;
 
     a1 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct func_8038D830_Obj *)&D_801BC03C : (struct func_8038D830_Obj *)&D_801BC3D8;
     a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct func_8038D830_Obj *)&D_801BC3D8 : (struct func_8038D830_Obj *)&D_801BC03C;

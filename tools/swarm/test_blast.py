@@ -535,7 +535,8 @@ class Lander(unittest.TestCase):
         self.assertIn("file001 func_80000003", slurp(os.path.join(self.tmp, "queue/honest_swapped.txt")))
 
 
-LIVE = os.path.expanduser("~/work/hybrid-heaven-decomp")
+# this checkout's tools (12-01: was the live repository, so a checkout's own rule_check change went untested)
+LIVE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(LIVE, "tools/hh/srcbuild.py")), "needs the live repo (read only)")

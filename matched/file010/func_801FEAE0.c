@@ -1,6 +1,7 @@
 #include "common.h"
 
 
+
 typedef struct func_801FEAE0_Struct {
     s16 x, y, w, h;
     u8 r, g, b, a;
@@ -13,6 +14,7 @@ typedef struct func_801FEAE0_Struct {
     s32 unk1C;
     u8 pad20[8];
     s16 unk28, unk2A, unk2C, unk2E, unk30, unk32;
+    u8 pad34[8];
 } func_801FEAE0_Struct;
 typedef struct func_801FEAE0_StructData {
     u16 *unk0;
@@ -35,7 +37,6 @@ s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     s8 *arg5;
     volatile u8 arg6;
 {
-    u8 unusedTail[8];
     func_801FEAE0_Struct sp24;
     func_801FEAE0_StructData **dataRef = &D_80172570;
 

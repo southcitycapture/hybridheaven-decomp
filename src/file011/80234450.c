@@ -1938,7 +1938,6 @@ s32 func_80236C9C(void) {
 #define func_802387D4 func_802387D4__func_80236CC0
 #define func_802387D4_Struct0 func_802387D4_Struct0__func_80236CC0
 #define func_802387D4_Struct1 func_802387D4_Struct1__func_80236CC0
-#define func_80239A5C func_80239A5C__func_80236CC0
 #define func_80239E80 func_80239E80__func_80236CC0
 #define func_80239E80_Struct func_80239E80_Struct__func_80236CC0
 #define func_80239E80_StructQ func_80239E80_StructQ__func_80236CC0
@@ -2096,7 +2095,6 @@ extern void func_80239A5C();
 #undef func_802387D4
 #undef func_802387D4_Struct0
 #undef func_802387D4_Struct1
-#undef func_80239A5C
 #undef func_80239E80
 #undef func_80239E80_Struct
 #undef func_80239E80_StructQ
@@ -2124,7 +2122,6 @@ extern void func_80239A5C();
 #define func_802387D4 func_802387D4__func_80236CC0_51793d90
 #define func_802387D4_Struct0 func_802387D4_Struct0__func_80236CC0_51793d90
 #define func_802387D4_Struct1 func_802387D4_Struct1__func_80236CC0_51793d90
-#define func_80239A5C func_80239A5C__func_80236CC0_51793d90
 #define func_80239E80 func_80239E80__func_80236CC0_51793d90
 #define func_80239E80_Struct func_80239E80_Struct__func_80236CC0_51793d90
 #define func_80239E80_StructQ func_80239E80_StructQ__func_80236CC0_51793d90
@@ -2285,7 +2282,6 @@ extern void func_80239A5C();
 #undef func_802387D4
 #undef func_802387D4_Struct0
 #undef func_802387D4_Struct1
-#undef func_80239A5C
 #undef func_80239E80
 #undef func_80239E80_Struct
 #undef func_80239E80_StructQ
@@ -2311,7 +2307,6 @@ extern void func_80239A5C();
 #define func_802387D4 func_802387D4__func_80236CC0_94920227
 #define func_802387D4_Struct0 func_802387D4_Struct0__func_80236CC0_94920227
 #define func_802387D4_Struct1 func_802387D4_Struct1__func_80236CC0_94920227
-#define func_80239A5C func_80239A5C__func_80236CC0_94920227
 #define func_80239E80 func_80239E80__func_80236CC0_94920227
 #define func_80239E80_Struct func_80239E80_Struct__func_80236CC0_94920227
 #define func_80239E80_StructQ func_80239E80_StructQ__func_80236CC0_94920227
@@ -2539,7 +2534,6 @@ void func_80236CC0(func_80236CC0_Struct *arg0, s32 arg1) {
 #undef func_802387D4
 #undef func_802387D4_Struct0
 #undef func_802387D4_Struct1
-#undef func_80239A5C
 #undef func_80239E80
 #undef func_80239E80_Struct
 #undef func_80239E80_StructQ
@@ -2565,7 +2559,6 @@ void func_80236CC0(func_80236CC0_Struct *arg0, s32 arg1) {
 #define func_802387D4 func_802387D4__func_80236CC0_51793d90
 #define func_802387D4_Struct0 func_802387D4_Struct0__func_80236CC0_51793d90
 #define func_802387D4_Struct1 func_802387D4_Struct1__func_80236CC0_51793d90
-#define func_80239A5C func_80239A5C__func_80236CC0_51793d90
 #define func_80239E80 func_80239E80__func_80236CC0_51793d90
 #define func_80239E80_Struct func_80239E80_Struct__func_80236CC0_51793d90
 #define func_80239E80_StructQ func_80239E80_StructQ__func_80236CC0_51793d90
@@ -2591,7 +2584,6 @@ void func_80236CC0(func_80236CC0_Struct *arg0, s32 arg1) {
 #undef func_802387D4
 #undef func_802387D4_Struct0
 #undef func_802387D4_Struct1
-#undef func_80239A5C
 #undef func_80239E80
 #undef func_80239E80_Struct
 #undef func_80239E80_StructQ
@@ -2616,7 +2608,6 @@ void func_80236CC0(func_80236CC0_Struct *arg0, s32 arg1) {
 #define func_802387D4 func_802387D4__func_80236CC0
 #define func_802387D4_Struct0 func_802387D4_Struct0__func_80236CC0
 #define func_802387D4_Struct1 func_802387D4_Struct1__func_80236CC0
-#define func_80239A5C func_80239A5C__func_80236CC0
 #define func_80239E80 func_80239E80__func_80236CC0
 #define func_80239E80_Struct func_80239E80_Struct__func_80236CC0
 #define func_80239E80_StructQ func_80239E80_StructQ__func_80236CC0
@@ -2641,7 +2632,6 @@ void func_80236CC0(func_80236CC0_Struct *arg0, s32 arg1) {
 #undef func_802387D4
 #undef func_802387D4_Struct0
 #undef func_802387D4_Struct1
-#undef func_80239A5C
 #undef func_80239E80
 #undef func_80239E80_Struct
 #undef func_80239E80_StructQ
@@ -4538,7 +4528,6 @@ void func_80238928(func_80238928_Struct *arg0, s32 *arg1) {
 #define func_80235C1C_Struct func_80235C1C_Struct__func_80238E60
 #define func_80236348_StructArg func_80236348_StructArg__func_80238E60
 #define func_80236348_StructNode func_80236348_StructNode__func_80238E60
-#define func_80239A5C func_80239A5C__func_80238E60
 typedef struct func_80235C1C_Struct {
     u8 pad[0xA4];
     s8 unkA4;
@@ -4582,7 +4571,6 @@ extern void func_80239A5C();
 #undef func_80235C1C_Struct
 #undef func_80236348_StructArg
 #undef func_80236348_StructNode
-#undef func_80239A5C
 #define func_80235C1C func_80235C1C__func_80238E60_984692c6
 #define func_80235C1C_Struct func_80235C1C_Struct__func_80238E60_984692c6
 #define func_80236348 func_80236348__func_80238E60_984692c6
@@ -4593,7 +4581,6 @@ extern void func_80239A5C();
 #define func_80238E60_Struct98 func_80238E60_Struct98__func_80238E60_984692c6
 #define func_80239048 func_80239048__func_80238E60_984692c6
 #define func_802393F8 func_802393F8__func_80238E60_984692c6
-#define func_80239A5C func_80239A5C__func_80238E60_984692c6
 typedef struct func_80235C1C_Struct {
     u8 pad[0xA4];
     s8 unkA4;
@@ -4693,15 +4680,12 @@ void func_80238E60(func_80238E60_Struct *arg0, s32 arg1) {
 #undef func_80238E60_Struct98
 #undef func_80239048
 #undef func_802393F8
-#undef func_80239A5C
 #define func_80235C1C_Struct func_80235C1C_Struct__func_80238E60
 #define func_80236348_StructArg func_80236348_StructArg__func_80238E60
 #define func_80236348_StructNode func_80236348_StructNode__func_80238E60
-#define func_80239A5C func_80239A5C__func_80238E60
 #undef func_80235C1C_Struct
 #undef func_80236348_StructArg
 #undef func_80236348_StructNode
-#undef func_80239A5C
 
 
 
@@ -5878,8 +5862,102 @@ void func_80239A18(func_80239A18_Struct *arg0, s32 arg1) {
 }
 #undef func_8023A09C
 
-/* hh-block asm/nonmatchings/file011/80234450/_mrg_keep_tail_0518db7ed8e988b1.s {"functions":["func_80239A5C"],"rodata":[],"rodata_bytes":[2149844416,6231072,32]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/80234450/_mrg_keep_tail_0518db7ed8e988b1.s")
+/* hh-block asm/nonmatchings/file011/80234450/_ro_regular_224db020c729ae32.s {"functions":[],"rodata":[],"rodata_bytes":[2149844436,6231092,12],"rodata_section":".rodata"} */
+#pragma GLOBAL_ASM("asm/nonmatchings/file011/80234450/_ro_regular_224db020c729ae32.s")
+
+#define func_8023A09C func_8023A09C__func_80239A5C
+#define func_8023A09C_Struct func_8023A09C_Struct__func_80239A5C
+#define func_8023A09C_StructInner func_8023A09C_StructInner__func_80239A5C
+typedef struct func_8023A09C_StructInner {
+    u8 pad[0x31];
+    u8 high : 1;
+    u8 middle : 4;
+    u8 low : 3;
+} func_8023A09C_StructInner;
+typedef struct func_8023A09C_Struct {
+    u8 pad[0x98];
+    func_8023A09C_StructInner *unk98;
+} func_8023A09C_Struct;
+void func_8023A09C(func_8023A09C_Struct *arg0, s32 arg1);
+
+
+typedef struct func_80239A5C_StructInner {
+    u8 pad0[0x30];
+    u32 unk30;
+    u8 pad34[4];
+    u32 unk38;
+    u8 pad3C[0x2D4 - 0x3C];
+    u32 unk2D4;
+    s8 unk2D8;
+    u8 unk2D9;
+} func_80239A5C_StructInner;
+
+typedef struct func_80239A5C_StructArg {
+    u8 pad0[0x98];
+    func_80239A5C_StructInner *unk98;
+    u8 pad9C[0xA5 - 0x9C];
+    u8 unkA5;
+    u8 padA6[0xAC - 0xA6];
+    u16 unkAC;
+} func_80239A5C_StructArg;
+
+typedef struct func_80239A5C_StructNode {
+    u8 pad[0x22];
+    u8 unk22;
+} func_80239A5C_StructNode;
+
+void func_80239A5C(func_80239A5C_StructArg *arg0, s32 arg1) {
+    func_80239A5C_StructInner *inner;
+
+    inner = arg0->unk98;
+    if (arg0->unkAC >= 0x20) {
+        switch (arg0->unkA5) {
+        case 0:
+            if (inner->unk38 >> 31) {
+                inner->unk2D8 = 0x12;
+            } else if ((inner->unk30 << 11) >> 30) {
+                inner->unk2D8 = 0xE;
+            } else {
+                inner->unk2D8 = 0xD;
+            }
+            break;
+        case 1:
+            if (inner->unk38 >> 31) {
+                inner->unk2D8 = 0x10;
+            } else {
+                inner->unk2D8 = 0xF;
+            }
+            break;
+        case 2:
+            if (inner->unk38 >> 31) {
+                inner->unk2D8 = 0x11;
+            } else {
+                inner->unk2D8 = 0xE;
+            }
+            break;
+        case 3:
+        case 4:
+            inner->unk2D4 = (u32)(D_801842A0 + inner->unk2D9 * 0x1C);
+            break;
+        default:
+            goto dflt;
+        }
+        goto call;
+    dflt:
+        inner->unk2D8 = 0xD;
+    call:
+        func_800058DC(arg0, func_8023A09C);
+        return;
+    }
+    if ((u8) arg0->unkAC & 4) {
+        ((func_80239A5C_StructNode **) D_80240870)[(s8) arg0->unkA5]->unk22 = 0;
+    } else {
+        ((func_80239A5C_StructNode **) D_80240870)[(s8) arg0->unkA5]->unk22 = 1;
+    }
+}
+#undef func_8023A09C
+#undef func_8023A09C_Struct
+#undef func_8023A09C_StructInner
 
 #define func_80231CE4 func_80231CE4__func_80239BD0
 #define func_80239BD0_StructArg func_80239BD0_StructArg__func_80239BD0
@@ -6456,6 +6534,7 @@ s32 func_8023A1D4(u8 *arg0) {
 /* Readonly constants retained after the last ASM donor became C. */
 static const f64 D_802405A0__rodata[] = {102.0};
 
+
 static const unsigned char rodata_80234450_80240530[] = {
     0x53, 0x45, 0x54, 0xA1, 0xB8, 0x43, 0x4F, 0x4D, 0x42, 0x4F, 0xA1, 0xB8, 0x31, 0x00, 0x00, 0x00,
     0x53, 0x45, 0x54, 0xA1, 0xB8, 0x43, 0x4F, 0x4D, 0x42, 0x4F, 0xA1, 0xB8, 0x32, 0x00, 0x00, 0x00,
@@ -6468,4 +6547,5 @@ static const unsigned char rodata_80234450_80240578[] = {
     0x64, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 /* hh-placed-function func_80237B7C */
-/* hh-rodata-layout [176,[[0,64,8],[8,112,8],[16,0,64],[80,72,40],[120,120,56]]] */
+/* hh-placed-function func_80239A5C */
+/* hh-rodata-layout [176,[[0,64,8],[8,164,12],[24,112,8],[32,0,64],[96,72,40],[136,120,44]]] */

@@ -30,6 +30,44 @@ extern func_801FEAE0_StructData *D_80172570;
 extern func_801FEAE0_StructDesc D_80181A84;
 extern s32 func_80146088(void *, func_801FEAE0_StructDesc *, s8 *);
 
+#undef D_80172570
+#undef D_80181A84
+#undef func_80146088
+#define D_80172570 D_80172570__func_801FEAE0_e9f301c7
+#define D_80181A84 D_80181A84__func_801FEAE0_e9f301c7
+#define func_80146088 func_80146088__func_801FEAE0_e9f301c7
+#define func_801FEAE0_Struct func_801FEAE0_Struct__func_801FEAE0_e9f301c7
+#define func_801FEAE0_StructData func_801FEAE0_StructData__func_801FEAE0_e9f301c7
+#define func_801FEAE0_StructDesc func_801FEAE0_StructDesc__func_801FEAE0_e9f301c7
+
+
+
+typedef struct func_801FEAE0_Struct {
+    s16 x, y, w, h;
+    u8 r, g, b, a;
+    u8 r2, g2, b2, a2;
+    u16 flags;
+    s16 unk12;
+    u8 pad14[4];
+    u16 unk18;
+    u8 pad1A[2];
+    s32 unk1C;
+    u8 pad20[8];
+    s16 unk28, unk2A, unk2C, unk2E, unk30, unk32;
+    u8 pad34[8];
+} func_801FEAE0_Struct;
+typedef struct func_801FEAE0_StructData {
+    u16 *unk0;
+    s32 *unk4;
+} func_801FEAE0_StructData;
+typedef struct func_801FEAE0_StructDesc {
+    u8 pad[12];
+    func_801FEAE0_Struct *unkC;
+} func_801FEAE0_StructDesc;
+extern func_801FEAE0_StructData *D_80172570;
+extern func_801FEAE0_StructDesc D_80181A84;
+extern s32 func_80146088(void *, func_801FEAE0_StructDesc *, s8 *);
+
 s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     void *arg0;
     u8 arg1;
@@ -39,7 +77,6 @@ s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     s8 *arg5;
     volatile u8 arg6;
 {
-    u8 unusedTail[8];
     func_801FEAE0_Struct sp24;
     func_801FEAE0_StructData **dataRef = &D_80172570;
 
@@ -83,6 +120,15 @@ s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     D_80181A84.unkC = &sp24;
     return func_80146088(arg0, &D_80181A84, arg5);
 }
+#undef D_80172570
+#undef D_80181A84
+#undef func_80146088
+#undef func_801FEAE0_Struct
+#undef func_801FEAE0_StructData
+#undef func_801FEAE0_StructDesc
+#define D_80172570 D_80172570__func_801FEAE0
+#define D_80181A84 D_80181A84__func_801FEAE0
+#define func_80146088 func_80146088__func_801FEAE0
 #undef D_80172570
 #undef D_80181A84
 #undef func_80146088

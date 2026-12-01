@@ -107,7 +107,8 @@ def unit(job):
             result[name] = ('cannot sync: no built C definition', None)
         else:
             text = recipe(seg, cfile, name, source, span)
-            hard = [h[0] for h in rule_check.hits('', whole_body=rule_check.body_of(body)) if h[1] == 'hard']
+            hard = [h[0] for h in rule_check.hits('', whole_body=rule_check.body_of(body), macros=rule_check.macros_at(source, name),
+                                                  decls=body.split('{', 1)[0]) if h[1] == 'hard']
             if hard or re.search(r'^\s*#\s*define\s+(goto|return|if|else|while|for|do|switch|case|default|break|continue)\b', text, re.M) or re.search(r'\bif\s*\(\s*0\s*\)\s*\{', body):
                 result[name] = ('cannot sync: honesty gate ' + ', '.join(sorted(set(hard))), None)
             else:
