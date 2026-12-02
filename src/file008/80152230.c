@@ -1,6 +1,8 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file008/80152230/func_80152230.s")
+
+void func_80152230(void) {
+}
 
 void func_80152238(void) {
 }
