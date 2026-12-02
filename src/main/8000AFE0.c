@@ -1246,6 +1246,106 @@ typedef struct func_8000C768_StructState { u8 pad[0x4298]; func_8000C768_StructG
 #define G2(a,b) { func_8000C768_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
 #define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
+#undef CUR
+#undef FOGPOS
+#undef G2
+#undef GP
+#undef SHL
+#undef func_8000BC78
+#define D_80043750 D_80043750__func_8000C768_eeb0d06a
+#define D_80043758 D_80043758__func_8000C768_eeb0d06a
+#define D_800892B0 D_800892B0__func_8000C768_eeb0d06a
+#define D_8008D5BC D_8008D5BC__func_8000C768_eeb0d06a
+#define D_801BCD4C D_801BCD4C__func_8000C768_eeb0d06a
+#define D_801BCD58 D_801BCD58__func_8000C768_eeb0d06a
+#define D_801BCD60 D_801BCD60__func_8000C768_eeb0d06a
+#define D_801BCD70 D_801BCD70__func_8000C768_eeb0d06a
+#define func_8000B1E8_Outer func_8000B1E8_Outer__func_8000C768_eeb0d06a
+#define func_8000B1E8_Sub func_8000B1E8_Sub__func_8000C768_eeb0d06a
+#define func_8000BBF4_Struct func_8000BBF4_Struct__func_8000C768_eeb0d06a
+#define func_8000BC78 func_8000BC78__func_8000C768_eeb0d06a
+#define func_8000BC78_Arg func_8000BC78_Arg__func_8000C768_eeb0d06a
+#define func_8000BC78_Sub func_8000BC78_Sub__func_8000C768_eeb0d06a
+#define func_8000C4A8 func_8000C4A8__func_8000C768_eeb0d06a
+#define func_8000C4A8_StructCmd func_8000C4A8_StructCmd__func_8000C768_eeb0d06a
+#define func_8000C768_StructGfx func_8000C768_StructGfx__func_8000C768_eeb0d06a
+#define func_8000C768_StructObj func_8000C768_StructObj__func_8000C768_eeb0d06a
+#define func_8000C768_StructRaw func_8000C768_StructRaw__func_8000C768_eeb0d06a
+#define func_8000C768_StructState func_8000C768_StructState__func_8000C768_eeb0d06a
+#define func_8000C768_StructSub func_8000C768_StructSub__func_8000C768_eeb0d06a
+#define func_8000C768_StructTile func_8000C768_StructTile__func_8000C768_eeb0d06a
+#define CUR (((func_8000C768_StructState *)D_800892B0)->cur)
+#define GP D_8008D5BC
+#define G2(a,b) { func_8000C768_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
+#define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
+struct func_8000BBF4_Struct {
+    u8 pad[0x4280];
+    s32 start1;
+    s32 end1;
+    s32 start2;
+    s32 end2;
+};
+extern struct func_8000BBF4_Struct D_800892B0[];
+typedef struct func_8000C4A8_StructCmd { u32 w0, w1; } func_8000C4A8_StructCmd;
+extern func_8000C4A8_StructCmd *D_8008D5BC;
+#define GP D_8008D5BC
+struct func_8000B1E8_Sub {
+    u8 pad0[4];
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    u8 pad1[2];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+};
+struct func_8000B1E8_Outer {
+    u8 pad[0x2C];
+    struct func_8000B1E8_Sub *unk2C;
+    struct func_8000B1E8_Sub *unk30;
+};
+typedef struct func_8000BC78_Sub {
+    u16 unk0;
+    u8 pad2[0x22];
+    s32 unk24;
+    s32 unk28;
+} func_8000BC78_Sub;
+typedef struct func_8000BC78_Arg {
+    u8 pad0[0x2C];
+    func_8000BC78_Sub *unk2C;
+    func_8000BC78_Sub *unk30;
+} func_8000BC78_Arg;
+void func_8000BC78(func_8000BC78_Arg *arg0);
+void func_8000C4A8(struct func_8000B1E8_Outer *transform, s32 flags, s32 *out);
+
+typedef func_8000C4A8_StructCmd func_8000C768_StructGfx;
+typedef struct func_8000C768_StructSub {
+    u16 unk0; u8 pad2[0x22]; u32 unk24; s32 unk28; u16 unk2C; u8 pad2E[2];
+    u32 unk30; s32 unk34; u8 pad38[8]; s32 unk40, unk44;
+    u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E, unk4F;
+    u8 pad50[8]; u16 unk58;
+} func_8000C768_StructSub;
+typedef struct func_8000C768_StructObj {
+    u8 pad0[0x1C]; s32 unk1C; u8 pad20[4]; u32 unk24; u8 pad28[4];
+    func_8000C768_StructSub *unk2C, *unk30;
+} func_8000C768_StructObj;
+extern func_8000C768_StructGfx D_80043750;
+extern func_8000C768_StructGfx D_80043758;
+typedef struct func_8000C768_StructTile { u32 :20; u32 x:12; u32 :20; u32 y:12; u32 :20; u32 x2:12; u32 :20; u32 y2:12; } func_8000C768_StructTile;
+typedef struct func_8000C768_StructRaw { u32 x, y, x2, y2; } func_8000C768_StructRaw;
+extern func_8000C768_StructTile *D_801BCD4C;
+extern u8 D_801BCD58[];
+extern u8 D_801BCD60[];
+extern u8 D_801BCD70[];
+typedef struct func_8000C768_StructState { u8 pad[0x4298]; func_8000C768_StructGfx *cur; } func_8000C768_StructState;
+#define CUR (((func_8000C768_StructState *)D_800892B0)->cur)
+#define G2(a,b) { func_8000C768_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
+#define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
 void func_8000C768(func_8000C768_StructObj *arg0) {
     func_8000C768_StructGfx endA = D_80043750;
     func_8000C768_StructGfx endB = D_80043758;
@@ -1303,7 +1403,7 @@ void func_8000C768(func_8000C768_StructObj *arg0) {
             G2(0xDC08000A, D_801BCD48);
             G2(0xDC08030A, D_801BCD48 + 0x10);
             G2(SHL(D_801BCD4C->x, 12, 12) | 0xF2000000 | SHL(D_801BCD4C->y, 0, 12),
-               SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->x + 0x7C), 12, 12) | 0 | SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->y + 0x7C), 0, 12));
+               SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->x + 0x7C), 12, 12) | SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->y + 0x7C), 0, 12));
             G2(SHL(D_801BCD4C->x2, 12, 12) | 0xF2000000 | SHL(D_801BCD4C->y2, 0, 12),
                SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->x2 + 0x7C), 12, 12) | 0x1000000 | SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->y2 + 0x7C), 0, 12));
         }
@@ -1312,10 +1412,43 @@ void func_8000C768(func_8000C768_StructObj *arg0) {
         if (t3->unk24 & 0x8000) { G2(SHL(t3->unk49, 0, 12) | SHL(0xF2, 24, 8) | SHL(t3->unk48, 12, 12), SHL(t3->unk4B, 0, 12) | SHL(1, 24, 3) | SHL(t3->unk4A, 12, 12)); }
     }
     if (t3->unk28 != 0) {
-        func_8000C4A8((struct func_8000C4A8_StructObj *)arg0, t3->unk24, arg0->unk1C);
+        func_8000C4A8((struct func_8000B1E8_Outer *)arg0, t3->unk24, (s32 *)arg0->unk1C);
         if (!(t3->unk24 & 0x80000000)) { G2(0xDE000000, t3->unk28); if (t3->unk34 != 0) { G2(0xDE000000, t3->unk34); } }
-        else { func_8000BC78(arg0); }
+        else { func_8000BC78((func_8000BC78_Arg *)arg0); }
     }
 }
+#undef CUR
+#undef GP
+#undef G2
+#undef SHL
+#undef FOGPOS
+#undef D_80043750
+#undef D_80043758
+#undef D_800892B0
+#undef D_8008D5BC
+#undef D_801BCD4C
+#undef D_801BCD58
+#undef D_801BCD60
+#undef D_801BCD70
+#undef func_8000B1E8_Outer
+#undef func_8000B1E8_Sub
+#undef func_8000BBF4_Struct
+#undef func_8000BC78
+#undef func_8000BC78_Arg
+#undef func_8000BC78_Sub
+#undef func_8000C4A8
+#undef func_8000C4A8_StructCmd
+#undef func_8000C768_StructGfx
+#undef func_8000C768_StructObj
+#undef func_8000C768_StructRaw
+#undef func_8000C768_StructState
+#undef func_8000C768_StructSub
+#undef func_8000C768_StructTile
+#define CUR (((func_8000C768_StructState *)D_800892B0)->cur)
+#define FOGPOS(min,max) G2(0xDB080000, (SHL(((500 - (min)) * 256 / ((max) - (min))), 0, 16) | SHL((128000 / ((max) - (min))), 16, 16)))
+#define G2(a,b) { func_8000C768_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
+#define GP D_8008D5BC
+#define SHL(v,s,w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define func_8000BC78 func_8000BC78__func_8000C768
 #undef func_8000BC78
 

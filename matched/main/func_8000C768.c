@@ -1,4 +1,47 @@
-#include "context.h"
+#include "common.h"
+struct func_8000BBF4_Struct {
+    u8 pad[0x4280];
+    s32 start1;
+    s32 end1;
+    s32 start2;
+    s32 end2;
+};
+extern struct func_8000BBF4_Struct D_800892B0[];
+typedef struct func_8000C4A8_StructCmd { u32 w0, w1; } func_8000C4A8_StructCmd;
+extern func_8000C4A8_StructCmd *D_8008D5BC;
+#define GP D_8008D5BC
+struct func_8000B1E8_Sub {
+    u8 pad0[4];
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    u8 pad1[2];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+};
+struct func_8000B1E8_Outer {
+    u8 pad[0x2C];
+    struct func_8000B1E8_Sub *unk2C;
+    struct func_8000B1E8_Sub *unk30;
+};
+typedef struct func_8000BC78_Sub {
+    u16 unk0;
+    u8 pad2[0x22];
+    s32 unk24;
+    s32 unk28;
+} func_8000BC78_Sub;
+typedef struct func_8000BC78_Arg {
+    u8 pad0[0x2C];
+    func_8000BC78_Sub *unk2C;
+    func_8000BC78_Sub *unk30;
+} func_8000BC78_Arg;
+void func_8000BC78(func_8000BC78_Arg *arg0);
+void func_8000C4A8(struct func_8000B1E8_Outer *transform, s32 flags, s32 *out);
+
 typedef func_8000C4A8_StructCmd func_8000C768_StructGfx;
 typedef struct func_8000C768_StructSub {
     u16 unk0; u8 pad2[0x22]; u32 unk24; s32 unk28; u16 unk2C; u8 pad2E[2];
@@ -12,14 +55,15 @@ typedef struct func_8000C768_StructObj {
 } func_8000C768_StructObj;
 extern s32 func_80005204(u16);
 extern s32 func_8000671C(void);
-extern void func_8000BC78(func_8000C768_StructObj *);
-extern func_8000C768_StructGfx D_80043750, D_80043758;
+extern func_8000C768_StructGfx D_80043750;
+extern func_8000C768_StructGfx D_80043758;
 extern s32 D_801BCD48;
 typedef struct func_8000C768_StructTile { u32 :20; u32 x:12; u32 :20; u32 y:12; u32 :20; u32 x2:12; u32 :20; u32 y2:12; } func_8000C768_StructTile;
 typedef struct func_8000C768_StructRaw { u32 x, y, x2, y2; } func_8000C768_StructRaw;
 extern func_8000C768_StructTile *D_801BCD4C;
-extern u8 D_801BCD58[], D_801BCD60[], D_801BCD70[];
-#define GP D_8008D5BC
+extern u8 D_801BCD58[];
+extern u8 D_801BCD60[];
+extern u8 D_801BCD70[];
 typedef struct func_8000C768_StructState { u8 pad[0x4298]; func_8000C768_StructGfx *cur; } func_8000C768_StructState;
 #define CUR (((func_8000C768_StructState *)D_800892B0)->cur)
 #define G2(a,b) { func_8000C768_StructGfx *_g = GP++; _g->w0 = (a); _g->w1 = (b); }
@@ -82,7 +126,7 @@ void func_8000C768(func_8000C768_StructObj *arg0) {
             G2(0xDC08000A, D_801BCD48);
             G2(0xDC08030A, D_801BCD48 + 0x10);
             G2(SHL(D_801BCD4C->x, 12, 12) | 0xF2000000 | SHL(D_801BCD4C->y, 0, 12),
-               SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->x + 0x7C), 12, 12) | 0 | SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->y + 0x7C), 0, 12));
+               SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->x + 0x7C), 12, 12) | SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->y + 0x7C), 0, 12));
             G2(SHL(D_801BCD4C->x2, 12, 12) | 0xF2000000 | SHL(D_801BCD4C->y2, 0, 12),
                SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->x2 + 0x7C), 12, 12) | 0x1000000 | SHL((u16)(((func_8000C768_StructRaw *)D_801BCD4C)->y2 + 0x7C), 0, 12));
         }
@@ -91,8 +135,8 @@ void func_8000C768(func_8000C768_StructObj *arg0) {
         if (t3->unk24 & 0x8000) { G2(SHL(t3->unk49, 0, 12) | SHL(0xF2, 24, 8) | SHL(t3->unk48, 12, 12), SHL(t3->unk4B, 0, 12) | SHL(1, 24, 3) | SHL(t3->unk4A, 12, 12)); }
     }
     if (t3->unk28 != 0) {
-        func_8000C4A8((struct func_8000C4A8_StructObj *)arg0, t3->unk24, arg0->unk1C);
+        func_8000C4A8((struct func_8000B1E8_Outer *)arg0, t3->unk24, (s32 *)arg0->unk1C);
         if (!(t3->unk24 & 0x80000000)) { G2(0xDE000000, t3->unk28); if (t3->unk34 != 0) { G2(0xDE000000, t3->unk34); } }
-        else { func_8000BC78(arg0); }
+        else { func_8000BC78((func_8000BC78_Arg *)arg0); }
     }
 }

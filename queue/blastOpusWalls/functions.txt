@@ -1,1 +1,5 @@
-func_80383F34 file055
+func_80376900 file057
+func_8010A6A0 file008
+func_801E1C94 file045
+func_8014456C file008
+func_80374260 file057

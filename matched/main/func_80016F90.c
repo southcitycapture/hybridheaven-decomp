@@ -1,13 +1,15 @@
-#include "context.h"
-
-s32 func_80017014(s32);
+#include "common.h"
+#include "common.h"
+extern u16 func_80017014(s32 arg0);
 
 /* GGA: resCount */
 s32 func_80016F90(void)
 {
   s32 i;
-  s32 ret;
+  u32 ret;
+  u32 bad;
   i = 0;
+  bad = 0xFFFF;
   ret = func_80017014(0);
   if (ret != 0)
   {
@@ -18,7 +20,7 @@ s32 func_80016F90(void)
         break;
       }
       i++;
-      if ((ret ^ 0) == 0xFFFF)
+      if (bad == ret)
       {
         return 0xFF;
       }
@@ -28,7 +30,6 @@ s32 func_80016F90(void)
         break;
       }
     }
-
   }
   return i;
 }

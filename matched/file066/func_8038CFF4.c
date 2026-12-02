@@ -1,4 +1,7 @@
-#include "context.h"
+#include "common.h"
+extern u8 D_801BBBF0[];
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
@@ -11,9 +14,16 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
 typedef struct func_8038CFF4_G {
-    u8 pad0[0x232];
+    u8 pad0[0xDC];
+    s32 unkDC;
+    u8 padE0[0x232 - 0xE0];
     s16 unk232;
+    u8 pad234[0xB90 - 0x234];
+    f32 unkB90;
+    u8 padB94[0x1031 - 0xB94];
+    u8 unk1031;
 } func_8038CFF4_G;
+#define GG (*(func_8038CFF4_G *)D_801BBBF0)
 
 typedef struct func_8038CFF4_StructC {
     u8 pad0[0xC];
@@ -82,14 +92,14 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
     func_8038CFF4_StructE *a1;
     func_8038CFF4_StructE *v1;
     s16 sp26;
-    s32 v;
+    u32 v;
     s32 q;
     s32 padC;
     f64 fv;
     s32 bb;
 
-    sp34 = (s16)(0x2800 - ((func_8038CFF4_G *)&D_801BBBF0)->unk232) & 0x1FFF;
-    q = D_801BBBF0.unkDC;
+    sp34 = (s16)(0x2800 - GG.unk232) & 0x1FFF;
+    q = GG.unkDC;
     padC = arg0->unkC->unkC;
     sp30 = (q == padC) ? (func_8038CFF4_StructO *)D_801BBC8C : (func_8038CFF4_StructO *)D_801BBCAC;
     if (q == padC) {
@@ -102,15 +112,15 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
     } else {
         v1 = (func_8038CFF4_StructE *)D_801BC3D8;
     }
-    if (arg0->unk91 == 1 && D_801BBBF0.unk1031 == 7) {
+    if (arg0->unk91 == 1 && GG.unk1031 == 7) {
         arg0->unk91 = 2;
     }
     if (a1->u30.bf.a != 0 && a1->u30.bf.m != 1) {
-        if (D_801BBBF0.unk1031 >= 7 && D_801BBBF0.unk1031 != 0xF) {
+        if (GG.unk1031 >= 7 && GG.unk1031 != 0xF) {
             arg0->unk92 = arg0->unk95 = 0;
         }
-        if (D_801BBBF0.unk1031 == 5 && (a1->u30.by.h & 7) == 0 && func_80229260(arg0, a1, sp30, 0xA) == 0) {
-            fv = D_801BBBF0.unkB90;
+        if (GG.unk1031 == 5 && (a1->u30.by.h & 7) == 0 && func_80229260(arg0, a1, sp30, 0xA) == 0) {
+            fv = GG.unkB90;
             if ((fv < 20.0 || arg0->unk95 == 1) && a1->unk2D8 != 0xC) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = arg0->unk92 = 1;
@@ -161,11 +171,10 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
                             arg0->unk90 = 0;
                             arg0->unk92 = 3;
                         }
-                        v = a1->u30.by.b2 & 3;
-                        if ((v << 0) == 2U) {
+                        if ((a1->u30.by.b2 & 3) == 2U) {
                             arg0->unk92 = 4;
-                            v = a1->u30.by.b2 & 3;
                         }
+                        v = a1->u30.by.b2 & 3;
                         if (v == 0) {
                             arg0->unk92 = 1;
                         }
@@ -206,7 +215,7 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
                     return;
                 }
                 sp36 = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
-                if (D_801BBBF0.unkB90 > 60.0f) {
+                if (GG.unkB90 > 60.0f) {
                     arg0->unk9A = 0x1E;
                 }
                 if (arg0->unk9A-- > 0) {

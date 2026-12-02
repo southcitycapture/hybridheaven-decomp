@@ -1437,11 +1437,18 @@ s32 func_80016F34(u16 arg0, s32 arg1, s32 arg2) {
 s32 func_80017014(s32);
 
 /* GGA: resCount */
+#undef func_80017014
+#define func_80017014 func_80017014__func_80016F90_b96855ec
+extern u16 func_80017014(s32 arg0);
+
+/* GGA: resCount */
 s32 func_80016F90(void)
 {
   s32 i;
-  s32 ret;
+  u32 ret;
+  u32 bad;
   i = 0;
+  bad = 0xFFFF;
   ret = func_80017014(0);
   if (ret != 0)
   {
@@ -1452,7 +1459,7 @@ s32 func_80016F90(void)
         break;
       }
       i++;
-      if ((ret ^ 0) == 0xFFFF)
+      if (bad == ret)
       {
         return 0xFF;
       }
@@ -1462,10 +1469,11 @@ s32 func_80016F90(void)
         break;
       }
     }
-
   }
   return i;
 }
+#undef func_80017014
+#define func_80017014 func_80017014__func_80016F90
 #undef func_80017014
 
 

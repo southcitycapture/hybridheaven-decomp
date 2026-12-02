@@ -123,184 +123,205 @@ struct func_8038CFF4_StructBits {
 };
 #define BF(p) ((struct func_8038CFF4_StructBits *)(p))
 
-void func_8038CFF4(struct func_8038CFF4_StructA *arg0, s32 arg1) {
-    s16 sp36;
-    s16 sp34;
-    struct func_8038CFF4_StructO *sp30;
+#undef B8
+#undef BF
+#undef D_801BBBF0
+#undef D_801BBC8C
+#undef D_801BBCAC
+#undef D_801BC03C
+#undef D_801BC3D8
+#undef GG
+#undef func_8001EAD0
+#undef func_8001EF38
+#undef func_80228FD0
+#undef func_8022B640
+#define D_801BBBF0 D_801BBBF0__func_8038CFF4_7a3a3162
+#define D_801BBC8C D_801BBC8C__func_8038CFF4_7a3a3162
+#define D_801BBCAC D_801BBCAC__func_8038CFF4_7a3a3162
+#define D_801BC03C D_801BC03C__func_8038CFF4_7a3a3162
+#define D_801BC3D8 D_801BC3D8__func_8038CFF4_7a3a3162
+#define func_8001EAD0 func_8001EAD0__func_8038CFF4_7a3a3162
+#define func_8001EF38 func_8001EF38__func_8038CFF4_7a3a3162
+#define func_80228FD0 func_80228FD0__func_8038CFF4_7a3a3162
+#define func_8022B640 func_8022B640__func_8038CFF4_7a3a3162
+#define func_8038CFF4_StructA func_8038CFF4_StructA__func_8038CFF4_7a3a3162
+#define func_8038CFF4_StructB func_8038CFF4_StructB__func_8038CFF4_7a3a3162
+#define func_8038CFF4_StructBits func_8038CFF4_StructBits__func_8038CFF4_7a3a3162
+#define func_8038CFF4_StructC func_8038CFF4_StructC__func_8038CFF4_7a3a3162
+#define func_8038CFF4_StructG func_8038CFF4_StructG__func_8038CFF4_7a3a3162
+#define func_8038CFF4_StructH func_8038CFF4_StructH__func_8038CFF4_7a3a3162
+#define func_8038CFF4_StructO func_8038CFF4_StructO__func_8038CFF4_7a3a3162
+
+extern u8 D_801BBBF0[];
+extern u8 D_801BBC8C[];
+extern u8 D_801BBCAC[];
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern s32 func_8022B640();
+extern f32 func_8001EAD0(s16), func_8001EB64(s16);
+extern s32 func_8001EF38(f32, f32), func_80228C20(), func_80228D90(), func_80229260();
+extern void func_80228FD0(), func_802292D0();
+typedef struct func_8038CFF4_StructG {
+    u8 pad0[0xDC]; s32 unkDC; u8 pad1[0x152]; s16 unk232;
+    u8 pad2[0x95C]; f32 unkB90; u8 pad3[0x49D]; u8 unk1031;
+} GameState;
+typedef struct func_8038CFF4_StructC { u8 pad0[12]; s32 unkC; } C;
+typedef struct func_8038CFF4_StructA {
+    u8 pad0[12]; C *unkC; u8 pad1[0x80]; u8 unk90,unk91,unk92,pad2[2],unk95,pad3[2];
+    s16 unk98,unk9A; u32 unk9C;
+} A;
+typedef struct func_8038CFF4_StructO { u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8; } O;
+typedef struct func_8038CFF4_StructB {
+    u8 pad0[4]; s16 unk4,unk6; u8 pad1[0x28]; u16 unk30; u8 :6; u8 mode:2; u8 pad2[5]; u32 unk38;
+    u8 pad3[0x6A],unkA6,pad4[0x231],unk2D8,unk2D9,pad5[0x22],unk2FC,pad6[0x15];
+    s16 unk312; u8 pad7[0x14],unk328,unk329; s16 unk32A;
+} B;
+typedef struct func_8038CFF4_StructH { u8 pad[0x30]; u16 :13; u16 f:3; } H;
+typedef struct func_8038CFF4_StructBits {
+    u8 pad[0x30]; u32 :3; u32 f30_3:4; u32 :2; u32 f30_9:2; u32 f30_11:2; u32 :19;
+    u8 pad34[4]; u32 f38_0:1; u32 f38_1:2; u32 f38_3:1; u32 :28;
+} Bits;
+#define GG (*(GameState *)D_801BBBF0)
+#define BF(p) ((Bits *)(p))
+#define B8(p,o) (*((u8 *)(p)+(o)))
+void func_8038CFF4(A *arg0, s32 arg1) {
+    s16 sp36,sp34;
+    O *sp30;
     s32 t;
-    struct func_8038CFF4_StructB *a1;
-    struct func_8038CFF4_StructB *v1;
+    B *a1,*v1;
     f32 sp20;
     f64 fv;
     u32 a0;
-
     sp34 = (s16)(0x2800 - GG.unk232) & 0x1FFF;
     t = GG.unkDC;
-    sp30 = (t == arg0->unkC->unkC) ? (struct func_8038CFF4_StructO *)D_801BBC8C : (struct func_8038CFF4_StructO *)D_801BBCAC;
-    a1 = (t == arg0->unkC->unkC) ? (struct func_8038CFF4_StructB *)D_801BC03C : (struct func_8038CFF4_StructB *)D_801BC3D8;
-    v1 = (t == arg0->unkC->unkC) ? (struct func_8038CFF4_StructB *)D_801BC3D8 : (struct func_8038CFF4_StructB *)D_801BC03C;
-    if ((arg0->unk91 == 1) && (GG.unk1031 == 7)) {
-        arg0->unk91 = 2;
-    }
-    if ((BF(a1)->f30_9 != 0) && (BF(a1)->f30_3 != 1)) {
-        if ((GG.unk1031 >= 7) && (GG.unk1031 != 0xF)) {
-            arg0->unk95 = 0;
-            arg0->unk92 = 0;
+    sp30 = t == arg0->unkC->unkC ? (O *)D_801BBC8C : (O *)D_801BBCAC;
+    a1 = t == arg0->unkC->unkC ? (B *)D_801BC03C : (B *)D_801BC3D8;
+    v1 = t == arg0->unkC->unkC ? (B *)D_801BC3D8 : (B *)D_801BC03C;
+    if (arg0->unk91 == 1 && GG.unk1031 == 7) arg0->unk91 = 2;
+    if (BF(a1)->f30_9 != 0 && BF(a1)->f30_3 != 1) {
+        if (GG.unk1031 >= 7 && GG.unk1031 != 15) {
+            arg0->unk95 = 0; arg0->unk92 = 0;
         }
-        if ((GG.unk1031 == 5) && !(H16(a1, 0x30) & 7) && (func_80229260(arg0, a1, sp30, 0xA) == 0)) {
-            if (((fv = GG.unkB90) < 20.0) || (arg0->unk95 == 1)) {
-                if (arg0->unk95 == 0) {
-                    arg0->unk95 = 1;
-                    arg0->unk92 = 1;
-                    return;
-                }
-                if (fv > 25.0) {
-                    arg0->unk95 = 0;
-                    arg0->unk92 = 0;
-                    return;
-                }
-                if (((BF(v1)->f30_11 != 0) && ((v1->unk312 >= 0xB) || (BF(v1)->f30_3 == 1))) || (BF(v1)->f30_3 == 2)) {
-                    if (a1->unk6 >= 0x64) {
-                        sp30->unk4 = 0x8000;
-                    }
+        if (GG.unk1031 == 5 && !(((H *)a1)->f & 7) && func_80229260(arg0,a1,sp30,10) == 0) {
+            if ((fv = GG.unkB90) < 20.0 || arg0->unk95 == 1) {
+                if (arg0->unk95 == 0) { arg0->unk95 = 1; arg0->unk92 = 1; return; }
+                if (fv > 25.0) { arg0->unk95 = 0; arg0->unk92 = 0; return; }
+                if ((BF(v1)->f30_11 && (v1->unk312 >= 11 || BF(v1)->f30_3 == 1)) || BF(v1)->f30_3 == 2) {
+                    if (a1->unk6 >= 100) sp30->unk4 = 0x8000;
                 } else {
-                    if (arg0->unk91 == 2) {
-                        arg0->unk92 = 4;
-                    }
+                    if (arg0->unk91 == 2) arg0->unk92 = 4;
                     if (arg0->unk92 == 1) {
                         arg1 = BF(a1)->f38_0;
-                        if (arg1 != 0) {
-                            arg0->unk90 = 0;
-                            arg0->unk92 = 3;
-                            return;
-                        }
+                        if (arg1) { arg0->unk90 = 0; arg0->unk92 = 3; return; }
                         if (a1->unk2D8 == 2) {
-                            if ((arg1 == 0) && (a1->unk6 >= 0x64)) {
+                            if (arg1 == 0 && a1->unk6 >= 100) {
                                 sp30->unk4 = 0x8000;
                                 arg0->unk90 = 0;
                                 arg0->unk92 = 3;
                                 return;
                             }
-                            func_80228FD0(arg0, sp30, 4);
-                            return;
+                            func_80228FD0(arg0,sp30,4); return;
                         }
                         if (a1->unk6 >= 0x47) {
-                            func_802292D0(sp30, a1);
-                            arg0->unk91 = 1;
-                            arg0->unk92 = 2;
-                            return;
+                            func_802292D0(sp30,a1); arg0->unk91 = 1; arg0->unk92 = 2; return;
                         }
-                        func_80228FD0(arg0, sp30, 4);
-                        return;
+                        func_80228FD0(arg0,sp30,4); return;
                     }
                     if (arg0->unk92 == 2) {
-                        if (BF(a1)->f38_0 != 0) {
-                            arg0->unk90 = 0;
-                            arg0->unk92 = 3;
-                            return;
-                        }
-                        a0 = B8(a1, 0x32) & 3;
-                        if ((a0 << 0) == 2) {
-                            arg0->unk92 = 4;
-                            a0 = B8(a1, 0x32) & 3;
-                        }
-                        if (a0 == 0) {
-                            arg0->unk92 = 1;
-                        }
+                        if (BF(a1)->f38_0) { arg0->unk90 = 0; arg0->unk92 = 3; return; }
+                        if (a1->mode == 2U) arg0->unk92 = 4;
+                        if (a1->mode == 0) arg0->unk92 = 1;
                     } else if (arg0->unk92 == 3) {
-                        if (BF(a1)->f38_0 != 0) {
-                            v1 = (struct func_8038CFF4_StructB *)(arg0->unk90++ >= 0x1F);
-                            if (v1) {
-                                arg0->unk92 = 5;
-                                arg0->unk90 = 0;
-                                return;
-                            }
+                        if (BF(a1)->f38_0) {
+                            s32 expired = arg0->unk90++ >= 0x1F;
+                            if (expired) { arg0->unk92 = 5; arg0->unk90 = 0; return; }
                         }
-                        if ((BF(a1)->f38_1 == 0) && (BF(a1)->f38_0 == 0)) {
-                            arg0->unk92 = 1;
-                        }
+                        if (!BF(a1)->f38_1 && !BF(a1)->f38_0) arg0->unk92 = 1;
                     } else if (arg0->unk92 == 4) {
-                        if (a1->unk6 >= 0x64) {
-                            if ((func_80228D90(arg0) != 0) && !(*(u16 *)((u8 *)a1 + 0x30) & 7)) {
-                                B8(a1, 0x32) = B8(a1, 0x32) & 0xFFFC;
+                        if (a1->unk6 >= 100) {
+                            if (func_80228D90(arg0) && !(*(u16 *)((u8 *)a1+0x30) & 7)) {
+                                B8(a1,0x32) &= 0xFFFC;
                                 sp30->unk4 = 0x8000;
-                                if ((a1->unk6 == a1->unk4) && (a1->unk2FC >= 6) && (BF(a1)->f38_0 == 0)) {
-                                    a1->unk2D8 = 0xA;
-                                    a1->unk2D9 = func_8022B640(2, a1);
+                                if (a1->unk6 == a1->unk4 && a1->unk2FC >= 6 && !BF(a1)->f38_0) {
+                                    a1->unk2D8 = 10; a1->unk2D9 = func_8022B640(2,a1);
                                 }
-                                arg0->unk91 = 0;
-                                arg0->unk98++;
+                                arg0->unk91 = 0; arg0->unk98++;
                             }
                         }
                     } else if (arg0->unk92 == 5) {
                         arg0->unk90++;
                         a1->unk328 = 3;
                         a1->unk329 = 0;
-                        sp20 = func_8001EB64(func_80228C20(arg0) + 0x800) * 80.0f / 20.0;
-                        a1->unk32A = (s16)(func_8001EF38(sp20, func_8001EAD0(func_80228C20(arg0) + 0x800) * 80.0f / 20.0) - sp34) & 0x1FFF;
+                        sp20 = func_8001EB64(func_80228C20(arg0)+0x800)*80.0f/20.0;
+                        a1->unk32A = (s16)(func_8001EF38(sp20,func_8001EAD0(func_80228C20(arg0)+0x800)*80.0f/20.0)-sp34) & 0x1FFF;
                         arg1 = BF(a1)->f38_0;
-                        if ((arg1 != 0) && BF(a1)->f38_3) {
-                            arg0->unk92 = 4;
-                            arg1 = BF(a1)->f38_0;
-                        }
-                        if (arg1 == 0) {
-                            arg0->unk92 = 1;
-                        }
+                        if (arg1 && BF(a1)->f38_3) { arg0->unk92 = 4; arg1 = BF(a1)->f38_0; }
+                        if (!arg1) arg0->unk92 = 1;
                     }
                 }
             } else {
-                if (arg0->unk91 == 1) {
-                    arg0->unk91 = 2;
+                if (arg0->unk91 == 1) arg0->unk91 = 2;
+                a0 = B8(a1,0x32);
+                if ((a0 & 3) == 2) B8(a1,0x32) = a0 & 0xFFFC;
+                if (GG.unkB90 > 60.0f || arg0->unk9A) {
+                    if (GG.unkB90 > 60.0f) arg0->unk9A = 30; else arg0->unk9A--;
+                    if (!(a1->unkA6 & 16) && a1->unk6 >= 100 && func_80228D90(arg0)) { sp30->unk4 = 0x8000; return; }
+                    sp30->unk2 = 0x2000; sp36 = func_80228C20(arg0)+sp34;
+                    sp30->unk6 = -func_8001EB64(sp36)*40.0f; sp30->unk8 = func_8001EAD0(sp36)*40.0f; return;
                 }
-                a0 = B8(a1, 0x32);
-                if ((a0 & 3) == 2) {
-                    B8(a1, 0x32) = a0 & 0xFFFC;
+                if ((arg0->unk9C & 255) < 0x20) {
+                    sp36 = func_80228C20(arg0)+sp34+0x800;
+                    sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f; return;
                 }
-                if ((GG.unkB90 > 60.0f) || (arg0->unk9A != 0)) {
-                    if (GG.unkB90 > 60.0f) {
-                        arg0->unk9A = 0x1E;
-                    } else {
-                        arg0->unk9A--;
+                if ((arg0->unk9C & 255) >= 0x40) {
+                    if ((arg0->unk9C & 255) < 0x80) {
+                        sp36 = func_80228C20(arg0)+sp34+0x1800;
+                        sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f; return;
                     }
-                    if (!(a1->unkA6 & 0x10) && (a1->unk6 >= 0x64) && (func_80228D90(arg0) != 0)) {
-                        sp30->unk4 = 0x8000;
-                        return;
+                    if ((arg0->unk9C & 255) < 0xA0) {
+                        sp36 = func_80228C20(arg0)+sp34+0x800;
+                        sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f; return;
                     }
-                    sp30->unk2 = 0x2000;
-                    sp36 = func_80228C20(arg0) + sp34;
-                    sp30->unk6 = -func_8001EB64(sp36) * 40.0f;
-                    sp30->unk8 = func_8001EAD0(sp36) * 40.0f;
-                    return;
-                }
-                if ((arg0->unk9C & 0xFF) < 0x20) {
-                    sp36 = func_80228C20(arg0) + sp34 + 0x800;
-                    sp30->unk6 = -func_8001EB64(sp36) * 80.0f;
-                    sp30->unk8 = func_8001EAD0(sp36) * 80.0f;
-                    return;
-                }
-                if ((arg0->unk9C & 0xFF) >= 0x40) {
-                    if ((arg0->unk9C & 0xFF) < 0x80) {
-                        sp36 = func_80228C20(arg0) + sp34 + 0x1800;
-                        sp30->unk6 = -func_8001EB64(sp36) * 80.0f;
-                        sp30->unk8 = func_8001EAD0(sp36) * 80.0f;
-                        return;
-                    }
-                    if ((arg0->unk9C & 0xFF) < 0xA0) {
-                        sp36 = func_80228C20(arg0) + sp34 + 0x800;
-                        sp30->unk6 = -func_8001EB64(sp36) * 80.0f;
-                        sp30->unk8 = func_8001EAD0(sp36) * 80.0f;
-                        return;
-                    }
-                    if (((arg0->unk9C & 0xFF) >= 0xC0) && ((arg0->unk9C & 0xFF) < 0xE0)) {
-                        sp36 = func_80228C20(arg0) + sp34;
-                        sp30->unk6 = -func_8001EB64(sp36) * 80.0f;
-                        sp30->unk8 = func_8001EAD0(sp36) * 80.0f;
+                    if ((arg0->unk9C & 255) >= 0xC0 && (arg0->unk9C & 255) < 0xE0) {
+                        sp36 = func_80228C20(arg0)+sp34;
+                        sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f;
                     }
                 }
             }
         }
     }
 }
+#undef GG
+#undef BF
+#undef B8
+#undef D_801BBBF0
+#undef D_801BBC8C
+#undef D_801BBCAC
+#undef D_801BC03C
+#undef D_801BC3D8
+#undef func_8001EAD0
+#undef func_8001EF38
+#undef func_80228FD0
+#undef func_8022B640
+#undef func_8038CFF4_StructA
+#undef func_8038CFF4_StructB
+#undef func_8038CFF4_StructBits
+#undef func_8038CFF4_StructC
+#undef func_8038CFF4_StructG
+#undef func_8038CFF4_StructH
+#undef func_8038CFF4_StructO
+#define B8(p, o) (*(u8 *)((u8 *)(p) + (o)))
+#define BF(p) ((struct func_8038CFF4_StructBits *)(p))
+#define D_801BBBF0 D_801BBBF0__func_8038CFF4
+#define D_801BBC8C D_801BBC8C__func_8038CFF4
+#define D_801BBCAC D_801BBCAC__func_8038CFF4
+#define D_801BC03C D_801BC03C__func_8038CFF4
+#define D_801BC3D8 D_801BC3D8__func_8038CFF4
+#define GG (*(struct func_8038CFF4_StructG *)D_801BBBF0)
+#define func_8001EAD0 func_8001EAD0__func_8038CFF4
+#define func_8001EF38 func_8001EF38__func_8038CFF4
+#define func_80228FD0 func_80228FD0__func_8038CFF4
+#define func_8022B640 func_8022B640__func_8038CFF4
 #undef GG
 #undef B8
 #undef H16
