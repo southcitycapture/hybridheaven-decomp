@@ -1,8 +1,8 @@
 # Research results
 
-Progress as of 2026-12-02: **98.86% of the code** (15881 of 15940 functions, including duplicates).
+Progress as of 2026-12-02: **98.98% of the code** (15884 of 15940 functions, including duplicates).
 
-**27160 model runs, $9727.73 API-equivalent in total** (local and cloud). Of the **15738 functions now in C**, **7598 were matched by AI workers** (≈ $1.280 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 241 came from decomp-permuter and 319 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27202 model runs, $9727.73 API-equivalent in total** (local and cloud). Of the **15741 functions now in C**, **7601 were matched by AI workers** (≈ $1.280 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 241 came from decomp-permuter and 319 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -893,11 +893,7 @@ Progress as of 2026-12-02: **98.86% of the code** (15881 of 15940 functions, inc
 | `opusPlace2b` | opusPlace2b | opus-5-5 | 2 | 2 | 100% | $0.00 | – |  |
 | `opusPlace2c` | opusPlace2c | opus-5-5 | 2 | 2 | 100% | $0.00 | – |  |
 | `blastLand21` | blastLand21 | openai/gpt-6.2-astra | 2 | 2 | 100% | $0.00 | – |  |
-| `unify_loop0545` | unify_loop0545 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
 | `blastLand22` | blastLand22 | fable-5-2 | 1 | 1 | 100% | $4.81 | $4.813 |  |
-| `blastAstraMid` | blastAstraMid | openai/gpt-6.2-astra | 43 | 4 | 9% | $0.00 | – |  |
-| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 167 | 24 | 14% | $0.00 | – |  |
-| `blastAstraWalls` | blastAstraWalls | openai/gpt-6.2-astra | 8 | 1 | 12% | $0.00 | – |  |
 | `blastLand23` | blastLand23 | opus-5-5 | 1 | 1 | 100% | $1.18 | $1.176 |  |
 | `blastLand24` | blastLand24 | fable-5-2 | 1 | 1 | 100% | $4.24 | $4.237 |  |
 | `blastFableWalls` | blastFableWalls | fable-5-2 | 12 | 2 | 17% | $97.33 | $48.663 |  |
@@ -905,5 +901,12 @@ Progress as of 2026-12-02: **98.86% of the code** (15881 of 15940 functions, inc
 | `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 294 | 168 | 57% | $142.24 | $0.847 |  |
 | `blastOpusWalls` | blastOpusWalls | opus-5-5 | 19 | 3 | 16% | $56.11 | $18.704 |  |
 | `blastLand26` | blastLand26 | opus-5-5 | 1 | 1 | 100% | $1.56 | $1.558 |  |
+| `blastAstraMid` | blastAstraMid | openai/gpt-6.2-astra | 49 | 5 | 10% | $0.00 | – |  |
+| `unify_loop0545` | unify_loop0545 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0546` | unify_loop0546 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `blastAstraWalls` | blastAstraWalls | openai/gpt-6.2-astra | 19 | 1 | 5% | $0.00 | – |  |
+| `blastAstraOpen` | blastAstraOpen | openai/gpt-6.2-astra | 11 | 3 | 27% | $0.00 | – |  |
+| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 180 | 27 | 15% | $0.00 | – |  |
+| `blastLand27` | blastLand27 | openai/gpt-6.2-astra | 1 | 1 | 100% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.

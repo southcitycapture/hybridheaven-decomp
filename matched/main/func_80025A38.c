@@ -1,4 +1,13 @@
-#include "context.h"
+#include "common.h"
+extern u8 *D_800CBDA0;
+struct func_800243F0_Struct {
+    u8 pad[0x18];
+    s16 unk18;
+    u8 pad2[0x1D - 0x1A];
+    u8 unk1D;
+};
+extern struct func_800243F0_Struct *D_800CBDA4;
+
 
 struct func_80025A38_Struct {
     u8 pad0[0x34];
@@ -6,27 +15,35 @@ struct func_80025A38_Struct {
     u8 pad1[0x42 - 0x36];
     s16 unk42;
     u8 pad2[0x64 - 0x44];
-    u8 unk64;
+    u8 loopCount;
     u8 pad3[3];
-    u8 *unk68;
+    u8 *loopStart;
 };
 
-#define THIS ((struct func_80025A38_Struct *)D_800CBDA4)
+#define TRACK ((struct func_80025A38_Struct *)D_800CBDA4)
 
-/* GGA: sndCmdLoop2End */
 void func_80025A38(void)
 {
-  u32 temp_v0;
-  temp_v0 = *D_800CBDA0;
- D_800CBDA0 += 1; ((struct func_80025A38_Struct *) D_800CBDA4)->unk64++; if ((temp_v0 == 0) || ((temp_v0 ^ 0) != ((struct func_80025A38_Struct *) D_800CBDA4)->unk64)) {
-    ((struct func_80025A38_Struct *) D_800CBDA4)->unk42 += *((s8 *) D_800CBDA0);
-    D_800CBDA0 += 1;
-    ((struct func_80025A38_Struct *) D_800CBDA4)->unk34 += (*((s8 *) D_800CBDA0)) * 8;
-    D_800CBDA0 += 1;
-    D_800CBDA0 = ((struct func_80025A38_Struct *) D_800CBDA4)->unk68;
+    s32 limit;
+
+    limit = *D_800CBDA0;
+    D_800CBDA0++;
+    TRACK->loopCount++;
+    if (limit != 0) {
+        s32 offsetFromEnd = TRACK->loopCount - limit;
+        if (offsetFromEnd == 0) {
+            goto endLoop;
+        }
+    }
+    TRACK->unk42 += *(s8 *)D_800CBDA0;
+    D_800CBDA0++;
+    TRACK->unk34 += *(s8 *)D_800CBDA0 * 8;
+    D_800CBDA0++;
+    D_800CBDA0 = TRACK->loopStart;
     return;
-  }
-  ((struct func_80025A38_Struct *) D_800CBDA4)->unk42 = 0;
-  ((struct func_80025A38_Struct *) D_800CBDA4)->unk34 = ((struct func_80025A38_Struct *) D_800CBDA4)->unk42;
-  D_800CBDA0 += 2;
+
+endLoop:
+    TRACK->unk42 = 0;
+    TRACK->unk34 = TRACK->unk42;
+    D_800CBDA0 += 2;
 }

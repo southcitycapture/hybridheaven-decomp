@@ -81,6 +81,11 @@ def ok(seg, cf, snips):
 
 def one_file(args):
     (seg, cf), snips, reg_names = args
+    # 12-02: units the loop's whole-registry rebuild showed protofix must not touch (a fix that passes this file's
+    # trial still broke a registered function, e.g. main/80001060: func_80001454's callee prototype vs main()).
+    # queue/protofix/skip.txt: "SEG FILE" lines. TODO: check the whole unit's registered set before writing instead.
+    if os.path.exists("queue/protofix/skip.txt") and "%s %s" % (seg, cf) in open("queue/protofix/skip.txt").read().split("\n"):
+        return seg, cf, {}, {}, []
     present = S.defined_functions(open('src/%s/%s.c' % (seg, cf)).read())
     snips = {n: t for n, t in snips.items() if n in present}
     fixes = plan(seg, cf, snips, reg_names)
