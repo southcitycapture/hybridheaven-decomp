@@ -1,11 +1,8 @@
-func_80107B60 file008
 func_801C1B38 file009
 func_8023BA64 file011
 func_80242364 file012
 func_80242ED4 file012
-func_80243A78 file015
 func_801EA6F0 file026
 func_801EAB64 file027
 func_8035A938 file057
 func_8037BFB8 file057
-func_8038C824 file100

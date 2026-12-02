@@ -1777,33 +1777,87 @@ extern void func_80133980(s32);
 extern void func_801E5010(void);
 extern void D_800058DC(void *, void *);
 
-void func_80127374(func_80127374_StructObj *arg0, s32 arg1) {
-    u16 temp;
-    s32 p;
+#undef D_800058DC
+#undef D_801BBBF0
+#undef func_800058DC
+#undef func_80126944
+#undef func_80133980
+#undef func_801E5010
+#define D_800058DC D_800058DC__func_80127374_8a1c760e
+#define D_801BBBF0 D_801BBBF0__func_80127374_8a1c760e
+#define func_800058DC func_800058DC__func_80127374_8a1c760e
+#define func_80126944 func_80126944__func_80127374_8a1c760e
+#define func_80127374_StructObj func_80127374_StructObj__func_80127374_8a1c760e
+#define func_80133980 func_80133980__func_80127374_8a1c760e
+#define func_801E5010 func_801E5010__func_80127374_8a1c760e
+extern u8 D_801BBBF0[];
+extern s32 func_800058DC(s32, void *);
+extern u8 func_80126944(void);
+extern void func_80133980(s32);
+extern void func_801E5010(void);
+extern void D_800058DC(void *, void *);
+typedef struct func_80127374_StructObj {
+    u8 pad[0x2C];
+    s32 unk2C;
+} func_80127374_StructObj;
+typedef struct func_80127374_StructState {
+    u8 pad0[2];
+    u16 active;
+    u8 pad4[0xF8 - 4];
+    void (*callback)(void);
+    u8 padFC[0x3A0 - 0xFC];
+    u32 control : 16;
+    u32 pending : 16;
+    u32 request : 16;
+    u32 mode : 16;
+    u8 pad3A8[0xEF0 - 0x3A8];
+    u16 flags;
+} func_80127374_StructState;
+#define STATE (*(func_80127374_StructState *)&D_801BBBF0)
 
-    if (func_80126944() == 0) {
-        temp = H(0x3A4);
-        if (temp != 0) {
-            func_80133980(temp + (arg1 & 0));
-        }
-        H(0x3A4) = 0;
-        temp = H(0x3A2);
-        if (temp != 0) {
-            H(0x2) = temp;
-        }
-        H(0x3A2) = 0;
-        H(0xEF0) &= 0xFFEF;
-        p = *(s32 *)(D_801BBBF0 + 0xF8);
-        if (p == 0) {
-            arg0->unk2C |= 0xE0;
-            func_801C3B10(0);
-            func_800058DC((s32)arg0, func_801E5010);
-            return;
-        }
-        D_800058DC(arg0, (void *)p);
-        *(s32 *)(D_801BBBF0 + 0xF8) = 0;
+void func_80127374(s32 object, u16 arg1) {
+    u16 pending;
+    void (*callback)(void);
+    s32 busy = func_80126944();
+
+    if (busy != 0) {
+        return;
     }
+        if (STATE.request != 0) {
+            func_80133980(STATE.request);
+        }
+        pending = STATE.pending;
+        STATE.request = 0;
+        if (pending != 0) {
+            STATE.active = pending;
+        }
+        STATE.pending = 0;
+        STATE.flags &= 0xFFEF;
+        callback = STATE.callback;
+        if (callback == NULL) {
+            func_80127374_StructObj *obj = (func_80127374_StructObj *)object;
+            obj->unk2C |= 0xE0;
+            func_801C3B10(0);
+            func_800058DC((s32)obj, func_801E5010);
+        } else {
+            D_800058DC((void *)object, callback);
+            STATE.callback = NULL;
+        }
 }
+#undef STATE
+#undef D_800058DC
+#undef D_801BBBF0
+#undef func_800058DC
+#undef func_80126944
+#undef func_80127374_StructObj
+#undef func_80133980
+#undef func_801E5010
+#define D_800058DC D_800058DC__func_80127374
+#define D_801BBBF0 D_801BBBF0__func_80127374
+#define func_800058DC func_800058DC__func_80127374
+#define func_80126944 func_80126944__func_80127374
+#define func_80133980 func_80133980__func_80127374
+#define func_801E5010 func_801E5010__func_80127374
 #undef H
 #undef D_800058DC
 #undef D_801BBBF0
