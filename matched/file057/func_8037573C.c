@@ -1,4 +1,13 @@
-#include "context.h"
+#include "common.h"
+typedef struct func_80375688_StructData {
+    u8 pad[0xC];
+    u16 count;
+} func_80375688_StructData;
+typedef struct func_80375688_Struct {
+    u8 pad[0x5C];
+    func_80375688_StructData *data;
+} func_80375688_Struct;
+
 
 typedef struct func_8037573C_Struct {
     u8 pad[0x2C];
@@ -12,21 +21,21 @@ extern u8 D_803883E0[];
 extern void func_801479A8(s32);
 
 void func_8037573C(func_80375688_Struct *arg0, s32 arg1) {
-    u8 pad[4];
-    func_80375688_StructData *sp20;
-    u8 pad2[4];
-    u8 sp1B;
     func_8037573C_Struct *t;
+    func_80375688_StructData *data;
+    u8 *def;
+    u8 visible;
 
-    sp20 = arg0->data;
+    data = arg0->data;
     if ((void *)arg0 == D_801BBCCC) {
-        sp1B = 0;
+        visible = 0;
     } else {
-        sp1B = 1;
+        visible = 1;
     }
     func_801479A8(arg0);
-    t = func_80005670(arg0, D_803883E0);
-    t->unk30 = sp1B;
+    def = D_803883E0;
+    t = func_80005670(arg0, def);
+    t->unk30 = visible;
     t->unk2C = arg0;
-    t->unk31 = sp20->count;
+    t->unk31 = data->count;
 }

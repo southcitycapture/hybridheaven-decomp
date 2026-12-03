@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -143,19 +144,20 @@ block_51:
                 }
             } else {
                 v = arg0->unk92;
-                if (1 == (v | 0)) {
+                arg1 = 2;
+                if (arg0->unk92 == 1) {
                     if ((B38(sp48) >> 0x1F) != 0) {
                         arg0->unk90 = 0x14;
                         arg0->unk92 = 3;
                         return;
                     }
-                    if ((arg0->unk9A % 3) == 2) {
+                    if ((arg0->unk9A % 3) == arg1) {
                         sp4C->unk4 = 0x10;
                         arg0->unk90 = 0x14;
                         arg0->unk92 = 3;
                         return;
                     }
-                    if (arg0->unk91 != 2 && sp48[0x2D8] != 2) {
+                    if (arg0->unk91 != arg1 && sp48[0x2D8] != arg1) {
                         func_802292D0(sp4C, sp48);
                         arg0->unk91 = 1;
                         arg0->unk92 = 2;
@@ -164,21 +166,23 @@ block_51:
                     arg0->unk92 = 3;
                     return;
                 }
-                if (2 == (v | 0)) {
+                if (arg1 == v) {
                     if ((B38(sp48) >> 0x1F) != 0) {
                         arg0->unk90 = 0x14;
                         arg0->unk92 = 3;
                     }
-                    if (var_v0 == 2U) {
+                    v = B32(sp48) & 3;
+                    if (v == 2U) {
                         sp52 = (s16)(func_80228C20(arg0) + sp50) & 0x1FFF;
                         sp4C->unk6 = (s16)(s32)(-func_8001EB64(sp52) * 80.0f);
                         sp4C->unk8 = (s16)(s32)(func_8001EAD0(sp52) * 80.0f);
                         arg0->unk92 = 3;
+                        v = B32(sp48) & 3;
                     }
-                    if (var_v0 == 0) {
+                    if (v == 0) {
                         arg0->unk92 = 1;
                     }
-                } else if (v == 3U) {
+                } else if (v == 3) {
                     if ((f64)*(f32 *)(D_801BC3D8 + 0x3AC) > 25.0) {
                         arg0->unk92 = 0;
                         return;

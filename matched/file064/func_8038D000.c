@@ -13,16 +13,17 @@ extern u8 D_801BC3D8[];
 extern s16 func_80228C20(void *);
 
 
-typedef struct func_8038D000_StructB {
+
+typedef struct func_8038D000_StructTarget {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x98 - 0x10];
     s16 unk98;
-} func_8038D000_StructB;
+} func_8038D000_StructTarget;
 
-typedef struct func_8038D000_StructA {
+typedef struct func_8038D000_StructActor {
     u8 pad0[0xC];
-    func_8038D000_StructB *unkC;
+    func_8038D000_StructTarget *unkC;
     u8 pad1[0x90 - 0x10];
     u8 unk90;
     u8 unk91;
@@ -33,9 +34,9 @@ typedef struct func_8038D000_StructA {
     s16 unk98;
     u8 pad9A[0xAC - 0x9A];
     s16 unkAC;
-} func_8038D000_StructA;
+} func_8038D000_StructActor;
 
-typedef struct func_8038D000_StructO {
+typedef struct func_8038D000_StructObj {
     u8 pad0[6];
     s16 unk6;
     u8 pad8[0x30 - 0x8];
@@ -68,33 +69,34 @@ typedef struct func_8038D000_StructO {
     u8 unk328;
     u8 unk329;
     s16 unk32A;
-} func_8038D000_StructO;
+} func_8038D000_StructObj;
 
-typedef struct func_8038D000_StructP {
+typedef struct func_8038D000_StructCam {
     u8 pad0[0x2C];
-    struct func_8038D000_StructV {
+    struct func_8038D000_StructVec {
         f32 unk0;
         f32 unk4;
         f32 unk8;
         f32 unkC;
     } *unk2C;
-} func_8038D000_StructP;
+} func_8038D000_StructCam;
 
-typedef struct func_8038D000_StructG {
+typedef struct func_8038D000_StructGlobal {
     u8 pad0[0xDC];
     s32 unkDC;
-    func_8038D000_StructP *unkE0;
+    func_8038D000_StructCam *unkE0;
     u8 pad1[0xF0 - 0xE4];
-    func_8038D000_StructP *unkF0;
+    func_8038D000_StructCam *unkF0;
     u8 pad2[0x232 - 0xF4];
     s16 unk232;
     u8 pad3[0xB90 - 0x234];
     f32 unkB90;
     u8 pad4[0x1031 - 0xB94];
     u8 unk1031;
-} func_8038D000_StructG;
+} func_8038D000_StructGlobal;
 
-#define G (*(func_8038D000_StructG *)&D_801BBBF0)
+#undef G
+#define G (*(func_8038D000_StructGlobal *)&D_801BBBF0)
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
@@ -107,23 +109,23 @@ extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
 
-void func_8038D000(func_8038D000_StructA *arg0, func_8038D000_StructO *arg1) {
+void func_8038D000(func_8038D000_StructActor *arg0, func_8038D000_StructObj *arg1) {
     s16 sp56;
     s16 sp54;
     s16 *sp50;
-    func_8038D000_StructP *sp4C;
+    func_8038D000_StructCam *sp4C;
     u8 *a1p;
     u8 *t1p;
-#define a1 ((func_8038D000_StructO *)a1p)
-#define t1 ((func_8038D000_StructO *)t1p)
+#define a1 ((func_8038D000_StructObj *)a1p)
+#define t1 ((func_8038D000_StructObj *)t1p)
     f32 sp40;
     s32 v1;
     s32 v0;
     s32 b;
-    s32 padb;
+    f32 sp30;
 #define q (sp4C->unk2C)
     f32 sp2C;
-    s32 padc;
+    f32 sp28;
 
     sp54 = (s16)(0x2800 - G.unk232) & 0x1FFF;
     v1 = arg0->unkC->unkC;
@@ -166,13 +168,12 @@ void func_8038D000(func_8038D000_StructA *arg0, func_8038D000_StructO *arg1) {
                 arg0->unk90 = 0;
                 return;
             }
-            v0 = a1->unk2FC % 4;
-            if ((v0 << 0) == 1) {
+            if (a1->unk2FC % 4 == 1) {
                 sp50[2] = 0x10;
                 arg0->unk92 = 4;
                 return;
             }
-            if (v0 == 3) {
+            if (a1->unk2FC % 4 == 3) {
                 sp50[2] = 0x10;
                 arg0->unk90 = 0;
                 arg0->unk92 = 5;
@@ -227,7 +228,8 @@ void func_8038D000(func_8038D000_StructA *arg0, func_8038D000_StructO *arg1) {
             a1->unk328 = 3;
             a1->unk329 = 0;
             sp40 = (func_8001EB64(func_80228C20(arg0) + 0x800) * 80.0f) / 20.0;
-            a1->unk32A = (s16)(func_8001EF38(sp40, (func_8001EAD0(func_80228C20(arg0) + 0x800) * 80.0f) / 20.0) - sp54) & 0x1FFF;
+            sp30 = (func_8001EAD0(func_80228C20(arg0) + 0x800) * 80.0f) / 20.0;
+            a1->unk32A = (s16)(func_8001EF38(sp40, sp30) - sp54) & 0x1FFF;
             if (a1->u38.b31 && a1->u38.b28) {
                 arg0->unk92 = 4;
             }
@@ -255,7 +257,8 @@ void func_8038D000(func_8038D000_StructA *arg0, func_8038D000_StructO *arg1) {
             return;
         }
         sp2C = func_8001EB64(arg0->unk96 & 0x1FFF);
-        if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 20.0f + q->unk4, q->unk8, func_8001EAD0(arg0->unk96 & 0x1FFF) * 20.0f + q->unkC) != 0 || (b = arg0->unkAC++ >= 0x29)) {
+        sp28 = func_8001EAD0(arg0->unk96 & 0x1FFF);
+        if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 20.0f + q->unk4, q->unk8, sp28 * 20.0f + q->unkC) != 0 || (b = arg0->unkAC++ >= 0x29)) {
             arg0->unk98 = 0x14;
             return;
         }

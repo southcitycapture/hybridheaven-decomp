@@ -1,10 +1,10 @@
 #include "common.h"
 
+
 struct func_80131D00_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
-
 extern void func_800057DC(void *a0, void *a1);
 extern void func_8001B204(s32 a0, s32 a1, s32 a2, void *a3);
 extern void func_8012FE50(s32 a0, s32 a1, s32 a2, s32 a3, s32 stack);
@@ -16,7 +16,6 @@ extern s16 D_801BBBF4;
 extern u16 D_801BBC20;
 
 void func_80131D00(struct func_80131D00_Struct *arg0, s32 arg1) {
-    u16 var_v0;
 
     if ((D_801BBC20 >> 4) & 1) {
         func_8001B204(0, 0x8C, 0x50, D_8018D6E0);

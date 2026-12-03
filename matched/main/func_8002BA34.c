@@ -35,7 +35,7 @@ s32 func_8002BA34(func_8002BA34_Arg *arg0) {
     func_8002B580_Struct *s1;
     func_8002B580_Struct sp28;
     s32 r;
-    s32 t;
+    
 
     if (arg0->unk65 != 0) {
         r = func_80032D40(arg0, 0);

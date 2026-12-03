@@ -389,7 +389,10 @@ def _late_literals(path, snippet):
         keep = "extern %s %s;" % (m.group(1), ", ".join(rest)) if rest else ""
         body = snippet[:m.start()] + keep + snippet[m.end():]
         cut = m.start() + len(keep)
-        snippet = body[:cut] + re.sub(r"\b%s\b" % name, lit, body[cut:])
+        # not the name a `#define NAME ...` / `#undef NAME` line itself names: `#define 0.4 0.4` is not C (12-03:
+        # file018 func_8024BCE4 defines its late names as macros, and every context.h of that unit failed to compile)
+        snippet = body[:cut] + re.sub(r"(^[ \t]*#[ \t]*(?:define|undef)[ \t]+)?\b%s\b" % name,
+                                      lambda x: x.group(0) if x.group(1) else lit, body[cut:], flags=re.M)
     return snippet
 
 _DECLS = None
@@ -566,8 +569,9 @@ def private_names(text, decl_text, file_defs, own):
 
 DATA_DEF_NAME = re.compile(r"^\s*(?!extern\b)[A-Za-z_][\w\s\*]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\])*\s*=")
 
-def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False):
-    """Return (text, line ranges per snippet function). hoist=True puts one declaration per name at the top."""
+def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=False):
+    """Return (text, line ranges per snippet function). hoist=True puts one declaration per name at the top.
+    close_macros (context_for): #undef each macro a snippet leaves defined, as reconcile_frozen does in src."""
     lines = ['#include "common.h"', ""]; ranges = {}; declared = set()
     decl_text = {}                             # name -> first declaration (normalized) or ("type", owner)
     if (seg, cfile) in DATA_STORAGE:           # the unit's shared .data definitions (data_layout.py), before every function
@@ -612,9 +616,24 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False):
             kb = kept_rodata_block(seg, cfile, name, path, snips[name]) if keep_ro else None
             if kb: lines += ['#pragma GLOBAL_ASM("%s")' % kb, ""]
             priv = private_names(snips[name], decl_text, file_defs, name)
-            body = (["#define %s %s__%s" % (n, n, name) for n in sorted(priv)]
+            # the snippet may already spell a name with this suffix (file009 func_801C5A5C declares its own
+            # `func_801C5A1C__func_801C5A5C`): pick another, as reconcile_frozen does (12-03)
+            suffix = name
+            if "__" + suffix in snips[name]:
+                suffix += "_" + hashlib.sha1(snips[name].encode()).hexdigest()[:8]
+            body = (["#define %s %s__%s" % (n, n, suffix) for n in sorted(priv)]
                     + missing_decls(snips[name], declared) + snippet_lines(snips[name], declared - priv)
                     + ["#undef %s" % n for n in sorted(priv)])
+            if close_macros:
+                # 12-03: a snippet's own macros (`#define arg0 ((T *)arg0_)`, `#define b31 u30.w.b31`) leaked into every
+                # later snippet's declarations, so context.h did not compile for 31 of the audit's 114 functions
+                # (repair runs failed before they started); src never had the leak (reconcile_frozen closes them)
+                live = {}
+                for l in snips[name].splitlines():
+                    m = re.match(r"^\s*#\s*(define|undef)\s+(\w+)", l)
+                    if m and m.group(1) == "define": live[m.group(2)] = True
+                    elif m: live.pop(m.group(2), None)
+                body += ["#undef %s" % m for m in live if m not in priv]
             start = len(lines) + 1; lines += body + [""]; ranges[name] = (start, len(lines))
             depth = 0
             for l in body:
@@ -1160,6 +1179,22 @@ def without_self_data(text, func):
     return '\n'.join(lines) + '\n'
 
 
+def kr_definition_header(lines, start):
+    """(unprototyped declaration `T f()`, opening-brace line) for an old-style definition (`s32 f(a, b)` / `u16 a;` ..
+    `{`). 12-03: context_for kept such bodies whole, and their implicit declarations clashed with later prototypes."""
+    m = DEFN.match(lines[start]) or KR_DEFN.match(lines[start])
+    if not m or not re.search(r"\)\s*(?:[^{};]*;\s*)*\{?\s*$", lines[start]): return None
+    decls = False
+    for i in range(start, min(start + 40, len(lines))):
+        rest = lines[i] if i > start else lines[i][lines[i].index(")") + 1:]
+        decls = decls or ";" in rest.split("{", 1)[0]
+        if "{" in rest:
+            if rest.split("{", 1)[0].count("(") or not decls: return None
+            return lines[start][:lines[start].index("(")].rstrip() + "()", i
+        if i > start and not re.match(r"^\s*[\w\s\*,\[\]]+;\s*$", rest): return None
+    return None
+
+
 def definition_header(lines, start):
     """(ANSI definition signature, opening-brace line), including wrapped arguments."""
     if not DEFN.match(lines[start]): return None
@@ -1172,18 +1207,27 @@ def definition_header(lines, start):
     return None
 
 
+def without_ctx_idiom(snippet):
+    hid = set(re.findall(r"(?m)^\s*#\s*define\s+(\w+)\s+\1_ctx\s*$", snippet))
+    if not hid: return snippet
+    return "\n".join(l for l in snippet.split("\n") if not (
+        re.match(r"^\s*#\s*(?:define|undef)\s+(\w+)\b", l) and re.match(r"^\s*#\s*(?:define|undef)\s+(\w+)\b", l).group(1) in hid))
+
+
 def context_for(seg, func):
     """Declarations already in force in `func`'s C file (excluding func's own snippet): every extern,
     typedef/struct, and a prototype for each C function defined there. Given to workers as context.h."""
     cf = file_of(seg, func)
-    reg = {n: t for (s, n), t in registry().items() if s == seg and n != func}
+    # 12-03: without the worker idiom `#define X X_ctx` .. `#undef X` (hid a context.h name from the snippet's own
+    # declaration): its #undef also undid the private alias render gives X, and that declaration then clashed
+    reg = {n: without_ctx_idiom(t) for (s, n), t in registry().items() if s == seg and n != func}
     names = {e[0] for e in entries(seg, cf)}
-    text, _ = render(seg, cf, {n: t for n, t in reg.items() if n in names}, keep_ro=False)   # declarations only
+    text, _ = render(seg, cf, {n: t for n, t in reg.items() if n in names}, keep_ro=False, close_macros=True)   # declarations only
     out, lines, i = [], text.splitlines(), 0
     while i < len(lines):
         l = lines[i]
         if l.startswith("#pragma") or l.startswith("#include") or not l.strip(): i += 1; continue
-        definition = definition_header(lines, i)
+        definition = definition_header(lines, i) or kr_definition_header(lines, i)
         if definition:
             head, brace = definition
             out.append(head + ";")

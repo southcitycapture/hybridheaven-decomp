@@ -34,8 +34,6 @@ typedef struct {
 extern func_801D8948_StructBBF0 D_801BBBF0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8014F358(f32, f32);
-extern void func_8014F940(void *);
 extern void func_801C2F0C(s32, void *);
 typedef struct {
     u8 pad0[0x30];
@@ -66,6 +64,8 @@ typedef struct {
     f32 unk94;
 } func_801D996C_Struct;
 extern s32 func_801C3044(void);
+extern s32 func_8014F358(f32, f32);
+extern void func_8014F940(void *);
 
 u32 func_801D996C(func_801D996C_Struct *arg0, s32 arg1) {
     s32 id;
@@ -76,7 +76,6 @@ u32 func_801D996C(func_801D996C_Struct *arg0, s32 arg1) {
     f32 sinValue;
     func_801D8948_Struct14 *entry;
     func_801D8948_Struct14 *entry3;
-    func_801D8948_Struct30 *pos2;
     s32 effect;
     f64 product;
     func_801D8948_Struct30 *pos;

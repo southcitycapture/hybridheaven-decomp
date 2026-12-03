@@ -1,23 +1,22 @@
-#include "context.h"
+#include "common.h"
 
-typedef struct func_80374F04_StructObj {
-    u8 pad0[0x24];
-    struct func_80374F04_StructObj *unk24;
-    u8 pad28[0x2C - 0x28];
-    void *unk2C;
-    u8 pad30[0x5C - 0x30];
-    u8 *unk5C;
-} func_80374F04_StructObj;
-
-typedef struct func_80374F04_StructPos {
-    u8 pad0[4];
-    f32 unk4;
-    f32 unk8;
-    f32 unkC;
-    u8 pad10[2];
-    s16 unk12;
-} func_80374F04_StructPos;
-
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern u8 D_80387C64[];
+extern u8 D_801BBBF0[];
+typedef struct func_80374F04_StructCam {
+    u8 pad0[0x30];
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+    f32 unk3C;
+    f32 unk40;
+    f32 unk44;
+} func_80374F04_StructCam;
+typedef struct func_80374F04_StructCamOwner {
+    u8 pad0[0x2C];
+    func_80374F04_StructCam *unk2C;
+} func_80374F04_StructCamOwner;
 typedef struct func_80374F04_StructEnt {
     u8 unk0;
     u8 unk1;
@@ -28,22 +27,14 @@ typedef struct func_80374F04_StructEnt {
     u16 *unkC;
     u16 *unk10;
 } func_80374F04_StructEnt;
-
-typedef struct func_80374F04_StructCam {
-    u8 pad0[0x30];
-    f32 unk30;
-    f32 unk34;
-    f32 unk38;
-    f32 unk3C;
-    f32 unk40;
-    f32 unk44;
-} func_80374F04_StructCam;
-
-typedef struct func_80374F04_StructCamOwner {
-    u8 pad0[0x2C];
-    func_80374F04_StructCam *unk2C;
-} func_80374F04_StructCamOwner;
-
+typedef struct func_80374F04_StructObj {
+    u8 pad0[0x24];
+    struct func_80374F04_StructObj *unk24;
+    u8 pad28[0x2C - 0x28];
+    void *unk2C;
+    u8 pad30[0x5C - 0x30];
+    u8 *unk5C;
+} func_80374F04_StructObj;
 typedef struct func_80374F04_StructNew {
     u8 pad0[0x2C];
     func_80374F04_StructObj *unk2C;
@@ -70,7 +61,6 @@ typedef struct func_80374F04_StructNew {
     f32 unk74;
     f32 unk78;
 } func_80374F04_StructNew;
-
 typedef struct func_80374F04_StructGlobal {
     u8 pad0[0x1B];
     u8 unk1B;
@@ -82,7 +72,21 @@ typedef struct func_80374F04_StructGlobal {
     u8 padF0[0x1118 - 0xF0];
     func_80374F04_StructNew *unk1118;
 } func_80374F04_StructGlobal;
-
+#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
+#define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
+typedef struct func_80374F04_StructPos {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[2];
+    s16 unk12;
+} func_80374F04_StructPos;
+extern func_80374F04_StructNew *func_80005670(func_80374F04_StructObj *, u8 *, func_80374F04_StructPos *);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern void *func_80374DF0(arg0);
+s32 func_80374E88(s32 arg0, u16 *arg1, u8 arg2);
 typedef struct func_80374F04_StructSide {
     u8 pad0[0x2D8];
     u8 unk2D8;
@@ -90,23 +94,13 @@ typedef struct func_80374F04_StructSide {
     u8 pad2DA[0x374 - 0x2DA];
     s8 unk374;
 } func_80374F04_StructSide;
-
-#define G ((func_80374F04_StructGlobal *)D_801BBBF0)
-#define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
-
-extern u8 D_801BC03C[];
-extern u8 D_801BC3D8[];
-extern u8 D_80387C64[];
-extern func_80374F04_StructEnt *func_80374DF0(u8, func_80374F04_StructObj *);
-extern func_80374F04_StructNew *func_80005670(func_80374F04_StructObj *, u8 *, func_80374F04_StructPos *);
-
 void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
     func_80374F04_StructObj *opp;
     s32 r;
     u8 *self;
     u8 *other;
     func_80374F04_StructSide *side;
-    s32 unused;
+    s32 entryId;
     func_80374F04_StructPos *pos;
     func_80374F04_StructEnt *ent;
     u16 *val;
@@ -118,10 +112,11 @@ void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
     other = opp->unk5C;
     side = (arg0 == G->unkDC) ? (func_80374F04_StructSide *)D_801BC03C : (func_80374F04_StructSide *)D_801BC3D8;
     if (G->unk1B != 0 && NEW == NULL) {
-        if (side->unk2D9 < 0x25) {
-            ent = func_80374DF0(0, arg0);
+        entryId = side->unk2D9;
+        if (entryId < 0x25) {
+            ent = func_80374DF0(0);
         } else {
-            ent = func_80374DF0(side->unk2D9, arg0);
+            ent = func_80374DF0(entryId);
         }
         if (ent != NULL) {
             if (ent->unk1 & 1) {
@@ -151,7 +146,6 @@ void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
             cnt = r;
             if (r == 0) return;
 found:
-            if (r) {}
             pos = arg0->unk24->unk2C;
             NEW = func_80005670(arg0, D_80387C64, pos);
             if (NEW != NULL) {

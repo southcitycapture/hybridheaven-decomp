@@ -1,4 +1,20 @@
-#include "context.h"
+#include "common.h"
+struct func_80248538_Target {
+    u8 pad[0x4C];
+    u8 unk4C;
+};
+struct func_80248538_Node {
+    u8 pad[0x30];
+    struct func_80248538_Target *unk30;
+};
+struct func_80248538_Args {
+    u8 pad[4];
+    struct func_80248538_Node *unk4;
+    struct func_80248538_Node *unk8;
+    struct func_80248538_Node *unkC;
+};
+#include "common.h"
+extern s32 func_80133A24(s32);
 
 typedef struct func_8024836C_Struct {
     u8 pad[0x30];
@@ -10,7 +26,6 @@ typedef struct func_8024836C_Struct {
     u8 pad4C[0x92 - 0x4C];
     u8 unk92;
 } func_8024836C_Struct;
-
 extern void func_80020718(s32);
 extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8012FE50(s32, s32, s32, s32, s32);
@@ -26,7 +41,6 @@ void func_8024836C(func_8024836C_Struct *arg0, s32 *arg1) {
     func_8024836C_Struct *v;
     s32 sp50;
     s32 i;
-    s32 k;
 
     sp50 = arg0->unk3C;
     arg0->unk3C = arg0->unk3C + 1;

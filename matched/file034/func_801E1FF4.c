@@ -10,14 +10,11 @@ extern f32 D_801E9424;
 extern f32 D_801E9428;
 
 s32 func_801E1FF4(s32 arg0, s32 arg1) {
-    f32 pad;
-    f32 sp20;
-    f32 sp1C;
-    f32 x;
-    f32 z;
     f32 scale;
     f32 first;
     f32 middle;
+    f32 x;
+    f32 z;
 
     scale = 0.6f;
     x = D_801E9410 * scale;

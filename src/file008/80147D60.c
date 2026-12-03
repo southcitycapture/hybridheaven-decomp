@@ -501,11 +501,59 @@ typedef struct func_80148500_Blk {
 } func_80148500_Blk;
 
 
+#define func_80147E34 func_80147E34__func_80148500
+#define func_80148270 func_80148270__func_80148500
+#define func_80148270_Struct func_80148270_Struct__func_80148500
+#define func_80148500_Blk func_80148500_Blk__func_80148500
+#define func_80148500_Inner func_80148500_Inner__func_80148500
+#define func_80148500_Obj func_80148500_Obj__func_80148500
+#define func_80148500_Rec func_80148500_Rec__func_80148500
+#define func_80148500_Struct func_80148500_Struct__func_80148500
+typedef struct func_80148270_Struct {
+    u8 pad[0x90];
+    s8 unk90;
+    s8 unk91;
+} func_80148270_Struct;
+s32 func_80148270(func_80148270_Struct *arg0);
+typedef struct func_80148500_Struct {
+    u8 pad0[0x90];
+    s8 unk90;
+    s8 unk91;
+    u8 pad92[6];
+    void *unk98;
+    u8 pad9C[4];
+    s16 unkA0;
+} func_80148500_Struct;
+
+
+typedef struct func_80148500_Rec {
+    u8 pad0[2];
+    u16 unk2;
+    u8 unk4;
+    u8 unk5;
+} func_80148500_Rec;
+
+typedef struct func_80148500_Obj {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad23[0xD];
+    struct func_80148500_Inner *unk30;
+} func_80148500_Obj;
+
+struct func_80148500_Inner {
+    u8 pad0[0x12];
+    s16 unk12;
+};
+
+typedef struct func_80148500_Blk {
+    u8 pad[0x44C];
+} func_80148500_Blk;
+extern s32 func_80147E34(void *, u16, u8, f32, f32, f32, s32);
+
 void func_80148500(func_80148500_Struct *arg0) {
     void *cur;
     u8 sp33;
     s32 var_v0;
-    func_80148500_Rec *r;
     s16 h;
 
     cur = arg0->unk98;
@@ -525,6 +573,14 @@ void func_80148500(func_80148500_Struct *arg0) {
         ((func_80148500_Obj *)D_80181D60)->unk22 = 0;
     }
 }
+#undef func_80147E34
+#undef func_80148270
+#undef func_80148270_Struct
+#undef func_80148500_Blk
+#undef func_80148500_Inner
+#undef func_80148500_Obj
+#undef func_80148500_Rec
+#undef func_80148500_Struct
 
 
 struct func_801486A8_Obj {
@@ -2299,6 +2355,82 @@ typedef struct func_8014A774_Struct_Cam {
 } func_8014A774_Struct_Cam;
 extern func_8014A774_Struct_Cam *D_801BBCD8;
 
+#undef D_801BBCD8
+#undef func_801486A8_Obj
+#undef func_8014A774_Struct_Cam
+#define D_801BBCCC D_801BBCCC__func_8014A774_27df5092
+#define D_801BBCD8 D_801BBCD8__func_8014A774_27df5092
+#define D_801BBCDC D_801BBCDC__func_8014A774_27df5092
+#define D_801BED18 D_801BED18__func_8014A774_27df5092
+#define func_80148074_Struct func_80148074_Struct__func_8014A774_27df5092
+#define func_80148500_Struct func_80148500_Struct__func_8014A774_27df5092
+#define func_801486A8 func_801486A8__func_8014A774_27df5092
+#define func_801486A8_Obj func_801486A8_Obj__func_8014A774_27df5092
+#define func_801487B4 func_801487B4__func_8014A774_27df5092
+#define func_80148DDC func_80148DDC__func_8014A774_27df5092
+#define func_80148DDC_S func_80148DDC_S__func_8014A774_27df5092
+#define func_80148DDC_V func_80148DDC_V__func_8014A774_27df5092
+#define func_80148FC4 func_80148FC4__func_8014A774_27df5092
+#define func_80148FC4_Struct func_80148FC4_Struct__func_8014A774_27df5092
+#define func_801493A0_Inner func_801493A0_Inner__func_8014A774_27df5092
+#define func_801493A0_Outer func_801493A0_Outer__func_8014A774_27df5092
+#define func_8014A774_Struct_Cam func_8014A774_Struct_Cam__func_8014A774_27df5092
+#define func_8014ABD0 func_8014ABD0__func_8014A774_27df5092
+typedef struct func_80148DDC_S { u8 pad[0x5C]; s32 unk5C; } func_80148DDC_S;
+extern func_80148DDC_S *D_801BBCCC;
+typedef struct func_80148074_Struct {
+    u8 pad0[0x10];
+    struct func_80148074_Struct *unk10;
+} func_80148074_Struct;
+extern func_80148074_Struct *D_801BED18;
+typedef struct func_80148500_Struct {
+    u8 pad0[0x90];
+    s8 unk90;
+    s8 unk91;
+    u8 pad92[6];
+    void *unk98;
+    u8 pad9C[4];
+    s16 unkA0;
+} func_80148500_Struct;
+struct func_801486A8_Obj {
+    u8 pad0[0xA0];
+    s16 unkA0;
+};
+void func_801486A8(struct func_801486A8_Obj *arg0, s16 arg1);
+s32 func_801487B4(u8 arg0);
+typedef struct func_80148DDC_V { s32 a, b, c; } func_80148DDC_V;
+func_80148DDC_V func_80148DDC(func_80148DDC_S *arg0, u16 arg1);
+typedef struct func_80148FC4_Struct {
+    u8 pad[0x3C];
+    s16 unk3C;
+} func_80148FC4_Struct;
+void func_80148FC4(func_80148FC4_Struct *arg0, s32 arg1, u8 arg2, u8 arg3);
+typedef struct func_801493A0_Inner {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    u8 pad1[2];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+} func_801493A0_Inner;
+typedef struct func_801493A0_Outer {
+    u8 pad[0x30];
+    func_801493A0_Inner *unk30;
+} func_801493A0_Outer;
+extern void func_8014ABD0(s32, s32);
+extern func_80148DDC_S *D_801BBCDC;
+
+typedef struct func_8014A774_Struct_Cam {
+    u8 pad[0x2C];
+    s32 unk2C;
+} func_8014A774_Struct_Cam;
+extern func_8014A774_Struct_Cam *D_801BBCD8;
+
 void func_8014A774(s32 arg0, s32 arg1) {
     f32 sp54;
     f32 sp50;
@@ -2308,13 +2440,14 @@ void func_8014A774(s32 arg0, s32 arg1) {
     f32 fa1;
     func_80148DDC_V sp34;
     u8 *sp30;
-    func_801493A0_Inner *v;
     f32 fv0;
+    s32 mode;
 
     sp54 = 160.0f;
     sp50 = 120.0f;
     sp30 = ((func_80148500_Struct *)arg0)->unk98;
-    if (func_80126944() == 0) {
+    mode = func_80126944();
+    if (mode == 0) {
         sp34 = func_80148DDC(D_801BBCCC, 3);
     } else if (func_80126944() == 1) {
         if (D_801BCC20 != 0) {
@@ -2365,6 +2498,29 @@ void func_8014A774(s32 arg0, s32 arg1) {
         }
     }
 }
+#undef P1
+#undef P2
+#undef D_801BBCCC
+#undef D_801BBCD8
+#undef D_801BBCDC
+#undef D_801BED18
+#undef func_80148074_Struct
+#undef func_80148500_Struct
+#undef func_801486A8
+#undef func_801486A8_Obj
+#undef func_801487B4
+#undef func_80148DDC
+#undef func_80148DDC_S
+#undef func_80148DDC_V
+#undef func_80148FC4
+#undef func_80148FC4_Struct
+#undef func_801493A0_Inner
+#undef func_801493A0_Outer
+#undef func_8014A774_Struct_Cam
+#undef func_8014ABD0
+#define D_801BBCD8 D_801BBCD8__func_8014A774_1b66ee47
+#define func_801486A8_Obj func_801486A8_Obj__func_8014A774_1b66ee47
+#define func_8014A774_Struct_Cam func_8014A774_Struct_Cam__func_8014A774_1b66ee47
 #undef P1
 #undef P2
 #undef D_801BBCD8

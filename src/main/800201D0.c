@@ -731,8 +731,15 @@ typedef struct func_80020EA0_Struct {
     u8 pad[0xD4];
 } func_80020EA0_Struct;
 
+#define func_80020EA0_Struct func_80020EA0_Struct__func_80020EA0
+
+
+typedef struct func_80020EA0_Struct {
+    u32 value;
+    u8 pad[0xD4];
+} func_80020EA0_Struct;
+
 s32 func_80020EA0(s32 arg0) {
-    func_80020EA0_Struct *p;
     s32 i;
 
     if (arg0 == 0) {
@@ -749,6 +756,7 @@ s32 func_80020EA0(s32 arg0) {
     }
     return 0;
 }
+#undef func_80020EA0_Struct
 
 #undef func_80020F60
 #undef func_80022C8C
@@ -2659,10 +2667,23 @@ extern s32 func_80024114(s32, u8, s8, ...);
 
 
 /* GGA: sndFreeSlot */
+#undef D_800CBAC4
+#undef func_80022B6C_Struct
+#define D_800CBAC4 D_800CBAC4__func_80022D20_a14cebdc
+#define func_80022874 func_80022874__func_80022D20_a14cebdc
+#define func_80022B6C_Struct func_80022B6C_Struct__func_80022D20_a14cebdc
+typedef struct func_80022B6C_Struct {
+    u16 unk0;
+    u16 unk2;
+} func_80022B6C_Struct;
+extern func_80022B6C_Struct D_800CBAC4[];
+extern void func_80022874(s32);
+
+
+/* GGA: sndFreeSlot */
 void func_80022D20(u16 arg0) {
     u32 *var_s1;
     s32 var_s0;
-    func_80022B6C_Struct *p;
 
     for (var_s0 = 0, var_s1 = &D_801B5520; var_s0 < 0x14; var_s0++) {
         if (D_800CBAC8[arg0] == (*var_s1 & 0x7FFF)) {
@@ -2673,6 +2694,11 @@ void func_80022D20(u16 arg0) {
     D_800CBAC4[arg0].unk2 = 0;
     D_800CBAC8[arg0] = D_800CBAC4[arg0].unk2;
 }
+#undef D_800CBAC4
+#undef func_80022874
+#undef func_80022B6C_Struct
+#define D_800CBAC4 D_800CBAC4__func_80022D20
+#define func_80022B6C_Struct func_80022B6C_Struct__func_80022D20
 #undef ZQ
 #undef ZP
 #undef zA_319

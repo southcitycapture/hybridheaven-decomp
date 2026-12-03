@@ -73,10 +73,100 @@ extern void func_8012C784(s32, s32, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 D_8017B3E0;
 
+#undef D_8017B3E0
+#undef D_8017E484
+#undef D_8017E494
+#undef D_801BBCCC
+#undef D_801BEB50
+#undef func_800058DC
+#undef func_80005E44
+#undef func_80006214
+#undef func_8012C784
+#undef func_8012C89C
+#undef func_801302CC
+#undef func_8013DA10
+#define D_8017B3E0 D_8017B3E0__func_8013D620_3411d235
+#define D_8017E484 D_8017E484__func_8013D620_3411d235
+#define D_8017E494 D_8017E494__func_8013D620_3411d235
+#define D_801BBCCC D_801BBCCC__func_8013D620_3411d235
+#define D_801BEB50 D_801BEB50__func_8013D620_3411d235
+#define T_D_8016379C T_D_8016379C__func_8013D620_3411d235
+#define T_D_8017E494 T_D_8017E494__func_8013D620_3411d235
+#define T_func_80107830_a0 T_func_80107830_a0__func_8013D620_3411d235
+#define func_800058DC func_800058DC__func_8013D620_3411d235
+#define func_80005E44 func_80005E44__func_8013D620_3411d235
+#define func_80006214 func_80006214__func_8013D620_3411d235
+#define func_8012C784 func_8012C784__func_8013D620_3411d235
+#define func_8012C89C func_8012C89C__func_8013D620_3411d235
+#define func_801302CC func_801302CC__func_8013D620_3411d235
+#define func_8013D620_StructA func_8013D620_StructA__func_8013D620_3411d235
+#define func_8013D620_StructB func_8013D620_StructB__func_8013D620_3411d235
+#define func_8013DA10 func_8013DA10__func_8013D620_3411d235
+
+typedef struct T_D_8016379C { /* size >= 0x10 */
+    /* 0x000 */ s32 unk0; /* 1 use */
+    /* 0x004 */ s32 unk4; /* 3 uses */
+    /* 0x008 */ u16 flags; /* 3 uses */
+    /* 0x00A */ u16 unkA; /* 4 uses */
+    /* 0x00C */ struct T_func_80007BD0_a1 *unkC; /* 29 uses */
+} T_D_8016379C;
+extern T_D_8016379C D_8017E484;
+typedef struct T_D_8017E494 { /* size >= 0x10 */
+    /* 0x000 */ void *unk0; /* 1 use */
+    /* 0x004 */ f32 *unk4; /* 1 use */
+    /* 0x008 */ f32 *unk8; /* 1 use */
+    /* 0x00C */ f32 *unkC; /* 1 use */
+} T_D_8017E494;
+extern T_D_8017E494 D_8017E494;
+typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
+    /* 0x000 */ u8 pad0[0x63];
+    /* 0x063 */ u8 unk63; /* 18 uses */
+    /* 0x064 */ u8 pad64[0x50];
+} T_func_80107830_a0;
+extern struct T_func_80107830_a0 *D_801BBCCC;
+extern s32 D_801BEB50;
+extern void func_800058DC(s32 arg0, void (*arg1)(void));
+extern s32 func_801302CC();
+void func_8013DA10(s32 arg0, s32 arg1);
+
+
+typedef struct func_8013D620_StructB {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    u8 pad16[2];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    s32 unk24;
+    u8 pad28[8];
+    s32 unk30;
+    u8 pad34[0x14];
+    u8 unk48;
+    u8 unk49;
+    u8 unk4A;
+    u8 unk4B;
+} func_8013D620_StructB;
+
+typedef struct func_8013D620_StructA {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad23[0xD];
+    func_8013D620_StructB *unk30;
+} func_8013D620_StructA;
+extern void func_80005E44(s32, void *);
+extern s32 func_80006214(s32);
+extern void func_8012C784(s32, s32, s32);
+extern void func_8012C89C(s32, s32, s32, s32);
+extern s32 D_8017B3E0;
+
 void func_8013D620(s32 arg0, func_8013D620_StructA **arg1) {
     s32 i;
     T_D_8017E494 sp54;
-    T_D_8017E494 *p;
 
     sp54 = D_8017E494;
     if (D_801BBCCC->unk63 != 0) {
@@ -143,6 +233,35 @@ void func_8013D620(s32 arg0, func_8013D620_StructA **arg1) {
         func_800058DC(arg0, (void (*)(void))func_8013DA10);
     }
 }
+#undef D_8017B3E0
+#undef D_8017E484
+#undef D_8017E494
+#undef D_801BBCCC
+#undef D_801BEB50
+#undef T_D_8016379C
+#undef T_D_8017E494
+#undef T_func_80107830_a0
+#undef func_800058DC
+#undef func_80005E44
+#undef func_80006214
+#undef func_8012C784
+#undef func_8012C89C
+#undef func_801302CC
+#undef func_8013D620_StructA
+#undef func_8013D620_StructB
+#undef func_8013DA10
+#define D_8017B3E0 D_8017B3E0__func_8013D620
+#define D_8017E484 D_8017E484__func_8013D620
+#define D_8017E494 D_8017E494__func_8013D620
+#define D_801BBCCC D_801BBCCC__func_8013D620
+#define D_801BEB50 D_801BEB50__func_8013D620
+#define func_800058DC func_800058DC__func_8013D620
+#define func_80005E44 func_80005E44__func_8013D620
+#define func_80006214 func_80006214__func_8013D620
+#define func_8012C784 func_8012C784__func_8013D620
+#define func_8012C89C func_8012C89C__func_8013D620
+#define func_801302CC func_801302CC__func_8013D620
+#define func_8013DA10 func_8013DA10__func_8013D620
 #undef D_8017B3E0
 #undef D_8017E484
 #undef D_8017E494

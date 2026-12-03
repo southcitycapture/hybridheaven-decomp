@@ -499,6 +499,242 @@ u32 D_801638FC[4] = {
     0x00000000, 0x80000900, 0x1000000C, (u32)D_80164EF0,
 };
 
+#undef ABS
+#undef ABSD
+#undef ABSF
+#undef ABSI
+#undef CAM
+#undef CDIS
+#undef DABS
+#undef DBG
+#undef DIS2
+#undef DIS3
+#undef DP
+#undef DPRINT
+#undef DPX
+#undef DQ
+#undef D_80089474
+#undef D_801636F4
+#undef D_801636F8
+#undef D_80163888
+#undef D_8016388C
+#undef D_80163890
+#undef D_80163894
+#undef D_80163898
+#undef D_8016389C
+#undef D_801BBAE0
+#undef D_801BBAE4
+#undef D_801BBAEC
+#undef D_801BBAEE
+#undef D_801BBBF0
+#undef D_801BBE22
+#undef GG
+#undef HB
+#undef MAG
+#undef PDIS
+#undef PL
+#undef SGN
+#undef SQ
+#undef TY
+#undef WRAP
+#undef func_8001DFFC
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_8001EF38
+#undef func_8002FC20
+#undef func_801084C4
+#undef func_8010F6E0_StructArg1
+#undef func_8010F6E0_StructB
+#undef func_8010F6E0_StructD
+#undef func_801130D0
+#undef func_80117650
+#undef func_80119F9C
+#undef func_8011A0F0
+#undef func_8011A148
+#undef func_8011B474
+#undef func_8011BC20
+#undef func_8011CF90
+#undef func_8011E480
+#undef func_80121220
+#define D_80089474 D_80089474__func_8010FABC_5bff46c7
+#define D_801636F4 D_801636F4__func_8010FABC_5bff46c7
+#define D_801636F8 D_801636F8__func_8010FABC_5bff46c7
+#define D_80163888 D_80163888__func_8010FABC_5bff46c7
+#define D_8016388C D_8016388C__func_8010FABC_5bff46c7
+#define D_80163890 D_80163890__func_8010FABC_5bff46c7
+#define D_80163894 D_80163894__func_8010FABC_5bff46c7
+#define D_80163898 D_80163898__func_8010FABC_5bff46c7
+#define D_8016389C D_8016389C__func_8010FABC_5bff46c7
+#define D_801BBAE0 D_801BBAE0__func_8010FABC_5bff46c7
+#define D_801BBAE4 D_801BBAE4__func_8010FABC_5bff46c7
+#define D_801BBAEC D_801BBAEC__func_8010FABC_5bff46c7
+#define D_801BBAEE D_801BBAEE__func_8010FABC_5bff46c7
+#define D_801BBBF0 D_801BBBF0__func_8010FABC_5bff46c7
+#define D_801BBE22 D_801BBE22__func_8010FABC_5bff46c7
+#define X X__func_8010FABC_5bff46c7
+#define func_8001DFFC func_8001DFFC__func_8010FABC_5bff46c7
+#define func_8001EAD0 func_8001EAD0__func_8010FABC_5bff46c7
+#define func_8001EB64 func_8001EB64__func_8010FABC_5bff46c7
+#define func_8001EF38 func_8001EF38__func_8010FABC_5bff46c7
+#define func_8002FC20 func_8002FC20__func_8010FABC_5bff46c7
+#define func_801084C4 func_801084C4__func_8010FABC_5bff46c7
+#define func_8010F6E0_StructArg1 func_8010F6E0_StructArg1__func_8010FABC_5bff46c7
+#define func_8010F6E0_StructB func_8010F6E0_StructB__func_8010FABC_5bff46c7
+#define func_8010F6E0_StructD func_8010F6E0_StructD__func_8010FABC_5bff46c7
+#define func_8010FABC_G func_8010FABC_G__func_8010FABC_5bff46c7
+#define func_8010FABC_StructG func_8010FABC_StructG__func_8010FABC_5bff46c7
+#define func_8010FABC_StructX func_8010FABC_StructX__func_8010FABC_5bff46c7
+#define func_801130D0 func_801130D0__func_8010FABC_5bff46c7
+#define func_80117650 func_80117650__func_8010FABC_5bff46c7
+#define func_80119F9C func_80119F9C__func_8010FABC_5bff46c7
+#define func_8011A0F0 func_8011A0F0__func_8010FABC_5bff46c7
+#define func_8011A148 func_8011A148__func_8010FABC_5bff46c7
+#define func_8011B474 func_8011B474__func_8010FABC_5bff46c7
+#define func_8011BC20 func_8011BC20__func_8010FABC_5bff46c7
+#define func_8011CF90 func_8011CF90__func_8010FABC_5bff46c7
+#define func_8011E480 func_8011E480__func_8010FABC_5bff46c7
+#define func_80121220 func_80121220__func_8010FABC_5bff46c7
+typedef struct func_8010F6E0_StructD {
+    u8 pad0[0x4];
+    f32 f4;
+    f32 f8;
+    f32 fC;
+    u8 pad10[0x8];
+    f32 f18;
+    f32 f1C;
+    f32 f20;
+} func_8010F6E0_StructD;
+typedef struct func_8010F6E0_StructB {
+    u8 pad0[0x22];
+    u8 f22;
+    u8 pad23[0xD];
+    func_8010F6E0_StructD *f30;
+} func_8010F6E0_StructB;
+typedef struct func_8010F6E0_StructArg1 {
+    u8 pad0[4];
+    func_8010F6E0_StructB *f4;
+    func_8010F6E0_StructB *f8;
+} func_8010F6E0_StructArg1;
+
+
+
+typedef struct func_8010FABC_StructX {
+    u8 pad0[4];
+    f32 unk4; f32 unk8; f32 unkC;
+    u8 pad10[2];
+    s16 unk12;
+    u8 pad14[8];
+    s32 unk1C;
+    u8 pad20[2];
+    u8 unk22;
+    u8 pad23;
+    f32 unk24;
+    f32 unk28;
+    struct func_8010FABC_StructX *unk2C;
+    f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44;
+    f32 unk48; f32 unk4C; f32 unk50;
+    u8 pad54[8];
+    struct func_8010FABC_StructX *unk5C;
+    u8 pad60[0x30];
+    f32 unk90; f32 unk94; f32 unk98; f32 unk9C; f32 unkA0; f32 unkA4;
+} X;
+
+typedef struct func_8010FABC_StructG {
+    u8 pad0[0x40];
+    struct { u8 pad[0x24]; s32 unk24; } *unk40;
+    u8 pad44[0x3A];
+    u16 unk7E;
+    u8 pad80[0x1E];
+    u16 unk9E;
+    u16 unkA0;
+    s16 unkA2;
+    s16 unkA4;
+    u8 padA6[0x36];
+    X *unkDC;
+    X *unkE0;
+    u8 padE4[4];
+    X *unkE8;
+    u8 padEC[9];
+    u8 unkF5;
+    u8 padF6[0x13A];
+    u8 unk230;
+    u8 pad231;
+    s16 unk232;
+    u8 unk234;
+    u8 pad235[0x67];
+    f32 unk29C;
+    f32 unk2A0;
+    u8 pad2A4[8];
+    u8 unk2AC;
+    u8 unk2AD;
+    u8 pad2AE[7];
+    u8 unk2B5;
+    u8 pad2B6[0x6A];
+    f32 unk320;
+    u8 pad324[0x5C];
+    f32 unk380; f32 unk384; f32 unk388;
+} func_8010FABC_G;
+/* context.h declares D_801BBBF0 as bytes; this function reads it as the game-state struct. */
+extern func_8010FABC_G D_801BBBF0;
+#define GG (&D_801BBBF0)
+#define PL (GG->unkE0->unk2C)
+#define CAM (GG->unkE8->unk2C)
+#define SQ(x) ((x) * (x))
+#define WRAP(d) (((d) & 0x1000) ? (((d) & 0x1FFF) - 0x2000) : ((d) & 0x1FFF))
+#define ABS(x) (((x) < 0) ? -(x) : (x))
+#define DPRINT(args) ((void)(args))
+#define DP(args) if (D_801636F4 != 0) { (void)(args); }
+/* Prints 55-57 (d_hight / d_cp_y / prev-P) are guarded by the function static D_80163978, which the
+   target never references anywhere else: with the common flag D_801636F4 the flag value stays a CSE
+   candidate across the D_80163874 double test and uopt needs a sixth 4-byte temp slot (frame 0x1E0). */
+#define DQ(args) if (D_80163978 != 0) { (void)(args); }
+#define DPX(args) if (D_801636F4 != 0) (void)(args)
+#define SGN(a) ((WRAP(a) < 0) ? '-' : ' ')
+#define MAG(a) ABS(WRAP(a))
+#define TY ((f64) PL->unk8 + 25.0 + (f64) GG->unk320)
+#define HB ((f64) GG->unk320 + 25.0)
+#define ABSD(x) (((x) < 0) ? -(x) : (x))
+#define ABSF(x) (((x) < 0.0f) ? -(x) : (x))
+#define ABSI(x) (((x) < 0) ? -(x) : (x))
+#define DIS3(x1, y1, z1, x2, y2, z2) func_8002FC20(SQ((x2) - (x1)) + SQ((y2) - (y1)) + SQ((z2) - (z1)))
+#define PDIS DIS3(PL->unk4, PL->unk8 + 15.0, PL->unkC, CAM->unk30, CAM->unk34, CAM->unk38)
+#define DIS2(x1, z1, x2, z2) func_8002FC20(SQ((x1) - (x2)) + SQ((z1) - (z2)))
+#define CDIS DIS2(CAM->unk30, CAM->unk38, CAM->unk3C, CAM->unk44)
+#define DABS(a, b) (((a) < (b)) ? -((a) - (b)) : ((a) - (b)))
+extern void func_8001DFFC(s32, s32, s32, void *, s32, s32);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s16 func_8001EF38(f32, f32);
+extern f32 func_8002FC20(f32);
+extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
+extern void func_801130D0(void);
+extern void func_80117650(f32, f32, f32, f32, f32, f32);
+/* context.h declares three parameters for func_80119F9C; this function passes two. */
+extern void func_80119F9C(void *, void *);
+extern void func_8011A0F0(s16 *);
+extern void func_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
+extern void func_8011B474(s16, f32, f32, f32 *, f32 *);
+extern void func_8011BC20(f32, f32, f32, s16, s32, s32, s32);
+extern void func_8011CF90(f32, f32, f32, s16, s32);
+extern void func_8011E480(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+extern void func_80121220(f32, f32);
+extern s32 D_801636F4;
+extern s32 D_801636F8[];
+#define DBG D_801636F4
+extern u8 D_80089474[];
+extern s16 D_80163888;
+extern u8 D_8016388C;
+extern u8 D_80163890;
+extern u8 D_80163894;
+extern u8 D_80163898;
+extern u8 D_8016389C;
+extern s16 D_801BBAE0;
+extern f32 D_801BBAE4;
+extern s16 D_801BBAEC;
+extern s16 D_801BBAEE;
+extern s16 D_801BBE22;
+
+
 void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
     static f32 D_8016390C = 0.0f;
     static f32 D_80163910 = 0.0f;
@@ -549,12 +785,13 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
     f32 sp1A0;
     f32 sp19C;
     f64 d0, d1, d2, distance;
-    s32 i0, i1, i2;
+    s32 mapId;
+    f32 aheadDist;
+    s32 doorFlag;
     s16 bnrad, dnrad;
-    X *pl;
-    X *cam;
-    s16 hh;
-    s16 h0;
+    f32 dodgeDx;
+    f32 lookDist;
+    s16 camYaw;
     f32 sp158;
     u8 sp154[4];
 #define sp157 sp154[3]
@@ -565,16 +802,19 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
     f32 sp140;
     f32 sp13C;
     f32 sp138;
-    X *temp_v1_45, *ptr0, *ptr1, *ptr2;
+    f32 behindDist;
+    f32 dodgeDist;
+    f32 hitDist;
+    f32 prevCamDist;
     f32 sp124;
-    f32 f1;
+    f32 heightStep;
     f32 sp11C;
-    f32 f3;
+    f32 wallDist;
     f32 sp114;
     f32 f4;
-    s16 h1;
     s8 var_v0;
-    s32 c1, c2;
+    f32 boomZ;
+    f32 halfDf;
     f32 sp100;
     f32 df, mv, lim, ratio;
     f32 spEC;
@@ -594,259 +834,8 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
     f32 sn, dh;
 #define cs spA0
     f32 spA0;
-    /* Nonoverlapping m2c temporaries share IDO local slots. */
-#define var_ft5_2 sp19C
-#define temp_v0 ptr0
-#define temp_v0_2 ptr0
-#define temp_v1 ptr0
-#define temp_v1_2 ptr0
-#define temp_t0 ptr1
-#define var_v1_4 ptr1
-#define temp_v0_14 ptr0
-#define temp_v1_22 ptr0
-#define temp_v1_24 ptr0
-#define temp_v1_25 ptr0
-#define temp_v1_26 ptr0
-#define temp_v1_27 ptr0
-#define temp_v1_28 ptr0
-#define temp_v1_29 ptr0
-#define temp_v1_30 ptr0
-#define temp_v1_31 ptr0
-#define temp_v1_32 ptr0
-#define temp_v1_33 ptr0
-#define temp_v1_34 ptr0
-#define temp_v1_35 ptr1
-#define temp_v1_36 ptr1
-#define temp_v1_37 ptr0
-#define temp_v0_18 ptr0
-#define temp_v1_40 ptr0
-#define temp_v1_41 ptr0
-#define temp_v1_42 ptr0
-#define temp_v1_44 ptr0
-#define temp_v0_22 ptr1
-#define temp_v0_4 ptr1
-#define temp_v0_9 ptr1
-#define temp_v1_5 ptr1
-#define temp_v1_6 ptr1
-#define temp_v1_7 ptr1
-#define temp_v1_8 ptr1
-#define temp_v1_9 ptr1
-#define temp_v1_10 ptr1
-#define temp_v1_11 ptr1
-#define temp_v1_12 ptr1
-#define temp_v1_13 ptr1
-#define temp_v1_14 ptr1
-#define temp_v1_15 ptr2
-#define temp_v1_16 ptr2
-#define var_v1_3 ptr1
-#define temp_v1_17 ptr1
-#define temp_v1_18 ptr1
-#define temp_v0_10 ptr1
-#define temp_v1_19 ptr1
-#define temp_v1_20 ptr1
-#define temp_v1_21 ptr1
-#define temp_v0_15 ptr1
-#define temp_v0_16 ptr1
-#define temp_v0_17 ptr1
-#define temp_v1_38 ptr1
-#define temp_v1_39 ptr1
-#define temp_v1_4 ptr1
-#define temp_v0_12 ptr2
-#define temp_fv1 f1
-#define temp_fa1 sp1B8
-#define temp_fv1_3 f1
-#define temp_fa0 f4
-#define temp_ft4 f1
-#define temp_fv1_7 f1
-#define temp_ft1_2 f1
-#define temp_fv0_10 f1
-#define temp_fv1_9 f1
-#define temp_fv1_10 f1
-#define temp_fv0_16 f1
-#define var_ft4_3 f1
-#define temp_ft4_4 f0
-#define var_fa1 f1
-#define temp_fa0_8 f1
-#define var_fv0_2 f4
-#define var_fa0 f4
-#define temp_ft5_5 sp1B8
-#define temp_fv0_25 f1
-#define temp_ft4_9 f0
-#define temp_fv0_29 f1
-#define temp_ft4_10 f2
-#define temp_fv0_30 f1
-#define temp_ft1_3 f2
-#define temp_fv1_26 f1
-#define temp_fa1_11 f1
-#define temp_fa1_12 f1
-#define temp_fa1_13 f1
-#define temp_fa1_14 f1
-#define temp_fa1_15 f1
-#define temp_fa1_16 f1
-#define temp_fv1_35 f1
-#define var_ft4 f2
-#define temp_ft5 f1
-#define temp_fa1_3 f2
-#define temp_fa1_4 f2
-#define temp_fv0_14 f2
-#define temp_fv0_17 f2
-#define temp_fa0_7 f0
-#define temp_fv1_21 f2
-#define var_fv1_5 f0
-#define var_ft5 sp1B8
-#define temp_ft3 f2
-#define temp_fv1_25 f2
-#define temp_ft0_3 f2
-#define temp_fv1_36 f2
-#define var_fv1 f3
-#define var_ft4_5 f0
-#define temp_fv0_24 f3
-#define temp_fa1_8 sp1C0
-#define temp_ft5_6 sp1B8
-#define temp_fv1_4 d0
-#define temp_fv0_5 d0
-#define temp_fv0_7 d0
-#define temp_fv1_8 d0
-#define temp_ft4_3 d0
-#define temp_fv0_12 d0
-#define temp_fv1_11 d0
-#define temp_fv1_12 d0
-#define temp_fv1_13 d0
-#define temp_fv1_14 d0
-#define temp_fv0_15 d2
-#define temp_fv1_15 d0
-#define temp_fv1_16 d0
-#define temp_ft0 d0
-#define temp_fv0_19 d0
-#define temp_fv0_20 d0
-#define temp_fv1_18 d0
-#define temp_fv0_21 d0
-#define temp_ft5_3 distance
-#define temp_fv0_23 d0
-#define var_ft4_8 d0
-#define temp_fv0_32 d0
-#define temp_fv0_33 d0
-#define temp_fv0_34 d2
-#define temp_fv1_5 d1
-#define temp_fv0_9 d1
-#define temp_ft1 d1
-#define var_fv1_3 d1
-#define temp_ft5_2 d1
-#define temp_fv1_19 d1
-#define var_fv1_4 d1
-#define temp_fv1_20 d1
-#define temp_ft4_5 d1
-#define temp_fv0_26 d1
-#define temp_fv1_24 d1
-#define temp_fa1_2 d2
-#define temp_ft4_2 d2
-#define var_fv0 distance
-#define temp_v0_3 h0
-#define temp_v0_6 h1
-#define temp_v0_7 h1
-#define temp_v0_8 hh
-#define var_a1_2 h1
-#define temp_v1_23 h0
-#define temp_a0_2 h0
-#define temp_a0_3 h0
-#define temp_a0_4 h0
-#define temp_a0_5 h0
-#define temp_v0_20 h0
-#define temp_v0_21 h0
-#define temp_v1_43 h1
-#define var_t1 i0
-#define temp_v1_3 i2
-#define var_v0_2 i0
-#define temp_v0_13 i0
-#define var_a1_6 i3
-#define var_a1_7 i3
-#define var_v0_3 i0
-#define var_a1_8 i2
-#define var_t1_2 i0
-#define var_a1_9 i0
-#define var_a1_10 i0
-#define var_a1_11 i0
-#define var_a1_12 i0
-#define var_a1_13 i0
-#define var_a1_14 i0
-#define var_a1_15 i0
-#define var_v1_5 i0
-#define var_a1_16 i0
-#define var_a1_17 i0
-#define var_a1_18 i0
-#define var_a1_19 i0
-#define temp_a2_3 i0
-#define temp_v0_19 i0
-#define temp_a2_4 i0
-#define temp_a2_5 i0
-#define var_v1_7 i0
-#define var_a0_2 i2
-#define temp_ft3_2 i0
-#define temp_v0_5 i1
-#define temp_a2 i1
-#define temp_a2_2 i1
-#define var_v1_2 i1
-#define var_a0 i1
-#define var_a3 i1
-#define var_a1_4 i1
-#define temp_v0_11 i1
-#define var_a1_5 i1
-#define var_t1_3 sp1CE
-#define temp_a0_6 i1
-#define temp_a0_7 i1
-#define temp_a0 i2
-#define var_a1_3 i2
-#define var_v1_6 i2
-#define var_a1_20 i2
-#define var_v1 i3
-#define var_a1 i3
 
 
-#define temp_fv0 sp1C8
-#define temp_fv0_2 sp1C4
-#define temp_fv1_2 sp1C0
-#define temp_fv0_3 sp1AC
-#define temp_fv0_4 sp1BC
-#define temp_fv0_6 sp1BC
-#define temp_fv1_6 sp1BC
-#define temp_fv0_8 sp1BC
-#define var_fv1_2 sp1BC
-#define temp_fv0_11 sp1BC
-#define temp_fv0_13 sp1BC
-#define temp_fv1_17 sp1AC
-#define var_ft4_2 sp1BC
-#define temp_fv0_18 f0
-#define temp_fa1_5 f1
-#define var_ft4_4 f3
-#define temp_fv0_22 f0
-#define var_ft4_6 f1
-#define temp_ft5_4 sp1BC
-#define temp_fv1_22 spEC
-#define temp_fa1_6 sp1AC
-#define var_ft4_7 sp1A8
-#define temp_fv1_23 sp1A4
-#define temp_fa1_7 sp1A0
-#define temp_ft4_6 sp19C
-#define var_fa1_2 sp1C0
-#define temp_ft4_7 f2
-#define temp_fv0_27 sp1C0
-#define temp_ft4_8 f2
-#define temp_fv0_28 sp1C0
-#define temp_ft0_2 sp1BC
-#define temp_fa1_9 sp1B8
-#define var_ft4_9 sp1B4
-#define var_ft5_3 sp144
-#define temp_fa1_10 f0
-#define temp_fv1_27 f0
-#define temp_fv1_28 sp1C0
-#define temp_fv0_31 sp1BC
-#define temp_fv1_29 f0
-#define temp_fv1_30 sp1B8
-#define temp_fv1_31 f1
-#define temp_fv1_32 f0
-#define temp_fv1_33 f0
-#define temp_fv1_34 sp1C0
-#define temp_fv0_35 f0
     sp157 = 0;
     sp14C = GG->unkDC->unk5C;
     DP((0)); /* "------------S------------------S------------ process(cam_danjon)\n" */
@@ -909,7 +898,8 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
             sp1CE = WRAP((s16) ((sp1D0 - sp1D6) - D_80163888));
             DP((0)); /* 211 */
             f2 = 0;
-            func_8002FC20(SQ(CAM->unk3C - PL->unk4) + SQ(f2) + SQ(CAM->unk44 - PL->unkC));
+            aheadDist = func_8002FC20(SQ(CAM->unk3C - PL->unk4) + SQ(f2) + SQ(CAM->unk44 - PL->unkC));
+            DPRINT((aheadDist));
             func_8011A0F0(&sp1D2);
             /* Vanished conditional print: leaves the dead 2.0 load, and its `!a & !b` test (same idiom as
                the door-flag test below) is what makes cfe create a second int temp before the first f32
@@ -942,21 +932,21 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                 GG->unk320 = 15.0f;
                 break;
             }
-            temp_v1_3 = GG->unk9E & 0x10;
-            if ((temp_v1_3 != 0) && ((sp14C->unk1C == 0x01680048) || (sp14C->unk1C == 0x01680049) || (sp14C->unk1C == 0x0168004A) || (sp14C->unk1C == 0x0168004B)) && (D_80163934 == 0)) {
+            doorFlag = GG->unk9E & 0x10;
+            if ((doorFlag != 0) && ((sp14C->unk1C == 0x01680048) || (sp14C->unk1C == 0x01680049) || (sp14C->unk1C == 0x0168004A) || (sp14C->unk1C == 0x0168004B)) && (D_80163934 == 0)) {
                 D_80163888 = WRAP((s16) (D_80163888 + 0x40));
                 D_80163934 ^= 1;
                 D_801BBAE4 = 37.5f;
                 D_80163870 = D_80163878 = D_80163874 = 0;
                 GG->unk2AC = 0;
             }
-            if ((temp_v1_3 == 0) && (D_80163934 != 0)) {
+            if ((doorFlag == 0) && (D_80163934 != 0)) {
                 D_80163888 = WRAP((s16) (D_80163888 - 0x40));
                 D_80163934 ^= 1;
                 D_801BBAE4 = 75.0f;
                 GG->unkE0->unk22 = 1;
             }
-            if ((GG->unk230 == 0) || (var_v0_2 = sp14C->unk1C, (var_v0_2 == 0x01680048)) || (var_v0_2 == 0x01680049) || (var_v0_2 == 0x0168004A) || (var_v0_2 == 0x0168004B)) {
+            if ((GG->unk230 == 0) || (mapId = sp14C->unk1C, (mapId == 0x01680048)) || (mapId == 0x01680049) || (mapId == 0x0168004A) || (mapId == 0x0168004B)) {
                 if (D_80163938 != 0) {
                     CAM->unk34 = (f32) (((((f64) PL->unk8 + 25.0 + (f64) GG->unk320) - ((f64) arg0->unk94)) * 0.125) + ((f64) arg0->unk94));
                     if ((f64) DABS(CAM->unk34, arg0->unk94) < 0.1) {
@@ -993,12 +983,12 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                             sp124 = func_8002FC20((f32) (SQ((f64) sp144 / 2.0) + SQ((f64) sp140 / 2.0) + SQ((f64) sp13C / 2.0)));
                             if (func_801084C4(CAM->unk3C - sp144, CAM->unk40 - sp140, CAM->unk44 - sp13C, CAM->unk3C, CAM->unk40, CAM->unk44) != 0) {
                                 DP((0)); /* 127 */
-                                var_fv1 = func_8002FC20(SQ((GG->unk380 - (sp144 / sp138)) - CAM->unk3C) + SQ((GG->unk384 - (sp140 / sp138)) - CAM->unk40) + SQ((GG->unk388 - (sp13C / sp138)) - CAM->unk44));
+                                hitDist = func_8002FC20(SQ((GG->unk380 - (sp144 / sp138)) - CAM->unk3C) + SQ((GG->unk384 - (sp140 / sp138)) - CAM->unk40) + SQ((GG->unk388 - (sp13C / sp138)) - CAM->unk44));
                             } else {
-                                var_fv1 = 0.0f;
+                                hitDist = 0.0f;
                             }
-                            DP((sp124, var_fv1)); /* 128 */
-                            if (var_fv1 < sp124) {
+                            DP((sp124, hitDist)); /* 128 */
+                            if (hitDist < sp124) {
                                 DP((0)); /* 215 */
                                 CAM->unk3C -= (f64) sp144 / 2.0;
                                 CAM->unk40 -= (f64) sp140 / 2.0;
@@ -1050,13 +1040,14 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                         sp11C = (f64) CAM->unk3C - ((f64) func_8001EB64(sp1D6) * ((f64) sp1B4 + 5.0));
                         sp114 = (f64) CAM->unk44 - ((f64) func_8001EAD0(sp1D6) * ((f64) sp1B4 + 5.0));
                         if (D_801636F4 != 0) {
-                            func_8002FC20(SQ(sp11C - CAM->unk3C) + SQ(sp114 - CAM->unk44));
+                            behindDist = func_8002FC20(SQ(sp11C - CAM->unk3C) + SQ(sp114 - CAM->unk44));
+                            DPRINT((behindDist));
                         }
 
                         if (func_801084C4(CAM->unk3C, CAM->unk40, CAM->unk44, sp11C, CAM->unk34, sp114) != 0) {
-                            f3 = func_8002FC20(SQ(sp11C - GG->unk380) + SQ(sp114 - GG->unk388));
-                            if ((f64) f3 < 5.0) {
-                                sp1B4 = (((f64) f3 * ((f64) sp1B0 + 0.5)) + ((5.0 - (f64) f3) * (f64) sp1B4)) / 5.0;
+                            wallDist = func_8002FC20(SQ(sp11C - GG->unk380) + SQ(sp114 - GG->unk388));
+                            if ((f64) wallDist < 5.0) {
+                                sp1B4 = (((f64) wallDist * ((f64) sp1B0 + 0.5)) + ((5.0 - (f64) wallDist) * (f64) sp1B4)) / 5.0;
                             } else if (DABS(75.0, (f64) sp1B0) > 0.5) {
                                 sp1B4 = ((f64) ((75.0 < (f64) sp1B0) ? -1 : 1) * 0.5) + (f64) sp1B0;
                             } else {
@@ -1107,11 +1098,11 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
             } else {
                 if (((f64) sp1C8 > 0.0001) || ((f64) ABS(sp1C4) > 0.0001)) {
                     DP((0)); /* 144 moving */
-                    if ((GG->unk2AC == 2) && ((var_v0_2 == 0x0168003F) || (var_v0_2 == 0x01680040) || (var_v0_2 == 0x0168003E))) {
+                    if ((GG->unk2AC == 2) && ((mapId == 0x0168003F) || (mapId == 0x01680040) || (mapId == 0x0168003E))) {
                         GG->unk2AC = 0;
-                        var_v0_2 = sp14C->unk1C;
+                        mapId = sp14C->unk1C;
                     }
-                    if ((var_v0_2 == 0x0168003F) || (var_v0_2 == 0x01680040) || (var_v0_2 == 0x0168003E)) {
+                    if ((mapId == 0x0168003F) || (mapId == 0x01680040) || (mapId == 0x0168003E)) {
                         if ((f64) DABS(PL->unk8, D_8016391C) >= 2.0) {
                             DP((0)); /* 145 */
                             D_80163880 = 1;
@@ -1131,12 +1122,12 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                         dh = HB - 17.0;
                         sp100 = (f64) CAM->unk34 - TY;
                         if (D_80163870 != 0) {
-                            var_fa1 = ABSD((f64) (sp1C8 * dh) * 0.00875);
+                            heightStep = ABSD((f64) (sp1C8 * dh) * 0.00875);
                         } else {
-                            var_fa1 = ABSD((f64) (sp1C8 * dh) * 0.0375);
+                            heightStep = ABSD((f64) (sp1C8 * dh) * 0.0375);
                         }
-                        DQ((sp1C8, var_fa1)); /* 146 */
-                        DQ((sp100, var_fa1)); /* 147 */
+                        DQ((sp1C8, heightStep)); /* 146 */
+                        DQ((sp100, heightStep)); /* 147 */
                         DQ((D_8016391C, PL->unk8)); /* 148 */
                         if ((D_80163874 != 0) && ((((f64) CAM->unk34 - ((f64) D_8016391C + 25.0 + (f64) GG->unk320)) * (f64) sp100) < 0.0)) {
                             DP((0)); /* 149 */
@@ -1155,8 +1146,8 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                                 }
                             } else {
                                 DP((0)); /* 152 */
-                                if (var_fa1 < ABSF(sp100)) {
-                                    CAM->unk34 -= var_fa1 * (f32) ((sp100 < 0.0f) ? -1 : 1);
+                                if (heightStep < ABSF(sp100)) {
+                                    CAM->unk34 -= heightStep * (f32) ((sp100 < 0.0f) ? -1 : 1);
                                 } else {
                                     CAM->unk34 = TY;
                                     D_80163874 = 0;
@@ -1215,14 +1206,14 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                     } else {
                         mv = (f64) ((df < 0.0f) ? -1 : 1) * 0.1;
                     }
-                    lim = (f64) df / 2.0;
-                    DPRINT((mv, lim)); /* 60 offset_1, offset_2 */
-                    if (ABSF(mv) < ABSI(lim)) {
+                    halfDf = (f64) df / 2.0;
+                    DPRINT((mv, halfDf)); /* 60 offset_1, offset_2 */
+                    if (ABSF(mv) < ABSI(halfDf)) {
                         DPRINT((0)); /* 61 */
                         D_80163884 += mv;
                     } else {
                         DPRINT((0)); /* 62 */
-                        D_80163884 += lim;
+                        D_80163884 += halfDf;
                     }
                     D_8016392C = func_8001EB64((s16) (sp1D6 - 0x800)) * D_80163884;
                     D_80163930 = func_8001EAD0((s16) (sp1D6 - 0x800)) * D_80163884;
@@ -1284,8 +1275,9 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                             D_8016390C += sp1A0;
                             D_80163910 += sp19C;
                             D_80163914 = func_8002FC20(SQ(D_8016390C) + SQ(D_80163910));
-                            df = CAM->unk3C - CAM->unk30;
-                            func_8002FC20(SQ(df) + SQ(CAM->unk44 - CAM->unk38));
+                            dodgeDx = CAM->unk3C - CAM->unk30;
+                            dodgeDist = func_8002FC20(SQ(dodgeDx) + SQ(CAM->unk44 - CAM->unk38));
+                            DPRINT((dodgeDist));
                             if (!((f64) ABSF(sp1C8) < 1e-06)) {
                                 GG->unk234 = (u8) (u32) (24.0f / sp1C8);
                             }
@@ -1312,8 +1304,9 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                                 D_8016390C -= sp1A0;
                                 D_80163910 -= sp19C;
                                 D_80163914 = func_8002FC20(SQ(D_8016390C) + SQ(D_80163910));
-                                df = CAM->unk3C - CAM->unk30;
-                                func_8002FC20(SQ(df) + SQ(CAM->unk44 - CAM->unk38));
+                                dodgeDx = CAM->unk3C - CAM->unk30;
+                                dodgeDist = func_8002FC20(SQ(dodgeDx) + SQ(CAM->unk44 - CAM->unk38));
+                                DPRINT((dodgeDist));
                             }
                         }
                     }
@@ -1343,9 +1336,9 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                 func_8011E480(sp1D6, sp1D4, &spCC, &spC8, &spC4, &spC0, &spBC, &spB8);
                 spB4 = (f32) ((6.5 * (f64) func_8001EB64(sp1D4) * (f64) func_8001EB64(sp1D6)) + (f64) spCC);
                 spB0 = (f32) (((f64) func_8001EAD0(sp1D4) * 6.5) + (f64) spC8);
-                temp_fv1_27 = (f32) ((6.5 * (f64) func_8001EB64(sp1D4) * (f64) func_8001EAD0(sp1D6)) + (f64) spC4);
-                spAC = temp_fv1_27;
-                if (func_801084C4(spCC, spC8, spC4, spB4, spB0, temp_fv1_27) != 0) {
+                boomZ = (f32) ((6.5 * (f64) func_8001EB64(sp1D4) * (f64) func_8001EAD0(sp1D6)) + (f64) spC4);
+                spAC = boomZ;
+                if (func_801084C4(spCC, spC8, spC4, spB4, spB0, boomZ) != 0) {
                     spCC += GG->unk380 - spB4;
                     spC8 += GG->unk384 - spB0;
                     spC4 += GG->unk388 - spAC;
@@ -1370,13 +1363,13 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                     sp1A4 = CAM->unk38;
                     func_80119F9C(D_801BBAE8, D_801BBAEA);
                 }
-                f3 = CDIS;
+                prevCamDist = CDIS;
                 if (D_80163934 == 0) {
                     if (((sp14C->unk1C) != 0x01680049) && ((sp14C->unk1C) != 0x0168004A) && ((sp14C->unk1C) != 0x0168004B)) {
                         func_80121220(sp1C8, sp1C4);
                     }
                 }
-                DP((f3, CDIS, CDIS - f3)); /* 84 */
+                DP((prevCamDist, CDIS, CDIS - prevCamDist)); /* 84 */
                 if (D_8016389C != 0) {
                     if (D_80163894 != 0) {
                         DP((0)); /* 85 */
@@ -1401,9 +1394,9 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
                     }
                 }
             }
-            temp_v0_20 = func_8001EF38(CAM->unk38 - arg0->unk98, CAM->unk30 - arg0->unk90);
-            DP((temp_v0_20, SGN((s16) (temp_v0_20 - D_801BBAEC)), MAG((s16) (temp_v0_20 - D_801BBAEC)))); /* 189 */
-            if (ABS(WRAP((s16) (temp_v0_20 - D_801BBAEC))) >= 0x801) {
+            camYaw = func_8001EF38(CAM->unk38 - arg0->unk98, CAM->unk30 - arg0->unk90);
+            DP((camYaw, SGN((s16) (camYaw - D_801BBAEC)), MAG((s16) (camYaw - D_801BBAEC)))); /* 189 */
+            if (ABS(WRAP((s16) (camYaw - D_801BBAEC))) >= 0x801) {
                 D_80163958 += 1;
                 D_80163970 = D_8016396C;
                 D_8016396C = D_80163968;
@@ -1423,15 +1416,15 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
             }
             D_8016395C += 1;
             DP((0)); /* 222 */
-            ((s16 *)D_801BBAE8)[2] = temp_v0_20;
+            ((s16 *)D_801BBAE8)[2] = camYaw;
             sp1C0 = arg0->unk98 - arg0->unkA4;
             sp1B8 = arg0->unk90 - arg0->unk9C;
-            D_801BBAEE = temp_v0_20;
+            D_801BBAEE = camYaw;
             spA0 = func_8002FC20(SQ(sp1C0) + SQ(sp1B8));
-            f0 = func_8002FC20(SQ(CAM->unk30 - CAM->unk3C) + SQ(CAM->unk38 - CAM->unk44));
-            DP((spA0, f0)); /* 99 */
-            if (spA0 == f0) DPX((0)); /* 100 */
-            else if (f0 < spA0) DPX((0)); /* 101 */
+            lookDist = func_8002FC20(SQ(CAM->unk30 - CAM->unk3C) + SQ(CAM->unk38 - CAM->unk44));
+            DP((spA0, lookDist)); /* 99 */
+            if (spA0 == lookDist) DPX((0)); /* 100 */
+            else if (lookDist < spA0) DPX((0)); /* 101 */
             else DPX((0)); /* 102 */
             if (((f64) func_8002FC20((f32) ((GG->unkA2 * GG->unkA2) + (GG->unkA4 * GG->unkA4))) < 40.0) || ((f64) sp1C8 < 0.2)) {
                 GG->unk234 = 0;
@@ -1481,6 +1474,128 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
         }
     }
 }
+#undef GG
+#undef PL
+#undef CAM
+#undef SQ
+#undef WRAP
+#undef ABS
+#undef DPRINT
+#undef DP
+#undef DQ
+#undef DPX
+#undef SGN
+#undef MAG
+#undef TY
+#undef HB
+#undef ABSD
+#undef ABSF
+#undef ABSI
+#undef DIS3
+#undef PDIS
+#undef DIS2
+#undef CDIS
+#undef DABS
+#undef DBG
+#undef D_80163934
+#undef D_80163958
+#undef sp157
+#undef cs
+#undef D_80089474
+#undef D_801636F4
+#undef D_801636F8
+#undef D_80163888
+#undef D_8016388C
+#undef D_80163890
+#undef D_80163894
+#undef D_80163898
+#undef D_8016389C
+#undef D_801BBAE0
+#undef D_801BBAE4
+#undef D_801BBAEC
+#undef D_801BBAEE
+#undef D_801BBBF0
+#undef D_801BBE22
+#undef X
+#undef func_8001DFFC
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_8001EF38
+#undef func_8002FC20
+#undef func_801084C4
+#undef func_8010F6E0_StructArg1
+#undef func_8010F6E0_StructB
+#undef func_8010F6E0_StructD
+#undef func_8010FABC_G
+#undef func_8010FABC_StructG
+#undef func_8010FABC_StructX
+#undef func_801130D0
+#undef func_80117650
+#undef func_80119F9C
+#undef func_8011A0F0
+#undef func_8011A148
+#undef func_8011B474
+#undef func_8011BC20
+#undef func_8011CF90
+#undef func_8011E480
+#undef func_80121220
+#define ABS(x) (((x) < 0) ? -(x) : (x))
+#define ABSD(x) (((x) < 0) ? -(x) : (x))
+#define ABSF(x) (((x) < 0.0f) ? -(x) : (x))
+#define ABSI(x) (((x) < 0) ? -(x) : (x))
+#define CAM (GG->unkE8->unk2C)
+#define CDIS DIS2(CAM->unk30, CAM->unk38, CAM->unk3C, CAM->unk44)
+#define DABS(a, b) (((a) < (b)) ? -((a) - (b)) : ((a) - (b)))
+#define DBG D_801636F4
+#define DIS2(x1, z1, x2, z2) func_8002FC20(SQ((x1) - (x2)) + SQ((z1) - (z2)))
+#define DIS3(x1, y1, z1, x2, y2, z2) func_8002FC20(SQ((x2) - (x1)) + SQ((y2) - (y1)) + SQ((z2) - (z1)))
+#define DP(args) if (D_801636F4 != 0) { (void)(args); }
+#define DPRINT(args) ((void)(args))
+#define DPX(args) if (D_801636F4 != 0) (void)(args)
+#define DQ(args) if (D_80163978 != 0) { (void)(args); }
+#define D_80089474 D_80089474__func_8010FABC
+#define D_801636F4 D_801636F4__func_8010FABC
+#define D_801636F8 D_801636F8__func_8010FABC
+#define D_80163888 D_80163888__func_8010FABC
+#define D_8016388C D_8016388C__func_8010FABC
+#define D_80163890 D_80163890__func_8010FABC
+#define D_80163894 D_80163894__func_8010FABC
+#define D_80163898 D_80163898__func_8010FABC
+#define D_8016389C D_8016389C__func_8010FABC
+#define D_801BBAE0 D_801BBAE0__func_8010FABC
+#define D_801BBAE4 D_801BBAE4__func_8010FABC
+#define D_801BBAEC D_801BBAEC__func_8010FABC
+#define D_801BBAEE D_801BBAEE__func_8010FABC
+#define D_801BBBF0 D_801BBBF0__func_8010FABC
+#define D_801BBE22 D_801BBE22__func_8010FABC
+#define GG (&D_801BBBF0)
+#define HB ((f64) GG->unk320 + 25.0)
+#define MAG(a) ABS(WRAP(a))
+#define PDIS DIS3(PL->unk4, PL->unk8 + 15.0, PL->unkC, CAM->unk30, CAM->unk34, CAM->unk38)
+#define PL (GG->unkE0->unk2C)
+#define SGN(a) ((WRAP(a) < 0) ? '-' : ' ')
+#define SQ(x) ((x) * (x))
+#define TY ((f64) PL->unk8 + 25.0 + (f64) GG->unk320)
+#define WRAP(d) (((d) & 0x1000) ? (((d) & 0x1FFF) - 0x2000) : ((d) & 0x1FFF))
+#define func_8001DFFC func_8001DFFC__func_8010FABC
+#define func_8001EAD0 func_8001EAD0__func_8010FABC
+#define func_8001EB64 func_8001EB64__func_8010FABC
+#define func_8001EF38 func_8001EF38__func_8010FABC
+#define func_8002FC20 func_8002FC20__func_8010FABC
+#define func_801084C4 func_801084C4__func_8010FABC
+#define func_8010F6E0_StructArg1 func_8010F6E0_StructArg1__func_8010FABC
+#define func_8010F6E0_StructB func_8010F6E0_StructB__func_8010FABC
+#define func_8010F6E0_StructD func_8010F6E0_StructD__func_8010FABC
+#define func_801130D0 func_801130D0__func_8010FABC
+#define func_80117650 func_80117650__func_8010FABC
+#define func_80119F9C func_80119F9C__func_8010FABC
+#define func_8011A0F0 func_8011A0F0__func_8010FABC
+#define func_8011A148 func_8011A148__func_8010FABC
+#define func_8011B474 func_8011B474__func_8010FABC
+#define func_8011BC20 func_8011BC20__func_8010FABC
+#define func_8011CF90 func_8011CF90__func_8010FABC
+#define func_8011E480 func_8011E480__func_8010FABC
+#define func_80121220 func_80121220__func_8010FABC
 #undef GG
 #undef PL
 #undef CAM

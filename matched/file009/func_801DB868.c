@@ -52,6 +52,11 @@ typedef struct func_801DB868_StructElem {
     func_801DB868_StructModel *unk2C;
 } func_801DB868_StructElem;
 
+typedef struct func_801DB868_StructUnit {
+    u8 pad[0x392];
+    u8 unk392;
+} func_801DB868_StructUnit;
+
 s32 func_80126944(void);
 void func_8013A334(func_801DB868_StructVec *, func_801DB868_StructElem **, func_801DB868_StructObj *, u16);
 void func_802261CC(s32, func_801DB868_StructElem **);
@@ -63,7 +68,7 @@ void func_801DB868(func_801DB868_StructElem **arg0, func_801DB868_StructObj *arg
     s16 angle;
     s32 i;
     s32 flag;
-    u8 *p;
+    func_801DB868_StructUnit *unit;
     s32 id;
     s16 raw;
     s32 state;
@@ -114,11 +119,11 @@ void func_801DB868(func_801DB868_StructElem **arg0, func_801DB868_StructObj *arg
     if (state == 1 && arg1->unk74 != 4 && D_801BBBF0.unk1031 > 0 && D_801BBBF0.unk1031 < 14) {
         id = arg0[0]->unk18;
         if (id == D_801BBBF0.unkDC) {
-            p = (u8 *)&D_801BC03C;
+            unit = (func_801DB868_StructUnit *)&D_801BC03C;
         } else {
-            p = (u8 *)&D_801BC3D8;
+            unit = (func_801DB868_StructUnit *)&D_801BC3D8;
         }
-        p[0x392] = 6;
+        unit->unk392 = 6;
         func_802261CC(id, arg0);
     }
 }

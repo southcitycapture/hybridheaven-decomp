@@ -1,5 +1,10 @@
-#include "context.h"
-
+#include "common.h"
+extern void func_800058DC(void *, void *);
+extern void func_80020718(u16);
+extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_8012C6B4(s32);
+extern s32 func_8012C97C(s32, s32);
 struct func_80241D64_StructV {
     u8 pad0[4];
     f32 unk4;
@@ -34,11 +39,15 @@ struct func_80241D64_Struct {
     u8 pad8A[0x9C - 0x8A];
     u16 unk9C;
 };
-
-extern void func_80020718(u16);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+struct func_802420B0_StructB { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
+struct func_802420B0_StructC { u8 pad0[0x30]; struct func_802420B0_StructB *unk30; };
+struct func_802420B0_Struct { u8 pad0[0x24]; struct func_802420B0_StructC *unk24; u8 pad1[0x14]; u16 unk3C; };
+void func_802420B0(struct func_802420B0_Struct *arg0, s32 arg1);
+struct func_80242778_StructC { u8 pad[0xA0]; f32 unkA0; };
+void func_80242778(struct func_80242778_StructC *arg0, s32 arg1);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+
+
 extern u8 D_802483E8[];
 extern u8 D_8024A3F0[];
 extern f64 D_8024A598;
@@ -46,13 +55,10 @@ extern f64 D_8024A5A0;
 extern f64 D_8024A5A8;
 extern f64 D_8024A5B0;
 extern f32 D_8024A5B8;
-void func_802420B0();
-void func_80242778();
 
 void func_80241D64(struct func_80241D64_Struct *arg0, s32 arg1) {
     struct func_80241D64_StructP *p;
     s32 sp58;
-    s16 h;
     f64 k;
 
     sp58 = arg0->unk3C++;

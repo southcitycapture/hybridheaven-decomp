@@ -188,7 +188,6 @@ void func_80257E48(func_80257E48_Obj *arg0, func_80257E48_Arg1 *arg1) {
     }
 }
 
-/* hh-block asm/nonmatchings/file017/80257B10/_ro_func_80257F34.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file017/80257B10/func_80257F34.s","D_8025DCE0"]]} */
 /* Readonly diagnostics, formerly _ro_func_80257F34.s. */
 const u8 D_8025DCE0[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10demo.c";
@@ -308,7 +307,6 @@ void func_80257F34(func_80257F34_Struct_A0 *arg0, func_80257F34_Struct_A1 *arg1)
 #undef func_80258268_StructInner
 #undef func_80258268_StructOuter
 
-/* hh-block asm/nonmatchings/file017/80257B10/_ro_func_80258268.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file017/80257B10/func_80258268.s","D_8025DD18"]]} */
 /* Readonly diagnostics, formerly _ro_func_80258268.s. */
 const u8 D_8025DD18[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10demo.c";
@@ -354,14 +352,62 @@ extern s32 D_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 
 #define IN(g) (((func_80258268_StructOuter *)(g))->inner)
 
+#undef D_801BBCD0
+#undef D_801BBCD8
+#undef D_801C3DC8
+#undef D_8025DD18
+#undef func_800058DC
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_8011AAF4
+#undef func_801C2F0C
+#undef func_802583FC
+#define D_801BBCD0 D_801BBCD0__func_80258268_dba9b281
+#define D_801BBCD8 D_801BBCD8__func_80258268_dba9b281
+#define D_801C3DC8 D_801C3DC8__func_80258268_dba9b281
+#define D_8025DD18 D_8025DD18__func_80258268_dba9b281
+#define func_800058DC func_800058DC__func_80258268_dba9b281
+#define func_8001EAD0 func_8001EAD0__func_80258268_dba9b281
+#define func_8001EB64 func_8001EB64__func_80258268_dba9b281
+#define func_8011AAF4 func_8011AAF4__func_80258268_dba9b281
+#define func_801C2F0C func_801C2F0C__func_80258268_dba9b281
+#define func_80258268_StructInner func_80258268_StructInner__func_80258268_dba9b281
+#define func_80258268_StructOuter func_80258268_StructOuter__func_80258268_dba9b281
+#define func_802583FC func_802583FC__func_80258268_dba9b281
+typedef struct func_80258268_StructInner {
+    u8 pad0[4];
+    f32 x, y, z;
+    u8 pad10[2];
+    s16 angle;
+    u8 pad14[0x1C];
+    f32 a, b, c, d, e, f;
+} func_80258268_StructInner;
+typedef struct func_80258268_StructOuter {
+    u8 pad0[0x2C];
+    func_80258268_StructInner *inner;
+} func_80258268_StructOuter;
+extern func_80258268_StructOuter *D_801BBCD0;
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+void func_802583FC(s32 arg0, s32 arg1);
+
+
+extern func_80258268_StructOuter *D_801BBCD8;
+extern u8 D_8025DD18[];
+extern void func_801C2F0C(s32, void *);
+extern void func_800058DC(void *, void *);
+extern s32 D_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
+
 void func_80258268(void *arg0, s32 arg1) {
-    f32 cosine;
+    s32 blocked;
     f32 sine;
 
-    sine = func_8001EAD0(IN(D_801BBCD0)->angle);
-    if (D_801C3DC8(arg0, (f32)(IN(D_801BBCD0)->x - sine * 40.0), IN(D_801BBCD0)->y + 20.0f,
-            (f32)(IN(D_801BBCD0)->z - func_8001EB64(IN(D_801BBCD0)->angle) * 40.0),
-            IN(D_801BBCD0)->x, IN(D_801BBCD0)->y + 17.0f, IN(D_801BBCD0)->z, 0.200000003f, 35.0f) == 0) {
+    sine = func_8001EAD0(D_801BBCD0->inner->angle);
+    blocked = D_801C3DC8(arg0, (f32)(D_801BBCD0->inner->x - sine * 40.0), D_801BBCD0->inner->y + 20.0f,
+            (f32)(D_801BBCD0->inner->z - func_8001EB64(D_801BBCD0->inner->angle) * 40.0),
+            D_801BBCD0->inner->x, D_801BBCD0->inner->y + 17.0f, D_801BBCD0->inner->z, 0.200000003f, 35.0f);
+    if (blocked == 0) {
         func_8011AAF4(D_8025DD18, 0x172, arg0, 2, 1, 0.0f,
             D_801BBCD8->inner->a, D_801BBCD8->inner->b, D_801BBCD8->inner->c, 0.0f,
             D_801BBCD8->inner->d, D_801BBCD8->inner->e, D_801BBCD8->inner->f, 0.0f, 35.0f, -1, -1);
@@ -369,6 +415,28 @@ void func_80258268(void *arg0, s32 arg1) {
         func_800058DC(arg0, func_802583FC);
     }
 }
+#undef D_801BBCD0
+#undef D_801BBCD8
+#undef D_801C3DC8
+#undef D_8025DD18
+#undef func_800058DC
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_8011AAF4
+#undef func_801C2F0C
+#undef func_80258268_StructInner
+#undef func_80258268_StructOuter
+#undef func_802583FC
+#define D_801BBCD0 D_801BBCD0__func_80258268
+#define D_801BBCD8 D_801BBCD8__func_80258268
+#define D_801C3DC8 D_801C3DC8__func_80258268
+#define D_8025DD18 D_8025DD18__func_80258268
+#define func_800058DC func_800058DC__func_80258268
+#define func_8001EAD0 func_8001EAD0__func_80258268
+#define func_8001EB64 func_8001EB64__func_80258268
+#define func_8011AAF4 func_8011AAF4__func_80258268
+#define func_801C2F0C func_801C2F0C__func_80258268
+#define func_802583FC func_802583FC__func_80258268
 #undef IN
 #undef D_801BBCD0
 #undef D_801BBCD8
@@ -382,7 +450,6 @@ void func_80258268(void *arg0, s32 arg1) {
 #undef func_80257B10_V
 #undef func_802583FC
 
-/* hh-block asm/nonmatchings/file017/80257B10/_ro_func_802583FC.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file017/80257B10/func_802583FC.s","D_8025DD50"]]} */
 /* Readonly diagnostics, formerly _ro_func_802583FC.s. */
 const u8 D_8025DD50[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10demo.c";

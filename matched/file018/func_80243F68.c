@@ -44,9 +44,11 @@ void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
     f32 sp68[3];
     f32 sp64;
     s32 i;
+    extern f32 func_8002FC20(f32);
+    extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 #define v ((struct func_80243F68_Leaf *)i)
 
-    s0 = (struct func_80243F68_Inner *)arg0->unk5C;
+    s0 = arg0->unk5C;
     i = (s32)arg0->unk24->unk2C;
     sp64 = func_8002FC20(v->unk4 * v->unk4 + v->unkC * v->unkC);
     func_8013A334(sp68, arg1, s0, 6);
@@ -56,8 +58,6 @@ void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
                   sp68[0], sp68[1], sp68[2], 0.0f, 35.0f, -1, -1);
     D_8025C704 = 0;
     D_8025C6FA = 1;
-    if (arg1) {
-    }
     if (D_801BBC20 & 2) {
         for (i = 1; i < s0->unkC; i++) {
             ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x49] = 0xFF;
@@ -69,9 +69,9 @@ void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
             ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x4A] = 0x64;
         }
     }
-    if (*(s32 *)&D_8025C6E4 < (u8)D_8025C6FC) {
-        if (func_8012CE9C(arg1, s0, D_80258DEC, 10) != 0) return;
-        if (func_80010550(arg1, s0) == 0) return;
+    if (D_8025C6E4 < (u8)D_8025C6FC) {
+        if (func_8012CE9C(arg1, s0, D_80258DEC, 10) != 0) goto end;
+        if (func_80010550(arg1, s0) == 0) goto end;
         s0->unk78 = 1;
         arg0->unk2C &= ~0x80;
         *(s16 *)(D_801BC3D8 + 0x3B2) = 0;
@@ -80,10 +80,10 @@ void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
             ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x4A] = 0xFF;
         }
         func_800058DC(arg0, func_80244418);
-        return;
+        goto end;
     }
-    if (func_8012CE9C(arg1, s0, D_80258DE0, 10) != 0) return;
-    if (func_80010550(arg1, s0) == 0) return;
+    if (func_8012CE9C(arg1, s0, D_80258DE0, 10) != 0) goto end;
+    if (func_80010550(arg1, s0) == 0) goto end;
     s0->unk78 = 1;
     arg0->unk2C &= ~0x80;
     for (i = 1; i < s0->unkC; i++) {
@@ -91,4 +91,6 @@ void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
         ((struct func_80243F68_Ent **)arg1)[i]->unk2C[0x4A] = 0xFF;
     }
     func_800058DC(arg0, func_802442FC);
+end:
+    return;
 }

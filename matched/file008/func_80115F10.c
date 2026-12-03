@@ -1,5 +1,14 @@
-#include "context.h"
-
+#include "common.h"
+extern f32 D_80163C20;
+extern f32 D_80163C24;
+extern f32 D_80163C28;
+extern u8 D_801BBB40[];
+extern f32 D_801BBB5C;
+extern f32 D_801BBB60;
+extern f32 D_801BBB64;
+extern f32 D_801BBB68;
+extern f32 D_801BBB6C;
+extern f32 D_801BBB70;
 typedef struct func_80115F10_StructC {
     /* 0x00 */ u8 pad0[0x4];
     /* 0x04 */ f32 x;
@@ -16,14 +25,12 @@ typedef struct func_80115F10_StructC {
     /* 0x40 */ f32 f40;
     /* 0x44 */ f32 f44;
 } func_80115F10_StructC;
-
 typedef struct func_80115F10_StructB {
     /* 0x00 */ u8 pad0[0x24];
     /* 0x24 */ struct func_80115F10_StructB *p24;
     /* 0x28 */ u8 pad28[4];
     /* 0x2C */ func_80115F10_StructC *p2C;
 } func_80115F10_StructB;
-
 typedef struct func_80115F10_StructA {
     /* 0x000 */ u8 pad0[0x54];
     /* 0x054 */ func_80115F10_StructB *unk54;
@@ -45,31 +52,20 @@ typedef struct func_80115F10_StructA {
     /* 0x44C */ u8 pad44C[0xBE5];
     /* 0x1031 */ u8 unk1031;
 } func_80115F10_StructA;
-
+extern func_80115F10_StructA D_801BBBF0;
 extern void func_800058DC(func_80115F10_StructB *, void *);
+void func_80116150(func_80115F10_StructB *arg0, s32 arg1);
+extern void func_801166C8();
+
 extern void func_80005E44(func_80115F10_StructB *, void *);
 extern void func_8011A7FC(void);
 extern void func_80123270(f32 *, f32 *, f32 *, s16 *);
 extern void func_8012329C(f32 *, f32 *, f32 *, s16 *);
 extern void func_80123360(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, void *);
-extern f32 D_80163C20;
-extern f32 D_80163C24;
-extern f32 D_80163C28;
 extern u8 D_80163C78[];
-extern u8 D_801BBB40[];
-extern f32 D_801BBB5C;
-extern f32 D_801BBB60;
-extern f32 D_801BBB64;
-extern f32 D_801BBB68;
-extern f32 D_801BBB6C;
-extern f32 D_801BBB70;
-extern func_80115F10_StructA D_801BBBF0;
-extern void func_80116150();
-extern void func_801166C8();
 
 void func_80115F10(func_80115F10_StructB *arg0, s32 arg1) {
     s16 sp56;
-    func_80115F10_StructC *temp_v0;
 
     func_80005E44(arg0, D_80163C78);
     D_801BBBF0.unk54 = arg0;

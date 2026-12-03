@@ -1,4 +1,5 @@
 #include "common.h"
+
 typedef struct T_D_8016379C { /* size >= 0x10 */
     /* 0x000 */ s32 unk0; /* 1 use */
     /* 0x004 */ s32 unk4; /* 3 uses */
@@ -63,7 +64,6 @@ extern s32 D_8017B3E0;
 void func_8013D620(s32 arg0, func_8013D620_StructA **arg1) {
     s32 i;
     T_D_8017E494 sp54;
-    T_D_8017E494 *p;
 
     sp54 = D_8017E494;
     if (D_801BBCCC->unk63 != 0) {

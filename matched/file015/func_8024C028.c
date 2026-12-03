@@ -1,4 +1,46 @@
-#include "context.h"
+#include "common.h"
+struct func_8024C5B4_Struct {
+    u8 pad[0x1E8];
+    s32 unk1E8;
+    s32 unk1EC;
+    s32 unk1F0;
+    f32 unk1F4;
+    f32 unk1F8;
+    f32 unk1FC;
+};
+extern struct func_8024C5B4_Struct D_801BBBF0;
+typedef struct func_8024C8F0_Struct {
+    u8 pad[0x1E8];
+    f32 unk1E8;
+    f32 unk1EC;
+    f32 unk1F0;
+    f32 unk1F4;
+    f32 unk1F8;
+    f32 unk1FC;
+    u8 pad2[0xF20 - 0x200];
+    u8 unkF20;
+    u8 unkF21;
+    u8 unkF22;
+    u8 unkF23;
+    u8 unkF24;
+    u8 unkF25;
+    s8 unkF26;
+    u8 unkF27;
+    u8 unkF28;
+} func_8024C8F0_Struct;
+#define G ((func_8024C8F0_Struct *)&D_801BBBF0)
+extern void func_800058DC(void *, void *);
+extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+typedef struct func_8024BF80_Struct {
+    s16 unk0;
+    s32 unk4;
+    f32 unk8;
+    s16 unkC;
+    u8 pad[0x10];
+} func_8024BF80_Struct;
+extern void func_801C2F0C(s32, struct func_8024BF80_Struct *);
+void func_8024C2F4(s32 arg0, s32 arg1);
+
 
 typedef struct func_8024C028_StructPos {
     u8 pad[4];
@@ -28,7 +70,7 @@ extern f64 D_80259720;
 #define G ((func_8024C028_StructGlobal *)&D_801BBBF0)
 
 void func_8024C028(void *arg0, func_8024C028_StructArg **arg1) {
-    f32 padding;
+    f32 ty;
     f32 sp68;
     f32 y;
     f32 z;
@@ -45,7 +87,8 @@ void func_8024C028(void *arg0, func_8024C028_StructArg **arg1) {
     G->y = (f64)y + (f64)((G->obj->pos->y + 20.0f) - y) * factor1;
     G->z = (f64)z + (f64)((G->obj->pos->z - 40.0f) - z) * factor1;
     G->tx = (f64)G->tx + (f64)(G->obj->pos->x - G->tx) * factor;
-    G->ty = (f64)G->ty + (f64)((G->obj->pos->y + 17.0f) - G->ty) * factor;
+    ty = G->ty;
+    G->ty = (f64)ty + (f64)((G->obj->pos->y + 17.0f) - ty) * factor;
     sp68 = G->tz;
     G->tz = (f64)sp68 + (f64)(G->obj->pos->z - sp68) * factor;
     func_8011AAF4(D_80259484, 0x188, arg0, 0, 1, 0.0f, G->x, G->y, G->z, 0.0f, G->tx, G->ty, G->tz, 0.0f, 35.0f, -1, -1);

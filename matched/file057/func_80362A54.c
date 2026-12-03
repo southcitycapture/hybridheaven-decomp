@@ -1,6 +1,6 @@
 #include "common.h"
-#define HZP2(a,b) a##b
-#define HZP(a,b) HZP2(a,b)
+#include "common.h"
+extern void func_800113D0(void *arg0, void *arg1);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -60,7 +60,7 @@ void func_80362A54(func_80362A54_Actor *arg0, void **arg1) {
     s32 temp_v0;
     func_80360EF8_Struct sp24;
     s16 sp22;
-    u8 pad21;
+    u8 state;
     u8 sp20;
     func_80362A54_Entry *var_v1;
 
@@ -79,7 +79,8 @@ void func_80362A54(func_80362A54_Actor *arg0, void **arg1) {
     if (arg0->f36 != 0x11D) {
         func_80224AC4(arg0, 0);
     }
-    sp20 = func_803626E0((s32) arg0) & 0xF;
+    state = func_803626E0((s32) arg0);
+    sp20 = state & 0xF;
     if (func_80010550((s32) arg1, (s32) sp34) != 0) {
         if (sp38[0x394] != 0) {
             if (sp20 == 0) {

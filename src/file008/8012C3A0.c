@@ -1086,51 +1086,104 @@ extern int func_80005204(unsigned short);
 
 typedef struct func_8012D918_StructB { u8 pad[0x2C]; s32 unk2C; } func_8012D918_StructB;
 typedef struct func_8012D918_StructA { u8 pad[0x24]; func_8012D918_StructB *unk24; } func_8012D918_StructA;
+#undef D_8008DA88
+#undef D_80171CEC
+#undef func_80005204
+#undef func_8012C784_StructA
+#undef func_8012C784_StructB
+#undef func_8012C97C_Struct
+#undef func_8012D918_StructA
+#undef func_8012D918_StructB
+#define D_8008DA88 D_8008DA88__func_8012D918_cf990b2e
+#define D_80171CEC D_80171CEC__func_8012D918_cf990b2e
+#define func_80005204 func_80005204__func_8012D918_cf990b2e
+#define func_8012C784_StructA func_8012C784_StructA__func_8012D918_cf990b2e
+#define func_8012C784_StructB func_8012C784_StructB__func_8012D918_cf990b2e
+#define func_8012C97C_Struct func_8012C97C_Struct__func_8012D918_cf990b2e
+#define func_8012D918_StructA func_8012D918_StructA__func_8012D918_cf990b2e
+#define func_8012D918_StructB func_8012D918_StructB__func_8012D918_cf990b2e
+typedef struct func_8012C784_StructA {
+    u16 unk0;
+    u8 pad2[0x26];
+    s32 unk28;
+    u16 unk2C;
+} func_8012C784_StructA;
+typedef struct func_8012C784_StructB {
+    u8 pad[0x2C];
+    func_8012C784_StructA *unk2C;
+    func_8012C784_StructA *unk30;
+} func_8012C784_StructB;
+extern func_8012C784_StructB *D_8008DA88[];
+typedef struct func_8012C97C_Struct {
+    u16 *unk0;
+    s32 *unk4;
+} func_8012C97C_Struct;
+extern func_8012C97C_Struct *D_80171CEC[];
+extern int func_80005204(unsigned short);
+
+
+typedef struct func_8012D918_StructB { u8 pad[0x2C]; s32 unk2C; } func_8012D918_StructB;
+typedef struct func_8012D918_StructA { u8 pad[0x24]; func_8012D918_StructB *unk24; } func_8012D918_StructA;
+typedef struct func_8012D918_StructSlots {
+    u8 pad[0x40];
+    s32 first;
+    s32 second;
+} func_8012D918_StructSlots;
+
+#define STORE_RESOURCE_ADDRESS(field, bank, address) do { \
+    *(field) = (func_80005204(bank) + (address) + 0x80000000) & 0xFFFFFF; \
+} while (0)
+
 void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 arg4) {
     u32 resource_index;
-    s32 sp20;
-    u16 a0;
-    u8 *v1;
-    func_8012C97C_Struct *v0;
+    s32 offset;
+    u16 id;
+    s32 *destination;
+    func_8012C97C_Struct *resource;
     u32 object_index;
 
     object_index = arg3;
     if (arg0->unk24->unk2C != 0) {
         if (arg4 == 0) {
-            v1 = (u8 *)D_8008DA88[object_index]->unk2C + 0x40;
+            destination = &((func_8012D918_StructSlots *)D_8008DA88[object_index]->unk2C)->first;
         } else {
-            v1 = (u8 *)D_8008DA88[object_index]->unk2C + 0x44;
+            destination = &((func_8012D918_StructSlots *)D_8008DA88[object_index]->unk2C)->second;
         }
     } else if (arg4 == 0) {
-        v1 = (u8 *)D_8008DA88[object_index]->unk30 + 0x40;
+        destination = &((func_8012D918_StructSlots *)D_8008DA88[object_index]->unk30)->first;
     } else {
-        v1 = (u8 *)D_8008DA88[object_index]->unk30 + 0x44;
+        destination = &((func_8012D918_StructSlots *)D_8008DA88[object_index]->unk30)->second;
     }
     resource_index = arg1;
-    v0 = D_80171CEC[resource_index];
-    sp20 = v0->unk4[arg2];
-    if ((sp20 & 0x0F000000) == 0x0D000000) {
-        a0 = v0->unk0[1];
-        func_80017064(a0, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
-        goto special_result;
+    resource = D_80171CEC[resource_index];
+    offset = resource->unk4[arg2];
+    if ((offset & 0x0F000000) == 0x0D000000) {
+        id = resource->unk0[1];
+        func_80017064(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
+        STORE_RESOURCE_ADDRESS(destination, id, offset);
+    } else {
+        id = resource->unk0[0];
+        func_80017064(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
+        STORE_RESOURCE_ADDRESS(destination, id, offset);
     }
-    goto regular_load;
-
-special_result:
-    *(s32 *)v1 = (func_80005204(a0) + sp20 + 0x80000000) & 0xFFFFFF;
-    goto done;
-
-regular_load:
-    a0 = v0->unk0[0];
-    func_80017064(a0, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
-    goto regular_result;
-
-done:
-    return;
-
-regular_result:
-    *(s32 *)v1 = (func_80005204(a0) + sp20 + 0x80000000) & 0xFFFFFF;
 }
+#undef STORE_RESOURCE_ADDRESS
+#undef D_8008DA88
+#undef D_80171CEC
+#undef func_80005204
+#undef func_8012C784_StructA
+#undef func_8012C784_StructB
+#undef func_8012C97C_Struct
+#undef func_8012D918_StructA
+#undef func_8012D918_StructB
+#define D_8008DA88 D_8008DA88__func_8012D918_8ee69820
+#define D_80171CEC D_80171CEC__func_8012D918_8ee69820
+#define func_80005204 func_80005204__func_8012D918_8ee69820
+#define func_8012C784_StructA func_8012C784_StructA__func_8012D918_8ee69820
+#define func_8012C784_StructB func_8012C784_StructB__func_8012D918_8ee69820
+#define func_8012C97C_Struct func_8012C97C_Struct__func_8012D918_8ee69820
+#define func_8012D918_StructA func_8012D918_StructA__func_8012D918_8ee69820
+#define func_8012D918_StructB func_8012D918_StructB__func_8012D918_8ee69820
 #undef D_8008DA88
 #undef D_80171CEC
 #undef func_80005204
@@ -1265,14 +1318,19 @@ typedef struct func_8012DE58_C { s32 pad; f32 unk4; f32 unk8; f32 unkC; } func_8
 typedef struct func_8012DE58_B { u8 pad[0x2C]; func_8012DE58_C *unk2C; func_8012DE58_C *unk30; } func_8012DE58_B;
 typedef struct func_8012DE58_A { u8 pad[0x24]; func_8012DE58_B *unk24; } func_8012DE58_A;
 
+#define func_8012DE58_A func_8012DE58_A__func_8012DE58
+#define func_8012DE58_B func_8012DE58_B__func_8012DE58
+#define func_8012DE58_C func_8012DE58_C__func_8012DE58
+typedef struct func_8012DE58_C { s32 pad; f32 unk4; f32 unk8; f32 unkC; } func_8012DE58_C;
+typedef struct func_8012DE58_B { u8 pad[0x2C]; func_8012DE58_C *unk2C; func_8012DE58_C *unk30; } func_8012DE58_B;
+typedef struct func_8012DE58_A { u8 pad[0x24]; func_8012DE58_B *unk24; } func_8012DE58_A;
+
 void func_8012DE58(func_8012DE58_A *arg0)
 {
-  func_8012DE58_B *b;
   if (arg0 == (*((func_8012DE58_A **) (D_801BBBF0 + 0xDC))))
   {
     if (func_801F1114() == 0x28)
     {
-      b = arg0->unk24;
       if (arg0->unk24->unk2C != 0)
       {
         arg0->unk24->unk2C->unk4 += *((f32 *) (D_801BBBF0 + 0x390));
@@ -1288,6 +1346,9 @@ void func_8012DE58(func_8012DE58_A *arg0)
     }
   }
 }
+#undef func_8012DE58_A
+#undef func_8012DE58_B
+#undef func_8012DE58_C
 
 
 typedef struct func_8012DF38_Vec { s32 pad; f32 x, y, z; } func_8012DF38_Vec;
@@ -1312,10 +1373,38 @@ extern u16 D_801BBC1C;
 #define A ((func_8012DF38_Struct *)arg0)
 #define P ((func_8012DF38_P *)arg1)
 
+#undef A
+#undef P
+#define func_8012DF38_B func_8012DF38_B__func_8012DF38
+#define func_8012DF38_C func_8012DF38_C__func_8012DF38
+#define func_8012DF38_P func_8012DF38_P__func_8012DF38
+#define func_8012DF38_Struct func_8012DF38_Struct__func_8012DF38
+#define func_8012DF38_Vec func_8012DF38_Vec__func_8012DF38
+#define A ((func_8012DF38_Struct *)arg0)
+#define P ((func_8012DF38_P *)arg1)
+
+
+typedef struct func_8012DF38_Vec { s32 pad; f32 x, y, z; } func_8012DF38_Vec;
+typedef struct func_8012DF38_C { u8 pad[0x63]; u8 unk63; } func_8012DF38_C;
+typedef struct func_8012DF38_B {
+    u8 pad0[0x18]; func_8012DF38_C *unk18; s32 unk1C; u8 pad20[2]; u8 unk22;
+    u8 pad23[9]; func_8012DF38_Vec *unk2C;
+} func_8012DF38_B;
+typedef struct func_8012DF38_Struct {
+    func_8012DF38_B *unk0; func_8012DF38_B *unk4; u8 pad8[0x10]; func_8012DF38_B *unk18;
+    u8 pad1C[8]; func_8012DF38_B *unk24; u8 pad28[8]; func_8012DF38_B *unk30;
+    u8 pad34[8]; func_8012DF38_B *unk3C; u8 pad40[8]; func_8012DF38_B *unk48;
+    u8 pad4C[0x10]; func_8012DF38_B *unk5C; func_8012DF38_B *unk60;
+} func_8012DF38_Struct;
+typedef struct func_8012DF38_P {
+    u8 pad[0xC]; u16 unkC; u8 pad2[0x96]; f32 unkA4, unkA8, unkAC;
+} func_8012DF38_P;
+
+#define A ((func_8012DF38_Struct *)arg0)
+#define P ((func_8012DF38_P *)arg1)
+
 void func_8012DF38(s32 arg0, s32 arg1) {
     s32 i;
-    func_8012DF38_B **q;
-    func_8012DF38_B *c;
     func_8012DF38_B *b;
 
     if (arg0 != 0 && arg1 != 0 && (b = A->unk0) != NULL && b->unk1C != 0 && b->unk18->unk63 != 0 &&
@@ -1325,13 +1414,8 @@ void func_8012DF38(s32 arg0, s32 arg1) {
         P->unkA8 = v->y;
         P->unkAC = v->z;
         if (A->unk0->unk22 == 0) {
-            i = 0;
-            q = (func_8012DF38_B **)arg0;
-            if (P->unkC > 0) {
-                do {
-                    ((func_8012DF38_B **)arg0)[i]->unk1C = 0;
-                    i++;
-                } while (i < P->unkC);
+            for (i = 0; i < P->unkC; i++) {
+                ((func_8012DF38_B **)arg0)[i]->unk1C = 0;
             }
         } else {
             func_8013A334((s32)A->unk24->unk2C + 0xA4, arg0, arg1, 0x1C);
@@ -1347,6 +1431,15 @@ void func_8012DF38(s32 arg0, s32 arg1) {
         }
     }
 }
+#undef A
+#undef P
+#undef func_8012DF38_B
+#undef func_8012DF38_C
+#undef func_8012DF38_P
+#undef func_8012DF38_Struct
+#undef func_8012DF38_Vec
+#define A ((func_8012DF38_Struct *)arg0)
+#define P ((func_8012DF38_P *)arg1)
 
 #define func_8012DF38 func_8012DF38__func_8012E114
 #define func_8012E774 func_8012E774__func_8012E114

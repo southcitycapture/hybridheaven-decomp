@@ -1,4 +1,14 @@
-#include "context.h"
+#include "common.h"
+extern u8 D_801BBBF0[];
+extern s32 D_8025DDF0;
+extern void func_800058DC(void *arg0, void *arg1);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s16 func_8001EF38(f32, f32);
+extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+typedef struct func_8024D9B8_Struct { u8 pad0[0x3C]; u16 unk3C; } func_8024D9B8_Struct;
+void func_8024D9B8(func_8024D9B8_Struct *arg0, s32 arg1);
+
 
 typedef struct func_8024D768_Struct2C {
     u8 pad0[4];
@@ -29,16 +39,10 @@ typedef struct func_8024D768_Arg {
     u8 pad[0x3C];
     s16 unk3C;
 } func_8024D768_Arg;
-
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8015105C(s32);
 extern s32 func_801C3D20(f32, f32, f32);
 extern s32 D_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 extern u8 D_8025D08C[];
-extern u8 func_8024D9B8[];
 extern f32 D_8025D234;
 extern f64 D_8025D238;
 extern f64 D_8025D240;
@@ -49,7 +53,7 @@ extern f64 D_8025D250;
 
 void func_8024D768(func_8024D768_Arg *arg0, s32 arg1) {
     s16 sp66;
-    s32 t;
+    f32 cosv;
     f32 sp5C;
     f32 c;
     func_8024D768_Struct2C *p;
@@ -62,9 +66,10 @@ void func_8024D768(func_8024D768_Arg *arg0, s32 arg1) {
         || func_801C3D20(G->e8->p->x30, G->e8->p->z38, 10.0f) != 0) {
         p = G->e0->p;
         sp66 = func_8001EF38(D_8025D238 - p->x, D_8025D240 - p->z);
-        sp5C = func_8001EAD0(sp66 * 1);
+        sp5C = func_8001EAD0((u16)sp66);
+        cosv = func_8001EB64(sp66);
         func_8011AAF4(D_8025D08C, 0x25D, arg0, 0, 1, 0.0f, D_8025D248 - sp5C * 70.0f,
-                      G->e0->p->y + 15.0f, D_8025D250 - func_8001EB64(sp66) * 70.0f,
+                      G->e0->p->y + 15.0f, D_8025D250 - cosv * 70.0f,
                       0.0f, -143.0f, 14.0f, -130.0f, 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
         D_8025DDF0 = func_8015105C(0xFA);

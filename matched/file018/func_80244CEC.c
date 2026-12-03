@@ -1,4 +1,5 @@
 #include "common.h"
+#include "common.h"
 typedef struct func_802474E4_StructNode {
     u8 pad0[0x4];
     f32 unk4;
@@ -35,11 +36,14 @@ typedef struct func_80244CEC_StructObj {
     func_80244CEC_StructMid *mid;
 } func_80244CEC_StructObj;
 
+typedef struct func_80244CEC_Vec {
+    f32 x, y, z;
+} func_80244CEC_Vec;
+
 s32 func_80244CEC(func_80244CEC_StructObj *arg0) {
-    s32 pad[3];
-    f32 sp50;
-    f32 dZ, length, y;
-    f32 z;
+    f32 length;
+    func_80244CEC_Vec pos;
+    f32 dZ;
     f32 x, dx, dy;
     f32 z0, az, ax;
     func_80244CEC_StructNode *p, *q;
@@ -63,14 +67,14 @@ s32 func_80244CEC(func_80244CEC_StructObj *arg0) {
     }
     p = ((func_80244CEC_StructMid *)D_801BBCD0)->node;
     q = arg0->mid->node;
-    sp50 = q->x;
-    y = q->y;
-    dx = p->x - sp50;
-    z = q->z;
-    dy = p->y - y;
-    dZ = p->z - z;
+    pos.x = q->x;
+    pos.y = q->y;
+    dx = p->x - pos.x;
+    pos.z = q->z;
+    dy = p->y - pos.y;
+    dZ = p->z - pos.z;
     if (dx*dx + dy*dy + dZ*dZ < 1600.0f) {
-        D_80127430(sp50, y, z, 0x6BD, D_8025C580__load, 1.0f);
+        D_80127430(pos.x, pos.y, pos.z, 0x6BD, D_8025C580__load, 1.0f);
         func_8037BB4C(arg0->mid->node->id, 2.0f, 2.0f, D_8025C7E6);
         return 0;
     }

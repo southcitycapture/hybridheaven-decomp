@@ -6,11 +6,10 @@ typedef struct func_8038D7D4_StructG {
     u8 unk1031;
 } func_8038D7D4_StructG;
 extern func_8038D7D4_StructG D_801BBBF0;
-
-
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640(s32);
+
 
 typedef struct func_8038CFF4_StructC {
     u8 pad0[0xC];
@@ -51,6 +50,11 @@ typedef struct func_8038CFF4_StructB {
             u8 pad[2];
             u8 b2;
         } by;
+        struct {
+            u8 pad[2];
+            u8 hi : 6;
+            u8 lo : 2;
+        } bb;
     } unk30;
     u32 pad34;
     struct {
@@ -89,7 +93,6 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
     func_8038CFF4_StructB *a1;
     func_8038CFF4_StructB *v1;
     f32 sp24;
-    s32 v;
     s32 bb;
 
     sp34 = (s16)(0x2800 - G232) & 0x1FFF;
@@ -128,13 +131,12 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
                             arg0->unk90 = 0;
                             return;
                         }
-                        v = (s32)a1->unk2FC % 4;
-                        if ((v << 0) == 1) {
+                        if (a1->unk2FC % 4 == 1) {
                             sp30->unk4 = 0x10;
                             arg0->unk92 = 3;
                             return;
                         }
-                        if (v == 3) {
+                        if (a1->unk2FC % 4 == 3) {
                             sp30->unk4 = 0x10;
                             arg0->unk90 = 0;
                             arg0->unk92 = 5;
@@ -154,12 +156,10 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
                             arg0->unk92 = 3;
                             arg0->unk90 = 0;
                         }
-                        v = a1->unk30.by.b2 & 3;
-                        if ((v << 0) == 2U) {
+                        if (a1->unk30.bb.lo == 2U) {
                             arg0->unk92 = 4;
-                            v = a1->unk30.by.b2 & 3;
                         }
-                        if (v == 0) {
+                        if (a1->unk30.bb.lo == 0) {
                             arg0->unk92 = 1;
                         }
                     } else if (arg0->unk92 == 3) {

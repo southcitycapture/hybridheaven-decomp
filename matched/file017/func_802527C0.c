@@ -1,4 +1,9 @@
 #include "common.h"
+typedef struct func_80252A54_A0 { u8 pad[0x3C]; u16 unk3C; } func_80252A54_A0;
+typedef struct func_80252A54_In { u8 pad[0x4B]; u8 unk4B; } func_80252A54_In;
+typedef struct func_80252A54_Nd { u8 pad[0x22]; u8 unk22; u8 pad23[0xD]; func_80252A54_In *unk30; } func_80252A54_Nd;
+typedef struct func_80252A54_A1 { u8 pad[0x1C]; func_80252A54_Nd *unk1C; } func_80252A54_A1;
+
 #define LP(p,l) LQ(p,l)
 #define LQ(p,l) p##_##l
 extern u8 D_801BBBF0[];
@@ -8,10 +13,6 @@ extern void func_80020718(s32);
 extern void func_801515B0(s32, s32, s32);
 extern s32 func_801516CC(s32);
 extern void func_801C4058(void *, s32, s32, s32);
-typedef struct func_80252A54_A0 { u8 pad[0x3C]; u16 unk3C; } func_80252A54_A0;
-typedef struct func_80252A54_In { u8 pad[0x4B]; u8 unk4B; } func_80252A54_In;
-typedef struct func_80252A54_Nd { u8 pad[0x22]; u8 unk22; u8 pad23[0xD]; func_80252A54_In *unk30; } func_80252A54_Nd;
-typedef struct func_80252A54_A1 { u8 pad[0x1C]; func_80252A54_Nd *unk1C; } func_80252A54_A1;
 void func_80252A54(func_80252A54_A0 *arg0, func_80252A54_A1 *arg1);
 extern void func_802538A4();
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
@@ -29,7 +30,6 @@ extern f32 func_8001EB64(s16);
 void func_802527C0(func_802527C0_Obj *arg0, func_802527C0_A *arg1) {
     s32 i;
     s32 sp38;
-    func_802527C0_In *p;
 
     sp38 = arg0->unk3C++;
     func_802538A4(arg0, arg1);

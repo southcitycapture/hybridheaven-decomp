@@ -1076,21 +1076,47 @@ extern u8 D_80259A30[];
 
 typedef struct func_802551A0_Ctx { u8 pad0[0x92]; u16 unk92; } func_802551A0_Ctx;
 
-void func_802551A0(func_802551A0_Ctx *arg0) {
-    u8 pad[0x20];
-    volatile s32 count;
-    u16 temp;
+#undef func_80255204
+#undef func_8025799C
+#define func_802551A0_Ctx func_802551A0_Ctx__func_802551A0_8e89a2a4
+#define func_80255204 func_80255204__func_802551A0_8e89a2a4
+#define func_8025799C func_8025799C__func_802551A0_8e89a2a4
 
-    temp = arg0->unk92;
-    count = temp;
-    arg0->unk92 = temp + 1;
+#ifndef DPRINT
+#define DPRINT(args)
+#endif
+extern void func_8025799C();
+extern void func_80255204(s16 *arg0);
+
+typedef struct func_802551A0_Ctx { u8 pad0[0x92]; u16 unk92; } func_802551A0_Ctx;
+
+typedef struct func_802551A0_Struct {
+    s16 unk0;
+    s32 unk4;
+    f32 unk8;
+    s16 unkC;
+    u8 pad[0x10];
+} func_802551A0_Struct;
+
+void func_802551A0(func_802551A0_Ctx *arg0) {
+    func_802551A0_Struct state;
+    s32 count;
+
+    count = arg0->unk92++;
     func_8025799C();
     if (count >= 0x78) {
+        DPRINT((&state));
         func_800179B0(D_80259A30);
         func_800208C4(0x73);
         func_800058DC(arg0, func_80255204);
     }
 }
+#undef DPRINT
+#undef func_802551A0_Ctx
+#undef func_80255204
+#undef func_8025799C
+#define func_80255204 func_80255204__func_802551A0
+#define func_8025799C func_8025799C__func_802551A0
 #undef func_8025799C
 #undef LP
 #undef LQ
@@ -2747,18 +2773,36 @@ extern u8 D_8025DB6C[];
 extern u8 D_80259734[];
 extern u8 D_80259748[];
 
-void func_80256034(func_80251820_Ctx *arg0, func_80251820_Node **arg1) {
+#undef func_8001EAD0
+#define func_8001EAD0 func_8001EAD0__func_80256034_eee3abf3
+#define func_80133980 func_80133980__func_80256034_eee3abf3
+#define func_80256034_Cmd func_80256034_Cmd__func_80256034_eee3abf3
+#define func_80256034_G func_80256034_G__func_80256034_eee3abf3
+#define func_80256034_Mid func_80256034_Mid__func_80256034_eee3abf3
+#define func_80256034_Pos func_80256034_Pos__func_80256034_eee3abf3
+extern void func_80133980(s32);
+typedef struct func_80256034_Ctx { u8 pad0[0x92]; u16 unk92; } func_80256034_Ctx;
+typedef struct func_80256034_Node { u8 pad0[0x22]; u8 unk22; } func_80256034_Node;
+
+
+typedef struct func_80256034_Pos { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; } func_80256034_Pos;
+typedef struct func_80256034_Mid { u8 pad0[0x2C]; func_80256034_Pos *unk2C; } func_80256034_Mid;
+typedef struct func_80256034_G { u8 pad0[0xE0]; func_80256034_Mid *unkE0; } func_80256034_G;
+typedef struct func_80256034_Cmd { s16 a; s32 b; f32 c; s16 d; } func_80256034_Cmd;
+extern f32 func_8001EAD0(s16);
+
+void func_80256034(func_80256034_Ctx *arg0, func_80256034_Node **arg1) {
     s16 a;
     s32 i;
     f32 s;
     f32 r;
     func_80256034_Cmd cmd;
     s32 t;
-    s32 padA;
-    s32 padB;
+    func_80256034_Pos *pos;
+    s32 rnd;
     f32 v;
     f32 ang;
-    f32 pad2;
+    f32 c;
 
     t = arg0->unk92++;
     func_8011AAF4(D_8025DB6C, 0x57F, arg0, 0, 2, 0.25f, -60.0f, 20.0f, 17.0f, 4294967296.0f, -83.0f, 10.0f, -6.0f, 0.0f, 55.0f, -1, -1);
@@ -2772,11 +2816,12 @@ void func_80256034(func_80251820_Ctx *arg0, func_80251820_Node **arg1) {
         for (i = 0; i != 0x20; i++) {
             ang = func_8012C6B4(0x2000);
             r = func_8012C6B4(0x1F4) / 100.0;
-            pad2 = func_8001EAD0(a = ang), s = func_8001EB64(a);
-#define func_80256034_P (((func_80256034_G *)D_801BBBF0)->unkE0->unk2C)
-            v = func_8012C6B4(0x28) / 10.0 + 4.0;
-            func_80380F94(pad2 * r + func_80256034_P->unk4, func_80256034_P->unk8 + 12.0f, s * r + func_80256034_P->unkC, 0.0f, v, 0.0f, 8);
-#undef func_80256034_P
+            a = ang;
+            c = func_8001EAD0(a); s = func_8001EB64(a);
+            rnd = func_8012C6B4(0x28);
+            pos = ((func_80256034_G *)D_801BBBF0)->unkE0->unk2C;
+            v = rnd / 10.0 + 4.0;
+            func_80380F94(c * r + pos->unk4, pos->unk8 + 12.0f, s * r + pos->unkC, 0.0f, v, 0.0f, 8);
         }
     }
     if (t >= 0xB4) {
@@ -2789,6 +2834,13 @@ void func_80256034(func_80251820_Ctx *arg0, func_80251820_Node **arg1) {
         func_800058DC(arg0, func_80256308);
     }
 }
+#undef func_8001EAD0
+#undef func_80133980
+#undef func_80256034_Cmd
+#undef func_80256034_G
+#undef func_80256034_Mid
+#undef func_80256034_Pos
+#define func_8001EAD0 func_8001EAD0__func_80256034
 #undef func_8001EAD0
 #define func_80251820_Args func_80254B3C_Args
 #define func_80251820_Ctx func_80254B3C_Ctx

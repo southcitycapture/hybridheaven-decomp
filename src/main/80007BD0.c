@@ -253,10 +253,78 @@ extern u8 D_800433E0[];
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 
+#undef D_800433E0
+#undef D_800892B0
+#undef D_8008D5BC
+#undef GFX2
+#undef _SHIFTL
+#undef func_8000671C
+#undef func_80008F30_StructArg
+#undef func_80008F30_StructGfx
+#undef func_80008F30_StructRect
+#undef func_80008F30_StructState
+#undef func_80014B2C
+#undef func_80029220
+#define D_800433E0 D_800433E0__func_800082C4_179f990c
+#define D_800892B0 D_800892B0__func_800082C4_179f990c
+#define D_8008D5BC D_8008D5BC__func_800082C4_179f990c
+#define func_8000671C func_8000671C__func_800082C4_179f990c
+#define func_800082C4_StructIn func_800082C4_StructIn__func_800082C4_179f990c
+#define func_800082C4_StructObj func_800082C4_StructObj__func_800082C4_179f990c
+#define func_80008F30_StructArg func_80008F30_StructArg__func_800082C4_179f990c
+#define func_80008F30_StructGfx func_80008F30_StructGfx__func_800082C4_179f990c
+#define func_80008F30_StructRect func_80008F30_StructRect__func_800082C4_179f990c
+#define func_80008F30_StructState func_80008F30_StructState__func_800082C4_179f990c
+#define func_80014B2C func_80014B2C__func_800082C4_179f990c
+#define func_80029220 func_80029220__func_800082C4_179f990c
+#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+extern u8 D_800433E0[];
+typedef struct func_80008F30_StructRect {
+    s16 x0, y0, x1, y1;
+    u32 mode;
+} func_80008F30_StructRect;
+typedef struct func_80008F30_StructArg {
+    u8 pad[0x2C];
+    func_80008F30_StructRect *rect;
+} func_80008F30_StructArg;
+typedef struct func_80008F30_StructState {
+    u8 pad[0x1B0];
+    func_80008F30_StructArg *arg;
+    s16 x0, y0, x1, y1;
+} func_80008F30_StructState;
+extern func_80008F30_StructState D_800892B0;
+typedef struct func_80008F30_StructGfx {
+    u32 w0;
+    u32 w1;
+} func_80008F30_StructGfx;
+extern func_80008F30_StructGfx *D_8008D5BC;
+extern s32 func_8000671C(void);
+extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
+extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
+
+
+typedef struct func_800082C4_StructIn {
+    s16 a, b, c, d;
+    u8 pad[0x10];
+    u16 persp;
+    u8 pad2[2];
+    f32 x1, x2, x3, x4, x5;
+    f32 x, y, z;
+    s16 rx, ry, rz;
+} func_800082C4_StructIn;
+typedef struct func_800082C4_StructObj {
+    u8 pad[0x1C];
+    s32 matrix;
+    u8 pad2[0xC];
+    func_800082C4_StructIn *p;
+} func_800082C4_StructObj;
+
+#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (pkt);_g->w0 = (a); _g->w1 = (u32)(b); }
+#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+
 void func_800082C4(func_800082C4_StructObj *arg0) {
     s32 sp34;
     s32 sp30;
-    func_800082C4_StructIn *p;
 
     sp34 = func_8000671C();
     sp30 = func_8000671C();
@@ -282,6 +350,32 @@ void func_800082C4(func_800082C4_StructObj *arg0) {
     D_800892B0.y1 = arg0->p->d;
     GFX2(D_8008D5BC++, 0xDE000000, D_800433E0);
 }
+#undef GFX2
+#undef _SHIFTL
+#undef D_800433E0
+#undef D_800892B0
+#undef D_8008D5BC
+#undef func_8000671C
+#undef func_800082C4_StructIn
+#undef func_800082C4_StructObj
+#undef func_80008F30_StructArg
+#undef func_80008F30_StructGfx
+#undef func_80008F30_StructRect
+#undef func_80008F30_StructState
+#undef func_80014B2C
+#undef func_80029220
+#define D_800433E0 D_800433E0__func_800082C4
+#define D_800892B0 D_800892B0__func_800082C4
+#define D_8008D5BC D_8008D5BC__func_800082C4
+#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
+#define func_8000671C func_8000671C__func_800082C4
+#define func_80008F30_StructArg func_80008F30_StructArg__func_800082C4
+#define func_80008F30_StructGfx func_80008F30_StructGfx__func_800082C4
+#define func_80008F30_StructRect func_80008F30_StructRect__func_800082C4
+#define func_80008F30_StructState func_80008F30_StructState__func_800082C4
+#define func_80014B2C func_80014B2C__func_800082C4
+#define func_80029220 func_80029220__func_800082C4
 #undef GFX2
 #undef _SHIFTL
 #undef D_800433E0

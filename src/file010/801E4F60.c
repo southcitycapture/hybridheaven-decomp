@@ -2611,17 +2611,137 @@ extern void func_800112B0(s32, u16 *);
 #define PROBEMINUS(h) func_801C5A1C(PP->x-func_8001EAD0(PP->angle)*6.0,PP->y+1.0,PP->z-func_8001EB64(PP->angle)*6.0,PP->x-func_8001EAD0(PP->angle)*6.0,PP->y-(h),PP->z-func_8001EB64(PP->angle)*6.0)
 #define UP() func_801C5A1C(PP->x,PP->y,PP->z,PP->x,PP->y+20.0,PP->z)
 
-void func_801E95D4(func_801E95D4_StructArg *arg0, s32 arg1, func_801E95D4_StructArg2 *arg2, u16 arg3, u8 arg4)
+#undef D_801BBBF0
+#undef D_80216B90
+#undef GL
+#undef PP
+#undef PROBEMINUS
+#undef PROBEPLUS
+#undef SEND
+#undef UP
+#undef func_800112B0
+#undef func_80011328
+#undef func_80011380
+#undef func_800113D0
+#undef func_8013A28C
+#undef func_801BF1A0
+#undef func_801C5A1C
+#undef func_801C7B18
+#undef func_801E4F60
+#undef func_801E74DC_Sub
+#undef func_801EFD14_Table
+#undef func_801F1114
+#define D_801BBBF0 D_801BBBF0__func_801E95D4_6d409a6c
+#define D_80216B90 D_80216B90__func_801E95D4_6d409a6c
+#define func_800112B0 func_800112B0__func_801E95D4_6d409a6c
+#define func_80011328 func_80011328__func_801E95D4_6d409a6c
+#define func_80011380 func_80011380__func_801E95D4_6d409a6c
+#define func_800113D0 func_800113D0__func_801E95D4_6d409a6c
+#define func_8013A28C func_8013A28C__func_801E95D4_6d409a6c
+#define func_801BF1A0 func_801BF1A0__func_801E95D4_6d409a6c
+#define func_801C5A1C func_801C5A1C__func_801E95D4_6d409a6c
+#define func_801C7B18 func_801C7B18__func_801E95D4_6d409a6c
+#define func_801E4F60 func_801E4F60__func_801E95D4_6d409a6c
+#define func_801E74DC_Sub func_801E74DC_Sub__func_801E95D4_6d409a6c
+#define func_801E95D4_StructArg func_801E95D4_StructArg__func_801E95D4_6d409a6c
+#define func_801E95D4_StructArg2 func_801E95D4_StructArg2__func_801E95D4_6d409a6c
+#define func_801E95D4_StructGlobal func_801E95D4_StructGlobal__func_801E95D4_6d409a6c
+#define func_801E95D4_StructOuter func_801E95D4_StructOuter__func_801E95D4_6d409a6c
+#define func_801E95D4_StructPos func_801E95D4_StructPos__func_801E95D4_6d409a6c
+#define func_801E95D4_StructSub func_801E95D4_StructSub__func_801E95D4_6d409a6c
+#define func_801EFD14_Table func_801EFD14_Table__func_801E95D4_6d409a6c
+#define func_801F1114 func_801F1114__func_801E95D4_6d409a6c
+extern u8 D_801BBBF0[];
+typedef struct func_801EFD14_Table {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} func_801EFD14_Table;
+extern func_801EFD14_Table D_80216B90;
+extern void func_800112B0(s32, u16 *);
+extern void func_80011328(s32, u16 *);
+extern void func_80011380(s32, u16 *);
+extern void func_800113D0(s32, void *);
+typedef struct func_801E74DC_Sub {
+    s32 unk0;
+    s32 unk4;
+    f32 unk8;
+} func_801E74DC_Sub;
+extern void func_8013A28C(s32, func_801E74DC_Sub);
+extern void func_801BF1A0(s32);
+extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
+extern s32 func_801C7B18();
+void func_801E4F60(u16 arg0);
+u8 func_801F1114(void);
+
+typedef struct func_801E95D4_StructPos {
+    u8 pad[4];
+    f32 x, y, z;
+    u8 pad10[2];
+    s16 angle;
+} func_801E95D4_StructPos;
+typedef struct func_801E95D4_StructOuter {
+    u8 pad[0x2C];
+    func_801E95D4_StructPos *pos;
+} func_801E95D4_StructOuter;
+typedef struct func_801E95D4_StructGlobal {
+    u8 pad[0xE0];
+    func_801E95D4_StructOuter *obj;
+    u8 padE4[0x35A-0xE4];
+    u8 state;
+    u8 pad35B[0xBA3-0x35B];
+    u8 mode;
+    u8 padBA4[0xEF0-0xBA4];
+    u16 flags;
+    u8 padEF2[4];
+    u8 state2;
+    u8 padEF7[5];
+    s32 mask;
+} func_801E95D4_StructGlobal;
+typedef struct func_801E95D4_StructArg {
+    u8 pad[0x2C];
+    s32 flags;
+    u8 pad30[0x10];
+    f32 x, y, z;
+    u8 pad4C[8];
+    s32 value;
+} func_801E95D4_StructArg;
+typedef struct func_801E95D4_StructSub {
+    u32 id;
+    u16 time;
+    u16 flags;
+    f32 value;
+} func_801E95D4_StructSub;
+typedef struct func_801E95D4_StructArg2 {
+    u8 pad[0x1C];
+    func_801E95D4_StructSub sub;
+} func_801E95D4_StructArg2;
+
+#define GL ((func_801E95D4_StructGlobal *)D_801BBBF0)
+#define SEND(p) func_8013A28C(arg1, *(func_801E74DC_Sub *)(p))
+#define PP (GL->obj->pos)
+#define PROBEPLUS(h) func_801C5A1C(func_8001EAD0(PP->angle)*4.0+PP->x,PP->y+1.0,func_8001EB64(PP->angle)*4.0+PP->z,func_8001EAD0(PP->angle)*4.0+PP->x,PP->y-(h),func_8001EB64(PP->angle)*4.0+PP->z)
+#define PROBEMINUS(h) func_801C5A1C(PP->x-func_8001EAD0(PP->angle)*6.0,PP->y+1.0,PP->z-func_8001EB64(PP->angle)*6.0,PP->x-func_8001EAD0(PP->angle)*6.0,PP->y-(h),PP->z-func_8001EB64(PP->angle)*6.0)
+#define UP() func_801C5A1C(PP->x,PP->y,PP->z,PP->x,PP->y+20.0,PP->z)
+
+void func_801E95D4(actor, arg1, data, arg3, arg4)
+    void *actor;
+    s32 arg1;
+    void *data;
+    u16 arg3;
+    u8 arg4;
 {
+    func_801E95D4_StructArg *arg0 = actor;
+    func_801E95D4_StructArg2 *arg2 = data;
     func_801E95D4_StructSub *sub;
-    s32 pad1, pad2, pad3;
+    s32 onGround;
 extern void func_801C4A5C();
 
-    (void)&arg4;
     sub = &arg2->sub;
     switch (sub->id) {
     case 0x1680012:
-        if (func_801C5A1C(PP->x,PP->y+1.0,PP->z,PP->x,PP->y-2.0,PP->z)) {
+        onGround = func_801C5A1C(PP->x,PP->y+1.0,PP->z,PP->x,PP->y-2.0,PP->z);
+        if (onGround) {
             if (arg3) {
                 if (!(sub->flags&2)) {
                     sub->id=0x1680013;
@@ -2960,6 +3080,52 @@ extern void func_801C4A5C();
         break;
     }
 }
+#undef GL
+#undef SEND
+#undef PP
+#undef PROBEPLUS
+#undef PROBEMINUS
+#undef UP
+#undef D_801BBBF0
+#undef D_80216B90
+#undef func_800112B0
+#undef func_80011328
+#undef func_80011380
+#undef func_800113D0
+#undef func_8013A28C
+#undef func_801BF1A0
+#undef func_801C5A1C
+#undef func_801C7B18
+#undef func_801E4F60
+#undef func_801E74DC_Sub
+#undef func_801E95D4_StructArg
+#undef func_801E95D4_StructArg2
+#undef func_801E95D4_StructGlobal
+#undef func_801E95D4_StructOuter
+#undef func_801E95D4_StructPos
+#undef func_801E95D4_StructSub
+#undef func_801EFD14_Table
+#undef func_801F1114
+#define D_801BBBF0 D_801BBBF0__func_801E95D4
+#define D_80216B90 D_80216B90__func_801E95D4
+#define GL ((func_801E95D4_StructGlobal *)D_801BBBF0)
+#define PP (GL->obj->pos)
+#define PROBEMINUS(h) func_801C5A1C(PP->x-func_8001EAD0(PP->angle)*6.0,PP->y+1.0,PP->z-func_8001EB64(PP->angle)*6.0,PP->x-func_8001EAD0(PP->angle)*6.0,PP->y-(h),PP->z-func_8001EB64(PP->angle)*6.0)
+#define PROBEPLUS(h) func_801C5A1C(func_8001EAD0(PP->angle)*4.0+PP->x,PP->y+1.0,func_8001EB64(PP->angle)*4.0+PP->z,func_8001EAD0(PP->angle)*4.0+PP->x,PP->y-(h),func_8001EB64(PP->angle)*4.0+PP->z)
+#define SEND(p) func_8013A28C(arg1, *(func_801E74DC_Sub *)(p))
+#define UP() func_801C5A1C(PP->x,PP->y,PP->z,PP->x,PP->y+20.0,PP->z)
+#define func_800112B0 func_800112B0__func_801E95D4
+#define func_80011328 func_80011328__func_801E95D4
+#define func_80011380 func_80011380__func_801E95D4
+#define func_800113D0 func_800113D0__func_801E95D4
+#define func_8013A28C func_8013A28C__func_801E95D4
+#define func_801BF1A0 func_801BF1A0__func_801E95D4
+#define func_801C5A1C func_801C5A1C__func_801E95D4
+#define func_801C7B18 func_801C7B18__func_801E95D4
+#define func_801E4F60 func_801E4F60__func_801E95D4
+#define func_801E74DC_Sub func_801E74DC_Sub__func_801E95D4
+#define func_801EFD14_Table func_801EFD14_Table__func_801E95D4
+#define func_801F1114 func_801F1114__func_801E95D4
 #undef PP
 #undef G
 #undef p
@@ -4311,30 +4477,77 @@ extern u8 D_801CBBF0[];
 
 #define FUNC_801ED1F4_G ((func_801ED1F4_StructGlobal *)(D_801CBBF0 - 0x10000))
 
-void func_801ED1F4(s32 arg0, s32 arg1, u8 *arg2) {
-    f32 sp34;
-    f32 sp30;
-    f32 sp2C;
-    func_801E74DC_Sub sp20;
-    u16 sp1E;
-    func_801ED1F4_StructPos *temp_v0;
-    u8 *p;
+#undef FUNC_801ED1F4_G
+#define D_801BBBF0 D_801BBBF0__func_801ED1F4
+#define func_8013A28C func_8013A28C__func_801ED1F4
+#define func_801E6BCC func_801E6BCC__func_801ED1F4
+#define func_801E74DC_Sub func_801E74DC_Sub__func_801ED1F4
+#define func_801ED1F4_StructGlobal func_801ED1F4_StructGlobal__func_801ED1F4
+#define func_801ED1F4_StructObj func_801ED1F4_StructObj__func_801ED1F4
+#define func_801ED1F4_StructPos func_801ED1F4_StructPos__func_801ED1F4
+extern u8 D_801BBBF0[];
+typedef struct func_801E74DC_Sub {
+    s32 unk0;
+    s32 unk4;
+    f32 unk8;
+} func_801E74DC_Sub;
+extern void func_8013A28C(s32, func_801E74DC_Sub);
+extern void func_801E6BCC(s32, s32, void *, u16);
 
-    temp_v0 = FUNC_801ED1F4_G->obj->pos;
-    sp2C = temp_v0->x;
-    sp30 = temp_v0->y;
-    sp34 = temp_v0->z;
-    sp1E = func_80010550(arg1, arg2);
-    FUNC_801ED1F4_G->obj->pos->x = sp2C;
-    FUNC_801ED1F4_G->obj->pos->y = sp30;
-    FUNC_801ED1F4_G->obj->pos->z = sp34;
+
+typedef struct func_801ED1F4_StructPos {
+    u8 pad[4];
+    f32 x, y, z;
+} func_801ED1F4_StructPos;
+typedef struct func_801ED1F4_StructObj {
+    u8 pad[0x2C];
+    func_801ED1F4_StructPos *pos;
+} func_801ED1F4_StructObj;
+typedef struct func_801ED1F4_StructGlobal {
+    u8 pad[0xE0];
+    func_801ED1F4_StructObj *obj;
+    u8 pad2[0x230 - 0xE4];
+    u8 flag;
+} func_801ED1F4_StructGlobal;
+typedef struct func_801ED1F4_StructVec {
+    f32 x, y, z;
+} func_801ED1F4_StructVec;
+
+#define FUNC_801ED1F4_G ((func_801ED1F4_StructGlobal *)&D_801BBBF0)
+
+void func_801ED1F4(s32 arg0, s32 arg1, u8 *arg2) {
+    func_801ED1F4_StructVec saved;
+    func_801ED1F4_StructPos *cur;
+    u8 *state;
+    func_801E74DC_Sub *anim;
+    u16 result;
+
+    cur = FUNC_801ED1F4_G->obj->pos;
+    saved.x = cur->x;
+    saved.y = cur->y;
+    saved.z = cur->z;
+    result = func_80010550(arg1, arg2);
+    FUNC_801ED1F4_G->obj->pos->x = saved.x;
+    FUNC_801ED1F4_G->obj->pos->y = saved.y;
+    FUNC_801ED1F4_G->obj->pos->z = saved.z;
     FUNC_801ED1F4_G->flag = 1;
-    p = *(u8 **)&arg2;
-    *(s16 *)(p + 0x22) = 0;
-    p += 0x1C;
-    func_8013A28C(arg1, *(func_801E74DC_Sub *)p);
-    func_801E6BCC(arg0, arg1, arg2, sp1E);
+    state = *(u8 **)&arg2;
+    *(s16 *)(state + 0x22) = 0;
+    state += 0x1C;
+    anim = (func_801E74DC_Sub *)state;
+    func_8013A28C(arg1, *anim);
+    func_801E6BCC(arg0, arg1, arg2, result);
 }
+
+#undef FUNC_801ED1F4_G
+#undef D_801BBBF0
+#undef func_8013A28C
+#undef func_801E6BCC
+#undef func_801E74DC_Sub
+#undef func_801ED1F4_StructGlobal
+#undef func_801ED1F4_StructObj
+#undef func_801ED1F4_StructPos
+#define FUNC_801ED1F4_G ((func_801ED1F4_StructGlobal *)(D_801CBBF0 - 0x10000))
 
 #undef FUNC_801ED1F4_G
 
@@ -4412,13 +4625,133 @@ extern s32 func_8001EF38(f32, f32);
 #define FLAGS(p) (*(u16 *)&(p)->f.unk4 + 0)
 #define FP(p) (&(p)->f.unk6)
 
+#undef D_801BBBF0
+#undef FP
+#undef G
+#undef func_800058DC
+#undef func_800113D0
+#undef func_8001EF38
+#undef func_8013A28C
+#undef func_801E4F60
+#undef func_801E5010
+#undef func_801E74DC_Sub
+#define D_801BBBF0 D_801BBBF0__func_801ED2D4_d976d1f8
+#define func_800058DC func_800058DC__func_801ED2D4_d976d1f8
+#define func_800113D0 func_800113D0__func_801ED2D4_d976d1f8
+#define func_8001EF38 func_8001EF38__func_801ED2D4_d976d1f8
+#define func_8013A28C func_8013A28C__func_801ED2D4_d976d1f8
+#define func_801E4F60 func_801E4F60__func_801ED2D4_d976d1f8
+#define func_801E5010 func_801E5010__func_801ED2D4_d976d1f8
+#define func_801E5010_Anim func_801E5010_Anim__func_801ED2D4_d976d1f8
+#define func_801E5010_Arg0 func_801E5010_Arg0__func_801ED2D4_d976d1f8
+#define func_801E5010_Data func_801E5010_Data__func_801ED2D4_d976d1f8
+#define func_801E5010_Stick func_801E5010_Stick__func_801ED2D4_d976d1f8
+#define func_801E74DC_Sub func_801E74DC_Sub__func_801ED2D4_d976d1f8
+#define func_801ED2D4_StructAnim func_801ED2D4_StructAnim__func_801ED2D4_d976d1f8
+#define func_801ED2D4_StructArg func_801ED2D4_StructArg__func_801ED2D4_d976d1f8
+#define func_801ED2D4_StructGlobal func_801ED2D4_StructGlobal__func_801ED2D4_d976d1f8
+#define func_801ED2D4_StructObj func_801ED2D4_StructObj__func_801ED2D4_d976d1f8
+#define func_801ED2D4_StructOuter func_801ED2D4_StructOuter__func_801ED2D4_d976d1f8
+#define func_801ED2D4_StructPos func_801ED2D4_StructPos__func_801ED2D4_d976d1f8
+extern u8 D_801BBBF0[];
+s32 func_800058DC(void *arg0, void *arg1);
+extern void func_800113D0(s32, void *);
+extern s32 func_8001EF38(f32, f32);
+typedef struct func_801E74DC_Sub {
+    s32 unk0;
+    s32 unk4;
+    f32 unk8;
+} func_801E74DC_Sub;
+extern void func_8013A28C(s32, func_801E74DC_Sub);
+void func_801E4F60(u16 arg0);
+typedef struct func_801E5010_Anim {
+    u32 unk0;
+    u16 unk4;
+    s16 unk6;
+    f32 unk8;
+} func_801E5010_Anim;
+typedef struct func_801E5010_Data {
+    u8 pad[0x1C];
+    func_801E5010_Anim anim;
+} func_801E5010_Data;
+typedef struct func_801E5010_Stick {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    s16 unk6;
+    s16 unk8;
+} func_801E5010_Stick;
+typedef struct func_801E5010_Arg0 {
+    u8 pad0[0x2C];
+    s32 unk2C;
+    s32 unk30;
+    u8 pad34[0x40 - 0x34];
+    f32 unk40;
+    f32 unk44;
+    f32 unk48;
+    u8 pad4C[0x5C - 0x4C];
+    func_801E5010_Data *unk5C;
+    u8 pad60[0x68 - 0x60];
+    func_801E5010_Stick *unk68;
+} func_801E5010_Arg0;
+void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1);
+
+#undef G
+
+typedef struct func_801ED2D4_StructPos {
+    u8 pad0[4];
+    f32 x, y, z;
+    u8 pad1[2];
+    s16 angle;
+} func_801ED2D4_StructPos;
+typedef struct func_801ED2D4_StructOuter {
+    u8 pad[0x2C];
+    func_801ED2D4_StructPos *pos;
+} func_801ED2D4_StructOuter;
+typedef struct func_801ED2D4_StructGlobal {
+    u8 pad0[0xE0];
+    func_801ED2D4_StructOuter *obj;
+    u8 pad1[0xEE4-0xE4];
+    f32 x, y, z;
+    u16 flags;
+    u8 pad2[3];
+    u8 mode;
+    u8 pad3[2];
+    s32 unkEF8;
+    u8 pad4[2];
+    u16 unkEFE;
+} func_801ED2D4_StructGlobal;
+typedef struct func_801ED2D4_StructObj {
+    u8 pad0[0x2C];
+    s32 flags;
+    u8 pad1[0x10];
+    f32 x, y, z;
+} func_801ED2D4_StructObj;
+typedef union func_801ED2D4_StructAnim {
+    struct {
+        s32 unk0;
+        s16 unk4;
+        u16 unk6;
+        f32 unk8;
+    } f;
+    func_801E74DC_Sub all;
+} func_801ED2D4_StructAnim;
+typedef struct func_801ED2D4_StructArg {
+    u8 pad[0x18];
+    s16 unk18;
+    u8 pad1[2];
+    func_801ED2D4_StructAnim anim;
+} func_801ED2D4_StructArg;
+#define G ((func_801ED2D4_StructGlobal *)&D_801BBBF0)
+#define FP(p) (&(p)->f.unk6)
+
 void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
 {
     f32 saved[4];
     func_801ED2D4_StructAnim *p;
     func_801ED2D4_StructPos *pos;
-    func_801ED2D4_StructAddress address;
-    f32 trig;
+    f32 sinAngle;
+    f32 cosAngle;
     f32 vec[3];
     s32 result;
     s32 flags;
@@ -4495,10 +4828,10 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
         p->f.unk8 = (0.4f);
         func_8013A28C(arg1, p->all);
         if (G->mode != 0x2A) {
-            trig = func_8001EAD0(G->obj->pos->angle);
-            G->obj->pos->x = G->obj->pos->x + trig * 5.0;
-            trig = func_8001EB64(G->obj->pos->angle);
-            G->obj->pos->z = G->obj->pos->z + trig * 5.0;
+            sinAngle = func_8001EAD0(G->obj->pos->angle);
+            G->obj->pos->x = G->obj->pos->x + sinAngle * 5.0;
+            cosAngle = func_8001EB64(G->obj->pos->angle);
+            G->obj->pos->z = G->obj->pos->z + cosAngle * 5.0;
         }
         input->flags &= ~0x40;
         input->flags |= 0x80;
@@ -4515,6 +4848,35 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
     }
     if (!(G->flags & 0x40)) func_800058DC(input, func_801E5010);
 }
+#undef FP
+#undef D_801BBBF0
+#undef func_800058DC
+#undef func_800113D0
+#undef func_8001EF38
+#undef func_8013A28C
+#undef func_801E4F60
+#undef func_801E5010
+#undef func_801E5010_Anim
+#undef func_801E5010_Arg0
+#undef func_801E5010_Data
+#undef func_801E5010_Stick
+#undef func_801E74DC_Sub
+#undef func_801ED2D4_StructAnim
+#undef func_801ED2D4_StructArg
+#undef func_801ED2D4_StructGlobal
+#undef func_801ED2D4_StructObj
+#undef func_801ED2D4_StructOuter
+#undef func_801ED2D4_StructPos
+#define D_801BBBF0 D_801BBBF0__func_801ED2D4
+#define FP(p) (&(p)->f.unk6)
+#define G ((func_801ED2D4_StructGlobal *)&D_801BBBF0)
+#define func_800058DC func_800058DC__func_801ED2D4
+#define func_800113D0 func_800113D0__func_801ED2D4
+#define func_8001EF38 func_8001EF38__func_801ED2D4
+#define func_8013A28C func_8013A28C__func_801ED2D4
+#define func_801E4F60 func_801E4F60__func_801ED2D4
+#define func_801E5010 func_801E5010__func_801ED2D4
+#define func_801E74DC_Sub func_801E74DC_Sub__func_801ED2D4
 #undef G
 #undef FLAGS
 #undef FP

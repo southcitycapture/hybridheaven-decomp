@@ -1,7 +1,11 @@
-#include "context.h"
+#include "common.h"
+extern void func_800058DC(s32, void *);
+s32 func_801C11BC();
+void func_801C1624(s32 arg0, s32 arg1);
+void func_801C1A30(s32 arg0, s32 arg1);
+
 s32 func_801C1334(void);
 extern u8 D_801CC8CC;
-extern s32 func_801C11BC();
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 typedef struct func_801C1508_StructB {
@@ -23,12 +27,8 @@ typedef struct func_801C1508_StructP {
 } func_801C1508_StructP;
 extern func_801C1508_StructA *D_801BBCD8;
 extern u8 D_801CEB18[];
-extern u8 func_801C1624[];
-void func_801C1A30(s32 arg0, s32 arg1);
 
 void func_801C1508(func_801C1508_StructP *arg0, s32 arg1) {
-    func_801C1508_StructB *p;
-
     if (func_801C1334() & 0xB000) {
         func_800058DC((s32)arg0, (void *)func_801C1A30);
     }

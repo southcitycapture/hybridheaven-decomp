@@ -2,7 +2,7 @@
 
 Progress as of 2026-12-03: **99.05% of the code** (15886 of 15940 functions, including duplicates).
 
-**27327 model runs, $9784.69 API-equivalent in total** (local and cloud). Of the **15743 functions now in C**, **7599 were matched by AI workers** (≈ $1.288 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 318 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27546 model runs, $9924.87 API-equivalent in total** (local and cloud). Of the **15743 functions now in C**, **7599 were matched by AI workers** (≈ $1.306 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 318 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -897,7 +897,6 @@ Progress as of 2026-12-03: **99.05% of the code** (15886 of 15940 functions, inc
 | `blastLand24` | blastLand24 | fable-5-2 | 1 | 1 | 100% | $4.24 | $4.237 |  |
 | `blastFableWalls` | blastFableWalls | fable-5-2 | 12 | 2 | 17% | $97.33 | $48.663 |  |
 | `blastLand25` | blastLand25 | opus-5-5 | 1 | 1 | 100% | $0.46 | $0.464 |  |
-| `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 294 | 168 | 57% | $142.24 | $0.847 |  |
 | `blastOpusWalls` | blastOpusWalls | opus-5-5 | 19 | 3 | 16% | $56.11 | $18.704 |  |
 | `blastLand26` | blastLand26 | opus-5-5 | 1 | 1 | 100% | $1.56 | $1.558 |  |
 | `blastAstraMid` | blastAstraMid | openai/gpt-6.2-astra | 49 | 5 | 10% | $0.00 | – |  |
@@ -906,13 +905,21 @@ Progress as of 2026-12-03: **99.05% of the code** (15886 of 15940 functions, inc
 | `blastLand27` | blastLand27 | openai/gpt-6.2-astra | 1 | 1 | 100% | $0.00 | – |  |
 | `unify_loop0547` | unify_loop0547 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
 | `blastLand28` | blastLand28 | openai/gpt-6.2-astra | 1 | 1 | 100% | $0.00 | – |  |
-| `blastAstraOpen` | blastAstraOpen | openai/gpt-6.2-astra | 27 | 4 | 15% | $0.00 | – |  |
 | `unify_loop0548` | unify_loop0548 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
-| `blastAstraWalls` | blastAstraWalls | openai/gpt-6.2-astra | 30 | 2 | 7% | $0.00 | – |  |
 | `unify_loop0549` | unify_loop0549 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
 | `blastTerraRepair` | blastTerraRepair | openai/gpt-6.1-terra | 237 | 97 | 41% | $0.00 | – |  |
-| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 201 | 32 | 16% | $0.00 | – |  |
-| `blastOpusRepair` | blastOpusRepair | opus-5-5 | 63 | 29 | 46% | $56.96 | $1.964 |  |
 | `unify_loop0550` | unify_loop0550 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0551` | unify_loop0551 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `blastFableBne` | blastFableBne | fable-5-2 | 6 | 4 | 67% | $35.35 | $8.836 |  |
+| `blastAstraWalls` | blastAstraWalls | openai/gpt-6.2-astra | 32 | 2 | 6% | $0.00 | – |  |
+| `blastAstraTricks` | blastAstraTricks | openai/gpt-6.2-astra | 3 | 2 | 67% | $0.00 | – |  |
+| `blastOpusFrame` | blastOpusFrame | opus-5-5 | 3 | 1 | 33% | $3.65 | $3.650 |  |
+| `blastAstraOpen` | blastAstraOpen | openai/gpt-6.2-astra | 33 | 4 | 12% | $0.00 | – |  |
+| `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 210 | 41 | 20% | $0.00 | – |  |
+| `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 346 | 219 | 63% | $159.53 | $0.728 |  |
+| `blastOpusRepair` | blastOpusRepair | opus-5-5 | 201 | 149 | 74% | $140.86 | $0.945 |  |
+| `unify_loop0552` | unify_loop0552 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0553` | unify_loop0553 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0554` | unify_loop0554 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.

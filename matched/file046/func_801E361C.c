@@ -12,13 +12,12 @@ extern void func_80005E44(s32, void *);
 extern void func_80006214(s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 void *func_801BF6B0(s32 arg0);
-struct func_801E2034_Struct {
-    u8 pad[0xC];
-    s32 unkC;
-};
 extern u8 func_8038D830[];
 
-
+typedef struct func_801E361C_StructRes {
+    u8 pad[0xC];
+    s32 unkC;
+} func_801E361C_StructRes;
 typedef struct func_801E361C_StructLeaf {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
@@ -50,26 +49,34 @@ extern func_801E361C_StructData D_801EA698[];
 extern s32 D_8038D8CC;
 #define HANDLE D_8038D8CC
 #define ITEM(i) (ITEMS[i])
+#define DPRINT(args)
 
 s32 func_801E361C(s32 arg0, s32 arg1) {
+    u8 *list;
+    func_801E361C_StructRes *result;
     s32 i;
-    struct func_801E2034_Struct *result;
+    func_801E361C_StructData sp34;
+    u8 *anim;
     result = func_801BF6B0(2);
     if (result->unkC < 2) return 1;
-    for (i = 0; i < 2; i++) { func_80005E44(HANDLE, D_801EA6D8); if ((s32)D_801EA6D8 == i) {} }
+    for (i = 0; i < 2; i++) {
+        if (i == 1) { DPRINT((i)); }
+        func_80005E44(HANDLE, D_801EA6D8);
+    }
     func_80005E44(HANDLE, D_801EA6E8);
     func_80005E44(HANDLE, D_801EA6E8);
-    arg1 = (s32)(func_8038D830 + 0x6C);
-    if (arg1) {}
-    if (arg1) {}
+    list = func_8038D830 + 0x6C;
+    if (list) { DPRINT((list)); }
+    if (list) { DPRINT((list)); }
     i = 0;
     do {
-        func_80005E44(HANDLE, (void*)arg1);
+        func_80005E44(HANDLE, list);
         i++;
     } while (i < 2);
-    func_80005E44(HANDLE, (void*)arg1);
-    func_80005E44(HANDLE, (void*)arg1);
-    func_80005E44(HANDLE, func_8038D830 + 0x5C);
+    func_80005E44(HANDLE, list);
+    func_80005E44(HANDLE, list);
+    anim = func_8038D830 + 0x5C;
+    func_80005E44(HANDLE, anim);
     func_80006214(HANDLE);
     func_8012C89C(HANDLE, 0, 0x466, 2);
     func_8012C89C(HANDLE, 1, 0x466, 3);
@@ -157,12 +164,8 @@ s32 func_801E361C(s32 arg0, s32 arg1) {
     ITEMS[6]->unk30->unk8 = 0.0f;
     ITEMS[6]->unk30->unkC = 0.0f;
     ITEMS[6]->unk30->unk12 = 0;
-    {
-        s32 pad;
-        func_801E361C_StructData sp34 = D_801EA698[0];
-        s32 pad2;
-        func_801C28F0(&sp34);
-    }
+    sp34 = D_801EA698[0];
+    func_801C28F0(&sp34);
     ITEMS[6]->unk30->unk30 = (s32)D_801D9FE8 | 0x40000000;
     ITEMS[6]->unk30->unk24 = 0x300;
     ITEMS[6]->unk30->unk48 = 0xFF;

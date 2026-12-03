@@ -2673,8 +2673,63 @@ typedef struct func_801E70D0_StructA {
     func_801E70D0_StructB *unk30;
 } func_801E70D0_StructA;
 
+#undef func_801E70D0_StructA
+#undef func_801E70D0_StructB
+#undef func_801E70D0_StructC
+#define D_8038D8D0 D_8038D8D0__func_801E70D0_551ce62c
+#define func_801E58E4_P func_801E58E4_P__func_801E70D0_551ce62c
+#define func_801E58E4_Q func_801E58E4_Q__func_801E70D0_551ce62c
+#define func_801E58E4_R func_801E58E4_R__func_801E70D0_551ce62c
+#define func_801E58E4_S func_801E58E4_S__func_801E70D0_551ce62c
+#define func_801E70D0_StructA func_801E70D0_StructA__func_801E70D0_551ce62c
+#define func_801E70D0_StructB func_801E70D0_StructB__func_801E70D0_551ce62c
+#define func_801E70D0_StructC func_801E70D0_StructC__func_801E70D0_551ce62c
+struct func_801E58E4_Q {
+    u8 pad0[0x22];
+    u8 unk22;
+};
+struct func_801E58E4_S {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[0xC];
+    f32 unk1C;
+    u8 pad20[0x2B];
+    u8 unk4B;
+};
+struct func_801E58E4_R {
+    u8 pad0[0x30];
+    struct func_801E58E4_S *unk30;
+};
+struct func_801E58E4_P {
+    u8 pad0[0x18];
+    struct func_801E58E4_Q *unk18;
+    struct func_801E58E4_R *unk1C;
+};
+extern struct func_801E58E4_P *D_8038D8D0;
+
+
+typedef struct func_801E70D0_StructC {
+    u8 pad0[0x12];
+    s16 unk12;
+    u8 pad14[0x37];
+    u8 unk4B;
+    u8 pad4C[3];
+    u8 unk4F;
+} func_801E70D0_StructC;
+
+typedef struct func_801E70D0_StructB {
+    u8 pad0[0x30];
+    func_801E70D0_StructC *unk30;
+} func_801E70D0_StructB;
+
+typedef struct func_801E70D0_StructA {
+    u8 pad0[0x30];
+    func_801E70D0_StructB *unk30;
+} func_801E70D0_StructA;
+
 s32 func_801E70D0(s32 arg0, s32 arg1) {
-    func_801E70D0_StructC *temp_v1;
     f32 f;
 
     if (func_801C1088(3, 9, 0x1E) != 0) {
@@ -2688,6 +2743,17 @@ s32 func_801E70D0(s32 arg0, s32 arg1) {
     ((func_801E70D0_StructA *)D_8038D8D0)->unk30->unk30->unk12 += 0x22;
     return 2;
 }
+#undef D_8038D8D0
+#undef func_801E58E4_P
+#undef func_801E58E4_Q
+#undef func_801E58E4_R
+#undef func_801E58E4_S
+#undef func_801E70D0_StructA
+#undef func_801E70D0_StructB
+#undef func_801E70D0_StructC
+#define func_801E70D0_StructA func_801E70D0_StructA__func_801E70D0
+#define func_801E70D0_StructB func_801E70D0_StructB__func_801E70D0
+#define func_801E70D0_StructC func_801E70D0_StructC__func_801E70D0
 #undef func_801E70D0_StructA
 #undef func_801E70D0_StructB
 #undef func_801E70D0_StructC

@@ -1,4 +1,5 @@
 #include "common.h"
+extern u8 D_800433E0[];
 typedef struct func_80008F30_StructRect {
     s16 x0, y0, x1, y1;
     u32 mode;
@@ -18,7 +19,9 @@ typedef struct func_80008F30_StructGfx {
     u32 w1;
 } func_80008F30_StructGfx;
 extern func_80008F30_StructGfx *D_8008D5BC;
-#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+extern s32 func_8000671C(void);
+extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
+extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
 
 
 typedef struct func_800082C4_StructIn {
@@ -36,17 +39,13 @@ typedef struct func_800082C4_StructObj {
     u8 pad2[0xC];
     func_800082C4_StructIn *p;
 } func_800082C4_StructObj;
-extern s32 func_8000671C(void);
-extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
-extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
-extern u8 D_800433E0[];
 
+#define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (pkt);_g->w0 = (a); _g->w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 
 void func_800082C4(func_800082C4_StructObj *arg0) {
     s32 sp34;
     s32 sp30;
-    func_800082C4_StructIn *p;
 
     sp34 = func_8000671C();
     sp30 = func_8000671C();

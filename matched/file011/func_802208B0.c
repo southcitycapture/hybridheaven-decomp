@@ -1,28 +1,4 @@
 #include "common.h"
-typedef struct {
-    u8 pad0[0xE];
-    u16 unkE;
-    u8 pad10[0x74 - 0x10];
-    u8 unk74;
-    u8 pad75[0x9C - 0x75];
-    u8 unk9C;
-} func_8021E59C_Struct3C;
-typedef struct {
-    u8 pad0[0x2];
-    u16 unk2;
-    u16 unk4;
-    s16 unk6;
-    s16 unk8;
-} func_8021E59C_Struct68;
-typedef struct {
-    u8 pad0[0x36];
-    u16 unk36;
-    u8 pad38[0x5C - 0x38];
-    func_8021E59C_Struct3C *unk5C;
-    u8 pad60[0x68 - 0x60];
-    func_8021E59C_Struct68 *unk68;
-} func_8021E59C_Actor;
-#define A ((func_8021E59C_Actor *)arg0)
 struct func_80220F60_Struct {
     u8 pad0[0xDC];
     s32 unkDC;
@@ -32,13 +8,6 @@ struct func_80220F60_Struct {
     u8 unk1031;
 };
 extern struct func_80220F60_Struct D_801BBBF0;
-typedef struct {
-    u8 pad0[0xDC];
-    s32 unkDC;
-    u8 padE0[0x1031 - 0xE0];
-    u8 unk1031;
-} func_8021E59C_Dev;
-#define DEV ((func_8021E59C_Dev *)&D_801BBBF0)
 struct func_8021F9C8_Struct {
     u8 pad0[0x2];
     s16 unk2;
@@ -55,8 +24,6 @@ extern struct func_8021F9C8_Struct D_801BC3D8;
 extern void func_800058DC(s32 arg0, void *arg1);
 extern void func_80011258();
 extern void func_800113D0();
-void func_80220F60(s32 arg0);
-void func_80221040(void);
 struct func_80221070_StructM {
     u8 pad0[0x12];
     s16 unk12;
@@ -65,22 +32,40 @@ struct func_80221070_StructB {
     u8 pad0[0x2C];
     struct func_80221070_StructM *unk2C;
 };
+
+typedef struct {
+    u8 pad0[0xE];
+    u16 unkE;
+} func_802208B0_StructData;
+typedef struct {
+    u8 pad0[0x2];
+    u16 unk2;
+} func_802208B0_Struct68;
+typedef struct {
+    u8 pad0[0x36];
+    u16 unk36;
+    u8 pad38[0x5C - 0x38];
+    func_802208B0_StructData *unk5C;
+    u8 pad60[0x68 - 0x60];
+    func_802208B0_Struct68 *unk68;
+} func_802208B0_Actor;
+#define A ((func_802208B0_Actor *)arg0)
+void func_80220F60(s32 arg0);
+void func_80221040(void);
 void func_80221070(s32 arg0, struct func_80221070_StructB **arg1);
-extern void func_8035C98C(s32, s32);
 
-
-struct func_802208B0_Struct {
+struct func_802208B0_StructFighter {
     u8 pad0[6]; s16 hp; u8 pad8[2]; s16 mp;
     u8 padC[0x30-0xC];
-    union func_802208B0_StructFlags {
+    union func_802208B0_StructFighterFlags {
         u32 w; u16 h; u8 b[4];
         struct { u8 top:1; u8 rest0:7; u8 top1:1; u8 rest1:4; u8 low1:3; u8 byte2; u8 top3:1; u8 rest3a:2; u8 mode3:2; u8 rest3b:3; } bytes;
         struct { u8 top:1; u8 rest:6; u8 active:1; } byte0;
         struct { u32 top:1; u32 pad1:2; u32 mode:4; u32 p:4; u32 action:2; u32 q:14; u32 low:2; u32 r:3; } f;
     } flags;
-    union func_802208B0_StructFlags saved;
-    union func_802208B0_StructFlags flags38;
-    union func_802208B0_StructFlags saved38;
+    union func_802208B0_StructFighterFlags saved;
+    union func_802208B0_StructFighterFlags flags38;
+    union func_802208B0_StructFighterFlags saved38;
     u8 pad40[2]; s16 cost42; s16 cost44;
     u8 pad46[0x2D8-0x46];
     u8 state; u8 substate; u8 pad2DA; u8 unk2DB;
@@ -99,19 +84,20 @@ extern void func_80369994(s32, s32);
 extern void func_8036D938(s32, s32);
 extern void func_80365FE0(s32, s32);
 extern void func_8036F9B0(s32, s32);
+extern void func_8035C98C(s32, s32);
 
 void func_802208B0(s32 arg0, s32 arg1) {
-    struct func_802208B0_Struct *p;
-    struct func_802208B0_Struct *other;
-    func_8021E59C_Struct3C *data;
+    struct func_802208B0_StructFighter *p;
+    struct func_802208B0_StructFighter *other;
+    func_802208B0_StructData *data;
     void *vec;
-    func_8021E59C_Struct68 *stats;
+    func_802208B0_Struct68 *stats;
 
-    p = arg0 == DEV->unkDC ? (void *)&D_801BC03C : (void *)&D_801BC3D8;
-    other = arg0 != DEV->unkDC ? (void *)&D_801BC03C : (void *)&D_801BC3D8;
+    p =arg0 == D_801BBBF0.unkDC ? (void *)&D_801BC03C : (void *)&D_801BC3D8;
+    other = arg0 != D_801BBBF0.unkDC ? (void *)&D_801BC03C : (void *)&D_801BC3D8;
     data = A->unk5C;
-    if (DEV->unk1031 == 15) return;
-    if (DEV->unk1031 == 5) {
+    if (D_801BBBF0.unk1031 == 15) return;
+    if (D_801BBBF0.unk1031 == 5) {
         p->flags = p->saved;
         p->flags38 = p->saved38;
         p->flags.bytes.low1 = 0;
@@ -141,7 +127,9 @@ void func_802208B0(s32 arg0, s32 arg1) {
         p->flags.bytes.top3 = 0;
         p->unk312 = 0;
     }
-    if (*(u16 *)((u8 *)&D_801BBBF0 + 0x2C) == 10 && ((stats = A->unk68)->unk2 & 1)) {
+    if (*(u16 *)((u8 *)&D_801BBBF0 + 0x2C) == 10) {
+      stats = A->unk68;
+      if (stats->unk2 & 1) {
         if (p->state == 0 && p->hp >= 150 && p->mp >= 30 &&
             (A->unk36 == 250 || A->unk36 == 86 || A->unk36 == 326 || A->unk36 == 240 || A->unk36 == 251)) {
             p->state = 19;
@@ -164,14 +152,20 @@ void func_802208B0(s32 arg0, s32 arg1) {
             else p->substate = ((p->substate - 14) % 6) / 2;
           }
         }
+      }
     }
     if (data->unkE == 328 && p->unk390 == 5 && p->flags.f.low != 0 &&
         (p->state == 19 || p->state == 11 || p->state == 20)) {
         p->flags.bytes.mode3 = 2;
-    } else if (data->unkE == 285) {
     } else {
-        p->unk390 = 0;
-        p->flags.bytes.mode3 = 0;
+        switch (data->unkE) {
+        case 285:
+            break;
+        default:
+            p->unk390 = 0;
+            p->flags.bytes.mode3 = 0;
+            break;
+        }
     }
     switch (p->state) {
     case 0:

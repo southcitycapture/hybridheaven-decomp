@@ -1,10 +1,28 @@
-#include "context.h"
+#include "common.h"
+extern s16 D_80089354;
+struct func_8024D2A4_Sub {
+    u8 pad[0x40];
+    f32 unk40;
+    u8 pad2[4];
+    f32 unk48;
+};
+struct func_8024D2A4_Top {
+    u8 pad[0xDC];
+    struct func_8024D2A4_Sub *unkDC;
+};
+extern struct func_8024D2A4_Top D_801BBBF0;
+extern void func_800058DC(void *, void *);
+extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
+struct func_8024DF34_Struct {
+    u8 pad[0x90];
+    u16 unk90;
+};
+
 
 typedef struct func_8024DDA0_Struct {
     u8 pad[0x90];
     u16 unk90;
 } func_8024DDA0_Struct;
-
 extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_8024DF34_Struct;
 void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1);
@@ -17,7 +35,6 @@ extern f32 D_80259AC8;
 void func_8024DDA0(func_8024DDA0_Struct *arg0, s32 arg1) {
     u8 *b;
     f32 *f;
-    s32 t;
 
     if (arg0->unk90++ >= 0x19) {
         b = (u8 *)&D_801BBBF0;

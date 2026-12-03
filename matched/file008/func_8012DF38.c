@@ -1,4 +1,5 @@
-#include "context.h"
+#include "common.h"
+
 
 typedef struct func_8012DF38_Vec { s32 pad; f32 x, y, z; } func_8012DF38_Vec;
 typedef struct func_8012DF38_C { u8 pad[0x63]; u8 unk63; } func_8012DF38_C;
@@ -24,8 +25,6 @@ extern u16 D_801BBC1C;
 
 void func_8012DF38(s32 arg0, s32 arg1) {
     s32 i;
-    func_8012DF38_B **q;
-    func_8012DF38_B *c;
     func_8012DF38_B *b;
 
     if (arg0 != 0 && arg1 != 0 && (b = A->unk0) != NULL && b->unk1C != 0 && b->unk18->unk63 != 0 &&
@@ -35,13 +34,8 @@ void func_8012DF38(s32 arg0, s32 arg1) {
         P->unkA8 = v->y;
         P->unkAC = v->z;
         if (A->unk0->unk22 == 0) {
-            i = 0;
-            q = (func_8012DF38_B **)arg0;
-            if (P->unkC > 0) {
-                do {
-                    ((func_8012DF38_B **)arg0)[i]->unk1C = 0;
-                    i++;
-                } while (i < P->unkC);
+            for (i = 0; i < P->unkC; i++) {
+                ((func_8012DF38_B **)arg0)[i]->unk1C = 0;
             }
         } else {
             func_8013A334((s32)A->unk24->unk2C + 0xA4, arg0, arg1, 0x1C);

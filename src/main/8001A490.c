@@ -857,7 +857,7 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
     func_8001B204_Tbl tbl = D_80044548;
     func_8001B204_S10 s58 = D_80044608;
     func_8001B204_S8 s50 = D_80044614;
-    u8 first;
+    
     if (arg0 >= 0x1C) return 0;
     D_80090E48 = 0;
     D_80090E49 = 0;

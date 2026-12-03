@@ -11,14 +11,15 @@ u8 arg1;
 {
     u32 v;
 
-    v = ((func_801F5490_Struct *)arg0)->unk38->unk14 >> 16;
-    if (v != 0) {
+    if ((((func_801F5490_Struct *)arg0)->unk38->unk14 >> 16) != 0) {
         if (arg1 == 1) {
-            func_80133980(v * 1);
+            v = ((func_801F5490_Struct *)arg0)->unk38->unk14 >> 16;
+            func_80133980(v);
             return 1;
         }
         if (arg1 == 0) {
-            func_801339D0(v * 1);
+            v = ((func_801F5490_Struct *)arg0)->unk38->unk14 >> 16;
+            func_801339D0(v);
         }
         return 1;
     }

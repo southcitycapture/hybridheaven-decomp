@@ -1,4 +1,22 @@
-#include "context.h"
+#include "common.h"
+u8 func_801CD500(u8 arg0, u8 arg1, f32 arg2);
+typedef struct func_801CD668_StructOut {
+    u8 pad0[0x48];
+    u8 unk48, unk49, unk4A, unk4B;
+} func_801CD668_StructOut;
+typedef struct func_801CD668_StructEntry {
+    u8 pad0[0x30];
+    func_801CD668_StructOut *unk30;
+} func_801CD668_StructEntry;
+typedef struct func_801CD668_StructIterator {
+    u8 alpha;
+    u8 blue;
+    u8 green;
+    u8 red;
+    s32 index;
+    func_801CD668_StructEntry **entry;
+} func_801CD668_StructIterator;
+
 
 typedef struct func_801CD7B0_StructIn {
     u8 pad0[0x80];
@@ -18,31 +36,37 @@ typedef struct func_801CD7B0_StructEntry {
     func_801CD7B0_StructOut *unk30;
 } func_801CD7B0_StructEntry;
 
-void func_801CD7B0(func_801CD7B0_StructIn *arg0, func_801CD7B0_StructEntry **arg1, s32 arg2) {
-    s32 pad;
+/* loop state, like func_801CD668_StructIterator in the sibling function */
+typedef struct func_801CD7B0_StructIterator {
+    s32 index;
+} func_801CD7B0_StructIterator;
+
+#define IN ((func_801CD7B0_StructIn *) input)
+
+void func_801CD7B0(void *input, void **entries, f32 arg2) {
+    func_801CD7B0_StructIterator it;
     s16 sp2A;
     s16 sp28;
     s16 sp26;
     s16 temp_v0;
-    s32 var_v1;
     func_801CD7B0_StructEntry **var_a0;
     func_801CD7B0_StructOut *temp_v0_2;
 
-    sp2A = func_801CD500(arg0->unk80, arg0->unk84, arg2);
-    sp28 = func_801CD500(arg0->unk81, arg0->unk85, arg2);
-    sp26 = func_801CD500(arg0->unk82, arg0->unk86, arg2);
-    temp_v0 = func_801CD500(arg0->unk83, arg0->unk87, arg2);
-    var_v1 = 0;
-    var_a0 = arg1;
-    if ((s32) arg0->unk94 > 0) {
+    sp2A = func_801CD500(IN->unk80, IN->unk84, arg2);
+    sp28 = func_801CD500(IN->unk81, IN->unk85, arg2);
+    sp26 = func_801CD500(IN->unk82, IN->unk86, arg2);
+    temp_v0 = func_801CD500(IN->unk83, IN->unk87, arg2);
+    it.index = 0;
+    var_a0 = (func_801CD7B0_StructEntry **) entries;
+    if ((s32) IN->unk94 > 0) {
         do {
             temp_v0_2 = (*var_a0)->unk30;
-            var_v1 += 1;
+            it.index += 1;
             var_a0++;
             temp_v0_2->unk4C = sp2A;
             temp_v0_2->unk4D = sp28;
             temp_v0_2->unk4E = sp26;
             temp_v0_2->unk4F = temp_v0;
-        } while (var_v1 < (s32) arg0->unk94);
+        } while (it.index < (s32) IN->unk94);
     }
 }

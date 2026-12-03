@@ -1,11 +1,14 @@
 #include "common.h"
-extern s32 D_801BBCCC;
-extern u8 D_801BC03C[];
-extern u8 D_801BC3D8[];
 extern void func_800058DC();
 extern s32 func_80010550(s32, s32, void *);
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
+extern void func_8013A28C(s32, func_8036EA80_Vec);
 extern void func_80225664(func_8036EA80_Vec *, void *, s32);
+typedef struct func_8036FB74_StructSub { s32 w0; u16 w4; u16 w6; f32 w8; } func_8036FB74_StructSub;
+typedef union func_8036FB74_StructAnim {
+    func_8036EA80_Vec vec;
+    func_8036FB74_StructSub fields;
+} func_8036FB74_StructAnim;
 void func_8036FF7C(void *arg0, s32 arg1);
 typedef struct func_8036FF7C_Anim {
     s32 id;
@@ -32,13 +35,15 @@ typedef struct func_8036FF7C_State {
     u8 unk392;
 } func_8036FF7C_State;
 
-extern void func_8013A28C(s32, func_8036FF7C_Anim);
+extern s32 D_801BBCCC;
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
 
-void func_8036FEA4(func_8036FF7C_Arg *arg0, s32 arg1) {
+void func_8036FEA4(void *arg0, s32 arg1) {
     func_8036FF7C_State *state;
-    func_8036FF7C_Arg **actor;
+    func_8036FF7C_Arg *actor;
     s32 object;
-    func_8036FF7C_Anim anim;
+    func_8036FB74_StructAnim anim;
 extern s32 func_80010550();
 
     if ((s32)arg0 == D_801BBCCC) {
@@ -46,15 +51,16 @@ extern s32 func_80010550();
     } else {
         state = (func_8036FF7C_State *)D_801BC3D8;
     }
-    object = (s32)arg0->unk5C;
+    actor = arg0;
+    object = (s32)actor->unk5C;
     state->unk392 = 0;
     if (func_80010550(arg1, object) != 0) {
         func_80225664((func_8036EA80_Vec *)&anim, arg0, 0x03200064);
-        anim.speed = 3.0f;
+        anim.fields.w8 = 3.0f;
         if (state->unk374 != 0) {
-            anim.flags |= 0x100;
+            anim.fields.w6 |= 0x100;
         }
-        func_8013A28C(arg1, anim);
+        func_8013A28C(arg1, anim.vec);
         func_800058DC(arg0, func_8036FF7C);
     }
 }

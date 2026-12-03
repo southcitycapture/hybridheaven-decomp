@@ -26,7 +26,7 @@ extern u8 D_800CD704[];
 
 func_80032BE0_Struct *func_80032BE0(void) {
     u32 value;
-    u8 pw;
+    
     s32 saveMask;
     u32 stat;
     u32 latency;

@@ -1,3 +1,4 @@
+#define func_800170C8 func_800170C8__merge_frozen
 #include "common.h"
 
 
@@ -1541,20 +1542,36 @@ s32 func_80017064(s32);
 void func_800173E4(s32);
 extern s32 func_8001F540();
 
-s32 func_800170C8(s32 arg0) {
-    s32 temp_v0_2;
-    s32 temp_v0;
-    s32 *temp_a0;
+#undef func_8001703C
+#undef func_80017064
+#undef func_800170C8
+#undef func_800173E4
+#define func_8001703C func_8001703C__func_800170C8_79141b46
+#define func_80017064 func_80017064__func_800170C8_79141b46
+#define func_800173E4 func_800173E4__func_800170C8_79141b46
+s32 func_8001703C(s32 arg0);
+s32 func_80017064(u16 arg0);
+void func_800173E4(s32);
 
-    temp_a0 = &arg0;
-    temp_v0_2 = func_80017064(arg0 & 0xFFFF);
-    if (temp_v0_2 == -1) {
+s32 func_800170C8(u16 arg0) {
+    s32 idx;
+    s32 ret;
+
+    idx = func_80017064(arg0);
+    if (idx == -1) {
         return 0;
     }
-    temp_v0 = func_8001F540(func_8001703C(temp_v0_2));
-    func_800173E4(temp_v0_2);
-    return temp_v0;
+    ret = func_8001F540(func_8001703C(idx));
+    func_800173E4(idx);
+    return ret;
 }
+#undef func_8001703C
+#undef func_80017064
+#undef func_800173E4
+#define func_8001703C func_8001703C__func_800170C8
+#define func_80017064 func_80017064__func_800170C8
+#define func_800170C8 func_800170C8__merge_frozen
+#define func_800173E4 func_800173E4__decl1290
 #undef func_800173E4
 #undef func_8001703C
 #undef func_80017064
@@ -1603,7 +1620,7 @@ s32 func_80017164(s32 *arg0) {
     return temp_v1;
 }
 #undef func_800170C8
-
+#define func_800170C8 func_800170C8__merge_frozen
 #define func_80016F90 func_80016F90__func_800171D0
 #define func_80017014 func_80017014__func_800171D0
 #define func_800170C8 func_800170C8__func_800171D0
@@ -1637,7 +1654,7 @@ loop_1:
 #undef func_80016F90
 #undef func_80017014
 #undef func_800170C8
-
+#define func_800170C8 func_800170C8__merge_frozen
 #define func_80017480 func_80017480__func_80017254
 
 s32 func_80017480(u16, s32);
@@ -1849,6 +1866,7 @@ extern u8 D_8008E9C0[];
 #undef D_8008E7C0
 #undef D_8008E9C0
 #undef func_800170C8
+#define func_800170C8 func_800170C8__merge_frozen
 #define D_8008E7C0 D_8008E7C0__func_80017608_545d3373
 #define func_800170C8 func_800170C8__func_80017608_545d3373
 #define func_80017608_Struct func_80017608_Struct__func_80017608_545d3373
@@ -1880,6 +1898,7 @@ s32 func_80017608(void)
 }
 #undef D_8008E7C0
 #undef func_800170C8
+#define func_800170C8 func_800170C8__merge_frozen
 #undef func_80017608_Struct
 #define D_800892B0 D_800892B0__func_80017608
 #define D_8008E7C0 D_8008E7C0__func_80017608
@@ -1889,8 +1908,7 @@ s32 func_80017608(void)
 #undef D_8008E7C0
 #undef D_8008E9C0
 #undef func_800170C8
-
-
+#define func_800170C8 func_800170C8__merge_frozen
 extern s32 D_800170C8(u16);
 
 s32 func_8001769C(u16 arg0) {
@@ -2201,11 +2219,77 @@ extern s16 D_801BBF3E;
 extern void func_80019460(s32, s32);
 extern void func_80019898(s32, s32);
 
+#undef D_8008EBF2
+#undef D_8008EC18
+#undef D_8008ED28
+#undef D_8008EE84
+#undef D_8008EE98
+#undef D_801BBF3E
+#undef func_8001800C
+#undef func_8001800C_Struct
+#undef func_800183D0
+#undef func_80018518
+#undef func_80018684
+#undef func_800189BC
+#undef func_80018C9C
+#undef func_8001922C
+#undef func_800192F4
+#undef func_80019410
+#undef func_80019460
+#undef func_80019E0C
+#undef func_8001A01C
+#define D_8008EC18 D_8008EC18__func_80017BB8_6487c60f
+#define D_8008EE84 D_8008EE84__func_80017BB8_6487c60f
+#define func_80017BB8_Struct func_80017BB8_Struct__func_80017BB8_6487c60f
+#define func_8001800C_Struct func_8001800C_Struct__func_80017BB8_6487c60f
+#define func_80018C9C func_80018C9C__func_80017BB8_6487c60f
+typedef struct func_8001800C_Struct {
+    s16 unk0;
+    s16 unk2;
+    u8 unk4;
+    u8 pad5;
+    s16 unk6;
+    s16 unk8;
+    u8 unkA;
+    u8 padB;
+    u16 unkC;
+    u16 unkE;
+    u8 pad10[0x16];
+} func_8001800C_Struct;
+extern func_8001800C_Struct D_8008EC18[];
+s32 func_8001800C(u32 arg0);
+void func_800183D0(u32 arg0);
+void func_80018518(u32 arg0);
+s32 func_80018684(u32 arg0);
+s32 func_800189BC(u32 arg0);
+
+typedef struct func_80017BB8_Struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 pad3;
+    s16 unk4;
+    u8 pad6[2];
+    s32 unk8;
+} func_80017BB8_Struct;
+
+extern func_80017BB8_Struct *D_8008EE84;
+extern u16 D_8008EBF2;
+extern s16 D_801BBF3E;
+extern s16 D_8008EE98;
+extern u8 D_8008ED28[];
+void func_8001922C(s32 arg0, s32 arg1);
+void func_800192F4(s32 arg0, s32 arg1);
+void func_80019410(s32 arg0, s32 arg1);
+void func_80019460(s32 arg0, s32 arg1);
+void func_80019E0C(s32 arg0, s32 arg1);
+void func_8001A01C(s32 arg0, s32 arg1);
+extern void func_80018C9C(u8);
+
 void func_80017BB8(s32 arg0, s32 arg1)
 {
-    func_8001800C_Struct *entry;
-    s32 active;
     s32 done;
+    s32 active;
     u32 op;
     u32 value;
 
@@ -2333,6 +2417,30 @@ void func_80017BB8(s32 arg0, s32 arg1)
         }
     }
 }
+#undef D_8008EC18
+#undef D_8008EE84
+#undef func_80017BB8_Struct
+#undef func_8001800C_Struct
+#undef func_80018C9C
+#define D_8008EBF2 D_8008EBF2__func_80017BB8
+#define D_8008EC18 D_8008EC18__func_80017BB8
+#define D_8008ED28 D_8008ED28__func_80017BB8
+#define D_8008EE84 D_8008EE84__func_80017BB8
+#define D_8008EE98 D_8008EE98__func_80017BB8
+#define D_801BBF3E D_801BBF3E__func_80017BB8
+#define func_8001800C func_8001800C__func_80017BB8
+#define func_8001800C_Struct func_8001800C_Struct__func_80017BB8
+#define func_800183D0 func_800183D0__func_80017BB8
+#define func_80018518 func_80018518__func_80017BB8
+#define func_80018684 func_80018684__func_80017BB8
+#define func_800189BC func_800189BC__func_80017BB8
+#define func_80018C9C func_80018C9C__func_80017BB8
+#define func_8001922C func_8001922C__func_80017BB8
+#define func_800192F4 func_800192F4__func_80017BB8
+#define func_80019410 func_80019410__func_80017BB8
+#define func_80019460 func_80019460__func_80017BB8
+#define func_80019E0C func_80019E0C__func_80017BB8
+#define func_8001A01C func_8001A01C__func_80017BB8
 #undef D_8008EBF2
 #undef D_8008EC18
 #undef D_8008ED28
@@ -3759,3 +3867,5 @@ void func_8001A0A4(s32 arg0, s32 arg1) {
 #undef func_80017014
 #undef func_80017384
 
+
+#undef func_800170C8

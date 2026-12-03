@@ -7,6 +7,9 @@ typedef struct func_801EFD14_Table {
     s32 unk8;
 } func_801EFD14_Table;
 extern func_801EFD14_Table D_80216B90;
+extern void func_800112B0(s32, u16 *);
+extern void func_80011328(s32, u16 *);
+extern void func_80011380(s32, u16 *);
 extern void func_800113D0(s32, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
@@ -19,9 +22,9 @@ extern void func_8013A28C(s32, func_801E74DC_Sub);
 extern void func_801BF1A0(s32);
 extern void func_801C4A5C(void *, s32, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
+extern s32 func_801C7B18();
 void func_801E4F60(u16 arg0);
 u8 func_801F1114(void);
-
 
 typedef struct func_801E95D4_StructPos {
     u8 pad[4];
@@ -65,10 +68,6 @@ typedef struct func_801E95D4_StructArg2 {
     u8 pad[0x1C];
     func_801E95D4_StructSub sub;
 } func_801E95D4_StructArg2;
-extern s32 func_801C7B18(void);
-extern void func_80011380(s32, u16 *);
-extern void func_80011328(s32, u16 *);
-extern void func_800112B0(s32, u16 *);
 
 #define GL ((func_801E95D4_StructGlobal *)D_801BBBF0)
 #define SEND(p) func_8013A28C(arg1, *(func_801E74DC_Sub *)(p))
@@ -77,17 +76,24 @@ extern void func_800112B0(s32, u16 *);
 #define PROBEMINUS(h) func_801C5A1C(PP->x-func_8001EAD0(PP->angle)*6.0,PP->y+1.0,PP->z-func_8001EB64(PP->angle)*6.0,PP->x-func_8001EAD0(PP->angle)*6.0,PP->y-(h),PP->z-func_8001EB64(PP->angle)*6.0)
 #define UP() func_801C5A1C(PP->x,PP->y,PP->z,PP->x,PP->y+20.0,PP->z)
 
-void func_801E95D4(func_801E95D4_StructArg *arg0, s32 arg1, func_801E95D4_StructArg2 *arg2, u16 arg3, u8 arg4)
+void func_801E95D4(actor, arg1, data, arg3, arg4)
+    void *actor;
+    s32 arg1;
+    void *data;
+    u16 arg3;
+    u8 arg4;
 {
+    func_801E95D4_StructArg *arg0 = actor;
+    func_801E95D4_StructArg2 *arg2 = data;
     func_801E95D4_StructSub *sub;
-    s32 pad1, pad2, pad3;
+    s32 onGround;
 extern void func_801C4A5C();
 
-    (void)&arg4;
     sub = &arg2->sub;
     switch (sub->id) {
     case 0x1680012:
-        if (func_801C5A1C(PP->x,PP->y+1.0,PP->z,PP->x,PP->y-2.0,PP->z)) {
+        onGround = func_801C5A1C(PP->x,PP->y+1.0,PP->z,PP->x,PP->y-2.0,PP->z);
+        if (onGround) {
             if (arg3) {
                 if (!(sub->flags&2)) {
                     sub->id=0x1680013;

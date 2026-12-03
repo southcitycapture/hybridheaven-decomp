@@ -1,4 +1,5 @@
-#include "context.h"
+#include "common.h"
+
 
 typedef struct func_803602D4_StructCount {
     u8 pad[0xC];
@@ -24,7 +25,6 @@ void func_803602D4(s32 arg0, s32 arg1) {
     s32 i;
     s32 count;
     func_803602D4_StructCount *header;
-    func_803602D4_StructFlags *data;
 
     header = ((func_803602D4_StructArg *)arg0)->data;
     count = header->count;

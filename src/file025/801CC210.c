@@ -85,8 +85,8 @@ typedef struct func_801CC350_StructBuffer {
     u8 pad[0xE0];
 } func_801CC350_StructBuffer;
 
+
 s32 func_801CC350(void) {
-    func_801CC350_StructBuffer *p;
     s32 i;
     s32 k;
     u8 *entry;

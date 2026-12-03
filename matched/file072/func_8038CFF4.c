@@ -143,21 +143,19 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
                     if (arg0->unk91 == 2) {
                         arg0->unk92 = 4;
                     }
-                    v = arg0->unk92;
-                    if (1 == (v | 0)) {
+                    if (arg0->unk92 == 1) {
                         if (a1->f38_0 != 0) {
                             arg0->unk92 = 3;
                             arg0->unk90 = 0;
                             return;
                         }
-                        v = (a1->unk2FC + D_8038DAC0) % 4;
-                        if (1 == (v | 0)) {
+                        if ((a1->unk2FC + D_8038DAC0) % 4 == 1) {
                             sp30->unk4 = 0x10;
                             arg0->unk92 = 3;
                             arg0->unk90 = 0;
                             return;
                         }
-                        if (2 == (v | 0)) {
+                        if ((a1->unk2FC + D_8038DAC0) % 4 == 2) {
                             sp30->unk4 = 0x10;
                             arg0->unk92 = 5;
                             arg0->unk90 = 0;
@@ -171,20 +169,18 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
                         func_80228FD0(arg0, sp30, 4);
                         return;
                     }
-                    if (2 == (v | 0)) {
+                    if (arg0->unk92 == 2) {
                         if (a1->f38_0 != 0) {
                             arg0->unk90 = 0;
                             arg0->unk92 = 3;
                         }
-                        v = B32(a1) & 3;
-                        if (2U == (v | 0)) {
+                        if ((B32(a1) & 3) == 2U) {
                             arg0->unk92 = 4;
-                            v = B32(a1) & 3;
                         }
-                        if (v == 0) {
+                        if ((B32(a1) & 3) == 0) {
                             arg0->unk92 = 1;
                         }
-                    } else if (v == 3) {
+                    } else if (arg0->unk92 == 3) {
                         if (a1->f38_0 != 0) {
                             arg1 = arg0->unk90++ >= 0x10;
                             if (arg1) {
@@ -197,7 +193,7 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
                             arg0->unk92 = 1;
                             D_8038DAC0++;
                         }
-                    } else if (v == 4) {
+                    } else if (arg0->unk92 == 4) {
                         if ((a1->unk6 >= 0x64) && (func_80228D90(arg0) != 0)) {
                             B32(a1) = B32(a1) & 0xFFFC;
                             sp30->unk4 = 0x8000;
@@ -206,7 +202,7 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
                         }
                         func_80228FD0(arg0, sp30, 4);
                         return;
-                    } else if (v == 5) {
+                    } else if (arg0->unk92 == 5) {
                         arg0->unk90 = arg0->unk90 + 1;
                         a1->unk328 = 3;
                         a1->unk329 = 0;

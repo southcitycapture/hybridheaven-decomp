@@ -32,7 +32,7 @@ void func_80370AB4(func_80370AB4_Obj *arg0, s32 arg1) {
     f32 x;
     f32 y;
     f32 z;
-    s32 unused1;
+    s32 k;
     u8 temp_a1;
     u8 a, b, b2, c, d, e;
     u8 sp60;
@@ -50,14 +50,15 @@ void func_80370AB4(func_80370AB4_Obj *arg0, s32 arg1) {
     if ((s->unk2F8 != 0) || (++*p >= 5)) {
         v = temp_a1;
         if (temp_a1 == 0) {
-            a = 0; b = 0xCF; c = 0; d = 0xCF; e = 0xFF;
+            a = 0; b2 = 0xCF; b = b2; c = 0; d = 0xCF; e = 0xFF;
         } else {
             a = 0xFF; b = 0xFF; c = 0xFF;
             if (v == 1) {
                 d = 0; e = 0;
             } else {
                 d = 0xFF; e = 0xFF;
-                sp60 = v * 4;
+                k = v * 4;
+                sp60 = k;
             }
         }
         if (s->unk2 <= 0 || ((s->unk30 << 1) >> 30) != 0) {

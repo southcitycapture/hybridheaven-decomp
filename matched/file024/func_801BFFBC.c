@@ -50,14 +50,12 @@ typedef struct func_801BFFBC_Struct_B {
 } func_801BFFBC_Struct_B;
 extern void func_80005FAC(void *, s32, void *);
 extern s32 D_80005E44(void *, void *);
-extern void D_8012C784(void *, s32, s32, s32);
 extern u8 D_8017AE98[];
 extern u8 D_8017B558[];
 void func_801BFFBC(func_801BFFBC_Struct_A *arg0, func_801BFFBC_Struct_B *arg1) {
     f32 k;
     s32 c = 0x64;
     s32 r;
-    func_801BFFBC_Struct_P *p;
 
     r = D_80005E44(arg0, D_80164F30);
     func_80005FAC(arg0, r, D_80164F30);

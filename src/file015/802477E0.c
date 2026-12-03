@@ -255,7 +255,7 @@ void func_80247B60(func_80247B60_StructState *arg0, s32 arg1)
 {
   func_80247B60_StructGlobal *g;
   func_80247B60_StructParams sp60;
-  u32 state;
+  
   if ((arg0->state != 0) && (arg0->state != 2))
   {
     goto skip;

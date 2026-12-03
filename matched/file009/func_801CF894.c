@@ -8,15 +8,7 @@ typedef struct func_801CE5B0_Struct {
     u8 unk94;
 } func_801CE5B0_Struct;
 void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
-typedef struct func_801CE898_StructInner {
-    u8 pad0[0x4C];
-    u16 unk4C;
-} func_801CE898_StructInner;
-typedef struct func_801CE898_StructOuter {
-    u8 pad0[0xC];
-    func_801CE898_StructInner *unkC;
-} func_801CE898_StructOuter;
-void func_801CE898(func_801CE898_StructOuter *arg0, s32 arg1);
+extern void func_801CE898();
 
 
 typedef struct func_801CF894_StructCfg {
@@ -56,7 +48,6 @@ void func_801CF894(func_801CF894_StructArg *arg0, func_801CF894_StructE **arg1) 
     s16 rem;
     u8 i;
     s32 base;
-    func_801CF894_StructE **p;
     func_801CF894_StructObj *obj;
 
     if (arg0->timer < 5) {
@@ -72,23 +63,21 @@ void func_801CF894(func_801CF894_StructArg *arg0, func_801CF894_StructE **arg1) 
         if (arg0->timer < base) {
             continue;
         }
-        {
-            if (!((f64)(u32)arg0->unk90 - (f64)(u32)arg0->count * 3.0 < (f64)(u32)arg0->timer) || arg1[i]->unk22 != 0) {
-                arg1[i]->unk22 = 1;
-                rem = (arg0->timer - base) % (arg0->count * 3);
-                scale = ((f32)rem + 1.0) / ((f32)(u32)arg0->count * 3.0 + 1.0);
-                obj = arg1[i]->unk30;
-                if (rem == 0) {
-                    obj->unk8 = arg0->unk70;
-                    if ((f64)(u32)arg0->unk90 - (f64)(u32)arg0->count * 3.0 < (f64)(u32)arg0->timer) {
-                        arg1[i]->unk22 = 0;
-                    }
-                } else {
-                    obj->unk8 = obj->unk8 + 20.0 / ((f64)(u32)arg0->count * 3.0);
+        if (!((f64)(u32)arg0->unk90 - (f64)(u32)arg0->count * 3.0 < (f64)(u32)arg0->timer) || arg1[i]->unk22 != 0) {
+            arg1[i]->unk22 = 1;
+            rem = (arg0->timer - base) % (arg0->count * 3);
+            scale = ((f32)rem + 1.0) / ((f32)(u32)arg0->count * 3.0 + 1.0);
+            obj = arg1[i]->unk30;
+            if (rem == 0) {
+                obj->unk8 = arg0->unk70;
+                if ((f64)(u32)arg0->unk90 - (f64)(u32)arg0->count * 3.0 < (f64)(u32)arg0->timer) {
+                    arg1[i]->unk22 = 0;
                 }
-                D_801CD5E0(arg0, obj, scale);
-                D_801CD728(arg0, obj, scale);
+            } else {
+                obj->unk8 = obj->unk8 + 20.0 / ((f64)(u32)arg0->count * 3.0);
             }
+            D_801CD5E0(arg0, obj, scale);
+            D_801CD728(arg0, obj, scale);
         }
     }
     if (arg0->timer++ >= arg0->unk90 || (arg0->config->flags & 0x8000)) {

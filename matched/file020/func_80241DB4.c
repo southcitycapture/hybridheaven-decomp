@@ -66,29 +66,26 @@ extern void func_80126820(s32);
 extern u8 D_802469E4[];
 
 void func_80241DB4(struct func_80241DB4_A *arg0, s32 arg1) {
-    s32 o;
-    s32 t[1];
+    func_80241068_Struct_Cam *c;
+    s32 t;
     struct func_80241DB4_Struct *p;
     f32 s;
-    func_80241068_Struct_Cam *c;
 
-    o = arg0->unk3C;
-    t[0] = o;
-    arg0->unk3C = o + 1;
-    if (t[0] == 0x1A) {
+    t = arg0->unk3C++;
+    if (t == 0x1A) {
         func_801339D0(0x2A1);
         func_80126820(0x20);
     }
-    if (t[0] == 0x1E) {
+    if (t == 0x1E) {
         p = func_801505AC(6);
         p->unk93 = 1;
         p->unk94 = 0.0f;
     }
-    if (t[0] == 0x78) {
+    if (t == 0x78) {
         func_80133980(0x2A1);
         func_8001E978(arg0, 0, 0, 0, 0x14, 0, 1, 0);
     }
-    if (t[0] >= 0x96) {
+    if (t >= 0x96) {
         D_80089354 = 0;
         func_8001E978(arg0, 0, 0, 0, 0x14, 0, 2, 0);
         s = func_8001EAD0(P->unk12);

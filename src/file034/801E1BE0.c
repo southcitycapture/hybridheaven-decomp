@@ -180,14 +180,11 @@ extern f32 D_801E9424;
 extern f32 D_801E9428;
 
 s32 func_801E1FF4(s32 arg0, s32 arg1) {
-    f32 pad;
-    f32 sp20;
-    f32 sp1C;
-    f32 x;
-    f32 z;
     f32 scale;
     f32 first;
     f32 middle;
+    f32 x;
+    f32 z;
 
     scale = 0.6f;
     x = D_801E9410 * scale;
@@ -1535,7 +1532,7 @@ s32 func_801E41E4(s32 arg0, s32 arg1) {
         return 6;
     }
     current = func_80034C24(func_801C0F18(3, 5));
-    temp = D_801E95F8[arg0 & 0] * (f32)((current / (1e+06)) / divisor);
+    temp = D_801E95F8[0] * (f32)((current / (1e+06)) / divisor);
     ((func_801E41E4_Struct *)D_8038D8D0)->unk14->unk30->unk4 = temp + (-281.2f);
     ((func_801E41E4_Struct *)D_8038D8D0)->unk14->unk30->unkC = temp + (483.8f);
     return 5;

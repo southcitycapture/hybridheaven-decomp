@@ -1,5 +1,7 @@
-#include "context.h"
+#include "common.h"
+#include "common.h"
 extern s8 D_8025C704;
+extern s32 D_8025C708;
 typedef struct func_80247420_StructInner {
     u8 pad0[0x78];
     s16 unk78;
@@ -11,6 +13,16 @@ typedef struct func_80247420_Struct {
     func_80247420_StructInner *unk5C;
 } func_80247420_Struct;
 void func_80247420(func_80247420_Struct *arg0, s32 arg1);
+typedef struct func_80246E60_StructGlobal {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} func_80246E60_StructGlobal;
+extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
+extern void func_800058DC(void *, void *);
+extern s32 func_80010550();
+extern s32 func_80244AB0();
+extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct func_802472C8_StructB {
     u8 pad0[0x30];
     f32 f[6];
@@ -35,7 +47,6 @@ extern u8 D_8025C22C[];
 
 void func_802472C8(func_802472C8_StructO *arg0, s32 arg1) {
     func_802472C8_StructT *sp5C;
-    func_802472C8_StructB *v;
 
     sp5C = arg0->unk5C;
     if (func_80244AB0() == 0) {

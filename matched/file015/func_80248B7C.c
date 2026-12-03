@@ -1,4 +1,5 @@
 #include "common.h"
+#include "common.h"
 struct func_8024A434_Sub {
     u8 pad[0x40];
     f32 unk40;
@@ -62,11 +63,10 @@ void func_80248E18(void *arg0, s32 arg1);
 
 union func_80248B7C_U { f32 f; s32 w; struct { s16 x, y; } h; };
 struct func_80248B7C_Struct {
-    union func_80248B7C_U a, b, c, d, e, g, h;
+    union func_80248B7C_U a, b, c, d, e, g, h, i;
 };
 
 void func_80248B7C(struct func_802486B4_Arg *arg0, s32 arg1) {
-    s32 pad;
     struct func_80248B7C_Struct s;
 #define gv ((struct func_802486B4_Struct *)&D_801BBBF0)
     s32 t;

@@ -1,4 +1,16 @@
-#include "context.h"
+#include "common.h"
+extern void func_800058DC();
+extern void func_801C2F0C(s32, void *);
+struct func_80253824_StructInner {
+    u8 pad[0x22];
+    u8 unk22;
+};
+struct func_80253824_Struct {
+    s32 pad0;
+    struct func_80253824_StructInner *unk4;
+};
+void func_80253824(s32 arg0, struct func_80253824_Struct *arg1);
+
 
 typedef struct func_80253680_StructInner {
     u8 pad0[4];
@@ -26,17 +38,14 @@ extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32
 extern void func_801FBB20(void);
 
 void func_80253680(func_80253680_StructArg *arg0, s32 arg1) {
-    f32 cosine;
+    s32 result;
     f32 sine;
-    f64 offset;
-    f32 x, y, z;
-    func_80253680_StructInner *p;
-    func_80253680_StructInner *q;
 
     sine = func_8001EAD0(D_801BBCD0->inner->angle);
-    if (D_801C3DC8(arg0, D_801BBCD0->inner->x - sine * 40.0, D_801BBCD0->inner->y + 20.0f,
+    result = D_801C3DC8(arg0, D_801BBCD0->inner->x - sine * 40.0, D_801BBCD0->inner->y + 20.0f,
             D_801BBCD0->inner->z - func_8001EB64(D_801BBCD0->inner->angle) * 40.0,
-            D_801BBCD0->inner->x, D_801BBCD0->inner->y + 17.0f, D_801BBCD0->inner->z, D_8025D83C, 35.0f) == 0) {
+            D_801BBCD0->inner->x, D_801BBCD0->inner->y + 17.0f, D_801BBCD0->inner->z, D_8025D83C, 35.0f);
+    if (result == 0) {
         func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10transdemo.c", 0x485, arg0, 2, 1, 0.0f,
             D_801BBCD8->inner->a, D_801BBCD8->inner->b, D_801BBCD8->inner->c, 0.0f,
             D_801BBCD8->inner->d, D_801BBCD8->inner->e, D_801BBCD8->inner->f, 0.0f, 35.0f, -1, -1);

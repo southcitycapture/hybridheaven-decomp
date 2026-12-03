@@ -47,10 +47,8 @@ struct func_801E7324_StructLeaf {
 
 s32 func_801E7324(s32 arg0, s32 arg1) {
     f64 t;
-    f32 s;
     f64 e;
     f64 d;
-    struct func_801E7324_StructLeaf *p;
 
     if (func_801C0B8C(0x01C83CE0) != 0) {
         func_8038BD50(D_801FC0D8, 29.0f, -11.5f);

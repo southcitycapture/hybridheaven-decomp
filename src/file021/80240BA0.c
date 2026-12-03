@@ -1056,12 +1056,43 @@ extern func_80241D58_Struct_Arg0 *D_801BCCC0;
 
 extern void func_80241DEC();
 
+#define D_801BCCC0 D_801BCCC0__func_80241D58
+#define func_80241D58_Struct_Arg0 func_80241D58_Struct_Arg0__func_80241D58
+#define func_80241D58_Struct_Arg1 func_80241D58_Struct_Arg1__func_80241D58
+#define func_80241D58_Struct_Inner func_80241D58_Struct_Inner__func_80241D58
+#define func_80241D58_Struct_Obj func_80241D58_Struct_Obj__func_80241D58
+#define func_80241DEC func_80241DEC__func_80241D58
+/* context.h does not compile without this function's Arg0 typedef (used by func_80241DEC's prototype) */
+
+typedef struct func_80241D58_Struct_Inner {
+    u8 pad0[0x18];
+    f32 unk18;
+    u8 pad1[4];
+    f32 unk20;
+} func_80241D58_Struct_Inner;
+
+typedef struct func_80241D58_Struct_Obj {
+    u8 pad0[0x30];
+    func_80241D58_Struct_Inner *unk30;
+} func_80241D58_Struct_Obj;
+
+typedef struct func_80241D58_Struct_Arg1 {
+    u8 pad0[0x14];
+    func_80241D58_Struct_Obj *unk14;
+} func_80241D58_Struct_Arg1;
+
+typedef struct func_80241D58_Struct_Arg0 {
+    u8 pad0[0x92];
+    u16 unk92;
+} func_80241D58_Struct_Arg0;
+
+extern func_80241D58_Struct_Arg0 *D_801BCCC0;
+extern void func_80241DEC();
+
 void func_80241D58(func_80241D58_Struct_Arg0 *arg0, func_80241D58_Struct_Arg1 *arg1) {
     s32 temp_v0;
     f64 temp_f0;
     func_80241D58_Struct_Inner *temp_v0_2;
-    func_80241D58_Struct_Inner *temp_v0_3;
-    func_80241D58_Struct_Arg0 *temp_v0_4;
 
     temp_v0 = arg0->unk92;
     arg0->unk92 = (u16) (temp_v0 - 1);
@@ -1077,6 +1108,12 @@ void func_80241D58(func_80241D58_Struct_Arg0 *arg0, func_80241D58_Struct_Arg1 *a
     func_800058DC(arg0, (void *) func_80241DEC);
     arg0->unk92 = 0;
 }
+#undef D_801BCCC0
+#undef func_80241D58_Struct_Arg0
+#undef func_80241D58_Struct_Arg1
+#undef func_80241D58_Struct_Inner
+#undef func_80241D58_Struct_Obj
+#undef func_80241DEC
 
 #define func_80241D58_Struct_Arg0 func_80241D58_Struct_Arg0__func_80241DEC
 #define func_80241F00 func_80241F00__func_80241DEC

@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_801CFD70;
 extern void (*D_801CCB04)(void *, s32, u8);
 
@@ -28,20 +29,20 @@ void func_801C9678(func_801C9678_Struct *arg0, s32 arg1)
     u8 *a;
     u8 *b;
     u8 buf[3];
-    s32 new_var;
+    u8 i;
 
     a = D_801CD0A0[arg0->unk90].unk0;
     b = D_801CD0A0[arg0->unk90].unk4;
     buf[0] = (u32) (arg0->unk9C * ((f32) arg0->unk94));
     buf[1] = (u32) (arg0->unk9C * ((f32) arg0->unk96));
     buf[2] = (u32) (arg0->unk9C * ((f32) arg0->unk98));
-    new_var = 0;
+    i = 0;
     do {
-        u8 v = buf[new_var];
-        b[new_var] = v;
-        *(a + new_var) = v;
-        new_var = (new_var + 1) & 0xFF;
-    } while (new_var < 3);
+        u8 v = buf[i];
+        *(b + i) = v;
+        *(a + i) = v;
+        i++;
+    } while (i < 3);
     arg0->unk9C = arg0->unk9C - D_801CF3E0;
     if (arg0->unk9C < 0.0f) {
         *((&D_801CFD70) + arg0->unk90) = 0;

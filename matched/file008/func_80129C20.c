@@ -1,6 +1,4 @@
 #include "common.h"
-void func_80005700();
-void func_8001F74C();
 typedef struct {
     u8 pad0[0x30];
     s32 flags;
@@ -31,6 +29,8 @@ typedef struct {
     u8 uA8; u8 uA9; u8 uAA; u8 uAB; u8 uAC; u8 uAD; u8 uAE;
 } func_80129FB8_Obj;
 
+void func_80005700();
+void func_8001F74C();
 
 typedef struct { s32 w0, w4, w8, wC; } func_80129C20_StructInit;
 typedef struct {
@@ -64,7 +64,7 @@ void func_80129C20(func_80129FB8_Obj *arg0, func_80129C20_StructOuter **arg1)
     index = arg0->u90;
     init = D_80164F40;
     table = &D_80175D98[index];
-    init.w4 = D_80175D98[index].w10;
+    init.w4 = table->w10;
     if (func_80005E44(arg0, &init) == 0) {
         func_80005700(arg0);
         return;

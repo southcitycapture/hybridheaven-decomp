@@ -28,7 +28,7 @@ extern void func_8012FE50(s32, u16, u8, s32, s32);
 
 void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
     s32 flag;
-    u8 bits;
+    u8 enabled;
     u8 mode;
     s32 (*callback)(func_8014CE54_Struct *, s32);
     func_8014C2B0_Struct_Table *table;
@@ -36,8 +36,6 @@ void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
     func_8014CE54_Struct_Pos *pos;
     void (*callback2)(func_8014C2B0_Struct *, func_8014C2B0_Struct_Obj **);
     s32 action;
-    s32 enabled;
-    s32 old;
 
     callback = D_80182104[D_80182950[arg0->unk90].unk0];
     flag = 0;

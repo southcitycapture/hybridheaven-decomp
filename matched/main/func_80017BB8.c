@@ -16,24 +16,15 @@ typedef struct func_8001800C_Struct {
     u8 pad10[0x16];
 } func_8001800C_Struct;
 extern func_8001800C_Struct D_8008EC18[];
-extern u8 D_8008ED28[];
 extern s32 D_8008EE78;
 extern s32 D_8008EE7C;
 extern u8 D_8008EE81;
-extern s16 D_8008EE98;
 extern s32 func_800058DC(s32, void *);
 s32 func_8001800C(u32 arg0);
 void func_800183D0(u32 arg0);
 void func_80018518(u32 arg0);
 s32 func_80018684(u32 arg0);
 s32 func_800189BC(u32 arg0);
-extern void func_80018C9C(u8);
-void func_8001922C(s32 arg0, s32 arg1);
-void func_800192F4(s32 arg0, s32 arg1);
-void func_80019410(s32 arg0, s32 arg1);
-void func_80019E0C(s32 arg0, s32 arg1);
-void func_8001A01C(s32 arg0, s32 arg1);
-
 
 typedef struct func_80017BB8_Struct {
     u8 unk0;
@@ -48,14 +39,21 @@ typedef struct func_80017BB8_Struct {
 extern func_80017BB8_Struct *D_8008EE84;
 extern u16 D_8008EBF2;
 extern s16 D_801BBF3E;
-extern void func_80019460(s32, s32);
-extern void func_80019898(s32, s32);
+extern s16 D_8008EE98;
+extern u8 D_8008ED28[];
+void func_8001922C(s32 arg0, s32 arg1);
+void func_800192F4(s32 arg0, s32 arg1);
+void func_80019410(s32 arg0, s32 arg1);
+void func_80019460(s32 arg0, s32 arg1);
+void func_80019898(s32 arg0, s32 arg1);
+void func_80019E0C(s32 arg0, s32 arg1);
+void func_8001A01C(s32 arg0, s32 arg1);
+extern void func_80018C9C(u8);
 
 void func_80017BB8(s32 arg0, s32 arg1)
 {
-    func_8001800C_Struct *entry;
-    s32 active;
     s32 done;
+    s32 active;
     u32 op;
     u32 value;
 

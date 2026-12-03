@@ -1,4 +1,6 @@
-#include "context.h"
+#include "common.h"
+#include "common.h"
+extern u16 func_8000FD0C(u32 **, u16, void *, u16 *, u32);
 
 typedef struct func_80010454_StructVec {
     s32 x, y, z;
@@ -16,11 +18,10 @@ extern u16 D_80063DF0[];
 extern func_80010454_StructVec D_801BC028;
 
 u16 func_80010454(u32 **arg0, func_80010454_StructArg *arg1, u32 arg2) {
-    s32 prev;
+    s32 value;
     u16 first;
     u16 count;
     u16 i;
-    u16 value;
 
     count = func_8000FD0C(arg0, arg1->unkC, D_800631F0, D_80063DF0, arg2);
     if (count == 0xFFFF) {

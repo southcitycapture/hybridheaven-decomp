@@ -1,5 +1,15 @@
-#include "context.h"
-
+#include "common.h"
+extern u8 D_80181ABC[];
+extern u8 D_80181ABD[];
+extern s32 D_80181D5C;
+extern s32 D_80181D60;
+extern u8 D_801BBBF0[];
+typedef struct func_80148270_Struct {
+    u8 pad[0x90];
+    s8 unk90;
+    s8 unk91;
+} func_80148270_Struct;
+s32 func_80148270(func_80148270_Struct *arg0);
 typedef struct func_80148500_Struct {
     u8 pad0[0x90];
     s8 unk90;
@@ -9,6 +19,7 @@ typedef struct func_80148500_Struct {
     u8 pad9C[4];
     s16 unkA0;
 } func_80148500_Struct;
+
 
 typedef struct func_80148500_Rec {
     u8 pad0[2];
@@ -32,7 +43,6 @@ struct func_80148500_Inner {
 typedef struct func_80148500_Blk {
     u8 pad[0x44C];
 } func_80148500_Blk;
-
 extern u8 func_8013D4A0(u8, s32);
 extern s32 func_80147E34(void *, u16, u8, f32, f32, f32, s32);
 
@@ -40,7 +50,6 @@ void func_80148500(func_80148500_Struct *arg0) {
     void *cur;
     u8 sp33;
     s32 var_v0;
-    func_80148500_Rec *r;
     s16 h;
 
     cur = arg0->unk98;

@@ -34,15 +34,21 @@ def body_of(text):
     return text[m.end():i - 1]
 
 
+# a typedef name as a declaration's type (`Vec3f pos;`, `OSMesg msg;`): any identifier that is not a keyword
+NOT_TYPE = r'(?:return|goto|case|default|break|continue|else|do|sizeof|typedef|extern|register|volatile|const|static|struct|union|enum|if|while|for|switch|signed|unsigned)'
+TYPEDEF = r'(?!%s\b)[A-Za-z_]\w*\b' % NOT_TYPE
+
+
 def unused_locals(body):
-    """locals declared at the top of a block (`T name;`, `T name[N];`) that are never used again, or only written"""
+    """locals declared at the top of a block (`T name;`, `T name[N];`) that are never used again, or only written.
+    12-03 (Fable audit): T may be a typedef name too; until then `Vec3f pad;` passed every rule."""
     out = []
     # 11-28 (Fable re-baseline): look behind for the delimiter; consuming it skipped every second adjacent declaration
-    for m in re.finditer(r'(?:^|(?<=[;{}]))\s*(?:const\s+|static\s+)?(?:struct\s+\w+\s*\**|%s\s*\**)\s*(\w+)\s*(\[[^\]]*\])?\s*;' % TYPE, body):
-        name = m.group(1)
+    for m in re.finditer(r'(?:^|(?<=[;{}]))\s*(?:const\s+|static\s+)?(?:struct\s+\w+\s*\**|%s\s*\**|(?P<td>%s)\s*\**)\s*([A-Za-z_]\w*)\s*(\[[^\]]*\])?\s*;' % (TYPE, TYPEDEF), body):
+        name = m.group(2)
         if name in ('void',): continue
         # a member inside a struct/union body declared in the function is not a local
-        depth, j = 0, m.start(1)
+        depth, j = 0, m.start(2)
         while j > 0:
             j -= 1
             if body[j] == '}': depth += 1
@@ -51,8 +57,18 @@ def unused_locals(body):
                 depth -= 1
         if j > 0 and re.search(r'\b(?:struct|union)\s*\w*\s*$', body[:j]): continue
         rest = body[m.end():]
-        uses = re.findall(r'(?<![\w.>])%s\b(\s*(?:\[[^\]]*\]\s*)*)(\s*[-+*/%%&|^]?=(?!=))?' % re.escape(name), rest)
+        is_ptr = '*' in m.group(0)[:m.start(2) - m.start()]
+        uses = []
+        for u in re.finditer(r'(?<![\w.>])%s\b(\s*(?:\[[^\]]*\]\s*)*)(\s*[-+*/%%&|^]?=(?!=))?' % re.escape(name), rest):
+            pre = rest[:u.start()].rstrip()
+            # 12-03 (Fable audit): `*p = x`, `*(T *)p = x`, and `p[i] = x` on a declared pointer store THROUGH the
+            # local, which reads it; they were counted as "only assigned" (7 false positives)
+            deref = pre.endswith('*') or re.search(r'\*\s*\((?:[^()]|\([^()]*\))*\*\s*\)$', pre)
+            through = bool(deref) or (is_ptr and u.group(1).strip() != '')
+            uses.append((u.group(1), '' if through else (u.group(2) or '')))
         if not uses: out.append(name + (" (never used)"))
+        # a typedef-typed value that is only assigned may be a struct copy, which is code: only its pointers count
+        elif m.group('td') and not is_ptr: continue
         elif all(u[1] and u[1].strip() == '=' for u in uses): out.append(name + " (only assigned)")
     return out
 
@@ -243,8 +259,12 @@ def expand(text, macros, limit=64):
             out.append(one(rep, hide | {name}))
             i = j + 1
         return ''.join(out)
+    # 12-03 (Fable audit): the rescan must not expand a self-named macro again (`#define f(a) f((void *)(a))`): its
+    # first expansion is final by C's rule, and re-expanding it nested the cast once per pass (an invented cast chain)
+    selfref = frozenset(n for n, (_, b) in macros.items() if re.search(r'\b%s\b' % re.escape(n), b))
+    text, hide = one(text, frozenset()), selfref
     for _ in range(limit):
-        new = one(text, frozenset())
+        new = one(text, hide)
         if new == text: break
         text = new
     return text
@@ -270,6 +290,9 @@ def hits(text, whole_body=None, macros=None, decls=""):
     if macros:
         eb = strip(expand(b, macros))
         if eb != b:
+            # 12-03 (Fable audit): a local the expanded body uses (`#define X(p) ((p)->a)`, `X(q)`) is used
+            still = set(unused_locals(eb))
+            out = [x for x in out if x[0] != "unused-local" or x[2] in still]
             have = {(r, d) for r, _, d in out}
             for r, k, d in _rules(eb):
                 if k == "hard" and r in THROUGH_MACROS and (r, d) not in have: add(r, k, d + " (through a macro)")
@@ -297,6 +320,21 @@ def _rules(b):
         nm = m.group(1); rest = b[m.end():]
         uses = re.findall(r'(?<![\w.>])%s\b(\s*\[\s*\w*\s*\])?' % re.escape(nm), rest)
         if uses and all(u.replace(' ', '') == '[0]' for u in uses): add("array-of-one", "hard", nm + "[1]")
+    # 12-03 (Fable audit): the same with a bigger array (`s32 buf[4];` and only ever buf[0]): a stack slot, not an array
+    for m in re.finditer(r'(?:^|(?<=[;{}]))\s*(?:struct\s+\w+\s*\**|%s\s*\**|%s\s*\**)\s*([A-Za-z_]\w*)\s*\[\s*(\w+)\s*\]\s*;' % (TYPE, TYPEDEF), b):
+        nm = m.group(1); rest = b[m.end():]
+        if m.group(2) in ('1', '0x1'): continue
+        uses = re.findall(r'(?<![\w.>])%s\b(\s*\[\s*\w*\s*\])?' % re.escape(nm), rest)
+        if uses and all(u.replace(' ', '') == '[0]' for u in uses): add("array-first-only", "hard", "%s[%s]" % (nm, m.group(2)))
+    # 12-03 (Fable audit): `(void)expr;` with no call, assignment or ++/-- in it computes nothing anyone sees
+    for m in re.finditer(r'(?:^|(?<=[;{}]))\s*\(\s*void\s*\)\s*([^;{}]*);', b):
+        e = m.group(1)
+        if re.search(r'\w\s*\(|\)\s*\(|\+\+|--|(?<![=!<>])=(?!=)', e): continue
+        # a lone literal or global symbol (`(void)"...";` for a dropped debug print, `(void)0.02f;`, `(void)jtbl_X;`)
+        # places data, not code: counted soft until ruled on
+        if re.fullmatch(r'\s*(?:""|[-+]?(?:0[xX][0-9A-Fa-f]+|\d+\.?\d*(?:[eE][-+]?\d+)?)[fFuUlL]*|(?:jtbl|D|func)_[0-9A-Fa-f]{8}\w*)\s*', e):
+            add("void-data", "soft", ' '.join(m.group(0).split())[:60]); continue
+        add("void-discard", "hard", ' '.join(m.group(0).split())[:60])
     for m in re.finditer(r'(?:^|[;{}])\s*\{\s*\}', b): add("empty-block", "hard", "{ }")
     lines = b.split('\n')
     for i, l in enumerate(lines):
@@ -316,7 +354,11 @@ def _rules(b):
     for m in re.finditer(r'(?<![\w\])\s])\(\s*0\s*,', b): add("comma-zero", "hard", m.group(0))
     for m in re.finditer(r'\bvolatile\b', b):
         # hardware register access is legitimate: (volatile u32 *)0xA4xxxxxx / PHYS_TO_K1(...)
-        if re.match(r'\s*\w+\s*\*\s*\)\s*(?:\(\s*)?(?:0x[AaBb]|PHYS_TO_K1|K0_TO_K1)', b[m.end():]): continue
+        # 12-03 (Fable audit): the whole cast operand counts (`(volatile u32 *)(a)` after a macro expands, `(x | 0xA0000000)`)
+        c = re.match(r'\s*\w+\s*\*\s*\)\s*', b[m.end():])
+        if c:
+            k = m.end() + c.end(); e = _operand_end(b, k)
+            if e > 0 and re.search(r'\b0x[AaBb][0-9A-Fa-f]{7}(?![0-9A-Fa-f])|\b(?:PHYS_TO_K1|K0_TO_K1|OS_PHYSICAL_TO_K1)\b', b[k:e]): continue
         add("volatile-local", "hard", "volatile")
     for m in re.finditer(r'\bregister\b', b): add("register", "hard", "register")
     for m in re.finditer(r'\((\s*%s\s*\**\s*)\)\s*\(\1\)' % TYPE, b): add("same-cast", "hard", m.group(0))

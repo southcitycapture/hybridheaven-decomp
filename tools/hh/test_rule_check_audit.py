@@ -1,0 +1,134 @@
+"""12-03 (Fable's trick audit of the 114 flagged registered functions): four false-positive fixes and three new hard
+rules for gaps the audit found."""
+import os, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rule_check as RC
+
+
+def hard(body, macros=None):
+    return [(h[0], h[2]) for h in RC.hits('', whole_body=body, macros=macros) if h[1] == 'hard']
+
+
+def rules(body, macros=None, kind='hard'):
+    return [h[0] for h in RC.hits('', whole_body=body, macros=macros) if h[1] == kind]
+
+
+def fhard(text, fn='func_80000040'):
+    return [h[0] for h in RC.function_hits(text, fn) if h[1] == 'hard']
+
+
+class StoreThroughIsUse(unittest.TestCase):
+    def test_deref_store(self):
+        self.assertEqual(hard("{\n    s32 *p;\n    p = D_80001000;\n    *p = 1;\n}"), [])
+
+    def test_cast_deref_store(self):
+        self.assertEqual(hard("{\n    void *p;\n    p = D_80001000;\n    *(s32 *)p = 1;\n}"), [])
+
+    def test_index_store_on_pointer(self):
+        self.assertEqual(hard("{\n    s32 *p;\n    p = a->b;\n    p[a->i] = 2;\n}"), [])
+
+    def test_index_store_on_array_is_still_only_assigned(self):
+        self.assertIn(("unused-local", "buf (only assigned)"), hard("{\n    s32 buf[4];\n    buf[1] = 2;\n}"))
+
+    def test_plain_dead_store_still_flagged(self):
+        self.assertIn(("unused-local", "x (only assigned)"), hard("{\n    s32 x;\n    x = f();\n}"))
+
+
+class UseThroughMacro(unittest.TestCase):
+    def test_local_used_inside_macro(self):
+        m = {"GETARG": (["T"], "(*(T *)((ap = (u8 *)(((u32)ap + 3) & ~3) + 4) - 4))")}
+        body = "{\n    u8 *ap;\n    s32 v;\n    ap = (u8 *)(&a + 1);\n    v = GETARG(s32);\n    return v;\n}"
+        self.assertNotIn("unused-local", rules(body, m))
+        self.assertIn("unused-local", rules(body))           # without the macro text the read is invisible
+
+    def test_unused_pad_with_macros_still_flagged(self):
+        m = {"Z": (None, "0")}
+        self.assertIn(("unused-local", "pad (never used)"), hard("{\n    s32 pad;\n    return Z;\n}", m))
+
+
+class VolatileHardware(unittest.TestCase):
+    def test_macro_with_hw_address(self):
+        m = {"R": (["a"], "(*(volatile s32 *)(a))")}
+        self.assertEqual(hard("{\n    D_1 = R(0xA4600014);\n}", m), [])
+
+    def test_or_kseg1(self):
+        self.assertEqual(hard("{\n    v = *(volatile u32 *)((u32)D_800CD6F0.unkC | 0xA0000000);\n}"), [])
+
+    def test_literal_and_phys(self):
+        self.assertEqual(hard("{\n    v = *(volatile u32 *)0xA4600010;\n    w = *(volatile u32 *)PHYS_TO_K1(x);\n}"), [])
+
+    def test_volatile_local_still_hard(self):
+        self.assertIn("volatile-local", rules("{\n    volatile s32 x;\n    x = 1;\n    return x;\n}"))
+
+    def test_volatile_cast_of_ram_pointer_still_hard(self):
+        self.assertIn("volatile-local", rules("{\n    return *(volatile s32 *)(p + 0x10);\n}"))
+
+
+class ExpandSelfNamed(unittest.TestCase):
+    def test_self_named_macro_expands_once(self):
+        m = {"f": (["a"], "f((void *)(a))")}
+        self.assertEqual(RC.expand("f(x);", m).count("(void *)"), 1)
+
+    def test_no_invented_cast_chain(self):
+        t = "#define f(a) f((void *)(a))\nvoid func_80000040(void *p) {\n    f(p);\n}\n"
+        self.assertNotIn("cast-chain", fhard(t))
+
+    def test_object_macro_to_function_macro_still_rescanned(self):
+        m = {"G": (["a"], "((a) + 1)"), "F": (None, "G")}
+        e = RC.expand("F(x)", m).replace(" ", ""); self.assertIn("+1", e); self.assertNotIn("G", e)
+
+
+class TypedefLocals(unittest.TestCase):
+    def test_typedef_never_used(self):
+        self.assertIn(("unused-local", "pos (never used)"), hard("{\n    Vec3f pos;\n    f();\n}"))
+
+    def test_typedef_pointer_only_assigned(self):
+        self.assertIn(("unused-local", "p (only assigned)"), hard("{\n    Actor *p;\n    p = D_1;\n    f();\n}"))
+
+    def test_typedef_struct_copy_not_flagged(self):
+        self.assertEqual(hard("{\n    Vec v;\n    v = D_1;\n    f();\n}"), [])
+
+    def test_typedef_used(self):
+        self.assertEqual(hard("{\n    Vec3f pos;\n    f(&pos);\n}"), [])
+
+    def test_keywords_are_not_types(self):
+        self.assertEqual(hard("{\n    if (a) goto out;\n    return b;\nout:\n    return c;\n}"), [])
+
+    def test_name_not_split_from_identifier(self):
+        self.assertEqual(hard("{\n    struct { s32 a[3]; } sp28;\n    f(&sp28);\n}"), [])
+
+
+class ArrayFirstOnly(unittest.TestCase):
+    def test_only_first_element(self):
+        self.assertIn(("array-first-only", "sp1C[3]"), hard("{\n    f32 sp1C[3];\n    sp1C[0] = f();\n    g(sp1C[0]);\n}"))
+
+    def test_real_array(self):
+        self.assertNotIn("array-first-only", rules("{\n    f32 v[3];\n    v[0] = 1;\n    v[2] = 2;\n    g(v);\n}"))
+
+    def test_one_element_is_array_of_one(self):
+        r = rules("{\n    s32 a[1];\n    a[0] = 1;\n    g(a[0]);\n}")
+        self.assertIn("array-of-one", r); self.assertNotIn("array-first-only", r)
+
+
+class VoidDiscard(unittest.TestCase):
+    def test_address_of_param(self):
+        self.assertIn("void-discard", rules("{\n    (void)&arg4;\n    f();\n}"))
+
+    def test_dead_expression(self):
+        self.assertIn("void-discard", rules("{\n    (void)((p->e < 0x80) ? p->b + 3 : -p->c);\n}"))
+        self.assertIn("void-discard", rules("{\n    (void)(!arg0 && !arg0);\n}"))
+
+    def test_call_and_assignment_are_not(self):
+        self.assertNotIn("void-discard", rules("{\n    (void)f(x);\n    (void)(y = g());\n    (void)i++;\n}"))
+
+    def test_data_placement_is_soft(self):
+        body = "{\n    (void)\"abc\";\n    (void) 0.02f;\n    (void)jtbl_80188048;\n}"
+        self.assertNotIn("void-discard", rules(body))
+        self.assertEqual(rules(body, kind='soft').count("void-data"), 3)
+
+    def test_cast_in_expression_is_not_a_statement(self):
+        self.assertNotIn("void-discard", rules("{\n    x = (void *)p;\n    f((void)0);\n}"))
+
+
+if __name__ == "__main__":
+    unittest.main()

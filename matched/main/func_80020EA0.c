@@ -1,4 +1,7 @@
-#include "context.h"
+#include "common.h"
+extern u8 D_800CBDAC[];
+extern u32 D_801B5520;
+
 
 typedef struct func_80020EA0_Struct {
     u32 value;
@@ -6,7 +9,6 @@ typedef struct func_80020EA0_Struct {
 } func_80020EA0_Struct;
 
 s32 func_80020EA0(s32 arg0) {
-    func_80020EA0_Struct *p;
     s32 i;
 
     if (arg0 == 0) {

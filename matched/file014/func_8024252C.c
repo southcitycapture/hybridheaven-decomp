@@ -1,4 +1,20 @@
-#include "context.h"
+#include "common.h"
+struct func_80241960_StructC {
+    u8 pad0[0xC];
+    f32 unkC;
+};
+struct func_80241960_StructObj {
+    u8 pad0[0x2C];
+    struct func_80241960_StructC *unk2C;
+};
+extern struct func_80241960_StructObj *D_801BBCD0;
+extern void func_800058DC(void *, void *);
+extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void func_801C2F0C(s32, s16 *);
+extern s32 func_801C3044();
+struct func_80242778_StructB { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44; };
+struct func_80242778_StructA { u8 pad[0x2C]; struct func_80242778_StructB *unk2C; };
+
 
 struct func_8024252C_StructB {
     u8 pad0[0x4];
@@ -38,15 +54,14 @@ extern f32 D_8024A5D0;
 #define CD8 ((struct func_8024252C_StructC *)D_801BBCD8)
 
 void func_8024252C(s32 arg0, s32 arg1) {
-    s32 pad;
-    f32 sp50;
-    s32 pad2;
+    f32 sinv;
+    f32 cosv;
 
-    sp50 = func_8001EAD0(CD0->unk2C->unk12);
-    if (D_801C3DC8((void *)arg0,
-            (f64)CD0->unk2C->unk4 - (f64)sp50 * 30.0,
+    cosv = func_8001EAD0(CD0->unk2C->unk12);
+    sinv = func_8001EB64(CD0->unk2C->unk12); if (D_801C3DC8((void *)arg0,
+            (f64)CD0->unk2C->unk4 - (f64)cosv * 30.0,
             CD0->unk2C->unk8 + 20.0f,
-            CD0->unk2C->unkC - (f64)func_8001EB64(CD0->unk2C->unk12) * 30.0,
+            CD0->unk2C->unkC - (f64)sinv * 30.0,
             CD0->unk2C->unk4,
             CD0->unk2C->unk8 + 17.0f,
             CD0->unk2C->unkC, D_8024A5D0, 35.0f) == 0) {

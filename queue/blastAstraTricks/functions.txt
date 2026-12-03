@@ -1,0 +1,5 @@
+func_80150794 file008
+func_801C8E84 file009
+func_80358C6C file057
+func_8035EF60 file057
+func_80030DC0 main

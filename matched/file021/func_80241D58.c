@@ -1,5 +1,6 @@
-#include "context.h"
-/* starting point: func_80241484 (file022), whose assembly is 100% the same as this function's */
+#include "common.h"
+#include "common.h"
+/* context.h does not compile without this function's Arg0 typedef (used by func_80241DEC's prototype) */
 extern void func_800058DC(void *, void *);
 
 typedef struct func_80241D58_Struct_Inner {
@@ -32,8 +33,6 @@ void func_80241D58(func_80241D58_Struct_Arg0 *arg0, func_80241D58_Struct_Arg1 *a
     s32 temp_v0;
     f64 temp_f0;
     func_80241D58_Struct_Inner *temp_v0_2;
-    func_80241D58_Struct_Inner *temp_v0_3;
-    func_80241D58_Struct_Arg0 *temp_v0_4;
 
     temp_v0 = arg0->unk92;
     arg0->unk92 = (u16) (temp_v0 - 1);

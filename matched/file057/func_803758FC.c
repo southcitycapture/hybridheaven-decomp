@@ -35,6 +35,8 @@ typedef struct func_803762CC_Struct {
 } func_803762CC_Struct;
 void func_803762CC(func_803762CC_Struct *arg0, s32 arg1);
 
+#define DPRINT(args)
+
 
 typedef struct func_803758FC_StructMaterial { u8 pad[0x34]; s32 unk34; } func_803758FC_StructMaterial;
 typedef struct func_803758FC_StructNode { u8 pad[0x2C]; func_803758FC_StructMaterial *unk2C; } func_803758FC_StructNode;
@@ -164,7 +166,7 @@ void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
         arg0->unk3B = func_803757E4(b, b2, f);
         func_80147AA8(arg0->unk30, arg0->unk39, arg0->unk3A, arg0->unk3B);
         func_80147AF0(arg0->unk30, D_801BBBF0.unkF23, D_801BBBF0.unkF24, D_801BBBF0.unkF25);
-    if (D_801BBBF0.unkDC) {}
+        if (D_801BBBF0.unkDC) { DPRINT((D_801BBBF0.unkDC)); }
         func_80147C28(arg0->unk30, D_801BBBF0.unkF26, D_801BBBF0.unkF27, D_801BBBF0.unkF28);
     }
     if (arg0->unk3C != 0) {
@@ -180,7 +182,7 @@ void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
         arg0->unk3E = func_803757E4(0x40, g2, f);
         arg0->unk3F = func_803757E4(0x40, b2, f);
         func_80147AA8(arg0->unk30 + 2, arg0->unk3D, arg0->unk3E, arg0->unk3F);
-    if (D_801BBBF0.unkF23) {}
+        if (D_801BBBF0.unkF23) { DPRINT((D_801BBBF0.unkF23)); }
         func_80147AF0(arg0->unk30 + 2, D_801BBBF0__b.unkF23, D_801BBBF0__b.unkF24, D_801BBBF0__b.unkF25);
         func_80147C28(arg0->unk30 + 2, D_801BCAE0__a[0x36], D_801BCAE0__b[0x37], D_801BCAE0__c[0x38]);
         if (arg0->unk3C & 1) {
@@ -226,7 +228,7 @@ void func_803758FC(func_803758FC_Struct *arg0, s32 arg1) {
     func_80006214(arg0);
     arg0->unk34 = arg0->unk38;
     arg0->unk35 = arg0->unk39;
-    if (D_801BBBF0.unkDC) {}
+    if (D_801BBBF0.unkDC) { DPRINT((D_801BBBF0.unkDC)); }
     arg0->unk36 = arg0->unk3A;
     arg0->unk37 = arg0->unk3B;
     flags = D_801BCC21;

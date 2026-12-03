@@ -30,9 +30,7 @@ typedef struct func_801E46F0_StructA {
 
 s32 func_801E46F0(s32 arg0, s32 arg1)
 {
-  func_801E46F0_StructE *temp_t0;
-  ;
-  (*((func_801E46F0_StructA **) (func_801DAAF0 + 0x24)))->unk8->unk8->unk24->unk2C->unk12 = 0;
-  func_801CC550(1);
-  return 0x16;
+    (*(func_801E46F0_StructA **)(func_801DAAF0 + 0x24))->unk8->unk8->unk24->unk2C->unk12 = 0;
+    func_801CC550(1);
+    return 0x16;
 }

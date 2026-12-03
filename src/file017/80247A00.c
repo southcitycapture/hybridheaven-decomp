@@ -287,7 +287,6 @@ void func_80248334(void) {
     func_80241910(0.0f, -200.0f, 0.0f);
 }
 
-/* hh-block asm/nonmatchings/file017/80247A00/_ro_func_8024836C.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file017/80247A00/func_8024836C.s","D_8025CA84"]]} */
 /* Readonly diagnostics, formerly _ro_func_8024836C.s. */
 const u8 D_8025CA84[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s07demo.c";
@@ -315,11 +314,47 @@ void func_80248538(s32 arg0, struct func_80248538_Args *arg1);
 extern const u8 D_8025CA84[];
 
 
+#undef func_80248538
+#define D_8025CA84 D_8025CA84__func_8024836C_bc2c902e
+#define func_8024836C_Struct func_8024836C_Struct__func_8024836C_bc2c902e
+#define func_80248538 func_80248538__func_8024836C_bc2c902e
+#define func_80248538_Args func_80248538_Args__func_8024836C_bc2c902e
+#define func_80248538_Node func_80248538_Node__func_8024836C_bc2c902e
+#define func_80248538_Target func_80248538_Target__func_8024836C_bc2c902e
+struct func_80248538_Target {
+    u8 pad[0x4C];
+    u8 unk4C;
+};
+struct func_80248538_Node {
+    u8 pad[0x30];
+    struct func_80248538_Target *unk30;
+};
+struct func_80248538_Args {
+    u8 pad[4];
+    struct func_80248538_Node *unk4;
+    struct func_80248538_Node *unk8;
+    struct func_80248538_Node *unkC;
+};
+
+typedef struct func_8024836C_Struct {
+    u8 pad[0x30];
+    struct func_8024836C_Struct *unk30;
+    u8 pad34[8];
+    u16 unk3C;
+    u8 pad3E[0x4B - 0x3E];
+    u8 unk4B;
+    u8 pad4C[0x92 - 0x4C];
+    u8 unk92;
+} func_8024836C_Struct;
+struct func_80248538_Args;
+void func_80248538(s32 arg0, struct func_80248538_Args *arg1);
+extern u8 D_8025CA84[];
+
+
 void func_8024836C(func_8024836C_Struct *arg0, s32 *arg1) {
     func_8024836C_Struct *v;
     s32 sp50;
     s32 i;
-    s32 k;
 
     sp50 = arg0->unk3C;
     arg0->unk3C = arg0->unk3C + 1;
@@ -353,6 +388,13 @@ void func_8024836C(func_8024836C_Struct *arg0, s32 *arg1) {
         }
     }
 }
+#undef D_8025CA84
+#undef func_8024836C_Struct
+#undef func_80248538
+#undef func_80248538_Args
+#undef func_80248538_Node
+#undef func_80248538_Target
+#define func_80248538 func_80248538__func_8024836C
 #undef func_80248538
 
 

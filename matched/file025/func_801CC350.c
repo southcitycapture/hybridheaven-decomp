@@ -1,17 +1,19 @@
-#include "context.h"
-
+#include "common.h"
+#include "common.h"
 extern void func_800279F0(void *, s32);
 extern void func_801C250C(void *);
 extern void func_801C25B0(void *);
+extern void func_801CC9FC(void);
+extern void func_801CCA44(void);
+extern void func_801CCAB0(void);
+extern s32 D_801DAAC0;
+extern s32 D_801DAAC4;
+extern u8 D_801E0A48[];
+extern u8 D_801E0B38[];
 extern u8 D_801BD980[];
 extern u8 D_801BEB00[];
 
-typedef struct func_801CC350_StructBuffer {
-    u8 pad[0xE0];
-} func_801CC350_StructBuffer;
-
 s32 func_801CC350(void) {
-    func_801CC350_StructBuffer *p;
     s32 i;
     s32 k;
     u8 *entry;

@@ -16,8 +16,15 @@ extern u8 D_8018D6E8[];
 extern s16 D_801BBBF4;
 extern u16 D_801BBC20;
 
+#define func_80131D00_Struct func_80131D00_Struct__func_80131D00
+
+
+struct func_80131D00_Struct {
+    u8 pad[0x3C];
+    u16 unk3C;
+};
+
 void func_80131D00(struct func_80131D00_Struct *arg0, s32 arg1) {
-    u16 var_v0;
 
     if ((D_801BBC20 >> 4) & 1) {
         func_8001B204(0, 0x8C, 0x50, D_8018D6E0);
@@ -33,6 +40,7 @@ void func_80131D00(struct func_80131D00_Struct *arg0, s32 arg1) {
     }
     arg0->unk3C = (u16) (arg0->unk3C + 1);
 }
+#undef func_80131D00_Struct
 
 #define D_80164F40 D_80164F40__func_80131DD0
 #define D_80178C94 D_80178C94__func_80131DD0

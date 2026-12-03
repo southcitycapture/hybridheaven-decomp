@@ -1,10 +1,11 @@
 #include "common.h"
-extern s32 D_80011258(s32, void *);
 extern u8 D_801BBBF0[];
 s32 func_800058DC(void *arg0, void *arg1);
 extern s32 func_80010550(s32, void *);
+extern void func_800113D0(s32, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
+extern s32 func_8001EF38(f32, f32);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
     s32 unk4;
@@ -12,8 +13,40 @@ typedef struct func_801E74DC_Sub {
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
 void func_801E4F60(u16 arg0);
-extern void func_801E5010(void);
+typedef struct func_801E5010_Anim {
+    u32 unk0;
+    u16 unk4;
+    s16 unk6;
+    f32 unk8;
+} func_801E5010_Anim;
+typedef struct func_801E5010_Data {
+    u8 pad[0x1C];
+    func_801E5010_Anim anim;
+} func_801E5010_Data;
+typedef struct func_801E5010_Stick {
+    u16 unk0;
+    u16 unk2;
+    u16 unk4;
+    s16 unk6;
+    s16 unk8;
+} func_801E5010_Stick;
+typedef struct func_801E5010_Arg0 {
+    u8 pad0[0x2C];
+    s32 unk2C;
+    s32 unk30;
+    u8 pad34[0x40 - 0x34];
+    f32 unk40;
+    f32 unk44;
+    f32 unk48;
+    u8 pad4C[0x5C - 0x4C];
+    func_801E5010_Data *unk5C;
+    u8 pad60[0x68 - 0x60];
+    func_801E5010_Stick *unk68;
+} func_801E5010_Arg0;
+void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1);
 
+#undef G
+extern s32 D_80011258(s32, void *);
 
 typedef struct func_801ED2D4_StructPos {
     u8 pad0[4];
@@ -45,7 +78,7 @@ typedef struct func_801ED2D4_StructObj {
     f32 x, y, z;
 } func_801ED2D4_StructObj;
 typedef union func_801ED2D4_StructAnim {
-    struct func_801ED2D4_StructAnimFields {
+    struct {
         s32 unk0;
         s16 unk4;
         u16 unk6;
@@ -59,14 +92,7 @@ typedef struct func_801ED2D4_StructArg {
     u8 pad1[2];
     func_801ED2D4_StructAnim anim;
 } func_801ED2D4_StructArg;
-typedef union func_801ED2D4_StructAddress {
-    u32 address;
-    func_801ED2D4_StructAnim *anim;
-} func_801ED2D4_StructAddress;
-extern void func_800113D0(s32, void *);
-extern s32 func_8001EF38(f32, f32);
 #define G ((func_801ED2D4_StructGlobal *)&D_801BBBF0)
-#define FLAGS(p) (*(u16 *)&(p)->f.unk4 + 0)
 #define FP(p) (&(p)->f.unk6)
 
 void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
@@ -74,8 +100,8 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
     f32 saved[4];
     func_801ED2D4_StructAnim *p;
     func_801ED2D4_StructPos *pos;
-    func_801ED2D4_StructAddress address;
-    f32 trig;
+    f32 sinAngle;
+    f32 cosAngle;
     f32 vec[3];
     s32 result;
     s32 flags;
@@ -152,10 +178,10 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
         p->f.unk8 = (0.4f);
         func_8013A28C(arg1, p->all);
         if (G->mode != 0x2A) {
-            trig = func_8001EAD0(G->obj->pos->angle);
-            G->obj->pos->x = G->obj->pos->x + trig * 5.0;
-            trig = func_8001EB64(G->obj->pos->angle);
-            G->obj->pos->z = G->obj->pos->z + trig * 5.0;
+            sinAngle = func_8001EAD0(G->obj->pos->angle);
+            G->obj->pos->x = G->obj->pos->x + sinAngle * 5.0;
+            cosAngle = func_8001EB64(G->obj->pos->angle);
+            G->obj->pos->z = G->obj->pos->z + cosAngle * 5.0;
         }
         input->flags &= ~0x40;
         input->flags |= 0x80;

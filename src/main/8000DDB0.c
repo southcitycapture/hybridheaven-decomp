@@ -1491,12 +1491,32 @@ typedef struct func_80010454_StructArg {
 extern void func_8000F458(u32 **, void *);
 extern func_80010454_StructVec D_801BC028;
 
+#define D_801BC028 D_801BC028__func_80010454
+#define func_8000F458 func_8000F458__func_80010454
+#define func_8000FD0C func_8000FD0C__func_80010454
+#define func_800101D8 func_800101D8__func_80010454
+#define func_80010454_StructArg func_80010454_StructArg__func_80010454
+#define func_80010454_StructVec func_80010454_StructVec__func_80010454
+extern u16 func_8000FD0C(u32 **, u16, void *, u16 *, u32);
+
+typedef struct func_80010454_StructVec {
+    s32 x, y, z;
+} func_80010454_StructVec;
+typedef struct func_80010454_StructArg {
+    u8 pad[0xC];
+    u16 unkC;
+    u8 padE[0x44 - 0xE];
+    func_80010454_StructVec unk44;
+} func_80010454_StructArg;
+extern u16 func_800101D8(u16, u32 **, u16);
+extern void func_8000F458(u32 **, void *);
+extern func_80010454_StructVec D_801BC028;
+
 u16 func_80010454(u32 **arg0, func_80010454_StructArg *arg1, u32 arg2) {
-    s32 prev;
+    s32 value;
     u16 first;
     u16 count;
     u16 i;
-    u16 value;
 
     count = func_8000FD0C(arg0, arg1->unkC, D_800631F0, D_80063DF0, arg2);
     if (count == 0xFFFF) {
@@ -1514,6 +1534,12 @@ u16 func_80010454(u32 **arg0, func_80010454_StructArg *arg1, u32 arg2) {
     }
     return first;
 }
+#undef D_801BC028
+#undef func_8000F458
+#undef func_8000FD0C
+#undef func_800101D8
+#undef func_80010454_StructArg
+#undef func_80010454_StructVec
 
 
 #define D_801BC028 D_801BC028__func_80010550
@@ -2221,26 +2247,40 @@ typedef struct func_80011198_Struct {
     u8 unk76;
 } func_80011198_Struct;
 
+#define func_80011198_Struct func_80011198_Struct__func_80011198
+#define func_80011198_Struct_Obj func_80011198_Struct_Obj__func_80011198
+#define func_80011198_Struct_Sub func_80011198_Struct_Sub__func_80011198
+
+
+typedef struct func_80011198_Struct_Sub {
+    u8 pad0[0x50];
+    f32 unk50;
+} func_80011198_Struct_Sub;
+
+typedef struct func_80011198_Struct_Obj {
+    u8 pad0[0x2C];
+    func_80011198_Struct_Sub *unk2C;
+} func_80011198_Struct_Obj;
+
+typedef struct func_80011198_Struct {
+    u8 pad0[0xC];
+    u16 unkC;
+    u8 pad1[0x76 - 0xE];
+    u8 unk76;
+} func_80011198_Struct;
+
 void func_80011198(func_80011198_Struct_Obj **arg0, func_80011198_Struct *arg1)
 {
-  s32 var_v0;
-  func_80011198_Struct_Obj **var_v1;
-  func_80011198_Struct_Obj *temp_t7;
-  var_v0 = 0;
-  if (arg1->unkC > 0)
-  {
-    var_v1 = arg0;
-    do
-    {
-      var_v0 += 1;
-      var_v1 += 1;
-      ;
-      var_v1[-1]->unk2C->unk50 = 0.0f;
+    s32 i;
+
+    for (i = 0; i < arg1->unkC; i++) {
+        arg0[i]->unk2C->unk50 = 0.0f;
     }
-    while (var_v0 < arg1->unkC);
-  }
-  arg1->unk76 = 1;
+    arg1->unk76 = 1;
 }
+#undef func_80011198_Struct
+#undef func_80011198_Struct_Obj
+#undef func_80011198_Struct_Sub
 
 
 #define func_8000F2B8 func_8000F2B8__decl1111

@@ -1,7 +1,7 @@
 #include "common.h"
 struct func_8038D660_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
-
 extern struct func_8038D660_StructG D_801BBBF0;
+
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
@@ -85,11 +85,10 @@ extern s32 func_802291FC(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
 
 void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
-    s16 sp36;
-    s16 pad34;
+    s16 angles[2];
     s16 sp32;
     struct func_8038CFF4_StructOut *sp2C;
-    s16 *angle_ptr = &sp36;
+    s16 *angle_ptr = &angles[1];
     struct func_8038CFF4_StructState *var_a1;
     struct func_8038CFF4_StructState *var_t0;
     s16 temp_v0_4;
@@ -98,7 +97,6 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
     s16 temp_v1_3;
     s32 temp_v0_3;
     s32 temp_v1;
-    u32 var_v0;
     u8 temp_v0_2;
     u8 temp_v0_5;
     u32 temp_v0_7;
@@ -168,12 +166,10 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
                             return;
                         }
                         if (temp_v0_5 == 2) {
-                            var_v0 = var_a1->unk30.parts.byte & 3;
-                            if ((var_v0 << 0) == 2U) {
+                            if ((var_a1->unk30.parts.byte & 3) == 2U) {
                                 arg0->unk92 = 3;
-                                var_v0 = var_a1->unk30.parts.byte & 3;
                             }
-                            if (var_v0 == 0) {
+                            if ((var_a1->unk30.parts.byte & 3) == 0) {
                                 arg0->unk92 = 1;
                             }
                         } else {
@@ -191,7 +187,7 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
                             }
                             if (temp_v0_5 == 4) {
                                 temp_v1_2 = (s16) (func_80228C20(arg0) + sp32) & 0x1FFF;
-                                sp36 = temp_v1_2;
+                                angles[1] = temp_v1_2;
                                 trig_value = -func_8001EB64(temp_v1_2) * 80.0f;
                                 arg0 = (struct func_8038CFF4_StructArg *)(s32)*angle_ptr;
                                 sp2C->unk6 = (s16) (s32) trig_value;

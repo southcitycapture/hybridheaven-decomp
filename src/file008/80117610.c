@@ -441,33 +441,69 @@ extern struct func_8011913C_Struct1 *D_801BBCD0;
 extern void func_800058DC();
 extern void func_80118768();
 
+#undef func_80118768
+#define D_801BBCD0 D_801BBCD0__func_80118500_e669883c
+#define D_801BBCD8 D_801BBCD8__func_80118500_e669883c
+#define func_80117DA0 func_80117DA0__func_80118500_e669883c
+#define func_801182F4 func_801182F4__func_80118500_e669883c
+#define func_80118500_StructA func_80118500_StructA__func_80118500_e669883c
+#define func_80118500_StructB func_80118500_StructB__func_80118500_e669883c
+#define func_80118768 func_80118768__func_80118500_e669883c
+
+typedef struct func_80118500_StructB {
+    u8 pad0[0x12];
+    s16 unk12;
+    u8 pad14[0x1C - 0x14];
+    f32 unk1C;
+    u8 pad20[0x30 - 0x20];
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+    f32 unk3C;
+    f32 unk40;
+    f32 unk44;
+} func_80118500_StructB;
+typedef struct func_80118500_StructA {
+    u8 pad0[0x2C];
+    func_80118500_StructB *unk2C;
+} func_80118500_StructA;
+extern func_80118500_StructA *D_801BBCD0;
+extern func_80118500_StructA *D_801BBCD8;
+extern void func_801182F4(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7);
+extern s32 func_80117DA0();
+extern void func_80118768();
+
 void func_80118500(s32 arg0, s32 arg1) {
     f32 sp8C, sp88, sp84, sp80, sp7C, sp78, sp74, sp70, sp6C, sp68, sp64, sp60;
     func_80118500_StructB *v;
 
-    *(s16 *)D_801BBB90 = (s16)(0x800 - ((func_80118500_StructA *)D_801BBCD0)->unk2C->unk12) & 0x1FFF;
+    *(s16 *)D_801BBB90 = (s16)(0x800 - D_801BBCD0->unk2C->unk12) & 0x1FFF;
     *(s16 *)D_801BBB92 = 0;
-    func_801182F4(*(s16 *)D_801BBB90, *(s16 *)D_801BBB92,&sp74, &sp70, &sp6C, &sp68, &sp64, &sp60);
-    v = ((func_80118500_StructA *)D_801BBCD8)->unk2C;
+    func_801182F4(*(s16 *)D_801BBB90, *(s16 *)D_801BBB92, &sp74, &sp70, &sp6C, &sp68, &sp64, &sp60);
+    v = D_801BBCD8->unk2C;
     sp8C = v->unk30 + (sp74 - v->unk30) * 0.25;
     sp88 = v->unk34 + (sp70 - v->unk34) * 0.25;
     sp84 = v->unk38 + (sp6C - v->unk38) * 0.25;
     sp80 = v->unk3C + (sp68 - v->unk3C) * 0.25;
     sp7C = v->unk40 + (sp64 - v->unk40) * 0.25;
-    {
-        volatile f32 sp58;
-        sp58 = v->unk44;
-        sp78 = sp58 + (sp60 - sp58) * 0.25;
-    }
+    sp78 = v->unk44 + (sp60 - v->unk44) * 0.25;
     func_8011AAF4(D_80189650, 0x1AD, arg0, 0, 1, 0.0f, sp8C, sp88, sp84, 0.0f, sp80, sp7C, sp78, 0.0f, v->unk1C, -1, -1);
     if (func_80117DA0(arg0, arg1) == 0) {
-        *(s16 *)D_801BBB90 = (s16)(0x800 - ((func_80118500_StructA *)D_801BBCD0)->unk2C->unk12) & 0x1FFF;
+        *(s16 *)D_801BBB90 = (s16)(0x800 - D_801BBCD0->unk2C->unk12) & 0x1FFF;
         *(s16 *)D_801BBB92 = 0;
         *(s16 *)D_801BBB98 = 0;
         D_801BBBB8 = 8.0f;
         func_800058DC(arg0, func_80118768);
     }
 }
+#undef D_801BBCD0
+#undef D_801BBCD8
+#undef func_80117DA0
+#undef func_801182F4
+#undef func_80118500_StructA
+#undef func_80118500_StructB
+#undef func_80118768
+#define func_80118768 func_80118768__func_80118500
 #undef func_80117DA0
 #undef func_80118768
 
@@ -691,48 +727,47 @@ void func_80118BB0(func_8011913C_Struct0 *arg0, s32 arg1)
     arg0->unk48 = 0.0f;
     if (G->unkEF0 & 0x1000) {
         func_8011AAF4(D_801897E4, 0x235, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((func_80118BB0_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
-        func_800058DC(arg0, func_80379970);
-        return;
-    }
-    if (!(G->unk9E & 1)) goto X;
-    if (((func_80117610_Struct *)&D_801BBBF0)->unk18E != 0) goto X;
-    if (!(arg0->unk30 & 4)) goto X;
-    goto main;
-X:
-    func_8011AAF4(D_80189854, 0x244, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((func_80118BB0_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
-    func_800058DC(arg0, func_801E5010);
-    return;
-    main: {
-    if (arg1) {}
-    func_80117F64((func_80117F64_Struct0 *)arg0, arg1);
-    func_80118038(D_801BBB90, D_801BBB92);
-    sp84 = (sp68 = func_8001EB64(PITCH), func_8001EB64(YAW)) * (D_801BBBB4 * sp68) + D_801BBB9C;
-    sp80 = (func_8001EAD0(PITCH) * D_801BBBB4) + D_801BBBA0;
-    a = (sp68 = func_8001EB64(PITCH), func_8001EAD0(YAW)) * (D_801BBBB4 * sp68) + D_801BBBA4;
-    c = (func_80118BB0_Struct *)G->unkE8->unk2C;
-    sp90 = (f32)((f64)c->unk3C + ((f64)(sp84 - c->unk3C) * 0.25));
-    sp88 = (f32)((f64)c->unk44 + ((f64)(a - c->unk44) * 0.25));
-    sp78 = (f32)(((f64)(sp68 = func_8001EB64(PITCH), func_8001EB64(YAW)) * (8.5 * (f64)sp68)) + (f64)D_801BBB9C);
-    sp74 = (f32)(((f64)func_8001EAD0(PITCH) * 8.5) + (f64)D_801BBBA0);
-    sp70 = (f32)(((f64)(sp68 = func_8001EB64(PITCH), func_8001EAD0(YAW)) * (8.5 * (f64)sp68)) + (f64)D_801BBBA4);
-    if (func_801084C4(D_801BBB9C, D_801BBBA0, D_801BBBA4, sp78, sp74, sp70) != 0) {
-        sp9C = (G->unk380 - sp78) + D_801BBB9C;
-        sp98 = (G->unk384 - sp74) + D_801BBBA0;
-        sp94 = (G->unk388 - sp70) + D_801BBBA4;
-        if (0) {
-            func_800058DC();
+        if (D_801636F4 != 0) {
+            DPRINT(D_801897E4 + 0x44); /* "process(cam_operation2_main damage_end)\n" */
         }
+        func_800058DC(arg0, func_80379970);
+    } else if (!(G->unk9E & 1) || ((func_80117610_Struct *)&D_801BBBF0)->unk18E != 0 || !(arg0->unk30 & 4)) {
+        func_8011AAF4(D_80189854, 0x244, (s32)arg0, 2, 1, 0.0f, D_801BBB9C, D_801BBBA0, D_801BBBA4, 0.0f, D_801BBBA8, D_801BBBAC, D_801BBBB0, 0.0f, ((func_80118BB0_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
+        if (D_801636F4 != 0) {
+            DPRINT(D_80189854 + 0x44); /* "process(cam_operation2_main normal_end)\n" */
+        }
+        func_800058DC(arg0, func_801E5010);
     } else {
-        sp9C = D_801BBB9C;
-        sp98 = D_801BBBA0;
-        sp94 = D_801BBBA4;
-    }
-    c = (func_80118BB0_Struct *)G->unkE8->unk2C;
-    func_80117650(c->unk30, c->unk34, c->unk38, sp90, sp80, sp88);
-    func_8011AAF4(D_801898CC, 0x26D, (s32)arg0, 0, 1, 0.0f, sp9C, sp98, sp94, 0.0f, sp90, sp80, sp88, 0.0f, ((func_80118BB0_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
-    func_80119F9C(&sp6E, &sp6C);
-    c = (func_80118BB0_Struct *)G->unkE8->unk2C;
-    func_8011A148(sp6E, sp6C, *(s16 *)D_801BBB94, &c->unk48, &c->unk4C, &c->unk50);
+        func_80117F64((func_80117F64_Struct0 *)arg0, arg1);
+        func_80118038(D_801BBB90, D_801BBB92);
+        sp84 = (sp68 = func_8001EB64(PITCH), func_8001EB64(YAW)) * (D_801BBBB4 * sp68) + D_801BBB9C;
+        sp80 = (func_8001EAD0(PITCH) * D_801BBBB4) + D_801BBBA0;
+        a = (sp68 = func_8001EB64(PITCH), func_8001EAD0(YAW)) * (D_801BBBB4 * sp68) + D_801BBBA4;
+        c = (func_80118BB0_Struct *)G->unkE8->unk2C;
+        sp90 = (f32)((f64)c->unk3C + ((f64)(sp84 - c->unk3C) * 0.25));
+        sp8C = sp80;
+        sp88 = (f32)((f64)c->unk44 + ((f64)(a - c->unk44) * 0.25));
+        sp78 = (f32)(((f64)(sp68 = func_8001EB64(PITCH), func_8001EB64(YAW)) * (8.5 * (f64)sp68)) + (f64)D_801BBB9C);
+        sp74 = (f32)(((f64)func_8001EAD0(PITCH) * 8.5) + (f64)D_801BBBA0);
+        sp70 = (f32)(((f64)(sp68 = func_8001EB64(PITCH), func_8001EAD0(YAW)) * (8.5 * (f64)sp68)) + (f64)D_801BBBA4);
+        if (func_801084C4(D_801BBB9C, D_801BBBA0, D_801BBBA4, sp78, sp74, sp70) != 0) {
+            if (D_801636F4 != 0) {
+                DPRINT(D_80189854 + 0x70); /* "補正中" (correcting), EUC-JP in the ROM */
+            }
+            sp9C = (G->unk380 - sp78) + D_801BBB9C;
+            sp98 = (G->unk384 - sp74) + D_801BBBA0;
+            sp94 = (G->unk388 - sp70) + D_801BBBA4;
+        } else {
+            sp9C = D_801BBB9C;
+            sp98 = D_801BBBA0;
+            sp94 = D_801BBBA4;
+        }
+        c = (func_80118BB0_Struct *)G->unkE8->unk2C;
+        func_80117650(c->unk30, c->unk34, c->unk38, sp90, sp8C, sp88);
+        func_8011AAF4(D_801898CC, 0x26D, (s32)arg0, 0, 1, 0.0f, sp9C, sp98, sp94, 0.0f, sp90, sp8C, sp88, 0.0f, ((func_80118BB0_Struct *)G->unkE8->unk2C)->unk1C, -1, -1);
+        func_80119F9C(&sp6E, &sp6C);
+        c = (func_80118BB0_Struct *)G->unkE8->unk2C;
+        func_8011A148(sp6E, sp6C, *(s16 *)D_801BBB94, &c->unk48, &c->unk4C, &c->unk50);
     }
 }
 #undef G

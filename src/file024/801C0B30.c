@@ -740,9 +740,44 @@ typedef struct func_801C1508_StructP {
 extern func_801C1508_StructA *D_801BBCD8;
 extern u8 func_801C1624[];
 
-void func_801C1508(func_801C1508_StructP *arg0, s32 arg1) {
-    func_801C1508_StructB *p;
+#undef D_801BBCD8
+#undef func_801C11BC
+#undef func_801C1508_StructA
+#undef func_801C1508_StructB
+#undef func_801C1508_StructP
+#undef func_801C1624
+#define D_801BBCD8 D_801BBCD8__func_801C1508_baceedd1
+#define func_800058DC func_800058DC__func_801C1508_baceedd1
+#define func_801C11BC func_801C11BC__func_801C1508_baceedd1
+#define func_801C1508_StructA func_801C1508_StructA__func_801C1508_baceedd1
+#define func_801C1508_StructB func_801C1508_StructB__func_801C1508_baceedd1
+#define func_801C1508_StructP func_801C1508_StructP__func_801C1508_baceedd1
+#define func_801C1624 func_801C1624__func_801C1508_baceedd1
+extern void func_800058DC(s32, void *);
+s32 func_801C11BC();
+void func_801C1624(s32 arg0, s32 arg1);
 
+
+typedef struct func_801C1508_StructB {
+    u8 pad[0x30];
+    f32 unk30;
+    f32 unk34;
+    u8 pad2[4];
+    f32 unk3C;
+    f32 unk40;
+    f32 unk44;
+} func_801C1508_StructB;
+typedef struct func_801C1508_StructA {
+    u8 pad[0x2C];
+    func_801C1508_StructB *unk2C;
+} func_801C1508_StructA;
+typedef struct func_801C1508_StructP {
+    u8 pad[0x3C];
+    u16 unk3C;
+} func_801C1508_StructP;
+extern func_801C1508_StructA *D_801BBCD8;
+
+void func_801C1508(func_801C1508_StructP *arg0, s32 arg1) {
     if (func_801C1334() & 0xB000) {
         func_800058DC((s32)arg0, (void *)func_801C1A30);
     }
@@ -755,6 +790,19 @@ void func_801C1508(func_801C1508_StructP *arg0, s32 arg1) {
         func_800058DC((s32)arg0, (void *)func_801C1624);
     }
 }
+#undef D_801BBCD8
+#undef func_800058DC
+#undef func_801C11BC
+#undef func_801C1508_StructA
+#undef func_801C1508_StructB
+#undef func_801C1508_StructP
+#undef func_801C1624
+#define D_801BBCD8 D_801BBCD8__func_801C1508_e1b5f387
+#define func_801C11BC func_801C11BC__func_801C1508_e1b5f387
+#define func_801C1508_StructA func_801C1508_StructA__func_801C1508_e1b5f387
+#define func_801C1508_StructB func_801C1508_StructB__func_801C1508_e1b5f387
+#define func_801C1508_StructP func_801C1508_StructP__func_801C1508_e1b5f387
+#define func_801C1624 func_801C1624__func_801C1508_e1b5f387
 #undef D_801BBCD8
 #undef func_801C11BC
 #undef func_801C1508_StructA

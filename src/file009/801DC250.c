@@ -796,35 +796,53 @@ extern u8 D_801E179E[];
 extern f32 D_801E3F30;
 extern s32 D_801DC250();
 
-void func_801DE5E4(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4) {
-    s32 temp_v0;
-    s32 sw;
-    u8 var_a0;
-    s32 var_a1;
+#undef D_801E179E
+#undef D_801E3F30
+#define D_801E179E D_801E179E__func_801DE5E4_00b22084
+#define func_801DC250 func_801DC250__func_801DE5E4_00b22084
+#define func_801DC250_Arg func_801DC250_Arg__func_801DE5E4_00b22084
+typedef struct func_801DC250_Arg {
+    u32 key;
+    u16 unk4;
+    u8 pad[2];
+    f32 unk8;
+} func_801DC250_Arg;
 
-    var_a0 = temp_v0 = D_801DC250(arg1);
-    var_a1 = 1;
+
+/* func_801DC250 returns a byte (p->b[3]); this file still defines it as s32, so the u8 prototype is private here */
+extern u8 func_801DC250(func_801DC250_Arg *);
+extern u16 D_801E179E[][4][2];
+
+void func_801DE5E4(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4) {
+    u8 kind;
+    s32 row;
+
+    kind = func_801DC250((func_801DC250_Arg *)arg1);
+    row = 1;
     if (arg0 == D_801BBCCC) {
-        var_a1 = 0;
+        row = 0;
     }
-    if (temp_v0 != 0) {
-        sw = temp_v0;
-        if (temp_v0 == 2) {
+    if (kind) {
+        if (kind == 2) {
             *arg3 = 0.75f;
-            sw = sw | 0;
         }
-        if (3 == sw * 1) {
-            var_a0 = temp_v0 - 1;
+        if (kind == 3) {
+            kind--;
         }
         arg4 = arg4 % 3;
-        *arg2 = *(u16 *)(D_801E179E + (var_a1 << 4) + (arg4 << 2) + (var_a0 << 1));
+        *arg2 = D_801E179E[row][arg4][kind];
         if ((*arg1 == 0x01900220) || (*arg1 == 0x019001E6)) {
-            *arg3 = (0.30000001192092896f);
+            *arg3 = 0.300000012f;
         }
     } else {
         *arg2 = 0;
     }
 }
+#undef D_801E179E
+#undef func_801DC250
+#undef func_801DC250_Arg
+#define D_801E179E D_801E179E__func_801DE5E4
+#define D_801E3F30 D_801E3F30__func_801DE5E4
 #undef D_801DC250
 #undef D_801E179E
 #undef D_801E3F30

@@ -1,4 +1,15 @@
-#include "context.h"
+#include "common.h"
+typedef struct func_8024090C_Struct {
+    u8 pad0[0x15D];
+    u8 unk15D;
+    u8 pad1[6];
+    u8 unk164;
+    u8 pad2[0x1104 - 0x165];
+    s32 unk1104;
+} func_8024090C_Struct;
+extern func_8024090C_Struct D_801BBBF0;
+extern void func_80203830(s32 arg0, u8 *arg1);
+
 
 typedef struct func_8024096C_Vals { s32 a, b, c, d, e; } func_8024096C_Vals;
 typedef struct func_8024096C_Obj {
@@ -39,12 +50,10 @@ typedef struct func_8024096C_Glob {
     func_8024096C_Ent *unk1100;
     void *unk1104;
 } func_8024096C_Glob;
-
 extern s32 func_80126CC0(void *arg0, void *arg1);
 extern void func_80127014();
 extern void func_8001F74C();
 extern void func_8013B570(void *, u16, s32, s32, void *);
-extern void func_80203830(s32, void *);
 void func_80240AD4(u64 arg0);
 extern func_8024096C_Ent *func_80005670(s32, void *);
 extern void func_80126968();
@@ -58,8 +67,6 @@ extern void func_8012E6BC();
 #define G (*(func_8024096C_Glob *)&D_801BBBF0)
 
 void func_8024096C(func_8024096C_Obj *arg0, s32 arg1) {
-    func_8024096C_Ent *e;
-
     if (G.unkDC->unk63 != 0 && func_80126CC0(arg0, func_80127014) != 0) {
         func_80126968();
         func_8001F74C(arg0);
