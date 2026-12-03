@@ -374,7 +374,7 @@ def _rules(b):
     return out
 
 
-def function_hits(text, fn):
+def function_hits(text, fn, snippet=True):
     """hits() for FN's definition in C text exactly as the gates read it (srcbuild add, blast's lander, rule_check's
     audit): srcbuild.fn_body finds the definition, ANSI or old-style (`T f(a, b) T1 a; T2 b; {`, split over lines or
     not), then its body is checked. None when the text has no definition of FN. Workers' honesty checks
@@ -386,7 +386,14 @@ def function_hits(text, fn):
     finally: os.chdir(cwd)
     b = srcbuild.fn_body(text, fn)
     if b is None: return None
-    return hits("", whole_body=body_of(b) if "{" in b else b, macros=macros_at(text, fn), decls=b.split("{", 1)[0])
+    out = hits("", whole_body=body_of(b) if "{" in b else b, macros=macros_at(text, fn), decls=b.split("{", 1)[0])
+    # 12-03 (Zach): renaming a declaration through __LINE__ token-pasting (`#define f LP(f_x, __LINE__)`) hides the file's
+    # real declaration from this function; no original code does that
+    # only in a worker's registry snippet (snippet=True): srcbuild's generated src uses __LINE__ renames itself as the
+    # honest per-function prototype override, so the src audit must not flag them
+    for m in (re.finditer(r'(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\b[^\n]*__LINE__', text) if snippet else ()):
+        out.append(("line-macro", "hard", "#define %s ... __LINE__" % m.group(1)))
+    return out
 
 
 def macros_at(text, fn):
@@ -411,7 +418,7 @@ def main():
         if not cf: continue
         p = "src/%s/%s.c" % (seg, cf)
         if p not in srcs: srcs[p] = open(p).read() if os.path.exists(p) else ""
-        h = function_hits(srcs[p], fn)
+        h = function_hits(srcs[p], fn, snippet=False)   # generated src: srcbuild's own __LINE__ overrides are not tricks
         if not h: continue
         rows.append(dict(seg=seg, func=fn, hits=h))
         for r, k, _ in h:

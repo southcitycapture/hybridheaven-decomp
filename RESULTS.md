@@ -2,7 +2,7 @@
 
 Progress as of 2026-12-03: **99.05% of the code** (15886 of 15940 functions, including duplicates).
 
-**27546 model runs, $9924.87 API-equivalent in total** (local and cloud). Of the **15743 functions now in C**, **7599 were matched by AI workers** (≈ $1.306 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 318 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27595 model runs, $9940.41 API-equivalent in total** (local and cloud). Of the **15743 functions now in C**, **7600 were matched by AI workers** (≈ $1.308 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 317 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -916,10 +916,10 @@ Progress as of 2026-12-03: **99.05% of the code** (15886 of 15940 functions, inc
 | `blastOpusFrame` | blastOpusFrame | opus-5-5 | 3 | 1 | 33% | $3.65 | $3.650 |  |
 | `blastAstraOpen` | blastAstraOpen | openai/gpt-6.2-astra | 33 | 4 | 12% | $0.00 | – |  |
 | `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 210 | 41 | 20% | $0.00 | – |  |
-| `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 346 | 219 | 63% | $159.53 | $0.728 |  |
-| `blastOpusRepair` | blastOpusRepair | opus-5-5 | 201 | 149 | 74% | $140.86 | $0.945 |  |
 | `unify_loop0552` | unify_loop0552 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0553` | unify_loop0553 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0554` | unify_loop0554 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `blastOpusRepair` | blastOpusRepair | opus-5-5 | 226 | 172 | 76% | $151.03 | $0.878 |  |
+| `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 370 | 241 | 65% | $164.90 | $0.684 |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.
