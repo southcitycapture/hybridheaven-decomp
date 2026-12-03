@@ -1,12 +1,11 @@
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
-#define func_8037AC08 LP(fA_, __LINE__)
-#define func_8037B118 LP(fB_, __LINE__)
-#define func_8037B64C D_8037B64C
-#include "context.h"
-#undef func_8037AC08
-#undef func_8037B118
-#undef func_8037B64C
+#include "common.h"
+typedef struct func_8037BAEC_StructBBBF0 {
+    u8 pad[0xEF0];
+    u16 unkEF0;
+} func_8037BAEC_StructBBBF0;
+extern func_8037BAEC_StructBBBF0 D_801BBBF0;
+extern s8 D_8038A93C;
+void func_800058DC(void *, void *);
 
 typedef struct func_8037B64C_StructV { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } func_8037B64C_StructV;
 typedef struct func_8037B64C_StructW { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; } func_8037B64C_StructW;

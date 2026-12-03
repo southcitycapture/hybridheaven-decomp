@@ -1,9 +1,22 @@
-#define HZ2(a, b) a##b
-#define HZ(a, b) HZ2(a, b)
-#define func_80241974 HZ(hz_80241974_, __LINE__)
-#define func_80243018 hz_self_80243018
-#include "context.h"
-#undef func_80243018
+#include "common.h"
+extern u8 D_801BBBF0[];
+#define G(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
+extern s32 D_80248804;
+extern void func_800058DC(void *, void (*)(void));
+extern void func_800179B0(void *);
+extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void func_8015115C(s32, void *);
+typedef struct func_80241024_Struct {
+    u8 pad[0x3C];
+    u16 unk3C;
+} func_80241024_Struct;
+typedef struct func_802432D4_Struct {
+    u8 pad0[0x3C];
+    u16 unk3C;
+    u8 pad3E[0x56];
+    f32 unk94;
+} func_802432D4_Struct;
+void func_802432D4(func_802432D4_Struct *arg0, s32 arg1);
 extern f64 D_802483D8;
 extern f64 D_802483E0;
 extern f64 D_802483E8;

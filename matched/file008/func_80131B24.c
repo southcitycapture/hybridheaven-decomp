@@ -1,18 +1,10 @@
 #include "common.h"
-#define CAT_(a, b) a##b
-#define CAT(a, b) CAT_(a, b)
+extern void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2);
 #define arg0_
-#define func_8013173C_Struct CAT(SA_, __LINE__)
-#define SA_134 func_8013173C_Struct
-#define SA_142 *x0)(int
-#define SA_144 *x1)(int
-typedef struct func_8013173C_Struct { u16 unk0; u16 unk2; u16 unk4; } func_8013173C_Struct;
 #define arg0 ((func_8013173C_Struct *)arg0_)
-void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2);
 
 #undef arg0
 #undef arg0_
-#undef func_8013173C_Struct
 
 #define ADIFF(a, b) ((((a) - (b)) & 0x200) ? ((b) - (a)) : ((a) - (b)))
 

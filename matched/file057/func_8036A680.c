@@ -1,16 +1,6 @@
 #include "common.h"
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } func_8036D30C_Anim;
 typedef func_8036D30C_Anim func_8036A680_Anim;
-#define AnimL_1270 func_8036D30C_Anim
-#define DQ2(a, b) a##b
-#define DQ(a, b) DQ2(a, b)
-#define D_801BBBF0 DQ(DQL_, __LINE__)
-#define DQL_44 D_801BBBF0
-#define DQC (*(struct func_80369C7C_Struct__func_80369F54 *)&D_801BBBF0)
-#define DQL_224 DQC
-#define DQL_225 DQC
-#define DQL_227 DQC
-#define DQL_230 DQC
 struct AnimT { int id; unsigned short frame; unsigned char pad6[2]; float speed; };
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
@@ -32,7 +22,6 @@ struct func_80369C7C_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct func_80369C7C_Struct D_801BBBF0;
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -57,7 +46,6 @@ struct func_8036A5AC_P {
     u8 pad0[0x2C];
     struct func_8036A5AC_Q *unk2C;
 };
-
 
 typedef struct func_8036A680_Arg { u8 pad[0x5C]; s32 unk5C; } func_8036A680_Arg;
 

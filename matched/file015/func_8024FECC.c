@@ -1,9 +1,3 @@
-#define XCAT2(a, b) a##b
-#define XCAT(a, b) XCAT2(a, b)
-#define func_8024F188 XCAT(func_8024F188_, __LINE__)
-#define func_8024F24C XCAT(func_8024F24C_, __LINE__)
-#define func_8024F818 XCAT(func_8024F818_, __LINE__)
-#define func_8024FFF4 XCAT(func_8024FFF4_, __LINE__)
 #define func_8024FECC func_8024FECC_ctx
 #include "context.h"
 #undef func_8024FECC

@@ -1,7 +1,4 @@
 #include "common.h"
-#define HZC2(a, b) a##b
-#define HZC(a, b) HZC2(a, b)
-#define func_80241974 HZC(hz80241974_, __LINE__)
 extern s32 D_80248800;
 struct func_80246730_Struct {
     u8 pad0[4];
@@ -19,9 +16,6 @@ extern void func_80020718(s32);
 extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8015115C(s32, void *);
 extern void func_801512CC(s32, f32, f32, f32);
-#define MYCAT2(a, b) a##b
-#define MYCAT(a, b) MYCAT2(a, b)
-#define func_80241974 MYCAT(myctx_80241974_, __LINE__)
 struct func_80243A8C_Arg1 {
     u8 pad[0x14];
     u8 *unk14;
@@ -36,7 +30,6 @@ struct func_80243A8C_Struct {
 };
 void func_80243A8C(struct func_80243A8C_Struct *arg0, struct func_80243A8C_Arg1 *arg1);
 void func_802465F8(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
-
 
 struct func_8024372C_Struct {
     u8 pad0[0x3C];

@@ -1,4 +1,7 @@
-#include "context.h"
+#include "common.h"
+#include "common.h"
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
 
 void func_80130AA0(s16 arg0, s16 arg1, s16 arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
     f32 sa, ca, sb, cb, sc, cc;

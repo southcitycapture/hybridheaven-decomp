@@ -1,17 +1,16 @@
-#include "context.h"
+#include "common.h"
+#include "common.h"
 
-f32 func_801306D0(s32, f32 *);                      /* extern */
+/* private prototype: this call only matches with a u16 first parameter (the file's definition says s32) */
+f32 func_801306D0(u16, f32 *);                      /* extern */
 
-f32 func_80130708(s32 arg0) {
-    f32 temp_fv1;
-    f32 sp18;
+f32 func_80130708(u16 angle) {
+    f32 sine;
+    f32 cosine;
 
-    if (&arg0 == NULL) {
+    sine = func_801306D0(angle, &cosine);
+    if (cosine == 0.0f) {
         return 0.0f;
     }
-    temp_fv1 = func_801306D0(arg0 & 0xFFFF, &sp18);
-    if (sp18 == 0.0f) {
-        return 0.0f;
-    }
-    return temp_fv1 / sp18;
+    return sine / cosine;
 }

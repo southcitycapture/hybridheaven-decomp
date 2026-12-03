@@ -1,12 +1,51 @@
-#define XQ(p, l) p##_##l
-#define XP(p, l) XQ(p, l)
-#define func_80243820 XP(xA, __LINE__)
-#define func_802448C8 XP(xB, __LINE__)
-#define func_80244988 XP(xC, __LINE__)
-#include "context.h"
-#undef func_80243820
-#undef func_802448C8
-#undef func_80244988
+#include "common.h"
+extern s16 D_8024AB46;
+struct func_802438E4_Table {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+struct func_80244B3C_StructSub {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[2];
+    s16 unk12;
+};
+struct func_80244B3C_StructMid {
+    u8 pad0[0x2C];
+    struct func_80244B3C_StructSub *unk2C;
+};
+struct func_80246478_Child {
+    u8 pad0[0x78];
+    s16 unk78;
+};
+struct func_80244B3C_StructObj {
+    u8 pad0[0x24];
+    struct func_80244B3C_StructMid *unk24;
+    u8 pad28[8];
+    u32 unk30;
+    u8 pad34[0x28];
+    struct func_80246478_Child *unk5C;
+    u8 pad60[0x34];
+    s16 unk94;
+};
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} func_802455D8_Sub;
+typedef struct {
+    u8 pad0[0x2C];
+    func_802455D8_Sub *unk2C;
+} func_802455D8_Mid;
+extern void func_8037BB4C(s16, f32, f32, s16);
+extern s32 D_80010550();
+extern func_802455D8_Mid *D_801BBCD0;
+extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern struct func_802438E4_Table D_80248524;
 extern f64 D_8024AB00;
 extern f64 D_8024AB08;

@@ -1,4 +1,5 @@
-#include "context.h"
+#include "common.h"
+#include "common.h"
 
 extern u8 D_80176BA8[];
 extern u16 D_80178BAC[];

@@ -1,8 +1,4 @@
-#define ZP(p, l) ZQ(p, l)
-#define ZQ(p, l) p##_##l
-#define func_800158C0 ZP(zA, __LINE__)
 #include "context.h"
-#undef func_800158C0
 
 typedef struct func_800192F4_Struct {
     u8 pad[4];

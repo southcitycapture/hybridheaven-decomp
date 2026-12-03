@@ -1,12 +1,4 @@
-#define CQ(p, l) p##_##l
-#define CP(p, l) CQ(p, l)
-#define func_80243820 CP(fA, __LINE__)
-#define func_802448C8 CP(fB, __LINE__)
-#define func_80244988 CP(fC, __LINE__)
 #include "context.h"
-#undef func_80243820
-#undef func_802448C8
-#undef func_80244988
 
 extern u8 D_8024A5E0[];
 extern struct func_802438E4_Table D_802484AC;

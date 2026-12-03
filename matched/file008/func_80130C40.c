@@ -1,4 +1,5 @@
-#include "context.h"
+#include "common.h"
+#include "common.h"
 
 f32 func_8001EAD0(s16);                             /* extern */
 f32 func_8001EB64(s16);                             /* extern */

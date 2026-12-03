@@ -1,12 +1,14 @@
-#define CQ(p, l) p##_##l
-#define CP(p, l) CQ(p, l)
-#define func_80243820 CP(fA, __LINE__)
-#define func_802448C8 CP(fD, __LINE__)
-#define func_80244988 CP(fE, __LINE__)
-#include "context.h"
-#undef func_80243820
-#undef func_802448C8
-#undef func_80244988
+#include "common.h"
+extern s32 D_80010550(s32, void *);
+struct func_802438E4_Table {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+extern s32 func_800058DC();
+extern s32 func_8012C6B4();
+extern s32 func_8012CE9C();
+extern s32 func_80242890();
 
 typedef struct func_80243B88_StructInner {
     u8 pad0[0x78];

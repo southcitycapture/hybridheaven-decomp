@@ -379,11 +379,6 @@ typedef struct func_80369CF4_Struct {
 #undef func_803698D0
 #define func_803698D0 func_803698D0__func_80369CF4
 #define func_8036B7EC_Struct func_8036B7EC_Struct__func_80369CF4
-#define HQ2(a, b) a##b
-#define HQ(a, b) HQ2(a, b)
-#define HQ2(a, b) a##b
-#define HQ(a, b) HQ2(a, b)
-#define D_801BBBF0 HQ(HQD_, __LINE__)
 typedef struct func_8036B7EC_Struct {
     u32 unk0;
     u8 pad[0xC - 4];
@@ -391,7 +386,6 @@ typedef struct func_8036B7EC_Struct {
 } func_8036B7EC_Struct;
 func_8036B7EC_Struct *func_803698D0(u8 *arg0);
 
-#undef D_801BBBF0
 
 s32 func_80369CF4(struct func_80369C7C_Obj1__func_80369F54 *arg0, s16 arg1) {
     u8 *p;
@@ -426,8 +420,6 @@ s32 func_80369CF4(struct func_80369C7C_Obj1__func_80369F54 *arg0, s16 arg1) {
     }
     return 1;
 }
-#undef HQ2
-#undef HQ
 #undef func_803698D0
 #undef func_8036B7EC_Struct
 #define func_803698D0 func_803698D0__decl316
@@ -445,16 +437,6 @@ typedef struct func_8036D30C_Anim {
     f32 speed;
 } func_8036D30C_Anim;
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } AnimEarly0;
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_8036D30C_Anim ACAT(AnimL_, __LINE__)
-#define AnimL_58 AnimEarly0
-#define AnimL_63 AnimEarly0
-#define AnimL_195 AnimR
-#define AnimL_200 func_8036D30C_Anim
-#define AnimL_203 func_8036D30C_Anim
-#define AnimL_226 func_8036D30C_Anim
-#define AnimL_228 func_8036D30C_Anim
 
 extern f64 D_8038B0A8;
 extern f64 D_8038B0B0;
@@ -516,15 +498,6 @@ s32 func_80369DEC(struct func_80369C7C_Obj1 *arg0, s16 arg1) {
 #undef func_80369C7C_Obj3
 #undef func_80369C7C_Struct
 #undef func_80369CF4
-#undef ACAT2
-#undef ACAT
-#undef AnimL_58
-#undef AnimL_63
-#undef AnimL_195
-#undef AnimL_200
-#undef AnimL_203
-#undef AnimL_226
-#undef AnimL_228
 #undef D_8038B0A8
 #undef D_8038B0B0
 #undef D_8038B0B8
@@ -894,18 +867,6 @@ func_80369F54_StructVec func_80369F54(s32 arg1, s32 arg2) {
 #define func_8036A5AC_Vec func_8036A5AC_Vec__func_8036A134
 #define func_8036D30C_Anim func_8036D30C_Anim__func_8036A134
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } HHAnimFwd;
-#define HH_CAT2(a, b) a##b
-#define HH_CAT(a, b) HH_CAT2(a, b)
-#define func_8036D30C_Anim HH_CAT(HHAnim_, __LINE__)
-#define HHAnim_58 HHAnimFwd
-#define HHAnim_63 HHAnimFwd
-#define HHAnim_195 func_8036D30C_Anim
-#define HHAnim_200 func_8036D30C_Anim
-#define HHAnim_203 func_8036D30C_Anim
-#define HHAnim_226 func_8036D30C_Anim
-#define HHAnim_228 func_8036D30C_Anim
-#define HHAnim_259 func_8036D30C_Anim
-#define HHAnim_306 func_8036D30C_Anim
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -933,12 +894,6 @@ struct func_8036A5AC_Vec {
     f32 y;
     f32 z;
 };
-typedef struct func_8036D30C_Anim {
-    s32 id;
-    u16 frame;
-    u8 pad6[2];
-    f32 speed;
-} func_8036D30C_Anim;
 
 #undef func_8036D30C_Anim
 
@@ -1006,17 +961,6 @@ struct func_8036A5AC_Vec func_8036A134(s32 arg1, f32 arg2, f32 arg3) {
         return sp70;
     }
 }
-#undef HH_CAT2
-#undef HH_CAT
-#undef HHAnim_58
-#undef HHAnim_63
-#undef HHAnim_195
-#undef HHAnim_200
-#undef HHAnim_203
-#undef HHAnim_226
-#undef HHAnim_228
-#undef HHAnim_259
-#undef HHAnim_306
 #undef pz
 #undef qz
 #undef qx
@@ -1240,16 +1184,7 @@ typedef struct func_8036A680_Arg { u8 pad[0x5C]; s32 unk5C; } func_8036A680_Arg;
 #define func_8036D30C_Anim func_8036D30C_Anim__func_8036A680_ee20e629
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } func_8036D30C_Anim;
 typedef func_8036D30C_Anim func_8036A680_Anim;
-#define AnimL_1270 func_8036D30C_Anim
-#define DQ2(a, b) a##b
-#define DQ(a, b) DQ2(a, b)
-#define D_801BBBF0 DQ(DQL_, __LINE__)
-#define DQL_44 D_801BBBF0
 #define DQC (*(struct func_80369C7C_Struct__func_80369F54 *)&D_801BBBF0)
-#define DQL_224 DQC
-#define DQL_225 DQC
-#define DQL_227 DQC
-#define DQL_230 DQC
 struct AnimT { int id; unsigned short frame; unsigned char pad6[2]; float speed; };
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
@@ -1271,7 +1206,6 @@ struct func_80369C7C_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct func_80369C7C_Struct D_801BBBF0;
 extern void func_8013A28C(void *, struct AnimT);
 extern func_8036D30C_Anim func_802256E4(s32, s32);
 struct func_8036A5AC_Vec {
@@ -1335,15 +1269,7 @@ s32 func_8036A680(func_8036A680_Arg *arg0, struct func_8036A5AC_P **arg1, f32 ar
     }
     return 0;
 }
-#undef AnimL_1270
-#undef DQ2
-#undef DQ
-#undef DQL_44
 #undef DQC
-#undef DQL_224
-#undef DQL_225
-#undef DQL_227
-#undef DQL_230
 #undef AnimT
 #undef D_801BBBF0
 #undef func_8013A28C
@@ -1571,18 +1497,6 @@ s32 func_8036AB2C(void *arg0) {
 #define func_8036D938_StructArg func_8036D938_StructArg__func_8036AC14
 #define func_80374F04 func_80374F04__func_8036AC14
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } HHAnimEarly;
-#define LP2(a, b) a##_##b
-#define LP(a, b) LP2(a, b)
-#define func_8036D30C_Anim LP(HC, __LINE__)
-#define HC_58 HHAnimEarly
-#define HC_63 HHAnimEarly
-#define HC_195 func_8036D30C_Anim
-#define HC_200 func_8036D30C_Anim
-#define HC_203 func_8036D30C_Anim
-#define HC_226 func_8036D30C_Anim
-#define HC_228 func_8036D30C_Anim
-#define HC_259 func_8036D30C_Anim
-#define HC_306 func_8036D30C_Anim
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -1608,12 +1522,6 @@ s32 func_80369CF4(struct func_80369C7C_Obj1 *arg0, s16 arg1);
 s32 func_8036AA8C(void *arg0);
 s32 func_8036AB2C(void *arg0);
 void func_8036B14C(s32 arg0, s32 arg1);
-typedef struct func_8036D30C_Anim {
-    s32 id;
-    u16 frame;
-    u8 pad6[2];
-    f32 speed;
-} func_8036D30C_Anim;
 extern void func_8036D938();
 struct func_8036D938_StructArg {
     u8 pad[0x5C];
@@ -1677,29 +1585,14 @@ extern void func_8036B264(s32, s32);
 #define func_8036D938_StructArg func_8036D938_StructArg__func_8036AC14_4311e166
 #define func_80374F04 func_80374F04__func_8036AC14_4311e166
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define AnimL_1560 func_8036D30C_Anim
-#define HHAnim_325 func_8036D30C_Anim
-#define SL_44 func_80369C7C_Struct__func_80369F54
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_80369C7C_Struct ACAT(SL_, __LINE__)
-#define SL_44 func_80369C7C_Struct__func_80369F54
-#define HHAnim_325 func_8036D30C_Anim
-#define AnimL_1560 func_8036D30C_Anim
-#define AnimL_1546 func_8036D30C_Anim
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
 typedef struct func_8036D30C_Anim {
     s32 id;
     u16 frame;
     u8 pad6[2];
     f32 speed;
 } func_8036D30C_Anim;
-#define AnimL_1560 func_8036D30C_Anim
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -1721,8 +1614,6 @@ struct func_80369C7C_Struct {
     s16 unkB98;
 };
 extern struct func_80369C7C_Struct D_801BBBF0;
-#define HHAnim_325 func_8036D30C_Anim
-#define SL_44 func_80369C7C_Struct__func_80369F54
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 s32 func_80369CF4(struct func_80369C7C_Obj1 *arg0, s16 arg1);
 s32 func_8036AA8C(void *arg0);
@@ -1870,13 +1761,7 @@ void func_8036AC14(struct func_80369C7C_Obj1 *arg0, struct func_80369C7C_Obj2 **
     }
 }
 #undef ABS
-#undef ACAT2
-#undef ACAT
-#undef AnimL_1560
-#undef HHAnim_325
-#undef SL_44
 #undef WRAP
-#undef AnimL_1546
 #undef func_8036AC14_G
 #undef D_801BBBF0
 #undef func_80369C7C_Obj1
@@ -1911,17 +1796,6 @@ void func_8036AC14(struct func_80369C7C_Obj1 *arg0, struct func_80369C7C_Obj2 **
 #define func_8036D938 func_8036D938__func_8036AC14
 #define func_8036D938_StructArg func_8036D938_StructArg__func_8036AC14
 #define func_80374F04 func_80374F04__func_8036AC14
-#undef LP2
-#undef LP
-#undef HC_58
-#undef HC_63
-#undef HC_195
-#undef HC_200
-#undef HC_203
-#undef HC_226
-#undef HC_228
-#undef HC_259
-#undef HC_306
 #undef WRAP
 #undef ABS
 #undef D_801BBBF0
@@ -2069,9 +1943,6 @@ void func_8036B158(func_8036B158_Struct *arg0, s32 arg1) {
 #define func_8036D30C_Anim func_8036D30C_Anim__func_8036B264
 #define func_8036D9F8_Struct3 func_8036D9F8_Struct3__func_8036B264
 #define func_80371A40 func_80371A40__func_8036B264
-#define HHAnim_191 AnimTag191
-#define HHAnim_196 func_8036D30C_Anim
-#define AnimL_926 func_8036D30C_Anim
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -2294,9 +2165,6 @@ void func_8036B264(func_8036B264_Arg *arg0, s32 arg1) {
         }
     }
 }
-#undef HHAnim_191
-#undef HHAnim_196
-#undef AnimL_926
 #undef func_80011590
 #undef D_80011590
 #undef D_8017BC58
@@ -2692,10 +2560,6 @@ void func_8036BA40(void *arg0, void *arg1) {
 /* context.h uses the func_8036D30C_Anim macro, which expands to AnimL_<line-of-use>
    inside context.h; supply the dangling names it leaves behind. */
 typedef struct func_8036BBBC_An { int id; unsigned short frame; unsigned char pad6[2]; float speed; } func_8036BBBC_An;
-#define AnimL_72 AnimEarly0
-#define AnimL_77 AnimEarly0
-#define AnimL_562 AnimEarly0
-#define AnimL_817 func_8036BBBC_An
 typedef func_8036BBBC_An func_8036D30C_Anim;
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } AnimEarly0;
 struct func_80369C7C_Obj3 {
@@ -2819,11 +2683,6 @@ extern void func_8036265C(s32, s32);
 #define func_8036BBBC_Vec func_8036BBBC_Vec__func_8036BBBC_39c5fb95
 #define func_8036BF18 func_8036BF18__func_8036BBBC_39c5fb95
 #define func_803709D0 func_803709D0__func_8036BBBC_39c5fb95
-#define HQ2(a, b) a##b
-#define HQ(a, b) HQ2(a, b)
-#define HQ2(a, b) a##b
-#define HQ(a, b) HQ2(a, b)
-#define D_801BBBF0 HQ(HQD_, __LINE__)
 extern u16 D_80011590(u16);
 #define func_80011590 D_80011590
 typedef struct func_8036BBBC_Tgt {
@@ -2845,7 +2704,6 @@ extern void func_8036265C(s32, s32);
 void func_8036BF18(s32 arg0, s32 arg1);
 
 
-#undef D_801BBBF0
 
 typedef struct func_8036BBBC_StructCur {
     u8 unk0;
@@ -2975,8 +2833,6 @@ void func_8036BBBC(s32 arg0, s32 arg1) {
         func_800058DC(arg0, func_8036265C);
     }
 }
-#undef HQ2
-#undef HQ
 #undef func_80011590
 #undef D_80011590
 #undef D_8038CC64
@@ -3002,10 +2858,6 @@ void func_8036BBBC(s32 arg0, s32 arg1) {
 #define func_80364340 func_80364340__func_8036BBBC
 #define func_8036BF18 func_8036BF18__func_8036BBBC
 #define func_803709D0 func_803709D0__func_8036BBBC
-#undef AnimL_72
-#undef AnimL_77
-#undef AnimL_562
-#undef AnimL_817
 #undef AnimEarly0
 #undef D_801BBBF0
 #undef D_8038CC64
@@ -3273,36 +3125,8 @@ f32 func_8036C2F8(struct func_8036C2F8_Struct *arg0, struct func_8036C2F8_Struct
 #define func_8036C2F8 func_8036C2F8__func_8036C358
 #define func_8036C2F8_Struct func_8036C2F8_Struct__func_8036C358
 #define func_8036D30C_Anim func_8036D30C_Anim__func_8036C358
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define AnimL_195 AnimR
-#define AnimL_200 func_8036D30C_Anim
-#define AnimL_203 func_8036D30C_Anim
-#define AnimL_226 func_8036D30C_Anim
-#define AnimL_228 func_8036D30C_Anim
-#define AnimL_58 AnimEarly0
-#define AnimL_63 AnimEarly0
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } AnimEarly0;
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_8036D30C_Anim ACAT(AnimL_, __LINE__)
-#define AnimL_58 AnimEarly0
-#define AnimL_63 AnimEarly0
-#define AnimL_195 func_8036D30C_Anim
-#define AnimL_200 func_8036D30C_Anim
-#define AnimL_203 func_8036D30C_Anim
-#define AnimL_226 func_8036D30C_Anim
-#define AnimL_228 func_8036D30C_Anim
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define AnimL_195 AnimR
-#define AnimL_200 AnimR
-#define AnimL_203 AnimR
-#define AnimL_226 AnimR
-#define AnimL_228 AnimR
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } AnimEarly;
-#define AnimL_58 AnimEarly
-#define AnimL_63 AnimEarly
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -3332,12 +3156,6 @@ struct func_8036C2F8_Struct {
     f32 unkC;
 };
 f32 func_8036C2F8(struct func_8036C2F8_Struct *arg0, struct func_8036C2F8_Struct *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
-typedef struct func_8036D30C_Anim {
-    s32 id;
-    u16 frame;
-    u8 pad6[2];
-    f32 speed;
-} func_8036D30C_Anim;
 
 
 extern f64 D_8038B110;
@@ -3357,8 +3175,6 @@ struct func_8036C358_Q { u8 pad[0x68]; f32 f68; };
 struct func_8036C358_O { u8 pad[0x5C]; void *p5C; };
 struct func_8036C358_A { u8 pad[0x2C]; s32 f2C; };
 
-#undef ACAT
-#undef ACAT2
 #undef D_801BBBF0
 #undef func_80369C7C_Obj1
 #undef func_80369C7C_Obj2
@@ -3383,17 +3199,6 @@ struct func_8036C358_A { u8 pad[0x2C]; s32 f2C; };
 #define func_8036C358_S func_8036C358_S__func_8036C358_ff459bdf
 #define func_8036C358_Vec func_8036C358_Vec__func_8036C358_ff459bdf
 #define func_8036D30C_Anim func_8036D30C_Anim__func_8036C358_ff459bdf
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define SL_44 func_80369C7C_Struct__func_80369F54
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_80369C7C_Struct ACAT(SL_, __LINE__)
-#define SL_44 func_80369C7C_Struct__func_80369F54
-#define HHAnim_325 func_8036D30C_Anim
-#define AnimL_1560 func_8036D30C_Anim
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -3415,7 +3220,6 @@ struct func_80369C7C_Struct {
     s16 unkB98;
 };
 extern struct func_80369C7C_Struct D_801BBBF0;
-#define SL_44 func_80369C7C_Struct__func_80369F54
 s32 func_80369CF4(struct func_80369C7C_Obj1 *arg0, s16 arg1);
 struct func_8036C2F8_Struct {
     u8 pad0[0x4];
@@ -3519,11 +3323,6 @@ func_8036C358_Vec func_8036C358(s32 a1, s32 a2) {
     v.y = 0.0f;
     return v;
 }
-#undef ACAT2
-#undef ACAT
-#undef SL_44
-#undef HHAnim_325
-#undef AnimL_1560
 #undef func_8036C358_G
 #undef D_801BBBF0
 #undef func_80369C7C_Obj1
@@ -3540,8 +3339,6 @@ func_8036C358_Vec func_8036C358(s32 a1, s32 a2) {
 #undef func_8036C358_S
 #undef func_8036C358_Vec
 #undef func_8036D30C_Anim
-#define ACAT(a, b) ACAT2(a, b)
-#define ACAT2(a, b) a##b
 #define D_801BBBF0 D_801BBBF0__func_8036C358
 #define func_80369C7C_Obj1 func_80369C7C_Obj1__func_8036C358
 #define func_80369C7C_Obj2 func_80369C7C_Obj2__func_8036C358
@@ -3550,16 +3347,6 @@ func_8036C358_Vec func_8036C358(s32 a1, s32 a2) {
 #define func_80369CF4 func_80369CF4__func_8036C358
 #define func_8036C2F8 func_8036C2F8__func_8036C358
 #define func_8036C2F8_Struct func_8036C2F8_Struct__func_8036C358
-#define func_8036D30C_Anim ACAT(AnimL_, __LINE__)
-#undef ACAT2
-#undef ACAT
-#undef AnimL_195
-#undef AnimL_200
-#undef AnimL_203
-#undef AnimL_226
-#undef AnimL_228
-#undef AnimL_58
-#undef AnimL_63
 #undef AnimEarly
 #undef AnimEarly0
 #undef D_801BBBF0
@@ -3572,7 +3359,6 @@ func_8036C358_Vec func_8036C358(s32 a1, s32 a2) {
 #undef func_80369CF4
 #undef func_8036C2F8
 #undef func_8036C2F8_Struct
-#undef func_8036D30C_Anim
 #define func_8036C358 func_8036C358__decl
 
 #define func_8036C6E0 func_8036C6E0__func_8036C67C
@@ -3797,15 +3583,6 @@ extern func_8036CA40_StructB *func_8036BF98(func_8036CA40_StructA *, func_8036CA
 #define func_8036CA40_StructE func_8036CA40_StructE__func_8036CA40_6ca14608
 #define func_8036D30C_Anim func_8036D30C_Anim__func_8036CA40_6ca14608
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } func_8036D30C_Anim;
-#define AnimL_1299 func_8036D30C_Anim
-#define HQ2(a, b) a##b
-#define HQ(a, b) HQ2(a, b)
-#define D_801BBBF0 HQ(HQD_, __LINE__)
-#define HQD_44 D_801BBBF0__r
-#define HQD_224 (*(struct func_80369C7C_Struct__func_80369F54 *)&D_801BBBF0__r)
-#define HQD_225 HQD_224
-#define HQD_227 HQD_224
-#define HQD_230 HQD_224
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -3826,7 +3603,6 @@ struct func_80369C7C_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct func_80369C7C_Struct D_801BBBF0;
 extern u16 D_80011590(u16);
 #define func_80011590 D_80011590
 
@@ -3859,14 +3635,6 @@ f32 func_8036CA40(func_8036CA40_StructD *arg0) {
     }
     return a1->unk2F4;
 }
-#undef AnimL_1299
-#undef HQ2
-#undef HQ
-#undef HQD_44
-#undef HQD_224
-#undef HQD_225
-#undef HQD_227
-#undef HQD_230
 #undef func_80011590
 #undef D_80011590
 #undef D_801BBBF0
@@ -4322,33 +4090,6 @@ void func_8036D30C(s32 arg0, struct func_80369C7C_Obj2 **arg1) {
 #define func_80225540 func_80225540__func_8036D7FC
 #define func_8036D30C_Anim func_8036D30C_Anim__func_8036D7FC
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } AnimEarly;
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_8036D30C_Anim ACAT(AnimL_, __LINE__)
-#define AnimL_58 AnimEarly
-#define AnimL_63 AnimEarly
-#define AnimL_195 AnimR
-#define AnimL_200 AnimR
-#define AnimL_203 AnimR
-#define AnimL_226 AnimR
-#define AnimL_228 AnimR
-#define AnimL_259 AnimR
-#define AnimL_306 AnimR
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define AnimL_195 AnimR
-typedef struct func_8036D30C_Anim {
-    s32 id;
-    u16 frame;
-    u8 pad6[2];
-    f32 speed;
-} func_8036D30C_Anim;
-#define AnimL_200 func_8036D30C_Anim
-#define AnimL_203 func_8036D30C_Anim
-#define AnimL_226 func_8036D30C_Anim
-#define AnimL_228 func_8036D30C_Anim
-#define AnimL_58 AnimEarly0
-#define AnimL_63 AnimEarly0
 #undef func_8036D30C_Anim
 extern void func_80225540(void *);
 
@@ -4403,17 +4144,6 @@ void func_8036D7FC(func_8036D7FC_Obj *arg0, s32 arg1) {
         func_80365FE0(arg0, arg1);
     }
 }
-#undef ACAT2
-#undef ACAT
-#undef AnimL_58
-#undef AnimL_63
-#undef AnimL_195
-#undef AnimL_200
-#undef AnimL_203
-#undef AnimL_226
-#undef AnimL_228
-#undef AnimL_259
-#undef AnimL_306
 #undef func_80225540
 #undef func_8036D30C_Anim
 
@@ -4582,21 +4312,7 @@ void func_8036DD08(s32 arg0, s32 arg1) {
 #define func_80369C7C_Obj3 func_80369C7C_Obj3__func_8036DD64
 #define func_80369C7C_Struct func_80369C7C_Struct__func_8036DD64
 #define func_8036D30C_Anim func_8036D30C_Anim__func_8036DD64
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define HQ2(a, b) a##b
-#define HQ(a, b) HQ2(a, b)
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_80369C7C_Struct ACAT(SL_, __LINE__)
-#define SL_44 func_80369C7C_Struct__func_80369F54
-#define AnimL_1385 func_8036D30C_Anim
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } func_8036D30C_Anim;
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define HQ2(a, b) a##b
-#define HQ(a, b) HQ2(a, b)
-#define D_801BBBF0 HQ(HQD_, __LINE__)
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -4609,16 +4325,7 @@ struct func_80369C7C_Obj1 {
     u8 pad0[0x24];
     struct func_80369C7C_Obj2 *unk24;
 };
-struct func_80369C7C_Struct {
-    u8 pad0[0xDC];
-    struct func_80369C7C_Obj1 *unkDC;
-    u8 pad1[0xEC - 0xE0];
-    struct func_80369C7C_Obj1 *unkEC;
-    u8 pad2[0xB98 - 0xF0];
-    s16 unkB98;
-};
 
-#undef D_801BBBF0
 
 typedef struct func_8036DD64_Info {
     u8 pad0[0x50];
@@ -4699,12 +4406,6 @@ struct func_8036DD64_Vec func_8036DD64(s32 arg1) {
     vec.z = z;
     return vec;
 }
-#undef ACAT2
-#undef ACAT
-#undef HQ2
-#undef HQ
-#undef SL_44
-#undef AnimL_1385
 #undef func_80369C7C_Obj1
 #undef func_80369C7C_Obj2
 #undef func_80369C7C_Obj3
@@ -4761,31 +4462,6 @@ void func_8036DF48(s32 arg0, s32 arg1) {
 #define func_8036DF48_Struct func_8036DF48_Struct__func_8036E0A4
 #define func_8036E204 func_8036E204__func_8036E0A4
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } AnimEarly0;
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_8036D30C_Anim ACAT(AnimL_, __LINE__)
-#define AnimL_58 AnimEarly0
-#define AnimL_63 AnimEarly0
-#define AnimL_195 AnimR
-#define AnimL_200 func_8036D30C_Anim
-#define AnimL_203 func_8036D30C_Anim
-#define AnimL_226 func_8036D30C_Anim
-#define AnimL_228 func_8036D30C_Anim
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define AnimL_195 AnimR
-#define AnimL_200 AnimR
-#define AnimL_203 AnimR
-#define AnimL_226 AnimR
-#define AnimL_228 AnimR
-#define AnimL_58 AnimEarly
-#define AnimL_63 AnimEarly
-typedef struct func_8036D30C_Anim {
-    s32 id;
-    u16 frame;
-    u8 pad6[2];
-    f32 speed;
-} func_8036D30C_Anim;
 struct func_8036DF48_Struct {
     u8 pad0[2];
     s16 unk2;
@@ -4829,15 +4505,6 @@ void func_8036E0A4(s32 arg0, s32 arg1) {
         }
     }
 }
-#undef ACAT2
-#undef ACAT
-#undef AnimL_58
-#undef AnimL_63
-#undef AnimL_195
-#undef AnimL_200
-#undef AnimL_203
-#undef AnimL_226
-#undef AnimL_228
 #undef AnimEarly0
 #undef func_8036D30C_Anim
 #undef func_8036DF48_Struct

@@ -338,10 +338,6 @@ void func_80227750(struct func_80227750_Outer *arg0) {
 
 extern f32 D_801BEC60[];
 extern u8 D_802407C8[];
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
-#define func_80228ABC LP(fA, __LINE__)
-#undef func_80228ABC
 
 typedef struct func_802277A0_Struct {
     u8 pad0[4];
@@ -722,10 +718,6 @@ void func_8022811C(void *arg0, struct func_8022811C_Outer **arg1) {
 #undef func_80227D44
 #undef func_8022811C_Glob
 
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_80228ABC LP(fA, __LINE__)
-#undef func_80228ABC
 extern void func_801470E8(s32 a, s32 b, s32 c, u8 d);
 extern u8 B_801BEC68[];
 

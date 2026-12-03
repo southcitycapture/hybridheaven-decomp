@@ -570,11 +570,6 @@ volatile s32 arg1;
 #define func_8024AA38_Struct func_8024AA38_Struct__func_8024ACB8
 #define func_8024AD4C func_8024AD4C__func_8024ACB8
 extern void func_8024ACB8();
-#define LPX(a, b) a##b
-#define LP(a, b) LPX(a, b)
-#define func_8024ACB8 LP(func_8024ACB8_L, __LINE__)
-#define func_8024ACB8_L539 func_8024ACB8
-#define func_8024AD4C LP(func_8024AD4C_L, __LINE__)
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern s32 func_800178E8(void);
@@ -591,7 +586,6 @@ typedef struct func_8024AA38_Struct {
     s32 unk8;
 } func_8024AA38_Struct;
 
-#undef func_8024ACB8
 #undef func_8024AD4C
 extern void func_8024AD4C();
 extern func_8024AA38_Struct D_802534C4;
@@ -609,9 +603,6 @@ volatile s32 arg1;
         }
     }
 }
-#undef LPX
-#undef LP
-#undef func_8024ACB8_L539
 #undef D_802534C4
 #undef D_80253800
 #undef func_800058DC

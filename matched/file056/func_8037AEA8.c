@@ -1,12 +1,34 @@
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
-#define func_8037AEA8 D_8037AEA8
-#define func_8037AC08 LP(fA_, __LINE__)
-#define func_8037B118 LP(fB_, __LINE__)
-#include "context.h"
-#undef func_8037AEA8
-#undef func_8037AC08
-#undef func_8037B118
+#include "common.h"
+extern s8 D_8038A93C;
+s32 func_80010550(s32, s32, s32);
+void func_80020744(s32);
+extern s32 func_80020DAC(s32);
+typedef struct func_8037A320_StructE {
+    u32 w0;
+    s16 h4;
+    s16 h6;
+    s32 w8;
+} func_8037A320_StructE;
+typedef struct func_8037A320_StructP {
+    u8 pad[0x1C];
+    func_8037A320_StructE e;
+} func_8037A320_StructP;
+typedef struct func_8037A320_StructA {
+    u8 pad[0x30];
+    u32 unk30;
+    u8 pad2[0xC];
+    f32 unk40;
+    u8 pad3[4];
+    f32 unk48;
+    u8 pad4[0x10];
+    func_8037A320_StructP *unk5C;
+} func_8037A320_StructA;
+typedef struct func_8037B9F0_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } func_8037B9F0_StructB;
+extern u16 D_8017DC42;
+extern s32 func_800058DC();
+extern s32 func_8013A28C();
+extern s32 func_801DFAA4();
+extern s32 func_8037B9F0(func_8037B9F0_StructB *arg0);
 
 typedef struct func_8037AEA8_StructU {
     u32 w0;
@@ -19,7 +41,6 @@ typedef struct func_8037AEA8_StructP {
         func_8037AEA8_StructU u;
     } x;
 } func_8037AEA8_StructP;
-
 extern void func_8037AFD0();
 extern void func_8037B86C();
 

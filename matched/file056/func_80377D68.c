@@ -1,10 +1,6 @@
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
 #define func_80377D68 func_80377D68_ctx
-#define func_80376ADC LP(fA, __LINE__)
 #include "context.h"
 #undef func_80377D68
-#undef func_80376ADC
 
 typedef struct {
     f32 unk0;

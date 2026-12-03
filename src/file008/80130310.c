@@ -35,6 +35,8 @@ extern void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2);
 
 
 
+
+
 s32 func_80130310(u32 arg0) {
     s32 var_v1;
     s32 var_v1_2;
@@ -72,6 +74,11 @@ s32 func_80130310(u32 arg0);
 extern f64 D_8018D680;
 f32 func_8002FC20(f32, f32);
 
+#undef func_8002FC20
+#undef func_80130310
+#define func_80130310 func_80130310__func_801303D8_c39a3a2e
+s32 func_80130310(u32 arg0);
+
 u16 func_801303D8(f32 arg0, f32 arg1) {
     f32 len;
     f32 x;
@@ -79,10 +86,9 @@ u16 func_801303D8(f32 arg0, f32 arg1) {
     f32 alen;
     u16 r;
     s32 a;
-    u16 v;
 
-    x = arg1 < 0.0f ? -arg1 : arg1, y = arg0 < 0.0f ? -arg0 : arg0;
-    len = func_8002FC20(x * x + y * y, x);
+    x = arg1 < 0.0f ? -arg1 : arg1; y = arg0 < 0.0f ? -arg0 : arg0;
+    len = func_8002FC20(x * x + y * y);
     alen = len < 0.0f ? -len : len;
     if (!((f64) alen < (1e-06))) {
         x /= len;
@@ -106,26 +112,21 @@ u16 func_801303D8(f32 arg0, f32 arg1) {
             a = 0x2000;
         }
         r = 0x4000 - func_80130310(a);
-    } else {
-        v = 0x2000;
-        if (x == y) {
-            r = v;
-        }
+    } else if (x == y) {
+        r = 0x2000;
     }
     if (arg1 < 0.0f && arg0 >= 0.0f) {
         r = 0x8000 - r;
-        goto done;
-    }
-    if (arg1 < 0.0f && arg0 < 0.0f) {
+    } else if (arg1 < 0.0f && arg0 < 0.0f) {
         r = r + 0x8000;
-        goto done;
-    }
-    if (arg1 >= 0.0f && arg0 < 0.0f) {
+    } else if (arg1 >= 0.0f && arg0 < 0.0f) {
         r = 0x10000 - r;
     }
-done:
     return r;
 }
+#undef func_80130310
+#define func_8002FC20 func_8002FC20__func_801303D8
+#define func_80130310 func_80130310__func_801303D8
 #undef D_8018D680
 #undef func_8002FC20
 #undef func_80130310
@@ -133,9 +134,11 @@ done:
 
 
 
+
 void func_80130610(u16 arg0) {
-    func_80029280((f32) ((f64) ((f32) arg0 / 32768.0f) * (3.141592653589793)));
+    func_80029280(arg0 / 32768.0f * 3.141592653589793);
 }
+
 
 
 
@@ -156,61 +159,63 @@ f32 func_801306D0(s32 arg0, f32 *arg1) {
 
 
 
-f32 func_80130708(s32 arg0) {
-    f32 temp_fv1;
-    f32 sp18;
+#define func_801306D0 func_801306D0__func_80130708
 
-    if (&arg0 == NULL) {
+/* private prototype: this call only matches with a u16 first parameter (the file's definition says s32) */
+f32 func_801306D0(u16, f32 *);                      /* extern */
+
+f32 func_80130708(u16 angle) {
+    f32 sine;
+    f32 cosine;
+
+    sine = func_801306D0(angle, &cosine);
+    if (cosine == 0.0f) {
         return 0.0f;
     }
-    temp_fv1 = func_801306D0(arg0 & 0xFFFF, &sp18);
-    if (sp18 == 0.0f) {
-        return 0.0f;
-    }
-    return temp_fv1 / sp18;
+    return sine / cosine;
 }
+#undef func_801306D0
+
+
 
 
 
 f32 func_80130754(u16 arg0) {
-    u16 temp_v0;
-
-    arg0 = arg0 & 0x3FF;
-    arg0 = (arg0 * 2) & 0xFFFF;
-    temp_v0 = arg0;
+    arg0 = (arg0 & 0x3FF) * 2;
     if (arg0 < 0x200) {
         return D_801763A0[arg0];
     }
-    if (temp_v0 < 0x400) {
-        return *(f32 *)((u8 *)D_801773A0 + (-(temp_v0 * 4)));
+    if (arg0 < 0x400) {
+        return D_801763A0[0x400 - arg0];
     }
-    if (temp_v0 < 0x600) {
-        return -*(f32 *)((u8 *)D_801753A0 + temp_v0 * 4);
+    if (arg0 < 0x600) {
+        return -D_801763A0[arg0 - 0x400];
     }
-    return -*(f32 *)((u8 *)D_801783A0 + (-(temp_v0 * 4)));
+    return -D_801763A0[0x800 - arg0];
 }
 
 
 
-f32 func_801307E4(u16 arg0) {
-    u16 temp_v0;
 
-    arg0 = arg0 & 0x3FF;
-    arg0 = (arg0 * 2) & 0xFFFF;
-    temp_v0 = arg0;
-    if (arg0 < 0x200) {
-        return D_801763A4[arg0];
+
+f32 func_801307E4(u16 angle) {
+    angle = (angle & 0x3FF) * 2;
+    if (angle < 0x200) {
+        return D_801763A4[angle];
     }
-    if (temp_v0 < 0x400) {
-        return -*(f32 *)((u8 *)D_801773A4 + (-(temp_v0 * 4)));
+    if (angle < 0x400) {
+        return -D_801763A4[0x400 - angle];
     }
-    if (temp_v0 < 0x600) {
-        return -*(f32 *)((u8 *)D_801753A4 + temp_v0 * 4);
+    if (angle < 0x600) {
+        return -D_801763A4[angle - 0x400];
     }
-    return *(f32 *)((u8 *)D_801783A4 + (-(temp_v0 * 4)));
+    return D_801763A4[0x800 - angle];
 }
 
 #undef func_80130874
+
+
+/* GGA: mathSinCos (D_801763A0 = GGA gMathSinTable: (sin, cos) pairs over a quarter turn) */
 
 
 /* GGA: mathSinCos (D_801763A0 = GGA gMathSinTable: (sin, cos) pairs over a quarter turn) */
@@ -228,20 +233,35 @@ f32 func_80130874(u16 angle, f32 *c) {
 
 
 
-f32 func_8013099C(s32 arg0) {
-    f32 temp_fv1;
-    f32 sp18;
+#undef func_80130874
+#define func_80130874 func_80130874__func_8013099C
 
-    temp_fv1 = func_80130874((*(s32 *) &arg0) & 0x3FF & 0xFFFF, &sp18);
-    if (sp18 == 0.0f) {
+f32 func_80130874(u16 angle, f32 *c);
+
+f32 func_8013099C(u16 arg0) {
+    f32 sin;
+    f32 cos;
+
+    arg0 &= 0x3FF;
+    sin = func_80130874(arg0, &cos);
+    if (cos == 0.0f) {
         return 0.0f;
     }
-    return temp_fv1 / sp18;
+    return sin / cos;
 }
+#undef func_80130874
+#define func_80130874 func_80130874__decl
 
-s32 func_801309EC(void) {
-    return ((s32) (func_801303D8() + 0x20) >> 6) & 0x3FF & 0xFFFF;
+#undef func_801303D8
+#define func_801303D8 func_801303D8__func_801309EC
+extern u16 func_801303D8(f32 arg0, f32 arg1);
+
+u16 func_801309EC(f32 arg0, f32 arg1) {
+    return ((func_801303D8(arg0, arg1) + 0x20) >> 6) & 0x3FF;
 }
+#undef func_801303D8
+#define func_801303D8 func_801303D8__decl
+
 
 
 
@@ -257,6 +277,7 @@ f32 func_80130A18(f32 arg0) {
     }
     return 0.0f;
 }
+
 
 
 void func_80130AA0(s16 arg0, s16 arg1, s16 arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
@@ -282,6 +303,8 @@ void func_80130AA0(s16 arg0, s16 arg1, s16 arg2, f32 *arg3, f32 *arg4, f32 *arg5
     *arg4 = oy;
     *arg5 = oz;
 }
+
+
 
 
 
@@ -313,6 +336,26 @@ typedef struct func_80130CBC_Struct {
     f32 f44;
 } func_80130CBC_Struct;
 
+#undef func_80130F74
+#undef func_80131074
+#define func_80130CBC_Struct func_80130CBC_Struct__func_80130CBC
+#define func_80130F74 func_80130F74__func_80130CBC
+#define func_80131074 func_80131074__func_80130CBC
+extern s32 func_80130F74(f32 *);
+extern s32 func_80131074(f32 *, f32 *, f32 *);
+
+typedef struct func_80130CBC_Struct {
+    u8 pad0[0x1C];
+    f32 f1C;
+    u8 pad20[0x10];
+    f32 f30;
+    f32 f34;
+    f32 f38;
+    f32 f3C;
+    f32 f40;
+    f32 f44;
+} func_80130CBC_Struct;
+
 f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5) {
     f32 sp44[3];
     f32 sp38[3];
@@ -328,8 +371,8 @@ f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     sp38[2] = arg3 - arg0->f38;
     func_80130F74(sp44);
     func_80131074(sp38, sp2C, sp44);
-    sp24 = func_8001EB64((s16) (s32) (((arg0->f1C / (f32)2.0) * 8192.0f) / 360.0f));
-    r = (-sp2C[2] * func_8001EAD0((s16) (s32) (((arg0->f1C / (f32)2.0) * 8192.0f) / 360.0f))) / sp24;
+    sp24 = func_8001EB64((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f));
+    r = (-sp2C[2] * func_8001EAD0((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f))) / sp24;
     if (r < 0.0f) {
         return r;
     }
@@ -337,6 +380,11 @@ f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     *arg5 = sp2C[1] / r;
     return r;
 }
+#undef func_80130CBC_Struct
+#undef func_80130F74
+#undef func_80131074
+#define func_80130F74 func_80130F74__decl
+#define func_80131074 func_80131074__decl
 
 #define func_80001060 func_80001060__func_80130E34
 #define func_80130CBC func_80130CBC__func_80130E34
@@ -468,12 +516,13 @@ s32 func_80130F74(f32 *a) {
 #define D_8018D6B0 D_8018D6B0__func_80131074
 extern f64 D_8018D6B0;
 
+
 s32 func_80131074(f32 *arg0, f32 *arg1, f32 *arg2) {
     f32 temp[3];
-    f32 temp_fv0_2;
+    f32 len;
 
-    temp_fv0_2 = func_8002FC20((arg2[0] * arg2[0]) + (arg2[2] * arg2[2]));
-    if ((f64) (temp_fv0_2 < 0.0f ? -temp_fv0_2 : temp_fv0_2) < (1e-06)) {
+    len = func_8002FC20((arg2[0] * arg2[0]) + (arg2[2] * arg2[2]));
+    if ((len < 0.0f ? -len : len) < 1e-06) {
         arg1[0] = arg0[0];
         if (arg2[1] > 0.0f) {
             arg1[1] = -arg0[2];
@@ -484,8 +533,8 @@ s32 func_80131074(f32 *arg0, f32 *arg1, f32 *arg2) {
         }
         return 0;
     }
-    temp[0] = ((arg0[0] * arg2[2]) - (arg0[2] * arg2[0])) / temp_fv0_2;
-    temp[1] = ((-((arg0[0] * arg2[0]) + (arg0[2] * arg2[2])) * arg2[1]) / temp_fv0_2) + (arg0[1] * temp_fv0_2);
+    temp[0] = ((arg0[0] * arg2[2]) - (arg0[2] * arg2[0])) / len;
+    temp[1] = ((-((arg0[0] * arg2[0]) + (arg0[2] * arg2[2])) * arg2[1]) / len) + (arg0[1] * len);
     temp[2] = arg0[0] * arg2[0] + arg0[1] * arg2[1] + arg0[2] * arg2[2];
     arg1[0] = temp[0];
     arg1[1] = temp[1];
@@ -652,6 +701,15 @@ typedef struct func_801315A8_Struct {
     u16 f4;
 } func_801315A8_Struct;
 
+#define func_801315A8_Struct func_801315A8_Struct__func_801315A8
+
+
+typedef struct func_801315A8_Struct {
+    u16 f0;
+    u16 f2;
+    u16 f4;
+} func_801315A8_Struct;
+
 void func_801315A8(func_801315A8_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10) {
     f32 v;
 
@@ -661,7 +719,7 @@ void func_801315A8(func_801315A8_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32
     } else {
         v = arg2;
     }
-    if ((f64) v < (1e-06)) {
+    if (v < 1e-6) {
         if ((arg2 > 0.0f) || ((arg2 == 0.0f) && (arg0->f0 & 0x200))) {
             arg0->f0 = 0;
             arg0->f4 = D_801309EC((arg5 * arg7 * arg10) - (arg6 * arg9), -arg5 * arg8);
@@ -674,6 +732,7 @@ void func_801315A8(func_801315A8_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32
         arg0->f4 = D_801309EC(arg3 / arg2, arg4 / arg2);
     }
 }
+#undef func_801315A8_Struct
 
 #define D_8018D6C8 D_8018D6C8__func_8013173C
 
@@ -820,14 +879,7 @@ void func_801318D8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
 #define func_8013173C_Struct func_8013173C_Struct__func_80131B24
 #define ADIFF(a, b) ((((a) - (b)) & 0x200) ? ((b) - (a)) : ((a) - (b)))
 #define arg0 ((func_8013173C_Struct *)arg0_)
-#define CAT_(a, b) a##b
-#define CAT(a, b) CAT_(a, b)
 #define arg0_
-#define func_8013173C_Struct CAT(SA_, __LINE__)
-#define SA_134 func_8013173C_Struct
-#define SA_142 *x0)(int
-#define SA_144 *x1)(int
-typedef struct func_8013173C_Struct { u16 unk0; u16 unk2; u16 unk4; } func_8013173C_Struct;
 #define arg0 ((func_8013173C_Struct *)arg0_)
 
 #undef arg0
@@ -862,14 +914,11 @@ void func_80131B24(u16 *arg0, u16 *arg1, u16 *arg2, u16 arg3, u16 arg4, u16 arg5
     }
 }
 #undef ADIFF
-#undef CAT_
-#undef CAT
-#undef SA_134
-#undef SA_142
-#undef SA_144
 #undef func_8013173C_Struct
 #define ADIFF(a, b) ((((a) - (b)) & 0x200) ? ((b) - (a)) : ((a) - (b)))
 
+
+/* GGA: mathRotAltEuler */
 
 /* GGA: mathRotAltEuler */
 void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2) {

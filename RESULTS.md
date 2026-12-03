@@ -921,5 +921,7 @@ Progress as of 2026-12-03: **99.05% of the code** (15886 of 15940 functions, inc
 | `unify_loop0554` | unify_loop0554 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
 | `blastOpusRepair` | blastOpusRepair | opus-5-5 | 226 | 172 | 76% | $151.03 | $0.878 |  |
 | `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 370 | 241 | 65% | $164.90 | $0.684 |  |
+| `unify_loop0555` | unify_loop0555 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0556` | unify_loop0556 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.

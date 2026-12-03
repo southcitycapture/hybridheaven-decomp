@@ -1,7 +1,4 @@
 #include "common.h"
-#define CAT_(a,b) a##b
-#define CAT(a,b) CAT_(a,b)
-#define func_801C9328 CAT(func_801C9328_L, __LINE__)
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void func_800058DC(void *, void *, void *, void *);
 extern void func_80005E44(s32, void *);
@@ -57,8 +54,6 @@ typedef struct func_801C8B20_Outer {
     func_801C8B20_Inner *unk30;
 } func_801C8B20_Outer;
 void func_801C8B20(func_801C8B20_Arg *arg0, func_801C8B20_Outer **arg1);
-extern u8 func_801C9328[];
-
 
 typedef struct func_801C896C_StructCopy {
     s32 unk0, unk4, unk8, unkC;

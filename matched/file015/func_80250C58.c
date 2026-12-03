@@ -1,13 +1,5 @@
-#define MYCAT2(a, b) a##b
-#define MYCAT(a, b) MYCAT2(a, b)
-#define func_8024F188 MYCAT(func_8024F188_, __LINE__)
-#define func_8024F24C MYCAT(func_8024F24C_, __LINE__)
-#define func_8024F818 MYCAT(func_8024F818_, __LINE__)
-#define func_8024FECC MYCAT(func_8024FECC_, __LINE__)
-#define func_80250334 MYCAT(func_80250334_, __LINE__)
-#define func_8011AAF4 func_8011AAF4_ctx
-#include "context.h"
-#undef func_8011AAF4
+#include "common.h"
+extern void func_800058DC(void *, void *);
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 typedef struct func_80250C58_Struct {

@@ -1,9 +1,5 @@
-#define CAT2(a, b) a##b
-#define CAT(a, b) CAT2(a, b)
-#define func_8024D9B8 CAT(func_8024D9B8_L, __LINE__)
 #define func_80380F94 func_80380F94_ctx
 #include "context.h"
-#undef func_8024D9B8
 #undef func_80380F94
 
 extern s32 func_8012C6B4(s32);

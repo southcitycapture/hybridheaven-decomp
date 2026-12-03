@@ -1,22 +1,10 @@
 #include "common.h"
-#define func_80254B3C_Args func_80254B3C_Args_first
-#define func_80254B3C_Node func_80254B3C_Node_first
-#define hzP2(a, b) a##b
-#define hzP(a, b) hzP2(a, b)
-#define func_8001EAD0__func_80256034 hzP(hzq_, __LINE__)
-#define hzq_592 func_8001EAD0__k592
-#define hzq_599 func_8001EAD0__func_80256034
 extern s32 D_8025DE24;
 extern void func_800058DC(void *, void *);
-#define CAT2(a, b) a##b
-#define CAT(a, b) CAT2(a, b)
-#define func_8001EAD0__func_80256034 CAT(func_8001EAD0__func_80256034Q, __LINE__)
 extern void func_80020718(s32);
 extern s32 func_8012C6B4(s32);
 extern void func_801518D4(s32, s32, s32);
 extern void func_801C2F0C(s32, void *);
-typedef struct { u8 pad[0x28]; } func_80254B3C_Args_first;
-typedef struct { u8 pad[0x28]; } func_80254B3C_Node_first;
 typedef struct func_80255B30_A0 {
     u8 pad0[0x40]; f32 unk40; f32 unk44; f32 unk48;
     u8 pad4C[0x92 - 0x4C]; u16 unk92; u8 pad94[4];
@@ -35,8 +23,6 @@ typedef struct func_80251820_Node { u8 pad0[0x22]; u8 unk22; } func_80251820_Nod
 void func_80256034(func_80251820_Ctx *arg0, func_80251820_Node **arg1);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 
-#undef func_80254B3C_Args
-#undef func_80254B3C_Node
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct func_80253680_StructInner {
     u8 pad0[4];

@@ -1,14 +1,7 @@
 #include "common.h"
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_8035AFEC LP(fA, __LINE__)
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-extern void func_8035AFEC();
-
 
 typedef struct func_8036048C_Leaf {
     u8 pad0[0x12];

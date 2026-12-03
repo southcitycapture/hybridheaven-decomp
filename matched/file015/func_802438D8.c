@@ -1,33 +1,14 @@
 #include "common.h"
-#define SGP2(a, b) a##b
-#define SGP(a, b) SGP2(a, b)
-#define func_80242F38_StructGlobal SGP(SG_, __LINE__)
-#define SG_348 struct SG_407
-#define SG_412 struct SG_407
-#define SG_413 struct SG_407
-#define SG_584 struct SG_407
-#define func_80242A54 SGP(FA_, __LINE__)
-#define func_8024315C SGP(FB_, __LINE__)
-#define func_8024443C SGP(FC_, __LINE__)
 extern void func_800058DC(void *, void *);
 extern void func_800179B0(void *);
 extern void func_80133980(s32);
 extern void func_801C2F0C(s32, s16 *);
 extern s32 func_801C3044(void);
-extern u8 func_80242A54[];
-typedef struct func_80242F38_StructGlobal {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_80242F38_StructGlobal;
-void func_8024315C(void);
 typedef struct func_802439EC_Struct {
     u8 pad0[0x3C];
     s16 unk3C;
 } func_802439EC_Struct;
 void func_802439EC(func_802439EC_Struct *arg0, s32 arg1);
-extern void func_8024443C(void);
-
 
 extern u8 D_80252454[];
 

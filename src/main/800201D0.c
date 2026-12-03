@@ -149,10 +149,6 @@ void func_800203C4(func_800203C4_Struct *arg0) {
 #define func_80022044 func_80022044__func_80020460
 #define func_80022778 func_80022778__func_80020460
 #define func_80022DC0 func_80022DC0__func_80020460
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 extern u8 D_800CBAB1;
 extern s32 D_800CBB48;
 extern u16 D_800CBB4C;
@@ -215,8 +211,6 @@ loop:
     }
     return 0x1388;
 }
-#undef LQ
-#undef LP
 #undef D_800CBAB1
 #undef D_800CBB48
 #undef D_800CBB4C
@@ -482,12 +476,7 @@ s16 arg2;
 }
 
 #define func_80024114 func_80024114__func_800209E4
-#define HH_CAT2(a, b) a##b
-#define HH_CAT(a, b) HH_CAT2(a, b)
-#define func_80024114 HH_CAT(HHf_, __LINE__)
-#define HHf_350 func_80024114
 #define func_800209E4 HHself_func
-extern s32 func_80024114(s32 arg0, u8 arg1, s8 arg2);
 #undef func_80024114
 #undef func_800209E4
 
@@ -513,9 +502,6 @@ u8 arg1;
     }
     return D_800CBAF0[arg0].b;
 }
-#undef HH_CAT2
-#undef HH_CAT
-#undef HHf_350
 #undef func_80024114
 
 
@@ -2433,10 +2419,6 @@ void func_800229FC(void) {
 
 #undef func_80022A84
 #define func_8002B380 func_8002B380__func_80022A84
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 extern void func_8002B380(s32, void *, s32, s32);
 
 typedef struct func_80022A84_Struct {
@@ -2508,8 +2490,6 @@ void func_80022A84(u8 arg0) {
 #undef func_80022A84_Struct
 #undef func_8002B380
 #define func_8002B380 func_8002B380__func_80022A84
-#undef LQ
-#undef LP
 #undef func_8002B380
 #define func_80022A84 func_80022A84__merge_frozen
 
@@ -2656,8 +2636,6 @@ void func_80022C8C(void) {
 #define func_80024114 func_80024114__func_80022D20
 #define ZQ(a, b) a##_##b
 #define ZP(a, b) ZQ(a, b)
-#define zA_319 func_80024114_ctx319
-#define zA_350 func_80024114
 typedef struct func_80022B6C_Struct {
     u16 unk0;
     u16 unk2;
@@ -2701,8 +2679,6 @@ void func_80022D20(u16 arg0) {
 #define func_80022B6C_Struct func_80022B6C_Struct__func_80022D20
 #undef ZQ
 #undef ZP
-#undef zA_319
-#undef zA_350
 #undef D_800CBAC4
 #undef func_80022B6C_Struct
 #undef func_80024114
@@ -3122,15 +3098,6 @@ extern s32 D_800498F0;
 extern u8 D_800CBAB4;
 extern u8 D_800CBBE0[];
 extern void *D_800CBDA4;
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define arg2 LP(A2, __LINE__)
-#define A2_64 arg2
-#define A2_78 arg2
-#define A2_81 arg2
-#define A2_88 arg2
-#define A2_376 arg2, ...
-#undef arg2
 
 typedef struct func_80023520_Struct {
     u8 pad0[6];
@@ -3270,13 +3237,6 @@ void func_80023520(void) {
         }
     }
 }
-#undef LP
-#undef LQ
-#undef A2_64
-#undef A2_78
-#undef A2_81
-#undef A2_88
-#undef A2_376
 #undef PZ
 
 

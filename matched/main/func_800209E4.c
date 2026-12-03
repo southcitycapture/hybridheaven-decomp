@@ -1,10 +1,5 @@
-#define HH_CAT2(a, b) a##b
-#define HH_CAT(a, b) HH_CAT2(a, b)
-#define func_80024114 HH_CAT(HHf_, __LINE__)
-#define HHf_350 func_80024114
 #define func_800209E4 HHself_func
 #include "context.h"
-#undef func_80024114
 #undef func_800209E4
 
 /* GGA: sndParamValue */

@@ -1,15 +1,4 @@
 #include "common.h"
-#define func_80242F38_StructGlobal SGP(__LINE__)
-#define SGP(l) SGQ(l)
-#define SGQ(l) SG##l
-#define SG348 struct SGT
-#define SG407 SGT
-#define SG411 SGtd
-#define SG412 struct SGT
-#define SG413 struct SGT
-#define SG584 struct SGT
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 extern u8 D_801BBBF0[];
 typedef struct func_80241F20_Node { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; } func_80241F20_Node;
 typedef struct func_80241F20_Mid { u8 pad0[0x2C]; func_80241F20_Node *unk2C; } func_80241F20_Mid;
@@ -25,11 +14,6 @@ typedef struct func_80241F20_Struct {
 extern void func_800058DC(void *, void *);
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C2F0C(s32, s16 *);
-typedef struct func_80242F38_StructGlobal {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_80242F38_StructGlobal;
 typedef struct func_8024381C_StructArg {
     u8 pad[0x3C];
     u16 unk3C;
@@ -43,7 +27,6 @@ typedef struct func_8024381C_StructLocal {
     u8 padC[0x14];
 } func_8024381C_StructLocal;
 
-#undef func_80242F38_StructGlobal
 extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_80258640[];
 extern s16 D_80089354;

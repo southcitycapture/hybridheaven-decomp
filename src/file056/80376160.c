@@ -1074,11 +1074,6 @@ void func_80376DC0(struct func_80376DC0_Struct *arg0, s32 arg1) {
 #define func_803770A8_Struct func_803770A8_Struct__func_80376F84
 #define func_803770A8_StructInner func_803770A8_StructInner__func_80376F84
 #define func_8037769C_Glob func_8037769C_Glob__func_80376F84
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
-#define func_80376ADC LP(fA, __LINE__)
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
 struct func_803770A8_StructInner {
     u8 pad[0x1C];
     s32 unk1C;
@@ -1146,13 +1141,10 @@ extern func_80376F84_D D_8017DC40;
 #undef D_80388784
 #undef D_80388790
 #undef GL
-#undef LP
-#undef LP2
 #undef func_80005670
 #undef func_800058DC
 #undef func_80011140
 #undef func_8014C0A8
-#undef func_80376ADC
 #undef func_803770A8
 #undef func_803770A8_Struct
 #undef func_803770A8_StructInner
@@ -1175,26 +1167,18 @@ extern func_80376F84_D D_8017DC40;
 #define func_803770A8_StructInner func_803770A8_StructInner__func_80376F84_02143efe
 #define func_80377140_Struct func_80377140_Struct__func_80376F84_02143efe
 #define func_8037769C_Glob func_8037769C_Glob__func_80376F84_02143efe
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
-#define func_80376ADC LP(fA, __LINE__)
 typedef struct func_80377140_Struct {
     u8 pad[6];
     u16 unk6;
     u16 unk8;
 } func_80377140_Struct;
 extern func_80377140_Struct D_801BBBF0;
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
 typedef struct func_8037769C_Glob {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } func_8037769C_Glob;
 extern void func_80011140(s32, void *, func_8037769C_Glob, s32);
-extern u8 func_80376ADC[];
 struct func_803770A8_StructInner {
     u8 pad[0x1C];
     s32 unk1C;
@@ -1276,8 +1260,6 @@ void func_80376F84(func_80376F84_Arg0 *arg0, s32 arg1) {
         func_800058DC(arg0, (void *)func_803770A8);
     }
 }
-#undef LP2
-#undef LP
 #undef GL
 #undef D_8017DC40
 #undef D_801BBBF0
@@ -1301,20 +1283,14 @@ void func_80376F84(func_80376F84_Arg0 *arg0, s32 arg1) {
 #define D_80388784 D_80388784__func_80376F84
 #define D_80388790 D_80388790__func_80376F84
 #define GL ((func_80376F84_Glob *)&D_801BBBF0)
-#define LP(a, b) LP2(a, b)
-#define LP2(a, b) a##b
 #define func_80005670 func_80005670__func_80376F84
 #define func_800058DC func_800058DC__func_80376F84
 #define func_80011140 func_80011140__func_80376F84
 #define func_8014C0A8 func_8014C0A8__func_80376F84
-#define func_80376ADC LP(fA, __LINE__)
 #define func_803770A8 func_803770A8__func_80376F84
 #define func_803770A8_Struct func_803770A8_Struct__func_80376F84
 #define func_803770A8_StructInner func_803770A8_StructInner__func_80376F84
 #define func_8037769C_Glob func_8037769C_Glob__func_80376F84
-#undef LP2
-#undef LP
-#undef func_80376ADC
 #undef GL
 #undef D_8017DC40
 #undef D_80388784
@@ -2036,17 +2012,11 @@ void func_80377CBC(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8
 #define func_80006214 func_80006214__func_80377D68
 #define func_80146088 func_80146088__func_80377D68
 #define func_80377FC4_Struct func_80377FC4_Struct__func_80377D68
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
-#define func_80376ADC LP(fA, __LINE__)
 struct func_80377FC4_Struct {
     u8 pad[4];
     s32 *unk4;
 };
 extern struct func_80377FC4_Struct *D_80171CEC[];
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
-#undef func_80376ADC
 
 typedef struct {
     f32 unk0;
@@ -2133,8 +2103,6 @@ extern func_80377D68_Struct10 D_8038A6F8[];
 #undef D_803888D8
 #undef D_80389EF8
 #undef D_8038A6F8
-#undef LP
-#undef LP2
 #undef func_80006214
 #undef func_80146088
 #undef func_80377FC4_Struct
@@ -2154,15 +2122,11 @@ extern func_80377D68_Struct10 D_8038A6F8[];
 #define func_80377D68_Struct10 func_80377D68_Struct10__func_80377D68_627941ef
 #define func_80377D68_Struct40 func_80377D68_Struct40__func_80377D68_627941ef
 #define func_80377FC4_Struct func_80377FC4_Struct__func_80377D68_627941ef
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
 struct func_80377FC4_Struct {
     u8 pad[4];
     s32 *unk4;
 };
 extern struct func_80377FC4_Struct *D_80171CEC[];
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
 
 typedef struct {
     f32 unk0;
@@ -2308,8 +2272,6 @@ s32 func_80377D68(func_80377D68_Obj *arg0, u16 arg1, s32 arg2, s32 arg3) {
     }
     return ret;
 }
-#undef LP2
-#undef LP
 #undef D_8008DA88
 #undef D_80171CEC
 #undef D_80388770
@@ -2334,13 +2296,9 @@ s32 func_80377D68(func_80377D68_Obj *arg0, u16 arg1, s32 arg2, s32 arg3) {
 #define D_803888D8 D_803888D8__func_80377D68
 #define D_80389EF8 D_80389EF8__func_80377D68
 #define D_8038A6F8 D_8038A6F8__func_80377D68
-#define LP(a, b) LP2(a, b)
-#define LP2(a, b) a##b
 #define func_80006214 func_80006214__func_80377D68
 #define func_80146088 func_80146088__func_80377D68
 #define func_80377FC4_Struct func_80377FC4_Struct__func_80377D68
-#undef LP2
-#undef LP
 #undef D_8008DA88
 #undef D_80171CEC
 #undef D_80388770

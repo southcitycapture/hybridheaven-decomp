@@ -1,7 +1,4 @@
 #include "common.h"
-#define CTXLP2(a, b) a##b
-#define CTXLP(a, b) CTXLP2(a, b)
-#define func_8037B86C_Struct CTXLP(ctxB86C_, __LINE__)
 typedef void ctxB86C_325;
 typedef void ctxB86C_339;
 extern s16 D_80388A68;
@@ -36,9 +33,6 @@ typedef struct func_8037A320_StructA {
 } func_8037A320_StructA;
 void func_8037A320(func_8037A320_StructA *arg0, s32 arg1);
 typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
-typedef struct func_8037B86C_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; u8 *unk5C; } func_8037B86C_Struct;
-
-#undef func_8037B86C_Struct
 
 typedef struct func_80379F04_StructW {
     u8 pad[8];

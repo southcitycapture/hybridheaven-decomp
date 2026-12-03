@@ -3994,10 +3994,6 @@ void func_80247FA8(func_80247FA8_Struct *arg0, s32 arg1)
 #define func_802472C8_StructA func_802472C8_StructA__func_80247FEC
 #define func_802472C8_StructB func_802472C8_StructB__func_80247FEC
 #define func_80248280 func_80248280__func_80247FEC
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
 typedef struct func_802472C8_StructB {
     u8 pad0[0x30];
     f32 f[6];
@@ -4014,8 +4010,6 @@ typedef struct func_80246E60_StructGlobal {
 } func_80246E60_StructGlobal;
 extern func_80246E60_StructGlobal D_80258F3C;
 extern s32 D_80258FD8;
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
 extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
 
 
@@ -4102,8 +4096,6 @@ void func_80247FEC(func_80247FEC_Struct *arg0, s32 arg1) {
         func_8012A94C(arg0, 0x80);
     }
 }
-#undef LQ
-#undef LP
 #undef D_801BBCD8
 #undef D_80258F3C
 #undef D_80258FD8
@@ -4206,10 +4198,6 @@ typedef struct func_80249A58_StructTbl {
     u8 pad1[0x13];
 } func_80249A58_StructTbl;
 extern func_80249A58_StructTbl D_8025C728[];
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
-#define func_80247754 LP(fA, __LINE__)
-#undef func_80247754
 
 typedef struct func_80248484_Struct {
     u8 pad0[0x2C];
@@ -4245,8 +4233,6 @@ extern void func_80248738();
 #undef D_80258FD8
 #undef D_8025C4C0
 #undef D_8025C728
-#undef LP
-#undef LQ
 #undef func_80248738
 #undef func_80249A58_StructTbl
 #define D_801BBCD0 D_801BBCD0__func_80248484_f5ae0272
@@ -4267,10 +4253,6 @@ extern void func_80248738();
 #define func_80248484_Struct func_80248484_Struct__func_80248484_f5ae0272
 #define func_80248738 func_80248738__func_80248484_f5ae0272
 #define func_80249A58_StructTbl func_80249A58_StructTbl__func_80248484_f5ae0272
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
 typedef struct func_802474E4_StructNode {
     u8 pad0[0x4];
     f32 unk4;
@@ -4298,8 +4280,6 @@ typedef struct func_80249A58_StructTbl {
     u8 pad1[0x13];
 } func_80249A58_StructTbl;
 extern struct func_80249A58_StructTbl D_8025C728[];
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
 typedef struct func_80247C54_Struct5 {
     s32 a, b, c, d, e;
 } func_80247C54_Struct5;
@@ -4406,8 +4386,6 @@ void func_80248484(func_80248484_Struct *arg0, s32 arg1) {
         func_800058DC(arg0, func_80248738);
     }
 }
-#undef LQ
-#undef LP
 #undef D_801BBCD0
 #undef D_801BBCD8
 #undef D_80258EB8
@@ -4430,12 +4408,8 @@ void func_80248484(func_80248484_Struct *arg0, s32 arg1) {
 #define D_80258FD8 D_80258FD8__func_80248484
 #define D_8025C4C0 D_8025C4C0__func_80248484
 #define D_8025C728 D_8025C728__func_80248484
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
 #define func_80248738 func_80248738__func_80248484
 #define func_80249A58_StructTbl func_80249A58_StructTbl__func_80248484
-#undef LP
-#undef LQ
 #undef D_80258EB8
 #undef D_80258FD8
 #undef D_8025C4C0
@@ -4720,14 +4694,8 @@ void func_80248998(void *arg0, func_80248998_StructOuter **arg1) {
 #undef func_80248AD0
 #undef func_80247754
 #define func_80248B4C func_80248B4C__func_80248AD0
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
 #define func_80248AD0 D_80248AD0
-#define func_80247754 LP(fA, __LINE__)
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
 #undef func_80248AD0
-#undef func_80247754
 
 typedef struct func_80248AD0_StructInner {
     u8 pad0[0x4];
@@ -4755,8 +4723,6 @@ void func_80248AD0(void *arg0, func_80248AD0_StructOuter **arg1) {
         func_800058DC(arg0, func_80248B4C);
     }
 }
-#undef LP
-#undef LQ
 #undef func_80248B4C
 #define func_80247754 func_80247754__decl
 #define func_80248AD0 func_80248AD0__decl
@@ -5795,10 +5761,6 @@ void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg
 #define func_80249704_StructObj func_80249704_StructObj__func_8024A168
 #define func_80249A58_StructTbl func_80249A58_StructTbl__func_8024A168
 #define N (arg0->mid->node)
-#define ZP2(a, b) a##b
-#define ZP1(a, b) ZP2(a, b)
-#define zA_140 func_8012CE9C_ctx140
-#define zA_756 func_8012CE9C
 extern void D_8012D8C8(void *, s32, s32, f32, s32, s32);
 typedef struct func_802474E4_StructNode {
     u8 pad0[0x4];
@@ -6066,10 +6028,6 @@ void func_8024A168(func_8024A168_StructA *arg0, func_8024A168_StructB *arg1) {
     }
 }
 #undef N
-#undef ZP2
-#undef ZP1
-#undef zA_140
-#undef zA_756
 #undef NG
 #undef NB
 #undef VV

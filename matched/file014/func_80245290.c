@@ -1,12 +1,19 @@
-#define CQ(p, l) p##_##l
-#define CP(p, l) CQ(p, l)
-#define func_80243820 CP(fA, __LINE__)
-#define func_802448C8 CP(fB, __LINE__)
-#define func_80244988 CP(fC, __LINE__)
-#include "context.h"
-#undef func_80243820
-#undef func_802448C8
-#undef func_80244988
+#include "common.h"
+extern s32 D_80010550(s32, void *);
+extern void func_800058DC(void *, void *);
+extern void func_80020744(s32, void *, void *);
+extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+struct func_802438E4_Table {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+extern void func_8013A334(f32 *, s32, void *, s32);
+struct func_80246478_Child {
+    u8 pad0[0x78];
+    s16 unk78;
+};
 
 struct func_80245290_Info {
     u8 pad0[0x10];
@@ -31,7 +38,7 @@ extern void func_8024541C();
 void func_80245290(struct func_80245290_Struct *arg0, s32 arg1) {
     struct func_80246478_Child *s1;
     f32 sp60[3];
-    extern void func_80020744();
+extern void func_80020744();
 
     s1 = arg0->unk5C;
     func_8013A334(sp60, arg1, s1, 6);

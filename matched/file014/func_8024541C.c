@@ -1,12 +1,4 @@
-#define CP2(a, b) a##b
-#define CP(a, b) CP2(a, b)
-#define func_80243820 CP(func_80243820_, __LINE__)
-#define func_802448C8 CP(func_802448C8_, __LINE__)
-#define func_80244988 CP(func_80244988_, __LINE__)
 #include "context.h"
-#undef func_80243820
-#undef func_802448C8
-#undef func_80244988
 extern u8 D_8024A754[];
 extern struct func_802438E4_Table D_802484AC;
 void func_802455D8();

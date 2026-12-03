@@ -24,15 +24,6 @@ void func_802408F0(s32 arg0, s32 arg1) {
 #define func_80242A54 func_80242A54__func_80240930
 #define func_8024315C func_8024315C__func_80240930
 #define func_8024443C func_8024443C__func_80240930
-#define SGCAT2(a, b) a##b
-#define SGCAT(a, b) SGCAT2(a, b)
-#define func_80242F38_StructGlobal SGCAT(SG_, __LINE__)
-#define SG_348 struct SGtag
-#define SG_407 SGtag
-#define SG_411 func_80242F38_StructGlobal
-#define SG_412 func_80242F38_StructGlobal
-#define SG_413 func_80242F38_StructGlobal
-#define SG_584 func_80242F38_StructGlobal
 #define F30_7 func_80240930_ctxdummy
 #define F54_342 func_80242A54_ctxdummy
 #define F54_351 func_80242A54
@@ -47,15 +38,9 @@ extern s32 func_8000C3B0(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_80133A24(s32);
 extern u8 func_80242A54[];
-typedef struct func_80242F38_StructGlobal {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_80242F38_StructGlobal;
 void func_8024315C(void);
 extern void func_8024443C(void);
 
-#undef func_80242F38_StructGlobal
 
 typedef struct func_80240930_StructSub {
     u8 pad0[4];
@@ -120,14 +105,6 @@ void func_80240930(void *arg0, func_80240930_StructNode **arg1) {
     }
     func_800058DC(arg0, func_80240C00);
 }
-#undef SGCAT2
-#undef SGCAT
-#undef SG_348
-#undef SG_407
-#undef SG_411
-#undef SG_412
-#undef SG_413
-#undef SG_584
 #undef F30_7
 #undef F54_342
 #undef F54_351
@@ -205,23 +182,9 @@ void func_80240C00(func_80240C00_Struct2 *arg0, s32 arg1) {
 #define func_801C2FF8 func_801C2FF8__func_80240E14
 #define func_80241130 func_80241130__func_80240E14
 #define func_80242F38_StructGlobal func_80242F38_StructGlobal__func_80240E14
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
-#define func_80242F38_StructGlobal LP(SG, __LINE__)
-#define SG_348 struct SGT
-#define SG_407 SGT
-#define SG_411 SGtd
-#define SG_412 struct SGT
-#define SG_413 struct SGT
-#define SG_584 struct SGT
 extern void func_80020718(s32);
 extern void func_801C2F0C(s32, s16 *);
 void func_80241130(void * volatile arg0, s32 volatile arg1);
-typedef struct func_80242F38_StructGlobal {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_80242F38_StructGlobal;
 
 #undef func_80242F38_StructGlobal
 
@@ -293,14 +256,6 @@ void func_80240E14(func_80240E14_Arg *arg0, func_80240E14_Nd2 **arg1) {
         }
     }
 }
-#undef LP
-#undef LQ
-#undef SG_348
-#undef SG_407
-#undef SG_411
-#undef SG_412
-#undef SG_413
-#undef SG_584
 #undef D_801C3B5C
 #undef D_802580C8
 #undef D_80258104
@@ -336,23 +291,9 @@ void func_80241130(void * volatile arg0, s32 volatile arg1) {
 #define func_801C3044 func_801C3044__func_80241214
 #define func_802412F8 func_802412F8__func_80241214
 #define func_80242F38_StructGlobal func_80242F38_StructGlobal__func_80241214
-#define SG_CAT2(a, b) a##b
-#define SG_CAT(a, b) SG_CAT2(a, b)
-#define func_80242F38_StructGlobal SG_CAT(SGL_, __LINE__)
-#define SGL_348 int
-#define SGL_407 func_80242F38_StructGlobal
-#define SGL_411 func_80242F38_StructGlobal
-#define SGL_412 func_80242F38_StructGlobal
-#define SGL_413 func_80242F38_StructGlobal
-#define SGL_584 func_80242F38_StructGlobal
 extern s32 func_800178E8();
 extern void func_80133980(s32);
 extern s32 func_801C3044(void);
-typedef struct func_80242F38_StructGlobal {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_80242F38_StructGlobal;
 
 #undef func_80242F38_StructGlobal
 extern void func_802412F8();
@@ -365,14 +306,6 @@ void func_80241214(s32 arg0, s32 arg1) {
         func_800058DC((void *)arg0, (void *)func_802412F8);
     }
 }
-#undef SG_CAT2
-#undef SG_CAT
-#undef SGL_348
-#undef SGL_407
-#undef SGL_411
-#undef SGL_412
-#undef SGL_413
-#undef SGL_584
 #undef D_8025817C
 #undef func_800178E8
 #undef func_80133980

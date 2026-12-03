@@ -1,10 +1,7 @@
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
-#define func_80248AD0 D_80248AD0
-#define func_80247754 LP(fA, __LINE__)
-#include "context.h"
-#undef func_80248AD0
-#undef func_80247754
+#include "common.h"
+extern u8 *D_8025C6F0;
+extern u32 D_8025C708;
+extern void func_800058DC(void *, void *);
 
 typedef struct func_80248AD0_StructInner {
     u8 pad0[0x4];
@@ -19,7 +16,6 @@ typedef struct func_80248AD0_StructOuter {
     u8 pad23[0xD];
     func_80248AD0_StructInner *unk30;
 } func_80248AD0_StructOuter;
-
 extern void func_80248B4C();
 
 void func_80248AD0(void *arg0, func_80248AD0_StructOuter **arg1) {

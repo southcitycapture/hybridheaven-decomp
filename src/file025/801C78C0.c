@@ -275,10 +275,6 @@ s32 func_801C7D0C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
 #define func_801CB450_StructInner func_801CB450_StructInner__func_801C7DB4
 #define func_801CB450_StructOuter func_801CB450_StructOuter__func_801C7DB4
 #define func_801CBFE8 func_801CBFE8__func_801C7DB4
-#define LP0(p,l) LQ0(p,l)
-#define LQ0(p,l) p##_##l
-#define func_801CB450 LP0(fB0, __LINE__)
-#define func_801CBFE8 LP0(fC0, __LINE__)
 extern s32 D_801DA680;
 extern s32 D_801E0550[];
 typedef struct func_801CB450_StructArg {
@@ -301,8 +297,6 @@ typedef struct func_801CB450_StructOuter {
     u8 pad[0x30];
     func_801CB450_StructInner *unk30;
 } func_801CB450_StructOuter;
-extern void func_801CB450(func_801CB450_StructArg *arg0, func_801CB450_StructOuter **arg1);
-extern u8 func_801CBFE8[];
 
 void func_801C7DB4(void) {
     s32 i;
@@ -312,8 +306,6 @@ void func_801C7DB4(void) {
     }
     D_801DA680 = 0;
 }
-#undef LP0
-#undef LQ0
 #undef D_801DA680
 #undef D_801E0550
 #undef func_801CB450
@@ -417,17 +409,8 @@ typedef struct func_801CB450_StructOuter {
     func_801CB450_StructInner *unk30;
 } func_801CB450_StructOuter;
 extern void func_801CB450(func_801CB450_StructArg *arg0, func_801CB450_StructOuter **arg1);
-#define HHP(p,l) HHQ(p,l)
-#define HHQ(p,l) p##_##l
-#define func_801CB450 HHP(hhB, __LINE__)
-#define func_801CBFE8 HHP(hhC, __LINE__)
 extern s32 D_801DA698;
-#define LQ0(p,l) p##_##l
-#define LP0(p,l) LQ0(p,l)
-#define func_801CB450 LP0(fB0, __LINE__)
-#define func_801CBFE8 LP0(fC0, __LINE__)
 #undef func_801CB450
-#undef func_801CBFE8
 void func_801C7F40(void) {
     s32 i;
 
@@ -436,10 +419,6 @@ void func_801C7F40(void) {
     }
     D_801DA698 = 0;
 }
-#undef HHP
-#undef HHQ
-#undef LQ0
-#undef LP0
 #undef D_801DA698
 #undef func_801CB450
 #undef func_801CB450_StructArg
@@ -2018,117 +1997,6 @@ typedef struct func_801CBFE8_StructArg {
 } func_801CBFE8_StructArg;
 extern void func_801CB450(func_801CB450_StructArg *arg0, func_801CB450_StructOuter **arg1);
 extern void func_801CBFE8(func_801CBFE8_StructArg *arg0, func_801CBC50_Outer **arg1);
-#define HZP(p,l) HZQ(p,l)
-#define HZQ(p,l) p##_##l
-#define EX_4 extern
-#define EX_18 extern
-#define EX_20 extern
-#define EX_21 extern
-#define EX_22 extern
-#define EX_23 extern
-#define EX_24 extern
-#define EX_25 extern
-#define EX_29 extern
-#define EX_30 extern
-#define EX_31 extern
-#define EX_32 extern
-#define EX_39 extern
-#define EX_41 extern
-#define EX_43 extern
-#define EX_44 extern
-#define EX_45 extern
-#define EX_46 extern
-#define EX_48 extern
-#define EX_49 extern
-#define EX_50 extern
-#define EX_52 extern
-#define EX_53 extern
-#define EX_68 extern
-#define EX_69 extern
-#define EX_90 extern
-#define EX_93 extern
-#define EX_95 extern
-#define EX_117 extern
-#define EX_120 extern
-#define EX_135 extern
-#define EX_150 extern
-#define EX_165 extern
-#define EX_170 extern
-#define EX_172 extern
-#define EX_175 extern
-#define EX_190 extern
-#define EX_192 extern
-#define EX_206 extern
-#define EX_208 extern
-#define EX_209 extern
-#define EX_212 extern
-#define EX_227 extern
-#define EX_242 extern
-#define EX_274 extern
-#define EX_275 extern
-#define EX_276 extern
-#define EX_277 extern
-#define EX_278 extern
-#define EX_279 extern
-#define EX_280 extern
-#define EX_282 extern
-#define EX_333 extern
-#define EX_334 extern
-#define EX_335 extern
-#define EX_338 extern
-#define EX_339 extern
-#define EX_340 extern
-#define EX_353 extern
-#define EX_354 extern
-#define EX_365 extern
-#define EX_366 extern
-#define EX_367 extern
-#define EX_368 extern
-#define EX_371 extern
-#define EX_403 extern
-#define EX_404 extern
-#define EX_405 extern
-#define EX_406 extern
-#define EX_475 extern
-#define EX_476 extern
-#define EX_477 extern
-#define EX_478 extern
-#define EX_480 extern
-#define EX_495 extern
-#define EX_496 extern
-#define EX_497 extern
-#define EX_499 extern
-#define EX_547 extern
-#define EX_586 extern
-#define EX_587 extern
-#define EX_633 extern
-#define EX_634 extern
-#define EX_680 extern
-#define EX_681 extern
-#define EX_682 extern
-#define EX_698 extern
-#define EX_700 extern
-#define EX_701 extern
-#define EX_702 extern
-#define EX_703 extern
-#define EX_745 extern
-#define EX_746 extern
-#define EX_747 static void hhw747(func_801CB450, hhk747)
-#define EX_769 extern
-#define EX_792 extern
-#define EX_793 extern
-#define EX_838 extern
-#define EX_839 extern
-#define EX_850 extern
-#define EX_892 extern
-#define EX_893 static void hhw893(func_801CBFE8, hhk893)
-#define EX_908 extern
-#define extern HZP(EX, __LINE__)
-#define LQ0(p,l) p##_##l
-#define LP0(p,l) LQ0(p,l)
-#define func_801CB450 LP0(fB0, __LINE__)
-#define func_801CBFE8 LP0(fC0, __LINE__)
-#undef extern
 
 struct func_801CA510_Node {
     u8 pad0[0x10];
@@ -2216,113 +2084,6 @@ void func_801CA510(struct func_801CA510_Outer *arg0, struct func_801CA510_Inner 
 #undef func_801CA510_Node
 #undef func_801CA510_Outer
 #define D_801DA900 D_801DA900__func_801CA510
-#undef HZP
-#undef HZQ
-#undef EX_4
-#undef EX_18
-#undef EX_20
-#undef EX_21
-#undef EX_22
-#undef EX_23
-#undef EX_24
-#undef EX_25
-#undef EX_29
-#undef EX_30
-#undef EX_31
-#undef EX_32
-#undef EX_39
-#undef EX_41
-#undef EX_43
-#undef EX_44
-#undef EX_45
-#undef EX_46
-#undef EX_48
-#undef EX_49
-#undef EX_50
-#undef EX_52
-#undef EX_53
-#undef EX_68
-#undef EX_69
-#undef EX_90
-#undef EX_93
-#undef EX_95
-#undef EX_117
-#undef EX_120
-#undef EX_135
-#undef EX_150
-#undef EX_165
-#undef EX_170
-#undef EX_172
-#undef EX_175
-#undef EX_190
-#undef EX_192
-#undef EX_206
-#undef EX_208
-#undef EX_209
-#undef EX_212
-#undef EX_227
-#undef EX_242
-#undef EX_274
-#undef EX_275
-#undef EX_276
-#undef EX_277
-#undef EX_278
-#undef EX_279
-#undef EX_280
-#undef EX_282
-#undef EX_333
-#undef EX_334
-#undef EX_335
-#undef EX_338
-#undef EX_339
-#undef EX_340
-#undef EX_353
-#undef EX_354
-#undef EX_365
-#undef EX_366
-#undef EX_367
-#undef EX_368
-#undef EX_371
-#undef EX_403
-#undef EX_404
-#undef EX_405
-#undef EX_406
-#undef EX_475
-#undef EX_476
-#undef EX_477
-#undef EX_478
-#undef EX_480
-#undef EX_495
-#undef EX_496
-#undef EX_497
-#undef EX_499
-#undef EX_547
-#undef EX_586
-#undef EX_587
-#undef EX_633
-#undef EX_634
-#undef EX_680
-#undef EX_681
-#undef EX_682
-#undef EX_698
-#undef EX_700
-#undef EX_701
-#undef EX_702
-#undef EX_703
-#undef EX_745
-#undef EX_746
-#undef EX_747
-#undef EX_769
-#undef EX_792
-#undef EX_793
-#undef EX_838
-#undef EX_839
-#undef EX_850
-#undef EX_892
-#undef EX_893
-#undef EX_908
-#undef LQ0
-#undef LP0
 #undef D_801DA900
 #undef func_801CB450
 #undef func_801CB450_StructArg
@@ -2459,19 +2220,8 @@ typedef struct func_801CBC50_Outer {
     func_801CBC50_Inner *unk30;
 } func_801CBC50_Outer;
 extern void func_801CB450(func_801CB450_StructArg *arg0, func_801CB450_StructOuter **arg1);
-#define ZP(p,l) ZQ(p,l)
-#define ZQ(p,l) p##_##l
 #define D_801DD300 D_801DD300; void hhk770(func_801CB450, hhd770) int hhd770
-#define func_801CB450_StructOuter ZP(zO, __LINE__)
-#define zO_765 func_801CB450_StructOuter_t
-#define zO_768 func_801CB450_StructOuter_t
-#define zO_770 func_801CB450_StructOuter_t **arg1); {} extern void hhz770(func_801CB450_StructOuter_t
 #define D_801DAA60 D_801DAA60[]; void hhk909(func_801CBFE8, hhd909) int hhd909
-#define func_801CBC50_Outer ZP(zC, __LINE__)
-#define zC_846 func_801CBC50_Outer_t
-#define zC_849 func_801CBC50_Outer_t
-#define zC_851 func_801CBC50_Outer_t
-#define zC_909 func_801CBC50_Outer_t **arg1); {} extern void hhz909(func_801CBC50_Outer_t
 #define func_801CA8C4 D_801CA8C4
 #undef func_801CA8C4
 #undef D_801DD300
@@ -2489,8 +2239,6 @@ extern s32 D_801DA960[];
 #define func_801CA274_StructE func_801CA274_StructE__func_801CA8C4_3108e17d
 #define func_801CA628_Inner func_801CA628_Inner__func_801CA8C4_3108e17d
 #define func_801CA628_Outer func_801CA628_Outer__func_801CA8C4_3108e17d
-#define EX_777 extern
-#define EX_778 extern
 typedef struct func_801CA274_StructD {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
@@ -2569,8 +2317,6 @@ void func_801CA8C4(func_801C7D0C_Struct *arg0, func_801CA628_Outer **arg1) {
         func_80005700((s32)arg0);
     }
 }
-#undef EX_777
-#undef EX_778
 #undef D_801BBCD8
 #undef D_801DA960
 #undef func_801C7D0C_Struct
@@ -2579,15 +2325,6 @@ void func_801CA8C4(func_801C7D0C_Struct *arg0, func_801CA628_Outer **arg1) {
 #undef func_801CA628_Inner
 #undef func_801CA628_Outer
 #define D_801DA960 D_801DA960__func_801CA8C4
-#undef ZP
-#undef ZQ
-#undef zO_765
-#undef zO_768
-#undef zO_770
-#undef zC_846
-#undef zC_849
-#undef zC_851
-#undef zC_909
 #undef D_801DA960
 #undef func_801CB450
 #undef func_801CB450_StructArg
@@ -2945,8 +2682,6 @@ void func_801CAE5C(func_801C7D0C_Struct *arg0, func_801CA628_Outer **arg1)
 #define func_801CA274_StructE func_801CA274_StructE__func_801CB048
 #define func_801CA628_Inner func_801CA628_Inner__func_801CB048
 #define func_801CA628_Outer func_801CA628_Outer__func_801CB048
-#define EX_759 extern
-#define EX_760 extern
 typedef struct func_801CA274_StructD {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
@@ -3041,8 +2776,6 @@ void func_801CB048(func_801C7D0C_Struct *arg0, func_801CA628_Outer **arg1)
         func_80005700((s32)arg0);
     }
 }
-#undef EX_759
-#undef EX_760
 #undef D_801BBCD8
 #undef func_801C7D0C_Struct
 #undef func_801CA274_StructD
@@ -3641,9 +3374,6 @@ void func_801CBE3C(struct func_801CBE3C_Arg *arg0, struct func_801CBE3C_Outer **
 #define func_801CA274_StructD func_801CA274_StructD__func_801CBFE8
 #define func_801CBC50_Inner func_801CBC50_Inner__func_801CBFE8
 #define func_801CBC50_Outer func_801CBC50_Outer__func_801CBFE8
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
-#define func_801CB450 LP(fB, __LINE__)
 #define func_801CBFE8 func_801CBFE8_decl
 typedef struct func_801CA274_StructD {
     u8 pad[0x30];
@@ -3658,7 +3388,6 @@ typedef struct func_801CBC50_Outer {
     u8 pad[0x30];
     func_801CBC50_Inner *unk30;
 } func_801CBC50_Outer;
-#undef func_801CB450
 #undef func_801CBFE8
 
 typedef struct func_801CBFE8_StructArg {
@@ -3672,8 +3401,6 @@ typedef struct func_801CBFE8_StructArg {
 extern s32 D_801DAA60[];
 
 #undef D_801DAA60
-#undef LP
-#undef LQ
 #undef func_801CA274_StructD
 #undef func_801CBC50_Inner
 #undef func_801CBC50_Outer
@@ -3684,9 +3411,6 @@ extern s32 D_801DAA60[];
 #define func_801CBC50_Inner func_801CBC50_Inner__func_801CBFE8_c24ceaca
 #define func_801CBC50_Outer func_801CBC50_Outer__func_801CBFE8_c24ceaca
 #define func_801CBFE8_StructArg func_801CBFE8_StructArg__func_801CBFE8_c24ceaca
-#define EX_776 extern
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
 typedef struct func_801CA274_StructD {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
@@ -3746,9 +3470,6 @@ void func_801CBFE8(func_801CBFE8_StructArg *arg0, func_801CBC50_Outer **arg1) {
         func_80005700((s32)arg0);
     }
 }
-#undef EX_776
-#undef LP
-#undef LQ
 #undef D_801BBCD8
 #undef D_801DAA60
 #undef func_801CA274_StructD
@@ -3757,13 +3478,9 @@ void func_801CBFE8(func_801CBFE8_StructArg *arg0, func_801CBC50_Outer **arg1) {
 #undef func_801CBC50_Outer
 #undef func_801CBFE8_StructArg
 #define D_801DAA60 D_801DAA60__func_801CBFE8
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
 #define func_801CA274_StructD func_801CA274_StructD__func_801CBFE8
 #define func_801CBC50_Inner func_801CBC50_Inner__func_801CBFE8
 #define func_801CBC50_Outer func_801CBC50_Outer__func_801CBFE8
-#undef LP
-#undef LQ
 #undef D_801DAA60
 #undef func_801CA274_StructD
 #undef func_801CBC50_Inner

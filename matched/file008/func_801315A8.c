@@ -1,7 +1,8 @@
-#include "context.h"
+#include "common.h"
+#include "common.h"
 
-extern f64 D_8018D6C0;
 extern s32 D_801309EC(f32, f32);
+
 typedef struct func_801315A8_Struct {
     u16 f0;
     u16 f2;
@@ -17,7 +18,7 @@ void func_801315A8(func_801315A8_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32
     } else {
         v = arg2;
     }
-    if ((f64) v < D_8018D6C0) {
+    if (v < 1e-6) {
         if ((arg2 > 0.0f) || ((arg2 == 0.0f) && (arg0->f0 & 0x200))) {
             arg0->f0 = 0;
             arg0->f4 = D_801309EC((arg5 * arg7 * arg10) - (arg6 * arg9), -arg5 * arg8);

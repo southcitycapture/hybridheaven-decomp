@@ -1,7 +1,3 @@
-#define MYCAT2(a, b) a##b
-#define MYCAT(a, b) MYCAT2(a, b)
-#define func_80241974 MYCAT(myctx_80241974_, __LINE__)
-#define func_80246360 MYCAT(myctx_80246360_, __LINE__)
 #include "context.h"
 
 extern u8 D_80247B68[];

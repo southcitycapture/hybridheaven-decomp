@@ -1,13 +1,6 @@
 #include "common.h"
-#define HHX2(a, b) a##b
-#define HHX(a, b) HHX2(a, b)
-#define func_80241974 HHX(hhx_80241974_, __LINE__)
-#define func_80246360 HHX(hhx_80246360_, __LINE__)
 extern void func_800058DC(void *, void (*)(void));
 extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80241974(void);
-extern u8 func_80246360[];
-
 
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 D_80247A78[];

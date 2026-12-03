@@ -1,13 +1,4 @@
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define arg2 LP(A2, __LINE__)
-#define A2_64 arg2
-#define A2_78 arg2
-#define A2_81 arg2
-#define A2_88 arg2
-#define A2_376 arg2, ...
 #include "context.h"
-#undef arg2
 
 typedef struct func_80023520_Struct {
     u8 pad0[6];

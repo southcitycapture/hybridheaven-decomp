@@ -104,15 +104,6 @@ void func_80243420(func_80243420_Arg *arg0, func_80243420_Mid **arg1) {
 #define func_8024381C func_8024381C__func_80243678
 #define func_8024381C_StructArg func_8024381C_StructArg__func_80243678
 #define func_8024381C_StructLocal func_8024381C_StructLocal__func_80243678
-#define func_80242F38_StructGlobal SGP(__LINE__)
-#define SGP(l) SGQ(l)
-#define SGQ(l) SG##l
-#define SG348 struct SGT
-#define SG407 SGT
-#define SG411 SGtd
-#define SG412 struct SGT
-#define SG413 struct SGT
-#define SG584 struct SGT
 #define LP(p, l) LQ(p, l)
 #define LQ(p, l) p##_##l
 typedef struct func_80241F20_Node { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; } func_80241F20_Node;
@@ -128,11 +119,6 @@ typedef struct func_80241F20_Struct {
 #define G ((func_80241F20_Struct *)&D_801BBBF0)
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C2F0C(s32, s16 *);
-typedef struct func_80242F38_StructGlobal {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_80242F38_StructGlobal;
 typedef struct func_8024381C_StructArg {
     u8 pad[0x3C];
     u16 unk3C;
@@ -181,14 +167,6 @@ void func_80243678(func_8024381C_StructArg *arg0, s32 arg1) {
     func_8001E978(arg0, 0, 0, 0, 0x1E, 0, 2, 0);
     func_800058DC(arg0, func_8024381C);
 }
-#undef SGP
-#undef SGQ
-#undef SG348
-#undef SG407
-#undef SG411
-#undef SG412
-#undef SG413
-#undef SG584
 #undef LP
 #undef LQ
 #undef G
@@ -261,32 +239,14 @@ void func_8024381C(func_8024381C_StructArg *arg0, s32 arg1) {
 #define func_802439EC func_802439EC__func_802438D8
 #define func_802439EC_Struct func_802439EC_Struct__func_802438D8
 #define func_8024443C func_8024443C__func_802438D8
-#define SGP2(a, b) a##b
-#define SGP(a, b) SGP2(a, b)
-#define func_80242F38_StructGlobal SGP(SG_, __LINE__)
-#define SG_348 struct SG_407
-#define SG_412 struct SG_407
-#define SG_413 struct SG_407
-#define SG_584 struct SG_407
-#define func_80242A54 SGP(FA_, __LINE__)
-#define func_8024315C SGP(FB_, __LINE__)
-#define func_8024443C SGP(FC_, __LINE__)
 extern void func_800179B0(void *);
 extern void func_801C2F0C(s32, s16 *);
 extern s32 func_801C3044(void);
-extern u8 func_80242A54[];
-typedef struct func_80242F38_StructGlobal {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_80242F38_StructGlobal;
-void func_8024315C(void);
 typedef struct func_802439EC_Struct {
     u8 pad0[0x3C];
     s16 unk3C;
 } func_802439EC_Struct;
 void func_802439EC(func_802439EC_Struct *arg0, s32 arg1);
-extern void func_8024443C(void);
 
 
 extern u8 D_80252454[];
@@ -338,12 +298,6 @@ void func_802438D8(func_802438D8_Struct *arg0, s32 arg1) {
     }
 end:;
 }
-#undef SGP2
-#undef SGP
-#undef SG_348
-#undef SG_412
-#undef SG_413
-#undef SG_584
 #undef temp_v0
 #undef D_80252454
 #undef func_800179B0

@@ -1,6 +1,3 @@
-#define XC2(a, b) a##b
-#define XC(a, b) XC2(a, b)
-#define func_800158C0 XC(f800158C0_, __LINE__)
 #define func_80015798 func_80015798_ctx
 #include "context.h"
 #undef func_80015798

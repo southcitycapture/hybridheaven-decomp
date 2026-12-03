@@ -1,7 +1,4 @@
 #include "common.h"
-#define HZP(p,l) HZQ(p,l)
-#define HZQ(p,l) p##_##l
-#define func_801C9328 HZP(HZF,__LINE__)
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void func_800058DC(void *, void *, void *, void *);
 extern void func_80005E44(s32, void *);
@@ -24,8 +21,6 @@ typedef struct func_801C909C_Obj {
     func_801C909C_Holder *unk4;
 } func_801C909C_Obj;
 void func_801C909C(s32 arg0, func_801C909C_Obj *arg1);
-extern u8 func_801C9328[];
-
 
 typedef struct func_801C8E20_StructC {
     /* 0x00 */ u8 pad0[0x4];

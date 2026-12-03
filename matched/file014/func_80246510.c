@@ -1,9 +1,39 @@
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_80243820 LP(fA, __LINE__)
-#define func_802448C8 D_802448C8
-#define func_80244988 D_80244988
-#include "context.h"
+#include "common.h"
+extern s32 D_80010550(s32, void *);
+struct func_80246828_Triple {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+extern struct func_80246828_Triple D_802484B8;
+extern void func_800058DC(void *, void *);
+extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+struct func_802438E4_Table {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+struct func_80246478_Child {
+    u8 pad0[0x78];
+    s16 unk78;
+};
+struct func_80246478_Sub {
+    u8 pad0[0x8];
+    f32 unk8;
+};
+struct func_80246478_Mid {
+    u8 pad0[0x2C];
+    struct func_80246478_Sub *unk2C;
+};
+struct func_80246478_Obj {
+    u8 pad0[0x24];
+    struct func_80246478_Mid *unk24;
+    u8 pad1[0x34];
+    struct func_80246478_Child *unk5C;
+    u8 pad2[0x34];
+    s16 unk94;
+};
 
 extern u8 D_8024A9F4[];
 extern u8 func_8024664C[];

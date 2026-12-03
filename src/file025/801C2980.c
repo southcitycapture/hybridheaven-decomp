@@ -1459,14 +1459,6 @@ s32 func_801C4DD4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 arg5, f3
 }
 
 #define func_801C51A0 func_801C51A0__func_801C4E6C
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_801C6294 LP(fA, __LINE__)
-#define func_801C6CC4 LP(fB, __LINE__)
-#define func_801C7364 LP(fC, __LINE__)
-#undef func_801C6294
-#undef func_801C6CC4
-#undef func_801C7364
 
 typedef struct func_801C4E6C_StructV { s32 w[4]; } func_801C4E6C_StructV;
 typedef struct func_801C4E6C_StructG { u32 w0, w1; } func_801C4E6C_StructG;
@@ -1516,8 +1508,6 @@ extern void func_801C51A0();
 #define ENT ((func_801C4E6C_Entry *)D_801DF7A0)
 
 #undef ENT
-#undef LP
-#undef LQ
 #undef func_801C51A0
 #define D_801DA3A0 D_801DA3A0__func_801C4E6C_fad5669a
 #define D_801DA400 D_801DA400__func_801C4E6C_fad5669a
@@ -1529,12 +1519,6 @@ extern void func_801C51A0();
 #define func_801C4E6C_StructV func_801C4E6C_StructV__func_801C4E6C_fad5669a
 #define func_801C51A0 func_801C51A0__func_801C4E6C_fad5669a
 #define ENT ((func_801C4E6C_Entry *)D_801DF7A0)
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
 
 
 typedef struct func_801C4E6C_StructV { s32 w[4]; } func_801C4E6C_StructV;
@@ -1624,8 +1608,6 @@ void func_801C4E6C(func_801C4E6C_Struct *arg0, func_801C4E6C_Struct2 **arg1) {
     func_800058DC(arg0, func_801C51A0);
 }
 #undef ENT
-#undef LQ
-#undef LP
 #undef D_801DA3A0
 #undef D_801DA400
 #undef func_801C4E6C_Entry
@@ -1636,8 +1618,6 @@ void func_801C4E6C(func_801C4E6C_Struct *arg0, func_801C4E6C_Struct2 **arg1) {
 #undef func_801C4E6C_StructV
 #undef func_801C51A0
 #define ENT ((func_801C4E6C_Entry *)D_801DF7A0)
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 #define func_801C51A0 func_801C51A0__func_801C4E6C
 #undef func_801C51A0
 
@@ -1877,16 +1857,8 @@ end:
 }
 #undef func_801C595C
 
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 #define func_801C595C func_801C595C_decl
-#define func_801C6294 LP(fA, __LINE__)
-#define func_801C6CC4 LP(fB, __LINE__)
-#define func_801C7364 LP(fC, __LINE__)
 #undef func_801C595C
-#undef func_801C6294
-#undef func_801C6CC4
-#undef func_801C7364
 
 extern s32 D_801DD16C[];
 extern s32 D_801DD178[];
@@ -1911,16 +1883,8 @@ typedef struct func_801C595C_Struct {
         }                                                                 \
     }
 
-#undef LP
-#undef LQ
 #define func_801C2E9C_Struct func_801C2E9C_Struct__func_801C595C
 #define func_801C595C_Struct func_801C595C_Struct__func_801C595C
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
 struct func_801C2E9C_Struct {
     u8 pad0[0x30];
     u8 *unk30;
@@ -1975,12 +1939,8 @@ void func_801C595C(func_801C595C_Struct *arg0, struct func_801C2E9C_Struct **arg
         break;
     }
 }
-#undef LQ
-#undef LP
 #undef func_801C2E9C_Struct
 #undef func_801C595C_Struct
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 
 
 typedef struct func_801C5B2C_Struct {
@@ -2699,8 +2659,6 @@ void func_801C6D5C(func_801C6580_Struct *arg0, func_801C6580_Struct2 **arg1)
 #define func_801C6580_Struct3 func_801C6580_Struct3__func_801C70A0
 #define func_801C6580_Struct4 func_801C6580_Struct4__func_801C70A0
 #define func_801C6580_Struct5 func_801C6580_Struct5__func_801C70A0
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
 typedef struct func_801C6580_Struct4 {
     u8 pad0[0x30];
     f32 unk30;

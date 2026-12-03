@@ -1,21 +1,4 @@
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_80254B3C_Ctx LP(CX, __LINE__)
-#define func_80254B3C_Args LP(AX, __LINE__)
-#define func_80254B3C_Node LP(NX, __LINE__)
-typedef struct CXT CX_125;
-typedef struct CXT CX_126;
-typedef struct CXT CX_130;
-typedef struct CXT CX_168;
-typedef struct CXT CX_206;
-typedef struct CXT CX_234;
-typedef struct AXT AX_206;
-typedef struct AXT AX_286;
-typedef struct NXT NX_234;
 #include "context.h"
-#undef func_80254B3C_Ctx
-#undef func_80254B3C_Args
-#undef func_80254B3C_Node
 
 typedef struct func_80254D48_Struct {
     u8 pad0[0x90];

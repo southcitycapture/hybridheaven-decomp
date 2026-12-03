@@ -309,8 +309,6 @@ s32 func_8000469C(s32 file, s32 arg1) {
 #define func_80030640 func_80030640__func_80004838
 #define func_800306C0 func_800306C0__func_80004838
 #define DPRINT(args) ((void)(args))
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
 typedef struct func_80004BB0_StructEntry {
     s32 command;
     s32 address;
@@ -327,8 +325,6 @@ typedef struct func_80004BB0_StructState {
     func_80004BB0_StructEntry *current;
 } func_80004BB0_StructState;
 #define ST ((func_80004BB0_StructState *)&D_800892B0)
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
 typedef struct func_80004310_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
@@ -435,8 +431,6 @@ s32 func_80004838(s32 file, s32 arg1) {
     return (s32)end;
 }
 #undef DPRINT
-#undef LQ
-#undef LP
 #undef ST
 #undef RAM
 #undef BUSY
@@ -517,8 +511,6 @@ s32 func_80004ADC(u16 arg0, s32 arg1) {
 #define func_80004EE8 func_80004EE8__func_80004BB0
 #define ZQ(p,l) p##_##l
 #define ZP(p,l) ZQ(p,l)
-#define zA_36 func_80004EE8_ctx36
-#define zA_51 func_80004EE8
 extern u16 D_80037A30[];
 typedef struct func_80004310_Struct {
     u8 pad[0x1BD];
@@ -606,8 +598,6 @@ s32 func_80004BB0(u16 arg0, s32 arg1) {
 }
 #undef ZQ
 #undef ZP
-#undef zA_36
-#undef zA_51
 #undef ST
 #undef DPRINT
 #undef D_80037744
@@ -755,12 +745,8 @@ u8 *func_80004EE8(s32 arg0, u8 *arg1)
 #define D_80039A78 D_80039A78__func_80004F98
 #define func_8000511C func_8000511C__func_80004F98
 #define func_80005144 func_80005144__func_80004F98
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
-#define func_80004EE8 LP(fA, __LINE__)
 extern s32 func_8000511C(u16 arg0);
 extern s32 func_80005144(u16 arg0);
-#undef func_80004EE8
 
 extern u16 D_800399B8[];
 extern s32 D_80039A78[];
@@ -807,8 +793,6 @@ u32 func_80004F98(s32 arg0, s32 arg1) {
         return func_80005144(id) - func_8000511C(id);
     }
 }
-#undef LQ
-#undef LP
 #undef entry
 #undef data
 #undef D_800399B8

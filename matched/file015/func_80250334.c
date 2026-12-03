@@ -1,16 +1,28 @@
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_80250334 D_80250334
-#define func_8024F188 LP(fA, __LINE__)
-#define func_8024F24C LP(fB, __LINE__)
-#define func_8024F818 LP(fC, __LINE__)
-#define func_8024FFF4 LP(fD, __LINE__)
-#include "context.h"
-#undef func_80250334
-#undef func_8024F188
-#undef func_8024F24C
-#undef func_8024F818
-#undef func_8024FFF4
+#include "common.h"
+extern u8 D_801BBBF0[];
+#define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
+extern void func_800058DC(void *, void *);
+extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void func_80133980(s32);
+extern void func_8013A1B4();
+typedef struct func_8024EF6C_Vec {
+    s32 x;
+    s32 y;
+    s32 z;
+} func_8024EF6C_Vec;
+typedef struct func_802505C0_Struct {
+    u8 pad[0x5C];
+    s32 unk5C;
+    u8 pad60[0x30];
+    u16 unk90;
+} func_802505C0_Struct;
+typedef struct func_802505C0_StructB { u8 pad[0x22]; u8 unk22; } func_802505C0_StructB;
+void func_802505C0(func_802505C0_Struct *arg0, func_802505C0_StructB **arg1);
+struct func_802515AC_Struct {
+    u8 pad[0x92];
+    u16 unk92;
+};
+void func_802515AC(struct func_802515AC_Struct *arg0);
 
 typedef struct func_80250334_StructA {
     u8 pad[0x4];

@@ -1,9 +1,25 @@
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_80243820 LP(fA, __LINE__)
-#define func_802448C8 D_802448C8
-#define func_80244988 D_80244988
-#include "context.h"
+#include "common.h"
+struct func_802438E4_Table {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+extern struct func_802438E4_Table D_802484DC;
+extern void func_80010550(s32, void *);
+extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+struct func_8024476C_Vec {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    s32 unkC;
+};
+struct func_80246478_Child {
+    u8 pad0[0x78];
+    s16 unk78;
+};
+extern void func_800058DC();
+extern void func_80127430(f32, f32, s32, s32, f32, f32);
+extern s32 func_80242890();
 
 struct func_80244248_StructMid {
     u8 pad[0x2C];

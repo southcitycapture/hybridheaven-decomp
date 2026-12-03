@@ -1,12 +1,4 @@
-#define CPQ(p, l) p##_##l
-#define CP(p, l) CPQ(p, l)
-#define func_80243820 CP(fA, __LINE__)
-#define func_802448C8 CP(fA, __LINE__)
-#define func_80244988 CP(fA, __LINE__)
 #include "context.h"
-#undef func_80243820
-#undef func_802448C8
-#undef func_80244988
 
 extern void func_8013A334(f32 *, s32, void *, s32);
 extern u8 D_8024A9BC[];

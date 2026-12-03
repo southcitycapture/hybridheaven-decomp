@@ -1,10 +1,24 @@
-#define LPX(a, b) a##b
-#define LP(a, b) LPX(a, b)
-#define func_80241200 LP(ctxA_, __LINE__)
-#define func_80241E64 LP(ctxB_, __LINE__)
-#include "context.h"
-#undef func_80241200
-#undef func_80241E64
+#include "common.h"
+extern void func_800058DC(void *arg0, void *arg1);
+extern void func_80020744(s32);
+extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+struct func_80241CC8_Struct_C {
+    u8 pad[0xC];
+    f32 unkC;
+};
+struct func_80241CC8_Struct_B {
+    u8 pad[0x30];
+    struct func_80241CC8_Struct_C *unk30;
+};
+struct func_80241CC8_Struct_A {
+    u8 pad[0x8];
+    struct func_80241CC8_Struct_B *unk8;
+};
+struct func_80241CC8_Struct_Self {
+    u8 pad[0x94];
+    s16 unk94;
+};
+void func_80241CC8(struct func_80241CC8_Struct_Self *arg0, struct func_80241CC8_Struct_A *arg1);
 
 typedef struct func_80241B88_Struct_Pos {
     u8 pad0[0x4];

@@ -1,17 +1,15 @@
-#define CAT2(a, b) a##b
-#define CAT(a, b) CAT2(a, b)
-#define func_8024F188 CAT(func_8024F188_, __LINE__)
-#define func_8024F24C CAT(func_8024F24C_, __LINE__)
-#define func_8024F818 CAT(func_8024F818_, __LINE__)
-#define func_8024FFF4 CAT(func_8024FFF4_, __LINE__)
-#define func_80010550 func_80010550_ctx
-#include "context.h"
-#undef func_80010550
+#include "common.h"
+extern u8 D_801BBBF0[];
+#define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
+extern void func_800058DC(void *, void *);
+extern s32 func_800178E8(void);
+extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+typedef struct func_80250110_Struct {
+    u8 pad[0x5C];
+    s32 unk5C;
+} func_80250110_Struct;
+void func_80250110(func_80250110_Struct *arg0, volatile s32 arg1);
 extern s32 func_80010550(void **, s32);
-#undef func_8024F188
-#undef func_8024F24C
-#undef func_8024F818
-#undef func_8024FFF4
 
 extern u8 D_80259CFC[];
 typedef struct func_8024FFF4_Struct {

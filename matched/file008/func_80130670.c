@@ -1,6 +1,7 @@
-#include "context.h"
-
+#include "common.h"
+#include "common.h"
 extern void func_80032720(f32);
+
 void func_80130670(u16 arg0) {
     u32 temp_a0;
 

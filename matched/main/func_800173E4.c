@@ -1,10 +1,6 @@
 #define func_800173E4 ctx_func_800173E4
-#define LP2(a,b) a##b
-#define LP1(a,b) LP2(a,b)
-#define func_800158C0 LP1(ctx_c0_, __LINE__)
 #include "context.h"
 #undef func_800173E4
-#undef func_800158C0
 
 /* GGA: resRemove */
 s32 func_800173E4(s32 arg0) {

@@ -1,8 +1,4 @@
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
-#define func_80241974 LP(fA, __LINE__)
 #include "context.h"
-#undef func_80241974
 extern u8 D_80246900[];
 extern u8 D_8024690C[];
 extern u8 D_80246E60[];

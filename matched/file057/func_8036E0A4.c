@@ -1,17 +1,22 @@
-typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } AnimEarly0;
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_8036D30C_Anim ACAT(AnimL_, __LINE__)
-#define AnimL_58 AnimEarly0
-#define AnimL_63 AnimEarly0
-#define AnimL_195 AnimR
-#define AnimL_200 func_8036D30C_Anim
-#define AnimL_203 func_8036D30C_Anim
-#define AnimL_226 func_8036D30C_Anim
-#define AnimL_228 func_8036D30C_Anim
-#define func_8036E0A4 func_8036E0A4_ctx
-#include "context.h"
-#undef func_8036E0A4
+#include "common.h"
+extern s32 D_801BBCCC;
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern u8 D_801BCC21;
+extern void func_800058DC(s32, void *);                    /* extern */
+extern u8 func_8021E59C[];
+extern void func_802233B0(s32, s32, void *);
+extern void func_8022397C(s32);
+extern s32 func_80224AC4();
+struct func_8036DF48_Struct {
+    u8 pad0[2];
+    s16 unk2;
+    u8 pad4[0x2C];
+    u32 a:1, b:2, p:8, c:2, d:3, rest:16;
+};
+void func_8036E204(s32 arg0, s32 arg1);
+extern s32 func_8036A680(s32, s32, s32, s32);
+extern void func_8036DD64(s32 *, s32, void *);
 
 void func_8036E0A4(s32 arg0, s32 arg1) {
     struct func_8036DF48_Struct *a;

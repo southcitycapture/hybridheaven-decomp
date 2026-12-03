@@ -1,9 +1,4 @@
 #define func_80020744 func_80020744_ctx
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-#define func_80243820 LP(rn3820_, __LINE__)
-#define func_802448C8 LP(rn48C8_, __LINE__)
-#define func_80244988 LP(rn4988_, __LINE__)
 #include "context.h"
 #undef func_80020744
 extern void func_80020744(s32);

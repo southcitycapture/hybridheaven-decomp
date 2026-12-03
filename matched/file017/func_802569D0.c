@@ -1,21 +1,5 @@
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_80254B3C_Ctx LP(CX, __LINE__)
-#define func_80254B3C_Args LP(AX, __LINE__)
-#define func_80254B3C_Node LP(NX, __LINE__)
-#define CX_125 CX_116
-#define CX_126 CX_116
-#define CX_130 CX_116
-#define CX_184 CX_116
-#define CX_222 CX_116
-#define CX_250 CX_116
-#define AX_145 AX_117
-#define AX_222 AX_117
-#define NX_250 NX_118
-#include "context.h"
-#undef func_80254B3C_Ctx
-#undef func_80254B3C_Args
-#undef func_80254B3C_Node
+#include "common.h"
+void func_80005700(s32, void **);
 
 typedef struct func_802569D0_Inner {
     u8 pad0[0x4B];

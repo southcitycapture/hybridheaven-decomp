@@ -1,14 +1,4 @@
-#define ZQ(p, l) p##_##l
-#define ZP(p, l) ZQ(p, l)
-#define func_80243820 ZP(zA, __LINE__)
-#define func_802448C8 ZP(zB, __LINE__)
-#define func_80244988 ZP(zC, __LINE__)
-#define func_80245D74 ZP(zD, __LINE__)
 #include "context.h"
-#undef func_80243820
-#undef func_802448C8
-#undef func_80244988
-#undef func_80245D74
 
 struct func_80245D74_StructChild {
     u8 pad[0x78];

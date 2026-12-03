@@ -215,15 +215,7 @@ typedef struct func_800158C0_Struct {
     s32 (*unk28)(struct func_800158C0_Struct *, s32, s32);
 } func_800158C0_Struct;
 extern s32 func_800158C0(s32 arg0, s32 arg1, func_800158C0_Struct *arg2);
-#define ZQ(a, b) a##_##b
-#define ZP(a, b) ZQ(a, b)
-#define func_800158C0 ZP(zA, __LINE__)
 extern s32 D_8008DFB4;
-#define ZQ(p, l) p##_##l
-#define ZP(p, l) ZQ(p, l)
-#define XC2(a, b) a##b
-#define XC(a, b) XC2(a, b)
-#define func_800158C0 XC(f800158C0_, __LINE__)
 typedef struct func_80016058_Struct {
     s32 unk0;
     s32 unk4;
@@ -249,8 +241,6 @@ typedef struct func_80015680_Arg {
 
 /* GGA: picDecode16 */
 #undef D_8008DFB4
-#undef ZP
-#undef ZQ
 #undef func_80016058
 #undef func_80016058_Struct
 #undef func_80016B6C
@@ -266,15 +256,9 @@ typedef struct func_80015680_Arg {
 #define func_80017014 func_80017014__func_80015680_83aff683
 #define func_80017384 func_80017384__func_80015680_83aff683
 #define func_8001F540 func_8001F540__func_80015680_83aff683
-#define ZQ(p, l) p##_##l
-#define ZP(p, l) ZQ(p, l)
 unsigned short func_80017014(int arg0);
 int func_80017384(int arg0, unsigned short arg1);
-#define ZQ(a, b) a##_##b
-#define ZP(a, b) ZQ(a, b)
 extern s32 D_8008DFB4;
-#define ZQ(p, l) p##_##l
-#define ZP(p, l) ZQ(p, l)
 typedef struct func_80016058_Struct {
     s32 unk0;
     s32 unk4;
@@ -329,8 +313,6 @@ s32 func_80015680(s32 arg0, func_80015680_Arg arg1, func_80015680_Struct *arg2) 
     }
     return arg1.p;
 }
-#undef ZQ
-#undef ZP
 #undef D_8008DFB4
 #undef func_80015680_Arg
 #undef func_80015680_Struct
@@ -342,17 +324,11 @@ s32 func_80015680(s32 arg0, func_80015680_Arg arg1, func_80015680_Struct *arg2) 
 #undef func_80017384
 #undef func_8001F540
 #define D_8008DFB4 D_8008DFB4__func_80015680
-#define ZP(p, l) ZQ(p, l)
-#define ZQ(p, l) p##_##l
 #define func_80016058 func_80016058__func_80015680
 #define func_80016058_Struct func_80016058_Struct__func_80015680
 #define func_80016B6C func_80016B6C__func_80015680
 #define func_80016BA0 func_80016BA0__func_80015680
 #define func_8001F540 func_8001F540__func_80015680
-#undef ZQ
-#undef ZP
-#undef XC2
-#undef XC
 #undef D_8008DFB4
 #undef func_800158C0
 #undef func_800158C0_Struct
@@ -374,9 +350,6 @@ s32 func_80015680(s32 arg0, func_80015680_Arg arg1, func_80015680_Struct *arg2) 
 #define func_80016B6C func_80016B6C__func_80015798
 #define func_80016BA0 func_80016BA0__func_80015798
 #define func_8001F540 func_8001F540__func_80015798
-#define XC2(a, b) a##b
-#define XC(a, b) XC2(a, b)
-#define func_800158C0 XC(f800158C0_, __LINE__)
 extern u8 *D_8008DFB0;
 extern s32 D_8008DFB4;
 typedef struct func_800158C0_Struct {
@@ -390,7 +363,6 @@ typedef struct func_800158C0_Struct {
     void (*unk24)(struct func_800158C0_Struct *, s32, s32, s32);
     s32 (*unk28)(struct func_800158C0_Struct *, s32, s32);
 } func_800158C0_Struct;
-extern s32 func_800158C0(s32 arg0, s32 arg1, func_800158C0_Struct *arg2);
 typedef struct func_80015A64_Struct {
     u8 pad0[0x14];
     s32 unk14;
@@ -420,8 +392,6 @@ extern s32 func_80016B6C(s32 arg0, s32 arg1);
 extern s32 *func_80016BA0(u32 arg0, s32 *arg1);
 extern s32 func_8001F540();
 /* GGA: picDecode8 */
-#undef XC
-#undef XC2
 #undef func_800158C0
 #define D_8008DFB0 D_8008DFB0__func_80015798_1455619d
 #define D_8008DFB4 D_8008DFB4__func_80015798_1455619d
@@ -463,9 +433,6 @@ extern s32 func_80016B6C(s32 arg0, s32 arg1);
 extern s32 *func_80016BA0(u32 arg0, s32 *arg1);
 extern u8 *D_8008DFB0;
 extern s32 D_8008DFB4;
-#define XC2(a, b) a##b
-#define XC(a, b) XC2(a, b)
-#define func_800158C0 XC(f800158C0_, __LINE__)
 /* GGA: picDecode8 */
 s32 func_80015798(s32 arg0, u8 *arg1, struct func_80015B50_Struct *arg2) {
     s32 n;
@@ -496,8 +463,6 @@ s32 func_80015798(s32 arg0, u8 *arg1, struct func_80015B50_Struct *arg2) {
     }
     return (s32)arg1;
 }
-#undef XC2
-#undef XC
 #undef D_8008DFB0
 #undef D_8008DFB4
 #undef func_800158C0
@@ -508,14 +473,8 @@ s32 func_80015798(s32 arg0, u8 *arg1, struct func_80015B50_Struct *arg2) {
 #undef func_80016058_Struct
 #undef func_80016B6C
 #undef func_80016BA0
-#define XC(a, b) XC2(a, b)
-#define XC2(a, b) a##b
-#define func_800158C0 XC(f800158C0_, __LINE__)
-#undef XC2
-#undef XC
 #undef D_8008DFB0
 #undef D_8008DFB4
-#undef func_800158C0
 #undef func_800158C0_Struct
 #undef func_80015A64
 #undef func_80015A64_Struct
@@ -877,12 +836,8 @@ void func_80016058(func_80016058_Struct *arg0) {
 
 #define func_80016CE4 func_80016CE4__func_800161A0
 #define func_80016D50 func_80016D50__func_800161A0
-#define HH_CAT2(a, b) a##b
-#define HH_CAT(a, b) HH_CAT2(a, b)
-#define func_800158C0 HH_CAT(func_800158C0_, __LINE__)
 s32 func_80016CE4();                                /* extern */
 s32 func_80016D50(s32);                             /* extern */
-#undef func_800158C0
 
 typedef struct func_800161A0_Struct {
     u8 pad[0x24];
@@ -924,8 +879,6 @@ s32 func_800161A0(func_800161A0_Struct *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
 }
-#undef HH_CAT2
-#undef HH_CAT
 #undef func_80016CE4
 #undef func_80016D50
 
@@ -1351,12 +1304,6 @@ s32 func_80016CE4(void) {
     return ((u32) D_8004408C >> 7) & 1;
 }
 
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_800158C0 LP(fA, __LINE__)
-#define LPC(a, b) a##b
-#define LP(a, b) LPC(a, b)
-#undef func_800158C0
 /* GGA: picReadBits */
 s32 func_80016D50(s32 arg0) {
     s32 x = 0;
@@ -1370,9 +1317,6 @@ s32 func_80016D50(s32 arg0) {
     D_80044084 -= arg0;
     return (((u32) D_8004408C >> D_80044084) & ((1 << arg0) - 1)) | x;
 }
-#undef LP
-#undef LQ
-#undef LPC
 
 
 extern s32 func_80017384(s32 arg0, u16 arg1);
@@ -1727,14 +1671,8 @@ s32 func_80017384(s32 arg0, u16 arg1) {
     return 0;
 }
 
-#define LPC(a, b) a##b
-#define LP(a, b) LPC(a, b)
-#define func_800158C0 LP(fA, __LINE__)
 #define void s32
-#define LPC(a, b) a##b
-#define LP(a, b) LPC(a, b)
 #undef void
-#undef func_800158C0
 
 s32 func_800173B8(s32 arg0, s32 arg1) {
     if (arg0 >= 0x100) {
@@ -1743,15 +1681,9 @@ s32 func_800173B8(s32 arg0, s32 arg1) {
     D_8008DFC4[arg0].value = arg1;
     return 0;
 }
-#undef LPC
-#undef LP
 
 #define func_800173E4 ctx_func_800173E4
-#define LP2(a,b) a##b
-#define LP1(a,b) LP2(a,b)
-#define func_800158C0 LP1(ctx_c0_, __LINE__)
 #undef func_800173E4
-#undef func_800158C0
 
 /* GGA: resRemove */
 s32 func_800173E4(s32 arg0) {
@@ -1767,8 +1699,6 @@ s32 func_800173E4(s32 arg0) {
     }
     return 0;
 }
-#undef LP2
-#undef LP1
 
 
 /* GGA: resInList */
@@ -1952,10 +1882,6 @@ void func_800177BC(void) {
 }
 #undef func_80016F90
 
-#define HHCAT2(a, b) a##b
-#define HHCAT(a, b) HHCAT2(a, b)
-#define func_800158C0 HHCAT(hhfn_, __LINE__)
-#undef func_800158C0
 
 void func_800177F8(void) {
     s32 i;
@@ -1963,8 +1889,6 @@ void func_800177F8(void) {
     for (i = 0; i <= D_8008D5AC; i++) {
     }
 }
-#undef HHCAT2
-#undef HHCAT
 
 extern s16 D_8008EBD4;
 extern s16 D_8008EBD6;
@@ -2950,12 +2874,6 @@ void func_80018AB4(void)
 #undef D_8008EC18
 
 #define D_8008EC1C D_8008EC1C__func_80018BD8
-#define LPC(a, b) a##b
-#define LP(a, b) LPC(a, b)
-#define func_800158C0 LP(fA, __LINE__)
-#define LPC(a, b) a##b
-#define LP(a, b) LPC(a, b)
-#undef func_800158C0
 
 extern u8 D_8008EC1C[];
 
@@ -2993,8 +2911,6 @@ s32 func_80018BD8(void) {
     }
     return result;
 }
-#undef LPC
-#undef LP
 #undef D_8008EC1C
 
 #undef e
@@ -3006,12 +2922,7 @@ s32 func_80018BD8(void) {
 #define D_8008EE98 D_8008EE98__func_80018C9C
 #define func_8001800C_Struct func_8001800C_Struct__func_80018C9C
 #define func_8001B154 func_8001B154__func_80018C9C
-#define LPC(a, b) a##b
-#define LP(a, b) LPC(a, b)
-#define LQ(p, l) p##_##l
 #define e (&D_8008EC18[D_8008EBC2])
-#define LP(p,l) LQ(p,l)
-#define LQ(p,l) p##_##l
 extern u8 *D_8008EE90;
 extern s16 D_8008EE98;
 typedef struct func_8001800C_Struct {
@@ -3130,9 +3041,6 @@ void func_80018C9C(u8 arg0) {
 #define D_8008EE98 D_8008EE98__func_80018C9C
 #define func_8001800C_Struct func_8001800C_Struct__func_80018C9C
 #define func_8001B154 func_8001B154__func_80018C9C
-#undef LPC
-#undef LP
-#undef LQ
 #undef e
 #undef D_800441B4
 #undef D_800441C0
@@ -3260,13 +3168,7 @@ void func_8001922C(s32 arg0, s32 arg1) {
 }
 
 #define func_800193E0 func_800193E0__func_800192F4
-#define ZP(p, l) ZQ(p, l)
-#define ZQ(p, l) p##_##l
-#define func_800158C0 ZP(zA, __LINE__)
-#define ZQ(a, b) a##_##b
-#define ZP(a, b) ZQ(a, b)
 extern void func_800193E0(s32 arg0, s32 arg1);
-#undef func_800158C0
 
 typedef struct func_800192F4_Struct {
     u8 pad[4];
@@ -3300,8 +3202,6 @@ void func_800192F4(s32 arg0, s32 arg1) {
         }
     }
 }
-#undef ZP
-#undef ZQ
 #undef func_800193E0
 
 
@@ -3789,14 +3689,10 @@ void func_8001A01C(s32 arg0, s32 arg1) {
 
 #define func_80017014 func_80017014__func_8001A0A4
 #define func_80017384 func_80017384__func_8001A0A4
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
 #ifndef LP
 unsigned short func_80017014(int);
 int func_80017384(int, unsigned short);
 #endif
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
 
 
 typedef struct func_8001A0A4_Struct {
@@ -3857,8 +3753,6 @@ void func_8001A0A4(s32 arg0, s32 arg1) {
         func_800058DC(arg0, func_80017BB8);
     }
 }
-#undef LQ
-#undef LP
 #undef TAB
 #undef CUR
 #undef CH

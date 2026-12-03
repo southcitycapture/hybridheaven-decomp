@@ -1,8 +1,4 @@
 #include "common.h"
-#define MYQ(p, l) p##_##l
-#define MYP(p, l) MYQ(p, l)
-#define func_80243820 MYP(fB, __LINE__)
-#define func_802448C8 MYP(fC, __LINE__)
 extern s32 D_80010550(s32, void *);
 extern void func_800058DC(void *, void *);
 struct func_802438E4_Table {
@@ -33,8 +29,6 @@ struct func_80246478_Obj {
     u8 pad2[0x34];
     s16 unk94;
 };
-void func_80243820(struct func_80246478_Obj *arg0, s32 arg1);
-extern u8 func_802448C8[];
 struct func_80244F98_Child {
     u8 pad0[0x78];
     s16 unk78;
@@ -45,7 +39,6 @@ struct func_80244F98_Obj {
     u8 pad1[0x2C];
     struct func_80244F98_Child *unk5C;
 };
-
 
 extern struct func_802438E4_Table D_802484D0;
 extern void func_80244A54();

@@ -1144,167 +1144,25 @@ void func_8001BFE4(u8 arg0, u16 arg1) {
 #undef func_8001C0B0
 #define D_800F51C0 D_800F51C0__func_8001C0B0
 #define func_8001ADD4_Blk700 func_8001ADD4_Blk700__func_8001C0B0
-#define ZQ(a, b) a##_##b
-#define ZP(a, b) ZQ(a, b)
-#define zU_14 u16
-#define zU_15 u16
-#define zU_16 u16
-#define zU_33 u16
-#define zU_34 u16
-#define zU_35 u16
-#define zU_47 u16
-#define zU_48 u16
-#define zU_49 u16
-#define zU_65 u16
-#define zU_105 u16
-#define zU_116 u16
-#define zU_120 u16
-#define zU_156 u16
-#define zU_168 u16
-#define zU_183 u16
-#define zU_249 u16
-#define zU_263 u16
-#define zU_294 u16
-#define zU_297 u16
-#define zU_298 u16
-#define zU_299 u16
-#define zU_305 u16
-#define zU_349 u16
-#define zU_350 u16
-#define zU_351 u16
-#define zU_352 u16
-#define zU_356 u16
-#define zU_358 u16
-#define zU_359 u16
-#define zU_366 u16
-#define zU_367 u16
-#define zU_408 u8
-#define zU_409 u8
-#define zU_410 u8
-#define zU_411 u8
-#define zU_412 u8
-#define zU_413 u16
-#define zU_419 u16
-#define zU_420 u16
-#define zU_425 u16
-#define zU_430 u16
-#define zU_431 u16
-#define zU_432 u16
-#define zU_436 u16
-#define zU_437 u16
-#define zU_438 u16
-#define zU_439 u16
-#define zU_488 u16
-#define zU_496 u16
-#define zU_497 u16
-#define zU_498 u16
-#define zU_572 u16
-#define zU_574 u16
-#define zU_591 u16
-#define zU_592 u16
-#define zU_593 u16
-#define zU_607 u16
-#define zU_608 u16
-#define zU_625 u16
-#define u16 ZP(zU, __LINE__)
 typedef struct func_8001ADD4_Blk700 { u8 d[0x700]; } func_8001ADD4_Blk700;
 extern func_8001ADD4_Blk700 D_800F51C0[];
 extern s64 D_801077C0[];
 
-#undef u16
 
 typedef struct func_8001C0B0_Struct { u8 d[6]; } func_8001C0B0_Struct;
 extern func_8001C0B0_Struct D_80044638;
 extern func_8001C0B0_Struct D_80044640;
 
 #undef D_800F51C0
-#undef ZP
-#undef ZQ
 #undef func_8001ADD4_Blk700
-#undef zU_297
 #define D_80044638 D_80044638__func_8001C0B0_2a5e689d
 #define D_80044640 D_80044640__func_8001C0B0_2a5e689d
 #define D_800F51C0 D_800F51C0__func_8001C0B0_2a5e689d
 #define func_8001ADD4_Blk700 func_8001ADD4_Blk700__func_8001C0B0_2a5e689d
 #define func_8001C0B0_Struct func_8001C0B0_Struct__func_8001C0B0_2a5e689d
-#define ZQ(a, b) a##_##b
-#define ZP(a, b) ZQ(a, b)
-#define zU_11 u16
-#define zU_12 u16
-#define zU_13 u16
-#define zU_19 u16
-#define zU_20 u16
-#define zU_21 u16
-#define zU_36 u16
-#define zU_37 u16
-#define zU_38 u16
-#define zU_58 u16
-#define zU_59 u16
-#define zU_60 u16
-#define zU_72 u16
-#define zU_73 u16
-#define zU_74 u16
-#define zU_99 u16
-#define zU_139 u16
-#define zU_150 u16
-#define zU_154 u16
-#define zU_190 u16
-#define zU_202 u16
-#define zU_217 u16
-#define zU_283 u16
-#define zU_297 u16
-#define zU_328 u16
-#define zU_331 u16
-#define zU_332 u16
-#define zU_333 u16
-#define zU_339 u16
-#define zU_383 u16
-#define zU_384 u16
-#define zU_385 u16
-#define zU_386 u16
-#define zU_390 u16
-#define zU_392 u16
-#define zU_393 u16
-#define zU_400 u16
-#define zU_401 u16
-#define zU_442 u8
-#define zU_443 u8
-#define zU_444 u8
-#define zU_445 u8
-#define zU_446 u8
-#define zU_447 u16
-#define zU_453 u16
-#define zU_454 u16
-#define zU_459 u16
-#define zU_464 u16
-#define zU_465 u16
-#define zU_466 u16
-#define zU_470 u16
-#define zU_471 u16
-#define zU_472 u16
-#define zU_473 u16
-#define zU_523 u16
-#define zU_530 u16
-#define zU_542 u16
-#define zU_550 u16
-#define zU_551 u16
-#define zU_552 u16
-#define zU_626 u16
-#define zU_628 u16
-#define zU_666 u16
-#define zU_667 u16
-#define zU_668 u16
-#define zU_682 u16
-#define zU_683 u16
-#define zU_684 u16
-#define zU_709 u16
-#define zU_710 u16
-#define zU_727 u16
-#define u16 ZP(zU, __LINE__)
 typedef struct func_8001ADD4_Blk700 { u8 d[0x700]; } func_8001ADD4_Blk700;
 extern func_8001ADD4_Blk700 D_800F51C0[];
 
-#undef u16
 
 typedef struct func_8001C0B0_Struct { u8 d[6]; } func_8001C0B0_Struct;
 extern func_8001C0B0_Struct D_80044638;
@@ -1371,151 +1229,13 @@ void func_8001C0B0(u8 arg0, u16 arg1, u8 arg2, u16 arg3) {
         }
     }
 }
-#undef ZQ
-#undef ZP
-#undef zU_11
-#undef zU_12
-#undef zU_13
-#undef zU_19
-#undef zU_20
-#undef zU_21
-#undef zU_36
-#undef zU_37
-#undef zU_38
-#undef zU_58
-#undef zU_59
-#undef zU_60
-#undef zU_72
-#undef zU_73
-#undef zU_74
-#undef zU_99
-#undef zU_139
-#undef zU_150
-#undef zU_154
-#undef zU_190
-#undef zU_202
-#undef zU_217
-#undef zU_283
-#undef zU_297
-#undef zU_328
-#undef zU_331
-#undef zU_332
-#undef zU_333
-#undef zU_339
-#undef zU_383
-#undef zU_384
-#undef zU_385
-#undef zU_386
-#undef zU_390
-#undef zU_392
-#undef zU_393
-#undef zU_400
-#undef zU_401
-#undef zU_442
-#undef zU_443
-#undef zU_444
-#undef zU_445
-#undef zU_446
-#undef zU_447
-#undef zU_453
-#undef zU_454
-#undef zU_459
-#undef zU_464
-#undef zU_465
-#undef zU_466
-#undef zU_470
-#undef zU_471
-#undef zU_472
-#undef zU_473
-#undef zU_523
-#undef zU_530
-#undef zU_542
-#undef zU_550
-#undef zU_551
-#undef zU_552
-#undef zU_626
-#undef zU_628
-#undef zU_666
-#undef zU_667
-#undef zU_668
-#undef zU_682
-#undef zU_683
-#undef zU_684
-#undef zU_709
-#undef zU_710
-#undef zU_727
 #undef D_80044638
 #undef D_80044640
 #undef D_800F51C0
 #undef func_8001ADD4_Blk700
 #undef func_8001C0B0_Struct
 #define D_800F51C0 D_800F51C0__func_8001C0B0
-#define ZP(a, b) ZQ(a, b)
-#define ZQ(a, b) a##_##b
 #define func_8001ADD4_Blk700 func_8001ADD4_Blk700__func_8001C0B0
-#define zU_297 u16
-#undef ZQ
-#undef ZP
-#undef zU_14
-#undef zU_15
-#undef zU_16
-#undef zU_33
-#undef zU_34
-#undef zU_35
-#undef zU_47
-#undef zU_48
-#undef zU_49
-#undef zU_65
-#undef zU_105
-#undef zU_116
-#undef zU_120
-#undef zU_156
-#undef zU_168
-#undef zU_183
-#undef zU_249
-#undef zU_263
-#undef zU_294
-#undef zU_297
-#undef zU_298
-#undef zU_299
-#undef zU_305
-#undef zU_349
-#undef zU_350
-#undef zU_351
-#undef zU_352
-#undef zU_356
-#undef zU_358
-#undef zU_359
-#undef zU_366
-#undef zU_367
-#undef zU_408
-#undef zU_409
-#undef zU_410
-#undef zU_411
-#undef zU_412
-#undef zU_413
-#undef zU_419
-#undef zU_420
-#undef zU_425
-#undef zU_430
-#undef zU_431
-#undef zU_432
-#undef zU_436
-#undef zU_437
-#undef zU_438
-#undef zU_439
-#undef zU_488
-#undef zU_496
-#undef zU_497
-#undef zU_498
-#undef zU_572
-#undef zU_574
-#undef zU_591
-#undef zU_592
-#undef zU_593
-#undef zU_607
-#undef zU_608
-#undef zU_625
 #undef D_800F51C0
 #undef func_8001ADD4_Blk700
 #define func_8001C0B0 func_8001C0B0__merge_frozen

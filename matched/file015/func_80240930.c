@@ -1,20 +1,4 @@
 #include "common.h"
-#define SGCAT2(a, b) a##b
-#define SGCAT(a, b) SGCAT2(a, b)
-#define func_80242F38_StructGlobal SGCAT(SG_, __LINE__)
-#define SG_348 struct SGtag
-#define SG_407 SGtag
-#define SG_411 func_80242F38_StructGlobal
-#define SG_412 func_80242F38_StructGlobal
-#define SG_413 func_80242F38_StructGlobal
-#define SG_584 func_80242F38_StructGlobal
-#define F30_7 func_80240930_ctxdummy
-#define F54_342 func_80242A54_ctxdummy
-#define F54_351 func_80242A54
-#define F5C_423 func_8024315C_ctxdummy
-#define F5C_433 func_8024315C
-#define F3C_585 func_8024443C_ctxdummy
-#define F3C_603 func_8024443C
 extern u8 D_801BBBF0[];
 extern void func_800058DC(void *, void *);
 extern void func_80005E44(void *, void *);
@@ -23,15 +7,8 @@ extern s32 func_8000C3B0(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_80133A24(s32);
 extern u8 func_80242A54[];
-typedef struct func_80242F38_StructGlobal {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_80242F38_StructGlobal;
 void func_8024315C(void);
 extern void func_8024443C(void);
-
-#undef func_80242F38_StructGlobal
 
 typedef struct func_80240930_StructSub {
     u8 pad0[4];

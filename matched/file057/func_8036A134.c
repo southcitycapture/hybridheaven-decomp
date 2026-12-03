@@ -1,17 +1,4 @@
 #include "common.h"
-typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } HHAnimFwd;
-#define HH_CAT2(a, b) a##b
-#define HH_CAT(a, b) HH_CAT2(a, b)
-#define func_8036D30C_Anim HH_CAT(HHAnim_, __LINE__)
-#define HHAnim_58 HHAnimFwd
-#define HHAnim_63 HHAnimFwd
-#define HHAnim_195 func_8036D30C_Anim
-#define HHAnim_200 func_8036D30C_Anim
-#define HHAnim_203 func_8036D30C_Anim
-#define HHAnim_226 func_8036D30C_Anim
-#define HHAnim_228 func_8036D30C_Anim
-#define HHAnim_259 func_8036D30C_Anim
-#define HHAnim_306 func_8036D30C_Anim
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -41,14 +28,6 @@ struct func_8036A5AC_Vec {
     f32 y;
     f32 z;
 };
-typedef struct func_8036D30C_Anim {
-    s32 id;
-    u16 frame;
-    u8 pad6[2];
-    f32 speed;
-} func_8036D30C_Anim;
-
-#undef func_8036D30C_Anim
 
 typedef struct func_8036A134_StructB { u8 pad[0x68]; f32 unk68; } func_8036A134_StructB;
 typedef struct func_8036A134_StructA { u8 pad0[0x24]; struct func_8036A134_StructQ *unk24; u8 pad1[0x5C - 0x28]; func_8036A134_StructB *unk5C; } func_8036A134_StructA;

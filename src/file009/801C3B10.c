@@ -3,6 +3,9 @@
 
 extern s16 D_801BBD7E;
 
+
+
+
 void func_801C3B10(s32 arg0) {
     s32 *p;
     p = &arg0;
@@ -11,9 +14,13 @@ void func_801C3B10(s32 arg0) {
 
 
 
+
+
 u16 func_801C3B20(void) {
     return D_801BBD7E;
 }
+
+
 
 
 void func_801C3B2C(u16 arg0) {
@@ -21,9 +28,15 @@ void func_801C3B2C(u16 arg0) {
 }
 
 
+#define D_801BBD80 D_801BBD80__func_801C3B3C
+
+
+extern u16 D_801BBD80;
+
 u16 func_801C3B3C(void) {
-    return *(u16 *)((u8 *)&D_801BBD7E + 2);
+    return D_801BBD80;
 }
+#undef D_801BBD80
 
 
 struct func_801C3B48_Struct {
@@ -40,15 +53,37 @@ s32 func_801C3B48(s32 arg0) {
 
 extern struct func_801C3D90_StructA D_801BBBF0;
 
-u16 func_801C3B5C(void) {
-    u16 *p;
-    u16 temp_v0;
+#define D_801BBBF0 D_801BBBF0__func_801C3B5C
+#define func_801C3D90_StructA func_801C3D90_StructA__func_801C3B5C
+#define func_801C3D90_StructB func_801C3D90_StructB__func_801C3B5C
+struct func_801C3D90_StructB {
+    u8 pad[0x63];
+    u8 unk63;
+};
+struct func_801C3D90_StructA {
+    u8 pad[0xDC];
+    struct func_801C3D90_StructB *unkDC;
+    s32 unkE0;
+};
+extern struct func_801C3D90_StructA D_801BBBF0;
 
-    p = (u16 *)((u8 *)&D_801BBBF0 + 0x1A4);
-    temp_v0 = *p;
-    *p = 0;
-    return temp_v0;
+
+struct func_801C3B5C_Struct {
+    u8 pad[0x1A4];
+    u16 unk1A4;
+};
+
+u16 func_801C3B5C(void) {
+    struct func_801C3B5C_Struct *s = (struct func_801C3B5C_Struct *)&D_801BBBF0;
+    u16 value;
+
+    value = s->unk1A4;
+    s->unk1A4 = 0;
+    return value;
 }
+#undef D_801BBBF0
+#undef func_801C3D90_StructA
+#undef func_801C3D90_StructB
 
 
 void func_801C3B70(void) {
@@ -1829,11 +1864,6 @@ s32 func_8010843C(f32, f32, s32, s32, f32, f32);
 #define func_8010843C func_8010843C__func_801C7FEC
 #define func_801C3D90_StructA func_801C3D90_StructA__func_801C7FEC
 #define func_801C3D90_StructB func_801C3D90_StructB__func_801C7FEC
-#define ZQ(a, b) a##_##b
-#define ZP(a, b) ZQ(a, b)
-#define zB_277 func_801C5A1C__ctx277
-#define zB_366 func_801C5A1C__func_801C5A5C
-#define func_801C5A1C__func_801C5A5C ZP(zB, __LINE__)
 struct func_801C3D90_StructB {
     u8 pad[0x63];
     u8 unk63;
@@ -1845,7 +1875,6 @@ struct func_801C3D90_StructA {
 };
 extern struct func_801C3D90_StructA D_801BBBF0;
 
-#undef func_801C5A1C__func_801C5A5C
 
 s32 func_8010843C(f32, f32, f32, s32, f32, f32);
 
@@ -1856,10 +1885,6 @@ void func_801C7FEC(f32 arg0, f32 arg1, f32 arg2, void *arg3, void *arg4, void *a
         *(f32 *)arg5 = *(f32 *)((u8 *)&D_801BBBF0 + 0x37C);
     }
 }
-#undef ZQ
-#undef ZP
-#undef zB_277
-#undef zB_366
 #undef D_801BBBF0
 #undef func_8010843C
 #undef func_801C3D90_StructA

@@ -1,8 +1,4 @@
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_80228ABC LP(fA, __LINE__)
 #include "context.h"
-#undef func_80228ABC
 extern void func_801470E8(s32 a, s32 b, s32 c, u8 d);
 extern u8 B_801BEC68[];
 

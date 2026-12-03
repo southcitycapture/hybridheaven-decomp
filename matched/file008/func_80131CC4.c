@@ -1,4 +1,5 @@
 #include "common.h"
+#include "common.h"
 
 /* GGA: mathRotAltEuler */
 void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2) {

@@ -1,55 +1,4 @@
 #include "common.h"
-#define HHC2(x, y) x##y
-#define HHC(x, y) HHC2(x, y)
-#define func_8000F458_StructArg HHC(HHX_, __LINE__)
-#define HHX_233 func_8000F458_StructArg
-#define HHX_242 func_8000F458_StructArg
-#define HHX_243 func_8000F458_StructArg
-#define HHX_301 * hha301 ) ( void
-#define HHX_307 * hha307 ) ( void
-#define arg1 HHC(HHR_, __LINE__)
-#define HHR_301
-#define HHR_307
-#define HHR_14 arg1
-#define HHR_77 arg1
-#define HHR_103 arg1
-#define HHR_127 arg1
-#define HHR_131 arg1
-#define HHR_137 arg1
-#define HHR_153 arg1
-#define HHR_154 arg1
-#define HHR_166 arg1
-#define HHR_178 arg1
-#define HHR_243 arg1
-#define HHR_244 arg1
-#define HHR_259 arg1
-#define HHR_266 arg1
-#define HHR_275 arg1
-#define HHR_278 arg1
-#define HHR_290 arg1
-#define HHR_291 arg1
-#define HHR_296 arg1
-#define HHR_300 arg1
-#define HHR_304 arg1
-#define HHR_340 arg1
-#define HHR_355 arg1
-#define HHR_368 arg1
-#define HHR_378 arg1
-#define HHR_379 arg1
-#define HHR_386 arg1
-#define HHR_427 arg1
-#define HHR_459 arg1
-#define HHR_467 arg1
-#define HHR_483 arg1
-#define HHR_486 arg1
-#define HHR_490 arg1
-#define HHR_494 arg1
-#define HHR_498 arg1
-#define HHR_502 arg1
-#define HHR_506 arg1
-#define HHR_510 arg1
-#define HHR_514 arg1
-#define HHR_542 arg1
 typedef struct func_80010884_Vec {
     f32 x;
     f32 y;
@@ -71,19 +20,6 @@ typedef struct func_80010884_Key {
     u16 unk6;
     s32 unk8;
 } func_80010884_Key;
-typedef struct func_8000F458_StructArg {
-    u8 pad[0x1C];
-    func_80010884_Key key;
-    func_80010884_Vec pos;
-    f32 scale;
-    func_80010884_Vec delta;
-    func_80010884_Vec rotated;
-    u8 pad50[0x26];
-    u8 reset;
-} func_8000F458_StructArg;
-
-#undef arg1
-#undef func_8000F458_StructArg
 
 typedef struct func_80010884_Sub {
     u8 pad0[0x4];

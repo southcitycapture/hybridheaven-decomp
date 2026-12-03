@@ -1,14 +1,5 @@
 #include "common.h"
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } func_8036D30C_Anim;
-#define AnimL_1299 func_8036D30C_Anim
-#define HQ2(a, b) a##b
-#define HQ(a, b) HQ2(a, b)
-#define D_801BBBF0 HQ(HQD_, __LINE__)
-#define HQD_44 D_801BBBF0__r
-#define HQD_224 (*(struct func_80369C7C_Struct__func_80369F54 *)&D_801BBBF0__r)
-#define HQD_225 HQD_224
-#define HQD_227 HQD_224
-#define HQD_230 HQD_224
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -29,13 +20,11 @@ struct func_80369C7C_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-extern struct func_80369C7C_Struct D_801BBBF0;
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u16 D_80011590(u16);
 #define func_80011590 D_80011590
-
 
 typedef struct func_8036CA40_StructA { u8 pad[0x2F4]; f32 unk2F4; } func_8036CA40_StructA;
 typedef struct func_8036CA40_StructB { u8 pad[4]; u16 unk4; u16 unk6; } func_8036CA40_StructB;

@@ -1,8 +1,4 @@
-#define LPC(a, b) a##b
-#define LP(a, b) LPC(a, b)
-#define func_800158C0 LP(fA, __LINE__)
 #include "context.h"
-#undef func_800158C0
 
 extern u8 D_8008EC1C[];
 

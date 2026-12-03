@@ -1,8 +1,21 @@
-#define LP2(a, b) a##b
-#define LP(a, b) LP2(a, b)
-#define func_80228ABC LP(fA, __LINE__)
-#include "context.h"
-#undef func_80228ABC
+#include "common.h"
+extern u8 D_801BBBF0[];
+extern u16 D_801BBC1C;
+extern u8 D_801BEC60[];
+extern u8 D_802407C8[];
+extern void func_801451C0(void *, s32);
+u8 func_802269CC(void);
+struct func_80227750_Inner {
+    u8 pad[8];
+    u8 unk8;
+    u8 unk9;
+    u8 unkA;
+};
+struct func_80227750_Outer {
+    u8 pad[0x30];
+    struct func_80227750_Inner *unk30;
+};
+void func_80227750(struct func_80227750_Outer *arg0);
 
 typedef struct func_802277A0_Struct {
     u8 pad0[4];
@@ -15,7 +28,6 @@ typedef struct func_802277A0_Ent {
     u8 pad[0x22];
     u8 unk22;
 } func_802277A0_Ent;
-
 extern void func_80020744(s32);
 extern u8 D_802407D0[][5];
 #define T2 ((u8 (*)[4])D_802407C8)

@@ -1,11 +1,4 @@
 #include "common.h"
-#define MYCAT2(a, b) a##b
-#define MYCAT(a, b) MYCAT2(a, b)
-#define func_8024F188 MYCAT(func_8024F188_x, __LINE__)
-#define func_8024F24C MYCAT(func_8024F24C_x, __LINE__)
-#define func_8024F818 MYCAT(func_8024F818_x, __LINE__)
-#define func_8024FECC MYCAT(func_8024FECC_x, __LINE__)
-#define func_80250334 MYCAT(func_80250334_x, __LINE__)
 extern s32 D_80010550(void *, s32);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_8024EACC_Sub2 {
@@ -32,17 +25,11 @@ typedef struct func_8024EF6C_Vec {
     s32 y;
     s32 z;
 } func_8024EF6C_Vec;
-extern u8 func_8024F188[];
-extern void func_8024F24C(void);
-extern u8 func_8024F818[];
 typedef struct func_8024FE38_Struct {
     u8 pad[0x5C];
     s32 unk5C;
 } func_8024FE38_Struct;
 void func_8024FE38(func_8024FE38_Struct *arg0, s32 arg1, s32 arg2);
-void func_8024FECC(struct func_802433D4_Struct *arg0, s32 arg1);
-extern u8 func_80250334[];
-
 
 extern u8 D_80255078[];
 extern func_8024EF6C_Vec D_80254B18;

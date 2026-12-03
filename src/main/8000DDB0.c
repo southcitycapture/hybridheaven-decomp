@@ -1763,57 +1763,6 @@ extern u32 D_800631E4;
 #define func_80010884_Obj func_80010884_Obj__func_80010884
 #define func_80010884_Sub func_80010884_Sub__func_80010884
 #define func_80010884_Vec func_80010884_Vec__func_80010884
-#define HHC2(x, y) x##y
-#define HHC(x, y) HHC2(x, y)
-#define func_8000F458_StructArg HHC(HHX_, __LINE__)
-#define HHX_233 func_8000F458_StructArg
-#define HHX_242 func_8000F458_StructArg
-#define HHX_243 func_8000F458_StructArg
-#define HHX_301 * hha301 ) ( void
-#define HHX_307 * hha307 ) ( void
-#define arg1 HHC(HHR_, __LINE__)
-#define HHR_301
-#define HHR_307
-#define HHR_14 arg1
-#define HHR_77 arg1
-#define HHR_103 arg1
-#define HHR_127 arg1
-#define HHR_131 arg1
-#define HHR_137 arg1
-#define HHR_153 arg1
-#define HHR_154 arg1
-#define HHR_166 arg1
-#define HHR_178 arg1
-#define HHR_243 arg1
-#define HHR_244 arg1
-#define HHR_259 arg1
-#define HHR_266 arg1
-#define HHR_275 arg1
-#define HHR_278 arg1
-#define HHR_290 arg1
-#define HHR_291 arg1
-#define HHR_296 arg1
-#define HHR_300 arg1
-#define HHR_304 arg1
-#define HHR_340 arg1
-#define HHR_355 arg1
-#define HHR_368 arg1
-#define HHR_378 arg1
-#define HHR_379 arg1
-#define HHR_386 arg1
-#define HHR_427 arg1
-#define HHR_459 arg1
-#define HHR_467 arg1
-#define HHR_483 arg1
-#define HHR_486 arg1
-#define HHR_490 arg1
-#define HHR_494 arg1
-#define HHR_498 arg1
-#define HHR_502 arg1
-#define HHR_506 arg1
-#define HHR_510 arg1
-#define HHR_514 arg1
-#define HHR_542 arg1
 typedef struct func_80010884_Vec {
     f32 x;
     f32 y;
@@ -1835,18 +1784,7 @@ typedef struct func_80010884_Key {
     u16 unk6;
     s32 unk8;
 } func_80010884_Key;
-typedef struct func_8000F458_StructArg {
-    u8 pad[0x1C];
-    func_80010884_Key key;
-    func_80010884_Vec pos;
-    f32 scale;
-    func_80010884_Vec delta;
-    func_80010884_Vec rotated;
-    u8 pad50[0x26];
-    u8 reset;
-} func_8000F458_StructArg;
 
-#undef arg1
 #undef func_8000F458_StructArg
 
 typedef struct func_80010884_Sub {
@@ -1942,55 +1880,6 @@ void func_80010884(func_80010884_Obj **arg0, func_80010884_Arg1 *arg1, func_8001
     *key = tmp;
     obj->unk50 = sub->unk50;
 }
-#undef HHC2
-#undef HHC
-#undef HHX_233
-#undef HHX_242
-#undef HHX_243
-#undef HHX_301
-#undef HHX_307
-#undef HHR_301
-#undef HHR_307
-#undef HHR_14
-#undef HHR_77
-#undef HHR_103
-#undef HHR_127
-#undef HHR_131
-#undef HHR_137
-#undef HHR_153
-#undef HHR_154
-#undef HHR_166
-#undef HHR_178
-#undef HHR_243
-#undef HHR_244
-#undef HHR_259
-#undef HHR_266
-#undef HHR_275
-#undef HHR_278
-#undef HHR_290
-#undef HHR_291
-#undef HHR_296
-#undef HHR_300
-#undef HHR_304
-#undef HHR_340
-#undef HHR_355
-#undef HHR_368
-#undef HHR_378
-#undef HHR_379
-#undef HHR_386
-#undef HHR_427
-#undef HHR_459
-#undef HHR_467
-#undef HHR_483
-#undef HHR_486
-#undef HHR_490
-#undef HHR_494
-#undef HHR_498
-#undef HHR_502
-#undef HHR_506
-#undef HHR_510
-#undef HHR_514
-#undef HHR_542
 #undef D_800631B0
 #undef D_800631BC
 #undef D_800631D4

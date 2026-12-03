@@ -1,19 +1,11 @@
-typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } AnimEarly;
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_8036D30C_Anim ACAT(AnimL_, __LINE__)
-#define AnimL_58 AnimEarly
-#define AnimL_63 AnimEarly
-#define AnimL_195 AnimR
-#define AnimL_200 AnimR
-#define AnimL_203 AnimR
-#define AnimL_226 AnimR
-#define AnimL_228 AnimR
-#define AnimL_259 AnimR
-#define AnimL_306 AnimR
-#include "context.h"
-#undef func_8036D30C_Anim
-
+#include "common.h"
+extern s32 D_801BBCCC;
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern void func_800058DC(s32, void *);                    /* extern */
+extern s32 func_80010550();
+extern u8 func_80222E84[];
+extern void func_80365FE0(void *, s32);
 extern void func_80225540(void *);
 
 typedef struct {

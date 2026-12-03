@@ -1,15 +1,5 @@
 #include "common.h"
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_80369C7C_Struct ACAT(SL_, __LINE__)
-#define SL_44 func_80369C7C_Struct__func_80369F54
-#define AnimL_1385 func_8036D30C_Anim
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } func_8036D30C_Anim;
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define HQ2(a, b) a##b
-#define HQ(a, b) HQ2(a, b)
-#define D_801BBBF0 HQ(HQD_, __LINE__)
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 f32 func_8001EAD0(s16);
@@ -35,8 +25,7 @@ struct func_80369C7C_Struct {
     u8 pad2[0xB98 - 0xF0];
     s16 unkB98;
 };
-
-#undef D_801BBBF0
+extern struct func_80369C7C_Struct D_801BBBF0;
 
 typedef struct func_8036DD64_Info {
     u8 pad0[0x50];

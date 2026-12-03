@@ -1,8 +1,4 @@
-#define HH_CAT2(a, b) a##b
-#define HH_CAT(a, b) HH_CAT2(a, b)
-#define func_800158C0 HH_CAT(func_800158C0_, __LINE__)
 #include "context.h"
-#undef func_800158C0
 
 typedef struct func_800161A0_Struct {
     u8 pad[0x24];

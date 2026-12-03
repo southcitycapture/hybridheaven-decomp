@@ -1,5 +1,5 @@
-#include "context.h"
-
+#include "common.h"
+#include "common.h"
 extern f32 func_80014798(f32, f32);
 extern f32 func_8002FC20(f32);
 extern f32 D_8018D698;

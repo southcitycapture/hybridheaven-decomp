@@ -1,7 +1,9 @@
-#include "context.h"
-
-extern void func_80130F74(f32 *);
-extern void func_80131074(f32 *, f32 *, f32 *);
+#include "common.h"
+#include "common.h"
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s32 func_80130F74(f32 *);
+extern s32 func_80131074(f32 *, f32 *, f32 *);
 
 typedef struct func_80130CBC_Struct {
     u8 pad0[0x1C];
@@ -30,8 +32,8 @@ f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     sp38[2] = arg3 - arg0->f38;
     func_80130F74(sp44);
     func_80131074(sp38, sp2C, sp44);
-    sp24 = func_8001EB64((s16) (s32) (((arg0->f1C / (f32)2.0) * 8192.0f) / 360.0f));
-    r = (-sp2C[2] * func_8001EAD0((s16) (s32) (((arg0->f1C / (f32)2.0) * 8192.0f) / 360.0f))) / sp24;
+    sp24 = func_8001EB64((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f));
+    r = (-sp2C[2] * func_8001EAD0((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f))) / sp24;
     if (r < 0.0f) {
         return r;
     }

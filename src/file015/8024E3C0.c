@@ -119,10 +119,6 @@ void func_8024E60C(s32 arg0, s32 arg1) {
 #define func_8024EACC_Glob func_8024EACC_Glob__func_8024E67C
 #define func_8024EACC_Sub func_8024EACC_Sub__func_8024E67C
 #define func_8024EACC_Sub2 func_8024EACC_Sub2__func_8024E67C
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 struct func_8024EACC_Sub2 {
     u8 pad[0xC];
     f32 unkC;
@@ -168,8 +164,6 @@ extern const f32 D_8025A050__load_func_8024E67C;
 extern const f32 D_8025A054__load_func_8024E67C;
 #undef D_801BBBF0
 #undef F67C
-#undef LP
-#undef LQ
 #undef func_8011AAF4
 #undef func_801C3B10
 #undef func_801C3B20
@@ -195,10 +189,6 @@ extern const f32 D_8025A054__load_func_8024E67C;
 #define func_8024EACC_Glob func_8024EACC_Glob__func_8024E67C_08c322b2
 #define func_8024EACC_Sub func_8024EACC_Sub__func_8024E67C_08c322b2
 #define func_8024EACC_Sub2 func_8024EACC_Sub2__func_8024E67C_08c322b2
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 struct func_8024EACC_Sub2 {
     u8 pad[0xC];
     f32 unkC;
@@ -263,8 +253,6 @@ void func_8024E67C(func_8024E67C_StructO *arg0, s32 arg1) {
         func_800058DC(arg0, func_8024E7EC);
     }
 }
-#undef LQ
-#undef LP
 #undef F67C
 #undef D_801BBBF0
 #undef D_8025A040
@@ -285,8 +273,6 @@ void func_8024E67C(func_8024E67C_StructO *arg0, s32 arg1) {
 #undef func_8024EACC_Sub2
 #define D_801BBBF0 D_801BBBF0__func_8024E67C
 #define F67C(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 #define func_8011AAF4 func_8011AAF4__func_8024E67C
 #define func_801C3B10 func_801C3B10__func_8024E67C
 #define func_801C3B20 func_801C3B20__func_8024E67C
@@ -295,8 +281,6 @@ void func_8024E67C(func_8024E67C_StructO *arg0, s32 arg1) {
 #define func_8024EACC_Glob func_8024EACC_Glob__func_8024E67C
 #define func_8024EACC_Sub func_8024EACC_Sub__func_8024E67C
 #define func_8024EACC_Sub2 func_8024EACC_Sub2__func_8024E67C
-#undef LQ
-#undef LP
 #undef F67C
 #undef D_801BBBF0
 #undef D_80259B3C
@@ -1358,15 +1342,6 @@ void func_8024FB64(void *arg0, void *arg1) {
 #define func_8024FECC func_8024FECC__func_8024FCC0
 #define func_80250334 func_80250334__func_8024FCC0
 #define GG(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
-#define MYCAT2(a, b) a##b
-#define MYCAT(a, b) MYCAT2(a, b)
-#define MYCAT2(a, b) a##b
-#define MYCAT(a, b) MYCAT2(a, b)
-#define func_8024F188 MYCAT(func_8024F188_x, __LINE__)
-#define func_8024F24C MYCAT(func_8024F24C_x, __LINE__)
-#define func_8024F818 MYCAT(func_8024F818_x, __LINE__)
-#define func_8024FECC MYCAT(func_8024FECC_x, __LINE__)
-#define func_80250334 MYCAT(func_80250334_x, __LINE__)
 extern s32 D_80010550(void *, s32);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_8024EACC_Sub2 {
@@ -1390,16 +1365,11 @@ typedef struct func_8024EF6C_Vec {
     s32 y;
     s32 z;
 } func_8024EF6C_Vec;
-extern u8 func_8024F188[];
-extern void func_8024F24C(void);
-extern u8 func_8024F818[];
 typedef struct func_8024FE38_Struct {
     u8 pad[0x5C];
     s32 unk5C;
 } func_8024FE38_Struct;
 void func_8024FE38(func_8024FE38_Struct *arg0, s32 arg1, s32 arg2);
-void func_8024FECC(struct func_802433D4_Struct *arg0, s32 arg1);
-extern u8 func_80250334[];
 
 
 extern u8 D_80255078[];
@@ -1421,8 +1391,6 @@ typedef struct func_8024FCC0_Struct {
 #undef D_80254B18
 #undef D_80255078
 #undef GG
-#undef MYCAT
-#undef MYCAT2
 #undef func_8024EACC_Glob
 #undef func_8024EACC_Sub
 #undef func_8024EACC_Sub2
@@ -1452,15 +1420,6 @@ typedef struct func_8024FCC0_Struct {
 #define func_8024FECC func_8024FECC__func_8024FCC0_e4135dda
 #define func_80250334 func_80250334__func_8024FCC0_e4135dda
 #define GG(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
-#define MYCAT2(a, b) a##b
-#define MYCAT(a, b) MYCAT2(a, b)
-#define MYCAT2(a, b) a##b
-#define MYCAT(a, b) MYCAT2(a, b)
-#define func_8024F188 MYCAT(func_8024F188_x, __LINE__)
-#define func_8024F24C MYCAT(func_8024F24C_x, __LINE__)
-#define func_8024F818 MYCAT(func_8024F818_x, __LINE__)
-#define func_8024FECC MYCAT(func_8024FECC_x, __LINE__)
-#define func_80250334 MYCAT(func_80250334_x, __LINE__)
 extern s32 D_80010550(void *, s32);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_8024EACC_Sub2 {
@@ -1484,16 +1443,11 @@ typedef struct func_8024EF6C_Vec {
     s32 y;
     s32 z;
 } func_8024EF6C_Vec;
-extern u8 func_8024F188[];
-extern void func_8024F24C(void);
-extern u8 func_8024F818[];
 typedef struct func_8024FE38_Struct {
     u8 pad[0x5C];
     s32 unk5C;
 } func_8024FE38_Struct;
 void func_8024FE38(func_8024FE38_Struct *arg0, s32 arg1, s32 arg2);
-void func_8024FECC(struct func_802433D4_Struct *arg0, s32 arg1);
-extern u8 func_80250334[];
 
 
 extern u8 D_80255078[];
@@ -1525,8 +1479,6 @@ void func_8024FCC0(func_8024FCC0_Struct *arg0, s32 arg1) {
     }
 }
 #undef GG
-#undef MYCAT2
-#undef MYCAT
 #undef D_80010550
 #undef D_8011AAF4
 #undef D_801BBBF0
@@ -1550,22 +1502,13 @@ void func_8024FCC0(func_8024FCC0_Struct *arg0, s32 arg1) {
 #define D_80254B18 D_80254B18__func_8024FCC0
 #define D_80255078 D_80255078__func_8024FCC0
 #define GG(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
-#define MYCAT(a, b) MYCAT2(a, b)
-#define MYCAT2(a, b) a##b
 #define func_8024EACC_Glob func_8024EACC_Glob__func_8024FCC0
 #define func_8024EACC_Sub func_8024EACC_Sub__func_8024FCC0
 #define func_8024EACC_Sub2 func_8024EACC_Sub2__func_8024FCC0
 #define func_8024EF6C_Vec func_8024EF6C_Vec__func_8024FCC0
-#define func_8024F188 MYCAT(func_8024F188_x, __LINE__)
-#define func_8024F24C MYCAT(func_8024F24C_x, __LINE__)
-#define func_8024F818 MYCAT(func_8024F818_x, __LINE__)
 #define func_8024FE38 func_8024FE38__func_8024FCC0
 #define func_8024FE38_Struct func_8024FE38_Struct__func_8024FCC0
-#define func_8024FECC MYCAT(func_8024FECC_x, __LINE__)
-#define func_80250334 MYCAT(func_80250334_x, __LINE__)
 #undef GG
-#undef MYCAT2
-#undef MYCAT
 #undef D_80010550
 #undef D_8011AAF4
 #undef D_801BBBF0
@@ -1576,13 +1519,8 @@ void func_8024FCC0(func_8024FCC0_Struct *arg0, s32 arg1) {
 #undef func_8024EACC_Sub
 #undef func_8024EACC_Sub2
 #undef func_8024EF6C_Vec
-#undef func_8024F188
-#undef func_8024F24C
-#undef func_8024F818
 #undef func_8024FE38
 #undef func_8024FE38_Struct
-#undef func_8024FECC
-#undef func_80250334
 #define GG(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
 
 
@@ -1610,18 +1548,11 @@ void func_8024FE38(func_8024FE38_Struct *arg0, s32 arg1, s32 arg2) {
 #define D_8025522C D_8025522C__func_8024FECC
 #define func_8024FF60 func_8024FF60__func_8024FECC
 #define func_8024FFF4 func_8024FFF4__func_8024FECC
-#define XCAT2(a, b) a##b
-#define XCAT(a, b) XCAT2(a, b)
-#define func_8024F188 XCAT(func_8024F188_, __LINE__)
-#define func_8024F24C XCAT(func_8024F24C_, __LINE__)
-#define func_8024F818 XCAT(func_8024F818_, __LINE__)
-#define func_8024FFF4 XCAT(func_8024FFF4_, __LINE__)
 typedef struct func_8024FF60_Struct {
     u8 pad[0x5C];
     s32 unk5C;
 } func_8024FF60_Struct;
 extern void func_8024FF60(func_8024FF60_Struct *arg0, s32 arg1, s32 arg2);
-void func_8024FFF4(struct func_802433D4_Struct *arg0, s32 arg1);
 
 typedef struct func_8024FECC_Struct {
     u8 pad[0x5C];
@@ -1639,11 +1570,6 @@ void func_8024FECC(func_8024FECC_Struct *arg0, s32 arg1, s32 arg2) {
         func_800058DC(arg0, (void *)func_8024FF60);
     }
 }
-#undef XCAT2
-#undef XCAT
-#undef func_8024F188
-#undef func_8024F24C
-#undef func_8024F818
 #undef D_8025522C
 #undef func_8024FF60
 #undef func_8024FFF4
@@ -1700,12 +1626,6 @@ void func_8024FF60(func_8024FF60_Struct *arg0, s32 arg1, s32 arg2) {
 #define func_80010550 func_80010550__func_8024FFF4
 #define func_80250110 func_80250110__func_8024FFF4
 #define func_80250110_Struct func_80250110_Struct__func_8024FFF4
-#define CAT2(a, b) a##b
-#define CAT(a, b) CAT2(a, b)
-#define func_8024F188 CAT(func_8024F188_, __LINE__)
-#define func_8024F24C CAT(func_8024F24C_, __LINE__)
-#define func_8024F818 CAT(func_8024F818_, __LINE__)
-#define func_8024FFF4 CAT(func_8024FFF4_, __LINE__)
 #define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
 typedef struct func_80250110_Struct {
     u8 pad[0x5C];
@@ -1713,10 +1633,6 @@ typedef struct func_80250110_Struct {
 } func_80250110_Struct;
 extern void func_80250110(func_80250110_Struct *arg0, volatile s32 arg1);
 extern s32 func_80010550(void **, s32);
-#undef func_8024F188
-#undef func_8024F24C
-#undef func_8024F818
-#undef func_8024FFF4
 
 extern u8 D_80259CFC[];
 extern f32 D_8025A0F4;
@@ -1731,8 +1647,6 @@ typedef struct func_8024FFF4_Struct {
     s32 unk5C;
 } func_8024FFF4_Struct;
 
-#undef CAT
-#undef CAT2
 #undef D_80259CFC
 #undef GF
 #undef func_80010550
@@ -1743,10 +1657,6 @@ typedef struct func_8024FFF4_Struct {
 #define func_8024FFF4_Struct func_8024FFF4_Struct__func_8024FFF4_e52e8f73
 #define func_80250110 func_80250110__func_8024FFF4_e52e8f73
 #define func_80250110_Struct func_80250110_Struct__func_8024FFF4_e52e8f73
-#define CAT2(a, b) a##b
-#define CAT(a, b) CAT2(a, b)
-#define CAT2(a, b) a##b
-#define CAT(a, b) CAT2(a, b)
 #define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
 typedef struct func_80250110_Struct {
     u8 pad[0x5C];
@@ -1775,23 +1685,17 @@ void func_8024FFF4(func_8024FFF4_Struct *arg0, void **arg1) {
         func_800058DC(arg0, func_80250110);
     }
 }
-#undef CAT2
-#undef CAT
 #undef GF
 #undef D_80259CFC
 #undef func_80010550
 #undef func_8024FFF4_Struct
 #undef func_80250110
 #undef func_80250110_Struct
-#define CAT(a, b) CAT2(a, b)
-#define CAT2(a, b) a##b
 #define D_80259CFC D_80259CFC__func_8024FFF4
 #define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
 #define func_80010550 func_80010550__func_8024FFF4
 #define func_80250110 func_80250110__func_8024FFF4
 #define func_80250110_Struct func_80250110_Struct__func_8024FFF4
-#undef CAT2
-#undef CAT
 #undef GF
 #undef D_80259CFC
 #undef D_8025A0F4
@@ -1882,13 +1786,7 @@ void func_802501F4(func_8024F984_Struct *arg0, volatile s32 arg1) {
 #define func_802505C0_StructB func_802505C0_StructB__func_80250334
 #define func_802515AC func_802515AC__func_80250334
 #define func_802515AC_Struct func_802515AC_Struct__func_80250334
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 #define func_80250334 D_80250334
-#define func_8024F188 LP(fA, __LINE__)
-#define func_8024F24C LP(fB, __LINE__)
-#define func_8024F818 LP(fC, __LINE__)
-#define func_8024FFF4 LP(fD, __LINE__)
 #define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
 typedef struct func_8024EF6C_Vec {
     s32 x;
@@ -1909,10 +1807,6 @@ struct func_802515AC_Struct {
 };
 extern void func_802515AC(struct func_802515AC_Struct *arg0);
 #undef func_80250334
-#undef func_8024F188
-#undef func_8024F24C
-#undef func_8024F818
-#undef func_8024FFF4
 
 typedef struct func_80250334_StructA {
     u8 pad[0x4];
@@ -1971,8 +1865,6 @@ void func_80250334(func_80250334_Struct *arg0, func_80250334_StructB **arg1) {
         func_800058DC(arg0, func_802505C0);
     }
 }
-#undef LP
-#undef LQ
 #undef GF
 #undef D_80254B3C
 #undef D_80259D7C
@@ -2211,13 +2103,6 @@ void func_80250AB0(func_80250AB0_Struct *arg0, s32 arg1) {
 #define D_8025A1C8 D_8025A1C8__func_80250C58
 #define func_8011AAF4 func_8011AAF4__func_80250C58
 #define func_80250DDC func_80250DDC__func_80250C58
-#define MYCAT2(a, b) a##b
-#define MYCAT(a, b) MYCAT2(a, b)
-#define func_8024F188 MYCAT(func_8024F188_, __LINE__)
-#define func_8024F24C MYCAT(func_8024F24C_, __LINE__)
-#define func_8024F818 MYCAT(func_8024F818_, __LINE__)
-#define func_8024FECC MYCAT(func_8024FECC_, __LINE__)
-#define func_80250334 MYCAT(func_80250334_, __LINE__)
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 typedef struct func_80250C58_Struct {
@@ -2250,13 +2135,6 @@ void func_80250C58(func_80250C58_Struct *arg0, s32 arg1) {
         func_800058DC(arg0, func_80250DDC);
     }
 }
-#undef MYCAT2
-#undef MYCAT
-#undef func_8024F188
-#undef func_8024F24C
-#undef func_8024F818
-#undef func_8024FECC
-#undef func_80250334
 #undef D_80259F5C
 #undef D_80259F9C
 #undef D_8025A1A0
@@ -2296,8 +2174,6 @@ void func_80250C58(func_80250C58_Struct *arg0, s32 arg1) {
 #define func_80251504 func_80251504__func_80250DDC
 #define func_80251504_StructObj func_80251504_StructObj__func_80250DDC
 extern u8 D_8025A1D8[];
-#define CAT2(a, b) a##b
-#define CAT(a, b) CAT2(a, b)
 struct func_8024EACC_Sub2 {
     u8 pad[0xC];
     f32 unkC;
@@ -2371,8 +2247,6 @@ void func_80250DDC(struct func_80250DDC_Struct *arg0, s32 arg1) {
         func_800058DC(arg0, func_80251504);
     }
 }
-#undef CAT2
-#undef CAT
 #undef LIT_D
 #undef LIT_D2
 #undef g

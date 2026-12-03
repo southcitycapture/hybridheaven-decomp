@@ -1162,15 +1162,8 @@ void func_8035FEC0(s32 arg0) {
 }
 
 #undef func_8035FEC8
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_8035AFEC LP(fA, __LINE__)
 #define func_8035FEC8 func_8035FEC8_decl
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-#define func_8035AFEC LP(fA, __LINE__)
 #undef func_8035FEC8
-#undef func_8035AFEC
 
 u8 *func_8035FEC8(u8 arg0, u8 *arg1) {
     while (*arg1 != 0x57) {
@@ -1181,8 +1174,6 @@ u8 *func_8035FEC8(u8 arg0, u8 *arg1) {
     }
     return NULL;
 }
-#undef LP
-#undef LQ
 #define func_8035FEC8 func_8035FEC8__decl
 
 
@@ -1558,11 +1549,6 @@ void func_80360400(struct func_80360588_Struct *arg0, s32 arg1, s32 arg2) {
 
 #undef func_8036048C
 #define func_8001EF38 func_8001EF38__func_8036048C
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_8035AFEC LP(fA, __LINE__)
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
 
 typedef struct func_8036048C_Leaf {
     u8 pad0[0x12];
@@ -1597,10 +1583,7 @@ extern s32 func_8001EF38(f32, f32);
 #define G8C ((func_8036048C_Globals *) D_801BBBF0)
 
 #undef G8C
-#undef LP
-#undef LQ
 #undef func_8001EF38
-#undef func_8035AFEC
 #define func_8001EF38 func_8001EF38__func_8036048C_b23729e9
 #define func_8035AFEC func_8035AFEC__func_8036048C_b23729e9
 #define func_8036048C_Globals func_8036048C_Globals__func_8036048C_b23729e9
@@ -1608,14 +1591,6 @@ extern s32 func_8001EF38(f32, f32);
 #define func_8036048C_Mid func_8036048C_Mid__func_8036048C_b23729e9
 #define func_8036048C_Obj func_8036048C_Obj__func_8036048C_b23729e9
 #define func_8036048C_Table func_8036048C_Table__func_8036048C_b23729e9
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
-#define func_8035AFEC LP(fA, __LINE__)
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-extern void func_8035AFEC();
 
 
 typedef struct func_8036048C_Leaf {
@@ -1677,8 +1652,6 @@ s32 func_8036048C(func_8036048C_Obj *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg
     }
     return ret;
 }
-#undef LQ
-#undef LP
 #undef G8C
 #undef func_8001EF38
 #undef func_8035AFEC
@@ -1688,13 +1661,7 @@ s32 func_8036048C(func_8036048C_Obj *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg
 #undef func_8036048C_Obj
 #undef func_8036048C_Table
 #define G8C ((func_8036048C_Globals *) D_801BBBF0)
-#define LP(p, l) LQ(p, l)
-#define LQ(p, l) p##_##l
 #define func_8001EF38 func_8001EF38__func_8036048C
-#define func_8035AFEC LP(fA, __LINE__)
-#undef LP
-#undef LQ
-#undef func_8035AFEC
 #undef G8C
 #undef func_8001EF38
 #define func_8036048C func_8036048C__decl
@@ -2271,8 +2238,6 @@ void func_80360BDC(void *arg0, void *arg1) {
 #define func_80360F9C func_80360F9C__func_80360D0C
 #define ZQ(a, b) a##_##b
 #define ZP(a, b) ZQ(a, b)
-#define zA_513 func_8035AFEC_ctx513
-#define zA_566 func_8035AFEC
 typedef union func_80359F54_Flags {
     s32 word;
     struct {
@@ -2464,8 +2429,6 @@ void func_80360D0C(func_80360020_Struct0 *arg0, s32 arg1) {
 #define func_80360F9C func_80360F9C__func_80360D0C
 #undef ZQ
 #undef ZP
-#undef zA_513
-#undef zA_566
 #undef func_800058DC
 #undef func_80011140
 #undef func_8013A28C
@@ -3132,15 +3095,6 @@ void func_80361B7C(func_80361B7C_StructA *arg0, func_80361B7C_StructB *arg1, fun
 #define func_80374F04 func_80374F04__func_80361BCC
 #define G ((func_80363340_StructGlobals *)D_801BBBF0)
 #define b ((func_8036153C_StructB *)arg0)
-#define HHCAT2(x, y) x##y
-#define HHCAT(x, y) HHCAT2(x, y)
-#define func_8036153C_StructB HHCAT(HHSB_, __LINE__)
-#define HHSB_924 func_8036153C_StructB_tag
-#define HHSB_929 func_8036153C_StructB_t
-#define HHSB_985 HHEAT ( (
-#define HHSB_1169 HHEAT ( (
-#define HHSB_1180 HHEAT ( (
-#define HHSB_1471 HHEAT ( (
 #define HHEAT(x) xbz))
 typedef struct func_80363340_StructFlags {
     u8 pad0[2];
@@ -3186,12 +3140,6 @@ typedef struct func_80363340_StructGlobals {
     func_80363340_StructEffect *unk1118;
 } func_80363340_StructGlobals;
 #define G ((func_80363340_StructGlobals *)D_801BBBF0)
-typedef struct func_8036153C_StructB {
-    s32 unk0;
-    u16 unk4;
-    u8 pad6[2];
-    f32 unk8;
-} func_8036153C_StructB;
 #define b ((func_8036153C_StructB *)arg0)
 extern void func_800058DC();
 extern u16 func_80011590();
@@ -3655,14 +3603,6 @@ void func_80361BCC(func_80361BCC_Obj *arg0, s32 arg1) {
 #define func_80361B7C_StructC func_80361B7C_StructC__func_80361BCC
 #define func_803621A8 func_803621A8__func_80361BCC
 #define func_80374F04 func_80374F04__func_80361BCC
-#undef HHCAT2
-#undef HHCAT
-#undef HHSB_924
-#undef HHSB_929
-#undef HHSB_985
-#undef HHSB_1169
-#undef HHSB_1180
-#undef HHSB_1471
 #undef HHEAT
 #undef GL
 #undef D_800112B0
@@ -4506,18 +4446,11 @@ void func_803628B8(func_803628B8_StructArg *arg0, s32 arg1) {
 #define func_80225664 func_80225664__func_80362A54
 #define func_802256E4 func_802256E4__func_80362A54
 #define func_80362DF4 func_80362DF4__func_80362A54
-#define HZP2(a,b) a##b
-#define HZP(a,b) HZP2(a,b)
-#define func_8035AFEC HZP(func_8035AFEC_L,__LINE__)
 extern u16 func_80011590();
 extern void func_8013A28C(s32, func_80360EF8_Struct);
 extern void func_80225664(func_8035F544_Copy *, void *, s32);
 extern void func_802256E4(func_80360EF8_Struct *, s32, s32);
-#define LQ(p, l) p##_##l
-#define LP(p, l) LQ(p, l)
-#define func_8035AFEC LP(fA, __LINE__)
 extern void func_80362DF4(s32 arg0, s32 arg1);
-#undef func_8035AFEC
 
 typedef struct func_80362A54_Actor {
     u8 pad[0x36];
@@ -4550,8 +4483,6 @@ typedef struct func_80362A54_Holder {
 extern void func_80224E00(void *arg0, s16 arg1);
 extern void func_80011380(void *arg0, void *arg1);
 
-#undef HZP
-#undef HZP2
 #undef func_80011380
 #undef func_80011590
 #undef func_8013A28C
@@ -4576,8 +4507,6 @@ extern void func_80011380(void *arg0, void *arg1);
 #define func_80362A54_Sub func_80362A54_Sub__func_80362A54_7e759958
 #define func_80362DF4 func_80362DF4__func_80362A54_7e759958
 #define b ((func_8036153C_StructB *)arg0)
-#define HZP2(a,b) a##b
-#define HZP(a,b) HZP2(a,b)
 extern void func_800058DC();
 extern u16 func_80011590();
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
@@ -4814,8 +4743,6 @@ block_26:
 #define func_80362A54_Sub func_80362A54_Sub__func_80362A54_7e759958
 #define func_80362DF4 func_80362DF4__func_80362A54_7e759958
 #undef b
-#undef HZP2
-#undef HZP
 #undef func_800058DC
 #undef func_80011380
 #undef func_80011590
@@ -4832,8 +4759,6 @@ block_26:
 #undef func_80362A54_Obj
 #undef func_80362A54_Sub
 #undef func_80362DF4
-#define HZP(a,b) HZP2(a,b)
-#define HZP2(a,b) a##b
 #define func_80011380 func_80011380__func_80362A54
 #define func_80011590 func_80011590__func_80362A54
 #define func_8013A28C func_8013A28C__func_80362A54
@@ -4841,10 +4766,6 @@ block_26:
 #define func_80225664 func_80225664__func_80362A54
 #define func_802256E4 func_802256E4__func_80362A54
 #define func_80362DF4 func_80362DF4__func_80362A54
-#undef HZP2
-#undef HZP
-#undef LQ
-#undef LP
 #undef func_80011380
 #undef func_80011590
 #undef func_8013A28C

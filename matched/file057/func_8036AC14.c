@@ -1,21 +1,11 @@
 #include "common.h"
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
-#define func_80369C7C_Struct ACAT(SL_, __LINE__)
-#define SL_44 func_80369C7C_Struct__func_80369F54
-#define HHAnim_325 func_8036D30C_Anim
-#define AnimL_1560 func_8036D30C_Anim
-#define AnimL_1546 func_8036D30C_Anim
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-#define ACAT2(a, b) a##b
-#define ACAT(a, b) ACAT2(a, b)
 typedef struct func_8036D30C_Anim {
     s32 id;
     u16 frame;
     u8 pad6[2];
     f32 speed;
 } func_8036D30C_Anim;
-#define AnimL_1560 func_8036D30C_Anim
 extern u8 D_8008DA88[];
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
@@ -41,8 +31,6 @@ extern struct func_80369C7C_Struct D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_8038CC62;
-#define HHAnim_325 func_8036D30C_Anim
-#define SL_44 func_80369C7C_Struct__func_80369F54
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 extern void func_800058DC(s32, void *);                    /* extern */
 extern void func_80006214(void *);
@@ -69,7 +57,6 @@ struct func_8036D938_StructArg {
     u8 pad[0x5C];
     s32 unk5C;
 };
-
 
 struct func_8036AC14_StructG {
     u8 pad0[0xDC];

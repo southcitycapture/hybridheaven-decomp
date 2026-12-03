@@ -291,7 +291,6 @@ void func_801C5F04(void *arg0) {
 #define func_801C659C_Obj30 func_801C659C_Obj30__func_801C63CC
 #define ZQ(a, l) a##_##l
 #define ZP(a, l) ZQ(a, l)
-#define zA_325 func_801C9328_ctx325
 typedef struct func_801C5F04_StructNode {
     u8 pad[0x10];
     struct func_801C5F04_StructNode *next;
@@ -382,7 +381,6 @@ void func_801C63CC(u8 arg0) {
         p = p->unk10;
     } while (i < 4);
 }
-#undef zA_325
 #undef D_801CFD80
 #undef D_801CFD88
 #undef func_8001EB64
@@ -1788,8 +1786,6 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
 #define func_801C5B38 func_801C5B38__func_801C8568
 #define func_801C659C_Arg20 func_801C659C_Arg20__func_801C8568
 #define func_801C659C_Ret func_801C659C_Ret__func_801C8568
-#define CAT2(a, b) a##b
-#define CAT(a, b) CAT2(a, b)
 typedef struct func_801C659C_Arg20 {
     s32 unk0;
     s32 unk4;
@@ -2039,8 +2035,6 @@ void func_801C8568(func_801C8568_Obj *arg0, func_801C8568_M **arg1) {
 #define func_801C5B38 func_801C5B38__func_801C8568
 #define func_801C659C_Arg20 func_801C659C_Arg20__func_801C8568
 #define func_801C659C_Ret func_801C659C_Ret__func_801C8568
-#undef CAT2
-#undef CAT
 #undef D_801BBC2C
 #undef D_801CD114
 #undef D_801CD128
@@ -2070,11 +2064,6 @@ void func_801C8568(func_801C8568_Obj *arg0, func_801C8568_M **arg1) {
 #define func_801C8B20_Inner func_801C8B20_Inner__func_801C896C
 #define func_801C8B20_Outer func_801C8B20_Outer__func_801C896C
 #define func_801C9328 func_801C9328__func_801C896C
-#define CAT2(a, b) a##b
-#define CAT(a, b) CAT2(a, b)
-#define CAT_(a,b) a##b
-#define CAT(a,b) CAT_(a,b)
-#define func_801C9328 CAT(func_801C9328_L, __LINE__)
 typedef struct func_801C8328_Src {
     u8 pad[0x50];
     f32 unk50;
@@ -2125,7 +2114,6 @@ typedef struct func_801C8B20_Outer {
     func_801C8B20_Inner *unk30;
 } func_801C8B20_Outer;
 void func_801C8B20(func_801C8B20_Arg *arg0, func_801C8B20_Outer **arg1);
-extern u8 func_801C9328[];
 
 
 typedef struct func_801C896C_StructCopy {
@@ -2182,9 +2170,6 @@ extern void func_800058DC();
         func_800058DC(arg0, (void *)func_801C8B20);
     }
 }
-#undef CAT2
-#undef CAT
-#undef CAT_
 #undef D_8017B7F8
 #undef D_801CD178
 #undef func_801C8328_Inner
@@ -2245,9 +2230,6 @@ void func_801C8B20(func_801C8B20_Arg *arg0, func_801C8B20_Outer **arg1) {
 #define func_801C909C_Inner func_801C909C_Inner__func_801C8E20
 #define func_801C909C_Obj func_801C909C_Obj__func_801C8E20
 #define func_801C9328 func_801C9328__func_801C8E20
-#define HZP(p,l) HZQ(p,l)
-#define HZQ(p,l) p##_##l
-#define func_801C9328 HZP(HZF,__LINE__)
 typedef struct func_801C909C_Inner {
     u8 pad0[0x8];
     f32 unk8;
@@ -2265,7 +2247,6 @@ typedef struct func_801C909C_Obj {
     func_801C909C_Holder *unk4;
 } func_801C909C_Obj;
 void func_801C909C(s32 arg0, func_801C909C_Obj *arg1);
-extern u8 func_801C9328[];
 
 
 typedef struct func_801C8E20_StructC {
@@ -2350,8 +2331,6 @@ extern void func_800058DC();
     arg1->b[1]->c->f20 = arg1->b[0]->c->f20 + 0.1;
     func_800058DC(arg0, func_801C909C);
 }
-#undef HZP
-#undef HZQ
 #undef D_801CCE68
 #undef D_801CCED0
 #undef D_801CD178

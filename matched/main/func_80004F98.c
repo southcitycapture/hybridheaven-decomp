@@ -1,8 +1,6 @@
-#define LQ(p,l) p##_##l
-#define LP(p,l) LQ(p,l)
-#define func_80004EE8 LP(fA, __LINE__)
-#include "context.h"
-#undef func_80004EE8
+#include "common.h"
+s32 func_8000511C(u16 arg0);
+s32 func_80005144(u16 arg0);
 
 extern u16 D_800399B8[];
 extern s32 D_80039A78[];
