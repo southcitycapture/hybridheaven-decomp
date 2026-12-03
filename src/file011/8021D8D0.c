@@ -5138,18 +5138,58 @@ extern struct func_8021E52C_Struct D_8023C2C8;
 struct func_8021F9C8_Actor;
 void func_80222CFC(struct func_8021F9C8_Actor *arg0, s32 arg1);
 
+#undef func_80222CFC
+#define D_801BBBF0 D_801BBBF0__func_80222C30_ec6ed7c6
+#define D_8023C2C8 D_8023C2C8__func_80222C30_ec6ed7c6
+#define func_8021E52C_Struct func_8021E52C_Struct__func_80222C30_ec6ed7c6
+#define func_8021E59C_Dev func_8021E59C_Dev__func_80222C30_ec6ed7c6
+#define func_8021F9C8_Actor func_8021F9C8_Actor__func_80222C30_ec6ed7c6
+#define func_80220F60_Struct func_80220F60_Struct__func_80222C30_ec6ed7c6
+#define func_80222C30_Actor func_80222C30_Actor__func_80222C30_ec6ed7c6
+#define func_80222CFC func_80222CFC__func_80222C30_ec6ed7c6
+struct func_80220F60_Struct {
+    u8 pad0[0xDC];
+    s32 unkDC;
+    u8 pad1[0xEC - 0xE0];
+    s32 unkEC;
+    u8 pad2[0x1031 - 0xF0];
+    u8 unk1031;
+};
+extern struct func_80220F60_Struct D_801BBBF0;
+struct func_8021E52C_Struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+typedef struct {
+    u8 pad0[0xDC];
+    s32 unkDC;
+    u8 padE0[0x1031 - 0xE0];
+    u8 unk1031;
+} func_8021E59C_Dev;
+struct func_8021F9C8_Actor {
+    u8 pad0[0x5C];
+    s32 unk5C;
+};
+void func_80222CFC(struct func_8021F9C8_Actor *arg0, s32 arg1);
+
+struct func_80222C30_Actor { u8 pad0[0x1C]; struct func_8021E52C_Struct v; };
+extern struct func_8021E52C_Struct D_8023C2C8;
+
 void func_80222C30(s32 arg0, s32 arg1) {
     struct func_80222C30_Actor *p;
     u32 dev;
     struct func_8021E52C_Struct sp;
     struct func_8021E52C_Struct *q;
-    extern s32 func_80010550();
+    s32 i;
+extern s32 func_80010550();
 
     p = *(struct func_80222C30_Actor **)(arg0 + 0x5C);
     sp = D_8023C2C8;
     dev = (u32)&D_801BBBF0;
+    i = 0;
     if (dev >= 0 && ((func_8021E59C_Dev *)dev)->unk1031 != 0xF) {
-        if (func_80010550(arg1, (s32)p * 1, p, arg0) != 0) {
+        if (func_80010550(arg1, &p[i], p, arg0) != 0) {
             q = &p->v;
             *q = sp;
             func_8013A28C(arg1, *q);
@@ -5157,6 +5197,15 @@ void func_80222C30(s32 arg0, s32 arg1) {
         }
     }
 }
+#undef D_801BBBF0
+#undef D_8023C2C8
+#undef func_8021E52C_Struct
+#undef func_8021E59C_Dev
+#undef func_8021F9C8_Actor
+#undef func_80220F60_Struct
+#undef func_80222C30_Actor
+#undef func_80222CFC
+#define func_80222CFC func_80222CFC__func_80222C30
 #undef func_80222CFC
 
 struct func_80222CFC_Struct {

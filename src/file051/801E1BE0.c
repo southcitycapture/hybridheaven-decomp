@@ -1441,6 +1441,13 @@ void func_801E3E74(void) {
 
 
 
+
+
+#define DPRINT(args) ((void)(args))
+#define SET_FADE_COLOUR(r, g, b, ir, ig, ib) \
+  do { ib = (u8) (b); if (ib) { DPRINT((ib)); } D_801E72F4 = (r); D_801E72F8 = (g); D_801E72FC = (b); func_801CCE50((ir), (ig), (ib)); } while (0)
+
+
 s32 func_801E3E8C(void)
 {
   f32 t;
@@ -1466,12 +1473,14 @@ s32 func_801E3E8C(void)
   ir = (u8) r;
   if (ir)
   {
+    DPRINT((ir));
   }
   ig = (u8) g;
   if (ig)
   {
+    DPRINT((ig));
   }
- do { ib = (u8) b; if (ib) { } D_801E72F4 = r; D_801E72F8 = g; D_801E72FC = b; func_801CCE50(ir, ig, ib); } while (0);
+  SET_FADE_COLOUR(r, g, b, ir, ig, ib);
   if ((++D_801E72EC) >= 31)
   {
     if (D_801E72F0 != 0)
@@ -1485,6 +1494,8 @@ s32 func_801E3E8C(void)
     D_801E72EC = 0;
   }
 }
+#undef DPRINT
+#undef SET_FADE_COLOUR
 
 #define func_801E3AAC func_801E3AAC__func_801E43B8
 #define func_801E3C90 func_801E3C90__func_801E43B8

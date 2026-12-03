@@ -946,13 +946,44 @@ struct func_80372708_Struct {
 };
 extern u8 D_80387C28[];
 
+#undef func_80372654
+#define func_80372654 func_80372654__func_80372708
+#define func_80372654_StructVec func_80372654_StructVec__func_80372708
+#define func_80372708_Struct func_80372708_Struct__func_80372708
+typedef struct func_80372654_StructVec {
+    f32 x;
+    f32 y;
+    f32 z;
+} func_80372654_StructVec;
+func_80372654_StructVec func_80372654(void *arg1, void *arg2);
+
+
+struct func_80372708_Struct {
+    u8 pad0[0x4C];
+    u16 unk4C;
+    u16 unk4E;
+    u8 pad50[0x1C];
+    f32 unk6C;
+    f32 unk70;
+    f32 unk74;
+    u8 unk78;
+    u8 unk79;
+    u8 unk7A;
+    u8 unk7B;
+    u8 unk7C;
+};
+#define DPRINT(args) ((void)(args))
+
 void func_80372708(void *arg0, void *arg1) {
-    s32 pad[4];
+    func_80372654_StructVec prev;
+    s32 id;
     func_80372654_StructVec pos;
     struct func_80372708_Struct *obj;
 
-    if (arg0) {}
-    func_80372654((f32 *)&pos, arg0, arg1);
+    if (arg0) {
+        DPRINT((arg0, id, prev.x));
+    }
+    pos = func_80372654(arg0, arg1);
     obj = D_80005670(arg0, D_80387C28);
     if (obj != NULL) {
         obj->unk4C = 0;
@@ -967,6 +998,11 @@ void func_80372708(void *arg0, void *arg1) {
         obj->unk7C = 0;
     }
 }
+#undef DPRINT
+#undef func_80372654
+#undef func_80372654_StructVec
+#undef func_80372708_Struct
+#define func_80372654 func_80372654__merge_frozen
 
 #define func_8037296C func_8037296C__func_80372784
 struct func_8037296C_Struct;

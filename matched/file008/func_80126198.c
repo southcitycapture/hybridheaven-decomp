@@ -1,6 +1,9 @@
-#define func_80126198 func_80126198_ctxdecl
-#include "context.h"
-#undef func_80126198
+#include "common.h"
+extern u8 D_801BBBF0[];
+extern void (*D_80089470)(void);
+
+
+#define DPRINT(args) ((void)(args))
 
 typedef struct func_80126198_Entry {
     u16 unk0;
@@ -57,6 +60,7 @@ u16 arg1;
         {
           if (D_80037744[0] != 0)
           {
+            DPRINT((arg0->unk2));
           }
         }
         else
@@ -73,8 +77,9 @@ u16 arg1;
           {
             func_8012C778(1);
           }
-          if (D_80037744)
+          if (D_80037744[0] != 0)
           {
+            DPRINT((temp_v0));
           }
         }
       }

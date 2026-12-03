@@ -631,14 +631,35 @@ struct func_8000BBF4_Struct {
 };
 extern struct func_8000BBF4_Struct D_800892B0[];
 
+#define D_800892B0 D_800892B0__func_8000BBF4
+#define func_8000BBF4_Struct func_8000BBF4_Struct__func_8000BBF4
+struct func_8000BBF4_Struct {
+    u8 pad[0x4280];
+    s32 start1;
+    s32 end1;
+    s32 start2;
+    s32 end2;
+};
+extern struct func_8000BBF4_Struct D_800892B0[];
+
+
+#define DPRINT(args)
+
 void func_8000BBF4(u16 arg0) {
-    D_800892B0->start1 = func_8001F290((u32)(arg0 << 6) & (arg0 << 6));
-    if (D_800892B0->start1) {}
+    D_800892B0->start1 = func_8001F290(arg0 << 6);
+    if (D_800892B0->start1) {
+        DPRINT((D_800892B0->start1));
+    }
     D_800892B0->end1 = D_800892B0->start1 + (arg0 << 6);
-    D_800892B0->start2 = func_8001F290((u32)(arg0 << 6));
-    if (D_800892B0->start2) {}
+    D_800892B0->start2 = func_8001F290(arg0 << 6);
+    if (D_800892B0->start2) {
+        DPRINT((D_800892B0->start2));
+    }
     D_800892B0->end2 = D_800892B0->start2 + (arg0 << 6);
 }
+#undef DPRINT
+#undef D_800892B0
+#undef func_8000BBF4_Struct
 
 
 struct func_8000BC5C_Struct {

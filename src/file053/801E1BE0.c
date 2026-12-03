@@ -1143,15 +1143,45 @@ extern f32 D_801E9250;
 extern f32 D_801E9254;
 extern f32 D_801E9258;
 
+
+
+#define DPRINT(args)
+
+/* Store the fade colour and pass it on as 8-bit components. */
+#define SET_FADE_COLOR(r, g, b)                     \
+  do                                                \
+  {                                                 \
+    s32 ir_;                                        \
+    s32 ig_;                                        \
+    u32 ib_;                                        \
+    ir_ = (u8) (r);                                 \
+    if (ir_)                                        \
+    {                                               \
+      DPRINT((ir_));                                \
+    }                                               \
+    ig_ = (u8) (g);                                 \
+    if (ig_)                                        \
+    {                                               \
+      DPRINT((ig_));                                \
+    }                                               \
+    ib_ = (u8) (b);                                 \
+    if (ib_)                                        \
+    {                                               \
+      DPRINT((ib_));                                \
+    }                                               \
+    D_801E9250 = (r);                               \
+    D_801E9254 = (g);                               \
+    D_801E9258 = (b);                               \
+    func_801CCE50(ir_, ig_, ib_);                   \
+  } while (0)
+
+
 s32 func_801E3A10(void)
 {
   f32 t;
   f32 r;
   f32 g;
   f32 b;
-  s32 ir;
-  s32 ig;
-  u32 ib;
   t = ((f32) D_801E9248) / 30.0f;
   if (D_801E924C != 0)
   {
@@ -1165,15 +1195,7 @@ s32 func_801E3A10(void)
     g = (u8) (40 * t);
     b = g;
   }
-  ir = (u8) r;
-  if (ir)
-  {
-  }
-  ig = (u8) g;
-  if (ig)
-  {
-  }
- do { ib = (u8) b; if (ib) { } D_801E9250 = r; D_801E9254 = g; D_801E9258 = b; func_801CCE50(ir, ig, ib); } while (0);
+  SET_FADE_COLOR(r, g, b);
   if ((++D_801E9248) >= 31)
   {
     if (D_801E924C != 0)
@@ -1187,6 +1209,8 @@ s32 func_801E3A10(void)
     D_801E9248 = 0;
   }
 }
+#undef DPRINT
+#undef SET_FADE_COLOR
 
 
 struct func_801E3F3C_Struct {

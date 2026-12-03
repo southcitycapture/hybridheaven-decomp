@@ -1,5 +1,7 @@
-#include "context.h"
+#include "common.h"
+#include "common.h"
 
+#define DPRINT(args) ((void)(args))
 extern f32 func_8002FC20(f32);
 
 s32 func_80130F74(f32 *a) {
@@ -10,6 +12,7 @@ s32 func_80130F74(f32 *a) {
             func_8002FC20(d);
         }
         if (-d > 0.0) {
+            DPRINT((d));
         }
         d = 1.0f / func_8002FC20(d);
         a[0] = a[0] * d;

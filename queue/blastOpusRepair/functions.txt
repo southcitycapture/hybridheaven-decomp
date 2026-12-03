@@ -1,0 +1,11 @@
+func_80150794 file008
+func_801C8E84 file009
+func_801DE5E4 file009
+func_801F5574 file010
+func_802039B0 file010
+func_80222C30 file011
+func_80247B60 file015
+func_801E361C file046
+func_8036EA3C file057
+func_80372D9C file057
+func_8038CFF4 file093

@@ -48,6 +48,17 @@ typedef struct func_801C20C4_Struct {
     u8 pad[24];
 } func_801C20C4_Struct;
 
+#define func_801C20C4_Struct func_801C20C4_Struct__func_801C20C4
+
+
+#define DPRINT(args) ((void)(args))
+
+typedef struct func_801C20C4_Struct {
+    s32 **lists;
+    s32 value;
+    u8 pad[24];
+} func_801C20C4_Struct;
+
 s32 func_801C20C4(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     func_801C20C4_Struct *base;
     func_801C20C4_Struct *entry;
@@ -70,7 +81,8 @@ s32 func_801C20C4(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
             p++;
             arg1++;
         }
-        if (arg4 < arg1) {
+        if (arg4 >= arg1) {
+            DPRINT((arg4, arg1));
         }
         if (arg5 == values[arg4]) {
             *arg0 = entry->value;
@@ -79,6 +91,8 @@ s32 func_801C20C4(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     return 0;
 }
+#undef DPRINT
+#undef func_801C20C4_Struct
 
 
 extern s32 func_801BF974(s32);

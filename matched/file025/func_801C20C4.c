@@ -1,4 +1,9 @@
-#include "context.h"
+#include "common.h"
+extern s32 D_801D8DF0[];
+extern s32 D_801DEF70;
+
+
+#define DPRINT(args) ((void)(args))
 
 typedef struct func_801C20C4_Struct {
     s32 **lists;
@@ -28,7 +33,8 @@ s32 func_801C20C4(s32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
             p++;
             arg1++;
         }
-        if (arg4 < arg1) {
+        if (arg4 >= arg1) {
+            DPRINT((arg4, arg1));
         }
         if (arg5 == values[arg4]) {
             *arg0 = entry->value;

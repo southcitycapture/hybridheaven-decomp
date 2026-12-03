@@ -1,9 +1,18 @@
 #include "common.h"
+extern u8 D_801BBAF0[];
+#define ANGLE (*(s16 *)D_801BBAF0)
+#define DPRINT(args) ((void)(args))
 extern s32 D_801636F4;
 extern f32 D_80163980;
 extern f32 D_80163984;
 extern f32 D_80163988;
-extern u8 D_801BBAF0[];
+extern s16 D_8016398C;
+extern f32 D_801BBAF4;
+extern f32 D_801BBAF8;
+extern f32 D_801BBAFC;
+extern f32 D_801BBB00;
+extern f32 D_801BBB04;
+extern f32 D_801BBB08;
 extern f32 D_801BBB0C;
 extern f32 D_801BBB10;
 extern f32 D_801BBB14;
@@ -20,9 +29,13 @@ typedef struct func_80113148_Struct {
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } func_80113148_Struct;
 extern func_80113148_Struct D_801BBBF0;
+#define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 extern void func_800058DC(void *, void *);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32, f32);
+extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern u8 func_80113AB4[];
 extern void func_80114728();
 extern void func_80114758();
@@ -83,19 +96,6 @@ typedef struct {
 } func_801133D0_Struct;
 
 #define G (*(func_801133D0_Struct *)&D_801BBBF0)
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
-extern s16 D_8016398C;
-#define ANGLE (*(s16 *)D_801BBAF0)
-#define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-#define ABS(x) (((x) < 0) ? -(x) : (x))
-extern f32 D_801BBAF4;
-extern f32 D_801BBAF8;
-extern f32 D_801BBAFC;
-extern f32 D_801BBB00;
-extern f32 D_801BBB04;
-extern f32 D_801BBB08;
 
 void func_801133D0(arg0, arg1)
 s32 arg0;
@@ -109,7 +109,7 @@ s32 arg1;
     f32 sp44;
     f32 sp40;
     func_801152B8_Struct0 *e;
-    s32 a2, v0, v1;
+    s32 v0, dist, v1;
     s16 sp2E;
     s16 sp2C;
     s16 sp2A;
@@ -147,6 +147,7 @@ s32 arg1;
         G.unkE8->unk2C->unk40 = (D_801BBAF8 + D_801BBB04) * 0.5 + 8.0;
         G.unkE8->unk2C->unk44 = (D_801BBAFC + D_801BBB08) * 0.5;
         if (D_801636F4 != 0) {
+            DPRINT((sp44, sp54));
         }
         D_80163980 = G.unkE8->unk2C->unk3C;
         D_80163984 = G.unkE8->unk2C->unk40;
@@ -161,22 +162,24 @@ s32 arg1;
             sp56 = (s16)(sp54 - 0x200) & 0x1FFF;
             v1 = (s16)(sp56 - ANGLE);
             if (D_801636F4 != 0) {
+                DPRINT((sp56, ANGLE, v1));
             }
             v0 = WRAP(v1);
             v0 = (v0 < 0) ? -WRAP(v1) : WRAP(v1);
             if (v0 > 0x30) {
-                v0 = WRAP(v1);
-                if (v0 > 0) {
+                dist = WRAP(v1);
+                if (dist > 0) {
                     sp56 = ANGLE + 0x30;
                 } else {
                     sp56 = ANGLE - 0x30;
                 }
                 if (D_801636F4 != 0) {
+                    DPRINT((sp56));
                 }
             } else {
                 G.unk299 = 1;
-                v0 = (s32)G.unkE8;
-                p = ((func_801152B8_Struct0 *)v0)->unk2C;
+                e = G.unkE8;
+                p = e->unk2C;
                 sp2E = func_8001EF38(D_801BBB08 - p->unk38, D_801BBB00 - p->unk30);
                 p = G.unkE8->unk2C;
                 if ((s16)(sp2E - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1000) {
@@ -190,29 +193,29 @@ s32 arg1;
                     p = G.unkE8->unk2C;
                     D_8016398C = (s16)(sp2A - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
                 }
-                func_800058DC((void *)arg0, func_80113AB4);
+                func_800058DC((void *)arg0, (void *)func_80113AB4);
             }
         } else {
-            func_800058DC((void *)arg0, func_80113AB4);
+            func_800058DC((void *)arg0, (void *)func_80113AB4);
             return;
         }
-            if (sp44 > 20.0) {
-                sp40 = (((sp44 - 20.0) / 20.0) * 0.25 + 1.0) * (55.0);
-            } else {
-                sp40 = 55.0f;
-            }
-            sp44 = func_8001EB64(sp56) * sp40;
-            p = G.unkE8->unk2C;
-            p->unk30 = p->unk3C - sp44;
-            G.unkE8->unk2C->unk34 = (D_801BBAF8 + D_801BBB04) * 0.5 + (35.0);
-            sp44 = func_8001EAD0(sp56) * sp40;
-            p = G.unkE8->unk2C;
-            p->unk38 = p->unk44 - sp44;
-            p = G.unkE8->unk2C;
-            if (func_801084C4(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
-                G.unkE8->unk2C->unk30 = G.unk380;
-                G.unkE8->unk2C->unk38 = G.unk388;
-            }
-            ANGLE = sp56;
+        if (sp44 > 20.0) {
+            sp40 = (((sp44 - 20.0) / 20.0) * 0.25 + 1.0) * (55.0);
+        } else {
+            sp40 = 55.0f;
+        }
+        sp44 = func_8001EB64(sp56) * sp40;
+        p = G.unkE8->unk2C;
+        p->unk30 = p->unk3C - sp44;
+        G.unkE8->unk2C->unk34 = (D_801BBAF8 + D_801BBB04) * 0.5 + (35.0);
+        sp44 = func_8001EAD0(sp56) * sp40;
+        p = G.unkE8->unk2C;
+        p->unk38 = p->unk44 - sp44;
+        p = G.unkE8->unk2C;
+        if (func_801084C4(p->unk3C, p->unk40, p->unk44, p->unk30, p->unk34, p->unk38) != 0) {
+            G.unkE8->unk2C->unk30 = G.unk380;
+            G.unkE8->unk2C->unk38 = G.unk388;
+        }
+        ANGLE = sp56;
     }
 }

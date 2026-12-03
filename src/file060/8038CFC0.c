@@ -3,12 +3,25 @@
 extern void func_80229500();
 void func_8038CFF4();
 
+#define func_800058DC func_800058DC__func_8038CFC0
+#define func_8038CFF4 func_8038CFF4__func_8038CFC0
+extern void func_800058DC(void *, void *, void *);
+
+void func_8038CFF4();
+
+#define DPRINT(args)
+
 void func_8038CFC0(s32 arg0, f32 arg1) {
-    extern void func_800058DC();
+extern void func_800058DC();
     func_80229500(arg0);
-    arg0 = arg0 * 1;
+    if (arg0 != 0) {
+        DPRINT((arg0));
+    }
     func_800058DC(arg0, func_8038CFF4);
 }
+#undef DPRINT
+#undef func_800058DC
+#undef func_8038CFF4
 
 #define D_801BBBF0 D_801BBBF0__func_8038CFF4
 #define D_801BBC8C D_801BBC8C__func_8038CFF4

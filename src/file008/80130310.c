@@ -438,6 +438,9 @@ f32 func_80130E34(func_80130E34_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
 
 #undef func_80130F74
 
+
+#define DPRINT(args) ((void)(args))
+
 s32 func_80130F74(f32 *a) {
     f32 d;
     d = a[0] * a[0] + a[1] * a[1] + a[2] * a[2];
@@ -446,6 +449,7 @@ s32 func_80130F74(f32 *a) {
             func_8002FC20(d);
         }
         if (-d > 0.0) {
+            DPRINT((d));
         }
         d = 1.0f / func_8002FC20(d);
         a[0] = a[0] * d;
@@ -457,6 +461,7 @@ s32 func_80130F74(f32 *a) {
     }
     return 1;
 }
+#undef DPRINT
 #define func_80130F74 func_80130F74__decl
 
 #undef func_80131074

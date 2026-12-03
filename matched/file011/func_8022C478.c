@@ -1,4 +1,8 @@
 #include "common.h"
+#define DPRINT(args)
+#include "common.h"
+#define DPRINT(args)
+
 typedef struct func_80233288_Struct {
     u8 pad[4];
     u8 count;
@@ -35,10 +39,6 @@ typedef struct func_8022C478_StructObj {
     u8 unk38F;
 } func_8022C478_StructObj;
 
-typedef struct func_8022C478_StructParent {
-    u8 pad0[0x44C];
-} func_8022C478_StructParent;
-
 void func_8022C478(func_8022C478_StructObj *obj) {
     u32 base;
     void *target;
@@ -47,6 +47,7 @@ void func_8022C478(func_8022C478_StructObj *obj) {
     base = (u32)obj - 0x44C;
     target = D_801BBBF0;
     if (target) {
+        DPRINT((target));
     }
     obj->unk385 = obj->unk388 = obj->unk38B = 0;
     for (i = 0; i < 0x56; i++) {

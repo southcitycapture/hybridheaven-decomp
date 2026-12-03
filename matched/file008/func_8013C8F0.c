@@ -1,4 +1,8 @@
 #include "common.h"
+extern u8 D_8017DEE4[][4];
+extern u8 D_8017DEEC[][5];
+extern u8 D_8017DEF8[][6];
+extern u8 D_8017DF04[][7];
 typedef struct func_8013CC10_Struct {
     u8 value;
     u8 data[6];
@@ -8,12 +12,7 @@ extern func_8013CC10_Struct D_8017DF2C[];
 extern u8 D_801842A0[];
 extern u8 D_801BBBF0[];
 
-
-extern u8 D_8017DEE4[][4];
-extern u8 D_8017DEEC[][5];
-extern u8 D_8017DEF8[][6];
-extern u8 D_8017DF04[][7];
-
+#define DPRINT(args) ((void)(args))
 typedef struct func_8013C8F0_Struct {
     u8 pad[6];
     s16 unk6;
@@ -38,13 +37,12 @@ s32 func_8013C8F0(func_8013C8F0_Struct *arg0, u8 arg1) {
     u8 *owner;
     s32 k;
     s32 selection;
-    register s32 three = 3;
 
     if (arg1 < 2) {
         count = arg0->unk6 / 100;
         selection = count;
         if (selection == 2) goto c2;
-        if (selection == three) goto c3;
+        if (selection == 3) goto c3;
         if (selection == 4) goto c4;
         if (selection != 5) goto done;
         goto c5;
@@ -78,7 +76,8 @@ c5:
         }
     }
 done:
-    if (arg1 == three) {
+    if (arg1 == 3) {
+        DPRINT((arg1));
     }
     if (arg0->unk2BC < 0) {
         for (i = 0; i < count; i++) {
@@ -100,7 +99,7 @@ done:
         }
     } else if (arg0->unk2C2 < 0) {
         for (i = 0; i < count; i++) {
-            if (three == D_801842A0[ptr[i] * 0x1C + 9]) {
+            if (3 == D_801842A0[ptr[i] * 0x1C + 9]) {
                 return 0;
             }
         }

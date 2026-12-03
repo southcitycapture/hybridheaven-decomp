@@ -1,4 +1,5 @@
 #include "common.h"
+#include "common.h"
 struct func_802488E8_StructBBBF0 {
     u8 pad0[0x198];
     f32 unk198;
@@ -46,15 +47,16 @@ extern f32 D_8024F528;
 
 void func_80249284(void) {
     f32 x1, y1, z1, x2, y2, fcount, z2, dx, dy, dz, dx2, dy2, dz2;
-    func_80249284_StructEnt *e, *e2;
+    func_80249284_StructEnt *e;
     func_80249284_StructPos *p;
-    s32 type, hi, mode;
-    s32 lo;
+    s32 hi;
+    u32 mode;
+    u8 lo;
     u16 count;
     while (1) {
         hi = ((func_80249284_StructEnt *)D_80249DD0)[D_8024F520].unk18;
         count = ((func_80249284_StructEnt *)D_80249DD0)[D_8024F520].unk1A;
-        lo = (u8)(hi & 0xf);
+        lo = hi & 0xf;
         hi = hi & 0xF0;
         if (hi == 0x20) func_80020718(0x219);
         if (hi == 0x10) {
@@ -68,8 +70,8 @@ void func_80249284(void) {
         } else if (D_8024F522 == 0) {
             func_8001A804(0, D_8024F348, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
         }
-        if (lo == 0) return;
-        mode = lo ^ 0;
+        mode = lo;
+        if (mode == 0) return;
         e = &((func_80249284_StructEnt *)D_80249DD0)[D_8024F520];
         x1 = e->unk0;
         y1 = e->unk4;
@@ -77,7 +79,7 @@ void func_80249284(void) {
         x2 = e->unkC;
         y2 = e->unk10;
         z2 = e->unk14;
-        if (mode == 3) {
+        if (lo == 3) {
             if (D_8024F522 >= count) {
                 D_8024F520++;
                 D_8024F522 = 0;
@@ -86,7 +88,7 @@ void func_80249284(void) {
             D_8024F522++;
             return;
         }
-        if (mode == 2) {
+        if (lo == 2) {
             if (D_8024F521 == 0) {
                 p = BB_E8->unk2C;
                 dx = p->unk30 - x1;
@@ -105,10 +107,10 @@ void func_80249284(void) {
             D_8024F528 = 1.0f;
             D_8024F524 = 1.0f;
         }
-        if (func_8011AAF4(D_8024F380, 0x3E9, BB_DC, 0, lo, D_8024F524, x1, y1, z1, D_8024F528, x2, y2, z2, 0.0f, 35.0f, -1, -1) != 0) return;
+        if (func_8011AAF4(D_8024F380, 0x3E9, BB_DC, 0, mode, D_8024F524, x1, y1, z1, D_8024F528, x2, y2, z2, 0.0f, 35.0f, -1, -1) != 0) return;
         D_8024F521 = 0;
         D_8024F520++;
-        if (mode != 2) return;
+        if (lo != 2) return;
         if (((func_80249284_StructEnt *)D_80249DD0)[D_8024F520].unk18 != 1) return;
     }
 }

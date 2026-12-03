@@ -1,18 +1,19 @@
 #include "common.h"
-extern u8 D_80037744[];
-extern u8 D_8008D54C[];
-extern s32 D_8008D558[];
-extern u16 **D_80171CEC[];
 typedef struct func_801262D4_Struct {
     s32 unk0;
     s32 unk4;
     u16 unk8;
 } func_801262D4_Struct;
+extern void (*D_80089470)(void);
+
+extern u8 D_80037744[];
+extern u8 D_8008D54C[];
+extern s32 D_8008D558[];
+extern u16 **D_80171CEC[];
 extern func_801262D4_Struct *D_80175490[];
 extern u8 D_801BBBF0[];
 void func_801257DC(void);
 u16 func_80125808(u16 arg0);
-
 extern s32 func_80016F90(void);
 extern s32 func_80017014(s32);
 extern u16 func_8012FF4C(void);
@@ -28,6 +29,7 @@ extern void func_801BF61C(s32);
 extern s16 D_8017DC40;
 extern s16 D_8017DC42;
 
+#define DPRINT(args) ((void)(args))
 #define B(o) (*(s8 *)(D_801BBBF0 + (o)))
 #define H(o) (*(u16 *)(D_801BBBF0 + (o)))
 #define F(o) (*(f32 *)(D_801BBBF0 + (o)))
@@ -45,7 +47,7 @@ typedef struct func_80125968_StructState {
 s32 func_80125968(u16 arg0, u16 arg1)
 {
     s32 op;
-    s32 u2;
+    s32 cam;
     s16 *p;
     s16 *saved;
     func_801262D4_Struct *obj;
@@ -102,8 +104,12 @@ s32 func_80125968(u16 arg0, u16 arg1)
                 F(0x19C) = *++p;
                 F(0x1A0) = *++p;
                 H(0x32) = *++p;
-                if (D_80037744) { }
-                if (D_80037744[0] != 0) { }
+                if (D_80037744) {
+                    DPRINT((op));
+                }
+                if (D_80037744[0] != 0) {
+                    DPRINT((cam, H(0x32)));
+                }
             } else {
                 p += 4;
             }
@@ -124,8 +130,12 @@ s32 func_80125968(u16 arg0, u16 arg1)
                 F(0x1120) = *++p;
                 F(0x1124) = *++p;
                 F(0x1128) = *++p;
-                if (D_80037744) { }
-                if (D_80037744[0] != 0) { }
+                if (D_80037744) {
+                    DPRINT((op));
+                }
+                if (D_80037744[0] != 0) {
+                    DPRINT((cam, H(0x32)));
+                }
             } else {
                 p += 4;
             }

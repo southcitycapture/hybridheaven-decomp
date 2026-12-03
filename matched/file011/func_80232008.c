@@ -1,4 +1,35 @@
-#include "context.h"
+#include "common.h"
+#define DPRINT(args)
+typedef struct func_80232E94_Obj2 {
+    u8 pad0[0x9C];
+    u8 unk9C;
+} func_80232E94_Obj2;
+typedef struct func_80232E94_Obj {
+    u8 pad0[0x5C];
+    func_80232E94_Obj2 *unk5C;
+} func_80232E94_Obj;
+typedef struct func_80232E94_Struct {
+    u8 pad0[0x30];
+    u8 unk30;
+    u8 pad1[0x2D8 - 0x31];
+    u8 unk2D8;
+    u8 pad2[0x2DA - 0x2D9];
+    u8 unk2DA;
+    u8 pad3[0x396 - 0x2DB];
+    u8 unk396;
+} func_80232E94_Struct;
+typedef struct func_80232E94_G {
+    u8 pad0[0xDC];
+    func_80232E94_Obj *unkDC;
+    u8 padE0[0xEC - 0xE0];
+    func_80232E94_Obj *unkEC;
+    u8 padF0[0x44C - 0xF0];
+    func_80232E94_Struct unk44C;
+    u8 pad7E8[0x1030 - 0x44C - sizeof(func_80232E94_Struct)];
+    u8 unk1030;
+} func_80232E94_G;
+#define G ((func_80232E94_G *)D_801BBBF0)
+#include "common.h"
 
 typedef struct func_80232008_Inner {
     u8 pad0[0x36];
@@ -11,18 +42,26 @@ typedef struct func_80232008_Struct {
     func_80232008_Inner *unkEC;
 } func_80232008_Struct;
 
-#define G (*(func_80232008_Struct *)D_801BBBF0)
-#define A (G.unkDC->unk36)
-#define B (G.unkEC->unk36)
+extern u8 D_801BBBF0[];
+
+#define DPRINT(args)
+#define G ((func_80232008_Struct *)D_801BBBF0)
 
 s32 func_80232008(void)
 {
-  if (!D_801BBBF0)
-  {
-  }
-  if (((((((((((((((((((((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0x11D) || ((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0xFA)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0xFD)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0x146)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0xFB)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0xFC)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0xF5)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0xF6)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0x147)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkDC->unk36 == 0x148)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkEC->unk36 == 0x11D)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkEC->unk36 == 0xFA)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkEC->unk36 == 0xFD)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkEC->unk36 == 0x146)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkEC->unk36 == 0xFB)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkEC->unk36 == 0xFC)) || (((func_80232008_Struct *) D_801BBBF0)->unkEC->unk36 == 0xF5)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkEC->unk36 == 0xF6)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkEC->unk36 == 0x147)) || ((*((func_80232008_Struct *) D_801BBBF0)).unkEC->unk36 == 0x148))
-  {
-    return 0;
-  }
-  return 1;
+    if (!D_801BBBF0) {
+        DPRINT((D_801BBBF0));
+    }
+    if (G->unkDC->unk36 == 0x11D || G->unkDC->unk36 == 0xFA || G->unkDC->unk36 == 0xFD ||
+        G->unkDC->unk36 == 0x146 || G->unkDC->unk36 == 0xFB || G->unkDC->unk36 == 0xFC ||
+        G->unkDC->unk36 == 0xF5 || G->unkDC->unk36 == 0xF6 || G->unkDC->unk36 == 0x147 ||
+        G->unkDC->unk36 == 0x148 ||
+        G->unkEC->unk36 == 0x11D || G->unkEC->unk36 == 0xFA || G->unkEC->unk36 == 0xFD ||
+        G->unkEC->unk36 == 0x146 || G->unkEC->unk36 == 0xFB || G->unkEC->unk36 == 0xFC ||
+        G->unkEC->unk36 == 0xF5 || G->unkEC->unk36 == 0xF6 || G->unkEC->unk36 == 0x147 ||
+        G->unkEC->unk36 == 0x148)
+    {
+        return 0;
+    }
+    return 1;
 }

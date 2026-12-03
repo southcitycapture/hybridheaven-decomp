@@ -128,19 +128,27 @@ void func_8036E960(void *arg0, s32 arg1) {
 extern void func_80011198(void *arg0, s32 arg1, void *arg2, s32 arg3);
 extern void func_8036EA80();
 
+#undef func_80011198
+#undef func_8036EA80
+#define func_800058DC func_800058DC__func_8036EA3C_089c409d
+#define func_80011198 func_80011198__func_8036EA3C_089c409d
+#define func_8036EA80 func_8036EA80__func_8036EA3C_089c409d
+extern void func_80011198(void *arg0, s32 arg1, void *arg2, void *arg3);
+extern void func_800058DC();
+extern void func_8036EA80();
+
 void func_8036EA3C(void *arg0, void *arg1)
 {
-  s32 temp_a3;
-  void *temp_a0;
-  u8 *new_var;
-  u8 *new_var2;
-  temp_a0 = arg1;
-  temp_a3 = *((s32 *) (((u8 *) arg0) + 0x5C));
-  new_var = ((u8 *) arg0) + 0x5C;
-  new_var2 = new_var;
-  func_80011198(temp_a0, temp_a3 ^ 0, arg0, *((s32 *) new_var2));
-  func_800058DC(arg0, func_8036EA80);
+    void *data = *(void **)((u8 *)arg0 + 0x5C);
+
+    func_80011198(arg1, (s32)(u64)data, arg0, data);
+    func_800058DC(arg0, func_8036EA80);
 }
+#undef func_800058DC
+#undef func_80011198
+#undef func_8036EA80
+#define func_80011198 func_80011198__func_8036EA3C
+#define func_8036EA80 func_8036EA80__func_8036EA3C
 #undef func_80011198
 #undef func_8036EA80
 

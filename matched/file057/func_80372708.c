@@ -1,4 +1,12 @@
-#include "context.h"
+#include "common.h"
+typedef struct func_80372654_StructVec {
+    f32 x;
+    f32 y;
+    f32 z;
+} func_80372654_StructVec;
+func_80372654_StructVec func_80372654(void *arg1, void *arg2);
+typedef s32 (*func_803714B4_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
+
 
 struct func_80372708_Struct {
     u8 pad0[0x4C];
@@ -14,16 +22,20 @@ struct func_80372708_Struct {
     u8 unk7B;
     u8 unk7C;
 };
+#define DPRINT(args) ((void)(args))
 extern u8 D_80387C28[];
 extern void *D_80005670(void *, void *);
 
 void func_80372708(void *arg0, void *arg1) {
-    s32 pad[4];
+    func_80372654_StructVec prev;
+    s32 id;
     func_80372654_StructVec pos;
     struct func_80372708_Struct *obj;
 
-    if (arg0) {}
-    func_80372654((f32 *)&pos, arg0, arg1);
+    if (arg0) {
+        DPRINT((arg0, id, prev.x));
+    }
+    pos = func_80372654(arg0, arg1);
     obj = D_80005670(arg0, D_80387C28);
     if (obj != NULL) {
         obj->unk4C = 0;

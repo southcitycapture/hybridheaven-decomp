@@ -1,4 +1,12 @@
-#include "context.h"
+#include "common.h"
+extern s32 D_801E72EC;
+extern s32 D_801E72F0;
+extern void func_801CCE50(s32, s32, s32);
+
+
+#define DPRINT(args) ((void)(args))
+#define SET_FADE_COLOUR(r, g, b, ir, ig, ib) \
+  do { ib = (u8) (b); if (ib) { DPRINT((ib)); } D_801E72F4 = (r); D_801E72F8 = (g); D_801E72FC = (b); func_801CCE50((ir), (ig), (ib)); } while (0)
 
 extern f32 D_801E72F4;
 extern f32 D_801E72F8;
@@ -29,12 +37,14 @@ s32 func_801E3E8C(void)
   ir = (u8) r;
   if (ir)
   {
+    DPRINT((ir));
   }
   ig = (u8) g;
   if (ig)
   {
+    DPRINT((ig));
   }
- do { ib = (u8) b; if (ib) { } D_801E72F4 = r; D_801E72F8 = g; D_801E72FC = b; func_801CCE50(ir, ig, ib); } while (0);
+  SET_FADE_COLOUR(r, g, b, ir, ig, ib);
   if ((++D_801E72EC) >= 31)
   {
     if (D_801E72F0 != 0)

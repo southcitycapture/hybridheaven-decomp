@@ -1,5 +1,12 @@
-#include "context.h"
-
+#include "common.h"
+extern u8 D_801BBBF0[];
+typedef struct func_80126570_Args {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} func_80126570_Args;
 typedef struct func_80126570_Entry {
     u16 unk0;
     u16 unk2;
@@ -8,21 +15,17 @@ typedef struct func_80126570_Entry {
     u16 unk1C;
     u16 unk1E;
 } func_80126570_Entry;
-
-typedef struct func_80126570_Args {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-} func_80126570_Args;
-
 typedef struct func_80126570_Obj {
     u8 pad0[0x35];
     u8 unk35;
     u16 unk36;
     func_80126570_Entry *unk38;
 } func_80126570_Obj;
+extern void (*D_80089470)(void);
+extern func_80126570_Obj *func_8012C4D0(void *arg0, func_80126570_Args arg1, s32 arg2);
+
+
+#define DPRINT(args) ((void)(args))
 
 typedef struct func_80126570_G {
     u8 pad0[2];
@@ -35,7 +38,6 @@ typedef struct func_80126570_G {
 
 extern u8 D_80037744[];
 extern func_80126570_Args *D_801760C0[];
-extern func_80126570_Obj *func_8012C4D0(void *arg0, func_80126570_Args arg1, s32 arg2);
 extern void func_8012C778(s32);
 
 void func_80126570(func_80126570_Entry *arg0, u16 arg1)
@@ -56,6 +58,7 @@ void func_80126570(func_80126570_Entry *arg0, u16 arg1)
         {
           if (D_80037744[0] != 0)
           {
+            DPRINT((var_s0->unk2));
           }
         }
         else
@@ -72,8 +75,9 @@ void func_80126570(func_80126570_Entry *arg0, u16 arg1)
           {
             func_8012C778(1);
           }
-          if (D_80037744)
+          if (D_80037744[0] != 0)
           {
+            DPRINT((temp_v0));
           }
         }
       }
