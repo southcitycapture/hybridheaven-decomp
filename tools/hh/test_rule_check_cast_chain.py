@@ -98,7 +98,8 @@ class ThroughMacros(unittest.TestCase):
 
     def test_self_referential_alias_terminates(self):
         t = '#define D_80000000 D_80000000__func_80000040\ns32 func_80000040(s32 a) {\n    return D_80000000 + a;\n}\n'
-        self.assertEqual(hard(t), [])
+        # (12-04: renaming a linked symbol in a snippet is itself the hard decl-alias rule; expansion still terminates)
+        self.assertEqual([h for h in hard(t) if h[0] != 'decl-alias'], [])
 
 
 if __name__ == '__main__':

@@ -70,14 +70,6 @@ void main(void) {
 #undef func_80001124
 
 #define func_800011B0 func_800011B0__func_80001124
-#if __LINE__ == 2
-void func_80001124_alignment(void) {
-}
-void func_80001124_alignment2(void) {
-}
-void func_80001124_alignment3(void) {
-}
-#endif
 
 extern void func_8002AC60(s32, void *, void *, s32);
 extern void func_80030B60(s32, s32);

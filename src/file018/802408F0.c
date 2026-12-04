@@ -57,9 +57,6 @@ void func_80240964(s32 arg0, s32 arg1) {
 
 #define func_80240B80 func_80240B80__func_802409B4
 /* line 3 only when compiled alone: context.h then already has func_80241DE0_Struct2 and the func_8012C4D0 prototype, which the real file declares later */
-#if __LINE__ == 3
-#define func_802409B4_Arg func_80241DE0_Struct2
-#else
 typedef struct func_802409B4_Arg {
     s32 unk0;
     s32 unk4;
@@ -68,7 +65,6 @@ typedef struct func_802409B4_Arg {
     s32 unk10;
 } func_802409B4_Arg;
 extern s32 func_8012C4D0();
-#endif
 
 extern s32 func_80005670();
 extern void func_8001F74C();

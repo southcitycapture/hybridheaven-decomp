@@ -1,10 +1,6 @@
 #include "common.h"
 
 
-#if __LINE__ == 3
-#define func_803837E0_Struct func_80383888_Struct
-#define D_803837E0_Arr D_80384360
-#else
 typedef struct func_803837E0_Struct {
     /* 0x0 */ u8 a0;
     /* 0x1 */ u8 a1;
@@ -20,7 +16,6 @@ typedef struct func_803837E0_Struct {
 extern void func_8014B1A4(f32, f32, f32, s16, u16, u8, u8, u16, u8, u8);
 extern struct func_80383888_Struct D_80384360[];
 #define D_803837E0_Arr ((func_803837E0_Struct *)D_80384360)
-#endif
 
 void func_803837E0(void) {
     s32 i;

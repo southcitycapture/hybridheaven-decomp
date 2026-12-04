@@ -55,8 +55,6 @@ void func_80375560(func_80375560_Struct *arg0, func_80375560_StructNode **arg1) 
     }
 }
 
-#define func_80375634 func_80375634_ctx
-#undef func_80375634
 
 typedef struct func_80375634_StructInner {
     u8 pad[0xC];

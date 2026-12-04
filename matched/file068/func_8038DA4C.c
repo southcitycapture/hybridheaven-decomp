@@ -1,7 +1,8 @@
-#define func_8038DA4C func_8038DA4C_ctx
-#include "context.h"
-#undef func_8038DA4C
-
+#include "common.h"
+extern u8 D_801BC03C;
+extern u8 D_801BC3D8[];
+extern void func_800058DC(void *, void *);
+void func_8038D900(void *a0, void *a1, void *a2);
 struct func_8038DA4C_StructObj {
     u8 pad0[0x0C];
     s32 unkC;

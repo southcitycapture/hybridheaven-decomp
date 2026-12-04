@@ -1,9 +1,19 @@
-#include "context.h"
-
-#if __LINE__ == 3
-#define func_801D182C_StructA func_801D24D8_StructA
-#define func_801D182C_StructB func_801D24D8_StructB
-#else
+#include "common.h"
+extern u8 D_8008DA88[];
+extern u8 D_801BC025[];
+extern s32 D_801DB164;
+extern s32 D_801DB168;
+extern s32 D_801DB16C;
+extern s32 D_801DB170;
+extern s32 D_801DB174;
+extern u8 D_801E1398;
+extern void func_800058DC(void *, void (*)(void));
+extern s32 func_80010550(void *, void *);
+extern s32 func_801CC540();
+struct func_801D1AC0_Struct {
+    s32 unk0;
+    u16 unk4;
+};
 struct func_801D182C_StructA { s32 a, b, c; };
 struct func_801D182C_StructB { s32 a, b; f32 c; };
 extern s32 func_80011140();
@@ -11,7 +21,6 @@ extern void func_8013A28C();
 extern void func_801D1BA0();
 extern void func_80006214();
 extern struct func_801D1AC0_Struct D_801E13A8;
-#endif
 
 struct func_801D182C_StructP { u8 pad[0x5C]; s32 u5C, u60, u64; };
 struct func_801D182C_StructQ { u8 pad[0x76]; u8 u76; };

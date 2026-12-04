@@ -3448,8 +3448,6 @@ typedef struct func_80239CF4_A {
     func_80239CF4_D *unkB0;
 } func_80239CF4_A;
 extern void func_80239CF4(func_80239CF4_A *arg0, s32 arg1);
-#define func_80234724 func_80234724__ctxdef
-#undef func_80234724
 extern void func_80234724();
 extern u8 D_80240570[];
 

@@ -1,7 +1,6 @@
-#define func_801BFFCC func_801BFFCC_ctx
-#include "context.h"
-#undef func_801BFFCC
-
+#include "common.h"
+typedef s32 (*func_801C0464_Fn)(s32, s32);
+extern s32 D_801D8CF4;
 extern void (*D_801D8D28[])(void);
 
 s32 func_801BFFCC(void) {

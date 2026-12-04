@@ -3,12 +3,6 @@ extern u8 D_80037358[];
 extern u8 D_800374A8[];
 extern void func_80026300(void *a0, void *a1, s32 a2);
 
-#if __LINE__ == 2
-void func_80000A5C_alignment(void) {
-    D_80037358[0] = 1;
-    D_800374A8[0] = 2;
-}
-#endif
 extern void func_800266B0(void *a0, void *a1, s32 a2);
 extern void func_80026B0C(void *a0);
 extern void func_80026C9C(void *a0);

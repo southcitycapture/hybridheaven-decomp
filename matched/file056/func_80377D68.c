@@ -1,7 +1,9 @@
-#define func_80377D68 func_80377D68_ctx
-#include "context.h"
-#undef func_80377D68
-
+#include "common.h"
+struct func_80377FC4_Struct {
+    u8 pad[4];
+    s32 *unk4;
+};
+extern struct func_80377FC4_Struct *D_80171CEC[];
 typedef struct {
     f32 unk0;
     f32 unk4;

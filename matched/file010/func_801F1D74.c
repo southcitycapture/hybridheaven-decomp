@@ -1,5 +1,4 @@
-#define func_801F1D74 D_801F1D74
-#include "context.h"
+#include "common.h"
 extern void func_800058DC(void *, void *);
 extern void func_80020718(s32);
 extern void func_801518D4(s32, s32, s32);
@@ -29,7 +28,6 @@ struct func_801F38B8_Base {
     struct func_801F38B8_Obj *unkDC;
     struct func_801F38B8_Mid *unkE0;
 };
-#undef func_801F1D74
 
 typedef struct {
     u8 pad0[8];

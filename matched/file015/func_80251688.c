@@ -1,6 +1,4 @@
 #include "common.h"
-#define func_80010550 func_80010550__pre
-#define func_8011AAF4 func_8011AAF4__pre
 typedef struct func_8024E43C_StructV { s32 w[4]; } func_8024E43C_StructV;
 extern func_8024E43C_StructV D_80164F40;
 extern void func_800058DC(void *, void *);

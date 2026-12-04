@@ -27,7 +27,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_8038CC62;
 extern void func_800058DC(s32, void *);                    /* extern */
-extern s32 func_80011590(u16);
+extern u16 func_80011590(u16);
 typedef struct func_8036BBBC_Tgt {
     u8 pad0[0x1C];
     void *unk1C;
@@ -130,8 +130,6 @@ extern void func_8013B808(void *, s32, s32);
 extern void func_803697AC(void *, s32, s32);
 extern void func_800112B0(s32, void *);
 extern u8 D_8017BC58[];
-extern u16 D_80011590(u16);
-#define func_80011590 D_80011590
 extern void func_8036B6D4();
 
 void func_8036B264(func_8036B264_Arg *arg0, s32 arg1) {

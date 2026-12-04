@@ -653,8 +653,6 @@ void func_8037EBB0(void *arg0) {
 #undef func_8037D418
 
 #define func_8037ED08_StructEnt func_8037ED08_StructEnt__func_8037ED08
-#define func_8037ED08 func_8037ED08_ctx_decl
-#undef func_8037ED08
 
 typedef struct func_8037ED08_StructTable {
     u8 data[4];

@@ -1,6 +1,4 @@
-#define func_801CD208 func_801CD208_ctx
 #include "context.h"
-#undef func_801CD208
 
 struct func_801C83C0_StructActor {
     u8 pad[0x35];

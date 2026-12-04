@@ -1,6 +1,4 @@
-#define func_8000EB80 func_8000EB80_ctx
 #include "context.h"
-#undef func_8000EB80
 
 void func_8000EB80(s16 *arg0, s16 *arg1, s16 *arg2, u16 arg3) {
     switch (arg3 + 1) {
@@ -24,6 +22,3 @@ void func_8000EB80(s16 *arg0, s16 *arg1, s16 *arg2, u16 arg3) {
         break;
     }
 }
-
-extern void D_8000EB80(s32, s32, s32, s32);
-#define func_8000EB80 D_8000EB80

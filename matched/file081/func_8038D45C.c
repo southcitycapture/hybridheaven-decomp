@@ -1,7 +1,5 @@
-#define func_8038D45C func_8038D45C_decl
-#include "context.h"
-#undef func_8038D45C
-
+#include "common.h"
+extern u8 D_801BC3D8[];
 struct func_8038D45C_StructObj {
     u8 pad0[0x9A];
     s16 unk9A;
@@ -46,6 +44,3 @@ void func_8038D45C(void *arg0, void *arg1, void *arg2) {
     OBJ->unkA1 = state->unk2D8;
     OBJ->unkA2 = state->unk2D9;
 }
-
-extern void D_8038D45C(void *, void *, void *, void *);
-#define func_8038D45C D_8038D45C

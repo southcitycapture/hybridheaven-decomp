@@ -410,8 +410,6 @@ void func_801C30A4(func_801C2FE0_Struct *arg0, func_801C30A4_StructA **arg1) {
 }
 #undef func_801C3260
 
-#define func_801C3260 func_801C3260_decl
-#undef func_801C3260
 
 typedef struct func_801C3260_Struct3 {
     u8 pad0[4];

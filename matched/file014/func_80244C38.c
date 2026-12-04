@@ -1,6 +1,10 @@
-#define func_80020744 func_80020744_ctx
-#include "context.h"
-#undef func_80020744
+#include "common.h"
+extern u8 D_801BBF7C[];
+extern void func_800058DC(void *, void *);
+struct func_80246478_Child {
+    u8 pad0[0x78];
+    s16 unk78;
+};
 extern void func_80020744(s32);
 
 struct func_80244C38_Sub {

@@ -101,17 +101,12 @@ struct func_801D1AC0_Struct {
 struct func_801D24D8_StructA { s32 a, b, c; };
 struct func_801D24D8_StructB { s32 a, b; f32 c; };
 
-#if __LINE__ == 3
-#define func_801D182C_StructA func_801D24D8_StructA
-#define func_801D182C_StructB func_801D24D8_StructB
-#else
 struct func_801D182C_StructA { s32 a, b, c; };
 struct func_801D182C_StructB { s32 a, b; f32 c; };
 extern s32 func_80011140();
 extern void func_8013A28C();
 extern void func_801D1BA0();
 extern struct func_801D1AC0_Struct D_801E13A8;
-#endif
 
 struct func_801D182C_StructP { u8 pad[0x5C]; s32 u5C, u60, u64; };
 struct func_801D182C_StructQ { u8 pad[0x76]; u8 u76; };

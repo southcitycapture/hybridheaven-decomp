@@ -1,7 +1,4 @@
-#define func_801F3A18 func_801F3A18_ctx
-#include "context.h"
-#undef func_801F3A18
-
+#include "common.h"
 extern s32 func_80133A24(s32);
 extern void func_8012D844(s32, s32, s32);
 

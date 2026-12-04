@@ -1,6 +1,4 @@
-#define func_80242A5C func_80242A5C__ctx
 #include "context.h"
-#undef func_80242A5C
 
 struct func_80242A5C_StructSelf { u8 pad[0x3C]; u16 unk3C; };
 struct func_80242A5C_StructSub { u8 pad[8]; f32 unk8; };

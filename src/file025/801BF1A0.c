@@ -638,8 +638,6 @@ void func_801C0058(void) {
     func_801C0834();
 }
 
-#define func_801C00B8 ctx_func_801C00B8
-#undef func_801C00B8
 
 s32 func_801C00B8(void) {
     s32 i;

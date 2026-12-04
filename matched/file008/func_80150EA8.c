@@ -1,7 +1,5 @@
-#define func_80150EA8 func_80150EA8_context_reference
-#include "context.h"
-#undef func_80150EA8
-
+#include "common.h"
+extern s32 (*D_801832F0[])(void);
 extern void func_80005700();
 
 typedef struct func_80150EA8_Struct {

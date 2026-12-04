@@ -1,6 +1,4 @@
-#define func_80147370 func_80147370_ctx
 #include "context.h"
-#undef func_80147370
 
 struct func_80147370_StructNode {
     u8 pad[0x10];

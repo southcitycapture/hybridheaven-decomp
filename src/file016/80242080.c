@@ -1627,9 +1627,7 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
 #define POINT(n) func_80006214((void *)actor); func_8013A334(&pos, D_8008DA88, *(s32 *)(actor + 0x5C), n); func_80006214(arg0)
 #define SOUND(n) func_802467B0(arg0->x, arg0->y, ZBITS(arg0->z), n)
 #define ZBITS(v) (*(s32 *)&(v))
-#define func_80006214 D_80006214
 #define func_800208C4 func_800208C4__func_802432CC
-#define func_80129FB8 D_80129FB8
 #define func_80133980 func_80133980__func_802432CC
 #define func_8013A334 func_8013A334__func_802432CC
 #define func_8013E570 func_8013E570__func_802432CC
@@ -1649,8 +1647,6 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
 #define func_80242F10_Inner func_80242F10_Inner__func_802432CC
 #define func_80242F10_Outer func_80242F10_Outer__func_802432CC
 #define func_802467B0 func_802467B0__func_802432CC
-#undef func_80129FB8
-#undef func_80006214
 #undef ZBITS
 #undef PLAYER
 #undef POINT

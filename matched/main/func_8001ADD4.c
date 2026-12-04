@@ -1,9 +1,4 @@
 #include "common.h"
-#define func_8001C670 func_8001C670_pre
-#define func_8001C6E8 func_8001C6E8_pre
-#define func_8001C734 func_8001C734_pre
-#define func_8001C7A4 func_8001C7A4_pre
-#define func_8001C824 func_8001C824_pre
 extern u8 D_8008EF70[];
 typedef struct func_8001B204_Ent {
     u8 f0;

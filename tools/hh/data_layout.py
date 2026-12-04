@@ -63,10 +63,52 @@ def storage(path=SPLITS):
     out = {}
     for key, value in placements(path).items():
         if isinstance(value, dict) and value.get('storage'):
-            if value.get('function'):
+            # storage + function only with "after" blocks: the span is [storage][the function's statics][after ...]
+            if value.get('function') and not value.get('after'):
                 raise ValueError('a .data span names either its function or its storage file, not both: ' + key)
             out[tuple(key.split('/'))] = value['storage']
     return out
+
+
+# Objects IDO placed after a function's local statics come from definitions after that function in the source (IDO
+# lays out .data in order of appearance, as .bss: file-scope objects and each function's statics where they occur).
+# The .data twin of bss_layout's "after" storage (12-04):
+#   "after": {"func_Y": "tools/hh/data_storage/SEG/FILE.after_Y.c"}
+# holds those (initialized) definitions; srcbuild renders each right after func_Y's entry (C or GLOBAL_ASM). Such a
+# span is only right once its claimant ("function", whose static comes before the block) is C, so it is declared in
+# the change that lands the claimant. file027/801E1BE0: func_801EAB64's `static f32 phase = 0.0f` at 0x801F4620,
+# then the function-pointer table D_801F4624 (naming func_801EAA9C..func_801EACEC) and D_801F4638, defined after
+# func_801EACEC, the last function the table names.
+AFTER_BEGIN = '/* hh-data-storage after %s begin (tools/hh/data_splits.json) */'
+AFTER_END = '/* hh-data-storage after %s end */'
+
+
+def after_blocks(path=SPLITS, root='.'):
+    """{(seg, cfile): {function: the definitions placed right after it (stripped)}}."""
+    out = {}
+    for key, value in placements(path).items():
+        if isinstance(value, dict) and value.get('after'):
+            if not value.get('function'):
+                raise ValueError('.data storage after a function needs the span\'s claimant ("function"): ' + key)
+            for function, f in value['after'].items():
+                out.setdefault(tuple(key.split('/')), {})[function] = (Path(root) / f).read_text().strip()
+    return out
+
+
+def after_lines(function, block):
+    return [AFTER_BEGIN % function] + block.splitlines() + [AFTER_END % function]
+
+
+def after_problem(text, function, block):
+    """None if `text` holds the .data storage that follows `function` verbatim, once, after its C definition."""
+    want = '\n'.join(after_lines(function, block))
+    if text.count(want) != 1:
+        return "source lacks the .data storage that follows %s (tools/hh/data_splits.json)" % function
+    at = text.index(want)
+    if not re.search(r'(?m)^[A-Za-z_][\w\s\*]*\b%s\s*\(' % re.escape(function), text[:at]) or \
+            re.search(r'(?m)^#pragma GLOBAL_ASM\("[^"]*/%s\.s"\)' % re.escape(function), text[at:]):
+        return "the .data storage that follows %s is not after its definition" % function
+    return None
 
 
 def storage_blocks(path=SPLITS, root='.'):

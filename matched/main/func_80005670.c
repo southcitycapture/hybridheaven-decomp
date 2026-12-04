@@ -1,7 +1,15 @@
-#define func_80005670 D_80005670
-#include "context.h"
-#undef func_80005670
-
+#include "common.h"
+struct func_80005CDC_Struct {
+    u8 pad0[0xB6];
+    u16 unkB6;
+    u8 padB8[0x4];
+    s32 unkBC;
+    u8 padC0[0x4];
+    u8 *unkC4;
+};
+extern struct func_80005CDC_Struct D_800892B0;
+extern s32 func_800059B0(void *, s32);
+extern void func_80005B98();
 typedef struct func_80005670_StructNode {
     struct func_80005670_StructNode *unk0;
     s32 unk4;

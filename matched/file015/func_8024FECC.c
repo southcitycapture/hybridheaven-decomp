@@ -1,7 +1,16 @@
-#define func_8024FECC func_8024FECC_ctx
-#include "context.h"
-#undef func_8024FECC
-
+#include "common.h"
+typedef struct func_8024F024_Vec { s32 a; s32 b; s32 c; } func_8024F024_Vec;
+extern func_8024F024_Vec D_80254AC4;
+extern void func_800058DC(void *, void *);
+extern s32 func_80010550(void **, s32, void **);
+extern s32 func_800178E8(void);
+extern void func_800179B0(void *);
+extern void func_8013A1B4();
+typedef struct func_8024FF60_Struct {
+    u8 pad[0x5C];
+    s32 unk5C;
+} func_8024FF60_Struct;
+void func_8024FF60(func_8024FF60_Struct *arg0, s32 arg1, s32 arg2);
 typedef struct func_8024FECC_Struct {
     u8 pad[0x5C];
     s32 unk5C;

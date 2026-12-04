@@ -36,8 +36,7 @@ typedef struct func_8036BBBC_Cur {
 extern func_8036BBBC_Cur *D_8038CC64;
 extern void func_800058DC(s32, void *);                    /* extern */
 extern void func_80006214(void *);
-extern u16 D_80011590(u16);
-#define func_80011590 D_80011590
+extern u16 func_80011590(u16);
 typedef struct func_8036BBBC_Tgt {
     u8 pad0[0x1C];
     void *unk1C;

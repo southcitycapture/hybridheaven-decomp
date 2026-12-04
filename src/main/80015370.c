@@ -1671,8 +1671,6 @@ s32 func_80017384(s32 arg0, u16 arg1) {
     return 0;
 }
 
-#define void s32
-#undef void
 
 s32 func_800173B8(s32 arg0, s32 arg1) {
     if (arg0 >= 0x100) {
@@ -1682,8 +1680,6 @@ s32 func_800173B8(s32 arg0, s32 arg1) {
     return 0;
 }
 
-#define func_800173E4 ctx_func_800173E4
-#undef func_800173E4
 
 /* GGA: resRemove */
 s32 func_800173E4(s32 arg0) {

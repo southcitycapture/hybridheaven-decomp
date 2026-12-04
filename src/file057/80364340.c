@@ -2381,11 +2381,7 @@ void func_80367050(func_80367050_StructA *arg0, s32 arg1) {
 #define func_80367288_Vec func_80367288_Vec__func_803671A0
 typedef struct func_80367288_Vec { f32 x, y, z; } func_80367288_Vec;
 
-#if __LINE__ == 3
-#define func_803671A0_Vec func_80367288_Vec
-#else
 typedef struct func_803671A0_Vec { f32 x, y, z; } func_803671A0_Vec;
-#endif
 
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);

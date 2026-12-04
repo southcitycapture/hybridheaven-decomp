@@ -935,8 +935,6 @@ const u8 D_8025C474[0x38] =
 const u8 D_8025C4AC[0x38] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s02demo.c";
 
-#define func_80242A5C func_80242A5C__ctx
-#undef func_80242A5C
 
 struct func_80242A5C_StructSelf { u8 pad[0x3C]; u16 unk3C; };
 struct func_80242A5C_StructSub { u8 pad[8]; f32 unk8; };

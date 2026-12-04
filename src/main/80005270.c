@@ -211,8 +211,6 @@ s32 func_80005624(s32 arg0) {
     return var;
 }
 
-#define func_80005670 D_80005670
-#undef func_80005670
 
 typedef struct func_80005670_StructNode {
     struct func_80005670_StructNode *unk0;

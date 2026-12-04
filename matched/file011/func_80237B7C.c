@@ -1,7 +1,6 @@
 #include "common.h"
 extern void func_80020744(s32);
 extern void func_800058DC();
-#define func_80234724 func_80234724__ctxdef
 extern s8 D_8023E3A4;
 extern u8 D_80240828[];
 extern void (*D_80216D10[])(void *, s32);
@@ -137,7 +136,6 @@ typedef struct func_80239CF4_A {
 } func_80239CF4_A;
 void func_80239CF4(func_80239CF4_A *arg0, s32 arg1);
 
-#undef func_80234724
 extern void func_80234724();
 extern void func_80020744(s32);
 extern void func_800058DC();

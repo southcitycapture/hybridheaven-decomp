@@ -476,9 +476,7 @@ s16 arg2;
 }
 
 #define func_80024114 func_80024114__func_800209E4
-#define func_800209E4 HHself_func
 #undef func_80024114
-#undef func_800209E4
 
 /* GGA: sndParamValue */
 s32 func_800209E4(arg0, arg1)

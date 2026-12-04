@@ -1,12 +1,10 @@
 #include "context.h"
-#if __LINE__ == 2
 void func_80001124_alignment(void) {
 }
 void func_80001124_alignment2(void) {
 }
 void func_80001124_alignment3(void) {
 }
-#endif
 
 extern void func_8002AC60(s32, void *, void *, s32);
 extern void func_80030B60(s32, s32);

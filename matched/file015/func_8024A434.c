@@ -1,16 +1,11 @@
 #include "common.h"
-#define func_8024AA38_Struct s32
-#define func_80249CF8_Obj func_8024A434_Arg
+extern void func_800058DC(void *, void *);
 struct func_8024A434_Arg {
     u8 pad[0x3C];
     s16 unk3C;
     u8 pad3E[0x1E];
     s32 unk5C;
 };
-#include "context.h"
-#undef func_8024AA38_Struct
-#undef func_80249CF8_Obj
-
 typedef struct func_8024AA38_Struct {
     s32 a, b, c;
 } func_8024AA38_Struct;

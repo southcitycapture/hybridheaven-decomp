@@ -1,7 +1,5 @@
-#define D_8038C17C D_8038C17C_ctx
-#include "context.h"
-#undef D_8038C17C
-
+#include "common.h"
+extern void D_8038C158(void);
 extern f32 D_801EB168;
 extern f32 D_801EB16C;
 extern f32 D_801EB170;

@@ -5,11 +5,9 @@ typedef struct func_8012C97C_Struct {
 } func_8012C97C_Struct;
 extern func_8012C97C_Struct *D_80171CEC[];
 extern int func_80005204(unsigned short);
-extern void func_80017064(u16, u8 *, u8 *, u8 *);
 
 
-#define func_80017064 D_80017064
-extern void D_80017064(u16);
+extern void func_80017064();
 
 s32 func_8012CF8C(arg0, arg1, arg2, arg3)
 s32 arg0;
@@ -33,4 +31,3 @@ s32 arg3;
         *arg1 = (func_80005204(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
     }
 }
-#undef func_80017064

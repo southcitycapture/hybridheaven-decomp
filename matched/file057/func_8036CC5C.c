@@ -25,8 +25,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void func_800058DC(s32, void *);                    /* extern */
 extern void func_80006214(void *);
-extern u16 D_80011590(u16);
-#define func_80011590 D_80011590
+extern u16 func_80011590(u16);
 extern void func_8013AE20(s32, s32, s32);
 extern u8 func_80222708[];
 extern void func_802237B0(void *, s32);

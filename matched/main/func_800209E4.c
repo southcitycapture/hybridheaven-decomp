@@ -1,6 +1,4 @@
-#define func_800209E4 HHself_func
 #include "context.h"
-#undef func_800209E4
 
 /* GGA: sndParamValue */
 s32 func_800209E4(arg0, arg1)

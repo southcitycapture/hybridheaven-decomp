@@ -60,6 +60,38 @@ class SplitTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'not both'):
                 data_layout.storage(str(path))
 
+    def test_storage_after_a_function(self):
+        # 12-04: the .data twin of bss_layout's "after" storage (file027/801E1BE0: a static, then a table after it)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / 'after.c').write_text('void *D_80000064[2] = { func_80000000, 0 };\n')
+            (root / 'store.c').write_text('s32 D_80000060 = 1;\n')
+            path = root / 'splits.json'
+            path.write_text(json.dumps({'file999/80000000': {'span': ['0x80000060', '0x20'], 'function': 'func_80000000',
+                                                             'after': {'func_80000010': 'after.c'}}}))
+            blocks = data_layout.after_blocks(str(path), root=td)
+            block = blocks[('file999', '80000000')]['func_80000010']
+            self.assertEqual(block, 'void *D_80000064[2] = { func_80000000, 0 };')
+            store = '\n'.join(data_layout.after_lines('func_80000010', block))
+            good = ('#include "common.h"\nvoid func_80000000(void) {\n    static s32 x = 1;\n}\n'
+                    's32 func_80000010(void) {\n    return 0;\n}\n' + store + '\n')
+            self.assertIsNone(data_layout.after_problem(good, 'func_80000010', block))
+            self.assertIn('lacks', data_layout.after_problem(good.replace(store, block), 'func_80000010', block))
+            # before the function's definition (or with the function still GLOBAL_ASM) the layout is wrong
+            early = '#include "common.h"\n' + store + '\ns32 func_80000010(void) {\n    return 0;\n}\n'
+            self.assertIn('not after', data_layout.after_problem(early, 'func_80000010', block))
+            asm = ('#include "common.h"\n#pragma GLOBAL_ASM("asm/nonmatchings/file999/80000000/func_80000010.s")\n' + store +
+                   '\n#pragma GLOBAL_ASM("asm/nonmatchings/file999/80000000/func_80000010.s")\n')
+            self.assertIn('not after', data_layout.after_problem(asm, 'func_80000010', block))
+            # storage + function is allowed only with after blocks (the claimant's statics sit between them)
+            path.write_text(json.dumps({'file999/80000000': {'span': ['0x80000060', '0x20'], 'function': 'func_80000000',
+                                                             'storage': 'store.c', 'after': {'func_80000010': 'after.c'}}}))
+            self.assertEqual(data_layout.storage(str(path)), {('file999', '80000000'): 'store.c'})
+            # after blocks need the claimant whose statics come before them
+            path.write_text(json.dumps({'file999/80000000': {'span': ['0x80000060', '0x20'], 'after': {'func_80000010': 'after.c'}}}))
+            with self.assertRaisesRegex(ValueError, 'claimant'):
+                data_layout.after_blocks(str(path), root=td)
+
     def test_main_units_are_split_like_other_segments(self):
         # gen_splat splits main's generic data/BSS around its own units' spans (main/80001060 since 12-01)
         layout = {('main', '80000100'): (0x80000040, 0x10), ('main', '80000200'): (0x80000020, 0x20),

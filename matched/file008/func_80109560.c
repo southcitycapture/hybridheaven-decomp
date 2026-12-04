@@ -1,6 +1,4 @@
 #include "common.h"
-#define func_80108718 func_80108718_early
-#define func_80108814 func_80108814_early
 struct func_80108280_StructA {
     struct func_80108280_StructA *next;
     u8 pad4[0x20];

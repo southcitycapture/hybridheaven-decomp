@@ -176,11 +176,6 @@ typedef struct func_80000F9C_Struct {
 void func_80000F9C(func_80000F9C_Struct *arg0);
 extern void func_800266B0(void *a0, void *a1, s32 a2);
 
-#if __LINE__ == 4
-void func_80000774_alignment(void) { D_80037358[0] = 0; }
-void func_80000774_alignment2(void) {
-}
-#endif
 
 extern s32 D_80037354;
 extern s32 D_80037350;
@@ -338,12 +333,6 @@ void func_80000A0C(u8 *arg0, void *arg1) {
 #define func_800349E0 func_800349E0__func_80000A5C
 extern u8 D_80037358[];
 extern u8 D_800374A8[];
-#if __LINE__ == 2
-void func_80000A5C_alignment(void) {
-    D_80037358[0] = 1;
-    D_800374A8[0] = 2;
-}
-#endif
 extern void func_800266B0(void *a0, void *a1, s32 a2);
 extern void func_80026B0C(void *a0);
 extern void func_80026C9C(void *a0);
@@ -378,12 +367,6 @@ typedef struct func_80000A5C_Struct {
 extern u8 D_80037358[];
 extern u8 D_800374A8[];
 
-#if __LINE__ == 2
-void func_80000A5C_alignment(void) {
-    D_80037358[0] = 1;
-    D_800374A8[0] = 2;
-}
-#endif
 extern void func_800266B0(void *a0, void *a1, s32 a2);
 extern void func_80026B0C(void *a0);
 extern void func_80026C9C(void *a0);
@@ -477,9 +460,6 @@ void func_80000A5C(u8 *arg0) {
 #define func_800295D0 func_800295D0__func_80000BF0
 #define func_80035050 func_80035050__func_80000BF0
 extern u8 D_80037358[];
-#if __LINE__ == 2
-void func_80000BF0_alignment(void) { D_80037358[0] = 1; }
-#endif
 extern void func_800266B0(void *a0, void *a1, s32 a2);
 extern s32 func_80035050();
 extern s32 func_80028F20();
@@ -543,9 +523,6 @@ typedef struct func_80000934_Head {
 void func_80000934(func_80000934_Head *arg0, func_80000934_Struct *arg1, s32 arg2);
 void func_80000984(u8 *arg0, s32 *arg1);
 
-#if __LINE__ == 2
-void func_80000BF0_alignment(void) { D_80037358[0] = 1; }
-#endif
 extern void func_800266B0(void *a0, void *a1, s32 a2);
 extern s32 func_80035050();
 extern s32 func_80028F20();
@@ -657,10 +634,6 @@ typedef struct func_80000934_Head {
     u8 pad[0x888];
     func_80000934_Struct *unk888;
 } func_80000934_Head;
-#if __LINE__ == 2
-void func_80000DC8_alignment(void) {
-}
-#endif
 
 typedef struct func_80000DC8_StructMessage {
     u8 pad[0xC];

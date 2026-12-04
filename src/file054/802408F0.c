@@ -427,9 +427,7 @@ struct func_80241974_Struct {
     u8 unk90;
 };
 extern void func_80241974(struct func_80241974_Struct *arg0, s32 arg1);
-#define func_80241638 func_80241638_ctxdata
 #undef func_80241974
-#undef func_80241638
 
 extern u8 D_80246828[];
 extern u8 D_80246C10[];

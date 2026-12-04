@@ -1,5 +1,4 @@
 #include "common.h"
-#define func_8020394C func_8020394C__early
 extern void func_800058DC(void *, void *);
 extern void func_8001F74C();
 extern void func_80020744(s32);

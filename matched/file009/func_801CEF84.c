@@ -1,9 +1,7 @@
 #include "common.h"
 extern void func_800058DC(void *arg0, s32 arg1);
-extern void D_801CD5E0(void *, void *, f32);
-#define func_801CD5E0 D_801CD5E0
-extern void D_801CD728(void *, void *, f32);
-#define func_801CD728 D_801CD728
+extern void func_801CD5E0(void *, void *, f32);
+extern void func_801CD728(void *, void *, f32);
 typedef struct func_801CE5B0_Struct {
     u8 pad[0x94];
     u8 unk94;

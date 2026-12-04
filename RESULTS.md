@@ -1,8 +1,8 @@
 # Research results
 
-Progress as of 2026-12-04: **99.05% of the code** (15886 of 15940 functions, including duplicates).
+Progress as of 2026-12-04: **99.07% of the code** (15888 of 15940 functions, including duplicates).
 
-**27595 model runs, $9940.41 API-equivalent in total** (local and cloud). Of the **15743 functions now in C**, **7600 were matched by AI workers** (≈ $1.308 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 317 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27601 model runs, $9940.41 API-equivalent in total** (local and cloud). Of the **15745 functions now in C**, **7602 were matched by AI workers** (≈ $1.308 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 317 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -923,5 +923,9 @@ Progress as of 2026-12-04: **99.05% of the code** (15886 of 15940 functions, inc
 | `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 370 | 241 | 65% | $164.90 | $0.684 |  |
 | `unify_loop0555` | unify_loop0555 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0556` | unify_loop0556 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `opusLeft1` | opusLeft1 | opus-5-5 | 1 | 1 | 100% | $0.00 | – |  |
+| `opusLeft2` | opusLeft2 | opus-5-5 | 1 | 1 | 100% | $0.00 | – |  |
+| `unify_loop0557` | unify_loop0557 | unify (no model) | 6 | 0 | 0% | $0.00 | – |  |
+| `qwen4q4` | qwen4q4 | strata/qwen3.8-flash-next | 4 | 1 | 25% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.

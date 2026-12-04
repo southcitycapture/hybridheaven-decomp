@@ -1,7 +1,5 @@
-#define func_8014B7CC func_8014B7CC_ctx
-#include "context.h"
-#undef func_8014B7CC
-
+#include "common.h"
+extern u8 D_801BEF38;
 struct func_8014B7CC_StructInner {
     u8 pad[0xA8];
     u16 flags;

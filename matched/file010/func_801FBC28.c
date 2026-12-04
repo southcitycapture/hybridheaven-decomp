@@ -1,6 +1,6 @@
-#define func_801FBC28 D_801FBC28
-#include "context.h"
-#undef func_801FBC28
+#include "common.h"
+extern void func_80005700(s32);
+extern void func_800058DC(s32, void *);
 extern void func_80116E80(s32);
 extern void func_801170DC(s32);
 extern void func_801451C0(void *, s32);

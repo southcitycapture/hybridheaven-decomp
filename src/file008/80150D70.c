@@ -172,8 +172,6 @@ void func_80150E60(func_80150E60_Struct *arg0) {
     }
 }
 
-#define func_80150EA8 func_80150EA8_context_reference
-#undef func_80150EA8
 
 
 typedef struct func_80150EA8_Struct {

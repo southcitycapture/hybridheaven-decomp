@@ -1,7 +1,4 @@
-#define func_8035FEC8 func_8035FEC8_decl
-#include "context.h"
-#undef func_8035FEC8
-
+#include "common.h"
 u8 *func_8035FEC8(u8 arg0, u8 *arg1) {
     while (*arg1 != 0x57) {
         if (arg0 == *arg1) {

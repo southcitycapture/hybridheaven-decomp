@@ -1162,8 +1162,6 @@ void func_8035FEC0(s32 arg0) {
 }
 
 #undef func_8035FEC8
-#define func_8035FEC8 func_8035FEC8_decl
-#undef func_8035FEC8
 
 u8 *func_8035FEC8(u8 arg0, u8 *arg1) {
     while (*arg1 != 0x57) {

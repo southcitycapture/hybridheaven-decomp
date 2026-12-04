@@ -1,7 +1,4 @@
-#define func_8038D10C func_8038D10C_hdr_stub
-#include "context.h"
-#undef func_8038D10C
-
+#include "common.h"
 s32 func_8001791C();                                /* extern */
 extern s32 D_8038DBE0;
 extern s32 D_8038DBE4;

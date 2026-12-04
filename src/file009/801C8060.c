@@ -390,10 +390,8 @@ extern u16 D_801E4040;
 extern s32 D_801E4054;
 extern s32 D_801E4058;
 
-#if __LINE__ != 3
 struct func_801C88BC_Fwd;
 extern struct func_801C88BC_Fwd D_801E4048;
-#endif
 struct func_801C88BC_StructV {
     s32 unk0;
     s32 unk4;

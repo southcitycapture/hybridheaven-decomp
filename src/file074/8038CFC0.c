@@ -603,7 +603,6 @@ void func_8038D048(struct func_8038D048_StructX *arg0, s32 arg1) {
 #undef func_8038D048_StructX
 #undef func_8038D048_StructY
 #define B_801BBBF0 B_801BBBF0__func_8038D048
-#define D_801BBBF0 B_801BBBF0
 #define D_801BBC8C D_801BBC8C__func_8038D048
 #define D_801BBCAC D_801BBCAC__func_8038D048
 #define D_801BC03C D_801BC03C__func_8038D048
@@ -618,7 +617,6 @@ void func_8038D048(struct func_8038D048_StructX *arg0, s32 arg1) {
 #define func_802292D0 func_802292D0__func_8038D048
 #define func_8022B640 func_8022B640__func_8038D048
 #undef B_801BBBF0
-#undef D_801BBBF0
 #undef D_801BBC8C
 #undef D_801BBCAC
 #undef D_801BC03C

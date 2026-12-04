@@ -1,7 +1,16 @@
-#define func_801CD8D0 func_801CD8D0_ctx
-#include "context.h"
-#undef func_801CD8D0
-
+#include "common.h"
+extern s32 D_801DAB20;
+typedef struct func_801CCE50_Struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 unk3;
+    u8 unk4;
+    u8 unk5;
+    u8 unk6;
+    u8 unk7;
+} func_801CCE50_Struct;
+extern func_801CCE50_Struct D_801E0BC0;
 typedef struct func_801CD8D0_StructGfx {
     u32 w0;
     u32 w1;

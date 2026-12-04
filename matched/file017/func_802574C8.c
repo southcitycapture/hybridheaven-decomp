@@ -1,7 +1,6 @@
 #include "common.h"
 #define func_80254B3C_Node func_802574C8_NodeQ
 #define func_80254B3C_Args func_802574C8_ArgsQ
-#define func_800058DC func_800058DC__func_802574C8
 typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } func_80257B10_V;
 extern func_80257B10_V D_80164F40;
 extern u8 D_80175C58[];

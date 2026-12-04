@@ -1,6 +1,4 @@
-#define func_80380F94 func_80380F94_ctx
 #include "context.h"
-#undef func_80380F94
 
 extern s32 func_8012C6B4(s32);
 extern s32 func_801270C0(s32);

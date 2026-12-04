@@ -1,7 +1,13 @@
-#define func_801F5574 func_801F5574_decl
-#include "context.h"
-#undef func_801F5574
-
+#include "common.h"
+typedef struct func_801F5490_Sub {
+    u8 pad0[0x14];
+    u32 unk14;
+} func_801F5490_Sub;
+typedef struct func_801F5490_Struct {
+    u8 pad0[0x38];
+    func_801F5490_Sub *unk38;
+} func_801F5490_Struct;
+extern void (*D_80216D10[])(void *, s32);
 extern void func_80133980(u32);
 extern void func_801339D0(u32);
 

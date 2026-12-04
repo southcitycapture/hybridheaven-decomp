@@ -81,6 +81,7 @@ import data_layout
 FILE_DATA = data_layout.owners()     # source-owned .data spans of C units (tools/hh/data_splits.json)
 DATA_CLAIMANT = data_layout.claimants()
 DATA_STORAGE = data_layout.storage_blocks()   # unit-level definitions of a span shared by several functions
+DATA_AFTER = data_layout.after_blocks()       # .data definitions that follow one function's statics (data_layout.py)
 SPLITS = {k: [int(x, 16) for x in v] for k, v in json.load(open("tools/hh/file_splits.json")).items()}
 TEXT_END = _text_ends()
 LINKER_PADDING = json.load(open("tools/hh/text_padding.json"))
@@ -579,6 +580,8 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
         for l in DATA_STORAGE[(seg, cfile)].splitlines():
             m = DATA_DEF_NAME.match(l)
             if m: declared.add(m.group(1)); decl_text.setdefault(m.group(1), _norm_decl(l))
+            elif decl_name(l, 0):              # a declaration the definitions need (an address they hold)
+                declared.add(decl_name(l, 0)); decl_text.setdefault(decl_name(l, 0), _norm_decl(l))
     if (seg, cfile) in BSS_STORAGE:            # its file-scope .bss definitions (bss_layout.py), before every function
         lines += bss_layout.storage_lines(BSS_STORAGE[(seg, cfile)]) + [""]
         for l in BSS_STORAGE[(seg, cfile)].splitlines():
@@ -663,6 +666,14 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
             for l in after.splitlines():
                 n = decl_name("extern " + l, 0) if l.strip() else None
                 if n: declared.add(n); decl_text.setdefault(n, _norm_decl(l))
+        after = DATA_AFTER.get((seg, cfile), {}).get(name)
+        if after is not None:                  # initialized definitions that follow this function (data_layout.py)
+            flush()
+            lines += data_layout.after_lines(name, after) + [""]
+            for l in after.splitlines():
+                m = DATA_DEF_NAME.match(l)
+                n = m.group(1) if m else decl_name(l, 0)
+                if n: declared.add(n); decl_text.setdefault(n, _norm_decl(l.split("=")[0].rstrip() + ";"))
     flush()
     lines += sum((['#pragma GLOBAL_ASM("%s")' % padded_block(p), ""] for _, p in pending), [])
     if pad: lines += ['#pragma GLOBAL_ASM("%s")' % pad_asm(seg, cfile, pad), ""]
@@ -728,11 +739,20 @@ def data_problem(seg, cfile, obj, text=None):
         sec = ELFFile(fh).get_section_by_name(".data")
         size = sec["sh_size"] if sec is not None else 0
     claimant = DATA_CLAIMANT.get((seg, cfile))
-    if span is not None and claimant and text is not None and claimant not in defined_functions(text):
-        span = None         # declared for a landing that has not happened yet
     if span is not None and text is not None and (seg, cfile) in DATA_STORAGE:
         why = data_layout.storage_problem(text, DATA_STORAGE[(seg, cfile)])
         if why: return why
+    if span is not None and claimant and text is not None and claimant not in defined_functions(text):
+        # declared for a landing that has not happened yet. A span with storage blocks (unit-level or after a function)
+        # renders them before the landing too: like a pending .bss span, the unit's .data then lies inside the span
+        # without the claimant's statics (its exact bytes are checked once the claimant is C, and by the full link)
+        if (seg, cfile) in DATA_STORAGE or (seg, cfile) in DATA_AFTER:
+            return None if size <= span[1] else "source-owned .data is 0x%X bytes, more than its span 0x%X" % (size, span[1])
+        span = None
+    if span is not None and text is not None:
+        for function, block in DATA_AFTER.get((seg, cfile), {}).items():
+            why = data_layout.after_problem(text, function, block)
+            if why: return why
     if span is None:
         if not size: return None
         return "unplaced writable storage: .data=0x%X" % size + data_hint(seg, cfile, obj)
@@ -1368,7 +1388,7 @@ if __name__ == "__main__" and sys.argv[1] in ("all", "add"):
         gate_version = sha(''.join(open(p).read() for p in (
             'tools/hh/srcbuild.py', 'tools/hh/reconcile_frozen.py', 'tools/hh/try_func.py', 'tools/hh/mulfix.py', 'tools/hh/idoflags.py',
              'tools/hh/kept_blocks.py', 'tools/hh/rodata_owned.py', 'tools/hh/rodata_layout.py', 'tools/hh/rodata_owners.py',
-            'tools/hh/bss_layout.py', 'tools/hh/bss_splits.json', 'hybridheaven.yaml')) + ' '.join(idoflags.BASE))
+            'tools/hh/bss_layout.py', 'tools/hh/bss_splits.json', 'tools/hh/data_layout.py', 'tools/hh/data_splits.json', 'hybridheaven.yaml')) + ' '.join(idoflags.BASE))
         byfile = {}
         for (seg, n), t in reg.items(): byfile.setdefault((seg, file_of(seg, n)), []).append(n + sha(t))
         def memo_key(key, text):

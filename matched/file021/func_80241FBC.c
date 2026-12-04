@@ -1,9 +1,19 @@
-#define func_80241FBC func_80241FBC_ctx
-#define func_8020394C func_8020394C_ctx
-#include "context.h"
-#undef func_80241FBC
-#undef func_8020394C
-
+#include "common.h"
+struct func_80240E30_Struct {
+    u8 pad0[0x40];
+    s32 unk40;
+    u8 pad1[0x196 - 0x44];
+    u16 unk196;
+    u8 pad2[0x1088 - 0x198];
+    s32 unk1088;
+    u8 pad3[0x10A0 - 0x108C];
+    s32 unk10A0;
+};
+extern struct func_80240E30_Struct D_801BBBF0;
+extern void func_800058DC(void *, void *);
+extern void func_8001F74C();
+void func_80203830(s32 arg0, void *arg1);
+void func_8024201C(s32 arg0, s32 arg1);
 extern u8 D_8024F26C[];
 extern void func_8020394C();
 

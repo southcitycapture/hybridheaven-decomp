@@ -12,9 +12,6 @@ void func_80000934(func_80000934_Head *arg0, func_80000934_Struct *arg1, s32 arg
 void func_80000984(u8 *arg0, s32 *arg1);
 extern void func_80026300(void *a0, void *a1, s32 a2);
 
-#if __LINE__ == 2
-void func_80000BF0_alignment(void) { D_80037358[0] = 1; }
-#endif
 extern void func_800266B0(void *a0, void *a1, s32 a2);
 extern s32 func_80035050();
 extern s32 func_80028F20();

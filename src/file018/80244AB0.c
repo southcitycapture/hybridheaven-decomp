@@ -278,9 +278,7 @@ s32 func_80244AB0(func_80244AB0_Struct *arg0) {
 
 /* later code in this file calls func_80244AB0() with no args: same address, K&R alias */
 extern s32 D_80244AB0();
-#define func_80244AB0 D_80244AB0
 #undef AD
-#undef func_80244AB0
 #undef D_8002FC20
 #undef D_80127430
 #undef D_801BBCD0

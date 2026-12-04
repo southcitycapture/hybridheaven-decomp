@@ -3172,8 +3172,6 @@ void func_801D0594(func_801D0594_Struct *arg0, func_801D0594_StructC **arg1) {
 #undef func_801D0594_StructC
 #define D_801CD5E0 D_801CD5E0__func_801D0594
 #define D_801CD728 D_801CD728__func_801D0594
-#define func_801CD5E0 D_801CD5E0
-#define func_801CD728 D_801CD728
 #define func_801CE5B0 func_801CE5B0__func_801D0594
 #define func_801CE5B0_Struct func_801CE5B0_Struct__func_801D0594
 #define func_801CE6F8 func_801CE6F8__func_801D0594
@@ -3181,8 +3179,6 @@ void func_801D0594(func_801D0594_Struct *arg0, func_801D0594_StructC **arg1) {
 #define func_801CE898 func_801CE898__func_801D0594
 #define func_801CE898_StructInner func_801CE898_StructInner__func_801D0594
 #define func_801CE898_StructOuter func_801CE898_StructOuter__func_801D0594
-#undef func_801CD5E0
-#undef func_801CD728
 #undef D_801CD5E0
 #undef D_801CD728
 #undef func_801CE5B0
@@ -5357,8 +5353,6 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
 #define func_80006214 func_80006214__func_801D2C28
 #define func_8002FC20 func_8002FC20__func_801D2C28
 #define func_8013A334 func_8013A334__func_801D2C28
-#define func_801CD5E0 D_801CD5E0
-#define func_801CD728 D_801CD728
 #define func_801CE1C8_StructA func_801CE1C8_StructA__func_801D2C28
 #define func_801CE330 func_801CE330__func_801D2C28
 #define func_801CE5B0 func_801CE5B0__func_801D2C28
@@ -5367,8 +5361,6 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
 #define func_801D2F78 func_801D2F78__func_801D2C28
 #define func_801D2F78_StructInner func_801D2F78_StructInner__func_801D2C28
 #define func_801D2F78_StructOuter func_801D2F78_StructOuter__func_801D2C28
-#undef func_801CD5E0
-#undef func_801CD728
 #undef D_8008DA88
 #undef D_801CD5E0
 #undef D_801CD728
@@ -7275,8 +7267,6 @@ void func_801D54F8(func_801D5664_Struct *arg0, func_801D54F8_StructE **arg1) {
 #undef func_801D5664_Struct
 #undef func_801D5664_StructC
 #undef func_801D5664_StructObj
-#define func_801CD5E0 D_801CD5E0
-#define func_801CD728 D_801CD728
 #define func_801CE0E8 func_801CE0E8__func_801D54F8
 #define func_801CEAF8_StructA func_801CEAF8_StructA__func_801D54F8
 #define func_801CEAF8_StructB func_801CEAF8_StructB__func_801D54F8
@@ -7287,8 +7277,6 @@ void func_801D54F8(func_801D5664_Struct *arg0, func_801D54F8_StructE **arg1) {
 #define func_801D5664_Struct func_801D5664_Struct__func_801D54F8
 #define func_801D5664_StructC func_801D5664_StructC__func_801D54F8
 #define func_801D5664_StructObj func_801D5664_StructObj__func_801D54F8
-#undef func_801CD5E0
-#undef func_801CD728
 #undef func_801CE0E8
 #undef func_801CEAF8_StructA
 #undef func_801CEAF8_StructB

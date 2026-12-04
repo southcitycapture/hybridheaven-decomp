@@ -21,8 +21,7 @@ struct func_8038D048_StructG {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct func_8038D048_StructG B_801BBBF0;
-#define D_801BBBF0 B_801BBBF0
+extern struct func_8038D048_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void func_800058DC(void *, void *);

@@ -1,7 +1,5 @@
-#define func_8038CC28 D_8038CC28
-#include "context.h"
-#undef func_8038CC28
-
+#include "common.h"
+void func_8038CD1C(s32 arg0, struct func_800179B0_Struct *arg1);
 extern s32 func_801C0DE4(s32, s32, f32);
 extern void func_801C0EB0(s32, s32);
 extern s32 D_8038E138;

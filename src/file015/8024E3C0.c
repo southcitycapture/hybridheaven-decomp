@@ -807,8 +807,6 @@ void func_8024F024(func_8024F024_Struct *arg0, s32 volatile arg1) {
 #undef func_8024F188
 
 #define func_8024F24C func_8024F24C__func_8024F188
-#define func_8024F188 func_8024F188__ctx
-#undef func_8024F188
 
 typedef struct func_8024F188_StructArg {
     u8 pad[0x5C];

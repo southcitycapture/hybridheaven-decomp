@@ -277,8 +277,6 @@ const u8 D_8025CB28[0x38] =
 #define func_8012C97C func_8012C97C__func_80248E64
 #define func_801C2FF8 func_801C2FF8__func_80248E64
 #define func_802490A4 func_802490A4__func_80248E64
-#define func_80248E64 D_80248E64
-#undef func_80248E64
 
 typedef struct func_80248E64_StructObj {
     u8 pad0[0x2C];

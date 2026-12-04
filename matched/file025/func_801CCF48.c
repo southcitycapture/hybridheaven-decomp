@@ -1,10 +1,14 @@
-#define func_801CCF48 func_801CCF48_ctx
-#define func_801CD804 func_801CD804_ctx
-#define func_801CD8D0 func_801CD8D0_ctx2
-#include "context.h"
-#undef func_801CCF48
-#undef func_801CD804
-#undef func_801CD8D0
+#include "common.h"
+extern s32 D_801DAB20;
+typedef struct func_801CD8D0_StructGfx {
+    u32 w0;
+    u32 w1;
+} func_801CD8D0_StructGfx;
+extern func_801CD8D0_StructGfx *D_801DAB80;
+extern func_801CD8D0_StructGfx D_801DD3B0[];
+void func_801CCE50(u8 arg0, u8 arg1, u8 arg2);
+void func_801CCE88(s32 arg0, u8 arg1, u8 arg2, u8 arg3);
+void func_801CCEC8(s32 arg0, s8 arg1, s8 arg2, s8 arg3);
 extern void func_80005E44(s32, void *);
 extern void func_80006214(s32);
 extern u8 D_801DAB28[];

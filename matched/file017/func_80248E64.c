@@ -1,6 +1,4 @@
-#define func_80248E64 D_80248E64
 #include "context.h"
-#undef func_80248E64
 
 typedef struct func_80248E64_StructObj {
     u8 pad0[0x2C];

@@ -834,9 +834,9 @@ def adopt_storage(text, block, lines):
     sc = Scan(text)
     clash = []
     for l in block.splitlines():
-        n = S.decl_name("extern " + l, 0) if l.strip() else None
+        n = (S.decl_name(l, 0) or S.decl_name("extern " + l, 0)) if l.strip() else None
         if not n: continue
-        mine = _norm_decl(l)
+        mine = _uninitialized(l)
         theirs = [k for k, x in enumerate(sc.lines) if S.decl_name(x, 0) == n and n not in sc.aliased_at[k]]
         if any(_norm_decl(sc.lines[k]) != mine for k in theirs): clash.append(n)
     head = list(lines) + ["#define %s %s__unit" % (n, n) for n in clash]
@@ -870,10 +870,10 @@ def adopt_after(text, seg, cfile, function, lines):
     if at is None: raise ValueError("no entry of %s in %s/%s" % (function, seg, cfile))
     clash = []
     for l in lines[1:-1]:
-        n = S.decl_name("extern " + l, 0) if l.strip() else None
+        n = (S.decl_name(l, 0) or S.decl_name("extern " + l, 0)) if l.strip() else None
         if not n: continue
         theirs = [k for k, x in enumerate(src[:at]) if S.decl_name(x, 0) == n and n not in sc.aliased_at[k]]
-        if any(_norm_decl(src[k]) != _norm_decl(l) for k in theirs): clash.append(n)
+        if any(_norm_decl(src[k]) != _uninitialized(l) for k in theirs): clash.append(n)
     # a clashing earlier declaration keeps its own name up to the block: alias it there instead
     head = ["#define %s %s__unit" % (n, n) for n in clash]
     body = src[:at + 1] + [""] + list(lines) + [""] + src[at + 1:]
@@ -1230,5 +1230,7 @@ if __name__ == "__main__" and sys.argv[1] == "adopt-storage":
         if unit in blocks: text = adopt_storage(text, blocks[unit], lines(blocks[unit]))
     for function, block in S.BSS_AFTER.get(unit, {}).items():
         text = adopt_after(text, unit[0], unit[1], function, bss_layout.after_lines(function, block))
+    for function, block in S.DATA_AFTER.get(unit, {}).items():
+        text = adopt_after(text, unit[0], unit[1], function, data_layout.after_lines(function, block))
     open(path, "w").write(text)
     print("wrote", path)

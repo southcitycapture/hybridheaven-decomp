@@ -1,6 +1,41 @@
 #define func_8023B148 func_8023B148__merge_frozen
 #define func_8023A398 func_8023A398__merge_frozen
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8023C084(void *arg0, s32 arg1);
+extern char D_802405EC[];
+extern char D_802405F4[];
+extern char D_802405FC[];
+extern char D_80240604[];
+extern char D_80240608[];
+extern char D_8024060C[];
+extern char D_80240614[];
+extern char D_80240618[];
+extern char D_80240620[];
+extern char D_80240628[];
+extern char D_80240630[];
+extern char D_80240634[];
+extern char D_80240638[];
+extern char D_80240644[];
+extern char D_8024064C[];
+extern char D_80240654[];
+extern char D_8024065C[];
+extern char D_80240664[];
+extern char D_8024066C[];
+extern char D_80240674[];
+extern char D_802406B4[];
+extern char D_802406B8[];
+extern char D_802406C0[];
+extern char D_802406CC[];
+u32 D_8023E530[5] = { 0, (u32)&D_80000000, 0, (u32)func_8023C084, 0 };
+s32 D_8023E544 = 0;
+s32 D_8023E548 = 0x00020103;
+char *D_8023E54C[0x18] = { D_802405EC, D_802405F4, D_802405FC, D_80240604, D_80240608, D_8024060C, D_80240614, D_80240618, D_80240620, D_80240628, D_80240630, D_80240634, D_80240638, D_80240644, D_8024064C, D_80240654, D_8024065C, D_80240664, D_8024066C, D_80240674, D_802406B4, D_802406B8, D_802406C0, D_802406CC };
+u32 D_8023E5AC = 0x002D00D3;
+u32 D_8023E5B0 = 0xE0F70EF7;
+/* hh-data-storage end */
+#define D_8023E530 D_8023E530__unit
 
 extern void (*D_80216D10[])(void *, s32);
 
@@ -198,13 +233,13 @@ struct func_8023A4AC_Struct {
     s32 unk98;
 };
 
-extern void func_8013C8F0(s32, s32);
+extern s32 func_8013C8F0(s32, s32);
 
-void func_8023A4AC(struct func_8023A4AC_Struct *arg0, u8 arg1) {
+s32 func_8023A4AC(struct func_8023A4AC_Struct *arg0, u8 arg1) {
     s32 field;
 
     field = arg0->unk98;
-    func_8013C8F0(field, ((arg1 + 2) & 0xFF) % 5 & 0xFF);
+    return func_8013C8F0(field, ((arg1 + 2) & 0xFF) % 5 & 0xFF);
 }
 
 
@@ -1249,7 +1284,173 @@ void func_8023B86C(struct func_8023B86C_Struct *arg0, s32 arg1) {
 #undef func_8023B608
 #undef func_8023BBDC
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/func_8023BA64.s")
+#undef B
+#undef func_8023B148
+#define D_80240880 D_80240880__func_8023BA64
+#define func_8023A234 func_8023A234__func_8023BA64
+#define func_8023A2BC_Struct func_8023A2BC_Struct__func_8023BA64
+#define func_8023A424 func_8023A424__func_8023BA64
+#define func_8023A424_Struct func_8023A424_Struct__func_8023BA64
+#define func_8023A4AC func_8023A4AC__func_8023BA64
+#define func_8023A4AC_Struct func_8023A4AC_Struct__func_8023BA64
+#define func_8023A5A4 func_8023A5A4__func_8023BA64
+#define func_8023AD74 func_8023AD74__func_8023BA64
+#define func_8023AFD0 func_8023AFD0__func_8023BA64
+#define func_8023B148 func_8023B148__func_8023BA64
+#define func_8023B2E8_Struct func_8023B2E8_Struct__func_8023BA64
+#define func_8023B5D4 func_8023B5D4__func_8023BA64
+#define func_8023B86C func_8023B86C__func_8023BA64
+#define func_8023B86C_Struct func_8023B86C_Struct__func_8023BA64
+#define func_8023BF10 func_8023BF10__func_8023BA64
+#define func_8023C020 func_8023C020__func_8023BA64
+#define func_8023C020_Inner func_8023C020_Inner__func_8023BA64
+#define func_8023C020_Struct func_8023C020_Struct__func_8023BA64
+#define B ((u8 *)&D_80240880)
+#define S ((func_8023B2E8_Struct *)&D_80240880)
+struct func_8023A2BC_Struct {
+    u8 pad0[0x10];
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+    s16 unk16;
+    u8 unk18;
+    u8 unk19;
+    u8 unk1A;
+    u8 pad1B[0x6A - 0x1B];
+    u8 unk6A;
+    u8 unk6B;
+};
+extern struct func_8023A2BC_Struct D_80240880;
+#define B ((u8 *)&D_80240880)
+typedef struct func_8023B2E8_Struct {
+    u8 pad[0xC];
+    u8 *unkC;
+    u8 pad10[0x10];
+    u8 unk20;
+    u8 unk21;
+    u8 unk22;
+    u8 unk23;
+    s32 *unk24[4];
+} func_8023B2E8_Struct;
+#define S ((func_8023B2E8_Struct *)&D_80240880)
+s32 func_8023A234(void);
+struct func_8023A424_Struct {
+    u8 pad[0x98];
+    s32 unk98;
+};
+s32 func_8023A424(struct func_8023A424_Struct *arg0, u8 arg1);
+struct func_8023A4AC_Struct {
+    u8 pad0[0x98];
+    s32 unk98;
+};
+s32 func_8023A4AC(struct func_8023A4AC_Struct *arg0, u8 arg1);
+s32 func_8023A5A4(s32 a);
+void func_8023AD74(void);
+extern void func_8023AFD0(u8);
+extern void func_8023B148(void *, s32);
+void func_8023B5D4(void);
+struct func_8023B86C_Struct {
+    u8 pad0[0x24];
+    s32 unk24;
+};
+void func_8023B86C(struct func_8023B86C_Struct *arg0, s32 arg1);
+void func_8023BF10(void *arg0, void *arg1);
+struct func_8023C020_Inner {
+    u8 pad0[0x2D8];
+    u8 unk2D8;
+};
+struct func_8023C020_Struct {
+    u8 pad0[0x98];
+    struct func_8023C020_Inner *unk98;
+};
+void func_8023C020(struct func_8023C020_Struct *arg0, s32 arg1);
+
+
+
+void func_8023BA64(struct func_8023A4AC_Struct *arg0, s32 arg1) {
+    static s16 countdown = 240;
+    if (countdown >= 0x79) {
+        func_8023B5D4();
+    } else {
+        func_8023AD74();
+    }
+    func_8023B148(arg0, (u8)countdown);
+    if ((countdown -= 0x18) > 0) {
+        return;
+    }
+    countdown = 240;
+    func_80147D60(4);
+    if (S->unk21 == 5) {
+        if (S->unk20 == 4) {
+            if (func_8023A4AC(arg0, B[0x1F]) != 0) {
+                func_800058DC(arg0, func_8023C020);
+                return;
+            }
+            S->unk21 = 0;
+            func_8023A234();
+        } else {
+            if (func_8023A5A4((s32)arg0) != 0) {
+                func_800058DC(arg0, func_8023BF10);
+                return;
+            }
+            S->unk21 = 0;
+            func_8023A234();
+        }
+    } else if (S->unk21 == 2 && func_8023A424((struct func_8023A424_Struct *)arg0, B[0x1C]) == 0) {
+        S->unk21 = 0;
+        func_8023A234();
+    }
+    func_8023AFD0(S->unk21);
+    S->unk20 = S->unk21;
+    func_800058DC(arg0, func_8023B86C);
+}
+#undef B
+#undef S
+#undef D_80240880
+#undef func_8023A234
+#undef func_8023A2BC_Struct
+#undef func_8023A424
+#undef func_8023A424_Struct
+#undef func_8023A4AC
+#undef func_8023A4AC_Struct
+#undef func_8023A5A4
+#undef func_8023AD74
+#undef func_8023AFD0
+#undef func_8023B148
+#undef func_8023B2E8_Struct
+#undef func_8023B5D4
+#undef func_8023B86C
+#undef func_8023B86C_Struct
+#undef func_8023BF10
+#undef func_8023C020
+#undef func_8023C020_Inner
+#undef func_8023C020_Struct
+#define B ((u8 *)&D_80240880)
+#define func_8023B148 func_8023B148__merge_frozen
+
+/* hh-data-storage after func_8023BA64 begin (tools/hh/data_splits.json) */
+s32 D_8023E5B8[2] = { 0, 0 };
+char D_8023E5C0[] = "★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★５マッチモード %d/%d 面です\n";
+char D_8023E634[] = "★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★サバイバルモード %d/%d 面です\n";
+char D_8023E6AC[] = "１Ｐハンデ %d ２Ｐハンデ %d\n";
+char D_8023E6CC[] = "クリーチャーで１面ならＭＡＸＨＰで始める\n";
+char D_8023E6F8[] = "メモリー内の戦闘回数をカウントアップしました %d\n";
+char D_8023E72C[] = "ゲージのセットにはいります by kohira\n";
+char D_8023E754[] = "敵のパワーが満たんです\n";
+char D_8023E76C[] = "プレーヤーのパワーが満たんです\n";
+char D_8023E78C[] = " エフェクトデータ展開 %d\n";
+char D_8023E7A8[] = "ＣＰＵの思考を展開します by kohira\n";
+char D_8023E7CC[] = "攻撃側ポインターの技がセットされていない！！強制的にパンチ\n";
+char D_8023E808[] = "防御側ポインターの技がセットされていない！！強制的にパンチ\n";
+char D_8023E844[] = "リトライ\n";
+char D_8023E850[] = "キャラチェンジします\n";
+char D_8023E868[] = "さよなら 対戦成績をクリアします\n";
+char D_8023E88C[] = "戦闘ステップ終了\n";
+char D_8023E8A0[] = "固定MOVE領域を転送中\n";
+char D_8023E8B8[] = "battle_save_init\n";
+char D_8023E8CC[] = "battle_save_init2\n";
+/* hh-data-storage after func_8023BA64 end */
+
 
 
 typedef struct func_8023BBDC_StructData {
@@ -1662,3 +1863,4 @@ void func_8023C1A4(struct func_8023C1A4_Struct *arg0, s32 arg1) {
 #undef func_8023A398
 
 #undef func_8023B148
+#undef D_8023E530

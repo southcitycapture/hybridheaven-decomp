@@ -1,7 +1,5 @@
-#define func_801C288C func_801C288C_ctx
-#include "context.h"
-#undef func_801C288C
-
+#include "common.h"
+extern s32 func_80017064(u16);
 extern s32 func_800173E4(s32);
 extern void func_800177BC(s32);
 

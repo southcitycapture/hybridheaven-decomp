@@ -24,8 +24,7 @@ extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern s32 func_8012A564(void *, s32);
 extern void func_8012A94C(void *, s32);
 extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
-extern s32 D_80244AB0();
-#define func_80244AB0 D_80244AB0
+extern s32 func_80244AB0();
 extern void func_8024564C();
 typedef struct func_80245B90_StructInner {
     u8 pad0[0x78];

@@ -1,8 +1,20 @@
-#include "context.h"
+#include "common.h"
+typedef struct func_80241DE0_Struct2 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+} func_80241DE0_Struct2;
+struct func_80242178_Struct {
+    u8 pad0[0x40];
+    s32 unk40;
+    u8 pad1[0x1088 - 0x44];
+    s32 unk1088;
+    u8 pad2[0x10A0 - 0x108C];
+    s32 unk10A0;
+};
 /* line 3 only when compiled alone: context.h then already has func_80241DE0_Struct2 and the func_8012C4D0 prototype, which the real file declares later */
-#if __LINE__ == 3
-#define func_802409B4_Arg func_80241DE0_Struct2
-#else
 typedef struct func_802409B4_Arg {
     s32 unk0;
     s32 unk4;
@@ -11,7 +23,6 @@ typedef struct func_802409B4_Arg {
     s32 unk10;
 } func_802409B4_Arg;
 extern s32 func_8012C4D0();
-#endif
 
 extern s32 func_80005670();
 extern void func_8001F74C();

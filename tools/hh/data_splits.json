@@ -4,5 +4,9 @@
   "file008/8010F6E0": {"span": ["0x801638A0", "0xE0"], "function": "func_8010FABC"},
   "file014/80242890": {"span": ["0x80248480", "0x20"], "function": "func_80242A90"},
   "file025/801C0A30": {"span": ["0x801D8D80", "0x30"], "storage": "tools/hh/data_storage/file025/801C0A30.c"},
-  "file025/801C1860": {"span": ["0x801D8DE0", "0x10"], "function": "func_801C1D60"}
+  "file025/801C1860": {"span": ["0x801D8DE0", "0x10"], "function": "func_801C1D60"},
+  "file027/801E1BE0": {"span": ["0x801F4620", "0x20"], "function": "func_801EAB64",
+                       "after": {"func_801EACEC": "tools/hh/data_storage/file027/801E1BE0.after_801EACEC.c"}},
+  "file011/8023A210": {"span": ["0x8023E530", "0x3B0"], "storage": "tools/hh/data_storage/file011/8023A210.c", "function": "func_8023BA64",
+                       "after": {"func_8023BA64": "tools/hh/data_storage/file011/8023A210.after_8023BA64.c"}}
 }

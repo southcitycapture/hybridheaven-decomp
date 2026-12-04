@@ -23,8 +23,7 @@ struct func_80369C7C_Struct {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern u16 D_80011590(u16);
-#define func_80011590 D_80011590
+extern u16 func_80011590(u16);
 
 typedef struct func_8036CA40_StructA { u8 pad[0x2F4]; f32 unk2F4; } func_8036CA40_StructA;
 typedef struct func_8036CA40_StructB { u8 pad[4]; u16 unk4; u16 unk6; } func_8036CA40_StructB;

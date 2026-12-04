@@ -1,15 +1,4 @@
-#define func_8001C670 func_8001C670_ctx
-#define func_8001C6E8 func_8001C6E8_ctx
-#define func_8001C734 func_8001C734_ctx
-#define func_8001C7A4 func_8001C7A4_ctx
-#define func_8001C824 func_8001C824_ctx
-#include "context.h"
-#undef func_8001C670
-#undef func_8001C6E8
-#undef func_8001C734
-#undef func_8001C7A4
-#undef func_8001C824
-
+#include "common.h"
 extern u16 func_8001C670(u8);
 extern u16 func_8001C6E8(u8);
 extern u16 func_8001C734(u8);

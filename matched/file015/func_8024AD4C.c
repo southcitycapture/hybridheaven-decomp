@@ -1,6 +1,13 @@
-#define func_8024AA38_Struct u8
-#include "context.h"
-#undef func_8024AA38_Struct
+#include "common.h"
+extern void func_800058DC(void *, void *);
+extern s32 func_80010550(s32, s32);
+extern s32 func_800178E8(void);
+extern void func_800179B0(void *);
+extern void func_8013A1B4();
+typedef struct func_8024AC24_Struct {
+    u8 pad[0x5C];
+    s32 unk5C;
+} func_8024AC24_Struct;
 struct func_8024AD4C_Vec { s32 a, b, c; };
 extern struct func_8024AD4C_Vec D_802534D0;
 extern u8 D_802538B8[];

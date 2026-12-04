@@ -1,7 +1,6 @@
-#define func_80108280 func_80108280_decl
-#include "context.h"
-#undef func_80108280
-
+#include "common.h"
+extern s32 D_801BBAD0;
+extern void (*D_801BBAD4)(void);
 struct func_80108280_StructB { u8 pad0[8]; struct func_80108280_StructA *head; };
 struct func_80108280_StructA {
     struct func_80108280_StructA *next;

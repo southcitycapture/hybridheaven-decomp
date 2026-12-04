@@ -1,6 +1,4 @@
-#define func_80149CC0 D_80149CC0
 #include "context.h"
-#undef func_80149CC0
 
 typedef struct func_80149CC0_Inner {
     u8 pad0[4];

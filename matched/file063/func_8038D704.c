@@ -1,7 +1,4 @@
-#define func_8038D704 D_8038D704
 #include "context.h"
-#undef func_8038D704
-extern u8 D_8038D704[];
 extern s32 func_8022AB58();
 extern void func_8022B3E0();
 typedef struct func_8038D704_StructA {
@@ -59,7 +56,7 @@ void func_8038D704(func_8038D704_StructA *arg0, s32 arg1) {
         return;
     }
     if (D_801BBBF0.unk1031 == 7) {
-        arg0->unkB0 = D_8038D704;
+        arg0->unkB0 = func_8038D704;
         func_800058DC((s32)arg0, func_8022B3E0);
         return;
     }

@@ -1,6 +1,4 @@
-#define func_801C3260 func_801C3260_decl
 #include "context.h"
-#undef func_801C3260
 
 typedef struct func_801C3260_Struct3 {
     u8 pad0[4];

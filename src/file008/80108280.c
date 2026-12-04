@@ -2,8 +2,6 @@
 #include "common.h"
 
 extern s32 D_801BBAD0;
-#define func_80108280 func_80108280_decl
-#undef func_80108280
 
 struct func_80108280_StructB { u8 pad0[8]; struct func_80108280_StructA *head; };
 struct func_80108280_StructA {

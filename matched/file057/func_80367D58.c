@@ -1,7 +1,15 @@
-#define func_80367D58 func_80367D58_decl
-#include "context.h"
-#undef func_80367D58
-
+#include "common.h"
+extern u8 D_801BBBF0[];
+typedef struct func_80369094_Struct {
+    u8 pad0;
+    u8 unk1;
+    u8 pad2[6];
+    s16 unk8;
+    u8 pad10[0x2D9 - 0x0A];
+    u8 unk2D9;
+} func_80369094_Struct;
+extern struct func_80369094_Struct D_801BC03C;
+extern struct func_80369094_Struct D_801BC3D8;
 typedef struct func_80367D58_StructA {
     u8 pad0[0x24];
     struct func_80367D58_StructB *unk24;

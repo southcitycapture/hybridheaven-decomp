@@ -1,6 +1,4 @@
-#define func_801F2EB0 func_801F2EB0_ctx
 #include "context.h"
-#undef func_801F2EB0
 extern void func_801F3610();
 extern void func_801F2FF0();
 struct func_801F2EB0_Struct2 { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; u32 unk14; };

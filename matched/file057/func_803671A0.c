@@ -1,10 +1,5 @@
-#include "context.h"
-
-#if __LINE__ == 3
-#define func_803671A0_Vec func_80367288_Vec
-#else
+#include "common.h"
 typedef struct func_803671A0_Vec { f32 x, y, z; } func_803671A0_Vec;
-#endif
 
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);

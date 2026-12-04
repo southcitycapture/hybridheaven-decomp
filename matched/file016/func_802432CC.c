@@ -9,11 +9,9 @@ struct func_80242F10_Outer {
 };
 extern struct func_80242F10_Outer *D_801BBCD0;
 extern f32 D_8024F4F0;
-extern s32 D_80006214(void *);
-#define func_80006214 D_80006214
+extern s32 func_80006214(void *);
 extern void func_80020718(s32);
-extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-#define func_80129FB8 D_80129FB8
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 extern s32 func_8012C6B4(s32);
 extern s32 func_8012C97C(s32, s32);
 extern void func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);

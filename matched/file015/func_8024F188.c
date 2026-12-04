@@ -1,6 +1,4 @@
-#define func_8024F188 func_8024F188__ctx
 #include "context.h"
-#undef func_8024F188
 
 typedef struct func_8024F188_StructArg {
     u8 pad[0x5C];

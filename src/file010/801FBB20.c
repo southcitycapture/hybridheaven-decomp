@@ -49,8 +49,6 @@ void func_801FBB3C(s32 arg0, s32 arg1) {
 #define func_80146208 func_80146208__func_801FBC28
 #define func_80146894 func_80146894__func_801FBC28
 #define func_801FBDF4 func_801FBDF4__func_801FBC28
-#define func_801FBC28 D_801FBC28
-#undef func_801FBC28
 extern void func_80116E80(s32);
 extern void func_801170DC(s32);
 extern void func_801451C0(void *, s32);

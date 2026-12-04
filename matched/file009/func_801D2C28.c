@@ -4,10 +4,8 @@ extern void func_800058DC(void *arg0, s32 arg1);
 extern s32 func_80006214(void *);
 extern f32 func_8002FC20(f32);
 extern void func_8013A334(f32 *, s32, void *, u16);
-extern void D_801CD5E0(void *, void *, f32);
-#define func_801CD5E0 D_801CD5E0
-extern void D_801CD728(void *, void *, f32);
-#define func_801CD728 D_801CD728
+extern void func_801CD5E0(void *, void *, f32);
+extern void func_801CD728(void *, void *, f32);
 typedef struct func_801CE1C8_StructA {
     u8 pad0[0x4C];
     u16 unk4C;

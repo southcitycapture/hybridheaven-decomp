@@ -1,6 +1,4 @@
-#define func_801C9328 D_801C9328
 #include "context.h"
-#undef func_801C9328
 
 typedef struct func_801C9328_Struct {
     u8 pad0[0x90];

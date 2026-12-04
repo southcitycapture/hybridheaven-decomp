@@ -613,8 +613,6 @@ volatile s32 arg1;
 #undef func_8024AD4C
 #define func_8024ACB8 func_8024ACB8__decl
 
-#define func_8024AA38_Struct u8
-#undef func_8024AA38_Struct
 struct func_8024AD4C_Vec { s32 a, b, c; };
 extern struct func_8024AD4C_Vec D_802534D0;
 void func_8024AD4C(arg0, arg1)

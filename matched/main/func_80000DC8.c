@@ -1,8 +1,6 @@
 #include "context.h"
-#if __LINE__ == 2
 void func_80000DC8_alignment(void) {
 }
-#endif
 
 typedef struct func_80000DC8_StructMessage {
     u8 pad[0xC];

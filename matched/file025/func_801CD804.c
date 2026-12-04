@@ -1,8 +1,18 @@
-#define func_801CD8D0 func_801CD8D0_ren
-#define func_801CD804 func_801CD804_ctx
-#include "context.h"
-#undef func_801CD804
-
+#include "common.h"
+typedef struct func_801CD5C8_Struct {
+    s32 f[3];
+    s8 b0;
+    u8 pad0[3];
+    s32 v0;
+    s8 b1;
+    u8 pad1[3];
+    s32 v1;
+    s8 b2;
+    u8 pad2[3];
+    s32 v2;
+} func_801CD5C8_Struct;
+extern func_801CD5C8_Struct D_801E0C40[];
+void func_801CCEC8(s32 arg0, s8 arg1, s8 arg2, s8 arg3);
 typedef struct func_801CD804_Struct {
     s32 unk0;
     s32 unk4;

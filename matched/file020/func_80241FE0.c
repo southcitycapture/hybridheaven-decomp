@@ -1,5 +1,4 @@
 #include "common.h"
-#define func_80241420 func_80241420_early
 typedef struct func_802430FC_Struct_Quad {
     s32 unk0;
     s32 unk4;

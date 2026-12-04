@@ -306,8 +306,6 @@ s32 func_8038D0DC(void) {
 }
 
 #define func_8001791C func_8001791C__func_8038D10C
-#define func_8038D10C func_8038D10C_hdr_stub
-#undef func_8038D10C
 
 s32 func_8001791C();                                /* extern */
 

@@ -1,7 +1,13 @@
-#define func_80241420 func_80241420_x
-#include "context.h"
-#undef func_80241420
-
+#include "common.h"
+extern void func_800058DC(void *arg0, void *arg1);
+typedef struct func_80240EF8_Struct {
+    s16 a;
+    s32 b;
+    f32 c;
+    s16 d;
+} func_80240EF8_Struct;
+extern void func_801C2F0C(s32 arg0, struct func_80240EF8_Struct *arg1);
+void func_802414B8(void *arg0, s32 arg1);
 extern s32 func_801C2FF8();
 
 struct func_80241420_Struct {

@@ -1,7 +1,5 @@
-#define func_8037ED08 func_8037ED08_ctx_decl
-#include "context.h"
-#undef func_8037ED08
-
+#include "common.h"
+void func_8037EBB0(void *arg0);
 typedef struct func_8037ED08_StructTable {
     u8 data[4];
 } func_8037ED08_StructTable;

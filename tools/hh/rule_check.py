@@ -344,6 +344,9 @@ def _rules(b):
     for m in re.finditer(r'(?<![\w.>\]])(\w+)\s*=\s*\1\s*;', b): add("self-assign", "hard", m.group(0))
     for m in re.finditer(r'(?<![\w.>\]])(\w+)\s*=\s*\(\s*\1\s*=', b): add("self-assign", "hard", m.group(0))
     for m in re.finditer(r'[\w)\]]\s*\+\s*0(?![\w.])', b): add("plus-zero", "hard", m.group(0))
+    # 12-04: `(x = e, x)`: a comma expression whose value is the variable just assigned means exactly `(x = e)`;
+    # the comma only changes code generation (found landing file026 func_801EA6F0)
+    for m in re.finditer(r'(?<![\w\])])\(\s*(\w+)\s*=[^=;,()]*(?:\([^()]*\)[^=;,()]*)*,\s*\1\s*\)', b): add("comma-assign", "hard", m.group(0)[:60])
     # 12-01: no-op bit operations (`x & 0` is always 0, `x | 0`, `x ^ 0`, shifts by 0 change nothing): codegen steering
     for m in re.finditer(r'[\w)\]]\s*(?<![&|])([&|^]|<<|>>)\s*0(?![\w.xX])', b):
         if m.group(1) in ('&', '|') and re.search(r'[&|]\s*$', b[:m.start(1)]): continue   # skip && / ||
@@ -393,6 +396,38 @@ def function_hits(text, fn, snippet=True):
     # honest per-function prototype override, so the src audit must not flag them
     for m in (re.finditer(r'(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\b[^\n]*__LINE__', text) if snippet else ()):
         out.append(("line-macro", "hard", "#define %s ... __LINE__" % m.group(1)))
+    if snippet: out += decl_hiding(text, fn)
+    return out
+
+
+SNIPPET_RULES = ('line-macro', 'line-if', 'decl-alias')
+ADDR_NAME = re.compile(r'^(?:func|D|B|jtbl)_[0-9A-F]{8}$')
+
+
+def decl_hiding(text, fn):
+    """12-04 (Zach): the other forms of hiding the file's real declarations from a function, in its own snippet only
+    (srcbuild/reconcile_frozen write `#define NAME NAME__func_X` private aliases into generated src themselves: the
+    honest mechanism there; a whole-src scan would flag every function of a unit holding one):
+      line-if     `#if __LINE__ == N` (or #elif): a declaration that exists only at one line of the file
+      decl-alias  `#define NAME OTHER` renaming a linked symbol (func_/D_/B_/jtbl_ + address, or the function itself:
+                  `#define func_X func_X_ctx`, `#define func_X D_X`, `#define func_X HHself_func`), or any name
+                  renamed only around an #include (`#define T s32` / #include "context.h" / `#undef T`): the snippet
+                  then declares its own conflicting version under the real name, or calls a symbol by another name."""
+    out = []
+    t = re.sub(r'/\*.*?\*/', ' ', text, flags=re.S)
+    for m in re.finditer(r'(?m)^[ \t]*#[ \t]*(?:el)?if\b[^\n]*\b__LINE__\b', t):
+        out.append(("line-if", "hard", ' '.join(m.group(0).split())[:60]))
+    undefs = {}
+    for m in re.finditer(r'(?m)^[ \t]*#[ \t]*undef[ \t]+(\w+)', t): undefs.setdefault(m.group(1), []).append(m.start())
+    includes = [m.start() for m in re.finditer(r'(?m)^[ \t]*#[ \t]*include\b', t)]
+    for m in re.finditer(r'(?m)^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)[ \t]+([A-Za-z_]\w*)[ \t]*(?://[^\n]*)?$', t):
+        name, other = m.groups()
+        if name == other: continue
+        undef = next((u for u in undefs.get(name, ()) if u > m.end()), None)
+        include = next((i for i in includes if i > m.end()), None)
+        around_include = undef is not None and include is not None and include < undef
+        if ADDR_NAME.match(name) or name == fn or around_include:
+            out.append(("decl-alias", "hard", "#define %s %s" % (name, other)))
     return out
 
 
@@ -419,6 +454,8 @@ def main():
         p = "src/%s/%s.c" % (seg, cf)
         if p not in srcs: srcs[p] = open(p).read() if os.path.exists(p) else ""
         h = function_hits(srcs[p], fn, snippet=False)   # generated src: srcbuild's own __LINE__ overrides are not tricks
+        # the snippet-only rules (declaration hiding) read the function's own registry snippet, never the whole src
+        h = (h or []) + [x for x in (function_hits(reg[(seg, fn)], fn) or []) if x[0] in SNIPPET_RULES]
         if not h: continue
         rows.append(dict(seg=seg, func=fn, hits=h))
         for r, k, _ in h:

@@ -12,9 +12,6 @@ typedef struct func_80010454_StructVec {
     s32 x, y, z;
 } func_80010454_StructVec;
 extern func_80010454_StructVec D_801BC028;
-#define func_80010D08 D_80010D08
-#include "ctx_probe.h"
-#undef func_80010D08
 
 typedef struct func_80010D08_Vec {
     s32 x, y, z;

@@ -478,6 +478,8 @@ segments:
       - [0x5E52B0, c, file011/80234450]
       - [0x5EB070, c, file011/8023A210]
       - [0x5ED0B0, .data, data/file011/data_8023C250]
+      - [0x5EF390, .data, file011/8023A210]
+      - [0x5EF740, .data, data/file011/data_8023E8E0]
       - [0x5EF7A0, .rodata, file011/8021B150]
       - [0x5EF7B0, .rodata, file011/8021D8D0]
       - [0x5EFB40, .rodata, file011/802237B0]
@@ -829,6 +831,8 @@ segments:
     subsegments:
       - [0x6EC420, c, file027/801E1BE0]
       - [0x6FC780, .data, data/file027/data_801F1F40]
+      - [0x6FEE60, .data, file027/801E1BE0]
+      - [0x6FEE80, .data, data/file027/data_801F4640]
       - [0x6FFE80, .rodata, file027/801E1BE0]
       - { type: bss, vram: 0x801F5A60 }
   - name: file028

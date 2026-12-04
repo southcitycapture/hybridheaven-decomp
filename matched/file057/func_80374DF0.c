@@ -1,6 +1,4 @@
-#define func_80374DF0 func_80374DF0_ctx
 #include "context.h"
-#undef func_80374DF0
 
 extern u8 D_80388098[];
 

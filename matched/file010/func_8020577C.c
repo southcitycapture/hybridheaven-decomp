@@ -1,6 +1,4 @@
-#define func_8020577C func_8020577C_ctx
 #include "context.h"
-#undef func_8020577C
 
 struct func_8020577C_Struct1 { u8 pad[0x30]; struct func_8020577C_Struct2 *unk30; };
 struct func_8020577C_Struct2 {

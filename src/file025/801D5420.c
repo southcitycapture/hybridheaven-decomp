@@ -105,10 +105,6 @@ void func_801D54E0(func_801D54E0_StructObject *arg0, func_801D54E0_StructObject 
 }
 
 
-#if __LINE__ == 3
-#define func_801D5658_S12 func_801D5C18_Struct
-#define func_801D5658_S12F func_801D5C18_StructF
-#else
 struct func_801D5658_S12 { s32 a; s32 b; s32 c; };
 struct func_801D5658_S12F { s32 a; s32 b; f32 c; };
 extern s32 func_801CC540();
@@ -122,7 +118,6 @@ extern struct func_801D5998_Struct D_801E1690;
 extern s32 D_801DB714;
 extern u8 D_801E16A0;
 extern u8 D_801E16B0;
-#endif
 struct func_801D5658_Obj { u8 pad[0x5C]; u8 *unk5C; };
 struct func_801D5658_Q { u8 pad[0x4]; struct func_801D5658_R *unk4; };
 struct func_801D5658_R { u8 pad[0x2C]; struct func_801D5658_T *unk2C; };

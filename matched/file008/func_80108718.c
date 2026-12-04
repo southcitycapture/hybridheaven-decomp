@@ -1,6 +1,4 @@
-#define func_80108718 func_80108718_ctx
 #include "context.h"
-#undef func_80108718
 
 extern u8 D_801635B0[];
 

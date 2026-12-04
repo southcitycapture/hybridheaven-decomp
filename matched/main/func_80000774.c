@@ -17,11 +17,6 @@ typedef struct func_80000F9C_Struct {
 void func_80000F9C(func_80000F9C_Struct *arg0);
 extern void func_800266B0(void *a0, void *a1, s32 a2);
 
-#if __LINE__ == 4
-void func_80000774_alignment(void) { D_80037358[0] = 0; }
-void func_80000774_alignment2(void) {
-}
-#endif
 
 extern s32 D_80037354;
 extern s32 D_80037350;

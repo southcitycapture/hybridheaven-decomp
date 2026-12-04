@@ -1,7 +1,4 @@
-#define func_80375634 func_80375634_ctx
-#include "context.h"
-#undef func_80375634
-
+#include "common.h"
 typedef struct func_80375634_StructInner {
     u8 pad[0xC];
     u16 count;

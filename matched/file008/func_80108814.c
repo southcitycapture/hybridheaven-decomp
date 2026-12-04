@@ -1,7 +1,4 @@
-#define func_80108814 func_80108814_ctx
-#include "context.h"
-#undef func_80108814
-
+#include "common.h"
 extern u8 D_80163670[];
 
 s32 func_80108814(u8 arg0) {
