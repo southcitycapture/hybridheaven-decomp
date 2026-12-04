@@ -1,0 +1,1 @@
+{"func": "func_8038DBA4", "segment": "file058", "model": "pi/qwen4-35b-a3b", "verified": "MATCH", "claimed": "RESULT: MATCH", "checks": 1, "turns": 5, "seconds": 45, "input_tokens": 21947, "output_tokens": 382, "exit": "0", "cost_usd_equiv": 0.0}

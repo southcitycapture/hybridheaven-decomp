@@ -2,7 +2,7 @@
 
 Progress as of 2026-12-04: **99.19% of the code** (15890 of 15938 functions, including duplicates).
 
-**27645 model runs, $9978.26 API-equivalent in total** (local and cloud). Of the **15746 functions now in C**, **7602 were matched by AI workers** (≈ $1.313 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 318 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27646 model runs, $9978.26 API-equivalent in total** (local and cloud). Of the **15746 functions now in C**, **7602 were matched by AI workers** (≈ $1.313 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 318 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -931,5 +931,7 @@ Progress as of 2026-12-04: **99.19% of the code** (15890 of 15938 functions, inc
 | `blastOpusRepair` | blastOpusRepair | opus-5-5 | 251 | 195 | 78% | $165.30 | $0.848 |  |
 | `blastLand29` | blastLand29 | fable-5-2 | 1 | 1 | 100% | $1.54 | $1.538 |  |
 | `unify_loop0558` | unify_loop0558 | unify (no model) | 5 | 1 | 20% | $0.00 | – |  |
+| `pitest` | pitest | pi/qwen4-35b-a3b | 1 | 1 | 100% | $0.00 | – |  |
+| `unify_loop0559` | unify_loop0559 | unify (no model) | 5 | 0 | 0% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.
