@@ -326,8 +326,44 @@ typedef struct func_80135E60_Obj { u8 pad0[0x24]; func_80135E60_Mid *p24; u8 pad
 extern func_80135E60_Obj *D_801BBCD0;
 #define O ((func_80135E60_Obj *)a0)
 
+#undef D_801BBCD0
+#undef O
+#undef func_8012A630
+#undef func_80135DE4_Struct
+#undef func_80135DE4_StructInner
+#undef func_80135E60_Inner
+#undef func_80135E60_Mid
+#undef func_80135E60_Obj
+#define D_801BBCD0 D_801BBCD0__func_80135E60_2a93be5b
+#define func_8012A630 func_8012A630__func_80135E60_2a93be5b
+#define func_80135DE4_Struct func_80135DE4_Struct__func_80135E60_2a93be5b
+#define func_80135DE4_StructInner func_80135DE4_StructInner__func_80135E60_2a93be5b
+#define func_80135E60_Inner func_80135E60_Inner__func_80135E60_2a93be5b
+#define func_80135E60_Mid func_80135E60_Mid__func_80135E60_2a93be5b
+#define func_80135E60_Obj func_80135E60_Obj__func_80135E60_2a93be5b
+typedef struct func_80135DE4_StructInner {
+    u8 pad0[0x14];
+    u32 unk14;
+} func_80135DE4_StructInner;
+typedef struct func_80135DE4_Struct {
+    u8 pad0[0x38];
+    func_80135DE4_StructInner *unk38;
+    u8 pad1[0x54];
+    u16 unk90;
+} func_80135DE4_Struct;
+s32 func_8012A630(func_80135DE4_Struct *arg0, f32 arg1);
+
+typedef struct func_80135E60_Inner { u8 pad0[4]; f32 x; u8 pad8[4]; f32 z; u8 pad10[2]; s16 ang; } func_80135E60_Inner;
+typedef struct func_80135E60_Mid { u8 pad0[0x30]; func_80135E60_Inner *p30; } func_80135E60_Mid;
+typedef struct func_80135E60_Obj { u8 pad0[0x24]; func_80135E60_Mid *p24; u8 pad28[4]; func_80135E60_Inner *p2C; } func_80135E60_Obj;
+extern func_80135E60_Obj *D_801BBCD0;
+#define DPRINT(args) ((void)(args))
+typedef struct func_80135E60_Ofs { f32 x; f32 z; } func_80135E60_Ofs;
+#define O ((func_80135E60_Obj *)a0)
+
 s32 func_80135E60(void *a0, f32 arg1, s32 arg2, s32 arg3) {
-    f32 sp1C[3];
+    func_80135E60_Ofs ofs;
+    f32 s;
     s16 d;
     s32 v;
     f32 n;
@@ -336,10 +372,11 @@ s32 func_80135E60(void *a0, f32 arg1, s32 arg2, s32 arg3) {
     if (func_8012A630(a0, arg1) == 0) {
         return 0;
     }
-    sp1C[0] = func_8001EAD0(O->p24->p30->ang);
+    s = func_8001EAD0(O->p24->p30->ang);
     c = func_8001EB64(O->p24->p30->ang);
     n = -*(f32 *)&arg3;
-    d = func_8001EF38(D_801BBCD0->p2C->x - (sp1C[0] * n + O->p24->p30->x),
+    DPRINT((ofs));
+    d = func_8001EF38(D_801BBCD0->p2C->x - (s * n + O->p24->p30->x),
                       D_801BBCD0->p2C->z - (c * n + O->p24->p30->z)) - O->p24->p30->ang;
     if (d & 0x1000) {
         d = (d & 0x1FFF) - 0x2000;
@@ -360,6 +397,23 @@ s32 func_80135E60(void *a0, f32 arg1, s32 arg2, s32 arg3) {
     }
     return 1;
 }
+#undef DPRINT
+#undef O
+#undef D_801BBCD0
+#undef func_8012A630
+#undef func_80135DE4_Struct
+#undef func_80135DE4_StructInner
+#undef func_80135E60_Inner
+#undef func_80135E60_Mid
+#undef func_80135E60_Obj
+#define D_801BBCD0 D_801BBCD0__func_80135E60
+#define O ((func_80135E60_Obj *)a0)
+#define func_8012A630 func_8012A630__func_80135E60
+#define func_80135DE4_Struct func_80135DE4_Struct__func_80135E60
+#define func_80135DE4_StructInner func_80135DE4_StructInner__func_80135E60
+#define func_80135E60_Inner func_80135E60_Inner__func_80135E60
+#define func_80135E60_Mid func_80135E60_Mid__func_80135E60
+#define func_80135E60_Obj func_80135E60_Obj__func_80135E60
 #undef O
 #undef D_801BBCD0
 #undef func_8012A630

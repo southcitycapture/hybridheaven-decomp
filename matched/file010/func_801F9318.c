@@ -4,6 +4,8 @@ typedef struct func_801F4AA0_Struct {
     s32 unk4;
     s32 unk8;
 } func_801F4AA0_Struct;
+extern s32 B_8012CE9C(s32, s32, func_801F4AA0_Struct, s32);
+extern s32 B_801F3C90(void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern func_801F4AA0_Struct D_80216EE8;
 extern f32 D_8021B028;
 typedef struct func_801F4620_Struct {
@@ -12,7 +14,6 @@ typedef struct func_801F4620_Struct {
     f32 unk8;
 } func_801F4620_Struct;
 #define VEC ((func_801F4620_Struct *)&D_8021B028)
-extern void (*D_80216D10[])(void *, s32);
 void func_800058DC(void *, s32);                    /* extern */
 extern s32 func_80010550();
 extern void func_8013A334(f32 *, s32, void *, s32);
@@ -63,29 +64,22 @@ typedef struct func_801F9318_Sub {
     u16 unk78;
 } func_801F9318_Sub;
 
-extern s32 B_8012CE9C(s32, s32, func_801F4AA0_Struct, s32);
-extern s32 B_801F3C90(void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_801F9318(func_801F9318_Obj *arg0, s32 arg1, s32 arg2, s32 arg3, f32 k) {
+void func_801F9318(func_801F9318_Obj *arg0, s32 arg1) {
     func_801F9318_Sub *temp_s0;
     f32 sp50[3];
     func_801F467C_Struct sp44;
     s8 sp43;
 
-    if (arg2) {
-    }
-    if (arg3) {
-    }
     temp_s0 = arg0->unk5C;
     func_8013A334(sp50, arg1, temp_s0, 6);
     func_801F467C(arg0->unk24->unk2C->unk12, &sp44);
     func_80147768((f32 *)&sp44, 22.0f);
-    k = (0.15f);
-    sp43 = B_801F3C90(arg0, 0x3C23D70A, k,
+    sp43 = B_801F3C90(arg0, 0x3C23D70A, 0.15f,
                       arg0->unk24->unk2C->unk4 + sp44.unk0 + VEC->unk0,
                       arg0->unk24->unk2C->unk8 + 5.0f + sp44.unk4 + VEC->unk4,
                       arg0->unk24->unk2C->unkC + sp44.unk8 + VEC->unk8,
-                      (0.2f), sp50[0], sp50[1], sp50[2], k, 35.0f);
-    if (B_8012CE9C(arg1, (s32)temp_s0, D_80216EE8, 0x14) == 0) {
+                      0.2f, sp50[0], sp50[1], sp50[2], 0.15f, 35.0f);
+    if (B_8012CE9C(arg1, (s32)temp_s0, *(func_801F4AA0_Struct *)&D_80216EE8, 0x14) == 0) {
         func_801FA2E0();
         if ((func_80010550(arg1, temp_s0) != 0) && (sp43 == 1)) {
             temp_s0->unk78 = 1;

@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_801BBBF0[];
 void func_80115C3C(s32 arg0, s32 arg1);
 extern void func_80119F9C(s16 *, s16 *);
@@ -51,7 +52,14 @@ typedef struct func_80115C64_Struct {
 } func_80115C64_Struct;
 
 #define G ((func_80115C64_Struct *)D_801BBBF0)
+/* second view of the same data, used for the translation reads; the (u32) is needed to match */
 #define H ((func_80115C64_Struct *)(u32)D_801BBBF0)
+#define VEC3F_SET(dx, dy, dz, x, y, z) \
+    do {                               \
+        dx = x;                        \
+        dy = y;                        \
+        dz = z;                        \
+    } while (0)
 extern f32 D_80163C0C;
 extern f32 D_80163C10;
 extern f32 D_80163C14;
@@ -66,19 +74,18 @@ void func_80115C64(s32 a0, s32 a1) {
 
     G->pE8->p2C->f24 = G->f29C;
     G->pE8->p2C->f28 = G->f2A0;
-    if (G->b2AD == 0) goto next;
-    if ((u32)G->b2B5 == 1) {
-        func_8011A724(1);
-        func_8011A7FC();
-        goto next;
+    if (G->b2AD != 0) {
+        if (G->b2B5 == 1) {
+            func_8011A724(1);
+            func_8011A7FC();
+        } else if (G->b2B5 == 2) {
+            func_8011AA0C(a0, func_80115C3C, D_80115C64);
+            return;
+        } else {
+            G->b2AD = 0;
+            G->b2B5 = 0;
+        }
     }
-    if ((u32)G->b2B5 == 2) {
-        func_8011AA0C(a0, func_80115C3C, D_80115C64);
-        return;
-    }
-    G->b2AD = 0;
-    G->b2B5 = 0;
-next:
     func_8011A0F0(&sp42);
     if (G->h4 == 0x25) {
         p = G->pE0->p2C;
@@ -97,12 +104,7 @@ next:
     G->pE8->p2C->f44 = H->f304 + G->pE0->p2C->fC;
     func_8011A878(D_80163C0C, D_80163C14);
     p = G->pE0->p2C;
-    D_80163C0C = p->f4;
-    D_80163C10 = p->f8;
-    D_80163C14 = p->fC;
-    /* empty if: extra blocks lower the &D_801BBBF0 web priority so uopt splits it instead of using $s0 */
-    if (p) {
-    }
+    VEC3F_SET(D_80163C0C, D_80163C10, D_80163C14, p->f4, p->f8, p->fC);
     func_80119F9C(&sp46, &sp44);
     p = G->pE8->p2C;
     func_8011A148(sp46, sp44, sp42, &p->f48, &p->f4c, &p->f50);

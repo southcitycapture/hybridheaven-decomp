@@ -240,10 +240,10 @@ void func_8022696C(void);
 void func_8022397C(func_802237EC_P *arg0) {
     struct func_802237B0_Struct *sp34;
     s32 sp30;
-    void *sp28[2];
-    func_802237EC_T *sp20[2];
     func_802237EC_S *s0;
+    void *sp28;
     func_802237EC_T *v;
+    func_802237EC_T *sp20;
 
     sp34 = arg0->unk5C;
     sp30 = arg0->unk68;
@@ -253,21 +253,21 @@ void func_8022397C(func_802237EC_P *arg0) {
         s0 = (func_802237EC_S *)D_801BC3D8;
     }
     if ((s32)arg0 != D_801BBCCC) {
-        sp28[0] = D_801BC03C;
+        sp28 = D_801BC03C;
     } else {
-        sp28[0] = D_801BC3D8;
+        sp28 = D_801BC3D8;
     }
-    sp20[0] = NULL;
+    sp20 = NULL;
     func_8022696C();
     s0->unk324 = arg0->unk1C;
     func_802237B0((void *)arg0, 0);
     if (sp34->unk74 == 2) {
-        sp20[0] = func_80242E58(arg0);
+        sp20 = func_80242E58(arg0);
     }
     v = func_80005670(*(void **)sp34, D_8023E3C4);
     if (v != NULL) {
-        if (sp20[0] != NULL) {
-            sp20[0]->unk2C = v;
+        if (sp20 != NULL) {
+            sp20->unk2C = v;
         }
         D_801BCC21 = 6;
         s0->l31 = 4;
@@ -276,7 +276,7 @@ void func_8022397C(func_802237EC_P *arg0) {
         v->unk90 = sp34;
         v->unk94 = sp30;
         v->unk98 = s0;
-        v->unk9C = sp28[0];
+        v->unk9C = sp28;
         func_800058DC(arg0, func_802208B0);
     }
 }

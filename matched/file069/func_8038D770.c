@@ -1,6 +1,9 @@
-#define func_8038D770 func_8038D770_decl
-#include "context.h"
-#undef func_8038D770
+#include "common.h"
+extern u8 D_801BBBF0[];
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern s32 func_800058DC(s32, void *);
+
 
 typedef struct func_8038D770_StructP {
     u8 pad0[0x30];
@@ -35,64 +38,76 @@ typedef struct func_8038D770_StructA {
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
 } func_8038D770_StructA;
+typedef struct func_8038D770_StructG {
+    u8 pad0[0xDC];
+    void *unkDC;
+    u8 padE0[0xB90 - 0xE0];
+    f32 unkB90;
+    u8 padB94[0x1031 - 0xB94];
+    u8 unk1031;
+} func_8038D770_StructG;
+
+#define gState (*(func_8038D770_StructG *)D_801BBBF0)
+#define CALL_8038D59C(a, b, c) D_8038D59C(a, b, c, D_801BBBF0)
+extern void D_8038D59C(void *, void *, void *, void *);
+
 extern u8 func_8022B3E0[];
 extern s32 func_8022AB58(void *, void *, void *, void *);
-extern void D_8038D59C(void *, void *, void *, void *);
-extern u8 D_8038D770[];
 
 void func_8038D770(func_8038D770_StructA *arg0, void *arg1) {
     func_8038D770_StructP *p;
     func_8038D770_StructP *c;
+    void *owner;
 
-    p = (func_8038D770_StructP *)((D_801BBBF0.unkDC == arg0->unkC) ? D_801BC03C : D_801BC3D8);
-    c = (func_8038D770_StructP *)((D_801BBBF0.unkDC == arg0->unkC) ? D_801BC3D8 : D_801BC03C);
+    p = (func_8038D770_StructP *)((arg0->unkC == (owner = gState.unkDC)) ? D_801BC03C : D_801BC3D8);
+    c = (func_8038D770_StructP *)((owner == arg0->unkC) ? D_801BC3D8 : D_801BC03C);
     if (arg0->unkA8 == 2) {
-        D_8038D59C(arg0, p, c, &D_801BBBF0);
+        CALL_8038D59C(arg0, p, c);
         arg0->unkA8 = 0;
         return;
     }
-    if ((p->u30.c.h30 & 7) || D_801BBBF0.unk1031 == 6) {
+    if ((p->u30.c.h30 & 7) || gState.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
-        arg0->unkB0 = D_8038D770;
+    if (gState.unk1031 == 7) {
+        arg0->unkB0 = func_8038D770;
         func_800058DC((s32)arg0, func_8022B3E0);
         return;
     }
-    if (func_8022AB58(arg0, p, c,&D_801BBBF0) != 0) {
+    if (func_8022AB58(arg0, p, c, D_801BBBF0) != 0) {
         arg0->unk91 = 0;
-        D_8038D59C(arg0, p, c, &D_801BBBF0);
+        CALL_8038D59C(arg0, p, c);
         return;
     }
     if (c->u30.b.bf11 != 0 && !(arg0->unk9A & 8)) {
-        D_8038D59C(arg0, p, c, &D_801BBBF0);
+        CALL_8038D59C(arg0, p, c);
         return;
     }
     if (c->u30.b.bf11 == 0 && (arg0->unk9A & 8)) {
         arg0->unk9A = 0;
-        D_8038D59C(arg0, p, c, &D_801BBBF0);
+        CALL_8038D59C(arg0, p, c);
         return;
     }
-    if (D_801BBBF0.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(p->unkA6 & 4)) {
-        D_8038D59C(arg0, p, c, &D_801BBBF0);
+    if (gState.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(p->unkA6 & 4)) {
+        CALL_8038D59C(arg0, p, c);
         return;
     }
-    if (D_801BBBF0.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
+    if (gState.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
         arg0->unk9A = 0;
-        D_8038D59C(arg0, p, c, &D_801BBBF0);
+        CALL_8038D59C(arg0, p, c);
         return;
     }
     if (p->b31 && !p->b28 && !(arg0->unk9A & 2)) {
-        D_8038D59C(arg0, p, c, &D_801BBBF0);
+        CALL_8038D59C(arg0, p, c);
         return;
     }
     if (p->b31 && p->b28 && !(arg0->unk9A & 4)) {
-        D_8038D59C(arg0, p, c, &D_801BBBF0);
+        CALL_8038D59C(arg0, p, c);
         return;
     }
     if (!p->b31 && (arg0->unk9A & 6)) {
         arg0->unk9A = 0;
-        D_8038D59C(arg0, p, c, &D_801BBBF0);
+        CALL_8038D59C(arg0, p, c);
     }
 }

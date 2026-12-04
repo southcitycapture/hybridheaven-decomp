@@ -270,7 +270,13 @@ def context_dependencies(seg, cfile, name, snippet, sc, i, context=None):
         for n, line in source.decl_line.items(): decls.setdefault(n, line)
         for n, head in source.file_defs.items(): decls.setdefault(n, "extern " + head)
         macros = {}
-        for j, line in enumerate(source.lines):
+        # A registry snippet's own macros (`#define arg0 ((T *)a0)`) are closed after it, in src (body_for) and in
+        # context.h (render close_macros): they were never in force for another function (12-04: file011
+        # func_8022F248's parameters became func_80230728's `arg0` macro in every context- variant). The file's
+        # own macros are either in force at the snippet's place already or were closed by their owner (file017
+        # func_80250F04: a later neighbour's `#define g ((T *)D_X)` was copied in and broke its declarations).
+        # Only a worker's context.h snapshot can carry a macro the attempt relied on.
+        for j, line in enumerate(source.lines if context is not None else ()):
             m = re.match(r"^#define\s+(\w+)\b", line)
             if m and not ALIAS_DEF.match(line): macros[m.group(1)] = (line, (k, j))
             m = ALIAS_UNDEF.match(line)
@@ -295,6 +301,20 @@ def context_dependencies(seg, cfile, name, snippet, sc, i, context=None):
         available.add(n)
         if block not in out: out.append(block)
     for n in sorted(set(re.findall(r"\b[A-Za-z_]\w*\b", snippet))): need(n)
+    # A tag the snippet defines (`struct X { .. };`) and also uses as a typedef name (`X *arg0`) relied on context.h's
+    # typedef of that name: tags and typedef names are separate namespaces, so defining the tag does not supply it
+    # (12-04, file008 func_8011913C: context.h's `typedef struct X X;` was not imported, and the snippet's `X *arg0`
+    # became a Syntax Error in every frozen-file variant). Bring the typedef as a forward declaration of the snippet's
+    # own tag, never the context's body.
+    if context is not None:
+        plain = re.sub(r"/\*.*?\*/|//[^\n]*", " ", snippet, flags=re.S)
+        own_typedefs = {x for l in plain.splitlines() for g in S.TYPEDEF.findall(l) for x in g if x}
+        ctx_typedefs = {x for source in sources for l in source.lines for g in S.TYPEDEF.findall(l) for x in g if x}
+        for kind, tag in re.findall(r"\b(struct|union)\s+([A-Za-z_]\w*)\s*\{", plain):
+            if tag in own_typedefs or tag not in ctx_typedefs or tag in sc.declared_at[i]: continue
+            if re.search(r"\b%s\b" % re.escape(tag), re.sub(r"\b(?:struct|union|enum)\s+%s\b" % re.escape(tag), " ", plain)):
+                line = "typedef %s %s %s;" % (kind, tag, tag)
+                if line not in out: out.insert(0, line)
     deps = "\n".join(out)
     if not deps: return snippet
     include = '#include "context.h"'
@@ -335,14 +355,44 @@ def drop_standins(snippet, name):
         out.append(lines[k]); k += 1
     return "\n".join(out) + ("\n" if snippet.endswith("\n") else "")
 
+ALIAS_USE = re.compile(r"\b([A-Za-z_]\w*?)__(?:func_[0-9A-F]{8}(?:_[0-9a-f]{8})?(?:_new)*|merge_frozen|unit)\b")
+
+def without_leaked_aliases(snippet):
+    """`snippet` with render's private alias names (`T__func_X`, srcbuild.render / body_for) that it uses without
+    declaring them replaced by the real name. A worker's context.h can carry a neighbour's private alias (the frozen file
+    defines `func_801F63E0_Struct3` under `#define .. __func_801F60D8`), and an attempt that casts to that spelling
+    names a type that exists in no unit it is put into (12-04: file010 func_801F8C50, a Syntax Error in every
+    variant). An alias the snippet declares itself (`extern T *D_X__func_Y;`, a typed view at D_X's address) stays."""
+    t = re.sub(r"/\*.*?\*/", " ", snippet, flags=re.S)
+    declared, depth = set(), 0
+    for l in t.splitlines():
+        n = S.decl_name(l, depth) or (S.DEFN.match(l).group(1) if depth == 0 and S.DEFN.match(l) else None)
+        if n: declared.add(n)
+        if depth == 0:
+            declared.update(TAG_DEF.findall(l))
+            declared.update(x for x in S.TYPEDEF.findall(l) for x in x if x)
+            m = DATA_DEF.match(l)
+            if m: declared.add(m.group(1))
+        depth += l.count("{") - l.count("}")
+        if depth == 0:
+            m = S.TYPEDEF.search(l)
+            if m: declared.add(m.group(1) or m.group(2))
+        for m in re.finditer(r"^\s*#\s*define\s+(\w+)", l): declared.add(m.group(1))
+    leaked = {m.group(0): m.group(1) for m in ALIAS_USE.finditer(t) if m.group(0) not in declared}
+    if not leaked: return snippet
+    return ALIAS_USE.sub(lambda m: leaked.get(m.group(0), m.group(0)), snippet)
+
 def read_attempt(seg, name, path):
     """Freeze the worker's used context declarations into its snippet before its neighbours change."""
-    original = drop_standins(open(path).read(), name)
+    original = without_leaked_aliases(drop_standins(open(path).read(), name))
     snippet = normalize(original)
     parent = os.path.dirname(path)
     if os.path.basename(parent) == '.attempts': parent = os.path.dirname(parent)
     context = os.path.join(parent, "context.h")
-    if os.path.exists(context):
+    # An attempt that never includes context.h compiled (and matched) with nothing from it in force: importing the
+    # snapshot's declarations for names it uses can only change it (12-04, file011 func_8022F248: an old context.h left
+    # a neighbour's `#define arg0 ((T *)a0)` open, and its parameters `arg0`/`arg1` became that macro)
+    if os.path.exists(context) and '#include "context.h"' in original:
         snapshot = open(context).read()
         before, _, after = original.partition('#include "context.h"')
         # A worker can intentionally expose a hidden declaration under its new
@@ -385,6 +435,10 @@ def body_for(seg, cfile, name, snippet, sc, i, alias, literals=True):
     # Do not recreate those same migrated constants when replacing an ASM entry.
     source = '\n'.join(sc.lines)
     c_owned = set(re.findall(r'(?m)^static const \w+ ((?:D|jtbl)_[0-9A-F]{8})__rodata\[\] =', source))
+    # readonly objects the unit already defines in C at file scope (`const u8 D_X[0x38] = "...";`, the converted
+    # diagnostics strings): staging them again from the asm twin defined them twice (12-04, file017 func_80257F34:
+    # `symbol "D_8025DCE0" defined twice` in every named variant)
+    c_owned.update(re.findall(r'(?m)^(?:static\s+)?const\s+[\w\s\*]*?\b((?:D|jtbl)_[0-9A-F]{8})\s*(?:\[[^\]]*\]\s*)*=', source))
     # Frozen text units can own interleaved readonly objects as explicit byte
     # storage. Migrated labels anywhere in that range already have storage too.
     owned_bytes = re.search(r'(?m)^static const unsigned char rodata_%s\[\] = \{([^}]+)\}' % re.escape(cfile), source)
@@ -516,7 +570,10 @@ def verify(seg, cfile, text, names, td):
     text = ensure_unit(seg, cfile, text)
     obj, err = S.compile_file(text, td)
     if obj is None:
-        errs = re.findall(r"Error: \S+ (line \d+: .*)", err) or re.findall(r"line \d+: .*", err)
+        # cfe's errors (`Error: f.c, line N: ...`), else as/asm-processor's (`Error: symbol "D_X" defined twice`), else
+        # anything with a line number (a Warning 709 was reported as the failure while as1's error went unseen)
+        errs = (re.findall(r"Error: \S+ (line \d+: .*)", err) or re.findall(r"(?m)^Error: (.*)", err)
+                or re.findall(r"line \d+: .*", err))
         return False, "compile error: " + (" | ".join(m.strip() for m in errs[:3]) or err.strip()[-300:])[:300]
     with open(obj, 'rb') as fh:
         elf = ELFFile(fh)
@@ -726,6 +783,12 @@ def insert_variants(seg, cfile, text, name, snippet, _file_alias=False):
                 annotated = _annotate(seg, cfile, owned)
                 if annotated is not None:
                     yield 'placed-owned-literal-body', annotated
+        # A function already in C whose new text keeps every file-scope declaration it shares with the old one: swap
+        # its definition alone (an honest repair of a trick recipe changes only the body). The frozen file's own
+        # declarations, readonly twins and literal placement then stay exactly as verified (12-04: file015
+        # func_80248190's honest body matched in place, but every re-insertion moved its late literal).
+        swapped = body_swap(lines0, name, snippet)
+        if swapped is not None: yield 'body-swap', swapped
         # Rechecking/replacing an existing C function must use its frozen neighbours too, not a registry re-render.
         for i, l in enumerate(lines0):
             m = S.DEFN.match(l) or S.KR_DEFN.match(l)
@@ -823,6 +886,50 @@ def insert_variants(seg, cfile, text, name, snippet, _file_alias=False):
         for tag, real in real_earlier_refs(text, name, snippet, locate(text.splitlines(), seg, cfile, name)):
             for how, cand in insert_variants(seg, cfile, real, name, snippet, _file_alias=True):
                 yield tag + "-" + how, cand
+
+def _definition_span(lines, name):
+    """(first, last) line of NAME's definition in `lines` (ANSI or K&R header through the closing brace), or None."""
+    for i, l in enumerate(lines):
+        m = S.DEFN.match(l) or S.KR_DEFN.match(l)
+        if not m or m.group(1) != name: continue
+        depth, opened = 0, False
+        for j in range(i, len(lines)):
+            depth += lines[j].count("{") - lines[j].count("}"); opened |= "{" in lines[j]
+            if opened and depth == 0: return i, j
+        return None
+    return None
+
+def body_swap(lines, name, snippet):
+    """The file text with NAME's existing C definition replaced by the snippet's, when every file-scope line of the
+    snippet (declarations, types, macros) is already in force where the definition stands, word for word, or is an
+    extern of a name the file does not declare yet (added right before it). None when that does not hold: then the
+    snippet's declarations differ from the file's and the full insertion variants must reconcile them."""
+    old, new = _definition_span(lines, name), _definition_span(snippet.splitlines(), name)
+    if old is None or new is None: return None
+    sn = snippet.splitlines()
+    before = "\n".join(lines[:old[0]])
+    have = {_norm_decl(l) for l in lines[:old[0]]}
+    sc = Scan(before + "\n")
+    # a type definition must be one the file has, whole (the same name with other members is another type)
+    norm_block = lambda ls: " ".join(_norm_decl(x) for x in ls)
+    file_blocks = {norm_block(sc.lines[st:en + 1]) for st, en, _ in sc.types}
+    in_block = set()
+    for st, en, _ in Scan(snippet).types:
+        if norm_block(sn[st:en + 1]) not in file_blocks: return None
+        in_block.update(range(st, en + 1))
+    extra, depth, k = [], 0, 0
+    while k < len(sn):
+        if new[0] <= k <= new[1]: k = new[1] + 1; continue
+        if k in in_block: k += 1; continue
+        l = sn[k]; k += 1
+        if not l.strip() or l.lstrip().startswith("#include") or l.lstrip().startswith("//"): continue
+        if l.lstrip().startswith("/*") and l.rstrip().endswith("*/"): continue
+        if _norm_decl(l) in have: continue
+        n = S.decl_name(l, 0)
+        if n and l.lstrip().startswith("extern") and n not in sc.declared_at[-1]:
+            extra.append(l); continue
+        return None
+    return "\n".join(lines[:old[0]] + extra + sn[new[0]:new[1] + 1] + lines[old[1] + 1:]) + "\n"
 
 def adopt_storage(text, block, lines):
     """A frozen unit's text with its storage block (`lines`: bss_layout/data_layout.storage_lines(block)) right after
@@ -1047,12 +1154,22 @@ def _insert_variants(seg, cfile, lines0, name, snippet, loc0, literals=True):
             if m: active.pop(m.group(1), None)
         own = set(Scan(snippet).decl_text) | set(re.findall(r"(?m)^#define\s+(\w+)", snippet))
         masked = sorted(own & set(active))
+        # An object-like macro an earlier neighbour left open in the frozen file (`#define g ((T *)D_X)`, never
+        # #undef'd) that the snippet uses as a plain name (a member `g`): the snippet never saw it (its context.h
+        # closes neighbours' macros, and read_attempt copies any macro it did rely on into it). 12-04: file017
+        # func_80250F04's struct member `g` became a Syntax Error in every variant.
+        words = set(re.findall(r"\b[A-Za-z_]\w*\b", re.sub(r"/\*.*?\*/", " ", snippet, flags=re.S)))
+        leaked = sorted(n for n in (words & set(active)) - own
+                        if not ALIAS_DEF.match(active[n]) and re.match(r"^\s*#\s*define\s+\w+\s", active[n]))
         for alias in ("isolate", "isolate-own", False, True, "shield"):
             body, priv = body_for(seg, cfile, name, snippet, sc, i, alias, literals)
             if tuple(sorted(priv)) in seen: continue
             seen.add(tuple(sorted(priv)))
-            body = ["#undef %s" % n for n in masked] + body + [active[n] for n in masked]
-            yield (alias if alias in ("isolate", "isolate-own", "shield") else "alias" if alias else "plain") + tag, "\n".join(lines[:i] + pre + body + post + lines[i + 1:]) + "\n"
+            hide = masked + [n for n in leaked if n not in masked]
+            for extra in ([masked, hide] if leaked else [masked]):
+                body2 = ["#undef %s" % n for n in extra] + body + [active[n] for n in extra]
+                yield (alias if alias in ("isolate", "isolate-own", "shield") else "alias" if alias else "plain") + tag + (
+                    "+unmacro" if extra is not masked else ""), "\n".join(lines[:i] + pre + body2 + post + lines[i + 1:]) + "\n"
         # the snippet's declarations at the top (a name it uses may only be declared further down the file)
         body, priv = body_for(seg, cfile, name, snippet, sc, 0, False, literals)
         decls, rest = hoist_split(body, sc.declared_at[i], priv, name)

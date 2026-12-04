@@ -297,6 +297,75 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern u8 D_80387BC4[];
 
+#undef func_803709D0_StructGlobal
+#undef func_803709D0_StructObj
+#define D_801BBBF0 D_801BBBF0__func_803711E8_1a0ed2d8
+#define func_8001EAD0 func_8001EAD0__func_803711E8_1a0ed2d8
+#define func_8001EB64 func_8001EB64__func_803711E8_1a0ed2d8
+#define func_803709D0_StructGlobal func_803709D0_StructGlobal__func_803711E8_1a0ed2d8
+#define func_803709D0_StructObj func_803709D0_StructObj__func_803711E8_1a0ed2d8
+#define func_803711E8_StructAngle func_803711E8_StructAngle__func_803711E8_1a0ed2d8
+#define func_803711E8_StructGlobal func_803711E8_StructGlobal__func_803711E8_1a0ed2d8
+#define func_803711E8_StructPlayer func_803711E8_StructPlayer__func_803711E8_1a0ed2d8
+#define func_803711E8_StructSource func_803711E8_StructSource__func_803711E8_1a0ed2d8
+#define func_803711E8_StructState func_803711E8_StructState__func_803711E8_1a0ed2d8
+#define func_803711E8_StructVec func_803711E8_StructVec__func_803711E8_1a0ed2d8
+typedef struct func_803709D0_StructGlobal {
+    u8 pad[0xDC];
+    s32 unkDC;
+    u8 padE0[0x1038 - 0xE0];
+    f32 unk1038;
+    f32 unk103C;
+    f32 unk1040;
+} func_803709D0_StructGlobal;
+extern func_803709D0_StructGlobal D_801BBBF0;
+extern f32 func_8001EAD0(s32);
+extern f32 func_8001EB64(s32);
+typedef struct func_803709D0_StructObj {
+    u8 pad[0x68];
+    void *unk68;
+    f32 unk6C;
+    f32 unk70;
+    f32 unk74;
+    u8 unk78;
+    u8 unk79;
+    u8 unk7A;
+    u8 unk7B;
+    f32 unk7C;
+    f32 unk80;
+    f32 unk84;
+    f32 unk88;
+} func_803709D0_StructObj;
+
+
+typedef struct func_803711E8_StructPlayer {
+    u8 pad[0x5C];
+    void *unk5C;
+} func_803711E8_StructPlayer;
+typedef struct func_803711E8_StructGlobal {
+    u8 pad[0xDC];
+    func_803711E8_StructPlayer *unkDC;
+    u8 padE0[0xC];
+    func_803711E8_StructPlayer *unkEC;
+} func_803711E8_StructGlobal;
+typedef struct func_803711E8_StructState {
+    u8 pad[0x38];
+    u32 : 3;
+    u32 flag : 1;
+} func_803711E8_StructState;
+typedef struct func_803711E8_StructAngle {
+    u8 pad[0x12];
+    s16 unk12;
+} func_803711E8_StructAngle;
+typedef struct func_803711E8_StructSource {
+    u8 pad[0x2C];
+    func_803711E8_StructAngle *unk2C;
+} func_803711E8_StructSource;
+typedef struct func_803711E8_StructVec { f32 x, y, z; } func_803711E8_StructVec;
+#ifndef DPRINT
+#define DPRINT(args) ((void)(args))
+#endif
+
 void func_803711E8(void *arg0, void *arg1, u8 arg2) {
     func_803711E8_StructPlayer *other;
     s32 state;
@@ -313,6 +382,7 @@ void func_803711E8(void *arg0, void *arg1, u8 arg2) {
         other = ((func_803711E8_StructGlobal *)&D_801BBBF0)->unkEC;
     state = ((func_803711E8_StructPlayer *)D_801BBBF0.unkDC == arg0) ? (s32)D_801BC03C : (s32)D_801BC3D8;
     defaultState = ((func_803711E8_StructPlayer *)D_801BBBF0.unkDC != arg0) ? (func_803711E8_StructState *)D_801BC03C : (func_803711E8_StructState *)D_801BC3D8;
+    DPRINT((defaultState));
     player5C = ((func_803711E8_StructPlayer *)arg0)->unk5C;
     other5C = other->unk5C;
     switch (arg2) {
@@ -365,6 +435,20 @@ void func_803711E8(void *arg0, void *arg1, u8 arg2) {
         result->unk84 = direction.z;
     }
 }
+#undef DPRINT
+#undef D_801BBBF0
+#undef func_8001EAD0
+#undef func_8001EB64
+#undef func_803709D0_StructGlobal
+#undef func_803709D0_StructObj
+#undef func_803711E8_StructAngle
+#undef func_803711E8_StructGlobal
+#undef func_803711E8_StructPlayer
+#undef func_803711E8_StructSource
+#undef func_803711E8_StructState
+#undef func_803711E8_StructVec
+#define func_803709D0_StructGlobal func_803709D0_StructGlobal__func_803711E8
+#define func_803709D0_StructObj func_803709D0_StructObj__func_803711E8
 #undef func_803709D0_StructGlobal
 #undef func_803709D0_StructObj
 

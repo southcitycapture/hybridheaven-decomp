@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801BBBF0[];
+extern struct func_8038BDC0_Glob D_801BBBF0;
 extern s32 D_8038D8EC;
 extern s32 D_8038D8F0;
 extern s32 D_8038DB48;

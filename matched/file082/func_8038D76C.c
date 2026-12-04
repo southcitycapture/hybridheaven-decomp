@@ -1,6 +1,10 @@
-#define func_8038D76C func_8038D76C_ctx
-#include "context.h"
-#undef func_8038D76C
+#include "common.h"
+extern u8 D_801BBBF0[];
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern s32 func_800058DC(s32, void *);
+void func_8038D5F8(void *arg0, void *arg1, void *arg2);
+
 
 struct func_8038D76C_StructObj {
     u8 pad0[0x0C];
@@ -26,9 +30,18 @@ struct func_8038D76C_StructB {
     s32 unk30;
 };
 
+struct func_8038D76C_StructG {
+    u8 pad0[0xDC];
+    void *unkDC;
+    u8 padE0[0xB90 - 0xE0];
+    f32 unkB90;
+    u8 padB94[0x1031 - 0xB94];
+    u8 unk1031;
+};
+
+#define G (*(struct func_8038D76C_StructG *)D_801BBBF0)
 extern s32 func_8022AB58(void *, void *, void *);
-extern u8 func_8022B3E0[];
-extern u8 D_8038D76C[];
+extern void func_8022B3E0();
 
 void func_8038D76C(struct func_8038D76C_StructObj *arg0, void *arg1) {
     struct func_8038D76C_StructA *var_a1;
@@ -36,28 +49,21 @@ void func_8038D76C(struct func_8038D76C_StructObj *arg0, void *arg1) {
     s16 temp_v0;
     s16 temp_v0_2;
     u32 temp_v0_3;
+    void *owner;
 
-    if (D_801BBBF0.unkDC == arg0->unkC) {
-        var_a1 = (struct func_8038D76C_StructA *) D_801BC03C;
-    } else {
-        var_a1 = (struct func_8038D76C_StructA *) D_801BC3D8;
-    }
-    if (D_801BBBF0.unkDC == arg0->unkC) {
-        var_a2 = (struct func_8038D76C_StructB *) D_801BC3D8;
-    } else {
-        var_a2 = (struct func_8038D76C_StructB *) D_801BC03C;
-    }
+    var_a1 = (struct func_8038D76C_StructA *) ((arg0->unkC == (owner = G.unkDC)) ? D_801BC03C : D_801BC3D8);
+    var_a2 = (struct func_8038D76C_StructB *) ((owner == arg0->unkC) ? D_801BC3D8 : D_801BC03C);
     if (arg0->unkA8 == 2) {
         func_8038D5F8(arg0, var_a1, var_a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((var_a1->unk30 & 7) || (D_801BBBF0.unk1031 == 6)) {
+    if ((var_a1->unk30 & 7) || (G.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0.unk1031 == 7) {
-        arg0->unkB0 = D_8038D76C;
+    if (G.unk1031 == 7) {
+        arg0->unkB0 = func_8038D76C;
         func_800058DC((s32) arg0, func_8022B3E0);
         return;
     }
@@ -66,7 +72,7 @@ void func_8038D76C(struct func_8038D76C_StructObj *arg0, void *arg1) {
         func_8038D5F8(arg0, var_a1, var_a2);
         return;
     }
-    if (D_801BBBF0.unkB90 > 25.0f) {
+    if (G.unkB90 > 25.0f) {
         temp_v0 = arg0->unk9A;
         if ((temp_v0 == 0) && (arg0->unk98 != 0)) {
             arg0->unk9A = (s16) (temp_v0 | 0x100);
@@ -74,7 +80,7 @@ void func_8038D76C(struct func_8038D76C_StructObj *arg0, void *arg1) {
             return;
         }
     }
-    if (D_801BBBF0.unkB90 <= 20.0f) {
+    if (G.unkB90 <= 20.0f) {
         temp_v0_2 = arg0->unk9A;
         if (temp_v0_2 & 0x100) {
             arg0->unk9A = (s16) (temp_v0_2 ^ 0x100);

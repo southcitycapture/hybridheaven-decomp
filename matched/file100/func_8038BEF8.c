@@ -1,7 +1,7 @@
 #include "common.h"
 
 static const f64 func_8038BEF8_scale[] = {1000000.0};
-extern u8 D_801BBBF0[];
+extern struct func_8038BDC0_Glob D_801BBBF0;
 
 struct func_8038BEF8_Struct {
     u8 pad[0x30];

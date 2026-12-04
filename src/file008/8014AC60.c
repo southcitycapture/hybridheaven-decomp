@@ -1205,7 +1205,8 @@ u16 func_8014BC78(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
                     break;
                 }
                 i += 16;
-            } while ((p = ((func_8014BC78_Elem *)((u8 *)*query.table + i)) )->r != 0.0f);
+                p = (func_8014BC78_Elem *)((u8 *)*query.table + i);
+            } while (p->r != 0.0f);
         } else {
             k = query.entry->idx1;
             query.table = &D_80181F94[k];
@@ -1237,7 +1238,8 @@ u16 func_8014BC78(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
                     break;
                 }
                 i += 16;
-            } while ((p = ((func_8014BC78_Elem *)((u8 *)*query.table + i)) )->r != 0.0f);
+                p = (func_8014BC78_Elem *)((u8 *)*query.table + i);
+            } while (p->r != 0.0f);
         }
     }
     return ret;

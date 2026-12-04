@@ -512,14 +512,136 @@ extern void func_80010550(s32, void *);
 extern void func_8013A28C(s32, func_8037C8F8_StructArg);
 extern void func_80011140(s32, void *, func_8037C8F8_StructArg, s32);
 
+#undef ACT
+#undef D_801BBBF0
+#undef D_80216B90
+#undef GLB
+#undef POS
+#undef SUB
+#undef func_80011140
+#define D_801BBBF0 D_801BBBF0__func_8037C8F8_fb172e5a
+#define D_80216B90 D_80216B90__func_8037C8F8_fb172e5a
+#define D_80388BAC D_80388BAC__func_8037C8F8_fb172e5a
+#define D_80388BB8 D_80388BB8__func_8037C8F8_fb172e5a
+#define func_80011140 func_80011140__func_8037C8F8_fb172e5a
+#define func_8013A28C func_8013A28C__func_8037C8F8_fb172e5a
+#define func_8037BE10_StructGlob func_8037BE10_StructGlob__func_8037C8F8_fb172e5a
+#define func_8037C8F8_StructActor func_8037C8F8_StructActor__func_8037C8F8_fb172e5a
+#define func_8037C8F8_StructArg func_8037C8F8_StructArg__func_8037C8F8_fb172e5a
+#define func_8037C8F8_StructGlob func_8037C8F8_StructGlob__func_8037C8F8_fb172e5a
+#define func_8037C8F8_StructInner func_8037C8F8_StructInner__func_8037C8F8_fb172e5a
+#define func_8037C8F8_StructObj func_8037C8F8_StructObj__func_8037C8F8_fb172e5a
+#define func_8037C8F8_StructPos func_8037C8F8_StructPos__func_8037C8F8_fb172e5a
+#define func_8037C8F8_StructSub func_8037C8F8_StructSub__func_8037C8F8_fb172e5a
+#define func_8037C8F8_StructTarget func_8037C8F8_StructTarget__func_8037C8F8_fb172e5a
+#define func_8037D1DC_Arg func_8037D1DC_Arg__func_8037C8F8_fb172e5a
+#define func_8037D1DC_E0 func_8037D1DC_E0__func_8037C8F8_fb172e5a
+#define func_8037D1DC_E0S func_8037D1DC_E0S__func_8037C8F8_fb172e5a
+#define ACT ((func_8037C8F8_StructActor *)arg0)
+#define GLB ((func_8037C8F8_StructGlob *)&D_801BBBF0)
+#define POS (GLB->obj->unk2C)
+#define SUB ((func_8037C8F8_StructSub *)((u8 *)arg2 + 0x1C))
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[0x2];
+    s16 unk12;
+} func_8037D1DC_E0S;
+typedef struct {
+    u8 pad0[0x2C];
+    func_8037D1DC_E0S *unk2C;
+} func_8037D1DC_E0;
+typedef struct func_8037BE10_StructGlob {
+    u8 pad[0xE0]; func_8037D1DC_E0 *obj;
+    u8 padE4[0x230-0xE4]; u8 flag; u8 pad231; s16 angle;
+    u8 pad234[0x35A-0x234]; u8 type;
+    u8 pad35B[0xEE4-0x35B]; f32 x,y,z; u16 flags;
+    u8 padEF2[3]; u8 mode; u8 padEF6[2]; s32 active; s32 state;
+} func_8037BE10_StructGlob;
+extern func_8037BE10_StructGlob D_801BBBF0;
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} func_8037C8F8_StructArg;
+extern func_8037C8F8_StructArg D_80216B90;
+extern void func_80011140(s32, void *, func_8037C8F8_StructArg, s32);
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} func_8037D1DC_Arg;
+extern void func_8013A28C(s32, func_8037D1DC_Arg);
+
+
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[0x2];
+    s16 unk12;
+} func_8037C8F8_StructPos;
+typedef struct {
+    u8 pad0[0x2C];
+    func_8037C8F8_StructPos *unk2C;
+} func_8037C8F8_StructObj;
+
+typedef struct func_8037C8F8_StructActor {
+    u8 pad0[0x2C];
+    u32 flags;
+    u8 pad30[0x10];
+    f32 vx, vy, vz;
+    u8 pad4C[8];
+    s32 mode;
+} func_8037C8F8_StructActor;
+typedef struct func_8037C8F8_StructInner {
+    u8 pad0[0x30];
+    func_8037C8F8_StructPos *pos;
+} func_8037C8F8_StructInner;
+typedef struct func_8037C8F8_StructTarget {
+    u8 pad0[0x24];
+    func_8037C8F8_StructInner *inner;
+} func_8037C8F8_StructTarget;
+typedef struct func_8037C8F8_StructGlob {
+    u8 pad0[0x24];
+    func_8037C8F8_StructTarget *active;
+    u8 pad28[0xB8];
+    func_8037C8F8_StructObj *obj;
+    u8 padE4[0xB4];
+    f32 gx, gy, gz;
+    u8 pad1A4[0xEF0 - 0x1A4];
+    u16 flags;
+    u8 padEF2[3];
+    u8 state;
+    u8 padEF6[2];
+    func_8037C8F8_StructTarget *target;
+    s32 mode;
+} func_8037C8F8_StructGlob;
+typedef struct func_8037C8F8_StructSub {
+    s32 unk0;
+    u16 unk4;
+    s16 unk6;
+    f32 unk8;
+} func_8037C8F8_StructSub;
+
+#define GLB ((func_8037C8F8_StructGlob *)&D_801BBBF0)
+#define POS (GLB->obj->unk2C)
+#define ACT ((func_8037C8F8_StructActor *)arg0)
+#define SUB ((func_8037C8F8_StructSub *)((u8 *)arg2 + 0x1C))
+extern func_8037D1DC_Arg D_80388BAC;
+extern func_8037D1DC_Arg D_80388BB8;
+
 void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
 {
-    f32 g1;
+    f32 dist;
     f32 savedZ, savedY, savedX;
-    f32 g2, g3, g4;
+    f32 tx, tz, distSq;
     f32 dx, dz;
     s32 result;
-    s16 cur, des, diff, angle;
+    s16 des, diff, angle;
     func_8037C8F8_StructSub *sub;
 
     sub = (func_8037C8F8_StructSub *)((u8 *)arg2 + 0x1C);
@@ -535,13 +657,17 @@ void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
         sub->unk0 = 0x168003E;
         sub->unk4 = 0;
         sub->unk6 = 0x1100;
-        func_8013A28C(arg1, *(func_8037C8F8_StructArg *)sub);
+        func_8013A28C(arg1, *(func_8037D1DC_Arg *)sub);
         ACT->flags &= ~0x80;
         ACT->flags |= 0x40;
         GLB->gx = GLB->target->inner->pos->unk4;
         GLB->gz = GLB->target->inner->pos->unkC;
         POS->unk12 = func_8001EF38(GLB->gx - POS->unk4, GLB->gz - POS->unkC);
-        D_80388A74 = func_8002FC20((GLB->gx - POS->unk4) * (GLB->gx - POS->unk4) + (GLB->gz - POS->unkC) * (GLB->gz - POS->unkC));
+        tx = GLB->gx - POS->unk4;
+        tz = GLB->gz - POS->unkC;
+        distSq = tx * tx + tz * tz;
+        dist = func_8002FC20(distSq);
+        D_80388A74 = dist;
         ACT->vx = func_8001EAD0(POS->unk12) * D_80388A74 / 30.0;
         ACT->vz = func_8001EB64(POS->unk12) * D_80388A74 / 30.0;
         ACT->mode = 1;
@@ -610,7 +736,7 @@ void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
         sub->unk4 = 0;
         sub->unk6 = 0x1100;
         sub->unk8 = 1.0f;
-        func_8013A28C(arg1, *(func_8037C8F8_StructArg *)sub);
+        func_8013A28C(arg1, *(func_8037D1DC_Arg *)sub);
         ACT->flags &= ~0x80;
         POS->unk12 = GLB->target->inner->pos->unk12;
         ACT->vy = 0.0f;
@@ -649,6 +775,35 @@ void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
         func_800058DC((s32)arg0, func_801E5010);
     }
 }
+#undef ACT
+#undef GLB
+#undef POS
+#undef SUB
+#undef D_801BBBF0
+#undef D_80216B90
+#undef D_80388BAC
+#undef D_80388BB8
+#undef func_80011140
+#undef func_8013A28C
+#undef func_8037BE10_StructGlob
+#undef func_8037C8F8_StructActor
+#undef func_8037C8F8_StructArg
+#undef func_8037C8F8_StructGlob
+#undef func_8037C8F8_StructInner
+#undef func_8037C8F8_StructObj
+#undef func_8037C8F8_StructPos
+#undef func_8037C8F8_StructSub
+#undef func_8037C8F8_StructTarget
+#undef func_8037D1DC_Arg
+#undef func_8037D1DC_E0
+#undef func_8037D1DC_E0S
+#define ACT ((func_8037C8F8_StructActor *)arg0)
+#define D_801BBBF0 D_801BBBF0__func_8037C8F8
+#define D_80216B90 D_80216B90__func_8037C8F8
+#define GLB ((func_8037C8F8_StructGlob *)&D_801BBBF0)
+#define POS (GLB->obj->unk2C)
+#define SUB ((func_8037C8F8_StructSub *)((u8 *)arg2 + 0x1C))
+#define func_80011140 func_80011140__func_8037C8F8
 #undef D_801BBBF0
 #undef D_80216B90
 #undef func_80011140

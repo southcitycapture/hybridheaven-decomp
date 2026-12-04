@@ -1,5 +1,46 @@
 #include "common.h"
-#include "common.h"
+extern s32 D_80010550(s32, void *);
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[0x2];
+    s16 unk12;
+} func_8037D1DC_E0S;
+typedef struct {
+    u8 pad0[0x2C];
+    func_8037D1DC_E0S *unk2C;
+} func_8037D1DC_E0;
+typedef struct func_8037BE10_StructGlob {
+    u8 pad[0xE0]; func_8037D1DC_E0 *obj;
+    u8 padE4[0x230-0xE4]; u8 flag; u8 pad231; s16 angle;
+    u8 pad234[0x35A-0x234]; u8 type;
+    u8 pad35B[0xEE4-0x35B]; f32 x,y,z; u16 flags;
+    u8 padEF2[3]; u8 mode; u8 padEF6[2]; s32 active; s32 state;
+} func_8037BE10_StructGlob;
+extern func_8037BE10_StructGlob D_801BBBF0;
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} func_8037C8F8_StructArg;
+extern func_8037C8F8_StructArg D_80216B90;
+extern s16 D_80388A70;
+extern void func_800058DC(s32, void (*)(void));
+extern void func_80010550(s32, void *);
+extern void func_80011140(s32, void *, func_8037C8F8_StructArg, s32);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+extern s16 func_8001EF38(f32, f32);
+extern f32 func_8002FC20(f32);
+typedef struct {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+} func_8037D1DC_Arg;
+extern void func_8013A28C(s32, func_8037D1DC_Arg);
+
 
 typedef struct {
     u8 pad0[0x4];
@@ -13,11 +54,6 @@ typedef struct {
     u8 pad0[0x2C];
     func_8037C8F8_StructPos *unk2C;
 } func_8037C8F8_StructObj;
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-} func_8037C8F8_StructArg;
 
 typedef struct func_8037C8F8_StructActor {
     u8 pad0[0x2C];
@@ -61,32 +97,20 @@ typedef struct func_8037C8F8_StructSub {
 #define POS (GLB->obj->unk2C)
 #define ACT ((func_8037C8F8_StructActor *)arg0)
 #define SUB ((func_8037C8F8_StructSub *)((u8 *)arg2 + 0x1C))
-extern func_8037C8F8_StructArg D_80388BAC;
-extern func_8037C8F8_StructArg D_80388BB8;
-extern func_8037C8F8_StructArg D_80216B90;
-extern func_8037C8F8_StructGlob D_801BBBF0;
+extern func_8037D1DC_Arg D_80388BAC;
+extern func_8037D1DC_Arg D_80388BB8;
 extern f32 D_80388A74;
-extern s16 D_80388A70;
-extern s32 D_80010550(s32, void *);
-extern void func_80010550(s32, void *);
-extern void func_8013A28C(s32, func_8037C8F8_StructArg);
-extern void func_80011140(s32, void *, func_8037C8F8_StructArg, s32);
-extern s16 func_8001EF38(f32, f32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
-extern f32 func_8002FC20(f32);
 extern void func_801C4A5C(void *, s32);
-extern void func_800058DC(s32, void (*)(void));
 extern void func_801E5010(void);
 
 void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
 {
-    f32 g1;
+    f32 dist;
     f32 savedZ, savedY, savedX;
-    f32 g2, g3, g4;
+    f32 tx, tz, distSq;
     f32 dx, dz;
     s32 result;
-    s16 cur, des, diff, angle;
+    s16 des, diff, angle;
     func_8037C8F8_StructSub *sub;
 
     sub = (func_8037C8F8_StructSub *)((u8 *)arg2 + 0x1C);
@@ -102,13 +126,17 @@ void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
         sub->unk0 = 0x168003E;
         sub->unk4 = 0;
         sub->unk6 = 0x1100;
-        func_8013A28C(arg1, *(func_8037C8F8_StructArg *)sub);
+        func_8013A28C(arg1, *(func_8037D1DC_Arg *)sub);
         ACT->flags &= ~0x80;
         ACT->flags |= 0x40;
         GLB->gx = GLB->target->inner->pos->unk4;
         GLB->gz = GLB->target->inner->pos->unkC;
         POS->unk12 = func_8001EF38(GLB->gx - POS->unk4, GLB->gz - POS->unkC);
-        D_80388A74 = func_8002FC20((GLB->gx - POS->unk4) * (GLB->gx - POS->unk4) + (GLB->gz - POS->unkC) * (GLB->gz - POS->unkC));
+        tx = GLB->gx - POS->unk4;
+        tz = GLB->gz - POS->unkC;
+        distSq = tx * tx + tz * tz;
+        dist = func_8002FC20(distSq);
+        D_80388A74 = dist;
         ACT->vx = func_8001EAD0(POS->unk12) * D_80388A74 / 30.0;
         ACT->vz = func_8001EB64(POS->unk12) * D_80388A74 / 30.0;
         ACT->mode = 1;
@@ -177,7 +205,7 @@ void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
         sub->unk4 = 0;
         sub->unk6 = 0x1100;
         sub->unk8 = 1.0f;
-        func_8013A28C(arg1, *(func_8037C8F8_StructArg *)sub);
+        func_8013A28C(arg1, *(func_8037D1DC_Arg *)sub);
         ACT->flags &= ~0x80;
         POS->unk12 = GLB->target->inner->pos->unk12;
         ACT->vy = 0.0f;

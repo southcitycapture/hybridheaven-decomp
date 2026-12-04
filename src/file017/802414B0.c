@@ -777,9 +777,24 @@ const u8 D_8025C35C[0x38] =
 
 struct func_8024245C_Struct { s16 a; s16 pad; s32 b; f32 c; };
 
+#undef func_802425DC
+#define D_8025C35C D_8025C35C__func_8024245C
+#define func_802425DC func_802425DC__func_8024245C
+#define func_802425DC_StructE func_802425DC_StructE__func_8024245C
+#define func_80243CC0 func_80243CC0__func_8024245C
+#define func_80243E48 func_80243E48__func_8024245C
+struct func_802425DC_StructE { u8 pad[0x3C]; s16 unk3C; };
+void func_802425DC(struct func_802425DC_StructE *arg0, s32 arg1);
+extern void func_80243CC0(void *, s32);
+extern void func_80243E48(void *, void *);
+
+
+extern u8 D_8025C35C[];
+
+struct func_8024245C_StructMsg { s16 a; s16 unk2; s32 b; f32 c; s32 unkC[5]; };
+
 void func_8024245C(u8 *arg0, u8 *arg1) {
-    u8 pad[20];
-    struct func_8024245C_Struct sp60;
+    struct func_8024245C_StructMsg sp60;
     s32 sp5C;
 
     sp5C = (*(u16 *)(arg0 + 0x3C))++;
@@ -805,6 +820,12 @@ void func_8024245C(u8 *arg0, u8 *arg1) {
         func_800058DC(arg0, func_802425DC);
     }
 }
+#undef D_8025C35C
+#undef func_802425DC
+#undef func_802425DC_StructE
+#undef func_80243CC0
+#undef func_80243E48
+#define func_802425DC func_802425DC__decl
 
 #undef func_802425DC
 /* Readonly diagnostics, formerly _ro_func_802425DC.s. */

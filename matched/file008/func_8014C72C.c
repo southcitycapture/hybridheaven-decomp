@@ -1,4 +1,52 @@
-#include "context.h"
+#include "common.h"
+extern s32 D_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+typedef struct func_8014C2B0_Struct_Pair {
+    s16 unk0;
+    u16 unk2;
+} func_8014C2B0_Struct_Pair;
+typedef struct func_8014C2B0_Struct_Table {
+    func_8014C2B0_Struct_Pair *unk0;
+    u16 unk4;
+    u8 pad6[0xE - 0x6];
+    u16 unkE;
+    u16 unk10;
+    u8 pad12[2];
+} func_8014C2B0_Struct_Table;
+extern func_8014C2B0_Struct_Table D_8018294C[];
+extern u8 D_801BBBF0[];
+extern s32 D_801BF180;
+extern s32 D_801C3B5C(void);
+void func_800058DC();
+float func_8001EAD0(short);
+float func_8001EB64(short);
+typedef struct func_8014C2B0_Struct_Data {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    s16 unk10;
+    s16 unk12;
+    s16 unk14;
+} func_8014C2B0_Struct_Data;
+typedef struct func_8014C2B0_Struct_Sub {
+    u8 pad0[0x30];
+    func_8014C2B0_Struct_Data *unk30;
+} func_8014C2B0_Struct_Sub;
+typedef struct func_8014CDA0_Struct {
+    u8 pad0[0x92];
+    u8 unk92;
+    u8 pad93[0xA0 - 0x93];
+    u16 unkA0;
+    u16 unkA2;
+    u8 unkA4;
+    u8 unkA5;
+} func_8014CDA0_Struct;
+void func_8014CDA0(func_8014CDA0_Struct *arg0, s32 arg1);
+s32 func_8014F330(s32 arg0);
+void func_801506EC(s32 arg0, s32 arg1);
+extern void func_801C3B7C(s32);
+s32 func_801C3B88();                                /* extern */
+
 
 typedef struct func_8014C72C_Struct_Pos {
     u8 pad[6];
@@ -51,7 +99,6 @@ typedef struct func_8014C72C_Struct_Table {
 void func_8014C72C(func_8014C72C_Struct_Arg *arg0) {
     s16 angle;
     void (*callback)(void);
-    func_8014C2B0_Struct_Table *table;
     func_8014C72C_Struct_Pos *pos;
     func_8014C72C_Struct_Data *data;
     f64 height, playerHeight;
@@ -60,24 +107,25 @@ void func_8014C72C(func_8014C72C_Struct_Arg *arg0) {
     extern void (*D_80181FA0[])(void);
     extern func_8014C72C_Struct_Table D_80182958[];
     extern u8 D_801902C8[];
-    extern f64 D_80190670, D_80190678;
+    extern f64 D_80190670;
+    extern f64 D_80190678;
     extern s32 D_801BF180;
-    extern s16 func_8001EF38(f32, f32);
-    extern s32 func_80126944(void);
-    extern void func_801C3B10(s32);
-    extern void func_801C3B2C(s32);
-    extern void func_801C3B70(void);
-    extern void func_801C3BC8(void);
-    extern s32 func_801C3D20(f32, f32, f32);
+extern s16 func_8001EF38(f32, f32);
+extern s32 func_80126944(void);
+extern void func_801C3B10(s32);
+extern void func_801C3B2C(s32);
+extern void func_801C3B70(void);
+extern void func_801C3BC8(void);
+extern s32 func_801C3D20(f32, f32, f32);
     extern s32 D_801C3B5C(void);
     extern s32 D_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-    extern s32 func_801C3B88();
-    extern void func_801C3B7C(s32);
-    extern s32 func_8014F330(s32 arg0);
-    extern float func_8001EAD0(short);
-    extern float func_8001EB64(short);
-    extern void func_801506EC();
-    extern void func_8014CDA0();
+extern s32 func_801C3B88();
+extern void func_801C3B7C(s32);
+extern s32 func_8014F330(s32 arg0);
+extern float func_8001EAD0(short);
+extern float func_8001EB64(short);
+extern void func_801506EC();
+extern void func_8014CDA0();
 
     callback = D_80181FA0[D_8018294C[arg0->index].unk4];
     if (callback != NULL) {

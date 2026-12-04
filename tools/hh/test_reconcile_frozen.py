@@ -374,6 +374,75 @@ extern int D_80000008;
         self.assertNotIn("OBJ(i)", text)
         self.assertNotIn("UNUSED", text)
 
+    # 12-04 (opus-weekend): honest swaps of trick recipes into frozen files
+    def test_function_pointer_declarators_name_the_object_not_its_return_type(self):
+        self.assertEqual(S.decl_name('extern s32 (*D_80182104[])(T *, s32);', 0), 'D_80182104')
+        self.assertEqual(S.decl_name('extern void (*D_80000000)(void);', 0), 'D_80000000')
+        self.assertEqual(S.decl_name('extern void (*func_80000000(s32))(void);', 0), 'func_80000000')
+        self.assertEqual(S.decl_name('extern s32 func_80000000(s32 (*)(void));', 0), 'func_80000000')
+        self.assertIsNone(S.decl_name('typedef s32 (*Fn)(s32, s32);', 0))
+
+    def test_function_pointer_and_array_typedefs_are_types(self):
+        name = lambda l: (lambda m: m and (m.group(1) or m.group(2)))(S.TYPEDEF.search(l))
+        self.assertEqual(name('typedef s32 (*func_801C0464_Fn)(s32, s32);'), 'func_801C0464_Fn')
+        self.assertEqual(name('typedef s32 (*G[3])(void);'), 'G')
+        self.assertEqual(name('typedef f32 Mtx3[3][3];'), 'Mtx3')
+        self.assertEqual(name('typedef struct X X;'), 'X')
+        self.assertEqual(name('} Y;'), 'Y')
+        self.assertIn('Fn', R.Scan('typedef s32 (*Fn)(s32);\n').decl_text)
+
+    def test_function_pointer_extern_does_not_privatize_its_return_type(self):
+        sc = R.Scan('typedef struct T { int a; } T;\n')
+        snippet = ('typedef struct T { int a; } T;\nextern s32 (*D_80000008[])(T *, s32);\n'
+                   's32 func_80000000(void) { return D_80000008[0](0, 1); }\n')
+        with patch.object(S, 'late_literals', side_effect=lambda p, t: t), \
+             patch.object(S, 'kept_rodata_block', return_value=None), \
+             patch.object(S, 'missing_decls', return_value=[]):
+            body, private = R.body_for('test', 'file', 'func_80000000', snippet, sc, len(sc.lines), 'isolate')
+        self.assertIn('T', private)
+        self.assertNotIn('s32', private)
+
+    def test_leaked_private_alias_names_are_restored_unless_declared(self):
+        text = ('extern T *D_80000004__func_80000008;\n'
+                'void func_80000000(void) { f(*(S__func_80000010 *)&D_8000000C, D_80000004__func_80000008); }\n')
+        out = R.without_leaked_aliases(text)
+        self.assertIn('(S *)&D_8000000C', out)
+        self.assertIn('D_80000004__func_80000008)', out)
+
+    def test_neighbour_snippet_macros_are_not_context(self):
+        neighbour = '#define arg0 ((T *)a0)\nvoid func_80000004(s32 a0) { use(arg0); }\n'
+        with patch.object(S, 'registry', return_value={('test', 'func_80000004'): neighbour}), \
+             patch.object(S, 'entries', return_value=[('func_80000004', 'x.s', 0, 4, 0x80000004)]):
+            text = R.context_dependencies('test', 'file', 'func_80000000',
+                                          'void func_80000000(s32 arg0) { use(arg0); }\n', R.Scan('#define g 1\n'), 1)
+        self.assertNotIn('#define', text)
+
+    def test_tag_used_as_typedef_name_brings_a_forward_typedef(self):
+        text = self.dependencies('#include "context.h"\nstruct Obj { int x; };\nvoid func_80000000(Obj *a) { a->x = 1; }',
+                                 'typedef struct Obj { int y; } Obj;\n')
+        self.assertIn('typedef struct Obj Obj;', text)
+        self.assertNotIn('int y', text)
+
+    def test_attempt_without_context_include_imports_nothing(self):
+        with tempfile.TemporaryDirectory() as td:
+            open(os.path.join(td, 'context.h'), 'w').write('#define arg0 ((T *)a0)\n')
+            a = os.path.join(td, 'attempt.c')
+            open(a, 'w').write('void func_80000000(s32 arg0) { use(arg0); }\n')
+            with patch.object(S, 'file_of', return_value='file'):
+                self.assertNotIn('#define', R.read_attempt('test', 'func_80000000', a))
+
+    def test_body_swap_replaces_only_the_definition(self):
+        lines = ['#include "common.h"', 'typedef struct T { int a; } T;', 'extern T D_80000004;',
+                 'void func_80000000(void) {', '    T *p; p = &D_80000004; if (p) {} p->a = 1;', '}', 'void func_80000008(void) {}']
+        snippet = ('#include "common.h"\ntypedef struct T { int a; } T;\nextern T D_80000004;\nextern s32 D_8000000C;\n'
+                   'void func_80000000(void) {\n    D_80000004.a = D_8000000C;\n}\n')
+        out = R.body_swap(lines, 'func_80000000', snippet)
+        self.assertIn('extern s32 D_8000000C;\nvoid func_80000000(void) {\n    D_80000004.a = D_8000000C;\n}', out)
+        self.assertNotIn('if (p)', out)
+        self.assertIn('void func_80000008(void) {}', out)
+        # a type of the same name with other members is another type: no swap
+        self.assertIsNone(R.body_swap(lines, 'func_80000000', snippet.replace('int a;', 'short a;')))
+
     def test_multiline_extern_is_not_a_definition(self):
         text = R.normalize('extern void func_80000004(int a,\n float b);\nvoid func_80000000(void) {\n}\n')
         self.assertEqual([m.group(1) for l in text.splitlines() for m in [S.DEFN.match(l)] if m], ["func_80000000"])

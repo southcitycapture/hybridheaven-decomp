@@ -1037,8 +1037,6 @@ typedef struct func_8036D30C_Anim {
     u8 pad6[2];
     f32 speed;
 } func_8036D30C_Anim;
-#define func_8036A5AC func_8036A5AC_ctx_decl
-#undef func_8036A5AC
 
 struct func_8036A5AC_Vec {
     f32 x;
@@ -1069,20 +1067,69 @@ extern f32 func_8002FC20(f32);
 extern s32 func_8036A4AC(s32, void *, f32, f32, f32);
 extern func_8036D30C_Anim func_802256E4(s32, s32);
 
+#undef func_802256E4
+#undef func_8036A134
+#undef func_8036D30C_Anim
+#define AnimT AnimT__func_8036A5AC_386685f6
+#define func_8013A28C func_8013A28C__func_8036A5AC_386685f6
+#define func_802256E4 func_802256E4__func_8036A5AC_386685f6
+#define func_8036A134 func_8036A134__func_8036A5AC_386685f6
+#define func_8036A4AC func_8036A4AC__func_8036A5AC_386685f6
+#define func_8036A5AC_P func_8036A5AC_P__func_8036A5AC_386685f6
+#define func_8036A5AC_Q func_8036A5AC_Q__func_8036A5AC_386685f6
+#define func_8036A5AC_Vec func_8036A5AC_Vec__func_8036A5AC_386685f6
+#define func_8036D30C_Anim func_8036D30C_Anim__func_8036A5AC_386685f6
+struct AnimT { int id; unsigned short frame; unsigned char pad6[2]; float speed; };
+extern void func_8013A28C(void *, struct AnimT);
+typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } func_8036D30C_Anim;
+extern func_8036D30C_Anim func_802256E4(s32, s32);
+struct func_8036A5AC_Vec {
+    f32 x;
+    f32 y;
+    f32 z;
+};
+struct func_8036A5AC_Vec func_8036A134(s32 arg1, f32 arg2, f32 arg3);
+s32 func_8036A4AC(s32 arg0, void *arg1, f32 arg2, f32 arg3, f32 arg4);
+struct func_8036A5AC_Q {
+    u8 pad0[0x4];
+    f32 unk4;
+    u8 pad1[0x4];
+    f32 unkC;
+};
+struct func_8036A5AC_P {
+    u8 pad0[0x2C];
+    struct func_8036A5AC_Q *unk2C;
+};
+
+
 void func_8036A5AC(s32 arg0, struct func_8036A5AC_P **arg1, f32 arg2, f32 arg3) {
     struct func_8036A5AC_Q *v;
     struct func_8036A5AC_Vec out;
-    f32 sp3C;
-    f32 sp38;
-    union func_8036A5AC_Anim8 anim;
+    f32 dx;
+    f32 dz;
+    s32 state;
+    func_8036D30C_Anim anim;
 
     v = (*arg1)->unk2C;
     out = func_8036A134(arg0, arg2, arg3);
-    sp3C = out.x - v->unk4;
-    sp38 = out.z - v->unkC;
-    anim.a = func_802256E4(arg0, func_8036A4AC(arg0, arg1, sp3C, sp38, func_8002FC20(sp3C * sp3C + sp38 * sp38)) & 0xFF);
-    func_8013A28C(arg1, anim.a);
+    dx = out.x - v->unk4;
+    dz = out.z - v->unkC;
+    state = func_8036A4AC(arg0, arg1, dx, dz, func_8002FC20(dx * dx + dz * dz));
+    anim = func_802256E4(arg0, state & 0xFF);
+    func_8013A28C(arg1, *(struct AnimT *)&anim);
 }
+#undef AnimT
+#undef func_8013A28C
+#undef func_802256E4
+#undef func_8036A134
+#undef func_8036A4AC
+#undef func_8036A5AC_P
+#undef func_8036A5AC_Q
+#undef func_8036A5AC_Vec
+#undef func_8036D30C_Anim
+#define func_802256E4 func_802256E4__func_8036A5AC
+#define func_8036A134 func_8036A134__decl519
+#define func_8036D30C_Anim func_8036D30C_Anim__func_8036A5AC
 #undef func_8036A134
 #undef func_802256E4
 #undef func_8036D30C_Anim

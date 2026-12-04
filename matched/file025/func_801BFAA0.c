@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern s32 D_801D8C00[];
 extern s32 D_801D8CE4;
 extern s32 D_801D8CE8;
@@ -9,6 +10,9 @@ extern void (*D_801D8D28[])(void);
 void func_801BFF20(void);
 void func_801BFFAC(void);
 
+#ifndef DPRINT
+#define DPRINT(args)
+#endif
 
 typedef struct func_801BFAA0_Args {
     s32 a;
@@ -28,12 +32,11 @@ extern s32 D_801BF7A0();
 
 s32 func_801BFAA0(void) {
     func_801BFAA0_Struct *e;
-    u8 pad[0x18];
+    func_801BFAA0_Struct cur;
     u64 t;
     s32 v;
     s32 i;
     s32 m;
-    func_801BFAA0_Struct *base;
 
     v = (s32)*TBL;
     if (v) {
@@ -47,6 +50,7 @@ s32 func_801BFAA0(void) {
                         e = *TBL + D_801D8CF0;
                         if (e->flags & m) {
                             D_801BF7A0(i, e->args);
+                            DPRINT((i, cur.flags));
                         }
                         m <<= 1;
                     }

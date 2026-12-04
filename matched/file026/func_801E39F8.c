@@ -1,7 +1,10 @@
-#include "context.h"
+#include "common.h"
+extern void func_801C2420(s32 arg0, void *arg1);
+extern u8 D_8038DD90[];
+extern void D_8038BA70(void);
 extern u8 D_8038DF70[];
 extern void func_8038BA8C();
-extern s32 func_801C2571();
+extern s32 func_801C2570();
 
 s32 func_801E39F8(s32 arg0, s32 arg1) {
     func_801C2420(0xA3, D_8038DD90);
@@ -21,11 +24,11 @@ s32 func_801E39F8(s32 arg0, s32 arg1) {
     func_801C2420(0xA7, D_8038DD90 + 0xA8);
     D_8038BA70();
     *(s32 *)(D_8038DF70 + 4) = 0x1000;
-    if (func_801C2571(0x25B, D_8038DF70) != 0) {
+    if (func_801C2570(0x25B, D_8038DF70) != 0) {
         func_8038BA8C();
     }
     *(s32 *)(D_8038DF70 + 0x10) = 0x4000;
-    if (func_801C2571(0xA8,D_8038DF70 + 0xC) != 0) {
+    if (func_801C2570(0xA8,D_8038DF70 + 0xC) != 0) {
         func_8038BA8C();
     }
     return 1;

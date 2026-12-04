@@ -30,6 +30,7 @@ typedef struct {
     u8 unkB0;
 } func_8020FB98_Struct;
 extern void func_801FCF98(func_8020FB98_Struct *);
+extern u16 func_801FD284(s16, s16, f32);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 extern s32 func_801FD68C(func_8020FB98_Struct *);
 extern f32 func_801FD780(u8);
@@ -41,6 +42,7 @@ struct func_80212A28_Struct {
 void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+
 
 extern u8 D_801BBBF0[];
 extern f32 D_801BBF74;
@@ -58,35 +60,34 @@ extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
 
 
-typedef struct func_8020A7D4_StructA {
+typedef struct func_8020CRAWLER_StructA {
     u8 pad0[0x3C]; u16 timer; u8 pad3E[2];
     f32 vx, vy, vz; u8 pad4C[0x44];
     u8 state, kind; s16 turn; f32 x, y, z;
     u16 ax; s16 angle; u16 az; u8 padA6[6];
     u8 flags; u8 padAD[3]; u8 health;
-} func_8020A7D4_StructA;
-typedef struct func_8020A7D4_StructI {
+} func_8020CRAWLER_StructA;
+typedef struct func_8020CRAWLER_StructI {
     u8 pad0[4]; f32 x,y,z; s16 ax,ay,az; u8 pad16[2];
     f32 sx,sy,sz; s32 flags; u8 pad28[8]; s32 data;
     u8 pad34[0x14]; u8 r,g,b,a,r2,g2,b2,a2;
-} func_8020A7D4_StructI;
-typedef struct func_8020A7D4_StructO {
+} func_8020CRAWLER_StructI;
+typedef struct func_8020CRAWLER_StructO {
     u8 pad0[0x22]; u8 visible; u8 pad23[9];
-    func_8020A7D4_StructI *pos;
-    func_8020A7D4_StructI *model;
-} func_8020A7D4_StructO;
+    func_8020CRAWLER_StructI *pos;
+    func_8020CRAWLER_StructI *model;
+} func_8020CRAWLER_StructO;
 extern u8 D_8017B710[];
 extern u8 B_801BBBF0[];
-extern func_8020A7D4_StructO *B_801BBCD0;
+extern func_8020CRAWLER_StructO *B_801BBCD0;
 extern u16 D_80217C68[];
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
 extern s16 func_8001EF38(f32,f32);
-extern s16 func_801FD284(s16,s16,f32);
 extern s32 func_801FD4F4(s16,s16,s32);
 extern f32 func_8002FC20(f32);
 extern void func_800062F8(void *,s32);
 
-#define A7D4_RESTORE(mi,mbase,moff) \
+#define CRAWLER_RESTORE(mi,mbase,moff) \
     b[mi]->model->flags = 0x13; \
     b[mi]->model->data = func_8000C3B0(b[mi]); \
     b[mi]->model->flags |= 0x400; \
@@ -94,14 +95,14 @@ extern void func_800062F8(void *,s32);
     b[mi]->model->g2 = mbase[(moff)+1]; \
     b[mi]->model->b2 = mbase[(moff)+2]; \
     b[mi]->model->a2 = mbase[(moff)+3]
-#define A7D4_FLASH(mi) \
+#define CRAWLER_FLASH(mi) \
     b[mi]->model->data = (s32)D_80217A00; \
     b[mi]->model->flags |= 0x300; \
     b[mi]->model->r = 255; b[mi]->model->g = 40; \
     b[mi]->model->b = 0; b[mi]->model->a = 0; \
     b[mi]->model->r2 = 255; b[mi]->model->g2 = 255; \
     b[mi]->model->b2 = 255; b[mi]->model->a2 = 255
-#define A7D4_FINISH(mZ) \
+#define CRAWLER_FINISH(mZ) \
     a->state = 0; a->vx = mZ; a->vz = mZ; \
     b[0]->visible = 0; func_8012C89C(a,1,0xCF,4); \
     b[1]->model->flags |= 0x500; \
@@ -113,7 +114,7 @@ extern void func_800062F8(void *,s32);
     b[1]->model->sz = 1.0f; b[1]->model->sx = b[1]->model->sy = b[1]->model->sz; \
     func_800062F8(b[1],0x80000A00)
 
-s32 func_8020A7D4(func_8020A7D4_StructA *a, func_8020A7D4_StructO **b)
+s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 {
     s16 angle;
     f32 dx, dz;
@@ -122,7 +123,8 @@ s32 func_8020A7D4(func_8020A7D4_StructA *a, func_8020A7D4_StructO **b)
     f32 distSq;
     f32 dist;
     f32 sine;
-    u16 damage[2];
+    s16 target;
+    u16 damage;
     f32 cosine;
 
     old = a->state;
@@ -191,8 +193,8 @@ s32 func_8020A7D4(func_8020A7D4_StructA *a, func_8020A7D4_StructO **b)
             a->state=2; a->timer=func_8012C6B4(60)+10;
             a->vx=func_8001EAD0(a->angle)*0.4;
             a->vz=func_8001EB64(a->angle)*0.4;
-            A7D4_RESTORE(0,D_801BBBF0,0xF32);
-            A7D4_RESTORE(1,D_801BBBF0,0xF32);
+            CRAWLER_RESTORE(0,D_801BBBF0,0xF32);
+            CRAWLER_RESTORE(1,D_801BBBF0,0xF32);
         }
         break;
     case 7:
@@ -202,27 +204,28 @@ s32 func_8020A7D4(func_8020A7D4_StructA *a, func_8020A7D4_StructO **b)
                 a->vx *= 0.5; a->vz *= 0.5;
             } else { a->y=D_801BBF74; a->vy=0.0f; }
         }
-        a->angle=func_801FD284(a->angle,func_8001EF38(B_801BBCD0->pos->x-a->x,B_801BBCD0->pos->z-a->z),0.1f);
+        target=func_8001EF38(B_801BBCD0->pos->x-a->x,B_801BBCD0->pos->z-a->z);
+        a->angle=func_801FD284(a->angle,target,0.1f);
         a->vx=func_8001EAD0(a->angle)*0.8;
         a->vz=func_8001EB64(a->angle)*0.8;
         sine=func_8001EAD0(a->angle); cosine=func_8001EB64(a->angle);
         if (func_8010843C(a->x,a->y+0.5,a->z,sine*6.0f+a->x,a->y+0.5,cosine*6.0f+a->z)) {
             a->vx=0.0f; a->vz=0.0f;
         }
-        if (!(a->timer % 4)) { A7D4_FLASH(0); A7D4_FLASH(1); }
-        else { A7D4_RESTORE(0,B_801BBBF0,0xF32); A7D4_RESTORE(1,D_801BBBF0,0xF32); }
+        if (!(a->timer % 4)) { CRAWLER_FLASH(0); CRAWLER_FLASH(1); }
+        else { CRAWLER_RESTORE(0,B_801BBBF0,0xF32); CRAWLER_RESTORE(1,D_801BBBF0,0xF32); }
         if (a->timer == 30) {
             func_80380F94(a->x,a->y,a->z,0.0f,0.0f,0.0f,0);
             func_801FC830(a->x,a->y,a->z,400.0f,D_80217C70[func_80212A48((void *)a)%3]);
             if (!func_80150584()) {
-                damage[0]=func_8012FF58();
-                if (func_801FD644(a->x,a->y,a->z,10.5f,(s16)(B_801BBCD0->pos->ay+0x1000)&0x1FFF,2.0f,0.4f,(u32)((damage[0]/10+1)*10*func_801FD780(a->kind)))) {
+                damage=func_8012FF58();
+                if (func_801FD644(a->x,a->y,a->z,10.5f,(s16)(B_801BBCD0->pos->ay+0x1000)&0x1FFF,2.0f,0.4f,(u32)((damage/10+1)*10*func_801FD780(a->kind)))) {
                     func_80380F94(a->x,a->y,a->z,0,0,0,2);
                 }
             }
             func_801FCF98((void *)a);
         }
-        if (a->timer++ >= 32) { A7D4_FINISH(0.0f); }
+        if (a->timer++ >= 32) { CRAWLER_FINISH(0.0f); }
         break;
     case 8:
         old=a->timer++;
@@ -230,14 +233,14 @@ s32 func_8020A7D4(func_8020A7D4_StructA *a, func_8020A7D4_StructO **b)
             func_801FC830(a->x,a->y,a->z,400.0f,0x116);
             func_80380F94(a->x,a->y+2.0f,a->z,0.0f,0.0f,0.0f,18);
         }
-        if (old >= 4) { A7D4_FINISH(0.0f); }
+        if (old >= 4) { CRAWLER_FINISH(0.0f); }
         break;
     }
     if (a->y < -2000.0f) return 0;
     switch (a->state) {
     case 2: case 3: case 4:
-        dx=(*(func_8020A7D4_StructO **)(D_801BBBF0+0xE0))->pos->x-a->x;
-        dz=(*(func_8020A7D4_StructO **)(D_801BBBF0+0xE0))->pos->z-a->z;
+        dx=(*(func_8020CRAWLER_StructO **)(D_801BBBF0+0xE0))->pos->x-a->x;
+        dz=(*(func_8020CRAWLER_StructO **)(D_801BBBF0+0xE0))->pos->z-a->z;
         angle=func_8001EF38(dx,dz);
         distSq = dx*dx+dz*dz;
         dist = func_8002FC20(distSq);

@@ -8,13 +8,12 @@ struct func_801505AC_Struct {
 
 extern struct func_801505AC_Struct D_801BBBF0;
 
-s32 func_801505AC(s32 arg0) {
+s32 func_801505AC(arg0)
+    u16 arg0;
+{
     struct func_801505AC_Struct *ptr;
-    s32 *argp;
 
-    argp = &arg0;
     ptr = &D_801BBBF0;
-    arg0 = arg0 & 0xFFFF;
     if (arg0 < ptr->unk3B8) {
         return ptr->unk3BC[arg0];
     }

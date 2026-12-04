@@ -1,6 +1,38 @@
-#define func_8038D680 D_8038D680
-#include "context.h"
-#undef func_8038D680
+#include "common.h"
+typedef struct func_8038CFF4_StructG {
+    u8 pad0[0xDC];
+    void *unkDC;
+    u8 padE0[0x232 - 0xE0];
+    s16 unk232;
+    u8 pad234[0xB90 - 0x234];
+    f32 unkB90;
+    u8 padB94[0x1031 - 0xB94];
+    u8 unk1031;
+} func_8038CFF4_StructG;
+extern func_8038CFF4_StructG D_801BBBF0;
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern s32 func_800058DC(s32, void *);
+struct func_8038D4D4_Struct0 {
+    u8 pad0[0x9A];
+    s16 unk9A;
+    u8 pad1[5];
+    u8 unkA1;
+    u8 unkA2;
+};
+struct func_8038D4D4_Struct1 {
+    u8 pad0[0x38];
+    s32 unk38;
+    u8 pad1[0x29C];
+    u8 unk2D8;
+    u8 unk2D9;
+};
+struct func_8038D4D4_Struct2 {
+    u8 pad0[0x30];
+    s32 unk30;
+};
+s32 func_8038D4D4(struct func_8038D4D4_Struct0 *arg0, struct func_8038D4D4_Struct1 *arg1, struct func_8038D4D4_Struct2 *arg2);
+
 
 typedef struct func_8038D680_StructA {
     u8 pad0[0xC];
@@ -37,10 +69,8 @@ typedef struct func_8038D680_StructP {
     u32 b28 : 1;
     u32 rest : 28;
 } func_8038D680_StructP;
-
 extern s32 func_8022AB58(void *, void *, void *);
 extern u8 func_8022B3E0[];
-extern void D_8038D680(void);
 
 void func_8038D680(func_8038D680_StructA *arg0, s32 arg1) {
     func_8038D680_StructP *p;
@@ -58,7 +88,7 @@ void func_8038D680(func_8038D680_StructA *arg0, s32 arg1) {
         return;
     }
     if (D_801BBBF0.unk1031 == 7) {
-        arg0->unkB0 = D_8038D680;
+        arg0->unkB0 = func_8038D680;
         func_800058DC((s32)arg0, func_8022B3E0);
         return;
     }

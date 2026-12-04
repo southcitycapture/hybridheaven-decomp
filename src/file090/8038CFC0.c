@@ -376,7 +376,7 @@ void func_8038D680(func_8038D680_StructA *arg0, s32 arg1) {
         return;
     }
     if (D_801BBBF0.unk1031 == 7) {
-        arg0->unkB0 = D_8038D680;
+        arg0->unkB0 = func_8038D680;
         func_800058DC((s32)arg0, func_8022B3E0);
         return;
     }

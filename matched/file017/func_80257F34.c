@@ -1,6 +1,4 @@
 #include "common.h"
-#include "common.h"
-typedef s32 func_80257B10_V;
 typedef struct func_80258268_StructInner {
     u8 pad0[4];
     f32 x, y, z;
@@ -14,8 +12,13 @@ typedef struct func_80258268_StructOuter {
     func_80258268_StructInner *inner;
 } func_80258268_StructOuter;
 extern func_80258268_StructOuter *D_801BBCD0;
+extern void func_800058DC(void *, void *);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
 extern void func_80133980(s32);
+extern void func_801C2F0C(s32, void *);
 void func_80258268(void *arg0, s32 arg1);
+
 
 typedef struct func_80257F34_Struct_In {
     u8 pad0[8];
@@ -41,9 +44,9 @@ typedef struct func_80257F34_Struct_A0 {
 } func_80257F34_Struct_A0;
 typedef struct func_80257F34_Struct_M { s16 a; s32 b; f32 c; s16 d; } func_80257F34_Struct_M;
 extern void func_801C42DC(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
+extern s32 func_801C2FF8(void);
+extern s32 func_801C3044(void);
 extern s32 func_8001EF38(f32, f32);
-extern f32 func_8001EAD0(s16);
-extern f32 func_8001EB64(s16);
 extern f32 D_8025DD88;
 extern f64 D_8025DD90;
 extern u8 D_8025DCE0[];
@@ -74,10 +77,12 @@ void func_80257F34(func_80257F34_Struct_A0 *arg0, func_80257F34_Struct_A1 *arg1)
     sp8C = (f32)((s16)(arg0->unk3C * 10 + sp84 - 0x1C7) & 0x1FFF);
     a0 = (s16)(s32)sp8C;
     D_8011AAF4(D_8025DCE0, 0x15A, arg0, 0, 1, 0.0f, (func_8001EAD0(a0) * 20.0f) + D_801BBCD0->inner->x, 4.0f, (func_8001EB64(a0) * 20.0f) + D_801BBCD0->inner->z, 0.0f, func_8001EAD0(a0 = (s16)(s32)(sp8C - 2048.0f) & 0x1FFF) * 30.0f, 80.0f, func_8001EB64(a0) * 30.0f, 0.0f, 55.0f, -1, -1);
-    arg1->unk8->unk30->unk8 += arg0->unk44;
+    p = arg1->unk8->unk30;
+    p->unk8 += arg0->unk44;
     arg0->unk44 = (f32)((f64)arg0->unk44 - D_8025DD90);
     if (sp88 >= 0x2D) {
-        arg1->unk8->unk30->unk4B -= 6;
+        p = arg1->unk8->unk30;
+        p->unk4B -= 6;
         n = arg1->unk8;
         if (n->unk30->unk4B < 6) {
             n->unk22 = 0;

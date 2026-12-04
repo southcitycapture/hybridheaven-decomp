@@ -1,6 +1,4 @@
 #include "common.h"
-extern void *func_800058DC(void *, void *);
-extern void func_80229500(void);
 typedef struct func_8038CFF4_StructB {
     u8 pad0[0xC];
     s32 unkC;
@@ -41,10 +39,15 @@ typedef struct func_8038CFF4_StructO {
 } func_8038CFF4_StructO;
 void func_8038CFF4(func_8038CFF4_StructA *arg0, func_8038CFF4_StructO *arg1);
 
+#define DPRINT(args)
+extern void *func_800058DC(void *, void *);
+extern void func_80229500(void);
 
 void func_8038CFC0(void *arg0, s32 arg1)
 {
-  (void)(!arg0 && !arg0);
-  func_80229500();
-  func_800058DC(arg0, (void *)func_8038CFF4);
+    if (arg0 == NULL) {
+        DPRINT((arg0));
+    }
+    func_80229500();
+    func_800058DC(arg0, (void *)func_8038CFF4);
 }

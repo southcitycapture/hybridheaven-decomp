@@ -28,7 +28,10 @@ DEFN = re.compile(r"^(?!extern\b)[A-Za-z_][\w\s\*]*?\b(func_[0-9A-F]{8})\s*\([^;
 # a one-line old-style definition, `void f(arg0) T *arg0; {` (DEFN excludes `;`): existing_ok must see it as a definition,
 # or a file holding one is never "already right" and gets re-rendered (and, once frozen, rebuilt one at a time) every time
 KR_DEFN = re.compile(r"^[A-Za-z_][\w\s\*]*?\b(func_[0-9A-F]{8})\s*\([^;{]*\)\s*(?:[^{};]*;)+\s*\{\s*$")
-TYPEDEF = re.compile(r"\btypedef\b.*?\b(\w+)\s*;\s*$|^\s*}\s*(\w+)\s*;\s*$")
+FPTR_DECL = re.compile(r"^\s*extern\b[^;(]*\(\s*\*+\s*(?:const\s+)?([A-Za-z_]\w*)\s*(?:(?:\[[^\]]*\]\s*)*\)\s*\(|\()")
+# group 1 also names a pointer-to-function typedef, `typedef s32 (*Fn)(s32, s32);` (12-04: unrecognized, file025
+# func_801BFAA0's copy of a neighbour's `func_801C0464_Fn` was neither deduplicated nor made private)
+TYPEDEF = re.compile(r"\btypedef\b(?:[^;(]*\(\s*\*+\s*(?=\w+\s*(?:\[[^\]]*\]\s*)*\)\s*\()|.*?\b)(\w+)(?:\s*\[[^\]]*\])*(?:\s*\)\s*\([^;]*\))?\s*;\s*$|^\s*}\s*(\w+)\s*;\s*$")
 # a file-scope prototype without `extern` (`void func_800062F8(s32, s32);`); only used at brace depth 0
 PROTO = re.compile(r"^\s*(?!return\b|else\b|case\b|goto\b)(?:[A-Za-z_]\w*[\s\*]+)+\**\s*((?:func|D)_[0-9A-F]{8}|[A-Za-z_]\w*)\s*\([^;{]*\)\s*;\s*(?://.*|/\*.*\*/)?$")
 
@@ -176,6 +179,14 @@ def decl_name(line, depth):
     if re.match(r'\s*extern\s+(?:struct|union|enum)\b', line) and '{' in line:
         if '}' not in line: return None
         line = line[:line.index('{')] + line[line.rindex('}') + 1:]
+    # a pointer-to-function (array) declarator, `extern s32 (*D_X[])(T *, s32);`: the name is inside the parentheses.
+    # DECL's lazy scan stopped at the return type (`s32` followed by `(`), so `s32`/`void` were "declared": later
+    # function-pointer externs were dropped as duplicates and private aliasing renamed the type itself (12-04,
+    # file008 func_801505AC: `#define s32 s32__func_801505AC`)
+    m = FPTR_DECL.match(line)
+    if m: return m.group(1)
+    # a typedef declares a type (TYPEDEF), not an object: PROTO read `typedef s32 (*Fn)(s32);` as a prototype of `s32`
+    if re.match(r'\s*typedef\b', line): return None
     m = DECL.match(line) or PROTO.match(line)
     return m.group(1) if m else None
 

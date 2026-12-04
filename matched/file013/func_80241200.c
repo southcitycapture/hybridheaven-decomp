@@ -1,6 +1,9 @@
-#define func_80241200 func_80241200_ctx_decl
-#include "context.h"
-#undef func_80241200
+#include "common.h"
+extern void func_80020744(s32);
+extern void func_80133980(s32);
+extern void func_800058DC(void *, void *);
+struct func_80241264_Struct;
+void func_80241264(struct func_80241264_Struct *arg0, s32 arg1);
 
 struct func_80241200_Sub {
     u8 pad0[0x12];
@@ -24,18 +27,11 @@ struct func_80241200_Obj {
 
 void func_80241200(struct func_80241200_Obj *arg0, struct func_80241200_Outer *arg1)
 {
-  struct func_80241200_Sub *temp_v0;
-  void *temp_a3;
-  s16 temp_v1;
-  temp_a3 = arg0;
-  temp_v0 = arg1->unk4->unk30;
-  temp_v0->unk12 += 0x40;
-  temp_v1 = arg0->unk90;
-  arg0->unk90 = temp_v1 - 1;
-  if ((temp_v1 * (((((0 & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu) & 0xFFu)) == temp_v1)
-  {
+    arg1->unk4->unk30->unk12 += 0x40;
+    if (arg0->unk90--) {
+        return;
+    }
     func_80020744(0x1C5);
     func_80133980(2);
-    func_800058DC(temp_a3, (void *) func_80241264);
-  }
+    func_800058DC(arg0, func_80241264);
 }

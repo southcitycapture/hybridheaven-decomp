@@ -1,6 +1,4 @@
 # seg func: matches in its file but breaks the whole-ROM link (see srcbuild.link_blocked)
-file026 func_801E39F8
-file024 func_801C2280
 # reserved (Zach, 2026-10-28): the last functions of file036, which holds "JONNY SAYS, MERRY XMAS." / "HOLY SAYS, MERRY XMAS.";
 # matched last, to complete the 100%. Remove these four lines then.
 file036 func_801E2708  reserved: Christmas finale

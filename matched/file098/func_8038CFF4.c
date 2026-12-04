@@ -6,8 +6,10 @@ typedef struct func_8038DA0C_StructG {
     u8 unk1031;
 } func_8038DA0C_StructG;
 extern func_8038DA0C_StructG D_801BBBF0;
+extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640();
+extern void func_8038DA0C();
 
 
 typedef struct func_8038CFF4_StructS {
@@ -48,6 +50,7 @@ typedef struct func_8038CFF4_StructU {
     func_8038CFF4_StructT *unk5C;
 } func_8038CFF4_StructU;
 
+/* Full view of D_801BBBF0 (context.h declares it with func_8038DA0C's shorter struct). */
 typedef struct func_8038CFF4_StructG {
     u8 padG[0xDC];
     s32 unkDC;
@@ -78,9 +81,6 @@ typedef struct func_8038CFF4_StructP {
     s32 unk9C;
 } func_8038CFF4_StructP;
 
-extern func_8038CFF4_StructG B_801BBBF0;
-extern u8 D_801BC03C;
-#define D_801BBBF0 B_801BBBF0
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
@@ -94,6 +94,7 @@ extern void func_80228FD0();
 extern s32 func_80229260();
 extern void func_802292D0();
 
+#define GG ((func_8038CFF4_StructG *)&D_801BBBF0)
 #define W30(p) ((p)->w30)
 #define B30(p) (*((u8 *)(p) + 0x30))
 #define B32(p) (*((u8 *)(p) + 0x32))
@@ -108,24 +109,24 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
     u8 sp27;
     f32 sp20;
 
-    sp34 = (s16)(0x2800 - D_801BBBF0.unk232) & 0x1FFF;
-    if (arg0->unkC->unkC == D_801BBBF0.unkDC) {
+    sp34 = (s16)(0x2800 - GG->unk232) & 0x1FFF;
+    if (arg0->unkC->unkC == GG->unkDC) {
         sp30 = D_801BBC8C;
     } else {
         sp30 = D_801BBCAC;
     }
-    if (arg0->unkC->unkC == D_801BBBF0.unkDC) {
+    if (arg0->unkC->unkC == GG->unkDC) {
         s1 = (func_8038CFF4_StructS *)&D_801BC03C;
     } else {
         s1 = (func_8038CFF4_StructS *)D_801BC3D8;
     }
-    if (arg0->unkC->unkC == D_801BBBF0.unkDC) {
+    if (arg0->unkC->unkC == GG->unkDC) {
         t1 = (func_8038CFF4_StructS *)D_801BC3D8;
     } else {
         t1 = (func_8038CFF4_StructS *)&D_801BC03C;
     }
-    sp27 = func_8022559C(((s32)t1 == (s32)&D_801BBBF0 + 0x44C) ? ((func_8038CFF4_StructU *)D_801BBBF0.unkDC)->unk5C->unk1C : D_801BBBF0.unkEC->unk5C->unk1C);
-    if (arg0->unk91 == 1 && D_801BBBF0.unk1031 == 7) {
+    sp27 = func_8022559C(((s32)t1 == (s32)&D_801BBBF0 + 0x44C) ? ((func_8038CFF4_StructU *)GG->unkDC)->unk5C->unk1C : GG->unkEC->unk5C->unk1C);
+    if (arg0->unk91 == 1 && GG->unk1031 == 7) {
         arg0->unk91 = 2;
     }
     if (((W30(s1) << 9) >> 30) == 0) {
@@ -134,11 +135,11 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
     if (((W30(s1) << 3) >> 28) == 1) {
         return;
     }
-    if (D_801BBBF0.unk1031 >= 7 && D_801BBBF0.unk1031 != 0xF) {
+    if (GG->unk1031 >= 7 && GG->unk1031 != 0xF) {
         arg0->unk98 = 0;
         arg0->unk92 = arg0->unk95 = *((u8 *)arg0 + 0x99);
     }
-    if (D_801BBBF0.unk1031 != 5) {
+    if (GG->unk1031 != 5) {
         return;
     }
     if (*(u16 *)((u8 *)s1 + 0x30) & 7) {
@@ -147,13 +148,13 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
     if (func_80229260(arg0, s1, sp30, 10) != 0) {
         return;
     }
-    if (D_801BBBF0.unkB90 < 20.0 || arg0->unk95 == 1) {
+    if (GG->unkB90 < 20.0 || arg0->unk95 == 1) {
         if (arg0->unk95 == 0) {
             arg0->unk95 = 1;
             arg0->unk92 = 1;
             return;
         }
-        if (D_801BBBF0.unkB90 > 25.0) {
+        if (GG->unkB90 > 25.0) {
             arg0->unk95 = arg0->unk92 = 0;
             return;
         }
@@ -260,7 +261,7 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
     if ((B32(s1) & 3) == 2U) {
         B32(s1) &= 0xFFFC;
     }
-    if (D_801BBBF0.unkB90 > 60.0f) {
+    if (GG->unkB90 > 60.0f) {
         arg0->unk98 = 0x14;
     }
     if (arg0->unk98-- > 0) {
@@ -272,7 +273,7 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
         *(s16 *)(sp30 + 8) = (s32)(func_8001EAD0(sp36) * 40.0f);
     } else {
         sp36 = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
-        if (sp27 >= 0x15 || D_801BBBF0.unkB90 > 20.0f) {
+        if (sp27 >= 0x15 || GG->unkB90 > 20.0f) {
             *(s16 *)(sp30 + 6) = (s32)(-func_8001EB64(sp36) * 80.0f);
             *(s16 *)(sp30 + 8) = (s32)(func_8001EAD0(sp36) * 80.0f);
         } else {
@@ -284,4 +285,9 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
         }
     }
 }
-#undef D_801BBBF0
+
+#undef GG
+#undef W30
+#undef B30
+#undef B32
+#undef TOP

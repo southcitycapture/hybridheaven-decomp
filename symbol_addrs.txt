@@ -56,3 +56,5 @@ func_801E45D4 = 0x801E45D4; // type:func rom:0x7A35B4
 func_8037D5BC = 0x8037D5BC; // type:func rom:0x7EFB1C
 func_8038C8BC = 0x8038C8BC; // type:func rom:0x85167C
 func_8038C8C4 = 0x8038C8C4; // type:func rom:0x851684
+// file057 func_8035A938: func_8035A9E0, func_8035AA14 are jump-table case labels inside it, not functions (extent_merge.py; owner ruling 12-04)
+func_8035A938 = 0x8035A938; // type:func size:0x10C rom:0x7FE558
