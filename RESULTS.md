@@ -938,5 +938,6 @@ Progress as of 2026-12-05: **99.22% of the code** (15892 of 15938 functions, inc
 | `blastWkAstraAll` | blastWkAstraAll | openai/gpt-6.2-astra | 5 | 0 | 0% | $0.00 | – |  |
 | `unify_loop0560` | unify_loop0560 | unify (no model) | 5 | 0 | 0% | $0.00 | – |  |
 | `blastLand30` | blastLand30 | openai/gpt-6.2-astra | 1 | 1 | 100% | $0.00 | – |  |
+| `unify_loop0561` | unify_loop0561 | unify (no model) | 5 | 0 | 0% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.
