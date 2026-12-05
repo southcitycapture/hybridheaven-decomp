@@ -103,6 +103,7 @@ extern void func_8035A120();
 extern void func_8035A490(f32 *, void *, void *, s32, f32, f32);
 extern void func_8035A734(void *arg0, s32 arg1, u16 arg2);
 extern void func_8035A7F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#define func_8035A938 func_8035A938__decl
 extern void func_8035A938();
 extern void func_8035ABAC();
 #define func_8035AFEC func_8035AFEC__decl
@@ -2547,10 +2548,74 @@ void func_8035A914(s32 arg0, s32 arg1) {
 }
 #undef func_8035A7F4
 
-/* hh-block asm/nonmatchings/file057/80358820/_ro_regular_ef38fe8d831e991e.s {"functions":[],"rodata":[],"rodata_bytes":[2151194656,8576064,20],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file057/80358820/_ro_regular_ef38fe8d831e991e.s")
-/* hh-block asm/nonmatchings/file057/80358820/_mrg_keep_text_92cde26d37da9b4e.s {"functions":["func_8035A938"],"rodata":[]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file057/80358820/_mrg_keep_text_92cde26d37da9b4e.s")
+
+#undef func_8035A938
+
+
+typedef struct func_8035A938_Struct {
+    u8 pad[0x34];
+    u8 unk34, unk35, unk36, unk37;
+    u8 unk38, unk39, unk3A, unk3B;
+    u8 pad2[4];
+    u8 unk40;
+} func_8035A938_Struct;
+
+
+void func_8035A938(func_8035A938_Struct *arg0) {
+    switch (arg0->unk40) {
+    case 1:
+        arg0->unk34 = 0xFF;
+        arg0->unk35 = 0xFF;
+        arg0->unk36 = 0xFF;
+        arg0->unk37 = 0xFF;
+        arg0->unk38 = 0xFF;
+        arg0->unk39 = 0;
+        arg0->unk3A = 0;
+        arg0->unk3B = 0;
+        break;
+    case 2:
+        arg0->unk34 = 0xFF;
+        arg0->unk35 = 0xFF;
+        arg0->unk36 = 0xFF;
+        arg0->unk37 = 0xFF;
+        arg0->unk39 = 0xA0;
+        arg0->unk38 = 0;
+        arg0->unk3A = 0xFF;
+        arg0->unk3B = 0;
+        break;
+    case 0:
+    default:
+        arg0->unk35 = 0xA0;
+        arg0->unk34 = 0xFF;
+        arg0->unk36 = 0xFF;
+        arg0->unk37 = 0xFF;
+        arg0->unk38 = 0xBE;
+        arg0->unk39 = 0;
+        arg0->unk3A = 0xFF;
+        arg0->unk3B = 0;
+        break;
+    case 3:
+        arg0->unk34 = 0xFF;
+        arg0->unk35 = 0xFF;
+        arg0->unk36 = 0xFF;
+        arg0->unk37 = 0xFF;
+        arg0->unk38 = 0x4D, arg0->unk39 = 0x73;
+        arg0->unk3A = 0xA5;
+        arg0->unk3B = 0;
+        return;
+    case 4:
+        arg0->unk34 = 0xFF;
+        arg0->unk35 = 0xFF;
+        arg0->unk36 = 0xFF;
+        arg0->unk37 = 0xFF;
+        arg0->unk39 = 0xA0;
+        arg0->unk38 = 0xFF;
+        arg0->unk3A = 0;
+        arg0->unk3B = 0;
+        break;
+    }
+}
+#define func_8035A938 func_8035A938__decl
 
 
 
@@ -3989,9 +4054,12 @@ L3CC:
 /* hh-owned-pool func_8035C230 8038A0B4 8038A0E0 */
 
 
+
 static const unsigned char rodata_80358820_80389E60[] = {
     0x64, 0x0A, 0x00, 0x00,
 };
+/* hh-layout-unit file057/80358820 */
 /* hh-placed-function func_80358A80 */
 /* hh-placed-function func_8035A3D8 */
-/* hh-rodata-layout [640,[[0,448,20],[20,0,116],[136,120,328],[464,468,80],[544,552,88]]] */
+/* hh-placed-function func_8035A938 */
+/* hh-rodata-layout [640,[[0,0,640]]] */
