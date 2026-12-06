@@ -102,9 +102,28 @@ def scan(text):
     sc = Scan(text)
     return sc.lines, sc.decl_text, sc.file_defs, sc.declared_at
 
-def private_names(text, decl_text, file_defs, own):
+def _defined_as(storage, n, line):
+    """True if the unit's .data storage block (`storage`: {name: its definition line}, storage_defs) defines `n` with
+    exactly the declaration `line` (`T D_X = { ... };` and the snippet's `extern T D_X;`): one object, not a clash."""
+    d = storage.get(n) if storage else None
+    return d is not None and _uninitialized(d) == _norm_decl(line)
+
+def storage_defs(sc):
+    """{name: definition line} for the initialized data objects the unit's .data storage block defines."""
+    rng = storage_range(sc)
+    out, depth = {}, 0
+    if rng is None: return out
+    for l in sc.lines[rng[0] + 1:rng[1]]:
+        m = DATA_DEF.match(l) if depth == 0 else None
+        if m and "=" in l: out.setdefault(m.group(1), l.strip())
+        depth += l.count("{") - l.count("}")
+    return out
+
+def private_names(text, decl_text, file_defs, own, storage=None):
     """Names the snippet must keep private (ported from the rodata2 branch): address-named symbols it declares differently
-    from the file's first declaration or definition, and struct/union/enum tags and typedef names the file already has."""
+    from the file's first declaration or definition, and struct/union/enum tags and typedef names the file already has.
+    An `extern` of an object the unit defines (unit-level .data storage, data_layout.py) with exactly the definition's
+    type is that object (`storage`: storage_defs)."""
     out, depth = set(), 0
     for l in text.splitlines():
         if depth == 0:
@@ -112,7 +131,7 @@ def private_names(text, decl_text, file_defs, own):
             if n and ADDR_SYM.match(n) and n != own:
                 if n in file_defs:
                     if file_defs[n] != _norm_decl(l): out.add(n)
-                elif n in decl_text and decl_text[n] != _norm_decl(l): out.add(n)
+                elif n in decl_text and decl_text[n] != _norm_decl(l) and not _defined_as(storage, n, l): out.add(n)
             for t in TAG_DEF.findall(l) + [x for x in S.TYPEDEF.findall(l) for x in x if x]:
                 if t in decl_text and decl_text[t] != ("type", own): out.add(t)
         depth += l.count("{") - l.count("}")
@@ -406,6 +425,40 @@ def read_attempt(seg, name, path):
         snippet = '#include "common.h"\n' + snippet.replace('#include "context.h"', '')
     return snippet
 
+def _block_text(lines):
+    return " ".join(re.sub(r"/\*.*?\*/|//.*$", "", l) for l in lines).split()
+
+STORAGE_BEGIN = '/* hh-data-storage begin (tools/hh/data_splits.json) */'
+STORAGE_END = '/* hh-data-storage end */'
+
+def storage_range(sc):
+    """(first, last) line of the unit's .data storage block (data_layout.storage_lines) in a scanned file, else None."""
+    try:
+        a = sc.lines.index(STORAGE_BEGIN)
+        return a, sc.lines.index(STORAGE_END, a)
+    except ValueError:
+        return None
+
+def without_file_types(snippet, sc, i):
+    """The snippet without its struct/union/enum/typedef definitions that repeat, token for token, a type the unit's
+    .data storage block defines (data_layout.py; in scope at line i, not under an alias there). The storage brings the
+    type its objects are declared with, and a snippet that carries the same definition (from its context.h) names
+    that type. Aliased like a neighbour's type, the copy became another type and every declaration naming it
+    (`extern T D_X;`) a private alias of the unit's own object (12-06, file009 func_801C1B38: as1 shares one %hi
+    between its stores only for a symbol defined in the same object). Types neighbours define stay private copies."""
+    ssc = Scan(snippet)
+    rng = storage_range(sc)
+    if not ssc.types or rng is None: return snippet
+    have = {}
+    for a, b, names in sc.types:
+        if rng[0] < a and b < rng[1] and b < i and names and not (names & sc.aliased_at[i]):
+            have.setdefault(frozenset(names), _block_text(sc.lines[a:b + 1]))
+    drop = set()
+    for a, b, names in ssc.types:
+        if names and have.get(frozenset(names)) == _block_text(ssc.lines[a:b + 1]): drop.update(range(a, b + 1))
+    if not drop: return snippet
+    return "\n".join(l for k, l in enumerate(ssc.lines) if k not in drop) + "\n"
+
 def body_for(seg, cfile, name, snippet, sc, i, alias, literals=True):
     """Lines to put in the file for `snippet` at line i (late literals resolved, kept rodata block, declarations
     deduplicated, private names aliased when `alias`; alias="isolate" also aliases every address-named symbol the
@@ -477,9 +530,12 @@ def body_for(seg, cfile, name, snippet, sc, i, alias, literals=True):
         if depth == 0:
             t = S.TYPEDEF.search(l)
             if t: own.add(t.group(1) or t.group(2))
+    snippet = without_file_types(snippet, sc, i)
     md = S.missing_decls(snippet, declared)
     full = "\n".join(md) + "\n" + snippet
-    priv = private_names(full, decl_text, file_defs, name) if alias else set()
+    rng = storage_range(sc)
+    unit_defs = {n: d for n, d in storage_defs(sc).items() if n not in sc.aliased_at[i]} if rng and rng[1] < i else {}
+    priv = private_names(full, decl_text, file_defs, name, unit_defs) if alias else set()
     if alias in ("isolate", "isolate-own", "shield"):
         depth = 0
         for l in full.splitlines():
@@ -492,8 +548,9 @@ def body_for(seg, cfile, name, snippet, sc, i, alias, literals=True):
             # for both halves of a u64 it knows is defined) then can. "isolate-own" keeps every definition private.
             d = DATA_DEF.match(l) if depth == 0 else None
             depth += l.count("{") - l.count("}")
-            same = n in declared and (decl_text.get(n) == _norm_decl(l) or
-                                      (alias == "isolate" and d is not None and decl_text.get(n) == _uninitialized(l)))
+            same = (n in declared and (decl_text.get(n) == _norm_decl(l) or
+                                       (alias == "isolate" and d is not None and decl_text.get(n) == _uninitialized(l)))
+                    or (d is None and _defined_as(unit_defs, n, l)))     # an extern of the unit's own storage object
             if n and ADDR_SYM.match(n) and n != name and not same:
                 priv.add(n)
             if d and d.group(1) in declared and not (alias == "isolate" and decl_text.get(d.group(1)) == _uninitialized(l)):

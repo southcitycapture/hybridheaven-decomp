@@ -22,6 +22,34 @@ def _why(log, message):
     return None
 
 
+def _without_stray_zero_words(merged, have, obj):
+    """Drop placements of lone zero words that are compiler alignment, not readonly units.
+
+    The residual diff pairs zero words by value, so the compiler's alignment word before an 8-aligned double (a new
+    literal shifts it) could be paired with an unrelated zero word of the original (12-06, file022 func_80240FC8: input
+    +0x44 sent to the section's tail padding at +0x7C). Such a span starts inside no unit, and the guardrail refuses
+    the plan. A one-word all-zero span that is contiguous with no other placement and starts at no anchor (reference,
+    symbol, relocation run) carries no data: leaving it unplaced keeps the output bytes (placement starts from zeros)
+    and lets the guardrails judge it as what it is, alignment that is dropped or inserted."""
+    if not any(n == 4 and have[a:a + 4] == b'\0' * 4 for a, _, n in merged):
+        return merged
+    import sys
+    from pathlib import Path
+    import rodata_layout as layout
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'asm-processor'))
+    try:
+        from asm_processor import ElfFile, SHT_REL
+    finally:
+        sys.path.pop(0)
+    elf = ElfFile(Path(obj).read_bytes())
+    ro = elf.find_section('.rodata')
+    symbols = elf.symbol_entries
+    refs, runs = layout.readonly_refs(elf, ro, symbols, SHT_REL)
+    anchors = set(refs) | set(runs) | {s.st_value for s in symbols if s.st_shndx == ro.index and s.st_type != 3}
+    return [span for span in merged
+            if not (span[2] == 4 and have[span[0]:span[0] + 4] == b'\0' * 4 and span[0] not in anchors)]
+
+
 def place_frozen(S, seg, cfile, text, name, log=None, owners=None):
     """Place newly compiled pools in a unit's explicit readonly storage.
 
@@ -263,6 +291,7 @@ def place_frozen(S, seg, cfile, text, name, log=None, owners=None):
                 merged[-1][2] += n
             else:
                 merged.append([a, b, n])
+        merged = _without_stray_zero_words(merged, have, obj)
         text = re.sub(r'^/\* hh-placed-function .* \*/\n', '', text, flags=re.M)
         text = layout.UNIT.sub('', text)
         if not layout.PRAGMA.search(text) and layout.FROZEN_BLOB.search(text):

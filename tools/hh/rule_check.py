@@ -388,6 +388,7 @@ def function_hits(text, fn, snippet=True):
     try: import srcbuild            # chdirs to the repository on import
     finally: os.chdir(cwd)
     b = srcbuild.fn_body(text, fn)
+    if b is None: b = one_line_definition(text, fn)
     if b is None: return None
     out = hits("", whole_body=body_of(b) if "{" in b else b, macros=macros_at(text, fn), decls=b.split("{", 1)[0])
     # 12-03 (Zach): renaming a declaration through __LINE__ token-pasting (`#define f LP(f_x, __LINE__)`) hides the file's
@@ -398,6 +399,20 @@ def function_hits(text, fn, snippet=True):
         out.append(("line-macro", "hard", "#define %s ... __LINE__" % m.group(1)))
     if snippet: out += decl_hiding(text, fn)
     return out
+
+
+def one_line_definition(text, fn):
+    """FN's definition when its head shares a line with code after it (`void *f(a) void *a; { .. }` on one line):
+    srcbuild.fn_body reads a definition only from a line that is just its head, so such a definition was never
+    checked (12-06: file057 func_8035FFA8, empty `if` and `register` locals on one line). Same head pattern as
+    srcbuild.defined_functions; the body runs to the matching brace. None when absent."""
+    code = "\n".join(l if not l.lstrip().startswith("#") else "" for l in text.splitlines())
+    m = re.search(r"(?m)^[A-Za-z_][\w \*]*?\b%s\s*\([^;{}]*\)\s*(?:[^(){};#]*;)*\s*\{" % re.escape(fn), code)
+    if not m: return None
+    i, d = m.end(), 1
+    while i < len(code) and d:
+        d += (code[i] == '{') - (code[i] == '}'); i += 1
+    return " ".join(code[m.start():i].split())
 
 
 SNIPPET_RULES = ('line-macro', 'line-if', 'decl-alias')
@@ -460,11 +475,41 @@ def main():
         rows.append(dict(seg=seg, func=fn, hits=h))
         for r, k, _ in h:
             per_rule[(k, r)] += 1; per_kind[k].add((seg, fn))
+    stray = unregistered_definitions(reg, srcs)
+    for seg, fn, path in stray:
+        h = function_hits(srcs[path], fn, snippet=False) or []
+        rows.append(dict(seg=seg, func=fn, unregistered=True, hits=h))
     out = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else "build/rule_check.json"
     json.dump(rows, open(out, "w"), indent=0)
     for (k, r), n in sorted(per_rule.items()): print("%-5s %-15s %5d hits" % (k, r, n))
     print("functions with a HARD hit: %d; with only SOFT hits: %d (of %d registered)" % (
         len(per_kind["hard"]), len(per_kind["soft"] - per_kind["hard"]), len(reg)))
+    for seg, fn, path in stray:
+        h = function_hits(srcs[path], fn, snippet=False) or []
+        print("UNREGISTERED C %s %s in %s%s" % (seg, fn, path, (": " + "; ".join("%s %s %s" % x for x in h))[:300] if h else ""))
+    print("C definitions in src with no registry entry: %d (the rules above never saw them)" % len(stray))
+    if "--strict" in sys.argv and stray: sys.exit(1)
+
+
+def unregistered_definitions(reg, srcs=None):
+    """[(seg, func, src path)]: C definitions of a unit's functions in src/ with no registry entry (12-06: file057
+    8035EF60 held an unregistered func_8035FFA8 with an empty `if`, invisible to the registry-based audit above).
+    Not counted: splat's empty stubs (`jr $ra; nop`, which srcbuild renders itself), libultra units built from SDK C,
+    and names that are not functions of the unit (a neighbour's private copy is renamed, never a definition of FN).
+    srcs: {path: text} cache, filled in."""
+    import glob, srcbuild
+    srcs = {} if srcs is None else srcs
+    out = []
+    for p in sorted(glob.glob("src/*/*.c")):
+        seg, cf = p.split("/")[1], os.path.basename(p)[:-2]
+        if (seg, cf) in srcbuild.LIBFILES: continue
+        if p not in srcs: srcs[p] = open(p).read()
+        ents = {e[0]: e for e in srcbuild.entries(seg, cf)}
+        for fn in sorted(srcbuild.defined_functions(srcs[p])):
+            e = ents.get(fn)
+            if e is None or (seg, fn) in reg or srcbuild.is_stub(e[2], e[3]): continue
+            out.append((seg, fn, p))
+    return out
 
 
 if __name__ == "__main__":

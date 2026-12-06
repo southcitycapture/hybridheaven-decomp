@@ -321,6 +321,9 @@ def read_list(ctx, lane):
     path = os.path.join(ctx.repo, lane["list"]); out = []
     if lane["kind"] == "repair":
         for r in json.loads(slurp(path)):
+            # 12-06: rule_check.py also reports C definitions in src with no registry entry; they have no
+            # matched/SEG/FUNC.c to start from (and honest_swap.py only swaps registered functions)
+            if r.get("unregistered"): continue
             if any(h[1] == "hard" for h in r.get("hits", [])):
                 out.append((r["func"], r["seg"], "matched/%s/%s.c" % (r["seg"], r["func"])))
     else:
@@ -334,10 +337,23 @@ def read_list(ctx, lane):
                 out.append((r["func"], r["seg"], r.get("start_from") or None))
         else:
             out = [(l.split()[0], l.split()[1], l.split()[2] if len(l.split()) > 2 else None) for l in lines]
+    known = _report_functions(ctx)   # 12-06: skip functions that no longer exist (retired by an extent merge)
     seen, uniq = set(), []
     for x in out:
+        if known is not None and (x[1], x[0]) not in known: continue
         if (x[0], x[1]) not in seen: seen.add((x[0], x[1])); uniq.append(x)
     return uniq[:lane["limit"]] if lane["limit"] else uniq
+
+
+def _report_functions(ctx):
+    """{(seg, func)} in the current objdiff report, or None if it can't be read (then nothing is filtered).
+    12-06: a list naming a retired function (func_8035AA14, folded into func_8035A938) restarted a failing run every
+    cycle."""
+    try:
+        rep = json.loads(slurp(os.path.join(ctx.repo, "build/progress/report.json")))
+        return {(u["name"].split("/")[0], f["name"]) for u in rep["units"] for f in u.get("functions", [])}
+    except (OSError, ValueError, KeyError):
+        return None
 
 
 def read_results(ctx, batch):

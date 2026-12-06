@@ -872,11 +872,36 @@ struct func_8038C600_StructC *func_8038C778(void)
 
 
 
-/* hh-block asm/nonmatchings/file100/8038B7E0/_mrg_keep_0fbcc99ba97a41b1.s {"functions":["func_8038C824"],"rodata":[[".late_rodata","asm/nonmatchings/file100/8038B7E0/func_8038C17C.s","D_8038DD08"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file100/8038B7E0/_mrg_keep_0fbcc99ba97a41b1.s")
+/* hh-block asm/nonmatchings/file100/8038B7E0/_ro_regular_7e14d51a76d607a3.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file100/8038B7E0/func_8038C17C.s","D_8038DD08"]]} */
+#pragma GLOBAL_ASM("asm/nonmatchings/file100/8038B7E0/_ro_regular_7e14d51a76d607a3.s")
+
+
+
+s32 func_8038C824(s32 arg0, s32 arg1) {
+    s32 count;
+
+    count = 0;
+    while (D_8038DB34[count] != NULL) {
+        count++;
+    }
+    if (arg0 >= count) {
+        return 0;
+    }
+    count = 0;
+    while (D_8038DB34[arg0][count * 4] != 1) {
+        count++;
+    }
+    count++;
+    if (arg1 >= count) {
+        return 0;
+    }
+    return 1;
+}
 void func_8038C8BC(void) {
 }
 
 void func_8038C8C4(void) {
 }
 
+/* hh-placed-function func_8038C824 */
+/* hh-rodata-layout [32,[[0,0,16],[16,24,8],[24,16,8]]] */

@@ -76,6 +76,29 @@ class GuardrailTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'frozen unit'):
             self.check([[0, 0, 8], [8, 8, 4]])
 
+    # an asm block's regular readonly object (file100 func_8038C824, 12-06): original assembly at its named address
+    BLOCK = ('/* hh-block asm/nonmatchings/file999/80000000/_ro_regular_x.s {"functions":[],"rodata":'
+             '[[".rodata","asm/nonmatchings/file999/80000000/func_80000000.s","D_80000008"]]} */\n'
+             '#pragma GLOBAL_ASM("asm/nonmatchings/file999/80000000/_ro_regular_x.s")\n')
+
+    def check_block(self, spans, size=12):
+        from types import SimpleNamespace
+        # compiler order: live word, the asm block's D_80000008 (staged as regular rodata), then a late live word
+        raw = bytes.fromhex('3f800000' '01020304' '40000000')
+        syms = [SimpleNamespace(name='D_80000008', st_value=4, st_size=4, st_shndx=1, st_type=1)]
+        return rodata_layout.check_plan(self.BLOCK, raw, size, spans, 0x80000000, syms, 1, {0, 8}, set())
+
+    def test_asm_block_object_goes_to_its_address(self):
+        self.check_block([[0, 0, 4], [4, 8, 4], [8, 4, 4]])
+
+    def test_asm_block_object_elsewhere_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'frozen unit D_80000008'):
+            self.check_block([[0, 0, 4], [4, 4, 4], [8, 8, 4]])
+
+    def test_live_output_still_keeps_compiler_order_around_asm_block_objects(self):
+        with self.assertRaisesRegex(ValueError, 'reorders compiler output'):
+            self.check_block([[0, 4, 4], [4, 8, 4], [8, 0, 4]])
+
     def test_span_inside_a_unit_is_refused(self):
         with self.assertRaisesRegex(ValueError, 'inside a unit'):
             self.check([[8, 0, 4], [0, 4, 2], [2, 6, 6]], refs=(0,))
@@ -139,3 +162,37 @@ class AuditTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         r = subprocess.run([sys.executable, 'tools/hh/rodata_layout.py', '--audit'], cwd=root, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+class StrayZeroWordTest(unittest.TestCase):
+    """rodata_owned._without_stray_zero_words (12-06, file022 func_80240FC8): the planner no longer sends a compiler
+    alignment word somewhere else as if it were data; zero words that are a unit's own (referenced) stay placed."""
+    @unittest.skipUnless(shutil.which('mips-linux-gnu-as'), 'needs MIPS binutils')
+    def test_unanchored_lone_zero_word_is_left_unplaced(self):
+        import rodata_owned
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            source, obj = root / 'z.s', root / 'z.o'
+            # +0 a float, +4 alignment zeros, +8 a double, +0x10 a referenced zero word
+            source.write_text('''.set noreorder
+.text
+f:
+    lui $2,%hi(.Lro)
+    lwc1 $f0,%lo(.Lro)($2)
+    lui $2,%hi(.Lro+8)
+    ldc1 $f2,%lo(.Lro+8)($2)
+    lui $2,%hi(.Lro+16)
+    lw $3,%lo(.Lro+16)($2)
+    jr $ra
+    nop
+.section .rodata
+.Lro:
+    .word 0x3c23d70a, 0, 0x3f0a36e2, 0xeb1c432d, 0
+''')
+            subprocess.run(['mips-linux-gnu-as', '-EB', '-mabi=32', '-mips2', '-o', obj, source], check=True)
+            have = bytes.fromhex('3c23d70a' '00000000' '3f0a36e2eb1c432d' '00000000')
+            merged = [[0, 12, 4], [4, 28, 4], [8, 16, 8], [16, 32, 4]]
+            self.assertEqual(rodata_owned._without_stray_zero_words(merged, have, obj),
+                             [[0, 12, 4], [8, 16, 8], [16, 32, 4]])
+            # a zero word contiguous with its unit (a double's low word) is part of a longer span and stays
+            self.assertEqual(rodata_owned._without_stray_zero_words([[0, 0, 20]], have, obj), [[0, 0, 20]])

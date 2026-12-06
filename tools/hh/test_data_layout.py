@@ -57,8 +57,9 @@ class SplitTest(unittest.TestCase):
             self.assertIn('lacks', data_layout.storage_problem(source.replace('= 0;\ns32', '= 1;\ns32'), block))
             path.write_text(json.dumps({'file999/80000000': {'span': ['0x80000060', '0x20'], 'storage': 'store.c',
                                                              'function': 'func_80000000'}}))
-            with self.assertRaisesRegex(ValueError, 'not both'):
-                data_layout.storage(str(path))
+            # [storage][the claimant's statics] (12-06, file009/801CBC70): both are named, the span is checked whole
+            self.assertEqual(data_layout.storage(str(path)), {('file999', '80000000'): 'store.c'})
+            self.assertEqual(data_layout.claimants(str(path)), {('file999', '80000000'): 'func_80000000'})
 
     def test_storage_after_a_function(self):
         # 12-04: the .data twin of bss_layout's "after" storage (file027/801E1BE0: a static, then a table after it)

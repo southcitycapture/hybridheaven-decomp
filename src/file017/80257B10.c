@@ -16,9 +16,9 @@ extern s32 func_801C3D20(f32, f32, f32);
 extern u8 D_8017AF38[];
 extern u8 D_8025A1D8[];
 extern u8 D_8025A228[];
-extern u8 D_8025DCE0[];
-extern u8 D_8025DD18[];
-extern u8 D_8025DD50[];
+extern const u8 D_8025DCE0[];
+extern const u8 D_8025DD18[];
+extern const u8 D_8025DD50[];
 extern void *func_801505AC(s32);
 extern void func_800058DC(void *, void *);
 extern void func_80005E44(void *, void *);
@@ -215,7 +215,9 @@ void func_80257E48(func_80257E48_Obj *arg0, func_80257E48_Arg1 *arg1) {
 }
 #undef func_80257F34
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file017/80257B10/_ro_func_80257F34.s")
+/* Readonly diagnostics, formerly _ro_func_80257F34.s. */
+const u8 D_8025DCE0[0x38] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10demo.c";
 
 #define func_80258268 func_80258268__func_80257F34
 typedef struct func_80258268_StructInner {
@@ -300,7 +302,9 @@ void func_80257F34(func_80257F34_Struct_A0 *arg0, func_80257F34_Struct_A1 *arg1)
 }
 #undef func_80258268
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file017/80257B10/_ro_func_80258268.s")
+/* Readonly diagnostics, formerly _ro_func_80258268.s. */
+const u8 D_8025DD18[0x38] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10demo.c";
 
 #define func_80258268_StructInner func_80258268_StructInner__func_80258268
 #define func_80258268_StructOuter func_80258268_StructOuter__func_80258268
@@ -343,7 +347,9 @@ void func_80258268(void *arg0, s32 arg1) {
 #undef func_80258268_StructOuter
 #undef func_802583FC
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file017/80257B10/_ro_func_802583FC.s")
+/* Readonly diagnostics, formerly _ro_func_802583FC.s. */
+const u8 D_8025DD50[0x38] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10demo.c";
 
 #define func_80258514 func_80258514__func_802583FC
 typedef struct func_80258514_Struct_Arg1 {

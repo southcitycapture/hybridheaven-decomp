@@ -1,0 +1,1 @@
+{"func": "func_8035FFA8", "segment": "file057", "model": "claude-fable-5-2", "verified": "MATCH", "claimed": "RESULT: MATCH", "checks": 7, "turns": 33, "seconds": 279, "input_tokens": 64, "output_tokens": 24311, "cache_read": 1777271, "cache_write": 86712, "cost_usd_equiv": 2.7157982, "start_ts": "2026-12-06T13:41:33Z", "ts": "2026-12-06T13:46:12Z"}

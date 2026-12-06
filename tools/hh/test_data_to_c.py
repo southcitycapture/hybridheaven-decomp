@@ -126,6 +126,23 @@ class DataToCTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             D.inline_string_block(STRINGS.replace("4 80100004", "4 80100010"), STRING_BYTES)
 
+    def test_keep_inlined_restores_only_previously_converted_blocks(self):
+        # A from-scratch render emits readonly blocks as GLOBAL_ASM; the blocks the unit's previous source had
+        # converted to C (and only those) are converted again, so a re-render cannot lose C data credit
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = os.path.join(tmp, "_ro_func_80100100.s"), os.path.join(tmp, "_ro_func_80100200.s")
+            for path in (a, b):
+                with open(path, "w") as f:
+                    f.write(STRINGS)
+            text = ('extern u8 D_80100000[];\n#pragma GLOBAL_ASM("%s")\n#pragma GLOBAL_ASM("%s")\n' % (a, b))
+            previous = "/* Readonly diagnostics, formerly _ro_func_80100100.s. */\nconst u8 D_80100000[0x8] =\n"
+            out = D.keep_inlined(text, previous, STRING_BYTES)
+            self.assertIn("/* Readonly diagnostics, formerly _ro_func_80100100.s. */\nconst u8 D_80100000[", out)
+            self.assertIn('#pragma GLOBAL_ASM("%s")' % b, out)
+            self.assertNotIn('#pragma GLOBAL_ASM("%s")' % a, out)
+            self.assertIn("extern const u8 D_80100000[];", out)
+            self.assertEqual(D.keep_inlined(text, "", STRING_BYTES), text)    # nothing converted before: unchanged
+
     @unittest.skipUnless(os.path.exists(os.path.join(HH, "tools/ido/7.1/cc")), "IDO not available")
     def test_inline_strings_ido_readonly_layout(self):
         from elftools.elf.elffile import ELFFile

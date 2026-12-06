@@ -1,4 +1,13 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+struct func_801C3174_Global {
+    u32 unk0;
+    u16 unk4;
+    u16 unk6;
+    f32 unk8;
+};
+struct func_801C3174_Global D_801E0B20 = { 0x01900000, 0, 0x1100, 1.0f };
+/* hh-data-storage end */
 
 extern s32 func_80010550();
 extern s32 func_8012AE54(void *, s32, s32, f32);
@@ -313,13 +322,6 @@ struct func_801C3174_Obj {
     f32 unk48;
     u8 pad2[0x10];
     struct func_801C3174_Sub *unk5C;
-};
-
-struct func_801C3174_Global {
-    u32 unk0;
-    u16 unk4;
-    u16 unk6;
-    f32 unk8;
 };
 
 extern void func_800058DC(void *a, void *b);
@@ -844,4 +846,3 @@ void func_801C3A1C(void *arg0, s32 arg1) {
         }
     }
 }
-

@@ -487,6 +487,33 @@ extern int D_80000008;
                                         'u64 D_80000010 = 0;\nvoid func_80000000(void) { D_80000010 = 0; }\n')
         self.assertIn('D_80000010', private)
 
+    def test_unit_storage_type_and_object_are_the_snippets_own(self):
+        # file009 func_801C1B38: the unit's storage defines the struct and D_801E0B00; the snippet carries the same
+        # typedef and an extern (from its context.h). Both name the unit's object: no private alias (as1 shares one
+        # %hi between its stores only for a symbol defined in the same object)
+        storage = (R.STORAGE_BEGIN + '\ntypedef struct T {\n    s32 unk0;\n    f32 unk8;\n} T;\n'
+                   'T D_80000010 = { 1, 2.0f };\n' + R.STORAGE_END + '\n')
+        snippet = ('typedef struct T {\n    s32 unk0;\n    f32 unk8;\n} T;\nextern T D_80000010;\n'
+                   'void func_80000000(void) { T *p = &D_80000010; p->unk0 = 0; }\n')
+        for alias in ('isolate', True):
+            body, private = self._isolate_body(storage, snippet, alias)
+            self.assertNotIn('D_80000010', private)
+            self.assertNotIn('T', private)
+            self.assertNotIn('typedef struct T {', body)
+        # a type that differs from the file's is still a private copy, and so is the object declared with it
+        other = snippet.replace('f32 unk8;', 's32 unk8;')
+        body, private = self._isolate_body(storage, other)
+        self.assertIn('T', private)
+        self.assertIn('D_80000010', private)
+        # an extern of another type than the definition stays private
+        _, private = self._isolate_body(storage, 'extern s32 D_80000010;\nvoid func_80000000(void) { D_80000010 = 0; }\n')
+        self.assertIn('D_80000010', private)
+        # the same definitions outside the storage block (a neighbour's) keep today's private copies
+        bare = storage.replace(R.STORAGE_BEGIN + '\n', '').replace(R.STORAGE_END + '\n', '')
+        _, private = self._isolate_body(bare, snippet)
+        self.assertIn('T', private)
+        self.assertIn('D_80000010', private)
+
     def test_landing_function_own_readonly_leaves_the_kept_twin(self):
         # file025 func_801C9E80: its kept block also carried the late float of a C neighbour; once it lands, the twin
         # must hold only that float (its own jump table comes from its C switch), so the twin can become C data

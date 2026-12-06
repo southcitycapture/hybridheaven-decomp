@@ -1,5 +1,43 @@
 #include "common.h"
 
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern u8 D_80000000[];
+extern u8 D_801E4070[];
+extern void func_801CD288();
+extern void func_801CD420();
+u32 D_801E0D10[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CD288,
+    0x00000000,
+};
+
+u32 D_801E0D24[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CD420,
+    0x00000000,
+};
+
+u32 D_801E0D38[0x8] = {
+    0x0168005B, 0x0002000F, (u32)D_801E4070, 0x002F0000,
+    0x0168005B, 0x00000000, (u32)D_801E0D38, 0x00000000,
+};
+
+u32 D_801E0D58[0x4] = {
+    0x0168005A, 0x0002000F, (u32)D_801E4070, 0x002F0000,
+};
+
+u32 D_801E0D68[0x4] = {
+    0x0168005A, 0x00000000, (u32)D_801E0D58, 0x00000000,
+};
+
+/* D_801E0D7E = D_801E0D78 + 0x6 (unaligned: IDO aligns C objects to 4) */
+u32 D_801E0D78[0x4] = {
+    0x01680059, 0x0002000F, (u32)D_801E4070, 0x002F0000,
+};
+
+u32 D_801E0D88[0x4] = {
+    0x01680059, 0x00000000, (u32)D_801E0D78, 0x00000000,
+};
+/* hh-data-storage end */
+
 extern f32 D_801E33A4;
 extern f32 D_801E33A8;
 extern f32 D_801E33AC;
@@ -22,8 +60,6 @@ extern u8 D_801E0CA0[];
 extern u8 D_801E0CB8[];
 extern u8 D_801E0CE8[];
 extern u8 D_801E0CFC[];
-extern u8 D_801E0D10[];
-extern u8 D_801E0D24[];
 extern u8 D_801E4070[];
 #define func_801CD208 func_801CD208__decl
 extern u8 func_801CD208[];
@@ -827,8 +863,152 @@ void func_801CC9B0(struct func_801CC9B0_Struct *arg0, void **arg1) {
 #undef func_801CC660_Struct
 #undef func_801CC9B0_Struct
 
-/* hh-block asm/nonmatchings/file009/801CBC70/_mrg_keep_7cde5e0d34f12591.s {"functions":["func_801CCA44"],"rodata":[],"rodata_bytes":[2149462960,5852736,132]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file009/801CBC70/_mrg_keep_7cde5e0d34f12591.s")
+
+#define D_8008D544 D_8008D544__func_801CCA44
+#define D_801E0D68 D_801E0D68__func_801CCA44
+#define D_801E0D88 D_801E0D88__func_801CCA44
+#define D_801E4080 D_801E4080__func_801CCA44
+#define func_80011198 func_80011198__func_801CCA44
+#define func_800113D0 func_800113D0__func_801CCA44
+#define func_80126A0C func_80126A0C__func_801CCA44
+#define func_801CC660_Struct func_801CC660_Struct__func_801CCA44
+#define func_801CCD58 func_801CCD58__func_801CCA44
+#define func_801CCD58_Inner func_801CCD58_Inner__func_801CCA44
+#define func_801CCD58_Outer func_801CCD58_Outer__func_801CCA44
+/* lastopen study 2026-12-06 (Fable 5.2). try_func: score 185/197 "instructions match but an address is wrong" (only the function static `counter`, ROM 0x801E0D98). rule_check: no hits. srcbuild infile today: FAIL "unplaced writable storage: .data=0x10"; dry run (lastopen/dry2.py, stand-in span 0x801E0D90+0x10) -> ACC owned-layout-named-isolate-data-only. Needs unit file009/801CBC70 to own its .data up to 0x801E0DA0. Key: all 32 case labels written out (no if(0), no volatile). */
+typedef struct func_801CC660_Struct {
+    u8 pad[0x4C];
+    u16 unk4C;
+    u16 unk4E;
+} func_801CC660_Struct;
+extern func_801CC660_Struct *D_801E4080;
+struct func_801CCD58_Inner {
+    u8 pad0[0x7C];
+    void *unk7C;
+    u16 unk80;
+};
+struct func_801CCD58_Outer {
+    u8 pad0[0x5C];
+    struct func_801CCD58_Inner *unk5C;
+};
+void func_801CCD58(struct func_801CCD58_Outer *arg0, s32 arg1);
+
+
+struct func_801CCA44_StructVec { s32 x, y, z; };
+struct func_801CCA44_StructNode {
+    u8 pad[0x1C];
+    union {
+        struct func_801CCA44_StructVec v;
+        struct { s32 x; u16 unk20; u16 unk22; s32 z; } f;
+    } u;
+    u8 pad28[0x54];
+    void *unk7C;
+    u16 unk80, unk82;
+    u8 pad84[4];
+    struct func_801CCA44_StructVec saved;
+};
+struct func_801CCA44_StructOuter {
+    u8 pad[0x5C];
+    struct func_801CCA44_StructNode *node;
+};
+struct func_801CCA44_StructData {
+    s32 unk0;
+    u16 unk4, unk6;
+    s32 unk8;
+    u16 unkC;
+};
+struct func_801CCA44_StructGlobal {
+    u8 pad[0x47D];
+    u8 unk47D;
+    u8 pad47E[0xEF0-0x47E];
+    u16 unkEF0;
+};
+extern u32 D_801E0D68[];
+extern u32 D_801E0D88[];
+extern u8 D_8008D544;
+extern s32 func_80126A0C(void *, s32, s32, void *);
+extern void func_80011198(void *, void *, void *);
+extern void func_800113D0(void *, void *);
+#define DATA ((struct func_801CCA44_StructData *)D_801E4070)
+#define GLOBAL ((struct func_801CCA44_StructGlobal *)D_801BBBF0)
+void func_801CCA44(struct func_801CCA44_StructOuter *arg0, void *arg1)
+{
+    struct func_801CCA44_StructNode *p;
+    static u8 counter = 0;
+    p = arg0->node;
+    if (func_80126944() != 1) {
+        if (counter == 0) {
+            if (func_80126A0C(arg0, 0x1AA, 0, p) != 1) return;
+            counter++;
+        }
+        if (counter == 1) {
+            if (func_80126A0C(arg0, 0x1AB, 0, p) != 1) return;
+            counter++;
+        }
+        if (counter == 2) {
+            if (func_80126A0C(arg0, 0x1AC, 0, p) != 1) return;
+            counter++;
+        }
+        if (counter == 3) {
+            if (func_80126A0C(arg0, 0x1AD, 0, p) != 1) return;
+            counter++;
+        }
+        if (counter == 4) {
+            if (func_80126A0C(arg0, 0x1AF, 0, p) != 1) return;
+            counter++;
+        }
+    }
+    if (D_801E4080->unk4C != 0) {
+        p->saved = p->u.v;
+        DATA->unk0 = p->u.v.x;
+        DATA->unk4 = p->u.f.unk22 | 1;
+        counter = 0;
+        if (func_80126944() == 1) DATA->unk4 &= ~0x10;
+        DATA->unkC = p->u.f.unk20;
+        DATA->unk6 = p->u.v.x;
+        DATA->unk8 = 0;
+        func_80011198(arg1, p, DATA);
+        if (p->u.f.unk22 & 1) {
+            func_800113D0(arg1, &p->u.f.unk22);
+        }
+        switch (((u8 *)D_801E4080)[0x30]) {
+        case 16: case 17: case 18: case 30: case 31: case 32:
+            p->unk7C = D_801E0D68;
+            break;
+        case 1: case 2: case 3: case 4: case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29:
+        default:
+            p->unk7C = D_801E0D88;
+            break;
+        case 5: case 6: case 7: case 8:
+            p->unk7C = D_801E0D68;
+            break;
+        }
+        p->unk82 = 3;
+        p->unk80 = 3;
+        if (func_80126944() == 0) {
+            GLOBAL->unk47D = (GLOBAL->unk47D & ~0x60) | 0x40;
+            if (GLOBAL->unkEF0 & 0x100) {
+                if (D_8008D544 != 0) p->unk82 = 0x82;
+                else p->unk82 = 0x41;
+                p->unk7C = DATA;
+            }
+        }
+        func_800058DC(arg0, func_801CCD58);
+    }
+}
+#undef DATA
+#undef GLOBAL
+#undef D_8008D544
+#undef D_801E0D68
+#undef D_801E0D88
+#undef D_801E4080
+#undef func_80011198
+#undef func_800113D0
+#undef func_80126A0C
+#undef func_801CC660_Struct
+#undef func_801CCD58
+#undef func_801CCD58_Inner
+#undef func_801CCD58_Outer
 
 #define D_801E4080 D_801E4080__func_801CCD58
 #define func_801CCDE4 func_801CCDE4__func_801CCD58
@@ -991,7 +1171,7 @@ void func_801CCFEC(struct func_801CCFEC_Struct *arg0, s32 arg1) {
     effect.directionX = arg0->unk7C;
     effect.directionZ = arg0->unk84;
     sp82 = D_8001EF38(effect.directionX, effect.directionZ);
-    effect.scale = D_801E3430;
+    effect.scale = (0.05000000074505806f);
     arg0->unk88 = sp82;
     arg0->unk4E = 0;
     effect.lifetime = 5.0f;
@@ -1196,6 +1376,16 @@ void func_801CD420(void *arg0, s32 arg1) {
 
 
 
+
+
+
+
+
+
+
+
+/* Readonly constants retained after the last ASM donor became C. */
+
 static const unsigned char rodata_801CBC70[] = {
     0x65, 0x66, 0x66, 0x65, 0x63, 0x74, 0x5F, 0x61, 0x75, 0x72, 0x61, 0x5F, 0x74, 0x69, 0x6D, 0x65,
     0x20, 0x25, 0x64, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x69, 0x74, 0x65, 0x6D, 0x5F, 0x65, 0x66, 0x66,
@@ -1215,6 +1405,7 @@ static const unsigned char rodata_801CBC70[] = {
 /* hh-owned-pool func_801CC260 801E3328 801E33A4 */
 /* hh-owned-pool func_801CC6F0 801E33A4 801E33A8 */
 /* hh-owned-pool func_801CC830 801E33A8 801E33B0 */
+/* hh-owned-pool func_801CCA44 801E33B0 801E3430 */
 /* hh-owned-pool func_801CCFEC 801E3430 801E3434 */
 /* hh-owned-pool func_801CD288 801E3434 801E343C */
 /* hh-owned-pool func_801CD420 801E343C 801E3440 */

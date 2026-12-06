@@ -20,7 +20,10 @@ Modelled: {"config_file", "model": {...}}: time advances in step_s steps from `f
   run costs its pools true_cost per run spread over run_min minutes, plus the owner's own use per hour; resets
   happen at the given times; the meters are read every step. Reports per pool the peak against the cap, the
   spend per epoch, and per lane the runs done vs the list's capacity; `expect` {"max_overshoot_pct": X} fails the
-  scenario when a meter ever goes more than X points over the hard cap in force.
+  scenario when a meter ever goes more than X points over the hard cap in force (not counting the owner's own use
+  while the pool is closed with nothing in flight: no controller decision can prevent that), and {"kills_only_at_caps_or_cutoffs":
+  true} when a lane is killed while none of its pools is CLOSED and no lane/blast window closed. An optional "state"
+  (the controller's state.json at `from`, ISO times allowed) starts the model mid-blast.
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -139,23 +142,41 @@ def model(sc, cfg, quiet):
     reset_at = {p: P.T(v) for p, v in m["reset_at"].items()}
     resets = sorted(((P.T(r["t"]), r) for r in m.get("resets", [])), key=lambda x: x[0])
     frac = {n: 0.0 for n in lanes}
-    state, out, ok = {}, [], True
+    # the controller's state at `from` (a window that starts mid-blast: epochs already counted, readings so far);
+    # time fields may be ISO strings
+    state = json.loads(json.dumps(sc.get("state", {})))
+    for ps in state.get("pools", {}).values():
+        for k in ("base_reset", "epoch_start", "last_reset_t", "last_good_t"):
+            if isinstance(ps.get(k), str): ps[k] = P.T(ps[k])
+    out, ok = [], True
+    kill_rule = sc.get("expect", {}).get("kills_only_at_caps_or_cutoffs")
+    idle_own = {}                                       # pool -> owner's use while closed and idle (reset with the pool)
     peak = {p: (0.0, None, 0.0) for p in cfg["pools"]}   # (overshoot, when, hard)
     spent = {}                                          # (pool, epoch) -> points spent by lanes
     hit = {}
     while t < end:
         while resets and resets[0][0] <= t:
             _, r = resets.pop(0)
-            used[r["pool"]] = float(r.get("to", 0.0)); reset_at[r["pool"]] = P.T(r["new_reset"])
+            used[r["pool"]] = float(r.get("to", 0.0)); reset_at[r["pool"]] = P.T(r["new_reset"]); idle_own[r["pool"]] = 0.0
             out.append("%s  -- %s reset (%s)" % (P.iso(t), r["pool"], r.get("note", "")))
         readings = {p: {"used": round(used[p], 1), "reset": reset_at[p] + (t % 2), "t": t} for p in cfg["pools"]
                     if p in used}
         actions, pools, report, events = P.step(cfg, state, readings, W.snap(), t)
-        for a in actions: W.apply(a)
+        for a in actions:
+            # a kill is only for a pool at its kill line / outside every cap window, or a lane or blast window that
+            # closed; anything else (a pause turned kill, a crash-loop guard) would throw away paid-for runs
+            if kill_rule and a["op"] == "stop" and a.get("kill") and a["lane"] in lanes and not (
+                    any(pools[p]["status"] == "CLOSED" for p in P.lane_pools(cfg, lanes[a["lane"]]))
+                    or a["reason"].startswith(("window closed", "outside the blast window"))):
+                ok = False; out.append("   FAIL %s: kill of %s not at a cap or cutoff (%s)" % (P.iso(t), a["lane"], a["reason"]))
+            W.apply(a)
         said = [P.describe(a) for a in actions if a["op"] != "land"] + [e for e in events if "RESET" in e or "closed" in e or "reopened" in e]
         if said: out.append("%s  [%s]  %s" % (P.iso(t), _pools_line(pools), "; ".join(said)))
         for p, pp in pools.items():
-            if pp["hard"] > 0 and p in used and used[p] - pp["hard"] > peak[p][0]: peak[p] = (used[p] - pp["hard"], t, pp["hard"])
+            # the controller's overshoot: the meter minus the owner's own use while this pool was closed with nothing
+            # in flight (the controller can neither prevent nor offset it; own use while it runs still counts)
+            over = used.get(p, 0.0) - idle_own.get(p, 0.0) - pp["hard"]
+            if pp["hard"] > 0 and p in used and over > peak[p][0]: peak[p] = (over, t, pp["hard"])
             if pp["status"] == "CLOSED" and p not in hit and pp["hard"] > 0: hit[p] = t
         # advance time: in-flight runs spend and finish
         for n, w in W.L.items():
@@ -171,7 +192,10 @@ def model(sc, cfg, quiet):
             frac[n] += w["inflight"] * dt / (rm * 60.0)
             done = int(frac[n]); frac[n] -= done
             if done: W.finish(n, done)
-        for p, h in m.get("own_use", {}).items(): used[p] = used.get(p, 0.0) + h * dt / 3600.0
+        for p, h in m.get("own_use", {}).items():
+            used[p] = used.get(p, 0.0) + h * dt / 3600.0
+            if pools.get(p, {}).get("status") == "CLOSED" and not pools[p].get("inflight"):
+                idle_own[p] = idle_own.get(p, 0.0) + h * dt / 3600.0
         t += dt
     out.append("== pools")
     for p in cfg["pools"]:

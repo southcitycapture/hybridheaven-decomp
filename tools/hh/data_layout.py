@@ -63,9 +63,10 @@ def storage(path=SPLITS):
     out = {}
     for key, value in placements(path).items():
         if isinstance(value, dict) and value.get('storage'):
-            # storage + function only with "after" blocks: the span is [storage][the function's statics][after ...]
-            if value.get('function') and not value.get('after'):
-                raise ValueError('a .data span names either its function or its storage file, not both: ' + key)
+            # storage + function: the span is [storage][the function's statics][after ...] ("after" optional: 12-06,
+            # file009/801CBC70 is [D_801E0D10..D_801E0D88][func_801CCA44's static counter]). Before the claimant is C the
+            # unit's .data is storage only and must lie inside the span; once it is C, the whole span is checked byte
+            # for byte at its address (srcbuild.data_problem), as for every other span
             out[tuple(key.split('/'))] = value['storage']
     return out
 

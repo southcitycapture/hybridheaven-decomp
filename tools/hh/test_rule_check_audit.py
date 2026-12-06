@@ -132,3 +132,37 @@ class VoidDiscard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StrayDefinitions(unittest.TestCase):
+    """12-06: file057 func_8035FFA8, an unregistered one-line K&R definition with an empty `if` in src/: the audit
+    reads it (one_line_definition) and reports C definitions with no registry entry (unregistered_definitions)."""
+    ONE_LINE = ('#include "common.h"\n'
+                'void *func_80000040(arg0) void *arg0; { register s32 *p; p = arg0; if (p == NULL) {} return p; }\n')
+
+    def test_one_line_definition_is_checked(self):
+        self.assertIn('empty-if', fhard(self.ONE_LINE))
+        self.assertIn('register', fhard(self.ONE_LINE))
+
+    def test_absent_definition_is_none(self):
+        self.assertIsNone(RC.function_hits('extern void *func_80000040(void *);\n', 'func_80000040'))
+
+    def test_unregistered_definitions_are_reported(self):
+        import tempfile
+        from types import SimpleNamespace
+        from unittest import mock
+        fake = SimpleNamespace(
+            LIBFILES=set(),
+            entries=lambda seg, cf: [('func_80000040', 'x.s', 0x10, 0x20, 0x80000040),
+                                     ('func_80000060', 'y.s', 0x30, 8, 0x80000060)],
+            defined_functions=lambda text: {'func_80000040', 'func_80000060'},
+            is_stub=lambda off, size: size == 8)
+        with tempfile.TemporaryDirectory() as td, mock.patch.dict(sys.modules, {'srcbuild': fake}):
+            os.makedirs(os.path.join(td, 'src/file999'))
+            open(os.path.join(td, 'src/file999/80000040.c'), 'w').write(self.ONE_LINE)
+            cwd = os.getcwd(); os.chdir(td)
+            try:
+                self.assertEqual(RC.unregistered_definitions(set()), [('file999', 'func_80000040', 'src/file999/80000040.c')])
+                self.assertEqual(RC.unregistered_definitions({('file999', 'func_80000040')}), [])
+            finally:
+                os.chdir(cwd)

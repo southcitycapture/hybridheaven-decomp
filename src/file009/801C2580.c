@@ -1,8 +1,157 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+struct func_801C2E20_Struct10 {
+    s32 unk0;
+    s16 unk4;
+    u16 unk6;
+    f32 unk8;
+};
+struct func_801C2E20_Struct10 D_801E0B10 = { 0x01900000, 0, 0x1100, 1.0f };
+/* hh-data-storage end */
 
 #pragma GLOBAL_ASM("asm/nonmatchings/file009/801C2580/D_801E2710.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file009/801C2580/func_801C2580.s")
+#define D_801BBBF0 D_801BBBF0__func_801C2580
+#define func_800058DC func_800058DC__func_801C2580
+#define func_8013A1B4 func_8013A1B4__func_801C2580
+#define func_801C2820 func_801C2820__func_801C2580
+#define func_801C29BC func_801C29BC__func_801C2580
+#define func_801C2A74 func_801C2A74__func_801C2580
+#define func_801C2B00 func_801C2B00__func_801C2580
+#define func_801C2C80 func_801C2C80__func_801C2580
+#define func_801C3B10 func_801C3B10__func_801C2580
+#define func_801C3B2C func_801C3B2C__func_801C2580
+#define func_801C3B5C func_801C3B5C__func_801C2580
+#define func_801C3BAC func_801C3BAC__func_801C2580
+#define func_801C3BBC func_801C3BBC__func_801C2580
+#define func_801C3BF0 func_801C3BF0__func_801C2580
+#define func_801E5010 func_801E5010__func_801C2580
+/* Fable 5.2 12-06 (parked trio unparked): the unit owns its .data object (tools/hh/data_storage/file009/); reached through a local pointer. */
+extern struct func_801C2E20_Struct10 D_801E0B10;
+
+struct func_801C2580_State {
+    u8 pad[0x78];
+    s16 active;
+};
+struct func_801C2580_Object {
+    u8 pad[0x2C];
+    u32 flags;
+    u8 pad30[0x2C];
+    struct func_801C2580_State *state;
+};
+struct func_801C2580_Config {
+    u8 pad[0x1B8];
+    u16 first;
+    u8 pad1BA[2];
+    s32 data;
+    f32 value;
+    u16 second;
+    u8 pad1C6[2];
+    s32 data2;
+    f32 value2;
+    u8 pad1D0[0x10];
+    f32 unk1E0;
+};
+extern struct func_801C2580_Config D_801BBBF0;
+extern s32 func_801C3BBC(void);
+extern void func_801C3B10(s32);
+extern void func_801C3BAC(u16);
+extern void func_801C3B2C(s32);
+extern void func_801C3BF0(void);
+extern void func_801C3B5C(void);
+extern void func_800058DC(void *, void *);
+extern void func_801E5010(void);
+extern void func_8013A1B4();
+extern void func_801C2820();
+extern void func_801C29BC();
+extern void func_801C2A74();
+extern void func_801C2B00();
+extern void func_801C2C80();
+
+void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
+    struct func_801C2580_State *state;
+    struct func_801C2E20_Struct10 *param = &D_801E0B10;
+
+    state = arg0->state;
+    switch (func_801C3BBC()) {
+    case 0:
+        break;
+    case 1:
+        func_801C3B10(0);
+        func_801C3BAC(0);
+        func_801C3B2C(0);
+        param->unk8 = D_801BBBF0.unk1E0;
+        func_801C3BF0();
+        arg0->flags |= 0x40;
+        func_801C3B5C();
+        func_800058DC(arg0, func_801E5010);
+        break;
+    case 2:
+        arg0->flags &= ~0x4000;
+        param->unk0 = D_801BBBF0.data2;
+        param->unk4 = 0;
+        param->unk6 = D_801BBBF0.second;
+        param->unk8 = D_801BBBF0.value2;
+        state->active = 1;
+        func_800058DC(arg0, func_801C2820);
+        break;
+    case 3:
+        param->unk0 = D_801BBBF0.data;
+        param->unk4 = 0;
+        param->unk6 = D_801BBBF0.first;
+        param->unk8 = D_801BBBF0.value;
+        state->active = 1;
+        func_800058DC(arg0, func_801C29BC);
+        break;
+    case 4:
+        arg0->flags &= ~0x4000;
+        param->unk0 = D_801BBBF0.data;
+        param->unk4 = 0;
+        param->unk6 = D_801BBBF0.first;
+        param->unk8 = D_801BBBF0.value;
+        state->active = 1;
+        func_8013A1B4(arg1, *param, 0xFFFFFF);
+        func_800058DC(arg0, func_801C2A74);
+        break;
+    case 5:
+        param->unk0 = D_801BBBF0.data;
+        param->unk4 = 0;
+        param->unk6 = D_801BBBF0.first;
+        param->unk8 = D_801BBBF0.value;
+        state->active = 1;
+        func_800058DC(arg0, func_801C2B00);
+        break;
+    case 6:
+        arg0->flags &= ~0x4000;
+        param->unk0 = D_801BBBF0.data2;
+        param->unk4 = 0;
+        param->unk6 = D_801BBBF0.second;
+        param->unk8 = D_801BBBF0.value2;
+        state->active = 1;
+        func_800058DC(arg0, func_801C2C80);
+        break;
+    default:
+        func_801C3B10(0);
+        func_801C3BAC(0);
+        func_800058DC(arg0, func_801E5010);
+        break;
+    }
+}
+#undef D_801BBBF0
+#undef func_800058DC
+#undef func_8013A1B4
+#undef func_801C2820
+#undef func_801C29BC
+#undef func_801C2A74
+#undef func_801C2B00
+#undef func_801C2C80
+#undef func_801C3B10
+#undef func_801C3B2C
+#undef func_801C3B5C
+#undef func_801C3BAC
+#undef func_801C3BBC
+#undef func_801C3BF0
+#undef func_801E5010
 
 struct func_801C2820_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
 struct func_801C2820_S24 { u8 pad0[0x2C]; struct func_801C2820_S2C *unk2C; };
@@ -110,11 +259,6 @@ struct func_801C2E20_Struct0 {
     u8 pad0[0x5C];
     s32 unk5C;
 };
-struct func_801C2E20_Struct10 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
 extern s32 func_80011140(s32, s32, struct func_801C2E20_Struct10, s32);
 struct func_801C2F0C_StructBBBF0 {
     u8 pad0[0x1B4];
@@ -210,7 +354,83 @@ void func_801C2BDC(struct func_801C2E20_Struct0 *arg0, s32 arg1)
 }
 #undef func_801C2E20_Struct0
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file009/801C2580/func_801C2C80.s")
+#undef B
+#define D_801BBBF0 D_801BBBF0__func_801C2C80
+#define func_8012CE9C func_8012CE9C__func_801C2C80
+#define func_801C2580 func_801C2580__func_801C2C80
+#define func_801C2820_S0 func_801C2820_S0__func_801C2C80
+#define func_801C2820_S10 func_801C2820_S10__func_801C2C80
+#define func_801C2820_S24 func_801C2820_S24__func_801C2C80
+#define func_801C2820_S2C func_801C2820_S2C__func_801C2C80
+#define func_801C2820_SB func_801C2820_SB__func_801C2C80
+#define func_801C2E20 func_801C2E20__func_801C2C80
+#define func_801C2F0C_StructBBBF0 func_801C2F0C_StructBBBF0__func_801C2C80
+/* Fable 5.2 12-06 (parked trio unparked): the unit owns its .data object (tools/hh/data_storage/file009/); reached through a local pointer. */
+struct func_801C2820_S10 { s32 unk0; s32 unk4; s32 unk8; };
+extern s32 func_8012CE9C(s32, s32, struct func_801C2820_S10, s32);
+extern void func_801C2580();
+struct func_801C2820_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
+struct func_801C2820_S24 { u8 pad0[0x2C]; struct func_801C2820_S2C *unk2C; };
+struct func_801C2820_S0 { u8 pad0[0x24]; struct func_801C2820_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
+struct func_801C2F0C_StructBBBF0 {
+    u8 pad0[0x1B4];
+    u16 unk1B4;
+    u8 pad1[0x1E0 - 0x1B6];
+    f32 unk1E0;
+};
+
+struct func_801C2820_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; s32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
+extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
+#define B ((struct func_801C2820_SB *)&D_801BBBF0)
+extern void func_801C2E20();
+void func_801C2C80(struct func_801C2820_S0 *arg0, s32 arg1) {
+    s32 sp34;
+    struct func_801C2E20_Struct10 *param = &D_801E0B10;
+    s32 sp2C;
+
+    sp34 = arg0->unk5C;
+    if (B->unk1B4 & 1) {
+        B->unk1B4 = B->unk1B4 & 0xFFFE;
+        func_800058DC(arg0, func_801C2580);
+        return;
+    }
+    arg0->unk24->unk2C->unk12 += B->unk1D0;
+    func_8012A7F4(arg0, B->unk1B8, B->unk1BC, 0x80);
+    func_8012AEE0(arg0, B->unk1C0);
+    arg0->unk24->unk2C->unk12 -= B->unk1D0;
+    if (func_8012CE9C(arg1, sp34, *(struct func_801C2820_S10 *)param, 10) == 0) {
+        func_80010550(arg1, sp34);
+        sp2C = 0;
+        if (B->unk1D2 != 0) {
+            if ((u16)--B->unk1D2 == 0) {
+                sp2C = 1;
+                func_801C3C3C(0);
+                arg0->unk24->unk2C->unk4 = *(f32 *)&B->unk1B8;
+                arg0->unk24->unk2C->unkC = *(f32 *)&B->unk1BC;
+            }
+        }
+        if (func_8012AE54(arg0, B->unk1B8, B->unk1BC, 0x3FC00000) == 0 || sp2C != 0) {
+            arg0->unk44 = 0.0f;
+            arg0->unk40 = 0.0f;
+            arg0->unk48 = 0.0f;
+            param->unk0 = 0x01680041;
+            param->unk6 = 0;
+            func_800058DC(arg0, func_801C2E20);
+        }
+    }
+}
+#undef B
+#undef D_801BBBF0
+#undef func_8012CE9C
+#undef func_801C2580
+#undef func_801C2820_S0
+#undef func_801C2820_S10
+#undef func_801C2820_S24
+#undef func_801C2820_S2C
+#undef func_801C2820_SB
+#undef func_801C2E20
+#undef func_801C2F0C_StructBBBF0
+#define B ((struct func_801C2820_SB *)&D_801BBBF0)
 
 
 struct func_801C2E20_Struct12 {
@@ -265,8 +485,9 @@ struct func_801C2F0C_Struct20 {
 extern void func_801C3B5C();
 extern s32 func_801C3BBC();
 extern u8 D_801BBDA0[];
-extern f32 D_801E0B18;
 
+extern s32 func_801C3B20();
+extern s32 func_801C3B3C();
 s32 func_801C2F0C(u16 arg0, void *arg1) {
     struct func_801C2F0C_Struct20 *src;
 
@@ -279,7 +500,7 @@ s32 func_801C2F0C(u16 arg0, void *arg1) {
         if (func_801C3BBC() != 0) {
             D_801BBBF0.unk1B4 = D_801BBBF0.unk1B4 | 1;
         }
-        D_801BBBF0.unk1E0 = D_801E0B18;
+        D_801BBBF0.unk1E0 = D_801E0B10.unk8;
         func_801C3BAC(arg0);
         func_801C3B5C();
         func_801C3BBC();
@@ -303,4 +524,3 @@ s32 func_801C2FF8(void) {
 void func_801C3044(s32 arg0, struct func_801C3BBC_Struct *arg1) {
     func_801C3BBC(arg0, arg1);
 }
-

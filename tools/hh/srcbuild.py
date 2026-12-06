@@ -688,7 +688,13 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
     flush()
     lines += sum((['#pragma GLOBAL_ASM("%s")' % padded_block(p), ""] for _, p in pending), [])
     if pad: lines += ['#pragma GLOBAL_ASM("%s")' % pad_asm(seg, cfile, pad), ""]
-    return "\n".join(lines) + "\n", ranges
+    text = "\n".join(lines) + "\n"
+    # readonly diagnostics strings the unit's current source defines in C (data_to_c.py --inline-strings) stay C
+    path = "src/%s/%s.c" % (seg, cfile)
+    if os.path.exists(path):
+        import data_to_c
+        text = data_to_c.keep_inlined(text, open(path).read(), IMG)
+    return text, ranges
 
 def asmproc_force(text, planned=False):
     """['--force'] for a unit with a readonly layout plan but no GLOBAL_ASM left (M2): asm-processor skips such files,

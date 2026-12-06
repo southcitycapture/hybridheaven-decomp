@@ -41,6 +41,7 @@ def frozen_units(text, base, symbols, ro_index):
     """Frozen readonly units (11-18, Fable review): raw byte blobs and GLOBAL_ASM block data. Each must land at the
     offset its name/metadata states. Returns [(raw_offset, length, wanted_offset, label)]."""
     byname = {s.name: s.st_value for s in symbols if s.st_shndx == ro_index}
+    sizes = {s.name: (s.st_value, getattr(s, 'st_size', 0)) for s in symbols if s.st_shndx == ro_index}
     out = []
     for m in FROZEN_BLOB.finditer(text):
         n = len(re.findall(r'\b0x[0-9A-Fa-f]{2}\b', m[4]))
@@ -57,6 +58,18 @@ def frozen_units(text, base, symbols, ro_index):
             if len(hits) != 1:
                 raise ValueError('asm block data at %08X (%s): %d candidate symbols in the object' % (addr, m[1], len(hits)))
             out.append((hits.pop(), n, addr - base, 'data@%08X' % addr))
+        # An asm block's regular readonly objects (`"rodata": [[".rodata", asm path, "D_X"], ..]`, staged by
+        # rodata_owned.place_frozen from an original label) are original assembly too, not compiler output: each one's
+        # address name states where it goes (12-06, file100 func_8038C824: D_8038DD08 left its last instruction donor,
+        # and the plan that returned it to +0x18 was refused as a reordering of compiler output)
+        for item in meta.get('rodata') or ():
+            if len(item) != 3 or item[0] != '.rodata': continue
+            label = item[2]
+            addr = re.fullmatch(r'(?:D|jtbl)_([0-9A-F]{8})', label)
+            sym = sizes.get(label)
+            if addr is None or sym is None or not sym[1]:
+                raise ValueError('asm block readonly object %s (%s): no sized address-named symbol in the object' % (label, m[1]))
+            out.append((sym[0], sym[1], int(addr[1], 16) - base, label))
     return out
 
 

@@ -285,36 +285,60 @@ def inline_string_block(text, image):
     return "".join(out), {o["name"] for o in objects}
 
 
+FORMERLY = re.compile(r"^/\* Readonly diagnostics, formerly (\S+)\. \*/$", re.M)
+
+
+def inline_text(text, image, only=None):
+    """Replace string-only readonly ASM inclusions in one C file's text with const C arrays.
+
+    only: basenames of the blocks to convert (None: every string-only block; a block that is not a string
+    block is then an error). Returns (text, number of blocks converted, labels now defined in C)."""
+    pragma = re.compile(r'^#pragma GLOBAL_ASM\("([^"\n]+)"\)\s*$', re.M)
+    names, count = set(), 0
+
+    def replace(m):
+        nonlocal count
+        base = os.path.basename(m[1])
+        if base.startswith("_pad_") or (only is not None and base not in only):
+            return m[0]
+        block, labels = inline_string_block(open(m[1]).read(), image)
+        names.update(labels)
+        count += 1
+        return "/* Readonly diagnostics, formerly %s. */\n%s" % (base, block)
+
+    text = pragma.sub(replace, text)
+    # Existing declarations keep their shape (including comma-separated names)
+    # and acquire the readonly qualification of the objects they refer to.
+    def qualify(m):
+        declared = set(re.findall(r"\bD_[0-9A-F]{8}\b", m[0]))
+        if not declared & names:
+            return m[0]
+        if not declared <= names:
+            raise ValueError("mixed readonly/writable declaration: " + m[0])
+        return m[0].replace("extern u8 ", "extern const u8 ", 1)
+
+    text = re.sub(r"^extern u8 [^;\n]+;", qualify, text, flags=re.M)
+    return text, count, names
+
+
+def keep_inlined(text, previous, image):
+    """Diagnostics strings `previous` (the unit's source before a re-render) defined in C stay C in `text`.
+
+    A from-scratch render of a unit emits every readonly block as GLOBAL_ASM, so a re-render after a registry
+    change turned the converted strings back into assembly (12-04, file017/80257B10: three 0x38-byte source-path
+    strings, 168 bytes of C data credit lost). Only blocks `previous` names as converted are inlined again."""
+    keep = set(FORMERLY.findall(previous or ""))
+    if not keep:
+        return text
+    return inline_text(text, image, keep)[0]
+
+
 def inline_strings(units):
     os.chdir(HH)
     image = open("build/expanded.bin", "rb").read()
-    pragma = re.compile(r'^#pragma GLOBAL_ASM\("([^"\n]+)"\)\s*$', re.M)
     for unit in units:
         path = "src/" + unit + ".c"
-        text = open(path).read()
-        names, count = set(), 0
-
-        def replace(m):
-            nonlocal count
-            if os.path.basename(m[1]).startswith("_pad_"):
-                return m[0]
-            block, labels = inline_string_block(open(m[1]).read(), image)
-            names.update(labels)
-            count += 1
-            return "/* Readonly diagnostics, formerly %s. */\n%s" % (os.path.basename(m[1]), block)
-
-        text = pragma.sub(replace, text)
-        # Existing declarations keep their shape (including comma-separated names)
-        # and acquire the readonly qualification of the objects they refer to.
-        def qualify(m):
-            declared = set(re.findall(r"\bD_[0-9A-F]{8}\b", m[0]))
-            if not declared & names:
-                return m[0]
-            if not declared <= names:
-                raise ValueError("mixed readonly/writable declaration: " + m[0])
-            return m[0].replace("extern u8 ", "extern const u8 ", 1)
-
-        text = re.sub(r"^extern u8 [^;\n]+;", qualify, text, flags=re.M)
+        text, count, names = inline_text(open(path).read(), image)
         with open(path, "w") as f:
             f.write(text)
         print("inline strings: %s: %d blocks, %d labeled C objects" % (unit, count, len(names)))
