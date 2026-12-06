@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_801BBBF0[];
 extern s8 D_8021B0F0;
 extern s8 D_8021B0F1;
@@ -162,18 +163,16 @@ extern void func_801FBB30(void);
 
 s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg1)
 {
-    func_802039B0_StructEntry *entry;
     func_802039B0_StructObj24 **obj;
     s32 st;
     func_802039B0_StructRet *ret;
     func_802039B0_StructVec *va;
-    func_802039B0_StructPos *pos;
-    s16 t;
-    u8 i;
-    func_802039B0_StructTok *s;
-    func_802039B0_StructVec *vb;
     void (*fn0)(void);
     s32 (*fn1)(void);
+    u16 mode;
+    u8 i;
+    func_802039B0_StructTok *s;
+    s32 t;
 
     if (arg0->script == arg0->previous) {
         D_8021B0F2 = 0;
@@ -193,9 +192,11 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             st = G->entries[i].state;
             if (st == 1U) {
                 if (G->entries[i].speed != 0.0f) {
-                    if (func_8012CE9C((func_802039B0_StructObj24 **)((u32)arg1 | 0), G->entries[i].data, *G->entries[i].vec, G->entries[i].speed) == 0) {
-                        G->entries[i].state = 2;
-                    }
+                    do {
+                        if (func_8012CE9C(arg1, G->entries[i].data, *G->entries[i].vec, G->entries[i].speed) == 0) {
+                            G->entries[i].state = 2;
+                        }
+                    } while (0);
                 } else {
                     G->unk440 = 0.0f;
                     G->unk43C = G->unk440;
@@ -214,8 +215,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
     }
     func_80006214(arg0);
     if (F0 != 0) {
-        u8 *pf = (u8 *)((u32)&D_8021B0F1 | 0);
-        *pf = func_8011AAF4(D_802196FC, 0xF2, arg0, 0, 2,
+        F1 = func_8011AAF4(D_802196FC, 0xF2, arg0, 0, 2,
             PT(D_8021B118) / 1000.0f,
             PT(D_8021B100) / 1000.0f,
             PT(D_8021B104) / 1000.0f,
@@ -227,7 +227,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             D_8021B0F4,
             PT(D_8021B11C) / 1000.0f,
             D_8021B0F8, D_8021B0FC);
-        if (*pf == 0) {
+        if (F1 == 0) {
             F0 = 0;
         }
     }
@@ -248,16 +248,16 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             func_80020744(D_8021B130);
         }
     }
-    st = *(s16 *)((u32)&D_8021B122 | 0);
-    if (st != 0) {
-        D_8021B122 = st - 1;
-        if (*(s16 *)((u32)&D_8021B122 | 0) == 0) {
+    t = D_8021B122;
+    if (t != 0) {
+        D_8021B122--;
+        if (D_8021B122 == 0) {
             func_80127430(D_8021B124, D_8021B128, D_8021B12C,
                 D_8021B132, D_8021B138, D_8021B134);
         }
     }
-    while (((u32)s->v | 0) != 0x12340015) {
-        switch ((u32)s->v | 0) {
+    while ((u32)s->v != 0x12340015) {
+        switch ((u32)s->v) {
         case 0x12340001:
             s += 1;
             if (D_80089474[2] != 0x8000) {
@@ -444,12 +444,11 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
                     return 0;
                 }
                 {
-                    u16 one;
-                    one = (u32)G->unk18E >= 0U; G->unk18E = one;
+                    mode = (u32)G->unk18E >= 0U; G->unk18E = mode;
                     G->unk190 = 6;
                     G->unk192 = 7;
                     G->unk196 = 0;
-                    arg0->state = one;
+                    arg0->state = mode;
                 }
                 return 0;
             }
@@ -676,8 +675,9 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             return 0;
         case 0x12340031:
             s += 1;
-            va = (func_802039B0_StructVec *)F1;
-            if (va != 0) {
+            /* D_8021B0F1: the byte after D_8021B0F0 (both are really u8 flags) */
+            st = ((u8 *)&D_8021B0F0)[1];
+            if (st != 0) {
                 return 0;
             }
             arg0->script = s;
@@ -718,8 +718,8 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             break;
         case 0x12340036:
             s += 1;
-            va = (func_802039B0_StructVec *)D_8021B122;
-            if (va != 0) {
+            st = D_8021B122;
+            if (st != 0) {
                 return 0;
             }
             arg0->script = s;
@@ -733,8 +733,8 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             arg0->script = s;
             break;
         case 0x12340038:
-            va = (func_802039B0_StructVec *)s[1].v;
-            ((void (*)(void))va)();
+            fn0 = (void (*)(void))s[1].v;
+            fn0();
             s += 2;
             arg0->script = s;
             break;

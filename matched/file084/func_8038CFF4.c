@@ -8,9 +8,9 @@ struct func_8038D8D8_StructG {
     u8 unk1031;
 };
 extern struct func_8038D8D8_StructG D_801BBBF0;
-
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
+
 struct func_8038CFF4_StructP { u8 pad0[0x5C]; struct func_8038CFF4_StructQ *unk5C; };
 struct func_8038CFF4_StructQ { u8 pad0[0x1C]; s32 unk1C; };
 struct func_8038CFF4_StructG {
@@ -36,8 +36,8 @@ struct func_8038CFF4_StructB {
 struct func_8038CFF4_StructC { u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6; s16 unk8; };
 #define G0 (*(struct func_8038CFF4_StructG *)&D_801BBBF0)
 #define U16_30(p) (*(u16 *)((u8 *)(p) + 0x30))
-struct func_8038CFF4_Bits38 { u32 f38_0:1; u32 f38_1:2; u32 f38_3:1; u32 f38_4:28; };
-#define BF38(p) ((struct func_8038CFF4_Bits38 *)((u8 *)(p) + 0x38))
+struct func_8038CFF4_StructBits38 { u32 f38_0:1; u32 f38_1:2; u32 f38_3:1; u32 f38_4:28; };
+#define BF38(p) ((struct func_8038CFF4_StructBits38 *)((u8 *)(p) + 0x38))
 #define U8_32(p) (((u8 *)(p))[0x32])
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
@@ -49,18 +49,17 @@ extern s32 func_80228C20(void *);
 extern s32 func_80228D90(void *);
 extern void func_80228E5C(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0();
+extern void func_802292D0(void *);
 void func_8038CFF4(struct func_8038CFF4_StructAA *arg0, s32 arg1) {
     s16 temp_a1;
     s16 sp3C;
     struct func_8038CFF4_StructC *sp38;
-    s32 choice;
+    s32 v;
     struct func_8038CFF4_StructB *var_a1;
     struct func_8038CFF4_StructB *var_t1;
     u8 sp2B;
     f32 sp24;
     s32 ent;
-    s32 v;
     s32 arg;
     s32 a0;
     ent = D_801BBBF0.unkDC;
@@ -87,9 +86,8 @@ void func_8038CFF4(struct func_8038CFF4_StructAA *arg0, s32 arg1) {
         if (arg0->unk92 == 1) {
             if ((var_a1->unk38 >> 31) != 0) { arg0->unk90 = 0; arg0->unk92 = 4; return; }
             if (var_a1->unk6 >= 71) {
-                choice = (s32)var_a1->unk2FC % 4;
-                if ((choice << 0) == 1) { sp38->unk4 = 0x10; arg0->unk92 = 3; return; }
-                if (choice == 3) {
+                if (var_a1->unk2FC % 4 == 1) { sp38->unk4 = 0x10; arg0->unk92 = 3; return; }
+                if (var_a1->unk2FC % 4 == 3) {
                     sp38->unk4 = 0x10;
                     arg0->unk90 = 0;
                     arg0->unk92 = 5;
@@ -100,9 +98,8 @@ void func_8038CFF4(struct func_8038CFF4_StructAA *arg0, s32 arg1) {
             func_80228E5C(arg0, sp38, 4);
         } else if (arg0->unk92 == 2) {
             if ((var_a1->unk38 >> 31) != 0) { arg0->unk92 = 4; }
-            arg = U8_32(var_a1) & 3;
-            if ((arg << 0) == 2U) { arg0->unk92 = 4; arg = U8_32(var_a1) & 3; }
-            if (arg == 0) { arg0->unk92 = 1; }
+            if ((U8_32(var_a1) & 3) == 2U) { arg0->unk92 = 4; }
+            if ((U8_32(var_a1) & 3) == 0) { arg0->unk92 = 1; }
         } else if (arg0->unk92 == 3) {
             if ((var_a1->unk38 >> 31) != 0) {
                 v = arg0->unk90++ >= 31;

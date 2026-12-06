@@ -579,6 +579,18 @@ def private_names(text, decl_text, file_defs, own):
                 if tn in decl_text and decl_text[tn] != ("type", own): out.add(tn)
     return out
 
+def typed_by_private(lines, priv, own):
+    """`priv` plus every name a file-scope declaration among `lines` declares in terms of a private name (a renamed
+    tag or typedef): its text may equal the file's earlier declaration and still name a different type (render)."""
+    priv, grow = set(priv), bool(priv)
+    while grow:
+        grow, depth = False, 0
+        for l in lines:
+            n = decl_name(l, depth); depth += l.count("{") - l.count("}")
+            if n and n != own and n not in priv and set(re.findall(r"\b\w+\b", l)) & priv:
+                priv.add(n); grow = True
+    return priv
+
 DATA_DEF_NAME = re.compile(r"^\s*(?!extern\b)[A-Za-z_][\w\s\*]*?\b([A-Za-z_]\w*)\s*(?:\[[^\]]*\])*\s*=")
 
 def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=False):
@@ -630,6 +642,12 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
             kb = kept_rodata_block(seg, cfile, name, path, snips[name]) if keep_ro else None
             if kb: lines += ['#pragma GLOBAL_ASM("%s")' % kb, ""]
             priv = private_names(snips[name], decl_text, file_defs, name)
+            # Identical declaration text can still name a different type once a private tag/typedef is renamed (as in
+            # reconcile_frozen.body_for): file057 func_8035F6B4 repeats func_8035EF60's `typedef struct
+            # func_80360EF8_Struct {..}` (made private) and its `extern void func_8013A28C(s32, func_80360EF8_Struct);`
+            # (same text, so dropped), and its call then passed the renamed struct to the unrenamed prototype: a
+            # compile error in every render of the unit (12-06). Such a declaration is private too.
+            priv = typed_by_private(missing_decls(snips[name], declared) + snips[name].splitlines(), priv, name)
             # the snippet may already spell a name with this suffix (file009 func_801C5A5C declares its own
             # `func_801C5A1C__func_801C5A5C`): pick another, as reconcile_frozen does (12-03)
             suffix = name

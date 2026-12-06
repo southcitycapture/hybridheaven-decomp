@@ -196,8 +196,8 @@ void func_8038CFF4(struct func_8038CFF4_StructA *arg0,s32 arg1) {
     func_80228FD0(arg0,o,4);
    } else if(arg0->unk92==2){
     if((e->unk38>>31)!=0){arg0->unk90=0;arg0->unk92=3;}
+    if((e->u30.b.unk32&3)==2U) arg0->unk92=4;
     m=e->u30.b.unk32&3;
-    if((m<<0)==2){arg0->unk92=4;m=e->u30.b.unk32&3;}
     if(m==0)arg0->unk92=1;
    } else if(arg0->unk92==3){
     if((e->unk38>>31)!=0){a0v=arg0->unk90++>=0x1F;if(a0v){arg0->unk90=0;arg0->unk92=4;return;}}

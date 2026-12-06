@@ -26,6 +26,14 @@ class PreservationTests(unittest.TestCase):
              patch('types_db.context_types', return_value='extern u8 func_80000000[];\n'):
             self.assertNotIn('func_80000000[]', S.typed_context('test', 'func_80000000'))
 
+    def test_declaration_typed_by_a_private_tag_is_private(self):
+        # 12-06, file057: a snippet repeating a neighbour's struct (renamed, private) and its prototype (same text, so
+        # dropped) passed the renamed struct to the neighbour's prototype; the prototype must be renamed with it
+        lines = ['typedef struct T { int a; } T;', 'extern void func_80000000(s32, T);', 'extern T *D_80000010;',
+                 'extern s32 D_80000014;', 'void func_80000004(s32 a, T *p) {', '    extern void func_80000020(T);', '}']
+        self.assertEqual(S.typed_by_private(lines, {'T'}, 'func_80000004'), {'T', 'func_80000000', 'D_80000010'})
+        self.assertEqual(S.typed_by_private(lines, set(), 'func_80000004'), set())
+
     def test_inline_extern_aggregate_names_the_object_not_a_member(self):
         self.assertEqual(S.decl_name('extern struct { u8 pad[12]; void *p; } D_80000000;', 0),
                          'D_80000000')

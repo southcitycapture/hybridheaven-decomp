@@ -19,6 +19,7 @@
     "symbols": {"D_801E1758": "0x8", "D_801E1760": "0x4"}
   },
   "file025/801D6C80": ["0x801E1790", "0x10"],
+  "file025/801D7250": {"span": ["0x801E17A0", "0x410"], "storage": "tools/hh/bss_storage/file025/801D7250.c", "function": "func_801D7798"},
   "file047/801E1BE0": ["0x801E3E50", "0x10"],
   "file037/801E1BE0": ["0x801E6E50", "0x60"]
 }

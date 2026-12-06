@@ -60,7 +60,8 @@ POOL_DEFAULTS = {"per_run_pct": 0.5, "max_workers": None, "parent": None, "caps"
 LANE_DEFAULTS = {"enabled": True, "kind": "attempt", "par": 1, "priority": 50, "start": None, "stop": None,
                  "env": {}, "max_runs": None, "max_attempts": 3, "limit": None, "min_bytes": None,
                  "max_bytes": None,
-                 "also_done": []}   # other batches whose (non-ERROR) runs count toward this lane's attempts
+                 "also_done": [],   # (cont.)
+                 "since": None}     # repair lanes: only MATCHes at/after this ISO time count as solved (12-06: rules got stricter)   # other batches whose (non-ERROR) runs count toward this lane's attempts
 METERS = ("chatgpt", "claude", "fable")
 RUNNERS = {"claude": "run_one3.sh", "opencode": "run_one_oc.sh"}
 KINDS = ("attempt", "repair")

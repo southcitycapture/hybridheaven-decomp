@@ -386,8 +386,12 @@ class World:
         for n, ps in self.procs.items():
             for k in inflight_of(ps)[0]: self.inflight[k] = n
         self.matches = {"attempt": set(), "repair": set()}
+        self.match_ts = {}   # (func, seg) -> latest repair MATCH ts (for lanes with "since")
         for l in ctx.cfg["lanes"]:
-            self.matches[l["kind"]] |= {(r.get("func"), r.get("segment")) for r in self.res(l["name"]) if r.get("verified") == "MATCH"}
+            for r in self.res(l["name"]):
+                if r.get("verified") != "MATCH": continue
+                k = (r.get("func"), r.get("segment")); self.matches[l["kind"]].add(k)
+                if l["kind"] == "repair": self.match_ts[k] = max(self.match_ts.get(k, ""), str(r.get("ts") or ""))
         self.swapped = swapped(ctx)
 
     def res(self, batch):
@@ -413,7 +417,10 @@ def lane_info(ctx, lane, world):
     procs = world.procs.get(b) or lane_procs(world.table, b)
     fl, bare = inflight_of(procs)
     def solved(f, s):
-        if lane["kind"] == "repair": return (f, s) in world.matches["repair"] or (s, f) in world.swapped
+        if lane["kind"] == "repair":
+            if lane.get("since"):   # a MATCH from before newer rules doesn't count; the list is today's hard hits
+                return world.match_ts.get((f, s), "") >= lane["since"]
+            return (f, s) in world.matches["repair"] or (s, f) in world.swapped
         return matched(ctx, f, s) or (f, s) in world.matches["attempt"]
     order = []
     for i, (f, s, sf) in enumerate(items):
@@ -422,7 +429,10 @@ def lane_info(ctx, lane, world):
         order.append((att.get((f, s), 0), i, (f, s, sf)))
     remaining = [x for _, _, x in sorted(order)]
     rem_keys = {(f, s) for f, s, _ in remaining}
-    skip = {(f, s) for f, s, _ in items if (f, s) not in rem_keys} | world.matches["attempt" if lane["kind"] == "attempt" else "repair"]
+    done = world.matches["attempt" if lane["kind"] == "attempt" else "repair"]
+    if lane["kind"] == "repair" and lane.get("since"):   # 12-06: same rule as solved(); old MATCHes don't skip
+        done = {k for k in done if world.match_ts.get(k, "") >= lane["since"]}
+    skip = {(f, s) for f, s, _ in items if (f, s) not in rem_keys} | done
     m = [r for r in res if r.get("verified") == "MATCH"]
     root = any(is_root(p, b) for p in procs)
     return {"running": bool(procs), "root": root, "procs": len(procs), "inflight": len(fl) + bare,

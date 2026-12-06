@@ -479,7 +479,7 @@ s32 func_801E2E90(s32 arg0, s32 arg1) {
 
 extern void func_801CCE0C(s32 a0);
 extern void func_801CCE50(s32 a0, s32 a1, s32 a2);
-extern void func_801CCE88(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_801CCE88(s32 a0, u8 a1, u8 a2, u8 a3);
 extern void func_801CCEC8(s32 a0, s32 a1, s32 a2, s32 a3);
 
 s32 func_801E2ECC(s32 arg0, s32 arg1) {
@@ -5937,6 +5937,11 @@ s32 func_801EB464(s32 arg0, s32 arg1) {
     return 4;
 }
 
+/* hh-data-storage after func_801EB464 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4640[5])(s32, s32) = { func_801EACFC, func_801EAD90, func_801EB444, func_801EB454, func_801EB464 };
+/* hh-data-storage after func_801EB464 end */
+
+
 
 
 s32 func_801EB474(s32 arg0, s32 arg1) {
@@ -5968,6 +5973,11 @@ s32 func_801EB4D8(s32 arg0, s32 arg1) {
 s32 func_801EB4E8(s32 arg0, s32 arg1) {
     return 4;
 }
+
+/* hh-data-storage after func_801EB4E8 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4654[5])(s32, s32) = { func_801EB474, func_801EB4B8, func_801EB4C8, func_801EB4D8, func_801EB4E8 };
+/* hh-data-storage after func_801EB4E8 end */
+
 
 
 
@@ -6001,6 +6011,11 @@ s32 func_801EB56C(s32 arg0, s32 arg1) {
     return 4;
 }
 
+/* hh-data-storage after func_801EB56C begin (tools/hh/data_splits.json) */
+s32 (*D_801F4668[5])(s32, s32) = { func_801EB4F8, func_801EB53C, func_801EB54C, func_801EB55C, func_801EB56C };
+/* hh-data-storage after func_801EB56C end */
+
+
 
 
 s32 func_801EB57C(s32 arg0, s32 arg1) {
@@ -6032,6 +6047,11 @@ s32 func_801EB5E0(s32 arg0, s32 arg1) {
 s32 func_801EB5F0(s32 arg0, s32 arg1) {
     return 4;
 }
+
+/* hh-data-storage after func_801EB5F0 begin (tools/hh/data_splits.json) */
+s32 (*D_801F467C[5])(s32, s32) = { func_801EB57C, func_801EB5C0, func_801EB5D0, func_801EB5E0, func_801EB5F0 };
+/* hh-data-storage after func_801EB5F0 end */
+
 
 
 
@@ -6065,6 +6085,11 @@ s32 func_801EB674(s32 arg0, s32 arg1) {
     return 4;
 }
 
+/* hh-data-storage after func_801EB674 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4690[5])(s32, s32) = { func_801EB600, func_801EB644, func_801EB654, func_801EB664, func_801EB674 };
+/* hh-data-storage after func_801EB674 end */
+
+
 
 
 s32 func_801EB684(s32 arg0, s32 arg1) {
@@ -6096,6 +6121,11 @@ s32 func_801EB6E8(s32 arg0, s32 arg1) {
 s32 func_801EB6F8(s32 arg0, s32 arg1) {
     return 4;
 }
+
+/* hh-data-storage after func_801EB6F8 begin (tools/hh/data_splits.json) */
+s32 (*D_801F46A4[5])(s32, s32) = { func_801EB684, func_801EB6C8, func_801EB6D8, func_801EB6E8, func_801EB6F8 };
+/* hh-data-storage after func_801EB6F8 end */
+
 
 
 
@@ -6153,6 +6183,12 @@ s32 func_801EB9B0(s32 arg0, s32 arg1) {
 s32 func_801EB9C0(s32 arg0, s32 arg1) {
     return 4;
 }
+
+/* hh-data-storage after func_801EB9C0 begin (tools/hh/data_splits.json) */
+s32 (*D_801F46B8[5])(s32, s32) = { func_801EB708, func_801EB74C, func_801EB8D8, func_801EB9B0, func_801EB9C0 };
+void *D_801F46CC[8] = { D_801F4640, D_801F4654, D_801F4668, D_801F467C, D_801F4690, D_801F46A4, D_801F46B8, 0 };
+/* hh-data-storage after func_801EB9C0 end */
+
 
 
 
@@ -6219,6 +6255,12 @@ s32 func_801EBB40(s32 arg0, s32 arg1) {
     return 4;
 }
 
+/* hh-data-storage after func_801EBB40 begin (tools/hh/data_splits.json) */
+s32 (*D_801F46EC[5])(s32, s32) = { func_801EB9D0, func_801EBA1C, func_801EBA6C, func_801EBB30, func_801EBB40 };
+void *D_801F4700[2] = { D_801F46EC, 0 };
+/* hh-data-storage after func_801EBB40 end */
+
+
 
 
 s32 func_801EBB50(s32 arg0, s32 arg1) {
@@ -6268,6 +6310,12 @@ s32 func_801EBC9C(s32 arg0, s32 arg1) {
     return 4;
 }
 
+/* hh-data-storage after func_801EBC9C begin (tools/hh/data_splits.json) */
+s32 (*D_801F4708[5])(s32, s32) = { func_801EBB50, func_801EBBBC, func_801EBBEC, func_801EBC74, func_801EBC9C };
+void *D_801F471C[2] = { D_801F4708, 0 };
+/* hh-data-storage after func_801EBC9C end */
+
+
 
 
 s32 func_801EBCAC(s32 arg0, s32 arg1) {
@@ -6294,6 +6342,14 @@ s32 func_801EBCF8(s32 arg0, s32 arg1) {
 s32 func_801EBD08(s32 arg0, s32 arg1) {
     return 4;
 }
+
+/* hh-data-storage after func_801EBD08 begin (tools/hh/data_splits.json) */
+extern void *D_801F4618[];
+s32 (*D_801F4724[5])(s32, s32) = { func_801EBCAC, func_801EBCD8, func_801EBCE8, func_801EBCF8, func_801EBD08 };
+void *D_801F4738[2] = { D_801F4724, 0 };
+void *D_801F4740[9] = { D_801F4618, D_801F4638, 0, D_801F46CC, D_801F4700, 0, D_801F471C, 0, D_801F4738 };
+/* hh-data-storage after func_801EBD08 end */
+
 
 
 s32 func_801EBD18(s32 arg0, s32 arg1) {
@@ -6417,6 +6473,12 @@ s32 func_801EC11C(s32 arg0, s32 arg1) {
     return 12;
 }
 
+/* hh-data-storage after func_801EC11C begin (tools/hh/data_splits.json) */
+s32 (*D_801F4764[13])(s32, s32) = { func_801EBD18, func_801EBD70, func_801EBDC4, func_801EBE3C, func_801EBE90, func_801EBEE4, func_801EBF3C, func_801EBF90, func_801EBFE4, func_801EC00C, func_801EC0B8, func_801EC10C, func_801EC11C };
+void *D_801F4798[2] = { D_801F4764, 0 };
+/* hh-data-storage after func_801EC11C end */
+
+
 
 
 s32 func_801EC12C(s32 arg0, s32 arg1) {
@@ -6460,6 +6522,12 @@ s32 func_801EC224(s32 arg0, s32 arg1) {
 s32 func_801EC234(s32 arg0, s32 arg1) {
     return 6;
 }
+
+/* hh-data-storage after func_801EC234 begin (tools/hh/data_splits.json) */
+s32 (*D_801F47A0[7])(s32, s32) = { func_801EC12C, func_801EC168, func_801EC1F4, func_801EC204, func_801EC214, func_801EC224, func_801EC234 };
+void *D_801F47BC[2] = { D_801F47A0, 0 };
+/* hh-data-storage after func_801EC234 end */
+
 
 
 
@@ -6522,6 +6590,12 @@ s32 func_801EC370(s32 arg0, s32 arg1) {
 s32 func_801EC380(s32 arg0, s32 arg1) {
     return 3;
 }
+
+/* hh-data-storage after func_801EC380 begin (tools/hh/data_splits.json) */
+s32 (*D_801F47C4[4])(s32, s32) = { func_801EC244, func_801EC278, func_801EC370, func_801EC380 };
+void *D_801F47D4[2] = { D_801F47C4, 0 };
+/* hh-data-storage after func_801EC380 end */
+
 
 
 
@@ -6596,6 +6670,11 @@ s32 func_801EC738(s32 arg0, s32 arg1) {
     return 3;
 }
 
+/* hh-data-storage after func_801EC738 begin (tools/hh/data_splits.json) */
+s32 (*D_801F47DC[4])(s32, s32) = { func_801EC390, func_801EC3FC, func_801EC728, func_801EC738 };
+/* hh-data-storage after func_801EC738 end */
+
+
 
 
 s32 func_801EC748(s32 arg0, s32 arg1) {
@@ -6617,6 +6696,11 @@ s32 func_801EC78C(s32 arg0, s32 arg1) {
 s32 func_801EC79C(s32 arg0, s32 arg1) {
     return 2;
 }
+
+/* hh-data-storage after func_801EC79C begin (tools/hh/data_splits.json) */
+s32 (*D_801F47EC[3])(s32, s32) = { func_801EC748, func_801EC78C, func_801EC79C };
+/* hh-data-storage after func_801EC79C end */
+
 
 
 
@@ -6640,6 +6724,11 @@ s32 func_801EC800(s32 arg0, s32 arg1) {
     return 2;
 }
 
+/* hh-data-storage after func_801EC800 begin (tools/hh/data_splits.json) */
+s32 (*D_801F47F8[3])(s32, s32) = { func_801EC7AC, func_801EC7F0, func_801EC800 };
+/* hh-data-storage after func_801EC800 end */
+
+
 
 
 s32 func_801EC810(s32 arg0, s32 arg1) {
@@ -6661,6 +6750,11 @@ s32 func_801EC854(s32 arg0, s32 arg1) {
 s32 func_801EC864(s32 arg0, s32 arg1) {
     return 2;
 }
+
+/* hh-data-storage after func_801EC864 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4804[3])(s32, s32) = { func_801EC810, func_801EC854, func_801EC864 };
+/* hh-data-storage after func_801EC864 end */
+
 
 
 
@@ -6684,6 +6778,11 @@ s32 func_801EC8C8(s32 arg0, s32 arg1) {
     return 2;
 }
 
+/* hh-data-storage after func_801EC8C8 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4810[3])(s32, s32) = { func_801EC874, func_801EC8B8, func_801EC8C8 };
+/* hh-data-storage after func_801EC8C8 end */
+
+
 
 
 s32 func_801EC8D8(s32 arg0, s32 arg1) {
@@ -6705,6 +6804,11 @@ s32 func_801EC91C(s32 arg0, s32 arg1) {
 s32 func_801EC92C(s32 arg0, s32 arg1) {
     return 2;
 }
+
+/* hh-data-storage after func_801EC92C begin (tools/hh/data_splits.json) */
+s32 (*D_801F481C[3])(s32, s32) = { func_801EC8D8, func_801EC91C, func_801EC92C };
+/* hh-data-storage after func_801EC92C end */
+
 
 
 
@@ -6728,6 +6832,11 @@ s32 func_801EC990(s32 arg0, s32 arg1) {
     return 2;
 }
 
+/* hh-data-storage after func_801EC990 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4828[3])(s32, s32) = { func_801EC93C, func_801EC980, func_801EC990 };
+/* hh-data-storage after func_801EC990 end */
+
+
 
 
 s32 func_801EC9A0(s32 arg0, s32 arg1) {
@@ -6749,6 +6858,12 @@ s32 func_801EC9E4(s32 arg0, s32 arg1) {
 s32 func_801EC9F4(s32 arg0, s32 arg1) {
     return 2;
 }
+
+/* hh-data-storage after func_801EC9F4 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4834[3])(s32, s32) = { func_801EC9A0, func_801EC9E4, func_801EC9F4 };
+void *D_801F4840[9] = { D_801F47DC, D_801F47EC, D_801F47F8, D_801F4804, D_801F4810, D_801F481C, D_801F4828, D_801F4834, 0 };
+/* hh-data-storage after func_801EC9F4 end */
+
 
 
 
@@ -6837,6 +6952,11 @@ s32 func_801ECC9C(s32 arg0, s32 arg1) {
     return 4;
 }
 
+/* hh-data-storage after func_801ECC9C begin (tools/hh/data_splits.json) */
+s32 (*D_801F4864[5])(s32, s32) = { func_801ECA04, func_801ECAE8, func_801ECBC4, func_801ECC8C, func_801ECC9C };
+/* hh-data-storage after func_801ECC9C end */
+
+
 
 
 s32 func_801ECCAC(s32 arg0, s32 arg1) {
@@ -6898,6 +7018,13 @@ s32 func_801ECDC0(s32 arg0, s32 arg1) {
 s32 func_801ECDD0(s32 arg0, s32 arg1) {
     return 3;
 }
+
+/* hh-data-storage after func_801ECDD0 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4878[4])(s32, s32) = { func_801ECCAC, func_801ECCF0, func_801ECDC0, func_801ECDD0 };
+s32 D_801F4888 = 0;
+s32 D_801F488C = 0;
+/* hh-data-storage after func_801ECDD0 end */
+
 
 
 
@@ -6987,7 +7114,6 @@ s32 func_801ECFFC(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 D_801F4888;
 
 s32 func_801ED050(s32 arg0, s32 arg1) {
     if ((func_801BF6B0(7)->unkC < 0xB) || (func_801C1B1C() == 0)) {
@@ -6997,7 +7123,6 @@ s32 func_801ED050(s32 arg0, s32 arg1) {
     return 8;
 }
 
-extern s32 D_801F488C;
 
 typedef struct func_801ED0A8_Leaf {
     u8 pad0[0x12];
@@ -7357,8 +7482,13 @@ s32 func_801EDD18(s32 arg0, s32 arg1) {
     return 33;
 }
 
+/* hh-data-storage after func_801EDD18 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4890[34])(s32, s32) = { func_801ECDE0, func_801ECE24, func_801ECF08, func_801ECF18, func_801ECF6C, func_801ECFBC, func_801ECFFC, func_801ED050, func_801ED0A8, func_801ED14C, func_801ED51C, func_801ED570, func_801ED5C4, func_801ED5DC, func_801ED744, func_801ED798, func_801ED7B0, func_801ED850, func_801ED8A4, func_801ED8F4, func_801ED934, func_801ED988, func_801ED9D8, func_801EDA18, func_801EDA6C, func_801EDAC0, func_801EDAD8, func_801EDB78, func_801EDBCC, func_801EDC24, func_801EDC74, func_801EDCB4, func_801EDD08, func_801EDD18 };
+s32 D_801F4918 = 0;
+/* hh-data-storage after func_801EDD18 end */
 
-extern s32 D_801F4918;
+
+
 
 s32 func_801EDD28(s32 arg0, s32 arg1) {
     u8 sp18[0x1F8];
@@ -7463,6 +7593,12 @@ s32 func_801EDFF0(s32 arg0, s32 arg1) {
     return 7;
 }
 
+/* hh-data-storage after func_801EDFF0 begin (tools/hh/data_splits.json) */
+s32 (*D_801F491C[8])(s32, s32) = { func_801EDD28, func_801EDD74, func_801EDE6C, func_801EDED0, func_801EDF00, func_801EDF64, func_801EDFE0, func_801EDFF0 };
+void *D_801F493C[5] = { D_801F4864, D_801F4878, D_801F4890, D_801F491C, 0 };
+/* hh-data-storage after func_801EDFF0 end */
+
+
 
 
 s32 func_801EE000(s32 arg0, s32 arg1) {
@@ -7532,6 +7668,12 @@ s32 func_801EE204(s32 arg0, s32 arg1) {
     return 7;
 }
 
+/* hh-data-storage after func_801EE204 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4950[8])(s32, s32) = { func_801EE000, func_801EE088, func_801EE0B8, func_801EE10C, func_801EE178, func_801EE1A0, func_801EE1F4, func_801EE204 };
+void *D_801F4970[2] = { D_801F4950, 0 };
+/* hh-data-storage after func_801EE204 end */
+
+
 
 extern u8 D_801F33A0[];
 
@@ -7573,6 +7715,11 @@ s32 func_801EE2B4(s32 arg0, s32 arg1) {
     func_801C18CC(1, &sp1C);
     return 0x3;
 }
+
+/* hh-data-storage after func_801EE2B4 begin (tools/hh/data_splits.json) */
+func_801EE2B4_Struct D_801F4978 = { 4, 2, 3 };
+/* hh-data-storage after func_801EE2B4 end */
+
 
 
 
@@ -7623,6 +7770,11 @@ s32 func_801EE3C0(s32 arg0, s32 arg1) {
     return 0x8;
 }
 
+/* hh-data-storage after func_801EE3C0 begin (tools/hh/data_splits.json) */
+func_801EE3C0_Struct D_801F4984 = { 4, 2, 6 };
+/* hh-data-storage after func_801EE3C0 end */
+
+
 
 
 s32 func_801EE410(s32 arg0, s32 arg1) {
@@ -7657,6 +7809,11 @@ s32 func_801EE468(s32 arg0, s32 arg1) {
     func_801C18CC(2, &sp18);
     return 0xB;
 }
+
+/* hh-data-storage after func_801EE468 begin (tools/hh/data_splits.json) */
+func_801EE468_Struct D_801F4990 = { 0, 0, 1, 4, 2, 7 };
+/* hh-data-storage after func_801EE468 end */
+
 
 
 
@@ -7693,6 +7850,11 @@ s32 func_801EE528(s32 arg0, s32 arg1) {
     return 0xE;
 }
 
+/* hh-data-storage after func_801EE528 begin (tools/hh/data_splits.json) */
+func_801EE528_Struct D_801F49A8 = { 0, 0, 3, 4, 2, 0xa };
+/* hh-data-storage after func_801EE528 end */
+
+
 
 
 s32 func_801EE590(s32 arg0, s32 arg1) {
@@ -7724,6 +7886,11 @@ s32 func_801EE5E8(s32 arg0, s32 arg1) {
     func_801C18CC(1, &sp1C);
     return 0x11;
 }
+
+/* hh-data-storage after func_801EE5E8 begin (tools/hh/data_splits.json) */
+func_801EE5E8_Struct D_801F49C0 = { 4, 2, 0xb };
+/* hh-data-storage after func_801EE5E8 end */
+
 
 
 
@@ -7774,6 +7941,11 @@ s32 func_801EE6F4(s32 arg0, s32 arg1) {
     return 0x16;
 }
 
+/* hh-data-storage after func_801EE6F4 begin (tools/hh/data_splits.json) */
+func_801EE6F4_Struct D_801F49CC = { 4, 2, 0xe };
+/* hh-data-storage after func_801EE6F4 end */
+
+
 
 
 s32 func_801EE744(s32 arg0, s32 arg1) {
@@ -7823,6 +7995,11 @@ s32 func_801EE800(s32 arg0, s32 arg1) {
     return 0x1B;
 }
 
+/* hh-data-storage after func_801EE800 begin (tools/hh/data_splits.json) */
+func_801EE800_Struct D_801F49D8 = { 4, 2, 0x11 };
+/* hh-data-storage after func_801EE800 end */
+
+
 
 
 s32 func_801EE850(s32 arg0, s32 arg1) {
@@ -7854,6 +8031,11 @@ s32 func_801EE8A8(s32 arg0, s32 arg1) {
     func_801C18CC(1, &sp1C);
     return 0x1E;
 }
+
+/* hh-data-storage after func_801EE8A8 begin (tools/hh/data_splits.json) */
+func_801EE8A8_Struct D_801F49E4 = { 4, 2, 0x14 };
+/* hh-data-storage after func_801EE8A8 end */
+
 
 
 
@@ -7903,6 +8085,11 @@ s32 func_801EE9B4(s32 arg0, s32 arg1) {
     func_801C18CC(1, &sp1C);
     return 0x23;
 }
+
+/* hh-data-storage after func_801EE9B4 begin (tools/hh/data_splits.json) */
+func_801EE9B4_Struct D_801F49F0 = { 4, 2, 0x17 };
+/* hh-data-storage after func_801EE9B4 end */
+
 
 
 
@@ -7956,6 +8143,11 @@ s32 func_801EEAC0(s32 arg0, s32 arg1) {
     return 0x28;
 }
 
+/* hh-data-storage after func_801EEAC0 begin (tools/hh/data_splits.json) */
+func_801EEAC0_Struct D_801F49FC = { 0, 0, 4, 4, 2, 0x18 };
+/* hh-data-storage after func_801EEAC0 end */
+
+
 
 
 s32 func_801EEB28(s32 arg0, s32 arg1) {
@@ -8008,6 +8200,11 @@ s32 func_801EEBE4(s32 arg0, s32 arg1) {
     return 0x2D;
 }
 
+/* hh-data-storage after func_801EEBE4 begin (tools/hh/data_splits.json) */
+func_801EEBE4_Struct D_801F4A14 = { 0, 0, 6, 4, 2, 0x1b };
+/* hh-data-storage after func_801EEBE4 end */
+
+
 
 
 s32 func_801EEC4C(s32 arg0, s32 arg1) {
@@ -8039,6 +8236,11 @@ s32 func_801EECA4(s32 arg0, s32 arg1) {
     func_801C18CC(1, &sp1C);
     return 0x30;
 }
+
+/* hh-data-storage after func_801EECA4 begin (tools/hh/data_splits.json) */
+func_801EECA4_Struct D_801F4A2C = { 4, 2, 0x1c };
+/* hh-data-storage after func_801EECA4 end */
+
 
 
 
@@ -8089,6 +8291,11 @@ s32 func_801EEDB0(s32 arg0, s32 arg1) {
     return 0x35;
 }
 
+/* hh-data-storage after func_801EEDB0 begin (tools/hh/data_splits.json) */
+func_801EEDB0_Struct D_801F4A38 = { 4, 2, 0x1f };
+/* hh-data-storage after func_801EEDB0 end */
+
+
 
 
 s32 func_801EEE00(s32 arg0, s32 arg1) {
@@ -8118,6 +8325,11 @@ s32 func_801EEE58(s32 arg0, s32 arg1) {
     func_801C18CC(3, &sp1C);
     return 56;
 }
+
+/* hh-data-storage after func_801EEE58 begin (tools/hh/data_splits.json) */
+func_801EEE58_Struct D_801F4A44 = { { 0, 0, 7, 6, 0, 2, 8, 0, 1 } };
+/* hh-data-storage after func_801EEE58 end */
+
 
 
 
@@ -8154,6 +8366,11 @@ s32 func_801EEF14(s32 arg0, s32 arg1) {
     return 0x3B;
 }
 
+/* hh-data-storage after func_801EEF14 begin (tools/hh/data_splits.json) */
+func_801EEF14_Struct D_801F4A68 = { 0, 0, 0xa, 6, 0, 5 };
+/* hh-data-storage after func_801EEF14 end */
+
+
 
 
 s32 func_801EEF7C(s32 arg0, s32 arg1) {
@@ -8178,6 +8395,12 @@ s32 func_801EEFD4(s32 arg0, s32 arg1) {
 s32 func_801EEFE4(s32 arg0, s32 arg1) {
     return 62;
 }
+
+/* hh-data-storage after func_801EEFE4 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4A80[63])(s32, s32) = { func_801EE214, func_801EE264, func_801EE2B4, func_801EE304, func_801EE334, func_801EE368, func_801EE398, func_801EE3C0, func_801EE410, func_801EE440, func_801EE468, func_801EE4D0, func_801EE500, func_801EE528, func_801EE590, func_801EE5C0, func_801EE5E8, func_801EE638, func_801EE668, func_801EE69C, func_801EE6CC, func_801EE6F4, func_801EE744, func_801EE774, func_801EE7A8, func_801EE7D8, func_801EE800, func_801EE850, func_801EE880, func_801EE8A8, func_801EE8F8, func_801EE928, func_801EE95C, func_801EE98C, func_801EE9B4, func_801EEA04, func_801EEA34, func_801EEA5C, func_801EEA90, func_801EEAC0, func_801EEB28, func_801EEB58, func_801EEB8C, func_801EEBBC, func_801EEBE4, func_801EEC4C, func_801EEC7C, func_801EECA4, func_801EECF4, func_801EED24, func_801EED58, func_801EED88, func_801EEDB0, func_801EEE00, func_801EEE30, func_801EEE58, func_801EEEBC, func_801EEEEC, func_801EEF14, func_801EEF7C, func_801EEFAC, func_801EEFD4, func_801EEFE4 };
+void *D_801F4B7C[2] = { D_801F4A80, 0 };
+/* hh-data-storage after func_801EEFE4 end */
+
 
 
 
@@ -8206,6 +8429,13 @@ s32 func_801EF08C(s32 arg0, s32 arg1) {
 s32 func_801EF09C(s32 arg0, s32 arg1) {
     return 3;
 }
+
+/* hh-data-storage after func_801EF09C begin (tools/hh/data_splits.json) */
+s32 (*D_801F4B84[4])(s32, s32) = { func_801EEFF4, func_801EF028, func_801EF08C, func_801EF09C };
+void *D_801F4B94[2] = { D_801F4B84, 0 };
+void *D_801F4B9C[9] = { D_801F4798, D_801F47BC, D_801F47D4, D_801F4840, D_801F493C, 0, D_801F4970, D_801F4B7C, D_801F4B94 };
+/* hh-data-storage after func_801EF09C end */
+
 
 
 extern void func_8038BD88(f32, f32, f32);
@@ -8302,6 +8532,12 @@ s32 func_801EF478(s32 arg0, s32 arg1) {
     return 12;
 }
 
+/* hh-data-storage after func_801EF478 begin (tools/hh/data_splits.json) */
+s32 (*D_801F4BC0[13])(s32, s32) = { func_801EF0AC, func_801EF0FC, func_801EF150, func_801EF1A8, func_801EF1FC, func_801EF224, func_801EF2E4, func_801EF338, func_801EF348, func_801EF358, func_801EF3A4, func_801EF468, func_801EF478 };
+void *D_801F4BF4[2] = { D_801F4BC0, 0 };
+/* hh-data-storage after func_801EF478 end */
+
+
 
 
 s32 func_801EF488(s32 arg0, s32 arg1) {
@@ -8321,7 +8557,33 @@ s32 func_801EF4C4(s32 arg0, s32 arg1) {
     return 2;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file027/801E1BE0/func_801EF550.s")
+
+void func_801EF550(void) {
+    s32 n;
+    f32 t = 3.14159274f;
+    static f32 sPhase = 0.0f;
+    f32 t2;
+    s8 z;
+    s8 x;
+    s8 y;
+
+    t2 = t + t;
+    sPhase += 0.1f;
+    if (t2 < sPhase) {
+        sPhase = 0.0f;
+    }
+    n = 100;
+    func_801CCE0C(2);
+    func_801CCE50(0x32, 0x32, 0x32);
+    x = func_80032720(sPhase) * 80.0f;
+    y = func_80029280(sPhase) * 80.0f;
+    func_801CCE88(0, n * 0.8, n * 0.25, n * 0.1);
+    func_801CCEC8(0, 20, x, y);
+    func_801CCE88(1, n * 0.8, n * 0.25, n * 0.1);
+    x = func_80032720(sPhase + 3.14159274f) * 80.0f;
+    z = func_80029280(sPhase + 3.14159274f) * 80.0f;
+    func_801CCEC8(1, 20, x, z);
+}
 
 
 s32 func_801EF890(s32 arg0, s32 arg1) {
@@ -9712,4 +9974,3 @@ s32 func_801F1EE4(s32 arg0, s32 arg1) {
 s32 func_801F1F30(s32 arg0, s32 arg1) {
     return 4;
 }
-

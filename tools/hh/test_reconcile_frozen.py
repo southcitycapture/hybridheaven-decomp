@@ -443,6 +443,18 @@ extern int D_80000008;
         # a type of the same name with other members is another type: no swap
         self.assertIsNone(R.body_swap(lines, 'func_80000000', snippet.replace('int a;', 'short a;')))
 
+    def test_one_line_definition_is_located(self):
+        # 12-06, file057 func_8035FFA8: a frozen K&R definition with its whole body on one line was invisible to
+        # _definition_span, so no candidate could replace it and integration fell back to a registry re-render
+        lines = ['extern s32 func_80000004(s32);', 'void *func_80000000(arg0) void *arg0; { if (arg0) {} return arg0; }',
+                 'void func_80000008(void) {}', 'void func_8000000C(void) { func_80000004(1); }']
+        self.assertEqual(R._definition_span(lines, 'func_80000000'), (1, 1))
+        self.assertEqual(R._definition_span(lines, 'func_8000000C'), (3, 3))
+        self.assertIsNone(R._definition_span(lines, 'func_80000004'))       # a declaration, not a definition
+        out = R.body_swap(lines, 'func_80000000', 'void *func_80000000(void *arg0) {\n    return arg0;\n}\n')
+        self.assertIn('void *func_80000000(void *arg0) {\n    return arg0;\n}\nvoid func_80000008(void) {}', out)
+        self.assertNotIn('if (arg0)', out)
+
     def test_multiline_extern_is_not_a_definition(self):
         text = R.normalize('extern void func_80000004(int a,\n float b);\nvoid func_80000000(void) {\n}\n')
         self.assertEqual([m.group(1) for l in text.splitlines() for m in [S.DEFN.match(l)] if m], ["func_80000000"])
@@ -512,6 +524,24 @@ extern int D_80000008;
         bare = storage.replace(R.STORAGE_BEGIN + '\n', '').replace(R.STORAGE_END + '\n', '')
         _, private = self._isolate_body(bare, snippet)
         self.assertIn('T', private)
+        self.assertIn('D_80000010', private)
+
+    def test_unit_bss_storage_object_is_the_snippets_own(self):
+        # file025 func_801D7798: the unit's .bss storage defines s32 D_801E17B0 and f32 D_801E17D8[3]; the snippet's
+        # externs of exactly those types name the unit's objects (no private alias), as for the .data storage block
+        storage = (R.bss_layout.STORAGE_BEGIN + '\ns32 D_80000010;\nf32 D_80000018[3];\n' + R.bss_layout.STORAGE_END + '\n')
+        snippet = ('extern s32 D_80000010;\nextern f32 D_80000018[3];\n'
+                   'void func_80000000(void) { D_80000010 = 0; D_80000018[0] = 0; }\n')
+        for alias in ('isolate', True):
+            _, private = self._isolate_body(storage, snippet, alias)
+            self.assertNotIn('D_80000010', private)
+            self.assertNotIn('D_80000018', private)
+        # an extern of another type than the definition stays private
+        _, private = self._isolate_body(storage, 'extern u8 D_80000010;\nvoid func_80000000(void) { D_80000010 = 0; }\n')
+        self.assertIn('D_80000010', private)
+        # the same definitions outside the storage block keep today's private copies under isolate
+        bare = storage.replace(R.bss_layout.STORAGE_BEGIN + '\n', '').replace(R.bss_layout.STORAGE_END + '\n', '')
+        _, private = self._isolate_body(bare, snippet)
         self.assertIn('D_80000010', private)
 
     def test_landing_function_own_readonly_leaves_the_kept_twin(self):

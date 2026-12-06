@@ -1,0 +1,2 @@
+{"func": "func_801D7798", "segment": "file025", "model": "claude-opus-5-5", "verified": "MATCH", "claimed": "last two 12-06 (Fable 5.2 honest form): function statics; unit file025/801D7250 owns .bss 0x801E17A0+0x410 with file-level storage typed like its siblings"}
+{"func": "func_801EF550", "segment": "file027", "model": "claude-opus-5-5", "verified": "MATCH", "claimed": "last two 12-06 (Fable 5.2 honest form): function static sPhase, true func_801CCE88 prototype; unit file027/801E1BE0 owns .data 0x801F4620+0x5E0 (after-storage from the ROM)"}

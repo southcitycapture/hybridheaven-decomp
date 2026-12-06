@@ -1,0 +1,3 @@
+s32 (*D_801F4878[4])(s32, s32) = { func_801ECCAC, func_801ECCF0, func_801ECDC0, func_801ECDD0 };
+s32 D_801F4888 = 0;
+s32 D_801F488C = 0;

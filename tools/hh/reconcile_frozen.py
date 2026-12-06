@@ -119,6 +119,23 @@ def storage_defs(sc):
         depth += l.count("{") - l.count("}")
     return out
 
+def bss_storage_defs(sc, i):
+    """{name: definition line} for the objects the unit's .bss storage block (bss_layout.py, uninitialized file-scope
+    definitions) defines, when that block comes before line i. As for the .data block (storage_defs), an `extern T D_X;`
+    with exactly the definition's type is that object, not a private alias (12-06, file025 func_801D7798 reads
+    D_801E17B0 / D_801E17D8 that file025/801D7250's .bss storage defines)."""
+    try:
+        a = sc.lines.index(bss_layout.STORAGE_BEGIN); b = sc.lines.index(bss_layout.STORAGE_END, a)
+    except ValueError:
+        return {}
+    out, depth = {}, 0
+    if not b < i: return out
+    for l in sc.lines[a + 1:b]:
+        m = DATA_DEF.match(l) if depth == 0 else None
+        if m and "=" not in l and m.group(1) not in sc.aliased_at[i]: out.setdefault(m.group(1), l.strip())
+        depth += l.count("{") - l.count("}")
+    return out
+
 def private_names(text, decl_text, file_defs, own, storage=None):
     """Names the snippet must keep private (ported from the rodata2 branch): address-named symbols it declares differently
     from the file's first declaration or definition, and struct/union/enum tags and typedef names the file already has.
@@ -535,6 +552,7 @@ def body_for(seg, cfile, name, snippet, sc, i, alias, literals=True):
     full = "\n".join(md) + "\n" + snippet
     rng = storage_range(sc)
     unit_defs = {n: d for n, d in storage_defs(sc).items() if n not in sc.aliased_at[i]} if rng and rng[1] < i else {}
+    unit_defs.update(bss_storage_defs(sc, i))
     priv = private_names(full, decl_text, file_defs, name, unit_defs) if alias else set()
     if alias in ("isolate", "isolate-own", "shield"):
         depth = 0
@@ -847,16 +865,10 @@ def insert_variants(seg, cfile, text, name, snippet, _file_alias=False):
         swapped = body_swap(lines0, name, snippet)
         if swapped is not None: yield 'body-swap', swapped
         # Rechecking/replacing an existing C function must use its frozen neighbours too, not a registry re-render.
-        for i, l in enumerate(lines0):
-            m = S.DEFN.match(l) or S.KR_DEFN.match(l)
-            if not m or m.group(1) != name: continue
-            depth, opened = 0, False
-            for j in range(i, len(lines0)):
-                depth += lines0[j].count("{") - lines0[j].count("}"); opened |= "{" in lines0[j]
-                if opened and depth == 0:
-                    lines0[i:j + 1] = ['#pragma GLOBAL_ASM("asm/nonmatchings/%s/%s/%s.s")' % (seg, cfile, name)]
-                    loc0 = (i, [], []); break
-            break
+        span = _definition_span(lines0, name)
+        if span is not None:
+            lines0[span[0]:span[1] + 1] = ['#pragma GLOBAL_ASM("asm/nonmatchings/%s/%s/%s.s")' % (seg, cfile, name)]
+            loc0 = (span[0], [], [])
         if loc0 is None: return
     # Try the actual file plus the context declarations first. The same candidates are used by infile_check.
     sc0 = Scan("\n".join(lines0) + "\n")
@@ -944,10 +956,15 @@ def insert_variants(seg, cfile, text, name, snippet, _file_alias=False):
             for how, cand in insert_variants(seg, cfile, real, name, snippet, _file_alias=True):
                 yield tag + "-" + how, cand
 
+# a whole definition on one line, `void *f(arg0) void *arg0; { .. }` or `void f(void) { .. }`: DEFN rejects the `;`s of
+# its body and KR_DEFN wants the line to end at `{`, so neither found it (12-06, file057 func_8035FFA8's frozen trick
+# definition: no candidate could replace it in place and integration fell back to a registry re-render)
+ONE_LINE_DEFN = re.compile(r"^(?!extern\b|typedef\b)[A-Za-z_][\w\s\*]*?\b(func_[0-9A-F]{8})\s*\([^;{]*\)\s*(?:[^{};]*;)*\s*\{")
+
 def _definition_span(lines, name):
     """(first, last) line of NAME's definition in `lines` (ANSI or K&R header through the closing brace), or None."""
     for i, l in enumerate(lines):
-        m = S.DEFN.match(l) or S.KR_DEFN.match(l)
+        m = S.DEFN.match(l) or S.KR_DEFN.match(l) or ONE_LINE_DEFN.match(l)
         if not m or m.group(1) != name: continue
         depth, opened = 0, False
         for j in range(i, len(lines)):

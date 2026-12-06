@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern u8 D_801BBBF0[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
@@ -84,6 +85,7 @@ void func_801C8E84(s32 arg0, s32 arg1) {
     f32 t0;
     u8 i;
     s16 a;
+#define DPRINT(args) ((void)(args))
 
     s2 = GX->unkDC->unk5C;
     spEC = s2->speed;
@@ -98,7 +100,10 @@ void func_801C8E84(s32 arg0, s32 arg1) {
             return;
         }
     }
-    if (spEC == 5.0) {}
+    if (spEC == 5.0) {
+        DPRINT((spEC)); /* stripped debug print */
+    }
+#undef DPRINT
     if (((GX->unk4 == 0x4D || GX->unk4 == 0x50) && GX->unk35B >= 2) || (GX->unk4 == 0x51 && GX->unk35B == 2)) {
         spEB = func_8012C6B4(3);
         anim = &s2->aa[0];

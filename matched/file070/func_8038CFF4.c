@@ -1,8 +1,11 @@
 #include "common.h"
 
+
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
+extern u8 D_801BBC8C[];
+extern u8 D_801BBCAC[];
 extern s32 func_8022B640();
 struct func_8038CFF4_StructR { u8 pad0[0x1C]; s32 unk1C; };
 struct func_8038CFF4_StructQ {
@@ -30,8 +33,6 @@ struct func_8038CFF4_StructE {
 };
 struct func_8038CFF4_StructO {u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8;};
 #define G (*(struct func_8038CFF4_StructG *)D_801BBBF0)
-extern u8 D_801BBC8C[];
-extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32,f32);
@@ -89,8 +90,8 @@ void func_8038CFF4(struct func_8038CFF4_StructA *arg0,s32 arg1) {
     func_80228FD0(arg0,o,4);
    } else if(arg0->unk92==2){
     if((e->unk38>>31)!=0){arg0->unk90=0;arg0->unk92=3;}
+    if((e->u30.b.unk32&3)==2U) arg0->unk92=4;
     m=e->u30.b.unk32&3;
-    if((m<<0)==2){arg0->unk92=4;m=e->u30.b.unk32&3;}
     if(m==0)arg0->unk92=1;
    } else if(arg0->unk92==3){
     if((e->unk38>>31)!=0){a0v=arg0->unk90++>=0x1F;if(a0v){arg0->unk90=0;arg0->unk92=4;return;}}

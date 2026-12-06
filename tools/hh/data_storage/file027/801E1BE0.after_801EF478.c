@@ -1,0 +1,2 @@
+s32 (*D_801F4BC0[13])(s32, s32) = { func_801EF0AC, func_801EF0FC, func_801EF150, func_801EF1A8, func_801EF1FC, func_801EF224, func_801EF2E4, func_801EF338, func_801EF348, func_801EF358, func_801EF3A4, func_801EF468, func_801EF478 };
+void *D_801F4BF4[2] = { D_801F4BC0, 0 };
