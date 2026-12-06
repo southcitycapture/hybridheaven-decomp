@@ -1,3 +1,1 @@
 func_801D7798 file025
-func_8010A6A0 file008
-func_8010EA78 file008
