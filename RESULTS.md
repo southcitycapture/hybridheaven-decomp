@@ -944,7 +944,11 @@ Progress as of 2026-12-06: **99.39% of the code** (15896 of 15938 functions, inc
 | `unify_loop0563` | unify_loop0563 | unify (no model) | 4 | 0 | 0% | $0.00 | – |  |
 | `blastFableFinal` | blastFableFinal | fable-5-2 | 19 | 3 | 16% | $37.33 | $12.442 |  |
 | `blastWkAstraTricks` | blastWkAstraTricks | openai/gpt-6.2-astra | 4 | 0 | 0% | $0.00 | – |  |
-| `blastAstraRelay` | blastAstraRelay | openai/gpt-6.2-astra | 60 | 4 | 7% | $0.00 | – |  |
 | `unify_loop0564` | unify_loop0564 | unify (no model) | 4 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0565` | unify_loop0565 | unify (no model) | 4 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0566` | unify_loop0566 | unify (no model) | 4 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0567` | unify_loop0567 | unify (no model) | 4 | 0 | 0% | $0.00 | – |  |
+| `unify_loop0568` | unify_loop0568 | unify (no model) | 4 | 0 | 0% | $0.00 | – |  |
+| `blastAstraRelay` | blastAstraRelay | openai/gpt-6.2-astra | 60 | 4 | 7% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.
