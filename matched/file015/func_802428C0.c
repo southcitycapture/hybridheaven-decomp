@@ -24,12 +24,12 @@ void func_802428C0(func_802428C0_Arg *arg0, s32 arg1) {
     func_802428C0_Struct *s;
     if (func_800178E8() != 0) {
         s = (func_802428C0_Struct *)&D_801BBBF0;
-        s->unk1E8 = D_802585EC;
-        s->unk1EC = D_802585F0;
-        s->unk1F0 = D_802585F4;
-        s->unk1F4 = D_802585F8;
+        s->unk1E8 = (-47.2999992f);
+        s->unk1EC = 13.1000004f;
+        s->unk1F0 = 262.100006f;
+        s->unk1F4 = (-71.1999969f);
         s->unk1F8 = 16.5f;
-        s->unk1FC = D_802585FC;
+        s->unk1FC = 312.399994f;
         func_8011AAF4(D_80258450, 0x376, arg0, 0, 1, 0.0f, s->unk1E8, s->unk1EC, s->unk1F0, 0.0f, s->unk1F4, s->unk1F8, s->unk1FC, 0.0f, 35.0f, -1, -1);
         func_800179B0(D_80252164);
         arg0->unk90 = 0;

@@ -31,7 +31,7 @@ s32 func_801E5A20(s32 arg0, s32 arg1) {
         root += 0x24;
         (*(struct func_801E5A20_Struct1 **)root)->unk8->unk8->unk8->unk24->unk2C->unk4 = -38.0f;
         (*(struct func_801E5A20_Struct1 **)root)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        (*(struct func_801E5A20_Struct1 **)root)->unk8->unk8->unk8->unk24->unk2C->unkC = D_801E72B8;
+        (*(struct func_801E5A20_Struct1 **)root)->unk8->unk8->unk8->unk24->unk2C->unkC = (38.29999923706055f);
         (*(struct func_801E5A20_Struct1 **)root)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1B8E;
         func_801CC470(2, 0x03480066, 0, 1, 1.0f);
         return 9;

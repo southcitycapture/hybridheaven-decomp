@@ -228,7 +228,7 @@ extern void func_80117F64();
     spBC = G->unkE8->unk2C->unk38 + (spBC - G->unkE8->unk2C->unk38) * 0.25;
     func_80117650(spC4, spC0, spBC, spB8, spB4, spB0);
     func_8011AAF4(D_80189A14, 0x310, (s32)arg0, 0, 1, 0.0f, spC4, spC0, spBC, 0.0f, spB8, spB4, spB0, 0.0f, ((func_8011913C_Struct1 *)D_801BBCD8)->unk2C->unk1C, -1, -1);
-    if (func_8002FC20((spC4 - D_801BBCD0->unk2C->unk4) * (spC4 - D_801BBCD0->unk2C->unk4) + (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) * (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) + (spBC - D_801BBCD0->unk2C->unkC) * (spBC - D_801BBCD0->unk2C->unkC)) < D_80189B48) {
+    if (func_8002FC20((spC4 - D_801BBCD0->unk2C->unk4) * (spC4 - D_801BBCD0->unk2C->unk4) + (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) * (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) + (spBC - D_801BBCD0->unk2C->unkC) * (spBC - D_801BBCD0->unk2C->unkC)) < 8.6) {
         arg0->unk24->unk22 = 0;
     } else if (func_8002FC20((spC4 - D_801BBCD0->unk2C->unk4) * (spC4 - D_801BBCD0->unk2C->unk4) + (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) * (spC0 - (D_801BBCD0->unk2C->unk8 + 15.0)) + (spBC - D_801BBCD0->unk2C->unkC) * (spBC - D_801BBCD0->unk2C->unkC)) > 12.0) {
         arg0->unk24->unk22 = 1;

@@ -37,8 +37,8 @@ void func_80201E44(func_80201E44_Struct *arg0, s32 arg1)
     }
     if (arg0->unkA8 & 8) {
         arg0->unk94 = arg0->unk94 + arg0->unk44;
-        arg0->unk44 = ((f64) arg0->unk44) - D_802195F8;
-        if ((func_8010843C(arg0->unk90, arg0->unk94 - (2.0 * arg0->unk44), arg0->unk98, arg0->unk90, arg0->unk94 - D_80219600, arg0->unk98) != 0) && (((func_80202BF0_StructD *) D_801BBBF0)->unk35A != 0x16)) {
+        arg0->unk44 = ((f64) arg0->unk44) - 0.2;
+        if ((func_8010843C(arg0->unk90, arg0->unk94 - (2.0 * arg0->unk44), arg0->unk98, arg0->unk90, arg0->unk94 - 0.6, arg0->unk98) != 0) && (((func_80202BF0_StructD *) D_801BBBF0)->unk35A != 0x16)) {
             arg0->unk94 = ((func_80202BF0_StructD *) D_801BBBF0)->unk384;
             arg0->unk44 = 0.0f;
         }

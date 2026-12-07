@@ -53,7 +53,7 @@ void func_8024EE8C(func_8024EE8C_Struct *arg0, s32 arg1) {
                    D_801BBCD0->unk2C->unk8 + 20.0f,
                    (f32)(D_801BBCD0->unk2C->unkC - func_8001EB64(D_801BBCD0->unk2C->unk12) * 40.0),
                    D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 17.0f,
-                   D_801BBCD0->unk2C->unkC, D_8025D2DC, 35.0f);
+                   D_801BBCD0->unk2C->unkC, 0.200000003f, 35.0f);
     if (status == 0) {
         func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10firedemo.c", 0x488, arg0, 2, 1, 0.0f,
                       D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f,

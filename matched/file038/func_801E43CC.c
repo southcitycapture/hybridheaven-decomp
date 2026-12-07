@@ -2,7 +2,7 @@
 extern f32 D_801E7294;
 
 s32 func_801E43CC(s32 arg0, s32 arg1) {
-    f32 v = D_801E7294;
+    f32 v = (-1170.0f);
     s32 i;
 
     for (i = 0; i < 12; i++) {

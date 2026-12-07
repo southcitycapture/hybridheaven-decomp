@@ -45,7 +45,7 @@ void func_80251BEC(func_80251BEC_StructA *arg0, func_80251BEC_StructN **arg1) {
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 5);
     func_8012CF8C(arg0, (s32)(*arg1)->unk30 + 0x40, 0x28C, 2);
-    k = D_8025A250;
+    k = 0.219999999f;
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80254C18 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
@@ -61,7 +61,7 @@ void func_80251BEC(func_80251BEC_StructA *arg0, func_80251BEC_StructN **arg1) {
     (*arg1)->unk30->unk1C = k;
     (*arg1)->unk30->unk20 = k;
     if (func_801302CC() == 0) {
-        (*arg1)->unk30->unk18 = D_8025A254;
+        (*arg1)->unk30->unk18 = 0.219999999f;
     } else {
         (*arg1)->unk30->unk18 = 0.25f;
     }

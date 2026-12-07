@@ -35,9 +35,9 @@ s32 func_801E7360(s32 arg0, s32 arg1)
   if (func_801C0B8C(0x440DE0) != 0)
   {
     base = (func_801E7360_Struct0 **) D_801DAB14;
-    (*base)->unk8->unk24->unk2C->unk4 = D_801EDD5C;
+    (*base)->unk8->unk24->unk2C->unk4 = 114.699997f;
     (*base)->unk8->unk24->unk2C->unk8 = 13.5f;
-    (*base)->unk8->unk24->unk2C->unkC = D_801EDD60;
+    (*base)->unk8->unk24->unk2C->unkC = (-72.8000031f);
     (*base)->unk8->unk24->unk2C->unk12 = 0x1B8E;
     func_801C0D04(4, 0);
     return 0x1D;

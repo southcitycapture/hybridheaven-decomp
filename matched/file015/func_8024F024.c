@@ -18,6 +18,11 @@ extern f32 D_8025A09C;
 extern f32 D_8025A0A0;
 extern u8 func_8024F188[];
 
+extern const f32 D_8025A090__load_func_8024F024;
+extern const f32 D_8025A094__load_func_8024F024;
+extern const f32 D_8025A098__load_func_8024F024;
+extern const f32 D_8025A09C__load_func_8024F024;
+extern const f32 D_8025A0A0__load_func_8024F024;
 void func_8024F024(func_8024F024_Struct *arg0, s32 volatile arg1) {
     extern s32 func_80010550();
     func_8024F024_Glob *g;
@@ -27,12 +32,12 @@ void func_8024F024(func_8024F024_Struct *arg0, s32 volatile arg1) {
     if (func_80133A24(0x73) != 0) {
         func_801339D0(0x73);
         g = (func_8024F024_Glob *)&D_801BBBF0;
-        g->f[0] = D_8025A090;
-        g->f[1] = D_8025A094;
-        g->f[2] = D_8025A098;
+        g->f[0] = D_8025A090__load_func_8024F024;
+        g->f[1] = (D_8025A094__load_func_8024F024);
+        g->f[2] = D_8025A098__load_func_8024F024;
         g->f[3] = 27.5f;
-        g->f[4] = D_8025A09C;
-        g->f[5] = D_8025A0A0;
+        g->f[4] = (D_8025A09C__load_func_8024F024);
+        g->f[5] = D_8025A0A0__load_func_8024F024;
         func_8011AAF4(D_80259BFC, 0x3B0, arg0, 0, 1, 0.0f, g->f[0], g->f[1], g->f[2], 0.0f, g->f[3], g->f[4], g->f[5], 0.0f, 35.0f, -1, -1);
         func_8013A1B4(arg1, D_80254AC4, 0xFFFFFF);
         func_800179B0(D_80254CE0);

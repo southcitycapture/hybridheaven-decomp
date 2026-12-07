@@ -14,9 +14,9 @@ extern f64 D_8025C748;
 void func_80242D80(struct func_80242D80_SC *arg0, struct func_80242D80_SA **arg1) {
     f32 v;
     arg1[0]->p30->f8 = arg1[0]->p30->f8 + arg0->f94;
-    func_8011AAF4(D_8025C4E4, 0x34C, arg0, 0, 1, 0.0f, -153.0f, D_8025C744, -206.0f, 0.0f, 0.0f, arg1[0]->p30->f8, 0.0f, 0.0f, 55.0f, -1, -1);
+    func_8011AAF4(D_8025C4E4, 0x34C, arg0, 0, 1, 0.0f, -153.0f, (-265.0f), -206.0f, 0.0f, 0.0f, arg1[0]->p30->f8, 0.0f, 0.0f, 55.0f, -1, -1);
     if (arg0->f94 > 0.5) {
-        arg0->f94 = arg0->f94 - D_8025C748;
+        arg0->f94 = arg0->f94 - 0.18;
     }
     v = arg1[0]->p30->f8;
     if (v >= -360.0f) {

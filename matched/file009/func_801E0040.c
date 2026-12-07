@@ -44,7 +44,7 @@ void func_801E0040(func_801E0040_StructA *arg0, func_801E0040_StructC **arg1) {
         return;
     }
     func_8001F75C();
-    k = D_801E4008;
+    k = 0.01;
     (*arg1)->p->f4 = (*arg1)->p->f4 + arg0->f40;
     (*arg1)->p->f8 = (*arg1)->p->f8 + arg0->f44;
     (*arg1)->p->fC = (*arg1)->p->fC + arg0->f48;

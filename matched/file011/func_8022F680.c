@@ -35,14 +35,14 @@ void func_8022F680(s32 arg0, struct func_8022F680_Struct *arg1) {
         arg1->unk2AC[2] = func_8022F630(arg1, 2);
         if (arg1->unk24 == 0.0f) {
             arg1->unk24 = arg1->unk18;
-            arg1->unk18 = (f32) ((f64) arg1->unk18 * D_8023FAF8);
+            arg1->unk18 = (f32) ((f64) arg1->unk18 * 1.2);
         }
     }
     if ((arg1->unk2B8[3] < 0) && (arg1->unk2AC[3] == 0)) {
         arg1->unk2AC[3] = func_8022F630(arg1, 3);
         if (arg1->unk24 == 0.0f) {
             arg1->unk24 = arg1->unk18;
-            arg1->unk18 = (f32) ((f64) arg1->unk18 * D_8023FB00);
+            arg1->unk18 = (f32) ((f64) arg1->unk18 * 1.2);
         }
     }
     if ((arg1->unk2B8[4] < 0) && (arg1->unk2AC[4] == 0)) {

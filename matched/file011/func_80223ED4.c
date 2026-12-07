@@ -111,7 +111,7 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
     }
     func_80223CB8(sp8C, &sp4C);
     if (sp80[0x392] == 4 || sp80[0x392] == 5) {
-        sp4C.d = sp4C.d * D_8023EF80;
+        sp4C.d = sp4C.d * 0.2;
     }
     if (func_80223DD0((struct func_80223DD0_Struct *)s1, (struct func_80223DD0_Struct *)s0,
                       (struct func_80223DD0_Struct2 *)&sp5C, (struct func_80223DD0_Struct2 *)&sp4C, sp40, sp3C) == 0) {
@@ -131,7 +131,7 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
         return;
     }
     if (flag) {
-        sp48 = s1->unk4 + (s0->unk4 - s1->unk4) * D_8023EF88;
+        sp48 = s1->unk4 + (s0->unk4 - s1->unk4) * 1.1;
         sp44 = s1->unkC + (s0->unkC - s1->unkC) * 1.1;
         if (!func_80108480(s0->unk4, s0->unk8, s0->unkC, sp48, s0->unk8, sp44)) {
             s0->unk4 = sp48;

@@ -1,14 +1,10 @@
 #include "common.h"
-typedef struct func_801C659C_Struct16 {
-    s32 unk0;
-    s32 unk4;
-    s16 unk8;
-    s16 unkA;
-    s32 unkC;
-} func_801C659C_Struct16;
-extern func_801C659C_Struct16 D_80164F40;
-extern u8 D_801CCE00[];
-extern f32 D_801CCF68[][3];
+typedef struct func_801C5F04_StructNode {
+    u8 pad[0x10];
+    struct func_801C5F04_StructNode *next;
+    u8 pad14[0xE];
+    u8 active;
+} func_801C5F04_StructNode;
 typedef struct func_801C659C_Obj30 {
     u8 pad0[4];
     f32 unk4;
@@ -27,13 +23,22 @@ typedef struct func_801C659C_Obj {
     u8 pad[0x30];
     func_801C659C_Obj30 *unk30;
 } func_801C659C_Obj;
+typedef struct func_801C659C_Ret {
+    u8 pad[0x90];
+    u8 unk90;
+} func_801C659C_Ret;
+typedef struct func_801C659C_Struct16 {
+    s32 unk0;
+    s32 unk4;
+    s16 unk8;
+    s16 unkA;
+    s32 unkC;
+} func_801C659C_Struct16;
+
+extern func_801C659C_Struct16 D_80164F40;
+extern u8 D_801CCE00[];
+extern f32 D_801CCF68[][3];
 extern struct func_801C659C_Obj *D_801CFD80[];
-typedef struct func_801C5F04_StructNode {
-    u8 pad[0x10];
-    struct func_801C5F04_StructNode *next;
-    u8 pad14[0xE];
-    u8 active;
-} func_801C5F04_StructNode;
 extern func_801C5F04_StructNode *D_801CFD88[];
 extern u8 *D_801CFD90[];
 extern func_801C5F04_StructNode *D_801CFD98[];
@@ -47,10 +52,6 @@ extern void func_801472C0(void *, s32, s32, s32, s32);
 void func_801C5DAC(u8 *arg0);
 void func_801C5F04(void *arg0);
 void func_801C63CC(u8 arg0);
-typedef struct func_801C659C_Ret {
-    u8 pad[0x90];
-    u8 unk90;
-} func_801C659C_Ret;
 void func_801C7C64(func_801C659C_Ret *arg0, s32 arg1);
 
 
@@ -104,9 +105,7 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
     (*arg1)->inner->y = D_801CCF68[arg0->unk90][1];
     (*arg1)->inner->z = D_801CCF68[arg0->unk90][2];
     arg1[index]->inner->sx = 0.1f;
-    do {} while (0);
-    (*arg1)->inner->sy = 0.1f;
-    (*arg1)->inner->sz = 0.1f;
+    do { (*arg1)->inner->sy = 0.1f; (*arg1)->inner->sz = 0.1f; } while (0);
     (*arg1)->inner->rotX = 0;
     func_80147250(*arg1, D_801CCF80[arg0->unk90][0], D_801CCF80[arg0->unk90][1], D_801CCF80[arg0->unk90][2], 255);
     func_801472C0(arg1[index], 0, 0, 0, 255);

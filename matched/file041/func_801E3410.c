@@ -21,9 +21,9 @@ struct func_801E3410_Mid {
 
 s32 func_801E3410(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0xE4E1C0) != 0) {
-        ((struct func_801E3410_Mid *) *(void **) D_8038D8D0)->unk30->unk4 = D_801E883C;
-        ((struct func_801E3410_Mid *) *(void **) D_8038D8D0)->unk30->unk8 = D_801E8840;
-        ((struct func_801E3410_Mid *) *(void **) D_8038D8D0)->unk30->unkC = D_801E8844;
+        ((struct func_801E3410_Mid *) *(void **) D_8038D8D0)->unk30->unk4 = 451.0f;
+        ((struct func_801E3410_Mid *) *(void **) D_8038D8D0)->unk30->unk8 = 707.0f;
+        ((struct func_801E3410_Mid *) *(void **) D_8038D8D0)->unk30->unkC = 549.0f;
         ((struct func_801E3410_Mid *) *(void **) D_8038D8D0)->unk30->unk12 = 0x1000;
         return 6;
     }

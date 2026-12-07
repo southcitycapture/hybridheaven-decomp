@@ -72,7 +72,7 @@ void func_801C8D28(func_801C8D28_Arg *arg0, func_801C8D28_Outer **arg1) {
     sp28 = G->unk2C->unk44 - G->unk2C->unk38;
     (*arg1)->unk30->unk12 = (s16)(func_8001EF38(sp2C, sp28) + 0x1000) & 0x1FFF;
     (*arg1)->unk30->unk10 = func_8001EF38(G->unk2C->unk40 - G->unk2C->unk34, func_8002FC20(sp2C * sp2C + sp28 * sp28)) & 0x1FFF;
-    if ((*arg1)->unk30->unk8 < D_801DD2D0) {
+    if ((*arg1)->unk30->unk8 < 0.200000003f) {
         func_800058DC((s32)arg0, (void (*)(void))func_801C8F9C);
         return;
     }
@@ -80,8 +80,8 @@ void func_801C8D28(func_801C8D28_Arg *arg0, func_801C8D28_Outer **arg1) {
         arg0->unkA4 = 1;
         arg0->unkA8 = 0;
         arg0->unkAA = (s32)(func_801C78F8() * 100.0f);
-        arg0->unkAC = (func_801C78F8() - 0.5f) * D_801DD2D4;
-        arg0->unkB0 = (func_801C78F8() - 0.5f) * D_801DD2D8;
+        arg0->unkAC = (func_801C78F8() - 0.5f) * 0.0500000007f;
+        arg0->unkB0 = (func_801C78F8() - 0.5f) * 0.0500000007f;
     }
     if (arg0->unkA4 != 0) {
         arg0->unk90 = arg0->unk90 + arg0->unkAC;

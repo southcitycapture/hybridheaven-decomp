@@ -35,7 +35,7 @@ void func_80244600(struct func_80244600_Struct0 *arg0, struct func_80244600_Stru
         func_80006214(arg0);
         func_8012C89C(arg0, 0, 0x3CB, 5);
         func_8012C2DC(0);
-        (*arg1)->unk30->unk4 = D_8025BF80;
+        (*arg1)->unk30->unk4 = 403.0f;
         (*arg1)->unk30->unk8 = 200.0f;
         (*arg1)->unk30->unkC = 240.0f;
         (*arg1)->unk30->unk12 = 0;

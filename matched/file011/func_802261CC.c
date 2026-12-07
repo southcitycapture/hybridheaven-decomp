@@ -53,11 +53,11 @@ s32 func_802261CC(struct func_802261CC_Arg *arg0, struct func_802261CC_G **arg1)
     func_80223B2C(arg0, &sp, in->unkB0, in->unkBC);
     old = arg0->unk4C;
     a0 = (*arg1)->unk2C;
-    arg0->unk4C = (u32)((f64)sp.unk8 + D_8023F008);
+    arg0->unk4C = (u32)((f64)sp.unk8 + 0.9);
     if (func_802257F4(a0, old, arg0->unk4C)) s1 = 2;
     if (func_802257F4(a0, -old, -arg0->unk4C)) s1 |= 1;
     old = arg0->unk4E;
-    arg0->unk4E = (u32)((f64)sp.unkC + D_8023F010);
+    arg0->unk4E = (u32)((f64)sp.unkC + 0.9);
     if (func_80225930(a0, old, arg0->unk4E)) s1 |= 8;
     if (func_80225930(a0, -old, -arg0->unk4E)) s1 |= 4;
     return s1;

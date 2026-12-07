@@ -30,6 +30,6 @@ s32 func_801ED2B4(s32 arg0, s32 arg1) {
         func_801CC470(1, 0x01B8000E, 0, 0x100, 2.0f);
         return 0xE;
     }
-    ((struct func_801ED2B4_Struct1 *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk4 = ((struct func_801ED2B4_Struct1 *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk4 - D_801FC89C;
+    ((struct func_801ED2B4_Struct1 *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk4 = ((struct func_801ED2B4_Struct1 *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk4 - 0.100000001f;
     return 0xD;
 }

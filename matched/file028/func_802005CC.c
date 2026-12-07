@@ -12,7 +12,7 @@ s32 func_802005CC(s32 arg0, s32 arg1) {
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = -1.0f;
         ((struct func_802005CC_Struct1 *) D_801DAB14)->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((struct func_802005CC_Struct1 *) D_801DAB14)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = D_80208E00;
+        ((struct func_802005CC_Struct1 *) D_801DAB14)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = 43.7999992f;
         ((struct func_802005CC_Struct1 *) D_801DAB14)->unk8->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
         func_801CC470(3, 0x03200007, 0, 0, 5.0f);
         return 2;

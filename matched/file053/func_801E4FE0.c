@@ -36,7 +36,7 @@ s32 func_801E4FE0(s32 arg0, s32 arg1)
     new_var = (struct func_801E4FE0_Struct0 **) (func_801DAAF0 + 0x24);
     ;
     ;
-    func_8038D33C((*new_var)->unk8->unk24->unk2C->unk4, (*new_var)->unk8->unk24->unk2C->unk8, (*new_var)->unk8->unk24->unk2C->unkC, 0x67B, D_801E9974, 1.0f);
+    func_8038D33C((*new_var)->unk8->unk24->unk2C->unk4, (*new_var)->unk8->unk24->unk2C->unk8, (*new_var)->unk8->unk24->unk2C->unkC, 0x67B, 1.20000005f, 1.0f);
     func_801CC470(0, 0x04100045, 0, 0, 3.0f);
     return 0x2A;
   }

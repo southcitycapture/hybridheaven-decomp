@@ -32,7 +32,7 @@ void func_801DE5E4(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4) {
         arg4 = arg4 % 3;
         *arg2 = D_801E179E[row][arg4][kind];
         if ((*arg1 == 0x01900220) || (*arg1 == 0x019001E6)) {
-            *arg3 = D_801E3F30;
+            *arg3 = 0.300000012f;
         }
     } else {
         *arg2 = 0;

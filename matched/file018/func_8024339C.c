@@ -45,7 +45,7 @@ void func_8024339C(struct func_8024339C_Struct *arg0, void *arg1) {
         if (arg0->unk30 & 0x10) {
             sp54->unk78 = 1;
             l = arg0->unk24->unk2C;
-            func_80127430(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x337, D_8025BF68, 1.0f);
+            func_80127430(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x337, 1.20000005f, 1.0f);
             func_800058DC(arg0, func_80243C54);
             arg0->unk9C = arg0->unk30;
             return;
@@ -67,7 +67,7 @@ void func_8024339C(struct func_8024339C_Struct *arg0, void *arg1) {
         if (dz * 1.0f + (dx + dy) < 30.0f) {
             arg0->unk94 = 0;
             l = arg0->unk24->unk2C;
-            func_80127430(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x6BD, D_8025BF6C, 1.0f);
+            func_80127430(l->unk4, l->unk8, *(s32 *)&l->unkC, 0x6BD, 1.20000005f, 1.0f);
             func_8037BB4C(arg0->unk24->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8025C6E2);
         }
     }

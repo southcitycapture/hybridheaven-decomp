@@ -145,14 +145,14 @@ done:
                 arg1[0]->unk30->unk8 += WORLD->unk384 - arg0->unk94;
                 arg1[1]->unk30->unk8 += WORLD->unk384 - arg0->unk94;
                 arg1[2]->unk30->unk8 += WORLD->unk384 - arg0->unk94;
-                if (arg0->unk44 <= D_80219638) {
+                if (arg0->unk44 <= (-3.8)) {
                     func_801FC830(arg0->unk90, arg0->unk94, arg0->unk98, 400.0f, 0x1FE);
                     func_80380F94(arg0->unk90, arg0->unk94, arg0->unk98, 0.0f, 0.0f, 0.0f, 0x1F);
                 }
                 arg0->unk94 += WORLD->unk384 - arg0->unk94;
                 arg0->unk44 = 0.0f;
             } else {
-                if (arg0->unk44 > -4.0) arg0->unk44 -= D_80219640;
+                if (arg0->unk44 > -4.0) arg0->unk44 -= 0.15;
                 if (func_801FD5BC(arg0->unk90, arg0->unk94, arg0->unk98)) {
                     *sp34 &= 0xFFDF;
                     arg0->unk44 = 0.0f;

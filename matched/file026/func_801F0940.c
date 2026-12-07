@@ -21,12 +21,12 @@ s32 func_801F0940(s32 arg0, s32 arg1) {
         return 2;
     }
     r = func_801C0B2C();
-    t = (f64)(f32)((func_80034C24(r) / D_801FC9A8) - D_801FC9B0) / 3.0;
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = (f32)(t * D_801FC9B8 + 7.0);
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = (f32)(t * D_801FC9C0 + D_801FC9C8);
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = (f32)(t * D_801FC9D0 + D_801FC9D8);
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = (f32)(t * D_801FC9E0 + D_801FC9E8);
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (f32)(t * D_801FC9F0 + D_801FC9F8);
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = (f32)(t * D_801FCA00 + 2.0);
+    t = (f64)(f32)((func_80034C24(r) / 1000000.0) - 6.1) / 3.0;
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = (f32)(t * 3.5999999999999996 + 7.0);
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = (f32)(t * 11.599999999999994 + 37.7);
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = (f32)(t * (-0.7000000000000001) + (-0.9));
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = (f32)(t * (-1.7000000000000002) + (-4.3));
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (f32)(t * 0.9000000000000004 + 14.9);
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = (f32)(t * 0.6000000000000001 + 2.0);
     return 1;
 }

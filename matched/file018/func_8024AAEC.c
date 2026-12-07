@@ -199,7 +199,7 @@ loop:
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
     D_800062F8(*arg1, 0x80000600);
-    scale = D_8025C63C;
+    scale = (0.10000000149011612f);
     (*arg1)->unk30->unk18 = scale;
     (*arg1)->unk30->unk1C = scale;
     (*arg1)->unk30->unk20 = scale;

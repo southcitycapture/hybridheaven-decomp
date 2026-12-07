@@ -47,7 +47,7 @@ void func_80207654(func_80207654_StructA *arg0, func_80207654_StructO **arg1) {
     func_80005E44(arg0, &sp20);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 0xD7, 1);
-    k = D_8021A820;
+    k = 0.00999999978f;
     (*arg1)->u30->u24 |= 0x100;
     (*arg1)->u30->u30 = (s32)D_80217B60 | 0x40000000;
     (*arg1)->u30->u4 = arg0->u94;

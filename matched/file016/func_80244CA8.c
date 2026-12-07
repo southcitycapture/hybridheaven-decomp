@@ -75,7 +75,7 @@ void func_80244CA8(func_80244CA8_StructObj *arg0, func_80244CA8_StructModel **ar
     func_8012C89C(arg0, 0, 0xD1, 0);
     (*arg1)->unk30->unk24 |= 0x400;
     (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
-    (*arg1)->unk30->unk20 = D_8024F054;
+    (*arg1)->unk30->unk20 = 0.00999999978f;
     k = (*arg1)->unk30->unk20;
     (*arg1)->unk30->unk1C = k;
     (*arg1)->unk30->unk18 = k;
@@ -89,7 +89,7 @@ void func_80244CA8(func_80244CA8_StructObj *arg0, func_80244CA8_StructModel **ar
     arg0->unkA2 = func_8001EF38(T->unk4 - arg0->unk94, T->unkC - arg0->unk9C);
     dx = T->unk4 - arg0->unk94;
     dz = T->unkC - arg0->unk9C;
-    sp24 = func_8002FC20(dx * dx + dz * dz) * D_8024F058 * D_8024F060;
+    sp24 = func_8002FC20(dx * dx + dz * dz) * 0.01875 * 0.9;
     arg0->unk40 = func_8001EAD0(arg0->unkA2) * sp24;
     arg0->unk48 = func_8001EB64(arg0->unkA2) * sp24;
     arg0->unk92 = 0;

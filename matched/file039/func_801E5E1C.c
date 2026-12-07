@@ -19,7 +19,7 @@ s32 func_801E5E1C(s32 arg0, s32 arg1) {
     goto end;
 case1:
     if (func_801C0B8C(0xB71B00) != 0) {
-        k = D_801EB38C;
+        k = 0.400000006f;
         func_801C4028(1, -60.0f, 9.0f, 62.0f, 0, 0x69, 0, k, k, 0xFF, 0xFF, 0x70, 0xD8, 0x20, 0, 0x14);
         return 5;
     }

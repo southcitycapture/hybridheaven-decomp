@@ -31,12 +31,12 @@ s32 func_801E41E0(s32 arg0, s32 arg1) {
 
     if (func_801CE274() == 0) {
         temp_v0 = (*(func_801E41E0_Struct1 **)(func_801DAAF0 + 0x24))->unk8->unk24->unk2C;
-        func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67D, D_801E76F8, 1.0f);
+        func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67D, 1.20000005f, 1.0f);
         func_801CC470(0, 0x01B8001B, 0, 0x1100, 2.0f);
         func_801C1000(4, 0);
         if ((func_801CE2D0(0x01B8001B, 0x18) != 0) || (func_801CE2D0(0x01B8001B, 0x3C) != 0)) {
             temp_v0 = (*(func_801E41E0_Struct1 **)(func_801DAAF0 + 0x24))->unk8->unk24->unk2C;
-            func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67D, D_801E76FC, 1.0f);
+            func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67D, 1.20000005f, 1.0f);
         }
         return 0xE;
     }

@@ -1,4 +1,5 @@
 #include "context.h"
+extern s32 func_80006214(void *);
 
 struct func_801C8A94_Obj {
     u8 pad[0x12];
@@ -34,7 +35,7 @@ void func_801C8A94(void *arg0, struct func_801C8A94_Node **arg1) {
         p = (u16 *)((u8 *)D_801E0C24 + i * 6);
         func_8012C89C(arg0, i, p[0], p[1]);
     }
-    k = D_801E3020;
+    k = 0.00100000005f;
     for (i = 0; i < 0x10; i++) {
         arg1[i]->unk30->unk18 = k;
         arg1[i]->unk30->unk1C = k;

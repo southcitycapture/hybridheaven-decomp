@@ -26,7 +26,7 @@ extern void func_800058DC(void *, void *);
 void func_802429D8(struct func_802429D8_StructArg *arg0, s32 arg1) {
     if (arg0->unk90 == 0) {
         ((struct func_802429D8_StructNode *) *(struct func_802429D8_StructNode **)((u8 *) &D_801BBBF0 + 0xE0))->unk2C->unk4 = -61.0f;
-        ((struct func_802429D8_StructNode *) *(struct func_802429D8_StructNode **)((u8 *) &D_801BBBF0 + 0xE0))->unk2C->unkC = D_80258600;
+        ((struct func_802429D8_StructNode *) *(struct func_802429D8_StructNode **)((u8 *) &D_801BBBF0 + 0xE0))->unk2C->unkC = 312.299988f;
         arg0->unk90 = 1;
     }
     if (func_800178E8() != 0) {

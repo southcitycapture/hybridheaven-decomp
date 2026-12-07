@@ -23,7 +23,7 @@ void func_80248998(void *arg0, func_80248998_StructOuter **arg1) {
     (*arg1)->unk30->unk24 = 0x100;
     (*arg1)->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
     func_800062F8(*arg1, 0x80000A00);
-    fv = D_8025C5DC;
+    fv = 0.100000001f;
     (*arg1)->unk30->unk18 = fv;
     (*arg1)->unk30->unk1C = fv;
     (*arg1)->unk30->unk20 = fv;

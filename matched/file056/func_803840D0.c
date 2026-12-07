@@ -28,11 +28,11 @@ extern f64 D_80389BC0;
 extern f64 D_80389BC8;
 
 void func_803840D0(struct func_803840D0_Struct *arg0, struct func_803840D0_Out **arg1) {
-    arg0->unk44 = arg0->unk44 * D_80389BC0;
+    arg0->unk44 = arg0->unk44 * (0.8);
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    (*arg1)->unk30->unk1C = arg0->unk44 * D_80389BC8;
+    (*arg1)->unk30->unk1C = arg0->unk44 * (0.05);
     if (arg0->unk3C == 0) goto c0;
     if (arg0->unk3C != 1) goto end;
     goto c1;

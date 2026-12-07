@@ -36,6 +36,6 @@ s32 func_801E5E30(s32 arg0, s32 arg1) {
         return 0xF;
     }
     temp_ret = func_801C0F18(4, 0);
-    (*(struct func_801E5E30_Obj **)(func_801DAAF0 + 0x24))->unk8->unk24->unk2C->unk8 = ((((f32) (func_80034C24(temp_ret) / D_801E8910)) / 5.0f) * 178.0f) + D_801E8918;
+    (*(struct func_801E5E30_Obj **)(func_801DAAF0 + 0x24))->unk8->unk24->unk2C->unk8 = ((((f32) (func_80034C24(temp_ret) / 1000000.0)) / 5.0f) * 178.0f) + 707.0f;
     return 0xE;
 }

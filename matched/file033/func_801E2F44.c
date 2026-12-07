@@ -5,11 +5,11 @@ struct func_801E2F44_Struct { u8 pad[8]; struct func_801E2F44_Struct *n8; u8 pad
 struct func_801E2F44_Leaf { u8 pad[8]; f32 f8; };
 
 s32 func_801E2F44(s32 arg0, s32 arg1) {
-    if (func_8038BEF8(0.0f, 1.0f, -23.3f, 54.5f, D_801F46A8, D_801F46AC, D_801F46B0, D_801F46B4, -2.5f, D_801F46B8, -52.5f, D_801F46BC, D_801F46C0, -51.5f) != 0) {
+    if (func_8038BEF8(0.0f, 1.0f, -23.3f, 54.5f, (-74.19999694824219f), (-21.799999237060547f), (53.20000076293945f), (-64.5999984741211f), -2.5f, (18.299999237060547f), -52.5f, (-2.700000047683716f), (18.899999618530273f), -51.5f) != 0) {
         func_8038BED4();
-        func_8038BD50(D_801F46C4, 10.0f, 0xC12E6666);
-        D_8038BD88(D_801F46C8, D_801F46CC, 0xC24C6666);
-        ((struct func_801E2F44_Leaf *)((struct func_801E2F44_Struct *)((struct func_801E2F44_Struct *)((struct func_801E2F44_Struct *)((struct func_801E2F44_Struct *)D_801DAB14)->n8)->n8)->n8->n24)->n2C)->f8 = D_801F46D0;
+        func_8038BD50((-4.599999904632568f), 10.0f, 0xC12E6666);
+        D_8038BD88((-0.8999999761581421f), (1.2999999523162842f), 0xC24C6666);
+        ((struct func_801E2F44_Leaf *)((struct func_801E2F44_Struct *)((struct func_801E2F44_Struct *)((struct func_801E2F44_Struct *)((struct func_801E2F44_Struct *)D_801DAB14)->n8)->n8)->n8->n24)->n2C)->f8 = (12.300000190734863f);
         return 0x31;
     }
     return 0x30;

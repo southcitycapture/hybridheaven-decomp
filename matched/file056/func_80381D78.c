@@ -25,7 +25,7 @@ void func_80381D78(struct func_80381D78_A0 *arg0, struct func_80381D78_Out **arg
     (*arg1)->unk30->unk10 = func_8012C6B4(0x2000);
     (*arg1)->unk30->unk12 = func_8012C6B4(0x2000);
     t = func_8012C6B4(0x2000);
-    k = D_80389B04;
+    k = 0.00999999978f;
     (*arg1)->unk30->unk14 = t;
     (*arg1)->unk30->unk18 = k;
     (*arg1)->unk30->unk1C = k;

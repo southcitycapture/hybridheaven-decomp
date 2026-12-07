@@ -39,7 +39,7 @@ void func_803676B8(func_803676B8_Struct *arg0, func_803676B8_StructLink **arg1) 
     u8 *counter;
 
     pos = (*arg1)->other;
-    arg0->y = (f32)((f64)arg0->y - D_8038AA18);
+    arg0->y = (f32)((f64)arg0->y - (0.01));
     x = arg0->x;
     z = arg0->z;
     pos->x += x;

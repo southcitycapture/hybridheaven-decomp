@@ -43,13 +43,13 @@ s32 func_802458AC(func_802458AC_Struct *arg0, s32 arg1) {
     func_802458AC_Sphere hit;
     s32 rnd;
 
-    arg0->unk40 = (f32) ((f64) arg0->unk40 + D_8024F0A0);
+    arg0->unk40 = (f32) ((f64) arg0->unk40 + 0.22);
     if ((D_801BBCD0->unk2C->unk4 + 60.0f) <= arg0->unk94) {
         func_80020718(0x65B);
         return 0;
     }
     rnd = func_8012C6B4(0x32);
-    func_80129FB8(arg0->unk94, arg0->unk98, (f32) (((f64) rnd / 10.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x6E, 0x61, 0xA8, 0xA0, -2, (f32) (((f64) func_8012C6B4(0x1E) / D_8024F0A8) + D_8024F0B0), 8, 0);
+    func_80129FB8(arg0->unk94, arg0->unk98, (f32) (((f64) rnd / 10.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x6E, 0x61, 0xA8, 0xA0, -2, (f32) (((f64) func_8012C6B4(0x1E) / 1000.0) + 0.26), 8, 0);
     if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 9.0f, 0x800, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * 120.0f)) != 0) {
         func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 7);
         func_802467B0(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x3E2);

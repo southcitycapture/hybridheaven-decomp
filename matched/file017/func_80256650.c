@@ -58,7 +58,7 @@ void func_80256650(func_80256650_StructC *arg0, func_80256650_StructA *arg1)
     arg1->unk0->unk30->unk8 = 26.0f;
     arg1->unk0->unk30->unkC = 0.0f;
     arg1->unk0->unk30->unk18 = 0.01f;
-    arg1->unk0->unk30->unk1C = D_8025DC50;
+    arg1->unk0->unk30->unk1C = 0.0149999997f;
     arg1->unk0->unk30->unk20 = 0.01f;
   }
   arg1->unk0->unk30->unk48 = 0xFF;

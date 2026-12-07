@@ -30,12 +30,12 @@ void func_802434E0(func_802434E0_Struct_A0 *arg0, func_802434E0_Struct_A1 *arg1)
 
     t = arg0->unk3C++;
     arg1->unk14->unk30->unk8 = arg1->unk14->unk30->unk8 + arg0->unk94;
-    arg0->unk94 = (f32) ((f64) arg0->unk94 - D_80248460);
+    arg0->unk94 = (f32) ((f64) arg0->unk94 - 0.0388);
     func_8011AAF4(D_80247D0C, 0x543, arg0, 0, 1, 0.0f, FF(0x1E8), FF(0x1EC), FF(0x1F0), 0.0f, FF(0x1F4), FF(0x1F8), FF(0x1FC), 0.0f, 58.5f, -1, -1);
     if (!(t % 2)) {
-        v = D_80248468;
+        v = 0.05;
     } else {
-        v = D_80248470;
+        v = (-0.05);
     }
     FF(0x1EC) = (f32) ((f64) FF(0x1EC) + v);
     if (t >= 0x2D) {
@@ -62,12 +62,12 @@ void func_802434E0(func_802434E0_Struct_A0 *arg0, func_802434E0_Struct_A1 *arg1)
         FF(0x2A0) = 700.0f;
         FF(0x1E8) = 8.5f;
         FF(0x1EC) = 2.0f;
-        FF(0x1F0) = D_80248478;
-        FF(0x1F4) = D_8024847C;
-        FF(0x1F8) = D_80248480;
-        FF(0x1FC) = D_80248484;
+        FF(0x1F0) = (-44.7999992f);
+        FF(0x1F4) = (-0.200000003f);
+        FF(0x1F8) = 24.8999996f;
+        FF(0x1FC) = 5.4000001f;
         arg0->unk3C = 0;
-        arg0->unkA0 = D_80248488;
+        arg0->unkA0 = (-6.5999999f);
         func_800058DC(arg0, (void (*)(void)) func_8024372C);
     }
 }

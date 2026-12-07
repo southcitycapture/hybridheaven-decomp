@@ -442,4 +442,121 @@ class TextExtentTests(unittest.TestCase):
         self.assertRegex(why, r"^file \.text is 0x([0-9A-F]+), original 0x([0-9A-F]+)$")
 
 
+
+class ScopedRenderTests(unittest.TestCase):
+    """12-07 (rerender_check): what a from-scratch render needs so the registry alone rebuilds a unit."""
+
+    def test_error_lines_skip_warnings_and_give_the_previous_declaration(self):
+        err = ("cfe: Warning 709: /t/f.c, line 71: Incompatible pointer type assignment\n"
+               "cfe: Error: /t/f.c, line 472: redeclaration of 'D_801E14D8'; previous declaration at line 331 in file '/t/f.c'\n")
+        self.assertEqual(S.error_lines(err), [472, 331])
+        self.assertEqual(S.error_lines("cfe: Warning 709: /t/f.c, line 71: x\n"), [71])
+
+    def test_forward_uses(self):
+        heads = {"func_80000010": "void func_80000010(s32 arg0)", "func_80000020": "s32 func_80000020(void)",
+                 "func_80000030": "void func_80000030(Obj *arg0)", "func_80000040": "f32 func_80000040(void)"}
+        defs = {n: n for n in heads}
+        snippet = ("void func_80000000(void) {\n    cb = func_80000010;\n    func_80000020();\n"
+                   "    p = func_80000030;\n    func_80000040();\n}\n")
+        lines, hidden = S.forward_uses(snippet, "func_80000000", set(), defs, heads, {})
+        # used as a value: declared (prototype from basic types, else old-style); only called: implicit, and hidden
+        # when the definition further down is not an int function
+        self.assertEqual(lines, ["extern void func_80000010(s32 arg0);", "extern void func_80000030();"])
+        self.assertEqual(hidden, {"func_80000040"})
+        # nothing to do for a name the file already declares
+        self.assertEqual(S.forward_uses(snippet, "func_80000000", set(heads), defs, heads, {}), ([], set()))
+
+    def test_context_split(self):
+        body = ["#define D_80000100 D_80000100__func_80000000",
+                "#define G ((T *)D_80000200)",
+                "typedef struct T {", "    s32 a;", "} T;",
+                "typedef struct P {", "    T *t;", "    D_80000100 x;", "} P;",
+                "extern u8 D_80000200[];",
+                "extern f32 D_80000100;",
+                "extern P D_80000300;",
+                "s32 func_80000000(T *arg0) {", "    return G->a;", "}",
+                "#undef D_80000100", "#undef G"]
+        types, decls, keep = S.context_split(body, {"D_80000100"}, "func_80000000")
+        self.assertEqual(types, ["#define G ((T *)D_80000200)", "typedef struct T {", "    s32 a;", "} T;", "#undef G"])
+        # the private declaration, the type that names the private name and the object declared with that type stay
+        self.assertEqual(decls, ["#define G ((T *)D_80000200)", "extern u8 D_80000200[];",
+                                 "s32 func_80000000(T *arg0);", "#undef G"])
+        self.assertIn("extern f32 D_80000100;", keep)
+        self.assertIn("extern P D_80000300;", keep)
+        self.assertIn("} P;", keep)
+        self.assertEqual(keep[-5:], body[-5:])
+
+    def test_context_split_old_style_when_the_prototype_names_a_local_type(self):
+        body = ["#define T T__func_80000000", "typedef struct T { s32 a; } T;",
+                "void func_80000000(T *arg0, s32 arg1) {", "}", "#undef T"]
+        self.assertEqual(S.context_split(body, {"T"}, "func_80000000")[1], ["void func_80000000();"])
+        body[2] = "void func_80000000(T *arg0, u8 arg1) {"       # an old-style declaration would clash with `u8`
+        self.assertEqual(S.context_split(body, {"T"}, "func_80000000")[1], [])
+
+
+class SkeletonTests(unittest.TestCase):
+    """12-07 (rerender_check step 2): a unit's source split into the text it owns and the functions written again."""
+    SRC = "\n".join([
+        '#include "common.h"',
+        '/* hh-data-storage begin (tools/hh/data_splits.json) */',
+        'u32 D_80000400[2] = { 1, 2 };',
+        '/* hh-data-storage end */',
+        '#define D_80000500 D_80000500__func_80000000',
+        'extern u8 D_80000500[];',
+        'typedef struct T { s32 a; } T;',
+        'void func_80000000(T *arg0) {',
+        '    if (arg0) { arg0->a = D_80000500[0]; }',
+        '}',
+        '#undef D_80000500',
+        '',
+        'extern u8 D_80000600[];',
+        'u8 *D_80000410[1] = { D_80000600 };',
+        's32 func_80000010(a, b) s32 a; s32 b; { return a + b; }',
+        'void func_80000020(s32 a,',
+        '                   s32 b);',
+        'static const unsigned char rodata_80000000_80000700[] = {',
+        '    0x00, 0x01,',
+        '};',
+        '/* hh-rodata-layout [16,[[0,0,16]]] */', ''])
+
+    def test_items(self):
+        items = S.skeleton_items(self.SRC, {})
+        self.assertEqual([(k, n) for k, n, ls, o in items if k in ("func", "storage")],
+                         [("storage", ["D_80000400"]), ("func", "func_80000000"), ("storage", ["D_80000410"]),
+                          ("func", "func_80000010"), ("storage", ["rodata_80000000_80000700"]), ("storage", [])])
+        owners = {ls[0]: o for k, n, ls, o in items if k in ("pp", "decl")}
+        self.assertEqual(owners["#define D_80000500 D_80000500__func_80000000"], "func_80000000")
+        self.assertEqual(owners["#undef D_80000500"], "func_80000000")          # the run that closes it
+        self.assertEqual(owners["extern u8 D_80000600[];"], "func_80000010")
+        self.assertIsNone(owners["void func_80000020(s32 a,"])                   # a prototype, after the last function
+        self.assertEqual(len([1 for k, n, ls, o in items if k == "storage" and ls[0].startswith("/* hh-data-storage")]), 1)
+
+    def test_an_object_a_snippet_defines_is_not_storage(self):
+        items = S.skeleton_items(self.SRC, {"func_80000010": "u8 *D_80000410[1] = { D_80000600 };\ns32 func_80000010() {\n}\n"})
+        self.assertNotIn(["D_80000410"], [n for k, n, ls, o in items if k == "storage"])
+
+    def test_one_line_and_old_style_definitions(self):
+        text = ("f32 func_80000000(arg0, arg1) u16 arg0; f32 *arg1; { *arg1 = 1.0f; }\n"
+                "void func_80000010(arg0, arg1)\nu8 arg0; s16 arg1;\n{\n    if (arg0) { }\n}\n"
+                "extern void func_80000020(s32);\nvoid func_80000030(s32 a, s32 b);\n")
+        self.assertEqual([n for k, n, ls, o in S.skeleton_items(text, {}) if k == "func"], ["func_80000000", "func_80000010"])
+
+
+class ReviveTests(unittest.TestCase):
+    """12-07: snippets left out only as followers of a first error come back, as many as work together."""
+    def test_all_back(self):
+        calls = []
+        self.assertEqual(S.revive(["a", "b", "c"], lambda g: calls.append(list(g)) or True), ["a", "b", "c"])
+        self.assertEqual(len(calls), 1)
+
+    def test_one_bad_is_found_by_halving(self):
+        works = lambda g: "c" not in g
+        self.assertEqual(S.revive(["a", "b", "c", "d"], works), ["a", "b", "d"])
+
+    def test_budget(self):
+        n = [0]
+        def works(g): n[0] += 1; return False
+        self.assertEqual(S.revive(list("abcdefgh"), works, budget=3), [])
+        self.assertEqual(n[0], 3)
+
 if __name__ == "__main__": unittest.main()

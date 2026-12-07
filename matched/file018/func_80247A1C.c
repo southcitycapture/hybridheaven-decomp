@@ -25,7 +25,7 @@ void func_80247A1C(func_80247A1C_StructArg0 *arg0, s32 arg1) {
     func_80247A1C_StructObj *obj;
 
     obj = arg0->unk5C;
-    ret = func_8011AAF4(D_8025C338, 0x505, arg0, 0, 2, 1.0f, -5.0f, 254.0f, 292.0f, 1.5f, -2.0f, 228.0f, D_8025C5CC, 0.0f, 35.0f, -1, -1);
+    ret = func_8011AAF4(D_8025C338, 0x505, arg0, 0, 2, 1.0f, -5.0f, 254.0f, 292.0f, 1.5f, -2.0f, 228.0f, 381.0f, 0.0f, 35.0f, -1, -1);
     hit = func_80010550(arg1, obj);
     if (hit != 0) {
         obj->unk78 = 1;

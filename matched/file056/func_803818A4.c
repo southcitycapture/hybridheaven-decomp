@@ -18,7 +18,7 @@ void func_803818A4(struct func_803816EC_StructArg0 *arg0, struct func_803813A8_S
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
     (*arg1)->unk30->unk18 = 1.0f;
-    (*arg1)->unk30->unk1C = D_80389AF0;
+    (*arg1)->unk30->unk1C = (9.999999747378752e-05f);
     (*arg1)->unk30->unk20 = 1.0f;
     (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
     (*arg1)->unk30->unk49 = D_801BBBF0[0x205];

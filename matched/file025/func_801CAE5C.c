@@ -73,7 +73,7 @@ void func_801CAE5C(func_801C7D0C_Struct *arg0, func_801CA628_Outer **arg1)
   func_80005E44((s32) arg0, D_801DA9E0);
   func_80006214((s32) arg0);
   func_8012C89C(arg0, 0, 0x373, 1);
-  k = D_801DD2F8;
+  k = (0.009999999776482582f);
   (*arg1)->unk30->unk30 = ((s32) D_801D9F00) | 0x40000000;
   (*arg1)->unk30->unk4 = arg0->unk90;
   (*arg1)->unk30->unk8 = arg0->unkA0;

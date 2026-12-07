@@ -72,10 +72,10 @@ void func_80242C3C(struct func_80242C3C_StructSelf *arg0, struct func_80242C3C_S
     struct func_80242C3C_StructSub *temp_v0;
 
     temp_v0 = (*arg1)->unk30;
-    temp_v0->unk8 = (f32)((f64)temp_v0->unk8 + D_8025C730);
+    temp_v0->unk8 = (f32)((f64)temp_v0->unk8 + 11.766666666666667);
     var_fv0 = (*arg1)->unk30->unk8;
-    if (D_8025C738 <= var_fv0) {
-        arg0->unk94 = D_8025C73C;
+    if ((-405.0f) <= var_fv0) {
+        arg0->unk94 = 3.52999997f;
         D_801BBBF0.unkF20 = 0x1E;
         D_801BBBF0.unkF21 = 0x1E;
         D_801BBBF0.unkF22 = 0x1E;
@@ -96,7 +96,7 @@ void func_80242C3C(struct func_80242C3C_StructSelf *arg0, struct func_80242C3C_S
         D_801BBBF0.unkF34 = 0;
         D_801BBBF0.unkF35 = 0xB9;
         D_801BBBF0.unk29C = 5.0f;
-        D_801BBBF0.unk2A0 = D_8025C740;
+        D_801BBBF0.unk2A0 = 1535.0f;
         func_800058DC(arg0, func_80242D80);
         var_fv0 = (*arg1)->unk30->unk8;
     }

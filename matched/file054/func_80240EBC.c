@@ -12,6 +12,10 @@ extern f32 D_80248114;
 extern f32 D_80248118;
 extern void func_80241024();
 
+extern const f32 D_8024810C__load;
+extern const f32 D_80248110__load;
+extern const f32 D_80248114__load;
+extern const f32 D_80248118__load;
 void func_80240EBC(void *arg0, s32 arg1) {
     if (func_801517CC(D_80248800) != 0 && func_801517CC(D_80248804) != 0) {
         f32 z = 0.0f;
@@ -21,7 +25,7 @@ void func_80240EBC(void *arg0, s32 arg1) {
         func_801512CC(D_80248804, z, z, 17.0f);
         func_80151430(D_80248804, 0x1000);
         func_8015115C(D_80248804, D_802468C4);
-        func_8011AAF4(D_80247460, 0x2CC, arg0, 0, 1, z, D_8024810C, 2.5f, D_8024810C, z, D_80248110, D_80248114, D_80248118, z, 35.0f, -1, -1);
+        func_8011AAF4(D_80247460, 0x2CC, arg0, 0, 1, z, (D_8024810C__load), 2.5f, (D_8024810C__load), z, (D_80248110__load), D_80248114__load, D_80248118__load, z, 35.0f, -1, -1);
         *(u16 *)((u8 *)arg0 + 0x3C) = 0;
         func_800058DC(arg0, func_80241024);
     }

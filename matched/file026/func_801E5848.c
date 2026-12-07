@@ -51,6 +51,7 @@ extern u32 func_8000522C(s32, s32);
 #define GP (*(func_801E5848_Gfx **)D_801DABE8)
 #define OBJ5848 (*(func_801E5848_Struct1 **)&D_801DAC4C)
 
+extern const f64 D_801FC000__load_func_801E5848;
 s32 func_801E5848(s32 arg0, s32 arg1) {
     func_801E5848_Gfx *a;
     func_801E5848_Gfx *b;
@@ -138,7 +139,7 @@ s32 func_801E5848(s32 arg0, s32 arg1) {
         i = 0;
         d = func_80034C24(func_801C0B2C());
         do {
-            k = D_801FC000;
+            k = D_801FC000__load_func_801E5848;
         } while (0);
         if ((s32)(d / k + 5.0) > 0) {
             fx = (f32)x;

@@ -24,7 +24,7 @@ void func_801E5204(void) {
 
     for (i = 0; i < 12; i++) {
         if ((s32)((func_801E5204_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 >= 0x492) {
-            ((func_801E5204_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 = D_801EB360;
+            ((func_801E5204_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 = (-1170.0f);
         }
         ((func_801E5204_StructRoot *)D_8038D8D0)->unk20[i]->unk30->unk8 += 1.0f;
     }

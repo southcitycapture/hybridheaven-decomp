@@ -110,7 +110,7 @@ void func_802492E8(func_802492E8_StructA0 *arg0, func_802492E8_StructA1 *arg1) {
     arg1->unk4->unk30->unk24 = 0x100;
     arg1->unk4->unk30->unk30 = (s32)D_8017B6C0 | 0x40000000;
     D_800062F8(arg1->unk4, 0x80000A00);
-    k = D_8025C5E0;
+    k = 0.100000001f;
     arg1->unk4->unk30->unk18 = k;
     arg1->unk4->unk30->unk1C = k;
     arg1->unk4->unk30->unk20 = k;

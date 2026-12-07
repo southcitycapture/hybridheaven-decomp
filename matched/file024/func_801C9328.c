@@ -20,7 +20,7 @@ void func_801C9328(func_801C9328_Struct *arg0, s32 arg1) {
     u8 *s1;
     u8 buf[3];
     u8 i;
-    extern void func_800058DC();
+extern void func_800058DC();
 
     s0 = D_801CD0A0[arg0->unk90].unk0;
     s1 = D_801CD0A0[arg0->unk90].unk4;
@@ -36,7 +36,7 @@ void func_801C9328(func_801C9328_Struct *arg0, s32 arg1) {
     for (i = 0; i < 3; i++) {
         s0[i] = s1[i] = buf[i];
     }
-    if (arg0->unk9C < D_801CF3D8) {
+    if (arg0->unk9C < (0.1)) {
         func_800058DC(arg0, func_801C9678);
     }
 }

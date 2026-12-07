@@ -18,12 +18,13 @@ typedef struct func_8024E7EC_Struct {
     s32 unk1C;
 } func_8024E7EC_Struct;
 
+extern const f32 D_8025A058__load_func_8024E7EC;
 void func_8024E7EC(s32 arg0, s32 arg1) {
     func_8024E7EC_Struct sp18;
 
     if (func_801C2FF8() != 0) {
         sp18.unk0 = 150.0f;
-        sp18.unk4 = D_8025A058;
+        sp18.unk4 = D_8025A058__load_func_8024E7EC;
         sp18.unk8 = 0.0f;
         sp18.unkC = 0x1100;
         sp18.unk10 = 0x0168003E;

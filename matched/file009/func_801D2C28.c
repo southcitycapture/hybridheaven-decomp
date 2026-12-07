@@ -69,7 +69,7 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
     i = 0;
     p = arg1;
     if (arg0->unk94 > 0) {
-        k = D_801E3648;
+        k = 0.100000001f;
         do {
             s0 = (*p)->unk30;
             m = arg0->unk92 % 9;

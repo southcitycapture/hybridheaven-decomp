@@ -11,13 +11,13 @@ s32 func_801F2F64(s32 arg0, s32 arg1) {
     struct func_801E7ECC_Struct1 *p;
 
     if (func_801C0B8C((u64) 0x043440D5) != 0) {
-        func_8038BD50(D_801FD098, D_801FD09C, 54.0f);
-        D_8038BD88(21.5f, D_801FD0A0, -16.8f);
+        func_8038BD50((-16.7999992f), (-178.899994f), 54.0f);
+        D_8038BD88(21.5f, (-16.8999996f), -16.8f);
         return 0x12;
     }
     p = &D_801BBBF0;
-    p->unkE8->unk2C->unk30 = p->unkE8->unk2C->unk30 + D_801FD0A4;
-    p->unkE8->unk2C->unk34 = p->unkE8->unk2C->unk34 + D_801FD0A8;
-    p->unkE8->unk2C->unk38 = p->unkE8->unk2C->unk38 + D_801FD0AC;
+    p->unkE8->unk2C->unk30 = p->unkE8->unk2C->unk30 + (-0.0457142889f);
+    p->unkE8->unk2C->unk34 = p->unkE8->unk2C->unk34 + (-0.337142855f);
+    p->unkE8->unk2C->unk38 = p->unkE8->unk2C->unk38 + 0.0257142857f;
     return 0x11;
 }

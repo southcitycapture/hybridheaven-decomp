@@ -15,6 +15,8 @@ extern f32 D_801FBFD0;
 #define FUNC_801E4AB4_PTR(p, off) (*(u8 **)((u8 *)(p) + (off)))
 #define FUNC_801E4AB4_E ((struct func_801E4AB4_StructE *)FUNC_801E4AB4_PTR(FUNC_801E4AB4_PTR(FUNC_801E4AB4_PTR(*(u8 **)&D_801DAB14, 8), 0x24), 0x2C))
 
+extern const f32 D_801FBFCC__load_func_801E4AB4;
+extern const f32 D_801FBFD0__load_func_801E4AB4;
 s32 func_801E4AB4(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x02CD29C0) != 0) {
         FUNC_801E4AB4_E->unk4 = -5.0f;
@@ -25,9 +27,9 @@ s32 func_801E4AB4(s32 arg0, s32 arg1) {
         D_801FB1DC = 0;
         return 4;
     }
-    FUNC_801E4AB4_E->unk4 = D_801FBFCC;
+    FUNC_801E4AB4_E->unk4 = (D_801FBFCC__load_func_801E4AB4);
     FUNC_801E4AB4_E->unk8 = 0.0f;
-    FUNC_801E4AB4_E->unkC = D_801FBFD0;
+    FUNC_801E4AB4_E->unkC = D_801FBFD0__load_func_801E4AB4;
     FUNC_801E4AB4_E->unk12 = 0;
     return 3;
 }

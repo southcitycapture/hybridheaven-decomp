@@ -50,7 +50,7 @@ void func_802073EC(struct func_802073EC_Struct_A *arg0, struct func_802073EC_Str
     func_80005E44(arg0, &sp28);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 0xD7, 0);
-    k = D_8021A818;
+    k = (0.009999999776482582f);
     arg1[0]->unk30->unk24 |= 0x400;
     arg1[0]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
     arg1[0]->unk30->unk20 = k;
@@ -62,7 +62,7 @@ void func_802073EC(struct func_802073EC_Struct_A *arg0, struct func_802073EC_Str
     arg1[0]->unk30->unk4E = D_801BBBF0[0xF34];
     arg1[0]->unk30->unk4F = D_801BBBF0[0xF35];
     func_8012C89C(arg0, 1, 0xD7, 1);
-    k = D_8021A81C;
+    k = (0.009999999776482582f);
     arg1[1]->unk30->unk24 |= 0x100;
     arg1[1]->unk30->unk30 = (s32)D_80217B60 | 0x40000000;
     arg1[1]->unk30->unk18 = k;

@@ -43,4 +43,5 @@ void func_80147C7C(struct func_80147C7C_Arg0 *arg0, struct func_80147C7C_Arg1 *a
     func_80006214(arg0);
     ((struct func_80147C7C_Node *) arg1->unk4->unk30)->unk30 = D_8017B768;
     func_800058DC(arg0, (void *) func_80147D48);
+#undef func_80005E44
 }

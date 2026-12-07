@@ -48,6 +48,6 @@ s32 func_801F88C8(s32 arg0, s32 arg1)
     t = func_801C0B2C();
     elapsed = func_80034C24(t);
     base = D_801FB9CC;
-    func_801DAAF0.unk24->unk8->unk24->unk2C->unk8 = D_801FB9CC + ((0.0 - base) * (((f64) ((f32) ((elapsed / D_801FD3D8) - D_801FD3E0))) / 5.0));
+    func_801DAAF0.unk24->unk8->unk24->unk2C->unk8 = D_801FB9CC + ((0.0 - base) * (((f64) ((f32) ((elapsed / 1000000.0) - 82.6333331823349))) / 5.0));
     return 0x18;
 }

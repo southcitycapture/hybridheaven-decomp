@@ -45,7 +45,7 @@ void func_80385584(struct func_80385584_Struct *arg0, s32 arg1) {
         temp_s0 = func_8012C6B4(0x190);
         temp_s1 = func_8012C6B4(0x190);
         random = func_8012C6B4(0x14);
-        func_80129FB8((f32) (((f64) (var_s3 - 0xC8) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (temp_s0 - 0xC8) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (temp_s1 - 0xC8) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0x78, -4, (f32) (((f64) random / D_80389C78) + D_80389C80), 0, 0);
+        func_80129FB8((f32) (((f64) (var_s3 - 0xC8) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (temp_s0 - 0xC8) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (temp_s1 - 0xC8) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x14, 0xFF, 0x76, 0x78, -4, (f32) (((f64) random / (1000.0)) + (0.04)), 0, 0);
     }
     if (sp84 == 0xA) {
         func_80005700(arg0);

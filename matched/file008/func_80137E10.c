@@ -46,8 +46,8 @@ void func_80137E10(func_80137E10_Struct *arg0, s32 arg1) {
         if (selection.choice != 3) goto common;
         if (1) goto case3;
     case0:
-        arg0->unk94 = (f32) ((f64) arg0->unk94 + D_8018DCC0);
-        arg0->unk98 = (f32) ((f64) arg0->unk98 + D_8018DCC8);
+        arg0->unk94 = (f32) ((f64) arg0->unk94 + (-1.9));
+        arg0->unk98 = (f32) ((f64) arg0->unk98 + 3.225);
         sp6C = func_8012C6B4(0x14);
         sp70 = func_8012C6B4(0x14);
         sp74 = func_8012C6B4(0x14);
@@ -63,8 +63,8 @@ void func_80137E10(func_80137E10_Struct *arg0, s32 arg1) {
         selection.effect = 0xD;
         if (1) goto common;
     common:
-        arg0->unk94 = (f32) ((f64) arg0->unk94 + D_8018DCD0);
-        arg0->unk98 = (f32) ((f64) arg0->unk98 + D_8018DCD8);
+        arg0->unk94 = (f32) ((f64) arg0->unk94 + (-1.9));
+        arg0->unk98 = (f32) ((f64) arg0->unk98 + 3.225);
         sp5C = func_8012C6B4(0x14);
         sp60 = func_8012C6B4(0x14);
         sp64 = func_8012C6B4(0x14);

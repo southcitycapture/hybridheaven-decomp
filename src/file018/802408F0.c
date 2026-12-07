@@ -1651,6 +1651,7 @@ void func_80242494(s32 arg0, s32 arg1) {
 #define func_80242560 func_80242560__func_80242524
 extern void func_80242560();
 
+extern s32 func_80126944();
 void func_80242524(s32 arg0, s32 arg1) {
     if (func_80126944() == 1) {
         func_800058DC(arg0, (void *) func_80242560);

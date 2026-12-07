@@ -9,7 +9,7 @@ extern f32 D_80208858;
 s32 func_801E5BA0(s32 arg0, s32 arg1) {
     *(f32 *)((u8 *)func_801E5BA0_OBJ + 4) = -100.0f;
     *(f32 *)((u8 *)func_801E5BA0_OBJ + 8) = 0.0f;
-    *(f32 *)((u8 *)func_801E5BA0_OBJ + 0xC) = D_80208858;
+    *(f32 *)((u8 *)func_801E5BA0_OBJ + 0xC) = 14.6999998f;
     *(s16 *)((u8 *)func_801E5BA0_OBJ + 0x12) = 0;
 
     func_801CC470(4, 0x0320002C, 0, 0x1100, 6.0f);

@@ -51,9 +51,9 @@ void func_802079BC(func_802079BC_StructA *arg0, func_802079BC_StructO **arg1) {
     func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 1, 0);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80217B00 | 0x40000000;
-    (*arg1)->unk30->unk1C = D_8021A82C;
+    (*arg1)->unk30->unk1C = (0.0010000000474974513f);
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C;
-    (*arg1)->unk30->unk20 = D_8021A830;
+    (*arg1)->unk30->unk20 = (0.009999999776482582f);
     (*arg1)->unk30->unk48 = 0xFF;
     (*arg1)->unk30->unk49 = 0xFF;
     (*arg1)->unk30->unk4A = 0xFF;

@@ -32,7 +32,7 @@ void func_80258268(void *arg0, s32 arg1) {
     sine = func_8001EAD0(D_801BBCD0->inner->angle);
     blocked = D_801C3DC8(arg0, (f32)(D_801BBCD0->inner->x - sine * 40.0), D_801BBCD0->inner->y + 20.0f,
             (f32)(D_801BBCD0->inner->z - func_8001EB64(D_801BBCD0->inner->angle) * 40.0),
-            D_801BBCD0->inner->x, D_801BBCD0->inner->y + 17.0f, D_801BBCD0->inner->z, D_8025DD98, 35.0f);
+            D_801BBCD0->inner->x, D_801BBCD0->inner->y + 17.0f, D_801BBCD0->inner->z, 0.200000003f, 35.0f);
     if (blocked == 0) {
         func_8011AAF4(D_8025DD18, 0x172, arg0, 2, 1, 0.0f,
             D_801BBCD8->inner->a, D_801BBCD8->inner->b, D_801BBCD8->inner->c, 0.0f,

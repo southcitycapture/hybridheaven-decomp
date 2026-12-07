@@ -64,8 +64,8 @@ struct func_80223B2C_V arg3;
             v = (func_80225664_Struct *)D_801BC3D8;
         }
         if (((u8 *)v)[0x390] == 2 && ((u32)(v->unk30 << 27) >> 30) == 2) {
-            k = D_8023EF70;
-            arg2.c = arg2.c * D_8023EF78;
+            k = 0.8;
+            arg2.c = arg2.c * 0.3;
             arg2.a = arg2.a * k;
             arg3.a = arg3.a * k;
         }

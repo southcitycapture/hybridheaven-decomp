@@ -27,10 +27,10 @@ void func_8022C010(struct func_8022C010_Struct *arg0) {
     var_fa0 = 0.0;
     temp_v0 = arg0->unkA6;
     if (temp_v0 & 0x20) {
-        var_fa1 = D_8023F970;
+        var_fa1 = 0.2;
         var_fv0 = var_fa1;
     } else {
-        var_fa1 = D_8023F978;
+        var_fa1 = 0.2;
         var_fv0 = 0.0;
     }
     if (temp_v0 & 0x10) {

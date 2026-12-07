@@ -15,7 +15,7 @@ struct func_80387764_Out {
 extern f64 D_80389DB8;
 
 void func_80387764(s32 arg0, struct func_80387764_Out **arg1) {
-    f64 k = D_80389DB8;
+    f64 k = (0.005);
 
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk18 + k;
     (*arg1)->unk30->unk20 = (*arg1)->unk30->unk20 + k;

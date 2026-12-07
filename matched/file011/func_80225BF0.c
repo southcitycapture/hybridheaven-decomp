@@ -21,5 +21,5 @@ s32 func_80225BF0(func_80225BF0_Struct *arg0) {
     if (temp_v1->unk74 == 0) {
         return 3;
     }
-    return (u32) ((f64) temp_v1->unk68 + D_8023EFF0) & 0xFF;
+    return (u32) ((f64) temp_v1->unk68 + 0.9) & 0xFF;
 }

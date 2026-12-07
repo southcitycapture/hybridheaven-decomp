@@ -21,11 +21,11 @@ s32 func_801E526C(s32 arg0, s32 arg1) {
         func_801C0EB0(3, 6);
         return 3;
     }
-    t = (f32)(func_80034C24(func_801C0F18(3, 6)) / D_801E8CF0) / 4.5f;
+    t = (f32)(func_80034C24(func_801C0F18(3, 6)) / (1000000.0)) / 4.5f;
     z = 1.0 - 1.0;
-    G->unk18->unk30->unk4 = t * z + D_801E8CF8;
-    G->unk18->unk30->unk8 = t * D_801E8CFC + D_801E8D00;
-    G->unk18->unk30->unkC = t * D_801E8D04 + D_801E8D08;
+    G->unk18->unk30->unk4 = t * z + (373.0f);
+    G->unk18->unk30->unk8 = t * (61.30000305175781f) + (81.19999694824219f);
+    G->unk18->unk30->unkC = t * (202.30001831054688f) + (413.1000061035156f);
     G->unk18->unk30->unk4B = (u32)(t * -255.0f + 255.0f);
     return 2;
 }

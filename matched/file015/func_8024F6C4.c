@@ -16,6 +16,12 @@ extern u8 func_8024F818[];
 
 #define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
 
+extern const f32 D_8025A0B8__load_func_8024F6C4;
+extern const f32 D_8025A0BC__load_func_8024F6C4;
+extern const f32 D_8025A0C0__load_func_8024F6C4;
+extern const f32 D_8025A0C4__load_func_8024F6C4;
+extern const f32 D_8025A0C8__load_func_8024F6C4;
+extern const f32 D_8025A0CC__load_func_8024F6C4;
 void func_8024F6C4(func_8024F6C4_Struct *arg0, func_8024F6C4_Sub **arg1) {
     s32 sp54;
     u16 t;
@@ -26,12 +32,12 @@ void func_8024F6C4(func_8024F6C4_Struct *arg0, func_8024F6C4_Sub **arg1) {
     arg0->unk90 = t + 1;
     if (t >= 0x14) {
         if (t == 0x14) {
-            GF(0) = D_8025A0B8;
-            GF(1) = D_8025A0BC;
-            GF(2) = D_8025A0C0;
-            GF(3) = D_8025A0C4;
-            GF(4) = D_8025A0C8;
-            GF(5) = D_8025A0CC;
+            GF(0) = D_8025A0B8__load_func_8024F6C4;
+            GF(1) = (D_8025A0BC__load_func_8024F6C4);
+            GF(2) = D_8025A0C0__load_func_8024F6C4;
+            GF(3) = D_8025A0C4__load_func_8024F6C4;
+            GF(4) = (D_8025A0C8__load_func_8024F6C4);
+            GF(5) = D_8025A0CC__load_func_8024F6C4;
             func_8011AAF4(D_80259C3C, 0x456, arg0, 0, 1, 0.0f, GF(0), GF(1), GF(2), 0.0f, GF(3), GF(4), GF(5), 0.0f, 35.0f, -1, -1);
         }
         s = (*arg1)->unk2C;

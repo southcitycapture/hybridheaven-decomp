@@ -46,7 +46,7 @@ void func_80200320(struct func_80200320_StructA *arg0, struct func_80200320_Stru
         func_80006214(arg0);
         func_8012C89C(arg0, 0, 0x211, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
-        (*arg1)->unk30->unk20 = D_80219584;
+        (*arg1)->unk30->unk20 = 0.00999999978f;
         temp_v0 = (*arg1)->unk30;
         temp_fv0 = temp_v0->unk20;
         temp_v0->unk1C = temp_fv0;

@@ -69,11 +69,11 @@ void func_80250DDC(struct func_80250DDC_Struct *arg0, s32 arg1) {
         g[0xF2B] = (u32)((f64)(v * 0x64) / LIT_D);
     }
     if (v >= 0x4B) {
-        if (D_8025A1E0 < arg0->unk94) {
-            arg0->unk94 = arg0->unk94 - D_8025A1E8;
+        if ((0.05) < arg0->unk94) {
+            arg0->unk94 = arg0->unk94 - (0.02);
         }
     }
-    if (D_8011AAF4(D_80259FDC, 0x661, arg0, 0, 2, arg0->unk94, D_8025A1F0, D_8025A1F4, 450.0f, 4294967296.0f, D_8025A1F8, -116.0f, 450.0f, 0.0f, 35.0f, -1, -1) == 0) {
+    if (D_8011AAF4(D_80259FDC, 0x661, arg0, 0, 2, arg0->unk94, (-125.5999984741211f), (-120.9000015258789f), 450.0f, 4294967296.0f, (-151.5f), -116.0f, 450.0f, 0.0f, 35.0f, -1, -1) == 0) {
         arg0->unk90 = 0;
         func_80126E88(0x85);
         func_800058DC(arg0, func_80251504);

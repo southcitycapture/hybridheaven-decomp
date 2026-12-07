@@ -32,7 +32,7 @@ void func_801C909C(s32 arg0, func_801C909C_Obj *arg1)
   arg1->unk4->unk30->unk48 = func_8012C6B4(0x100);
   arg1->unk4->unk30->unk49 = func_8012C6B4(0x100);
   temp_v0 = func_8012C6B4(0x100);
-  k = D_801CF3D4;
+  k = (0.6000000238418579f);
  goto dummy_label_48230; dummy_label_48230: ;
   arg1->unk4->unk30->unk4A = temp_v0;
   temp_a0 = arg1->unk0->unk30;

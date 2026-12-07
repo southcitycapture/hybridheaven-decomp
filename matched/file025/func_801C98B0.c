@@ -78,7 +78,7 @@ void func_801C98B0(func_801C98B0_Arg *arg0, func_801C98B0_Outer **arg1) {
     (*arg1)->unk30->unk4D = 0;
     (*arg1)->unk30->unk4E = 0;
     (*arg1)->unk30->unk4F = 0xFF;
-    arg0->unk90 = D_801DD2DC;
+    arg0->unk90 = (-1.79999995f);
     arg0->unk94 = -0.5f;
     func_800058DC((s32)arg0, func_801C9ACC);
 }

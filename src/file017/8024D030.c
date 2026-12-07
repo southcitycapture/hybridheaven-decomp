@@ -395,6 +395,7 @@ extern s32 D_80151700(void *, u8, s32);
 #define func_8024DB60 func_8024DB60__decl321
 extern u8 func_8024DB60[];
 
+extern s32 func_801516CC();
 void func_8024D9B8(func_8024D9B8_Struct *arg0, s32 arg1) {
     s32 i;
     u16 t;

@@ -32,7 +32,7 @@ s32 func_8022F0E0(void *arg) {
             sum += *p;
         }
     }
-    f = ((f64)sum * D_8023FAE8) / (f64)arg0->unk2DF + D_8023FAF0;
+    f = ((f64)sum * 0.01) / (f64)arg0->unk2DF + 0.99;
     arg0->unk9C = (u32)((f32)arg0->unk50 * f + 0.5);
     return arg0->unk9C;
 }

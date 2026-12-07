@@ -106,9 +106,9 @@ void func_8014C72C(func_8014C72C_Struct_Arg *arg0) {
     f32 trig;
     extern void (*D_80181FA0[])(void);
     extern func_8014C72C_Struct_Table D_80182958[];
-    extern u8 D_801902C8[];
-    extern f64 D_80190670;
-    extern f64 D_80190678;
+    extern const u8 D_801902C8[];
+    extern const f64 D_80190670;
+    extern const f64 D_80190678;
     extern s32 D_801BF180;
 extern s16 func_8001EF38(f32, f32);
 extern s32 func_80126944(void);

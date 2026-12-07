@@ -118,26 +118,19 @@ typedef struct func_80237004_Struct {
 } func_80237004_Struct;
 
 
-s32 func_8023448C(func_80237004_Struct *arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5, u8 arg6) {
+s32 func_8023448C(void *obj, s32 *list, u8 kind, s16 x, s16 y, u8 arg5, u8 arg6) {
     s8 sp3F;
     u8 sp3E;
-    u8 t;
 
     sp3F = 0;
-    sp3E = func_80006214(arg0);
-    t = arg2;
-    if (arg2 == 2) {
-        func_80146208((s32) arg0, &sp3F, 0xE6, (s16) (arg3 + 0x20), arg4 + 0x7A, 0x100, 0x10, 0, 0, 0xFF, 0x220, arg2);
-    } else {
-        if (arg3 * 0) {
-            t = 0;
-        }
-        if (t == 1) {
-            func_80146208((s32) arg0, &sp3F, 0x66, (s16) (arg3 + 0x60), arg4 + 0x7A, 0x80, 0x10, 0, 0, 0xFF, 0x220, arg2);
-        }
+    sp3E = func_80006214(obj);
+    if (kind == 2) {
+        func_80146208((s32) obj, &sp3F, 0xE6, x + 0x20, y + 0x7A, 0x100, 0x10, 0, 0, 0xFF, 0x220, kind);
+    } else if (kind == 1) {
+        func_80146208((s32) obj, &sp3F, 0x66, x + 0x60, y + 0x7A, 0x80, 0x10, 0, 0, 0xFF, 0x220, kind);
     }
-    func_80145310(arg1[sp3E], arg5, arg6);
-    return arg1[sp3E];
+    func_80145310(list[sp3E], arg5, arg6);
+    return list[sp3E];
 }
 #undef func_80237004_Struct
 

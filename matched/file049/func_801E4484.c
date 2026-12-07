@@ -10,10 +10,10 @@ s32 func_801E4484(s32 arg0, s32 arg1) {
         return 0x11;
     }
     t = (f32)(u32)func_801C1134(4, 0) / 105.0f;
-    ROOT->unk8->unk24->unk2C->unkC = D_801E7710 * t + 97.0f;
+    ROOT->unk8->unk24->unk2C->unkC = 69.6000061f * t + 97.0f;
     if (func_801CE2D0(0x01B8001B, 0x18) || func_801CE2D0(0x01B8001B, 0x3C)) {
         c = ROOT->unk8->unk24->unk2C;
-        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x67D, D_801E7714, 1.0f);
+        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x67D, 1.20000005f, 1.0f);
     }
     return 0x10;
 }

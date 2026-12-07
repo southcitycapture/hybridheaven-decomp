@@ -8,8 +8,8 @@ s32 func_801F321C(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x049F1095) != 0) {
         return 0x14;
     }
-    D_801BBBF0.unkE8->unk2C->unk30 += D_801FD0E4;
-    D_801BBBF0.unkE8->unk2C->unk34 += D_801FD0E8;
-    D_801BBBF0.unkE8->unk2C->unk38 += D_801FD0EC;
+    D_801BBBF0.unkE8->unk2C->unk30 += 0.148888886f;
+    D_801BBBF0.unkE8->unk2C->unk34 += (-8.66111088f);
+    D_801BBBF0.unkE8->unk2C->unk38 += (-0.134444445f);
     return 0x13;
 }

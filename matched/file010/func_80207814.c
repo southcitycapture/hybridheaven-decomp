@@ -37,9 +37,9 @@ void func_80207814(func_80207814_Arg0 *arg0, func_80207814_Outer **arg1) {
     func_8012C89C(arg0, 0, 0xD0, 0);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80217B00 | 0x40000000;
-    (*arg1)->unk30->unk1C = D_8021A824;
+    (*arg1)->unk30->unk1C = (0.009999999776482582f);
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C;
-    (*arg1)->unk30->unk20 = D_8021A828;
+    (*arg1)->unk30->unk20 = (0.032999999821186066f);
     (*arg1)->unk30->unk48 = 0xFF;
     (*arg1)->unk30->unk49 = 0xFF;
     (*arg1)->unk30->unk4A = 0xFF;

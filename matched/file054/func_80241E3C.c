@@ -20,9 +20,14 @@ extern f32 D_80248218;
 extern f32 D_8024821C;
 extern f32 D_80248220;
 
+extern const f32 D_80248210__load_func_80241E3C;
+extern const f32 D_80248214__load_func_80241E3C;
+extern const f32 D_80248218__load_func_80241E3C;
+extern const f32 D_8024821C__load_func_80241E3C;
+extern const f32 D_80248220__load_func_80241E3C;
 void func_80241E3C(struct func_80241E3C_Struct *arg0, s32 arg1) {
     if (func_800178E8() != 0) {
-        func_8011AAF4(D_8024776C, 0x3E6, arg0, 0, 1, 0.0f, D_80248210, D_80248214, 9.5f, 0.0f, 0.5f, D_80248218, D_8024821C, 0.0f, D_80248220, -1, -1);
+        func_8011AAF4(D_8024776C, 0x3E6, arg0, 0, 1, 0.0f, (D_80248210__load_func_80241E3C), D_80248214__load_func_80241E3C, 9.5f, 0.0f, 0.5f, D_80248218__load_func_80241E3C, D_8024821C__load_func_80241E3C, 0.0f, D_80248220__load_func_80241E3C, -1, -1);
         func_800179B0(D_80247034);
         func_8015115C(D_80248804, D_80246924);
         arg0->unk90 = 0;

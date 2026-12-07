@@ -14,7 +14,7 @@ void func_801C851C(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     D_801E0650[0] = arg0;
     D_801E0650[2] = arg2;
     D_801DA6EC = arg3;
-    k = D_801DD2CC;
+    k = 0.300000012f;
     for (i = 0; i != 50; i++) {
         a = func_801C78F8() - 0.5f;
         b = func_801C78F8() - 0.5f;

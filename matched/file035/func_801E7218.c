@@ -12,7 +12,7 @@ s32 func_801E7218(s32 arg0, s32 arg1) {
     if (temp_v0 != NULL) {
         ((func_801E64F4_Struct5 *)FN_GET(temp_v0, 0x2C))->unk4 = 0.0f;
         F7218_SEC()->unk8 = 0.0f;
-        F7218_SEC()->unkC = D_801E8D50;
+        F7218_SEC()->unkC = (981.0f);
         F7218_SEC()->unk12 = 0;
         func_801CC470(3, 0x01B80016, 0, 1, 1.0f);
         return 2;

@@ -39,11 +39,11 @@ s32 func_801E527C(s32 arg0, s32 arg1) {
         return 0x18;
     }
     t = (f32)(u32)func_801C1134(4, 1) / 75.0f;
-    NODE->unk8->unk8->unk24->unk2C->x = D_801E7730 * t + D_801E7734;
-    NODE->unk8->unk8->unk24->unk2C->z = 34.0f * t + D_801E7738;
+    NODE->unk8->unk8->unk24->unk2C->x = (-0.699999809f) * t + (-8.69999981f);
+    NODE->unk8->unk8->unk24->unk2C->z = 34.0f * t + 174.199997f;
     if (func_801CEE30(0x01B8001B, 0x18) != 0 || func_801CEE30(0x01B8001B, 0x3C) != 0) {
         pos = NODE->unk8->unk8->unk24->unk2C;
-        func_8038D33C(pos->x, pos->y, *(s32 *)&pos->z, 0x67D, D_801E773C, 1.0f);
+        func_8038D33C(pos->x, pos->y, *(s32 *)&pos->z, 0x67D, 1.20000005f, 1.0f);
     }
     return 0x17;
 }

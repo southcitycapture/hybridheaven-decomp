@@ -45,7 +45,7 @@ void func_8022C314(struct func_8022C314_Struct *self) {
         self->unk308 = 1.0f;
     }
     if (o->unk75 == 2) {
-        self->unk308 = (f32)((f64)self->unk308 * D_8023F980);
+        self->unk308 = (f32)((f64)self->unk308 * (1.1));
     }
     if ((f64)self->unk308 > 2.0) {
         self->unk308 = 2.0f;

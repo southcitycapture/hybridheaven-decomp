@@ -65,7 +65,7 @@ void func_80241068(func_80241068_Struct *arg0, s32 arg1) {
     f32 s;
 
     s = func_8001EAD0(CAM->unk12);
-    hit = func_801C3DC8(arg0, (f32) ((f64) CAM->unk4 - ((f64) s * 40.0)), CAM->unk8 + 20.0f, (f32) ((f64) CAM->unkC - ((f64) func_8001EB64(CAM->unk12) * 40.0)), CAM->unk4, CAM->unk8 + 17.0f, CAM->unkC, D_80246A60, 35.0f);
+    hit = func_801C3DC8(arg0, (f32) ((f64) CAM->unk4 - ((f64) s * 40.0)), CAM->unk8 + 20.0f, (f32) ((f64) CAM->unkC - ((f64) func_8001EB64(CAM->unk12) * 40.0)), CAM->unk4, CAM->unk8 + 17.0f, CAM->unkC, 0.200000003f, 35.0f);
     if (hit == 0) {
         func_8011AAF4(D_80246914, 0x239, arg0, 2, 1, 0.0f, CAM2->unk30, CAM2->unk34, CAM2->unk38, 0.0f, CAM2->unk3C, CAM2->unk40, CAM2->unk44, 0.0f, 35.0f, -1, -1);
         arg0->unk74 = 0;

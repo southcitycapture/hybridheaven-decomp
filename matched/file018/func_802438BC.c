@@ -84,7 +84,7 @@ struct func_802438BC_Arg1 *arg1;
                 sp54->unk78 = 1;
                 arg0->unk94 = 0x40;
                 v = arg0->unk24->unk2C;
-                func_80127430(v->unk4, v->unk8, v->unkC, 0x668, D_8025BF74, 1.0f);
+                func_80127430(v->unk4, v->unk8, v->unkC, 0x668, 1.79999995f, 1.0f);
                 func_800058DC(arg0, (void (*)())D_80243AF0);
             }
         }

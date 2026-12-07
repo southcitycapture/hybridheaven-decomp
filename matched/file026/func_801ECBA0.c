@@ -7,9 +7,9 @@ extern f32 D_801FC88C;
 
 s32 func_801ECBA0(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x05822A9A) != 0) {
-        D_801DAB14->unk8->unk24->unk2C->unk4 = D_801FC888;
+        D_801DAB14->unk8->unk24->unk2C->unk4 = (-167.600006f);
         D_801DAB14->unk8->unk24->unk2C->unk8 = 0.0f;
-        D_801DAB14->unk8->unk24->unk2C->unkC = D_801FC88C;
+        D_801DAB14->unk8->unk24->unk2C->unkC = (-6.30000019f);
         D_801DAB14->unk8->unk24->unk2C->unk12 = 0x1A6D;
         func_801CC470(0, 0x02A80011, 0, 0x1000, 1.0f);
         return 0x11;

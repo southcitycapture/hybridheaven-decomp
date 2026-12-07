@@ -10,5 +10,5 @@ struct func_8024092C_Struct {
 
 void func_8024092C(struct func_8024092C_Struct *arg0, s32 arg1) {
     arg0->unk3C = arg0->unk3C + 1;
-    D_80246C60 = D_80246A34;
+    D_80246C60 = 100000.0f;
 }

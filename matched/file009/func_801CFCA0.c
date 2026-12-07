@@ -36,7 +36,7 @@ void func_801CFCA0(struct func_801CFCA0_Struct *arg0, struct func_801CFCA0_Outer
     if (func_801CE0E8(arg0, &sp2B) == 0) {
         temp_v0 = (*arg1)->unk30;
         temp_v0->unk10 = 0x800;
-        temp_v0->unk20 = (f32) ((f64) temp_v0->unk20 * D_801E35A8);
+        temp_v0->unk20 = (f32) ((f64) temp_v0->unk20 * 0.001);
         temp_fv0 = temp_v0->unk20;
         temp_v0->unk1C = temp_fv0;
         temp_v0->unk18 = temp_fv0;

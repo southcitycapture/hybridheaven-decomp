@@ -87,12 +87,12 @@ void func_8024CF30(func_8024CDE8_Struct *arg0, s32 arg1) {
             func_80017990(D_802540D0);
             return;
         case 4:
-            G->unk1E8 = D_80259814;
-            G->unk1EC = D_80259818;
-            G->unk1F0 = D_8025981C;
-            G->unk1F4 = D_80259820;
-            G->unk1F8 = D_80259824;
-            G->unk1FC = D_80259828;
+            G->unk1E8 = 48.2000008f;
+            G->unk1EC = (-121.300003f);
+            G->unk1F0 = (-591.700012f);
+            G->unk1F4 = 41.4000015f;
+            G->unk1F8 = (-118.900002f);
+            G->unk1FC = (-480.600006f);
             func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo1.c", 0x321, arg0, 0, 1,
                 0.0f, G->unk1E8, G->unk1EC, G->unk1F0, 0.0f, G->unk1F4, G->unk1F8,
                 G->unk1FC, 0.0f, 35.0f, -1, -1);

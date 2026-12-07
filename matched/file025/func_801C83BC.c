@@ -12,7 +12,7 @@ void func_801C83BC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     s32 i;
     s32 j;
 
-    scale = D_801DD2C8;
+    scale = 0.300000012f;
     for (i = 0; i != 30; i++) {
         dx = func_801C78F8() - 0.5f;
         dz = func_801C78F8() - 0.5f;
@@ -21,5 +21,5 @@ void func_801C83BC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
             func_801C88A4(arg3 * dx + arg0, arg1, arg3 * dz + arg2, 1.0f, 1.0f, 1.0f, 1.0f, scale * r, 0x5A);
         }
     }
-    
+
 }

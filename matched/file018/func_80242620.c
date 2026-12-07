@@ -31,7 +31,7 @@ struct func_80242620_Top *arg;
     if (a->unk4 < b->unk4) dx = -(a->unk4 - b->unk4); else dx = a->unk4 - b->unk4;
     if (a->unkC < b->unkC) dz = -(a->unkC - b->unkC); else dz = a->unkC - b->unkC;
     if (dz + dx < 10.0f) {
-        D_80127430(b->unk4, b->unk8, b->unkC, 0x6BD, D_8025BF58, 1.0f);
+        D_80127430(b->unk4, b->unk8, b->unkC, 0x6BD, 1.20000005f, 1.0f);
         func_8037BB4C(arg->unk24->unk2C->unk12, 2.0f, 2.0f, D_8025C6E2);
     }
     return 0;

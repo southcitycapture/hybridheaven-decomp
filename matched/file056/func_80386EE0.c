@@ -26,11 +26,11 @@ void func_80386EE0(struct func_80386420_StructArg0 *arg0, struct func_80386EE0_S
   temp_a2 = arg0->unk3C;
   arg0->unk3C = (u16) (temp_a2 + 1);
   temp_v0 = (*arg1)->unk30;
-  temp_v0->unk18 = (f32) (((f64) temp_v0->unk18) + D_80389D58);
+  temp_v0->unk18 = (f32) (((f64) temp_v0->unk18) + 0.0042);
   temp_v0 = (*arg1)->unk30;
   temp_v0->unk20 = temp_v0->unk18;
   temp_v0 = (*arg1)->unk30;
-  temp_v0->unk18 = (f32) (((f64) temp_v0->unk18) + D_80389D60);
+  temp_v0->unk18 = (f32) (((f64) temp_v0->unk18) + 0.001);
   temp_v0 = (*arg1)->unk30;
   *((s16 *) (((u8 *) temp_v0) + 0x12)) = (s16) (((short) ((*((s16 *) (((u8 *) temp_v0) + 0x12))) + 0x555)) & 0x1FFF);
   if (((s32) temp_a2) < 4)

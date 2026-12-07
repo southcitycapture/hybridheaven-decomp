@@ -14,7 +14,7 @@ s32 func_801ED01C(s32 arg0, s32 arg1) {
     if (temp_v0 != 0) {
         *(f32 *)((u8 *)FUNC_801ED01C_N2C((void *)temp_v0) + 0x4) = 7.0f;
         *(f32 *)((u8 *)FUNC_801ED01C_OBJ + 0x8) = 0.0f;
-        *(f32 *)((u8 *)FUNC_801ED01C_OBJ + 0xC) = D_802089E0;
+        *(f32 *)((u8 *)FUNC_801ED01C_OBJ + 0xC) = (-0.300000012f);
         *(u16 *)((u8 *)FUNC_801ED01C_OBJ + 0x12) = 0x1E38;
         func_801CC470(2, 0x0320001A, 0, 1, 1.0f);
         return 2;

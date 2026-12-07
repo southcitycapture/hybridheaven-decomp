@@ -41,7 +41,7 @@ extern void func_8001DFFC();
         A0 = (s16)(A0 + (16.0f * x) / 20.0) & 0x1FFF;
     }
     if (ABS(x) < ABS(y) || (ABS(x) < 10.0f && ABS(y) < 10.0f)) {
-        t = A1 + (*(s16 *)D_801BBB98 + (2048.0f * y) / D_80189B40 - A1) * 0.125;
+        t = A1 + (*(s16 *)D_801BBB98 + (2048.0f * y) / 90.0 - A1) * 0.125;
         if (ABS(t) < 0x800) {
             A1 = t;
         }

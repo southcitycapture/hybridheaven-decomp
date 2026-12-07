@@ -28,6 +28,8 @@ extern u8 func_802448C8[];
 extern u8 func_8024412C[];
 extern u16 D_801BBBF4;
 
+extern const f32 D_8024AAE0__load_func_80243E38;
+extern const f32 D_8024AAE4__load_func_80243E38;
 void func_80243E38(struct func_80243E38_Obj *arg0, s32 arg1) {
     struct func_80246478_Child *sp54;
     f32 sp48[3];
@@ -39,7 +41,7 @@ void func_80243E38(struct func_80243E38_Obj *arg0, s32 arg1) {
         if (arg0->unk30 & 0x10) {
             sp54->unk78 = 1;
             s = arg0->unk24->unk2C;
-            func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x337, D_8024AAE0, 1.0f);
+            func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x337, D_8024AAE0__load_func_80243E38, 1.0f);
             func_800058DC(arg0, func_80244988);
             return;
         }
@@ -64,7 +66,7 @@ void func_80243E38(struct func_80243E38_Obj *arg0, s32 arg1) {
             if (c * 1.0f + (b + a) < 30.0f) {
                 arg0->unk94 = 0;
                 s = arg0->unk24->unk2C;
-                func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x6BD, D_8024AAE4, 1.0f);
+                func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x6BD, D_8024AAE4__load_func_80243E38, 1.0f);
                 func_8037BB4C(arg0->unk24->unk2C->unk12 + 0x800, 2.0f, 2.0f, D_8024AB46);
             }
         }

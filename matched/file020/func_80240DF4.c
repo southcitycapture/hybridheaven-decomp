@@ -22,8 +22,8 @@ void func_80240DF4(void *arg0, void *arg1) {
     struct func_80240DF4_Struct buf;
 
     if (func_801C2FF8() != 0) {
-        buf.a = D_80246A58;
-        buf.b = D_80246A5C;
+        buf.a = 595.0f;
+        buf.b = (-691.0f);
         buf.c = 0.0f;
         buf.d = 0x1100;
         buf.e = 0x0168003E;

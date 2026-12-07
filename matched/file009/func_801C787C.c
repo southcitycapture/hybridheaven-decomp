@@ -64,7 +64,7 @@ void func_801C787C(struct func_801C787C_StructA *arg0) {
                 arg0->unk44 = 0.0f;
             }
             if ((sp54 & 0xFDE) && (f64)sp60[1].y != 5.0) {
-                if ((f64)(sp60[1].y < 0.0f ? -sp60[1].y : sp60[1].y) < D_801E2ED8) {
+                if ((f64)(sp60[1].y < 0.0f ? -sp60[1].y : sp60[1].y) < 0.01) {
                     arg0->unk30 |= 8;
                     return;
                 }

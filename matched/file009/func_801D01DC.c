@@ -28,7 +28,7 @@ void func_801D01DC(func_801D01DC_Struct *arg0, func_801D01DC_StructE **arg1) {
         v->unk1C = m;
         v->unk18 = m;
     }
-    func_801CD994(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)((f64)v->unk4B * D_801E35C8));
+    func_801CD994(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)((f64)v->unk4B * 0.8));
     {
         i = 0;
         o = arg0->unk92;

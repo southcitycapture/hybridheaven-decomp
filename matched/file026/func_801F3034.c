@@ -6,23 +6,23 @@ extern f32 D_801FD0CC, D_801FD0D0, D_801FD0D4, D_801FD0D8, D_801FD0DC, D_801FD0E
 s32 func_801F3034(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x452C555)) {
         if (func_801C0B8C(0x47149D5)) {
-            func_8038BD50(D_801FD0B0, 948.0f, 23.5f);
+            func_8038BD50((-20.6000004f), 948.0f, 23.5f);
             D_8038BD88(-15.5f, 0.0f, 15.5f);
             return 0x13;
         }
-        PP()->unk30 += D_801FD0B4;
-        PP()->unk34 += D_801FD0B8;
-        PP()->unk38 += D_801FD0BC;
-        PP()->unk3C += D_801FD0C0;
-        PP()->unk40 += D_801FD0C4;
-        PP()->unk44 += D_801FD0C8;
+        PP()->unk30 += 0.268333346f;
+        PP()->unk34 += 4.07666683f;
+        PP()->unk38 += (-0.316666663f);
+        PP()->unk3C += (-0.0416666679f);
+        PP()->unk40 += 0.435000002f;
+        PP()->unk44 += (-0.349999994f);
         return 0x12;
     }
-    PP()->unk30 += D_801FD0CC;
-    PP()->unk34 += D_801FD0D0;
-    PP()->unk38 += D_801FD0D4;
-    PP()->unk3C += D_801FD0D8;
-    PP()->unk40 += D_801FD0DC;
-    PP()->unk44 += D_801FD0E0;
+    PP()->unk30 += (-0.49000001f);
+    PP()->unk34 += 3.35500002f;
+    PP()->unk38 += 0.311666667f;
+    PP()->unk3C += 0.0199999996f;
+    PP()->unk40 += 0.24666667f;
+    PP()->unk44 += (-0.338333338f);
     return 0x12;
 }

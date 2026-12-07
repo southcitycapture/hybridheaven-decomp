@@ -46,11 +46,11 @@ void func_80386FE0(func_80386FE0_StructA *arg0, func_80386FE0_Struct1 *arg1)
   if (t == 0)
   {
     fs3 = 0.0f;
-    fs3 = D_80389D68;
+    fs3 = (0.03500000014901161f);
     if (((!arg1) && (!arg1)) && (!arg1))
     {
     }
-    fs2 = D_80389D6C;
+    fs2 = (-0.03999999910593033f);
     for (i = 0; i != 0x10; i++)
     {
       x = func_8012C6B4(0xC8);
@@ -59,11 +59,11 @@ void func_80386FE0(func_80386FE0_StructA *arg0, func_80386FE0_Struct1 *arg1)
     }
 
   }
-  arg1->a->p30->f18 = arg1->a->p30->f18 + D_80389D70;
+  arg1->a->p30->f18 = arg1->a->p30->f18 + (0.022);
   v = arg1->a->p30->f18;
   arg1->a->p30->f20 = v;
   arg1->a->p30->f1C = v;
-  arg1->b->p30->f18 = arg1->b->p30->f18 + D_80389D78;
+  arg1->b->p30->f18 = arg1->b->p30->f18 + (0.004);
   v = arg1->b->p30->f18;
   arg1->b->p30->f20 = v;
   arg1->b->p30->f1C = v;

@@ -51,7 +51,7 @@ void func_80247C54(void *arg0, s32 arg1) {
             ((func_80247C54_StructT *)sp38)->unk78 = 1;
             dx = D_8025C70C - D_801BBCD0->unk2C->unk4;
             dz = D_8025C714 - D_801BBCD0->unk2C->unkC;
-            if (dx * dx + dz * dz < D_8025C5D0) {
+            if (dx * dx + dz * dz < 10000.0f) {
                 for (i = 0, e = (func_80247C54_StructE *)D_8025C728; i != 8; i++) {
                     if (e->unk0 == 0) break;
                     e++;

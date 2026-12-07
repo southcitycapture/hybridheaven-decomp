@@ -33,14 +33,14 @@ void func_80251884(func_80251884_Arg *arg0, func_80251884_Ref **arg1)
   g = arg0;
   temp_v0 = (*arg1)->unk30;
   temp_v0->unk12 = (((((((((((((temp_v0->unk12 + 0x22) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0xFFFF) & 0x1FFF;
-  g->unk94 = (f32) (((f64) g->unk94) + D_8025A218);
-  if (D_8025A220 < ((f64) g->unk94))
+  g->unk94 = (f32) (((f64) g->unk94) + 0.02);
+  if (1.8 < ((f64) g->unk94))
   {
-    g->unk94 = D_8025A228;
+    g->unk94 = 1.79999995f;
   }
   {
     f64 k;
-    k = D_8025A230;
+    k = 0.01;
     (*arg1)->unk30->unk18 = (f32) (((f64) g->unk90) * k);
     (*arg1)->unk30->unk1C = (f32) (((f64) g->unk94) * k);
     (*arg1)->unk30->unk20 = (f32) (((f64) g->unk98) * k);

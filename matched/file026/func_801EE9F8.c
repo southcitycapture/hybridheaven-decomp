@@ -31,7 +31,7 @@ s32 func_801EE9F8(s32 arg0, s32 arg1) {
         slot = (struct func_801EE9F8_Slot *) &D_801DAB14;
         slot->unk0->unk8->unk8->unk8->unk8->unk24->unk2C->unk4 = -199.0f;
         slot->unk0->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        slot->unk0->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = D_801FC8F4;
+        slot->unk0->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = (-5.5999999f);
         slot->unk0->unk8->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x800;
         func_801CC470(3, 0x02A8001E, 0x2D, 0x1000, 9.0f);
         return 0xD;

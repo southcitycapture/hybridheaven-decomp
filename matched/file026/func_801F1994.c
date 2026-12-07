@@ -19,13 +19,13 @@ s32 func_801F1994(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x0132B39F) != 0) {
         return 6;
     }
-    temp_fv1 = (f64)(f32)((func_80034C24(func_801C0B2C()) / D_801FCD60) - D_801FCD68) / 3.0;
-    DEST1994->unk30 = (f32)((temp_fv1 * D_801FCD70) + -17.0);
-    DEST1994->unk34 = (f32)((temp_fv1 * D_801FCD78) + D_801FCD80);
+    temp_fv1 = (f64)(f32)((func_80034C24(func_801C0B2C()) / 1000000.0) - 17.099999999999998) / 3.0;
+    DEST1994->unk30 = (f32)((temp_fv1 * (-0.8000000000000007)) + -17.0);
+    DEST1994->unk34 = (f32)((temp_fv1 * 0.6999999999999993) + 8.8);
     temp_fa0 = temp_fv1 * 0.0f;
-    DEST1994->unk38 = (f32)((temp_fv1 * D_801FCD88) + D_801FCD90);
+    DEST1994->unk38 = (f32)((temp_fv1 * 3.5999999999999996) + (-7.8));
     DEST1994->unk3C = (f32)(temp_fa0 + -2.0);
-    DEST1994->unk40 = (f32)(temp_fa0 + D_801FCD98);
-    DEST1994->unk44 = (f32)(temp_fa0 + D_801FCDA0);
+    DEST1994->unk40 = (f32)(temp_fa0 + 13.8);
+    DEST1994->unk44 = (f32)(temp_fa0 + (-0.4));
     return 5;
 }

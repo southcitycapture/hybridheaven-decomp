@@ -30,9 +30,9 @@ void func_801FB188(s32 arg0, struct func_801FB188_StructO **arg1) {
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32)D_80216F30 | 0x40000000;
         func_80145310((s32)*arg1, 1, 0xD);
-        k = D_80218E40;
+        k = (0.30000001192092896f);
         (*arg1)->unk30->unk4 = ((struct func_801FB188_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk4;
-        (*arg1)->unk30->unk8 = ((struct func_801FB188_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk8 + D_80218E48;
+        (*arg1)->unk30->unk8 = ((struct func_801FB188_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk8 + (0.1);
         (*arg1)->unk30->unkC = ((struct func_801FB188_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unkC;
         (*arg1)->unk30->unk18 = k;
         (*arg1)->unk30->unk1C = k;

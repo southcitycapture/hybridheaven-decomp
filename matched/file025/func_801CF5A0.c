@@ -15,7 +15,7 @@ void func_801CF5A0(void *arg0) {
     s32 b;
 
     d = func_801C0B2C() - D_801E1258;
-    if (D_801DAE10[D_801E1260].a <= func_80034C24(d) / D_801DD450) {
+    if (D_801DAE10[D_801E1260].a <= func_80034C24(d) / 1000000.0) {
         b = D_801DAE10[D_801E1260].b;
         if (b == 0) goto c0;
         if (b == 1) goto c1;

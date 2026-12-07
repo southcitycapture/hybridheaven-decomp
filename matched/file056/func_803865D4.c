@@ -37,7 +37,7 @@ void func_803865D4(struct func_803865D4_StructArg *arg0, struct func_803865D4_St
   u8 a3;
   f64 k;
   t = arg0->unk3C;
-  k = D_80389D00;
+  k = 0.005;
   arg0->unk3C = t + 1;
   p = (*arg1)->unk30;
   p->unk18 = p->unk18 + k;
@@ -58,15 +58,15 @@ void func_803865D4(struct func_803865D4_StructArg *arg0, struct func_803865D4_St
   if (t < 4)
   {
     f64 d = 4 - t;
-    (*arg1)->unk30->unk49 = (u32) ((d * D_80389D08) + D_80389D10);
-    (*arg1)->unk30->unk4A = (u32) (d * D_80389D18);
+    (*arg1)->unk30->unk49 = (u32) ((d * 28.25) + 142.0);
+    (*arg1)->unk30->unk4A = (u32) (d * 25.5);
   }
   else
     if (t < 8)
   {
     f64 d = 8 - t;
-    (*arg1)->unk30->unk48 = (u32) (d * D_80389D20);
-    (*arg1)->unk30->unk49 = (u32) (d * D_80389D28);
+    (*arg1)->unk30->unk48 = (u32) (d * 63.75);
+    (*arg1)->unk30->unk49 = (u32) (d * 35.5);
   }
   if ((arg0->unk30 & 0x20) || ((*arg1)->unk30->unk4B == 0))
   {

@@ -84,11 +84,11 @@ void func_8024DFA4(struct func_8024DFA4_StructArg *arg0, s32 arg1)
         func_80017990(D_80254940);
         return;
     case 5:
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x = D_80259AE8;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->y = D_80259AEC;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->z = D_80259AF0;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->a = D_80259AF4;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->b = D_80259AF8;
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x = 591.0f;
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->y = (-117.699997f);
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->z = 91.6999969f;
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->a = 590.799988f;
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->b = (-115.400002f);
         ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->c = 110.0f;
         func_8011AAF4(D_802599E8, 0x2BB, arg0, 0, 1, 0.0f,
             ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x,
@@ -101,12 +101,12 @@ void func_8024DFA4(struct func_8024DFA4_StructArg *arg0, s32 arg1)
         func_800179B0(D_802549F0);
         return;
     case 6:
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x = D_80259AFC;
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x = 577.5f;
         ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->y = -117.0f;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->z = D_80259B00;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->a = D_80259B04;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->b = D_80259B08;
-        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->c = D_80259B0C;
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->z = (-118.199997f);
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->a = 592.400024f;
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->b = (-123.599998f);
+        ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->c = (-41.5999985f);
         func_8011AAF4(D_80259A28, 0x2CD, arg0, 0, 1, 0.0f,
             ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->x,
             ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->y,

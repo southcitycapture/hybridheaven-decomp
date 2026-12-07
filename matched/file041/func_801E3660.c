@@ -24,9 +24,9 @@ struct func_801E3660_Top {
 
 s32 func_801E3660(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0xE4E1C0) != 0) {
-        ((struct func_801E3660_Top *) D_8038D8D0)->unk4->unk30->unk4 = D_801E8854;
-        ((struct func_801E3660_Top *) D_8038D8D0)->unk4->unk30->unk8 = D_801E8858;
-        ((struct func_801E3660_Top *) D_8038D8D0)->unk4->unk30->unkC = D_801E885C;
+        ((struct func_801E3660_Top *) D_8038D8D0)->unk4->unk30->unk4 = 451.0f;
+        ((struct func_801E3660_Top *) D_8038D8D0)->unk4->unk30->unk8 = 707.0f;
+        ((struct func_801E3660_Top *) D_8038D8D0)->unk4->unk30->unkC = 549.0f;
         ((struct func_801E3660_Top *) D_8038D8D0)->unk4->unk30->unk12 = 0x1000;
         return 6;
     }

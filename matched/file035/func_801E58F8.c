@@ -37,8 +37,8 @@ s32 func_801E58F8(s32 arg0, s32 arg1) {
     temp_v0 = ((func_801E58F8_StructA *) D_801DAB14)->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = 5120.0f;
-        ((func_801E58F8_StructA *) D_801DAB14)->unk8->unk24->unk2C->unk8 = D_801E8D30;
-        ((func_801E58F8_StructA *) D_801DAB14)->unk8->unk24->unk2C->unkC = D_801E8D34;
+        ((func_801E58F8_StructA *) D_801DAB14)->unk8->unk24->unk2C->unk8 = (-4.099999904632568f);
+        ((func_801E58F8_StructA *) D_801DAB14)->unk8->unk24->unk2C->unkC = (-7.699999809265137f);
         ((func_801E58F8_StructA *) D_801DAB14)->unk8->unk24->unk2C->unk12 = 0;
         func_801CC470(0, 0x03480054, 0, 1, 1.0f);
         func_801CE3C4(1);

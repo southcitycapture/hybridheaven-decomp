@@ -30,15 +30,15 @@ void func_8024FEC4(func_8024FEC4_Struct *arg0, s32 arg1) {
     t = arg0->unk3C;
     arg0->unk3C = t + 1;
     if (t == 0) {
-        func_8024CF9C(125.0f, D_8025D510, -142.0f);
+        func_8024CF9C(125.0f, 0.100000001f, -142.0f);
         p = ((func_8024FEC4_Glob *)D_801BBBF0)->unkE0->unk2C;
-        ((func_8024FEC4_Glob *)D_801BBBF0)->unkE0->unk2C->unk12 = func_8001EF38(D_8025D518 - p->unk4, D_8025D520 - p->unkC);
+        ((func_8024FEC4_Glob *)D_801BBBF0)->unkE0->unk2C->unk12 = func_8001EF38(125.0 - p->unk4, (-142.0) - p->unkC);
         func_80020718(0x182);
     }
     if (t >= 0x1E && func_801517CC(D_8025DE00) != 0) {
         func_801512CC(D_8025DE00, 125.0f, 0.0f, -142.0f);
         q = ((func_8024FEC4_Glob *)D_801BBBF0)->unkE0->unk2C;
-        func_80151430(D_8025DE00, func_8001EF38(q->unk4 - D_8025D528, q->unkC - D_8025D530) & 0xFFFF);
+        func_80151430(D_8025DE00, func_8001EF38(q->unk4 - 125.0, q->unkC - (-142.0)) & 0xFFFF);
         i = 0;
         if (func_801516CC(D_8025DE00) > 0) {
             do {

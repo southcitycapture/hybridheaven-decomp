@@ -25,7 +25,7 @@ void func_801CCFEC(struct func_801CCFEC_Struct *arg0, s32 arg1) {
     effect.directionX = arg0->unk7C;
     effect.directionZ = arg0->unk84;
     sp82 = D_8001EF38(effect.directionX, effect.directionZ);
-    effect.scale = D_801E3430;
+    effect.scale = (0.05000000074505806f);
     arg0->unk88 = sp82;
     arg0->unk4E = 0;
     effect.lifetime = 5.0f;

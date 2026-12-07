@@ -64,8 +64,8 @@ void func_802456C8(func_802456C8_Struct *arg0, s32 arg1) {
                   0.0f, CAMERA->unk1F4, CAMERA->unk1F8, CAMERA->unk1FC,
                   0.0f, 25.5f, -1, -1);
     if (timer < 30) {
-        CAMERA->unk1E8 += D_80248728;
-        CAMERA->unk1EC += D_80248730;
+        CAMERA->unk1E8 += (0.3766666666666667);
+        CAMERA->unk1EC += (0.08000000000000002);
         CAMERA->unk1F0 += 0.0f;
         CAMERA->unk1F4 += 0.0;
         CAMERA->unk1F8 += 0.0;
@@ -78,12 +78,12 @@ void func_802456C8(func_802456C8_Struct *arg0, s32 arg1) {
     }
     CAMERA->unk1EC += step;
     if (func_800178E8() && !func_80151790(D_80248804)) {
-        CAMERA->unk1E8 = D_80248738;
-        CAMERA->unk1EC = D_8024873C;
-        CAMERA->unk1F0 = D_80248740;
-        CAMERA->unk1F4 = D_80248744;
-        CAMERA->unk1F8 = D_80248748;
-        CAMERA->unk1FC = D_8024874C;
+        CAMERA->unk1E8 = (9.699999809265137f);
+        CAMERA->unk1EC = (8.600000381469727f);
+        CAMERA->unk1F0 = (-120.19999694824219f);
+        CAMERA->unk1F4 = (6.099999904632568f);
+        CAMERA->unk1F8 = (17.600000381469727f);
+        CAMERA->unk1FC = (-140.8000030517578f);
         arg0->unk3C = 0;
         func_800058DC(arg0, (void (*)(void))func_802458F0);
     }

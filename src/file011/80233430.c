@@ -110,7 +110,8 @@ void func_80233430(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg4) {
 
     switch (direction) {
     case 4:
-        if (!(mk = mk * 0) && p0 != NULL) {
+        if (p0 != NULL) {
+            if (D_801636F8 != 0) { DPRINT((arg0)); }
             if (p5 == NULL) {
                 *arg4 = a50;
             } else if (p2 == NULL) {
@@ -128,7 +129,10 @@ void func_80233430(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg4) {
             } else {
                 *arg4 = arg0;
             }
-        } else {  *arg4 = arg0; }
+        } else {
+            *arg4 = arg0;
+        }
+        if (D_801636F8 != 0) { DPRINT((arg0)); }
         break;
     case 3:
         if (p2 != NULL) {

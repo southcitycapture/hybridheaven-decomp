@@ -10,6 +10,6 @@ struct func_80202BCC_Struct {
 };
 
 void func_80202BCC(struct func_80202BCC_Struct *arg0) {
-    arg0->unkAC = D_80219610;
+    arg0->unkAC = 0.400000006f;
     arg0->unkA2 = 0;
 }

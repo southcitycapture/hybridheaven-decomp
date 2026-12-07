@@ -28,11 +28,11 @@ void func_80242A5C(struct func_80242A5C_StructSelf *arg0, struct func_80242A5C_S
     arg0->unk3C++;
     func_80243CC0(arg0, (s32)arg1);
     func_80243E48(arg0, arg1);
-    if (D_8011AAF4(D_8025C474, 0x2F3, arg0, 0, 2, 0.25f, 59.0f, D_8025C71C, 10.0f, 4294967296.0f, 69.0f, D_8025C720, -10.0f, 0.0f, 55.0f, -1, -1) == 0) {
-        func_8011AAF4(D_8025C4AC, 0x2F7, arg0, 0, 1, 0.0f, 0.0f, D_8025C724, 900.0f, 0.0f, -7.0f, D_8025C728, -197.0f, 0.0f, 55.0f, -1, -1);
+    if (D_8011AAF4(D_8025C474, 0x2F3, arg0, 0, 2, 0.25f, 59.0f, (-2378.0f), 10.0f, 4294967296.0f, 69.0f, (-2365.0f), -10.0f, 0.0f, 55.0f, -1, -1) == 0) {
+        func_8011AAF4(D_8025C4AC, 0x2F7, arg0, 0, 1, 0.0f, 0.0f, (-1111.0f), 900.0f, 0.0f, -7.0f, (-921.0f), -197.0f, 0.0f, 55.0f, -1, -1);
         arg1->unk18->unk22 = 1;
         arg1->unk14->unk22 = 0;
-        arg1->unk0->unk30->unk8 = D_8025C72C;
+        arg1->unk0->unk30->unk8 = (-1450.0f);
         ((struct func_80242A5C_StructSub *)((struct func_802415DC_StructA *)D_801BBCD0)->unk2C)->unk8 = arg1->unk0->unk30->unk8;
         func_802441AC();
         arg0->unk3C = 0;

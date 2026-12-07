@@ -43,14 +43,14 @@ void func_80240CF8(void *arg0, s32 arg1) {
         dx = 430.0f - p->x;
         dy = -500.0f - p->y;
         dz = 128.0f - p->z;
-        if (!(D_80256F7C < dx * dx + dy * dy + dz * dz)) {
+        if (!(9604.0f < dx * dx + dy * dy + dz * dz)) {
             func_801268F4(0);
             G->f192 = 5;
-            G->f198 = D_80256F80;
+            G->f198 = 399.0f;
             G->f1A0 = 177.0f;
             G->fF14 = 382.0f;
             G->fF18 = 169.0f;
-            G->fF04 = D_80256F84;
+            G->fF04 = 0.300000012f;
             G->fF08 = 1.0f;
             G->fF10 = 0x0168003E;
             G->fF0C = 0;

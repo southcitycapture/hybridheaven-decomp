@@ -14,9 +14,9 @@ s32 func_801F8144(s32 arg0, s32 arg1) {
     return 0xD;
 c0:
     if (func_801C0B8C(0x0226D79F) != 0) {
-        P->u8->u24->u2C->u4 = D_801FD3C0;
+        P->u8->u24->u2C->u4 = 3.4525001f;
         P->u8->u24->u2C->u8 = 0.0f;
-        P->u8->u24->u2C->uC = D_801FD3C4;
+        P->u8->u24->u2C->uC = 5.62270021f;
         P->u8->u24->u2C->u12 = 0xC71;
         func_801CC470(0, 0x0190002F, 0, 0, 3.0f);
         D_801FB9C8 = 1;

@@ -46,7 +46,7 @@ c1:
     *(u16 *)a1 = tmp.v;
     v = *(s32 *)a0;
     if (v == 0x1900220 || v == 0x19001E6) {
-        *scale = D_801E3DCC;
+        *scale = 0.300000012f;
     }
     goto end;
 c2:

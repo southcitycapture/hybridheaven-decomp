@@ -10,7 +10,7 @@ extern void func_80241C34();
 extern s32 func_80133A24(s32);
 void func_80241A60(void *arg0, s32 arg1) {
     D_8025DDA0 = 0.0f;
-    D_8025DDA4 = D_8025C6B8;
+    D_8025DDA4 = (-2382.0f);
     D_8025DDA8 = 0.0f;
     func_80243C30(-182.0f, 95.0f, 0.0f);
     func_80243C30(-140.0f, 95.0f, 40.0f);

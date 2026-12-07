@@ -34,11 +34,11 @@ s32 func_801E42EC(s32 arg0, s32 arg1) {
         return 0xF;
     }
     t = (f32)(u32)func_801C1134(4, 0) / 15.0f;
-    ROOT->unk8->unk24->unk2C->unk4 = D_801E7700 * t + -2.5f;
-    ROOT->unk8->unk24->unk2C->unkC = D_801E7704 * t + D_801E7708;
+    ROOT->unk8->unk24->unk2C->unk4 = 0.600000024f * t + -2.5f;
+    ROOT->unk8->unk24->unk2C->unkC = 4.19999695f * t + 92.8000031f;
     if (func_801CE2D0(0x01B8001B, 0x18) != 0 || func_801CE2D0(0x01B8001B, 0x3C) != 0) {
         func_801E42EC_StructC *c = ROOT->unk8->unk24->unk2C;
-        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x67D, D_801E770C, 1.0f);
+        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x67D, 1.20000005f, 1.0f);
     }
     return 0xE;
 }

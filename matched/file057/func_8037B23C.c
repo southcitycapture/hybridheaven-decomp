@@ -1,4 +1,23 @@
-#include "context.h"
+#include "common.h"
+extern u8 *D_8008DA88;
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
+extern void func_800058DC(void *, s32);
+struct func_8037AED8_Obj {
+    u8 pad[0xA4];
+    s16 unkA4;
+    s16 unkA6;
+    u8 unkA8;
+    u8 padA9[7];
+    s16 unkB0;
+};
+struct func_8037EB58_Struct {
+    u8 pad[0xA8];
+    u8 unkA8;
+    u8 padA9[7];
+    s16 unkB0;
+};
+
 void func_8037B530(struct func_8037EB58_Struct *arg0, s32 arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
@@ -18,15 +37,21 @@ struct func_8037B23C_StructB {
     struct func_8037B23C_StructC *unk30;
 };
 
+#define DPRINT(args) ((void)(args))
+
 void func_8037B23C(struct func_8037AED8_Obj *arg0, s32 arg1)
 {
   u8 *tab;
   f32 f;
   f32 g;
+  s16 n;
   if (arg0->unkA8 == 0)
   {
     tab = D_801BC03C;
- do { } while (0);
+    if (tab != NULL)
+    {
+      DPRINT((tab));
+    }
   }
   else
   {
@@ -38,7 +63,8 @@ void func_8037B23C(struct func_8037AED8_Obj *arg0, s32 arg1)
     return;
   }
   ((struct func_8037B23C_StructB *) D_8008DA88)->unk22 = 1;
-  if ((*((s16 *) (tab + 6))) < 0x1E)
+  n = *((s16 *) (tab + 6));
+  if (n < 0x1E)
   {
     if (func_8001EAD0((arg0->unkB0 << 7) + 0x800) < 0.0f)
     {
@@ -63,7 +89,7 @@ void func_8037B23C(struct func_8037AED8_Obj *arg0, s32 arg1)
     arg0->unkB0 = arg0->unkB0 + 1;
     return;
   }
-  if ((*((s16 *) (tab + 6))) == 0x1E)
+  if (n == 0x1E)
   {
     arg0->unkB0 = 0x14;
     func_800058DC(arg0, func_8037B530);

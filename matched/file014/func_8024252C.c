@@ -64,7 +64,7 @@ void func_8024252C(s32 arg0, s32 arg1) {
             CD0->unk2C->unkC - (f64)sinv * 30.0,
             CD0->unk2C->unk4,
             CD0->unk2C->unk8 + 17.0f,
-            CD0->unk2C->unkC, D_8024A5D0, 35.0f) == 0) {
+            CD0->unk2C->unkC, 0.200000003f, 35.0f) == 0) {
         if (func_801C3044() == 0) {
             func_8011AAF4(D_8024A4E0, 0x226, arg0, 2, 1, 0.0f, CD8->unk2C->unk30, CD8->unk2C->unk34, CD8->unk2C->unk38, 0.0f, CD8->unk2C->unk3C, CD8->unk2C->unk40, CD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);
             func_801C2F0C(1, 0);

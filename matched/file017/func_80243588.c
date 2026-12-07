@@ -25,7 +25,7 @@ void func_80243588(struct func_80243588_StructSelf *arg0, s32 arg1)
     if (timer >= 30) {
         if (timer == 30) {
             func_8011AAF4(D_8025C66C, 0x401, arg0, 0, 1,
-                0.0f, 32.0f, D_8025C76C, 1.0f, 0.0f, 84.0f,
+                0.0f, 32.0f, (-335.0f), 1.0f, 0.0f, 84.0f,
                 -336.0f, 1.0f, 0.0f, 55.0f, -1, -1);
         } else {
             func_801C419C(arg0, 0.12f, 0.0f, 0, 55.0f);

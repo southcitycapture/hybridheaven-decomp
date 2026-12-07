@@ -7,15 +7,15 @@ struct func_801F2E3C_Struct1 { u8 pad[0xE8]; struct func_801F2E3C_Struct2 *unkE8
 
 s32 func_801F2E3C(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x0422738A) != 0) {
-        func_8038BD50(D_801FD070, D_801FD074, -13.4f);
-        D_8038BD88(D_801FD078, D_801FD07C, 7.8f);
+        func_8038BD50(27.6000004f, 45.7999992f, -13.4f);
+        D_8038BD88((-9.19999981f), 8.19999981f, 7.8f);
         return 0x11;
     }
-    Q->unkE8->unk2C->f[0] += D_801FD080;
-    Q->unkE8->unk2C->f[1] += D_801FD084;
-    Q->unkE8->unk2C->f[2] += D_801FD088;
-    Q->unkE8->unk2C->f[3] += D_801FD08C;
-    Q->unkE8->unk2C->f[4] += D_801FD090;
-    Q->unkE8->unk2C->f[5] += D_801FD094;
+    Q->unkE8->unk2C->f[0] += (-0.386842102f);
+    Q->unkE8->unk2C->f[1] += 0.997368455f;
+    Q->unkE8->unk2C->f[2] += (-0.0763157904f);
+    Q->unkE8->unk2C->f[3] += (-0.00263157906f);
+    Q->unkE8->unk2C->f[4] += (-0.036842104f);
+    Q->unkE8->unk2C->f[5] += 0.00526315812f;
     return 0x10;
 }

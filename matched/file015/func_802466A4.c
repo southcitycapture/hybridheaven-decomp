@@ -29,7 +29,7 @@ extern void func_80246760();
 void func_802466A4(void *arg0, void **arg1) {
     (*(struct func_802466A4_Obj **) arg1)->unk2C->unk4 = -278.0f;
     (*(struct func_802466A4_Obj **) arg1)->unk2C->unk8 = -125.0f;
-    (*(struct func_802466A4_Obj **) arg1)->unk2C->unkC = D_80258BB0;
+    (*(struct func_802466A4_Obj **) arg1)->unk2C->unkC = 385.700012f;
     (*(struct func_802466A4_Obj **) arg1)->unk2C->unk12 = 0x1000;
     func_8013A1B4(arg1, D_8025294C, 0xFFFFFF);
     *(s16 *) ((u8 *) arg0 + 0x90) = 0;

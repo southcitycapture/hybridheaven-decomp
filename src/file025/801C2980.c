@@ -2210,8 +2210,8 @@ void func_801C63B4(func_801C63B4_Struct *arg0, void *arg1) {
 
 
 void func_801C640C(s32 arg0, s32 arg1) {
-    D_801DA514 = arg0 * 0;
-    func_80005700();
+    D_801DA514 = 0;
+    func_80005700(arg0);
 }
 
 

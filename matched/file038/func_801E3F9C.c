@@ -23,6 +23,6 @@ s32 func_801E3F9C(s32 arg0, s32 arg1) {
         return 8;
     }
     temp_ret = func_801C0F18(3, 3);
-    ((struct func_801E3F9C_Struct0 *) D_8038D8D0)->unkC->unk30->unk8 =(f32) (((f32) (func_80034C24(temp_ret) / D_801E7270) / 2.5f) * -212.0f + 158.0f);
+    ((struct func_801E3F9C_Struct0 *) D_8038D8D0)->unkC->unk30->unk8 =(f32) (((f32) (func_80034C24(temp_ret) / (1000000.0)) / 2.5f) * -212.0f + 158.0f);
     return 7;
 }

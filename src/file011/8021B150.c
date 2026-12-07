@@ -227,6 +227,7 @@ extern void func_80244410(void *);
 
 #define G ((func_8021B560_StructG *)D_801BBBF0)
 
+extern s32 func_80151BC4();
 void func_8021B560(func_8021B560_StructO *arg0, s32 arg1) {
     s32 v;
 

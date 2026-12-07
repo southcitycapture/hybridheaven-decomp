@@ -945,6 +945,20 @@ extern void D_8001A804(u8, u8 *, ...);
 extern void func_8001B194(u8, s16, s16, u8);
 extern u8 D_8018F7D4[];
 
+#undef D_8001A804
+#undef D_8018F7D4
+#undef func_8001B194
+#define D_8001A804 D_8001A804__func_80144A4C_9a61f8df
+#define D_8018F7D4 D_8018F7D4__func_80144A4C_9a61f8df
+#define func_8001B194 func_8001B194__func_80144A4C_9a61f8df
+
+
+#define DPRINT(args) ((void)(args))
+
+extern void D_8001A804(u8, u8 *, ...);
+extern void func_8001B194(u8, s16, s16, u8);
+extern u8 D_8018F7D4[];
+
 void func_80144A4C(a0, a1, a2, a3, a4)
 u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
 {
@@ -967,7 +981,9 @@ u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
     if (a2 < a3 + 2) v = a2 - a3 - 2;
     n = a4 - 1;
     y = a0 << 2;
-    do {} while (0);
+    if (v != 0) {
+        DPRINT((v));
+    }
     y = (s16)(4 + a1);
     if (n < a2 + 10) v = (u32)(a2 + 10) - a4 + 1;
     func_8001B194(a0 << 2, 4 + a1, a2 - 2, v);
@@ -984,6 +1000,13 @@ u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
     if (a4 - 1 < n) v = n - a4 + 1;
     func_8001B194((a0 << 2) + 2, 4 + a1, a2 + 22, v);
 }
+#undef DPRINT
+#undef D_8001A804
+#undef D_8018F7D4
+#undef func_8001B194
+#define D_8001A804 D_8001A804__func_80144A4C
+#define D_8018F7D4 D_8018F7D4__func_80144A4C
+#define func_8001B194 func_8001B194__func_80144A4C
 #undef D_8001A804
 #undef D_8018F7D4
 #undef func_8001B194

@@ -63,7 +63,7 @@ void func_8037CFE8(s32 arg0, s32 arg1) {
         q = ((func_8037CFE8_StructB *)D_801BBBF0.unkDC)->f5C;
         if (q->unk1C.unk0 == 0x1680015 || *(u32 *)&q->unk1C == 0x1680017) {
             pos[0] = 37.0f;
-            pos[1] = D_803898E4;
+            pos[1] = 0.200000003f;
             pos[2] = 308.0f;
             p = D_801BBBF0.unkE0->unk2C;
             dz = p->unkC - pos[2];

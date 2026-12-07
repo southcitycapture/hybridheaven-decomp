@@ -33,8 +33,8 @@ s32 func_801E6F9C(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0xE4E1C0) != 0) {
         pp = (struct func_801E6F9C_L1 **) func_801DAAF0;
         pp += 9;
-        (*pp)->unk8->unk8->unk24->unk2C->unk4 = D_801E8948;
-        (*pp)->unk8->unk8->unk24->unk2C->unk8 = D_801E894C;
+        (*pp)->unk8->unk8->unk24->unk2C->unk4 = 445.0f;
+        (*pp)->unk8->unk8->unk24->unk2C->unk8 = 707.0f;
         (*pp)->unk8->unk8->unk24->unk2C->unkC = 552.0f;
         (*pp)->unk8->unk8->unk24->unk2C->unk12 = 0xABC;
         return 0x26;

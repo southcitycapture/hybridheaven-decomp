@@ -10,7 +10,7 @@ f32 func_80223AB8(u8 arg0) {
         return 1.0f;
     }
     if ((temp_a0 == 4) || (temp_a0 == 5)) {
-        return D_8023EF68;
+        return 0.899999976f;
     }
     if ((temp_a0 == 2) || (temp_a0 == 3)) {
         return 0.5f;

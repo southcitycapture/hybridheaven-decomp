@@ -58,9 +58,9 @@ s32 func_801ED4EC(s32 arg0, s32 arg1)
   if (func_801C0B8C(0x044AA200) != 0)
   {
     pp = (struct func_801ED4EC_Struct1 **) &D_801DAB14;
-    (*pp)->unk8->unk8->unk24->unk2C->unk4 = D_801FC8A8;
+    (*pp)->unk8->unk8->unk24->unk2C->unk4 = (-147.699997f);
     (*pp)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-    (*pp)->unk8->unk8->unk24->unk2C->unkC = D_801FC8AC;
+    (*pp)->unk8->unk8->unk24->unk2C->unkC = (-6.0999999f);
     (*pp)->unk8->unk8->unk24->unk2C->unk12 = 0x1800;
     func_801CC470(1, 0x01B80010, 0, 0x1100, 3.0f);
     return 0x14;

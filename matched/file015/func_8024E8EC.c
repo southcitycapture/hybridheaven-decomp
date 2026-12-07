@@ -25,6 +25,7 @@ extern void func_801C2F0C(s32, void *);
 extern void func_8024E9A8();
 extern f32 D_8025A05C;
 
+extern const f32 D_8025A05C__load_func_8024E8EC;
 void func_8024E8EC(struct func_8024E8EC_Struct *arg0, s32 arg1) {
     struct func_8024E8EC_Init sp20;
     s32 temp_v0;
@@ -43,7 +44,7 @@ void func_8024E8EC(struct func_8024E8EC_Struct *arg0, s32 arg1) {
         sp20.unk0 = -45.0f;
         sp20.unk4 = 464.0f;
         sp20.unk8 = 0.0f;
-        sp20.unk14 = D_8025A05C;
+        sp20.unk14 = D_8025A05C__load_func_8024E8EC;
         func_801C2F0C(2, &sp20);
         func_800058DC(arg0, func_8024E9A8);
     }

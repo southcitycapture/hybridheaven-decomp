@@ -18,17 +18,17 @@ void func_8022BECC(struct func_8022BECC_Struct *arg0) {
     f64 b;
     f64 c;
     if (arg0->unkA6 & 8) {
-        a = D_8023F958;
+        a = 0.1;
     } else {
         a = 0.0;
     }
     if (arg0->unkA6 & 4) {
-        b = D_8023F960;
+        b = 0.1;
     } else {
         b = 0.0;
     }
     if (arg0->unk9E != 0) {
-        c = D_8023F968;
+        c = 0.05;
     } else {
         c = 0.0;
     }

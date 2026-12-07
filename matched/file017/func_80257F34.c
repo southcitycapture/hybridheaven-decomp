@@ -64,7 +64,7 @@ void func_80257F34(func_80257F34_Struct_A0 *arg0, func_80257F34_Struct_A1 *arg1)
 
     sp88 = arg0->unk3C;
     arg0->unk3C = arg0->unk3C + 1;
-    func_801C42DC(0, 0, 0, 0xFF, 0xB4, 0xDC, 0x14, 0x1E, -0x1E, 0x96, 0xA0, 0x46, 0x6E, 0x50, -0x46, 0, 0, 0, 0xB9, 5.0f, D_8025DD88, 2, 3.0f);
+    func_801C42DC(0, 0, 0, 0xFF, 0xB4, 0xDC, 0x14, 0x1E, -0x1E, 0x96, 0xA0, 0x46, 0x6E, 0x50, -0x46, 0, 0, 0, 0xB9, 5.0f, 1535.0f, 2, 3.0f);
     if ((func_801C2FF8() != 0) && (func_801C3044() == 0)) {
         m.a = 0x1100;
         m.b = 0x01680041;
@@ -79,7 +79,7 @@ void func_80257F34(func_80257F34_Struct_A0 *arg0, func_80257F34_Struct_A1 *arg1)
     D_8011AAF4(D_8025DCE0, 0x15A, arg0, 0, 1, 0.0f, (func_8001EAD0(a0) * 20.0f) + D_801BBCD0->inner->x, 4.0f, (func_8001EB64(a0) * 20.0f) + D_801BBCD0->inner->z, 0.0f, func_8001EAD0(a0 = (s16)(s32)(sp8C - 2048.0f) & 0x1FFF) * 30.0f, 80.0f, func_8001EB64(a0) * 30.0f, 0.0f, 55.0f, -1, -1);
     p = arg1->unk8->unk30;
     p->unk8 += arg0->unk44;
-    arg0->unk44 = (f32)((f64)arg0->unk44 - D_8025DD90);
+    arg0->unk44 = (f32)((f64)arg0->unk44 - 0.04);
     if (sp88 >= 0x2D) {
         p = arg1->unk8->unk30;
         p->unk4B -= 6;

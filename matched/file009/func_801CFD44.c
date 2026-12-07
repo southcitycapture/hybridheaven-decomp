@@ -33,7 +33,7 @@ void func_801CFD44(func_801CFD44_Struct *arg0, func_801CFD44_StructE **arg1) {
         v->unk1C = f;
         v->unk18 = f;
     }
-    func_801CD994(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)(v->unk4B * D_801E35B0));
+    func_801CD994(arg0->unk78, arg0->unk79, arg0->unk7A, (u32)(v->unk4B * 0.8));
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
         func_801CBD70();
         func_801CE5B0((void *)arg0, (s32 *)arg1);

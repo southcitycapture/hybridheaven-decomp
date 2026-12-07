@@ -34,8 +34,8 @@ void func_80256BC4(struct func_80256BC4_StructArg0 *arg0, struct func_80256BC4_S
     var_a2->unk90 = var_a2->unk90 + 1;
     var_v0 = (*arg1)->unk30;
     temp_fv0 = var_v0->unk1C;
-    if (temp_fv0 < D_8025DC60) {
-        var_v0->unk1C = temp_fv0 + D_8025DC68;
+    if (temp_fv0 < 0.1) {
+        var_v0->unk1C = temp_fv0 + 0.0008;
         var_v0 = (*arg1)->unk30;
     }
     var_v0->unk4C = D_801BBBF0[0x208];

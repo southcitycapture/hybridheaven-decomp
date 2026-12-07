@@ -15,7 +15,7 @@ s32 func_801F838C(s32 arg0, s32 arg1) {
     f32 a, b;
 
     if (func_801C0B8C(0x040F1FA0) != 0) {
-        Q->u4 = D_801FD3C8;
+        Q->u4 = (-11.3999996f);
         Q->u8_ = 0.0f;
         Q->uC = 8.0f;
         Q->u12 = 0x844;

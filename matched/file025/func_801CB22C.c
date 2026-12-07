@@ -58,7 +58,7 @@ void func_801CB22C(func_801CB22C_StructP *arg0, func_801CB22C_StructA **arg1) {
     (*arg1)->unk30->unk0 = 0;
     (*arg1)->unk30->unk2C = 0;
     func_8012CF8C(arg0, (*arg1)->unk30->unk40, 0x372, 0);
-    k = D_801DD2FC;
+    k = 0.0500000007f;
     (*arg1)->unk30->unk4 =arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;

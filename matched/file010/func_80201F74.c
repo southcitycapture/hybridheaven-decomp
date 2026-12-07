@@ -114,7 +114,7 @@ void func_80201F74(struct func_80201F74_StructActor *arg0, struct func_80201F74_
     arg0->unk2C |= 0x800;
     arg0->unk74 = func_8012C97C(0xCD, 2);
     if (*arg0->unkA4 & 8) {
-        f64 d = D_80219608;
+        f64 d = 1.3;
         arg0->unk9E = 2;
         arg1[1]->unk30->unk8 = (f64)(arg0->unk94 + 3.0f) + d;
         arg1[1]->unk30->unk10 = 0xE38;

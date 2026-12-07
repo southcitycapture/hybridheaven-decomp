@@ -40,7 +40,7 @@ void func_801D12FC(struct func_801D12FC_Struct *arg0, s32 *arg1)
   var_v1 = 0;
   if (arg0->unk94 > 0)
   {
-    temp_fv1 = D_801E35F8;
+    temp_fv1 = 1.1;
     do
     {
       temp_v0 = ((struct func_801D12FC_Obj *) arg1[var_v1])->unk30;

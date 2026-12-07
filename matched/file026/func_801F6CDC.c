@@ -32,13 +32,13 @@ s32 func_801F6CDC(s32 arg0, s32 arg1) {
     }
     if (func_801C0B8C(0x04ECE275) != 0) {
     r = func_801C0B2C();
-    fv = (f64)(f32)((func_80034C24(r) / D_801FD368) - D_801FD370) / 5.0;
-    v = (u32)(f32)((fv * D_801FD378) + D_801FD380);
+    fv = (f64)(f32)((func_80034C24(r) / 1000000.0) - 82.6333331823349) / 5.0;
+    v = (u32)(f32)((fv * (-133.0)) + 153.0);
     ((struct func_801F6CDC_S1 *)D_8038D8D0)->unk10->unk30->b48 = v;
     ((struct func_801F6CDC_S1 *)D_8038D8D0)->unk10->unk30->b49 = v;
     ((struct func_801F6CDC_S1 *)D_8038D8D0)->unk10->unk30->b4A = v;
     z = 1.0 - 1.0;
-    ((struct func_801F6CDC_S1 *)D_8038D8D0)->unk10->unk30->b4B = (u32)(f32)((fv * z) + D_801FD388);
+    ((struct func_801F6CDC_S1 *)D_8038D8D0)->unk10->unk30->b4B = (u32)(f32)((fv * z) + 255.0);
     }
     return 3;
 }

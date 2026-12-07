@@ -38,11 +38,11 @@ s32 func_801E40C8(s32 arg0, s32 arg1) {
 
     temp_t0 = ((struct func_801E40C8_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24;
     if (temp_t0 != NULL) {
-        f32 scale = D_801E5A68;
+        f32 scale = 1.20000005f;
 
         temp_t0->unk2C->unk4 = 0.0f;
         ((struct func_801E40C8_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((struct func_801E40C8_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C->unkC = D_801E5A6C;
+        ((struct func_801E40C8_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C->unkC = 45.2000008f;
         ((struct func_801E40C8_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
         temp_v0 = ((struct func_801E40C8_Struct0 *) D_801DAB14[0])->unk8->unk8->unk24->unk2C;
         temp_v0->unk18 = temp_v0->unk18 * scale;

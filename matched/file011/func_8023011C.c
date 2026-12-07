@@ -33,7 +33,7 @@ void func_8023011C(u16 arg0, struct func_8023011C_Struct *arg1) {
         arg1->unk30 = (arg1->unk30 & 0xFF9F) | 0x20;
     }
     if ((f64)((struct func_8023011C_Struct *)v)->unk2F4 == 1.0 && ((struct func_8023011C_Struct *)v)->unk300 >= 0x64) {
-        if ((f64)(u32)arg0 > (f64)arg1->unk0 * D_8023FB20) {
+        if ((f64)(u32)arg0 > (f64)arg1->unk0 * (0.05)) {
             arg1->unk2F8 = 3;
             return;
         }

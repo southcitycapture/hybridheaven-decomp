@@ -77,7 +77,7 @@ void func_8024CA74(func_8024CA74_Struct *arg0, func_8024CA74_StructObj **arg1) {
         cosine = func_8001EB64((s16)angle);
         p = (*arg1)->unk30;
         zero = 0.0f;
-        func_80380F94((f64)sine + (f64)p->unk4, p->unk8, (f64)cosine + (f64)p->unkC, zero, D_8025D030, zero, 5);
+        func_80380F94((f64)sine + (f64)p->unk4, p->unk8, (f64)cosine + (f64)p->unkC, zero, 0.300000012f, zero, 5);
     }
     if (func_80133A24(0x132) != 0) {
         (*arg1)->unk30->unk4B -= 2;

@@ -47,10 +47,10 @@ s32 func_801E4F4C(s32 arg0, s32 arg1) {
         return 5;
     }
     sp1C = func_801C0DE4(3, 5, 2.2500019073486328f);
-    t = (f32)(func_80034C24(func_801C0F18(3, 5)) / D_801E8CD0) / D_801E8CD8;
-    G4F4C->unk14->unk30->unk4 = 0 * t + D_801E8CDC;
-    G4F4C->unk14->unk30->unk8 = D_801E8CE0 * t + D_801E8CE4;
-    G4F4C->unk14->unk30->unkC = 16.5f * t + D_801E8CE8;
+    t = (f32)(func_80034C24(func_801C0F18(3, 5)) / 1000000.0) / 4.50000381f;
+    G4F4C->unk14->unk30->unk4 = 0 * t + 373.0f;
+    G4F4C->unk14->unk30->unk8 = 49.5999985f * t + 81.4000015f;
+    G4F4C->unk14->unk30->unkC = 16.5f * t + 495.299988f;
     if (sp1C != 0) {
         G4F4C->unk14->unk30->unk4B = (u32)(-510.0f * t + 510.0f);
     } else {

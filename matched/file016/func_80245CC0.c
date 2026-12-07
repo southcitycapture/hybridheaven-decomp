@@ -36,14 +36,14 @@ s32 func_80245CC0(func_80245CC0_Obj *arg0, func_80245CC0_Struct1 **arg1) {
         return 0;
     }
     if (func_8010843C(arg0->unk94 - arg0->unk40, arg0->unk98 - arg0->unk44, arg0->unk9C - arg0->unk48, arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
-        func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, D_8024F0BC, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x40, 0xA0, -2, D_8024F0C0, 9, 0);
+        func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.200000003f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x40, 0x40, 0x40, 0xA0, -2, 0.0500000007f, 9, 0);
         return 0;
     }
     if (arg0->unk3C++ >= 0x258) {
         return 0;
     }
     if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.45f, 0x800, 2.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * 60.0f)) != 0) {
-        func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xD2, -6, D_8024F0C4, 0x16, 0);
+        func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xD2, -6, 0.100000001f, 0x16, 0);
         return 0;
     }
     (*arg1)->unk30->unk4 = arg0->unk94;

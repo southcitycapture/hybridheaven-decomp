@@ -10,7 +10,7 @@ typedef struct func_801270C0_StructMid {
 extern func_801270C0_StructMid *D_801BBCD8;
 
 extern f32 func_8001EAD0(s32);
-extern s32 func_8001EF38(f32, f32);
+extern s16 func_8001EF38(f32, f32);
 extern void func_800207D0(u16, s32, s32);
 extern f32 func_8002FC20(f32);
 extern f64 D_8018CB00;
@@ -19,11 +19,10 @@ extern f64 D_8018CB10;
 extern f64 D_8018CB18;
 
 s32 func_80127430(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
-    s16 t;
-    s16 firstAngle;
+    s16 other;
+    s16 angle;
     f32 d;
     f32 m;
-    s16 u;
     f32 dx, dy, dz;
     u32 v;
     func_801270C0_StructPos *p;
@@ -48,16 +47,15 @@ s32 func_80127430(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
             m = 255.0f;
         }
         p = D_801BBCD8->unk2C;
-        firstAngle = func_8001EF38(arg2 - p->unk38, arg0 - p->unk30);
+        angle = func_8001EF38(arg2 - p->unk38, arg0 - p->unk30);
         p = D_801BBCD8->unk2C;
-        do {} while (0);
-        u = firstAngle - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30);
-        if (u & 0x1000) {
-            t = (u & 0x1FFF) - 0x2000;
+        other = func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30);
+        if ((s16)(angle - other) & 0x1000) {
+            angle = ((s16)(angle - other) & 0x1FFF) - 0x2000;
         } else {
-            t = u & 0x1FFF;
+            angle = (s16)(angle - other) & 0x1FFF;
         }
-        func_800207D0(arg3, (u32)((f64)func_8001EAD0(t) * D_8018CB18 + 64.0) & 0xFF, (s32)m & 0xFF);
+        func_800207D0(arg3, (u32)((f64)func_8001EAD0(angle) * D_8018CB18 + 64.0) & 0xFF, (s32)m & 0xFF);
     }
     return 1;
 }

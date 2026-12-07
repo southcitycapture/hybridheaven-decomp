@@ -6,7 +6,7 @@ s32 func_801E3978(s32 arg0, s32 arg1) {
     s32 i;
     f32 f;
 
-    f = D_801E886C;
+    f = (-1170.0f);
     for (i = 0; i < 12; i++) {
         P->unk0[i + 3]->unk30->unk4 = 0.0f;
         P->unk0[i + 3]->unk30->unk8 = f;

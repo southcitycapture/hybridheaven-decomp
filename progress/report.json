@@ -5,8 +5,8 @@
     "matched_code": "2822068",
     "matched_code_percent": 99.8272344206764,
     "total_data": "1065808",
-    "matched_data": "1062740",
-    "matched_data_percent": 99.71214327533664,
+    "matched_data": "1062748",
+    "matched_data_percent": 99.71289387957306,
     "total_functions": 15938,
     "matched_functions": 15910,
     "matched_functions_percent": 99.82431923704354,
@@ -20032,8 +20032,8 @@
         "matched_functions": 51,
         "matched_functions_percent": 100.0,
         "total_units": 1,
-        "matched_data": "1372",
-        "matched_data_percent": 97.44318181818181,
+        "matched_data": "1380",
+        "matched_data_percent": 98.01136363636364,
         "complete_data": "0",
         "complete_data_percent": 0.0
       },
@@ -20052,7 +20052,7 @@
           "name": ".rodata",
           "size": "1376",
           "metadata": {},
-          "fuzzy_match_percent": 97.38372093023256
+          "fuzzy_match_percent": 97.96511627906976
         },
         {
           "name": ".text",
@@ -135600,8 +135600,8 @@
         "matched_code": "2611752",
         "matched_code_percent": 100.0,
         "total_data": "964896",
-        "matched_data": "963860",
-        "matched_data_percent": 99.89263091566345,
+        "matched_data": "963868",
+        "matched_data_percent": 99.8934600205618,
         "total_functions": 15124,
         "matched_functions": 15124,
         "matched_functions_percent": 100.0,

@@ -53,6 +53,7 @@ extern void func_80240EBC();
 
 #define C(i) (((u8 *) &D_801BBBF0)[i])
 
+extern const f32 D_80248108__load;
 void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     s32 sp38[4];
 
@@ -115,7 +116,7 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     func_8012C89C(arg0, 4, 0x4D8, 4);
     arg1->unk10->unk30->unk24 = arg1->unk10->unk30->unk24 | 0x400;
     arg1->unk10->unk30->unk30 = (s32) D_8017AF38 | 0x40000000;
-    arg1->unk10->unk30->unk4 = D_80248108;
+    arg1->unk10->unk30->unk4 = D_80248108__load;
     arg1->unk10->unk30->unk8 = 31.0f;
     arg1->unk10->unk30->unkC = 41.0f;
     arg1->unk10->unk30->unk4C = C(0xF32);

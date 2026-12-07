@@ -158,7 +158,7 @@ void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg
     arg1[4]->unk30->unk24 = 0x80300;
     arg1[4]->unk30->unk30 = sp38;
     func_800062F8(arg1[4], 0x80000600);
-    f = D_8025C5E8;
+    f = 0.200000003f;
     arg1[4]->unk30->unk18 = f;
     arg1[4]->unk30->unk1C = f;
     arg1[4]->unk30->unk20 = f;

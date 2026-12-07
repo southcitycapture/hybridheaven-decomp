@@ -1276,9 +1276,7 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
     (*arg1)->inner->y = D_801CCF68[arg0->unk90][1];
     (*arg1)->inner->z = D_801CCF68[arg0->unk90][2];
     arg1[index]->inner->sx = 0.1f;
-    do {} while (0);
-    (*arg1)->inner->sy = 0.1f;
-    (*arg1)->inner->sz = 0.1f;
+    do { (*arg1)->inner->sy = 0.1f; (*arg1)->inner->sz = 0.1f; } while (0);
     (*arg1)->inner->rotX = 0;
     func_80147250(*arg1, D_801CCF80[arg0->unk90][0], D_801CCF80[arg0->unk90][1], D_801CCF80[arg0->unk90][2], 255);
     func_801472C0(arg1[index], 0, 0, 0, 255);

@@ -32,7 +32,7 @@ void func_802417F0(struct func_802417F0_Arg0 *arg0, struct func_802417F0_Obj **a
     struct func_802417F0_Vec *temp_v1;
 
     if (arg0->unk92 != 0) {
-        temp_f0 = D_80256FA8;
+        temp_f0 = 0.001;
         arg0->unk92 = arg0->unk92 - 1;
         temp_v1 = (*arg1)->unk2C;
         temp_v1->unk18 = (f32) ((f64) temp_v1->unk18 - temp_f0);

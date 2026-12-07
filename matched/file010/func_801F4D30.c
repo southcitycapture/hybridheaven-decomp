@@ -189,12 +189,12 @@ void func_801F4D30(func_801F4D30_Struct *arg0, s32 arg1)
         arg0->callback = func_801F60D8;
         break;
     case 2:
-        *(f32 *)&D_8021AFE8.w2 = D_80218C94;
+        *(f32 *)&D_8021AFE8.w2 = 0.600000024f;
         arg0->field90 = 300;
         arg0->callback = func_801F60D8;
         break;
     case 3:
-        *(f32 *)&D_8021AFF8.w2 = D_80218C98;
+        *(f32 *)&D_8021AFF8.w2 = 0.800000012f;
         arg0->field90 = 300;
         arg0->callback = func_801F63E0;
         break;
@@ -220,7 +220,7 @@ void func_801F4D30(func_801F4D30_Struct *arg0, s32 arg1)
         arg0->callback = func_801F6534;
         break;
     case 9:
-        *(f32 *)&D_8021AFE8.w2 = D_80218C9C;
+        *(f32 *)&D_8021AFE8.w2 = 0.600000024f;
         arg0->field90 = 300;
         func_801F4284((func_801F4284_Struct *)arg0);
         arg0->callback = func_801F6534;

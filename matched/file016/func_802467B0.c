@@ -22,7 +22,7 @@ void func_802467B0(f32 arg0, f32 arg1, s32 arg2, s32 arg3) {
     s32 value;
 
     p = D_801BBCD8->inner;
-    value = (s32)(255.0f - func_8012FFDC(arg0, arg1, *(f32 *)&arg2, p->x, p->y, p->z) * D_8024F100);
+    value = (s32)(255.0f - func_8012FFDC(arg0, arg1, *(f32 *)&arg2, p->x, p->y, p->z) * 0.318749994f);
     if (value > 0) {
         func_800207A0((u16)arg3, value & 0xFF);
     }

@@ -33,7 +33,7 @@ void func_801D5208(func_801D5208_StructA *arg0, func_801D5208_StructC **arg1) {
     func_801CD878();
     i = 0;
     if (arg0->unk94 > 0) {
-        k = D_801E36A0;
+        k = 0.1;
         do {
             p = arg1[i]->unk30;
             i = (i + 1) & 0xFF;

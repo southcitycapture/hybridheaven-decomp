@@ -46,6 +46,11 @@ extern f64 D_80258A70;
     arg1[i]->p->c6 = ((u8 *)&D_801BBBF0)[0xF34]; \
     arg1[i]->p->c7 = ((u8 *)&D_801BBBF0)[0xF35];
 
+extern const f32 D_80258A5C__load_func_80244C10;
+extern const f32 D_80258A60__load_func_80244C10;
+extern const f32 D_80258A64__load_func_80244C10;
+extern const f32 D_80258A68__load_func_80244C10;
+extern const f64 D_80258A70__load_func_80244C10;
 void func_80244C10(func_80244C10_StructState *arg0, func_80244C10_StructObj **arg1) {
     func_80244C10_StructMsg msg;
     f32 scale;
@@ -57,7 +62,7 @@ void func_80244C10(func_80244C10_StructState *arg0, func_80244C10_StructObj **ar
             arg0->x = -300.0f;
             arg0->y = -125.0f;
             arg0->z = 378.0f;
-            arg0->scale = D_80258A5C;
+            arg0->scale = D_80258A5C__load_func_80244C10;
             msg = D_80164F40;
             msg.b = 0x80000C00;
             func_80005E44(arg0, &msg);
@@ -92,7 +97,7 @@ void func_80244C10(func_80244C10_StructState *arg0, func_80244C10_StructObj **ar
             SCALE(3)
             arg1[3]->p->x = -300.0f;
             arg1[3]->p->y = -125.0f;
-            arg1[3]->p->z = D_80258A60;
+            arg1[3]->p->z = D_80258A60__load_func_80244C10;
             arg1[3]->p->ry = 0;
             arg1[3]->p->flags |= 0x400;
             COLOR(3)
@@ -102,16 +107,16 @@ void func_80244C10(func_80244C10_StructState *arg0, func_80244C10_StructObj **ar
             SCALE(4)
             arg1[4]->p->x = -300.0f;
             arg1[4]->p->y = -125.0f;
-            arg1[4]->p->z = D_80258A64;
+            arg1[4]->p->z = D_80258A64__load_func_80244C10;
             arg1[4]->p->ry = 0;
             arg1[4]->p->flags |= 0x400;
             COLOR(4)
             func_8012C89C(arg0, 5, 0x2D4, 7);
-            scale = D_80258A68;
+            scale = D_80258A68__load_func_80244C10;
             arg1[5]->p->flags |= 0x100;
             arg1[5]->p->data = (void *)((u32)D_802529E0 | 0x40000000);
             arg1[5]->p->sx = scale;
-            arg1[5]->p->sy = (f64)arg0->scale * D_80258A70;
+            arg1[5]->p->sy = (f64)arg0->scale * D_80258A70__load_func_80244C10;
             arg1[5]->p->sz = scale;
             arg1[5]->p->x = arg0->x;
             arg1[5]->p->y = (f64)arg0->y + 9.5;

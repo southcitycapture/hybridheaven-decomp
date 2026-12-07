@@ -11,9 +11,9 @@ s32 func_801E9864(s32 arg0, s32 arg1) {
     f32 temp_a;
     f32 temp_b;
 
-    temp_a = D_80208888;
-    temp_b = D_8020888C;
-    if (func_8038BEF8(0.0f, 1.5f, -0.9f, 5.7f, D_80208890, D_80208894, D_80208898, D_8020889C, 0.0f, temp_a, temp_b, 0.0f, temp_a, temp_b) != 0) {
+    temp_a = 12.6000004f;
+    temp_b = 0.200000003f;
+    if (func_8038BEF8(0.0f, 1.5f, -0.9f, 5.7f, 47.2999992f, 6.5999999f, 5.4000001f, 46.7999992f, 0.0f, temp_a, temp_b, 0.0f, temp_a, temp_b) != 0) {
         return 4;
     }
     return 3;

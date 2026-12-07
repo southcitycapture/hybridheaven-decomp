@@ -31,7 +31,7 @@ s32 func_801E65AC(s32 arg0, s32 arg1) {
     VALS->z = -20.0f * ratio + 69.0f;
     if (func_801D7634(0x01B80047, 6) || func_801D7634(0x01B80047, 0x24)) {
         p = VALS;
-        func_8038D33C(p->x, p->y, *(s32 *)&p->z, 0x654, D_801E7948, 1.0f);
+        func_8038D33C(p->x, p->y, *(s32 *)&p->z, 0x654, 1.20000005f, 1.0f);
     }
     if (func_801C1088(4, 3, 0x4B)) {
         func_801C10D8(4, 3);

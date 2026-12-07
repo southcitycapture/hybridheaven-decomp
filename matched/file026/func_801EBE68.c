@@ -50,7 +50,7 @@ s32 func_801EBE68(s32 arg0, s32 arg1) {
 
     if (func_801C0B8C(0x07399E9A) != 0) {
         count = 0;
-        limit = D_801FC848;
+        limit = (364.6499938964844f);
         if (ITEMS[0]->unk30->unk4 > limit) {
             count = 1;
             ITEMS[0]->unk30->unk4 = 5120.0f;

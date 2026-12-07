@@ -34,11 +34,11 @@ void func_80245250(func_80245250_Struct *arg0, s32 arg1) {
     FF(0x1EC) = FF(0x1EC) + d;
     if ((func_800178E8() != 0) && (arg0->unk90 != 0)) {
         FF(0x1E8) = 11.5f;
-        FF(0x1EC) = D_80248704;
-        FF(0x1F0) = D_80248708;
-        FF(0x1F4) = D_8024870C;
-        FF(0x1F8) = D_80248710;
-        FF(0x1FC) = D_80248714;
+        FF(0x1EC) = 11.8999996f;
+        FF(0x1F0) = (-130.100006f);
+        FF(0x1F4) = 5.30000019f;
+        FF(0x1F8) = 17.6000004f;
+        FF(0x1FC) = (-140.699997f);
         func_800179B0(D_80247244);
         arg0->unk3C = 0;
         func_800058DC(arg0, (void (*)(void))func_8024541C);

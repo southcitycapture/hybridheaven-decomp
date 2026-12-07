@@ -58,7 +58,7 @@ void func_80207238(struct func_80207238_Struct2 *arg0, struct func_80207238_Stru
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    (*arg1)->unk30->unk18 = (f32)((f64)func_8012C6B4(0x32) / D_8021A808 + D_8021A810);
+    (*arg1)->unk30->unk18 = (f32)((f64)func_8012C6B4(0x32) / (1000.0) + (0.005));
     v1 = (*arg1)->unk30;
     v1->unk20 = v1->unk18;
     (*arg1)->unk30->unk1C = v1->unk18;

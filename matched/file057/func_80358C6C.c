@@ -133,7 +133,7 @@ void func_80358C6C(func_80358C6C_Arg *arg0, s32 arg1) {
     }
     func_80223B2C(arg0->unkC, &bounds, obj->unkC8, obj->unkD4);
     m = bounds.unkC < bounds.unk8 ? bounds.unk8 : bounds.unkC;
-    m = m * D_80389ED8;
+    m = m * 0.06;
     m = m + 1.0;
     if (obj->unkE == 0x11D) {
         if (fl->unk390 == 2 && fl->bf1 != 0) {

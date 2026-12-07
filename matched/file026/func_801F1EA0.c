@@ -30,16 +30,16 @@ s32 func_801F1EA0(s32 arg0, s32 arg1) {
     struct func_801F1EA0_Struct1 *p;
 
     if (func_801C0B8C(0x01BC07DF) != 0) {
-        func_8038BD50(5.0f, D_801FCE68, -20.7f);
-        D_8038BD88(-2.0f, D_801FCE6C, -1.2f);
+        func_8038BD50(5.0f, 13.8999996f, -20.7f);
+        D_8038BD88(-2.0f, 14.3999996f, -1.2f);
         return 9;
     }
     p = (struct func_801F1EA0_Struct1 *)base;
     p->unkE8->unk2C->unk30 = p->unkE8->unk2C->unk30;
-    p->unkE8->unk2C->unk34 = p->unkE8->unk2C->unk34 + D_801FCE70;
-    p->unkE8->unk2C->unk38 = p->unkE8->unk2C->unk38 + D_801FCE74;
-    p->unkE8->unk2C->unk3C = p->unkE8->unk2C->unk3C + D_801FCE78;
-    p->unkE8->unk2C->unk40 = p->unkE8->unk2C->unk40 + D_801FCE7C;
-    p->unkE8->unk2C->unk44 = p->unkE8->unk2C->unk44 + D_801FCE80;
+    p->unkE8->unk2C->unk34 = p->unkE8->unk2C->unk34 + 0.166666672f;
+    p->unkE8->unk2C->unk38 = p->unkE8->unk2C->unk38 + (-0.0250000004f);
+    p->unkE8->unk2C->unk3C = p->unkE8->unk2C->unk3C + (-0.0508333333f);
+    p->unkE8->unk2C->unk40 = p->unkE8->unk2C->unk40 + 0.0149999997f;
+    p->unkE8->unk2C->unk44 = p->unkE8->unk2C->unk44 + 0.00166666671f;
     return 8;
 }

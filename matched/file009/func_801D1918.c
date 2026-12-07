@@ -52,7 +52,7 @@ void func_801D1918(func_801D1918_Struct *arg0, func_801CEB64_StructOuter **arg1)
     v = D_801CD500(arg0->unk7B, arg0->unk7F, r);
     i = 0;
     if (arg0->unk94 > 0) {
-        k = D_801E3608;
+        k = 0.8;
         do {
             p = arg1[i]->unk30;
             i = (i + 1) & 0xFF;

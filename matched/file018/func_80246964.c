@@ -90,7 +90,7 @@ void func_80246964(func_80246964_Struct *arg0, s32 arg1) {
                 effect.y = arg0->unk24->unk2C->unk8;
                 effect.z = *(s32 *)((u8 *)arg0->unk24->unk2C + 0xC);
                 effect.effectId = 0x66A;
-                func_80127430(effect.x, effect.y, effect.z, effect.effectId, D_8025C5B0, 1.0f);
+                func_80127430(effect.x, effect.y, effect.z, effect.effectId, 1.79999995f, 1.0f);
                 func_800058DC(arg0, func_80246AA8);
             }
             func_8012A94C(arg0, 0x40);

@@ -21,7 +21,7 @@ s32 func_801F1888(void) {
         o->unk48 = -func_8001EB64(sp3C.unkC) * sp3C.unk10;
         return 1;
     }
-    k = D_802187B8;
+    k = (0.95);
     o->unk40 = o->unk40 * k;
     o->unk48 = o->unk48 * k;
     return 0;

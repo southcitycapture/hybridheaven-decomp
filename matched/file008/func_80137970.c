@@ -50,8 +50,8 @@ void func_80137970(func_80137970_Struct *arg0, s32 arg1) {
             sp74 = func_8012C6B4(0x3E8) / 100.0;
             arg1 = sp72;
             func_80129FB8(func_8001EAD0(arg1) * sp74 + (f32)arg0->unk38->unk6 / 10.0, arg0->unk90 + (f32)arg0->unk38->unk8 / 10.0 + 4.0,
-                func_8001EB64(arg1) * sp74 + (f32)arg0->unk38->unkA / 10.0, 0.0f, D_8018DC88, 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4,
-                func_8012C6B4(0x46) / D_8018DC90 + D_8018DC98, 0xB, 0);
+                func_8001EB64(arg1) * sp74 + (f32)arg0->unk38->unkA / 10.0, 0.0f, (0.800000011920929f), 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4,
+                func_8012C6B4(0x46) / (1000.0) + (0.15), 0xB, 0);
         }
     }
 }

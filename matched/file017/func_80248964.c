@@ -19,7 +19,7 @@ void func_80248964(func_80248620_StructP *arg0, func_80248620_StructHold **arg1)
         func_80006214(arg0);
         arg0->unk90 = -20.0f;
         arg0->unk94 = -200.0f;
-        arg0->unk98 = D_8025CB60;
+        arg0->unk98 = (-463.0f);
         arg0->unk9C = 0x1000;
         func_8012C89C(arg0, 0, 0x30A, 0);
         (*arg1)->unk30->unk24 |= 0x400;

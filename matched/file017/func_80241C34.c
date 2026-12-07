@@ -119,7 +119,7 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
     arg1[0]->unk30->unk24 |= 0x400;
     arg1[0]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
     arg1[0]->unk30->unk4 = 0.0f;
-    arg1[0]->unk30->unk8 = D_8025C6BC;
+    arg1[0]->unk30->unk8 = (-2382.0f);
     arg1[0]->unk30->unkC = 0.0f;
     arg1[0]->unk30->unk4C = GB(0xF32);
     arg1[0]->unk30->unk4D = GB(0xF33);
@@ -130,7 +130,7 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
     arg1[1]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
     arg1[1]->unk30->unk24 |= 0x400;
     arg1[1]->unk30->unk4 = 0.0f;
-    arg1[1]->unk30->unk8 = D_8025C6C0;
+    arg1[1]->unk30->unk8 = (-2382.0f);
     arg1[1]->unk30->unkC = 0.0f;
     arg1[1]->unk30->unk4C = GB(0xF32);
     arg1[1]->unk30->unk4D = GB(0xF33);
@@ -141,7 +141,7 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
     arg1[2]->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
     arg1[2]->unk30->unk24 |= 0x400;
     arg1[2]->unk30->unk4 = 0.0f;
-    arg1[2]->unk30->unk8 = D_8025C6C4;
+    arg1[2]->unk30->unk8 = (-2382.0f);
     arg1[2]->unk30->unkC = 0.0f;
     arg1[2]->unk30->unk4C = GB(0xF32);
     arg1[2]->unk30->unk4D = GB(0xF33);
@@ -153,7 +153,7 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
     arg1[3]->unk30->unk24 |= 0x4000;
     arg1[3]->unk30->unk30 = (s32)D_802585E8 | 0x40000000;
     arg1[3]->unk30->unk4 = 0.0f;
-    arg1[3]->unk30->unk8 = D_8025C6C8;
+    arg1[3]->unk30->unk8 = (-2382.0f);
     arg1[3]->unk30->unkC = 0.0f;
     arg1[3]->unk30->unk4C = 0;
     arg1[3]->unk30->unk4D = 0;
@@ -165,7 +165,7 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
     arg1[4]->unk30->unk24 |= 0x4100;
     arg1[4]->unk30->unk30 = (s32)D_80258688 | 0x40000000;
     arg1[4]->unk30->unk4 = 0.0f;
-    arg1[4]->unk30->unk8 = D_8025C6CC;
+    arg1[4]->unk30->unk8 = (-2382.0f);
     arg1[4]->unk30->unkC = 0.0f;
     arg1[4]->unk30->unk48 = 0xFF;
     arg1[4]->unk30->unk49 = 0xFF;
@@ -180,7 +180,7 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
     arg1[5]->unk30->unk30 = (s32)D_8017AD28 | 0x40000000;
     arg1[5]->unk30->unk24 |= 0x400;
     arg1[5]->unk30->unk4 = 0.0f;
-    arg1[5]->unk30->unk8 = D_8025C6D0;
+    arg1[5]->unk30->unk8 = (-1582.0f);
     arg1[5]->unk30->unkC = 0.0f;
     arg1[5]->unk30->unk4C = GB(0xF32);
     arg1[5]->unk30->unk4D = GB(0xF33);
@@ -209,12 +209,12 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
     arg1[7]->unk22 = 0;
 
     D_8025DDA0 = 0.0f;
-    D_8025DDA4 = D_8025C6D4;
+    D_8025DDA4 = (-2382.0f);
     D_8025DDA8 = 0.0f;
     arg0->unk2C = 0xC00;
     arg0->unk74 = func_8012C97C(0x303, 2);
     CAM->unk4 = -76.0f;
-    CAM->unk8 = D_8025C6D8;
+    CAM->unk8 = (-2382.0f);
     CAM->unkC = 0.0f;
     CAM->unk12 = 0x800;
     arg0->unk3C = 0;
@@ -222,7 +222,7 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
     arg0->unk98 = 0;
     func_801C3B2C(2);
     func_801C3B10(1);
-    func_8011AAF4(D_8025C324, 0x214, arg0, 0, 1, 0.0f, -65.0f, D_8025C6DC, 15.0f, 0.0f, -76.0f, D_8025C6E0, 0.0f, 0.0f, 35.0f, -1, -1);
+    func_8011AAF4(D_8025C324, 0x214, arg0, 0, 1, 0.0f, -65.0f, (-2361.0f), 15.0f, 0.0f, -76.0f, (-2370.0f), 0.0f, 0.0f, 35.0f, -1, -1);
     func_802441AC();
     func_801FBB30();
     func_80020718(0x194);

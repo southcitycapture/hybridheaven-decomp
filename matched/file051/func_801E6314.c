@@ -26,7 +26,7 @@ s32 func_801E6314(s32 arg0, s32 arg1) {
     }
     if ((func_801D7634(0x01B80047, 6) != 0) || (func_801D7634(0x01B80047, 0x24) != 0)) {
         temp_v0 = *(func_801E6314_Vec **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)((u8 *)func_801DAAF0[9] + 8) + 8) + 8) + 8) + 0x24) + 0x2C);
-        func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x654, D_801E7934, 1.0f);
+        func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x654, 1.20000005f, 1.0f);
     }
     return 0x10;
 }

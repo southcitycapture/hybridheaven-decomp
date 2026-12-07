@@ -19,11 +19,11 @@ void func_80243E48(void *arg0, void *argp) {
     s32 r;
 
     p = arg1->unk14->unk30;
-    p->unk8 = (f32)((f64)p->unk8 - D_8025C788);
+    p->unk8 = (f32)((f64)p->unk8 - 23.533333333333335);
     p = arg1->unk14->unk30;
     fv = p->unk8;
-    if ((f64)fv < D_8025C790) {
-        p->unk8 = D_8025C798;
+    if ((f64)fv < (-2782.0)) {
+        p->unk8 = (-1582.0f);
         p = arg1->unk14->unk30;
         fv = p->unk8;
     }

@@ -72,7 +72,7 @@ void func_80208E30(struct func_80208E30_Arg0 *arg0, struct func_80208E30_Outer *
     func_80005E44(arg0, &sp28);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 0xE4, 0);
-    temp_f0 = D_8021A874;
+    temp_f0 = (0.009999999776482582f);
     (*arg1)->unk30->unk24 = (s32) ((*arg1)->unk30->unk24 | 0x400);
     (*arg1)->unk30->unk30 = (s32) ((s32) D_8017AF90 | 0x40000000);
     (*arg1)->unk30->unk4 = arg0->unk94;

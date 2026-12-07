@@ -30,9 +30,9 @@ s32 func_801ED6E4(s32 arg0, s32 arg1) {
 
     temp_v0 = ((func_801ED6E4_Node *)D_801DAB14)->unk8->unk8->unk8->unk24;
     if (temp_v0 != NULL) {
-        temp_v0->unk2C->unk4 = D_801F4ACC;
-        ((func_801ED6E4_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk8 = D_801F4AD0;
-        ((func_801ED6E4_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = D_801F4AD4;
+        temp_v0->unk2C->unk4 = (0.8345999717712402f);
+        ((func_801ED6E4_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk8 = (12.300000190734863f);
+        ((func_801ED6E4_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = (-58.36000061035156f);
         ((func_801ED6E4_Node *)D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0;
         func_801CC470(2, 0x0320004B, 0, 1, 1.0f);
         return 2;

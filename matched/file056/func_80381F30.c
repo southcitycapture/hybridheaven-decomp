@@ -26,7 +26,7 @@ void func_80381F30(struct func_80381F30_Arg0 *arg0, struct func_803813A8_StructO
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    t = (f64)func_8012C6B4(0x3C) / D_80389B08 + D_80389B10;
+    t = (f64)func_8012C6B4(0x3C) / (1000.0) + (0.05);
     (*arg1)->unk30->unk20 = t;
     (*arg1)->unk30->unk1C = t;
     (*arg1)->unk30->unk18 = t;

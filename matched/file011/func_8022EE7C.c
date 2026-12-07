@@ -48,7 +48,7 @@ void func_8022EE7C(s32 arg0, struct func_8022EE7C_Struct *arg1) {
         } else {
             a = t;
         }
-        v = (u32)((((f64)a * 1.5) + 1.0) * (f64)v / D_8023FAE0);
+        v = (u32)((((f64)a * 1.5) + 1.0) * (f64)v / 255.0);
         if (dst->unk2DB != 0) {
             v = (u32)((f64)(v / 2) + 0.5);
         }

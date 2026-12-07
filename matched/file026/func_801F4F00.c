@@ -38,7 +38,7 @@ s32 func_801F4F00(s32 arg0, s32 arg1) {
             t = D_801FB87C;
             t += D_801FB870;
             *p = t;
-            if (D_801FD2DC < t) {
+            if (6.28318548f < t) {
                 *p = 0.0f;
             }
             r = 0x32;
@@ -51,8 +51,8 @@ s32 func_801F4F00(s32 arg0, s32 arg1) {
             func_801CCE88(0, 0, 0, 0xFE);
             func_801CCEC8(0, 0x14, sp1C, sp1B);
             func_801CCE88(1, 0, 0, 0xFE);
-            sp1C = (s8)(s32)(func_80032720(D_801FB87C + D_801FD2E0) * 80.0f);
-            func_801CCEC8(1, 0x14, sp1C, (s8)(s32)(func_80029280(D_801FB87C + D_801FD2E4) * 80.0f));
+            sp1C = (s8)(s32)(func_80032720(D_801FB87C + 3.14159274f) * 80.0f);
+            func_801CCEC8(1, 0x14, sp1C, (s8)(s32)(func_80029280(D_801FB87C + 3.14159274f) * 80.0f));
         }
     }
     return 8;

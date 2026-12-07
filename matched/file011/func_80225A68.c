@@ -21,7 +21,7 @@ u8 func_80225A68(struct func_80225A68_Arg *arg0) {
         return 3;
     }
     if (s->unk68 < s->unk6C) {
-        return (u32)(s->unk6C + D_8023EFE0);
+        return (u32)(s->unk6C + 0.9);
     }
-    return (u32)(s->unk68 + D_8023EFE8);
+    return (u32)(s->unk68 + 0.9);
 }

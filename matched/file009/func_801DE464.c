@@ -43,7 +43,7 @@ void func_801DE464(s32 arg0, s32 arg1, s32 arg2) {
             *(u16 *)arg1 = *(u16 *)(D_801E177C + ((temp_a1 * 0xC) + (temp_v0_2 * 2)));
         }
         if (*(s32 *)arg0 == 0x01900220 || *(s32 *)arg0 == 0x019001E6) {
-            *(f32 *)arg2 = D_801E3F2C;
+            *(f32 *)arg2 = 0.300000012f;
         }
         return;
     }

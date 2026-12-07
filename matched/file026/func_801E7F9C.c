@@ -5,6 +5,8 @@ extern s32 D_801FB394;
 extern f32 D_801FC314;
 extern f32 D_801FC318;
 
+extern const f32 D_801FC314__load_func_801E7F9C;
+extern const f32 D_801FC318__load_func_801E7F9C;
 s32 func_801E7F9C(s32 arg0, s32 arg1) {
     struct func_801E7ECC_Struct3 *s;
 
@@ -16,8 +18,8 @@ s32 func_801E7F9C(s32 arg0, s32 arg1) {
     s = D_801BBBF0.unkE8->unk2C;
     s->unk30 = s->unk30 + 0.09375f;
     s = D_801BBBF0.unkE8->unk2C;
-    s->unk34 = s->unk34 + D_801FC314;
+    s->unk34 = s->unk34 + D_801FC314__load_func_801E7F9C;
     s = D_801BBBF0.unkE8->unk2C;
-    s->unk38 = s->unk38 + D_801FC318;
+    s->unk38 = s->unk38 + D_801FC318__load_func_801E7F9C;
     return 0xC;
 }

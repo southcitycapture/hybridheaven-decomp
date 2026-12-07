@@ -1,2 +1,3 @@
 #include "common.h"
-void func_801FC47C(void) {}
+void func_801FC47C(void) {
+}

@@ -346,60 +346,50 @@ extern s32 func_80017064(u16);
 
 u16 func_80125808(u16 arg0)
 {
-  u16 *p = &arg0;
-  if (D_800892B0.unk42A0 != 0)
-  {
-    if (arg0 == 0)
-    {
-      return 1;
-    }
-    if (arg0 >= 0x271)
-    {
-      return 0;
-    }
-    if (D_800892B0.unk42C0 == 0)
-    {
-      if (func_80017064(arg0) != (-1))
-      {
-        return 2;
-      }
-      D_800892B0.unk42A8 = 0;
-      D_800892B0.unk42C0 = 1;
-    }
-    if (D_800892B0.unk42C0 == 1)
-    {
-      if ((*(((u8 *) (&D_800892B0)) + 0x42FF)) != 0)
-      {
-        D_800892B0.unk42C4 = func_800044FC(arg0);
-      }
-      else
-      {
-        D_800892B0.unk42C4 = func_80004560(arg0);
-      }
-      if (D_800892B0.unk42C4 == 0)
-      {
+    u16 *id = &arg0;
+
+    if (D_800892B0.unk42A0 != 0) {
+        if (*id == 0) {
+            return 1;
+        }
+        if (*id >= 0x271) {
+            return 0;
+        }
+        if (D_800892B0.unk42C0 == 0) {
+            if (func_80017064(*id) != -1) {
+                return 2;
+            }
+            D_800892B0.unk42A8 = 0;
+            D_800892B0.unk42C0 = 1;
+        }
+        if (D_800892B0.unk42C0 == 1) {
+            if (*((u8 *) &D_800892B0 + 0x42FF) != 0) {
+                D_800892B0.unk42C4 = func_800044FC(*id);
+            } else {
+                D_800892B0.unk42C4 = func_80004560(*id);
+            }
+            if (D_800892B0.unk42C4 == 0) {
+                return 0;
+            }
+            D_800892B0.unk42C0 = 2;
+        }
+        if (func_80004BB0(*id, D_800892B0.unk42C4) != 0) {
+            D_800892B0.unk42C0 = 0;
+            return 1;
+        }
         return 0;
-      }
-      D_800892B0.unk42C0 = 2;
     }
-    if (func_80004BB0(arg0, D_800892B0.unk42C4) != 0)
-    {
-      D_800892B0.unk42C0 = 0;
-      return 1;
+    if (func_80017064(*id) == -1) {
+        switch (*id) {
+            case 0:
+                break;
+            default:
+                D_800892B0.unk42C4 = func_800045E8(*id);
+                func_80004ADC(*id, D_800892B0.unk42C4);
+                return 1;
+        }
     }
-    return 0;
-  }
-  if (func_80017064(arg0) == (-1))
-  {
-    if (arg0 != 0)
-    {
- do { } while (0);
-      D_800892B0.unk42C4 = func_800045E8(*p);
-      func_80004ADC(*p, D_800892B0.unk42C4);
-      return 1;
-    }
-  }
-  return 2;
+    return 2;
 }
 
 #define D_80037744 D_80037744__func_80125968
@@ -2027,6 +2017,7 @@ extern u8 D_8023C250[];
 extern s32 D_801BBCCC;
 extern func_801270C0_StructMid *D_801BBCD8;
 
+extern s32 func_800058DC();
 s32 func_801270C0(func_801270C0_StructObj *arg0) {
 
     func_801FBB20();
@@ -2077,6 +2068,7 @@ extern void func_801C4A5C(void *, s32);
 #define func_80127374 func_80127374__decl1359
 extern u8 func_80127374[];
 
+extern s32 func_800058DC();
 s32 func_801271E4(void *arg0) {
     if (G->unk4 == 0x21) {
         func_8011AAF4(D_8018C79C, 0x69A, arg0, 0, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);
@@ -2237,12 +2229,51 @@ extern f64 D_8018CB08;
 extern f64 D_8018CB10;
 extern f64 D_8018CB18;
 
+#undef D_8018CB00
+#undef D_8018CB08
+#undef D_8018CB10
+#undef D_8018CB18
+#undef D_801BBCD8
+#undef func_8001EAD0
+#undef func_8001EF38
+#undef func_800207D0
+#undef func_8002FC20
+#undef func_801270C0_StructMid
+#undef func_801270C0_StructPos
+#define D_8018CB00 D_8018CB00__func_80127430_e14fb047
+#define D_8018CB08 D_8018CB08__func_80127430_e14fb047
+#define D_8018CB10 D_8018CB10__func_80127430_e14fb047
+#define D_8018CB18 D_8018CB18__func_80127430_e14fb047
+#define D_801BBCD8 D_801BBCD8__func_80127430_e14fb047
+#define func_8001EAD0 func_8001EAD0__func_80127430_e14fb047
+#define func_8001EF38 func_8001EF38__func_80127430_e14fb047
+#define func_800207D0 func_800207D0__func_80127430_e14fb047
+#define func_8002FC20 func_8002FC20__func_80127430_e14fb047
+#define func_801270C0_StructMid func_801270C0_StructMid__func_80127430_e14fb047
+#define func_801270C0_StructPos func_801270C0_StructPos__func_80127430_e14fb047
+typedef struct func_801270C0_StructPos {
+    u8 pad[0x30];
+    f32 unk30, unk34, unk38, unk3C, unk40, unk44;
+} func_801270C0_StructPos;
+typedef struct func_801270C0_StructMid {
+    u8 pad[0x2C];
+    func_801270C0_StructPos *unk2C;
+} func_801270C0_StructMid;
+extern func_801270C0_StructMid *D_801BBCD8;
+extern f32 func_8001EAD0(s32);
+extern s16 func_8001EF38(f32, f32);
+extern void func_800207D0(u16, s32, s32);
+extern f32 func_8002FC20(f32);
+extern f64 D_8018CB00;
+extern f64 D_8018CB08;
+extern f64 D_8018CB10;
+extern f64 D_8018CB18;
+
 s32 func_80127430(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
-    s16 t;
-    s16 firstAngle;
+    s16 other;
+    s16 angle;
     f32 d;
     f32 m;
-    s16 u;
     f32 dx, dy, dz;
     u32 v;
     func_801270C0_StructPos *p;
@@ -2267,19 +2298,40 @@ s32 func_80127430(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
             m = 255.0f;
         }
         p = D_801BBCD8->unk2C;
-        firstAngle = func_8001EF38(arg2 - p->unk38, arg0 - p->unk30);
+        angle = func_8001EF38(arg2 - p->unk38, arg0 - p->unk30);
         p = D_801BBCD8->unk2C;
-        do {} while (0);
-        u = firstAngle - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30);
-        if (u & 0x1000) {
-            t = (u & 0x1FFF) - 0x2000;
+        other = func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30);
+        if ((s16)(angle - other) & 0x1000) {
+            angle = ((s16)(angle - other) & 0x1FFF) - 0x2000;
         } else {
-            t = u & 0x1FFF;
+            angle = (s16)(angle - other) & 0x1FFF;
         }
-        func_800207D0(arg3, (u32)((f64)func_8001EAD0(t) * D_8018CB18 + 64.0) & 0xFF, (s32)m & 0xFF);
+        func_800207D0(arg3, (u32)((f64)func_8001EAD0(angle) * D_8018CB18 + 64.0) & 0xFF, (s32)m & 0xFF);
     }
     return 1;
 }
+#undef D_8018CB00
+#undef D_8018CB08
+#undef D_8018CB10
+#undef D_8018CB18
+#undef D_801BBCD8
+#undef func_8001EAD0
+#undef func_8001EF38
+#undef func_800207D0
+#undef func_8002FC20
+#undef func_801270C0_StructMid
+#undef func_801270C0_StructPos
+#define D_8018CB00 D_8018CB00__func_80127430
+#define D_8018CB08 D_8018CB08__func_80127430
+#define D_8018CB10 D_8018CB10__func_80127430
+#define D_8018CB18 D_8018CB18__func_80127430
+#define D_801BBCD8 D_801BBCD8__func_80127430
+#define func_8001EAD0 func_8001EAD0__func_80127430
+#define func_8001EF38 func_8001EF38__func_80127430
+#define func_800207D0 func_800207D0__func_80127430
+#define func_8002FC20 func_8002FC20__func_80127430
+#define func_801270C0_StructMid func_801270C0_StructMid__func_80127430
+#define func_801270C0_StructPos func_801270C0_StructPos__func_80127430
 #undef D_8018CB00
 #undef D_8018CB08
 #undef D_8018CB10

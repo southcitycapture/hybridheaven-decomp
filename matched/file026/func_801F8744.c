@@ -13,9 +13,9 @@ s32 func_801F8744(s32 arg0, s32 arg1) {
 
     hdr = (struct func_801F8744_Hdr *)func_801BF6B0(0);
     if (hdr->unkC >= 0x14) {
-        D_801DAB14->unk8->unk24->unk2C->unk4 = D_801FD3CC;
+        D_801DAB14->unk8->unk24->unk2C->unk4 = (-14.3000002f);
         D_801DAB14->unk8->unk24->unk2C->unk8 = 19.0f;
-        D_801DAB14->unk8->unk24->unk2C->unkC = D_801FD3D0;
+        D_801DAB14->unk8->unk24->unk2C->unkC = 17.7999992f;
         D_801DAB14->unk8->unk24->unk2C->unk12 = 0x1000;
         func_801CC470(0, 0x02A80012, 0, 0x1000, 6.0f);
         return 0x17;

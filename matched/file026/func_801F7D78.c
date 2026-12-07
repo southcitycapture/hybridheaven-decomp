@@ -35,7 +35,7 @@ s32 func_801F7D78(s32 arg0, s32 arg1)
     base += 0x24;
     (*((struct func_801F7D78_Struct0 **) base))->unk8->unk24->unk2C->unk4 = 6.5f;
     (*((struct func_801F7D78_Struct0 **) base))->unk8->unk24->unk2C->unk8 = 0.0f;
-    (*((struct func_801F7D78_Struct0 **) base))->unk8->unk24->unk2C->unkC = D_801FD3B0;
+    (*((struct func_801F7D78_Struct0 **) base))->unk8->unk24->unk2C->unkC = 1.79999995f;
     (*((struct func_801F7D78_Struct0 **) base))->unk8->unk24->unk2C->unk12 = 0x1800;
     func_801CC470(0, 0x01B8000B, 0, 0x1000, 2.0f);
     return 8;

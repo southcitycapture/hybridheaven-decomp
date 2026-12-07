@@ -96,7 +96,7 @@ s32 func_8020FB98(func_8020FB98_Struct *arg0, func_8020FB98_Outer **arg1) {
         arg1[1]->unk30->unk4A = (u32)(func_8001EAD0(ang) * 127.0f + 128.0f);
     }
     if (arg0->unk90 != 7 && arg0->unk90 != 0 && !(arg0->unkAC & 2)) {
-        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, arg0->unk98 - D_8021AC38, arg0->unk9C) != 0) {
+        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, arg0->unk98 - (0.6), arg0->unk9C) != 0) {
             if (arg0->unk44 <= -2.0) {
                 func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x1FE);
                 func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x1F);
@@ -104,7 +104,7 @@ s32 func_8020FB98(func_8020FB98_Struct *arg0, func_8020FB98_Outer **arg1) {
             arg0->unk98 = D_801BBF74;
             arg0->unk44 = 0.0f;
         } else if (arg0->unk44 > -4.0) {
-            arg0->unk44 -= D_8021AC40;
+            arg0->unk44 -= (0.15);
         }
         if (arg0->unk98 < -1000.0f) {
             arg1[0]->unk22 = 0;

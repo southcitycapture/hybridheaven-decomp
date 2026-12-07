@@ -43,7 +43,7 @@ int func_8015032C(float x, float y, float z, struct func_8015032C_Struct_Result 
     struct func_8015032C_Struct_Point *point;
 
     found = 0;
-    best = D_801906E8;
+    best = 1000000000.0f;
     bestIndex = 0;
     for (i = 0; i < ((struct func_8015032C_Struct_Scene *)D_801BBBF0)->count; i++) {
         object = ((struct func_8015032C_Struct_Scene *)D_801BBBF0)->objects[i];

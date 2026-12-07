@@ -69,7 +69,7 @@ void func_80241D64(struct func_80241D64_Struct *arg0, s32 arg1) {
     }
     if (arg0->unk9C < 2) {
         if (!(sp58 % 2)) {
-            func_80129FB8(arg0->unk24->unk30->unk4, arg0->unk24->unk30->unk8, arg0->unk24->unk30->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x80, 0, 0x40, 0, 0, 0x50, -2, (f32)(((f64)func_8012C6B4(0x28) / D_8024A598) + D_8024A5A0), 0, 0);
+            func_80129FB8(arg0->unk24->unk30->unk4, arg0->unk24->unk30->unk8, arg0->unk24->unk30->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x80, 0, 0x40, 0, 0, 0x50, -2, (f32)(((f64)func_8012C6B4(0x28) / 1000.0) + 0.15), 0, 0);
         }
         func_80380F94(arg0->unk24->unk30->unk4, arg0->unk24->unk30->unk8, arg0->unk24->unk30->unkC, 0.0f, 0.0f, 0.0f, 0xE);
     }
@@ -78,14 +78,14 @@ void func_80241D64(struct func_80241D64_Struct *arg0, s32 arg1) {
     } else {
         arg0->unk24->unk30->unk10 = -0x800;
     }
-    if ((f64)arg0->unk24->unk30->unk8 <= D_8024A5A8) {
+    if ((f64)arg0->unk24->unk30->unk8 <= 1.2) {
         u16 t = *(u16 *)(D_802483E8 + arg0->unk9C * 2);
         if (t != 0) {
             arg0->unk9C = arg0->unk9C + 1;
             func_80020718(t);
         }
-        k = D_8024A5B0;
-        arg0->unk24->unk30->unk8 = D_8024A5B8;
+        k = 0.8;
+        arg0->unk24->unk30->unk8 = 1.20000005f;
         arg0->unk44 = (f32)((f64)-arg0->unk44 * 0.5);
         arg0->unk40 = (f32)((f64)arg0->unk40 * k);
         arg0->unk48 = (f32)((f64)arg0->unk48 * k);

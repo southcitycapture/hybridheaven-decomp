@@ -96,7 +96,7 @@ void func_80245F84(func_80245F84_Struct *arg0, s32 arg1) {
             }
             if (arg0->unk30 & 0x50) {
                 sp8C->unk78 = 1;
-                func_80127430(N->unk4, N->unk8, *(s32 *)&N->unkC, 0x337, D_8025C5A4, 1.0f);
+                func_80127430(N->unk4, N->unk8, *(s32 *)&N->unkC, 0x337, 1.20000005f, 1.0f);
                 func_801300B0(2.0f, 0, 0x1E, 0.7f, 5.0f);
                 func_800058DC(arg0, func_802472C8);
                 return;

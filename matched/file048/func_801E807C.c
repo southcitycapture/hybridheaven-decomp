@@ -26,10 +26,10 @@ s32 func_801E807C(s32 arg0, s32 arg1) {
     f32 t;
     func_801E807C_Struct3 *c;
 
-    t = (f32)(func_80034C24(func_801C0F18(4, 0)) / D_801EA578) / D_801EA570;
-    k = D_801EA570;
-    func_801E807C_CHAIN->a = t * D_801EA580 + D_801EA584;
-    func_801E807C_CHAIN->c = t * D_801EA588 + D_801EA58C;
+    t = (f32)(func_80034C24(func_801C0F18(4, 0)) / 1000000.0) / 4.4000001f;
+    k = 4.4000001f;
+    func_801E807C_CHAIN->a = t * (-2.9000001f) + 7.4000001f;
+    func_801E807C_CHAIN->c = t * (-42.6999969f) + 128.5f;
     if (func_801C0DE4(4, 0, k) != 0) {
         func_801C0EB0(4, 0);
         func_801CC4D8(0, 0x0348007A, 0, 0, 5.0f);
@@ -37,7 +37,7 @@ s32 func_801E807C(s32 arg0, s32 arg1) {
     }
     if (func_801CE2D0(0x01B8001B, 0xC) != 0 || func_801CE2D0(0x01B8001B, 0x1E) != 0) {
         c = func_801E807C_CHAIN;
-        func_8038D33C(c->a, c->b, *(s32 *)&c->c, 0x67C, D_801EA590, 1.0f);
+        func_8038D33C(c->a, c->b, *(s32 *)&c->c, 0x67C, 1.20000005f, 1.0f);
     }
     return 5;
 }

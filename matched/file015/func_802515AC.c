@@ -31,6 +31,6 @@ void func_802515AC(struct func_802515AC_Struct *arg0) {
         sp28 = func_8012C6B4(0x8C);
         temp_v0 = func_8012C6B4(0x8C);
         temp_v1 = ((struct func_802515AC_Root *) D_8025A2F4)->unk24->unk2C;
-        func_80380F94((f32) (((f64) (sp28 - 0x46) / 10.0) + (f64) temp_v1->unk4), temp_v1->unk8, (f32) (((f64) (temp_v0 - 0x46) / 10.0) + (f64) temp_v1->unkC), 0.0f, D_8025A1FC, 0.0f, 3);
+        func_80380F94((f32) (((f64) (sp28 - 0x46) / 10.0) + (f64) temp_v1->unk4), temp_v1->unk8, (f32) (((f64) (temp_v0 - 0x46) / 10.0) + (f64) temp_v1->unkC), 0.0f, 0.200000003f, 0.0f, 3);
     }
 }

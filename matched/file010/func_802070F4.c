@@ -51,7 +51,7 @@ void func_802070F4(void *arg0, struct func_802070F4_Outer **arg1) {
     func_8012C89C(arg0, 0, 0xDA, 0);
     (*arg1)->unk30->unk24 = 0x13;
     (*arg1)->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
-    (*arg1)->unk30->unk20 = D_8021A804;
+    (*arg1)->unk30->unk20 = (0.009999999776482582f);
     temp_v0 = (*arg1)->unk30;
     temp_fv0 = temp_v0->unk20;
     temp_v0->unk1C = temp_fv0;

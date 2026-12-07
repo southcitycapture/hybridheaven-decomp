@@ -72,7 +72,7 @@ void func_8024786C(func_8024786C_Struct *arg0, s32 arg1) {
             arg0->unk2C = arg0->unk2C & ~0x60;
         }
         func_8013A334(sp60, arg1, sp6C, 6);
-        func_8011AAF4(D_8025C300, 0x4F5, arg0, 0, 1, 4.0f, -112.0f, 217.0f, D_8025C5C8, 4294967296.0f, sp60[0], sp60[1], sp60[2], 0.0f, 35.0f, -1, -1);
+        func_8011AAF4(D_8025C300, 0x4F5, arg0, 0, 1, 4.0f, -112.0f, 217.0f, 375.0f, 4294967296.0f, sp60[0], sp60[1], sp60[2], 0.0f, 35.0f, -1, -1);
         func_80010550(arg1, sp6C);
         v = arg0->unk90;
         arg0->unk90 = v - 1;

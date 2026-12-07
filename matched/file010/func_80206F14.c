@@ -68,7 +68,7 @@ void func_80206F14(struct func_80206F14_Arg0 *arg0, struct func_80206F14_Outer *
     func_8012C89C(arg0, 0, 0xD4, 0);
     (*arg1)->unk30->unk30 = (s32)D_80217A00;
     (*arg1)->unk30->unk24 |= 0x300;
-    (*arg1)->unk30->unk20 = D_8021A800;
+    (*arg1)->unk30->unk20 = (0.009999999776482582f);
     temp = (*arg1)->unk30->unk20;
     (*arg1)->unk30->unk1C = temp;
     (*arg1)->unk30->unk18 = temp;

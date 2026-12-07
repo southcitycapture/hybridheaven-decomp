@@ -47,7 +47,7 @@ void func_8024CDE8();
 #define func_8024CBB0_G ((func_8024CBB0_Struct *)&D_801BBBF0)
 
 void func_8024CBB0(func_8024CBB0_Arg *arg0, s32 arg1) {
-    func_8011AAF4(D_802595F8, 0x2AC, arg0, 0, 2, D_802597AC, D_802597B0, D_802597B4, D_802597B8, D_802597BC, D_802597C0, D_802597C4, D_802597C8, 0.0f, 35.0f, -1, -1);
+    func_8011AAF4(D_802595F8, 0x2AC, arg0, 0, 2, 0.0242666658f, (-774.900024f), 17.6000004f, (-6.5999999f), 0.0497500002f, (-759.799988f), 15.3999996f, (-6.0999999f), 0.0f, 35.0f, -1, -1);
     if (arg0->unk90++ >= 30) {
         func_8024CBB0_G->unkF20 = 0x75;
         func_8024CBB0_G->unkF21 = 0x6C;
@@ -58,13 +58,13 @@ void func_8024CBB0(func_8024CBB0_Arg *arg0, s32 arg1) {
         func_8024CBB0_G->unkF26 = 0;
         func_8024CBB0_G->unkF27 = 0x40;
         func_8024CBB0_G->unkF28 = 0;
-        func_8024CBB0_G->unk1E8 = D_802597CC;
-        func_8024CBB0_G->unk1EC = D_802597D0;
-        func_8024CBB0_G->unk1F0 = D_802597D4;
-        func_8024CBB0_G->unk1F4 = D_802597D8;
-        func_8024CBB0_G->unk1F8 = D_802597DC;
-        func_8024CBB0_G->unk1FC = D_802597E0;
-        func_8011AAF4(D_80259644, 0x2C7, arg0, 0, 1, 0.0f, func_8024CBB0_G->unk1E8, func_8024CBB0_G->unk1EC, func_8024CBB0_G->unk1F0, 0.0f, func_8024CBB0_G->unk1F4, func_8024CBB0_G->unk1F8, func_8024CBB0_G->unk1FC, 0.0f, D_802597E4, -1, -1);
+        func_8024CBB0_G->unk1E8 = 59.2000008f;
+        func_8024CBB0_G->unk1EC = (-116.599998f);
+        func_8024CBB0_G->unk1F0 = (-552.5f);
+        func_8024CBB0_G->unk1F4 = 39.0999985f;
+        func_8024CBB0_G->unk1F8 = (-114.699997f);
+        func_8024CBB0_G->unk1FC = (-554.900024f);
+        func_8011AAF4(D_80259644, 0x2C7, arg0, 0, 1, 0.0f, func_8024CBB0_G->unk1E8, func_8024CBB0_G->unk1EC, func_8024CBB0_G->unk1F0, 0.0f, func_8024CBB0_G->unk1F4, func_8024CBB0_G->unk1F8, func_8024CBB0_G->unk1FC, 0.0f, 20.2590008f, -1, -1);
         D_80089354 = 0;
         func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 8, 0, 2, 0);
         arg0->unk90 = 0;

@@ -31,7 +31,7 @@ s32 func_801F8D0C(s32 arg0, s32 arg1) {
         pp += 0;
         (*pp)->unk8->unk8->unk24->unk2C->unk4 = 0.0f;
         (*pp)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        (*pp)->unk8->unk8->unk24->unk2C->unkC = D_801FD3F4;
+        (*pp)->unk8->unk8->unk24->unk2C->unkC = (-1.29999995f);
         (*pp)->unk8->unk8->unk24->unk2C->unk12 = 0x1800;
         func_801CC470(1, 0x01B80023, 0, 0x1100, 3.0f);
         return 4;

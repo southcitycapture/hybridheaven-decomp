@@ -20,9 +20,13 @@ extern f32 D_802481DC;
 extern f32 D_802481E0;
 extern f32 D_802481E4;
 
+extern const f32 D_802481D8__load_func_80241A88;
+extern const f32 D_802481DC__load_func_80241A88;
+extern const f32 D_802481E0__load_func_80241A88;
+extern const f32 D_802481E4__load_func_80241A88;
 void func_80241A88(void *arg0, s32 arg1) {
     if (func_800178E8() != 0) {
-        func_8011AAF4(D_802476B8, 0x39D, arg0, 0, 1, 0.0f, D_802481D8, 7.5f, D_802481DC, 0.0f, 0.5f, D_802481E0, D_802481E4, 0.0f, 35.0f, -1, -1);
+        func_8011AAF4(D_802476B8, 0x39D, arg0, 0, 1, 0.0f, (D_802481D8__load_func_80241A88), 7.5f, D_802481DC__load_func_80241A88, 0.0f, 0.5f, D_802481E0__load_func_80241A88, D_802481E4__load_func_80241A88, 0.0f, 35.0f, -1, -1);
         func_800179B0(D_80246E10);
         func_8015122C(D_80248804, D_802468F4, 5);
         func_801512CC(D_80248804, 1.0f, 0.0f, 17.0f);

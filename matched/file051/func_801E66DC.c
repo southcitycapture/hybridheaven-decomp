@@ -10,7 +10,7 @@ s32 func_801E66DC(s32 arg0, s32 arg1) {
 
     if ((((s32 *) func_801BF6B0(6))[3] < 8) && ((func_801D7634(0x01B80047, 6) != 0) || (func_801D7634(0x01B80047, 0x24) != 0))) {
         temp_v0 = ((void **) ((void **) ((void **) ((void **) ((void **) ((void **) func_801DAAF0[9])[2])[2])[2])[2])[9])[11];
-        func_8038D33C(((f32 *) temp_v0)[1], ((f32 *) temp_v0)[2], ((s32 *) temp_v0)[3], 0x654, D_801E794C, 1.0f);
+        func_8038D33C(((f32 *) temp_v0)[1], ((f32 *) temp_v0)[2], ((s32 *) temp_v0)[3], 0x654, 1.20000005f, 1.0f);
     }
     return 0x14;
 }

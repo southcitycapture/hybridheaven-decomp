@@ -18,8 +18,8 @@ s32 func_801EB2E8(s32 arg0, s32 arg1) {
     s8 height;
     s8 z;
 
-    D_801FD4B0 += D_801FC820;
-    if (D_801FC824 < D_801FD4B0) {
+    D_801FD4B0 += 0.130454034f;
+    if (6.28318548f < D_801FD4B0) {
         D_801FD4B0 = 0.0f;
     }
     func_801CCE0C(2);
@@ -30,7 +30,7 @@ s32 func_801EB2E8(s32 arg0, s32 arg1) {
     func_801CCE88(0, 0xBC, 0xBC, 0xBC);
     func_801CCEC8(0, x, height, z);
     func_801CCE88(1, 0xBC, 0xBC, 0xBC);
-    x = (s32) (func_80032720(D_801FD4B0 + D_801FC828) * 80.0f);
-    func_801CCEC8(1, x, height, (s8) (s32) (func_80029280(D_801FD4B0 + D_801FC82C) * 80.0f));
+    x = (s32) (func_80032720(D_801FD4B0 + 3.14159274f) * 80.0f);
+    func_801CCEC8(1, x, height, (s8) (s32) (func_80029280(D_801FD4B0 + 3.14159274f) * 80.0f));
     return 9;
 }

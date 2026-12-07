@@ -10,7 +10,7 @@ void func_80382280(struct func_803813A8_StructA *arg0, struct func_803813A8_Stru
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 2);
     func_8012D814(arg0, 0x4B1, 0, 1.0f, 1);
-    k = D_80389B1C;
+    k = 0.119999997f;
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80388E98 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;

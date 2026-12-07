@@ -41,7 +41,7 @@ void func_803675F8(func_803675F8_Struct *arg0, s32 arg1) {
     D_8038CC20.unk20 = arg0->unk3A;
     D_8038CC20.unk1C = arg0->unk40;
     D_8038CC20.unk14 = 0x15;
-    D_8038CC20.unk38 = D_8038AA10;
+    D_8038CC20.unk38 = (0.009999999776482582f);
     D_8038CC20.unk34 = D_8038CC20.unk38;
     D_8038CC20.unk30 = D_8038CC20.unk38;
     if (func_80005E44(arg0, D_803868FC) != 0) {

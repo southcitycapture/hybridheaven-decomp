@@ -55,7 +55,7 @@ s32 func_801EDD84(s32 arg0, s32 arg1)
     g = (struct func_801EDD84_StructObj **) &D_801DAB14;
     (*g)->unk8->unk8->unk8->unk24->unk2C->unk4 = -197.0f;
     (*g)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0;
-    (*g)->unk8->unk8->unk8->unk24->unk2C->unkC = D_801FC8CC;
+    (*g)->unk8->unk8->unk8->unk24->unk2C->unkC = (-5.5999999f);
     (*g)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x800;
     func_801CFD34(0);
     return 6;

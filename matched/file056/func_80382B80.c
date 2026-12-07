@@ -22,14 +22,14 @@ void func_80382B80(struct func_80382B80_StructArg0 *arg0, struct func_803813A8_S
     func_80005E44(arg0, &sp20);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 3);
-    k = D_80389B34;
+    k = 0.00100000005f;
     (*arg1)->unk30->unk24 = 0x300;
     (*arg1)->unk30->unk30 = (s32) ((s32) &D_80388E98 | 0x40000000);
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
     (*arg1)->unk30->unk18 = k;
-    (*arg1)->unk30->unk1C = D_80389B38;
+    (*arg1)->unk30->unk1C = 0.00999999978f;
     (*arg1)->unk30->unk20 = k;
     (*arg1)->unk30->unk48 = 0xFF;
     (*arg1)->unk30->unk49 = 0xFF;

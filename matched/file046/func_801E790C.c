@@ -30,9 +30,9 @@ s32 func_801E790C(s32 arg0, s32 arg1) {
 
     holder = (*(struct func_801E790C_Node **)&D_801DAB14)->next->next->next->next->next->holder;
     if (holder != NULL) {
-        holder->vals->f4 = D_801EB3C0;
+        holder->vals->f4 = (-33.20000076293945f);
         (*(struct func_801E790C_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->f8 = 10.0f;
-        (*(struct func_801E790C_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->fC = D_801EB3C4;
+        (*(struct func_801E790C_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->fC = (208.60000610351562f);
         (*(struct func_801E790C_Node **)&D_801DAB14)->next->next->next->next->next->holder->vals->h12 = 0xF77;
         func_801CC470(4, 0x03200038, 0, 0x100, 6.0f);
         return 2;

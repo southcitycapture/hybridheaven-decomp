@@ -25,7 +25,7 @@ s32 func_801F3EF0(s32 arg0, s32 arg1) {
     b = &D_801FD450;
     *r = D_801FD448;
     *g = D_801FD44C;
-    *b += D_801FD2A4;
+    *b += 0.850000024f;
     func_801CCE88(1, (u32) *r & 0xFF, (u32) *g & 0xFF, (u32) *b & 0xFF);
     func_801CCEC8(1, 0, -0x50, 0);
     return 3;

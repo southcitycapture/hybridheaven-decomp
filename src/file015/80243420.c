@@ -1149,6 +1149,7 @@ typedef struct func_80244654_StructArg {
 
 extern struct func_80243290_StructTriple D_80252448;
 
+extern void func_8013A1B4();
 void func_80244654(func_80244654_StructArg *arg0, void **arg1) {
     ((func_80244654_StructOuter *) *arg1)->unk2C->unk4 = (-32.7000008f);
     ((func_80244654_StructOuter *) *arg1)->unk2C->unk8 = 0.0f;

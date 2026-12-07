@@ -16,9 +16,9 @@ s32 func_801E6BCC(s32 arg0, s32 arg1) {
     goto c1;
 c0:
     if (func_801C0B8C(0x025C3F7E) != 0) {
-        P->unk8->unk8->unk8->unk24->unk2C->unk4 = D_801E8D40;
+        P->unk8->unk8->unk8->unk24->unk2C->unk4 = (24.299999237060547f);
         P->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        P->unk8->unk8->unk8->unk24->unk2C->unkC = D_801E8D44;
+        P->unk8->unk8->unk8->unk24->unk2C->unkC = (981.0f);
         P->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1800;
         func_801CC4D8(2, 0x03480042, 0, 0, 5.0f);
         D_801E8718 = 1;

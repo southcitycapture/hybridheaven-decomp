@@ -19,7 +19,7 @@ void func_801FB2FC(s32 arg0, struct func_801FB2FC_Obj **arg1) {
     f64 scale;
     struct func_801FB2FC_Sub *temp_v0;
 
-    scale = D_80218E50;
+    scale = (1.03);
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk18 = (f32) ((f64) temp_v0->unk18 * scale);
     temp_v0 = (*arg1)->unk30;

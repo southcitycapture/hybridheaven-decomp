@@ -1,4 +1,5 @@
 #include "context.h"
+extern s32 func_801505AC();
 
 typedef struct func_8024E43C_StructV { s32 w[4]; } func_8024E43C_StructV;
 typedef struct func_8024E43C_StructI {

@@ -27,9 +27,9 @@ u8 func_80225CB4(struct func_80225F58_A *arg0, f32 arg1) {
     p = ((struct func_80225CB4_Struct *)arg0)->unk5C;
     a = p->unk60;
     if (p->unk50 - a < a) {
-        v = (u32)((f64)a + D_8023EFF8);
+        v = (u32)((f64)a + 0.9);
     } else {
-        v = (u32)((f64)(p->unk50 - a) + D_8023F000);
+        v = (u32)((f64)(p->unk50 - a) + 0.9);
     }
     r = D_80225A68(arg0, v) & 0xFF;
     if (arg1 <= 0.0) {

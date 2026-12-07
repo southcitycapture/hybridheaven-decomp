@@ -32,7 +32,7 @@ s32 func_801F3640(s32 arg0, s32 arg1) {
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = 24.0f;
         FUNC_801F3640_OBJ->unk2C->unk8 = 0.0f;
-        FUNC_801F3640_OBJ->unk2C->unkC = D_80208A50;
+        FUNC_801F3640_OBJ->unk2C->unkC = (-3.29999995f);
         FUNC_801F3640_OBJ->unk2C->unk12 = 0x1000;
         func_801CC470(2, 0x0320001A, 0, 0, 1.0f);
         return 2;

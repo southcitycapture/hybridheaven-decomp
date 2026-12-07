@@ -25,7 +25,7 @@ s32 func_801E5DF8(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x15BE67F) != 0) {
         ((struct func_801E5DF8_Top *) D_8038D8D0)->unk24->unk30->unk4 = 0.0f;
         ((struct func_801E5DF8_Top *) D_8038D8D0)->unk24->unk30->unk8 = 13.0f;
-        ((struct func_801E5DF8_Top *) D_8038D8D0)->unk24->unk30->unkC = D_801EA54C;
+        ((struct func_801E5DF8_Top *) D_8038D8D0)->unk24->unk30->unkC = 46.7000008f;
         func_801E5BF8();
         ((struct func_801E5DF8_Top *) D_8038D8D0)->unk24->unk22 = 1;
         func_801C1000(3, 6);

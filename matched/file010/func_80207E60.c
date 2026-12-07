@@ -64,7 +64,7 @@ void func_80207E60(func_80207E60_StructArg0 *arg0, func_80207E60_StructOuter **a
     func_80005E44(arg0, &sp38);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 0xD1, 0);
-    k = D_8021A83C;
+    k = 0.00999999978f;
     model = (*arg1)->unk30;
     model->unk24 |= 0x400;
     (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;

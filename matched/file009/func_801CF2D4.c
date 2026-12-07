@@ -61,10 +61,10 @@ void func_801CF2D4(func_801CF2D4_Struct *arg0, func_801CF2D4_Slot **arg1) {
     s16 t;
     func_801CF2D4_Obj *o;
 
-    sp8C = (u32)((f64)arg0->unk90 * D_801E3598);
+    sp8C = (u32)((f64)arg0->unk90 * 0.8);
     i = 0;
     if (arg0->unk94 > 0) {
-        fs2 = D_801E35A0;
+        fs2 = 0.0500000007f;
         do {
             t = arg0->unk92 - i * sp8C;
             if (t < 0 || arg0->unk90 < t) {

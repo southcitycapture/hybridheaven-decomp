@@ -1,4 +1,5 @@
 #include "context.h"
+extern s32 func_80126944();
 
 void func_80020718(s32 arg0);
 extern void func_8013557C();

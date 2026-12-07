@@ -35,7 +35,7 @@ void func_801DFE50(func_801DFE50_StructArg *arg0, u8 arg1) {
     u8 variant;
 
     info = arg0->unk5C;
-    scale = D_801E3FAC;
+    scale = 1.20000005f;
     variant = 0;
     pos.x = arg0->unk24->unk2C[1];
     pos.y = arg0->unk24->unk2C[2];

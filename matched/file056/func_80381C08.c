@@ -49,7 +49,7 @@ void func_80381C08(struct func_80381C08_Struct *arg0, struct func_803813A8_Struc
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
     (*arg1)->unk30->unk18 = 0.0001f;
-    (*arg1)->unk30->unk1C = D_80389B00;
+    (*arg1)->unk30->unk1C = 0.00200000009f;
     (*arg1)->unk30->unk20 = 0.0001f;
     (*arg1)->unk30->unk48 = 0x40;
     (*arg1)->unk30->unk49 = 0x40;

@@ -21,8 +21,8 @@ extern f32 D_801EB3A0;
 extern f32 D_801EB3A4;
 
 s32 func_801E4EC4(s32 arg0, s32 arg1) {
-    ((func_801E4EC4_Outer *) D_8038D8D0)->unk10->unk30->unk4 = D_801EB3A0;
+    ((func_801E4EC4_Outer *) D_8038D8D0)->unk10->unk30->unk4 = (-33.20000076293945f);
     ((func_801E4EC4_Outer *) D_8038D8D0)->unk10->unk30->unk8 = 18.0f;
-    ((func_801E4EC4_Outer *) D_8038D8D0)->unk10->unk30->unkC = D_801EB3A4;
+    ((func_801E4EC4_Outer *) D_8038D8D0)->unk10->unk30->unkC = (208.60000610351562f);
     return 2;
 }

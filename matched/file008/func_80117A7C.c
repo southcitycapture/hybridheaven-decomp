@@ -4,9 +4,9 @@ extern f64 D_80189B30;
 extern f64 D_80189B38;
 
 s32 func_80117A7C(s16 arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6) {
-    *arg1 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unk4 - ((f64) func_8001EB64(arg0) * D_80189B30));
+    *arg1 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unk4 - ((f64) func_8001EB64(arg0) * 75.0));
     *arg2 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unk8 + 25.0 + (f64) ((func_801178E4_Struct *)&D_801BBBF0)->unk320);
-    *arg3 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unkC - ((f64) func_8001EAD0(arg0) * D_80189B38));
+    *arg3 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unkC - ((f64) func_8001EAD0(arg0) * 75.0));
     *arg4 = ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unk4;
     *arg5 = (f32) ((f64) ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unk8 + 15.0);
     *arg6 = ((func_801178E4_Struct *)&D_801BBBF0)->unkE0->unk2C->unkC;

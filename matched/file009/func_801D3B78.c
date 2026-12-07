@@ -30,8 +30,8 @@ void func_801D3B78(func_801D3B78_StructA *arg0, func_801D3B78_StructB *arg1) {
     f32 t;
 
     arg1->unk8 = (f32) (((f64) func_8012C6B4(0xC8) / 10.0) + (f64) arg0->unk70);
-    arg1->unk4 = (f32) ((((f64) func_8012C6B4(0x64) - D_801E3658) / 10.0) + (f64) arg0->unk6C);
-    arg1->unkC = (f32) ((((f64) func_8012C6B4(0x64) - D_801E3660) / 10.0) + (f64) arg0->unk74);
+    arg1->unk4 = (f32) ((((f64) func_8012C6B4(0x64) - 50.5) / 10.0) + (f64) arg0->unk6C);
+    arg1->unkC = (f32) ((((f64) func_8012C6B4(0x64) - 50.5) / 10.0) + (f64) arg0->unk74);
     arg1->unk10 = func_8012C6B4(0x2000);
     arg1->unk12 = func_8012C6B4(0x2000);
     arg1->unk14 = func_8012C6B4(0x2000);

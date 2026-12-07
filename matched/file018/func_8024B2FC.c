@@ -106,7 +106,7 @@ void func_8024B2FC(func_8024B2FC_StructA *arg0, func_8024951C_Obj **arg1) {
         arg1[s]->unk30->unk4C -= 0x1E;
         arg1[s]->unk30->unk4E += 0x1E;
     }
-    result = func_8012AAE8(arg0, *(s32 *)&arg1[1]->unk30->unk4, *(s32 *)&arg1[1]->unk30->unk8, *(s32 *)&arg1[1]->unk30->unkC, D_8025C640);
+    result = func_8012AAE8(arg0, *(s32 *)&arg1[1]->unk30->unk4, *(s32 *)&arg1[1]->unk30->unk8, *(s32 *)&arg1[1]->unk30->unkC, 6.4000001f);
     if (result != 0) {
         if (!(arg0->unk94++ & 1)) {
             s = arg0->unk92;

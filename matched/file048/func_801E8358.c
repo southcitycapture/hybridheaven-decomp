@@ -23,9 +23,9 @@ s32 func_801E8358(s32 arg0, s32 arg1) {
     f32 t;
     u64 r;
     r = func_801C0F18(4, 0);
-    t = (f32)(func_80034C24(r) / D_801EA598) / 3.0f;
-    CH->a = t * D_801EA5A0 + 4.5f;
-    CH->c = t * D_801EA5A4 + D_801EA5A8;
+    t = (f32)(func_80034C24(r) / 1000000.0) / 3.0f;
+    CH->a = t * (-4.30000019f) + 4.5f;
+    CH->c = t * (-35.8000031f) + 85.8000031f;
     if (func_801C0DE4(4, 0, 3.0f) != 0) {
         func_801C0EB0(4, 0);
         func_801CC4D8(0, 0x0348005E, 0, 0, 3.0f);
@@ -33,7 +33,7 @@ s32 func_801E8358(s32 arg0, s32 arg1) {
         return 0xB;
     }
     if (func_801CE2D0(0x01B8001B, 0xC) != 0 || func_801CE2D0(0x01B8001B, 0x1E) != 0) {
-        func_8038D33C(CH->a, CH->b, *(s32 *)&CH->c, 0x67C, D_801EA5AC, 1.0f);
+        func_8038D33C(CH->a, CH->b, *(s32 *)&CH->c, 0x67C, 1.20000005f, 1.0f);
     }
     return 0xA;
 }

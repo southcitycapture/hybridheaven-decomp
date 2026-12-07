@@ -12,13 +12,13 @@ void func_80386DFC(struct func_80386DFC_StructC *arg0, struct func_80386DFC_Stru
     f32 v;
     arg0->f3C = t + 1;
     if (t < 8) {
-        (*arg1)->p->f18 = (f32)((f64)(*arg1)->p->f18 + D_80389D48);
+        (*arg1)->p->f18 = (f32)((f64)(*arg1)->p->f18 + (0.004));
         v = (*arg1)->p->f18;
         (*arg1)->p->f20 = v;
         (*arg1)->p->f1C = v;
         return;
     }
-    (*arg1)->p->f18 = (f32)((f64)(*arg1)->p->f18 - D_80389D50);
+    (*arg1)->p->f18 = (f32)((f64)(*arg1)->p->f18 - (0.0005));
     v = (*arg1)->p->f18;
     (*arg1)->p->f20 = v;
     (*arg1)->p->f1C = v;

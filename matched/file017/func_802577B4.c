@@ -55,9 +55,9 @@ void func_802577B4(func_802577B4_Arg0 *arg0, func_802577B4_Arg1 *arg1) {
     if (func_80133A24(0x138) != 0) {
         p = arg1->unk10->unk30;
         d = p->unk1C;
-        lim = D_8025DCC0;
+        lim = 0.01;
         if (lim <= d) {
-            p->unk1C = d * D_8025DCC8;
+            p->unk1C = d * 0.9;
             if (arg1->unk10->unk30->unk1C < lim) {
                 arg1->unk10->unk22 = 0;
             }

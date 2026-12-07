@@ -73,9 +73,9 @@ void func_802452F4(func_802452F4_StructD *arg0, func_802452F4_StructC **arg1) {
     func_8012C89C(arg0, 0, 0xCF, 7);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80249A58 | 0x40000000;
-    (*arg1)->unk30->unk1C = D_8024F090;
+    (*arg1)->unk30->unk1C = 0.0199999996f;
     (*arg1)->unk30->unk18 = (*arg1)->unk30->unk1C;
-    (*arg1)->unk30->unk20 = D_8024F094;
+    (*arg1)->unk30->unk20 = 0.100000001f;
     (*arg1)->unk30->unk48 = 0xFF;
     (*arg1)->unk30->unk49 = 0xFF;
     (*arg1)->unk30->unk4A = 0xFF;

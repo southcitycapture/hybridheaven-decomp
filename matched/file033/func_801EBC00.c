@@ -49,10 +49,10 @@ c2:
     }
     t = func_801C0F18(4, 1);
     ((func_801EBC00_Struct3 *)((func_801EBC00_Struct2 *)ROOT->unk8->unk8)->unk24)->unk2C->unkC =
-        (f32)(func_80034C24(t) / D_801F4A70) / d * -29.0f + -10.0f;
+        (f32)(func_80034C24(t) / (1000000.0)) / d * -29.0f + -10.0f;
     if (func_801D5250(0x03480052, 0xF) != 0 || func_801D5250(0x03480052, 0x2A) != 0) {
         p = ((func_801EBC00_Struct3 *)((func_801EBC00_Struct2 *)ROOT->unk8->unk8)->unk24)->unk2C;
-        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x678, D_801F4A78, 1.0f);
+        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x678, (1.2000000476837158f), 1.0f);
     }
 end:
     return 0xF;

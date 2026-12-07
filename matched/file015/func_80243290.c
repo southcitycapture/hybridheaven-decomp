@@ -28,9 +28,9 @@ extern f32 D_8025863C;
 extern void func_80243348();
 
 void func_80243290(struct func_80243290_StructArg *arg0, void **arg1) {
-    ((struct func_80243290_StructOuter *) *arg1)->unk2C->unk4 = D_80258638;
+    ((struct func_80243290_StructOuter *) *arg1)->unk2C->unk4 = (-43.7999992f);
     ((struct func_80243290_StructOuter *) *arg1)->unk2C->unk8 = 0.0f;
-    ((struct func_80243290_StructOuter *) *arg1)->unk2C->unkC = D_8025863C;
+    ((struct func_80243290_StructOuter *) *arg1)->unk2C->unkC = 286.100006f;
     ((struct func_80243290_StructOuter *) *arg1)->unk2C->unk12 = 0x1C00;
     func_8013A1B4(arg1, D_8025211C, 0xFFFFFF);
     arg0->unk90 = 0;

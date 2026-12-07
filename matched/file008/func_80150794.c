@@ -85,7 +85,7 @@ void func_80150794(func_8014F400_Struct *arg0, s32 arg1) {
         sp28.flags = 0x01680003;
         sp28.a = 0;
         sp28.b = 0x5A;
-        sp28.y = D_801906EC;
+        sp28.y = 0.200000003f;
         sp28.scale = 1.0f;
         func_801C2F0C(2, &sp28);
         func_800058DC(arg0, func_80150970);

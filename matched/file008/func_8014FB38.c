@@ -150,9 +150,9 @@ void func_8014FB38(func_8014F400_Struct *arg0, s32 arg1) {
         FBG->unk1A0 = func_8001EB64((s16)angle) * distance + arg0->unk24->unk30->unkC;
         FBG->unk19C = arg0->unk24->unk30->unk8;
         FBG->unk32 = angle;
-        FBG->unk328 = (f64)func_8001EAD0((s16)angle) * ((f64)(f32)FBT(arg0->unk90) * 0.5 + 5.0 + D_801906C0) + (f64)(f32)arg0->unk38->unk6 / 10.0;
+        FBG->unk328 = (f64)func_8001EAD0((s16)angle) * ((f64)(f32)FBT(arg0->unk90) * 0.5 + 5.0 + (0.01)) + (f64)(f32)arg0->unk38->unk6 / 10.0;
         FBG->unk32C = (f64)(f32)arg0->unk38->unk8 / 10.0 + 15.0;
-        FBG->unk330 = (f64)func_8001EB64((s16)angle) * ((f64)(f32)FBT(arg0->unk90) * 0.5 + 5.0 + D_801906C8) + (f64)(f32)arg0->unk38->unkA / 10.0;
+        FBG->unk330 = (f64)func_8001EB64((s16)angle) * ((f64)(f32)FBT(arg0->unk90) * 0.5 + 5.0 + (0.01)) + (f64)(f32)arg0->unk38->unkA / 10.0;
         func_8011AAF4(D_801904A0, 0x85A, (s32)arg0, 2, 1, 0.0f, FBG->unk328, FBG->unk32C, FBG->unk330, 0.0f, FBG->unk198, FBG->unk19C + 18.0f, FBG->unk1A0, 0.0f, 35.0f, -1, -1);
     }
     FBG->unk3A8 = arg0->unk24->unk30->unk4;

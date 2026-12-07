@@ -59,7 +59,7 @@ void func_802451EC(u8 *arg0, func_802451EC_Obj **arg1) {
     D_8025C6F0 = arg0;
     if (func_8012CE9C((s32)arg1, s0, *(func_80246E60_StructGlobal *)&D_80258F0C, 10) == 0) {
         func_80010550(arg1, s0);
-        k = D_8025C590;
+        k = 0.0109999999f;
         (*arg1)->unk2C->unk18 = k;
         (*arg1)->unk2C->unk1C = k;
         (*arg1)->unk2C->unk20 = k;

@@ -465,7 +465,7 @@ def keep_inlined(text, previous, image):
     if not keep:
         return text
     try:
-        return inline_text(text, image, keep)[0]
+        return keep_extents(inline_text(text, image, keep)[0], previous)
     except ValueError:
         pass
     # one block this render cannot convert (12-07: a candidate render without the declaration that types a word
@@ -475,6 +475,32 @@ def keep_inlined(text, previous, image):
             text = inline_text(text, image, {block})[0]
         except ValueError:
             continue
+    return keep_extents(text, previous)
+
+
+def formerly_objects(text):
+    """{block basename: (start, end)} of the objects after each `Readonly diagnostics, formerly X.s` marker: the marker
+    line and the definitions up to the first line that is neither part of one nor blank-separated from the next."""
+    out = {}
+    for m in FORMERLY.finditer(text):
+        end = m.end()
+        while True:
+            d = re.compile(r"\n(?:static )?const (?:u8|char) \w+\[[^\]]*\] =[^;]*;").match(text, end)
+            if not d: break
+            end = d.end()
+        if end > m.end(): out[m[1]] = (m.start(), end)
+    return out
+
+
+def keep_extents(text, previous):
+    """The converted objects exactly as `previous` has them (12-07, rerender_check). A conversion from the block
+    drops a zero tail (`.asciz ""` padding), while the unit's source may keep it in the object's extent: the zeros
+    are where the next late literal is aligned (unfreeze.pieces; file008/8011E480: 0x538 bytes in src, 0x530
+    re-rendered, and the function's doubles then sat 8 bytes early). The build still checks every byte."""
+    old = formerly_objects(previous or "")
+    for name, (a, b) in sorted(formerly_objects(text).items(), key=lambda kv: -kv[1][0]):
+        if name in old and text[a:b] != previous[old[name][0]:old[name][1]]:
+            text = text[:a] + previous[old[name][0]:old[name][1]] + text[b:]
     return text
 
 

@@ -4,6 +4,6 @@ extern f32 D_801FC81C;
 extern f32 D_801FD4B0;
 
 s32 func_801EB2C8(s32 arg0, s32 arg1) {
-    D_801FD4B0 = D_801FC81C;
+    D_801FD4B0 = 1.57079637f;
     return 9;
 }

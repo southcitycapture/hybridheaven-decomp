@@ -20,9 +20,9 @@ void func_8013C52C(void *arg0, u16 *arg1) {
         index = 2;
     } else {
         ptr = (arg0 == D_801BBCCC) ? &D_801BC03C : &D_801BC3D8;
-        if ((f64)ptr->unk0 * D_8018E288 < (f64)ptr->unk2) {
+        if ((f64)ptr->unk0 * (0.7) < (f64)ptr->unk2) {
             index = 2;
-        } else if ((f64)ptr->unk0 * D_8018E290 < (f64)ptr->unk2) {
+        } else if ((f64)ptr->unk0 * (0.3) < (f64)ptr->unk2) {
             index = 4;
         } else {
             index = 5;

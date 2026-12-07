@@ -375,8 +375,9 @@ void func_8038CFF4(struct func_8038CFF4_StructObj *arg0, s32 arg1)
 
     index = D_801BBBF0.unkDC;
     camera = (s16)(0x2800 - ((struct func_8038CFF4_StructGlobal *)&D_801BBBF0)->angle) & 0x1FFF;
-    do {} while (0);
-    input = index == arg0->link->index ? D_801BBC8C : D_801BBCAC;
+    do {
+        input = index == arg0->link->index ? D_801BBC8C : D_801BBCAC;
+    } while (0);
     if (index == arg0->link->index) {
         player = (struct func_8038CFF4_StructPlayer *)D_801BC03C;
     } else {

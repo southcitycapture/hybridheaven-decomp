@@ -25,7 +25,7 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(s32, func_801E74DC_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801C7B18();
@@ -220,7 +220,7 @@ typedef struct func_801E5010_G {
     u8 padEF2[2];
     u8 unkEF4;
     u8 padEF5[3];
-    s32 unkEF8;
+    u32 unkEF8;
     s32 unkEFC;
     u8 padF00[0x1035 - 0xF00];
     u8 unk1035;
@@ -686,7 +686,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                     flag = 0;
                 }
                 if (!(arg0->unk2C & 0x80)) {
-                    func_80011140(arg1, spC4, D_80216B9C, 8);
+                    func_80011140(arg1, (s32)spC4, D_80216B9C, 8);
                     arg0->unk40 = func_8001EAD0(PP5->unk12) * (D_8021AFB0 - 1.0) / 40.0;
                     arg0->unk48 = func_8001EB64(PP5->unk12) * (D_8021AFB0 - 1.0) / 40.0;
                     if (spB8->unk4 & 0x8000) {
@@ -827,9 +827,12 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         }
         func_801E6BCC((s32)arg0, arg1, spC4, spBE);
         GG->unkEF0 = GG->unkEF0 | 0x80;
-        /* NOT original code: a vanishing self-loop, the only form found that keeps the store ahead of the
-           return branch (target: sh; b; lw ra). See notes.md for the honest forms that were tried. */
-        do { arg0 = (func_801E5010_Arg0 *)((s32)arg0 * 0); } while (arg0);
+        /* Sign check on an unsigned counter: never true, so the back end folds the test away (uopt keeps it,
+           ugen emits a never-taken branch, as1 deletes it). The print it guarded is compiled out. */
+        done = GG->unkEF8 < 0;
+        if (!done) {
+            DPRINTF(("count ok\n"));
+        }
         return;
     }
     arg0->unk2C = arg0->unk2C | 0x60;

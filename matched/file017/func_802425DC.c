@@ -21,8 +21,8 @@ extern void func_800058DC(void *, void *);
 extern void func_80243CC0(void *, s32);
 
 void func_802425DC(struct func_802425DC_StructE *arg0, s32 arg1) {
-    if (func_8011AAF4(D_8025C394, 0x286, arg0, 0, 2, D_8025C6EC, 55.0f, D_8025C6F0, 84.0f, 4294967296.0f, -35.0f, D_8025C6F4, -39.0f, 0.0f, 55.0f, -1, -1) == 0) {
-        func_8011AAF4(D_8025C3CC, 0x28A, arg0, 0, 1, 0.0f, 35.0f, D_8025C6F8, 43.0f, 0.0f, 46.0f, D_8025C6FC, 20.0f, 0.0f, 33.0f, -1, -1);
+    if (func_8011AAF4(D_8025C394, 0x286, arg0, 0, 2, 23.5333328f, 55.0f, (-2814.0f), 84.0f, 4294967296.0f, -35.0f, (-3129.0f), -39.0f, 0.0f, 55.0f, -1, -1) == 0) {
+        func_8011AAF4(D_8025C3CC, 0x28A, arg0, 0, 1, 0.0f, 35.0f, (-2375.0f), 43.0f, 0.0f, 46.0f, (-2372.0f), 20.0f, 0.0f, 33.0f, -1, -1);
         arg0->unk3C = 0;
         D_801BBBF0.owner->camera->unk4 = 65.0f;
         D_801BBBF0.owner->camera->unkC = 0.0f;

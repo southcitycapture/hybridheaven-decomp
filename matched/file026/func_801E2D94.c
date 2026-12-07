@@ -97,6 +97,47 @@ typedef struct {
 
 #define N (*(func_801E2D94_Struct4 **)&D_801DAB14)
 
+extern const f64 D_801FBE28__load_func_801E2D94;
+extern const f64 D_801FBE30__load_func_801E2D94;
+extern const f64 D_801FBE38__load_func_801E2D94;
+extern const f64 D_801FBE40__load_func_801E2D94;
+extern const f64 D_801FBE48__load_func_801E2D94;
+extern const f64 D_801FBE50__load_func_801E2D94;
+extern const f64 D_801FBE58__load_func_801E2D94;
+extern const f64 D_801FBE60__load_func_801E2D94;
+extern const f64 D_801FBE68__load_func_801E2D94;
+extern const f64 D_801FBE70__load_func_801E2D94;
+extern const f64 D_801FBE78__load_func_801E2D94;
+extern const f64 D_801FBE80__load_func_801E2D94;
+extern const f64 D_801FBE88__load_func_801E2D94;
+extern const f64 D_801FBE90__load_func_801E2D94;
+extern const f64 D_801FBE98__load_func_801E2D94;
+extern const f64 D_801FBEA0__load_func_801E2D94;
+extern const f64 D_801FBEA8__load_func_801E2D94;
+extern const f64 D_801FBEB0__load_func_801E2D94;
+extern const f64 D_801FBEB8__load_func_801E2D94;
+extern const f64 D_801FBEC0__load_func_801E2D94;
+extern const f64 D_801FBEC8__load_func_801E2D94;
+extern const f64 D_801FBED0__load_func_801E2D94;
+extern const f64 D_801FBED8__load_func_801E2D94;
+extern const f64 D_801FBEE0__load_func_801E2D94;
+extern const f64 D_801FBEE8__load_func_801E2D94;
+extern const f64 D_801FBEF0__load_func_801E2D94;
+extern const f64 D_801FBEF8__load_func_801E2D94;
+extern const f64 D_801FBF00__load_func_801E2D94;
+extern const f64 D_801FBF08__load_func_801E2D94;
+extern const f64 D_801FBF10__load_func_801E2D94;
+extern const f64 D_801FBF18__load_func_801E2D94;
+extern const f64 D_801FBF20__load_func_801E2D94;
+extern const f64 D_801FBF28__load_func_801E2D94;
+extern const f64 D_801FBF30__load_func_801E2D94;
+extern const f64 D_801FBF38__load_func_801E2D94;
+extern const f64 D_801FBF40__load_func_801E2D94;
+extern const f64 D_801FBF48__load_func_801E2D94;
+extern const f64 D_801FBF50__load_func_801E2D94;
+extern const f32 D_801FBF58__load_func_801E2D94;
+extern const f32 D_801FBF5C__load_func_801E2D94;
+extern const f32 D_801FBF60__load_func_801E2D94;
 s32 func_801E2D94(s32 arg0, s32 arg1) {
     f64 z;
     f64 w;
@@ -106,43 +147,43 @@ s32 func_801E2D94(s32 arg0, s32 arg1) {
         return 0xC;
     }
     if (func_801C0B8C(0x08695200) != 0) {
-        w = (f32)((f32)(func_80034C24(func_801C0B2C()) / D_801FBE28 - D_801FBE30) / D_801FBE38);
-        k = w * D_801FBE40;
-        S.unkE8->unk2C->unk30 = k + D_801FBE48;
-        S.unkE8->unk2C->unk34 = k + D_801FBE50;
-        S.unkE8->unk2C->unk38 = w * D_801FBE58 + D_801FBE60;
-        S.unkE8->unk2C->unk3C = w * D_801FBE68 + D_801FBE70;
-        S.unkE8->unk2C->unk40 = w * D_801FBE78 + D_801FBE80;
-        S.unkE8->unk2C->unk44 = w * D_801FBE88 + D_801FBE90;
+        w = (f32)((f32)(func_80034C24(func_801C0B2C()) / D_801FBE28__load_func_801E2D94 - D_801FBE30__load_func_801E2D94) / D_801FBE38__load_func_801E2D94);
+        k = w * D_801FBE40__load_func_801E2D94;
+        S.unkE8->unk2C->unk30 = k + D_801FBE48__load_func_801E2D94;
+        S.unkE8->unk2C->unk34 = k + D_801FBE50__load_func_801E2D94;
+        S.unkE8->unk2C->unk38 = w * D_801FBE58__load_func_801E2D94 + D_801FBE60__load_func_801E2D94;
+        S.unkE8->unk2C->unk3C = w * (D_801FBE68__load_func_801E2D94) + D_801FBE70__load_func_801E2D94;
+        S.unkE8->unk2C->unk40 = w * D_801FBE78__load_func_801E2D94 + D_801FBE80__load_func_801E2D94;
+        S.unkE8->unk2C->unk44 = w * D_801FBE88__load_func_801E2D94 + D_801FBE90__load_func_801E2D94;
         return 0xB;
     }
     if (func_801C0B8C(0x079D9D90) != 0) {
-        w = (f32)((f32)(func_80034C24(func_801C0B2C()) / D_801FBE98 - D_801FBEA0) / D_801FBEA8);
-        S.unkE8->unk2C->unk30 = w * D_801FBEB0 + D_801FBEB8;
-        S.unkE8->unk2C->unk34 = w * D_801FBEC0 + D_801FBEC8;
-        S.unkE8->unk2C->unk38 = w * D_801FBED0 + D_801FBED8;
-        S.unkE8->unk2C->unk3C = w * D_801FBEE0 + 20.0;
+        w = (f32)((f32)(func_80034C24(func_801C0B2C()) / D_801FBE98__load_func_801E2D94 - D_801FBEA0__load_func_801E2D94) / D_801FBEA8__load_func_801E2D94);
+        S.unkE8->unk2C->unk30 = w * (D_801FBEB0__load_func_801E2D94) + D_801FBEB8__load_func_801E2D94;
+        S.unkE8->unk2C->unk34 = w * D_801FBEC0__load_func_801E2D94 + D_801FBEC8__load_func_801E2D94;
+        S.unkE8->unk2C->unk38 = w * D_801FBED0__load_func_801E2D94 + D_801FBED8__load_func_801E2D94;
+        S.unkE8->unk2C->unk3C = w * (D_801FBEE0__load_func_801E2D94) + 20.0;
         z = 1.0 - 1.0;
-        S.unkE8->unk2C->unk40 = w * z + D_801FBEE8;
-        S.unkE8->unk2C->unk44 = w * z + D_801FBEF0;
+        S.unkE8->unk2C->unk40 = w * z + D_801FBEE8__load_func_801E2D94;
+        S.unkE8->unk2C->unk44 = w * z + D_801FBEF0__load_func_801E2D94;
         return 0xB;
     }
     if (func_801C0B8C(0x072B2CB0) != 0) {
-        w = (f32)((f32)(func_80034C24(func_801C0B2C()) / D_801FBEF8 - D_801FBF00) / 7.5);
-        k = w * D_801FBF08;
-        S.unkE8->unk2C->unk30 = k + D_801FBF10;
-        S.unkE8->unk2C->unk34 = k + D_801FBF18;
-        S.unkE8->unk2C->unk38 = w * D_801FBF20 + D_801FBF28;
-        S.unkE8->unk2C->unk3C = w * D_801FBF30 + D_801FBF38;
-        z = w * D_801FBF40;
-        S.unkE8->unk2C->unk40 = z + D_801FBF48;
-        S.unkE8->unk2C->unk44 = z + D_801FBF50;
+        w = (f32)((f32)(func_80034C24(func_801C0B2C()) / D_801FBEF8__load_func_801E2D94 - D_801FBF00__load_func_801E2D94) / 7.5);
+        k = w * D_801FBF08__load_func_801E2D94;
+        S.unkE8->unk2C->unk30 = k + D_801FBF10__load_func_801E2D94;
+        S.unkE8->unk2C->unk34 = k + D_801FBF18__load_func_801E2D94;
+        S.unkE8->unk2C->unk38 = w * D_801FBF20__load_func_801E2D94 + D_801FBF28__load_func_801E2D94;
+        S.unkE8->unk2C->unk3C = w * (D_801FBF30__load_func_801E2D94) + D_801FBF38__load_func_801E2D94;
+        z = w * D_801FBF40__load_func_801E2D94;
+        S.unkE8->unk2C->unk40 = z + D_801FBF48__load_func_801E2D94;
+        S.unkE8->unk2C->unk44 = z + D_801FBF50__load_func_801E2D94;
         return 0xB;
     }
     if (func_801C0B8C(0x071BEA70) != 0) {
-        func_8038BD50(24.5f, D_801FBF58, 6.7f);
-        D_8038BD88(16.5f, D_801FBF5C, 11.7f);
-        N->unk8->unk24->unk2C->unk4 = D_801FBF60;
+        func_8038BD50(24.5f, D_801FBF58__load_func_801E2D94, 6.7f);
+        D_8038BD88(16.5f, D_801FBF5C__load_func_801E2D94, 11.7f);
+        N->unk8->unk24->unk2C->unk4 = D_801FBF60__load_func_801E2D94;
         N->unk8->unk24->unk2C->unk8 = 0.0f;
         N->unk8->unk24->unk2C->unkC = 4.5f;
         N->unk8->unk24->unk2C->unk12 = 0;

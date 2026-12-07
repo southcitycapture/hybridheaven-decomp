@@ -1,4 +1,5 @@
 #include "context.h"
+extern s32 func_80151BC4();
 
 typedef struct func_8021B560_StructC { u8 pad[0x63]; u8 unk63; } func_8021B560_StructC;
 typedef struct func_8021B560_StructG {

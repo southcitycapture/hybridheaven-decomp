@@ -27,7 +27,7 @@ void func_80386420(struct func_80386420_StructArg0 *arg0, struct func_80386420_S
 
     temp_a2 = arg0->unk3C;
     arg0->unk3C = (u16) (temp_a2 + 1);
-    (*arg1)->unk30->unk18 = (f32) ((f64) (*arg1)->unk30->unk18 + D_80389CE8);
+    (*arg1)->unk30->unk18 = (f32) ((f64) (*arg1)->unk30->unk18 + (0.007));
     (*arg1)->unk30->unk20 = (*arg1)->unk30->unk18;
     if (temp_a2 < 4) {
         (*arg1)->unk30->unk4B = (*arg1)->unk30->unk4B + 0x3C;

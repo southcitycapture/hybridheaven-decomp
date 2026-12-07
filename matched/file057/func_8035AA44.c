@@ -37,9 +37,9 @@ void func_8035AA44(func_8035AA44_Struct *arg0, s32 arg1) {
     arg0->unk4C = 0;
     func_8035A938();
     if (arg0->unkC->unk36 != 0x148) {
-        func_801CE4D4(arg0, 0xD, arg0->unk6C, arg0->unk70, arg0->unk74, (s32) arg0->unk34, (s32) arg0->unk35, (s32) arg0->unk36, 0xFF, 0, (s32) arg0->unk38, (s32) arg0->unk39, (s32) arg0->unk3A, 0xFF, 0, 1, 0x18, D_8038A034, 5);
+        func_801CE4D4(arg0, 0xD, arg0->unk6C, arg0->unk70, arg0->unk74, (s32) arg0->unk34, (s32) arg0->unk35, (s32) arg0->unk36, 0xFF, 0, (s32) arg0->unk38, (s32) arg0->unk39, (s32) arg0->unk3A, 0xFF, 0, 1, 0x18, (0.10000000149011612f), 5);
     }
-    func_801CE4D4(arg0, 0x1B, arg0->unk6C, arg0->unk70, arg0->unk74, (s32) arg0->unk34, (s32) arg0->unk35, (s32) arg0->unk36, 0xFF, 0, (s32) arg0->unk38, (s32) arg0->unk39, (s32) arg0->unk3A, 0xFF, 0, 1, 0xA, D_8038A038, 5);
+    func_801CE4D4(arg0, 0x1B, arg0->unk6C, arg0->unk70, arg0->unk74, (s32) arg0->unk34, (s32) arg0->unk35, (s32) arg0->unk36, 0xFF, 0, (s32) arg0->unk38, (s32) arg0->unk39, (s32) arg0->unk3A, 0xFF, 0, 1, 0xA, (0.009999999776482582f), 5);
     arg0->unk7D = 0;
     func_800058DC(arg0, (void *) func_8035ABAC);
 }

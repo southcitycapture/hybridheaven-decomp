@@ -41,7 +41,7 @@ void func_80251978(func_80251978_StructP *arg0, func_80251978_StructO **arg1)
   func_80005E44(arg0, &v);
   func_80006214(arg0);
   arg0->x90 = 1.0f;
-  arg0->x94 = D_8025A238;
+  arg0->x94 = 0.800000012f;
   arg0->x98 = 1.0f;
   func_8012C89C(arg0, 0, 0x225, 1);
   func_8012D814(arg0, 0x225, 0, 1.0f, 1);
@@ -57,7 +57,7 @@ void func_80251978(func_80251978_StructP *arg0, func_80251978_StructO **arg1)
   (*arg1)->p->b49 = 0xFF;
   (*arg1)->p->b4A = 0x80;
   (*arg1)->p->b4B = 0;
-  
+
   (*arg1)->p->b4C = 0x80;
   (*arg1)->p->b4D = 0xFF;
   (*arg1)->p->b4E = 0;

@@ -40,7 +40,7 @@ void func_803846EC(struct func_803846EC_StructArg0 *arg0, struct func_803846EC_S
     (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
     temp_v0 = (*arg1)->unk30;
-    temp_v0->unk18 = (f32) ((f64) temp_v0->unk18 + D_80389BF8);
+    temp_v0->unk18 = (f32) ((f64) temp_v0->unk18 + (0.008));
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk20 = temp_v0->unk18;
     if ((s32) temp_a3 < 4) {

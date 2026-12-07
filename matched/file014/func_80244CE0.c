@@ -81,11 +81,11 @@ void func_80244CE0(struct func_80244B3C_StructObj *arg0, s32 arg1) {
             b = x - 56.0;
         }
         z = t->unkC;
-        if (z < D_8024AB00) {
-            cz = z - D_8024AB08;
+        if (z < (110.0)) {
+            cz = z - (110.0);
             c = -cz;
         } else {
-            cz = z - D_8024AB10;
+            cz = z - (110.0);
             c = cz;
         }
         if (c * 1.0 + (b + a) < 20.0) {
@@ -103,7 +103,7 @@ void func_80244CE0(struct func_80244B3C_StructObj *arg0, s32 arg1) {
         } else {
             b = x - 56.0;
         }
-        if (z < D_8024AB18) {
+        if (z < (110.0)) {
             c = -cz;
         } else {
             c = cz;

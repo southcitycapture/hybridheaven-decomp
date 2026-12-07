@@ -32,6 +32,6 @@ s32 func_801E3750(s32 arg0, s32 arg1) {
         return 8;
     }
     temp_ret = func_801C0F18(3, 1);
-    D_8038D8D0->unk4->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / D_801E8860)) / 5.0f) * 178.0f + D_801E8868);
+    D_8038D8D0->unk4->unk30->unk8 = (f32) ((((f32) (func_80034C24(temp_ret) / 1000000.0)) / 5.0f) * 178.0f + 707.0f);
     return 7;
 }

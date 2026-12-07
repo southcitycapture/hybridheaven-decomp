@@ -13,10 +13,10 @@ s32 func_801E1F2C(s32 arg0, s32 arg1) {
     f32 temp_b;
     f32 temp_c;
 
-    temp_a = D_80208794;
-    temp_b = D_80208798;
-    temp_c = D_8020879C;
-    if (func_8038BEF8(0.0f, 5.0f, -10.4f, 57.5f, -62.0f, D_802087A0, 47.0f, D_802087A4, temp_a, temp_b, temp_c, temp_a, temp_b, temp_c) != 0) {
+    temp_a = 4.4000001f;
+    temp_b = 3.9000001f;
+    temp_c = (-13.6000004f);
+    if (func_8038BEF8(0.0f, 5.0f, -10.4f, 57.5f, -62.0f, (-9.69999981f), 47.0f, (-71.6999969f), temp_a, temp_b, temp_c, temp_a, temp_b, temp_c) != 0) {
         return 9;
     }
     return 8;

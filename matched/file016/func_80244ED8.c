@@ -31,12 +31,12 @@ s32 func_80244ED8(func_80243204_Struct *arg0, func_80244ED8_Struct1 **arg1) {
     s32 sp34;
     f32 y;
 
-    arg0->unk44 = arg0->unk44 + D_8024F068;
+    arg0->unk44 = arg0->unk44 + (-0.15);
     y = ((f32 *)D_801BBCD0->unk2C)[3];
-    if (arg0->unk9C < y && arg0->unk48 < D_8024F070) {
-        arg0->unk48 = arg0->unk48 + D_8024F078;
-    } else if (y < arg0->unk9C && D_8024F080 < arg0->unk48) {
-        arg0->unk48 = arg0->unk48 - D_8024F088;
+    if (arg0->unk9C < y && arg0->unk48 < 1.2) {
+        arg0->unk48 = arg0->unk48 + 0.12;
+    } else if (y < arg0->unk9C && (-1.2) < arg0->unk48) {
+        arg0->unk48 = arg0->unk48 - 0.12;
     }
     if (arg0->unk98 < -20.0f) {
         func_80380F94(arg0->unk94, -20.0f, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x17);

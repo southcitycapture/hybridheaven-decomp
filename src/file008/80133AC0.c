@@ -893,6 +893,7 @@ typedef struct func_80135520_Obj {
     } *unk24;
 } func_80135520_Obj;
 
+extern s32 func_80126944();
 void func_80135520(func_80135520_Obj *arg0, s32 arg1) {
     func_80135520_Struct *temp_v0;
 
@@ -927,6 +928,7 @@ typedef struct func_8013557C_Obj {
 s32 func_801FC720(s32, s32, s32);
 extern void func_80135520(func_80135520_Obj *arg0, s32 arg1);
 
+extern s32 func_80126944();
 void func_8013557C(func_8013557C_Obj *arg0, s32 arg1) {
     func_8013557C_Struct30 *temp_v0;
 

@@ -15,7 +15,7 @@ void func_8024C8F4(s32 arg0, func_8024A610_Node **arg1) {
     func_80006214((void *) arg0);
     func_8012C89C((void *) arg0, 0, 0x4B2, 0);
     func_8012D814(arg0, 0x4B2, 1, 0x3F800000, 1);
-    k = D_8025D02C;
+    k = 0.0500000007f;
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (u32) ((u32) &D_80175C58 | 0x40000000);
     (*arg1)->unk30->unk18 = k;

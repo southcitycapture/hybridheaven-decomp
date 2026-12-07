@@ -52,11 +52,11 @@ L2:
     return;
 L3:
     G->f1E8 = -64.5f;
-    G->f1EC = D_80258744;
-    G->f1F0 = D_80258748;
-    G->f1F4 = D_8025874C;
+    G->f1EC = 19.2000008f;
+    G->f1F0 = 285.799988f;
+    G->f1F4 = (-54.4000015f);
     G->f1F8 = 15.5f;
-    G->f1FC = D_80258750;
+    G->f1FC = 273.799988f;
     func_8011AAF4((void *)"/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s03elevatordemo.c", 0x26D, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
     func_80133980(0x73);
     func_800058DC(arg0, (void *)func_80243F64);

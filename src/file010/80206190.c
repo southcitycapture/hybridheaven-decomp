@@ -8168,7 +8168,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
     f32 fs1;
     f32 spA0;
     s32 i;
-    s32 r2;
+    s32 scatterX;
     s32 hit;
     f32 sp90;
     s32 v0;
@@ -8200,8 +8200,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
     case 0:
         return 1;
     case 2:
-        fs0 = arg0->unk98;
-        if (func_80108590(arg0->unk94, fs0 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) fs0 - 3.6), arg0->unk9C) == 0) {
+        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 3.6), arg0->unk9C) == 0) {
             arg0->unk90 = 6;
             arg0->unk3C = 0;
         } else if (s0 >= 0x4B) {
@@ -8236,8 +8235,9 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
                 if ((f64) fs0 > 3.0) {
                     fs0 = 3.0f;
                 }
-                v0 = func_8001EF38(spA0, fs1); fs1 = func_8001EAD0((s16)v0 + (spAE = v0, 0)); r2 = *(u16 *) &spAE;
-                v0 = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, fs1 * fs0, 3.2f, func_8001EB64(r2) * fs0, 0, 0, 0, 0x22, 0, 0x64);
+                spAE = func_8001EF38(spA0, fs1);
+                fs1 = func_8001EAD0(spAE);
+                v0 = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, fs1 * fs0, 3.2f, func_8001EB64(spAE) * fs0, 0, 0, 0, 0x22, 0, 0x64);
                 if (v0 != 0) {
                     func_801FD260(v0, arg0);
                 }
@@ -8246,7 +8246,8 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         if (!(s0 % 2)) {
             hit = 0;
             do {
-                r2 = (s16)(arg0->unkA2 + hit) & 0x1FFF; v1 = r2 | (s16)spAE * 0; if (v1) goto use_angle; use_angle: ;
+                spAE = (s16)(arg0->unkA2 + hit) & 0x1FFF;
+                v1 = spAE;
                 sp80 = func_8001EAD0(v1), sp84 = func_8001EB64(v1), fs1 = func_8001EAD0(v1), sp90 = func_8001EB64(v1);
                 func_801FD168((f32) (((f64) sp80 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) sp84 * 10.0) + (f64) arg0->unk9C), (f32) (f64) fs1, 0.0, (f32) (f64) sp90, 0, 0, 0, 0x10, 0, (func_8012FF58() / 10) * 0x14);
                 hit += 0x1000;
@@ -8313,7 +8314,8 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         case 0x30:
             hit = 0;
             do {
-                r2 = (s16)(arg0->unkA2 + hit) & 0x1FFF; v1 = (s16)r2;
+                spAE = (s16)(arg0->unkA2 + hit) & 0x1FFF;
+                v1 = spAE;
                 sp78 = func_8001EAD0(v1), sp80 = func_8001EB64(v1), sp84 = func_8001EAD0(v1), fs1 = func_8001EAD0(0x1C7), v0 = func_801FD168((f32) (((f64) sp78 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) sp80 * 10.0) + (f64) arg0->unk9C), (f32) ((f64) sp84 * 5.0), (f32) ((f64) -fs1 * 4.7), (f32) ((f64) func_8001EB64(v1) * 5.0), 0x1C7, v1, arg0->unkA4, 0x13, 0, 0);
                 if (v0 != 0) {
                     func_801FD260(v0, arg0);
@@ -8370,9 +8372,9 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
             arg0->unk44 = 0.0;
             arg1->unk4->unk22 = 0;
         } else {
-            v0 = func_8001EF38(((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94, ((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C);
-            arg0->unk40 = (f32) (((f64) func_8001EAD0((s16)v0 + (spAE = v0, 0)) * 0.02) + (r2 = *(u16 *) &spAE, (f64) arg0->unk40));
-            arg0->unk48 = (f32) ((f64) func_8001EB64(r2) * 0.02 + (r2 = 0, (f64) arg0->unk48));
+            spAE = func_8001EF38(((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94, ((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C);
+            arg0->unk40 += func_8001EAD0(spAE) * 0.02;
+            arg0->unk48 += func_8001EB64(spAE) * 0.02;
             if ((f64) arg0->unk40 < -0.8) {
                 arg0->unk40 = -0.8f;
             }
@@ -8393,8 +8395,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
             arg1->unk4->unk30->unkC = arg0->unk9C;
             if ((s0 >= 0x1E) && (s0 < 0x96)) {
                 if (!(s0 % 4)) {
-                    fs0 = arg0->unk98;
-                    if (func_80108590(arg0->unk94, fs0 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) fs0 - 60.0), arg0->unk9C) != 0) {
+                    if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 60.0), arg0->unk9C) != 0) {
                         func_80380F94(arg0->unk94, D_801BBF74, arg0->unk9C, 0, 0.0, 0.0, 0x20);
                     }
                 }
@@ -8407,9 +8408,8 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         }
         break;
     case 6:
-        fs0 = arg0->unk98;
         arg0->unk44 = (f32) ((f64) arg0->unk44 - 0.1);
-        if (func_80108590(arg0->unk94, fs0 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) fs0 - 3.6), arg0->unk9C) != 0) {
+        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 3.6), arg0->unk9C) != 0) {
             if ((f64) arg0->unk44 < -0.5) {
                 func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x1FE);
                 func_80380F94(arg0->unk94, arg0->unk98 - 2.0f, arg0->unk9C, 0, 0.0, 0.0, 0x1F);
@@ -8422,9 +8422,8 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         }
         break;
     case 7:
-        fs0 = arg0->unk98;
         arg0->unk44 = (f32) ((f64) arg0->unk44 - 0.1);
-        if (func_80108590(arg0->unk94, fs0 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) fs0 - 3.6), arg0->unk9C) != 0) {
+        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 3.6), arg0->unk9C) != 0) {
             arg0->unk98 = D_801BBF74 + 3.0f;
             arg0->unk90 = 8;
             arg0->unk3C = 0;
@@ -8445,9 +8444,9 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         case 9:
         case 15:
         case 21:
-            s0 = func_8012C6B4(0xA);
+            scatterX = func_8012C6B4(0xA);
             i = func_8012C6B4(0xA);
-            func_80380F94((f32) (s0 - 5) + arg0->unk94, (f32) i + arg0->unk98, (f32) (func_8012C6B4(0xA) - 5) + arg0->unk9C, 0, 0.0, 0.0, 0x12);
+            func_80380F94((f32) (scatterX - 5) + arg0->unk94, (f32) i + arg0->unk98, (f32) (func_8012C6B4(0xA) - 5) + arg0->unk9C, 0, 0.0, 0.0, 0x12);
             break;
         case 18:
             arg1->unk0->unk22 = 0;
@@ -8462,8 +8461,9 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
     }
     spA0 = func_80130038(arg0->unk40, 0.0, arg0->unk48);
     if (spA0 != (f32) 0.0) {
-        v0 = func_8001EF38(arg0->unk40, arg0->unk48); fs1 = func_8001EAD0((s16)v0 + (spAE = v0, 0)); r2 = *(u16 *) &spAE;
-        if (func_80108590(arg0->unk94, fs0 = arg0->unk98, arg0->unk9C, (f32) (((f64) fs1 * 12.0) + (f64) arg0->unk94), fs0, (f32) (((f64) func_8001EB64(r2) * 12.0) + (f64) arg0->unk9C)) != 0) {
+        spAE = func_8001EF38(arg0->unk40, arg0->unk48);
+        fs1 = func_8001EAD0(spAE);
+        if (func_80108590(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) (((f64) fs1 * 12.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) func_8001EB64(spAE) * 12.0) + (f64) arg0->unk9C)) != 0) {
             len = func_80130038(*(f32 *) (D_801BBBF0 + 0x35C), 0.0, *(f32 *) (D_801BBBF0 + 0x364));
             sp84 = D_801BBF44[2];
             fs1 = -(((arg0->unk48 * D_801BBF54) + (arg0->unk40 * sp84)) / (spA0 * len));

@@ -32,7 +32,7 @@ extern struct func_80243290_StructTriple D_802520BC;
 void func_80242730(func_80242730_StructArg *arg0, void **arg1) {
     ((func_80242730_StructOuter *) *arg1)->unk2C->unk4 = -59.5f;
     ((func_80242730_StructOuter *) *arg1)->unk2C->unk8 = 0.0f;
-    ((func_80242730_StructOuter *) *arg1)->unk2C->unkC = D_802585E8;
+    ((func_80242730_StructOuter *) *arg1)->unk2C->unkC = 278.600006f;
     ((func_80242730_StructOuter *) *arg1)->unk2C->unk12 = 0x1B1C;
     func_8013A1B4(arg1, D_802520BC, 0xFFFFFF);
     arg0->unk90 = 0;

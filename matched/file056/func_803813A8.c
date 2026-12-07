@@ -66,7 +66,7 @@ void func_803813A8(struct func_803813A8_StructA *arg0, struct func_803813A8_Stru
     (*arg1)->unk30->unk4C = 0xFF;
     (*arg1)->unk30->unk4D = 0x1A;
     (*arg1)->unk30->unk4E = 0x40;
-    t = (f32)func_8012C6B4(0x96) / D_80389AD8 + D_80389AE0;
+    t = (f32)func_8012C6B4(0x96) / (1000.0) + (0.05);
     (*arg1)->unk30->unk18 = t;
     (*arg1)->unk30->unk1C = t;
     (*arg1)->unk30->unk20 = t;

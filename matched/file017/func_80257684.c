@@ -59,9 +59,9 @@ void func_80257684(func_80256CB0_StructA *arg0, func_80256CB0_StructM **arg1) {
     (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
     inner = (*arg1)->unk30;
-    if ((f64) inner->unk18 < D_8025DCB0) {
+    if ((f64) inner->unk18 < 0.1) {
         f64 step;
-        step = D_8025DCB8;
+        step = 0.002;
         inner->unk18 = (f32) ((f64) inner->unk18 + step);
         inner = (*arg1)->unk30;
         inner->unk1C = (f32) ((f64) inner->unk1C + step);

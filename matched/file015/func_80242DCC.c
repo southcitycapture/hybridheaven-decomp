@@ -62,7 +62,7 @@ void func_80242DCC(func_80242DCC_StructActor *arg0, s32 arg1) {
         return;
     }
     if ((func_80010550(arg1, target, (s32)arg0) != 0) && (func_800178E8() != 0)) {
-        func_80242DCC_SET_PATH(-115.0f, D_80258628, D_8025862C, D_80258630, 23.0f, D_80258634);
+        func_80242DCC_SET_PATH(-115.0f, 1.39999998f, 334.700012f, (-43.5999985f), 23.0f, 285.200012f);
         func_8011AAF4(D_80258510, 0x3F0, arg0, 0, 1, 0.0f, func_80242DCC_CAM->camFrom[0], func_80242DCC_CAM->camFrom[1], func_80242DCC_CAM->camFrom[2], 0.0f, func_80242DCC_CAM->camTo[0], func_80242DCC_CAM->camTo[1], func_80242DCC_CAM->camTo[2], 0.0f, 35.0f, -1, -1);
         func_800058DC(arg0, func_80242F38);
     }

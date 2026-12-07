@@ -18,7 +18,7 @@ void func_801CF700(void *arg0) {
     s64 d;
 
     d = func_801C0B2C() - D_801E1268;
-    if (D_801DAE88[D_801E1270].thr <= func_80034C24(d) / D_801DD458) {
+    if (D_801DAE88[D_801E1270].thr <= func_80034C24(d) / 1000000.0) {
         s32 k = D_801DAE88[D_801E1270].action;
         if (k == 0) goto c0;
         if (k == 1) goto c1;

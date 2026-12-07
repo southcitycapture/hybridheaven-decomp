@@ -8,6 +8,8 @@ void func_801CCE88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_801CCEC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_801CD5C8(s32, s32, s32, s32);
 
+#define FADE(time, from, to) (((func_80034C24(time) / 1000000.0) / 7) * ((to) - (from)) + (from))
+
 s32 func_801E305C(s32 arg0, s32 arg1) {
     s64 time;
     f32 x;
@@ -26,10 +28,10 @@ s32 func_801E305C(s32 arg0, s32 arg1) {
         return 11;
     }
     time = func_801C0F18(1, 0);
-    x = ((func_80034C24(time) / 1000000.0) / 7) * -11.0 + 17.0;
-    r = ((func_80034C24(time) / 1000000.0) / 7) * 0;
-    g = ((func_80034C24(time) / 1000000.0) / 7) * -255.0 + 255.0;
-    b = ((func_80034C24(time) / 1000000.0) / 7) * -255.0 + 255.0;
+    x = FADE(time, 17, 6);
+    r = FADE(time, 0, 0);
+    g = FADE(time, 255.0, 0.0);
+    b = FADE(time, 255.0, 0.0);
     func_801CD5C8(0, 1, 2, (s8)(s32)(x * 0.7111111283f));
     func_801CD5C8(1, 1, 2, (s8)(s32)(x * 0.7111111283f));
     func_801CCE88(0, (u32)r & 0xFF, (u32)g & 0xFF, (u32)b & 0xFF);

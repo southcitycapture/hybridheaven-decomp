@@ -59,13 +59,13 @@ void func_80128EB0(func_80128EB0_Struct *arg0, func_80128EB0_Root **arg1) {
         ((func_80128EB0_StructB *)arg0->unk24->unk30)->unk24 = 0x60100;
         (*arg1)->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
         arg0->unk24->unk24 = 0x80000500;
-        arg0->unk40 = ((f32)func_8012C6B4(200) - 100.0) / D_8018CD30;
+        arg0->unk40 = ((f32)func_8012C6B4(200) - 100.0) / 4000.0;
         if (arg0->unk9C != 0.0f) {
             arg0->unk44 = arg0->unk9C;
         } else {
-            arg0->unk44 = D_8018CD38;
+            arg0->unk44 = 0.100000001f;
         }
-        arg0->unk48 = ((f32)func_8012C6B4(200) - 100.0) / D_8018CD40;
+        arg0->unk48 = ((f32)func_8012C6B4(200) - 100.0) / 4000.0;
         (*arg1)->unk30->unk18 = 0.0f;
         (*arg1)->unk30->unk1C = 0.0f;
         func_800058DC(arg0, (void *)func_80129040);

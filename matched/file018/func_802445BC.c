@@ -24,6 +24,6 @@ extern f32 D_8025BF7C;
 
 void func_802445BC(struct func_802445BC_Struct0 *arg0, s32 arg1) {
     if (func_80133A24(0x144) != 0) {
-        arg0->unk24->unk30->unk4 = D_8025BF7C;
+        arg0->unk24->unk30->unk4 = 3000.0f;
     }
 }

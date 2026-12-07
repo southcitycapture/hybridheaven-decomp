@@ -52,8 +52,8 @@ void func_801D2AA4(func_801D2AA4_Struct *arg0, s32 **arg1) {
     func_801CD878(arg0, arg1);
     i = 0;
     if (arg0->unk94 > 0) {
-        k9 = D_801E3638;
-        k1 = D_801E3640;
+        k9 = 0.9;
+        k1 = 0.1;
         do {
             o = *(func_801D2AA4_Obj **)((u8 *)arg1[i] + 0x30);
             i = (i + 1) & 0xFF;

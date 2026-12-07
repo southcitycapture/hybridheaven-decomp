@@ -404,15 +404,58 @@ struct func_8037B23C_StructB {
     struct func_8037B23C_StructC *unk30;
 };
 
+#undef func_8037B530
+#define func_8037AED8_Obj func_8037AED8_Obj__func_8037B23C_e1a3ddc9
+#define func_8037B23C_StructB func_8037B23C_StructB__func_8037B23C_e1a3ddc9
+#define func_8037B23C_StructC func_8037B23C_StructC__func_8037B23C_e1a3ddc9
+#define func_8037B530 func_8037B530__func_8037B23C_e1a3ddc9
+#define func_8037EB58_Struct func_8037EB58_Struct__func_8037B23C_e1a3ddc9
+struct func_8037AED8_Obj {
+    u8 pad[0xA4];
+    s16 unkA4;
+    s16 unkA6;
+    u8 unkA8;
+    u8 padA9[7];
+    s16 unkB0;
+};
+struct func_8037EB58_Struct {
+    u8 pad[0xA8];
+    u8 unkA8;
+    u8 padA9[7];
+    s16 unkB0;
+};
+
+void func_8037B530(struct func_8037EB58_Struct *arg0, s32 arg1);
+
+struct func_8037B23C_StructC {
+    u8 pad[9];
+    u8 unk9;
+    u8 unkA;
+    u8 unkB;
+    u8 unkC;
+};
+struct func_8037B23C_StructB {
+    u8 pad[0x22];
+    u8 unk22;
+    u8 pad23[0xD];
+    struct func_8037B23C_StructC *unk30;
+};
+
+#define DPRINT(args) ((void)(args))
+
 void func_8037B23C(struct func_8037AED8_Obj *arg0, s32 arg1)
 {
   u8 *tab;
   f32 f;
   f32 g;
+  s16 n;
   if (arg0->unkA8 == 0)
   {
     tab = D_801BC03C;
- do { } while (0);
+    if (tab != NULL)
+    {
+      DPRINT((tab));
+    }
   }
   else
   {
@@ -424,7 +467,8 @@ void func_8037B23C(struct func_8037AED8_Obj *arg0, s32 arg1)
     return;
   }
   ((struct func_8037B23C_StructB *) D_8008DA88)->unk22 = 1;
-  if ((*((s16 *) (tab + 6))) < 0x1E)
+  n = *((s16 *) (tab + 6));
+  if (n < 0x1E)
   {
     if (func_8001EAD0((arg0->unkB0 << 7) + 0x800) < 0.0f)
     {
@@ -449,12 +493,19 @@ void func_8037B23C(struct func_8037AED8_Obj *arg0, s32 arg1)
     arg0->unkB0 = arg0->unkB0 + 1;
     return;
   }
-  if ((*((s16 *) (tab + 6))) == 0x1E)
+  if (n == 0x1E)
   {
     arg0->unkB0 = 0x14;
     func_800058DC(arg0, func_8037B530);
   }
 }
+#undef DPRINT
+#undef func_8037AED8_Obj
+#undef func_8037B23C_StructB
+#undef func_8037B23C_StructC
+#undef func_8037B530
+#undef func_8037EB58_Struct
+#define func_8037B530 func_8037B530__func_8037B23C
 #undef func_8037B530
 
 #define func_8037B23C func_8037B23C__func_8037B530

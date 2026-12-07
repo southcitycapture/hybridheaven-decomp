@@ -123,7 +123,7 @@ s32 func_8020F4D4(func_8020F4D4_StructA *arg0, func_8020F4D4_StructO **arg1) {
         if (arg0->unk90 != 9) goto state_done;
         goto state_nine;
     } else {
-        arg0->unk44 = (f64) arg0->unk44 - D_8021AC08;
+        arg0->unk44 = (f64) arg0->unk44 - 0.1;
         if ((arg0->unk44 < 0.0f) && ((f64) arg0->unk98 < (f64) D_801BBCD0->inner->y + 30.0)) {
             arg0->unk90 = 9;
             arg0->unk3C = 0;
@@ -132,17 +132,17 @@ s32 func_8020F4D4(func_8020F4D4_StructA *arg0, func_8020F4D4_StructO **arg1) {
     }
 state_nine:
     {
-        arg0->unk44 = (f64) arg0->unk44 * D_8021AC10;
+        arg0->unk44 = (f64) arg0->unk44 * 0.8;
         if (sp48 < 60) {
             temp_v0_2 = D_801BBCD0->inner;
             temp_v0_3 = func_8001EF38(temp_v0_2->x - arg0->unk94, temp_v0_2->z - arg0->unk9C);
             sp52 = temp_v0_3;
             temp_v0_3 = (s16)temp_v0_3;
-            arg0->unk40 += func_8001EAD0(temp_v0_3) * D_8021AC18;
-            arg0->unk48 += func_8001EB64(sp52) * D_8021AC20;
+            arg0->unk40 += func_8001EAD0(temp_v0_3) * 0.1;
+            arg0->unk48 += func_8001EB64(sp52) * 0.1;
         }
         if (sp48 >= 150) {
-            k = D_8021AC28;
+            k = 1.1;
             arg0->unk40 = (f64) arg0->unk40 * k;
             arg0->unk48 = (f64) arg0->unk48 * k;
         }
@@ -173,7 +173,7 @@ state_done:
         }
         func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x3A9);
         func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 16);
-        k = D_8021AC30;
+        k = 0.2;
         arg0->unk40 = (f64) arg0->unk40 * k;
         arg0->unk48 = (f64) arg0->unk48 * k;
     }

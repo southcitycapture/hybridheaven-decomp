@@ -27,7 +27,7 @@ void func_801C8B20(func_801C8B20_Arg *arg0, func_801C8B20_Outer **arg1) {
     func_801C8B20_Inner *t;
 
     t = (*arg1)->unk30;
-    t->unk8 = (f32) ((f64) t->unk8 + D_801CF3B8);
+    t->unk8 = (f32) ((f64) t->unk8 + (0.2));
     sp24 = (*arg1)->unk30->unk8;
     arg0->unk94 = arg0->unk94 + 0x64;
     arg0->unk96 = arg0->unk96 + 0x96;

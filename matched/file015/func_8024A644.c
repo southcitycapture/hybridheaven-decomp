@@ -22,6 +22,11 @@ typedef struct {
 #define GG ((func_8024A644_StructG *)&D_801BBBF0)
 
 extern s32 func_800178E8(void);
+extern const f32 D_802592E4__load_func_8024A644;
+extern const f32 D_802592E8__load_func_8024A644;
+extern const f32 D_802592EC__load_func_8024A644;
+extern const f32 D_802592F0__load_func_8024A644;
+extern const f32 D_802592F4__load_func_8024A644;
 void func_8024A644(s32 arg0, s32 arg1) {
     struct { s16 unk00; s32 unk04; f32 unk08; u8 pad[0x14]; } sp;
 
@@ -31,12 +36,12 @@ void func_8024A644(s32 arg0, s32 arg1) {
         sp.unk04 = 0x0348007A;
         sp.unk08 = 10.0f;
         D_801C2F0C(4, &sp);
-        GG->unk1E8 = D_802592E4;
-        GG->unk1EC = D_802592E8;
-        GG->unk1F0 = D_802592EC;
+        GG->unk1E8 = (D_802592E4__load_func_8024A644);
+        GG->unk1EC = (D_802592E8__load_func_8024A644);
+        GG->unk1F0 = (D_802592EC__load_func_8024A644);
         GG->unk1F4 = -75.0f;
-        GG->unk1F8 = D_802592F0;
-        GG->unk1FC = D_802592F4;
+        GG->unk1F8 = (D_802592F0__load_func_8024A644);
+        GG->unk1FC = (D_802592F4__load_func_8024A644);
         func_8011AAF4(D_802591F0, 0x143, (void *)arg0, 0, 1, 0.0f, GG->unk1E8, GG->unk1EC, GG->unk1F0, 0.0f, GG->unk1F4, GG->unk1F8, GG->unk1FC, 0.0f, 35.0f, -1, -1);
         func_800058DC((void *)arg0, (void *)func_8024A780);
     }

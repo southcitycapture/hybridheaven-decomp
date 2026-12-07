@@ -36,6 +36,6 @@ s32 func_801E48E8(s32 arg0, s32 arg1) {
     temp_v0 = func_801C1134(3, 2);
     var_ft1 = (f32) temp_v0;
     quot = var_ft1 / 5.0f;
-    ((func_801E48E8_StructA *) D_8038D8D0)->unkC->unk30->unk4 = (D_801EA52C * quot) + D_801EA530;
+    ((func_801E48E8_StructA *) D_8038D8D0)->unkC->unk30->unk4 = (0.199998856f * quot) + (-18.8999996f);
     return 5;
 }

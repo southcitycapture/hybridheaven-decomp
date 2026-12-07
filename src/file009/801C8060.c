@@ -535,6 +535,7 @@ extern void func_8012C89C(void *, s32, u16, u16);
 extern u16 D_801E0BE4[];
 extern u16 D_801E0C24[];
 
+extern s32 func_80006214(void *);
 void func_801C8A94(void *arg0, struct func_801C8A94_Node **arg1) {
     extern void func_800058DC(void *, void *);
     s8 i;

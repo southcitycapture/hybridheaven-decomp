@@ -14,6 +14,7 @@ typedef struct func_801E3A38_StructA {
 extern func_801E3A38_StructA *D_8038D8D0;
 
 
+
 typedef struct func_801E2968_StructC {
     u8 pad0[4];
     f32 x;
@@ -56,24 +57,23 @@ extern u8 D_801D96C8[];
 extern u8 D_801D9FE8[];
 extern const f32 D_801E76DC;
 
-#define OBJ(i) ((*(func_801E2968_StructA **)&D_8038D8D0)->items[(i)])
-#define DATA(i) (OBJ(i)->data)
-#define SETUP(i, tex, sz) \
-    do { } while (0); \
-    DATA(i)->image = (s32)(tex) | 0x40000000; \
-    DATA(i)->size = (sz); \
-    DATA(i)->color[0] = 0xFF; \
-    DATA(i)->color[1] = 0xFF; \
-    DATA(i)->color[2] = 0xFF; \
-    DATA(i)->color[3] = 0xFF
-#define INIT(i, vx, vy, vz, rot, sc) \
-    DATA(i)->x = (vx); \
-    DATA(i)->y = (vy); \
-    DATA(i)->z = (vz); \
-    DATA(i)->angle = (rot); \
-    DATA(i)->scaleX = (sc); \
-    DATA(i)->scaleY = (sc); \
-    DATA(i)->scaleZ = (sc)
+#define E2968_OBJ(i) ((*(func_801E2968_StructA **)&D_8038D8D0)->items[(i)])
+#define E2968_DATA(i) (E2968_OBJ(i)->data)
+#define E2968_SETUP(i, tex, sz) \
+    do { E2968_DATA(i)->image = (s32)(tex) | 0x40000000; } while (0); \
+    E2968_DATA(i)->size = (sz); \
+    E2968_DATA(i)->color[0] = 0xFF; \
+    E2968_DATA(i)->color[1] = 0xFF; \
+    E2968_DATA(i)->color[2] = 0xFF; \
+    E2968_DATA(i)->color[3] = 0xFF
+#define E2968_INIT(i, vx, vy, vz, rot, sc) \
+    E2968_DATA(i)->x = (vx); \
+    E2968_DATA(i)->y = (vy); \
+    E2968_DATA(i)->z = (vz); \
+    E2968_DATA(i)->angle = (rot); \
+    E2968_DATA(i)->scaleX = (sc); \
+    E2968_DATA(i)->scaleY = (sc); \
+    E2968_DATA(i)->scaleZ = (sc)
 
 s32 func_801E2968(s32 arg0, f32 arg1)
 {
@@ -97,66 +97,66 @@ s32 func_801E2968(s32 arg0, f32 arg1)
     func_80006214(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x46A, 0);
     func_8012C89C(D_8038D8CC, 1, 0x46A, 1);
-    SETUP(1, D_801D9768, 0x100);
+    E2968_SETUP(1, D_801D9768, 0x100);
     func_8012C89C(D_8038D8CC, 2, 0x46A, 2);
-    SETUP(2, D_801D97C0, 0x100);
+    E2968_SETUP(2, D_801D97C0, 0x100);
     func_8012C89C(D_8038D8CC, 3, 0x46A, 3);
-    SETUP(3, D_801D97C0, 0x100);
+    E2968_SETUP(3, D_801D97C0, 0x100);
     func_8012C89C(D_8038D8CC, 4, 0x46A, 4);
-    SETUP(4, D_801D9628, 0x100);
+    E2968_SETUP(4, D_801D9628, 0x100);
     func_8012C89C(D_8038D8CC, 5, 0x4D9, 0);
-    SETUP(5, D_801D96C8, 0x100);
+    E2968_SETUP(5, D_801D96C8, 0x100);
     func_8012C89C(D_8038D8CC, 6, 0x46A, 9);
-    DATA(6)->image = (s32)D_801D9FE8 | 0x40000000;
-    DATA(6)->size = 0x300;
-    DATA(6)->color[0] = 0xFF;
-    DATA(6)->color[1] = 0xFF;
-    DATA(6)->color[2] = 0xFF;
-    DATA(6)->color[3] = 0x7F;
-    DATA(6)->color[4] = 0xFF;
-    DATA(6)->color[5] = 0xFF;
-    DATA(6)->color[6] = 0xFF;
-    DATA(6)->color[7] = 0x7F;
+    E2968_DATA(6)->image = (s32)D_801D9FE8 | 0x40000000;
+    E2968_DATA(6)->size = 0x300;
+    E2968_DATA(6)->color[0] = 0xFF;
+    E2968_DATA(6)->color[1] = 0xFF;
+    E2968_DATA(6)->color[2] = 0xFF;
+    E2968_DATA(6)->color[3] = 0x7F;
+    E2968_DATA(6)->color[4] = 0xFF;
+    E2968_DATA(6)->color[5] = 0xFF;
+    E2968_DATA(6)->color[6] = 0xFF;
+    E2968_DATA(6)->color[7] = 0x7F;
     func_8012C89C(D_8038D8CC, 7, 0x46A, 0xE);
-    SETUP(7, D_801D9628, 0x100);
+    E2968_SETUP(7, D_801D9628, 0x100);
     func_8012C89C(D_8038D8CC, 8, 0x46A, 0xF);
-    SETUP(8, D_801D9628, 0x100);
+    E2968_SETUP(8, D_801D9628, 0x100);
     func_8012C89C(D_8038D8CC, 9, 0x46A, 0x10);
-    SETUP(9, D_801D9628, 0x100);
+    E2968_SETUP(9, D_801D9628, 0x100);
     func_8012C89C(D_8038D8CC, 0xA, 0x46A, 0x11);
-    SETUP(10, D_801D9628, 0x100);
+    E2968_SETUP(10, D_801D9628, 0x100);
     func_8012C89C(D_8038D8CC, 0xB, 0x46A, 0x12);
-    SETUP(11, D_801D9628, 0x100);
+    E2968_SETUP(11, D_801D9628, 0x100);
     func_8012C89C(D_8038D8CC, 0xC, 0x46A, 0xA);
-    SETUP(12, D_801D9628, 0x100);
-    OBJ(12)->visible = 0;
+    E2968_SETUP(12, D_801D9628, 0x100);
+    E2968_OBJ(12)->visible = 0;
     func_8012C89C(D_8038D8CC, 0xD, 0x46A, 0xB);
-    SETUP(13, D_801D9628, 0x100);
-    OBJ(13)->visible = 0;
+    E2968_SETUP(13, D_801D9628, 0x100);
+    E2968_OBJ(13)->visible = 0;
     func_8012C89C(D_8038D8CC, 0xE, 0x46A, 0xC);
-    SETUP(14, D_801D9628, 0x100);
-    OBJ(14)->visible = 0;
+    E2968_SETUP(14, D_801D9628, 0x100);
+    E2968_OBJ(14)->visible = 0;
     func_8012C89C(D_8038D8CC, 0xF, 0x46A, 0xD);
-    DATA(15)->image = (arg1 = D_801E76DC, (s32)D_801D9628 | 0x40000000);
-    DATA(15)->size = 0x100;
-    DATA(15)->color[0] = 0xFF;
-    DATA(15)->color[1] = 0xFF;
-    DATA(15)->color[2] = 0xFF;
-    DATA(15)->color[3] = 0xFF;
-    OBJ(15)->visible = 0;
+    E2968_DATA(15)->image = (arg1 = 0.00999999978f, (s32)D_801D9628 | 0x40000000);
+    E2968_DATA(15)->size = 0x100;
+    E2968_DATA(15)->color[0] = 0xFF;
+    E2968_DATA(15)->color[1] = 0xFF;
+    E2968_DATA(15)->color[2] = 0xFF;
+    E2968_DATA(15)->color[3] = 0xFF;
+    E2968_OBJ(15)->visible = 0;
 
-    INIT(0, 0.0f, 0.0f, 0.0f, 0, 1.0f);
-    INIT(1, 0.0f, 0.0f, 0.0f, 0, 1.0f);
-    INIT(2, 0.0f, 0.0f, 0.0f, 0, 1.0f);
-    INIT(3, -19.0f, 0.0f, 65.0f, 0, 1.0f);
-    INIT(4, 0.0f, 0.0f, 0.0f, 0, 1.0f);
-    INIT(5, 0.0f, -20.0f, 0.0f, 0x800, arg1);
-    INIT(6, 0.0f, 0.0f, 0.0f, 0, 1.0f);
+    E2968_INIT(0, 0.0f, 0.0f, 0.0f, 0, 1.0f);
+    E2968_INIT(1, 0.0f, 0.0f, 0.0f, 0, 1.0f);
+    E2968_INIT(2, 0.0f, 0.0f, 0.0f, 0, 1.0f);
+    E2968_INIT(3, -19.0f, 0.0f, 65.0f, 0, 1.0f);
+    E2968_INIT(4, 0.0f, 0.0f, 0.0f, 0, 1.0f);
+    E2968_INIT(5, 0.0f, -20.0f, 0.0f, 0x800, arg1);
+    E2968_INIT(6, 0.0f, 0.0f, 0.0f, 0, 1.0f);
     for (i = 0; i < 5; i++) {
-        INIT(i + 7, 0.0f, 0.0f, 0.0f, 0, 1.0f);
+        E2968_INIT(i + 7, 0.0f, 0.0f, 0.0f, 0, 1.0f);
     }
     for (i = 0; i < 4; i++) {
-        INIT(i + 12, 0.0f, 0.0f, 0.0f, 0, 1.0f);
+        E2968_INIT(i + 12, 0.0f, 0.0f, 0.0f, 0, 1.0f);
     }
     return 2;
 }

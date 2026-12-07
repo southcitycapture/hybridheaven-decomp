@@ -27,7 +27,7 @@ void func_80382724(func_80382724_StructC *arg0, func_80382724_StructA **arg1) {
     (*arg1)->p30->fC = arg0->f9C;
     (*arg1)->p30->h14 = 0x800;
     (*arg1)->p30->f18 = 0.5f;
-    (*arg1)->p30->f1C = D_80389B28;
+    (*arg1)->p30->f1C = (0.009999999776482582f);
     (*arg1)->p30->f20 = 0.5f;
     (*arg1)->p30->b48 = 0xFF;
     (*arg1)->p30->b49 = 0xFF;

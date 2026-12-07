@@ -73,7 +73,7 @@ void func_80246C5C(func_80246C5C_Struct *arg0, s32 arg1) {
             facing.relativeAngle &= 0xFFFF;
             if ((s32)facing.relativeAngle < 0x200 || ((s32)facing.relativeAngle >= 0x1E01 && (s32)facing.relativeAngle < 0x1FFF)) {
                 *(s16 *)(facing.inner + 0x78) = 1;
-                func_80127430(arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, *(s32 *)((u8 *)arg0->unk24->unk2C + 0xC), 0x66A, D_8025C5B4, 1.0f);
+                func_80127430(arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, *(s32 *)((u8 *)arg0->unk24->unk2C + 0xC), 0x66A, 1.79999995f, 1.0f);
                 func_800058DC(arg0, func_80246DA0);
             }
             func_8012A94C(arg0, 0x40);

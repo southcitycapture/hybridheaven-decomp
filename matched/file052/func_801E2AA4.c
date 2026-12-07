@@ -29,7 +29,7 @@ s32 func_801E2AA4(s32 arg0, s32 arg1) {
     if (D_801E57B8 >= 0x10) {
         ((struct func_801E2AA4_Struct_A *) D_8038D8D0)->unk24->unk30->unk4 = 0.0f;
         ((struct func_801E2AA4_Struct_A *) D_8038D8D0)->unk24->unk30->unk8 = 0.0f;
-        ((struct func_801E2AA4_Struct_A *) D_8038D8D0)->unk24->unk30->unkC = D_801E5998;
+        ((struct func_801E2AA4_Struct_A *) D_8038D8D0)->unk24->unk30->unkC = 45.2000008f;
         ((struct func_801E2AA4_Struct_A *) D_8038D8D0)->unk24->unk22 = 1;
         func_801C1000(3, 0);
         func_8038D28C(0x210);

@@ -46,7 +46,7 @@ void func_801C0694(func_801C0694_Struct *arg0, func_801C0694_Holder **arg1) {
     func_80005E44(arg0, D_80164F30);
     func_80006214(arg0);
     func_8012636C(arg0, 0);
-    k = D_801CEAC4;
+    k = (0.009999999776482582f);
     arg0->unk2C |= 0x20;
     (*arg1)->unk2C->unk18 = k;
     (*arg1)->unk2C->unk1C = k;
@@ -73,7 +73,7 @@ c1:
     arg0->unk24->unk2C->unk12 = -0x800;
     return;
 c2:
-    k = D_801CEAC8;
+    k = (0.10000000149011612f);
     (*arg1)->unk2C->unk18 = k;
     (*arg1)->unk2C->unk1C = k;
     (*arg1)->unk2C->unk20 = k;

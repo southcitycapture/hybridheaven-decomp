@@ -26,10 +26,10 @@ c1:
         return 0x14;
     }
     t = func_801C0F18(4, 2);
-    CHAIN->unk24->unk2C->unk4 = (f32)(func_80034C24(t) / D_801F4AE0) * 0.5f * -13.0f + 35.0f;
+    CHAIN->unk24->unk2C->unk4 = (f32)(func_80034C24(t) / (1000000.0)) * 0.5f * -13.0f + 35.0f;
     if (func_801D5998(0x03200052, 0x18) != 0 || func_801D5998(0x03200052, 0x38) != 0) {
         p = CHAIN->unk24->unk2C;
-        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x678, D_801F4AE8, 1.0f);
+        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x678, (1.2000000476837158f), 1.0f);
     }
 done:
     return 0x13;

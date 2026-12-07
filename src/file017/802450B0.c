@@ -797,8 +797,6 @@ extern void func_80246284(s32 arg0, s32 arg1);
 
 void func_80246214(func_80246214_StructObj *arg0, s32 arg1)
 {
-  s32 temp_v1;
-  s32 temp_v0;
   if (func_80133A24(D_8025DDB0->unkA2) == 0)
   {
     return;
@@ -807,10 +805,7 @@ void func_80246214(func_80246214_StructObj *arg0, s32 arg1)
   {
     return;
   }
-  temp_v0 = arg0->unk3C;
-  temp_v1 = temp_v0 >= 0x1E;
-  arg0->unk3C = temp_v0 + 1;
-  if (temp_v1 != (temp_v1 * 0))
+  if (arg0->unk3C++ >= 0x1E)
   {
     func_800058DC(arg0, func_80246284);
   }

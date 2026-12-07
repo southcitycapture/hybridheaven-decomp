@@ -51,5 +51,5 @@ void func_802441AC(void) {
     D_801BBBF0.unkF33 = 0;
     D_801BBBF0.unkF34 = 0;
     D_801BBBF0.unkF35 = 0xB9;
-    D_801BBBF0.unk2A0 = D_8025C79C;
+    D_801BBBF0.unk2A0 = 1535.0f;
 }

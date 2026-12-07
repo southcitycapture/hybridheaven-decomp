@@ -60,7 +60,7 @@ void func_80245B20(func_80245B20_StructP *arg0, func_80245B20_StructA **arg1) {
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 0);
     func_8012D918(arg0, 0x4B7, 0, 0, 0);
-    k = D_8024F0B8;
+    k = 0.0299999993f;
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (s32)D_80249A58 | 0x40000000;
     (*arg1)->unk30->unk18 = k;

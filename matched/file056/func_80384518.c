@@ -43,7 +43,7 @@ void func_80384518(struct func_80384518_StructArg *arg0, struct func_80384518_St
     (*arg1)->unk30->unk18 = 1.5 / ((f64) temp_t0 * 6.0);
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk20 = temp_v0->unk18;
-    (*arg1)->unk30->unk1C = (f64) (temp_a3 * temp_a3) * D_80389BE8 + D_80389BF0;
+    (*arg1)->unk30->unk1C = (f64) (temp_a3 * temp_a3) * (5e-06) + (0.002);
     if (arg0->unkA8 == 0) {
         temp_v0 = (*arg1)->unk30;
         temp_v0->unk12 = (s16)((arg0->unk3C * 20) + temp_v0->unk12) & 0x1FFF;

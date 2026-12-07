@@ -52,6 +52,7 @@ extern void func_801339D0(s32);
 extern u8 D_80254B78[];
 extern u8 D_80254BC8[];
 
+extern s32 func_801505AC();
 void func_8024E43C(func_8024E43C_StructS *arg0, func_8024E43C_StructA *arg1) {
     struct { s32 w[5]; } sp24;
     if (func_80133A24(0x79) != 0) {

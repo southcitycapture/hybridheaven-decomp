@@ -381,7 +381,7 @@ void func_80133B00(func_80133B00_StructObj *arg0, func_80133B00_StructMid **arg1
         sp38.unk4 = 0x80000C00;
         func_80005F6C((s32)arg0, &sp38);
         func_80006214((s32)arg0);
-        scale = D_8018DA80;
+        scale = 0.100000001f;
         arg0->unk24->unk30->unk0 = 0x73;
         arg0->unk24->unk30->unk28 = D_3000210;
         arg0->unk24->unk2C->unk4 = G->unk11E[(arg0->unk38->unk10 >> 0x10) & 0xFF];

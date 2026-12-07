@@ -82,7 +82,7 @@ void func_80242BE0(func_80242BE0_Struct *arg0, s32 arg1) {
             sc[0] = func_8001EAD0((s32)sp76);
             sc[1] = func_8001EB64((s32)sp76);
             r = func_8012C6B4(0x46);
-            func_80129FB8(sc[0] * sp7C + POS(unk6), arg0->unk90 + POS(unk8) + 4.0, sc[1] * sp7C + POS(unkA), 0.0f, D_80246AE8, 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4, r / D_80246AF0 + D_80246AF8, 0xB, 0);
+            func_80129FB8(sc[0] * sp7C + POS(unk6), arg0->unk90 + POS(unk8) + 4.0, sc[1] * sp7C + POS(unkA), 0.0f, 0.800000012f, 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4, r / 1000.0 + 0.15, 0xB, 0);
         }
     }
     if ((arg0->unk38->unk10 >> 0x18) != 2) {

@@ -45,9 +45,9 @@ s32 func_801E90F8(s32 arg0, s32 arg1) {
     r = func_801C0F18(4, 1);
     d = func_80034C24(r);
     k = D_801EA0D4;
-    temp = (f32)(d / D_801EA5D8) / k;
-    D_801DAB14->unk8->unk8->unk24->unk2C->unk4 = temp * -7.0f + D_801EA5E0;
-    D_801DAB14->unk8->unk8->unk24->unk2C->unkC = temp * -6.0f + D_801EA5E4;
+    temp = (f32)(d / 1000000.0) / k;
+    D_801DAB14->unk8->unk8->unk24->unk2C->unk4 = temp * -7.0f + (-3.79999995f);
+    D_801DAB14->unk8->unk8->unk24->unk2C->unkC = temp * -6.0f + 81.4000015f;
     goto L;
 L:
     if (func_801C0DE4(4, 1, k) != 0) {

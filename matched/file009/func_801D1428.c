@@ -48,7 +48,7 @@ void func_801D1428(func_801D1428_Struct *arg0, func_801D1428_StructC **arg1) {
     temp_v0 = D_801CD500(arg0->unk7B, arg0->unk7F, r);
     i = 0;
     if (i < arg0->unk94) {
-        k = D_801E3600;
+        k = 0.8;
         do {
         v1 = arg1[i]->unk30;
         i++;

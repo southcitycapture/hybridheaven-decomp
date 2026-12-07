@@ -93,6 +93,7 @@ void func_8024569C(s32 arg0, func_8024569C_StructNode **arg1) {
     func_8024569C_StructConfig configs[11];
     func_8024569C_StructEntry *entry;
     u8 i;
+#define DPRINT(args) ((void)(args))
 
     for (i = 0; i < 11; i++) {
         configs[i] = D_80164F40;
@@ -133,6 +134,8 @@ void func_8024569C(s32 arg0, func_8024569C_StructNode **arg1) {
                 arg1[i]->object->env1 = D_801BBBF0.env1;
                 arg1[i]->object->env2 = D_801BBBF0.env2;
                 arg1[i]->object->env3 = D_801BBBF0.env3;
+            } else {
+                DPRINT((entry->mode));
             }
             func_8012C784(arg0, i, entry->id);
             if (entry->scale == 0) {
@@ -143,8 +146,8 @@ void func_8024569C(s32 arg0, func_8024569C_StructNode **arg1) {
             }
             break;
         }
-        do {} while (0);
     }
+#undef DPRINT
     D_80252914 = D_801BBBF0.color0;
     D_80252915 = D_801BBBF0.color1;
     D_80252916 = D_801BBBF0.color2;

@@ -1,4 +1,5 @@
 #include "context.h"
+extern s32 func_800058DC();
 
 typedef struct func_801270C0_StructObj {
     u8 pad0[0x2C];

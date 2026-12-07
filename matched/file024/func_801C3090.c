@@ -36,7 +36,7 @@ void func_801C3090(s32 arg0, func_801C3090_Obj **arg1) {
     f32 k;
 
     sp60 = D_80164F40;
-    for (i = 0, k = D_801CF294; i < 3; i++) {
+    for (i = 0, k = (0.10000000149011612f); i < 3; i++) {
         func_80005E44((void *)arg0, &sp60);
         func_80006214((void *)arg0);
         func_8012C89C(arg0, i, 0x228, 0x2A);

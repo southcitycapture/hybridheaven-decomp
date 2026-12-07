@@ -24,7 +24,7 @@ void func_8024278C(struct func_8024278C_S0 *arg0, struct func_8024278C_SA *arg1)
   }
   if (sp5C >= 0xB4)
   {
-    func_8011AAF4(D_8025C404, 0x2AA, arg0, 0, 1, 0.0f, 235.0f, 250.0f, D_8025C700, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 55.0f, -1, -1);
+    func_8011AAF4(D_8025C404, 0x2AA, arg0, 0, 1, 0.0f, 235.0f, 250.0f, 405.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 55.0f, -1, -1);
     arg1->p0->p30->f8 = -450.0f;
     ((struct func_8024278C_SE *) D_801BBCD0)->p2C->f8 = -450.0f;
     func_802441AC();

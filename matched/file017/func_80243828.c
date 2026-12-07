@@ -29,7 +29,7 @@ void func_80243828(func_80243828_Struct *arg0, s32 arg1) {
     sp38 = arg0->unk94 - D_8025DDA4;
     sp34 = arg0->unk98 - D_8025DDA8;
     sp30 = func_8002FC20(sp3C * sp3C + sp38 * sp38 + sp34 * sp34);
-    if ((f64) sp30 < D_8025C770) {
+    if ((f64) sp30 < 165.75) {
         arg0->unk40 = ((f64) sp3C * 8.0) / (f64) sp30;
         arg0->unk44 = ((f64) sp38 * 12.0) / (f64) sp30;
         arg0->unk48 = ((f64) sp34 * 8.0) / (f64) sp30;

@@ -53,7 +53,7 @@ L7:
     if (old == 45) {
         func_80380F94(arg0->x, arg0->y, arg0->z, 0.0f, 0.0f, 0.0f, 4);
         func_801FC830(arg0->x, arg0->y, arg0->z, 400.0f, 0x3D2);
-        if (func_80150584() == 0 && func_801FD644(arg0->x, arg0->y, arg0->z, 20.0f, (s16)(D_801BBCD0->inner->angle + 0x1000) & 0x1FFF, 3.0f, D_8021AA40, 15)) {
+        if (func_80150584() == 0 && func_801FD644(arg0->x, arg0->y, arg0->z, 20.0f, (s16)(D_801BBCD0->inner->angle + 0x1000) & 0x1FFF, 3.0f, (0.4000000059604645f), 15)) {
             func_80380F94(arg0->x, arg0->y, arg0->z, 0.0f, 0.0f, 0.0f, 2);
         }
     }

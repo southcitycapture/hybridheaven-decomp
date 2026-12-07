@@ -26,8 +26,8 @@ void func_8024244C(s32 arg0, s32 arg1) {
 
     if ((func_80133A24(0x73) != 0) && (func_800178E8() != 0)) {
         func_801339D0(0x73);
-        sp.unk18 = D_802585CC;
-        sp.unk1C = D_802585D0;
+        sp.unk18 = (-49.4000015f);
+        sp.unk1C = 288.399994f;
         sp.unk20 = 0.0f;
         sp.unk24 = 0x1100;
         sp.unk28 = 0x01B8001B;

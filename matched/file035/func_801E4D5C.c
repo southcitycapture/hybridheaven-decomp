@@ -35,10 +35,10 @@ s32 func_801E4D5C(s32 arg0, s32 arg1) {
         func_801C0EB0(3, 5);
         return 3;
     }
-    t = (f32)(func_80034C24(func_801C0F18(3, 5)) / D_801E8CB8) / 4.5f;
-    GP4D5C->unk14->unk30->unk4 = t * (1.0f - 1.0f) +D_801E8CC0;
-    GP4D5C->unk14->unk30->unk8 = t * D_801E8CC4 + D_801E8CC8;
-    GP4D5C->unk14->unk30->unkC = t * 16.5f + D_801E8CCC;
+    t = (f32)(func_80034C24(func_801C0F18(3, 5)) / (1000000.0)) / 4.5f;
+    GP4D5C->unk14->unk30->unk4 = t * (1.0f - 1.0f) +(373.0f);
+    GP4D5C->unk14->unk30->unk8 = t * (49.599998474121094f) + (81.4000015258789f);
+    GP4D5C->unk14->unk30->unkC = t * 16.5f + (495.29998779296875f);
     GP4D5C->unk14->unk30->unk4B = (u32)(t * -255.0f + 255.0f);
     return 2;
 }

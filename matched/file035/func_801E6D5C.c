@@ -22,7 +22,7 @@ case0:
     if (func_801C0B8C(0x29FE534) != 0) {
         FUNC_801E6D5C_OBJ->unk4 = 0.0f;
         FUNC_801E6D5C_OBJ->unk8 = 0.0f;
-        FUNC_801E6D5C_OBJ->unkC = D_801E8D48;
+        FUNC_801E6D5C_OBJ->unkC = (979.0f);
         FUNC_801E6D5C_OBJ->unk12 = 0x1800;
         D_801E8718 = 1;
     }

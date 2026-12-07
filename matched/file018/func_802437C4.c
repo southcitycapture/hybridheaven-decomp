@@ -40,7 +40,7 @@ void func_802437C4(struct func_802437C4_Struct *arg0, s32 arg1) {
         func_80010550(arg1, sp2C);
         if (func_8012A94C(arg0, 0x40) == 0) {
             temp_v0 = arg0->unk24->unk2C;
-            func_80127430(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x66D, D_8025BF70, 1.0f);
+            func_80127430(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x66D, 1.20000005f, 1.0f);
             sp2C->unk78 = 1;
             arg0->unk94 = one;
             func_800058DC(arg0, func_802438BC);

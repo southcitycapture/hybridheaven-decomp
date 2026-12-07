@@ -202,17 +202,14 @@ struct func_802487F8_C {
 
 void func_802487F8(struct func_802487F8_Arg *arg0, s32 arg1)
 {
-  s32 temp_v0;
   if (func_80133A24(0x71) != 0)
   {
-    temp_v0 = arg0->unk3C;
-    arg0->unk3C = (u16) (temp_v0 + 1);
-    if ((((s32) temp_v0) >= 5) != ((((s32) temp_v0) >= 5) * 0))
+    if (arg0->unk3C++ >= 5)
     {
       func_801C3B2C(2);
       func_801C3B10(1);
       ((struct func_802487F8_Glob *) (&D_801BBBF0))->unkE0->unk2C->unk12 = 0x1000;
-      arg0->unk90 = (f32) (((f64) ((struct func_802487F8_Glob *) (&D_801BBBF0))->unk1F0) - (((f64) ((struct func_802487F8_C *) D_8025A2B0)->unk24->unk2C->unkC) + 30.0));
+      arg0->unk90 = ((struct func_802487F8_Glob *) (&D_801BBBF0))->unk1F0 - (((struct func_802487F8_C *) D_8025A2B0)->unk24->unk2C->unkC + 30.0);
       func_801FBB30();
       func_800058DC(arg0, &func_802488BC);
     }

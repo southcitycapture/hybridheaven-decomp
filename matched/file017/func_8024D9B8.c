@@ -1,4 +1,5 @@
 #include "context.h"
+extern s32 func_801516CC();
 
 typedef struct func_8024D9B8_Struct { u8 pad0[0x3C]; u16 unk3C; } func_8024D9B8_Struct;
 typedef struct func_8024D9B8_P { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; } func_8024D9B8_P;
@@ -27,15 +28,15 @@ void func_8024D9B8(func_8024D9B8_Struct *arg0, s32 arg1) {
     t = arg0->unk3C;
     arg0->unk3C = t + 1;
     if (t == 0) {
-        func_8024CF9C(-143.0f, D_8025D258, -130.0f);
+        func_8024CF9C(-143.0f, 0.100000001f, -130.0f);
         p = ((func_8024D9B8_G *)D_801BBBF0)->unkE0->unk2C;
-        ((func_8024D9B8_G *)D_801BBBF0)->unkE0->unk2C->unk12 = func_8001EF38(D_8025D260 - p->unk4, D_8025D268 - p->unkC);
+        ((func_8024D9B8_G *)D_801BBBF0)->unkE0->unk2C->unk12 = func_8001EF38((-143.0) - p->unk4, (-130.0) - p->unkC);
         func_80020718(0x182);
     }
     if (t >= 0x1E && func_801517CC(D_8025DDF0) != 0) {
         func_801512CC(D_8025DDF0, -143.0f, 0.0f, -130.0f);
         p = ((func_8024D9B8_G *)D_801BBBF0)->unkE0->unk2C;
-        func_80151430(D_8025DDF0, func_8001EF38(p->unk4 - D_8025D270, p->unkC - D_8025D278) & 0xFFFF);
+        func_80151430(D_8025DDF0, func_8001EF38(p->unk4 - (-143.0), p->unkC - (-130.0)) & 0xFFFF);
         i = 0;
         if (func_801516CC(D_8025DDF0) > 0) {
             do {

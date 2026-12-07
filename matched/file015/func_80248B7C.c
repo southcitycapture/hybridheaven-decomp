@@ -73,7 +73,7 @@ void func_80248B7C(struct func_802486B4_Arg *arg0, s32 arg1) {
 
     t = arg0->unk3C++;
     func_8011AAF4(D_80258E40, 0x1BC, arg0, 0, 1, 0.0f, gv->unk1E8, gv->unk1EC, gv->unk1F0, 0.0f, gv->unk1F4, gv->unk1F8, gv->unk1FC, 0.0f, 35.0f, -1, -1);
-    gv->unk1EC = gv->unk1EC + D_80259118;
+    gv->unk1EC = gv->unk1EC + 0.06;
     if (t == 0) {
         s.a.h.x = 0x1000;
         s.b.w = 0x01B8000B;
@@ -89,16 +89,16 @@ void func_80248B7C(struct func_802486B4_Arg *arg0, s32 arg1) {
         s.h.h.y = 0x96;
         s.a.f = 100.0f;
         s.b.f = -160.0f;
-        s.g.f = D_80259120;
+        s.g.f = 1.20000005f;
         func_801C2F0C(2, &s);
     }
     if (((struct func_802487F8_C *)D_8025A2B0)->unk24->unk2C->unkC < -400.0f) {
-        gv->unk1E8 = D_80259124;
-        gv->unk1EC = D_80259128;
-        gv->unk1F0 = D_8025912C;
-        gv->unk1F4 = D_80259130;
-        gv->unk1F8 = D_80259134;
-        gv->unk1FC = D_80259138;
+        gv->unk1E8 = 87.1999969f;
+        gv->unk1EC = (-185.600006f);
+        gv->unk1F0 = (-404.799988f);
+        gv->unk1F4 = 111.199997f;
+        gv->unk1F8 = (-189.100006f);
+        gv->unk1FC = (-429.200012f);
         func_8011AAF4(D_80258E80, 0x1E8, arg0, 0, 1, 0.0f, gv->unk1E8, gv->unk1EC, gv->unk1F0, 0.0f, gv->unk1F4, gv->unk1F8, gv->unk1FC, 0.0f, 35.0f, -1, -1);
         arg0->unk2C &= ~0x800;
         arg0->unk3C = 0;

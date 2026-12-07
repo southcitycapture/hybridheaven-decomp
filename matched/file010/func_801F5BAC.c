@@ -20,7 +20,7 @@ void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     u16 k = 20;
 
     t = (u16)(u32)((f32)(arg0->unk3C * 0xA0) / (f32)k);
-    func_80147370(arg0->unkC, (u8)(u32)(t * D_80218CB0), (u8)(u32)(t * 0.5), (u8)(u32)(t * D_80218CB8), 0xFF);
+    func_80147370(arg0->unkC, (u8)(u32)(t * (0.8)), (u8)(u32)(t * 0.5), (u8)(u32)(t * (0.2)), 0xFF);
     func_8012A94C(arg0->unkC, 0x100);
     n = arg0->unkC->unk24->unk2C;
     x = n->unk4; y = n->unk8; z = n->unkC;

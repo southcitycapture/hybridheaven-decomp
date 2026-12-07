@@ -43,7 +43,7 @@ void func_80243988(func_80243988_Struct *arg0, func_80243988_Obj **arg1) {
     arg0->unk90 += arg0->unk40;
     arg0->unk94 += arg0->unk44;
     arg0->unk98 += arg0->unk48;
-    arg0->unk44 -= D_8025C778;
+    arg0->unk44 -= 0.4;
     (*arg1)->unk30->unk4 = arg0->unk90;
     (*arg1)->unk30->unk8 = arg0->unk94;
     (*arg1)->unk30->unkC = arg0->unk98;
@@ -58,7 +58,7 @@ void func_80243988(func_80243988_Struct *arg0, func_80243988_Obj **arg1) {
         func_80129FB8((sp[0] - 0x64) / 10.0 + arg0->unk90, (sp[1] - 0x64) / 10.0 + arg0->unk94,
                       (sp[2] - 0x64) / 10.0 + arg0->unk98, 0.0f, 0.0f, 0.0f, 0.0f,
                       0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x64, -6,
-                      func_8012C6B4(0x28) / 100.0 + D_8025C780, 5, 0);
+                      func_8012C6B4(0x28) / 100.0 + 0.3, 5, 0);
     }
     if (arg0->unk94 < -400.0f) {
         func_80005700(arg0);

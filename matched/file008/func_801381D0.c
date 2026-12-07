@@ -55,13 +55,13 @@ e2:
 c3:
         sp6C = 5;
 join:
-        arg0->unk94 = (f32) ((f64) arg0->unk94 + D_8018DCE0);
-        arg0->unk98 = (f32) ((f64) arg0->unk98 + D_8018DCE8);
+        arg0->unk94 = (f32) ((f64) arg0->unk94 + (-0.152));
+        arg0->unk98 = (f32) ((f64) arg0->unk98 + 0.258);
         sp58 = func_8012C6B4(0x80);
         sp5C = func_8012C6B4(0x1F);
         sp60 = func_8012C6B4(0x1F);
         sp64 = func_8012C6B4(0x1F);
-        func_80129FB8(arg0->unk94, 10.0f, arg0->unk98, -0.152f, 0.0f, D_8018DCF0, 0.0f, 0xFF, 0xFF, sp58, sp5C + 0xE0, sp60, sp64, 0xFF, 8, (f32) ((f64) (f32) func_8012C6B4(0xF) / 10.0), sp6C, 0);
+        func_80129FB8(arg0->unk94, 10.0f, arg0->unk98, -0.152f, 0.0f, 0.257999986f, 0.0f, 0xFF, 0xFF, sp58, sp5C + 0xE0, sp60, sp64, 0xFF, 8, (f32) ((f64) (f32) func_8012C6B4(0xF) / 10.0), sp6C, 0);
     }
     if (func_80133A24(arg0->unk38->unk10 >> 0x10) == 0) {
         func_800058DC(arg0, func_801383C0);

@@ -34,9 +34,9 @@ void func_802456A8(func_802456A8_Arg *arg0, func_802456A8_Outer **arg1) {
     func_8012C89C(arg0, 0, 0xCF, 7);
     (*arg1)->p->u24 |= 0x300;
     (*arg1)->p->u30 = (s32)D_80249A58 | 0x40000000;
-    (*arg1)->p->f1C = D_8024F098;
+    (*arg1)->p->f1C = 0.0199999996f;
     (*arg1)->p->f18 = (*arg1)->p->f1C;
-    (*arg1)->p->f20 = D_8024F09C;
+    (*arg1)->p->f20 = 0.0599999987f;
     (*arg1)->p->b48 = 0x40;
     (*arg1)->p->b49 = 0x40;
     (*arg1)->p->b4A = 0xFF;

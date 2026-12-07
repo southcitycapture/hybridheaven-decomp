@@ -76,7 +76,7 @@ void func_8037D1DC(func_8037D1DC_Arg0 *arg0, s32 arg1) {
     arg0->unk2C |= 0xE0;
     s1 = arg0->unk5C;
     D_801BBBF0.unkE0->unk2C->unk4 = 34.0f;
-    D_801BBBF0.unkE0->unk2C->unk8 = D_80389900;
+    D_801BBBF0.unkE0->unk2C->unk8 = 0.200000003f;
     D_801BBBF0.unkE0->unk2C->unkC = 308.0f;
     D_801BBBF0.unkDC->unk40 = D_801BBBF0.unkDC->unk44 =
         D_801BBBF0.unkDC->unk48 = 0.0f;

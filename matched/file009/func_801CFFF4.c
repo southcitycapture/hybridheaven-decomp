@@ -15,7 +15,7 @@ void func_801CFFF4(func_801CE1C8_StructB *arg0, s32 **arg1) {
         p[7] = v;
         p[6] = v;
     }
-    D_801CD924(arg0->unk78[0], arg0->unk78[1], arg0->unk78[2], (f32)(r * D_801E35C0));
+    D_801CD924(arg0->unk78[0], arg0->unk78[1], arg0->unk78[2], (f32)(r * 0.8));
     {
         func_801CE1C8_StructA *q = *(func_801CE1C8_StructA **)((u8 *)arg0 + 0xC);
         s32 c = q->unk4C;

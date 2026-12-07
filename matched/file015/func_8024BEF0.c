@@ -20,12 +20,14 @@ typedef struct func_8024BEF0_Struct {
     s32 unk1C;
 } func_8024BEF0_Struct;
 
+extern const f32 D_80259710__load;
+extern const f32 D_80259714__load;
 void func_8024BEF0(s32 arg0, s32 arg1) {
     func_8024BEF0_Struct sp18;
 
     if (func_801C2FF8() != 0) {
-        sp18.unk0 = D_80259710;
-        sp18.unk4 = D_80259714;
+        sp18.unk0 = D_80259710__load;
+        sp18.unk4 = (D_80259714__load);
         sp18.unk8 = 0.0f;
         sp18.unkC = 0x1100;
         sp18.unk10 = 0x0168003E;

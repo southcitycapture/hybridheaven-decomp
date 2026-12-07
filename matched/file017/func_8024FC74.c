@@ -55,12 +55,12 @@ void func_8024FC74(func_8024FC74_Arg *arg0, s32 arg1) {
     obj = g->unkE0->unk2C;
     if (D_801C3DC8(arg0, obj->unk4, obj->unk8 + 18.0f, obj->unkC,
             sp5C * 40.0f + obj->unk4, obj->unk8 + 15.0f,
-            c * 40.0f + obj->unkC, D_8025D4E8, 35.0f) == 0
+            c * 40.0f + obj->unkC, 0.100000001f, 35.0f) == 0
         || func_801C3D20(g->unkE8->unk2C->unk30, g->unkE8->unk2C->unk38, 10.0f) != 0) {
-        sp66 = func_8001EF38(D_8025D4F0 - g->unkE0->unk2C->unk4, D_8025D4F8 - g->unkE0->unk2C->unkC);
+        sp66 = func_8001EF38(125.0 - g->unkE0->unk2C->unk4, (-142.0) - g->unkE0->unk2C->unkC);
         sp5C = func_8001EAD0(sp66);
-        func_8011AAF4(D_8025D330, 0x269, arg0, 0, 1, 0.0f, D_8025D500 - sp5C * 70.0f, 15.0f + g->unkE0->unk2C->unk8,
-            D_8025D508 - func_8001EB64(sp66) * 70.0f, 0.0f, 125.0f, 14.0f, -142.0f, 0.0f, 35.0f, -1, -1);
+        func_8011AAF4(D_8025D330, 0x269, arg0, 0, 1, 0.0f, 125.0 - sp5C * 70.0f, 15.0f + g->unkE0->unk2C->unk8,
+            (-142.0) - func_8001EB64(sp66) * 70.0f, 0.0f, 125.0f, 14.0f, -142.0f, 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
         D_8025DE00 = func_8015105C(0xFC);
         func_800058DC(arg0, func_8024FEC4);

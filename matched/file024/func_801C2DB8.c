@@ -31,7 +31,7 @@ void func_801C2DB8(s32 arg0, func_801C2DB8_O **A) {
     sp5C = D_801CCA48;
     if (func_80126A0C(arg0, 0x74, 0) != 0) {
         i = 0;
-        k = D_801CF290;
+        k = (0.009999999776482582f);
         do {
             func_80005E44((void *)arg0, &spE8);
             func_80006214((void *)arg0);

@@ -36,13 +36,13 @@ void func_801E3B04(void) {
 
     for (i = 0; i != 0xC; i += 2) {
         if ((s32)(*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 < -0x491) {
-            (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 = D_801E8870;
+            (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 = 1170.0f;
         }
         (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 =
             (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i]->unk30->unk8 - 1.0f;
 
         if ((s32)(*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 < -0x491) {
-            (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 = D_801E8870;
+            (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 = 1170.0f;
         }
         (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 =
             (*(func_801E3B04_Base **)&D_8038D8D0)->unkC[i + 1]->unk30->unk8 - 1.0f;

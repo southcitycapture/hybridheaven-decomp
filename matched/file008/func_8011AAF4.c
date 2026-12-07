@@ -1,5 +1,4 @@
 #include "common.h"
-#define ABSF(x) ((x) < 0.0f ? -(x) : (x))
 extern f32 D_80163EE0;
 typedef struct func_8011A7FC_StructInner {
     u8 pad0[0x30];
@@ -33,6 +32,8 @@ typedef struct func_8011A7FC_Struct {
 extern func_8011A7FC_Struct D_801BBBF0;
 extern f32 func_8002FC20(f32, f32);
 
+#define ABSF(x) ((x) < 0.0f ? -(x) : (x))
+
 typedef struct func_8011AAF4_Struct {
     u8 pad0[0x248]; s32 unk0x248; u8 pad1[8];
     u8 unk0x254, unk0x255, unk0x256; u8 pad2[0x2AD-0x257];
@@ -51,18 +52,18 @@ typedef struct func_8011AAF4_Struct {
 extern f32 D_80163EF4;
 extern f32 D_80163EF8;
 
-s32 func_8011AAF4(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, s32 arg15, s32 arg16) {
+s32 func_8011AAF4(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, s32 arg15, s32 arg16)
+{
     f32 var_ft4_2, var_ft4, x, y;
     s32 sp1C;
     f32 z, var_fv0;
-    s32 active;
     extern f32 D_80163EEC;
     extern f32 D_80163EF0;
     extern f32 D_80163EE8[];
 #define ARG_FROM_HOME(i) (((f32 *)&arg4)[(i)-4])
-    do {} while (0);
-    active = D_801BBBF0.unk2B0;
-    if (active != 0) { if (arg2 != active) return 2; }
+    do {
+        if (D_801BBBF0.unk2B0 != 0 && arg2 != D_801BBBF0.unk2B0) return 2;
+    } while (0);
     F(0x2AE) = arg3;
     sp1C = A4;
     if (sp1C == 1) F(0x2B4) = 0;

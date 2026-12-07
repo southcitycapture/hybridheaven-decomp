@@ -29,6 +29,6 @@ s32 func_801F2E34(s32 arg0, s32 arg1) {
         return 4;
     }
     temp_ret = func_801C0F18(3, 1);
-    ((struct func_801F2E34_Struct1 *) D_8038D8D0)->unk4->unk30->unk12 = (s16) (s32) (((f32) ((((f64) (f32) (func_80034C24(temp_ret) / D_80208A28) / D_80208A30) * D_80208A38) + D_80208A40) * 2048.0f) / 90.0f);
+    ((struct func_801F2E34_Struct1 *) D_8038D8D0)->unk4->unk30->unk12 = (s16) (s32) (((f32) ((((f64) (f32) (func_80034C24(temp_ret) / 1000000.0) / 5.999999999999999) * (-180.0)) + 180.0) * 2048.0f) / 90.0f);
     return 3;
 }

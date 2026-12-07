@@ -29,9 +29,9 @@ s32 func_801E5E10(s32 arg0, s32 arg1) {
 
     temp_v0 = ((struct func_801E5E10_Node *)D_801DAB14)->next->next->next->next->next->unk24;
     if (temp_v0 != NULL) {
-        temp_v0->unk2C->unk4 = D_801E7754;
+        temp_v0->unk2C->unk4 = 2.0999999f;
         ((struct func_801E5E10_Node *)D_801DAB14)->next->next->next->next->next->unk24->unk2C->unk8 = 0.0f;
-        ((struct func_801E5E10_Node *)D_801DAB14)->next->next->next->next->next->unk24->unk2C->unkC = D_801E7758;
+        ((struct func_801E5E10_Node *)D_801DAB14)->next->next->next->next->next->unk24->unk2C->unkC = 125.599998f;
         ((struct func_801E5E10_Node *)D_801DAB14)->next->next->next->next->next->unk24->unk2C->unk12 = 0x12D8;
         func_801CC470(4, 0x0320001A, 0, 0x1100, 10.0f);
         return 2;

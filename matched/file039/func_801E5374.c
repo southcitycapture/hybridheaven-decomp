@@ -12,7 +12,7 @@ s32 func_801E5374(s32 arg0, s32 arg1) {
     f32 f;
 
     if (func_801C0B8C(0xB8A19F) != 0) {
-        f = D_801EB364;
+        f = (-1170.0f);
         for (i = 0; i < 12; i++) {
             ((func_801E5374_Struct *)D_8038D8D0)->unk20[i]->unk30->unk4 = 0.0f;
             ((func_801E5374_Struct *)D_8038D8D0)->unk20[i]->unk30->unk8 = f;

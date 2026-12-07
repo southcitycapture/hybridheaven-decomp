@@ -46,10 +46,10 @@ void func_8024C8F0(func_8024C8F0_StructArg *arg0, s32 arg1) {
         func_8024C8F0_G->unkF26 = -0x64;
         func_8024C8F0_G->unkF27 = 0;
         func_8024C8F0_G->unkF28 = 0;
-        func_8024C8F0_G->unk1E8 = D_8025977C;
-        func_8024C8F0_G->unk1EC = D_80259780;
-        func_8024C8F0_G->unk1F0 = D_80259784;
-        func_8024C8F0_G->unk1F4 = D_80259788;
+        func_8024C8F0_G->unk1E8 = (-775.299988f);
+        func_8024C8F0_G->unk1EC = 16.2000008f;
+        func_8024C8F0_G->unk1F0 = (-6.5999999f);
+        func_8024C8F0_G->unk1F4 = (-760.5f);
         func_8024C8F0_G->unk1F8 = 12.5f;
         func_8024C8F0_G->unk1FC = -6.0f;
         func_8011AAF4(D_80259578, 0x27D, arg0, 0, 1, 0.0f, func_8024C8F0_G->unk1E8, func_8024C8F0_G->unk1EC,

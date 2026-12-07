@@ -1,12 +1,9 @@
 #include "common.h"
-extern u8 D_8008DA88[];
 typedef struct func_801CDCE4_StructResource {
     u8 pad[4];
     s32 *data;
 } func_801CDCE4_StructResource;
 extern func_801CDCE4_StructResource *D_80171CEC[];
-extern void func_80006088(void *);
-extern s32 func_80006214(void *);
 typedef struct func_801CDCE4_StructPair {
     u16 id;
     u16 index;
@@ -46,7 +43,9 @@ typedef struct func_801D35BC_StructObj {
     func_801D35BC_StructPos *unk30;
 } func_801D35BC_StructObj;
 
-
+extern u8 D_8008DA88[];
+extern void func_80006088(void *);
+extern s32 func_80006214(void *);
 typedef struct func_801CDA0C_StructWork {
     f32 x, y, z;
     s16 rx, ry, rz;
@@ -79,6 +78,12 @@ extern func_801CDA0C_StructDesc D_801E13AC;
 extern func_801CDA0C_StructWork D_801E4090[];
 extern func_801CDA0C_StructDesc D_801E4890[];
 
+#define func_801CDA0C_GET_PAIR(pair, outId, outIndex) \
+    do {                                               \
+        (outId) = (pair)->id;                          \
+        (outIndex) = (pair)->index;                    \
+    } while (0)
+
 s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     s32 flags;
     func_801CDCE4_StructPair *data;
@@ -100,9 +105,7 @@ s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
     work = D_801E4090;
     result = 0;
     flags = 0x30F;
-    id = data->id;
-    index = data->index;
-    do {} while (0);
+    func_801CDA0C_GET_PAIR(data, id, index);
     if (bits & 2) {
         flags = 0x8030F;
     } else if (bits & 1) {

@@ -41,7 +41,7 @@ s32 func_801EE778(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x5B8D80) != 0) {
         *(f32 *)((u8 *)FUNC_801EE778_OBJ + 0x4) = 0.0f;
         *(f32 *)((u8 *)FUNC_801EE778_OBJ + 0x8) = 21.0f;
-        *(f32 *)((u8 *)FUNC_801EE778_OBJ + 0xC) = D_802089E4;
+        *(f32 *)((u8 *)FUNC_801EE778_OBJ + 0xC) = 26.8999996f;
         *(u16 *)((u8 *)FUNC_801EE778_OBJ + 0x12) = 0x1000;
         func_801CC470(3, 0x03480011, 0, 1, 1.0f);
         func_801C0D04(4, 3);

@@ -33,7 +33,7 @@ void func_80383490(struct func_80383490_StructArg0 *arg0, struct func_80383490_S
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
     temp_v0 = (*arg1)->unk30;
-    temp_v0->unk20 = (f32) ((f64) temp_v0->unk20 + D_80389B78);
+    temp_v0->unk20 = (f32) ((f64) temp_v0->unk20 + (0.0025));
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk4B = (u8) (temp_v0->unk4B - 6);
     if ((s32) (*arg1)->unk30->unk4B < 6) {

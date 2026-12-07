@@ -32,7 +32,7 @@ s32 func_801E8D48(s32 arg0, s32 arg1) {
     }
     if (++D_801EA000 == 0x24) {
         temp_v0 = ((func_801E8D48_StructA *)D_801DAB14)->unk8->unk24->unk2C;
-        func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67C, D_801EA5B4, 1.0f);
+        func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x67C, 1.20000005f, 1.0f);
     }
     return 0x2C;
 }

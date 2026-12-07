@@ -20,13 +20,13 @@ void func_8035BD6C(func_8035BD6C_O *arg0, s32 arg1) {
 
     s = arg0->p->p->p;
     if (arg0->f3E == 0) {
-        func_801CE4D4(arg0, 0x2B, s->f4, s->f8, s->fC, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0, 0xFF, 0, 0xC, 0x19, D_8038A0A8, 1);
+        func_801CE4D4(arg0, 0x2B, s->f4, s->f8, s->fC, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0, 0xFF, 0, 0xC, 0x19, (0.07000000029802322f), 1);
         func_802254F8(arg0, 0x19, 7);
         arg0->f3C++;
     }
     if (arg0->f3E == 0xF) {
-        D_801CE4D4(arg0, 0x2C, s->f4, *(f32 *)&s->f8 + 10.0, s->fC, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0, 0xFF, 0, 1, 0x1E, D_8038A0AC, 1);
-        func_801CE4D4(arg0, 0x2D, s->f4, s->f8, s->fC, 0xFF, 0xFF, 0, 0x80, 0, 0xFF, 0, 0, 0xFF, 0, 1, 0x28, D_8038A0B0, 4);
+        D_801CE4D4(arg0, 0x2C, s->f4, *(f32 *)&s->f8 + 10.0, s->fC, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0, 0xFF, 0, 1, 0x1E, (0.20000000298023224f), 1);
+        func_801CE4D4(arg0, 0x2D, s->f4, s->f8, s->fC, 0xFF, 0xFF, 0, 0x80, 0, 0xFF, 0, 0, 0xFF, 0, 1, 0x28, (0.009999999776482582f), 4);
     }
     c = arg0->f3E++ >= 0x15;
     if (c) {

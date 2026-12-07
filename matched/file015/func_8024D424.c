@@ -51,12 +51,12 @@ void func_8024D424(void *arg0, s32 arg1) {
         sp50.d = 0x14;
         sp50.c = 10.0f;
         func_801C2F0C(5, (f32 *)&sp50);
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1E8 = D_80259A70;
+        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1E8 = 577.5f;
         ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1EC = -117.0f;
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F0 = D_80259A74;
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F4 = D_80259A78;
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F8 = D_80259A7C;
-        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1FC = D_80259A80;
+        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F0 = (-118.199997f);
+        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F4 = 592.400024f;
+        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1F8 = (-123.599998f);
+        ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1FC = (-41.5999985f);
         func_8011AAF4(D_80259850, 0x14B, arg0, 0, 1, 0.0f,
                       ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1E8,
                       ((func_8024D424_Struct2 *)&D_801BBBF0)->unk1EC,

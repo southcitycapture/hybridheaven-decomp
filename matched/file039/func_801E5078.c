@@ -31,7 +31,7 @@ s32 func_801E5078(s32 arg0, s32 arg1) {
     f32 value;
     s32 offset;
 
-    value = D_801EB35C;
+    value = (-1170.0f);
     for (offset = 0; offset < 12; offset++) {
         ROOT->unk20->unk30->unk4 = 0.0f;
         ROOT->unk20->unk30->unk8 = value;

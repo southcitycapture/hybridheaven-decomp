@@ -18,7 +18,7 @@ s32 func_801E84CC(s32 arg0, s32 arg1) {
 c0:
     if (func_801CE274() == 0) {
         p = ((func_801E84CC_StructV *)D_801DAB14)->unk8->unk24->unk2C;
-        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x67C, D_801EA5B0, 1.0f);
+        func_8038D33C(p->unk4, p->unk8, p->unkC, 0x67C, 1.20000005f, 1.0f);
         func_801CC470(0, 0x0348005E, 0, 0, 6.0f);
         D_801E9FFC = 1;
     }

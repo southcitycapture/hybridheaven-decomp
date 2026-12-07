@@ -83,7 +83,7 @@ void func_80245F8C(func_80243204_Struct *arg0, func_80245F8C_StructOuter **arg1)
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 0);
     func_8012D918(arg0, 0x4B7, 0, 0, 0);
-    scale = D_8024F0C8;
+    scale = 0.180000007f;
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (s32)D_80249A58 | 0x40000000;

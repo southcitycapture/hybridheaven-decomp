@@ -231,5 +231,23 @@ class DataToCTests(unittest.TestCase):
             os.chdir(cwd)
 
 
+
+class KeepExtents(unittest.TestCase):
+    """12-07: a re-render keeps a converted readonly object exactly as the unit's source has it (its zero tail)."""
+    PREV = ('/* Readonly diagnostics, formerly D_80000100.s. */\nconst u8 D_80000100[0x10] =\n    "ab\\000\\000"\n'
+            '    "\\000\\000\\000\\000"\n    "\\000\\000\\000\\000"\n    "\\000\\000\\000";\n\nvoid f(void) {\n}\n')
+    NEW = ('#include "common.h"\n/* Readonly diagnostics, formerly D_80000100.s. */\nconst u8 D_80000100[0x4] =\n    "ab\\000";\n'
+           '\nvoid f(void) {\n}\n')
+
+    def test_previous_extent_is_kept(self):
+        out = D.keep_extents(self.NEW, self.PREV)
+        self.assertIn("const u8 D_80000100[0x10] =", out)
+        self.assertNotIn("[0x4]", out)
+        self.assertTrue(out.endswith("\nvoid f(void) {\n}\n"))
+
+    def test_nothing_to_keep(self):
+        self.assertEqual(D.keep_extents(self.NEW, ""), self.NEW)
+        self.assertEqual(D.keep_extents(self.NEW, self.NEW), self.NEW)
+
 if __name__ == "__main__":
     unittest.main()

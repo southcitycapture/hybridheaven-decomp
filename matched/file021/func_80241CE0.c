@@ -16,7 +16,7 @@ void func_80241CE0(func_80241CE0_Struct1 *arg0, func_80241CE0_Struct4 *arg1) {
     arg0->unk92 = temp_v0 - 1;
     if (temp_v0 != 0) {
         temp_v0_2 = arg1->unk14->unk30;
-        temp_v0_2->unk1C = (f32) ((f64) temp_v0_2->unk1C + D_80256FC0);
+        temp_v0_2->unk1C = (f32) ((f64) temp_v0_2->unk1C + 0.0005);
         return;
     }
     arg0->unk92 = 0x14;

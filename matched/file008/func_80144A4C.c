@@ -1,5 +1,8 @@
 #include "common.h"
 
+
+#define DPRINT(args) ((void)(args))
+
 extern void D_8001A804(u8, u8 *, ...);
 extern void func_8001B194(u8, s16, s16, u8);
 extern u8 D_8018F7D4[];
@@ -26,7 +29,9 @@ u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
     if (a2 < a3 + 2) v = a2 - a3 - 2;
     n = a4 - 1;
     y = a0 << 2;
-    do {} while (0);
+    if (v != 0) {
+        DPRINT((v));
+    }
     y = (s16)(4 + a1);
     if (n < a2 + 10) v = (u32)(a2 + 10) - a4 + 1;
     func_8001B194(a0 << 2, 4 + a1, a2 - 2, v);

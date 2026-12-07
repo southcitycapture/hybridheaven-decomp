@@ -1858,7 +1858,7 @@ s32 arg1;
     case 0:
         if (func_801C0B8C(0) != 0) {
             func_801C86FC(1, 0, 0xC1100000, 0, 13.0f, 13.0f, 0x28);
-            STATE0W = D_801E8178 + 1;
+            D_801E8178__func_801E5108_w = D_801E8178 + 1;
         }
         break;
     case 1:
@@ -1877,18 +1877,18 @@ s32 arg1;
         if (func_801C0B8C(0x1B773F) != 0) {
             func_801C86FC(0, 0, 0xC1A00000, 0, 13.0f, 13.0f, 0x28);
             do {
+                result = (s32)&D_801E8178;
+                (*(s32 *)result)++;
             } while (0);
-            result = (s32)&STATE3;
-            (*(s32 *)result)++;
         }
         break;
     case 4:
         if (func_801C0B8C(0x2191C0) != 0) {
             func_801C86FC(0, 0, 0xC1800000, 0, 13.0f, 13.0f, 0x28);
             do {
+                result = (s32)&D_801E8178;
+                (*(s32 *)result)++;
             } while (0);
-            result = (s32)&STATE4;
-            (*(s32 *)result)++;
         }
         break;
     case 5:
@@ -1974,58 +1974,64 @@ struct func_801E5610_Struct {
 extern s32 func_801C86FC(s32, f32, s32, f32, f32, f32, s32);
 
 
+#undef func_801C86FC
+#define func_801C86FC func_801C86FC__func_801E5610_4e3295db
+extern s32 func_801C86FC(s32, f32, s32, f32, f32, f32, s32);
+
+
+/* statement macro: show the caption, then the caller advances the step */
+#define E5610_CAPTION(a, x, y, z, w, h, t) do { func_801C86FC(a, x, y, z, w, h, t); } while (0)
+
 s32 func_801E5610(s32 arg0, s32 arg1) {
-    s32 result;
-    switch ((u32)D_801E8178) {
+    switch (D_801E8178) {
     case 0:
         if (func_801C0B8C(0x989680) != 0) {
-            func_801C86FC(1, -28.0f, 0xC1D00000, 27.0f, 8.0f, 8.0f, 0x28);
-            D_801E8178 = *(u32 *)((u8 *)&D_801E81C8 - 0x50) + 1;
+            E5610_CAPTION(1, -28.0f, 0xC1D00000, 27.0f, 8.0f, 8.0f, 0x28);
+            D_801E8178++;
         }
         break;
     case 1:
         if (func_801C0B8C(0x9EB0FF) != 0) {
-            func_801C86FC(0, -33.0f, 0xC1C00000, 34.0f, 7.0f, 7.0f, 0x28);
-            D_801E8178 = *(u32 *)((u8 *)&D_801E81C8 - 0x50) + 1;
+            E5610_CAPTION(0, -33.0f, 0xC1C00000, 34.0f, 7.0f, 7.0f, 0x28);
+            D_801E8178++;
         }
         break;
     case 2:
         if (func_801C0B8C(0xA037A0) != 0) {
-            func_801C86FC(0, -30.0f, 0xC1880000, 32.0f, 7.0f, 7.0f, 0x28);
-            D_801E8178 += 1;
+            E5610_CAPTION(0, -30.0f, 0xC1880000, 32.0f, 7.0f, 7.0f, 0x28);
+            D_801E8178++;
         }
         break;
     case 3:
         if (func_801C0B8C(0xA1BE40) != 0) {
-            func_801C86FC(0, -29.0f, 0xC1400000, 29.0f, 7.0f, 7.0f, 0x28);
-            do {} while (0);
-            result = (s32)&D_801E8178;
-            (*(s32 *)result)++;
+            E5610_CAPTION(0, -29.0f, 0xC1400000, 29.0f, 7.0f, 7.0f, 0x28);
+            D_801E8178++;
         }
         break;
     case 4:
         if (func_801C0B8C(0xA7D8C0) != 0) {
-            func_801C86FC(0, -31.0f, 0xC1900000, 19.0f, 7.0f, 7.0f, 0x28);
-            do {} while (0);
-            D_801E8178 += 1;
+            E5610_CAPTION(0, -31.0f, 0xC1900000, 19.0f, 7.0f, 7.0f, 0x28);
+            D_801E8178++;
         }
         break;
     case 5:
         if (func_801C0B8C(0xAF79E0) != 0) {
-            func_801C86FC(0, -32.0f, 0xC1B80000, 34.0f, 8.0f, 8.0f, 0x28);
-            do {} while (0);
-            D_801E8178 += 1;
+            E5610_CAPTION(0, -32.0f, 0xC1B80000, 34.0f, 8.0f, 8.0f, 0x28);
+            D_801E8178++;
         }
         break;
     case 6:
         if (func_801C0B8C(0xBBAEE0) != 0) {
-            func_801C86FC(0, -31.0f, 0xC1880000, 33.0f, 7.0f, 7.0f, 0x28);
+            E5610_CAPTION(0, -31.0f, 0xC1880000, 33.0f, 7.0f, 7.0f, 0x28);
             return 8;
         }
         break;
     }
     return 7;
 }
+#undef E5610_CAPTION
+#undef func_801C86FC
+#define func_801C86FC func_801C86FC__func_801E5610_a5f19b1a
 #undef func_801C86FC
 #define func_801C86FC func_801C86FC__func_801E5610
 #undef func_801C86FC

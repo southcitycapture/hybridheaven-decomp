@@ -29,7 +29,7 @@ c0:
     if (func_801C0B8C(0x04FFB42A) != 0) {
         P->unk4 = -197.0f;
         P->unk8 = 0.0f;
-        P->unkC = D_801FC8EC;
+        P->unkC = 4.4000001f;
         P->unk12 = 0x1000;
         func_801CC470(3, 0x01B8001F, 9, 0, 1.0f);
         D_801FB5FC = 1;

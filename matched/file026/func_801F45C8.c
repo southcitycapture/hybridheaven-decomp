@@ -10,8 +10,8 @@ s32 func_801F45C8(s32 arg0, s32 arg1) {
     f32 h = 0.5f;
     D_801CCE0C(1);
     D_801FD43C += -2.125f * h;
-    D_801FD440 += D_801FD2B8 * h;
-    D_801FD444 += D_801FD2BC * h;
+    D_801FD440 += (-0.833333313f) * h;
+    D_801FD444 += 0.666666687f * h;
     func_801CCE88(0, (u32) D_801FD43C & 0xFF, (u32) D_801FD440 & 0xFF, (u32) D_801FD444 & 0xFF);
     if (func_801C0B8C(0x01BC07DF) != 0) {
         D_801FD43C = 255.0f;

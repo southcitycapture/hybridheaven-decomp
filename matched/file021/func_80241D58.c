@@ -37,7 +37,7 @@ void func_80241D58(func_80241D58_Struct_Arg0 *arg0, func_80241D58_Struct_Arg1 *a
     temp_v0 = arg0->unk92;
     arg0->unk92 = (u16) (temp_v0 - 1);
     if (temp_v0 != 0) {
-        temp_f0 = D_80256FC8;
+        temp_f0 = 0.0005;
         temp_v0_2 = arg1->unk14->unk30;
         temp_v0_2->unk18 = (f32) ((f64) temp_v0_2->unk18 + temp_f0);
         temp_v0_2 = arg1->unk14->unk30;

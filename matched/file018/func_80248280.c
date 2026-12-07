@@ -65,7 +65,7 @@ void func_80248280(func_80248280_StructP *arg0, s32 arg1) {
             sp5C->unk78 = 1;
             arg0->unk2C &= ~0x80;
             arg0->unk90 = 0x28;
-            func_80127430(((func_80248280_StructQ *)arg0->unk24)->unk2C->unk4, ((func_80248280_StructQ *)arg0->unk24)->unk2C->unk8, ((func_80248280_StructQ *)arg0->unk24)->unk2C->unkC, 0x6C9, D_8025C5D8, 1.0f);
+            func_80127430(((func_80248280_StructQ *)arg0->unk24)->unk2C->unk4, ((func_80248280_StructQ *)arg0->unk24)->unk2C->unk8, ((func_80248280_StructQ *)arg0->unk24)->unk2C->unkC, 0x6C9, 1.79999995f, 1.0f);
             func_800058DC(arg0, func_80248484);
         }
     }

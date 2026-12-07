@@ -30,7 +30,7 @@ s32 func_8020C0A0(struct func_8020C0A0_Arg0 *arg0, struct func_8020C0A0_Outer **
     f64 k;
     struct func_8020C0A0_Inner *temp_v0;
 
-    k = D_8021A9F8;
+    k = (0.005);
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk18 = (f32) ((f64) temp_v0->unk18 + k);
     temp_v0 = (*arg1)->unk30;

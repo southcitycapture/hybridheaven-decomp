@@ -24,9 +24,9 @@ void func_80386094(void *arg0, s32 arg1) {
 
     timer = obj->unk3C;
     obj->unk3C = obj->unk3C + 1;
-    func_80129FB8((f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk94), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk98), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, func_8012C6B4(0x3C) + 0x14, func_8012C6B4(0x28) + 0xD7, func_8012C6B4(0x28) + 0x76, 0xA0, -4, (f32) (((f64) func_8012C6B4(0x3C) / D_80389CC8) + D_80389CD0), 0x10, 0);
+    func_80129FB8((f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk94), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk98), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, func_8012C6B4(0x3C) + 0x14, func_8012C6B4(0x28) + 0xD7, func_8012C6B4(0x28) + 0x76, 0xA0, -4, (f32) (((f64) func_8012C6B4(0x3C) / 1000.0) + 0.08), 0x10, 0);
     if (!(timer % 2)) {
-        func_80129FB8((f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk94), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk98), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, func_8012C6B4(0x28) + 0x8E, 0, 0x94, func_8012C6B4(0x28), 0, 0x78, -4, (f32) (((f64) func_8012C6B4(0x28) / D_80389CD8) + D_80389CE0), 5, 0);
+        func_80129FB8((f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk94), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk98), (f32) (((f64) (func_8012C6B4(0x578) - 0x2BC) / 100.0) + (f64) obj->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, func_8012C6B4(0x28) + 0x8E, 0, 0x94, func_8012C6B4(0x28), 0, 0x78, -4, (f32) (((f64) func_8012C6B4(0x28) / 1000.0) + 0.055), 5, 0);
     }
     if (!(timer % 4)) {
         func_80380F94(obj->unk94, obj->unk98, *(s32 *)&obj->unk9C, 0.0f, 0.0f, 0.0f, 0x15);

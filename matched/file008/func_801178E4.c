@@ -30,9 +30,9 @@ extern f64 D_80189B28;
 
 void func_801178E4(f32 *arg0, f32 *arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
 #define G ((func_801178E4_Struct *) &D_801BBBF0)
-    *arg0 = (f32) ((f64) G->unkE0->unk2C->unk4 - ((f64) func_8001EAD0(G->unkE0->unk2C->unk12) * D_80189B20));
+    *arg0 = (f32) ((f64) G->unkE0->unk2C->unk4 - ((f64) func_8001EAD0(G->unkE0->unk2C->unk12) * 75.0));
     *arg1 = (f32) ((f64) G->unkE0->unk2C->unk8 + 25.0 + (f64) G->unk320);
-    *arg2 = (f32) ((f64) G->unkE0->unk2C->unkC - ((f64) func_8001EB64(G->unkE0->unk2C->unk12) * D_80189B28));
+    *arg2 = (f32) ((f64) G->unkE0->unk2C->unkC - ((f64) func_8001EB64(G->unkE0->unk2C->unk12) * 75.0));
     *arg3 = G->unkE0->unk2C->unk4;
     *arg4 = (f32) ((f64) G->unkE0->unk2C->unk8 + 15.0);
     *arg5 = G->unkE0->unk2C->unkC;

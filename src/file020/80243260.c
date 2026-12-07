@@ -467,14 +467,10 @@ typedef struct func_80243B3C_Struct {
 
 void func_80243B3C(func_80243B3C_Struct *arg0, void *arg1)
 {
-  s32 temp_v0;
-  temp_v0 = arg0->unk3C;
-  arg0->unk3C += 1;
-  if ((temp_v0 >= 0x3C) != (((temp_v0 >= 0x3C) != 0) * 0))
-  {
-    D_801BBFAC[0x78] = 1;
-    func_800058DC(arg0, func_80243B88);
-  }
+    if (arg0->unk3C++ >= 0x3C) {
+        D_801BBFAC[0x78] = 1;
+        func_800058DC(arg0, func_80243B88);
+    }
 }
 #undef func_80243B88
 

@@ -14,9 +14,9 @@ struct func_801F7E88_Struct {
 
 s32 func_801F7E88(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x01607A5F) != 0) {
-        ((struct func_801F7E88_Struct *) D_801DAB14->unk8->unk24->unk2C)->unk4 = D_801FD3B4;
+        ((struct func_801F7E88_Struct *) D_801DAB14->unk8->unk24->unk2C)->unk4 = 2.9000001f;
         ((struct func_801F7E88_Struct *) D_801DAB14->unk8->unk24->unk2C)->unk8 = 0.0f;
-        ((struct func_801F7E88_Struct *) D_801DAB14->unk8->unk24->unk2C)->unkC = D_801FD3B8;
+        ((struct func_801F7E88_Struct *) D_801DAB14->unk8->unk24->unk2C)->unkC = 1.79999995f;
         ((struct func_801F7E88_Struct *) D_801DAB14->unk8->unk24->unk2C)->unk12 = 0x1800;
         func_801CC470(0, 0x02A8000D, 0, 0, 3.0f);
         return 0xA;

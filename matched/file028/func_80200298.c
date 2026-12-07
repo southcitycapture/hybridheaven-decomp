@@ -30,7 +30,7 @@ s32 func_80200298(s32 arg0, s32 arg1) {
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = 5120.0f;
         ((struct func_80200298_Node *) D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((struct func_80200298_Node *) D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = (f32) D_80208DF0;
+        ((struct func_80200298_Node *) D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unkC = (f32) 4.69999981f;
         ((struct func_80200298_Node *) D_801DAB14)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1CFA;
         func_801CC470(2, 0x03480016, 0, 1, 1.0f);
         return 2;

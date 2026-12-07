@@ -27,7 +27,7 @@ void func_8024951C(func_8024951C_StructA *arg0, func_8024951C_Obj **arg1) {
         (*arg1)->unk30->unk24 = 0x60300;
         (*arg1)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
         func_800062F8(*arg1, 0x80000600);
-        k = D_8025C5E4;
+        k = 0.200000003f;
         (*arg1)->unk30->unk18 = k;
         (*arg1)->unk30->unk1C = k;
         (*arg1)->unk30->unk20 = k;

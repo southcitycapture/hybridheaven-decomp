@@ -46,9 +46,9 @@ c1:
     goto end;
 c2:
     if (func_801C0B8C(0x01A9B860)) {
-        P414->unk8->unk24->unk2C->unk4 = D_801FC860;
+        P414->unk8->unk24->unk2C->unk4 = 193.899994f;
         P414->unk8->unk24->unk2C->unk8 = 25.0f;
-        P414->unk8->unk24->unk2C->unkC = D_801FC864;
+        P414->unk8->unk24->unk2C->unkC = (-1.39999998f);
         P414->unk8->unk24->unk2C->unk12 = 0x1800;
         return 3;
     }

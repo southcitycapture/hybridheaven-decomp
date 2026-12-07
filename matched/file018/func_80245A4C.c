@@ -76,7 +76,7 @@ void func_80245A4C(func_80245A4C_Struct *arg0, s32 arg1) {
             if ((work.angle < 0x200) || ((work.angle >= 0x1E01) && (work.angle < 0x1FFF))) {
                 work.inner->unk78 = 1;
                 work.node = arg0->unk24->unk2C;
-                func_80127430(work.node->unk4, work.node->unk8, work.node->unkC, 0x66A, D_8025C59C, 1.0f);
+                func_80127430(work.node->unk4, work.node->unk8, work.node->unkC, 0x66A, 1.79999995f, 1.0f);
                 func_800058DC(arg0, func_80245B90);
             }
             func_8012A7F4(arg0, work.goalX, work.goalZ, 0x40);

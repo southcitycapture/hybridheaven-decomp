@@ -1,2 +1,3 @@
 #include "common.h"
-void func_802454BC(void) {}
+void func_802454BC(void) {
+}

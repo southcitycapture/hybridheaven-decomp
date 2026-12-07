@@ -52,7 +52,7 @@ void func_80250F04(func_80250F04_StructA *arg0, func_80250F04_StructNode **arg1)
     func_801C42DC(GG.c[0],GG.c[1],GG.c[2],GG.c[3],GG.c[4],GG.c[5],GG.d[0],GG.d[1],GG.d[2],GG.e[0],GG.e[1],GG.e[2],GG.f[0],GG.f[1],GG.f[2],GG.g[0],GG.g[1],GG.g[2],GG.g[3],GG.a,GG.b,2,6.0f);
     fr = sp78.f;
     if (fr < 90) {
-        ang = (u32)(255.0f - (f32)fr * D_8025D588);
+        ang = (u32)(255.0f - (f32)fr * 2.84444451f);
         arg1[0]->color[0x4B] = ang;
         arg1[4]->color[0x4B] = ang;
     }

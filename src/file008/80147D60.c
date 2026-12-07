@@ -370,6 +370,7 @@ s32 func_80148124(s32 arg0, s32 arg1) {
 extern u8 *D_8008D8F8[];
 
 extern s32 func_80006214(void *);
+extern s32 func_80146208();
 void func_8014813C(s8 *arg0, u8 arg1, s16 arg2, s16 arg3) {
     s8 sp47;
 

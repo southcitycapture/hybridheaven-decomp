@@ -9,9 +9,9 @@ extern s32 *D_801DAB14;
 
 s32 func_801EED00(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x06D97D3A) != 0) {
-        ((f32 *)FUNC_801EED00_NODE)[1] = D_801FC8FC;
+        ((f32 *)FUNC_801EED00_NODE)[1] = (-227.699997f);
         ((f32 *)FUNC_801EED00_NODE)[2] = -15.5f;
-        ((f32 *)FUNC_801EED00_NODE)[3] = D_801FC900;
+        ((f32 *)FUNC_801EED00_NODE)[3] = (-47.4000015f);
         ((s16 *)FUNC_801EED00_NODE)[9] = 0x800;
         func_801CC470(3, 0x02A80020, 0, 0x100, 3.0f);
         return 0x15;

@@ -16,7 +16,7 @@ s32 func_801E4990(s32 arg0, s32 arg1)
   {
     func_801C7B3C();
     func_801C7BE4();
-    v = D_801E8898;
+    v = 359.0f;
     A(0x10) = v;
     A(0x30) = v;
     A(0x34) = v;

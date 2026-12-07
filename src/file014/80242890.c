@@ -464,8 +464,7 @@ s32 func_80242890(struct func_80242890_StructO *arg0) {
 #pragma GLOBAL_ASM("asm/nonmatchings/file014/80242890/_ro_regular_db82c77ecba21e4a.s")
 /* hh-block asm/nonmatchings/file014/80242890/_ro_regular_a11f8bc8d3e7b44d.s {"functions":[],"rodata":[],"rodata_bytes":[2149886672,6346240,24],"rodata_section":".rodata"} */
 #pragma GLOBAL_ASM("asm/nonmatchings/file014/80242890/_ro_regular_a11f8bc8d3e7b44d.s")
-/* hh-block asm/nonmatchings/file014/80242890/_ro_regular_840ac3a04361cd0d.s {"functions":[],"rodata":[],"rodata_bytes":[2149886700,6346268,4],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file014/80242890/_ro_regular_840ac3a04361cd0d.s")
+
 #define D_801BBC0D D_801BBC0D__func_80242A90
 #define D_801BCC38 D_801BCC38__func_80242A90
 #define D_80248480 D_80248480__func_80242A90
@@ -2190,9 +2189,59 @@ extern struct func_802438E4_Table D_80248500;
 
 
 extern const f32 D_8024AAEC__load_func_8024476C;
+#undef func_80242890
+#undef func_80243C48
+#undef func_802448C8
+#undef func_80244988
+#define D_80248500 D_80248500__func_8024476C
+#define func_8012CE9C func_8012CE9C__func_8024476C
+#define func_80242890 func_80242890__func_8024476C
+#define func_80243C48 func_80243C48__func_8024476C
+#define func_8024476C_Struct func_8024476C_Struct__func_8024476C
+#define func_8024476C_Vec func_8024476C_Vec__func_8024476C
+#define func_802448C8 func_802448C8__func_8024476C
+#define func_80244988 func_80244988__func_8024476C
+
+struct func_8024476C_Child {
+    u8 pad0[0x78];
+    s16 unk78;
+};
+struct func_8024476C_Vec {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    s32 unkC;
+};
+struct func_8024476C_Mid {
+    u8 pad0[0x2C];
+    struct func_8024476C_Vec *unk2C;
+};
+struct func_8024476C_Struct {
+    u8 pad0[0x24];
+    struct func_8024476C_Mid *unk24;
+    u8 pad1[0x4];
+    u32 unk2C;
+    u32 unk30;
+    u8 pad2[0x28];
+    struct func_8024476C_Child *unk5C;
+    u8 pad3[0x34];
+    s16 unk94;
+};
+struct func_8024476C_Table {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+extern s32 func_80242890();
+extern s32 func_8012CE9C(s32, void *, struct func_8024476C_Table, s32);
+extern struct func_8024476C_Table D_80248500;
+extern void func_80243C48();
+extern void func_802448C8();
+extern void func_80244988();
+
 void func_8024476C(struct func_8024476C_Struct *arg0, s32 arg1)
 {
-  struct func_80246478_Child *sp2C;
+  struct func_8024476C_Child *sp2C;
   u32 t;
   struct func_8024476C_Vec *v;
   sp2C = arg0->unk5C;
@@ -2200,7 +2249,7 @@ void func_8024476C(struct func_8024476C_Struct *arg0, s32 arg1)
   {
     return;
   }
-  if (func_8012CE9C(arg1, sp2C, D_80248500, 0xA) != (t * 0))
+  if (func_8012CE9C(arg1, sp2C, D_80248500, 0xA) != 0)
   {
     return;
   }
@@ -2210,8 +2259,8 @@ void func_8024476C(struct func_8024476C_Struct *arg0, s32 arg1)
   if (t & 0x10)
   {
     sp2C->unk78 = 1;
-    v = (struct func_8024476C_Vec *) arg0->unk24->unk2C;
-    func_80127430(v->unk4, v->unk8, v->unkC, 0x337, D_8024AAEC__load_func_8024476C, 1.0f);
+    v = arg0->unk24->unk2C;
+    func_80127430(v->unk4, v->unk8, v->unkC, 0x337, 1.2f, 1.0f);
     func_800058DC(arg0, func_80244988);
     return;
   }
@@ -2228,6 +2277,18 @@ void func_8024476C(struct func_8024476C_Struct *arg0, s32 arg1)
     func_800058DC(arg0, func_80243C48);
   }
 }
+#undef D_80248500
+#undef func_8012CE9C
+#undef func_80242890
+#undef func_80243C48
+#undef func_8024476C_Struct
+#undef func_8024476C_Vec
+#undef func_802448C8
+#undef func_80244988
+#define func_80242890 func_80242890__merge_frozen
+#define func_80243C48 func_80243C48__decl
+#define func_802448C8 func_802448C8__merge_frozen
+#define func_80244988 func_80244988__merge_frozen
 
 #undef func_802448C8
 #define D_80010550 D_80010550__func_802448C8
@@ -3978,6 +4039,7 @@ void func_802468BC(struct func_802468BC_Struct *volatile arg0, s32 *arg1) {
 /* hh-owned-pool func_802460F0 8024AB38 8024AB3C */
 
 
+
 static const unsigned char rodata_80242890_8024A5E0[] = {
     0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72,
     0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61,
@@ -4058,4 +4120,5 @@ static const unsigned char rodata_80242890_8024A5E0[] = {
 };
 /* hh-placed-function func_80242A90 */
 /* hh-placed-function func_80244248 */
-/* hh-rodata-layout [1376,[[0,1252,4],[4,1264,24],[28,1292,4],[32,0,1252],[1288,1256,8],[1296,1288,4],[1300,1296,12],[1312,1312,64]]] */
+/* hh-placed-function func_8024476C */
+/* hh-rodata-layout [1376,[[0,1252,4],[4,1264,24],[28,0,1252],[1280,1256,8],[1288,1288,88]]] */

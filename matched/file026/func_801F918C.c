@@ -43,7 +43,7 @@ s32 func_801F918C(s32 arg0, s32 arg1)
   {
     root = (struct func_801F918C_L1 **) ((void *) (&func_801DAAF0.unk24));
     root += 0;
-    (*root)->unk8->unk8->unk24->unk2C->unk4 = D_801FD400;
+    (*root)->unk8->unk8->unk24->unk2C->unk4 = 9.10000038f;
     (*root)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
     (*root)->unk8->unk8->unk24->unk2C->unkC = -8.0f;
     (*root)->unk8->unk8->unk24->unk2C->unk12 = 0x1A22;

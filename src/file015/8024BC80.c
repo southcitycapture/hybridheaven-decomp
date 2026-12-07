@@ -728,15 +728,86 @@ typedef struct func_8024C630_Struct {
     u16 unk92;
 } func_8024C630_Struct;
 
-void func_8024C630(func_8024C630_Struct *arg0, s32 arg1) {
-    u16 temp_v0;
+#undef D_801BBBF0
+#undef D_80253980
+#undef D_80253998
+#undef D_802539BC
+#undef D_80253A64
+#undef D_80253BA8
+#undef D_80253C60
+#undef D_80253D50
+#undef G
+#undef func_80017990
+#undef func_800179B0
+#undef func_8024C5B4_Struct
+#undef func_8024C824
+#undef func_8024C8F0_Struct
+#define D_801BBBF0 D_801BBBF0__func_8024C630_eb6c6efc
+#define D_80253980 D_80253980__func_8024C630_eb6c6efc
+#define D_80253998 D_80253998__func_8024C630_eb6c6efc
+#define D_802539BC D_802539BC__func_8024C630_eb6c6efc
+#define D_80253A64 D_80253A64__func_8024C630_eb6c6efc
+#define D_80253BA8 D_80253BA8__func_8024C630_eb6c6efc
+#define D_80253C60 D_80253C60__func_8024C630_eb6c6efc
+#define D_80253D50 D_80253D50__func_8024C630_eb6c6efc
+#define func_80017990 func_80017990__func_8024C630_eb6c6efc
+#define func_800179B0 func_800179B0__func_8024C630_eb6c6efc
+#define func_8024C5B4_Struct func_8024C5B4_Struct__func_8024C630_eb6c6efc
+#define func_8024C630_Struct func_8024C630_Struct__func_8024C630_eb6c6efc
+#define func_8024C824 func_8024C824__func_8024C630_eb6c6efc
+#define func_8024C8F0_Struct func_8024C8F0_Struct__func_8024C630_eb6c6efc
+struct func_8024C5B4_Struct {
+    u8 pad[0x1E8];
+    s32 unk1E8;
+    s32 unk1EC;
+    s32 unk1F0;
+    f32 unk1F4;
+    f32 unk1F8;
+    f32 unk1FC;
+};
+extern struct func_8024C5B4_Struct D_801BBBF0;
+typedef struct func_8024C8F0_Struct {
+    u8 pad[0x1E8];
+    f32 unk1E8;
+    f32 unk1EC;
+    f32 unk1F0;
+    f32 unk1F4;
+    f32 unk1F8;
+    f32 unk1FC;
+    u8 pad2[0xF20 - 0x200];
+    u8 unkF20;
+    u8 unkF21;
+    u8 unkF22;
+    u8 unkF23;
+    u8 unkF24;
+    u8 unkF25;
+    s8 unkF26;
+    u8 unkF27;
+    u8 unkF28;
+} func_8024C8F0_Struct;
 
+extern u8 D_80253980[];
+#undef G
+#define G ((func_8024C8F0_Struct *)&D_801BBBF0)
+extern void func_800179B0(void *);
+void func_8024C824(s32 arg0, s32 arg1);
+extern void func_80017990(void *);
+extern u8 D_80253998[];
+extern u8 D_802539BC[];
+extern u8 D_80253A64[];
+extern u8 D_80253BA8[];
+extern u8 D_80253C60[];
+extern u8 D_80253D50[];
+
+typedef struct func_8024C630_Struct {
+    u8 pad[0x92];
+    u16 unk92;
+} func_8024C630_Struct;
+
+void func_8024C630(func_8024C630_Struct *arg0, s32 arg1) {
     if (func_80151790(D_8025A2D4) == 0) {
         if (func_800178E8() != 0) {
-            temp_v0 = arg0->unk92;
-            arg0->unk92 = temp_v0 + 1;
-            do { } while (0);
-            switch (temp_v0) {
+            switch (arg0->unk92++) {
             case 0:
                 func_8015115C(D_8025A2D4, D_80253980);
                 func_800179B0(D_802539BC);
@@ -770,6 +841,34 @@ void func_8024C630(func_8024C630_Struct *arg0, s32 arg1) {
         }
     }
 }
+#undef D_801BBBF0
+#undef D_80253980
+#undef D_80253998
+#undef D_802539BC
+#undef D_80253A64
+#undef D_80253BA8
+#undef D_80253C60
+#undef D_80253D50
+#undef func_80017990
+#undef func_800179B0
+#undef func_8024C5B4_Struct
+#undef func_8024C630_Struct
+#undef func_8024C824
+#undef func_8024C8F0_Struct
+#define D_801BBBF0 D_801BBBF0__func_8024C630
+#define D_80253980 D_80253980__func_8024C630
+#define D_80253998 D_80253998__func_8024C630
+#define D_802539BC D_802539BC__func_8024C630
+#define D_80253A64 D_80253A64__func_8024C630
+#define D_80253BA8 D_80253BA8__func_8024C630
+#define D_80253C60 D_80253C60__func_8024C630
+#define D_80253D50 D_80253D50__func_8024C630
+#define G ((func_8024C8F0_Struct *)&D_801BBBF0)
+#define func_80017990 func_80017990__func_8024C630
+#define func_800179B0 func_800179B0__func_8024C630
+#define func_8024C5B4_Struct func_8024C5B4_Struct__func_8024C630
+#define func_8024C824 func_8024C824__func_8024C630
+#define func_8024C8F0_Struct func_8024C8F0_Struct__func_8024C630
 #undef G
 #undef D_801BBBF0
 #undef D_80253980

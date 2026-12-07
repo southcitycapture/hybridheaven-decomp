@@ -31,9 +31,9 @@ extern struct func_801EC5B4_Struct0 *D_801DAB14;
 
 s32 func_801EC5B4(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x2424EE0) != 0) {
-        D_801DAB14->unk8->unk24->unk2C->unk4 = D_801FC868;
+        D_801DAB14->unk8->unk24->unk2C->unk4 = 183.100006f;
         D_801DAB14->unk8->unk24->unk2C->unk8 = 15.5f;
-        D_801DAB14->unk8->unk24->unk2C->unkC = D_801FC86C;
+        D_801DAB14->unk8->unk24->unk2C->unkC = (-0.300000012f);
         D_801DAB14->unk8->unk24->unk2C->unk12 = 0x1800;
         return 4;
     }

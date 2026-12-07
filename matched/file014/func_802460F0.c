@@ -55,7 +55,7 @@ void func_802460F0(struct func_802460F0_Obj *arg0, s32 arg1) {
         if (arg0->unk94-- == 0) {
             c->unk78 = 1;
             s = arg0->unk24->unk2C;
-            func_80127430(s->unk4, s->unk8, s->unkC, 0x66B, D_8024AB38__load_func_802460F0, 1.0f);
+            func_80127430(s->unk4, s->unk8, s->unkC, 0x66B, (1.2000000476837158f), 1.0f);
             func_800058DC(arg0, func_80246280);
         }
     }

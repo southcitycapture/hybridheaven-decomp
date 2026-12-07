@@ -43,7 +43,7 @@ void func_801C9678(func_801C9678_Struct *arg0, s32 arg1)
         *(a + i) = v;
         i++;
     } while (i < 3);
-    arg0->unk9C = arg0->unk9C - D_801CF3E0;
+    arg0->unk9C = arg0->unk9C - 0.01;
     if (arg0->unk9C < 0.0f) {
         *((&D_801CFD70) + arg0->unk90) = 0;
         func_80005700(arg0);

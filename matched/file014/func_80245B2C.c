@@ -50,7 +50,7 @@ void func_80245B2C(struct func_80245B2C_Obj *arg0, s32 arg1)
     func_80133980(0x4D);
     arg0->unk24->unk2C->unk4 = 204.0f;
     arg0->unk24->unk2C->unk8 = 50.0f;
-    arg0->unk24->unk2C->unkC = D_8024AB20;
+    arg0->unk24->unk2C->unkC = (-267.0f);
     arg0->unk24->unk2C->unk12 = 0xDA3;
     arg0->unk3E = 0xA;
     func_801268F4(0);
