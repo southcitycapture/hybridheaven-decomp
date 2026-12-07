@@ -19,7 +19,7 @@ good tooling get on real work, what each model is good at, and what it costs.
 | Data | 95.76% | 1,020,580 of 1,065,808 bytes |
 | Fully linked | 56.76% | 337 of 550 source files complete |
 
-_Updated 2026-12-07 04:40 UTC by the publishing loop._
+_Updated 2026-12-07 10:56 UTC by the publishing loop._
 
 ![Progress over time, with the Christmas forecast](docs/img/progress.svg)
 
