@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80010550(s32, s32);
+extern u16 func_80010550(u32 **, void *);
 extern void func_8013A5E8(s32, s32);
 
 typedef struct func_8013ADD4_Struct {

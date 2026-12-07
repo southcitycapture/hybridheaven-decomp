@@ -15,6 +15,7 @@ typedef struct func_801F42E4_Struct {
     s16 unk98;
 } func_801F42E4_Struct;
 
+extern s32 func_8012C6B4(s32);
 void func_801F42E4(func_801F42E4_Struct *arg0, u16 arg1) {
     s16 sp26;
     s16 y;

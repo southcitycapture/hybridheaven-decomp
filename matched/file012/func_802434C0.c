@@ -2,6 +2,7 @@
 extern u8 func_802436A4[];
 extern void func_80243538();
 struct func_802434C0_Struct { u8 pad0[0x34]; u8 *unk34; u8 pad38[6]; u16 unk3E; u8 pad40[2]; u8 unk42; };
+extern void func_800058DC(void *, s32);
 void func_802434C0(struct func_802434C0_Struct *arg0, s32 arg1) {
     u8 *v0 = arg0->unk34;
     u16 v1 = arg0->unk3E;

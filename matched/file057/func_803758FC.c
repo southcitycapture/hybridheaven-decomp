@@ -2,7 +2,7 @@
 extern u8 D_8038CCC0[];
 extern u8 D_8038CCE0[];
 extern void func_800058DC(void *, void *);
-extern void func_801479A8(s32);
+extern s32 func_801479A8(void *);
 typedef struct func_80375560_StructData {
     u8 pad[0xC];
     u16 count;
@@ -79,7 +79,7 @@ extern s8 D_801BCAE0__b[];
 extern s8 D_801BCAE0__c[];
 extern u8 D_8038CCC1[];
 extern u8 D_801BCC21;
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s16);
 extern s32 func_80147828(void *, u8, u8, u8);
 extern void func_80147AA8(u8, u8, u8, s32);

@@ -20,7 +20,7 @@ struct func_80241CC8_Struct_Self {
     s16 unk94;
 };
 
-extern s32 func_8012C89C(void *, s32, s32, s32);
+extern void func_8012C89C(s32, s32, s32, s32);
 extern s16 D_801BBD84;
 extern void func_80241D7C();
 

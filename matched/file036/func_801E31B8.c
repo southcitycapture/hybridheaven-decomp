@@ -3,8 +3,8 @@
 extern s32 D_8038D850;
 extern s32 D_8038D854;
 extern u8 D_8038D88C[];
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 typedef struct func_801E31B8_Struct30 {
     u8 pad0[4];

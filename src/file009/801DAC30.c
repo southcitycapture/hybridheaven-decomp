@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern void func_8013B570(void *, s32, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern u8 D_801BBBF0[];
 extern void func_801DAC84();
 
@@ -310,7 +310,7 @@ static const u8 hh_strings_801E3B00[] = {
     0x58, 0x20, 0x20, 0x70, 0x6F, 0x73, 0x69, 0x20, 0x25, 0x64, 0x00, 0x00,
     0x5A, 0x20, 0x20, 0x70, 0x6F, 0x73, 0x69, 0x20, 0x25, 0x64, 0x00, 0x00,
 };
-extern void func_8001B204(s32, s32, s32, void *, s32);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 struct func_801DB190_G { u8 pad0[0x1C6]; u16 unk1C6; u16 unk1C8; };
 extern u8 D_801E3B00[];
 extern u8 D_801E3B0C[];

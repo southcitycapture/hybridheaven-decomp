@@ -24,7 +24,7 @@ extern u8 D_801BBF96;
 extern u8 D_801BBF97;
 extern s32 func_80126950(void);
 extern void func_801FC830(f32, f32, f32, f32, s32);
-extern void func_8012FE50(s32, u16, u8, s32, s32);
+extern s32 func_8012FE50(s32, u16, u8, s32, s32);
 
 void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
     s32 flag;

@@ -17,6 +17,7 @@ extern u16 D_8017D250[][5];
 extern u16 D_8017D252[][5];
 extern u16 D_8017D3B8[][7];
 
+extern void *D_8013B570(void *, u16, s32, s32, s32);
 u16 func_8013B5B4(s32 arg0, volatile u16 arg1) {
     u16 *src;
     u16 id;

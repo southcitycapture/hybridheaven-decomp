@@ -5,7 +5,7 @@ typedef struct func_801C81C8_Struct {
     u16 unk3C;
 } func_801C81C8_Struct;
 
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
 void func_801C81C8(func_801C81C8_Struct *arg0, s32 arg1) {
     u16 temp_v0;

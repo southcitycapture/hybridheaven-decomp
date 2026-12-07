@@ -3,7 +3,7 @@ u8 func_80151C34(void);
 
 
 extern u16 D_801BBD5E;
-extern void func_80150584(void);
+extern s32 func_80150584(void);
 
 void func_801521C8(void)
 {

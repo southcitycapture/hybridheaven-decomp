@@ -9,7 +9,7 @@ typedef struct func_80385918_Struct {
     f32 unk9C;
 } func_80385918_Struct;
 
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern f32 D_80389C88;
 extern f32 D_80389C8C;
 extern f32 D_80389C90;

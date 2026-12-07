@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_80229500(void *, void *, void *);
+extern void func_80229500(u8 *);
 
 struct func_8038CFC0_Struct {
     u8 pad0[0x98];
@@ -8,6 +8,7 @@ struct func_8038CFC0_Struct {
 
 extern void func_8038CFFC();
 
+extern void func_8038DA4C(void *, void *);
 void func_8038CFC0(s32 arg0, s32 arg1)
 {
   void *new_var;

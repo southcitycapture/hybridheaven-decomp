@@ -38,9 +38,9 @@ extern char D_8038D324[];
 extern char D_8038D338[];
 extern void func_800023A8(s32);
 extern void func_800058DC(s32, void (*)(void));
-extern void func_8001B204(s32, s32, s32, char *, ...);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_80152230(void);
-extern void func_80123934();
+extern void func_80123934(s32, s32);
 
 void func_8038B7E0(s32 arg0, s32 arg1) {
     if (D_801BBBF0.unk36 == 0) {

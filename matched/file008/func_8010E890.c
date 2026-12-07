@@ -18,8 +18,8 @@ typedef struct func_8010E890_StructL {
     u8 padEC[0x1B0]; f32 f29C; f32 f2A0; u8 pad2A4[0x11]; u8 b2B5;
 } func_8010E890_StructL;
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_800058DC(s32, void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 D_80163820[];

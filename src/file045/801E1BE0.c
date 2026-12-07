@@ -416,8 +416,8 @@ struct func_801E26A4_Node {
 extern u8 D_8038D840[];
 extern s32 D_8038D850;
 extern struct func_801E26A4_Node *D_8038D854;
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 D_8017AE98;
 
@@ -889,7 +889,7 @@ struct func_801E527C_Root {
     u8 pad0[0x24];
     struct func_801E527C_Node *unk24;
 };
-extern void func_80005670();
+extern void *func_80005670(void *, s32 *);
 extern void func_801CC530();
 extern void func_801CEDBC();
 extern void func_801CEDC8();

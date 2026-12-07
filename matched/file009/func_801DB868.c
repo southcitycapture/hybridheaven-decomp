@@ -58,8 +58,8 @@ typedef struct func_801DB868_StructUnit {
 } func_801DB868_StructUnit;
 
 s32 func_80126944(void);
-void func_8013A334(func_801DB868_StructVec *, func_801DB868_StructElem **, func_801DB868_StructObj *, u16);
-void func_802261CC(s32, func_801DB868_StructElem **);
+extern void *func_8013A334(void *, void *, void *, u16);
+extern s32 func_802261CC(void *, void *);
 
 void func_801DB868(func_801DB868_StructElem **arg0, func_801DB868_StructObj *arg1) {
     func_801DB868_StructVec v;

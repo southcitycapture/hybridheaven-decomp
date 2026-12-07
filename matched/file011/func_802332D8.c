@@ -1,5 +1,6 @@
 #include "context.h"
 
+extern void func_80020718(s32);
 void func_802332D8(void) {
     struct func_80232128_Struct *e;
     u32 v;

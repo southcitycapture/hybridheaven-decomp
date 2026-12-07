@@ -4,11 +4,11 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 void func_800058DC(void *arg0, void *arg1);
 extern s32 func_80010550(s32, s32);
-extern void func_802233B0(void *arg0, s32 arg1);
+extern s32 func_802233B0(s32, s32);
 extern void func_802237B0(void *arg0, s32 arg1);
 extern void func_8022397C(void *arg0);
 
-extern void func_80222708(void);
+extern void func_80222708(s32, s32);
 
 typedef struct func_8035D9FC_Entry {
     u8 pad0[2];

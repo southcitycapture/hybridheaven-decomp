@@ -8,7 +8,7 @@ struct func_8038D830_G {
 extern struct func_8038D830_G D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 struct func_8038D638_StructA { u8 pad[0x30]; u32 pre:11; u32 f:2; u32 post:19; };
 struct func_8038D638_StructC {
     u8 pad0[0x92]; u8 unk92; u8 unk93; u8 pad1[6]; s16 unk9A; u8 pad2[5]; u8 unkA1; u8 unkA2;

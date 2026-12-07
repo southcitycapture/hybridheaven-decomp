@@ -1,4 +1,5 @@
 #include "context.h"
+extern u8 D_80164F40__func_80251820[];
 
 typedef struct func_80251820_Inner {
     u8 pad0[8];
@@ -54,8 +55,8 @@ typedef struct func_80251820_Ctx {
 typedef struct func_80251820_V { s32 w[4]; } func_80251820_V;
 
 extern void func_800058DC();
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012CF8C(void *, void *, s32, s32);
@@ -74,7 +75,7 @@ void func_80251820(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
     s32 sp38[4];
 
     /* the 16-byte global at 0x80164F40; its type is only declared later in the file */
-    *(func_80251820_V *) sp38 = *(func_80251820_V *) (D_8017AF38 - 0x15FF8);
+    *(func_80251820_V *) sp38 = *(func_80251820_V *) D_80164F40__func_80251820;
     sp38[1] = 0x80000900;
     func_80005E44(arg0, sp38);
     sp38[1] = 0x80000900;

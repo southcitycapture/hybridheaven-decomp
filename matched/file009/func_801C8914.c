@@ -48,7 +48,7 @@ typedef struct func_801C8914_Outer {
     struct func_801C88BC_StructV *unk5C;
 } func_801C8914_Outer;
 
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern void func_8013A28C(void *, struct func_801C8914_Struct);
 extern func_801C8914_Outer *D_801BBCCC;
 

@@ -5,7 +5,7 @@ typedef struct func_801F4AA0_Struct {
     s32 unk8;
 } func_801F4AA0_Struct;
 extern s32 B_8012CE9C(s32, s32, func_801F4AA0_Struct, s32);
-extern s32 B_801F3C90(void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 B_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern func_801F4AA0_Struct D_80216EE8;
 extern f32 D_8021B028;
 typedef struct func_801F4620_Struct {
@@ -16,7 +16,7 @@ typedef struct func_801F4620_Struct {
 #define VEC ((func_801F4620_Struct *)&D_8021B028)
 void func_800058DC(void *, s32);                    /* extern */
 extern s32 func_80010550();
-extern void func_8013A334(f32 *, s32, void *, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern void func_80147768(f32 *, f32);
 typedef struct func_801F467C_Struct {
     f32 unk0;

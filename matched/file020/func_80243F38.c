@@ -9,7 +9,7 @@ typedef struct func_80243D1C_Struct {
 extern struct func_80243D1C_Struct D_801BBBF0;
 extern const u8 D_80246B9C[];
 extern void func_800058DC(void *, void *);
-extern void func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_801C3BC8();

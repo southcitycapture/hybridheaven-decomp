@@ -2,10 +2,10 @@
 typedef struct func_8024E43C_StructV { s32 w[4]; } func_8024E43C_StructV;
 extern func_8024E43C_StructV D_80164F40;
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern s32 func_80010550(void **, s32, void **);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8012C89C(void *, s32, s32, s32);
 typedef struct func_80251884_Arg {
     u8 pad[0x90];

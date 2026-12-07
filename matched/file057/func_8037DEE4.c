@@ -1,8 +1,8 @@
 #include "common.h"
 extern u8 *D_8008DA88;
 extern u16 D_801BBC1C;
-extern s32 func_800058DC(void *, void *);
-extern void func_8001B204();
+extern void func_800058DC(void *, s32);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern s32 func_8037D320(void *, u8);
 
 

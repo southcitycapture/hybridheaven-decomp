@@ -2,7 +2,7 @@
 
 extern u8 func_80006214(void);
 extern void func_80145348(s32, s32, s32);
-extern void func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern s32 D_8008DA88[];
 
 s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2) {

@@ -46,9 +46,9 @@ struct func_803764BC_Ctx {
     s16 unk92;
 };
 extern s32 func_80133A24(s32);
-extern s32 func_80133980(s32);
-extern s32 func_8013D520(s32, s32);
-extern s32 func_800179B0(s32);
+extern void func_80133980(s32);
+extern s32 func_8013D520(u8, s8, u8);
+extern void func_800179B0(s32);
 extern s32 func_80375B6C(void *, s32);
 extern s16 D_801BBF42[];
 extern u8 D_801BBC06;

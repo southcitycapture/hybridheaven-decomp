@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8013B570(s32, s32, s32, s32, s32);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 D_801DB880;
 extern s32 D_801DB89C;
 extern s32 D_801DB8A0;

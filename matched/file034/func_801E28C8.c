@@ -26,8 +26,8 @@ typedef struct func_801E28C8_P {
     func_801E28C8_Q *unk2C;
 } func_801E28C8_P;
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 D_8017AF38[];
 extern u8 D_8038D840[];

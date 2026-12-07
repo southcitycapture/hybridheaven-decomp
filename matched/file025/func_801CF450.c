@@ -5,7 +5,7 @@ extern void func_8012D844(void *, s32, s32);
 
 extern u64 func_801C0B2C(void);
 extern s32 D_801DAE04;
-u8 func_801CF5A0_bss_prefix[0x38];
+u8 func_801CF5A0_bss_prefix[0x28];
 u64 D_801E1258;
 extern s32 D_801E1260;
 

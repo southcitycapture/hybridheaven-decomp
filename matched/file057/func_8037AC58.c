@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 void func_8037ACCC(void *arg0, s32 arg1);
 
 struct func_8037AC58_Struct {

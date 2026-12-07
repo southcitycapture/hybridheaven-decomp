@@ -5,8 +5,8 @@ typedef struct func_80245588_StructG {
     f32 f1E8, f1EC, f1F0, f1F4, f1F8, f1FC;
 } func_80245588_StructG;
 #define G ((func_80245588_StructG *)D_801BBBF0)
-extern s32 func_800058DC(void *, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern void func_800058DC(void *, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80133980(s32);
 extern void func_801339D0(s32);
 extern s32 func_80133A24(s32);

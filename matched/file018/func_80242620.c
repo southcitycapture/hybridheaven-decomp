@@ -1,4 +1,5 @@
 #include "context.h"
+extern void *D_801BBCD0__func_80242620;
 struct func_80242620_Leaf {
     u8 pad0[4];
     f32 unk4;
@@ -16,13 +17,15 @@ struct func_80242620_Top {
     struct func_80242620_Mid *unk24;
 };
 extern f32 D_8025BF58;
-extern void D_80127430(f32, f32, f32, s32, f32, f32);
+extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
 
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 s32 func_80242620(arg)
 struct func_80242620_Top *arg;
 {
     extern void func_8037BB4C(s16, f32, f32, s16);
-    struct func_80242620_Leaf *a = (*((struct func_80242620_Mid **)&D_8025C6E4 - 0x28285))->unk2C;
+    struct func_80242620_Leaf *a = (*(struct func_80242620_Mid **)&D_801BBCD0__func_80242620)->unk2C;
     struct func_80242620_Leaf *b = arg->unk24->unk2C;
     f32 dx, dz;
     if (a->unk4 < b->unk4) dx = -(a->unk4 - b->unk4); else dx = a->unk4 - b->unk4;

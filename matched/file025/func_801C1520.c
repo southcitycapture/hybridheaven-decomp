@@ -1,4 +1,5 @@
 #include "context.h"
+extern u8 D_801DEBF0__func_801C1520[];
 extern s32 D_801D8DB0;
 extern struct func_801C157C_Struct D_801DED70[];
 
@@ -13,7 +14,7 @@ void func_801C1520(void) {
     struct func_801C1520_Struct *p;
 
     D_801D8DB0 = 0;
-    p = (struct func_801C1520_Struct *)((u8 *)D_801DED70 - 0x180);
+    p = (struct func_801C1520_Struct *)D_801DEBF0__func_801C1520;
     for (i = 0; i < 32; i++) {
         p[i].unk0 = -1;
         p[i].unk4 = -1;

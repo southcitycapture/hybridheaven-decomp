@@ -1,6 +1,9 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/80032720/D_8004D480.s")
+/* Readonly objects, formerly D_8004D480.s. */
+/* the polynomial coefficients func_80032720 (cosf) evaluates: libultra's P[] */
+const f64 D_8004D480[5] = { 1.0, -0.16666659550427756, 0.0083330662460821547, -0.00019809602901937949, 2.6057806379680372e-06 };
+/* end readonly objects */
 
 
 #define D_8004D480 D_8004D480__func_80032720

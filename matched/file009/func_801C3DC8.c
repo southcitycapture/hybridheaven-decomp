@@ -2,7 +2,7 @@
 
 extern u8 D_801E2B3C[];
 extern u8 D_801E2B80[];
-extern void func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 #ifdef D
 #define N (D_801BBCD8->n)

@@ -16,7 +16,7 @@ typedef struct func_8037EEC4_Struct {
     s16 unkB0;
 } func_8037EEC4_Struct;
 
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s16);
 extern s32 func_8037E438(void *, s32, s32, u8, s32, s8 *, s32);

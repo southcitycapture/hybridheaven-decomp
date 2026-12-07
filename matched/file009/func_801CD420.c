@@ -9,7 +9,7 @@ typedef struct func_801CD420_Struct {
     f32 x;
     f32 w;
 } func_801CD420_Struct;
-extern void func_801CE330(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
+extern void *func_801CE330(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, u8);
 void func_801CD420(void *arg0, s32 arg1) {
     func_801CD420_Struct p;
 

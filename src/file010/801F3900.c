@@ -22,8 +22,8 @@ typedef struct func_801F3900_Entry {
 
 extern s32 func_8000522C(u16, s32);
 extern void func_800058DC(s32, void *);
-extern void func_80005E44(s32, u8 *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012636C(s32, s32);
 extern void func_8012C784(void *, s32, s32);
 extern u8 D_80164F40[];
@@ -54,7 +54,7 @@ void func_801F39A0(s32 arg0, s32 arg1) {
 
 extern void func_8012C89C(s32, s32, s32, s32);
 #define func_801F3A18 func_801F3A18__decl55
-extern void func_801F3A18(void);
+extern void func_801F3A18(s32, s32);
 
 void func_801F39AC(s32 arg0, s32 arg1) {
     func_80005E44(arg0, D_80164F40);

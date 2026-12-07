@@ -5,11 +5,11 @@ extern u8 D_801BC3D8[];
 extern void func_800058DC();
 extern s32 func_80010550(s32, s32);
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
-extern void func_8013A28C(s32, func_80360EF8_Struct);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern void func_80222708();
 extern s32 func_802233B0();
 extern void func_802237B0();
-extern s32 func_8022397C();
+extern void func_8022397C(void *);
 typedef struct func_8035F224_StructGlobals {
     u8 pad0[0xDC];
     void *unkDC;
@@ -52,6 +52,7 @@ typedef struct func_8035F6B4_StructFlags {
 
 #define B38 (*((u8 *)p + 0x38))
 
+extern void D_8013A28C(s32, s32, s32, s32);
 void func_8035F6B4(func_8035F544_Obj *arg0, void **arg1)
 {
     s32 data;

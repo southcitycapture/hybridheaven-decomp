@@ -8,7 +8,7 @@ struct func_801C4848_Arg {
 };
 
 extern struct func_801C4848_Obj *D_801BBCD0;
-void func_8001EF38(f32, f32);
+extern s16 func_8001EF38(f32, f32);
 
 void func_801C4848(struct func_801C4848_Arg *arg0) {
     struct func_801C4848_Vec *a;

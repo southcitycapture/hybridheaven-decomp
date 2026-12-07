@@ -116,7 +116,7 @@ typedef struct func_801DB6B8_StructA {
 } func_801DB6B8_StructA;
 
 #define func_801DB480 func_801DB480__decl
-void func_801DB480(s32 arg0, s32 arg1, f32 arg2, s32 arg3);
+extern s32 func_801DB480(s32, s32, f32, s32);
 extern s32 D_801BBCCC;
 extern func_801DB6B8_StructA D_801BC03C;
 extern func_801DB6B8_StructA D_801BC3D8;
@@ -246,10 +246,10 @@ typedef struct func_801DB868_StructGlobal {
 f32 func_8001EAD0(s16);
 f32 func_8001EB64(s16);
 s32 func_80126944(void);
-void func_8013A334(func_801DB868_StructVec *, func_801DB868_StructElem **, func_801DB868_StructObj *, u16);
+extern void *func_8013A334(void *, void *, void *, u16);
 #define func_801DB788 func_801DB788__decl102
 void func_801DB788(func_801DB868_StructVec, func_801DB868_StructObj *, f32, f32, s32);
-void func_802261CC(s32, func_801DB868_StructElem **);
+extern s32 func_802261CC(void *, void *);
 extern func_801DB868_StructGlobal D_801BBBF0;
 
 #undef func_801DB788
@@ -316,8 +316,8 @@ typedef struct func_801DB868_StructElem {
     func_801DB868_StructModel *unk2C;
 } func_801DB868_StructElem;
 
-void func_8013A334(func_801DB868_StructVec *, func_801DB868_StructElem **, func_801DB868_StructObj *, u16);
-void func_802261CC(s32, func_801DB868_StructElem **);
+extern void *func_8013A334(void *, void *, void *, u16);
+extern s32 func_802261CC(void *, void *);
 
 #undef D_801BBBF0
 #undef D_801BC03C
@@ -399,8 +399,8 @@ typedef struct func_801DB868_StructUnit {
     u8 unk392;
 } func_801DB868_StructUnit;
 
-void func_8013A334(func_801DB868_StructVec *, func_801DB868_StructElem **, func_801DB868_StructObj *, u16);
-void func_802261CC(s32, func_801DB868_StructElem **);
+extern void *func_8013A334(void *, void *, void *, u16);
+extern s32 func_802261CC(void *, void *);
 
 void func_801DB868(func_801DB868_StructElem **arg0, func_801DB868_StructObj *arg1) {
     func_801DB868_StructVec v;

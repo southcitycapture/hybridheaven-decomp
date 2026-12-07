@@ -118,7 +118,6 @@ void func_80250C9C(func_80250C9C_Struct *a0, func_8024F4F0_Args *arg1) {
         if (1) goto L4;
     L1:
         sp38.c = 5.0f; sp38.a.plain = 0x1000;
-        do {} while (0);
         sp38.b.ordered = 0x04100043;
         func_801C2F0C(4, (s32)&sp38);
         goto end;

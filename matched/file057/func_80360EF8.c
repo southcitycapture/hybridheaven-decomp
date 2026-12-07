@@ -9,7 +9,7 @@ typedef struct func_80360EF8_Struct {
     s32 unk4;
     s32 unk8;
 } func_80360EF8_Struct;
-extern void func_8013A28C(s32, func_80360EF8_Struct);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern s32 func_80224F5C(s32, s32);
 typedef struct func_80360F9C_StructArg {
     u8 pad[0x5C];
@@ -21,7 +21,7 @@ typedef struct func_80360EF8_State {
     u8 pad[0x392];
     u8 unk392;
 } func_80360EF8_State;
-extern void func_802256E4(func_80360EF8_Struct *, s32, s32);
+extern void *func_802256E4(s32, s32, s32);
 
 void func_80360EF8(s32 arg0, s32 arg1) {
     func_80360EF8_State *state;

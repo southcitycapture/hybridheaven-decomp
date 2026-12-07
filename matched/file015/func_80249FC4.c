@@ -31,7 +31,7 @@ typedef struct func_80249FC4_G {
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern s32 func_800178E8(void);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8013A1B4();
 typedef struct func_80249FC4_Arg {
     u8 pad[0x5C];

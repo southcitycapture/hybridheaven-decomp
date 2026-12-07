@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_80011258();
+extern s32 func_80011258(s32 *, u16 *);
 #define func_80011140(a, b, c, d) func_80011140()
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
 extern s32 func_80011140(s32, void *, func_8036EA80_Vec, s32);

@@ -9,7 +9,7 @@ struct func_801FC504_Struct {
     u16 unk228;
 };
 
-extern u16 func_80020718(u16);
+extern void func_80020718(s32);
 extern struct func_801FC504_Struct D_801BBBF0;
 
 void func_801FC504(s32 arg0) {

@@ -1,7 +1,7 @@
 #include "context.h"
 extern u8 D_800CBAB0;
 extern u8 D_800CBB22;
-extern void func_80020460(void);
+extern s32 func_80020460(s32);
 extern void func_80032A60(s32, void *, u8 *, u8 *);
 typedef struct func_800203C4_Struct { s32 unk0; void *unk4; void *unk8; } func_800203C4_Struct;
 

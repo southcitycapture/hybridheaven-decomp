@@ -3,7 +3,7 @@ extern u8 D_8008DA88[];
 extern u8 D_801BBBF0[];
 typedef struct func_801C86C4_StructV { s32 a, b, c; } func_801C86C4_StructV;
 extern func_801C86C4_StructV D_801E0BF4;
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 typedef struct func_801C8914_Struct {
     s32 unk0;
     s32 unk4;

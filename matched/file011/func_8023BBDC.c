@@ -24,7 +24,7 @@ typedef struct func_8023BBDC_Struct {
     func_8023BBDC_StructState *state;
 } func_8023BBDC_Struct;
 
-extern void func_8023A154(void);
+extern void func_8023A154(void *, s32);
 
 void func_8023BBDC(func_8023BBDC_Struct *arg0, s32 arg1) {
     func_8023BBDC_StructState *state;

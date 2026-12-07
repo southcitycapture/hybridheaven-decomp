@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern u16 D_80089474[];
 
 void func_801CB550(s32 arg0, s32 arg1) {

@@ -39,8 +39,8 @@ struct func_802219F8_Actor {
 };
 extern u8 D_8023C280[];
 void func_80221BA8(s32 arg0, s32 arg1);
-extern void D_800058DC(s32, void *, void *);
-extern void B_802256E4(struct func_8021E52C_Struct *arg0, s32 arg1, s32 arg2, u8 arg3);
+extern void D_800058DC(void *, s32);
+extern void *B_802256E4(s32, s32, s32);
 
 void func_802219F8(s32 arg0, s32 arg1) {
     struct func_8021F9C8_Struct *p;

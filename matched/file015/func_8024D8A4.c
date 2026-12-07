@@ -26,8 +26,8 @@ struct func_8024D8A4_Top {
     struct func_8024D8A4_Sub *unk30;
 };
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 func_8015105C(s32);
 struct func_8024D8A4_Words {

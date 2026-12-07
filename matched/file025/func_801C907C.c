@@ -15,7 +15,7 @@ extern s32 D_801D94A8;
 extern s32 D_801D9528;
 extern s32 D_801D95A8;
 extern s32 func_80005E44(s32, void *);
-void func_80006214(s32 arg0);
+extern s32 func_80006214(void *);
 s32 func_80001060(void);
 s32 func_801302CC(void);
 extern void func_800058DC(s32 arg0, void (*arg1)(void));

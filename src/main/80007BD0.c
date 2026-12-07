@@ -1,6 +1,7 @@
 #include "common.h"
 
 
+extern u8 D_800433A0__func_80007BD0[];
 typedef struct { s32 w[4]; } func_80007BD0_V;
 typedef struct {
     s16 a, b, c, d;
@@ -38,7 +39,7 @@ void func_80007BD0(func_80007BD0_Struct *arg0, f32 *arg1) {
         arg0->p->b = 8;
         arg0->p->c = 0x130;
         arg0->p->d = 0xE8;
-        arg0->p->v = *(func_80007BD0_V *)((u8 *)&D_800433B0 - 0x10);
+        arg0->p->v = *(func_80007BD0_V *)D_800433A0__func_80007BD0;
     }
     arg0->p->f[1] = arg1[0];
     arg0->p->f[2] = arg1[1];
@@ -183,7 +184,7 @@ void func_800080D4(func_80007BD0_Struct *arg0, func_800080D4_Src *arg1) {
         arg0->p->b = 8;
         arg0->p->c = 0x130;
         arg0->p->d = 0xE8;
-        arg0->p->v = *(func_80007BD0_V *)((u8 *)&D_800433B0 - 0x10);
+        arg0->p->v = *(func_80007BD0_V *)D_800433A0__func_80007BD0;
     }
     arg0->p->f[1] = arg1->f[0];
     arg0->p->f[2] = arg1->f[1];
@@ -674,8 +675,9 @@ void func_80008B9C(func_80008B9C_Struct *arg0) {
 #undef func_80014B2C
 #undef func_80031F84
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/80007BD0/D_8004C6F0.s")
-
+/* Readonly diagnostics, formerly D_8004C6F0.s. */
+const u8 D_8004C6F0[0xC] =
+    "InitFlat\n\000\000";
 
 void func_80008E60(func_800085A0_S *arg0, u32 *arg1) {
     arg0->flag = 1;

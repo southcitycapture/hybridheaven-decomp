@@ -1,7 +1,16 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8022B350();
+extern void func_8022B394();
+extern void func_8022B4A4();
+extern void func_8038CFC0();
+extern void func_8038D688();
+u32 D_8038D8E0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D688, (u32)func_8022B4A4, 0, 0 };
+/* hh-data-storage end */
 
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80229500();
 extern void func_8038CFF4();
 
@@ -488,9 +497,14 @@ void func_8038D718(func_8038D718_StructA *arg0, s32 arg1) {
     }
 }
 
-void *func_8022A834(s32 arg0, struct func_8022A834_Struct *arg1);
+extern void func_8022A834(void *, void *);
 
 void func_8038D8BC(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 
+
+/* Readonly diagnostics, formerly D_8038D910.s. */
+const u8 D_8038D910[0x60] =
+    "\243\303\243\320\243\325(\273\315\300\273\275\303(\306\251\314\300):\304\276\271\324\267\277)\244\316\260\334\306\260\244\313\244\317\244\244\244\352\244\336\244\271 by kohira\n\000\000\000\000"
+    "\243\303\243\320\243\325(\273\315\300\273\275\303(\306\251\314\300))\244\316\271\266\267\342\273\327\271\315\263\253\273\317\n";

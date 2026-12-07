@@ -2,7 +2,7 @@
 #define DPRINT(args) ((void)(args))
 extern void *func_80005670(void *a0, void *a1, void *a2);
 typedef s32 (*func_803714B4_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
-extern void func_8013A334(f32 *a0, s32 a1, s32 a2, s32 a3);
+extern void *func_8013A334(void *, void *, void *, u16);
 
 
 struct func_80372388_StructA { u8 pad[0x5C]; s32 unk5C; };

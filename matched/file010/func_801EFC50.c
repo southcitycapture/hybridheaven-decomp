@@ -4,11 +4,11 @@ typedef struct func_801EFD14_Struct {
     void *unk5C;
 } func_801EFD14_Struct;
 extern s32 func_80010550(s32, void *);
-extern void func_80011140(s32, void *, func_801EFD14_Table, s32);
+extern u16 func_80011140(s32, s32, func_801EFD14_Table, s32);
 extern func_801EFD14_Table D_80216BCC;
 void func_801EFD14(func_801EFD14_Struct *arg0, s32 arg1);
 
-extern void func_80011258(s32, s32, u16);
+extern s32 func_80011258(s32 *, u16 *);
 
 void func_801EFC50(void *arg0, s32 arg1) {
     s32 sp24;

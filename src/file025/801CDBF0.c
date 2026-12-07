@@ -15,7 +15,7 @@ extern func_801CDD3C_StructGfx *D_801DABE8;
 extern func_801CDD3C_StructGfx D_801E0D10[];
 extern func_801CDD3C_StructGfx D_801E0F10[];
 void func_801CDDF8(void);
-extern void func_801BF6C4(s32 a);
+extern s32 func_801BF6C4(s32);
 
 void func_801CDBF0(s32 arg0, s32 arg1)
 {
@@ -50,7 +50,7 @@ void func_801CDC8C(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_801BF850(void *arg0, s32 arg1, void *arg2);
+extern s32 func_801BF850(void (**)(), s32, void *);
 extern u8 D_801DABC0[];
 extern u8 D_801E1188[];
 
@@ -75,7 +75,7 @@ s32 func_801CDD20(void) {
 extern u8 D_801E1110[];
 
 
-extern void func_801C25B0(void *arg0);
+extern s32 func_801C25B0(void *);
 
 s32 func_801CDD3C(void) {
     u8 *var_s1;

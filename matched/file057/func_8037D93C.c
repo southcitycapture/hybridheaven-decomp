@@ -32,8 +32,8 @@ struct func_8037D93C_Table {
 
 extern void func_8037D5B4();
 extern s32 func_8037D320(void *, u8);
-extern void func_8001B204();
-extern s32 func_800058DC(void *, void *);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern void func_800058DC(void *, s32);
 extern void func_8037DC64();
 extern void func_8037DAE0();
 extern u8 D_801BBBF0[];

@@ -21,7 +21,7 @@ extern void func_801FBB20(void);
 extern void func_800208C4(s32);
 extern void func_800058DC(void *arg0, void *arg1);
 extern void func_801C2F0C(s32 arg0, void *arg1);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern struct func_8024A7C8_StructA *D_801BBCD0;
 extern struct func_8024A7C8_StructA *D_801BBCD8;
 #define SUBJECT (((struct func_8024A7C8_StructCameraObj *)D_801BBCD0)->p)

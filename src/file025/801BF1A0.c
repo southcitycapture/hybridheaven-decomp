@@ -28,7 +28,7 @@ void func_801BF1A0(s32 arg0, s32 arg1) {
 
 extern void func_801BF9A4(s32 arg0);
 #define func_801C00B8 func_801C00B8__decl29
-extern void func_801C00B8();
+extern s32 func_801C00B8(void);
 extern void func_801C0C7C();
 extern void func_801C0FA8();
 extern void func_801C117C();
@@ -103,6 +103,9 @@ extern void D_8038C914();
 extern void D_8038CA8C();
 extern void func_8038D224();
 
+extern s32 func_801BFA58(void);
+extern s32 func_801C02FC(void);
+extern s32 func_801C0190(void);
 void func_801BF388(s32 arg0, s32 arg1) {
     D_801D8CEC = 1;
     D_801D8D60 = (func_801BFF20_Struct *)arg0;
@@ -154,7 +157,7 @@ void func_801BF500(s32 arg0, s32 arg1) {
 
 
 #define func_801BFFCC func_801BFFCC__decl153
-extern void func_801BFFCC();
+extern s32 func_801BFFCC(void);
 extern void func_801BF598(s32 arg0, s32 arg1);
 
 void func_801BF54C(s32 arg0, s32 arg1) {
@@ -316,8 +319,12 @@ typedef struct func_801BF850_Struct {
 
 extern s32 func_801C00FC(s32, void *);
 #define func_801C0464 func_801C0464__decl317
-extern void func_801C0464();
+extern s32 func_801C0464(s32, void *);
 
+extern s32 func_801C0640(s32, u8 *);
+extern s32 func_801C06C0(s32, u8 *);
+extern s32 func_801C0740(s32, s32);
+extern s32 func_801C0750(s32, s32);
 s32 func_801BF850(void (**arg0)(), s32 arg1, func_801BF850_Struct *arg2) {
     s32 ret;
     u32 v;
@@ -390,7 +397,7 @@ typedef struct func_801BF9B0_Struct {
     struct func_801BF9B0_Struct *unk8;
 } func_801BF9B0_Struct;
 
-extern void func_80005670(void *, void *);
+extern void *func_80005670(void *, s32 *);
 extern u8 D_80044090[];
 extern u8 D_801DAB94[];
 extern u8 D_801DAB00[];
@@ -553,6 +560,7 @@ extern void func_801BFE60(void);
 extern void func_801BFF20(void);
 extern void func_801BFFAC(void);
 
+extern s32 func_801C2090(s32, s32);
 s32 func_801BFD00(void) {
     s32 r;
     s64 t;
@@ -622,8 +630,9 @@ void func_801BFE60(void)
 
 
 
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 
+extern s32 func_801C00B8(void);
 void func_801BFF20(void) {
     func_801C00B8();
     func_801C13C0();
@@ -675,6 +684,8 @@ extern void func_801C0760();
 extern void func_801C07A8(void);
 extern void func_801C0834(void);
 
+extern s32 func_801C02FC(void);
+extern s32 func_801C0320(void);
 void func_801C0058(void) {
     if (func_801C02FC() != 0) {
         func_801C0760();
@@ -718,6 +729,7 @@ s32 func_801C00FC(s32 arg0, void *arg1) {
 }
 
 
+extern s32 D_801D8D00__func_801C012C;
 extern u8 D_801BBD4D;
 extern u8 D_80089474[];
 
@@ -731,7 +743,7 @@ s32 func_801C012C(void) {
     if (D_801D8D00 != 0 && v != 0 && (*(u16 *)(D_80089474 + 4) & 0x1000)) {
         return 1;
     }
-    D_801D8D04[-1] = v;
+    D_801D8D00__func_801C012C = v;
     return 0;
 }
 
@@ -1147,9 +1159,8 @@ void func_801C0914(void) {
 
 /* Readonly constants retained after the last ASM donor became C. */
 
-static const unsigned char rodata_801BF1A0[] = {
-    0x00, 0x00, 0x00, 0x00,
-};
+/* Readonly diagnostics, formerly frozen rodata_801BF1A0. */
+const u8 D_801DCDC0[0x4] =
+    "\000\000\000";
 /* hh-owned-pool func_801C039C 801DCDC4 801DCE10 */
 /* hh-owned-pool func_801C0914 801DCE10 801DCE70 */
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801BF1A0/_pad_16.s")

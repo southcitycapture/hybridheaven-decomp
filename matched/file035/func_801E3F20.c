@@ -10,8 +10,8 @@ struct func_801E48F0_Struct1 {
 };
 extern struct func_801E48F0_Struct1 *D_8038D8D0;
 typedef struct { s32 words[4]; } func_801E3CA4_Config;
-extern void func_80005E44(s32, func_801E3CA4_Config *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 func_8012CF8C(s32, void *, s32, s32);
 

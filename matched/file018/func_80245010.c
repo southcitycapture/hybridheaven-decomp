@@ -12,7 +12,7 @@ typedef struct func_802474E4_StructMid {
     func_802474E4_StructNode *unk2C;
 } func_802474E4_StructMid;
 extern func_802474E4_StructMid *D_801BBCD0;
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 extern u8 D_8025C038[];
 extern f32 D_8025C588;

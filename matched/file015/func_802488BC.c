@@ -21,7 +21,7 @@ extern void *D_8025A2B0;
 struct func_802488BC_Struct1 { u8 pad[0x24]; struct func_802488BC_Struct2 *unk24; };
 #define S ((struct func_802488BC_Struct1 *)D_8025A2B0)
 extern void func_800058DC(void *, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_802487F8_Arg {
     u8 pad[0x3C];
     u16 unk3C;

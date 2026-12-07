@@ -14,7 +14,7 @@ struct func_802438E4_Obj {
 extern s32 func_80242890();
 extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
 extern s32 func_8012A564(void *, s32);
-extern void func_8012A94C(void *, s32);
+extern s32 func_8012A94C(s32, s16);
 extern void func_800058DC(void *, void (*)());
 extern void func_80010550(s32, void *);
 extern void func_802445F8();

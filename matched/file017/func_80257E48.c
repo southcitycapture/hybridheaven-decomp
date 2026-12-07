@@ -4,7 +4,7 @@ extern void func_801C3B2C(s32);
 extern void func_801C3B10(s32);
 extern s32 func_8012C97C(s32, s32);
 extern void *func_801505AC(s32);
-extern void func_80126820(s32);
+extern s32 func_80126820(u16);
 
 struct func_80257E48_Mtx;
 
@@ -51,6 +51,7 @@ typedef struct func_80257E48_Ent {
 
 extern void func_80257F34();
 
+extern void func_80020718(s32);
 void func_80257E48(func_80257E48_Obj *arg0, func_80257E48_Arg1 *arg1) {
     func_80257E48_Ent *temp_v0_2;
     func_80257E48_Mtx *temp_v1;

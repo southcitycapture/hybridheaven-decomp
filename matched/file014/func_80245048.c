@@ -22,7 +22,6 @@ void func_80245048(struct func_80245048_StructObj *arg0, s32 arg1)
     new_var = (*arg0).unkA2--;
     if (new_var == 0)
     {
- do { } while (0);
       arg0->unkA2++;
       if ((arg0->unk38->unk10 >> 24) != 3)
       {

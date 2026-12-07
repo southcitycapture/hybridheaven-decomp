@@ -15,7 +15,7 @@ typedef struct func_80371930_Obj {
     f32 unk74;
     u8 unk78;
 } func_80371930_Obj;
-extern void func_8013A334(f32 *a0, s32 a1, s32 a2, s32 a3);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern u8 D_80387BD8[];
 
 void func_80371930(func_80371930_Struct *arg0, s32 arg1, u8 arg2) {

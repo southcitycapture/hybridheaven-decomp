@@ -35,8 +35,8 @@ extern u8 D_80251040[];
 extern u8 func_80242FE8[];
 extern void func_80005700();
 extern void func_800058DC(s32, void *);
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_800062F8(void *, u32);
 extern void func_8001F74C();
 extern void func_80020744(s32);
@@ -257,6 +257,7 @@ struct func_80242688_Outer {
     struct func_80242688_Inner *unk30;
 };
 
+extern void func_8012D8C8();
 void func_80242688(s32 arg0, struct func_80242688_Outer **arg1) {
     func_8001F74C();
     func_80005F6C((void *) arg0, D_80164F40);
@@ -309,7 +310,16 @@ void func_80242810(void *arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file021/80242200/D_80256FD0.s")
+/* Readonly diagnostics, formerly D_80256FD0.s. */
+const u8 D_80256FD0[0x94] =
+    "\245\250\245\352\245\2427\241\274\277\345\245\273\245\303\245\310\n\000\000"
+    "\277\345\245\267\245\326\245\255 come\n\000\000"
+    "etc2 init come\n\000"
+    "etc2 init come\n\000"
+    "\245\253\245\327\245\273\245\3530\n\000\000"
+    "\245\253\245\327\245\273\245\353\306\251\314\300\245\254\245\351\245\271\n\000"
+    "\245\253\245\327\245\273\245\353\306\251\314\300\245\254\245\351\245\271\244\316\277\2470 %x %x %x\n\000\000\000"
+    "\245\253\245\327\245\273\245\353\n\000\000";
 
 #define D_801BBCD8 D_801BBCD8__func_8024286C
 #define func_80127430 func_80127430__func_8024286C
@@ -340,7 +350,7 @@ struct func_8024286C_G {
     u8 pad0[0x2C];
     struct func_8024286C_GPoint *unk2C;
 };
-extern void func_80127430(f32, f32, f32, s32, f32, f32);
+extern s32 func_80127430(f32, f32, f32, u16, f32, f32);
 
 #define POS ((struct func_8024286C_Arg0 *) arg0)->unk24->unk30
 #define CAM ((struct func_8024286C_G *) D_801BBCD8)->unk2C

@@ -96,7 +96,7 @@ extern void func_801498CC();
 void func_8014A67C(func_80148270_Struct *arg0, s32 arg1);
 extern void func_8014AB48();
 extern void func_801FBB20();
-extern void func_80236C60(void);
+extern s32 func_80236C60(void);
 
 
 typedef struct func_8014A234_StructInner {
@@ -135,7 +135,7 @@ typedef struct func_8014A234_Struct {
 } func_8014A234_Struct;
 extern void func_8001F75C(void *);
 extern void func_80232128(void *);
-extern void func_8013D520(u8, s32, u8);
+extern s32 func_8013D520(u8, s8, u8);
 extern void func_80387A20(void *, u8);
 extern u16 D_801BCAE0;
 

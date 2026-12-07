@@ -86,7 +86,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern s32 func_80228C20(void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);

@@ -10,7 +10,7 @@ struct func_80108508_StructRange {
     s32 end;
 };
 
-void func_80108508(f32 arg0, f32 arg1, struct func_80108508_StructRange range, f32 arg4, f32 arg5) {
+s32 func_80108508(f32 arg0, f32 arg1, struct func_80108508_StructRange range, f32 arg4, f32 arg5) {
     D_801BBAD4 = func_80108718;
-    func_80108868(arg0, arg1, range.start, range.end, arg4, arg5);
+    return func_80108868(arg0, arg1, range.start, range.end, arg4, arg5);
 }

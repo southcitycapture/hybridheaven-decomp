@@ -57,8 +57,8 @@ struct func_8021FB0C_Struct0 {
 void func_8021FB0C(func_8021E59C_Actor *arg0, struct func_8021FB0C_Struct0 **arg1);
 extern void func_802237B0(s32, s32);
 extern s32 func_80224AC4(s32, s32);
-extern void func_80224BEC(s32, s32);
-extern void func_802256E4(struct func_8021E52C_Struct *arg0, s32 arg1, s32 arg2);
+extern s32 func_80224BEC(void *, void *);
+extern void *func_802256E4(s32, s32, s32);
 
 
 struct func_8021ECD4_StructActor {

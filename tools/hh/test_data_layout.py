@@ -26,6 +26,15 @@ class SplitTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'overlapping'):
             data_layout.subsegments('file999', 0x1000, 0x80000000, 0x1070, self.LAYOUT)
 
+    def test_span_reaching_the_readonly_data_leaves_no_empty_generic_line(self):
+        # a single-file overlay whose unit owns all of its .data: per-file .rodata starts at the span's end (12-07)
+        self.assertEqual(data_layout.subsegments('file999', 0x1000, 0x80000000, 0x1060, self.LAYOUT, 0x1080),
+                         ['      - [0x1060, .data, file999/80000000]'])
+        self.assertEqual(data_layout.subsegments('file999', 0x1000, 0x80000000, 0x1060, self.LAYOUT, 0x10A0)[-1],
+                         '      - [0x1080, data]')
+        with self.assertRaisesRegex(ValueError, 'readonly'):
+            data_layout.subsegments('file999', 0x1000, 0x80000000, 0x1060, self.LAYOUT, 0x1070)
+
     def test_spans_must_be_16_aligned(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / 'splits.json'

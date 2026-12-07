@@ -2,10 +2,10 @@
 extern s32 D_801DB718;
 extern s32 D_801DB710;
 extern void func_8012D844(void *, s32, s32);
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 extern s32 D_801DB758;
 u64 D_801E16C0;
-u8 func_801D5A00_bss_suffix[0x18];
+u8 func_801D5A00_bss_suffix[0x8];
 extern s32 D_801E16C8;
 
 void func_801D5938(s32 arg0) {

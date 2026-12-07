@@ -23,12 +23,12 @@ extern s32 func_80126A0C(s32, s32, s32);
 extern s32 func_8012FE50();
 extern s32 func_80130290();
 extern s32 func_801302CC();
-extern s32 func_8013E770();
+extern void func_8013E770(void);
 extern s32 func_8013E794(void);
-extern s32 func_8013E7C0();
+extern void func_8013E7C0(void);
 extern s32 func_8013EA54();
 extern s32 func_8013EFF0();
-extern s32 func_80140368();
+extern void func_80140368(void);
 extern s32 func_801403F8();
 extern s32 func_801406A4();
 extern s32 func_80153008();
@@ -168,9 +168,9 @@ extern void func_801451C0(void *, s32);
 extern void func_80145310(void *, s32, s32);
 extern void func_80145348(u8 *, s32, s32);
 extern void func_80145390(s32);
-extern void func_801453CC();
-extern void func_80145E78(s32, s32, s32);
-extern void func_80146208(u8 *, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
+extern s16 func_80145E78(void *, s16, s32);
+extern u8 func_80146208(s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_8014AC60();
 extern void func_8014AD20();
 extern void func_80152240();
@@ -240,7 +240,7 @@ extern void func_801C5A00();
 typedef struct func_801C2DB8_V { s32 a, b, c, d; } func_801C2DB8_V;
 extern func_801C2DB8_V D_80164F40;
 extern void func_800058DC(s32, void *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 
 
 typedef union func_801C0B30_StructGfx {
@@ -254,7 +254,7 @@ typedef struct func_801C0B30_StructOuter {
     u8 pad[0x24]; u32 unk24; s16 unk28; u8 pad2A[6];
     func_801C0B30_StructInner *unk30;
 } func_801C0B30_StructOuter;
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern void *func_8001F430(s32);
 extern u32 func_8000522C(s32, s32);
 extern s32 D_801CC858[][5];
@@ -617,7 +617,7 @@ typedef struct func_801C3C14_Struct {
 } func_801C3C14_Struct;
 extern func_801C3C14_Struct D_801BBBF0;
 extern void func_800058DC(s32, void *);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 s32 func_801C125C(s8 arg0);
 typedef struct func_801C1308_Struct {
     u8 pad[0x17];
@@ -825,7 +825,7 @@ void func_801C1508(func_801C1508_StructP *arg0, s32 arg1) {
 #define func_801C125C func_801C125C__func_801C1624
 #define func_801C1764 func_801C1764__func_801C1624
 #define func_801C1764_Struct func_801C1764_Struct__func_801C1624
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 extern void func_800058DC(s32, void *);
 s32 func_801C1160(void);
 s32 func_801C125C(s8 arg0);
@@ -849,7 +849,7 @@ extern u8 D_801CEB50[];
 #define func_801C125C func_801C125C__func_801C1624_988c4afa
 #define func_801C1764 func_801C1764__func_801C1624_988c4afa
 #define func_801C1764_Struct func_801C1764_Struct__func_801C1624_988c4afa
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 extern void func_800058DC(s32, void *);
 s32 func_801C1160(void);
 s32 func_801C125C(s8 arg0);
@@ -1471,7 +1471,7 @@ typedef struct func_801C2684_Arg0 {
 extern func_801C2684_Node *D_801CFD00;
 extern func_801C2684_Node *D_801CFD04;
 extern void func_801C27D0();
-extern void func_801453CC(s32, s32, s32, s32, s32, s32, s32);
+extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
 extern void func_800058DC(s32, void *);
 
 void func_801C2684(func_801C2684_Arg0 *arg0, s32 arg1) {
@@ -1645,7 +1645,7 @@ void func_801C2A38(s32 arg0, s32 arg1) {
 typedef struct func_801C2DB8_V { s32 a, b, c, d; } func_801C2DB8_V;
 extern func_801C2DB8_V D_80164F40;
 extern void func_800058DC(s32, void *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 struct func_801C2D78_Struct_Arg0 {
     u8 pad[0x3C];
     u16 unk3C;
@@ -1713,6 +1713,7 @@ extern u8 D_801CC8D8[];
 #define D_801CF288 0.0700000003f
 #define D_801CF28C 0.009999999776f
 
+extern void *func_80005E44(s32, void *);
 void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
     func_801C2DB8_V sp28;
 
@@ -1857,6 +1858,8 @@ typedef struct func_801C2DB8_O { u8 pad[0x30]; func_801C2DB8_P *unk30; } func_80
 extern func_801C2DB8_V D_80164F40;
 extern func_801C2DB8_Tab D_801CCA48;
 
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 void func_801C2DB8(s32 arg0, func_801C2DB8_O **A) {
     func_801C2DB8_V spE8;
     func_801C2DB8_Tab sp5C;
@@ -1893,7 +1896,7 @@ void func_801C2DB8(s32 arg0, func_801C2DB8_O **A) {
 
 #define func_801453CC func_801453CC__func_801C2FDC
 
-extern void func_801453CC(s32, s32, s32, s32, s32, s32, s32);
+extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
 
 void func_801C2FDC(s32 arg0, s32 *arg1) {
     func_801453CC(arg1[0], 0x1A0, 0, 3, 0x21, 0x22, 0x22);
@@ -1935,6 +1938,8 @@ typedef struct func_801C3090_Obj {
 } func_801C3090_Obj;
 void func_801C3288();
 
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 void func_801C3090(s32 arg0, func_801C3090_Obj **arg1) {
     func_801C2DB8_V sp60;
     u8 i;
@@ -2011,9 +2016,9 @@ typedef struct func_801C3334_StructInner {
     u8 pad[0x28];
     s16 unk28;
 } func_801C3334_StructInner;
-extern void func_80116E80(s32);
-extern void func_80146178(s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80006214(s32);
+extern s32 func_80116E80(u16);
+extern s32 func_80146178(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
+extern s32 func_80006214(void *);
 
 void func_801C3334(s32 arg0, func_801C3334_StructInner **arg1) {
     u8 sp3F;
@@ -2184,7 +2189,7 @@ end:
 #define func_800058DC func_800058DC__func_801C3BA4
 #define func_801C3BD8 func_801C3BD8__func_801C3BA4
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern void func_801C3BD8();
 
 void func_801C3BA4(s32 arg0, s32 arg1) {
@@ -2246,7 +2251,7 @@ void func_801C3CD0(s32 arg0, s32 arg1) {
 #define func_80005700 func_80005700__func_801C3CDC
 #define func_800058DC func_800058DC__func_801C3CDC
 #define func_801C3D50 func_801C3D50__func_801C3CDC
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 extern void func_800058DC(s32, void *);
 
 extern void func_801C3D50();
@@ -2267,7 +2272,7 @@ void func_801C3CDC(s32 arg0, s32 arg1) {
 #define func_800058DC func_800058DC__func_801C3D50
 #define func_801C3D84 func_801C3D84__func_801C3D50
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern void func_801C3D84();
 
 void func_801C3D50(s32 arg0, s32 arg1) {
@@ -2310,6 +2315,7 @@ typedef struct func_801C3E24_Struct { u8 b[11]; } func_801C3E24_Struct;
 extern func_801C3E24_Struct D_801CCAD4;
 typedef struct func_801C3E24_S2 { u8 pad[0x28]; s16 unk28; } func_801C3E24_S2;
 
+extern s32 func_80006214(void *);
 void func_801C3E24(s32 arg0, func_801C3E24_S2 **arg1) {
     u8 c;
     u8 v;
@@ -2616,6 +2622,7 @@ struct func_801C56B8_Struct {
 void func_801C56B8(struct func_801C56B8_Struct *arg0, s32 arg1);
 
 
+extern void func_80152CF8(s32);
 void func_801C44C4(s32 arg0, s32 arg1) {
     if ((func_801C1340() & 0x800) && (D_801CC8C8 == 1)) {
         D_801CC8C8 = 0;
@@ -2639,7 +2646,7 @@ void func_801C44C4(s32 arg0, s32 arg1) {
 #define func_80005700 func_80005700__func_801C45C8
 #define func_800058DC func_800058DC__func_801C45C8
 #define func_801C4640 func_801C4640__func_801C45C8
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 extern void func_800058DC(s32, void *);
 
 extern void func_801C4640();
@@ -2660,7 +2667,7 @@ void func_801C45C8(s32 arg0, s32 arg1) {
 #define func_800058DC func_800058DC__func_801C4640
 #define func_801C4674 func_801C4674__func_801C4640
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern void func_801C4674();
 
 void func_801C4640(s32 arg0, s32 arg1) {
@@ -2721,8 +2728,8 @@ void func_801C47C4(s32 arg0, s32 arg1) {
 #define func_800058DC func_800058DC__func_801C47D0
 #define func_801C4840 func_801C4840__func_801C47D0
 
-extern s32 func_80005700(s32);
-extern s32 func_800058DC(s32, void *);
+extern void func_80005700(void *);
+extern void func_800058DC(void *, s32);
 extern void func_801C4840();
 
 void func_801C47D0(s32 arg0, s32 arg1) {

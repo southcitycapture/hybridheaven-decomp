@@ -18,7 +18,7 @@ struct func_8012A72C_Arg {
 };
 
 extern struct func_8012A72C_Obj *D_801BBCD0;
-void func_8001EF38(f32, f32);
+extern s16 func_8001EF38(f32, f32);
 
 void func_8012A72C(struct func_8012A72C_Arg *arg0) {
     struct func_8012A72C_Vec *a;

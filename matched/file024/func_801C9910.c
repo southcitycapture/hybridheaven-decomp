@@ -12,7 +12,7 @@ struct func_801C9910_Struct {
 };
 
 extern void func_8001B194(u8, s16, s16, s32);
-extern void func_8001B204();
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 void func_801C9910(struct func_801C9910_Struct *arg0, f32 arg1) {
     s16 var_a3;
     s16 sp2C;

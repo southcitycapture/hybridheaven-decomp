@@ -13,7 +13,7 @@ typedef struct func_8024381C_StructLocal {
     u8 padC[0x14];
 } func_8024381C_StructLocal;
 
-extern void func_802438D8(void);
+extern void func_802438D8(void *, s32);
 
 void func_8024381C(func_8024381C_StructArg *arg0, s32 arg1) {
     func_8024381C_StructLocal local;

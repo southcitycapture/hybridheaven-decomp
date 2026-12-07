@@ -33,7 +33,7 @@ typedef struct func_8036EA80_StructS {
     u8 pad2[0x392 - 0x34];
     u8 unk392;
 } func_8036EA80_StructS;
-extern void func_80225664(func_8036EA80_Vec *, void *, s32);
+extern void *func_80225664(void *, s32, s32);
 extern s32 func_80011140(s32, void *, func_8036EA80_Vec, s32);
 extern s32 func_8022397C();
 extern void func_8036EBB8();

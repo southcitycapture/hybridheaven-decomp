@@ -40,7 +40,7 @@ typedef struct func_8036BBBC_Vec {
     f32 y;
     f32 z;
 } func_8036BBBC_Vec;
-extern void func_8013A334(func_8036BBBC_Vec *, s32, func_8036BBBC_Tgt *, u8);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_801DB6B8(s32, s32, s32);
 extern void func_802237B0(void *, s32);
 extern void func_802264D0(s32, s32);
@@ -130,7 +130,7 @@ extern void func_8013B808(void *, s32, s32);
 extern void func_803697AC(void *, s32, s32);
 extern void func_800112B0(s32, void *);
 extern u8 D_8017BC58[];
-extern void func_8036B6D4();
+extern void func_8036B6D4(void *, void *);
 
 void func_8036B264(func_8036B264_Arg *arg0, s32 arg1) {
     s32 sp54;

@@ -16,6 +16,7 @@ typedef struct func_80243CF8_StructLocal {
 
 extern void func_80243D84();
 
+extern void func_80020718(s32);
 void func_80243CF8(func_80243CF8_Struct *arg0, s32 arg1) {
     func_80243CF8_StructLocal sp;
     if (arg0->unk3C++ >= 0x32) {

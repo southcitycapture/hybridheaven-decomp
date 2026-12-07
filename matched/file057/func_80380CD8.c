@@ -9,10 +9,10 @@ extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32
 extern u8 D_80389818;
 extern void (*D_803897C0)(void *);
 extern void func_80005700();
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4();
-extern s32 func_80147250(s32, s32, s32, s32, s32);
-extern s32 func_801472C0(s32, u8, u8, s32, s32);
+extern void func_80147250(void *, s32, s32, s32, s32);
+extern void func_801472C0(void *, u8, u8, s32, s32);
 typedef struct func_80380CD8_Struct2 {
     u8 pad0[4];
     f32 unk4;

@@ -6,7 +6,7 @@ struct func_8001EA48_Struct {
     u8 unk15D;
 };
 extern struct func_8001EA48_Struct D_801BBBF0;
-extern void func_80006214(s32);
+extern s32 func_80006214(void *);
 struct func_8001E87C_Sub {
     u8 pad[0xB];
     s8 unkB;

@@ -27,6 +27,7 @@ typedef struct func_801482BC_Blk {
     u8 pad[0x44C];
 } func_801482BC_Blk;
 
+extern s32 func_80006214(void *);
 void func_801482BC(void *arg0, s32 arg1) {
     s8 i;
     s8 j;

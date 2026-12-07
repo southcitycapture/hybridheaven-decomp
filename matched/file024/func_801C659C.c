@@ -23,13 +23,13 @@ extern u8 D_801CFDB0[];
 extern s32 D_801CFDB8[];
 extern void *func_80005670(s32, void *);
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(s32, void *);
+extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(s32);
 typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
+extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32, s32, u8);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_80147250(void *, s32, s32, s32, s32);
 typedef struct func_801C659C_Obj30 {
@@ -92,9 +92,9 @@ typedef struct func_801C659C_Glob {
 } func_801C659C_Glob;
 extern s32 func_80001060(s32);
 extern void func_800208C4(s32);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern void func_80145348(s32, s32, s32);
-extern void func_80146208(s32, s16 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern u8 func_80152890(u8);
 extern func_801C659C_Struct16 D_80164F30;
 extern u8 D_801CCBB0[];

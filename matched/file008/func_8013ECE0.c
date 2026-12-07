@@ -14,7 +14,7 @@ typedef struct func_8013ECE0_Struct30 {
     s32 unk15C;
 } func_8013ECE0_Struct30;
 
-extern void func_8001B204();
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern func_8013ECE0_Struct190 D_801812F0;
 extern func_8013ECE0_Struct30 D_80181308;
 extern u8 D_8018ED1C[];

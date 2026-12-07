@@ -15,7 +15,9 @@ void func_801BF1B0(u8 arg0) {
     D_801BC3D8[0x3BB] = arg0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file009/801BF1A0/D_801E2560.s")
+/* Readonly diagnostics, formerly D_801E2560.s. */
+const u8 D_801E2560[0xC] =
+    "demo_cam.c\000";
 
 #define B_801E4012 B_801E4012__func_801BF1C0
 #define D_801BBBF0 D_801BBBF0__func_801BF1C0
@@ -124,7 +126,7 @@ s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 s32 func_8011B260(void);
 s32 func_80126944(void);
-s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
+extern s32 func_801C5A1C(s32, s32, s32, s32);
 extern func_801BF1C0_Struct D_801BBBF0[];
 extern func_801BF1C0_StructObj *D_801BBCD8;
 extern func_801BF1C0_Way D_801E0974[];

@@ -14,7 +14,7 @@ extern f64 D_80252538;
 extern s16 D_80089354;
 extern s32 D_801BCC90;
 extern s32 D_801BCCF0;
-extern s32 func_8001E978();
+extern void func_8001E978(s32, u8, u8, u8, u16, u16, u8, u8);
 extern s32 func_80126B14(void *, void *, u16, s32);
 extern s32 func_80126CC0(void *arg0, void *arg1);
 extern s32 func_801270C0(void *arg0);
@@ -40,22 +40,22 @@ extern u8 func_80240FC8[];
 extern void *D_801BBCCC;
 extern void *func_801505AC(s32);
 extern void func_800058DC();
-extern void func_80005F6C(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_800062F8(void *, s32);
 extern void func_8001F74C();
 extern void func_80020744(s32 arg0);
-extern void func_801268F4(s32);
-extern void func_80126968();
+extern s32 func_801268F4(s32);
+extern s32 func_80126968(void);
 extern void func_801269C0(void *arg0);
 extern void func_80127014();
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 extern void func_8012E5B0();
 extern void func_8012E6BC();
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_80133980(s32);
-extern void func_8013B570();
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_80203830(s32, void *);
 extern void func_80240AD4(u64 arg0);
 extern void func_80240B0C();
@@ -176,7 +176,7 @@ typedef struct func_8024096C_Glob {
 } func_8024096C_Glob;
 
 extern func_8024096C_Ent *func_80005670(s32, void *);
-extern func_8024096C_Ent *func_8012C4D0(void *, func_8024096C_Vals, s32);
+extern func_8024096C_Ent *func_8012C4D0(s32, func_8024096C_Vals, s32, s32, u8);
 
 #define G (*(func_8024096C_Glob *)&D_801BBBF0)
 
@@ -244,7 +244,7 @@ typedef struct func_8024096C_Glob {
     func_8024096C_Ent *unk1100;
     void *unk1104;
 } func_8024096C_Glob;
-extern void func_8013B570(void *, u16, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern func_8024096C_Ent *func_80005670(s32, void *);
 extern func_8024096C_Ent *func_8012C4D0(void *, func_8024096C_Vals, s32);
 

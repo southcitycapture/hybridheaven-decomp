@@ -38,8 +38,8 @@ typedef struct func_8024BC80_Struct4 {
 extern func_8024BC80_Struct4 D_80164F40;
 extern u8 D_8017AD28[];
 extern u8 D_801BC3D8[];
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 
 void func_8024BC80(func_8024BC80_Arg0 *arg0, func_8024BC80_StructA **arg1) {

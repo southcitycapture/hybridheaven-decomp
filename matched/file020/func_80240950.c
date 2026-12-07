@@ -10,8 +10,8 @@ typedef union func_802430FC_Union_Quad {
     s64 align;
     func_802430FC_Struct_Quad w;
 } func_802430FC_Union_Quad;
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern func_802430FC_Union_Quad D_80164F40;
 
 struct func_80240950_Inner {

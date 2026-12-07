@@ -15,6 +15,8 @@ import bss_layout
 import symfix_literals
 import addrfix
 
+FROZEN_FILE032 = 'tools/hh/fixtures/symfix_file032_801E1BF0.c'
+
 
 class InventoryTests(unittest.TestCase):
     def test_refreshed_unmatched_union_excludes_reserved_overlay_identity(self):
@@ -48,7 +50,8 @@ class LayoutTests(unittest.TestCase):
         source = 'queue/finish1/work/func_801E22BC@file032/attempt.c'
         snippet = F.U.read_saved(seg, name, source)
         snippet, _ = symfix_literals.corrected(F.S, seg, name, source, snippet)
-        text = Path('src/%s/%s.c' % (seg, cf)).read_text()
+        # A frozen snapshot of the unit (its readonly bytes as one blob), so the live source can be unfrozen.
+        text = Path(FROZEN_FILE032).read_text()
         names = F.S.defined_functions(text) & {e[0] for e in F.S.entries(seg, cf)}
         names.add(name)
         candidates = ([text] if name in F.S.defined_functions(text) else

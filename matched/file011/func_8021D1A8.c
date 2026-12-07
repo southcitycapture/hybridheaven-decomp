@@ -7,7 +7,7 @@ struct func_8021D1A8_Struct {
     s16 unkB0;
 };
 
-extern s32 func_80005700(void *);
+extern void func_80005700(void *);
 extern s32 func_8012FE50();
 extern u16 D_801BBBF4;
 

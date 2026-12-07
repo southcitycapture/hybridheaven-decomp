@@ -10,8 +10,8 @@ typedef struct func_8024E43C_StructA { func_8024E43C_StructO *a; func_8024E43C_S
 typedef struct func_8024E43C_StructR { u8 pad[0xA6]; u8 unkA6; } func_8024E43C_StructR;
 typedef struct func_8024E43C_StructS { u8 pad[0x3C]; s16 unk3C; } func_8024E43C_StructS;
 
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_801FBB30(void);
 extern func_8024E43C_StructV D_80164F40;

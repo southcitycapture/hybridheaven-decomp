@@ -7,6 +7,7 @@ extern u8 D_801CFDF4;
 extern u8 func_801CAEEC[];
 extern void func_80005700();
 
+extern s32 func_8013E620(void);
 void func_801CAE00(s32 arg0, s32 arg1) {
     u8 i;
     s32 r;

@@ -9,9 +9,9 @@ typedef struct func_8037769C_Glob {
     s32 unk8;
 } func_8037769C_Glob;
 
-extern void func_8014B4A0(u16, f32 *);
+extern s32 func_8014B4A0(u16, void *);
 extern func_8037769C_Glob D_80388778;
-extern void func_80011140(s32, void *, func_8037769C_Glob, s32);
+extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
 extern void func_801C4908(void *, s32, s32, s32);
 extern s32 func_8012AE54(void *, s32, s32, f32);
 extern void func_80376DC0();

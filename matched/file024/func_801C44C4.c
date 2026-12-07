@@ -8,6 +8,7 @@ void func_801C56B8(struct func_801C56B8_Struct *arg0, s32 arg1);
 
 extern u8 D_801CEE68[];
 
+extern void func_80152CF8(s32);
 void func_801C44C4(s32 arg0, s32 arg1) {
     if ((func_801C1340() & 0x800) && (D_801CC8C8 == 1)) {
         D_801CC8C8 = 0;

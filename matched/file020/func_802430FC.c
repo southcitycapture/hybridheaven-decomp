@@ -30,8 +30,8 @@ typedef struct func_802430FC_Struct_Outer {
     func_802430FC_Struct_Inner *unk30;
 } func_802430FC_Struct_Outer;
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8001F74C(s32);
 extern void func_8012D918(s32, s32, s32, s32, s32);
 extern func_802430FC_Union_Quad D_80164F40;

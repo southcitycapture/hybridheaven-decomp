@@ -9,7 +9,7 @@ typedef struct func_801CA6C8_Struct {
 } func_801CA6C8_Struct;
 
 extern void func_8001B194(u8, s16, s16, s32);
-extern void func_8001B204(u8, s16, s16, void *, ...);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_801CF620[];
 
 void func_801CA6C8(func_801CA6C8_Struct *arg0, s16 arg1, u8 arg2) {

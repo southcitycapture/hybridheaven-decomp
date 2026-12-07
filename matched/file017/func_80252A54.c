@@ -6,7 +6,7 @@ typedef struct func_80252A54_A0 { u8 pad[0x3C]; u16 unk3C; } func_80252A54_A0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_80151478(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 D_8025D628[];
 extern u8 D_802594C0[];
 extern u8 func_80252C14[];

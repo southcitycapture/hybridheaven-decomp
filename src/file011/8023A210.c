@@ -4,30 +4,30 @@
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
 extern void func_8023C084(void *arg0, s32 arg1);
-extern char D_802405EC[];
-extern char D_802405F4[];
-extern char D_802405FC[];
-extern char D_80240604[];
-extern char D_80240608[];
-extern char D_8024060C[];
-extern char D_80240614[];
-extern char D_80240618[];
-extern char D_80240620[];
-extern char D_80240628[];
-extern char D_80240630[];
-extern char D_80240634[];
-extern char D_80240638[];
-extern char D_80240644[];
-extern char D_8024064C[];
-extern char D_80240654[];
-extern char D_8024065C[];
-extern char D_80240664[];
-extern char D_8024066C[];
-extern char D_80240674[];
-extern char D_802406B4[];
-extern char D_802406B8[];
-extern char D_802406C0[];
-extern char D_802406CC[];
+extern const char D_802405EC[];
+extern const char D_802405F4[];
+extern const char D_802405FC[];
+extern const char D_80240604[];
+extern const char D_80240608[];
+extern const char D_8024060C[];
+extern const char D_80240614[];
+extern const char D_80240618[];
+extern const char D_80240620[];
+extern const char D_80240628[];
+extern const char D_80240630[];
+extern const char D_80240634[];
+extern const char D_80240638[];
+extern const char D_80240644[];
+extern const char D_8024064C[];
+extern const char D_80240654[];
+extern const char D_8024065C[];
+extern const char D_80240664[];
+extern const char D_8024066C[];
+extern const char D_80240674[];
+extern const char D_802406B4[];
+extern const char D_802406B8[];
+extern const char D_802406C0[];
+extern const char D_802406CC[];
 u32 D_8023E530[5] = { 0, (u32)&D_80000000, 0, (u32)func_8023C084, 0 };
 s32 D_8023E544 = 0;
 s32 D_8023E548 = 0x00020103;
@@ -301,7 +301,7 @@ s32 func_8023A5A4(s32 a) {
 }
 #undef func_8023A51C
 
-extern void func_80146208(void *, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
 extern u8 func_80006214(s32);
 extern s32 D_8008DA88[];
@@ -380,14 +380,16 @@ void func_8023A790(s32 arg0) {
 #undef D_80240880
 #undef func_8023A2BC_Struct
 
-/* hh-block asm/nonmatchings/file011/8023A210/_ro_func_8023A9D8.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file011/8023A210/func_8023A9D8.s","D_802405E0"],[".rodata","asm/nonmatchings/file011/8023A210/func_8023A9D8.s","D_802405E8"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/_ro_func_8023A9D8.s")
+/* Readonly diagnostics, formerly _ro_func_8023A9D8.s. */
+const u8 D_802405E0[0x8] =
+    "%a%p%s\000";
+const u8 D_802405E8[0x4] =
+    "Z+\000";
 
-
-extern void func_8001B204(s32, s32, s16, void *, s32, s32, s32);
+extern s32 func_8001B204(s32, s32, s16, void *, ...);
 extern void func_80147D60(s32);
-extern u8 D_802405E0[];
-extern u8 D_802405E8[];
+extern const u8 D_802405E0[];
+extern const u8 D_802405E8[];
 #define B ((u8 *)&D_80240880)
 
 void func_8023A9D8(u8 arg0) {
@@ -554,7 +556,7 @@ typedef struct func_8023AE34_Struct {
     func_8023AE34_Struct2 *unk94;
 } func_8023AE34_Struct;
 
-extern u8 D_8023A3C4(u8, u16, void *);
+extern s32 D_8023A3C4(u8);
 extern s32 D_8023A4EC(u8);
 
 #undef D_8023A3C4
@@ -683,50 +685,94 @@ s32 func_8023AE34(void *arg0) {
 #undef func_8023A234
 #undef func_8023A2BC_Struct
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802405EC.s")
+/* Readonly diagnostics, formerly D_802405EC.s. */
+const char D_802405EC[0x8] =
+    "PUNCH\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802405F4.s")
+/* Readonly diagnostics, formerly D_802405F4.s. */
+const char D_802405F4[0x8] =
+    "KICK\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802405FC.s")
+/* Readonly diagnostics, formerly D_802405FC.s. */
+const char D_802405FC[0x8] =
+    "COMBO\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240604.s")
+/* Readonly diagnostics, formerly D_80240604.s. */
+const char D_80240604[0x4] =
+    "\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240608.s")
+/* Readonly diagnostics, formerly D_80240608.s. */
+const char D_80240608[0x4] =
+    "\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_8024060C.s")
+/* Readonly diagnostics, formerly D_8024060C.s. */
+const char D_8024060C[0x8] =
+    "RIGHT\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240614.s")
+/* Readonly diagnostics, formerly D_80240614.s. */
+const char D_80240614[0x4] =
+    "\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240618.s")
+/* Readonly diagnostics, formerly D_80240618.s. */
+const char D_80240618[0x8] =
+    "LEFT\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240620.s")
+/* Readonly diagnostics, formerly D_80240620.s. */
+const char D_80240620[0x8] =
+    "UPPER\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240628.s")
+/* Readonly diagnostics, formerly D_80240628.s. */
+const char D_80240628[0x8] =
+    "MIDDLE\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240630.s")
+/* Readonly diagnostics, formerly D_80240630.s. */
+const char D_80240630[0x4] =
+    "LOW";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240634.s")
+/* Readonly diagnostics, formerly D_80240634.s. */
+const char D_80240634[0x4] =
+    "\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240638.s")
+/* Readonly diagnostics, formerly D_80240638.s. */
+const char D_80240638[0xC] =
+    "STRAIGHT\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240644.s")
+/* Readonly diagnostics, formerly D_80240644.s. */
+const char D_80240644[0x8] =
+    "SWING\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_8024064C.s")
+/* Readonly diagnostics, formerly D_8024064C.s. */
+const char D_8024064C[0x8] =
+    "TURN\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240654.s")
+/* Readonly diagnostics, formerly D_80240654.s. */
+const char D_80240654[0x8] =
+    "PUSH\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_8024065C.s")
+/* Readonly diagnostics, formerly D_8024065C.s. */
+const char D_8024065C[0x8] =
+    "CUSTOM1";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240664.s")
+/* Readonly diagnostics, formerly D_80240664.s. */
+const char D_80240664[0x8] =
+    "CUSTOM2";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_8024066C.s")
+/* Readonly diagnostics, formerly D_8024066C.s. */
+const char D_8024066C[0x8] =
+    "CUSTOM3";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240674.s")
+/* Readonly diagnostics, formerly D_80240674.s. */
+const char D_80240674[0x4] =
+    "SET";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240678.s")
+/* Readonly objects, formerly D_80240678.s. */
+/* a blank menu label: the functions store it among the label strings */
+const u8 D_80240678[0x4] = "";
+/* end readonly objects */
 
-/* hh-block asm/nonmatchings/file011/8023A210/_ro_func_8023AFD0.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file011/8023A210/func_8023AFD0.s","D_8024067C"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/_ro_func_8023AFD0.s")
+/* Readonly diagnostics, formerly _ro_func_8023AFD0.s. */
+const u8 D_8024067C[0x8] =
+    "COMBO\000\000";
 
 #define D_8023E3B8 D_8023E3B8__func_8023AFD0
 #define D_8023E54C D_8023E54C__func_8023AFD0
@@ -776,14 +822,14 @@ extern s32 func_80234CE8();
 extern s32 D_8023E3B8;
 extern u32 D_8023E54C[];
 extern u8 D_80240678[];
-extern u8 D_8024067C[];
+extern const u8 D_8024067C[];
 extern u8 D_80240684[];
-extern u8 D_80240688[];
-extern u8 D_80240690[];
+extern const u8 D_80240688[];
+extern const u8 D_80240690[];
 extern u8 D_8024069C[];
-extern u8 D_802406A0[];
+extern const u8 D_802406A0[];
 extern u8 D_802406A8[];
-extern u8 D_802406AC[];
+extern const u8 D_802406AC[];
 
 typedef struct func_8023AFD0_Struct {
     u8 pad0[0x24];
@@ -853,32 +899,58 @@ void func_8023AFD0(u8 arg0) {
 void func_8023B140(void) {
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240684.s")
+/* Readonly objects, formerly D_80240684.s. */
+/* a blank menu label: the functions store it among the label strings */
+const u8 D_80240684[0x4] = "";
+/* end readonly objects */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240688.s")
+/* Readonly diagnostics, formerly D_80240688.s. */
+const u8 D_80240688[0x8] =
+    "KICK\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_80240690.s")
+/* Readonly diagnostics, formerly D_80240690.s. */
+const u8 D_80240690[0xC] =
+    "TECHNIQUE\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_8024069C.s")
+/* Readonly objects, formerly D_8024069C.s. */
+/* a blank menu label: the functions store it among the label strings */
+const u8 D_8024069C[0x4] = "";
+/* end readonly objects */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802406A0.s")
+/* Readonly diagnostics, formerly D_802406A0.s. */
+const u8 D_802406A0[0x8] =
+    "ITEM\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802406A8.s")
+/* Readonly objects, formerly D_802406A8.s. */
+/* a blank menu label: the functions store it among the label strings */
+const u8 D_802406A8[0x4] = "";
+/* end readonly objects */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802406AC.s")
+/* Readonly diagnostics, formerly D_802406AC.s. */
+const u8 D_802406AC[0x8] =
+    "COMBO\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802406B4.s")
+/* Readonly diagnostics, formerly D_802406B4.s. */
+const char D_802406B4[0x4] =
+    "\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802406B8.s")
+/* Readonly diagnostics, formerly D_802406B8.s. */
+const char D_802406B8[0x8] =
+    "KICK\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802406C0.s")
+/* Readonly diagnostics, formerly D_802406C0.s. */
+const char D_802406C0[0xC] =
+    "TECHNIQUE\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802406CC.s")
+/* Readonly diagnostics, formerly D_802406CC.s. */
+const char D_802406CC[0x4] =
+    "\000\000\000";
 
 #undef B
 #undef func_8023B148
-/* hh-block asm/nonmatchings/file011/8023A210/_ro_func_8023B148.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file011/8023A210/func_8023B148.s","D_802406D0"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/_ro_func_8023B148.s")
+/* Readonly diagnostics, formerly _ro_func_8023B148.s. */
+const u8 D_802406D0[0x8] =
+    "%a%s\000\000\000";
 
 #define D_8001B204 D_8001B204__func_8023B148
 #define D_8023A4AC D_8023A4AC__func_8023B148
@@ -914,11 +986,11 @@ s32 func_8023A424(struct func_8023A424_Struct *arg0, u8 arg1);
 s32 func_8023A51C(s32 arg0, u8 arg1);
 
 typedef struct { s8 v[4]; } func_8023B148_S4;
-extern u8 D_802406D0[];
+extern const u8 D_802406D0[];
 extern func_8023B148_S4 D_8023E5AC;
 extern func_8023B148_S4 D_8023E5B0;
 extern s32 D_8023A4AC(void *, u8);
-extern void D_8001B204(s32, s16, s16, void *, u8, s32);
+extern s32 D_8001B204(s32, s16, s16, void *, ...);
 
 void func_8023B148(void *arg0, u8 arg1) {
     func_8023B148_S4 sp5C;
@@ -1005,14 +1077,21 @@ void func_8023B2E8(void) {
 #undef S
 #undef D_802406D8
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/D_802406D8.s")
+/* Readonly objects, formerly D_802406D8.s. */
+/* a blank menu label: the functions store it among the label strings */
+const u8 D_802406D8[0x4] = "";
+/* end readonly objects */
 
-/* hh-block asm/nonmatchings/file011/8023A210/_ro_func_8023B3CC.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file011/8023A210/func_8023B3CC.s","D_802406DC"],[".rodata","asm/nonmatchings/file011/8023A210/func_8023B3CC.s","D_802406E4"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/8023A210/_ro_func_8023B3CC.s")
+/* Readonly diagnostics, formerly _ro_func_8023B3CC.s. */
+const u8 D_802406DC[0x8] =
+    "%a%m%s\000";
+const u8 D_802406E4[0x4C] =
+    "%p%m%s\000\000"
+    "page %d lastpage %d techtotal%d\n\000\000\000\000"
+    "Cbutton\244\307\267\350\244\336\244\352! %d %d %d %d\n\000\000";
 
-
-extern u8 D_802406DC[];
-extern u8 D_802406E4[];
+extern const u8 D_802406DC[];
+extern const u8 D_802406E4[];
 
 void func_8023B3CC(u8 arg0)
 {
@@ -1168,7 +1247,7 @@ extern u8 D_801BBBF0[];
 extern s8 func_802242D0(s32);
 extern s32 func_80236374(void *);
 extern void func_8023AFD0(u8);
-extern s32 D_80145310(s32, u8, s32);
+extern void D_80145310(void *, u8, u8);
 extern void func_8023B148(void *, s32);
 extern void func_8023B608(void *, void *);
 extern void func_800058DC(void *, void *);
@@ -1218,10 +1297,10 @@ extern void func_801471DC(s32);
 extern void func_80148FC4(void *, void *, s32, s32);
 extern void func_80236BC8(s32);
 extern void func_80236A3C(void);
-extern void func_80236BD8(void);
+extern s32 func_80236BD8(void);
 extern void func_8023B608(void *, void *);
 extern s32 func_8023639C();
-extern void func_80237630(void);
+extern void func_80237630(void *, s32);
 extern void func_8023BA64();
 extern void func_8023BBDC();
 extern s32 D_80240888;
@@ -1477,7 +1556,7 @@ typedef struct func_8023BBDC_Struct {
     func_8023BBDC_StructState *state;
 } func_8023BBDC_Struct;
 
-extern void func_8023A154(void);
+extern void func_8023A154(void *, s32);
 
 void func_8023BBDC(func_8023BBDC_Struct *arg0, s32 arg1) {
     func_8023BBDC_StructState *state;
@@ -1524,9 +1603,9 @@ struct func_8023BC98_Obj {
     u8 pad28[0x98 - 0x28];
     u8 *unk98;
 };
-extern void D_8023A9D8(s32, s16, s32, void *);
+extern void D_8023A9D8(u8);
 extern void D_8023B3CC(s32);
-extern void D_80147D60(s32, s16, void *, void *);
+extern void D_80147D60(u8);
 
 #define arg0 ((struct func_8023BC98_Obj *)argp)
 #undef D_80147D60
@@ -1755,7 +1834,7 @@ struct func_8023C020_Inner {
     u8 unk2D8;
 };
 
-extern void func_8013CD04(void *, s32, s32);
+extern s32 func_8013CD04(void *, s32, s32);
 extern u8 D_8024089F;
 
 void func_8023C020(struct func_8023C020_Struct *arg0, s32 arg1) {
@@ -1785,7 +1864,7 @@ typedef struct func_8023C084_Struct {
     s16 unk3C;
 } func_8023C084_Struct;
 
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern void func_8023C134();
 
 void func_8023C084(void *arg0, s32 arg1) {
@@ -1835,7 +1914,7 @@ void func_8023C134(struct func_8023C134_Struct *arg0, s32 arg1) {
 
 
 
-extern void func_801170DC(s32);
+extern s32 func_801170DC(u16);
 extern void func_80005700(void *);
 
 void func_8023C1A4(struct func_8023C1A4_Struct *arg0, s32 arg1) {

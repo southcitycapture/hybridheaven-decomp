@@ -5,7 +5,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void func_800058DC(s32, void *);                    /* extern */
 extern s32 func_80010550();
-extern void func_8013A28C(void *, struct AnimT);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern u8 func_80222708[];
 typedef struct func_8036B7EC_Struct {
     u32 unk0;

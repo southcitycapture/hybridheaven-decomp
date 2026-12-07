@@ -33,7 +33,7 @@ extern func_801D0DFC_StructGlobal D_80171CF0;
 extern u8 D_801DB08C[];
 extern func_801D0DFC_StructObj *D_801DB09C;
 extern func_801D0DFC_StructObj *func_80005FAC(void *, s32, void *);
-extern void func_801D0F74();
+extern void func_801D0F74(void *, void *);
 extern u8 D_801D0DFC[];
 
 void func_801D0DFC(func_801D0DFC_StructObj *arg0, func_801D0DFC_StructObj *arg1) {

@@ -11,9 +11,9 @@ typedef struct func_80251504_StructGlobal {
 
 extern void func_80005700(void *);
 extern void func_80020744(s32);
-extern void func_801268CC(s32);
+extern s32 func_801268CC(u16);
 extern s32 func_801270C0(s32);
-extern void func_8015115C(s32, void *);
+extern s32 func_8015115C(void *, void *);
 extern void func_801FA2E0(void);
 extern func_80251504_StructGlobal D_801BBF90;
 extern u8 D_80254B54[];

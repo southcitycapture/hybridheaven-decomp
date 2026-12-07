@@ -2,7 +2,7 @@
 #include "common.h"
 s32 func_8001703C(s32 arg0);
 s32 func_80017064(u16 arg0);
-void func_800173E4(s32);
+extern s32 func_800173E4(s32);
 extern s32 func_8001F540();
 
 s32 func_800170C8(u16 arg0) {

@@ -10,7 +10,7 @@ typedef struct func_8038D948_StructG {
 extern func_8038D948_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void *func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 typedef struct func_8038D77C_StructA {
     u8 pad0[0x30];
     u32 unk30;

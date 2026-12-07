@@ -24,7 +24,7 @@ struct func_801D6EC0_Obj {
 extern struct func_801D6EC0_Outer *D_801BBCD8;
 extern u8 D_801E37B0[];
 
-extern void func_8011AAF4(void *a0, s32 a1, void *a2, s32 a3, s32 a4, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, s32 a16, s32 a17);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 s32 func_801D6EC0(struct func_801D6EC0_Obj *arg0, s32 arg1) {
     struct func_801D6EC0_Inner *temp_v0;

@@ -7,7 +7,7 @@ extern f64 D_801CF3B8;
 extern f64 D_801CF3E0;
 extern s16 func_8012C6B4(s32);
 extern s32 D_801CD0CC;
-extern s32 D_801CF2A0;
+extern const u8 D_801CF2A0[];
 extern s32 D_801CFDB8[];
 extern s32 func_80001060(s32);
 extern s32 func_80006214(s32);
@@ -46,15 +46,15 @@ extern void *D_801CFDA0;
 extern void *func_80005670(s32, void *);
 extern void func_80005700(void *);
 extern void func_800058DC(void *, void *, void *, void *);
-extern void func_80005E44(s32, void *);
+extern void *func_80005E44(s32, void *);
 extern void func_8001B204(s32, s32, s32, void *);
 extern void func_800208C4(s32);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
-extern void func_8013B268(void *, u16, s32, u8, void (*)(), s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern void *func_8013B268(void *, u16, u8, u8, void *, u16);
 extern void func_80145348(s32, s32, s32);
-extern void func_80146208(s32, s16 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern void func_80147250(void *, s32, s32, s32, s32);
 extern void func_801472C0(void *, s32, s32, s32, s32);
 extern void func_80147370(void *, s32, s32, s32, s32);
@@ -121,8 +121,8 @@ void func_801C5BC4(u8 *arg0, u16 arg1, u16 arg2) {
 void func_801C5C18(void)
 {
   s32 var_s0;
-  s32 *var_s1;
- do { var_s0 = 0; var_s1 = &D_801CF2A0; do { func_8001B204(var_s0 & 0xFF, 0, 0, var_s1); var_s0 = (var_s0 + 1) & 0xFF; } while (var_s0 < 0xA); } while (0);
+  u8 *var_s1;
+ do { var_s0 = 0; var_s1 = D_801CF2A0; do { func_8001B204(var_s0 & 0xFF, 0, 0, var_s1); var_s0 = (var_s0 + 1) & 0xFF; } while (var_s0 < 0xA); } while (0);
 }
 
 
@@ -481,7 +481,7 @@ typedef struct func_801C659C_Ret {
     u8 unk90;
 } func_801C659C_Ret;
 
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
+extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32, s32, u8);
 extern func_801C659C_Struct16 D_80164F30;
 extern func_801C659C_Struct16 D_80164F40;
 extern func_801C659C_Glob D_801BBBF0;
@@ -712,7 +712,7 @@ extern void D_800058DC(void *, void *);
 extern void func_80152BC8(u8, s8);
 extern void func_80152CC8(u8, u16);
 #define func_801C6D94 func_801C6D94__decl572
-extern void func_801C6D94(void);
+extern void func_801C6D94(s32, void *);
 extern s8 D_801CD0C8[];
 extern func_801C659C_Obj *D_801CFD80[];
 
@@ -794,7 +794,7 @@ typedef struct func_801C6D94_Struct {
 } func_801C6D94_Struct;
 extern void func_8014646C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_801CCE00[];
-extern u8 D_801CF2E4[];
+extern const u8 D_801CF2E4[];
 
 #undef D_800058DC
 #undef D_80164F40
@@ -857,7 +857,7 @@ typedef struct func_801C6D94_Struct {
 } func_801C6D94_Struct;
 extern void func_8014646C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_801CCE00[];
-extern u8 D_801CF2E4[];
+extern const u8 D_801CF2E4[];
 
 void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {
     func_801C659C_Struct16 spA0;
@@ -941,13 +941,13 @@ void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {
 extern void func_801C7264(s32 arg0, s32 arg1);
 
 extern u8 D_800892B0[];
-extern u8 D_801CF2F4[];
+extern const u8 D_801CF2F4[];
 extern void (*D_801CCB04)(void *, s32, u8);
 extern void func_80020718(s32);
 extern void func_80020744(s32);
 extern void func_801C72F8();
 extern void D_800058DC(void *, void *);
-extern void D_8001B204(s32, s32, s32, void *, s32);
+extern s32 D_8001B204(s32, s32, s32, void *, ...);
 
 void func_801C70E8(void *arg0, s32 arg1) {
     u16 temp_a1;
@@ -1116,7 +1116,7 @@ typedef struct func_801C7364_StructObj {
     func_801C7364_StructInner *inner;
 } func_801C7364_StructObj;
 extern void func_80002364(s32, s32, s32, s32);
-extern void func_80005FAC(s32, void *, void *);
+extern void *func_80005FAC(s32, void *, void *);
 extern void func_8012D918(s32, s32, s32, u8, s32);
 extern void func_800058DC(void *, void *);
 extern u8 D_801CCD78[];
@@ -1243,7 +1243,7 @@ typedef struct func_801C7364_StructObj {
     func_801C7364_StructInner *inner;
 } func_801C7364_StructObj;
 extern void func_80002364(s32, s32, s32, s32);
-extern void func_80005FAC(s32, void *, void *);
+extern void *func_80005FAC(s32, void *, void *);
 extern void func_8012D918(s32, s32, s32, u8, s32);
 extern void func_800058DC(void *, void *);
 extern u8 D_801CCD78[];
@@ -1456,7 +1456,7 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
 
 extern s32 func_80152C68(u8, void *);
 extern f32 D_801CCF68[][3];
-extern u8 D_801CF300[];
+extern const u8 D_801CF300[];
 
 
 void func_801C7C64(func_801C659C_Ret *arg0, s32 arg1) {
@@ -1499,8 +1499,8 @@ extern void func_801C81C8(func_801C81C8_Struct *arg0, s32 arg1);
 
 extern u8 D_800692B0[];
 extern u8 D_801CD0D0;
-extern u8 D_801CF30C[];
-extern u8 D_801CF314[];
+extern const u8 D_801CF30C[];
+extern const u8 D_801CF314[];
 
 typedef struct func_801C7D5C_Struct {
     u8 pad0[0x3C];
@@ -1798,19 +1798,19 @@ typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
+extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32, s32, u8);
 s32 func_801C5AB0(void);
 s32 func_801C5AD4(u8 arg0);
 s32 func_801C5B38(void);
 
 
-extern u8 D_801CF340[];
-extern u8 D_801CF348[];
+extern const u8 D_801CF340[];
+extern const u8 D_801CF348[];
 extern u8 D_801CD128[];
 extern s32 D_801BBC2C;
 extern u8 func_80127014[];
 extern s32 func_80152C04(u16);
-extern void func_8001B204(u8, s16, s32, void *, s32, s32);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_800058DC(void *, void *);
 
 typedef struct func_801C8568_Obj {
@@ -1884,13 +1884,13 @@ s32 func_801C5AB0(void);
 s32 func_801C5AD4(u8 arg0);
 s32 func_801C5B38(void);
 
-extern u8 D_801CF340[];
-extern u8 D_801CF348[];
+extern const u8 D_801CF340[];
+extern const u8 D_801CF348[];
 extern u8 D_801CD128[];
 extern s32 D_801BBC2C;
 extern u8 func_80127014[];
 extern s32 func_80152C04(u16);
-extern void func_8001B204(u8, s16, s32, void *, s32, s32);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 
 typedef struct func_801C8568_Obj {
     u8 pad0[8];
@@ -2635,25 +2635,42 @@ void func_801C9678(func_801C9678_Struct *arg0, s32 arg1)
 #undef func_801C9678_Struct
 
 
-/* Original readonly objects; named loads retain their original addresses. */
-static const unsigned char rodata_801C5AB0[] = {
-    0x00, 0x00, 0x00, 0x00, 0x25, 0x64, 0x50, 0x20, 0x63, 0x61, 0x6E, 0x20, 0x75, 0x73, 0x65, 0x20,
-    0x25, 0x64, 0x20, 0x63, 0x68, 0x61, 0x72, 0x61, 0x63, 0x74, 0x65, 0x72, 0x73, 0x2E, 0x0A, 0x00,
-    0x25, 0x64, 0x50, 0x20, 0x68, 0x61, 0x6E, 0x64, 0x69, 0x63, 0x61, 0x70, 0x20, 0x69, 0x73, 0x20,
-    0x25, 0x64, 0x20, 0x65, 0x6E, 0x65, 0x6B, 0x69, 0x6E, 0x64, 0x20, 0x69, 0x73, 0x20, 0x25, 0x64,
-    0x0A, 0x00, 0x00, 0x00, 0x53, 0x54, 0x41, 0x47, 0x45, 0xA1, 0xB8, 0x53, 0x45, 0x4C, 0x45, 0x43,
-    0x54, 0x00, 0x00, 0x00, 0x53, 0x54, 0x41, 0x47, 0x45, 0xA1, 0xB8, 0x25, 0x64, 0x00, 0x00, 0x00,
-    0x4C, 0x45, 0x56, 0x45, 0x4C, 0xA1, 0xB8, 0x25, 0x64, 0x00, 0x00, 0x00, 0x25, 0x61, 0x2B, 0x25,
-    0x64, 0x00, 0x00, 0x00, 0x25, 0x61, 0x25, 0x64, 0x00, 0x00, 0x00, 0x00, 0x25, 0x64, 0x70, 0x6C,
-    0x61, 0x79, 0x65, 0x72, 0x27, 0x73, 0x20, 0x6E, 0x65, 0x78, 0x74, 0x20, 0x6D, 0x6F, 0x64, 0x65,
-    0x6C, 0x20, 0x6B, 0x69, 0x6E, 0x64, 0x20, 0x69, 0x73, 0x20, 0x25, 0x64, 0x0A, 0x00, 0x00, 0x00,
-    0x25, 0x61, 0x25, 0x73, 0x00, 0x00, 0x00, 0x00, 0x25, 0x61, 0x25, 0x73, 0x00, 0x00, 0x00, 0x00,
-    0x43, 0x68, 0x61, 0x6E, 0x67, 0x65, 0x20, 0x63, 0x68, 0x61, 0x72, 0x61, 0x63, 0x74, 0x65, 0x72,
-    0x20, 0x21, 0x21, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x25, 0x64, 0x70, 0x6C, 0x61, 0x79, 0x65, 0x72,
-    0x27, 0x73, 0x20, 0x6E, 0x65, 0x78, 0x74, 0x20, 0x63, 0x68, 0x61, 0x72, 0x61, 0x63, 0x74, 0x65,
-    0x72, 0x20, 0x6E, 0x75, 0x6D, 0x62, 0x65, 0x72, 0x28, 0x69, 0x6E, 0x64, 0x65, 0x78, 0x20, 0x30,
-    0xA1, 0xC1, 0x29, 0x20, 0x69, 0x73, 0x20, 0x25, 0x64, 0x0A, 0x00, 0x00,
-};
+/* Readonly diagnostics, formerly D_801CF2A0.s. */
+const u8 D_801CF2A0[0x44] =
+    "\000\000\000\000"
+    "%dP can use %d characters.\n\000"
+    "%dP handicap is %d enekind is %d\n\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C5AB0. */
+const u8 D_801CF2E4[0x10] =
+    "STAGE\241\270SELECT\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C5AB0. */
+const u8 D_801CF2F4[0xC] =
+    "STAGE\241\270%d\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C5AB0. */
+const u8 D_801CF300[0xC] =
+    "LEVEL\241\270%d\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C5AB0. */
+const u8 D_801CF30C[0x8] =
+    "%a+%d\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C5AB0. */
+const u8 D_801CF314[0x2C] =
+    "%a%d\000\000\000\000"
+    "%dplayer's next model kind is %d\n\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C5AB0. */
+const u8 D_801CF340[0x8] =
+    "%a%s\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C5AB0. */
+const u8 D_801CF348[0x54] =
+    "%a%s\000\000\000\000"
+    "Change character !!\n\000\000\000\000"
+    "%dplayer's next character number(index 0\241\301) is %d\n\000";
 
 
 

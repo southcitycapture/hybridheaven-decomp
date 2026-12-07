@@ -18,7 +18,7 @@ typedef struct func_8037B64C_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; } func_
 extern u8 D_8038965C[];
 extern u8 func_8037B758[];
 extern void func_801DFE50(void *, s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void func_8037B64C(func_8037B64C_Struct *arg0, s32 arg1) {
     func_8037B64C_StructW *temp_v0;

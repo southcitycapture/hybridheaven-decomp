@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_80005700(void *);
-extern void func_801479A8(s32);
+extern s32 func_801479A8(void *);
 
 typedef struct func_803762CC_Struct {
     u8 pad[0x2C];

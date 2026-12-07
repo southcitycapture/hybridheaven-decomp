@@ -74,7 +74,10 @@ void func_80226A2C(s32 arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/80226980/D_8023F070.s")
+/* Readonly diagnostics, formerly D_8023F070.s. */
+const u8 D_8023F070[0x20] =
+    "err = %d\n\000\000\000"
+    "gauge objects %d\n\000\000";
 
 extern u8 D_801BBBF0[];
 
@@ -835,8 +838,8 @@ extern struct func_80228484_Struct D_801BEC60;
 extern void func_80002364(s32, s32, s32, s32);
 extern void func_80005700(void *);
 extern void func_800058DC(void *, void *);
-extern void func_80116E80(s32);
-extern void func_801170DC(s32);
+extern s32 func_80116E80(u16);
+extern s32 func_801170DC(u16);
 extern void func_80146AE4(s32);
 extern void func_80146AF4(s32);
 extern void func_80226A2C(s32);

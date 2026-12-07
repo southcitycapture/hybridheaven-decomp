@@ -8,7 +8,7 @@ typedef struct func_80241340_Struct {
     u8 unk35;
 } func_80241340_Struct;
 
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern void func_80241378();
 
 void func_80241340(func_80241340_Struct *arg0, s32 arg1) {

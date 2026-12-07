@@ -14,7 +14,7 @@ extern func_8024781C_Struct D_801BBBF0;
 extern u8 D_80258BD0[];
 void func_800058DC(s32, void *);
 extern void func_80020718(s32);
-extern void func_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2FF8();
 typedef struct func_802478B4_Struct {
     f32 x, y, z;
@@ -29,6 +29,7 @@ typedef struct func_802478B4_StructState {
     f32 a, b, c, d, e, f;
 } func_802478B4_StructState;
 void func_80247A2C(s32 arg0, s32 arg1);
+extern s32 func_800178E8(void);
 void func_802478B4(s32 arg0, s32 arg1) {
     func_802478B4_StructState *p;
     func_802478B4_Struct s;

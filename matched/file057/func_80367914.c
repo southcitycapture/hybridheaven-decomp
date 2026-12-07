@@ -91,7 +91,7 @@ void func_80367914(func_80367C30_Struct *arg0, s32 arg1) {
     s32 t;
     func_80367914_Copy *copy;
 extern void func_80011198();
-extern void func_80011258();
+extern s32 func_80011258(s32 *, u16 *);
 
     if (arg0 != GL->unkDC) {
         other = (s32)GL->unkDC;

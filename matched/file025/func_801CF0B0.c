@@ -1,4 +1,9 @@
 #include "common.h"
+/* the handlers of this file call these with their own record types (unprototyped, as in the original file) */
+extern void func_80006214();
+extern s32 func_80010550();
+extern s32 func_80011140();
+extern void func_8013A28C();
 
 extern s32 func_8013B570(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 extern void func_801CF124();

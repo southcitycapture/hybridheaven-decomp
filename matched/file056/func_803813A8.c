@@ -38,11 +38,12 @@ extern struct func_803813A8_Struct16 D_80164F40;
 extern u8 D_80175C58[];
 extern f64 D_80389AD8;
 extern f64 D_80389AE0;
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D814(void *, s32, s32, f32, s32);
 
+extern s32 func_8012C6B4(s32);
 void func_803813A8(struct func_803813A8_StructA *arg0, struct func_803813A8_StructOut **arg1) {
     struct func_803813A8_Struct16 sp30;
     f32 t;

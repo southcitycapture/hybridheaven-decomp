@@ -74,7 +74,7 @@ struct func_801D0F74_StructR {
     u8 pad[4];
     struct func_801D0F74_StructX *u4;
 };
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_801CC540();
 extern s32 func_80010550(void *, void *);
 extern s32 func_80011140(void *, void *, struct func_801D0F74_StructB, u32);

@@ -1,7 +1,16 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8022B350();
+extern void func_8022B394();
+extern void func_8022B4A4();
+extern void func_8038CFC0();
+extern void func_8038D514();
+u32 D_8038D720[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D514, (u32)func_8022B4A4, 0, 0 };
+/* hh-data-storage end */
 
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80229500();
 extern void func_8038CFF4();
 
@@ -289,7 +298,7 @@ struct func_8038D59C_StructA { u8 pad[0xC]; s32 unkC; u8 pad2[0x91-0x10]; u8 unk
 struct func_8038D59C_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
 extern u8 func_8022B3E0[];
 extern u8 D_8038D59C[];
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58(void *, void *);
 #define func_8038D59C func_8038D59C__decl292
 void func_8038D59C(struct func_8038D59C_StructA *arg0, s32 arg1);
 
@@ -334,7 +343,7 @@ void func_8038D450(struct func_8038D450_StructA *arg0, struct func_8038D450_Stru
 
 struct func_8038D59C_StructA { u8 pad[0xC]; s32 unkC; u8 pad2[0x91-0x10]; u8 unk91; u8 pad3[0x9A-0x92]; s16 unk9A; u8 pad5[0xA8-0x9C]; u8 unkA8; u8 pad4[0xB0-0xA9]; void *unkB0; };
 struct func_8038D59C_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
-extern void func_8022B3E0(void);
+extern void func_8022B3E0(void *, s32);
 extern s32 func_8022AB58(void *, void *, void *);
 void func_8038D59C(struct func_8038D59C_StructA *arg0, s32 arg1);
 
@@ -394,9 +403,14 @@ void func_8038D59C(struct func_8038D59C_StructA *arg0, s32 arg1) {
 #undef func_8022AB58
 #undef func_8022B3E0
 
-void *func_8022A834(s32 arg0, struct func_8022A834_Struct *arg1);
+extern void func_8022A834(void *, void *);
 
 void func_8038D6F4(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 
+
+/* Readonly diagnostics, formerly D_8038D750.s. */
+const u8 D_8038D750[0x5C] =
+    "\243\303\243\320\243\325(\265\241\263\243\277\315\243\263\271\346:\304\276\271\324\267\277)\244\316\260\334\306\260\244\313\244\317\244\244\244\352\244\336\244\271 by kohira\n\000\000"
+    "\243\303\243\320\243\325(\265\241\263\243\277\315\243\263\271\346)\244\316\271\266\267\342\273\327\271\315\263\253\273\317\n\000\000";

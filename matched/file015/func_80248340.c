@@ -6,14 +6,14 @@ typedef struct { u8 pad[0x74]; s32 w74; f32 f78; f32 f7C; f32 f80; s16 h84; s16 
 typedef struct { s32 a; s32 b; s32 c; s32 d; } func_80248340_V;
 typedef struct { u8 pad[0xBA2]; u8 bBA2; u8 pad2[0xF32 - 0xBA3]; u8 bF32; u8 bF33; u8 bF34; u8 bF35; } func_80248340_G;
 extern func_80248340_V D_80164F40;
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012C97C(s32, s32);
 extern s32 func_8000C3B0(void *);
 extern void func_800058DC(void *, void *);
 extern s32 func_80126CC0(void *, void *);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 s32 func_80133A24(s32);
 struct func_802486B4_Arg;
 void func_802486B4(struct func_802486B4_Arg *arg0, s32 arg1);

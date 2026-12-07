@@ -22,8 +22,8 @@ extern void func_801C4058(void *, s32, f32, s32);
 extern void func_800058DC();
 extern void func_80020718(s32);
 void func_802508F0(struct func_802503CC_Struct *arg0, void *arg1);
-extern void func_8015115C(s32, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8015115C(void *, void *);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void func_80250730(struct func_802503CC_Struct__func_802504AC *arg0, func_80250730_StructC *arg1) {
     s16 sp66;

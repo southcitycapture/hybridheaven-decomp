@@ -19,7 +19,7 @@ typedef struct func_801C9C48_Struct0 {
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_800058DC(s32 arg0, void (*arg1)(void));
 extern s32 func_80005E44(s32, void *);
-void func_80006214(s32 arg0);
+extern s32 func_80006214(void *);
 extern void func_8012CF8C(void *, u8 *, s32, s32);
 extern u8 D_801D8FA0[];
 extern u8 D_801DA818[];

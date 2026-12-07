@@ -1,7 +1,7 @@
 #include "context.h"
 /* starting point: func_80243B94 (file018), whose assembly is 95% the same as this function's */
 extern u8 D_80258DD4[];
-extern void func_8013A334();
+extern void *func_8013A334(void *, void *, void *, u16);
 extern void func_80243C54();
 extern void func_80243D20();
 void func_80243C54(arg, arg1)

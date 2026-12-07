@@ -13,7 +13,7 @@ struct func_8024C5B4_Struct {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80020718(s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
 typedef struct func_8024B654_StructState {
     u8 pad[0x3C];

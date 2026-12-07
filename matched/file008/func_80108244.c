@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void func_800023A8(s32 arg0);
-extern s32 func_800057DC(s32, void *);
+extern void func_800057DC(void *, s32);
 extern void D_80162FC0(void);
 
 void func_80108244(s32 arg0, s32 arg1) {

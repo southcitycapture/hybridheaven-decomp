@@ -4,7 +4,7 @@ typedef struct func_801E7274_Table {
     s32 unk4;
     s32 unk8;
 } func_801E7274_Table;
-extern void D_80011140(s32, void *, func_801E7274_Table, s32);
+extern u16 D_80011140(s32, s32, func_801E7274_Table, s32);
 extern s32 D_80011258(s32, void *);
 typedef struct func_801EFD14_Table {
     s32 unk0;
@@ -20,7 +20,7 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+extern void func_8013A28C(s32, s32, s32, s32);
 typedef struct func_801E7274_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;

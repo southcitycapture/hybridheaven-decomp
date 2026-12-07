@@ -8,7 +8,7 @@ typedef struct {
     s32 action;
 } func_801CF700_Struct;
 extern f64 func_80034C24();
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 extern func_801CF700_Struct D_801DAE88[];
 extern f64 D_801DD458;
 u64 D_801E1268;

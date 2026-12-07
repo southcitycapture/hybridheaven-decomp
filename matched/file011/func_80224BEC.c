@@ -45,7 +45,7 @@ typedef struct func_80225664_Local {
     s16 unk6;
     f32 unk8;
 } func_80225664_Local;
-void func_802256E4(s32 arg0, s32 arg1, s32 arg2);
+void *func_802256E4(s32 arg0, s32 arg1, s32 arg2);
 
 
 struct func_80224BEC_StructInner {

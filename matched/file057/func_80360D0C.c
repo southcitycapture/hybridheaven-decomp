@@ -15,10 +15,10 @@ typedef struct func_80360EF8_Struct {
     s32 unk4;
     s32 unk8;
 } func_80360EF8_Struct;
-extern void func_8013A28C(s32, func_80360EF8_Struct);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern void func_802237B0(void *arg0, s32 arg1);
 extern s32 func_80224AC4();
-extern void func_802256E4(func_80360EF8_Struct *, s32, s32);
+extern void *func_802256E4(s32, s32, s32);
 typedef struct func_80360020_Struct0 {
     u8 pad[0x36];
     u16 unk36;
@@ -40,7 +40,7 @@ typedef struct func_80360AA8_Struct {
 void func_80360EF8(s32 arg0, s32 arg1);
 extern void func_80360F9C();
 extern s32 func_8022560C(s32);
-extern void func_80224BEC(void *, s32);
+extern s32 func_80224BEC(void *, void *);
 
 void func_80360D0C(func_80360020_Struct0 *arg0, s32 arg1) {
     s32 sp44;

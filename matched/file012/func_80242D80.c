@@ -5,9 +5,9 @@ struct func_80242D80_Struct {
     u16 unk4;
 };
 
-extern void func_8001B204(s32, s32, s32, void *);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_80020718(s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s32 func_80130078(void);
 extern u16 D_80089358;
 extern struct func_80242D80_Struct D_80089474;

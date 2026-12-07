@@ -7,7 +7,7 @@ typedef struct func_80377140_Struct {
 extern func_80377140_Struct D_801BBBF0;
 extern void func_800058DC(void *, void *);
 
-extern void func_801269C0();
+extern s32 func_801269C0(void);
 extern void func_801C4A5C(s32, s32);
 extern void func_8001E978(s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_8038916C[];
@@ -19,7 +19,7 @@ extern u8 D_80389EF2;
 extern u16 D_801BBBF8;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 struct func_803771E8_Sp {
     f32 x;

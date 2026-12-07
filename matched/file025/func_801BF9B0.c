@@ -5,7 +5,7 @@ typedef struct func_801BF9B0_Struct {
     struct func_801BF9B0_Struct *unk8;
 } func_801BF9B0_Struct;
 
-extern void func_80005670(void *, void *);
+extern void *func_80005670(void *, s32 *);
 extern u8 D_80044090[];
 extern u8 D_801DAB94[];
 extern u8 D_801DAB00[];

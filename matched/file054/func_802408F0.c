@@ -37,8 +37,8 @@ typedef struct func_802408F0_Args {
 
 extern void func_800058DC(void *, void (*)(void));
 extern s32 func_80005670(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8015105C(s32);
 extern func_802408F0_V D_80164F40;

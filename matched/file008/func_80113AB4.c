@@ -1,3 +1,4 @@
+extern u8 D_801BBAF8__func_80113AB4_vec[], D_801BBB00__func_80113AB4_vec[];
 #include "common.h"
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 extern u8 D_801BBAF0[];
@@ -233,7 +234,7 @@ void func_80113AB4(s32 arg0, s32 arg1) {
         } else {
             sp5C = 55.0f;
         }
-        func_80233430(hn[1], sp5C, (((func_80113AB4_StructVec *)&D_801BBB28 - 4)->x + ((func_80113AB4_StructVec *)&D_801BBB24 - 3)->y) * 0.5 + 8.0, 0, hn);
+        func_80233430(hn[1], sp5C, (((func_80113AB4_StructVec *)D_801BBAF8__func_80113AB4_vec)->x + ((func_80113AB4_StructVec *)D_801BBB00__func_80113AB4_vec)->y) * 0.5 + 8.0, 0, hn);
         if (D_801636F4 != 0) {
             dh = hn[0] - ANGLE;
             w = WRAP(dh);

@@ -6,7 +6,7 @@ typedef struct func_80256034_Node { u8 pad0[0x22]; u8 unk22; } func_80256034_Nod
 extern u8 D_801BBBF0[];
 extern s32 func_80005670();
 extern void func_800058DC(void *, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012C6B4(s32);
 extern void func_801C2F0C(s32, void *);
 void func_80256308(s32 arg0, s32 arg1);

@@ -22,7 +22,7 @@ struct func_801FCF98_Struct {
 extern void func_80133980(s32);
 extern s32 func_80133A24(s32, void *);
 extern s32 func_8014ADB4(f32, f32, f32, s32, s32, s32, s32);
-extern void func_8014B36C(s32);
+extern s32 func_8014B36C(s32);
 
 void func_801FCF98(struct func_801FCF98_Struct *arg0) {
     u16 pad;

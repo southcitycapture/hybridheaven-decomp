@@ -20,7 +20,7 @@ void func_80114980(s32 arg0, s32 arg1);
 extern void func_801152B8(void);
 extern void func_80119F9C(s16 *, s16 *);
 extern void func_8011A0F0(s16 *);
-extern void func_8011A1B8(s32);
+extern s32 func_8011A1B8(u8);
 extern void func_8011A7FC();
 extern void func_8011AA0C(s32, void (*)(s32, s32), void (*)());
 
@@ -73,7 +73,7 @@ typedef struct func_801149C4_StructD {
 
 #define X (*(func_801149C4_StructG *)&D_801BBBF0)
 extern void func_8001DFFC();
-extern s32 D_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
+extern void D_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
 extern func_801149C4_StructD D_80163A90;
 extern u8 D_80163800[];
 extern u8 D_80163804[];

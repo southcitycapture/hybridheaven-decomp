@@ -31,7 +31,7 @@ struct func_8037E1C4_Obj {
     s16 unkB0;
 };
 
-extern void func_8001B204();
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 s32 func_8037D320(void *, u8);
 extern void func_80005700();
 void func_8037E1C4(struct func_8037E1C4_Obj *arg0, s32 arg1) {

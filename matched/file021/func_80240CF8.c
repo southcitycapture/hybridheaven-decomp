@@ -30,7 +30,7 @@ struct func_80240CF8_G {
 extern f32 D_80256F7C;
 extern f32 D_80256F80;
 extern f32 D_80256F84;
-extern void func_801268F4(s32);
+extern s32 func_801268F4(s32);
 void func_80240E30(s32 arg0, s32 arg1);
 
 #define G ((struct func_80240CF8_G *)&D_801BBBF0)

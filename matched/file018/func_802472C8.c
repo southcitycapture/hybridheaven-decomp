@@ -22,7 +22,7 @@ extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550();
 extern s32 func_80244AB0();
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct func_802472C8_StructB {
     u8 pad0[0x30];
     f32 f[6];

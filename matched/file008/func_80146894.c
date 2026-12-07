@@ -7,7 +7,7 @@ typedef struct func_801451C0_StructA {
 } func_801451C0_StructA;
 extern func_801451C0_StructA *D_8008DA88[];
 extern s32 D_80146088(s32, void *, s32);
-extern void func_80006214(void *a0);
+extern s32 func_80006214(void *);
 
 
 typedef struct func_80146894_StructData {

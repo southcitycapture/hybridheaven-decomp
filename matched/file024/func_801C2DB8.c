@@ -19,6 +19,8 @@ extern void func_8012D918(s32, s32, s32, u8, s32);
 extern s32 func_8000C3B0(void *);
 extern void func_801451C0(void *, s32);
 
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 void func_801C2DB8(s32 arg0, func_801C2DB8_O **A) {
     func_801C2DB8_V spE8;
     func_801C2DB8_Tab sp5C;

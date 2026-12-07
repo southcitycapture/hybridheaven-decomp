@@ -1682,7 +1682,7 @@ typedef struct func_80025D78_Struct {
     u16 unk4C;
 } func_80025D78_Struct;
 
-extern void func_80023D04();
+extern s32 func_80023D04(void);
 extern void func_80024358(void *);
 
 /* GGA: sndCmdTie */

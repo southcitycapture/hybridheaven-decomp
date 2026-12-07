@@ -24,9 +24,9 @@ struct func_801F8AE8_Struct0 {
     u8 pad2[0x5C - 0x3E];
     struct func_801F8AE8_Struct3 *unk5C;
 };
-extern void func_801FA5C4(void);
+extern s32 func_801FA5C4(void);
 extern void func_801F8C50();
-extern void func_8013A334(f32 *, s32, void *, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void func_801F8AE8(struct func_801F8AE8_Struct0 *arg0, s32 arg1) {

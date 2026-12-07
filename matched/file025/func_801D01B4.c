@@ -1,9 +1,34 @@
 #include "context.h"
+extern u8 D_801E12D8;
 
 extern void func_801D0528(void *);
 extern s32 D_801DAF34;
 extern u8 D_801D01B4[];
 
+struct func_801CEA50_S3 {
+    s32 a;
+    s32 b;
+    s32 c;
+};
+struct func_801CEA50_F3 {
+    s32 a;
+    s32 b;
+    f32 c;
+};
+struct func_801CEA50_P {
+    u8 pad[0x5C];
+    s32 u5C;
+    s32 u60;
+    s32 u64;
+};
+struct func_801CEA50_O2 {
+    u8 pad[0x2C];
+    struct func_801CEA50_P *u2C;
+};
+struct func_801CEA50_O {
+    u8 pad[4];
+    struct func_801CEA50_O2 *u4;
+};
 struct func_801D01B4_In {
     u8 pad[0x76];
     u8 unk76;

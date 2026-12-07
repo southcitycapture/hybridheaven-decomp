@@ -2,8 +2,8 @@
 extern void func_800058DC();
 extern s32 func_80010550(s32, s32, void *);
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
-extern void func_8013A28C(s32, func_8036EA80_Vec);
-extern void func_80225664(func_8036EA80_Vec *, void *, s32);
+extern void func_8013A28C(s32, s32, s32, s32);
+extern void *func_80225664(void *, s32, s32);
 typedef struct func_8036FB74_StructSub { s32 w0; u16 w4; u16 w6; f32 w8; } func_8036FB74_StructSub;
 typedef union func_8036FB74_StructAnim {
     func_8036EA80_Vec vec;

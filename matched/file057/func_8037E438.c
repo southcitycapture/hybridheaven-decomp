@@ -62,19 +62,14 @@ s32 func_8037E438(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
         s.c2D = 0xFF; s.c2C = 0xFF; s.c2E = 0;
     } else if (index == 9) {
         s.c2C = 0xFF;
-        do {} while (0);
         s.c2D = 0xA0; s.c2E = 0;
     } else if (index == 0xA) {
         s.c2C = 0;
-        do {} while (0);
         s.c2D = 0xA0;
-        do {} while (0);
         s.c2E = 0xA0;
     } else if (index == 0xB) {
         s.c2C = 0xFF;
-        do {} while (0);
         s.c2D = 0xFF; s.c2E = 0;
-        do {} while (0);
     } else if (arg3 == 0) {
         s.c2C = 0xA0; s.c2D = 0; s.c2E = 0;
     } else {

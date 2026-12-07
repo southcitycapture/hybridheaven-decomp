@@ -650,9 +650,9 @@ struct func_8011A724_Struct {
 };
 
 #define func_8011A1B8 func_8011A1B8__decl419
-void func_8011A1B8(u8);
+extern s32 func_8011A1B8(u8);
 #define func_8011A348 func_8011A348__decl369
-void func_8011A348(u8);
+extern s32 func_8011A348(u8);
 
 void func_8011A724(u8 arg0) {
     s16 sp36;
@@ -917,7 +917,6 @@ s32 func_8011AAF4(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, f32 arg5, f
             F(0x2B8) = F(0x2E0);
         } else if ((arg5 == 4294967296.0f) && (arg9 != 4294967296.0f)) {
             if (arg9 != F(0x2E0) || arg10 != F(0x2E8) || arg11 != F(0x2F4) || arg12 != F(0x300)) goto compute_first;
-            do {} while (0);
 #define CHANGED5 (D_80163EF4 != ARG_FROM_HOME(5) || arg6 != F(0x2C0) || arg7 != F(0x2CC) || arg8 != F(0x2D8))
             if (CHANGED5) {
 compute_first:
@@ -1501,7 +1500,6 @@ s32 func_8011BAEC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
   {
     D_80164DE4 += new_var;
     return 0;
- do { } while (0);
   }
   if (((func_8011BAEC_Struct *) (&D_801BBBF0))->unkF5 == 0)
   {

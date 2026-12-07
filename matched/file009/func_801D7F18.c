@@ -51,7 +51,7 @@ typedef struct {
 } func_801D7F18_ArgBlock;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3B5C(void);
 extern f32 D_80182954[];
 extern func_801D7F18_Struct14 B_8018294C[];

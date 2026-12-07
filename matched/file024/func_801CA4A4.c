@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s32 func_8013EB2C();
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_80005700(s32);
 extern s32 D_801CD234;
 extern void func_801CA520();

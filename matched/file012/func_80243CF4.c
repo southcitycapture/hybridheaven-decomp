@@ -13,6 +13,7 @@ struct func_80243CF4_Struct {
     u8 unk42;
 };
 
+extern void func_800058DC(void *, s32);
 void func_80243CF4(struct func_80243CF4_Struct *arg0, s32 arg1)
 {
     struct func_80243CF4_B *b = arg0->unk2C;

@@ -12,9 +12,9 @@ typedef struct func_8023C084_Struct {
     s16 unk3C;
 } func_8023C084_Struct;
 
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern void func_80145348(void *, s32, s32);
-extern void func_80146208(void *, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern void func_800058DC(void *, void *);
 extern void func_8023C134();
 

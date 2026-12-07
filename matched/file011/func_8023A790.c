@@ -17,7 +17,7 @@ extern struct func_8023A2BC_Struct D_80240880;
 extern s32 D_8008DA88[];
 extern u8 func_80006214(s32);
 extern void (*D_80216D10[])(void *, s32);
-extern void func_80146208(void *, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
 extern s32 D_8023E548;
 typedef struct func_8023A790_StructEntry {

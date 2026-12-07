@@ -12,7 +12,7 @@ extern s32 func_801C3D20(f32, f32, f32);
 extern void func_80133980(s32);
 extern void func_801C3B2C(s32);
 extern void func_801C3B10(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801FBB30(void);
 
 void func_802453FC(func_802453FC_StructA *arg0, s32 arg1) {

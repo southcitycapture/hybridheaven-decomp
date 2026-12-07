@@ -16,7 +16,7 @@ extern f32 D_8021B02C;
 extern f32 D_8021B030;
 void func_800058DC(void *, s32);                    /* extern */
 extern s32 func_80010550();
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
 typedef struct func_801F5F5C_Inner {
     u8 pad0[0x14];

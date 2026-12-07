@@ -13,7 +13,7 @@ extern void func_800058DC(void *a0, void (*a1)());
 extern u8 func_80006214(void);
 extern s32 func_80126A0C(void *a0, s32 a1, s32 a2);
 extern void func_80145348(s32, s32, s32);
-extern void func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 void func_8037F3B4(void);
 typedef struct func_80380C5C_Struct {
     u8 pad0[0x4];

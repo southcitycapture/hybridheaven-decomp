@@ -274,7 +274,7 @@ def expand(text, macros, limit=64):
 # style macro multiplies by a size argument that can be 1), bare-semicolon (`M(x);` after a braced macro), unused-local
 # or empty-block (macro-local temporaries, empty statement macros).
 THROUGH_MACROS = {"if-0", "empty-if", "empty-else", "volatile-local", "register", "self-assign", "comma-zero",
-                  "double-not", "array-of-one"}
+                  "double-not", "array-of-one", "static-array-of-one", "empty-do-while", "times-zero", "void-literal"}
 
 
 def hits(text, whole_body=None, macros=None, decls=""):
@@ -330,10 +330,13 @@ def _rules(b):
     for m in re.finditer(r'(?:^|(?<=[;{}]))\s*\(\s*void\s*\)\s*([^;{}]*);', b):
         e = m.group(1)
         if re.search(r'\w\s*\(|\)\s*\(|\+\+|--|(?<![=!<>])=(?!=)', e): continue
-        # a lone literal or global symbol (`(void)"...";` for a dropped debug print, `(void)0.02f;`, `(void)jtbl_X;`)
-        # places data, not code: counted soft until ruled on
-        if re.fullmatch(r'\s*(?:""|[-+]?(?:0[xX][0-9A-Fa-f]+|\d+\.?\d*(?:[eE][-+]?\d+)?)[fFuUlL]*|(?:jtbl|D|func)_[0-9A-Fa-f]{8}\w*)\s*', e):
+        # `(void)"...";` for a compiled-out debug print is allowed (owner ruling); counted soft
+        if re.fullmatch(r'\s*""\s*', e):
             add("void-data", "soft", ' '.join(m.group(0).split())[:60]); continue
+        # 12-07 (Opus): a lone number or symbol (`(void)0.02f;`, `(void)jtbl_X;`) is no debug remnant; both landed
+        # ones compiled to the same object without it and were removed, so any new one is a trick: hard
+        if re.fullmatch(r'\s*(?:[-+]?(?:0[xX][0-9A-Fa-f]+|\d+\.?\d*(?:[eE][-+]?\d+)?)[fFuUlL]*|(?:jtbl|D|func)_[0-9A-Fa-f]{8}\w*)\s*', e):
+            add("void-literal", "hard", ' '.join(m.group(0).split())[:60]); continue
         add("void-discard", "hard", ' '.join(m.group(0).split())[:60])
     for m in re.finditer(r'(?:^|[;{}])\s*\{\s*\}', b): add("empty-block", "hard", "{ }")
     lines = b.split('\n')
@@ -347,11 +350,17 @@ def _rules(b):
     # 12-04: `(x = e, x)`: a comma expression whose value is the variable just assigned means exactly `(x = e)`;
     # the comma only changes code generation (found landing file026 func_801EA6F0)
     for m in re.finditer(r'(?<![\w\])])\(\s*(\w+)\s*=[^=;,()]*(?:\([^()]*\)[^=;,()]*)*,\s*\1\s*\)', b): add("comma-assign", "hard", m.group(0)[:60])
+    # 12-07 (Fable correctness pass): also with middle operands, `(x = a, y = b, x)`; the old pattern allowed one comma
+    for m in re.finditer(r'(?<![\w\])])\(\s*(\w+)\s*=(?:[^;()]|\((?:[^;()]|\([^;()]*\))*\))*?,(?:[^;()]|\((?:[^;()]|\([^;()]*\))*\))*?,\s*\1\s*\)', b):
+        add("comma-assign", "hard", m.group(0)[:60])
     # 12-01: no-op bit operations (`x & 0` is always 0, `x | 0`, `x ^ 0`, shifts by 0 change nothing): codegen steering
     for m in re.finditer(r'[\w)\]]\s*(?<![&|])([&|^]|<<|>>)\s*0(?![\w.xX])', b):
         if m.group(1) in ('&', '|') and re.search(r'[&|]\s*$', b[:m.start(1)]): continue   # skip && / ||
         add("bitop-zero", "hard", m.group(0))
     for m in re.finditer(r'[\w)\]]\s*\*\s*1(?![\w.])', b): add("times-one", "hard", m.group(0))
+    # 12-07 (Opus): `x * 0` is always 0; found as `mk = mk * 0` and `!= (t * 0)` on uninitialised locals, which only
+    # steer register allocation (func_80233430, func_8024476C)
+    for m in re.finditer(r'[\w)\]]\s*\*\s*0(?![\w.xX])', b): add("times-zero", "hard", m.group(0))
     for m in re.finditer(r'!!\s*[\w(]', b): add("double-not", "hard", m.group(0))
     # `(0, x)`: a comma expression that only burns a constant (not a call's first argument)
     for m in re.finditer(r'(?<![\w\])\s])\(\s*0\s*,', b): add("comma-zero", "hard", m.group(0))
@@ -371,7 +380,11 @@ def _rules(b):
         tail = b[m.end():]
         d = 1; i = 0
         while i < len(tail) and d: d += (tail[i] == '{') - (tail[i] == '}'); i += 1
-        if re.match(r'\s*while\s*\(\s*0\s*\)', tail[i:]): add("do-while-0", "soft", "do { } while (0)")
+        if re.match(r'\s*while\s*\(\s*0\s*\)', tail[i:]):
+            # 12-07 (Opus): an empty `do { } while (0);` does nothing; in the 18 landed places where deleting it
+            # changed the object it was a scheduling lever (the 18 inert ones were deleted): hard
+            if not tail[:i - 1].strip(): add("empty-do-while", "hard", "do { } while (0)")
+            else: add("do-while-0", "soft", "do { ... } while (0)")
     for m in re.finditer(r'\(\s*(?:u8|s8|char|unsigned\s+char)\s*\*\s*\)\s*[\w>.-]+\s*\)?\s*\+\s*(?:0x[0-9A-Fa-f]+|\d+)', b):
         add("byte-offset", "soft", m.group(0)[:50])
     return out
@@ -398,6 +411,24 @@ def function_hits(text, fn, snippet=True):
     for m in (re.finditer(r'(?m)^[ \t]*#[ \t]*define[ \t]+(\w+)\b[^\n]*__LINE__', text) if snippet else ()):
         out.append(("line-macro", "hard", "#define %s ... __LINE__" % m.group(1)))
     if snippet: out += decl_hiding(text, fn)
+    out += static_array_of_one(text, b)
+    return out
+
+
+def static_array_of_one(text, b):
+    """12-07 (reviewer, opus-fullc2 Full-C 13): the file-scope form of array-of-one: a one-element static array
+    (`static const f64 k[] = {1e6};`, or `[1]`) that this function reads only as `k[0]`, and that nothing else in the
+    text uses any other way. Reading a constant through it instead of writing the literal changes IDO's scheduling;
+    no one writes this in original code."""
+    out = []
+    code = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("#"))
+    for m in re.finditer(r'(?m)^\s*static\s+(?:const\s+)?(?:volatile\s+)?[A-Za-z_][\w ]*?\s*\**\s*([A-Za-z_]\w*)\s*\[\s*(1|0x1)?\s*\]\s*=\s*\{\s*([^{},;]+?)\s*,?\s*\}\s*;', code):
+        nm = m.group(1)
+        if not re.search(r'(?<![\w.>])%s\s*\[\s*0\s*\]' % re.escape(nm), b): continue
+        rest = code[:m.start()] + code[m.end():]
+        uses = re.findall(r'(?<![\w.>])%s\b(\s*\[\s*\w*\s*\])?' % re.escape(nm), rest)
+        if uses and all(u.replace(' ', '') == '[0]' for u in uses):
+            out.append(("static-array-of-one", "hard", "%s[] = {%s}" % (nm, m.group(3)[:30])))
     return out
 
 

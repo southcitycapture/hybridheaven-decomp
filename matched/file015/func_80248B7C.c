@@ -13,7 +13,7 @@ struct func_8024A434_StructBBF0 {
 extern struct func_8024A434_StructBBF0 D_801BBBF0;
 extern void *D_8025A2B0;
 extern void func_800058DC(void *, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C2F0C(s32 arg0, void *arg1);
 struct func_802486B4_Arg {
     u8 pad[0x2C];

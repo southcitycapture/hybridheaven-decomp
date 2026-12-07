@@ -5,7 +5,7 @@ struct func_801E57DC_StructRet {
     s32 unkC;
 };
 
-extern void func_80005670(s32 arg0, void *arg1);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CEDBC(s32 arg0);
 extern void func_801CEDC8(s32 arg0);
 extern void func_801D367C(s32 arg0);

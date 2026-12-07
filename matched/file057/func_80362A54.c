@@ -1,6 +1,6 @@
 #include "common.h"
 #include "common.h"
-extern void func_800113D0(void *arg0, void *arg1);
+extern s32 func_800113D0(s32 *, u16 *);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -8,11 +8,11 @@ extern void func_800058DC();
 extern s32 func_80010550(s32, s32);
 extern u16 func_80011590();
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
-extern void func_8013A28C(s32, func_80360EF8_Struct);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern s32 func_80224AC4();
 typedef struct func_8035F544_Copy { s32 unk0; s32 unk4; s32 unk8; } func_8035F544_Copy;
-extern void func_80225664(func_8035F544_Copy *, void *, s32);
-extern void func_802256E4(func_80360EF8_Struct *, s32, s32);
+extern void *func_80225664(void *, s32, s32);
+extern void *func_802256E4(s32, s32, s32);
 u8 func_803626E0(s32 arg0);
 void func_80362DF4(s32 arg0, s32 arg1);
 

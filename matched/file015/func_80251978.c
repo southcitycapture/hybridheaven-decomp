@@ -2,8 +2,8 @@
 typedef struct func_8024E43C_StructV { s32 w[4]; } func_8024E43C_StructV;
 extern func_8024E43C_StructV D_80164F40;
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 typedef struct func_80251B6C_Struct_Obj {
     u8 pad[0x12];

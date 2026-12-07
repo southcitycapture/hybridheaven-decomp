@@ -6,7 +6,7 @@ struct func_802477B0_Struct {
 
 
 #define DPRINT(args)
-extern s32 func_80010550(s32, s32, s32);
+extern u16 func_80010550(u32 **, void *);
 
 void func_802477B0(struct func_802477B0_Struct *arg0, s32 arg1, s32 arg2)
 {

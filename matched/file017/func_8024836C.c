@@ -27,8 +27,8 @@ typedef struct func_8024836C_Struct {
     u8 unk92;
 } func_8024836C_Struct;
 extern void func_80020718(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 struct func_80248538_Args;

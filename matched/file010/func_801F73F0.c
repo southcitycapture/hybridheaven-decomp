@@ -1,7 +1,7 @@
 #include "context.h"
 extern f32 D_8021B028;
 extern s32 D_8013A334(f32 *, s32, void *, s32);
-extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 D_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 void func_801F73F0(func_801F74FC_Obj *arg0, s32 arg1) {
     s32 sp4C;

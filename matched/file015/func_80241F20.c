@@ -18,7 +18,7 @@ struct func_8024236C_Struct;
 void func_8024236C(struct func_8024236C_Struct *arg0, void *arg1);
 extern void func_80020718(s32);
 extern void func_800208C4(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 D_80258310[], D_80258350[], D_80258390[], D_802583D0[];
 extern f32 D_80258578, D_8025857C, D_80258580, D_80258584, D_80258588;
 extern f32 D_8025858C, D_80258590, D_80258594, D_80258598, D_8025859C;

@@ -4,10 +4,10 @@ typedef struct func_802521D0_Struct1 { u8 pad[0x2C]; func_802521D0_Struct2 *unk2
 typedef struct func_802521D0_Struct0 { u8 pad[0xE0]; func_802521D0_Struct1 *unkE0; } func_802521D0_Struct0;
 extern void func_8024CF9C(f32, f32, f32);
 extern s16 func_8001EF38(f32, f32);
-extern void func_801512CC(s32, f32, f32, f32);
-extern void func_80151430(s32, s32);
-extern void func_801515B0(s32, s32, s32);
-extern void func_80151700(s32, u8, void *);
+extern s32 func_801512CC(void *, f32, f32, f32);
+extern s32 func_80151430(void *, s32);
+extern s32 func_801515B0(void *, s32, s32);
+extern s32 func_80151700(void *, u8, s32);
 extern s32 func_801517CC(s32);
 extern f32 D_8025D7C0;
 extern f64 D_8025D7C8;

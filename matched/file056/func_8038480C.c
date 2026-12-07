@@ -12,7 +12,7 @@ extern f32 D_80389C00;
 extern f32 D_80389C04;
 extern f64 D_80389C08;
 extern f64 D_80389C10;
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 
 void func_8038480C(struct func_8038480C_Struct *arg0, s32 arg1) {
     s32 cnt;

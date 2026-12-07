@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern void func_8013B570(s32, s32, s32, s32, s32);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 D_801DB590;
 extern s32 D_801DB5A8;
 extern s32 D_801DB5AC;
@@ -162,7 +162,7 @@ s32 func_801D4AE8(void) {
 #define func_80034C24 func_80034C24__func_801D4AF8
 #define func_801C0B2C func_801C0B2C__func_801D4AF8
 extern f64 func_80034C24(u64);
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 extern f64 D_801DD580;
 u8 func_801D4AF8_bss_prefix[8];
 u64 D_801E1618;

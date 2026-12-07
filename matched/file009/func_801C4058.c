@@ -3,7 +3,7 @@
 extern f32 func_8002FC20(f32);
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
-extern void func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 D_801E2BC4[];
 extern s16 D_8001EF38(f32, f32);
 struct func_801C4058_Struct {

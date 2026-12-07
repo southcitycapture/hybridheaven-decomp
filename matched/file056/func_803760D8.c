@@ -10,7 +10,7 @@ struct func_803760D8_Struct {
     u8 pad[0x38];
     struct func_803760D8_StructSub *unk38;
 };
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 extern void func_800058DC(void *, void *);
 extern void func_8001F74C(void *);
 extern s32 func_80126CC0(void *, void *);

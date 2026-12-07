@@ -10,7 +10,7 @@ struct func_8037EABC_Struct {
     s8 unk96;
 };
 
-extern void func_801453CC(void *, s32, s32, s32, s32, s32, s32);
+extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
 extern struct func_8037EABC_Struct *D_8038A9C0;
 
 void func_8037EABC(struct func_8037EABC_Struct *arg0) {

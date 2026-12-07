@@ -2,7 +2,7 @@
 extern u16 D_800892B0[];
 extern u16 D_8008E7C0[];
 extern s16 D_8008E9C0[];
-s32 func_800170C8(s32 arg0);
+extern s32 func_800170C8(u16);
 
 
 struct func_80017608_Struct {

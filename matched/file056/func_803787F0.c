@@ -6,7 +6,7 @@ typedef struct func_803790F0_Struct2 {
     s32 unk8;
 } func_803790F0_Struct2;
 extern s32 func_80010550(s32, s32);
-extern void func_80011140(s32, s32, func_803790F0_Struct2, s32);
+extern u16 func_80011140(s32, s32, func_803790F0_Struct2, s32);
 typedef struct func_80379190_Globals {
     u8 pad0[0xEF0];
     u16 unkEF0;
@@ -23,7 +23,7 @@ typedef struct func_803787F0_S0 {
 } func_803787F0_S0;
 
 extern s32 func_8014C068(u16);
-extern void func_8014C138(u16);
+extern s32 func_8014C138(u16);
 extern struct func_803790F0_Struct2 *D_8038A904;
 
 void func_803787F0(func_803787F0_S0 *arg0, s32 arg1) {

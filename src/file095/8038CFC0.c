@@ -1,7 +1,16 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8022B350();
+extern void func_8022B394();
+extern void func_8022B4A4();
+extern void func_8038CFC0();
+extern void func_8038DDC0();
+u32 D_8038E120[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038DDC0, (u32)func_8022B4A4, 0, 0 };
+/* hh-data-storage end */
 
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80229500();
 extern void func_8038CFF4();
 
@@ -44,13 +53,13 @@ extern u8 D_801BC3D8;
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16, s16);
-extern f32 func_8001EB64(s16, s16);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern u8 func_8022559C(s32, void *);
+extern s32 func_8022559C(s32);
 extern s32 func_80228C20();
 extern s32 func_80228D90();
 extern void func_80228FD0();
@@ -224,8 +233,8 @@ extern u8 D_801BC3D8;
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16, s16);
-extern f32 func_8001EB64(s16, s16);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
@@ -933,9 +942,14 @@ void func_8038DE50(func_8038DE50_Struct *arg0, s32 arg1) {
 #define CALL() func_8038DB8C((func_8038DB8C_StructA *)arg0, (func_8038DB8C_StructB *)a, b)
 #undef CALL
 
-void *func_8022A834(s32 arg0, struct func_8022A834_Struct *arg1);
+extern void func_8022A834(void *, void *);
 
 void func_8038E100(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 
+
+/* Readonly diagnostics, formerly D_8038E150.s. */
+const u8 D_8038E150[0x58] =
+    "\243\303\243\320\243\325(\245\317\245\363\245\277\241\274:\304\276\271\324\267\277)\244\316\260\334\306\260\244\313\244\317\244\244\244\352\244\336\244\271 by kohira\n\000\000\000\000"
+    "\243\303\243\320\243\325(\245\317\245\363\245\277\241\274)\244\316\271\266\267\342\273\327\271\315\263\253\273\317\n";

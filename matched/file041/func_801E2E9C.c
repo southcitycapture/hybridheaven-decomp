@@ -27,8 +27,8 @@ typedef struct func_801E2E9C_Struct0 {
     func_801E2E9C_Struct1 *unk0[16];
 } func_801E2E9C_Struct0;
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 D_8038D8CC;
 extern u8 D_8038D89C[];

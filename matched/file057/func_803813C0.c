@@ -12,9 +12,9 @@ struct func_803813C0_Struct {
 };
 
 extern void func_8001F6E4(void);
-extern void func_80116E80(s32);
-extern void func_80006214(void *);
-extern void func_80002BAC(s32);
+extern s32 func_80116E80(u16);
+extern s32 func_80006214(void *);
+extern s32 func_80002BAC(s32);
 extern u8 func_8022B640(s32);
 extern void func_80381310(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_8038150C();

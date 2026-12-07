@@ -1,5 +1,6 @@
 #include "context.h"
 
+extern s32 func_8037B9F0();
 void func_8037A960(func_8037A320_StructA *arg0, s32 arg1) {
     func_8037A320_StructP *sp[1];
     func_8037A320_StructV *q;

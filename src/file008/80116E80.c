@@ -171,7 +171,7 @@ typedef struct {
 } func_8011744C_StructG;
 #define G (*(func_8011744C_StructG *)D_801BBBF0)
 extern void func_800058DC(s32 a, void (*f)(s32, s32));
-extern void func_80006088(void *a, s32 b, u8 *c);
+extern void func_80006088(void *);
 
 #undef D_801BBBF0
 #undef G

@@ -3,7 +3,7 @@ typedef struct func_801C2DB8_V { s32 a, b, c, d; } func_801C2DB8_V;
 extern func_801C2DB8_V D_80164F40;
 extern u16 func_80001060();
 extern void func_800058DC(s32, void *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 
 
 typedef union func_801C0B30_StructGfx {
@@ -17,7 +17,7 @@ typedef struct func_801C0B30_StructOuter {
     u8 pad[0x24]; u32 unk24; s16 unk28; u8 pad2A[6];
     func_801C0B30_StructInner *unk30;
 } func_801C0B30_StructOuter;
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern void *func_8001F430(s32);
 extern u32 func_8000522C(s32, s32);
 extern s32 D_801CC858[][5];

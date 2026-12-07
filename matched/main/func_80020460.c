@@ -19,6 +19,7 @@ void func_80022778(u8 arg0);
 void func_80022DC0(void);
 
 
+extern void func_80020F60(void);
 s32 func_80020460(s32 arg0) {
     u32 w;
     u8 *end;

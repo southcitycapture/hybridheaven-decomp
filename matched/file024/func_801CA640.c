@@ -2,7 +2,7 @@
 typedef struct func_801CA640_Struct { u8 a; u8 p1; u16 b; u8 c; u8 d; u8 e; u8 p2; } func_801CA640_Struct;
 typedef struct func_801CA640_Struct2 { func_801CA640_Struct e[11]; } func_801CA640_Struct2;
 extern func_801CA640_Struct2 D_801CE384;
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 typedef struct func_801CA640_Arg { u8 pad[0x2C]; u8 unk2C; } func_801CA640_Arg;
 
 void func_801CA640(func_801CA640_Arg *arg0) {

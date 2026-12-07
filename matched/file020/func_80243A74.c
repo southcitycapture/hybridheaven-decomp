@@ -34,8 +34,8 @@ typedef struct func_80243A74_Struct90 {
 } func_80243A74_Struct90;
 
 extern func_80243A74_Struct90 D_801BBF90;
-extern void func_80126968(void);
-extern void func_801268CC(s32);
+extern s32 func_80126968(void);
+extern s32 func_801268CC(u16);
 extern void func_80020744(s32);
 extern s32 func_801270C0(s32);
 

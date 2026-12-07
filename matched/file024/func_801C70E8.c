@@ -7,7 +7,7 @@ extern void func_80020718(s32);
 extern void func_80020744(s32);
 extern void func_801C72F8();
 extern void D_800058DC(void *, void *);
-extern void D_8001B204(s32, s32, s32, void *, s32);
+extern s32 D_8001B204(s32, s32, s32, void *, ...);
 
 void func_801C70E8(void *arg0, s32 arg1) {
     u16 temp_a1;

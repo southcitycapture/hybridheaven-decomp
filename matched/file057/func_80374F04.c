@@ -82,7 +82,7 @@ typedef struct func_80374F04_StructPos {
     u8 pad10[2];
     s16 unk12;
 } func_80374F04_StructPos;
-extern func_80374F04_StructNew *func_80005670(func_80374F04_StructObj *, u8 *, func_80374F04_StructPos *);
+extern void *func_80005670(void *, s32 *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void *func_80374DF0(arg0);

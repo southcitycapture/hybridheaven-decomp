@@ -13,7 +13,7 @@ struct func_80237834_Arg {
 };
 extern void (*D_80216D10[])(void *, s32);
 
-extern s32 func_80005700();
+extern void func_80005700(void *);
 extern s32 D_8023E3C0;
 
 void func_80237880(struct func_80237834_Arg *arg0, s32 arg1) {

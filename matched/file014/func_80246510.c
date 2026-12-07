@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_80010550(s32, void *);
+extern u16 D_80010550(u32 **, void *);
 struct func_80246828_Triple {
     s32 unk0;
     s32 unk4;

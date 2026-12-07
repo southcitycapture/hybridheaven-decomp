@@ -4,9 +4,9 @@ extern u8 func_80127014[];
 void func_80242178(s32 arg0, s32 arg1);
 
 extern u8 D_8025C6FB;
-extern void func_8012E5B0(void);
-extern void func_8012E6BC(void);
-extern void func_8013B570(void *, u16, s32, s32, void *);
+extern void func_8012E5B0(void *, s32);
+extern void func_8012E6BC(void *, s32);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 
 typedef struct func_802420FC_Struct1 {
     u8 pad0[0x2];

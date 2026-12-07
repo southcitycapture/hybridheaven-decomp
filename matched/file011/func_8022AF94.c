@@ -14,7 +14,7 @@ typedef struct func_8022AF94_StructG {
 
 extern func_8022AF94_StructG D_80037C5C;
 extern s32 D_801BBC10;
-extern void func_8000469C(s32 arg0, s32 arg1);
+extern s32 func_8000469C(s32, s32);
 
 void func_8022AF94(func_8022AF94_StructArg *arg0) {
     s32 temp_a1;

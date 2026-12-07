@@ -29,8 +29,8 @@ typedef struct func_801D5380_StructE {
     func_801D5380_StructB *unk30;
 } func_801D5380_StructE;
 extern void func_8012D40C(void *, s32);
-extern void D_801CD5E0(void *, void *, f32);
-extern void D_801CD728(void *, void *, f32);
+extern void D_801CD5E0(void *, void *, s32);
+extern void D_801CD728(u8 *, u8 *, s32);
 
 void func_801D5380(func_801D5380_StructA *arg0, func_801D5380_StructE **arg1) {
     s32 i;

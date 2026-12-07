@@ -13,7 +13,7 @@ typedef struct func_803837E0_Struct {
     /* 0xD */ u8 aD;
     /* 0xE */ u16 aE;
 } func_803837E0_Struct;
-extern void func_8014B1A4(f32, f32, f32, s16, u16, u8, u8, u16, u8, u8);
+extern s32 func_8014B1A4(f32, f32, f32, s16, u16, u8, u16, u16, u8, u8);
 extern struct func_80383888_Struct D_80384360[];
 #define D_803837E0_Arr ((func_803837E0_Struct *)D_80384360)
 

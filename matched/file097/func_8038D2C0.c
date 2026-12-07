@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_8022DA7C(s32, s32);
 struct func_8038D420_StructObj {
     u8 pad0[0xC];

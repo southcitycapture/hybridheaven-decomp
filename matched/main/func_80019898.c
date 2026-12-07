@@ -20,7 +20,7 @@ typedef struct func_8001800C_Struct {
 } func_8001800C_Struct;
 extern func_8001800C_Struct D_8008EC18[];
 extern u8 D_8008EE81;
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern void func_80018C9C(u8);
 void func_80019CB4(s32 arg0, s32 arg1);
 extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32);

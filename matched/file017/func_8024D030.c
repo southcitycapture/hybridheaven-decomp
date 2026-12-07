@@ -57,8 +57,8 @@ typedef struct func_8024D030_Ctx {
 
 extern void func_800058DC(void *arg0, void *arg1);
 extern void func_8012C89C(void *, s32, s32, u16);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
 extern void func_8012CF8C(void *, void *, s32, s32);
 extern s32 func_8012C97C(s32, s32);

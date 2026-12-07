@@ -6,6 +6,7 @@ extern u8 D_80388E98[];
 extern f32 D_80389B04;
 extern void func_8012D918(void *, s32, s32, s32, s32);
 
+extern s32 func_8012C6B4(s32);
 void func_80381D78(struct func_80381D78_A0 *arg0, struct func_80381D78_Out **arg1) {
     f32 k;
     s32 t;

@@ -1,9 +1,10 @@
 #include "context.h"
 
 
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 extern func_801BFF20_Struct *D_801D8D60;
 
+extern s32 func_801C00B8(void);
 void func_801BFF20(void) {
     func_801C00B8();
     func_801C13C0();

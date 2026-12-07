@@ -11,7 +11,7 @@ struct func_8037797C_Mid { u8 pad[0x2C]; struct func_8037797C_Sub *unk2C; };
 struct func_8037797C_Ret { u8 pad[0x98]; u8 unk98; };
 extern struct func_8037797C_Mid *D_801BBCD0;
 extern f64 D_803893A8;
-extern struct func_8037797C_Ret *D_80377BA0(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u16 arg22);
+extern void D_80377BA0(s32, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16);
 extern void func_80020718(s32);
 void func_80377AF0(s32 arg0, s32 arg1);
 struct func_8037797C_Vec { f32 x; f32 y; f32 z; };

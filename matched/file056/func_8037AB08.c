@@ -14,7 +14,7 @@ extern func_8037AB08_S D_80216B90;
 extern s16 D_80216BF8;
 extern u8 D_8038A93E;
 extern func_8037AB08_B D_801BBBF0_;
-extern void func_80011140(s32, void *, func_8037AB08_S, s32);
+extern u16 func_80011140(s32, s32, func_8037AB08_S, s32);
 extern void func_801C4A5C(void *, s32);
 extern u8 func_801E5010[];
 void func_8037AB08(func_8037AB08_O *arg0, s32 arg1) {

@@ -3,7 +3,7 @@ void func_8021D36C(void *arg0, s32 arg1);
 
 extern void func_800023EC();
 extern void func_80146B04();
-extern void func_801271E4(void *);
+extern s32 func_801271E4(void *);
 extern s16 D_80089356;
 extern u32 D_8023C268[];
 

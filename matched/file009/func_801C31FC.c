@@ -30,6 +30,7 @@ typedef struct func_801C31FC_StructArg {
     s32 unk5C;
 } func_801C31FC_StructArg;
 
+extern s32 func_8012CE9C();
 void func_801C31FC(func_801C31FC_StructArg *arg0, s32 arg1) {
     s32 temp_a1;
     s32 temp_a0;

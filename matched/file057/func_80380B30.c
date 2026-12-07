@@ -3,10 +3,10 @@ extern u8 D_80389880[];
 typedef struct func_80380B30_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[0x20]; u32 unk30; } func_80380B30_SB;
 typedef struct func_80380B30_SA { u8 pad[0x2C]; func_80380B30_SB *unk2C; } func_80380B30_SA;
 extern struct func_80380B30_SA *D_8038CFB4;
-extern s32 func_800058DC();
+extern void func_800058DC(void *, s32);
 extern s32 func_8012C6B4();
-extern s32 func_80147250(s32, s32, s32, s32, s32);
-extern s32 func_801472C0(s32, u8, u8, s32, s32);
+extern void func_80147250(void *, s32, s32, s32, s32);
+extern void func_801472C0(void *, u8, u8, s32, s32);
 typedef struct func_80380CD8_Struct2 {
     u8 pad0[4];
     f32 unk4;

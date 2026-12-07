@@ -5,7 +5,7 @@ extern void func_80243B04(s32 arg0, s32 arg1);
 void func_80243B04(s32 arg0, s32 arg1);
 
 extern s32 func_80126CC0(void *, void *);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern s32 func_8015105C(s32);
 extern u8 D_801BC3D8[];
 

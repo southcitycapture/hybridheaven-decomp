@@ -1,7 +1,16 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8022B350();
+extern void func_8022B394();
+extern void func_8022B4A4();
+extern void func_8038CFC0();
+extern void func_8038D750();
+u32 D_8038D9F0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D750, (u32)func_8022B4A4, 0, 0 };
+/* hh-data-storage end */
 
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80229500();
 extern void func_8038CFF4();
 
@@ -112,7 +121,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern s32 func_80228C20(void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
@@ -243,7 +252,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern s32 func_80228C20(void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
@@ -659,7 +668,7 @@ struct func_8038D680_StructC {
     u32 unk30;
 };
 
-extern s32 func_80229404(void *);
+extern void func_80229404(void *);
 extern void func_80229CE0(void *, void *, s32);
 extern s32 func_8022B640(s32);
 
@@ -851,3 +860,9 @@ void func_8038D9E4(func_8038D9E4_Struct *arg0, s32 arg1) {
     arg0->unkA5 = 0;
 }
 
+
+/* Readonly diagnostics, formerly D_8038DA20.s. */
+const u8 D_8038DA20[0x70] =
+    "\243\303\243\320\243\325(\245\340\245\303\245\257\303\313:\304\276\316\251\267\277)\244\316\260\334\306\260\244\313\244\317\244\244\244\352\244\336\244\271 by kohira\n\000\000\000\000"
+    "\243\303\243\320\243\325(\245\340\245\303\245\257\303\313)\244\316\271\266\267\342\273\327\271\315\263\253\273\317\n\000"
+    "\245\340\245\303\245\257\303\313\244\316\273\327\271\315\245\271\245\306\245\303\245\327\n";

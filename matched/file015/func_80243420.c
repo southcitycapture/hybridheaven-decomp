@@ -14,8 +14,8 @@ typedef struct func_80243420_Arg {
 extern func_80243420_Vec D_80164F40;
 extern u8 D_802523C4[], D_802523D8[], D_802523EC[];
 extern s32 D_8025A280, D_8025A284, D_8025A288;
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8000C3B0(void *);
 extern s32 func_8012C97C(u16, s32);
@@ -23,6 +23,7 @@ extern s32 func_80005670(void *, void *);
 extern void func_801339D0(s32);
 extern u8 func_80243678[];
 
+extern void func_80020718(s32);
 void func_80243420(func_80243420_Arg *arg0, func_80243420_Mid **arg1) {
     func_80243420_Vec sp;
     f32 t;

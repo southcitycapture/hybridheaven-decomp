@@ -9,7 +9,7 @@ typedef struct func_8024E3C0_Struct {
 } func_8024E3C0_Struct;
 
 extern s32 func_80126CC0(void *, void *);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern void func_8024E43C();
 extern void *D_8025A2F0;
 

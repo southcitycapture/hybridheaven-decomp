@@ -8,7 +8,7 @@ typedef struct func_8038D7D4_StructG {
 extern func_8038D7D4_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 void func_8038D668(void *arg0, void *arg1, void *arg2);
 
 

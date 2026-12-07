@@ -2,7 +2,7 @@
 
 
 extern void func_800058DC(s32, void *);
-extern void func_801BF6C4(s32);
+extern s32 func_801BF6C4(s32);
 extern void func_801CC9FC(void);
 extern void func_801CCA44(void);
 extern void func_801CCAB0(void);
@@ -36,7 +36,7 @@ void func_801CC278(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_801BF850(void *arg0, s32 arg1, void *arg2);
+extern s32 func_801BF850(void (**)(), s32, void *);
 extern u8 D_801DAAB0[];
 extern u8 D_801E0BB0[];
 
@@ -70,8 +70,8 @@ extern u8 D_801E0A48[];
 extern u8 D_801E0B38[];
 
 extern void func_800279F0(void *, s32);
-extern void func_801C250C(void *);
-extern void func_801C25B0(void *);
+extern s32 func_801C250C(void *);
+extern s32 func_801C25B0(void *);
 extern u8 D_801BD980[];
 extern u8 D_801BEB00[];
 

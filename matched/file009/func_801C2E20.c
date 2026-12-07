@@ -22,7 +22,7 @@ struct func_801C2E20_StructBBBF0 {
 extern void func_800058DC(void *, void *);
 extern void func_801C2580();
 extern s32 func_80011140(s32, s32, struct func_801C2E20_Struct10, s32);
-extern void func_801C3B48(s32);
+extern s32 func_801C3B48(s32);
 extern s16 func_801FD284(s16, s16, s32, void *);
 extern struct func_801C2E20_Struct10 D_801E0B10;
 

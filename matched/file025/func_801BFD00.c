@@ -11,6 +11,7 @@ extern void func_801BFFAC(void);
 extern s32 D_801D8CE4;
 extern s32 D_801D8CE8;
 
+extern s32 func_801C2090(s32, s32);
 s32 func_801BFD00(void) {
     s32 r;
     s64 t;

@@ -12,7 +12,7 @@ extern struct func_80369094_Struct D_801BC03C;
 extern struct func_80369094_Struct D_801BC3D8;
 s32 func_80010550(void *, s32);
 typedef struct func_80368E58_Struct { s32 a; s32 b; s32 c; } func_80368E58_Struct;
-extern void func_8013A28C(s32, func_80368E58_Struct);
+extern void func_8013A28C(s32, s32, s32, s32);
 typedef struct func_80367C30_Struct {
     u8 pad[0x5C];
     s32 unk5C;
@@ -25,7 +25,7 @@ typedef struct func_80368E58_Obj { u8 pad[0x12]; s16 unk12; } func_80368E58_Obj;
 extern func_80368E58_Struct D_80387258;
 extern func_80368E58_S16 D_80387264;
 extern void func_80224E00(s32, s16, s16);
-extern void func_802256E4(void *, s32, s32);
+extern void *func_802256E4(s32, s32, s32);
 extern void func_8036265C();
 extern void func_800058DC(s32, void *);
 void func_803690F8(s32 arg0, s32 arg1);

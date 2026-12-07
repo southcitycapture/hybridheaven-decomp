@@ -3,7 +3,7 @@
 typedef struct func_801D3060_V { f32 x, y, z; } func_801D3060_V;
 typedef struct func_801D3060_T { u16 h[5]; } func_801D3060_T;
 extern s32 func_8012C6B4(s32);
-extern void func_8013A334(f32 *, s32, void *, u16);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern u16 D_8017BC7C[];
 extern func_801D3060_T D_801E1448;
 func_801D3060_V func_801D3060(void *arg1, s32 arg2) {

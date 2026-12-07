@@ -70,12 +70,12 @@ extern void D_800058DC(void *, void *, s32, void *);
 extern void D_801CE330(void *, s32, f32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 extern void func_80005700();
 extern void func_800058DC(void *arg0, void *arg1);
-extern void func_80006214(void *);
-extern void func_80011198(void *arg0, s32 arg1, void *arg2, s32 arg3);
-extern void func_800113D0(void *arg0, void *arg1);
+extern s32 func_80006214(void *);
+extern void func_80011198(void *, void *);
+extern s32 func_800113D0(s32 *, u16 *);
 extern void func_80020718(s32 arg0);
 extern void func_80127014();
-extern void func_8013A334(void *, s32, s32, u16);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern void func_8013AE20(void *, s32, s32, void *);
 extern void func_8013B808(void *, void *, s32);
 extern void func_801CBE04(void *arg0, void *arg1);
@@ -83,7 +83,7 @@ extern void func_801CBE90(void *, void *);
 extern void func_801CE1C8(void *, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
 extern void func_801CE330(void *, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 extern void func_801DB6B8(void *, s32, s32);
-extern void func_802254F8(void *, s32, s32);
+extern s32 func_802254F8(s32, u16, u8);
 extern void func_80358A40();
 extern void func_80358C2C();
 extern void func_8035908C();
@@ -107,7 +107,7 @@ extern void func_8035A7F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_8035A938();
 extern void func_8035ABAC();
 #define func_8035AFEC func_8035AFEC__decl
-extern void func_8035AFEC();
+extern void *func_8035AFEC(s32, u8);
 extern void func_8035B438();
 extern void func_8035B9AC();
 extern void func_8035BD6C();
@@ -3789,6 +3789,7 @@ typedef struct func_8035C11C_Obj {
 } func_8035C11C_Obj;
 extern void func_8035C230();
 
+extern u16 func_80224F5C(void *, void *);
 void func_8035C11C(func_8035C11C_Obj *arg0, s32 arg1) {
     func_8035C11C_Inner *temp_a3;
     u8 *var_t0;
@@ -3957,7 +3958,6 @@ L3CC:
 
 #undef func_8035A5B0
 
-/* Original readonly objects; named loads retain their original addresses. */
 
 
 
@@ -4055,11 +4055,6 @@ L3CC:
 
 
 
-static const unsigned char rodata_80358820_80389E60[] = {
-    0x64, 0x0A, 0x00, 0x00,
-};
-/* hh-layout-unit file057/80358820 */
-/* hh-placed-function func_80358A80 */
-/* hh-placed-function func_8035A3D8 */
-/* hh-placed-function func_8035A938 */
-/* hh-rodata-layout [640,[[0,0,640]]] */
+/* Readonly diagnostics, formerly D_80389E60.s. */
+const u8 D_80389E60[0x4] =
+    "d\n\000";

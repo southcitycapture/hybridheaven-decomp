@@ -5,8 +5,8 @@ struct func_802438E4_Table {
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_800058DC();
-extern s32 func_8012C6B4();
+extern void func_800058DC(void *, s32);
+extern s32 func_8012C6B4(s32);
 extern s32 func_8012CE9C();
 extern s32 func_80242890();
 
@@ -27,6 +27,8 @@ typedef struct func_80243B88_Struct {
 extern struct func_802438E4_Table D_802484D0;
 extern u8 D_80243C48[];
 
+extern s32 func_80242890();
+extern s32 func_8012CE9C();
 void func_80243B88(func_80243B88_Struct *arg0, s32 arg1) {
     func_80243B88_StructInner *sp2C;
 

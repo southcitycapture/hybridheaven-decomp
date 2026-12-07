@@ -489,7 +489,7 @@ s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3)
 
 
 #define func_80139894 func_80139894__decl167
-void func_80139894(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_80139894(s32, void *, s32, u16);
 
 void func_8013A194(s32 a0, s32 a1, s32 a2) {
     func_80139894(a0, a1, a2, 0x1000);
@@ -662,7 +662,7 @@ func_8013A334_StructVec *func_8013A334(func_8013A334_StructVec *arg0, func_8013A
 #define func_8001EF38 func_8001EF38__func_8013A5E8
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32, s16);
+extern s16 func_8001EF38(f32, f32);
 extern u8 D_800692B0[];
 extern s16 D_801BBE22;
 
@@ -788,7 +788,7 @@ typedef struct func_8013A7D4_Arg0 {
 } func_8013A7D4_Arg0;
 
 extern void func_8000F2B8(s32, s32, s32, s32);
-extern void func_8001DFFC(s32, s32, s32, void *, s32, s32);
+extern void func_8001DFFC(u8, s16, s16, u8 *, ...);
 extern func_8013A7D4_Input D_80089474;
 extern func_8013A7D4_Entry D_801636B0[];
 extern func_8013A7D4_Entry D_801636E6[];
@@ -954,7 +954,7 @@ extern void func_8013A28C();
 #undef func_8013A7D4_Sub2
 
 
-extern void func_80010550(s32, s32);
+extern u16 func_80010550(u32 **, void *);
 #define func_8013A5E8 func_8013A5E8__decl413
 extern void func_8013A5E8(s32, s32);
 

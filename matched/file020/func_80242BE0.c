@@ -37,7 +37,7 @@ typedef struct func_80242BE0_Struct_Holder {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s16 func_8012C6B4(s32);
 extern f32 func_8012FFDC(f32, f32, f32, f32, f32, f32);
 extern s32 func_80150584(void);

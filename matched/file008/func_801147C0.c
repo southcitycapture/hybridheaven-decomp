@@ -13,7 +13,7 @@ extern void func_80006214(void *);
 extern void func_8011A724(s32);
 extern void func_8011AA0C(s32, void (*)(s32, s32), void (*)());
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
+extern void *func_80005E44(s32, void *);
 extern void func_8011A7FC();
 void func_80114980(s32 arg0, s32 arg1);
 void func_801147C0(func_80113148_StructO *arg0, func_801147C0_S1 *arg1) {

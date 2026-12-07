@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4(s32);
 void func_802444B0(u16 temp_a0) {
     s32 size_random;

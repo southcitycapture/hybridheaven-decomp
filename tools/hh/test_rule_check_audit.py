@@ -121,10 +121,37 @@ class VoidDiscard(unittest.TestCase):
     def test_call_and_assignment_are_not(self):
         self.assertNotIn("void-discard", rules("{\n    (void)f(x);\n    (void)(y = g());\n    (void)i++;\n}"))
 
-    def test_data_placement_is_soft(self):
+    def test_debug_string_is_soft_literal_and_symbol_are_hard(self):
+        # 12-07: only a compiled-out debug string is allowed (owner ruling); a lone number or symbol is a trick
         body = "{\n    (void)\"abc\";\n    (void) 0.02f;\n    (void)jtbl_80188048;\n}"
         self.assertNotIn("void-discard", rules(body))
-        self.assertEqual(rules(body, kind='soft').count("void-data"), 3)
+        self.assertEqual(rules(body, kind='soft').count("void-data"), 1)
+        self.assertEqual(rules(body).count("void-literal"), 2)
+
+
+class EmptyDoWhile(unittest.TestCase):
+    def test_empty_is_hard(self):
+        self.assertIn("empty-do-while", rules("{\n    x = 1;\n    do { } while (0);\n    y = 2;\n}"))
+        self.assertIn("empty-do-while", rules("{\n    do {} while (0);\n}"))
+
+    def test_macro_body_is_soft(self):
+        body = "{\n    do { f(); } while (0);\n}"
+        self.assertNotIn("empty-do-while", rules(body))
+        self.assertIn("do-while-0", rules(body, kind='soft'))
+
+    def test_through_a_macro(self):
+        hits = [h[0] for h in RC.function_hits("#define SETUP(i) do { } while (0); g(i);\nvoid func_80000040(void) {\n    SETUP(1);\n}\n",
+                                                "func_80000040") or [] if h[1] == "hard"]
+        self.assertIn("empty-do-while", hits)
+
+
+class TimesZero(unittest.TestCase):
+    def test_times_zero(self):
+        self.assertIn("times-zero", rules("{\n    if (!(mk = mk * 0) && p) f();\n}"))
+        self.assertIn("times-zero", rules("{\n    if (g(a) != (t * 0)) return;\n}"))
+
+    def test_float_and_hex_are_not(self):
+        self.assertNotIn("times-zero", rules("{\n    x = y * 0.5f;\n    z = w * 0x10;\n    v = u * 0.0f;\n}"))
 
     def test_cast_in_expression_is_not_a_statement(self):
         self.assertNotIn("void-discard", rules("{\n    x = (void *)p;\n    f((void)0);\n}"))

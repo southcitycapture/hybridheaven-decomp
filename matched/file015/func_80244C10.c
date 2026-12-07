@@ -22,11 +22,11 @@ typedef struct func_80244C10_StructState {
 } func_80244C10_StructState;
 typedef struct func_80244C10_StructMsg { s32 a, b, c, d; } func_80244C10_StructMsg;
 extern void *func_80005670(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void *func_8000C3B0(void *);
 extern s32 func_80126CC0(void *, void *);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern func_80244C10_StructMsg D_80164F40;
 extern u8 D_8017AD28[], D_80252924[], D_80252938[], D_802529E0[];

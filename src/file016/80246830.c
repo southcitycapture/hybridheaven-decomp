@@ -28,8 +28,8 @@ struct func_80246830_StructCopy {
 };
 
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern struct func_80246830_StructCopy D_80164F40;
 extern s32 D_801BBCCC;

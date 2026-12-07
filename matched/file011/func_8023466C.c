@@ -8,7 +8,7 @@ struct func_8023466C_Struct {
 };
 
 extern void func_80145310(s32, s32, s32);
-extern void func_801453CC(s32, s32, s32, s32, s32, s32, s32);
+extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
 
 void func_8023466C(struct func_8023466C_Struct *arg0, s32 *arg1) {
     s8 var_s0;

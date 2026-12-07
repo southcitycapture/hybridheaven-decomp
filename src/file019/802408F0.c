@@ -48,7 +48,7 @@ typedef struct { u8 pad0[4]; u16 h; u8 pad1[0xDA]; func_802409DC_StructA *a; } f
 extern func_802409DC_Struct D_801BBBF0;
 void func_80240A68(s32 arg0, s32 arg1);
 extern void func_80020718(s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
 void func_802409DC(s32 arg0, s32 arg1) {
     if (96.0f < D_801BBBF0.a->p->v) {
@@ -67,3 +67,12 @@ void func_80240A68(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
+
+/* Readonly diagnostics, formerly D_80242A00.s. */
+const u8 D_80242A00[0x8C] =
+    "door demo kidou jyoutai come %x %x %x\n\000\000"
+    "door demo kidou jyoutai come\n\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\241\343\243\267\241\274\243\262\245\271\245\355\241\274\245\327\244\316\245\271\245\306\241\274\245\270\300\332\302\330\264\306\273\353\241\344\n\000\000\000"
+    "\241\343\245\271\245\355\241\274\245\327\300\332\302\330\241\344\n\000\000";

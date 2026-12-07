@@ -23,7 +23,7 @@ typedef struct func_8024DDA0_Struct {
     u8 pad[0x90];
     u16 unk90;
 } func_8024DDA0_Struct;
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_8024DF34_Struct;
 void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1);
 extern u8 D_802599A8[];

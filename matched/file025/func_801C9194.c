@@ -5,7 +5,7 @@ typedef struct func_801C7BA8_Struct {
 extern func_801C7BA8_Struct D_801E04E0;
 extern void func_800058DC(s32 arg0, void (*arg1)(void));
 extern s32 func_80005E44(s32, void *);
-void func_80006214(s32 arg0);
+extern s32 func_80006214(void *);
 
 typedef struct func_801C9C48_Struct30 {
     u8 pad0[4];

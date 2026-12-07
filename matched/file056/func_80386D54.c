@@ -18,7 +18,7 @@ struct func_80386D54_StructOuter {
 };
 
 extern s32 func_8012C6B4(s32);
-extern void func_80380F94(f32, f32, s32, f32, f32, f32, s32);
+extern s32 func_80380F94(f32, f32, s32, f32, f32, f32, s32);
 
 void func_80386D54(struct func_80386D54_StructArg0 *arg0, struct func_80386D54_StructOuter **arg1)
 {

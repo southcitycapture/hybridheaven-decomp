@@ -2,7 +2,7 @@
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s16 func_8001EF38(f32, f32, s16);
+extern s16 func_8001EF38(f32, f32);
 extern u8 D_800692B0[];
 extern s16 D_801BBE22;
 

@@ -6,7 +6,7 @@ typedef struct func_801293C8_A { u8 pad[0xC]; u16 unkC; } func_801293C8_A;
 typedef struct func_801293C8_Arg { u8 pad[0x5C]; func_801293C8_A *unk5C; } func_801293C8_Arg;
 void func_801293C8(func_801293C8_Arg *arg0, f32 arg1);
 extern s8 func_8012C6B4(s32);
-extern void func_8013A334(s32 *, void *, void *, u16);
+extern void *func_8013A334(void *, void *, void *, u16);
 
 
 typedef struct func_80129554_StructRender {

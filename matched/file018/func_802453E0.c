@@ -10,7 +10,7 @@ typedef struct func_80246E60_StructGlobal {
     s32 unk8;
 } func_80246E60_StructGlobal;
 extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
-extern void func_8013A334(f32 *, s32, s32, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 
 
 typedef struct func_802453E0_StructInner {

@@ -2,7 +2,7 @@
 typedef struct func_801C2DB8_V { s32 a, b, c, d; } func_801C2DB8_V;
 extern func_801C2DB8_V D_80164F40;
 extern void func_800058DC(s32, void *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern s32 func_8000C3B0(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012D918(s32, s32, s32, u8, s32);
@@ -73,6 +73,7 @@ extern u8 D_801CC8D8[];
 #define D_801CF288 0.0700000003f
 #define D_801CF28C 0.009999999776f
 
+extern void *func_80005E44(s32, void *);
 void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
     func_801C2DB8_V sp28;
 

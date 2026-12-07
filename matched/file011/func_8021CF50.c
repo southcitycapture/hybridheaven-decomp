@@ -25,7 +25,7 @@ extern void func_8021D264();
 
 extern void func_80020744(s32);
 void func_801FA1C4();
-void func_80231D84(f32, f32, s32, s16, s32);
+extern u8 func_80231D84(f32, f32, s32, s16, u8);
 void func_80232278();
 void func_802322E8();
 void func_8037865C();

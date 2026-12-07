@@ -96,7 +96,7 @@ typedef struct func_802431C4_Struct {
     s16 unkA0;
 } func_802431C4_Struct;
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_801475C8(f32 *);
+extern s32 func_801475C8(void *);
 void func_802431C4(func_802431C4_Struct *arg0, s32 arg1) {
     func_802431C4_StructP *sp44;
     func_802431C4_Vec d;

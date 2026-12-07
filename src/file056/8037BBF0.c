@@ -14,8 +14,8 @@ extern func_8037BBF0_Struct D_80388B1C[];
 extern f32 D_8038A940;
 extern f32 D_8038A948;
 
-extern u16 D_801CBBF0[];
-#define G_ID (((u16 *)((u8 *)D_801CBBF0 - 0x10000))[2])
+extern u16 D_801BBBF0__func_8037BBF0[];
+#define G_ID (D_801BBBF0__func_8037BBF0[2])
 
 s32 func_8037BBF0(f32 arg0, f32 arg1, u8 arg2) {
     u8 i;
@@ -51,7 +51,13 @@ s32 func_8037BBF0(f32 arg0, f32 arg1, u8 arg2) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file056/8037BBF0/D_80389810.s")
+/* Readonly diagnostics, formerly D_80389810.s. */
+const u8 D_80389810[0x44] =
+    "\245\310\245\351\245\326\245\353\310\257\300\270\241\252\241\252\n\000\000\000"
+    "hasigo %d\n\000\000"
+    "\312\344\264\260\303\346 \000"
+    "\266\257\300\251\275\252\316\273\241\252\n\000"
+    "DEMO210 OK!\n\000\000\000";
 
 #define func_8037BBF0 func_8037BBF0__func_8037BE10
 #define func_8037C8F8 func_8037C8F8__func_8037BE10
@@ -128,7 +134,7 @@ extern void func_8037C8F8(void *, s32, void *, s32);
 extern s32 func_801C5A1C(f32,f32,f32,f32,f32,f32);
 extern s32 func_801F11C0(f32,f32,f32,f32,s16);
 extern void func_801E4F60(s32);
-extern void func_80011140(s32,void *,func_8037D1DC_Arg,s32);
+extern u16 func_80011140(s32, s32, func_8037D1DC_Arg, s32);
 extern void func_801BF1A0(s32);
 extern void func_801EBCC4(void *,s32,void *,u8);
 extern void func_801ED2D4(void *,s32,void *,u8);
@@ -171,7 +177,7 @@ typedef struct {
     s32 unk8;
 } func_8037C8F8_StructArg;
 extern func_8037C8F8_StructArg D_80216B90;
-extern void func_80011140(s32, void *, func_8037C8F8_StructArg, s32);
+extern u16 func_80011140(s32, s32, func_8037C8F8_StructArg, s32);
 s32 func_8037BBF0(f32 arg0, f32 arg1, u8 arg2);
 void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3);
 typedef struct {
@@ -508,9 +514,9 @@ extern func_8037C8F8_StructArg D_80216B90;
 extern func_8037C8F8_StructGlob D_801BBBF0;
 extern f32 D_80388A74;
 extern s32 D_80010550(s32, void *);
-extern void func_80010550(s32, void *);
-extern void func_8013A28C(s32, func_8037C8F8_StructArg);
-extern void func_80011140(s32, void *, func_8037C8F8_StructArg, s32);
+extern u16 func_80010550(u32 **, void *);
+extern void func_8013A28C(s32, s32, s32, s32);
+extern u16 func_80011140(s32, s32, func_8037C8F8_StructArg, s32);
 
 #undef ACT
 #undef D_801BBBF0
@@ -567,7 +573,7 @@ typedef struct {
     s32 unk8;
 } func_8037C8F8_StructArg;
 extern func_8037C8F8_StructArg D_80216B90;
-extern void func_80011140(s32, void *, func_8037C8F8_StructArg, s32);
+extern u16 func_80011140(s32, s32, func_8037C8F8_StructArg, s32);
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -900,15 +906,16 @@ void func_8037CFE8(s32 arg0, s32 arg1) {
 #undef func_8037D1DC_E8S
 #undef func_8037D1DC_Glob
 
-/* hh-block asm/nonmatchings/file056/8037BBF0/_ro_func_8037D0F8.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file056/8037BBF0/func_8037D0F8.s","D_80389854"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file056/8037BBF0/_ro_func_8037D0F8.s")
+/* Readonly diagnostics, formerly _ro_func_8037D0F8.s. */
+const u8 D_80389854[0x40] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/player/player_demo.c\000";
 
 #define func_8037D1DC func_8037D1DC__func_8037D0F8
 
 extern void func_80020718(s32);
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801FBB30(void);
-extern u8 D_80389854[];
+extern const u8 D_80389854[];
 
 extern void func_8037D1DC();
 

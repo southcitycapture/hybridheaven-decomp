@@ -151,8 +151,8 @@ extern void *func_801BF6B0(s32 arg0);
 extern void D_801CCF48(s32, s32);
 extern void D_8038BD88(f32, f32, s32);
 extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_801BF628(s32 arg0, s32 *arg1);
 extern void func_801C2420(s32 arg0, void *arg1);
@@ -1399,7 +1399,7 @@ s32 func_801E3BA4(s32 arg0, s32 arg1) {
 
 
 
-extern void func_80005670(void *a0, void *a1);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CEDBC(s32 a0);
 extern void func_801CEDC8(s32 a0);
 extern void func_801D11AC(s32 a0);
@@ -5035,7 +5035,6 @@ s32 func_801E9630(s32 arg0, s32 arg1) {
 }
 
 
-/* Original readonly objects; named loads retain their original addresses. */
 
 
 
@@ -5055,9 +5054,9 @@ s32 func_801E9630(s32 arg0, s32 arg1) {
 
 
 
-static const unsigned char rodata_801E1BF0[] = {
-    0x20, 0x66, 0x61, 0x6C, 0x73, 0x65, 0x2E, 0x0A, 0x00, 0x00, 0x00, 0x00,
-};
+/* Readonly diagnostics, formerly D_801EB830.s. */
+const u8 D_801EB830[0xC] =
+    " false.\n\000\000\000";
 /* hh-owned-pool func_801E1C38 801EB83C 801EB85C */
 /* hh-owned-pool func_801E1D08 801EB85C 801EB874 */
 /* hh-owned-pool func_801E1E8C 801EB874 801EB884 */

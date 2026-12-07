@@ -2,7 +2,7 @@
 typedef struct func_8037B4E4_V { s32 a; s32 b; s32 c; } func_8037B4E4_V;
 typedef struct func_8037B4E4_S { u8 pad[0x1C]; s32 unk1C; u8 pad2[2]; u16 unk22; } func_8037B4E4_S;
 typedef struct func_8037B4E4_O { u8 pad[0x2C]; s32 unk2C; u8 pad2[0x2C]; func_8037B4E4_S *unk5C; } func_8037B4E4_O;
-extern void func_80011140(s32, void *, func_8037B4E4_V, s32);
+extern u16 func_80011140(s32, s32, func_8037B4E4_V, s32);
 extern func_8037B4E4_V D_80388A44;
 extern func_8037B4E4_V D_80388A38;
 extern s16 D_80216BF8;

@@ -10,7 +10,7 @@ void func_8024D2A4(void *arg0, void *arg1);
 struct func_8024D2A4_Arg;
 
 extern s32 func_80126CC0(void *, void *);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern void func_8024D898();
 
 void func_8024D230(struct func_8024D2A4_Arg *arg0, s32 arg1) {
@@ -72,7 +72,9 @@ void func_8024D2A4(void *arg0, void *arg1) {
 }
 #undef func_8024D384
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/8024D230/D_80259830.s")
+/* Readonly diagnostics, formerly D_80259830.s. */
+const u8 D_80259830[0x20] =
+    "\245\250\245\352\245\242\243\263\241\335\243\270\245\261\245\323\245\363\304\251\310\257\243\265\245\307\245\342\n\000\000";
 
 #define func_8024D424 func_8024D424__func_8024D384
 
@@ -110,9 +112,11 @@ void func_8024D384(s32 arg0, s32 arg1) {
 }
 #undef func_8024D424
 
-/* hh-block asm/nonmatchings/file015/8024D230/_ro_func_8024D424.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file015/8024D230/func_8024D424.s","D_80259850"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/8024D230/_ro_func_8024D424.s")
+/* Readonly diagnostics, formerly _ro_func_8024D424.s. */
+const u8 D_80259850[0x40] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 
+#define D_801BBBF0 D_801BBBF0__func_8024D424
 #define func_801C2F0C func_801C2F0C__func_8024D424
 #define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024D424
 #define func_8024D2A4_Top func_8024D2A4_Top__func_8024D424
@@ -127,7 +131,8 @@ struct func_8024D2A4_Top {
     u8 pad[0xDC];
     struct func_8024D2A4_Sub *unkDC;
 };
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern struct func_8024D2A4_Top D_801BBBF0;
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void func_8024D564(void *arg0, void *arg1);
 
 extern s32 func_801C2F0C(s32, void *);
@@ -150,7 +155,7 @@ typedef struct func_8024D424_Struct2 {
     f32 unk1FC;
 } func_8024D424_Struct2;
 extern s32 func_801C3044(void);
-extern u8 D_80259850[];
+extern const u8 D_80259850[];
 
 void func_8024D424(void *arg0, s32 arg1) {
     func_8024D424_Struct sp50;
@@ -178,6 +183,7 @@ void func_8024D424(void *arg0, s32 arg1) {
         func_800058DC(arg0, func_8024D564);
     }
 }
+#undef D_801BBBF0
 #undef func_801C2F0C
 #undef func_8024D2A4_Sub
 #undef func_8024D2A4_Top
@@ -206,9 +212,14 @@ void func_8024D564(void *arg0, void *arg1) {
 }
 #undef func_8024D5DC
 
-/* hh-block asm/nonmatchings/file015/8024D230/_ro_func_8024D5DC.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file015/8024D230/func_8024D5DC.s","D_80259890"],[".rodata","asm/nonmatchings/file015/8024D230/func_8024D5DC.s","D_802598D0"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/8024D230/_ro_func_8024D5DC.s")
+/* Readonly diagnostics, formerly _ro_func_8024D5DC.s. */
+const u8 D_80259890[0x40] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
+const u8 D_802598D0[0x58] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000\000"
+    "\245\261\245\323\245\363\245\321\245\351\245\341\241\274\245\277\245\273\245\303\245\310\n";
 
+#define D_801BBBF0 D_801BBBF0__func_8024D5DC
 #define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024D5DC
 #define func_8024D2A4_Top func_8024D2A4_Top__func_8024D5DC
 #define func_8024D898 func_8024D898__func_8024D5DC
@@ -222,10 +233,11 @@ struct func_8024D2A4_Top {
     u8 pad[0xDC];
     struct func_8024D2A4_Sub *unkDC;
 };
+extern struct func_8024D2A4_Top D_801BBBF0;
 extern void func_8024D898();
 
-extern u8 D_80259890[];
-extern u8 D_802598D0[];
+extern const u8 D_80259890[];
+extern const u8 D_802598D0[];
 
 extern void func_801FBB20();
 struct func_8024D5DC_Struct_P { u8 pad[0x2C]; struct func_8024D5DC_Struct_T *unk2C; };
@@ -253,6 +265,7 @@ void func_8024D5DC(void *arg0, s32 arg1) {
         func_800058DC(arg0, func_8024D898);
     }
 }
+#undef D_801BBBF0
 #undef func_8024D2A4_Sub
 #undef func_8024D2A4_Top
 #undef func_8024D898
@@ -293,8 +306,8 @@ struct func_8024D8A4_Top {
     struct func_8024D8A4_Sub *unk30;
 };
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 func_8015105C(s32);
 struct func_8024D8A4_Words {
@@ -334,12 +347,12 @@ void func_8024D8A4(s32 arg0, struct func_8024D8A4_Top **arg1) {
 
 #define func_8024DA8C func_8024DA8C__func_8024DA04
 /* context.h declaration lines this function uses, needed before the file's own declarations. */
-extern void func_8015115C(s32, void *);
+extern s32 func_8015115C(void *, void *);
 extern void func_801512CC(s32, s32, s32, s32);
 extern void func_8024DA8C();
 
 extern s32 func_801517CC(s32);
-extern void func_80151430(s32, s32);
+extern s32 func_80151430(void *, u16);
 extern u8 D_80254208[];
 
 void func_8024DA04(void *arg0, s32 arg1) {
@@ -353,13 +366,14 @@ void func_8024DA04(void *arg0, s32 arg1) {
 }
 #undef func_8024DA8C
 
+#define func_8024DB10 func_8024DB10__func_8024DA8C
 
 struct func_8024DA8C_Struct {
     u8 pad[0x90];
     s16 unk90;
 };
 
-extern void func_801511C4(s32, void *, s32);
+extern s32 func_801511C4(void *, void *, u16);
 extern void func_8024DB10();
 extern u8 D_80254214[];
 
@@ -372,30 +386,20 @@ void func_8024DA8C(struct func_8024DA8C_Struct *arg0, s32 arg1) {
         func_800058DC(arg0, func_8024DB10);
     }
 }
+#undef func_8024DB10
 
-#undef G
-/* hh-block asm/nonmatchings/file015/8024D230/_ro_named_func_8024DB10.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file015/8024D230/func_8024DB10.s","D_80259928"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/8024D230/_ro_named_func_8024DB10.s")
+/* Readonly diagnostics, formerly _ro_func_8024DB10.s. */
+const u8 D_80259928[0x80] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000\000"
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 
 #define D_801BBBF0 D_801BBBF0__func_8024DB10
-#define D_80254220 D_80254220__func_8024DB10
-#define D_8025422C D_8025422C__func_8024DB10
-#define D_80254238 D_80254238__func_8024DB10
-#define D_802542F0 D_802542F0__func_8024DB10
-#define D_8025438C D_8025438C__func_8024DB10
-#define D_80254470 D_80254470__func_8024DB10
-#define D_802544D4 D_802544D4__func_8024DB10
-#define D_802545D4 D_802545D4__func_8024DB10
-#define D_80259928 D_80259928__func_8024DB10
-#define func_80017990 func_80017990__func_8024DB10
-#define func_80151790 func_80151790__func_8024DB10
 #define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024DB10
 #define func_8024D2A4_Top func_8024D2A4_Top__func_8024DB10
 #define func_8024D5DC_Struct_G func_8024D5DC_Struct_G__func_8024DB10
 #define func_8024D5DC_Struct_P func_8024D5DC_Struct_P__func_8024DB10
 #define func_8024D5DC_Struct_T func_8024D5DC_Struct_T__func_8024DB10
 #define func_8024DFA4 func_8024DFA4__func_8024DB10
-#define G (*(struct func_8024D5DC_Struct_G *)&D_801BBBF0)
 extern u8 D_8025422C[];
 extern u8 D_802545D4[];
 struct func_8024D2A4_Sub {
@@ -433,7 +437,7 @@ extern u8 D_802542F0[];
 extern u8 D_8025438C[];
 extern u8 D_80254470[];
 extern u8 D_802544D4[];
-extern u8 D_80259928[];
+extern const u8 D_80259928[];
 
 void func_8024DB10(func_8024DB10_Struct *arg0, s32 arg1) {
     if (func_80151790(D_8025A2E4) == 0 && func_800178E8() != 0) {
@@ -473,29 +477,15 @@ void func_8024DB10(func_8024DB10_Struct *arg0, s32 arg1) {
         }
     }
 }
-#undef G
 #undef D_801BBBF0
-#undef D_80254220
-#undef D_8025422C
-#undef D_80254238
-#undef D_802542F0
-#undef D_8025438C
-#undef D_80254470
-#undef D_802544D4
-#undef D_802545D4
-#undef D_80259928
-#undef func_80017990
-#undef func_80151790
 #undef func_8024D2A4_Sub
 #undef func_8024D2A4_Top
 #undef func_8024D5DC_Struct_G
 #undef func_8024D5DC_Struct_P
 #undef func_8024D5DC_Struct_T
 #undef func_8024DFA4
-#define G (*(struct func_8024D5DC_Struct_G *)&D_801BBBF0)
 
-void func_8024DD1C(void) {
-}
+void func_8024DD1C(void) {}
 
 #define func_8024DDA0 func_8024DDA0__func_8024DD24
 
@@ -528,27 +518,14 @@ void func_8024DD24(func_8024DD24_Struct *arg0, s32 arg1)
 }
 #undef func_8024DDA0
 
-/* hh-block asm/nonmatchings/file015/8024D230/_ro_func_8024DDA0.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file015/8024D230/func_8024DDA0.s","D_802599A8"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/8024D230/_ro_func_8024DDA0.s")
+/* Readonly diagnostics, formerly _ro_func_8024DDA0.s. */
+const u8 D_802599A8[0x40] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 
+#define D_801BBBF0 D_801BBBF0__func_8024DDA0
+#define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024DDA0
+#define func_8024D2A4_Top func_8024D2A4_Top__func_8024DDA0
 #define func_8024DF34 func_8024DF34__func_8024DDA0
-
-typedef struct func_8024DDA0_Struct {
-    u8 pad[0x90];
-    u16 unk90;
-} func_8024DDA0_Struct;
-
-struct func_8024DF34_Struct;
-void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1);
-extern u8 D_802599A8[];
-
-#undef func_8024DF34
-#define D_801BBBF0 D_801BBBF0__func_8024DDA0_56d0c8f2
-#define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024DDA0_56d0c8f2
-#define func_8024D2A4_Top func_8024D2A4_Top__func_8024DDA0_56d0c8f2
-#define func_8024DDA0_Struct func_8024DDA0_Struct__func_8024DDA0_56d0c8f2
-#define func_8024DF34 func_8024DF34__func_8024DDA0_56d0c8f2
-#define func_8024DF34_Struct func_8024DF34_Struct__func_8024DDA0_56d0c8f2
 struct func_8024D2A4_Sub {
     u8 pad[0x40];
     f32 unk40;
@@ -572,6 +549,7 @@ typedef struct func_8024DDA0_Struct {
 } func_8024DDA0_Struct;
 struct func_8024DF34_Struct;
 void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1);
+extern const u8 D_802599A8[];
 
 void func_8024DDA0(func_8024DDA0_Struct *arg0, s32 arg1) {
     u8 *b;
@@ -605,12 +583,9 @@ void func_8024DDA0(func_8024DDA0_Struct *arg0, s32 arg1) {
 #undef D_801BBBF0
 #undef func_8024D2A4_Sub
 #undef func_8024D2A4_Top
-#undef func_8024DDA0_Struct
-#undef func_8024DF34
-#undef func_8024DF34_Struct
-#define func_8024DF34 func_8024DF34__func_8024DDA0
 #undef func_8024DF34
 
+#define func_8024DF34_Struct func_8024DF34_Struct__func_8024DF34
 #define func_8024DFA4 func_8024DFA4__func_8024DF34
 
 struct func_8024DF34_Struct {
@@ -619,8 +594,6 @@ struct func_8024DF34_Struct {
 };
 
 extern void func_8024DFA4();
-extern u8 D_802545D4[];
-extern u8 D_8025422C[];
 
 void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1) {
     if (arg0->unk90++ >= 0x1C) {
@@ -630,11 +603,16 @@ void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1) {
         func_800058DC(arg0, func_8024DFA4);
     }
 }
+#undef func_8024DF34_Struct
 #undef func_8024DFA4
 
-/* hh-block asm/nonmatchings/file015/8024D230/_ro_func_8024DFA4.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file015/8024D230/func_8024DFA4.s","D_802599E8"],[".rodata","asm/nonmatchings/file015/8024D230/func_8024DFA4.s","D_80259A28"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/8024D230/_ro_func_8024DFA4.s")
+/* Readonly diagnostics, formerly _ro_func_8024DFA4.s. */
+const u8 D_802599E8[0x40] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
+const u8 D_80259A28[0x40] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08provdemo2.c\000\000\000";
 
+#define D_801BBBF0 D_801BBBF0__func_8024DFA4
 #define func_8024D2A4_Sub func_8024D2A4_Sub__func_8024DFA4
 #define func_8024D2A4_Top func_8024D2A4_Top__func_8024DFA4
 #define func_8024E2BC func_8024E2BC__func_8024DFA4
@@ -648,8 +626,8 @@ struct func_8024D2A4_Top {
     u8 pad[0xDC];
     struct func_8024D2A4_Sub *unkDC;
 };
+extern struct func_8024D2A4_Top D_801BBBF0;
 extern u8 D_80254250[];
-extern s32 func_80151790(s32);
 typedef struct func_8024E2BC_Struct {
     u8 pad[0x90];
     s16 unk90;
@@ -665,7 +643,6 @@ struct func_8024DFA4_StructCamera {
     u8 pad[0x1E8];
     f32 x, y, z, a, b, c;
 };
-extern void func_80017990(void *);
 extern u8 D_802546C4[];
 extern u8 D_80254760[];
 extern u8 D_802547D4[];
@@ -673,9 +650,8 @@ extern u8 D_80254864[];
 extern u8 D_80254940[];
 extern u8 D_802549F0[];
 extern u8 D_80254244[];
-extern u8 D_80254238[];
-extern u8 D_802599E8[];
-extern u8 D_80259A28[];
+extern const u8 D_802599E8[];
+extern const u8 D_80259A28[];
 
 void func_8024DFA4(struct func_8024DFA4_StructArg *arg0, s32 arg1)
 {
@@ -738,6 +714,7 @@ void func_8024DFA4(struct func_8024DFA4_StructArg *arg0, s32 arg1)
         break;
     }
 }
+#undef D_801BBBF0
 #undef func_8024D2A4_Sub
 #undef func_8024D2A4_Top
 #undef func_8024E2BC
@@ -751,7 +728,7 @@ typedef struct func_8024E2BC_Struct {
 } func_8024E2BC_Struct;
 
 extern void func_8024E324();
-extern void func_801514B0(s32, s32);
+extern s32 func_801514B0(void *, s16);
 
 void func_8024E2BC(func_8024E2BC_Struct *arg0, s32 arg1) {
     func_801514B0(D_8025A2E4, 0x71);

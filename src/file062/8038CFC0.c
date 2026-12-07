@@ -111,7 +111,7 @@ typedef struct {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_80228C20(void *, void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
@@ -210,7 +210,7 @@ typedef struct {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_80228C20(void *, void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
@@ -598,7 +598,7 @@ struct func_8038D784_StructB {
 extern u8 D_801BBBF0[];
 extern f64 D_8038DB88;
 extern void func_8022B3E0();
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58(void *, void *);
 
 #undef D_801BBBF0
 #undef D_8038D784
@@ -807,11 +807,10 @@ void func_8038DA40(struct func_8038DA40_StructA *arg0, struct func_8038DA40_Stru
 }
 
 
-/* Original readonly objects; named loads retain their original addresses. */
 
-static const unsigned char rodata_8038CFC0[] = {
-    0xA5, 0xD7, 0x25, 0x64, 0x0A, 0x00, 0x00, 0x00,
-};
+/* Readonly diagnostics, formerly D_8038DB70.s. */
+const u8 D_8038DB70[0x8] =
+    "\245\327%d\n\000\000";
 /* hh-owned-pool func_8038CFFC 8038DB78 8038DB80 */
 /* hh-owned-pool func_8038D5C4 8038DB80 8038DB88 */
 /* hh-owned-pool func_8038D784 8038DB88 8038DB90 */

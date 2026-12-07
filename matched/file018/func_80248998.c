@@ -2,10 +2,10 @@
 
 
 
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80005F6C(void *, void *);
 extern s32 func_80006214(void *);
-extern s32 func_800062F8(void *, s32);
+extern void func_800062F8(void *, s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012CF8C(void *, s32, s32, s32);
 extern u8 D_80164F40[];

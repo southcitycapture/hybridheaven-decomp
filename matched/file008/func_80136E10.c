@@ -30,9 +30,9 @@ struct func_80136E10_Struct1 {
     struct func_80136E10_Struct2 *unk30;
 };
 
-extern s32 func_800058DC(void *, void *);
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void func_800058DC(void *, s32);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_800062F8(void *, u32);
 extern void func_8012636C(void *, s32);
 extern void func_8012C784(void *, s32, u32);

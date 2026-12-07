@@ -8,6 +8,7 @@ typedef struct func_80015A64_Struct {
 } func_80015A64_Struct;
 
 /* GGA: picReadPalette */
+extern s32 func_80016D50(s32);
 void func_80015A64(s32 arg0, func_80015A64_Struct *arg1) {
     s32 r;
     s32 g;

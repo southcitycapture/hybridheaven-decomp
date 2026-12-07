@@ -13,7 +13,7 @@ struct func_801FAAB8_Struct {
     s16 unk92;
 };
 extern f32 func_8001EAD0(s16);
-extern void func_801453CC(void *, s32, s32, s32, s32, s32, s32);
+extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
 struct func_801FAAB8_StructSub {
     u8 pad[0x1C];
     f32 unk1C;

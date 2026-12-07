@@ -76,8 +76,8 @@ typedef struct func_8038CFF4_StructO {
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern f32 func_8001EAD0(s16, s16);
-extern f32 func_8001EB64(s16, s16);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
 extern u8 func_8022559C(s32, void *);

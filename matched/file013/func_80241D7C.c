@@ -26,9 +26,9 @@ typedef struct func_80241D7C_Struct_Arg0 {
     f32 unk90;
     s16 unk94;
 } func_80241D7C_Struct_Arg0;
-extern void func_800179B0(void *);
+extern void func_800179B0(s32);
 extern u8 D_802456C0[];
-extern void func_80241E64(void);
+extern void func_80241E64(void *, void *);
 
 void func_80241D7C(func_80241D7C_Struct_Arg0 *arg0, func_80241D7C_Struct_Arg1 *arg1)
 {

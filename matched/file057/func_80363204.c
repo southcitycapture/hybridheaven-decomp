@@ -18,6 +18,8 @@ typedef struct func_80363204_Entry {
     u8 unk392;
 } func_80363204_Entry;
 
+extern s32 func_802233B0(s32, s32);
+extern void func_8022397C(void *);
 void func_80363204(void *arg0, s32 arg1) {
     s32 sp1C;
     func_80363204_Entry *var_v1;

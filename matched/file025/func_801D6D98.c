@@ -7,7 +7,7 @@ struct func_801D6D98_StructQ { u8 pad[0x76]; u8 u76; };
 struct func_801D6D98_StructR { u8 pad[4]; struct func_801D6D98_StructS *u4; };
 struct func_801D6D98_StructS { u8 pad[0x2C]; struct func_801D6D98_StructP *u2C; };
 struct func_801D6D98_StructT { u8 pad[0x5C]; struct func_801D6D98_StructQ *u5C; };
-void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_801CC540();
 extern s32 func_80010550(void *, void *);
 extern s32 func_80011140(void *, void *, struct func_801D6D98_StructB, u32);

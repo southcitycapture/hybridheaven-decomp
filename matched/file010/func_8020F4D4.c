@@ -51,7 +51,7 @@ typedef struct {
 } func_8020FB98_Struct;
 extern s32 func_801FD68C(func_8020FB98_Struct *);
 extern f32 func_801FD780(u8);
-extern void func_801FDB3C(s32);
+extern s32 func_801FDB3C(s32);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;

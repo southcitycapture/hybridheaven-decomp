@@ -13,6 +13,7 @@ typedef struct func_801C18CC_StructOut {
     s32 w;
 } func_801C18CC_StructOut;
 
+extern s32 func_801C1CF0(s32, s32, s32);
 s32 func_801C18CC(s32 arg0, func_801C18CC_StructInput *arg1) {
     s32 i;
 

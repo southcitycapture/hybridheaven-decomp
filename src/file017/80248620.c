@@ -15,11 +15,11 @@ extern const u8 D_8025CAF0[];
 #define func_80248E64 func_80248E64__decl
 extern u8 func_80248E64[];
 extern void func_800058DC(void *, void *);
-extern void func_80005E44();
-extern void func_80006214();
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_80020718(s32);
 extern void func_800208C4(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80126EAC();
 extern void func_8012C89C();
 extern void func_801339D0();

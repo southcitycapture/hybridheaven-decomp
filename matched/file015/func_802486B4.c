@@ -21,7 +21,7 @@ struct func_802486B4_Arg {
     u8 pad2[0xC];
     u16 unk3C;
 };
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_802487F8_Arg;
 void func_802487F8(struct func_802487F8_Arg *arg0, s32 arg1);
 extern void func_800058DC(void *, void *);
@@ -33,6 +33,7 @@ extern struct func_8024A434_StructBBF0 D_801BBBF0;
 extern u8 D_80253044[];
 extern u8 D_80258D80[];
 
+extern void *func_80005670(void *, s32 *);
 void func_802486B4(struct func_802486B4_Arg *arg0, s32 arg1) {
     struct func_802486B4_Node *n;
     struct func_802486B4_Struct *g;

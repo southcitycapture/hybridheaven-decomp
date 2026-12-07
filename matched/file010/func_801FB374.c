@@ -11,9 +11,9 @@ struct func_801FB374_Arg1 {
 };
 
 extern s32 func_80126A0C(void *, s32, s32);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern void func_80145310(s32, s32, s32);
-extern void func_80146208(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern void func_801FB488();
 
 void func_801FB374(struct func_801FB374_Struct *arg0, struct func_801FB374_Arg1 *arg1) {

@@ -17,7 +17,7 @@ typedef struct func_8000E748_Struct {
     u16 unk6;
     f32 unk8;
 } func_8000E748_Struct;
-f32 func_8000E748(func_8000E748_Struct *arg0, f32 *arg1, f32 *arg2, s16 *arg3, u16 *arg4);
+extern f32 func_8000E748(void *, f32 *, f32 *, s16 *, u16 *);
 
 
 extern u8 D_800631ED;

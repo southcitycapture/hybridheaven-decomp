@@ -8,7 +8,7 @@ extern f32 D_802481B8;
 extern f32 D_802481BC;
 extern f32 D_802481C0;
 extern f32 D_802481C4;
-extern void func_80241974(void);
+extern void func_80241974(void *, s32);
 
 void func_80241844(struct func_802410C8_Struct *arg0, s32 arg1)
 {

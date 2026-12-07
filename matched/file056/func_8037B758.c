@@ -6,9 +6,9 @@ typedef struct func_8037BAEC_StructBBBF0 {
 extern func_8037BAEC_StructBBBF0 D_801BBBF0;
 extern s8 D_8038A93C;
 void func_800058DC(void *, void *);
-s32 func_80010550(s32, s32, s32);
+extern s32 func_80010550(u32 **, void *);
 void func_80020744(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8037B86C();
 
 

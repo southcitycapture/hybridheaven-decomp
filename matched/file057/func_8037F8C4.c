@@ -24,7 +24,7 @@ void func_8037FEE4(struct func_8037FEE4_Struct *arg0, s32 arg1);
 void func_8037F8C4(struct func_8037F8C4_Struct *arg0, s32 *arg1) {
     s8 sp67;
     s32 a, b, c, d;
-    extern void func_8001B204();
+    extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 
     sp67 = 0;
     if (*(u16 *)(D_801BBC8E + 0xA) & 0x200) {

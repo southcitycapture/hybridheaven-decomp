@@ -82,11 +82,11 @@ extern u8 D_80252919;
 extern s8 D_8025291A;
 extern s8 D_8025291B;
 extern s8 D_8025291C;
-extern void func_80005E44(s32, func_8024569C_StructConfig *);
+extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(s32);
 extern u32 func_8000C3B0(func_8024569C_StructNode *);
 extern void func_8012C784(s32, s32, u8);
-extern void func_80245B04();
+extern void func_80245B04(s32, void *);
 extern void func_800058DC(s32, void (*)(void));
 
 void func_8024569C(s32 arg0, func_8024569C_StructNode **arg1) {

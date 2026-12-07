@@ -4,7 +4,7 @@ extern void func_800058DC();
 extern s8 D_8023E3A4;
 extern u8 D_80240828[];
 extern void (*D_80216D10[])(void *, s32);
-extern void func_8001B204(s32, s16, s16, void *, s32, s32, s32);
+extern s32 func_8001B204(s32, s16, s16, void *, ...);
 extern void func_80234ED4(void *arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4);
 typedef struct func_802380EC_Part {
     u8 pad0[4];

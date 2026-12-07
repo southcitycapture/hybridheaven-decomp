@@ -44,7 +44,7 @@ typedef struct {
     u8 unk434;
 } func_802455D8_State;
 
-extern void func_8013A334(f32 *, s32, void *, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern void func_801178E4(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);

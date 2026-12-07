@@ -72,8 +72,8 @@ typedef struct func_80253C20_Ctx {
 
 extern s32 func_80126CC0(void *, void *);
 extern void func_80126EAC();
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012CF8C(void *, void *, s32, s32);

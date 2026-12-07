@@ -21,7 +21,7 @@ typedef struct func_80237004_Struct {
     u8 unkA8;
     u8 unkA9;
 } func_80237004_Struct;
-extern void func_8023448C(func_80237004_Struct *, s32 *, s32, s16, s32, s32, s32);
+extern s32 func_8023448C(void *, s32 *, u8, s16, s16, u8, u8);
 s32 func_802345B0(s32 arg0, s32 *arg1, u8 arg2, s16 arg3, s16 arg4, u8 arg5);
 typedef struct func_80235B40_Struct {
     u8 pad[0xA4];
@@ -88,7 +88,7 @@ typedef struct func_80238484_Node {
     u8 unk22;
 } func_80238484_Node;
 extern void func_80002364(s32, s32, s32, u8);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern void func_80376B2C(void *);
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];

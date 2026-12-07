@@ -129,7 +129,7 @@ typedef struct func_8035C638_V1 {
     u8 unk392;
 } func_8035C638_V1;
 #define G8 ((func_8035C638_Globals *)D_801BBBF0)
-extern s32 func_8001EF38(f32, f32, void *);
+extern s16 func_8001EF38(f32, f32);
 extern void func_803671A0(void *, void *, func_8035C638_Copy, s32);
 extern u8 D_801BCC25[];
 #define func_8035C638 func_8035C638__decl134
@@ -313,6 +313,7 @@ typedef struct func_8035C7E8_Entry {
 
 extern void func_8036445C(s32, s32, u8, s32);
 
+extern s32 func_8035A434(void *);
 void func_8035C7E8(s32 arg0, s32 arg1) {
     func_8035C7E8_Entry *var_a1;
     func_8035C7E8_Obj *var_v1;
@@ -408,7 +409,7 @@ void func_8035C910(func_8035C910_Struct *arg0)
 
 #define func_8035C9D0 func_8035C9D0__func_8035C98C
 
-extern void func_80011198(void *arg0, s32 arg1, void *arg2, s32 arg3);
+extern void func_80011198(void *, void *);
 extern void func_8035C9D0();
 
 #undef func_8035C9D0
@@ -701,12 +702,14 @@ extern void func_8022310C(void *arg0, s32 arg1);
 extern s32 func_80010550(s32, s32);
 extern s32 func_80232008(void *);
 extern void func_802264D0(void *, s32);
-extern void func_802254F8(void *, s32, s32);
+extern s32 func_802254F8(s32, u16, u8);
 extern void func_803711E8(void *, s32, s32);
 extern void func_8035D3C8();
 extern void func_8035D9FC();
 extern void func_8035DF74();
 
+extern s32 func_80006214(void *);
+extern s32 func_800113D0(s32 *, u16 *);
 void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
     func_8035CDA8_Obj *other;
     func_8035CDA8_Sub *sub;
@@ -859,6 +862,7 @@ extern func_8035F544_Copy D_80385674;
 extern void func_8035DD80();
 extern void func_8035D660();
 
+extern s32 func_80006214(void *);
 void func_8035D3C8(void *arg0, s32 arg1) {
     void *sp54;
     s32 temp_a1;
@@ -967,10 +971,11 @@ typedef struct func_8035D660_Obj {
 
 extern s32 func_80225540(void *);
 extern void func_80367914(void *, s32);
-extern void D_8035DF80(void);
+extern void D_8035DF80(void *, s32);
 extern void D_8013A28C(s32, func_8035D660_Vec);
 extern u8 D_80385650[];
 
+extern s32 func_80006214(void *);
 void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
     func_8035D660_Obj *sp4C;
     func_8035D660_Sub *sp48;
@@ -1058,9 +1063,9 @@ void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
 #define func_802233B0 func_802233B0__func_8035D9FC
 #define func_8022397C func_8022397C__func_8035D9FC
 void func_800058DC(void *arg0, void *arg1);
-extern void func_802233B0(void *arg0, s32 arg1);
+extern s32 func_802233B0(s32, s32);
 extern void func_8022397C(void *arg0);
-extern void func_80222708(void);
+extern void func_80222708(s32, s32);
 
 typedef struct func_8035D9FC_Entry {
     u8 pad0[2];
@@ -1378,7 +1383,18 @@ void func_8035DB6C(func_8035DB6C_StructO *arg0, s16 arg1, f32 arg2, f32 arg3, u8
 #undef func_8035CDA8_Sub
 #define GL ((func_8035CDA8_Globals *)D_801BBBF0)
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file057/8035C4C0/D_8038A0E0.s")
+/* Readonly diagnostics, formerly D_8038A0E0.s. */
+const u8 D_8038A0E0[0x70] =
+    "\300\265\314\314\000\000\000\000"
+    "\307\330\270\345\000\000\000\000"
+    "\244\304\244\253\244\337\244\317OK\n\000"
+    "\310\334\266\261\305\352\244\262 \274\272\307\324\n\000\000"
+    "\310\334\266\261\305\352\244\262 \300\256\270\371\n\000\000"
+    "\301\310\244\337\260\314\303\326\312\344\300\265\n\000\000\000"
+    "\277\266\244\352\244\333\244\311\244\255\274\272\307\324\n\000"
+    "\277\266\244\352\244\333\244\311\244\255\274\272\307\324\n\000"
+    "\000\000\000";
+
 #undef func_8035DD80
 #define func_8001EF38 func_8001EF38__func_8035DD80
 #define func_80224AC4 func_80224AC4__func_8035DD80
@@ -1443,7 +1459,7 @@ typedef struct func_8035DD80_StructB {
     u32 rest38 : 26;
 } func_8035DD80_StructB;
 #define GD ((func_8035DD80_StructG *)D_801BBBF0)
-extern void func_80224AC4(void *, s32);
+extern s32 func_80224AC4(s32, u8);
 
 void func_8035DD80(func_8035DD80_StructObj *arg0, u8 arg1) {
     func_8035DD80_StructObj *a3;
@@ -1958,7 +1974,7 @@ typedef struct func_8035E438_BF {
     u32 rest : 23;
 } func_8035E438_BF;
 extern void func_800111E0(s32, void *);
-extern void func_8013A28C(s32, func_8035E438_Vec);
+extern void func_8013A28C(s32, s32, s32, s32);
 
 #undef func_80011140
 #undef func_800111E0

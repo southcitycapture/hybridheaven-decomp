@@ -179,7 +179,7 @@ extern void func_800266B0(void *a0, void *a1, s32 a2);
 
 extern s32 D_80037354;
 extern s32 D_80037350;
-extern void func_80002BAC(s32);
+extern s32 func_80002BAC(s32);
 extern void func_80034DE0(f32);
 extern func_80000F9C_Struct *func_80034A70(void);
 extern s32 func_8002FC30();

@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 func_8012C6B4();
 
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 void func_80242C38(arg0) u16 arg0; {
     u16 temp_a0;
     s32 temp_s0;

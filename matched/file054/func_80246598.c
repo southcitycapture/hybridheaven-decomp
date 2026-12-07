@@ -5,7 +5,7 @@ struct func_80246598_Struct {
     u16 unk3C;
 };
 
-extern s32 func_8012D918(void *, s32, s16, s32, s32);
+extern void func_8012D918(void *, u16, s32, u8, u8);
 extern s16 D_802473F0[];
 
 void func_80246598(void *arg0, s32 arg1) {

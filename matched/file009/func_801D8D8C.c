@@ -34,9 +34,9 @@ typedef struct {
 extern func_801D8948_StructBBF0 D_801BBBF0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_8011AAF4(void *a0, s32 a1, void *a2, s32 a3, s32 a4, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, s32 a16, s32 a17);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8014F358(f32, f32);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3B5C(void);
 typedef struct {
     u8 pad0[0x30];

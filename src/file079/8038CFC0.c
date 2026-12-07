@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80229500();
 extern void func_8038CFF4();
 
@@ -169,7 +169,7 @@ extern s32 func_80228C20();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
-extern s32 func_802292D0();
+extern void func_802292D0(void *, void *);
 
 typedef struct func_8038CFF4_StructU {
     u8 pad0[0xC];
@@ -706,7 +706,7 @@ s32 arg1;
 #undef func_8022AB58
 #undef func_8022B3E0
 
-void *func_8022AAA8(s32 arg0, struct func_8022AAA8_Struct *arg1);
+extern void func_8022AAA8(void *, void *);
 
 void func_8038DA4C(s32 arg0, struct func_8022AAA8_Struct *arg1) {
     func_8022AAA8(arg0, arg1);

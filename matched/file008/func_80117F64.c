@@ -10,7 +10,7 @@ typedef struct func_80117F64_Struct1 {
     u32 unk1C;
 } func_80117F64_Struct1;
 
-extern void func_80010550(s32, void *);
+extern u16 func_80010550(u32 **, void *);
 
 void func_80117F64(func_80117F64_Struct0 *arg0, s32 arg1) {
     func_80117F64_Struct1 *sp24;

@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 void func_8038D5F8(void *arg0, void *arg1, void *arg2);
 
 
@@ -40,7 +40,7 @@ struct func_8038D76C_StructG {
 };
 
 #define G (*(struct func_8038D76C_StructG *)D_801BBBF0)
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58(void *, void *);
 extern void func_8022B3E0();
 
 void func_8038D76C(struct func_8038D76C_StructObj *arg0, void *arg1) {

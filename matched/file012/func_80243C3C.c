@@ -13,6 +13,7 @@ struct func_80243C3C_Struct {
     u8 unk42;
 };
 
+extern void func_800058DC(void *, s32);
 void func_80243C3C(arg0, arg1)
 struct func_80243C3C_Struct *arg0;
 u8 arg1;

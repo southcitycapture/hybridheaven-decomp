@@ -4,7 +4,7 @@ void func_801C9C44(s32 arg0, s32 arg1);
 
 extern s32 func_80006214();
 extern void func_80145348(void *, s32, s32);
-extern void func_80146208(void *, u8 *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
 struct func_801C9AB4_StructChild {
     u8 pad[0xB];

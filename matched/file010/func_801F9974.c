@@ -16,7 +16,7 @@ struct func_801F9974_Sub {
     u8 unk22;
 };
 extern u8 func_801F9A8C[];
-extern void func_8012A94C(void *, s32);
+extern s32 func_8012A94C(s32, s16);
 
 void func_801F9974(struct func_801F9974_Struct *arg0, s32 arg1) {
     void *sp2C;

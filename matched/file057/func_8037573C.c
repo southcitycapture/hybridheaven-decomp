@@ -18,7 +18,7 @@ typedef struct func_8037573C_Struct {
 extern func_8037573C_Struct *func_80005670(void *, void *);
 extern void *D_801BBCCC;
 extern u8 D_803883E0[];
-extern void func_801479A8(s32);
+extern s32 func_801479A8(void *);
 
 void func_8037573C(func_80375688_Struct *arg0, s32 arg1) {
     func_8037573C_Struct *t;

@@ -44,7 +44,7 @@ typedef struct func_801D54E0_StructObject {
 } func_801D54E0_StructObject;
 #define OBJ ((func_801D54E0_StructObject *)D_801DB748)
 extern void func_800058DC(void *, void (*)(void));
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern s32 func_80010550(s32, void *);
 struct func_801D5C18_Struct { s32 a; s32 b; s32 c; };
 extern s32 func_80011140(s32, void *, struct func_801D5C18_Struct, u32);
@@ -59,7 +59,7 @@ struct func_801D5658_Q { u8 pad[0x4]; struct func_801D5658_R *unk4; };
 struct func_801D5658_R { u8 pad[0x2C]; struct func_801D5658_T *unk2C; };
 struct func_801D5658_T { u8 pad[0x5C]; struct func_801D5658_S12 v; };
 extern void func_8013A1B4();
-extern void func_8013A334(void *, s32, u8 *, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern void func_801D5A00(void *);
 extern u8 D_801D5658[];
 

@@ -2,11 +2,11 @@
 
 extern u8 D_80164F40[];
 extern void func_800058DC(void *, void *);
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012636C(void *, s32);
 extern s32 func_80126CC0(void *, void *);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern void func_8012C89C(void *, s32, s32, s32);
 typedef struct func_80240D74_StructC {
     u8 pad0[4];

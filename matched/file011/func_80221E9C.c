@@ -152,7 +152,7 @@ struct func_80221720_Struct {
 void func_80221CA0(s32 arg0);
 void func_80221FF0(s32 arg0, s32 arg1);
 void func_80222370(s32 arg0, s32 arg1);
-extern void func_802256E4(struct func_8021E52C_Struct *arg0, s32 arg1, s32 arg2);
+extern void *func_802256E4(s32, s32, s32);
 
 
 void func_80221E9C(s32 arg0, s32 arg1) {

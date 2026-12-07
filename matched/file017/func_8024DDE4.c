@@ -3,7 +3,7 @@
 extern void func_800058DC(void *arg0, void *arg1);
 extern void func_80020718(s32 arg0);
 extern void func_80133980(s32 arg0);
-extern void func_8015115C(s32 arg0, void *arg1);
+extern s32 func_8015115C(void *, void *);
 extern s32 func_801516CC(s32 arg0);
 extern void func_801C4058(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_8024CF18(s32 arg0, s32 arg1);

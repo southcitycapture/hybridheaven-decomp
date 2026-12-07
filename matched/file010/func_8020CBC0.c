@@ -55,7 +55,7 @@ extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, 
 extern void func_801FD260(s32, void *);
 extern s16 func_801FD3EC(s16, s16, s16);
 extern s32 func_801FD68C(func_8020FB98_Struct *);
-extern void func_801FDB3C(s32);
+extern s32 func_801FDB3C(s32);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;

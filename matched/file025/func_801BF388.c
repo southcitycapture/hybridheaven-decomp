@@ -11,6 +11,9 @@ extern void D_8038C914();
 extern void D_8038CA8C();
 extern void func_8038D224();
 
+extern s32 func_801BFA58(void);
+extern s32 func_801C02FC(void);
+extern s32 func_801C0190(void);
 void func_801BF388(s32 arg0, s32 arg1) {
     D_801D8CEC = 1;
     D_801D8D60 = (func_801BFF20_Struct *)arg0;

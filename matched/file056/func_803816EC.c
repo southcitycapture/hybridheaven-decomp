@@ -13,6 +13,7 @@ struct func_803816EC_StructArg0 {
 extern u8 D_80388E98[];
 extern f32 D_80389AEC;
 
+extern s32 func_8012C6B4(s32);
 void func_803816EC(struct func_803816EC_StructArg0 *arg0, struct func_803813A8_StructOut **arg1) {
     f32 k;
     struct { s32 a[3]; } sp28;

@@ -42,9 +42,9 @@ typedef struct func_801E2968_StructB {
 typedef struct func_801E2968_StructA {
     func_801E2968_StructB *items[16];
 } func_801E2968_StructA;
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
-extern s32 func_8012C89C(s32, s32, s32, s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
+extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 func_8038D830[];
 extern u8 D_8038D89C[];
 extern s32 D_8038D8CC;
@@ -137,7 +137,6 @@ s32 func_801E2968(s32 arg0, f32 arg1)
     SETUP(14, D_801D9628, 0x100);
     OBJ(14)->visible = 0;
     func_8012C89C(D_8038D8CC, 0xF, 0x46A, 0xD);
-    do { } while (0);
     DATA(15)->image = (arg1 = D_801E76DC, (s32)D_801D9628 | 0x40000000);
     DATA(15)->size = 0x100;
     DATA(15)->color[0] = 0xFF;

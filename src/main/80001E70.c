@@ -28,7 +28,7 @@ struct func_80001EA0_Struct {
 };
 
 extern void func_800279F0(void *, s32, void *);
-extern void func_80029580(void *);
+extern s32 func_80029580(void *);
 extern struct func_80001EA0_Struct D_8005CDA0;
 extern u8 D_8005CDB4[];
 

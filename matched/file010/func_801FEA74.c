@@ -2,7 +2,7 @@
 
 extern void func_80020744(s32);
 extern void func_800023EC(void);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s16 D_80089356;
 
 struct func_801FEA74_Struct {

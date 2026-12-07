@@ -7,7 +7,7 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 1 of 458 fields 
 } T_D_801BBBF0;
 s32 func_80126930(s32 arg0);
 
-extern void func_800044BC(s32);
+extern s32 func_800044BC(s32);
 extern void func_801BF1A0(void);
 extern void (*D_80089470)(void);
 extern u16 D_80175940[];

@@ -32,6 +32,7 @@ typedef struct func_8036CA40_StructE { u8 pad[0x1C]; func_8036CA40_StructC unk1C
 typedef struct func_8036CA40_StructD { u8 pad[0x5C]; func_8036CA40_StructE *unk5C; } func_8036CA40_StructD;
 extern func_8036CA40_StructB *D_8036BF98(func_8036CA40_StructA *);
 
+extern s32 func_8036BF98(void *);
 f32 func_8036CA40(func_8036CA40_StructD *arg0) {
     func_8036CA40_StructE *a2;
     func_8036CA40_StructC *v1;

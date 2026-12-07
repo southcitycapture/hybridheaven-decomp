@@ -6,10 +6,10 @@
    so these must appear in this function's own text). */
 extern void func_800058DC(void *, void *);
 extern void func_80005700(void *);
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012636C(void *, s32);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_80133A24(s32);
 extern u8 D_80164F40[];
@@ -164,7 +164,7 @@ void func_80240F54(func_80240D74_StructA *arg0, s32 arg1) {
 #define func_80241064 func_80241064__func_8024101C
 
 extern s32 func_8012A564(s32, s32);
-extern void func_801268F4(s32);
+extern s32 func_801268F4(s32);
 extern void func_80241064();
 
 void func_8024101C(s32 arg0, s32 arg1) {
@@ -325,10 +325,10 @@ typedef struct func_8024120C_Struct {
     func_8024120C_StructB *unk38;
 } func_8024120C_Struct;
 
-extern void func_8013B570(void *, u16, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_80127014();
-extern void func_8012E5B0(void);
-extern void func_8012E6BC(void);
+extern void func_8012E5B0(void *, s32);
+extern void func_8012E6BC(void *, s32);
 extern void func_802412A0(s32 arg0, s32 arg1);
 
 void func_8024120C(func_8024120C_Struct *arg0, s32 arg1) {

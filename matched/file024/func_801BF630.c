@@ -8,7 +8,7 @@ typedef struct func_801BF288_Struct {
 } func_801BF288_Struct;
 extern func_801BF288_Struct D_800892B0;
 extern u16 *D_801CFCF0;
-extern void func_8001B204();
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 
 
 typedef struct func_801BF630_StructInput {
@@ -26,7 +26,7 @@ typedef struct func_801BF630_StructState {
     u8 flag;
 } func_801BF630_StructState;
 extern func_801BF630_StructState D_801BBBF0;
-extern void func_8012FE50(s32, u16, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_80152230(s32, s32);
 extern u8 D_801CE8A8[];
 extern u8 D_801CE8B0[];

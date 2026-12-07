@@ -1,7 +1,16 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8022B350();
+extern void func_8022B394();
+extern void func_8022B4A4();
+extern void func_8038CFC0();
+extern void func_8038DC8C();
+u32 D_8038E090[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038DC8C, (u32)func_8022B4A4, 0, 0 };
+/* hh-data-storage end */
 
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80229500();
 extern void func_8038CFF4();
 
@@ -14,7 +23,6 @@ void func_8038CFC0(s32 arg0, s32 arg1) {
 #define D_801BBCAC D_801BBCAC__func_8038CFF4
 #define D_801BC03C D_801BC03C__func_8038CFF4
 #define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define D_801CBBF0 D_801CBBF0__func_8038CFF4
 #define func_8001EAD0 func_8001EAD0__func_8038CFF4
 #define func_8001EB64 func_8001EB64__func_8038CFF4
 #define func_8010843C func_8010843C__func_8038CFF4
@@ -76,8 +84,8 @@ struct func_8038CFF4_G {
     u8 pad5[0x499];
     u8 unk1031;
 };
-extern u8 D_801CBBF0[];
-#define GLOB (*(struct func_8038CFF4_G *)(D_801CBBF0 - 0x10000))
+extern u8 D_801BBBF0__func_8038CFF4[];
+#define GLOB (*(struct func_8038CFF4_G *)D_801BBBF0__func_8038CFF4)
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640();
@@ -101,7 +109,6 @@ extern s32 func_802292D0();
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_801CBBF0
 #undef GLOB
 #undef func_8001EAD0
 #undef func_8010843C
@@ -110,7 +117,6 @@ extern s32 func_802292D0();
 #define D_801BBCAC D_801BBCAC__func_8038CFF4_bfc49c0b
 #define D_801BC03C D_801BC03C__func_8038CFF4_bfc49c0b
 #define D_801BC3D8 D_801BC3D8__func_8038CFF4_bfc49c0b
-#define D_801CBBF0 D_801CBBF0__func_8038CFF4_bfc49c0b
 #define func_8001EAD0 func_8001EAD0__func_8038CFF4_bfc49c0b
 #define func_8010843C func_8010843C__func_8038CFF4_bfc49c0b
 #define func_8022B640 func_8022B640__func_8038CFF4_bfc49c0b
@@ -133,12 +139,12 @@ struct func_8038CFF4_StructG {
     struct func_8038CFF4_StructVec **unkF0; u8 pad3[0x13e]; s16 unk232;
     u8 pad4[0x960]; f32 unkB94; u8 pad5[0x499]; u8 unk1031;
 };
-extern u8 D_801CBBF0[];
+extern u8 D_801BBBF0__func_8038CFF4[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-#define GLOB (*(struct func_8038CFF4_StructG *)(D_801CBBF0 - 0x10000))
+#define GLOB (*(struct func_8038CFF4_StructG *)D_801BBBF0__func_8038CFF4)
 extern s32 func_8022B640(), func_80228C20(), func_80228D90(), func_80228FD0(), func_802291FC(), func_802292D0();
 extern f32 func_8001EAD0(s16), func_8001EB64(s16);
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
@@ -246,7 +252,6 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_801CBBF0
 #undef func_8001EAD0
 #undef func_8010843C
 #undef func_8022B640
@@ -254,8 +259,7 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
 #define D_801BBCAC D_801BBCAC__func_8038CFF4
 #define D_801BC03C D_801BC03C__func_8038CFF4
 #define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define D_801CBBF0 D_801CBBF0__func_8038CFF4
-#define GLOB (*(struct func_8038CFF4_G *)(D_801CBBF0 - 0x10000))
+#define GLOB (*(struct func_8038CFF4_G *)D_801BBBF0__func_8038CFF4)
 #define func_8001EAD0 func_8001EAD0__func_8038CFF4
 #define func_8010843C func_8010843C__func_8038CFF4
 #define func_8022B640 func_8022B640__func_8038CFF4
@@ -269,7 +273,6 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
 #undef D_801BBCAC
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef D_801CBBF0
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
@@ -717,3 +720,8 @@ other:
         arg1->unk333 = 0;
 }
 
+
+/* Readonly diagnostics, formerly D_8038E0C0.s. */
+const u8 D_8038E0C0[0x58] =
+    "\243\303\243\320\243\325(\245\326\245\355\245\271:\262\363\244\352\271\376\244\337\267\277)\244\316\260\334\306\260\244\313\244\317\244\244\244\352\244\336\244\271 by kohira\n\000\000"
+    "\243\303\243\320\243\325(\245\326\245\355\245\271)\244\316\271\266\267\342\273\327\271\315\263\253\273\317\n\000\000";

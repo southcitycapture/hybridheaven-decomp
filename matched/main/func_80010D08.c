@@ -41,7 +41,7 @@ typedef struct func_80010D08_StructArg1 {
 extern u8 D_80063430[];
 extern u16 D_80063E50[];
 extern u16 D_8000FE48(void *, u16, void *, void *);
-extern void D_8000FF80(void *, u16, void *, void *, func_80010D08_Vec);
+extern s32 D_8000FF80(s32, u16, void *, void *, func_80010D08_Vec);
 extern void D_8001061C(func_80010D08_Obj *, func_80010D08_Vec, u16, f32, s32, s32, u32);
 extern void D_80010884(void *, void *, func_80010D08_Vec, u16);
 

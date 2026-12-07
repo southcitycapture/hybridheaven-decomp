@@ -5,7 +5,7 @@ extern u8 func_8024216C[];
 extern u8 D_80249AB8[];
 
 s32 func_80126CC0(void *, void *);
-void func_80005E44(void *, void *);
+extern void *func_80005E44(s32, void *);
 void func_80006214(void *);
 void func_8012C89C(void *, s32, s32, s32);
 void func_800058DC(void *, void *);
@@ -33,6 +33,7 @@ typedef struct func_80242080_Struct3 {
 
 extern func_80242080_Struct3 D_80164F40;
 
+extern s32 func_8015180C(void *, void *);
 void func_80242080(void *arg0, func_80242080_Struct1 **arg1) {
     func_80242080_Struct3 sp20;
 

@@ -31,6 +31,7 @@ extern void func_8012AEE0(void *, s32);
 extern void func_801C1B38();
 #define G2 ((func_801C2170_StructG *)D_801BBBF0)
 
+extern s32 func_8012A7F4();
 void func_801C2170(func_801C2170_StructArg *arg0, s32 arg1) {
     func_801C1D90_StructInner *sp2C = arg0->unk5C;
 

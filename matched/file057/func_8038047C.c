@@ -4,7 +4,7 @@ extern s32 D_8038CFB0;
 typedef struct func_80380B30_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[0x20]; u32 unk30; } func_80380B30_SB;
 typedef struct func_80380B30_SA { u8 pad[0x2C]; func_80380B30_SB *unk2C; } func_80380B30_SA;
 extern struct func_80380B30_SA *D_8038CFB4;
-extern s32 func_800058DC();
+extern void func_800058DC(void *, s32);
 extern void (*D_803897C0)(void *);
 extern s32 func_80006214(void *);
 extern void func_80020744();

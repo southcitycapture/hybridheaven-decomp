@@ -5,8 +5,8 @@ extern s8 D_801CFDE1;
 extern s8 D_801CFDE2;
 extern s16 D_801CFDE4;
 extern void func_800058DC();
-extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_8001B204(u8, s16, s16, void *, ...);
+extern void func_8001A804(u8, u8 *, ...);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 void func_801CACF0(s32 arg0, s32 arg1);
 
 extern u8 D_801CF674[];

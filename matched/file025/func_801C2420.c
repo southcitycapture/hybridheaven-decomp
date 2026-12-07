@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 func_800045E8(u32);
-extern void func_80004ADC(u16, s32);
+extern s32 func_80004ADC(u16, s32);
 extern s32 func_80017064(u16);
 extern u16 **D_80171CF0[];
 

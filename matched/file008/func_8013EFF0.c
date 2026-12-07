@@ -36,7 +36,7 @@ extern void D_8014307C(u8, u8, void *);
 extern s32 func_80143B5C(void);
 extern void func_800023A8(s32);
 extern void func_80017990(void *);
-extern void func_80002D00(u8);
+extern s32 func_80002D00(u8);
 
 #define PRESS (*(u16 *)(D_800692B0 + (i << 5) + 0x201C8) & 0xB000)
 #define TOGGLE(n) \

@@ -18,7 +18,7 @@ struct func_801CFAC8_S { u8 pad[0x5C]; u8 *p5C; };
 struct func_801CFAC8_A { u8 pad[0x4]; struct func_801CFAC8_P *p4; };
 extern s32 func_801CC540();
 extern void func_8013A28C(u8 *, struct func_801CFAC8_V);
-extern void func_8013A334();
+extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_80011140(void *, void *, struct func_801CFAC8_V, u32);
 extern s32 func_80010550();
 extern u8 D_801BC025[];

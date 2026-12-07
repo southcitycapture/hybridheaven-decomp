@@ -2,7 +2,7 @@
 extern s32 func_800031EC(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 u8 func_800032E0(u8, s32, s32, s32, s32);
 s32 func_8001F430(s32);
-void func_8001F540(s32);
+extern s32 func_8001F540(s32);
 u8 func_801422E4(u8 arg0, s32 arg1);
 
 

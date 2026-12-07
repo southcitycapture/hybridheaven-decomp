@@ -29,7 +29,7 @@ extern u8 D_8038972C[];
 extern u8 D_801842A5[];
 extern void func_80020718(s32);
 extern s32 func_8013D3F8(void *);
-extern void func_8023011C(u16);
+extern void func_8023011C(u16, void *);
 
 #define BYTE(p,n) (((u8 *)(p))[n])
 #define HALF(p,n) (*(s16 *)((u8 *)(p)+(n)))

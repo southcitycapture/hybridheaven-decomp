@@ -8,7 +8,7 @@ struct func_801FE5F0_Struct {
 void func_801FE5F0(struct func_801FE5F0_Struct *arg0, s32 arg1);
 
 extern void func_801FDCD0(void *, s32, s32, s32, s32, s32, s32, s8 *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 
 void func_801FE250(struct func_801FE250_Struct *arg0, struct func_801FE250_Obj **arg1) {
     s8 sp3F;

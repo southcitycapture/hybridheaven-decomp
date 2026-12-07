@@ -18,6 +18,7 @@ typedef struct func_802419BC_Gl {
     f32 f[6];
 } func_802419BC_Gl;
 
+extern void *func_80005670(void *, s32 *);
 void func_802419BC(s32 arg0, s32 arg1) {
     func_802419BC_Struct s;
 #define GL ((func_802419BC_Gl *)&D_801BBBF0)

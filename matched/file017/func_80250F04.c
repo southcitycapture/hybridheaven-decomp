@@ -9,7 +9,7 @@ typedef struct { u8 pad[0x22]; u8 visible; u8 pad23[0xD]; u8 *color; } func_8025
 typedef struct { u8 pad[0x24]; func_80250F04_StructNode *node; u8 pad28[0x4C]; s32 state; } func_80250F04_StructP;
 typedef struct { s16 a; s32 b; f32 c; s16 d; u8 pad[14]; } func_80250F04_StructS;
 extern func_80250F04_StructP *func_801505AC(s32);
-extern void func_80126880(s32);
+extern s32 func_80126880(u16);
 extern s32 func_801C3044(void);
 extern const f32 D_8025D588;
 #define GG (*(func_80250F04_StructGlobal *)D_801BBBF0)

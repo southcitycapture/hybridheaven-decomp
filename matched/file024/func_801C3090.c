@@ -28,6 +28,8 @@ typedef struct func_801C3090_Obj {
 extern f32 D_801CF294;
 void func_801C3288();
 
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 void func_801C3090(s32 arg0, func_801C3090_Obj **arg1) {
     func_801C2DB8_V sp60;
     u8 i;

@@ -120,6 +120,8 @@ void func_80358B50(func_80358B50_StructArg *arg0, s32 arg1);
 void func_80358C6C(func_80358C6C_Arg *arg0, s32 arg1);
 void func_803591DC(func_803591DC_StructD *arg0, s32 arg1);
 
+extern void *func_8013A334(void *, void *, void *, u16);
+extern void *func_8035AFEC(s32, u8);
 void func_80358820(func_80358820_Arg *arg0, s32 arg1) {
     func_80358820_Other *sp2C;
     func_80358820_Pos *sp30;

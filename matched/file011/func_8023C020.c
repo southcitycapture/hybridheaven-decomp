@@ -11,7 +11,7 @@ struct func_8023C020_Inner {
     u8 unk2D8;
 };
 
-extern void func_8013CD04(void *, s32, s32);
+extern s32 func_8013CD04(void *, s32, s32);
 extern u8 D_8024089F;
 extern void func_8023A09C();
 

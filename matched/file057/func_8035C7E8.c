@@ -29,6 +29,7 @@ typedef struct func_8035C7E8_Entry {
 
 extern void func_8036445C(s32, s32, u8, s32);
 
+extern s32 func_8035A434(void *);
 void func_8035C7E8(s32 arg0, s32 arg1) {
     func_8035C7E8_Entry *var_a1;
     func_8035C7E8_Obj *var_v1;

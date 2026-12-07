@@ -22,6 +22,7 @@ struct func_80243454_Struct {
     u8 unk42;
 };
 
+extern void func_800058DC(void *, s32);
 void func_80243454(struct func_80243454_Struct *arg0, s32 arg1) {
     struct func_80243454_S2C *a = arg0->unk2C;
     u8 *p = &arg0->unk42;

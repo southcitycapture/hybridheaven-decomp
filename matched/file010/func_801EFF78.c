@@ -7,18 +7,18 @@ typedef struct func_801EFD14_Table {
 } func_801EFD14_Table;
 extern func_801EFD14_Table D_80216B90;
 extern func_801EFD14_Table D_80216BA8;
-s32 func_800058DC(void *arg0, void *arg1);
+extern void func_800058DC(void *, s32);
 extern s32 func_80010550(s32, void *);
-extern void func_800113D0(s32, void *);
+extern s32 func_800113D0(s32 *, u16 *);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 void func_801E4F60(u16 arg0);
-extern void func_801E5010(void);
+extern void func_801E5010(void *, s32);
 void func_801EFE0C(f32 arg0);
 
 
@@ -50,7 +50,7 @@ extern void func_80379970();
 extern void func_8013AE20(void *, s32, s32);
 extern void func_80020718(s32);
 extern s32 B_80011140(s32, void *, func_801EFD14_Table, s32);
-extern s32 D_80011198(s32, void *);
+extern void D_80011198(void *, void *);
 extern s32 func_801F152C();
 extern void func_801DC9C4(func_801EFF78_StructVec, s32, f32);
 #define G (*(func_801EFF78_StructGlobal *)&D_801BBBF0)

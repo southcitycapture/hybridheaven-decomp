@@ -24,7 +24,7 @@ extern s32 func_80011140(s32, s32, struct func_8021E52C_Struct, s32);
 extern void func_8013A28C();
 extern void func_802237B0(s32, s32);
 extern void func_80224E00(s32, s16);
-extern void func_802256E4(struct func_8021E52C_Struct *arg0, s32 arg1, s32 arg2);
+extern void *func_802256E4(s32, s32, s32);
 
 
 struct func_8022038C_StructRotation { u8 pad[0x12]; s16 angle; };
@@ -38,7 +38,7 @@ struct func_8022038C_StructFlags {
     u8 pad[0x30];
     union { u32 word; struct { u32 pad:9; u32 mode:2; u32 rest:21; } bits; u8 bytes[4]; } flags;
 };
-extern void func_80011328(s32, void *);
+extern s32 func_80011328(s32 *, u16 *);
 extern void func_800111E0(s32, void *);
 
 void func_8022038C(s32 arg0, s32 arg1, s16 arg2)

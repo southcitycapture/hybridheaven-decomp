@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_8001F540(s32);
-extern void func_801C288C(s32);
+extern s32 func_8001F540(s32);
+extern s32 func_801C288C(s32);
 
 typedef struct func_801C250C_Struct {
     s32 unk0;

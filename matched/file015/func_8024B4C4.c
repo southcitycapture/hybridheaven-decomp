@@ -6,8 +6,8 @@ extern func_8024B350_G *D_801BBCD0;
 extern u8 D_80259368[];
 extern void func_800058DC(void *, void *);
 extern void func_80020718(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801518D4();
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 typedef struct func_8024B2D8_Struct {
     u8 pad[0x3C];
     u16 unk3C;

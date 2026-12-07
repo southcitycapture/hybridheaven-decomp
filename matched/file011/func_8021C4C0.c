@@ -63,7 +63,7 @@ extern void func_80379054();
 extern s32 func_80378B48();
 extern void func_8037F410();
 extern s32 func_8022B66C();
-extern void func_8022BBB0();
+extern s32 func_8022BBB0(void *);
 extern s32 func_8022BA44();
 extern s32 func_8022BB28();
 extern s32 func_8022C1B4();

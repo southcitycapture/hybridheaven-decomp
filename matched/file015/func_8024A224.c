@@ -26,7 +26,7 @@ typedef struct func_8024A120_G {
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern void func_80020718(s32);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern void func_80133980(s32);
 typedef struct func_8024A120_Obj {
     u8 pad[0x5C];

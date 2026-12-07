@@ -18,10 +18,10 @@ struct func_802438E4_Table {
 extern struct func_802438E4_Table D_8024850C;
 extern s16 D_8024AB46;
 extern void func_800058DC(void *, void *);
-extern void func_80010454(s32, void *, s32);
+extern u16 func_80010454(u32 **, void *, u32);
 extern void func_80010550(s32, void *);
 extern s32 func_8012CF10(s32, void *, struct func_802438E4_Table, s32, s32);
-extern void func_8013A334(f32 *, s32, void *, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 struct func_80242890_Struct_Sub {
     u8 pad0[0x4];
     f32 unk4;

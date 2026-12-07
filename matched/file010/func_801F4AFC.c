@@ -13,7 +13,7 @@ typedef struct func_801F4AFC_Struct {
     void *unkB0;
 } func_801F4AFC_Struct;
 
-extern void func_801478D4(void *, s32);
+extern s32 func_801478D4(void *, u8);
 extern void func_80147AA8(s32, s32, s32, s32);
 extern void func_80147AF0(s32, s32, s32, s32);
 extern void func_80147C28(s32, s32, s32, s32);

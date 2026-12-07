@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_80005700(void *);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4(s32);
 struct func_8024174C_Struct {
     u8 pad0[0x3C];

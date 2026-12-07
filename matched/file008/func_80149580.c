@@ -18,6 +18,7 @@ extern struct func_80149684_Struct *D_801BED2C;
 extern func_80149580_Ret *func_8012C4D0(s32, func_80149580_Five, s32);
 extern s32 func_801494A4(void *, u8, f32, f32, f32, s32);
 
+extern s32 func_80006214(void *);
 void func_80149580(s32 arg0, struct func_801486A8_Outer *arg1, u8 arg2) {
     f32 unk4;
     f32 unk8;

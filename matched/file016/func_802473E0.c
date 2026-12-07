@@ -50,8 +50,8 @@ struct func_802473E0_Ent {
     struct func_802473E0_Sub *unk4;
 };
 
-extern void func_80005E44(void *arg0, void *arg1);
-extern void func_80006214(void *arg0);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012636C(void *arg0, s32 arg1);
 extern void func_800062F8(void *arg0, u32 arg1);
 extern s32 func_8000C3B0(void *arg0);

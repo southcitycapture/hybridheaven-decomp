@@ -20,8 +20,8 @@ struct func_80228484_Struct { f32 f0; f32 f4; u8 pad[0xB]; u8 u13; u8 pad2[0xC];
 #define STR ((struct func_80228484_Struct *)D_801BEC60)
 extern void func_80002364(s32, s32, s32, s32);
 extern void func_80005700(void *);
-extern void func_80116E80(s32);
-extern void func_801170DC(s32);
+extern s32 func_80116E80(u16);
+extern s32 func_801170DC(u16);
 extern void func_80146AE4(s32);
 extern void func_80146AF4(s32);
 

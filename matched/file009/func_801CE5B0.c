@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_80006088(s32);
+extern void func_80006088(void *);
 
 typedef struct func_801CE5B0_Struct {
     u8 pad[0x94];

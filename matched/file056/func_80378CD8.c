@@ -1,5 +1,5 @@
 #include "common.h"
-extern void D_80130E34(s32, s32, f32, s32, f32 *, f32 *);
+extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 typedef struct func_80379244_StructB {
     u8 pad0[4];
     f32 unk4;
@@ -54,16 +54,16 @@ typedef struct func_80379690_StructA {
 #define OBJ ((func_80379690_StructA *)D_8038A910)
 extern void func_800058DC(s32, void *);
 extern void func_80006088(s32);
-extern void func_801170DC(s32);
+extern s32 func_801170DC(u16);
 extern void func_80149684();
-extern void func_8014B4A0(u16, f32 *);
+extern s32 func_8014B4A0(u16, void *);
 extern s32 func_8014C1F0(u16);
 void func_803790F0(s32 arg0, s32 arg1);
 
 extern const f64 D_80389500;
 extern const f64 D_80389508;
-extern s32 D_8014C1F0(u16, f32 *);
-extern void func_8014C194(u16);
+extern s32 D_8014C1F0(s32);
+extern s32 func_8014C194(unsigned int);
 
 #undef OBJ
 #define OBJ ((func_803794DC_StructA *)D_8038A900)

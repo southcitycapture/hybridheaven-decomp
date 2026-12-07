@@ -1,6 +1,6 @@
 #include "common.h"
 extern s8 D_8038A93C;
-s32 func_80010550(s32, s32, s32);
+extern s32 func_80010550(u32 **, void *);
 void func_80020744(s32);
 extern s32 func_80020DAC(s32);
 typedef struct func_8037A320_StructE {
@@ -25,8 +25,8 @@ typedef struct func_8037A320_StructA {
 } func_8037A320_StructA;
 typedef struct func_8037B9F0_StructB { u8 pad[0x40]; f32 unk40; f32 unk44; f32 unk48; } func_8037B9F0_StructB;
 extern u16 D_8017DC42;
-extern s32 func_800058DC();
-extern s32 func_8013A28C();
+extern void func_800058DC(void *, s32);
+extern void func_8013A28C();
 extern s32 func_801DFAA4();
 extern s32 func_8037B9F0(func_8037B9F0_StructB *arg0);
 

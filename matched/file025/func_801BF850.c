@@ -8,8 +8,12 @@ typedef struct func_801BF850_Struct {
 } func_801BF850_Struct;
 
 extern s32 func_801C00FC(s32, void *);
-extern void func_801C0464();
+extern s32 func_801C0464(s32, void *);
 
+extern s32 func_801C0640(s32, u8 *);
+extern s32 func_801C06C0(s32, u8 *);
+extern s32 func_801C0740(s32, s32);
+extern s32 func_801C0750(s32, s32);
 s32 func_801BF850(void (**arg0)(), s32 arg1, func_801BF850_Struct *arg2) {
     s32 ret;
     u32 v;

@@ -8,11 +8,11 @@ struct func_801F3FFC_Node {
     struct func_801F3FFC_Node *unk2C;
 };
 extern struct func_801F3FFC_Node *D_801BBCD0;
-extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 D_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void *D_8021AFE4;
 extern s32 func_80005670();
 void func_800058DC(void *, s32);                    /* extern */
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
 extern void func_80147734(f32 *, f32 *, f32 *);
 extern void func_80147AA8(s32, s32, s32, s32);

@@ -19,7 +19,7 @@ extern func_8001800C_Struct D_8008EC18[];
 extern s32 D_8008EE78;
 extern s32 D_8008EE7C;
 extern u8 D_8008EE81;
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 s32 func_8001800C(u32 arg0);
 void func_800183D0(u32 arg0);
 void func_80018518(u32 arg0);

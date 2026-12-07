@@ -6,7 +6,7 @@ s32 func_8038D0DC(void);
 extern void *D_8038DBD4[];
 extern s32 D_8038DBE8;
 extern s32 D_8038DBEC;
-extern void func_8038D10C(void);
+extern s32 func_8038D10C(void);
 extern s32 func_8038D174(void);
 
 void func_8038D044(s32 *arg0) {

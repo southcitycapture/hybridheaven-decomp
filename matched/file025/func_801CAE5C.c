@@ -10,7 +10,7 @@ typedef struct func_801CA274_StructE {
 extern struct func_801CA274_StructE *D_801BBCD8;
 extern void func_800058DC(s32 arg0, void (*arg1)(void));
 extern s32 func_80005E44(s32, void *);
-void func_80006214(s32 arg0);
+extern s32 func_80006214(void *);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern void func_8012C89C(void *, s32, s32, s32);

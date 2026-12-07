@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 func_80006214();
 extern void func_801C2518();
-extern void func_80146208(u8 *, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80145348(u8 *, s32, s32);
 extern void func_801C1040(s32, s32, s32);
 extern void func_800058DC(s32, void *);

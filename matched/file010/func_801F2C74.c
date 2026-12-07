@@ -28,8 +28,8 @@ struct func_801F2C74_Struct6 { struct func_801F2C74_Struct5 *pad0[0xC]; };
 struct func_801F2C74_Struct7 { u8 pad0[0x30]; struct func_801F2C74_Struct5 *unk30; };
 
 extern s32 func_8000522C(u16, s32);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_800062F8(void *, s32);
 extern s32 func_8000C3B0(void *);
 extern void func_8012636C(void *, s32);

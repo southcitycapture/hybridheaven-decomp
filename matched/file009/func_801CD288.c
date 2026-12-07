@@ -11,7 +11,7 @@ struct func_801CD288_Struct {
     f32 unk74;
     u8 unk78[4];
 };
-extern void func_801CE330(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
+extern void *func_801CE330(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, u8);
 void func_801CD288(struct func_801CD288_Struct *arg0, s32 arg1) {
     f32 sp6C;
     f32 sp68;

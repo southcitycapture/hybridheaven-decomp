@@ -10,7 +10,7 @@ typedef struct {
     void *unk8C; u8 pad90[2]; s16 unk92; u8 pad94[0xC];
     u16 unkA0; u16 unkA2; u8 padA4[2]; u16 unkA6;
 } F_A0;
-extern void func_8013E570();
+extern s32 func_8013E570(s32, s32, s32, s32, s32);
 extern u8 D_80217DE8[];
 extern f32 D_8021ADB0, D_8021ADB4, D_8021ADB8;
 extern u8 func_801FD110[];

@@ -16,10 +16,10 @@ typedef struct func_80113148_Struct {
 } func_80113148_Struct;
 
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
+extern void *func_80005E44(s32, void *);
 extern void func_80114728();
 extern void func_80114758();
-extern void func_8011A1B8(s32);
+extern s32 func_8011A1B8(u8);
 extern void func_8011A7FC();
 extern void func_80123270(f32 *, f32 *, f32 *, void *);
 extern void func_8012329C(f32 *, f32 *, f32 *, void *);
@@ -734,6 +734,7 @@ s32 arg1;
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ANGLE (*(s16 *)D_801BBAF0)
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
+extern u8 D_801BBAF8__func_80113AB4_vec[], D_801BBB00__func_80113AB4_vec[];
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ANGLE (*(s16 *)D_801BBAF0)
 extern s16 D_8016398C;
@@ -955,7 +956,7 @@ void func_80113AB4(s32 arg0, s32 arg1) {
         } else {
             sp5C = 55.0f;
         }
-        func_80233430(hn[1], sp5C, (((func_80113AB4_StructVec *)&D_801BBB28 - 4)->x + ((func_80113AB4_StructVec *)&D_801BBB24 - 3)->y) * 0.5 + 8.0, 0, hn);
+        func_80233430(hn[1], sp5C, (((func_80113AB4_StructVec *)D_801BBAF8__func_80113AB4_vec)->x + ((func_80113AB4_StructVec *)D_801BBB00__func_80113AB4_vec)->y) * 0.5 + 8.0, 0, hn);
         if (D_801636F4 != 0) {
             dh = hn[0] - ANGLE;
             w = WRAP(dh);
@@ -1143,7 +1144,6 @@ extern u8 jtbl_80188048[];
 
 void func_80114728(void)
 {
-    (void)jtbl_80188048;
     switch (D_801BCC21) {
     case 0:
     case 1:
@@ -1404,7 +1404,7 @@ typedef struct func_801149C4_StructD {
 
 #define X (*(func_801149C4_StructG *)&D_801BBBF0)
 extern void func_8001DFFC();
-extern s32 D_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
+extern void D_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
 extern func_801149C4_StructD D_80163A90;
 extern u8 D_80163800[];
 extern u8 D_80163804[];
@@ -1674,7 +1674,7 @@ typedef struct func_801149C4_StructD {
 
 #define X (*(func_801149C4_StructG *)&D_801BBBF0)
 extern void func_8001DFFC();
-extern s32 D_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
+extern void D_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
 extern func_801149C4_StructD D_80163A90;
 extern u8 D_80163800[];
 extern u8 D_80163804[];

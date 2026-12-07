@@ -3,7 +3,7 @@ extern u8 D_801BBBF0[];
 extern void func_800058DC(s32, void (*)());
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C2F0C(s32, s32);
 extern void func_801C42DC(s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
 typedef struct func_8024A610_Inner {
@@ -104,7 +104,7 @@ typedef struct func_8024BF7C_StructResult {
 } func_8024BF7C_StructResult;
 extern s32 func_801C3044(void);
 extern func_8024BF7C_StructResult *func_801505AC(s32);
-extern void func_80126880(s32);
+extern s32 func_80126880(u16);
 #define BF7C_G ((func_8024BF7C_StructGlobal *) D_801BBBF0)
 
 void func_8024BF7C(func_8024BF7C_StructArg0 *arg0, func_8024A610_Args *arg1) {

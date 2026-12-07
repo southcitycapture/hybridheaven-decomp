@@ -17,6 +17,7 @@ typedef struct func_801ED0EC_Arg2 {
     func_801ED0EC_Sub unk1C;
 } func_801ED0EC_Arg2;
 
+extern void func_8013A28C();
 void func_801ED0EC(func_801E74DC_Arg0 *arg0, s32 arg1, func_801ED0EC_Arg2 *arg2, u16 arg3)
 {
     func_801ED0EC_Sub *temp;

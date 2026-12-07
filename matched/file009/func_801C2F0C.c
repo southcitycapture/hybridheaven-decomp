@@ -20,7 +20,7 @@ struct func_801C2F0C_Struct20 {
     s32 unk18;
     s32 unk1C;
 };
-extern void func_801C3B5C();
+extern u16 func_801C3B5C(void);
 extern void func_801C3BAC(u16);
 extern s32 func_801C3BBC();
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;

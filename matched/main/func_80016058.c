@@ -8,6 +8,10 @@ typedef struct func_80016058_Struct {
 } func_80016058_Struct;
 
 /* GGA: picDecodeSkips */
+extern s32 func_80016CE4(void);
+extern s32 func_80016D50(s32);
+extern s32 func_80016340(void *);
+extern s32 func_800161A0();
 void func_80016058(func_80016058_Struct *arg0) {
     s32 temp_lo;
     s32 temp_s0;

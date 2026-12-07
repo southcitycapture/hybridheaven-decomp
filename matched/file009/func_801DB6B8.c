@@ -7,7 +7,7 @@ typedef struct func_801DB6B8_StructA {
     u32 unk30;
 } func_801DB6B8_StructA;
 
-void func_801DB480(s32 arg0, s32 arg1, f32 arg2, s32 arg3);
+extern s32 func_801DB480(s32, s32, f32, s32);
 extern s32 D_801BBCCC;
 extern func_801DB6B8_StructA D_801BC03C;
 extern func_801DB6B8_StructA D_801BC3D8;

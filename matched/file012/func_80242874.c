@@ -1,8 +1,8 @@
 #include "common.h"
 
 extern u8 D_801BC3D8[];
-extern s32 func_800058DC(s32, void *);
-extern void func_80242364(void);
+extern void func_800058DC(void *, s32);
+extern void func_80242364(void *, s32);
 
 
 struct func_80242874_Struct {

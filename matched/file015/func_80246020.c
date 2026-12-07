@@ -5,7 +5,7 @@ struct func_80246020_Struct_S { u8 pad[0x4]; f32 unk4; };
 struct func_80246020_Struct_P { u8 pad[0x30]; struct func_80246020_Struct_S *unk30; };
 struct func_80246020_Struct_B { u8 pad[0xC]; struct func_80246020_Struct_P *unkC; struct func_80246020_Struct_P *unk10; };
 struct func_80246020_Struct_G { u8 pad[0x1E8]; f32 f[6]; };
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 D_80258980[];
 extern struct func_80246020_Struct_G D_801BBBF0;
 extern f64 D_80258B50;

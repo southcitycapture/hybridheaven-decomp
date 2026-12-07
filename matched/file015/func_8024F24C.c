@@ -7,6 +7,7 @@ extern func_8024EF6C_Vec D_80254ADC;
 struct func_8024F2D4_Obj;
 void func_8024F2D4(void *arg0, struct func_8024F2D4_Obj **arg1);
 
+extern s32 func_800178E8(void);
 void func_8024F24C(func_8024F24C_Struct *arg0, void **arg1) {
     extern s32 func_80010550();
     s32 v = arg0->unk5C;

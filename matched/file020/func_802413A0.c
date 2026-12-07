@@ -6,7 +6,7 @@ s32 func_801C3D20(f32, f32, f32);
 void func_801C3B10(s32);
 void func_801C3B2C(s32);
 void func_801FBB30(void);
-void func_80241420(void);
+extern void func_80241420(void *, s32);
 
 void func_802413A0(void *arg0, s32 arg1) {
     if (func_80126944() == 0) {

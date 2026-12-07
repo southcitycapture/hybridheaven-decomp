@@ -3,8 +3,8 @@
 struct func_801FB2FC_Obj;
 extern void func_80005700(s32);
 extern void func_80145310(s32, s32, s32);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
 extern s32 func_800058DC(s32, void *);
 void func_801FB2FC(s32 arg0, struct func_801FB2FC_Obj **arg1);

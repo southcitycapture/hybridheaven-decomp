@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern const u8 D_8025CBE0[];
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(s32, s32);
 typedef struct func_8024A0D4_Struct {

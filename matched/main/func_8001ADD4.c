@@ -81,8 +81,8 @@ extern func_8001ADD4_BlkE00 D_800FB3C0[];
 #define B700 D_800F51C0
 #define BE00 D_800FB3C0
 extern s64 D_801077C0[];
-extern void D_80116E80(s32);
-extern void func_80006214(s32);
+extern s32 D_80116E80(u16);
+extern s32 func_80006214(void *);
 
 void func_8001ADD4(s32 arg0, func_8001ADD4_StructObj **arg1) {
     s32 i;

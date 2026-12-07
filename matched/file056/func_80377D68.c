@@ -71,7 +71,7 @@ typedef struct {
     func_80377D68_Gfx *unk30;
 } func_80377D68_Node;
 
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern s32 func_80146088();
 extern func_80377D68_Node *D_8008DA88[];
 extern u8 D_80388770[];

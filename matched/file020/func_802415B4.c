@@ -10,6 +10,7 @@ extern f32 D_80246A68;
 extern f32 D_80246A6C;
 extern void func_802416EC();
 
+extern void func_80002A04(void);
 void func_802415B4(struct func_802415B4_Struct *arg0, s32 arg1) {
     if (arg0->unk3C == 0x19) {
         func_80002A04();

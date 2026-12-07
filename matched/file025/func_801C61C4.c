@@ -22,7 +22,7 @@ extern u8 D_800892B0[];
 extern f32 D_801DA508;
 extern s32 D_801DA50C;
 extern u8 D_801DA52C[];
-extern void func_801C6294(void);
+extern void func_801C6294(void *, void *);
 
 void func_801C61C4(s32 arg0, void **arg1)
 {

@@ -40,11 +40,12 @@ typedef struct func_8035D660_Obj {
 
 extern s32 func_80225540(void *);
 extern void func_80367914(void *, s32);
-extern void D_8035DF80(void);
+extern void D_8035DF80(void *, s32);
 extern void D_8013A28C(s32, func_8035D660_Vec);
 extern u8 D_80385650[];
 extern void func_8035DD80();
 
+extern s32 func_80006214(void *);
 void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
     func_8035D660_Obj *sp4C;
     func_8035D660_Sub *sp48;

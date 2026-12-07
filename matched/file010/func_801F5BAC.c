@@ -6,12 +6,12 @@ struct func_801F5BAC_In { u8 pad0[0x24]; struct func_801F5BAC_Mid *unk24; };
 struct func_801F5BAC_Struct { u8 pad0[0xC]; struct func_801F5BAC_In *unkC; u8 pad1[0x3C - 0x10]; u16 unk3C; };
 
 extern void func_80147370(void *, s32, s32, s32, s32);
-extern void func_801FCA4C(f32, f32, f32, f32, s32);
+extern void func_801FCA4C(s32, s32, f32, f32, u16);
 extern void func_801FCAE0(f32, f32, f32, s32);
 extern f64 D_80218CB0;
 extern f64 D_80218CB8;
 void func_801F5EFC();
-extern void func_8012A94C(void *, s32);
+extern s32 func_8012A94C(s32, s16);
 
 void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     u32 t;

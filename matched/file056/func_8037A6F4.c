@@ -14,7 +14,7 @@ extern func_8037A320_StructG *D_801BBCD0;
 extern u8 D_80388A6C;
 extern s8 D_8038A93C;
 void func_800058DC(void *, void *);
-s32 func_80010550(s32, s32, s32);
+extern s32 func_80010550(u32 **, void *);
 void func_80020744(s32);
 extern s32 func_80020DAC(s32);
 typedef struct func_8037A320_StructE {

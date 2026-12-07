@@ -23,7 +23,7 @@ struct func_8001EA48_Struct {
 
 extern struct func_8001EA48_Struct D_801BBBF0;
 extern void func_80005700();
-extern void func_801170DC(s32 arg0);
+extern s32 func_801170DC(s32);
 extern s16 D_80089354;
 extern s32 D_801BBD50;
 

@@ -1,7 +1,16 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8022B350();
+extern void func_8022B394();
+extern void func_8022B4A4();
+extern void func_8038CFC0();
+extern void func_8038D548();
+u32 D_8038D7F0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D548, (u32)func_8022B4A4, 0, 0 };
+/* hh-data-storage end */
 
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80229500();
 extern void func_8038CFF4();
 
@@ -148,7 +157,7 @@ struct func_8038CFF4_StructG {
 struct func_8038D5C0_StructGlobal;
 extern struct func_8038D5C0_StructGlobal D_801BBBF0;
 #define D_801BBBF0 (((struct func_8038CFF4_StructG *)&D_801BBBF0)[0])
-extern s32 func_802292D0();
+extern void func_802292D0(void *, void *);
 
 #define ISP1 (dc == ((struct func_8038CFF4_StructObj0 *)arg0->unkC2)->unkC)
 
@@ -317,7 +326,7 @@ void func_8038D45C(void *arg0, void *arg1, void *arg2) {
     OBJ->unkA2 = state->unk2D9;
 }
 
-extern void D_8038D45C(void *, void *, void *, void *);
+extern void D_8038D45C(void *, void *, void *);
 #define func_8038D45C D_8038D45C
 #undef OBJ
 #undef D_8038D45C
@@ -444,7 +453,7 @@ struct func_8038D5C0_StructGlobal {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern void func_8038D45C(void *, void *, void *, void *);
 extern struct func_8038D5C0_StructGlobal D_801BBBF0;
 extern struct func_8038D5C0_StructB D_801BC03C;
@@ -544,3 +553,8 @@ void func_8038D7B4(struct func_8038D7B4_Arg0 *arg0, struct func_8038D7B4_Arg1 *a
     func_8022A834();
 }
 
+
+/* Readonly diagnostics, formerly D_8038D820.s. */
+const u8 D_8038D820[0x5C] =
+    "\243\303\243\320\243\325(\243\264\300\273\275\303(\311\271):\304\276\271\324\267\277)\244\316\260\334\306\260\244\313\244\317\244\244\244\352\244\336\244\271 by kohira\n\000\000"
+    "\243\303\243\320\243\325(\243\264\300\273\275\303(\311\271))\244\316\271\266\267\342\273\327\271\315\263\253\273\317\n\000\000";

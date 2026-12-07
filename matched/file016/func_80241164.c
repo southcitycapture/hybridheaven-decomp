@@ -41,7 +41,7 @@ typedef struct func_80240A6C_Step {
     u16 unk2;
 } func_80240A6C_Step;
 extern func_80240A6C_Step D_80249958[20];
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012C6B4(s32);
 extern s32 func_80150584(void);
 extern void func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);

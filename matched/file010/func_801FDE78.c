@@ -5,7 +5,7 @@ struct func_801FDE78_Struct {
     u16 unkB0;
 };
 
-extern void func_80002BAC(s32);
+extern s32 func_80002BAC(s32);
 extern void func_80020718(s32);
 extern void func_800058DC();
 extern void func_801FDEDC();

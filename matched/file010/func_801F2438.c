@@ -54,7 +54,7 @@ struct func_801F2438_StructGlobalMid {
 };
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
-extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
+extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
 #define POS ((struct func_801F2438_StructPos *)D_801BBBF0.unkE0->unk2C)
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 

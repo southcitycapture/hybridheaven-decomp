@@ -545,8 +545,8 @@ struct func_801E2EEC_StructP {
     struct func_801E2EEC_StructQ *unk0;
 };
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 func_8038D830[];
 extern s32 func_8038D850;
@@ -878,8 +878,9 @@ s32 func_801E36F8(s32 arg0, s32 arg1) {
 }
 #undef func_801C2420
 
+extern u8 D_801DAB14__func_801E3814[];
 extern u8 func_801DAAF0[];
-extern void func_80005670(void *, void *);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CFD28(s32);
 extern void func_801CFD34(s32);
 extern void func_801CC530(void);
@@ -898,7 +899,7 @@ extern u8 D_801DB360[];
 extern u8 D_801DB594[];
 
 #define BASE (((struct func_801E3814_StructNode **)func_801DAAF0)[9])
-#define B2 (*(struct func_801E3814_StructNode **)(func_801DAE70 - 0x35C))
+#define B2 (*(struct func_801E3814_StructNode **)D_801DAB14__func_801E3814)
 
 s32 func_801E3814(s32 arg0, s32 arg1) {
     extern u8 func_801DAAF0[];
@@ -17194,7 +17195,7 @@ s32 func_801FFDD0(s32 arg0, s32 arg1) {
 
 #define func_80005670 func_80005670__func_801FFEF4
 
-extern void func_80005670(void *a0, void *a1);
+extern void *func_80005670(void *, s32 *);
 
 #define func_801FFEF4_NEXT(p) (*(u8 **)((u8 *)(p) + 0x8))
 

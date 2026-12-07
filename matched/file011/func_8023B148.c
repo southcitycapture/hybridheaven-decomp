@@ -27,7 +27,7 @@ extern u8 D_802406D0[];
 extern func_8023B148_S4 D_8023E5AC;
 extern func_8023B148_S4 D_8023E5B0;
 extern s32 D_8023A4AC(void *, u8);
-extern void D_8001B204(s32, s16, s16, void *, u8, s32);
+extern s32 D_8001B204(s32, s16, s16, void *, ...);
 
 void func_8023B148(void *arg0, u8 arg1) {
     func_8023B148_S4 sp5C;

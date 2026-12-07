@@ -159,8 +159,8 @@ typedef struct func_801E1F44_StructItem {
 typedef struct func_801E1F44_StructRoot {
     func_801E1F44_StructItem *items[22];
 } func_801E1F44_StructRoot;
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012CF8C(s32, s32, s32, s32);
 extern u8 D_801D96C8[];
@@ -240,8 +240,8 @@ typedef struct func_801E1F44_StructNode {
 } Node;
 typedef struct func_801E1F44_StructItem { u8 pad0[0x22]; u8 active; u8 pad23[13]; Node *node; } Item;
 typedef struct func_801E1F44_StructRoot { Item *items[8]; Item *pool[14]; } Root;
-extern void func_80005E44(s32,void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32,s32,s32,s32);
 extern void func_8012CF8C(s32,s32,s32,s32);
 extern u8 D_801D96C8[];

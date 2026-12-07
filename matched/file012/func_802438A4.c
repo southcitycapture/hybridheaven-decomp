@@ -20,6 +20,7 @@ extern void func_8022696C();
 extern u8 func_80237250[];
 extern u8 func_80243920[];
 
+extern void func_800058DC(void *, s32);
 void func_802438A4(struct func_802438A4_Struct *arg0, s32 arg1) {
     struct func_802438A4_S2C *s = arg0->unk2C;
     struct func_802438A4_S34 *p = arg0->unk34;

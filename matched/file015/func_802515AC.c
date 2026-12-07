@@ -21,6 +21,7 @@ struct func_802515AC_Root {
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 extern f32 D_8025A1FC;
 
+extern s32 func_8012C6B4(s32);
 void func_802515AC(struct func_802515AC_Struct *arg0) {
     s32 temp_v0;
     s32 sp28;

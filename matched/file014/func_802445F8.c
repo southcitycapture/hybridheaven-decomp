@@ -6,7 +6,7 @@ struct func_802438E4_Table {
 };
 extern struct func_802438E4_Table D_802484DC;
 extern s32 func_8001EF38(f32, f32);
-extern void func_8012A94C(void *, s32);
+extern s32 func_8012A94C(s32, s16);
 extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
 struct func_80244714_StructChild {
     u8 pad[0x78];
@@ -45,7 +45,7 @@ struct func_80246478_Child {
     u8 pad0[0x78];
     s16 unk78;
 };
-extern s32 D_80010550();
+extern u16 D_80010550(u32 **, void *);
 extern func_802455D8_Mid *D_801BBCD0;
 extern void func_800058DC();
 extern s32 func_80242890();

@@ -1,7 +1,16 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8022B350();
+extern void func_8022B394();
+extern void func_8022B4A4();
+extern void func_8038CFC0();
+extern void func_8038D6DC();
+u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D6DC, (u32)func_8022B4A4, 0, 0 };
+/* hh-data-storage end */
 
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80229500();
 extern void func_8038CFF4();
 
@@ -502,7 +511,7 @@ struct func_8038D76C_StructB {
     u8 pad0[0x30];
     s32 unk30;
 };
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58(void *, void *);
 extern u8 func_8022B3E0[];
 extern u8 D_8038D76C[];
 
@@ -625,9 +634,14 @@ void func_8038D76C(struct func_8038D76C_StructObj *arg0, void *arg1) {
 #undef func_8022AB58
 #undef func_8022B3E0
 
-void *func_8022A834(s32 arg0, struct func_8022A834_Struct *arg1);
+extern void func_8022A834(void *, void *);
 
 void func_8038D950(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 
+
+/* Readonly diagnostics, formerly D_8038D9A0.s. */
+const u8 D_8038D9A0[0x64] =
+    "\243\303\243\320\243\325(\273\315\300\273\275\303(\276\327\267\342\307\310):\304\276\271\324\267\277)\244\316\260\334\306\260\244\313\244\317\244\244\244\352\244\336\244\271 by kohira\n\000\000"
+    "\243\303\243\320\243\325(\273\315\300\273\275\303(\276\327\267\342\307\310))\244\316\271\266\267\342\273\327\271\315\263\253\273\317\n\000\000";

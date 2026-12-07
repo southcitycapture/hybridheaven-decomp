@@ -33,8 +33,8 @@ extern s32 D_8038D8CC;
 extern u8 D_801EA4F0[];
 extern u8 D_801D9040[];
 extern u8 D_801DA198[];
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 
 #define T (*(func_801E3ED4_StructT **)&D_8038D8D0)

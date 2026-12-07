@@ -1,6 +1,6 @@
 #include "common.h"
 extern void func_80145348(s32, s32, s32);
-extern void func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern void func_8037D5C4(s32, s32, u16, s32, s32, s32, s32, s32);
 
 

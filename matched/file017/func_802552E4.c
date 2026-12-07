@@ -4,7 +4,7 @@ extern void func_800058DC(void *, void *);
 extern s32 func_800178E8(void);
 extern void func_800179B0(void *);
 extern void func_80020718(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80133980(s32);
 extern void func_801C2F0C(s32, void *);
 typedef struct func_80253C20_Inner {

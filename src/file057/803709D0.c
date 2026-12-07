@@ -67,8 +67,15 @@ void func_803709D0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file057/803709D0/D_8038B280.s")
-
+/* Readonly diagnostics, formerly D_8038B280.s. */
+const u8 D_8038B280[0x114] =
+    "error  \245\322\245\303\245\310\245\321\245\277\241\274\245\363 \245\354\245\331\245\353 = %d\n\000\000"
+    "Error \244\304\244\253\244\337\245\250\245\325\245\247\245\257\245\310\244\316\274\357\316\340\244\254\264\326\260\343\244\303\244\306\244\244\244\336\244\271. %d\n\000\000\000"
+    "Error  \244\304\244\253\244\337\244\316\274\357\316\340 %d\n\000"
+    "bwp->jfg.tokushu_on %d   bwp %08x s_effect_step %04x  s_effect_gcnt %d\n\000"
+    "\245\242\245\244\245\306\245\340\310\326\271\346 %d \244\316\245\250\245\325\245\247\245\257\245\310\244\317\302\270\272\337\244\267\244\336\244\273\244\363\n\000"
+    "waza_success_flg %d\n\000\000\000\000"
+    "\245\326\245\354\245\271 \245\250\245\325\245\247\245\257\245\310 \275\252\316\273\n";
 
 typedef struct func_80370AB4_Struct {
     u8 pad0[0x2];
@@ -250,8 +257,8 @@ typedef struct func_803709D0_StructGlobal {
     f32 unk103C;
     f32 unk1040;
 } func_803709D0_StructGlobal;
-extern void func_80006214(void *);
-extern void func_8013A334(f32 *a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_80006214(void *);
+extern void *func_8013A334(void *, void *, void *, u16);
 typedef struct func_803709D0_StructObj {
     u8 pad[0x68];
     void *unk68;
@@ -1498,7 +1505,7 @@ typedef struct {
     u8 pad7D[0x13];
     func_80372D9C_StructB *unk90;
 } func_80372D9C_Struct;
-extern void func_8035AFEC(s32 a0, u8 a1, func_80372D9C_Struct *a2, u8 *a3);
+extern void *func_8035AFEC(s32, u8);
 extern void func_8035C638(func_80372D9C_Struct *a0);
 
 #define func_8035AFEC func_8035AFEC__func_80372D9C
@@ -1772,7 +1779,7 @@ typedef struct func_80373634_Struct {
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 func_8035AFEC(s32, u8);
-extern void func_8035C638(void *, void *);
+extern void func_8035C638(void *);
 extern void func_80372D9C(void *, f32, f32, f32);
 
 #define FABS(x) (((x) < 0.0f) ? -(x) : (x))

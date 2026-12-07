@@ -8,7 +8,7 @@ typedef struct func_801C5B2C_Struct {
 extern func_801C5B2C_Struct D_800892B0;
 extern f32 D_801DA508;
 extern void func_800058DC(void *, void *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 typedef struct func_801C6294_S1 {
     u8 pad[0x90];
     u16 unk90;

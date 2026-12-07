@@ -43,7 +43,7 @@ typedef struct {
     func_802455D8_Sub *unk2C;
 } func_802455D8_Mid;
 extern void func_8037BB4C(s16, f32, f32, s16);
-extern s32 D_80010550();
+extern u16 D_80010550(u32 **, void *);
 extern func_802455D8_Mid *D_801BBCD0;
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern struct func_802438E4_Table D_80248524;

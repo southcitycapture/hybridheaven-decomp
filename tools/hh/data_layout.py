@@ -130,9 +130,11 @@ def storage_problem(text, block):
     return None
 
 
-def subsegments(segment, start_rom, vram, data_rom, layout):
+def subsegments(segment, start_rom, vram, data_rom, layout, data_end=None):
     """splat lines for a code segment's data blob starting at ROM data_rom: generic `data` spans around each unit's
-    own `.data` span (in address order). A blob with no owner stays one generic line."""
+    own `.data` span (in address order). A blob with no owner stays one generic line. data_end: ROM where the
+    segment's .data ends (its per-file .rodata starts, gen_splat.py); a unit span reaching it leaves no empty generic
+    line behind (12-07, single-file overlays whose one C unit owns all of the segment's .data)."""
     rom = lambda address: start_rom + address - vram
     spans = sorted((a, n, cf) for (seg, cf), (a, n) in layout.items() if seg == segment)
     out, cursor = [], data_rom
@@ -143,7 +145,10 @@ def subsegments(segment, start_rom, vram, data_rom, layout):
             out.append('      - [0x%X, data]' % cursor)
         out.append('      - [0x%X, .data, %s/%s]' % (rom(address), segment, cf))
         cursor = rom(address + size)
-    out.append('      - [0x%X, data]' % cursor)
+    if data_end is None or cursor < data_end:
+        out.append('      - [0x%X, data]' % cursor)
+    elif cursor > data_end:
+        raise ValueError('.data ownership runs into the readonly data of ' + segment)
     return out
 
 

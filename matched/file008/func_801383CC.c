@@ -1,9 +1,9 @@
 #include "context.h"
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 void func_801387C0(s32 arg0, s32 arg1);
 
 extern s32 func_8012C6B4(s32);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern f32 D_8018DCF4;
 extern f32 D_8018DCF8;
 

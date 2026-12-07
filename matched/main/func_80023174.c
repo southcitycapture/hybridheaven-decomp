@@ -173,6 +173,12 @@ typedef struct SndRamp {
 extern s16 D_80047FD0[3];
 
 /* GGA: trkUpdate */
+extern void func_8002622C(void);
+extern void func_80025500(void);
+extern void func_800244C8(void);
+extern void func_80024918(void);
+extern void func_80024E0C(void);
+extern void func_8002538C(void);
 void func_80023174(void) {
 #define TRK ((SndTrack *)D_800CBDA4)
     s32 kind;

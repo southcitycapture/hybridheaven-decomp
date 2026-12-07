@@ -25,7 +25,7 @@ extern void func_801C3C3C(s32);
 extern void func_800058DC(void *, void *);
 extern void func_801C2580();
 extern void func_801C3BAC(u16);
-extern void func_801C3B48(s32);
+extern s32 func_801C3B48(s32);
 extern s32 func_80010550(s32, s32);
 extern struct func_801C2E20_Struct10 D_801E0B10;
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;

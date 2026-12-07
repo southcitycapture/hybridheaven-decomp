@@ -7,7 +7,7 @@ typedef struct func_801F74FC_Struct {
 } func_801F74FC_Struct;
 
 
-extern void func_8012CE9C(s32, s32, func_801F74FC_Struct, s32);
+extern s32 func_8012CE9C(void *, void *, func_801F74FC_Struct, s32);
 extern func_801F74FC_Struct D_80216EB8;
 
 void func_801F74FC(func_801F74FC_Obj *arg0, s32 arg1) {

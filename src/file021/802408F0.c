@@ -35,7 +35,7 @@ extern u8 D_80256EB8[];
 extern void func_801C3B2C();
 extern void func_801C3B10();
 extern void func_801C2F0C(s32 arg0, s16 *arg1);
-extern void D_8011AAF4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
+extern s32 D_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_80240B24_Struct;
 void func_80240B24(struct func_80240B24_Struct *arg0, s32 arg1);
 struct func_80240E30_Struct;

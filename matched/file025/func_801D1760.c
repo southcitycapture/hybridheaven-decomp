@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_8013B570(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_801D17D0();
 extern u8 D_801BC3D8[];
 extern s32 D_801DB174;

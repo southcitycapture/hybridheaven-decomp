@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8001B204(s32, s32, s32, void *, s32);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 struct func_801DB190_G { u8 pad0[0x1C6]; u16 unk1C6; u16 unk1C8; };

@@ -3,7 +3,7 @@ extern u8 D_801E1110[];
 void func_801CDDF8(void);
 
 
-extern void func_801C25B0(void *arg0);
+extern s32 func_801C25B0(void *);
 extern func_801CDD3C_StructGfx *D_801DABE8;
 extern func_801CDD3C_StructGfx D_801E0D10[];
 extern func_801CDD3C_StructGfx D_801E0F10[];

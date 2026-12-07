@@ -5,6 +5,7 @@ void func_800058DC(s32, void *);
 
 extern void func_8024781C();
 
+extern s32 func_80133A24(s32);
 void func_802477E0(s32 arg0, s32 arg1) {
     if (func_80133A24(0x75) == 0) {
         func_800058DC(arg0, func_8024781C);
@@ -62,7 +63,7 @@ static const u8 hh_strings_80258BD0[] = {
 
 extern s32 func_801C2FF8();
 extern void func_80020718(s32);
-extern void func_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void func_80247A2C(s32 arg0, s32 arg1);
 extern u8 D_80258BD0[];
 
@@ -80,6 +81,7 @@ typedef struct func_802478B4_StructState {
     f32 a, b, c, d, e, f;
 } func_802478B4_StructState;
 
+extern s32 func_800178E8(void);
 void func_802478B4(s32 arg0, s32 arg1) {
     func_802478B4_StructState *p;
     func_802478B4_Struct s;

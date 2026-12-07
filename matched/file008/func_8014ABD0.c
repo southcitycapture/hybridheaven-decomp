@@ -12,7 +12,7 @@ typedef struct func_8014ABD0_Struct {
 extern void func_80005700(s32);
 extern void func_8001F6FC(void);
 extern s32 func_80126944(void);
-extern void func_80236C60(void);
+extern s32 func_80236C60(void);
 
 void func_8014ABD0(s32 arg0, s32 arg1) {
     if (((func_8014ABD0_Struct *) D_801BBBF0)->unk1035 == 0) {

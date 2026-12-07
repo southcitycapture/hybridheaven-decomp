@@ -8,6 +8,7 @@ void func_80006214();
 struct func_801D4068_Struct3 { u8 pad[8]; f32 unk8; };
 struct func_801D4068_StructB { u8 pad[0x2C]; struct func_801D4068_Struct3 *unk2C; };
 struct func_801D4068_StructA { u8 pad[0x24]; struct func_801D4068_StructB *unk24; };
+extern void D_801D4008(s32);
 void func_801D4068(struct func_801D4068_StructA *arg0) {
     f32 t;
 

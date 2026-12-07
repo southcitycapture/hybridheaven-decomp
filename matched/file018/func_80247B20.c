@@ -13,7 +13,7 @@ extern u8 *D_8025C6F0;
 extern s8 D_8025C704;
 extern void func_80005670();
 extern void func_800058DC(void *, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct func_80247A1C_StructObj {
     u8 pad0[0x78];
     s16 unk78;

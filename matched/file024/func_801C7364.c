@@ -39,7 +39,7 @@ extern u8 *D_801CFD90[];
 extern func_801C5F04_StructNode *D_801CFD98[];
 extern s8 D_801CFDA6[];
 extern void (*D_801CCB04)(void *, s32, u8);
-extern void func_80005E44(s32, void *);
+extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_80147250(void *, s32, s32, s32, s32);
@@ -71,7 +71,7 @@ typedef struct func_801C7364_StructObj {
     func_801C7364_StructInner *inner;
 } func_801C7364_StructObj;
 extern void func_80002364(s32, s32, s32, s32);
-extern void func_80005FAC(s32, void *, void *);
+extern void *func_80005FAC(s32, void *, void *);
 extern void func_8012D918(s32, s32, s32, u8, s32);
 extern void func_800058DC(void *, void *);
 extern u8 D_801CCD78[];

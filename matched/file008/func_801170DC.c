@@ -23,7 +23,7 @@ typedef struct {
 extern void func_800058DC(s32 a, void (*f)(s32, s32));
 s32 func_80117204(u16 arg0);
 
-extern void func_80006088(void *a, s32 b, u8 *c);
+extern void func_80006088(void *);
 
 s32 func_801170DC(u16 arg0) {
     s32 idx;

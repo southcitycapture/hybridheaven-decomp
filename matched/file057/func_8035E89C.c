@@ -65,7 +65,7 @@ typedef struct func_8035E438_Vec {
     u16 unk6;
     s32 unk8;
 } func_8035E438_Vec;
-extern void func_8013A28C(s32, func_8035E438_Vec);
+extern void func_8013A28C(s32, s32, s32, s32);
 typedef struct func_8035CDA8_Entry {
     u8 pad0[0x2];
     s16 unk2;

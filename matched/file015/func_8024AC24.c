@@ -10,6 +10,8 @@ extern func_8024AC24_Vec D_802534B8;
 extern u8 D_80253738[];
 extern u8 func_8024ACB8[];
 
+extern u16 func_80010550(u32 **, void *);
+extern s32 func_800178E8(void);
 void func_8024AC24(arg0, arg1)
 func_8024AC24_Struct *arg0;
 volatile s32 arg1;

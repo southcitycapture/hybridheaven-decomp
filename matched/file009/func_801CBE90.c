@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801170DC(s32);
+extern s32 func_801170DC(u16);
 
 struct func_801CBE90_Sub {
     u8 pad[0x34];

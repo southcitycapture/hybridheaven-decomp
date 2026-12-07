@@ -8,7 +8,7 @@ typedef struct { u8 pad[0x28]; } func_80254B3C_Node;
 #include "context.h"
 typedef struct func_80254B3C_S { u8 pad[0x24]; struct func_80254B3C_T *unk24; } func_80254B3C_S;
 typedef struct func_80254B3C_T { u8 pad[0x30]; u8 *unk30; } func_80254B3C_T;
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern void func_800058DC(void *, void *);
 extern void func_802577B4(void *, void *);
 extern void func_80020718(s32);

@@ -12,10 +12,10 @@ typedef struct func_803709D0_StructGlobal {
 extern func_803709D0_StructGlobal D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
-extern void func_8013A334(f32 *a0, s32 a1, s32 a2, s32 a3);
+extern void *func_8013A334(void *, void *, void *, u16);
 typedef struct func_803709D0_StructObj {
     u8 pad[0x68];
     void *unk68;

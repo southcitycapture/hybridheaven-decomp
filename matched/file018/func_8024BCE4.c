@@ -19,7 +19,7 @@ typedef struct func_80249A58_StructTbl {
 } func_80249A58_StructTbl;
 extern struct func_80249A58_StructTbl D_8025C728[];
 extern void func_80005700(void *);
-extern s32 func_800062F8(void *, s32);
+extern void func_800062F8(void *, s32);
 extern s32 func_8012C6B4(s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 typedef struct func_802491C4_StructNode {

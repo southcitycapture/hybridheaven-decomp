@@ -10,7 +10,7 @@ extern s8 D_8008EE83;
 extern u8 D_801BBBF0[];
 
 extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32);
-extern void func_8001B204(s32, s32, s32, void *);
+extern s32 func_8001B204(s32, s32, s32, void *, ...);
 extern s16 D_8008EBDA;
 extern s16 D_8008EBDC;
 extern s16 D_8008EBDE;
@@ -35,7 +35,7 @@ extern s16 D_8008EBD8;
 extern s32 D_8008EE7C;
 extern s8 D_8008EE80;
 extern u8 D_8004CC80[];
-extern u8 D_8004CC90[];
+extern const u8 D_8004CC90[];
 
 void func_800179B0(s32 arg0) {
     s32 var_s0;

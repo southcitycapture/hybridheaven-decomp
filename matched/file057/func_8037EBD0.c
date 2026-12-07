@@ -5,7 +5,7 @@ extern u8 *D_8008DA88;
 typedef struct func_8037EEC4_Inner { u8 pad[0xC]; u8 c; u8 d; u8 e; } func_8037EEC4_Inner;
 typedef struct func_8037EEC4_Obj { u8 pad[0x30]; func_8037EEC4_Inner *p; } func_8037EEC4_Obj;
 #define TBL ((func_8037EEC4_Obj **)&D_8008DA88)
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s16);
 extern s32 func_8037E438(void *, s32, s32, u8, s32, s8 *, s32);

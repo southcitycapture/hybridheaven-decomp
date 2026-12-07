@@ -31,7 +31,7 @@ extern u8 D_8038CB74[];
 extern u8 D_8038CB80[];
 extern void func_8038540C();
 extern void func_80020718(s32);
-extern s32 func_8001B204(s32, s32, s32, void *, s32, s32, s32);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 
 void func_80385208(func_80385208_Arg *arg0, void *arg1) {
     s16 var_v1;

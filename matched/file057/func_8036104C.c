@@ -12,7 +12,7 @@ typedef struct func_80360EF8_Struct {
     s32 unk4;
     s32 unk8;
 } func_80360EF8_Struct;
-extern void func_802256E4(func_80360EF8_Struct *, s32, s32);
+extern void *func_802256E4(s32, s32, s32);
 void *func_8035FF0C(u8 arg0);
 extern void *func_8035FFA8(void *arg0);
 typedef struct func_80360588_Struct {
@@ -93,6 +93,7 @@ extern void func_803605E4(s32, void *, u8);
 extern void func_80361BCC();
 extern void func_80363340();
 
+extern void *func_802256E4(s32, s32, s32);
 void func_8036104C(func_8036104C_Arg *arg0, s32 arg1) {
     func_8036104C_Sub *sub;
     func_8036104C_State *s;

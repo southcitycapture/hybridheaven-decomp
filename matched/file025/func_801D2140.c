@@ -1,10 +1,10 @@
 #include "common.h"
 extern void func_8012D844(void *, s32, s32);
 extern f64 func_80034C24();
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 u8 func_801D2140_bss_prefix[8];
 u64 D_801E13E8;
-u8 func_801D2140_bss_suffix[0x30];
+u8 func_801D2140_bss_suffix[0x10];
 extern u32 D_801E13F0;
 
 struct func_801D2140_Struct {

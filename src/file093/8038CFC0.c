@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80229500();
 extern void func_8038CFF4();
 
@@ -388,7 +388,10 @@ block_51:
 #undef func_80229260
 #undef func_802292D0
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file093/8038CFC0/D_8038E0F0.s")
+/* Readonly diagnostics, formerly D_8038E0F0.s. */
+const u8 D_8038E0F0[0x4] =
+    "\273\317\n";
+
 #define func_8012C6B4 func_8012C6B4__func_8038DAFC
 #define func_80229404 func_80229404__func_8038DAFC
 #define func_80229CE0 func_80229CE0__func_8038DAFC

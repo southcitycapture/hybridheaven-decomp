@@ -317,11 +317,13 @@ segments:
       - [0x4F6D20, c, file008/80117610]
       - [0x4F9330, c, file008/80119C20]
       - [0x4FB330, c, file008/8011BC20]
+      - [0x4FC680, pad]
       - [0x4FC6A0, c, file008/8011CF90]
       - [0x4FDB90, c, file008/8011E480]
       - [0x500850, c, file008/80121140]
       - [0x502980, c, file008/80123270]
       - [0x502CE0, c, file008/801235D0]
+      - [0x5045D0, pad]
       - [0x5045E0, c, file008/80124ED0]
       - [0x507480, c, file008/80127D70]
       - [0x509330, c, file008/80129C20]
@@ -341,9 +343,11 @@ segments:
       - [0x51CBB0, c, file008/8013D4A0]
       - [0x51CD30, c, file008/8013D620]
       - [0x51DD30, c, file008/8013E620]
+      - [0x521C70, pad]
       - [0x521C80, c, file008/80142570]
       - [0x5248D0, c, file008/801451C0]
       - [0x527470, c, file008/80147D60]
+      - [0x52A360, pad]
       - [0x52A370, c, file008/8014AC60]
       - [0x52B9C0, c, file008/8014C2B0]
       - [0x530480, c, file008/80150D70]
@@ -409,6 +413,7 @@ segments:
       - [0x57EF90, c, file009/801CD500]
       - [0x587960, c, file009/801D5ED0]
       - [0x588560, c, file009/801D6AD0]
+      - [0x58C6B0, pad]
       - [0x58C6C0, c, file009/801DAC30]
       - [0x58CF10, c, file009/801DB480]
       - [0x58DCE0, c, file009/801DC250]
@@ -508,6 +513,7 @@ segments:
     subsegments:
       - [0x5F1590, c, file012/802408F0]
       - [0x5F1CB0, c, file012/80241010]
+      - [0x5F2440, pad]
       - [0x5F2450, c, file012/802417B0]
       - [0x5F3A20, c, file012/80242D80]
       - [0x5F4AF0, c, file012/80243E50]
@@ -665,7 +671,8 @@ segments:
     exclusive_ram_id: slot802408F0
     subsegments:
       - [0x66EE90, c, file019/802408F0]
-      - [0x66F020, data]
+      - [0x66F020, .data, data/file019/data_80240A80]
+      - [0x670FA0, .rodata, file019/802408F0]
   - name: file020
     type: code
     start: 0x671030
@@ -740,6 +747,7 @@ segments:
     bss_size: 0x4570
     subsegments:
       - [0x6B2710, c, file025/801BF1A0]
+      - [0x6B3F90, pad]
       - [0x6B3FA0, c, file025/801C0A30]
       - [0x6B4930, c, file025/801C13C0]
       - [0x6B4A90, c, file025/801C1520]
@@ -753,16 +761,19 @@ segments:
       - [0x6C1160, c, file025/801CDBF0]
       - [0x6C13F0, c, file025/801CDE80]
       - [0x6C1CD0, c, file025/801CE760]
+      - [0x6C2620, c, file025/801CF0B0]
       - [0x6C3C00, c, file025/801D0690]
       - [0x6C4240, c, file025/801D0CD0]
       - [0x6C4990, c, file025/801D1420]
       - [0x6C4CD0, c, file025/801D1760]
+      - [0x6C5810, c, file025/801D22A0]
       - [0x6C6210, c, file025/801D2CA0]
       - [0x6C6540, c, file025/801D2FD0]
       - [0x6C6870, c, file025/801D3300]
       - [0x6C7C60, c, file025/801D46F0]
       - [0x6C8200, c, file025/801D4C90]
       - [0x6C8990, c, file025/801D5420]
+      - [0x6C90D0, c, file025/801D5B60]
       - [0x6C9570, c, file025/801D6000]
       - [0x6C9BC0, c, file025/801D6650]
       - [0x6CA1E0, pad]
@@ -781,13 +792,16 @@ segments:
       - [0x6D0880, .rodata, file025/801CCD20]
       - [0x6D0970, .rodata, file025/801CDE80]
       - [0x6D09B0, .rodata, file025/801CE760]
+      - [0x6D09C0, .rodata, file025/801CF0B0]
       - [0x6D09E0, .rodata, file025/801D0690]
       - [0x6D09F0, .rodata, file025/801D0CD0]
       - [0x6D0A20, .rodata, file025/801D1760]
+      - [0x6D0A30, .rodata, file025/801D22A0]
       - [0x6D0A40, .rodata, file025/801D3300]
       - [0x6D0AF0, .rodata, file025/801D46F0]
       - [0x6D0B00, .rodata, file025/801D4C90]
       - [0x6D0B10, .rodata, file025/801D5420]
+      - [0x6D0B20, .rodata, file025/801D5B60]
       - [0x6D0B30, .rodata, file025/801D6000]
       - [0x6D0B40, .rodata, file025/801D6650]
       - [0x6D0B50, .rodata, file025/801D6C80]
@@ -800,12 +814,14 @@ segments:
       - { type: .bss, vram: 0x801E11E0, name: file025/801CDE80 }
       - { type: bss, vram: 0x801E11F0, name: file025_bss_801E11F0 }
       - { type: .bss, vram: 0x801E1210, name: file025/801CE760 }
+      - { type: .bss, vram: 0x801E1230, name: file025/801CF0B0 }
       - { type: bss, vram: 0x801E1270, name: file025_bss_801E1270 }
       - { type: .bss, vram: 0x801E1310, name: file025/801D0690 }
       - { type: bss, vram: 0x801E1320, name: file025_bss_801E1320 }
       - { type: .bss, vram: 0x801E1350, name: file025/801D0CD0 }
       - { type: bss, vram: 0x801E1360, name: file025_bss_801E1360 }
       - { type: .bss, vram: 0x801E13E0, name: file025/801D1760 }
+      - { type: .bss, vram: 0x801E1400, name: file025/801D22A0 }
       - { type: bss, vram: 0x801E1430, name: file025_bss_801E1430 }
       - { type: .bss, vram: 0x801E14A0, name: file025/801D3300 }
       - { type: bss, vram: 0x801E1600, name: file025_bss_801E1600 }
@@ -814,6 +830,7 @@ segments:
       - { type: .bss, vram: 0x801E1670, name: file025/801D4C90 }
       - { type: bss, vram: 0x801E1680, name: file025_bss_801E1680 }
       - { type: .bss, vram: 0x801E16C0, name: file025/801D5420 }
+      - { type: .bss, vram: 0x801E16D0, name: file025/801D5B60 }
       - { type: bss, vram: 0x801E16F0, name: file025_bss_801E16F0 }
       - { type: .bss, vram: 0x801E1700, name: file025/801D6000 }
       - { type: bss, vram: 0x801E1720, name: file025_bss_801E1720 }
@@ -942,7 +959,7 @@ segments:
     subsegments:
       - [0x767200, c, file037/801E1BE0]
       - [0x76B270, .data, data/file037/data_801E5C50]
-      - [0x76C120, .rodata, file037/801E1BE0]
+      - [0x76C170, .rodata, file037/801E1BE0]
       - { type: bss, vram: 0x801E6E10 }
       - { type: .bss, vram: 0x801E6E50, name: file037/801E1BE0 }
   - name: file038
@@ -1057,7 +1074,7 @@ segments:
     subsegments:
       - [0x7B3750, c, file048/801E1BE0]
       - [0x7BB390, .data, data/file048/data_801E9820]
-      - [0x7BBC40, .rodata, file048/801E1BE0]
+      - [0x7BBFD0, .rodata, file048/801E1BE0]
       - { type: bss, vram: 0x801EA5F0 }
   - name: file049
     type: code
@@ -1171,8 +1188,10 @@ segments:
       - [0x7FC440, c, file057/80358820]
       - [0x8000E0, c, file057/8035C4C0]
       - [0x802B80, c, file057/8035EF60]
+      - [0x807F50, pad]
       - [0x807F60, c, file057/80364340]
       - [0x80B3D0, c, file057/803677B0]
+      - [0x80D4D0, pad]
       - [0x80D4F0, c, file057/803698D0]
       - [0x812580, c, file057/8036E960]
       - [0x8145F0, c, file057/803709D0]
@@ -1208,7 +1227,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x8307E0, c, file058/8038CFC0]
-      - [0x831450, data]
+      - [0x831450, .data, file058/8038CFC0]
+      - [0x831480, .rodata, file058/8038CFC0]
   - name: file059
     type: code
     start: 0x8314E0
@@ -1216,7 +1236,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x8314E0, c, file059/8038CFC0]
-      - [0x831E80, data]
+      - [0x831E80, .data, file059/8038CFC0]
+      - [0x831EB0, .rodata, file059/8038CFC0]
   - name: file060
     type: code
     start: 0x831F10
@@ -1224,7 +1245,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x831F10, c, file060/8038CFC0]
-      - [0x832750, data]
+      - [0x832750, .data, file060/8038CFC0]
+      - [0x832780, .rodata, file060/8038CFC0]
   - name: file061
     type: code
     start: 0x832810
@@ -1232,7 +1254,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x832810, c, file061/8038CFC0]
-      - [0x833200, data]
+      - [0x833200, .data, file061/8038CFC0]
+      - [0x833230, .rodata, file061/8038CFC0]
   - name: file062
     type: code
     start: 0x833290
@@ -1258,7 +1281,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x834900, c, file064/8038CFC0]
-      - [0x835530, data]
+      - [0x835530, .data, file064/8038CFC0]
+      - [0x835560, .rodata, file064/8038CFC0]
   - name: file065
     type: code
     start: 0x8355C0
@@ -1266,7 +1290,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x8355C0, c, file065/8038CFC0]
-      - [0x835D20, data]
+      - [0x835D20, .data, file065/8038CFC0]
+      - [0x835D50, .rodata, file065/8038CFC0]
   - name: file066
     type: code
     start: 0x835DB0
@@ -1274,7 +1299,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x835DB0, c, file066/8038CFC0]
-      - [0x836910, data]
+      - [0x836910, .data, file066/8038CFC0]
+      - [0x836940, .rodata, file066/8038CFC0]
   - name: file067
     type: code
     start: 0x836990
@@ -1282,7 +1308,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x836990, c, file067/8038CFC0]
-      - [0x837680, data]
+      - [0x837680, .data, file067/8038CFC0]
+      - [0x8376B0, .rodata, file067/8038CFC0]
   - name: file068
     type: code
     start: 0x837710
@@ -1290,7 +1317,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x837710, c, file068/8038CFC0]
-      - [0x838410, data]
+      - [0x838410, .data, file068/8038CFC0]
+      - [0x838440, .rodata, file068/8038CFC0]
   - name: file069
     type: code
     start: 0x8384A0
@@ -1307,7 +1335,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x838FB0, c, file070/8038CFC0]
-      - [0x839C60, data]
+      - [0x839C60, .data, file070/8038CFC0]
+      - [0x839C90, .rodata, file070/8038CFC0]
   - name: file071
     type: code
     start: 0x839CF0
@@ -1315,7 +1344,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x839CF0, c, file071/8038CFC0]
-      - [0x83A750, data]
+      - [0x83A750, .data, file071/8038CFC0]
+      - [0x83A780, .rodata, file071/8038CFC0]
   - name: file072
     type: code
     start: 0x83A7E0
@@ -1324,7 +1354,8 @@ segments:
     bss_size: 0x10
     subsegments:
       - [0x83A7E0, c, file072/8038CFC0]
-      - [0x83B250, data]
+      - [0x83B250, .data, file072/8038CFC0]
+      - [0x83B280, .rodata, file072/8038CFC0]
       - { type: bss, vram: 0x8038DAC0 }
   - name: file073
     type: code
@@ -1333,7 +1364,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x83B2E0, c, file073/8038CFC0]
-      - [0x83BF50, data]
+      - [0x83BF50, .data, file073/8038CFC0]
+      - [0x83BF80, .rodata, file073/8038CFC0]
   - name: file074
     type: code
     start: 0x83BFD0
@@ -1341,7 +1373,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x83BFD0, c, file074/8038CFC0]
-      - [0x83CBD0, data]
+      - [0x83CBD0, .data, file074/8038CFC0]
+      - [0x83CC00, .rodata, file074/8038CFC0]
   - name: file075
     type: code
     start: 0x83CC60
@@ -1349,7 +1382,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x83CC60, c, file075/8038CFC0]
-      - [0x83D690, data]
+      - [0x83D690, .data, file075/8038CFC0]
+      - [0x83D6C0, .rodata, file075/8038CFC0]
   - name: file076
     type: code
     start: 0x83D730
@@ -1357,7 +1391,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x83D730, c, file076/8038CFC0]
-      - [0x83E190, data]
+      - [0x83E190, .data, file076/8038CFC0]
+      - [0x83E1C0, .rodata, file076/8038CFC0]
   - name: file077
     type: code
     start: 0x83E220
@@ -1365,7 +1400,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x83E220, c, file077/8038CFC0]
-      - [0x83ECF0, data]
+      - [0x83ECF0, .data, file077/8038CFC0]
+      - [0x83ED20, .rodata, file077/8038CFC0]
   - name: file078
     type: code
     start: 0x83ED80
@@ -1373,7 +1409,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x83ED80, c, file078/8038CFC0]
-      - [0x83F5C0, data]
+      - [0x83F5C0, .data, file078/8038CFC0]
+      - [0x83F5F0, .rodata, file078/8038CFC0]
   - name: file079
     type: code
     start: 0x83F650
@@ -1390,7 +1427,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x8401A0, c, file080/8038CFC0]
-      - [0x8409B0, data]
+      - [0x8409B0, .data, file080/8038CFC0]
+      - [0x8409E0, .rodata, file080/8038CFC0]
   - name: file081
     type: code
     start: 0x840A40
@@ -1398,7 +1436,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x840A40, c, file081/8038CFC0]
-      - [0x841270, data]
+      - [0x841270, .data, file081/8038CFC0]
+      - [0x8412A0, .rodata, file081/8038CFC0]
   - name: file082
     type: code
     start: 0x841300
@@ -1406,7 +1445,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x841300, c, file082/8038CFC0]
-      - [0x841CB0, data]
+      - [0x841CB0, .data, file082/8038CFC0]
+      - [0x841CE0, .rodata, file082/8038CFC0]
   - name: file083
     type: code
     start: 0x841D50
@@ -1414,7 +1454,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x841D50, c, file083/8038CFC0]
-      - [0x842670, data]
+      - [0x842670, .data, file083/8038CFC0]
+      - [0x8426A0, .rodata, file083/8038CFC0]
   - name: file084
     type: code
     start: 0x842700
@@ -1422,7 +1463,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x842700, c, file084/8038CFC0]
-      - [0x843350, data]
+      - [0x843350, .data, file084/8038CFC0]
+      - [0x843380, .rodata, file084/8038CFC0]
   - name: file085
     type: code
     start: 0x8433D0
@@ -1430,7 +1472,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x8433D0, c, file085/8038CFC0]
-      - [0x843F50, data]
+      - [0x843F50, .data, file085/8038CFC0]
+      - [0x843F80, .rodata, file085/8038CFC0]
   - name: file086
     type: code
     start: 0x843FE0
@@ -1439,7 +1482,8 @@ segments:
     bss_size: 0x10
     subsegments:
       - [0x843FE0, c, file086/8038CFC0]
-      - [0x844C40, data]
+      - [0x844C40, .data, file086/8038CFC0]
+      - [0x844C70, .rodata, file086/8038CFC0]
       - { type: bss, vram: 0x8038DCB0 }
   - name: file087
     type: code
@@ -1448,7 +1492,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x844CD0, c, file087/8038CFC0]
-      - [0x845B30, data]
+      - [0x845B30, .data, file087/8038CFC0]
+      - [0x845B60, .rodata, file087/8038CFC0]
   - name: file088
     type: code
     start: 0x845BD0
@@ -1456,7 +1501,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x845BD0, c, file088/8038CFC0]
-      - [0x846590, data]
+      - [0x846590, .data, file088/8038CFC0]
+      - [0x8465C0, .rodata, file088/8038CFC0]
   - name: file089
     type: code
     start: 0x846620
@@ -1464,7 +1510,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x846620, c, file089/8038CFC0]
-      - [0x847390, data]
+      - [0x847390, .data, file089/8038CFC0]
+      - [0x8473C0, .rodata, file089/8038CFC0]
   - name: file090
     type: code
     start: 0x847440
@@ -1472,7 +1519,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x847440, c, file090/8038CFC0]
-      - [0x847DF0, data]
+      - [0x847DF0, .data, file090/8038CFC0]
+      - [0x847E20, .rodata, file090/8038CFC0]
   - name: file091
     type: code
     start: 0x847E80
@@ -1480,7 +1528,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x847E80, c, file091/8038CFC0]
-      - [0x848980, data]
+      - [0x848980, .data, file091/8038CFC0]
+      - [0x8489B0, .rodata, file091/8038CFC0]
   - name: file092
     type: code
     start: 0x848A20
@@ -1488,7 +1537,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x848A20, c, file092/8038CFC0]
-      - [0x8493B0, data]
+      - [0x8493B0, .data, file092/8038CFC0]
+      - [0x8493E0, .rodata, file092/8038CFC0]
   - name: file093
     type: code
     start: 0x849470
@@ -1505,7 +1555,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x84A5C0, c, file094/8038CFC0]
-      - [0x84B690, data]
+      - [0x84B690, .data, file094/8038CFC0]
+      - [0x84B6C0, .rodata, file094/8038CFC0]
   - name: file095
     type: code
     start: 0x84B720
@@ -1513,7 +1564,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x84B720, c, file095/8038CFC0]
-      - [0x84C880, data]
+      - [0x84C880, .data, file095/8038CFC0]
+      - [0x84C8B0, .rodata, file095/8038CFC0]
   - name: file096
     type: code
     start: 0x84C910
@@ -1521,7 +1573,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x84C910, c, file096/8038CFC0]
-      - [0x84D510, data]
+      - [0x84D510, .data, file096/8038CFC0]
+      - [0x84D540, .rodata, file096/8038CFC0]
   - name: file097
     type: code
     start: 0x84D5A0
@@ -1529,7 +1582,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x84D5A0, c, file097/8038CFC0]
-      - [0x84DC50, data]
+      - [0x84DC50, .data, file097/8038CFC0]
+      - [0x84DC80, .rodata, file097/8038CFC0]
   - name: file098
     type: code
     start: 0x84DCF0
@@ -1537,7 +1591,8 @@ segments:
     exclusive_ram_id: slot8038CFC0
     subsegments:
       - [0x84DCF0, c, file098/8038CFC0]
-      - [0x84E9A0, data]
+      - [0x84E9A0, .data, file098/8038CFC0]
+      - [0x84E9D0, .rodata, file098/8038CFC0]
   - name: file099
     type: code
     start: 0x84EA40
@@ -1545,7 +1600,8 @@ segments:
     exclusive_ram_id: slot8038B7E0
     subsegments:
       - [0x84EA40, c, file099/8038B7E0]
-      - [0x84EF90, data]
+      - [0x84EF90, .data, file099/8038B7E0]
+      - [0x84F440, .rodata, file099/8038B7E0]
   - name: file100
     type: code
     start: 0x8505A0

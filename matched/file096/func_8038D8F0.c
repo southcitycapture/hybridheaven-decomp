@@ -39,6 +39,8 @@ extern u8 D_801BBBF0[];
 extern u8 func_8022B3E0[];
 extern s32 func_8022AB58();
 
+extern s32 func_8038D694();
+extern void func_800058DC(void *, s32);
 void func_8038D8F0(func_8038D8F0_Struct *arg0, s32 arg1)
 {
   func_8038D8F0_A *a1;

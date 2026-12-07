@@ -267,7 +267,7 @@ struct func_8012A72C_Arg {
 };
 
 extern struct func_8012A72C_Obj *D_801BBCD0;
-void func_8001EF38(f32, f32);
+extern s16 func_8001EF38(f32, f32);
 
 void func_8012A72C(struct func_8012A72C_Arg *arg0) {
     struct func_8012A72C_Vec *a;
@@ -421,13 +421,13 @@ s32 func_8012A7F4(func_8012A7F4_StructArg *arg0, f32 x, f32 z, s16 speed) {
 
 
 #define func_8012A7F4 func_8012A7F4__decl352
-extern void func_8012A7F4(s32, s32, s32, s16);
+extern s32 func_8012A7F4(s32, s32, s32, s16);
 
-void func_8012A94C(s32 arg0, s16 arg1) {
+s32 func_8012A94C(s32 arg0, s16 arg1) {
     struct func_8012A72C_Vec *temp_v0;
 
     temp_v0 = D_801BBCD0->vec;
-    func_8012A7F4(arg0, *(s32 *)&temp_v0->x, *(s32 *)&temp_v0->y, arg1);
+    return func_8012A7F4(arg0, *(s32 *)&temp_v0->x, *(s32 *)&temp_v0->y, arg1);
 }
 #undef func_8012A7F4
 

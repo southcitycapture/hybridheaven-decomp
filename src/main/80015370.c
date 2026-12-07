@@ -94,8 +94,8 @@ extern s32 func_8001559C();
 #define func_80015680 func_80015680__decl91
 extern void func_80015680(s32, s32, void *);
 #define func_80015798 func_80015798__decl93
-extern void func_80015798(s32, s32, void *);
-extern void func_800158C0(s32, s32, void *);
+extern s32 func_80015798(s32, u8 *, void *);
+extern s32 func_800158C0(s32, s32, void *);
 extern s32 func_800165CC();
 extern void func_80016634();
 extern void func_80016730();
@@ -617,6 +617,7 @@ typedef struct func_80015A64_Struct {
 } func_80015A64_Struct;
 
 /* GGA: picReadPalette */
+extern s32 func_80016D50(s32);
 void func_80015A64(s32 arg0, func_80015A64_Struct *arg1) {
     s32 r;
     s32 g;
@@ -646,6 +647,7 @@ extern s32 D_8008DC98;
 extern s32 D_8008DC9C;
 
 /* GGA: picReadHeader */
+extern s32 func_80016D50(s32);
 void func_80015B50(struct func_80015B50_Struct *arg0) {
     u8 sp2C[4];
     s32 sp28;
@@ -703,6 +705,8 @@ extern s32 func_80016340(void *);
 extern void func_80015F14(void *, s32, s32, s32);
 
 /* GGA: picDecodeDirect */
+extern s32 func_800162EC(void);
+extern s32 func_80016CE4(void);
 void func_80015D9C(func_80015D9C_Struct *arg0) {
     u32 var_s2;
     s32 var_s4;
@@ -753,6 +757,8 @@ void func_80015D9C(func_80015D9C_Struct *arg0) {
 
 
 /* GGA: picChainDirect */
+extern s32 func_80016D50(s32);
+extern s32 func_80016CE4(void);
 void func_80015F14(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s2 = 1;
 
@@ -800,6 +806,10 @@ typedef struct func_80016058_Struct {
 } func_80016058_Struct;
 
 /* GGA: picDecodeSkips */
+extern s32 func_80016CE4(void);
+extern s32 func_80016D50(s32);
+extern s32 func_80016340(void *);
+extern s32 func_800161A0();
 void func_80016058(func_80016058_Struct *arg0) {
     s32 temp_lo;
     s32 temp_s0;
@@ -1131,7 +1141,7 @@ void func_80016950(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 #undef func_80016B40
 
 
-extern u8 D_8004C964[];
+extern const u8 D_8004C964[];
 
 /* GGA: picParseHex */
 s32 func_80016A24(s8 *arg0) {
@@ -1321,7 +1331,7 @@ s32 func_80016D50(s32 arg0) {
 
 extern s32 func_80017384(s32 arg0, u16 arg1);
 #define func_800173B8 func_800173B8__decl1139
-extern void func_800173B8(s32, s32);
+extern s32 func_800173B8(s32, s32);
 
 /* GGA: resClearTable */
 void func_80016DF0(void) {
@@ -1360,6 +1370,9 @@ s32 func_80016E40(s32 arg0) {
 #undef func_80016EAC
 
 
+extern s32 func_80016F90(void);
+extern s32 func_800173B8(s32, s32);
+extern s32 func_8001703C(s32);
 s32 func_80016EAC(arg0, arg1)
 u16 arg0;
 s32 arg1;
@@ -1380,6 +1393,8 @@ s32 arg1;
 
 extern s32 D_80016EAC(u16, s32);
 
+extern s32 func_800173B8(s32, s32);
+extern s32 func_80016F90(void);
 s32 func_80016F34(u16 arg0, s32 arg1, s32 arg2) {
     if (D_80016EAC(arg0, arg1) != 0) {
         return 1;
@@ -1469,7 +1484,6 @@ s32 func_80017064(u16 arg0)
   {
     if (func_80017014(i) == arg0)
     {
- do { } while (0);
       return i;
     }
   }
@@ -1483,7 +1497,7 @@ s32 func_80017064(u16 arg0)
 s32 func_8001703C(s32 arg0);
 s32 func_80017064(s32);
 #define func_800173E4 func_800173E4__decl1290
-void func_800173E4(s32);
+extern s32 func_800173E4(s32);
 extern s32 func_8001F540();
 
 #undef func_8001703C
@@ -1495,7 +1509,7 @@ extern s32 func_8001F540();
 #define func_800173E4 func_800173E4__func_800170C8_79141b46
 s32 func_8001703C(s32 arg0);
 s32 func_80017064(u16 arg0);
-void func_800173E4(s32);
+extern s32 func_800173E4(s32);
 
 s32 func_800170C8(u16 arg0) {
     s32 idx;
@@ -1528,7 +1542,7 @@ s32 func_80017064(s32);
 #define func_80017064 func_80017064__func_80017120_adbd7ed4
 #define func_800173E4 func_800173E4__func_80017120_adbd7ed4
 s32 func_80017064(u16 arg0);
-void func_800173E4(s32);
+extern s32 func_800173E4(s32);
 
 
 s32 func_80017120(u16 arg0) {
@@ -1604,6 +1618,7 @@ loop_1:
 s32 func_80017480(u16, s32);
 
 /* GGA: resFreeNotInList */
+extern s32 func_800170C8();
 s32 func_80017254(s32 arg0) {
     u16 temp_s0;
     u16 temp_v0;
@@ -1635,6 +1650,7 @@ loop_1:
 
 extern s32 func_800174CC(s32 arg0);
 
+extern s32 func_800173E4(s32);
 s32 func_800172F4(void) {
     s32 temp_s0;
 
@@ -1650,6 +1666,8 @@ s32 func_800172F4(void) {
 
 
 /* GGA: resFreeAddr */
+extern s32 func_800174CC(s32);
+extern s32 func_800173E4(s32);
 s32 func_80017344(s32 arg0) {
     s32 temp_v0;
 
@@ -1783,7 +1801,7 @@ struct func_80017608_Struct {
     u16 unk42FC;
 };
 
-extern void func_800170C8(u16);
+extern s32 func_800170C8(u16);
 extern struct func_80017608_Struct D_800892B0;
 extern u8 D_8008E7C0[];
 extern u8 D_8008E9C0[];
@@ -1983,14 +2001,50 @@ void func_80017990(s32 arg0) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/80015370/D_8004C880.s")
+/* Readonly objects, formerly D_8004C880.s D_8004C930.s D_8004C964.s. */
+/* the decoder's diagnostics; D_8004C930 is not an object of its own: splat's label inside the fourth string
+   (main/8001EAD0 addresses a float table backwards from it), still defined at its address by the linker script.
+   D_8004C964 is the hex digit table func_80016A24 reads, then more diagnostics. */
+const u8 D_8004C880[0xE4] =
+    "picDecode: unknown format\n\000\000"
+    "PIC: decode overrun(pset). x=%d, y=%d\n\000\000"
+    "PIC: decode overrun(reset). x=%d, y=%d\n\000"
+    "PIC: decode overrun(pset). x=%d, y=%d\n\000\000"
+    "PIC: decode overrun(pset8). x=%d, y=%d\n\000"
+    "PIC: decode overrun(pset4). x=%d, y=%d\n";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/80015370/D_8004C930.s")
+const u8 D_8004C964[0x31C] =
+    "0123456789abcdef\000\000\000\000"
+    "PIC: warning: use frame buffer\n\000"
+    "PIC: fatal: no memory\n\000\000"
+    "\245\273\245\260\245\341\245\363\245\310\305\270\263\253\276\360\312\363\245\306\241\274\245\326\245\353\244\362\301\264\245\257\245\352\245\242\244\267\244\336\244\267\244\277\n\000\000\000"
+    "\245\273\245\260\245\341\245\363\245\310\305\270\263\253\315\321\244\316\270\307\304\352\316\316\260\350\244\362 %x \260\312\271\337\244\313 %x Hbyte \263\316\312\335\244\267\244\336\244\267\244\277\n\000\000\000"
+    "seginfo_Tail \245\250\245\351\241\274\n\000\000\000\000"
+    "romNo[%d] \244\317\305\270\263\253\316\316\260\350\244\313\302\270\272\337\244\267\244\336\244\273\244\363\241\243\n\000\000\000"
+    "romNo[%d] \244\316\305\270\263\253\316\316\260\350\244\362\262\362\312\374\244\267\244\336\244\267\244\277\241\243\n\000\000\000"
+    "romNo[%d] \244\317\305\270\263\253\316\316\260\350\244\313\302\270\272\337\244\267\244\336\244\273\244\363\241\243\n\000\000\000"
+    "\270\307\304\352\305\270\263\253\316\316\260\350\244\317\263\316\312\335\244\265\244\354\244\306\244\244\244\336\244\273\244\363\241\243%x\n\000\000\000"
+    "\270\307\304\352\305\270\263\253\316\316\260\350 %x \244\362\262\362\312\374\244\267\244\336\244\267\244\277\241\243\n\000\000\000"
+    "\305\270\263\253\316\316\260\350:[%x] \244\317 segw \244\313\302\270\272\337\244\267\244\336\244\273\244\363\241\243\n\000"
+    "\305\270\263\253\316\316\260\350:[%x] \244\362 segw \244\253\244\351\276\303\265\356\244\267\244\336\244\267\244\277\241\243\n\000\000\000"
+    "\277\267\244\267\244\244\245\273\245\260\245\341\245\363\245\310\270\306\244\323\275\320\244\267 %d\n \000\000\000"
+    "\305\320\317\277\245\252\241\274\245\320\241\274 split_info_Add\000"
+    "\245\273\245\260\245\341\245\363\245\310\270\306\244\323\275\320\244\267%d\262\363\314\334\n \000\000"
+    "\245\273\245\260\245\341\245\363\245\310\263\253\312\374 split_info_del %d\n\000\000\000"
+    "split_info_del \263\253\312\374\275\252\244\357\244\352\n\000\000"
+    "seginfo:\n\000\000\000"
+    " Tail->\000"
+    "\t(%02d):romNo[%04d]adr[%08x]\n\000\000\000"
+    "\t(%02d):romNo[%04d]adr[%08x]\n\000\000\000"
+    "\n\000\000\000"
+    "split_seginfo:\n\000"
+    " split_seginfo [%x] romNo[%d] counter [%d]\n\000"
+    "\000\000\000";
+/* end readonly objects */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/80015370/D_8004C964.s")
-
-/* hh-block asm/nonmatchings/main/80015370/_ro_func_800179B0.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/main/80015370/func_800179B0.s","D_8004CC80"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/main/80015370/_ro_func_800179B0.s")
+/* Readonly diagnostics, formerly _ro_func_800179B0.s. */
+const u8 D_8004CC80[0x10] =
+    "sx sy sf wa fa\000";
 
 extern u16 D_8008EBC0;
 extern u16 D_8008EBC2;
@@ -1999,7 +2053,7 @@ extern s16 D_8008EBEC;
 extern u8 D_8008EE81;
 
 extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32);
-extern void func_8001B204(s32, s32, s32, void *);
+extern s32 func_8001B204(s32, s32, s32, void *, ...);
 extern s16 D_8008EBE4;
 extern s16 D_8008EBE8;
 extern s16 D_8008EBEA;
@@ -2014,8 +2068,8 @@ extern s16 D_8008EBD0;
 extern s16 D_8008EBD2;
 extern s32 D_8008EE7C;
 extern s8 D_8008EE80;
-extern u8 D_8004CC80[];
-extern u8 D_8004CC90[];
+extern const u8 D_8004CC80[];
+extern const u8 D_8004CC90[];
 
 void func_800179B0(s32 arg0) {
     s32 var_s0;
@@ -2064,7 +2118,7 @@ void func_800179B0(s32 arg0) {
 #define func_800179B0 func_800179B0__func_80017B80
 
 extern void func_800179B0(s32 arg0);
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern void func_80017BB8();
 
 void func_80017B80(s32 arg0, s32 arg1) {
@@ -2073,7 +2127,10 @@ void func_80017B80(s32 arg0, s32 arg1) {
 }
 #undef func_800179B0
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/80015370/D_8004CC90.s")
+/* Readonly objects, formerly D_8004CC90.s. */
+/* an empty string func_800179B0 prints */
+const u8 D_8004CC90[0x4] = "";
+/* end readonly objects */
 
 #define D_8008EBF2 D_8008EBF2__func_80017BB8
 #define D_8008EC18 D_8008EC18__func_80017BB8
@@ -2943,7 +3000,7 @@ typedef struct func_80018C9C_StructB { u8 b[8]; } func_80018C9C_StructB;
 extern func_80018C9C_StructA D_800441B4;
 extern func_80018C9C_StructB D_800441C0;
 extern u8 *D_8008EE88;
-extern u8 *func_8001B154(u32, u32);
+extern void *func_8001B154(s32);
 
 #undef D_800441B4
 #undef D_800441C0

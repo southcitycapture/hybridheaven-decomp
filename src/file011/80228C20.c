@@ -37,7 +37,7 @@ typedef struct func_80228C20_StructArg {
     func_80228C20_StructArgC *unkC;
 } func_80228C20_StructArg;
 
-void func_8001EF38(f32, f32);
+s16 func_8001EF38(f32, f32);
 
 s32 func_80228C20(arg0)
 func_80228C20_StructArg *arg0;
@@ -48,11 +48,11 @@ func_80228C20_StructArg *arg0;
     if (arg0->unkC->unkC == ((func_80228C20_StructGlobal *)&D_801BBBF0)->unkDC) {
         temp_v0 = (*((func_80228C20_StructGlobal *)&D_801BBBF0)->unk448)->unk24->unk2C;
         temp_v1 = ((func_80228C20_StructGlobal *)&D_801BBBF0)->unkE0->unk2C;
-        func_8001EF38(temp_v0->unkC - temp_v1->unkC, temp_v0->unk4 - temp_v1->unk4);
+        return func_8001EF38(temp_v0->unkC - temp_v1->unkC, temp_v0->unk4 - temp_v1->unk4);
     } else {
         temp_v1 = ((func_80228C20_StructGlobal *)&D_801BBBF0)->unkE0->unk2C;
         temp_v0 = (*((func_80228C20_StructGlobal *)&D_801BBBF0)->unk448)->unk24->unk2C;
-        func_8001EF38(temp_v1->unkC - temp_v0->unkC, temp_v1->unk4 - temp_v0->unk4);
+        return func_8001EF38(temp_v1->unkC - temp_v0->unkC, temp_v1->unk4 - temp_v0->unk4);
     }
 }
 
@@ -631,7 +631,20 @@ void func_80229500(u8 *arg0) {
     *(u8 *)(arg0 + 0x93) = 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/80228C20/D_8023F0A0.s")
+/* Readonly diagnostics, formerly D_8023F0A0.s. */
+const u8 D_8023F0A0[0xBC] =
+    "\267\350\244\341\245\321\245\363\245\301\n\000"
+    "\262\277\244\342\267\350\244\341\244\353\245\321\245\363\245\301\244\254\244\312\244\244\n\000"
+    "\267\350\244\341\245\255\245\303\245\257\n\000"
+    "\262\277\244\342\267\350\244\341\244\353\245\255\245\303\245\257\244\254\244\312\244\244\n\000"
+    "\267\350\244\341\265\273\n\000"
+    "\262\277\244\342\267\350\244\341\244\353\265\273\244\254\244\312\244\244\n\000"
+    "\272\270\274\352\302\255\271\266\267\342 %d\n\000\000"
+    "\261\246\274\352\302\255\271\266\267\342 %d\n\000\000"
+    "free %x\n\000\000\000\000"
+    "segSizeA %x\n\000\000\000\000"
+    "romAdr %x\n\000\000"
+    "\305\276\301\367\244\252\244\357\244\352 %x\n\000";
 
 #define D_8023E2E0 D_8023E2E0__func_80229524
 #define D_8038D8E0 D_8038D8E0__func_80229524
@@ -1643,7 +1656,7 @@ typedef struct func_8022AF94_StructG {
 
 extern func_8022AF94_StructG D_80037C5C;
 extern s32 D_801BBC10;
-extern void func_8000469C(s32 arg0, s32 arg1);
+extern s32 func_8000469C(s32, s32);
 
 void func_8022AF94(func_8022AF94_StructArg *arg0) {
     s32 temp_a1;

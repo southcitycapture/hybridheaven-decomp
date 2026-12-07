@@ -5,7 +5,7 @@ typedef struct func_801CDCE4_StructResource {
     s32 *data;
 } func_801CDCE4_StructResource;
 extern func_801CDCE4_StructResource *D_80171CEC[];
-extern s32 func_80006088(s32);
+extern void func_80006088(void *);
 extern s32 func_80006214(void *);
 typedef struct func_801CDCE4_StructPair {
     u16 id;

@@ -28,7 +28,7 @@ typedef struct func_8013A7D4_Arg0 {
 } func_8013A7D4_Arg0;
 
 extern void func_8000F2B8(s32, s32, s32, s32);
-extern void func_8001DFFC(s32, s32, s32, void *, s32, s32);
+extern void func_8001DFFC(u8, s16, s16, u8 *, ...);
 extern void func_8013A2E0();
 extern func_8013A7D4_Input D_80089474;
 extern func_8013A7D4_Entry D_801636B0[];

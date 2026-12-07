@@ -21,6 +21,7 @@ extern void func_8035C230();
 extern u8 D_80385630[];
 extern u8 D_80385640[];
 
+extern u16 func_80224F5C(void *, void *);
 void func_8035C11C(func_8035C11C_Obj *arg0, s32 arg1) {
     func_8035C11C_Inner *temp_a3;
     u8 *var_t0;

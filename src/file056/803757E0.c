@@ -1,6 +1,9 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file056/803757E0/D_803890E0.s")
+/* Readonly diagnostics, formerly D_803890E0.s. */
+const u8 D_803890E0[0xC] =
+    "\245\277\244\316\305\270\263\253\303\346\n";
+
 #define D_803885D8 D_803885D8__func_803757E0
 #define D_80388698 D_80388698__func_803757E0
 #define D_80388728 D_80388728__func_803757E0
@@ -170,7 +173,7 @@ extern func_80375A04_Glob D_801BBBF0__func_80375A04;
 extern struct func_80377140_Struct CAT(D_801BBBF, 0);
 #define func_80375A04_GG D_801BBBF0__func_80375A04
 #define func_80375A04_GC ((func_80375A04_Glob *)&CAT(D_801BBBF, 0))
-extern s32 func_8001EF38(f32, f32, void *);
+extern s16 func_8001EF38(f32, f32);
 extern s32 D_8012A630(void *, f32, void *, s16);
 
 #undef D_8012A630
@@ -319,7 +322,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_8011AAF4(u8 *, s32, void *, void *, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012C6B4(s32);
 extern u8 D_80388F60[];
 extern u8 D_80388FA0[];
@@ -387,7 +390,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_8011AAF4(u8 *, s32, void *, void *, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(u8 *, s32, s32, u8, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012C6B4(s32);
 extern u8 D_80388F60[];
 extern u8 D_80388FA0[];
@@ -594,7 +597,7 @@ struct func_803760D8_Struct {
     struct func_803760D8_Sub *unk38;
 };
 
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 extern void func_800058DC(void *, void *);
 extern void func_8001F74C(void *);
 extern s32 func_80126CC0(void *, void *);

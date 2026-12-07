@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 
 extern u8 func_80146088(s32, void *, s32, s16);
 extern void *D_80171CEC[];

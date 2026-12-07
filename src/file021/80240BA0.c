@@ -27,7 +27,7 @@ struct func_80240BA0_Outer {
 
 extern struct func_80240BA0_Outer *D_801BBCD8;
 extern u8 D_80256EF4[];
-extern void func_8011AAF4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801FBB20(void);
 
 void func_80240BA0(s32 arg0, s32 arg1) {
@@ -71,10 +71,10 @@ struct func_80240C80_Struct {
 
 extern s32 func_80126CC0(void *, void *);
 extern void func_8001F74C();
-extern void func_8013B570(void *, u16, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_80127014();
-extern void func_8012E5B0(void);
-extern void func_8012E6BC(void);
+extern void func_8012E5B0(void *, s32);
+extern void func_8012E6BC(void *, s32);
 extern void func_80240CF8();
 
 void func_80240C80(void *arg0, s32 arg1) {
@@ -125,7 +125,7 @@ struct func_80240CF8_G {
     f32 fF18;
 };
 
-extern void func_801268F4(s32);
+extern s32 func_801268F4(s32);
 void func_80240E30(s32 arg0, s32 arg1);
 
 #define G ((struct func_80240CF8_G *)&D_801BBBF0)
@@ -316,7 +316,7 @@ void func_80241100(void) {
 }
 
 
-extern s32 func_8001E978(s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_8001E978(s32, u8, u8, u8, u16, u16, u8, u8);
 extern s32 D_801BCC78;
 
 void func_80241114(void) {
@@ -438,7 +438,7 @@ void func_80241374(s32 arg0) {
 #undef func_802413A8
 
 
-extern void func_8012FE50(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s16 D_801BBBF6;
 
 void func_802413A8(s32 arg0, s32 arg1) {
@@ -867,8 +867,8 @@ typedef struct func_802418A4_Struct0 {
     u8 pad0[0x92];
     s16 unk92;
 } func_802418A4_Struct0;
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_800062F8(void *, s32);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);

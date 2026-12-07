@@ -22,15 +22,15 @@ extern f64 D_8018D690;
 extern f64 D_8018D6C0;
 extern s32 D_801309EC(f32, f32);
 #define func_801303D8 func_801303D8__decl
-extern s32 func_801303D8(void);
+extern u16 func_801303D8(f32, f32);
 extern u16 D_80178BAC[];
 extern u8 D_80176BA8[];
-extern void func_80029280(f32);
-extern void func_80032720(f32);
+extern f32 func_80029280(f32);
+extern f32 func_80032720(f32);
 #define func_80130F74 func_80130F74__decl
-extern void func_80130F74(f32 *);
+extern s32 func_80130F74(f32 *);
 #define func_80131074 func_80131074__decl
-extern void func_80131074(f32 *, f32 *, f32 *);
+extern s32 func_80131074(f32 *, f32 *, f32 *);
 extern void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2);
 
 
@@ -135,27 +135,31 @@ u16 func_801303D8(f32 arg0, f32 arg1) {
 
 
 
-void func_80130610(u16 arg0) {
-    func_80029280(arg0 / 32768.0f * 3.141592653589793);
+f32 func_80130610(u16 arg0) {
+    return func_80029280(arg0 / 32768.0f * 3.141592653589793);
 }
 
 
 
 
-void func_80130670(u16 arg0) {
+f32 func_80130670(u16 arg0) {
     u32 temp_a0;
 
     temp_a0 = arg0;
-    func_80032720((f32) ((f64) ((f32) temp_a0 / 32768.0f) * (3.141592653589793)));
+    return func_80032720((f32) ((f64) ((f32) temp_a0 / 32768.0f) * (3.141592653589793)));
 }
 
 
 
-f32 func_801306D0(s32 arg0, f32 *arg1) {
-    u16 a;
-    *(*(f32 **)(&arg0 + 1)) = D_80130670((a = ((u16 *)&arg0)[1], *(f32 **)(&arg0 + 1) = arg1, a));
-    func_80130610(((u16 *)&arg0)[1]);
-}
+#define func_80130610 func_80130610__func_801306D0
+#define func_80130670 func_80130670__func_801306D0
+f32 func_80130610(u16 arg0);
+f32 func_80130670(u16 arg0);
+
+
+f32 func_801306D0(arg0, arg1) u16 arg0; f32 *arg1; { *arg1 = func_80130670(arg0); return func_80130610(arg0); }
+#undef func_80130610
+#undef func_80130670
 
 
 

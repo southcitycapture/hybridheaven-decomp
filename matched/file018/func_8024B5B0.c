@@ -8,7 +8,7 @@ typedef struct func_80249A58_StructTbl {
 } func_80249A58_StructTbl;
 extern struct func_80249A58_StructTbl D_8025C728[];
 extern void func_800058DC(void *, void *);
-extern s32 func_800062F8(void *, s32);
+extern void func_800062F8(void *, s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012CF8C(void *, s32, s32, s32);
 extern void func_8012D8C8(void *, s32, s32, s32, s32, s32);

@@ -9,7 +9,7 @@ typedef struct func_8038CF3C_Struct {
 extern s32 func_8038CD6C(s32 arg0);
 extern s32 func_8038CFCC(void);
 extern s32 func_8038CFE8(void);
-extern void func_8038D020();
+extern s32 func_8038D020(void);
 extern func_8038CF3C_Struct D_8038DBBC;
 extern s32 D_8038DBC8;
 extern s32 D_8038DBD0;

@@ -15,11 +15,11 @@ typedef struct func_802474E4_StructMid {
 extern func_802474E4_StructMid *D_801BBCD0;
 extern s8 D_8025C704;
 extern s16 D_8025C7E6;
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8037BB4C(s16, f32, f32, s16);
 extern f32 D_8025C580__load;
 extern f32 D_8002FC20(f32);
-extern void D_80127430(f32, f32, f32, s32, f32, f32);
+extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
 
 typedef struct func_80244CEC_StructNode {
     u8 pad[4];

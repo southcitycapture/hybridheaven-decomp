@@ -83,6 +83,10 @@ if cursor < 0x800CE990:
     main_bss.append('      - { type: bss, vram: 0x%08X, name: main_bss_tail }' % cursor)
 head = head.replace('      - {MAIN_DATA}', '\n'.join(main_data))
 head = head.replace('      - {MAIN_BSS}', '\n'.join(main_bss))
+import os
+RO_ALL = json.load(open("tools/hh/rodata_splits.json")) if os.path.exists("tools/hh/rodata_splits.json") else {}
+RO_SEGS_ALL = set(open("tools/hh/rodata_segments.txt").read().split()) if os.path.exists("tools/hh/rodata_segments.txt") else set()
+if os.environ.get("RODATA_SEGS"): RO_SEGS_ALL = set(os.environ["RODATA_SEGS"].split(","))
 L = [head.rstrip()]
 files = sorted([f for f in man["files"] if "exp" in f], key=lambda f: f["exp"])
 L.append("  - [0x4E7D0, bin, rom_4E7D0]   # music, sample banks, misc data (uncompressed)")
@@ -100,7 +104,11 @@ for f in files:
     L.append("    subsegments:")
     te = TEXT_ENDS[name] if name in TEXT_ENDS else text_end(b)
     L += c_lines(name, f["exp"], f["vram"], f["exp"] + te)
-    if te < len(b): L += data_layout.subsegments(name, f["exp"], f["vram"], f["exp"] + te, DATA)
+    if te < len(b):
+        # a segment whose readonly data is split per file: .data ends where that starts (data_layout.subsegments)
+        ro = RO_ALL.get(name) if name in RO_SEGS_ALL else None
+        end = f["exp"] + int(ro["start"], 16) - f["vram"] if ro else None
+        L += data_layout.subsegments(name, f["exp"], f["vram"], f["exp"] + te, DATA, end)
     if bss > 0: L += bss_layout.subsegments(name, f['vram'] + f['exp_len'], f['vram_end'], BSS)
 L.append("  - [0x%X]" % len(img))
 # per-file .rodata subsegments (tools/hh/rodata_splits.json, from gen_rodata_splits.py), after each segment's data line
@@ -117,7 +125,8 @@ last_data, seg = {}, None
 for line in "\n".join(L).split("\n"):
     m = re.match(r"  - name: (\w+)", line)
     if m: seg = m.group(1)
-    m = re.match(r"      - \[0x([0-9A-F]+), data\]", line)
+    # the last data line: a generic span, or a unit's own .data span when that reaches the readonly data
+    m = re.match(r"      - \[0x([0-9A-F]+), (?:data|\.data, \w+/[0-9A-F]{8})\]", line)
     if m: last_data[seg] = int(m.group(1), 16)
 for line in "\n".join(L).split("\n"):
     out.append(line)
@@ -125,7 +134,7 @@ for line in "\n".join(L).split("\n"):
     if m: cur = {"name": m.group(1)}; continue
     m = re.match(r"    (start|vram): (0x[0-9A-F]+)", line)
     if m: cur[m.group(1)] = int(m.group(2), 16); continue
-    m = re.match(r"      - \[0x([0-9A-F]+), data\]", line)
+    m = re.match(r"      - \[0x([0-9A-F]+), (?:data|\.data, \w+/[0-9A-F]{8})\]", line)
     seg = cur.get("name")
     if m and seg in RO and seg in RO_SEGS and int(m.group(1), 16) == last_data[seg]:
         rom = lambda v: cur["start"] + int(v, 16) - cur["vram"]

@@ -16,7 +16,7 @@ typedef struct func_8012DF38_Struct {
 typedef struct func_8012DF38_P {
     u8 pad[0xC]; u16 unkC; u8 pad2[0x96]; f32 unkA4, unkA8, unkAC;
 } func_8012DF38_P;
-extern void func_8013A334(s32, s32, s32, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern void func_801DB868(s32, s32);
 extern u16 D_801BBC1C;
 

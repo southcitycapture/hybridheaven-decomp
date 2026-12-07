@@ -1,6 +1,6 @@
 #include "context.h"
 void func_80241C7C(u64 arg0);
-extern void func_801268F4(s32);
+extern s32 func_801268F4(s32);
 
 typedef struct func_80241B8C_StructInner {
     u8 pad0[0x22];

@@ -26,8 +26,8 @@ struct func_8024D5DC_Struct_G {
 extern void func_800058DC(void *, void *);
 s32 func_800178E8();
 extern void func_800179B0(void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8015115C(s32, void *);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8015115C(void *, void *);
 extern s32 func_80151790(s32);
 extern void func_8024DFA4();
 

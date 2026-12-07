@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
 typedef struct func_801C9DF8_Struct {
     u8 pad[0x3C];

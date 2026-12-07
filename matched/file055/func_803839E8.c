@@ -12,7 +12,7 @@ typedef struct func_803839E8_StructA {
     func_803839E8_StructB *f2C;
 } func_803839E8_StructA;
 
-extern void func_80006214(s32);
+extern s32 func_80006214(void *);
 extern s32 func_8001F430(s32);
 extern void func_80020744(s32);
 extern void func_80032890(s32, void *);

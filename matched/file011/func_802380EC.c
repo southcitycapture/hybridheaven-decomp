@@ -30,7 +30,7 @@ extern void func_80020744(s32);
 extern void func_80236700(func_802380EC_Struct *, s32);
 extern void func_80234724(func_802380EC_Struct *, s32, s32);
 extern void func_80235394(func_802380EC_Struct *, s32, s32);
-extern void func_8001B204(s32, s16, s16, void *, s32, s32, s32);
+extern s32 func_8001B204(s32, s16, s16, void *, ...);
 extern u8 D_80240578[];
 extern u8 D_80240828[];
 extern void func_80237EC8();

@@ -1,13 +1,13 @@
 #include "common.h"
-extern void D_801CD5E0(void *, void *, f32);
-extern void D_801CD728(void *, void *, f32);
+extern void D_801CD5E0(void *, void *, s32);
+extern void D_801CD728(u8 *, u8 *, s32);
 extern void func_800058DC(void *arg0, s32 arg1);
 typedef struct func_801CE1C8_StructA {
     u8 pad0[0x4C];
     u16 unk4C;
     u16 unk4E;
 } func_801CE1C8_StructA;
-void func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
+void *func_801CE330(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 a5, u8 a6, u8 a7, u8 a8, u8 a9, u8 a10, u8 a11, u8 a12, u8 a13, u16 a14, f32 a15, u8 a16);
 typedef struct func_801CE5B0_Struct {
     u8 pad[0x94];
     u8 unk94;

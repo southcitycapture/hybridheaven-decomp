@@ -37,7 +37,7 @@ typedef struct func_801D5CA8_Obj {
     func_801D5CA8_Out *unk30;
 } func_801D5CA8_Obj;
 extern void func_801D5ED0();
-extern void func_801D59A8(void *, s32, s32, s32, f32, f32, f32);
+extern void func_801D59A8(void *, void *, u8, f32, f32, f32, f32);
 
 void func_801D5CA8(func_801D5CA8_Struct *arg0, func_801D5CA8_Obj **arg1) {
     s32 mode;

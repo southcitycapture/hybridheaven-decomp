@@ -16,7 +16,7 @@ extern func_8037DD6C_Struct *D_8038A9C4;
 extern void func_800058DC(void *a0, void (*a1)());
 extern s32 func_80006088();
 extern void func_80020744(s32);
-extern s32 func_80148FC4();
+extern void func_80148FC4(void *, s32, u8, u8);
 extern void func_801498CC();
 extern void func_8014AB48();
 typedef struct func_8037DF24_Struct {

@@ -15,7 +15,7 @@ typedef struct func_801C0608_StructArg0 {
     f32 unk90;
 } func_801C0608_StructArg0;
 
-extern void func_8001B204();
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_801CE930[];
 
 void func_801C0608(func_801C0608_StructArg0 *arg0, func_801C0608_StructOuter **arg1) {

@@ -18,6 +18,7 @@ typedef struct func_8037073C_StructS {
     u8 unk390;
 } func_8037073C_StructS;
 
+extern void func_80372708(void *, void *);
 void func_8037073C(arg0, arg1) void *arg0; s32 arg1; {
     func_8037073C_StructS *a;
     func_8037073C_StructS *b;

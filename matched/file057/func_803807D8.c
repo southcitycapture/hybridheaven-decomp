@@ -1,8 +1,8 @@
 #include "common.h"
 extern s32 D_8038CFB0;
-extern s32 func_800058DC();
+extern void func_800058DC(void *, s32);
 extern void (*D_803897C0)(void *);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4();
 extern void func_80148DDC(f32 *, s32, u16);
 typedef struct func_8038005C_Struct {

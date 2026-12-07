@@ -13,7 +13,7 @@ typedef struct func_8037769C_Glob {
     s32 unk4;
     s32 unk8;
 } func_8037769C_Glob;
-extern void func_80011140(s32, void *, func_8037769C_Glob, s32);
+extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
 extern s32 func_8014C0A8(u16);
 struct func_803770A8_StructInner {
     u8 pad[0x1C];

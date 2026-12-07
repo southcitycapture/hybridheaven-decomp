@@ -6,7 +6,7 @@ extern s32 func_800178E8(void);
 extern void func_800179B0(void *);
 extern void func_8013A1B4();
 
-void func_8024FECC(struct func_802433D4_Struct *arg0, s32 arg1);
+extern void func_8024FECC(void *, s32, s32);
 
 typedef struct func_8024FE38_Struct {
     u8 pad[0x5C];

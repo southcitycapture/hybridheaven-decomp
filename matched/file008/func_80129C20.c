@@ -48,7 +48,7 @@ typedef struct {
 extern func_80129C20_StructInit D_80164F40;
 extern func_80129C20_StructTable D_80175D98[];
 extern s32 func_80005E44(void *, func_80129C20_StructInit *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern void func_800058DC(void *, void (*)(func_80129E68_Obj *, func_80129E68_Outer **));
 extern void func_8012C89C(void *, s32, u16, u16);
 extern void func_8012D8C8(void *, u32, u16, f32, s32, void *);

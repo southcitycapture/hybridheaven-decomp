@@ -1,10 +1,10 @@
 #include "context.h"
 extern u16 D_801BBBF8;
 extern void func_803775C0();
-extern void func_8014B4A0(u16, f32 *);
+extern s32 func_8014B4A0(u16, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void func_80377478(s32 arg0, s32 arg1) {
     struct { u8 pad2[8]; f32 sp60; f32 sp64; f32 v[3]; s16 h; s16 pad; } L;

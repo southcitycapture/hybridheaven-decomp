@@ -6,7 +6,7 @@ typedef struct func_8038005C_Struct {
 } func_8038005C_Struct;
 
 extern s32 func_80006214(void *);
-extern s32 func_80147250(s32, s32, s32, s32, s32);
+extern void func_80147250(void *, s32, s32, s32, s32);
 extern s32 D_8008DA88[];
 extern s32 D_8038CFB0;
 

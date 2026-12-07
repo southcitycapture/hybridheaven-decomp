@@ -11,10 +11,10 @@ typedef struct func_80113148_Struct {
 } func_80113148_Struct;
 
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
+extern void *func_80005E44(s32, void *);
 extern void func_80114728();
 extern void func_80114758();
-extern void func_8011A1B8(s32);
+extern s32 func_8011A1B8(u8);
 extern void func_8011A7FC();
 extern void func_80123270(f32 *, f32 *, f32 *, void *);
 extern void func_8012329C(f32 *, f32 *, f32 *, void *);

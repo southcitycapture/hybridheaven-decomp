@@ -1,9 +1,9 @@
 #include "context.h"
 
 struct func_802414E8_Struct { u8 pad[0x90]; u8 unk90; };
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_80151790(s32);
-extern void func_8015115C(s32, void *);
+extern s32 func_8015115C(void *, void *);
 extern u8 D_8024681C[];
 extern u8 D_802468B8[];
 extern u8 D_802468C4[];

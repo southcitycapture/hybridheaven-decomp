@@ -7,7 +7,7 @@ void func_8024D2A4(void *arg0, void *arg1);
 struct func_8024D2A4_Arg;
 
 extern s32 func_80126CC0(void *, void *);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern void func_8024D898();
 
 void func_8024D230(struct func_8024D2A4_Arg *arg0, s32 arg1) {

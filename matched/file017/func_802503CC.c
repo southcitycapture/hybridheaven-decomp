@@ -19,7 +19,7 @@ extern void func_80251574();
 extern void func_801C4058(void *, s32, f32, s32);
 extern void func_80133980(s32 arg0);
 extern s32 func_801516CC(s32 arg0);
-extern void func_80151700(s32, s32, void *);
+extern s32 func_80151700(void *, s32, s32);
 extern u8 D_8017BAD8[];
 extern s32 D_8025DE00;
 extern void func_802504AC(func_8024FB5C_Ctx *arg0, func_8024F4F0_Args *arg1);

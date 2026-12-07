@@ -17,8 +17,8 @@ typedef struct func_801C4E6C_Entry {
 } func_801C4E6C_Entry;
 #define ENT ((func_801C4E6C_Entry *)D_801DF7A0)
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 typedef struct func_801C4E6C_Struct {
     u8 pad[0x90];

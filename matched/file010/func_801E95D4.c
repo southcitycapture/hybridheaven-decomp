@@ -8,9 +8,9 @@ typedef struct func_801EFD14_Table {
 } func_801EFD14_Table;
 extern func_801EFD14_Table D_80216B90;
 extern void func_800112B0(s32, u16 *);
-extern void func_80011328(s32, u16 *);
+extern s32 func_80011328(s32 *, u16 *);
 extern void func_80011380(s32, u16 *);
-extern void func_800113D0(s32, void *);
+extern s32 func_800113D0(s32 *, u16 *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 typedef struct func_801E74DC_Sub {
@@ -18,7 +18,7 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern void func_801BF1A0(s32);
 extern void func_801C4A5C(void *, s32, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);

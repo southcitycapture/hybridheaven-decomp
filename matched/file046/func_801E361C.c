@@ -8,8 +8,8 @@ struct func_801E4D04_StructOuter {
     struct func_801E4D04_StructInner *unkC;
 };
 extern struct func_801E4D04_StructOuter *D_8038D8D0;
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 void *func_801BF6B0(s32 arg0);
 extern u8 func_8038D830[];

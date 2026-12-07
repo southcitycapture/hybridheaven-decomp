@@ -12,7 +12,7 @@ typedef struct func_80150DB4_StructObject {
 } func_80150DB4_StructObject;
 
 
-s32 func_8001F74C(void *arg0);
+extern void func_8001F74C(void *);
 s32 func_8013B570(void *arg0, u16 arg1, s32 arg2, s32 arg3, void *arg4);
 extern void func_80150DB4();
 

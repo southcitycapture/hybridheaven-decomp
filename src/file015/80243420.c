@@ -9,14 +9,14 @@ extern s32 func_80133A24(s32);
 #define func_80243678 func_80243678__decl
 extern u8 func_80243678[];
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_80133980(s32);
 extern void func_801339D0(s32);
-extern void func_8013B570(s32, s32, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 #define func_802438D8 func_802438D8__decl
-extern void func_802438D8(void);
+extern void func_802438D8(void *, s32);
 extern void func_80243A78();
 extern void func_80243D84();
 extern void func_80243FA8(void *arg0, void **arg1);
@@ -42,6 +42,7 @@ extern func_80243420_Vec D_80164F40;
 extern u8 D_802523C4[], D_802523D8[], D_802523EC[];
 extern s32 D_8025A280, D_8025A284, D_8025A288;
 
+extern void func_80020718(s32);
 void func_80243420(func_80243420_Arg *arg0, func_80243420_Mid **arg1) {
     func_80243420_Vec sp;
     f32 t;
@@ -134,7 +135,7 @@ typedef struct func_8024381C_StructLocal {
 
 #undef func_80242F38_StructGlobal
 extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_80258640[];
+extern const u8 D_80258640[];
 extern s16 D_80089354;
 extern f32 D_80258700;
 extern f32 D_80258704;
@@ -343,8 +344,9 @@ void func_802439EC(func_802439EC_Struct *arg0, s32 arg1) {
 }
 
 
-/* hh-block asm/nonmatchings/file015/80243420/_ro_regular_cf95ad9309d2b416.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file015/80243420/func_80243678.s","D_80258640"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/80243420/_ro_regular_cf95ad9309d2b416.s")
+/* Readonly diagnostics, formerly _ro_regular_cf95ad9309d2b416.s. */
+const u8 D_80258640[0x40] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s03elevatordemo.c";
 
 #define D_80258680 D_80258680__func_80243A78
 #define func_8011AAF4 func_8011AAF4__func_80243A78
@@ -466,6 +468,7 @@ typedef struct func_80243CF8_StructLocal {
 } func_80243CF8_StructLocal;
 
 
+extern void func_80020718(s32);
 void func_80243CF8(func_80243CF8_Struct *arg0, s32 arg1) {
     func_80243CF8_StructLocal sp;
     if (arg0->unk3C++ >= 0x32) {
@@ -488,7 +491,7 @@ extern void func_80243F64(s32 arg0, s32 arg1);
 
 extern s32 func_801C3044(void);
 extern void func_801C2F0C(s32, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 typedef struct func_80243D84_StructG {
     u8 pad0[0x1E8];
@@ -862,7 +865,7 @@ typedef struct func_80244320_Struct {
     u8 pad1[0x30];
     u16 unk90;
 } func_80244320_Struct;
-extern void func_8024443C(void);
+extern void func_8024443C(void *, s32);
 
 
 typedef struct func_8024436C_StructG { s32 w[3]; } func_8024436C_StructG;
@@ -1078,7 +1081,7 @@ struct func_802433D4_Struct {
     int unk5C;
 };
 
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_80020718(s32);
 
 void func_8024458C(struct func_802433D4_Struct *arg0, s32 arg1) {

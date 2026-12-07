@@ -8,7 +8,7 @@ struct func_801D306C_StructQ { u8 pad[0x76]; u8 u76; };
 struct func_801D306C_StructR { u8 pad[4]; struct func_801D306C_StructS *u4; };
 struct func_801D306C_StructS { u8 pad[0x2C]; struct func_801D306C_StructP *u2C; };
 struct func_801D306C_StructT { u8 pad[0x5C]; struct func_801D306C_StructQ *u5C; };
-void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_801CC540();
 extern s32 func_80010550(void *, void *);
 extern s32 func_80011140(void *, void *, struct func_801D306C_StructB, u32);
@@ -18,6 +18,7 @@ extern u8 D_801D306C[];
 extern u8 D_801BC025[];
 extern struct func_801D32BC_Struct D_801E1490;
 
+extern void func_800058DC(void *, s32);
 void func_801D306C(struct func_801D306C_StructT *arg0, struct func_801D306C_StructR *arg1) {
     struct func_801D306C_StructB *p;
     struct func_801D306C_StructQ *q;

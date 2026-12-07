@@ -12,10 +12,10 @@ typedef struct func_801F9104_StructPos {
     f32 unkC;
 } func_801F9104_StructPos;
 extern s32 D_8012A94C(void *, s32);
-extern void func_8013A334(f32 *, s32, void *, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 void func_800058DC(void *, s32);
 void func_801F91C0(u8 *arg0, s32 arg1);
-extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 D_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 #define POS ((func_801F9104_StructPos *)D_801BBCD0->unk2C)
 

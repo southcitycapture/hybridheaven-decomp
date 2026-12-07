@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s16 D_801BBBF6;
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
 typedef struct func_80242080_Struct2 {
     u8 pad0[0x10];

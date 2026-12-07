@@ -10,12 +10,12 @@ typedef struct func_801D6280_StructO { u8 p[4]; func_801D6280_StructN *node; } f
 extern u8 D_801BBBF0[];
 #define global ((func_801D6280_StructG *)D_801BBBF0)
 extern func_801D6280_StructO D_8008DA88;
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80126944();
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
-extern void func_80130F74(f32 *);
+extern s32 func_80130F74(f32 *);
 extern void func_801311F8(u16 *,f32 *,s32,s32,s32);
 void func_801D6280(func_801D6280_StructA *arg0, func_801D6280_StructN **arg1) {
     func_801D6280_StructB *bounds;

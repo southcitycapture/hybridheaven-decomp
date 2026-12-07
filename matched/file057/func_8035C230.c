@@ -7,7 +7,7 @@ extern u8 D_80385640[];
 void func_800058DC(void *arg0, void *arg1);
 extern u16 func_80011590(s32);
 void func_80020718(s32 arg0);
-extern void func_802254F8(void *, s32, s32);
+extern s32 func_802254F8(s32, u16, u8);
 typedef struct func_8035991C_Globals {
     u8 pad0[0xDC];
     void *unkDC;

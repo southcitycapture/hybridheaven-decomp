@@ -2,7 +2,7 @@
 
 extern u8 D_801FD460[];
 extern s32 D_801FB6E0;
-extern s32 D_8001B204(s32, s32, s32, void *);
+extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_8038CAF4(u8 *, s32, s32);
 
 s32 func_801EF8A4(s32 arg0, s32 arg1) {

@@ -82,7 +82,7 @@ struct func_8013DC60_StructPair {
 extern s32 func_80126944();
 extern s32 func_8001F718();
 extern s16 func_80108280(void);
-extern s32 func_80119F9C(s16 *, s16 *);
+extern void func_80119F9C(s16 *, s16 *);
 extern struct func_8013DC60_StructVector D_8017E170[][10];
 extern struct func_8013DC60_StructPair D_8017E404[];
 

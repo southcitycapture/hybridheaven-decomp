@@ -14,7 +14,7 @@ typedef struct {
     u8 padA2[2];
     u16 unkA4;
 } func_80241144_Struct;
-void func_80241144(func_80241144_Struct *arg0, s32 arg1);
+extern void func_80241144(void *, s32);
 
 
 struct func_80241094_StructC {

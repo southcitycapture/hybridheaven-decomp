@@ -10,8 +10,9 @@ s32 func_801E1BE0(s32 arg0, s32 arg1) {
     return 1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file029/801E1BE0/D_801E6890.s")
-
+/* Readonly diagnostics, formerly D_801E6890.s. */
+const u8 D_801E6890[0x8] =
+    " %d\n\000\000\000";
 
 extern s32 func_8038BEF8(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
@@ -516,8 +517,8 @@ extern s32 D_8038D850;
 extern struct func_801E2FCC_Struct1 *D_8038D854;
 extern struct func_801E2FCC_V D_801E615C;
 extern u8 D_8017AE98[];
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 
 s32 func_801E2FCC(s32 arg0, s32 arg1) {
@@ -874,7 +875,7 @@ s32 func_801E3678(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_80005670(void *a0, void *a1);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CC530(void);
 extern void func_801D517C(s32 a0);
 extern void func_801D5188(s32 a0);

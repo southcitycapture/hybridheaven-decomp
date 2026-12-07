@@ -1,4 +1,13 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8022B350();
+extern void func_8022B394();
+extern void func_8022B4A4();
+extern void func_8038CFC0();
+extern void func_8038D948();
+u32 D_8038DBC0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D948, (u32)func_8022B4A4, 0, 0 };
+/* hh-data-storage end */
 
 #define D_801BBBF0 D_801BBBF0__func_8038CFC0
 #define D_80229500 D_80229500__func_8038CFC0
@@ -26,7 +35,7 @@ struct func_8038CFC0_Struct {
 };
 extern struct func_8038CFC0_G D_801BBBF0;
 extern u8 func_8038D048[];
-extern s32 D_80229500(void *, void *, void *);
+extern void D_80229500(u8 *);
 
 #undef D_801BBBF0
 #undef D_80229500
@@ -262,7 +271,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80228C20(void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
@@ -740,7 +749,7 @@ typedef struct {
     u8 unk1031;
 } func_8038D9D0_StructG;
 extern func_8038D9D0_StructG D_801BBBF0;
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58(void *, void *);
 extern u8 func_8022B3E0[];
 
 #undef D_801BBBF0
@@ -799,7 +808,7 @@ typedef struct {
     u8 unk1031;
 } func_8038D9D0_StructG;
 extern func_8038D9D0_StructG D_801BBBF0;
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58(void *, void *);
 extern u8 func_8022B3E0[];
 
 #undef D_801BBBF0
@@ -962,9 +971,14 @@ void func_8038D9D0(func_8038D9D0_StructA *arg0, s32 arg1) {
 #undef func_8022B3E0
 #undef func_8038D864
 
-void *func_8022A834(s32 arg0, struct func_8022A834_Struct *arg1);
+extern void func_8022A834(void *, void *);
 
 void func_8038DBA0(s32 arg0, struct func_8022A834_Struct *arg1) {
     func_8022A834(arg0, arg1);
 }
 
+
+/* Readonly diagnostics, formerly D_8038DBF0.s. */
+const u8 D_8038DBF0[0x58] =
+    "\243\303\243\320\243\325(\274\330\312\242\303\313:\244\246\244\355\244\246\244\355)\244\316\260\334\306\260\244\313\244\317\244\244\244\352\244\336\244\271 by kohira\n\000\000\000\000"
+    "\243\303\243\320\243\325(\274\330\312\242\303\313)\244\316\271\266\267\342\273\327\271\315\263\253\273\317\n\000\000";

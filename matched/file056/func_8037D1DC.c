@@ -66,7 +66,7 @@ typedef struct {
 
 extern void func_8013A28C(s32, func_8037D1DC_Arg);
 extern void func_801C4A5C(void *, s32);
-extern void func_80010550(s32, void *);
+extern u16 func_80010550(u32 **, void *);
 extern void func_800058DC(s32, void (*)(void));
 extern void func_8037D320();
 

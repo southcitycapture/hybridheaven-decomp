@@ -39,10 +39,10 @@ typedef struct func_802408F0_StructA {
 } func_802408F0_StructA;
 
 extern void func_800058DC(void *, void *);
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012636C(void *, s32);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern s32 func_80126CC0(void *, void *);
 extern void func_8001F74C();
 extern void func_80240A68();
@@ -82,7 +82,7 @@ void func_802408F0(func_802408F0_StructA *arg0, func_802408F0_StructD **arg1) {
 #define func_80240B24 func_80240B24__func_80240A68
 #define func_80240BE4 func_80240BE4__func_80240A68
 extern void func_80020744(s32);
-extern void func_801268F4(s32);
+extern s32 func_801268F4(s32);
 extern s32 func_80133A24(s32);
 
 typedef struct func_80240A68_StructB {

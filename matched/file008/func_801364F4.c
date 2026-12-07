@@ -5,7 +5,7 @@ extern func_801362DC_StructBBBF0 D_801BBBF0;
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_801268F4(s32);
+extern s32 func_801268F4(s32);
 typedef struct func_801364F4_StructPos {
     u8 pad[4];
     f32 x;

@@ -1,3 +1,4 @@
+extern u8 D_801BBBF0__func_803622EC[];
 #include "common.h"
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
@@ -49,7 +50,7 @@ typedef struct func_80363340_StructGlobals {
 } func_80363340_StructGlobals;
 #define G ((func_80363340_StructGlobals *)D_801BBBF0)
 extern void func_800058DC();
-extern void func_802254F8(void *, s32, u8);
+extern s32 func_802254F8(s32, u16, u8);
 void func_8035FEC0(s32 arg0);
 extern void *func_8035FFA8(void *arg0);
 typedef struct func_80360020_Struct0 {
@@ -217,7 +218,7 @@ void func_803622EC(func_80363340_StructActor *obj, s32 arg1) {
             func_80360020((void *)obj,(void *)self);
             ((func_8036153C_StructC *)self)->unk2F4 = 0.0f;
             if (other->unk2D8 == 9 || other->unk2D8 == 10) {
-#define SECOND ((func_80363340_StructGlobals *)(u32)&D_801BC03C[-0x44C])
+#define SECOND ((func_80363340_StructGlobals *)(u32)D_801BBBF0__func_803622EC)
                 if (obj != SECOND->unkDC) SECOND->unk1030 = 0;
                 else SECOND->unk1030 = 1;
                 self->unk2D8 = 15;

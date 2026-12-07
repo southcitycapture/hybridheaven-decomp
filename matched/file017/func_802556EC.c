@@ -6,7 +6,7 @@ typedef struct func_802556EC_Args { u8 pad[8]; func_802556EC_Node *unk8; } func_
 typedef struct func_802556EC_Ctx { u8 pad[0x92]; u16 unk92; } func_802556EC_Ctx;
 extern void func_8025799C();
 
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 func_8025584C[];
 
 typedef struct func_802556EC_Struct {

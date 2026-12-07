@@ -40,7 +40,7 @@ struct func_803841EC_StructA {
     u16 unkA6;
     u8 unkA8;
 };
-extern void D_80380F94(f32, f32, f32, f32, f32, f32, s32);
+extern s32 D_80380F94(f32, f32, s32, f32, f32, f32, s32);
 extern f32 D_80389BD0;
 extern f64 D_80389BD8;
 extern f64 D_80389BE0;

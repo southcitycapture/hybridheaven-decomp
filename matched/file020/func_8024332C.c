@@ -10,7 +10,7 @@ extern struct func_80243D1C_Struct D_801BBBF0;
 extern s16 D_80244738[];
 extern void func_800058DC(void *, void *);
 extern void func_80020718(s32);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4();
 struct func_8024332C_Sub2 { u8 pad[4]; f32 unk4; };
 struct func_8024332C_Sub { u8 pad[0x2C]; struct func_8024332C_Sub2 *unk2C; };

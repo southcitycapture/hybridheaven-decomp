@@ -9,7 +9,7 @@ struct func_801FC6AC_Struct {
     u16 unk228;
 };
 
-extern u16 func_800208C4(u16);
+extern void func_800208C4(u16);
 extern struct func_801FC6AC_Struct D_801BBBF0;
 
 void func_801FC6AC(s32 arg0) {

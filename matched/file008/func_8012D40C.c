@@ -17,7 +17,7 @@ typedef struct func_8012C784_StructE {
 } func_8012C784_StructE;
 extern func_8012C784_StructE *D_80171CF0[];
 extern int func_80005204(unsigned short);
-extern void func_80017064(u16, u8 *, u8 *, u8 *);
+extern s32 func_80017064(u16);
 typedef struct func_8012D064_Elem {
     s32 unk0;
     u8 unk4;

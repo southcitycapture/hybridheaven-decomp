@@ -36,7 +36,7 @@ extern u8 D_801857F8[];
 extern s32 func_80002BE0(s32);
 extern void func_800035C4(s32, void *);
 extern void func_80017990(void *);
-extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_8001A804(u8, u8 *, ...);
 extern s32 func_8001B204(u8, s16, s16, void *, ...);
 #define U(x) (*(u8 *)&(x))
 #define CLEAR_ROWS(msg) for (i = 0; i != 16; i++) func_8001B204(i + 4, 0, 0, msg)

@@ -23,7 +23,7 @@ extern void func_800058DC(void *, void *);
 extern s32 func_80010550();
 extern s32 func_8001EF38(f32, f32);
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern void func_8012A94C(void *, s32);
+extern s32 func_8012A94C(s32, s16);
 extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
 typedef struct func_80244AB0_Node {
     u8 pad0[0x4];

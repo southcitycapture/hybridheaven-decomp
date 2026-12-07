@@ -19,14 +19,14 @@ struct func_8024EACC_Glob {
 extern struct func_8024EACC_Glob D_801BBBF0;
 extern s32 D_8025A2FC;
 extern void func_800058DC(void *, void *);
-extern void func_8015115C(s32, void *);
+extern s32 func_8015115C(void *, void *);
 typedef struct func_80251504_StructObj {
     u8 pad[0x90];
     u16 unk90;
 } func_80251504_StructObj;
 void func_80251504(func_80251504_StructObj *arg0, s32 arg1);
 
-extern void func_80126E88(s32);
+extern s32 func_80126E88(s32);
 extern u8 D_80254B60[];
 extern u8 D_80259FDC[];
 extern f64 D_8025A1E0;

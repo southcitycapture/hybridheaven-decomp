@@ -19,7 +19,7 @@ struct func_8038D680_StructC {
     u32 unk30;
 };
 
-extern s32 func_80229404(void *);
+extern void func_80229404(void *);
 extern void func_80229CE0(void *, void *, s32);
 extern s32 func_8022B640(s32);
 

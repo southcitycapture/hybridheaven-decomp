@@ -1,5 +1,5 @@
 #include "common.h"
-u8 func_801D2810_bss_prefix[8];
+u8 func_801D2810_bss_prefix[0x28];
 extern void func_8012D844(void *, s32, s32);
 
 
@@ -8,7 +8,7 @@ struct func_801D2810_Struct {
     s32 unk4;
 };
 extern f64 func_80034C24();
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 extern struct func_801D2810_Struct D_801DB284[];
 u64 D_801E1428;
 extern u32 D_801E1430;

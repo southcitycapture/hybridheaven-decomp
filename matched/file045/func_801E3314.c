@@ -8,7 +8,7 @@ struct func_801E527C_Root {
     u8 pad0[0x24];
     struct func_801E527C_Node *unk24;
 };
-extern void func_80005670();
+extern void *func_80005670(void *, s32 *);
 extern void func_801CC530();
 extern void func_801CEDBC();
 extern void func_801CEDC8();

@@ -375,6 +375,7 @@ typedef struct func_801C31FC_StructArg {
     s32 unk5C;
 } func_801C31FC_StructArg;
 
+extern s32 func_8012CE9C();
 void func_801C31FC(func_801C31FC_StructArg *arg0, s32 arg1) {
     s32 temp_a1;
     s32 temp_a0;
@@ -681,6 +682,7 @@ typedef struct func_801C36F8_StructGlobal {
 } func_801C36F8_StructGlobal;
 
 
+extern s32 func_8012A7F4();
 void func_801C36F8(func_801C36F8_StructObj *arg0, s32 arg1) {
     struct func_801C3174_Sub *sp2C;
     func_801C36F8_StructRot *temp;
@@ -770,6 +772,7 @@ typedef struct func_801C3888_StructGlobal {
 
 #define G ((func_801C3888_StructGlobal *)D_801BBBF0)
 
+extern s32 func_8012A7F4();
 void func_801C3888(func_801C3888_StructObj *arg0, s32 arg1) {
     struct func_801C3174_Sub *temp_s1;
     func_801C36F8_StructRot *temp_v0;

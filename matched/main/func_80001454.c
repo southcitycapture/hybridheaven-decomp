@@ -18,7 +18,7 @@ extern u64 func_80031190(void), func_80034AB8(f64);
 extern f64 func_80034C24(u64);
 extern void func_80126744(void);
 extern s32 func_80126944(void), func_80133AA0(void);
-extern void func_8012FE50(s32,s32,u8,s32,s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern u32 D_80037734;
 extern u32 D_8003773C;
 extern s32 D_80037738;

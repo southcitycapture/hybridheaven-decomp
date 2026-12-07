@@ -37,7 +37,7 @@ extern func_8035A5B0_G D_801BBBF0;
 extern u8 D_80385554[];
 extern func_8035A5B0_Struct *D_8038CC10;
 extern void *func_80005670(void *, void *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 
 void *func_8035A5B0(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5) {
     func_8035A5B0_Struct *s2;

@@ -10,7 +10,7 @@ typedef struct func_8001DE38_Struct {
     func_8001DE38_StructSub *unk2C;
 } func_8001DE38_Struct;
 extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern s32 func_80006214(void *);
 extern void func_800058DC(s32, void (*)(void));
 extern void func_8001DF40();
 extern u8 D_8004480C[];

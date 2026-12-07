@@ -4,7 +4,7 @@ typedef struct func_8035B820_Struct {
     u16 unk3E;
 } func_8035B820_Struct;
 void func_8035B820(func_8035B820_Struct *arg0, s32 arg1);
-extern void func_802254F8(void *, s32, s32);
+extern s32 func_802254F8(s32, u16, u8);
 extern f32 D_8038A078;
 extern f32 D_8038A07C;
 extern void func_8035B438();

@@ -2,14 +2,14 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 extern int D_8021AFC8;
-s32 func_800058DC(void *arg0, void *arg1);
+extern void func_800058DC(void *, s32);
 extern s32 func_80010550(s32, void *);
 extern void func_800111E0(s32, void *);
-extern void func_80011258(s32, s32, u16);
+extern s32 func_80011258(s32 *, u16 *);
 extern void func_800112B0(s32, u16 *);
-extern void func_80011328(s32, u16 *);
+extern s32 func_80011328(s32 *, u16 *);
 extern void func_80011380(s32, u16 *);
-extern void func_800113D0(s32, void *);
+extern s32 func_800113D0(s32 *, u16 *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
@@ -18,11 +18,11 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 void func_801E4F60(u16 arg0);
-extern void func_801E5010(void);
+extern void func_801E5010(void *, s32);
 
 
 typedef struct func_801EBCC4_StructPos {

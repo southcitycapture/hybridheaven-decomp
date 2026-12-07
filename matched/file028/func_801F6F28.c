@@ -4,7 +4,7 @@ extern u8 D_801DB244[];
 extern u8 D_801DB300[];
 extern u8 D_801DB320[];
 extern u8 D_801DB340[];
-extern void func_80005670(void *, void *);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CC530(void);
 extern void func_801D03E0(s32 a0);
 extern void func_801D03EC(s32 a0);

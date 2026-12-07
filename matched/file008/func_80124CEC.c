@@ -2,7 +2,7 @@
 
 void func_801300E8(void);
 void func_8012E81C(void);
-void func_8012C6B4(s32);
+extern s32 func_8012C6B4(s32);
 void func_80124D48(s32);
 extern u16 D_801BBC20;
 extern u8 D_801BBD54;

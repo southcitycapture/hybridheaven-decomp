@@ -13,7 +13,7 @@ struct func_801F7928_A;
 extern struct func_801F7928_A *D_801BBCD8;
 extern struct func_801F3B6C_E D_8017D250[];
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_80127430(f32, f32, f32, u16, f32, f32);
+extern s32 func_80127430(f32, f32, f32, u16, f32, f32);
 
 void func_801F3B6C(struct func_801F3B6C_A *arg0) {
     s32 r;

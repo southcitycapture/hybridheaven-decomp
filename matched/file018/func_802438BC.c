@@ -1,4 +1,5 @@
 #include "context.h"
+extern void *D_801BBCD0__func_802438BC;
 
 struct func_802438BC_StructB {
     u8 pad0[0x6A];
@@ -25,10 +26,10 @@ struct func_802438BC_Cam {
     struct func_802437C4_Leaf *unk2C;
 };
 
-extern void func_80010454(void *, void *, s32);
+extern u16 func_80010454(u32 **, void *, u32);
 extern s32 func_8012CF10(void *, void *, struct func_80242C60_Cfg, s32, s32);
 extern void func_8037BB4C(s16, f32, f32, s16);
-extern void func_8013A334();
+extern void *func_8013A334(void *, void *, void *, u16);
 extern struct func_80242C60_Cfg D_80258DC8;
 extern f32 D_8025BF74;
 extern s16 D_8025C6E2;
@@ -51,7 +52,7 @@ struct func_802438BC_Arg1 *arg1;
     if (func_80242620() == 0 && D_80242714(arg0) == 0) {
         func_8013A334(sp48, arg1, sp54, 0xC);
         if (arg0->unk94 != 0) {
-            v = (*((struct func_802438BC_Cam **)&D_8025C6E4 - 0x28285))->unk2C;
+            v = (*(struct func_802438BC_Cam **)&D_801BBCD0__func_802438BC)->unk2C;
             t = v->unk8;
             if (t < sp48[1]) {
                 a = -(t - sp48[1]);

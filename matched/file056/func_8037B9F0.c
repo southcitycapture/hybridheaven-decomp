@@ -6,7 +6,7 @@ extern func_8037B9F0_StructA *D_801BBCD8;
 extern u8 D_80389730[];
 extern u8 func_8037B64C[];
 extern void func_801E4F60(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 s32 func_8037B9F0(func_8037B9F0_StructB *arg0) {
     if (D_801BCAE0 & 0x8000) {

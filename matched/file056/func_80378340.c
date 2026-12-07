@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 extern s32 func_80149330(u8);
 extern u8 D_8038A90A;
 

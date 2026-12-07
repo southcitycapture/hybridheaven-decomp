@@ -6,8 +6,8 @@ typedef struct func_801C39E0_StructGfx {
 extern func_801C39E0_StructGfx *D_801DA2AC;
 extern func_801C39E0_StructGfx D_801DEF90[];
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 typedef struct func_801C2A1C_Struct3 {
     u8 pad0[4];
     f32 unk4;

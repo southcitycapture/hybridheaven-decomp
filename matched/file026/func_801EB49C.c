@@ -24,7 +24,7 @@ struct func_801EB49C_StructP {
     struct func_801EB49C_StructQ *unk0;
 };
 
-extern void func_80005E44(s32, void *);
+extern void *func_80005E44(s32, void *);
 extern void func_80006214(s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 func_8038D830[];

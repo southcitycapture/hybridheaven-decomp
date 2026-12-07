@@ -29,7 +29,7 @@ typedef struct func_80372784_Struct {
     f32 unk70;
     f32 unk74;
 } func_80372784_Struct;
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern void func_800058DC(void *a0, void *a1);
 void func_8037296C(struct func_8037296C_Struct *arg0, s32 arg1);
 

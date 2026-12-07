@@ -26,7 +26,7 @@ typedef struct func_80245CC0_Obj {
 } func_80245CC0_Obj;
 
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern f32 D_8024F0BC;
 extern f32 D_8024F0C0;
 extern f32 D_8024F0C4;

@@ -56,14 +56,14 @@ struct func_80240924_Self {
 };
 
 extern s32 func_80126CC0(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern struct func_80240924_Copy D_80164F40;
 extern s32 D_80249708[];
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern void func_80240A6C();
 
 void func_80240924(void *arg0, struct func_80240924_Obj **arg1) {
@@ -93,7 +93,9 @@ void func_80240924(void *arg0, struct func_80240924_Obj **arg1) {
 }
 #undef func_80240A6C
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file016/802408F0/D_8024EBE0.s")
+/* Readonly diagnostics, formerly D_8024EBE0.s. */
+const u8 D_8024EBE0[0x8] =
+    "\310\257\274\315\n\000\000";
 
 #define func_80241F1C func_80241F1C__func_80240A6C
 #define func_80241FD0 func_80241FD0__func_80240A6C
@@ -179,7 +181,7 @@ extern func_80240A6C_Step D_80249958[20];
 #define B_80249958 D_80249958
 extern u8 D_8024EB60[];
 
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C42DC(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
 extern void func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 func_80150584(void);
@@ -694,7 +696,7 @@ struct func_8024174C_Struct {
     f32 unk98;
 };
 extern void func_80005700(void *);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 
 #define func_8024174C_Struct func_8024174C_Struct__func_8024174C
 struct func_8024174C_Struct {

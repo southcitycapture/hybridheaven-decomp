@@ -1,8 +1,8 @@
 #include "common.h"
 #include "common.h"
 extern void func_800279F0(void *, s32);
-extern void func_801C250C(void *);
-extern void func_801C25B0(void *);
+extern s32 func_801C250C(void *);
+extern s32 func_801C25B0(void *);
 extern void func_801CC9FC(void);
 extern void func_801CCA44(void);
 extern void func_801CCAB0(void);

@@ -39,6 +39,7 @@ typedef struct func_801C2300_StructGlobal {
 #define G ((func_801C2300_StructGlobal *)D_801BBBF0)
 
 
+extern s32 func_8012A7F4();
 void func_801C2300(func_801C2300_StructObj *arg0, s32 arg1) {
     func_801C1D90_StructInner *temp_s1;
     func_801C2170_StructInner *temp_v0;

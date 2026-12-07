@@ -91,9 +91,13 @@ s32 func_8038D308(s32 arg0) {
     return var_v1;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file100/8038D1E0/D_8038DD10.s")
-
-
+/* Readonly diagnostics, formerly D_8038DD10.s. */
+const u8 D_8038DD10[0x3C] =
+    "SysFade called.\n\000\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\t[SetDemoSound() ... %X]\n\000\000";
 
 struct func_8038D33C_StructB {
     u8 pad0[0x30];

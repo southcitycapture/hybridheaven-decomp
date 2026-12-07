@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_8013A334(void *, s32, s32, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 
 typedef struct func_80364340_Struct {
     s32 unk0;

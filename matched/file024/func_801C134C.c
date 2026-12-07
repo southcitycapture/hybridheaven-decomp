@@ -17,7 +17,7 @@ extern u8 D_801CC8CC;
 extern void func_80002364(s32, s32, s32, s32);
 extern s32 func_80005670(s32, void *);
 extern void func_800058DC(s32, void *);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 s32 func_801C125C(s8 arg0);
 typedef struct func_801C1308_Struct {
     u8 pad[0x17];

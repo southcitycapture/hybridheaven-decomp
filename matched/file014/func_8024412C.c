@@ -35,7 +35,7 @@ struct func_80246478_Obj {
     u8 pad2[0x34];
     s16 unk94;
 };
-extern s32 func_800058DC();
+extern void func_800058DC(void *, s32);
 extern s32 func_8012A564();
 extern s32 func_8012CE9C();
 extern s32 func_80242890();
@@ -44,6 +44,9 @@ extern void func_802438E4(struct func_802438E4_Obj *arg0, s32 arg1);
 extern struct func_802438E4_Table D_802484F4;
 extern void func_80244518();
 
+extern s32 func_80242890();
+extern s32 func_8012CE9C();
+extern s32 func_8012A564();
 void func_8024412C(struct func_802438E4_Obj *arg0, s32 arg1) {
     struct func_802438E4_Child *s1;
     u32 f;

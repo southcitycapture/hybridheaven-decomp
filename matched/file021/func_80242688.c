@@ -4,8 +4,8 @@
 extern void func_8001F74C();
 extern void func_800058DC(s32, void *);
 extern u8 D_80164F40[];
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_800062F8(void *, u32);
 void func_8012C89C(void *, s32, s32, s32);
 extern void func_802427B4();
@@ -32,6 +32,7 @@ struct func_80242688_Outer {
     struct func_80242688_Inner *unk30;
 };
 
+extern void func_8012D8C8();
 void func_80242688(s32 arg0, struct func_80242688_Outer **arg1) {
     func_8001F74C();
     func_80005F6C((void *) arg0, D_80164F40);

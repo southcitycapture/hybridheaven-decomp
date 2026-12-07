@@ -2,7 +2,7 @@
 extern void (*D_80216D10[])(void *, s32);
 extern void func_800058DC();
 void func_80020744(s32);
-extern void func_80147218(void *);
+extern s32 func_80147218(void *);
 struct func_8023466C_Struct {
     u8 pad[0xA3];
     s8 unkA3;

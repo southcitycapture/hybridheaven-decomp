@@ -23,7 +23,7 @@ typedef struct func_80242D64_Inner {
     u8 pad8[4];
     f32 unkC;
 } func_80242D64_Inner;
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 D_8024EC60[];
 extern u8 D_8024EC98[];
 extern f32 D_8024EDCC;

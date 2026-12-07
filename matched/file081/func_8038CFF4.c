@@ -73,7 +73,7 @@ extern s32 func_80228C20(void *, void *);
 extern s32 func_80228D90(void *, void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
-extern s32 func_802292D0();
+extern void func_802292D0(void *, void *);
 
 #define ISP1 (dc == ((struct func_8038CFF4_StructObj0 *)arg0->unkC2)->unkC)
 

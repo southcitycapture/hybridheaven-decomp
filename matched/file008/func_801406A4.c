@@ -14,7 +14,7 @@ extern s8 D_801BEC04;
 extern s8 D_801BEC05;
 s32 func_800178E8();                                /* extern */
 extern void func_80017990(void *);
-extern void func_8001B204();
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 void func_80140E88(u8 arg0, u8 arg1, s32 arg2);
 void func_80140FC8(u8 arg0, s32 arg1, s32 arg2);
 s32 func_8014150C(u8 arg0, u8 *arg1);
@@ -30,7 +30,7 @@ extern s32 func_80143B5C(void);
 #define D_801BEC04 (*(u8 *)&D_801BEC04)
 #define D_801BEC05 (*(u8 *)&D_801BEC05)
 extern void func_80142F2C(s32);
-extern s32 func_8001A804();
+extern void func_8001A804(u8, u8 *, ...);
 extern s32 D_8014168C(u8, u8, u8, u8);
 extern u16 D_80089494;
 extern u16 D_801BBF44;

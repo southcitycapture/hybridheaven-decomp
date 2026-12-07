@@ -6,7 +6,7 @@ struct func_801F5960_Struct {
     u16 unk3C;
 };
 
-extern void func_801F59B8(void);
+extern void func_801F59B8(void *, s32);
 
 void func_801F5960(struct func_801F5960_Struct *arg0, s32 arg1) {
     if (arg0->unk3C-- == 0) {

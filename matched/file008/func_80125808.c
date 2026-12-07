@@ -3,7 +3,7 @@
 extern s32 func_800044FC(u16);
 extern s32 func_80004560(u16);
 extern s32 func_800045E8(u16);
-extern void func_80004ADC(u16, s32);
+extern s32 func_80004ADC(u16, s32);
 extern s32 func_80004BB0(u16, s32);
 extern s32 func_80017064(u16);
 

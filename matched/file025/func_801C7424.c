@@ -13,8 +13,8 @@ typedef struct func_801C6580_Struct5 {
     func_801C6580_Struct4 *unk2C;
 } func_801C6580_Struct5;
 extern func_801C6580_Struct5 *D_801BBCD8;
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);

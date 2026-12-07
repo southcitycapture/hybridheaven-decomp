@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_80004ADC(u16, s32);
+extern s32 func_80004ADC(u16, s32);
 extern s32 func_80017064(u16);
 
 extern s32 func_80016F90(void);

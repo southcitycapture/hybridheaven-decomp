@@ -2,7 +2,7 @@
 
 
 extern u16 D_801BBC1C;
-extern void func_80016E40(s32);
+extern s32 func_80016E40(s32);
 extern void func_80004484(s32);
 
 s32 func_801256C4(void) {

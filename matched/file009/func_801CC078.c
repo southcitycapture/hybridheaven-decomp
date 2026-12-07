@@ -8,10 +8,10 @@ typedef struct func_801CC660_Struct {
 } func_801CC660_Struct;
 extern func_801CC660_Struct *D_801E4080;
 extern void func_800058DC(void *, void *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern void func_80020718(s32);
 extern s32 func_80126944(void);
-extern void func_8013A334(s32 *, u8 *, s32, s32);
+extern void *func_8013A334(s32 *, u8 *, void *, s32);
 
 extern s32 D_801CE330(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 extern void func_801CC260();

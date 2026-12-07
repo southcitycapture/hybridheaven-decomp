@@ -1,9 +1,9 @@
 #include "common.h"
 
 extern u8 D_80164F40[];
-extern s32 func_800058DC(void *, void *);
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void func_800058DC(void *, s32);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8012C6B4(s32);

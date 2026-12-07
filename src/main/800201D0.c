@@ -120,7 +120,7 @@ extern s8 D_800CBB21;
 extern u8 D_800CBAB0;
 extern u8 D_800CBB22;
 #define func_80020460 func_80020460__decl81
-extern void func_80020460(void);
+extern s32 func_80020460(s32);
 extern void func_80032A60(s32, void *, u8 *, u8 *);
 typedef struct func_800203C4_Struct { s32 unk0; void *unk4; void *unk8; } func_800203C4_Struct;
 
@@ -165,6 +165,7 @@ void func_80022778(u8 arg0);
 void func_80022DC0(void);
 
 
+extern void func_80020F60(void);
 s32 func_80020460(s32 arg0) {
     u32 w;
     u8 *end;
@@ -901,7 +902,24 @@ void func_800211B4(void) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800201D0/D_8004D040.s")
+/* Readonly diagnostics, formerly D_8004D040.s. */
+const u8 D_8004D040[0x1C0] =
+    "MRLLOC\244\352\244\347\244\246\244\244\244\255\244\253\244\257\244\333\244\267\244\303\244\321\244\244\n\000"
+    "\244\263\244\306\244\244\244\352\244\347\244\246\244\244\244\255\244\253\244\257\244\333\244\267\244\303\244\321\244\244\n\000"
+    "\245\355\245\271\245\310\244\265\244\354\244\277\245\301\245\247\241\274\245\363\244\362\307\313\264\376\244\267\244\336\244\271\n\000\000\000"
+    "malloc\244\316\264\311\315\375\271\275\302\244\302\316\244\254\307\313\262\365\244\265\244\354\244\306\244\244\244\336\244\271\241\243\275\244\311\374\244\307\244\255\244\336\244\273\244\363\244\307\244\267\244\277\n\000"
+    "Warning: free \244\267\244\350\244\246\244\310\244\267\244\277\316\316\260\350\244\254\270\253\305\366\244\277\244\352\244\336\244\273\244\363...\n\000\000"
+    "\316\316\260\350\244\362free \244\267\244\336\244\271 %x\n\000\000\000"
+    "\n << malloc \315\321\245\341\245\342\245\352\273\310\315\321\276\365\266\267 >>\n\000\000\000\000"
+    " %4d  byte\t: \314\244\273\310\315\321\n\000\000\000\000"
+    " %4dk byte\t: \314\244\273\310\315\321\n\000\000\000\000"
+    " %4d  byte\t: \000\000\000"
+    " %4dk byte\t: \000\000\000"
+    "romNo[%04d]\244\254seginfo NO %d\244\307%x\244\253\244\351%x\244\336\244\307\273\310\315\321\241\243\n\000"
+    " %d \244\316\245\306\241\274\245\326\245\353NO\244\254\273\310\315\321\244\267\244\306\244\244\244\336\244\271\241\243\n\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000";
 
 typedef struct { u16 a; u8 t; u8 p[3]; } func_800213DC_Struct;
 extern func_800213DC_Struct D_800CBDD8[];
@@ -1895,7 +1913,7 @@ loaded:
 #undef func_800227EC
 
 
-extern void func_80003824(void *, void *, s32);
+extern u8 *func_80003824(u32, u8 *, s32);
 extern void func_80022128(u16, s32);
 extern u8 *D_800479E8[];
 extern u8 *D_80047BF4[];
@@ -2267,7 +2285,7 @@ void func_80022694(void) {
 }
 
 
-extern void func_80022C8C(u8, u8 *);
+extern void func_80022C8C(void);
 
 #undef func_80022C8C
 #define func_80022C8C func_80022C8C__func_80022778
@@ -2639,7 +2657,7 @@ typedef struct func_80022B6C_Struct {
     u16 unk2;
 } func_80022B6C_Struct;
 extern func_80022B6C_Struct D_800CBAC4[];
-extern s32 func_80024114(s32, u8, s8, ...);
+extern s32 func_80024114(s32, u8, s8);
 
 
 /* GGA: sndFreeSlot */
@@ -2975,6 +2993,12 @@ typedef struct SndRamp {
 extern s16 D_80047FD0[3];
 
 /* GGA: trkUpdate */
+extern void func_8002622C(void);
+extern void func_80025500(void);
+extern void func_800244C8(void);
+extern void func_80024918(void);
+extern void func_80024E0C(void);
+extern void func_8002538C(void);
 void func_80023174(void) {
 #define TRK ((SndTrack *)D_800CBDA4)
     s32 kind;
@@ -3471,7 +3495,7 @@ void func_80023BF4(void) {
 
 
 #define func_80024114 func_80024114__decl1044
-extern s32 func_80024114(s32, u8, s8, ...);
+extern s32 func_80024114(s32, u8, s8);
 typedef struct func_80023D04_Struct {
     u32 unk0;
     u8 pad4[2];
@@ -3531,7 +3555,7 @@ typedef struct func_80023BF4_Struct {
     s16 unkC6;
 } func_80023BF4_Struct;
 #define Q ((func_80023BF4_Struct *) D_800CBDA4)
-extern s32 func_80024114(s32, u8, s8, ...);
+extern s32 func_80024114(s32, u8, s8);
 
 
 typedef struct func_80023D04_Struct {

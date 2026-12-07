@@ -20,11 +20,11 @@ typedef struct func_80241DE0_Struct {
 
 extern func_80241DE0_Struct2 D_8024F768;
 extern s32 D_801BCCF0;
-extern void func_8012E5B0(void);
-extern void func_8012E6BC(void);
+extern void func_8012E5B0(void *, s32);
+extern void func_8012E6BC(void *, s32);
 extern void func_80241EB0();
 extern s32 func_8012C4D0(s32, func_80241DE0_Struct2, s32);
-extern void func_8013B570(void *, u16, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 
 void func_80241DE0(s32 arg0, s32 arg1) {
     func_80241DE0_Struct *self;

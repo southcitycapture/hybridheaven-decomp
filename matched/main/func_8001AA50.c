@@ -20,7 +20,7 @@ typedef struct func_8001ADD4_StructEnt {
 #define E8 ((func_8001ADD4_StructEnt *)D_8008EF70)
 extern void func_800058DC(s32, void (*)(void));
 extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern s32 func_80006214(void *);
 typedef struct func_8001ADD4_StructOut {
     s16 s0;
     s16 s2;

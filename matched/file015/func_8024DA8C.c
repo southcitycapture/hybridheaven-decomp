@@ -8,7 +8,7 @@ struct func_8024DA8C_Struct {
 extern void func_800058DC(void *, void *);
 extern void func_801339D0(s32);
 extern s32 func_80133A24(s32);
-extern void func_801511C4(s32, void *, s32);
+extern s32 func_801511C4(void *, void *, u16);
 extern void func_801512CC(s32, s32, s32, s32);
 extern void func_8024DB10();
 extern u8 D_80254214[];

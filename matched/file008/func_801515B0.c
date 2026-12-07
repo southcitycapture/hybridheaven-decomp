@@ -1,7 +1,7 @@
 #include "context.h"
 
 struct func_80151700_Struct1;
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern void *D_8008D5D4;
 extern struct func_80151700_Struct1 *D_8008DA88[];
 

@@ -11,8 +11,8 @@ typedef struct func_80015488_Struct {
 extern void func_800163BC();
 extern s32 func_8001559C();
 extern void func_80015680(s32, s32, void *);
-extern void func_80015798(s32, s32, void *);
-extern void func_800158C0(s32, s32, void *);
+extern s32 func_80015798(s32, u8 *, void *);
+extern s32 func_800158C0(s32, s32, void *);
 extern s32 func_800165CC();
 extern void func_80016634();
 extern void func_80016730();

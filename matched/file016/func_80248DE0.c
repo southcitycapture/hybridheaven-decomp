@@ -20,7 +20,7 @@ struct func_80248DE0_StructBBBF0 {
     s32 unkEFC;
 };
 
-extern void func_80011140(s32, void *, func_80248DE0_StructCBC, s32);
+extern u16 func_80011140(s32, s32, func_80248DE0_StructCBC, s32);
 extern s32 func_80010550();
 extern void func_801C4A5C(void *, s32);
 extern void func_801E5010(void);

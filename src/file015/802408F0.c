@@ -32,14 +32,14 @@ void func_802408F0(s32 arg0, s32 arg1) {
 #define F3C_585 func_8024443C_ctxdummy
 #define F3C_603 func_8024443C
 extern u8 D_801BBBF0[];
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern s32 func_8000C3B0(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_80133A24(s32);
 extern u8 func_80242A54[];
-void func_8024315C(void);
-extern void func_8024443C(void);
+extern void func_8024315C(void *, s32);
+extern void func_8024443C(void *, s32);
 
 
 typedef struct func_80240930_StructSub {
@@ -271,7 +271,7 @@ void func_80240E14(func_80240E14_Arg *arg0, func_80240E14_Nd2 **arg1) {
 extern void func_800179B0(void *);
 extern u8 D_80252014[];
 #define func_80241214 func_80241214__decl315
-extern void func_80241214(void);
+extern void func_80241214(s32, s32);
 extern u8 D_80258140[];
 
 void func_80241130(void * volatile arg0, s32 volatile arg1) {
@@ -331,7 +331,7 @@ typedef struct func_802412F8_StructA {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_80240C00(void);
+extern void func_80240C00(void *, s32);
 #define PLAYER ((func_802412F8_StructA *)D_801BBCD0)
 extern u8 D_802581B8[];
 

@@ -9,7 +9,7 @@ void func_801392B0(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_8001B204(s32, s32, s32, void *, s32);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_8018DE20[];
 extern void func_80139328();
 

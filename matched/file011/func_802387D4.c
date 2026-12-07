@@ -22,7 +22,7 @@ struct func_802387D4_Glob {
     u8 pad2[0xF40];
     u8 unk1030;
 };
-extern void func_80146208(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern s8 func_802242D0(s32);
 extern void func_80006088(s32);
 extern struct func_802387D4_Glob D_801BBBF0;

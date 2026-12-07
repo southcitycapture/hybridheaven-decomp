@@ -7,8 +7,8 @@ struct func_802070F4_Local {
 };
 extern struct func_802070F4_Local D_80164F40;
 extern u8 D_80217CE0[];
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 

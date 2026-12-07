@@ -3,10 +3,10 @@ void func_800058DC(void *, s32);                    /* extern */
 void func_800062F8(s32, s32);
 extern void (*D_80216D10[])(void *, s32);
 
-extern void func_8001F74C(void);
+extern void func_8001F74C(void *);
 extern void func_801473F4(void *p);
 extern void func_8014753C(void *p, s32 v);
-extern void func_801FA410(s32 v);
+extern s32 func_801FA410(void *);
 extern s32 func_801FA600(s32 v);
 extern u8 D_80216DE0[];
 extern s16 D_8021B0C0;

@@ -2,8 +2,8 @@
 typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } func_80257B10_V;
 extern func_80257B10_V D_80164F40;
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 
 
@@ -52,8 +52,6 @@ void func_80256650(func_80256650_StructC *arg0, func_80256650_StructA *arg1)
   func_8012C89C(arg0, 0, 0x4B0, 0);
   func_8012D814(arg0, 0x4B0, 1, 0x3F800000, 1);
   {
-    (void) 0.02f;
-      
     arg1->unk0->unk30->unk24 |= 0x300;
     arg1->unk0->unk30->unk30 = ((u32) D_802599D0) | 0x40000000;
     arg1->unk0->unk30->unk4 = 0.0f;

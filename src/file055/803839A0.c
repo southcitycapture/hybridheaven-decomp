@@ -2,7 +2,7 @@
 
 extern void func_800058DC(void *obj, void *fn);
 
-extern void func_80005E44(s32, void *);
+extern void *func_80005E44(s32, void *);
 extern u8 D_8038DCAC[];
 extern void func_803839DC(s32 arg0, s32 arg1);
 
@@ -39,7 +39,7 @@ typedef struct func_803839E8_StructA {
     func_803839E8_StructB *f2C;
 } func_803839E8_StructA;
 
-extern void func_80006214(s32);
+extern s32 func_80006214(void *);
 extern s32 func_8001F430(s32);
 extern void func_80020744(s32);
 extern void func_80032890(s32, void *);

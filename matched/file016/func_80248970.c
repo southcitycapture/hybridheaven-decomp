@@ -1,3 +1,4 @@
+extern u8 D_8024F51E__func_80248970_w, D_8024F51E__func_80248970_r;
 #include "common.h"
 struct func_802488E8_StructBBBF0 {
     u8 pad0[0x198];
@@ -20,7 +21,7 @@ typedef struct func_80248DE0_StructCBC {
     s32 unk4;
     s32 unk8;
 } func_80248DE0_StructCBC;
-extern void func_80011140(s32, void *, func_80248DE0_StructCBC, s32);
+extern u16 func_80011140(s32, s32, func_80248DE0_StructCBC, s32);
 extern void func_800111E0();
 extern void func_80020718(s32);
 struct func_80248F3C_Struct3 {
@@ -55,7 +56,7 @@ void func_80248970(struct func_80248970_StructArg *arg0, s32 arg1) {
     data = arg0->unk5C;
     item = &data->item;
     if (INDEX == 0) {
-        (&D_8024F51F)[-1] = 1;
+        D_8024F51E__func_80248970_w = 1;
     }
     if ((item->unk0 == 0x03480027) && (item->unk4 == 0x19) && (D_8024F518 == 4)) {
         D_8024F518 = 5;
@@ -65,7 +66,7 @@ void func_80248970(struct func_80248970_StructArg *arg0, s32 arg1) {
         if (D_8024F518 == 4) {
             D_8024F518 = 5;
         }
-    } else if (((&D_8024F520)[-2] != 0) && (item->unk0 == TABLE[INDEX].p->unk0)) {
+    } else if ((D_8024F51E__func_80248970_r != 0) && (item->unk0 == TABLE[INDEX].p->unk0)) {
         if (func_80010550(arg1, data) != 0) {
             if (TABLE[INDEX + 1].p == NULL) {
                 if (D_8024F518 == 4) {

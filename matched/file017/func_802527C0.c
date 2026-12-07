@@ -10,7 +10,7 @@ extern u8 D_801BBBF0[];
 extern s32 D_8025DE10;
 extern void func_800058DC();
 extern void func_80020718(s32);
-extern void func_801515B0(s32, s32, s32);
+extern s32 func_801515B0(void *, s32, s32);
 extern s32 func_801516CC(s32);
 extern void func_801C4058(void *, s32, s32, s32);
 void func_80252A54(func_80252A54_A0 *arg0, func_80252A54_A1 *arg1);

@@ -233,14 +233,118 @@ def string_literal(data):
                          for b in data) + '"'
 
 
-def inline_string_block(text, image):
+WORDLIKE = re.compile(r"/\* ([0-9A-F]+) ([0-9A-F]{8})(?: [0-9A-F]+)? \*/ \.(word|float|byte|short) (\S+)")
+SIZES = {"word": 4, "float": 4, "short": 2, "byte": 1}
+
+
+def ignorable(s):
+    """Blank lines, whole-line comments (the raw-byte line under an .asciz), splat's markers and word alignment.
+    A data line also starts with its address comment, so a prefix test would drop it (12-07: the words after the
+    last .asciz of main/80015370 D_8004C880 vanished from the converted object)."""
+    return (not s or re.fullmatch(r"/\*[^*]*\*/", s) is not None or s.startswith(("nonmatching ", "enddlabel "))
+            or s == ".align 2")
+
+
+def padded_strings(data):
+    """Split bytes into C strings, each starting 4-aligned and padded with NULs to the next 4; None if they aren't.
+    Text bytes are printable ASCII, tab/newline or EUC-JP (>= 0x80); an empty string is just padding."""
+    out, pos = [], 0
+    while pos < len(data):
+        end = data.find(b"\0", pos)
+        if end < 0:
+            return None
+        nxt = (end + 4) & ~3
+        if nxt > len(data) or any(data[end:nxt]):
+            return None
+        body = data[pos:end]
+        if any(not (32 <= b < 127 or b in (9, 10) or b >= 0x80) for b in body):
+            return None
+        try:        # bytes >= 0x80 must be whole EUC-JP characters (a float such as 0x3F800000 is not "?\x80")
+            body.decode("euc-jp")
+        except UnicodeDecodeError:
+            return None
+        out.append(data[pos:nxt])
+        pos = nxt
+    return out
+
+
+def declared_strings(text, image, char_labels):
+    """A readonly block splat decoded as words/floats/bytes whose labels the unit declares and uses as string arrays
+    (`extern char D_X[];`, `extern u8 D_X[];`): the bytes, from the ROM, must be 4-aligned NUL-padded strings (typed from use, 12-07).
+    Relocations, other directives and undeclared labels are refused. Returns [(name, [(vram, bytes)])]."""
+    objects, current, section, expect = [], None, None, None
+    for line in text.splitlines():
+        s = line.strip()
+        if s.startswith(".section"):
+            section = s.split()[1]
+            if section != ".rodata":
+                raise ValueError("not regular readonly strings: " + section)
+        elif s.startswith("dlabel "):
+            current = {"name": s.split()[1], "chunks": [], "start": None, "size": 0}
+            if current["name"] not in char_labels:
+                raise ValueError("label not declared as a char array: " + current["name"])
+            objects.append(current)
+        elif WORDLIKE.fullmatch(s):
+            m = WORDLIKE.fullmatch(s)
+            if section != ".rodata" or current is None:
+                raise ValueError("unrecognized readonly data: " + s)
+            if m[3] in ("word", "short", "byte") and not re.fullmatch(r"0x[0-9A-Fa-f]+|-?\d+", m[4]):
+                raise ValueError("relocation in a string block: " + s)
+            rom, vram = int(m[1], 16), int(m[2], 16)
+            if current["start"] is None:
+                if vram % 4:
+                    raise ValueError("misaligned string object: " + s)
+                current["start"], current["rom"] = vram, rom
+            elif vram != expect or rom != current["rom"] + vram - current["start"]:
+                raise ValueError("noncontiguous string block: " + s)
+            expect = vram + SIZES[m[3]]
+            current["size"] = expect - current["start"]
+        elif ignorable(s):
+            continue
+        else:
+            raise ValueError("unsupported string-block content: " + s)
+    if not objects or any(o["start"] is None for o in objects):
+        raise ValueError("empty string block")
+    out = []
+    for o in objects:
+        data = image[o["rom"]:o["rom"] + o["size"]]
+        strings = padded_strings(data)
+        if strings is None:
+            raise ValueError("not 4-aligned padded C strings: " + o["name"])
+        pos, chunks = o["start"], []
+        for piece in strings:
+            chunks.append((pos, piece))
+            pos += len(piece)
+        out.append((o["name"], chunks))
+    return out
+
+
+def render_strings(objects, ctype="u8"):
+    out = []
+    for name, chunks in objects:
+        size = sum(len(data) for _, data in chunks)
+        out.append("const %s %s[0x%X] =\n" % (ctype, name, size))
+        for i, (_, data) in enumerate(chunks):
+            # The last NUL is supplied by the C string initializer itself.
+            out.append("    " + string_literal(data[:-1] if i == len(chunks) - 1 else data)
+                       + (";\n" if i == len(chunks) - 1 else "\n"))
+    return "".join(out)
+
+
+def inline_string_block(text, image, ctype="u8", char_labels=()):
     """Only accept annotated .rodata strings, proving every byte against the ROM.
 
     Keep each original label as a const C array, including any following anonymous
     diagnostic strings. Explicit array extents retain the original internal padding;
     IDO supplies the same four-byte alignment. Never swallow relocations, late
     literals, code, or an unknown directive into a raw-byte initializer.
+    ctype: the element type the unit already declares the labels with (u8 or char).
+    char_labels: labels the unit declares as string arrays (of ctype); a block of them that splat decoded as
+    words/bytes is accepted when its ROM bytes are padded strings (declared_strings).
     """
+    if ".asciz" not in text and char_labels:
+        objects = declared_strings(text, image, set(char_labels))
+        return render_strings(objects, ctype), {name for name, _ in objects}
     objects, current, section = [], None, None
     lines = text.splitlines()
     for i, line in enumerate(lines):
@@ -267,22 +371,18 @@ def inline_string_block(text, image):
             if chunks and chunks[-1][0] + len(chunks[-1][1]) != vram:
                 raise ValueError("noncontiguous strings: " + s)
             chunks.append((vram, data))
-        elif (not s or s.startswith(("/*", "nonmatching ", "enddlabel ")) or s == ".align 2"):
+        elif ignorable(s):
             continue
         else:
             raise ValueError("unsupported string-block content: " + s)
     if not objects or any(not o["chunks"] for o in objects):
         raise ValueError("empty string block")
-    out = []
-    for obj in objects:
-        chunks = obj["chunks"]
-        size = sum(len(data) for _, data in chunks)
-        out.append("const u8 %s[0x%X] =\n" % (obj["name"], size))
-        for i, (_, data) in enumerate(chunks):
-            # The last NUL is supplied by the C string initializer itself.
-            out.append("    " + string_literal(data[:-1] if i == len(chunks) - 1 else data)
-                       + (";\n" if i == len(chunks) - 1 else "\n"))
-    return "".join(out), {o["name"] for o in objects}
+    # splat writes the zero words that pad the unit's readonly section to 16 as a trailing `.asciz ""`: IDO's own
+    # section alignment supplies them, they are not part of the last object (12-07, single-file overlays)
+    last = objects[-1]["chunks"]
+    while len(last) > 1 and not any(last[-1][1]):
+        last.pop()
+    return render_strings([(o["name"], o["chunks"]) for o in objects], ctype), {o["name"] for o in objects}
 
 
 FORMERLY = re.compile(r"^/\* Readonly diagnostics, formerly (\S+)\. \*/$", re.M)
@@ -295,13 +395,29 @@ def inline_text(text, image, only=None):
     block is then an error). Returns (text, number of blocks converted, labels now defined in C)."""
     pragma = re.compile(r'^#pragma GLOBAL_ASM\("([^"\n]+)"\)\s*$', re.M)
     names, count = set(), 0
+    # labels the unit already declares as plain `char` arrays (a string table's entries, 12-07): their definitions
+    # take that element type, so the declarations stay compatible
+    char_labels = set(re.findall(r"^extern (?:const )?char (D_[0-9A-F]{8})\[\]\s*;", text, re.M))
+    # labels declared as byte arrays (`extern u8 D_X[];`, e.g. a format string passed to a print function): a block
+    # splat wrote as words is accepted for them too when its bytes are padded strings (declared_strings)
+    u8_labels = set(re.findall(r"^extern (?:const )?u8 (D_[0-9A-F]{8})\[\]\s*;", text, re.M))
 
     def replace(m):
         nonlocal count
         base = os.path.basename(m[1])
         if base.startswith("_pad_") or (only is not None and base not in only):
             return m[0]
-        block, labels = inline_string_block(open(m[1]).read(), image)
+        block_text = open(m[1]).read()
+        labels = re.findall(r"^dlabel (\S+)", block_text, re.M)
+        chars = [label in char_labels for label in labels]
+        if any(chars) and not all(chars):
+            raise ValueError("block mixes char and u8 declarations: " + base)
+        if any(chars):
+            block, labels = inline_string_block(block_text, image, "char", char_labels)
+        elif labels and all(label in u8_labels for label in labels):
+            block, labels = inline_string_block(block_text, image, "u8", u8_labels)
+        else:
+            block, labels = inline_string_block(block_text, image)
         names.update(labels)
         count += 1
         return "/* Readonly diagnostics, formerly %s. */\n%s" % (base, block)
@@ -315,10 +431,27 @@ def inline_text(text, image, only=None):
             return m[0]
         if not declared <= names:
             raise ValueError("mixed readonly/writable declaration: " + m[0])
-        return m[0].replace("extern u8 ", "extern const u8 ", 1)
+        return m[0].replace("extern %s " % m[1], "extern const %s " % m[1], 1)
 
-    text = re.sub(r"^extern u8 [^;\n]+;", qualify, text, flags=re.M)
+    text = re.sub(r"^extern (u8|char) [^;\n]+;", qualify, text, flags=re.M)
     return text, count, names
+
+
+TYPED = re.compile(r"^/\* Readonly objects, formerly ((?:\S+\.s ?)+)\. \*/\n.*?^/\* end readonly objects \*/\n", re.M | re.S)
+
+
+def keep_typed(text, previous):
+    """Hand-typed readonly objects (12-07: int tables, a Gfx list, structs typed from their use) replace consecutive
+    GLOBAL_ASM blocks between `/* Readonly objects, formerly A.s B.s. */` and `/* end readonly objects */`. A
+    re-render emits those blocks as GLOBAL_ASM again; the region the previous source had is put back verbatim, only
+    where the render has exactly those blocks, consecutively (the build still checks every byte)."""
+    for m in TYPED.finditer(previous or ""):
+        names = m[1].split()
+        run = r"\n*".join(r'#pragma GLOBAL_ASM\("[^"\n]*/%s"\)\n' % re.escape(n) for n in names)
+        hits = list(re.finditer(r"(?m)^" + run, text))
+        if len(hits) == 1:
+            text = text[:hits[0].start()] + m[0] + text[hits[0].end():]
+    return text
 
 
 def keep_inlined(text, previous, image):
@@ -327,10 +460,22 @@ def keep_inlined(text, previous, image):
     A from-scratch render of a unit emits every readonly block as GLOBAL_ASM, so a re-render after a registry
     change turned the converted strings back into assembly (12-04, file017/80257B10: three 0x38-byte source-path
     strings, 168 bytes of C data credit lost). Only blocks `previous` names as converted are inlined again."""
+    text = keep_typed(text, previous)
     keep = set(FORMERLY.findall(previous or ""))
     if not keep:
         return text
-    return inline_text(text, image, keep)[0]
+    try:
+        return inline_text(text, image, keep)[0]
+    except ValueError:
+        pass
+    # one block this render cannot convert (12-07: a candidate render without the declaration that types a word
+    # block as a string) stays GLOBAL_ASM; the others are still converted, and the render never fails over it
+    for block in sorted(keep):
+        try:
+            text = inline_text(text, image, {block})[0]
+        except ValueError:
+            continue
+    return text
 
 
 def inline_strings(units):

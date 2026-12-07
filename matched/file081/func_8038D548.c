@@ -12,6 +12,7 @@ extern s32 D_801BBCCC;
 struct func_8038D5C0_StructObj;
 void func_8038D5C0(struct func_8038D5C0_StructObj *arg0, void *arg1);
 
+extern void D_8038D45C(void *, void *, void *);
 void func_8038D548(struct func_8038D548_Struct *arg0, s32 arg1) {
     void *var_a1;
     void *var_a2;

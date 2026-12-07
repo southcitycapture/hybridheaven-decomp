@@ -6,7 +6,7 @@
 extern void func_8024CCC4();
 extern void func_80133980(s32 arg0);
 extern s32 func_801516CC(s32 arg0);
-extern void func_80151700(s32, s32, void *);
+extern s32 func_80151700(void *, s32, s32);
 extern u8 D_8017BAD8[];
 extern s32 D_8025DDE0;
 extern void func_8024B524();

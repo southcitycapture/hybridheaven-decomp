@@ -3,6 +3,7 @@
 s32 func_80017480(u16, s32);
 
 /* GGA: resFreeNotInList */
+extern s32 func_800170C8();
 s32 func_80017254(s32 arg0) {
     u16 temp_s0;
     u16 temp_v0;

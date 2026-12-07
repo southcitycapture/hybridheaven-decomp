@@ -62,12 +62,12 @@ extern u8 D_801909F0[];
 extern u8 D_801909FC[];
 extern u8 D_80190A08[];
 
-extern void func_8001B204(s32, s32, s32, void *);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_80020718(s32);
 extern void func_80119F9C(s16 *, s16 *);
 extern void func_8011A0F0(s16 *);
 extern void func_8011A148(s16, s16, s16, s32 *, s32 *, s32 *);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s32 func_80130078(void);
 extern void func_80133830(void);
 extern void func_80133950(void);

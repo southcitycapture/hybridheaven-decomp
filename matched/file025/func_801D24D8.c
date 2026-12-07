@@ -8,9 +8,11 @@ struct func_801D27D8_Struct {
 };
 extern struct func_801D27D8_Struct D_801E1418;
 
-void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_801CC540();
 extern s32 func_80010550(void *, void *);
+struct func_801D24D8_StructA { s32 a, b, c; };
+struct func_801D24D8_StructB { s32 a, b; f32 c; };
 extern s32 func_80011140(void *, void *, struct func_801D24D8_StructB, u32);
 extern void func_8013A28C(void *, struct func_801D24D8_StructA);
 extern void func_801D2810(void *);

@@ -2,7 +2,7 @@
 
 extern void func_800058DC(void *, void *);
 extern void func_80020718(s32);
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern u16 D_801BBBF4;
 extern void func_801F34FC(struct func_801F290C_O *arg0, s32 arg1);
 

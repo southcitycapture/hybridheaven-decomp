@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_8013A334(f32 *, s32, void *, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 typedef struct {
     u8 pad0[0x4];
     f32 unk4;
@@ -15,7 +15,7 @@ extern void func_80127430(f32, f32, s32, s32, f32, f32);
 struct func_80243E38_Struct { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[2]; s16 unk12; };
 struct func_80243E38_Mid { u8 pad0[0x2C]; struct func_80243E38_Struct *unk2C; };
 struct func_80243E38_Obj { u8 pad0[0x18]; struct func_80243E38_Mid *unk18; u8 pad1[0x8]; struct func_80243E38_Mid *unk24; u8 pad2[0x8]; s32 unk30; u8 pad3[0x28]; struct func_80246478_Child *unk5C; u8 pad4[0x34]; s16 unk94; };
-extern void func_80010454(s32, void *, s32);
+extern u16 func_80010454(u32 **, void *, u32);
 extern s32 func_8012CF10(s32, void *, struct func_802438E4_Table, s32, s32);
 extern s32 func_8012C6B4(s32);
 extern void func_8037BB4C(s16, f32, f32, s16);

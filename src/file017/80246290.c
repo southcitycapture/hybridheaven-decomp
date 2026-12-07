@@ -12,12 +12,12 @@ extern u8 D_802589B8[];
 extern u8 func_80246C0C[];
 extern void *func_801505AC(s32 arg0);
 extern void func_800058DC(void *, void *);
-extern void func_80005E44();
-extern void func_80006214();
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C();
 extern void func_8012D918(s32, s32, s32, s32, s32);
 extern void func_801C2F0C();
-extern void func_80241854(f32, f32, f32, s32, s32, s32, s32);
+extern void *func_80241854(f32, f32, f32, u16, u16, u16, u16);
 extern void func_80246BD4(void);
 extern void func_80246DE0();
 extern void func_80247978();
@@ -289,7 +289,7 @@ struct func_802453F0_StructG {
 };
 extern struct func_802453F0_StructG D_801BBBF0;
 extern void func_80020718(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_80246DE0();
@@ -312,7 +312,7 @@ struct func_80246C0C_Obj { u8 pad[0x3C]; u16 unk3C; u8 pad2[0x92-0x3E]; u8 unk92
 struct func_80246C0C_T { u8 pad[0x4B]; u8 unk4B; };
 struct func_80246C0C_N { u8 pad[0x30]; struct func_80246C0C_T *unk30; };
 struct func_80246C0C_G { u8 pad[4]; u16 unk4; s16 unk6; u8 pad2[0x3A6 - 8]; u8 unk3A6; };
-extern void func_8012FE50();
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern const u8 D_8025C974[];
 extern f32 D_8025C9AC;
 
@@ -678,7 +678,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80020718(s32);
 extern void func_800208C4(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern s32 func_801C3D20(f32, f32, f32);
@@ -772,7 +772,7 @@ struct func_802476F0_StructParams {
 
 extern f32 func_8001EB64();
 extern f32 func_8001EAD0();
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 #undef func_80247930
 #undef func_80247930_Struct

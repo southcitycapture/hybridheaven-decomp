@@ -33,12 +33,12 @@ struct func_80236788_Struct {
 #define G ((struct func_80236788_Struct *)D_8023E3B8)
 extern void func_80002364(s32, s32, s32, u8);
 extern void func_800058DC();
-extern void func_80005E44(void *, void *);
+extern void *func_80005E44(s32, void *);
 u8 func_80006214();
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_801302CC(void);
 extern void func_80145310(s32, s32, s32);
-extern void func_80147218(void *);
+extern s32 func_80147218(void *);
 typedef struct func_80237004_Struct {
     u8 pad[0xA2];
     s8 unkA2;

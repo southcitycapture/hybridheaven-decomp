@@ -16,7 +16,7 @@ extern s32 func_80010550();
 void func_80248DE0(void *arg0, s32 arg1);
 
 extern void func_800111E0();
-extern void func_800113D0();
+extern s32 func_800113D0(s32 *, u16 *);
 
 typedef struct {
     u8 pad0[0x18E];

@@ -18,7 +18,7 @@ typedef struct func_8035AF30_Struct {
     void *unk90;
 } func_8035AF30_Struct;
 
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern void func_8035A490(f32 *, void *, void *, s32, f32, f32);
 extern u8 D_8008DA88[];
 

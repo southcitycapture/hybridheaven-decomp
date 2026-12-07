@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern void *D_8008D5D4;
 
 typedef struct func_80151640_StructValue {

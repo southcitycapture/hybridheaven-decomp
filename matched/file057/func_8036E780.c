@@ -17,6 +17,7 @@ extern void func_80365FE0(void *, void *);
 extern u8 func_80222E84[];
 extern func_8036D30C_Anim D_80387B38;
 
+extern void func_8013A28C();
 void func_8036E780(void *arg0, struct func_80369C7C_Obj2 **arg1) {
     s32 sp34;
     func_8036E780_State *st;

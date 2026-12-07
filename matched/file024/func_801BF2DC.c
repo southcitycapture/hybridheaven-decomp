@@ -27,7 +27,7 @@ extern u8 D_801CE884[];
 extern u8 D_801CE890[];
 extern u8 D_801CE89C[];
 extern void func_801BF630();
-extern void func_8001B204();
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_800058DC(s32, void *);
 extern void func_80002364(s32, s32, s32, s32);
 extern u16 *D_801CFCF0;

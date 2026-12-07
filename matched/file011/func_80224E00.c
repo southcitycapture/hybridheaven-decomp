@@ -24,8 +24,9 @@ typedef struct func_80224E00_Arg {
 struct func_80224F5C_Arg0;
 
 extern void func_8001EAD0(s16, s32);
-extern void func_8001EB64(s16);
+extern f32 func_8001EB64(s16);
 
+extern s32 func_802260C8();
 void func_80224E00(struct func_80224F5C_Arg0 *arg0, s16 arg1) {
     func_80224E00_Struct *p;
     f32 b0, bc, c8, d4, b8, c4, d0, dc;

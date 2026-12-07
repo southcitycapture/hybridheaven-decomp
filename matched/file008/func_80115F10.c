@@ -57,7 +57,7 @@ extern void func_800058DC(func_80115F10_StructB *, void *);
 void func_80116150(func_80115F10_StructB *arg0, s32 arg1);
 extern void func_801166C8();
 
-extern void func_80005E44(func_80115F10_StructB *, void *);
+extern void *func_80005E44(s32, void *);
 extern void func_8011A7FC(void);
 extern void func_80123270(f32 *, f32 *, f32 *, s16 *);
 extern void func_8012329C(f32 *, f32 *, f32 *, s16 *);

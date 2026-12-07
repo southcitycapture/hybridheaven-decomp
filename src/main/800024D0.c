@@ -162,32 +162,31 @@ extern s32 func_80027D04();
 s32 func_80002A94(arg0)
 u8 arg0;
 {
-    s32 temp_v0;
-    s32 var_v1;
-    s32 t;
-    u8 *p;
+    s32 ret;
+    s32 idx;
+    u8 *entry;
 
-    t = arg0 & 0xFF;
-    temp_v0 = func_80027D04(D_8005CE20, (p = t * 0x68 + D_8005CE70, arg0 = t, p), t);
-    switch (temp_v0) {
+    idx = arg0 & 0xFF;
+    entry = &D_8005CE70[idx * 0x68]; arg0 = idx; ret = func_80027D04(D_8005CE20, entry, idx);
+    switch (ret) {
     case 0:
-        var_v1 = 0;
+        ret = 0;
         D_80037780[arg0] = 1;
         break;
     case 1:
-        var_v1 = 1;
+        ret = 1;
         break;
     case 0xB:
-        var_v1 = 4;
+        ret = 4;
         break;
     case 4:
-        var_v1 = 3;
+        ret = 3;
         break;
     default:
-        var_v1 = 0;
+        ret = 0;
         break;
     }
-    return var_v1;
+    return ret;
 }
 #undef func_80027D04
 
@@ -216,7 +215,21 @@ s32 func_80002BAC(u8 arg0) {
     return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/800024D0/D_8004B910.s")
+/* Readonly diagnostics, formerly D_8004B910.s. */
+const u8 D_8004B910[0xC0] =
+    "Press Trigger[A]\n\000\000\000"
+    "Press Trigger[B]\n\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "UNKNOWN ERROR\n\000\000"
+    "UNKNOWN ERROR\n\000\000"
+    "UNKNOWN ERROR\n\000\000"
+    "UNKNOWN ERROR\n\000\000"
+    "UNKNOWN ERROR\n\000\000"
+    "UNKNOWN ERROR\n\000\000"
+    "UNKNOWN ERROR\n\000\000"
+    "UNKNOWN ERROR\n\000\000"
+    "UNKNOWN ERROR\n\000";
 
 extern s32 func_80027D04();
 extern s32 func_80031FF0();

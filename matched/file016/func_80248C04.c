@@ -51,7 +51,7 @@ typedef struct func_80248DE0_StructCBC {
     s32 unk4;
     s32 unk8;
 } func_80248DE0_StructCBC;
-extern void func_80011140(s32, void *, func_80248DE0_StructCBC, s32);
+extern u16 func_80011140(s32, s32, func_80248DE0_StructCBC, s32);
 struct func_80248C04_StrData {
     u8 pad0[0x12];
     s16 unk12;
@@ -90,10 +90,10 @@ struct func_80248C04_StrArg {
     u8 *unk5C;
 };
 extern s32 func_801C4908(void *, s32, s32, s32);
-extern s32 func_8012AE54(void *, s32, s32, s32);
+extern s32 func_8012AE54(void *, f32, f32, f32);
 extern s8 D_80249CB0;
 extern func_80248DE0_StructCBC D_80249CC8;
-extern void func_80248970();
+extern void func_80248970(void *, s32);
 
 #undef G
 #define G ((struct func_80248C04_StrGlob *) &D_801BBBF0)

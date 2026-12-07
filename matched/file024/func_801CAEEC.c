@@ -4,7 +4,7 @@ extern u8 D_801CFDF0[];
 extern u8 D_801CFDF3;
 extern u8 D_801CFDF4;
 extern void func_80005700();
-extern void func_8001B204(u8, s16, s16, void *, ...);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 s32 func_801CAD70(u8 arg0);
 
 extern void func_80020718();

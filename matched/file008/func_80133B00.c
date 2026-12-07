@@ -223,11 +223,11 @@ typedef struct func_80133B00_StructGlob {
 
 #define G ((func_80133B00_StructGlob *)D_801BBBF0)
 extern void func_8001F74C(void);
-extern void func_80005F6C(s32, func_80133B00_StructPair *);
-extern void func_80006214(s32);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012636C(s32, s32);
 extern void func_8012C784(s32, s32, s32);
-extern void func_8013B570(s32, u16, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 func_8000C3B0(func_80133B00_StructMid *);
 extern s32 func_8000522C(u16, s32);
 extern func_80133B00_StructPair D_80164F30;

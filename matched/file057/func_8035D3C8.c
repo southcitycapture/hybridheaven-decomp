@@ -37,6 +37,7 @@ extern func_8035F544_Copy D_80385674;
 extern void func_8035DD80();
 extern void func_8035D660();
 
+extern s32 func_80006214(void *);
 void func_8035D3C8(void *arg0, s32 arg1) {
     void *sp54;
     s32 temp_a1;

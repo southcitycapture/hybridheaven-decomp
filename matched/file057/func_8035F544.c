@@ -31,7 +31,7 @@ typedef struct func_8035F544_Entry {
 
 
 extern s32 func_802233B0();
-extern s32 func_8022397C();
+extern void func_8022397C(void *);
 extern s32 func_80011140(s32, s32, func_8035F544_Copy, s32);
 extern void func_8035F6B4();
 extern func_8035F544_Copy D_80385680;

@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern void func_80136F30();
 typedef struct func_80137180_StructInner {
     u8 pad0[0x10];

@@ -20,7 +20,7 @@ typedef struct func_80004560_StructState {
 } func_80004560_StructState;
 
 extern s32 D_8008D558;
-extern void func_8001752C(u16, s32);
+extern s32 func_8001752C(u16, s32);
 
 s32 func_80004560(s32 arg0) {
     func_80004560_StructEntry *entry;

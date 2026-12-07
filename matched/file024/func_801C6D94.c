@@ -14,7 +14,7 @@ extern void *D_801CFD78[];
 extern u8 *D_801CFD90[];
 extern void *D_801CFDA0;
 extern void func_80005700(void *);
-extern void func_80005E44(s32, void *);
+extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(s32);
 extern void func_8001B204(s32, s32, s32, void *);
 extern void func_8012C89C(s32, s32, s32, s32);

@@ -5,7 +5,7 @@ struct func_801C83C0_StructActor {
     u8 unk35;
     u16 unk36;
 };
-extern void func_8013B570(void *, u16, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern u8 D_801E0960[];
 extern void *func_80005670(void *, void *);
 void func_801C84FC();

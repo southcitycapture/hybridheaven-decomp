@@ -31,8 +31,8 @@ struct func_80243D94_Arg {
     f32 unk94;
 };
 struct func_80243D94_Vec { s32 a, b, c, d; };
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8000C3B0(void *);
 extern u8 func_80243F38[];

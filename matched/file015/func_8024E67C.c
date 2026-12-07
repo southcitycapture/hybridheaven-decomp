@@ -17,7 +17,7 @@ struct func_8024EACC_Glob {
 };
 extern struct func_8024EACC_Glob D_801BBBF0;
 extern void func_800058DC(void *, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_80133A24(s32);
 
 

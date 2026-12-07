@@ -176,7 +176,7 @@ extern s32 func_801CEDE4(void);
 extern s32 func_801D5194(void);
 extern s32 func_801D51A4(void);
 #define func_801E4558 func_801E4558__decl
-extern s32 func_801E4558();
+extern void func_801E4558(void);
 extern s32 func_8038CBF0(void);
 extern u64 func_801C0F18(s32, s32);
 extern u8 D_801BBD54;
@@ -202,8 +202,8 @@ extern void D_8038BA70(void);
 extern void D_8038BD88(f32, f32, s32);
 extern void D_8038C158(void);
 extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_801BF628(s32 arg0, s32 *arg1);
 extern void func_801C0EB0(s32, s32);
@@ -1371,7 +1371,7 @@ s32 func_801E46C8(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_80005670(void *a0, void *a1);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CEDBC(s32 a0);
 extern void func_801CEDC8(s32 a0);
 extern void func_801D517C(s32 a0);

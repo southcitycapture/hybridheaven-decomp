@@ -45,7 +45,7 @@ typedef struct func_801E7C30_G {
 #define g ((func_801E7C30_G *)&D_801BBBF0)
 #define P (g->unkE0->unk2C)
 extern void func_80011380(s32, u16 *);
-extern void func_800113D0(s32, void *);
+extern s32 func_800113D0(s32 *, u16 *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
@@ -55,8 +55,8 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
-extern void func_801518D4(s32, s32, s32);
+extern void func_8013A28C(s32, s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 void func_801E4F60(u16 arg0);
 typedef struct func_801E74DC_Arg2 {
@@ -113,7 +113,7 @@ typedef struct func_801EEC58_StructAngles {
 
 #define G (*(func_801EEC58_StructGlobal *)&D_801BBBF0)
 #define P G.obj->pos
-extern void func_80130F74(f32 *);
+extern s32 func_80130F74(f32 *);
 extern void func_801311F8(u16 *, f32 *, s32, u16, s32);
 
 void func_801EEC58(func_801EEC58_StructArg *arg0, s32 arg1, func_801E74DC_Arg2 *arg2, u16 arg3) {

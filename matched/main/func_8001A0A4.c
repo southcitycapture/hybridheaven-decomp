@@ -14,7 +14,7 @@ extern s32 D_8008EE78;
 extern s8 D_8008EE80;
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern void func_80017BB8();
 void func_8001C0B0(u8, u16, u8, s32);
 s32 func_8001D394(u8, u16);

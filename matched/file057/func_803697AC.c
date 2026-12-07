@@ -1,5 +1,5 @@
 #include "common.h"
-void func_802254F8(s32, s32, s32);
+extern s32 func_802254F8(s32, s32, s32);
 
 
 typedef struct func_803697AC_StructTable {

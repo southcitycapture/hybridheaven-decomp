@@ -15,7 +15,7 @@ extern func_802474E4_StructMid *D_801BBCD0;
 extern u8 *D_8025C6F0;
 extern u32 D_8025C708;
 extern s32 func_8012A564(void *, s32);
-extern void func_8012A7F4(void *, f32, f32, s32);
+extern s32 func_8012A7F4(void *, f32, f32, s16);
 
 extern void func_8012AEE0(void *, s32);
 extern f32 D_8025C70C;

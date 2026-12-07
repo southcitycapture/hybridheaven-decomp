@@ -51,7 +51,7 @@ typedef struct {
     u8 pad60[0x68 - 0x60];
     func_8021E59C_Struct68 *unk68;
 } func_8021E59C_Actor;
-extern void func_802256E4(struct func_8021E52C_Struct *arg0, s32 arg1, s32 arg2);
+extern void *func_802256E4(s32, s32, s32);
 
 struct func_8021FB0C_Struct2C {
     u8 pad0[0x12];

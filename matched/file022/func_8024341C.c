@@ -96,7 +96,7 @@ typedef struct {
     u8 unkF35;
 } func_8024341C_Big;
 extern void func_800058DC(s32, void *);
-extern void func_80005E44(s32, void *);
+extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(s32);
 extern s32 func_8000C3B0(func_8024341C_Obj *);
 extern void func_8001F74C();

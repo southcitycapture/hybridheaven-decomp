@@ -16,9 +16,9 @@ extern struct func_8024A434_StructBBF0 D_801BBBF0;
 #define P(T, o) (*(T *)((u8 *)arg0 + (o)))
 extern void func_800058DC(void *, void *);
 extern void func_80020718(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 s32 func_80133A24(s32);
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern u8 func_80248F7C[];
 void func_80248E18(void *arg0, s32 arg1) {
     s32 t;

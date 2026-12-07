@@ -27,7 +27,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 func_80010550();
 extern f32 func_8002FC20(f32);
-extern void func_8013A28C(void *, struct AnimT);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern func_8036D30C_Anim func_802256E4(s32, s32);
 struct func_8036A5AC_Vec {
     f32 x;

@@ -7,11 +7,11 @@ typedef struct func_80360588_Struct {
 } func_80360588_Struct;
 
 extern void func_80360400(func_80360588_Struct *arg0, s32 arg1, s32 arg2);
-extern void func_8036048C();
+extern s32 func_8036048C();
 
-void func_80360588(s32 arg0, s32 arg1) {
+s32 func_80360588(s32 arg0, s32 arg1) {
     func_80360588_Struct sp24;
 
     func_80360400(&sp24, arg0, arg1);
-    func_8036048C(arg0, arg1, sp24);
+    return func_8036048C(arg0, arg1, sp24);
 }

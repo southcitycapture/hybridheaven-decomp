@@ -11,7 +11,7 @@ typedef struct func_8024781C_Struct {
 } func_8024781C_Struct;
 extern func_8024781C_Struct D_801BBBF0;
 int func_800058DC(s32, void *);
-extern void func_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void func_801C2F0C(s32, s16 *);
 s32 func_801C3044();
 typedef struct func_80248190_StructB {

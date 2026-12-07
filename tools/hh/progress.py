@@ -128,6 +128,14 @@ print("data: %s / %s bytes matched (%.3f%%); details: %s/data-audit.json" %
 print("fully linked: %s / %s code bytes (%.3f%%), %s / %s units" %
       (m.get("complete_code", 0), m["total_code"], m.get("complete_code_percent", 0),
        m.get("complete_units", 0), m["total_units"]))
+# strict (12-07, full-C push): of the fully linked units, those whose readonly data is plain compiler output too: no
+# frozen readonly blob (`static const unsigned char rodata_*[]`, rodata_owned.py) and no readonly layout plan
+_frozen = re.compile(r"^static const unsigned char rodata_\w+\[\] = \{|^/\* hh-rodata-layout ", re.M)
+_strict = [u for u in r["units"] if u["metadata"].get("complete") and u["name"] in sources
+           and not _frozen.search(sources[u["name"]])]
+print("fully linked without frozen readonly pieces: %d units, %d code bytes (%.3f%%)" %
+      (len(_strict), sum(int(u["measures"].get("total_code", 0)) for u in _strict),
+       100.0 * sum(int(u["measures"].get("total_code", 0)) for u in _strict) / int(m["total_code"])))
 # original assembly (11-22, Fable 5.2 far-tier class A): functions the original game had as hand-written assembly
 # (queue/not_c.tsv). Never C: the code measures above leave them unmatched; the ones built from .s source
 # (tools/hh/libultra.json: ultralib's own .s, or a hand-written src/asm_sdk/ file) are counted here instead, and the

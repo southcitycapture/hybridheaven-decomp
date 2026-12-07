@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_8001EF38(f32, f32, void *);
+extern s16 func_8001EF38(f32, f32);
 typedef struct func_8035DB6C_StructB {
     u8 pad0[4];
     f32 unk4;
@@ -59,7 +59,7 @@ typedef struct func_8035DD80_StructB {
     u32 rest38 : 26;
 } func_8035DD80_StructB;
 #define GD ((func_8035DD80_StructG *)D_801BBBF0)
-extern void func_80224AC4(void *, s32);
+extern s32 func_80224AC4(s32, u8);
 
 void func_8035DD80(func_8035DD80_StructObj *arg0, u8 arg1) {
     func_8035DD80_StructObj *a3;

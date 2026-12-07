@@ -2,7 +2,7 @@
 u8 func_801D6514_bss_prefix[8];
 extern void func_8012D844(void *, s32, s32);
 
-extern u64 func_801C0B2C(void);
+extern void func_801C0B2C(void);
 extern f64 func_80034C24();
 u64 D_801E1718;
 extern u32 D_801E1720;

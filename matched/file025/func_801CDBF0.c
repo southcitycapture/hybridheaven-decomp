@@ -14,7 +14,7 @@ extern func_801CDD3C_StructGfx *D_801DABE8;
 extern func_801CDD3C_StructGfx D_801E0D10[];
 extern func_801CDD3C_StructGfx D_801E0F10[];
 void func_801CDDF8(void);
-extern void func_801BF6C4(s32 a);
+extern s32 func_801BF6C4(s32);
 
 void func_801CDBF0(s32 arg0, s32 arg1)
 {

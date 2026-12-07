@@ -32,7 +32,7 @@ typedef struct {
 } func_8020FB98_Struct;
 extern void func_801FCF98(func_8020FB98_Struct *);
 extern s32 func_801FD68C(func_8020FB98_Struct *);
-extern void func_801FDB3C(s32);
+extern s32 func_801FDB3C(s32);
 typedef struct {
     u8 pad0[4];
     f32 unk4;

@@ -12,6 +12,8 @@ typedef struct func_801D6024_E { u8 p0[0x22]; u8 u22; u8 p23[0xD]; func_801D6024
 s32 func_80005E44(func_801D6024_A *, void *, func_801D6024_E **, func_801D6024_D *);
 void func_800062F8(func_801D6024_E *, s32);
 extern u8 func_801D6280[];
+extern void func_80005700(void *);
+extern s32 func_80006214(void *);
 void func_801D6024(func_801D6024_A *arg0, func_801D6024_E **arg1) {
     func_801D6024_D *d = arg0->uC->u5C;
     f32 t;

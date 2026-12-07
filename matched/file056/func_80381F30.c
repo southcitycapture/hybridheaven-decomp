@@ -10,6 +10,7 @@ struct func_80381F30_Arg0 {
 extern u8 D_80388E98[];
 extern f64 D_80389B08;
 extern f64 D_80389B10;
+extern s32 func_8012C6B4(s32);
 void func_80381F30(struct func_80381F30_Arg0 *arg0, struct func_803813A8_StructOut **arg1) {
     struct func_803813A8_Struct16 sp30;
     f32 t;

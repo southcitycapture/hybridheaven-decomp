@@ -39,7 +39,7 @@ extern func_8037BAEC_StructA930 D_8038A930;
 extern u8 D_8038A93D;
 extern u8 D_8038A93E;
 void func_800058DC(void *, void *);
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern void func_801C4A5C(void *, s32);
 extern void func_801DFE50(void *, s32);
 typedef struct func_8037A320_StructE {
@@ -76,10 +76,10 @@ typedef struct func_8037A320_StructA {
     u8 pad4[0x10];
     func_8037A320_StructP *unk5C;
 } func_8037A320_StructA;
-void func_8037B240(func_8037A320_StructA *arg0, s32 arg1);
+extern void func_8037B240(void *, s32);
 
 extern void func_801BF1A0(s32);
-extern void func_800113D0(s32, u16 *);
+extern s32 func_800113D0(s32 *, u16 *);
 extern void func_80011198(s32, void *);
 extern s32 func_8001EF38(f32, f32);
 extern u8 D_801E4010;

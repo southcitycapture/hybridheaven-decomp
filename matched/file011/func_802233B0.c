@@ -1,5 +1,6 @@
 #include "context.h"
 void func_802234F8(s32 arg0, s32 arg1);
+extern void func_80366F88(s32, s32);
 s32 func_802233B0(s32 arg0, s32 arg1) {
     func_8021E59C_Struct3C *s;
     func_8021E59C_Player *p0;

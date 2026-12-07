@@ -23,9 +23,9 @@ struct func_802409AC_StructP {
     struct func_802409AC_StructX *unk0;
     struct func_802409AC_StructX *unk4;
 };
-extern void func_80005670();
-extern void func_80005F6C();
-extern void func_80006214();
+extern void *func_80005670(void *, s32 *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012636C();
 struct func_80240B84_Struct;
 extern void func_80240B84(struct func_80240B84_Struct *arg0, s32 arg1);

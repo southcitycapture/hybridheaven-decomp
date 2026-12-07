@@ -6,7 +6,7 @@ extern struct func_8038D660_StructG D_801BBBF0;
 extern struct func_8038D660_StructB D_801BC3D8;
 extern struct func_8038D660_StructB D_801BC03C;
 extern u8 func_8022B3E0[];
-extern void func_800058DC(void *, void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_8022AB58(void *, void *, void *);
 
 void func_8038D660(struct func_8038D660_StructA *arg0, s32 arg1) {

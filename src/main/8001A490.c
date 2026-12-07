@@ -338,7 +338,7 @@ typedef struct func_8001ADD4_StructEnt {
     u8 pad[0x100];
 } func_8001ADD4_StructEnt;
 #define E8 ((func_8001ADD4_StructEnt *)D_8008EF70)
-extern void func_80006214(s32);
+extern s32 func_80006214(void *);
 typedef struct func_8001ADD4_StructOut {
     s16 s0;
     s16 s2;
@@ -578,8 +578,8 @@ extern func_8001ADD4_BlkE00 D_800FB3C0[];
 #define B700 D_800F51C0
 #define BE00 D_800FB3C0
 extern s64 D_801077C0[];
-extern void D_80116E80(s32);
-extern void func_80006214(s32);
+extern s32 D_80116E80(u16);
+extern s32 func_80006214(void *);
 
 void func_8001ADD4(s32 arg0, func_8001ADD4_StructObj **arg1) {
     s32 i;
@@ -1830,7 +1830,7 @@ typedef struct func_8001DE38_Struct {
     u8 pad[0x2C];
     func_8001DE38_StructSub *unk2C;
 } func_8001DE38_Struct;
-extern void func_80006214(s32);
+extern s32 func_80006214(void *);
 extern void func_8001DF40();
 extern u8 D_8004480C[];
 extern u8 D_80090E50[];
@@ -2518,7 +2518,7 @@ void func_8001E768(void *arg0, struct func_8001E87C_Struct **arg1) {
 
 
 extern void func_80005700();
-extern void func_801170DC(s32 arg0);
+extern s32 func_801170DC(s32);
 extern s32 D_801BBD50;
 
 #define D_801BBBF0 D_801BBBF0__func_8001E830

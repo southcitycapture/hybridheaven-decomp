@@ -2,7 +2,7 @@
 
 extern const u8 D_8024A350[];
 extern void func_80005700(void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_8024134C_Struct {
     u8 pad[0x3C];
     u16 unk3C;

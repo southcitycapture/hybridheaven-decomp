@@ -9,7 +9,7 @@ typedef struct func_801C2684_Arg0 {
 extern func_801C2684_Node *D_801CFD00;
 extern func_801C2684_Node *D_801CFD04;
 extern void func_801C27D0();
-extern void func_801453CC(s32, s32, s32, s32, s32, s32, s32);
+extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
 extern void func_800058DC(s32, void *);
 
 void func_801C2684(func_801C2684_Arg0 *arg0, s32 arg1) {

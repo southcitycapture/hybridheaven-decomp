@@ -27,14 +27,14 @@ struct func_801CB5A0_StructArg0 {
     s32 unkAC;
 };
 
-extern void func_80116E80(s32);
-extern void func_80126930(s32);
-extern void func_80146208(void *, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80006214(void *);
+extern s32 func_80116E80(u16);
+extern s32 func_80126930(s32);
+extern u8 func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_80006214(void *);
 extern u8 D_80044434[];
 extern void func_801CB788();
 extern void func_800058DC(void *, void *);
-extern void func_80005670(void *, void *);
+extern void *func_80005670(void *, s32 *);
 
 void func_801CB5A0(void *arg0, struct func_801CB5A0_Struct **arg1) {
     u8 sp5F;
@@ -391,7 +391,7 @@ extern void func_80142570(void);
 extern void func_801CBCE8();
 
 extern void func_8013EA94(void);
-extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_8001A804(u8, u8 *, ...);
 extern u8 D_801CFAAC[];
 
 void func_801CBC48(s32 arg0, s32 arg1) {
@@ -440,7 +440,7 @@ void func_801CBCE8(s32 arg0, struct func_801CBCE8_Struct **arg1)
 
 
 extern void func_80005700(s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s8 D_8017DD7C;
 
 void func_801CBD54(s32 arg0, s32 arg1)
@@ -449,6 +449,5 @@ void func_801CBD54(s32 arg0, s32 arg1)
   s8 *ptr;
  do { count = 0; ptr = &D_8017DD7C; do { count = (count + 1) & 0xFF; *ptr = 0; ptr++; } while (count < 0x28U); func_8012FE50(0xE, 0x73, 1, 1, 0); } while (0);
   func_80005700(arg0);
- do { } while (0);
 }
 

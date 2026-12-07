@@ -82,7 +82,7 @@ typedef struct func_80234ED4_Struct {
 } func_80234ED4_Struct;
 
 extern u8 D_8023E400[];
-extern void D_802345B0(void *, s32 *, s32, s16, s32, s32);
+extern s32 D_802345B0(s32, s32 *, u8, s16, s16, u8);
 
 void func_80234ED4(func_80234ED4_Struct *arg0, s32 *arg1, u8 *arg2, u8 arg3, u8 arg4) {
     s8 i;

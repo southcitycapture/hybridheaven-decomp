@@ -7,12 +7,14 @@ typedef struct func_8000433C_Struct {
 
 s32 func_80004484(s32, s32);
 s32 func_800045E8(s32, s32);
-void func_80004ADC(u16, s32);
+extern s32 func_80004ADC(u16, s32);
 s32 func_80016F90();
 s32 func_80017014(s32);
 
 extern s8 D_8008946D;
 
+extern s32 func_80017064();
+extern s32 func_80004664(s32, s32);
 void func_8000433C(void) {
     s32 *var_s6;
     s32 var_s7;

@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80372A48();
+extern void *func_80372A48(void *, void **);
 
 void func_8037036C(void *arg0, s32 arg1) {
     u8 *s;

@@ -4,10 +4,10 @@ struct func_80221720_Actor {
     s32 unk5C;
 };
 void func_80221720(struct func_80221720_Actor *arg0, s32 arg1);
-extern void func_80011258();
+extern s32 func_80011258(s32 *, u16 *);
 extern void func_800113D0();
 void func_80222370(s32 arg0, s32 arg1);
-extern s32 func_80366B30();
+extern void func_80366B30(void *, s32);
 extern u16 func_80011590(s32);
 extern void func_80011198(s32 arg0, void *arg1);
 

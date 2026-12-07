@@ -16,7 +16,7 @@ extern s32 func_80146178();
 extern s32 func_8013D268(u8, u8, u8);
 extern u8 D_803899E0[];
 extern u8 D_803899EC[];
-extern void D_8001B204();
+extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_80006214();
 extern struct func_8037EABC_Struct *D_8038A9C0;
 

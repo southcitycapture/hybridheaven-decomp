@@ -18,8 +18,8 @@ extern s32 func_80126A0C(s32, u16, s32);                   /* extern */
 extern s32 func_80148044();
 extern void func_801FBB30();
 extern void func_80020744(s32);
-extern void func_80116E80();
-extern void func_80146178();
+extern s32 func_80116E80(u16);
+extern s32 func_80146178(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
 extern s32 func_80006214();
 extern s8 D_801BCC25;
 extern u8 D_801BBC8C;

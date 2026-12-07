@@ -13,7 +13,7 @@ struct func_8024B444_Arg1 {
 };
 extern s32 D_8025DDE0;
 void func_8024CF18(s32 arg0, u8 arg1);
-extern void func_8015115C(s32, void *);
+extern s32 func_8015115C(void *, void *);
 extern u8 D_80258DCC[];
 extern void D_801C4058(void *, f32, f32, s32);
 extern void func_80133980(s32 arg0);

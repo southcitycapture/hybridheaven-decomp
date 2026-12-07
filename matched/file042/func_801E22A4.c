@@ -41,8 +41,8 @@ typedef struct func_801E22A4_Struct3 {
     func_801E22A4_Struct2 *a[4];
 } func_801E22A4_Struct3;
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 D_8038D89C[];
 extern s32 D_8038D8CC;

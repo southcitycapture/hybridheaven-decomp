@@ -17,7 +17,7 @@ struct func_801F5EFC_StructOuter {
 void func_80005700(void *);
 void func_800062F8(s32, s32);
 void func_80147450(void *);
-void func_801FA570(s32);
+extern s32 func_801FA570(void *);
 
 void func_801F5EFC(struct func_801F5EFC_StructOuter *arg0, s32 arg1) {
     func_801FA570(arg0->unkC->unkA8);

@@ -3,8 +3,8 @@
 void func_8012C89C(void *, s32, s32, s32);
 extern void func_8001F74C();
 extern void func_800058DC(s32, void *);
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_800062F8(void *, u32);
 struct func_80242200_Struct16 { s32 a, b, c, d; };
 struct func_80242200_Inner {

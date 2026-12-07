@@ -13,7 +13,7 @@ extern void (*D_80216D10[])(void *, s32);
 void func_800058DC(void *, s32);                    /* extern */
 extern s32 func_80010550();
 void func_80020744(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012C6B4(s32);
 
 

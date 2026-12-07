@@ -39,7 +39,7 @@ extern f32 func_8001EB64(s16);
 extern void func_80244C38();
 extern void func_80245AFC();
 extern void func_80244F98();
-extern void D_80127430(f32, f32, f32, s32, f32, f32);
+extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
 
 s32 func_80242890(struct func_80242890_StructO *arg0) {
     f32 sp3C;

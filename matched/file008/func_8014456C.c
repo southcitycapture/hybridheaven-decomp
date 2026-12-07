@@ -23,7 +23,7 @@ extern u8 D_8018F7A8[];
 extern u8 D_8018F7B0[];
 extern u8 D_8018F7D0[];
 extern void func_8001A804(u8, void *, ...);
-extern void func_8001B204(u8, s16, s16, void *, ...);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 void func_8014456C(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)
 u8 arg0; s16 arg1; s16 arg2; u8 arg3; u8 arg4; u8 arg5; u16 arg6; u8 arg7; u8 arg8;
 {

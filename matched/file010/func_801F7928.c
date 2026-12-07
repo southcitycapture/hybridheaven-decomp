@@ -4,7 +4,7 @@ struct func_801F7928_A { u8 pad0[0x2C]; struct func_801F7928_B *unk2C; };
 extern struct func_801F7928_A *D_801BBCD8;
 extern void (*D_80216D10[])(void *, s32);
 void func_800058DC(void *, s32);                    /* extern */
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_801F7928_C { u8 pad0[0x50]; f32 unk50; };
 struct func_801F3FFC_Node {
     u8 pad0[8];

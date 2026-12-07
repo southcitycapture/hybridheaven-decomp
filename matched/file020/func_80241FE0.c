@@ -12,8 +12,8 @@ typedef union func_802430FC_Union_Quad {
 extern func_802430FC_Union_Quad D_80164F40;
 #define POS(f) ((f32)arg0->unk38->f / 10.0)
 extern void func_800058DC(void *arg0, void *arg1);
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_8001F74C(s32);

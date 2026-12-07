@@ -54,8 +54,8 @@ struct func_801E38B4_Obj {
     struct func_801E38B4_Mid *m0, *m4, *m8, *mC, *m10, *m14, *m18, *m1C, *m20, *m24;
 };
 #define R ((struct func_801E38B4_Obj *)D_8038D8D0)
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012CF8C(s32, s32, s32, s32);
 extern void *func_801BF6B0();

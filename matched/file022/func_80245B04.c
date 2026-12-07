@@ -30,11 +30,11 @@ extern u8 D_801BCB0F[];
 #define D_802528E6 (((u16 *)D_802528D0)[11])
 
 extern void func_80020718(s32);
-extern void func_8011AAF4(const char *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s32 func_80130264();
 extern s32 func_80130290();
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern s32 func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_801FBB30();

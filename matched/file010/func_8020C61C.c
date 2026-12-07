@@ -11,7 +11,7 @@ struct func_8020C39C_StructPlayer {
 };
 extern struct func_8020C39C_StructPlayer *D_801BBCD0;
 extern s16 D_80217CAC;
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4();
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 struct func_80206598_Inner {

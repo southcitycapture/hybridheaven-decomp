@@ -22,8 +22,8 @@ struct func_802453F0_StructG {
 extern struct func_802453F0_StructG D_801BBBF0;
 #define HH80245A80 (*(struct func_802453F0_StructG *)&D_801BBBF0)
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80126CC0(void *, void *);

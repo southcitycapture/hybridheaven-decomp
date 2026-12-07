@@ -6,7 +6,7 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+extern void func_8013A28C(s32, s32, s32, s32);
 void func_801E4F60(u16 arg0);
 typedef struct func_801E74DC_Arg2 {
     u8 pad[0x1C];

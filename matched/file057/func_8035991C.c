@@ -3,13 +3,13 @@ void func_80359674(func_80359674_StructOuter *arg0, s32 arg1);
 void func_80359F08(void *arg0, s32 arg1);
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern u8 D_8008DA88[];
-extern void func_80011198(void *arg0, s32 arg1, void *arg2, s32 arg3);
+extern void func_80011198(void *, void *);
 extern u8 D_801BBBF0[];
 
 extern void func_801CBE04(void *arg0, void *arg1);
-extern void func_800113D0(void *arg0, void *arg1);
+extern s32 func_800113D0(s32 *, u16 *);
 extern void func_80359B54();
 extern u8 D_803855A0[];
 extern u8 D_803855C0[];

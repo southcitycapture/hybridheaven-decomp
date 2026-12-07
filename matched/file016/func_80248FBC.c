@@ -10,7 +10,7 @@ typedef struct func_80248DE0_StructCBC {
     s32 unk4;
     s32 unk8;
 } func_80248DE0_StructCBC;
-extern void func_80011140(s32, void *, func_80248DE0_StructCBC, s32);
+extern u16 func_80011140(s32, s32, func_80248DE0_StructCBC, s32);
 extern void func_800111E0();
 struct func_80248F3C_Struct3 {
     s32 unk0;
@@ -24,7 +24,7 @@ typedef struct {
 } func_80248FBC_Ent;
 
 extern void func_80020718(s32);
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 void func_802491C8(s32 arg0, s32 arg1);
 
 typedef struct {

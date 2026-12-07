@@ -1,8 +1,8 @@
 #include "common.h"
-u8 func_801CF5A0_bss_prefix[0x38];
+u8 func_801CF5A0_bss_prefix[0x28];
 extern void func_8012D844(void *, s32, s32);
 
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 extern f64 func_80034C24();
 struct func_801CF5A0_Struct { f32 a; s32 b; };
 extern struct func_801CF5A0_Struct D_801DAE10[];

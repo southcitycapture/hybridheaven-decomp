@@ -133,7 +133,7 @@ typedef struct func_8037573C_Struct {
 extern func_8037573C_Struct *func_80005670(void *, void *);
 extern void *D_801BBCCC;
 extern u8 D_803883E0[];
-extern void func_801479A8(s32);
+extern s32 func_801479A8(void *);
 
 #define func_80005670 func_80005670__func_8037573C
 #define func_80375688_Struct func_80375688_Struct__func_8037573C
@@ -207,13 +207,44 @@ u8 func_803757E4(u8 arg0, u8 arg1, f32 arg2) {
     return (f32)(u8)((arg0 + arg1) / 2) + (f32)(s8)((arg0 - arg1) / 2) * arg2;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file057/80375560/D_8038B480.s")
+/* Readonly diagnostics, formerly D_8038B480.s. */
+const u8 D_8038B480[0xA0] =
+    "====== motion camera data  ====== anime_no %d  frame %f\n\000\000\000\000"
+    "trans  x:%f y;%f z:%f\n\000\000"
+    "lookat x:%f y;%f z:%f\n\000\000"
+    "forvy:%f roll:%04x\n\000"
+    "\244\271\244\307\244\313\265\273\245\253\245\341\245\351\244\254\302\270\272\337\244\267\244\306\244\244\244\336\244\271\n";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file057/80375560/D_8038B520.s")
+/* Readonly diagnostics, formerly D_8038B520.s. */
+const u8 D_8038B520[0x7C] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/player/battle_motion_camera.c\000"
+    "cmt_set.anime_no %d max_suu %d\n\000"
+    "\300\357\306\256\245\253\245\341\245\351\244\313\314\341\244\353\n\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file057/80375560/D_8038B59C.s")
+/* Readonly diagnostics, formerly D_8038B59C.s. */
+const u8 D_8038B59C[0x68] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/player/battle_motion_camera.c\000"
+    "\245\342\241\274\245\267\245\347\245\363 \245\253\245\341\245\351\244\362\262\362\312\374\244\267\244\336\244\271\n\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file057/80375560/D_8038B604.s")
+/* Readonly diagnostics, formerly D_8038B604.s. */
+const u8 D_8038B604[0x234] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/player/battle_motion_camera.c\000"
+    "\265\273 %d \244\316\245\253\245\341\245\351\244\254\270\253\244\304\244\253\244\352\244\336\244\273\244\363\241\243\265\273\245\253\245\341\245\351\244\317\273\310\315\321\244\267\244\336\244\273\244\363\241\243\n\000\000\000"
+    "\245\320\245\310\245\353\245\253\245\341\245\351\244\254OFF\244\312\244\277\244\341\265\273\245\253\245\341\245\351\244\362\274\302\271\324\244\267\244\336\244\273\244\363\n\000\000"
+    "\244\271\244\307\244\313\265\273\245\253\245\341\245\351\244\254\302\270\272\337\244\267\244\306\244\244\244\336\244\271\n\000"
+    "cam check0 \265\273\244\344\244\351\244\354\245\253\245\341\245\351\n\000\000"
+    "\312\311\244\242\244\277\244\352\244\307\265\273\244\344\244\351\244\354\245\253\245\341\245\351\244\254\273\310\244\250\244\336\244\273\244\363\n\000\000\000"
+    "cam check1\n\000"
+    "cam check2\n\000"
+    "cam check3\n\000"
+    "\312\311\244\242\244\277\244\352\244\307\265\273\245\253\245\341\245\351\244\254\273\310\244\250\244\336\244\273\244\363\n\000"
+    "\265\273\245\253\245\341\245\351\244\316\260\334\306\260\300\350\244\313\312\311\244\254\244\242\244\353\244\316\244\307\273\310\315\321\244\267\244\336\244\273\244\363\n\000"
+    "\000\000\000\000"
+    "battle_model_dobj_links[%d] = %d\n\000\000\000"
+    "Error!! checck_model_dobj_draw_links  no = %d\n\000\000"
+    "battle_model_light_kind[%d] = %d\n\000\000\000"
+    "colkind[%d][0] = %d, [1] = %d\n\000\000"
+    "pt_end = %d\n\000\000\000";
 
 #define func_80375560 func_80375560__func_803758FC
 #define func_80375560_Struct func_80375560_Struct__func_803758FC
@@ -298,7 +329,7 @@ extern s8 D_801BCAE0__b[];
 extern s8 D_801BCAE0__c[];
 extern u8 D_8038CCC1[];
 extern u8 D_801BCC21;
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s16);
 extern s32 func_80147828(void *, u8, u8, u8);
 extern void func_80147AA8(u8, u8, u8, s32);

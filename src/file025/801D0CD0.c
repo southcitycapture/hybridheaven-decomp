@@ -3,7 +3,7 @@
 #define func_801D0D90 func_801D0D90__func_801D0CD0
 
 extern s32 func_801CC654(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_8013B570(s32, s32, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_801D0D90();
 extern s32 D_801DB084;
 extern s32 D_801DB088;
@@ -81,7 +81,7 @@ extern u8 D_801DB08C[];
 extern func_801D0DFC_StructObj *D_801DB09C;
 extern func_801D0DFC_StructObj *func_80005FAC(void *, s32, void *);
 #define func_801D0F74 func_801D0F74__decl82
-extern void func_801D0F74(void);
+extern void func_801D0F74(void *, void *);
 extern u8 D_801D0DFC[];
 
 void func_801D0DFC(func_801D0DFC_StructObj *arg0, func_801D0DFC_StructObj *arg1) {
@@ -199,7 +199,7 @@ struct func_801D0F74_StructR {
     u8 pad[4];
     struct func_801D0F74_StructX *u4;
 };
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_801CC540();
 extern s32 func_80010550(void *, void *);
 extern s32 func_80011140(void *, void *, struct func_801D0F74_StructB, u32);
@@ -353,7 +353,7 @@ extern func_801D12B8_Struct D_801DB0B4[];
 s64 D_801E1358;
 extern u32 D_801E1360;
 extern f64 D_801DD4A0;
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 extern f64 func_80034C24(u64);
 
 #undef D_801DB0B4
@@ -417,8 +417,7 @@ void func_801D12B8(void *arg0) {
 
 /* Readonly constants retained after the last ASM donor became C. */
 
-static const unsigned char rodata_801D0CD0[] = {
-    0x4E, 0x6F, 0x77, 0x20, 0x70, 0x61, 0x73, 0x73, 0x69, 0x6E, 0x67, 0x20, 0x49, 0x6E, 0x69, 0x74,
-    0x44, 0x65, 0x6D, 0x6F, 0x50, 0x6F, 0x6C, 0x61, 0x42, 0x61, 0x67, 0x2E, 0x0A, 0x00, 0x00, 0x00,
-};
+/* Readonly diagnostics, formerly D_801DD480.s. */
+const u8 D_801DD480[0x20] =
+    "Now passing InitDemoPolaBag.\n\000\000";
 /* hh-owned-pool func_801D12B8 801DD4A0 801DD4A8 */

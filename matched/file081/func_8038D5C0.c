@@ -34,7 +34,7 @@ struct func_8038D5C0_StructGlobal {
     u8 unk1031;
 };
 
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_8022AB58(void *, void *, void *);
 extern void func_8038D45C(void *, void *, void *, void *);
 extern struct func_8038D5C0_StructGlobal D_801BBBF0;

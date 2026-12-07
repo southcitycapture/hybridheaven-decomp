@@ -4,7 +4,7 @@ extern s32 func_8012FD1C(s32);
 extern u8 D_801BBD6D;
 void func_801300E8(void);
 void func_8012E81C(void);
-void func_8012C6B4(s32);
+extern s32 func_8012C6B4(s32);
 void func_80124D48(s32);
 void func_80124CEC(s32 arg0, s32 arg1);
 

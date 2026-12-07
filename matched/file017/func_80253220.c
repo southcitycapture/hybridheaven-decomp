@@ -54,7 +54,7 @@ typedef struct func_80253220_StructEntity {
 } func_80253220_StructEntity;
 
 extern s32 func_801C3044(void);
-extern void func_80126880(s32);
+extern s32 func_80126880(u16);
 extern func_80253220_StructEntity *func_801505AC(s32);
 extern f32 D_8025D838;
 

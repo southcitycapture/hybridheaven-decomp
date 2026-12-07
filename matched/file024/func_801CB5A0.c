@@ -26,14 +26,14 @@ struct func_801CB5A0_StructArg0 {
     s32 unkAC;
 };
 
-extern void func_80116E80(s32);
-extern void func_80126930(s32);
-extern void func_80146208(void *, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80006214(void *);
+extern s32 func_80116E80(u16);
+extern s32 func_80126930(s32);
+extern u8 func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_80006214(void *);
 extern u8 D_80044434[];
 extern void func_801CB788();
 extern void func_800058DC(void *, void *);
-extern void func_80005670(void *, void *);
+extern void *func_80005670(void *, s32 *);
 
 void func_801CB5A0(void *arg0, struct func_801CB5A0_Struct **arg1) {
     u8 sp5F;

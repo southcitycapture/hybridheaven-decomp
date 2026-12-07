@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_8014B034(u16, s32);
+extern s32 func_8014B034(volatile u16, u16);
 extern u8 D_801BEF38[];
 extern u8 D_801BF178[];
 

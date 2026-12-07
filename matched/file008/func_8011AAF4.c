@@ -73,7 +73,6 @@ s32 func_8011AAF4(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, f32 arg5, f
             F(0x2B8) = F(0x2E0);
         } else if ((arg5 == 4294967296.0f) && (arg9 != 4294967296.0f)) {
             if (arg9 != F(0x2E0) || arg10 != F(0x2E8) || arg11 != F(0x2F4) || arg12 != F(0x300)) goto compute_first;
-            do {} while (0);
 #define CHANGED5 (D_80163EF4 != ARG_FROM_HOME(5) || arg6 != F(0x2C0) || arg7 != F(0x2CC) || arg8 != F(0x2D8))
             if (CHANGED5) {
 compute_first:

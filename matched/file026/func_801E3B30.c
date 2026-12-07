@@ -18,8 +18,8 @@ typedef struct func_801F6914_Struct1 {
     func_801F6914_Struct2 *unkC;
 } func_801F6914_Struct1;
 extern struct func_801F6914_Struct1 *D_8038D8D0;
-extern void func_80005E44(s32 a, void *b);
-void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32 a, s32 b, s32 c, s32 d);
 extern void func_8012CF8C(s32, s32, s32, s32);
 extern u8 func_8038D830[];

@@ -35,7 +35,7 @@ struct func_80248C04_StrGlob {
 #define G ((struct func_80248C04_StrGlob *) &D_801BBBF0)
 extern void func_80005700(void *arg0);
 extern void func_80020718(s32);
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 
 
 typedef struct func_80247B6C_StructData {
@@ -88,7 +88,7 @@ typedef struct func_80247B6C_StructOwner {
 #define NODES ((func_80247B6C_StructNode **)arg1)
 #define FILEPATH "/hdisk1/u/nu64/rz011_usa/main/game/source/a04_s04elevatordemo.c"
 extern f32 func_8002FC20(f32);
-extern void func_8011AAF4(char *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801FA2E0(void);
 extern void func_801FBB20(void);
 extern void func_801FBB30(void);

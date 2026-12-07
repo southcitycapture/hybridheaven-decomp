@@ -17,7 +17,7 @@ typedef struct {
     func_80372D9C_StructB *unk90;
 } func_80372D9C_Struct;
 
-extern void func_8035AFEC(s32 a0, u8 a1, func_80372D9C_Struct *a2, u8 *a3);
+extern void *func_8035AFEC(s32, u8);
 extern void func_8035C638(func_80372D9C_Struct *a0);
 
 void func_80372D9C(func_80372D9C_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {

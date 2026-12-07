@@ -32,7 +32,7 @@ typedef struct func_80023BF4_Struct {
     s16 unkC6;
 } func_80023BF4_Struct;
 #define Q ((func_80023BF4_Struct *) D_800CBDA4)
-extern s32 func_80024114(s32, u8, s8, ...);
+extern s32 func_80024114(s32, u8, s8);
 void func_80026950(s32, void *, s32, s32);
 
 

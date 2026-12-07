@@ -8,8 +8,8 @@ typedef struct func_80358964_StructA {
 } func_80358964_StructA;
 extern func_80358964_StructA *D_8038CC10;
 void func_800058DC(void *arg0, void *arg1);
-extern void func_80011198(void *arg0, s32 arg1, void *arg2, s32 arg3);
-extern void func_800113D0(void *arg0, void *arg1);
+extern void func_80011198(void *, void *);
+extern s32 func_800113D0(s32 *, u16 *);
 extern void func_801CBE04(void *arg0, void *arg1);
 typedef struct func_80359674_StructInner {
     u8 pad0[0x7C];

@@ -62,7 +62,7 @@ typedef struct func_80241340_Struct {
     u8 unk35;
 } func_80241340_Struct;
 
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern void func_80241378();
 
 void func_80241340(func_80241340_Struct *arg0, s32 arg1) {
@@ -249,6 +249,4 @@ void func_8024175C(s32 arg0, s32 arg1) {
         D_801BBBF0.unkF26 = 0x10;
     }
 }
-
-#pragma GLOBAL_ASM("asm/nonmatchings/file012/80241010/_pad_16.s")
 

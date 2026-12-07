@@ -8,7 +8,7 @@ extern void (*D_80216D10[])(void *, s32);
 extern void func_80002364(s32, s32, s32, u8);
 extern void func_800058DC();
 void func_80020744(s32);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 s32 func_802363D8(void);
 s32 func_80236C9C(void);
 typedef struct func_80237004_Struct {

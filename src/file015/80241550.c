@@ -30,17 +30,17 @@ extern void func_800058DC(void *, void *);
 extern void func_800179B0(void *);
 extern void func_80020718(s32);
 extern void func_800208C4(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_80133980(s32);
 extern void func_801339D0(s32);
-extern void func_8013B570(s32, s32, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_801C2F0C(s32, s16 *);
 extern void func_80241BBC(s32 arg0, s32 arg1);
 extern void func_80241C1C(s32 arg0, s32 arg1);
 extern void func_80241C88();
 #define func_80241D4C func_80241D4C__decl
-extern void func_80241D4C(void);
+extern void func_80241D4C(void *, s32);
 extern void func_802423E0(s32 arg0, s32 arg1);
 extern void func_8024244C(s32 arg0, s32 arg1);
 extern void func_802424FC();
@@ -53,7 +53,7 @@ extern void func_80242FE8();
 extern void func_80243020();
 extern void func_802430D4();
 #define func_8024315C func_8024315C__decl
-extern void func_8024315C(void);
+extern void func_8024315C(void *, s32);
 extern void func_8024324C(s32 arg0, s32 arg1);
 extern void func_80243290();
 extern void func_80243348();
@@ -75,8 +75,8 @@ extern void func_80243414(s32 arg0, s32 arg1);
 #define func_80241928 func_80241928__func_80241550
 #define func_802426EC func_802426EC__func_80241550
 extern u8 D_801BBBF0[];
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern s32 func_8000C3B0(void *);
 extern s32 func_80126CC0(s32, void *);
 extern u8 func_80126EAC[];
@@ -259,6 +259,7 @@ typedef struct func_802419BC_Gl {
     f32 f[6];
 } func_802419BC_Gl;
 
+extern void *func_80005670(void *, s32 *);
 void func_802419BC(s32 arg0, s32 arg1) {
     func_802419BC_Struct s;
 #define GL ((func_802419BC_Gl *)&D_801BBBF0)
@@ -420,8 +421,8 @@ void func_80241C88(func_80241C88_StructArg *arg0, func_80241C88_StructNode **arg
 #define func_8024315C func_8024315C__func_80241D4C
 #define func_8024443C func_8024443C__func_80241D4C
 extern u8 func_80242A54[];
-void func_8024315C(void);
-extern void func_8024443C(void);
+extern void func_8024315C(void *, s32);
+extern void func_8024443C(void *, s32);
 
 #undef func_80242F38_StructGlobal
 
@@ -445,8 +446,8 @@ extern void func_801C2F0C(s32, void *, void *);
 #define func_8024443C func_8024443C__func_80241D4C_c5ee0ed3
 
 extern u8 func_80242A54[];
-void func_8024315C(void);
-extern void func_8024443C(void);
+extern void func_8024315C(void *, s32);
+extern void func_8024443C(void *, s32);
 
 #undef func_80242F38_StructGlobal
 

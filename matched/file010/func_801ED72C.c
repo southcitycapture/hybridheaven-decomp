@@ -58,11 +58,11 @@ typedef struct func_801E74DC_Sub {
     f32 unk8;
 } func_801E74DC_Sub;
 #define SUBV (*(func_801E74DC_Sub *)sub)
-extern void func_80011140(s32, void *, func_801EFD14_Table, s32);
+extern u16 func_80011140(s32, s32, func_801EFD14_Table, s32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern void func_801BF1A0(s32);
 extern void func_801C4A5C(void *, s32, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);

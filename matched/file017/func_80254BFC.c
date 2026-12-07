@@ -1,10 +1,10 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct { u8 pad[0x90]; u16 unk90; } func_80254B3C_Ctx;
 
 extern u8 D_8025D914[];
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
 void func_80254BFC(func_80254B3C_Ctx *arg0, u16 arg1) {
     arg1 = arg0->unk90;

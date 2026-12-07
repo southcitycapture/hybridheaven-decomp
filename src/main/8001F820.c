@@ -675,7 +675,7 @@ struct func_80020078_Struct {
 extern struct func_80020078_Struct D_80096020;
 extern u8 D_80096030[];
 #define func_8001FEFC func_8001FEFC__decl496
-extern void func_8001FEFC();
+extern s32 func_8001FEFC(s32, s32, void *);
 
 /* GGA: __amDmaNew */
 void *func_80020078(void **arg0) {

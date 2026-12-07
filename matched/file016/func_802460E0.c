@@ -47,7 +47,7 @@ typedef struct func_802460E0_StructG {
 } func_802460E0_StructG;
 
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern f64 D_8024F0D0;
 extern f64 D_8024F0D8;
 extern f64 D_8024F0E0;

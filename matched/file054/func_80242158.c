@@ -4,10 +4,10 @@ extern s32 D_80248800;
 extern s32 D_80248804;
 extern void func_800058DC(void *, void (*)(void));
 extern void func_80020718(s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8015115C(s32, void *);
-extern void func_8015122C(s32, void *, s32);
-extern void func_801512CC(s32, f32, f32, f32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8015115C(void *, void *);
+extern s32 func_8015122C(void *, void *, u16);
+extern s32 func_801512CC(void *, f32, f32, f32);
 extern s32 func_80151790(s32);
 void func_8024231C(void *arg0, s32 arg1);
 

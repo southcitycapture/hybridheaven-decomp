@@ -18,7 +18,7 @@ struct func_8038D4D8_Global {
 extern struct func_8038D4D8_Global D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern void func_8038D2C0();
 struct func_8038D420_StructObj {
     u8 pad0[0xC];

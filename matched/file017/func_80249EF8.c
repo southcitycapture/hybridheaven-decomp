@@ -10,7 +10,7 @@ typedef struct func_8024A4FC_Outer {
 } func_8024A4FC_Outer;
 extern func_8024A4FC_Outer *D_801BBCD0;
 extern const u8 D_8025CB70[];
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern void func_80020718(s32);
 extern void func_800208C4(s32);
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);

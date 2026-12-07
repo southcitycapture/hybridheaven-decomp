@@ -18,7 +18,7 @@ typedef struct func_80146178_Global {
     func_80146178_Struct *unkC;
 } func_80146178_Global;
 extern struct func_80146178_Global D_80181A84;
-extern void func_80006214(void *a0);
+extern s32 func_80006214(void *);
 
 
 typedef struct func_80146208_StructData {

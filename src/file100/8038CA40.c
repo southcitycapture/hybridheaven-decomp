@@ -55,7 +55,7 @@ void func_8038CAF4(u8 *arg0, u8 *arg1, s32 arg2) {
 
 extern void func_801C0D04(s32 a0, s32 a1);
 #define func_8038CC28 func_8038CC28__decl56
-extern void func_8038CC28(void);
+extern s32 func_8038CC28(void);
 extern s32 func_8038CCC4(void);
 extern s32 func_8038CD0C(void);
 extern void *D_8038E128[];
@@ -225,7 +225,7 @@ typedef struct func_8038CF3C_Struct {
 extern s32 func_8038CFCC(void);
 extern s32 func_8038CFE8(void);
 #define func_8038D020 func_8038D020__decl226
-extern void func_8038D020();
+extern s32 func_8038D020(void);
 extern func_8038CF3C_Struct D_8038DBBC;
 extern s32 D_8038DBC8;
 extern s32 D_8038DBD0;
@@ -278,7 +278,7 @@ extern void *D_8038DBD4[];
 extern s32 D_8038DBE8;
 extern s32 D_8038DBEC;
 #define func_8038D10C func_8038D10C__decl279
-extern void func_8038D10C(void);
+extern s32 func_8038D10C(void);
 extern s32 func_8038D174(void);
 
 void func_8038D044(s32 *arg0) {

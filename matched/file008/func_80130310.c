@@ -4,6 +4,7 @@
 extern u8 D_80176BA8[];
 extern u16 D_80178BAC[];
 
+extern u16 func_801303D8(f32, f32);
 s32 func_80130310(u32 arg0) {
     s32 var_v1;
     s32 var_v1_2;

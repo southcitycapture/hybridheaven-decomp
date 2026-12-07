@@ -1,4 +1,5 @@
 #include "context.h"
+extern u8 D_801E1450;
 extern u8 D_801D2A0C[];
 
 void func_801D2A0C(struct func_801D2A0C_StructT *arg0, struct func_801D2A0C_StructR *arg1) {

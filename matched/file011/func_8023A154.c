@@ -19,6 +19,8 @@ typedef struct func_8023A154_Struct {
 
 extern s8 D_801BCC21;
 
+extern void func_800023EC();
+extern void func_80005700(void *);
 void func_8023A154(func_8023A154_Struct *arg0, s32 arg1) {
     s32 temp_a1;
     func_8023A154_Struct98 *temp_v0;

@@ -10,7 +10,7 @@ typedef struct func_801C645C_Struct {
     s32 w18;
 } func_801C645C_Struct;
 
-extern void func_801C64F4(f32, f32, s32, s32, f32, f32, s32);
+extern s32 func_801C64F4(f32, f32, s32, s32, f32, f32, s32);
 
 void func_801C645C(u32 arg0, void *arg1) {
     u32 var_s1;

@@ -10,7 +10,7 @@ struct func_801D7314_StructR { u8 pad[4]; struct func_801D7314_StructD *u4; };
 
 extern s32 func_801CC540();
 extern s32 func_800058DC();
-void func_80006214(s32 arg0);
+extern s32 func_80006214(void *);
 void func_801D83AC(s32 arg0);
 extern struct func_801D7634_Struct D_801E17C8;
 extern void func_8013A2E0(void *, struct func_801D7314_StructA);

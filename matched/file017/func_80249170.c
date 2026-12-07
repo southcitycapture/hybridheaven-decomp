@@ -51,9 +51,9 @@ typedef struct func_80249170_Ctx {
     u16 unk98;
 } func_80249170_Ctx;
 
-extern void func_80005670(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005670(void *, s32 *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C784(void *, s32, s32);
 extern void func_8012CF8C(void *, void *, s32, s32);
 extern void func_80249960();

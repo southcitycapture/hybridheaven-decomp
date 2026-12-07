@@ -2,7 +2,7 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_8035AFEC();
+extern void *func_8035AFEC(s32, u8);
 void *func_8035FF0C(u8 arg0);
 
 #undef func_8035AFEC

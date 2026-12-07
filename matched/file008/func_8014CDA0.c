@@ -10,7 +10,7 @@ typedef struct func_8014CDA0_Struct {
     u8 unkA5;
 } func_8014CDA0_Struct;
 
-extern void func_80126820(u16);
+extern s32 func_80126820(u16);
 extern void func_8014CE54();
 extern void func_800058DC();
 extern u8 D_801BBBF0[];

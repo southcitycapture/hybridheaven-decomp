@@ -24,7 +24,6 @@ s32 func_801E5610(s32 arg0, s32 arg1) {
     case 2:
         if (func_801C0B8C(0xA037A0) != 0) {
             func_801C86FC(0, -30.0f, 0xC1880000, 32.0f, 7.0f, 7.0f, 0x28);
-            do {} while (0);
             D_801E8178 += 1;
         }
         break;

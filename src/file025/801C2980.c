@@ -46,8 +46,8 @@ s32 func_801C2980(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6,
 extern void func_801C2BC4();
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern u8 D_8038D89C[];
 
@@ -98,17 +98,47 @@ void func_801C2A1C(func_801C2980_Struct *arg0, func_801C2A1C_Struct2 **arg1) {
 }
 #undef func_801C2BC4
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C2980/D_801DCEE0.s")
+/* Readonly diagnostics, formerly D_801DCEE0.s. */
+const u8 D_801DCEE0[0x40] =
+    "hTask= %d, nThread= %d, nActNo= %d, TRUE nActNo= %d\n\000\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C2980/D_801DCF20.s")
+/* Readonly diagnostics, formerly D_801DCF20.s. */
+const u8 D_801DCF20[0x1C] =
+    "                           ";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C2980/D_801DCF3C.s")
+/* Readonly diagnostics, formerly D_801DCF3C.s. */
+const u8 D_801DCF3C[0x230] =
+    "DEMOTALK OBJECT WAITING ...\000"
+    "\tWAITING DemoTalk ... TIME OUT !!!!!\n\000\000\000"
+    "In Inspecting assert!  nZoneCtr= %d, hTask= %d, nThread= %d, nActNo= %d\n\000\000\000\000"
+    "In Inspecting assert!  nZoneCtr= %d, hTask= %d, nThread= %d, nActNo= %d\n\000\000\000\000"
+    "numEntriedEventCtr= %d\n\000"
+    "Demo Assert : file= %s, line= %d\n\000\000\000"
+    "Cannot Find romNo= %d\n\000\000"
+    "Cannot Find romNo= %d\n\000\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\t\tsteam position= %f,%f,%f, yaw= %d\n\000\000\000\000"
+    "\t\t\t\t[DestroyFadeBoard() called!!!! -> Removed!!!]\n\000\000"
+    "at DemoFadeEntry ... Now Vista.\n\000\000\000\000"
+    "at DemoFadeEntry ... Now Hirez.\n\000\000\000\000"
+    "at DemoFadeEntry ... Now Normal.\n\000\000\000"
+    "\t\tSTUN TYPE= %d\n\000\000\000";
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C2980/D_801DD16C.s")
+/* Readonly objects, formerly D_801DD16C.s D_801DD178.s D_801DD184.s. */
+/* func_801C595C indexes the three tables; diagnostics strings follow them */
+const s32 D_801DD16C[3] = { 0, 1, 2 };
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C2980/D_801DD178.s")
+const s32 D_801DD178[3] = { 3, 4, 5 };
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801C2980/D_801DD184.s")
+const s32 D_801DD184[3] = { 0, 1, 2 };
+
+const u8 D_801DD190[0x84] =
+    "\t\tCreateDemoCrossFadeBoard\n\t\tCROSS FADE HEAP ADDR DIFF = \n\t\tideal: 0x%x /real: 0x%x\n\t\tpointer start: 0x%p /end: 0x%p / cfb: 0x%p\n\000\000";
+/* end readonly objects */
 
 struct func_801C2E9C_Struct {
     u8 pad0[0x30];
@@ -1858,9 +1888,9 @@ end:
 #define func_801C595C func_801C595C_decl
 #undef func_801C595C
 
-extern s32 D_801DD16C[];
-extern s32 D_801DD178[];
-extern s32 D_801DD184[];
+extern const s32 D_801DD16C[];
+extern const s32 D_801DD178[];
+extern const s32 D_801DD184[];
 
 typedef struct func_801C595C_Struct {
     u8 pad[0xA8];
@@ -2098,7 +2128,7 @@ extern void func_800058DC(s32, void *, void **);
 extern u8 D_800892B0[];
 extern f32 D_801DA508;
 extern u8 D_801DA52C[];
-extern void func_801C6294(void);
+extern void func_801C6294(void *, void *);
 
 void func_801C61C4(s32 arg0, void **arg1)
 {
@@ -2166,7 +2196,7 @@ typedef struct func_801C63B4_Struct {
     u16 unk90;
 } func_801C63B4_Struct;
 
-extern void func_8001F540();
+extern s32 func_8001F540(s32);
 extern void func_801C640C(s32 arg0, s32 arg1);
 
 void func_801C63B4(func_801C63B4_Struct *arg0, void *arg1) {
@@ -2205,7 +2235,7 @@ typedef struct func_801C645C_Struct {
     s32 w18;
 } func_801C645C_Struct;
 
-extern void func_801C64F4(f32, f32, s32, s32, f32, f32, s32);
+extern s32 func_801C64F4(f32, f32, s32, s32, f32, f32, s32);
 
 void func_801C645C(u32 arg0, void *arg1) {
     u32 var_s1;

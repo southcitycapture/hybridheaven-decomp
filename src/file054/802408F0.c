@@ -41,8 +41,8 @@ typedef struct func_802408F0_Args {
 
 extern void func_800058DC(void *, void (*)(void));
 extern s32 func_80005670(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8015105C(s32);
 extern func_802408F0_V D_80164F40;
@@ -158,10 +158,10 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
 #define func_80241024 func_80241024__func_80240EBC
 extern u8 D_802468C4[];
 extern s32 func_801517CC(s32);
-extern void func_80151430(s32, s32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801512CC(s32, f32, f32, f32);
-extern void func_8015115C(s32, void *);
+extern s32 func_80151430(void *, u16);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_801512CC(void *, f32, f32, f32);
+extern s32 func_8015115C(void *, void *);
 extern u8 D_80246810[];
 extern u8 D_80247460[];
 
@@ -225,7 +225,7 @@ struct func_802410C8_Struct {
 };
 
 extern s32 func_800178E8(void);
-extern void func_8015122C(s32, void *, s32);
+extern s32 func_8015122C(void *, void *, u16);
 extern void func_80241128();
 extern u8 D_802468D0[];
 extern u8 D_80246A30[];
@@ -273,19 +273,19 @@ extern s32 func_80151790(s32);
 extern u8 D_8024749C[];
 extern u8 D_802474D8[];
 extern u8 D_80246A84[];
-extern void func_80241304(void);
+extern void func_80241304(u8 *, s32);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern f32 D_8024811C;
-extern f32 D_80248120;
-extern f32 D_80248124;
-extern f32 D_80248128;
-extern f32 D_8024812C;
-extern f32 D_80248130;
-extern f32 D_80248134;
-extern f32 D_80248138;
-extern f32 D_8024813C;
-extern f32 D_80248140;
-extern f32 D_80248144;
+extern const f32 D_8024811C;
+extern const f32 D_80248120;
+extern const f32 D_80248124;
+extern const f32 D_80248128;
+extern const f32 D_8024812C;
+extern const f32 D_80248130;
+extern const f32 D_80248134;
+extern const f32 D_80248138;
+extern const f32 D_8024813C;
+extern const f32 D_80248140;
+extern const f32 D_80248144;
 
 void func_80241128(u8 *arg0, s32 arg1) {
     f32 k;
@@ -488,7 +488,7 @@ extern u8 D_802468E8[];
 extern u8 D_80246D10[];
 extern u8 D_80247640[];
 
-extern void func_80241974(void);
+extern void func_80241974(void *, s32);
 
 extern const f32 D_802481B4__load_func_80241844;
 extern const f32 D_802481B8__load_func_80241844;
@@ -987,7 +987,7 @@ extern f32 D_8024833C__load_func_802428BC;
 extern f32 D_80248340__load_func_802428BC;
 extern f32 D_80248344__load_func_802428BC;
 extern f32 D_80248348__load_func_802428BC;
-extern void func_80242A28(void);
+extern void func_80242A28(void *, s32);
 
 void func_802428BC(void *arg0, s32 arg1) {
     if (D_8011AAF4(D_80247A78, 0x47D, arg0, 0, 2, (0.11194444447755814f), -4.0f, 5.5f, (-49.099998474121094f), 4294967296.0f, (0.30000001192092896f), (21.600000381469727f), (11.699999809265137f), 0.0f, 35.0f, -1, -1) == 0) {
@@ -2023,7 +2023,7 @@ typedef struct {
 extern u8 D_8024696C[];
 extern u8 D_8024737C[];
 extern u8 D_80247FDC[];
-extern void func_802456C8(void);
+extern void func_802456C8(void *, s32);
 
 #define FL(off) (*(f32 *)((u8 *)&D_801BBBF0 + (off)))
 
@@ -2441,7 +2441,7 @@ typedef struct func_802461B8_Struct {
     f32 unk9C;
 } func_802461B8_Struct;
 
-extern s32 func_8012D918(void *, s32, s16, s32, s32);
+extern void func_8012D918(void *, u16, s32, u8, u8);
 extern u8 D_80246990[];
 #define func_80246360 func_80246360__decl1964
 extern u8 func_80246360[];
@@ -2803,30 +2803,94 @@ void func_80246730(void) {
 
 
 
-static const unsigned char rodata_802408F0[] = {
-    0x6D, 0x6F, 0x2E, 0x63, 0x00, 0x00, 0x00, 0x00, 0x44, 0x2E, 0xC0, 0x00, 0xC0, 0x33, 0x33, 0x33,
-    0xBF, 0x66, 0x66, 0x66, 0x40, 0x8C, 0xCC, 0xCD, 0x41, 0x1C, 0xCC, 0xCD, 0xC0, 0x33, 0x33, 0x33,
-    0x3D, 0xA3, 0xD7, 0x0A, 0xBF, 0x66, 0x66, 0x66, 0x41, 0x26, 0x66, 0x66, 0x41, 0x1C, 0xCC, 0xCD,
-    0x42, 0x19, 0x33, 0x33, 0x41, 0x66, 0x66, 0x66, 0x42, 0xCE, 0x99, 0x9A, 0x3F, 0xCC, 0xCC, 0xCD,
-    0x41, 0xAA, 0x66, 0x66, 0x41, 0x1B, 0x33, 0x33, 0x3E, 0xCC, 0xCC, 0xCD, 0x41, 0x84, 0xCC, 0xCD,
-    0x40, 0xD6, 0x66, 0x66, 0x41, 0x5B, 0x33, 0x33, 0x41, 0x23, 0x33, 0x33, 0x40, 0xC9, 0x99, 0x9A,
-    0x41, 0x0E, 0x66, 0x66, 0x41, 0x21, 0x99, 0x9A, 0x3E, 0xCC, 0xCC, 0xCD, 0x41, 0x7C, 0xCC, 0xCD,
-    0x40, 0x53, 0x33, 0x33, 0x41, 0xAB, 0x33, 0x33, 0x3F, 0x33, 0x33, 0x33, 0x41, 0x8A, 0x66, 0x66,
-    0x41, 0x7E, 0x66, 0x66, 0x3C, 0xA3, 0xD7, 0x0A, 0x40, 0x89, 0x99, 0x9A, 0x41, 0x91, 0x99, 0x9A,
-    0x41, 0xE8, 0xCC, 0xCD, 0x3F, 0xD9, 0x99, 0x9A, 0x41, 0x74, 0xCC, 0xCD, 0x41, 0x85, 0x99, 0x9A,
-    0x40, 0x96, 0x66, 0x66, 0x41, 0x44, 0xCC, 0xCD, 0x3E, 0x99, 0x99, 0x9A, 0x41, 0x80, 0xCC, 0xCD,
-    0x41, 0x89, 0x99, 0x9A, 0xC0, 0x2C, 0xCC, 0xCD, 0x40, 0xD3, 0x33, 0x33, 0x40, 0xB6, 0x66, 0x66,
-    0xC2, 0x4D, 0x99, 0x9A, 0x41, 0x5B, 0x33, 0x33, 0x41, 0x03, 0x33, 0x33, 0xC1, 0xC2, 0x66, 0x66,
-    0x41, 0x8B, 0x33, 0x33, 0xC2, 0x00, 0x66, 0x66, 0xBF, 0x19, 0x99, 0x9A, 0x40, 0xE9, 0x99, 0x9A,
-    0x41, 0x82, 0x66, 0x66, 0x41, 0x88, 0xCC, 0xCD, 0x3D, 0xCC, 0xCC, 0xCD, 0xBE, 0xCC, 0xCC, 0xCD,
-    0x41, 0x8F, 0x33, 0x33, 0x40, 0xFC, 0xCC, 0xCD, 0x41, 0x81, 0x99, 0x9A, 0x41, 0x88, 0xCC, 0xCD,
-    0x40, 0x46, 0x66, 0x66, 0xC1, 0x8B, 0x33, 0x33, 0x3E, 0xCC, 0xCC, 0xCD, 0x41, 0x6E, 0x66, 0x66,
-    0xBF, 0xD9, 0x99, 0x9A, 0x41, 0xAA, 0x66, 0x66, 0x41, 0x81, 0x99, 0x9A, 0x41, 0x88, 0xCC, 0xCD,
-    0x42, 0x26, 0x27, 0xF0, 0x3E, 0x0D, 0x4F, 0xDF, 0x41, 0x54, 0xCC, 0xCD, 0x41, 0x03, 0x33, 0x33,
-    0x41, 0x81, 0x99, 0x9A, 0x41, 0x88, 0xCC, 0xCD, 0x3F, 0x43, 0x14, 0x9E, 0x42, 0x80, 0xCC, 0xCD,
-    0x40, 0x73, 0x33, 0x33, 0x40, 0xE9, 0x99, 0x9A, 0xBF, 0x33, 0x33, 0x33, 0x41, 0x7C, 0xCC, 0xCD,
-    0xC1, 0xFE, 0x66, 0x66,
-};
+/* Readonly diagnostics, formerly D_80248100.s. */
+const u8 D_80248100[0x8] =
+    "mo.c\000\000\000";
+
+/* Readonly objects, formerly frozen rodata_802408F0. */
+static const f32 D_80248108__rodata[] = { 699.0f };
+static const f32 D_8024810C__rodata[] = { -2.799999952316284f };
+static const f32 D_80248110__rodata[] = { -0.8999999761581421f };
+static const f32 D_80248114__rodata[] = { 4.400000095367432f };
+static const f32 D_80248118__rodata[] = { 9.800000190734863f };
+static const f32 D_8024811C__rodata[] = { -2.799999952316284f };
+static const f32 D_80248120__rodata[] = { 0.07999999821186066f };
+static const f32 D_80248124__rodata[] = { -0.8999999761581421f };
+static const f32 D_80248128__rodata[] = { 10.399999618530273f };
+static const f32 D_8024812C__rodata[] = { 9.800000190734863f };
+static const f32 D_80248130__rodata[] = { 38.29999923706055f };
+static const f32 D_80248134__rodata[] = { 14.399999618530273f };
+static const f32 D_80248138__rodata[] = { 103.30000305175781f };
+static const f32 D_8024813C__rodata[] = { 1.600000023841858f };
+static const f32 D_80248140__rodata[] = { 21.299999237060547f };
+static const f32 D_80248144__rodata[] = { 9.699999809265137f };
+static const f32 D_80248148__rodata[] = { 0.4000000059604645f };
+static const f32 D_8024814C__rodata[] = { 16.600000381469727f };
+static const f32 D_80248150__rodata[] = { 6.699999809265137f };
+static const f32 D_80248154__rodata[] = { 13.699999809265137f };
+static const f32 D_80248158__rodata[] = { 10.199999809265137f };
+static const f32 D_8024815C__rodata[] = { 6.300000190734863f };
+static const f32 D_80248160__rodata[] = { 8.899999618530273f };
+static const f32 D_80248164__rodata[] = { 10.100000381469727f };
+static const f32 D_80248168__rodata[] = { 0.4000000059604645f };
+static const f32 D_8024816C__rodata[] = { 15.800000190734863f };
+static const f32 D_80248170__rodata[] = { 3.299999952316284f };
+static const f32 D_80248174__rodata[] = { 21.399999618530273f };
+static const f32 D_80248178__rodata[] = { 0.699999988079071f };
+static const f32 D_8024817C__rodata[] = { 17.299999237060547f };
+static const f32 D_80248180__rodata[] = { 15.899999618530273f };
+static const f32 D_80248184__rodata[] = { 0.019999999552965164f };
+static const f32 D_80248188__rodata[] = { 4.300000190734863f };
+static const f32 D_8024818C__rodata[] = { 18.200000762939453f };
+static const f32 D_80248190__rodata[] = { 29.100000381469727f };
+static const f32 D_80248194__rodata[] = { 1.7000000476837158f };
+static const f32 D_80248198__rodata[] = { 15.300000190734863f };
+static const f32 D_8024819C__rodata[] = { 16.700000762939453f };
+static const f32 D_802481A0__rodata[] = { 4.699999809265137f };
+static const f32 D_802481A4__rodata[] = { 12.300000190734863f };
+static const f32 D_802481A8__rodata[] = { 0.30000001192092896f };
+static const f32 D_802481AC__rodata[] = { 16.100000381469727f };
+static const f32 D_802481B0__rodata[] = { 17.200000762939453f };
+static const f32 D_802481B4__rodata[] = { -2.700000047683716f };
+static const f32 D_802481B8__rodata[] = { 6.599999904632568f };
+static const f32 D_802481BC__rodata[] = { 5.699999809265137f };
+static const f32 D_802481C0__rodata[] = { -51.400001525878906f };
+static const f32 D_802481C4__rodata[] = { 13.699999809265137f };
+static const f32 D_802481C8__rodata[] = { 8.199999809265137f };
+static const f32 D_802481CC__rodata[] = { -24.299999237060547f };
+static const f32 D_802481D0__rodata[] = { 17.399999618530273f };
+static const f32 D_802481D4__rodata[] = { -32.099998474121094f };
+static const f32 D_802481D8__rodata[] = { -0.6000000238418579f };
+static const f32 D_802481DC__rodata[] = { 7.300000190734863f };
+static const f32 D_802481E0__rodata[] = { 16.299999237060547f };
+static const f32 D_802481E4__rodata[] = { 17.100000381469727f };
+static const f32 D_802481E8__rodata[] = { 0.10000000149011612f };
+static const f32 D_802481EC__rodata[] = { -0.4000000059604645f };
+static const f32 D_802481F0__rodata[] = { 17.899999618530273f };
+static const f32 D_802481F4__rodata[] = { 7.900000095367432f };
+static const f32 D_802481F8__rodata[] = { 16.200000762939453f };
+static const f32 D_802481FC__rodata[] = { 17.100000381469727f };
+static const f32 D_80248200__rodata[] = { 3.0999999046325684f };
+static const f32 D_80248204__rodata[] = { -17.399999618530273f };
+static const f32 D_80248208__rodata[] = { 0.4000000059604645f };
+static const f32 D_8024820C__rodata[] = { 14.899999618530273f };
+static const f32 D_80248210__rodata[] = { -1.7000000476837158f };
+static const f32 D_80248214__rodata[] = { 21.299999237060547f };
+static const f32 D_80248218__rodata[] = { 16.200000762939453f };
+static const f32 D_8024821C__rodata[] = { 17.100000381469727f };
+static const f32 D_80248220__rodata[] = { 41.53900146484375f };
+static const f32 D_80248224__rodata[] = { 0.1379999965429306f };
+static const f32 D_80248228__rodata[] = { 13.300000190734863f };
+static const f32 D_8024822C__rodata[] = { 8.199999809265137f };
+static const f32 D_80248230__rodata[] = { 16.200000762939453f };
+static const f32 D_80248234__rodata[] = { 17.100000381469727f };
+static const f32 D_80248238__rodata[] = { 0.7620333433151245f };
+static const f32 D_8024823C__rodata[] = { 64.4000015258789f };
+static const f32 D_80248240__rodata[] = { 3.799999952316284f };
+static const f32 D_80248244__rodata[] = { 7.300000190734863f };
+static const f32 D_80248248__rodata[] = { -0.699999988079071f };
+static const f32 D_8024824C__rodata[] = { 15.800000190734863f };
+static const f32 D_80248250__rodata[] = { -31.799999237060547f };
 /* hh-owned-pool func_80242158 80248254 80248280 */
 /* hh-owned-pool func_8024231C 80248280 802482A0 */
 /* hh-owned-pool func_80242488 802482A0 802482D0 */

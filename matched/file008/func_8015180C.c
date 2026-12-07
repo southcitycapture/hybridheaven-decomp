@@ -11,7 +11,7 @@ typedef struct func_8015180C_Struct {
     u8 pad2[0x8C - 0x74];
     void (*unk8C)(void);
 } func_8015180C_Struct;
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 
 s32 func_8015180C(func_8015180C_Struct *arg0, func_8015180C_Struct *arg1)
 {

@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_80010550(s32, void *);
+extern u16 D_80010550(u32 **, void *);
 extern void func_800058DC(void *, void *);
 extern void func_80020744(s32, void *, void *);
 extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -9,7 +9,7 @@ struct func_802438E4_Table {
     s32 unk8;
 };
 extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
-extern void func_8013A334(f32 *, s32, void *, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 struct func_80246478_Child {
     u8 pad0[0x78];
     s16 unk78;

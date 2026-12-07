@@ -37,9 +37,9 @@ extern s32 func_80242890();
 extern s32 func_8012CE9C(s32, void *, struct func_80243A4C_Table, s32);
 extern void func_80010550(s32, void *);
 extern s32 func_8001EF38(f32, f32);
-extern void func_80127430(f32, f32, f32, s32, f32, f32);
+extern s32 func_80127430(f32, f32, f32, u16, f32, f32);
 extern void func_800058DC(void *, void *);
-extern void func_8012A94C(void *, s32);
+extern s32 func_8012A94C(s32, s16);
 
 void func_80243A4C(void *arg0, s32 arg1) {
     s32 t;

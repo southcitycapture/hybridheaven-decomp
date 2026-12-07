@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 
 
 typedef struct func_8038D770_Struct {

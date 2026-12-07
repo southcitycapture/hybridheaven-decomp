@@ -37,8 +37,8 @@ struct func_80222450_Actor {
     u8 pad38[0x5C - 0x38];
     s32 unk5C;
 };
-extern s32 func_80366B30();
-extern s32 func_803667C4();
+extern void func_80366B30(void *, s32);
+extern void func_803667C4(void *, s32);
 extern void func_8013C7F8(s32, s32, s32);
 extern void func_8013C6FC(s32, s32, s32);
 extern void func_802227A4();

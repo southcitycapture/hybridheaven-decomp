@@ -19,7 +19,7 @@ void func_80147D60(u8 arg0) {
 }
 
 
-extern u8 D_8018F9A4[];
+extern const u8 D_8018F9A4[];
 
 void func_80147DCC(u8 arg0) {
     s32 i;
@@ -48,7 +48,7 @@ extern void func_80005700(s32);
 extern s32 func_80006214();
 extern void func_801451C0(void *, s32);
 extern void *func_80005E44(void *, void *);
-extern void func_801170DC(s32);
+extern s32 func_801170DC(u16);
 extern u8 D_80171CEC[];
 extern u8 D_80181C40[];
 extern u8 D_80181CA8[];
@@ -97,7 +97,7 @@ extern void func_80005700(s32);
 extern s32 func_80006214();
 extern void func_801451C0(void *, s32);
 extern void *func_80005E44(void *, void *);
-extern void func_801170DC(s32);
+extern s32 func_801170DC(u16);
 extern u8 D_80171CEC[];
 extern u8 D_80181C40[];
 extern u8 D_80181CA8[];
@@ -144,7 +144,7 @@ extern void func_80005700(s32);
 extern s32 func_80006214();
 extern void func_801451C0(void *, s32);
 extern void *func_80005E44(void *, void *);
-extern void func_801170DC(s32);
+extern s32 func_801170DC(u16);
 extern u8 D_80171CEC[];
 extern u8 D_80181C40[];
 extern u8 D_80181CA8[];
@@ -369,6 +369,7 @@ s32 func_80148124(s32 arg0, s32 arg1) {
 
 extern u8 *D_8008D8F8[];
 
+extern s32 func_80006214(void *);
 void func_8014813C(s8 *arg0, u8 arg1, s16 arg2, s16 arg3) {
     s8 sp47;
 
@@ -427,6 +428,7 @@ typedef struct func_801482BC_Blk {
     u8 pad[0x44C];
 } func_801482BC_Blk;
 
+extern s32 func_80006214(void *);
 void func_801482BC(void *arg0, s32 arg1) {
     s8 i;
     s8 j;
@@ -749,11 +751,11 @@ typedef struct func_80148820_Struct {
 } func_80148820_Struct;
 s32 func_80148820(func_80148820_Struct *arg0);
 extern s32 func_8013D5F4(u8);
-extern u8 D_8018F9C0[];
-extern u8 D_8018F9C8[];
-extern u8 D_8018F9CC[];
-extern u8 D_8018F9D4[];
-extern u8 D_8018F9E0[];
+extern const u8 D_8018F9C0[];
+extern const u8 D_8018F9C8[];
+extern const u8 D_8018F9CC[];
+extern const u8 D_8018F9D4[];
+extern const u8 D_8018F9E0[];
 
 typedef struct func_80148958_Struct {
     u8 pad[0x90];
@@ -999,6 +1001,7 @@ typedef struct func_80148DDC_V { s32 a, b, c; } func_80148DDC_V;
 typedef struct func_80148DDC_S { u8 pad[0x5C]; s32 unk5C; } func_80148DDC_S;
 extern func_80148DDC_V func_8013A334();
 extern u8 D_8008DA88[];
+extern s32 func_80006214(void *);
 func_80148DDC_V func_80148DDC(func_80148DDC_S *arg0, u16 arg1) {
     func_80148DDC_V r;
     func_80006214(arg0);
@@ -1007,7 +1010,7 @@ func_80148DDC_V func_80148DDC(func_80148DDC_S *arg0, u16 arg1) {
 }
 
 
-extern void func_80147218(s32);
+extern s32 func_80147218(void *);
 
 void func_80148E44(s32 arg0) {
     func_80147D60(0x1C);
@@ -1152,6 +1155,7 @@ s32 func_801491D0(void) {
 
 extern u16 D_801BBC1C;
 
+extern s32 func_80236C9C(void);
 s32 func_801491FC(void) {
     s32 var_s0;
     s32 var_v1;
@@ -1346,6 +1350,7 @@ extern struct func_80149684_Struct *D_801BED2C;
 extern func_80149580_Ret *func_8012C4D0(s32, func_80149580_Five, s32);
 extern s32 func_801494A4(void *, u8, f32, f32, f32, s32);
 
+extern s32 func_80006214(void *);
 void func_80149580(s32 arg0, struct func_801486A8_Outer *arg1, u8 arg2) {
     f32 unk4;
     f32 unk8;
@@ -1437,8 +1442,8 @@ struct func_80149764_Struct {
 
 extern s32 func_80148044();
 extern void func_801FBB30();
-extern void func_80116E80();
-extern void func_80146178();
+extern s32 func_80116E80(u16);
+extern s32 func_80146178(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
 extern s32 func_80006214();
 extern s8 D_801BCC25;
 extern u8 D_801BBC8C;
@@ -1496,11 +1501,11 @@ void func_80149880(func_80149880_Struct *arg0, s32 arg1) {
 }
 
 
-extern s32 func_80002364(s32, s32, s32, s32);
+extern void func_80002364(s32, u16, u16, u8);
 extern s32 func_80146208(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_8018FAD8[];
-extern u8 D_8018FAE8[];
-extern u8 D_8018FB00[];
+extern const u8 D_8018FAD8[];
+extern const u8 D_8018FAE8[];
+extern const u8 D_8018FB00[];
 #define func_80149CC0 func_80149CC0__decl913
 extern u8 func_80149CC0[];
 
@@ -1650,7 +1655,7 @@ typedef struct func_80149E84_Obj {
 
 extern void func_80145348();
 extern void func_80148958();
-extern u8 D_8018FB1C[];
+extern const u8 D_8018FB1C[];
 #define func_8014A234 func_8014A234__decl1212
 extern u8 func_8014A234[];
 
@@ -1816,7 +1821,7 @@ void func_801498CC(func_80148270_Struct *arg0, func_80148074_Struct **arg1);
 void func_8014A67C(func_80148270_Struct *arg0, s32 arg1);
 void func_8014AB48(s32 arg0, s32 arg1);
 extern void func_801FBB20();
-extern void func_80236C60(void);
+extern s32 func_80236C60(void);
 
 #undef func_8014A234
 
@@ -1853,7 +1858,7 @@ typedef struct func_8014A234_Struct {
 } func_8014A234_Struct;
 extern void func_8001F75C(void *);
 extern void func_80232128(void *);
-extern void func_8013D520(u8, s32, s32);
+extern s32 func_8013D520(u8, s8, u8);
 extern void func_80387A20(void *, u8);
 extern u16 D_801BCAE0;
 
@@ -2022,7 +2027,7 @@ extern void func_801498CC();
 void func_8014A67C(func_80148270_Struct *arg0, s32 arg1);
 extern void func_8014AB48();
 extern void func_801FBB20();
-extern void func_80236C60(void);
+extern s32 func_80236C60(void);
 
 
 typedef struct func_8014A234_StructInner {
@@ -2061,7 +2066,7 @@ typedef struct func_8014A234_Struct {
 } func_8014A234_Struct;
 extern void func_8001F75C(void *);
 extern void func_80232128(void *);
-extern void func_8013D520(u8, s32, u8);
+extern s32 func_8013D520(u8, s8, u8);
 extern void func_80387A20(void *, u8);
 extern u16 D_801BCAE0;
 
@@ -2601,7 +2606,7 @@ typedef struct func_8014ABD0_Struct {
     u8 unk1035;
 } func_8014ABD0_Struct;
 
-extern void func_80236C60(void);
+extern s32 func_80236C60(void);
 
 void func_8014ABD0(s32 arg0, s32 arg1) {
     if (((func_8014ABD0_Struct *) D_801BBBF0)->unk1035 == 0) {
@@ -2615,43 +2620,59 @@ void func_8014ABD0(s32 arg0, s32 arg1) {
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file008/80147D60/_pad_16.s")
-
-
-/* Original readonly objects; named loads retain their original addresses. */
 
 
 
-static const unsigned char rodata_80147D60_8018F9A4[] = {
-    0x00, 0x00, 0x00, 0x00, 0x49, 0x20, 0x6D, 0x69, 0x73, 0x73, 0x65, 0x64, 0x20, 0x43, 0x72, 0x65,
-    0x61, 0x74, 0x65, 0x44, 0x6F, 0x62, 0x6A, 0x21, 0x21, 0x0A, 0x00, 0x00, 0x25, 0x6D, 0x25, 0x73,
-    0x00, 0x00, 0x00, 0x00, 0x25, 0x6D, 0x58, 0x00, 0x25, 0x6D, 0x25, 0x64, 0x00, 0x00, 0x00, 0x00,
-    0x25, 0x6D, 0x25, 0x70, 0x55, 0x53, 0x41, 0x42, 0x4C, 0x45, 0x00, 0x00, 0x25, 0x6D, 0x25, 0x70,
-    0x4E, 0x4F, 0x54, 0xA1, 0xB8, 0x55, 0x53, 0x41, 0x42, 0x4C, 0x45, 0x00, 0x67, 0x77, 0x2E, 0x69,
-    0x74, 0x65, 0x6D, 0x5F, 0x73, 0x74, 0x72, 0x75, 0x63, 0x74, 0x5F, 0x73, 0x74, 0x65, 0x70, 0x20,
-    0x25, 0x64, 0x0A, 0x00, 0x57, 0x61, 0x72, 0x6E, 0x69, 0x6E, 0x67, 0x21, 0x21, 0x20, 0x54, 0x68,
-    0x69, 0x73, 0x20, 0x69, 0x74, 0x65, 0x6D, 0x20, 0x6B, 0x69, 0x6E, 0x64, 0x20, 0x64, 0x6F, 0x65,
-    0x73, 0x6E, 0x27, 0x74, 0x20, 0x65, 0x78, 0x69, 0x73, 0x74, 0x2E, 0x2E, 0x2E, 0x20, 0x73, 0x74,
-    0x6F, 0x70, 0x2E, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x48, 0x49, 0x4C, 0x47, 0x48, 0x54, 0x20, 0x49,
-    0x54, 0x45, 0x4D, 0x20, 0x44, 0x4F, 0x42, 0x4A, 0x20, 0xBE, 0xC3, 0xB5, 0xEE, 0xB4, 0xB0, 0xCE,
-    0xBB, 0x0A, 0x00, 0x00, 0x49, 0x54, 0x45, 0x4D, 0x20, 0x52, 0x4F, 0x4D, 0x20, 0xB3, 0xAB, 0xCA,
-    0xFC, 0xB4, 0xB0, 0xCE, 0xBB, 0x0A, 0x00, 0x00, 0x49, 0x20, 0x64, 0x69, 0x64, 0x6E, 0x27, 0x74,
-    0x20, 0x64, 0x65, 0x73, 0x74, 0x72, 0x75, 0x63, 0x74, 0x20, 0x69, 0x74, 0x65, 0x6D, 0x20, 0x72,
-    0x6F, 0x6D, 0x2E, 0x20, 0x57, 0x68, 0x79, 0x3F, 0x0A, 0x00, 0x00, 0x00, 0x67, 0x66, 0x78, 0x73,
-    0x65, 0x67, 0x5F, 0x75, 0x6E, 0x69, 0x20, 0x25, 0x64, 0x0A, 0x00, 0x00, 0x67, 0x66, 0x78, 0x73,
-    0x65, 0x67, 0x5F, 0x75, 0x6E, 0x69, 0x20, 0x25, 0x64, 0x0A, 0x00, 0x00, 0x67, 0x66, 0x78, 0x73,
-    0x65, 0x67, 0x5F, 0x75, 0x6E, 0x69, 0x20, 0x48, 0x49, 0x20, 0x25, 0x64, 0x0A, 0x00, 0x00, 0x00,
-    0x67, 0x66, 0x78, 0x73, 0x65, 0x67, 0x5F, 0x75, 0x6E, 0x69, 0x20, 0x48, 0x49, 0x20, 0x25, 0x64,
-    0x0A, 0x00, 0x00, 0x00, 0x50, 0x52, 0x45, 0x53, 0x53, 0x20, 0x20, 0x20, 0x42, 0x55, 0x54, 0x54,
-    0x4F, 0x4E, 0x00, 0x00, 0x50, 0x52, 0x45, 0x53, 0x53, 0xA1, 0xB8, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0xA1, 0xB8, 0x54, 0x4F, 0xA1, 0xB8, 0x45, 0x58, 0x49, 0x54, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0xA1, 0xB8, 0x25, 0x70, 0x53, 0x54, 0x41, 0x52, 0x54, 0xA1, 0xB8, 0x20, 0x20, 0xA1, 0xB8,
-    0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x42, 0x55, 0x54, 0x54, 0x4F, 0x4E, 0x00, 0x00,
-    0x45, 0x72, 0x72, 0x6F, 0x72, 0x20, 0x75, 0x6E, 0x6B, 0x6E, 0x6F, 0x77, 0x6E, 0x20, 0x73, 0x74,
-    0x61, 0x67, 0x65, 0x5F, 0x6D, 0x6F, 0x64, 0x65, 0x20, 0x21, 0x21, 0x0A, 0x00, 0x00, 0x00, 0x00,
-    0x45, 0x58, 0x49, 0x54, 0x20, 0x42, 0x0A, 0x00, 0x45, 0x58, 0x49, 0x54, 0x20, 0x43, 0x0A, 0x00,
-};
-/* hh-placed-function func_80147D60 */
-/* hh-placed-function func_80147E34 */
-/* hh-placed-function func_8014A774 */
-/* hh-rodata-layout [464,[[0,0,464]]] */
+
+/* Readonly diagnostics, formerly D_8018F9A4.s. */
+const u8 D_8018F9A4[0x1C] =
+    "\000\000\000\000"
+    "I missed CreateDobj!!\n\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80147D60_8018F9A4. */
+const u8 D_8018F9C0[0x8] =
+    "%m%s\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80147D60_8018F9A4. */
+const u8 D_8018F9C8[0x4] =
+    "%mX";
+
+/* Readonly diagnostics, formerly frozen rodata_80147D60_8018F9A4. */
+const u8 D_8018F9CC[0x8] =
+    "%m%d\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80147D60_8018F9A4. */
+const u8 D_8018F9D4[0xC] =
+    "%m%pUSABLE\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80147D60_8018F9A4. */
+const u8 D_8018F9E0[0xF8] =
+    "%m%pNOT\241\270USABLE\000"
+    "gw.item_struct_step %d\n\000"
+    "Warning!! This item kind doesn't exist... stop.\n\000\000\000\000"
+    "HILGHT ITEM DOBJ \276\303\265\356\264\260\316\273\n\000\000"
+    "ITEM ROM \263\253\312\374\264\260\316\273\n\000\000"
+    "I didn't destruct item rom. Why\?\n\000\000\000"
+    "gfxseg_uni %d\n\000\000"
+    "gfxseg_uni %d\n\000\000"
+    "gfxseg_uni HI %d\n\000\000\000"
+    "gfxseg_uni HI %d\n\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80147D60_8018F9A4. */
+const u8 D_8018FAD8[0x10] =
+    "PRESS   BUTTON\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80147D60_8018F9A4. */
+const u8 D_8018FAE8[0x18] =
+    "PRESS\241\270     \241\270TO\241\270EXIT\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80147D60_8018F9A4. */
+const u8 D_8018FB00[0x1C] =
+    "     \241\270%pSTART\241\270  \241\270    \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80147D60_8018F9A4. */
+const u8 D_8018FB1C[0x38] =
+    "BUTTON\000\000"
+    "Error unknown stage_mode !!\n\000\000\000\000"
+    "EXIT B\n\000"
+    "EXIT C\n";

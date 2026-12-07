@@ -57,8 +57,8 @@ struct func_8021FF78_StructState {
     u32 rest : 21;
 };
 extern void func_800111E0(s32, void *, s32, s32);
-extern void func_80011328(s32, void *);
-extern void func_80225664(struct func_8021E52C_Struct *, s32, s32);
+extern s32 func_80011328(s32 *, u16 *);
+extern void *func_80225664(void *, s32, s32);
 
 void func_8021FF78(s32 arg0, s32 arg1)
 {

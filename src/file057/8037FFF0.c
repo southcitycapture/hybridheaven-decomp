@@ -28,7 +28,7 @@ typedef struct func_8038005C_Struct {
 } func_8038005C_Struct;
 
 extern s32 func_80006214(void *);
-extern s32 func_80147250(s32, s32, s32, s32, s32);
+extern void func_80147250(void *, s32, s32, s32, s32);
 extern s32 D_8008DA88[];
 extern void *D_8038CFB0;
 
@@ -82,8 +82,8 @@ typedef struct func_80380140_StructA {
 typedef struct func_80380140_StructE {
     u8 pad[2]; u16 unk2, unk4, unk6, unk8, unkA, unkC; u8 padE[2]; s32 unk10, unk14, unk18;
 } func_80380140_StructE;
-extern func_80380140_StructA *func_8012C4D0(s32, func_80380140_StructV, s32);
-extern void func_80005E44(void *, func_80380140_StructQ *);
+extern func_80380140_StructA *func_8012C4D0(s32, func_80380140_StructV, s32, s32, u8);
+extern void *func_80005E44(s32, void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, u16, u16);
 extern void func_8012CF8C(void *, void *, u16, u16);
@@ -272,7 +272,7 @@ s32 func_80380140(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
 extern struct func_80380B30_SA *D_8038CFB4;
 extern void func_80020744();
 void func_803805A0();
-extern s32 func_800058DC();
+extern void func_800058DC(void *, s32);
 typedef struct func_80380B30_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[0x20]; u32 unk30; } func_80380B30_SB;
 typedef struct func_80380B30_SA { u8 pad[0x2C]; func_80380B30_SB *unk2C; } func_80380B30_SA;
 extern void (*D_803897C0)(void *);
@@ -337,7 +337,7 @@ extern u8 D_80389820[];
 typedef struct func_80380B30_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[0x20]; u32 unk30; } func_80380B30_SB;
 typedef struct func_80380B30_SA { u8 pad[0x2C]; func_80380B30_SB *unk2C; } func_80380B30_SA;
 extern struct func_80380B30_SA *D_8038CFB4;
-extern s32 func_800058DC();
+extern void func_800058DC(void *, s32);
 extern void func_80020744();
 typedef struct func_803805A0_StructP {
     u8 pad0[0x90];
@@ -546,8 +546,8 @@ void func_803805A0(func_803805A0_StructP *arg0, s32 arg1) {
 #define func_8038005C_Struct func_8038005C_Struct__func_803807D8
 #define func_8038092C func_8038092C__func_803807D8
 #define func_8038092C_Struct0 func_8038092C_Struct0__func_803807D8
-extern s32 func_800058DC();
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern void func_800058DC(void *, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 typedef struct func_8038005C_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -575,7 +575,7 @@ void func_803807D8(func_8038005C_Struct *arg0, s32 arg1) {
 #undef func_8038092C
 #undef func_8038092C_Struct0
 
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_800058DC();
 extern void func_80380AF4();
 extern f64 D_8038BDF8;
@@ -628,7 +628,7 @@ void func_80380AF4(struct func_80380AF4_Struct *arg0, s32 arg1) {
 typedef struct func_80380B30_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[0x20]; u32 unk30; } func_80380B30_SB;
 typedef struct func_80380B30_SA { u8 pad[0x2C]; func_80380B30_SB *unk2C; } func_80380B30_SA;
 typedef struct func_80380B30_S { u8 pad0[0x24]; func_80380B30_SA *unk24; u8 pad28[0x14]; u16 unk3C; u8 unk3E; u8 pad3F; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x44]; s16 unk90; u8 unk92; u8 pad93; f32 unk94; f32 unk98; } func_80380B30_S;
-extern s32 func_801472C0(s32, u8, u8, s32, s32);
+extern void func_801472C0(void *, u8, u8, s32, s32);
 extern f64 D_8038BE08;
 extern f64 D_8038BE10;
 extern f64 D_8038BE18;
@@ -1012,36 +1012,106 @@ void func_803812C0(struct func_803812C0_Struct0 *arg0, struct func_803812C0_Stru
 }
 
 
-/* Original readonly objects; named loads retain their original addresses. */
 
 
 #undef func_80380CD8
 /* Readonly constants retained after the last ASM donor became C. */
 
-static const unsigned char rodata_8037FFF0[] = {
-    0x25, 0x6D, 0x25, 0x70, 0xA3, 0xCB, 0xA3, 0xE5, 0xA3, 0xE5, 0xA3, 0xF0, 0x20, 0xA3, 0xF4, 0xA3,
-    0xE8, 0xA3, 0xE9, 0xA3, 0xF3, 0x20, 0xA3, 0xE3, 0xA3, 0xEF, 0xA3, 0xED, 0xA3, 0xE2, 0xA3, 0xEF,
-    0xA1, 0xA9, 0x00, 0x00, 0x25, 0x6D, 0x25, 0x70, 0x25, 0x64, 0x2E, 0x25, 0x73, 0x00, 0x00, 0x00,
-    0x25, 0x6D, 0x25, 0x70, 0xA3, 0xD9, 0xA3, 0xC5, 0xA3, 0xD3, 0x20, 0x25, 0x6D, 0x25, 0x70, 0xA3,
-    0xCE, 0xA3, 0xCF, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x25, 0x6D, 0x25, 0x70,
-    0xA3, 0xD2, 0xA3, 0xE5, 0xA3, 0xF0, 0xA3, 0xEC, 0xA3, 0xE1, 0xA3, 0xE3, 0xA3, 0xE5, 0x20, 0xA3,
-    0xF7, 0xA3, 0xE9, 0xA3, 0xF4, 0xA3, 0xE8, 0x20, 0xA3, 0xF7, 0xA3, 0xE8, 0xA3, 0xE9, 0xA3, 0xE3,
-    0xA3, 0xE8, 0x20, 0xA3, 0xE3, 0xA3, 0xEF, 0xA3, 0xED, 0xA3, 0xE2, 0xA3, 0xEF, 0xA1, 0xA9, 0x00,
-    0xA3, 0xC5, 0xA3, 0xCD, 0xA3, 0xD0, 0xA3, 0xD4, 0xA3, 0xD9, 0x00, 0x00, 0xA3, 0xC3, 0xA3, 0xCF,
-    0xA3, 0xCD, 0xA3, 0xC2, 0xA3, 0xCF, 0x00, 0x00, 0x25, 0x6D, 0x25, 0x70, 0xA3, 0xD9, 0xA3, 0xC5,
-    0xA3, 0xD3, 0x20, 0x25, 0x6D, 0x25, 0x70, 0xA3, 0xCE, 0xA3, 0xCF, 0x00, 0x25, 0x6D, 0x25, 0x70,
-    0x25, 0x73, 0x00, 0x00, 0x25, 0x6D, 0x25, 0x70, 0x25, 0x73, 0x00, 0x00, 0x25, 0x6D, 0x25, 0x70,
-    0x25, 0x73, 0x00, 0x00, 0x25, 0x6D, 0x25, 0x70, 0x25, 0x73, 0xA3, 0xB1, 0x00, 0x00, 0x00, 0x00,
-    0x25, 0x6D, 0x25, 0x70, 0x25, 0x73, 0xA3, 0xB2, 0x00, 0x00, 0x00, 0x00, 0x25, 0x6D, 0x25, 0x70,
-    0x25, 0x73, 0xA3, 0xB3, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xA5, 0xED, 0xA5, 0xDC, 0xA5, 0xC3, 0xA5, 0xC8, 0xC7, 0xFA, 0xC8, 0xAF, 0xA5, 0xA8, 0xA5, 0xD5,
-    0xA5, 0xA7, 0xA5, 0xAF, 0xA5, 0xC8, 0xB4, 0xB0, 0xCE, 0xBB, 0x0A, 0x00, 0x2D, 0x2D, 0x2D, 0x2D,
-    0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D,
-    0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0x2D, 0xC7, 0xCB, 0xCA,
-    0xD2, 0xBE, 0xC3, 0xB5, 0xEE, 0x20, 0x25, 0x64, 0x0A, 0x00, 0x00, 0x00,
-};
+/* Readonly diagnostics, formerly D_8038BC90.s. */
+const u8 D_8038BC90[0x24] =
+    "%m%p\243\313\243\345\243\345\243\360 \243\364\243\350\243\351\243\363 \243\343\243\357\243\355\243\342\243\357\241\251\000";
+
+/* Readonly diagnostics, formerly D_8038BCB4.s. */
+const u8 D_8038BCB4[0xC] =
+    "%m%p%d.%s\000\000";
+
+/* Readonly diagnostics, formerly D_8038BCC0.s. */
+const u8 D_8038BCC0[0x14] =
+    "%m%p\243\331\243\305\243\323 %m%p\243\316\243\317";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BCD4[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BCD8[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_8038BCDC.s. */
+const u8 D_8038BCDC[0x34] =
+    "%m%p\243\322\243\345\243\360\243\354\243\341\243\343\243\345 \243\367\243\351\243\364\243\350 \243\367\243\350\243\351\243\343\243\350 \243\343\243\357\243\355\243\342\243\357\241\251";
+
+/* Readonly diagnostics, formerly D_8038BD10.s. */
+const u8 D_8038BD10[0xC] =
+    "\243\305\243\315\243\320\243\324\243\331\000";
+
+/* Readonly diagnostics, formerly D_8038BD1C.s. */
+const u8 D_8038BD1C[0xC] =
+    "\243\303\243\317\243\315\243\302\243\317\000";
+
+/* Readonly diagnostics, formerly D_8038BD28.s. */
+const u8 D_8038BD28[0x14] =
+    "%m%p\243\331\243\305\243\323 %m%p\243\316\243\317";
+
+/* Readonly diagnostics, formerly D_8038BD3C.s. */
+const u8 D_8038BD3C[0x8] =
+    "%m%p%s\000";
+
+/* Readonly diagnostics, formerly D_8038BD44.s. */
+const u8 D_8038BD44[0x8] =
+    "%m%p%s\000";
+
+/* Readonly diagnostics, formerly D_8038BD4C.s. */
+const u8 D_8038BD4C[0x8] =
+    "%m%p%s\000";
+
+/* Readonly diagnostics, formerly D_8038BD54.s. */
+const u8 D_8038BD54[0xC] =
+    "%m%p%s\243\261\000\000\000";
+
+/* Readonly diagnostics, formerly D_8038BD60.s. */
+const u8 D_8038BD60[0xC] =
+    "%m%p%s\243\262\000\000\000";
+
+/* Readonly diagnostics, formerly D_8038BD6C.s. */
+const u8 D_8038BD6C[0xC] =
+    "%m%p%s\243\263\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BD78[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BD7C[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BD80[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BD84[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BD88[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BD8C[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BD90[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_8037FFF0. */
+const u8 D_8038BD94[0x58] =
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\245\355\245\334\245\303\245\310\307\372\310\257\245\250\245\325\245\247\245\257\245\310\264\260\316\273\n\000"
+    "---------------------------------\307\313\312\322\276\303\265\356 %d\n\000\000";
 /* hh-owned-pool func_803807D8 8038BDEC 8038BDF8 */
 /* hh-owned-pool func_8038092C 8038BDF8 8038BE08 */
 /* hh-owned-pool func_80380B30 8038BE08 8038BE20 */

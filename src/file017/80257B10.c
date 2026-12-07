@@ -21,11 +21,11 @@ extern const u8 D_8025DD18[];
 extern const u8 D_8025DD50[];
 extern void *func_801505AC(s32);
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80126820(s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_80126820(u16);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_80133980(s32);
 extern void func_801C2F0C(s32, void *);
@@ -122,6 +122,7 @@ typedef struct func_80257DA0_Struct {
 
 extern void func_80257E48();
 
+extern s32 func_80133A24(s32);
 void func_80257DA0(func_80257DA0_Struct *arg0, s32 arg1) {
     if (func_80126944() == 1) {
         arg0->unk74 = func_8012C97C(0x302, 3);
@@ -189,6 +190,7 @@ typedef struct func_80257E48_Ent {
 
 extern void func_80257F34();
 
+extern void func_80020718(s32);
 void func_80257E48(func_80257E48_Obj *arg0, func_80257E48_Arg1 *arg1) {
     func_80257E48_Ent *temp_v0_2;
     func_80257E48_Mtx *temp_v1;

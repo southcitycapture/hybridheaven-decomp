@@ -1,6 +1,6 @@
 #include "context.h"
 extern void func_800058DC(void *arg0, void *arg1);
-extern void func_80240DF4(void);
+extern void func_80240DF4(void *, void *, s32);
 
 struct func_80240D94_Inner {
     u8 pad[8];

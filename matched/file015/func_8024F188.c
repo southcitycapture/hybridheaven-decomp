@@ -10,6 +10,8 @@ extern f32 D_8025A0A4;
 extern func_8024EF6C_Vec D_80254AD0;
 extern void func_8024F24C();
 
+extern s32 func_800178E8(void);
+extern void func_80017990(s32);
 void func_8024F188(func_8024F188_StructArg *arg0, void ** volatile arg1, void **arg2) {
     s32 id = arg0->unk5C;
     if (func_80010550(arg1, id, arg2) != 0 && func_800178E8() != 0) {

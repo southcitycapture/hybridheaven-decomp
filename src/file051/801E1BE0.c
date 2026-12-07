@@ -7,14 +7,14 @@ extern f32 D_801E7150;
 extern f32 D_801E72F4;
 extern f32 D_801E72F8;
 extern f32 D_801E72FC;
-extern f32 D_801E77F0;
-extern f32 D_801E77F4;
-extern f32 D_801E77F8;
-extern f32 D_801E77FC;
-extern f32 D_801E7800;
-extern f32 D_801E7804;
-extern f32 D_801E7808;
-extern f32 D_801E780C;
+extern const f32 D_801E77F0;
+extern const f32 D_801E77F4;
+extern const f32 D_801E77F8;
+extern const f32 D_801E77FC;
+extern const f32 D_801E7800;
+extern const f32 D_801E7804;
+extern const f32 D_801E7808;
+extern const f32 D_801E780C;
 extern f32 D_801E7828;
 extern f32 D_801E782C;
 extern f32 D_801E7830;
@@ -130,8 +130,8 @@ extern void D_801CCF48(s32, s32);
 extern void D_8038BA70(void);
 extern void D_8038BD88(f32, f32, s32);
 extern void D_8038C158();
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_801BF628(s32 arg0, s32 *arg1);
 extern void func_801C10D8(s32, s32);
@@ -1613,7 +1613,7 @@ s32 func_801E44F4(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_80005670(void *a0, void *a1);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CEDBC(s32 a0);
 extern void func_801CEDC8(s32 a0);
 extern void func_801D367C(s32 a0);
@@ -3126,10 +3126,15 @@ s32 func_801E6D60(s32 arg0, s32 arg1) {
 
 /* C-owned readonly prefix; private loads retain scheduling. */
 
-static const unsigned char rodata_801E1BE0[] = {
-    0x3E, 0x19, 0x99, 0x9A, 0x3C, 0x75, 0xC2, 0x8F, 0xBE, 0x19, 0x99, 0x9A, 0xBC, 0x75, 0xC2, 0x8F,
-    0x3E, 0x19, 0x99, 0x9A, 0x3C, 0x75, 0xC2, 0x8F, 0x41, 0x6E, 0x66, 0x66, 0xC2, 0xB3, 0xCC, 0xCD,
-};
+/* Readonly objects, formerly frozen rodata_801E1BE0. */
+static const f32 D_801E77F0__rodata[] = { 0.15000000596046448f };
+static const f32 D_801E77F4__rodata[] = { 0.014999999664723873f };
+static const f32 D_801E77F8__rodata[] = { -0.15000000596046448f };
+static const f32 D_801E77FC__rodata[] = { -0.014999999664723873f };
+static const f32 D_801E7800__rodata[] = { 0.15000000596046448f };
+static const f32 D_801E7804__rodata[] = { 0.014999999664723873f };
+static const f32 D_801E7808__rodata[] = { 14.899999618530273f };
+static const f32 D_801E780C__rodata[] = { -89.9000015258789f };
 
 
 

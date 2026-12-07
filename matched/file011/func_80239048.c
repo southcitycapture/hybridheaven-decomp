@@ -13,7 +13,7 @@ extern func_80235FF8_S *D_80240874;
 extern func_80235FF8_S *D_80240878;
 extern func_80235FF8_S *D_8024087C;
 extern void (*D_80216D10[])(void *, s32);
-extern void func_80005E44(void *, void *);
+extern void *func_80005E44(s32, void *);
 u8 func_80006214();
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_801302CC();
@@ -33,7 +33,7 @@ extern void func_802397A8();
 
 extern void func_80002364(s32, s32, s32, u8);
 extern void func_800058DC();
-extern void func_80147218(void *);
+extern s32 func_80147218(void *);
 
 
 typedef struct func_80239048_Copy {

@@ -19,7 +19,7 @@ extern s32 D_801DABB8;
 extern s32 D_801DABBC;
 extern s32 D_801E0C38;
 extern s32 func_801BF968();
-extern s32 func_801C0DE4(s32);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern s8 D_801E0BD0[][16];
 extern s8 D_801E0BD1[][16];
 extern s8 D_801E0BD2[][16];
@@ -28,7 +28,7 @@ extern u8 D_801BBBF0[];
 extern u8 D_801DAB88[];
 extern u8 D_801E0CF8[];
 extern void func_800058DC(s32, void *);
-extern void func_801BF6C4(s32);
+extern s32 func_801BF6C4(s32);
 extern void func_801C0D04(s32, s32);
 extern void func_801C0EB0();
 extern void func_801CCD60();
@@ -38,9 +38,9 @@ extern void func_801CCE50(u8 arg0, u8 arg1, u8 arg2);
 extern void func_801CCF48();
 extern void func_801CD71C();
 #define func_801CD804 func_801CD804__decl
-extern void func_801CD804();
+extern s32 func_801CD804(void);
 #define func_801CD8D0 func_801CD8D0__decl
-extern void func_801CD8D0();
+extern s32 func_801CD8D0(void);
 
 #define func_801CCD60 func_801CCD60__func_801CCD20
 
@@ -68,7 +68,7 @@ void func_801CCD60(s32 arg0, s32 arg1) {
 #undef func_801CCDAC
 
 
-extern void func_801BF850(void *a, s32 b, void *c);
+extern s32 func_801BF850(void (**)(), s32, void *);
 
 void func_801CCDAC(s32 arg0, s32 arg1) {
     D_801DABB8 = arg0;
@@ -230,8 +230,8 @@ typedef struct func_801CD8D0_StructGfx {
 extern func_801CD8D0_StructGfx *D_801DAB80;
 extern func_801CD8D0_StructGfx D_801DD3B0[];
 #undef func_801CD8D0
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern u8 D_801DAB28[];
 extern u8 D_801DABA8[];
 typedef struct func_801CCF48_S { u8 pad[0x30]; struct func_801CCF48_S *p30; } func_801CCF48_S;
@@ -286,11 +286,25 @@ void func_801CD074(s32 arg0) {
 }
 #undef func_801C0D04
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801CCD20/D_801DD310.s")
+/* Readonly objects, formerly D_801DD310.s D_801DD330.s D_801DD3B0.s. */
+/* two parameter tables no instruction reads, the unit's diagnostics, and the display-list words func_801CCF48
+   and func_801CD8D0 copy (G_MOVEWORD 0xDB02, offsets 0x18..0xA8) */
+const s32 D_801DD310[8] = { 0, 1, 1, 1, 0, 0x5A, -1, 0 };
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801CCD20/D_801DD330.s")
+const s32 D_801DD330[14] = { 0, 1, 1, 1, 0, 0x1E, 0, 1, 1, 1, 0, 0x5A, -1, 0 };
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801CCD20/D_801DD3B0.s")
+const u8 D_801DD368[0x48] =
+    "HRCMESH heapObj= %d, heapTex= %d.\n\000\000"
+    "FREE HRCMESH MODELS.\n\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000";
+
+const struct { u32 w0; u32 w1; } D_801DD3B0[8] = {
+    { 0xDB020000, 0x18 }, { 0xDB020000, 0x18 }, { 0xDB020000, 0x30 }, { 0xDB020000, 0x48 },
+    { 0xDB020000, 0x60 }, { 0xDB020000, 0x78 }, { 0xDB020000, 0x90 }, { 0xDB020000, 0xA8 },
+};
+/* end readonly objects */
 
 
 

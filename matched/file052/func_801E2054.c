@@ -33,8 +33,8 @@ typedef struct func_801E2054_StructNode {
 typedef struct func_801E2054_StructRoot {
     func_801E2054_StructNode *nodes[10];
 } func_801E2054_StructRoot;
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012CF8C(s32, void *, s32, s32);
 extern s32 func_8038D8B8[];

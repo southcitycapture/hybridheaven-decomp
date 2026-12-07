@@ -1,7 +1,7 @@
 #include "common.h"
 extern u16 D_8038A8F8;
 extern void func_800058DC(void *, void *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 struct func_80378034_Sub {
     u8 pad[0x2C];
     u16 unk2C;
@@ -29,8 +29,8 @@ struct func_80378190_Ctx {
 };
 void func_80378190(struct func_80378190_Ctx *arg0, void **arg1);
 
-extern s32 func_80377FC4(void *, s32, s32, s8 *);
-extern void func_8012D814(void *, s32, s32, s32, s32);
+extern s32 func_80377FC4(s32, u16, volatile u16);
+extern void func_8012D814(s32, s32, s32, f32, s32);
 extern void func_801CD924(u8, u8, u8, f32);
 
 struct func_80378064_Struct_Sub {

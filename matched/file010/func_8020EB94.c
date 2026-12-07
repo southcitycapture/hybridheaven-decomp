@@ -44,7 +44,7 @@ extern void func_801FD260(s32, void *);
 extern s16 func_801FD3EC(s16, s16, s16);
 extern s32 func_801FD4F4(s16, s16, s32);
 extern s32 func_801FD68C(func_8020FB98_Struct *);
-extern void func_801FDB3C(s32);
+extern s32 func_801FDB3C(s32);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 
 extern s16 func_801FD284(s16, s16, f32);

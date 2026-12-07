@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_80258FE0[];
-extern s32 func_800062F8(void *, s32);
+extern void func_800062F8(void *, s32);
 extern s32 func_8012C6B4(s32);
 s32 func_80245010(s32 arg0);
 typedef struct func_802474E4_StructNode {

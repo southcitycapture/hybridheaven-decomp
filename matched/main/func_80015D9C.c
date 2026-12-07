@@ -7,6 +7,8 @@ extern s32 D_8008DC94;
 extern s32 D_8008DC98;
 
 /* GGA: picDecodeDirect */
+extern s32 func_800162EC(void);
+extern s32 func_80016CE4(void);
 void func_80015D9C(func_80015D9C_Struct *arg0) {
     u32 var_s2;
     s32 var_s4;

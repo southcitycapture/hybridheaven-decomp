@@ -36,8 +36,8 @@ typedef struct func_8024CA74_Struct {
     u8 pad98[0xE];
     u16 unkA6;
 } func_8024CA74_Struct;
-extern void func_80006214(void *);
-extern void func_8013A334(f32 *, void *, s32, u8);
+extern s32 func_80006214(void *);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern u8 D_8008DA88[];

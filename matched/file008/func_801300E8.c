@@ -17,7 +17,7 @@ typedef struct func_801300E8_Struct {
 } func_801300E8_Struct;
 #define G ((func_801300E8_Struct *)D_801BBBF0)
 
-extern void func_801518D4(s32, u8, s32);
+extern s32 func_801518D4(u8, u8, s32);
 
 void func_801300E8(void) {
     s32 v;

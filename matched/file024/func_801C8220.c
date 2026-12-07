@@ -11,7 +11,7 @@ typedef struct func_801C8220_StructCopy {
     u16 data[57];
 } func_801C8220_StructCopy;
 extern s32 func_80126A0C(void *, u16, s32);
-extern void func_8013B268(void *, u16, s32, u8, void (*)(), s32);
+extern void *func_8013B268(void *, u16, u8, u8, void *, u16);
 extern u16 func_80152980(u8, u8);
 extern u16 **D_80171CEC[];
 extern u16 D_801CD0C0[];

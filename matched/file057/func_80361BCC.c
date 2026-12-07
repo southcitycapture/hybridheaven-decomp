@@ -76,7 +76,7 @@ void func_803622EC(func_80363340_StructActor *obj, s32 arg1);
 extern void func_80364D2C();
 
 extern s32 func_8012C6B4();
-extern s32 D_80367288(void *, s32, s32);
+extern void D_80367288(s32, s32, u8);
 extern void D_800112B0(s32, void *);
 extern void D_8013AE20(void *,s32,s32);
 extern s8 D_80360588(s32,s32);
@@ -86,7 +86,7 @@ extern u8 D_801BC3D8[];
 extern void func_803673B4(void *,s32,s32);
 extern void func_80374F04(void *,f32);
 extern s32 func_801DB480(void *,s32,f32,u8);
-extern void func_802254F8(void *,s32,u8);
+extern s32 func_802254F8(s32, u16, u8);
 
 typedef struct func_80361BCC_StructVal {
     s32 unk0; u16 unk4,unk6; f32 unk8;

@@ -52,8 +52,18 @@ for f in ("undefined_syms_auto.txt", "undefined_funcs_auto.txt"):
 missing = sorted((ref - defined - known) | local_missing)
 os.makedirs("build", exist_ok=True)
 with open("build/extern_syms.ld", "w") as o:
+    # A second name for an address an object already defines under another prefix (D_800058DC for func_800058DC,
+    # B_801BBBF0 for D_801BBBF0) is that symbol, for the same reason as the aliases below.
+    same_addr = {}
+    for d in sorted(defined):
+        if name_re.fullmatch(d): same_addr.setdefault(d[-8:], d)
     for n in missing:
-        o.write("%s = 0x%s;\n" % (n, n[-8:]))
+        twin = same_addr.get(n[-8:]) if not n.startswith(".L") else None
+        o.write("%s = %s;\n" % (n, twin) if twin else "%s = 0x%s;\n" % (n, n[-8:]))
+    # A private alias names its base symbol, not a number, whenever the link can resolve the base (an object defines
+    # it, or one of the address lists above does): the alias then follows the symbol if it ever moves (12-07,
+    # tools/hh/shift_check.py: aliases were 5 of every 6 address-pinned references into main). Same address today.
+    resolvable = defined | known | set(missing)
     for base, alias in sorted(aliases):
-        o.write("%s = 0x%s;\n" % (alias, base[-8:]))
+        o.write("%s = %s;\n" % (alias, base) if base in resolvable else "%s = 0x%s;\n" % (alias, base[-8:]))
 print("defined %d cross-overlay symbols, %d private aliases" % (len(missing), len(aliases)))

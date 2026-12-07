@@ -11,6 +11,7 @@ extern s32 func_80126944(void);
 extern s32 func_8012C97C(s32, s32);
 extern void func_80257E48();
 
+extern s32 func_80133A24(s32);
 void func_80257DA0(func_80257DA0_Struct *arg0, s32 arg1) {
     if (func_80126944() == 1) {
         arg0->unk74 = func_8012C97C(0x302, 3);

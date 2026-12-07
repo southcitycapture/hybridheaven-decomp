@@ -40,7 +40,7 @@ struct func_80221720_Actor {
     s32 unk5C;
 };
 void func_80222370(s32 arg0, s32 arg1);
-extern void func_80225664(struct func_8021E52C_Struct *, s32, s32);
+extern void *func_80225664(void *, s32, s32);
 
 
 struct func_80221FF0_Tbl {

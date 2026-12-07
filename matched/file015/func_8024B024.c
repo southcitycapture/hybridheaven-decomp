@@ -3,6 +3,7 @@
 
 extern void func_80005700(void *);
 
+extern u16 func_80010550(u32 **, void *);
 void func_8024B024(struct func_8024B024_Struct *arg0, s32 arg1) {
     s32 value;
 

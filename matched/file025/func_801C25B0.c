@@ -6,6 +6,7 @@ typedef struct func_801C25B0_Struct {
     s32 unk8;
 } func_801C25B0_Struct;
 
+extern s32 func_801C288C(s32);
 s32 func_801C25B0(func_801C25B0_Struct *arg0) {
     s32 var_v0;
 

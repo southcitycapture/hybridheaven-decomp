@@ -28,7 +28,7 @@ typedef struct func_80146178_Global {
 extern func_80146178_Global D_80181A84;
 extern s32 func_80146088();
 
-void func_80146178(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11) {
+s32 func_80146178(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11) {
     func_80146178_Struct sp1C;
 
     sp1C.unk0 = arg3;
@@ -42,5 +42,5 @@ void func_80146178(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u
     sp1C.unkC = arg7 & 2;
     sp1C.unkE = 0;
     D_80181A84.unkC = &sp1C;
-    func_80146088(arg1, &D_80181A84, arg2, arg4);
+    return func_80146088(arg1, &D_80181A84, arg2, arg4);
 }

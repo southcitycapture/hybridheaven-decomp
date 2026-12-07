@@ -8,7 +8,7 @@ extern s32 D_801DB684;
 extern s32 D_801DB688;
 extern void func_801D4D48();
 s32 func_801CC654(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8013B570(s32, s32, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 
 void func_801D4C90(s32 arg0, s32 arg1) {
     D_801DB640 = arg0;

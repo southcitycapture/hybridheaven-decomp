@@ -6,7 +6,7 @@ float func_8001EB64(short);
 
 extern u8 D_801904E8[];
 extern void func_80005700(s32);
-extern void func_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 typedef struct func_8014FF14_Struct {
     u8 pad0[0x1E8];

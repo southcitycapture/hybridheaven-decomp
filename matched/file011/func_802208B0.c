@@ -22,7 +22,7 @@ struct func_8021F9C8_Struct {
 extern struct func_8021F9C8_Struct D_801BC03C;
 extern struct func_8021F9C8_Struct D_801BC3D8;
 extern void func_800058DC(s32 arg0, void *arg1);
-extern void func_80011258();
+extern s32 func_80011258(s32 *, u16 *);
 extern void func_800113D0();
 struct func_80221070_StructM {
     u8 pad0[0x12];

@@ -45,7 +45,7 @@ extern s32 func_801518D4();
 extern s32 func_80130264();
 extern s32 func_80130290();
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8012FE50();
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern u8 D_802525DC[];
 extern f32 D_802526A8;
 extern f32 D_802526AC;

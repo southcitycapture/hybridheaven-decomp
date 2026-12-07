@@ -19,7 +19,7 @@ typedef struct func_803794DC_StructG {
 } func_803794DC_StructG;
 
 extern s32 func_80126A0C(s32, s32, s32);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern func_803794DC_StructA *func_801494A4(s32, u8, s32, s32, f32, s32);
 extern void func_80149580(s32, void *, u8);
 extern s32 func_80005670(s32, void *);

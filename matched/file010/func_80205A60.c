@@ -11,7 +11,7 @@ struct func_80205A60_Inner { u8 pad[0x10]; u32 unk10; };
 struct func_80205A60_Obj { u8 pad[0x38]; struct func_80205A60_Inner *unk38; u16 unk3C; };
 extern f32 func_8001EAD0(s16);
 extern u8 D_802179D8[];
-extern void func_801FC830(f32, f32, s32, f32, s32);
+extern void func_801FC830(f32, f32, f32, f32, u16);
 
 void func_80205A60(struct func_80205A60_Obj *arg0, struct func_80205A60_Mid **arg1) {
     u8 sp2F;

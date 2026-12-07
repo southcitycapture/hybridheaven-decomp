@@ -1,6 +1,6 @@
 #include "common.h"
 extern void func_8012D844(void *, s32, s32);
-extern u64 func_801C0B2C(void);
+extern void func_801C0B2C(void);
 extern f64 func_80034C24();
 u8 func_801D63E0_bss_prefix[8];
 u64 D_801E1708;

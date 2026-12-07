@@ -8,8 +8,8 @@ struct func_802070F4_Local {
 extern struct func_802070F4_Local D_80164F40;
 extern u8 D_8017AF90[];
 extern u8 D_801BBBF0[];
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012C97C(s32, s32);
 
@@ -82,7 +82,6 @@ void func_80207B80(func_80207B80_Struct *arg0, func_80207B80_StructO *arg1)
   arg1->unk4->unk30->unk12 = arg0->unkA2;
   arg1->unk4->unk30->unk14 = 0;
   arg1->unk4->unk30->unk18 = 0.01f;
-  do {} while (0);
   arg1->unk4->unk30->unk1C = 0.01f;
   arg1->unk4->unk30->unk20 = 0.01f;
   arg1->unk4->unk30->unk4C = D_801BBBF0[0xF32];

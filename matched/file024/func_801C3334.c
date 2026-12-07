@@ -8,9 +8,9 @@ typedef struct func_801C3334_StructInner {
     s16 unk28;
 } func_801C3334_StructInner;
 
-extern void func_80116E80(s32);
-extern void func_80146178(s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80006214(s32);
+extern s32 func_80116E80(u16);
+extern s32 func_80146178(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
+extern s32 func_80006214(void *);
 
 void func_801C3334(s32 arg0, func_801C3334_StructInner **arg1) {
     u8 sp3F;

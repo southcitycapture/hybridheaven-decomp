@@ -5,7 +5,7 @@ struct func_8024DF34_Struct {
     u16 unk90;
 };
 
-extern void func_8015115C(s32, void *);
+extern s32 func_8015115C(void *, void *);
 extern void func_8024DFA4();
 extern u8 D_802545D4[];
 extern u8 D_8025422C[];

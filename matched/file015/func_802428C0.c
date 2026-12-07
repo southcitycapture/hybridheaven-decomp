@@ -13,7 +13,7 @@ typedef struct func_802428C0_Arg {
     u8 pad0[0x90];
     u16 unk90;
 } func_802428C0_Arg;
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern f32 D_802585EC, D_802585F0, D_802585F4, D_802585F8, D_802585FC;
 extern u8 D_80258450[];
 extern u8 D_80252164[];

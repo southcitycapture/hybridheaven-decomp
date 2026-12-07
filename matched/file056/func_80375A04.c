@@ -33,7 +33,7 @@ typedef struct func_80375A04_Glob {
 extern func_80375A04_Glob D_801BBBF0__func_80375A04;
 #define func_80375A04_GG D_801BBBF0__func_80375A04
 #define func_80375A04_GC ((func_80375A04_Glob *)D_801BBBF0)
-extern s32 func_8001EF38(f32, f32, void *);
+extern s16 func_8001EF38(f32, f32);
 extern s32 D_8012A630(void *, f32, void *, s16);
 
 s32 func_80375A04(void *arg0) {

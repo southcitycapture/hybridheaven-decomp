@@ -8,9 +8,9 @@ struct func_80246B38_StructA {
     struct func_80246B38_StructB *unk2C;
 };
 extern struct func_80246B38_StructA *D_801BBCD8;
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80010550();
-extern s32 func_80011198(s32, s32);
+extern void func_80011198(void *, void *);
 extern void func_80020718(s32);
 extern void func_801339D0(s32);
 extern s32 func_80133A24(s32);

@@ -3,7 +3,7 @@ extern u8 D_801BBBF0[];
 #define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
 extern void func_800058DC(void *, void *);
 extern s32 func_800178E8(void);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct func_80250110_Struct {
     u8 pad[0x5C];
     s32 unk5C;

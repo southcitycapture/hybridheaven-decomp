@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8013A334(f32 *, s32, void *, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_801F3C90();
 extern u8 func_801F9318[];
 

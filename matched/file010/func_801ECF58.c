@@ -5,13 +5,13 @@ typedef struct func_801EFD14_Table {
     s32 unk8;
 } func_801EFD14_Table;
 extern func_801EFD14_Table D_80216B90;
-extern void func_80011140(s32, void *, func_801EFD14_Table, s32);
+extern u16 func_80011140(s32, s32, func_801EFD14_Table, s32);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
+extern void func_8013A28C(s32, s32, s32, s32);
 typedef struct func_801E74DC_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;

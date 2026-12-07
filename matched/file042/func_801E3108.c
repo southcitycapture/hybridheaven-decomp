@@ -25,7 +25,7 @@ typedef struct func_801E3474_Global {
     func_801E3474_Struct0 *unk24;
 } func_801E3474_Global;
 
-extern void func_80005670(void *a0, void *a1);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CEDBC(s32 a0);
 extern void func_801CEDC8(s32 a0);
 extern void func_801CC530(void);

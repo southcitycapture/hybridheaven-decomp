@@ -27,7 +27,7 @@ typedef struct func_80242638_StructArg {
 extern func_80242638_StructNode *D_801BBCD0;
 extern s16 func_801FD284(s16, s32, f32);
 extern void func_80020718(s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
 void func_80242638(func_80242638_StructArg *arg0, s32 arg1) {
     s32 count;

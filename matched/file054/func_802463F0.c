@@ -23,7 +23,7 @@ struct func_802463F0_StructO {
 struct func_802463F0_StructL { func_802408F0_V v; s32 w; };
 extern u8 D_80246990[];
 void func_80246598(void *arg0, s32 arg1);
-extern s32 func_8012D918(void *, s32, s16, s32, s32);
+extern void func_8012D918(void *, u16, s32, u8, u8);
 
 void func_802463F0(struct func_802463F0_StructO *arg0, struct func_802463F0_StructN **arg1) {
     s32 l[4];

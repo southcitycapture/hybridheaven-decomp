@@ -15,7 +15,7 @@ extern void D_8037F448();
 #define PAD (*(u16 *)&D_801BBC8E[0xA])
 void func_8037FAF4(struct func_8037FAF4_Struct *arg0, s32 arg1) {
     struct func_8037FAF4_Pair sp48;
-    extern void func_8001B204();
+    extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
     extern void func_800058DC();
 
     sp48 = D_80389794;

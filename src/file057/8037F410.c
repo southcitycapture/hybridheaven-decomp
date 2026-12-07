@@ -70,7 +70,7 @@ extern u8 D_8038BC90[];
 extern u8 D_8038BCB4[];
 typedef struct { s32 *p; u8 pad[0x18]; } func_8037F5F0_Struct;
 extern func_8037F5F0_Struct D_801842A0[];
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern void func_80002364();
 extern void func_801460C8();
 extern void func_800058DC(s32, void *);
@@ -80,7 +80,7 @@ void func_8037F8C4(struct func_8037F8C4_Struct *arg0, s32 *arg1);
 void func_8037F5F0(struct func_8037F8C4_Struct *arg0, s32 arg1) {
     s8 sp6F;
     u8 i;
-    extern void func_8001B204();
+    extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 
     sp6F = 0;
     func_801460C8(arg0, &sp6F, 0x3C, 0x54, 0xCE, 0x10, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
@@ -118,7 +118,7 @@ void func_8037FEE4(struct func_8037FEE4_Struct *arg0, s32 arg1);
 void func_8037F8C4(struct func_8037F8C4_Struct *arg0, s32 *arg1) {
     s8 sp67;
     s32 a, b, c, d;
-    extern void func_8001B204();
+    extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 
     sp67 = 0;
     if (*(u16 *)(D_801BBC8E + 0xA) & 0x200) {
@@ -166,7 +166,7 @@ extern void D_8037F448();
 #define PAD (*(u16 *)&D_801BBC8E[0xA])
 void func_8037FAF4(struct func_8037FAF4_Struct *arg0, s32 arg1) {
     struct func_8037FAF4_Pair sp48;
-    extern void func_8001B204();
+    extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
     extern void func_800058DC();
 
     sp48 = D_80389794;
@@ -215,7 +215,7 @@ struct func_8037FEE4_Struct {
 
 extern void func_800023A8(s32);
 extern void func_80005700(void *);
-extern void func_8001B204(s32, s32, s32, void *);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_8038BD78[];
 extern u8 D_8038BD7C[];
 extern u8 D_8038BD80[];

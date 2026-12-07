@@ -18,8 +18,8 @@ typedef struct func_801E33BC_Struct1 {
     func_801E33BC_Struct2 *unk30;
 } func_801E33BC_Struct1;
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012CF8C(s32, void *, s32, s32);
 extern u8 D_8038D830[];

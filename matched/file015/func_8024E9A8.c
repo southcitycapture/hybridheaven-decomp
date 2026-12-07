@@ -4,7 +4,7 @@ struct func_8024EACC_Glob;
 struct func_8024EACC_Obj;
 extern struct func_8024EACC_Glob D_801BBBF0;
 extern void func_800058DC(void *, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void func_8024EACC(struct func_8024EACC_Obj *arg0, s32 arg1);
 
 struct func_8024E9A8_StructA {

@@ -8,7 +8,7 @@ extern void func_801C4058(void *, s32, s32, s32);
 extern void func_80133980(s32);
 extern s32 func_801516CC(s32);
 extern void func_8024CF18(s32, s32);
-extern void func_8015115C(s32, void *);
+extern s32 func_8015115C(void *, void *);
 extern s32 D_8025DE10;
 extern u8 D_802594B4[];
 extern u8 func_802526DC[];

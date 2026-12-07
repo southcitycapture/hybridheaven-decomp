@@ -28,9 +28,9 @@ typedef struct func_802409B4_Globals {
 } func_802409B4_Globals;
 #define G ((func_802409B4_Globals *)&D_801BBBF0)
 extern void func_8001F74C();
-extern void func_8012E5B0(void);
-extern void func_8012E6BC(void);
-extern void func_8013B570(void *, u16, s32, s32, void *);
+extern void func_8012E5B0(void *, s32);
+extern void func_8012E6BC(void *, s32);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_80203830(s32, void *);
 void func_80241CA0(s32 arg0, s32 arg1);
 

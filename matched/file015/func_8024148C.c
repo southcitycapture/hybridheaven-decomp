@@ -16,7 +16,7 @@ extern void func_800179B0(void *);
 extern void func_800058DC(void *, void *);
 
 extern u8 D_80252014[];
-extern void func_80241214(void);
+extern void func_80241214(s32, s32);
 
 typedef struct func_8024148C_StructInner {
     u8 pad0[0xC];

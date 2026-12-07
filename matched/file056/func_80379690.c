@@ -22,12 +22,12 @@ typedef struct func_803794DC_StructA {
 extern func_803794DC_StructA *D_8038A910;
 extern s32 D_8038A900;
 #define OBJ ((func_803794DC_StructA *)D_8038A900)
-extern s32 func_80005700(s32);
+extern void func_80005700(void *);
 
 extern void func_80006088(s32);
 extern void func_8001B204(s32, s32, s32, void *);
-extern void func_801170DC(s32);
-extern void func_80126E88(s32);
+extern s32 func_801170DC(u16);
+extern s32 func_80126E88(s32);
 extern void func_80149684();
 
 
@@ -65,7 +65,7 @@ typedef struct func_80379690_CamB {
     s32 unk2C;
 } func_80379690_CamB;
 
-extern void D_80130E34(s32, s32, f32, s32, f32 *, f32 *);
+extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern u8 D_80379690[];
 #define OBJ ((func_80379690_StructA *)D_8038A910)
 #define GB ((u8 *)&D_801BBBF0)

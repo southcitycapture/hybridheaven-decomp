@@ -14,7 +14,7 @@ struct func_802466A4_Vec {
     s32 z;
 };
 extern struct func_802466A4_Vec D_802529B8;
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80010550();
 extern void func_80020718(s32);
 extern void func_801339D0(s32);

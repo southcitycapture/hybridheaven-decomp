@@ -2,8 +2,8 @@
 struct func_803813A8_Struct16 { s32 a, b, c, d; };
 extern struct func_803813A8_Struct16 D_80164F40;
 extern u8 D_80388E98[];
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 

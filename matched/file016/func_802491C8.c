@@ -23,9 +23,9 @@ struct func_802491C8_Obj {
 };
 
 extern s32 func_801270C0(s32 arg0);
-extern void func_80126968();
+extern s32 func_80126968(void);
 extern void func_80020744(s32 arg0);
-extern void func_801268CC(s32 arg0);
+extern s32 func_801268CC(u16);
 extern void func_801C4A5C(void *arg0, s32 arg1);
 extern void func_80248D60();
 

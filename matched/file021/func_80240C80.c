@@ -16,10 +16,10 @@ struct func_80240C80_Struct {
 
 extern s32 func_80126CC0(void *, void *);
 extern void func_8001F74C();
-extern void func_8013B570(void *, u16, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_80127014();
-extern void func_8012E5B0(void);
-extern void func_8012E6BC(void);
+extern void func_8012E5B0(void *, s32);
+extern void func_8012E6BC(void *, s32);
 extern void func_80240CF8();
 
 void func_80240C80(void *arg0, s32 arg1) {

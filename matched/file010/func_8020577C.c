@@ -15,8 +15,8 @@ struct func_8020577C_Obj {
 extern s32 func_80126CC0(void *, void *);
 struct func_8020577C_V { s32 a, b, c, d; };
 extern void func_80126EAC();
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012C97C(s32, s32);
 extern struct func_8020577C_V D_80164F40;

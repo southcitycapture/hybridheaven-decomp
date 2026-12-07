@@ -2,7 +2,7 @@
 
 
 extern void func_80005444(s32, s32, s32, s32, s32);
-extern void func_80005624(void *);
+extern s32 func_80005624(s32);
 extern void func_80016DF0(void);
 extern void func_8001F204(void *, s32);
 extern void func_80020744(s32);
@@ -20,7 +20,7 @@ void func_80107A50(s32 arg0, s32 arg1) {
 
 
 extern void func_80002364(s32, s32, s32, s32);
-extern void func_80005670(void *, void *);
+extern void *func_80005670(void *, s32 *);
 extern void func_800058DC(void *, void *);
 extern void func_80107B60();
 extern u8 D_80044090[];
@@ -107,7 +107,7 @@ extern u8 D_801857F8[];
 extern s32 func_80002BE0(s32);
 extern void func_800035C4(s32, void *);
 extern void func_80017990(void *);
-extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_8001A804(u8, u8 *, ...);
 extern s32 func_8001B204(u8, s16, s16, void *, ...);
 #define U(x) (*(u8 *)&(x))
 #define CLEAR_ROWS(msg) for (i = 0; i != 16; i++) func_8001B204(i + 4, 0, 0, msg)
@@ -267,7 +267,7 @@ void func_801081F8(s32 arg0, s32 arg1) {
 
 
 extern void func_800023A8(s32 arg0);
-extern s32 func_800057DC(s32, void *);
+extern void func_800057DC(void *, s32);
 extern void D_80162FC0(void);
 
 void func_80108244(s32 arg0, s32 arg1) {

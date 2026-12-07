@@ -35,7 +35,7 @@ typedef struct func_802461B8_Struct {
     f32 unk9C;
 } func_802461B8_Struct;
 
-extern s32 func_8012D918(void *, s32, s16, s32, s32);
+extern void func_8012D918(void *, u16, s32, u8, u8);
 extern u8 D_80246990[];
 extern u8 func_80246360[];
 

@@ -1,6 +1,6 @@
 #include "common.h"
 extern void func_800208C4(s32);
-extern void func_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void func_801C2F0C(s32, s16 *);
 typedef struct func_80248190_StructB {
     u8 pad0[4];

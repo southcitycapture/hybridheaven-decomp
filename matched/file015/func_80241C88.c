@@ -24,7 +24,7 @@ typedef struct func_80241C88_StructLocal {
     u8 pad2[0xA];
 } func_80241C88_StructLocal;
 
-extern void func_80241D4C(void);
+extern void func_80241D4C(void *, s32);
 
 void func_80241C88(func_80241C88_StructArg *arg0, func_80241C88_StructNode **arg1) {
     u8 temp_v1;

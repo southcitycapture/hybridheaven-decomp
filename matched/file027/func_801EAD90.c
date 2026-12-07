@@ -38,8 +38,8 @@ typedef struct func_801EAD90_Struct3 {
     u8 unk4B;
 } func_801EAD90_Struct3;
 #define OBJ(i) ((func_801EAD90_Struct3 *)((func_801E390C_Struct2 **)D_8038D8D0)[i]->unk30)
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_801C2FE0(func_801E390C_Struct2 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, void *, s32);
 s32 func_801EAD90(s32 arg0, s32 arg1) {

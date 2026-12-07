@@ -1,1 +1,3 @@
-func_8036EA3C file057
+func_801306D0 file008
+func_801460C8 file008
+func_80002A94 main

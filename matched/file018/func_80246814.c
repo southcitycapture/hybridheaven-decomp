@@ -10,7 +10,7 @@ s32 func_80244CEC(func_80244CEC_StructObj *arg0);
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550();
 extern void func_80020744(s32);
-extern void func_8012A7F4(void *, f32, f32, s32);
+extern s32 func_8012A7F4(void *, f32, f32, s16);
 extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
 extern void func_801300B0(f32, s32, s32, f32, f32);
 void func_80246814();
@@ -50,7 +50,7 @@ extern func_80246E60_StructGlobal D_80258F54;
 extern u8 D_8025C6FB;
 extern s8 D_8025C6F9;
 extern u8 D_8025C6F4[];
-extern void func_801268F4(s32);
+extern s32 func_801268F4(s32);
 
 void func_80246814(arg0, arg1)
     func_80246814_Struct *arg0;

@@ -14,7 +14,7 @@ struct func_801C8A94_Node {
 };
 struct func_801C8BC0_Node;
 void func_801C8BC0(s32 arg0, struct func_801C8BC0_Node **arg1);
-extern void func_80005E44(void *, void *);
+extern void *func_80005E44(s32, void *);
 extern void func_8012C89C(void *, s32, u16, u16);
 extern u16 D_801E0BE4[];
 extern u16 D_801E0C24[];

@@ -12,7 +12,7 @@ f32 D_801E14C8[3];
 
 #define func_801D33A4 func_801D33A4__func_801D3300
 
-extern void func_8013B570(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 D_801DB374;
 extern s32 D_801DB378;
 extern s32 D_801DB37C;
@@ -148,7 +148,7 @@ void func_801D367C(s32 arg0) {
 
 #define func_80006214 func_80006214__func_801D3688
 
-void func_80006214(s32 arg0);
+extern s32 func_80006214(void *);
 void func_801C3370(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 
 void func_801D3688(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
@@ -255,7 +255,10 @@ void func_801D3788(f32 arg0, f32 arg1, f32 arg2)
 }
 #undef D_8008DA88
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801D3300/D_801DD4D0.s")
+/* Readonly diagnostics, formerly D_801DD4D0.s. */
+const u8 D_801DD4D0[0x48] =
+    "MASTER %f,\t%f,\t%f\n\000\000"
+    "\tCA_TO_RXYZ PASSES ILLEGAL CONDISIONAL STATE!!!\n\000\000\000";
 
 #undef D_801E14A0
 #define D_8008DA88 D_8008DA88__func_801D38B4
@@ -509,7 +512,7 @@ void func_801D4008(s32 arg0) {
     D_801DB400 = 0.0149999997f;
 }
 
-extern void D_801D4008(s32, s32);
+extern void D_801D4008(s32);
 
 struct func_801D4068_Struct2 { u8 pad[0x2C]; f32 unk2C_; };
 struct func_801D4068_Struct1 { u8 pad[0x24]; struct func_801D4068_Struct2 *unk24; };

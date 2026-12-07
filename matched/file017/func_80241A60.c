@@ -7,6 +7,7 @@ extern f32 D_8025DDA8;
 extern void func_80241BC4();
 extern void func_80241C34();
 
+extern s32 func_80133A24(s32);
 void func_80241A60(void *arg0, s32 arg1) {
     D_8025DDA0 = 0.0f;
     D_8025DDA4 = D_8025C6B8;

@@ -11,7 +11,7 @@ struct func_8024D2A4_Top {
 };
 extern struct func_8024D2A4_Top D_801BBBF0;
 extern void func_800058DC(void *, void *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80133980(s32);
 void func_8024D564(void *arg0, void *arg1);
 

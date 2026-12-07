@@ -1,4 +1,13 @@
 #include "common.h"
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+extern s32 D_80000000;
+extern void func_8022B350();
+extern void func_8022B394();
+extern void func_8022B4A4();
+extern void func_8038CFC0();
+extern void func_8038D6E8();
+u32 D_8038D9B0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D6E8, (u32)func_8022B4A4, 0, 0 };
+/* hh-data-storage end */
 
 extern s32 D_801BBCCC;
 extern s32 func_8022B640(s32);
@@ -106,9 +115,9 @@ extern s32 func_80229260();
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-extern u8 D_801CBBF0[];
+extern u8 D_801BBBF0__func_8038CFF4[];
 
-#define GLOB ((func_8038CFF4_StructG *)(D_801CBBF0 - 0x10000))
+#define GLOB ((func_8038CFF4_StructG *)D_801BBBF0__func_8038CFF4)
 
 #undef GLOB
 #define func_8038CFF4_StructE func_8038CFF4_StructE__func_8038CFF4
@@ -196,7 +205,7 @@ typedef struct func_8038CFF4_StructV {
 } func_8038CFF4_StructV;
 
 
-#define GLOB ((func_8038CFF4_StructG *)(D_801CBBF0 - 0x10000))
+#define GLOB ((func_8038CFF4_StructG *)D_801BBBF0__func_8038CFF4)
 
 void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
     s16 sp4E;
@@ -306,7 +315,7 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
 #undef func_8038CFF4_StructQ
 #undef func_8038CFF4_StructV
 #undef func_8038CFF4_StructW
-#define GLOB ((func_8038CFF4_StructG *)(D_801CBBF0 - 0x10000))
+#define GLOB ((func_8038CFF4_StructG *)D_801BBBF0__func_8038CFF4)
 #undef GLOB
 
 
@@ -461,7 +470,7 @@ extern s32 func_8038D618();
 #define func_8038D770_Struct func_8038D770_Struct__func_8038D770_fdb68b00
 #define func_8038D770_StructB func_8038D770_StructB__func_8038D770_fdb68b00
 #define func_8038D770_StructC func_8038D770_StructC__func_8038D770_fdb68b00
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 
 
 typedef struct func_8038D770_Struct {
@@ -624,3 +633,8 @@ void func_8038D900(struct func_8038D900_StructA *arg0, struct func_8038D900_Stru
   return;
 }
 
+
+/* Readonly diagnostics, formerly D_8038D9E0.s. */
+const u8 D_8038D9E0[0x54] =
+    "\243\303\243\320\243\325(\307\330\263\321\303\313:\304\276\316\251\267\277)\244\316\260\334\306\260\244\313\244\317\244\244\244\352\244\336\244\271 by kohira\n\000\000"
+    "\243\303\243\320\243\325(\307\330\263\321\303\313)\244\316\271\266\267\342\273\327\271\315\263\253\273\317\n\000\000";

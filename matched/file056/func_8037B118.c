@@ -10,6 +10,7 @@ extern void func_801DFAA4(void *, s32);
 extern void func_8013A28C(s32, func_8037B118_StructV);
 extern u16 D_8017DC42;
 
+extern s32 func_8037B9F0();
 void func_8037B118(func_8037B118_StructA *arg0, s32 arg1) {
     func_8037B118_StructP *sp24;
     func_8037B118_StructV *v;

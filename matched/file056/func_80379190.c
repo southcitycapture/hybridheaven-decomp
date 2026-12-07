@@ -14,7 +14,7 @@ typedef struct func_80379190_Arg {
 extern func_80379190_Globals D_801BBBF0;
 extern void func_8001F6FC();
 extern void func_8001F74C(s32);
-extern void func_80126E88(s32);
+extern s32 func_80126E88(s32);
 extern u8 func_801E5010[];
 extern s32 D_801BBCCC;
 

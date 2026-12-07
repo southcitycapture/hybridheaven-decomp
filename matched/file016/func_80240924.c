@@ -37,14 +37,14 @@ struct func_80240924_Self {
 
 extern s32 func_80126CC0(void *, void *);
 extern void func_800058DC(void *, void *);
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern struct func_80240924_Copy D_80164F40;
 extern s32 D_80249708[];
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 extern void func_80240A6C();
 
 void func_80240924(void *arg0, struct func_80240924_Obj **arg1) {

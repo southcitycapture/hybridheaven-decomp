@@ -1,7 +1,7 @@
 #include "common.h"
 extern void func_800058DC(void *, void *);
 extern void func_80020718(s32);
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern struct func_801F38B8_Base D_801BBBF0;
 struct func_801F38B8_Node {
     u8 pad0[0x8];

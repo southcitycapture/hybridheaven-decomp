@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void D_8001A804(u8, void *, s32, s32, s32);
+extern void D_8001A804(u8, u8 *, ...);
 extern void func_8001B194(u8, s16, s16, u8);
 extern u8 D_8018F7D4[];
 
@@ -22,7 +22,6 @@ u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
         y = 0;
     }
     D_8001A804(a0, D_8018F7D4, a1, y, n);
-    do {} while (0);
     v = 0;
     if (a2 < a3 + 2) v = a2 - a3 - 2;
     n = a4 - 1;

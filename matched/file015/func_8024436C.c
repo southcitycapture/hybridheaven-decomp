@@ -7,7 +7,7 @@ typedef struct func_80244320_Struct {
     u8 pad1[0x30];
     u16 unk90;
 } func_80244320_Struct;
-extern void func_8024443C(void);
+extern void func_8024443C(void *, s32);
 
 
 typedef struct func_8024436C_StructG { s32 w[3]; } func_8024436C_StructG;

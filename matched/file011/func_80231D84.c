@@ -33,9 +33,9 @@ struct func_80230728_Struct {
 s32 func_8022B640(u16 arg0);
 
 extern s32 func_8013D4A0(u8, s32);
-extern void func_8013D5F4(u8);
+extern s32 func_8013D5F4(u8);
 extern s32 func_8014ADB4(f32, f32, s32, s16, s32, u8, s32);
-extern void func_8014B36C(s32);
+extern s32 func_8014B36C(s32);
 extern s32 func_80379230(void *, u8);
 extern u8 D_8017DD92;
 extern u16 D_801BBC1C;

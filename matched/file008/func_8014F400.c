@@ -67,7 +67,7 @@ typedef struct func_8014F400_Struct_G {
 #define GG ((func_8014F400_Struct_G *)D_801BBBF0)
 #define TBL ((func_8014F400_Struct_Table *)D_8018294C)
 
-extern void func_80005670(void *, void *);
+extern void *func_80005670(void *, s32 *);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern u8 D_801826AC[];
 void func_8014F400(arg0)

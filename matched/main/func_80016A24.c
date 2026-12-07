@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_8004C964[];
+extern const u8 D_8004C964[];
 
 /* GGA: picParseHex */
 s32 func_80016A24(s8 *arg0) {

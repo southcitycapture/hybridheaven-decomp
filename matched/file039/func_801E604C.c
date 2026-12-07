@@ -7,7 +7,7 @@ struct func_801E77A0_D { u8 pad0[0x24]; struct func_801E77A0_E *unk24; };
 struct func_801E77A0_E { u8 pad0[0x2C]; struct func_801E77A0_F *unk2C; };
 struct func_801E77A0_F { u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; };
 
-extern void func_80005670(void *a0, void *a1);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CC530(void);
 extern void func_801D517C(s32 a0);
 extern void func_801D5188(s32 a0);

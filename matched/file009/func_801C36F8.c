@@ -30,6 +30,7 @@ typedef struct func_801C36F8_StructGlobal {
 extern void func_8012AEE0(void *, s32);
 extern s32 func_8012AE54(void *, s32, s32, f32);
 
+extern s32 func_8012A7F4();
 void func_801C36F8(func_801C36F8_StructObj *arg0, s32 arg1) {
     struct func_801C3174_Sub *sp2C;
     func_801C36F8_StructRot *temp;

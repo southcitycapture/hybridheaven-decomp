@@ -197,7 +197,7 @@ typedef struct func_801C7BA8_Struct {
 } func_801C7BA8_Struct;
 extern func_801C7BA8_Struct D_801E04E0;
 void func_801C8AB8(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3);
-extern f64 D_801DD2C0;
+extern const f64 D_801DD2C0;
 
 typedef struct func_801C7C08_Struct {
     f32 fraction;
@@ -607,7 +607,7 @@ void func_801C8284(void) {
 #define func_801C78F8 func_801C78F8__func_801C82A4
 #define func_801C89DC func_801C89DC__func_801C82A4
 f32 func_801C78F8(void);
-extern void func_801C89DC(f32, f32, f32, f32, f32, f32, s32);
+extern s32 func_801C89DC(f32, f32, f32, f32, f32, f32, s32);
 
 void func_801C82A4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
     f32 a;
@@ -995,7 +995,7 @@ extern void func_801C8D28();
 extern void func_800058DC(s32 arg0, void (*arg1)(void));
 extern s32 func_80005E44(s32, void *);
 extern void func_80005700(s32 arg0);
-void func_80006214(s32 arg0);
+extern s32 func_80006214(void *);
 extern void func_8012CF8C(void *, u8 *, s32, s32);
 
 #define P (*arg1)->unk30
@@ -3493,16 +3493,12 @@ void func_801CBFE8(func_801CBFE8_StructArg *arg0, func_801CBC50_Outer **arg1) {
 /* Readonly constants retained after the last ASM donor became C. */
 /* Readonly constants retained after the last ASM donor became C. */
 
-static const unsigned char rodata_801C78C0[] = {
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01,
-    0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x03,
-    0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x05,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x05,
-    0x41, 0x2E, 0x84, 0x80, 0x00, 0x00, 0x00, 0x00,
-};
+/* Readonly objects, formerly frozen rodata_801C78C0. The s32 tables are the scripts func_801C9E80 walks through
+   D_801DA674 (`s32 *D_801DA674[]`, file025 .data). */
+const s32 D_801DD250[10] = { 0, 1, 2, 0, 3, 3, 3, 0, 2, 5 };
+const s32 D_801DD278[10] = { 0, 1, 2, 0, 3, 3, 3, 0, 2, 5 };
+const s32 D_801DD2A0[8] = { 0, 1, 2, 0, 1, 2, 4, 5 };
+static const f64 D_801DD2C0__rodata[] = { 1000000.0 };
 /* hh-owned-pool func_801C83BC 801DD2C8 801DD2CC */
 /* hh-owned-pool func_801C851C 801DD2CC 801DD2D0 */
 /* hh-owned-pool func_801C8D28 801DD2D0 801DD2DC */

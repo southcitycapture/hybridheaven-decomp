@@ -8,6 +8,11 @@ void func_801D2A0C(struct func_801D2A0C_StructT *arg0, struct func_801D2A0C_Stru
 
 extern u8 D_801D29C4[];
 
+struct func_801D17D0_Struct {
+    u8 pad[0x24];
+    s32 unk24;
+};
+
 void func_801D29C4(struct func_801D17D0_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
         func_800058DC(arg0, (void (*)(void))func_801D2A0C);

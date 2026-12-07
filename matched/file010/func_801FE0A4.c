@@ -25,7 +25,7 @@ struct func_801FE0A4_Obj {
     u8 pad2[4];
     s16 unkB0;
 };
-extern void func_80126E88(s32);
+extern s32 func_80126E88(s32);
 extern f32 func_8001EAD0();
 extern u8 func_80126A0C();
 

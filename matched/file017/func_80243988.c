@@ -29,7 +29,7 @@ typedef struct {
     func_80243988_Sub *unk30;
 } func_80243988_Obj;
 extern void func_80005700(func_80243988_Struct *);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4(s32);
 extern f64 D_8025C778;
 extern f64 D_8025C780;

@@ -28,7 +28,7 @@ extern void func_80376CCC();
 extern u8 D_8038CD70[];
 extern void func_8023748C();
 extern void func_80237768();
-extern void func_8023B86C(void);
+extern void func_8023B86C(void *, s32);
 
 void func_80237694(func_80237694_Struct *arg0, s32 arg1) {
     func_80237694_Struct2 *temp_a2;

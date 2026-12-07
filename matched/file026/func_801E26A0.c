@@ -11,7 +11,7 @@ extern f32 D_801FBD44;
 extern u8 *D_8008DA88[];
 extern s32 func_8038D8B8[];
 
-void func_80006214(s32);
+extern s32 func_80006214(void *);
 
 s32 func_801E26A0(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x0294B4A0) != 0) {

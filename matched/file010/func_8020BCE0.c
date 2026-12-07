@@ -19,7 +19,7 @@ struct func_8020BCE0_Struct {
     u16 unkA4;
 };
 extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern u16 func_8012FF58();
 extern s32 func_80150584();
 extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);

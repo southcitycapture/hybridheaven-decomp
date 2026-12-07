@@ -2,7 +2,7 @@
 extern s32 D_801DAF00;
 extern s32 D_801E12C0;
 extern void func_8012D844(void *, s32, s32);
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 
 
 extern s32 D_801DAF30;

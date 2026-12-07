@@ -8,10 +8,10 @@ typedef struct func_80242DB4_Struct {
 
 extern void func_80005700(void *arg0);
 extern void func_80020718(s32 arg0);
-extern void func_80126968(void);
+extern s32 func_80126968(void);
 extern s32 func_80126CC0(void *arg0, void *arg1);
 extern s32 func_80133A24(s32 arg0);
-extern void func_8013B570(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_80127014();
 
 void func_80242DB4(void *arg0, s32 arg1) {

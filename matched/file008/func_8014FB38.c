@@ -95,7 +95,7 @@ typedef struct func_8014C2B0_Struct_Obj {
     func_8014C2B0_Struct_ObjSub *unk30;
 } func_8014C2B0_Struct_Obj;
 extern void (*D_80182268[])(func_8014C2B0_Struct *, func_8014C2B0_Struct_Obj **);
-extern void func_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct func_8014F400_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;

@@ -20,9 +20,9 @@ struct func_801CBE04_Node {
     struct func_801CBE04_Sub *unk2C;
 };
 
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern void func_801CBDBC(void *, void **, s32);
-extern void func_801479A8(void *);
+extern s32 func_801479A8(void *);
 extern void func_801CBD70(void);
 extern u8 D_8017B768[];
 extern u8 D_801E0CB8[];

@@ -46,9 +46,20 @@ extern void func_8037073C();
 extern void func_80370884(void *arg0, s32 arg1);
 extern void func_803709A8();
 extern void func_80372388(void *, s32);
-extern void func_80372A48();
+extern void *func_80372A48(void *, void **);
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file057/8036E960/D_8038B140.s")
+/* Readonly diagnostics, formerly D_8038B140.s. */
+const u8 D_8038B140[0x108] =
+    "ESP\316\257\244\341\245\273\245\303\245\310\n\000\000"
+    "bwp->tokushu_kind %d bwp->jfg.tokushu_on %d\n\000\000\000\000"
+    "ESP\316\257\244\341\245\273\245\303\245\310\n\000\000"
+    "ESP\316\257\244\341\262\362\275\374\n\000\000\000\000"
+    "\316\251\244\301\276\345\244\254\244\352\244\317\245\337\241\246\245\264\245\242\272\253\303\356\267\301\302\326 \300\354\315\321\244\316\306\260\272\356\244\307\244\271\n\000\000\000\000"
+    "\311\372\244\273\244\317\245\337\241\246\245\264\245\242\272\253\303\356\267\301\302\326 \300\354\315\321\244\316\306\260\272\356\244\307\244\271\n\000\000"
+    "\245\254\245\353\245\254\245\310\241\274\245\242\245\336\245\271\245\277\241\274 x:%f y:%f z:%f  pan %d\n\000\000\000\000"
+    "SD_B_ESP \302\324\265\241\n\000\000"
+    "SD_B_ESP\245\273\245\303\245\310\n";
+
 #define D_801BBBF0 D_801BBBF0__func_8036E960
 #define func_8021FE14 func_8021FE14__func_8036E960
 #define func_8036EA3C func_8036EA3C__func_8036E960
@@ -125,7 +136,7 @@ void func_8036E960(void *arg0, s32 arg1) {
 #define func_80011198 func_80011198__func_8036EA3C
 #define func_8036EA80 func_8036EA80__func_8036EA3C
 
-extern void func_80011198(void *arg0, s32 arg1, void *arg2, s32 arg3);
+extern void func_80011198(void *, void *);
 extern void func_8036EA80();
 
 #undef func_80011198
@@ -181,7 +192,7 @@ typedef struct func_8036EA80_Actor {
     u8 pad0[0x5C];
     void *unk5C;
 } func_8036EA80_Actor;
-extern void func_80225664(func_8036EA80_Vec *, void *, s32);
+extern void *func_80225664(void *, s32, s32);
 extern s32 func_80011140(s32, void *, func_8036EA80_Vec, s32);
 extern void func_8036EBB8();
 typedef struct func_8036EA80_StructD {
@@ -233,7 +244,7 @@ typedef struct func_8036EA80_StructS {
     u8 pad2[0x392 - 0x34];
     u8 unk392;
 } func_8036EA80_StructS;
-extern void func_80225664(func_8036EA80_Vec *, void *, s32);
+extern void *func_80225664(void *, s32, s32);
 extern s32 func_80011140(s32, void *, func_8036EA80_Vec, s32);
 extern void func_8036EBB8();
 
@@ -1296,7 +1307,7 @@ void func_8036FB74(arg0, arg1)
 #define func_8036FF7C_State func_8036FF7C_State__func_8036FEA4
 extern void func_800058DC();
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
-extern void func_80225664(func_8036EA80_Vec *, void *, s32);
+extern void *func_80225664(void *, s32, s32);
 void func_8036FF7C(void *arg0, s32 arg1);
 typedef struct func_8036FF7C_Anim {
     s32 id;
@@ -1322,7 +1333,7 @@ typedef struct func_8036FF7C_State {
     u8 pad375[0x392 - 0x375];
     u8 unk392;
 } func_8036FF7C_State;
-extern void func_8013A28C(s32, func_8036FF7C_Anim);
+extern void func_8013A28C(s32, s32, s32, s32);
 
 #undef func_800058DC
 #undef func_8013A28C
@@ -1347,7 +1358,7 @@ extern void func_8013A28C(s32, func_8036FF7C_Anim);
 extern void func_800058DC();
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
 extern void func_8013A28C(s32, func_8036EA80_Vec);
-extern void func_80225664(func_8036EA80_Vec *, void *, s32);
+extern void *func_80225664(void *, s32, s32);
 typedef struct func_8036FB74_StructSub { s32 w0; u16 w4; u16 w6; f32 w8; } func_8036FB74_StructSub;
 typedef union func_8036FB74_StructAnim {
     func_8036EA80_Vec vec;
@@ -1554,7 +1565,7 @@ void func_8037036C(void *arg0, s32 arg1) {
 }
 
 
-void func_80005670(s32 a, void *p);
+extern void *func_80005670(void *, s32 *);
 
 void func_803704DC(s32 a) {
     func_80005670(a, D_80387B94);
@@ -1596,7 +1607,7 @@ extern func_80370500_StructD *D_801BBCD8;
 #define func_80370500_StructC func_80370500_StructC__func_80370500_1f32ea04
 #define func_80370500_StructD func_80370500_StructD__func_80370500_1f32ea04
 #define func_80370500_StructPos func_80370500_StructPos__func_80370500_1f32ea04
-extern void func_80011258();
+extern s32 func_80011258(s32 *, u16 *);
 #define func_80011140(a, b, c, d) func_80011140()
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
 extern s32 func_80011140(s32, void *, func_8036EA80_Vec, s32);
@@ -1696,6 +1707,7 @@ typedef struct func_8037073C_StructS {
     u8 unk390;
 } func_8037073C_StructS;
 
+extern void func_80372708(void *, void *);
 void func_8037073C(arg0, arg1) void *arg0; s32 arg1; {
     func_8037073C_StructS *a;
     func_8037073C_StructS *b;

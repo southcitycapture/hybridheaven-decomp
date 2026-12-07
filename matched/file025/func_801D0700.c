@@ -6,7 +6,7 @@ struct func_801D0A74_Struct {
     u8 pad1[0x30 - 0x28];
     u8 *unk30;
 };
-extern void func_80006214(s32);
+extern s32 func_80006214(void *);
 extern struct func_801D0A74_Struct D_8008DA88;
 
 extern u8 D_80171CF0[];

@@ -28,6 +28,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void func_8022B3E0();
 
+extern s32 func_8022AB58();
 void func_8038D7D0(struct func_8038D7D0_Struct *arg0, s32 arg1) {
     struct func_8038D7D0_StructA *var_a1;
     struct func_8038D7D0_StructA *var_a2;

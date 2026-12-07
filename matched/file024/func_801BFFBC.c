@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_80164F30[];
 extern void func_800058DC(s32, void *);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern void func_8012636C(void *, s32);
 extern void func_8012C784(void *, s32, s32);
 typedef struct func_801C01AC_S2 {
@@ -48,10 +48,11 @@ typedef struct func_801BFFBC_Struct_A {
 typedef struct func_801BFFBC_Struct_B {
     func_801BFFBC_Struct_H *unk0, *unk4;
 } func_801BFFBC_Struct_B;
-extern void func_80005FAC(void *, s32, void *);
+extern void *func_80005FAC(s32, void *, void *);
 extern s32 D_80005E44(void *, void *);
 extern u8 D_8017AE98[];
 extern u8 D_8017B558[];
+extern void D_8012C784(void *, s32, s32);
 void func_801BFFBC(func_801BFFBC_Struct_A *arg0, func_801BFFBC_Struct_B *arg1) {
     f32 k;
     s32 c = 0x64;

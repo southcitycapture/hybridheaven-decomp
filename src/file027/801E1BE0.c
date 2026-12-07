@@ -1,7 +1,8 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file027/801E1BE0/D_801F5640.s")
-
+/* Readonly diagnostics, formerly D_801F5640.s. */
+const u8 D_801F5640[0xC] =
+    "D_WARU_X1.\n";
 
 extern void D_8038BD88(f32, f32, s32);
 extern s32 func_801C0B8C(u64);
@@ -575,8 +576,8 @@ struct func_801E3070_StructQ {
 struct func_801E3070_StructP {
     struct func_801E3070_StructQ *unk0;
 };
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 func_8038D830[];
 extern s32 func_8038D850;
@@ -2070,7 +2071,7 @@ s32 func_801E4D90(s32 arg0, s32 arg1) {
 
 extern u8 D_801DB184[];
 extern u8 D_801DB244[];
-extern void func_80005670();
+extern void *func_80005670(void *, s32 *);
 extern void func_801CC530();
 extern void func_801CFD28();
 extern void func_801CFD34();

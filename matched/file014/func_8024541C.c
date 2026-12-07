@@ -17,6 +17,7 @@ struct func_8024541C_Obj {
     s16 unkA0;
 };
 
+extern u16 D_80010550(u32 **, void *);
 void func_8024541C(struct func_8024541C_Obj *arg0, s32 arg1) {
     struct func_80246478_Child *s1;
     f32 sp[3];

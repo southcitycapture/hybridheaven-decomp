@@ -18,12 +18,12 @@ struct func_8038CFF4_StructG {
     struct func_8038CFF4_StructVec **unkF0; u8 pad3[0x13e]; s16 unk232;
     u8 pad4[0x960]; f32 unkB94; u8 pad5[0x499]; u8 unk1031;
 };
-extern u8 D_801CBBF0[];
+extern u8 D_801BBBF0__func_8038CFF4[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-#define GLOB (*(struct func_8038CFF4_StructG *)(D_801CBBF0 - 0x10000))
+#define GLOB (*(struct func_8038CFF4_StructG *)D_801BBBF0__func_8038CFF4)
 extern s32 func_8022B640(), func_80228C20(), func_80228D90(), func_80228FD0(), func_802291FC(), func_802292D0();
 extern f32 func_8001EAD0(s16), func_8001EB64(s16);
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);

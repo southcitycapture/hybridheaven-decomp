@@ -19,8 +19,8 @@ struct func_801F5230_StructD {
     s16 unk192;
 };
 
-extern void func_80126968();
-extern void func_8013B5B4(void *, s32);
+extern s32 func_80126968(void);
+extern u16 func_8013B5B4(s32, volatile u16);
 extern struct func_801F5230_StructD D_801BBBF0;
 
 void func_801F5230(struct func_801F5230_StructArg *arg0) {

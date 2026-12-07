@@ -38,6 +38,10 @@ extern struct func_80242C60_Cfg D_80258DEC;
 extern void func_802442FC();
 extern void func_80244418();
 
+extern void *func_8013A334(void *, void *, void *, u16);
+extern s32 func_8012CE9C();
+extern u16 func_80010550(u32 **, void *);
+extern void func_800058DC(void *, s32);
 void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
 {
     struct func_80243F68_Inner *s0;

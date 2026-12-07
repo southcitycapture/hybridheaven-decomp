@@ -1,5 +1,3 @@
-func_8012A7F4 file008
-func_802039B0 file010
-func_80361BCC file057
-func_8038CFF4 file070
-func_8038CFF4 file084
+func_801306D0 file008
+func_801460C8 file008
+func_80002A94 main

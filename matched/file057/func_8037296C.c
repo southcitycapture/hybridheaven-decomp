@@ -23,7 +23,7 @@ struct func_8037296C_StructC {
 };
 
 extern void func_800058DC(void *a0, void *a1);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern void func_80372654(f32 *arg0, void *arg1, void *arg2);
 extern u8 D_8008DA88[];
 extern s32 D_801BBCCC;

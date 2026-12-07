@@ -24,7 +24,7 @@ extern f32 func_8001EB64(s16);
 extern void func_8001F74C();
 extern s32 func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012CF8C(void *, s32, s32, s32);
-extern void func_8013A334(f32 *, s32, s32, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 typedef struct func_80244AB0_Node {
     u8 pad0[0x4];
     f32 unk4;

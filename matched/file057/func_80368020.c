@@ -17,7 +17,7 @@ typedef struct func_80368020_Tmp {
     s32 c;
 } func_80368020_Tmp;
 
-extern void func_80225664(func_80368020_Tmp *, s32, s32);
+extern void *func_80225664(void *, s32, s32);
 extern void D_8013A28C(s32, func_80368020_Tmp);
 extern u8 func_80367D58(s32, func_80368020_Struct *);
 

@@ -14,7 +14,7 @@ extern u8 D_801E2110;
 extern u8 D_801E2114;
 typedef struct { u16 u0, u2, u4, u6, u8; u8 pad[6]; s32 u10, u14, u18; } func_801E0648_E;
 extern func_801E0648_E D_801E2118[];
-extern void func_80005E44(void *, void *);
+extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern s32 func_80017064(u16);
 extern void *func_8012C4D0(s32, func_801E0648_S5, s32);

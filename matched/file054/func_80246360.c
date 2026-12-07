@@ -1,7 +1,7 @@
 #include "common.h"
 #define HHCAT2(a, b) a##b
 #define HHCAT(a, b) HHCAT2(a, b)
-extern s32 func_8012D918(void *, s32, s16, s32, s32);
+extern void func_8012D918(void *, u16, s32, u8, u8);
 
 extern s16 D_802473C4[];
 extern void func_80005700(void *);

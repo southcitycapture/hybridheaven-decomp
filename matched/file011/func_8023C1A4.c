@@ -3,7 +3,7 @@
 
 
 
-extern void func_801170DC(s32);
+extern s32 func_801170DC(u16);
 extern void func_80005700(void *);
 extern s32 D_8023E544;
 

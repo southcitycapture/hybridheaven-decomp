@@ -15,7 +15,7 @@ typedef struct func_80242C58_StructGlobal {
     u8 pad[0x12];
     s16 unk12, unk14;
 } func_80242C58_StructGlobal;
-extern void func_801268CC(s32);
+extern s32 func_801268CC(u16);
 extern s32 func_801270C0(void *);
 extern func_80242C58_StructGlobal D_801BBBF0;
 extern func_80242A3C_StructVec D_80245E04;

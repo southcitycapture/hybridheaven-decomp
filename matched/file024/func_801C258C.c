@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801453CC();
+extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
 extern void func_801C2684();
 
 typedef struct func_801C258C_Node {

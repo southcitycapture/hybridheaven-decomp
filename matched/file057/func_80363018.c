@@ -8,14 +8,14 @@ void func_800058DC(void *arg0, void *arg1);
 extern s32 func_80011140(s32, s32, func_8035F544_Copy, s32);
 extern void func_8022310C(void *arg0, s32 arg1);
 extern s32 func_802233B0();
-extern s32 func_8022397C();
+extern void func_8022397C(void *);
 extern s32 func_80224AC4();
 typedef struct func_80360EF8_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } func_80360EF8_Struct;
-extern void func_802256E4(func_80360EF8_Struct *, s32, s32);
+extern void *func_802256E4(s32, s32, s32);
 void func_80363204(void *arg0, s32 arg1);
 
 

@@ -38,7 +38,7 @@ typedef struct func_80243820_Struct {
 extern struct func_80242C60_Cfg D_802484DC;
 extern void func_802438E4();
 extern void func_801FBB20(void);
-extern void func_8013E570(s32, s32, void *, void *, void *);
+extern s32 func_8013E570(s32, s32, s32, s32, s32);
 
 void func_80243820(func_80243820_Struct *arg0, s32 *arg1) {
     func_80243820_StructInner *temp_v0;

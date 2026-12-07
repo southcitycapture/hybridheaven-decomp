@@ -14,7 +14,7 @@ typedef struct func_80258268_StructOuter {
 extern func_80258268_StructOuter *D_801BBCD0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void func_802583FC(s32 arg0, s32 arg1);
 
 

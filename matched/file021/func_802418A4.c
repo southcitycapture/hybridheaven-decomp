@@ -53,8 +53,8 @@ typedef struct func_802418A4_Struct0 {
     u8 pad0[0x92];
     s16 unk92;
 } func_802418A4_Struct0;
-extern void func_80005F6C(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_800062F8(void *, s32);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);

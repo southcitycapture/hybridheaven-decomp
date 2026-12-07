@@ -20,7 +20,7 @@ struct func_80216550_Struct2 {
 };
 extern s32 func_8013D4A0(u8);
 extern s32 func_8014B3F0(u16);
-extern void func_8014B4A0(u16, f32 *);
+extern s32 func_8014B4A0(u16, void *);
 extern s32 func_8014BC78(f32, f32, f32, f32);
 extern s32 func_8014C068(u16);
 extern s32 func_8014C0A8(u16);

@@ -59,7 +59,7 @@ struct func_802476F0_StructParams {
 };
 extern f32 func_8001EB64();
 extern f32 func_8001EAD0();
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void func_802476F0(struct func_802476F0_StructObj *arg0,struct func_80246290_StructN **arg1) {
     f32 offsetX;

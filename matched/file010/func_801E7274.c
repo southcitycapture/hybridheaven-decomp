@@ -1,4 +1,5 @@
 #include "context.h"
+extern u8 D_801BBCD0__func_801E7274[], D_80216B9C__func_801E7274[];
 
 typedef struct func_801E7274_Sub {
     s32 unk0;
@@ -31,15 +32,15 @@ typedef struct func_801E7274_Table {
     s32 unk8;
 } func_801E7274_Table;
 
-extern void D_80011140(s32, void *, func_801E7274_Table, s32);
+extern u16 D_80011140(s32, s32, func_801E7274_Table, s32);
 extern void D_8013A28C(s32, func_801E7274_Sub);
 extern void func_800111E0(s32, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 
 /* globals reached from an earlier-declared symbol */
-#define GOUTER (((func_801E7274_Outer **)&D_801BBCCC)[1])
-#define GTABLE (*(func_801E7274_Table *)((u8 *)&D_801BBCCC + 0x5AED0))
+#define GOUTER (*(func_801E7274_Outer **)&D_801BBCD0__func_801E7274)
+#define GTABLE (*(func_801E7274_Table *)D_80216B9C__func_801E7274)
 #define GSCALE D_8021AFB0
 
 void func_801E7274(func_801E7274_Arg0 *arg0, s32 arg1, func_801E7274_Arg2 *arg2, s32 arg3) {

@@ -105,12 +105,14 @@ extern void func_8022310C(void *arg0, s32 arg1);
 extern s32 func_80010550(s32, s32);
 extern s32 func_80232008(void *);
 extern void func_802264D0(void *, s32);
-extern void func_802254F8(void *, s32, s32);
+extern s32 func_802254F8(s32, u16, u8);
 extern void func_803711E8(void *, s32, s32);
 extern void func_8035D3C8();
 extern void func_8035D9FC();
 extern void func_8035DF74();
 
+extern s32 func_80006214(void *);
+extern s32 func_800113D0(s32 *, u16 *);
 void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
     func_8035CDA8_Obj *other;
     func_8035CDA8_Sub *sub;

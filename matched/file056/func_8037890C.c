@@ -1,5 +1,5 @@
 #include "common.h"
-extern void D_80130E34(s32, s32, f32, s32, f32 *, f32 *);
+extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 typedef struct func_803794DC_StructG {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -29,7 +29,7 @@ typedef struct func_803794DC_StructA {
 extern func_803794DC_StructA *func_801494A4(s32, u8, s32, s32, f32, s32);
 extern void func_80149580(s32, void *, u8);
 extern s32 func_8014B3F0(s32);
-extern void func_8014B4A0(u16, f32 *);
+extern s32 func_8014B4A0(u16, void *);
 extern s32 func_8014C068(u16);
 extern s32 func_8014C1F0(u16);
 typedef struct func_803787F0_S1 {
@@ -64,11 +64,11 @@ typedef struct func_8037890C_StructVec {
     s32 unk8;
 } func_8037890C_StructVec;
 extern void func_80133980(s32);
-extern void D_8001B204(s32, s32, s32, void *, ...);
+extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_8013A28C(s32, func_8037890C_StructVec);
 extern s32 func_8013D520(u8, s32, s32);
-extern void func_8014B034(u16, s32);
-extern void func_8014B3B0(u16, s32);
+extern s32 func_8014B034(volatile u16, u16);
+extern s32 func_8014B3B0(u16, u8);
 extern func_8037890C_StructVec D_80388988;
 extern func_8037890C_StructVec D_803889A0;
 extern u8 D_80389454[];
@@ -77,6 +77,8 @@ extern u8 D_80389484[];
 extern u8 D_803894A0[];
 extern u8 D_803894C8[];
 
+extern void D_8013A28C(s32, s32, s32, s32);
+extern s32 D_801494A4(void *, u8, f32, f32, f32, s32);
 void func_8037890C(s32 arg0, s32 arg1) {
     func_803787F0_S1 *sp6C;
     s32 storage_id;

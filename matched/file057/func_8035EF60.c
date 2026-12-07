@@ -4,7 +4,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 void func_800058DC(void *arg0, void *arg1);
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
-extern void func_8013A28C(s32, func_80360EF8_Struct);
+extern void func_8013A28C(s32, s32, s32, s32);
 extern void func_802237B0(void *arg0, s32 arg1);
 void func_8035F224(void *arg0, s32 arg1);
 extern void func_8035F6B4();
@@ -35,9 +35,11 @@ typedef struct func_8035EF60_StructGlobals {
 } Globals;
 extern void func_803711E8();
 extern void func_802264D0();
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern u8 D_8008DA88[];
 
+extern void *func_8013A334(void *, void *, void *, u16);
+extern void B_8013A28C(s32, s32, s32, s32);
 void func_8035EF60(Obj *arg0, s32 arg1) {
     func_8035FCF8_Sub *selfData;
     Flags *b;

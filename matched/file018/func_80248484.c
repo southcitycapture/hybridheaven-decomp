@@ -36,7 +36,7 @@ extern u8 D_8025C7E8;
 #define LP(p,l) LQ(p,l)
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550();
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct func_80247C54_Struct5 {
     s32 a, b, c, d, e;
 } func_80247C54_Struct5;

@@ -13,7 +13,7 @@ struct func_80244930_Struct {
 };
 extern s32 func_80126CC0(s32 arg0, void *arg1);
 extern s32 func_8015105C(s32 arg0);
-extern void func_80126EAC(void);
+extern void func_80126EAC(void *, s32);
 
 void func_80244930(s32 arg0, s32 arg1) {
     struct func_80244930_Struct *p;

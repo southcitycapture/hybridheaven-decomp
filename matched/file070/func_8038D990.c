@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 struct func_8038D7E8_StructA {
     u8 pad0[0x9A];
     s16 unk9A;

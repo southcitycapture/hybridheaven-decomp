@@ -83,7 +83,7 @@ extern u8 D_801BBCAC[];
 extern u8 D_80089474[];
 extern void func_80374254(void);
 extern void func_801C4A5C(void *, s32);
-extern void func_80225410(void *);
+extern s32 func_80225410(s32);
 extern void func_8013AE20(void *, void *, s32);
 extern void func_80226780(void *);
 extern void func_803704DC(void *);
@@ -100,7 +100,6 @@ void func_8021D8D0(func_8021D8D0_StructActor *arg0, func_8021D8D0_StructArg *arg
     if (arg0 == G->actor) p = (u8 *)&D_801BC03C;
     else p = (u8 *)&D_801BC3D8;
     arg1->data[0x22] = 1;
-    do {} while (0);
     switch ((u32)data->unk74) {
       case 0:
       case 2:

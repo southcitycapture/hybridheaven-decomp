@@ -16,7 +16,7 @@ extern s32 func_80006088();
 s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2);
 s32 func_8037DCC8(void *arg0, s16 arg1, s16 arg2);
 
-extern s32 func_80147174();
+extern void func_80147174(void *);
 
 #define func_8037DD6C_ABS(x) ((x) < 0.0f ? -(x) : (x))
 

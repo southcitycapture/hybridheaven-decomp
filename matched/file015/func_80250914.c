@@ -4,13 +4,13 @@ typedef struct func_80250AB0_Struct {
     u16 unk90;
 } func_80250AB0_Struct;
 void func_80250AB0(func_80250AB0_Struct *arg0, s32 arg1);
-extern void func_8015115C(s32, void *);
+extern s32 func_8015115C(void *, void *);
 
 extern s32 func_801517CC(s32);
 extern void func_801512CC(s32, s32, s32, s32);
-extern void func_80151430(s32, s32);
+extern s32 func_80151430(void *, u16);
 extern s32 func_801516CC(s32);
-extern void func_80151700(s32, s32, void *);
+extern s32 func_80151700(void *, s32, s32);
 extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s16 D_80089354;
 extern u8 D_8017AF90[];

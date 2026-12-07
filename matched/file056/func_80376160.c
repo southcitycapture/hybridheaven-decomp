@@ -16,10 +16,10 @@ struct func_80376160_Inner {
     u32 unk10;
 };
 
-extern void func_80126968(void);
-extern void func_8013B570(void *, u16, s32, s32, void *);
-extern void func_8012E5B0(void);
-extern void func_8012E6BC(void);
+extern s32 func_80126968(void);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
+extern void func_8012E5B0(void *, s32);
+extern void func_8012E6BC(void *, s32);
 extern void func_80376218();
 
 void func_80376160(struct func_80376160_Struct *arg0, s32 arg1) {

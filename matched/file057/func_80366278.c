@@ -10,7 +10,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801BCC21;
 extern void func_800058DC(s32, void *);
-extern void func_80010550(s32, s32);
+extern u16 func_80010550(u32 **, void *);
 extern u8 func_80222E84[];
 extern s32 func_8022397C();
 typedef struct func_803643CC_Glob {

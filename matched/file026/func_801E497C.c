@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern struct func_801EC668_StructA func_801DAAF0;
-extern void func_80005670(void *a, void *b);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CC530(void);
 extern void func_801D03E0(s32 a);
 extern void func_801D03EC(s32 a);

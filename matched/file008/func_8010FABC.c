@@ -118,7 +118,7 @@ extern func_8010FABC_G D_801BBBF0;
 #define DIS2(x1, z1, x2, z2) func_8002FC20(SQ((x1) - (x2)) + SQ((z1) - (z2)))
 #define CDIS DIS2(CAM->unk30, CAM->unk38, CAM->unk3C, CAM->unk44)
 #define DABS(a, b) (((a) < (b)) ? -((a) - (b)) : ((a) - (b)))
-extern void func_8001DFFC(s32, s32, s32, void *, s32, s32);
+extern void func_8001DFFC(u8, s16, s16, u8 *, ...);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -131,7 +131,7 @@ extern void func_80119F9C(void *, void *);
 extern void func_8011A0F0(s16 *);
 extern void func_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
 extern void func_8011B474(s16, f32, f32, f32 *, f32 *);
-extern void func_8011BC20(f32, f32, f32, s16, s32, s32, s32);
+extern void func_8011BC20(f32, f32, f32, s16, s16);
 extern void func_8011CF90(f32, f32, f32, s16, s32);
 extern void func_8011E480(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 extern void func_80121220(f32, f32);

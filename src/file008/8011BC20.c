@@ -485,4 +485,3 @@ void func_8011BC20(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
 #undef func_8010843C
 #undef func_80119F9C
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file008/8011BC20/_pad_32.s")

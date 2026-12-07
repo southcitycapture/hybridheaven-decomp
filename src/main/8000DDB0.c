@@ -51,7 +51,9 @@ u16 func_8000DDF4(s32 arg0, func_8000DDF4_StructEntry *arg1) {
     return result;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/8000DDB0/D_8004C790.s")
+/* Readonly diagnostics, formerly D_8004C790.s. */
+const u8 D_8004C790[0x30] =
+    "err mot_set_suu = 0!! in RotatePolygon2_parts\n\000";
 
 #define func_8000522C func_8000522C__func_8000DEC8
 #define func_80015214 func_80015214__func_8000DEC8
@@ -441,7 +443,7 @@ typedef struct func_8000E980_Key {
 
 struct func_80010884_Key;
 #define func_8000E748 func_8000E748__decl126
-extern void func_8000E748(struct func_80010884_Key *, f32 *, s32 *, u16 *, u16 *);
+extern f32 func_8000E748(void *, f32 *, f32 *, s16 *, u16 *);
 
 #undef func_8000E748
 #define D_80062D30 D_80062D30__func_8000E980
@@ -1280,7 +1282,7 @@ typedef struct func_80010068_Struct { s32 a; s32 b; s32 c; } func_80010068_Struc
 typedef struct func_80010068_Key { s32 unk0; u16 unk4; u16 unk6; s32 unk8; } func_80010068_Key;
 extern f32 D_8000E748(void *, f32 *, s32 *, s32, u16 *);
 #define func_8000EC9C func_8000EC9C__decl1045
-extern void func_8000EC9C(func_80010068_Struct, s32, s32, u32, u16, s32, s32, u16);
+extern u16 func_8000EC9C(func_80010068_Struct, f32, void *, u32, u16, void *, u16 *, u16);
 
 #define func_8000EC9C func_8000EC9C__func_80010068
 #define func_80010068_Struct func_80010068_Struct__func_80010068
@@ -1288,9 +1290,9 @@ extern void func_8000EC9C(func_80010068_Struct, s32, s32, u32, u16, s32, s32, u1
 
 typedef struct func_80010068_Struct { s32 a; s32 b; s32 c; } func_80010068_Struct;
 typedef struct func_80010068_StructKey { s32 unk0; u16 unk4; u16 unk6; s32 unk8; } func_80010068_StructKey;
-extern void func_8000EC9C(func_80010068_Struct, s32, s32, u32, u16, s32, s32, u16);
+extern u16 func_8000EC9C(func_80010068_Struct, s32, s32, u32, u16, s32, s32, u16);
 
-void func_80010068(u16 arg0, s32 arg1, u16 arg2, s32 arg3, func_80010068_StructKey *arg4, s32 arg5, s32 arg6, u16 *arg7) {
+u16 func_80010068(u16 arg0, s32 arg1, u16 arg2, s32 arg3, func_80010068_StructKey *arg4, s32 arg5, s32 arg6, u16 *arg7) {
     u16 *keyTime;
     func_80010068_Struct sp48;
     f32 f;
@@ -1305,7 +1307,7 @@ void func_80010068(u16 arg0, s32 arg1, u16 arg2, s32 arg3, func_80010068_StructK
     if (sp40 == f) {
         p->unk4 = *keyTime;
     }
-    func_8000EC9C(sp48, sp3C, arg5, (u32)sp40, arg2, arg1, arg3, arg0);
+    return func_8000EC9C(sp48, sp3C, arg5, (u32)sp40, arg2, arg1, arg3, arg0);
 }
 #undef func_8000EC9C
 #undef func_8000EC9C
@@ -1933,7 +1935,7 @@ typedef struct func_80010D08_StructArg1 {
 extern u8 D_80063430[];
 extern u16 D_80063E50[];
 extern u16 D_8000FE48(void *, u16, void *, void *);
-extern void D_8000FF80(void *, u16, void *, void *, func_80010D08_Vec);
+extern s32 D_8000FF80(s32, u16, void *, void *, func_80010D08_Vec);
 extern void D_8001061C(func_80010D08_Obj *, func_80010D08_Vec, u16, f32, s32, s32, u32);
 extern void D_80010884(void *, void *, func_80010D08_Vec, u16);
 
@@ -2000,7 +2002,7 @@ typedef struct func_80010D08_StructArg1 {
 extern u8 D_80063430[];
 extern u16 D_80063E50[];
 extern u16 D_8000FE48(void *, u16, void *, void *);
-extern void D_8000FF80(void *, u16, void *, void *, func_80010D08_Vec);
+extern s32 D_8000FF80(s32, u16, void *, void *, func_80010D08_Vec);
 extern void D_8001061C(func_80010D08_Obj *, func_80010D08_Vec, u16, f32, s32, s32, u32);
 extern void D_80010884(void *, void *, func_80010D08_Vec, u16);
 
@@ -2111,10 +2113,10 @@ struct func_80011140_Struct {
 };
 
 #define func_80010D08 func_80010D08__decl1272
-extern void func_80010D08(s32, s32, struct func_80011140_Struct, s32, s32);
+extern u16 func_80010D08(s32, s32, struct func_80011140_Struct, s32, s32);
 
-void func_80011140(s32 arg0, s32 arg1, struct func_80011140_Struct arg2, u16 arg5) {
-    func_80010D08(arg0, arg1, arg2, arg5, 0xFFFFFF);
+u16 func_80011140(s32 arg0, s32 arg1, struct func_80011140_Struct arg2, u16 arg5) {
+    return func_80010D08(arg0, arg1, arg2, arg5, 0xFFFFFF);
 }
 #undef func_80010D08
 

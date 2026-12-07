@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern void func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4(s32);
 extern f64 D_80252770;
 extern f64 D_80252778;
@@ -231,11 +231,11 @@ extern u8 D_80252919;
 extern s8 D_8025291A;
 extern s8 D_8025291B;
 extern s8 D_8025291C;
-extern void func_80005E44(s32, func_8024569C_StructConfig *);
+extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(s32);
 extern u32 func_8000C3B0(func_8024569C_StructNode *);
 extern void func_8012C784(s32, s32, u8);
-extern void func_80245B04(void);
+extern void func_80245B04(s32, void *);
 extern void func_800058DC(s32, void (*)(void));
 
 void func_8024569C(s32 arg0, func_8024569C_StructNode **arg1) {
@@ -392,7 +392,7 @@ typedef struct func_80245B04_StructG {
 } func_80245B04_StructG;
 
 extern u16 D_801BCAE0;
-extern char D_8025272C[];
+extern const char D_8025272C[];
 extern f32 D_80252870;
 extern f32 D_80252874;
 extern f32 D_80252878;
@@ -412,11 +412,11 @@ extern u8 D_801BCB0F[];
 
 #define D_802528E6 (((u16 *)D_802528D0)[11])
 extern void func_80020718(s32);
-extern void func_8011AAF4(const char *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s32 func_80130264();
 extern s32 func_80130290();
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern s32 func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_801FBB30();
@@ -508,7 +508,7 @@ typedef struct func_80245B04_StructG {
 } func_80245B04_StructG;
 
 extern u16 D_801BCAE0;
-extern char D_8025272C[];
+extern const char D_8025272C[];
 extern u8 D_801BCB10;
 extern u8 D_801BCB11;
 extern u8 D_801BCB12;
@@ -517,11 +517,11 @@ extern u8 D_801BCB0F[];
 
 #define D_802528E6 (((u16 *)D_802528D0)[11])
 extern void func_80020718(s32);
-extern void func_8011AAF4(const char *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s32 func_80130264();
 extern s32 func_80130290();
-extern void func_801518D4(s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern s32 func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_801FBB30();
@@ -821,19 +821,18 @@ void func_80245B04(s32 arg0, func_8024569C_StructNode **arg1) {
 #undef func_80242B3C
 
 
-/* Original readonly objects; named loads retain their original addresses. */
 
-static const unsigned char rodata_802444B0[] = {
-    0x25, 0x64, 0x20, 0xB8, 0xC4, 0xCC, 0xDC, 0xA4, 0xCE, 0xA5, 0xAA, 0xA5, 0xD6, 0xA5, 0xB8, 0xA5,
-    0xA7, 0xBA, 0xEE, 0xC0, 0xAE, 0x0A, 0x00, 0x00, 0x74, 0x69, 0x6D, 0x65, 0x72, 0x20, 0x25, 0x64,
-    0x0A, 0x00, 0x00, 0x00, 0xA5, 0xCF, 0xA5, 0xA4, 0xA5, 0xEC, 0xA5, 0xBE, 0xA4, 0xC7, 0xA4, 0xB9,
-    0xA1, 0xA3, 0x0A, 0x00, 0xA5, 0xB7, 0xA5, 0xCD, 0xA5, 0xB9, 0xA5, 0xB3, 0xA4, 0xCE, 0xA5, 0xCF,
-    0xA5, 0xA4, 0xA5, 0xEC, 0xA5, 0xBE, 0xA4, 0xC7, 0xA4, 0xB9, 0xA1, 0xA3, 0x0A, 0x00, 0x00, 0x00,
-    0xC9, 0xB8, 0xBD, 0xE0, 0xA4, 0xC7, 0xA4, 0xB9, 0xA1, 0xA3, 0x0A, 0x00, 0x2F, 0x68, 0x64, 0x69,
-    0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72, 0x7A, 0x30, 0x31, 0x31,
-    0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61, 0x6D, 0x65, 0x2F, 0x73,
-    0x6F, 0x75, 0x72, 0x63, 0x65, 0x2F, 0x61, 0x31, 0x30, 0x5F, 0x73, 0x30, 0x33, 0x5F, 0x65, 0x78,
-    0x70, 0x6C, 0x6F, 0x64, 0x65, 0x64, 0x65, 0x6D, 0x6F, 0x2E, 0x63, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
+/* Readonly diagnostics, formerly D_802526D0.s. */
+const u8 D_802526D0[0x5C] =
+    "%d \270\304\314\334\244\316\245\252\245\326\245\270\245\247\272\356\300\256\n\000\000"
+    "timer %d\n\000\000\000"
+    "\245\317\245\244\245\354\245\276\244\307\244\271\241\243\n\000"
+    "\245\267\245\315\245\271\245\263\244\316\245\317\245\244\245\354\245\276\244\307\244\271\241\243\n\000\000\000"
+    "\311\270\275\340\244\307\244\271\241\243\n";
+
+/* Readonly diagnostics, formerly frozen rodata_802444B0. */
+const char D_8025272C[0x44] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a10_s03_explodedemo.c\000"
+    "\000\000\000";
 /* hh-owned-pool func_802444B0 80252770 80252870 */
 /* hh-owned-pool func_80245B04 80252870 8025289C */

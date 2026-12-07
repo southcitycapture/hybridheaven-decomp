@@ -27,7 +27,7 @@ struct func_8024286C_G {
     u8 pad0[0x2C];
     struct func_8024286C_GPoint *unk2C;
 };
-extern void func_80127430(f32, f32, f32, s32, f32, f32);
+extern s32 func_80127430(f32, f32, f32, u16, f32, f32);
 
 #define POS ((struct func_8024286C_Arg0 *) arg0)->unk24->unk30
 #define CAM ((struct func_8024286C_G *) D_801BBCD8)->unk2C

@@ -13,8 +13,8 @@ extern func_8037BBF0_Struct D_80388B1C[];
 extern f32 D_8038A940;
 extern f32 D_8038A948;
 
-extern u16 D_801CBBF0[];
-#define G_ID (((u16 *)((u8 *)D_801CBBF0 - 0x10000))[2])
+extern u16 D_801BBBF0__func_8037BBF0[];
+#define G_ID (D_801BBBF0__func_8037BBF0[2])
 
 s32 func_8037BBF0(f32 arg0, f32 arg1, u8 arg2) {
     u8 i;

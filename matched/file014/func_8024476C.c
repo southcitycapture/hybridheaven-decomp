@@ -60,7 +60,6 @@ void func_8024476C(struct func_8024476C_Struct *arg0, s32 arg1)
   {
     arg0->unk2C |= 0x80;
     arg0->unk94 = func_8012C6B4(0x100) + 0x200;
- do { } while (0);
     func_800058DC(arg0, func_80243C48);
   }
 }

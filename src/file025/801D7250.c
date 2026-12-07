@@ -15,7 +15,7 @@ f32 D_801E17D8[3];
 
 #define func_801D72CC func_801D72CC__func_801D7250
 
-extern void func_8013B570(s32, s32, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 D_801DBAD4;
 extern s32 D_801DBAD8;
 extern s32 D_801DBADC;
@@ -66,7 +66,7 @@ struct func_801D7314_StructR { u8 pad[4]; struct func_801D7314_StructD *u4; };
 
 extern s32 func_801CC540();
 extern s32 func_800058DC();
-void func_80006214(s32 arg0);
+extern s32 func_80006214(void *);
 void func_801D83AC(s32 arg0);
 extern void func_8013A2E0(void *, struct func_801D7314_StructA);
 extern s32 func_80011140();
@@ -234,7 +234,13 @@ void func_801D766C(f32 arg0, f32 arg1, f32 arg2)
 }
 #undef D_8008DA88
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file025/801D7250/D_801DD5F0.s")
+/* Readonly objects, formerly D_801DD5F0.s. */
+/* the steps func_801D7798 interpolates through: { duration, value } */
+const struct { s32 duration; f32 value; } D_801DD5F0[10] = {
+    { 15, 0.0f }, { 15, 0.2f }, { 15, 0.1f }, { 15, 0.4f }, { 15, 0.3f },
+    { 15, 0.6f }, { 15, 0.5f }, { 15, 0.8f }, { 15, 0.7f }, { 99, 1.0f },
+};
+/* end readonly objects */
 
 #define D_801DBAF4 D_801DBAF4__func_801D7798
 #define D_801DBB54 D_801DBB54__func_801D7798

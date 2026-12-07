@@ -11,7 +11,7 @@ typedef struct func_80385208_Globals {
     u16 unkC8;
 } func_80385208_Globals;
 extern struct func_80385208_Globals D_801BBBF0;
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 typedef struct func_80383414_Struct { u8 pad0[0xC]; void *unkC; u8 pad10[0x99]; u8 unkA9; u8 pad1[0xB0 - 0xAA]; s16 unkB0; } func_80383414_Struct;
 typedef struct func_80383414_StructB { u8 pad0[0x30]; u8 *unk30; } func_80383414_StructB;
 

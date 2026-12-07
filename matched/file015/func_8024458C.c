@@ -5,7 +5,7 @@ struct func_802433D4_Struct {
 };
 #include "context.h"
 
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_80020718(s32);
 
 void func_8024458C(struct func_802433D4_Struct *arg0, s32 arg1) {

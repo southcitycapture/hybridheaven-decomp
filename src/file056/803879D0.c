@@ -319,9 +319,9 @@ typedef struct func_80387F48_Struct {
     u8 pad9D[0x13];
     s32 unkB0;
 } func_80387F48_Struct;
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern s32 func_8013D5F4(u8);
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern s32 D_8001B204();
 extern void D_80387DDC();
 extern u8 D_80389DD0[];
@@ -425,7 +425,7 @@ end:
 void func_80388444();
 
 extern void func_80006088(s32);
-extern void func_8001B204(s32, s32, s32, void *);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_80389E90[];
 extern u8 D_80389E94[];
 

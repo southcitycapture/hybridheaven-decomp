@@ -92,7 +92,7 @@ void func_8037AAC0(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4)
 #define func_8037AAC0 func_8037AAC0__decl
 
 #define func_8037ACCC func_8037ACCC__func_8037AC58
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 void func_8037ACCC(void *arg0, s32 arg1);
 
 struct func_8037AC58_Struct {
@@ -1450,7 +1450,7 @@ void func_8037D5B4(arg0, arg1)
 }
 
 
-extern void func_8001B204();
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_8038BC0C[];
 extern u8 D_8038BC10[];
 
@@ -2460,19 +2460,14 @@ s32 func_8037E438(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
         s.c2D = 0xFF; s.c2C = 0xFF; s.c2E = 0;
     } else if (index == 9) {
         s.c2C = 0xFF;
-        do {} while (0);
         s.c2D = 0xA0; s.c2E = 0;
     } else if (index == 0xA) {
         s.c2C = 0;
-        do {} while (0);
         s.c2D = 0xA0;
-        do {} while (0);
         s.c2E = 0xA0;
     } else if (index == 0xB) {
         s.c2C = 0xFF;
-        do {} while (0);
         s.c2D = 0xFF; s.c2E = 0;
-        do {} while (0);
     } else if (arg3 == 0) {
         s.c2C = 0xA0; s.c2D = 0; s.c2E = 0;
     } else {

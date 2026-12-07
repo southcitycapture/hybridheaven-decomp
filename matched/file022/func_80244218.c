@@ -44,8 +44,8 @@ typedef struct func_80244218_StructActor {
 
 extern func_80244218_StructConfig D_80164F40;
 extern u8 D_802503C8[];
-extern void func_80005E44(func_80244218_StructActor *, func_80244218_StructConfig *);
-extern void func_80006214(func_80244218_StructActor *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(func_80244218_StructActor *, s32, s32, s32);
 extern void func_8012D8C8(func_80244218_StructActor *, s32, u32, f32, u16, s32);
 extern void func_800058DC(func_80244218_StructActor *, void (*)(struct func_80244444_Struct *, struct func_80244444_Outer **));

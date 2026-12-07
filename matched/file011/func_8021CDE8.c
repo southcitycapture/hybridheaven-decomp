@@ -11,7 +11,7 @@ typedef struct func_8021CDE8_Struct {
 
 extern void func_800058DC(void *obj, void *fn);
 extern void func_80020744(s32);
-extern void func_80126E88(s32);
+extern s32 func_80126E88(s32);
 extern s8 D_801BCC21;
 extern void func_8021D264();
 

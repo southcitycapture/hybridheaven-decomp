@@ -39,6 +39,7 @@ typedef struct func_801D3200_Struct {
     u8 unk94;
 } func_801D3200_Struct;
 
+extern s32 func_80006214(void *);
 void func_801D3200(func_801D3200_Struct *arg0, s32 arg1) {
     void *s6;
     func_801D3200_StructB *s0;

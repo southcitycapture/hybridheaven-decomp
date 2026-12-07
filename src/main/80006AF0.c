@@ -1,6 +1,10 @@
 #include "common.h"
 
-#pragma GLOBAL_ASM("asm/nonmatchings/main/80006AF0/D_8004C460.s")
+/* Readonly diagnostics, formerly D_8004C460.s. */
+const u8 D_8004C460[0x44] =
+    "\305\366\244\277\244\352\244\362\270\253\244\313\271\324\244\255\244\336\244\2711p->2p\n\000"
+    "\305\366\244\277\244\352\244\362\270\253\244\313\271\324\244\255\244\336\244\2712p->1p\n\000"
+    "\305\366\244\277\244\303\244\277\n\000\000";
 
 #define D_8005D050 D_8005D050__func_80006AF0
 #define D_80062D20 D_80062D20__func_80006AF0
@@ -626,7 +630,7 @@ void func_800073AC(Obj *a, Obj *b, St *c) {
 
 extern f32 func_8002FC20(f32, f32);
 
-void func_800075B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
+f32 func_800075B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     f32 dx;
     f32 dy;
     f32 dz;
@@ -634,7 +638,7 @@ void func_800075B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     dx = *(f32 *)&arg0 - *(f32 *)&arg3;
     dy = *(f32 *)&arg1 - arg4;
     dz = *(f32 *)&arg2 - arg5;
-    func_8002FC20((dx * dx) + (dy * dy) + (dz * dz), dz);
+    return func_8002FC20((dx * dx) + (dy * dy) + (dz * dz), dz);
 }
 
 

@@ -1,4 +1,5 @@
 #include "context.h"
+extern u8 D_800433A0__func_80007BD0[];
 
 typedef struct {
     f32 f[8];
@@ -24,7 +25,7 @@ void func_800080D4(func_80007BD0_Struct *arg0, func_800080D4_Src *arg1) {
         arg0->p->b = 8;
         arg0->p->c = 0x130;
         arg0->p->d = 0xE8;
-        arg0->p->v = *(func_80007BD0_V *)((u8 *)&D_800433B0 - 0x10);
+        arg0->p->v = *(func_80007BD0_V *)D_800433A0__func_80007BD0;
     }
     arg0->p->f[1] = arg1->f[0];
     arg0->p->f[2] = arg1->f[1];

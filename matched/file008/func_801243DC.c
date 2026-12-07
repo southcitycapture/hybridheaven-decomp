@@ -52,9 +52,9 @@ typedef struct func_801243DC_Struct {
 #define S (*(func_801243DC_Struct *)&D_801BBBF0)
 #define HALF(p) (*(u16 *)((u8 *)(p) + 0x36))
 extern s32 func_80125968(u16, u16);
-extern void func_80151C6C(void);
+extern s32 func_80151C6C(void);
 extern void func_801262D4(u16, u16);
-extern void func_80126820(u16);
+extern s32 func_80126820(u16);
 extern void func_80124AF0(s32, s32);
 extern void func_8013B130(void);
 extern u8 D_80164EA0[];

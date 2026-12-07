@@ -5,7 +5,7 @@ extern u8 D_801BC3D8[];
 extern void func_800058DC();
 typedef struct func_8035F544_Copy { s32 unk0; s32 unk4; s32 unk8; } func_8035F544_Copy;
 extern s32 func_80011140(s32, s32, func_8035F544_Copy, s32);
-extern void func_80225664(func_8035F544_Copy *, void *, s32);
+extern void *func_80225664(void *, s32, s32);
 typedef struct func_8036265C_Inner { char pad[0x7C]; char *unk7C; } func_8036265C_Inner;
 typedef struct func_8036265C_Arg { char pad[0x5C]; func_8036265C_Inner *unk5C; } func_8036265C_Arg;
 void func_8036265C(func_8036265C_Arg *arg0, s32 arg1);

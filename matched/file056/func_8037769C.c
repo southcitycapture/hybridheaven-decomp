@@ -14,7 +14,7 @@ struct func_8037769C_Struct {
 };
 
 extern func_8037769C_Glob D_80388778;
-extern void func_80011140(s32, void *, func_8037769C_Glob, s32);
+extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
 extern void func_8013A28C(s32, func_8037769C_Obj);
 extern void func_8037775C();
 

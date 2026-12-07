@@ -21,6 +21,7 @@ typedef struct {
 
 #define GG ((func_8024A644_StructG *)&D_801BBBF0)
 
+extern s32 func_800178E8(void);
 void func_8024A644(s32 arg0, s32 arg1) {
     struct { s16 unk00; s32 unk04; f32 unk08; u8 pad[0x14]; } sp;
 

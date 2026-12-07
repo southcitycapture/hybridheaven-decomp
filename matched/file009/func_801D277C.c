@@ -9,8 +9,8 @@ void func_801CE5B0(func_801CE5B0_Struct *arg0, s32 *arg1);
 extern void func_801CE898();
 
 
-extern void D_801CD5E0(void *, void *, f32);
-extern void D_801CD728(void *, void *, f32);
+extern void D_801CD5E0(void *, void *, s32);
+extern void D_801CD728(u8 *, u8 *, s32);
 
 typedef struct func_801D277C_StructConfig {
     u8 pad[0x4C];

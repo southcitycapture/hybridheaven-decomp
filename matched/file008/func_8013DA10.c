@@ -33,7 +33,7 @@ void func_8013DC38(s32 arg0, s32 arg1);
 extern s32 func_80001060();
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern s32 func_801302CC();
 extern struct func_8013DA10_StructD D_801BBBF0;
 extern f32 D_801BEB40;

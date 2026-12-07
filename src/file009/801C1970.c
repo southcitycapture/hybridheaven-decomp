@@ -9,7 +9,20 @@ typedef struct func_801C1EE0_StructB00 {
 func_801C1EE0_StructB00 D_801E0B00 = { 0x01900000, 0, 0x1100, 10.0f };
 /* hh-data-storage end */
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file009/801C1970/D_801E2620.s")
+/* Readonly diagnostics, formerly D_801E2620.s. */
+const u8 D_801E2620[0xB8] =
+    "\273\373\305\304\245\307\245\342\244\307\244\271\n\000\000\000"
+    "\264\335\273\263\245\307\245\342\244\307\244\271\n\000\000\000"
+    "\264\335\266\266\245\307\245\342\263\253\273\317\n\000\000\000"
+    "\277\267\310\376\245\307\245\342\244\307\244\271\n\000\000\000"
+    "\245\307\245\342\245\342\241\274\245\311\306\260\272\356\311\324\316\311\241\252 %d %d\n\000"
+    "\264\335\273\263end\n\000\000\000\000"
+    "\264\335\273\263end\n\000\000\000\000"
+    "\264\335\273\263end\n\000\000\000\000"
+    "\265\336\244\313\315\275\304\352\312\321\271\271\n\000\000\000"
+    "\264\335\273\263end\n\000\000\000\000"
+    "\265\336\244\313\315\275\304\352\312\321\271\271\n\000\000\000"
+    "\314\334\305\252\303\317\305\376\303\345\n";
 
 #define D_801BBBF0 D_801BBBF0__func_801C1970
 #define func_800058DC func_800058DC__func_801C1970
@@ -872,6 +885,7 @@ extern void func_8012AEE0(void *, s32);
 extern void func_801C1B38();
 #define G2 ((func_801C2170_StructG *)D_801BBBF0)
 
+extern s32 func_8012A7F4();
 void func_801C2170(func_801C2170_StructArg *arg0, s32 arg1) {
     func_801C1D90_StructInner *sp2C = arg0->unk5C;
 
@@ -970,6 +984,7 @@ typedef struct func_801C2300_StructGlobal {
 #define G ((func_801C2300_StructGlobal *)D_801BBBF0)
 
 
+extern s32 func_8012A7F4();
 void func_801C2300(func_801C2300_StructObj *arg0, s32 arg1) {
     func_801C1D90_StructInner *temp_s1;
     func_801C2170_StructInner *temp_v0;

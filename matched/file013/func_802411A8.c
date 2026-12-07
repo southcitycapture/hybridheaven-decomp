@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_800058DC(void *arg0, void *arg1);
-extern void func_80241200(void);
+extern void func_80241200(void *, void *);
 
 struct func_802411A8_Inner {
     u8 pad[8];

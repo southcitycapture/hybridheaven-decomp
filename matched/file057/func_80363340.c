@@ -7,7 +7,7 @@ extern s8 D_80360588(s32, s32);
 extern void func_800058DC();
 extern s32 func_801DB480(void *, s32, f32, u8);
 extern void func_802237B0();
-extern void func_802254F8(void *, s32, u8);
+extern s32 func_802254F8(s32, u16, u8);
 void func_8035FEC0(s32 arg0);
 extern void *func_8035FFA8(void *arg0);
 typedef struct func_80360020_Struct0 {

@@ -13,7 +13,7 @@ typedef struct func_8012F490_StructObj {
 
 extern func_8012F490_StructArgs D_80178C10;
 
-extern func_8012F490_StructObj *D_8012C4D0(s32, func_8012F490_StructArgs, u8);
+extern func_8012F490_StructObj *D_8012C4D0(s32, func_8012F490_StructArgs, u8, s32, u8);
 
 #define SPAWN(a) D_8012C4D0(a, D_80178C10, 3)
 

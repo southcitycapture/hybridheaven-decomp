@@ -12,7 +12,7 @@ typedef struct func_8024700C_StructB {
     u8 pad0[0x18];
     func_80244F28_StructMid *unk18;
 } func_8024700C_StructB;
-extern void func_80010454(void *, void *, s32);
+extern u16 func_80010454(u32 **, void *, u32);
 extern s32 func_8012CF10(void *, void *, func_80246E60_StructGlobal, s32, s32);
 extern void func_8037BB4C(s16, f32, f32, s16);
 extern func_80246E60_StructGlobal D_80258F60;

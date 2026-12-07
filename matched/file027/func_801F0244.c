@@ -2,7 +2,7 @@
 
 extern void func_801CFD28();
 extern void func_801CFD34();
-extern void func_80005670();
+extern void *func_80005670(void *, s32 *);
 void func_801D2094();
 void func_801D20A0();
 void func_801D2704();

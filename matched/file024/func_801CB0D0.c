@@ -6,7 +6,7 @@ typedef struct func_801CB0D0_Struct {
     s16 unk28;
 } func_801CB0D0_Struct;
 extern void func_80145348(s32, s32, s32);
-extern void func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_801CF760[];
 extern void func_801CB27C();
 extern void func_8001A804();

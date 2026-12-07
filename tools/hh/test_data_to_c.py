@@ -118,13 +118,47 @@ class DataToCTests(unittest.TestCase):
 
     def test_inline_strings_rejects_code_relocations_and_bad_bytes(self):
         # This mode must fail rather than flatten anything other than strings.
-        for extra in (".word D_80100000", ".float 1.0", "jr $ra", ".section .late_rodata"):
+        for extra in (".word D_80100000", ".float 1.0", "jr $ra", ".section .late_rodata",
+                      "/* 1010 80100010 00000000 */ .word 0x00000000"):    # an annotated data line is not a comment
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 D.inline_string_block(STRINGS + extra + "\n", STRING_BYTES)
         with self.assertRaises(ValueError):
             D.inline_string_block(STRINGS, b"x" + STRING_BYTES[1:])
         with self.assertRaises(ValueError):
             D.inline_string_block(STRINGS.replace("4 80100004", "4 80100010"), STRING_BYTES)
+
+    def test_inline_strings_drops_trailing_section_padding(self):
+        # splat renders the readonly section's zero tail as `.asciz ""`; IDO's alignment supplies it (12-07)
+        pad = STRINGS.replace("enddlabel D_80100008", '    /* C 8010000C */ .asciz ""\n    /* 00000000 */\nenddlabel D_80100008')
+        text, _ = D.inline_string_block(pad, STRING_BYTES + b"\0" * 4)
+        self.assertEqual(text, D.inline_string_block(STRINGS, STRING_BYTES)[0])
+        self.assertIn("const u8 D_80100008[0x4] =", text)     # a lone "" is an object, not padding
+
+    def test_word_block_declared_u8_is_a_string_and_keep_inlined_never_fails(self):
+        words = ("dlabel D_80100000\n    /* 0 80100000 00000000 */ .word 0x00000000\n"
+                 "    /* 4 80100004 61620A00 */ .word 0x61620A00\nenddlabel D_80100000\n")
+        image = bytes.fromhex("0000000061620A00")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "D_80100000.s")
+            with open(path, "w") as f:
+                f.write(".section .rodata\n" + words)
+            text = 'extern u8 D_80100000[];\n#pragma GLOBAL_ASM("%s")\n' % path
+            out, n, names = D.inline_text(text, image)
+            self.assertIn('const u8 D_80100000[0x8] =\n    "\\000\\000\\000\\000"\n    "ab\\n";', out)
+            self.assertIn("extern const u8 D_80100000[];", out)
+            # without the declaration nothing types the words as a string: a re-render keeps the block as asm
+            bare = '#pragma GLOBAL_ASM("%s")\n' % path
+            previous = "/* Readonly diagnostics, formerly D_80100000.s. */\nconst u8 D_80100000[0x8] =\n"
+            self.assertEqual(D.keep_inlined(bare, previous, image), bare)
+
+    def test_keep_typed_restores_hand_typed_regions(self):
+        region = ("/* Readonly objects, formerly D_1.s D_2.s. */\nconst s32 D_80100000[1] = { 1 };\n\n"
+                  "const s32 D_80100004[1] = { 2 };\n/* end readonly objects */\n")
+        previous = "int a;\n" + region + "int b;\n"
+        render = 'int a;\n#pragma GLOBAL_ASM("asm/x/D_1.s")\n\n#pragma GLOBAL_ASM("asm/x/D_2.s")\nint b;\n'
+        self.assertEqual(D.keep_inlined(render, previous, b""), previous)
+        apart = 'int a;\n#pragma GLOBAL_ASM("asm/x/D_1.s")\nint c;\n#pragma GLOBAL_ASM("asm/x/D_2.s")\nint b;\n'
+        self.assertEqual(D.keep_inlined(apart, previous, b""), apart)     # not the same run of blocks: unchanged
 
     def test_keep_inlined_restores_only_previously_converted_blocks(self):
         # A from-scratch render emits readonly blocks as GLOBAL_ASM; the blocks the unit's previous source had

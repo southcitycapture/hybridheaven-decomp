@@ -3,7 +3,7 @@
 extern s32 func_801270C0(s32);
 extern unsigned short func_801268CC(s32);
 extern void func_80020744(s32);
-extern void func_80126968();
+extern s32 func_80126968(void);
 extern void func_80244AC0();
 extern f32 D_80258778;
 

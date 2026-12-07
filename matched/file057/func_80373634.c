@@ -49,7 +49,7 @@ extern void func_80005700(s32 arg0, s32 arg1);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 func_8035AFEC(s32, u8);
-extern void func_8035C638(void *, void *);
+extern void func_8035C638(void *);
 extern s32 D_8038CC10;
 
 #define FABS(x) (((x) < 0.0f) ? -(x) : (x))

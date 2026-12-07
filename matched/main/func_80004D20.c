@@ -10,9 +10,9 @@ typedef struct func_80004D20_Struct {
     u8 pad2[0x1C];
 } func_80004D20_Struct;
 extern s32 func_80001060();
-extern void func_80015420(u8 *, func_80004D20_Struct *);
-extern void func_80015488(u8 *, u8 *, func_80004D20_Struct *);
-extern void func_8001F540(u8 *);
+extern void *func_80015420(u8 *, void *);
+extern void *func_80015488(s32, s32, void *);
+extern s32 func_8001F540(s32);
 extern void func_80028A90(u8 *, s32);
 extern void func_80030640(u8 *, s32);
 extern void func_800306C0(u8 *, s32);

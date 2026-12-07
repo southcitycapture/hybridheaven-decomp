@@ -87,9 +87,9 @@ extern u8 D_801BBCAC[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-extern u8 D_801CBBF0[];
+extern u8 D_801BBBF0__func_8038CFF4[];
 
-#define GLOB ((func_8038CFF4_StructG *)(D_801CBBF0 - 0x10000))
+#define GLOB ((func_8038CFF4_StructG *)D_801BBBF0__func_8038CFF4)
 
 void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
     s16 sp4E;

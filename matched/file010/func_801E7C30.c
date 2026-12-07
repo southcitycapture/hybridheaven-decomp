@@ -3,7 +3,7 @@ extern int D_8021AFC8;
 extern int B_8021AFC8;
 #define end D_8021AFC8
 #define c0 D_8021AFC8; if (0) B_8021AFC8
-extern s32 D_80011198(s32, void *);
+extern void D_80011198(void *, void *);
 extern u8 D_801BBBF0[];
 extern s8 D_801E4011;
 typedef struct func_801EFD14_Table {
@@ -55,7 +55,7 @@ typedef struct func_801E8BD0_G {
 #define g ((func_801E8BD0_G *)&D_801BBBF0)
 #define P (g->unkE0->unk2C)
 extern s32 func_80010550(s32, void *);
-extern void func_80011140(s32, void *, func_801EFD14_Table, s32);
+extern u16 func_80011140(s32, s32, func_801EFD14_Table, s32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
@@ -64,8 +64,8 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, func_801E74DC_Sub);
-extern void func_801518D4(s32, s32, s32);
+extern void func_8013A28C(s32, s32, s32, s32);
+extern s32 func_801518D4(u8, u8, s32);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 void func_801E4F60(u16 arg0);

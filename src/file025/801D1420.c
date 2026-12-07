@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern void func_8013B570(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 D_801DB144;
 extern s32 D_801DB148;
 extern s32 D_801DB14C;
@@ -51,7 +51,7 @@ struct func_801D14D0_StructQ { u8 pad[0x76]; u8 u76; };
 struct func_801D14D0_StructR { u8 pad[4]; struct func_801D14D0_StructS *u4; };
 struct func_801D14D0_StructS { u8 pad[0x2C]; struct func_801D14D0_StructP *u2C; };
 struct func_801D14D0_StructT { u8 pad[0x5C]; struct func_801D14D0_StructQ *u5C; };
-void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_801CC540();
 extern s32 func_80010550(void *, void *);
 extern s32 func_80011140(void *, void *, struct func_801D14D0_StructB, u32);

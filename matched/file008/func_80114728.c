@@ -6,7 +6,6 @@ extern u8 jtbl_80188048[];
 
 void func_80114728(void)
 {
-    (void)jtbl_80188048;
     switch (D_801BCC21) {
     case 0:
     case 1:

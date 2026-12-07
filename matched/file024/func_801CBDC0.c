@@ -12,8 +12,8 @@ struct func_801CBDC0_Struct1 {
     struct func_801CBDC0_Struct2 *unk30;
 };
 
-extern void func_80005E44(s32, void *);
-extern void func_80006214(s32);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012636C(s32, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_800062F8(void *, u32);

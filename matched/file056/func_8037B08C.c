@@ -1,6 +1,7 @@
 #include "context.h"
 extern func_8037AA80_Struct D_80388A5C;
 
+extern s32 func_8037B9F0();
 void func_8037B08C(func_8037AA80_StructA *arg0, s32 arg1) {
     func_8037AB08_P *p;
     p = (func_8037AB08_P *)arg0->unk5C;

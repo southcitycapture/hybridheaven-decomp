@@ -11,7 +11,7 @@ struct func_80242178_Struct {
 extern struct func_80242178_Struct D_801BBBF0;
 extern u8 D_80258BE4[];
 extern void func_800058DC(s32, void *);
-extern void func_801268F4(s32);
+extern s32 func_801268F4(s32);
 extern void func_80203830(s32, void *);
 typedef struct func_80242364_StructA {
     u8 pad[0x63];

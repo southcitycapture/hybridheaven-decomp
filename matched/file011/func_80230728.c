@@ -40,7 +40,7 @@ struct func_80230728_Struct {
     u8 pad2DC[0x399 - 0x2DC];
     u8 unk399;
 };
-extern u32 func_80230494(void *);
+extern u8 func_80230494(void);
 
 #define arg0 ((struct func_80230728_Struct *)a0)
 #define arg1 ((struct func_80230728_Struct *)a1)

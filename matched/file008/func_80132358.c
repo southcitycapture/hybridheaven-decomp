@@ -38,7 +38,7 @@ typedef struct func_80132358_Struct {
 } func_80132358_Struct;
 extern s32 func_80001060(void);
 extern func_80132358_Gfx *func_8001F430(s32);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern u8 D_80400000[];
 extern u8 D_8038F800[];
 void func_80132D74(s32 arg0, s32 arg1);

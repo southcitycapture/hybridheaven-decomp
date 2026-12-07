@@ -70,7 +70,9 @@ void func_801D5FE0(func_801D5FE0_StructOuter *arg0, s32 arg1) {
 }
 #undef func_801D6024
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file009/801D5ED0/D_801E36E0.s")
+/* Readonly diagnostics, formerly D_801E36E0.s. */
+const u8 D_801E36E0[0x24] =
+    "Shadow\244\254\311\275\274\250\244\307\244\255\244\336\244\273\244\363 DOBJ\311\324\302\255\n\000\000\000";
 
 typedef struct func_801D6024_F { u8 p0[4]; f32 u4; f32 u8; f32 uC; u8 p10[8]; f32 u18; f32 u1C; f32 u20; s32 u24; s32 u28; s16 u2C; s32 u30; u8 p34[0x14]; u8 u48; u8 u49; u8 u4A; u8 u4B; } func_801D6024_F;
 typedef struct func_801D6024_E { u8 p0[0x22]; u8 u22; u8 p23[0xD]; func_801D6024_F *u30; } func_801D6024_E;
@@ -86,6 +88,8 @@ extern u8 func_801D6280[];
 s32 func_80005E44(func_801D6024_A *, void *, func_801D6024_E **, func_801D6024_D *);
 void func_800062F8(func_801D6024_E *, s32);
 
+extern void func_80005700(void *);
+extern s32 func_80006214(void *);
 void func_801D6024(func_801D6024_A *arg0, func_801D6024_E **arg1) {
     func_801D6024_D *d = arg0->uC->u5C;
     f32 t;
@@ -156,12 +160,12 @@ typedef struct func_801D6280_StructO { u8 p[4]; func_801D6280_StructN *node; } f
 extern u8 D_801BBBF0[];
 #define global ((func_801D6280_StructG *)D_801BBBF0)
 extern func_801D6280_StructO D_8008DA88;
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80126944();
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
-extern void func_80130F74(f32 *);
+extern s32 func_80130F74(f32 *);
 extern void func_801311F8(u16 *,f32 *,s32,s32,s32);
 void func_801D6280(func_801D6280_StructA *arg0, func_801D6280_StructN **arg1) {
     func_801D6280_StructB *bounds;

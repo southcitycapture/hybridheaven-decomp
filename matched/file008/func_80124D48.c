@@ -42,7 +42,7 @@ void func_801235D0(s32 arg0, s32 arg1);
 void func_801237AC(s32 arg0, s32 arg1);
 void func_80123BF0(s32 arg0, s32 arg1);
 extern void func_8014B8DC(void);
-extern void func_80002BAC(u8);
+extern s32 func_80002BAC(u8);
 extern void func_80005700(s32);
 extern void func_800057DC(s32, void *);
 extern void func_80123934(s32, s32);

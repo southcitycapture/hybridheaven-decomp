@@ -7,7 +7,7 @@ typedef struct func_8035F544_Copy { s32 unk0; s32 unk4; s32 unk8; } func_8035F54
 extern s32 func_80011140(s32, s32, func_8035F544_Copy, s32);
 extern s32 func_80224AC4();
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
-extern void func_802256E4(func_80360EF8_Struct *, s32, s32);
+extern void *func_802256E4(s32, s32, s32);
 typedef struct func_80360AA8_Struct {
     u8 pad[0x30];
     u32 pad0 : 9;

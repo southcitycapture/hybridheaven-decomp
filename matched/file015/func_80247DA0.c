@@ -18,7 +18,7 @@ extern u8 D_80258C84[];
 void func_800058DC(s32, void *);
 s32 func_800178E8();
 void func_800179B0(void *);
-extern void func_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void func_801C2F0C(s32, s16 *);
 struct func_80247DA0_Pkt {
     f32 f0, f4, f8;

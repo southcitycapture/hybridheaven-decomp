@@ -1,11 +1,11 @@
 #include "context.h"
 extern void func_8001F75C(s32);
 extern void func_8001F6E4();
-extern void func_800113D0(s32, s32);
+extern s32 func_800113D0(s32 *, u16 *);
 extern void func_80011198(s32, s32);
 extern void func_80011140();
 extern s32 func_80126A0C(s32, s32, s32);
-extern void func_80116E80(s32);
+extern s32 func_80116E80(u16);
 extern s32 func_8014C068(u16);
 extern s32 func_8014C1F0(u16);
 extern s32 func_8014B3F0(s32);
@@ -41,7 +41,7 @@ typedef struct func_803784CC_Vec {
 } func_803784CC_Vec;
 
 #define G ((u8 *)&D_801BBBF0)
-extern void D_80011140(s32, s32, func_803784CC_Vec, s32);
+extern u16 D_80011140(s32, s32, func_803784CC_Vec, s32);
 #define CALL_80011140 D_80011140
 #define VEC(p) (*(func_803784CC_Vec *)(p))
 

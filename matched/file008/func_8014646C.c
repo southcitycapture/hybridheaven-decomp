@@ -17,8 +17,8 @@ typedef struct func_80146178_Global {
     func_80146178_Struct *unkC;
 } func_80146178_Global;
 extern struct func_80146178_Global D_80181A84;
-extern void func_80005E44(void *a0, void *a1);
-extern void func_80006214(void *a0);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 
 
 extern u8 D_80171CF0[];

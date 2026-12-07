@@ -27,7 +27,7 @@ typedef struct {
 extern func_8038D000_Glob D_801BBBF0;
 extern u8 D_801BC03C[];
 extern f32 D_801BC3D8[];
-extern void *func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 void func_8038D470(void *arg0, void *arg1, void *arg2);
 
 
@@ -60,7 +60,7 @@ typedef struct {
     u32 b31 : 1;
     u32 rest38 : 31;
 } func_8038D5BC_P;
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58(void *, void *);
 extern u8 func_8022B3E0[];
 extern u8 D_8038D5BC[];
 

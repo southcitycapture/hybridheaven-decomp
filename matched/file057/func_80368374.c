@@ -16,9 +16,9 @@ typedef struct func_80368284_Struct {
     s32 unk4;
     s32 unk8;
 } func_80368284_Struct;
-void func_8013A334(func_80368284_Struct *, s32, s32, u16);
+extern void *func_8013A334(void *, void *, void *, u16);
 s32 func_802237B0();
-void func_802254F8(s32, s32, s32);
+extern s32 func_802254F8(s32, s32, s32);
 extern void func_8036265C();
 void func_80368284(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4, u16 arg5);
 void func_803682FC(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4);

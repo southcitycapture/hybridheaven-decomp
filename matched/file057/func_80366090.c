@@ -4,7 +4,7 @@ typedef struct func_80366090_Struct { s32 a; s32 b; s32 c; } func_80366090_Struc
 typedef struct func_80366090_S2 { u8 p0[2]; s16 s2; u8 p4[0x2C]; u32 u30; } func_80366090_S2;
 extern s32 func_80011140(s32, s32, func_80366090_Struct, s32);
 extern void func_8013A28C(s32, func_80366090_Struct);
-extern void func_80010550(s32, s32);
+extern u16 func_80010550(u32 **, void *);
 extern s32 func_8022397C();
 extern struct func_803673B4_StructGlobal D_801BBBF0;
 extern void func_800058DC(s32, void *);

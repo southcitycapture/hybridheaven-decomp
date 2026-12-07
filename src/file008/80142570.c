@@ -863,7 +863,7 @@ extern u8 D_8018F7A8[];
 extern u8 D_8018F7B0[];
 extern u8 D_8018F7D0[];
 extern void func_8001A804(u8, void *, ...);
-extern void func_8001B204(u8, s16, s16, void *, ...);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 void func_8014456C(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)
 u8 arg0; s16 arg1; s16 arg2; u8 arg3; u8 arg4; u8 arg5; u16 arg6; u8 arg7; u8 arg8;
 {
@@ -941,7 +941,7 @@ u8 arg0; s16 arg1; s16 arg2; u8 arg3; u8 arg4; u8 arg5; u16 arg6; u8 arg7; u8 ar
 #define D_8018F7D4 D_8018F7D4__func_80144A4C
 #define func_8001B194 func_8001B194__func_80144A4C
 
-extern void D_8001A804(u8, void *, s32, s32, s32);
+extern void D_8001A804(u8, u8 *, ...);
 extern void func_8001B194(u8, s16, s16, u8);
 extern u8 D_8018F7D4[];
 
@@ -963,7 +963,6 @@ u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
         y = 0;
     }
     D_8001A804(a0, D_8018F7D4, a1, y, n);
-    do {} while (0);
     v = 0;
     if (a2 < a3 + 2) v = a2 - a3 - 2;
     n = a4 - 1;

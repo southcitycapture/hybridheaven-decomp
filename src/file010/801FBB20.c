@@ -49,8 +49,8 @@ void func_801FBB3C(s32 arg0, s32 arg1) {
 #define func_80146208 func_80146208__func_801FBC28
 #define func_80146894 func_80146894__func_801FBC28
 #define func_801FBDF4 func_801FBDF4__func_801FBC28
-extern void func_80116E80(s32);
-extern void func_801170DC(s32);
+extern s32 func_80116E80(u16);
+extern s32 func_801170DC(u16);
 extern void func_801451C0(void *, s32);
 extern s32 func_80146208(s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_80146894(s32, s32, u8 *, f32, f32, s32);
@@ -225,8 +225,8 @@ typedef struct func_801FC160_Struct2 {
     u8 pad0[0x10];
     func_801FC160_Node *n;
 } func_801FC160_Struct2;
-extern void func_80006214(void *);
-extern void func_80146208(void *, s16 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_80006214(void *);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern void func_801465A0(void *, void *, u16, s32, s32);
 extern void func_8014677C(void *, s32, u16);
 

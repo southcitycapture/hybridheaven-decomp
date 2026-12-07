@@ -77,8 +77,8 @@ extern u8 D_801E11D0;
 void func_801CE5A8(s32 arg0);
 extern s32 func_80010550(void *, void *);
 extern s32 func_80011140(void *, void *, func_801CDFAC_V, u32);
-extern void func_8013A28C(void *, func_801CDFAC_W);
-extern void func_8013A334(void *, void *, void *, s32);
+extern void func_8013A28C(s32, s32, s32, s32);
+extern void *func_8013A334(void *, void *, void *, u16);
 extern void func_801CE5D8(void *);
 extern struct func_801CDFAC_G D_8008DA88;
 extern u8 D_801BC025[];
@@ -322,7 +322,7 @@ void func_801CE488(s32 arg0) {
 #define D_801D9268 D_801D9268__func_801CE494
 #define D_801D92C0 D_801D92C0__func_801CE494
 #define func_80006214 func_80006214__func_801CE494
-extern void func_80006214(void *);
+extern s32 func_80006214(void *);
 
 struct func_801CE494_StructData {
     u8 pad[4];
@@ -401,7 +401,7 @@ void func_801CE5A8(s32 arg0) {
 #define D_801E11E8 D_801E11E8__func_801CE5D8
 #define func_80034C24 func_80034C24__func_801CE5D8
 #define func_801C0B2C func_801C0B2C__func_801CE5D8
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 extern f64 func_80034C24(u64);
 struct func_801CE5D8_Struct { f32 unk0; s32 unk4; };
 extern struct func_801CE5D8_Struct D_801DAC90[];
@@ -471,9 +471,9 @@ void func_801CE5D8(void *arg0) {
 
 /* Readonly constants retained after the last ASM donor became C. */
 
-static const unsigned char rodata_801CDE80[] = {
-    0x53, 0x50, 0x52, 0x49, 0x54, 0x45, 0x20, 0x68, 0x65, 0x61, 0x70, 0x53, 0x70, 0x72, 0x3D, 0x20,
-    0x25, 0x64, 0x2E, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x46, 0x52, 0x45, 0x45, 0x20, 0x53, 0x50, 0x52,
-    0x49, 0x54, 0x45, 0x20, 0x44, 0x4F, 0x42, 0x4A, 0x2E, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
+/* Readonly diagnostics, formerly D_801DD400.s. */
+const u8 D_801DD400[0x30] =
+    "SPRITE heapSpr= %d.\n\000\000\000\000"
+    "FREE SPRITE DOBJ.\n\000\000"
+    "\000\000\000";
 /* hh-owned-pool func_801CE5D8 801DD430 801DD438 */

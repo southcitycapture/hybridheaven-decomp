@@ -28,8 +28,8 @@ typedef struct {
 extern func_8037C8F8_StructArg D_80216B90;
 extern s16 D_80388A70;
 extern void func_800058DC(s32, void (*)(void));
-extern void func_80010550(s32, void *);
-extern void func_80011140(s32, void *, func_8037C8F8_StructArg, s32);
+extern u16 func_80010550(u32 **, void *);
+extern u16 func_80011140(s32, s32, func_8037C8F8_StructArg, s32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);

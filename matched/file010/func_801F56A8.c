@@ -1,6 +1,6 @@
 #include "common.h"
 extern void (*D_80216D10[])(void *, s32);
-extern void func_8001F74C(void);
+extern void func_8001F74C(void *);
 extern s32 func_80133A24(u32);
 void func_801F3B5C(s32 arg0);
 s32 func_801F5490(void *arg0);
@@ -57,7 +57,7 @@ typedef struct func_801F56A8_Struct {
 } func_801F56A8_Struct;
 extern s32 func_80126CC0(void *, void *);
 extern void func_80133980(u32);
-extern void func_8013B570(void *, u16, s32, s32, void *);
+extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_801FA0B0(u16, u8);
 extern void func_801FA220(void *);
 extern s32 D_8021AFE0;

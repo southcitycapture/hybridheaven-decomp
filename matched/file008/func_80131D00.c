@@ -6,8 +6,8 @@ struct func_80131D00_Struct {
     u16 unk3C;
 };
 extern void func_800057DC(void *a0, void *a1);
-extern void func_8001B204(s32 a0, s32 a1, s32 a2, void *a3);
-extern void func_8012FE50(s32 a0, s32 a1, s32 a2, s32 a3, s32 stack);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern u16 D_80089474[];
 extern u8 D_80162FC0[];
 extern u8 D_8018D6E0[];

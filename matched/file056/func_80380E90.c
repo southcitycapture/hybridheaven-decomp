@@ -4,6 +4,7 @@ extern void func_8001F74C(void);
 extern void func_80380EEC();
 extern void *D_80388D84[];
 
+extern void func_800058DC(void *, s32);
 void func_80380E90(u8 *arg0, s32 arg1) {
     void (*temp_v0)(u8 *, s32);
 

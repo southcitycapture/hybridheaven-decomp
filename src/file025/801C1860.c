@@ -51,6 +51,7 @@ typedef struct func_801C18CC_StructOut {
     s32 w;
 } func_801C18CC_StructOut;
 
+extern s32 func_801C1CF0(s32, s32, s32);
 s32 func_801C18CC(s32 arg0, func_801C18CC_StructInput *arg1) {
     s32 i;
 
@@ -236,7 +237,7 @@ s32 func_801C1C84(void) {
 /* Same signature as context.h's func_801BF680, spelled with the struct tag so it
    works before the typedef func_801C1CF0_Struct is declared later in the source file. */
 struct func_801C1CF0_Struct;
-extern void func_801BF680(s32, struct func_801C1CF0_Struct **);
+extern s32 func_801BF680(s32, s32 *);
 
 s32 func_801C1C90(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp24;

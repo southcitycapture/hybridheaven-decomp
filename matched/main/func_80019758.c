@@ -17,7 +17,7 @@ typedef struct func_8001800C_Struct {
 } func_8001800C_Struct;
 extern func_8001800C_Struct D_8008EC18[];
 extern u8 D_8008EE81;
-extern s32 func_800058DC(s32, void *);
+extern void func_800058DC(void *, s32);
 extern void func_80017BB8();
 typedef struct func_8001800C_Struct5 {
     u8 b[5];

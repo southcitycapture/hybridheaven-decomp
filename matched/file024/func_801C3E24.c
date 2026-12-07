@@ -6,6 +6,7 @@ extern u8 func_801C3F48[];
 extern s32 func_8013EA54();
 typedef struct func_801C3E24_S2 { u8 pad[0x28]; s16 unk28; } func_801C3E24_S2;
 
+extern s32 func_80006214(void *);
 void func_801C3E24(s32 arg0, func_801C3E24_S2 **arg1) {
     u8 c;
     u8 v;

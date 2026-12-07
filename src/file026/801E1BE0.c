@@ -126,7 +126,7 @@ s32 func_801E1DD0(s32 arg0, s32 arg1) {
 
 /* context.h declarations used below, placed early so the function sees them */
 extern s32 func_8038D8B8[];
-void func_80006214(s32);
+extern s32 func_80006214(void *);
 extern struct func_801F6914_Struct1 *D_8038D8D0;
 
 struct func_801E1E0C_Struct2 {
@@ -147,7 +147,7 @@ struct func_801E1E0C_Struct0 {
     struct func_801E1E0C_Struct1 *unk0;
 };
 
-extern void func_80005E44(s32 a, void *b);
+extern void *func_80005E44(s32, void *);
 extern void func_8012C89C(s32 a, s32 b, s32 c, s32 d);
 extern u8 func_8038D830[];
 
@@ -245,7 +245,7 @@ s32 func_801E2024(s32 arg0, s32 arg1) {
 #define func_8001B204 func_8001B204__func_801E2074
 #define func_801302CC func_801302CC__func_801E2074
 #define func_8038D28C func_8038D28C__func_801E2074
-extern void func_8001B204(s32, s32, s32, void *);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern s32 func_801302CC(void);
 extern s32 func_8038D28C(s32 arg0);
 
@@ -306,7 +306,7 @@ s32 func_801E2074(s32 arg0, s32 arg1)
 #undef func_8038D28C
 
 
-extern void func_8001B204(s32, s32, s32, void *);
+extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_801FBBD0[];
 extern u8 D_801FBBD4[];
 
@@ -981,7 +981,7 @@ struct func_801E38D0_StructP {
     struct func_801E38D0_StructQ *unk0;
 };
 
-extern void func_80005E44(s32, void *);
+extern void *func_80005E44(s32, void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 func_8038D850;
 extern struct func_801E38D0_StructP *func_8038D854;
@@ -1736,7 +1736,7 @@ s32 func_801E48A8(s32 arg0, s32 arg1) {
 
 
 extern struct func_801EC668_StructA func_801DAAF0;
-extern void func_80005670(void *a, void *b);
+extern void *func_80005670(void *, s32 *);
 extern void func_801CC530(void);
 extern void func_801D03E0(s32 a);
 extern void func_801D03EC(s32 a);
@@ -4897,7 +4897,7 @@ struct func_801EB49C_StructP {
     struct func_801EB49C_StructQ *unk0;
 };
 
-extern void func_80005E44(s32, void *);
+extern void *func_80005E44(s32, void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern struct func_801EB49C_StructP *func_8038D854;
 
@@ -7477,7 +7477,7 @@ s32 func_801EF854(s32 arg0, s32 arg1) {
 
 extern u8 D_801FD460[];
 extern s32 D_801FB6E0;
-extern s32 D_8001B204(s32, s32, s32, void *);
+extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_8038CAF4(u8 *, s32, s32);
 
 s32 func_801EF8A4(s32 arg0, s32 arg1) {

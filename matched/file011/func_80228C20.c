@@ -36,7 +36,7 @@ typedef struct func_80228C20_StructArg {
     func_80228C20_StructArgC *unkC;
 } func_80228C20_StructArg;
 
-void func_8001EF38(f32, f32);
+s16 func_8001EF38(f32, f32);
 
 s32 func_80228C20(arg0)
 func_80228C20_StructArg *arg0;
@@ -47,10 +47,10 @@ func_80228C20_StructArg *arg0;
     if (arg0->unkC->unkC == ((func_80228C20_StructGlobal *)&D_801BBBF0)->unkDC) {
         temp_v0 = (*((func_80228C20_StructGlobal *)&D_801BBBF0)->unk448)->unk24->unk2C;
         temp_v1 = ((func_80228C20_StructGlobal *)&D_801BBBF0)->unkE0->unk2C;
-        func_8001EF38(temp_v0->unkC - temp_v1->unkC, temp_v0->unk4 - temp_v1->unk4);
+        return func_8001EF38(temp_v0->unkC - temp_v1->unkC, temp_v0->unk4 - temp_v1->unk4);
     } else {
         temp_v1 = ((func_80228C20_StructGlobal *)&D_801BBBF0)->unkE0->unk2C;
         temp_v0 = (*((func_80228C20_StructGlobal *)&D_801BBBF0)->unk448)->unk24->unk2C;
-        func_8001EF38(temp_v1->unkC - temp_v0->unkC, temp_v1->unk4 - temp_v0->unk4);
+        return func_8001EF38(temp_v1->unkC - temp_v0->unkC, temp_v1->unk4 - temp_v0->unk4);
     }
 }

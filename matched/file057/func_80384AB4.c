@@ -2,13 +2,15 @@
 extern void func_8001B204();
 extern u16 D_801BBC1C;
 extern u8 D_80389B8C[];
-extern s32 func_80231D84(f32, f32, f32, s32, s32);
+extern u8 func_80231D84(f32, f32, s32, s16, u8);
 struct func_80384AB4_Struct {
     u8 pad0[0x0C];
     u8 *unkC;
     u8 pad10[0xA0];
     s16 unkB0;
 };
+extern void *func_80005670(void *, s32 *);
+extern void func_80005700(void *);
 void func_80384AB4(struct func_80384AB4_Struct *arg0, s32 arg1) {
     s32 i = 0;
     s32 r;

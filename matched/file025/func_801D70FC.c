@@ -1,9 +1,9 @@
 #include "common.h"
 u8 func_801D70FC_bss_prefix[8];
-extern s32 func_8012D894(void *, s32, s32);
+extern void func_8012D894(void *, u16, s32);
 
 struct func_801D70FC_Struct { f32 unk0; s32 unk4; };
-extern u64 func_801C0B2C();
+extern void func_801C0B2C(void);
 extern f64 func_80034C24();
 extern struct func_801D70FC_Struct D_801DBA38[];
 u64 D_801E1798;

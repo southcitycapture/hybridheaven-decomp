@@ -1,7 +1,7 @@
 #include "common.h"
 extern void (*D_80216D10[])(void *, s32);
 extern s32 D_8013A334(f32 *, s32, void *, s32);
-extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 D_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 struct func_801F3FFC_Node {
     u8 pad0[8];
     f32 unk8;
@@ -66,7 +66,7 @@ struct func_801F83B8_StructObj {
     struct func_801F83B8_StructQ *unk5C;
 };
 extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 void func_801F83B8(struct func_801F83B8_StructObj *arg0, s32 arg1) {
     struct func_801F83B8_StructQ *sp8C;
     f32 a[3];

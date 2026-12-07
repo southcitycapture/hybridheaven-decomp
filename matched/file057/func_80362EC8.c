@@ -15,6 +15,7 @@ typedef struct func_80362EC8_Struct {
     func_80362EC8_StructA *unk68;
 } func_80362EC8_Struct;
 
+extern void func_80011198();
 void func_80362EC8(func_80362EC8_Struct *arg0, s32 arg1) {
     s32 sp24;
     func_80362EC8_StructA *temp_a3;

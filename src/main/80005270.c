@@ -296,7 +296,7 @@ void func_80005700(void *arg0) {
 
 
 #define func_80005670 func_80005670__decl228
-extern void func_80005670(s32, s32);
+extern void *func_80005670(void *, s32 *);
 
 struct func_800057DC_Struct {
     u8 pad[0xC];
@@ -356,8 +356,8 @@ func_8000582C_Struct *func_8000582C(s32 arg0, func_8000582C_Struct *arg1) {
 
 
 
-void func_800058B8(s32 a) {
-    func_8000582C(a, D_80089378);
+void *func_800058B8(s32 a) {
+    return func_8000582C(a, D_80089378);
 }
 
 
@@ -813,8 +813,8 @@ void *func_80005ED8(s32 arg0, void *arg1, s32 arg2) {
 }
 
 
-void func_80005F6C(s32 arg0, struct func_80005E44_Struct *arg1) {
-    func_80005E44(arg0, arg1);
+void *func_80005F6C(s32 arg0, struct func_80005E44_Struct *arg1) {
+    return func_80005E44(arg0, arg1);
 }
 
 

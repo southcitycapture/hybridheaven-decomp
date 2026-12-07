@@ -2,6 +2,7 @@
 
 extern u16 D_801BBC1C;
 
+extern s32 func_80236C9C(void);
 s32 func_801491FC(void) {
     s32 var_s0;
     s32 var_v1;

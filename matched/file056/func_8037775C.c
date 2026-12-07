@@ -13,9 +13,9 @@ typedef struct func_8037769C_Glob {
 extern struct func_8037769C_Glob D_80216B90;
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550();
-extern void func_80011140(s32, void *, func_8037769C_Glob, s32);
-extern void func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_8014B4A0(u16, f32 *);
+extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8014B4A0(u16, void *);
 
 struct func_8037775C_StructV {
     f32 x;
@@ -29,8 +29,8 @@ struct func_8037775C_Struct {
     u8 pad[0x5C];
     s32 unk5C;
 };
-extern void func_80126E88(s32);
-extern void D_8014C194(u16);
+extern s32 func_80126E88(s32);
+extern s32 D_8014C194(unsigned int);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);

@@ -1,3 +1,4 @@
+extern s32 D_801E8178__func_801E5108_w;
 #include "common.h"
 extern s32 D_801E8178;
 extern s32 D_801E81C8;
@@ -5,7 +6,7 @@ extern s32 func_801C0B8C(u64);
 extern s32 func_801C86FC(s32, f32, s32, f32, f32, f32, s32);
 
 
-#define STATE0W (*(s32 *)((u8 *)&D_801E81C8 - 0x50))
+#define STATE0W D_801E8178__func_801E5108_w
 
 #define STATE3 D_801E8178
 #define STATE4 D_801E8178

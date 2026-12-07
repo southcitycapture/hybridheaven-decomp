@@ -1,7 +1,7 @@
 #include "common.h"
 #define CTX_CAT2(a, b) a##b
 #define CTX_CAT(a, b) CTX_CAT2(a, b)
-extern s32 func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern void func_80020718(s32);
 extern s32 func_80133A24(s32);
 void func_802463EC(s32 arg0, s32 arg1);

@@ -28,8 +28,8 @@ typedef struct func_8024B090_SA {
 
 extern s32 func_80126CC0(void *, void *);
 extern u8 func_80126EAC[];
-extern void func_80005E44(void *, void *);
-extern void func_80006214(void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_800058DC(void *, void *);
 struct func_8024B2D8_Struct;
@@ -86,10 +86,11 @@ typedef struct func_8024B2D8_Struct {
     f32 unk44;
 } func_8024B2D8_Struct;
 
-extern void func_801518D4();
+extern s32 func_801518D4(u8, u8, s32);
 extern void func_80020718(s32);
 extern void func_8024B350();
 
+extern s32 func_80133A24(s32);
 void func_8024B2D8(func_8024B2D8_Struct *arg0, s32 arg1) {
     if (func_80133A24(0x80) != 0) {
         if (arg0->unk3C++ >= 0x2D) {
@@ -102,7 +103,9 @@ void func_8024B2D8(func_8024B2D8_Struct *arg0, s32 arg1) {
 }
 #undef func_8024B350
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/8024B090/_ro_func_8024B350.s")
+/* Readonly diagnostics, formerly _ro_func_8024B350.s. */
+const u8 D_80259330[0x38] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08demo.c";
 
 #define func_8024B4C4 func_8024B4C4__func_8024B350
 
@@ -111,10 +114,10 @@ typedef struct func_8024B350_S1 { u8 pad[4]; struct { u8 pad[0x30]; func_8024B35
 typedef struct func_8024B350_G { u8 pad[0x2C]; func_8024B350_S2 *unk2C; } func_8024B350_G;
 typedef struct func_8024B350_A0 { u8 pad[0x44]; f32 unk44; } func_8024B350_A0;
 extern func_8024B350_G *D_801BBCD0;
-extern u8 D_80259330[];
+extern const u8 D_80259330[];
 
 extern void func_8024B4C4();
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void func_8024B350(func_8024B350_A0 *arg0, func_8024B350_S1 *arg1) {
     if (arg0->unk44 > -1.0) {
@@ -129,10 +132,12 @@ void func_8024B350(func_8024B350_A0 *arg0, func_8024B350_S1 *arg1) {
 }
 #undef func_8024B4C4
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/8024B090/_ro_func_8024B4C4.s")
+/* Readonly diagnostics, formerly _ro_func_8024B4C4.s. */
+const u8 D_80259368[0x38] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08demo.c";
 
 #define func_8024B654 func_8024B654__func_8024B4C4
-extern u8 D_80259368[];
+extern const u8 D_80259368[];
 
 struct func_8024B654_StructState;
 struct func_8024B654_StructObject;
@@ -169,7 +174,7 @@ struct func_8024C5B4_Struct {
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_8012FE50(s32, s32, s32, s32, s32);
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 
 typedef struct func_8024B654_StructState {
     u8 pad[0x3C];
@@ -215,7 +220,9 @@ void func_8024B654(func_8024B654_StructState *arg0, func_8024B654_StructObject *
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file015/8024B090/_ro_func_8024B758.s")
+/* Readonly diagnostics, formerly _ro_func_8024B758.s. */
+const u8 D_802593A0[0x38] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08demo.c";
 
 #define func_8024B350_G func_8024B350_G__func_8024B758
 #define func_8024B350_S2 func_8024B350_S2__func_8024B758
@@ -263,7 +270,7 @@ extern void func_80133980(s32);
 extern func_8024B758_Tab D_8018294C[];
 extern func_8024B758_Tab D_80182952[];
 extern func_8024B758_Tab D_80182954[20];
-extern u8 D_802593A0[];
+extern const u8 D_802593A0[];
 
 s32 func_8024B758(func_8024B758_Struct *arg0, s32 arg1) {
     union { func_8024B758_StructA a; func_8024B758_StructB b; } u;

@@ -1,6 +1,6 @@
 #include "context.h"
 extern u16 D_801BCAE0;
-s32 func_800058DC(void *arg0, void *arg1);
+extern void func_800058DC(void *, s32);
 
 
 typedef struct func_801EFD14_Obj {
@@ -10,10 +10,10 @@ typedef struct func_801EFD14_Obj {
 
 
 extern s32 func_80010550(s32, void *);
-extern void func_80011140(s32, void *, func_801EFD14_Table, s32);
+extern u16 func_80011140(s32, s32, func_801EFD14_Table, s32);
 extern func_801EFD14_Table D_80216B90;
 extern func_801EFD14_Table D_80216BCC;
-extern void func_801E5010(void);
+extern void func_801E5010(void *, s32);
 
 void func_801EFD14(func_801EFD14_Struct *arg0, s32 arg1) {
     func_801EFD14_Obj *temp_a1;

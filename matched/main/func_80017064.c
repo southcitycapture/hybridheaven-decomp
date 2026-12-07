@@ -10,7 +10,6 @@ s32 func_80017064(u16 arg0)
   {
     if (func_80017014(i) == arg0)
     {
- do { } while (0);
       return i;
     }
   }
