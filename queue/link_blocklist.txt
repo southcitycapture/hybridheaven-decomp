@@ -1,8 +1,4 @@
 # seg func: matches in its file but breaks the whole-ROM link (see srcbuild.link_blocked)
 # reserved (Zach, 2026-10-28): the last functions of file036, which holds "JONNY SAYS, MERRY XMAS." / "HOLY SAYS, MERRY XMAS.";
 # matched last, to complete the 100%. Remove these four lines then.
-file036 func_801E2708  reserved: finale, lands last (right after every other C function; Zach 12-05: no fixed date)
-file036 func_801E27E4  reserved: finale, lands last (right after every other C function; Zach 12-05: no fixed date)
-file036 func_801E2B54  reserved: finale, lands last (right after every other C function; Zach 12-05: no fixed date)
-file036 func_801E2D2C  reserved: finale, lands last (right after every other C function; Zach 12-05: no fixed date)
 # approved switch gaps (Zach, 2026-10-26): registered under the old layout, do not build in the per-file rodata layout yet

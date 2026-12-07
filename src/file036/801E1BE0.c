@@ -217,9 +217,48 @@ s32 func_801E2684(s32 arg0, s32 arg1) {
     return 0xB;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file036/801E1BE0/func_801E2708.s")
+s32 func_801E2708(s32 arg0, s32 arg1) {
+    f32 b;
+    f32 a;
+    b = 21.1f;
+    a = 46.5f;
+    if (D_8038C17C(0.0f, (1.6666679f), 54.6f, 12.1f, (12.3f), (51.1f), 14.5f, 25.5f, (45.3f), 13.0f, a, (45.4f), (15.1f), a, b, b) != 0) {
+        D_8038C158();
+        return 0xD;
+    }
+    return 0xC;
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file036/801E1BE0/func_801E27E4.s")
+#define D_801E5200 D_801E5200__func_801E27E4
+#define func_801E2E4C_Struct func_801E2E4C_Struct__func_801E27E4
+typedef struct func_801E2E4C_Struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[4];
+    f32 unk14;
+    f32 unk18;
+} func_801E2E4C_Struct;
+extern func_801E2E4C_Struct D_801E5200;
+
+
+s32 func_801E27E4(s32 arg0, s32 arg1) {
+    if (D_8038C17C(0.0f, 2.666668f, 50.8f, 16.0f, 24.9f, 50.5f, 16.2f, 26.8f, 46.5f, 15.5f, 45.1f, 46.5f, 15.9f, 45.1f, 14.2f, 14.2f) != 0) {
+        D_801E5200.unk0 = 40.0f;
+        D_801E5200.unk4 = 50.0f;
+        D_801E5200.unk8 = -100.0f;
+        D_801E5200.unkC = 1.0f;
+        D_801E5200.unk14 = 0.1f;
+        D_801E5200.unk18 = 0.2f;
+        func_801C7A74(&D_801E5200);
+        D_8038C158();
+        return 0xE;
+    }
+    return 0xD;
+}
+#undef D_801E5200
+#undef func_801E2E4C_Struct
 
 typedef struct func_801E2904_Struct {
     f32 unk0;
@@ -266,7 +305,18 @@ s32 func_801E2A24(s32 arg0, s32 arg1) {
     return 0xF;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file036/801E1BE0/func_801E2B54.s")
+s32 func_801E2B54(s32 arg0, s32 arg1) {
+    f32 a, b, c, d;
+    a = 44.2f;
+    b = -39.4f;
+    c = 44.4f;
+    d = -97.6f;
+    if (D_8038C17C(0.0f, 2.0f, a, 17.3f, b, a, 16.5f, b, c, 15.5f, d, c, 14.7f, d, 13.5f, 13.5f) != 0) {
+        D_8038C158();
+        return 0x11;
+    }
+    return 0x10;
+}
 
 #define func_801E2E4C_Struct func_801E2E4C_Struct__func_801E2C20
 typedef struct func_801E2E4C_Struct {
@@ -300,7 +350,35 @@ s32 func_801E2C20(s32 arg0, s32 arg1)
 }
 #undef func_801E2E4C_Struct
 
-#pragma GLOBAL_ASM("asm/nonmatchings/file036/801E1BE0/func_801E2D2C.s")
+#define D_801E5200 D_801E5200__func_801E2D2C
+#define func_801E2E4C_Struct func_801E2E4C_Struct__func_801E2D2C
+typedef struct func_801E2E4C_Struct {
+    f32 unk0;
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[4];
+    f32 unk14;
+    f32 unk18;
+} func_801E2E4C_Struct;
+extern func_801E2E4C_Struct D_801E5200;
+s32 func_801E2D2C(s32 arg0, s32 arg1) {
+    if (D_8038C17C(0.0f, 4.0f, 64.2f, 12.3f, -13.2f, 64.9f,
+                   12.3f, -13.0f, 45.0f, 16.0f, 45.9f, 45.6f,
+                   16.0f, 46.1f, 10.1f, 10.1f) != 0) {
+        D_801E5200.unk0 = 30.0f;
+        D_801E5200.unk4 = 50.0f;
+        D_801E5200.unk8 = -130.0f;
+        D_801E5200.unkC = 1.2f;
+        D_801E5200.unk14 = 0.04f;
+        D_801E5200.unk18 = 0.2f;
+        func_801C7A74(&D_801E5200);
+        return 0x13;
+    }
+    return 0x12;
+}
+#undef D_801E5200
+#undef func_801E2E4C_Struct
 
 
 

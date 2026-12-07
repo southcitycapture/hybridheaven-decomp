@@ -1,8 +1,8 @@
 # Research results
 
-Progress as of 2026-12-06: **99.79% of the code** (15906 of 15938 functions, including duplicates).
+Progress as of 2026-12-07: **99.83% of the code** (15910 of 15938 functions, including duplicates).
 
-**27740 model runs, $10058.44 API-equivalent in total** (local and cloud). Of the **15763 functions now in C**, **7619 were matched by AI workers** (≈ $1.320 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 318 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27744 model runs, $10058.44 API-equivalent in total** (local and cloud). Of the **15767 functions now in C**, **7623 were matched by AI workers** (≈ $1.319 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 318 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -970,5 +970,6 @@ Progress as of 2026-12-06: **99.79% of the code** (15906 of 15938 functions, inc
 | `blastOpusSix` | blastOpusSix | opus-5-5 | 1 | 0 | 0% | $0.27 | – |  |
 | `blastAstraSix` | blastAstraSix | openai/gpt-6.2-astra | 6 | 3 | 50% | $0.00 | – |  |
 | `blastFableSix` | blastFableSix | fable-5-2 | 3 | 3 | 100% | $20.21 | $6.737 |  |
+| `finaleLand` | finaleLand | finale (saved 12-06, verified) | 4 | 4 | 100% | $0.00 | – |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.
