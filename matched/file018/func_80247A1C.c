@@ -15,7 +15,7 @@ typedef struct func_80247A1C_StructArg0 {
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550();
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern u8 D_8025C338[];
+extern const u8 D_8025C338[];
 extern f32 D_8025C5CC;
 extern void func_80247B20();
 

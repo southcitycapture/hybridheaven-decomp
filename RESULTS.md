@@ -2,7 +2,7 @@
 
 Progress as of 2026-12-08: **99.83% of the code** (15910 of 15938 functions, including duplicates).
 
-**27791 model runs, $10063.76 API-equivalent in total** (local and cloud). Of the **15767 functions now in C**, **7623 were matched by AI workers** (≈ $1.320 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 318 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
+**27809 model runs, $10070.41 API-equivalent in total** (local and cloud). Of the **15767 functions now in C**, **7623 were matched by AI workers** (≈ $1.321 per function, failures included), **7580 were placed by propagation** (a match copied onto identical-shape code), 246 came from decomp-permuter and 318 from other sources (libultra built from source, early hand work). In the table below, *Matched* counts verified results per batch, so a function matched in several experiments is counted in each.
 
 | Batch | What | Model | Runs | Matched | Rate | API-equiv cost | Per match | Weekly usage |
 |---|---|---|---|---|---|---|---|---|
@@ -968,8 +968,8 @@ Progress as of 2026-12-08: **99.83% of the code** (15910 of 15938 functions, inc
 | `blastOpusSix` | blastOpusSix | opus-5-5 | 4 | 3 | 75% | $2.68 | $0.892 |  |
 | `blastAstraSix` | blastAstraSix | openai/gpt-6.2-astra | 10 | 5 | 50% | $0.00 | – |  |
 | `blastAstraRepair` | blastAstraRepair | openai/gpt-6.2-astra | 215 | 44 | 20% | $0.00 | – |  |
-| `blastOpusRepair` | blastOpusRepair | opus-5-5 | 281 | 218 | 78% | $185.29 | $0.850 |  |
 | `blastSonnetRepair` | blastSonnetRepair | sonnet-5-5 | 377 | 246 | 65% | $168.45 | $0.685 |  |
-| `blastFableSix` | blastFableSix | fable-5-2 | 20 | 20 | 100% | $76.40 | $3.820 |  |
+| `blastOpusRepair` | blastOpusRepair | opus-5-5 | 299 | 236 | 79% | $191.94 | $0.813 |  |
+| `blastFableSix` | blastFableSix | fable-5-2 | 29 | 29 | 100% | $85.62 | $2.953 |  |
 
 Every match counted here passed the independent exact check (instructions and resolved addresses). `Weekly usage` is the Claude subscription's weekly meter at the start and end of each batch; batches overlapped, so readings are shared. Raw per-run data: `queue/<batch>/results.jsonl`.

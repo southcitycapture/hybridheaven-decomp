@@ -28,7 +28,7 @@ typedef struct func_8024786C_Struct {
     s16 unk90;
 } func_8024786C_Struct;
 void func_8024786C(func_8024786C_Struct *arg0, s32 arg1);
-extern u8 D_8025C2C8[];
+extern const u8 D_8025C2C8[];
 extern f32 D_8025C5C4;
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 

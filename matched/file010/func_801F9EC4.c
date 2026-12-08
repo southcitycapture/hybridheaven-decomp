@@ -19,7 +19,7 @@ void func_801F9EC4(struct func_801F9EC4_Obj *arg0, s32 arg1) {
         func_801FA2E0();
         func_801F467C(((struct func_801F9EC4_Mid *)arg0->unk24->unk2C)->unk12, &sp5C);
         func_80147768((f32 *)&sp5C, 22.0f);
-        sp5B = D_8011AAF4(D_80218C28, 0x9A6, arg0, 0, 2, 1.0f,
+        sp5B = D_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x9A6, arg0, 0, 2, 1.0f,
             arg0->unk24->unk2C->x + sp5C.unk0 + VEC->unk0,
             arg0->unk24->unk2C->y + 5.0f + sp5C.unk4 + VEC->unk4,
             arg0->unk24->unk2C->z + sp5C.unk8 + VEC->unk8,

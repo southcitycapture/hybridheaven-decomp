@@ -2310,7 +2310,7 @@ s32 func_801E5348(s32 arg0, s32 arg1) {
 
 extern f32 D_801F5A60;
 extern void func_801C0D04(s32, s32);
-extern s32 func_801C0DE4(s32, s32, s32);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 s32 func_801E5420(s32 arg0, s32 arg1) {
@@ -2327,7 +2327,7 @@ s32 func_801E5420(s32 arg0, s32 arg1) {
     }
     goto end;
 c1:
-    if (func_801C0DE4(4, 0, 0x40400000) != 0) {
+    if (func_801C0DE4(4, 0, 3.0f) != 0) {
         func_801C0EB0(4, 0);
         return 0x12;
     }
@@ -3647,7 +3647,7 @@ s32 func_801E7AF0(s32 arg0, s32 arg1) {
 
 
 s32 func_801E7B28(s32 arg0, s32 arg1) {
-    if (func_801C0DE4(4, 3, 0x3FC00000) != 0) {
+    if (func_801C0DE4(4, 3, 1.5f) != 0) {
         func_801C0EB0(4, 3);
         func_801D0498(0);
         return 0x12;
@@ -7177,7 +7177,10 @@ s32 func_801ED14C(s32 arg0, s32 arg1) {
     extern s32 func_801D277C();
     func_801ED14C_Struct0 *p;
     f32 n;
-    f32 d;
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 turn_time = 0.5f;
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 walk_time = 2.0f;
 
     if (D_801F488C == 0) goto case0;
     if (D_801F488C == 1) goto case1;
@@ -7185,26 +7188,24 @@ s32 func_801ED14C(s32 arg0, s32 arg1) {
     if (D_801F488C == 3) goto case3;
     return 9;
 case0:
-    if (func_801C0DE4(4, 2, 0x3F000000) != 0) {
+    if (func_801C0DE4(4, 2, turn_time) != 0) {
         func_801C0EB0(4, 2);
         D_801F488C = 1;
     }
-    d = 0.5f;
-    n = (f32)(u32)(d * 30.0f);
+    n = (f32)(u32)(turn_time * 30.0f);
     p = FUNC_801ED14C_OBJ;
     p->unk12 += -86.0f / n;
     goto end;
 case1:
     p = FUNC_801ED14C_OBJ;
-    d = (f32)2.0;
-    n = (f32)(u32)(d * (f32)30.0);
+    n = (f32)(u32)(walk_time * 30.0f);
     *(f32 *)D_801F5A6C = (31.5f - p->unk4) / n;
     *(f32 *)D_801F5A70 = ((-22.7000008f) -p->unkC) / n;
     func_801C0D04(4, 2);
     D_801F488C = 2;
     goto end;
 case2:
-    if (func_801C0DE4(4, 2, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 2, walk_time) != 0) {
         func_801C0EB0(4, 2);
         func_801CC4D8(2, 0x03200000, 0, 0, 15.0f);
         D_801F488C = 3;
@@ -9285,7 +9286,8 @@ typedef struct func_801ED14C_Struct0 {
 } func_801ED14C_Struct0;
 #define OBJ ((func_801ED14C_Struct0 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(D_801DAB14 + 8) + 8) + 8) + 0x24) + 0x2C)))
 s32 func_801F0AEC(s32 arg0, s32 arg1) {
-    f32 d;
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 time = 2.0f;
     func_801ED14C_Struct0 *o;
     u32 n;
 
@@ -9294,8 +9296,7 @@ s32 func_801F0AEC(s32 arg0, s32 arg1) {
     if (D_801F4D08 == 2) goto c2;
     return 9;
 c0:
-    d = (f32)2.0;
-    n = (u32)(d * 30.0f);
+    n = (u32)(time * 30.0f);
     o = OBJ;
     D_801F5A64 = (31.5f - o->unk4) / (f32)n;
     D_801F5A68 = ((-22.7000008f) - o->unkC) / (f32)n;
@@ -9304,7 +9305,7 @@ c0:
     D_801F4D08 = 1;
     goto done;
 c1:
-    if (func_801C0DE4(4, 2, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 2, time) != 0) {
         func_801C0EB0(4, 2);
         func_801CC4D8(2, 0x03200000, 0, 0, 15.0f);
         D_801F4D08 = 2;
@@ -9522,7 +9523,8 @@ typedef struct func_801ED14C_Struct0 {
 s32 func_801F1370(s32 arg0, s32 arg1) {
     func_801ED14C_Struct0 *p;
     u32 n;
-    f32 k;
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 time = 1.5f;
 
     if (D_801F4D08 == 0) goto c0;
     if (D_801F4D08 == 1) goto c1;
@@ -9533,14 +9535,13 @@ c0:
     D_801F4D08 = 1;
     goto end;
 c1:
-    if (func_801C0DE4(4, 2, 0x3FC00000) != 0) {
+    if (func_801C0DE4(4, 2, time) != 0) {
         func_801C0EB0(4, 2);
         func_801D271C(0);
         return 0x1B;
     }
     p = OBJ;
-    k = 1.5f;
-    n = k * 30.0f;
+    n = time * 30.0f;
     p->unk12 += (s16)((2048.0f * (180.0f / n)) / 90.0f);
 end:
     return 0x1A;

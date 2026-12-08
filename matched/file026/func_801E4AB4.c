@@ -27,9 +27,9 @@ s32 func_801E4AB4(s32 arg0, s32 arg1) {
         D_801FB1DC = 0;
         return 4;
     }
-    FUNC_801E4AB4_E->unk4 = (D_801FBFCC__load_func_801E4AB4);
+    FUNC_801E4AB4_E->unk4 = (-17.464f);
     FUNC_801E4AB4_E->unk8 = 0.0f;
-    FUNC_801E4AB4_E->unkC = D_801FBFD0__load_func_801E4AB4;
+    FUNC_801E4AB4_E->unkC = 14.694f;
     FUNC_801E4AB4_E->unk12 = 0;
     return 3;
 }

@@ -20,8 +20,8 @@ typedef struct func_801F8F14_Struct {
 
 s32 func_801F8F14(s32 arg0, s32 arg1) {
     f32 d;
-    f32 k;
-    f32 m;
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 time = 2.0f;
     func_801F8F14_Struct *p;
 
     if (D_80207438 == 0) goto c0;
@@ -35,10 +35,8 @@ c0:
     goto end;
 c1:
     if (func_801D03F8() == 0) {
-        k = (f32)2.0;
-        m = 30.0f;
         p = P801F8F14;
-        d = (u32)(k * m);
+        d = (u32)(time * 30.0f);
         D_80208E14 = ((-19.2999992f) - p->unk4) / d;
         D_80208E18 = (35.5f - p->unkC) / d;
         func_801CC470(4, 0x01680003, 0, 0x1100, 1.0f);
@@ -47,7 +45,7 @@ c1:
     }
     goto end;
 c2:
-    if (func_801C0DE4(4, 4, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 4, time) != 0) {
         func_801C0EB0(4, 4);
         func_801CC4D8(4, 0x03480000, 0, 0, 15.0f);
         D_80207438 = 3;

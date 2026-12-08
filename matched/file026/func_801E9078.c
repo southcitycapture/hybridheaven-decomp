@@ -1,46 +1,55 @@
-#include "context.h"
+#include "common.h"
+struct func_801E7ECC_Struct3 {
+    u8 pad[0x30];
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+};
+struct func_801E7ECC_Struct2 {
+    u8 pad[0x2C];
+    struct func_801E7ECC_Struct3 *unk2C;
+};
+struct func_801E7ECC_Struct1 {
+    u8 pad[0xE8];
+    struct func_801E7ECC_Struct2 *unkE8;
+};
+extern struct func_801E7ECC_Struct1 D_801BBBF0;
+extern f64 func_80034C24();
+u64 func_801C0B2C();
+s32 func_801C0B8C(u64 time);
+struct func_801E1C38_Struct {
+    u8 pad[0x30];
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+    f32 unk3C;
+    f32 unk40;
+    f32 unk44;
+};
 
-extern f64 D_801FC5E0;
-extern f64 D_801FC5E8;
-extern f64 D_801FC5F0;
-extern f64 D_801FC5F8;
-extern f64 D_801FC600;
-extern f64 D_801FC608;
-extern f64 D_801FC610;
-extern f64 D_801FC618;
-extern f64 D_801FC620;
 
 struct func_801E9078_Struct2 {
     u8 pad[0x2C];
     struct func_801E1C38_Struct *unk2C;
 };
 
-extern const f64 D_801FC5E0__load_func_801E9078;
-extern const f64 D_801FC5E8__load_func_801E9078;
-extern const f64 D_801FC5F0__load_func_801E9078;
-extern const f64 D_801FC5F8__load_func_801E9078;
-extern const f64 D_801FC600__load_func_801E9078;
-extern const f64 D_801FC608__load_func_801E9078;
-extern const f64 D_801FC610__load_func_801E9078;
-extern const f64 D_801FC618__load_func_801E9078;
-extern const f64 D_801FC620__load_func_801E9078;
+#define LERP(t, from, to) ((t) * ((to) - (from)) + (from))
+#define P ((struct func_801E9078_Struct2 *)D_801BBBF0.unkE8)->unk2C
+
 s32 func_801E9078(s32 arg0, s32 arg1) {
-    f64 a;
-    f64 b;
+    f64 t;
     u64 r;
 
     if (func_801C0B8C(0x06131FFA) != 0) {
         return 0x18;
     }
     r = func_801C0B2C();
-    a = (f64)(f32)(func_80034C24(r) / D_801FC5E0__load_func_801E9078 - D_801FC5E8__load_func_801E9078) / 2;
-    b = a * (1.0 - 1.0);
-#define P ((struct func_801E9078_Struct2 *)D_801BBBF0.unkE8)->unk2C
-    P->unk30 = b + (D_801FC5F0__load_func_801E9078);
-    P->unk34 = a * (D_801FC5F8__load_func_801E9078) + D_801FC600__load_func_801E9078;
-    P->unk38 = b + (D_801FC608__load_func_801E9078);
-    P->unk3C = b + (D_801FC610__load_func_801E9078);
-    P->unk40 = b + D_801FC618__load_func_801E9078;
-    P->unk44 = b + (D_801FC620__load_func_801E9078);
+    t = (f64)(f32)(func_80034C24(r) / 1000000.0 - 99.91666674613951) / 2;
+    P->unk30 = LERP(t, -180.6, -180.6);
+    P->unk34 = LERP(t, 19.1, 16.4);
+    P->unk38 = LERP(t, -12.8, -12.8);
+    P->unk3C = LERP(t, -196.7, -196.7);
+    P->unk40 = LERP(t, 16.8, 16.8);
+    P->unk44 = LERP(t, -5.6, -5.6);
     return 0x17;
 }

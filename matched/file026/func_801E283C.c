@@ -15,8 +15,8 @@ extern const f32 D_801FBD74__load_func_801E283C;
 extern const f32 D_801FBD78__load_func_801E283C;
 extern const f32 D_801FBD7C__load_func_801E283C;
 s32 func_801E283C(s32 arg0, s32 arg1) {
-    func_8038BE98(D_801FBD6C__load_func_801E283C);
-    func_8038BD50(D_801FBD70__load_func_801E283C, D_801FBD74__load_func_801E283C, 27.1f);
-    D_8038BD88(D_801FBD78__load_func_801E283C, D_801FBD7C__load_func_801E283C, -3.6f);
+    func_8038BE98(33.3f);
+    func_8038BD50(24.1f, 13.4f, 27.1f);
+    D_8038BD88(11.4f, 16.9f, -3.6f);
     return 6;
 }

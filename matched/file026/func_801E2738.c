@@ -26,7 +26,7 @@ s32 func_801E2738(s32 arg0, s32 arg1) {
             return 5;
         }
     } else {
-        D_8038C17C(0.0f, 3.0f, -18.1f, 20.5f, D_801FBD48__load_func_801E2738, -19.0f, D_801FBD4C__load_func_801E2738, D_801FBD50__load_func_801E2738, (D_801FBD54__load_func_801E2738), D_801FBD58__load_func_801E2738, D_801FBD5C__load_func_801E2738, (D_801FBD60__load_func_801E2738), D_801FBD64__load_func_801E2738, D_801FBD68__load_func_801E2738, 25.5f, 21.0f);
+        D_8038C17C(0.0f, 3.0f, -18.1f, 20.5f, 25.7f, -19.0f, 20.7f, 25.3f, (-18.6f), 12.3f, 0.3f, (-17.3f), 12.7f, 0.2f, 25.5f, 21.0f);
     }
     return 4;
 }

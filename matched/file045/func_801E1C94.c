@@ -1,4 +1,5 @@
 #include "common.h"
+
 extern f32 D_801E8050;
 extern s32 D_801E8054;
 extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
@@ -24,6 +25,7 @@ extern f32 D_801E8D10;
 extern f32 D_801E8D14;
 extern f32 D_801E8D18;
 extern f32 D_801E8D1C;
+#define LERP(from, to, t) ((((to) - (from)) * (t)) + (from))
 #define CAMERA (D_801BBBF0.unkE8->unk2C)
 
 s32 func_801E1C94(s32 arg0, s32 arg1) {
@@ -53,7 +55,7 @@ s32 func_801E1C94(s32 arg0, s32 arg1) {
         save3C = (-0.666665f * b) + -121.5f;
         CAMERA->unk3C = save3C;
         D_801E8D18 = save3C;
-        D_801E8D1C = CAMERA->unk44 = ((32.6f - 32.6f) * b) + 32.6f;
+        D_801E8D1C = CAMERA->unk44 = LERP(32.6f, 32.6f, b);
         goto saveFirst;
     }
     if (v < 0x5AU) {
@@ -63,20 +65,20 @@ s32 func_801E1C94(s32 arg0, s32 arg1) {
         goto edgeloadx;
 edgeloadxback:
         b = (f32)(v - 0x32) / 40.0f;
-        CAMERA->unk30 = ((-119.8f - start30) * b) + start30;
-        CAMERA->unk38 = ((31.4f - start38) * b) + start38;
-        CAMERA->unk3C = ((-122.7f - start3C) * b) + start3C;
-        CAMERA->unk44 = ((32.6f - start44) * b) + start44;
+        CAMERA->unk30 = LERP(start30, -119.8f, b);
+        CAMERA->unk38 = LERP(start38, 31.4f, b);
+        CAMERA->unk3C = LERP(start3C, -122.7f, b);
+        CAMERA->unk44 = LERP(start44, 32.6f, b);
         goto doneSaving;
     }
     {
         b = (f32)(v - 0x5A) / 30.0f;
-        CAMERA->unk30 = (-1.0999985f * b) + -119.8f;
-        CAMERA->unk34 = ((16.2f - D_801E8050) * b) + D_801E8050;
-        CAMERA->unk38 = (0.39999962f * b) + 31.4f;
-        CAMERA->unk3C = ((-122.7f - -122.7f) * b) + -122.7f;
-        CAMERA->unk40 = ((-10.1f - D_801E8050) * b) + D_801E8050;
-        CAMERA->unk44 = ((32.6f - 32.6f) * b) + 32.6f;
+        CAMERA->unk30 = LERP(-119.8f, -120.9f, b);
+        CAMERA->unk34 = LERP(D_801E8050, 16.2f, b);
+        CAMERA->unk38 = LERP(31.4f, 31.8f, b);
+        CAMERA->unk3C = LERP(-122.7f, -122.7f, b);
+        CAMERA->unk40 = LERP(D_801E8050, -10.1f, b);
+        CAMERA->unk44 = LERP(32.6f, 32.6f, b);
     }
 doneSaving:
     if (v < 0x5AU) {
@@ -89,7 +91,7 @@ doneSaving:
         if (D_801E8054 == 0) m = 9 - r;
         r = v % 25U;
         b = ((f32)m / 9.0f);
-        D_801E8050 = ((18.0f - 16.0f) * b) + 16.0f;
+        D_801E8050 = LERP(16.0f, 18.0f, b);
         CAMERA->unk40 = D_801E8050;
         p = CAMERA;
         p->unk34 = p->unk40;

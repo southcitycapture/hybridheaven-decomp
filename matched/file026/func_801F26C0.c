@@ -99,72 +99,64 @@ struct func_801F26C0_StructNode {
 #define ROOT26 (*(struct func_801F26C0_StructNode **)&D_801DAB14)
 
 s32 func_801F26C0(s32 arg0, s32 arg1) {
-    f32 shared0, shared1, shared2, shared3, case3a;
     switch (D_801FB7F8) {
     case 0:
-        case3a = D_801FCF70;
-        if (D_8038C17C(0.0f, D_801FCF74, -53.7f, -12.1f,
-            case3a, D_801FCF78, D_801FCF7C, D_801FCF80,
-            case3a, D_801FCF84, D_801FCF88, D_801FCF8C,
-            D_801FCF90, D_801FCF94, 13.5f, D_801FCF98)) {
+        if (D_8038C17C(0.0f, 1.4, -53.7f, -12.1f,
+            2.3f, -21.1f, -1.4f, 19.7f,
+            2.3f, 13.4f, -3.3f, 1.9f,
+            14.4f, -2.2f, 13.5f, 11.1f)) {
             D_8038C158();
             D_801FB7F8 = 1;
         }
         break;
     case 1:
-        if (D_8038C17C(0.0f, D_801FCF9C, -10.3f, 34.3f,
-            D_801FCFA0, D_801FCFA4, 7.0f, D_801FCFA8,
-            D_801FCFAC, D_801FCFB0, D_801FCFB4, D_801FCFB8,
-            13.0f, D_801FCFBC, 41.5f, 41.5f)) {
+        if (D_8038C17C(0.0f, 2.3, -10.3f, 34.3f,
+            -0.2f, -6.3f, 7.0f, 6.6f,
+            3.3f, 8.7f, -5.6f, 4.2f,
+            13.0f, -10.7f, 41.5f, 41.5f)) {
             D_8038C158();
             D_801FB7F8 = 2;
         }
         break;
     case 2:
-        if (D_8038C17C(0.0f, D_801FCFC0, -7.7f, -3.3f,
-            D_801FCFC4, D_801FCFC8, D_801FCFCC, D_801FCFD0,
-            D_801FCFD4, 17.0f, D_801FCFD8, D_801FCFDC,
+        if (D_8038C17C(0.0f, 1.6, -7.7f, -3.3f,
+            -5.1f, -11.6f, 23.4f, 4.3f,
+            3.3f, 17.0f, -15.3f, 2.8f,
             14.5f, -14.5f, 19.0f, 19.0f)) {
             D_8038C158();
             D_801FB7F8 = 3;
         }
         break;
     case 3:
-        shared0 = D_801FCFE0;
-        case3a = D_801FCFE4;
-        if (D_8038C17C(0.0f, D_801FCFE8, 10.7f, 31.5f,
-            D_801FCFEC, D_801FCFF0, D_801FCFF4, 29.0f,
-            case3a, D_801FCFF8, -12.0f, D_801FCFFC,
-            D_801FD000, D_801FD004, shared0, shared0)) {
+        if (D_8038C17C(0.0f, 2.1, 10.7f, 31.5f,
+            -6.9f, 15.1f, 21.8f, 29.0f,
+            2.3f, 13.9f, -12.0f, 2.9f,
+            14.3f, -0.4f, 26.8f, 26.8f)) {
             D_8038C158();
             D_801FB7F8 = 4;
         }
         break;
     case 4:
-        shared0 = D_801FD008;
-        shared1 = D_801FD00C;
-        shared2 = D_801FD010;
-        shared3 = D_801FD014;
-        if (D_8038C17C(0.0f, D_801FD018, 2.5f, 103.5f,
-            D_801FD01C, 1.0f, 30.5f, -1.5f,
-            shared0, shared1, shared2, shared0,
-            shared1, shared2, shared3, shared3)) {
+        if (D_8038C17C(0.0f, 1.9, 2.5f, 103.5f,
+            0.4f, 1.0f, 30.5f, -1.5f,
+            1.4f, 12.6f, -1.9f, 1.4f,
+            12.6f, -1.9f, 33.3f, 33.3f)) {
             D_801FB7F8 = 5;
         }
         break;
     case 5:
         if (func_801C0B8C(0x36746DF)) {
-            func_8038BE98(D_801FD020);
-            func_8038BD50(D_801FD024, D_801FD028, -5.7f);
-            D_8038BD88(D_801FD02C, D_801FD030, 6.8f);
+            func_8038BE98(33.3f);
+            func_8038BD50(14.9f, 20.4f, -5.7f);
+            D_8038BD88(1.1f, 14.8f, 6.8f);
             ROOT26->next->child->leaf->x = -2.0f;
             ROOT26->next->child->leaf->y = 0.0f;
-            ROOT26->next->child->leaf->z = D_801FD034;
+            ROOT26->next->child->leaf->z = 7.9f;
             ROOT26->next->child->leaf->angle = 0x999;
             D_801CC470(0, 0x2A80018, 0, 0x1000, 3.0f);
             ROOT26->next->next->child->leaf->x = 5120.0f;
             ROOT26->next->next->child->leaf->y = 0.0f;
-            ROOT26->next->next->child->leaf->z = D_801FD038;
+            ROOT26->next->next->child->leaf->z = -1.3f;
             ROOT26->next->next->child->leaf->angle = 0x1800;
             D_801CC470(1, 0x1900001, 0, 0x100, 1.0f);
             return 14;

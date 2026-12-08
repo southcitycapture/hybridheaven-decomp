@@ -292,6 +292,21 @@ def cut_blocks(old, newtext, new_ro, seg, newcf):
         if old_dir:
             p = "%s/%s" % (old_dir, os.path.basename(m[1]).replace(".s", "_lo.s"))
             old += '/* hh-block %s %s */\n#pragma GLOBAL_ASM("%s")\n' % (p, json.dumps(lo, separators=(",", ":")), p)
+    # the mirror case (12-08, file010/80206190): the straddling recipe sits in the first file's part (placed before
+    # a function that stays). Its bytes from new_ro on are the new file's first readonly: they open the new file
+    for m in list(re.finditer(r'^/\* hh-block (\S+) (\{.*\}) \*/\n#pragma GLOBAL_ASM\("\1"\)\n', old, re.M)):
+        meta = json.loads(m[2])
+        rb = meta.get("rodata_bytes")
+        if not rb or not rb[0] < new_ro < rb[0] + rb[2]:
+            continue
+        a, rom, size = rb
+        lo = dict(meta, rodata_bytes=[a, rom, new_ro - a])
+        hi = dict(meta, rodata_bytes=[new_ro, rom + new_ro - a, a + size - new_ro])
+        path_lo = m[1].replace(".s", "_lo.s")
+        path_hi = "asm/nonmatchings/%s/%s/%s" % (seg, newcf, os.path.basename(m[1]).replace(".s", "_hi.s"))
+        old = old.replace(m[0], '/* hh-block %s %s */\n#pragma GLOBAL_ASM("%s")\n' % (path_lo, json.dumps(lo, separators=(",", ":")), path_lo))
+        block = '/* hh-block %s %s */\n#pragma GLOBAL_ASM("%s")\n' % (path_hi, json.dumps(hi, separators=(",", ":")), path_hi)
+        out = out.replace('#include "common.h"\n', '#include "common.h"\n' + block, 1)
     return old, out
 
 

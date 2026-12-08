@@ -14,7 +14,7 @@ typedef struct func_801ED14C_Struct0 {
 } func_801ED14C_Struct0;
 #define OBJ ((func_801ED14C_Struct0 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(D_801DAB14 + 8) + 8) + 8) + 0x24) + 0x2C)))
 extern void func_801C0D04(s32, s32);
-extern s32 func_801C0DE4(s32, s32, s32);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern void func_801C0EB0(s32, s32);
 extern s32 func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
 extern s32 func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
@@ -22,7 +22,8 @@ extern s32 func_801D277C();
 extern s32 func_801D27D8(s32, s32);
 extern void func_8038D33C(f32 a0, f32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 s32 func_801F0AEC(s32 arg0, s32 arg1) {
-    f32 d;
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 time = 2.0f;
     func_801ED14C_Struct0 *o;
     u32 n;
 
@@ -31,8 +32,7 @@ s32 func_801F0AEC(s32 arg0, s32 arg1) {
     if (D_801F4D08 == 2) goto c2;
     return 9;
 c0:
-    d = (f32)2.0;
-    n = (u32)(d * 30.0f);
+    n = (u32)(time * 30.0f);
     o = OBJ;
     D_801F5A64 = (31.5f - o->unk4) / (f32)n;
     D_801F5A68 = ((-22.7000008f) - o->unkC) / (f32)n;
@@ -41,7 +41,7 @@ c0:
     D_801F4D08 = 1;
     goto done;
 c1:
-    if (func_801C0DE4(4, 2, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 2, time) != 0) {
         func_801C0EB0(4, 2);
         func_801CC4D8(2, 0x03200000, 0, 0, 15.0f);
         D_801F4D08 = 2;

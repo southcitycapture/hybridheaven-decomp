@@ -34,7 +34,7 @@ struct func_801EBE14_NodeA {
 s32 func_801EBE14(s32 arg0, s32 arg1) {
     switch (D_80206298) {
     case 0:
-        if (func_801C0DE4(4, 0, 0x3F000000) != 0) {
+        if (func_801C0DE4(4, 0, 0.5f) != 0) {
             func_801C0EB0(4, 0);
             func_801CC470(0, 0x320002B, 0, 0, 1.0f);
             func_8038D28C(0x167);

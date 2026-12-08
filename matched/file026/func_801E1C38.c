@@ -47,16 +47,16 @@ s32 func_801E1C38(s32 arg0, s32 arg1) {
         return 2;
     }
     temp_v1 = *(struct func_801E1C38_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
-    temp_v1->unk30 = temp_v1->unk30 + (D_801FBCBC__load_func_801E1C38);
+    temp_v1->unk30 = temp_v1->unk30 + (-0.004f);
     temp_v1 = *(struct func_801E1C38_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
-    temp_v1->unk34 = temp_v1->unk34 + D_801FBCC0__load_func_801E1C38;
+    temp_v1->unk34 = temp_v1->unk34 + 0.089666665f;
     temp_v1 = *(struct func_801E1C38_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
-    temp_v1->unk38 = temp_v1->unk38 + D_801FBCC4__load_func_801E1C38;
+    temp_v1->unk38 = temp_v1->unk38 + 0.818f;
     temp_v1 = *(struct func_801E1C38_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
-    temp_v1->unk3C = temp_v1->unk3C + D_801FBCC8__load_func_801E1C38;
+    temp_v1->unk3C = temp_v1->unk3C + 0.029666666f;
     temp_v1 = *(struct func_801E1C38_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
-    temp_v1->unk40 = temp_v1->unk40 + D_801FBCCC__load_func_801E1C38;
+    temp_v1->unk40 = temp_v1->unk40 + 0.005f;
     temp_v1 = *(struct func_801E1C38_Struct **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE8) + 0x2C);
-    temp_v1->unk44 = temp_v1->unk44 + D_801FBCD0__load_func_801E1C38;
+    temp_v1->unk44 = temp_v1->unk44 + 0.339f;
     return 1;
 }

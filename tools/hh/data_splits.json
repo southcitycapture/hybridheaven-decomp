@@ -59,6 +59,7 @@
                                  "func_801EF478": "tools/hh/data_storage/file027/801E1BE0.after_801EF478.c"}},
   "file011/8023A210": {"span": ["0x8023E530", "0x3B0"], "storage": "tools/hh/data_storage/file011/8023A210.c", "function": "func_8023BA64",
                        "after": {"func_8023BA64": "tools/hh/data_storage/file011/8023A210.after_8023BA64.c"}},
+  "file057/8037AAC0": {"span": ["0x803896A0", "0xE0"], "storage": "tools/hh/data_storage/file057/8037AAC0.c", "function": "func_8037D320"},
   "file058/8038CFC0": {"span": ["0x8038DC30", "0x30"], "storage": "tools/hh/data_storage/file058/8038CFC0.c"},
   "file059/8038CFC0": {"span": ["0x8038D960", "0x30"], "storage": "tools/hh/data_storage/file059/8038CFC0.c"},
   "file060/8038CFC0": {"span": ["0x8038D800", "0x30"], "storage": "tools/hh/data_storage/file060/8038CFC0.c"},

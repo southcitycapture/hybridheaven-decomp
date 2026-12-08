@@ -149,6 +149,7 @@ def function_spans(text):
                 m = re.search(r"(\w+)\s*$", text[:k])
                 start = text.rfind("\n", 0, m.start()) + 1
                 out.append([start, None, m[1]])
+                last_close = None                 # this `)` is used up: a later `typedef struct {` opens no body
                 depth += 1; i += 1; continue
             depth += 1
         elif c == "}":

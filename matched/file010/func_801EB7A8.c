@@ -67,7 +67,7 @@ extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern f64 D_802185C8;
 extern f64 D_802185D0;
-extern char D_80218248[];
+extern const char D_80218248[];
 extern f32 D_801BBF74;
 extern u16 D_80216BFC;
 extern func_801EB7A8_Table D_80216BD8;
@@ -78,7 +78,7 @@ void func_801EB7A8(func_801E8BD0_Arg0 *arg0, s32 arg1, func_801EB7A8_StructArg2 
     s32 timer;
     f32 sp78, sp74, c, x, y;
     f32 z;
-    s16 ang;
+    s16 ang = 0x400;
     s32 id;
     func_801E74DC_Sub *sub;
     arg0->unk48 = 0.0f;
@@ -113,14 +113,13 @@ void func_801EB7A8(func_801E8BD0_Arg0 *arg0, s32 arg1, func_801EB7A8_StructArg2 
             goto event;
         }
         if (timer >= 0x78) goto increment;
-        ang = (s16)((timer - 0x78) / D_802185C8);
-        ang += 0x400;
+        ang += (s16)((timer - 0x78) / 0.0439453125);
         sp78 = func_8001EAD0(POS->angle + ang) * 30.0 + POS->x;
         sp74 = POS->y + 25.0;
         c = func_8001EB64(POS->angle + ang);
         c = c * 30.0 + POS->z;
         x = POS->x;
-        y = POS->y + 4.0 + (0x78 - TIMER) * D_802185D0;
+        y = POS->y + 4.0 + (0x78 - TIMER) * 0.1;
         z = POS->z;
         func_8011AAF4(D_80218248, 0x908, arg0, 0, 1, 10.0f, sp78, sp74, c, 10.0f, x, y, z, 0.0f, 35.0f, -1, -1);
     increment:

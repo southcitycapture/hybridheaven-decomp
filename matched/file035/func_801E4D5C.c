@@ -1,7 +1,19 @@
+#include "common.h"
 #define HHSW248(a, b, c, d, e)
-#define D_801E8C2C D_801E8C2C; HHSW248(
-#include "context.h"
-#undef D_801E8C2C
+struct func_801E48F0_Struct2 {
+    u8 pad[0x22];
+    u8 unk22;
+};
+struct func_801E48F0_Struct1 {
+    u8 pad[0xC];
+    struct func_801E48F0_Struct2 *unkC;
+};
+extern struct func_801E48F0_Struct1 *D_8038D8D0;
+extern f64 func_80034C24();
+extern s32 func_801C0DE4(s32, s32, f32);
+extern void func_801C0EB0(s32, s32);
+extern u64 func_801C0F18(s32, s32);
+
 
 typedef struct func_801E4D5C_S3 {
     u8 pad0[4];
@@ -26,6 +38,7 @@ extern f32 D_801E8CC4;
 extern f32 D_801E8CC8;
 extern f32 D_801E8CCC;
 
+#define LERP(from, to, t) ((t) * ((to) - (from)) + (from))
 #define GP4D5C (*(func_801E4D5C_S1 **)&D_8038D8D0)
 
 s32 func_801E4D5C(s32 arg0, s32 arg1) {
@@ -36,7 +49,7 @@ s32 func_801E4D5C(s32 arg0, s32 arg1) {
         return 3;
     }
     t = (f32)(func_80034C24(func_801C0F18(3, 5)) / (1000000.0)) / 4.5f;
-    GP4D5C->unk14->unk30->unk4 = t * (1.0f - 1.0f) +(373.0f);
+    GP4D5C->unk14->unk30->unk4 = LERP(373.0f, 373.0f, t);
     GP4D5C->unk14->unk30->unk8 = t * (49.599998474121094f) + (81.4000015258789f);
     GP4D5C->unk14->unk30->unkC = t * 16.5f + (495.29998779296875f);
     GP4D5C->unk14->unk30->unk4B = (u32)(t * -255.0f + 255.0f);

@@ -10,7 +10,7 @@ extern void func_800058DC(void *, void *);
 extern s32 func_801269C0(void);
 extern void func_801C4A5C(s32, s32);
 extern void func_8001E978(s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_8038916C[];
+extern const u8 D_8038916C[];
 extern s16 D_80089354;
 extern s32 D_8014B4A0(u16, f32 *);
 void func_8037741C(s32 arg0, s32 arg1);

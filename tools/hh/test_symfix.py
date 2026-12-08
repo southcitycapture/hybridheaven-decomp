@@ -16,6 +16,7 @@ import symfix_literals
 import addrfix
 
 FROZEN_FILE032 = 'tools/hh/fixtures/symfix_file032_801E1BF0.c'
+FROZEN_FILE026 = 'tools/hh/fixtures/symfix_file026_801E1BE0.c'
 
 
 class InventoryTests(unittest.TestCase):
@@ -33,7 +34,8 @@ class InventoryTests(unittest.TestCase):
 class LayoutTests(unittest.TestCase):
     def test_one_neighbour_can_fill_two_disjoint_readonly_gaps(self):
         seg, cf, fn = 'file026', '801E1BE0', 'func_801E8BE4'
-        original = Path('src/%s/%s.c' % (seg, cf)).read_text()
+        # A frozen snapshot of the unit as it was while planned (12-08: the live source is plan-free and has no gaps).
+        original = Path(FROZEN_FILE026).read_text()
         first, owners = rodata_owned.fill_named_gap(F.S, seg, cf, original, 0x801FC518, 0x801FC540)
         self.assertIn(fn, owners)
         second, owners = rodata_owned.fill_named_gap(F.S, seg, cf, first, 0x801FC4E0, 0x801FC518)

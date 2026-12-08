@@ -24,7 +24,7 @@ struct func_801F2E34_Struct1 {
 s32 func_801F2E34(s32 arg0, s32 arg1) {
     u64 temp_ret;
 
-    if (func_801C0DE4(3, 1, 0x40C00000) != 0) {
+    if (func_801C0DE4(3, 1, 6.0f) != 0) {
         func_801C0EB0(3, 1);
         return 4;
     }

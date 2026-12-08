@@ -20,7 +20,7 @@ s32 func_801E2980(s32 arg0, s32 arg1) {
         D_801FAFD8 = 0;
         return 8;
     }
-    func_8038BD50(D_801FBD90__load_func_801E2980, D_801FBD94__load_func_801E2980, -2.7f);
-    D_8038BD88(D_801FBD98__load_func_801E2980, D_801FBD9C__load_func_801E2980, 6.3f);
+    func_8038BD50(70.6f, 11.3f, -2.7f);
+    D_8038BD88(50.3f, 16.8f, 6.3f);
     return 7;
 }

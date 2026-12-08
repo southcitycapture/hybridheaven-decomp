@@ -30,6 +30,7 @@ struct func_80215604_StructA {
     f32 unk98;
     f32 unk9C;
 };
+extern s32 func_8012C6B4(s32);
 s32 func_80215604(struct func_80215604_StructA *arg0, struct func_80215604_StructO **arg1) {
     s32 old;
     s32 t;

@@ -14,7 +14,7 @@ typedef struct func_802474E4_StructMid {
 extern func_802474E4_StructMid *D_801BBCD0;
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-extern u8 D_8025C038[];
+extern const u8 D_8025C038[];
 extern f32 D_8025C588;
 extern f32 D_8025C58C;
 

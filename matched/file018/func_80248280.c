@@ -30,7 +30,7 @@ typedef struct func_80248280_StructQ {
 } func_80248280_StructQ;
 extern func_80248280_StructG *D_801BBCD8;
 extern func_80246E60_StructGlobal D_80258F30;
-extern u8 D_8025C468[];
+extern const u8 D_8025C468[];
 extern f32 D_8025C5D8;
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern u8 func_80248484[];

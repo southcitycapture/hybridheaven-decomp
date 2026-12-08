@@ -1,42 +1,48 @@
-#include "context.h"
-
+#include "common.h"
+struct func_801E7ECC_Struct3 {
+    u8 pad[0x30];
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+};
+struct func_801E7ECC_Struct2 {
+    u8 pad[0x2C];
+    struct func_801E7ECC_Struct3 *unk2C;
+};
+struct func_801E7ECC_Struct1 {
+    u8 pad[0xE8];
+    struct func_801E7ECC_Struct2 *unkE8;
+};
+extern struct func_801E7ECC_Struct1 D_801BBBF0;
 extern f64 func_80034C24();
-extern u64 func_801C0B2C(void);
-extern f64 D_801FC628;
-extern f64 D_801FC630;
-extern f64 D_801FC638;
-extern f64 D_801FC640;
-extern f64 D_801FC648;
-extern f64 D_801FC650;
-extern f64 D_801FC658;
-extern f64 D_801FC660;
+u64 func_801C0B2C();
+s32 func_801C0B8C(u64 time);
+struct func_801E1C38_Struct {
+    u8 pad[0x30];
+    f32 unk30;
+    f32 unk34;
+    f32 unk38;
+    f32 unk3C;
+    f32 unk40;
+    f32 unk44;
+};
 
+
+#define LERP(t, from, to) ((t) * ((to) - (from)) + (from))
 #define DEST ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)
 
-extern const f64 D_801FC628__load_func_801E91C8;
-extern const f64 D_801FC630__load_func_801E91C8;
-extern const f64 D_801FC638__load_func_801E91C8;
-extern const f64 D_801FC640__load_func_801E91C8;
-extern const f64 D_801FC648__load_func_801E91C8;
-extern const f64 D_801FC650__load_func_801E91C8;
-extern const f64 D_801FC658__load_func_801E91C8;
-extern const f64 D_801FC660__load_func_801E91C8;
 s32 func_801E91C8(s32 arg0, s32 arg1) {
-    f64 temp_fa0;
-    f64 temp_fv1;
-    f64 z;
+    f64 t;
 
     if (func_801C0B8C(0x0631A47A) != 0) {
         return 0x19;
     }
-    temp_fa0 = (f64)(f32)((func_80034C24(func_801C0B2C()) / D_801FC628__load_func_801E91C8) - D_801FC630__load_func_801E91C8) / (f64)(f32)2.0;
-    z = 1.0 - 1.0;
-    temp_fv1 = temp_fa0 * z;
-    DEST->unk30 = (f32)(temp_fv1 + (D_801FC638__load_func_801E91C8));
-    DEST->unk34 = (f32)(temp_fv1 + D_801FC640__load_func_801E91C8);
-    DEST->unk38 = (f32)(temp_fv1 + -6.0);
-    DEST->unk3C = (f32)(temp_fv1 + (D_801FC648__load_func_801E91C8));
-    DEST->unk40 = (f32)((temp_fa0 * D_801FC650__load_func_801E91C8) + D_801FC658__load_func_801E91C8);
-    DEST->unk44 = (f32)(temp_fv1 + (D_801FC660__load_func_801E91C8));
+    t = (f64)(f32)((func_80034C24(func_801C0B2C()) / 1000000.0) - 101.91666674613951) / (f64)(f32)2.0;
+    DEST->unk30 = LERP(t, -185.7, -185.7);
+    DEST->unk34 = LERP(t, 15.8, 15.8);
+    DEST->unk38 = LERP(t, -6, -6);
+    DEST->unk3C = LERP(t, -159.2, -159.2);
+    DEST->unk40 = LERP(t, 0.7, 6.8);
+    DEST->unk44 = LERP(t, -6.6, -6.6);
     return 0x18;
 }

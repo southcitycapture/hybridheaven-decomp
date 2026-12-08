@@ -49,7 +49,7 @@ typedef struct func_8024786C_StructG {
 } func_8024786C_StructG;
 
 #define G ((func_8024786C_StructG *)&D_801BBBF0)
-extern u8 D_8025C300[];
+extern const u8 D_8025C300[];
 extern f32 D_8025C5C8;
 extern void *func_8013A334(void *, void *, void *, u16);
 

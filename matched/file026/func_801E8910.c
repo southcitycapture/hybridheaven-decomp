@@ -25,11 +25,11 @@ case0:
         return 0x11;
     }
     temp = D_801BBBF0.unkE8->unk2C;
-    temp->unk30 = temp->unk30 + (D_801FC468__load_func_801E8910);
+    temp->unk30 = temp->unk30 + (-0.46666667f);
     temp = D_801BBBF0.unkE8->unk2C;
-    temp->unk34 = temp->unk34 + (D_801FC46C__load_func_801E8910);
+    temp->unk34 = temp->unk34 + (-0.5285714f);
     temp = D_801BBBF0.unkE8->unk2C;
-    temp->unk38 = temp->unk38 + (D_801FC470__load_func_801E8910);
+    temp->unk38 = temp->unk38 + (-0.6857143f);
     goto ret11;
 case1:
     if (func_801C0B8C(0x54CC2BA) != 0) {

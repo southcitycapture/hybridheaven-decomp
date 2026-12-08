@@ -44,6 +44,17 @@ class SplitUnitTest(unittest.TestCase):
         self.assertNotIn("hh-rodata-layout", old + new)
         self.assertEqual(SU.compile_errors(new), [])
 
+    def test_straddling_block_in_the_first_part(self):
+        # a recipe placed before a function that stays, with bytes on both sides of the new readonly start
+        # (file010/80206190: [last double of the first file][the next file's unread strings])
+        blk = lambda path, rb: '/* hh-block %s {"functions":[],"rodata":[],"rodata_bytes":[%d,%d,%d],"rodata_section":".rodata"} */\n#pragma GLOBAL_ASM("%s")\n' % (path, rb[0], rb[1], rb[2], path)
+        old = '#include "common.h"\n' + blk("asm/nonmatchings/s/80001000/_ro_regular_ab.s", (0x80002008, 0x2008, 0x18)) + "void f(void) {\n}\n"
+        new = '#include "common.h"\nvoid g(void) {\n}\n'
+        o, n = SU.cut_blocks(old, new, 0x80002010, "s", "80001800")
+        self.assertIn(blk("asm/nonmatchings/s/80001000/_ro_regular_ab_lo.s", (0x80002008, 0x2008, 8)), o)
+        self.assertNotIn("_ro_regular_ab.s", o)
+        self.assertTrue(n.startswith('#include "common.h"\n' + blk("asm/nonmatchings/s/80001800/_ro_regular_ab_hi.s", (0x80002010, 0x2010, 0x10))))
+
     def test_alias_declarations_are_not_borrowed(self):
         text = "#define D_1 D_1__f\nextern s32 D_1;\n#undef D_1\nextern u8 D_1[];\n"
         names = [b for n, b in SU.top_level_types(text, []) if "D_1" in n]

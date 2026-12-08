@@ -26,7 +26,7 @@ s32 func_801E4FB0(s32 arg0, s32 arg1) {
     if (((struct func_801E4FB0_Node *) D_801DAB14)->unk8->unk24 != 0) {
         ((struct func_801E4FB0_Node *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk4 = 0.0f;
         ((struct func_801E4FB0_Node *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((struct func_801E4FB0_Node *) D_801DAB14)->unk8->unk8->unk24->unk2C->unkC = D_801FBFDC__load_func_801E4FB0;
+        ((struct func_801E4FB0_Node *) D_801DAB14)->unk8->unk8->unk24->unk2C->unkC = 79.94f;
         ((struct func_801E4FB0_Node *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0;
         if (func_801C0B8C(0x01399170) != 0) {
             func_801CED5C(1);

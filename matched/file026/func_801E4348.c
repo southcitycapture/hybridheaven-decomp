@@ -25,11 +25,13 @@ struct func_801E4348_S1 { u8 pad[0x30]; struct func_801E4348_S2 *unk30; };
 struct func_801E4348_S0 { u8 pad[0x14]; struct func_801E4348_S1 *unk14; };
 
 s32 func_801E4348(s32 arg0, s32 arg1) {
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 step = 796.0f / 240;
     struct func_801E4348_S2 *p;
 
     if (func_801C0B8C(0x3F3A860) != 0) {
         p = ((struct func_801E4348_S0 *)(void *)D_8038D8D0)->unk14->unk30;
-        p->unk12 = (s16)(p->unk12 - (s16)(s32)D_801FBFC4);
+        p->unk12 = (s16)(p->unk12 - (s16)(s32)step);
         if (func_801C0B8C(0x46DBA60) != 0) {
             return 2;
         }

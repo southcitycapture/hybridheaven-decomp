@@ -157,7 +157,7 @@ s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
         if (sp64 == 9) {
             hit = func_801FD168((f32)((f64)func_8001EAD0(arg0->unkA2) * 7.9 + (f64)arg0->unk94), (f32)((f64)arg0->unk98 + 0.3), (f32)((f64)func_8001EB64(arg0->unkA2) * 7.9 + (f64)arg0->unk9C), (f32)((f64)func_8001EAD0(arg0->unkA2) * 3.0), (f32)((f64)-func_8001EAD0(arg0->unkA0) * 3.0), (f32)((f64)func_8001EB64(arg0->unkA2) * 3.0), arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x13, 0, 0);
             if (hit) func_801FD260(hit, arg0);
-            hit = func_801FD168((f32)((f64)func_8001EAD0(arg0->unkA2) * 3.9 + (f64)arg0->unk94), (f32)((f64)arg0->unk98 + D_8021AD48), (f32)((f64)func_8001EB64(arg0->unkA2) * 3.9 + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x15, 0, 0);
+            hit = func_801FD168((f32)((f64)func_8001EAD0(arg0->unkA2) * 3.9 + (f64)arg0->unk94), (f32)((f64)arg0->unk98 + 0.3), (f32)((f64)func_8001EB64(arg0->unkA2) * 3.9 + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x15, 0, 0);
             if (hit) func_801FD260(hit, arg0);
             func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217C90[func_80212A48((void *)arg0) % 3]);
         }

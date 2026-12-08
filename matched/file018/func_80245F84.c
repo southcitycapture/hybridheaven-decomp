@@ -56,7 +56,7 @@ typedef struct func_80245F84_Struct {
 } func_80245F84_Struct;
 extern s32 func_8010854C(f32, f32, f32, f32, f32, f32);
 extern void func_801300B0(f32, s32, s32, f32, f32);
-extern u8 D_8025C0D4[];
+extern const u8 D_8025C0D4[];
 extern f32 D_8025C5A4;
 extern u8 D_8025C6F4[];
 void func_80246814();

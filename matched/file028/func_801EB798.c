@@ -14,14 +14,14 @@ c0:
     D_80206230 = 1;
     goto end;
 c1:
-    if (func_801C0DE4(3, 4, 0x3FC00000) != 0) {
+    if (func_801C0DE4(3, 4, 1.5f) != 0) {
         func_801C0EB0(3, 4);
         func_801C0D04(3, 4);
         D_80206230 = 2;
     }
     goto end;
 c2:
-    if (func_801C0DE4(3, 4, 0x3FC00000) != 0) {
+    if (func_801C0DE4(3, 4, 1.5f) != 0) {
         func_801C0EB0(3, 4);
         return 4;
     }

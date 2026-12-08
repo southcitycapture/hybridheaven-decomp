@@ -6,7 +6,7 @@ typedef struct func_80244F28_StructMid {
     u8 *unk2C;
 } func_80244F28_StructMid;
 
-extern u8 D_8025C000[];
+extern const u8 D_8025C000[];
 extern f32 D_8025C584;
 
 s32 func_80244F28(s32 arg0) {

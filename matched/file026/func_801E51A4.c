@@ -34,7 +34,7 @@ s32 func_801E51A4(s32 arg0, s32 arg1) {
             func_801CC470(2, 0x01B80003, 0, 0x1001, 1.0f);
             return 2;
         }
-        NODE51->unk2C->unk4 = D_801FBFE0__load_func_801E51A4;
+        NODE51->unk2C->unk4 = 4.87f;
         NODE51->unk2C->unk8 = 0.0f;
         NODE51->unk2C->unkC = 77.0f;
         NODE51->unk2C->unk12 = 0;

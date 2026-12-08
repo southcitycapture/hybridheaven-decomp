@@ -467,6 +467,8 @@ segments:
       - [0x5B4830, c, file010/80203830]
       - [0x5B6720, c, file010/80205720]
       - [0x5B7190, c, file010/80206190]
+      - [0x5C3A50, c, file010/80212A50]
+      - [0x5C7550, c, file010/80216550]
       - [0x5C7B70, .data, data/file010/data_80216B70]
       - [0x5C9110, .rodata, file010/801E4AA0]
       - [0x5C9120, .rodata, file010/801E4F60]
@@ -479,6 +481,8 @@ segments:
       - [0x5CA660, .rodata, file010/80203830]
       - [0x5CB5A0, .rodata, file010/80205720]
       - [0x5CB600, .rodata, file010/80206190]
+      - [0x5CBD50, .rodata, file010/80212A50]
+      - [0x5CBF80, .rodata, file010/80216550]
       - { type: bss, vram: 0x8021AFB0 }
   - name: file011
     type: code
@@ -1213,6 +1217,8 @@ segments:
       - [0x823C10, c, file057/8037FFF0]
       - [0x824F30, c, file057/80381310]
       - [0x8290F0, .data, data/file057/data_803854D0]
+      - [0x82D2C0, .data, file057/8037AAC0]
+      - [0x82D3A0, .data, data/file057/data_80389780]
       - [0x82DA80, .rodata, file057/80358820]
       - [0x82DD00, .rodata, file057/8035C4C0]
       - [0x82DEA0, .rodata, file057/8035EF60]

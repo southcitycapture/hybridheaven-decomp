@@ -51,26 +51,26 @@ s32 func_801E7324(s32 arg0, s32 arg1) {
     f64 d;
 
     if (func_801C0B8C(0x01C83CE0) != 0) {
-        func_8038BD50(D_801FC0D8, 29.0f, -11.5f);
-        D_8038BD88(74.0f, D_801FC0DC, -11.5f);
+        func_8038BD50(122.9f, 29.0f, -11.5f);
+        D_8038BD88(74.0f, 12.4f, -11.5f);
         return 5;
     }
     if (func_801C0B8C(0x01A9B860) != 0) {
         d = func_80034C24(func_801C0B2C());
-        e = D_801FC0E0;
-        t = (f64)(f32)(d / D_801FC0E8 - D_801FC0F0) / 2;
-        LEAF->unk30 = t * D_801FC0F8 + D_801FC100;
-        LEAF->unk34 = t * -7.0 + D_801FC108;
-        LEAF->unk38 = t * D_801FC110 + D_801FC118;
-        LEAF->unk3C = t * D_801FC120 + D_801FC128;
-        LEAF->unk40 = t * D_801FC130 + D_801FC138;
+        e = (-0.2);
+        t = (f64)(f32)(d / 1000000.0 - 27.9) / 2;
+        LEAF->unk30 = t * 3.4000000000000057 + 139.0;
+        LEAF->unk34 = t * -7.0 + 27.8;
+        LEAF->unk38 = t * 0.8999999999999999 + (-1.9);
+        LEAF->unk3C = t * 0.8000000000000114 + 196.2;
+        LEAF->unk40 = t * 2.3000000000000007 + 8.7;
         LEAF->unk44 = t * e + e;
         return 4;
     }
     if (func_801C0B8C(0x016CAF60) != 0) {
-        LEAF->unk30 += D_801FC140;
-        LEAF->unk34 += D_801FC144;
-        LEAF->unk38 += D_801FC148;
+        LEAF->unk30 += 0.060833335f;
+        LEAF->unk34 += (-0.0016666667f);
+        LEAF->unk38 += (-0.0025f);
     }
     return 4;
 }

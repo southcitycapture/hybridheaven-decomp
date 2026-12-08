@@ -18,18 +18,17 @@ struct func_8037797C_Vec { f32 x; f32 y; f32 z; };
 #define DPRINT(args) ((void)(args))
 void func_8037797C(struct func_8037797C_Struct *arg0, s32 arg1) {
     struct func_8037797C_Vec pos;
-    struct func_8037797C_Vec vel;
     f32 cs;
     f32 sn;
+
     func_8001F74C(arg0);
     arg0->unk79 = 0;
     arg0->unk7A = 0;
     arg0->unk7B = 0;
-    sn = func_8001EAD0(D_801BBCD0->unk2C->unk12);
-    cs = func_8001EB64(D_801BBCD0->unk2C->unk12);
-    D_80377BA0((s32)arg0, 1, (f32)((f64)sn * D_803893A8 + (f64)D_801BBCD0->unk2C->unk4), (f32)((f64)D_801BBCD0->unk2C->unk8 + 1.0), (f32)((f64)cs * D_803893A8 + (f64)D_801BBCD0->unk2C->unkC),0xFF, 0xFF, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0xFF, 1, 0x28)->unk98 = 0;
+    D_80377BA0((s32)arg0, 1, func_8001EAD0(D_801BBCD0->unk2C->unk12) * 0.35 + D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 1.0, func_8001EB64(D_801BBCD0->unk2C->unk12) * 0.35 + D_801BBCD0->unk2C->unkC,0xFF, 0xFF, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0xFF, 1, 0x28)->unk98 = 0;
     func_80020718(0x10D);
     func_800058DC(arg0, (void *)func_80377AF0);
     DPRINT((pos));
-    DPRINT((vel));
+    DPRINT((cs));
+    DPRINT((sn));
 }

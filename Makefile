@@ -1,6 +1,7 @@
 # Hybrid Heaven (USA) matching build.
 #   make            -> build/hybridheaven.z64, checked against the original SHA-1
 #   make expanded   -> just the expanded (decompressed) image
+#   make SHIFT=1    -> also the shiftable link, build/shift/ (see below)
 # Needs: . ./env.sh (MIPS binutils, python venv), baserom/baserom.us.z64 for `make setup`.
 SHELL     := /bin/bash
 CROSS     := mips-linux-gnu-
@@ -34,9 +35,33 @@ ASMPROC   := $(PYTHON) tools/asm-processor/build.py --input-enc utf-8 --output-e
 BIN_IN    := $(shell find assets -name '*.bin' 2>/dev/null)
 BIN_O     := $(patsubst assets/%.bin,$(BUILD)/assets/%.o,$(BIN_IN))
 
-.PHONY: all setup expanded clean
+.PHONY: all setup expanded clean shift-boot
+.DEFAULT_GOAL := all
+# make shift-boot (after make SHIFT=1): boot padded ROMs headless and compare screenshots with the matching ROM's
+# (tools/hh/shift_boot.py; ~30 min). The attract mode runs main, file008, file024, file025, file026 and file100.
+SHIFT_BOOT ?= main:0x40 file008:0x40 file024:0x10 file025:0x10 file026:0x10 file100:0x10
+shift-boot:
+	$(PYTHON) tools/hh/shift_boot.py -j 3 --frames 1200,1800,2400,3600,6000,7200 $(SHIFT_BOOT)
+
+# make SHIFT=1 -> also the shiftable (non-matching) link in build/shift/ (docs/SHIFTABLE.md, tools/hh/shift_build.py):
+#                 no address assertions, per-overlay qualified names, anchored definitions. Unshifted, its image must be
+#                 the matching image byte for byte. The matching build is unchanged by it.
+SHIFT ?= 0
+ifeq ($(SHIFT),1)
+# Gates: the unshifted image and the ROM packed from the shiftable link (tools/hh/shift_rom.py) equal the matching
+# ones; tools/hh/shift_diff.py explains every changed word of a padded link (SHIFT_DIFF=all: every segment, ~10 min).
+SHIFT_DIFF ?= main,file008,file011,file012,file025,file057
+all: $(BUILD)/hybridheaven.z64 $(BUILD)/shift/expanded.out.bin $(BUILD)/shift/hybridheaven.z64
+	@echo "$(SHA1)  $<" | sha1sum -c -
+	@cmp -s $(BUILD)/shift/expanded.out.bin $(BUILD)/expanded.out.bin && echo "$(BUILD)/shift: unshifted image identical to the matching image" \
+	  || { echo "$(BUILD)/shift: unshifted image DIFFERS from the matching image"; exit 1; }
+	@cmp -s $(BUILD)/shift/hybridheaven.z64 $< && echo "$(BUILD)/shift: packed ROM identical to the matching ROM" \
+	  || { echo "$(BUILD)/shift: packed ROM DIFFERS from the matching ROM"; exit 1; }
+	@$(PYTHON) tools/hh/shift_diff.py $(if $(filter all,$(SHIFT_DIFF)),--all,--segments $(SHIFT_DIFF)) -j 4
+else
 all: $(BUILD)/hybridheaven.z64
 	@echo "$(SHA1)  $<" | sha1sum -c -
+endif
 
 setup:
 	$(PYTHON) tools/hh/expand.py $(BASEROM) $(BUILD)
@@ -109,6 +134,21 @@ $(BUILD)/hybridheaven.elf: $(ASM_O) $(C_O) $(BIN_O) hybridheaven.ld $(AUTO_SYMS)
 	      -Map $(BUILD)/hybridheaven.map --no-check-sections -z muldefs -o $@
 
 $(BUILD)/expanded.out.bin: $(BUILD)/hybridheaven.elf
+	$(OBJCOPY) -O binary $< $@
+
+$(BUILD)/shift/link.args: $(BUILD)/hybridheaven.elf tools/hh/shift_build.py tools/hh/overlay_graph.json
+	@$(PYTHON) tools/hh/shift_build.py
+
+# fixups (tools/hh/shift_fixup.py): --check first, so a fixup can never change the unshifted image; then applied
+$(BUILD)/shift/hybridheaven.elf: $(BUILD)/shift/link.args tools/hh/shift_fixup.py
+	$(LD) $$(cat $<) -Map $(BUILD)/shift/hybridheaven.map -o $@
+	@$(PYTHON) tools/hh/shift_fixup.py $@ $(BUILD)/shift/fixups.json --check || { rm -f $@; exit 1; }
+	@$(PYTHON) tools/hh/shift_fixup.py $@ $(BUILD)/shift/fixups.json > /dev/null
+
+$(BUILD)/shift/hybridheaven.z64: $(BUILD)/shift/hybridheaven.elf $(BUILD)/expanded.json tools/hh/shift_rom.py
+	@$(PYTHON) tools/hh/shift_rom.py $@ > /dev/null
+
+$(BUILD)/shift/expanded.out.bin: $(BUILD)/shift/hybridheaven.elf
 	$(OBJCOPY) -O binary $< $@
 
 $(BUILD)/hybridheaven.z64: $(BUILD)/expanded.out.bin $(BUILD)/expanded.json

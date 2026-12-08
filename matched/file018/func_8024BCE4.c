@@ -93,23 +93,23 @@ extern s16 D_8025C7E2;
 void func_8024BCE4(func_8024BCE4_A0 *arg0, func_8024BCE4_Obj **arg1) {
     s32 i;
     func_802491C4((func_802491C4_Struct *)arg0);
-    if (arg1[1]->unk30->unk18 < D_8025C648) {
-        arg1[1]->unk30->unk18 += D_8025C650;
-        arg1[1]->unk30->unk1C += D_8025C650;
-        arg1[1]->unk30->unk20 += D_8025C650;
+    if (arg1[1]->unk30->unk18 < 0.4) {
+        arg1[1]->unk30->unk18 += 0.05;
+        arg1[1]->unk30->unk1C += 0.05;
+        arg1[1]->unk30->unk20 += 0.05;
     }
-    arg1[0]->unk30->unk18 += D_8025C658;
-    arg1[0]->unk30->unk1C += D_8025C658;
-    arg1[0]->unk30->unk20 += D_8025C658;
+    arg1[0]->unk30->unk18 += 0.005;
+    arg1[0]->unk30->unk1C += 0.005;
+    arg1[0]->unk30->unk20 += 0.005;
     if (arg1[0]->unk30->unk4B >= 0x11) {
         arg1[0]->unk30->unk4B -= 0x10;
         arg1[0]->unk30->unk12 -= 0x300;
     } else {
         arg1[0]->unk30->unk4B = 0;
     }
-    arg1[2]->unk30->unk18 += D_8025C668;
-    arg1[2]->unk30->unk1C += D_8025C668;
-    arg1[2]->unk30->unk20 += D_8025C668;
+    arg1[2]->unk30->unk18 += 0.01;
+    arg1[2]->unk30->unk1C += 0.01;
+    arg1[2]->unk30->unk20 += 0.01;
     if (arg1[2]->unk30->unk4B >= 0x11) {
         arg1[2]->unk30->unk4B -= 0x10;
         arg1[2]->unk30->unk10 = 0;
@@ -119,9 +119,9 @@ void func_8024BCE4(func_8024BCE4_A0 *arg0, func_8024BCE4_Obj **arg1) {
         arg1[2]->unk30->unk4B = 0;
     }
     if (arg1[3]->unk30->unk18 < 3.0) {
-        arg1[3]->unk30->unk18 += D_8025C660;
-        arg1[3]->unk30->unk1C += D_8025C660;
-        arg1[3]->unk30->unk20 += D_8025C660;
+        arg1[3]->unk30->unk18 += 0.05;
+        arg1[3]->unk30->unk1C += 0.05;
+        arg1[3]->unk30->unk20 += 0.05;
     }
     if (arg1[3]->unk30->unk4B >= 9) {
         arg1[3]->unk30->unk4B -= 7;
@@ -134,13 +134,13 @@ void func_8024BCE4(func_8024BCE4_A0 *arg0, func_8024BCE4_Obj **arg1) {
     if (arg0->unk94++ % 3 == 0) {
         i = arg0->unk96;
         func_8012C89C(arg0, i, 3, 4);
-        D_8012D8C8(arg0, 0x3D0, 7, i * D_8025C670, 2, i);
+        D_8012D8C8(arg0, 0x3D0, 7, i * 0.010, 2, i);
         arg1[i]->unk30->unk24 = 0x60300;
         arg1[i]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
         func_800062F8(arg1[i], 0x800005FF);
-        arg1[i]->unk30->unk18 = D_8025C678;
-        arg1[i]->unk30->unk1C = D_8025C678;
-        arg1[i]->unk30->unk20 = D_8025C678;
+        arg1[i]->unk30->unk18 = 0.1f;
+        arg1[i]->unk30->unk1C = 0.1f;
+        arg1[i]->unk30->unk20 = 0.1f;
         arg1[i]->unk30->unk48 = 0xFF;
         arg1[i]->unk30->unk49 = 0xFF;
         arg1[i]->unk30->unk4A = 0xFF;
@@ -172,8 +172,8 @@ void func_8024BCE4(func_8024BCE4_A0 *arg0, func_8024BCE4_Obj **arg1) {
     } else {
         arg0->unk92--;
         if (arg0->unk92 < 0x38) {
-            if (arg1[5]->unk30->unk1C < D_8025C680) {
-                arg1[5]->unk30->unk1C += D_8025C688;
+            if (arg1[5]->unk30->unk1C < 0.4) {
+                arg1[5]->unk30->unk1C += 0.04;
             }
         }
         if ((D_801BBCD0->unk2C->unk4 - arg1[5]->unk30->unk4) * (D_801BBCD0->unk2C->unk4 - arg1[5]->unk30->unk4) +
@@ -186,9 +186,9 @@ void func_8024BCE4(func_8024BCE4_A0 *arg0, func_8024BCE4_Obj **arg1) {
             arg1[5]->unk30->unk24 = 0x80300;
             arg1[5]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
             func_800062F8(arg1[5], 0x80000600);
-            arg1[5]->unk30->unk18 = D_8025C690;
+            arg1[5]->unk30->unk18 = 0.2f;
             arg1[5]->unk30->unk1C = 0.0f;
-            arg1[5]->unk30->unk20 = D_8025C690;
+            arg1[5]->unk30->unk20 = 0.2f;
             arg1[5]->unk30->unk48 = 0xFF;
             arg1[5]->unk30->unk49 = 0xFF;
             arg1[5]->unk30->unk4A = 0xFF;

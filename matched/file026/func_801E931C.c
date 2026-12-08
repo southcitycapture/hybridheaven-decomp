@@ -60,27 +60,17 @@ extern f64 D_801FC6A0__load_func_801E931C;
 #define G ((struct func_801E931C_S1 *)&D_801BBBF0)
 
 s32 func_801E931C(s32 arg0, s32 arg1) {
-    f64 a;
-    f64 b;
-    f64 c;
-    f64 z;
-    f64 two;
-    u64 t;
+    f64 t;
 
     if (func_801C0B8C(0x065028FA) != 0) {
         return 0x1A;
     }
-    t = func_801C0B2C();
-    two = (f32)2.0;
-    a = (f32)(func_80034C24(t) / D_801FC668__load_func_801E931C - D_801FC670__load_func_801E931C) / two;
-    z = 1.0 - 1.0;
-    b = a * z;
-    G->p->p->f[0] = b + -136.0;
-    c = a * D_801FC678__load_func_801E931C;
-    G->p->p->f[1] = c + D_801FC680__load_func_801E931C;
-    G->p->p->f[2] = b + D_801FC688__load_func_801E931C;
-    G->p->p->f[3] = b + D_801FC690__load_func_801E931C;
-    G->p->p->f[4] = c + D_801FC698__load_func_801E931C;
-    G->p->p->f[5] = b + D_801FC6A0__load_func_801E931C;
+    t = (f32)(func_80034C24(func_801C0B2C()) / 1000000.0 - 103.91666674613951) / (105.91666674613951 - 103.91666674613951);
+    G->p->p->f[0] = t * (-136.0 - -136.0) + -136.0;
+    G->p->p->f[1] = t * (10.3 - 6.9) + 6.9;
+    G->p->p->f[2] = t * (-13.7 - -13.7) + -13.7;
+    G->p->p->f[3] = t * (-152.5 - -152.5) + -152.5;
+    G->p->p->f[4] = t * (10.8 - 7.4) + 7.4;
+    G->p->p->f[5] = t * (-9.6 - -9.6) + -9.6;
     return 0x19;
 }

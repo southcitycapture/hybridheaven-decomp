@@ -8,7 +8,7 @@ s32 func_801EE890(s32 arg0, s32 arg1) {
     if (D_80206474 == 2) goto c2;
     return 3;
 c0:
-    if (func_801C0DE4(4, 3, 0x3F000000) != 0) {
+    if (func_801C0DE4(4, 3, 0.5f) != 0) {
         func_801C0EB0(4, 3);
         func_801CC470(3, 0x03480011, 0, 0, 3.0f);
         func_8038D28C(0x168);

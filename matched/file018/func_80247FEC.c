@@ -62,7 +62,7 @@ typedef struct func_80247FEC_Struct {
     s16 unk90;
 } func_80247FEC_Struct;
 
-extern u8 D_8025C414[];
+extern const u8 D_8025C414[];
 extern s32 D_8013A334(f32 *, s32, s32, s32);
 
 void func_80247FEC(func_80247FEC_Struct *arg0, s32 arg1) {

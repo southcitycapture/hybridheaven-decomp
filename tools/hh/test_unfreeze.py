@@ -102,6 +102,13 @@ class PlaceTest(unittest.TestCase):
     def test_functions_and_spans(self):
         self.assertEqual([s[2] for s in U.function_spans(self.SRC)], ["f", "h", "k"])
 
+    def test_function_spans_typedef_after_function(self):
+        # a multi-line `typedef struct {` after a function is not a second body of that function (12-08)
+        src = "u8 f(int *a) {\n    return a[0];\n}\n\ntypedef struct { int x;\n  int y; } T;\nvoid g(T *t)\n{\n}\n"
+        spans = U.function_spans(src)
+        self.assertEqual([s[2] for s in spans], ["f", "g"])
+        self.assertEqual(src[spans[0][0]:spans[0][1]], "u8 f(int *a) {\n    return a[0];\n}")
+
     def test_object_goes_before_its_reader_after_the_owner_below(self):
         objs = [("D_80100010", 0x80100010, "const u8 D_80100010[4] = \"ab\";\n")]
         text, tail = U.place_objects(self.SRC, objs, owners=[(0x80100000, "f")])

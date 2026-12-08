@@ -23,6 +23,8 @@ struct func_801FC970_StructRoot {
 };
 
 s32 func_801FC970(s32 arg0, s32 arg1) {
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 deg = 75.7f / 90;
     struct func_801FC970_StructLeaf *temp_v0;
 
     if (func_801C0B8C(0xA4CB80) != 0) {
@@ -30,7 +32,7 @@ s32 func_801FC970(s32 arg0, s32 arg1) {
     }
     if (func_801C0B8C(0x7704C0) != 0) {
         temp_v0 = ((struct func_801FC970_StructRoot *)D_8038D8D0)->unk10->unk30;
-        temp_v0->unk10 += (s16)((2048.0f * D_80208DB4) / 90.0f);
+        temp_v0->unk10 += (s16)((2048.0f * deg) / 90.0f);
     }
     return 2;
 }

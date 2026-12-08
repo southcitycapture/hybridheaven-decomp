@@ -1,4 +1,8 @@
 #include "common.h"
+/* Readonly diagnostics, formerly D_80208740.s. */
+const u8 D_80208740[0xC] =
+    "passed.\n\000\000\000";
+
 
 
 extern void func_8038D28C(s32 arg0);
@@ -988,7 +992,7 @@ s32 func_801E3A38(s32 arg0, s32 arg1) {
 
 extern s32 D_801CFD40();
 extern void func_801C0D04(s32, s32);
-extern s32 func_801C0DE4(s32 arg0, s32 arg1, s32 arg2);
+extern s32 func_801C0DE4(s32 arg0, s32 arg1, f32 arg2);
 extern void func_801C0EB0(s32 arg0, s32 arg1);
 extern u64 func_801C0F18(s32, s32);
 extern f64 func_80034C24();
@@ -1021,7 +1025,7 @@ c0:
     goto done;
 c1:
     {
-        if (func_801C0DE4(4, 0, 0x40000000) != 0) {
+        if (func_801C0DE4(4, 0, 2.0f) != 0) {
             func_801C0EB0(4, 0);
             func_801CC4D8(0, 0x03480010, 0, 1, 15.0f);
             D_80208E1C = 2;
@@ -2386,7 +2390,7 @@ case0:
     D_80208E20 = 1;
     goto end;
 case1:
-    if (func_801C0DE4(4, 6, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 6, 2.0f) != 0) {
         func_801C0EB0(4, 6);
         return 9;
     }
@@ -5467,7 +5471,7 @@ case0:
     D_802061E8 = 1;
     goto end;
 case1:
-    if (func_801C0DE4(3, 1, 0x40400000) != 0) {
+    if (func_801C0DE4(3, 1, 3.0f) != 0) {
         func_801C0EB0(3, 1);
         return 4;
     }
@@ -5599,14 +5603,14 @@ c0:
     D_80206230 = 1;
     goto end;
 c1:
-    if (func_801C0DE4(3, 4, 0x3FC00000) != 0) {
+    if (func_801C0DE4(3, 4, 1.5f) != 0) {
         func_801C0EB0(3, 4);
         func_801C0D04(3, 4);
         D_80206230 = 2;
     }
     goto end;
 c2:
-    if (func_801C0DE4(3, 4, 0x3FC00000) != 0) {
+    if (func_801C0DE4(3, 4, 1.5f) != 0) {
         func_801C0EB0(3, 4);
         return 4;
     }
@@ -5856,7 +5860,7 @@ struct func_801EBE14_NodeA {
 s32 func_801EBE14(s32 arg0, s32 arg1) {
     switch (D_80206298) {
     case 0:
-        if (func_801C0DE4(4, 0, 0x3F000000) != 0) {
+        if (func_801C0DE4(4, 0, 0.5f) != 0) {
             func_801C0EB0(4, 0);
             func_801CC470(0, 0x320002B, 0, 0, 1.0f);
             func_8038D28C(0x167);
@@ -7081,7 +7085,7 @@ s32 func_801EE890(s32 arg0, s32 arg1) {
     if (D_80206474 == 2) goto c2;
     return 3;
 c0:
-    if (func_801C0DE4(4, 3, 0x3F000000) != 0) {
+    if (func_801C0DE4(4, 3, 0.5f) != 0) {
         func_801C0EB0(4, 3);
         func_801CC470(3, 0x03480011, 0, 0, 3.0f);
         func_8038D28C(0x168);
@@ -7446,7 +7450,7 @@ block_0:
     D_80206510 = 1;
     goto ret4;
 block_1:
-    if (func_801C0DE4(6, 0, 0x40000000) != 0) {
+    if (func_801C0DE4(6, 0, 2.0f) != 0) {
         func_801C0EB0(6, 0);
         return 5;
     }
@@ -9750,7 +9754,7 @@ case0:
     D_80206CC8 = 1;
     goto done;
 case1:
-    if (func_801C0DE4(8, 0, 0x3FC00000) != 0) {
+    if (func_801C0DE4(8, 0, 1.5f) != 0) {
         func_8038D28C(0x169);
         func_801C0EB0(8, 0);
         return 8;
@@ -10145,7 +10149,7 @@ struct func_801F2E34_Struct1 {
 s32 func_801F2E34(s32 arg0, s32 arg1) {
     u64 temp_ret;
 
-    if (func_801C0DE4(3, 1, 0x40C00000) != 0) {
+    if (func_801C0DE4(3, 1, 6.0f) != 0) {
         func_801C0EB0(3, 1);
         return 4;
     }
@@ -10769,30 +10773,8 @@ s32 func_801F3E68(s32 arg0, s32 arg1) {
 
 
 
-#define D_80208AB8 D_80208AB8__func_801F3EB4
-#define D_80208ABC D_80208ABC__func_801F3EB4
-#define D_80208AC0 D_80208AC0__func_801F3EB4
-#define D_80208AC4 D_80208AC4__func_801F3EB4
-#define D_80208AC8 D_80208AC8__func_801F3EB4
-#define D_80208ACC D_80208ACC__func_801F3EB4
-#define D_80208AD0 D_80208AD0__func_801F3EB4
-#define D_80208AD4 D_80208AD4__func_801F3EB4
-#define D_80208AD8 D_80208AD8__func_801F3EB4
-#define D_80208ADC D_80208ADC__func_801F3EB4
-#define D_80208AE0 D_80208AE0__func_801F3EB4
 
 
-extern f32 D_80208AB8;
-extern f32 D_80208ABC;
-extern f32 D_80208AC0;
-extern f32 D_80208AC4;
-extern f32 D_80208AC8;
-extern f32 D_80208ACC;
-extern f32 D_80208AD0;
-extern f32 D_80208AD4;
-extern f32 D_80208AD8;
-extern f32 D_80208ADC;
-extern f32 D_80208AE0;
 
 s32 func_801F3EB4(s32 arg0, s32 arg1) {
     f32 a = (-185.6999969482422f);
@@ -10807,17 +10789,6 @@ s32 func_801F3EB4(s32 arg0, s32 arg1) {
     }
     return 4;
 }
-#undef D_80208AB8
-#undef D_80208ABC
-#undef D_80208AC0
-#undef D_80208AC4
-#undef D_80208AC8
-#undef D_80208ACC
-#undef D_80208AD0
-#undef D_80208AD4
-#undef D_80208AD8
-#undef D_80208ADC
-#undef D_80208AE0
 
 
 
@@ -11640,17 +11611,7 @@ s32 func_801F5528(s32 arg0, s32 arg1) {
 
 
 
-#define D_80208B9C D_80208B9C__func_801F5574
-#define D_80208BA0 D_80208BA0__func_801F5574
-#define D_80208BA4 D_80208BA4__func_801F5574
-#define D_80208BA8 D_80208BA8__func_801F5574
-#define D_80208BAC D_80208BAC__func_801F5574
 
-extern f32 D_80208B9C;
-extern f32 D_80208BA0;
-extern f32 D_80208BA4;
-extern f32 D_80208BA8;
-extern f32 D_80208BAC;
 
 s32 func_801F5574(s32 arg0, s32 arg1) {
     f32 b = (13.699999809265137f);
@@ -11662,11 +11623,6 @@ s32 func_801F5574(s32 arg0, s32 arg1) {
     }
     return 0xA;
 }
-#undef D_80208B9C
-#undef D_80208BA0
-#undef D_80208BA4
-#undef D_80208BA8
-#undef D_80208BAC
 
 
 s32 func_801F5630(s32 arg0, s32 arg1) {
@@ -13128,26 +13084,20 @@ s32 func_801F7EFC(s32 arg0, s32 arg1) {
     return 4;
 }
 
-/* hh-block asm/nonmatchings/file028/801E1C00/_ro_regular_06edea29f9adf6a2.s {"functions":[],"rodata":[],"rodata_bytes":[2149616668,7500508,12],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file028/801E1C00/_ro_regular_06edea29f9adf6a2.s")
 
-#define D_80208C1C D_80208C1C__func_801F8008
-#define D_80208C20 D_80208C20__func_801F8008
-#define D_80208C24 D_80208C24__func_801F8008
 #define D_80208E3C D_80208E3C__func_801F8008
 #define func_801D277C func_801D277C__func_801F8008
 #define func_801D27D8 func_801D27D8__func_801F8008
 extern s32 func_801D277C();
 extern s32 func_801D27D8(s32, s32);
-extern f32 D_80208C1C;
-extern f32 D_80208C20;
-extern f32 D_80208C24;
 extern f32 D_80208E3C;
 
 #define N(p) (*(u8 **)((u8 *)(p) + 0x8))
 #define CH() (*(u8 **)(*(u8 **)(N(N(N(N(*(u8 **)(func_801DAAF0 + 0x24))))) + 0x24) + 0x2C))
 
 s32 func_801F8008(s32 arg0, s32 arg1) {
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 time = 3.0000002f;
     u8 *v;
 
     if (D_802073A4 == 0) goto c0;
@@ -13155,12 +13105,12 @@ s32 func_801F8008(s32 arg0, s32 arg1) {
     if (D_802073A4 == 2) goto c2;
     return 5;
 c0:
-    D_80208E3C = (D_80208C1C - *(f32 *)(CH() + 0xC)) / (f32)(u32)(D_80208C20 * 30.0f);
+    D_80208E3C = (43.8f - *(f32 *)(CH() + 0xC)) / (f32)(u32)(time * 30.0f);
     func_801C0D04(4, 3);
     D_802073A4 = 1;
     goto done;
 c1:
-    if (func_801C0DE4(4, 3, 0x40400001) != 0) {
+    if (func_801C0DE4(4, 3, time) != 0) {
         func_801C0EB0(4, 3);
         func_801CC4D8(3, 0x03200000, 0, 0, 15.0f);
         D_802073A4 = 2;
@@ -13171,7 +13121,7 @@ c1:
         goto done;
     }
     v = CH();
-    func_8038D33C(*(f32 *)(v + 4), *(f32 *)(v + 8), *(s32 *)(v + 0xC), 0x4A2, D_80208C24, 1.0f);
+    func_8038D33C(*(f32 *)(v + 4), *(f32 *)(v + 8), *(s32 *)(v + 0xC), 0x4A2, 1.2f, 1.0f);
     return 5;
 c2:
     if (func_801D277C() == 0) {
@@ -13183,9 +13133,6 @@ done:
 }
 #undef N
 #undef CH
-#undef D_80208C1C
-#undef D_80208C20
-#undef D_80208C24
 #undef D_80208E3C
 #undef func_801D277C
 #undef func_801D27D8
@@ -13649,8 +13596,8 @@ typedef struct func_801F8F14_Struct {
 
 s32 func_801F8F14(s32 arg0, s32 arg1) {
     f32 d;
-    f32 k;
-    f32 m;
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 time = 2.0f;
     func_801F8F14_Struct *p;
 
     if (D_80207438 == 0) goto c0;
@@ -13664,10 +13611,8 @@ c0:
     goto end;
 c1:
     if (func_801D03F8() == 0) {
-        k = (f32)2.0;
-        m = 30.0f;
         p = P801F8F14;
-        d = (u32)(k * m);
+        d = (u32)(time * 30.0f);
         D_80208E14 = ((-19.2999992f) - p->unk4) / d;
         D_80208E18 = (35.5f - p->unkC) / d;
         func_801CC470(4, 0x01680003, 0, 0x1100, 1.0f);
@@ -13676,7 +13621,7 @@ c1:
     }
     goto end;
 c2:
-    if (func_801C0DE4(4, 4, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 4, time) != 0) {
         func_801C0EB0(4, 4);
         func_801CC4D8(4, 0x03480000, 0, 0, 15.0f);
         D_80207438 = 3;
@@ -15049,16 +14994,8 @@ s32 func_801FB0F8(s32 arg0, s32 arg1) {
 
 
 
-#define D_80208C6C D_80208C6C__func_801FB144
-#define D_80208C70 D_80208C70__func_801FB144
-#define D_80208C74 D_80208C74__func_801FB144
-#define D_80208C78 D_80208C78__func_801FB144
 
 
-extern f32 D_80208C6C;
-extern f32 D_80208C70;
-extern f32 D_80208C74;
-extern f32 D_80208C78;
 
 s32 func_801FB144(s32 arg0, s32 arg1) {
     f32 z = (1.600000023841858f);
@@ -15073,10 +15010,6 @@ s32 func_801FB144(s32 arg0, s32 arg1) {
     }
     return 7;
 }
-#undef D_80208C6C
-#undef D_80208C70
-#undef D_80208C74
-#undef D_80208C78
 
 
 s32 func_801FB1FC(s32 arg0, s32 arg1) {
@@ -15268,8 +15201,6 @@ s32 func_801FB8F0(s32 arg0, s32 arg1) {
     return 3;
 }
 
-/* hh-block asm/nonmatchings/file028/801E1C00/_ro_regular_f067ca9d1565db6e.s {"functions":[],"rodata":[],"rodata_bytes":[2149617060,7500900,28],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file028/801E1C00/_ro_regular_f067ca9d1565db6e.s")
 
 #define D_8020790C D_8020790C__func_801FB994
 #define D_80207910 D_80207910__func_801FB994
@@ -15484,7 +15415,6 @@ s32 func_801FBF48(s32 arg0, s32 arg1) {
 #undef O
 
 
-#define D_80208DA0 D_80208DA0__func_801FC008
 #define D_8038D8D0 D_8038D8D0__func_801FC008
 #define func_801E3068_Struct1 func_801E3068_Struct1__func_801FC008
 #define func_801E3068_Struct2 func_801E3068_Struct2__func_801FC008
@@ -15544,11 +15474,9 @@ typedef struct func_801FC008_StructA {
     func_801FC008_StructB *unk30;
 } func_801FC008_StructA;
 
-extern f32 D_80208DA0;
 #undef O
 #define O(i) (((func_801FC008_StructA **)D_8038D8D0)[i])->unk30
 
-#undef D_80208DA0
 #undef D_8038D8D0
 #undef O
 #undef func_801E3068_Struct1
@@ -15745,13 +15673,11 @@ L:
 #undef func_801FC008_StructA
 #undef func_801FC008_StructB
 #undef func_801FCB44_Struct
-#define D_80208DA0 D_80208DA0__func_801FC008
 #define D_8038D8D0 D_8038D8D0__func_801FC008
 #define O(i) (((func_801FC008_StructA **)D_8038D8D0)[i])->unk30
 #define func_801E3068_Struct1 func_801E3068_Struct1__func_801FC008
 #define func_801E3068_Struct2 func_801E3068_Struct2__func_801FC008
 #define func_801FCB44_Struct func_801FCB44_Struct__func_801FC008
-#undef D_80208DA0
 #undef D_8038D8D0
 #undef func_801E3068_Struct1
 #undef func_801E3068_Struct2
@@ -15772,7 +15698,6 @@ s32 func_801FC480(s32 arg0, s32 arg1) {
 
 
 
-#define D_80208DA4 D_80208DA4__func_801FC490
 #define D_8038D8D0 D_8038D8D0__func_801FC490
 #define func_801FCB44_Struct func_801FCB44_Struct__func_801FC490
 typedef struct func_801FCB44_Struct {
@@ -15782,7 +15707,6 @@ typedef struct func_801FCB44_Struct {
 extern struct func_801FCB44_Struct *D_8038D8D0;
 
 
-extern f32 D_80208DA4;
 
 struct func_801FC490_StructLeaf {
     u8 pad[0x14];
@@ -15797,6 +15721,8 @@ struct func_801FC490_StructRoot {
 };
 
 s32 func_801FC490(s32 arg0, s32 arg1) {
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 deg = 80.0f / 90;
     struct func_801FC490_StructLeaf *temp_v0;
 
     if (func_801C0B8C(0x7704C0) != 0) {
@@ -15804,11 +15730,10 @@ s32 func_801FC490(s32 arg0, s32 arg1) {
     }
     if (func_801C0B8C(0x493E00) != 0) {
         temp_v0 = ((struct func_801FC490_StructRoot *)D_8038D8D0)->unk0->unk30;
-        temp_v0->unk14 += (s16)((2048.0f * D_80208DA4) / 90.0f);
+        temp_v0->unk14 += (s16)((2048.0f * deg) / 90.0f);
     }
     return 3;
 }
-#undef D_80208DA4
 #undef D_8038D8D0
 #undef func_801FCB44_Struct
 
@@ -15866,7 +15791,6 @@ s32 func_801FC5E0(s32 arg0, s32 arg1) {
 
 
 
-#define D_80208DA8 D_80208DA8__func_801FC5F0
 #define D_8038D8D0 D_8038D8D0__func_801FC5F0
 #define func_801FCB44_Struct func_801FCB44_Struct__func_801FC5F0
 typedef struct func_801FCB44_Struct {
@@ -15874,7 +15798,6 @@ typedef struct func_801FCB44_Struct {
     u8 *unk18;
 } func_801FCB44_Struct;
 extern struct func_801FCB44_Struct *D_8038D8D0;
-extern const f32 D_80208DA8;
 
 struct func_801FC5F0_StructLeaf {
     u8 pad[0x14];
@@ -15890,6 +15813,8 @@ struct func_801FC5F0_StructRoot {
 };
 
 s32 func_801FC5F0(s32 arg0, s32 arg1) {
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 deg = 80.0f / 90;
     struct func_801FC5F0_StructLeaf *temp_v0;
 
     if (func_801C0B8C(0x7704C0) != 0) {
@@ -15897,11 +15822,10 @@ s32 func_801FC5F0(s32 arg0, s32 arg1) {
     }
     if (func_801C0B8C(0x493E00) != 0) {
         temp_v0 = ((struct func_801FC5F0_StructRoot *)D_8038D8D0)->unk10->unk30;
-        temp_v0->unk10 += (s16)((2048.0f * D_80208DA8) / 90.0f);
+        temp_v0->unk10 += (s16)((2048.0f * deg) / 90.0f);
     }
     return 2;
 }
-#undef D_80208DA8
 #undef D_8038D8D0
 #undef func_801FCB44_Struct
 
@@ -15943,7 +15867,6 @@ s32 func_801FC700(s32 arg0, s32 arg1) {
 #undef O
 
 
-#define D_80208DAC D_80208DAC__func_801FC710
 #define D_8038D8D0 D_8038D8D0__func_801FC710
 #define func_801FC008_StructA func_801FC008_StructA__func_801FC710
 #define func_801FC008_StructB func_801FC008_StructB__func_801FC710
@@ -15981,19 +15904,19 @@ typedef struct func_801FC008_StructA {
 #define O(i) (((func_801FC008_StructA **)D_8038D8D0)[i])->unk30
 
 
-extern f32 D_80208DAC;
 
 s32 func_801FC710(s32 arg0, s32 arg1) {
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 deg = 75.7f / 90;
     if (func_801C0B8C(0xA4CB80) != 0) {
         return 3;
     }
     if (func_801C0B8C(0x7704C0) != 0) {
-        *(s16 *)((u8 *)O(2) + 0x10) += (s16)((2048.0f * D_80208DAC) / 90.0f);
+        *(s16 *)((u8 *)O(2) + 0x10) += (s16)((2048.0f * deg) / 90.0f);
     }
     return 2;
 }
 #undef O
-#undef D_80208DAC
 #undef D_8038D8D0
 #undef func_801FC008_StructA
 #undef func_801FC008_StructB
@@ -16039,7 +15962,6 @@ s32 func_801FC830(s32 arg0, s32 arg1) {
 
 
 
-#define D_80208DB0 D_80208DB0__func_801FC840
 #define D_8038D8D0 D_8038D8D0__func_801FC840
 #define func_801FC970 func_801FC970__func_801FC840
 #define func_801FCB44_Struct func_801FCB44_Struct__func_801FC840
@@ -16051,7 +15973,6 @@ extern struct func_801FCB44_Struct *D_8038D8D0;
 s32 func_801FC970(s32 arg0, s32 arg1);
 
 /* starting point: func_801FC970 (file028), whose assembly is 97% the same as this function's */
-extern f32 D_80208DB0;
 
 struct func_801FC840_StructLeaf {
     u8 pad[0x10];
@@ -16067,6 +15988,8 @@ struct func_801FC840_StructRoot {
 };
 
 s32 func_801FC840(s32 arg0, s32 arg1) {
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 deg = 75.7f / 90;
     struct func_801FC840_StructLeaf *temp_v0;
 
     if (func_801C0B8C(0xA4CB80) != 0) {
@@ -16074,11 +15997,10 @@ s32 func_801FC840(s32 arg0, s32 arg1) {
     }
     if (func_801C0B8C(0x7704C0) != 0) {
         temp_v0 = ((struct func_801FC840_StructRoot *)D_8038D8D0)->unk10->unk30;
-        temp_v0->unk10 += (s16)((2048.0f * D_80208DB0) / 90.0f);
+        temp_v0->unk10 += (s16)((2048.0f * deg) / 90.0f);
     }
     return 2;
 }
-#undef D_80208DB0
 #undef D_8038D8D0
 #undef func_801FC970
 #undef func_801FCB44_Struct
@@ -16125,7 +16047,6 @@ s32 func_801FC960(s32 arg0, s32 arg1) {
 
 
 
-#define D_80208DB4 D_80208DB4__func_801FC970
 #define D_8038D8D0 D_8038D8D0__func_801FC970
 #define func_801FCB44_Struct func_801FCB44_Struct__func_801FC970
 typedef struct func_801FCB44_Struct {
@@ -16135,7 +16056,6 @@ typedef struct func_801FCB44_Struct {
 extern struct func_801FCB44_Struct *D_8038D8D0;
 
 
-extern f32 D_80208DB4;
 
 struct func_801FC970_StructLeaf {
     u8 pad[0x10];
@@ -16151,6 +16071,8 @@ struct func_801FC970_StructRoot {
 };
 
 s32 func_801FC970(s32 arg0, s32 arg1) {
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 deg = 75.7f / 90;
     struct func_801FC970_StructLeaf *temp_v0;
 
     if (func_801C0B8C(0xA4CB80) != 0) {
@@ -16158,11 +16080,10 @@ s32 func_801FC970(s32 arg0, s32 arg1) {
     }
     if (func_801C0B8C(0x7704C0) != 0) {
         temp_v0 = ((struct func_801FC970_StructRoot *)D_8038D8D0)->unk10->unk30;
-        temp_v0->unk10 += (s16)((2048.0f * D_80208DB4) / 90.0f);
+        temp_v0->unk10 += (s16)((2048.0f * deg) / 90.0f);
     }
     return 2;
 }
-#undef D_80208DB4
 #undef D_8038D8D0
 #undef func_801FCB44_Struct
 
@@ -16290,8 +16211,6 @@ s32 func_801FCBE8(s32 arg0, s32 arg1) {
 
 
 
-#define D_80208DB8 D_80208DB8__func_801FCBF8
-#define D_80208DBC D_80208DBC__func_801FCBF8
 #define D_8038D8D0 D_8038D8D0__func_801FCBF8
 #define func_801FCB44_Struct func_801FCB44_Struct__func_801FCBF8
 typedef struct func_801FCB44_Struct {
@@ -16315,10 +16234,10 @@ struct func_801FCBF8_StructRoot {
     u8 pad0[0x1C];
     struct func_801FCBF8_StructMid *unk1C;
 };
-extern f32 D_80208DB8;
-extern f32 D_80208DBC;
 
 s32 func_801FCBF8(s32 arg0, s32 arg1) {
+    /* the original had a variable here: see docs/FULL_C.md */
+    f32 deg = 2.4f;
     struct func_801FCBF8_StructData *temp_v0;
 
     if (func_801C0B8C(0x3D0900) != 0) {
@@ -16326,14 +16245,12 @@ s32 func_801FCBF8(s32 arg0, s32 arg1) {
     }
     if (func_801C0B8C(0x1E8480) != 0) {
         temp_v0 = ((struct func_801FCBF8_StructRoot *)D_8038D8D0)->unk1C->unk30;
-        temp_v0->unk8 = (f32)(temp_v0->unk8 + D_80208DB8);
+        temp_v0->unk8 = (f32)(temp_v0->unk8 + (-0.038333334f));
         temp_v0 = ((struct func_801FCBF8_StructRoot *)D_8038D8D0)->unk1C->unk30;
-        temp_v0->unk12 = (s16)(temp_v0->unk12 + (s16)((2048.0f * D_80208DBC) / 90.0f));
+        temp_v0->unk12 = (s16)(temp_v0->unk12 + (s16)((2048.0f * deg) / 90.0f));
     }
     return 2;
 }
-#undef D_80208DB8
-#undef D_80208DBC
 #undef D_8038D8D0
 #undef func_801FCB44_Struct
 
@@ -18579,10 +18496,6 @@ s32 func_80201130(s32 arg0, s32 arg1) {
 
 
 
-static const unsigned char rodata_801E1C00_80208740[] = {
-    0x70, 0x61, 0x73, 0x73, 0x65, 0x64, 0x2E, 0x0A, 0x00, 0x00, 0x00, 0x00,
-};
 /* hh-placed-function func_801F8008 */
 /* hh-placed-function func_801FB994 */
 /* hh-placed-function func_801FC008 */
-/* hh-rodata-layout [1744,[[0,1244,12],[12,1636,28],[40,0,1244],[1284,1256,380],[1664,1664,80]]] */

@@ -1,6 +1,6 @@
 #include "context.h"
 extern void func_801C0D04(s32, s32);
-extern s32 func_801C0DE4(s32 arg0, s32 arg1, s32 arg2);
+extern s32 func_801C0DE4(s32 arg0, s32 arg1, f32 arg2);
 extern void func_801C0EB0(s32 arg0, s32 arg1);
 extern u64 func_801C0F18(s32, s32);
 extern f64 func_80034C24();
@@ -20,7 +20,7 @@ case0:
     D_80208E20 = 1;
     goto end;
 case1:
-    if (func_801C0DE4(4, 6, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 6, 2.0f) != 0) {
         func_801C0EB0(4, 6);
         return 9;
     }

@@ -1,5 +1,64 @@
 #include "common.h"
 
+/* hh-data-storage begin (tools/hh/data_splits.json) */
+/* The file's .data: nine handler records (the third names two handlers), then func_8037D320's `tab` image. */
+extern u8 D_80000000[];
+extern void func_8037AC58();
+extern void func_8037ADF8();
+extern void func_8037B188();
+extern void func_8037B680();
+extern void func_8037BA70();
+extern void func_8037BD64();
+extern void func_8037C554();
+extern void func_8037D68C();
+extern void func_8037D724();
+extern void func_8037E780();
+u32 D_803896A0[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037BD64,
+    0x00000000,
+};
+
+u32 D_803896B4[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037C554,
+    0x00000000,
+};
+
+u32 D_803896C8[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037D724,
+    (u32)func_8037D68C,
+};
+
+u32 D_803896DC[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037BA70,
+    0x00000000,
+};
+
+u32 D_803896F0[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037B680,
+    0x00000000,
+};
+
+u32 D_80389704[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037B188,
+    0x00000000,
+};
+
+u32 D_80389718[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037ADF8,
+    0x00000000,
+};
+
+u32 D_8038972C[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037AC58,
+    0x00000000,
+};
+
+u32 D_80389740[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8037E780,
+    0x00000000,
+};
+/* hh-data-storage end */
+
 #undef func_8037AAC0
 #define D_80172574 D_80172574__func_8037AAC0
 #define D_80181A84 D_80181A84__func_8037AAC0
@@ -1379,19 +1438,9 @@ void func_8037D218(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 *arg4) {
 #undef func_8037B5A0_Struct2
 
 #define D_80184140 D_80184140__func_8037D320
-#define D_80389754 D_80389754__func_8037D320
-#define D_8038BBD0 D_8038BBD0__func_8037D320
-#define D_8038BBD8 D_8038BBD8__func_8037D320
-#define D_8038BBE8 D_8038BBE8__func_8037D320
-#define D_8038BBF4 D_8038BBF4__func_8037D320
 #define func_8013D5F4 func_8013D5F4__func_8037D320
 extern u8 *func_8013D5F4(u8);
 extern u8 *D_80184140[];
-extern u8 *D_80389754[];
-extern u8 D_8038BBD0[];
-extern u8 D_8038BBD8[];
-extern u8 D_8038BBE8[];
-extern u8 D_8038BBF4[];
 
 struct func_8037D320_Struct {
     u8 pad91[0x91];
@@ -1405,8 +1454,6 @@ struct func_8037D320_Struct {
     u8 unkAD;
 };
 
-struct func_8037D320_Tab { u8 *p[10]; };
-union func_8037D320_Suffix { u8 bytes[8]; u32 words[2]; };
 
 #define A ((struct func_8037D320_Struct *)arg0)
 
@@ -1414,8 +1461,8 @@ s32 func_8037D320(void *arg0, u8 arg1)
 {
     u8 buf[0x22] = "";
     u8 i;
-    struct func_8037D320_Tab tab = *(struct func_8037D320_Tab *)D_80389754;
-    union func_8037D320_Suffix nm = *(union func_8037D320_Suffix *)D_8038BBD0;
+    u8 *tab[10] = { "ITEM", "WEAPON ITEM", "GUARD", "STEP", "COUNTER", "REVERSAL", "ESCAPE", "TAKE FALL", "SPECIAL", "NOTHING" };
+    u8 nm[8] = " FAILED";
     u8 *result;
     u8 n;
 
@@ -1423,32 +1470,32 @@ s32 func_8037D320(void *arg0, u8 arg1)
         if (A->unk93 == 0xB || A->unk93 == 0xC) {
             result = func_8013D5F4(A->unk94);
         } else if (A->unk93 == 0x13) {
-            result = tab.p[A->unk93 - 0xB];
+            result = tab[A->unk93 - 0xB];
         } else {
             result = D_80184140[A->unk94];
         }
     } else if (A->unk95 != 0 || A->unk91 == 0 || A->unk91 == 1 || A->unk91 == 2 || A->unk91 == 0xA || A->unk91 == 9) {
         if (A->unk91 == 0x13) {
-            result = D_8038BBD8;
+            result = "\243\323\243\320\243\305\243\303\243\311\243\301\243\314";
         } else {
             result = D_80184140[A->unk92];
         }
     } else if (A->unkAC != 0 || A->unk91 - 0xB == 9) {
         if (A->unkAD != 0 && A->unk91 == 0xE) {
-            result = D_8038BBE8;
+            result = "\243\322\243\317\243\314\243\314";
         } else {
-            result = tab.p[A->unk91 - 0xB];
+            result = tab[A->unk91 - 0xB];
         }
     } else {
         if (A->unkAD != 0 && A->unk91 == 0xE) {
-            return (s32)D_8038BBF4;
+            return (s32)"\243\322\243\317\243\314\243\314 \243\306\243\301\243\311\243\314\243\305\243\304";
         }
-        for (i = 0; tab.p[A->unk91 - 0xB][i] != 0; i++) {
-            buf[i] = tab.p[A->unk91 - 0xB][i];
+        for (i = 0; tab[A->unk91 - 0xB][i] != 0; i++) {
+            buf[i] = tab[A->unk91 - 0xB][i];
         }
         n = i;
-        for (i = 0; nm.bytes[i] != 0; i++) {
-            buf[n + i] = nm.bytes[i];
+        for (i = 0; nm[i] != 0; i++) {
+            buf[n + i] = nm[i];
         }
         return (s32)buf;
     }
@@ -1456,11 +1503,6 @@ s32 func_8037D320(void *arg0, u8 arg1)
 }
 #undef A
 #undef D_80184140
-#undef D_80389754
-#undef D_8038BBD0
-#undef D_8038BBD8
-#undef D_8038BBE8
-#undef D_8038BBF4
 #undef func_8013D5F4
 
 
@@ -2008,7 +2050,6 @@ void func_8037DCEC(s32 arg0, func_8037DCEC_Outer *arg1, u8 arg2) {
 struct func_8037DD2C_Struct1 { s16 unk0; s16 unk2; u8 pad[0x1E]; u8 unk22; u8 pad2[0xD]; func_8037DCEC_Inner *unk30; };
 struct func_8037DD2C_Struct0 { struct func_8037DD2C_Struct1 *unk0; struct func_8037DD2C_Struct1 *unk4; };
 struct func_8037DD2C_Arg { u8 pad[0x90]; u8 unk90; u8 pad91[5]; u8 unk96; u8 pad97[0xA4-0x97]; s16 unkA4; s16 unkA6; u8 padA8[8]; s16 unkB0; };
-extern u8 D_8038BC34[];
 extern void func_8037E1C4();
 #define func_8037DEE4 func_8037DEE4__decl1207
 extern u8 func_8037DEE4[];
@@ -2058,7 +2099,7 @@ void func_8037DD2C(struct func_8037DD2C_Arg *arg0, s32 arg1) {
             func_800058DC(arg0, (void *)func_8037E1C4);
             return;
         }
-        func_8001B204(0xD, 0, 0x64, D_8038BC34);
+        func_8001B204(0xD, 0, 0x64, "");
         G->unk0->unk22 = 0;
         arg0->unkA4 = ((s16 *)G->unk4->unk30)[0];
         arg0->unkA6 = ((s16 *)G->unk4->unk30)[1];
@@ -2079,9 +2120,6 @@ void func_8037DD2C(struct func_8037DD2C_Arg *arg0, s32 arg1) {
 #undef func_8037E1C4
 
 #define D_8038BC38 D_8038BC38__func_8037DEE4
-#define D_8038BC7C D_8038BC7C__func_8037DEE4
-#define D_8038BC80 D_8038BC80__func_8037DEE4
-#define D_8038BC84 D_8038BC84__func_8037DEE4
 #define func_8037E0A4 func_8037E0A4__func_8037DEE4
 
 
@@ -2113,9 +2151,6 @@ struct func_8037DEE4_Glob {
 };
 
 extern u8 D_8038BC38[];
-extern f32 D_8038BC7C;
-extern f32 D_8038BC80;
-extern f32 D_8038BC84;
 extern void func_8037E0A4();
 
 #define GG ((struct func_8037DEE4_Glob *)&D_8008DA88)
@@ -2260,9 +2295,6 @@ void func_8037DEE4(struct func_8037DEE4_Arg *arg0, s32 arg1) {
 #define func_8037E0A4 func_8037E0A4__func_8037DEE4
 #undef GG
 #undef D_8038BC38
-#undef D_8038BC7C
-#undef D_8038BC80
-#undef D_8038BC84
 #undef func_8037E0A4
 
 
@@ -2906,7 +2938,6 @@ void func_8037F3D4(s32 arg0, s32 arg1) {
 }
 
 
-/* Original readonly objects; named loads retain their original addresses. */
 
 
 
@@ -2916,21 +2947,6 @@ void func_8037F3D4(s32 arg0, s32 arg1) {
 
 
 
-static const unsigned char rodata_8037AAC0_8038BB74[] = {
-    0x49, 0x54, 0x45, 0x4D, 0x00, 0x00, 0x00, 0x00, 0x57, 0x45, 0x41, 0x50, 0x4F, 0x4E, 0x20, 0x49,
-    0x54, 0x45, 0x4D, 0x00, 0x47, 0x55, 0x41, 0x52, 0x44, 0x00, 0x00, 0x00, 0x53, 0x54, 0x45, 0x50,
-    0x00, 0x00, 0x00, 0x00, 0x43, 0x4F, 0x55, 0x4E, 0x54, 0x45, 0x52, 0x00, 0x52, 0x45, 0x56, 0x45,
-    0x52, 0x53, 0x41, 0x4C, 0x00, 0x00, 0x00, 0x00, 0x45, 0x53, 0x43, 0x41, 0x50, 0x45, 0x00, 0x00,
-    0x54, 0x41, 0x4B, 0x45, 0x20, 0x46, 0x41, 0x4C, 0x4C, 0x00, 0x00, 0x00, 0x53, 0x50, 0x45, 0x43,
-    0x49, 0x41, 0x4C, 0x00, 0x4E, 0x4F, 0x54, 0x48, 0x49, 0x4E, 0x47, 0x00, 0x20, 0x46, 0x41, 0x49,
-    0x4C, 0x45, 0x44, 0x00, 0xA3, 0xD3, 0xA3, 0xD0, 0xA3, 0xC5, 0xA3, 0xC3, 0xA3, 0xC9, 0xA3, 0xC1,
-    0xA3, 0xCC, 0x00, 0x00, 0xA3, 0xD2, 0xA3, 0xCF, 0xA3, 0xCC, 0xA3, 0xCC, 0x00, 0x00, 0x00, 0x00,
-    0xA3, 0xD2, 0xA3, 0xCF, 0xA3, 0xCC, 0xA3, 0xCC, 0x20, 0xA3, 0xC6, 0xA3, 0xC1, 0xA3, 0xC9, 0xA3,
-    0xCC, 0xA3, 0xC5, 0xA3, 0xC4, 0x00, 0x00, 0x00,
-};
-static const unsigned char rodata_8037AAC0_8038BC34[] = {
-    0x00, 0x00, 0x00, 0x00,
-};
 /* hh-layout-unit file057/8037AAC0 */
 /* hh-placed-function func_8037BFB8 */
 /* hh-placed-function func_8037D320 */
@@ -2940,4 +2956,3 @@ static const unsigned char rodata_8037AAC0_8038BC34[] = {
 /* hh-placed-function func_8037DEE4 */
 /* hh-placed-function func_8037E0A4 */
 /* hh-placed-function func_8037E1C4 */
-/* hh-rodata-layout [320,[[0,0,36],[36,188,40],[76,232,44],[120,36,152],[272,228,4],[276,276,44]]] */

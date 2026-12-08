@@ -27,7 +27,7 @@ extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32
 extern void func_8037BB4C(s16, f32, f32, s16);
 extern f32 D_8002FC20(f32);
 extern s32 D_80127430(f32, f32, f32, u16, f32, f32);
-extern u8 D_8025BF90[];
+extern const u8 D_8025BF90[];
 /* used by later functions in this file before their own declarations */
 struct func_80246E60_StructGlobal;
 extern struct func_80246E60_StructGlobal D_80258F48;

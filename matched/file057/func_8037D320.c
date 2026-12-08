@@ -2,11 +2,6 @@
 
 extern u8 *func_8013D5F4(u8);
 extern u8 *D_80184140[];
-extern u8 *D_80389754[];
-extern u8 D_8038BBD0[];
-extern u8 D_8038BBD8[];
-extern u8 D_8038BBE8[];
-extern u8 D_8038BBF4[];
 
 struct func_8037D320_Struct {
     u8 pad91[0x91];
@@ -20,8 +15,6 @@ struct func_8037D320_Struct {
     u8 unkAD;
 };
 
-struct func_8037D320_Tab { u8 *p[10]; };
-union func_8037D320_Suffix { u8 bytes[8]; u32 words[2]; };
 
 #define A ((struct func_8037D320_Struct *)arg0)
 
@@ -29,8 +22,8 @@ s32 func_8037D320(void *arg0, u8 arg1)
 {
     u8 buf[0x22] = "";
     u8 i;
-    struct func_8037D320_Tab tab = *(struct func_8037D320_Tab *)D_80389754;
-    union func_8037D320_Suffix nm = *(union func_8037D320_Suffix *)D_8038BBD0;
+    u8 *tab[10] = { "ITEM", "WEAPON ITEM", "GUARD", "STEP", "COUNTER", "REVERSAL", "ESCAPE", "TAKE FALL", "SPECIAL", "NOTHING" };
+    u8 nm[8] = " FAILED";
     u8 *result;
     u8 n;
 
@@ -38,32 +31,32 @@ s32 func_8037D320(void *arg0, u8 arg1)
         if (A->unk93 == 0xB || A->unk93 == 0xC) {
             result = func_8013D5F4(A->unk94);
         } else if (A->unk93 == 0x13) {
-            result = tab.p[A->unk93 - 0xB];
+            result = tab[A->unk93 - 0xB];
         } else {
             result = D_80184140[A->unk94];
         }
     } else if (A->unk95 != 0 || A->unk91 == 0 || A->unk91 == 1 || A->unk91 == 2 || A->unk91 == 0xA || A->unk91 == 9) {
         if (A->unk91 == 0x13) {
-            result = D_8038BBD8;
+            result = "\243\323\243\320\243\305\243\303\243\311\243\301\243\314";
         } else {
             result = D_80184140[A->unk92];
         }
     } else if (A->unkAC != 0 || A->unk91 - 0xB == 9) {
         if (A->unkAD != 0 && A->unk91 == 0xE) {
-            result = D_8038BBE8;
+            result = "\243\322\243\317\243\314\243\314";
         } else {
-            result = tab.p[A->unk91 - 0xB];
+            result = tab[A->unk91 - 0xB];
         }
     } else {
         if (A->unkAD != 0 && A->unk91 == 0xE) {
-            return (s32)D_8038BBF4;
+            return (s32)"\243\322\243\317\243\314\243\314 \243\306\243\301\243\311\243\314\243\305\243\304";
         }
-        for (i = 0; tab.p[A->unk91 - 0xB][i] != 0; i++) {
-            buf[i] = tab.p[A->unk91 - 0xB][i];
+        for (i = 0; tab[A->unk91 - 0xB][i] != 0; i++) {
+            buf[i] = tab[A->unk91 - 0xB][i];
         }
         n = i;
-        for (i = 0; nm.bytes[i] != 0; i++) {
-            buf[n + i] = nm.bytes[i];
+        for (i = 0; nm[i] != 0; i++) {
+            buf[n + i] = nm[i];
         }
         return (s32)buf;
     }

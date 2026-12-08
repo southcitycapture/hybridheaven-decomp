@@ -139,7 +139,7 @@ s32 func_801E5848(s32 arg0, s32 arg1) {
         i = 0;
         d = func_80034C24(func_801C0B2C());
         do {
-            k = D_801FC000__load_func_801E5848;
+            k = 1000000.0;
         } while (0);
         if ((s32)(d / k + 5.0) > 0) {
             fx = (f32)x;

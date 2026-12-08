@@ -78,7 +78,7 @@ typedef struct func_80248484_Node {
 
 extern func_80247C54_Struct5 D_80258EB8;
 extern s32 D_80258FD8;
-extern u8 D_8025C4C0[];
+extern const u8 D_8025C4C0[];
 extern void func_80248738();
 
 void func_80248484(func_80248484_Struct *arg0, s32 arg1) {

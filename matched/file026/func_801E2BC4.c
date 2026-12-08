@@ -24,7 +24,7 @@ s32 func_801E2BC4(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x069D4490) != 0) {
         return 0xA;
     }
-    k = D_801FBDF0__load_func_801E2BC4;
-    D_8038C17C(0.0f, 19.5f, 70.2f, 10.1f, (D_801FBDF4__load_func_801E2BC4), D_801FBDF8__load_func_801E2BC4, D_801FBDFC__load_func_801E2BC4, (D_801FBE00__load_func_801E2BC4), 50.0f, 15.5f, D_801FBE04__load_func_801E2BC4, 50.5f, D_801FBE08__load_func_801E2BC4, D_801FBE0C__load_func_801E2BC4, k, k);
+    k = 22.3f;
+    D_8038C17C(0.0f, 19.5f, 70.2f, 10.1f, (-2.7f), 70.7f, 12.1f, (-2.8f), 50.0f, 15.5f, 6.3f, 50.5f, 17.2f, 6.2f, k, k);
     return 9;
 }

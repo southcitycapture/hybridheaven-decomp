@@ -1,7 +1,7 @@
 #include "context.h"
 extern s32 D_801CFD40();
 extern void func_801C0D04(s32, s32);
-extern s32 func_801C0DE4(s32 arg0, s32 arg1, s32 arg2);
+extern s32 func_801C0DE4(s32 arg0, s32 arg1, f32 arg2);
 extern void func_801C0EB0(s32 arg0, s32 arg1);
 extern u64 func_801C0F18(s32, s32);
 extern f64 func_80034C24();
@@ -38,7 +38,7 @@ c0:
     goto done;
 c1:
     {
-        if (func_801C0DE4(4, 0, 0x40000000) != 0) {
+        if (func_801C0DE4(4, 0, 2.0f) != 0) {
             func_801C0EB0(4, 0);
             func_801CC4D8(0, 0x03480010, 0, 1, 15.0f);
             D_80208E1C = 2;

@@ -27,6 +27,7 @@ struct func_801E1C38_Struct {
     f32 unk44;
 };
 
+
 extern f64 D_801FD268;
 extern f64 D_801FD270;
 extern f64 D_801FD278;
@@ -35,22 +36,21 @@ extern f64 D_801FD288;
 extern f64 D_801FD290;
 extern f64 D_801FD298;
 
+#define FUNC_801F38C4_LERP(from, to, t) ((t) * ((to) - (from)) + (from))
+#define FUNC_801F38C4_DEST ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)
+
 s32 func_801F38C4(s32 arg0, s32 arg1) {
-    f64 a;
-    f64 b;
-    f64 z;
+    f64 t;
 
     if (func_801C0B8C(0x061E0F75) != 0) {
         return 0x18;
     }
-    a = (f32)(func_80034C24(func_801C0B2C()) / 1000000.0 - 99.6333331823349) / 3.0;
-    z = 1.0 - 1.0;
-    b = a * z;
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 = b + -15.5;
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = b + 8.0;
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = b + 76.8;
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = b + (-14.8);
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = a * 10.1 + 14.9;
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = b + 13.7;
+    t = (f32)(func_80034C24(func_801C0B2C()) / 1000000.0 - 99.6333331823349) / 3.0;
+    FUNC_801F38C4_DEST->unk30 = FUNC_801F38C4_LERP(-15.5, -15.5, t);
+    FUNC_801F38C4_DEST->unk34 = FUNC_801F38C4_LERP(8.0, 8.0, t);
+    FUNC_801F38C4_DEST->unk38 = FUNC_801F38C4_LERP(76.8, 76.8, t);
+    FUNC_801F38C4_DEST->unk3C = FUNC_801F38C4_LERP(-14.8, -14.8, t);
+    FUNC_801F38C4_DEST->unk40 = FUNC_801F38C4_LERP(14.9, 25.0, t);
+    FUNC_801F38C4_DEST->unk44 = FUNC_801F38C4_LERP(13.7, 13.7, t);
     return 0x17;
 }

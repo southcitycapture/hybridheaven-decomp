@@ -274,7 +274,42 @@ def expand(text, macros, limit=64):
 # style macro multiplies by a size argument that can be 1), bare-semicolon (`M(x);` after a braced macro), unused-local
 # or empty-block (macro-local temporaries, empty statement macros).
 THROUGH_MACROS = {"if-0", "empty-if", "empty-else", "volatile-local", "register", "self-assign", "comma-zero",
-                  "double-not", "array-of-one", "static-array-of-one", "empty-do-while", "times-zero", "void-literal"}
+                  "double-not", "array-of-one", "static-array-of-one", "empty-do-while", "times-zero", "self-cancel", "void-literal"}
+
+
+# ---------------------------------------------------------------- const-local (12-08, owner's ruling; SOFT)
+# A local scalar that only ever holds one numeric constant and is read once: `f32 deg = 0.8888889f;` then
+# `(s16)((2048.0f * deg) / 90.0f)`. IDO's front end folds the same expression written with literals, so where the
+# original multiplies a pool constant at run time this is the only honest form found (docs/FULL_C.md, rule 12 and
+# "The constant-holding locals"); it is also the shape of a steering local. Accepted for now, counted here so every one
+# stays on a list. Honest code has it too (`s32 ret = 0; ... return ret;`): that is why it is soft.
+# one whole number (the look-arounds keep the regex from splitting a number into several: no backtracking blow-up)
+NUM = r'(?<![\w.])(?:0[xX][0-9A-Fa-f]+|\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+(?:[eE][-+]?\d+)?)[fFuUlL]*(?![\w.])'
+CONST_EXPR = r'(?:\s*(?:\(\s*%s\s*\)|[-+*/()]|%s))+\s*' % (TYPE, NUM)
+
+
+def const_locals(body):
+    """names of locals (no pointers, no arrays) whose only value is a numeric constant expression (given at the
+    declaration, or by the single assignment that follows a plain declaration), that are never assigned again, never
+    have their address taken, and are read exactly once."""
+    out = []
+    for m in re.finditer(r'(?:^|(?<=[;{}]))\s*(?:const\s+|static\s+)*(?:%s|%s)\s+([A-Za-z_]\w*)\s*(?:=(?!=)(%s))?;' % (TYPE, TYPEDEF, CONST_EXPR), body):
+        name, init = m.group(1), m.group(2)
+        if init is not None and not re.search(NUM, init): continue
+        rest = body[m.end():]
+        reads = writes = 0; other = False
+        for u in re.finditer(r'(?<![\w.>])%s\b' % re.escape(name), rest):
+            pre, post = rest[:u.start()].rstrip(), rest[u.end():].lstrip()
+            if pre.endswith('&') and not re.search(r'[\w)\]]\s*&$', pre): other = True; break      # &name
+            if pre.endswith('++') or pre.endswith('--') or post.startswith('++') or post.startswith('--'): other = True; break
+            a = re.match(r'(?:[-+*/%&|^]|<<|>>)?=(?!=)', post)
+            if not a: reads += 1; continue
+            c = re.match(r'=(?!=)(%s);' % CONST_EXPR, post)
+            if init is None and writes == 0 and reads == 0 and c and re.search(NUM, c.group(1)): writes += 1
+            else: other = True; break
+        if other or reads != 1 or (init is None and writes != 1): continue
+        out.append(name)
+    return out
 
 
 def hits(text, whole_body=None, macros=None, decls=""):
@@ -293,6 +328,10 @@ def hits(text, whole_body=None, macros=None, decls=""):
             # 12-03 (Fable audit): a local the expanded body uses (`#define X(p) ((p)->a)`, `X(q)`) is used
             still = set(unused_locals(eb))
             out = [x for x in out if x[0] != "unused-local" or x[2] in still]
+            # 12-08: a read through a macro (`#define O(n) (obj + n)`) is a read: const-local counts on the expanded body
+            const = set(const_locals(eb))
+            out = [x for x in out if x[0] != "const-local" or x[2] in const]
+            out += [("const-local", "soft", n) for n in sorted(const - {x[2] for x in out if x[0] == "const-local"})]
             have = {(r, d) for r, _, d in out}
             for r, k, d in _rules(eb):
                 if k == "hard" and r in THROUGH_MACROS and (r, d) not in have: add(r, k, d + " (through a macro)")
@@ -361,6 +400,13 @@ def _rules(b):
     # 12-07 (Opus): `x * 0` is always 0; found as `mk = mk * 0` and `!= (t * 0)` on uninitialised locals, which only
     # steer register allocation (func_80233430, func_8024476C)
     for m in re.finditer(r'[\w)\]]\s*\*\s*0(?![\w.xX])', b): add("times-zero", "hard", m.group(0))
+    # 12-08 (Fable, fable-const): a literal minus itself (`1.0 - 1.0`): zero spelled so the front end can't fold it
+    # both literals stand alone: the left one starts an operand (after `(`, `=`, `,`, `?`, `:` or `return`), the
+    # right one ends it (not followed by `*`, `/`, `%`): `x * 5 - 5` is ordinary indexing, not a trick
+    for m in re.finditer(r'(?:(?<=[(=,?:])|(?<=\breturn))\s*(\d+(?:\.\d*)?(?:[eE][-+]?\d+)?[fF]?)\s*-\s*(\d+(?:\.\d*)?(?:[eE][-+]?\d+)?[fF]?)(?![\w.])(?!\s*[*/%])', b):
+        try:
+            if float(m.group(1).rstrip('fF')) == float(m.group(2).rstrip('fF')): add("self-cancel", "hard", m.group(0))
+        except ValueError: pass
     for m in re.finditer(r'!!\s*[\w(]', b): add("double-not", "hard", m.group(0))
     # `(0, x)`: a comma expression that only burns a constant (not a call's first argument)
     for m in re.finditer(r'(?<![\w\])\s])\(\s*0\s*,', b): add("comma-zero", "hard", m.group(0))
@@ -375,6 +421,7 @@ def _rules(b):
     for m in re.finditer(r'\bregister\b', b): add("register", "hard", "register")
     for m in re.finditer(r'\((\s*%s\s*\**\s*)\)\s*\(\1\)' % TYPE, b): add("same-cast", "hard", m.group(0))
     for n in unused_locals(b): add("unused-local", "hard", n)
+    for n in const_locals(b): add("const-local", "soft", n)
     if re.search(r'\bif\s*\(\s*0\s*\)', b): add("if-0", "hard", "if (0)")
     for m in re.finditer(r'\bdo\s*\{', b):
         tail = b[m.end():]

@@ -64,7 +64,7 @@ extern void func_80246814();
 void func_802472C8();
 void func_80247420();
 extern f32 B_8002FC20(f32, f32);
-extern u8 D_8025C16C[];
+extern const u8 D_8025C16C[];
 extern f32 D_8025C5AC;
 extern u8 D_8025C6F4[];
 

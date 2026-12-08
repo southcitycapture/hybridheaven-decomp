@@ -15,7 +15,7 @@ case0:
     D_80206CC8 = 1;
     goto done;
 case1:
-    if (func_801C0DE4(8, 0, 0x3FC00000) != 0) {
+    if (func_801C0DE4(8, 0, 1.5f) != 0) {
         func_8038D28C(0x169);
         func_801C0EB0(8, 0);
         return 8;

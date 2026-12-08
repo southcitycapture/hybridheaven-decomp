@@ -20,15 +20,15 @@ extern const f32 D_801FC2D4__load_func_801E7CD0;
 extern const f32 D_801FC2D8__load_func_801E7CD0;
 s32 func_801E7CD0(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x03D09000) != 0) {
-        func_8038BD50((D_801FC2B8__load_func_801E7CD0), D_801FC2BC__load_func_801E7CD0, -14.7f);
-        D_8038BD88(-197.0f, D_801FC2C0__load_func_801E7CD0, -5.8f);
+        func_8038BD50((-171.7f), 11.6f, -14.7f);
+        D_8038BD88(-197.0f, 16.8f, -5.8f);
         return 0xA;
     }
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 += (D_801FC2C4__load_func_801E7CD0);
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 += D_801FC2C8__load_func_801E7CD0;
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 += D_801FC2CC__load_func_801E7CD0;
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C += (D_801FC2D0__load_func_801E7CD0);
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 += D_801FC2D4__load_func_801E7CD0;
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 += D_801FC2D8__load_func_801E7CD0;
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk30 += (-0.011666667f);
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 += 0.11f;
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 += 0.004166667f;
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C += (-0.010833333f);
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 += 0.10916667f;
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 += 0.0033333334f;
     return 9;
 }

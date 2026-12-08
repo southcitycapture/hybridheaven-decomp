@@ -74,7 +74,7 @@ s32 func_80244CEC(func_80244CEC_StructObj *arg0) {
     dy = p->y - pos.y;
     dZ = p->z - pos.z;
     if (dx*dx + dy*dy + dZ*dZ < 1600.0f) {
-        D_80127430(pos.x, pos.y, pos.z, 0x6BD, D_8025C580__load, 1.0f);
+        D_80127430(pos.x, pos.y, pos.z, 0x6BD, 1.2f, 1.0f);
         func_8037BB4C(arg0->mid->node->id, 2.0f, 2.0f, D_8025C7E6);
         return 0;
     }

@@ -60,7 +60,7 @@ s32 func_80216188(arg0, arg1, incoming, increment)
     }
 
     angle = (s16)(count * 0x190) & 0x1FFF;
-    increment = D_8021AF78;
+    increment = 0.003;
     (*arg1)->unk30->unk18 += increment;
     (*arg1)->unk30->unk1C += increment;
     (*arg1)->unk30->unk4C = (u32)(func_8001EAD0(angle) * 127.0f + 128.0f);

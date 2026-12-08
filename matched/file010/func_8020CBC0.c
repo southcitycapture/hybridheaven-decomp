@@ -179,13 +179,12 @@ s32 func_8020CBC0(struct func_8020CBC0_StructA *a, struct func_8020CBC0_StructO 
     if (func_80150584() == 0) {
         period = a->duration ? 2 : 4;
         if (time % period == 0) {
-            if (a->duration) speed = D_8021AA98;
-            else speed = D_8021AAA0;
+            speed = a->duration ? 1.8 : 0.2;
             sn = func_8001EAD0(a->ay);
             cs = func_8001EB64(a->ay);
             sn2 = func_8001EAD0(a->ay);
-            lift = a->duration ? func_8012C6B4(35) / D_8021AAA8 + D_8021AAB0 : 0.0;
-            shot = func_801FD168(sn * 4.5 + a->x, a->y + D_8021AAB8,
+            lift = a->duration ? func_8012C6B4(35) / 1000.0 + 0.2 : 0.0;
+            shot = func_801FD168(sn * 4.5 + a->x, a->y + 3.2,
                 cs * 4.5 + a->z, sn2 * speed, lift,
                 func_8001EB64(a->ay) * speed,
                 a->ax, a->ay, a->az, 16, 0, a->duration);

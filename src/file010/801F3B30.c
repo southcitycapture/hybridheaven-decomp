@@ -2,6 +2,18 @@
 #define func_801F474C func_801F474C__merge_frozen
 #define func_801F46DC func_801F46DC__merge_frozen
 #include "common.h"
+/* Readonly diagnostics, formerly D_802187C0.s. */
+const u8 D_802187C0[0xB0] =
+    "\245\254\245\351\245\271\245\273\245\303\245\310!!!!!!!!!!!!!!!!!!!!!!\n\000"
+    "\245\250\245\354\245\331\241\274\245\277\245\250\245\352\245\242\244\253\244\351\275\320\244\336\244\267\244\277\241\243\n\000"
+    "segment %d model %d\n\000\000\000\000"
+    "OK!\000"
+    "ele_start %f ele_end %f break %f\n\000\000\000"
+    "\245\250\245\354\245\331\241\274\245\277\245\250\245\352\245\242\244\253\244\351\275\320\244\336\244\267\244\277\241\243\n\000"
+    "\000\000\000\000"
+    "\000\000\000\000"
+    "\000\000\000";
+
 
 
 void func_801F3B30(void) {
@@ -152,6 +164,13 @@ s32 func_801F3C90(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
 #undef func_801F7928_A
 #undef func_801F7928_B
 
+
+/* Readonly diagnostics, formerly frozen rodata_801F3B30_802188AC. */
+const u8 D_802188AC[0xAC] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c\000\000"
+    "++++++++++++++++++++++++++++++++height is %d\n\000\000\000"
+    "!\000\000\000"
+    "Wow !! I'm going to change the target because of the wall.\n";
 
 void func_801F3F60(void) {
 }
@@ -1272,9 +1291,6 @@ void func_801F4C4C(func_801F4C4C_Struct *arg0, s32 arg1) {
 #define D_80216E88 D_80216E88__func_801F4D30
 #define D_80216EF4 D_80216EF4__func_801F4D30
 #define D_80216F00 D_80216F00__func_801F4D30
-#define D_80218C94 D_80218C94__func_801F4D30
-#define D_80218C98 D_80218C98__func_801F4D30
-#define D_80218C9C D_80218C9C__func_801F4D30
 #define D_8021AFE8 D_8021AFE8__func_801F4D30
 #define D_8021AFF8 D_8021AFF8__func_801F4D30
 #define D_8021B018 D_8021B018__func_801F4D30
@@ -1440,17 +1456,11 @@ extern func_801F4AA0_Struct D_80216F00;
 extern func_801F4AA0_Struct D_80216E7C;
 extern func_801F63E0_Struct3 D_80216E88;
 extern func_801F63E0_Struct3 D_8021AFE8;
-extern f32 D_80218C94;
-extern f32 D_80218C98;
-extern f32 D_80218C9C;
 
 #undef D_80216E7C
 #undef D_80216E88
 #undef D_80216EF4
 #undef D_80216F00
-#undef D_80218C94
-#undef D_80218C98
-#undef D_80218C9C
 #undef D_8021AFE8
 #undef D_8021AFF8
 #undef D_8021B018
@@ -1766,9 +1776,6 @@ void func_801F4D30(func_801F4D30_Struct *arg0, s32 arg1)
 #define D_80216E88 D_80216E88__func_801F4D30
 #define D_80216EF4 D_80216EF4__func_801F4D30
 #define D_80216F00 D_80216F00__func_801F4D30
-#define D_80218C94 D_80218C94__func_801F4D30
-#define D_80218C98 D_80218C98__func_801F4D30
-#define D_80218C9C D_80218C9C__func_801F4D30
 #define D_8021AFE8 D_8021AFE8__func_801F4D30
 #define D_8021AFF8 D_8021AFF8__func_801F4D30
 #define D_8021B018 D_8021B018__func_801F4D30
@@ -1795,9 +1802,6 @@ void func_801F4D30(func_801F4D30_Struct *arg0, s32 arg1)
 #undef D_80216E88
 #undef D_80216EF4
 #undef D_80216F00
-#undef D_80218C94
-#undef D_80218C98
-#undef D_80218C9C
 #undef D_8021AFE8
 #undef D_8021AFF8
 #undef D_8021B018
@@ -2590,7 +2594,6 @@ void func_801F5960(struct func_801F5960_Struct *arg0, s32 arg1) {
 #undef func_801F59B8
 
 #define D_8012A94C D_8012A94C__func_801F59B8
-#define D_80218CA8 D_80218CA8__func_801F59B8
 #define func_8012C6B4 func_8012C6B4__func_801F59B8
 #define func_80147370 func_80147370__func_801F59B8
 #define func_801F5BAC func_801F5BAC__func_801F59B8
@@ -2612,7 +2615,6 @@ extern void func_801FCA4C(s32, s32, f32, f32, u16);
 extern void func_801FCAE0(f32, f32, f32, s32);
 
 
-extern f64 D_80218CA8;
 extern s16 B_8021B0C0;
 
 #undef D_8012A94C
@@ -2807,7 +2809,6 @@ void func_801F59B8(struct func_801F5BAC_Struct *arg0, s32 arg1) {
 #define func_801FCA4C func_801FCA4C__func_801F59B8
 #define func_801FCAE0 func_801FCAE0__func_801F59B8
 #undef D_8012A94C
-#undef D_80218CA8
 #undef func_8012C6B4
 #undef func_80147370
 #undef func_801F5BAC
@@ -2828,8 +2829,6 @@ struct func_801F5BAC_Struct { u8 pad0[0xC]; struct func_801F5BAC_In *unkC; u8 pa
 extern void func_80147370(void *, s32, s32, s32, s32);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);
-extern f64 D_80218CB0;
-extern f64 D_80218CB8;
 void func_801F5EFC();
 extern s32 func_8012A94C(s32, s16);
 
@@ -3809,7 +3808,6 @@ void func_801F6F50(func_801F6F50_Struct *arg0, s32 arg1) {
 
 #define D_8013A334 D_8013A334__func_801F70E0
 #define D_801F3C90 D_801F3C90__func_801F70E0
-#define D_80218CC0 D_80218CC0__func_801F70E0
 #define D_8021B028 D_8021B028__func_801F70E0
 #define D_8021B02C D_8021B02C__func_801F70E0
 #define D_8021B030 D_8021B030__func_801F70E0
@@ -3849,7 +3847,6 @@ typedef struct func_801F70E0_StructGlobal {
     u8 padE4[4];
     func_801F70E0_StructMid *other;
 } func_801F70E0_StructGlobal;
-extern f32 D_80218CC0;
 extern void func_80147768(f32 *, f32);
 extern s32 func_801FA374();
 extern f32 D_8021B028;
@@ -4002,7 +3999,6 @@ void func_801F70E0(func_801F70E0_StructArg *arg0, s32 arg1) {
 #undef PLAYER
 #undef D_8013A334
 #undef D_801F3C90
-#undef D_80218CC0
 #undef D_8021B028
 #undef D_8021B02C
 #undef D_8021B030
@@ -4014,7 +4010,6 @@ void func_801F70E0(func_801F70E0_StructArg *arg0, s32 arg1) {
 #undef func_801FA374
 
 
-extern f32 D_80218CC4;
 extern f32 D_8021B028;
 extern s32 D_8013A334(f32 *, s32, void *, s32);
 extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -4104,8 +4099,6 @@ void func_801F75B0(struct func_801F75B0_Struct *arg0, s32 arg1)
 }
 #undef func_801C3B3C
 
-/* hh-block asm/nonmatchings/file010/801F3B30/_ro_regular_157da9685d98c559.s {"functions":[],"rodata":[],"rodata_bytes":[2149682380,6069452,4],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file010/801F3B30/_ro_regular_157da9685d98c559.s")
 #define D_801BBCD0 D_801BBCD0__func_801F7638
 #define D_80216E68 D_80216E68__func_801F7638
 #define D_8021AFE4 D_8021AFE4__func_801F7638
@@ -4225,8 +4218,6 @@ struct func_801F7928_A { u8 pad0[0x2C]; struct func_801F7928_B *unk2C; };
 struct func_801F7928_C { u8 pad0[0x50]; f32 unk50; };
 struct func_801F7928_D { u8 pad0[0x24]; struct func_801F3FFC_Node *unk24; u8 pad1[0x14]; s16 unk3C; u8 pad2[0x1E]; struct func_801F7928_C *unk5C; };
 extern u8 D_80218994[];
-extern f64 D_80218CD0;
-extern f64 D_80218CD8;
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 #undef func_801F7A5C
@@ -4650,7 +4641,6 @@ void func_801F832C(void *arg0, s32 arg1) {
 
 #define D_801BBCD0 D_801BBCD0__func_801F83B8
 #define D_802189D0 D_802189D0__func_801F83B8
-#define D_80218D08 D_80218D08__func_801F83B8
 #define func_80130AA0 func_80130AA0__func_801F83B8
 #define func_801F3FFC_Node func_801F3FFC_Node__func_801F83B8
 #define func_801F4620 func_801F4620__func_801F83B8
@@ -4725,7 +4715,6 @@ struct func_801F83B8_StructObj {
 };
 extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
 extern u8 D_802189D0[];
-extern f32 D_80218D08;
 
 #undef D_801BBCD0
 #undef D_802189D0
@@ -5010,7 +4999,6 @@ void func_801F83B8(struct func_801F83B8_StructObj *arg0, s32 arg1) {
 #undef POS
 #undef D_801BBCD0
 #undef D_802189D0
-#undef D_80218D08
 #undef func_80130AA0
 #undef func_801F3FFC_Node
 #undef func_801F4620
@@ -5069,7 +5057,6 @@ void func_801F8668(func_801F8668_Obj *arg0, volatile s32 arg1) {
 
 
 extern void func_80147734(f32 *, f32 *, f32 *);
-extern u8 D_80218A0C[];
 #define func_801F8900 func_801F8900__decl2610
 extern u8 func_801F8900[];
 
@@ -5096,7 +5083,7 @@ void func_801F8760(func_801F8760_Struct *arg0, s32 arg1) {
         sp6C = D_801BBCD0->unk2C->unk8;
         func_80147734(&sp74, &sp68, &sp74);
         sp78 = sp78 + 6.0f;
-        func_8011AAF4(D_80218A0C, 0x7B2, arg0, 0, 1, 3.0f, sp74, sp78, sp7C, 3.0f, sp68, sp6C - 2.0f, sp70, 0.0f, 50.0f, -1, -1);
+        func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x7B2, arg0, 0, 1, 3.0f, sp74, sp78, sp7C, 3.0f, sp68, sp6C - 2.0f, sp70, 0.0f, 50.0f, -1, -1);
         { extern void func_801479A8(); func_801479A8(arg0); }
         func_800058DC(arg0, (s32)func_801F8900);
     }
@@ -5123,8 +5110,6 @@ void func_801F8900(u8 *arg0, s32 arg1) {
 }
 #undef func_801F8974
 
-/* hh-block asm/nonmatchings/file010/801F3B30/_ro_regular_48aa4ddd4444b07a.s {"functions":[],"rodata":[],"rodata_bytes":[2149682444,6069516,12],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file010/801F3B30/_ro_regular_48aa4ddd4444b07a.s")
 
 #define D_8012CE9C D_8012CE9C__func_801F8974
 #define D_80216F18 D_80216F18__func_801F8974
@@ -5438,8 +5423,6 @@ void func_801F8AE8(struct func_801F8AE8_Struct0 *arg0, s32 arg1) {
 
 
 struct func_801F8C50_Arg { u8 pad0[0x3C]; u16 unk3C; u8 pad1[0x1E]; s32 unk5C; };
-extern u8 D_80218A84[];
-extern f64 D_80218D10;
 extern void func_801477C4();
 extern s32 func_801FA2E0();
 
@@ -5499,9 +5482,9 @@ void func_801F8C50(struct func_801F8C50_Arg *arg0, s32 arg1) {
     y = sp70[1];
     z = sp70[2];
     (&D_8021B028)[0] = x + (&D_8021B028)[0];
-    (&D_8021B028)[1] = ((f64)y + D_80218D10) + (f64)(&D_8021B028)[1];
+    (&D_8021B028)[1] = ((f64)y + 0.2) + (f64)(&D_8021B028)[1];
     (&D_8021B028)[2] = z + (&D_8021B028)[2];
-    func_8011AAF4(D_80218A84, 0x820, arg0, 0, 1, 3.0f, (&D_8021B028)[0], (&D_8021B028)[1], (&D_8021B028)[2], 3.0f, x, y, z, 0.0f, 35.0f, -1, -1);
+    func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x820, arg0, 0, 1, 3.0f, (&D_8021B028)[0], (&D_8021B028)[1], (&D_8021B028)[2], 3.0f, x, y, z, 0.0f, 35.0f, -1, -1);
     hit = D_8012CE9C(arg1, sp7C, *(func_801F63E0_Struct3 *)&D_80216EE8, 10);
     if (hit == 0) {
         func_80010550(arg1, sp7C);
@@ -5820,7 +5803,6 @@ typedef struct func_801F9104_StructPos {
     f32 unkC;
 } func_801F9104_StructPos;
 
-extern f32 D_80218D18;
 extern s32 D_8012A94C(void *, s32);
 extern void *func_8013A334(void *, void *, void *, u16);
 void func_801F91C0(u8 *arg0, s32 arg1);
@@ -5871,8 +5853,6 @@ void func_801F9104(func_801F9104_StructObj *arg0, s32 arg1) {
 
 #define func_801F3C90 func_801F3C90__decl5155
 extern void func_801F3C90(void *, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern f32 D_80218D1C;
-extern f32 D_80218D20;
 #define func_801F9318 func_801F9318__decl3247
 extern u8 func_801F9318[];
 
@@ -5901,8 +5881,6 @@ void func_801F91C0(u8 *arg0, s32 arg1) {
 #define B_8012CE9C B_8012CE9C__func_801F9318
 #define B_801F3C90 B_801F3C90__func_801F9318
 #define D_80216EE8 D_80216EE8__func_801F9318
-#define D_80218D24 D_80218D24__func_801F9318
-#define D_80218D28 D_80218D28__func_801F9318
 #define func_80147768 func_80147768__func_801F9318
 #define func_801F4620_Struct func_801F4620_Struct__func_801F9318
 #define func_801F467C func_801F467C__func_801F9318
@@ -5973,8 +5951,6 @@ typedef struct func_801F9318_Sub {
 extern s32 B_8012CE9C(s32, s32, func_801F4AA0_Struct, s32);
 extern s32 B_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
-extern f32 D_80218D24;
-extern f32 D_80218D28;
 
 #undef B_8012CE9C
 #undef B_801F3C90
@@ -6242,8 +6218,6 @@ void func_801F9318(func_801F9318_Obj *arg0, s32 arg1) {
 #undef B_8012CE9C
 #undef B_801F3C90
 #undef D_80216EE8
-#undef D_80218D24
-#undef D_80218D28
 #undef func_80147768
 #undef func_801F4620_Struct
 #undef func_801F467C
@@ -6291,7 +6265,6 @@ struct func_801F9524_Obj {
     void *unk5C;
 };
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern u8 D_80218AFC[];
 #define func_801F9664 func_801F9664__decl3015
 extern u8 func_801F9664[];
 
@@ -6301,7 +6274,7 @@ void func_801F9524(struct func_801F9524_Obj *arg0, s32 arg1) {
 
     t = arg0->unk5C;
     D_8013A334(v, arg1, t, 6);
-    if (D_8011AAF4(D_80218AFC, 0x8E0, arg0, 0, 2, 3.0f, ((struct func_801F9524_Mid *)D_801BBCD0)->unk2C->x, ((struct func_801F9524_Mid *)D_801BBCD0)->unk2C->y + 22.0f, ((struct func_801F9524_Mid *)D_801BBCD0)->unk2C->z, 3.0f, v[0], v[1], v[2], 3.0f, 50.0f, -1, -1) == 0) {
+    if (D_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x8E0, arg0, 0, 2, 3.0f, ((struct func_801F9524_Mid *)D_801BBCD0)->unk2C->x, ((struct func_801F9524_Mid *)D_801BBCD0)->unk2C->y + 22.0f, ((struct func_801F9524_Mid *)D_801BBCD0)->unk2C->z, 3.0f, v[0], v[1], v[2], 3.0f, 50.0f, -1, -1) == 0) {
         func_801F5210(arg0);
         arg0->unk3E = 2;
         arg0->unk44 = 2.0f;
@@ -6394,8 +6367,6 @@ void func_801F9664(u8 *arg0, s32 arg1) {
 #define B_8012CE9C B_8012CE9C__func_801F97E0
 #define B_801F3C90 B_801F3C90__func_801F97E0
 #define D_80216EE8 D_80216EE8__func_801F97E0
-#define D_80218D2C D_80218D2C__func_801F97E0
-#define D_80218D30 D_80218D30__func_801F97E0
 #define func_80147768 func_80147768__func_801F97E0
 #define func_801F4620_Struct func_801F4620_Struct__func_801F97E0
 #define func_801F467C func_801F467C__func_801F97E0
@@ -6466,8 +6437,6 @@ typedef struct func_801F97E0_Sub {
 extern s32 B_8012CE9C(s32, s32, func_801F4AA0_Struct, s32);
 extern s32 B_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
-extern f32 D_80218D2C;
-extern f32 D_80218D30;
 
 #undef B_8012CE9C
 #undef B_801F3C90
@@ -6737,8 +6706,6 @@ void func_801F97E0(func_801F97E0_Obj *arg0, s32 arg1) {
 #undef B_8012CE9C
 #undef B_801F3C90
 #undef D_80216EE8
-#undef D_80218D2C
-#undef D_80218D30
 #undef func_80147768
 #undef func_801F4620_Struct
 #undef func_801F467C
@@ -6951,7 +6918,6 @@ void func_801F9A8C(struct func_801F9A8C_Arg *arg0, s32 arg1) {
 
 struct func_801F9BC8_Vec { s32 a; s32 b; s32 c; };
 extern struct func_801F9BC8_Vec D_80216EDC;
-extern u8 D_80218BB0[];
 #define func_801F9D68 func_801F9D68__decl3208
 extern u8 func_801F9D68[];
 extern void func_8013A28C(s32, struct func_801F9BC8_Vec);
@@ -6973,7 +6939,7 @@ void func_801F9BC8(struct func_801F9BC8_Obj *arg0, s32 arg1) {
 
     sp64 = arg0->unk5C;
     func_8013A334(sp58, arg1, sp64, 1);
-    func_8011AAF4(D_80218BB0, 0x968, arg0, 0, 1, 3.0f, ((f32 *)D_801BBCD0->unk2C)[1], ((f32 *)D_801BBCD0->unk2C)[2] + 20.0f, ((f32 *)D_801BBCD0->unk2C)[3], 3.0f, sp58[0], arg0->unk24->unk2C->unk8 + 5.0f, sp58[2], 0.0f, 35.0f, -1, -1);
+    func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x968, arg0, 0, 1, 3.0f, ((f32 *)D_801BBCD0->unk2C)[1], ((f32 *)D_801BBCD0->unk2C)[2] + 20.0f, ((f32 *)D_801BBCD0->unk2C)[3], 3.0f, sp58[0], arg0->unk24->unk2C->unk8 + 5.0f, sp58[2], 0.0f, 35.0f, -1, -1);
     arg0->unk2C |= 0x20;
     func_80010550(arg1, sp64);
     func_801F5294((void *)arg0);
@@ -7137,7 +7103,6 @@ void func_801F9D68(struct func_801F5230_StructArg *arg0, s32 arg1) {
 #undef func_801F5230_StructD
 #undef func_801F9EC4
 
-#define D_80218C28 D_80218C28__func_801F9EC4
 #define func_80147768 func_80147768__func_801F9EC4
 #define func_801F4620_Struct func_801F4620_Struct__func_801F9EC4
 #define func_801F467C_Struct func_801F467C_Struct__func_801F9EC4
@@ -7158,7 +7123,6 @@ struct func_801F9EC4_Pos { u8 pad0[4]; f32 x; f32 y; f32 z; };
 struct func_801F9EC4_Mid { u8 pad0[0x12]; s16 unk12; u8 pad1[0x18]; struct func_801F9EC4_Pos *unk2C; };
 struct func_801F9EC4_Mid2 { u8 pad0[0x2C]; struct func_801F9EC4_Pos *unk2C; };
 struct func_801F9EC4_Obj { u8 pad0[0x24]; struct func_801F9EC4_Mid2 *unk24; u8 pad1[0x34]; s32 unk5C; };
-extern u8 D_80218C28[];
 
 void func_801F9EC4(struct func_801F9EC4_Obj *arg0, s32 arg1) {
     s32 sp74;
@@ -7173,7 +7137,7 @@ void func_801F9EC4(struct func_801F9EC4_Obj *arg0, s32 arg1) {
         func_801FA2E0();
         func_801F467C(((struct func_801F9EC4_Mid *)arg0->unk24->unk2C)->unk12, &sp5C);
         func_80147768((f32 *)&sp5C, 22.0f);
-        sp5B = D_8011AAF4(D_80218C28, 0x9A6, arg0, 0, 2, 1.0f,
+        sp5B = D_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x9A6, arg0, 0, 2, 1.0f,
             arg0->unk24->unk2C->x + sp5C.unk0 + VEC->unk0,
             arg0->unk24->unk2C->y + 5.0f + sp5C.unk4 + VEC->unk4,
             arg0->unk24->unk2C->z + sp5C.unk8 + VEC->unk8,
@@ -7184,7 +7148,6 @@ void func_801F9EC4(struct func_801F9EC4_Obj *arg0, s32 arg1) {
     }
 }
 #undef VEC
-#undef D_80218C28
 #undef func_80147768
 #undef func_801F4620_Struct
 #undef func_801F467C_Struct
@@ -7205,7 +7168,6 @@ void func_801FA074(s32 arg0, s32 arg1) {
 
 #undef func_801F474C
 
-/* Original readonly objects; named loads retain their original addresses. */
 
 
 
@@ -7267,62 +7229,6 @@ void func_801FA074(s32 arg0, s32 arg1) {
 
 
 
-static const unsigned char rodata_801F3B30_802187C0[] = {
-    0xA5, 0xAC, 0xA5, 0xE9, 0xA5, 0xB9, 0xA5, 0xBB, 0xA5, 0xC3, 0xA5, 0xC8, 0x21, 0x21, 0x21, 0x21,
-    0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21, 0x21,
-    0x21, 0x21, 0x0A, 0x00, 0xA5, 0xA8, 0xA5, 0xEC, 0xA5, 0xD9, 0xA1, 0xBC, 0xA5, 0xBF, 0xA5, 0xA8,
-    0xA5, 0xEA, 0xA5, 0xA2, 0xA4, 0xAB, 0xA4, 0xE9, 0xBD, 0xD0, 0xA4, 0xDE, 0xA4, 0xB7, 0xA4, 0xBF,
-    0xA1, 0xA3, 0x0A, 0x00, 0x73, 0x65, 0x67, 0x6D, 0x65, 0x6E, 0x74, 0x20, 0x25, 0x64, 0x20, 0x6D,
-    0x6F, 0x64, 0x65, 0x6C, 0x20, 0x25, 0x64, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x4F, 0x4B, 0x21, 0x00,
-    0x65, 0x6C, 0x65, 0x5F, 0x73, 0x74, 0x61, 0x72, 0x74, 0x20, 0x25, 0x66, 0x20, 0x65, 0x6C, 0x65,
-    0x5F, 0x65, 0x6E, 0x64, 0x20, 0x25, 0x66, 0x20, 0x62, 0x72, 0x65, 0x61, 0x6B, 0x20, 0x25, 0x66,
-    0x0A, 0x00, 0x00, 0x00, 0xA5, 0xA8, 0xA5, 0xEC, 0xA5, 0xD9, 0xA1, 0xBC, 0xA5, 0xBF, 0xA5, 0xA8,
-    0xA5, 0xEA, 0xA5, 0xA2, 0xA4, 0xAB, 0xA4, 0xE9, 0xBD, 0xD0, 0xA4, 0xDE, 0xA4, 0xB7, 0xA4, 0xBF,
-    0xA1, 0xA3, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
-static const unsigned char rodata_801F3B30_802188AC[] = {
-    0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72,
-    0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61,
-    0x6D, 0x65, 0x2F, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x2F, 0x65, 0x6E, 0x65, 0x6D, 0x79, 0x2F,
-    0x77, 0x61, 0x6E, 0x64, 0x65, 0x72, 0x65, 0x72, 0x2E, 0x63, 0x00, 0x00, 0x2B, 0x2B, 0x2B, 0x2B,
-    0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B,
-    0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x2B, 0x68, 0x65, 0x69, 0x67,
-    0x68, 0x74, 0x20, 0x69, 0x73, 0x20, 0x25, 0x64, 0x0A, 0x00, 0x00, 0x00, 0x21, 0x00, 0x00, 0x00,
-    0x57, 0x6F, 0x77, 0x20, 0x21, 0x21, 0x20, 0x49, 0x27, 0x6D, 0x20, 0x67, 0x6F, 0x69, 0x6E, 0x67,
-    0x20, 0x74, 0x6F, 0x20, 0x63, 0x68, 0x61, 0x6E, 0x67, 0x65, 0x20, 0x74, 0x68, 0x65, 0x20, 0x74,
-    0x61, 0x72, 0x67, 0x65, 0x74, 0x20, 0x62, 0x65, 0x63, 0x61, 0x75, 0x73, 0x65, 0x20, 0x6F, 0x66,
-    0x20, 0x74, 0x68, 0x65, 0x20, 0x77, 0x61, 0x6C, 0x6C, 0x2E, 0x0A, 0x00,
-};
-static const unsigned char rodata_801F3B30_80218A0C[] = {
-    0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72,
-    0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61,
-    0x6D, 0x65, 0x2F, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x2F, 0x65, 0x6E, 0x65, 0x6D, 0x79, 0x2F,
-    0x77, 0x61, 0x6E, 0x64, 0x65, 0x72, 0x65, 0x72, 0x2E, 0x63, 0x00, 0x00,
-};
-static const unsigned char rodata_801F3B30_80218A84[] = {
-    0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72,
-    0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61,
-    0x6D, 0x65, 0x2F, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x2F, 0x65, 0x6E, 0x65, 0x6D, 0x79, 0x2F,
-    0x77, 0x61, 0x6E, 0x64, 0x65, 0x72, 0x65, 0x72, 0x2E, 0x63, 0x00, 0x00,
-};
-static const unsigned char rodata_801F3B30_80218AFC[] = {
-    0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72,
-    0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61,
-    0x6D, 0x65, 0x2F, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x2F, 0x65, 0x6E, 0x65, 0x6D, 0x79, 0x2F,
-    0x77, 0x61, 0x6E, 0x64, 0x65, 0x72, 0x65, 0x72, 0x2E, 0x63, 0x00, 0x00,
-};
-static const unsigned char rodata_801F3B30_80218BB0[] = {
-    0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72,
-    0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61,
-    0x6D, 0x65, 0x2F, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x2F, 0x65, 0x6E, 0x65, 0x6D, 0x79, 0x2F,
-    0x77, 0x61, 0x6E, 0x64, 0x65, 0x72, 0x65, 0x72, 0x2E, 0x63, 0x00, 0x00,
-};
-static const unsigned char rodata_801F3B30_80218C28[] = {
-    0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72,
-    0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61,
-    0x6D, 0x65, 0x2F, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x2F, 0x65, 0x6E, 0x65, 0x6D, 0x79, 0x2F,
-    0x77, 0x61, 0x6E, 0x64, 0x65, 0x72, 0x65, 0x72, 0x2E, 0x63, 0x00, 0x00,
-};
 /* hh-placed-function func_801F3C90 */
 /* hh-placed-function func_801F73F0 */
 /* hh-placed-function func_801F7638 */
@@ -7335,6 +7241,5 @@ static const unsigned char rodata_801F3B30_80218C28[] = {
 /* hh-placed-function func_801F9664 */
 /* hh-placed-function func_801F9A8C */
 /* hh-placed-function func_801F9D68 */
-/* hh-rodata-layout [1408,[[0,176,60],[60,1292,4],[64,408,180],[244,1356,12],[256,648,60],[316,768,60],[376,888,120],[496,1068,60],[556,0,176],[732,236,172],[904,588,60],[964,708,60],[1024,828,60],[1084,1008,60],[1144,1128,164],[1312,1296,60],[1372,1368,36]]] */
 
 #undef func_801F5630

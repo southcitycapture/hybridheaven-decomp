@@ -151,7 +151,7 @@ s32 func_8020D5DC(struct func_8020D5DC_StructA *a, struct func_8020D5DC_StructAr
         if (func_80150584() == 0) {
             if (a->unkAC & 1) {
                 a->unkA6 = (s16)(s32)((f64)a->unkA6 * 0.6);
-                if ((f64)a->unkA6 < D_8021AB20) {
+                if ((f64)a->unkA6 < 0.01) {
                     a->unkA6 = func_8012C6B4(0x38E) - 0x1C7;
                 }
                 a->unkA2 = (s16)(a->unkA6 + a->unkA2) & 0x1FFF;
@@ -215,7 +215,7 @@ s32 func_8020D5DC(struct func_8020D5DC_StructA *a, struct func_8020D5DC_StructAr
         if (count == 9) {
             if (!(D_801BCAE0 & 0x100)) {
                 obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 7.9 + a->unk94,
-                                    a->unk98 + D_8021AB38,
+                                    a->unk98 + 0.3,
                                     (f64)func_8001EB64(a->unkA2) * 7.9 + a->unk9C,
                                     (f64)func_8001EAD0(a->unkA2) * 5.0,
                                     -func_8001EAD0(a->unkA0) * 5.0,
@@ -224,9 +224,9 @@ s32 func_8020D5DC(struct func_8020D5DC_StructA *a, struct func_8020D5DC_StructAr
                 if (obj != 0) {
                     func_801FD260(obj, a);
                 }
-                obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * D_8021AB40 + a->unk94,
-                                    a->unk98 + D_8021AB48,
-                                    (f64)func_8001EB64(a->unkA2) * D_8021AB40 + a->unk9C,
+                obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 3.9 + a->unk94,
+                                    a->unk98 + 0.3,
+                                    (f64)func_8001EB64(a->unkA2) * 3.9 + a->unk9C,
                                     0.0f, 0.0f, 0.0f,
                                     a->unkA0, a->unkA2, a->unkA4, 0x15, 0, 0);
                 if (obj != 0) {
@@ -270,7 +270,7 @@ s32 func_8020D5DC(struct func_8020D5DC_StructA *a, struct func_8020D5DC_StructAr
         }
         if (rem == 4) {
             obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 7.9 + a->unk94,
-                                a->unk98 + D_8021AB88,
+                                a->unk98 + 0.3,
                                 (f64)func_8001EB64(a->unkA2) * 7.9 + a->unk9C,
                                 (f64)func_8001EAD0(a->unkA2) * 6.0,
                                 -func_8001EAD0(a->unkA0) * 6.0,
@@ -279,9 +279,9 @@ s32 func_8020D5DC(struct func_8020D5DC_StructA *a, struct func_8020D5DC_StructAr
             if (obj != 0) {
                 func_801FD260(obj, a);
             }
-            obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * D_8021AB90 + a->unk94,
-                                a->unk98 + D_8021AB98,
-                                (f64)func_8001EB64(a->unkA2) * D_8021AB90 + a->unk9C,
+            obj = func_801FD168((f64)func_8001EAD0(a->unkA2) * 3.9 + a->unk94,
+                                a->unk98 + 0.3,
+                                (f64)func_8001EB64(a->unkA2) * 3.9 + a->unk9C,
                                 0.0f, 0.0f, 0.0f,
                                 a->unkA0, a->unkA2, a->unkA4, 0x15, 0, 0);
             if (obj != 0) {

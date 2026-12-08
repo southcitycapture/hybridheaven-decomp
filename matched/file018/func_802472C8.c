@@ -43,7 +43,7 @@ typedef struct func_802472C8_StructT {
 } func_802472C8_StructT;
 extern func_802472C8_StructA *D_801BBCD8;
 extern func_80246E60_StructGlobal D_80258F6C;
-extern u8 D_8025C22C[];
+extern const u8 D_8025C22C[];
 
 void func_802472C8(func_802472C8_StructO *arg0, s32 arg1) {
     func_802472C8_StructT *sp5C;
