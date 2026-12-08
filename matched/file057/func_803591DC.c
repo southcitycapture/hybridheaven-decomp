@@ -35,6 +35,7 @@ typedef struct func_803591DC_StructA {
 extern void func_803593F0();
 extern void func_80359520();
 
+extern void func_80223B2C(s32, func_80358C6C_Out *, func_80358C6C_Vec6, func_80358C6C_Vec6);
 void func_803591DC(func_803591DC_StructD *arg0, s32 arg1) {
     f32 v;
     func_80358C6C_Out sp;

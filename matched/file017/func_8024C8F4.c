@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_8012D814(s32, s32, s32, s32, s32);
+extern void func_8012D814(s32, s32, s32, f32, s32);
 extern void func_8024CA74();
 extern u8 D_80175C58[];
 extern f32 D_8025D02C;
@@ -14,7 +14,7 @@ void func_8024C8F4(s32 arg0, func_8024A610_Node **arg1) {
     func_80005E44((void *) arg0, &sp28);
     func_80006214((void *) arg0);
     func_8012C89C((void *) arg0, 0, 0x4B2, 0);
-    func_8012D814(arg0, 0x4B2, 1, 0x3F800000, 1);
+    func_8012D814(arg0, 0x4B2, 1, 1.0f, 1);
     k = 0.0500000007f;
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (u32) ((u32) &D_80175C58 | 0x40000000);

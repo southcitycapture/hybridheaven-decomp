@@ -28,7 +28,7 @@ typedef struct func_8024381C_StructLocal {
 } func_8024381C_StructLocal;
 
 extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_80258640[];
+extern const u8 D_80258640[];
 extern s16 D_80089354;
 extern f32 D_80258700;
 extern f32 D_80258704;

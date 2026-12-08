@@ -4,12 +4,12 @@ extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s16 D_80037750;
 extern u16 D_80089474[];
-extern u8 D_801CFB44[];
-extern u8 D_801CFB80[];
-extern u8 D_801CFBD4[];
-extern u8 D_801CFC10[];
-extern u8 D_801CFC4C[];
-extern u8 D_801CFC80[];
+extern const u8 D_801CFB44[];
+extern const u8 D_801CFB80[];
+extern const u8 D_801CFBD4[];
+extern const u8 D_801CFC10[];
+extern const u8 D_801CFC4C[];
+extern const u8 D_801CFC80[];
 #define ST (*(u8 *)&D_801CFE02)
 #define CNT (*(u8 *)&D_801CFE03)
 #define TMR (*(u16 *)&D_801CFE00)

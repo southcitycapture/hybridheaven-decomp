@@ -36,7 +36,7 @@ typedef struct func_8012C228_StructEntry {
 } func_8012C228_StructEntry;
 
 extern func_8012C228_StructEntry *D_80171CEC[];
-s32 func_8000522C(u16, s32, s32);
+extern s32 func_8000522C();
 
 void func_8012C228(func_8012C228_StructArg *arg0, s32 arg1, s32 arg2) {
     func_8012C228_StructEntry *temp_v0;

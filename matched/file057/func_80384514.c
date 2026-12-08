@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern u8 D_80389B78[];
-extern u8 D_8038CB10[];
+extern const u8 D_8038CB10[];
 
 struct func_80384514_Struct {
     u8 pad0[0xC];

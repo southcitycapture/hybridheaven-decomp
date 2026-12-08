@@ -9,7 +9,7 @@ typedef struct func_80360EF8_Struct {
     s32 unk4;
     s32 unk8;
 } func_80360EF8_Struct;
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(s32, func_80360EF8_Struct);
 extern s32 func_80224F5C(s32, s32);
 typedef struct func_80360F9C_StructArg {
     u8 pad[0x5C];

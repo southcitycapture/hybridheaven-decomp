@@ -89,7 +89,7 @@ void func_80243C48(struct func_80243C48_Struct *arg0, s32 arg1) {
         sp2C->unk78 = 1;
         *(u16 *)&arg0->unk94 = 1;
         t = arg0->unk24->unk2C;
-        func_80127430(t->unk4, t->unk8, t->unkC, 0x66D, D_8024AADC__load_func_80243C48, 1.0f);
+        func_80127430(t->unk4, t->unk8, t->unkC, 0x66D, 1.2f, 1.0f);
         func_800058DC(arg0, func_80243E38);
     } else {
         func_8012A94C(arg0, 0x40);

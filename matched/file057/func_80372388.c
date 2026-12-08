@@ -1,6 +1,6 @@
 #include "common.h"
 #define DPRINT(args) ((void)(args))
-extern void *func_80005670(void *a0, void *a1, void *a2);
+extern void *func_80005670();
 typedef s32 (*func_803714B4_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 extern void *func_8013A334(void *, void *, void *, u16);
 

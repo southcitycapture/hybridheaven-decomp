@@ -26,7 +26,7 @@ struct func_8038D630_Struct2 {
     u8 unk396;
 };
 
-s32 func_8022B640(s32, void *);                     /* extern */
+extern s32 func_8022B640();
 
 void func_8038D630(struct func_8038D630_Struct0 *arg0, struct func_8038D630_Struct1 *arg1, struct func_8038D630_Struct2 *arg2) {
     s32 temp_v0;

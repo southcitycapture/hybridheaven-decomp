@@ -3,7 +3,7 @@ u8 func_801D0B64_bss_prefix[8];
 extern void func_8012D844(void *a0, s32 a1, s32 a2);
 
 struct func_801D0B64_Struct { f32 unk0; s32 unk4; };
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C();
 extern f64 func_80034C24();
 extern struct func_801D0B64_Struct D_801DAFF0[];
 u64 D_801E1318;

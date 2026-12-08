@@ -22,7 +22,7 @@ void func_80237880(struct func_80237834_Arg *arg0, s32 arg1) {
     value = arg0->unk24->unk30->unkB - 0x14;
     if (value < 0) {
         D_8023E3C0 = 0;
-        func_80005700();
+        func_80005700(arg0);
     } else {
         arg0->unk24->unk30->unkB = value;
     }

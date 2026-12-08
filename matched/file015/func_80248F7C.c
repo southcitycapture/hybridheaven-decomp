@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern u8 D_80258F10[];
-extern u8 D_80258F50[];
+extern const u8 D_80258F10[];
+extern const u8 D_80258F50[];
 extern void *D_8025A2B0;
 struct func_8024A434_Sub {
     u8 pad[0x40];

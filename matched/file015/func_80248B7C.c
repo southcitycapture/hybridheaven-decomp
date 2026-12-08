@@ -57,8 +57,8 @@ extern f32 D_8025912C;
 extern f32 D_80259130;
 extern f32 D_80259134;
 extern f32 D_80259138;
-extern u8 D_80258E40[];
-extern u8 D_80258E80[];
+extern const u8 D_80258E40[];
+extern const u8 D_80258E80[];
 void func_80248E18(void *arg0, s32 arg1);
 
 union func_80248B7C_U { f32 f; s32 w; struct { s16 x, y; } h; };

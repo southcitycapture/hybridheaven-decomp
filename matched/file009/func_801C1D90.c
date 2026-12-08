@@ -1,4 +1,8 @@
 #include "common.h"
+typedef struct func_801C1D90_StructInner {
+    u8 pad0[0x78];
+    s16 unk78;
+} func_801C1D90_StructInner;
 #define func_801C1D90_StructInner struct func_801C1D90_Sub
 struct func_801C1D90_Sub {
     u8 pad[0x78];

@@ -116,7 +116,7 @@ extern void func_80119F9C(void *, void *);
 extern void func_8011A148(s16, s16, s16, void *, void *, void *);
 extern void func_8011E480(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 extern s32 D_801636F4;
-extern u8 D_80189A14[];
+extern const u8 D_80189A14[];
 extern f64 D_80189B48;
 extern f32 D_801BBBB4;
 extern func_8011913C_Struct1 *D_801BBCD0;

@@ -48,7 +48,7 @@ extern void func_80133980(s32);
 extern func_8024B758_Tab D_8018294C[];
 extern func_8024B758_Tab D_80182952[];
 extern func_8024B758_Tab D_80182954[20];
-extern u8 D_802593A0[];
+extern const u8 D_802593A0[];
 
 s32 func_8024B758(func_8024B758_Struct *arg0, s32 arg1) {
     union { func_8024B758_StructA a; func_8024B758_StructB b; } u;

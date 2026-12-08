@@ -15,7 +15,7 @@ struct func_800255FC_Struct {
     u8 unk8C;
 };
 
-extern void func_80025834(void **);
+extern void func_80025834();
 
 /* GGA: sndCmdPortamentoTick */
 void func_800255FC(void)

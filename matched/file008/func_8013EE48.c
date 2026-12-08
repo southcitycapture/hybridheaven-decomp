@@ -1,8 +1,8 @@
 #include "common.h"
 
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern u8 D_8018ED3C[];
-extern u8 D_8018ED44[];
+extern const u8 D_8018ED3C[];
+extern const u8 D_8018ED44[];
 
 void func_8013EE48(u8 arg0, u8 arg1) {
     if (arg0 == 0) {

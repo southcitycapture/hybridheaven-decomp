@@ -50,13 +50,13 @@ void func_8024E67C(func_8024E67C_StructO *arg0, s32 arg1) {
     v = arg0->unk3C;
     arg0->unk3C = v + 1;
     if (v == 3) {
-        F67C(0) = D_8025A040;
+        F67C(0) = 168.3f;
         F67C(1) = -126.5f;
-        F67C(2) = D_8025A044;
-        F67C(3) = D_8025A048;
-        F67C(4) = D_8025A04C;
-        F67C(5) = D_8025A050;
-        func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08showdowndemo.c", 0x26A, arg0, 0, 1, 0.0f, F67C(0), F67C(1), F67C(2), 0.0f, F67C(3), F67C(4), F67C(5), 0.0f, D_8025A054, -1, -1);
+        F67C(2) = 295.8f;
+        F67C(3) = 77.6f;
+        F67C(4) = (-85.4f);
+        F67C(5) = 435.7f;
+        func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08showdowndemo.c", 0x26A, arg0, 0, 1, 0.0f, F67C(0), F67C(1), F67C(2), 0.0f, F67C(3), F67C(4), F67C(5), 0.0f, 44.223f, -1, -1);
     }
     if (func_80133A24(0x7A) != 0 && func_801C3B20() == 0) {
         func_801C3B2C(2);

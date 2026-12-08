@@ -23,7 +23,7 @@ extern s32 func_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_801FBB20(void);
 extern void func_800208C4(s32);
 extern func_802463EC_StructA *D_801BBCD0[];
-extern u8 D_802589C0[];
+extern const u8 D_802589C0[];
 extern f32 D_80258B90;
 
 void func_802463EC(s32 arg0, s32 arg1) {

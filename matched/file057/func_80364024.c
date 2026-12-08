@@ -2,7 +2,7 @@
 extern void func_8022C0A0(s32 arg0);
 
 extern void func_8013D09C();
-extern void func_80236744();
+extern s32 func_80236744();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];

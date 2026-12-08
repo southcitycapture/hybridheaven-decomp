@@ -41,6 +41,7 @@ extern s8 func_8012C6B4(s32);
 extern void func_80128208();
 extern u8 D_8017B4F8[];
 
+extern void func_8012D814(s32, s32, s32, f32, s32);
 void func_801280D4(func_801280D4_Arg0 *arg0, func_801280D4_StructR **arg1) {
     s32 temp_v0;
 
@@ -48,7 +49,7 @@ void func_801280D4(func_801280D4_Arg0 *arg0, func_801280D4_StructR **arg1) {
     arg0->unk3C = temp_v0 - 1;
     if (temp_v0 == 0) {
         func_8012C89C(arg0, 0, 3, 2);
-        func_8012D814(arg0, 1, 4, 0x3F800000, 2);
+        func_8012D814(arg0, 1, 4, 1.0f, 2);
         arg0->unk24->unk30->unk24 = 0x60300;
         (*arg1)->unk30->unk30 = D_8017B4F8;
         arg0->unk24->unk30->unk4B = 0xFF;

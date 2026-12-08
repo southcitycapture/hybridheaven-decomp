@@ -1,5 +1,5 @@
 #include "common.h"
-void *func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern void func_8001B204();
 void func_80381F40(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s8 *arg7);
 typedef struct func_80384484_Struct {
@@ -12,8 +12,8 @@ typedef struct func_80384484_Struct {
 extern u8 func_80378D84();
 extern s32 func_80378E3C();
 extern u8 D_80389B64[];
-extern u8 D_8038CAE0[];
-extern u8 D_8038CB00[];
+extern const u8 D_8038CAE0[];
+extern const u8 D_8038CB00[];
 typedef struct func_80384268_Struct {
     u8 pad0[0x90];
     u16 unk90[6];

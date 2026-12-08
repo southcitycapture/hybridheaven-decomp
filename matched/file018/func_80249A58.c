@@ -52,7 +52,7 @@ typedef struct func_80249A58_StructTbl {
     u8 pad1[0x13];
 } func_80249A58_StructTbl;
 
-extern void func_8012D8C8(void *, s32, s32, s32, s32, s32);
+extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 extern u8 D_80258FE0[];
 extern u8 D_80259098[];
 extern func_80249A58_StructTbl D_8025C728[];
@@ -154,7 +154,7 @@ void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg
     arg1[3]->unk30->unk14 = arg1[1]->unk30->unk14;
 
     func_8012C89C(arg0, 4, 3, 2);
-    func_8012D8C8(arg0, 0x3D0, 9, 0x3F000000, 2, 4);
+    func_8012D8C8(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
     arg1[4]->unk30->unk30 = sp38;
     func_800062F8(arg1[4], 0x80000600);

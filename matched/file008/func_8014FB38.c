@@ -5,8 +5,8 @@ typedef struct func_8014D070_Struct_Table {
 } func_8014D070_Struct_Table;
 extern func_8014D070_Struct_Table D_80182950[];
 extern u8 D_801BBBF0[];
-float func_8001EAD0(short);
-float func_8001EB64(short);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
 typedef struct func_8014CE54_Struct_Pos {
     u8 pad[6];
     s16 x, y, z;
@@ -125,7 +125,7 @@ typedef struct func_8014FB38_Struct_G {
     u8 unk3A7;
     f32 unk3A8, unk3AC, unk3B0, unk3B4;
 } func_8014FB38_Struct_G;
-extern u8 D_801904A0[];
+extern const u8 D_801904A0[];
 extern f64 D_801906C0;
 extern f64 D_801906C8;
 #define FBG ((func_8014FB38_Struct_G *)D_801BBBF0)

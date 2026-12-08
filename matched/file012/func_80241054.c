@@ -3,12 +3,12 @@
 extern u8 D_80248DC0[][3];
 
 
-void func_80241054(void *arg0, void *arg1, void *arg2, u8 arg3, s32 arg4, f32 arg5) {
+void func_80241054(void *arg0, void *arg1, void *arg2, u8 arg3, u8 arg4, f32 arg5) {
     u8 index4;
     if (arg3 >= 9) {
         arg3 = 0;
     }
-    index4 = *((u8 *)&arg4 + 3);
+    index4 = arg4;
     if (index4 >= 9) {
         index4 = 0;
     }

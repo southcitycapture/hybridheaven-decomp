@@ -11,7 +11,7 @@ void func_80243488(struct func_80246478_Obj *arg0, s32 arg1) {
     s16 temp_v0;
 
     temp_a1 = arg0->unk5C;
-    arg0->unk24->unk2C->unk8 = (f32) ((f64) arg0->unk24->unk2C->unk8 + D_8024AAD0__load_func_80243488);
+    arg0->unk24->unk2C->unk8 = (f32) ((f64) arg0->unk24->unk2C->unk8 + 0.2);
     func_80010550(arg1, temp_a1);
     temp_v0 = arg0->unk94;
     arg0->unk94 = temp_v0 - 1;

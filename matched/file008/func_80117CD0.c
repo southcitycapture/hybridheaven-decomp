@@ -12,7 +12,7 @@ struct func_80117CD0_Struct0 {
 
 extern s32 func_80117A7C(s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern u8 D_8018959C[];
+extern const u8 D_8018959C[];
 extern struct func_80117CD0_Struct0 *D_801BBCD8;
 
 void func_80117CD0(s32 arg0, s16 arg1) {

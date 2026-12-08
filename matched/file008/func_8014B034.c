@@ -6,7 +6,7 @@ struct func_8014B034_Struct {
     s32 unk4;
 };
 
-extern void *func_8014B7CC(s32);
+extern void *func_8014B7CC(u16 arg0);
 extern s32 func_8014B6F8(u16);
 extern void func_801FF438(s32, u16);
 

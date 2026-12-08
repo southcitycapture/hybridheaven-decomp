@@ -50,9 +50,9 @@ typedef struct func_80379690_StructA {
 
 typedef struct func_80379690_Pos {
     u8 pad0[4];
-    s32 unk4;
+    f32 unk4;
     f32 unk8;
-    s32 unkC;
+    f32 unkC;
 } func_80379690_Pos;
 
 typedef struct func_80379690_Cam {

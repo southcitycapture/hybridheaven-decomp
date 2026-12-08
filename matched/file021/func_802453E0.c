@@ -30,7 +30,7 @@ typedef struct func_8024345C_Struct {
 } func_8024345C_Struct;
 extern struct func_8024345C_Struct D_801BBBF0;
 extern void func_800058DC(s32, void *);
-extern s32 func_8012AAE8(s32, s32, s32, s32, f32);
+extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
 extern s32 func_80133A24(s32 arg0);
 struct func_8024522C_Struct3 {
     u8 pad0[0x10];
@@ -61,7 +61,7 @@ void func_802453E0(s32 arg0, struct func_8024522C_Struct2 **arg1) {
 
     if ((A->unk38->unk10 >> 24) == 3) {
         if (func_80133A24(0x1AD) != 0) {
-            if (func_8012AAE8(arg0, 0x43480000, 0xC4960000, 0xC4394000, 1.0f) != 0) {
+            if (func_8012AAE8(arg0, 2e+02f, -1.2e+03f, -741.0f, 1.0f) != 0) {
                 y = (*arg1)->unk30;
                 y->unk10 = y->unk10 + 5;
             }

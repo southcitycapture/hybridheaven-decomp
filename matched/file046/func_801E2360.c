@@ -1,7 +1,7 @@
 /* starting point: func_801E623C (file045), whose assembly is 95% the same as this function's */
 #include "context.h"
 
-extern s32 func_801C1B1C();
+extern s32 func_801C1B1C(void);
 
 struct func_801E2360_Struct {
     u8 pad0[0xC];

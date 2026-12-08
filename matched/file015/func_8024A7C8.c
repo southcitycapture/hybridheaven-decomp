@@ -1,4 +1,16 @@
 #include "common.h"
+typedef struct func_8024A7C8_StructB {
+    u8 pad0[4];
+    f32 f4, f8, fC;
+    u8 pad10[2];
+    s16 s12;
+    u8 pad14[0x1C];
+    f32 f30, f34, f38, f3C, f40, f44;
+} func_8024A7C8_StructB;
+typedef struct func_8024A7C8_StructA {
+    u8 pad[0x2C];
+    func_8024A7C8_StructB *p;
+} func_8024A7C8_StructA;
 extern void func_8024A984(s32 arg0, s32 arg1);
 
 

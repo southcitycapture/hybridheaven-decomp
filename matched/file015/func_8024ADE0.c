@@ -40,7 +40,7 @@ struct func_8024ADE0_Glob {
     f32 unk1FC;
 };
 #define GX ((struct func_8024ADE0_Glob *)&D_801BBBF0)
-extern u8 D_802592A4[];
+extern const u8 D_802592A4[];
 extern u8 D_8024AF34[];
 extern f32 D_80259310__load_func_8024ADE0;
 extern f32 D_80259314__load_func_8024ADE0;

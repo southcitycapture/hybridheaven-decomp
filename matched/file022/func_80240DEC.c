@@ -1,6 +1,7 @@
 #include "context.h"
 extern void func_80240E54();
 
+extern void func_800058DC();
 void func_80240DEC(func_80240DEC_Struct0 *arg0, func_80240DEC_Struct1 **arg1) {
     if (arg0->unk92 != 0) {
         (*arg1)->unk2C->unk18 = 0.0f;

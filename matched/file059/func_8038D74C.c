@@ -5,8 +5,8 @@ struct func_8038D74C_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, void *);
-extern void func_80229500(void *, void *, void *);
+extern void func_800058DC(void *, s32);
+extern void func_80229500();
 extern void func_8038D690(void *, void *, void *);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];

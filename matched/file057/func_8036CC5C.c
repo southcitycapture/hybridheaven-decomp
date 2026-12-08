@@ -64,9 +64,9 @@ extern void func_802264D0(s32, u16);
 extern u16 func_802254F8(void *, s16, s32);
 extern void func_8035FEC0(s32);
 extern void func_803697AC(void *, s32, u8);
-extern void func_8013B808(s32, s32, u16);
+extern s32 func_8013B808(void *, void *, s32);
 extern s32 func_801DB480(void *, s32, f32, u8);
-extern void func_803709D0(s32, f32, f32, f32, u8);
+extern void func_803709D0();
 void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
     void *sp6C;
     Obj *sp68;

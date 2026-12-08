@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_800058DC(void *, void *);
+extern void func_800058DC();
 extern void func_80240ED0();
 
 typedef struct func_80240E54_Struct {

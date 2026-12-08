@@ -32,7 +32,7 @@ typedef struct func_80243204_Struct {
 } func_80243204_Struct;
 
 s32 func_8015105C(s32);
-void func_8015180C(s32, void *);
+extern s32 func_8015180C(void *, void *);
 
 void func_80243204(func_80243204_Struct *arg0, void *arg1) {
     s32 temp_v0;

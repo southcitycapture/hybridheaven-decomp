@@ -25,6 +25,7 @@ extern u8 D_801BC025[];
 extern u8 *D_801DAEE4;
 extern u8 D_801CFAC8[];
 
+extern s32 func_80006214(void *);
 void func_801CFAC8(struct func_801CFAC8_S *arg0, struct func_801CFAC8_A *arg1) {
     u8 *p;
     if (func_801CC540() != 0) {

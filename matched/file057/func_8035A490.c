@@ -1,5 +1,5 @@
 #include "common.h"
-void func_8013A334(void *, s32, s32, u16);
+extern void *func_8013A334(void *, void *, void *, u16);
 typedef struct func_8035A490_Obj { u8 pad[0x4C]; u8 unk4C; u8 pad2[0x5C-0x4D]; s32 unk5C; } func_8035A490_Obj;
 typedef struct func_8035A490_Struct { f32 x, y, z; } func_8035A490_Struct;
 

@@ -2445,7 +2445,7 @@ void func_801F56A8(func_801F56A8_Struct *arg0, s32 arg1) {
     func_801F3B5C(1);
     if (func_80126CC0(arg0, func_801FA074) != 0) {
         {
-extern void func_8001F74C();
+extern void func_8001F74C(arg0);
             func_8001F74C(arg0);
         }
         func_8013B570(arg0, arg0->unk38->unk2, 2, 3, func_801F57EC);
@@ -2529,7 +2529,7 @@ void func_801F57EC(struct func_801F57EC_Struct *arg0, s32 arg1) {
 #define func_801F5960 func_801F5960__func_801F58AC
 void func_800062F8(s32, s32);
 
-extern void func_8001F74C(void);
+extern void func_8001F74C(void *);
 extern void func_801473F4(void *p);
 extern void func_8014753C(void *p, s32 v);
 extern s32 func_801FA410(void *);
@@ -2558,7 +2558,7 @@ void func_801F58AC(struct func_801F58AC_Obj *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unkC->unkA8;
-    func_8001F74C();
+    func_8001F74C(arg0);
     arg0->unkC->unkAD = 1;
     func_801473F4(arg0->unkC);
     func_800062F8(arg0->unkC->unk24, 0x800002FE);

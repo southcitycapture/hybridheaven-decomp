@@ -28,7 +28,7 @@ void func_80251504(func_80251504_StructObj *arg0, s32 arg1);
 
 extern s32 func_80126E88(s32);
 extern u8 D_80254B60[];
-extern u8 D_80259FDC[];
+extern const u8 D_80259FDC[];
 extern f64 D_8025A1E0;
 extern f64 D_8025A1E8;
 extern f32 D_8025A1F0;
@@ -47,6 +47,7 @@ struct func_80250DDC_Struct {
 #define LIT_D 75.0
 #define LIT_D2 255.0
 
+extern u8 D_8025A1D8[];
 void func_80250DDC(struct func_80250DDC_Struct *arg0, s32 arg1) {
     s32 v = arg0->unk90++;
 #define g ((u8 *)&D_801BBBF0)

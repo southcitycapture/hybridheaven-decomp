@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern u8 D_802590AC[];
+extern const u8 D_802590AC[];
 struct func_8024A434_Sub {
     u8 pad[0x40];
     f32 unk40;

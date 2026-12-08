@@ -28,8 +28,8 @@ typedef struct func_8036FF7C_State {
     u8 unk392;
 } func_8036FF7C_State;
 
-extern void func_802237B0(void *, s32, func_8036FF7C_State *);
-extern void func_80011258(s32, void *, func_8036FF7C_State *);
+extern void func_802237B0();
+extern s32 func_80011258();
 extern void func_8035A914(void *, s32);
 extern void func_8035A8F0(void *, s32);
 extern void func_8035A734(void *, s32, u16);

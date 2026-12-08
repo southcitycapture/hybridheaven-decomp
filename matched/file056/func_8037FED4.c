@@ -14,7 +14,7 @@ typedef struct func_8037DD6C_Struct {
 } func_8037DD6C_Struct;
 extern func_8037DD6C_Struct *D_8038A9C4;
 extern void func_800058DC(void *a0, void (*a1)());
-extern s32 func_80006088();
+extern void func_80006088();
 extern void func_80020744(s32);
 extern void func_80148FC4(void *, s32, u8, u8);
 extern void func_801498CC();
@@ -44,8 +44,8 @@ typedef struct func_8037FED4_Obj {
     func_8037FED4_Sub *unkA4;
 } func_8037FED4_Obj;
 
-extern void D_801471DC(s32, s32);
-extern void D_80148E44(void *, s32);
+extern void D_801471DC();
+extern void D_80148E44();
 extern void func_803800C4();
 
 void func_8037FED4(func_8037FED4_Obj *arg0, s32 arg1) {

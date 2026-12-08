@@ -1,5 +1,5 @@
 #include "context.h"
-s32 func_801C1B1C(void);
+extern s32 func_801C1B1C();
 
 struct func_801E4928_Struct {
     u8 pad[0xC];

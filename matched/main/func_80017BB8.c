@@ -45,7 +45,7 @@ void func_8001922C(s32 arg0, s32 arg1);
 void func_800192F4(s32 arg0, s32 arg1);
 void func_80019410(s32 arg0, s32 arg1);
 void func_80019460(s32 arg0, s32 arg1);
-void func_80019898(s32 arg0, s32 arg1);
+extern void func_80019898(s32, s32);
 void func_80019E0C(s32 arg0, s32 arg1);
 void func_8001A01C(s32 arg0, s32 arg1);
 extern void func_80018C9C(u8);

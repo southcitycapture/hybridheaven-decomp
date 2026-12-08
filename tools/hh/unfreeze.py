@@ -11,6 +11,8 @@ original's: the plan reorders; an identity plan expires with the blob, rodata_la
 does not start at a label. The build compares every byte afterwards (ROM SHA-1, srcbuild's per-file check).
 
   unfreeze.py SEG/FILE ...   rewrite those sources in place (prints what it did or why not)
+  unfreeze.py --place SEG/FILE ...   also for a unit with a reordering layout plan: each object goes before the
+                             first function that reads it, and the plan is dropped (the build proves the order)
 """
 import json
 import os
@@ -22,6 +24,7 @@ BLOB = r'^static const unsigned char (rodata_%s(?:_([0-9A-F]{8}))?)\[\] = \{([^}
 NOTE = "/* Original readonly objects; named loads retain their original addresses. */\n"
 MARK = "/* Readonly diagnostics, formerly frozen %s. */\n"
 MARK_TYPED = "/* Readonly objects, formerly frozen %s. */\n"
+TAIL = "\0hh-unfrozen-tail\0"
 
 
 def pieces(blob_addr, data, labels):
@@ -62,7 +65,7 @@ def piece_kind(text, name, piece, elsewhere):
     if other and not re.search(r"^#define %s %s__" % (name, name), text, re.M):
         raise ValueError("%s is declared as %s" % (name, other[0].strip()))
     numeric = {t for t, _ in types if t in NUMERIC}
-    strings = D.padded_strings(piece)
+    strings = D.padded_strings(piece, (9, 10, 13))      # debug text may end lines with \r
     if not types:
         foreign = set(elsewhere(name))
         numeric = {t for t in foreign if t in NUMERIC}
@@ -114,7 +117,108 @@ def render_typed(name, ctype, is_array, values):
     return "const %s %s[%d] = { %s };\n" % (ctype, name, len(vals), ", ".join(vals))
 
 
-def unfreeze_text(text, cfile, base, image_at, labels, block_of=lambda name: None, elsewhere=lambda name: set()):
+def function_spans(text):
+    """[(head_start, body_end, name)] of the text's function definitions, by a scan that skips comments, strings and
+    character literals: a top-level `{` after `)` opens a body; the head starts at the line of its name."""
+    out, depth, i, n = [], 0, 0, len(text)
+    last_close = None
+    while i < n:
+        c = text[i]
+        if text.startswith("/*", i):
+            i = text.find("*/", i + 2) + 2; continue
+        if text.startswith("//", i) or (c == "#" and (i == 0 or text[i - 1] == "\n")):
+            j = i
+            while True:                       # a preprocessor line or line comment, with continuations
+                j = text.find("\n", j)
+                if j < 0 or text[j - 1] != "\\": break
+                j += 1
+            i = n if j < 0 else j; continue
+        if c in "\"'":
+            j = i + 1
+            while text[j] != c: j += 2 if text[j] == "\\" else 1
+            i = j + 1; continue
+        if c == ")" and depth == 0: last_close = i
+        elif c == "{":
+            if depth == 0 and last_close is not None and not text[last_close + 1:i].strip(" \t\n").endswith(("=", ";")) \
+                    and "=" not in text[last_close + 1:i]:
+                k, d = last_close, 0              # back to the matching ( and the name before it
+                while True:
+                    d += {")": 1, "(": -1}.get(text[k], 0)
+                    if d == 0: break
+                    k -= 1
+                m = re.search(r"(\w+)\s*$", text[:k])
+                start = text.rfind("\n", 0, m.start()) + 1
+                out.append([start, None, m[1]])
+                depth += 1; i += 1; continue
+            depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0 and out and out[-1][1] is None: out[-1][1] = i + 1
+        elif c == ";" and depth == 0: last_close = None
+        i += 1
+    return [tuple(x) for x in out if x[1] is not None]
+
+
+def insertion_point(text, spans, k):
+    """Where an object read first by function k goes: after function k-1 and the #undef lines that close its
+    aliases (the gap between two functions' chunks, where no alias of an earlier function is active)."""
+    pos = 0 if k == 0 else text.find("\n", spans[k - 1][1]) + 1
+    while True:
+        m = re.match(r"(?:[ \t]*\n|[ \t]*#[ \t]*undef\b[^\n]*\n)", text[pos:])
+        if not m or pos + m.end() > spans[k][0]: break
+        pos += m.end()
+    return pos
+
+
+def active_define(text, pos, name):
+    on = False
+    for m in re.finditer(r"^[ \t]*#[ \t]*(define|undef)[ \t]+(\w+)", text[:pos], re.M):
+        if m[2] == name: on = m[1] == "define"
+    return on
+
+
+def place_objects(text, objects, late_start=None, owners=()):
+    """Write each unfrozen object (name, addr, rendered) where IDO emits it in the original order: regular rodata
+    goes out in definition order, file-scope objects and each function's own literals alike (docs/FULL_C.md).
+
+    owners: (addr, function) of the regular readonly the unit's functions emit themselves (their literals). An object
+    must follow the function owning the readonly just below it and precede the function owning the readonly just
+    above it; inside that window it goes before the first function that reads it (the label or one of its X__func
+    aliases), else as early as the window allows. Refused: an object in the original's late rodata (after the first
+    late literal: a C object cannot go there), or an empty window (the order needs more than object placement)."""
+    spans = function_spans(text)
+    index = {name: k for k, (_, _, name) in enumerate(spans)}
+    owners = sorted((a, index[f]) for a, f in owners      # late pools follow all regular rodata: no bound
+                    if f in index and (late_start is None or a < late_start))
+    start = 0
+    for m in re.finditer(r"^[ \t]*#[ \t]*include\b[^\n]*\n", text[:spans[0][0]] if spans else text, re.M):
+        start = m.end()
+    before = lambda k: max(start, insertion_point(text, spans, k)) if k < len(spans) else len(text)
+    points, last = [], start
+    for name, addr, body in objects:
+        if late_start is not None and addr >= late_start:
+            raise ValueError("%s is late rodata (from %08X on): a literal, not an object" % (name, late_start))
+        below = [k for a, k in owners if a < addr]
+        above = [k for a, k in owners if a > addr]
+        lo = max(last, before(below[-1] + 1) if below else start)
+        hi = before(above[0]) if above else len(text)
+        pat = re.compile(r"\b%s(?:__\w+)?\b" % re.escape(name))
+        first = next((k for k, (h, e, _) in enumerate(spans) if pat.search(text, text.find("{", h), e)), None)
+        pos = lo if first is None else min(max(before(first), lo), hi)
+        if lo > hi:
+            raise ValueError("%s: no place between the functions around it" % name)
+        if active_define(text, pos, name):
+            raise ValueError("%s is aliased where it would go" % name)
+        points.append(pos); last = pos
+    out, last = [], 0
+    for (_, _, body), p in zip(objects, points):
+        out.append(text[last:p]); out.append(body + "\n"); last = p
+    out.append(text[last:])
+    return "".join(out), ""
+
+
+def unfreeze_text(text, cfile, base, image_at, labels, block_of=lambda name: None, elsewhere=lambda name: set(),
+                  place=False, late_start=None, owners=()):
     """text with every frozen blob of the unit written as string objects. image_at(addr, n): original bytes.
     block_of(label): the basename of the unit's readonly asm block holding exactly that label, if there is one; its
     object is then marked `formerly X.s`, the marker data_to_c.keep_inlined restores after a re-render (which
@@ -124,21 +228,34 @@ def unfreeze_text(text, cfile, base, image_at, labels, block_of=lambda name: Non
     plans = rodata_layout.LAYOUT.findall(text)
     if plans:
         size, spans = json.loads(plans[0])
-        if len(plans) != 1 or [list(x) for x in spans] != [[0, 0, size]]:
+        if len(plans) != 1 or ([list(x) for x in spans] != [[0, 0, size]] and not place):
             raise ValueError("readonly layout plan: compiler order differs from the original")
         # an identity plan places nothing; it expires with the last frozen blob (rodata_layout.expire, G3)
     blobs = list(re.finditer(BLOB % re.escape(cfile), text, re.M))
     if not blobs:
         raise ValueError("no frozen blob")
     char_labels = set(re.findall(r"^extern (?:const )?char (D_[0-9A-F]{8})\[\]\s*;", text, re.M))
-    names = set()
+    names, placed, ranges = set(), [], []
+    if place:       # a blob may start inside a function's pool: its first piece is named by its address
+        labels = dict(labels)
+        for m in blobs:
+            a = int(m[2], 16) if m[2] else base
+            if a not in labels.values(): labels["D_%08X" % a] = a
     for m in reversed(blobs):
         addr = int(m[2], 16) if m[2] else base
         data = bytes(int(x, 16) for x in re.findall(r"\b0x([0-9A-Fa-f]{2})\b", m[3]))
+        ranges.append((addr, addr + len(data)))
         if image_at(addr, len(data)) != data:
             raise ValueError("frozen blob %s disagrees with the image" % m[1])
-        objects = []
+        objects, a_of = [], {}
         for name, a, piece in pieces(addr, data, labels):
+            a_of[name] = a
+            if place and late_start is not None and a >= late_start:
+                # late rodata: the functions' literals (literalize.py) emit it; a piece someone still names stays
+                if re.search(r"\b%s(?:__\w+)?\b" % re.escape(name), text[:m.start()] + text[m.end():]):
+                    raise ValueError("%s is late rodata (from %08X on) read by name: a literal, not an object"
+                                     % (name, late_start))
+                continue
             kind = piece_kind(text, name, piece, elsewhere)
             if kind[0] == "string":
                 chunks, pos = [], a
@@ -148,7 +265,7 @@ def unfreeze_text(text, cfile, base, image_at, labels, block_of=lambda name: Non
                 objects.append((name, ("string", chunks)))
             else:
                 objects.append((name, kind))
-        rendered = []
+        rendered, each = [], []
         for name, kind in objects:
             block = block_of(name) if kind[0] == "string" else None
             head = ("/* Readonly diagnostics, formerly %s. */\n" % block if block else
@@ -157,13 +274,25 @@ def unfreeze_text(text, cfile, base, image_at, labels, block_of=lambda name: Non
                 body = D.render_strings([(name, kind[1])], "char" if name in char_labels else "u8")
             else:
                 body = render_typed(name, *kind[1:])
+            each.append((name, a_of[name], head + body))
             if kind[0] == "typed" and rendered and rendered[-1][0] == head:
                 rendered[-1][1] += body             # consecutive typed objects share one header
             else:
                 rendered.append([head, body])
             names.add(name)
+        if place:
+            placed[:0] = each
+            text = text[:m.start()] + (TAIL if m is blobs[-1] else "") + text[m.end():]
+            continue
         rendered = [head + body for head, body in rendered]
         text = text[:m.start()] + "\n".join(rendered) + text[m.end():]
+    if place:
+        if not blobs: raise ValueError("no frozen blob")
+        # the functions emit only what is not frozen: an asm block's labels inside a blob are the blob's
+        owners = [(a, f) for a, f in owners if not any(lo <= a < hi for lo, hi in ranges)]
+        text, tail = place_objects(text, sorted(placed, key=lambda x: x[1]), late_start, owners)
+        text = text.replace(TAIL, tail)
+        text = rodata_layout.LAYOUT.sub("", text)       # the build proves the order: no plan left to place
     if not re.search(BLOB % re.escape(cfile), text, re.M):
         text = text.replace(NOTE, "")
         text = rodata_layout.expire(text)
@@ -181,7 +310,37 @@ def unfreeze_text(text, cfile, base, image_at, labels, block_of=lambda name: Non
     return text, names
 
 
-def main(units):
+def readonly_owners(paths, text):
+    """(addr, function): regular readonly the unit's functions emit themselves: labels splat moved into a function's
+    asm (.rodata section) and the hh-owned-pool spans."""
+    out = [(int(a, 16), f) for f, a in re.findall(r"^/\* hh-owned-pool (\w+) ([0-9A-F]{8}) [0-9A-F]{8} \*/", text, re.M)]
+    for p in paths:
+        func = os.path.basename(p)[:-2]
+        section = None
+        for line in open(p):
+            if line.startswith(".section"):
+                section = line.split()[1].rstrip(",")
+            m = re.match(r"\s*/\* [0-9A-F]+ ([0-9A-F]{8})\b", line)
+            if m and section == ".rodata":
+                out.append((int(m[1], 16), func))
+    return out
+
+
+def late_start(paths):
+    """The first address of the unit's late rodata: the lowest label any of its asm files puts in .late_rodata."""
+    lows = []
+    for p in paths:
+        section = None
+        for line in open(p):
+            if line.startswith(".section"):
+                section = line.split()[1].rstrip(",")
+            m = re.match(r"\s*/\* [0-9A-F]+ ([0-9A-F]{8})\b", line)
+            if m and section == ".late_rodata":
+                lows.append(int(m[1], 16))
+    return min(lows) if lows else None
+
+
+def main(units, place=False):
     os.chdir(HH)
     sys.argv = ["srcbuild", "none"]
     sys.path.insert(0, os.path.join(HH, "tools/hh"))
@@ -223,8 +382,11 @@ def main(units):
                 return None
             return name + ".s"
         try:
+            late = late_start([e[1] for e in S.entries(seg, cfile)]) if place else None
+            owners = readonly_owners([e[1] for e in S.entries(seg, cfile)], source) if place else ()
             text, names = unfreeze_text(open(path).read(), cfile, base, image_at, labels, block_of,
-                                        lambda name, path=path: {t for src, t in decls.get(name, ()) if src != path})
+                                        lambda name, path=path: {t for src, t in decls.get(name, ()) if src != path},
+                                        place=place, late_start=late, owners=owners)
         except ValueError as e:
             print("%s: left frozen (%s)" % (unit, e))
             continue
@@ -233,4 +395,5 @@ def main(units):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    args = sys.argv[1:]
+    main([a for a in args if a != "--place"], place="--place" in args)

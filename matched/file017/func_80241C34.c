@@ -75,7 +75,7 @@ extern u8 D_8017AF90[];
 extern u8 D_8017B5A8[];
 extern u8 D_802585E8[];
 extern u8 D_80258688[];
-extern u8 D_8025C324[];
+extern const u8 D_8025C324[];
 extern f32 D_8025C6BC;
 extern f32 D_8025C6C0;
 extern f32 D_8025C6C4;

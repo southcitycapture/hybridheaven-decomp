@@ -596,7 +596,7 @@ SKEL_MARK = re.compile(r"^/\* (?:hh-[a-z-]+ |Readonly (?:diagnostics|constants r
 SKEL_OPEN = re.compile(r"^/\* (?:(hh-(?:bss|data)-storage)\b.*\bbegin\b|(Readonly objects), formerly )")
 OBJ_DEF = re.compile(r"^(?!\s*(?:extern|typedef|return|struct\s+\w+\s*\{|union\s+\w+\s*\{|enum\b)\b)\s*[A-Za-z_][\w\s\*]*?[\s\*]([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*(=|;)")
 
-SKEL_DEFN = re.compile(r"^(?!extern\b|typedef\b|return\b)[A-Za-z_][\w \t\*]*?\b(func_[0-9A-F]{8})\s*\(")
+SKEL_DEFN = re.compile(r"^(?!extern\b|typedef\b|return\b)[A-Za-z_][\w \t\*]*?\b(func_[0-9A-F]{8}|main)\s*\(")   # main/80001060 defines `main`
 
 def _definition_start(lines, cl, i):
     """Line of the opening brace when a function definition (ANSI or old-style, however its parameter declarations
@@ -619,6 +619,85 @@ def _definition_start(lines, cl, i):
         j += 1; k = -1
         if j >= len(cl) or j > i + 60: return None
         rest = cl[j]
+
+def macros_in_force(skel, snips):
+    """{function: {macro: its #define lines}}: the macros defined (and not a private alias `#define N M`) where the
+    unit's source defines each function, for the names its snippet uses and does not define, and the macros those
+    are written with. A snippet matched under context.h uses its neighbours' macros (`G`, `DEV`, `CAM`); which
+    definition it had is the source's record (file008 func_80118BB0's `G` is func_8011913C's, a later function's).
+    skel: skeleton_items."""
+    out, live = {}, {}
+    def scan(ls):
+        k = 0
+        while k < len(ls):
+            m = re.match(r"^\s*#\s*(define|undef)\s+(\w+)(.*)$", ls[k]); j = k
+            while ls[j].rstrip().endswith("\\") and j + 1 < len(ls): j += 1
+            if m and m.group(1) == "undef": live.pop(m.group(2), None)
+            elif m and not re.match(r"^\s+[A-Za-z_]\w*\s*$", m.group(3)): live[m.group(2)] = ls[k:j + 1]
+            k = j + 1
+    for kind, name, ls, owner in skel:
+        if kind == "pp": scan(ls)
+        elif kind == "func":
+            if name in snips:
+                own = set(re.findall(r"(?m)^\s*#\s*define\s+(\w+)", snips[name]))
+                code = _C_TOKEN.sub(lambda m: " " if m[0][0] in "/\"'" and len(m[0]) > 1 else m[0], snips[name])
+                todo = [w for w in set(re.findall(r"[A-Za-z_]\w*", code)) if w in live and w not in own]
+                got = {}
+                while todo:
+                    w = todo.pop()
+                    if w in got: continue
+                    got[w] = live[w]
+                    todo += [x for x in set(re.findall(r"[A-Za-z_]\w*", "\n".join(live[w]))) if x in live and x not in got and x not in own]
+                out[name] = got
+            scan(ls)                            # a #define inside a body stays defined after it
+    return out
+
+def types_in_force(skel, snips, macros={}):
+    """{function: {type name: [definition lines, ...]}}: for each function with a snippet, the struct/union/enum and
+    typedef definitions in force where the unit's source defines it, under the private alias (`#define T T__x`) of
+    that point, for the names its snippet (and the macros it takes, macros_in_force) uses, and the types those are
+    written with. skel: skeleton_items."""
+    out, al, types = {}, {}, {}
+    names_of = lambda ls: set(TAG_DEF.findall(ls[0])) | {x for t in TYPEDEF.findall(ls[-1]) for x in t if x}
+    for kind, name, ls, owner in skel:
+        if kind == "pp":
+            m = re.match(r"^\s*#\s*define\s+(\w+)\s+[A-Za-z_]\w*\s*$", ls[0])
+            u = re.match(r"^\s*#\s*undef\s+(\w+)", ls[0])
+            if m: al[m.group(1)] = ls[0].split()[-1]
+            elif u: al.pop(u.group(1), None)
+        elif kind == "decl":
+            for n in names_of(ls): types.setdefault((n, al.get(n)), []).append(ls)
+        elif kind == "func" and name in snips:
+            cur = {n: chs for (n, a), chs in types.items() if al.get(n) == a}
+            text = snips[name] + "\n".join(l for ls2 in macros.get(name, {}).values() for l in ls2)
+            todo = [w for w in set(re.findall(r"[A-Za-z_]\w*", text)) if w in cur]
+            got = {}
+            while todo:
+                w = todo.pop()
+                if w in got: continue
+                got[w] = cur[w]
+                todo += [x for ch in cur[w] for x in set(re.findall(r"[A-Za-z_]\w*", "\n".join(ch))) if x in cur and x not in got]
+            out[name] = got
+    return out
+
+def tag_blocks(lines):
+    """(name, lines) of each file-scope `struct|union|enum TAG { ... };` definition in `lines` that declares no
+    object, and of each `typedef struct [TAG] { ... } NAME;` (once under the tag and once under the name)."""
+    out, i = [], 0
+    while i < len(lines):
+        m = re.match(r"^\s*(typedef\s+)?(?:struct|union|enum)\s*(\w+)?\s*\{", lines[i])
+        if not m or not (m.group(1) or m.group(2)): i += 1; continue
+        j, depth = i, 0
+        while j < len(lines):
+            depth += lines[j].count("{") - lines[j].count("}")
+            if depth <= 0: break
+            j += 1
+        if j < len(lines):
+            if not m.group(1) and re.search(r"\}\s*;\s*$", lines[j]): out.append((m.group(2), lines[i:j + 1]))
+            t = re.search(r"\}\s*(\w+)\s*;\s*$", lines[j]) if m.group(1) else None
+            if t: out += [(n, lines[i:j + 1]) for n in dict.fromkeys([m.group(2), t.group(1)]) if n]
+        i = j + 1
+    return out
 
 def skeleton_items(text, snips):
     """A unit's source as the parts a re-render keeps and the parts it writes again (render skeleton=), in order, as
@@ -678,6 +757,10 @@ def skeleton_items(text, snips):
         i = j + 1
         m = OBJ_DEF.match(re.sub(r"\{.*\}", "{}", flat))
         proto = "(" in flat.split("=")[0] and not re.search(r"\(\s*\*", flat.split("=")[0])
+        # (`struct X;` alone declares a tag, it defines no object: read as storage, the line stayed in the skeleton
+        # and every snippet's own definition of the type became private, so a neighbour that leans on it had none;
+        # file015/8024E3C0 func_802501F4, 12-08)
+        if re.match(r"^\s*(?:struct|union|enum)\s+\w+\s*;\s*$", flat): m = None
         if m and not proto and m.group(1) not in own and depth == 0:
             items.append(["storage", [m.group(1)], chunk, None])
         else:
@@ -696,6 +779,8 @@ def skeleton_items(text, snips):
     return [tuple(it) for it in items]
 
 INT_HEAD = re.compile(r"^\s*(?:static\s+)?(?:s32|int|long|signed|signed\s+int)\s+func_[0-9A-F]{8}\s*\(")
+
+NARROW_PARAM = re.compile(r"\b(?:u8|s8|u16|s16|char|short|f32|float)\b(?!\s*\*)")
 
 def forward_uses(snippet, name, declared, file_defs, file_heads, decl_text):
     """(declaration lines, names to hide) for functions another snippet of this file defines that `snippet` uses
@@ -721,8 +806,8 @@ def forward_uses(snippet, name, declared, file_defs, file_heads, decl_text):
             else:
                 ret = head.split(n)[0].strip()
                 if set(re.findall(r"[A-Za-z_]\w*", ret)) <= BASIC: lines.append("extern %s %s();" % (ret, n))
-        elif not (head and INT_HEAD.match(head)):
-            hidden.add(n)
+        elif not (head and INT_HEAD.match(head)) or NARROW_PARAM.search(head.split("(", 1)[1]):
+            hidden.add(n)               # (a u8/s16/f32 parameter does not agree with the implicit declaration either)
     return lines, hidden
 
 def context_split(body, priv, name):
@@ -817,6 +902,37 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
         for kind, names, ls, _ in skel:        # a snippet that declares a storage object differently keeps that private
             if kind == "storage" and len(names) == 1 and len(ls) >= 1 and not ls[0].startswith("/*"):
                 decl_text.setdefault(names[0], _norm_decl(ls[0].split("=")[0].rstrip().rstrip(";") + ";"))
+    stor_tags = {}                             # struct/union tag the unit's storage text defines -> that definition
+    force = {}                                 # function -> the declarations in force where the source defines it
+    tforce = {}                                # function -> the type definitions in force there, for names it uses
+    mforce = {}                                # function -> the neighbours' macros in force there that it uses
+    tforce2 = {}
+    const_lines = {}                           # function -> its declaration line without `const` -> the source's line
+    spelled = {}                               # function G -> names X some other snippet writes as `X__G`
+    for n, t in snips.items():
+        for x, g in re.findall(r"\b([A-Za-z_]\w*?)__(func_[0-9A-F]{8})\b", t):
+            if g != n and g in snips: spelled.setdefault(g, set()).add(x)
+    if skel is not None:
+        import registry_decls, registry_sync
+        faliases = {}
+        force = registry_decls.in_force(skeleton, sys.modules[__name__], registry_sync, faliases)
+        mforce = macros_in_force(skel, snips)
+        tforce = types_in_force(skel, snips, mforce)
+        # (and the types the source's declarations are written with, for the address-named symbols a snippet uses)
+        tforce2 = types_in_force(skel, {n: "\n".join(l for x in set(re.findall(r"\b((?:func|D)_[0-9A-F]{8})\b", t))
+                                                      for l in [force.get(n, {}).get(x)] if l)
+                                        for n, t in snips.items()})
+        for kind, names, ls, _ in skel:
+            if kind == "storage":
+                for tag, block in tag_blocks(ls): stor_tags.setdefault(tag, " ".join(" ".join(block).split()))
+        for tag in stor_tags: decl_text.setdefault(tag, ("type", None))
+        # a function's own declaration lines that the source has with `const` added (the unit's readonly storage
+        # defines the object: file015/80244C10 `extern u8 D_80258800[], D_80258840[];` after `const u8
+        # D_80258840[0x40] = ..` is a redeclaration; the source has `extern const u8 D_80258800[], D_80258840[];`)
+        unconst = lambda l: " ".join(re.sub(r"\bconst\b", " ", l).split())
+        for kind, names, ls, owner in skel:
+            if kind == "decl" and len(ls) == 1 and re.search(r"\bconst\b", ls[0]) and owner:
+                const_lines.setdefault(owner, {})[unconst(ls[0])] = ls[0]
     if (seg, cfile) in DATA_STORAGE and skel is None:   # the unit's shared .data definitions (data_layout.py), before every function
         lines += data_layout.storage_lines(DATA_STORAGE[(seg, cfile)]) + [""]
         for l in DATA_STORAGE[(seg, cfile)].splitlines():
@@ -857,6 +973,9 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
     htypes, hdecls = [], []
     top, header, hranges = len(lines), [], {}  # hoist="context": the context header goes here, built as snippets are met
     context = hoist == "context"
+    borrow = close_macros and (scoped or context)   # not for context_for's header (close_macros alone)
+    leaked = {}                                # macro a snippet met so far left defined -> its #define lines
+    inner_seen = set()                         # functions declared inside a body by a snippet met so far (not as int)
     if context: scoped = False                 # every function's prototype is in the header: nothing is implicit
     snips = dict(snips)
     def snippet_body(name, path):
@@ -864,8 +983,47 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
         snippet declares for the ones after it"""
         # (a skeleton keeps the unit's readonly storage as the source has it, named late constants included)
         if skel is None: snips[name] = late_literals(path, snips[name])
+        if stor_tags:
+            # a type the unit's storage defines (a struct for its own .data object, hh-data-storage) and the snippet
+            # defines again with the same text: one definition, the storage's, as the source has it (file009/801C2580
+            # `struct func_801C2E20_Struct10`: "redeclaration" in every render on the skeleton, 12-08). A different
+            # definition under the same tag is private to the snippet (decl_text above).
+            sl, gone = snips[name].split("\n"), set()
+            for tag, block in tag_blocks(sl):
+                if stor_tags.get(tag) == " ".join(" ".join(block).split()):
+                    at = next((i for i in range(len(sl)) if i not in gone and sl[i:i + len(block)] == block), None)
+                    if at is not None: gone.update(range(at, at + len(block)))
+            if gone: snips[name] = "\n".join(l for i, l in enumerate(sl) if i not in gone)
+        if skel is not None:
+            # functions a snippet defines besides its own that the unit does not (main func_80001124's snippet starts
+            # with three empty `func_80001124_alignment*` functions; registry_decls.without_extra_functions)
+            import registry_decls
+            lean, _gone = registry_decls.without_extra_functions(snips[name], name, skeleton)
+            if lean is not None: snips[name] = lean
+        if const_lines.get(name):
+            cl = const_lines[name]
+            snips[name] = "\n".join(cl.get(" ".join(l.split()), l) if l.lstrip().startswith("extern") else l
+                                    for l in snips[name].split("\n"))
         kb = kept_rodata_block(seg, cfile, name, path, snips[name]) if keep_ro else None
         priv = private_names(snips[name], decl_text, file_defs, name)
+        if skel is not None:
+            # A neighbour's snippet spells this function's private name itself (file011 func_80237004 is defined as
+            # `void func_80237004(func_80237004_Struct__func_80236CC0 *arg0, ..)`, the type func_80236CC0's part of the
+            # source defines under that alias): then it is private here, whatever the rule says.
+            priv |= {x for x in spelled.get(name, ()) if re.search(r"\b%s\b" % x, snips[name])}
+            # A declaration of a function defined further down that the source has in force here under the name
+            # itself, with this text, stays public as in the source: main func_80017BB8 declares and passes
+            # func_80019898, and with the name private there func_80019898 itself compiles four bytes longer (the
+            # symbol is first met at another point). A clash with what the render has public is left private, and so
+            # is a declaration written with a struct or a function's own type name (which definition that names can
+            # differ between the render and the source: file011 func_8023A0EC).
+            for l in snips[name].splitlines():
+                n = decl_name(l, 0)
+                if (n in priv and n in file_defs and n not in decl_text and force.get(name, {}).get(n)
+                        and n not in faliases.get(name, {})
+                        and not re.search(r"\b(?:struct|union|enum)\b|\b\w+_(?:Struct|Obj|Arg)\w*\b|\bfunc_[0-9A-F]{8}_\w+", l)
+                        and _norm_decl(force[name][n]) == _norm_decl(l)):
+                    priv.discard(n)
         # Identical declaration text can still name a different type once a private tag/typedef is renamed (as in
         # reconcile_frozen.body_for): file057 func_8035F6B4 repeats func_8035EF60's `typedef struct
         # func_80360EF8_Struct {..}` (made private) and its `extern void func_8013A28C(s32, func_80360EF8_Struct);`
@@ -891,11 +1049,110 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
                 n = decl_name(l, depth); depth += l.count("{") - l.count("}")
                 if n and ADDR_SYM.match(n) and n != name and not (n in declared and decl_text.get(n) == _norm_decl(l)):
                     priv.add(n)
+                    # (every name of `extern u8 D_80258880[], D_802588C0[];`, not the first alone: the unit's
+                    # readonly storage defines the second one further down, file015/80244C10)
+                    import registry_decls
+                    if registry_decls.several(l) and re.match(r"\s*extern\b[^(]*;\s*$", l):
+                        priv |= set(re.findall(r"\b((?:func|D)_[0-9A-F]{8})\b", l)) - {name}
         if scoped:
             fwd, hidden = forward_uses(snips[name], name, declared, file_defs, file_heads, decl_text)
+            # a function an earlier snippet declared inside a body with another return type than int: this snippet's
+            # undeclared call would clash with it (main/80015370 func_80019E7C, func_8001A804)
+            own_d = {n for l in snips[name].splitlines() for n in [decl_name(l, 0)] if n}
+            hidden |= {n for n in set(re.findall(r"\b(func_[0-9A-F]{8})\s*\(", snips[name])) & inner_seen
+                       if n not in declared and n not in own_d and n != name
+                       and not re.search(r"\bextern\b[^;]*\b%s\b" % n, snips[name])}
             priv |= (set() if kept_priv else hidden) | {decl_name(l, 0) for l in fwd}
-        body = (["#define %s %s__%s" % (n, n, suffix) for n in sorted(priv)] + fwd
-                + missing_decls(snips[name], declared) + snippet_lines(snips[name], declared - priv)
+        ftypes, tpriv = [], set()
+        if skel is not None and name in isolate:
+            # A type name the snippet uses and does not define (file008 func_80118BB0's parameter is a
+            # `func_8011913C_Struct0 *`; only func_8011913C's snippet, further down, defines the name, the source has
+            # a definition in func_80118BB0's own part): the definitions in force in the source, privately, in the
+            # source's order.
+            # A declaration the snippet has itself where the source has another one in force, written with a type
+            # the snippet lacks (registry_decls could not give it the line; file010 func_80201F74 has `extern u8
+            # D_801BBBF0[];` and reads `D_801BBBF0.unkF32`, under a neighbour's `extern func_802026C4_StructD
+            # D_801BBBF0;` in the source): the source's line in its place, privately, with the types it needs.
+            import registry_decls as RD
+            sl, depth, swapw = snips[name].split("\n"), 0, set()
+            for i, l in enumerate(sl):
+                n = decl_name(l, depth) if not l.lstrip().startswith("#") else None
+                depth += l.count("{") - l.count("}")
+                srcl = force.get(name, {}).get(n) if n else None
+                if (n and n != name and ADDR_SYM.match(n) and ";" in l and not RD.several(l) and srcl
+                        and srcl not in (RD.DEFINED, RD.OTHER) and _norm_decl(srcl) != _norm_decl(l)):
+                    sl[i] = srcl; swapw |= set(re.findall(r"[A-Za-z_]\w*", srcl)); priv.add(n)
+                elif (n and n != name and srcl == RD.DEFINED and file_defs.get(n) not in (None, name) and ";" in l
+                      and not RD.several(l) and not kept_priv):
+                    # (the source calls a function defined above under its definition: not the snippet's own line)
+                    sl[i] = ""; priv.discard(n); swapw.add(n)
+            if swapw: snips[name] = "\n".join(sl)
+            # (and for a symbol it uses without declaring, whose declaration in force the retry gives it below:
+            # file008 func_8014CE54 indexes D_80182950, a `func_8014D070_Struct_Table[]` in its part of the source)
+            owned = {n for l in snips[name].splitlines() for n in [decl_name(l, 0)] if n}
+            for n in set(re.findall(r"\b((?:func|D)_[0-9A-F]{8})\b", snips[name])) - {name} - owned:
+                srcl = force.get(name, {}).get(n)
+                if srcl and srcl not in (RD.DEFINED, RD.OTHER) and decl_text.get(n) != _norm_decl(srcl):
+                    swapw |= set(re.findall(r"[A-Za-z_]\w*", srcl))
+            if swapw:
+                t2, grew = tforce2.get(name, {}), True
+                while grew:                     # and the types those are written with
+                    more = {x for w in swapw & set(t2) for ch in t2[w] for x in re.findall(r"[A-Za-z_]\w*", "\n".join(ch))} & set(t2)
+                    grew = not more <= swapw; swapw |= more
+            mine = {x for l in snips[name].split("\n") for x in TAG_DEF.findall(l) + [y for t in TYPEDEF.findall(l) for y in t if y]}
+            seen = []
+            for w, chunks in list(tforce.get(name, {}).items()) + [(w, c) for w, c in tforce2.get(name, {}).items() if w in swapw]:
+                if w in mine: continue
+                for ch in chunks:
+                    if not any(ch is c for c in seen): seen.append(ch)
+            order = {id(ls): i for i, (kind, _n, ls, _o) in enumerate(skel)}
+            for ch in sorted(seen, key=lambda c: order.get(id(c), 0)):
+                ftypes += ch
+                tpriv |= (set(TAG_DEF.findall(ch[0])) | {x for t in TYPEDEF.findall(ch[-1]) for x in t if x}) - mine
+            priv |= tpriv
+        forced = []
+        if skel is not None and name in isolate:
+            # A snippet that uses an address-named symbol without declaring it was matched under whatever its unit
+            # declared then. Which declaration that is, is the unit's record like its private names: the one in
+            # force where the source defines the function (registry_decls.in_force). When the render has another
+            # one public at this point (first-wins put a neighbour's `u8 D_801BBBF0[]` there, the source has a
+            # later neighbour's struct: "Selector requires struct/union", file024 func_801C8328, 12-08), the
+            # snippet gets the source's, privately. Tried with the private retry, after the plain render.
+            import registry_decls as RD
+            own = {n for l in snips[name].splitlines() for n in [decl_name(l, 0)] if n}
+            for n in sorted(set(re.findall(r"\b((?:func|D)_[0-9A-F]{8})\b", snips[name])) - {name} - own - {decl_name(x, 0) for x in fwd}):
+                l = force.get(name, {}).get(n)
+                if l is None and n in declared and re.search(r"\b%s\s*\(" % n, snips[name]) \
+                        and not re.search(r"\bextern\b[^;]*\b%s\b" % n, snips[name]):
+                    # and the other way round: called with no declaration in force in the source, while the render
+                    # has a neighbour's prototype public here (file008 func_8013BE20, func_8013B570): the call
+                    # stays an implicit one, under a private name
+                    priv.add(n); continue
+                if not l or l in (RD.DEFINED, RD.OTHER): continue
+                # (the same text as the render's public one is the same declaration, unless it is written with a type
+                # this retry made private: file014 func_802435AC passes its `struct func_802438E4_Table` to
+                # func_8012CE9C, declared by a neighbour with the public tag)
+                if decl_text.get(n) == _norm_decl(l) and not set(re.findall(r"[A-Za-z_]\w*", l)) & tpriv: continue
+                if re.search(r"\bextern\b[^;]*\b%s\b" % n, snips[name]): continue
+                # (also the true prototype of a function defined further down, which a neighbour's snippet declares:
+                # the render keeps that private to the neighbour and this snippet's call would be an implicit one,
+                # with its float arguments promoted; file015 func_80250AB0 calling func_80251E44)
+                forced.append(l); priv.add(n)
+            # The function's own earlier declaration, when the source has one in force and the render has none here
+            # (a neighbour's `extern void func_80019898(s32, s32);` that the render keeps private to the neighbour):
+            # IDO compiles main func_80019898 four bytes longer without it.
+            l = force.get(name, {}).get(name)
+            if l and l not in (RD.DEFINED, RD.OTHER) and name not in declared \
+                    and not any(decl_name(x, 0) == name for x in fwd + snips[name].splitlines()):
+                forced.append(l)
+        if skel is not None and name in isolate:
+            # (again, now that the retry made more tags private: file014/80242890's `extern struct func_802438E4_Table
+            # D_802484AC;` passed to a neighbour's public `func_8012CE9C(.., struct func_802438E4_Table, ..)`)
+            priv = typed_by_private(missing_decls(snips[name], declared) + snips[name].splitlines(), priv, name)
+        took = {decl_name(l, 0) for l in forced}
+        body = (["#define %s %s__%s" % (n, n, suffix) for n in sorted(priv)] + fwd + ftypes + forced
+                + [l for l in missing_decls(snips[name], declared) if decl_name(l, 0) not in took]
+                + snippet_lines(snips[name], declared - priv)
                 + ["#undef %s" % n for n in sorted(priv)])
         if close_macros:
             # 12-03: a snippet's own macros (`#define arg0 ((T *)arg0_)`, `#define b31 u30.w.b31`) leaked into every
@@ -907,6 +1164,34 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
                 if m and m.group(1) == "define": live[m.group(2)] = True
                 elif m: live.pop(m.group(2), None)
             body += ["#undef %s" % m for m in live if m not in priv]
+            if borrow:
+                # A snippet matched while a neighbour's macro was still defined uses it without defining it (file011
+                # func_802227A4: `DEV->unkDC`, defined by func_8021E59C; file015 `G`, file017 `CAM`, file057 `DA`).
+                # Closing the neighbour's macro left the name undefined (12-08: 'DEV' undefined). The source has the
+                # macro defined again around such a function; so does the render: the nearest earlier definition,
+                # for this snippet only. Not when the snippet declares something of that name itself.
+                code = _C_TOKEN.sub(lambda m: " " if m[0][0] in "/\"'" and len(m[0]) > 1 else m[0], snips[name])
+                own = set(re.findall(r"(?m)^\s*#\s*define\s+(\w+)", snips[name]))
+                took = []
+                # on a skeleton the definitions the source has in force at the function, not the nearest earlier ones
+                given = mforce.get(name, {}) if skel is not None else leaked
+                if skel is not None: took = [m for m in given if m not in own and m not in priv]
+                for m, dl in ({} if skel is not None else leaked).items():
+                    if m in own or m in priv or not re.search(r"(?<![.>\w])%s\b" % re.escape(m), re.sub(r"->\s*|\.\s*", ">", code)): continue
+                    if re.search(r"\b[A-Za-z_]\w*[\s\*]+%s\s*(?:[;,=\[)]|:\s*\d)" % re.escape(m), code): continue
+                    took.append(m)
+                k = 0
+                while k < len(took):           # and the neighbours' macros those are written with (file028
+                    for w in re.findall(r"[A-Za-z_]\w*", "\n".join(given[took[k]])):      # FUNC_801EEE98_H -> _G -> _CHAIN)
+                        if w in given and w not in took and w not in own and w not in priv: took.append(w)
+                    k += 1
+                body = [l for m in took for l in given[m]] + body + ["#undef %s" % m for m in took]
+                sl, k = snips[name].split("\n"), 0
+                while k < len(sl):
+                    m = re.match(r"^\s*#\s*(define|undef)\s+(\w+)", sl[k]); j = k
+                    while sl[j].rstrip().endswith("\\") and j + 1 < len(sl): j += 1
+                    if m and m.group(1) == "define" and m.group(2) in live: leaked[m.group(2)] = sl[k:j + 1]
+                    k = j + 1
         full = body
         if context:
             ty, hd, body = context_split(body, priv, name)
@@ -926,7 +1211,12 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
                 tn = t.group(1) or t.group(2)
                 if tn not in priv: declared.add(tn); decl_text.setdefault(tn, ("type", name))
         if scoped:
-            for n in set(re.findall(r"\b(func_[0-9A-F]{8})\s*\(", snips[name])) - declared - priv:
+            # (not one it declares inside a body: that `extern void f();` holds for IDO after the block too, a later
+            # undeclared call clashes with it and the next snippet's file-scope declaration must stay public;
+            # file009/801CD500 func_801CE7A8, func_8012D7A8, 12-08)
+            inner = set(re.findall(r"(?m)^[ \t]+extern\b[^;(]*?\b(func_[0-9A-F]{8})\s*\(", snips[name]))
+            inner_seen.update(n for n in inner if not re.search(r"(?m)^[ \t]+extern\s+(?:s32|int)\s+%s\s*\(" % n, snips[name]))
+            for n in set(re.findall(r"\b(func_[0-9A-F]{8})\s*\(", snips[name])) - declared - priv - inner:
                 decl_text.setdefault(n, "IMPLICIT")
         return kb, body
     pre = {}
@@ -945,6 +1235,7 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
     if skel is not None:
         paths = {e[0]: e[1] for e in entries(seg, cfile)}
         cands, emitted = {}, set()             # declarations met so far, by name: for the storage that needs them
+        acands = {}                            # ... and the ones under a private alias (one-line declarations)
         stored = {n for kind, names, ls, _ in skel if kind == "storage" for n in names}
         written = lambda n: n in snips and n in paths and n not in frozen
         def need(ls, seen=()):
@@ -959,6 +1250,20 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
                         declared.add(n); decl_text.setdefault(n, _norm_decl(cands[w][0]) if decl_name(cands[w][0], 0) else ("type", None))
             return out
         aliased = set()                        # private names in force at this point of the source
+        # what a kept function's part of the source declares publicly: a name the render has already made public
+        # with a neighbour's snippet (the rules and the source's history do not pick the same owner) is kept
+        # private to the kept text (`#define N N__kept_F` around it). Without this one kept function took its
+        # neighbours with it: "redeclaration of 'func_801C2E20_Struct0'", 17 functions given up only "for the
+        # frozen text of" another (12-08)
+        public_of, al = {}, set()
+        for kind, name, ls, owner in skel:
+            if kind == "pp":
+                m = re.match(r"^\s*#\s*(define|undef)\s+(\w+)", ls[0])
+                if m and m.group(1) == "define": al.add(m.group(2))
+                elif m: al.discard(m.group(2))
+            elif kind == "decl" and owner is not None:
+                public_of.setdefault(owner, set()).update(n for n in name if n not in al)
+        kept_for, kalias = None, set()
         for kind, name, ls, owner in skel:
             if kind in ("decl", "pp"):
                 m = re.match(r"^\s*#\s*(define|undef)\s+(\w+)", ls[0]) if kind == "pp" else None
@@ -968,15 +1273,26 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
                     if kind == "decl":         # a public declaration: for the kept text that was built after it
                         for n in name:
                             if n not in aliased: cands.setdefault(n, ls)
+                            elif len(ls) == 1 and decl_name(ls[0], 0) == n: acands[n] = ls
                     continue
+                if owner != kept_for and not (kind == "pp" and m and m.group(1) == "undef"):
+                    kept_for = owner
+                    kalias = {n for n in public_of.get(owner, ()) if n in declared and n != owner and n not in stored}
+                    lines += ["#define %s %s__kept_%s" % (n, n, owner) for n in sorted(kalias)]
                 # the text of a function kept as the source has it, after the public declarations it was built
                 # under (they stood with functions that are written again, and went with their text)
-                lines += (need(ls, tuple(aliased)) if kind == "decl" else []) + ls
+                lines += (need(ls, tuple(aliased | kalias)) if kind == "decl" else []) + ls
                 if kind == "decl":
                     for n in name:
-                        if n not in aliased:
+                        if n not in aliased and n not in kalias:
                             declared.add(n); decl_text.setdefault(n, _norm_decl(ls[0]) if decl_name(ls[0], 0) == n else ("type", None))
             elif kind == "storage":
+                # (storage written inside a function's part, under that function's private names: file008/8010F6E0
+                # has `extern u8 D_80000000[];` under `#define D_80000000 D_80000000__func_8010FABC` and then
+                # `u32 D_801638A0[5] = { .., (u32)D_80000000, ..}`; the declaration goes with the function's text,
+                # so the storage gets it here)
+                for w in set(re.findall(r"\b(?:func|D)_[0-9A-F]{8}\b", "\n".join(ls))):
+                    if w in acands and w in aliased and w not in cands and w not in declared: cands[w] = acands[w]
                 lines += need(ls) + ls + [""]
                 for n in name: declared.add(n); emitted.add(n)
                 for l in ls:                   # marker regions: the declarations inside them
@@ -986,10 +1302,12 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
                 kb, body = pre[name] if name in pre else snippet_body(name, paths[name])
                 start = len(lines) + 1; lines += body + [""]; ranges[name] = (start, len(lines))
             else:
-                lines += need(ls, tuple(aliased))
-                start = len(lines) + 1; lines += ls + [""]
+                if kept_for != name: kalias = set()        # a kept function with no declarations of its own
+                lines += need(ls, tuple(aliased | kalias))
+                start = len(lines) + 1; lines += ls + ["#undef %s" % n for n in sorted(kalias)] + [""]
                 if name in snips: ranges["kept", name] = (start, len(lines))
                 if name not in aliased: declared.add(name); decl_text.setdefault(name, "DEF")
+                kept_for, kalias = None, set()
     pending = rodata_blocks(seg, cfile) if skel is None else []
     tp = tuple(pending)
     lorph = late_orphans(seg, cfile, tp)       # ...except a lone function's late literal: it travels with that function
@@ -1173,6 +1491,25 @@ def error_lines(err):
     out = [int(x) for l in err.splitlines() if re.search(r"\bError\b", l) for x in re.findall(r"line (\d+)", l)]
     return out or [int(x) for x in re.findall(r"line (\d+)", err)]
 
+def error_text(err, text, ranges, name):
+    """': message [the source line]' of the first compiler error inside snippet `name`'s lines of `text` ('' if none):
+    the reason a rejected snippet is reported with (rerender_check's rows; before 12-08 only "compile error")."""
+    src = text.splitlines()
+    for l in err.splitlines():
+        if not re.search(r"\bError\b", l): continue
+        nums = [int(x) for x in re.findall(r"line (\d+)", l)]
+        for k, (a, b) in ranges.items():
+            if (k[1] if isinstance(k, tuple) else k) == name and nums and a <= nums[0] <= b:
+                msg = re.sub(r"^.*?line \d+:\s*", "", l).strip()
+                msg = re.sub(r" in file '[^']*'", "", msg)
+                return ": %s [%s]" % (msg[:160], src[nums[0] - 1].strip()[:120] if nums[0] <= len(src) else "?")
+    for l in err.splitlines():                  # no error inside it: left out for an error elsewhere, say which
+        if re.search(r"\bError\b", l) or "too short .text block" in l:
+            nums = [int(x) for x in re.findall(r"line (\d+)", l)]
+            msg = re.sub(r" in file '[^']*'", "", re.sub(r"^.*?line \d+:\s*", "", l).strip())
+            return " (not in its text): %s [%s]" % (msg[:160], src[nums[0] - 1].strip()[:120] if nums and nums[0] <= len(src) else "?")
+    return " (no error line): " + " | ".join(err.strip().splitlines()[-2:])[:200]
+
 def settle(seg, cfile, snips, td):
     """Try to build one C file with `snips`. Drops snippets that break it. Returns (kept, rejected, text, problem).
     The render as it always was comes first (_settle legacy): a unit that built that way still does. If it loses
@@ -1243,7 +1580,7 @@ def settle_skeleton(seg, cfile, snips, td, hoist=False, source_priv=False):
                 if fresh: iso.update(fresh); continue
                 for n in mine:
                     if n != mine[0]: second.add(n)
-                    rejected[n] = "compile error in file context"; frozen.add(n)
+                    rejected[n] = "compile error in file context" + error_text(err, text, ranges, n); frozen.add(n)
                 continue
             if isinstance(bad, tuple) and bad[0] == "kept":
                 # kept text that no longer compiles was built under other declarations than the snippets now make
@@ -1318,7 +1655,7 @@ def _settle(seg, cfile, snips, td, hoist, legacy=False):
             if blamed and fresh: iso.update(fresh); continue
             for n in ([bad] + allbad[1:] if blamed else [bad]):
                 if n != bad: second[n] = snips[n]
-                rejected[n] = "compile error in file context"; snips.pop(n)
+                rejected[n] = "compile error in file context" + error_text(err, text, ranges, n); snips.pop(n)
             continue
         base = min(e[4] for e in info.values())        # the C file's .text starts at its first function
         ro = FILE_RODATA.get((seg, cfile))
@@ -1413,7 +1750,9 @@ def file_rodata_size(seg, cfile):
 
 def defined_functions(text):
     """C definitions, without mistaking a prototype plus the next definition for K&R parameter declarations."""
-    code = "\n".join(l for l in text.splitlines() if not l.lstrip().startswith("#"))
+    # a #define continued with backslashes is one directive (main/8000AFE0: the body of a multi-line macro after an
+    # `extern` prototype read as K&R parameter declarations, so the unit "defined" func_8000522C) (12-08)
+    code = "\n".join(l for l in re.sub(r"\\\n", " ", text).splitlines() if not l.lstrip().startswith("#"))
     return set(re.findall(r"^[A-Za-z_][\w \*]*?\b(func_[0-9A-F]{8}|main)\s*\([^;{}]*\)\s*(?:[^(){};#]*;)*\s*\{", code, re.M))
 
 def existing_ok(seg, cfile, snips, td, bodies=True, asm_ok=()):

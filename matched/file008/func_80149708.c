@@ -10,7 +10,7 @@ typedef struct func_80149708_Struct {
     u8 unk90;
 } func_80149708_Struct;
 
-extern s32 D_801492C8(u8, void *);
+extern s32 D_801492C8();
 
 void func_80149708(func_80149708_Struct *arg0, s32 arg1) {
     do {

@@ -2,7 +2,7 @@
 
 typedef struct { u32 w0; u32 w1; } func_80001D5C_Gfx;
 extern s32 func_80000704(u8 *);
-extern void func_80000ED0(u8 *, s32, void *, void *);
+extern void func_80000ED0();
 extern void func_800349E0();
 extern u8 D_8005C4B0[];
 extern s32 D_8005CD78;

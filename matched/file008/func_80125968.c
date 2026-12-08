@@ -19,7 +19,7 @@ extern s32 func_80017014(s32);
 extern u16 func_8012FF4C(void);
 extern void func_80020718(u16);
 extern s32 func_80151B98(s32);
-extern s32 func_80151C08(s32);
+extern s32 func_80151C08(u8);
 extern s32 func_80151C40(u8);
 extern s32 func_80151C34(void);
 extern void func_80152608(void);

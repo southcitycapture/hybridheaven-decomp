@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_80258ED0[];
+extern const u8 D_80258ED0[];
 struct func_8024A434_Sub {
     u8 pad[0x40];
     f32 unk40;

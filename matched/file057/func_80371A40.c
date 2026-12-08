@@ -23,7 +23,7 @@ typedef struct func_80371A40_Struct {
     func_80371A40_Sub *unk5C;
 } func_80371A40_Struct;
 
-extern void *func_80005670(void *a0, void *a1, void *a2);
+extern void *func_80005670();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];

@@ -609,7 +609,7 @@ typedef struct func_802294BC_Struct {
     u8 unk38F;
 } func_802294BC_Struct;
 
-s32 func_8022B640(u8, void *);                      /* extern */
+extern s32 func_8022B640();
 
 void func_802294BC(func_802294BC_Struct *arg0) {
     s32 idx;
@@ -1849,7 +1849,7 @@ void func_8022B394(func_8022B394_Struct *arg0, s32 arg1) {
 }
 
 
-extern void func_80005700(s32 arg0, s32 arg1);
+extern void func_80005700();
 
 void func_8022B3C0(s32 arg0, s32 arg1) {
     s32 *p;

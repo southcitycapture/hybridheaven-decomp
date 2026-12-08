@@ -125,7 +125,7 @@ typedef struct func_8036B264_State {
     u8 pad2FB[0x374 - 0x2FB];
     u8 unk374;
 } func_8036B264_State;
-extern void func_80371A40(void *, func_8036D9F8_Struct3);
+extern void func_80371A40();
 extern void func_8013B808(void *, s32, s32);
 extern void func_803697AC(void *, s32, s32);
 extern void func_800112B0(s32, void *);

@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void func_800023A8();
-extern void func_801CACE4();
+extern void func_801CACE4(s32 arg0, s32 arg1);
 extern u8 D_801BBF0A[];
 extern u8 D_801CE3DC[];
 

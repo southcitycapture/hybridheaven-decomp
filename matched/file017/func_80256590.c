@@ -16,7 +16,7 @@ typedef struct func_80256590_StructA {
 } func_80256590_StructA;
 
 s32 func_80133A24(s32);
-void func_80005700(s32, void **);
+extern void func_80005700();
 extern u8 *D_8025DE20;
 extern u8 D_801BBBF0[];
 

@@ -10,7 +10,7 @@ struct func_801FD110_Struct {
     struct func_801FD110_Inner *unk24;
 };
 
-extern void func_8013E5C4(s32, s32, s32, s32, s32);
+extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern void func_800058DC();
 extern u8 func_80126EAC[];
 

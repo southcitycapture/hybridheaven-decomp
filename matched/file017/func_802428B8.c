@@ -5,7 +5,7 @@ struct func_802428B8_StructB { u8 pad[0x30]; struct func_802428B8_StructC *unk30
 struct func_802428B8_StructA { struct func_802428B8_StructB *unk0; u8 pad[0x10]; u8 *unk14; };
 struct func_802428B8_StructD { u8 pad[0x3C]; u16 unk3C; };
 struct func_802428B8_StructE { u8 pad[0x2C]; struct func_802428B8_StructC *unk2C; };
-extern u8 D_8025C43C[];
+extern const u8 D_8025C43C[];
 extern f64 D_8025C708;
 extern f32 D_8025C710;
 extern f32 D_8025C714;

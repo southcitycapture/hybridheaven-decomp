@@ -52,6 +52,7 @@ typedef struct func_80257E48_Ent {
 extern void func_80257F34();
 
 extern void func_80020718(s32);
+extern u8 D_801BBBF0[];
 void func_80257E48(func_80257E48_Obj *arg0, func_80257E48_Arg1 *arg1) {
     func_80257E48_Ent *temp_v0_2;
     func_80257E48_Mtx *temp_v1;

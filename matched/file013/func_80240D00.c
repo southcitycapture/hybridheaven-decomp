@@ -19,7 +19,7 @@ struct func_80240D00_Self {
 
 extern void func_80240D94();
 extern void func_80020744(s32);
-extern void func_800058DC(void *, void *);
+extern void func_800058DC(void *arg0, void *arg1);
 
 void func_80240D00(struct func_80240D00_Self *arg0, struct func_80240D00_Struct0 *arg1) {
     struct func_80240D00_Inner *p;

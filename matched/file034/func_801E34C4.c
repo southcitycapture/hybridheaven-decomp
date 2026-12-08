@@ -13,7 +13,7 @@ typedef struct func_801E397C_Struct_A {
     u8 pad0[0x8];
     func_801E397C_Struct_B *unk8;
 } func_801E397C_Struct_A;
-extern func_801E397C_Struct_A *D_8038D8D0;
+extern struct func_801E397C_Struct_A *D_8038D8D0;
 extern u64 func_801C0F18(s32, s32);
 extern f64 func_80034C24();
 extern void func_801C0EB0(s32, s32);

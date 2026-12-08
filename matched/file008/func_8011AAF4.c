@@ -52,7 +52,7 @@ typedef struct func_8011AAF4_Struct {
 extern f32 D_80163EF4;
 extern f32 D_80163EF8;
 
-s32 func_8011AAF4(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, s32 arg15, s32 arg16)
+s32 func_8011AAF4(void *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, s16 arg15, s16 arg16)
 {
     f32 var_ft4_2, var_ft4, x, y;
     s32 sp1C;
@@ -132,8 +132,8 @@ compute_first:
     F(0x300) = arg12;
     F(0x308) = arg13;
     F(0x310) = arg14;
-    F(0x318) = *((s16 *)&arg15 + 1);
-    F(0x31C) = *((s16 *)&arg16 + 1);
+    F(0x318) = arg15;
+    F(0x31C) = arg16;
     if (F(0x2B4) == 0) {
         F(0x2AD) = 1; F(0x2B5) = A4; F(0x2B0) = arg2;
         if (arg2 != F(0x248)) { F(0x254) = 0; F(0x255) = 0; F(0x256) = 0; }

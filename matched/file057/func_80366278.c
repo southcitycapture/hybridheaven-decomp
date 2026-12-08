@@ -12,7 +12,7 @@ extern u8 D_801BCC21;
 extern void func_800058DC(s32, void *);
 extern u16 func_80010550(u32 **, void *);
 extern u8 func_80222E84[];
-extern s32 func_8022397C();
+extern void func_8022397C();
 typedef struct func_803643CC_Glob {
     u8 pad[0xDC];
     s32 unkDC;

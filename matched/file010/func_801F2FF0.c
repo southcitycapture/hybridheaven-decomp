@@ -29,7 +29,7 @@ extern struct func_801F38B8_Base D_801BBBF0;
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
 extern void func_800058DC(void *, void *);
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
+extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 void func_801F3430(void *arg0, void *arg1);
 void func_801F38B8(f32 arg0);
 

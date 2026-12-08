@@ -39,7 +39,7 @@ extern s32 D_801CC8B0;
 extern u8 D_801CC9BC[];
 extern u8 D_801CC9E4[];
 extern u8 D_801CCA0C[];
-extern u8 D_801CEAE0[];
+extern const u8 D_801CEAE0[];
 extern s32 D_801C11BC(s32);
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 

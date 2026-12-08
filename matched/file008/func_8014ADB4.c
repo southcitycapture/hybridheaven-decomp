@@ -2,7 +2,7 @@
 
 extern u16 func_8014B518();
 extern u8 *func_8014B670(void);
-extern void *func_8014B7CC(s32);
+extern void *func_8014B7CC(u16 arg0);
 extern s32 func_8014B6F8(u16);
 s32 func_801FF180(f32, f32, s32, s16, void *, u8, u16);
 

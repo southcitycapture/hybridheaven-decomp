@@ -6,7 +6,7 @@ typedef struct func_80383210_StructGlobal {
 } func_80383210_StructGlobal;
 extern func_80383210_StructGlobal D_80240730;
 extern void *func_80005670(void *, void *);
-void *func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 struct func_803831B8_Struct {
     u8 pad0[0x9C];
     u8 unk9C;

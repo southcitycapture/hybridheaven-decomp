@@ -2,6 +2,10 @@
 
     declfix.py scan DECL.json OUT.json [UNIT.c ...]   try every fix per unit, keep the ones that compile to the same object
     declfix.py apply OUT.json                         write the kept fixes to src/ and to the registry snippets
+    DECLFIX_KR=1 declfix.py scan ...                  also: where the definition's prototype fails only because a call
+                                                      in the unit passes another number of arguments, write the
+                                                      definition's return type with no parameter list (`extern s32
+                                                      f();`), what the original compiled the call against (12-08)
 
 Works from decl_scan.py's findings (`decl_scan.py --json DECL.json`):
   - a local declaration that disagrees with the definition (param_count, param_class*, return_mismatch.void_unused /
@@ -32,6 +36,7 @@ DECL_KINDS = ("param_count", "param_class", "param_class.bits", "return_mismatch
 IMPLICIT_KINDS = ("implicit_call.int", "implicit_call.void_unused")
 BASIC = {"void", "char", "short", "int", "long", "float", "double", "unsigned", "signed", "const", "volatile",
          "s8", "u8", "s16", "u16", "s32", "u32", "s64", "u64", "f32", "f64"}
+KR_FALLBACK = os.environ.get("DECLFIX_KR") == "1"   # see scan_unit: old-style declaration where only arity fails
 DEF_AT = re.compile(r"defined (src/\S+\.c):(\d+) as")
 
 
@@ -216,7 +221,8 @@ def plan_unit(unit, findings, defs_cache):
                 p = proto(defn, d["name"], d["ret"], d["params"], keep_caller=keep)
                 if p and d["indent"] + p not in alts: alts.append(d["indent"] + p)
             if not alts: skipped.append((f, "type not nameable in this unit")); continue
-            edits.append(dict(kind=kind, symbol=sym, op="replace", line=ln, old=old, alts=alts))
+            kr = re.sub(r"\(.*\);$", "();", alts[0])
+            edits.append(dict(kind=kind, symbol=sym, op="replace", line=ln, old=old, alts=alts, kr=kr))
         elif kind in IMPLICIT_KINDS:
             caller = re.match(r"in (\w+)", f["detail"]).group(1)
             if (caller, sym) in seen_ins: continue
@@ -289,6 +295,14 @@ def scan_unit(args):
                 good, why = ok(trial)
                 if good: cur = trial; break
                 res["why"].setdefault(i, []).append(why)
+            whys = res["why"].get(i, [])
+            if KR_FALLBACK and cur[i] is None and e.get("kr") and whys and all("number of arguments" in w for w in whys):
+                # a call in this unit passes another number of arguments than the definition takes: the original
+                # made it with no prototype in scope, so say only what is known, the return type
+                e["alts"].append(e["kr"]); trial = list(cur); trial[i] = len(e["alts"]) - 1
+                good, why = ok(trial)
+                if good: cur = trial; res.setdefault("kr", []).append(i)
+                else: e["alts"].pop(); res["why"][i].append("old-style: " + why)
         res["choice"] = cur
     return res
 

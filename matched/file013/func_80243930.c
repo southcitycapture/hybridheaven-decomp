@@ -18,6 +18,7 @@ extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern void func_80243A70();
 extern func_8024373C_V D_80246C94;
 extern f32 D_80246CA8;
+extern s32 func_8012CE9C();
 void func_80243930(func_80243930_Struct *arg0, s32 arg1) {
     func_80243688_StructE *sp2C;
     func_80243930_StructV *v;

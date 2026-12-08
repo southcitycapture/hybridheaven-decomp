@@ -12,11 +12,12 @@ typedef struct func_80152F7C_Struct {
 } func_80152F7C_Struct;
 
 extern s32 func_80152890(s32 arg0);
-extern u16 func_80152980(s32 arg0, s32 arg1);
+extern u16 func_80152980(u8 arg0, u8 arg1);
 extern u16 D_80183AD0;
 
 #define D_STRUCT (*(func_80152F7C_Struct *) &D_8017DD7C)
 
+extern u8 D_8017DD7C;
 void func_80152F7C(void) {
     if (D_STRUCT.unk16 == 2) {
         if (func_80152890(0) < 3) {

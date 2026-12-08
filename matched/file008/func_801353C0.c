@@ -26,7 +26,7 @@ typedef struct func_801353C0_StructObj {
     s32 unk5C;
 } func_801353C0_StructObj;
 
-extern void func_80010550(s32, s32, func_801353C0_StructObj *, s32);
+extern u16 func_80010550();
 
 void func_801353C0(func_801353C0_StructObj *arg0, s32 arg1) {
     s32 temp = arg0->unk5C;

@@ -6,7 +6,7 @@ struct func_8024E324_Struct {
 };
 
 extern void func_80005700(void *);
-extern void func_80151114(s32, void *);
+extern s32 func_80151114();
 extern s32 func_80151478(s32);
 extern void func_8024E3B0(s32, s32);
 

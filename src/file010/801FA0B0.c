@@ -30,7 +30,7 @@ extern s32 func_801F546C(void);
 extern s32 func_801FA13C(u16);
 #define func_801FA248 func_801FA248__decl
 extern s32 func_801FA248(void *, s32);
-extern s32 func_801FA624();
+extern s32 func_801FA624(u16);
 extern s8 D_8021B0D0;
 extern u8 D_801BBBF0[];
 extern u8 D_80216F30[];
@@ -43,7 +43,7 @@ extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
 extern s32 func_80116E80(u16);
 extern void func_8012636C(void *, s32);
-extern void func_80126E88(u16, void *);
+extern s32 func_80126E88();
 extern void func_80126EAC(void *, s32);
 extern void func_8012C784(void *, s32, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
@@ -394,13 +394,13 @@ struct func_801FA624_Struct {
 
 extern struct func_801FA2E0_Struct D_8021708C;
 
-s32 func_801FA624(s32 arg0) {
+s32 func_801FA624(u16 arg0) {
     struct func_801FA624_Struct *temp_v0;
 
     temp_v0 = (struct func_801FA624_Struct *) func_8012C4D0(D_801BBC2C, D_8021708C, 3);
     if (temp_v0 != NULL) {
         temp_v0->unk3C = 5;
-        temp_v0->unk94 = *(u16 *) ((u8 *) &arg0 + 2);
+        temp_v0->unk94 = arg0;
         return 1;
     }
     return 0;
@@ -837,7 +837,7 @@ struct func_801FABC8_Obj {
 #define func_801FA624 func_801FA624__func_801FABC8
 #define func_801FABC8_Obj func_801FABC8_Obj__func_801FABC8
 #define func_801FABC8_Sub func_801FABC8_Sub__func_801FABC8
-extern s32 func_801FA624();
+extern s32 func_801FA624(u16);
 
 struct func_801FABC8_Sub {
     u8 pad0[0x1C];

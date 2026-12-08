@@ -19,7 +19,7 @@ typedef struct func_80241F20_Arg { u8 pad0[0x3C]; u16 unk3C; } func_80241F20_Arg
 void func_80241F20(func_80241F20_Arg *arg0, s32 arg1);
 
 typedef struct func_80241DD0_Local { s16 a; s16 pad; s32 b; f32 c; s16 d; u8 pad2[0x12]; } func_80241DD0_Local;
-extern u8 D_802582D0[];
+extern const u8 D_802582D0[];
 extern f32 D_80258564;
 extern f32 D_80258568;
 extern f32 D_8025856C;

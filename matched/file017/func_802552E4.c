@@ -67,11 +67,11 @@ typedef struct func_8025799C_Nd { u8 pad0[0x30]; func_8025799C_In *unk30; } func
 typedef struct func_8025799C_A1 { u8 pad0[4]; func_8025799C_Nd *unk4; func_8025799C_Nd *unk8; } func_8025799C_A1;
 
 
-extern u8 D_8025D950[];
-extern u8 D_8025D98C[];
-extern u8 D_8025D9C8[];
-extern u8 D_8025DA04[];
-extern u8 D_8025DA40[];
+extern const u8 D_8025D950[];
+extern const u8 D_8025D98C[];
+extern const u8 D_8025D9C8[];
+extern const u8 D_8025DA04[];
+extern const u8 D_8025DA40[];
 extern u8 D_80259AAC[];
 extern u8 D_80259BE4[];
 extern u8 D_80259D38[];

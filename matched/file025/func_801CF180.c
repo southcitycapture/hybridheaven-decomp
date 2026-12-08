@@ -23,6 +23,7 @@ extern s32 func_80010550(void *, void *);
 extern void func_801CF5A0(void *);
 extern void func_801CF700(void *);
 
+extern s32 func_80006214(void *);
 void func_801CF180(struct func_801CF180_P *arg0, s32 arg1_) {
     struct func_801CF180_Arg *arg1 = (struct func_801CF180_Arg *)arg1_;
     struct func_801CF180_Struct *p;

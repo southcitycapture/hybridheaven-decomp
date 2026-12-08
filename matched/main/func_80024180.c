@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_80023D04();
+extern s32 func_80023D04(void);
 extern void func_8002420C(void);
 
 struct func_80024180_Struct {

@@ -515,11 +515,11 @@ void func_801D82B8(u8 arg0) {
 
 #define func_80006214 func_80006214__func_801D83AC
 
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_801C354C(s32);
 
 void func_801D83AC(s32 arg0) {
-    func_80006214();
+    func_80006214(arg0);
     D_801DBAE0 = func_801C354C(arg0) == 0;
 }
 #undef func_80006214

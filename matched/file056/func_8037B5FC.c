@@ -5,7 +5,7 @@ typedef struct func_8037B5FC_Struct {
     s32 unk5C;
 } func_8037B5FC_Struct;
 
-extern s32 func_80010550(u32 **, void *);
+s32 func_80010550(s32, s32, s32);
 void func_80020744(s32);
 void func_800058DC(void *, void *);
 extern s8 D_8038A93C;

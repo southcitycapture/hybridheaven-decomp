@@ -2,13 +2,13 @@
 
 extern u8 D_801CC8C4;
 extern u16 D_80037754;
-extern u8 D_801CF110[];
-extern u8 D_801CF120[];
-extern u8 D_801CF130[];
-extern u8 D_801CF140[];
-extern u8 D_801CF150[];
-extern u8 D_801CF160[];
-extern u8 D_801CF170[];
+extern const u8 D_801CF110[];
+extern const u8 D_801CF120[];
+extern const u8 D_801CF130[];
+extern const u8 D_801CF140[];
+extern const u8 D_801CF150[];
+extern const u8 D_801CF160[];
+extern const u8 D_801CF170[];
 extern void func_801C1DB8();
 
 

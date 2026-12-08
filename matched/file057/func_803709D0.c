@@ -27,7 +27,7 @@ typedef struct func_803709D0_StructObj {
 
 extern func_803709D0_StructGlobal D_801BBBF0;
 extern u8 D_80387BB0[];
-extern void *func_80005670(void *a0, void *a1, void *a2);
+extern void *func_80005670();
 
 void func_803709D0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4) {
     u8 *var_v1;

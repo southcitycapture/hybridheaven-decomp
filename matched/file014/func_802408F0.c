@@ -46,7 +46,7 @@ extern void func_8001F74C();
 extern void func_80240A68();
 extern u8 D_80164F40[];
 extern u8 D_801BBBF0[];
-extern s32 func_8000522C(u16, s32, void *);
+extern s32 func_8000522C();
 extern s32 func_8000C3B0(void *);
 extern void func_8012C784(void *, s32, s32);
 extern func_802408F0_StructE *D_80171CEC[];

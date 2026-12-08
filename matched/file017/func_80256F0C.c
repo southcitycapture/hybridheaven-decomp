@@ -52,7 +52,7 @@ typedef struct func_80256F0C_G {
     u8 pad0[0xE0];
     func_80256F0C_Obj *unkE0;
 } func_80256F0C_G;
-extern void func_8012D814(void *, s32, s32, s32, s32);
+extern void func_8012D814(s32, s32, s32, f32, s32);
 extern f32 D_8025DC80;
 extern f32 D_8025DC84;
 extern u8 D_802599D0[];
@@ -66,7 +66,7 @@ void func_80256F0C(s32 arg0, func_80256F0C_StructA **arg1) {
     func_80005E44(arg0, &sp28);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 0x4B0, 0);
-    func_8012D814(arg0, 0x4B0, 1, 0x3F800000, 1);
+    func_8012D814(arg0, 0x4B0, 1, 1.0f, 1);
     (*arg1)->unk30->unk24 &= 0xFFF9FFFF;
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (u32)D_802599D0 | 0x40000000;

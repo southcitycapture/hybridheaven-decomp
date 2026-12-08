@@ -90,7 +90,7 @@ void func_801F56A8(func_801F56A8_Struct *arg0, s32 arg1) {
     func_801F3B5C(1);
     if (func_80126CC0(arg0, func_801FA074) != 0) {
         {
-extern void func_8001F74C();
+extern void func_8001F74C(arg0);
             func_8001F74C(arg0);
         }
         func_8013B570(arg0, arg0->unk38->unk2, 2, 3, func_801F57EC);

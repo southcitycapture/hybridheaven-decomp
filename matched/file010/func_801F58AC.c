@@ -32,7 +32,7 @@ void func_801F58AC(struct func_801F58AC_Obj *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unkC->unkA8;
-    func_8001F74C();
+    func_8001F74C(arg0);
     arg0->unkC->unkAD = 1;
     func_801473F4(arg0->unkC);
     func_800062F8(arg0->unkC->unk24, 0x800002FE);

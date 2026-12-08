@@ -14,7 +14,7 @@ typedef struct func_80383888_Struct {
 } func_80383888_Struct;
 
 extern s32 func_8014B1A4(f32, f32, f32, s16, u16, u8, u16, u16, u8, u8);
-extern func_80383888_Struct D_80384360[];
+extern struct func_80383888_Struct D_80384360[];
 extern u16 D_8038436A;
 
 s32 func_80383888(u16 arg0) {

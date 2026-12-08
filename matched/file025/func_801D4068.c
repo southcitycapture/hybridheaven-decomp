@@ -4,7 +4,7 @@ extern f32 D_801DB3F4;
 extern f32 D_801DB3F8;
 extern f32 D_801DB3FC;
 extern f32 D_801DB400;
-void func_80006214();
+extern s32 func_80006214(void *);
 struct func_801D4068_Struct3 { u8 pad[8]; f32 unk8; };
 struct func_801D4068_StructB { u8 pad[0x2C]; struct func_801D4068_Struct3 *unk2C; };
 struct func_801D4068_StructA { u8 pad[0x24]; struct func_801D4068_StructB *unk24; };

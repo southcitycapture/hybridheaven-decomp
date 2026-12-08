@@ -8,7 +8,7 @@ extern void func_800058DC();
 extern s32 func_80010550(s32, s32);
 extern u16 func_80011590();
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(s32, func_80360EF8_Struct);
 extern s32 func_80224AC4();
 typedef struct func_8035F544_Copy { s32 unk0; s32 unk4; s32 unk8; } func_8035F544_Copy;
 extern void *func_80225664(void *, s32, s32);

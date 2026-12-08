@@ -3,8 +3,8 @@
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 D_801BCD08;
-extern s32 func_8000511C(u16, s32);
-extern s32 func_80011590(u16, void *, void *);
+extern s32 func_8000511C();
+extern u16 func_80011590();
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 #define func_80374260 func_80374260__decl
 extern s32 func_80374260(s32, u16, u16, s32);
@@ -569,7 +569,7 @@ typedef struct func_80374F04_StructPos {
     u8 pad10[2];
     s16 unk12;
 } func_80374F04_StructPos;
-extern func_80374F04_StructNew *func_80005670(func_80374F04_StructObj *, u8 *, func_80374F04_StructPos *);
+extern void *func_80005670();
 
 
 
@@ -1125,7 +1125,7 @@ typedef struct func_80374F04_StructSide {
 #define G ((func_80374F04_StructGlobal *)D_801BBBF0)
 #define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
 
-extern func_80374F04_StructNew *func_80005670(func_80374F04_StructObj *, u8 *, func_80374F04_StructPos *);
+extern void *func_80005670();
 
 void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
     func_80374F04_StructObj *opp;

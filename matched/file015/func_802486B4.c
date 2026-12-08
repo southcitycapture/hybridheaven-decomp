@@ -31,7 +31,7 @@ extern void *D_8025A2B0;
 struct func_8024A434_StructBBF0;
 extern struct func_8024A434_StructBBF0 D_801BBBF0;
 extern u8 D_80253044[];
-extern u8 D_80258D80[];
+extern const u8 D_80258D80[];
 
 extern void *func_80005670(void *, s32 *);
 void func_802486B4(struct func_802486B4_Arg *arg0, s32 arg1) {

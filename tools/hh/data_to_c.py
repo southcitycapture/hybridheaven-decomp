@@ -228,7 +228,7 @@ def defined_symbols(text):
 
 def string_literal(data):
     """An ASCII C literal preserving EUC-JP bytes independently of source encoding."""
-    escapes = {10: r"\n", 9: r"\t", 34: r'\"', 92: r"\\", 63: r"\?"}
+    escapes = {10: r"\n", 9: r"\t", 13: r"\r", 34: r'\"', 92: r"\\", 63: r"\?"}
     return '"' + "".join(escapes.get(b, chr(b) if 32 <= b < 127 else "\\%03o" % b)
                          for b in data) + '"'
 
@@ -245,9 +245,10 @@ def ignorable(s):
             or s == ".align 2")
 
 
-def padded_strings(data):
+def padded_strings(data, controls=(9, 10)):
     """Split bytes into C strings, each starting 4-aligned and padded with NULs to the next 4; None if they aren't.
-    Text bytes are printable ASCII, tab/newline or EUC-JP (>= 0x80); an empty string is just padding."""
+    Text bytes are printable ASCII, the controls (tab/newline; unfreeze.py also takes carriage return, 13) or EUC-JP
+    (>= 0x80); an empty string is just padding."""
     out, pos = [], 0
     while pos < len(data):
         end = data.find(b"\0", pos)
@@ -257,7 +258,7 @@ def padded_strings(data):
         if nxt > len(data) or any(data[end:nxt]):
             return None
         body = data[pos:end]
-        if any(not (32 <= b < 127 or b in (9, 10) or b >= 0x80) for b in body):
+        if any(not (32 <= b < 127 or b in controls or b >= 0x80) for b in body):
             return None
         try:        # bytes >= 0x80 must be whole EUC-JP characters (a float such as 0x3F800000 is not "?\x80")
             body.decode("euc-jp")

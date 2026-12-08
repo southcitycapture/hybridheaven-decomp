@@ -22,6 +22,7 @@ extern s8 D_801BCC25;
 extern u8 func_80228ABC[];
 extern void func_800058DC(void *a, void *b);
 
+extern f32 D_801BEC60[];
 void func_80228884(struct func_80228884_Struct *arg0, struct func_80228884_Obj **arg1) {
     s8 i;
     f32 v;

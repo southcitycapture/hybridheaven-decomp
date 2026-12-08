@@ -5,7 +5,7 @@ extern s8 D_8023E3A4;
 extern u8 D_8023E3AC;
 extern void (*D_80216D10[])(void *, s32);
 extern void func_800058DC();
-extern void func_8013CD04(void *, u8, s32, void *);
+extern s32 func_8013CD04();
 extern void func_80231CE4(void *);
 typedef struct func_80239CF4_B {
     u8 pad[0x74];

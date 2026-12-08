@@ -394,9 +394,9 @@ extern void func_801C89D8(void);
 extern s32 func_801EF6F8(void *, s32, void *);
 extern void func_801EB7A8(void *, s32, void *, u16);
 extern s32 func_801ED72C(void *, s32, void *, u16);
-extern void D_801EDF0C(void *, s32, void *, u16);
+extern void D_801EDF0C(void *, s32, void *, u16, f64);
 extern s32 D_801F1888(void);
-extern s32 func_80216550(s16, s16);
+extern s32 func_80216550(void);
 extern s32 func_8011AAF4(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
 extern u8 D_80181D64[];
 extern char D_80218120[];
@@ -860,9 +860,9 @@ extern void func_801C89D8(void);
 extern s32 func_801EF6F8(void *, s32, void *);
 extern void func_801EB7A8(void *, s32, void *, u16);
 extern s32 func_801ED72C(void *, s32, void *, u16);
-extern void D_801EDF0C(void *, s32, void *, u16);
+extern void D_801EDF0C();
 extern s32 D_801F1888(void);
-extern s32 func_80216550(s16, s16);
+extern s32 func_80216550();
 extern s32 func_8011AAF4(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
 extern u8 D_80181D64[];
 extern char D_80218120[];
@@ -2306,7 +2306,7 @@ extern int D_8021AFC8;
 extern int B_8021AFC8;
 #define end D_8021AFC8
 #define c0 D_8021AFC8; if (0) B_8021AFC8
-extern s32 D_80011198(s32, void *);
+extern void D_80011198(void *, void *);
 extern u8 D_801BBBF0[];
 extern s8 D_801E4011;
 typedef struct func_801EFD14_Table {
@@ -5404,7 +5404,7 @@ typedef struct func_801ED2D4_StructArg {
 #define G ((func_801ED2D4_StructGlobal *)&D_801BBBF0)
 #define FP(p) (&(p)->f.unk6)
 
-void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
+void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
 {
     f32 saved[4];
     func_801ED2D4_StructAnim *p;
@@ -5421,7 +5421,7 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
     saved[2] = pos->z;
     result = func_80010550(arg1, (void *)arg2);
     p = (func_801ED2D4_StructAnim *)(((u32)arg2 + 28) & 0xFFFFFFFF);
-    flags = *((u8 *)&arg3 + 3);
+    flags = arg3;
     G->obj->pos->x = saved[0];
     G->obj->pos->y = saved[1];
     G->obj->pos->z = saved[2];
@@ -7394,7 +7394,7 @@ extern void func_801BF1A0(s32);
 extern void func_801C88BC(void);
 extern void func_801E8BD0(void *, s32, void *, u16, void *);
 extern void func_801E7C30(void *, s32, void *, u16);
-extern void func_801EDF0C(void *, s32, void *, u16);
+extern void func_801EDF0C();
 extern void func_801E95D4(void *, s32, void *, u16, s32);
 
 #define G ((func_801EF6F8_StructGlobal *)&D_801BBBF0)
@@ -7535,7 +7535,7 @@ typedef struct func_801EFBEC_Struct {
 } func_801EFBEC_Struct;
 
 extern void func_800058DC(void *, s32);
-s32 func_80011198(void *arg0, s32 arg1, void *arg2, void *arg3);
+extern void func_80011198();
 extern u8 D_801BBE1A[];
 extern s16 D_80216C10;
 extern void func_801EFC50();

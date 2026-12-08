@@ -26,8 +26,8 @@ typedef struct func_801271E4_StructA {
     s32 unkEFC;
 } func_801271E4_StructA;
 #define G ((func_801271E4_StructA *)&D_801BBBF0)
-extern u8 D_8018C79C[];
-extern u8 D_8018C7D4[];
+extern const u8 D_8018C79C[];
+extern const u8 D_8018C7D4[];
 extern void func_801C4A5C(void *, s32);
 extern u8 func_80127374[];
 

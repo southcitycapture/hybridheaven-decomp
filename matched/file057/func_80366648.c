@@ -23,7 +23,7 @@ typedef struct func_80366648_StructO {
     func_80366648_StructI *unk5C;
 } func_80366648_StructO;
 
-extern s32 func_802242D0(s32, void *);
+extern s32 func_802242D0();
 extern s32 func_802320E8(void *);
 extern void func_802237B0(s32, s32);
 extern void func_8036265C();

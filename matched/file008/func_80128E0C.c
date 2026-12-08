@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_80005700();
+extern void func_80005700(void *);
 typedef struct func_80128E0C_StructB {
     u8 pad0[0x18];
     f32 unk18;

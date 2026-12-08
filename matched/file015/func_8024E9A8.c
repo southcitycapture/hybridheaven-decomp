@@ -24,7 +24,7 @@ struct func_8024E9A8_StructD {
     u16 unk3C;
 };
 
-extern u8 D_80259B7C[];
+extern const u8 D_80259B7C[];
 extern f32 D_8025A060;
 extern f32 D_8025A064;
 extern f32 D_8025A068;
@@ -41,11 +41,11 @@ extern const f32 D_8025A070__load_func_8024E9A8;
 void func_8024E9A8(struct func_8024E9A8_StructD *arg0, s32 arg1) {
     if (((struct func_8024E9A8_StructC *)&D_801BBBF0)->unkE0->unk2C->unk4 < -10.0) {
         GG(0) = -73.5f;
-        GG(1) = (D_8025A060__load_func_8024E9A8);
-        GG(2) = D_8025A064__load_func_8024E9A8;
-        GG(3) = (D_8025A068__load_func_8024E9A8);
-        GG(4) = (D_8025A06C__load_func_8024E9A8);
-        GG(5) = D_8025A070__load_func_8024E9A8;
+        GG(1) = (-123.2f);
+        GG(2) = 479.8f;
+        GG(3) = (-22.9f);
+        GG(4) = (-118.3f);
+        GG(5) = 448.7f;
         func_8011AAF4(D_80259B7C, 0x2DA, arg0, 0, 1, 0.0f, GG(0), GG(1), GG(2), 0.0f, GG(3), GG(4), GG(5), 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
         func_800058DC(arg0, func_8024EACC);

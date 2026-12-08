@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern u8 D_801CEEB0[];
-extern u8 D_801CEEBC[];
-extern u8 D_801CEEC8[];
-extern u8 D_801CEED4[];
-extern u8 D_801CEEE0[];
+extern const u8 D_801CEEB0[];
+extern const u8 D_801CEEBC[];
+extern const u8 D_801CEEC8[];
+extern const u8 D_801CEED4[];
+extern const u8 D_801CEEE0[];
 
 void func_801C4AA8(s32 arg0, s32 arg1) {
     if (func_801C1340() & 0x800) {

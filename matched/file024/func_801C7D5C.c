@@ -2,8 +2,8 @@
 
 extern u8 D_800692B0[];
 extern u8 D_801CD0D0;
-extern u8 D_801CF30C[];
-extern u8 D_801CF314[];
+extern const u8 D_801CF30C[];
+extern const u8 D_801CF314[];
 
 typedef struct func_801C7D5C_Struct {
     u8 pad0[0x3C];

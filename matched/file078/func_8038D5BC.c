@@ -60,7 +60,7 @@ typedef struct {
     u32 b31 : 1;
     u32 rest38 : 31;
 } func_8038D5BC_P;
-extern s32 func_8022AB58(void *, void *);
+extern s32 func_8022AB58();
 extern u8 func_8022B3E0[];
 extern u8 D_8038D5BC[];
 

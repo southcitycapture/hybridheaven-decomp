@@ -2,7 +2,7 @@
 extern void func_800058DC();
 extern u8 func_80126EAC[];
 extern s32 (*D_802171F0[])();
-extern s32 func_80133A24(s32, void *);
+extern s32 func_80133A24();
 struct func_801FCD4C_Struct {
     u8 pad0[0x38];
     s32 unk38;

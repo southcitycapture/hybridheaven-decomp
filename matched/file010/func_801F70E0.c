@@ -30,7 +30,7 @@ extern f32 D_8021B028;
 extern f32 D_8021B02C;
 extern f32 D_8021B030;
 extern s32 D_8013A334(f32 *, s32, void *, s32);
-extern s32 D_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
 extern s32 func_801FA2E0();
 extern s32 func_8012C6B4(s32);

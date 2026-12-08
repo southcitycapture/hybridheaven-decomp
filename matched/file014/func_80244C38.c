@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_801BBF7C[];
-extern void func_800058DC(void *, void *);
+extern void func_800058DC();
 struct func_80246478_Child {
     u8 pad0[0x78];
     s16 unk78;

@@ -17,10 +17,10 @@ typedef struct func_8013ECE0_Struct30 {
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern func_8013ECE0_Struct190 D_801812F0;
 extern func_8013ECE0_Struct30 D_80181308;
-extern u8 D_8018ED1C[];
-extern u8 D_8018ED24[];
-extern u8 D_8018ED2C[];
-extern u8 D_8018ED34[];
+extern const u8 D_8018ED1C[];
+extern const u8 D_8018ED24[];
+extern const u8 D_8018ED2C[];
+extern const u8 D_8018ED34[];
 
 void func_8013ECE0(u8 arg0, u8 arg1) {
     func_8013ECE0_Struct190 sp190;

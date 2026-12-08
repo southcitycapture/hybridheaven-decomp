@@ -2,8 +2,8 @@
 
 extern s32 func_8001B204(s32, s32, s16, void *, ...);
 extern void func_80147D60(s32);
-extern u8 D_802405E0[];
-extern u8 D_802405E8[];
+extern const u8 D_802405E0[];
+extern const u8 D_802405E8[];
 #define B ((u8 *)&D_80240880)
 
 void func_8023A9D8(u8 arg0) {

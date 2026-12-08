@@ -1,6 +1,6 @@
 #include "common.h"
 extern void func_800058DC(void *, void *);
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
+extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 struct func_801F2A20_Struct30 {
     u8 pad0[4];
     s32 unk4;

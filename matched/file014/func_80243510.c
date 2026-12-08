@@ -10,7 +10,7 @@ struct func_80244F98_Obj {
     struct func_80244F98_Child *unk5C;
 };
 void func_80243564(struct func_80244F98_Obj *arg0, s32 arg1);
-extern void func_80020744(s32, void *, void *);
+extern void func_80020744();
 
 struct func_80243510_StructObj {
     u8 pad[0x5C];

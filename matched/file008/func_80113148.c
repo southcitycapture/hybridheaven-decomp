@@ -33,7 +33,7 @@ extern f32 D_801BBB1C;
 extern f32 D_801BBB20;
 extern func_80113148_Struct D_801BBBF0;
 extern u8 func_801133D0[];
-extern u8 func_80113AB4[];
+extern void func_80113AB4(s32 arg0, s32 arg1);
 
 void func_80113148(func_80113148_StructO *arg0, s32 arg1) {
     s16 sp56;

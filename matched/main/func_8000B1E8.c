@@ -20,7 +20,7 @@ struct func_8000B1E8_Outer {
     struct func_8000B1E8_Sub *unk30;
 };
 
-extern void func_8000AFE0(s32, s32, s32, s32, s32, s32, s32, f32, f32, f32);
+extern void func_8000AFE0(s32, s32, s32, s32, s16, s16, s16, f32, f32, f32);
 
 void func_8000B1E8(s32 arg0, struct func_8000B1E8_Outer *arg1) {
     struct func_8000B1E8_Sub *var_v0;

@@ -1,6 +1,6 @@
 #include "context.h"
 
-void func_801CC4D8(s32, s32, u16, u16, f32);
+extern s32 func_801CC4D8(s32 arg0, s32 arg1, u16 arg2, u16 arg3, f32 arg4);
 extern u8 D_801DAACC[];
 
 s32 func_801CC564(s32 arg0, s32 (*arg1)(), s32 arg2, u16 arg3, u16 arg4, f32 arg5, s32 (*arg6)(), s32 arg7, u16 arg8, u16 arg9, f32 arg10) {

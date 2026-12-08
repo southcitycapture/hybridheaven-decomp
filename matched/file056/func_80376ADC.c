@@ -10,7 +10,7 @@ struct func_80376ADC_Struct {
 };
 
 extern s32 func_801270C0();
-extern void func_801268CC(s32, void *);
+extern s32 func_801268CC();
 extern void func_80020744(s32);
 
 void func_80376ADC(struct func_80376ADC_Struct *arg0, s32 arg1)

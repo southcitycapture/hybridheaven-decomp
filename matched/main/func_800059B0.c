@@ -13,7 +13,7 @@ struct func_800059B0_Globals {
     struct func_800059B0_Struct *free;
 };
 
-extern void D_80005A04(void *, void *, s32);
+extern void D_80005A04();
 
 s32 func_800059B0(void *arg0, s32 arg1)
 {

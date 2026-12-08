@@ -420,7 +420,7 @@ typedef struct func_8035C98C_Obj {
     u8 pad0[0x5C];
     void *unk5C;
 } func_8035C98C_Obj;
-extern void func_80011198(void *arg0, s32 arg1, void *arg2, void *arg3);
+extern void func_80011198();
 extern void func_8035C9D0();
 
 void func_8035C98C(func_8035C98C_Obj *arg0, void *arg1)

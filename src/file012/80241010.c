@@ -20,12 +20,12 @@ void func_80241010(u8 *arg0, u8 *arg1, u8 *arg2, u8 arg3) {
 
 
 
-void func_80241054(void *arg0, void *arg1, void *arg2, u8 arg3, s32 arg4, f32 arg5) {
+void func_80241054(void *arg0, void *arg1, void *arg2, u8 arg3, u8 arg4, f32 arg5) {
     u8 index4;
     if (arg3 >= 9) {
         arg3 = 0;
     }
-    index4 = *((u8 *)&arg4 + 3);
+    index4 = arg4;
     if (index4 >= 9) {
         index4 = 0;
     }
@@ -74,7 +74,7 @@ void func_80241340(func_80241340_Struct *arg0, s32 arg1) {
 
 extern u8 D_801BCAE0[];
 extern void func_802415B8(s32, s32);
-extern void func_80241054(void *, void *, void *, u8, s32, f32);
+extern void func_80241054(void *, void *, void *, u8, u8, f32);
 struct func_80241378_Struct2 { u8 pad[0x6C]; u8 unk6C; };
 typedef struct func_80241378_Data {
     u8 unk0, unk1, unk2, unk3, unk4;
@@ -131,7 +131,7 @@ end:
 }
 
 
-extern void func_80005700(s32 arg0, s32 arg1);
+extern void func_80005700();
 
 void func_802415B8(s32 arg0, s32 arg1) {
     s32 *p;

@@ -26,11 +26,11 @@ typedef struct func_80148820_Struct {
 s32 func_80148820(func_80148820_Struct *arg0);
 
 extern s32 func_8013D5F4(u8);
-extern u8 D_8018F9C0[];
-extern u8 D_8018F9C8[];
-extern u8 D_8018F9CC[];
-extern u8 D_8018F9D4[];
-extern u8 D_8018F9E0[];
+extern const u8 D_8018F9C0[];
+extern const u8 D_8018F9C8[];
+extern const u8 D_8018F9CC[];
+extern const u8 D_8018F9D4[];
+extern const u8 D_8018F9E0[];
 
 typedef struct func_80148958_Struct {
     u8 pad[0x90];

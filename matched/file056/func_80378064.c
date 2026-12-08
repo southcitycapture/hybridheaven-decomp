@@ -29,7 +29,7 @@ struct func_80378190_Ctx {
 };
 void func_80378190(struct func_80378190_Ctx *arg0, void **arg1);
 
-extern s32 func_80377FC4(s32, u16, volatile u16);
+extern s32 func_80377FC4();
 extern void func_8012D814(s32, s32, s32, f32, s32);
 extern void func_801CD924(u8, u8, u8, f32);
 
@@ -63,7 +63,7 @@ void func_80378064(struct func_80378064_Struct *arg0, struct func_80378064_Struc
     if (func_80377FC4(arg0, 0x371, 1, &sp37) != 0) {
         func_800058DC(arg0, func_80378034);
     }
-    func_8012D814(arg0, 0x371, 0, 0x3F800000, 1);
+    func_8012D814(arg0, 0x371, 0, 1.0f, 1);
     func_80006214(arg0);
     scale = 0.45;
     i = 0;

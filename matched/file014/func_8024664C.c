@@ -20,8 +20,8 @@ typedef struct {
 extern func_802455D8_Mid *D_801BBCD0;
 extern void func_800058DC();
 
-extern u8 D_8024AA2C[];
-extern u8 D_8024AA64[];
+extern const u8 D_8024AA2C[];
+extern const u8 D_8024AA64[];
 extern s16 D_801BBD84;
 extern void func_80243820();
 extern s32 D_8013A334(f32 *, s32, void *, s32);

@@ -6,7 +6,7 @@ typedef struct func_8037B86C_StructP { u8 pad[0x2C]; func_8037B86C_StructV *unk2
 typedef struct func_8037B86C_StructQ { u8 pad[0x2C]; func_8037B86C_StructW *unk2C; } func_8037B86C_StructQ;
 typedef struct func_8037B86C_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; func_8037B86C_StructP *unkE0; u8 pad3[4]; func_8037B86C_StructQ *unkE8; } func_8037B86C_StructG;
 typedef struct func_8037B86C_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; u8 *unk5C; } func_8037B86C_Struct;
-extern u8 D_803896E8[];
+extern const u8 D_803896E8[];
 extern s16 D_80089356;
 extern void func_800023EC(void);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);

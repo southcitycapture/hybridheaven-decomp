@@ -21,6 +21,7 @@ typedef struct func_8037EEC4_Struct {
 
 #define TBL ((func_8037EEC4_Obj **)&D_8008DA88)
 
+extern s32 func_8037E438(void *, s32, s32, u8, s32, s8 *, s32);
 void func_8037EEC4(func_8037EEC4_Struct *arg0, s32 arg1) {
     u8 *a1;
     u8 i;

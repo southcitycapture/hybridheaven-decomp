@@ -40,7 +40,7 @@ typedef struct func_80126198_G {
 
 extern u8 D_80037744[];
 extern func_80126198_Args *B_801760C0[];
-extern func_80126198_Obj *D_8012C4D0(s32, func_80126198_Args, s32, s32, u8);
+extern func_80126198_Obj *D_8012C4D0(void *arg0, func_80126198_Args arg1, s32 arg2);
 extern void func_8012C778(s32);
 
 void func_80126198(arg0, arg1)

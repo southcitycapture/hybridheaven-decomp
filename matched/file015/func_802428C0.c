@@ -15,7 +15,7 @@ typedef struct func_802428C0_Arg {
 } func_802428C0_Arg;
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern f32 D_802585EC, D_802585F0, D_802585F4, D_802585F8, D_802585FC;
-extern u8 D_80258450[];
+extern const u8 D_80258450[];
 extern u8 D_80252164[];
 struct func_802429D8_StructArg;
 void func_802429D8(struct func_802429D8_StructArg *arg0, s32 arg1);

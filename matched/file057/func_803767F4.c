@@ -20,7 +20,7 @@ typedef struct func_803767F4_StructArg {
 
 extern u8 D_801842A0[];
 extern u8 D_8038CE18;
-extern func_803767F4_StructOutput D_8038CE1C[];
+extern struct func_803767F4_StructOutput D_8038CE1C[];
 
 void func_803767F4(arg0)
     func_803767F4_StructArg *arg0;

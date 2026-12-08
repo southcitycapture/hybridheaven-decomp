@@ -18,7 +18,7 @@ typedef struct func_803643CC_Glob {
 extern void func_800058DC(s32, void *);
 extern u8 func_80222E84[];
 extern void func_802237B0(s32, s32);
-extern s32 func_8022397C();
+extern void func_8022397C();
 
 
 typedef struct func_8036648C_StructA {

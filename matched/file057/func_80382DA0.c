@@ -7,7 +7,7 @@ typedef struct func_80383210_StructGlobal {
     u8 unk22;
 } func_80383210_StructGlobal;
 extern func_80383210_StructGlobal D_80240730;
-void *func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern void func_801460C8(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80381F40(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, u8 *a7);
 typedef struct func_80383210_Struct {

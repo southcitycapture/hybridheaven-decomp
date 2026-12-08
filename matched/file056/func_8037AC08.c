@@ -17,14 +17,14 @@ typedef struct func_8037A320_StructG {
 extern func_8037A320_StructG *D_801BBCD0;
 extern u8 D_80388A6C;
 void func_800058DC(void *, void *);
-extern s32 func_80010550(u32 **, void *);
+extern u16 func_80010550();
 typedef struct func_8037A320_StructE {
     u32 w0;
     s16 h4;
     s16 h6;
     s32 w8;
 } func_8037A320_StructE;
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(s32, func_8037A320_StructE);
 extern s32 func_801518D4(u8, u8, s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern void func_801CD228(void *, s32);

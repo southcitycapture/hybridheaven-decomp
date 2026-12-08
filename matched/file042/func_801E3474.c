@@ -26,7 +26,7 @@ typedef struct func_801E3474_Global {
     u8 pad0[0x24];
     func_801E3474_Struct0 *unk24;
 } func_801E3474_Global;
-extern struct func_801E3474_Global func_801DAAF0;
+extern func_801E3474_Global func_801DAAF0;
 s32 func_801E3474(s32 arg0, s32 arg1) {
     func_801E3474_Struct0 **pp;
 

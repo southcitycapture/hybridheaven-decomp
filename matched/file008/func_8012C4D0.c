@@ -4,6 +4,8 @@ typedef struct func_8012C4D0_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
+    s32 unkC;
+    s32 unk10;
 } func_8012C4D0_Struct;
 
 typedef struct func_8012C4D0_Obj {
@@ -17,7 +19,7 @@ typedef struct func_8012C4D0_Obj {
 func_8012C4D0_Obj *func_80005670(s32, func_8012C4D0_Struct *);
 s32 func_8012C3A0(s32, u8);
 
-func_8012C4D0_Obj *func_8012C4D0(s32 arg1, func_8012C4D0_Struct arg2, s32 arg3, s32 arg4, u8 arg5) {
+func_8012C4D0_Obj *func_8012C4D0(s32 arg1, func_8012C4D0_Struct arg2, u8 arg5) {
     s32 temp_v0_2;
     func_8012C4D0_Obj *temp_v0;
 

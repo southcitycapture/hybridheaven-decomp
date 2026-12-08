@@ -42,7 +42,7 @@ typedef struct func_8011B2E4_Struct {
     u8 pad3[0x334-0x1A4]; f32 unk334; f32 unk338; f32 unk33C;
     u8 pad4[0x380-0x340]; f32 unk380; f32 unk384; f32 unk388;
 } func_8011B2E4_Struct;
-extern void func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 #define P ((func_8011B2E4_Struct *)&D_801BBBF0)
 void func_8011B2E4(void) {
     s16 a;

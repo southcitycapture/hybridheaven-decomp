@@ -8,7 +8,7 @@ typedef struct {
     f32 f0, f4, f8, fC, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34, f38, f3C;
 } func_80014990_Struct;
 
-void func_80014990(void *a0, f32 a1, f32 a2, f32 a3, s32 a4, s32 a5, s32 a6) {
+void func_80014990(void *a0, f32 a1, f32 a2, f32 a3, s16 a4, s16 a5, s16 a6) {
     func_80014990_Struct *m = a0;
     f32 sp40;
     f32 sp3C;
@@ -19,12 +19,12 @@ void func_80014990(void *a0, f32 a1, f32 a2, f32 a3, s32 a4, s32 a5, s32 a6) {
     f32 n1;
     f32 c;
 
-    s1 = func_8001EAD0(*(s16 *)((u8 *)&a4 + 2));
-    s0 = func_8001EB64(*(s16 *)((u8 *)&a4 + 2));
-    sp40 = func_8001EAD0(*(s16 *)((u8 *)&a5 + 2));
-    sp34 = func_8001EB64(*(s16 *)((u8 *)&a5 + 2));
-    sp3C = func_8001EAD0(*(s16 *)((u8 *)&a6 + 2));
-    c = func_8001EB64(*(s16 *)((u8 *)&a6 + 2));
+    s1 = func_8001EAD0(a4);
+    s0 = func_8001EB64(a4);
+    sp40 = func_8001EAD0(a5);
+    sp34 = func_8001EB64(a5);
+    sp3C = func_8001EAD0(a6);
+    c = func_8001EB64(a6);
     n1 = -s1;
     neg_s0 = -s0;
     m->f0 = sp34 * c;

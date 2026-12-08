@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void D_800058DC(void *, void *, void *);
+extern void D_800058DC();
 typedef struct func_80244734_StructArg { u8 pad0[0x94]; f32 unk94; } func_80244734_StructArg;
 
 void func_80244734(func_80244734_StructArg *arg0, func_80243420_Mid **arg1) {

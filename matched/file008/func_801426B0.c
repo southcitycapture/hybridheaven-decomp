@@ -4,9 +4,9 @@ extern void func_80142570(void);
 extern s32 func_8001B204();
 extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-extern u8 D_8018F16C[];
-extern u8 D_8018F184[];
-extern u8 D_8018F194[];
+extern const u8 D_8018F16C[];
+extern const u8 D_8018F184[];
+extern const u8 D_8018F194[];
 
 void func_801426B0(void) {
     func_80142570();

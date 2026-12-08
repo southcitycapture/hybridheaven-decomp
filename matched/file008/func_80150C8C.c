@@ -5,7 +5,7 @@ float func_8001EB64(short);
 #include "context.h"
 
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern u8 D_80190634[];
+extern const u8 D_80190634[];
 extern s32 D_801C2F0C(s32, void *);
 extern func_8014F400_Struct_Obj *D_801BBCD8;
 

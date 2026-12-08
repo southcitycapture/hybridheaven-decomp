@@ -57,7 +57,7 @@ extern void func_80124ED0(u16);
 extern s32 func_80125774();
 extern void func_80126794();
 extern void func_80129F70();
-extern u8 func_8012FF4C(void);
+extern s32 func_8012FF4C(void *);
 extern void func_8014AD20();
 extern void func_80151B30();
 extern void func_801243DC();

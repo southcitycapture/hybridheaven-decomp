@@ -6,7 +6,7 @@ extern void func_800058DC(void *, void *);
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D814(void *, s32, s32, s32, s32);
+extern void func_8012D814(s32, s32, s32, f32, s32);
 struct func_80256BC4_StructArg0 {
     u8 pad0[0x90];
     u16 unk90;
@@ -64,7 +64,7 @@ void func_80256A1C(func_80256A1C_A0 *arg0, func_80256A1C_Out **arg1) {
     func_80005E44(arg0, &v);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 0x225, 1);
-    func_8012D814(arg0, 0x225, 0, 0x3F800000, 1);
+    func_8012D814(arg0, 0x225, 0, 1.0f, 1);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (u32)D_802599D0 | 0x40000000;
     (*arg1)->unk30->unk18 = 0.15f;

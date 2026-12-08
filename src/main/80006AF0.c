@@ -454,7 +454,7 @@ struct func_80007114_Struct {
     s8 count;
 };
 
-extern f32 D_800075B4(func_80007114_StructVec, func_80007114_StructVec);
+extern f32 D_800075B4();
 #define arg1 org.x
 #define arg2 org.y
 #define arg3 org.z
@@ -592,7 +592,7 @@ typedef struct {
     u8 pad2E9[3];
     f32 f2EC;
 } St;
-extern f32 func_800075B4(Vec3, Vec3);
+extern f32 func_800075B4();
 
 void func_800073AC(Obj *a, Obj *b, St *c) {
     f32 lim = a->in->d->f70 * c->f2EC + b->in->d->f70;

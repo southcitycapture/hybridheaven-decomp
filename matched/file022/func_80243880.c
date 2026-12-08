@@ -46,7 +46,7 @@ extern s32 func_80130264();
 extern s32 func_80130290();
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern u8 D_802525DC[];
+extern const u8 D_802525DC[];
 extern f32 D_802526A8;
 extern f32 D_802526AC;
 extern f32 D_802526B0;
@@ -134,18 +134,18 @@ void func_80243880(s32 arg0, func_80243880_Inner **arg1) {
             }
             if (D_802528A0[4] >= 0x12D) {
                 sp70 = func_80242A68(-652.0f, D_802528A0[4], 3.0f, speed);
-                fv1 = func_80242A68(D_802526A8, D_802528A0[4], 3.0f, speed);
+                fv1 = func_80242A68((-739.0f), D_802528A0[4], 3.0f, speed);
             } else if (D_802528A0[4] >= 0x97) {
                 sp70 = func_80242A68(-652.0f, D_802528A0[4], 2.0f, speed);
-                fv1 = func_80242A68(D_802526AC, D_802528A0[4], 2.0f, speed);
+                fv1 = func_80242A68((-739.0f), D_802528A0[4], 2.0f, speed);
             } else if (D_802528A0[4] >= 0x5B) {
                 sp70 = func_80242A68(-652.0f, D_802528A0[4], 1.0f, speed);
-                fv1 = func_80242A68(D_802526B0, D_802528A0[4], 1.0f, speed);
+                fv1 = func_80242A68((-739.0f), D_802528A0[4], 1.0f, speed);
             } else {
                 sp70 = -652.0f;
-                fv1 = D_802526B4;
+                fv1 = (-739.0f);
             }
-            func_8011AAF4(D_802525DC, 0x1F1, arg0, 0, 1, 10.0f, D_802526B8, sp70, 114.0f, 10.0f, 195.0f, fv1, -100.0f, 0.0f, 35.0f, -1, -1);
+            func_8011AAF4(D_802525DC, 0x1F1, arg0, 0, 1, 10.0f, 561.0f, sp70, 114.0f, 10.0f, 195.0f, fv1, -100.0f, 0.0f, 35.0f, -1, -1);
             if (D_802528A0[4]++ == 0x258) {
                 D_801BBBF0.unk2 = 2;
                 func_8012FE50(0xF, 0x5B, 2, 2, 2);

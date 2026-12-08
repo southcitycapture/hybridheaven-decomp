@@ -11,11 +11,11 @@ u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038C
 
 
 extern void func_800058DC(void *, s32);
-extern s32 func_80229500();
+extern void func_80229500(u8 *);
 extern void func_8038CFF4();
 
 void func_8038CFC0(s32 arg0, s32 arg1) {
-    func_80229500();
+    func_80229500(arg0);
     func_800058DC(arg0, &func_8038CFF4);
 }
 
@@ -101,7 +101,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80228C20(void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90();
 extern s32 func_80228E5C();
 extern s32 func_802291FC(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
@@ -365,7 +365,7 @@ typedef struct func_8038D680_StructP {
     u32 b28 : 1;
     u32 rest : 28;
 } func_8038D680_StructP;
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58();
 extern u8 func_8022B3E0[];
 extern void D_8038D680(void *, s32);
 

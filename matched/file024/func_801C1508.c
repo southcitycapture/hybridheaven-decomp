@@ -26,7 +26,7 @@ typedef struct func_801C1508_StructP {
     u16 unk3C;
 } func_801C1508_StructP;
 extern func_801C1508_StructA *D_801BBCD8;
-extern u8 D_801CEB18[];
+extern const u8 D_801CEB18[];
 
 void func_801C1508(func_801C1508_StructP *arg0, s32 arg1) {
     if (func_801C1334() & 0xB000) {

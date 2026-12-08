@@ -1,9 +1,10 @@
 #include "context.h"
-extern u8 D_8038CA74[];
+extern const u8 D_8038CA74[];
 extern u8 D_801BC339;
 extern u8 D_801BC338;
 extern u8 D_801BC33A;
 
+extern void func_803821B0(void *, s32, s32, s32, s32, s32, s32, s8 *);
 void func_80382744(func_803825CC_Struct *arg0, s32 arg1) {
     s8 sp3F;
     s16 v;

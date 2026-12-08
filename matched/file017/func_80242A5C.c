@@ -16,8 +16,8 @@ struct func_80242A5C_StructObj {
 };
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80242C3C();
-extern u8 D_8025C474[];
-extern u8 D_8025C4AC[];
+extern const u8 D_8025C474[];
+extern const u8 D_8025C4AC[];
 extern f32 D_8025C71C;
 extern f32 D_8025C720;
 extern f32 D_8025C724;

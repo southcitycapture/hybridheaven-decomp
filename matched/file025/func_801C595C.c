@@ -11,9 +11,9 @@ struct func_801C2E9C_Struct {
 };
 
 
-extern s32 D_801DD16C[];
-extern s32 D_801DD178[];
-extern s32 D_801DD184[];
+extern const s32 D_801DD16C[];
+extern const s32 D_801DD178[];
+extern const s32 D_801DD184[];
 
 typedef struct func_801C595C_Struct {
     u8 pad[0xA8];

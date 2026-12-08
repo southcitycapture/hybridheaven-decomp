@@ -30,6 +30,7 @@ typedef struct func_802427CC_StructArg {
     u16 unk90;
 } func_802427CC_StructArg;
 
+extern void func_800058DC(s32 arg0, void *arg1);
 void func_802427CC(func_802427CC_StructArg *arg0, s32 arg1) {
     extern u16 func_8012C6B4();
     if ((((func_802427CC_StructGlobal *)&D_801BBBF0)->unk4 == 0x5A) || (func_80133A24(0x1F4) != 0)) {

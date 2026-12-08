@@ -12,7 +12,7 @@ typedef struct func_801354CC_Struct {
     func_801354CC_Inner *unk38;
 } func_801354CC_Struct;
 
-s32 func_80133A24(u32, void *);                     /* extern */
+extern s32 func_80133A24();
 
 void func_801354CC(func_801354CC_Struct *arg0, s32 arg1) {
     if (func_80133A24((u32) arg0->unk38->unk14 >> 0x10, arg0) != 0) {

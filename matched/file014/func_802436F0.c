@@ -2,7 +2,7 @@
 
 void func_80243820(struct func_80246478_Obj *arg0, s32 arg1);
 extern u8 D_801BBF7C[];
-extern u8 D_8024A618[];
+extern const u8 D_8024A618[];
 extern struct func_802438E4_Table D_802484DC;
 
 void func_802436F0(struct func_80246478_Obj *arg0, s32 arg1) {

@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern f32 D_801F47D0;
-extern s32 D_801C5414(s32, f32, f32, f32, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void D_801C5414(s32, f32, f32, f32, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_801E482C(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0xC9ECB5) != 0) {

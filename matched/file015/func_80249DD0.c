@@ -7,7 +7,7 @@ typedef struct func_8024AA38_Struct {
 } func_8024AA38_Struct;
 extern func_8024AA38_Struct D_80253088;
 extern u8 D_80253300[];
-extern u8 D_8025902C[];
+extern const u8 D_8025902C[];
 struct func_8024A434_Sub {
     u8 pad[0x40];
     f32 unk40;

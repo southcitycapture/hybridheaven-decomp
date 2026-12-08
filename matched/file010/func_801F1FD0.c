@@ -58,7 +58,7 @@ typedef struct { func_801F1FD0_StructHi *unk0; func_801F1FD0_StructHi *unk4; } f
 typedef struct { u8 pad0[0x24]; s32 unk24; } func_801F1FD0_StructRawObj;
 #undef GG
 #define GG ((func_801F1FD0_StructG *)&D_801BBBF0)
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
+extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 
 void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1) {
     func_801F1FD0_StructS38 *s;

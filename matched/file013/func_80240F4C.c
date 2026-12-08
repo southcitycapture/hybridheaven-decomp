@@ -7,7 +7,7 @@ struct func_80240F4C_Self {
     f32 unk90;
 };
 
-extern void func_80126E88(s32, void *);
+extern s32 func_80126E88();
 
 void func_80240F4C(struct func_80240F4C_Self *arg0, s32 arg1)
 {

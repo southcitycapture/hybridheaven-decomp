@@ -1,4 +1,10 @@
 #include "common.h"
+typedef struct {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} func_802455D8_Sub;
 #define ZPX(a, b) a##b
 #define ZP(a, b) ZPX(a, b)
 #define zD_216 D_80258DA4_unused

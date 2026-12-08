@@ -20,6 +20,7 @@ typedef struct func_80128714_Struct {
 } func_80128714_Struct;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
+extern void func_80005700(void *);
 void func_80128714(func_80128714_Struct *arg0, func_80128714_StructF **arg1) {
     f64 v;
 

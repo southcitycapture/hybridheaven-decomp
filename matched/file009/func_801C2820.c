@@ -14,10 +14,10 @@ struct func_801C2F0C_StructBBBF0 {
 struct func_801C2820_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
 struct func_801C2820_S24 { u8 pad0[0x2C]; struct func_801C2820_S2C *unk2C; };
 struct func_801C2820_S0 { u8 pad0[0x24]; struct func_801C2820_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
-struct func_801C2820_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; s32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
+struct func_801C2820_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; f32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
 extern void func_8012A7F4(void *, s32, s32, s32);
 extern s32 func_8012AE54(void *, s32, s32, s32);
-extern void func_8012AEE0(void *, s32);
+extern void func_8012AEE0(void *, f32);
 struct func_801C2820_S10 { s32 unk0; s32 unk4; s32 unk8; };
 struct func_801C2820_State { s32 done; s32 proximity; s32 saved; };
 extern s32 func_8012CE9C(s32, s32, struct func_801C2820_S10, s32);

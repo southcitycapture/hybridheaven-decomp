@@ -222,7 +222,7 @@ typedef struct func_80133B00_StructGlob {
 } func_80133B00_StructGlob;
 
 #define G ((func_80133B00_StructGlob *)D_801BBBF0)
-extern void func_8001F74C(void);
+extern void func_8001F74C(void *);
 extern void *func_80005F6C(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012636C(s32, s32);
@@ -256,7 +256,7 @@ void func_80133B00(func_80133B00_StructObj *arg0, func_80133B00_StructMid **arg1
     func_80133B00_StructPair sp48;
     func_80133B00_StructPair sp38;
 
-    func_8001F74C();
+    func_8001F74C(arg0);
     sp48 = D_80164F30;
     sp38 = D_80164F40;
     switch (arg0->unk38->unk10 >> 0x18) {

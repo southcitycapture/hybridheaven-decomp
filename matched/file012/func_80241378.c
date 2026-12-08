@@ -1,8 +1,8 @@
 #include "context.h"
 extern u8 D_801BCAE0[];
 extern void func_802415B8(s32, s32);
-extern void func_80241010(void *, void *, void *, u8);
-extern void func_80241054(void *, void *, void *, u8, s32, f32);
+extern void func_80241010(u8 *arg0, u8 *arg1, u8 *arg2, u8 arg3);
+extern void func_80241054(void *, void *, void *, u8, u8, f32);
 struct func_80241378_Struct2 { u8 pad[0x6C]; u8 unk6C; };
 typedef struct func_80241378_Data {
     u8 unk0, unk1, unk2, unk3, unk4;

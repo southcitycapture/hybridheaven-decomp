@@ -2,7 +2,7 @@
 
 extern f32 D_801EB3C0;
 extern f32 D_801EB3C4;
-extern void func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern void func_801CC470(s32, s32, s32, s32, f32);
 
 struct func_801E790C_Vals {
     u8 pad0[4];

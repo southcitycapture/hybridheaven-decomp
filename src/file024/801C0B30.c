@@ -56,88 +56,88 @@ extern u8 D_801CE978[];
 extern u8 D_801CE994[];
 extern u8 D_801CE9B0[];
 extern u8 D_801CE9CC[];
-extern u8 D_801CEAE0[];
-extern u8 D_801CEB18[];
-extern u8 D_801CEB88[];
-extern u8 D_801CEB9C[];
-extern u8 D_801CEBB4[];
-extern u8 D_801CEBC4[];
-extern u8 D_801CEBD4[];
-extern u8 D_801CEBE4[];
-extern u8 D_801CEBF4[];
-extern u8 D_801CEC04[];
-extern u8 D_801CEC14[];
-extern u8 D_801CEC34[];
-extern u8 D_801CEC6C[];
-extern u8 D_801CEC7C[];
-extern u8 D_801CEC8C[];
-extern u8 D_801CEC9C[];
-extern u8 D_801CECAC[];
-extern u8 D_801CECBC[];
-extern u8 D_801CECCC[];
-extern u8 D_801CED10[];
-extern u8 D_801CED20[];
-extern u8 D_801CED2C[];
-extern u8 D_801CED38[];
-extern u8 D_801CED44[];
-extern u8 D_801CED48[];
-extern u8 D_801CED4C[];
-extern u8 D_801CEDA4[];
-extern u8 D_801CEDB8[];
-extern u8 D_801CEDCC[];
-extern u8 D_801CEDE0[];
-extern u8 D_801CEDF4[];
-extern u8 D_801CEE08[];
-extern u8 D_801CEE0C[];
-extern u8 D_801CEE24[];
-extern u8 D_801CEE38[];
-extern u8 D_801CEE44[];
-extern u8 D_801CEE50[];
-extern u8 D_801CEE5C[];
-extern u8 D_801CEE60[];
-extern u8 D_801CEE64[];
-extern u8 D_801CEE68[];
-extern u8 D_801CEE74[];
-extern u8 D_801CEE80[];
-extern u8 D_801CEE8C[];
-extern u8 D_801CEE98[];
-extern u8 D_801CEEA4[];
-extern u8 D_801CEEA8[];
-extern u8 D_801CEEAC[];
-extern u8 D_801CEEEC[];
-extern u8 D_801CEEF8[];
-extern u8 D_801CEF04[];
-extern u8 D_801CEF10[];
-extern u8 D_801CEF1C[];
-extern u8 D_801CEF28[];
-extern u8 D_801CEF34[];
-extern u8 D_801CEF40[];
-extern u8 D_801CEF4C[];
-extern u8 D_801CEF58[];
-extern u8 D_801CEF64[];
-extern u8 D_801CEF70[];
-extern u8 D_801CEF74[];
-extern u8 D_801CEFF0[];
-extern u8 D_801CEFF4[];
-extern u8 D_801CEFF8[];
-extern u8 D_801CF008[];
-extern u8 D_801CF01C[];
-extern u8 D_801CF024[];
-extern u8 D_801CF034[];
-extern u8 D_801CF048[];
-extern u8 D_801CF050[];
-extern u8 D_801CF060[];
-extern u8 D_801CF074[];
-extern u8 D_801CF07C[];
-extern u8 D_801CF084[];
-extern u8 D_801CF110[];
-extern u8 D_801CF120[];
-extern u8 D_801CF130[];
-extern u8 D_801CF140[];
-extern u8 D_801CF150[];
-extern u8 D_801CF160[];
-extern u8 D_801CF170[];
-extern u8 D_801CF190[];
+extern const u8 D_801CEAE0[];
+extern const u8 D_801CEB18[];
+extern const u8 D_801CEB88[];
+extern const u8 D_801CEB9C[];
+extern const u8 D_801CEBB4[];
+extern const u8 D_801CEBC4[];
+extern const u8 D_801CEBD4[];
+extern const u8 D_801CEBE4[];
+extern const u8 D_801CEBF4[];
+extern const u8 D_801CEC04[];
+extern const u8 D_801CEC14[];
+extern const u8 D_801CEC34[];
+extern const u8 D_801CEC6C[];
+extern const u8 D_801CEC7C[];
+extern const u8 D_801CEC8C[];
+extern const u8 D_801CEC9C[];
+extern const u8 D_801CECAC[];
+extern const u8 D_801CECBC[];
+extern const u8 D_801CECCC[];
+extern const u8 D_801CED10[];
+extern const u8 D_801CED20[];
+extern const u8 D_801CED2C[];
+extern const u8 D_801CED38[];
+extern const u8 D_801CED44[];
+extern const u8 D_801CED48[];
+extern const u8 D_801CED4C[];
+extern const u8 D_801CEDA4[];
+extern const u8 D_801CEDB8[];
+extern const u8 D_801CEDCC[];
+extern const u8 D_801CEDE0[];
+extern const u8 D_801CEDF4[];
+extern const u8 D_801CEE08[];
+extern const u8 D_801CEE0C[];
+extern const u8 D_801CEE24[];
+extern const u8 D_801CEE38[];
+extern const u8 D_801CEE44[];
+extern const u8 D_801CEE50[];
+extern const u8 D_801CEE5C[];
+extern const u8 D_801CEE60[];
+extern const u8 D_801CEE64[];
+extern const u8 D_801CEE68[];
+extern const u8 D_801CEE74[];
+extern const u8 D_801CEE80[];
+extern const u8 D_801CEE8C[];
+extern const u8 D_801CEE98[];
+extern const u8 D_801CEEA4[];
+extern const u8 D_801CEEA8[];
+extern const u8 D_801CEEAC[];
+extern const u8 D_801CEEEC[];
+extern const u8 D_801CEEF8[];
+extern const u8 D_801CEF04[];
+extern const u8 D_801CEF10[];
+extern const u8 D_801CEF1C[];
+extern const u8 D_801CEF28[];
+extern const u8 D_801CEF34[];
+extern const u8 D_801CEF40[];
+extern const u8 D_801CEF4C[];
+extern const u8 D_801CEF58[];
+extern const u8 D_801CEF64[];
+extern const u8 D_801CEF70[];
+extern const u8 D_801CEF74[];
+extern const u8 D_801CEFF0[];
+extern const u8 D_801CEFF4[];
+extern const u8 D_801CEFF8[];
+extern const u8 D_801CF008[];
+extern const u8 D_801CF01C[];
+extern const u8 D_801CF024[];
+extern const u8 D_801CF034[];
+extern const u8 D_801CF048[];
+extern const u8 D_801CF050[];
+extern const u8 D_801CF060[];
+extern const u8 D_801CF074[];
+extern const u8 D_801CF07C[];
+extern const u8 D_801CF084[];
+extern const u8 D_801CF110[];
+extern const u8 D_801CF120[];
+extern const u8 D_801CF130[];
+extern const u8 D_801CF140[];
+extern const u8 D_801CF150[];
+extern const u8 D_801CF160[];
+extern const u8 D_801CF170[];
+extern const u8 D_801CF190[];
 extern u8 func_8013E850();
 #define func_801C1624 func_801C1624__decl
 extern u8 func_801C1624[];
@@ -585,6 +585,10 @@ u16 func_801C1340(void) {
     return *(u16 *)(D_80089474 + 0xC);
 }
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEAE0. */
+const u8 D_801CEAE0[0x38] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/titlescreen.c";
+
 #define func_801C1508 func_801C1508__func_801C134C
 
 extern void func_801C1508();
@@ -679,6 +683,10 @@ void func_801C134C(void *arg0, s32 arg1) {
 #undef func_801C134C_Struct
 #undef func_801C1508
 #undef func_801C3C14_Struct
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEAE0. */
+const u8 D_801CEB18[0x38] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/titlescreen.c";
+
 #define func_801C1508 func_801C1508__func_801C134C
 #undef func_801C1508
 
@@ -924,6 +932,10 @@ void func_801C1764(func_801C1764_Struct *arg0, s32 arg1) {
 #undef func_801C17C8
 #undef func_801C1A30
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEB88[0x14] =
+    "PRESS START BUTTON\000";
+
 #define func_801C184C func_801C184C__func_801C17C8
 #define func_801C1A30 func_801C1A30__func_801C17C8
 
@@ -951,6 +963,10 @@ void func_801C17C8(func_801C17C8_Struct *arg0, s32 arg1) {
 }
 #undef func_801C184C
 #undef func_801C1A30
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEB9C[0x18] =
+    "%fPRESS START BUTTON\000\000\000";
 
 #define func_800058DC func_800058DC__func_801C184C
 #define func_801C1334 func_801C1334__func_801C184C
@@ -993,6 +1009,35 @@ void func_801C184C(struct func_801C184C_Struct *arg0, s32 arg1) {
 #undef func_801C5A00
 
 
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEBB4[0x10] =
+    "\241\374           \000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEBC4[0x10] =
+    " NEW GAME   \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEBD4[0x10] =
+    " CONTINUE   \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEBE4[0x10] =
+    " BATTLE MODE\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEBF4[0x10] =
+    " SOUND      \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEC04[0x10] =
+    " RESOLUTION \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEC14[0x20] =
+    "%p RESOLUTION \000\000"
+    " DEBUG MODE \000\000\000";
 
 typedef struct func_801C18FC_Struct {
     u8 pad[0x3C];
@@ -1054,6 +1099,10 @@ void func_801C1A30(s32 arg0, s32 arg1) {
 #undef func_801C33C8
 
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEC34[0x38] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/titlescreen.c";
+
 void func_801C1A98(s32 arg0, s32 arg1) {
     if (D_801CC8CC == 2) {
         func_8011AAF4(D_801CEC34, 0x280, arg0, 0, 1, 3.0f, 0.0f, 120.0f, -22.0f, 3.0f, 0.0f, 42.5f, 0.0f, 0.0f, 30.0f, -1, -1);
@@ -1086,6 +1135,35 @@ void func_801C1BDC(s32 arg0, s32 arg1) {
     D_801CC8D0 = 0;
     func_800058DC(arg0, &func_801C1C44);
 }
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEC6C[0x10] =
+    "\241\374           \000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEC7C[0x10] =
+    " NEW GAME   \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEC8C[0x10] =
+    " CONTINUE   \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEC9C[0x10] =
+    " BATTLE MODE\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CECAC[0x10] =
+    " SOUND      \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CECBC[0x10] =
+    " RESOLUTION \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CECCC[0x20] =
+    "%p RESOLUTION \000\000"
+    " DEBUG MODE \000\000\000";
 
 #define func_801C1D7C func_801C1D7C__func_801C1C44
 extern s16 D_801CC8D0;
@@ -1154,9 +1232,9 @@ extern void func_801C5A00(void);
 
 extern u8 D_801BBD54;
 extern u16 D_800892B0[];
-extern u8 D_801CED0C[];
-extern u8 D_801CECFC[];
-extern u8 D_801CECEC[];
+extern const u8 D_801CED0C[];
+extern const u8 D_801CECFC[];
+extern const u8 D_801CECEC[];
 
 
 typedef struct func_801C1DB8_Struct {
@@ -2117,6 +2195,46 @@ void func_801C3934(s32 arg0, s32 arg1) {
 
 
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CECEC[0x10] =
+    "U1031816036322\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CECFC[0x10] =
+    "\241\374           \000\000";
+
+/* Readonly diagnostics, formerly D_801CED0C.s. */
+const u8 D_801CED0C[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CED10[0x10] =
+    "\241\374          \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CED20[0xC] =
+    " GAME START";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CED2C[0xC] =
+    " DIFFICULTY";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CED38[0xC] =
+    " EXIT      ";
+
+/* Readonly diagnostics, formerly D_801CED44.s. */
+const u8 D_801CED44[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CED48.s. */
+const u8 D_801CED48[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CED4C.s. */
+const u8 D_801CED4C[0x4] =
+    "\000\000\000";
+
 void func_801C3940(s32 arg0, s32 arg1) {
     D_801CC8C8 = 0;
     func_8001B204(0, 0x7D0, (s16) ((D_801CC8C8 * 0xA) + 0x8A), D_801CED10);
@@ -2129,13 +2247,18 @@ void func_801C3940(s32 arg0, s32 arg1) {
     func_800058DC(arg0, func_801C3A40);
 }
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CED50[0x48] =
+    "\241\374          \000\000\000\000"
+    "\241\364\241\364\241\364\241\364\241\364\241\364\241\364\241\364\241\364\241\364\241\364new game \244\312\244\316\244\307\275\351\264\374\262\275\244\267\244\336\244\271\241\243\241\364\n\000";
+
 #define D_801C56B8 D_801C56B8__func_801C3A40
 #define D_801CED50 D_801CED50__func_801C3A40
 #define func_801C3BA4 func_801C3BA4__func_801C3A40
 #define func_801C4C7C func_801C4C7C__func_801C3A40
 #define func_801C56B8 func_801C56B8__func_801C3A40
 
-extern u8 D_801CED50[];
+extern const u8 D_801CED50[];
 extern u8 D_801C56B8[];
 void func_801C3BA4();
 void func_801C4C7C();
@@ -2341,6 +2464,10 @@ void func_801C3E24(s32 arg0, func_801C3E24_S2 **arg1) {
 
 #undef func_801C3F48
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CED98[0xC] =
+    "%m%aAREA %d";
+
 #define D_801CCAE0 D_801CCAE0__func_801C3F48
 #define D_801CED98 D_801CED98__func_801C3F48
 #define func_800058DC func_800058DC__func_801C3F48
@@ -2369,7 +2496,7 @@ typedef struct func_801C3F48_StructArg {
     u16 timer;
 } func_801C3F48_StructArg;
 extern func_801C3F48_StructTable D_801CCAE0;
-extern u8 D_801CED98[];
+extern const u8 D_801CED98[];
 
 #undef D_801CCAE0
 #undef D_801CED98
@@ -2409,7 +2536,7 @@ typedef struct func_801C3F48_StructArg {
     u16 timer;
 } func_801C3F48_StructArg;
 extern func_801C3F48_StructTable D_801CCAE0;
-extern u8 D_801CED98[];
+extern const u8 D_801CED98[];
 
 void func_801C3F48(func_801C3F48_StructArg *arg0, func_801C3F48_StructObj **arg1) {
     u16 alpha;
@@ -2499,6 +2626,34 @@ void func_801C40EC(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEDA4[0x14] =
+    "\241\374               \000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEDB8[0x14] =
+    " VS MODE        \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEDCC[0x14] =
+    " CREATURE BATTLE\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEDE0[0x14] =
+    " DATA EDIT      \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEDF4[0x14] =
+    " EXIT           \000\000\000";
+
+/* Readonly diagnostics, formerly D_801CEE08.s. */
+const u8 D_801CEE08[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CEE0C.s. */
+const u8 D_801CEE0C[0x4] =
+    "\000\000\000";
+
 #define func_800058DC func_800058DC__func_801C40F8
 extern void func_800058DC(s32, void *);
 
@@ -2517,6 +2672,10 @@ void func_801C40F8(s32 arg0, s32 arg1) {
 }
 #undef func_800058DC
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE10[0x14] =
+    "\241\374               \000\000";
+
 #define D_801C56B8 D_801C56B8__func_801C4200
 #define D_801CEE10 D_801CEE10__func_801C4200
 #define func_801C43B0 func_801C43B0__func_801C4200
@@ -2524,7 +2683,7 @@ void func_801C40F8(s32 arg0, s32 arg1) {
 #define func_801C47D0 func_801C47D0__func_801C4200
 #define func_801C56B8 func_801C56B8__func_801C4200
 
-extern u8 D_801CEE10[];
+extern const u8 D_801CEE10[];
 extern u8 D_801C56B8[];
 void func_801C43B0();
 void func_801C43BC();
@@ -2592,6 +2751,34 @@ void func_801C43B0(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE24[0x14] =
+    "%mCREATURE BATTLE\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE38[0xC] =
+    "\241\374         ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE44[0xC] =
+    " 5 MATCHES\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE50[0xC] =
+    " SURVIVAL \000";
+
+/* Readonly diagnostics, formerly D_801CEE5C.s. */
+const u8 D_801CEE5C[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CEE60.s. */
+const u8 D_801CEE60[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CEE64.s. */
+const u8 D_801CEE64[0x4] =
+    "\000\000\000";
+
 #define func_800058DC func_800058DC__func_801C43BC
 #define func_801C44C4 func_801C44C4__func_801C43BC
 
@@ -2611,6 +2798,10 @@ void func_801C43BC(s32 arg0, s32 arg1) {
 }
 #undef func_800058DC
 #undef func_801C44C4
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE68[0xC] =
+    "\241\374         ";
 
 #define func_801C45C8 func_801C45C8__func_801C44C4
 #define func_801C56B8 func_801C56B8__func_801C44C4
@@ -2792,6 +2983,34 @@ void func_801C4954(s32 arg0, s32 arg1) {
 
 
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE74[0xC] =
+    "\241\374        \000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE80[0xC] =
+    "%p STEREO  ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE8C[0xC] =
+    "%p MONAURAL";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEE98[0xC] =
+    " EXIT    \000\000";
+
+/* Readonly diagnostics, formerly D_801CEEA4.s. */
+const u8 D_801CEEA4[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CEEA8.s. */
+const u8 D_801CEEA8[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CEEAC.s. */
+const u8 D_801CEEAC[0x4] =
+    "\000\000\000";
+
 void func_801C4960(s32 arg0, s32 arg1) {
     s32 var_v0;
     s32 var_v1;
@@ -2815,6 +3034,26 @@ void func_801C4960(s32 arg0, s32 arg1) {
     func_800058DC(arg0, func_801C4AA8);
 }
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEEB0[0xC] =
+    "\241\374        \000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEEBC[0xC] =
+    "%p STEREO  ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEEC8[0xC] =
+    "%p MONAURAL";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEED4[0xC] =
+    "%p STEREO  ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEEE0[0xC] =
+    "%p MONAURAL";
+
 #define D_801C56B8 D_801C56B8__func_801C4AA8
 #define D_801CEEB0 D_801CEEB0__func_801C4AA8
 #define D_801CEEBC D_801CEEBC__func_801C4AA8
@@ -2830,11 +3069,11 @@ struct func_801C56B8_Struct {
 };
 extern void func_801C56B8(struct func_801C56B8_Struct *arg0, s32 arg1);
 
-extern u8 D_801CEEB0[];
-extern u8 D_801CEEBC[];
-extern u8 D_801CEEC8[];
-extern u8 D_801CEED4[];
-extern u8 D_801CEEE0[];
+extern const u8 D_801CEEB0[];
+extern const u8 D_801CEEBC[];
+extern const u8 D_801CEEC8[];
+extern const u8 D_801CEED4[];
+extern const u8 D_801CEEE0[];
 
 void func_801C4AA8(s32 arg0, s32 arg1) {
     if (func_801C1340() & 0x800) {
@@ -2889,6 +3128,58 @@ end:
 
 
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEEEC[0xC] =
+    "%p ULTIMATE";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEEF8[0xC] =
+    "%p HARD    ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF04[0xC] =
+    "%p NORMAL  ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF10[0xC] =
+    "%p ULTIMATE";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF1C[0xC] =
+    "%p HARD    ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF28[0xC] =
+    "%p NORMAL  ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF34[0xC] =
+    "%p ULTIMATE";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF40[0xC] =
+    "%p HARD    ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF4C[0xC] =
+    "%p NORMAL  ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF58[0xC] =
+    "\241\374        \000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF64[0xC] =
+    " EXIT    \000\000";
+
+/* Readonly diagnostics, formerly D_801CEF70.s. */
+const u8 D_801CEF70[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CEF74.s. */
+const u8 D_801CEF74[0x4] =
+    "\000\000\000";
+
 void func_801C4C7C(s32 arg0, s32 arg1) {
     if (D_801BBC0D != 0) {
         if (D_801BBC0D != 1) {
@@ -2917,6 +3208,46 @@ void func_801C4C7C(s32 arg0, s32 arg1) {
     func_800058DC(arg0, func_801C4E90);
 }
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF78[0xC] =
+    "\241\374        \000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF84[0xC] =
+    "%p ULTIMATE";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF90[0xC] =
+    "%p HARD    ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEF9C[0xC] =
+    "%p NORMAL  ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEFA8[0xC] =
+    "%p ULTIMATE";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEFB4[0xC] =
+    "%p HARD    ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEFC0[0xC] =
+    "%p NORMAL  ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEFCC[0xC] =
+    "%p ULTIMATE";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEFD8[0xC] =
+    "%p HARD    ";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEFE4[0xC] =
+    "%p NORMAL  ";
+
 #define D_801C3940 D_801C3940__func_801C4E90
 #define D_801CEF78 D_801CEF78__func_801C4E90
 #define D_801CEF84 D_801CEF84__func_801C4E90
@@ -2929,16 +3260,16 @@ void func_801C4C7C(s32 arg0, s32 arg1) {
 #define D_801CEFD8 D_801CEFD8__func_801C4E90
 #define D_801CEFE4 D_801CEFE4__func_801C4E90
 
-extern u8 D_801CEF78[];
-extern u8 D_801CEF84[];
-extern u8 D_801CEF90[];
-extern u8 D_801CEF9C[];
-extern u8 D_801CEFA8[];
-extern u8 D_801CEFB4[];
-extern u8 D_801CEFC0[];
-extern u8 D_801CEFCC[];
-extern u8 D_801CEFD8[];
-extern u8 D_801CEFE4[];
+extern const u8 D_801CEF78[];
+extern const u8 D_801CEF84[];
+extern const u8 D_801CEF90[];
+extern const u8 D_801CEF9C[];
+extern const u8 D_801CEFA8[];
+extern const u8 D_801CEFB4[];
+extern const u8 D_801CEFC0[];
+extern const u8 D_801CEFCC[];
+extern const u8 D_801CEFD8[];
+extern const u8 D_801CEFE4[];
 extern u8 D_801C3940[];
 
 void func_801C4E90(s32 arg0, s32 arg1) {
@@ -3004,6 +3335,58 @@ end:
 
 
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CEFF0[0x4] =
+    "\241\374\000";
+
+/* Readonly diagnostics, formerly D_801CEFF4.s. */
+const u8 D_801CEFF4[0x4] =
+    "\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CEFF8.s. */
+const u8 D_801CEFF8[0x10] =
+    "%pHIGH NORMAL\000\000";
+
+/* Readonly diagnostics, formerly D_801CF008.s. */
+const u8 D_801CF008[0x14] =
+    "%pHIGH LETTER\241\270BOX\000";
+
+/* Readonly diagnostics, formerly D_801CF01C.s. */
+const u8 D_801CF01C[0x8] =
+    "%pLOW\000\000";
+
+/* Readonly diagnostics, formerly D_801CF024.s. */
+const u8 D_801CF024[0x10] =
+    "%pHIGH NORMAL\000\000";
+
+/* Readonly diagnostics, formerly D_801CF034.s. */
+const u8 D_801CF034[0x14] =
+    "%pHIGH LETTER\241\270BOX\000";
+
+/* Readonly diagnostics, formerly D_801CF048.s. */
+const u8 D_801CF048[0x8] =
+    "%pLOW\000\000";
+
+/* Readonly diagnostics, formerly D_801CF050.s. */
+const u8 D_801CF050[0x10] =
+    "%pHIGH NORMAL\000\000";
+
+/* Readonly diagnostics, formerly D_801CF060.s. */
+const u8 D_801CF060[0x14] =
+    "%pHIGH LETTER\241\270BOX\000";
+
+/* Readonly diagnostics, formerly D_801CF074.s. */
+const u8 D_801CF074[0x8] =
+    "%pLOW\000\000";
+
+/* Readonly diagnostics, formerly D_801CF07C.s. */
+const u8 D_801CF07C[0x8] =
+    "EXIT\000\000\000";
+
+/* Readonly diagnostics, formerly D_801CF084.s. */
+const u8 D_801CF084[0x4] =
+    "\000\000\000";
+
 void func_801C5108(s32 arg0, s32 arg1) {
     D_801CC8C8 = 0;
     if (func_801302CC() != 0) {
@@ -3043,6 +3426,46 @@ done:
     func_800058DC(arg0, func_801C5378);
 }
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF088[0x4] =
+    "\241\374\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF08C[0x10] =
+    "%pHIGH NORMAL\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF09C[0x14] =
+    "%pHIGH LETTER\241\270BOX\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF0B0[0x8] =
+    "%pLOW\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF0B8[0x10] =
+    "%pHIGH NORMAL\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF0C8[0x14] =
+    "%pHIGH LETTER\241\270BOX\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF0DC[0x8] =
+    "%pLOW\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF0E4[0x10] =
+    "%pHIGH NORMAL\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF0F4[0x14] =
+    "%pHIGH LETTER\241\270BOX\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF108[0x8] =
+    "%pLOW\000\000";
+
 #define D_80037750 D_80037750__func_801C5378
 #define D_801CF088 D_801CF088__func_801C5378
 #define D_801CF08C D_801CF08C__func_801C5378
@@ -3067,16 +3490,16 @@ extern void func_801C56B8(struct func_801C56B8_Struct *arg0, s32 arg1);
 extern void func_80130254(s32);
 extern s32 func_80130264(void);
 extern s16 D_80037750;
-extern u8 D_801CF088[];
-extern u8 D_801CF08C[];
-extern u8 D_801CF09C[];
-extern u8 D_801CF0B0[];
-extern u8 D_801CF0B8[];
-extern u8 D_801CF0C8[];
-extern u8 D_801CF0DC[];
-extern u8 D_801CF0E4[];
-extern u8 D_801CF0F4[];
-extern u8 D_801CF108[];
+extern const u8 D_801CF088[];
+extern const u8 D_801CF08C[];
+extern const u8 D_801CF09C[];
+extern const u8 D_801CF0B0[];
+extern const u8 D_801CF0B8[];
+extern const u8 D_801CF0C8[];
+extern const u8 D_801CF0DC[];
+extern const u8 D_801CF0E4[];
+extern const u8 D_801CF0F4[];
+extern const u8 D_801CF108[];
 void func_801C56AC(s32 arg0, s32 arg1);
 
 void func_801C5378(s32 arg0, s32 arg1) {
@@ -3174,6 +3597,35 @@ void func_801C56AC(s32 arg0, s32 arg1) {
 
 
 
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF110[0x10] =
+    "\241\374           \000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF120[0x10] =
+    " NEW GAME   \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF130[0x10] =
+    " CONTINUE   \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF140[0x10] =
+    " BATTLE MODE\000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF150[0x10] =
+    " SOUND      \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF160[0x10] =
+    " RESOLUTION \000\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF170[0x20] =
+    "%p RESOLUTION \000\000"
+    " DEBUG MODE \000\000\000";
+
 void func_801C56B8(struct func_801C56B8_Struct *arg0, s32 arg1) {
     arg0->unk3C = 0x384;
     func_8001B204(0, 0x7D0, (s16) ((D_801CC8C4 * 0xA) + 0x76), D_801CF110);
@@ -3202,6 +3654,14 @@ void func_801C57D8(s32 arg0, s32 arg1) {
 }
 #undef func_801C11BC
 #undef func_801C5824
+
+/* Readonly diagnostics, formerly frozen rodata_801C0B30_801CEB88. */
+const u8 D_801CF190[0xD0] =
+    "/hdisk1/u/nu64/rz011_usa/main/game/source/titlescreen.c\000"
+    "\241\343\241\343\245\353\241\274\245\327\245\307\245\342\244\313\260\334\271\324\241\344\241\344\n\000\000\000"
+    "\241\343\245\353\241\274\245\327\245\307\245\342\245\253\245\246\245\363\245\310\244\254\264\373\304\352\303\315\244\362\261\333\244\250\244\336\244\267\244\277\244\316\244\307\275\351\264\374\262\275\244\267\244\336\244\271\241\344\n\000"
+    "[\245\353\241\274\245\327\245\307\245\342\245\253\245\246\245\363\245\310 : %d]\n\000\000"
+    "[\301\375\262\303\270\345\245\353\241\274\245\327\245\307\245\342\245\253\245\246\245\363\245\310 : %d]\n\000\000\000";
 
 #define func_801C5910 func_801C5910__func_801C5824
 void func_801C5910(s32 arg0, s32 arg1);
@@ -3325,7 +3785,6 @@ void func_801C5A00(void) {
 #undef func_801C5A00_StructState
 
 
-/* Original readonly objects; named loads retain their original addresses. */
 
 /* Readonly constants retained after the last ASM donor became C. */
 
@@ -3339,128 +3798,6 @@ void func_801C5A00(void) {
 /* hh-owned-pool func_801C3090 801CF294 801CF298 */
 
 
-static const unsigned char rodata_801C0B30_801CEAE0[] = {
-    0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72,
-    0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61,
-    0x6D, 0x65, 0x2F, 0x73, 0x6F, 0x75, 0x72, 0x63, 0x65, 0x2F, 0x74, 0x69, 0x74, 0x6C, 0x65, 0x73,
-    0x63, 0x72, 0x65, 0x65, 0x6E, 0x2E, 0x63, 0x00, 0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F,
-    0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72, 0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61,
-    0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61, 0x6D, 0x65, 0x2F, 0x73, 0x6F, 0x75, 0x72, 0x63,
-    0x65, 0x2F, 0x74, 0x69, 0x74, 0x6C, 0x65, 0x73, 0x63, 0x72, 0x65, 0x65, 0x6E, 0x2E, 0x63, 0x00,
-};
-static const unsigned char rodata_801C0B30_801CEB88[] = {
-    0x50, 0x52, 0x45, 0x53, 0x53, 0x20, 0x53, 0x54, 0x41, 0x52, 0x54, 0x20, 0x42, 0x55, 0x54, 0x54,
-    0x4F, 0x4E, 0x00, 0x00, 0x25, 0x66, 0x50, 0x52, 0x45, 0x53, 0x53, 0x20, 0x53, 0x54, 0x41, 0x52,
-    0x54, 0x20, 0x42, 0x55, 0x54, 0x54, 0x4F, 0x4E, 0x00, 0x00, 0x00, 0x00, 0xA1, 0xFC, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x20, 0x4E, 0x45, 0x57,
-    0x20, 0x47, 0x41, 0x4D, 0x45, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x20, 0x43, 0x4F, 0x4E,
-    0x54, 0x49, 0x4E, 0x55, 0x45, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x20, 0x42, 0x41, 0x54,
-    0x54, 0x4C, 0x45, 0x20, 0x4D, 0x4F, 0x44, 0x45, 0x00, 0x00, 0x00, 0x00, 0x20, 0x53, 0x4F, 0x55,
-    0x4E, 0x44, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x20, 0x52, 0x45, 0x53,
-    0x4F, 0x4C, 0x55, 0x54, 0x49, 0x4F, 0x4E, 0x20, 0x00, 0x00, 0x00, 0x00, 0x25, 0x70, 0x20, 0x52,
-    0x45, 0x53, 0x4F, 0x4C, 0x55, 0x54, 0x49, 0x4F, 0x4E, 0x20, 0x00, 0x00, 0x20, 0x44, 0x45, 0x42,
-    0x55, 0x47, 0x20, 0x4D, 0x4F, 0x44, 0x45, 0x20, 0x00, 0x00, 0x00, 0x00, 0x2F, 0x68, 0x64, 0x69,
-    0x73, 0x6B, 0x31, 0x2F, 0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72, 0x7A, 0x30, 0x31, 0x31,
-    0x5F, 0x75, 0x73, 0x61, 0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61, 0x6D, 0x65, 0x2F, 0x73,
-    0x6F, 0x75, 0x72, 0x63, 0x65, 0x2F, 0x74, 0x69, 0x74, 0x6C, 0x65, 0x73, 0x63, 0x72, 0x65, 0x65,
-    0x6E, 0x2E, 0x63, 0x00, 0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0x00, 0x00, 0x00, 0x20, 0x4E, 0x45, 0x57, 0x20, 0x47, 0x41, 0x4D, 0x45, 0x20, 0x20, 0x20,
-    0x00, 0x00, 0x00, 0x00, 0x20, 0x43, 0x4F, 0x4E, 0x54, 0x49, 0x4E, 0x55, 0x45, 0x20, 0x20, 0x20,
-    0x00, 0x00, 0x00, 0x00, 0x20, 0x42, 0x41, 0x54, 0x54, 0x4C, 0x45, 0x20, 0x4D, 0x4F, 0x44, 0x45,
-    0x00, 0x00, 0x00, 0x00, 0x20, 0x53, 0x4F, 0x55, 0x4E, 0x44, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x00, 0x00, 0x00, 0x00, 0x20, 0x52, 0x45, 0x53, 0x4F, 0x4C, 0x55, 0x54, 0x49, 0x4F, 0x4E, 0x20,
-    0x00, 0x00, 0x00, 0x00, 0x25, 0x70, 0x20, 0x52, 0x45, 0x53, 0x4F, 0x4C, 0x55, 0x54, 0x49, 0x4F,
-    0x4E, 0x20, 0x00, 0x00, 0x20, 0x44, 0x45, 0x42, 0x55, 0x47, 0x20, 0x4D, 0x4F, 0x44, 0x45, 0x20,
-    0x00, 0x00, 0x00, 0x00, 0x55, 0x31, 0x30, 0x33, 0x31, 0x38, 0x31, 0x36, 0x30, 0x33, 0x36, 0x33,
-    0x32, 0x32, 0x00, 0x00, 0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x20, 0x47, 0x41, 0x4D, 0x45, 0x20, 0x53, 0x54,
-    0x41, 0x52, 0x54, 0x00, 0x20, 0x44, 0x49, 0x46, 0x46, 0x49, 0x43, 0x55, 0x4C, 0x54, 0x59, 0x00,
-    0x20, 0x45, 0x58, 0x49, 0x54, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0xA1, 0xF4, 0xA1, 0xF4, 0xA1, 0xF4, 0xA1, 0xF4,
-    0xA1, 0xF4, 0xA1, 0xF4, 0xA1, 0xF4, 0xA1, 0xF4, 0xA1, 0xF4, 0xA1, 0xF4, 0xA1, 0xF4, 0x6E, 0x65,
-    0x77, 0x20, 0x67, 0x61, 0x6D, 0x65, 0x20, 0xA4, 0xCA, 0xA4, 0xCE, 0xA4, 0xC7, 0xBD, 0xE9, 0xB4,
-    0xFC, 0xB2, 0xBD, 0xA4, 0xB7, 0xA4, 0xDE, 0xA4, 0xB9, 0xA1, 0xA3, 0xA1, 0xF4, 0x0A, 0x00, 0x00,
-    0x25, 0x6D, 0x25, 0x61, 0x41, 0x52, 0x45, 0x41, 0x20, 0x25, 0x64, 0x00, 0xA1, 0xFC, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00,
-    0x20, 0x56, 0x53, 0x20, 0x4D, 0x4F, 0x44, 0x45, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x00, 0x00, 0x00, 0x00, 0x20, 0x43, 0x52, 0x45, 0x41, 0x54, 0x55, 0x52, 0x45, 0x20, 0x42, 0x41,
-    0x54, 0x54, 0x4C, 0x45, 0x00, 0x00, 0x00, 0x00, 0x20, 0x44, 0x41, 0x54, 0x41, 0x20, 0x45, 0x44,
-    0x49, 0x54, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x20, 0x45, 0x58, 0x49,
-    0x54, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x25, 0x6D, 0x43, 0x52,
-    0x45, 0x41, 0x54, 0x55, 0x52, 0x45, 0x20, 0x42, 0x41, 0x54, 0x54, 0x4C, 0x45, 0x00, 0x00, 0x00,
-    0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x20, 0x35, 0x20, 0x4D,
-    0x41, 0x54, 0x43, 0x48, 0x45, 0x53, 0x00, 0x00, 0x20, 0x53, 0x55, 0x52, 0x56, 0x49, 0x56, 0x41,
-    0x4C, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0xA1, 0xFC, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x25, 0x70, 0x20, 0x53, 0x54, 0x45, 0x52, 0x45,
-    0x4F, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x4D, 0x4F, 0x4E, 0x41, 0x55, 0x52, 0x41, 0x4C, 0x00,
-    0x20, 0x45, 0x58, 0x49, 0x54, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0x20, 0x00, 0x00, 0x25, 0x70, 0x20, 0x53, 0x54, 0x45, 0x52, 0x45, 0x4F, 0x20, 0x20, 0x00,
-    0x25, 0x70, 0x20, 0x4D, 0x4F, 0x4E, 0x41, 0x55, 0x52, 0x41, 0x4C, 0x00, 0x25, 0x70, 0x20, 0x53,
-    0x54, 0x45, 0x52, 0x45, 0x4F, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x4D, 0x4F, 0x4E, 0x41, 0x55,
-    0x52, 0x41, 0x4C, 0x00, 0x25, 0x70, 0x20, 0x55, 0x4C, 0x54, 0x49, 0x4D, 0x41, 0x54, 0x45, 0x00,
-    0x25, 0x70, 0x20, 0x48, 0x41, 0x52, 0x44, 0x20, 0x20, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x4E,
-    0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x55, 0x4C, 0x54, 0x49, 0x4D,
-    0x41, 0x54, 0x45, 0x00, 0x25, 0x70, 0x20, 0x48, 0x41, 0x52, 0x44, 0x20, 0x20, 0x20, 0x20, 0x00,
-    0x25, 0x70, 0x20, 0x4E, 0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x55,
-    0x4C, 0x54, 0x49, 0x4D, 0x41, 0x54, 0x45, 0x00, 0x25, 0x70, 0x20, 0x48, 0x41, 0x52, 0x44, 0x20,
-    0x20, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x4E, 0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x20, 0x20, 0x00,
-    0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x20, 0x45, 0x58, 0x49,
-    0x54, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x25, 0x70, 0x20, 0x55,
-    0x4C, 0x54, 0x49, 0x4D, 0x41, 0x54, 0x45, 0x00, 0x25, 0x70, 0x20, 0x48, 0x41, 0x52, 0x44, 0x20,
-    0x20, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x4E, 0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x20, 0x20, 0x00,
-    0x25, 0x70, 0x20, 0x55, 0x4C, 0x54, 0x49, 0x4D, 0x41, 0x54, 0x45, 0x00, 0x25, 0x70, 0x20, 0x48,
-    0x41, 0x52, 0x44, 0x20, 0x20, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x4E, 0x4F, 0x52, 0x4D, 0x41,
-    0x4C, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x55, 0x4C, 0x54, 0x49, 0x4D, 0x41, 0x54, 0x45, 0x00,
-    0x25, 0x70, 0x20, 0x48, 0x41, 0x52, 0x44, 0x20, 0x20, 0x20, 0x20, 0x00, 0x25, 0x70, 0x20, 0x4E,
-    0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x20, 0x20, 0x00, 0xA1, 0xFC, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x25, 0x70, 0x48, 0x49, 0x47, 0x48, 0x20, 0x4E, 0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x00, 0x00, 0x00,
-    0x25, 0x70, 0x48, 0x49, 0x47, 0x48, 0x20, 0x4C, 0x45, 0x54, 0x54, 0x45, 0x52, 0xA1, 0xB8, 0x42,
-    0x4F, 0x58, 0x00, 0x00, 0x25, 0x70, 0x4C, 0x4F, 0x57, 0x00, 0x00, 0x00, 0x25, 0x70, 0x48, 0x49,
-    0x47, 0x48, 0x20, 0x4E, 0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x00, 0x00, 0x00, 0x25, 0x70, 0x48, 0x49,
-    0x47, 0x48, 0x20, 0x4C, 0x45, 0x54, 0x54, 0x45, 0x52, 0xA1, 0xB8, 0x42, 0x4F, 0x58, 0x00, 0x00,
-    0x25, 0x70, 0x4C, 0x4F, 0x57, 0x00, 0x00, 0x00, 0x25, 0x70, 0x48, 0x49, 0x47, 0x48, 0x20, 0x4E,
-    0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x00, 0x00, 0x00, 0x25, 0x70, 0x48, 0x49, 0x47, 0x48, 0x20, 0x4C,
-    0x45, 0x54, 0x54, 0x45, 0x52, 0xA1, 0xB8, 0x42, 0x4F, 0x58, 0x00, 0x00, 0x25, 0x70, 0x4C, 0x4F,
-    0x57, 0x00, 0x00, 0x00, 0x45, 0x58, 0x49, 0x54, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0xA1, 0xFC, 0x00, 0x00, 0x25, 0x70, 0x48, 0x49, 0x47, 0x48, 0x20, 0x4E, 0x4F, 0x52, 0x4D, 0x41,
-    0x4C, 0x00, 0x00, 0x00, 0x25, 0x70, 0x48, 0x49, 0x47, 0x48, 0x20, 0x4C, 0x45, 0x54, 0x54, 0x45,
-    0x52, 0xA1, 0xB8, 0x42, 0x4F, 0x58, 0x00, 0x00, 0x25, 0x70, 0x4C, 0x4F, 0x57, 0x00, 0x00, 0x00,
-    0x25, 0x70, 0x48, 0x49, 0x47, 0x48, 0x20, 0x4E, 0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x00, 0x00, 0x00,
-    0x25, 0x70, 0x48, 0x49, 0x47, 0x48, 0x20, 0x4C, 0x45, 0x54, 0x54, 0x45, 0x52, 0xA1, 0xB8, 0x42,
-    0x4F, 0x58, 0x00, 0x00, 0x25, 0x70, 0x4C, 0x4F, 0x57, 0x00, 0x00, 0x00, 0x25, 0x70, 0x48, 0x49,
-    0x47, 0x48, 0x20, 0x4E, 0x4F, 0x52, 0x4D, 0x41, 0x4C, 0x00, 0x00, 0x00, 0x25, 0x70, 0x48, 0x49,
-    0x47, 0x48, 0x20, 0x4C, 0x45, 0x54, 0x54, 0x45, 0x52, 0xA1, 0xB8, 0x42, 0x4F, 0x58, 0x00, 0x00,
-    0x25, 0x70, 0x4C, 0x4F, 0x57, 0x00, 0x00, 0x00, 0xA1, 0xFC, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x20, 0x4E, 0x45, 0x57, 0x20, 0x47, 0x41, 0x4D,
-    0x45, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x20, 0x43, 0x4F, 0x4E, 0x54, 0x49, 0x4E, 0x55,
-    0x45, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x20, 0x42, 0x41, 0x54, 0x54, 0x4C, 0x45, 0x20,
-    0x4D, 0x4F, 0x44, 0x45, 0x00, 0x00, 0x00, 0x00, 0x20, 0x53, 0x4F, 0x55, 0x4E, 0x44, 0x20, 0x20,
-    0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00, 0x20, 0x52, 0x45, 0x53, 0x4F, 0x4C, 0x55, 0x54,
-    0x49, 0x4F, 0x4E, 0x20, 0x00, 0x00, 0x00, 0x00, 0x25, 0x70, 0x20, 0x52, 0x45, 0x53, 0x4F, 0x4C,
-    0x55, 0x54, 0x49, 0x4F, 0x4E, 0x20, 0x00, 0x00, 0x20, 0x44, 0x45, 0x42, 0x55, 0x47, 0x20, 0x4D,
-    0x4F, 0x44, 0x45, 0x20, 0x00, 0x00, 0x00, 0x00, 0x2F, 0x68, 0x64, 0x69, 0x73, 0x6B, 0x31, 0x2F,
-    0x75, 0x2F, 0x6E, 0x75, 0x36, 0x34, 0x2F, 0x72, 0x7A, 0x30, 0x31, 0x31, 0x5F, 0x75, 0x73, 0x61,
-    0x2F, 0x6D, 0x61, 0x69, 0x6E, 0x2F, 0x67, 0x61, 0x6D, 0x65, 0x2F, 0x73, 0x6F, 0x75, 0x72, 0x63,
-    0x65, 0x2F, 0x74, 0x69, 0x74, 0x6C, 0x65, 0x73, 0x63, 0x72, 0x65, 0x65, 0x6E, 0x2E, 0x63, 0x00,
-    0xA1, 0xE3, 0xA1, 0xE3, 0xA5, 0xEB, 0xA1, 0xBC, 0xA5, 0xD7, 0xA5, 0xC7, 0xA5, 0xE2, 0xA4, 0xCB,
-    0xB0, 0xDC, 0xB9, 0xD4, 0xA1, 0xE4, 0xA1, 0xE4, 0x0A, 0x00, 0x00, 0x00, 0xA1, 0xE3, 0xA5, 0xEB,
-    0xA1, 0xBC, 0xA5, 0xD7, 0xA5, 0xC7, 0xA5, 0xE2, 0xA5, 0xAB, 0xA5, 0xA6, 0xA5, 0xF3, 0xA5, 0xC8,
-    0xA4, 0xAC, 0xB4, 0xFB, 0xC4, 0xEA, 0xC3, 0xCD, 0xA4, 0xF2, 0xB1, 0xDB, 0xA4, 0xA8, 0xA4, 0xDE,
-    0xA4, 0xB7, 0xA4, 0xBF, 0xA4, 0xCE, 0xA4, 0xC7, 0xBD, 0xE9, 0xB4, 0xFC, 0xB2, 0xBD, 0xA4, 0xB7,
-    0xA4, 0xDE, 0xA4, 0xB9, 0xA1, 0xE4, 0x0A, 0x00, 0x5B, 0xA5, 0xEB, 0xA1, 0xBC, 0xA5, 0xD7, 0xA5,
-    0xC7, 0xA5, 0xE2, 0xA5, 0xAB, 0xA5, 0xA6, 0xA5, 0xF3, 0xA5, 0xC8, 0x20, 0x3A, 0x20, 0x25, 0x64,
-    0x5D, 0x0A, 0x00, 0x00, 0x5B, 0xC1, 0xFD, 0xB2, 0xC3, 0xB8, 0xE5, 0xA5, 0xEB, 0xA1, 0xBC, 0xA5,
-    0xD7, 0xA5, 0xC7, 0xA5, 0xE2, 0xA5, 0xAB, 0xA5, 0xA6, 0xA5, 0xF3, 0xA5, 0xC8, 0x20, 0x3A, 0x20,
-    0x25, 0x64, 0x5D, 0x0A, 0x00, 0x00, 0x00, 0x00,
-};
 /* hh-placed-function func_801C1508 */
 /* hh-placed-function func_801C1624 */
-/* hh-rodata-layout [1984,[[0,112,56],[56,0,112],[168,168,1816]]] */
 /* hh-layout-unit file024/801C0B30 */

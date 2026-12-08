@@ -24,7 +24,7 @@ extern s32 func_80010550();
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_80129554(s32, s32, s32);
-extern s32 func_8012A564(void *, s32);
+extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A94C(void *, s32);
 extern s32 func_8012A988(void *, s32, s32, s32, s32);
 extern s32 func_8012C6B4(s32);
@@ -60,7 +60,7 @@ extern void func_8012C2DC(s32);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_8013E570(s32, s32, s32, s32, s32);
-extern void func_8013E5C4(s32, s32, s32, s32, s32);
+extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern void func_801FBB20(void);
 #define func_802429C0 func_802429C0__decl
 extern void func_802429C0(void *, s32);
@@ -607,19 +607,19 @@ void func_80242E5C(func_80242E5C_Struct *arg0, s32 arg1) {
     if (D_80242620() == 0 && D_80242714(arg0) == 0 && func_8012CE9C(arg1, sp2C, D_80258DA4, 0xA) == 0) {
         arg0->unk2C |= 0x80;
         func_80010550(arg1, *pp);
-        if (func_8012A564(arg0, 0x436A0000) == 0) {
+        if (func_8012A564(arg0, 234.0f) == 0) {
             (*pp)->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_80242FE0);
             return;
         }
-        if (func_8012A564(arg0, 0x42580000) != 0) {
+        if (func_8012A564(arg0, 54.0f) != 0) {
             (*pp)->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_802437C4);
             return;
         }
-        if (func_8012A564(arg0, 0x43220000) != 0) {
+        if (func_8012A564(arg0, 162.0f) != 0) {
             (*pp)->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_80242FE0);
@@ -845,7 +845,7 @@ void func_802431FC(struct func_802431FC_Struct *arg0, s32 arg1) {
             func_800058DC(arg0, D_80243B94);
             return;
         }
-        if (func_8012A564(arg0, 0x42900000) != 0) {
+        if (func_8012A564(arg0, 72.0f) != 0) {
             (*pp)->unk78 = 1;
             arg0->unk94 = 1;
             c = arg0->unk24->unk2C;
@@ -1003,7 +1003,7 @@ void func_8024368C(struct func_8024368C_Struct *arg0, s32 arg1) {
                 func_800058DC(arg0, func_80242E5C);
                 return;
             }
-            if (func_8012A564(arg0, 0x43340000) == 0) {
+            if (func_8012A564(arg0, 1.8e+02f) == 0) {
                 (*pp)->unk78 = 1;
                 func_800058DC(arg0, func_80242E5C);
             }

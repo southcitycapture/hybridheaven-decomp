@@ -3,6 +3,8 @@
 
 
 
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 func_802039B0();
 void func_80241F2C(void) {
     func_80241F2C_Glob *g = (func_80241F2C_Glob *) &D_801BBBF0;
 

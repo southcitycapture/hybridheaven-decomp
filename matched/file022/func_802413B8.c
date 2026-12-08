@@ -20,7 +20,7 @@ typedef struct func_802413B8_Struct3 {
     func_802413B8_Struct1 *unk18;
 } func_802413B8_Struct3;
 
-extern void func_800058DC(s32, void *);
+extern void func_800058DC();
 extern void func_8024140C();
 
 void func_802413B8(func_802413B8_Struct0 *arg0, func_802413B8_Struct3 *arg1) {

@@ -42,8 +42,8 @@ typedef struct func_80250334_Struct {
 } func_80250334_Struct;
 
 extern func_8024EF6C_Vec D_80254B3C;
-extern u8 D_80259D7C[];
-extern u8 D_80259DBC[];
+extern const u8 D_80259D7C[];
+extern const u8 D_80259DBC[];
 extern f32 D_8025A11C;
 extern f32 D_8025A120;
 extern f32 D_8025A124;

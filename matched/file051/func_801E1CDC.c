@@ -4,8 +4,8 @@ extern void D_8038C158();
 extern void func_8038BD50(f32, f32, s32);
 extern s32 func_8038D28C(s32);
 
-extern f32 D_801E7808;
-extern f32 D_801E780C;
+extern const f32 D_801E7808;
+extern const f32 D_801E780C;
 extern void func_801E1BE0();
 extern void func_8038BEC8(f32);
 

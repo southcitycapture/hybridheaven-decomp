@@ -13,6 +13,7 @@ struct func_8013BF04_Struct {
 
 extern void func_8013BF54();
 
+extern void *func_8013B570(void *, u16, s32, s32, s32);
 void func_8013BF04(struct func_8013BF04_Struct *arg0, s32 arg1) {
     arg0->unk4D = 0x12;
     arg0->unk3E = 5;

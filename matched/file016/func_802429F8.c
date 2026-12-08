@@ -26,7 +26,7 @@ extern s32 B_801C3DC8(void *, f32, s32, f32, f32, f32, f32, f32, f32);
 
 void func_802429F8(void *arg0, void *arg1) {
     f32 t = D_801BBCD0->unk2C->unk4;
-    B_801C3DC8(arg0, t + 110.0f, 0x425C0000, 75.0f, t, 10.0f, 75.0f, D_8024EDB0__load_func_802429F8, 35.0f);
+    B_801C3DC8(arg0, t + 110.0f, 0x425C0000, 75.0f, t, 10.0f, 75.0f, 0.2f, 35.0f);
     if (D_80133A24(0xBD) == 0 && D_801BBCD0->unk2C->unk4 <= 30.0f) {
         func_800058DC(arg0, func_80242C5C);
         return;

@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
-s32 func_801CE274(void);
+extern void func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f12);
+extern s32 func_801CE274();
 extern u8 func_801DAAF0[];
 typedef struct func_801E4630_StructC {
     u8 pad0[4];
@@ -21,7 +21,7 @@ typedef struct func_801E4630_StructV {
     u8 pad0[8];
     func_801E4630_StructA *unk8;
 } func_801E4630_StructV;
-extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
+extern void func_8038D33C(f32 a0, f32 a1, s32 a2, s32 a3, f32 a4, f32 a5);
 s32 func_801E4630(s32 arg0, s32 arg1) {
     func_801E4630_StructC *temp_v0;
 

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern u8 D_8024A42C[];
+extern const u8 D_8024A42C[];
 extern void func_800058DC(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);

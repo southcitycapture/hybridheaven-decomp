@@ -20,7 +20,7 @@ typedef struct func_801E3474_Struct0 {
     u8 pad0[0x8];
     func_801E3474_Struct8 *unk8;
 } func_801E3474_Struct0;
-extern struct func_801E3474_Struct0 *D_801DAB14;
+extern func_801E3474_Struct0 *D_801DAB14;
 extern s32 func_801C0B8C(u64);
 extern void func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f12);
 typedef struct func_801E3BDC_Struct8 {

@@ -3,13 +3,13 @@
 extern void func_800058DC(s32, void *);
 extern void func_8001B204();
 extern u8 D_801CC8C8;
-extern u8 D_801CEE24[];
-extern u8 D_801CEE38[];
-extern u8 D_801CEE44[];
-extern u8 D_801CEE50[];
-extern u8 D_801CEE5C[];
-extern u8 D_801CEE60[];
-extern u8 D_801CEE64[];
+extern const u8 D_801CEE24[];
+extern const u8 D_801CEE38[];
+extern const u8 D_801CEE44[];
+extern const u8 D_801CEE50[];
+extern const u8 D_801CEE5C[];
+extern const u8 D_801CEE60[];
+extern const u8 D_801CEE64[];
 extern void func_801C44C4();
 
 void func_801C43BC(s32 arg0, s32 arg1) {

@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x40]; f32 f40; u8 pad44[4]; f32 f48; } func_802453FC_S
 typedef struct { u8 pad[0xDC]; func_802453FC_StructB *p; u8 pad2[0x1E8-0xE0]; f32 f1E8, f1EC, f1F0, f1F4, f1F8, f1FC; } func_802453FC_Struct;
 typedef struct { u8 pad[0x3C]; s16 h3C; } func_802453FC_StructA;
 extern func_802453FC_Struct D_801BBBF0;
-extern u8 D_80258780[];
+extern const u8 D_80258780[];
 extern f32 D_80258A78, D_80258A7C, D_80258A80, D_80258A84, D_80258A88, D_80258A8C;
 extern f32 D_80258A90, D_80258A94, D_80258A98, D_80258A9C, D_80258AA0, D_80258AA4;
 extern void func_80245588();

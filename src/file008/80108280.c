@@ -59,10 +59,10 @@ s32 func_80108280(void)
 s32 func_80108664(s32 arg0);
 extern void (*D_801BBAD4)(void);
 
-extern s32 func_80108868(f32, f32, s32, s32, f32, f32);
+extern s32 func_80108868(f32, f32, f32, f32, f32, f32);
 extern s32 D_801BBF7C;
 
-s32 func_801083BC(f32 arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
+s32 func_801083BC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     s32 var_v1;
 
     func_80108280();
@@ -77,13 +77,10 @@ s32 func_801083BC(f32 arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
 
 
 
-struct func_8010843C_StructArg {
-    s32 value;
-};
 
-s32 func_8010843C(f32 arg0, f32 arg1, struct func_8010843C_StructArg arg2, struct func_8010843C_StructArg arg3, f32 arg4, f32 arg5) {
+s32 func_8010843C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_801BBAD4 = func_80108664;
-    return func_80108868(arg0, arg1, arg2.value, arg3.value, arg4, arg5);
+    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
 s32 func_80108670(s32 arg0);
@@ -91,14 +88,10 @@ s32 func_80108670(s32 arg0);
 
 
 
-struct func_80108480_StructArgs {
-    s32 first;
-    s32 second;
-};
 
-s32 func_80108480(f32 arg0, f32 arg1, struct func_80108480_StructArgs args, f32 arg4, f32 arg5) {
+s32 func_80108480(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_801BBAD4 = func_80108670;
-    return func_80108868(arg0, arg1, args.first, args.second, arg4, arg5);
+    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
 s32 func_801086C4(s32 arg0);
@@ -106,14 +99,10 @@ s32 func_801086C4(s32 arg0);
 
 
 
-struct func_801084C4_StructPair {
-    s32 first;
-    s32 second;
-};
 
-s32 func_801084C4(f32 arg0, f32 arg1, struct func_801084C4_StructPair args, f32 arg4, f32 arg5) {
+s32 func_801084C4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_801BBAD4 = func_801086C4;
-    return func_80108868(arg0, arg1, args.first, args.second, arg4, arg5);
+    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
 #define func_80108718 func_80108718__decl114
@@ -126,14 +115,10 @@ s32 func_80108718(u8 arg0);
 
 #undef func_80108718
 
-struct func_80108508_StructRange {
-    s32 start;
-    s32 end;
-};
 
-s32 func_80108508(f32 arg0, f32 arg1, struct func_80108508_StructRange range, f32 arg4, f32 arg5) {
+s32 func_80108508(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_801BBAD4 = func_80108718;
-    return func_80108868(arg0, arg1, range.start, range.end, arg4, arg5);
+    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 #define func_80108718 func_80108718__decl115
 #undef func_80108718
@@ -143,14 +128,10 @@ s32 func_8010876C(s32 arg0);
 
 
 
-struct func_8010854C_StructPair {
-    s32 first;
-    s32 second;
-};
 
-s32 func_8010854C(f32 arg0, f32 arg1, struct func_8010854C_StructPair pair, f32 arg4, f32 arg5) {
+s32 func_8010854C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_801BBAD4 = func_8010876C;
-    return func_80108868(arg0, arg1, pair.first, pair.second, arg4, arg5);
+    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
 s32 func_801087C0(s32 arg0);
@@ -160,7 +141,7 @@ s32 func_801087C0(s32 arg0);
 
 s32 func_80108590(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     D_801BBAD4 = func_801087C0;
-    return func_80108868(arg0, arg1, *(s32 *)&arg2, *(s32 *)&arg3, arg4, arg5);
+    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
 

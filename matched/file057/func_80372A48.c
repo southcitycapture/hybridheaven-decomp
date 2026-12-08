@@ -69,7 +69,7 @@ typedef struct func_80372A48_StructResult {
 } func_80372A48_StructResult;
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
-extern s32 func_8035A3D8(u8);
+extern s32 func_8035A3D8();
 extern s32 D_8013A334(f32 *, s32, s32, s32);
 extern u8 D_80387C3C[];
 

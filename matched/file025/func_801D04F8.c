@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern u8 D_8008DA88[];
 extern s32 D_801E12C0;
 

@@ -6,7 +6,7 @@ typedef struct func_8035A434_Struct {
     u8 unk2D9;
 } func_8035A434_Struct;
 
-s32 func_8035A380(u8, void *);
+extern s32 func_8035A380();
 s32 func_8035A3D8(u8, void *);
 
 s32 func_8035A434(void *arg0) {

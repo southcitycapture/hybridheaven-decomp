@@ -76,7 +76,7 @@ struct func_802450B0_StructN {
 };
 struct func_802450B0_StructP { struct func_802450B0_StructN *unk0; };
 extern void func_80245DCC();
-extern void func_80246284(s32 arg0, s32 arg1);
+extern void func_80246284();
 void func_802453F0(struct func_802450B0_StructO *arg0, struct func_802450B0_StructP *arg1) {
     s32 sp38[4];
     if (func_80133A24(0x129) != 0) {

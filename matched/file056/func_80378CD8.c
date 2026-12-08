@@ -1,5 +1,5 @@
 #include "common.h"
-extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
+extern void D_80130E34(s32, s32, f32, s32, f32 *, f32 *);
 typedef struct func_80379244_StructB {
     u8 pad0[4];
     f32 unk4;

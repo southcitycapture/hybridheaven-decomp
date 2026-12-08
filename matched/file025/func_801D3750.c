@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_801D4008(s32, s32);
+extern void func_801D4008();
 extern s32 D_801DB38C;
 extern s32 D_801E14A0;
 

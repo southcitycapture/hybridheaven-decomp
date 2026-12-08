@@ -12,6 +12,7 @@ struct func_8037E7E4_StructB {
 };
 extern void func_8037E9B8();
 
+extern s32 func_8037E438(void *, s32, s32, u8, s32, s8 *, s32);
 void func_8037E7E4(struct func_8037E7E4_StructA *arg0, s32 arg1) {
     s8 sp3F;
 

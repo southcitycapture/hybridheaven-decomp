@@ -13,7 +13,7 @@ extern struct func_803673B4_StructGlobal D_801BBBF0;
 extern s32 func_80006214(void *);
 extern void func_80360400();
 extern u8 D_8008DA88[];
-extern s32 D_80364340(s32, s32, func_803643CC_Struct);
+extern s32 D_80364340();
 
 s32 func_803643CC(s32 arg0, s32 arg1) {
     s32 a;

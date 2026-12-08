@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern void func_80011198(s32 a0, void *a1, s32 a2);
+extern void func_80011198();
 extern void func_800058DC(void *a0, void *a1);
 extern void func_8024092C();
 
@@ -231,7 +231,7 @@ typedef struct func_80240BD4_StructB { u8 pad[8]; u8 b8; u8 b9; } func_80240BD4_
 extern s32 func_80010550(s32 a0, void *a1);
 extern u16 func_80011590(u16 a0);
 extern void func_8013B808(void *a0, s32 a1, u8 a2);
-extern void func_80226710(void *a0, s32 a1, s32 a2);
+extern void func_80226710(void *, u16, f32);
 extern u8 D_80248C48[];
 extern u16 D_80249500;
 void func_80240D98(s32 arg0, s32 arg1);
@@ -244,11 +244,11 @@ void func_80240BD4(func_802408F0_Struct *arg0, s32 arg1) {
     sb = (func_80240BD4_StructB *)(D_80248C48 + D_80249500 * 16);
     if (sa->w20 == func_80011590((u32)(sa->f24 * sb->b8))) {
         if ((D_80249500 == 2) || (D_80249500 == 3)) {
-            func_80226710(arg0, 0x509, 0x3F800000);
+            func_80226710(arg0, 0x509, 1.0f);
         } else if ((D_80249500 == 0xB) || (D_80249500 == 0xC) || (D_80249500 == 0xD)) {
-            func_80226710(arg0, 0x229, 0x3F800000);
+            func_80226710(arg0, 0x229, 1.0f);
         } else if ((D_80249500 == 6) || (D_80249500 == 7)) {
-            func_80226710(arg0, 0x5D7, 0x3F800000);
+            func_80226710(arg0, 0x5D7, 1.0f);
         } else {
             func_8013B808(arg0, arg1, sb->b9);
         }
@@ -318,7 +318,7 @@ void func_80240DA4(func_80240DA4_SC *arg0, s32 arg1, f32 arg2, s32 arg3) {
 }
 
 
-extern void func_8037488C(s32 arg0, void *arg1);
+extern void func_8037488C();
 extern void func_80240FA0();
 
 void func_80240F44(s32 arg0, s32 arg1) {
@@ -344,7 +344,7 @@ void func_80240FA0(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_80005700(s32 arg0, s32 arg1);
+extern void func_80005700();
 
 void func_80240FE4(s32 arg0, s32 arg1) {
     s32 *p;

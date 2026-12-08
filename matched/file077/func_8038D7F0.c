@@ -47,7 +47,7 @@ typedef struct {
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
 } func_8038D7F0_StructA;
-extern s32 func_8022AB58(void *, void *);
+extern s32 func_8022AB58();
 extern u8 func_8022B3E0[];
 
 void func_8038D7F0(func_8038D7F0_StructA *arg0, s32 arg1) {

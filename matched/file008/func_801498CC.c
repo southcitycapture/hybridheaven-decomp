@@ -2,9 +2,9 @@
 
 extern void func_80002364(s32, u16, u16, u8);
 extern s32 func_80146208(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern u8 D_8018FAD8[];
-extern u8 D_8018FAE8[];
-extern u8 D_8018FB00[];
+extern const u8 D_8018FAD8[];
+extern const u8 D_8018FAE8[];
+extern const u8 D_8018FB00[];
 extern u8 func_80149CC0[];
 
 void func_801498CC(func_80148270_Struct *arg0, func_80148074_Struct **arg1) {

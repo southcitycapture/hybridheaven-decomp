@@ -3,10 +3,10 @@ struct func_80385208_Arg;
 void func_80385208(struct func_80385208_Arg *arg0, void *arg1);
 extern void func_80384F24();
 extern void func_80002364();
-extern u8 D_8038CB30[];
-extern u8 D_8038CB40[];
-extern u8 D_8038CB50[];
-extern u8 D_8038CB5C[];
+extern const u8 D_8038CB30[];
+extern const u8 D_8038CB40[];
+extern const u8 D_8038CB50[];
+extern const u8 D_8038CB5C[];
 
 void func_80385060(s32 arg0, s32 arg1) {
     s8 sp37;

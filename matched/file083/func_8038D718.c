@@ -26,10 +26,12 @@ typedef struct func_8038D718_StructC {
     u32 f11 : 2;
     u32 : 19;
 } func_8038D718_StructC;
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58();
 extern u8 func_8022B3E0[];
 extern u8 D_8038D718[];
 
+extern u8 D_801BC03C[];
+extern u8 D_801BC3D8[];
 void func_8038D718(func_8038D718_StructA *arg0, s32 arg1) {
     func_8038D718_StructB *a1;
     func_8038D718_StructC *a2;

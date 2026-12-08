@@ -17,6 +17,7 @@ struct func_80257418_Struct0 {
     struct func_80257418_Struct30 *unk30;
 };
 
+extern void func_80005700();
 void func_80257418(s32 arg0, struct func_80257418_Struct0 **arg1) {
     struct func_80257418_Struct30 *temp_v0;
     f64 temp_f0;

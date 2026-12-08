@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern struct func_802466A4_Vec D_802529A0;
-extern u8 D_80258A00[];
+extern const u8 D_80258A00[];
 extern f32 D_80258BB4, D_80258BB8, D_80258BBC, D_80258BC0, D_80258BC4;
 extern void func_802470E0();
 

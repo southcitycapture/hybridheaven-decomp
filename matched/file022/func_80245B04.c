@@ -20,7 +20,7 @@ typedef struct func_80245B04_StructG {
 } func_80245B04_StructG;
 
 extern u16 D_801BCAE0;
-extern char D_8025272C[];
+extern const char D_8025272C[];
 extern u8 D_801BCB10;
 extern u8 D_801BCB11;
 extern u8 D_801BCB12;

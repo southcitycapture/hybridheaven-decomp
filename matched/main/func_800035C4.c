@@ -6,7 +6,7 @@ typedef struct {
     u8 unk201;
 } func_800035C4_Struct;
 
-extern void func_80003118(u8, u8 *);
+extern s32 func_80003118(u8 arg0, s8 *arg1);
 extern void func_800033CC(u8, void *);
 extern void func_80003550(u8, void *);
 

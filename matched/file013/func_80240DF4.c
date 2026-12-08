@@ -30,7 +30,7 @@ struct func_80240E7C_Struct3 {
 };
 void func_80240E7C(struct func_80240E7C_Struct3 *arg0, struct func_80240E7C_Struct0 *arg1);
 
-extern void D_80020744(s32, void *, s32);
+extern void D_80020744();
 
 void func_80240DF4(struct func_80240D94_Self *arg0, struct func_80240D94_Outer **arg1, s32 arg2) {
     s32 temp_v1;

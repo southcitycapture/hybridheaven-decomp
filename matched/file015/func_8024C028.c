@@ -63,8 +63,8 @@ typedef struct func_8024C028_StructArg {
     u8 flag;
 } func_8024C028_StructArg;
 extern void func_801FBB20(void);
-extern u8 D_80259484[];
-extern u8 D_802594C4[];
+extern const u8 D_80259484[];
+extern const u8 D_802594C4[];
 extern f64 D_80259718;
 extern f64 D_80259720;
 #define G ((func_8024C028_StructGlobal *)&D_801BBBF0)

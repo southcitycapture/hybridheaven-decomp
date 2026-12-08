@@ -64,19 +64,16 @@ void func_801D2638(func_801D2638_Struct *arg0, func_801D2638_StructEntry **arg1)
     func_801D2638_StructVec *vec;
 
     scale = 1.0 - (f32)(u32)arg0->unk92 / 20.0;
-    for (i = 0; i < arg0->unk94 && (value = scale * D_801E3628, 1);) {
-        do {
+    for (i = 0; i < arg0->unk94; i++) {
         vec = arg1[i]->unk30;
         vec->x = arg0->unk6C;
         vec->z = arg0->unk74;
+        value = scale * 0.2;
         vec->sx = value;
         vec->sy = value;
         vec->sz = value;
-        i++;
-        } while (i < arg0->unk94);
-        break;
     }
-    value = scale * D_801E3630;
+    value = scale * 0.01;
     vec = arg0->unkC->unkC->unk24->unk2C;
     vec->sx = vec->sz = value;
     if ((arg0->unkC->unk4C & 0x8000) || arg0->unk92++ >= 21) {

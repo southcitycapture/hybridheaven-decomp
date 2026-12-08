@@ -43,7 +43,7 @@ extern u8 D_802542F0[];
 extern u8 D_8025438C[];
 extern u8 D_80254470[];
 extern u8 D_802544D4[];
-extern u8 D_80259928[];
+extern const u8 D_80259928[];
 
 void func_8024DB10(func_8024DB10_Struct *arg0, s32 arg1) {
     if (func_80151790(D_8025A2E4) == 0 && func_800178E8() != 0) {

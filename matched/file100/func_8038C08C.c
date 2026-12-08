@@ -1,9 +1,9 @@
 #include "context.h"
 
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 a, s32 b, f32 c);
-extern void func_801C0EB0(s32 a, s32 b);
-extern u64 func_801C0F18(s32 a, s32 b);
+extern s32 func_801C0DE4(s32 arg0, s32 arg1, f32 arg2);
+extern void func_801C0EB0(s32 arg0, s32 arg1);
+extern u64 func_801C0F18(s32 arg0, s32 arg1);
 extern f64 D_8038DD00;
 
 s32 func_8038C08C(f32 arg0, f32 arg1, f32 arg2, f32 arg3)

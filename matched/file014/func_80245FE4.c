@@ -28,7 +28,7 @@ typedef struct {
     s16 unkA0;
 } func_80245FE4_Obj;
 
-extern u8 D_8024A94C[];
+extern const u8 D_8024A94C[];
 extern void func_802460F0();
 extern s32 D_8013A334(f32 *, s32, void *, s32);
 

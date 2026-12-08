@@ -48,7 +48,7 @@ extern void func_8001F74C();
 extern void func_80240A68();
 extern u8 D_80164F40[];
 extern u8 D_801BBBF0[];
-extern s32 func_8000522C(u16, s32, void *);
+extern s32 func_8000522C();
 extern s32 func_8000C3B0(void *);
 extern void func_8012C784(void *, s32, s32);
 extern func_802408F0_StructE *D_80171CEC[];
@@ -144,10 +144,10 @@ typedef struct func_80240B24_StructA {
 } func_80240B24_StructA;
 
 extern void func_80240BD8(s32 arg0, s32 arg1);
-extern s32 func_8012AAE8(void *, s32, s32, s32, f32);
+extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
 
 void func_80240B24(func_80240B24_StructA *arg0, s32 arg1) {
-    if (func_8012AAE8(arg0, 0xC3C80000, 0xC30D0000, 0xC3910000, 0.5f) != 0) {
+    if (func_8012AAE8(arg0, -4e+02f, -141.0f, -2.9e+02f, 0.5f) != 0) {
         *(f32 *) &D_801BBBF0[0x390] = arg0->unk40;
         *(f32 *) &D_801BBBF0[0x394] = arg0->unk44;
         *(f32 *) &D_801BBBF0[0x398] = arg0->unk48;

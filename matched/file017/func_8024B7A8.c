@@ -11,7 +11,7 @@ extern s16 func_80151478(s32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern u8 D_80258DD8[];
-extern u8 D_8025CDD8[];
+extern const u8 D_8025CDD8[];
 extern f64 D_8025CFE8;
 extern s32 D_8025DDE0;
 extern void func_8024B96C();

@@ -5,7 +5,7 @@
 extern void func_800058DC();
 extern u8 func_80126EAC[];
 extern s32 (*D_802171F0[])();
-extern s32 func_80133A24(s32, void *);
+extern s32 func_80133A24();
 struct func_801FCD4C_Struct {
     u8 pad0[0x38];
     s32 unk38;
@@ -266,7 +266,7 @@ void func_801FCF98(struct func_801FCF98_Struct *arg0) {
 
 #define func_80005700 func_80005700__func_801FD0F0
 
-extern void func_80005700(s32 arg0, s32 arg1);
+extern void func_80005700();
 
 void func_801FD0F0(s32 arg0, s32 arg1) {
     s32 *p;
@@ -286,7 +286,7 @@ struct func_801FD110_Struct {
     struct func_801FD110_Inner *unk24;
 };
 
-extern void func_8013E5C4(s32, s32, s32, s32, s32);
+extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 
 void func_801FD110(struct func_801FD110_Struct *volatile arg0, s32 *arg1) {
     s32 temp_a0;

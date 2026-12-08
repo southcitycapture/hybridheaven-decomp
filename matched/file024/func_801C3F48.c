@@ -25,7 +25,7 @@ typedef struct func_801C3F48_StructArg {
     u16 timer;
 } func_801C3F48_StructArg;
 extern func_801C3F48_StructTable D_801CCAE0;
-extern u8 D_801CED98[];
+extern const u8 D_801CED98[];
 
 void func_801C3F48(func_801C3F48_StructArg *arg0, func_801C3F48_StructObj **arg1) {
     u16 alpha;

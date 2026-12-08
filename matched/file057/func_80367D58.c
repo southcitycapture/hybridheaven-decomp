@@ -39,7 +39,7 @@ typedef struct func_80367D58_StructE {
     u32 pad38b:28;
 } func_80367D58_StructE;
 
-extern f32 func_8001EAD0(s16, s32, void *);
+extern f32 func_8001EAD0();
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern void *func_80367CE8(void *, f32, f32, f32, f32);

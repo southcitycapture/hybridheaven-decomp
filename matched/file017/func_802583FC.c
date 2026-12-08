@@ -14,7 +14,7 @@ extern void func_80133980(s32);
 extern void func_801C3B2C(s32);
 extern void func_801C3B10(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern u8 D_8025DD50[];
+extern const u8 D_8025DD50[];
 
 void func_802583FC(s32 arg0, s32 arg1) {
     if ((func_801C3D20(-76.0f, -12.0f, 15.0f) != 0) || (func_801C3D20(-76.0f, 12.0f, 15.0f) != 0)) {

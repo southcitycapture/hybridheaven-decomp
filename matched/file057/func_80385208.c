@@ -26,9 +26,9 @@ typedef struct func_80385208_Globals {
 
 extern func_80385208_Globals D_801BBBF0;
 extern func_80385208_Gfx D_801BBC8E;
-extern u8 D_8038CB68[];
-extern u8 D_8038CB74[];
-extern u8 D_8038CB80[];
+extern const u8 D_8038CB68[];
+extern const u8 D_8038CB74[];
+extern const u8 D_8038CB80[];
 extern void func_8038540C();
 extern void func_80020718(s32);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);

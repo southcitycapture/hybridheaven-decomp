@@ -3,7 +3,7 @@ void func_801C1BDC(s32 arg0, s32 arg1);
 extern s32 D_801CC8AC;
 extern s32 D_801CC8B0;
 extern u8 D_801CCA20[];
-extern u8 D_801CEC34[];
+extern const u8 D_801CEC34[];
 
 void func_801C1A98(s32 arg0, s32 arg1) {
     if (D_801CC8CC == 2) {

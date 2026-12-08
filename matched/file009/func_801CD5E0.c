@@ -1,5 +1,5 @@
 #include "context.h"
-u8 func_801CD500(s32, u8, s32);
+u8 func_801CD500(u8, u8, f32);
 
 typedef struct func_801CD5E0_StructIn {
     u8 pad0[0x78];
@@ -22,7 +22,7 @@ typedef struct func_801CD5E0_StructOut {
 } func_801CD5E0_StructOut;
 
 
-void func_801CD5E0(func_801CD5E0_StructIn *arg0, func_801CD5E0_StructOut *arg1, s32 arg2) {
+void func_801CD5E0(func_801CD5E0_StructIn *arg0, func_801CD5E0_StructOut *arg1, f32 arg2) {
     arg1->unk48 = func_801CD500(arg0->unk78, arg0->unk7C, arg2);
     arg1->unk49 = func_801CD500(arg0->unk79, arg0->unk7D, arg2);
     arg1->unk4A = func_801CD500(arg0->unk7A, arg0->unk7E, arg2);

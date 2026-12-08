@@ -26,7 +26,7 @@ typedef struct func_8024DDA0_Struct {
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_8024DF34_Struct;
 void func_8024DF34(struct func_8024DF34_Struct *arg0, s32 arg1);
-extern u8 D_802599A8[];
+extern const u8 D_802599A8[];
 extern f32 D_80259ABC;
 extern f32 D_80259AC0;
 extern f32 D_80259AC4;

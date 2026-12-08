@@ -26,7 +26,7 @@ extern s32 func_800178E8();
 void func_802424C0(s32 arg0, s32 arg1);
 extern void func_800058DC(void *, void *);
 extern void func_801C2F0C(s32, s16 *);
-extern u8 D_8024A4A4[];
+extern const u8 D_8024A4A4[];
 
 void func_80242390(s32 arg0, s32 arg1) {
     struct func_80242390_StructBuf b;

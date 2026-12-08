@@ -8,7 +8,7 @@ struct func_801D7960_Struct {
 };
 
 extern void func_80020718(s32 arg0);
-extern void func_801FCBA8(s32 arg0);
+extern void func_801FCBA8(s32);
 
 void func_801D7960(struct func_801D7960_Struct *arg0, s32 arg1) {
     s32 temp_v0;

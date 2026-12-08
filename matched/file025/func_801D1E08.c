@@ -14,7 +14,7 @@ extern void func_8013A28C(void *, struct func_801D24D8_StructA);
 
 struct func_801D1E08_StructA { s32 a, b, c; };
 struct func_801D1E08_StructB { s32 a, b; f32 c; };
-void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_801CC540();
 extern s32 func_80010550(void *, void *);
 extern void func_801D2140(void *);

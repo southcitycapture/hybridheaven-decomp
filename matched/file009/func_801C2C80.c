@@ -11,7 +11,7 @@ extern void func_800058DC(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern void func_8012A7F4(void *, s32, s32, s32);
 extern s32 func_8012AE54(void *, s32, s32, s32);
-extern void func_8012AEE0(void *, s32);
+extern void func_8012AEE0(void *, f32);
 struct func_801C2820_S10 { s32 unk0; s32 unk4; s32 unk8; };
 extern s32 func_8012CE9C(s32, s32, struct func_801C2820_S10, s32);
 extern void func_801C2580();
@@ -26,7 +26,7 @@ struct func_801C2F0C_StructBBBF0 {
 };
 extern void func_801C3C3C(s32);
 
-struct func_801C2820_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; s32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
+struct func_801C2820_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; f32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
 #define B ((struct func_801C2820_SB *)&D_801BBBF0)
 extern void func_801C2E20();

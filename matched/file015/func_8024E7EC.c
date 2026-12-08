@@ -24,7 +24,7 @@ void func_8024E7EC(s32 arg0, s32 arg1) {
 
     if (func_801C2FF8() != 0) {
         sp18.unk0 = 150.0f;
-        sp18.unk4 = D_8025A058__load_func_8024E7EC;
+        sp18.unk4 = 379.0f;
         sp18.unk8 = 0.0f;
         sp18.unkC = 0x1100;
         sp18.unk10 = 0x0168003E;

@@ -2,10 +2,10 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 
-extern f32 D_8023F93C;
-extern f64 D_8023F940;
-extern f64 D_8023F948;
-extern f64 D_8023F950;
+extern const f32 D_8023F93C;
+extern const f64 D_8023F940;
+extern const f64 D_8023F948;
+extern const f64 D_8023F950;
 
 struct func_8022BD28_Struct {
     u8 pad0[0x4E];

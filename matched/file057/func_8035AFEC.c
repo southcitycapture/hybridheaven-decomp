@@ -29,7 +29,7 @@ typedef struct func_8035AFEC_StructG {
 extern func_8035AFEC_StructG D_801BBBF0;
 extern u8 D_8038557C[];
 
-void *func_80005670(s32, void *, void *, void *);
+extern void *func_80005670();
 
 void *func_8035AFEC(s32 arg0, u8 arg1)
 {

@@ -6,8 +6,8 @@ struct func_8038D6FC_Struct {
 };
 
 extern void func_800058DC(void *, void *);
-extern void func_80229500(void *, void *, void *);
-extern s32 func_8038D5C4();
+extern void func_80229500();
+extern s32 func_8038D5C4(u8 *arg0, u8 *arg1, u8 *arg2);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];

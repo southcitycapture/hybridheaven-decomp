@@ -29,7 +29,7 @@ typedef struct func_80224F5C_V {
 
 extern u16 func_80010550(struct func_80224F5C_Arg1 *, u8 *);
 extern void func_8013A28C(struct func_80224F5C_Arg1 *, func_80224F5C_V);
-extern void func_80224BEC(struct func_80224F5C_Arg0 *, struct func_80224F5C_Arg1 *, struct func_80224F5C_Bits *);
+extern s32 func_80224BEC();
 extern u16 D_8022560C(u8 *);
 extern u16 D_80224AC4(s32, u8);
 void *func_802256E4(s32 arg0, s32 arg1, s32 arg2);

@@ -10,22 +10,24 @@ struct func_80005D9C_Struct {
 };
 
 s32 func_80005D9C(void *arg0, u16 arg1) {
+    s32 ret;
+
     arg1 = arg1 & 0xFFFF;
     switch (arg1) {
     case 12:
-        ((struct func_80005D9C_Struct *)arg0)->unk30 = func_80005CDC();
+        ret = ((struct func_80005D9C_Struct *)arg0)->unk30 = func_80005CDC();
         ((struct func_80005D9C_Struct *)arg0)->unk2C = 0;
         ((struct func_80005D9C_Struct *)arg0)->unk2A = arg1;
-        break;
+        return ret;
     case 13:
-        ((struct func_80005D9C_Struct *)arg0)->unk30 = func_80005CDC();
+        ret = ((struct func_80005D9C_Struct *)arg0)->unk30 = func_80005CDC();
         ((struct func_80005D9C_Struct *)arg0)->unk2C = 0;
         ((struct func_80005D9C_Struct *)arg0)->unk2A = arg1;
-        break;
+        return ret;
     default:
-        ((struct func_80005D9C_Struct *)arg0)->unk2C = func_80005D3C();
+        ret = ((struct func_80005D9C_Struct *)arg0)->unk2C = func_80005D3C();
         ((struct func_80005D9C_Struct *)arg0)->unk30 = 0;
         ((struct func_80005D9C_Struct *)arg0)->unk2A = arg1;
-        break;
+        return ret;
     }
 }

@@ -5,7 +5,7 @@ extern void D_801CEE74(s32, s32, s32, s32, s32, s32, s32);
 extern void D_801CEF04(s32);
 extern void func_801C1000(s32, s32);
 extern void func_801CC470(s32, s32, s32, s32, f32);
-extern void func_8038D28C(s32);
+extern void func_8038D28C(s32 arg0);
 
 s32 func_801E60A4(s32 arg0, s32 arg1) {
     if (func_801CEDD4() == 0) {

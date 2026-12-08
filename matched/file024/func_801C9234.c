@@ -6,7 +6,7 @@ typedef struct func_801C9234_Struct {
     f32 unk8;
 } func_801C9234_Struct;
 
-extern void func_800058DC(void *, void *, void *, void *);
+extern void func_800058DC();
 extern func_801C9234_Struct D_801CFD10[];
 extern func_801C9234_Struct D_801CFD40[];
 extern u8 func_801C9328[];

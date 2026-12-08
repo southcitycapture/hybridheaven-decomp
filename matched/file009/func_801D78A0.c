@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern void func_80133980(s32 arg);
-extern void func_800208C4(s32 arg);
+extern void func_80133980(s32 arg0);
+extern void func_800208C4(s32);
 
 struct func_801D78A0_Struct {
     u8 pad0[0x92];

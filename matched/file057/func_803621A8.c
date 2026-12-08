@@ -7,7 +7,7 @@ extern u8 D_801BC3D8[];
 extern void func_800058DC(void *, void *);
 extern void func_80362234();
 extern s32 func_80010550(s32, s32);
-extern void func_800112B0(s32, s32, s32, void *);
+extern void func_800112B0();
 
 typedef struct func_803621A8_StructState {
     u8 pad0[0x392];

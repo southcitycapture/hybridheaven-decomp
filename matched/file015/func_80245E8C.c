@@ -25,7 +25,7 @@ extern f32 D_80258B40;
 extern f32 D_80258B44;
 extern f32 D_80258B48;
 extern f32 D_80258B4C;
-extern u8 D_80258940[];
+extern const u8 D_80258940[];
 
 void func_80245E8C(func_80245E8C_Struct *arg0, s32 arg1) {
     u16 t;

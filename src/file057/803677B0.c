@@ -319,7 +319,7 @@ extern u8 D_8008DA88[];
 
 s32 func_80006214();
 s32 func_80010550(void *, s32);
-s32 func_802237B0();
+extern void func_802237B0();
 void func_8035DD80(void *, s32);
 void func_80368020(void *, void *);
 
@@ -414,7 +414,7 @@ typedef struct func_80367D58_StructE {
     u32 unk38:1;
     u32 pad38b:28;
 } func_80367D58_StructE;
-extern f32 func_8001EAD0(s16, s32, void *);
+extern f32 func_8001EAD0();
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern void *func_80367CE8(void *, f32, f32, f32, f32);
@@ -603,7 +603,7 @@ typedef struct func_80368284_Struct {
 extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_802254F8(s32, s32, s32);
 void func_802266CC(s32, u16);
-void func_80371A40(s32, func_80368284_Struct);
+extern void func_80371A40();
 
 void func_80368284(s32 arg0, s32 arg1, s32 arg2, void *arg3, u16 arg4, u16 arg5) {
     func_80368284_Struct sp1C;
@@ -721,7 +721,7 @@ typedef struct func_80368374_StructWork {
 typedef struct func_80368374_Glob { u8 pad0[0xDC]; s32 unkDC; u8 padE0[0xC]; s32 unkEC; } func_80368374_Glob;
 typedef struct func_80368374_StructRot { u8 pad[0x12]; s16 angle; } func_80368374_StructRot;
 typedef struct func_80368374_StructNode { u8 pad[0x2C]; func_80368374_StructRot *rot; } func_80368374_StructNode;
-extern void func_803709D0(s32, func_80368284_Struct, s32);
+extern void func_803709D0();
 extern void func_802264D0(s32, s32);
 extern void func_8036B158(s32, s32);
 extern void func_80371DF4(s32, s32);
@@ -939,7 +939,7 @@ typedef struct func_80368E58_StructV { s32 pad0; u8 pad4[0x2C]; u32 pad30:9; u32
 typedef struct func_80368E58_Obj { u8 pad[0x12]; s16 unk12; } func_80368E58_Obj;
 extern func_80368E58_Struct D_80387258;
 extern func_80368E58_S16 D_80387264;
-extern void func_80224E00(s32, s16, s16);
+extern void func_80224E00();
 extern void *func_802256E4(s32, s32, s32);
 extern void func_8013A28C(s32, s32, s32, s32);
 extern void func_8036265C();
@@ -1263,7 +1263,7 @@ typedef struct func_803693E4_StructRet {
 } func_803693E4_StructRet;
 extern void func_8022C0A0(void);
 extern void func_80231CEC(void);
-extern void func_8035EF60(func_80367C30_Struct *, s32, func_803693E4_StructSub *);
+extern void func_8035EF60();
 extern u8 D_801842A0[];
 extern func_80368E58_Struct D_80385650;
 extern void func_8035DF80();

@@ -1,15 +1,15 @@
 #include "context.h"
 
-extern u8 D_801CEF78[];
-extern u8 D_801CEF84[];
-extern u8 D_801CEF90[];
-extern u8 D_801CEF9C[];
-extern u8 D_801CEFA8[];
-extern u8 D_801CEFB4[];
-extern u8 D_801CEFC0[];
-extern u8 D_801CEFCC[];
-extern u8 D_801CEFD8[];
-extern u8 D_801CEFE4[];
+extern const u8 D_801CEF78[];
+extern const u8 D_801CEF84[];
+extern const u8 D_801CEF90[];
+extern const u8 D_801CEF9C[];
+extern const u8 D_801CEFA8[];
+extern const u8 D_801CEFB4[];
+extern const u8 D_801CEFC0[];
+extern const u8 D_801CEFCC[];
+extern const u8 D_801CEFD8[];
+extern const u8 D_801CEFE4[];
 extern u8 D_801C3940[];
 
 void func_801C4E90(s32 arg0, s32 arg1) {

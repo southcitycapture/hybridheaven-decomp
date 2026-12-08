@@ -17,7 +17,7 @@ typedef struct func_8012C97C_Struct {
 } func_8012C97C_Struct;
 extern func_8012C97C_Struct *D_80171CEC[];
 extern int func_80005204(unsigned short);
-extern s32 func_80017064(u16);
+extern void func_80017064(u16, u8 *, u8 *, u8 *);
 
 
 typedef struct func_8012D918_StructB { u8 pad[0x2C]; s32 unk2C; } func_8012D918_StructB;

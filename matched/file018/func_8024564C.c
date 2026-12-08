@@ -21,7 +21,7 @@ extern func_80246E60_StructGlobal D_80258F3C;
 extern u32 D_8025C708;
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550();
-extern s32 func_8012A564(void *, s32);
+extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A94C(s32, s16);
 extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
 extern s32 func_80244AB0();
@@ -167,14 +167,14 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
     arg0->unk2C |= 0x80;
     func_80010550(arg1, sp2C);
     if (D_8025C6F8 != 0) {
-        if (func_8012A564(arg0, 0x43870000) == 0) {
+        if (func_8012A564(arg0, 2.7e+02f) == 0) {
             sp2C->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_80246964);
             return;
         }
     } else {
-        if (func_8012A564(arg0, 0x441D8000) == 0) {
+        if (func_8012A564(arg0, 6.3e+02f) == 0) {
             sp2C->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_80246C5C);
@@ -182,7 +182,7 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
         }
     }
     if (D_8025C6F8 != 0) {
-        if (func_8012A564(arg0, 0x436A0000) == 0) {
+        if (func_8012A564(arg0, 234.0f) == 0) {
             q = &D_8025C6F9;
             *q = 1;
             if ((u8)*q == 0) {
@@ -207,7 +207,7 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
             D_8025C708 = 0;
         }
     } else {
-        if (func_8012A564(arg0, 0x42D80000) == 0) {
+        if (func_8012A564(arg0, 108.0f) == 0) {
             D_8025C708 = 1;
             p = (*(func_8024564C_StructMid **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
             dx = D_8025C70C - p->unk4;
@@ -222,13 +222,13 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
         }
     }
 l_end:
-    if (func_8012A564(arg0, 0x42580000) != 0) {
+    if (func_8012A564(arg0, 54.0f) != 0) {
         sp2C->unk78 = 1;
         arg0->unk2C &= ~0x80;
         func_800058DC(arg0, func_80246F24);
         return;
     }
-    if (D_8025C6F8 != 0 && func_8012A564(arg0, 0x42D80000) != 0) {
+    if (D_8025C6F8 != 0 && func_8012A564(arg0, 108.0f) != 0) {
         sp2C->unk78 = 1;
         arg0->unk2C &= ~0x80;
         func_800058DC(arg0, func_802462CC);

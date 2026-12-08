@@ -8,13 +8,13 @@ typedef struct func_801237AC_Struct {
     s16 unk98;
 } func_801237AC_Struct;
 
-extern s32 func_80004484(s32);
+extern s32 func_80004484();
 extern void func_80005444(s32, s32, s32, s32, s32);
 extern s32 func_80005624(void *);
 extern void func_80016DF0(void);
 extern s32 func_80016E40(s32);
 extern void func_8001F204(void *, s32);
-extern func_801237AC_Struct D_800892B0;
+extern struct func_801237AC_Struct D_800892B0;
 extern s32 D_8008D5D4;
 extern u8 D_80164E44[];
 extern s32 D_801BBC10;

@@ -41,7 +41,7 @@ struct func_80230930_Struct {
     u8 pad5[0x399 - 0x2DC];
     u8 unk399;
 };
-extern u8 func_80230494(void);
+extern u32 func_80230494(void *);
 
 #define P0 ((struct func_80230930_Struct *)arg0)
 #define P1 ((struct func_80230930_Struct *)arg1)

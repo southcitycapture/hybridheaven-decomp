@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s32 D_802170B4;
-extern s32 func_801FA624();
+extern s32 func_801FA624(u16 arg0);
 
 
 

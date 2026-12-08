@@ -80,7 +80,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
-extern u8 func_8022559C(s32, void *);
+extern s32 func_8022559C();
 extern s16 func_80228C20();
 extern s32 func_80228D90();
 extern void func_802290C8();

@@ -49,8 +49,8 @@ void func_80241518(func_80241484_Struct_Arg0 *arg0, func_80241518_Obj **arg1) {
     f32 hi;
     f32 lim;
 
-    hi = D_80252540;
-    lim = D_80252544;
+    hi = (-613.0f);
+    lim = (-595.0f);
     for (i = 0; i < 5; i++) {
         arg1[i]->unk30->unk8 += 0.125;
         if (lim <= arg1[i]->unk30->unk8) {

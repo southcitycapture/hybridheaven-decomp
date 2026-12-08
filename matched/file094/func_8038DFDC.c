@@ -10,8 +10,8 @@ struct func_8038DFDC_Struct1 {
     u8 pad2[0x32B];
     u8 unk333;
 };
-extern s32 func_8022B640(s32);
-extern void func_8022A834();
+extern s32 func_8022B640();
+extern void func_8022A834(void *, void *);
 
 void func_8038DFDC(struct func_8038DFDC_Struct0 *arg0, struct func_8038DFDC_Struct1 *arg1) {
     s32 result;
@@ -28,7 +28,7 @@ zero:
     arg1->unk333++;
     return;
 one:
-    func_8022A834(arg0);
+    func_8022A834(arg0, arg1);
     arg1->unk333++;
     return;
 other:

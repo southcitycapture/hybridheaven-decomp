@@ -24,15 +24,15 @@ typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32, s32, u8);
+extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
 extern void func_80147370(void *, s32, s32, s32, s32);
 extern void func_8014753C(void *, s32);
 s32 func_801C5AB0(void);
 s32 func_801C5AD4(u8 arg0);
 s32 func_801C5B38(void);
 
-extern u8 D_801CF340[];
-extern u8 D_801CF348[];
+extern const u8 D_801CF340[];
+extern const u8 D_801CF348[];
 extern u8 D_801CD128[];
 extern s32 D_801BBC2C;
 extern u8 func_80127014[];

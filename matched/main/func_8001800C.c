@@ -1,4 +1,7 @@
 #include "common.h"
+typedef struct func_80019038_Struct {
+    u8 b[8];
+} func_80019038_Struct;
 extern u16 D_8008EBC2;
 extern s16 D_8008EBD4;
 extern s16 D_8008EBD6;

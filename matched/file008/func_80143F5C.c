@@ -11,6 +11,7 @@ typedef struct func_80143F5C_Struct {
 
 extern func_80143F5C_Struct D_80181504;
 
+void func_80144A4C(s32 a0, s16 a1, s16 a2, s32 a3, s32 a4);
 s32 func_80143F5C(void) {
     func_80143F5C_Struct sp;
     s32 var_v0;

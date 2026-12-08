@@ -15,17 +15,17 @@ extern u8 D_802474D8[];
 extern u8 D_80246A84[];
 extern void func_80241304(u8 *, s32);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern f32 D_8024811C;
-extern f32 D_80248120;
-extern f32 D_80248124;
-extern f32 D_80248128;
-extern f32 D_8024812C;
-extern f32 D_80248130;
-extern f32 D_80248134;
-extern f32 D_80248138;
-extern f32 D_8024813C;
-extern f32 D_80248140;
-extern f32 D_80248144;
+extern const f32 D_8024811C;
+extern const f32 D_80248120;
+extern const f32 D_80248124;
+extern const f32 D_80248128;
+extern const f32 D_8024812C;
+extern const f32 D_80248130;
+extern const f32 D_80248134;
+extern const f32 D_80248138;
+extern const f32 D_8024813C;
+extern const f32 D_80248140;
+extern const f32 D_80248144;
 
 void func_80241128(u8 *arg0, s32 arg1) {
     f32 k;

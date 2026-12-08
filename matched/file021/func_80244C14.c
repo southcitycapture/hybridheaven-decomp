@@ -10,12 +10,12 @@ struct func_80244C14_Mid {
     struct func_80244C14_Inner *unk30;
 };
 
-extern s32 func_8012AAE8(s32, s32, s32, s32, f32);
+extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
 
 void func_80244C14(s32 arg0, struct func_80244C14_Mid **arg1) {
     struct func_80244C14_Inner *temp_v0;
 
-    if ((func_80133A24(0x1AD) != 0) && (func_8012AAE8(arg0, 0x43480000, 0xC4960000, 0xC4394000, 1.0f) != 0)) {
+    if ((func_80133A24(0x1AD) != 0) && (func_8012AAE8(arg0, 2e+02f, -1.2e+03f, -741.0f, 1.0f) != 0)) {
         temp_v0 = (*arg1)->unk30;
         temp_v0->unk10 = (s16) (temp_v0->unk10 + 5);
     }

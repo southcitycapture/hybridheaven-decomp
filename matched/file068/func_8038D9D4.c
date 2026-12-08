@@ -13,7 +13,7 @@ extern void func_8038D900(void *a0, void *a1, void *a2);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-extern void func_8038DA4C();
+extern void func_8038DA4C(void *, void *);
 
 void func_8038D9D4(struct func_8038D9D4_Struct *arg0, s32 arg1) {
     u8 *var_a1;

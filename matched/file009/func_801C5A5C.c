@@ -17,7 +17,7 @@ extern f32 func_8002FC20(f32);
 u16 func_801C3B20(void);
 s32 func_801C3B48(s32 arg0);
 void func_801C3B7C(s32 arg0);
-s32 func_801C5A1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 s32 func_801C7B18(void);
 
 extern f32 func_8001EB64(s32);

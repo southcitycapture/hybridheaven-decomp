@@ -34,14 +34,14 @@ extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32
 extern s32 func_8015105C(s32);
 extern s32 func_801C3D20(f32, f32, f32);
 extern s32 D_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
-extern u8 D_8025D330[];
+extern const u8 D_8025D330[];
 extern f32 D_8025D4E8;
 extern f64 D_8025D4F0;
 extern f64 D_8025D4F8;
 extern f64 D_8025D500;
 extern f64 D_8025D508;
 extern s32 D_8025DE00;
-extern void func_8024FEC4(func_8024FEC4_Struct *arg0, s32 arg1);
+extern void func_8024FEC4();
 
 void func_8024FC74(func_8024FC74_Arg *arg0, s32 arg1) {
     u16 sp66;

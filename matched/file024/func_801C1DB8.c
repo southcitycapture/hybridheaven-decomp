@@ -20,9 +20,9 @@ extern void func_801C5A00(void);
 
 extern u8 D_801BBD54;
 extern u16 D_800892B0[];
-extern u8 D_801CED0C[];
-extern u8 D_801CECFC[];
-extern u8 D_801CECEC[];
+extern const u8 D_801CED0C[];
+extern const u8 D_801CECFC[];
+extern const u8 D_801CECEC[];
 
 
 typedef struct func_801C1DB8_Struct {

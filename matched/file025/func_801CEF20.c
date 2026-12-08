@@ -3,7 +3,7 @@ u8 func_801CEF20_bss_prefix[0x8];
 extern void func_8012D844(void *, s32, s32);
 
 extern f64 func_80034C24();
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C();
 u64 D_801E1218;
 u8 func_801CEF20_bss_suffix[0x10];
 extern u32 D_801E1220;

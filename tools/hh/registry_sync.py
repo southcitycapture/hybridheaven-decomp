@@ -26,12 +26,15 @@ def masked(text):
 def definitions(text):
     code = masked(text)
     out, start, depth, pos = {}, None, 0, 0
-    for line in code.splitlines(keepends=True):
-        if not depth and start is None and not line.lstrip().startswith('#'):
+    cont = False                                # inside a directive continued with a backslash (12-08: the braces of a
+    for line in code.splitlines(keepends=True): # multi-line `#define X do { \` were counted and 111 functions in six
+        directive = cont or line.lstrip().startswith('#')   # units were not found)
+        cont = directive and line.rstrip().endswith('\\')
+        if not depth and start is None and not directive:
             m = S.DEFN.match(line.split('{', 1)[0]) or S.KR_DEFN.match(line)
             if m:
                 start, name = pos, m[1]
-        if not line.lstrip().startswith('#'):
+        if not directive:
             for brace in re.finditer(r'[{}]', line):
                 depth += 1 if brace[0] == '{' else -1
                 if not depth and start is not None and brace[0] == '}':

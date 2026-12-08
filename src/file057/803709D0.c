@@ -31,7 +31,7 @@ typedef struct func_803709D0_StructObj {
 
 extern func_803709D0_StructGlobal D_801BBBF0;
 extern u8 D_80387BB0[];
-extern void *func_80005670(void *a0, void *a1, void *a2);
+extern void *func_80005670();
 
 void func_803709D0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4) {
     u8 *var_v1;
@@ -237,7 +237,7 @@ void func_8037118C(struct func_8037118C_Struct *arg0, s32 arg1) {
 #undef func_803711C8
 
 
-extern void func_80005700(s32 arg0, s32 arg1);
+extern void func_80005700();
 
 void func_803711C8(s32 arg0, s32 arg1) {
     s32 *p;
@@ -1357,7 +1357,7 @@ typedef struct func_80372A48_StructResult {
 } func_80372A48_StructResult;
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
-extern s32 func_8035A3D8(u8);
+extern s32 func_8035A3D8();
 extern s32 D_8013A334(f32 *, s32, s32, s32);
 extern u8 D_80387C3C[];
 
@@ -1527,7 +1527,7 @@ typedef struct {
     u8 pad7D[0x13];
     func_80372D9C_StructB *unk90;
 } func_80372D9C_Struct;
-extern void func_8035AFEC(s32 a0, u8 a1, func_80372D9C_Struct *a2, u8 *a3);
+extern void *func_8035AFEC();
 extern void func_8035C638(func_80372D9C_Struct *a0);
 
 void func_80372D9C(func_80372D9C_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -1858,7 +1858,7 @@ typedef struct func_80373634_Struct {
 } func_80373634_Struct;
 
 extern s32 func_8035AFEC(s32, u8);
-extern void func_8035C638(void *, void *);
+extern void func_8035C638();
 
 #define FABS(x) (((x) < 0.0f) ? -(x) : (x))
 #define ANGD(a, b) ANG1((s16)((a) - (b)))

@@ -25,7 +25,7 @@ typedef struct func_80364D2C_Vec {
 
 extern u8 D_803643CC(s32, s32);
 extern s32 D_80006214(s32);
-extern void D_803709D0(s32, func_80364D2C_Vec, s32);
+extern void D_803709D0();
 extern void D_80020718(s32);
 extern void func_8036445C(s32, s32, u8, u8);
 extern func_80364D2C_Struct4 D_803869EC;

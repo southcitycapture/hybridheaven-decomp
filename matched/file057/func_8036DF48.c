@@ -6,12 +6,13 @@ struct func_8036DF48_Struct {
     u32 a:1, b:2, p:8, c:2, d:3, rest:16;
 };
 extern void func_8036DD64(s32 *, s32, void *);
-extern void func_802233B0(s32, s32, void *);
+extern s32 func_802233B0();
 extern void func_8022397C(s32);
 extern u8 D_801BCC21;
 extern u8 func_8021E59C[];
 extern u8 func_8036E0A4[];
 
+extern void func_8036A5AC(s32, s32, s32, s32);
 void func_8036DF48(s32 arg0, s32 arg1) {
     struct func_8036DF48_Struct *v1;
     struct func_8036DF48_Struct *a2;

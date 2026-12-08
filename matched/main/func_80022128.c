@@ -23,7 +23,7 @@ extern void func_80022214();
 extern u8 *D_800CBB50[];
 extern u8 D_80153070[];
 
-void func_80022128(u16 arg0, s32 arg1)
+void func_80022128(u16 arg0, u8 arg1)
 {
     func_80022128_StructEntry *temp_v0;
     u8 *base;
@@ -45,6 +45,6 @@ void func_80022128(u16 arg0, s32 arg1)
     }
     D_800CBB48 = arg0;
     ((func_80022128_Struct *)D_800CBAD8)->unk2 = 0x1E;
-    ((func_80022128_Struct *)D_800CBAD8)->unk4 = *((u8 *)&arg1 + 3);
+    ((func_80022128_Struct *)D_800CBAD8)->unk4 = arg1;
     func_80022214(0);
 }

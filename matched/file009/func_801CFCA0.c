@@ -40,7 +40,7 @@ void func_801CFCA0(struct func_801CFCA0_Struct *arg0, struct func_801CFCA0_Outer
         temp_fv0 = temp_v0->unk20;
         temp_v0->unk1C = temp_fv0;
         temp_v0->unk18 = temp_fv0;
-        func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0x3F4CCCCD);
+        func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
         func_800058DC(arg0, (s32) func_801CFD44);
     }
 }

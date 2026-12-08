@@ -37,7 +37,7 @@ struct func_80207238_Struct3 {
     struct func_802070F4_Local a;
     s32 b;
 };
-extern void func_8012D8C8(void *, s32, s32, s32, s32, s32);
+extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 extern s32 func_8012C6B4(s32);
 extern u8 D_80217B00[];
 extern f64 D_8021A808;
@@ -52,7 +52,7 @@ void func_80207238(struct func_80207238_Struct2 *arg0, struct func_80207238_Stru
     func_80005E44(arg0, &sp30);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 4);
-    func_8012D8C8(arg0, 1, 3, 0x40000000, 0, 0);
+    func_8012D8C8(arg0, 1, 3, 2.0f, 0, 0);
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (s32)D_80217B00 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;

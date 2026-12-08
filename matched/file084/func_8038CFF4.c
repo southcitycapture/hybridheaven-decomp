@@ -44,12 +44,12 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_8022559C(s32);
+extern s32 func_8022559C();
 extern s32 func_80228C20(void *);
 extern s32 func_80228D90(void *);
 extern void func_80228E5C(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
-extern void func_802292D0(void *, void *);
+extern void func_802292D0();
 void func_8038CFF4(struct func_8038CFF4_StructAA *arg0, s32 arg1) {
     s16 temp_a1;
     s16 sp3C;

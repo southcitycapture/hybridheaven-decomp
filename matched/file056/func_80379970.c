@@ -76,7 +76,7 @@ typedef struct func_8037A320_StructA {
     u8 pad4[0x10];
     func_8037A320_StructP *unk5C;
 } func_8037A320_StructA;
-extern void func_8037B240(void *, s32);
+void func_8037B240(func_8037A320_StructA *arg0, s32 arg1);
 
 extern void func_801BF1A0(s32);
 extern s32 func_800113D0(s32 *, u16 *);

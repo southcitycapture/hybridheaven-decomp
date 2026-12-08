@@ -32,7 +32,7 @@ extern f32 func_8002FC20(f32);
 extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u16 D_801BBC20;
 extern u8 D_801BC3D8[];
-extern u8 D_8025BECC[];
+extern const u8 D_8025BECC[];
 extern struct func_80242C60_Cfg D_80258DE0;
 extern struct func_80242C60_Cfg D_80258DEC;
 extern void func_802442FC();

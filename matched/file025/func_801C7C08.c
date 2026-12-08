@@ -9,7 +9,7 @@ extern s32 func_801C0DE4(s32, s32, f32);
 extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 void func_801C8AB8(f32 *arg0, f32 *arg1, f32 *arg2, f32 arg3);
-extern f64 D_801DD2C0;
+extern const f64 D_801DD2C0;
 extern u8 D_801E0504[];
 extern u8 D_801E0528[];
 

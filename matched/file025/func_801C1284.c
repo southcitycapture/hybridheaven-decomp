@@ -3,8 +3,8 @@ extern s32 func_8001B204();
 extern u16 D_80089474[];
 extern s32 D_801D8D94;
 extern s32 D_801D8D98;
-extern u8 D_801DCE70[];
-extern u8 D_801DCE90[];
+extern const u8 D_801DCE70[];
+extern const u8 D_801DCE90[];
 
 s32 func_801C1284() {
     if (D_801D8D90 != 0) {

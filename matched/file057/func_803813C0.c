@@ -1,6 +1,6 @@
 #include "context.h"
 extern u8 D_801BC03C[];
-void *func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 
 struct func_803813C0_Struct {
     u8 pad0[0x90];

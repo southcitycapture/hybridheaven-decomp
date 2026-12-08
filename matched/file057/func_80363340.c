@@ -103,7 +103,7 @@ typedef struct func_80363904_Struct {
 void func_80363904(func_80363904_Struct *arg0);
 
 extern f32 D_8036153C(void *);
-extern void func_803622EC();
+extern void func_803622EC(func_80363340_StructActor *obj, s32 arg1);
 extern void func_80364D2C();
 extern void func_803673B4(void *, s32, s32);
 extern void func_80374F04(void *, f32);

@@ -2022,7 +2022,7 @@ extern s32 D_801DA50C;
 void func_801C61C4(s32 arg0, void **arg1);
 
 
-extern void func_800058DC(s32, void *, void *);
+extern void func_800058DC();
 extern s32 func_80001060();
 extern void *func_8001F290(s32);
 
@@ -2124,7 +2124,7 @@ typedef struct func_801C61C4_StructA {
 
 extern s32 func_80005E44(s32, void *);
 extern void func_80006214(s32);
-extern void func_800058DC(s32, void *, void **);
+extern void func_800058DC();
 extern u8 D_800892B0[];
 extern f32 D_801DA508;
 extern u8 D_801DA52C[];

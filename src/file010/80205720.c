@@ -2,6 +2,11 @@
 
 extern void func_800058DC(void *arg0, void *arg1);
 
+/* Readonly diagnostics, formerly D_8021A5A0.s. */
+const u8 D_8021A5A0[0x3C] =
+    "\245\323\241\274\245\340\245\267\241\274\245\353\245\311  \245\325\245\351\245\260\310\326\271\346 : %d\n\000\000\000\000"
+    "\245\323\241\274\245\340\245\267\241\274\245\353\245\311\276\303\244\250\244\353\n\000\000";
+
 struct func_80205720_Inner {
     u8 pad[0x10];
     u32 unk10;
@@ -13,7 +18,7 @@ struct func_80205720_Struct {
 };
 
 extern void func_80005700(void *);
-extern s32 func_80133A24(u32, void *);
+extern s32 func_80133A24();
 #define func_8020577C func_8020577C__decl
 extern u8 func_8020577C[];
 
@@ -143,14 +148,14 @@ extern void func_801FC830(f32, f32, f32, f32, u16);
 void func_80206118(void *arg0, void **arg1);
 
 
-struct func_80205A60_Pos { u8 pad[4]; f32 x, y; s32 z; };
+struct func_80205A60_Pos { u8 pad[4]; f32 x, y; f32 z; };
 struct func_80205A60_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
 struct func_80205A60_Mid { u8 pad[0x30]; struct func_80205A60_Out *unk30; };
 struct func_80205A60_Inner { u8 pad[0x10]; u32 unk10; };
 struct func_80205A60_Obj { u8 pad[0x38]; struct func_80205A60_Inner *unk38; u16 unk3C; };
 extern f32 func_8001EAD0(s16);
 extern u8 D_802179D8[];
-extern void func_801FC830(f32, f32, s32, f32, s32);
+extern void func_801FC830(f32, f32, f32, f32, u16);
 
 void func_80205A60(struct func_80205A60_Obj *arg0, struct func_80205A60_Mid **arg1) {
     u8 sp2F;

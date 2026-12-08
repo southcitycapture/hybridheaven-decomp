@@ -19,7 +19,7 @@ typedef struct {
 } func_8011723C_StructG;
 
 extern u8 D_801BBBF0[];
-extern func_8011723C_StructC *func_80005E44();
+extern struct func_8011723C_StructC *func_80005E44();
 extern void func_800058DC(s32 a, void (*f)(s32, s32));
 void func_8011744C(s32 arg0, s32 arg1);
 

@@ -4,10 +4,10 @@ extern void func_80005700(void *);
 
 extern void func_8001B204();
 extern void func_8001F6FC(void);
-extern u8 D_8038C9DC[];
-extern u8 D_8038C9E0[];
-extern u8 D_8038C9E4[];
-extern u8 D_8038C9E8[];
+extern const u8 D_8038C9DC[];
+extern const u8 D_8038C9E0[];
+extern const u8 D_8038C9E4[];
+extern const u8 D_8038C9E8[];
 extern u8 func_8021BF74[];
 extern u8 func_8021C198[];
 

@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_801BC03C;
-extern u8 D_801BC3D8[];
+extern u8 D_801BC3D8;
 extern void func_800058DC(void *, void *);
 void func_8038D900(void *a0, void *a1, void *a2);
 struct func_8038DA4C_StructObj {
@@ -37,7 +37,7 @@ struct func_8038DA4C_StructGlobal {
     u8 unk1031;
 };
 
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58();
 extern struct func_8038DA4C_StructGlobal D_801BBBF0;
 extern u8 func_8022B3E0[];
 extern u8 D_8038DA4C[];

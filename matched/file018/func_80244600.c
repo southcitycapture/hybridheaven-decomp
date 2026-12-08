@@ -20,8 +20,8 @@ struct func_80244600_Struct0 {
 };
 
 s32 func_80133A24(s32);
-void func_80005F6C(void *, void *);
-void func_80006214(void *);
+extern void *func_80005F6C(s32, void *);
+extern s32 func_80006214(void *);
 void func_8012C89C(void *, s32, s32, s32);
 void func_8012C2DC(s32);
 void func_800058DC(void *, void (*)());

@@ -14,8 +14,8 @@ extern f32 D_801E7144;
 extern f32 D_801E7148;
 extern f32 D_801E714C;
 extern f32 D_801E7150;
-extern f32 D_801E77F0;
-extern f32 D_801E77F4;
+extern const f32 D_801E77F0;
+extern const f32 D_801E77F4;
 
 extern const f32 D_801E77F0__load_func_801E1BE0;
 extern const f32 D_801E77F4__load_func_801E1BE0;

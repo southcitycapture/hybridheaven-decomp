@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern s32 func_801D58DC();
-extern s32 func_801D58EC();
+extern s32 func_801D58DC(void);
+s32 func_801D58EC(void);
 
 s32 func_801E7058(s32 arg0, s32 arg1) {
     if (D_801F2DB4 == 0) {

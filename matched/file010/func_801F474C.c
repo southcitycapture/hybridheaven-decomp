@@ -19,7 +19,7 @@ typedef struct func_801F474C_Struct {
     func_801F474C_StructMid *unk24;
 } func_801F474C_Struct;
 
-extern s32 D_801F46DC(s32, s16 *, s16 *, f32, f32);
+extern void D_801F46DC(func_801F474C_Struct *, s16 *, s16 *, f32, f32);
 
 void func_801F474C(func_801F474C_Struct *arg0, s16 arg1, f32 arg2, f32 arg3) {
     s32 sum;

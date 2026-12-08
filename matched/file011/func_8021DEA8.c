@@ -1,4 +1,12 @@
 #include "common.h"
+struct func_8021DEA8_Actor {
+    u8 pad0[0xE];
+    u16 unkE;
+    u8 pad10[0x20 - 0x10];
+    u16 unk20;
+    u8 pad22[0x5C - 0x22];
+    struct func_8021DEA8_Actor *unk5C;
+};
 struct func_80220F60_Struct {
     u8 pad0[0xDC];
     s32 unkDC;

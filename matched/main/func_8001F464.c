@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_8001F160(s32, s32);
+extern void func_8001F160(s32 arg0, s32 arg1);
 extern s32 func_8001F364();
 
 s32 func_8001F464(s32 arg0) {

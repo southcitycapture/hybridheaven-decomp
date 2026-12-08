@@ -6,7 +6,7 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(s32, func_801E74DC_Sub);
 void func_801E4F60(u16 arg0);
 typedef struct func_801E74DC_Arg2 {
     u8 pad[0x1C];
@@ -65,7 +65,7 @@ extern void func_801BF1A0(s32);
 extern void func_801C88BC(void);
 extern void func_801E8BD0(void *, s32, void *, u16, void *);
 extern void func_801E7C30(void *, s32, void *, u16);
-extern void func_801EDF0C(void *, s32, void *, u16);
+extern void func_801EDF0C();
 extern void func_801E95D4(void *, s32, void *, u16, s32);
 
 #define G ((func_801EF6F8_StructGlobal *)&D_801BBBF0)

@@ -46,6 +46,7 @@ typedef struct func_8024AF84_StructA1 {
     func_8024AF84_StructObj *objs[11];
 } func_8024AF84_StructA1;
 
+extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 void func_8024AF84(func_8024AF84_StructA0 *arg0, func_8024AF84_StructA1 *arg1) {
     func_8024AF84_StructIn *x;
     s32 i;
@@ -70,7 +71,7 @@ loop:
             arg1->objs[i]->unk30->unk24 = 0x60300;
             arg1->objs[i]->unk30->unk30 = (u32)D_80258FE0 | 0x40000000;
             func_800062F8(arg1->objs[i], 0x80000600);
-            func_8012D8C8(arg0, 0x3D0, 7, 0x3EE66666, 2, i);
+            func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, i);
             arg1->objs[i]->unk30->unk18 = 0.5f;
             arg1->objs[i]->unk30->unk1C = 0.5f;
             arg1->objs[i]->unk30->unk20 = 0.5f;

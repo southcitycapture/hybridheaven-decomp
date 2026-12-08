@@ -318,7 +318,7 @@ struct func_8038D630_Struct2 {
     u8 unk396;
 };
 
-s32 func_8022B640(s32, void *);                     /* extern */
+extern s32 func_8022B640();
 
 void func_8038D630(struct func_8038D630_Struct0 *arg0, struct func_8038D630_Struct1 *arg1, struct func_8038D630_Struct2 *arg2) {
     s32 temp_v0;
@@ -370,7 +370,7 @@ typedef struct func_8038D740_Struct {
 
 extern s32 D_801BBCCC;
 extern void func_8038D7D0();
-extern void func_80229500(void *a, void *b, void *c);
+extern void func_80229500();
 
 void func_8038D740(func_8038D740_Struct *arg0, void *arg1) {
     void *var_a1;

@@ -5,7 +5,7 @@
 
 
 
-extern void func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 a4);
+extern void func_801CC470(s32, s32, s32, s32, f32);
 extern f32 D_801E8D38;
 extern f32 D_801E8D3C;
 extern func_801E64F4_Struct1 *D_801DAB14;

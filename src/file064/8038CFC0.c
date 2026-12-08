@@ -12,7 +12,7 @@ u32 D_8038DBF0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038C
 
 extern void func_800058DC(void *, s32);
 extern s16 func_80228C20(void *);
-extern void func_80229500(void);
+extern void func_80229500();
 extern void func_8038D000();
 
 void func_8038CFC0(void *arg0, void *arg1) {
@@ -275,7 +275,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);

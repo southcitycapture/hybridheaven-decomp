@@ -17,14 +17,14 @@ s32 func_801E1F64(s32 arg0, s32 arg1)
   f32 middle;
   f32 high;
   f32 low;
-  middle = D_801F456C;
-  high = D_801F4570;
+  middle = 19.4f;
+  high = (-54.8f);
   low = -2.0f;
   if (low != low)
   {
     DPRINT((middle, high, low));
   }
-  if (func_8038BEF8(0.0f, 1.0f, 0.3f, 24.2f, D_801F4574, low, 24.0f, D_801F4578, low, middle, high, low, middle, high) != 0)
+  if (func_8038BEF8(0.0f, 1.0f, 0.3f, 24.2f, (-74.9f), low, 24.0f, (-75.1f), low, middle, high, low, middle, high) != 0)
   {
     func_8038BED4();
     return 6;

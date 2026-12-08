@@ -20,7 +20,7 @@ typedef struct func_801E54D4_X {
 extern s32 func_801C1088(s32, s32, s32);
 extern void func_801C10D8(s32, s32);
 extern u32 func_801C1134(s32, s32);
-extern void func_801E51C0();
+extern void func_801E51C0(void);
 extern f32 D_801EB3B0;
 
 s32 func_801E54D4(s32 arg0, s32 arg1) {

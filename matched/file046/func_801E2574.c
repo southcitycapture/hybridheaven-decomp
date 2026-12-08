@@ -1,5 +1,5 @@
 #include "context.h"
-extern void *func_801BF6B0(s32 arg0);
+extern void *func_801BF6B0(s32);
 
 typedef struct func_801E2574_Struct {
     u8 pad[0xC];

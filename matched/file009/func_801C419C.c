@@ -14,7 +14,7 @@ struct func_801C4058_Node {
     f32 u30, u34, u38, u3C, u40, u44;
 };
 extern struct func_801C4058_Struct *D_801BBCD8;
-extern u8 D_801E2C08[];
+extern const u8 D_801E2C08[];
 
 void func_801C419C(s32 arg0, f32 arg1, f32 arg2, s16 arg3, f32 arg4) {
     s16 a;

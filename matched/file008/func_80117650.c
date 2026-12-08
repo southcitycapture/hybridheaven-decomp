@@ -13,7 +13,7 @@ extern f32 func_8002FC20(f32);
 
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern void func_8001DFFC(s32, s32, s32, void *, s32, s32, s32, s32);
-extern u8 D_80189540[];
+extern const u8 D_80189540[];
 
 void func_80117650(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     f32 sp50;

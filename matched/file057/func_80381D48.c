@@ -16,10 +16,10 @@ struct func_80381E78_Struct;
 extern void func_8001B204();
 void func_80381E78(struct func_80381E78_Struct *arg0, s32 arg1);
 extern u8 D_803898E0[];
-extern u8 D_8038C9B0[];
-extern u8 D_8038C9B8[];
-extern u8 D_8038C9C0[];
-extern u8 D_8038C9C8[];
+extern const u8 D_8038C9B0[];
+extern const u8 D_8038C9B8[];
+extern const u8 D_8038C9C0[];
+extern const u8 D_8038C9C8[];
 
 void func_80381D48(s32 arg0, s32 arg1) {
     u8 *sp24;

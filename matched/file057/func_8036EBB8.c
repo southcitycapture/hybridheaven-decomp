@@ -86,8 +86,8 @@ typedef struct func_8036EBB8_Actor {
 #define DB ((func_8036EBB8_StructD *)&D_801BBBF0)
 
 extern s32 func_802233B0();
-extern s32 func_8022397C();
-extern void func_80006214();
+extern void func_8022397C();
+extern s32 func_80006214();
 extern u16 func_80011590(u16);
 extern void func_8013B808(void *, s32, s32);
 extern void func_8036445C(void *, void *, u8, s32);

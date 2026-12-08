@@ -29,7 +29,7 @@ typedef struct func_8023AE34_Struct {
     func_8023AE34_Struct2 *unk94;
 } func_8023AE34_Struct;
 
-extern s32 D_8023A3C4(u8);
+extern u8 D_8023A3C4(u8, u16, void *);
 extern s32 D_8023A4EC(u8);
 
 s32 func_8023AE34(void *arg0) {

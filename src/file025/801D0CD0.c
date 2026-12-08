@@ -353,7 +353,7 @@ extern func_801D12B8_Struct D_801DB0B4[];
 s64 D_801E1358;
 extern u32 D_801E1360;
 extern f64 D_801DD4A0;
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C(void);
 extern f64 func_80034C24(u64);
 
 #undef D_801DB0B4

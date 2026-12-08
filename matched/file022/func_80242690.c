@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC(void *, void *);
+extern void func_800058DC(s32 arg0, void *arg1);
 extern void func_802426D8();
 
 void func_80242690(u8 *arg0, void **arg1) {

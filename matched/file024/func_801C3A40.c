@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_801CED50[];
+extern const u8 D_801CED50[];
 extern u8 D_801C56B8[];
 void func_801C3BA4();
 void func_801C4C7C();

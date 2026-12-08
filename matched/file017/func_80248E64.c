@@ -25,7 +25,7 @@ typedef struct func_80248E64_StructHold {
     func_80248E64_StructVec *unk30;
 } func_80248E64_StructHold;
 extern func_80248E64_StructHold *D_801BBCD8;
-extern u8 D_8025CB28[];
+extern const u8 D_8025CB28[];
 extern s32 func_801C2FF8(void);
 extern s32 func_8012C97C(s32, s32);
 extern void func_802490A4();

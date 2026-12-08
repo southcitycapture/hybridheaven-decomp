@@ -13,7 +13,7 @@ struct func_80380EEC_Struct {
     f32 unk9C;
 };
 
-extern void func_8001F74C(void);
+extern void func_8001F74C(void *);
 extern void func_8001F75C(void *);
 extern u16 D_801BCAE0;
 extern s32 D_80388E0C[];
@@ -22,7 +22,7 @@ void func_80380EEC(struct func_80380EEC_Struct *arg0, s32 arg1) {
     void (*temp_v0)(void *, s32);
 
     if (D_801BCAE0 & 0x10) {
-        func_8001F74C();
+        func_8001F74C(arg0);
     } else {
         func_8001F75C(arg0);
     }

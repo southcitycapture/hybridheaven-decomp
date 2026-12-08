@@ -842,8 +842,8 @@ struct func_8038D660_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8
 struct func_8038D660_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
 extern struct func_8038D660_StructG D_801BBBF0;
 extern u8 func_8022B3E0[];
-extern void func_800058DC(void *, void *, void *);
-extern s32 func_8022AB58(void *, void *, void *);
+extern void func_800058DC();
+extern s32 func_8022AB58();
 
 void func_8038D660(struct func_8038D660_StructA *arg0, s32 arg1) {
     struct func_8038D660_StructB *a1;

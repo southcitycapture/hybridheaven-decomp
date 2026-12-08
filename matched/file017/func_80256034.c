@@ -19,7 +19,7 @@ typedef struct func_80256034_Cmd { s16 a; s32 b; f32 c; s16 d; } func_80256034_C
 extern f32 func_8001EB64(s16);
 extern f32 func_8001EAD0(s16);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
-extern u8 D_8025DB6C[];
+extern const u8 D_8025DB6C[];
 extern u8 D_80259734[];
 extern u8 D_80259748[];
 

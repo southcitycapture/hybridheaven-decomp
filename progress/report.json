@@ -5,17 +5,17 @@
     "matched_code": "2822068",
     "matched_code_percent": 99.8272344206764,
     "total_data": "1065808",
-    "matched_data": "1062748",
-    "matched_data_percent": 99.71289387957306,
+    "matched_data": "1063196",
+    "matched_data_percent": 99.75492771681203,
     "total_functions": 15938,
     "matched_functions": 15910,
     "matched_functions_percent": 99.82431923704354,
-    "complete_code": "2276672",
-    "complete_code_percent": 80.534515,
+    "complete_code": "2447712",
+    "complete_code_percent": 86.58484,
     "complete_data": "0",
     "complete_data_percent": 0.0,
-    "total_units": 516,
-    "complete_units": 407
+    "total_units": 520,
+    "complete_units": 423
   },
   "units": [
     {
@@ -161,7 +161,7 @@
         "total_code": "2092",
         "matched_code": "2092",
         "matched_code_percent": 100.0,
-        "total_data": "12016",
+        "total_data": "544",
         "total_functions": 5,
         "matched_functions": 5,
         "matched_functions_percent": 100.0,
@@ -171,7 +171,7 @@
         "complete_data_percent": 0.0,
         "total_units": 1,
         "complete_units": 1,
-        "matched_data": "12016",
+        "matched_data": "544",
         "matched_data_percent": 100.0
       },
       "sections": [
@@ -187,9 +187,9 @@
         },
         {
           "name": ".rodata",
-          "size": "12016",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "size": "544",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -600,8 +600,8 @@
         {
           "name": ".rodata",
           "size": "1120",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -702,8 +702,8 @@
         {
           "name": ".rodata",
           "size": "5344",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -753,20 +753,20 @@
       "name": "file008/80113140",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "9432",
-        "matched_code": "9432",
+        "total_code": "5760",
+        "matched_code": "5760",
         "matched_code_percent": 100.0,
-        "total_data": "3744",
-        "total_functions": 13,
-        "matched_functions": 13,
+        "total_data": "2800",
+        "total_functions": 6,
+        "matched_functions": 6,
         "matched_functions_percent": 100.0,
-        "complete_code": "9432",
+        "complete_code": "5760",
         "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 0.0,
         "total_units": 1,
         "complete_units": 1,
-        "matched_data": "3744",
+        "matched_data": "2800",
         "matched_data_percent": 100.0
       },
       "sections": [
@@ -782,13 +782,13 @@
         },
         {
           "name": ".rodata",
-          "size": "3744",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "size": "2800",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
-          "size": "9440",
+          "size": "5760",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -835,55 +835,108 @@
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "5656"
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "progress_categories": [
+          "overlays"
+        ]
+      }
+    },
+    {
+      "name": "file008/801147C0",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "3672",
+        "matched_code": "3672",
+        "matched_code_percent": 100.0,
+        "total_data": "944",
+        "total_functions": 7,
+        "matched_functions": 7,
+        "matched_functions_percent": 100.0,
+        "complete_code": "3672",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "944",
+        "matched_data_percent": 100.0
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
         },
+        {
+          "name": ".data",
+          "metadata": {},
+          "size": "0",
+          "fuzzy_match_percent": 100.0
+        },
+        {
+          "name": ".rodata",
+          "size": "944",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "3680",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "func_801147C0",
           "size": "448",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5760"
+          "address": "0"
         },
         {
           "name": "func_80114980",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6208"
+          "address": "448"
         },
         {
           "name": "func_801149C4",
           "size": "2292",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6276"
+          "address": "516"
         },
         {
           "name": "func_801152B8",
           "size": "216",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "8568"
+          "address": "2808"
         },
         {
           "name": "func_80115390",
           "size": "236",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "8784"
+          "address": "3024"
         },
         {
           "name": "func_8011547C",
           "size": "40",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "9020"
+          "address": "3260"
         },
         {
           "name": "func_801154A4",
           "size": "372",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "9060"
+          "address": "3300"
         }
       ],
       "metadata": {
@@ -1378,8 +1431,8 @@
         {
           "name": ".rodata",
           "size": "880",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -2056,18 +2109,21 @@
       "name": "file008/80124ED0",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "11932",
-        "matched_code": "11932",
+        "total_code": "10464",
+        "matched_code": "10464",
         "matched_code_percent": 100.0,
-        "total_data": "4144",
-        "total_functions": 45,
-        "matched_functions": 45,
+        "total_data": "3888",
+        "total_functions": 39,
+        "matched_functions": 39,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "3856",
-        "matched_data_percent": 93.05019305019304,
+        "complete_code": "10464",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "3888",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -2082,13 +2138,13 @@
         },
         {
           "name": ".rodata",
-          "size": "4144",
-          "metadata": {},
-          "fuzzy_match_percent": 93.05019305019304
+          "size": "3888",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
-          "size": "11936",
+          "size": "10464",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -2366,52 +2422,105 @@
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "10236"
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "progress_categories": [
+          "overlays"
+        ]
+      }
+    },
+    {
+      "name": "file008/801277B0",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "1468",
+        "matched_code": "1468",
+        "matched_code_percent": 100.0,
+        "total_data": "256",
+        "total_functions": 6,
+        "matched_functions": 6,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1468",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "256",
+        "matched_data_percent": 100.0
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
         },
+        {
+          "name": ".data",
+          "metadata": {},
+          "size": "0",
+          "fuzzy_match_percent": 100.0
+        },
+        {
+          "name": ".rodata",
+          "size": "256",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "1472",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "func_801277B0",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "10464"
+          "address": "0"
         },
         {
           "name": "func_801277BC",
           "size": "68",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "10476"
+          "address": "12"
         },
         {
           "name": "func_80127800",
           "size": "280",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "10544"
+          "address": "80"
         },
         {
           "name": "func_80127918",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "10824"
+          "address": "360"
         },
         {
           "name": "func_80127924",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "10836"
+          "address": "372"
         },
         {
           "name": "func_8012798C",
           "size": "992",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "10940"
+          "address": "476"
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -2428,11 +2537,14 @@
         "total_functions": 18,
         "matched_functions": 18,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "448",
-        "matched_data_percent": 96.55172413793103,
+        "complete_code": "7844",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "464",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -2448,8 +2560,8 @@
         {
           "name": ".rodata",
           "size": "464",
-          "metadata": {},
-          "fuzzy_match_percent": 96.55172413793103
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -2587,7 +2699,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -2679,11 +2791,14 @@
         "total_functions": 25,
         "matched_functions": 25,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "456",
-        "matched_data_percent": 98.27586206896552,
+        "complete_code": "8872",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "464",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -2699,8 +2814,8 @@
         {
           "name": ".rodata",
           "size": "464",
-          "metadata": {},
-          "fuzzy_match_percent": 98.27586206896552
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -2887,7 +3002,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -3384,21 +3499,21 @@
       "name": "file008/80130310",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "6636",
-        "matched_code": "6636",
+        "total_code": "1936",
+        "matched_code": "1936",
         "matched_code_percent": 100.0,
-        "total_data": "96",
-        "total_functions": 24,
-        "matched_functions": 24,
+        "matched_data_percent": 100.0,
+        "total_functions": 12,
+        "matched_functions": 12,
         "matched_functions_percent": 100.0,
-        "complete_code": "6636",
+        "complete_code": "1936",
         "complete_code_percent": 100.0,
-        "complete_data": "0",
         "complete_data_percent": 0.0,
         "total_units": 1,
         "complete_units": 1,
-        "matched_data": "96",
-        "matched_data_percent": 100.0
+        "total_data": "32",
+        "matched_data": "32",
+        "complete_data": "0"
       },
       "sections": [
         {
@@ -3412,16 +3527,16 @@
           "fuzzy_match_percent": 100.0
         },
         {
-          "name": ".rodata",
-          "size": "96",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
-        },
-        {
           "name": ".text",
-          "size": "6640",
+          "size": "1936",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
+        },
+        {
+          "name": ".rodata",
+          "metadata": {},
+          "size": "32",
+          "fuzzy_match_percent": 100.0
         }
       ],
       "functions": [
@@ -3508,90 +3623,143 @@
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "1800"
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "progress_categories": [
+          "overlays"
+        ]
+      }
+    },
+    {
+      "name": "file008/80130AA0",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "4700",
+        "matched_code": "4700",
+        "matched_code_percent": 100.0,
+        "total_data": "64",
+        "total_functions": 12,
+        "matched_functions": 12,
+        "matched_functions_percent": 100.0,
+        "complete_code": "4700",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "64",
+        "matched_data_percent": 100.0
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
         },
+        {
+          "name": ".data",
+          "metadata": {},
+          "size": "0",
+          "fuzzy_match_percent": 100.0
+        },
+        {
+          "name": ".rodata",
+          "size": "64",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "4704",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "func_80130AA0",
           "size": "416",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "1936"
+          "address": "0"
         },
         {
           "name": "func_80130C40",
           "size": "124",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2352"
+          "address": "416"
         },
         {
           "name": "func_80130CBC",
           "size": "376",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2476"
+          "address": "540"
         },
         {
           "name": "func_80130E34",
           "size": "320",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "2852"
+          "address": "916"
         },
         {
           "name": "func_80130F74",
           "size": "256",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3172"
+          "address": "1236"
         },
         {
           "name": "func_80131074",
           "size": "388",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3428"
+          "address": "1492"
         },
         {
           "name": "func_801311F8",
           "size": "944",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "3816"
+          "address": "1880"
         },
         {
           "name": "func_801315A8",
           "size": "404",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "4760"
+          "address": "2824"
         },
         {
           "name": "func_8013173C",
           "size": "412",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5164"
+          "address": "3228"
         },
         {
           "name": "func_801318D8",
           "size": "588",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5576"
+          "address": "3640"
         },
         {
           "name": "func_80131B24",
           "size": "416",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6164"
+          "address": "4228"
         },
         {
           "name": "func_80131CC4",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6580"
+          "address": "4644"
         }
       ],
       "metadata": {
@@ -3635,8 +3803,8 @@
         {
           "name": ".rodata",
           "size": "160",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -4681,8 +4849,8 @@
         {
           "name": ".rodata",
           "size": "720",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -5743,8 +5911,8 @@
         {
           "name": ".rodata",
           "size": "1968",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -9390,11 +9558,14 @@
         "total_functions": 105,
         "matched_functions": 105,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "656",
-        "matched_data_percent": 97.61904761904762,
+        "complete_code": "35280",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "672",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -9410,8 +9581,8 @@
         {
           "name": ".rodata",
           "size": "672",
-          "metadata": {},
-          "fuzzy_match_percent": 97.61904761904762
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -10158,7 +10329,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -11463,18 +11634,18 @@
         "total_code": "1208",
         "matched_code": "1208",
         "matched_code_percent": 100.0,
-        "total_data": "1120",
+        "matched_data_percent": 100.0,
         "total_functions": 2,
         "matched_functions": 2,
         "matched_functions_percent": 100.0,
         "complete_code": "1208",
         "complete_code_percent": 100.0,
-        "complete_data": "0",
         "complete_data_percent": 0.0,
         "total_units": 1,
         "complete_units": 1,
-        "matched_data": "1120",
-        "matched_data_percent": 100.0
+        "total_data": "16",
+        "matched_data": "16",
+        "complete_data": "0"
       },
       "sections": [
         {
@@ -11488,16 +11659,16 @@
           "fuzzy_match_percent": 100.0
         },
         {
-          "name": ".rodata",
-          "size": "1120",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
-        },
-        {
           "name": ".text",
           "size": "1216",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
+        },
+        {
+          "name": ".rodata",
+          "metadata": {},
+          "size": "16",
+          "fuzzy_match_percent": 100.0
         }
       ],
       "functions": [
@@ -14346,7 +14517,7 @@
         "total_code": "7916",
         "matched_code": "7916",
         "matched_code_percent": 100.0,
-        "total_data": "3968",
+        "total_data": "3904",
         "total_functions": 3,
         "matched_functions": 3,
         "matched_functions_percent": 100.0,
@@ -14356,7 +14527,7 @@
         "complete_data_percent": 0.0,
         "total_units": 1,
         "complete_units": 1,
-        "matched_data": "3968",
+        "matched_data": "3904",
         "matched_data_percent": 100.0
       },
       "sections": [
@@ -14372,9 +14543,9 @@
         },
         {
           "name": ".rodata",
-          "size": "3968",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "size": "3904",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -14420,18 +14591,18 @@
         "total_code": "2668",
         "matched_code": "2668",
         "matched_code_percent": 100.0,
-        "matched_data_percent": 100.0,
+        "total_data": "96",
         "total_functions": 5,
         "matched_functions": 5,
         "matched_functions_percent": 100.0,
         "complete_code": "2668",
         "complete_code_percent": 100.0,
+        "complete_data": "0",
         "complete_data_percent": 0.0,
         "total_units": 1,
         "complete_units": 1,
-        "total_data": "32",
-        "matched_data": "32",
-        "complete_data": "0"
+        "matched_data": "96",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -14445,16 +14616,16 @@
           "fuzzy_match_percent": 100.0
         },
         {
-          "name": ".text",
-          "size": "2672",
+          "name": ".rodata",
+          "size": "96",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         },
         {
-          "name": ".rodata",
-          "metadata": {},
-          "size": "32",
-          "fuzzy_match_percent": 100.0
+          "name": ".text",
+          "size": "2672",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         }
       ],
       "functions": [
@@ -17069,11 +17240,14 @@
         "total_functions": 91,
         "matched_functions": 91,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "164",
-        "matched_data_percent": 93.18181818181819,
+        "complete_code": "23988",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "176",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -17089,8 +17263,8 @@
         {
           "name": ".rodata",
           "size": "176",
-          "metadata": {},
-          "fuzzy_match_percent": 93.18181818181819
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -17739,7 +17913,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -20031,11 +20205,14 @@
         "total_functions": 51,
         "matched_functions": 51,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "1380",
-        "matched_data_percent": 98.01136363636364,
+        "complete_code": "16516",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "1408",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -20051,8 +20228,8 @@
         {
           "name": ".rodata",
           "size": "1376",
-          "metadata": {},
-          "fuzzy_match_percent": 97.96511627906976
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -20421,7 +20598,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -22640,8 +22817,8 @@
         {
           "name": ".rodata",
           "size": "1888",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -23264,8 +23441,8 @@
         {
           "name": ".rodata",
           "size": "1200",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -25041,11 +25218,14 @@
         "total_functions": 27,
         "matched_functions": 27,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "732",
-        "matched_data_percent": 97.34042553191489,
+        "complete_code": "10780",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "752",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -25061,8 +25241,8 @@
         {
           "name": ".rodata",
           "size": "752",
-          "metadata": {},
-          "fuzzy_match_percent": 97.34042553191489
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -25263,7 +25443,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -25280,11 +25460,14 @@
         "total_functions": 21,
         "matched_functions": 21,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "660",
-        "matched_data_percent": 98.21428571428571,
+        "complete_code": "9404",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "672",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -25300,8 +25483,8 @@
         {
           "name": ".rodata",
           "size": "672",
-          "metadata": {},
-          "fuzzy_match_percent": 98.21428571428571
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -25460,7 +25643,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -25500,8 +25683,8 @@
         {
           "name": ".rodata",
           "size": "688",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -25677,11 +25860,14 @@
         "total_functions": 20,
         "matched_functions": 20,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "680",
-        "matched_data_percent": 98.83720930232558,
+        "complete_code": "8800",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "688",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -25697,8 +25883,8 @@
         {
           "name": ".rodata",
           "size": "688",
-          "metadata": {},
-          "fuzzy_match_percent": 98.83720930232558
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -25850,7 +26036,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -25890,8 +26076,8 @@
         {
           "name": ".rodata",
           "size": "1152",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -29152,21 +29338,21 @@
       "name": "file022/802408F0",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "8388",
-        "matched_code": "8388",
+        "total_code": "4672",
+        "matched_code": "4672",
         "matched_code_percent": 100.0,
-        "total_data": "128",
-        "total_functions": 60,
-        "matched_functions": 60,
+        "total_data": "80",
+        "total_functions": 35,
+        "matched_functions": 35,
         "matched_functions_percent": 100.0,
-        "complete_code": "8388",
+        "complete_code": "4672",
         "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 0.0,
         "total_units": 1,
         "complete_units": 1,
-        "matched_data": "124",
-        "matched_data_percent": 96.875
+        "matched_data": "80",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -29181,13 +29367,13 @@
         },
         {
           "name": ".rodata",
-          "size": "128",
-          "metadata": {},
-          "fuzzy_match_percent": 96.875
+          "size": "80",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
-          "size": "8400",
+          "size": "4672",
           "fuzzy_match_percent": 100.0,
           "metadata": {}
         }
@@ -29437,181 +29623,234 @@
           "fuzzy_match_percent": 100.0,
           "metadata": {},
           "address": "4660"
+        }
+      ],
+      "metadata": {
+        "complete": true,
+        "progress_categories": [
+          "overlays"
+        ]
+      }
+    },
+    {
+      "name": "file022/80241B30",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "3716",
+        "matched_code": "3716",
+        "matched_code_percent": 100.0,
+        "total_data": "48",
+        "total_functions": 25,
+        "matched_functions": 25,
+        "matched_functions_percent": 100.0,
+        "complete_code": "3716",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "48",
+        "matched_data_percent": 100.0
+      },
+      "sections": [
+        {
+          "name": ".bss",
+          "metadata": {}
         },
+        {
+          "name": ".data",
+          "metadata": {},
+          "size": "0",
+          "fuzzy_match_percent": 100.0
+        },
+        {
+          "name": ".rodata",
+          "size": "48",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        },
+        {
+          "name": ".text",
+          "size": "3728",
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
+        }
+      ],
+      "functions": [
         {
           "name": "func_80241B30",
           "size": "92",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "4672"
+          "address": "0"
         },
         {
           "name": "func_80241B8C",
           "size": "240",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "4764"
+          "address": "92"
         },
         {
           "name": "func_80241C7C",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5004"
+          "address": "332"
         },
         {
           "name": "func_80241CB4",
           "size": "280",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5060"
+          "address": "388"
         },
         {
           "name": "func_80241DCC",
           "size": "80",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5340"
+          "address": "668"
         },
         {
           "name": "func_80241E1C",
           "size": "216",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5420"
+          "address": "748"
         },
         {
           "name": "func_80241EF4",
           "size": "56",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5636"
+          "address": "964"
         },
         {
           "name": "func_80241F2C",
           "size": "264",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5692"
+          "address": "1020"
         },
         {
           "name": "func_80242034",
           "size": "268",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "5956"
+          "address": "1284"
         },
         {
           "name": "func_80242140",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6224"
+          "address": "1552"
         },
         {
           "name": "func_8024217C",
           "size": "164",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6284"
+          "address": "1612"
         },
         {
           "name": "func_80242220",
           "size": "60",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6448"
+          "address": "1776"
         },
         {
           "name": "func_8024225C",
           "size": "108",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6508"
+          "address": "1836"
         },
         {
           "name": "func_802422C8",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6616"
+          "address": "1944"
         },
         {
           "name": "func_802422D4",
           "size": "320",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6628"
+          "address": "1956"
         },
         {
           "name": "func_80242414",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "6948"
+          "address": "2276"
         },
         {
           "name": "func_8024247C",
           "size": "112",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "7052"
+          "address": "2380"
         },
         {
           "name": "func_802424EC",
           "size": "12",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "7164"
+          "address": "2492"
         },
         {
           "name": "func_802424F8",
           "size": "408",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "7176"
+          "address": "2504"
         },
         {
           "name": "func_80242690",
           "size": "72",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "7584"
+          "address": "2912"
         },
         {
           "name": "func_802426D8",
           "size": "244",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "7656"
+          "address": "2984"
         },
         {
           "name": "func_802427CC",
           "size": "236",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "7900"
+          "address": "3228"
         },
         {
           "name": "func_802428B8",
           "size": "64",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "8136"
+          "address": "3464"
         },
         {
           "name": "func_802428F8",
           "size": "84",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "8200"
+          "address": "3528"
         },
         {
           "name": "func_8024294C",
           "size": "104",
           "fuzzy_match_percent": 100.0,
           "metadata": {},
-          "address": "8284"
+          "address": "3612"
         }
       ],
       "metadata": {
@@ -29655,8 +29894,8 @@
         {
           "name": ".rodata",
           "size": "336",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -29836,11 +30075,14 @@
         "total_functions": 17,
         "matched_functions": 17,
         "matched_functions_percent": 100.0,
-        "total_units": 1,
-        "matched_data": "252",
-        "matched_data_percent": 98.4375,
+        "complete_code": "6544",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
-        "complete_data_percent": 0.0
+        "complete_data_percent": 0.0,
+        "total_units": 1,
+        "complete_units": 1,
+        "matched_data": "256",
+        "matched_data_percent": 100.0
       },
       "sections": [
         {
@@ -29856,8 +30098,8 @@
         {
           "name": ".rodata",
           "size": "256",
-          "metadata": {},
-          "fuzzy_match_percent": 98.4375
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -29988,7 +30230,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -30028,8 +30270,8 @@
         {
           "name": ".rodata",
           "size": "1984",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -31023,8 +31265,8 @@
         {
           "name": ".rodata",
           "size": "560",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -74882,14 +75124,17 @@
         "total_code": "26748",
         "matched_code": "26748",
         "matched_code_percent": 100.0,
-        "matched_data_percent": 97.27272727272727,
+        "matched_data_percent": 100.0,
         "total_functions": 306,
         "matched_functions": 306,
         "matched_functions_percent": 100.0,
+        "complete_code": "26748",
+        "complete_code_percent": 100.0,
         "complete_data_percent": 0.0,
         "total_units": 1,
+        "complete_units": 1,
         "total_data": "880",
-        "matched_data": "856",
+        "matched_data": "880",
         "complete_data": "0"
       },
       "sections": [
@@ -74913,7 +75158,7 @@
           "name": ".rodata",
           "metadata": {},
           "size": "880",
-          "fuzzy_match_percent": 97.27272727272727
+          "fuzzy_match_percent": 100.0
         }
       ],
       "functions": [
@@ -77061,7 +77306,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -110296,8 +110541,8 @@
         {
           "name": ".rodata",
           "size": "368",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -111626,8 +111871,8 @@
         {
           "name": ".rodata",
           "size": "272",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -112797,8 +113042,8 @@
         {
           "name": ".rodata",
           "size": "816",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -115428,8 +115673,8 @@
         {
           "name": ".rodata",
           "size": "3440",
-          "metadata": {},
-          "fuzzy_match_percent": 100.0
+          "fuzzy_match_percent": 100.0,
+          "metadata": {}
         },
         {
           "name": ".text",
@@ -119717,14 +119962,17 @@
         "total_code": "4332",
         "matched_code": "4332",
         "matched_code_percent": 100.0,
-        "matched_data_percent": 75.0,
+        "matched_data_percent": 100.0,
         "total_functions": 52,
         "matched_functions": 52,
         "matched_functions_percent": 100.0,
+        "complete_code": "4332",
+        "complete_code_percent": 100.0,
         "complete_data_percent": 0.0,
         "total_units": 1,
+        "complete_units": 1,
         "total_data": "32",
-        "matched_data": "24",
+        "matched_data": "32",
         "complete_data": "0"
       },
       "sections": [
@@ -119748,7 +119996,7 @@
           "name": ".rodata",
           "metadata": {},
           "size": "32",
-          "fuzzy_match_percent": 75.0
+          "fuzzy_match_percent": 100.0
         }
       ],
       "functions": [
@@ -120118,7 +120366,7 @@
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "progress_categories": [
           "overlays"
         ]
@@ -133915,8 +134163,8 @@
       "name": "data/file008/data_80163980",
       "measures": {
         "total_units": 1,
-        "total_data": "126928",
-        "matched_data": "126928",
+        "total_data": "138400",
+        "matched_data": "138400",
         "matched_data_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 0.0
@@ -133925,7 +134173,7 @@
         {
           "name": ".data",
           "metadata": {},
-          "size": "126928",
+          "size": "138400",
           "fuzzy_match_percent": 100.0
         }
       ],
@@ -134011,8 +134259,8 @@
       "name": "data/file010/data_80216B70",
       "measures": {
         "total_units": 1,
-        "total_data": "4432",
-        "matched_data": "4432",
+        "total_data": "5536",
+        "matched_data": "5536",
         "matched_data_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 0.0
@@ -134021,7 +134269,7 @@
         {
           "name": ".data",
           "metadata": {},
-          "size": "4432",
+          "size": "5536",
           "fuzzy_match_percent": 100.0
         }
       ],
@@ -135600,17 +135848,17 @@
         "matched_code": "2611752",
         "matched_code_percent": 100.0,
         "total_data": "964896",
-        "matched_data": "963868",
-        "matched_data_percent": 99.8934600205618,
+        "matched_data": "964316",
+        "matched_data_percent": 99.9398898948695,
         "total_functions": 15124,
         "matched_functions": 15124,
         "matched_functions_percent": 100.0,
-        "complete_code": "2066740",
-        "complete_code_percent": 79.132324,
+        "complete_code": "2237780",
+        "complete_code_percent": 85.68118,
         "complete_data": "0",
         "complete_data_percent": 0.0,
-        "total_units": 351,
-        "complete_units": 268
+        "total_units": 355,
+        "complete_units": 284
       }
     }
   ]

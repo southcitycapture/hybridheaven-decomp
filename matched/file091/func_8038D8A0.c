@@ -25,7 +25,7 @@ typedef struct func_8038D8A0_Glob {
 extern func_8038D8A0_Glob D_801BBBF0;
 extern u8 func_8022B3E0[];
 extern s32 func_8022AB58();
-extern void D_8038D744(void *, void *, void *, void *);
+extern void D_8038D744();
 
 void func_8038D8A0(func_8038D8A0_Struct *arg0, s32 arg1) {
     u8 *a1;

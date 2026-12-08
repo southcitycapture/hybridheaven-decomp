@@ -12,6 +12,7 @@ typedef struct func_801C258C_Arg0 {
     u16 unk3C;
 } func_801C258C_Arg0;
 
+extern s32 D_801CFCF4;
 void func_801C258C(func_801C258C_Arg0 *arg0, s32 arg1) {
     func_801C258C_Node *n;
     u8 i;

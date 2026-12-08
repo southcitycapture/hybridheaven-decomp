@@ -1,4 +1,8 @@
 #include "common.h"
+typedef struct func_80246DA0_StructInner {
+    u8 pad0[0x78];
+    s16 unk78;
+} func_80246DA0_StructInner;
 typedef struct func_802474E4_StructNode {
     u8 pad0[0x4];
     f32 unk4;

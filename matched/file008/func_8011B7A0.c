@@ -22,7 +22,7 @@ typedef struct func_8011B7A0_P {
     u8 pad0[8]; func_8011B7A0_K **unk8; func_8011B7A0_K *unkC; func_8011B7A0_K **unk10;
 } func_8011B7A0_P;
 
-extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s16, s16);
 extern u8 D_80189EDC[];
 extern func_8011B7A0_O *D_801BBBC4;
 extern func_8011B7A0_P D_80164DAC;

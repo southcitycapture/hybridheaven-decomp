@@ -9,7 +9,7 @@ extern f32 D_8025CFF8;
 extern s32 D_8025DDE0;
 extern f64 D_8025CFF0;
 void func_8024BB18(s32 arg0, s32 arg1);
-extern void D_8024CEA0(void);
+extern void D_8024CEA0();
 
 void func_8024B96C(func_8024B2A4_Struct *arg0, s32 s) {
     f32 sp44;

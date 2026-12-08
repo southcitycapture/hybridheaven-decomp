@@ -57,7 +57,7 @@ extern void *func_8013B570(void *, u16, u8, u8, s32);
 void func_80240AD4(u64 arg0);
 extern func_8024096C_Ent *func_80005670(s32, void *);
 extern s32 func_80126968(void);
-extern func_8024096C_Ent *func_8012C4D0(s32, func_8024096C_Vals, s32, s32, u8);
+extern func_8024096C_Ent *func_8012C4D0(void *, func_8024096C_Vals, s32);
 extern u8 D_80248ADC[];
 extern u8 D_80248AF0[];
 extern u8 D_80248D98[];

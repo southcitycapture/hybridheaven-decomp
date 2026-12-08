@@ -1636,9 +1636,9 @@ struct func_8023BC98_Obj {
     u8 pad28[0x98 - 0x28];
     u8 *unk98;
 };
-extern void D_8023A9D8(s32, s16, s32, void *);
+extern void D_8023A9D8();
 extern void D_8023B3CC(s32);
-extern void D_80147D60(s32, s16, void *, void *);
+extern void D_80147D60();
 
 #define arg0 ((struct func_8023BC98_Obj *)argp)
 void func_8023BC98(void *argp, s32 arg1) {

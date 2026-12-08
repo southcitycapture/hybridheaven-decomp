@@ -6,7 +6,7 @@ struct func_80246828_Triple {
     s32 unk8;
 };
 extern struct func_80246828_Triple D_802484B8;
-extern void func_800058DC(void *, void *);
+extern void func_800058DC();
 extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_802438E4_Table {
     s32 unk0;
@@ -35,7 +35,7 @@ struct func_80246478_Obj {
     s16 unk94;
 };
 
-extern u8 D_8024A9F4[];
+extern const u8 D_8024A9F4[];
 extern u8 func_8024664C[];
 struct func_80246510_Struct3 {
     u8 pad[0x30];

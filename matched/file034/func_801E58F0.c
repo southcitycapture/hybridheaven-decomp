@@ -34,6 +34,6 @@ s32 func_801E58F0(s32 arg0, s32 arg1) {
         return 5;
     }
     temp_v0 = D_801DAB14->unk8->unk8->unk24->unk2C;
-    func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x676, D_801E967C, 1.0f);
+    func_8038D33C(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x676, 1.2f, 1.0f);
     return 6;
 }

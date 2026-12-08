@@ -5,7 +5,7 @@ extern int D_8021AFC8;
 extern void func_800058DC(void *, s32);
 extern s32 func_80010550(s32, void *);
 extern void func_800111E0(s32, void *);
-extern s32 func_80011258(s32 *, u16 *);
+extern void func_80011258(s32, s32, u16);
 extern void func_800112B0(s32, u16 *);
 extern s32 func_80011328(s32 *, u16 *);
 extern void func_80011380(s32, u16 *);
@@ -18,7 +18,7 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(s32, func_801E74DC_Sub);
 extern void func_801BF1A0(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 void func_801E4F60(u16 arg0);

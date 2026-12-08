@@ -24,6 +24,7 @@ struct func_801D8ADC_StructRoot {
 };
 extern u8 D_801DA138[];
 
+extern s32 func_80006214(void *);
 void func_801D8ADC(u8 arg0) {
     s32 offset;
     s32 *entry;

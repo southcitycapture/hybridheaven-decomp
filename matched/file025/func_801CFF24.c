@@ -9,6 +9,7 @@ struct func_801CFF24_Struct {
     s32 unk24;
 };
 
+extern s32 func_80006214(void *);
 void func_801CFF24(struct func_801CFF24_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
         func_8012D844(arg0, 0x57, 0);

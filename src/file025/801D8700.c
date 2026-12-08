@@ -41,7 +41,7 @@ struct func_801D87AC_Q { u8 pad[4]; struct func_801D87AC_R *p; };
 extern s32 func_801CC540();
 extern s32 func_800058DC();
 void func_801D8BD0(s32 arg0);
-extern void func_80006214();
+extern s32 func_80006214(void *);
 struct func_801D8AA4_Struct;
 extern struct func_801D8AA4_Struct D_801E1BC8;
 extern void func_8013A28C(void *, struct func_801D87AC_V);
@@ -197,7 +197,7 @@ void func_801D8ADC(u8 arg0) {
 extern s32 func_801C354C(s32);
 
 void func_801D8BD0(s32 arg0) {
-    func_80006214();
+    func_80006214(arg0);
     D_801DBB80 = func_801C354C(arg0) == 0;
 }
 

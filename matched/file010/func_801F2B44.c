@@ -28,9 +28,10 @@ struct func_801F2B44_Struct0 {
     u8 pad28[0x10];
     struct func_801F2B44_Struct3 *unk38;
 };
-extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
+extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 extern void func_801F1D74(func_801F1D74_Arg0 *arg0, s32 arg1);
 
+extern void func_800058DC(s32, void *);
 void func_801F2B44(struct func_801F2B44_Struct0 *arg0, void *arg1) {
     struct func_801F2B44_Struct1 *v = (struct func_801F2B44_Struct1 *)arg0->unk24->unk30;
     if (func_8012AAE8(arg0, v->unk4, (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5), v->unkC, (f32)(arg0->unk38->unk10 & 0xFFFF)) == 0) {

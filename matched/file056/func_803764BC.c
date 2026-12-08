@@ -47,7 +47,7 @@ struct func_803764BC_Ctx {
 };
 extern s32 func_80133A24(s32);
 extern void func_80133980(s32);
-extern s32 func_8013D520(u8, s8, u8);
+extern s32 func_8013D520();
 extern void func_800179B0(s32);
 extern s32 func_80375B6C(void *, s32);
 extern s16 D_801BBF42[];

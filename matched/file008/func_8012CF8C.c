@@ -7,7 +7,7 @@ extern func_8012C97C_Struct *D_80171CEC[];
 extern int func_80005204(unsigned short);
 
 
-extern void func_80017064();
+extern s32 func_80017064(u16);
 
 extern s32 D_80017064(u16);
 s32 func_8012CF8C(arg0, arg1, arg2, arg3)

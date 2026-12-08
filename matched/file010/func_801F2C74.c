@@ -37,8 +37,9 @@ extern void func_8012C89C(void *, s32, u32, s32);
 extern u8 D_80164F40[];
 extern u32 *D_80171CEC[];
 extern s32 D_801BBCD0;
-extern void func_801F2EB0();
+extern u8 func_801F2EB0[];
 
+extern void func_800058DC(s32, void *);
 void func_801F2C74(struct func_801F2C74_Struct0 *arg0, struct func_801F2C74_Struct7 **arg1) {
     f64 base;
     f64 h;

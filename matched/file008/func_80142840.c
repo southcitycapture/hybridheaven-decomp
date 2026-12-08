@@ -1,11 +1,11 @@
 #include "context.h"
 
-extern u8 D_8018F20C[];
-extern u8 D_8018F230[];
-extern u8 D_8018F254[];
-extern u8 D_8018F27C[];
-extern u8 D_8018F2A4[];
-extern u8 D_8018F2CC[];
+extern const u8 D_8018F20C[];
+extern const u8 D_8018F230[];
+extern const u8 D_8018F254[];
+extern const u8 D_8018F27C[];
+extern const u8 D_8018F2A4[];
+extern const u8 D_8018F2CC[];
 
 void func_80142840(void) {
     func_80142570();

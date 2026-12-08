@@ -54,12 +54,12 @@ extern func_802455D8_Params D_80164404;
 extern func_802455D8_Params D_80164698;
 extern func_802455D8_State D_801BBBF0;
 extern func_802455D8_Mid *D_801BBCD0;
-extern u8 D_8024A78C[];
-extern u8 D_8024A7C4[];
-extern u8 D_8024A7FC[];
-extern u8 D_8024A834[];
-extern u8 D_8024A86C[];
-extern u8 D_8024A8A4[];
+extern const u8 D_8024A78C[];
+extern const u8 D_8024A7C4[];
+extern const u8 D_8024A7FC[];
+extern const u8 D_8024A834[];
+extern const u8 D_8024A86C[];
+extern const u8 D_8024A8A4[];
 
 void func_802455D8(func_802455D8_Obj *arg0, s32 arg1) {
     struct func_80246478_Child *child;

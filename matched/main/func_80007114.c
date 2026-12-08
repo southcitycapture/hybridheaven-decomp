@@ -21,7 +21,7 @@ struct func_80007114_Struct {
     s8 count;
 };
 
-extern f32 D_800075B4(func_80007114_StructVec, func_80007114_StructVec);
+extern f32 D_800075B4();
 #define arg1 org.x
 #define arg2 org.y
 #define arg3 org.z

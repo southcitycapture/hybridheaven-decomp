@@ -25,8 +25,8 @@ typedef struct func_8024CBB0_Arg {
     u16 unk90;
 } func_8024CBB0_Arg;
 
-extern u8 D_802595F8[];
-extern u8 D_80259644[];
+extern const u8 D_802595F8[];
+extern const u8 D_80259644[];
 extern f32 D_802597AC;
 extern f32 D_802597B0;
 extern f32 D_802597B4;

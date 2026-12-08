@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 D_800CBDA0;
+extern u8 *D_800CBDA0;
 extern void *D_800CBDA4;
 
 /* GGA: sndCmdRepeatStart */

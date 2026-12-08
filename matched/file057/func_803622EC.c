@@ -165,7 +165,7 @@ typedef struct func_8036265C_Inner { char pad[0x7C]; char *unk7C; } func_8036265
 typedef struct func_8036265C_Arg { char pad[0x5C]; func_8036265C_Inner *unk5C; } func_8036265C_Arg;
 void func_8036265C(func_8036265C_Arg *arg0, s32 arg1);
 extern void func_80364D2C();
-extern s32 func_80367288(void *, s32, s32, void *);
+extern void func_80367288();
 extern void func_803673B4(void *, s32, s32);
 
 extern s32 func_801DB6B8(void *, s32, s32);

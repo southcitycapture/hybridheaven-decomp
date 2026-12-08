@@ -5,7 +5,7 @@ struct func_8038D7D4_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
 extern struct func_8038D7D4_StructG D_801BBBF0;
 extern u8 func_8022B3E0[];
 extern u8 D_8038D7D4[];
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58();
 
 void func_8038D7D4(struct func_8038D7D4_StructA *arg0, s32 arg1) {
     struct func_8038D7D4_StructB *a1;

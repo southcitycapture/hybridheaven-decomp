@@ -1,9 +1,9 @@
 #include "context.h"
 
-extern f32 D_801E77F8;
-extern f32 D_801E77FC;
-extern f32 D_801E7800;
-extern f32 D_801E7804;
+extern const f32 D_801E77F8;
+extern const f32 D_801E77FC;
+extern const f32 D_801E7800;
+extern const f32 D_801E7804;
 
 extern const f32 D_801E77F8__load_func_801E1C28;
 extern const f32 D_801E77FC__load_func_801E1C28;

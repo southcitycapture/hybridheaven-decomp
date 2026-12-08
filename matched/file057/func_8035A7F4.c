@@ -11,9 +11,10 @@ typedef struct func_8035A7F4_Vec {
     f32 z;
 } func_8035A7F4_Vec;
 
-extern s32 D_8035A3D8(u8);
+extern s32 D_8035A3D8();
 extern s32 D_8013A334(void *, s32, s32, u16);
 
+extern void *func_8035A5B0();
 void func_8035A7F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp4C;
     u8 *sp48;

@@ -11,11 +11,11 @@ u32 D_8038D7F0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038C
 
 
 extern void func_800058DC(void *, s32);
-extern s32 func_80229500();
+extern void func_80229500(u8 *);
 extern void func_8038CFF4();
 
 void func_8038CFC0(s32 arg0, s32 arg1) {
-    func_80229500();
+    func_80229500(arg0);
     func_800058DC(arg0, &func_8038CFF4);
 }
 
@@ -81,7 +81,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80228C20(void *, void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
@@ -405,7 +405,7 @@ struct func_8038D5C0_StructGlobal {
     u8 unk1031;
 };
 
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58();
 extern void func_8038D45C(void *, void *, void *, void *);
 extern u8 func_8022B3E0[];
 
@@ -454,7 +454,7 @@ struct func_8038D5C0_StructGlobal {
     u8 unk1031;
 };
 extern void func_800058DC(void *, s32);
-extern void func_8038D45C(void *, void *, void *, void *);
+extern void func_8038D45C();
 extern struct func_8038D5C0_StructGlobal D_801BBBF0;
 extern struct func_8038D5C0_StructB D_801BC03C;
 extern struct func_8038D5C0_StructA D_801BC3D8;

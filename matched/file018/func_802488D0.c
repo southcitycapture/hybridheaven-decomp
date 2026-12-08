@@ -13,7 +13,7 @@ struct func_802488D0_Struct {
     struct func_802488D0_StructInner *unk24;
 };
 extern void func_80127014();
-extern void func_8013E5C4(s32, s32, void *, void *, void *);
+extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 
 void func_802488D0(struct func_802488D0_Struct *volatile arg0, s32 *arg1) {
     u8 *temp_v0;

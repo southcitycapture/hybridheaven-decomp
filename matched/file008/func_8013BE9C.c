@@ -16,6 +16,7 @@ struct func_8013BE9C_Struct {
     s32 unk54;
 };
 
+extern void *func_8013B570(void *, u16, s32, s32, s32);
 void func_8013BE9C(struct func_8013BE9C_Struct *arg0, s32 arg1) {
     arg0->unk2C = 0x3E0;
     arg0->unk4C = 0xA;

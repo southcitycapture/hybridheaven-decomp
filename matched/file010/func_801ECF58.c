@@ -11,7 +11,7 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(s32, func_801E74DC_Sub);
 typedef struct func_801E74DC_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;

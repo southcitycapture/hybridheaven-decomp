@@ -112,7 +112,7 @@ extern s32 func_80006214(void *);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012CF8C(void *, void *, s32, s32);
-extern void func_8012D8C8(void *, s32, s32, s32, s32, s32);
+extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern s32 func_8013E570(s32, s32, s32, s32, s32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -1183,7 +1183,7 @@ void func_80207238(struct func_80207238_Struct2 *arg0, struct func_80207238_Stru
     func_80005E44(arg0, &sp30);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 4);
-    func_8012D8C8(arg0, 1, 3, 0x40000000, 0, 0);
+    func_8012D8C8(arg0, 1, 3, 2.0f, 0, 0);
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (s32)D_80217B00 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
@@ -7891,7 +7891,7 @@ void func_80213044(func_80213044_Arg0 *arg0, func_80213044_Arg1 *arg1) {
     func_80005E44(arg0, (void *) (s32) &sp38);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 0x4B2, 0);
-    func_8012D8C8(arg0, 0x4B2, 1, 0x3F800000, 1, 0);
+    func_8012D8C8(arg0, 0x4B2, 1, 1.0f, 1, 0);
     arg1->unk0->unk30->unk24 |= 0x60300;
     arg1->unk0->unk30->unk30 = (s32) D_80217CE0 | 0x40000000;
     arg1->unk0->unk30->unk4 = arg0->unk94;
@@ -8151,7 +8151,7 @@ typedef struct {
     func_80213594_StructPos *unk2C;
 } func_80213594_StructPlayer;
 extern f32 func_80130038(f32, f32, f32);
-extern void func_8013E5C4(void *, s32, s32, s32, s32);
+extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern void func_8002096C(s32, s32, s16);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);

@@ -28,6 +28,7 @@ extern f32 D_80258754;
 extern f32 D_80258758;
 extern struct func_80243290_StructTriple D_80252448;
 
+extern void func_8024470C(struct func_8024470C_Struct *arg0, s32 arg1, s32 arg2);
 void func_80244654(func_80244654_StructArg *arg0, void **arg1) {
     ((func_80244654_StructOuter *) *arg1)->unk2C->unk4 = (-32.7000008f);
     ((func_80244654_StructOuter *) *arg1)->unk2C->unk8 = 0.0f;

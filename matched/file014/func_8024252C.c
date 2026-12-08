@@ -47,7 +47,7 @@ void func_802426D0(s32 arg0, s32 arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 D_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
-extern u8 D_8024A4E0[];
+extern const u8 D_8024A4E0[];
 extern f32 D_8024A5D0;
 
 #define CD0 ((struct func_8024252C_StructA *)D_801BBCD0)

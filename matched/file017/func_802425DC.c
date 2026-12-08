@@ -8,8 +8,8 @@ struct func_802425DC_CameraOwner { u8 pad[0x2C]; struct func_802425DC_Camera *ca
 struct func_802425DC_Global { u8 pad[0xE0]; struct func_802425DC_CameraOwner *owner; };
 struct func_802425DC_StructE { u8 pad[0x3C]; s16 unk3C; };
 extern struct func_802425DC_Global D_801BBBF0;
-extern u8 D_8025C394[];
-extern u8 D_8025C3CC[];
+extern const u8 D_8025C394[];
+extern const u8 D_8025C3CC[];
 extern f32 D_8025C6EC;
 extern f32 D_8025C6F0;
 extern f32 D_8025C6F4;

@@ -9,7 +9,7 @@ struct func_801E8050_Struct {
     s32 unk14;
 };
 
-extern void func_801C18CC(s32 arg0, void *arg1);
+extern s32 func_801C18CC(s32 arg0, void *arg1);
 extern struct func_801E8050_Struct D_801E9028;
 
 s32 func_801E8050(s32 arg0, s32 arg1) {

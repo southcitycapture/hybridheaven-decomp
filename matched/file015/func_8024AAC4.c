@@ -35,7 +35,7 @@ typedef struct func_80249DD0_Arg {
 struct func_8024AAC4_Vec { s32 a, b, c; };
 extern struct func_8024AAC4_Vec D_802534AC;
 extern u8 D_8025360C[];
-extern u8 D_80259268[];
+extern const u8 D_80259268[];
 extern u8 D_8024AC24[];
 extern f32 D_802592FC, D_80259300, D_80259304, D_80259308, D_8025930C;
 

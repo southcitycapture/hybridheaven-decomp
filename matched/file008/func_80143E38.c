@@ -19,6 +19,7 @@ typedef struct func_80143E38_StructWords {
 extern func_80143E38_StructWords D_801814F8;
 extern void func_8014456C(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 
+void func_80144A4C(s32 a0, s16 a1, s16 a2, s32 a3, s32 a4);
 void func_80143E38(u8 *arg0) {
     func_80143E38_StructHalves sp38;
 

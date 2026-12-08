@@ -26,6 +26,7 @@ typedef struct func_801E41E4_Struct {
 
 s32 func_801E41E4(s32 arg0, s32 arg1) {
     f32 temp;
+    f32 t;
     f64 divisor = 1.0;
     f64 current;
 
@@ -34,7 +35,8 @@ s32 func_801E41E4(s32 arg0, s32 arg1) {
         return 6;
     }
     current = func_80034C24(func_801C0F18(3, 5));
-    temp = D_801E95F8[0] * (f32)((current / (1e+06)) / divisor);
+    t = (current / 1000000.0) / divisor;
+    temp = 13.700012f * t;
     ((func_801E41E4_Struct *)D_8038D8D0)->unk14->unk30->unk4 = temp + (-281.2f);
     ((func_801E41E4_Struct *)D_8038D8D0)->unk14->unk30->unkC = temp + (483.8f);
     return 5;

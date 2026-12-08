@@ -90,10 +90,10 @@ struct func_80248C04_StrArg {
     u8 *unk5C;
 };
 extern s32 func_801C4908(void *, s32, s32, s32);
-extern s32 func_8012AE54(void *, f32, f32, f32);
+extern s32 func_8012AE54(void *, s32, s32, s32);
 extern s8 D_80249CB0;
 extern func_80248DE0_StructCBC D_80249CC8;
-extern void func_80248970(void *, s32);
+extern void func_80248970();
 
 #undef G
 #define G ((struct func_80248C04_StrGlob *) &D_801BBBF0)

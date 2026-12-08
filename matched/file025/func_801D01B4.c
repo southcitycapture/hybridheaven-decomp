@@ -37,6 +37,7 @@ struct func_801D01B4_A0 {
     u8 pad[0x5C];
     struct func_801D01B4_In *unk5C;
 };
+extern s32 func_80006214(void *);
 void func_801D01B4(struct func_801D01B4_A0 *arg0, struct func_801CEA50_O *arg1) {
     struct func_801CEA50_F3 *p;
 

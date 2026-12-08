@@ -94,7 +94,7 @@ extern struct func_8021F9C8_Struct D_801BC03C;
 extern struct func_8021F9C8_Struct D_801BC3D8;
 extern void func_800058DC(s32 arg0, void *arg1);
 extern s32 func_802233B0();
-extern s32 func_8022397C();
+extern void func_8022397C();
 void func_8022310C(s32 arg0, s32 arg1);
 extern u16 D_801BBC1C;
 extern void func_8021DFA8();

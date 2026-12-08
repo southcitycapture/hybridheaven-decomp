@@ -37,13 +37,13 @@ s32 func_80127430(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
         if (d < 21.0) {
             v = 0xC8;
         } else {
-            v = (s32)(D_8018CB00 / (d + D_8018CB08)) & 0xFF;
+            v = (s32)(39800.0 / (d + 178.0)) & 0xFF;
         }
         if ((f64)arg4 < 0.0) {
             arg4 = 0.0f;
         }
         m = (f32)v * arg4;
-        if (D_8018CB10 < (f64)m) {
+        if (255.0 < (f64)m) {
             m = 255.0f;
         }
         p = D_801BBCD8->unk2C;
@@ -55,7 +55,7 @@ s32 func_80127430(f32 arg0, f32 arg1, f32 arg2, u16 arg3, f32 arg4, f32 arg5) {
         } else {
             angle = (s16)(angle - other) & 0x1FFF;
         }
-        func_800207D0(arg3, (u32)((f64)func_8001EAD0(angle) * D_8018CB18 + 64.0) & 0xFF, (s32)m & 0xFF);
+        func_800207D0(arg3, (u32)((f64)func_8001EAD0(angle) * 63.0 + 64.0) & 0xFF, (s32)m & 0xFF);
     }
     return 1;
 }

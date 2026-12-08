@@ -13,7 +13,7 @@ void func_80245E8C(func_80245E8C_Struct *arg0, s32 arg1);
 extern void func_80246598(void *, s32);
 
 extern s32 D_801C2F0C(s32, void *);
-extern u8 D_80258900[];
+extern const u8 D_80258900[];
 extern f32 D_80258B24;
 extern f32 D_80258B28;
 extern f32 D_80258B2C;

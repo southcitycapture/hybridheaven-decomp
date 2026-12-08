@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_80005700();
+extern void func_80005700(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 

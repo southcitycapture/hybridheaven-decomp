@@ -20,7 +20,7 @@ typedef struct func_803805A0_StructO {
     func_803805A0_StructF *unk2C;
     u32 unk30;
 } func_803805A0_StructO;
-extern void *func_80005E44(s32, void *);
+extern func_803805A0_StructO *func_80005E44();
 extern void (*D_803897C0)(void *);
 extern s32 func_80006214(void *);
 
@@ -40,7 +40,7 @@ typedef struct func_80380140_StructA {
 typedef struct func_80380140_StructE {
     u8 pad[2]; u16 unk2; unsigned unk4 : 16; unsigned unk6 : 16; u16 unk8, unkA, unkC; u8 padE[2]; s32 unk10, unk14, unk18;
 } func_80380140_StructE;
-extern func_80380140_StructA *func_8012C4D0(s32, func_80380140_StructV, s32, s32, u8);
+extern func_80380140_StructA *func_8012C4D0(s32, func_80380140_StructV, s32);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, u16, u16);
 extern void func_8012CF8C(void *, void *, u16, u16);

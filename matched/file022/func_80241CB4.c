@@ -29,6 +29,8 @@ typedef struct func_80241CB4_Glob {
     s32 unk1060;
 } func_80241CB4_Glob;
 
+extern s32 func_8012FE50(u8, u16, u8, u8, u8);
+extern s32 func_802039B0();
 void func_80241CB4(void) {
 #define g ((func_80241CB4_Glob *) &D_801BBBF0)
 

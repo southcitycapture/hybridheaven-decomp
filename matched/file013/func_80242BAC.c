@@ -16,13 +16,14 @@ typedef struct func_80242BAC_StructObj {
     s16 unk94;
 } func_80242BAC_StructObj;
 
-extern s32 func_8012CE9C(s32, void *, func_80242BAC_StructVec, s32);
+extern s32 func_8012CE9C();
 extern s32 func_80010550(s32, void *);
 extern void func_80133980(s32);
 extern void func_80020744(s32);
 extern void func_80242C58();
 extern func_80242BAC_StructVec D_80245DF8;
 
+extern void func_800058DC();
 void func_80242BAC(func_80242BAC_StructObj *arg0, s32 arg1) {
     func_80242BAC_StructData *sp24;
     s16 temp_v1;

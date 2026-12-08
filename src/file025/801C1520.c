@@ -31,7 +31,7 @@ struct func_801C157C_Struct {
 };
 
 #define func_801C1834 func_801C1834__decl31
-extern void func_801C1834(struct func_801C157C_Struct *, s32);
+extern void func_801C1834();
 extern struct func_801C157C_Struct D_801DEBF0[];
 
 void func_801C157C(s32 arg0, s32 arg1) {

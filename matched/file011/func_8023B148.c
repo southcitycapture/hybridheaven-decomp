@@ -23,7 +23,7 @@ s32 func_8023A51C(s32 arg0, u8 arg1);
 extern void (*D_80216D10[])(void *, s32);
 
 typedef struct { s8 v[4]; } func_8023B148_S4;
-extern u8 D_802406D0[];
+extern const u8 D_802406D0[];
 extern func_8023B148_S4 D_8023E5AC;
 extern func_8023B148_S4 D_8023E5B0;
 extern s32 D_8023A4AC(void *, u8);

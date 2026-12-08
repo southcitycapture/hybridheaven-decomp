@@ -26,8 +26,8 @@ extern s32 func_801270C0(s32 arg0);
 extern s32 func_80126968(void);
 extern void func_80020744(s32 arg0);
 extern s32 func_801268CC(u16);
-extern void func_801C4A5C(void *arg0, s32 arg1);
-extern void func_80248D60();
+extern void func_801C4A5C(void *, s32);
+extern void func_80248D60(u8 *arg0, s32 arg1);
 
 void func_802491C8(s32 arg0, s32 arg1) {
     ((struct func_802491C8_Obj *) &D_801BBBF0)->unk1034 = 0;

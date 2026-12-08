@@ -5,6 +5,7 @@ struct func_801F2EB0_Struct2 { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; u32 
 struct func_801F2EB0_Struct1 { u8 pad0[0x24]; struct func_801F38B8_Hi *unk24; u8 pad28[0x10]; struct func_801F2EB0_Struct2 *unk38; };
 struct func_801F2EB0_StructD { u8 pad0[4]; u16 unk4; u8 pad6[0x1E]; void *unk24; u8 unk28; };
 #define B ((struct func_801F2EB0_StructD *)&D_801BBBF0)
+extern void func_800058DC(s32, void *);
 void func_801F2EB0(struct func_801F2EB0_Struct1 *arg0, s32 arg1) {
     f64 t;
     B->unk28 &= ~(u8)(((u32)arg0->unk38->unk14 >> 16) >> 12);

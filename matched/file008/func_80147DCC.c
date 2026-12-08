@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_8018F9A4[];
+extern const u8 D_8018F9A4[];
 
 void func_80147DCC(u8 arg0) {
     s32 i;

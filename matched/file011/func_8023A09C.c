@@ -12,6 +12,7 @@ typedef struct func_8023A09C_Struct {
     func_8023A09C_StructInner *unk98;
 } func_8023A09C_Struct;
 
+void func_8023A0EC(struct func_8023A0EC_Struct *arg0, s32 arg1);
 void func_8023A09C(func_8023A09C_Struct *arg0, s32 arg1) {
     extern void func_80147D60();
     func_8023A09C_StructInner *temp;

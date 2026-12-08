@@ -27,7 +27,7 @@ extern f64 D_8018CD10;
 extern f64 D_8018CD18;
 extern f64 D_8018CD20;
 extern s32 D_8017B3E0;
-extern s32 func_80005700();
+extern void func_80005700(void *);
 extern s32 func_8000C3B0(void *);
 extern s32 func_8012F41C(void *, s32, s32, s32, s32);
 extern s8 func_8012C6B4(s32);
@@ -44,7 +44,7 @@ extern void func_80128714();
 extern void func_80128A90();
 extern void func_80128E0C();
 extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D814(void *, s32, s32, s32, s32);
+extern void func_8012D814(s32, s32, s32, f32, s32);
 extern void func_8012D844(void *, s32, s32);
 extern void *func_8013A334(void *, void *, void *, u16);
 
@@ -82,7 +82,7 @@ typedef struct func_80127D70_StructArg {
 void func_80127D70(func_80127D70_StructArg *arg0, func_80127D70_StructC **arg1) {
     arg0->unk90 = 0xF8;
     func_8012C89C(arg0, 0, 3, 1);
-    func_8012D814(arg0, 1, 4, 0x3F800000, 2);
+    func_8012D814(arg0, 1, 4, 1.0f, 2);
     arg0->unk24->unk30->unk24 = 0x60012;
     (*arg1)->unk30->unk30 = func_8012F41C(arg0, 0xFF, 0xFF, 0xFF, 0x50) | 0x40000000 | 0x20000000;
     arg0->unk24->unk24 = 0x80000300;
@@ -94,7 +94,7 @@ void func_80127E3C(func_80127D70_StructArg *arg0, s32 arg1) {
     arg0->unk90 = (u32)((f64)arg0->unk90 - (6.888888888888889));
     func_8012F41C(arg0, 0xFF, 0xFF, 0xFF, arg0->unk90);
     if ((f64)arg0->unk90 < (6.888888888888889)) {
-        func_80005700();
+        func_80005700(arg0);
     }
 }
 
@@ -117,7 +117,7 @@ void func_80127F78(func_80127F78_Struct *arg0, func_80127D70_StructC **arg1) {
     if (temp_v0 == 0) {
         func_8012C89C(arg0, 0, 3, 2);
         arg0->unk2C |= 0x20;
-        func_8012D814(arg0, 1, 4, 0x3FB33333, 2);
+        func_8012D814(arg0, 1, 4, 1.4f, 2);
         arg0->unk24->unk30->unk24 = 0x60100;
         (*arg1)->unk30->unk30 = (s32) &D_8017B3E0 | 0x40000000;
         func_800058DC(arg0, func_80128028);
@@ -210,7 +210,7 @@ void func_801280D4(func_801280D4_Arg0 *arg0, func_801280D4_StructR **arg1) {
     arg0->unk3C = temp_v0 - 1;
     if (temp_v0 == 0) {
         func_8012C89C(arg0, 0, 3, 2);
-        func_8012D814(arg0, 1, 4, 0x3F800000, 2);
+        func_8012D814(arg0, 1, 4, 1.0f, 2);
         arg0->unk24->unk30->unk24 = 0x60300;
         (*arg1)->unk30->unk30 = D_8017B4F8;
         arg0->unk24->unk30->unk4B = 0xFF;
@@ -869,7 +869,7 @@ void func_80128EB0(func_80128EB0_Struct *arg0, func_80128EB0_Root **arg1) {
         (*arg1)->unk30->unk4B = 0xF8;
         func_8012C89C(arg0, 0, 3, 2);
         arg0->unk2C |= 0x20;
-        func_8012D814(arg0, 1, 4, 0x3F800000, 2);
+        func_8012D814(arg0, 1, 4, 1.0f, 2);
         ((func_80128EB0_StructB *)arg0->unk24->unk30)->unk24 = 0x60100;
         (*arg1)->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
         arg0->unk24->unk24 = 0x80000500;
@@ -1133,10 +1133,6 @@ void func_801293C8(func_801293C8_Arg *arg0, f32 arg1) {
 #undef func_801293C8_S3
 #undef func_8012A0F0
 
-/* hh-block asm/nonmatchings/file008/80127D70/_ro_regular_71152b2378308a10.s {"functions":[],"rodata":[],"rodata_bytes":[2149109196,5686492,4],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file008/80127D70/_ro_regular_71152b2378308a10.s")
-/* hh-block asm/nonmatchings/file008/80127D70/_ro_regular_fd227f1018dcbb0d.s {"functions":[],"rodata":[],"rodata_bytes":[2149109220,5686516,12],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file008/80127D70/_ro_regular_fd227f1018dcbb0d.s")
 #define B_8008DA88 B_8008DA88__func_80129554
 #define D_8012A0F0 D_8012A0F0__func_80129554
 #define D_8017AFE8 D_8017AFE8__func_80129554
@@ -1337,7 +1333,6 @@ loop_pair:
 #undef func_801293C8_G
 
 
-/* Original readonly objects; named loads retain their original addresses. */
 /* hh-owned-pool func_80128EB0 8018CD30 8018CD48 */
 
 
@@ -1347,9 +1342,9 @@ loop_pair:
 
 
 
-static const unsigned char rodata_80127D70_8018CC20[] = {
-    0x52, 0x45, 0x6D, 0x6F, 0x76, 0x65, 0x0A, 0x00,
-};
+/* Readonly diagnostics, formerly D_8018CC20.s. */
+const u8 D_8018CC20[0x8] =
+    "REmove\n";
 /* hh-placed-function func_80127E3C */
 /* hh-placed-function func_8012823C */
 /* hh-placed-function func_801283AC */
@@ -1358,4 +1353,3 @@ static const unsigned char rodata_80127D70_8018CC20[] = {
 /* hh-placed-function func_80128E0C */
 /* hh-placed-function func_80129040 */
 /* hh-placed-function func_80129554 */
-/* hh-rodata-layout [464,[[0,428,4],[4,452,12],[16,0,428],[448,432,20]]] */

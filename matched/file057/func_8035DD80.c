@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s16 func_8001EF38(f32, f32);
+extern s32 func_8001EF38(f32, f32, void *);
 typedef struct func_8035DB6C_StructB {
     u8 pad0[4];
     f32 unk4;

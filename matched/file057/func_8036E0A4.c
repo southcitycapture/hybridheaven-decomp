@@ -5,7 +5,7 @@ extern u8 D_801BC3D8[];
 extern u8 D_801BCC21;
 extern void func_800058DC(s32, void *);                    /* extern */
 extern u8 func_8021E59C[];
-extern void func_802233B0(s32, s32, void *);
+extern s32 func_802233B0();
 extern void func_8022397C(s32);
 extern s32 func_80224AC4();
 struct func_8036DF48_Struct {

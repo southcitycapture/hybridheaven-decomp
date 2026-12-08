@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 D_801DEBC0[];
+extern u32 D_801DEBC0[];
 
 s32 func_801C1424(s32 arg0) {
     s32 temp_v1;

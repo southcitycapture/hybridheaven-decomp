@@ -6,7 +6,7 @@ typedef struct func_8037BAEC_StructBBBF0 {
 extern func_8037BAEC_StructBBBF0 D_801BBBF0;
 extern s8 D_8038A93C;
 void func_800058DC(void *, void *);
-extern s32 func_80010550(u32 **, void *);
+s32 func_80010550(s32, s32, s32);
 void func_80020744(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8037B86C();
@@ -21,7 +21,7 @@ typedef struct func_8037B758_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2
 
 #define FUNC_8037B758_G ((func_8037B758_StructG *)&D_801BBBF0)
 
-extern u8 D_803896A0[];
+extern const u8 D_803896A0[];
 
 void func_8037B758(func_8037B758_Struct *arg0, s32 arg1) {
     s32 t;

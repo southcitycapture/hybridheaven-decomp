@@ -10,7 +10,7 @@ extern u8 D_801BC3D8[];
 extern u8 func_8038D784[];
 extern void func_800058DC(void *, void *);
 extern void func_80229404(void *);
-extern void func_80229500(void *, void *, void *);
+extern void func_80229500();
 extern void func_80229CE0(void *, void *, s32);
 extern void func_8022A834();
 extern void func_8038CFFC();
@@ -312,7 +312,7 @@ typedef struct {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_80228C20(void *, void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
@@ -645,7 +645,7 @@ struct func_8038D784_StructB {
 };
 extern u8 D_801BBBF0[];
 extern void func_8022B3E0();
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58();
 
 void func_8038D784(struct func_8038D784_StructA *arg0, s32 arg1) {
     struct func_8038D784_StructB *var_a3;

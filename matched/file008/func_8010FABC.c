@@ -131,7 +131,7 @@ extern void func_80119F9C(void *, void *);
 extern void func_8011A0F0(s16 *);
 extern void func_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
 extern void func_8011B474(s16, f32, f32, f32 *, f32 *);
-extern void func_8011BC20(f32, f32, f32, s16, s16);
+extern void func_8011BC20(f32, f32, f32, s16, s32, s32, s32);
 extern void func_8011CF90(f32, f32, f32, s16, s32);
 extern void func_8011E480(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
 extern void func_80121220(f32, f32);

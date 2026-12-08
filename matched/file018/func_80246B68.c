@@ -1,6 +1,6 @@
 #include "context.h"
 extern func_80246E60_StructGlobal D_80258F48;
-extern s32 func_8012A564(void *, s32);
+extern s32 func_8012A564(void *, f32);
 
 typedef struct func_80246B68_StructInner {
     u8 pad[0x78];
@@ -28,7 +28,7 @@ void func_80246B68(func_80246B68_Struct *arg0, s32 arg1) {
             return;
         }
         func_8012A94C(arg0, 0x80);
-        if (func_8012A564(arg0, 0x42D80000) != 0) {
+        if (func_8012A564(arg0, 108.0f) != 0) {
             sp2C->unk78 = 1;
             arg0->unk94 = func_8012C6B4(0x80) + 0x80;
             func_800058DC(arg0, func_80246488);

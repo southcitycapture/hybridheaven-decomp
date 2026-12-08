@@ -1,9 +1,9 @@
 #include "common.h"
 
-s32 func_801CEDE4();
+s32 func_801CEDE4(void);
 s32 func_801CEE30(s32 a0, s32 a1);
 extern u8 func_801DAAF0[];
-extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
+void func_8038D33C(f32 fa0, f32 fa1, s32 a2, s32 a3, f32 f14, f32 f16);
 s32 func_801E5458(s32 arg0, s32 arg1) {
     u8 *temp_v0;
 

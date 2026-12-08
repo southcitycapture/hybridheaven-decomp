@@ -58,9 +58,9 @@ typedef struct func_80151DA4_Holder {
 
 extern func_80151DA4_Struct D_80089474;
 extern u8 D_800892B0[];
-extern u8 D_801909F0[];
-extern u8 D_801909FC[];
-extern u8 D_80190A08[];
+extern const u8 D_801909F0[];
+extern const u8 D_801909FC[];
+extern const u8 D_80190A08[];
 
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_80020718(s32);

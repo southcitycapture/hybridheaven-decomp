@@ -1,6 +1,6 @@
 #include "context.h"
 extern void func_800058DC(void *, s32);
-extern void func_80229500(void);
+extern void func_80229500();
 
 typedef struct func_8038D810_Struct {
     u8 pad0[0xC];

@@ -27,7 +27,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 func_80010550();
 extern f32 func_8002FC20(f32);
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(void *, struct AnimT);
 extern func_8036D30C_Anim func_802256E4(s32, s32);
 struct func_8036A5AC_Vec {
     f32 x;
@@ -49,6 +49,7 @@ struct func_8036A5AC_P {
 
 typedef struct func_8036A680_Arg { u8 pad[0x5C]; s32 unk5C; } func_8036A680_Arg;
 
+extern s32 func_8012C6B4(s32);
 s32 func_8036A680(func_8036A680_Arg *arg0, struct func_8036A5AC_P **arg1, f32 arg2, f32 arg3) {
     s32 sp7C;
     u8 *sp78;

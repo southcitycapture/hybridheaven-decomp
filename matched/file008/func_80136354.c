@@ -5,9 +5,9 @@ struct func_80136354_Struct {
     s16 unk90;
 };
 
-extern void func_800058DC(void *, void *);
-extern void func_800179B0(void *);
-extern void func_80020744(s32);
+extern void func_800058DC();
+extern void func_800179B0();
+extern void func_80020744();
 extern u8 D_80217FB0[];
 extern void func_801363C8();
 

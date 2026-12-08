@@ -28,7 +28,7 @@ struct func_8021F9C8_Actor {
     s32 unk5C;
 };
 s32 func_802233B0(s32 arg0, s32 arg1);
-extern s32 func_8022397C();
+extern void func_8022397C();
 
 extern void func_80222708();
 

@@ -11,7 +11,7 @@ extern void func_800058DC(void *, void *);
 extern void func_800062F8(void *, s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012CF8C(void *, s32, s32, s32);
-extern void func_8012D8C8(void *, s32, s32, s32, s32, s32);
+extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 typedef struct func_802490C4_Struct {
     u8 pad[0x98];
     u16 unk98;
@@ -157,7 +157,7 @@ void func_8024B5B0(func_8024B5B0_StructArg0 *arg0, func_8024B5B0_StructObj **arg
     arg1[3]->unk30->unk14 = arg1[1]->unk30->unk14;
 
     func_8012C89C(arg0, 4, 3, 2);
-    func_8012D8C8(arg0, 0x3D0, 9, 0x3F000000, 2, 4);
+    func_8012D8C8(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
     arg1[4]->unk30->unk30 = sp38;
     func_800062F8(arg1[4], 0x80000600);

@@ -32,7 +32,7 @@ s32 func_801E481C(s32 arg0, s32 arg1) {
         pp = (struct func_801E481C_StructA **) addr;
         ((*pp)->unk8->unk24->unk2C)->unk4 = -51.5f;
         ((*pp)->unk8->unk24->unk2C)->unk8 = -470.0f;
-        ((*pp)->unk8->unk24->unk2C)->unkC = D_801E9608;
+        ((*pp)->unk8->unk24->unk2C)->unkC = 295.0f;
         ((*pp)->unk8->unk24->unk2C)->unk12 = 0x1C61;
         func_801CC470(0, 0x02A80023, 0, 0x1000, 5.0f);
         func_801C1000(4, 0);

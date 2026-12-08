@@ -79,7 +79,7 @@ extern s32 func_80006214(void *);
 extern f32 func_8001EB64(s16);
 extern f32 func_8001EAD0(s16);
 extern void func_8012C89C();
-extern s32 func_80241790(f32, f32, s32, s32, s32, s32, s32, s32);
+extern void *func_80241790(f32, f32, f32, u16, u16, u16, u16, u16);
 
 void func_80248620(func_80248620_StructP *arg0, func_80248620_StructHold **arg1) {
     func_80248620_StructV sp38;
@@ -134,7 +134,7 @@ void func_80248620(func_80248620_StructP *arg0, func_80248620_StructHold **arg1)
         D_801BBBF0.unk2A0 = 500.0f;
         arg0->unkA4 = 20.0f;
         arg0->unkA8 = 470.0f;
-        *(s32 *)&D_8025DDD0 = func_80241790(-60.0f, -200.0f, 0x44184000, 0x1C00, 0x126, 0x128, 0x124, 0x2E);
+        *(s32 *)&D_8025DDD0 = func_80241790(-60.0f, -200.0f, 609.0f, 0x1C00, 0x126, 0x128, 0x124, 0x2E);
         if (func_80133A24(0x126) == 0) {
             func_800058DC(arg0, func_80248CAC);
             return;

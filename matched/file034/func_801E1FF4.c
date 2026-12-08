@@ -11,17 +11,13 @@ extern f32 D_801E9428;
 
 s32 func_801E1FF4(s32 arg0, s32 arg1) {
     f32 scale;
-    f32 first;
-    f32 middle;
     f32 x;
     f32 z;
 
     scale = 0.6f;
-    x = D_801E9410 * scale;
-    first = D_801E9414 + x;
-    middle = D_801E9418;
-    z = D_801E941C * scale;
-    func_8038BD50(first, middle, D_801E9420 + z);
-    D_8038BD88(D_801E9424 + x, D_801E9428, 310.0f + z);
+    x = -183.50002f * scale;
+    z = 189.69998f * scale;
+    func_8038BD50(-72.2f + x, -456.5f, 322.3f + z);
+    D_8038BD88(-85.1f + x, -454.1f, 310.0f + z);
     return 14;
 }

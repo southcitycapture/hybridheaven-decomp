@@ -45,7 +45,7 @@ s32 func_801E530C(s32 arg0, s32 arg1) {
     }
     if (func_801CE2D0(0x1900035, 9) != 0) {
         c = ((func_801E530C_StructG *)func_801DAAF0)->unk24->unk8->unk24->unk2C;
-        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x680, D_801E965C, 1.0f);
+        func_8038D33C(c->unk4, c->unk8, *(s32 *)&c->unkC, 0x680, 1.2f, 1.0f);
     }
     return 0x22;
 }

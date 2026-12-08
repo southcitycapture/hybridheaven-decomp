@@ -8,7 +8,7 @@ typedef struct func_8000582C_Struct {
     s32 unk10;
 } func_8000582C_Struct;
 
-extern func_8000582C_Struct *D_8008D768[];
+extern struct func_8000582C_Struct *D_8008D768[];
 
 func_8000582C_Struct *func_8000582C(s32 arg0, func_8000582C_Struct *arg1) {
     s32 count;

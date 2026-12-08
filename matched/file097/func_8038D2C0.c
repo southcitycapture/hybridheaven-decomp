@@ -2,7 +2,7 @@
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void func_800058DC(void *, s32);
-extern s32 func_8022DA7C(s32, s32);
+extern s32 func_8022DA7C();
 struct func_8038D420_StructObj {
     u8 pad0[0xC];
     s32 unkC;

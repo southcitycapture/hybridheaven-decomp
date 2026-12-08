@@ -2,7 +2,7 @@
 
 extern u8 D_801BC3D8[];
 extern s32 func_802242D0(s32);
-extern void func_8022AAA8(void *);
+extern void func_8022AAA8(void *, void *);
 typedef struct func_80242B2C_StructA {
     u8 pad0[0xC];
     s32 unkC;
@@ -75,5 +75,5 @@ void func_80242B2C(func_80242B2C_StructA *arg0, func_80242B2C_StructB *arg1) {
         arg1->unk2D9 = 4;
         return;
     }
-    func_8022AAA8(arg0);
+    func_8022AAA8(arg0, arg1);
 }

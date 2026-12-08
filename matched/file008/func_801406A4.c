@@ -47,15 +47,15 @@ extern u8 D_801810D4[];
 extern u8 D_8018110C[];
 extern u8 D_80181150[];
 extern u8 *D_801812E8[];
-extern u8 D_8018ED54[];
-extern u8 D_8018ED7C[];
-extern u8 D_8018EDA4[];
-extern u8 D_8018EDCC[];
-extern u8 D_8018EE08[];
-extern u8 D_8018EE44[];
-extern u8 D_8018EE80[];
-extern u8 D_8018EEBC[];
-extern u8 D_8018EEE4[];
+extern const u8 D_8018ED54[];
+extern const u8 D_8018ED7C[];
+extern const u8 D_8018EDA4[];
+extern const u8 D_8018EDCC[];
+extern const u8 D_8018EE08[];
+extern const u8 D_8018EE44[];
+extern const u8 D_8018EE80[];
+extern const u8 D_8018EEBC[];
+extern const u8 D_8018EEE4[];
 
 s32 func_801406A4(void)
 {

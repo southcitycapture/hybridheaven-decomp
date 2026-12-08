@@ -159,7 +159,7 @@ extern void (*D_80047E0C[])(void);
 void func_8002059C(void);
 void func_800211B4(void);
 void func_800213DC(void);
-extern s32 func_80021EB8();
+extern void func_80021EB8();
 void func_80022044(void);
 void func_80022778(u8 arg0);
 void func_80022DC0(void);
@@ -587,7 +587,7 @@ void func_80020BE4(void) {
 }
 
 
-extern void func_80020C20(s32, s32);
+extern void func_80020C20(s32, u16);
 
 void func_80020BF8(s32 arg0) {
     s32 *p = &arg0;
@@ -609,7 +609,7 @@ extern func_80021094_Struct D_800CBB98[][16];
 
 typedef struct { unsigned value : 32; } func_80020C20_StructWord;
 
-void func_80020C20(s32 arg0, s32 arg1)
+void func_80020C20(s32 arg0, u16 arg1)
 {
     s32 bank;
     s32 index;
@@ -639,7 +639,7 @@ void func_80020C20(s32 arg0, s32 arg1)
                 index -= 16;
             }
             D_800CBB98[bank][index].unk0 = arg0;
-            D_800CBB98[bank][index].unk2 = *(u16 *)((u8 *)&arg1 + 2) / 5;
+            D_800CBB98[bank][index].unk2 = arg1 / 5;
             D_800CBB90[bank]++;
         }
         D_800CBAB1 = 0;
@@ -1832,7 +1832,7 @@ s32 func_80021D50(s32 arg0) {
 extern u16 D_800CBB4C;
 extern u8 D_800CBB4E;
 extern u8 D_80153070[];
-extern void func_80022128(u16, s32);
+extern void func_80022128(u16, u8);
 extern void func_80022214();
 void func_80022694(void);
 void func_800227EC(u8 arg0);
@@ -1914,7 +1914,7 @@ loaded:
 
 
 extern u8 *func_80003824(u32, u8 *, s32);
-extern void func_80022128(u16, s32);
+extern void func_80022128(u16, u8);
 extern u8 *D_800479E8[];
 extern u8 *D_80047BF4[];
 extern u8 D_8008DC18;
@@ -1932,7 +1932,7 @@ extern u8 D_801B8600[];
 #define D_80153072 D_80153072__func_80022044
 #define func_80022044_StructBank func_80022044_StructBank__func_80022044
 #define func_80022128 func_80022128__func_80022044
-extern void func_80022128(u16, s32);
+extern void func_80022128(u16, u8);
 typedef struct func_80022044_StructBank {
     u8 bank;
     u8 pad[3];
@@ -2003,7 +2003,7 @@ typedef struct func_80022128_StructEntry {
     u8 unk0, unk1, unk2, unk3;
 } func_80022128_StructEntry;
 
-void func_80022128(u16 arg0, s32 arg1)
+void func_80022128(u16 arg0, u8 arg1)
 {
     func_80022128_StructEntry *temp_v0;
     u8 *base;
@@ -2025,7 +2025,7 @@ void func_80022128(u16 arg0, s32 arg1)
     }
     D_800CBB48 = arg0;
     ((func_80022128_Struct *)D_800CBAD8)->unk2 = 0x1E;
-    ((func_80022128_Struct *)D_800CBAD8)->unk4 = *((u8 *)&arg1 + 3);
+    ((func_80022128_Struct *)D_800CBAD8)->unk4 = arg1;
     func_80022214(0);
 }
 #undef func_80022128_Struct
@@ -3361,7 +3361,7 @@ struct func_80023B48_Struct {
 };
 
 
-extern void func_80025150(void);
+extern void func_80025150();
 extern void func_80025694(void);
 
 /* GGA: trkSeTick */

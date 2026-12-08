@@ -60,7 +60,7 @@ struct func_801D182C_StructB { s32 a, b; f32 c; };
 extern s32 func_80011140();
 extern void func_8013A28C();
 extern void func_801D1BA0();
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern struct func_801D1AC0_Struct D_801E13A8;
 
 struct func_801D182C_StructP { u8 pad[0x5C]; s32 u5C, u60, u64; };
@@ -190,7 +190,7 @@ s32 func_801D1B90(void) {
 extern s32 func_801C354C(s32);
 
 void func_801D1BA0(s32 arg0) {
-    func_80006214();
+    func_80006214(arg0);
     D_801DB174 = func_801C354C(arg0) == 0;
 }
 

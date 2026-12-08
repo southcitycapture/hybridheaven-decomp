@@ -3,7 +3,7 @@
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern struct func_80117CD0_Struct0 *D_801BBCD8;
 extern void func_801178E4(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern u8 D_80189558[];
+extern const u8 D_80189558[];
 
 struct func_80117C0C_Struct1 {
     u8 pad[0x1C];

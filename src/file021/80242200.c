@@ -24,7 +24,7 @@ extern f64 D_80257148;
 extern s32 D_80257150;
 extern s32 func_8000522C(u16, s32);
 extern s32 func_80126CC0(s32, void *);
-extern s32 func_8012AAE8(s32, s32, s32, s32, f32);
+extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
 extern s32 func_80133A24(s32 arg0);
 extern u8 D_80164F40[];
 extern u8 D_8017AF38[];
@@ -1413,7 +1413,7 @@ void func_80244110(struct func_80244110_StructA *arg0, struct func_80244110_Stru
 
 #define func_80005700 func_80005700__func_80244458
 
-extern void func_80005700(s32 arg0, s32 arg1);
+extern void func_80005700();
 
 void func_80244458(s32 arg0, s32 arg1) {
     s32 *p;
@@ -1814,7 +1814,7 @@ struct func_80244C14_Mid {
 void func_80244C14(s32 arg0, struct func_80244C14_Mid **arg1) {
     struct func_80244C14_Inner *temp_v0;
 
-    if ((func_80133A24(0x1AD) != 0) && (func_8012AAE8(arg0, 0x43480000, 0xC4960000, 0xC4394000, 1.0f) != 0)) {
+    if ((func_80133A24(0x1AD) != 0) && (func_8012AAE8(arg0, 2e+02f, -1.2e+03f, -741.0f, 1.0f) != 0)) {
         temp_v0 = (*arg1)->unk30;
         temp_v0->unk10 = (s16) (temp_v0->unk10 + 5);
     }
@@ -2104,7 +2104,7 @@ void func_8024522C(s32 arg0, struct func_8024522C_Struct2 **arg1) {
     s32 a;
 
     if ((A->unk38->unk10 >> 24) == 3 && func_80133A24(0x1AD) != 0 &&
-        func_8012AAE8(arg0, 0x43480000, 0xC4960000, 0xC4394000, 1.0f) != 0) {
+        func_8012AAE8(arg0, 2e+02f, -1.2e+03f, -741.0f, 1.0f) != 0) {
         (*arg1)->unk30->unk10 += 5;
     }
     if (210.0 != (f32)A->unk38->unk6 / 10.0 && 0.5 != (f32)A->unk38->unk6 / 10.0) {
@@ -2200,7 +2200,7 @@ void func_802453E0(s32 arg0, struct func_8024522C_Struct2 **arg1) {
 
     if ((A->unk38->unk10 >> 24) == 3) {
         if (func_80133A24(0x1AD) != 0) {
-            if (func_8012AAE8(arg0, 0x43480000, 0xC4960000, 0xC4394000, 1.0f) != 0) {
+            if (func_8012AAE8(arg0, 2e+02f, -1.2e+03f, -741.0f, 1.0f) != 0) {
                 y = (*arg1)->unk30;
                 y->unk10 = y->unk10 + 5;
             }

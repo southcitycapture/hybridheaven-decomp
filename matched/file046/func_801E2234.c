@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void D_8038C158(void);
+extern void D_8038C158();
 extern void *func_801BF6B0(s32);
 
 typedef struct func_801E2234_Struct {

@@ -10,7 +10,7 @@ typedef struct func_80150FE8_Struct {
     u8 pad2[2];
     func_80150EE4_Vec unk98;
 } func_80150FE8_Struct;
-extern s32 func_80011140(s32, s32, func_80150EE4_Vec, s32);
+extern s32 func_80011140();
 s32 func_80150FE8(func_80150FE8_Struct *arg0, s32 arg1)
 {
   if (func_80011140(arg1, arg0->unk5C, arg0->unk98, arg0->unk94) != 0)

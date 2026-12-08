@@ -2,7 +2,7 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-void func_8013A334(void *, s32, s32, u16);
+extern void *func_8013A334(void *, void *, void *, u16);
 s32 func_8035A434(void *arg0);
 
 typedef struct func_8035A734_StructTmp {
@@ -11,7 +11,7 @@ typedef struct func_8035A734_StructTmp {
     s32 unk8;
 } func_8035A734_StructTmp;
 
-extern void func_8035A5B0(void *, s32, func_8035A734_StructTmp, s32);
+extern void *func_8035A5B0();
 
 void func_8035A734(void *arg0, s32 arg1, u16 arg2) {
     s32 sp34;

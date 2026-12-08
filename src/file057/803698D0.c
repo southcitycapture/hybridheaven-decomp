@@ -29,7 +29,7 @@ extern u8 func_80222E84[];
 #define func_8036E0A4 func_8036E0A4__decl
 extern u8 func_8036E0A4[];
 extern void *func_8035FEC8(u8, void *);
-extern void D_802233B0(s32, s32, void *, void *);
+extern s32 D_802233B0();
 extern void func_800058DC(s32, void *);                    /* extern */
 extern void func_80006214(void *);
 extern void func_80011198(s32, s32);
@@ -37,10 +37,10 @@ extern void func_800111E0(s32, s32);
 extern s32 func_80011258(s32 *, u16 *);
 extern void func_80020718(s32);
 extern void func_8013AE20(s32, s32, s32);
-extern void func_802233B0(s32, s32, void *);
+extern s32 func_802233B0();
 extern void func_802237B0(void *, s32);
 extern void func_8022397C(s32);
-extern void func_80226710(void *, s32, s32);
+extern void func_80226710(void *, u16, f32);
 extern void func_803602D4(void *, s32);
 extern void func_80360394(s32, s32, s32, u8);
 extern void func_803605E4(s32, void *, u8);
@@ -2107,7 +2107,7 @@ typedef struct func_8036B264_State {
     u8 pad2FB[0x374 - 0x2FB];
     u8 unk374;
 } func_8036B264_State;
-extern void func_80371A40(void *, func_8036D9F8_Struct3);
+extern void func_80371A40();
 extern void func_8013B808(void *, s32, s32);
 extern void func_803697AC(void *, s32, s32);
 extern void func_800112B0(s32, void *);
@@ -2803,9 +2803,9 @@ typedef struct func_8036BBBC_StructMdl {
 
 extern func_8036BBBC_StructCur *D_8038CC64;
 extern s32 func_802254F8(s32, u16, u8);
-extern s32 func_8036048C(s32, s32, func_8036BBBC_Vec);
-extern s32 func_80364340(s32, void *, func_8036BBBC_Vec);
-extern void func_803709D0(s32, func_8036BBBC_Vec, s32);
+extern s32 func_8036048C();
+extern s32 func_80364340();
+extern void func_803709D0();
 
 void func_8036BBBC(s32 arg0, s32 arg1) {
     func_8036BBBC_StructMdl **model;
@@ -3882,7 +3882,7 @@ extern void func_8035FEC0(s32);
 extern void func_803697AC(void *, s32, u8);
 extern s32 func_8013B808(void *, void *, s32);
 extern s32 func_801DB480(void *, s32, f32, u8);
-extern s32 func_803709D0(void *, Vec, s32);
+extern void func_803709D0();
 void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
     void *sp6C;
     Obj *sp68;
@@ -4290,7 +4290,7 @@ void func_8036D9F8(struct func_8036D9F8_Arg *arg0, s32 arg1) {
     }
     if (func_80011140(arg1, sp5C, sp4C, 3) != 0) {
         if ((arg0->unk36 == 0xF6) || (arg0->unk36 == 0xF4) || (arg0->unk36 == 0xF5)) {
-            func_80226710(arg0, 0x230, 0x3F800000);
+            func_80226710(arg0, 0x230, 1.0f);
         }
         func_800058DC((s32) arg0, (void *) func_8036DB90);
     }

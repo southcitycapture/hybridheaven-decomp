@@ -4,7 +4,7 @@
 extern func_801362DC_StructBBBF0 D_801BBBF0;
 extern void func_80136354();
 s32 func_800178E8();
-void func_800058DC(void *arg0, void *arg1);
+extern void func_800058DC();
 
 void func_801362DC(u8 *arg0, void *arg1) {
     if (func_800178E8() != 0) {

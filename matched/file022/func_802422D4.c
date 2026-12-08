@@ -38,6 +38,7 @@ typedef struct func_802422D4_Arg0 {
     func_802422D4_Arg0Inner *unk38;
 } func_802422D4_Arg0;
 
+extern void func_800058DC(s32 arg0, void *arg1);
 void func_802422D4(void *arg0, void **arg1) {
     f32 temp_fv0;
     func_802422D4_Inner *temp_v0;

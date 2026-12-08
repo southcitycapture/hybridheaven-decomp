@@ -5,7 +5,7 @@ typedef struct func_801F4AA0_Struct {
     s32 unk8;
 } func_801F4AA0_Struct;
 extern s32 B_8012CE9C(s32, s32, func_801F4AA0_Struct, s32);
-extern s32 B_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 B_801F3C90(void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern func_801F4AA0_Struct D_80216EE8;
 extern f32 D_8021B028;
 typedef struct func_801F4620_Struct {

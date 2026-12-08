@@ -58,7 +58,7 @@ typedef struct func_8024D030_Ctx {
 } func_8024D030_Ctx;
 
 extern s16 func_80151478(s32 a);
-extern u8 D_8025D0D0[];
+extern const u8 D_8025D0D0[];
 extern u8 D_80259060[];
 extern f64 D_8025D290;
 extern f64 D_8025D298;

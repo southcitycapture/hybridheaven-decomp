@@ -29,7 +29,7 @@ typedef struct func_801C3888_StructGlobal {
     u8 pad6[0xEFC - 0xEF2];
     s32 unkEFC;
     u8 pad7[4];
-    s32 unkF04;
+    f32 unkF04;
     u8 pad8[4];
     u16 unkF0C;
 } func_801C3888_StructGlobal;
@@ -37,6 +37,7 @@ typedef struct func_801C3888_StructGlobal {
 #define G ((func_801C3888_StructGlobal *)D_801BBBF0)
 
 extern s32 func_8012A7F4();
+extern void func_8012AEE0(void *, f32);
 void func_801C3888(func_801C3888_StructObj *arg0, s32 arg1) {
     struct func_801C3174_Sub *temp_s1;
     func_801C36F8_StructRot *temp_v0;

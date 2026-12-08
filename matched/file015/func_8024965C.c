@@ -25,7 +25,7 @@ extern void func_801FBB20(void);
 extern func_8024965C_StructA *D_801BBCD0;
 extern func_8024965C_StructA *D_801BBCD8;
 extern u8 D_801BC3D8[];
-extern u8 D_80258F90[];
+extern const u8 D_80258F90[];
 extern f32 D_80259174;
 
 void func_8024965C(s32 arg0, s32 arg1) {

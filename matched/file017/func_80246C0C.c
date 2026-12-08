@@ -42,7 +42,7 @@ struct func_80246C0C_T { u8 pad[0x4B]; u8 unk4B; };
 struct func_80246C0C_N { u8 pad[0x30]; struct func_80246C0C_T *unk30; };
 struct func_80246C0C_G { u8 pad[4]; u16 unk4; s16 unk6; u8 pad2[0x3A6 - 8]; u8 unk3A6; };
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern u8 D_8025C974[];
+extern const u8 D_8025C974[];
 extern f32 D_8025C9AC;
 
 void func_80246C0C(struct func_80246C0C_Obj *arg0, struct func_80246C0C_N **arg1) {

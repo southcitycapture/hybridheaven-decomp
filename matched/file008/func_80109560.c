@@ -18,7 +18,7 @@ struct func_80108280_StructC {
 extern struct func_80108280_StructC D_801BBBF0;
 s32 func_80108718(s32 arg0);
 extern void (*D_801BBAD4)(void);
-extern s32 func_80108814(u8);
+extern void func_80108814();
 typedef struct func_8010ACF8_StructNode {
     u8 type;
     u8 pad1[3];

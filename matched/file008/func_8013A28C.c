@@ -8,6 +8,6 @@ typedef struct func_8013A28C_Struct {
 
 extern void func_8013A1B4();
 
-void func_8013A28C(s32 a0, s32 a1, s32 a2, s32 a3) {
-    func_8013A1B4(a0, *(func_8013A28C_Struct *)&a1, 0x3FFFF);
+void func_8013A28C(s32 a0, func_8013A28C_Struct a1) {
+    func_8013A1B4(a0, a1, 0x3FFFF);
 }

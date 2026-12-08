@@ -1,10 +1,11 @@
 #include "context.h"
 
-extern s32 func_80152C68(u8, void *);
+extern u8 func_80152C68();
 extern func_801C659C_Obj *D_801CFD80[];
 extern f32 D_801CCF68[][3];
-extern u8 D_801CF300[];
+extern const u8 D_801CF300[];
 
+extern void func_801C63CC(s32);
 void func_801C7C64(func_801C659C_Ret *arg0, s32 arg1) {
     s32 var_s0;
     func_801C659C_Obj30 *temp_v0;

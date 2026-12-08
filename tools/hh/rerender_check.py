@@ -131,10 +131,13 @@ def main():
     from multiprocessing import Pool
     rows = []
     with Pool(a.jobs) as pool:
-        for row in pool.imap(one, jobs):
+        # largest units first and rows as they finish: behind file028/801E1C00 (1,675 functions) an ordered run
+        # showed nothing for most of its time
+        jobs.sort(key=lambda j: -len(j[1]))
+        for row in pool.imap_unordered(one, jobs):
             rows.append(row)
             if a.json:                           # as it goes: a full run is long, and the reasons are in the rows
-                with open(a.json + ".tmp", "w") as fh: json.dump(rows, fh, indent=0)
+                with open(a.json + ".tmp", "w") as fh: json.dump(sorted(rows, key=lambda r: r["unit"]), fh, indent=0)
                 os.replace(a.json + ".tmp", a.json)
             if row["status"] != "ok" or row["unregistered"] or row["undefined"] or row["how"] != "render":
                 print("%-8s %-26s %d/%d kept%s%s%s%s" % (

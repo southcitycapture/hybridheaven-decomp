@@ -54,9 +54,9 @@ extern s32 func_801DB6B8(s32, s32, s32);
 extern void func_802237B0(void *, s32);
 extern s32 func_802254F8(s32, u16, u8);
 extern void func_802264D0(s32, s32);
-extern s32 func_8036048C(void *, s32, f32, f32, f32);
+extern s32 func_8036048C();
 extern void func_8036265C(s32, s32);
-extern s32 func_80364340(void *, s32, s32, f32);
+extern s32 func_80364340();
 extern s32 func_80368E58(s32, s32, s16, u8);
 typedef struct func_8036BBBC_StructCur {
     u8 unk0;
@@ -102,7 +102,7 @@ typedef struct func_8036BBBC_StructState {
     u8 unk321;
 } func_8036BBBC_StructState;
 void func_8036BF18(s32 arg0, s32 arg1);
-extern void func_803709D0(s32, f32, f32, f32, u8);
+extern void func_803709D0();
 void func_8036BBBC(s32 arg0, s32 arg1) {
     func_8036BBBC_StructMdl **model;
     s32 sp50;

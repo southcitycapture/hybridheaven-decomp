@@ -82,7 +82,7 @@ typedef struct func_80380140_StructA {
 typedef struct func_80380140_StructE {
     u8 pad[2]; u16 unk2, unk4, unk6, unk8, unkA, unkC; u8 padE[2]; s32 unk10, unk14, unk18;
 } func_80380140_StructE;
-extern func_80380140_StructA *func_8012C4D0(s32, func_80380140_StructV, s32, s32, u8);
+extern func_80380140_StructA *func_8012C4D0(s32, func_80380140_StructV, s32);
 extern void *func_80005E44(s32, void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, u16, u16);
@@ -497,6 +497,7 @@ extern u8 D_80389880[];
 #define func_803807D8 func_803807D8__decl198
 extern u8 func_803807D8[];
 
+extern void func_800058DC(void *, s32);
 void func_803805A0(func_803805A0_StructP *arg0, s32 arg1) {
     s32 a, b, c;
     s32 *sp70;
@@ -576,7 +577,7 @@ void func_803807D8(func_8038005C_Struct *arg0, s32 arg1) {
 #undef func_8038092C_Struct0
 
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_800058DC();
+extern void func_800058DC(void *, s32);
 extern void func_80380AF4();
 extern f64 D_8038BDF8;
 extern f64 D_8038BE00;

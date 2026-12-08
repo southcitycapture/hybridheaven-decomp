@@ -8,7 +8,7 @@ extern void func_800058DC();
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D814(void *, s32, s32, s32, s32);
+extern void func_8012D814(s32, s32, s32, f32, s32);
 typedef struct func_802564DC_StructB {
     u8 pad0[8];
     f32 unk8;
@@ -66,7 +66,7 @@ void func_80256314(func_80256314_Obj *arg0, func_80256314_StructA **arg1) {
     func_80005E44(arg0, &sp28);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 2);
-    func_8012D814(arg0, 0x4B1, 0, 0x3F800000, 1);
+    func_8012D814(arg0, 0x4B1, 0, 1.0f, 1);
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80175C58 | 0x40000000;
     (*arg1)->unk30->unk4 = *(f32 *)(D_8025DE20 + 0x98);

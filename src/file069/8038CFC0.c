@@ -2,7 +2,7 @@
 
 
 extern void func_800058DC(void *, s32);
-extern s32 func_80229500();
+extern void func_80229500();
 extern void func_8038CFF4();
 
 void func_8038CFC0(s32 arg0, s32 arg1) {
@@ -89,7 +89,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80228C20(void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90();
 extern s32 func_80228E5C();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -633,10 +633,10 @@ typedef struct func_8038D770_StructG {
 
 #define gState (*(func_8038D770_StructG *)D_801BBBF0)
 #define CALL_8038D59C(a, b, c) D_8038D59C(a, b, c, D_801BBBF0)
-extern void D_8038D59C(void *, void *, void *, void *);
+extern void D_8038D59C();
 
 extern u8 func_8022B3E0[];
-extern s32 func_8022AB58(void *, void *, void *, void *);
+extern s32 func_8022AB58();
 
 void func_8038D770(func_8038D770_StructA *arg0, void *arg1) {
     func_8038D770_StructP *p;

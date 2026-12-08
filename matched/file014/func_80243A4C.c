@@ -57,7 +57,7 @@ void func_80243A4C(void *arg0, s32 arg1) {
             if (t < 0x200 || (t >= 0x1E01 && t < 0x1FFF)) {
                 child->unk78 = 1;
                 t = (s32)obj->unk24->unk2C;
-                func_80127430(((struct func_80243A4C_Sub *)t)->unk4, ((struct func_80243A4C_Sub *)t)->unk8, ((struct func_80243A4C_Sub *)t)->unkC, 0x66A, D_8024AAD8, 1.0f);
+                func_80127430(((struct func_80243A4C_Sub *)t)->unk4, ((struct func_80243A4C_Sub *)t)->unk8, ((struct func_80243A4C_Sub *)t)->unkC, 0x66A, 1.2f, 1.0f);
                 func_800058DC(obj, func_80243B88);
             }
             func_8012A94C(obj, 0x40);

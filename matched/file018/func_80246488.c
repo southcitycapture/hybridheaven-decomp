@@ -21,7 +21,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern s32 func_8012A564(void *, s32);
+extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A94C(s32, s16);
 extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
 extern s32 func_80244AB0();
@@ -111,7 +111,7 @@ void func_80246488(func_80246488_Struct *arg0, s32 arg1) {
             }
         }
         arg0->oldFlags = arg0->flags;
-        if (func_8012A564(arg0, 0x42580000) == 0) {
+        if (func_8012A564(arg0, 54.0f) == 0) {
             func_8012A94C(arg0, 0x80);
         }
         if (arg0->timer-- == 0) {
@@ -119,7 +119,7 @@ void func_80246488(func_80246488_Struct *arg0, s32 arg1) {
             func_800058DC(arg0, func_80247420);
             return;
         }
-        if (func_8012A564(arg0, 0x43220000) == 0) {
+        if (func_8012A564(arg0, 162.0f) == 0) {
             sp84->unk78 = 0;
             func_800058DC(arg0, func_8024564C);
         }

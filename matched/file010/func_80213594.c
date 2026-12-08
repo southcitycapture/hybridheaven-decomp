@@ -123,7 +123,7 @@ typedef struct {
     func_80213594_StructPos *unk2C;
 } func_80213594_StructPlayer;
 extern f32 func_80130038(f32, f32, f32);
-extern void func_8013E5C4(void *, s32, s32, s32, s32);
+extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern void func_8002096C(s32, s32, s16);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);

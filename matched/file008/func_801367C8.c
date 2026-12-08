@@ -12,7 +12,7 @@ typedef struct func_801367C8_StructBBBF0 {
 extern func_801367C8_StructBBBF0 D_801BBBF0;
 extern void func_80136840();
 s32 func_800178E8();
-void func_800058DC(void *arg0, void *arg1);
+extern void func_800058DC();
 
 void func_801367C8(u8 *arg0, void *arg1) {
     if (func_800178E8() != 0) {

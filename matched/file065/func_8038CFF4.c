@@ -24,7 +24,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
 extern s32 func_80228C20(void *, void *, s16);
-extern s32 func_80228D90(void *, void *, s16);
+extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 
 void func_8038CFF4(struct func_8038CFF4_StructP *arg0, s32 arg1) {

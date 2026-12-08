@@ -51,7 +51,7 @@ typedef struct func_801C6D94_Struct {
 } func_801C6D94_Struct;
 extern void func_8014646C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_801CCE00[];
-extern u8 D_801CF2E4[];
+extern const u8 D_801CF2E4[];
 extern f32 D_801CF39C;
 
 void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {

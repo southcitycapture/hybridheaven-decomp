@@ -5,7 +5,7 @@ typedef struct func_8035C98C_Obj {
     u8 pad0[0x5C];
     void *unk5C;
 } func_8035C98C_Obj;
-extern void func_80011198(void *, void *);
+extern void func_80011198();
 extern void func_800058DC();
 extern void func_8035C9D0();
 

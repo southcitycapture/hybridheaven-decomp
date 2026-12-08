@@ -7,7 +7,7 @@ struct func_8024278C_SA { struct func_8024278C_SD *p0; u8 pad[0x10]; struct func
 struct func_8024278C_SE { u8 pad[0x2C]; struct func_8024278C_SC *p2C; };
 struct func_8024278C_S0 { u8 pad[0x3C]; u16 u3C; };
 extern void func_80243E48(void *, void *);
-extern u8 D_8025C404[];
+extern const u8 D_8025C404[];
 extern f32 D_8025C700;
 extern u8 func_802428B8[];
 

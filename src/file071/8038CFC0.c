@@ -11,7 +11,7 @@ u32 D_8038DA20[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038C
 
 
 extern void func_800058DC(void *, s32);
-extern s32 func_80229500();
+extern void func_80229500();
 extern void func_8038CFF4();
 
 void func_8038CFC0(s32 arg0, s32 arg1) {

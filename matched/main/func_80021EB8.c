@@ -10,7 +10,7 @@ extern u8 D_800CBB4E;
 extern u8 D_80153070[];
 extern u32 D_801B5520;
 extern void (*D_80047E0C[])(void);
-extern void func_80022128(u16, s32);
+extern void func_80022128(u16, u8);
 extern void func_80022214();
 extern void func_80022528(void);
 void func_80022694(void);

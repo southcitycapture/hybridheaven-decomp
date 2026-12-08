@@ -6,7 +6,7 @@ typedef struct func_80242080_Struct3 {
     s32 unkC;
 } func_80242080_Struct3;
 extern func_80242080_Struct3 D_80164F40;
-void func_80005E44(void *, void *);
+extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 void func_8012C89C(void *, s32, s32, s32);
 typedef struct func_80243204_Struct {

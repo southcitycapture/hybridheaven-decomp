@@ -1,10 +1,10 @@
 #include "context.h"
 extern func_8024090C_Struct D_801BBBF0;
-extern void func_800058DC(void *, void *);
+extern void func_800058DC();
 extern s32 func_80133A24(s32);
 
 extern void func_80133980(s32);
-extern void func_8001F74C(s32);
+extern void func_8001F74C();
 extern void func_80203830(s32, void *);
 extern void func_80241AB8();
 extern u8 D_8024F414[];

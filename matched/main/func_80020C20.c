@@ -12,7 +12,7 @@ extern void (*D_80047E0C[])(void);
 
 typedef struct { unsigned value : 32; } func_80020C20_StructWord;
 
-void func_80020C20(s32 arg0, s32 arg1)
+void func_80020C20(s32 arg0, u16 arg1)
 {
     s32 bank;
     s32 index;
@@ -42,7 +42,7 @@ void func_80020C20(s32 arg0, s32 arg1)
                 index -= 16;
             }
             D_800CBB98[bank][index].unk0 = arg0;
-            D_800CBB98[bank][index].unk2 = *(u16 *)((u8 *)&arg1 + 2) / 5;
+            D_800CBB98[bank][index].unk2 = arg1 / 5;
             D_800CBB90[bank]++;
         }
         D_800CBAB1 = 0;

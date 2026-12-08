@@ -10,7 +10,7 @@ u32 D_8038DC20[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038C
 /* hh-data-storage end */
 
 extern void func_800058DC(void *a, void *b);
-extern void func_80229500(void *a, void *b, void *c);
+extern void func_80229500();
 extern s8 D_8038DCB0;
 extern void func_8038CFFC(s32 arg0, s32 arg1);
 
@@ -76,9 +76,9 @@ extern u8 D_801BBCAC;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern u8 func_8022559C(s32, void *);
+extern s32 func_8022559C();
 extern s32 func_80228C20(void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90();
 extern void func_80228E5C(void *, void *, s32);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);

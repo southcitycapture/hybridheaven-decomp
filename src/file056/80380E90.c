@@ -3,7 +3,7 @@
 
 #define func_80380EEC func_80380EEC__func_80380E90
 
-extern void func_8001F74C(void);
+extern void func_8001F74C(void *);
 extern void func_80380EEC();
 extern void *D_80388D84[];
 
@@ -11,7 +11,7 @@ extern void func_800058DC(void *, s32);
 void func_80380E90(u8 *arg0, s32 arg1) {
     void (*temp_v0)(u8 *, s32);
 
-    func_8001F74C();
+    func_8001F74C(arg0);
     temp_v0 = D_80388D84[arg0[0x90]];
     if (temp_v0 != NULL) {
         temp_v0(arg0, arg1);
@@ -42,7 +42,7 @@ void func_80380EEC(struct func_80380EEC_Struct *arg0, s32 arg1) {
     void (*temp_v0)(void *, s32);
 
     if (D_801BCAE0 & 0x10) {
-        func_8001F74C();
+        func_8001F74C(arg0);
     } else {
         func_8001F75C(arg0);
     }
@@ -78,7 +78,7 @@ struct func_80380F94_Struct {
 };
 
 
-s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
+s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6) {
     struct func_80380F94_Struct *p;
 extern s32 func_80005C70();
 extern struct func_80380F94_Struct *func_8012C4D0(s32, struct func_80380F94_Vec, s32);
@@ -96,7 +96,7 @@ extern struct func_80380F94_Struct *func_8012C4D0(s32, struct func_80380F94_Vec,
         p->unk40 = arg3;
         p->unk44 = arg4;
         p->unk48 = arg5;
-        p->unk90 = *((u8 *)&arg6 + 3);
+        p->unk90 = arg6;
         p->unk3C = 0;
         p->unkA0 = 0;
         p->unkA2 = 0;

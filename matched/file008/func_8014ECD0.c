@@ -32,8 +32,8 @@ typedef struct func_8014D2E0_Struct_G {
     f32 unk1A0;
 } func_8014D2E0_Struct_G;
 #define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
-float func_8001EAD0(short);
-float func_8001EB64(short);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
 typedef struct func_8014C2B0_Struct_Data {
     u8 pad0[4];
     f32 unk4;

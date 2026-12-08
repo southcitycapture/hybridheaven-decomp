@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_80147370(void *, u8, u8, u8, u8);
+void func_80147370(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
 
 
 struct func_80147450_StructSub {

@@ -20,12 +20,12 @@ extern struct func_802348C8_StructNode **D_80240864;
 extern struct func_802348C8_StructNode **D_80240868;
 extern s32 D_8024086C;
 extern s32 D_80240870;
-extern u8 D_80240550[];
-extern u8 D_80240558[];
+extern const u8 D_80240550[];
+extern const u8 D_80240558[];
 extern u8 D_80240828[];
 extern void func_80006088(s32);
 extern void func_800317D0(void *, void *, s32);
-extern void func_80147D60(s32, s32);
+extern void func_80147D60();
 extern s32 func_8001B204(s32, s16, s16, void *, ...);
 
 void func_80235394(struct func_802380EC_Struct *arg0, s32 arg1, s32 arg2) {

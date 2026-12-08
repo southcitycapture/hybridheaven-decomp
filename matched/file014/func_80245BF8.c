@@ -1,6 +1,6 @@
 #include "context.h"
 extern struct func_802438E4_Table D_802484A0;
-extern u8 D_8024A8DC[];
+extern const u8 D_8024A8DC[];
 extern f32 D_8024AB24;
 extern f32 D_8024AB28;
 extern f32 D_8024AB2C;

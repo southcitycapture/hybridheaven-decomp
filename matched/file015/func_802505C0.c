@@ -20,8 +20,8 @@ typedef struct func_802505C0_StructB { u8 pad[0x22]; u8 unk22; } func_802505C0_S
 extern void func_8001E978();
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 D_80010550(void *, s32);
-extern u8 D_80259DFC[];
-extern u8 D_80259E3C[];
+extern const u8 D_80259DFC[];
+extern const u8 D_80259E3C[];
 extern s16 D_80089354;
 extern f32 D_8025A140, D_8025A144, D_8025A148, D_8025A14C, D_8025A150, D_8025A154, D_8025A158, D_8025A15C;
 

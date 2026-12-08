@@ -1,5 +1,5 @@
 #include "context.h"
-extern u8 D_8024A754[];
+extern const u8 D_8024A754[];
 extern struct func_802438E4_Table D_802484AC;
 void func_802455D8();
 struct func_8024541C_Info {

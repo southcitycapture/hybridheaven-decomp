@@ -268,7 +268,7 @@ void func_8037ADF8(func_8037ADF8_Struct *arg0, s32 arg1) {
 #undef func_8037AED8
 
 
-extern s32 func_8022B640(s32, void *);
+extern s32 func_8022B640();
 extern u8 *D_8008DA88;
 
 struct func_8037AED8_Ent {
@@ -703,7 +703,7 @@ void func_8037BA70(struct func_8037BA70_StructObj *arg0, s32 arg1) {
 #undef func_8037BB28
 
 
-extern s32 func_80236BA4(s32, void *);
+extern s32 func_80236BA4();
 
 
 void func_8037BB28(u8 *arg0, u8 *arg1) {

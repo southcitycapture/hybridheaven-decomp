@@ -16,7 +16,7 @@ typedef struct func_8011723C_StructC {
 struct func_8011723C_StructC;
 s32 func_80117204(u16 arg0);
 extern struct func_8011723C_StructC *func_80005E44();
-extern s32 D_8011723C(s32, void *);
+extern s32 D_8011723C();
 extern u8 D_80163CA4[];
 extern u8 D_80163CF4[];
 extern u8 D_80163D44[];

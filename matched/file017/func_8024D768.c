@@ -42,7 +42,7 @@ typedef struct func_8024D768_Arg {
 extern s32 func_8015105C(s32);
 extern s32 func_801C3D20(f32, f32, f32);
 extern s32 D_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
-extern u8 D_8025D08C[];
+extern const u8 D_8025D08C[];
 extern f32 D_8025D234;
 extern f64 D_8025D238;
 extern f64 D_8025D240;

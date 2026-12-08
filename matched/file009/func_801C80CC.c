@@ -14,7 +14,7 @@ typedef struct func_801C80CC_StructG {
     u8 pad2[0xEF0 - 0x190];
     u16 unkEF0;
 } func_801C80CC_StructG;
-extern f32 func_800075B4(func_801C80CC_StructV, func_801C80CC_StructV);
+extern f32 func_800075B4();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern func_801C80CC_StructM *D_801BBCD0;

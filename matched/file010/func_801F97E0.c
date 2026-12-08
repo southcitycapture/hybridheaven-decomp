@@ -66,7 +66,7 @@ typedef struct func_801F97E0_Sub {
 } func_801F97E0_Sub;
 
 extern s32 B_8012CE9C(s32, s32, func_801F4AA0_Struct, s32);
-extern s32 B_801F3C90(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 B_801F3C90(void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_801F97E0(func_801F97E0_Obj *arg0, s32 arg1) {
     func_801F97E0_Sub *temp_s0;
     f32 sp50[3];

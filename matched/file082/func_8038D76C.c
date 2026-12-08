@@ -40,7 +40,7 @@ struct func_8038D76C_StructG {
 };
 
 #define G (*(struct func_8038D76C_StructG *)D_801BBBF0)
-extern s32 func_8022AB58(void *, void *);
+extern s32 func_8022AB58();
 extern void func_8022B3E0();
 
 void func_8038D76C(struct func_8038D76C_StructObj *arg0, void *arg1) {

@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 D_8038C97C();
+extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 
 s32 func_801EEBC8(s32 arg0, s32 arg1) {
     if (D_801BBD54 != 0) {

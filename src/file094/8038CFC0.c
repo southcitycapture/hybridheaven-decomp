@@ -11,11 +11,11 @@ u32 D_8038E090[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038C
 
 
 extern void func_800058DC(void *, s32);
-extern s32 func_80229500();
+extern void func_80229500(u8 *);
 extern void func_8038CFF4();
 
 void func_8038CFC0(s32 arg0, s32 arg1) {
-    func_80229500();
+    func_80229500(arg0);
     func_800058DC(arg0, &func_8038CFF4);
 }
 
@@ -691,7 +691,7 @@ struct func_8038DFDC_Struct1 {
     u8 pad2[0x32B];
     u8 unk333;
 };
-extern void func_8022A834(void *);
+extern void func_8022A834(void *, void *);
 
 void func_8038DFDC(struct func_8038DFDC_Struct0 *arg0, struct func_8038DFDC_Struct1 *arg1) {
     s32 result;
@@ -708,7 +708,7 @@ zero:
     arg1->unk333++;
     return;
 one:
-    func_8022A834(arg0);
+    func_8022A834(arg0, arg1);
     arg1->unk333++;
     return;
 other:

@@ -7,7 +7,7 @@ extern f32 func_8001EB64(s16);
 extern f64 D_80258B98;
 extern f64 D_80258BA0;
 extern f64 D_80258BA8;
-extern s32 D_80010550(s32, s32, void *, s32);
+extern u16 D_80010550();
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_800058DC(void *, s32);
 extern s32 func_80010550(s32, s32);
@@ -2034,7 +2034,7 @@ struct func_802477B0_Struct {
 
 
 #define DPRINT(args)
-extern s32 func_80010550(s32, s32, s32);
+extern u16 func_80010550();
 
 void func_802477B0(struct func_802477B0_Struct *arg0, s32 arg1, s32 arg2)
 {

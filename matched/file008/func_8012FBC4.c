@@ -11,7 +11,7 @@ typedef struct func_8012F490_StructObj {
     u8 pad94[4];
     s16 unk98;
 } func_8012F490_StructObj;
-extern func_8012F490_StructObj *D_8012C4D0(s32, func_8012F490_StructArgs, u8, s32, u8);
+extern func_8012F490_StructObj *D_8012C4D0(s32, func_8012F490_StructArgs, u8);
 extern func_8012F490_StructArgs D_80178CB4;
 typedef struct func_8012F87C_StructObj {
     u8 pad[0x90];

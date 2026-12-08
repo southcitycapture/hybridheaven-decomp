@@ -18,7 +18,7 @@ typedef struct func_80118500_StructA {
     u8 pad0[0x2C];
     func_80118500_StructB *unk2C;
 } func_80118500_StructA;
-extern u8 D_80189650[];
+extern const u8 D_80189650[];
 extern f32 D_801BBBB8;
 extern u8 D_801BBB90[];
 extern u8 D_801BBB92[];

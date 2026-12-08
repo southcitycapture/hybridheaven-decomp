@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void D_802233B0(s32, s32, void *, void *);
+extern s32 D_802233B0();
 struct func_8036E39C_Arg;
 void func_8036E39C(struct func_8036E39C_Arg *arg0, s32 arg1);
 

@@ -190,7 +190,7 @@ typedef struct func_801BF630_StructState {
 } func_801BF630_StructState;
 extern func_801BF630_StructState D_801BBBF0;
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern void func_80152230(s32, s32);
+extern void func_80152230();
 extern u8 D_801CE8A8[];
 extern u8 D_801CE8B0[];
 extern u8 D_801CE8B8[];
@@ -330,8 +330,6 @@ void func_801BF630(s32 arg0, s32 arg1) {
 #undef func_80152230
 #undef func_801BF288_Struct
 
-/* hh-block asm/nonmatchings/file024/801BF1A0/_ro_regular_a6c0d52b827f6381.s {"functions":[],"rodata":[],"rodata_bytes":[2149378700,7017644,4],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file024/801BF1A0/_ro_regular_a6c0d52b827f6381.s")
 
 #define D_80005E44 D_80005E44__func_801BFFBC
 #define D_8012C784 D_8012C784__func_801BFFBC
@@ -1062,7 +1060,6 @@ void func_801C0B24(s32 arg0, s32 arg1) {
 }
 
 
-/* Original readonly objects; named loads retain their original addresses. */
 
 
 
@@ -1073,8 +1070,7 @@ void func_801C0B24(s32 arg0, s32 arg1) {
 /* hh-owned-pool func_801C08D4 801CEACC 801CEAD0 */
 /* hh-owned-pool func_801C0A88 801CEAD0 801CEAD4 */
 
-static const unsigned char rodata_801BF1A0_801CE9E0[] = {
-    0x6C, 0x65, 0x72, 0x2E, 0x20, 0x00, 0x00, 0x00,
-};
+/* Readonly diagnostics, formerly D_801CE9E0.s. */
+const u8 D_801CE9E0[0x8] =
+    "ler. \000\000";
 /* hh-placed-function func_801BFFBC */
-/* hh-rodata-layout [256,[[0,172,4],[4,0,172],[176,176,80]]] */

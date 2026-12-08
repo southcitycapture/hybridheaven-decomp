@@ -13,6 +13,7 @@ struct func_80245048_StructObj {
     u16 unkA2;
 };
 
+extern void func_80245144(struct func_80245144_Obj *arg0, s32 arg1);
 void func_80245048(struct func_80245048_StructObj *arg0, s32 arg1)
 {
   struct func_80246478_Child *sp2C;

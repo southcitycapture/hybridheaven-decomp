@@ -1,5 +1,5 @@
 #include "common.h"
-void func_80005700(s32, void **);
+extern void func_80005700();
 
 typedef struct func_802569D0_Inner {
     u8 pad0[0x4B];

@@ -19,10 +19,10 @@ typedef struct func_80149E84_Obj {
     s16 unkA0;
 } func_80149E84_Obj;
 
-extern s32 func_80148EA4();
+extern s32 func_80148EA4(void *arg0);
 extern void func_80145348();
 extern void func_80148958();
-extern u8 D_8018FB1C[];
+extern const u8 D_8018FB1C[];
 extern u8 func_8014A234[];
 
 void func_80149E84(func_80149E84_Obj *arg0, func_80148074_Struct **arg1) {

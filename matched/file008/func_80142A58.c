@@ -2,11 +2,11 @@
 
 extern void func_80142570(void);
 extern s32 func_8001B204();
-extern void func_8001A804(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 s0, s32 s1, s32 s2, s32 s3, s32 s4, s32 s5, s32 s6);
+extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-extern u8 D_8018F2F4[];
-extern u8 D_8018F30C[];
-extern u8 D_8018F33C[];
+extern const u8 D_8018F2F4[];
+extern const u8 D_8018F30C[];
+extern const u8 D_8018F33C[];
 
 void func_80142A58(void) {
     func_80142570();

@@ -3,7 +3,7 @@
 extern s32 D_80006214(void *);
 extern u8 D_8008DA88[];
 extern u16 D_801BCAE0;
-extern void *D_801CE1C8(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, f32, f32, f32, u8);
+extern void *D_801CE1C8(void *, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u16, f32, f32, f32, f32, s32);
 extern u16 D_801E0D7E;
 extern func_801CC660_Struct *D_801E4080;
 typedef struct T_func_801CC9B0_ret_801CC9EC { /* size >= 0x50 */

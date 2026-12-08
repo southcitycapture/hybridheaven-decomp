@@ -1,9 +1,9 @@
 #include "common.h"
 
-s32 func_801C1088(s32 a0, s32 a1, s32 a2);
-void func_801C10D8(s32 a0, s32 a1);
-s32 func_801C1134(s32 a0, s32 a1);
-extern void func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801C1088(s32, s32, s32);
+extern void func_801C10D8(s32, s32);
+extern s32 func_801C1134(s32, s32);
+extern void func_801CC4D8(s32, s32, s32, s32, f32);
 extern s32 func_801CE2D0(s32, s32);
 extern u8 func_801DAAF0[];
 struct func_801E44F4_Struct3 {

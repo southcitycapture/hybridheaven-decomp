@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_80005700(s32 arg0, s32 arg1);
+extern void func_80005700();
 
 void func_80244458(s32 arg0, s32 arg1) {
     s32 *p;

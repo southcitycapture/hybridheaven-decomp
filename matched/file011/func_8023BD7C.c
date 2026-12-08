@@ -31,6 +31,7 @@ extern s32 func_8023AE34(void *);
 void func_8023BC98(void *, s32);
 void func_8023BFA8(void *arg0, s32 arg1);
 
+extern void func_8023B148(void *, s32);
 void func_8023BD7C(func_8023BD7C_Arg *arg0, s32 arg1) {
     func_8023BD7C_Sub *sp1C;
     u8 flag;

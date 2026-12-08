@@ -24,6 +24,7 @@ struct func_801CBE90_Top {
     struct func_801CBE90_Mid *unk5C;
 };
 
+extern void func_801CBDBC(void *, void **, s32);
 void func_801CBE90(struct func_801CBE90_Top *arg0, struct func_801CBE90_Node **arg1) {
     struct func_801CBE90_Mid *sp1C;
 

@@ -29,7 +29,7 @@ void func_8038D864(u8 *arg0, u8 *arg1, u8 *arg2);
 
 
 extern u8 D_8038D9D0[];
-extern s32 func_8022AB58(void *, void *);
+extern s32 func_8022AB58();
 extern u8 func_8022B3E0[];
 
 typedef struct {

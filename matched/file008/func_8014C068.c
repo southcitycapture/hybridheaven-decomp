@@ -1,5 +1,5 @@
 #include "common.h"
-extern void *func_8014B7CC(s32);
+extern void *func_8014B7CC(u16 arg0);
 
 
 s32 func_8014C068(u16 arg0) {

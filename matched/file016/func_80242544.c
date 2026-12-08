@@ -14,7 +14,7 @@ void func_80242544(s32 arg0, s32 arg1) {
         D_8024F4F0 = -300.0f;
         func_800058DC((void *)arg0, (void *)func_802425EC);
     }
-    if ((func_801C3D20((D_8024ED7C__load_func_80242544), -235.0f, 0x41F00000) != 0) && (func_80150584() == 0)) {
+    if ((func_801C3D20((-465.0f), -235.0f, 0x41F00000) != 0) && (func_80150584() == 0)) {
         func_800058DC((void *)arg0, (void *)func_802428B0);
     }
 }

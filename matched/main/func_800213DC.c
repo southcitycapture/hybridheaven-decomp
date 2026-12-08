@@ -5,7 +5,7 @@ extern u8 D_800CBDD0;
 extern void (*D_80047E0C[])(void);
 extern void func_80021518();
 extern void func_80021824();
-extern s32 func_80021EB8();
+extern void func_80021EB8(void);
 
 void func_800213DC(void)
 {

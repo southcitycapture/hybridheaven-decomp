@@ -32,7 +32,7 @@ s32 func_801E4520(s32 arg0, s32 arg1) {
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = -40.5f;
         ((struct func_801E4520_StructA *) D_801DAB14)->unk8->unk24->unk2C->unk8 = -470.0f;
-        ((struct func_801E4520_StructA *) D_801DAB14)->unk8->unk24->unk2C->unkC = D_801E9604;
+        ((struct func_801E4520_StructA *) D_801DAB14)->unk8->unk24->unk2C->unkC = 283.1f;
         ((struct func_801E4520_StructA *) D_801DAB14)->unk8->unk24->unk2C->unk12 = 0x160F;
         func_801CC470(0, 0x02A80028, 0, 1, 1.0f);
         return 3;

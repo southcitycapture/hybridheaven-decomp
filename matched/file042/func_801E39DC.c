@@ -1,9 +1,9 @@
 #include "common.h"
 
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 a0, s32 a1, s32 a2);
-extern void func_801C0EB0(s32 a0, s32 a1);
-extern u64 func_801C0F18(s32 a0, s32 a1);
+extern s32 func_801C0DE4(s32, s32, s32);
+extern void func_801C0EB0(s32, s32);
+extern u64 func_801C0F18(s32, s32);
 typedef struct func_801E3474_Struct2C {
     u8 pad0[0x4];
     f32 unk4;

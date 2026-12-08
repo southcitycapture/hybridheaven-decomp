@@ -21,7 +21,7 @@ typedef struct func_80237694_Struct2 {
 } func_80237694_Struct2;
 
 extern void func_800058DC();
-extern s32 func_80236A48();
+extern s32 func_80236A48(s32 arg0);
 extern void func_80236BC8(s32);
 extern s32 func_80236C9C(void);
 extern void func_80376CCC();

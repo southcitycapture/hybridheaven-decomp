@@ -18,6 +18,8 @@ typedef struct func_8024217C_Struct {
 
 extern f32 D_80252574;
 
+extern void func_800058DC(s32 arg0, void *arg1);
+extern void func_80133980(s32);
 void func_8024217C(func_8024217C_Struct *arg0, void *arg1) {
     f32 var_fv0;
     func_8024217C_Leaf *temp_v0;
@@ -29,7 +31,7 @@ void func_8024217C(func_8024217C_Struct *arg0, void *arg1) {
         func_80133980(0x1EE);
         var_fv0 = arg0->unk24->unk30->unk8;
     }
-    if (!(var_fv0 < D_80252574)) {
+    if (!(var_fv0 < 309.0f)) {
         func_800058DC((s32) arg0, (void *) func_80242220);
     }
 }

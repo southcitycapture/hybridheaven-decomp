@@ -5,7 +5,7 @@ typedef struct func_801C17C8_Struct {
     u16 unk3C;
 } func_801C17C8_Struct;
 
-extern u8 D_801CEB88[];
+extern const u8 D_801CEB88[];
 extern void func_801C184C();
 extern void func_801C1A30();
 

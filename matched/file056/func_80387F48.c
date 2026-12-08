@@ -26,15 +26,15 @@ extern s32 func_8013D5F4(u8);
 extern s32 func_80006214(void *);
 extern s32 D_8001B204();
 extern void D_80387DDC();
-extern u8 D_80389DD0[];
-extern u8 D_80389DD8[];
-extern u8 D_80389DF8[];
-extern u8 D_80389E00[];
-extern u8 D_80389E20[];
-extern u8 D_80389E28[];
-extern u8 D_80389E44[];
-extern u8 D_80389E4C[];
-extern u8 D_80389E70[];
+extern const u8 D_80389DD0[];
+extern const u8 D_80389DD8[];
+extern const u8 D_80389DF8[];
+extern const u8 D_80389E00[];
+extern const u8 D_80389E20[];
+extern const u8 D_80389E28[];
+extern const u8 D_80389E44[];
+extern const u8 D_80389E4C[];
+extern const u8 D_80389E70[];
 
 void func_80387F48(func_80387F48_Struct *arg0, s32 arg1) {
     s8 sp47;

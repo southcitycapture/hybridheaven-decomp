@@ -25,7 +25,7 @@ extern u64 D_80240758;
 extern void func_800058DC(void *obj, void *fn);
 extern u64 func_80031190(void);
 void func_8021B200(s32 arg0, s32 arg1);
-extern void func_80126930(s32);
+extern s32 func_80126930(s32);
 extern void func_80020718(s32);
 u64 D_80240758;
 
@@ -2078,7 +2078,7 @@ void func_8021D664(s32 arg0, s32 arg1) {
 
 extern u8 D_8008D558[];
 extern s32 func_801269C0(void);
-extern void func_80126930(s32);
+extern s32 func_80126930(s32);
 extern void func_801F3B5C(s32);
 
 void func_8021D6A4(s32 arg0, s32 arg1) {

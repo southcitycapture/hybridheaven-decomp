@@ -85,7 +85,7 @@ extern u8 D_801E14C8[];
 
 #define func_801D6280 func_801D6280__decl83
 extern u8 func_801D6280[];
-s32 func_80005E44(func_801D6024_A *, void *, func_801D6024_E **, func_801D6024_D *);
+extern void *func_80005E44();
 void func_800062F8(func_801D6024_E *, s32);
 
 extern void func_80005700(void *);

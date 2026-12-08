@@ -26,7 +26,7 @@ struct func_801CEE30_Struct {
     u16 unk4;
 };
 extern struct func_801CEE30_Struct D_801E1208;
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 D_801DAD60;
 extern s8 D_801DAD5C;
 void func_801CF080(s32 arg0);

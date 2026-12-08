@@ -1,5 +1,6 @@
 #include "context.h"
 
+extern void func_800058DC(s32, void *);
 void func_801F34FC(struct func_801F290C_O *arg0, s32 arg1) {
     struct func_801F290C_S *s;
     struct func_801F290C_S *p;

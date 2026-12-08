@@ -88,3 +88,26 @@ class UnfreezeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PlaceTest(unittest.TestCase):
+    SRC = ('#include "common.h"\n'
+           "void f(void) { g(\"own\"); }\n"
+           "#define D_80100010 D_80100010__h\n"
+           "extern u8 D_80100010[];\n"
+           "void h(void) { g(D_80100010); }\n"
+           "#undef D_80100010\n"
+           "void k(void) { }\n")
+
+    def test_functions_and_spans(self):
+        self.assertEqual([s[2] for s in U.function_spans(self.SRC)], ["f", "h", "k"])
+
+    def test_object_goes_before_its_reader_after_the_owner_below(self):
+        objs = [("D_80100010", 0x80100010, "const u8 D_80100010[4] = \"ab\";\n")]
+        text, tail = U.place_objects(self.SRC, objs, owners=[(0x80100000, "f")])
+        self.assertLess(text.index("const u8 D_80100010"), text.index("#define D_80100010"))
+        self.assertGreater(text.index("const u8 D_80100010"), text.index("void f"))
+        with self.assertRaisesRegex(ValueError, "late rodata"):
+            U.place_objects(self.SRC, objs, late_start=0x80100008)
+        with self.assertRaisesRegex(ValueError, "no place"):     # read by h, but h's own readonly lies above it
+            U.place_objects(self.SRC, objs, owners=[(0x80100000, "k"), (0x80100020, "f")])

@@ -60,7 +60,7 @@ typedef struct {
     u8 unk392;
 } func_80222210_Struct;
 extern void func_80225540(s32);
-extern void func_80367460(s32, void **);
+extern void func_80367460();
 
 void func_80222210(s32 arg0, s32 arg1) {
     s32 id;

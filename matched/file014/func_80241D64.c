@@ -49,7 +49,7 @@ extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 
 
 extern u8 D_802483E8[];
-extern u8 D_8024A3F0[];
+extern const u8 D_8024A3F0[];
 extern f64 D_8024A598;
 extern f64 D_8024A5A0;
 extern f64 D_8024A5A8;

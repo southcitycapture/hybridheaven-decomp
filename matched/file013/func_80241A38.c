@@ -48,7 +48,7 @@ void func_80241A38(struct func_80241A38_Obj *arg0, s32 arg1) {
     f32 temp_fv1;
 
     temp_v0 = ((struct func_80241A38_Globals *)&D_801BBBF0)->unkE0->unk2C;
-    temp_fv0 = D_80249AD4 - temp_v0->unk4;
+    temp_fv0 = 677.0f - temp_v0->unk4;
     temp_fv1 = 332.0f - temp_v0->unkC;
     if (!(((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1)) > 400.0f)) {
         ((struct func_80241A38_Bbbf0 *)&D_801BBBF0)->unk194 = 1;

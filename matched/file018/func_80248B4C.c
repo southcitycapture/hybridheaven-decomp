@@ -14,10 +14,10 @@ typedef struct func_802474E4_StructMid {
 extern func_802474E4_StructMid *D_801BBCD0;
 extern u8 *D_8025C6F0;
 extern u32 D_8025C708;
-extern s32 func_8012A564(void *, s32);
+extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A7F4(void *, f32, f32, s16);
 
-extern void func_8012AEE0(void *, s32);
+extern void func_8012AEE0(void *, f32);
 extern f32 D_8025C70C;
 extern f32 D_8025C710;
 extern f32 D_8025C714;
@@ -50,12 +50,12 @@ typedef struct func_80248B4C_StructO {
 
 void func_80248B4C(func_80248B4C_StructA *arg0, func_80248B4C_StructO **arg1) {
     if (D_8025C6F0 != 0) {
-        if (func_8012A564(arg0, 0x41A00000) == 0) {
+        if (func_8012A564(arg0, 2e+01f) == 0) {
             func_802474E4_StructNode *n = D_801BBCD0->unk2C;
             func_8012A7F4(arg0, n->unk4, n->unkC, 0x100);
-            func_8012AEE0(arg0, 0x40400000);
+            func_8012AEE0(arg0, 3.0f);
         }
-        if (func_8012A564(arg0, 0x40A00000) != 0) {
+        if (func_8012A564(arg0, 5.0f) != 0) {
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0f;
         }

@@ -14,6 +14,8 @@ typedef struct func_80242B00_Struct0 {
 
 extern void func_80242BAC();
 
+extern void func_800058DC();
+extern s32 func_8012CE9C();
 void func_80242B00(func_80242B00_Struct0 *arg0, s32 arg1) {
     func_80242B00_Struct5C *sp24;
 

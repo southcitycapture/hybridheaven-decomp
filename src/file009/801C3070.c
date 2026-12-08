@@ -13,7 +13,7 @@ extern s32 func_80010550();
 extern s32 func_8012AE54(void *, s32, s32, f32);
 extern u8 D_801BBBF0[];
 extern u8 D_801BBDA0[];
-extern void func_8012AEE0(void *, s32);
+extern void func_8012AEE0(void *, f32);
 extern void func_801C3070();
 extern void func_801C31FC();
 extern void func_801C3374();
@@ -676,7 +676,7 @@ typedef struct func_801C36F8_StructGlobal {
     u8 pad3[0x1DA - 0x1A4];
     u16 unk1DA;
     u8 pad4[0xF04 - 0x1DC];
-    s32 unkF04;
+    f32 unkF04;
     u8 pad5[4];
     u16 unkF0C;
 } func_801C36F8_StructGlobal;
@@ -765,7 +765,7 @@ typedef struct func_801C3888_StructGlobal {
     u8 pad6[0xEFC - 0xEF2];
     s32 unkEFC;
     u8 pad7[4];
-    s32 unkF04;
+    f32 unkF04;
     u8 pad8[4];
     u16 unkF0C;
 } func_801C3888_StructGlobal;

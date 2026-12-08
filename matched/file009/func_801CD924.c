@@ -1,9 +1,9 @@
 #include "common.h"
 
-u8 func_801CD500(s32, u8, s32);
+u8 func_801CD500(u8, u8, f32);
 void func_801CBC70(u8, u8, s32);
 
-void func_801CD924(u8 arg0, u8 arg1, u8 arg2, s32 arg3) {
+void func_801CD924(u8 arg0, u8 arg1, u8 arg2, f32 arg3) {
     u8 sp1F;
     u8 sp1E;
 

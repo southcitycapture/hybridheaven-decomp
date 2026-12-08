@@ -15,7 +15,7 @@ typedef struct func_80243688_StructE {
 void func_80242F80(void *, void *);
 void func_80243688(func_80243688_Struct *arg0, s32 arg1);
 typedef struct func_8024373C_V { s32 a; s32 b; s32 c; } func_8024373C_V;
-extern s32 func_8012CE9C(s32, s32, func_8024373C_V, s32);
+extern s32 func_8012CE9C();
 extern s32 func_80010550();
 typedef struct func_80243A70_Struct {
     u8 pad0[0x24];

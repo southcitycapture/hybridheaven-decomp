@@ -14,7 +14,7 @@ extern func_8036D9F8_Struct3 D_80387AFC;
 extern func_8036D9F8_Struct6 D_80387B08;
 extern void func_8036DB90(struct func_8036D9F8_Arg *arg0, s32 arg1);
 extern void func_802237B0(void *, s32);
-extern void func_80226710(void *, s32, s32);
+extern void func_80226710(void *, u16, f32);
 extern s32 func_80011140(s32, s32, func_8036D9F8_Struct3, s32);
 
 void func_8036D9F8(struct func_8036D9F8_Arg *arg0, s32 arg1) {
@@ -48,7 +48,7 @@ void func_8036D9F8(struct func_8036D9F8_Arg *arg0, s32 arg1) {
     }
     if (func_80011140(arg1, sp5C, sp4C, 3) != 0) {
         if ((arg0->unk36 == 0xF6) || (arg0->unk36 == 0xF4) || (arg0->unk36 == 0xF5)) {
-            func_80226710(arg0, 0x230, 0x3F800000);
+            func_80226710(arg0, 0x230, 1.0f);
         }
         func_800058DC((s32) arg0, (void *) func_8036DB90);
     }

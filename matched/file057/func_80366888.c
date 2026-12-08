@@ -17,7 +17,7 @@ typedef struct func_80366888_Struct {
     u8 unk392;
 } func_80366888_Struct;
 
-extern void func_80225664(void *, void *, s32, s32);
+extern void *func_80225664();
 
 #define G ((func_80366A0C_G *)&D_801BBBF0)
 

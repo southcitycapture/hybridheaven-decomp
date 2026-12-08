@@ -8,8 +8,8 @@ typedef struct func_80250C58_Struct {
     f32 unk94;
 } func_80250C58_Struct;
 
-extern u8 D_80259F5C[];
-extern u8 D_80259F9C[];
+extern const u8 D_80259F5C[];
+extern const u8 D_80259F9C[];
 extern f32 D_8025A1A0;
 extern f32 D_8025A1A4;
 extern f32 D_8025A1A8;

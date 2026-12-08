@@ -9,7 +9,7 @@ struct func_8038DA14_Struct {
     u8 unk93;
 };
 
-extern void func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;

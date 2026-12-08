@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_800207D0(u16 arg0, s32 arg1, u8 arg2);
+extern void func_800207D0(u16 id, u8 pan, u8 vol);
 
 void func_80020744(s32 arg0) {
     s32 *p = &arg0;

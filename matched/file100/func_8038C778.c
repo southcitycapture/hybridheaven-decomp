@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_8038C824(s32 arg0, s32 arg1);
+extern s32 func_8038C824(s32, s32);
 extern s32 D_8038D8F0;
 extern s32 *D_8038DB34[];
 

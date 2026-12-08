@@ -269,7 +269,7 @@ u8 *func_801D52AC(void) {
 #define func_80034C24 func_80034C24__func_801D52B8
 #define func_801C0B2C func_801C0B2C__func_801D52B8
 extern f64 func_80034C24(u64);
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C(void);
 extern f64 D_801DD590;
 u64 D_801E1670;
 extern u32 D_801E1678;

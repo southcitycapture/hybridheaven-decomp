@@ -23,9 +23,9 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern u8 func_8022559C(s32, void *, void *);
+extern s32 func_8022559C();
 extern s32 func_80228C20(void *, void *, void *);
-extern s32 func_80228D90(void *, void *, void *);
+extern s32 func_80228D90();
 extern s32 func_80228E5C();
 extern void func_802292D0(void *, void *);
 #define G (*(func_8038CFF4_StructG *)D_801BBBF0)

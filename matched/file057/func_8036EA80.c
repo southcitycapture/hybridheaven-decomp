@@ -35,7 +35,7 @@ typedef struct func_8036EA80_StructS {
 } func_8036EA80_StructS;
 extern void *func_80225664(void *, s32, s32);
 extern s32 func_80011140(s32, void *, func_8036EA80_Vec, s32);
-extern s32 func_8022397C();
+extern void func_8022397C();
 extern void func_8036EBB8();
 
 void func_8036EA80(void *arg0, s32 arg1) {

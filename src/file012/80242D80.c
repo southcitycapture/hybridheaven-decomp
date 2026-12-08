@@ -1485,7 +1485,7 @@ void func_80243DDC(struct func_80243DDC_Struct *arg0, s32 arg1) {
 #undef func_80243E2C
 
 
-extern void func_80005700(s32 arg0, s32 arg1);
+extern void func_80005700();
 
 void func_80243E2C(s32 arg0, s32 arg1) {
     s32 *p;

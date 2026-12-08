@@ -20,7 +20,7 @@ struct func_801FCF98_Struct {
     s16 unkA2;
 };
 extern void func_80133980(s32);
-extern s32 func_80133A24(s32, void *);
+extern s32 func_80133A24();
 extern s32 func_8014ADB4(f32, f32, f32, s32, s32, s32, s32);
 extern s32 func_8014B36C(s32);
 

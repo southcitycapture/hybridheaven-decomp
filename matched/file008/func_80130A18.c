@@ -12,7 +12,7 @@ f32 func_80130A18(f32 arg0) {
         return func_80014798(arg0, (f32) temp_fv1);
     }
     if (arg0 > 0.0f) {
-        return D_8018D698;
+        return 1.5707964f;
     }
     return 0.0f;
 }

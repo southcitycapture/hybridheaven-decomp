@@ -46,6 +46,7 @@ extern u8 D_80385650[];
 extern void func_8035DD80();
 
 extern s32 func_80006214(void *);
+extern u8 D_801BCC21;
 void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
     func_8035D660_Obj *sp4C;
     func_8035D660_Sub *sp48;

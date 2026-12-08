@@ -31,7 +31,7 @@ void func_8038D450(struct func_8038D450_StructA *arg0, struct func_8038D450_Stru
 struct func_8038D59C_StructA { u8 pad[0xC]; s32 unkC; u8 pad2[0x91-0x10]; u8 unk91; u8 pad3[0x9A-0x92]; s16 unk9A; u8 pad5[0xA8-0x9C]; u8 unkA8; u8 pad4[0xB0-0xA9]; void *unkB0; };
 struct func_8038D59C_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
 extern void func_8022B3E0(void *, s32);
-extern s32 func_8022AB58(void *, void *);
+extern s32 func_8022AB58();
 void func_8038D59C(struct func_8038D59C_StructA *arg0, s32 arg1);
 
 void func_8038D59C(struct func_8038D59C_StructA *arg0, s32 arg1) {

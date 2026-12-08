@@ -35,7 +35,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s16 func_80228C20(Actor *);
-extern s32 func_80228D90(void *);
+extern s32 func_80228D90();
 extern void func_80228FD0(Actor *, Control *, s32);
 extern void func_802290C8(Actor *, Control *, s32, f32);
 extern s32 func_802291FC(Actor *, Info *, Control *, s32);

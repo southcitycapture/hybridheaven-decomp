@@ -5,7 +5,7 @@ struct func_80221720_Actor {
 };
 void func_80221720(struct func_80221720_Actor *arg0, s32 arg1);
 extern s32 func_80011258(s32 *, u16 *);
-extern void func_800113D0();
+extern s32 func_800113D0();
 void func_80222370(s32 arg0, s32 arg1);
 extern void func_80366B30(void *, s32);
 extern u16 func_80011590(s32);
@@ -61,7 +61,7 @@ struct func_80221070_StructS {
 
 extern void func_80366278();
 extern u8 D_8022560C(void *);
-extern void func_800112B0(s32, void *, void *, s32);
+extern void func_800112B0();
 extern void func_80224E00(s32, s16);
 
 #define BYTE(o) (*(u8 *)((u8 *)p + (o)))

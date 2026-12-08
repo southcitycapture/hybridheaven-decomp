@@ -2,7 +2,7 @@
 
 extern void func_8038BEC8(f32);
 extern void func_8038BE98(f32);
-extern void func_8038BED4(void);
+extern void func_8038BED4();
 extern f32 D_801F4848;
 
 s32 func_801E8C00(s32 arg0, s32 arg1) {

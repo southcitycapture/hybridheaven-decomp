@@ -144,7 +144,7 @@ typedef struct func_8024EA0C_StructEntity {
 extern s32 func_801C3044(void);
 extern func_8024EA0C_StructEntity *func_801505AC(s32);
 extern s32 func_80126880(u16);
-extern u8 D_8025D1BC[];
+extern const u8 D_8025D1BC[];
 #define EAG ((func_8024EA0C_StructGlobal *)D_801BBBF0)
 
 void func_8024EA0C(func_8024EA0C_StructArg *arg0, func_8024D030_Args *arg1) {

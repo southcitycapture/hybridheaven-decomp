@@ -29,6 +29,7 @@ extern u8 D_801842A0[];
 extern u8 D_801BCC25;
 
 extern void func_80231CE4(s32);
+void func_8023A0EC(struct func_8023A0EC_Struct *arg0, s32 arg1);
 void func_80239E80(func_80239E80_Struct *arg0, s32 arg1) {
     func_80239E80_StructG *p;
     func_80239E80_StructQ *q;

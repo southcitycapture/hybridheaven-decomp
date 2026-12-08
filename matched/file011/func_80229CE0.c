@@ -12,7 +12,7 @@ typedef struct func_8022B4A4_StructEntry {
 } func_8022B4A4_StructEntry;
 extern struct func_8022B4A4_StructEntry D_801BC03C;
 extern struct func_8022B4A4_StructEntry D_801BC3D8;
-s32 func_8022B640(u8, void *);                      /* extern */
+extern s32 func_8022B640();
 
 
 extern u8 D_801842AA[];

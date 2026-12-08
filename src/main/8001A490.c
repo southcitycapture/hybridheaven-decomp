@@ -2068,7 +2068,7 @@ typedef struct func_8001E4C0_StructDraw {
     void *data;
 } func_8001E4C0_StructDraw;
 extern func_8001E4C0_StructDraw D_800448F4;
-extern void func_80116E80(s32, void *, void *);
+extern s32 func_80116E80();
 
 typedef struct func_8001E4C0_StructState {
     u8 pad[0x154];

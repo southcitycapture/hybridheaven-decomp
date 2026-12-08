@@ -11,7 +11,7 @@ typedef struct func_80250110_Struct {
 void func_80250110(func_80250110_Struct *arg0, volatile s32 arg1);
 extern s32 func_80010550(void **, s32);
 
-extern u8 D_80259CFC[];
+extern const u8 D_80259CFC[];
 typedef struct func_8024FFF4_Struct {
     u8 pad[0x5C];
     s32 unk5C;

@@ -1,8 +1,8 @@
 #include "common.h"
 s32 func_80016F90(void);
-unsigned short func_80017014(int arg0);
+extern u16 func_80017014(s32 arg0);
 s32 func_8001703C(s32 arg0);
-int func_80017384(int arg0, unsigned short arg1);
+extern s32 func_80017384(s32 arg0, u16 arg1);
 extern s32 func_800173B8(s32, s32);
 /* GGA: resRemove */
 s32 func_800173E4(s32 arg0) {

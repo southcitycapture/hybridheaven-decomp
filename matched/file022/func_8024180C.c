@@ -1,6 +1,6 @@
 #include "context.h"
 extern func_8024090C_Struct D_801BBBF0;
-extern void func_800058DC(void *, void *);
+extern void func_800058DC();
 extern s32 func_80133A24(s32);
 
 typedef struct func_8024180C_Struct {
@@ -10,7 +10,7 @@ typedef struct func_8024180C_Struct {
     s32 unk10A0;
 } func_8024180C_Struct;
 
-extern void func_8001F74C(s32);
+extern void func_8001F74C();
 extern void func_80203830(s32, void *);
 extern void func_8024187C();
 extern u8 D_8024E67C[];

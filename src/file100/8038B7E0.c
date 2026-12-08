@@ -1,7 +1,5 @@
 #include "common.h"
 
-static const f32 func_8038BC00_speed[] = {33.2999992f};
-extern f32 D_8038DCF0__func_8038BC00;
 
 #define func_8038B838 func_8038B838__func_8038B7E0
 #define func_8038B8FC func_8038B8FC__func_8038B7E0
@@ -296,7 +294,7 @@ void func_8038BC00(void) {
     }
     *(f32 *)(D_801BBBF0 + 0x29C) = 10.0f;
     *(f32 *)(D_801BBBF0 + 0x2A0) = 2000.0f;
-    func_8038BE98(D_8038DCF0__func_8038BC00);
+    func_8038BE98(33.3f);
     D_8038D8EC = 1;
 }
 #undef D_801BBBF0
@@ -502,7 +500,6 @@ void func_8038BED4(void) {
 #define func_801C0EB0 func_801C0EB0__func_8038BEF8
 #define func_801C0F18 func_801C0F18__func_8038BEF8
 
-static const f64 func_8038BEF8_scale[] = {1000000.0};
 extern u8 D_801BBBF0[];
 
 struct func_8038BEF8_Struct {
@@ -521,23 +518,22 @@ extern f64 func_80034C24();
 extern s32 func_801C0DE4(s32 a, s32 b, f32 c);
 extern void func_801C0EB0(s32 a, s32 b);
 extern u64 func_801C0F18(s32 a, s32 b);
-extern f64 D_8038DCF8__func_8038BEF8;
 
 s32 func_8038BEF8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13) {
-    f32 t;
+    f64 new_var;
 
     if (func_801C0DE4(0, 0x1F40, arg1) != 0) {
         func_801C0EB0(0, 0x1F40);
         return 1;
     }
     if (func_801C0DE4(0, 0x1F40, arg0) != 0) {
-        t = (f32)(func_80034C24(func_801C0F18(0, 0x1F40)) / D_8038DCF8__func_8038BEF8 - arg0) / (arg1 - arg0);
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[0] = (arg5 - arg2) * t + arg2;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[1] = (arg6 - arg3) * t + arg3;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[2] = (arg7 - arg4) * t + arg4;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[3] = (arg11 - arg8) * t + arg8;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[4] = (arg12 - arg9) * t + arg9;
-        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[5] = (arg13 - arg10) * t + arg10;
+        new_var = func_80034C24(func_801C0F18(0, 0x1F40)) / 1000000.0;
+        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[0] = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
+        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[1] = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
+        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[2] = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
+        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[3] = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
+        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[4] = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
+        ((struct func_8038BEF8_StructG *)&D_801BBBF0)->o->p->f[5] = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
     }
     return 0;
 }
@@ -584,7 +580,6 @@ void func_8038C158(void) {
 
 
 #define D_801BBBF0 D_801BBBF0__func_8038C17C
-#define D_8038DD08 D_8038DD08__func_8038C17C
 #define func_801C0DE4 func_801C0DE4__func_8038C17C
 #define func_801C0EB0 func_801C0EB0__func_8038C17C
 #define func_801C0F18 func_801C0F18__func_8038C17C
@@ -613,31 +608,27 @@ extern u64 func_801C0F18(s32 a, s32 b);
 
 struct func_8038C17C_Struct { u8 pad[0x1C]; f32 unk1C; u8 pad2[0x10]; f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44; };
 struct func_8038C17C_Outer { u8 pad[0x2C]; struct func_8038C17C_Struct *unk2C; };
-extern const f64 D_8038DD08;
 
 s32 func_8038C17C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15) {
-    f32 t;
-    u64 r;
+    f64 new_var;
 
     if (func_801C0DE4(0, 0x1F40, arg1) != 0) {
         func_801C0EB0(0, 0x1F40);
         return 1;
     }
     if (func_801C0DE4(0, 0x1F40, arg0) != 0) {
-        r = func_801C0F18(0, 0x1F40);
-        t = (f32) ((func_80034C24(r) / D_8038DD08) - (f64) arg0) / (arg1 - arg0);
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk30 = (arg5 - arg2) * t + arg2;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk34 = (arg6 - arg3) * t + arg3;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk38 = (arg7 - arg4) * t + arg4;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk3C = (arg11 - arg8) * t + arg8;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk40 = (arg12 - arg9) * t + arg9;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk44 = (arg13 - arg10) * t + arg10;
-        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk1C = (arg15 - arg14) * t + arg14;
+        new_var = func_80034C24(func_801C0F18(0, 0x1F40)) / 1000000.0;
+        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk30 = (arg5 - arg2) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg2;
+        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk34 = (arg6 - arg3) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg3;
+        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk38 = (arg7 - arg4) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg4;
+        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk3C = (arg11 - arg8) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg8;
+        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk40 = (arg12 - arg9) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg9;
+        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk44 = (arg13 - arg10) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg10;
+        ((struct func_8038C17C_Outer *)D_801BBBF0.unkE8)->unk2C->unk1C = (arg15 - arg14) * ((f32)(new_var - arg0) / (arg1 - arg0)) + arg14;
     }
     return 0;
 }
 #undef D_801BBBF0
-#undef D_8038DD08
 #undef func_801C0DE4
 #undef func_801C0EB0
 #undef func_801C0F18
@@ -872,8 +863,6 @@ struct func_8038C600_StructC *func_8038C778(void)
 
 
 
-/* hh-block asm/nonmatchings/file100/8038B7E0/_ro_regular_7e14d51a76d607a3.s {"functions":[],"rodata":[[".rodata","asm/nonmatchings/file100/8038B7E0/func_8038C17C.s","D_8038DD08"]]} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file100/8038B7E0/_ro_regular_7e14d51a76d607a3.s")
 
 
 
@@ -904,4 +893,3 @@ void func_8038C8C4(void) {
 }
 
 /* hh-placed-function func_8038C824 */
-/* hh-rodata-layout [32,[[0,0,16],[16,24,8],[24,16,8]]] */

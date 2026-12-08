@@ -9,7 +9,7 @@ extern s32 func_80005204(u16);
 extern void (*D_80089470)(void);
 
 
-extern void func_80126570(void *, u16);
+extern void func_80126570(s32, u16, ...);
 
 typedef struct func_801266B8_Struct {
     s32 unk0;

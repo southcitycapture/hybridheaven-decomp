@@ -6,7 +6,7 @@ typedef struct func_80388444_Struct {
 } func_80388444_Struct;
 
 extern void func_80005700(void *);
-extern void func_80126E88(s32, void *);
+extern s32 func_80126E88();
 
 void func_80388444(func_80388444_Struct *arg0, s32 arg1) {
     s32 temp_v0;

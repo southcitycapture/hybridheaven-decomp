@@ -10,8 +10,8 @@ extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern u16 D_80089474[];
 extern u8 D_80162FC0[];
-extern u8 D_8018D6E0[];
-extern u8 D_8018D6E8[];
+extern const u8 D_8018D6E0[];
+extern const u8 D_8018D6E8[];
 extern s16 D_801BBBF4;
 extern u16 D_801BBC20;
 

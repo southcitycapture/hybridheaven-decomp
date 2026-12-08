@@ -11,7 +11,7 @@ struct func_80245D74_StructObj {
     struct func_80245D74_StructChild *unk5C;
 };
 extern s16 D_801BBD84;
-extern u8 D_8024A914[];
+extern const u8 D_8024A914[];
 extern f32 D_8024AB30;
 extern f32 D_8024AB34;
 

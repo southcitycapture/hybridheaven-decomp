@@ -15,8 +15,8 @@ extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32
 void func_801C2F0C(s32, f32 *);
 extern void func_8024D898();
 
-extern u8 D_80259890[];
-extern u8 D_802598D0[];
+extern const u8 D_80259890[];
+extern const u8 D_802598D0[];
 extern f64 D_80259A88;
 extern f64 D_80259A90;
 extern void func_801FBB20();

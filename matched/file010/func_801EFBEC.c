@@ -8,7 +8,7 @@ typedef struct func_801EFBEC_Struct {
 } func_801EFBEC_Struct;
 
 extern void func_800058DC(void *, s32);
-s32 func_80011198(void *arg0, s32 arg1, void *arg2, void *arg3);
+extern void func_80011198();
 extern u8 D_801BBE1A[];
 extern s16 D_80216C10;
 extern void func_801EFC50();

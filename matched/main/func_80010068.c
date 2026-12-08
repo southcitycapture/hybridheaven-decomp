@@ -4,7 +4,7 @@
 typedef struct func_80010068_Struct { s32 a; s32 b; s32 c; } func_80010068_Struct;
 typedef struct func_80010068_StructKey { s32 unk0; u16 unk4; u16 unk6; s32 unk8; } func_80010068_StructKey;
 extern f32 D_8000E748(void *, f32 *, s32 *, s32, u16 *);
-extern u16 func_8000EC9C(func_80010068_Struct, f32, void *, u32, u16, void *, u16 *, u16);
+extern u16 func_8000EC9C(func_80010068_Struct, s32, s32, u32, u16, s32, s32, u16);
 
 u16 func_80010068(u16 arg0, s32 arg1, u16 arg2, s32 arg3, func_80010068_StructKey *arg4, s32 arg5, s32 arg6, u16 *arg7) {
     u16 *keyTime;

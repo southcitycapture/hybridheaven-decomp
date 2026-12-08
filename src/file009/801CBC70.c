@@ -926,8 +926,8 @@ struct func_801CCA44_StructGlobal {
 extern u32 D_801E0D68[];
 extern u32 D_801E0D88[];
 extern u8 D_8008D544;
-extern s32 func_80126A0C(void *, s32, s32, void *);
-extern void func_80011198(void *, void *, void *);
+extern s32 func_80126A0C();
+extern void func_80011198();
 extern s32 func_800113D0(s32 *, u16 *);
 #define DATA ((struct func_801CCA44_StructData *)D_801E4070)
 #define GLOBAL ((struct func_801CCA44_StructGlobal *)D_801BBBF0)

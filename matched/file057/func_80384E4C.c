@@ -7,7 +7,7 @@ typedef struct func_80384E4C_Struct {
 } func_80384E4C_Struct;
 
 extern void func_80006088(s32);
-extern u8 D_8038CB2C[];
+extern const u8 D_8038CB2C[];
 extern u32 D_8008DA88[];
 
 void func_80384E4C(func_80384E4C_Struct *arg0, s32 arg1) {

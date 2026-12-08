@@ -6,7 +6,7 @@ struct func_801C157C_Struct {
     s32 unk8;
 };
 
-extern void func_801C1834(struct func_801C157C_Struct *, s32);
+extern void func_801C1834();
 extern s32 D_801D8DB0;
 extern struct func_801C157C_Struct D_801DEBF0[];
 extern struct func_801C157C_Struct D_801DED70[];

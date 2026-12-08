@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
 
 s32 func_801E734C(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0xFD4BC0) != 0) {

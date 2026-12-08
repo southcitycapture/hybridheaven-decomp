@@ -80,7 +80,7 @@ typedef struct func_80363D5C_StructS {
 } func_80363D5C_StructS;
 void func_80363FFC(s32 arg0, s32 arg1);
 extern void func_80364D2C();
-extern s32 func_80367288(void *, s32, s32, void *);
+extern void func_80367288();
 extern void func_803673B4(void *, s32, s32);
 
 

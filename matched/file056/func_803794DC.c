@@ -28,7 +28,7 @@ extern void func_80130E34(s32, s32, s32, s32, f32 *, f32 *);
 extern func_803794DC_StructG *D_801BBCD8;
 extern u8 D_80388968[];
 extern s16 D_803889B4;
-extern u8 D_803894F0[];
+extern const u8 D_803894F0[];
 extern f32 D_80389510;
 extern func_803794DC_StructA *D_8038A910;
 extern u8 func_80379690[];

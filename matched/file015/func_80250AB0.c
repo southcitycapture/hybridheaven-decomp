@@ -1,8 +1,8 @@
 #include "context.h"
 
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern u8 D_80259EDC[];
-extern u8 D_80259F1C[];
+extern const u8 D_80259EDC[];
+extern const u8 D_80259F1C[];
 extern f32 D_8025A178;
 extern f32 D_8025A17C;
 extern f32 D_8025A180;

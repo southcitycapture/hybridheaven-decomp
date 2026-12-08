@@ -12,7 +12,7 @@ typedef struct func_8037DD6C_Struct {
     func_8037DD6C_StructSub *unk30;
 } func_8037DD6C_Struct;
 extern func_8037DD6C_Struct *D_8038A9C4;
-extern s32 func_80006088();
+extern void func_80006088();
 s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2);
 s32 func_8037DCC8(void *arg0, s16 arg1, s16 arg2);
 

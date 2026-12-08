@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, void *);
+extern void func_800058DC(void *arg0, void *arg1);
 struct func_8024A434_Arg {
     u8 pad[0x3C];
     s16 unk3C;

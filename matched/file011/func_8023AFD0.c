@@ -22,14 +22,14 @@ extern s32 func_80234CE8();
 extern s32 D_8023E3B8;
 extern u32 D_8023E54C[];
 extern u8 D_80240678[];
-extern u8 D_8024067C[];
+extern const u8 D_8024067C[];
 extern u8 D_80240684[];
-extern u8 D_80240688[];
-extern u8 D_80240690[];
+extern const u8 D_80240688[];
+extern const u8 D_80240690[];
 extern u8 D_8024069C[];
-extern u8 D_802406A0[];
+extern const u8 D_802406A0[];
 extern u8 D_802406A8[];
-extern u8 D_802406AC[];
+extern const u8 D_802406AC[];
 
 typedef struct func_8023AFD0_Struct {
     u8 pad0[0x24];

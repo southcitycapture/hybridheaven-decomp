@@ -31,8 +31,8 @@ extern struct func_80006790_StructHeader *D_8008D5BC;
 void func_800068C0(s32, void *);
 s32 func_80006AB4(void *);
 void func_80007750(void);
-void func_800078AC(void);
-void func_800079B0(struct func_80006790_StructHeader **);
+extern void func_800078AC();
+extern void func_800079B0();
 
 void func_80006790(void) {
     s32 var_s2;
@@ -140,18 +140,18 @@ void func_800068C0(u16 arg0, struct func_800068C0_StructNode *arg1) {
 #define func_8000D1CC func_8000D1CC__func_800069A8
 #define func_80011958 func_80011958__func_800069A8
 #define func_80013828 func_80013828__func_800069A8
-extern void func_80007DE4(void);
-extern void func_800082C4(void);
-extern void func_80008754(void);
-extern void func_80008B9C(void);
-extern void func_80008F30(void);
-extern void func_8000919C(void);
-extern void func_8000A06C(void);
-extern void func_8000A828(void);
-extern void func_8000C768(void);
-extern void func_8000D1CC(void);
-extern void func_80011958(void);
-extern void func_80013828(void);
+extern void func_80007DE4(void *);
+extern void func_800082C4(void *);
+extern void func_80008754(void *);
+extern void func_80008B9C(void *);
+extern void func_80008F30(void *);
+extern void func_8000919C(void *);
+extern void func_8000A06C(void *);
+extern void func_8000A828(void *);
+extern void func_8000C768(void *);
+extern void func_8000D1CC(void *);
+extern void func_80011958(void *);
+extern void func_80013828(void *);
 struct func_800069A8_Struct {
     u8 pad[0x1C];
     s32 unk1C;
@@ -161,19 +161,19 @@ struct func_800069A8_Struct {
 void func_800069A8(struct func_800069A8_Struct *arg0) {
     arg0->unk1C = 0;
     switch (arg0->unk2A) {
-    case 1: func_80007DE4(); break;
-    case 2: func_800082C4(); break;
-    case 3: func_80008754(); break;
-    case 4: func_80008B9C(); break;
-    case 5: func_80008F30(); break;
-    case 6: func_8000C768(); break;
-    case 12: func_8000C768(); break;
-    case 7: func_8000D1CC(); break;
-    case 13: func_80011958(); break;
-    case 8: func_8000A828(); break;
-    case 9: func_8000919C(); break;
-    case 10: func_8000A06C(); break;
-    case 11: func_80013828(); break;
+    case 1: func_80007DE4(arg0); break;
+    case 2: func_800082C4(arg0); break;
+    case 3: func_80008754(arg0); break;
+    case 4: func_80008B9C(arg0); break;
+    case 5: func_80008F30(arg0); break;
+    case 6: func_8000C768(arg0); break;
+    case 12: func_8000C768(arg0); break;
+    case 7: func_8000D1CC(arg0); break;
+    case 13: func_80011958(arg0); break;
+    case 8: func_8000A828(arg0); break;
+    case 9: func_8000919C(arg0); break;
+    case 10: func_8000A06C(arg0); break;
+    case 11: func_80013828(arg0); break;
     }
 }
 #undef func_80007DE4

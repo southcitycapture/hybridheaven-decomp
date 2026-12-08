@@ -3,7 +3,7 @@ typedef struct func_8037B9F0_StructV { u8 pad[0x30]; f32 unk30; f32 unk34; f32 u
 typedef struct func_8037B9F0_StructA { u8 pad[0x2C]; func_8037B9F0_StructV *unk2C; } func_8037B9F0_StructA;
 extern u16 D_801BCAE0;
 extern func_8037B9F0_StructA *D_801BBCD8;
-extern u8 D_80389730[];
+extern const u8 D_80389730[];
 extern u8 func_8037B64C[];
 extern void func_801E4F60(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);

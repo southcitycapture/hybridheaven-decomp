@@ -4,7 +4,7 @@ extern s32 D_801BBCCC;
 extern s32 D_8038CC14;
 extern s32 func_80010550(s32, s32, void *);
 extern s32 func_802233B0();
-extern s32 func_8022397C();
+extern void func_8022397C();
 extern s32 func_80224AC4(void *, s32);
 extern s32 func_80224F5C();
 extern u16 func_80011590(u16);
@@ -17,9 +17,9 @@ extern u8 D_80387B88[];
 extern u8 D_80387B94[];
 #define func_8036F0F0 func_8036F0F0__decl
 extern u8 func_8036F0F0[];
-extern void func_80005700(s32 arg0, s32 arg1);
+extern void func_80005700();
 extern void func_800058DC(s32, void *);
-extern void func_80006214();
+extern s32 func_80006214();
 extern void func_80011198(s32, void *);
 extern void func_80020718(s32);
 extern void func_8013A1B4();
@@ -32,7 +32,7 @@ extern void func_8035A734(void *, s32, u16);
 extern void func_8035A8F0(void *, s32);
 extern void func_8035A914(void *, s32);
 extern void func_8035C4C0();
-extern void func_803602D4(void *, s32, void *);
+extern void func_803602D4();
 extern void func_8036445C(void *, void *, u8, s32);
 extern void func_8036EA80();
 extern void func_8036EBB8();
@@ -144,7 +144,7 @@ extern void func_8036EA80();
 #define func_800058DC func_800058DC__func_8036EA3C_089c409d
 #define func_80011198 func_80011198__func_8036EA3C_089c409d
 #define func_8036EA80 func_8036EA80__func_8036EA3C_089c409d
-extern void func_80011198(void *arg0, s32 arg1, void *arg2, void *arg3);
+extern void func_80011198();
 extern void func_800058DC();
 extern void func_8036EA80();
 
@@ -722,7 +722,7 @@ typedef struct func_8036FF7C_State {
     u8 pad375[0x392 - 0x375];
     u8 unk392;
 } func_8036FF7C_State;
-extern void func_80011258(s32, void *, func_8036FF7C_State *);
+extern s32 func_80011258();
 typedef struct func_8036EBB8_Inner {
     u8 pad0[0x12];
     s16 unk12;
@@ -1475,8 +1475,8 @@ typedef struct func_8036FF7C_State {
     u8 unk392;
 } func_8036FF7C_State;
 
-extern void func_802237B0(void *, s32, func_8036FF7C_State *);
-extern void func_80011258(s32, void *, func_8036FF7C_State *);
+extern void func_802237B0();
+extern s32 func_80011258();
 typedef struct func_8036FF7C_Vec {
     s32 x;
     s32 y;

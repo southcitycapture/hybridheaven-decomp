@@ -3,7 +3,7 @@ extern s32 D_801DA50C;
 void func_801C61C4(s32 arg0, void **arg1);
 
 
-extern void func_800058DC(s32, void *, void *);
+extern void func_800058DC();
 extern s32 func_80001060();
 extern void *func_8001F290(s32);
 

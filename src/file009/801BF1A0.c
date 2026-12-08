@@ -126,7 +126,7 @@ s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 s32 func_8011B260(void);
 s32 func_80126944(void);
-extern s32 func_801C5A1C(s32, s32, s32, s32);
+extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern func_801BF1C0_Struct D_801BBBF0[];
 extern func_801BF1C0_StructObj *D_801BBCD8;
 extern func_801BF1C0_Way D_801E0974[];

@@ -5,7 +5,7 @@
 
 extern void D_8001A804(u8, u8 *, ...);
 extern void func_8001B194(u8, s16, s16, u8);
-extern u8 D_8018F7D4[];
+extern const u8 D_8018F7D4[];
 
 void func_80144A4C(a0, a1, a2, a3, a4)
 u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;

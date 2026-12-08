@@ -4,7 +4,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 void func_800058DC(void *arg0, void *arg1);
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(s32, func_80360EF8_Struct);
 extern void func_802237B0(void *arg0, s32 arg1);
 void func_8035F224(void *arg0, s32 arg1);
 extern void func_8035F6B4();

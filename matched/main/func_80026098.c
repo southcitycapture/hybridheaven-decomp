@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80026140(s32, u8, u8, s32);
+extern void func_80026140(s32, u8, s32, s32);
 extern u8 *D_800CBDA0;
 
 /* GGA: sndCmdEventArg */

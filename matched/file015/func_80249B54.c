@@ -18,7 +18,7 @@ typedef struct func_8024AA38_Struct {
 } func_8024AA38_Struct;
 extern func_8024AA38_Struct D_80253088;
 extern u8 D_80253164[];
-extern u8 D_80258FEC[];
+extern const u8 D_80258FEC[];
 extern void func_800058DC(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern void func_800179B0(void *);

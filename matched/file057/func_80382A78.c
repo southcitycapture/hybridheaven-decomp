@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern u8 D_8038CA7C[];
-extern u8 D_8038CA80[];
-extern u8 D_8038CA84[];
-extern u8 D_8038CA88[];
-extern u8 D_8038CA8C[];
+extern const u8 D_8038CA7C[];
+extern const u8 D_8038CA80[];
+extern const u8 D_8038CA84[];
+extern const u8 D_8038CA88[];
+extern const u8 D_8038CA8C[];
 extern u8 D_80389B14[];
 
 struct func_80382A78_Struct {

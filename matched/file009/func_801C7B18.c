@@ -32,7 +32,7 @@ typedef struct func_801C7B18_G {
 #define NODE (GG->mid->node)
 
 s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-extern f32 func_800075B4(func_801C7B18_Vec, func_801C7B18_Vec);
+extern f32 func_800075B4();
 
 s32 func_801C7B18(void) {
     func_801C7B18_Vec a;

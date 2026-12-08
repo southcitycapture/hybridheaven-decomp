@@ -149,7 +149,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80228C20(void *);
-extern s32 func_80228D90(void *, void *);
+extern s32 func_80228D90();
 extern s32 func_802291FC(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
 
@@ -416,7 +416,7 @@ struct func_8038DA4C_StructGlobal {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58();
 extern struct func_8038DA4C_StructGlobal D_801BBBF0;
 extern u8 func_8022B3E0[];
 extern u8 D_8038DA4C[];

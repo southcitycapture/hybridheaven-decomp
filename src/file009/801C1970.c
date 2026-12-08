@@ -876,12 +876,12 @@ typedef struct func_801C2170_StructG {
     u8 pad2[4];
     s32 unk1A0;
     u8 pad3[0xF04 - 0x1A4];
-    s32 unkF04;
+    f32 unkF04;
     u8 pad4[4];
     u16 unkF0C;
 } func_801C2170_StructG;
 extern s32 func_8012AE54(void *, s32, s32, s32);
-extern void func_8012AEE0(void *, s32);
+extern void func_8012AEE0(void *, f32);
 extern void func_801C1B38();
 #define G2 ((func_801C2170_StructG *)D_801BBBF0)
 
@@ -975,7 +975,7 @@ typedef struct func_801C2300_StructGlobal {
     u8 pad6[0xEFC - 0xEF2];
     s32 unkEFC;
     u8 pad7[4];
-    s32 unkF04;
+    f32 unkF04;
     u8 pad8[4];
     u16 unkF0C;
 } func_801C2300_StructGlobal;

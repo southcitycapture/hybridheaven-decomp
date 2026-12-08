@@ -25,7 +25,7 @@ typedef struct {
     u8 pad2E9[3];
     f32 f2EC;
 } St;
-extern f32 func_800075B4(Vec3, Vec3);
+extern f32 func_800075B4();
 
 void func_800073AC(Obj *a, Obj *b, St *c) {
     f32 lim = a->in->d->f70 * c->f2EC + b->in->d->f70;

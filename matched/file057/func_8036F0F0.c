@@ -19,7 +19,7 @@ extern void func_800058DC();
 extern void func_8021E59C();
 extern s32 func_802233B0();
 extern void func_802237EC();
-extern s32 func_8022397C();
+extern void func_8022397C();
 extern s32 func_80224AC4(void *, s32);
 #include "ctxfix.h"
 

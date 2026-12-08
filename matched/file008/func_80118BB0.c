@@ -1,8 +1,8 @@
 #include "context.h"
 
-extern u8 D_801897E4[];
-extern u8 D_80189854[];
-extern u8 D_801898CC[];
+extern const u8 D_801897E4[];
+extern const u8 D_80189854[];
+extern const u8 D_801898CC[];
 
 typedef struct func_80118BB0_Struct {
     u8 pad0[0x1C];

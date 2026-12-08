@@ -2,6 +2,7 @@
 
 extern func_8012F490_StructArgs D_80178CC8;
 
+extern func_8012F490_StructObj *D_8012C4D0(s32, func_8012F490_StructArgs, u8);
 void *func_8012FA20(s32 arg0, s32 arg1) {
     func_8012F490_StructObj *temp;
 

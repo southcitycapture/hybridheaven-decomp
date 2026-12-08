@@ -4,7 +4,7 @@
 struct func_8011723C_StructC;
 s32 func_80117204(u16 arg0);
 extern struct func_8011723C_StructC *func_80005E44();
-extern s32 D_8011723C(s32, void *);
+extern s32 D_8011723C();
 extern u8 D_80163CA4[], D_80163CF4[], D_80163D44[], D_80163D8C[];
 extern u8 D_80163DA0[], D_80163DB4[], D_80163DC8[], D_80163DDC[];
 extern u8 D_80163E2C[], D_80163E40[], D_80163E88[], D_80163ED0[];
@@ -208,7 +208,7 @@ typedef struct {
 } func_8011744C_StructG;
 #define G (*(func_8011744C_StructG *)D_801BBBF0)
 extern void func_800058DC(s32 a, void (*f)(s32, s32));
-extern void func_80006088(void *a, s32 b, u8 *c);
+extern void func_80006088();
 
 s32 func_801170DC(u16 arg0) {
     s32 idx;

@@ -1,4 +1,10 @@
 #include "common.h"
+struct func_80246B38_Struct {
+    u8 pad0[0x5C];
+    s32 unk5C;
+    u8 pad1[0x30];
+    s16 unk90;
+};
 struct func_80246B38_StructB {
     u8 pad0[0x38];
     f32 unk38;

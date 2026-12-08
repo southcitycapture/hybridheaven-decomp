@@ -17,7 +17,7 @@ struct func_8037532C_StructG {
     u8 pad0[0x1118];
     struct func_8037532C_Struct *unk1118;
 };
-extern s32 func_80011590(u16, void *, void *);
+extern u16 func_80011590();
 extern void func_803753C4();
 
 void func_8037532C(s32 arg0, s32 arg1) {

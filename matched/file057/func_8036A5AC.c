@@ -1,7 +1,7 @@
 #include "common.h"
 struct AnimT { int id; unsigned short frame; unsigned char pad6[2]; float speed; };
 extern f32 func_8002FC20(f32);
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(void *, struct AnimT);
 typedef struct { int id; unsigned short frame; unsigned char pad6[2]; float speed; } func_8036D30C_Anim;
 extern func_8036D30C_Anim func_802256E4(s32, s32);
 struct func_8036A5AC_Vec {

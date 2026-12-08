@@ -12,7 +12,7 @@ typedef struct func_80235394_Struct {
 extern u8 D_802407E8[];
 u8 func_80006214();
 extern void (*D_80216D10[])(void *, s32);
-void func_80146208(s32, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 typedef struct func_80234AFC_Obj {
     u8 pad[0xA1];
     s8 unkA1;

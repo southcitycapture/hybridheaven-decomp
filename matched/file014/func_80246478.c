@@ -5,8 +5,8 @@
 
 
 extern void func_800058DC();
-extern void func_80010550(s32, void *, void *, s32);
-extern void func_80020744(s32, void *, void *);
+extern u16 func_80010550();
+extern void func_80020744();
 extern void func_80246510();
 
 void func_80246478(struct func_80246478_Obj *arg0, s32 arg1) {

@@ -60,7 +60,7 @@ struct func_8024308C_Struct {
     u8 unk42;
 };
 extern s32 func_802242D0(s32);
-extern void func_80243174();
+extern void func_80243174(arg0, arg1);
 
 void func_8024308C(struct func_8024308C_Struct *arg0, s32 arg1) {
     struct func_8024308C_StructTable *table = arg0->unk38;

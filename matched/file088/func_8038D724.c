@@ -44,7 +44,7 @@ typedef struct {
 } func_8038D724_StructG;
 
 extern func_8038D724_StructG D_801BBBF0;
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58();
 extern void func_8022B3E0();
 extern u8 D_8038D724[];
 

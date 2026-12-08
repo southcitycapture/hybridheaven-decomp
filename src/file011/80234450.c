@@ -29,11 +29,11 @@ extern u8 D_8023E3A8;
 extern u8 D_8023E3AC;
 extern u8 D_8023E3B4;
 extern u8 D_8023E3D8[];
-extern u8 D_80240550[];
-extern u8 D_80240558[];
-extern u8 D_80240560[];
-extern u8 D_80240568[];
-extern u8 D_80240578[];
+extern const u8 D_80240550[];
+extern const u8 D_80240558[];
+extern const u8 D_80240560[];
+extern const u8 D_80240568[];
+extern const u8 D_80240578[];
 extern u8 D_802407E0[];
 extern u8 D_802407E8[];
 extern u8 D_80240828[];
@@ -49,7 +49,7 @@ extern void func_80006088(s32);
 extern s32 func_8001B204(s32, s16, s16, void *, ...);
 extern void func_80020744(s32);
 extern void func_800317D0(void *, void *, s32);
-extern void func_8013CD04(void *, u8, s32, void *);
+extern s32 func_8013CD04();
 extern void func_8013D134(void *);
 extern void func_801451C0(s32, s32);
 extern void func_80145310(s32, s32, s32);
@@ -57,7 +57,7 @@ extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
 extern s32 func_80146178(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
 extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern s32 func_80147218(void *);
-extern void func_80147D60(s32, s32);
+extern void func_80147D60();
 extern void func_80235AD4(s32);
 extern void func_80235AF8(s32);
 extern void func_80235B1C(s32);
@@ -294,6 +294,14 @@ void func_802348C8(struct func_802348C8_StructArg *arg0, s16 arg1, s16 arg2) {
 
 
 
+/* Readonly diagnostics, formerly frozen rodata_80234450_80240530. */
+const u8 D_80240530[0x10] =
+    "SET\241\270COMBO\241\2701\000\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80234450_80240530. */
+const u8 D_80240540[0x10] =
+    "SET\241\270COMBO\241\2702\000\000";
+
 #define D_80240530 D_80240530__func_80234934
 #define D_80240540 D_80240540__func_80234934
 #define func_8013C8F0 func_8013C8F0__func_80234934
@@ -324,8 +332,8 @@ typedef struct func_80234934_Tgt {
 extern u8 func_8013C8F0(s32, u8);
 extern void *func_8013D16C(u8, s32);
 extern void func_8037F58C(s32);
-extern u8 D_80240530[];
-extern u8 D_80240540[];
+extern const u8 D_80240530[];
+extern const u8 D_80240540[];
 
 #define E ((func_80234934_Ent *)D_802407E8 + i)
 
@@ -840,6 +848,14 @@ void func_80234ED4(func_80234ED4_Struct *arg0, s32 *arg1, u8 *arg2, u8 arg3, u8 
 
 
 
+/* Readonly diagnostics, formerly frozen rodata_80234450_80240530. */
+const u8 D_80240550[0x8] =
+    "%a%m%s\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80234450_80240530. */
+const u8 D_80240558[0x8] =
+    "%a%m%s\000";
+
 typedef struct func_80235394_Entry {
     s16 unk0;
     s16 unk2;
@@ -938,6 +954,14 @@ void func_80235394(struct func_802380EC_Struct *arg0, s32 arg1, s32 arg2) {
 }
 
 
+
+/* Readonly diagnostics, formerly frozen rodata_80234450_80240530. */
+const u8 D_80240560[0x8] =
+    "%a%m%s\000";
+
+/* Readonly diagnostics, formerly frozen rodata_80234450_80240530. */
+const u8 D_80240568[0x8] =
+    "%a%m%s\000";
 
 extern u8 D_801BBBF0[];
 
@@ -3240,7 +3264,7 @@ struct func_80237834_Arg {
     u8 pad[0x24];
     struct func_80237834_Node *unk24;
 };
-extern s32 func_80005700();
+extern void func_80005700(void *);
 
 void func_80237880(struct func_80237834_Arg *arg0, s32 arg1) {
     s16 value;
@@ -3248,7 +3272,7 @@ void func_80237880(struct func_80237834_Arg *arg0, s32 arg1) {
     value = arg0->unk24->unk30->unkB - 0x14;
     if (value < 0) {
         D_8023E3C0 = 0;
-        func_80005700();
+        func_80005700(arg0);
     } else {
         arg0->unk24->unk30->unkB = value;
     }
@@ -3910,6 +3934,12 @@ void func_80237EC8(struct func_802380EC_Struct *arg0, s32 arg1) {
 #undef func_802378DC
 
 
+
+/* Readonly diagnostics, formerly frozen rodata_80234450_80240578. */
+const u8 D_80240578[0x28] =
+    "%f%m%s\000\000"
+    "kaihi_kettei select_no %d\n\000\000"
+    "\000\000\000";
 
 #define func_80234724 func_80234724__func_802380EC
 #define func_80235394 func_80235394__func_802380EC
@@ -5853,8 +5883,6 @@ void func_80239A18(func_80239A18_Struct *arg0, s32 arg1) {
 }
 #undef func_8023A09C
 
-/* hh-block asm/nonmatchings/file011/80234450/_ro_regular_224db020c729ae32.s {"functions":[],"rodata":[],"rodata_bytes":[2149844436,6231092,12],"rodata_section":".rodata"} */
-#pragma GLOBAL_ASM("asm/nonmatchings/file011/80234450/_ro_regular_224db020c729ae32.s")
 
 #define func_8023A09C func_8023A09C__func_80239A5C
 #define func_8023A09C_Struct func_8023A09C_Struct__func_80239A5C
@@ -6529,17 +6557,5 @@ s32 func_8023A1D4(u8 *arg0) {
 static const f64 D_802405A0__rodata[] = {102.0};
 
 
-static const unsigned char rodata_80234450_80240530[] = {
-    0x53, 0x45, 0x54, 0xA1, 0xB8, 0x43, 0x4F, 0x4D, 0x42, 0x4F, 0xA1, 0xB8, 0x31, 0x00, 0x00, 0x00,
-    0x53, 0x45, 0x54, 0xA1, 0xB8, 0x43, 0x4F, 0x4D, 0x42, 0x4F, 0xA1, 0xB8, 0x32, 0x00, 0x00, 0x00,
-    0x25, 0x61, 0x25, 0x6D, 0x25, 0x73, 0x00, 0x00, 0x25, 0x61, 0x25, 0x6D, 0x25, 0x73, 0x00, 0x00,
-    0x25, 0x61, 0x25, 0x6D, 0x25, 0x73, 0x00, 0x00, 0x25, 0x61, 0x25, 0x6D, 0x25, 0x73, 0x00, 0x00,
-};
-static const unsigned char rodata_80234450_80240578[] = {
-    0x25, 0x66, 0x25, 0x6D, 0x25, 0x73, 0x00, 0x00, 0x6B, 0x61, 0x69, 0x68, 0x69, 0x5F, 0x6B, 0x65,
-    0x74, 0x74, 0x65, 0x69, 0x20, 0x73, 0x65, 0x6C, 0x65, 0x63, 0x74, 0x5F, 0x6E, 0x6F, 0x20, 0x25,
-    0x64, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
 /* hh-placed-function func_80237B7C */
 /* hh-placed-function func_80239A5C */
-/* hh-rodata-layout [176,[[0,64,8],[8,164,12],[24,112,8],[32,0,64],[96,72,40],[136,120,44]]] */

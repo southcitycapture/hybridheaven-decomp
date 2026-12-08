@@ -23,10 +23,10 @@ typedef struct func_80240B24_StructA {
 
 extern u8 D_801BBBF0[];
 extern void func_80240BD8(s32 arg0, s32 arg1);
-extern s32 func_8012AAE8(void *, s32, s32, s32, f32);
+extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
 
 void func_80240B24(func_80240B24_StructA *arg0, s32 arg1) {
-    if (func_8012AAE8(arg0, 0xC3C80000, 0xC30D0000, 0xC3910000, 0.5f) != 0) {
+    if (func_8012AAE8(arg0, -4e+02f, -141.0f, -2.9e+02f, 0.5f) != 0) {
         *(f32 *) &D_801BBBF0[0x390] = arg0->unk40;
         *(f32 *) &D_801BBBF0[0x394] = arg0->unk44;
         *(f32 *) &D_801BBBF0[0x398] = arg0->unk48;

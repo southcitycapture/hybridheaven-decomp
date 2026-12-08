@@ -5,7 +5,7 @@ typedef struct func_8035CDA8_Obj { u8 pad[0x5C]; s32 unk5C; } func_8035CDA8_Obj;
 typedef struct func_8035CDA8_Words { s32 unk0; s32 unk4; s32 unk8; } func_8035CDA8_Words;
 typedef struct func_8035CDA8_Sub { u8 pad[0x12]; u16 unk12; } func_8035CDA8_Sub;
 typedef struct func_8035CDA8_Mid { u8 pad[0x2C]; func_8035CDA8_Sub *unk2C; } func_8035CDA8_Mid;
-void func_800058DC(void *arg0, void *arg1);
+extern void func_800058DC(s32 arg0, void (*arg1)(void));
 extern void func_802237B0(void *arg0, s32 arg1);
 
 extern u8 D_801BBBF0[];

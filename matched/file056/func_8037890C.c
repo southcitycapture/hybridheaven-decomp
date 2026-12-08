@@ -1,5 +1,5 @@
 #include "common.h"
-extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
+extern void D_80130E34(s32, s32, f32, s32, f32 *, f32 *);
 typedef struct func_803794DC_StructG {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -71,11 +71,11 @@ extern s32 func_8014B034(volatile u16, u16);
 extern s32 func_8014B3B0(u16, u8);
 extern func_8037890C_StructVec D_80388988;
 extern func_8037890C_StructVec D_803889A0;
-extern u8 D_80389454[];
-extern u8 D_8038947C[];
-extern u8 D_80389484[];
-extern u8 D_803894A0[];
-extern u8 D_803894C8[];
+extern const u8 D_80389454[];
+extern const u8 D_8038947C[];
+extern const u8 D_80389484[];
+extern const u8 D_803894A0[];
+extern const u8 D_803894C8[];
 
 extern void D_8013A28C(s32, s32, s32, s32);
 extern s32 D_801494A4(void *, u8, f32, f32, f32, s32);

@@ -49,10 +49,10 @@ typedef struct func_8038D770_StructG {
 
 #define gState (*(func_8038D770_StructG *)D_801BBBF0)
 #define CALL_8038D59C(a, b, c) D_8038D59C(a, b, c, D_801BBBF0)
-extern void D_8038D59C(void *, void *, void *);
+extern void D_8038D59C();
 
 extern u8 func_8022B3E0[];
-extern s32 func_8022AB58(void *, void *);
+extern s32 func_8022AB58();
 
 void func_8038D770(func_8038D770_StructA *arg0, void *arg1) {
     func_8038D770_StructP *p;

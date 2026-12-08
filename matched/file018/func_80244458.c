@@ -11,7 +11,7 @@ struct func_80244458_Struct0 {
 };
 
 extern void func_80243F08();
-extern void func_8013E5C4(s32, s32, s32, s32, s32);
+extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern s32 D_8025C6EC;
 extern s8 D_8025C6F8;
 extern s8 D_8025C6FA;

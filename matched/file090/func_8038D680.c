@@ -69,7 +69,7 @@ typedef struct func_8038D680_StructP {
     u32 b28 : 1;
     u32 rest : 28;
 } func_8038D680_StructP;
-extern s32 func_8022AB58(void *, void *, void *);
+extern s32 func_8022AB58();
 extern u8 func_8022B3E0[];
 
 extern void D_8038D680(void *, s32);

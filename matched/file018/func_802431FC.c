@@ -18,7 +18,7 @@ extern struct func_80242C60_Cfg D_80258DB0;
 extern s32 D_80242714(void *);
 extern void D_80243B94();
 extern void func_80243C54();
-extern s32 func_8012A564(void *, s32);
+extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A94C(void *, s32);
 extern void func_8024339C();
 
@@ -48,7 +48,7 @@ void func_802431FC(struct func_802431FC_Struct *arg0, s32 arg1) {
             func_800058DC(arg0, D_80243B94);
             return;
         }
-        if (func_8012A564(arg0, 0x42900000) != 0) {
+        if (func_8012A564(arg0, 72.0f) != 0) {
             (*pp)->unk78 = 1;
             arg0->unk94 = 1;
             c = arg0->unk24->unk2C;

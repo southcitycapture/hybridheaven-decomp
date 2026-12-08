@@ -30,6 +30,8 @@ extern void *func_801505AC(s32);
 extern u8 D_8024FDC0[];
 extern f32 D_80252568;
 
+extern void func_800058DC(s32 arg0, void *arg1);
+extern void func_80203830(s32 arg0, u8 *arg1);
 void func_80241B8C(s32 arg0, s32 arg1) {
     func_80240B0C_StructVec *v;
     func_80241B8C_StructRet *r;
@@ -40,7 +42,7 @@ void func_80241B8C(s32 arg0, s32 arg1) {
     if (((func_80241B8C_StructGlob *)&D_801BBBF0)->unkDC->unk63 != 0) {
         v = ((func_80241B8C_StructGlob *)&D_801BBBF0)->unkE0->unk2C;
         dy = 193.0f - v->unk4;
-        dx = D_80252568 - v->unk8;
+        dx = (-619.0f) - v->unk8;
         dz = -25.0f - v->unkC;
         if (!((dy * dy + dx * dx + dz * dz) > 900.0f)) {
             func_801268F4(0);

@@ -14,8 +14,8 @@ struct func_802358A0_Ent {
     u8 unk8;
     u8 pad[3];
 };
-extern u8 D_80240560[];
-extern u8 D_80240568[];
+extern const u8 D_80240560[];
+extern const u8 D_80240568[];
 
 void func_802358A0(struct func_802358A0_Struct *arg0) {
     s8 i;

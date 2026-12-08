@@ -1,10 +1,10 @@
 #include "common.h"
 extern void func_800058DC(void *arg0, void *arg1);
-extern s32 func_80133A24(u32, void *);
+extern s32 func_80133A24();
 void func_80206118(void *arg0, void **arg1);
 
 
-struct func_80205A60_Pos { u8 pad[4]; f32 x, y; s32 z; };
+struct func_80205A60_Pos { u8 pad[4]; f32 x, y; f32 z; };
 struct func_80205A60_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
 struct func_80205A60_Mid { u8 pad[0x30]; struct func_80205A60_Out *unk30; };
 struct func_80205A60_Inner { u8 pad[0x10]; u32 unk10; };

@@ -38,7 +38,7 @@ typedef struct func_80141F28_Struct {
     u8 unk39D;
 } func_80141F28_Struct;
 extern void func_80144C40(u8 **);
-extern void func_80126968(u8 *, s32);
+extern s32 func_80126968();
 extern void D_8014B8DC(u8 *);
 
 #undef G

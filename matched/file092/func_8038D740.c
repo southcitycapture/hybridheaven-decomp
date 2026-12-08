@@ -9,7 +9,7 @@ typedef struct func_8038D740_Struct {
 
 extern s32 D_801BBCCC;
 extern void func_8038D7D0();
-extern void func_80229500(void *a, void *b, void *c);
+extern void func_80229500();
 extern void func_800058DC();
 
 void func_8038D740(func_8038D740_Struct *arg0, void *arg1) {

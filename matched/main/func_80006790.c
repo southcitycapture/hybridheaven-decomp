@@ -29,8 +29,8 @@ extern struct func_80006790_StructHeader *D_8008D5BC;
 void func_800068C0(s32, void *);
 s32 func_80006AB4(void *);
 void func_80007750(void);
-void func_800078AC(void);
-void func_800079B0(struct func_80006790_StructHeader **);
+extern void func_800078AC();
+extern void func_800079B0();
 
 void func_80006790(void) {
     s32 var_s2;

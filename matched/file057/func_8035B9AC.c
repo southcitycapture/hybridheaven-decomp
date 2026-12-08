@@ -38,6 +38,8 @@ extern f32 D_8038A09C;
 extern f32 D_8038A0A0;
 extern f32 D_8038A0A4;
 
+extern void func_801CE1C8(void *, s32, s32, s32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
+extern void func_80223B2C(s32, func_80358C6C_Out *, func_80358C6C_Vec6, func_80358C6C_Vec6);
 void func_8035B9AC(func_8035B9AC_Arg *arg0, s32 arg1) {
     func_8035B9AC_Pos *sp9C;
     func_8035B9AC_Holder *h;

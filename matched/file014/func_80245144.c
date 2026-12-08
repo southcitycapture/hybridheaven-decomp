@@ -1,4 +1,20 @@
 #include "common.h"
+struct func_80245244_Obj {
+    u8 pad0[0x5C];
+    struct func_80246478_Child *unk5C;
+    u8 pad1[0x34];
+    s16 unk94;
+    u8 pad2[0xE];
+    u16 unkA4;
+};
+struct func_80245144_Obj {
+    u8 pad0[0x5C];
+    void *unk5C;
+    u8 pad1[0x3C];
+    s16 unk9C;
+    s16 unk9E;
+    s16 unkA0;
+};
 extern void func_800058DC(void *, void *);
 void func_80245244(struct func_80245244_Obj *arg0, s32 arg1);
 
@@ -6,7 +22,7 @@ extern u8 D_801BBFAC[];
 extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-extern u8 D_8024A6E4[];
+extern const u8 D_8024A6E4[];
 
 struct func_80245144_StructObj {
     u8 pad0[0x5C];

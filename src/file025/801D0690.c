@@ -219,7 +219,7 @@ void func_801D0B04(s32 arg0) {
 u8 func_801D0B64_bss_prefix[8];
 
 struct func_801D0B64_Struct { f32 unk0; s32 unk4; };
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C(void);
 extern f64 func_80034C24(u64);
 extern struct func_801D0B64_Struct D_801DAFF0[];
 extern f64 D_801DD470;

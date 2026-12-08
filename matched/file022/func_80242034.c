@@ -28,6 +28,7 @@ extern void func_80242140();
 extern u8 D_80164F40[];
 extern u8 D_8017AF38[];
 
+extern void func_800058DC(s32 arg0, void *arg1);
 void func_80242034(s32 arg0, void **arg1) {
     f32 temp_fv0;
     func_80242034_Inner *temp_v0;

@@ -1,4 +1,10 @@
 #include "common.h"
+typedef struct func_80358C6C_Out {
+    s32 unk0;
+    s32 unk4;
+    f32 unk8;
+    f32 unkC;
+} func_80358C6C_Out;
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];

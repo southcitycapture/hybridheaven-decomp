@@ -24,8 +24,8 @@ typedef struct func_80234934_Tgt {
 extern u8 func_8013C8F0(s32, u8);
 extern void *func_8013D16C(u8, s32);
 extern void func_8037F58C(s32);
-extern u8 D_80240530[];
-extern u8 D_80240540[];
+extern const u8 D_80240530[];
+extern const u8 D_80240540[];
 
 #define E ((func_80234934_Ent *)D_802407E8 + i)
 

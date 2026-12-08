@@ -33,9 +33,9 @@ typedef struct func_8011A3D4_Struct {
     u8 pad8[0x300 - 0x2F8];
     f32 unk300;
     u8 pad9[0x308 - 0x304];
-    s32 unk308;
+    f32 unk308;
     u8 pad10[0x310 - 0x30C];
-    s32 unk310;
+    f32 unk310;
     u8 pad11[0x318 - 0x314];
     s16 unk318;
     u8 padx[2];
@@ -45,7 +45,7 @@ typedef struct func_8011A3D4_Struct {
 } func_8011A3D4_Struct;
 
 extern s8 func_80119C20(void *, void *, void *, s32, f32, f32, f32);
-extern s8 func_80119D38(void *, s32, s32);
+extern s8 func_80119D38(void *, f32, f32);
 extern s8 func_80119E24(void *, void *, void *, s16, s32);
 extern f32 D_80163EE0;
 #define g ((func_8011A3D4_Struct *)&D_801BBBF0)

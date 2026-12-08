@@ -22,7 +22,7 @@ typedef struct func_80126570_Obj {
     func_80126570_Entry *unk38;
 } func_80126570_Obj;
 extern void (*D_80089470)(void);
-extern func_80126570_Obj *func_8012C4D0(s32, func_80126570_Args, s32, s32, u8);
+extern func_80126570_Obj *func_8012C4D0(void *arg0, func_80126570_Args arg1, s32 arg2);
 
 
 #define DPRINT(args) ((void)(args))

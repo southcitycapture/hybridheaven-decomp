@@ -128,7 +128,7 @@ void func_80119F9C(s16 *, s16 *);
 #define P D_801BBBF0
 #define N (P.unkE8->unk2C)
 
-void func_8011BC20(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
+void func_8011BC20(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5, s32 arg6) {
     s16 spDE;
     s32 t;
     f32 spD4;

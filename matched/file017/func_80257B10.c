@@ -36,6 +36,7 @@ extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 
+extern u8 D_801BBBF0[];
 void func_80257B10(func_80257B10_A0 *arg0, func_80257B10_A1 *arg1) {
     extern void func_80257DA0();
     func_80257B10_V sp20;

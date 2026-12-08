@@ -17,7 +17,7 @@ typedef struct func_80150F7C_Struct {
     func_80150F7C_StructVec unk98;
 } func_80150F7C_Struct;
 
-extern s32 func_80011140(s32, s32, func_80150F7C_StructVec, s32);
+extern s32 func_80011140();
 
 s32 func_80150F7C(func_80150F7C_Struct *arg0, s32 arg1) {
     if (func_80011140(arg1, arg0->unk5C, arg0->unk98, arg0->unk94) != 0) {

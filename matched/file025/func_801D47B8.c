@@ -13,7 +13,7 @@ extern u8 D_8008DA88[];
 extern u8 D_801BC025[];
 extern u8 D_801D47B8[];
 extern void func_800058DC(void *, void (*)(void));
-extern void func_80006214();
+extern s32 func_80006214(void *);
 void func_801D4C58(s32 arg0);
 
 void func_801D47B8(func_801D47B8_StructA *arg0, s32 arg1) {

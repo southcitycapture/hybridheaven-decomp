@@ -2,7 +2,7 @@
 
 #define func_801CF124 func_801CF124__func_801CF0B0
 /* the handlers of this file call these with their own record types (unprototyped, as in the original file) */
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_80010550();
 extern s32 func_80011140();
 extern void func_8013A28C();
@@ -301,7 +301,7 @@ end:
 extern s32 func_801C354C(s32);
 
 void func_801CF860(s32 arg0) {
-    func_80006214();
+    func_80006214(arg0);
     D_801DAE0C = func_801C354C(arg0) == 0;
 }
 
@@ -567,7 +567,7 @@ u8 *func_801CFE84(void) {
 
 
 void func_801CFE90(s32 arg0) {
-    func_80006214();
+    func_80006214(arg0);
     D_801DAEF4 = func_801C354C(arg0) == 0;
 }
 

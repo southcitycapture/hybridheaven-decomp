@@ -14,7 +14,7 @@ typedef struct func_80145E78_Struct {
     u8 pad1[4];
     func_80145E78_StructObj *unk30;
 } func_80145E78_Struct;
-extern f32 func_8001EAD0(s16, s16, s32, void *);
+extern f32 func_8001EAD0();
 
 s16 func_80145E78(func_80145E78_Struct *arg0, s16 arg1, s32 arg2)
 {

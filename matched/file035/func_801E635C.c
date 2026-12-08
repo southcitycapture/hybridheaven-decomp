@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_801CC4D8(s32, s32, s32, s32, f32);
+extern void func_801CC4D8(s32, s32, s32, s32, f32);
 extern s32 func_801CE488(s32);
 
 s32 func_801E635C(s32 arg0, s32 arg1) {

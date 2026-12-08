@@ -6,7 +6,7 @@ extern f32 func_8002FC20(f32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern void func_8010843C(f32, f32, f32, f32, f32, f32);
+extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80108508(f32, f32, f32, f32, f32, f32);
 extern s32 func_801085D4(s32, f32, f32, f32, f32, f32, f32);
 extern void func_80119F9C(s16 *, s16 *);

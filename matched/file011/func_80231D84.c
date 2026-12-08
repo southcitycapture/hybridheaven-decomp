@@ -39,7 +39,7 @@ extern s32 func_8014B36C(s32);
 extern s32 func_80379230(void *, u8);
 extern u8 D_8017DD92;
 extern u16 D_801BBC1C;
-extern s32 D_8022B640(u16, u8 *);
+extern s32 D_8022B640();
 
 u8 func_80231D84(f32 x, f32 y, s32 z, s16 angle, u8 spawn) {
     u8 tries;

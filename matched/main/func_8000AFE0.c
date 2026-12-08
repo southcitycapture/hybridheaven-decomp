@@ -5,16 +5,16 @@ extern f32 func_8001EB64(s16);
 
 #define M(o) (((f32 *)arg0)[(o) / 4])
 
-void func_8000AFE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, f32 arg7, f32 arg8, f32 arg9) {
+void func_8000AFE0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s16 arg5, s16 arg6, f32 arg7, f32 arg8, f32 arg9) {
     f32 sx, cx, sy, cy, sz, cz;
     f32 t2;
 
-    sx = func_8001EAD0(*((s16 *)&arg4 + 1));
-    cx = func_8001EB64(*((s16 *)&arg4 + 1));
-    sy = func_8001EAD0(*((s16 *)&arg5 + 1));
-    cy = func_8001EB64(*((s16 *)&arg5 + 1));
-    sz = func_8001EAD0(*((s16 *)&arg6 + 1));
-    cz = func_8001EB64(*((s16 *)&arg6 + 1));
+    sx = func_8001EAD0(arg4);
+    cx = func_8001EB64(arg4);
+    sy = func_8001EAD0(arg5);
+    cy = func_8001EB64(arg5);
+    sz = func_8001EAD0(arg6);
+    cz = func_8001EB64(arg6);
     M(0x0) = cy * cz;
     M(0x4) = cy * sz;
     M(0x8) = -sy;

@@ -10,7 +10,7 @@ typedef struct func_80250730_StructC { u8 pad[0x1C]; func_80250730_StructA *unk1
 
 
 
-extern u8 D_8025D378[];
+extern const u8 D_8025D378[];
 extern u8 D_80259280[];
 extern f64 D_8025D548;
 extern f64 D_8025D550;

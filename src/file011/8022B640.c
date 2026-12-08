@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-s32 func_8012C6B4(s32, s32);                        /* extern */
+extern s32 func_8012C6B4();
 
 s32 func_8022B640(u16 arg0) {
     s32 temp_a1;
@@ -3836,7 +3836,7 @@ extern s32 func_8014B36C(s32);
 extern s32 func_80379230(void *, u8);
 extern u8 D_8017DD92;
 extern u16 D_801BBC1C;
-extern s32 D_8022B640(u16, u8 *);
+extern s32 D_8022B640();
 
 #define func_8013D4A0 func_8013D4A0__func_80231D84
 #define func_8013D5F4 func_8013D5F4__func_80231D84

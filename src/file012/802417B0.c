@@ -2,11 +2,11 @@
 
 
 extern void func_800058DC(void *, s32);
-extern s32 func_80229500();
+extern void func_80229500(u8 *);
 extern void func_802417E4();
 
 void func_802417B0(s32 arg0, s32 arg1) {
-    func_80229500();
+    func_80229500(arg0);
     func_800058DC(arg0, &func_802417E4);
 }
 
@@ -156,7 +156,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s16 func_80228C20(Actor *);
-extern s32 func_80228D90(Actor *, Info *);
+extern s32 func_80228D90();
 extern void func_80228FD0(Actor *, Control *, s32);
 extern void func_802290C8(Actor *, Control *, s32, f32);
 extern s32 func_802291FC(Actor *, Info *, Control *, s32);
@@ -943,7 +943,7 @@ typedef struct func_80242B2C_StructC {
 } func_80242B2C_StructC;
 
 extern s32 func_802242D0(s32);
-extern void func_8022AAA8(void *);
+extern void func_8022AAA8(void *, void *);
 extern f64 D_802491E8;
 
 #define func_80242B2C_StructA func_80242B2C_StructA__func_80242B2C
@@ -1025,7 +1025,7 @@ void func_80242B2C(func_80242B2C_StructA *arg0, func_80242B2C_StructB *arg1) {
         arg1->unk2D9 = 4;
         return;
     }
-    func_8022AAA8(arg0);
+    func_8022AAA8(arg0, arg1);
 }
 #undef func_80242B2C_StructA
 #undef func_80242B2C_StructB

@@ -9,7 +9,7 @@ extern s32 func_80126CC0();
 extern s32 func_80133A24(u16);
 extern s32 func_801C3044();
 extern s32 func_801C3D20(f32, f32, f32);
-extern s32 func_80241790(f32, f32, s32, s32, s32, s32, s32, s32);
+extern void *func_80241790(f32, f32, f32, u16, u16, u16, u16, u16);
 extern u8 D_8017AF38[];
 extern const u8 D_8025CAF0[];
 #define func_80248E64 func_80248E64__decl
@@ -155,7 +155,7 @@ void func_80248620(func_80248620_StructP *arg0, func_80248620_StructHold **arg1)
         D_801BBBF0.unk2A0 = 500.0f;
         arg0->unkA4 = 20.0f;
         arg0->unkA8 = 470.0f;
-        *(s32 *)&D_8025DDD0 = func_80241790(-60.0f, -200.0f, 0x44184000, 0x1C00, 0x126, 0x128, 0x124, 0x2E);
+        *(s32 *)&D_8025DDD0 = func_80241790(-60.0f, -200.0f, 609.0f, 0x1C00, 0x126, 0x128, 0x124, 0x2E);
         if (func_80133A24(0x126) == 0) {
             func_800058DC(arg0, func_80248CAC);
             return;
@@ -224,7 +224,7 @@ void func_80248964(func_80248620_StructP *arg0, func_80248620_StructHold **arg1)
         D_801BBBF0.unk2A0 = 500.0f;
         arg0->unkA4 = -20.0f;
         arg0->unkA8 = -470.0f;
-        D_8025DDD0 = (struct func_802490EC_StructGlobal *)func_80241790(60.0f, -200.0f, 0xC4188000, 0xC00, 0x127, 0x129, 0x125, 0x2E);
+        D_8025DDD0 = (struct func_802490EC_StructGlobal *)func_80241790(60.0f, -200.0f, -6.1e+02f, 0xC00, 0x127, 0x129, 0x125, 0x2E);
         if (func_80133A24(0x127) == 0) {
             func_800058DC(arg0, func_80248CAC);
             return;

@@ -53,7 +53,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80228C20(struct func_8038CFF4_StructO *, struct func_8038CFF4_StructB *);
-extern s32 func_80228D90(void *);
+extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, u8);
 extern s32 func_802291FC(struct func_8038CFF4_StructO *, struct func_8038CFF4_StructB *, struct func_8038CFF4_StructA *, s32);
 extern void func_802292D0(struct func_8038CFF4_StructA *, struct func_8038CFF4_StructB *);

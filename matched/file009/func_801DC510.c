@@ -2,7 +2,7 @@
 
 typedef struct func_801DC510_StructA { s32 id; u16 k; u8 pad6[2]; f32 scale; } func_801DC510_StructA;
 typedef struct func_801DC510_StructB { s32 id; u16 a; u16 b; u16 c; u8 pad[2]; } func_801DC510_StructB;
-extern u16 func_80011590(u32, void *);
+extern u16 func_80011590();
 
 u16 func_801DC510(func_801DC510_StructA *arg0, func_801DC510_StructB *arg1) {
     s32 id = arg0->id;

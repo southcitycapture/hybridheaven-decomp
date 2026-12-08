@@ -70,7 +70,7 @@ extern void func_8021DFA8();
 extern void func_800058DC(s32 arg0, void *arg1);
 void func_8022310C(s32 arg0, s32 arg1);
 extern void func_802237EC();
-extern s32 func_8022397C();
+extern void func_8022397C();
 s32 func_802233B0(s32 arg0, s32 arg1);
 
 void func_8021DC6C(s32 arg0, s32 arg1) {

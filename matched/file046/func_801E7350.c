@@ -2,7 +2,7 @@
 
 extern s32 D_801EAA54;
 extern s32 func_801D20AC();
-extern s32 func_801D20BC();
+extern s32 func_801D20BC(void);
 
 s32 func_801E7350(s32 arg0, s32 arg1) {
     s32 state;

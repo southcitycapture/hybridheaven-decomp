@@ -3,7 +3,7 @@
 struct func_80242778_StructB { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44; };
 struct func_80242778_StructA { u8 pad[0x2C]; struct func_80242778_StructB *unk2C; };
 extern struct func_80242778_StructA *D_801BBCD8;
-extern u8 D_8024A53C[];
+extern const u8 D_8024A53C[];
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_80242778_StructC { u8 pad[0xA0]; f32 unkA0; };
 void func_80242778(struct func_80242778_StructC *arg0, s32 arg1) {

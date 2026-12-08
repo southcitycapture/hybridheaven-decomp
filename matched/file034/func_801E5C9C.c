@@ -34,7 +34,7 @@ extern f32 D_801E9698;
 extern f32 D_801E969C;
 
 s32 func_801E5C9C(s32 arg0, s32 arg1) {
-    f64 time;
+    f32 time;
     if (D_801E8DF8 == 0) goto c0;
     if (D_801E8DF8 == 1) goto c1;
     if (D_801E8DF8 == 2) goto c2;
@@ -60,7 +60,7 @@ c2:
     }
     time = (func_80034C24(func_801C0F18(4, 1)) / 1000000.0) / 2;
     ((func_801E65C4_S4 *)D_801DAB14->unk8->unk8->unk24->unk2C)->unk12 =
-        (s16)((2048.0f * ((*(f32 *)((u8 *)&D_801E9690 + 8) * (f32)time) + D_801E969C)) / 90.0f);
+        (s16)((2048.0f * ((-90.00001f * time) + 136.6f)) / 90.0f);
     goto end;
 c3:
     if (D_801CF3CC() != 0) {

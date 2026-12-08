@@ -22,7 +22,7 @@ struct func_8011A724_Struct {
 
 extern struct func_8011A7FC_Struct D_801BBBF0;
 extern s32 func_8011A1B8(u8);
-void func_8011A2D8(u8);
+extern s32 func_8011A2D8(u8 arg0);
 extern s32 func_8011A348(u8);
 
 void func_8011A724(u8 arg0) {

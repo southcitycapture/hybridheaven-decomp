@@ -11,11 +11,11 @@ u32 D_8038D670[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038C
 
 
 extern void func_800058DC(void *, s32);
-extern s32 func_80229500();
+extern void func_80229500(u8 *);
 extern void func_8038CFF4();
 
 void func_8038CFC0(s32 arg0, s32 arg1) {
-    func_80229500();
+    func_80229500(arg0);
     func_800058DC(arg0, &func_8038CFF4);
 }
 
@@ -218,7 +218,7 @@ void func_8038CFF4(struct func_8038CFF4_StructObj *arg0, s32 arg1) {
 extern void func_8038D2C0();
 
 void func_8038D28C(s32 arg0, s32 arg1) {
-    func_80229500();
+    func_80229500(arg0);
     func_800058DC(arg0, &func_8038D2C0);
 }
 
@@ -228,7 +228,7 @@ void func_8038D28C(s32 arg0, s32 arg1) {
 #define func_8022DA7C func_8022DA7C__func_8038D2C0
 #define func_8038D420 func_8038D420__func_8038D2C0
 #define func_8038D420_StructObj func_8038D420_StructObj__func_8038D2C0
-extern s32 func_8022DA7C(s32, s32);
+extern s32 func_8022DA7C();
 struct func_8038D420_StructObj {
     u8 pad0[0xC];
     s32 unkC;
@@ -303,7 +303,7 @@ struct func_8038D420_StructObj {
     s16 unk9A;
 };
 
-extern s32 func_8022DA7C(s32, s32);
+extern s32 func_8022DA7C();
 extern u8 D_801BCC21;
 struct func_8038D4D8_Obj;
 #define func_8038D4D8 func_8038D4D8__decl299

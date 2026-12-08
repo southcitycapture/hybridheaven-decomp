@@ -1,6 +1,6 @@
 #include "context.h"
 extern func_8024EF6C_Vec D_80254B30;
-extern u8 D_80259D3C[];
+extern const u8 D_80259D3C[];
 extern f32 D_8025A10C;
 extern f32 D_8025A110;
 extern f32 D_8025A114;

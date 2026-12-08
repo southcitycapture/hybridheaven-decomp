@@ -2,6 +2,7 @@
 extern void func_801264D4(void *, s32, f32, f32, f32, s32);
 void func_802410F4(u8 *arg0, void *arg1);
 struct func_80240FE8_Self { u8 pad[0x2C]; s32 unk2C; };
+extern u8 D_80164F40[];
 void func_80240FE8(struct func_80240FE8_Self *arg0, struct func_80240D94_Outer **arg1) {
     struct func_80240D94_Inner *t;
     func_80005F6C(arg0, D_80164F40);

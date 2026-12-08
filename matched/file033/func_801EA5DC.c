@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_801C0B8C(u64);
+s32 func_801C0B8C(u64 time);
 s32 func_801C0B8C(u64 time);
 
 extern void func_8038BED4();

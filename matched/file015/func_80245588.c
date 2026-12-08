@@ -13,7 +13,7 @@ extern s32 func_801C3B5C();
 
 extern s32 func_801C2FF8(void);
 extern void func_80245758();
-extern u8 D_802587C0[];
+extern const u8 D_802587C0[];
 extern f32 D_80258AA8;
 extern f32 D_80258AAC;
 extern f32 D_80258AB0;

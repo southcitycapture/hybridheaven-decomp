@@ -885,12 +885,10 @@ void func_801C4A5C(void *arg0, s32 arg1)
 #undef func_801C3D90_StructB
 
 
-extern s32 func_80108480(s32, s32, s32, s32, f32, f32);
+extern s32 func_80108480(f32, f32, f32, f32, f32, f32);
 
-s32 func_801C5A1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    f32 *fp;
-    fp = (f32 *) &arg2;
-    if (func_80108480(arg0, arg1, arg2, arg3, fp[2], ((f32 *)&arg3)[2]) != 0) {
+s32 func_801C5A1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+    if (func_80108480(arg0, arg1, arg2, arg3, arg4, arg5) != 0) {
         return 1;
     }
     return 0;
@@ -921,7 +919,7 @@ extern func_801C4A5C_StructEntry D_801E0B30[];
 u16 func_801C3B20(void);
 s32 func_801C3B48(s32 arg0);
 void func_801C3B7C(s32 arg0);
-s32 func_801C5A1C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 s32 func_801C7B18(void);
 
 extern s32 func_80126944(void);
@@ -1596,7 +1594,7 @@ typedef struct func_801C7B18_G {
 #define NODE (GG->mid->node)
 
 s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-extern f32 func_800075B4(func_801C7B18_Vec, func_801C7B18_Vec);
+extern f32 func_800075B4();
 
 s32 func_801C7B18(void) {
     func_801C7B18_Vec a;

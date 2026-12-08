@@ -8,6 +8,7 @@ typedef struct func_80152D4C_Struct {
 extern s32 func_8012C6B4(s32 arg0);
 extern u16 func_80152980(s32 arg0, s32 arg1);
 
+extern u8 D_8017DD7C;
 void func_80152D4C(void) {
     u8 sp[5];
     u8 v;

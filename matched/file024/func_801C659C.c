@@ -29,7 +29,7 @@ typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32, s32, u8);
+extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_80147250(void *, s32, s32, s32, s32);
 typedef struct func_801C659C_Obj30 {

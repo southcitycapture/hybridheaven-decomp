@@ -5,12 +5,12 @@ struct func_8038D534_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, void *);
-extern void func_80229500(void *, void *, void *);
+extern void func_800058DC();
+extern void func_80229500();
 extern void func_8038D470(void *, void *, void *);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
-extern u8 D_801BC3D8[];
+extern f32 D_801BC3D8[];
 extern u8 func_8038D5BC[];
 
 void func_8038D534(struct func_8038D534_Struct *arg0, void *arg1) {

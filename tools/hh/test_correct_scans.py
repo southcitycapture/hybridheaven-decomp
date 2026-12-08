@@ -278,6 +278,13 @@ class Undefined(Tree):
             }"""})
         self.assertEqual(sorted(f["kind"] for f in got), ["cast_lvalue", "cast_lvalue", "comma_assign", "div_zero", "global_oob", "local_oob", "local_oob", "param_walk", "shift_width"])
 
+    def test_struct_param_members(self):
+        # members of a struct passed by value are not walks; reading past it, or the low half of a word, still is
+        got = self.scan(ub_scan, {"main/a.c": """
+            typedef struct { f32 x, y, z; } V;
+            f32 func_80000400(s32 a, V p) { return p.y + p.z + ((f32 *)&p)[3] + *((s16 *)&a + 1); }"""})
+        self.assertEqual(sorted((f["kind"], f["detail"]) for f in got), [("param_walk", "&a+0x2"), ("param_walk", "&p+0xc")])
+
     def test_warnings(self):
         log = os.path.join(self.root, "make.log")
         with open(log, "w") as fh:

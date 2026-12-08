@@ -10,7 +10,7 @@ u32 D_8038DC70[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038C
 /* hh-data-storage end */
 
 extern s32 D_801BBCCC;
-extern s32 func_80229500();
+extern void func_80229500();
 extern s32 func_8022AB58();
 extern s32 func_8022B640();
 extern u8 D_801BC03C;

@@ -2,7 +2,7 @@
 extern s32 D_801E12F0;
 extern f64 func_80034C24();
 extern void func_8012D844(void *, s32, s32);
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C();
 struct func_801D0498_Struct {
     u8 pad[0x80];
     u64 value;

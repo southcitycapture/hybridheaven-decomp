@@ -30,7 +30,7 @@ typedef struct func_801C2300_StructGlobal {
     u8 pad6[0xEFC - 0xEF2];
     s32 unkEFC;
     u8 pad7[4];
-    s32 unkF04;
+    f32 unkF04;
     u8 pad8[4];
     u16 unkF0C;
 } func_801C2300_StructGlobal;
@@ -40,6 +40,7 @@ typedef struct func_801C2300_StructGlobal {
 
 
 extern s32 func_8012A7F4();
+extern void func_8012AEE0(void *, f32);
 void func_801C2300(func_801C2300_StructObj *arg0, s32 arg1) {
     func_801C1D90_StructInner *temp_s1;
     func_801C2170_StructInner *temp_v0;

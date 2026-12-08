@@ -13,7 +13,7 @@ extern func_8037A320_StructG *D_801BBCD0;
 typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
 extern func_8037AA80_Struct D_80388A5C;
 void func_800058DC(void *, void *);
-extern u16 func_80010550(u32 **, void *);
+extern u16 func_80010550();
 extern u16 func_80011140(s32, s32, func_8037AA80_Struct, s32);
 typedef struct func_8037A6F4_StructP {
     u8 pad[0x1C];

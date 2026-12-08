@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-void *func_800058DC(void *, void *);
+extern void func_800058DC(void *, s32);
 extern s32 func_80006214(void *);
 extern void func_8001B204();
 extern void func_801460C8(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -24,9 +24,9 @@ extern s8 func_80232A80();
 extern void func_80233288(u8);
 extern s32 func_8013D5F4(u8);
 extern void func_803825CC();
-extern u8 D_8038CA3C[];
-extern u8 D_8038CA54[];
-extern u8 D_8038CA5C[];
+extern const u8 D_8038CA3C[];
+extern const u8 D_8038CA54[];
+extern const u8 D_8038CA5C[];
 
 void func_803823D8(func_803823D8_Struct *arg0, s32 arg1) {
     s8 sp67;

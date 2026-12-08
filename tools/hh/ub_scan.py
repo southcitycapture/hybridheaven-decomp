@@ -11,7 +11,8 @@
                          .never_assigned   and never written anywhere in the function
                          .before_write     first touched, in execution order of straight-line code, by a read
                          .before_write_loop  the same, with the read inside a loop (a later write may reach it)
-  param_walk           &param used with an offset or index: walking the caller's argument area
+  param_walk           &param used with an offset or index: walking the caller's argument area (a member of a
+                       struct parameter, inside the struct, is not a walk)
   local_oob            a constant index or offset past the end of a local object ((&sp10)[3], sp10[8] of s32[4])
   global_oob           a constant index past the declared dimension of an array (extern s32 D_X[4]; D_X[6])
   shift_width          a shift by a constant >= the operand width, or negative
@@ -283,6 +284,10 @@ class Scan:
                 name, off = hit[0], hit[1]
                 size = T.sizeof(f.locals[name])
                 if name in params:
+                    pt = f.locals[name]
+                    if pt and pt[0] == "rec" and size and off >= 0 and \
+                            off + ((T.sizeof(lv[2]) or 1) if lv and lv[2] else 0) <= size and (lv or off < size):
+                        continue                                  # a member of a struct passed by value (12-08)
                     if off != 0 and ("p", name, off) not in seen:
                         seen.add(("p", name, off))
                         self.add("param_walk", line, f.name, "&%s%+#x" % (name, off))

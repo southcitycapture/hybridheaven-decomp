@@ -49,8 +49,8 @@ void func_8024F8C0(func_8024F8C0_StructArg *arg0, func_8024F8C0_StructOuter **ar
         func_80133980(0x77);
     }
     if (state.counter >= 0x78) {
-        (*arg1)->unk2C->unk4 = D_8025A0D0;
-        (*arg1)->unk2C->unkC = D_8025A0D4;
+        (*arg1)->unk2C->unk4 = (-175.3f);
+        (*arg1)->unk2C->unkC = 450.6f;
         (*arg1)->unk2C->unk12 = 0x800;
         func_800058DC(arg0, (void *)func_8024F984);
     }

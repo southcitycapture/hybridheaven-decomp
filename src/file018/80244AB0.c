@@ -39,7 +39,7 @@ extern s32 func_80010550();
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_80126B14(s32, void *, u16, s32);
 extern s32 func_80126CC0(void *, void (*)());
-extern s32 func_8012A564(void *, s32);
+extern s32 func_8012A564(void *, f32);
 extern s32 func_8012AAE8(void *, s32, s32, s32, f32);
 extern s32 func_8012C6B4(s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
@@ -90,7 +90,7 @@ extern void func_80126EAC();
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern s32 func_8012A7F4(void *, f32, f32, s16);
 extern s32 func_8012A94C(s32, s16);
-extern void func_8012D8C8(void *, s32, s32, s32, s32, s32);
+extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_8013E570(s32, s32, s32, s32, s32);
 extern void func_801FBB20(void);
@@ -1296,14 +1296,14 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
     arg0->unk2C |= 0x80;
     func_80010550(arg1, sp2C);
     if (D_8025C6F8 != 0) {
-        if (func_8012A564(arg0, 0x43870000) == 0) {
+        if (func_8012A564(arg0, 2.7e+02f) == 0) {
             sp2C->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_80246964);
             return;
         }
     } else {
-        if (func_8012A564(arg0, 0x441D8000) == 0) {
+        if (func_8012A564(arg0, 6.3e+02f) == 0) {
             sp2C->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_80246C5C);
@@ -1311,7 +1311,7 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
         }
     }
     if (D_8025C6F8 != 0) {
-        if (func_8012A564(arg0, 0x436A0000) == 0) {
+        if (func_8012A564(arg0, 234.0f) == 0) {
             q = &D_8025C6F9;
             *q = 1;
             if ((u8)*q == 0) {
@@ -1336,7 +1336,7 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
             D_8025C708 = 0;
         }
     } else {
-        if (func_8012A564(arg0, 0x42D80000) == 0) {
+        if (func_8012A564(arg0, 108.0f) == 0) {
             D_8025C708 = 1;
             p = (*(func_8024564C_StructMid **)((u8 *)&D_801BBBF0 + 0xE0))->unk2C;
             dx = D_8025C70C - p->unk4;
@@ -1351,13 +1351,13 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
         }
     }
 l_end:
-    if (func_8012A564(arg0, 0x42580000) != 0) {
+    if (func_8012A564(arg0, 54.0f) != 0) {
         sp2C->unk78 = 1;
         arg0->unk2C &= ~0x80;
         func_800058DC(arg0, func_80246F24);
         return;
     }
-    if (D_8025C6F8 != 0 && func_8012A564(arg0, 0x42D80000) != 0) {
+    if (D_8025C6F8 != 0 && func_8012A564(arg0, 108.0f) != 0) {
         sp2C->unk78 = 1;
         arg0->unk2C &= ~0x80;
         func_800058DC(arg0, func_802462CC);
@@ -2490,7 +2490,7 @@ void func_80246488(func_80246488_Struct *arg0, s32 arg1) {
             }
         }
         arg0->oldFlags = arg0->flags;
-        if (func_8012A564(arg0, 0x42580000) == 0) {
+        if (func_8012A564(arg0, 54.0f) == 0) {
             func_8012A94C(arg0, 0x80);
         }
         if (arg0->timer-- == 0) {
@@ -2498,7 +2498,7 @@ void func_80246488(func_80246488_Struct *arg0, s32 arg1) {
             func_800058DC(arg0, func_80247420);
             return;
         }
-        if (func_8012A564(arg0, 0x43220000) == 0) {
+        if (func_8012A564(arg0, 162.0f) == 0) {
             sp84->unk78 = 0;
             func_800058DC(arg0, func_8024564C);
         }
@@ -3000,7 +3000,7 @@ void func_80246B68(func_80246B68_Struct *arg0, s32 arg1) {
             return;
         }
         func_8012A94C(arg0, 0x80);
-        if (func_8012A564(arg0, 0x42D80000) != 0) {
+        if (func_8012A564(arg0, 108.0f) != 0) {
             sp2C->unk78 = 1;
             arg0->unk94 = func_8012C6B4(0x80) + 0x80;
             func_800058DC(arg0, func_80246488);
@@ -3180,7 +3180,7 @@ void func_80246E60(void *arg0, s32 arg1) {
         if (func_8012CE9C(arg1, sp2C, D_80258F48, 0xA) == 0) {
             func_80010550(arg1, (s32)sp2C);
             func_8012A94C(arg0, 0x80);
-            if (func_8012A564(arg0, 0x43220000) != 0) {
+            if (func_8012A564(arg0, 162.0f) != 0) {
                 sp2C->unk78 = 1;
                 D_8025C708 = 1;
                 func_800058DC(arg0, (void *)func_8024564C);
@@ -4633,7 +4633,7 @@ struct func_802488D0_Struct {
     struct func_802488D0_StructInner *unk24;
 };
 extern void func_80127014();
-extern void func_8013E5C4(s32, s32, void *, void *, void *);
+extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 
 void func_802488D0(struct func_802488D0_Struct *volatile arg0, s32 *arg1) {
     u8 *temp_v0;
@@ -4784,7 +4784,7 @@ typedef struct func_802474E4_StructMid {
     func_802474E4_StructNode *unk2C;
 } func_802474E4_StructMid;
 extern func_802474E4_StructMid *D_801BBCD0;
-extern void func_8012AEE0(void *, s32);
+extern void func_8012AEE0(void *, f32);
 
 typedef struct func_80248B4C_StructN {
     u8 pad0[0x4];
@@ -4813,12 +4813,12 @@ typedef struct func_80248B4C_StructO {
 
 void func_80248B4C(func_80248B4C_StructA *arg0, func_80248B4C_StructO **arg1) {
     if (D_8025C6F0 != 0) {
-        if (func_8012A564(arg0, 0x41A00000) == 0) {
+        if (func_8012A564(arg0, 2e+01f) == 0) {
             func_802474E4_StructNode *n = D_801BBCD0->unk2C;
             func_8012A7F4(arg0, n->unk4, n->unkC, 0x100);
-            func_8012AEE0(arg0, 0x40400000);
+            func_8012AEE0(arg0, 3.0f);
         }
-        if (func_8012A564(arg0, 0x40A00000) != 0) {
+        if (func_8012A564(arg0, 5.0f) != 0) {
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0f;
         }
@@ -5507,7 +5507,7 @@ void func_80249704(func_80249704_StructArg0 *arg0, func_80249704_StructObj **arg
             (*p)->unk30->unk24 = 0x60300;
             (*p)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
             func_800062F8(*p, 0x80000600);
-            func_8012D8C8(arg0, 0x3D0, 7, 0x3EE66666, 2, i);
+            func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, i);
             (*p)->unk30->unk18 = 0.5f;
             (*p)->unk30->unk1C = 0.5f;
             (*p)->unk30->unk20 = 0.5f;
@@ -5746,7 +5746,7 @@ void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg
     arg1[3]->unk30->unk14 = arg1[1]->unk30->unk14;
 
     func_8012C89C(arg0, 4, 3, 2);
-    func_8012D8C8(arg0, 0x3D0, 9, 0x3F000000, 2, 4);
+    func_8012D8C8(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
     arg1[4]->unk30->unk30 = sp38;
     func_800062F8(arg1[4], 0x80000600);
@@ -6435,7 +6435,7 @@ loop:
             arg1->objs[i]->unk30->unk24 = 0x60300;
             arg1->objs[i]->unk30->unk30 = (u32)D_80258FE0 | 0x40000000;
             func_800062F8(arg1->objs[i], 0x80000600);
-            func_8012D8C8(arg0, 0x3D0, 7, 0x3EE66666, 2, i);
+            func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, i);
             arg1->objs[i]->unk30->unk18 = 0.5f;
             arg1->objs[i]->unk30->unk1C = 0.5f;
             arg1->objs[i]->unk30->unk20 = 0.5f;
@@ -6649,7 +6649,7 @@ void func_8024B2FC(func_8024B2FC_StructA *arg0, func_8024951C_Obj **arg1) {
             arg1[s]->unk30->unk24 = 0x60300;
             arg1[s]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
             func_800062F8(arg1[s],0x80000600);
-            func_8012D8C8(arg0, 0x3D0, 7, 0x3EE66666, 2, s);
+            func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, s);
             arg1[s]->unk30->unk18 = 0.5f;
             arg1[s]->unk30->unk1C = 0.5f;
             arg1[s]->unk30->unk20 = 0.5f;
@@ -6850,7 +6850,7 @@ void func_8024B5B0(func_8024B5B0_StructArg0 *arg0, func_8024B5B0_StructObj **arg
     arg1[3]->unk30->unk14 = arg1[1]->unk30->unk14;
 
     func_8012C89C(arg0, 4, 3, 2);
-    func_8012D8C8(arg0, 0x3D0, 9, 0x3F000000, 2, 4);
+    func_8012D8C8(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
     arg1[4]->unk30->unk30 = sp38;
     func_800062F8(arg1[4], 0x80000600);
@@ -7245,7 +7245,7 @@ void func_8024C58C(func_8024C58C_StructArg0 *arg0, func_8024C58C_StructObj **arg
     arg1[2]->unk30->unk14 = 0;
 
     func_8012C89C(arg0, 4, 3, 2);
-    func_8012D8C8(arg0, 0x3D0, 9, 0x3F000000, 2, 4);
+    func_8012D8C8(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
     arg1[4]->unk30->unk30 = sp38;
     func_800062F8(arg1[4], 0x80000600);

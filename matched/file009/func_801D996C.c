@@ -63,7 +63,7 @@ typedef struct {
     u8 unk90, pad3, unk92, unk93;
     f32 unk94;
 } func_801D996C_Struct;
-extern s32 func_801C3044(s32, void *);
+extern s32 func_801C3044();
 extern s32 func_8014F358(f32, f32);
 extern void func_8014F940(void *);
 

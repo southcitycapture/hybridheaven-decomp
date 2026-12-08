@@ -151,8 +151,8 @@ extern void func_80005700(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 
-extern u8 D_80190548[];
-extern u8 D_80190580[];
+extern const u8 D_80190548[];
+extern const u8 D_80190580[];
 extern s32 D_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void func_801501C0(s32 arg0, s32 arg1) {

@@ -1,6 +1,6 @@
 #include "context.h"
 extern s32 func_801C2FF8();
-extern u8 D_80258290[];
+extern const u8 D_80258290[];
 extern f32 D_80258554, D_80258558, D_8025855C, D_80258560;
 extern u8 D_80252094[], D_802520A8[];
 extern s32 D_8025A270, D_8025A274;

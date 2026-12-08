@@ -33,10 +33,10 @@ extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f3
 extern s32 func_80130264(void);
 extern s32 func_801302CC(void);
 extern u8 D_80249DD0[];
-extern u8 D_8024F318[];
-extern u8 D_8024F330[];
-extern u8 D_8024F348[];
-extern u8 D_8024F380[];
+extern const u8 D_8024F318[];
+extern const u8 D_8024F330[];
+extern const u8 D_8024F348[];
+extern const u8 D_8024F380[];
 extern u8 D_8024F520;
 extern u8 D_8024F521;
 extern u16 D_8024F522;

@@ -13,7 +13,7 @@ extern void (*D_80047E0C[])(void);
 void func_8002059C(void);
 void func_800211B4(void);
 void func_800213DC(void);
-extern s32 func_80021EB8();
+extern void func_80021EB8();
 void func_80022044(void);
 void func_80022778(u8 arg0);
 void func_80022DC0(void);

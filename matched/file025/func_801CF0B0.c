@@ -1,6 +1,6 @@
 #include "common.h"
 /* the handlers of this file call these with their own record types (unprototyped, as in the original file) */
-extern void func_80006214();
+extern s32 func_80006214(void *);
 extern s32 func_80010550();
 extern s32 func_80011140();
 extern void func_8013A28C();

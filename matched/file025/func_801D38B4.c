@@ -18,7 +18,7 @@ extern s32 D_801DB388;
 extern s32 D_801DB390;
 extern s32 D_801E14A0;
 extern f32 D_801E14C8[3];
-void func_80006214();
+extern s32 func_80006214(void *);
 typedef struct func_801D3788_StructList {
     u8 pad[4];
     s32 entries;

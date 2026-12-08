@@ -11,7 +11,7 @@ extern struct func_80249A58_StructTbl D_8025C728[];
 extern void func_800058DC(void *, void *);
 extern void func_800062F8(void *, s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
-extern void func_8012D8C8(void *, s32, s32, s32, s32, s32);
+extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 typedef struct func_8024951C_S30 {
     u8 pad0[0x4];
     f32 unk4;
@@ -114,7 +114,7 @@ void func_8024B2FC(func_8024B2FC_StructA *arg0, func_8024951C_Obj **arg1) {
             arg1[s]->unk30->unk24 = 0x60300;
             arg1[s]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
             func_800062F8(arg1[s],0x80000600);
-            func_8012D8C8(arg0, 0x3D0, 7, 0x3EE66666, 2, s);
+            func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, s);
             arg1[s]->unk30->unk18 = 0.5f;
             arg1[s]->unk30->unk1C = 0.5f;
             arg1[s]->unk30->unk20 = 0.5f;

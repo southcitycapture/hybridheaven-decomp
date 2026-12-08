@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801C2420(s32 a0, void *a1);
+extern void func_801C2420(s32 arg0, void *arg1);
 extern void func_801CC318(void);
 extern void func_801CC458(s32 a0, void *a1);
 extern void func_801CC4C0(s32 a0, void *a1);

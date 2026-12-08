@@ -13,12 +13,12 @@ extern void func_8011A7FC(void);
 extern void func_8011AA0C(s32 arg0, void *arg1, void *arg2);
 
 extern s16 D_801637C8;
-extern char D_80186008[];
-extern char D_80186010[];
-extern char D_80186024[];
-extern char D_8018602C[];
-extern char D_80186030[];
-extern char D_80186034[];
+extern const char D_80186008[];
+extern const char D_80186010[];
+extern const char D_80186024[];
+extern const char D_8018602C[];
+extern const char D_80186030[];
+extern const char D_80186034[];
 extern f32 func_8001EB64(s16);
 extern f32 func_8001EAD0(s16);
 extern s32 func_8001ED68(f32);

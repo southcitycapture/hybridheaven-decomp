@@ -20,6 +20,7 @@ typedef struct func_80128A90_StructArg {
 } func_80128A90_StructArg;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
+extern void func_80005700(void *);
 void func_80128A90(func_80128A90_StructArg *arg0, func_80128A90_StructB **arg1) {
     arg0->b90 -= (6.888888888888889);
     (*arg1)->p30->b4B = arg0->b90;

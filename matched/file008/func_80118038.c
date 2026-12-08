@@ -21,7 +21,7 @@ typedef struct func_80118038_Struct {
     s16 unkA2;
     s16 unkA4;
 } func_80118038_Struct;
-extern u8 D_801895E0[];
+extern const u8 D_801895E0[];
 extern f64 D_80189B40;
 #define H ((func_80118038_Struct *)&D_801BBBF0)
 #define ABS(x) (((x) < 0) ? -(x) : (x))

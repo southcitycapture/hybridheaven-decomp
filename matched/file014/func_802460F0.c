@@ -37,7 +37,7 @@ struct func_802460F0_Obj {
     s16 unk9E;
     s16 unkA0;
 };
-extern u8 D_8024A984[];
+extern const u8 D_8024A984[];
 extern struct func_802438E4_Table D_802484E8;
 extern f32 D_8024AB38__load_func_802460F0;
 extern u8 func_80246280[];

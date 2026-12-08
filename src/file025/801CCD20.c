@@ -35,7 +35,7 @@ extern void func_801CCD60();
 extern void func_801CCDAC(s32 arg0, s32 arg1);
 extern void func_801CCE50(u8 arg0, u8 arg1, u8 arg2);
 #define func_801CCF48 func_801CCF48__decl
-extern void func_801CCF48();
+extern s32 func_801CCF48();
 extern void func_801CD71C();
 #define func_801CD804 func_801CD804__decl
 extern s32 func_801CD804(void);

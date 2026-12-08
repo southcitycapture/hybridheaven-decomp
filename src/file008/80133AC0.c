@@ -276,7 +276,7 @@ typedef struct func_80133B00_StructGlob {
 } func_80133B00_StructGlob;
 
 #define G ((func_80133B00_StructGlob *)D_801BBBF0)
-extern void func_8001F74C(void);
+extern void func_8001F74C(void *);
 extern void *func_80005F6C(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012636C(s32, s32);
@@ -310,7 +310,7 @@ void func_80133B00(func_80133B00_StructObj *arg0, func_80133B00_StructMid **arg1
     func_80133B00_StructPair sp48;
     func_80133B00_StructPair sp38;
 
-    func_8001F74C();
+    func_8001F74C(arg0);
     sp48 = D_80164F30;
     sp38 = D_80164F40;
     switch (arg0->unk38->unk10 >> 0x18) {
@@ -792,7 +792,7 @@ typedef struct func_801353C0_StructObj {
     s32 unk5C;
 } func_801353C0_StructObj;
 
-extern void func_80010550(s32, s32, func_801353C0_StructObj *, s32);
+extern u16 func_80010550();
 
 void func_801353C0(func_801353C0_StructObj *arg0, s32 arg1) {
     s32 temp = arg0->unk5C;
@@ -861,7 +861,7 @@ typedef struct func_801354CC_Struct {
     func_801354CC_Inner *unk38;
 } func_801354CC_Struct;
 
-s32 func_80133A24(u32, void *);                     /* extern */
+extern s32 func_80133A24();
 
 void func_801354CC(func_801354CC_Struct *arg0, s32 arg1) {
     if (func_80133A24((u32) arg0->unk38->unk14 >> 0x10, arg0) != 0) {

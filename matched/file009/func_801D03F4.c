@@ -12,6 +12,8 @@ typedef struct func_801D03F4_StructC {
 } func_801D03F4_StructC;
 extern void func_801D0594();
 
+extern void D_801CD5E0(void *, void *, f32);
+extern void D_801CD728(void *, void *, f32);
 void func_801D03F4(func_801CEC10_StructOuter *arg0, func_801D03F4_StructC **arg1) {
     f64 d;
     s16 k;

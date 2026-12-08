@@ -64,7 +64,7 @@ typedef struct func_8035C638_V1 {
     u8 unk392;
 } func_8035C638_V1;
 #define G8 ((func_8035C638_Globals *)D_801BBBF0)
-extern s16 func_8001EF38(f32, f32);
+extern s32 func_8001EF38(f32, f32, void *);
 extern void func_803671A0(void *, void *, func_8035C638_Copy, s32);
 extern u8 D_801BCC25[];
 void func_8035C638(func_8035C638_Arg *arg0);

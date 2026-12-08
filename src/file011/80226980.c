@@ -87,7 +87,7 @@ extern void func_80145310(void *, s32, s32);
 extern s32 func_80146178(s32, u8 *, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_80146208(s32, u8 *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_801465A0(s32, s32, u16, s32, s32);
-extern s32 func_80146894(s32, s32, u8 *, s32, f32, s32);
+extern u8 func_80146894(void *, s32, u8 *, f32, f32, s8);
 
 struct func_80226AA4_Struct { u8 pad[0x28]; s16 unk28; };
 
@@ -164,7 +164,7 @@ u8 func_80226AA4(void *arg0p, s32 arg1p, s8 *arg2p) {
         O(arg1[k2])->unk28 = 0x800;
         func_801451C0((void *)arg1[k2], 0);
         g[0xB] = *arg2;
-        s2 += (func_80146894(arg0, 1, arg2, 0x43AB0000, 35.0f, 0xB));
+        s2 += (func_80146894(arg0, 1, arg2, 342.0f, 35.0f, 0xB));
         g[0xC] = *arg2;
         s2 += (func_80146208(arg0, arg2, 4, 0x147, 0x13, 0x20, 0x20, 0, 0, 0xFF, 0x209, 2));
     }
@@ -206,7 +206,7 @@ u8 func_80226AA4(void *arg0p, s32 arg1p, s8 *arg2p) {
     O(arg1[k4])->unk28 = 0x800;
     func_801451C0((void *)arg1[k4], 0);
     g[0x18] = *arg2;
-    s2 += (func_80146894(arg0, 1, arg2, 0xC1C40000, D_8023F090, 0x18));
+    s2 += (func_80146894(arg0, 1, arg2, -24.5f, D_8023F090, 0x18));
     g[0x19] = *arg2;
     s2 += (func_80146208(arg0, arg2, 4, -0x27, 0xBB, 0x20, 0x20, 0, 0, 0xFF, 0x209, 2));
     g[0x1F] = *arg2;

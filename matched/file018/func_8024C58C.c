@@ -48,6 +48,7 @@ extern func_8024C58C_StructGlobal D_801BBBF0;
 extern void func_8024CA4C();
 extern f32 D_8025C694;
 
+extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 void func_8024C58C(func_8024C58C_StructArg0 *arg0, func_8024C58C_StructObj **arg1) {
 #define sp38 ((s32)D_80258FE0 | 0x40000000)
     s32 i;
@@ -118,7 +119,7 @@ void func_8024C58C(func_8024C58C_StructArg0 *arg0, func_8024C58C_StructObj **arg
     arg1[2]->unk30->unk14 = 0;
 
     func_8012C89C(arg0, 4, 3, 2);
-    func_8012D8C8(arg0, 0x3D0, 9, 0x3F000000, 2, 4);
+    func_8012D8C8(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
     arg1[4]->unk30->unk30 = sp38;
     func_800062F8(arg1[4], 0x80000600);

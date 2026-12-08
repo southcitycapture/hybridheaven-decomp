@@ -61,15 +61,15 @@ void func_801D3FE0(func_801D3FE0_StructA *arg0, func_801D3FE0_StructC **arg1) {
                 } else {
                     e = e - 2.0;
                 }
-                sc = (f32)(e * D_801E3678 + 1.0);
+                sc = (f32)(e * 0.2 + 1.0);
                 o->unk4 += sc * func_8001EAD0(ang);
                 o->unkC += sc * func_8001EB64(ang);
-                t2 = (f32)((f64)(arg0->unk60 * sc) * D_801E3680);
+                t2 = (f32)((f64)(arg0->unk60 * sc) * 0.6);
                 o->unk12 = j << 8;
                 o->unk12 = o->unk12 & 0x1FFF;
                 o->unk20 = t2;
                 o->unk18 = t2;
-                o->unk4B = (u32)((1.0 - t) * D_801E3688);
+                o->unk4B = (u32)((1.0 - t) * 255.0);
                 i = (i + 1) & 0xFF;
                 j = i;
             } while (i < arg0->unk94);

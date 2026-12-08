@@ -104,7 +104,7 @@ void func_80253220(func_80253220_StructObject *arg0, func_80252FC0_StructArgs *a
                   GLOBAL->unkF46, GLOBAL->unkF47, GLOBAL->unkF48,
                   GLOBAL->unk2A4, GLOBAL->unk2A8, 2, 6.0f);
     if (timer < 90) {
-        alpha = (u32)(255.0f - (timer * D_8025D838));
+        alpha = (u32)(255.0f - (timer * 2.8444445f));
         arg1->unk0->unk30->unk4B = alpha;
         arg1->unk14->unk30->unk4B = alpha;
     }

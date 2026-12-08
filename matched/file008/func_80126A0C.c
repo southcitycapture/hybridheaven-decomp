@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 D_801267B8(u16, s32, void *, s32);
+extern s32 D_801267B8();
 
 s32 func_80126A0C(s32 arg0, u16 arg1, u8 arg2) {
     u32 f = arg2;

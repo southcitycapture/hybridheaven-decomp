@@ -30,7 +30,7 @@ struct func_8015032C_Struct_Result {
     short angle, index;
 };
 extern unsigned char D_801BBBF0[];
-extern float D_801906E8;
+extern f32 D_801906E8;
 extern float func_8002FC20(float);
 
 int func_8015032C(float x, float y, float z, struct func_8015032C_Struct_Result *result) {

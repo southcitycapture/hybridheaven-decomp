@@ -10,7 +10,7 @@ typedef struct func_802294BC_Struct {
     u8 unk38F;
 } func_802294BC_Struct;
 
-s32 func_8022B640(u8, void *);                      /* extern */
+extern s32 func_8022B640();
 
 void func_802294BC(func_802294BC_Struct *arg0) {
     s32 idx;

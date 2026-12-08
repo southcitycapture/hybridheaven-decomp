@@ -33,7 +33,7 @@ typedef struct func_80379244_StructA {
     u8 pad0[0x5C];
     s32 unk5C;
 } func_80379244_StructA;
-extern s32 func_8014BC78(f32, f32, f32, s32);
+extern u16 func_8014BC78(f32, f32, f32, f32);
 extern s32 func_8001EF38(f32, f32);
 extern void func_801ED72C(void *, s32, s32, s32);
 
@@ -54,7 +54,7 @@ void func_80379244(func_80379244_StructA *arg0, s32 arg1) {
 
     sp40 = arg0->unk5C;
     p = D_801BBCD0->unk2C;
-    v = func_8014BC78(p->unk4, p->unk8, p->unkC, 0x40A00000);
+    v = func_8014BC78(p->unk4, p->unk8, p->unkC, 5.0f);
     h = v;
     if (v != 0) {
         *(u16 *)(D_801BBE22 + 0x12) = h;

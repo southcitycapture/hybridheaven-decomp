@@ -45,7 +45,7 @@ extern void *D_801CFD78[];
 extern void *D_801CFDA0;
 extern void *func_80005670(s32, void *);
 extern void func_80005700(void *);
-extern void func_800058DC(void *, void *, void *, void *);
+extern void func_800058DC();
 extern void *func_80005E44(s32, void *);
 extern void func_8001B204(s32, s32, s32, void *);
 extern void func_800208C4(s32);
@@ -60,7 +60,7 @@ extern void func_801472C0(void *, s32, s32, s32, s32);
 extern void func_80147370(void *, s32, s32, s32, s32);
 extern void func_8014753C(void *, s32);
 extern void func_80147734(void *arg0, void *arg1, void *arg2);
-extern void func_80147768(f32 *arg0, s32 arg1);
+extern void func_80147768(void *, f32);
 extern void func_801477C4(void *arg0, f32 arg1);
 extern void func_801C5D64(void *arg0, s32 arg1);
 extern void func_801C5F04(void *arg0);
@@ -151,7 +151,7 @@ void func_801C5CC8(f32 *arg0, f32 *arg1, u8 *arg2) {
     sp1C = arg1[0] - arg0[0];
     sp20 = arg1[1] - arg0[1];
     sp24 = arg1[2] - arg0[2];
-    func_80147768(&sp1C, 0x42FA0000);
+    func_80147768(&sp1C, 125.0f);
     arg2[8] = (s32) sp1C;
     arg2[9] = (s32) sp20;
     arg2[10] = (s32) sp24;
@@ -481,7 +481,7 @@ typedef struct func_801C659C_Ret {
     u8 unk90;
 } func_801C659C_Ret;
 
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32, s32, u8);
+extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
 extern func_801C659C_Struct16 D_80164F30;
 extern func_801C659C_Struct16 D_80164F40;
 extern func_801C659C_Glob D_801BBBF0;
@@ -1452,7 +1452,7 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
 #define func_801C63CC func_801C63CC__decl
 
 
-extern s32 func_80152C68(u8, void *);
+extern u8 func_80152C68();
 extern f32 D_801CCF68[][3];
 extern const u8 D_801CF300[];
 
@@ -1796,7 +1796,7 @@ typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
-extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32, s32, u8);
+extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
 s32 func_801C5AB0(void);
 s32 func_801C5AD4(u8 arg0);
 s32 func_801C5B38(void);

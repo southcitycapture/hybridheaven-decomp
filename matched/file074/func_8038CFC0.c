@@ -50,7 +50,7 @@ struct func_8038CFC0_Struct {
     u8 pad10[0x86];
     s16 unk96;
 };
-extern void D_80229500(u8 *);
+extern s32 D_80229500(void *, void *);
 
 void func_8038CFC0(struct func_8038CFC0_Struct *arg0, s32 arg1) {
     struct func_8038D048_StructO *t;

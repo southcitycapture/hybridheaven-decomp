@@ -6,7 +6,7 @@ typedef struct func_8024CDE8_Struct {
 } func_8024CDE8_Struct;
 extern void func_800179B0(void *);
 extern void func_8024CF30();
-extern u8 D_80259690[];
+extern const u8 D_80259690[];
 extern u8 D_80253980[];
 extern u8 D_80253E2C[];
 extern f32 D_802597E8;

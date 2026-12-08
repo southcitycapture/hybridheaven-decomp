@@ -7,7 +7,7 @@ typedef struct func_80015A64_Struct {
     u8 pad18[8];
     u16 *unk20;
 } func_80015A64_Struct;
-void func_80015A64(s32 arg0, struct func_80015A64_Struct *arg1);
+extern void func_80015A64(s32 arg0, func_80015A64_Struct *arg1);
 struct func_80015B50_Struct {
     s32 unk0;
     s32 unk4;
@@ -25,7 +25,7 @@ typedef struct func_80016058_Struct {
     u8 pad8[0x1C];
     void (*unk24)(struct func_80016058_Struct *, s32, s32, s32);
 } func_80016058_Struct;
-void func_80016058(struct func_80016058_Struct *arg0);
+extern void func_80016058(func_80016058_Struct *arg0);
 s32 func_80016B6C(s32 arg0, s32 arg1);
 s32 *func_80016BA0(u32 arg0, s32 *arg1);
 extern s32 func_8001F540();

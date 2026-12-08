@@ -37,11 +37,11 @@ typedef struct func_8038CFF4_StructO {
     u8 pad2FD[0x312 - 0x2FD];
     s16 unk312;
 } func_8038CFF4_StructO;
-extern void func_8038CFF4(void *, void *);
+void func_8038CFF4(func_8038CFF4_StructA *arg0, func_8038CFF4_StructO *arg1);
 
 #define DPRINT(args)
 extern void func_800058DC(void *, s32);
-extern void func_80229500(void);
+extern void func_80229500();
 
 void func_8038CFC0(void *arg0, s32 arg1)
 {

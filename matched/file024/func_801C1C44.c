@@ -1,13 +1,13 @@
 #include "context.h"
 
 void func_801C1D7C();
-extern u8 D_801CEC6C[];
-extern u8 D_801CEC7C[];
-extern u8 D_801CEC8C[];
-extern u8 D_801CEC9C[];
-extern u8 D_801CECAC[];
-extern u8 D_801CECBC[];
-extern u8 D_801CECCC[];
+extern const u8 D_801CEC6C[];
+extern const u8 D_801CEC7C[];
+extern const u8 D_801CEC8C[];
+extern const u8 D_801CEC9C[];
+extern const u8 D_801CECAC[];
+extern const u8 D_801CECBC[];
+extern const u8 D_801CECCC[];
 
 void func_801C1C44(s32 arg0, s32 arg1) {
     u16 *p = (u16 *)&D_801CC8D0;

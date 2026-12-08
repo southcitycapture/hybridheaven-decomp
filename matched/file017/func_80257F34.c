@@ -49,7 +49,7 @@ extern s32 func_801C3044(void);
 extern s32 func_8001EF38(f32, f32);
 extern f32 D_8025DD88;
 extern f64 D_8025DD90;
-extern u8 D_8025DCE0[];
+extern const u8 D_8025DCE0[];
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 void func_80257F34(func_80257F34_Struct_A0 *arg0, func_80257F34_Struct_A1 *arg1) {

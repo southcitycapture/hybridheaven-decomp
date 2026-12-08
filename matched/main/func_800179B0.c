@@ -34,7 +34,7 @@ extern s16 D_8008EBD6;
 extern s16 D_8008EBD8;
 extern s32 D_8008EE7C;
 extern s8 D_8008EE80;
-extern u8 D_8004CC80[];
+extern const u8 D_8004CC80[];
 extern const u8 D_8004CC90[];
 
 void func_800179B0(s32 arg0) {

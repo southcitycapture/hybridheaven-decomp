@@ -3,7 +3,7 @@ extern u8 *D_8008DA88;
 extern u8 D_801BBBF0[];
 extern void func_800058DC(void *, s32);
 extern f32 func_8001EAD0(s16);
-extern s32 func_80236BA4(s32, void *);
+extern s32 func_80236BA4();
 struct func_8037D088_StructA {
     u8 pad[0xC];
     u8 *unkC;

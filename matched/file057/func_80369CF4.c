@@ -29,7 +29,7 @@ typedef struct func_8036B7EC_Struct {
     u8 pad[0xC - 4];
     s16 unkC;
 } func_8036B7EC_Struct;
-extern func_8036B7EC_Struct *func_803698D0(void *);
+func_8036B7EC_Struct *func_803698D0(u8 *arg0);
 s32 func_80369CF4(struct func_80369C7C_Obj1__func_80369F54 *arg0, s16 arg1) {
     u8 *p;
     s16 v1;

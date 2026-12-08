@@ -8,7 +8,7 @@ struct func_80024E0C_Struct {
     s16 unk5C;
 };
 
-extern void func_80022A84(u8, s32, void **);
+extern void func_80022A84();
 extern u8 D_800CBAB4;
 
 /* GGA: sndCmdPanSlideTick */

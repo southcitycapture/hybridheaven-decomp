@@ -41,9 +41,9 @@ typedef struct func_80118768_Struct3 {
     u16 unkEF0;
 } func_80118768_Struct3;
 
-extern u8 D_80189758[];
+extern const u8 D_80189758[];
 extern f32 D_801BBBB8;
-extern void D_80117F64(void *);
+extern void D_80117F64();
 extern void func_800058DC();
 extern void func_80117650(f32, f32, f32, f32, f32, f32);
 extern void func_80118038(void *, void *);

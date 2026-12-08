@@ -15,7 +15,7 @@ extern u8 D_803855F0[];
 extern u8 D_80385600[];
 extern u8 D_80385610[];
 extern s32 D_801DB6B8(void *, void *, s32);
-extern void D_800058DC(void *, void *, s32, void *);
+extern void D_800058DC();
 void func_80359CD0(void *arg0, s32 arg1);
 void func_80359DAC(void *arg0, s32 arg1);
 

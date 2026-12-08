@@ -166,7 +166,7 @@ void func_801D631C(s32 arg0) {
 #define D_801DB8A4 D_801DB8A4__func_801D637C
 #define D_801E1720 D_801E1720__func_801D637C
 #define func_801C0B2C func_801C0B2C__func_801D637C
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C(void);
 extern s32 D_801DB8A4;
 u8 func_801D6514_bss_prefix[8];
 u64 D_801E1718;
@@ -212,7 +212,7 @@ void func_801D637C(s32 arg0) {
 #define D_801E1710 D_801E1710__func_801D63E0
 #define func_80034C24 func_80034C24__func_801D63E0
 #define func_801C0B2C func_801C0B2C__func_801D63E0
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C(void);
 extern f64 func_80034C24(u64);
 u8 func_801D63E0_bss_prefix[8];
 u64 D_801E1708;
@@ -294,7 +294,7 @@ advance:
 #define func_80034C24 func_80034C24__func_801D6514
 #define func_801C0B2C func_801C0B2C__func_801D6514
 u8 func_801D6514_bss_prefix[8];
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C(void);
 extern f64 func_80034C24(u64);
 u64 D_801E1718;
 extern u32 D_801E1720;

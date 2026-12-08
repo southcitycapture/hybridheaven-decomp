@@ -53,7 +53,7 @@ extern void func_801D4AF8(void *);
 extern u8 D_8008DA88[];
 extern u8 D_801BC025[];
 extern u8 D_801D47B8[];
-extern void func_80006214();
+extern s32 func_80006214(void *);
 void func_801D4C58(s32 arg0);
 
 void func_801D47B8(func_801D47B8_StructA *arg0, s32 arg1) {
@@ -162,7 +162,7 @@ s32 func_801D4AE8(void) {
 #define func_80034C24 func_80034C24__func_801D4AF8
 #define func_801C0B2C func_801C0B2C__func_801D4AF8
 extern f64 func_80034C24(u64);
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C(void);
 extern f64 D_801DD580;
 u8 func_801D4AF8_bss_prefix[8];
 u64 D_801E1618;
@@ -242,7 +242,7 @@ void func_801D4AF8(void *arg0) {
 extern s32 func_801C354C(s32);
 
 void func_801D4C58(s32 arg0) {
-    func_80006214();
+    func_80006214(arg0);
     D_801DB5B8 = func_801C354C(arg0) == 0;
 }
 

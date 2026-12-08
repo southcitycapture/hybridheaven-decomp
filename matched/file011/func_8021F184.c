@@ -22,7 +22,7 @@ struct func_8021E52C_Struct {
 };
 extern s32 func_80011140(s32, s32, struct func_8021E52C_Struct, s32);
 extern s32 func_80011258(s32 *, u16 *);
-extern void func_800112B0(s32, void *, void *, s32);
+extern void func_800112B0();
 extern void func_8013A28C();
 typedef struct {
     u8 pad0[0xE];

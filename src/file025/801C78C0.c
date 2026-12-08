@@ -3108,7 +3108,7 @@ typedef struct func_801CB85C_Struct {
     u16 unkB2;
 } func_801CB85C_Struct;
 
-extern void D_80005700(func_801CB85C_Struct *, s32, func_801CB85C_Obj **);
+extern void D_80005700();
 
 void func_801CB85C(func_801CB85C_Struct *arg0, func_801CB85C_Obj **arg1) {
     f32 t;

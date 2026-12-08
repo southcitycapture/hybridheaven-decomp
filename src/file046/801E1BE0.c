@@ -1,66 +1,5 @@
 #include "common.h"
 
-extern f32 D_801EB2A0;
-extern f32 D_801EB2A4;
-extern f32 D_801EB2A8;
-extern f32 D_801EB2AC;
-extern f32 D_801EB2B0;
-extern f32 D_801EB2B4;
-extern f32 D_801EB2B8;
-extern f32 D_801EB2BC;
-extern f32 D_801EB2C0;
-extern f32 D_801EB2C4;
-extern f32 D_801EB2C8;
-extern f32 D_801EB2CC;
-extern f32 D_801EB2D0;
-extern f32 D_801EB2F8;
-extern f32 D_801EB2FC;
-extern f32 D_801EB300;
-extern f32 D_801EB304;
-extern f32 D_801EB308;
-extern f32 D_801EB30C;
-extern f32 D_801EB310;
-extern f32 D_801EB314;
-extern f32 D_801EB318;
-extern f32 D_801EB31C;
-extern f32 D_801EB320;
-extern f32 D_801EB324;
-extern f32 D_801EB328;
-extern f32 D_801EB32C;
-extern f32 D_801EB330;
-extern f32 D_801EB334;
-extern f32 D_801EB338;
-extern f32 D_801EB33C;
-extern f32 D_801EB340;
-extern f32 D_801EB344;
-extern f32 D_801EB348;
-extern f32 D_801EB34C;
-extern f32 D_801EB368;
-extern f32 D_801EB36C;
-extern f32 D_801EB370;
-extern f32 D_801EB374;
-extern f32 D_801EB378;
-extern f32 D_801EB37C;
-extern f32 D_801EB380;
-extern f32 D_801EB384;
-extern f32 D_801EB388;
-extern f32 D_801EB38C;
-extern f32 D_801EB390;
-extern f32 D_801EB394;
-extern f32 D_801EB398;
-extern f32 D_801EB39C;
-extern f32 D_801EB3A0;
-extern f32 D_801EB3A4;
-extern f32 D_801EB3A8;
-extern f32 D_801EB3AC;
-extern f32 D_801EB3B0;
-extern f32 D_801EB3B4;
-extern f32 D_801EB3B8;
-extern f32 D_801EB3BC;
-extern f32 D_801EB3C0;
-extern f32 D_801EB3C4;
-extern f32 D_801EB3C8;
-extern f32 D_801EB3CC;
 extern s16 D_80089354;
 extern s32 D_801D8D60;
 extern s32 D_801DABB8;
@@ -196,18 +135,13 @@ s32 func_801E1BE0(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E1CBC(s32 arg0, s32 arg1)
-{
-  f32 a = D_801EB2BC;
-  f32 b = D_801EB2C0;
-  f32 c = D_801EB2C4;
- do { *((f32 *) ((*((s32 *) ((*((s32 *) ((*((s32 *) ((*((s32 *) (func_801DAAF0 + 0x24))) + 8))) + 0x24))) + 0x2C))) + 0xC)) = 0.0f; } while (0);
-  if (D_8038C17C(0.0f, 4.0f, 0.0f, -1.9f, a, 0.0f, D_801EB2C8, a, 0.0f, D_801EB2CC, b, 0.0f, D_801EB2D0, b, c, c) != 0)
-  {
-    func_8038D28C(0x1FC);
-    return 2;
-  }
-  return 1;
+s32 func_801E1CBC(s32 arg0, s32 arg1) {
+    *((f32 *) ((*((s32 *) ((*((s32 *) ((*((s32 *) ((*((s32 *) (func_801DAAF0 + 0x24))) + 8))) + 0x24))) + 0x2C))) + 0xC)) = 0.0f;
+    if (D_8038C17C(0.0f, 4.0f, 0.0f, -1.9f, 37.2f, 0.0f, 16.1f, 37.2f, 0.0f, -1.2f, 100.2f, 0.0f, 15.6f, 100.2f, 6.926f, 6.926f) != 0) {
+        func_8038D28C(0x1FC);
+        return 2;
+    }
+    return 1;
 }
 
 
@@ -4817,7 +4751,6 @@ s32 func_801E945C(s32 arg0, s32 arg1) {
 }
 
 
-/* Original readonly objects; named loads retain their original addresses. */
 
 
 
@@ -4847,10 +4780,5 @@ s32 func_801E945C(s32 arg0, s32 arg1) {
 /* hh-owned-pool func_801E790C 801EB3C0 801EB3C8 */
 /* hh-owned-pool func_801E7AEC 801EB3C8 801EB3D0 */
 
-static const unsigned char rodata_801E1BE0_801EB2BC[] = {
-    0x42, 0x14, 0xCC, 0xCD, 0x42, 0xC8, 0x66, 0x66, 0x40, 0xDD, 0xA1, 0xCB, 0x41, 0x80, 0xCC, 0xCD,
-    0xBF, 0x99, 0x99, 0x9A, 0x41, 0x79, 0x99, 0x9A,
-};
 /* hh-layout-unit file046/801E1BE0 */
 /* hh-placed-function func_801E1BE0 */
-/* hh-rodata-layout [304,[[0,28,24],[24,0,28],[52,52,252]]] */

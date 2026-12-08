@@ -11,7 +11,7 @@ struct func_801D4068_StructA;
 extern struct func_801D3718_Struct D_801E14B8;
 extern u8 D_801E14A8;
 extern struct func_801D3788_StructObject *D_8008DA88[];
-void func_80006214();
+extern s32 func_80006214(void *);
 void func_801D3FD8(s32 arg0);
 void func_801D4068(struct func_801D4068_StructA *arg0);
 

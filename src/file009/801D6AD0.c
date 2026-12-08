@@ -2181,7 +2181,7 @@ typedef struct {
     u8 unk90, pad3, unk92, unk93;
     f32 unk94;
 } func_801D996C_Struct;
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 
 u32 func_801D996C(func_801D996C_Struct *arg0, s32 arg1) {
     s32 id;

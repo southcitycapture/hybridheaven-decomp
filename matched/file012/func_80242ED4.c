@@ -102,6 +102,7 @@ struct func_80242ED4_StructDef D_80248F20 = {
     0, 0x80000000, func_80242E30, func_80242ED4, 0, 0, 0, 0
 };
 
+extern f32 D_80248480;
 void func_80242ED4(struct func_80242ED4_Struct *arg0, u8 arg1)
 {
     struct func_80242ED4_StructActor *b;

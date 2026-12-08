@@ -7,6 +7,7 @@ struct func_8001500C_Struct {
     f32 f38;
 };
 
+extern void func_80014E14(void *, void *, s32, s32, f32);
 void func_8001500C(struct func_8001500C_Struct *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9) {
     func_80014B88(arg0, arg1, arg2, arg3);
     func_80014E14(arg0, arg0, arg4, arg5, arg6);

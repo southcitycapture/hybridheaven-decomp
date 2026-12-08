@@ -1227,7 +1227,7 @@ typedef struct func_8037A320_StructG {
     func_8037A320_StructV *unk2C;
 } func_8037A320_StructG;
 extern func_8037A320_StructG *D_801BBCD0;
-s32 func_80010550(s32, s32, s32);
+extern u16 func_80010550();
 typedef struct func_8037A320_StructE {
     u32 w0;
     s16 h4;
@@ -1365,7 +1365,7 @@ void func_8037AC08(func_8037AC08_StructO *arg0, s32 arg1) {
 #define func_8037AEA8 D_8037AEA8
 extern u16 D_8017DC42;
 extern s8 D_8038A93C;
-s32 func_80010550(s32, s32, s32);
+extern u16 func_80010550();
 void func_80020744(s32);
 extern s32 func_80020DAC(s32);
 typedef struct func_8037A320_StructE {
@@ -1564,7 +1564,7 @@ typedef struct func_8037A320_StructG {
 extern func_8037A320_StructG *D_801BBCD0;
 typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
 extern func_8037AA80_Struct D_80388A5C;
-s32 func_80010550(s32, s32, s32);
+extern u16 func_80010550();
 extern u16 func_80011140(s32, s32, func_8037AA80_Struct, s32);
 typedef struct func_8037A6F4_StructP {
     u8 pad[0x1C];

@@ -25,6 +25,7 @@ typedef struct func_80241F2C_Glob {
     s32 unk1060;
 } func_80241F2C_Glob;
 
+extern void func_800058DC();
 void func_802418B4(s32 arg0) {
     ((func_80241F2C_Glob *)&D_801BBBF0)->unk104C = (s32) (((func_80241F2C_Glob *)&D_801BBBF0)->unkE8->unk2C->unk30 * 1000.0f);
     ((func_80241F2C_Glob *)&D_801BBBF0)->unk1050 = (s32) (((func_80241F2C_Glob *)&D_801BBBF0)->unkE8->unk2C->unk34 * 1000.0f);

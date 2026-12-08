@@ -45,7 +45,7 @@ extern void **D_80172510;
 extern u8 D_801816C0[];
 extern u8 D_80181720[];
 extern u8 D_80181880[];
-extern f32 D_8018F990[];
+extern const f32 D_8018F990[];
 u8 func_80146894(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg5) {
     u16 *p;
     func_80146894_StructRequest request;

@@ -30,18 +30,18 @@ typedef struct func_8011A5A4_Struct {
     u8 pad8[0x300 - 0x2F8];
     f32 unk300;
     u8 pad9[4];
-    s32 unk308;
+    f32 unk308;
     u8 padA[4];
-    s32 unk310;
+    f32 unk310;
     u8 padB[4];
     s16 unk318;
     s16 unk31A;
     s16 unk31C;
 } func_8011A5A4_Struct;
 
-extern s8 func_80119C20(f32 *, f32 *, f32 *, s32, f32, f32, f32);
-extern s8 func_80119D38(f32 *, s32, s32);
-extern s8 func_80119E24(f32 *, f32 *, f32 *, s16, s32);
+extern s8 func_80119C20(void *a0, void *a1, void *a2, s32 arg3, f32 arg4, f32 arg5, f32 arg6);
+extern s8 func_80119D38(void *, f32, f32);
+extern s8 func_80119E24(void *arg0, void *arg1, void *arg2, s16 arg3, s32 arg4);
 
 #define g ((func_8011A5A4_Struct *)&D_801BBBF0)
 s8 func_8011A5A4(void) {

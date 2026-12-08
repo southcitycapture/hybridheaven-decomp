@@ -17,7 +17,7 @@ extern void func_800058DC(void *, void *);
 extern f32 func_8002FC20(f32);
 extern void func_801C3B2C(s32);
 extern void func_801C3B10(s32);
-extern u8 D_8024A3B4[];
+extern const u8 D_8024A3B4[];
 
 void func_802416D4(struct func_802416D4_StructArg *arg0, s32 arg1) {
     struct func_802416D4_StructV *p;

@@ -9,7 +9,7 @@ struct func_8002430C_Struct {
     u16 unk4C;
 };
 
-extern s32 func_80023D04();
+extern s32 func_80023D04(void);
 
 /* GGA: trkEnvReleaseNow */
 void func_8002430C(void) {

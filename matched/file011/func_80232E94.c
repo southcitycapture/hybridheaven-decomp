@@ -74,7 +74,7 @@ struct func_80232D08_Struct {
     u8 pad3[0x397 - 0x2DA];
     u8 unk397;
 };
-extern void func_80232D08(void *, u16);
+void func_80232D08(struct func_80232D08_Struct *arg0, u16 arg1);
 typedef struct func_80232E94_Obj2 {
     u8 pad0[0x9C];
     u8 unk9C;

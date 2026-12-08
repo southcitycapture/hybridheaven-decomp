@@ -18,6 +18,7 @@ extern func_8021D36C_Struct2 *D_801BBCDC;
 extern void func_80152F7C();
 extern s32 func_80153008();
 
+extern s32 func_8012FE50(s32, u16, s32, s32, s32);
 void func_8021D36C(void *arg0, s32 arg1) {
     u16 t;
     s32 k =s->unk16;

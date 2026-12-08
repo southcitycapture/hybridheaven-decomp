@@ -6,7 +6,7 @@ extern void func_803765D4();
 extern void func_80376708();
 extern void func_803767F4();
 extern void func_80376900(void *);
-extern u8 D_801BBBF0;
+extern u8 D_801BBBF0[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 

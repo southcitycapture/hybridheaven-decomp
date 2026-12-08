@@ -7,7 +7,7 @@ struct func_801FA6B0_Struct {
     u16 unk94;
 };
 
-extern void func_80126E88(u16, void *);
+extern s32 func_80126E88();
 
 void func_801FA6B0(struct func_801FA6B0_Struct *arg0, s32 arg1) {
     if (--arg0->unk3C == 0) {

@@ -179,7 +179,7 @@ void func_801D70A4(s32 arg0) {
 u8 func_801D70FC_bss_prefix[8];
 
 struct func_801D70FC_Struct { f32 unk0; s32 unk4; };
-extern void func_801C0B2C(void);
+extern u64 func_801C0B2C(void);
 extern f64 func_80034C24(u64);
 extern struct func_801D70FC_Struct D_801DBA38[];
 extern f64 D_801DD5E0;

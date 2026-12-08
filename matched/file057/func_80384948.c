@@ -7,7 +7,7 @@ typedef struct func_80384948_Struct {
     s16 unkB0;
 } func_80384948_Struct;
 extern u8 D_800892B0[];
-extern u8 D_8038CB1C[];
+extern const u8 D_8038CB1C[];
 extern void func_8001B204();
 
 void func_80384948(func_80384948_Struct *arg0, s32 arg1) {

@@ -9,7 +9,7 @@ extern void func_801C5A00();
 extern void func_801C18FC();
 extern void func_801C2050();
 extern void func_801C27DC();
-extern u8 D_801CEB9C[];
+extern const u8 D_801CEB9C[];
 
 struct func_801C184C_Struct {
     u8 pad[0x3C];

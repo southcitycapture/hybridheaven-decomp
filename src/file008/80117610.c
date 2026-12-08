@@ -638,7 +638,7 @@ typedef struct func_80118768_Struct3 {
 } func_80118768_Struct3;
 
 extern const u8 D_80189758[];
-extern void D_80117F64(void *);
+extern void D_80117F64();
 extern void func_80117650(f32, f32, f32, f32, f32, f32);
 extern void func_80118038(void *, void *);
 extern u8 func_801E5010[];

@@ -14,7 +14,7 @@ struct func_80243588_StructGlobal {
 };
 extern void func_801C419C(void *, f32, f32, s32, f32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern u8 D_8025C66C[];
+extern const u8 D_8025C66C[];
 extern f32 D_8025C76C;
 
 void func_80243588(struct func_80243588_StructSelf *arg0, s32 arg1)

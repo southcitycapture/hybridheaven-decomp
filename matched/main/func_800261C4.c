@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 *D_800CBDA0;
-extern void func_80026140(s32, u8, s32, s32);
+extern void func_80026140(u8 arg0, u8 arg1, u8 arg2, s16 arg3);
 
 
 /* GGA: sndCmdEventValue */

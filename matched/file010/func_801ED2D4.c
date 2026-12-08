@@ -11,7 +11,7 @@ typedef struct func_801E74DC_Sub {
     s32 unk4;
     f32 unk8;
 } func_801E74DC_Sub;
-extern void func_8013A28C(s32, s32, s32, s32);
+extern void func_8013A28C(s32, func_801E74DC_Sub);
 void func_801E4F60(u16 arg0);
 typedef struct func_801E5010_Anim {
     u32 unk0;
@@ -95,7 +95,7 @@ typedef struct func_801ED2D4_StructArg {
 #define G ((func_801ED2D4_StructGlobal *)&D_801BBBF0)
 #define FP(p) (&(p)->f.unk6)
 
-void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
+void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, u8 arg3)
 {
     f32 saved[4];
     func_801ED2D4_StructAnim *p;
@@ -112,7 +112,7 @@ void func_801ED2D4(func_801ED2D4_StructObj *input, s32 arg1, s32 arg2, s32 arg3)
     saved[2] = pos->z;
     result = func_80010550(arg1, (void *)arg2);
     p = (func_801ED2D4_StructAnim *)(((u32)arg2 + 28) & 0xFFFFFFFF);
-    flags = *((u8 *)&arg3 + 3);
+    flags = arg3;
     G->obj->pos->x = saved[0];
     G->obj->pos->y = saved[1];
     G->obj->pos->z = saved[2];

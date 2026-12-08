@@ -11,7 +11,7 @@ typedef struct func_80132D28_StructC {
     s32 unk898;
 } func_80132D28_StructC;
 
-extern void func_80005700(void *arg0);
+extern void func_80005700();
 extern func_80132D28_StructC D_8005C4B0;
 extern func_80132D28_Struct D_800892B0;
 extern s8 D_801BBD54;

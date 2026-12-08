@@ -151,7 +151,7 @@ void func_801C26C4(s32 arg0, func_801C26C4_Struct *arg1) {
     }
 }
 
-void *func_80002A04(s32 arg0, struct func_80002A04_Struct *arg1);
+extern void func_80002A04();
 
 void func_801C276C(s32 arg0, struct func_80002A04_Struct *arg1) {
     func_80002A04(arg0, arg1);

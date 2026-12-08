@@ -11,9 +11,9 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 extern void func_8038DE50();
-extern void func_80229500(void *a, void *b, void *c);
+extern void func_80229500();
 extern s32 func_8038DB8C();
-extern void func_800058DC(void *a, void *b);
+extern void func_800058DC(void *, s32);
 
 void func_8038DDC0(func_8038DDC0_Struct *arg0, void *arg1) {
     void *var_a1;

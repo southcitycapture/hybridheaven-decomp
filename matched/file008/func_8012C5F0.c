@@ -24,7 +24,7 @@ typedef struct func_8012C5F0_StructA {
     u8 unk3E;
 } func_8012C5F0_StructA;
 
-func_8012C4D0_Obj *func_8012C5F0(s32 arg0, func_8012C4D0_Struct arg1, s32 arg4, s32 arg5, u8 arg6, f32 arg7, f32 arg8, f32 arg9) {
+func_8012C4D0_Obj *func_8012C5F0(s32 arg0, func_8012C4D0_Struct arg1, u8 arg6, f32 arg7, f32 arg8, f32 arg9) {
     func_8012C5F0_StructA *obj;
     s32 temp_v0;
 

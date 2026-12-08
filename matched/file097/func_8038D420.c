@@ -7,7 +7,7 @@ struct func_8038D420_StructObj {
     s16 unk9A;
 };
 
-extern s32 func_8022DA7C(s32, s32);
+extern s32 func_8022DA7C();
 extern u8 D_801BCC21;
 struct func_8038D4D8_Obj;
 void func_8038D4D8(struct func_8038D4D8_Obj *arg0, s32 arg1);

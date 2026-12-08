@@ -1,5 +1,5 @@
 #include "common.h"
-extern struct func_8038BDC0_Glob D_801BBBF0;
+extern u8 D_801BBBF0[];
 extern s32 D_8038D8EC;
 extern s32 D_8038D8F0;
 extern s32 D_8038DB48;
@@ -12,7 +12,6 @@ void func_8038BE98(f32 arg0);
 s32 func_8038C548(s32 arg0, s32 arg1);
 
 
-extern f32 D_8038DCF0__func_8038BC00;
 
 void func_8038BC00(void) {
     s32 i;
@@ -43,6 +42,6 @@ void func_8038BC00(void) {
     }
     *(f32 *)(D_801BBBF0 + 0x29C) = 10.0f;
     *(f32 *)(D_801BBBF0 + 0x2A0) = 2000.0f;
-    func_8038BE98(D_8038DCF0__func_8038BC00);
+    func_8038BE98(33.3f);
     D_8038D8EC = 1;
 }

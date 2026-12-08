@@ -40,13 +40,14 @@ typedef struct func_80127800_Globals {
 extern f32 D_8018CC10;
 extern u8 D_3000210[];
 
+extern void func_800058DC(void *, s32);
 void func_80127800(void *arg0, func_80127800_Mid **arg1) {
     f32 temp;
 
     func_80005F6C((s32) arg0, D_80164F30);
     func_80006214((s32) arg0);
     if (1) {
-        temp = D_8018CC10;
+        temp = 0.100000001f;
     }
     ((func_80127800_Obj *) arg0)->unk24->unk2C->unk0 = 0x73;
     ((func_80127800_Obj *) arg0)->unk24->unk2C->unk28 = D_3000210;

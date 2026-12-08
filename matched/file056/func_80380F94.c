@@ -21,7 +21,7 @@ struct func_80380F94_Struct {
 };
 
 
-s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
+s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6) {
     struct func_80380F94_Struct *p;
 extern s32 func_80005C70();
 extern struct func_80380F94_Struct *func_8012C4D0(s32, struct func_80380F94_Vec, s32);
@@ -39,7 +39,7 @@ extern struct func_80380F94_Struct *func_8012C4D0(s32, struct func_80380F94_Vec,
         p->unk40 = arg3;
         p->unk44 = arg4;
         p->unk48 = arg5;
-        p->unk90 = *((u8 *)&arg6 + 3);
+        p->unk90 = arg6;
         p->unk3C = 0;
         p->unkA0 = 0;
         p->unkA2 = 0;
