@@ -25,6 +25,7 @@ typedef struct func_801E4E58_StructA {
 
 #define OBJECT ((func_801E4E58_StructA *)D_801DAB14)
 
+extern s32 func_801CE2D0();
 s32 func_801E4E58(s32 arg0, s32 arg1) {
     f32 temp_fv0;
     func_801E4E58_StructC *temp_v0;

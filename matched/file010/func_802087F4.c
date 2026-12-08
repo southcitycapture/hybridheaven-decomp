@@ -55,27 +55,25 @@ extern f32 D_8021A868;
 
 void func_802087F4(struct func_802087F4_Struct4 *arg0, struct func_802087F4_Struct3 *arg1)
 {
-  f32 f;
-  struct func_802087F4_Struct5 sp;
-  *((struct func_802087F4_Struct6 *) (&sp)) = *((struct func_802087F4_Struct6 *) (&D_80164F40));
+  struct func_802087F4_Struct6 sp;
+  sp = *((struct func_802087F4_Struct6 *) (&D_80164F40));
   sp.b = 0x80000400;
   func_80005E44(arg0, &sp);
   sp.b = 0x80000400;
   func_80005E44(arg0, &sp);
   func_80006214(arg0);
   func_8012C89C(arg0, 1, 0xE1, 0);
-  f = 0.00999999978f;
   arg1->unk4->unk30->unk24 |= 0x300;
- arg1->unk4->unk30->unk30 = ((s32) D_80217C08) | 0x40000000; arg1->unk4->unk30->unk4 = arg0->unk94; arg1->unk4->unk30->unk8 = arg0->unk98; arg1->unk4->unk30->unkC = arg0->unk9C; arg1->unk4->unk30->unk10 = 0; arg1->unk4->unk30->unk12 = arg0->unkA2; arg1->unk4->unk30->unk14 = arg0->unkA4; arg1->unk4->unk30->unk18 = f; arg1->unk4->unk30->unk1C = f; arg1->unk4->unk30->unk20 = f; arg1->unk4->unk30->unk48 = 0xFF; arg1->unk4->unk30->unk49 = 0xFF; arg1->unk4->unk30->unk4A = 0xFF; arg1->unk4->unk30->unk4B = 0xC8; arg1->unk4->unk30->unk4C = 0; arg1->unk4->unk30->unk4D = 0; arg1->unk4->unk30->unk4E = 0xFF; func_8012C89C(arg0, 0, 0xE1, 1); f = 0.00999999978f; arg1->unk0->unk30->unk24 |= 0x300; arg1->unk0->unk30->unk30 = ((s32) D_80217C08) | 0x40000000;
+ arg1->unk4->unk30->unk30 = ((s32) D_80217C08) | 0x40000000; arg1->unk4->unk30->unk4 = arg0->unk94; arg1->unk4->unk30->unk8 = arg0->unk98; arg1->unk4->unk30->unkC = arg0->unk9C; arg1->unk4->unk30->unk10 = 0; arg1->unk4->unk30->unk12 = arg0->unkA2; arg1->unk4->unk30->unk14 = arg0->unkA4; arg1->unk4->unk30->unk18 = 0.00999999978f; arg1->unk4->unk30->unk1C = 0.00999999978f; arg1->unk4->unk30->unk20 = 0.00999999978f; arg1->unk4->unk30->unk48 = 0xFF; arg1->unk4->unk30->unk49 = 0xFF; arg1->unk4->unk30->unk4A = 0xFF; arg1->unk4->unk30->unk4B = 0xC8; arg1->unk4->unk30->unk4C = 0; arg1->unk4->unk30->unk4D = 0; arg1->unk4->unk30->unk4E = 0xFF; func_8012C89C(arg0, 0, 0xE1, 1); arg1->unk0->unk30->unk24 |= 0x300; arg1->unk0->unk30->unk30 = ((s32) D_80217C08) | 0x40000000;
   arg1->unk0->unk30->unk4 = arg0->unk94;
   arg1->unk0->unk30->unk8 = arg0->unk98;
   arg1->unk0->unk30->unkC = arg0->unk9C;
   arg1->unk0->unk30->unk10 = 0;
   arg1->unk0->unk30->unk12 = arg0->unkA2;
   arg1->unk0->unk30->unk14 = arg0->unkA4;
-  arg1->unk0->unk30->unk18 = f;
-  arg1->unk0->unk30->unk1C = f;
-  arg1->unk0->unk30->unk20 = f;
+  arg1->unk0->unk30->unk18 = 0.00999999978f;
+  arg1->unk0->unk30->unk1C = 0.00999999978f;
+  arg1->unk0->unk30->unk20 = 0.00999999978f;
   arg1->unk0->unk30->unk48 = 0xFF;
   arg1->unk0->unk30->unk49 = 0;
   arg1->unk0->unk30->unk4A = 0;

@@ -14,7 +14,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern void func_801C4A5C(void *, s32);
-extern void func_801E5010(void);
+extern void func_801E5010(void *, s32);
 s32 func_8037BBF0(f32 arg0, f32 arg1, u8 arg2);
 void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3);
 typedef struct {

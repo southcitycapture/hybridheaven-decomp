@@ -29,7 +29,8 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80387BEC[];
 
-void func_80371A40(func_80371A40_Struct *arg0, s32 arg1, s32 arg2, s32 arg3) {
+typedef struct func_80371A40_Vec { f32 x, y, z; } func_80371A40_Vec;
+void func_80371A40(func_80371A40_Struct *arg0, func_80371A40_Vec v) {
     void *var_a2;
     func_80371A40_Sub *temp_v0;
     func_80371A40_Sub *temp_v0_2;
@@ -46,9 +47,9 @@ void func_80371A40(func_80371A40_Struct *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_v0_2 = func_80005670(arg0, D_80387BEC, var_a2);
     if (temp_v0_2 != NULL) {
         temp_v0_2->unk68 = var_a2;
-        temp_v0_2->unk6C = *(f32 *) &arg1;
-        temp_v0_2->unk70 = *(f32 *) &arg2;
-        temp_v0_2->unk74 = *(f32 *) &arg3;
+        temp_v0_2->unk6C = v.x;
+        temp_v0_2->unk70 = v.y;
+        temp_v0_2->unk74 = v.z;
         temp_v0_2->unk79 = 0;
         temp_v0_2->unk7A = 0;
         temp_v0_2->unk7C = 0.0f;

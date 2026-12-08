@@ -89,7 +89,7 @@ typedef struct func_8024D384_Struct {
 } func_8024D384_Struct;
 
 s32 func_800178E8();
-void func_801C2F0C(s32, f32 *);
+extern s32 func_801C2F0C(u16, void *);
 s32 func_801C2FF8();
 
 extern u8 func_8024D424[];
@@ -154,7 +154,7 @@ typedef struct func_8024D424_Struct2 {
     f32 unk1F8;
     f32 unk1FC;
 } func_8024D424_Struct2;
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern const u8 D_80259850[];
 
 void func_8024D424(void *arg0, s32 arg1) {

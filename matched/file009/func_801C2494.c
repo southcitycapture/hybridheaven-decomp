@@ -27,7 +27,7 @@ typedef struct func_801C2494_StructBBBF0 {
 extern void func_801C1B38();
 extern void func_8012AAE8(void *, s32, s32, s32, f32);
 extern s32 func_8012CE9C(s32, void *, func_801C2494_Struct388500, s32);
-extern s32 func_8012A7F4(void *, s32, s32, s32);
+extern s32 func_8012A7F4();
 extern s32 func_80010550();
 extern func_801C2494_Struct388500 D_80388500;
 

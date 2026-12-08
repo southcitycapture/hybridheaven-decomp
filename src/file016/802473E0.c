@@ -562,7 +562,7 @@ typedef struct func_80247B6C_StructOwner {
 #define FILEPATH "/hdisk1/u/nu64/rz011_usa/main/game/source/a04_s04elevatordemo.c"
 extern f32 func_8002FC20(f32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801FA2E0(void);
+extern s32 func_801FA2E0(void);
 extern void func_801FBB20(void);
 extern void func_801FBB30(void);
 extern void func_80249284(void);
@@ -699,7 +699,7 @@ typedef struct func_80247B6C_StructOwner {
 #define FILEPATH "/hdisk1/u/nu64/rz011_usa/main/game/source/a04_s04elevatordemo.c"
 extern f32 func_8002FC20(f32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801FA2E0(void);
+extern s32 func_801FA2E0(void);
 extern void func_801FBB20(void);
 extern void func_801FBB30(void);
 extern void func_80249284(void);
@@ -1161,7 +1161,7 @@ struct func_80248C04_StrGlob {
     u8 pad4[0xF0C - 0xEF2];
     u16 unkF0C;
 };
-extern s32 func_801C4908(void *, s32, s32, s32);
+extern s32 func_801C4908(void *, f32, f32, s16);
 extern s32 func_8012AE54(void *, f32, f32, f32);
 extern s8 D_80249CB0;
 extern func_80248DE0_StructCBC D_80249CC8;
@@ -1445,7 +1445,7 @@ struct func_80248DE0_StructBBBF0 {
 extern u16 func_80011140(s32, s32, func_80248DE0_StructCBC, s32);
 extern s32 func_80010550();
 extern void func_801C4A5C(void *, s32);
-extern void func_801E5010(void);
+extern void func_801E5010(void *, s32);
 extern func_80248DE0_StructCBC D_80249CBC;
 
 void func_80248DE0(void *arg0, s32 arg1) {

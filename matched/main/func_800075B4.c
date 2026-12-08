@@ -2,13 +2,14 @@
 
 extern f32 func_8002FC20(f32, f32);
 
-f32 func_800075B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
+typedef struct func_800075B4_Vec { f32 x, y, z; } func_800075B4_Vec;
+f32 func_800075B4(func_800075B4_Vec a, func_800075B4_Vec b) {
     f32 dx;
     f32 dy;
     f32 dz;
 
-    dx = *(f32 *)&arg0 - *(f32 *)&arg3;
-    dy = *(f32 *)&arg1 - arg4;
-    dz = *(f32 *)&arg2 - arg5;
+    dx = a.x - b.x;
+    dy = a.y - b.y;
+    dz = a.z - b.z;
     return func_8002FC20((dx * dx) + (dy * dy) + (dz * dz), dz);
 }

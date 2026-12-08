@@ -9,7 +9,7 @@ extern void func_801C1000(s32, s32);                       /* extern */
 extern s32 func_801C1088(s32, s32, s32);
 extern void func_801C10D8(s32, s32);
 extern s32 func_801C1134(s32, s32);
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern s32 func_801CC4D8(s32, s32, s32, s32, f32);
 extern s32 func_801CE274();
 extern s32 func_801CE284(void);

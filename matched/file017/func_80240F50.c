@@ -3,7 +3,7 @@
 extern void func_800058DC(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 struct func_80240F50_Struct {
     u8 pad[0x90];
     f32 x;
@@ -23,6 +23,7 @@ struct func_80240F50_StructLocal {
     u8 pad[4];
 };
 extern void func_8024102C(s32 arg0, s32 arg1);
+extern s32 func_801C2FF8(void);
 void func_80240F50(struct func_80240F50_Struct *arg0, void *arg1) {
     struct func_80240F50_StructLocal data;
 

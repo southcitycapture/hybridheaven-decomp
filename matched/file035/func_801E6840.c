@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 
 typedef struct func_801E6840_Struct {
     u8 pad0[0xC];

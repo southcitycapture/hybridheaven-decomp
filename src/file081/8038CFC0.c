@@ -406,7 +406,6 @@ struct func_8038D5C0_StructGlobal {
 };
 
 extern s32 func_8022AB58();
-extern void func_8038D45C(void *, void *, void *, void *);
 extern u8 func_8022B3E0[];
 
 #undef func_8038D45C

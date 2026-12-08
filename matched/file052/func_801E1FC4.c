@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void D_8038BA70();
-extern void func_801C2420();
+extern s32 func_801C2420(s32, void *);
 extern s32 func_801C2570();
 extern void func_8038BA8C();
 extern s32 D_8038DD90[];

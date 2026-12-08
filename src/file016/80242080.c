@@ -72,8 +72,8 @@ extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern s32 func_8015180C(void *, void *);
 extern void func_801BF1B0(s32);
-extern void func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern void func_801FDB3C(s32);
+extern void *func_801FD168(f32, f32, f32, f32, f32, f32, s16, s16, s16, u8, u8, s32);
+extern s32 func_801FDB3C(s32);
 extern void func_802423F0(void *arg0, void *arg1);
 extern void func_80242440();
 extern void func_802424D4(s32 arg0, s32 arg1);
@@ -392,7 +392,7 @@ struct func_80242F10_Outer {
 extern struct func_80242F10_Outer *D_801BBCD0;
 void func_80242660(s32 arg0, s32 arg1);
 
-extern void B_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 B_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 void func_802427D0(s32 arg0, s32 arg1) {
     f32 temp;
@@ -1039,7 +1039,7 @@ extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern void func_801C3B2C(s32);
 extern void func_801C3B10(s32);
 extern void func_80133980(s32);
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 extern void *func_8013A334(void *, void *, void *, u16);
 extern u16 func_8014ADB4(f32, f32, s32, s16, u16, u8, volatile u16);
 extern void func_801FD260(s32, void *);
@@ -1196,7 +1196,7 @@ extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern void func_801C3B2C(s32);
 extern void func_801C3B10(s32);
 extern void func_80133980(s32);
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 extern void *func_8013A334(void *, void *, void *, u16);
 extern void func_8014ADB4(f32, f32, f32, s32, s32, s32, s32);
 extern void func_801FD260(s32, void *);

@@ -62,6 +62,24 @@ class NotCTests(unittest.TestCase):
         self.assertEqual(not_c.disassembly(library, str(ROOT)), set())
         self.assertEqual(not_c.check(str(ROOT)), [])
 
+    def test_check_data_only_unit_needs_no_row_but_must_have_no_function(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td); tree(root, '# comment\nmain\tfunc_80000010\tsdk-asm src/fixture.s\n')
+            (root / 'tools/hh').mkdir(parents=True)
+            library = {'main/80000000': dict(src='src/fixture.s'),
+                       'main/80000400': dict(src='src/values.s', data_only=True)}   # no asm/nonmatchings directory
+            (root / 'tools/hh/libultra.json').write_text(json.dumps(library))
+            self.assertEqual(not_c.unit_functions(td, 'main/80000400'), [])
+            self.assertEqual(not_c.check(td), [])
+            # the mark does not excuse a unit that has functions, or one that assembles nothing
+            library['main/80000040'] = dict(src='src/other.s', data_only=True)
+            library['main/80000800'] = dict(src='src/plain.c', data_only=True)
+            (root / 'tools/hh/libultra.json').write_text(json.dumps(library))
+            problems = not_c.check(td)
+            self.assertEqual(len(problems), 2, problems)
+            self.assertIn("main/80000040 is marked data_only but has functions: ['func_80000040']", problems[0])
+            self.assertIn('main/80000800 is marked data_only but assembles no .s source', problems[1])
+
     def test_malformed_and_duplicate_rows_are_errors(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

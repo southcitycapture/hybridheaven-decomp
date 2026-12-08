@@ -182,8 +182,8 @@ extern func_80240A6C_Step D_80249958[20];
 extern u8 D_8024EB60[];
 
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801C42DC(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
-extern void func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 func_801C42DC(u8, u8, u8, u8, u8, u8, s8, s8, s8, u8, u8, u8, s8, s8, s8, u8, u8, u8, u8, f32, f32, u8, f32);
+extern s32 func_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 func_80150584(void);
 
 #undef func_80241F1C

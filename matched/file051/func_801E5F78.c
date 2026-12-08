@@ -5,7 +5,7 @@ typedef struct func_801E5F78_Struct {
     s32 unk3C;
 } func_801E5F78_Struct;
 
-extern s32 func_801D766C(f32, f32, f32);
+extern void func_801D766C(f32, f32, f32);
 
 s32 func_801E5F78(s32 arg0, s32 arg1) {
     if (((func_801E5F78_Struct *)func_801BF6B0(4))->unk3C >= 0xE) {

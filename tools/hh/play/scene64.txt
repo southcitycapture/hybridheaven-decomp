@@ -1,0 +1,11 @@
+# Room 64 by warp (type 200: file054 with 009/010/011): new game as in newgame.txt, then a warp to room 64, a
+# scripted scene with dialogue; A every 40 frames turns its pages. The warp is a debug jump (tools/hh/shift_play.py).
+watch 30
+shot 3450,3600,3750,3900,4050,4200,4350,4500,4650,4800,4950,5100,5400,5700,5990
+1900 S for 6
+2000 A for 6
+every 2200 2900 100 A for 6
+3100 S for 6
+warp 3300 64
+every 3400 6000 40 A for 6
+end 6000

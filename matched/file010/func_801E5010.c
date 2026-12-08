@@ -266,7 +266,7 @@ extern func_801E5010_G D_801BBBF0__g;
 extern s32 func_80002BAC(u8);
 extern void *func_80005670(void *, s32 *);
 extern void func_8001F6E4(void);
-extern void func_801CC9B0(void);
+extern void func_801CC9B0();
 extern void func_801C89D8(void);
 extern s32 func_801EF6F8(void *, s32, void *);
 extern void func_801EB7A8(void *, s32, void *, u16);

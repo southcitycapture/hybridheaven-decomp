@@ -919,8 +919,8 @@ void func_80250730(struct func_802503CC_Struct__func_802504AC *arg0, func_802507
 #define func_80251750 func_80251750__func_802508F0
 
 extern s32 func_8012C6B4(s32);
-extern void func_801C2F0C(s32, s32);
-extern void func_801FA2E0();
+extern s32 func_801C2F0C(u16, void *);
+extern s32 func_801FA2E0(void);
 extern s32 func_801270C0(s32);
 
 extern void func_80251750();
@@ -1339,7 +1339,7 @@ typedef struct { u8 pad[0x24]; func_80250F04_StructNode *node; u8 pad28[0x4C]; s
 typedef struct { s16 a; s32 b; f32 c; s16 d; u8 pad[14]; } func_80250F04_StructS;
 extern func_80250F04_StructP *func_801505AC(s32);
 extern s32 func_80126880(u16);
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 
 #define GG (*(func_80250F04_StructGlobal *)D_801BBBF0)
 
@@ -1612,6 +1612,7 @@ typedef struct func_80251350_Struct_Holder {
 
 extern func_80251350_Struct_Holder *D_801BBCD0;
 extern func_80251350_Struct_Holder *D_801BBCD8;
+extern void func_801FBB20(void);
 void func_80251350(func_80251350_Struct *arg0, s32 arg1) {
     f32 fieldOfView = 35.0f;
     f32 sp50;

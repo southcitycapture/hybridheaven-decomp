@@ -16,11 +16,11 @@ struct func_8024168C_Owner {
     struct func_8024168C_Obj *unk2C;
 };
 
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80133980(u16);
 extern void func_8012D918(void *, s32, s32, s32, s32);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_80020718(s32);
 extern void func_800058DC(void *, void *);
 extern void func_80241784(s32, s32);

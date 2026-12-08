@@ -23,7 +23,7 @@ typedef struct func_801E5470_StructP1 {
 extern func_801E5470_StructP1 *D_801DAB14;
 extern s32 D_801EB924;
 extern s32 func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
-extern void func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 extern s32 func_801CE274();
 extern s32 func_801CE284(void);
 typedef struct func_801E580C_Struct {

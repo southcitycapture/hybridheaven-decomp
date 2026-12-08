@@ -1146,7 +1146,6 @@ typedef struct func_801262D4_Struct {
 
 extern s32 func_80005204(u16);
 #define func_80126198 func_80126198__decl144
-extern void func_80126198(s32, u16, ...);
 extern func_801262D4_Struct *D_80175490[];
 
 #undef func_80126198
@@ -2111,7 +2110,7 @@ extern u8 D_8023C250[];
 extern s32 D_801BBCCC;
 extern func_801270C0_StructMid *D_801BBCD8;
 
-extern s32 func_800058DC();
+extern void func_800058DC(void *, s32);
 s32 func_801270C0(func_801270C0_StructObj *arg0) {
 
     func_801FBB20();
@@ -2171,7 +2170,6 @@ extern void func_801C4A5C(void *, s32);
 #define func_80127374 func_80127374__decl1359
 extern u8 func_80127374[];
 
-extern s32 func_800058DC();
 s32 func_801271E4(void *arg0) {
     if (G->unk4 == 0x21) {
         func_8011AAF4(D_8018C79C, 0x69A, arg0, 0, 1, 0.0f, G->unkE8->unk2C->f[0], G->unkE8->unk2C->f[1], G->unkE8->unk2C->f[2], 0.0f, G->unkE8->unk2C->f[3], G->unkE8->unk2C->f[4], G->unkE8->unk2C->f[5], 0.0f, 35.0f, -1, -1);

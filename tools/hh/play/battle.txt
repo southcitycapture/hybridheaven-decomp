@@ -1,0 +1,15 @@
+# Battle mode from power-on: title, Battle mode, Creature battle, 5 matches, default data (no Controller Pak). The
+# battle loads file012 with 009/010/011, file057 and one of 058-098 (file059). Fight: A opens Attack and picks the
+# first entry of each menu; stick up + A answers the enemy's attacks with Step. Input only.
+watch 30
+shot 2140,2300,2700,3300,3500,3700,3900,4100,4300,4500,4700,4900,5100,5300,5500,5700,6000,6300,6600,6900,7200,7500,7800,8100,8400,8700,9000
+1900 S for 6
+2000 - 0 -80 for 8
+2060 - 0 -80 for 8
+2120 A for 6
+2200 - 0 -80 for 8
+2260 A for 6
+every 2400 3500 200 A for 6
+every 3700 9000 50 A 0 80 for 8
+every 3725 9000 50 A for 6
+end 9010

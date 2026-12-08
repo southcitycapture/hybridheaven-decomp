@@ -1,6 +1,6 @@
 #include "common.h"
 
-s32 func_801C1000(s32 a, s32 b);
+extern void func_801C1000(s32, s32);
 s32 func_8038D28C(s32 a);
 
 s32 func_801E46D8(s32 arg0, s32 arg1) {

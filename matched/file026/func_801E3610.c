@@ -4,7 +4,7 @@ extern u64 func_801C0AE4();
 extern void func_801CCE50(s32, s32, s32);
 extern void func_801CCE88(s32, s32, s32, s32);
 extern void func_801CCEC8(s32, s32, s32, s32);
-void func_801CCE0C(s32);
+extern s32 func_801CCE0C(s32);
 s32 func_801C0B8C(u64 time);
 
 s32 func_801E3610(s32 arg0, s32 arg1) {

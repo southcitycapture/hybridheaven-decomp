@@ -37,15 +37,13 @@ extern u8 D_80254C18[];
 extern f32 D_8025A250;
 extern f32 D_8025A254;
 void func_80251BEC(func_80251BEC_StructA *arg0, func_80251BEC_StructN **arg1) {
-    f32 k;
-    struct { s32 a[3]; } sp20;
-    *(func_8024E43C_StructV *)&sp20 = D_80164F40;
-    sp20.a[1] = 0x80000600;
+    func_8024E43C_StructV sp20;
+    sp20 = D_80164F40;
+    sp20.w[1] = 0x80000600;
     func_80005E44(arg0, &sp20);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 5);
     func_8012CF8C(arg0, (s32)(*arg1)->unk30 + 0x40, 0x28C, 2);
-    k = 0.219999999f;
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80254C18 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
@@ -58,8 +56,8 @@ void func_80251BEC(func_80251BEC_StructA *arg0, func_80251BEC_StructN **arg1) {
     (*arg1)->unk30->unk4C = 0x80;
     (*arg1)->unk30->unk4D = 0x80;
     (*arg1)->unk30->unk4E = 0x80;
-    (*arg1)->unk30->unk1C = k;
-    (*arg1)->unk30->unk20 = k;
+    (*arg1)->unk30->unk1C = 0.219999999f;
+    (*arg1)->unk30->unk20 = 0.219999999f;
     if (func_801302CC() == 0) {
         (*arg1)->unk30->unk18 = 0.219999999f;
     } else {

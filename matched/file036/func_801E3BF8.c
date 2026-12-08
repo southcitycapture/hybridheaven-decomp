@@ -2,7 +2,7 @@
 
 extern struct func_801E3FB4_Sub D_801DAB14;
 s32 func_801C0B8C(u64 time);
-extern void func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 s32 func_801E3BF8(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x2371E4B) != 0) {
         *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)&D_801DAB14 + 8) + 0x24) + 0x2C) + 4) = 47.0999985f;

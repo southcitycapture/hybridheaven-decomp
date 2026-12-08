@@ -2,8 +2,8 @@
 extern void func_800058DC(void *, void *);
 extern void func_800179B0(void *);
 extern void func_80133980(s32);
-extern void func_801C2F0C(s32, s16 *);
-extern s32 func_801C3044(void);
+extern s32 func_801C2F0C(u16, void *);
+extern s32 func_801C3044();
 typedef struct func_802439EC_Struct {
     u8 pad0[0x3C];
     s16 unk3C;

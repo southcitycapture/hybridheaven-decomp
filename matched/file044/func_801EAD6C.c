@@ -2,7 +2,7 @@
 
 extern u8 D_801DAB14[];
 extern void *func_801BF6B0();
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern void func_801D3750(s32);
 s32 func_801EAD6C(s32 arg0, s32 arg1) {
     if (((s32 *)func_801BF6B0(4))[3] >= 0x3A) {

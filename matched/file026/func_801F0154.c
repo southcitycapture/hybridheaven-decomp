@@ -1,5 +1,6 @@
 #include "context.h"
 
+extern s32 func_801D1AC0();
 s32 func_801F0154(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x02F1C8C0) != 0) {
         func_8038D2B0(0x629);

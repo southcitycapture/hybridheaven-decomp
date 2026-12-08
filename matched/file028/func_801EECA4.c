@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_801D1B10(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
+extern void func_801D1B10(s32, s32, s32, u8, u8, s32);
 
 #define FUNC_801EECA4_NEXT(p) (*(u8 **)((u8 *)(p) + 0x8))
 #define FUNC_801EECA4_P5() FUNC_801EECA4_NEXT(FUNC_801EECA4_NEXT(FUNC_801EECA4_NEXT(FUNC_801EECA4_NEXT(FUNC_801EECA4_NEXT(D_801DAB14)))))

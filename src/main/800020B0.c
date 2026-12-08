@@ -60,7 +60,6 @@ extern void func_800283B0(void *);
 extern void func_80028434(void *);
 extern u8 func_80151BC4(void);
 extern s32 func_80151BFC();
-extern void func_80151DA4(func_800021B4_Out *);
 extern void func_801521C8();
 extern func_800021B4_In D_8005CE50[];
 extern u8 D_8005CE68[];

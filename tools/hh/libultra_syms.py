@@ -27,9 +27,9 @@ for unit in sorted(LIB):
     with open(obj, "rb") as fh:
         e = ELFFile(fh); st = e.get_section_by_name(".symtab"); syms = list(st.iter_symbols())
         defined |= {s.name for s in syms if s["st_shndx"] != "SHN_UNDEF" and s.name}
-        text = e.get_section_by_name(".text").data()
-        rel = e.get_section_by_name(".rel.text")
-        if rel is None: continue
+        text, rel = e.get_section_by_name(".text"), e.get_section_by_name(".rel.text")
+        if text is None or rel is None: continue             # no relocated code (libm_vals.s is data only)
+        text = text.data()
         rs = sorted(((r["r_offset"], r["r_info_type"], syms[r["r_info_sym"]].name) for r in rel.iter_relocations()))
     word = lambda o, img=True: int.from_bytes((IMG[start + o:start + o + 4] if img else text[o:o + 4]), "big")
     vram = lambda o: int(cf, 16) + o

@@ -63,8 +63,8 @@ s32 func_801E1DC8(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 func_801CD044();
-extern void D_801CCF48(s32, s32);
+extern void func_801CD044(void);
+extern s32 D_801CCF48(s32, void *);
 extern s32 D_801DABB8;
 extern s32 D_801DABBC;
 
@@ -75,7 +75,7 @@ s32 func_801E1DD8(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_801CCE0C(s32);
+extern s32 func_801CCE0C(s32);
 extern void func_801CCE50(s32, s32, s32);
 extern void func_801CCE88(s32, s32, s32, s32);
 extern void func_801CCEC8(s32, s32, s32, s32);
@@ -162,7 +162,6 @@ typedef struct func_801E1F44_StructRoot {
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_8012CF8C(s32, s32, s32, s32);
 extern u8 D_801D96C8[];
 extern u8 D_801D9768[];
 extern u8 D_801D9FE8[];
@@ -437,7 +436,7 @@ s32 func_801E29A8(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_801BF628(s32 arg0, void *arg1);
+extern s32 func_801BF628(s32, void *);
 extern void func_8038D28C(s32 arg0);
 
 s32 func_801E2CF0(s32 arg0, s32 arg1) {

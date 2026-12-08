@@ -120,7 +120,7 @@ typedef struct func_80358C6C_StructOut {
     f32 unk8, unkC;
 } func_80358C6C_StructOut;
 extern void func_80223B2C(s32, func_80358C6C_StructOut *, func_80358C6C_Vec6, func_80358C6C_Vec6);
-extern void func_801CE1C8(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
+extern void *func_801CE1C8(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, f32, f32, f32, u8);
 extern f64 D_80389ED8;
 
 void func_80358C6C(func_80358C6C_Arg *arg0, s32 arg1) {

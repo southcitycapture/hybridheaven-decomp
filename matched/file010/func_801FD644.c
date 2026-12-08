@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern s32 func_801C80CC();
-extern void func_8037BB4C(s16, s32, s32, s16);
+extern s32 func_801C80CC(f32, f32, f32, f32);
+extern void func_8037BB4C(s16, f32, f32, s16);
 
-s32 func_801FD644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s16 arg4, s32 arg5, s32 arg6, s16 arg7) {
-    if (func_801C80CC(arg0, arg1) != 0) {
+s32 func_801FD644(f32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, f32 arg5, f32 arg6, s16 arg7) {
+    if (func_801C80CC(arg0, arg1, arg2, arg3) != 0) {
         func_8037BB4C(arg4, arg5, arg6, arg7);
         return 1;
     }

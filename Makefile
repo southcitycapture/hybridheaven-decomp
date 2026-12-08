@@ -40,8 +40,18 @@ BIN_O     := $(patsubst assets/%.bin,$(BUILD)/assets/%.o,$(BIN_IN))
 # make shift-boot (after make SHIFT=1): boot padded ROMs headless and compare screenshots with the matching ROM's
 # (tools/hh/shift_boot.py; ~30 min). The attract mode runs main, file008, file024, file025, file026 and file100.
 SHIFT_BOOT ?= main:0x40 file008:0x40 file024:0x10 file025:0x10 file026:0x10 file100:0x10
+# Then the gameplay suite (tools/hh/shift_play.py, scripts in tools/hh/play/, docs/SHIFTABLE.md section 11): new game
+# into the first stage and its pause menu, a creature battle, the cutscenes and room 64 by warp. Each padded ROM plays
+# the scripts that load one of its padded segments; every screenshot must equal the matching ROM's (frames the
+# matching ROM does not reproduce are skipped), the run must not hang, and the overlays must load in the same order
+# (~25 min). Default: every overlay the scripts run that passes alone, padded together, and the cutscene files.
+SHIFT_PLAY ?= main:0x40+file008:0x40+file009:0x10+file010:0x10+file011:0x10+file012:0x10+file013:0x100+file024:0x100+file025:0x10+file026:0x10+file054:0x10+file100:0x10 \
+	$(subst $(eval) ,+,$(foreach n,027 028 029 030 031 032 033 034 035,file$(n):0x10)) \
+	$(subst $(eval) ,+,$(foreach n,036 037 038 039 040 041 042 043 044 045,file$(n):0x100)) \
+	$(subst $(eval) ,+,$(foreach n,046 047 048 049 050 051 052 053,file$(n):0x10))
 shift-boot:
 	$(PYTHON) tools/hh/shift_boot.py -j 3 --frames 1200,1800,2400,3600,6000,7200 $(SHIFT_BOOT)
+	$(PYTHON) tools/hh/shift_play.py -j 3 $(SHIFT_PLAY)
 
 # make SHIFT=1 -> also the shiftable (non-matching) link in build/shift/ (docs/SHIFTABLE.md, tools/hh/shift_build.py):
 #                 no address assertions, per-overlay qualified names, anchored definitions. Unshifted, its image must be

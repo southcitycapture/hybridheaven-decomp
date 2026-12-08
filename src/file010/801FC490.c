@@ -259,16 +259,15 @@ void func_801FC830(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
 }
 #undef func_801FC830_Struct
 
-extern f32 func_8012FFDC(s32, s32, s32, s32, f32, f32);
+extern f32 func_8012FFDC(f32, f32, f32, f32, f32, f32);
 extern void func_800207A0(u16, s32);
 extern f64 D_80218F70;
-typedef struct func_801FC9C0_Struct { u8 pad[0x30]; s32 a; f32 b; f32 c; } func_801FC9C0_Struct;
+typedef struct func_801FC9C0_Struct { u8 pad[0x30]; f32 a; f32 b; f32 c; } func_801FC9C0_Struct;
 
 #define func_801FC9C0_Struct func_801FC9C0_Struct__func_801FC9C0
-typedef struct func_801FC9C0_Struct { u8 pad[0x30]; s32 a; f32 b; f32 c; } func_801FC9C0_Struct;
+typedef struct func_801FC9C0_Struct { u8 pad[0x30]; f32 a; f32 b; f32 c; } func_801FC9C0_Struct;
 
-void func_801FC9C0(s32 arg0, s32 arg1, s32 arg2, f32 arg3, u16 arg4) {
-    s32 *q = &arg2;
+void func_801FC9C0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     func_801FC9C0_Struct *p = (func_801FC9C0_Struct *)D_801BBCD8->unk2C;
     f32 r;
     s32 t;
@@ -285,7 +284,7 @@ extern f64 D_80218F78;
 
 typedef struct func_801FCA4C_Struct {
     u8 pad[0x30];
-    s32 a;
+    f32 a;
     f32 b;
     f32 c;
 } func_801FCA4C_Struct;
@@ -293,19 +292,19 @@ typedef struct func_801FCA4C_Struct {
 #define func_801FCA4C_Struct func_801FCA4C_Struct__func_801FCA4C
 typedef struct func_801FCA4C_Struct {
     u8 pad[0x30];
-    s32 a;
+    f32 a;
     f32 b;
     f32 c;
 } func_801FCA4C_Struct;
 
-void func_801FCA4C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, u16 arg4) {
+void func_801FCA4C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     func_801FCA4C_Struct *pos;
     f32 dist;
     s32 value;
     s32 temp;
 
     pos = (func_801FCA4C_Struct *) D_801BBCD8->unk2C;
-    dist = func_8012FFDC(arg0, arg1, *(s32 *)&arg2, pos->a, pos->b, pos->c);
+    dist = func_8012FFDC(arg0, arg1, arg2, pos->a, pos->b, pos->c);
     temp = -((f32) ((255.0) / arg3) * dist);
     value = temp;
     if (temp < -255) {

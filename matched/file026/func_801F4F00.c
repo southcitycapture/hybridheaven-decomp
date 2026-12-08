@@ -3,7 +3,7 @@ extern f32 D_801FB870;
 f32 func_80029280(f32);
 f32 func_80032720(f32);
 s32 func_801C0B8C(u64 time);
-void func_801CCE0C(s32);
+extern s32 func_801CCE0C(s32);
 extern void func_801CCE50(s32, s32, s32);
 extern void func_801CCE88(s32, s32, s32, s32);
 extern void func_801CCEC8(s32, s32, s32, s32);

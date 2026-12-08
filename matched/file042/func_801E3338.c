@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f12);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 typedef struct func_801E3338_StructFl {
     u8 pad0[0x4];

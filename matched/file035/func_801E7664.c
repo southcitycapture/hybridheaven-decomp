@@ -4,7 +4,7 @@
 #define FN_CHAIN5(p) FN_GET(FN_GET(FN_GET(FN_GET(FN_GET(p, 8), 8), 8), 8), 8)
 #define FN_OBJ(v) FN_GET(FN_GET(FN_CHAIN5(*(v)), 0x24), 0x2C)
 
-void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern s32 D_801E87B0;
 extern f32 D_801E8D54;
 extern u8 func_801DAAF0[];

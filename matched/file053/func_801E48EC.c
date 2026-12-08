@@ -28,7 +28,7 @@ extern struct func_801E5188_Struct0 *D_801DAB14;
 s32 func_801C1088(s32 a0, s32 a1, s32 a2);
 void func_801C10D8(s32 a0, s32 a1);
 s32 func_801C1134(s32 a0, s32 a1);
-extern void func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 extern s32 func_801CE2D0();
 struct func_801E48EC_StructC { u8 pad[4]; f32 f4; f32 f8; f32 fC; };
 struct func_801E48EC_StructB { u8 pad[0x2C]; struct func_801E48EC_StructC *p2C; };

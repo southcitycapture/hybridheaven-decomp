@@ -15,7 +15,7 @@ struct func_80240E30_Struct {
 extern struct func_80240E30_Struct D_801BBBF0;
 extern u8 D_80245DFC[];
 extern void func_80240E94(u64 arg0);
-void func_80203830(s32 arg0, void *arg1);
+extern s32 func_80203830(void *, s32);
 
 void func_80240E30(s32 arg0, s32 arg1) {
     if (D_801BBBF0.unk196 == 1) {

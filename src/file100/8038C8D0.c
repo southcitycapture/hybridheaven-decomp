@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern void func_801BF6C4(s32 a0);
+extern s32 func_801BF6C4(s32);
 extern s32 func_8038C9FC(s32 arg0, s32 arg1);
 extern s32 D_8038DB6C;
 extern s32 D_8038DB70;
@@ -16,7 +16,7 @@ void func_8038C8D0(void) {
 
 
 extern s32 func_801BF968(void);
-extern void func_801BF850(void *a0, s32 a1, void *a2);
+extern s32 func_801BF850(void (**)(), s32, void *);
 extern s32 func_8038CA0C(void);
 extern u8 D_8038DB60[];
 extern u8 D_8038E100[];
@@ -42,7 +42,7 @@ s32 func_8038C974(void) {
 }
 
 
-extern void func_801C276C(void);
+extern void func_801C276C();
 extern void func_8001E978(s32, u8, u8, u8, s32, s32, s32, s32);
 
 void func_8038C97C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u16 arg4, u16 arg5, u8 arg6) {

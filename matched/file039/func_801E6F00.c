@@ -1,5 +1,7 @@
 #include "context.h"
 
+extern s32 func_801D5194(void);
+extern s32 func_801D51A4(void);
 s32 func_801E6F00(s32 arg0, s32 arg1) {
     if (D_801EA7AC == 0) {
         goto case0;

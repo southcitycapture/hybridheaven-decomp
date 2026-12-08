@@ -57,7 +57,6 @@ struct func_800078AC_Struct {
     u16 unk98;
 };
 
-extern s32 func_80001060(s32, s32, s32, void *);
 extern struct func_800078AC_Struct D_800892B0;
 
 void func_800078AC(s32 arg0, s32 arg1)

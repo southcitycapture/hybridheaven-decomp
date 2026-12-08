@@ -1,5 +1,5 @@
 #include "context.h"
-s32 func_801C1000(s32 a, s32 b);
+extern void func_801C1000(s32, s32);
 void func_801CCEC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 

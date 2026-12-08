@@ -11,8 +11,8 @@ struct func_80241574_Struct {
     u8 tail[0x10];
 };
 extern void func_800058DC(void *, void *);
-extern void func_801C2F0C(s32, void *);
-extern s32 func_801C3044(void);
+extern s32 func_801C2F0C(u16, void *);
+extern s32 func_801C3044();
 extern void func_802415DC();
 
 void func_80241574(s32 arg0, s32 arg1) {

@@ -225,7 +225,7 @@ def chain_script(text):
     return re.sub(r'^    (\w+)_VRAM_END = \.;\n', cap, text, flags=re.M)
 
 
-def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True):
+def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True, indexed=()):
     """post-link fixups (shift_fixup.py): literal label addresses in data, the RAM table, the entry code's bss size"""
     S = {}
     for n, v, x, info in E.sym:
@@ -272,6 +272,33 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
     fx.append(dict(place="entry_TEXT_START + 0x4", kind="hi", value="main_BSS_SIZE", why="entry bss size"))
     fx.append(dict(place="entry_TEXT_START + 0xC", kind="lo", value="main_BSS_SIZE", why="entry bss size"))
     stats["entry"] += 2
+    # tables indexed by something that decides which overlay is in RAM (overlay_graph.json "indexed"): file008's
+    # D_80175490[room] points into the stage overlay func_801251BC loads for that room. Each word goes to the one
+    # overlay of its index's set that maps it, relocated or not (a relocation there binds by name, to any definer).
+    for tab, count, owners, place_seg in indexed:
+        if tab not in S: continue
+        for k in range(count):
+            a = S[tab] + 4 * k; w = word_at(E, a, seg=place_seg)
+            if w is None or not lo_all <= w <= hi_all: continue
+            hit = L.maps(w)
+            if len(hit) < 2: continue
+            own = owners(k)
+            if own == "data":
+                # a table of pointers to data: the one overlay that has initialised data there (not text; bss only
+                # if none has data: file008's D_801760C0 rows 42 and 45 are file009's descriptors at D_801E0B78, in
+                # RAM that is file025's bss during a cutscene)
+                dat = [T for T in hit if S.get(T + "_TEXT_START") is not None and not S[T + "_TEXT_START"] <= w < S[T + "_TEXT_END"]]
+                ini = {T for T in dat if not S.get(T + "_BSS_START", hi_all + 1) <= w}
+                own = ini or set(dat)
+                if len(own) > 1:
+                    # several overlays have data there: the one with an object descriptor there ({0, 0x80000000,
+                    # ...}: file054's D_802467C0, row 164, for room 64)
+                    own = {T for T in own if word_at(E, w + 4, seg=T) == 0x80000000 and word_at(E, w, seg=T) == 0} or own
+            o = [T for T in hit if T in own]
+            pl, tg = at(place_seg, a), (at(o[0], w) if len(o) == 1 else None)
+            if pl is None or tg is None: stats["indexed table: no owner"] += 1; continue
+            fx.append(dict(place=pl, kind="word", value=tg, why="table (%s index %d) %s->%s" % (tab, k, place_seg, o[0])))
+            taken.add(a); stats["table (index) word"] += 1
     # stale words: a data/rodata word with no relocation whose value is a label address with one owner
     rplace = collections.defaultdict(set)
     for sec, place, typ, si in E.relocs(): rplace[sec].add(place)
@@ -352,7 +379,47 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
             pl, tg = at(seg, p), at(o, v)
             if pl is None or tg is None: stats["no anchor"] += 1; continue
             fx.append(dict(place=pl, kind="word", value=tg, why="%s %s->%s" % (why, seg, o))); stats[why + " word"] += 1
+    # relocated words bound to no owner (unresolved__NAME: several overlays define NAME, none is known to be in RAM
+    # with the referrer) in a table whose row neighbours all point into one of them: file008's D_80182268 lists
+    # file009 functions, and func_801D758C is also a file025 name
+    for sec, place, typ, si in E.relocs():
+        if typ != 2 or sec not in sec_seg or not E.sym[si][0].startswith("unresolved__") or place in taken: continue
+        if any(tab in S and S[tab] <= place < S[tab] + 4 * count for tab, count, _, _ in indexed): continue
+        seg = sec_seg[sec]; s0 = E.sec[sec]
+        t0, t1 = S.get(seg + "_TEXT_START"), S.get(seg + "_TEXT_END")
+        if t0 is None or t0 <= place < t1: continue
+        v = struct.unpack_from(">I", E.d, s0["off"] + place - s0["addr"])[0]
+        hit = L.maps(v)
+        nb = {rseg[(sec, q)] for q in range(place - 8, place + 12, 4) if (sec, q) in rseg and rseg[(sec, q)] in hit}
+        if len(nb) != 1: stats["unresolved word: no neighbour owner"] += 1; continue
+        o = nb.pop(); pl, tg = at(seg, place), at(o, v)
+        if pl is None or tg is None: stats["no anchor"] += 1; continue
+        fx.append(dict(place=pl, kind="word", value=tg, why="unresolved (row neighbours) %s->%s" % (seg, o)))
+        taken.add(place); stats["unresolved (row neighbours) word"] += 1
     return fx, dict(stats)
+
+
+def word_at(E, a, size=4, seg=None):
+    """the big-endian word (or halfword) the ELF has at address a in segment seg (overlays share addresses), or in
+    the first loaded section that has it; None if none has it"""
+    for sec in E.sec:
+        if sec["type"] == 1 and re.fullmatch(r"\.(%s)" % (seg or r"main|file\d{3}"), sec["name"]) and sec["addr"] <= a and a + size <= sec["addr"] + sec["size"]:
+            return struct.unpack_from(">I" if size == 4 else ">H", E.d, sec["off"] + a - sec["addr"])[0]
+    return None
+
+
+def room_overlays(E, S, room):
+    """the code overlays file008's func_801251BC loads for room (D_801BBBF4): by the room's type D_80175940[room]"""
+    t = word_at(E, S["D_80175940"] + 2 * room, 2, seg="file008")
+    if t in (1, 2, 3, 7, 8): return {"file009", "file010"}
+    if t in (9, 16, 17): return {"file024"} | ({"file056"} if t == 17 else set())
+    if t in (5, 6, 10, 11, 15):
+        return {"file009", "file010", "file011"} | ({"file012"} if room // 10 in (14, 15, 16, 17, 18, 21) else set()) \
+            | ({"file056"} if t in (5, 10, 11, 15) else set())
+    if 100 <= t <= 127: return {"file025", "file%03d" % (t - 74), "file100"}
+    if t == 200: return {"file009", "file010", "file011", "file054"}
+    return {"file009", "file010", "file011"} | ({"file%03d" % (13 + room // 10)} if room // 10 <= 10 else set()) \
+        | ({"file056"} if t == 4 else set())
 
 
 class Graph:
@@ -609,7 +676,16 @@ def generate(qualify=True, anchor=True, verbose=True, graph="tools/hh/overlay_gr
         # from the final inputs: every qualified copy is a label there, and relocations bind as they will
         r = ld(OUT + "/hybridheaven.ld", [OUT + "/syms.ld"], OUT + "/relocs.elf", muldefs="-z" in args, emit_relocs=True)
         if r.returncode: raise SystemExit("shiftable link fails:\n" + r.stderr[-3000:])
-        fx, fstats = make_fixups(Elf(OUT + "/relocs.elf"), L, segs, choose if qualify else None, co_ok=co)
+        RE = Elf(OUT + "/relocs.elf")
+        RS = {n: v for n, v, x, info in RE.sym if n and x != 0}
+        idx = []
+        for t in (json.load(open(graph)).get("indexed", []) if graph and os.path.exists(graph) else []):
+            if t["index"] == "room": own = lambda k, E=RE, S=RS: room_overlays(E, S, k)
+            elif t["index"] == "cutscene": own = lambda k: {"file%03d" % (26 + k)}
+            elif t["index"] == "data": own = lambda k: "data"
+            else: raise SystemExit("overlay_graph.json: unknown index %s" % t["index"])
+            idx.append((t["table"], t["count"], own, t["segment"]))
+        fx, fstats = make_fixups(RE, L, segs, choose if qualify else None, co_ok=co, indexed=idx)
         os.remove(OUT + "/relocs.elf")
     json.dump(fx, open(OUT + "/fixups.json", "w"), indent=0)
     rep = dict(objects_renamed=len(renames), renames=sum(len(m) for m in renames.values()),

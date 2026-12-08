@@ -2,7 +2,7 @@
 extern void func_800058DC(s32, void (*)());
 extern void func_80020718(s32);
 extern s32 func_80133A24(s32);
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_8024CEA0();
 
 

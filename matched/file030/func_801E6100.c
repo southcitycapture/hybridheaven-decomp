@@ -2,6 +2,7 @@
 
 extern s32 D_801EB9A4;
 
+extern s32 func_801CEDD4(void);
 s32 func_801E6100(s32 arg0, s32 arg1) {
     if (D_801EB9A4 == 0) {
         goto case0;

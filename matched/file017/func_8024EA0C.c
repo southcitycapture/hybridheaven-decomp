@@ -4,8 +4,8 @@ extern void func_800058DC(void *arg0, void *arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801C2F0C(s32, s32);
-extern void func_801C42DC(s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
+extern s32 func_801C2F0C(u16, void *);
+extern s32 func_801C42DC(s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
 typedef struct func_8024D030_Inner {
     u8 pad0[4];
     f32 unk4;
@@ -141,7 +141,7 @@ typedef struct func_8024EA0C_StructEntity {
     u8 pad28[0x4C];
     s32 unk74;
 } func_8024EA0C_StructEntity;
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern func_8024EA0C_StructEntity *func_801505AC(s32);
 extern s32 func_80126880(u16);
 extern const u8 D_8025D1BC[];

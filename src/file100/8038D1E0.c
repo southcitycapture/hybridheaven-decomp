@@ -2,7 +2,7 @@
 
 #define func_8038D7D4 func_8038D7D4__func_8038D1E0
 
-extern void func_801BF6C4(s32 a0);
+extern s32 func_801BF6C4(s32);
 extern s32 func_8038D7D4(s32 arg0, s32 arg1);
 extern s32 D_8038E150;
 extern s32 D_8038DBFC;
@@ -19,7 +19,7 @@ void func_8038D1E0(void) {
 #define func_8038D7E4 func_8038D7E4__func_8038D224
 
 extern s32 func_801BF968(void);
-extern void func_801BF850(void *a0, s32 a1, void *a2);
+extern s32 func_801BF850(void (**)(), s32, void *);
 extern s32 func_8038D7E4(void);
 extern u8 D_8038DBF0[];
 extern u8 D_8038E190[];

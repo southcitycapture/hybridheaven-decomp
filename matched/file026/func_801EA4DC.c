@@ -2,8 +2,8 @@
 
 f32 func_80029280(f32);
 f32 func_80032720(f32);
-void func_801BF628(s32, s32 *);
-void func_801CCE0C(s32);
+extern s32 func_801BF628(s32, void *);
+extern s32 func_801CCE0C(s32);
 void func_801CCE50(s32, s32, s32);
 void func_801CCE88(s32, s32, s32, s32);
 void func_801CCEC8(s32, s32, s32, s32);

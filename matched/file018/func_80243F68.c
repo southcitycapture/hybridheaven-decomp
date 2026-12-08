@@ -29,7 +29,7 @@ struct func_80243F68_Ent {
     u8 *unk2C;
 };
 extern f32 func_8002FC20(f32);
-extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s16, s16);
 extern u16 D_801BBC20;
 extern u8 D_801BC3D8[];
 extern const u8 D_8025BECC[];
@@ -49,7 +49,6 @@ void func_80243F68(struct func_80243F68_Obj *arg0, s32 arg1)
     f32 sp64;
     s32 i;
     extern f32 func_8002FC20(f32);
-    extern void func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 #define v ((struct func_80243F68_Leaf *)i)
 
     s0 = arg0->unk5C;

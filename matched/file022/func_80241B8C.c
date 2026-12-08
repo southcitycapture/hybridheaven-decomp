@@ -31,7 +31,7 @@ extern u8 D_8024FDC0[];
 extern f32 D_80252568;
 
 extern void func_800058DC(s32 arg0, void *arg1);
-extern void func_80203830(s32 arg0, u8 *arg1);
+extern s32 func_80203830(void *, s32);
 void func_80241B8C(s32 arg0, s32 arg1) {
     func_80240B0C_StructVec *v;
     func_80241B8C_StructRet *r;

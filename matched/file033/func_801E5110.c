@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_801C0D04(s32, s32);
-void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern u8 *D_801DAB14;
 
 #define FIELD_P(p, off) (*(u8**)((u8*)(p) + (off)))

@@ -1,10 +1,10 @@
 #include "common.h"
 extern s32 D_801F34DC;
-void func_801CC470(s32, s32, s32, s32, f32);
-extern void func_801CC4D8(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 extern s32 func_801D5194();
 s32 func_801D51A4(void);
-s32 func_801D51F0(s32 arg0);
+extern void func_801D51F0(s32);
 
 
 s32 func_801EC85C(s32 arg0, s32 arg1) {

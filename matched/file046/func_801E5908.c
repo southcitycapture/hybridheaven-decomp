@@ -24,7 +24,7 @@ struct func_801E5908_StructA {
     struct func_801E5908_StructB *unk8;
 };
 
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern void func_8038D28C(s32 arg0);
 extern struct func_801E5908_StructA *D_801DAB14;
 

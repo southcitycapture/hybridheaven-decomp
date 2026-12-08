@@ -4,7 +4,7 @@
 extern s32 D_8025DE10;
 extern void func_800058DC();
 extern s32 func_8012C6B4(s32);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_801C4058(void *, s32, s32, s32);
 extern void func_80253A80();
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
@@ -16,7 +16,7 @@ typedef struct func_80252C14_Struct {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_801270C0(s32);
-extern void func_801FA2E0();
+extern s32 func_801FA2E0(void);
 extern void func_80252DBC();
 extern f64 D_8025D808;
 extern f64 D_8025D810;

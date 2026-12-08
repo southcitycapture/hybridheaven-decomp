@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_801C18CC(s32 a0, void *a1);
+extern s32 func_801C18CC(s32, void *);
 
 typedef struct func_801E94F0_Struct {
     s32 unk0;

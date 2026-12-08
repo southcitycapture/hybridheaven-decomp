@@ -25,7 +25,7 @@ struct func_801E5188_Struct0 {
     struct func_801E5188_Struct1 *unk8;
 };
 extern struct func_801E5188_Struct0 *D_801DAB14;
-extern void func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 s32 func_801E5188(s32 arg0, s32 arg1) {
     struct func_801E5188_Struct3 *temp_v0;
 

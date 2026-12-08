@@ -6,7 +6,7 @@ typedef struct func_80240EF8_Struct {
     f32 c;
     s16 d;
 } func_80240EF8_Struct;
-extern void func_801C2F0C(s32 arg0, struct func_80240EF8_Struct *arg1);
+extern s32 func_801C2F0C(u16, void *);
 void func_802414B8(void *arg0, s32 arg1);
 extern s32 func_801C2FF8();
 

@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 D_801DAB14[];
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 typedef struct func_801E7E9C_StructE {
     u8 pad0[4];
     f32 unk4;

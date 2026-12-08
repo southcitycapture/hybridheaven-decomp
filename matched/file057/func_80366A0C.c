@@ -19,7 +19,7 @@ typedef struct func_80366A0C_G {
     u8 unk1031;
 } func_80366A0C_G;
 
-extern void func_802233B0();
+extern s32 func_802233B0();
 extern void func_80222450();
 
 void func_80366A0C(func_803667C4_StructArg *arg0, s32 arg1) {

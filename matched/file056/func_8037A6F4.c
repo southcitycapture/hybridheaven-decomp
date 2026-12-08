@@ -25,7 +25,7 @@ typedef struct func_8037A320_StructE {
 } func_8037A320_StructE;
 extern void func_8013A28C(s32, func_8037A320_StructE);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
-extern void func_801DFAA4(void *, s32);
+extern s32 func_801DFAA4(void *, u8);
 typedef struct func_8037A320_StructP {
     u8 pad[0x1C];
     func_8037A320_StructE e;

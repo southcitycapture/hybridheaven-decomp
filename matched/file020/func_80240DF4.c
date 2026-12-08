@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_801C2F0C(s32 arg0, struct func_80240EF8_Struct *arg1);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_800058DC(void *arg0, void *arg1);
 
 struct func_80240DF4_Struct {
@@ -18,6 +18,7 @@ extern f32 D_80246A58;
 extern f32 D_80246A5C;
 extern void func_80240E8C(void *arg0, s32 arg1);
 
+extern s32 func_801C2FF8(void);
 void func_80240DF4(void *arg0, void *arg1) {
     struct func_80240DF4_Struct buf;
 

@@ -20,7 +20,7 @@ typedef struct func_801E74DC_Sub {
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
 extern void func_801BF1A0(s32);
-extern void func_801C4A5C(void *, s32, s32);
+extern void func_801C4A5C();
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801C7B18();
 void func_801E4F60(u16 arg0);

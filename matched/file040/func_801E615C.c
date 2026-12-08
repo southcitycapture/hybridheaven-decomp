@@ -2,7 +2,7 @@
 extern s32 D_801E83B4;
 extern s32 func_801C0B8C(u64 time);
 extern s32 func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
-extern void func_801CC4D8(s32 a, s32 b, s32 c, s32 d, f32 scale);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 extern s32 func_801CE274();
 extern s32 func_801CE284(void);
 

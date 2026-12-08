@@ -21,7 +21,7 @@ struct func_801E5E74_N {
     struct func_801E5E74_P *unk24;
 };
 
-extern s32 func_801CF514(s32, s32, s32, s32, s32, s32);
+extern void func_801CF514(s32, s32, s32, u8, u8, s32);
 extern u8 func_801DAAF0[];
 
 s32 func_801E5E74(s32 arg0, s32 arg1)

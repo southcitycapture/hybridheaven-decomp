@@ -12,7 +12,7 @@ extern s32 D_801BBCCC;
 extern func_801DB6B8_StructA D_801BC03C;
 extern func_801DB6B8_StructA D_801BC3D8;
 
-void func_801DB6B8(s32 arg0, s32 arg1, u8 arg2) {
+s32 func_801DB6B8(s32 arg0, s32 arg1, u8 arg2) {
     func_801DB6B8_StructA *var_v0;
     s32 var_a3;
     f64 var_dbl;
@@ -34,5 +34,5 @@ void func_801DB6B8(s32 arg0, s32 arg1, u8 arg2) {
     } else {
         var_a3 = 0;
     }
-    func_801DB480(arg0, arg1, var_fv0, var_a3);
+    return func_801DB480(arg0, arg1, var_fv0, var_a3);
 }

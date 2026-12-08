@@ -3,7 +3,7 @@ extern void func_800058DC(void *, void *);
 
 extern s32 func_801C2FF8(void);
 struct func_8024BF80_Struct;
-extern void func_801C2F0C(s32, struct func_8024BF80_Struct *);
+extern s32 func_801C2F0C(u16, void *);
 void func_8024BF80(s32 arg0, s32 arg1);
 extern f32 D_80259710;
 extern f32 D_80259714;

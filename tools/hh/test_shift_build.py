@@ -171,6 +171,41 @@ class Built(unittest.TestCase):
         names = re.findall(r'^"?([.\w]+)"? = ', syms, re.M)
         self.assertEqual(len(names), len(set(names)))                         # one definition per name
 
+    def test_room_overlays(self):
+        elf = os.path.join(self.d, "hybridheaven.elf")
+        if not os.path.exists(elf): self.skipTest("no shiftable link")
+        E = SB.Elf(elf); S = {n: v for n, v, x, i in E.sym if n and x != 0}
+        self.assertEqual(SB.room_overlays(E, S, 0), {"file009", "file010", "file011", "file013", "file056"})
+        self.assertEqual(SB.room_overlays(E, S, 64), {"file009", "file010", "file011", "file054"})
+        self.assertEqual(SB.room_overlays(E, S, 140), {"file009", "file010", "file011", "file012", "file056"})
+        self.assertEqual(SB.room_overlays(E, S, 261), {"file025", "file027", "file100"})
+        self.assertEqual(SB.room_overlays(E, S, 115), {"file024"})              # the title
+        # file025's cutscene tables share their addresses with other overlays: read them from file025 itself
+        # (D_801D8C00[10] points into cutscene 10, file036)
+        self.assertEqual(SB.word_at(E, S["D_801D8C00"] + 40, seg="file025"), 0x801E4C38)
+
+    def test_indexed_fixups(self):
+        fj = os.path.join(self.d, "fixups.json")
+        if not os.path.exists(fj): self.skipTest("no shiftable link")
+        why = {f["why"] for f in json.load(open(fj))}
+        self.assertIn("table (D_801D8C00 index 10) file025->file036", why)       # cutscene k is file026 + k
+        self.assertIn("table (D_801760C0 index 164) file008->file054", why)      # a descriptor: room 64's objects
+        self.assertIn("table (D_801760C0 index 6) file008->file024", why)        # data, not file009's function
+        self.assertIn("table (D_80175490 index 0) file008->file013", why)        # room 0's script
+
+    def test_play_expand(self):
+        import shift_play
+        S = {"D_801BBBF0": 0x801BBBF0, "D_X": 0x80001000}
+        t = shift_play.expand("# c\nnondet 20,30\nevery 10 30 10 A for 6\nwarp 50 0x104\npeek 5 @D_X+0x10 2\nend 60\n", S)
+        L = t.split("\n")
+        self.assertEqual(L[:2], ["10 A for 6", "20 A for 6"])
+        self.assertIn("poke 50 50 801BBBF4 260 2", L)                         # room
+        self.assertIn("poke 50 50 801BBD6C 1 1", L)                           # action 1
+        self.assertIn("poke 50 50 801BBD6F 0 1", L)                           # full stage load
+        self.assertIn("peek 5 80001010 2", L)
+        self.assertEqual(L[-2], "end 60")
+        self.assertFalse([l for l in L if l.startswith("nondet")])           # for shift_play only, not hhplay
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1367,7 +1367,6 @@ extern void func_801CE898();
 #define func_801CE7A8_StructC func_801CE7A8_StructC__func_801CE7A8_53dc394b
 #define func_801CE7A8_StructD func_801CE7A8_StructD__func_801CE7A8_53dc394b
 #define func_801CE898 func_801CE898__func_801CE7A8_53dc394b
-extern void func_8012D7A8(void);
 
 typedef struct func_801CE7A8_StructB {
     u8 pad0[0x30];
@@ -5744,7 +5743,6 @@ typedef struct func_801D337C_StructD {
     func_801D337C_StructE *unk30;
 } func_801D337C_StructD;
 
-extern void D_801D3060(f32 *, void *, void *);
 
 #undef D_801D3060
 #undef func_80006214
@@ -5968,7 +5966,6 @@ typedef struct func_801D35BC_StructObj {
     u8 pad23[0xD];
     func_801D35BC_StructPos *unk30;
 } func_801D35BC_StructObj;
-extern void func_801D3060(f32 *, void *, struct func_801D35BC_StructObj **);
 
 
 typedef struct func_801D36C0_StructInner {

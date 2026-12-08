@@ -2,7 +2,7 @@
 extern void func_800058DC();
 extern void func_80020718(s32);
 extern s32 func_80133A24(s32);
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 typedef struct func_8024F4F0_Inner {
     u8 pad0[4];
     f32 unk4;

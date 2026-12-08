@@ -18,7 +18,7 @@ struct func_80240B24_Local {
     s32 unk1C;
 };
 extern s32 func_801C3044();
-extern void func_801C2F0C(s32 arg0, s16 *arg1);
+extern s32 func_801C2F0C(u16, void *);
 extern u8 D_801BBFAC[];
 extern void func_80240BA0();
 

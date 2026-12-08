@@ -162,13 +162,13 @@ extern s32 D_801E6B4C;
 extern s32 D_801E6C34;
 extern s32 D_8038C17C(f32, f32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 D_8038D8CC;
-extern s32 func_801C0D04(s32, s32);
+extern void func_801C0D04(s32, s32);
 extern s32 func_801C0DE4(s32, s32, s32);
 extern s32 func_801C1974();
 extern s32 func_801C1B1C(void);
 extern s32 func_801CC470(s32, s32, s32, s32, f32);
 extern s32 func_801CC4D8(s32, s32, s32, s32, f32);
-extern s32 func_801CD044();
+extern void func_801CD044(void);
 extern s32 func_801CE274(void);
 extern s32 func_801CE284(void);
 extern s32 func_801CEDD4();
@@ -197,7 +197,7 @@ extern u8 D_8038DD90[];
 extern u8 D_8038DDA8[];
 extern u8 D_8038DDC0[];
 extern u8 func_801DAC30[];
-extern void D_801CCF48(s32, s32);
+extern s32 D_801CCF48(s32, void *);
 extern void D_8038BA70(void);
 extern void D_8038BD88(f32, f32, s32);
 extern void D_8038C158(void);
@@ -205,12 +205,12 @@ extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_801BF628(s32 arg0, s32 *arg1);
+extern s32 func_801BF628(s32, void *);
 extern void func_801C0EB0(s32, s32);
-extern void func_801C18CC(s32, void *);
-extern void func_801CC318();
-extern void func_801CC458(s32, void *);
-extern void func_801CC4C0(s32, void *);
+extern s32 func_801C18CC(s32, void *);
+extern s32 func_801CC318(void);
+extern s32 func_801CC458(s32, s32);
+extern s32 func_801CC4C0(s32, s32);
 extern void func_801CC530(void);
 extern void func_801E2FA0(void);
 extern void func_8038BD50(f32, f32, s32);
@@ -618,7 +618,7 @@ void func_801E2FA0(void)
 }
 
 
-extern void func_801CCE0C(s32 a0);
+extern s32 func_801CCE0C(s32);
 extern void func_801CCE50(s32 a0, s32 a1, s32 a2);
 extern void func_801CCE88(s32 a0, s32 a1, s32 a2, s32 a3);
 
@@ -2131,7 +2131,7 @@ s32 func_801E5C80(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801D51F0(s32 a);
+extern void func_801D51F0(s32);
 
 s32 func_801E5CD4(s32 arg0, s32 arg1) {
     func_801CC4D8(2, 0x03480067, 0, 0, 3.0f);

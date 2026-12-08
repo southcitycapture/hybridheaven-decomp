@@ -31,7 +31,7 @@ typedef struct func_801E9614_StructR { u8 pad[8]; func_801E9614_StructC *unk8; }
 #define ROOT (*(func_801E9614_StructR **)D_801DAB14)
 extern void func_801C1000(s32 arg0, s32 arg1);
 extern void func_801C80C8(f32, f32, f32, f32, f32, f32, f32, s32);
-extern void func_801C815C(f32, f32, f32, f32, f32, f32, f32, s32);
+extern s32 func_801C815C(f32, f32, f32, f32, f32, f32, f32, u16);
 
 
 struct func_801E7420_StructB

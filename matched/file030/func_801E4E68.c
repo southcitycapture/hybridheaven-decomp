@@ -3,7 +3,7 @@
 extern struct func_801E5060_StructC *D_8038D8D0;
 extern f64 func_80034C24();
 extern s32 func_801C0DE4(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_801C0EB0(s32 arg0, s32 arg1);
+extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32 arg0, s32 arg1);
 struct func_801E4E68_StructC {
     u8 pad[0x8];

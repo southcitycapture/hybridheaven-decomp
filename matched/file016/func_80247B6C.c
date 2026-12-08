@@ -89,7 +89,7 @@ typedef struct func_80247B6C_StructOwner {
 #define FILEPATH "/hdisk1/u/nu64/rz011_usa/main/game/source/a04_s04elevatordemo.c"
 extern f32 func_8002FC20(f32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801FA2E0(void);
+extern s32 func_801FA2E0(void);
 extern void func_801FBB20(void);
 extern void func_801FBB30(void);
 extern void func_80249284(void);

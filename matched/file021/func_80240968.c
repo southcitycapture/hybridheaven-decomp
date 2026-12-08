@@ -4,7 +4,7 @@ extern s32 D_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f
 extern struct func_80240E30_Struct D_801BBBF0;
 extern u8 D_80256EB8[];
 extern void func_800058DC(void *, void *);
-extern void func_801C2F0C(s32 arg0, s16 *arg1);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_801C3B10();
 extern void func_801C3B2C();
 struct func_80240968_Local {

@@ -27,7 +27,7 @@ struct func_801C3A1C_Obj {
 };
 
 extern void func_8012AAE8(void *a0, s32 a1, s32 a2, s32 a3, f32 f);
-extern s32 func_8012A7F4(void *a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_8012A7F4();
 extern struct func_801C3174_Global D_80388500;
 
 void func_801C3A1C(void *arg0, s32 arg1) {

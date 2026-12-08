@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_801BF850(void *arg0, s32 arg1, void *arg2);
+extern s32 func_801BF850(void (**)(), s32, void *);
 extern u8 D_8038D810[];
 extern u8 D_8038DD80[];
 extern s32 D_8038D850;

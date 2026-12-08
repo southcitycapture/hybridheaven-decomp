@@ -3,6 +3,7 @@ extern s32 D_80208E24;
 s32 func_801CC470(s32, s32, s32, s32, f32);
 extern u8 func_801DAAF0[];
 
+extern s32 func_801D2C10(void);
 s32 func_801E4598(s32 arg0, s32 arg1) {
     if (D_80208E24 == 0) {
         goto case0;

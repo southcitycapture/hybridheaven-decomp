@@ -315,7 +315,7 @@ struct func_8024A434_StructBBF0 {
     struct func_8024A434_Sub *unkDC;
 };
 extern struct func_8024A434_StructBBF0 D_801BBBF0;
-extern void func_801C2F0C(s32 arg0, void *arg1);
+extern s32 func_801C2F0C(u16, void *);
 struct func_802486B4_Arg {
     u8 pad[0x2C];
     s32 unk2C;
@@ -515,8 +515,8 @@ extern void func_80005700(void *);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4(s32);
 extern void func_80133980(s32);
-extern s32 func_801C3044(void);
-extern void func_801DFAA4(void *, s32);
+extern s32 func_801C3044();
+extern s32 func_801DFAA4(void *, u8);
 typedef struct func_80248F7C_A0 {
     u8 pad0[0x3C];
     u16 unk3C;

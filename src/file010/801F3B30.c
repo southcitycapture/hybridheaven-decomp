@@ -2611,7 +2611,7 @@ struct func_801F5BAC_Mid { u8 pad0[0x2C]; struct func_801F5BAC_Node *unk2C; };
 struct func_801F5BAC_In { u8 pad0[0x24]; struct func_801F5BAC_Mid *unk24; };
 struct func_801F5BAC_Struct { u8 pad0[0xC]; struct func_801F5BAC_In *unkC; u8 pad1[0x3C - 0x10]; u16 unk3C; };
 void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1);
-extern void func_801FCA4C(s32, s32, f32, f32, u16);
+extern void func_801FCA4C(f32, f32, f32, f32, u16);
 extern void func_801FCAE0(f32, f32, f32, s32);
 
 
@@ -2645,7 +2645,7 @@ struct func_801F5BAC_Mid { u8 pad0[0x2C]; struct func_801F5BAC_Node *unk2C; };
 struct func_801F5BAC_In { u8 pad0[0x24]; struct func_801F5BAC_Mid *unk24; };
 struct func_801F5BAC_Struct { u8 pad0[0xC]; struct func_801F5BAC_In *unkC; u8 pad1[0x3C - 0x10]; u16 unk3C; };
 void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1);
-extern void func_801FCA4C(s32, s32, f32, f32, u16);
+extern void func_801FCA4C(f32, f32, f32, f32, u16);
 extern void func_801FCAE0(f32, f32, f32, s32);
 
 #undef D_8012A94C
@@ -2676,7 +2676,7 @@ struct func_801F5BAC_Mid { u8 pad0[0x2C]; struct func_801F5BAC_Node *unk2C; };
 struct func_801F5BAC_In { u8 pad0[0x24]; struct func_801F5BAC_Mid *unk24; };
 struct func_801F5BAC_Struct { u8 pad0[0xC]; struct func_801F5BAC_In *unkC; u8 pad1[0x3C - 0x10]; u16 unk3C; };
 void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1);
-extern void func_801FCA4C(s32, s32, f32, f32, u16);
+extern void func_801FCA4C(f32, f32, f32, f32, u16);
 extern void func_801FCAE0(f32, f32, f32, s32);
 
 #undef D_8012A94C

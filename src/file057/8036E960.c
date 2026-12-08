@@ -2,7 +2,6 @@
 
 extern s32 D_801BBCCC;
 extern s32 D_8038CC14;
-extern s32 func_80010550(s32, s32, void *);
 extern s32 func_802233B0();
 extern void func_8022397C();
 extern s32 func_80224AC4(void *, s32);
@@ -518,7 +517,7 @@ typedef struct func_8036F0F0_Arg {
     func_8036F0F0_Obj *unk68;
 } func_8036F0F0_Arg;
 extern void func_8036E960();
-extern void func_801DB480(void *, s32, f32, u8);
+extern s32 func_801DB480(s32, s32, f32, u8);
 
 #undef DA
 #undef func_801DB480
@@ -593,7 +592,7 @@ typedef struct func_8036F0F0_Arg {
     func_8036F0F0_Obj *unk68;
 } func_8036F0F0_Arg;
 extern void func_8036E960();
-extern void func_801DB480(void *, s32, f32, u8);
+extern s32 func_801DB480(s32, s32, f32, u8);
 
 void func_8036F0F0(func_8036F0F0_Arg *arg0, s32 arg1) {
     func_8036F0F0_Obj *a2;
@@ -1333,7 +1332,6 @@ typedef struct func_8036FF7C_State {
     u8 pad375[0x392 - 0x375];
     u8 unk392;
 } func_8036FF7C_State;
-extern void func_8013A28C(s32, s32, s32, s32);
 
 #undef func_800058DC
 #undef func_8013A28C

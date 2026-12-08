@@ -20,6 +20,9 @@ A part whose src is an ultralib .s file is assembled the way ultralib's ido.mk a
 = ido.mk's ASOPTFLAGS). Those functions were hand-written assembly in the original game: they are listed in
 queue/not_c.tsv and never counted as C; each such unit also gets build/src/<unit>.o.asm.json (bytes per section of
 its assembled parts, tools/hh/not_c.py) so the data measure can leave them out too.
+
+A unit may be "data_only": true: an SDK .s with no text (libm_vals.s, `__libm_qnan_f`). It is named after the address
+of its data, appears in tools/hh/rodata_splits.json only, and has no row in queue/not_c.tsv (not_c.check).
 """
 import json, os, sys
 HH = os.path.normpath(os.path.join(os.path.dirname(__file__), "../..")); os.chdir(HH)

@@ -23,7 +23,7 @@ typedef struct func_801E4428_StructTop {
 extern struct func_801E4428_StructTop *D_801DAB14;
 #define FUNC_801E42BC_NEXT(p, off) (*(u8 **)((u8 *)(p) + (off)))
 #define FUNC_801E42BC_CHAIN() FUNC_801E42BC_NEXT(FUNC_801E42BC_NEXT((u8 *)D_801DAB14, 0x8), 0x24)
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 s32 func_801E42BC(s32 arg0, s32 arg1) {
     u8 *temp_v0;
 

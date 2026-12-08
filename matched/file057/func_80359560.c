@@ -25,7 +25,7 @@ typedef struct func_8035A434_Struct {
     u8 unk2D9;
 } func_8035A434_Struct;
 
-extern void func_801CC9B0(void *);
+extern void func_801CC9B0();
 extern void func_803596BC();
 extern u8 D_80385540[];
 

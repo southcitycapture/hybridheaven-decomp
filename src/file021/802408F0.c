@@ -34,7 +34,7 @@ extern u8 D_80256EB8[];
 
 extern void func_801C3B2C();
 extern void func_801C3B10();
-extern void func_801C2F0C(s32 arg0, s16 *arg1);
+extern s32 func_801C2F0C(u16, void *);
 extern s32 D_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_80240B24_Struct;
 void func_80240B24(struct func_80240B24_Struct *arg0, s32 arg1);

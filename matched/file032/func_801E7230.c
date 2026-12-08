@@ -11,6 +11,7 @@ typedef struct func_801E7230_Struct {
 
 extern func_801E7230_Struct D_801EAF54;
 
+extern s32 func_801C18CC();
 s32 func_801E7230(s32 arg0, s32 arg1) {
     func_801E7230_Struct sp18;
 

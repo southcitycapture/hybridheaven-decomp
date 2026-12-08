@@ -540,7 +540,7 @@ struct func_80242390_StructO {
 };
 extern s32 func_800178E8();
 void func_802424C0(s32 arg0, s32 arg1);
-extern void func_801C2F0C(s32, s16 *);
+extern s32 func_801C2F0C(u16, void *);
 extern const u8 D_8024A4A4[];
 
 void func_80242390(s32 arg0, s32 arg1) {

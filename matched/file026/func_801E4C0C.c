@@ -1,5 +1,6 @@
 #include "context.h"
 
+extern s32 func_801D1720(s32, u16);
 s32 func_801E4C0C(s32 arg0, s32 arg1) {
     if ((func_801C0B8C(0x02E8A100) != 0) && (func_801C0B8C(0x03072580) != 0)) {
         *(f32 *)((u8 *)(*(u8 **)(*(u8 **)(*(u8 **)((u8 *)D_801DAB14 + 8) + 0x24) + 0x2C)) + 4) = 71.5f;

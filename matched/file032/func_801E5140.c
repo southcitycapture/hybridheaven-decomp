@@ -23,7 +23,7 @@ struct func_801E5140_Struct0 {
     struct func_801E5140_Struct2 *unk24;
 };
 
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 
 s32 func_801E5140(s32 arg0, s32 arg1) {
     struct func_801E5140_Struct2 *temp_v0;

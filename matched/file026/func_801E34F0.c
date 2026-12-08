@@ -2,7 +2,7 @@
 extern void func_801CCE50(s32, s32, s32);
 extern void func_801CCE88(s32, s32, s32, s32);
 extern void func_801CCEC8(s32, s32, s32, s32);
-void func_801CCE0C(s32);
+extern s32 func_801CCE0C(s32);
 extern void *func_801BF6B0(s32 arg0);
 
 struct func_801E34F0_Struct {

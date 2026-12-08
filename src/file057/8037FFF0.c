@@ -86,7 +86,6 @@ extern func_80380140_StructA *func_8012C4D0(s32, func_80380140_StructV, s32);
 extern void *func_80005E44(s32, void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, u16, u16);
-extern void func_8012CF8C(void *, void *, u16, u16);
 extern void func_8012D814(void *, u32, u16, f32, s32);
 extern func_80380140_StructV D_803897F4;
 extern func_80380140_StructQ D_80164F40;

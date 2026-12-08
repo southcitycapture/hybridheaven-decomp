@@ -6,7 +6,7 @@ typedef struct func_8037B118_StructA { u8 pad[0x5C]; func_8037B118_StructP *p; }
 typedef struct func_8037B118_StructV2 { s32 w0; u16 h4; u16 h6; s32 w8; } func_8037B118_StructV2;
 
 extern s32 func_80020DAC(s32);
-extern void func_801DFAA4(void *, s32);
+extern s32 func_801DFAA4(void *, u8);
 extern void func_8013A28C(s32, func_8037B118_StructV);
 extern u16 D_8017DC42;
 

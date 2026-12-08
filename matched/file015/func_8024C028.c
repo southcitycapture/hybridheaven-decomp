@@ -38,7 +38,7 @@ typedef struct func_8024BF80_Struct {
     s16 unkC;
     u8 pad[0x10];
 } func_8024BF80_Struct;
-extern void func_801C2F0C(s32, struct func_8024BF80_Struct *);
+extern s32 func_801C2F0C(u16, void *);
 void func_8024C2F4(s32 arg0, s32 arg1);
 
 

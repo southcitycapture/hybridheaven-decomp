@@ -10,6 +10,7 @@ struct func_801E490C_StructMid {
     f32 unk8;
 };
 
+extern s32 func_801C2F4C(void);
 s32 func_801E490C(s32 arg0, s32 arg1) {
     f32 sp1C;
 

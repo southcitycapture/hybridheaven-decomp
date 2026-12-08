@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801C4028(s32 a0, f32 a1, f32 a2, f32 a3, s32 a4, s32 a5, s32 a6, f32 a7, f32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, s32 a15);
+extern s32 func_801C4028(s32, f32, f32, f32, u16, u16, u16, f32, f32, u8, u8, u8, u8, u8, u8, u16);
 extern void func_8038C4D8(s32 a0, s32 a1);
 extern void func_8038D28C(s32 a0);
 

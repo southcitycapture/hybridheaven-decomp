@@ -236,7 +236,7 @@ typedef struct func_80240DEC_Struct {
     s16 unk9C;
 } func_80240DEC_Struct;
 void func_80240DEC(func_80240DEC_Struct *arg0, s32 arg1);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 struct func_80241094_StructB {
     u8 pad[0x12];
     s16 unk12;
@@ -369,6 +369,7 @@ struct func_80240F50_StructLocal {
     u8 pad[4];
 };
 
+extern s32 func_801C2FF8(void);
 void func_80240F50(struct func_80240F50_Struct *arg0, void *arg1) {
     struct func_80240F50_StructLocal data;
 
@@ -398,7 +399,7 @@ struct func_8024102C_Struct {
     s16 pad1;
 };
 
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern void func_80241094();
 
 #undef func_80241094

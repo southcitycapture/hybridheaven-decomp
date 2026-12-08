@@ -21,7 +21,7 @@ typedef struct func_801E62D0_Target {
     s16 unk12;
 } func_801E62D0_Target;
 
-extern s32 func_801D4A6C(s32, s32, s32, s32, s32, s32);
+extern void func_801D4A6C(s32, s32, s32, u8, u8, s32);
 
 s32 func_801E62D0(s32 arg0, s32 arg1) {
     func_801E62D0_Node **pp;

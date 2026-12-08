@@ -1,5 +1,5 @@
 #include "context.h"
-s32 func_801C0D04(s32 arg0, s32 arg1);
+extern void func_801C0D04(s32, s32);
 extern s32 D_801E8468;
 extern f32 D_801E846C;
 extern s32 func_801C0B8C(u64 time);

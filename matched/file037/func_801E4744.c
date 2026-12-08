@@ -4,7 +4,7 @@ extern f64 func_80034C24();
 extern s32 func_801C0DE4(s32 arg0, s32 arg1, s32 arg2);
 extern void func_801C0EB0(s32 arg0, s32 arg1);
 extern u64 func_801C0F18(s32 arg0, s32 arg1);
-extern void func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 extern s32 func_801CE2D0(s32 arg0, s32 arg1);
 extern u8 func_801DAAF0[];
 struct func_801E4744_E {

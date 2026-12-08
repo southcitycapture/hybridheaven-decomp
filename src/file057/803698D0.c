@@ -1145,7 +1145,6 @@ void func_8036A5AC(s32 arg0, struct func_8036A5AC_P **arg1, f32 arg2, f32 arg3) 
 #define func_8036A5AC_Q func_8036A5AC_Q__func_8036A680
 #define func_8036A5AC_Vec func_8036A5AC_Vec__func_8036A680
 struct AnimT { int id; unsigned short frame; unsigned char pad6[2]; float speed; };
-extern void func_8013A28C(s32, s32, s32, s32);
 extern struct AnimT func_802256E4(s32, s32);
 struct func_8036A5AC_Vec {
     f32 x;
@@ -1186,7 +1185,6 @@ typedef struct func_8036A680_Arg { u8 pad[0x5C]; s32 unk5C; } func_8036A680_Arg;
 #define func_8036A680_Arg func_8036A680_Arg__func_8036A680_8e0e8c60
 
 struct AnimT { int id; unsigned short frame; unsigned char pad6[2]; float speed; };
-extern void func_8013A28C(s32, s32, s32, s32);
 extern struct AnimT func_802256E4(s32, s32);
 struct func_8036A5AC_Vec {
     f32 x;
@@ -2698,12 +2696,10 @@ typedef struct func_8036BBBC_Mdl {
 
 extern func_8036BBBC_Cur *D_8038CC64;
 extern void *func_8013A334(void *, void *, void *, u16);
-extern s32 func_801DB6B8(s32, s32, s32);
+extern s32 func_801DB6B8(s32, s32, u8);
 extern s32 func_802254F8(s32, u16, u8);
 extern void func_802264D0(s32, s32);
-extern s32 func_8036048C(void *, s32, f32, f32, f32);
 extern s32 func_80364340(void *, s32, s32, f32);
-extern void func_803709D0(s32, f32, f32, f32, u8);
 extern void func_8036265C(s32, s32);
 
 #undef D_801BBBF0
@@ -3017,7 +3013,6 @@ typedef struct func_8036C110_Arg {
 
 extern func_8036D9F8_Struct3 func_802256E4(void *, s32);
 extern func_8036D9F8_Struct3 D_80225664(s32, s32);
-extern void D_8013A28C(s32, s32, s32, s32);
 void func_8036C67C(s32 arg0, s32 arg1);
 
 #undef func_8036C67C
@@ -3772,7 +3767,6 @@ extern void func_8035FEC0(s32);
 extern void func_803697AC(void *, s32, u8);
 extern void func_8013B808(s32, s32, u16);
 extern s32 func_801DB480(void *, s32, f32, u8);
-extern void func_803709D0(s32, f32, f32, f32, u8);
 #undef D_801BBBF0
 #undef func_8013B808
 #undef func_801DB480

@@ -10,7 +10,7 @@ struct func_80241960_StructObj {
 extern struct func_80241960_StructObj *D_801BBCD0;
 extern void func_800058DC(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801C2F0C(s32, s16 *);
+extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3044();
 struct func_80242778_StructB { u8 pad[0x30]; f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44; };
 struct func_80242778_StructA { u8 pad[0x2C]; struct func_80242778_StructB *unk2C; };

@@ -12,7 +12,7 @@ typedef struct func_80241708_Struct {
 } func_80241708_Struct;
 
 extern void func_8001F74C();
-extern void func_80203830(s32 arg0, u8 *arg1);
+extern s32 func_80203830(void *, s32);
 extern void func_800058DC(s32 arg0, void *arg1);
 extern void func_80241764();
 extern func_80241708_Struct D_801BBBF0;

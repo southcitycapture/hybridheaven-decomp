@@ -25,6 +25,8 @@ extern void func_8011AAF4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                           f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
 extern void func_801FBB20(void);
 
+extern s32 func_801C3044();
+extern s32 func_801C2F0C(u16, void *);
 void func_80240BA0(s32 arg0, s32 arg1) {
     if (func_801C3044() == 0) {
         func_8011AAF4(D_80256EF4, 0xD4, arg0, 2, 1, 0.0f, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38, 0.0f, D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f, 35.0f, -1, -1);

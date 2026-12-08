@@ -16,6 +16,7 @@ typedef struct func_80372094_Struct {
 struct func_80372198_Struct;
 void func_80372198(struct func_80372198_Struct *arg0, s32 arg1);
 
+extern s32 func_801CE330(void *a0, s32 a1, f32 a2, f32 a3, f32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, f32 a15, s32 a16);
 void func_80372094(func_80372094_Struct *arg0, s32 arg1) {
     s32 var_v0;
     s32 var_v1;
@@ -41,7 +42,7 @@ void func_80372094(func_80372094_Struct *arg0, s32 arg1) {
                 var_v0 = 0xFF;
                 var_v1 = 0x90;
             }
-            func_801CE330(z, 0x12, x, (f32) ((f64) y + 1.0), z, var_v0, var_v1, 0, 0xFF, var_v0, var_v1, 0, 0, 1, 0x14, 0.15625f, 4);
+            func_801CE330(arg0, 0x12, x, (f32) ((f64) y + 1.0), z, var_v0, var_v1, 0, 0xFF, var_v0, var_v1, 0, 0, 1, 0x14, 0.15625f, 4);
         } else {
             arg0->unk7C = 1;
         }

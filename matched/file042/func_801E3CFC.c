@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801E4EE0;
-void func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 typedef struct func_801E3474_Struct2C {
     u8 pad0[0x4];
     f32 unk4;

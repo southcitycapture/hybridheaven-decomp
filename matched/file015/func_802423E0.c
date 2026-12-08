@@ -1,8 +1,8 @@
 #include "common.h"
 extern void func_800058DC(void *, void *);
 extern void func_80133980(s32);
-extern void func_801C2F0C(s32, s16 *);
-extern s32 func_801C3044(void);
+extern s32 func_801C2F0C(u16, void *);
+extern s32 func_801C3044();
 typedef struct func_8024236C_StructLocal {
     s16 unk0;
     s16 pad;

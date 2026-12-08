@@ -278,7 +278,7 @@ void func_8024E67C(func_8024E67C_StructO *arg0, s32 arg1) {
 #define func_8024E87C func_8024E87C__func_8024E7EC
 
 extern s32 func_801C2FF8(void);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_8024E87C(void *arg0, void *arg1);
 
 typedef struct func_8024E7EC_Struct {
@@ -326,7 +326,7 @@ typedef struct func_8024E87C_Struct {
     u8 pad[0x10];
 } func_8024E87C_Struct;
 
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern void func_8024E8EC();
 
 void func_8024E87C(void *arg0, void *arg1) {
@@ -474,7 +474,7 @@ struct func_8024EACC_Msg {
 };
 
 extern s32 func_801505AC(s32);
-extern void *func_801C3B7C(s32);
+extern void func_801C3B7C(s32);
 extern void func_8024EB90();
 
 void func_8024EACC(struct func_8024EACC_Obj *arg0, s32 arg1) {
@@ -839,7 +839,6 @@ typedef struct func_8024F2D4_Obj {
     func_8024F2D4_Sub *unk2C;
 } func_8024F2D4_Obj;
 
-extern s32 func_80010550(void **, s32, void **);
 extern void func_8024F334();
 extern u8 D_80254E1C[];
 
@@ -2292,7 +2291,7 @@ extern void func_80005700(void *);
 extern void func_80020744(s32);
 extern s32 func_801268CC(u16);
 extern s32 func_801270C0(s32);
-extern void func_801FA2E0(void);
+extern s32 func_801FA2E0(void);
 extern func_80251504_StructGlobal D_801BBF90;
 extern u8 D_80254B54[];
 
@@ -2749,15 +2748,13 @@ typedef struct func_80251BEC_StructN { u8 pad[0x30]; func_80251BEC_StructO *unk3
 typedef struct func_80251BEC_StructA { u8 pad[0x90]; f32 unk90; f32 unk94; f32 unk98; } func_80251BEC_StructA;
 
 void func_80251BEC(func_80251BEC_StructA *arg0, func_80251BEC_StructN **arg1) {
-    f32 k;
-    struct { s32 a[3]; } sp20;
-    *(func_8024E43C_StructV *)&sp20 = D_80164F40;
-    sp20.a[1] = 0x80000600;
+    func_8024E43C_StructV sp20;
+    sp20 = D_80164F40;
+    sp20.w[1] = 0x80000600;
     func_80005E44(arg0, &sp20);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 5);
     func_8012CF8C(arg0, (s32)(*arg1)->unk30 + 0x40, 0x28C, 2);
-    k = 0.219999999f;
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80254C18 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk90;
@@ -2770,8 +2767,8 @@ void func_80251BEC(func_80251BEC_StructA *arg0, func_80251BEC_StructN **arg1) {
     (*arg1)->unk30->unk4C = 0x80;
     (*arg1)->unk30->unk4D = 0x80;
     (*arg1)->unk30->unk4E = 0x80;
-    (*arg1)->unk30->unk1C = k;
-    (*arg1)->unk30->unk20 = k;
+    (*arg1)->unk30->unk1C = 0.219999999f;
+    (*arg1)->unk30->unk20 = 0.219999999f;
     if (func_801302CC() == 0) {
         (*arg1)->unk30->unk18 = 0.219999999f;
     } else {

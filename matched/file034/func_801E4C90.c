@@ -16,6 +16,7 @@ extern u32 func_801C1134(s32, s32);
 extern void func_8038D33C(f32 arg0, f32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5);
 #define ROOT ((struct func_801E4C90_R *)D_801DAB14)
 
+extern s32 func_801CE2D0();
 s32 func_801E4C90(s32 arg0, s32 arg1) {
     f32 t;
     struct func_801E4C90_C *c;

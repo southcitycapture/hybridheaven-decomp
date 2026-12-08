@@ -23,7 +23,7 @@ typedef struct func_80366BF4_G {
 
 extern func_80366BF4_G D_801BBBF0;
 extern u8 D_801BCC21;
-extern void func_802233B0();
+extern s32 func_802233B0();
 extern void func_8022397C();
 extern void func_80222450();
 

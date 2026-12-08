@@ -63,7 +63,7 @@ typedef struct func_8036F0F0_Arg {
     func_8036F0F0_Obj *unk68;
 } func_8036F0F0_Arg;
 extern void func_8036E960();
-extern void func_801DB480(void *, s32, f32, u8);
+extern s32 func_801DB480(s32, s32, f32, u8);
 
 void func_8036F0F0(func_8036F0F0_Arg *arg0, s32 arg1) {
     func_8036F0F0_Obj *a2;

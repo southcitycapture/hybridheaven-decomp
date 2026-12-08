@@ -31,7 +31,7 @@ struct func_801E4318_ChainNode {
     struct func_801E337C_Data *unk2C;
 };
 #define ROOT ((struct func_801E4318_ChainNode *)D_801DAB14)
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern void func_8038BD50(f32, f32, f32);
 extern void func_8038BE98(f32);
 extern void func_8038BEC8(f32);

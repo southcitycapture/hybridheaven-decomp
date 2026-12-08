@@ -5,7 +5,7 @@ typedef struct func_801E4F60_Struct {
     s32 unk54;
 } func_801E4F60_Struct;
 
-extern void func_801C4A5C(void *, s32, s32);
+extern void func_801C4A5C();
 extern func_801E4F60_Struct *D_801BBCCC;
 
 void func_801E4F60(u16 arg0) {

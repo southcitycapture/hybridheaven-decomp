@@ -110,7 +110,6 @@ typedef struct {
 #define G ((func_8038CFFC_StructG *)D_801BBBF0)
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s16 func_80228C20(void *, void *);
 extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -209,7 +208,6 @@ typedef struct {
 #define G ((func_8038CFFC_StructG *)D_801BBBF0)
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s16 func_80228C20(void *, void *);
 extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);

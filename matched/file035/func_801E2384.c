@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void D_8038BD88(f32, f32, f32);
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern void func_8038BD50(f32, f32, f32);
 extern void func_8038BE98(f32);
 extern void func_8038BED4(void);

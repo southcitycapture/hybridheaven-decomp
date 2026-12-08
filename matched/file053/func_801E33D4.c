@@ -10,7 +10,7 @@ extern void func_801C6434(void);
 extern void func_801C645C(u32, void *);
 extern void func_801C64E8(void);
 extern void func_801C6C30(u32, void *);
-extern void func_801C72B0(void);
+extern void func_801C72B0();
 extern void func_801C72D0(u32, void *);
 
 extern func_801E33D4_S0 D_801E8188;

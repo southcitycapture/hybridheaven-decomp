@@ -1041,7 +1041,6 @@ typedef struct func_801C2494_StructBBBF0 {
 
 
 extern void func_8012AAE8(void *, s32, s32, s32, f32);
-extern s32 func_8012A7F4(void *, s32, s32, s32);
 extern func_801C2494_Struct388500 D_80388500;
 
 void func_801C2494(func_801C1EE0_StructArg *arg0, s32 arg1) {

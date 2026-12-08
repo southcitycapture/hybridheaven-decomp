@@ -8,7 +8,7 @@ extern u8 D_801DAB14[];
 struct func_801E71AC_Struct { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
 #define SS ((struct func_801E71AC_Struct *)(*(s32 *)(*(s32 *)(*(s32 *)(*(s32 *)D_801DAB14 + 8) + 0x24) + 0x2C)))
 extern void func_801C1000(s32, s32);                       /* extern */
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern s32 func_801CC4D8(s32, s32, s32, s32, f32);
 extern s32 func_801CE274();
 extern s32 func_801CE284(void);

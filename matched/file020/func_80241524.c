@@ -5,7 +5,7 @@ struct func_80241524_Struct {
     s16 unk3C;
 };
 
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern void func_8012C89C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_8001E978(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern void func_80020718(s32 arg0);

@@ -7,7 +7,7 @@ struct func_80243C84_Struct {
     s16 g, h, i;
 };
 extern s32 func_801C2FF8(void);
-extern void func_801C2F0C(s32, s16 *);
+extern s32 func_801C2F0C(u16, void *);
 void func_80243D1C(s32 arg0, s32 arg1);
 void func_80243C84(s32 arg0, s32 arg1) {
     struct func_80243C84_Struct s;

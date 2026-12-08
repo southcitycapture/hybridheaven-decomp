@@ -35,7 +35,7 @@ typedef struct func_801E2758_Struct1 {
 #define OBJ ((func_801E2758_Struct1 **)D_8038D8D0)
 
 extern s32 func_801C1088();
-extern s32 func_801C10D8();
+extern void func_801C10D8(s32, s32);
 extern s32 func_801C1134();
 s32 func_801E34D8(s32 arg0, s32 arg1) {
     static s32 D_801E3E50;

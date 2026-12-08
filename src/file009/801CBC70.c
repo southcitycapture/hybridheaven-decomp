@@ -84,7 +84,7 @@ extern void func_801CCA44();
 extern void func_801CCDE4();
 extern void func_801CD1CC();
 extern void *func_801CE330(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, u8);
-extern void func_801DB6B8(void *, s32, s32);
+extern s32 func_801DB6B8(s32, s32, u8);
 
 
 
@@ -1121,14 +1121,16 @@ void func_801CCDE4(arg0, arg1)
 
 
 
-void func_801CCF88(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
+typedef struct func_801CCF88_Vec { f32 x, y, z; } func_801CCF88_Vec;
+
+void func_801CCF88(void *arg0, func_801CCF88_Vec v, f32 arg4, f32 arg5, f32 arg6) {
     void *temp_v0;
 
     temp_v0 = func_80005670(arg0, D_801E0CFC);
     if (temp_v0 != NULL) {
-        *(f32 *)((u8 *)temp_v0 + 0x6C) = arg1;
-        *(f32 *)((u8 *)temp_v0 + 0x70) = arg2;
-        *(f32 *)((u8 *)temp_v0 + 0x74) = arg3;
+        *(f32 *)((u8 *)temp_v0 + 0x6C) = v.x;
+        *(f32 *)((u8 *)temp_v0 + 0x70) = v.y;
+        *(f32 *)((u8 *)temp_v0 + 0x74) = v.z;
         *(f32 *)((u8 *)temp_v0 + 0x7C) = arg4;
         *(f32 *)((u8 *)temp_v0 + 0x80) = arg5;
         *(f32 *)((u8 *)temp_v0 + 0x84) = arg6;

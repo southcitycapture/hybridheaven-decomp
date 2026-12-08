@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern s32 func_801CFD28(s32);
-extern s32 func_801CFD34(s32);
-extern s32 func_801D11AC(s32);
-extern s32 func_801D11B8(s32);
-extern s32 func_801CC530(void);
+extern void func_801CFD28(s32);
+extern void func_801CFD34(s32);
+extern void func_801D11AC(s32);
+extern void func_801D11B8(s32);
+extern void func_801CC530(void);
 extern s32 func_80005670(void *, void *);
 extern u8 func_801DAAF0[];
 extern u8 func_801DAAC30[];

@@ -6,7 +6,7 @@ struct func_801F5F18_StructDF70 {
 };
 
 extern void D_8038BA70();
-extern void func_801C2420(s32 arg0, void *arg1);
+extern s32 func_801C2420(s32, void *);
 extern s32 func_801C2570(s32 arg0, void *arg1);
 extern void func_8038BA8C();
 extern u8 D_8038DDA8[];

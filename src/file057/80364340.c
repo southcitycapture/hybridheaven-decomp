@@ -31,7 +31,7 @@ extern void *func_8013A334(void *, void *, void *, u16);
 extern void func_8013B808(void *, s32, s32);
 extern void func_801CD3FC(s32, u8, void **);
 extern void func_80222450();
-extern void func_802233B0();
+extern s32 func_802233B0();
 extern void func_802237B0(void *, s32);
 extern s32 func_802254F8(s32, u16, u8);
 extern void func_80225540(s32 arg0);
@@ -2001,7 +2001,6 @@ typedef struct func_80366A0C_G {
     u8 unk1031;
 } func_80366A0C_G;
 
-extern void func_802233B0();
 extern void func_80222450();
 
 void func_80366A0C(func_803667C4_StructArg *arg0, s32 arg1) {

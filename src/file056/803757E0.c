@@ -174,7 +174,6 @@ extern struct func_80377140_Struct CAT(D_801BBBF, 0);
 #define func_80375A04_GG D_801BBBF0__func_80375A04
 #define func_80375A04_GC ((func_80375A04_Glob *)&CAT(D_801BBBF, 0))
 extern s16 func_8001EF38(f32, f32);
-extern s32 D_8012A630(void *, f32, void *, s16);
 
 #undef D_8012A630
 #undef func_8001EF38

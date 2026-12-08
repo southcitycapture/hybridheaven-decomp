@@ -11,6 +11,7 @@ extern f32 D_80208850;
 #define Q() (*(u8 **)(P(P(B())) + 0x24))
 #define OBJ() (*(u8 **)(Q() + 0x2C))
 
+extern s32 func_801D2C00(void);
 s32 func_801E42F0(s32 arg0, s32 arg1) {
     u8 *o;
     if (D_80208E24 != 0) {

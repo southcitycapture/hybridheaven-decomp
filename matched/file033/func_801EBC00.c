@@ -21,6 +21,7 @@ typedef struct func_801EBC00_StructR { u8 pad[8]; func_801EBC00_Struct1 *unk8; }
 
 #define ROOT (*(func_801EBC00_StructR **)(func_801DAAF0 + 0x24))
 
+extern s32 func_801D5194(void);
 s32 func_801EBC00(s32 arg0, s32 arg1) {
     u64 t;
     func_801EBC00_Struct *p;

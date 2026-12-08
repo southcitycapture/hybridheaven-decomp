@@ -6,7 +6,7 @@ struct func_802461CC_Struct {
 };
 
 extern s32 func_801C3044();
-extern void func_801C2F0C();
+extern s32 func_801C2F0C(u16, void *);
 extern void func_800058DC(void *, void *);
 extern void func_80246214();
 

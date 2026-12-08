@@ -149,11 +149,35 @@ def scan_unit(path, root=HH, text=None):
     return Scan(unit).run()
 
 
+_GRAPH = {}
+
+
+def loaded_with(seg, root=HH):
+    """the code segments that can be in RAM together with `seg` (tools/hh/overlay_graph.json, read as shift_build
+    reads it: unknown load rules count as possible), or None without a graph"""
+    if root not in _GRAPH:
+        path = os.path.join(root, "tools/hh/overlay_graph.json")
+        if os.path.exists(path):
+            import shift_build
+            _GRAPH[root] = shift_build.Graph(json.load(open(path)))
+        else:
+            _GRAPH[root] = None
+    g = _GRAPH[root]
+    return None if g is None else (lambda other: g.together(seg, other))
+
+
 def ident(name, seg, root=HH):
-    """(owner segment, address) of an address-named symbol, (None, name) for a real name; None when not resolvable"""
+    """(owner segment, address) of an address-named symbol, (None, name) for a real name; None when not resolvable.
+    An overlay address several overlays map is resolved when only one of them can be in RAM with the unit's own
+    segment (overlay load graph, 12-08); else it stays unresolved."""
     a = cast.addr(name)
     if a is None: return (None, name)
     o = cast.owner(a, seg, root)
+    if o == "?":
+        ok = loaded_with(seg, root)
+        hit = [n for n, lo, hi in cast.segments(root) if lo <= a < hi and n != seg]
+        cand = [n for n in hit if ok and ok(n)]
+        o = cand[0] if len(cand) == 1 else "?"
     return None if o in (None, "?") else (o, a)
 
 

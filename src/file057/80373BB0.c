@@ -1008,7 +1008,6 @@ typedef struct func_80374F04_StructSide {
 #define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
 
 #define func_80374DF0 func_80374DF0__decl471
-extern func_80374F04_StructEnt *func_80374DF0(u8, func_80374F04_StructObj *);
 extern void *func_80005670(void *, s32 *);
 
 #undef G

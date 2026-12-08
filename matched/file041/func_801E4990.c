@@ -3,7 +3,7 @@ extern u8 D_801E8960[];
 extern u8 D_801E89D0[];
 extern s32 func_801C0B8C(u64);
 
-extern void func_801C7B3C();
+extern s32 func_801C7B3C(void);
 extern void func_801C7BE4();
 extern f32 D_801E8898;
 #define A(o) (*(f32 *)(D_801E8960 + (o)))

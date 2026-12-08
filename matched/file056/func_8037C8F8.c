@@ -101,7 +101,7 @@ extern func_8037D1DC_Arg D_80388BAC;
 extern func_8037D1DC_Arg D_80388BB8;
 extern f32 D_80388A74;
 extern void func_801C4A5C(void *, s32);
-extern void func_801E5010(void);
+extern void func_801E5010(void *, s32);
 
 void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
 {

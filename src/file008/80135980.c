@@ -319,7 +319,6 @@ typedef struct func_80135DE4_Struct {
     u8 pad1[0x54];
     u16 unk90;
 } func_80135DE4_Struct;
-s32 func_8012A630(func_80135DE4_Struct *arg0, f32 arg1);
 typedef struct func_80135E60_Inner { u8 pad0[4]; f32 x; u8 pad8[4]; f32 z; u8 pad10[2]; s16 ang; } func_80135E60_Inner;
 typedef struct func_80135E60_Mid { u8 pad0[0x30]; func_80135E60_Inner *p30; } func_80135E60_Mid;
 typedef struct func_80135E60_Obj { u8 pad0[0x24]; func_80135E60_Mid *p24; u8 pad28[4]; func_80135E60_Inner *p2C; } func_80135E60_Obj;

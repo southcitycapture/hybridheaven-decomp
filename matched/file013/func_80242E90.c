@@ -16,7 +16,7 @@ typedef struct func_80242E90_StructC {
 } func_80242E90_StructC;
 
 extern void func_800208C4(s32);
-extern void func_802039B0(void *, s32);
+extern s32 func_802039B0(void *, void *);
 
 void func_80242E90(func_80242E90_StructC *arg0, s32 arg1) {
     u8 *temp_v0 = (u8 *)&D_801BBBF0;

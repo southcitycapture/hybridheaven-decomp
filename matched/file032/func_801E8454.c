@@ -1,5 +1,6 @@
 #include "context.h"
 
+extern s32 func_801C18CC();
 s32 func_801E8454(s32 arg0, s32 arg1) {
     struct func_801E8454_Struct {
         s32 unk0;

@@ -18,7 +18,7 @@ struct func_80246020_Struct_B { u8 pad[0xC]; struct func_80246020_Struct_P *unkC
 void func_80246020(struct func_80246020_Struct_A *arg0, struct func_80246020_Struct_B *arg1);
 
 typedef struct { s16 a; s32 b; f32 c; s16 d; u8 pad[0xE]; } func_80245E8C_Msg;
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 extern f32 D_80258B38;
 extern f32 D_80258B3C;
 extern f32 D_80258B40;

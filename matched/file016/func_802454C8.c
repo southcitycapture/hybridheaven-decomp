@@ -22,7 +22,7 @@ typedef struct func_802454C8_Obj {
     u8 padA0[2];
     u16 unkA2;
 } func_802454C8_Obj;
-extern void func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
+extern void *func_801FD168(f32, f32, f32, f32, f32, f32, s16, s16, s16, u8, u8, s32);
 
 s32 func_802454C8(func_802454C8_Obj *arg0, func_802454C8_StructA **arg1) {
     if (D_801BBCD0->unk2C->unk4 + 60.0f <= arg0->unk94) {

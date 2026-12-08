@@ -5,9 +5,9 @@ extern u8 D_801DB660[];
 extern u8 D_801DB664[];
 extern u8 D_801DB730[];
 extern u8 func_801DAC30[];
-extern void func_801CC318();
-extern void func_801CC458(s32, void *);
-extern void func_801CC4C0(s32, void *);
+extern s32 func_801CC318(void);
+extern s32 func_801CC458(s32, s32);
+extern s32 func_801CC4C0(s32, s32);
 
 s32 func_801E4FB0(s32 arg0, s32 arg1) {
     func_801C2420(0x29, D_801E0A48);

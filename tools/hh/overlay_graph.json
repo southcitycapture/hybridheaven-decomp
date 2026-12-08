@@ -1,5 +1,5 @@
 {
- "_doc": "Overlay load graph for the shiftable build (docs/SHIFTABLE.md, blocker 3; read by tools/hh/shift_build.py). Each set is a group of code segments that are in RAM together, as the game's loaders build them. 'always' are loaded in every set. A segment in 'unknown' has a load rule not traced yet: it is assumed to be loadable with every segment it does not overlap (conservative: it stays a candidate owner, so nothing is resolved by guess). 'one_of' expands a set into one set per listed segment. 'with' adds a group to every set that contains all of its segments. Top-of-memory overlays are placed by func_80016E40(size): D_801BBC10 = 0x8038F7E0 - size (func_8001F364), then func_80004484(file) loads at D_801BBC10; one such overlay at a time. file055 and file099 stay 'unknown': they are loaded on menu/reset paths (file008 func_801079B0, func_801237AC) whose co-loaded sets are not pinned down. 'bind' pins named references from one segment to the overlay a traced loader puts there (for references the sets cannot decide, e.g. from an 'always' segment).",
+ "_doc": "Overlay load graph for the shiftable build (docs/SHIFTABLE.md, blocker 3; read by tools/hh/shift_build.py). Each set is a group of code segments that are in RAM together, as the game's loaders build them. 'always' are loaded in every set. A segment in 'unknown' has a load rule not traced yet: it is assumed to be loadable with every segment it does not overlap (conservative: it stays a candidate owner, so nothing is resolved by guess). 'one_of' expands a set into one set per listed segment. 'with' adds a group to every set that contains all of its segments. Top-of-memory overlays are placed by func_80016E40(size): D_801BBC10 = 0x8038F7E0 - size (func_8001F364), then func_80004484(file) loads at D_801BBC10; one such overlay at a time. file055 and file099 stay 'unknown': they are loaded on menu/reset paths (file008 func_801079B0, func_801237AC) whose co-loaded sets are not pinned down. 'bind' pins named references from one segment to the overlay a traced loader puts there (for references the sets cannot decide, e.g. from an 'always' segment). 'indexed' tables point into an overlay chosen by their index: 'room' (the overlays func_801251BC loads for that room), 'cutscene' (file026 + index), 'data' (every row points to data: the one overlay with data, not text, at that address); shift_build.py fixes each such word to that overlay, relocated or not.",
  "always": [
   "main",
   "file008"
@@ -191,6 +191,52 @@
    ],
    "to": "file055",
    "source": "src/file008/801079B0.c func_801079B0: func_80016E40(0xC000); func_80004484(0x37) loads file055 at 0x8038F7E0 - 0xC000, then func_80005624(D_8038DC84), func_80005624(D_8038DC70)"
+  },
+  {
+   "from": "file008",
+   "names": [
+    "D_801E0B38",
+    "D_801E1460"
+   ],
+   "to": "file009",
+   "source": "src/file008/801235D0.c func_801243DC, room types 4, 5 and 11 (the stage overlays 009/010/011 are loaded): the player is CREATE(D_801E0B38 + 0x48), file009's object descriptor D_801E0B78 + 8 ({0, 0x80000000, func_8012E114, func_801C83C0, func_8012E454}); the name is file025's bss, which shares that RAM; src/file008/8013B130.c func_8013B8E0: in game modes 4, 5, 10, 11, 15 a character gets the child func_80005670(arg0, D_801E1460), file009's descriptor {0, 0x80000000, 0, func_801D5FE0, 0}, again a file025 bss name"
+  }
+ ],
+ "indexed": [
+  {
+   "table": "D_80175490",
+   "count": 300,
+   "index": "room",
+   "segment": "file008",
+   "source": "src/file008/80124ED0.c: D_80175490[arg0] (room D_801BBBF4) points into the overlays func_801251BC loads for that room: stage 013-023 by room / 10, file012, file054, a cutscene 026-053 (type D_80175940[room]); shift_build.py room_overlays()"
+  },
+  {
+   "table": "D_801D8C00",
+   "count": 29,
+   "index": "cutscene",
+   "segment": "file025",
+   "source": "src/file025/801BF1A0.c: indexed by the cutscene number D_801D8CE4 (set by func_801BF61C from the room script, op 12 in file008 func_80125968); cutscene k is file026+k, loaded for room type 100+k (func_801251BC: file(type-74))"
+  },
+  {
+   "table": "D_801D8C74",
+   "count": 28,
+   "index": "cutscene",
+   "segment": "file025",
+   "source": "src/file025/801BF1A0.c: indexed by the cutscene number D_801D8CE4 (set by func_801BF61C from the room script, op 12 in file008 func_80125968); cutscene k is file026+k, loaded for room type 100+k (func_801251BC: file(type-74))"
+  },
+  {
+   "table": "D_801D8DF0",
+   "count": 28,
+   "index": "cutscene",
+   "segment": "file025",
+   "source": "src/file025/801BF1A0.c: indexed by the cutscene number D_801D8CE4 (set by func_801BF61C from the room script, op 12 in file008 func_80125968); cutscene k is file026+k, loaded for room type 100+k (func_801251BC: file(type-74))"
+  },
+  {
+   "table": "D_801760C0",
+   "count": 184,
+   "index": "data",
+   "segment": "file008",
+   "source": "src/file008/80124ED0.c func_80126570: *D_801760C0[type - 1] is an object's descriptor, so every row points to data: into file024's data where file009 has text (row 6 was named func_801CC830, a file009 function, and moved with file009)"
   }
  ]
 }

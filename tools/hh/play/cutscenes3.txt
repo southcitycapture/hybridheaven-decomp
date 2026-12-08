@@ -1,0 +1,22 @@
+# Cutscenes by warp: new game as in newgame.txt, then from frame 3300 a warp every 600 frames to rooms 240-247,
+# the cutscenes (room type 100-127: file025 + file046..file053 + file100). A pressed every 40 frames turns their text pages.
+# A warp is a debug jump (tools/hh/shift_play.py), not input; the cutscene code then runs as the game runs it.
+watch 30
+shot 3360,3420,3500,3600,3720,3860,3960,4020,4100,4200,4320,4460,4560,4620,4700,4800,4920,5060,5160,5220,5300,5400,5520,5660,5760,5820,5900,6000,6120,6260,6360,6420,6500,6600,6720,6860,6960,7020,7100,7200,7320,7460,7560,7620,7700,7800,7920,8060
+# The matching ROM itself does not reproduce these frames (shift_play.py --calibrate, 2026-12-08: 9 runs).
+# 3860 too: shifted ROMs of segments this script does not run (file011, file013) show it one animation step later.
+nondet 3720,3860,4100,4200,4560,4620,4700,4800,4920,5060,6000,6120,6360,6420,6960,7020,7100,7200,7320,7460,7560,7620,7700,7800,8060
+1900 S for 6
+2000 A for 6
+every 2200 2900 100 A for 6
+3100 S for 6
+warp 3300 240
+warp 3900 241
+warp 4500 242
+warp 5100 243
+warp 5700 244
+warp 6300 245
+warp 6900 246
+warp 7500 247
+every 3400 8400 40 A for 6
+end 8400

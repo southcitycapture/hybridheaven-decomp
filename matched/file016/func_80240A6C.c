@@ -44,8 +44,8 @@ extern func_80240A6C_Step D_80249958[20];
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012C6B4(s32);
 extern s32 func_80150584(void);
-extern void func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_801C42DC(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
+extern s32 func_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 func_801C42DC(u8, u8, u8, u8, u8, u8, s8, s8, s8, u8, u8, u8, s8, s8, s8, u8, u8, u8, u8, f32, f32, u8, f32);
 void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 

@@ -29,6 +29,7 @@ struct func_801E350C_Head {
     struct func_801E350C_Mid *unk8;
 };
 extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
+extern s32 func_801CE284(void);
 s32 func_801E350C(s32 arg0, s32 arg1) {
     struct func_801E350C_Vec *temp_v0;
 

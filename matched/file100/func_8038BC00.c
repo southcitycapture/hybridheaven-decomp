@@ -7,7 +7,7 @@ extern s32 D_8038DB4C;
 extern s32 D_8038DB50;
 extern s32 D_8038DB54;
 extern s32 D_8038E070;
-void func_801BF6C4(s32 arg0);
+extern s32 func_801BF6C4(s32);
 void func_8038BE98(f32 arg0);
 s32 func_8038C548(s32 arg0, s32 arg1);
 

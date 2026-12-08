@@ -1,6 +1,6 @@
 #include "context.h"
 extern struct func_801E58E4_P *D_8038D8D0;
-s32 func_801C1000(s32 a, s32 b);
+extern void func_801C1000(s32, s32);
 extern s32 func_801C1088(s32 a0, s32 a1, s32 a2);
 extern void func_801C10D8(s32 a0, s32 a1);
 extern u32 func_801C1134(s32 a0, s32 a1);

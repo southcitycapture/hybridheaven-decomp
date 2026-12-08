@@ -19,6 +19,7 @@ extern s32 func_80133A24(s32);
 extern void func_801339D0(s32);
 extern void func_80243A78();
 
+extern s32 func_801C2F0C(u16, void *);
 void func_802439EC(func_802439EC_Struct *arg0, s32 arg1) {
     func_802439EC_StackLocals loc;
 

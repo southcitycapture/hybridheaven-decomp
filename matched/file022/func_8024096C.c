@@ -8,7 +8,7 @@ typedef struct func_8024090C_Struct {
     s32 unk1104;
 } func_8024090C_Struct;
 extern func_8024090C_Struct D_801BBBF0;
-extern void func_80203830(s32 arg0, u8 *arg1);
+extern s32 func_80203830(void *, s32);
 
 
 typedef struct func_8024096C_Vals { s32 a, b, c, d, e; } func_8024096C_Vals;

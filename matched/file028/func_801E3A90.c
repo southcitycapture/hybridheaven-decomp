@@ -19,6 +19,7 @@ struct func_801E3A90_S0 { u8 pad[8]; struct func_801E3A90_S1 *u8; };
 
 #define B ((struct func_801E3A90_S0 *)D_801DAB14)
 
+extern s32 func_801CFE28(s32, u16);
 s32 func_801E3A90(s32 arg0, s32 arg1) {
     u64 t;
     struct func_801E3A90_S3 *p;

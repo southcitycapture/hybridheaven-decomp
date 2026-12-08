@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_801CC550(s32);
+extern void func_801CC550(s32);
 extern u8 func_801DAAF0[];
 
 typedef struct func_801E46F0_StructE {

@@ -172,13 +172,13 @@ extern s32 D_801EBD88;
 extern s32 D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_8038D8CC;
 extern s32 func_801C0B8C(u64);
-extern s32 func_801C0D04(s32 arg0, s32 arg1);
+extern void func_801C0D04(s32, s32);
 extern s32 func_801C0DE4(s32 arg0, s32 arg1, s32 arg2);
-extern s32 func_801C0EB0(s32 arg0, s32 arg1);
+extern void func_801C0EB0(s32, s32);
 extern s32 func_801C1974();
 extern s32 func_801C1B1C();
 extern s32 func_801C2420(s32 arg0, void *arg1);
-extern s32 func_801CD044();
+extern void func_801CD044(void);
 extern s32 func_801CE274();
 extern s32 func_801CE284(void);
 extern s32 func_801D2C00();
@@ -221,24 +221,24 @@ extern u8 func_801DAC30[];
 extern u8 func_8038D830[];
 extern u8 func_8038DD54[];
 extern void *func_801BF6B0(s32 arg0);
-extern void D_801CCF48(s32, s32);
+extern s32 D_801CCF48(s32, void *);
 extern void D_8038BA70(void);
 extern void D_8038BD88(f32, f32, s32);
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012CF8C(s32, void *, s32, s32);
-extern void func_801BF628(s32 arg0, s32 *arg1);
-extern void func_801CC318();
-extern void func_801CC458(s32, void *);
-extern void func_801CC4C0(s32, void *);
+extern s32 func_801BF628(s32, void *);
+extern s32 func_801CC318(void);
+extern s32 func_801CC458(s32, s32);
+extern s32 func_801CC4C0(s32, s32);
 extern void func_801CC530(void);
 extern void func_801CC550(s32);
-extern void func_801CCE0C(s32 arg0);
+extern s32 func_801CCE0C(s32);
 extern void func_801CCE50(s32 arg0, s32 arg1, s32 arg2);
 extern void func_801CCE88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_801CCEC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_801CD5C8(s32, s32, s32, s32);
+extern s32 func_801CD5C8(s32, s32, s32, s32);
 extern void func_8038BD50(f32, f32, s32);
 extern void func_8038BED4(void);
 extern void func_8038CB60(f32 arg0, void *arg1);
@@ -751,14 +751,14 @@ s32 func_801E3010(s32 arg0, s32 arg1) {
 #define func_801C0EB0 func_801C0EB0__func_801E305C
 #define func_801C0F18 func_801C0F18__func_801E305C
 
-extern s32 func_801C0EB0(s32, s32);
+extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 
 #undef func_801C0EB0
 #undef func_801C0F18
 #define func_801C0EB0 func_801C0EB0__func_801E305C_54a2e8db
 #define func_801C0F18 func_801C0F18__func_801E305C_54a2e8db
-extern s32 func_801C0EB0(s32, s32);
+extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 
 #define FADE(time, from, to) (((func_80034C24(time) / 1000000.0) / 7) * ((to) - (from)) + (from))
@@ -825,7 +825,7 @@ s32 func_801E3494(s32 arg0, s32 arg1) {
 
 #define func_801C0EB0 func_801C0EB0__func_801E3530
 #define func_801C0F18 func_801C0F18__func_801E3530
-extern s32 func_801C0EB0(s32, s32);
+extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 
 
@@ -833,7 +833,7 @@ extern u64 func_801C0F18(s32, s32);
 #undef func_801C0F18
 #define func_801C0EB0 func_801C0EB0__func_801E3530_d8b0cc1b
 #define func_801C0F18 func_801C0F18__func_801E3530_d8b0cc1b
-extern s32 func_801C0EB0(s32, s32);
+extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 
 /* fade a value from 0 up to its end value over 4 seconds */
@@ -1242,7 +1242,7 @@ struct func_801E4378_Struct2 {
     u8 pad0[0x30];
     struct func_801E4378_Struct3 *unk30;
 };
-extern s32 func_801C0EB0(s32, s32);
+extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 
 s32 func_801E4274(s32 arg0, s32 arg1) {
@@ -1303,7 +1303,7 @@ s32 func_801E43CC(s32 arg0, s32 arg1) {
 #define func_801C0EB0 func_801C0EB0__func_801E442C
 #define func_801C0F18 func_801C0F18__func_801E442C
 
-extern s32 func_801C0EB0(s32, s32);
+extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 
 typedef struct func_801E442C_Struct3 {
@@ -2161,7 +2161,7 @@ s32 func_801E5470(s32 arg0, s32 arg1) {
 
 
 extern s32 func_801CE2D0(s32 a0, s32 a1);
-extern void func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 
 
@@ -2636,6 +2636,7 @@ s32 func_801E60E8(s32 arg0, s32 arg1) {
 
 
 
+extern s32 func_801CEDD4(void);
 s32 func_801E6100(s32 arg0, s32 arg1) {
     if (D_801EB9A4 == 0) {
         goto case0;

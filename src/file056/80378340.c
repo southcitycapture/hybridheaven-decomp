@@ -408,7 +408,6 @@ typedef struct func_8037890C_Vec {
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern void func_80133980(s32);
-extern void D_8013A28C(s32, s32, s32, s32);
 extern s32 func_8013D520(u8, s32, s32);
 extern s32 func_8013D5F4(u8);
 extern s32 D_801494A4(void *, u8, f32, f32, f32, s32);
@@ -1135,7 +1134,7 @@ extern func_80379244_StructG *D_801BBCD0;
 extern u16 func_8014BC78(f32, f32, f32, f32);
 extern s32 func_8014B4A0(u16, void *);
 extern s32 func_8001EF38(f32, f32);
-extern void func_801ED72C(void *, s32, s32, s32);
+extern s32 func_801ED72C(void *, s32, void *, u16);
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))

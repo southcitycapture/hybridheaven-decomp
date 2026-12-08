@@ -1,9 +1,10 @@
 #include "context.h"
 extern s32 D_80208E24;
-extern s32 func_801CC550(s32);
+extern void func_801CC550(s32);
 extern s32 func_801CC564(s32, void *, s32, s32, s32, f32, void *, s32, s32, s32, f32);
 extern u8 func_801D2BC4[];
 
+extern s32 func_801D2C10(void);
 s32 func_801E4014(s32 arg0, s32 arg1) {
     if (D_80208E24 == 0) {
         goto case0;

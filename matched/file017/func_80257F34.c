@@ -16,7 +16,7 @@ extern void func_800058DC(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80133980(s32);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 void func_80258268(void *arg0, s32 arg1);
 
 
@@ -43,9 +43,9 @@ typedef struct func_80257F34_Struct_A0 {
     f32 unk44;
 } func_80257F34_Struct_A0;
 typedef struct func_80257F34_Struct_M { s16 a; s32 b; f32 c; s16 d; } func_80257F34_Struct_M;
-extern void func_801C42DC(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
+extern s32 func_801C42DC(u8, u8, u8, u8, u8, u8, s8, s8, s8, u8, u8, u8, s8, s8, s8, u8, u8, u8, u8, f32, f32, u8, f32);
 extern s32 func_801C2FF8(void);
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern s32 func_8001EF38(f32, f32);
 extern f32 D_8025DD88;
 extern f64 D_8025DD90;

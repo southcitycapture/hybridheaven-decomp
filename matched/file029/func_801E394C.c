@@ -4,12 +4,14 @@ extern void *D_801DAB14;
 extern f64 func_80034C24();
 void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
-extern void func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 f12);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 struct func_801E394C_StructC { u8 pad[4]; f32 unk4; f32 unk8; s32 unkC; };
 struct func_801E394C_StructB { u8 pad[0x2C]; struct func_801E394C_StructC *unk2C; };
 struct func_801E394C_StructA { u8 pad[0x24]; struct func_801E394C_StructB *unk24; };
 struct func_801E394C_Struct { u8 pad[8]; struct func_801E394C_StructA *unk8; };
 void func_8038D33C(f32, f32, s32, s32, f32, f32);
+extern s32 func_801C0DE4();
+extern s32 func_801CE2D0();
 s32 func_801E394C(s32 arg0, s32 arg1) {
     u64 t;
     f32 k;

@@ -64,7 +64,7 @@ extern s32 func_80151700(void *, s32, s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_801C4058(void *, u32, f32, s32);
-extern void func_801C42DC(s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
+extern s32 func_801C42DC(s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
 extern void func_801FBB20(void);
 extern void func_801FBB30(void);
 extern void func_8024ABC0();
@@ -878,8 +878,8 @@ typedef struct func_8024B2A4_Struct {
     u16 unk3C;
 } func_8024B2A4_Struct;
 extern s32 func_801270C0(s32);
-extern void func_801C2F0C(s32, s32);
-extern void func_801FA2E0(void);
+extern s32 func_801C2F0C(u16, void *);
+extern s32 func_801FA2E0(void);
 
 
 void func_8024BB18(s32 arg0, s32 arg1);
@@ -981,7 +981,7 @@ void func_8024BBD4(func_8024BBD4_Struct *arg0, void *arg1) {
 #define func_8024CEA0_StructArg1 func_8024CEA0_StructArg1__func_8024BD1C
 #define func_8024CEA0_StructMid func_8024CEA0_StructMid__func_8024BD1C
 #define func_8024CEA0_StructSub func_8024CEA0_StructSub__func_8024BD1C
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 struct func_8024CEA0_StructArg0 {
     u8 pad0[0x90];
     u16 unk90;
@@ -1035,7 +1035,7 @@ extern void func_8024BF7C();
 #define func_8024CEA0_StructArg1 func_8024CEA0_StructArg1__func_8024BD1C_ceb10839
 #define func_8024CEA0_StructMid func_8024CEA0_StructMid__func_8024BD1C_ceb10839
 #define func_8024CEA0_StructSub func_8024CEA0_StructSub__func_8024BD1C_ceb10839
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 struct func_8024CEA0_StructArg0 {
     u8 pad0[0x90];
     u16 unk90;
@@ -1085,7 +1085,7 @@ extern void func_8024BF7C();
 #define func_8024BD1C_Node func_8024BD1C_Node__func_8024BD1C_f43191f7
 #define func_8024BF7C func_8024BF7C__func_8024BD1C_f43191f7
 #define func_8024CEA0 func_8024CEA0__func_8024BD1C_f43191f7
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_8024CEA0();
 
 
@@ -1212,7 +1212,7 @@ void func_8024BD1C(func_8024BD1C_A0 *arg0, func_8024BD1C_A1 *arg1) {
 #define func_8024A610_Node func_8024A610_Node__func_8024BF7C
 #define func_8024C3BC func_8024C3BC__func_8024BF7C
 #define func_8024C3BC_StructArg func_8024C3BC_StructArg__func_8024BF7C
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 typedef struct func_8024A610_Inner {
     u8 pad0[4];
     f32 unk4;
@@ -1309,7 +1309,7 @@ typedef struct func_8024BF7C_StructResult {
     u8 pad28[0x4C];
     s32 unk74;
 } func_8024BF7C_StructResult;
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern func_8024BF7C_StructResult *func_801505AC(s32);
 extern s32 func_80126880(u16);
 #define BF7C_G ((func_8024BF7C_StructGlobal *) D_801BBBF0)
@@ -1440,7 +1440,7 @@ struct func_8024C560_Struct {
     s32 pad0;
     struct func_8024C560_StructInner *unk4;
 };
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 void func_8024C560(s32 arg0, struct func_8024C560_Struct *arg1);
 
 typedef struct func_8024C3BC_StructInner {
@@ -1685,21 +1685,19 @@ extern void func_8024CA74();
 extern void func_8024CA74();
 
 void func_8024C8F4(s32 arg0, func_8024A610_Node **arg1) {
-    f32 k;
-    struct { s32 a[3]; } sp28;
+    func_8024A610_V sp28;
 
-    *(func_8024A610_V *)&sp28 = D_80164F40;
-    sp28.a[1] = 0x80000600;
+    sp28 = D_80164F40;
+    sp28.b = 0x80000600;
     func_80005E44((void *) arg0, &sp28);
     func_80006214((void *) arg0);
     func_8012C89C((void *) arg0, 0, 0x4B2, 0);
     func_8012D814(arg0, 0x4B2, 1, 1.0f, 1);
-    k = 0.0500000007f;
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (u32) ((u32) &D_80175C58 | 0x40000000);
-    (*arg1)->unk30->unk18 = k;
-    (*arg1)->unk30->unk1C = k;
-    (*arg1)->unk30->unk20 = k;
+    (*arg1)->unk30->unk18 = 0.0500000007f;
+    (*arg1)->unk30->unk1C = 0.0500000007f;
+    (*arg1)->unk30->unk20 = 0.0500000007f;
     (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
     (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
     (*arg1)->unk30->unk4A = D_801BBBF0[0x206];

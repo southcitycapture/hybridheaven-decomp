@@ -4,7 +4,7 @@ extern void func_800058DC(void *, void *);
 extern void func_80020718(s32);
 extern s32 func_8012C6B4(s32);
 extern s32 func_801518D4(u8, u8, s32);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 typedef struct func_80255B30_A0 {
     u8 pad0[0x40]; f32 unk40; f32 unk44; f32 unk48;
     u8 pad4C[0x92 - 0x4C]; u16 unk92; u8 pad94[4];

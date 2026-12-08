@@ -8,7 +8,7 @@ struct func_8024C560_Struct {
     struct func_8024C560_StructInner *unk4;
 };
 extern void func_800058DC(s32, void (*)());
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 void func_8024C560(s32 arg0, struct func_8024C560_Struct *arg1);
 
 typedef struct func_8024C3BC_StructInner {

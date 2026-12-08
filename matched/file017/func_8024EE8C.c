@@ -41,7 +41,7 @@ void func_8024F030(s32 arg0, struct func_8024F030_Struct *arg1);
 extern func_8024EE8C_Struct_Holder *D_801BBCD0;
 extern func_8024EE8C_Struct_Holder *D_801BBCD8;
 extern f32 D_8025D2DC;
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_801FBB20(void);
 
 void func_8024EE8C(func_8024EE8C_Struct *arg0, s32 arg1) {

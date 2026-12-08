@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern struct func_801E337C_Node *D_801DAB14;
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 
 struct func_801E337C_StructQE {
     u8 pad0[4];

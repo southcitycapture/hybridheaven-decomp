@@ -4,6 +4,7 @@ extern u8 func_801DAAF0[];
 
 extern f32 D_801E5A80[];
 
+extern void func_801C78C0(void);
 void func_801E4210(void) {
     u8 *v0;
 

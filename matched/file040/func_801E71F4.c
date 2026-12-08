@@ -25,7 +25,7 @@ extern s32 D_801E8468;
 extern f32 D_801E846C;
 extern f64 func_80034C24();
 extern s32 func_801C0B8C(u64 time);
-extern s32 func_801C0D04(s32 arg0, s32 arg1);
+extern void func_801C0D04(s32, s32);
 extern void func_801C0EB0(s32 a0, s32 a1);
 extern u64 func_801C0F18(s32 a0, s32 a1);
 extern s32 func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);

@@ -115,6 +115,14 @@ def func_unit(root, seg, func):
     return None
 
 
+def unit_functions(root, unit):
+    """The functions splat found in a unit's text (names of its asm/nonmatchings files); [] for a unit with no text."""
+    base = os.path.join(root or HH, "asm", "nonmatchings", unit)
+    if not os.path.isdir(base):
+        return []
+    return sorted(f[:-2] for f in os.listdir(base) if f.endswith(".s") and not f.startswith(("_pad", "_mrg_", "_ro_", "_ap_")))
+
+
 def section_sizes(path):
     from elftools.elf.elffile import ELFFile
     with open(path, "rb") as fh:
@@ -123,7 +131,9 @@ def section_sizes(path):
 
 
 def check(root=None):
-    """Problems (list of strings): every listed function exists; units assembling .s source have a listed function."""
+    """Problems (list of strings): every listed function exists; units assembling .s source have a listed function.
+    A unit marked "data_only": true in libultra.json (an SDK .s with no text, such as libm_vals.s) has nothing to
+    list; it is a problem if the split finds a function in it."""
     with open(os.path.join(root or HH, "tools/hh/libultra.json")) as fh:
         library = json.load(fh)
     listed = load(root)
@@ -132,6 +142,11 @@ def check(root=None):
         if func_unit(root, seg, func) is None:
             problems.append("%s %s: no asm/nonmatchings file" % (seg, func))
     for unit, entry in sorted(library.items()):
+        if entry.get("data_only"):
+            if not asm_sources(entry) or unit_functions(root, unit):
+                problems.append("%s is marked data_only but %s" % (unit, "has functions: %s" % unit_functions(root, unit)
+                                                                   if asm_sources(entry) else "assembles no .s source"))
+            continue
         if asm_sources(entry) and not any(func_unit(root, s, f) == unit for s, f in listed):
             problems.append("%s assembles %s but lists no function in %s" % (unit, asm_sources(entry), TSV))
     return problems

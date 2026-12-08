@@ -1,9 +1,9 @@
 #include "context.h"
 
 extern s32 func_801CCE0C(s32);
-extern s32 func_801CCE50(s32, s32, s32);
-extern s32 func_801CCE88(s32, s32, s32, s32);
-extern s32 func_801CCEC8(s32, s32, s32, s32);
+extern void func_801CCE50(u8, u8, u8);
+extern void func_801CCE88(s32, u8, u8, u8);
+extern void func_801CCEC8(s32, s8, s8, s8);
 
 s32 func_801E1E08(s32 arg0, s32 arg1) {
     func_801CCE0C(2);

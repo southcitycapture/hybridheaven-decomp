@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern u8 *D_801DAB14;
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 
 #define FUNC_801F9450_NEXT(p) (*(u8 **)((u8 *)(p) + 0x8))
 #define FUNC_801F9450_SUB(p, off) (*(u8 **)((u8 *)(p) + (off)))

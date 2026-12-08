@@ -29,7 +29,8 @@ extern func_803709D0_StructGlobal D_801BBBF0;
 extern u8 D_80387BB0[];
 extern void *func_80005670();
 
-void func_803709D0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4) {
+typedef struct func_803709D0_Vec { f32 x, y, z; } func_803709D0_Vec;
+void func_803709D0(s32 arg0, func_803709D0_Vec arg1, u8 arg4) {
     u8 *var_v1;
     u8 *var_a2;
     func_803709D0_StructObj *temp_v0;
@@ -48,9 +49,9 @@ void func_803709D0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4) {
         temp_v0 = func_80005670((void *)arg0, D_80387BB0, var_a2);
         if (temp_v0 != NULL) {
             temp_v0->unk68 = var_v1;
-            temp_v0->unk6C = arg1;
-            temp_v0->unk70 = arg2;
-            temp_v0->unk74 = arg3;
+            temp_v0->unk6C = arg1.x;
+            temp_v0->unk70 = arg1.y;
+            temp_v0->unk74 = arg1.z;
             temp_v0->unk78 = arg4;
             temp_v0->unk79 = 0;
             temp_v0->unk7A = 0;

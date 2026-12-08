@@ -3,7 +3,7 @@ extern void func_801CCE50(s32 a0, s32 a1, s32 a2);
 extern void func_801CCE88(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_801CCEC8(s32 a0, s32 a1, s32 a2, s32 a3);
 
-extern void func_801CCE0C(s32 a0);
+extern s32 func_801CCE0C(s32);
 
 s32 func_801E33C0(s32 arg0, s32 arg1) {
     func_801CCE0C(2);

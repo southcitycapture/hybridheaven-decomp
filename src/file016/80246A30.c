@@ -133,7 +133,7 @@ struct func_80246CF8_Struct {
     s16 g, h, i;
 };
 extern s32 func_801C2FF8();
-extern void func_801C2F0C(s32, s16 *);
+extern s32 func_801C2F0C(u16, void *);
 void func_80246D90(void *arg0, s32 arg1);
 void func_80246CF8(s32 arg0, s32 arg1) {
     struct func_80246CF8_Struct s;
@@ -155,7 +155,7 @@ void func_80246CF8(s32 arg0, s32 arg1) {
 
 #define func_80246E00 func_80246E00__func_80246D90
 
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern void func_80246E00();
 
 struct func_80246D90_Struct {
@@ -191,7 +191,7 @@ struct func_80246E00_Struct {
 extern void func_80246ED4();
 extern void func_80133980(s32 arg0);
 extern void func_801339D0(s32 arg0);
-extern s32 func_801FBB20();
+extern void func_801FBB20(void);
 
 void func_80246E00(struct func_80246E00_Struct *arg0, s32 arg1) {
     s32 flag;

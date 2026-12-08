@@ -30,6 +30,7 @@ typedef struct func_802478B4_StructState {
 } func_802478B4_StructState;
 void func_80247A2C(s32 arg0, s32 arg1);
 extern s32 func_800178E8(void);
+extern s32 D_801C2F0C();
 void func_802478B4(s32 arg0, s32 arg1) {
     func_802478B4_StructState *p;
     func_802478B4_Struct s;

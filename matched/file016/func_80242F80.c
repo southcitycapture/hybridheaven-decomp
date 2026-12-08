@@ -1,5 +1,5 @@
 #include "common.h"
-extern void B_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 B_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 D_801BBCD0;
 void func_800058DC(void *, void *);
 extern s32 func_80150584();

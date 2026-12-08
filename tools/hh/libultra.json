@@ -23,8 +23,13 @@
   "mips": "-mips2 -o32",
   "opt": "-O1",
   "src": "src/os/setintmask.s",
+  "flags": "-DNDEBUG"
+ },
+ "main/80026890": {
+  "mips": "-mips2 -o32",
+  "opt": "-O3",
+  "src": "src/audio/sl.c",
   "flags": "-DNDEBUG",
-  "additional": [{"src": "src/audio/sl.c", "opt": "-O3"}],
   "storage": {".data": ["0x800498F0", "0x10"]}
  },
  "main/80026950": {
@@ -59,8 +64,13 @@
   "opt": "-O1",
   "src": "src/os/thread.c",
   "flags": "-DNDEBUG",
-  "additional": [{"src": "src/libc/bzero.s", "opt": "-O2"}],
   "storage": {".data": ["0x80049930", "0x20"]}
+ },
+ "main/800279F0": {
+  "mips": "-mips2 -o32",
+  "opt": "-O2",
+  "src": "src/libc/bzero.s",
+  "flags": "-DNDEBUG"
  },
  "main/80027A90": {
   "mips": "-mips2 -o32",
@@ -440,8 +450,13 @@
   "mips": "-mips2 -o32",
   "opt": "-O1",
   "src": "src/io/sptaskyielded.c",
-  "flags": "-DNDEBUG",
-  "additional": [{"src": "src/libc/bcmp.s", "opt": "-O2"}]
+  "flags": "-DNDEBUG"
+ },
+ "main/80031070": {
+  "mips": "-mips2 -o32",
+  "opt": "-O2",
+  "src": "src/libc/bcmp.s",
+  "flags": "-DNDEBUG"
  },
  "main/80031190": {
   "mips": "-mips2 -o32",
@@ -728,5 +743,11 @@
  "main/800350D0": {
   "src": "src/asm_sdk/rspboot.s",
   "handwritten": true
+ },
+ "main/8004D4D0": {
+  "mips": "-mips2 -o32",
+  "opt": "-O1",
+  "src": "src/gu/libm_vals.s",
+  "data_only": true
  }
 }

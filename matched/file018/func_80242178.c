@@ -10,8 +10,8 @@ struct func_80242178_Struct {
 };
 
 extern void func_8001F74C();
-extern void func_80203830(s32, void *);
-extern void func_8020394C();
+extern s32 func_80203830(void *, s32);
+extern s32 func_8020394C(void);
 extern void func_800058DC(s32, void *);
 extern u8 D_80257618[];
 extern struct func_80242178_Struct D_801BBBF0;

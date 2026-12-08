@@ -1,5 +1,6 @@
 #include "context.h"
 
+extern s32 func_801D03F8(void);
 s32 func_801EDF64(s32 arg0, s32 arg1) {
     struct func_801E1D84_StructA *a;
 

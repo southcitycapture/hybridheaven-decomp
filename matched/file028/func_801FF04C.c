@@ -1,6 +1,6 @@
 #include "common.h"
 
-void func_801C4028(s32 a0, f32 a1, f32 a2, f32 a3, s32 a4, s32 a5, s32 a6, f32 a7, f32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, s32 a15);
+extern s32 func_801C4028(s32, f32, f32, f32, u16, u16, u16, f32, f32, u8, u8, u8, u8, u8, u8, u16);
 
 s32 func_801FF04C(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x9D2A60) != 0) {

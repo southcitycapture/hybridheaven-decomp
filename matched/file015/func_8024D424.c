@@ -34,7 +34,7 @@ typedef struct func_8024D424_Struct2 {
     f32 unk1F8;
     f32 unk1FC;
 } func_8024D424_Struct2;
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern const u8 D_80259850[];
 extern f32 D_80259A70;
 extern f32 D_80259A74;

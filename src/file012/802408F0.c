@@ -53,7 +53,6 @@ typedef struct func_8024092C_StructC {
     s32 param;
 } func_8024092C_StructC;
 extern s32 func_8012C6B4(s32);
-extern void func_8013A28C(s32, s32, s32, s32);
 extern u32 func_8000E634(func_8024092C_StructB *);
 extern void func_80240BD4(void *, s32);
 extern u16 D_80249500;

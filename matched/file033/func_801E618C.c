@@ -1,6 +1,6 @@
 #include "context.h"
 extern s32 D_801F2DB4;
-extern void func_801CC4D8(s32, s32, s32, s32, f32);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 s32 func_801E618C(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0xE4E1C0) != 0) {

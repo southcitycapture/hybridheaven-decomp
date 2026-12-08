@@ -39,7 +39,7 @@ extern func_8035A5B0_Struct *D_8038CC10;
 extern void *func_80005670(void *, void *);
 extern s32 func_80006214(void *);
 
-void *func_8035A5B0(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5) {
+void *func_8035A5B0(void *arg0, s32 arg1, func_8035A490_Struct v, u8 arg5) {
     func_8035A5B0_Struct *s2;
     u8 *s1;
     s32 sp4C;
@@ -59,14 +59,14 @@ void *func_8035A5B0(void *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5)
     D_8038CC10 = func_80005670(arg0, D_80385554);
     if (D_8038CC10 != NULL) {
         D_8038CC10->unk40 = arg5;
-        D_8038CC10->unk6C = arg2;
-        D_8038CC10->unk70 = arg3;
-        D_8038CC10->unk74 = arg4;
+        D_8038CC10->unk6C = v.x;
+        D_8038CC10->unk70 = v.y;
+        D_8038CC10->unk74 = v.z;
         func_80006214(s2);
         if (s1[0x2DA] != 0) {
             func_8013A334(&sp38.v,(s32)D_8008DA88, sp4C, 0x1A);
         } else {
-            sp38.v = func_8035A490((void *)s2, (s32)D_8008DA88, arg2, arg3, arg4);
+            sp38.v = func_8035A490((void *)s2, (s32)D_8008DA88, v.x, v.y, v.z);
         }
         func_80006214(arg0);
         D_8038CC10->unk80 = sp38.v.x;

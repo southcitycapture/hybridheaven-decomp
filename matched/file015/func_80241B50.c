@@ -1,8 +1,8 @@
 #include "context.h"
 
 extern void func_80241BBC(s32 arg0, s32 arg1);
-extern s32 func_801C3044(void);
-extern void func_801C2F0C(s32, s16 *);
+extern s32 func_801C3044();
+extern s32 func_801C2F0C(u16, void *);
 extern void func_800058DC(void *, void *);
 
 typedef struct func_80241B50_Struct {

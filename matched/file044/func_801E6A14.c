@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern s32 func_80005670(void *a0, void *a1);
-extern s32 func_801CC530();
-extern s32 func_801CEDBC(s32 arg0);
-extern s32 func_801CEDC8(s32 arg0);
-extern s32 func_801D367C(s32 arg0);
+extern void func_801CC530(void);
+extern void func_801CEDBC(s32);
+extern void func_801CEDC8(s32);
+extern void func_801D367C(s32);
 extern u8 D_801DAD14[];
 extern u8 D_801DB360[];
 extern u8 func_801DAAF0[];

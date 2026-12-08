@@ -42,7 +42,7 @@ extern s32 D_801BBC2C;
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8012C97C(s32, s32);
 extern s32 func_801C2FF8(void);
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern u8 D_80164F40[];
 extern u8 D_8017AD28[];
 extern u8 D_8017AF90[];
@@ -77,7 +77,7 @@ extern void func_8012CF8C(void *, void *, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_80133980(u16);
-extern void func_801C2F0C(s32, void *);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_801C419C(void *, f32, f32, s32, f32);
 extern void func_801FBB30(void);
 extern void func_80241574();
@@ -634,6 +634,8 @@ extern void func_8024245C();
 #define GB(off) (((u8 *)&D_801BBBF0)[off])
 #define CAM (((func_80241C34_StructCamOwner **)((u8 *)&D_801BBBF0 + 0xE0))[0]->unk2C)
 
+extern void func_801C3B2C(u16);
+extern void func_801C3B10(s32);
 void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **arg1) {
     func_80241C34_StructCmd sp70;
 

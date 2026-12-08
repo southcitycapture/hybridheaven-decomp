@@ -56,7 +56,7 @@ struct func_801E7ECC_Struct1 {
 
 void func_8038BD50(f32, f32, f32);
 void D_8038BD88(f32, f32, f32);
-void func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern f64 func_80034C24();
 u64 func_801C0B2C();
 struct func_801E7ECC_Struct1;

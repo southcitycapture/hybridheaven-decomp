@@ -129,7 +129,7 @@ typedef struct func_8037BE10_StructGlob {
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_801E5010(void);
+extern void func_801E5010(void *, s32);
 extern void func_8037C8F8(void *, s32, void *, s32);
 extern s32 func_801C5A1C(f32,f32,f32,f32,f32,f32);
 extern s32 func_801F11C0(f32,f32,f32,f32,s16);
@@ -515,7 +515,6 @@ extern func_8037C8F8_StructGlob D_801BBBF0;
 extern f32 D_80388A74;
 extern s32 D_80010550(s32, void *);
 extern u16 func_80010550(u32 **, void *);
-extern void func_8013A28C(s32, s32, s32, s32);
 extern u16 func_80011140(s32, s32, func_8037C8F8_StructArg, s32);
 
 #undef ACT

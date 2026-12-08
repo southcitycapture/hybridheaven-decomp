@@ -4,7 +4,7 @@ extern f32 D_801FB9CC;
 extern f64 func_80034C24();
 u64 func_801C0B2C();
 s32 func_801C0B8C(u64 time);
-void func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 struct func_801EC668_StructE {
     u8 pad0[0x8];
     f32 unk8;

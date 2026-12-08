@@ -2,7 +2,7 @@
 
 extern s32 D_801E9800;
 extern s32 func_801C0B8C(u64 time);
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 typedef struct func_801E4428_StructFl {
     u8 pad0[0x4];
     f32 unk4;

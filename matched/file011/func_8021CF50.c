@@ -24,7 +24,7 @@ typedef struct func_8021CF50_StructGlobal {
 extern void func_8021D264();
 
 extern void func_80020744(s32);
-void func_801FA1C4();
+extern s32 func_801FA1C4(void);
 extern u8 func_80231D84(f32, f32, s32, s16, u8);
 void func_80232278();
 void func_802322E8();

@@ -19,7 +19,7 @@ struct func_803768AC_S24 {
     f32 *unk2C;
 };
 extern s32 func_800178E8();
-extern void func_801FA2E0();
+extern s32 func_801FA2E0(void);
 extern void func_80375F98(void *, s32);
 extern void func_80379498(s32, s32, f32, s32, f32, f32);
 extern u8 D_80388940[];

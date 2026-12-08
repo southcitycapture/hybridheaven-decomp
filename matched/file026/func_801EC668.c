@@ -25,7 +25,7 @@ struct func_801EC668_StructA {
     struct func_801EC668_StructB *unk24;
 };
 
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern struct func_801EC668_StructA func_801DAAF0;
 
 s32 func_801EC668(s32 arg0, s32 arg1) {

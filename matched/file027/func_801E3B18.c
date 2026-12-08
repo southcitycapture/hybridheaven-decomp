@@ -17,6 +17,7 @@ struct func_801E3B18_Outer {
     struct func_801E3B18_Struct2 *unk4;
 };
 
+extern s32 func_801C2F4C(void);
 s32 func_801E3B18(s32 arg0, s32 arg1) {
     if ((func_801C0B8C(0x18CBA80) != 0) && (func_801C2F4C() != 0)) {
         D_801F3BD4 = ((struct func_801E3B18_Outer *)D_8038D8D0)->unk4->unk30->unk8;

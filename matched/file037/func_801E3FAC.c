@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_801C7DE8(void *, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+extern s32 func_801C7DE8(s32 *, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 D_801E6E10[];
 extern u8 D_801E6E14[];
 extern u8 D_801E6E18[];

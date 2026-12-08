@@ -24,6 +24,9 @@ extern void func_801339D0(s32);
 extern u8 func_80243678[];
 
 extern void func_80020718(s32);
+extern void func_801C3B2C(u16);
+extern void func_801C3B10(s32);
+extern void func_801FBB30(void);
 void func_80243420(func_80243420_Arg *arg0, func_80243420_Mid **arg1) {
     func_80243420_Vec sp;
     f32 t;

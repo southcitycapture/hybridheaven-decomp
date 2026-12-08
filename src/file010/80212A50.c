@@ -221,23 +221,19 @@ typedef struct {
 } func_80212CF8_StructO;
 
 void func_80212CF8(func_80212CF8_Struct0 *arg0, func_80212CF8_StructO **arg1) {
-    f32 k;
-    struct {
-        s32 a[3];
-    } sp;
+    struct func_802070F4_Local sp;
 
-    *(struct func_802070F4_Local *)&sp = D_80164F40;
-    sp.a[1] = 0x80000600;
+    sp = D_80164F40;
+    sp.unk4 = 0x80000600;
     func_80005E44(arg0, &sp);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 0);
     func_8012D918(arg0, 0x4B7, 0, 0, 0);
-    k = (0.07f);
     ((s32 *)(*arg1)->unk30)[9] |= 0x60300;
     ((s32 *)(*arg1)->unk30)[12] = (s32)D_80217CE0 | 0x40000000;
-    ((f32 *)(*arg1)->unk30)[6] = k;
-    ((f32 *)(*arg1)->unk30)[7] = k;
-    ((f32 *)(*arg1)->unk30)[8] = k;
+    ((f32 *)(*arg1)->unk30)[6] = 0.07f;
+    ((f32 *)(*arg1)->unk30)[7] = 0.07f;
+    ((f32 *)(*arg1)->unk30)[8] = 0.07f;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
@@ -325,21 +321,19 @@ typedef struct {
 } func_80212EAC_Arg0;
 
 void func_80212EAC(func_80212EAC_Arg0 *arg0, func_80212EAC_Outer **arg1) {
-    f32 k;
-    struct { s32 a[3]; } sp28;
+    struct func_802070F4_Local sp28;
 
-    *(struct func_802070F4_Local *)&sp28 = D_80164F40;
-    sp28.a[1] = 0x80000600;
+    sp28 = D_80164F40;
+    sp28.unk4 = 0x80000600;
     func_80005E44(arg0, &sp28);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 0);
     func_8012D918(arg0, 0x4B7, 0, 0, 0);
-    k = (0.04f);
     (*arg1)->unk30->unk24 |= 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80217CE0 | 0x40000000;
-    (*arg1)->unk30->unk18 = k;
-    (*arg1)->unk30->unk1C = k;
-    (*arg1)->unk30->unk20 = k;
+    (*arg1)->unk30->unk18 = 0.04f;
+    (*arg1)->unk30->unk1C = 0.04f;
+    (*arg1)->unk30->unk20 = 0.04f;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;

@@ -1260,7 +1260,7 @@ struct func_8021FB0C_Struct0 {
     struct func_8021FB0C_Struct2C *unk2C;
 };
 void func_8021FB0C(func_8021E59C_Actor *arg0, struct func_8021FB0C_Struct0 **arg1);
-extern void func_802256E4(struct func_8021E52C_Struct *arg0, s32 arg1, s32 arg2);
+extern void *func_802256E4(void *, s32, u8);
 
 
 struct func_8021ECD4_StructActor {

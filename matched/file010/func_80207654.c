@@ -39,15 +39,13 @@ extern u8 D_80217B60[];
 extern f32 D_8021A820;
 
 void func_80207654(func_80207654_StructA *arg0, func_80207654_StructO **arg1) {
-    f32 k;
-    struct { s32 a[3]; } sp20;
+    struct func_802070F4_Local sp20;
 
-    *(struct func_802070F4_Local *)&sp20 = D_80164F40;
-    sp20.a[1] = 0x80000600;
+    sp20 = D_80164F40;
+    sp20.unk4 = 0x80000600;
     func_80005E44(arg0, &sp20);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 0xD7, 1);
-    k = 0.00999999978f;
     (*arg1)->u30->u24 |= 0x100;
     (*arg1)->u30->u30 = (s32)D_80217B60 | 0x40000000;
     (*arg1)->u30->u4 = arg0->u94;
@@ -56,9 +54,9 @@ void func_80207654(func_80207654_StructA *arg0, func_80207654_StructO **arg1) {
     (*arg1)->u30->u10 = arg0->uA0;
     (*arg1)->u30->u12 = arg0->uA2;
     (*arg1)->u30->u14 = arg0->uA4;
-    (*arg1)->u30->u18 = k;
-    (*arg1)->u30->u1C = k;
-    (*arg1)->u30->u20 = k;
+    (*arg1)->u30->u18 = 0.00999999978f;
+    (*arg1)->u30->u1C = 0.00999999978f;
+    (*arg1)->u30->u20 = 0.00999999978f;
     if (arg0->uA8 == 0) {
         (*arg1)->u30->u48 = 0;
     } else {

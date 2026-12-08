@@ -13,8 +13,8 @@ typedef struct func_80241F20_Struct {
 #define G ((func_80241F20_Struct *)&D_801BBBF0)
 extern void func_800058DC(void *, void *);
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801C2F0C(s32, s16 *);
-extern s32 func_801C3044(void);
+extern s32 func_801C2F0C(u16, void *);
+extern s32 func_801C3044();
 typedef struct func_80241F20_Arg { u8 pad0[0x3C]; u16 unk3C; } func_80241F20_Arg;
 void func_80241F20(func_80241F20_Arg *arg0, s32 arg1);
 

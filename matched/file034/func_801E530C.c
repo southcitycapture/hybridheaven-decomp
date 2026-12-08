@@ -24,6 +24,7 @@ typedef struct func_801E530C_StructG {
 extern f32 *func_801CE2C4();
 extern f32 D_801E965C;
 
+extern s32 func_801CE2D0();
 s32 func_801E530C(s32 arg0, s32 arg1) {
     f32 *v;
     f32 f;

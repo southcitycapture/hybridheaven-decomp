@@ -43,9 +43,9 @@ extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4(s32);
 extern void func_80133980(s32);
-extern void func_801C2F0C(s32 arg0, void *arg1);
-extern s32 func_801C3044(void);
-extern void func_801DFAA4(void *, s32);
+extern s32 func_801C2F0C(u16, void *);
+extern s32 func_801C3044();
+extern s32 func_801DFAA4(void *, u8);
 typedef struct func_80248F7C_A0 {
     u8 pad0[0x3C];
     u16 unk3C;

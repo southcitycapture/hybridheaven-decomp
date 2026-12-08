@@ -8,8 +8,8 @@ typedef struct func_8024BF80_Struct {
     u8 pad[0x10];
 } func_8024BF80_Struct;
 
-extern s32 func_801C3044(void);
-extern void func_801C2F0C(s32, func_8024BF80_Struct *);
+extern s32 func_801C3044();
+extern s32 func_801C2F0C(u16, void *);
 extern void func_800058DC(void *, void *);
 extern void func_8024BFEC();
 

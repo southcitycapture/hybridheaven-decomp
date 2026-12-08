@@ -12,7 +12,7 @@ struct func_8024D2A4_Top {
 extern struct func_8024D2A4_Top D_801BBBF0;
 extern void func_800058DC(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-void func_801C2F0C(s32, f32 *);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_8024D898();
 
 extern const u8 D_80259890[];

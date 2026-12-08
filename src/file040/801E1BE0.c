@@ -220,12 +220,12 @@ extern s32 D_801E8468;
 extern s32 D_8038C17C(f32, f32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 D_8038D850;
 extern s32 D_8038D8CC;
-extern s32 func_801C0D04(s32 arg0, s32 arg1);
+extern void func_801C0D04(s32, s32);
 extern s32 func_801C2570(s32 arg0, void *arg1);
 extern s32 func_801C7DE8(u8 *, s32, s32, s32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_801C7F40();
-extern s32 func_801C8098();
-extern s32 func_801CD044();
+extern void func_801C7F40(void);
+extern void func_801C8098(void);
+extern void func_801CD044(void);
 extern s32 func_801CE274();
 extern s32 func_801CE284(void);
 extern s32 func_801CEDD4();
@@ -274,24 +274,24 @@ extern u8 func_801DAC30[];
 extern u8 func_8038DD54[];
 extern u8 func_8038DDD4[];
 extern void **D_8038D8D0;
-extern void D_801C4028(s32, f32, f32, f32, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32, s32, s32);
-extern void D_801CCF48(s32, s32);
+extern s32 D_801C4028(s32, f32, f32, f32, u16, u16, u16, f32, f32, u8, u8, u8, u8, u8, u8, u16);
+extern s32 D_801CCF48(s32, void *);
 extern void D_8038BA70(void);
 extern void D_8038C158(void);
 extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_801BF628(s32 arg0, s32 *arg1);
-extern void func_801C2420(s32 arg0, void *arg1);
+extern s32 func_801BF628(s32, void *);
+extern s32 func_801C2420(s32, void *);
 extern void func_801C4028(s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_801C7DB4(void);
 extern void func_801C7F74(void *, s32, f32, f32, f32, f32, f32, f32, f32, s32);
-extern void func_801CC318(void);
-extern void func_801CC458(s32 arg0, void *arg1);
-extern void func_801CC4C0(s32 arg0, void *arg1);
+extern s32 func_801CC318(void);
+extern s32 func_801CC458(s32, s32);
+extern s32 func_801CC4C0(s32, s32);
 extern void func_801CC530(void);
-extern void func_801CCE0C(s32 arg0);
+extern s32 func_801CCE0C(s32);
 extern void func_801CCE50(s32 arg0, s32 arg1, s32 arg2);
 extern void func_801CCE88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_801CCEC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -1725,7 +1725,7 @@ s32 func_801E5D38(s32 arg0, s32 arg1) {
     return 2;
 }
 
-extern void func_801CC4D8(s32 a, s32 b, s32 c, s32 d, f32 scale);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 s32 func_801E5DF4(s32 arg0, s32 arg1) {
     if (func_801CE284() != 0) {

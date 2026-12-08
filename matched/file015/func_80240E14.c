@@ -9,7 +9,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80020718(s32);
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801C2F0C(s32, s16 *);
+extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C2FF8();
 typedef struct func_80240E14_Arg { u8 pad0[0x3C]; u16 unk3C; } func_80240E14_Arg;
 typedef struct func_80240E14_Loc {

@@ -15,7 +15,7 @@ typedef struct func_80241E1C_Struct {
 } func_80241E1C_Struct;
 
 extern s32 func_801268F4(s32);
-extern void func_80203830(s32 arg0, u8 *arg1);
+extern s32 func_80203830(void *, s32);
 extern void func_80241EF4();
 extern u8 D_80250054[];
 void func_80241E1C(s32 arg0, s32 arg1) {

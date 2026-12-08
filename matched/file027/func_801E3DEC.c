@@ -5,6 +5,7 @@ struct func_801E3DEC_StructOuter {
     func_801E390C_Struct2 *unk8;
 };
 
+extern s32 func_801C2F4C(void);
 s32 func_801E3DEC(s32 arg0, s32 arg1) {
     f32 sp1C;
 

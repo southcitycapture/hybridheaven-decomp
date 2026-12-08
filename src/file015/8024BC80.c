@@ -30,7 +30,7 @@ extern s32 func_80151478(s32);
 extern s32 func_80151790(s32);
 extern s32 func_801517CC(s32);
 extern s32 func_801C2FF8(void);
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern s32 func_801C3DC8(s32, s32, s32, s32, f32, f32, f32, f32, f32);
 extern u8 D_8017AD28[];
 extern u8 D_801BC3D8[];
@@ -196,7 +196,7 @@ const u8 D_80259450[0x34] =
 #define func_8024BF80 func_8024BF80__func_8024BEF0
 
 struct func_8024BF80_Struct;
-extern void func_801C2F0C(s32, struct func_8024BF80_Struct *);
+extern s32 func_801C2F0C(u16, void *);
 void func_8024BF80(s32 arg0, s32 arg1);
 
 typedef struct func_8024BEF0_Struct {
@@ -242,7 +242,7 @@ typedef struct func_8024BF80_Struct {
     u8 pad[0x10];
 } func_8024BF80_Struct;
 
-extern void func_801C2F0C(s32, func_8024BF80_Struct *);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_8024BFEC();
 
 void func_8024BF80(s32 arg0, s32 arg1) {
@@ -386,7 +386,7 @@ typedef struct func_8024BF80_Struct {
     s16 unkC;
     u8 pad[0x10];
 } func_8024BF80_Struct;
-extern void func_801C2F0C(s32, struct func_8024BF80_Struct *);
+extern s32 func_801C2F0C(u16, void *);
 
 
 typedef struct func_8024C028_StructPos {

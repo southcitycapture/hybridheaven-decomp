@@ -183,7 +183,7 @@ void func_80240C00(func_80240C00_Struct2 *arg0, s32 arg1) {
 #define func_80241130 func_80241130__func_80240E14
 #define func_80242F38_StructGlobal func_80242F38_StructGlobal__func_80240E14
 extern void func_80020718(s32);
-extern void func_801C2F0C(s32, s16 *);
+extern s32 func_801C2F0C(u16, void *);
 void func_80241130(void * volatile arg0, s32 volatile arg1);
 
 #undef func_80242F38_StructGlobal
@@ -293,7 +293,7 @@ void func_80241130(void * volatile arg0, s32 volatile arg1) {
 #define func_80242F38_StructGlobal func_80242F38_StructGlobal__func_80241214
 extern s32 func_800178E8();
 extern void func_80133980(s32);
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 
 #undef func_80242F38_StructGlobal
 extern void func_802412F8();
@@ -342,7 +342,7 @@ extern u8 D_802581B8[];
 #define func_802412F8_StructA func_802412F8_StructA__func_802412F8_24b5a237
 #define func_802412F8_StructB func_802412F8_StructB__func_802412F8_24b5a237
 #define PLAYER ((func_802412F8_StructA *)D_801BBCD0)
-extern void func_801C2F0C(s32, s16 *);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_80240C00();
 
 

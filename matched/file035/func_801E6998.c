@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 func_801D62D0();
-extern void func_801CC4D8(s32, s32, s32, s32, f32);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 s32 func_801E6998(s32 arg0, s32 arg1) {
     if (func_801D62D0() != 0) {

@@ -5,7 +5,7 @@ extern void func_800058DC(void *, void *);
 extern s32 func_800178E8();
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80133980(s32);
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern void func_802412F8();
 void func_80241214(s32 arg0, s32 arg1) {
     if ((func_801C3044() == 0) && (func_800178E8() != 0)) {

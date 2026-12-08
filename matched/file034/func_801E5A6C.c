@@ -5,6 +5,7 @@ extern f64 D_801E9680;
 extern f32 D_801E9688;
 extern f32 D_801E968C;
 
+extern s32 D_801CF3CC(void);
 s32 func_801E5A6C(s32 arg0, s32 arg1) {
     u64 t;
     f64 r;

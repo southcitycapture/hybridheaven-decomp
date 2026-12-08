@@ -2,7 +2,7 @@
 extern s32 D_801E4E70;
 extern s32 func_801C0B8C(u64);
 
-extern void func_801C4028(s32, f32, f32, f32, s32, s32, s32, f32, f32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_801C4028(s32, f32, f32, f32, u16, u16, u16, f32, f32, u8, u8, u8, u8, u8, u8, u16);
 
 s32 func_801E2990(s32 arg0, s32 arg1)
 {

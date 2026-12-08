@@ -105,7 +105,6 @@ struct func_80216550_Struct2 {
     u8 pad0[0x244];
     u16 unk244;
 };
-extern s32 func_8013D4A0(u8);
 extern s32 func_8014B3F0(u16);
 extern s32 func_8014B4A0(u16, void *);
 extern s32 func_8014BC78(f32, f32, f32, f32);

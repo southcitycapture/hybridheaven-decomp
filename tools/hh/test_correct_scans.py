@@ -157,6 +157,24 @@ class Addresses(Tree):
 
 
 class Declarations(Tree):
+    def test_overlay_call_resolved_by_load_graph(self):
+        """12-08: an overlay address two overlays map is resolved when only one can be loaded with the caller"""
+        with open(self.root + "/hybridheaven.yaml", "w") as fh:
+            fh.write(YAML.replace("  - [0x5000]", "  - name: ovlC\n    type: code\n    start: 0x5000\n    vram: 0x80200000\n"
+                                                  "    bss_size: 0\n  - [0x6000]"))
+        files = {"ovlA/a.c": "s32 func_80100000(void) { return 1; }\n",
+                 "ovlB/b.c": "void func_80100000(void) {}\n",
+                 "ovlC/c.c": "s32 func_80200000(void) { return func_80100000(); }\n"}
+        self.assertIn(("implicit_call.unresolved", "func_80100000"),
+                      [(f["kind"], f["symbol"]) for f in self.scan(decl_scan, files)])
+        os.makedirs(self.root + "/tools/hh")
+        with open(self.root + "/tools/hh/overlay_graph.json", "w") as fh:
+            fh.write('{"always": ["main"], "unknown": [], "sets": [{"load": ["ovlA", "ovlC"]}, {"load": ["ovlB"]}]}')
+        decl_scan._GRAPH.pop(self.root, None)
+        got = [(f["kind"], f["symbol"]) for f in self.scan(decl_scan, files)]
+        self.assertIn(("implicit_call.int", "func_80100000"), got)
+        self.assertNotIn(("implicit_call.unresolved", "func_80100000"), got)
+
     def test_returns_params_and_calls(self):
         got = self.scan(decl_scan, {
             "main/def.c": """

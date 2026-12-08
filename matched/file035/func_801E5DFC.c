@@ -1,6 +1,6 @@
 #include "context.h"
 s32 func_801C0B8C(u64 time);
-extern void func_801CC4D8(s32, s32, s32, s32, f32);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 extern void func_801CE3C4(s32);
 extern void func_801CE3D0(s32 arg0);
 

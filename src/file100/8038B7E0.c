@@ -8,7 +8,7 @@ extern s32 D_8038D850;
 extern s32 D_8038D854;
 extern s32 D_8038DD60;
 
-void func_801BF6C4(s32 arg0);
+extern s32 func_801BF6C4(s32);
 void func_800058DC(s32 arg0, void *arg1);
 extern void func_8038B838(s32 arg0, s32 arg1);
 void func_8038B8FC(void);
@@ -38,7 +38,7 @@ void func_8038B838(s32 arg0, s32 arg1) {
 #undef func_8038B87C
 
 
-extern void func_801BF850(void *arg0, s32 arg1, void *arg2);
+extern s32 func_801BF850(void (**)(), s32, void *);
 extern u8 D_8038D810[];
 extern u8 D_8038DD80[];
 
@@ -56,7 +56,7 @@ s32 func_8038B8C0(void) {
 
 #define func_8038B8FC func_8038B8FC__func_8038B8CC
 extern u8 D_8038DD68[];
-void func_801C250C(void *);
+extern s32 func_801C250C(void *);
 void func_8038B8FC(void);
 
 s32 func_8038B8CC(void) {
@@ -164,7 +164,7 @@ s32 func_8038BA8C(void) {
 
 #define func_8038BB6C func_8038BB6C__func_8038BAA8
 
-void func_801C25B0(void *);
+extern s32 func_801C25B0(void *);
 void func_8038BB6C(void);
 extern u8 D_8038DD90[];
 extern u8 D_8038DF70[];

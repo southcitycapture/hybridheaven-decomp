@@ -84,12 +84,12 @@ extern s32 D_8038C17C(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32
 extern s32 D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_8038D8CC;
 extern s32 func_801C0B8C(u64);
-extern s32 func_801C1000(s32, s32);
+extern void func_801C1000(s32, s32);
 extern s32 func_801C1088(s32, s32, s32);
 extern s32 func_801C1134(s32, s32);
 extern s32 func_801C1974();
 extern s32 func_801C1B1C();
-extern s32 func_801CD044();
+extern void func_801CD044(void);
 extern s32 func_801CE274(void);
 extern s32 func_801CE284();
 extern s32 func_801CEDD4();
@@ -98,7 +98,7 @@ extern s32 func_801D3620();
 extern s32 func_801D38B4(void);
 extern s32 func_801D7530();
 extern s32 func_801D7634(s32, s32);
-extern s32 func_801D766C(f32, f32, f32);
+extern void func_801D766C(f32, f32, f32);
 extern s32 func_801D7798(void);
 extern s32 func_801DAAF0[];
 extern s32 func_801DAC30[];
@@ -126,22 +126,22 @@ extern u8 D_801E6E8C[];
 extern u8 D_8038DD90[];
 extern void *D_8038D8D0;
 extern void *func_801BF6B0(s32 arg0);
-extern void D_801CCF48(s32, s32);
+extern s32 D_801CCF48(s32, void *);
 extern void D_8038BA70(void);
 extern void D_8038BD88(f32, f32, s32);
 extern void D_8038C158();
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_801BF628(s32 arg0, s32 *arg1);
+extern s32 func_801BF628(s32, void *);
 extern void func_801C10D8(s32, s32);
-extern void func_801C2420(s32 arg0, void *arg1);
-extern void func_801CC318();
-extern void func_801CC458(s32, void *);
-extern void func_801CC4C0(s32, void *);
-extern void func_801CC4D8(s32, s32, s32, s32, f32);
+extern s32 func_801C2420(s32, void *);
+extern s32 func_801CC318(void);
+extern s32 func_801CC458(s32, s32);
+extern s32 func_801CC4C0(s32, s32);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 extern void func_801CC530();
-extern void func_801CCE0C(s32);
+extern s32 func_801CCE0C(s32);
 extern void func_801CCE50(s32, s32, s32);
 extern void func_801CCE88(s32, s32, s32, s32);
 extern void func_801CCEC8(s32, s32, s32, s32);
@@ -1630,7 +1630,7 @@ s32 func_801E45F8(s32 arg0, s32 arg1) {
     return 2;
 }
 
-void func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 
 #define FUNC_801E46A4_BASE (*(u8 **)D_801DAB14)
 #define FUNC_801E46A4_OBJ (*(u8 **)(FUNC_801E46A4_BASE + 8))
@@ -1657,7 +1657,7 @@ s32 func_801E476C(s32 arg0, s32 arg1) {
 }
 
 #define func_801CC4D8 func_801CC4D8__func_801E477C
-void func_801CC4D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 s32 func_801E477C(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x70EA40) != 0) {
@@ -1760,7 +1760,7 @@ s32 func_801E4A58(s32 arg0, s32 arg1) {
 }
 
 #define func_801CC4D8 func_801CC4D8__func_801E4A68
-void func_801CC4D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 s32 func_801E4A68(s32 arg0, s32 arg1) {
     if (((func_801E23C4_Struct *)func_801BF6B0(0))->unkC >= 0x16) {
@@ -1787,7 +1787,7 @@ s32 func_801E4B24(s32 arg0, s32 arg1) {
 
 #define func_801CC4D8 func_801CC4D8__func_801E4B34
 
-void func_801CC4D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 s32 func_801E4B34(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x022CF220) != 0) {
@@ -1828,7 +1828,7 @@ s32 func_801E4C48(s32 arg0, s32 arg1) {
 
 #define func_801CC4D8 func_801CC4D8__func_801E4CA0
 
-extern void func_801CC4D8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 s32 func_801E4CA0(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x02625A00) != 0) {
@@ -2488,7 +2488,7 @@ s32 func_801E5DFC(s32 arg0, s32 arg1) {
 
 #define func_801CC470 func_801CC470__func_801E5E40
 
-void func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 a4);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 
 #define FUNC_801E5E40_BASE (*(u8 **)D_801DAB14)
 #define FUNC_801E5E40_OBJ (*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(FUNC_801E5E40_BASE + 8) + 8) + 8) + 8))

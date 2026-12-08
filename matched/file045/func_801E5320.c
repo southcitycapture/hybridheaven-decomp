@@ -21,7 +21,7 @@ struct func_801E337C_Node {
     struct func_801E337C_Mid *unk8;
 };
 extern struct func_801E337C_Node *D_801DAB14;
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 struct func_801E5320_Struct4 {
     u8 pad0[0x4];
     f32 unk4;

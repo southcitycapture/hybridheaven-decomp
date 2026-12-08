@@ -19,7 +19,7 @@ extern s32 func_8001EF38(f32, f32);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 extern s32 func_801FD68C(void *);
 extern f32 func_801FD780(u8);
-extern void func_801FDB3C(s32);
+extern s32 func_801FDB3C(s32);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 extern f64 D_8024F068;
 extern f64 D_8024F070;

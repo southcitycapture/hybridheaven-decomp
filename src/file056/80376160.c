@@ -61,7 +61,7 @@ extern void func_801C4908(void *, s32, s32, s32);
 extern void func_801C4A5C(s32, s32);
 extern void func_801CD878(void *, void **);
 extern void func_801CD994(u8, u8, u8, u8);
-extern void func_801FA2E0();
+extern s32 func_801FA2E0(void);
 extern void func_80375F98(void *, s32);
 extern void func_80376218();
 extern void func_803762E0();

@@ -15,24 +15,22 @@ extern f32 D_80389AEC;
 
 extern s32 func_8012C6B4(s32);
 void func_803816EC(struct func_803816EC_StructArg0 *arg0, struct func_803813A8_StructOut **arg1) {
-    f32 k;
-    struct { s32 a[3]; } sp28;
+    struct func_803813A8_Struct16 sp28;
 
-    *(struct func_803813A8_Struct16 *)&sp28 = D_80164F40;
-    sp28.a[1] = 0x80000600;
+    sp28 = D_80164F40;
+    sp28.b = 0x80000600;
     func_80005E44(arg0, &sp28);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 0x4B2, 0);
     func_8012D814(arg0, 0x4B2, 1, 1.0f, 1);
-    k = 0.00100000005f;
     (*arg1)->unk30->unk24 = 0x60300;
     (*arg1)->unk30->unk30 = (u32)D_80388E98 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    (*arg1)->unk30->unk18 = k;
-    (*arg1)->unk30->unk1C = k;
-    (*arg1)->unk30->unk20 = k;
+    (*arg1)->unk30->unk18 = 0.00100000005f;
+    (*arg1)->unk30->unk1C = 0.00100000005f;
+    (*arg1)->unk30->unk20 = 0.00100000005f;
     (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
     (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
     (*arg1)->unk30->unk4A = D_801BBBF0[0x206];

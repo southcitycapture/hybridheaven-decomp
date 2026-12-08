@@ -12,7 +12,7 @@ extern struct func_80242178_Struct D_801BBBF0;
 extern u8 D_80258BE4[];
 extern void func_800058DC(s32, void *);
 extern s32 func_801268F4(s32);
-extern void func_80203830(s32, void *);
+extern s32 func_80203830(void *, s32);
 typedef struct func_80242364_StructA {
     u8 pad[0x63];
     u8 unk63;

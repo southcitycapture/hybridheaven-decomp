@@ -1082,8 +1082,8 @@ typedef struct func_8024D030_Ctx {
 extern void func_8024E598(s32 arg0, s32 arg1);
 extern s32 func_8012C6B4(s32);
 extern s32 func_801270C0(s32);
-extern void func_801C2F0C(s32, s32);
-extern void func_801FA2E0();
+extern s32 func_801C2F0C(u16, void *);
+extern s32 func_801FA2E0(void);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 
 void func_8024E3F0(func_8024D9B8_Struct *arg0, func_8024D030_Args *arg1) {
@@ -1156,7 +1156,7 @@ void func_8024E5E8(s32 arg0) {
 #undef func_8024E654
 
 
-extern void func_801C42DC(s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
+extern s32 func_801C42DC(s32, s32, s32, u8, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, s32, f32);
 extern s32 func_801C3DC8(void *, s32, s32, s32, f32, f32, f32, f32, f32);
 
 extern void func_8024E79C();
@@ -1176,7 +1176,7 @@ void func_8024E654(func_8024E654_Struct *arg0, void *arg1) {
 #define D_802590C0 D_802590C0__func_8024E79C
 #define func_801C2F0C func_801C2F0C__func_8024E79C
 #define func_8024EA0C func_8024EA0C__func_8024E79C
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 
 
 extern u8 D_802590C0[];
@@ -1272,7 +1272,7 @@ const u8 D_8025D1BC[0x3C] =
 #define func_8024EE8C_Struct_Cam func_8024EE8C_Struct_Cam__func_8024EA0C
 #define func_8024EE8C_Struct_Holder func_8024EE8C_Struct_Holder__func_8024EA0C
 #define func_8024F294 func_8024F294__func_8024EA0C
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 typedef struct func_8024D030_Inner {
     u8 pad0[4];
     f32 unk4;
@@ -1408,7 +1408,7 @@ typedef struct func_8024EA0C_StructEntity {
     u8 pad28[0x4C];
     s32 unk74;
 } func_8024EA0C_StructEntity;
-extern s32 func_801C3044(void);
+extern s32 func_801C3044();
 extern func_8024EA0C_StructEntity *func_801505AC(s32);
 extern s32 func_80126880(u16);
 extern const u8 D_8025D1BC[];
@@ -1540,7 +1540,7 @@ extern func_8024EE8C_Struct_Holder *D_801BBCD0;
 extern func_8024EE8C_Struct_Holder *D_801BBCD8;
 extern u8 D_8025D1F8[];
 extern f32 D_8025D2DC;
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_801FBB20(void);
 
 #undef D_801BBCD0
@@ -1597,7 +1597,7 @@ typedef struct func_8024EE8C_Struct {
 
 extern func_8024EE8C_Struct_Holder *D_801BBCD0;
 extern func_8024EE8C_Struct_Holder *D_801BBCD8;
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_801FBB20(void);
 
 #undef D_801BBCD0
@@ -1656,7 +1656,7 @@ void func_8024F030(s32 arg0, struct func_8024F030_Struct *arg1);
 
 extern func_8024EE8C_Struct_Holder *D_801BBCD0;
 extern func_8024EE8C_Struct_Holder *D_801BBCD8;
-extern void func_801C2F0C(s32, s32);
+extern s32 func_801C2F0C(u16, void *);
 extern void func_801FBB20(void);
 
 void func_8024EE8C(func_8024EE8C_Struct *arg0, s32 arg1) {

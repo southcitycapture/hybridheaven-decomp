@@ -35,7 +35,8 @@ extern s32 func_8001EF38(f32, f32);
 
 #define G8C ((func_8036048C_Globals *) D_801BBBF0)
 
-s32 func_8036048C(func_8036048C_Obj *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4) {
+typedef struct func_8036048C_Vec { f32 x, y, z; } func_8036048C_Vec;
+s32 func_8036048C(func_8036048C_Obj *arg0, s32 arg1, func_8036048C_Vec v) {
     func_8036048C_Table *tbl;
     func_8036048C_Obj *obj;
     s32 ret;
@@ -52,9 +53,9 @@ s32 func_8036048C(func_8036048C_Obj *arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg
         tbl = (func_8036048C_Table *) D_801BC3D8;
     }
     ang = obj->unk24->unk2C->unk12;
-    G8C->unk1038 = arg2 - tbl->unk314;
-    G8C->unk103C = arg3 - tbl->unk318;
-    G8C->unk1040 = arg4 - tbl->unk31C;
+    G8C->unk1038 = v.x - tbl->unk314;
+    G8C->unk103C = v.y - tbl->unk318;
+    G8C->unk1040 = v.z - tbl->unk31C;
     if (G8C->unk1038 * G8C->unk1038 + G8C->unk1040 * G8C->unk1040 != 0.0f) {
         ret = ((s16) (ang - func_8001EF38(G8C->unk1038, G8C->unk1040) + 0x400) & 0x1FFF) / 2048 & 0xFF;
     } else {

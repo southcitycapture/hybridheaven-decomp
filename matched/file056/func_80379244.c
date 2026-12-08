@@ -35,7 +35,7 @@ typedef struct func_80379244_StructA {
 } func_80379244_StructA;
 extern u16 func_8014BC78(f32, f32, f32, f32);
 extern s32 func_8001EF38(f32, f32);
-extern void func_801ED72C(void *, s32, s32, s32);
+extern s32 func_801ED72C(void *, s32, void *, u16);
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))

@@ -5,7 +5,7 @@
 
 
 extern func_801E4428_StructTop *D_801DAB14;
-extern void func_801CC470(s32, s32, s32, s32, f32);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 s32 func_801C0B8C(u64 time);
 
 s32 func_801E4428(s32 arg0, s32 arg1) {

@@ -697,7 +697,6 @@ typedef struct func_8035CDA8_Globals {
 
 extern s32 func_802233B0();
 extern void func_802237B0(void *arg0, s32 arg1);
-extern s32 func_8022397C();
 extern void func_8022310C(void *arg0, s32 arg1);
 extern s32 func_80010550(s32, s32);
 extern s32 func_80232008(void *);
@@ -1974,7 +1973,6 @@ typedef struct func_8035E438_BF {
     u32 rest : 23;
 } func_8035E438_BF;
 extern void func_800111E0(s32, void *);
-extern void func_8013A28C(s32, s32, s32, s32);
 
 #undef func_80011140
 #undef func_800111E0

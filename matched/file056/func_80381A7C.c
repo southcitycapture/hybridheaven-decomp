@@ -6,23 +6,21 @@ extern f32 D_80389AF4;
 extern f32 D_80389AF8;
 
 void func_80381A7C(struct func_80381A7C_A0 *arg0, struct func_803813A8_StructOut **arg1) {
-    f32 k;
-    struct { s32 a[3]; } sp20;
+    struct func_803813A8_Struct16 sp20;
 
-    *(struct func_803813A8_Struct16 *)&sp20 = D_80164F40;
-    sp20.a[1] = 0x80000300;
+    sp20 = D_80164F40;
+    sp20.b = 0x80000300;
     func_80005E44(arg0, &sp20);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 3);
-    k = 9.99999975e-05f;
     (*arg1)->unk30->unk24 = 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80388E98 | 0x40000000;
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    (*arg1)->unk30->unk18 = k;
+    (*arg1)->unk30->unk18 = 9.99999975e-05f;
     (*arg1)->unk30->unk1C = 0.00200000009f;
-    (*arg1)->unk30->unk20 = k;
+    (*arg1)->unk30->unk20 = 9.99999975e-05f;
     (*arg1)->unk30->unk48 = D_801BBBF0[0x204];
     (*arg1)->unk30->unk49 = D_801BBBF0[0x205];
     (*arg1)->unk30->unk4A = D_801BBBF0[0x206];

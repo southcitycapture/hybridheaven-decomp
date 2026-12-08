@@ -9,7 +9,7 @@ struct func_801E23EC_Struct {
     s32 unk1C;
 };
 
-extern void func_801C2420(s32 a0, void *a1);
+extern s32 func_801C2420(s32, void *);
 extern s32 func_801C2570(s32 a0, void *a1);
 extern void D_8038BA70(void);
 extern void func_8038BA8C(void);

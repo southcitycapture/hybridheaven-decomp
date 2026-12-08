@@ -13,9 +13,9 @@ extern void func_800208C4(s32);
 extern s32 func_80126968(void);
 extern void func_80127014();
 extern void func_801293C8(s32 arg0, f32 arg1);
-extern void func_80203830(s32 arg0, void *arg1);
-extern void func_8020394C();
-extern void func_802039B0(void *, s32);
+extern s32 func_80203830(void *, s32);
+extern s32 func_8020394C(void);
+extern s32 func_802039B0(void *, void *);
 extern void func_80242E44(s32 arg0, s32 arg1);
 extern void func_80242E90();
 

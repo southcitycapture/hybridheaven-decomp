@@ -6,7 +6,7 @@ struct func_801E4AF0_Struct {
 };
 
 struct func_801E4AF0_Struct *func_801BF6B0(s32 arg0);
-void func_801CC4D8(s32 a0, s32 a1, s32 a2, s32 a3, f32 time);
+extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 
 s32 func_801E4AF0(s32 arg0, s32 arg1) {
     if (func_801BF6B0(0)->unkC >= 6) {

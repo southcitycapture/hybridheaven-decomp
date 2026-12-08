@@ -109,7 +109,7 @@ struct func_801CBCE8_Struct {
     u8 unk22;
 };
 extern s32 func_8001B204(s32, s32, s32, void *, ...);
-extern void func_8037D508(void);
+extern s32 func_8037D508(void);
 struct func_801CB788_StructInput {
     u8 pad[4];
     u16 buttons;
@@ -195,7 +195,7 @@ struct func_801CBCE8_Struct {
     u8 unk22;
 };
 extern s32 func_8001B204(s32, s32, s32, void *, ...);
-extern void func_8037D508(void);
+extern s32 func_8037D508(void);
 struct func_801CB788_StructInput {
     u8 pad[4];
     u16 buttons;

@@ -2,7 +2,7 @@
 
 extern void func_8037118C();
 extern void func_800058DC(void *, void *);
-extern void func_801CE1C8(void *, int, f32, f32, f32, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, f32, f32, f32, f32, int);
+extern void *func_801CE1C8(void *, int, f32, f32, f32, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, f32, f32, f32, f32, int);
 
 typedef struct func_80370E90_StructObj {
     u8 pad[0x4C];

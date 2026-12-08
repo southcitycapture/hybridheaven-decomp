@@ -9,7 +9,7 @@ extern s32 func_801C1088(s32, s32, s32);
 extern void func_801C10D8(s32, s32);
 extern s32 func_801C1134(s32, s32);
 extern void func_801C80C8(f32, f32, f32, f32, f32, f32, f32, s32);
-extern void func_801C815C(f32, f32, f32, f32, f32, f32, f32, s32);
+extern s32 func_801C815C(f32, f32, f32, f32, f32, f32, f32, u16);
 extern f32 func_801C87E0(u32);
 s32 func_801E8CF4(s32 arg0, s32 arg1) {
     s32 r;

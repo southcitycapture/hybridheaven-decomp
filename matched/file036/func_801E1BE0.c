@@ -10,7 +10,7 @@ typedef struct func_801E2E4C_Struct {
     f32 unk18;
 } func_801E2E4C_Struct;
 extern func_801E2E4C_Struct D_801E5200;
-extern void func_801BF628(s32 arg0, s32 *arg1);
+extern s32 func_801BF628(s32, void *);
 s32 func_801C0B8C(u64 time);
 extern void func_801C7944(void);
 extern void func_801C7964(f32, f32, f32, f32, f32, f32, f32, f32);

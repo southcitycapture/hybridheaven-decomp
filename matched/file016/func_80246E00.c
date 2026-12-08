@@ -10,7 +10,7 @@ extern void func_8012C89C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_80133980(s32 arg0);
 extern void func_801339D0(s32 arg0);
 extern s32 func_80133A24(s32 arg0);
-extern s32 func_801FBB20();
+extern void func_801FBB20(void);
 
 void func_80246E00(struct func_80246E00_Struct *arg0, s32 arg1) {
     s32 flag;

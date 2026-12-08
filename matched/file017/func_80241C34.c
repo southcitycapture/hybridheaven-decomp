@@ -93,6 +93,8 @@ extern f32 D_8025DDA8;
 #define GB(off) (((u8 *)&D_801BBBF0)[off])
 #define CAM (((func_80241C34_StructCamOwner **)((u8 *)&D_801BBBF0 + 0xE0))[0]->unk2C)
 
+extern void func_801C3B2C(u16);
+extern void func_801C3B10(s32);
 void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **arg1) {
     func_80241C34_StructCmd sp70;
 

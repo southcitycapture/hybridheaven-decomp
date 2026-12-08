@@ -15,7 +15,7 @@ void func_802428B0(s32 arg0, s32 arg1);
 
 
 extern f32 D_8024ED90;
-extern void B_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 B_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 extern const f32 D_8024ED90__load_func_802427D0;
 void func_802427D0(s32 arg0, s32 arg1) {

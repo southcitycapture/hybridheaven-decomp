@@ -2,11 +2,11 @@
 
 extern f64 func_80034C24();
 extern s32 func_801C0B8C(u64);
-extern s32 func_801C0EB0(s32, s32);
+extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 void func_801CCE88(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_801CCEC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_801CD5C8(s32, s32, s32, s32);
+extern s32 func_801CD5C8(s32, s32, s32, s32);
 
 #define FADE(time, from, to) (((func_80034C24(time) / 1000000.0) / 7) * ((to) - (from)) + (from))
 

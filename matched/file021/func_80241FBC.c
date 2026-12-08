@@ -12,10 +12,10 @@ struct func_80240E30_Struct {
 extern struct func_80240E30_Struct D_801BBBF0;
 extern void func_800058DC(void *, void *);
 extern void func_8001F74C();
-void func_80203830(s32 arg0, void *arg1);
+extern s32 func_80203830(void *, s32);
 void func_8024201C(s32 arg0, s32 arg1);
 extern u8 D_8024F26C[];
-extern void func_8020394C();
+extern s32 func_8020394C(void);
 
 void func_80241FBC(s32 arg0, s32 arg1) {
     func_8001F74C();

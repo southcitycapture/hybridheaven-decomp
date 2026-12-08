@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 *D_801DAB14;
-extern s32 func_801C1000(s32, s32);
+extern void func_801C1000(s32, s32);
 
 
 typedef struct func_801E63CC_Struct {

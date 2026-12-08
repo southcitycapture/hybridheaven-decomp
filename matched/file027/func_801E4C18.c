@@ -7,6 +7,7 @@ struct func_801E4C18_StructOuter {
 
 extern f32 D_801F3D44;
 
+extern s32 func_801C2F4C(void);
 s32 func_801E4C18(s32 arg0, s32 arg1) {
     f32 sp1C;
 

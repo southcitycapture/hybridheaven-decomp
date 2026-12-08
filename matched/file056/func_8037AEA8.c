@@ -43,6 +43,7 @@ typedef struct func_8037AEA8_StructP {
 extern void func_8037AFD0();
 extern void func_8037B86C();
 
+extern s32 func_801DFAA4(void *, u8);
 void func_8037AEA8(func_8037A320_StructA *arg0, s32 arg1, s32 arg2) {
     func_8037AEA8_StructP *sp24;
     s32 n;

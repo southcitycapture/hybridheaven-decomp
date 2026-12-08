@@ -50,7 +50,6 @@ extern s32 func_801CC540();
 extern s32 func_80006214(void *);
 extern s32 func_80010550(s32, void *);
 extern s32 func_80011140(s32, void *, struct func_801D60C8_Struct, u32);
-extern void func_8013A28C(s32, s32, s32, s32);
 extern void func_801D63E0(void *);
 extern void func_801D6514(void *);
 extern u8 D_8008DA88[];

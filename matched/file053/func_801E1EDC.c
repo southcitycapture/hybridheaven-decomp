@@ -36,7 +36,7 @@ typedef struct func_801E442C_Struct {
     s32 unkC;
 } func_801E442C_Struct;
 extern struct func_801E442C_Struct *func_801BF6B0(s32 arg0);
-extern void func_801CC470(s32 a0, s32 a1, s32 a2, s32 a3, f32 f);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
 struct func_801E1EDC_R { u8 pad[0x24]; s32 unk24; };
 extern void func_8038BD50(f32, f32, s32);
 extern void func_8038BE98(f32);

@@ -26,6 +26,7 @@ struct func_80247AAC_StructParams {
     u8 pad[0x10];
 };
 extern void func_80247B60();
+extern s32 D_801C2F0C();
 void func_80247AAC(s32 arg0, s32 arg1) {
     struct func_80247AAC_StructParams params;
 
