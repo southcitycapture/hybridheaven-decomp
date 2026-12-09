@@ -8,10 +8,10 @@
  "totals": {
   "pinned": 0,
   "stale": 0,
-  "table": 16,
+  "table": 1,
   "code_literal": 0,
   "wrong_overlay": 0,
-  "unresolved": 70,
+  "unresolved": 4,
   "link_failures": 0
  }
 }

@@ -16,7 +16,9 @@
  *   dump F PATH              write the 8 MiB RDRAM, big-endian, to PATH at frame F
  *   save F PATH              write a savestate (exploration only: a state belongs to one ROM's memory layout)
  *   poke F1 F2 ADDR VALUE N  write the N-byte (1, 2 or 4) big-endian VALUE at ADDR (hex) at every frame F1..F2 (a
- *                            "warp": tools/hh/shift_play.py resolves @SYMBOL addresses per ROM before this runs)
+ *                            "warp": tools/hh/shift_play.py resolves @SYMBOL addresses per ROM before this runs);
+ *                            ADDR may be *PTR+OFF: at OFF from the pointer in the word at PTR (skipped while that word
+ *                            is not a KSEG0 RAM address)
  *   end F                    stop at frame F
  * Lines starting with '#' are comments. The speed limiter is off. Frames are frames the game draws: a game that hangs
  * draws none, so a watchdog stops the run when no frame comes for HHPLAY_WATCHDOG seconds (default 30) and writes
@@ -37,7 +39,7 @@
 #define MAXEV 20000
 #define MAXSIG 256
 typedef struct { unsigned frame, value, until; } Event;           /* until = 0: held until the next event */
-typedef struct { unsigned frame; int kind; unsigned addr, n; char path[512]; unsigned to, value; } Act; /* kind 0 shot 1 peek 2 dump 3 save 4 poke */
+typedef struct { unsigned frame; int kind; unsigned addr, n; char path[512]; unsigned to, value, off; } Act; /* kind 0 shot 1 peek 2 dump 3 save 4 poke 5 poke through a pointer */
 typedef struct { char name[64]; unsigned addr, len; unsigned char *bytes; int present; } Sig;
 
 static Event ev[MAXEV]; static int nev;
@@ -89,7 +91,10 @@ static void read_script(const char *path)
         } else if (!strcmp(w[0], "peek")) {
             act[nact] = (Act){strtoul(w[1], 0, 0), 1, strtoul(w[2], 0, 16), strtoul(w[3], 0, 0), ""}; nact++;
         } else if (!strcmp(w[0], "poke")) {
-            act[nact] = (Act){strtoul(w[1], 0, 0), 4, strtoul(w[3], 0, 16), strtoul(w[5], 0, 0), "", strtoul(w[2], 0, 0), strtoul(w[4], 0, 0)};
+            int ind = n >= 4 && w[3][0] == '*';
+            char *plus = ind ? strchr(w[3], '+') : NULL;
+            act[nact] = (Act){strtoul(w[1], 0, 0), ind ? 5 : 4, strtoul(w[3] + ind, 0, 16), strtoul(w[5], 0, 0), "",
+                              strtoul(w[2], 0, 0), strtoul(w[4], 0, 0), plus ? strtoul(plus + 1, 0, 16) : 0};
             if (n < 6 || (act[nact].n != 1 && act[nact].n != 2 && act[nact].n != 4)) die("bad poke", p);
             nact++;
         } else if (!strcmp(w[0], "dump") || !strcmp(w[0], "save")) {
@@ -162,10 +167,16 @@ static void frame_cb(unsigned idx)
     for (int i = 0; i < nev && ev[i].frame <= fr; i++) v = ev[i].until && fr >= ev[i].until ? 0 : ev[i].value;
     cur_buttons = v;
     for (int i = 0; i < nact; i++) {
-        if (act[i].kind == 4) {
+        if (act[i].kind == 4 || act[i].kind == 5) {
+            unsigned a = act[i].addr;
+            if (act[i].kind == 5) {
+                a = (unsigned)ram8(a) << 24 | ram8(a + 1) << 16 | ram8(a + 2) << 8 | ram8(a + 3);
+                if (a < 0x80000000u || a >= 0x80800000u) continue;
+                a += act[i].off;
+            }
             if (fr >= act[i].frame && fr <= act[i].to)
                 for (unsigned j = 0; j < act[i].n; j++)
-                    rdram[((act[i].addr + j) & 0x7FFFFF) ^ 3] = act[i].value >> 8 * (act[i].n - 1 - j);
+                    rdram[((a + j) & 0x7FFFFF) ^ 3] = act[i].value >> 8 * (act[i].n - 1 - j);
             continue;
         }
         if (act[i].frame != fr) continue;

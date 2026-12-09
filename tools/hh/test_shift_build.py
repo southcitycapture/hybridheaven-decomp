@@ -126,6 +126,29 @@ class Script(unittest.TestCase):
         self.assertTrue(g.together("file026", "file055")); self.assertFalse(g.together("file026", "file097"))
         self.assertTrue(g.proven("file011", "file057")); self.assertTrue(g.proven("file012", "file058"))
 
+    def test_switch_cases(self):
+        t = "void f(int a) {\n    switch (a) {\n    case 0x50:\n        func_8038DBA4(a);\n        return;\n" \
+            "    case 0x143:\n        func_8038DDD4(a);\n    case 0x11E:\n        func_8038DC3C(a);\n        break;\n" \
+            "    default:\n        D_8038D93C(a);\n    }\n}\n"
+        c = SB.switch_cases(t)
+        self.assertEqual(c[0x50], {"func_8038DBA4"})
+        self.assertEqual(c[0x143], {"func_8038DDD4", "func_8038DC3C"})     # falls through into case 0x11E
+        self.assertEqual(c[0x11E], {"func_8038DC3C"})
+        self.assertEqual(c["default"], {"D_8038D93C"})
+
+    def test_switch_binds(self):
+        g = json.load(open(os.path.join(SB.HH, "tools/hh/overlay_graph.json")))
+        cwd = os.getcwd(); os.chdir(SB.HH)
+        try: b, twins = SB.switch_binds(g["switch"][0])
+        finally: os.chdir(cwd)
+        self.assertEqual(b[("file011", "D_8038D974")], "file059")            # case 0x51: file 0x3B's descriptors
+        self.assertEqual(b[("file011", "func_8038D93C")], "file059")
+        self.assertEqual(b[("file011", "D_8038D9C4")], "file061")            # case 0x53
+        self.assertEqual(b[("file011", "D_8038D8E0")], "file083")            # descriptor of case 0xFD's creature
+        self.assertEqual(b[("file011", "func_8038D8E0")], "file090")         # same address: case 0x146's entry
+        self.assertEqual(b[("file011", "D_8038DC30")], "file058")            # twins 058/073: pad them alike
+        self.assertIn(["file058", "file073"], twins)                         # case 0xF0: case 0x50: share code
+
     def test_probe_kinds(self):
         self.assertEqual(SP.name_kind("D_80249958__func_80240A6C_383fa395"), "alias")
         self.assertEqual(SP.name_kind("file012__D_80249958"), "qualified")
@@ -192,6 +215,9 @@ class Built(unittest.TestCase):
         self.assertIn("table (D_801760C0 index 164) file008->file054", why)      # a descriptor: room 64's objects
         self.assertIn("table (D_801760C0 index 6) file008->file024", why)        # data, not file009's function
         self.assertIn("table (D_80175490 index 0) file008->file013", why)        # room 0's script
+        self.assertIn("table (D_80175490 index 101) file008->file023", why)      # into the data-only file023
+        self.assertIn("self pointer (file023 is data)", why)                     # its own table, in the stage slot
+        self.assertIn("ram table file023 start", why)
 
     def test_play_expand(self):
         import shift_play

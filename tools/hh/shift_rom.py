@@ -39,8 +39,22 @@ def crc6102(rom):
     return t6 ^ t4 ^ t3, t5 ^ t2 ^ t1
 
 
+def twin_warnings(pads):
+    """overlays that file011 reaches through one shared case (overlay_graph.json "switch") keep those objects at one
+    address only when padded alike: a ROM padding them differently is not expected to work"""
+    import shift_build
+    g = json.load(open("tools/hh/overlay_graph.json"))
+    pad = dict(pads); out = []
+    for sw in g.get("switch", []):
+        for grp in shift_build.switch_binds(sw)[1]:
+            if len({pad.get(s, 0) for s in grp}) > 1:
+                out.append("twins %s padded differently (%s)" % ("/".join(grp), ", ".join("%s+0x%X" % (s, pad.get(s, 0)) for s in grp)))
+    return out
+
+
 def link_padded(pads, tag=None):
     tag = tag or "rom%d" % os.getpid()
+    for w in twin_warnings(pads): print("shift_rom: warning:", w, file=sys.stderr)
     script, args = shift_probe.link_inputs("shift")
     for seg, n in pads:
         mark = "%s_TEXT_START = .;" % seg

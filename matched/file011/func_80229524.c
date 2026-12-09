@@ -9,21 +9,6 @@ typedef struct func_80229524_Struct {
 void *func_80005670();
 
 extern u8 func_80248E18[];
-extern u8 func_8038D660[];
-extern u8 func_8038D6FC[];
-extern u8 func_8038D704[];
-extern u8 func_8038D7B8[];
-extern u8 func_8038D7D4[];
-extern u8 func_8038D7F0[];
-extern u8 func_8038D94C[];
-extern u8 func_8038D9DC[];
-extern u8 func_8038DA40[];
-extern u8 func_8038DA84[];
-extern u8 func_8038DAFC[];
-extern u8 func_8038DBF4[];
-extern u8 func_8038DC20[];
-extern u8 func_8038DC98[];
-extern u8 func_8038DD10[];
 extern u8 D_8023E2E0[];
 extern u8 D_8038D8F4[];
 extern u8 D_8038D8E0[];
@@ -60,46 +45,74 @@ extern u8 D_8038DCC0[];
 extern u8 D_8038DD30[];
 extern u8 D_8038DE20[];
 extern u8 D_8038E030[];
-extern u8 D_8038DD90[];
-extern u8 D_8038E070[];
 extern u8 D_8038E090[];
 extern u8 D_8038E120[];
 extern u8 D_8038E134[];
+extern u8 D_8038D670[];
+extern u8 D_8038D684[];
+extern u8 D_8038D720[];
+extern u8 D_8038D734[];
+extern u8 D_8038D7D0[];
+extern u8 D_8038D7E4[];
+extern u8 D_8038D7F0[];
+extern u8 D_8038D800[];
+extern u8 D_8038D804[];
+extern u8 D_8038D814[];
+extern u8 D_8038D950[];
+extern u8 D_8038D960[];
+extern u8 D_8038D964[];
+extern u8 D_8038D970[];
+extern u8 D_8038D974[];
+extern u8 D_8038D9E4[];
+extern u8 D_8038D9F0[];
+extern u8 D_8038DA04[];
+extern u8 D_8038DA44[];
+extern u8 D_8038DB34[];
+extern u8 D_8038DB54[];
+extern u8 D_8038DC04[];
+extern u8 D_8038DC20[];
+extern u8 D_8038DC24[];
+extern u8 D_8038DC34[];
+extern u8 D_8038DC44[];
+extern u8 D_8038DCC4[];
+extern u8 D_8038DD44[];
+extern u8 D_8038DE34[];
+extern u8 D_8038E0A4[];
 
 #define PAIR(a, b) func_80005670(func_80005670(arg0, a), b)
 
 void func_80229524(func_80229524_Struct *arg0) {
     switch (arg0->unk36) {
     case 0x50:
-        func_80005670(func_80005670(arg0, func_8038DC20 + 0x24), D_8038DC30);
+        func_80005670(func_80005670(arg0, D_8038DC44), D_8038DC30);
         func_80005670(arg0, D_8023E2E0);
         break;
     case 0x51:
-        PAIR(func_8038D94C + 0x28, func_8038D94C + 0x14);
+        PAIR(D_8038D974, D_8038D960);
         break;
     case 0x52:
-        PAIR(func_8038D7F0 + 0x24, func_8038D7D4 + 0x2C);
+        PAIR(D_8038D814, D_8038D800);
         break;
     case 0x53:
         PAIR(D_8038D9C4, D_8038D9B0);
         break;
     case 0x143:
-        PAIR(D_8038DD90 + 0xA4, D_8038DE20);
+        PAIR(D_8038DE34, D_8038DE20);
         break;
     case 0x58:
-        PAIR(func_8038DC98 + 0x2C, D_8038DCB0);
+        PAIR(D_8038DCC4, D_8038DCB0);
         break;
     case 0x11A:
-        PAIR(func_8038DAFC + 0x58, D_8038DB40);
+        PAIR(D_8038DB54, D_8038DB40);
         break;
     case 0x144:
         PAIR(D_8038D994, D_8038D980);
         break;
     case 0x119:
-        PAIR(func_8038DC20 + 0x4, D_8038DC10);
+        PAIR(D_8038DC24, D_8038DC10);
         break;
     case 0x55:
-        PAIR(func_8038D9DC + 0x8, D_8038D9D0);
+        PAIR(D_8038D9E4, D_8038D9D0);
         break;
     case 0x59:
         PAIR(D_8038DCD4, D_8038DCC0);
@@ -108,13 +121,13 @@ void func_80229524(func_80229524_Struct *arg0) {
         PAIR(D_8038DAE4, D_8038DAD0);
         break;
     case 0x145:
-        PAIR(func_8038DD10 + 0x34, D_8038DD30);
+        PAIR(D_8038DD44, D_8038DD30);
         break;
     case 0x57:
-        PAIR(func_8038DAFC + 0x38, D_8038DB20);
+        PAIR(D_8038DB34, D_8038DB20);
         break;
     case 0x146:
-        PAIR(D_8038D984, func_8038D94C + 0x24);
+        PAIR(D_8038D984, D_8038D970);
         break;
     case 0x149:
         PAIR(D_8038E044, D_8038E030);
@@ -126,55 +139,55 @@ void func_80229524(func_80229524_Struct *arg0) {
         PAIR(D_8038DAA4, D_8038DA90);
         break;
     case 0xF5:
-        PAIR(func_8038D7F0 + 0x24, func_8038D7D4 + 0x2C);
+        PAIR(D_8038D814, D_8038D800);
         break;
     case 0xF6:
-        PAIR(func_8038D704 + 0x30, func_8038D6FC + 0x24);
+        PAIR(D_8038D734, D_8038D720);
         break;
     case 0x5A:
-        PAIR(func_8038DA40 + 0x4, D_8038DA30);
+        PAIR(D_8038DA44, D_8038DA30);
         break;
     case 0x5B:
         PAIR(D_8038DC84, D_8038DC70);
         break;
     case 0x5D:
-        PAIR(func_8038DA40 + 0x4, D_8038DA30);
+        PAIR(D_8038DA44, D_8038DA30);
         break;
     case 0xF3:
         PAIR(D_8038DA34, D_8038DA20);
         break;
     case 0xFA:
-        PAIR(func_8038D7D4 + 0x10, func_8038D7B8 + 0x18);
+        PAIR(D_8038D7E4, D_8038D7D0);
         break;
     case 0xFB:
-        PAIR(func_8038D7D4 + 0x30, func_8038D7D4 + 0x1C);
+        PAIR(D_8038D804, D_8038D7F0);
         break;
     case 0x147:
         PAIR(D_8038DAD4, D_8038DAC0);
         break;
     case 0xF0:
-        PAIR(func_8038DC20 + 0x24, D_8038DC30);
+        PAIR(D_8038DC44, D_8038DC30);
         break;
     case 0xF1:
         PAIR(D_8038DBD4, D_8038DBC0);
         break;
     case 0x56:
-        PAIR(func_8038DBF4 + 0x10, D_8038DBF0);
+        PAIR(D_8038DC04, D_8038DBF0);
         break;
     case 0x5C:
         PAIR(D_8038DA34, D_8038DA20);
         break;
     case 0xF2:
-        PAIR(func_8038D9DC + 0x28, func_8038D9DC + 0x14);
+        PAIR(D_8038DA04, D_8038D9F0);
         break;
     case 0xFC:
-        PAIR(D_8038D984, func_8038D94C + 0x24);
+        PAIR(D_8038D984, D_8038D970);
         break;
     case 0xFD:
         PAIR(D_8038D8F4, D_8038D8E0);
         break;
     case 0x2E:
-        PAIR(D_8038E070 + 0x34, D_8038E090);
+        PAIR(D_8038E0A4, D_8038E090);
         break;
     case 0x29:
         PAIR(func_80248E18 + 0xDC, func_80248E18 + 0xC8);
@@ -186,13 +199,13 @@ void func_80229524(func_80229524_Struct *arg0) {
         PAIR(D_8038E134, D_8038E120);
         break;
     case 0x148:
-        PAIR(func_8038D94C + 0x18, func_8038D94C + 0x4);
+        PAIR(D_8038D964, D_8038D950);
         break;
     case 0x11B:
-        PAIR(func_8038DC20 + 0x14, func_8038DC20);
+        PAIR(D_8038DC34, D_8038DC20);
         break;
     case 0x11D:
-        PAIR(func_8038D660 + 0x24, func_8038D660 + 0x10);
+        PAIR(D_8038D684, D_8038D670);
         break;
     case 0x11E:
         PAIR(D_8038DC84, D_8038DC70);
@@ -201,7 +214,7 @@ void func_80229524(func_80229524_Struct *arg0) {
     case 0xF8:
     case 0x11C:
     default:
-        PAIR(func_8038DAFC + 0x58, D_8038DB40);
+        PAIR(D_8038DB54, D_8038DB40);
         break;
     }
 }

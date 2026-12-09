@@ -1,0 +1,41 @@
+# The ten stage overlays 014-023 by warp: new game as in scene64.txt, then warps to rooms 10, 20, ..., 90 and 101
+# (room 10k+j of a type-4 room loads file013+k with 009/010/011/056, shift_build.room_overlays; room 100 itself goes
+# back to the title). After each warp the stick walks the player forward and A presses for 300 frames; two shots per
+# stage. The warps are debug jumps (tools/hh/shift_play.py) with entrance 0 0 0; the rest is the game's own code.
+watch 30
+shot 3550,3750,4050,4250,4550,4750,5050,5250,5550,5750,6050,6250,6550,6750,7050,7250,7550,7750,8050,8250
+1900 S for 6
+2000 A for 6
+every 2200 2900 100 A for 6
+3100 S for 6
+warp 3300 10 0 0 0
+every 3500 3780 30 - 0 80 for 20
+every 3515 3780 60 A for 4
+warp 3800 20 0 0 0
+every 4000 4280 30 - 0 80 for 20
+every 4015 4280 60 A for 4
+warp 4300 30 0 0 0
+every 4500 4780 30 - 0 80 for 20
+every 4515 4780 60 A for 4
+warp 4800 40 0 0 0
+every 5000 5280 30 - 0 80 for 20
+every 5015 5280 60 A for 4
+warp 5300 50 0 0 0
+every 5500 5780 30 - 0 80 for 20
+every 5515 5780 60 A for 4
+warp 5800 60 0 0 0
+every 6000 6280 30 - 0 80 for 20
+every 6015 6280 60 A for 4
+warp 6300 70 0 0 0
+every 6500 6780 30 - 0 80 for 20
+every 6515 6780 60 A for 4
+warp 6800 80 0 0 0
+every 7000 7280 30 - 0 80 for 20
+every 7015 7280 60 A for 4
+warp 7300 90 0 0 0
+every 7500 7780 30 - 0 80 for 20
+every 7515 7780 60 A for 4
+warp 7800 101 0 0 0
+every 8000 8280 30 - 0 80 for 20
+every 8015 8280 60 A for 4
+end 8300

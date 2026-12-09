@@ -14,9 +14,15 @@ The scripts are tools/hh/play/*.txt: button input from power-on for tools/hh/hhp
 input plugin, run by tools/hh/play.sh), screenshots at fixed frames, and two macros expanded here:
 
     every A B STEP BUTTONS [X Y] [for N]   the input line at frames A, A+STEP, ... < B
-    warp F ROOM                            at frame F post the game's scene-change request (what func_8012FE50 does
-                                           for actions 1-8) for ROOM: D_801BBBF0+4 = ROOM, +0x17C action 1, +0x17D 1,
-                                           +0x17F 0 (full stage load, func_80123934), +0x165/+0x166/+0x180 1
+    warp F ROOM [A B E [ACT MODE]]         at frame F post the game's scene-change request (what func_8012FE50 does)
+                                           for ROOM: D_801BBBF0+4 = ROOM, +0x17D 1, +0x165/+0x166/+0x180 = A B E
+                                           (default 1 1 1; the stage rooms need entrance 0 0 0, else file008 faults),
+                                           +0x17C = ACT and +0x17F = MODE (default 1 and 0: a full stage load,
+                                           func_80123934; 7 and 2 open file099's level select)
+    enemy F1 F2 KIND                       hold the battle opponent's kind (D_801BBBF0+0xEC -> creature, +0x36) at KIND
+                                           over frames F1..F2, before file011's func_8022AF94 loads the creature overlay
+                                           for it (file 0x3A + ...): the battle then runs that overlay's code (the
+                                           opponent's model stays the default one)
     poke/peek ADDR may be @SYMBOL[+0xN], resolved in each ROM's own link (the warp's D_801BBBF0 moves with file008)
 
 A warp is not input: it is a debug jump to a room (a cutscene, a stage) that the scripts cannot reach by playing yet.
@@ -53,14 +59,21 @@ def expand(text, S):
     out = []
     for line in text.split("\n"):
         w = line.split()
-        if not w or w[0].startswith("#") or w[0] == "nondet": continue
+        if not w or w[0].startswith("#") or w[0] in ("nondet", "variants"): continue
         if w[0] == "every":
             a, b, step = int(w[1]), int(w[2]), int(w[3])
             out += ["%d %s" % (f, " ".join(w[4:])) for f in range(a, b, step)]
         elif w[0] == "warp":
             f, room = int(w[1]), int(w[2], 0)
+            entry = dict(zip((0x165, 0x166, 0x180, 0x17C, 0x17F), map(int, w[3:8])))   # optional: entrance a b, arg4,
+            # and the action with its load mode (func_8012FE50: action 7 is mode 2, file099's level select)
             for off, n, v in WARP:
+                v = entry.get(off, v)
                 out.append("poke %d %d %s %d %d" % (f, f, addr("@D_801BBBF0+0x%X" % off), room if v is None else v, n))
+        elif w[0] == "enemy":
+            # the battle opponent's kind (D_801BBBF0+0xEC -> creature, +0x36), held until file011's func_8022AF94 loads
+            # the creature overlay for it
+            out.append("poke %s %s *%s+36 %d 2" % (w[1], w[2], addr("@D_801BBBF0+0xEC"), int(w[3], 0)))
         elif w[0] in ("poke", "peek"):
             k = 3 if w[0] == "poke" else 2
             w[k] = addr(w[k]); out.append(" ".join(w))
@@ -78,11 +91,29 @@ def status(d):
     except OSError: return "no status"
 
 
+def script_lines(script):
+    """the lines of tools/hh/play/<script>.txt; a script with a 'variants V,V,...' line stands for the scripts
+    <script>_V, each its text with $V replaced by V (creature.txt: one battle per opponent kind)"""
+    p = "%s/%s.txt" % (SCRIPTS, script)
+    if os.path.exists(p): return open(p).read().splitlines(True)
+    base, _, v = script.rpartition("_")
+    return [l.replace("$V", v) for l in open("%s/%s.txt" % (SCRIPTS, base)) if not l.startswith("variants")]
+
+
+def script_names():
+    out = []
+    for p in sorted(glob.glob(SCRIPTS + "/*.txt")):
+        name = os.path.basename(p)[:-4]
+        var = [l.split()[1] for l in open(p) if l.startswith("variants")]
+        out += ["%s_%s" % (name, v) for v in var[0].split(",")] if var else [name]
+    return out
+
+
 def play(rom, elf, script, d, sigs=None):
     """play tools/hh/play/<script>.txt on rom (symbols from elf) into the fresh directory d; return (shots, status)"""
     if os.path.isdir(d): shutil.rmtree(d)
     os.makedirs(d)
-    open(d + "/script.txt", "w").write(expand(open("%s/%s.txt" % (SCRIPTS, script)).read(), symbols(elf)))
+    open(d + "/script.txt", "w").write(expand("".join(script_lines(script)), symbols(elf)))
     subprocess.run(["tools/hh/play.sh", rom, d, d + "/script.txt"] + ([sigs] if sigs else []),
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return shots(d), status(d)
@@ -95,7 +126,7 @@ def watch_log(d):
 
 def script_key(script):
     # the script's lines without comments and nondet lines (those only say which frames to skip)
-    h = hashlib.sha1("".join(l for l in open("%s/%s.txt" % (SCRIPTS, script)) if not l.startswith(("nondet", "#"))).encode())
+    h = hashlib.sha1("".join(l for l in script_lines(script) if not l.startswith(("nondet", "#"))).encode())
     for f in ("tools/hh/hhplay/hhplay.c", "tools/hh/hhplay/hhinput.c", "build/hybridheaven.z64"):
         h.update(open(f, "rb").read())
     return h.hexdigest()[:12]
@@ -116,7 +147,7 @@ def nondet(script):
     """frames to skip: the script's own 'nondet F,F,...' lines (measured with --calibrate and committed) and the
     frames a later --calibrate found (build/shift/play/<script>.nondet)"""
     fr = set()
-    for line in open("%s/%s.txt" % (SCRIPTS, script)):
+    for line in script_lines(script):
         w = line.split()
         if w and w[0] == "nondet": fr |= {int(x) for x in w[1].split(",")}
     p = "%s/%s.nondet" % (OUT, script)
@@ -125,7 +156,7 @@ def nondet(script):
 
 def shot_frames(script):
     fr = []
-    for line in open("%s/%s.txt" % (SCRIPTS, script)):
+    for line in script_lines(script):
         w = line.split()
         if w and w[0] == "shot": fr += [int(x) for x in w[1].split(",")]
     return sorted(fr)
@@ -194,7 +225,7 @@ def verdict(lab, s, d):
     marks = compare(ref, got, shot_frames(s), nondet(s), variants(s))
     same_loads = watch_log("%s/matching/%s" % (OUT, s)) == watch_log(d)
     ok = "x" not in marks and st == rst and same_loads
-    print("%-28s %-10s %s  %s  loads %s%s" % (lab[:28], s, "PASS" if ok else ("HUNG" if st.startswith("hung") else "FAIL"),
+    print("%-28s %-10s %s  %s  loads %s%s" % (lab if len(lab) <= 28 else lab[:17] + ".." + hashlib.sha1(lab.encode()).hexdigest()[:8], s, "PASS" if ok else ("HUNG" if st.startswith("hung") else "FAIL"),
           "".join(marks), "=" if same_loads else "x", "" if st == rst else "  (%s; matching %s)" % (st, rst)), flush=True)
     return ok
 
@@ -213,7 +244,7 @@ def main():
         os.makedirs("build/hhplay", exist_ok=True)
         with open("build/hhplay/sigs.txt", "w") as f:
             subprocess.run([sys.executable, "tools/hh/play_sigs.py"], stdout=f, check=True)
-    scripts = a.scripts.split(",") if a.scripts else sorted(os.path.basename(p)[:-4] for p in glob.glob(SCRIPTS + "/*.txt"))
+    scripts = a.scripts.split(",") if a.scripts else script_names()
     if a.recheck:
         bad = 0
         for d in sorted(glob.glob(OUT + "/*/*/status")):
@@ -252,6 +283,7 @@ def main():
     for p in a.pads:
         pads = [(q.split(":")[0], int(q.split(":")[1], 0)) for q in p.split("+")]
         tag = "_".join("%s_%X" % pd for pd in pads)
+        if len(tag) > 100: tag = tag[:80] + "_" + hashlib.sha1(tag.encode()).hexdigest()[:10]   # file name limit
         rom = "%s/%s.z64" % (OUT, tag)
         elf = shift_rom.link_padded(pads, "play_" + tag)
         shift_rom.pack(elf, rom)
@@ -261,13 +293,26 @@ def main():
         open(sigs[p], "w").write("\n".join(play_sigs.signatures(elf, open(elf + ".bin", "rb").read())) + "\n")
         os.remove(elf + ".bin")
         jobs.append((p, rom, elf))
+    for lab, rom, elf in jobs:
+        if len(lab) > 28: print("set %s..%s = %s" % (lab[:17], hashlib.sha1(lab.encode()).hexdigest()[:8], lab), flush=True)
     def wanted(lab, s):
         # without --scripts, a padded ROM plays only the scripts that load one of its padded segments (all for main
         # and file008, which are always loaded)
         if a.scripts: return True
         segs = {lab.split()[1]} if lab.startswith("zero") else {q.split(":")[0] for q in lab.split("+")}
+        if s in variant_of:
+            # one of a script's variants (creature_0x52): only for the segments that variant alone loads (its
+            # creature overlay); the segments all its variants load are tested by the other scripts
+            return bool(segs & (loaded(s) - common[variant_of[s]]))
         return bool(segs & {"main", "file008"} or segs & loaded(s))
-    rundir = lambda lab, s: "%s/%s/%s" % (OUT, lab.replace(" ", "_").replace(":", "_").replace("+", "__")[:120], s)
+    variant_of = {s: s.rpartition("_")[0] for s in scripts if not os.path.exists("%s/%s.txt" % (SCRIPTS, s))}
+    common = {}
+    for s, b in variant_of.items():
+        if refs[s].result(): common[b] = common.get(b, loaded(s)) & loaded(s)
+    def rundir(lab, s):
+        t = lab.replace(" ", "_").replace(":", "_").replace("+", "__")
+        if len(t) > 120: t = t[:100] + "_" + hashlib.sha1(t.encode()).hexdigest()[:10]   # long sets stay apart
+        return "%s/%s/%s" % (OUT, t, s)
     futs = {(lab, s): ex.submit(play, rom, elf, s, rundir(lab, s), sigs.get(lab, "build/hhplay/sigs.txt"))
             for lab, rom, elf in jobs for s in scripts if (refs[s].result() and wanted(lab, s))}
     bad = 0

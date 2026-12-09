@@ -1,0 +1,17 @@
+# file099, the game's own debug level select (file008 func_801237AC loads it for load mode 2, which func_8012FE50
+# sets for action 7): new game as in scene64.txt, then a warp with action 7 / mode 2 opens it on room 20; the D-pad
+# moves the selection (right: next room, 21), A loads that stage (file015 with 009/010/011/056), then the stick walks
+# the player forward. The warp is a debug jump; the menu and everything after it is the game's own code.
+watch 30
+shot 3600,3750,3850,4100,4400,4700,5000
+1900 S for 6
+2000 A for 6
+every 2200 2900 100 A for 6
+3100 S for 6
+warp 3300 20 0 0 2 7 2
+3700 DR for 4
+3760 DD for 4
+3800 DR for 4
+3900 A for 6
+every 4200 5000 30 - 0 80 for 20
+end 5010

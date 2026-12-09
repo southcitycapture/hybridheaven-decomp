@@ -179,6 +179,7 @@ FOLLOWS = dict([("file009", "file008"), ("file024", "file008"), ("file025", "fil
 # Top-of-memory overlays: func_80016E40(size) sets D_801BBC10 = TOP - size (func_8001F364), func_80004484 loads there.
 # The sizes are literals in the callers (file008 func_801256C4, func_801237AC, func_801079B0; file011 func_8021B200),
 # so these stay at their addresses and a capacity check keeps them (and the 58-98 slot) under TOP.
+DATA_SELF = ("file023",)                    # data-only files in a slot whose words point into themselves
 TOP = 0x8038F7E0
 TOP_ALLOC = {"file057": 0x36FC0, "file056": 0x1A000, "file055": 0xC000, "file099": 0x4000, "file100": 0x4000}
 LOW_LIMIT = min(TOP - v for v in TOP_ALLOC.values())                   # 0x80358820: the lowest top overlay
@@ -213,6 +214,10 @@ def chain_script(text):
         if seg in FOLLOWS: return "    .%s %s_VRAM_END :" % (seg, FOLLOWS[seg])
         return m.group(0)
     text = re.sub(r'^    \.(\w+) 0x[0-9A-Fa-f]+ :', vma, text, flags=re.M)
+    # a data-only file the allocator also puts in a slot (file023, a bin for rooms 100-109, splat links it after
+    # file022): at the slot too, so its words and the words pointing into it can follow the slot
+    text = re.sub(r'^    \.(\w+) :(?= AT\()', lambda m: "    .%s %s_VRAM_END :" % (m.group(1), FOLLOWS[m.group(1)])
+                  if m.group(1) in FOLLOWS else m.group(0), text, flags=re.M)
     regions = "".join("    __shift_region_%s = %s;\n" % r for r in REGIONS)
     text = text.replace("    file008_ROM_START = __romPos;\n", regions + "    file008_ROM_START = __romPos;\n", 1)
 
@@ -236,6 +241,9 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
         an = L.anchor(seg, a)
         return None if an is None else "%s + 0x%X" % (an[1], a - an[0])
     fx = []; taken = set(); stats = collections.Counter()
+    # data-only files placed in a slot (DATA_SELF): not code segments of the layout, one anchor at their start
+    data_range = lambda seg: (S[seg + "_VRAM"], S[seg + "_VRAM_END"])
+    data_at = lambda seg, a: "__anc_%s_1 + 0x%X" % (seg, a - S[seg + "_VRAM"])
     # RAM table D_80037C5C: row N-1 = {start, end} of file N
     T0 = S["D_80037C5C"]; place_seg = "main"
     words = {}
@@ -244,7 +252,7 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
             words = sec
     def word(a):
         return struct.unpack_from(">I", E.d, words["off"] + a - words["addr"])[0]
-    rows = {s: ("%s_VRAM" % s, "%s_VRAM_END" % s) for s in segs if re.fullmatch(r'file\d{3}', s)}
+    rows = {s: ("%s_VRAM" % s, "%s_VRAM_END" % s) for s in list(segs) + list(DATA_SELF) if re.fullmatch(r'file\d{3}', s)}
     rows.update({r: ("__shift_region_%s" % r, "__shift_region_%s + 0x%X" % (r, REGION_SIZE[r])) for r in REGION_SIZE})
     for seg, (st, en) in sorted(rows.items()):
         n = int(seg[4:]); a = T0 + 8 * (n - 1)
@@ -296,6 +304,10 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
                     own = {T for T in own if word_at(E, w + 4, seg=T) == 0x80000000 and word_at(E, w, seg=T) == 0} or own
             o = [T for T in hit if T in own]
             pl, tg = at(place_seg, a), (at(o[0], w) if len(o) == 1 else None)
+            dat = [T for T in DATA_SELF if own != "data" and T in own and data_range(T)[0] <= w < data_range(T)[1]]
+            if not o and len(dat) == 1:
+                # a row into a data-only file of the index's set (rooms 100-107: file023)
+                o, tg = dat, data_at(dat[0], w)
             if pl is None or tg is None: stats["indexed table: no owner"] += 1; continue
             fx.append(dict(place=pl, kind="word", value=tg, why="table (%s index %d) %s->%s" % (tab, k, place_seg, o[0])))
             taken.add(a); stats["table (index) word"] += 1
@@ -379,6 +391,16 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
             pl, tg = at(seg, p), at(o, v)
             if pl is None or tg is None: stats["no anchor"] += 1; continue
             fx.append(dict(place=pl, kind="word", value=tg, why="%s %s->%s" % (why, seg, o))); stats[why + " word"] += 1
+    # a data-only file's pointers into itself (file023: a bin, so no relocations and no labels; its table at
+    # 0x802428A0 holds {0x80242610, 0x80241030}, ...): they follow the file
+    for seg in DATA_SELF:
+        lo, hi = data_range(seg)
+        for a in range(lo, hi - 3, 4):
+            w = word_at(E, a, seg=seg)
+            if w is None or not lo <= w < hi or a in taken: continue
+            pl, tg = data_at(seg, a), data_at(seg, w)
+            fx.append(dict(place=pl, kind="word", value=tg, why="self pointer (%s is data)" % seg))
+            taken.add(a); stats["data file: self pointer"] += 1
     # relocated words bound to no owner (unresolved__NAME: several overlays define NAME, none is known to be in RAM
     # with the referrer) in a table whose row neighbours all point into one of them: file008's D_80182268 lists
     # file009 functions, and func_801D758C is also a file025 name
@@ -422,6 +444,52 @@ def room_overlays(E, S, room):
         | ({"file056"} if t == 4 else set())
 
 
+def switch_cases(text):
+    """{case value or 'default': names used in that case's code} for the one switch in a C function; a case that
+    falls through (no break/return before the next label) also owns the next case's names"""
+    body = text[text.index("switch"):]
+    out, cur, open_ = {}, [], False
+    for tok in re.split(r'(\bcase\s+\w+\s*:|\bdefault\s*:)', body):
+        m = re.match(r'case\s+(\w+)\s*:|default\s*:', tok)
+        if m:
+            k = int(m.group(1), 0) if m.group(1) else "default"
+            cur = (cur if open_ else []) + [k]; open_ = True
+            for c in cur: out.setdefault(c, set())
+            continue
+        for c in cur: out.setdefault(c, set()).update(re.findall(r'\b((?:func|D)_[0-9A-F]{8})\b', tok))
+        if cur: open_ = not re.search(r'\b(break|return)\b', tok)
+    return out
+
+
+def switch_binds(sw):
+    """overlay_graph.json "switch": a function of segment `from` switches on a value that its loader also switches
+    on to pick the overlay (file011: func_8022AF94 loads file 0x3A for case 0x50, ...); a name used in case k means
+    the overlay loaded for k. Returns ({(from, name__function): overlay}, [overlays several cases share a name in])"""
+    loader = open("matched/%s/%s.c" % (sw["from"], sw["loader"])).read()
+    load = {int(c, 0): "file%03d" % int(f, 0) for c, f in re.findall(sw["load_call"], loader)}
+    binds, owners = {}, collections.defaultdict(set)
+    for fn in sw["functions"]:
+        for case, names in switch_cases(open("matched/%s/%s.c" % (sw["from"], fn)).read()).items():
+            if case not in load: continue
+            for n in names:
+                if not re.fullmatch(sw["names"], n): continue
+                owners[(fn, n)].add(load[case])
+    groups = []                                  # overlays that must keep these addresses equal: union of shared sets
+    for ts in owners.values():
+        if len(ts) < 2: continue
+        hit = [g for g in groups if g & ts]
+        for g in hit: groups.remove(g)
+        groups.append(set(ts).union(*hit))
+    twins = sorted(sorted(g) for g in groups)
+    plain = collections.defaultdict(set)                 # name -> the different owner sets its functions give it
+    for (fn, n), ts in owners.items(): plain[n].add(frozenset(ts))
+    for (fn, n), ts in sorted(owners.items()):
+        # srcbuild gives a name a private alias (n__function) only where the file's functions declare it differently
+        binds[(sw["from"], "%s__%s" % (n, fn))] = min(ts)
+        if len(plain[n]) == 1: binds[(sw["from"], n)] = min(ts)   # twins (one shared case) hold it at one address
+    return binds, twins
+
+
 class Graph:
     """tools/hh/overlay_graph.json: which code segments are in RAM together"""
     def __init__(self, g):
@@ -438,6 +506,11 @@ class Graph:
                         sets.append(st | set(w["load"]) | ({k} if k else set()))
         self.sets = sets
         self.binds = {(b["from"], n): b["to"] for b in g.get("bind", []) for n in b["names"]}
+        self.twins = []
+        for sw in g.get("switch", []):
+            binds, twins = switch_binds(sw)
+            for k, v in binds.items(): self.binds.setdefault(k, v)
+            self.twins += twins
         self.known = set().union(*sets) if sets else set()
 
     def proven(self, a, b):
@@ -546,7 +619,14 @@ def generate(qualify=True, anchor=True, verbose=True, graph="tools/hh/overlay_gr
                 else: res = qname(T, n)
         elif n in sdef and depth < 8:
             e = sdef[n]; a = number(e)
-            if a is not None:
+            bound = GR.binds.get((S, n)) or GR.binds.get((S, n.split("__")[0]))   # X__func_Y: srcbuild's alias of X
+            if a is None and qualify and bound and re.fullmatch(r'[.\w]+', e):
+                a = defaddr.get(e, number(sdef.get(e, "")))      # a private alias (X__func_Y = X): X's address
+                if a is None or bound not in L.maps(a): a = number(e)
+            if a is not None and qualify and bound and bound in L.maps(a):
+                # a traced reference to a bare address (no label there): file008's D_8038DC84 is inside file055
+                res = qname(bound, n); emit(res, bound, a)
+            elif a is not None:
                 own = L.maps(a)
                 if not own: pass                                         # outside every segment: stays a number
                 elif len(own) == 1 or not qualify:

@@ -13,9 +13,9 @@ typedef struct func_8022ABD8_StructT {
     u16 unk36;
 } func_8022ABD8_StructT;
 
-extern void D_8038D8E0(s32);
-extern void D_8038DBA4(s32);
-extern void D_8038DBC4(s32);
+extern void func_8038D8E0(s32);
+extern void func_8038DBA4(s32);
+extern void func_8038DBC4(s32);
 extern void func_80242B2C(s32);
 extern void func_8038D584(s32);
 extern void func_8038D6F4(s32);
@@ -70,7 +70,7 @@ s32 arg1;
     temp_v0 = var_v1->unk36;
     switch (temp_v0) {
     case 0x50:
-        D_8038DBA4(arg0);
+        func_8038DBA4(arg0);
         return;
     case 0x51:
         func_8038D93C(arg0);
@@ -112,7 +112,7 @@ s32 arg1;
         func_8038DA84(arg0);
         return;
     case 0x146:
-        D_8038D8E0(arg0);
+        func_8038D8E0(arg0);
         return;
     case 0x149:
         func_8038DFA0(arg0);
@@ -157,7 +157,7 @@ s32 arg1;
         func_8038DBA0(arg0);
         return;
     case 0x56:
-        D_8038DBC4(arg0);
+        func_8038DBC4(arg0);
         return;
     case 0x5C:
         func_8038D9D8(arg0);

@@ -127,6 +127,8 @@ def census(base, segs, script, firstwins, covered=frozenset()):
         o = q.group(1) if q and q.group(1) in segs else owner(val, rseg)
         if o is None: continue
         if o == "ambiguous":
+            if place in covered and RTYPE.get(typ, typ) == "R_MIPS_32":
+                F[rseg]["fixed"] += 1; continue          # a table word a post-link fixup binds (indexed, row neighbours)
             F[rseg]["unresolved"] += 1; D[rseg].append(("unresolved", rseg, place, RTYPE.get(typ, typ), name + " (shared RAM)")); continue
         F[o]["absolute"] += 1
         refs.append((k, rseg, si, o))

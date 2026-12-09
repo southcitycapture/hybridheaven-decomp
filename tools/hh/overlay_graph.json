@@ -200,6 +200,44 @@
    ],
    "to": "file009",
    "source": "src/file008/801235D0.c func_801243DC, room types 4, 5 and 11 (the stage overlays 009/010/011 are loaded): the player is CREATE(D_801E0B38 + 0x48), file009's object descriptor D_801E0B78 + 8 ({0, 0x80000000, func_8012E114, func_801C83C0, func_8012E454}); the name is file025's bss, which shares that RAM; src/file008/8013B130.c func_8013B8E0: in game modes 4, 5, 10, 11, 15 a character gets the child func_80005670(arg0, D_801E1460), file009's descriptor {0, 0x80000000, 0, func_801D5FE0, 0}, again a file025 bss name"
+  },
+  {
+   "from": "file011",
+   "names": [
+    "func_8037797C",
+    "D_803896A0"
+   ],
+   "to": "file057",
+   "source": "src/file011/8021B150.c func_8021C4C0 (battle: actors a and b): val = func_8037797C(a) is file057's experience/level-up function (returns the levelled-up stat bits; file056's func_8037797C at the same address is a stage effect returning void), and func_80005670(arg0, D_803896A0) uses file057's object descriptor table D_803896A0/B4/C8/DC/... (0x14 apart; file011 uses the others by name, all file057's). file011 is in RAM with file056 in stages and with file057 in battles; this code runs only in battles. The original linked file011 against file057's symbols; file056 just reuses the RAM."
+  },
+  {
+   "from": "file008",
+   "names": [
+    "func_801E5010",
+    "func_801F1114",
+    "func_801FCA4C",
+    "func_801FC830"
+   ],
+   "to": "file010",
+   "source": "file008 uses file010's stage functions, not the cutscene overlays' functions at the same addresses: func_80118768/func_80118BB0/func_8011913C set func_801E5010 as an object callback (file010's takes (object, arg); file029's is a cutscene step returning 19/20); func_8012CB4C/func_8012DE58 compare func_801F1114() with 0x11/0x28, file010's returns D_801BCAE0[6] (the caller reads D_801BCAE0 too; file033's returns 0xA1/0xA2); func_80137970/func_8014CE54 call func_801FCA4C/func_801FC830 with four floats and a u16, file010's signature (file028's take two ints and return 1/2)"
+  },
+  {
+   "from": "file008",
+   "names": [
+    "func_801D758C"
+   ],
+   "to": "file009",
+   "source": "file008's D_80182268 is a table of file009 functions (every other row is a file009 label); func_801D758C is file009's (file025 has a label of that name too, in the other use of that RAM)"
+  },
+  {
+   "from": "file011",
+   "names": [
+    "D_80389AE8",
+    "D_80389B00",
+    "D_80389BA0"
+   ],
+   "to": "file057",
+   "source": "file011's battle code creates objects from these: func_8021BF74/func_8021C198 func_80005670(arg0, D_80389AE8), and D_80389B00, D_80389BA0 likewise; in file057 each is an object descriptor {0, 0x80000000, 0, func, 0} next to file057's descriptor table D_803896A0.. (file056's words there are floats)"
   }
  ],
  "indexed": [
@@ -237,6 +275,19 @@
    "index": "data",
    "segment": "file008",
    "source": "src/file008/80124ED0.c func_80126570: *D_801760C0[type - 1] is an object's descriptor, so every row points to data: into file024's data where file009 has text (row 6 was named func_801CC830, a file009 function, and moved with file009)"
+  }
+ ],
+ "switch": [
+  {
+   "from": "file011",
+   "loader": "func_8022AF94",
+   "load_call": "case (\\w+):\\s*func_8000469C\\((\\w+)",
+   "functions": [
+    "func_80229524",
+    "func_8022ABD8"
+   ],
+   "names": "(?:func|D)_8038[C-F][0-9A-F]{3}",
+   "source": "file011 func_8022AF94 loads the battle's creature overlay by the creature's kind (arg0->unk36): case 0x50 -> file 0x3A (file058), 0x51 -> file059, ... (41 cases); func_80229524 (creates the creature's two objects from its overlay's descriptors) and func_8022ABD8 (calls its overlay's entry) switch on the same unk36. A name used in case k is in the overlay loaded for k. Where cases of several overlays share code (case 0xF0: case 0x50:), those overlays hold the object at the same address by construction ('twins': pad them alike)."
   }
  ]
 }
