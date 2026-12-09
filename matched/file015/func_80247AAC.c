@@ -1,16 +1,16 @@
 #include "common.h"
 
-typedef struct func_8024781C_Inner {
+typedef struct obj059Main_Inner {
     u8 pad[0x40];
     f32 a;
     u8 pad2[0x4];
     f32 b;
-} func_8024781C_Inner;
-typedef struct func_8024781C_Struct {
+} obj059Main_Inner;
+typedef struct obj059Main_Struct {
     u8 pad[0xDC];
-    func_8024781C_Inner *inner;
-} func_8024781C_Struct;
-extern func_8024781C_Struct D_801BBBF0;
+    obj059Main_Inner *inner;
+} obj059Main_Struct;
+extern obj059Main_Struct D_801BBBF0;
 struct func_80247AAC_StructState {
     u8 pad[0x1E8];
     f32 a, b, c, d, e, f;
@@ -27,7 +27,13 @@ struct func_80247AAC_StructParams {
 };
 extern void func_80247B60();
 extern s32 D_801C2F0C();
-void func_80247AAC(s32 arg0, s32 arg1) {
+
+typedef struct func_80247AAC_Arg0 {
+    u8 pad0[0x3C];
+    s16 unk3C;
+} func_80247AAC_Arg0;
+
+void func_80247AAC(func_80247AAC_Arg0 *arg0, s32 arg1) {
     struct func_80247AAC_StructParams params;
 
     if (func_801C3044() == 0) {
@@ -35,7 +41,7 @@ void func_80247AAC(s32 arg0, s32 arg1) {
         params.b = 0x03480017;
         params.c = 3.0f;
         D_801C2F0C(4, &params.a);
-        *(s16 *)((u8 *)arg0 + 0x3C) = 0;
+        arg0->unk3C = 0;
         S->a = (-367.799988f);
         S->b = (-143.100006f);
         S->c = 187.600006f;

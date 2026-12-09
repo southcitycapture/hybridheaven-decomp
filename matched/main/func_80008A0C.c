@@ -21,7 +21,7 @@ typedef struct func_80008A0C_StructC {
 
 void func_80008A0C(func_80008A0C_StructA *arg0, func_80008A0C_StructC *arg1) {
     arg0->flag = 1;
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         arg0->p->a = 0x20;
         arg0->p->b = 0x10;
         arg0->p->c = 0x260;

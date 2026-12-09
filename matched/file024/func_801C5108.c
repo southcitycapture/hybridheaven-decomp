@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u16 func_80001060();
+extern u16 mainIsHiRes();
 extern s32 func_801302CC();
 extern s32 func_80130290();
 extern void func_8001B204();
@@ -31,7 +31,7 @@ void func_801C5108(s32 arg0, s32 arg1) {
     }
     func_8001B204(0, 0x6B, (s16) ((D_801CC8C8 * 0xA) + 0x8A), D_801CEFF0);
     func_8001B204(1, 0, 0, D_801CEFF4);
-    D_801CFD0E = func_80001060();
+    D_801CFD0E = mainIsHiRes();
     if (func_801302CC() != 0) {
         D_801CFD0E = 2;
     }

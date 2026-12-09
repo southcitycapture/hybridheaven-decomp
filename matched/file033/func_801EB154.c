@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801F345C;
 void func_801C0D04(s32, s32);
-extern s32 func_801C0DE4(s32, s32, s32);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern void func_801C0EB0(s32, s32);
 extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
@@ -23,7 +23,7 @@ s32 func_801EB154(s32 arg0, s32 arg1) {
         }
         break;
     case 2:
-        if (func_801C0DE4(4, 0, 0x3F4CCCCD) != 0) {
+        if (func_801C0DE4(4, 0, 0.8f) != 0) {
             func_801C0EB0(4, 0);
             func_801CC470(0, 0x3480035, 0, 0, 3.0f);
             func_8038D28C(0x199);

@@ -1,14 +1,14 @@
 #include "common.h"
 
 
-struct func_80241420_Copy {
+struct obj065Init_Copy {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
 
-struct func_80241420_Obj {
+struct obj065Init_Obj {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[0x8];
@@ -20,9 +20,9 @@ struct func_80241420_Obj {
     u8 unk4F;
 };
 
-struct func_80241420_Node {
+struct obj065Init_Node {
     u8 pad0[0x30];
-    struct func_80241420_Obj *unk30;
+    struct obj065Init_Obj *unk30;
 };
 
 extern void func_800058DC(s32, void *);
@@ -30,12 +30,12 @@ extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012CF8C(s32, void *, s32, s32);
-extern struct func_80241420_Copy D_80164F40;
+extern struct obj065Init_Copy D_80164F40;
 extern u8 D_80248318[];
-extern void func_80241534();
+extern void obj065Main();
 
-void func_80241420(s32 arg0, struct func_80241420_Node **arg1) {
-    struct func_80241420_Copy sp20;
+void obj065Init(s32 arg0, struct obj065Init_Node **arg1) {
+    struct obj065Init_Copy sp20;
 
     sp20 = D_80164F40;
     sp20.unk4 = 0x80000C00;
@@ -49,30 +49,30 @@ void func_80241420(s32 arg0, struct func_80241420_Node **arg1) {
     (*arg1)->unk30->unk4D = 0;
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4F = 0xFF;
-    func_800058DC(arg0, func_80241534);
+    func_800058DC(arg0, obj065Main);
 }
 
 
-struct func_80241534_Struct1 {
+struct obj065Main_Struct1 {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
-struct func_80241534_Struct3 {
+struct obj065Main_Struct3 {
     u8 pad[0x4C];
     u8 unk4C;
 };
 
-struct func_80241534_Struct2 {
+struct obj065Main_Struct2 {
     u8 pad[0x30];
-    struct func_80241534_Struct3 *unk30;
+    struct obj065Main_Struct3 *unk30;
 };
 
-void func_80241534(struct func_80241534_Struct1 *arg0, struct func_80241534_Struct2 **arg1)
+void obj065Main(struct obj065Main_Struct1 *arg0, struct obj065Main_Struct2 **arg1)
 {
   u16 temp_v1;
   s32 temp_a;
-  struct func_80241534_Struct3 *temp_v0;
+  struct obj065Main_Struct3 *temp_v0;
   temp_a = arg0->unk3C;
   temp_v1 = temp_a;
   arg0->unk3C = (u16) (temp_v1 + 1);

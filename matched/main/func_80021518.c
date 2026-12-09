@@ -125,7 +125,7 @@ typedef struct SndFade {
 } SndFade;
 
 extern void func_80022694(void);
-extern void func_80022874(s32);
+extern void sndStopTrack(s32);
 
 void func_80021518(u32 arg0)
 {
@@ -174,7 +174,7 @@ void func_80021518(u32 arg0)
     } else {
         for (i = 0; i < 20; i++) {
             if ((((SndTrack *)&D_801B5520)[i].id & 0x7FFF) == arg0) {
-                func_80022874(i);
+                sndStopTrack(i);
             }
         }
     }

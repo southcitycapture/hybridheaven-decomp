@@ -29,7 +29,7 @@ void func_8024B7A8(func_8024B7A8_Struct0 *arg0, func_8024B7A8_Struct1 *arg1) {
             func_8015115C(D_8025DDE0, D_80258DD8);
             func_80020718(0x226);
         } else {
-            func_801C4058(arg0, 0xBE19999A, -0.25f, 0);
+            func_801C4058(arg0, -0.15f, -0.25f, 0);
         }
         arg1->unk18->unk30->unk4B -= 4;
         if (arg1->unk18->unk30->unk4B >= 0xFC) {

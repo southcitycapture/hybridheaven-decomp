@@ -20,5 +20,5 @@ void func_801FCA4C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     if (temp < -255) {
         value = -255;
     }
-    func_8002096C(arg4, 1, value);
+    sndSetParam(arg4, 1, value);
 }

@@ -1,10 +1,5 @@
 #include "context.h"
 
-typedef struct func_80226710_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80226710_StructVec;
 
 typedef struct func_80226710_StructC {
     u8 pad0[0x4];
@@ -23,11 +18,11 @@ typedef struct func_80226710_StructA {
     func_80226710_StructB *unk24;
 } func_80226710_StructA;
 
-extern void func_801DC9C4(func_80226710_StructVec v, u16 w, f32 f);
+extern void func_801DC9C4(Vec3f v, u16 w, f32 f);
 
 void func_80226710(func_80226710_StructA *arg0, u16 arg1, f32 arg2) {
     func_80226710_StructC *temp_v0;
-    func_80226710_StructVec sp20;
+    Vec3f sp20;
 
     temp_v0 = arg0->unk24->unk2C;
     sp20.x = temp_v0->x;

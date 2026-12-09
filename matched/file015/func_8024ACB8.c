@@ -22,7 +22,7 @@ extern func_8024AA38_Struct D_802534C4;
 extern u8 D_80253800[];
 void func_8024ACB8(arg0, arg1)
 func_80249FC4_Arg *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {

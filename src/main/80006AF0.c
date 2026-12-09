@@ -17,7 +17,6 @@ const u8 D_8004C460[0x44] =
 #define Mid Mid__func_80006AF0
 #define Obj Obj__func_80006AF0
 #define St St__func_80006AF0
-#define Vec3 Vec3__func_80006AF0
 #define func_80006AB4 func_80006AB4__func_80006AF0
 #define func_80006F8C func_80006F8C__func_80006AF0
 #define func_80006F8C_Struct func_80006F8C_Struct__func_80006AF0
@@ -62,10 +61,9 @@ typedef struct {
     u8 pad[0x2C];
     Inner *d;
 } Mid;
-typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
     Mid *in;
-    Vec3 pos[1];
+    Vec3f pos[1];
     u8 pad[0x80 - 0x10];
     s8 n;
 } Obj;
@@ -280,7 +278,6 @@ process_group:
 #undef Mid
 #undef Obj
 #undef St
-#undef Vec3
 #undef func_80006AB4
 #undef func_80006F8C
 #undef func_80006F8C_Struct
@@ -433,15 +430,12 @@ void func_80006F8C(u16 arg0, struct func_80006F8C_Struct *arg1) {
 #undef func_80006F8C_StructE
 
 
-typedef struct func_80007114_StructVec {
-    f32 x, y, z;
-} func_80007114_StructVec;
 
 struct func_80007114_StructData {
     u8 pad0[0x70];
     f32 speed;
     u8 pad74[0x24];
-    func_80007114_StructVec pos;
+    Vec3f pos;
 };
 struct func_80007114_StructObject {
     u8 pad0[0x2C];
@@ -449,7 +443,7 @@ struct func_80007114_StructObject {
 };
 struct func_80007114_Struct {
     struct func_80007114_StructObject *object;
-    func_80007114_StructVec points[10];
+    Vec3f points[10];
     f32 distance;
     s8 count;
 };
@@ -460,11 +454,11 @@ extern f32 D_800075B4();
 #define arg3 org.z
 void func_80007114(arg0, org)
     struct func_80007114_Struct *arg0;
-    func_80007114_StructVec org;
+    Vec3f org;
 {
-    func_80007114_StructVec pos;
-    func_80007114_StructVec delta;
-    func_80007114_StructVec zero;
+    Vec3f pos;
+    Vec3f delta;
+    Vec3f zero;
     s8 i;
 
     zero.z = 0.0f;
@@ -565,7 +559,6 @@ void func_8000736C(struct func_8000736C_Struct3 **arg0)
 #undef func_8000736C_Struct4
 
 #define func_800075B4 func_800075B4__func_800073AC
-typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
     u8 pad0[0x68];
     u8 b68;
@@ -579,7 +572,7 @@ typedef struct {
 } Mid;
 typedef struct {
     Mid *in;
-    Vec3 pos[1];
+    Vec3f pos[1];
     u8 pad[0x80 - 0x10];
     s8 n;
 } Obj;
@@ -630,9 +623,8 @@ void func_800073AC(Obj *a, Obj *b, St *c) {
 
 extern f32 func_8002FC20(f32, f32);
 
-typedef struct func_800075B4_Vec { f32 x, y, z; } func_800075B4_Vec;
 
-f32 func_800075B4(func_800075B4_Vec a, func_800075B4_Vec b) {
+f32 func_800075B4(Vec3f a, Vec3f b) {
     f32 dx;
     f32 dy;
     f32 dz;

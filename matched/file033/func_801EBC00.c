@@ -26,7 +26,7 @@ s32 func_801EBC00(s32 arg0, s32 arg1) {
     u64 t;
     func_801EBC00_Struct *p;
     s32 v = D_801F34DC;
-    f32 d = 4.0f;
+    f32 time = 4.0f;
 
     if (v == 0) goto c0;
     if (v == 1) goto c1;
@@ -44,13 +44,13 @@ c1:
     }
     goto end;
 c2:
-    if (func_801C0DE4(4, 1, 0x40800000) != 0) {
+    if (func_801C0DE4(4, 1, time) != 0) {
         func_801C0EB0(4, 1);
         return 0x10;
     }
     t = func_801C0F18(4, 1);
     ((func_801EBC00_Struct3 *)((func_801EBC00_Struct2 *)ROOT->unk8->unk8)->unk24)->unk2C->unkC =
-        (f32)(func_80034C24(t) / (1000000.0)) / d * -29.0f + -10.0f;
+        (f32)(func_80034C24(t) / (1000000.0)) / time * -29.0f + -10.0f;
     if (func_801D5250(0x03480052, 0xF) != 0 || func_801D5250(0x03480052, 0x2A) != 0) {
         p = ((func_801EBC00_Struct3 *)((func_801EBC00_Struct2 *)ROOT->unk8->unk8)->unk24)->unk2C;
         func_8038D33C(p->unk4, p->unk8, p->unkC, 0x678, (1.2000000476837158f), 1.0f);

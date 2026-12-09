@@ -61,7 +61,7 @@ void func_80007BD0(func_80007BD0_Struct *arg0, f32 *arg1) {
 #define D_800892B0 D_800892B0__func_80007DE4
 #define D_8008D5BC D_8008D5BC__func_80007DE4
 #define func_8000671C func_8000671C__func_80007DE4
-#define func_80006754 func_80006754__func_80007DE4
+#define gvpAlloc gvpAlloc__func_80007DE4
 #define func_80008F30_StructArg func_80008F30_StructArg__func_80007DE4
 #define func_80008F30_StructGfx func_80008F30_StructGfx__func_80007DE4
 #define func_80008F30_StructRect func_80008F30_StructRect__func_80007DE4
@@ -106,7 +106,7 @@ typedef struct {
     func_80007DE4_StructIn *p;
 } func_80007DE4_StructA;
 extern s32 func_8000671C(void);
-extern func_80007DE4_StructV *func_80006754(void);
+extern func_80007DE4_StructV *gvpAlloc(void);
 extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
 extern void func_8002A2C8(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern u8 D_800433E0[];
@@ -120,7 +120,7 @@ void func_80007DE4(func_80007DE4_StructA *arg0) {
 
     sp3C = func_8000671C();
     sp38 = func_8000671C();
-    v = func_80006754();
+    v = gvpAlloc();
     arg0->matrix = sp3C;
     D_800892B0.arg = (func_80008F30_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);
@@ -151,7 +151,7 @@ void func_80007DE4(func_80007DE4_StructA *arg0) {
 #undef D_800892B0
 #undef D_8008D5BC
 #undef func_8000671C
-#undef func_80006754
+#undef gvpAlloc
 #undef func_80008F30_StructArg
 #undef func_80008F30_StructGfx
 #undef func_80008F30_StructRect
@@ -404,13 +404,13 @@ typedef struct {
     func_800085A0_In *p;
 } func_800085A0_S;
 
-extern s32 func_80001060();
+extern s32 mainIsHiRes();
 extern func_800085A0_V D_800433A0;
 extern func_800085A0_V D_800433D0;
 
 void func_800085A0(func_800085A0_S *arg0, f32 *arg1) {
     arg0->flag = 1;
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         arg0->p->a = 0x20;
         arg0->p->b = 0x10;
         arg0->p->c = 0x260;
@@ -555,7 +555,7 @@ typedef struct func_80008A0C_StructC {
 
 void func_80008A0C(func_80008A0C_StructA *arg0, func_80008A0C_StructC *arg1) {
     arg0->flag = 1;
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         arg0->p->a = 0x20;
         arg0->p->b = 0x10;
         arg0->p->c = 0x260;
@@ -681,7 +681,7 @@ const u8 D_8004C6F0[0xC] =
 
 void func_80008E60(func_800085A0_S *arg0, u32 *arg1) {
     arg0->flag = 1;
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         arg0->p->a = 0x20;
         arg0->p->b = 0x10;
         arg0->p->c = 0x260;
@@ -736,7 +736,7 @@ void func_80008F30(func_80008F30_StructArg *arg0) {
     D_8008D5BC = p + 1;
     p->w0 = 0xE7000000;
     p->w1 = 0;
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         GFX2(D_8008D5BC++, 0xDC080008, &D_800433C0);
     } else {
         GFX2(D_8008D5BC++, 0xDC080008, &D_800433A0);

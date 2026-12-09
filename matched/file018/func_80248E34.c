@@ -12,7 +12,7 @@ extern s32 func_8001EF38(f32, f32);
 typedef struct func_802474E4_StructNode {
     u8 pad0[0x4];
     f32 unk4;
-    u8 pad8[0x4];
+    f32 unk8;
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
@@ -30,7 +30,7 @@ typedef struct func_80248E34_StructA {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
-extern void func_8002096C(s32, s32, s16);
+extern void sndSetParam(s32, s32, s16);
 
 void func_80248E34(func_80248E34_StructA *arg0) {
     s32 angle;
@@ -50,9 +50,9 @@ void func_80248E34(func_80248E34_StructA *arg0) {
     dz = n->unkC - p->f[2];
     dist = func_8002FC20(dx * dx + dz * dz);
     vol = ((func_8001EAD0(angle) * dist) / 50.0f) * -64.0f;
-    func_8002096C(0x238, 1, vol);
+    sndSetParam(0x238, 1, vol);
     p = D_801BBCD8->unk2C;
     angle2 = (s16)(func_8001EF38(p->f[3] - p->f[0], p->f[5] - p->f[2]) - arg0->unk24->unk30->unk12) & 0x1FFF;
     vol = func_8001EB64(angle2) * 127.0f;
-    func_8002096C(0x238, 2, vol);
+    sndSetParam(0x238, 2, vol);
 }

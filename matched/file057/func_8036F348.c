@@ -20,7 +20,12 @@ typedef struct func_8036F348_Struct {
 extern u8 D_80387B70[];
 extern void func_8036F40C();
 
-void func_8036F348(void *arg0, s32 arg1) {
+typedef struct func_8036F348_Arg0 {
+    u8 pad0[0x36];
+    u16 unk36;
+} func_8036F348_Arg0;
+
+void func_8036F348(func_8036F348_Arg0 *arg0, s32 arg1) {
     func_8036F348_Struct *var_v0;
     func_8036F528_Vec sp18;
 
@@ -30,7 +35,7 @@ void func_8036F348(void *arg0, s32 arg1) {
         var_v0 = (func_8036F348_Struct *) D_801BC3D8;
     }
     sp18 = *(func_8036F528_Vec *) D_80387B70;
-    if (*(u16 *) ((u8 *) arg0 + 0x36) == 0x11D) {
+    if (arg0->unk36 == 0x11D) {
         sp18.z = var_v0->unk10;
         var_v0->unk31 = (var_v0->unk31 & 0xFF9F) | 0x40;
         func_8013A2E0(arg1, sp18);

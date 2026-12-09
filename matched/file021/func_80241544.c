@@ -31,14 +31,19 @@ typedef struct func_80241544_StructCnt {
 
 extern u8 D_8024F0E0[];
 
-void func_80241544(void *arg0, s32 arg1)
+typedef struct func_80241544_Arg0 {
+    u8 pad0[0x5C];
+    func_80241544_Cnt *unk5C;
+} func_80241544_Arg0;
+
+void func_80241544(func_80241544_Arg0 *arg0, s32 arg1)
 {
   func_80241544_Ent **arr;
   func_80241544_Ent **item;
   func_80241544_Cnt *cnt;
   s32 i;
   arr = (func_80241544_Ent **) arg1;
-  cnt = *((func_80241544_Cnt **) (((u8 *) arg0) + 0x5C));
+  cnt = arg0->unk5C;
   for (i = 1, item = arr + 1; i < cnt->unkC; i++, item++) {
     (*item)->unk2C->unk24 |= 0x100;
     (*item)->unk2C->unk30 = ((u32) D_8024F0E0) | 0x40000000;

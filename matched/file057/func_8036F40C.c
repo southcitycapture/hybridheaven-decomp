@@ -2,7 +2,7 @@
 
 void func_8036F40C(arg0, arg1)
     void *arg0;
-    s32 volatile arg1;
+    s32 arg1;
 {
     func_8036EBB8_StructS *s;
     u8 *a3;

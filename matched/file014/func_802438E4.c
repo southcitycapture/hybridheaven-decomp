@@ -13,7 +13,7 @@ struct func_802438E4_Obj {
 
 extern s32 func_80242890();
 extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
-extern s32 func_8012A564(void *, s32);
+extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A94C(s32, s16);
 extern void func_800058DC(void *, void (*)());
 extern void func_80010550(s32, void *);
@@ -30,19 +30,19 @@ void func_802438E4(struct func_802438E4_Obj *arg0, s32 arg1) {
     if (func_80242890() == 0 && func_8012CE9C(arg1, temp_s1, D_802484DC, 0xA) == 0) {
         arg0->unk2C |= 0x80;
         func_80010550(arg1, temp_s1);
-        if (func_8012A564(arg0, 0x436A0000) == 0) {
+        if (func_8012A564(arg0, 234.0f) == 0) {
             temp_s1->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_802445F8);
             return;
         }
-        if (func_8012A564(arg0, 0x42580000) != 0) {
+        if (func_8012A564(arg0, 54.0f) != 0) {
             temp_s1->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_80244248);
             return;
         }
-        if (func_8012A564(arg0, 0x43220000) != 0) {
+        if (func_8012A564(arg0, 162.0f) != 0) {
             temp_s1->unk78 = 1;
             arg0->unk2C &= ~0x80;
             func_800058DC(arg0, func_80243A4C);

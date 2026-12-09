@@ -14,7 +14,12 @@ typedef struct func_802550A8_Struct {
     u8 pad3[0x10];
 } func_802550A8_Struct;
 
-void func_802550A8(void *arg0) {
+typedef struct func_802550A8_Arg0 {
+    u8 pad0[0x90];
+    s16 unk90;
+} func_802550A8_Arg0;
+
+void func_802550A8(func_802550A8_Arg0 *arg0) {
     func_802550A8_Struct sp18;
 
     func_8025799C();
@@ -24,7 +29,7 @@ void func_802550A8(void *arg0) {
         sp18.unkC = 0xF;
         sp18.unk8 = 3.0f;
         func_801C2F0C(3, &sp18);
-        *(s16 *)((u8 *)arg0 + 0x90) = 0;
+        arg0->unk90 = 0;
         func_80020718(0x18D);
         func_800058DC(arg0, func_80255134);
     }

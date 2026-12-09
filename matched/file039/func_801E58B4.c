@@ -2,7 +2,7 @@
 extern u8 D_801EB3D0[];
 extern u8 D_801EB3D4[];
 extern u8 D_801EB3D8[];
-extern void func_801C7DE8(void *, s32, s32, s32, f32, f32, f32, f32, f32, s32, s32);
+extern void func_801C7DE8(void *, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 
 extern f32 D_801EB384;
@@ -26,26 +26,25 @@ extern u8 D_801EB40C[];
         func_801C7DE8(a, b, c, d, e, f, g, h, i, j, k); \
     } while (0)
 
-/* Each call is its own do/while(0) block: this sets which float constants IDO keeps in saved registers.
-   The first one is written out because the prologue order needs "do {" on the brace line. */
+/* Each call but the two at the group starts (D_801EB3D0, D_801EB3E8) is its own do/while(0) block: this sets which
+   float constants IDO keeps in saved registers. The same shape as file040 func_801E56D0. */
 s32 func_801E58B4(s32 arg0, s32 arg1)
-{ do {
-        func_801C7DE8(D_801EB3D0, 0xC2780000, 0x42900000, 0xC3EA0000, 90.0f, 26.0f, 90.0f, 4.0f, 2.0f, 0, 0);
-    } while (0);
-    func_801E58B4_CALL(D_801EB3D4, 0xC2140000, 0x42480000, 0xC3F28000, 0.0f, 0.0f, 63.0f, 2.0f, 2.0f, 0, 0);
-    func_801E58B4_CALL(D_801EB3D8, 0x425C0000, 0x42480000, 0xC3F28000, 0.0f, 0.0f, 90.0f, 4.0f, 2.0f, 0, 0);
-    func_801E58B4_CALL(D_801EB3DC, 0x42800000, 0x42E00000, 0xC3DD8000, 283.0f, 37.0f, 270.0f, 4.0f, 2.0f, 0, 0);
-    func_801E58B4_CALL(D_801EB3E0, 0x42800000, 0x41C80000, 0xC3E10000, 270.0f, 39.0f, 270.0f, 4.0f, 2.0f, 0, 0);
-    func_801E58B4_CALL(D_801EB3E4, 0x42780000, 0x42E00000, 0xC3BE0000, 283.0f, 37.0f, 270.0f, 4.0f, 2.0f, 0, 0);
-    func_801E58B4_CALL(D_801EB3E8, 0xC2780000, 0x42900000, 0xC3EA0000, 90.0f, 26.0f, 90.0f, 4.0f, 2.0f, 0, 0);
-    func_801E58B4_CALL(D_801EB3EC, 0x41800000, 0x43070000, 0xC3B28000, 0.0f, 0.0f, 26.0f, 4.0f, 2.0f, 0, 0);
-    func_801E58B4_CALL(D_801EB3F0, 0xC2860000, 0x42900000, 0xC3BD0000, 90.0f, 27.0f, 90.0f, 4.0f, 2.0f, 0, 0);
-    func_801E58B4_CALL(D_801EB3F4, 0xC2860000, 0x41880000, 0xC3CF8000, 90.0f, 27.0f, 90.0f, 4.0f, 2.0f, 0, 0);
-    func_801E58B4_CALL(D_801EB3F8, 0xC2040000, 0x42C60000, 0xC3F28000, 0.0f, 34.0f, 0.0f, 2.0f, 2.0f, 0, 1);
-    func_801E58B4_CALL(D_801EB3FC, 0x41B80000, 0x42D60000, 0xC3F28000, 0.0f, 0.0f, 0.0f, 2.0f, 4.0f, 0, 1);
-    func_801E58B4_CALL(D_801EB400, 0x41B80000, 0x428C0000, 0xC3F28000, 0.0f, 0.0f, 34.0f, 2.0f, 2.0f, 0, 1);
-    func_801E58B4_CALL(D_801EB404, 0x428A0000, 0x41E00000, 0xC3CF0000, 0.0f, 270.0f, 0.0f, 2.0f, 4.0f, 0, 1);
-    func_801E58B4_CALL(D_801EB408, 0x42780000, 0x434D0000, 0xC3BD8000, 90.0f, 90.0f, 270.0f, 4.0f, 4.0f, 0, 1);
-    func_801E58B4_CALL(D_801EB40C, 0x41E80000, 0x42340000, 0xC3B20000, 0.0f, 0.0f, 153.0f, 2.0f, 4.0f, 0, 1);
+{
+    func_801C7DE8(D_801EB3D0, -62.0f, 72.0f, -468.0f, 90.0f, 26.0f, 90.0f, 4.0f, 2.0f, 0, 0);
+    func_801E58B4_CALL(D_801EB3D4, -37.0f, 50.0f, -485.0f, 0.0f, 0.0f, 63.0f, 2.0f, 2.0f, 0, 0);
+    func_801E58B4_CALL(D_801EB3D8, 55.0f, 50.0f, -485.0f, 0.0f, 0.0f, 90.0f, 4.0f, 2.0f, 0, 0);
+    func_801E58B4_CALL(D_801EB3DC, 64.0f, 112.0f, -443.0f, 283.0f, 37.0f, 270.0f, 4.0f, 2.0f, 0, 0);
+    func_801E58B4_CALL(D_801EB3E0, 64.0f, 25.0f, -450.0f, 270.0f, 39.0f, 270.0f, 4.0f, 2.0f, 0, 0);
+    func_801E58B4_CALL(D_801EB3E4, 62.0f, 112.0f, -380.0f, 283.0f, 37.0f, 270.0f, 4.0f, 2.0f, 0, 0);
+    func_801C7DE8(D_801EB3E8, -62.0f, 72.0f, -468.0f, 90.0f, 26.0f, 90.0f, 4.0f, 2.0f, 0, 0);
+    func_801E58B4_CALL(D_801EB3EC, 16.0f, 135.0f, -357.0f, 0.0f, 0.0f, 26.0f, 4.0f, 2.0f, 0, 0);
+    func_801E58B4_CALL(D_801EB3F0, -67.0f, 72.0f, -378.0f, 90.0f, 27.0f, 90.0f, 4.0f, 2.0f, 0, 0);
+    func_801E58B4_CALL(D_801EB3F4, -67.0f, 17.0f, -415.0f, 90.0f, 27.0f, 90.0f, 4.0f, 2.0f, 0, 0);
+    func_801E58B4_CALL(D_801EB3F8, -33.0f, 99.0f, -485.0f, 0.0f, 34.0f, 0.0f, 2.0f, 2.0f, 0, 1);
+    func_801E58B4_CALL(D_801EB3FC, 23.0f, 107.0f, -485.0f, 0.0f, 0.0f, 0.0f, 2.0f, 4.0f, 0, 1);
+    func_801E58B4_CALL(D_801EB400, 23.0f, 70.0f, -485.0f, 0.0f, 0.0f, 34.0f, 2.0f, 2.0f, 0, 1);
+    func_801E58B4_CALL(D_801EB404, 69.0f, 28.0f, -414.0f, 0.0f, 270.0f, 0.0f, 2.0f, 4.0f, 0, 1);
+    func_801E58B4_CALL(D_801EB408, 62.0f, 205.0f, -379.0f, 90.0f, 90.0f, 270.0f, 4.0f, 4.0f, 0, 1);
+    func_801E58B4_CALL(D_801EB40C, 29.0f, 45.0f, -356.0f, 0.0f, 0.0f, 153.0f, 2.0f, 4.0f, 0, 1);
     return 8;
 }

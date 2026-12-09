@@ -53,7 +53,7 @@ typedef struct func_801D38B4_StructObject {
 
 extern s32 D_801DB394[];
 extern f32 D_801E14D8[][3];
-extern void func_80029EE8(void *, void *);
+extern void guMtxL2F(void *, void *);
 struct func_801D4148_Struct;
 extern void func_801D4148(f32 *, f32 *, f32 *, u16 *, u16 *, u16 *, f32 *, f32 *, f32 *, struct func_801D4148_Struct *);
 
@@ -117,7 +117,7 @@ s32 func_801D38B4(void) {
             if (OBJS[*p] != NULL) {
                 if (OBJS[*p]->matrix != NULL) {
                     pos = D_801E14D8[i];
-                    func_80029EE8(matrix, OBJS[*p]->matrix);
+                    guMtxL2F(matrix, OBJS[*p]->matrix);
                     OBJS[*p]->state->flags &= 0xFFFF;
                     D_801E14D8[i][0] = OBJS[*p]->state->x = matrix[3][0];
                     D_801E14D8[i][1] = OBJS[*p]->state->y = matrix[3][1];

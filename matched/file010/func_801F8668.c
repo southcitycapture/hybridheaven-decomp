@@ -20,7 +20,7 @@ extern func_801F63E0_Struct3 D_80216F0C;
 void func_801F8760();
 extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
 
-void func_801F8668(func_801F8668_Obj *arg0, volatile s32 arg1) {
+void func_801F8668(func_801F8668_Obj *arg0, s32 arg1) {
     s32 t5C;
     f32 sp38;
     f32 sp34;

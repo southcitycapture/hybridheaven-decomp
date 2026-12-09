@@ -44,11 +44,6 @@ typedef struct func_8036BBBC_Tgt {
     u8 pad22[0x80 - 0x22];
     u16 unk80;
 } func_8036BBBC_Tgt;
-typedef struct func_8036BBBC_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_8036BBBC_Vec;
 extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_801DB6B8(s32, s32, s32);
 extern void func_802237B0(void *, s32);
@@ -97,7 +92,7 @@ typedef struct func_8036BBBC_StructState {
     u8 pad2F9;
     u8 unk2FA;
     u8 pad2FB[0x314 - 0x2FB];
-    func_8036BBBC_Vec unk314;
+    Vec3f unk314;
     u8 unk320;
     u8 unk321;
 } func_8036BBBC_StructState;
@@ -110,7 +105,7 @@ void func_8036BBBC(s32 arg0, s32 arg1) {
     u8 animationIndex;
     func_8036BBBC_StructState *sp44;
     func_8036BBBC_StructCur *current;
-    func_8036BBBC_Vec sp34;
+    Vec3f sp34;
     func_8036BBBC_StructState *var_s0;
     s32 var_v1;
 
@@ -152,7 +147,7 @@ void func_8036BBBC(s32 arg0, s32 arg1) {
         }
     }
     animationIndex = D_8038CC64->unk1;
-    func_8013A334((func_8036BBBC_Vec *)((u8 *)var_s0 + 0x314), arg1, sp4C, animationIndex);
+    func_8013A334(&var_s0->unk314, arg1, sp4C, animationIndex);
     if (func_801DB6B8(arg0, arg1, 0) != 0) {
         var_s0->b10 = 0;
         sp44->b10 = 1;

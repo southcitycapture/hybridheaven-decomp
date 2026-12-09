@@ -1,8 +1,7 @@
 #include "common.h"
-extern u16 D_8017BC7C[];
+extern u16 gHumanoidParents[];
 
 
-typedef struct func_8013A334_StructVec { f32 x, y, z; } func_8013A334_StructVec;
 typedef struct func_8013A334_StructObj {
     u8 pad[0x1C];
     f32 *matrix;
@@ -16,20 +15,20 @@ typedef struct func_8013A334_StructInput {
 } func_8013A334_StructInput;
 typedef struct func_8013A334_StructData {
     u16 *id;
-    func_8013A334_StructVec **vectors;
+    Vec3f **vectors;
 } func_8013A334_StructData;
 extern func_8013A334_StructData *D_80171CEC[];
-extern func_8013A334_StructVec D_8017BCC0;
-extern func_8013A334_StructVec *func_8000522C(u16, func_8013A334_StructVec *, func_8013A334_StructVec *, u16);
+extern Vec3f D_8017BCC0;
+extern Vec3f *func_8000522C(u16, Vec3f *, Vec3f *, u16);
 extern void func_8000B67C(void *, f32 *);
 
-func_8013A334_StructVec *func_8013A334(func_8013A334_StructVec *arg0, func_8013A334_StructObj **arg1, func_8013A334_StructInput *arg2, u16 arg3) {
+Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_StructInput *arg2, u16 arg3) {
     func_8013A334_StructData *data;
-    func_8013A334_StructVec **vecs;
-    func_8013A334_StructVec *base;
+    Vec3f **vecs;
+    Vec3f *base;
     f32 matrix[4][4];
-    func_8013A334_StructVec vec;
-    func_8013A334_StructVec result = D_8017BCC0;
+    Vec3f vec;
+    Vec3f result = D_8017BCC0;
     f32 *ptr;
     u16 id;
 
@@ -40,8 +39,8 @@ func_8013A334_StructVec *func_8013A334(func_8013A334_StructVec *arg0, func_8013A
         vecs = data->vectors;
         base = vecs[arg2->index];
         vec = *func_8000522C(*data->id, &base[(s32)arg3 - 1], base, arg3);
-        if (arg1[D_8017BC7C[arg3]]->matrix == NULL) { *arg0 = result; return arg0; }
-        func_8000B67C(arg1[D_8017BC7C[arg3]]->matrix, &matrix[0][0]);
+        if (arg1[gHumanoidParents[arg3]]->matrix == NULL) { *arg0 = result; return arg0; }
+        func_8000B67C(arg1[gHumanoidParents[arg3]]->matrix, &matrix[0][0]);
         result.x = matrix[0][0] * vec.x + matrix[1][0] * vec.y + matrix[2][0] * vec.z + matrix[3][0];
         result.y = matrix[0][1] * vec.x + matrix[1][1] * vec.y + matrix[2][1] * vec.z + matrix[3][1];
         result.z = matrix[0][2] * vec.x + matrix[1][2] * vec.y + matrix[2][2] * vec.z + matrix[3][2];

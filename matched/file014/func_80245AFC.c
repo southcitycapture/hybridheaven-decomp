@@ -18,7 +18,9 @@ struct func_80245B2C_Child {
 struct func_80245B2C_Obj {
     u8 pad0[0x24];
     struct func_80245B2C_Mid *unk24;
-    u8 pad1[0x16];
+    u8 pad1[0x8];
+    s32 unk30;
+    u8 pad34[0xA];
     u8 unk3E;
     u8 pad2[0x1D];
     struct func_80245B2C_Child *unk5C;

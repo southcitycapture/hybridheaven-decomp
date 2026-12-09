@@ -1,13 +1,13 @@
 #include "common.h"
 extern u8 D_80048220[];
 extern u8 *D_800CBDA0;
-struct func_800243F0_Struct {
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
+extern struct sndCmdTempo_Struct *D_800CBDA4;
 typedef struct SndTrack {
     /* 0x00 */ u32 id; /* the sound playing (low 15 bits) */
     /* 0x04 */ u8 prio; /* the playing sound's priority */
@@ -133,7 +133,7 @@ struct func_80025ED4_StructLast {
 extern SndLimit D_800488A4[][8];
 extern struct func_80025ED4_StructLast D_800498E8;
 extern u8 D_800498EC;
-extern u16 D_800CBAB2;
+extern u16 gSndTicks;
 extern u8 D_800CBDB3;
 extern struct func_80025ED4_Struct D_800CBDB8[];
 extern u16 D_800CBE10;
@@ -159,7 +159,7 @@ void func_80025ED4(void) {
         r = D_80048220[idx++] << 8;
         idx &= 0x7F;
         r += D_80048220[idx];
-        r += (D_800CBE10 >> 7) + (D_800CBAB2 >> 1);
+        r += (D_800CBE10 >> 7) + (gSndTicks >> 1);
         if ((r & 0xFF) >= thr) {
             v = r >> 8;
             v &= 7;

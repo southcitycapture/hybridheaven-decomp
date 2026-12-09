@@ -30,13 +30,13 @@ typedef struct func_801393D0_Struct {
     void *data;
 } func_801393D0_Struct;
 
-extern u16 D_8017BC7C[];
+extern u16 gHumanoidParents[];
 
 void func_801393D0(func_801393D0_Struct *arg0, u8 *arg1, u16 arg2) {
     s32 i;
 
     for (i = 0; i < arg2; i++) {
-        arg0[i].id = D_8017BC7C[i];
+        arg0[i].id = gHumanoidParents[i];
         arg0[i].data = arg1 + i * 16;
     }
     arg0->id = arg2;
@@ -184,27 +184,27 @@ void func_801395E4(func_801395E4_StructA *arg0, func_801395E4_StructB *arg1) {
 #undef N
 #undef func_8002FC20
 
-#define D_8008DA88 D_8008DA88__func_80139894
-#define D_80171CEC D_80171CEC__func_80139894
-#define D_80171D8C D_80171D8C__func_80139894
-#define D_8017BC50 D_8017BC50__func_80139894
-#define D_8017BC58 D_8017BC58__func_80139894
-#define D_801BBBF0 D_801BBBF0__func_80139894
-#define D_801BCE60 D_801BCE60__func_80139894
-#define D_801BCEA4 D_801BCEA4__func_80139894
-#define D_801BD660 D_801BD660__func_80139894
-#define D_801BD860 D_801BD860__func_80139894
-#define func_8000522C func_8000522C__func_80139894
-#define func_80006214 func_80006214__func_80139894
-#define func_8000DDF4 func_8000DDF4__func_80139894
-#define func_8000E980 func_8000E980__func_80139894
-#define func_80126944 func_80126944__func_80139894
-#define func_801393D0 func_801393D0__func_80139894
-#define func_801393D0_Struct func_801393D0_Struct__func_80139894
-#define func_8013955C func_8013955C__func_80139894
-#define func_8013955C_StructEntry func_8013955C_StructEntry__func_80139894
-#define func_8013955C_StructVector func_8013955C_StructVector__func_80139894
-#define func_801395E4 func_801395E4__func_80139894
+#define D_8008DA88 D_8008DA88__humanoidBuildSkeleton
+#define D_80171CEC D_80171CEC__humanoidBuildSkeleton
+#define D_80171D8C D_80171D8C__humanoidBuildSkeleton
+#define D_8017BC50 D_8017BC50__humanoidBuildSkeleton
+#define D_8017BC58 D_8017BC58__humanoidBuildSkeleton
+#define D_801BBBF0 D_801BBBF0__humanoidBuildSkeleton
+#define D_801BCE60 D_801BCE60__humanoidBuildSkeleton
+#define D_801BCEA4 D_801BCEA4__humanoidBuildSkeleton
+#define D_801BD660 D_801BD660__humanoidBuildSkeleton
+#define D_801BD860 D_801BD860__humanoidBuildSkeleton
+#define func_8000522C func_8000522C__humanoidBuildSkeleton
+#define func_80006214 func_80006214__humanoidBuildSkeleton
+#define dobjCreateTree dobjCreateTree__humanoidBuildSkeleton
+#define motionReadJointKey motionReadJointKey__humanoidBuildSkeleton
+#define func_80126944 func_80126944__humanoidBuildSkeleton
+#define func_801393D0 func_801393D0__humanoidBuildSkeleton
+#define func_801393D0_Struct func_801393D0_Struct__humanoidBuildSkeleton
+#define func_8013955C func_8013955C__humanoidBuildSkeleton
+#define func_8013955C_StructEntry func_8013955C_StructEntry__humanoidBuildSkeleton
+#define func_8013955C_StructVector func_8013955C_StructVector__humanoidBuildSkeleton
+#define func_801395E4 func_801395E4__humanoidBuildSkeleton
 typedef struct func_8013955C_StructVector {
     s32 x;
     s32 y;
@@ -225,14 +225,13 @@ void func_801393D0(func_801393D0_Struct *arg0, u8 *arg1, u16 arg2);
 extern void func_8013955C(u16 arg0, func_8013955C_StructVector *arg1, func_8013955C_StructVector *arg2);
 
 
-typedef struct func_80139894_StructVec { f32 x, y, z; } func_80139894_StructVec;
-typedef struct func_80139894_StructOut {
+typedef struct humanoidBuildSkeleton_StructOut {
     s16 x, y, z;
     u8 pad6[2];
-    func_80139894_StructVec vec;
-} func_80139894_StructOut;
-typedef struct func_80139894_StructNode {
-    func_80139894_StructVec scale;
+    Vec3f vec;
+} humanoidBuildSkeleton_StructOut;
+typedef struct humanoidBuildSkeleton_StructNode {
+    Vec3f scale;
     s16 rx, ry, rz;
     u8 pad12[2];
     u32 flags;
@@ -242,16 +241,16 @@ typedef struct func_80139894_StructNode {
     u16 id20;
     u8 pad22[2];
     func_8013955C_StructVector value;
-    func_80139894_StructVec vec;
+    Vec3f vec;
     u8 parent, parent2;
     u8 pad3E[2];
-} func_80139894_StructNode;
-typedef struct func_80139894_StructCmd {
+} humanoidBuildSkeleton_StructNode;
+typedef struct humanoidBuildSkeleton_StructCmd {
     u32 zero, flags;
     u16 id, type;
-    func_80139894_StructNode *node;
-} func_80139894_StructCmd;
-typedef struct func_80139894_StructInput {
+    humanoidBuildSkeleton_StructNode *node;
+} humanoidBuildSkeleton_StructCmd;
+typedef struct humanoidBuildSkeleton_StructInput {
     void *owner;
     s32 *indices;
     u8 pad8[4];
@@ -268,13 +267,13 @@ typedef struct func_80139894_StructInput {
     f32 f68, f6C;
     u8 pad70[4];
     u8 kind;
-} func_80139894_StructInput;
-typedef struct func_80139894_StructObject {
+} humanoidBuildSkeleton_StructInput;
+typedef struct humanoidBuildSkeleton_StructObject {
     u8 pad0[0x18];
     f32 x, y, z;
     void *p24;
     u8 pad28[4];
-    struct func_80139894_StructObject *p2C;
+    struct humanoidBuildSkeleton_StructObject *p2C;
     u32 flags;
     u8 pad34[0x14];
     u8 c48, c49, c4A, c4B, c4C, c4D, c4E, c4F;
@@ -282,53 +281,53 @@ typedef struct func_80139894_StructObject {
     void *p5C;
     u8 pad60[0x10];
     f32 f70;
-} func_80139894_StructObject;
-typedef struct func_80139894_StructModel { u16 *ids; void **data; } func_80139894_StructModel;
-typedef struct func_80139894_StructGlobal {
+} humanoidBuildSkeleton_StructObject;
+typedef struct humanoidBuildSkeleton_StructModel { u16 *ids; void **data; } humanoidBuildSkeleton_StructModel;
+typedef struct humanoidBuildSkeleton_StructGlobal {
     u8 pad0[0x2C];
     u16 mode;
     u8 pad2E[0xAE];
-    func_80139894_StructObject *objA;
+    humanoidBuildSkeleton_StructObject *objA;
     void *objA24;
     u8 padE4[8];
-    func_80139894_StructObject *objB;
+    humanoidBuildSkeleton_StructObject *objB;
     void *objB24;
     u8 padF4[0x350];
-    func_80139894_StructInput *inA;
-    func_80139894_StructInput *inB;
+    humanoidBuildSkeleton_StructInput *inA;
+    humanoidBuildSkeleton_StructInput *inB;
     u8 pad44C[0xAE6];
     u8 col[4];
-} func_80139894_StructGlobal;
-extern func_80139894_StructModel *D_80171CEC[];
-extern func_80139894_StructModel *D_80171D8C;
+} humanoidBuildSkeleton_StructGlobal;
+extern humanoidBuildSkeleton_StructModel *D_80171CEC[];
+extern humanoidBuildSkeleton_StructModel *D_80171D8C;
 extern u8 D_801BBBF0[];
-#define G (*(func_80139894_StructGlobal *)D_801BBBF0)
-extern func_80139894_StructCmd D_801BD660[];
+#define G (*(humanoidBuildSkeleton_StructGlobal *)D_801BBBF0)
+extern humanoidBuildSkeleton_StructCmd D_801BD660[];
 extern func_801393D0_Struct D_801BD860[];
 extern u8 D_8017BC50[];
 extern u8 D_8017BC58[];
 extern f32 D_801BCEA4;
-extern func_80139894_StructObject *D_8008DA88[];
+extern humanoidBuildSkeleton_StructObject *D_8008DA88[];
 extern s32 func_80126944(void);
-extern void func_8000E980(func_8013955C_StructVector, u32, func_80139894_StructOut *);
+extern void motionReadJointKey(func_8013955C_StructVector, u32, humanoidBuildSkeleton_StructOut *);
 extern void *func_8000522C(u16, void *);
-extern s32 func_8000DDF4(s32, void *);
+extern s32 dobjCreateTree(s32, void *);
 extern s32 func_80006214(s32);
 extern void func_801395E4(void *, void *);
 
 #define DPRINT(args) ((void)(args))
 
-s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3) {
-    func_80139894_StructModel *model;
+s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32 arg2, u16 arg3) {
+    humanoidBuildSkeleton_StructModel *model;
     u16 count;
     s32 *indices;
     void **data;
     u8 *selected;
-    func_80139894_StructNode *node;
-    func_80139894_StructObject **objs;
-    func_80139894_StructCmd *cmd;
-    func_80139894_StructObject *obj;
-    func_80139894_StructOut out;
+    humanoidBuildSkeleton_StructNode *node;
+    humanoidBuildSkeleton_StructObject **objs;
+    humanoidBuildSkeleton_StructCmd *cmd;
+    humanoidBuildSkeleton_StructObject *obj;
+    humanoidBuildSkeleton_StructOut out;
     f32 *values;
     u16 id;
     u16 id2;
@@ -348,7 +347,7 @@ s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3)
     selected = data[input->index];
     id = model->ids[0];
     id2 = model->ids[1];
-    node = (func_80139894_StructNode *)D_801BCE60;
+    node = (humanoidBuildSkeleton_StructNode *)D_801BCE60;
     cmd = D_801BD660;
     func_800279F0(&input->pad28, 12);
     input->owner = (void *)arg0;
@@ -372,11 +371,11 @@ s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3)
         break;
     }
     if (input->kind == 0 || input->kind == 2) {
-        G.objA = (func_80139894_StructObject *)arg0;
+        G.objA = (humanoidBuildSkeleton_StructObject *)arg0;
         G.objA24 = G.objA->p24;
         G.inA = input;
     } else if (input->kind == 1 || input->kind == 3) {
-        G.objB = (func_80139894_StructObject *)arg0;
+        G.objB = (humanoidBuildSkeleton_StructObject *)arg0;
         G.objB24 = G.objB->p24;
         G.inB = input;
     }
@@ -389,7 +388,7 @@ s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3)
         if (i != 0) {
             node->parent = (u8)i - 1;
             node->parent2 = D_8017BC58[i] - 1;
-            func_8000E980(node->value, node->parent, &out);
+            motionReadJointKey(node->value, node->parent, &out);
             node->rx = out.x;
             node->ry = out.y;
             node->rz = out.z;
@@ -415,7 +414,7 @@ s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3)
             node->scale.y = values[1];
             node->scale.z = values[2];
         } else {
-            ((func_80139894_StructObject *)arg0)->p5C = input;
+            ((humanoidBuildSkeleton_StructObject *)arg0)->p5C = input;
             node->rz = 0;
             node->parent = 0xFF;
             node->scale.x = 1.0f;
@@ -438,7 +437,7 @@ s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3)
         cmd++;
     }
     input->f34 = D_801BCEA4;
-    if (func_8000DDF4(arg0, D_801BD860)) {
+    if (dobjCreateTree(arg0, D_801BD860)) {
         return 1;
     }
     func_80006214(arg0);
@@ -474,7 +473,7 @@ s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3)
     if (input->kind == 0) {
         DPRINT((input->f50, input->f68, input->f6C)); /* stripped: height / arm / shoulder prints (the test is a guess) */
     }
-    obj = (func_80139894_StructObject *)arg0;
+    obj = (humanoidBuildSkeleton_StructObject *)arg0;
     obj->c4C = input->f68 + 0.9;
     obj->c4D = input->f50 + 0.9;
     if (input->f68 < input->f6C) {
@@ -500,8 +499,8 @@ s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3)
 #undef D_801BD860
 #undef func_8000522C
 #undef func_80006214
-#undef func_8000DDF4
-#undef func_8000E980
+#undef dobjCreateTree
+#undef motionReadJointKey
 #undef func_80126944
 #undef func_801393D0
 #undef func_801393D0_Struct
@@ -511,13 +510,13 @@ s32 func_80139894(s32 arg0, func_80139894_StructInput *arg1, s32 arg2, u16 arg3)
 #undef func_801395E4
 
 
-#define func_80139894 func_80139894__decl167
-extern s32 func_80139894(s32, void *, s32, u16);
+#define humanoidBuildSkeleton humanoidBuildSkeleton__decl167
+extern s32 humanoidBuildSkeleton(s32, void *, s32, u16);
 
 void func_8013A194(s32 a0, s32 a1, s32 a2) {
-    func_80139894(a0, a1, a2, 0x1000);
+    humanoidBuildSkeleton(a0, a1, a2, 0x1000);
 }
-#undef func_80139894
+#undef humanoidBuildSkeleton
 
 
 typedef struct func_8013A1B4_StructVec {
@@ -615,7 +614,6 @@ void func_8013A2E0(s32 a0, struct func_8013A7D4_Struct arg1) {
 #define func_8000B67C func_8000B67C__func_8013A334
 
 
-typedef struct func_8013A334_StructVec { f32 x, y, z; } func_8013A334_StructVec;
 typedef struct func_8013A334_StructObj {
     u8 pad[0x1C];
     f32 *matrix;
@@ -629,20 +627,20 @@ typedef struct func_8013A334_StructInput {
 } func_8013A334_StructInput;
 typedef struct func_8013A334_StructData {
     u16 *id;
-    func_8013A334_StructVec **vectors;
+    Vec3f **vectors;
 } func_8013A334_StructData;
 extern func_8013A334_StructData *D_80171CEC[];
-extern func_8013A334_StructVec D_8017BCC0;
-extern func_8013A334_StructVec *func_8000522C(u16, func_8013A334_StructVec *, func_8013A334_StructVec *, u16);
+extern Vec3f D_8017BCC0;
+extern Vec3f *func_8000522C(u16, Vec3f *, Vec3f *, u16);
 extern void func_8000B67C(void *, f32 *);
 
-func_8013A334_StructVec *func_8013A334(func_8013A334_StructVec *arg0, func_8013A334_StructObj **arg1, func_8013A334_StructInput *arg2, u16 arg3) {
+Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_StructInput *arg2, u16 arg3) {
     func_8013A334_StructData *data;
-    func_8013A334_StructVec **vecs;
-    func_8013A334_StructVec *base;
+    Vec3f **vecs;
+    Vec3f *base;
     f32 matrix[4][4];
-    func_8013A334_StructVec vec;
-    func_8013A334_StructVec result = D_8017BCC0;
+    Vec3f vec;
+    Vec3f result = D_8017BCC0;
     f32 *ptr;
     u16 id;
 
@@ -653,8 +651,8 @@ func_8013A334_StructVec *func_8013A334(func_8013A334_StructVec *arg0, func_8013A
         vecs = data->vectors;
         base = vecs[arg2->index];
         vec = *func_8000522C(*data->id, &base[(s32)arg3 - 1], base, arg3);
-        if (arg1[D_8017BC7C[arg3]]->matrix == NULL) { *arg0 = result; return arg0; }
-        func_8000B67C(arg1[D_8017BC7C[arg3]]->matrix, &matrix[0][0]);
+        if (arg1[gHumanoidParents[arg3]]->matrix == NULL) { *arg0 = result; return arg0; }
+        func_8000B67C(arg1[gHumanoidParents[arg3]]->matrix, &matrix[0][0]);
         result.x = matrix[0][0] * vec.x + matrix[1][0] * vec.y + matrix[2][0] * vec.z + matrix[3][0];
         result.y = matrix[0][1] * vec.x + matrix[1][1] * vec.y + matrix[2][1] * vec.z + matrix[3][1];
         result.z = matrix[0][2] * vec.x + matrix[1][2] * vec.y + matrix[2][2] * vec.z + matrix[3][2];
@@ -1044,5 +1042,5 @@ selected:
 
 
 /* hh-layout-unit file008/801393D0 */
-/* hh-placed-function func_80139894 */
+/* hh-placed-function humanoidBuildSkeleton */
 /* hh-placed-function func_8013A7D4 */

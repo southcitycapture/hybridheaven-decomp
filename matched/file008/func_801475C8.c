@@ -2,11 +2,8 @@
 #include "common.h"
 extern f32 func_8002FC20(f32);
 
-typedef struct func_801475C8_Struct {
-    f32 x, y, z;
-} func_801475C8_Struct;
 
-s32 func_801475C8(func_801475C8_Struct *arg0) {
+s32 func_801475C8(Vec3f *arg0) {
     f32 v;
 
     v = arg0->x * arg0->x + arg0->y * arg0->y + arg0->z * arg0->z;

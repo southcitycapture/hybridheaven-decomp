@@ -6,7 +6,7 @@ extern f32 func_8001EB64(s16);
 extern void func_80020718(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8015115C(void *, void *);
-extern void func_801C4058(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void func_801C4058(void *arg0, f32 arg1, f32 arg2, s32 arg3);
 typedef struct func_8024D030_Inner {
     u8 pad0[4];
     f32 unk4;
@@ -21,7 +21,9 @@ typedef struct func_8024D030_Inner {
     u32 unk24;
     u8 pad1[0x8];
     u32 unk30;
-    u8 pad2[0x14];
+    u8 pad2[0xC];
+    s32 unk40;
+    u8 pad44[0x4];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
@@ -82,7 +84,7 @@ void func_8024E230(u8 *arg0, u8 *arg1) {
             func_8015115C(D_8025DDF0, D_80259060);
             func_80020718(0x225);
         } else {
-            func_801C4058(arg0, 0xBE19999A, 0xBE800000, 0);
+            func_801C4058(arg0, -0.15f, -0.25f, 0);
         }
         (*(u8 **)(*(u8 **)(arg1 + 0x1C) + 0x30))[0x4B] -= 4;
         if ((*(u8 **)(*(u8 **)(arg1 + 0x1C) + 0x30))[0x4B] >= 0xFC) {

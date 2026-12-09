@@ -43,11 +43,10 @@ void func_801CE9DC(func_801CE9DC_Struct *arg0, func_801CE9DC_StructA **arg1) {
     func_801CD878(arg0, (void **)arg1);
     i = 0;
     if (i < arg0->unk94) {
-        f64 bias = (0.4);
 
         do {
             p = arg1[i]->unk30;
-            p->unk10 += 16.0 * ((f64)(i - arg0->unk94 / 2) - bias);
+            p->unk10 += 16.0 * ((f64)(i - arg0->unk94 / 2) - 0.4);
             p->unk10 &= 0x1FFF;
             i++;
         } while (i < arg0->unk94);

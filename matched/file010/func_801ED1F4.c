@@ -24,14 +24,11 @@ typedef struct func_801ED1F4_StructGlobal {
     u8 pad2[0x230 - 0xE4];
     u8 flag;
 } func_801ED1F4_StructGlobal;
-typedef struct func_801ED1F4_StructVec {
-    f32 x, y, z;
-} func_801ED1F4_StructVec;
 
 #define FUNC_801ED1F4_G ((func_801ED1F4_StructGlobal *)&D_801BBBF0)
 
 void func_801ED1F4(s32 arg0, s32 arg1, u8 *arg2) {
-    func_801ED1F4_StructVec saved;
+    Vec3f saved;
     func_801ED1F4_StructPos *cur;
     u8 *state;
     func_801E74DC_Sub *anim;

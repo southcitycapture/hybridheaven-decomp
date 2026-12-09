@@ -17,9 +17,11 @@ extern void (*D_80216D10[])(void *, s32);
 #include "common.h"
 
 struct func_801F3FFC_Node {
-    u8 pad0[8];
+    u8 pad0[0x4];
+    f32 unk4;
     f32 unk8;
-    u8 pad1[0x20];
+    f32 unkC;
+    u8 pad10[0x1C];
     struct func_801F3FFC_Node *unk2C;
 };
 struct func_801F3FFC_Arg;

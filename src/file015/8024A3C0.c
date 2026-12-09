@@ -500,7 +500,7 @@ extern f32 D_8025930C;
 
 void func_8024AAC4(arg0, arg1)
 func_80249DD0_Arg *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {
@@ -548,7 +548,7 @@ extern u16 func_80010550(u32 **, void *);
 extern s32 func_800178E8(void);
 void func_8024AC24(arg0, arg1)
 func_8024AC24_Struct *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {
@@ -595,7 +595,7 @@ extern func_8024AA38_Struct D_802534C4;
 extern u8 D_80253800[];
 void func_8024ACB8(arg0, arg1)
 func_80249FC4_Arg *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {
@@ -622,7 +622,7 @@ extern u16 func_80010550(u32 **, void *);
 extern s32 func_800178E8(void);
 void func_8024AD4C(arg0, arg1)
 struct func_8024AC24_Struct *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {

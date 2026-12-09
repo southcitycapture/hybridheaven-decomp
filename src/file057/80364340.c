@@ -55,13 +55,17 @@ typedef struct func_80364340_Struct {
     s32 unk8;
 } func_80364340_Struct;
 
-s32 func_80364340(void *arg0, s32 arg1, s32 arg2, f32 arg3) {
+typedef struct func_80364340_Arg0 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_80364340_Arg0;
+s32 func_80364340(func_80364340_Arg0 *arg0, s32 arg1, s32 arg2, f32 arg3) {
     s32 temp_a2;
     func_80364340_Struct sp28;
     func_80364340_Struct sp1C;
     s32 var_v1;
 
-    temp_a2 = *(s32 *)((u8 *)arg0 + 0x5C);
+    temp_a2 = arg0->unk5C;
     func_8013A334(&sp28, arg1, temp_a2, 0x19);
     func_8013A334(&sp1C, arg1, temp_a2, 6);
     if (arg3 < sp28.unk4) {
@@ -940,7 +944,6 @@ extern u8 D_80386530[];
 void func_80365AAC(s32 arg0, void **arg1);
 
 
-typedef struct func_80365410_StructVec { f32 x, y, z; } Vec;
 typedef struct func_80365410_StructState {
     u8 pad0[0x1C]; s32 unk1C;
     u8 pad20[0x4C]; f32 unk6C, unk70;
@@ -956,13 +959,13 @@ typedef struct func_80365410_StructCtx {
     u8 pad34[0x2FA-0x34]; u8 unk2FA;
     u8 pad2FB[0x312-0x2FB]; s16 unk312;
     u8 pad314[0x321-0x314]; u8 unk321;
-    u8 pad322[0x368-0x322]; Vec unk368;
+    u8 pad322[0x368-0x322]; Vec3f unk368;
 } Ctx;
 typedef struct func_80365410_StructGlobal { u8 pad0[0x35C]; f32 unk35C,unk360,unk364; u8 pad368[0x18]; f32 unk380,unk384,unk388; } Global;
 #define GL54 ((Global *)&D_801BBBF0)
 extern s32 func_80108480(f32,f32,f32,f32,f32,f32);
 extern s16 func_8001EF38(f32,f32);
-extern void func_801CCF88(s32,Vec,f32,f32,f32);
+extern void func_801CCF88(s32,Vec3f,f32,f32,f32);
 extern u8 D_80386550[];
 extern f32 D_8002FC20(f32);
 
@@ -970,13 +973,13 @@ s32 func_80365410(s32 arg0_, s32 arg1_) {
     Ctx *ctx;
     State *state;
     Pos *pos;
-    Vec hit;
+    Vec3f hit;
     s16 angle;
     u8 action[2];
 #define kind action[1]
-    Vec dest,a,b;
+    Vec3f dest,a,b;
     f32 dx,len;
-    Vec delta;
+    Vec3f delta;
     s32 mode;
     f32 dist;
     if (arg0_ == D_801BBBF0.unkDC) ctx = (Ctx *)D_801BC03C;
@@ -2328,7 +2331,9 @@ typedef struct func_80367050_StructP {
     u16 unk4;
 } func_80367050_StructP;
 typedef struct func_80367050_StructB {
-    u8 pad0[0x80];
+    u8 pad0[0x1C];
+    func_80367050_StructP unk1C;
+    u8 pad24[0x5C];
     u16 unk80;
 } func_80367050_StructB;
 typedef struct func_80367050_StructA {
@@ -2356,7 +2361,7 @@ void func_80367050(func_80367050_StructA *arg0, s32 arg1) {
     }
     b = arg0->unk5C;
     s->unk392 = 0;
-    p = (func_80367050_StructP *)((u8 *)b + 0x1C);
+    p = &b->unk1C;
     if (b->unk80 == 0) {
         if (p->unk0 == 0x0191009F && p->unk4 == func_80011590(1)) {
             func_8013B808(arg0, arg1, 2);
@@ -2377,10 +2382,7 @@ void func_80367050(func_80367050_StructA *arg0, s32 arg1) {
     }
 }
 
-#define func_80367288_Vec func_80367288_Vec__func_803671A0
-typedef struct func_80367288_Vec { f32 x, y, z; } func_80367288_Vec;
 
-typedef struct func_803671A0_Vec { f32 x, y, z; } func_803671A0_Vec;
 
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
@@ -2393,10 +2395,10 @@ typedef struct func_803671A0_Dst {
     u8 pad0[0x365];
     u8 unk365;
     u8 pad366[2];
-    func_803671A0_Vec unk368;
+    Vec3f unk368;
 } func_803671A0_Dst;
 
-void func_803671A0(s32 arg0, void *arg1, func_803671A0_Vec arg2, u8 arg3) {
+void func_803671A0(s32 arg0, void *arg1, Vec3f arg2, u8 arg3) {
     f32 d;
     s32 raw;
 
@@ -2414,20 +2416,16 @@ void func_803671A0(s32 arg0, void *arg1, func_803671A0_Vec arg2, u8 arg3) {
     ((func_803671A0_Dst *)arg1)->unk368 = arg2;
     ((func_803671A0_Dst *)arg1)->unk365 = arg3;
 }
-#undef func_803671A0_Vec
-#undef func_80367288_Vec
 
-typedef struct func_80367288_Vec { f32 x, y, z; } func_80367288_Vec;
 typedef struct func_80367288_Ent { u8 pad0[0x2D8]; u8 unk2D8; u8 pad2D9[0x365-0x2D9]; u8 unk365; u8 pad366[2]; f32 unk368; u8 pad36C[4]; f32 unk370; } func_80367288_Ent;
 typedef struct func_80367288_Ent2 { u8 pad0[0x314]; f32 unk314; f32 unk318; f32 unk31C; } func_80367288_Ent2;
 typedef struct func_80367288_Base { u8 pad0[0xDC]; s32 unkDC; u8 padE0[0xC]; s32 unkEC; } func_80367288_Base;
 #define func_803671A0 func_803671A0__decl544
-extern void func_803671A0(s32, void *, func_80367288_Vec, u8);
+extern void func_803671A0(s32, void *, Vec3f, u8);
 
 #undef func_803671A0
 #define D_801BBBF0 D_801BBBF0__func_80367288
 #define func_803671A0 func_803671A0__func_80367288
-#define func_803671A0_Vec func_803671A0_Vec__func_80367288
 #define func_803673B4_StructGlobal func_803673B4_StructGlobal__func_80367288
 typedef struct func_803673B4_StructGlobal {
     u8 pad[0xDC];
@@ -2436,8 +2434,7 @@ typedef struct func_803673B4_StructGlobal {
     s32 unkEC;
 } func_803673B4_StructGlobal;
 extern struct func_803673B4_StructGlobal D_801BBBF0;
-typedef struct func_803671A0_Vec { f32 x, y, z; } func_803671A0_Vec;
-void func_803671A0(s32 arg0, void *arg1, func_803671A0_Vec arg2, u8 arg3);
+void func_803671A0(s32 arg0, void *arg1, Vec3f arg2, u8 arg3);
 
 typedef struct func_80367288_StructEnt { u8 pad0[0x2D8]; u8 unk2D8; u8 pad2D9[0x365-0x2D9]; u8 unk365; u8 pad366[2]; f32 unk368; u8 pad36C[4]; f32 unk370; } func_80367288_StructEnt;
 typedef struct func_80367288_StructEnt2 { u8 pad0[0x314]; f32 unk314; f32 unk318; f32 unk31C; } func_80367288_StructEnt2;
@@ -2448,7 +2445,7 @@ void func_80367288(s32 arg0, s32 arg1, u8 arg2) {
     s32 sp44;
     u8 *sp40;
     void *sp3C;
-    func_803671A0_Vec sp30;
+    Vec3f sp30;
     u8 state;
     func_80367288_StructInput input;
 
@@ -2485,7 +2482,6 @@ void func_80367288(s32 arg0, s32 arg1, u8 arg2) {
 }
 #undef D_801BBBF0
 #undef func_803671A0
-#undef func_803671A0_Vec
 #undef func_803673B4_StructGlobal
 #define func_803671A0 func_803671A0__decl544
 #undef func_803671A0

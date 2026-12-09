@@ -49,7 +49,7 @@ extern f32 D_80248108;
 extern s32 D_80248800;
 extern s32 D_80248804;
 extern s32 D_80248808;
-extern void func_80240EBC();
+extern void obj165Main();
 
 #define C(i) (((u8 *) &D_801BBBF0)[i])
 
@@ -147,5 +147,5 @@ void func_802408F0(void *arg0, func_802408F0_Args *arg1) {
     D_80248800 = func_8015105C(0x29);
     D_80248804 = func_8015105C(0x11B);
     D_80248808 = func_80005670(arg0, D_802467D4);
-    func_800058DC(arg0, func_80240EBC);
+    func_800058DC(arg0, obj165Main);
 }

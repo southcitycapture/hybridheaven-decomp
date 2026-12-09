@@ -24,7 +24,7 @@ void func_8036DB90(struct func_8036D9F8_Arg *arg0, s32 arg1) {
         state->b31_65 = 0;
         state->b38_7 = 0;
         state->b38_4 = 0;
-        *((u8 *)state + 0x2FA) = 0;
+        state->unk2FA = 0;
         func_803602D4(arg0, arg1);
         if (state->b31_43 == 2) {
             state->b31_43 = 3;

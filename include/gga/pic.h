@@ -6,8 +6,7 @@
  * and a colour can be chained down the lines below it.
  * From the Goemon's Great Adventure decomp, CC0-1.0,
  * https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp (same studio, KCE Osaka, and engine).
- * HH has the same decoder at main/func_80015488.. (picDecode = func_80015488, picReadHeader =
- * func_80015B50; queue/gga_names.tsv). Types only. */
+ * HH has the same decoder at main 0x80015488.. (picDecode, picReadHeader, ...: symbol_names.tsv). Types only. */
 
 #include "common.h"
 

@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern void func_800058DC(s32, void *);
 extern s32 func_8012FE50();
 
@@ -16,7 +16,7 @@ extern void func_80152240();
 extern void func_801C1308();
 
 void func_801C3C14(s32 arg0, s32 arg1) {
-    func_800023A8(0);
+    joyResetRepeat(0);
     func_80020718(8);
     D_801BBBF0.unkA = 0;
     D_801BBBF0.unkC = 0;

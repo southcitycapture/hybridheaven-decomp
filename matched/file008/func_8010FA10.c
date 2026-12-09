@@ -1,14 +1,14 @@
 #include "context.h"
 
 extern void func_80119F9C();
-extern void func_8011AA54(void *, void *);
+extern void frmMove(void *, void *);
 extern u8 D_801BBAE8[];
 extern u8 D_801BBAEA[];
 extern u8 D_801BBBF0[];
-extern void func_8010FABC();
+extern void cam_danjon_main();
 
 void func_8010FA10(void *arg0, s32 arg1) {
-    func_8011AA54(arg0, func_8010FABC);
+    frmMove(arg0, cam_danjon_main);
     *(f32 *)((u8 *)arg0 + 0x9C) = *(f32 *)((u8 *)*(void **)((u8 *)*(void **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x3C);
     *(f32 *)((u8 *)arg0 + 0xA0) = *(f32 *)((u8 *)*(void **)((u8 *)*(void **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x40);
     *(f32 *)((u8 *)arg0 + 0xA4) = *(f32 *)((u8 *)*(void **)((u8 *)*(void **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x44);

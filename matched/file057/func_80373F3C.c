@@ -22,7 +22,7 @@ struct func_80373F3C_Big {
     s16 h;
     s16 pad;
 };
-extern void func_8000DDB0(u32, void *, u32);
+extern void dmaReadRomBusy(u32, void *, u32);
 extern struct func_80373F3C_Big D_8038CC70;
 
 struct func_80373F3C_Struct func_80373F3C(u16 *arg1) {
@@ -41,7 +41,7 @@ struct func_80373F3C_Struct func_80373F3C(u16 *arg1) {
     p = (u32 *)func_80373BF0(arg1[0], arg1[1]);
     func_80373D14((struct func_80373D14_Arg *)arg1, &sp50, &sp4C, &sp56, (u16 *)&sp54);
     addr = r + ((u64)(*p + ((u16)sp50 << 5)) & 0xFFFFFF);
-    func_8000DDB0(addr, &D_8038CC70, sizeof(D_8038CC70));
+    dmaReadRomBusy(addr, &D_8038CC70, sizeof(D_8038CC70));
     s = *(struct func_80373F3C_Struct *)&D_8038CC70;
     if (sp4C != 0.0f) {
         s.f[0] += (D_8038CC70.g[0] - D_8038CC70.a.f[0]) * sp4C;

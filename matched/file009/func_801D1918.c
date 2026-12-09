@@ -45,14 +45,12 @@ void func_801D1918(func_801D1918_Struct *arg0, func_801CEB64_StructOuter **arg1)
     f32 r;
     u8 v;
     s32 i;
-    f64 k;
     func_801CEB64_StructInner *p;
 
     r = (f64)(arg0->unk92 + 1.0) / (f64)(arg0->unk90 + 1.0);
     v = D_801CD500(arg0->unk7B, arg0->unk7F, r);
     i = 0;
     if (arg0->unk94 > 0) {
-        k = 0.8;
         do {
             p = arg1[i]->unk30;
             i = (i + 1) & 0xFF;
@@ -60,7 +58,7 @@ void func_801D1918(func_801D1918_Struct *arg0, func_801CEB64_StructOuter **arg1)
             p->unk49 = arg0->unk7D;
             p->unk4A = arg0->unk7E;
             p->unk4B = v;
-            ((f32 *)p)[8] = ((f32 *)p)[8] * k;
+            ((f32 *)p)[8] = ((f32 *)p)[8] * 0.8;
             ((f32 *)p)[7] = ((f32 *)p)[8];
             ((f32 *)p)[6] = ((f32 *)p)[8];
         } while (i < arg0->unk94);

@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern u8 D_801CC8C4;
-extern u16 D_80037754;
+extern u16 gExpansionPak;
 extern const u8 D_801CEBB4[];
 extern const u8 D_801CEBC4[];
 extern const u8 D_801CEBD4[];
@@ -28,7 +28,7 @@ void func_801C18FC(func_801C18FC_Struct *arg0, s32 arg1) {
         func_8001B204(2, 0x7D0, 0x80, D_801CEBD4);
         func_8001B204(3, 0x7D0, 0x8A, D_801CEBE4);
         func_8001B204(4, 0x7D0, 0x94, D_801CEBF4);
-        if (D_80037754 == 1) {
+        if (gExpansionPak == 1) {
             func_8001B204(5, 0x7D0, 0x9E, D_801CEC04);
         } else {
             func_8001B204(5, 0x7D0, 0x9E, D_801CEC14, 6);

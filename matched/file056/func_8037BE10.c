@@ -44,11 +44,22 @@ typedef struct func_8037BE10_StructObj {
     func_8037BE10_StructInput *input;
 } func_8037BE10_StructObj;
 typedef struct func_8037BE10_StructGlob {
-    u8 pad[0xE0]; func_8037D1DC_E0 *obj;
-    u8 padE4[0x230-0xE4]; u8 flag; u8 pad231; s16 angle;
-    u8 pad234[0x35A-0x234]; u8 type;
-    u8 pad35B[0xEE4-0x35B]; f32 x,y,z; u16 flags;
-    u8 padEF2[3]; u8 mode; u8 padEF6[2]; s32 active; s32 state;
+    u8 pad[0xE0];
+    func_8037D1DC_E0 *obj;
+    u8 padE4[0x230-0xE4];
+    u8 flag;
+    u8 pad231;
+    s16 angle;
+    u8 pad234[0x35A-0x234];
+    u8 type;
+    u8 pad35B[0xEE4-0x35B];
+    f32 x,y,z;
+    u16 flags;
+    u8 padEF2[3];
+    u8 mode;
+    u8 padEF6[2];
+    s32 active;
+    s32 state;
 } func_8037BE10_StructGlob;
 extern func_8037BE10_StructGlob D_801BBBF0;
 extern s32 func_801C5A1C(f32,f32,f32,f32,f32,f32);

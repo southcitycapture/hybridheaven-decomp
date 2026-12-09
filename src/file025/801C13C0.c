@@ -39,7 +39,6 @@ s32 func_801C144C(u32 arg0)
 {
   s32 i;
   s32 r;
-  unsigned char new_var;
   u32 m;
   m = arg0;
   r = 1;
@@ -60,10 +59,10 @@ s32 func_801C144C(u32 arg0)
       D_801DEBC0[i] = 0;
     }
     i = 1;
-    m = arg0 >> (new_var = 1);
+    m = arg0 >> 1;
     do
     {
-      if (m & new_var)
+      if (m & 1)
       {
         D_801DEBC0[i] = 0;
       }

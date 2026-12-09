@@ -50,7 +50,7 @@ typedef struct func_801C659C_Obj {
     u8 pad[0x30];
     func_801C659C_Obj30 *unk30;
 } func_801C659C_Obj;
-void func_801C6C6C(void *arg0, s32 arg1);
+void obj170Main(void *arg0, s32 arg1);
 
 
 typedef struct func_801C659C_Copy16 {
@@ -90,7 +90,7 @@ typedef struct func_801C659C_Glob {
     u8 pad40[0x28C - 0x40];
     func_801C659C_Mid *unk28C[2];
 } func_801C659C_Glob;
-extern s32 func_80001060(s32);
+extern s32 mainIsHiRes(s32);
 extern void func_800208C4(s32);
 extern s32 func_80116E80(u16);
 extern void func_80145348(s32, s32, s32);
@@ -152,7 +152,7 @@ void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
         ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk44 = 0.0f;
         ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk1C = 40.0f;
         ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk28 = 50.0f;
-        if (func_80001060(i) != 0) {
+        if (mainIsHiRes(i) != 0) {
             ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk0 *= 2;
             ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk2 *= 2;
             ((func_801C659C_Glob *)D_801BBBF0)->unk28C[(s32)i]->unk2C->unk4 *= 2;
@@ -199,5 +199,5 @@ void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
     arg1[idx]->unk30->unk1C = 3.0f;
     arg1[idx]->unk30->unk20 = 3.0f;
     func_80147250(arg1[idx], 0, 0, 0, 0);
-    func_800058DC(arg0, func_801C6C6C);
+    func_800058DC(arg0, obj170Main);
 }

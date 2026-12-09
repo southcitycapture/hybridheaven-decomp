@@ -4,42 +4,42 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038DA74();
-u32 D_8038DE20[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038DA74, (u32)func_8022B4A4, 0, 0 };
+extern void cpuArmoredBossMoveInit();
+extern void cpuArmoredBossAttackThinkInit();
+u32 D_8038DE20[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuArmoredBossMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuArmoredBossAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500(u8 *);
-extern void func_8038CFF4();
+extern void cpuArmoredBossMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuArmoredBossMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuArmoredBossMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8022B640 func_8022B640__func_8038CFF4
+#define D_801BBBF0 D_801BBBF0__cpuArmoredBossMove
+#define D_801BBC8C D_801BBC8C__cpuArmoredBossMove
+#define D_801BBCAC D_801BBCAC__cpuArmoredBossMove
+#define D_801BC03C D_801BC03C__cpuArmoredBossMove
+#define D_801BC3D8 D_801BC3D8__cpuArmoredBossMove
+#define func_8001EAD0 func_8001EAD0__cpuArmoredBossMove
+#define func_8001EB64 func_8001EB64__cpuArmoredBossMove
+#define func_8001EF38 func_8001EF38__cpuArmoredBossMove
+#define func_80228C20 func_80228C20__cpuArmoredBossMove
+#define func_80228D90 func_80228D90__cpuArmoredBossMove
+#define func_80228FD0 func_80228FD0__cpuArmoredBossMove
+#define func_80229260 func_80229260__cpuArmoredBossMove
+#define func_802292D0 func_802292D0__cpuArmoredBossMove
+#define func_8022B640 func_8022B640__cpuArmoredBossMove
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640();
 
 
-struct func_8038CFF4_StructG {
+struct cpuArmoredBossMove_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x152];
@@ -49,13 +49,13 @@ struct func_8038CFF4_StructG {
     u8 pad3[0x49D];
     u8 unk1031;
 };
-struct func_8038CFF4_StructC {
+struct cpuArmoredBossMove_StructC {
     u8 pad0[0xC];
     s32 unkC;
 };
-struct func_8038CFF4_StructA {
+struct cpuArmoredBossMove_StructA {
     u8 pad0[0xC];
-    struct func_8038CFF4_StructC *unkC;
+    struct cpuArmoredBossMove_StructC *unkC;
     u8 pad1[0x80];
     u8 unk90;
     u8 unk91;
@@ -67,14 +67,14 @@ struct func_8038CFF4_StructA {
     s16 unk9A;
     u32 unk9C;
 };
-struct func_8038CFF4_StructO {
+struct cpuArmoredBossMove_StructO {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
 };
-struct func_8038CFF4_StructB {
+struct cpuArmoredBossMove_StructB {
     u8 pad0[4];
     s16 unk4;
     s16 unk6;
@@ -97,7 +97,7 @@ struct func_8038CFF4_StructB {
     s16 unk32A;
 };
 
-#define GG (*(struct func_8038CFF4_StructG *)D_801BBBF0)
+#define GG (*(struct cpuArmoredBossMove_StructG *)D_801BBBF0)
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 f32 func_8001EAD0(s16);
@@ -110,13 +110,13 @@ s32 func_80229260();
 void func_802292D0();
 
 #define B8(p, o) (*(u8 *)((u8 *)(p) + (o)))
-struct func_8038CFF4_StructH {
+struct cpuArmoredBossMove_StructH {
     u8 pad0[0x30];
     u16 pad30:13;
     u16 f30:3;
 };
-#define H16(p, o) (((struct func_8038CFF4_StructH *)(p))->f30)
-struct func_8038CFF4_StructBits {
+#define H16(p, o) (((struct cpuArmoredBossMove_StructH *)(p))->f30)
+struct cpuArmoredBossMove_StructBits {
     u8 pad0[0x30];
     u32 p30a:3;
     u32 f30_3:4;
@@ -130,7 +130,7 @@ struct func_8038CFF4_StructBits {
     u32 f38_3:1;
     u32 p38:28;
 };
-#define BF(p) ((struct func_8038CFF4_StructBits *)(p))
+#define BF(p) ((struct cpuArmoredBossMove_StructBits *)(p))
 
 #undef B8
 #undef BF
@@ -144,22 +144,22 @@ struct func_8038CFF4_StructBits {
 #undef func_8001EF38
 #undef func_80228FD0
 #undef func_8022B640
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_7a3a3162
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_7a3a3162
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_7a3a3162
-#define D_801BC03C D_801BC03C__func_8038CFF4_7a3a3162
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_7a3a3162
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_7a3a3162
-#define func_8001EF38 func_8001EF38__func_8038CFF4_7a3a3162
-#define func_80228FD0 func_80228FD0__func_8038CFF4_7a3a3162
-#define func_8022B640 func_8022B640__func_8038CFF4_7a3a3162
-#define func_8038CFF4_StructA func_8038CFF4_StructA__func_8038CFF4_7a3a3162
-#define func_8038CFF4_StructB func_8038CFF4_StructB__func_8038CFF4_7a3a3162
-#define func_8038CFF4_StructBits func_8038CFF4_StructBits__func_8038CFF4_7a3a3162
-#define func_8038CFF4_StructC func_8038CFF4_StructC__func_8038CFF4_7a3a3162
-#define func_8038CFF4_StructG func_8038CFF4_StructG__func_8038CFF4_7a3a3162
-#define func_8038CFF4_StructH func_8038CFF4_StructH__func_8038CFF4_7a3a3162
-#define func_8038CFF4_StructO func_8038CFF4_StructO__func_8038CFF4_7a3a3162
+#define D_801BBBF0 D_801BBBF0__cpuArmoredBossMove_7a3a3162
+#define D_801BBC8C D_801BBC8C__cpuArmoredBossMove_7a3a3162
+#define D_801BBCAC D_801BBCAC__cpuArmoredBossMove_7a3a3162
+#define D_801BC03C D_801BC03C__cpuArmoredBossMove_7a3a3162
+#define D_801BC3D8 D_801BC3D8__cpuArmoredBossMove_7a3a3162
+#define func_8001EAD0 func_8001EAD0__cpuArmoredBossMove_7a3a3162
+#define func_8001EF38 func_8001EF38__cpuArmoredBossMove_7a3a3162
+#define func_80228FD0 func_80228FD0__cpuArmoredBossMove_7a3a3162
+#define func_8022B640 func_8022B640__cpuArmoredBossMove_7a3a3162
+#define cpuArmoredBossMove_StructA cpuArmoredBossMove_StructA__cpuArmoredBossMove_7a3a3162
+#define cpuArmoredBossMove_StructB cpuArmoredBossMove_StructB__cpuArmoredBossMove_7a3a3162
+#define cpuArmoredBossMove_StructBits cpuArmoredBossMove_StructBits__cpuArmoredBossMove_7a3a3162
+#define cpuArmoredBossMove_StructC cpuArmoredBossMove_StructC__cpuArmoredBossMove_7a3a3162
+#define cpuArmoredBossMove_StructG cpuArmoredBossMove_StructG__cpuArmoredBossMove_7a3a3162
+#define cpuArmoredBossMove_StructH cpuArmoredBossMove_StructH__cpuArmoredBossMove_7a3a3162
+#define cpuArmoredBossMove_StructO cpuArmoredBossMove_StructO__cpuArmoredBossMove_7a3a3162
 
 extern u8 D_801BBBF0[];
 extern u8 D_801BBC8C[];
@@ -170,30 +170,30 @@ extern s32 func_8022B640();
 extern f32 func_8001EAD0(s16), func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32), func_80228C20(), func_80228D90(), func_80229260();
 extern void func_80228FD0(), func_802292D0();
-typedef struct func_8038CFF4_StructG {
+typedef struct cpuArmoredBossMove_StructG {
     u8 pad0[0xDC]; s32 unkDC; u8 pad1[0x152]; s16 unk232;
     u8 pad2[0x95C]; f32 unkB90; u8 pad3[0x49D]; u8 unk1031;
 } GameState;
-typedef struct func_8038CFF4_StructC { u8 pad0[12]; s32 unkC; } C;
-typedef struct func_8038CFF4_StructA {
+typedef struct cpuArmoredBossMove_StructC { u8 pad0[12]; s32 unkC; } C;
+typedef struct cpuArmoredBossMove_StructA {
     u8 pad0[12]; C *unkC; u8 pad1[0x80]; u8 unk90,unk91,unk92,pad2[2],unk95,pad3[2];
     s16 unk98,unk9A; u32 unk9C;
 } A;
-typedef struct func_8038CFF4_StructO { u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8; } O;
-typedef struct func_8038CFF4_StructB {
+typedef struct cpuArmoredBossMove_StructO { u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8; } O;
+typedef struct cpuArmoredBossMove_StructB {
     u8 pad0[4]; s16 unk4,unk6; u8 pad1[0x28]; u16 unk30; u8 :6; u8 mode:2; u8 pad2[5]; u32 unk38;
     u8 pad3[0x6A],unkA6,pad4[0x231],unk2D8,unk2D9,pad5[0x22],unk2FC,pad6[0x15];
     s16 unk312; u8 pad7[0x14],unk328,unk329; s16 unk32A;
 } B;
-typedef struct func_8038CFF4_StructH { u8 pad[0x30]; u16 :13; u16 f:3; } H;
-typedef struct func_8038CFF4_StructBits {
+typedef struct cpuArmoredBossMove_StructH { u8 pad[0x30]; u16 :13; u16 f:3; } H;
+typedef struct cpuArmoredBossMove_StructBits {
     u8 pad[0x30]; u32 :3; u32 f30_3:4; u32 :2; u32 f30_9:2; u32 f30_11:2; u32 :19;
     u8 pad34[4]; u32 f38_0:1; u32 f38_1:2; u32 f38_3:1; u32 :28;
 } Bits;
 #define GG (*(GameState *)D_801BBBF0)
 #define BF(p) ((Bits *)(p))
 #define B8(p,o) (*((u8 *)(p)+(o)))
-void func_8038CFF4(A *arg0, s32 arg1) {
+void cpuArmoredBossMove(A *arg0, s32 arg1) {
     s16 sp36,sp34;
     O *sp30;
     s32 t;
@@ -248,7 +248,7 @@ void func_8038CFF4(A *arg0, s32 arg1) {
                         if (!BF(a1)->f38_1 && !BF(a1)->f38_0) arg0->unk92 = 1;
                     } else if (arg0->unk92 == 4) {
                         if (a1->unk6 >= 100) {
-                            if (func_80228D90(arg0) && !(*(u16 *)((u8 *)a1+0x30) & 7)) {
+                            if (func_80228D90(arg0) && !(a1->unk30 & 7)) {
                                 B8(a1,0x32) &= 0xFFFC;
                                 sp30->unk4 = 0x8000;
                                 if (a1->unk6 == a1->unk4 && a1->unk2FC >= 6 && !BF(a1)->f38_0) {
@@ -312,25 +312,25 @@ void func_8038CFF4(A *arg0, s32 arg1) {
 #undef func_8001EF38
 #undef func_80228FD0
 #undef func_8022B640
-#undef func_8038CFF4_StructA
-#undef func_8038CFF4_StructB
-#undef func_8038CFF4_StructBits
-#undef func_8038CFF4_StructC
-#undef func_8038CFF4_StructG
-#undef func_8038CFF4_StructH
-#undef func_8038CFF4_StructO
+#undef cpuArmoredBossMove_StructA
+#undef cpuArmoredBossMove_StructB
+#undef cpuArmoredBossMove_StructBits
+#undef cpuArmoredBossMove_StructC
+#undef cpuArmoredBossMove_StructG
+#undef cpuArmoredBossMove_StructH
+#undef cpuArmoredBossMove_StructO
 #define B8(p, o) (*(u8 *)((u8 *)(p) + (o)))
-#define BF(p) ((struct func_8038CFF4_StructBits *)(p))
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define GG (*(struct func_8038CFF4_StructG *)D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_8022B640 func_8022B640__func_8038CFF4
+#define BF(p) ((struct cpuArmoredBossMove_StructBits *)(p))
+#define D_801BBBF0 D_801BBBF0__cpuArmoredBossMove
+#define D_801BBC8C D_801BBC8C__cpuArmoredBossMove
+#define D_801BBCAC D_801BBCAC__cpuArmoredBossMove
+#define D_801BC03C D_801BC03C__cpuArmoredBossMove
+#define D_801BC3D8 D_801BC3D8__cpuArmoredBossMove
+#define GG (*(struct cpuArmoredBossMove_StructG *)D_801BBBF0)
+#define func_8001EAD0 func_8001EAD0__cpuArmoredBossMove
+#define func_8001EF38 func_8001EF38__cpuArmoredBossMove
+#define func_80228FD0 func_80228FD0__cpuArmoredBossMove
+#define func_8022B640 func_8022B640__cpuArmoredBossMove
 #undef GG
 #undef B8
 #undef H16
@@ -351,14 +351,14 @@ void func_8038CFF4(A *arg0, s32 arg1) {
 #undef func_8022B640
 
 extern u8 D_801BC3D8[];
-struct func_8038D8A0_S0 { u8 pad0[0x9A]; s16 unk9A; u8 pad1[4]; u8 unkA0; u8 unkA1; u8 unkA2; };
-struct func_8038D8A0_S1 { s16 unk0; s16 unk2; u8 pad0[0x34]; u32 f38:1; u32 pad38:31; u8 pad1[0x6A]; u8 unkA6; u8 pad2[0x231]; u8 unk2D8; u8 unk2D9; };
-struct func_8038D8A0_S2 { u8 pad0[0x30]; u32 padb:11; u32 f30:2; u32 padc:19; };
+struct cpuArmoredBossChooseAttack_S0 { u8 pad0[0x9A]; s16 unk9A; u8 pad1[4]; u8 unkA0; u8 unkA1; u8 unkA2; };
+struct cpuArmoredBossChooseAttack_S1 { s16 unk0; s16 unk2; u8 pad0[0x34]; u32 f38:1; u32 pad38:31; u8 pad1[0x6A]; u8 unkA6; u8 pad2[0x231]; u8 unk2D8; u8 unk2D9; };
+struct cpuArmoredBossChooseAttack_S2 { u8 pad0[0x30]; u32 padb:11; u32 f30:2; u32 padc:19; };
 extern void func_80229404();
 extern void func_80229CE0();
 extern s32 func_8022B640();
 
-s32 func_8038D8A0(struct func_8038D8A0_S0 *arg0, struct func_8038D8A0_S1 *arg1, struct func_8038D8A0_S2 *arg2) {
+s32 cpuArmoredBossChooseAttack(struct cpuArmoredBossChooseAttack_S0 *arg0, struct cpuArmoredBossChooseAttack_S1 *arg1, struct cpuArmoredBossChooseAttack_S2 *arg2) {
     s32 r;
     if ((arg1->unk2 < (arg1->unk0 / 5)) && (arg0->unkA0 != 0)) {
         arg1->unk2D8 = 0xB;
@@ -399,7 +399,7 @@ end:
 }
 
 
-struct func_8038DA74_Struct {
+struct cpuArmoredBossAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x82];
@@ -413,9 +413,9 @@ struct func_8038DA74_Struct {
 
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
-extern void func_8038DAF8();
+extern void cpuArmoredBossAttackThink();
 
-void func_8038DA74(struct func_8038DA74_Struct *arg0, s32 arg1) {
+void cpuArmoredBossAttackThinkInit(struct cpuArmoredBossAttackThinkInit_Struct *arg0, s32 arg1) {
     void *var_a1;
     void *var_a2;
 
@@ -433,12 +433,12 @@ void func_8038DA74(struct func_8038DA74_Struct *arg0, s32 arg1) {
     arg0->unk93 = 0;
     arg0->unkA0 = 5;
     arg0->unk98 = 0;
-    func_8038D8A0(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)func_8038DAF8);
+    cpuArmoredBossChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, (void *)cpuArmoredBossAttackThink);
 }
 
 
-typedef struct func_8038DAF8_Struct {
+typedef struct cpuArmoredBossAttackThink_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x91 - 0x10];
@@ -454,9 +454,9 @@ typedef struct func_8038DAF8_Struct {
     u8 unkA8;
     u8 padA9[7];
     void *unkB0;
-} func_8038DAF8_Struct;
+} cpuArmoredBossAttackThink_Struct;
 
-typedef struct func_8038DAF8_S1 {
+typedef struct cpuArmoredBossAttackThink_S1 {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x2C];
@@ -468,48 +468,48 @@ typedef struct func_8038DAF8_S1 {
     u32 pad38b:28;
     u8 pad3C[0x6A];
     u8 unkA6;
-} func_8038DAF8_S1;
+} cpuArmoredBossAttackThink_S1;
 
-typedef struct func_8038DAF8_S2 {
+typedef struct cpuArmoredBossAttackThink_S2 {
     u8 pad0[0x30];
     u32 pad30a:3;
     u32 f30_4:4;
     u32 pad30b:4;
     u32 f30_2:2;
     u32 pad30c:19;
-} func_8038DAF8_S2;
+} cpuArmoredBossAttackThink_S2;
 
 extern s32 func_8022AB58();
 extern u8 D_801BBBF0[];
-typedef struct func_8038DAF8_G {
+typedef struct cpuArmoredBossAttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 padE0[0xB90 - 0xE0];
     f32 unkB90;
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
-} func_8038DAF8_G;
-#define G (*(func_8038DAF8_G *)D_801BBBF0)
+} cpuArmoredBossAttackThink_G;
+#define G (*(cpuArmoredBossAttackThink_G *)D_801BBBF0)
 extern u8 func_8022B3E0[];
 extern u8 D_8038DAF8[];
 
-#define CALL() func_8038D8A0((struct func_8038D8A0_S0 *)arg0, (struct func_8038D8A0_S1 *)a1, (struct func_8038D8A0_S2 *)a2)
+#define CALL() cpuArmoredBossChooseAttack((struct cpuArmoredBossChooseAttack_S0 *)arg0, (struct cpuArmoredBossChooseAttack_S1 *)a1, (struct cpuArmoredBossChooseAttack_S2 *)a2)
 
-void func_8038DAF8(func_8038DAF8_Struct *arg0, s32 arg1) {
-    func_8038DAF8_S1 *a1;
-    func_8038DAF8_S2 *a2;
+void cpuArmoredBossAttackThink(cpuArmoredBossAttackThink_Struct *arg0, s32 arg1) {
+    cpuArmoredBossAttackThink_S1 *a1;
+    cpuArmoredBossAttackThink_S2 *a2;
     s16 v;
     s32 d;
 
     if (arg0->unkC == (d = G.unkDC)) {
-        a1 = (func_8038DAF8_S1 *)D_801BC03C;
+        a1 = (cpuArmoredBossAttackThink_S1 *)D_801BC03C;
     } else {
-        a1 = (func_8038DAF8_S1 *)D_801BC3D8;
+        a1 = (cpuArmoredBossAttackThink_S1 *)D_801BC3D8;
     }
     if (d == arg0->unkC) {
-        a2 = (func_8038DAF8_S2 *)D_801BC3D8;
+        a2 = (cpuArmoredBossAttackThink_S2 *)D_801BC3D8;
     } else {
-        a2 = (func_8038DAF8_S2 *)D_801BC03C;
+        a2 = (cpuArmoredBossAttackThink_S2 *)D_801BC03C;
     }
     if (arg0->unkA8 == 2) {
         CALL();

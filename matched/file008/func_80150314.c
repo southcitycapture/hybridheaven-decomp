@@ -9,10 +9,8 @@ struct func_80150314_Struct {
 };
 
 void func_80150314(struct func_80150314_Struct *arg0, u8 arg1) {
-    f32 temp;
 
-    temp = 0.0f;
     arg0->unk90 = arg1;
     arg0->unk93 = 0;
-    arg0->unk94 = temp;
+    arg0->unk94 = 0.0f;
 }

@@ -31,7 +31,7 @@ extern void func_800058DC(s32, void *);
 extern s32 func_801BF6C4(s32);
 extern void func_801C0D04(s32, s32);
 extern void func_801C0EB0();
-extern void func_801CCD60();
+extern void obj037Main();
 extern void func_801CCDAC(s32 arg0, s32 arg1);
 extern void func_801CCE50(u8 arg0, u8 arg1, u8 arg2);
 #define func_801CCF48 func_801CCF48__decl
@@ -42,23 +42,23 @@ extern s32 func_801CD804(void);
 #define func_801CD8D0 func_801CD8D0__decl
 extern s32 func_801CD8D0(void);
 
-#define func_801CCD60 func_801CCD60__func_801CCD20
+#define obj037Main obj037Main__obj037Init
 
-extern void func_801CCD60();
+extern void obj037Main();
 
-void func_801CCD20(s32 arg0) {
+void obj037Init(s32 arg0) {
     D_801E0C38 = 0;
     func_801CCF48();
     func_801BF6C4(1);
-    func_800058DC(arg0, func_801CCD60);
+    func_800058DC(arg0, obj037Main);
 }
-#undef func_801CCD60
+#undef obj037Main
 
-#define func_801CCDAC func_801CCDAC__func_801CCD60
+#define func_801CCDAC func_801CCDAC__obj037Main
 void func_801CCDAC(s32 arg0, s32 arg1);
 
 
-void func_801CCD60(s32 arg0, s32 arg1) {
+void obj037Main(s32 arg0, s32 arg1) {
     D_801E0C38 = 1;
     func_801CD71C();
     if (func_801BF968() != 0) {
@@ -649,15 +649,15 @@ void func_801CDB88(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-#define func_801CCD60 func_801CCD60__func_801CDB94
-extern void func_801CCD60();
+#define obj037Main obj037Main__func_801CDB94
+extern void obj037Main();
 
 void func_801CDB94(s32 arg0, s32 arg1) {
     s32 temp = D_801DABB8;
 
-    func_800058DC(temp, (void *) func_801CCD60);
+    func_800058DC(temp, (void *) obj037Main);
 }
-#undef func_801CCD60
+#undef obj037Main
 
 
 void func_801CDBC8(s32 arg0, s32 arg1) {

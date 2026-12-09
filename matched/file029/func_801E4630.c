@@ -8,13 +8,13 @@ typedef struct func_801E4630_Struct {
     s32 unkC;
 } func_801E4630_Struct;
 #define CH ((func_801E4630_Struct *)(*(s32 *)(*(s32 *)(*(s32 *)(*(s32 *)((s32)D_801DAB14 + 8) + 8) + 0x24) + 0x2C)))
-extern s32 func_801C0DE4();
+extern s32 func_801C0DE4(s32, s32, f32);
 void func_801C0EB0(s32, s32);
 extern s32 func_801D5250(s32, s32);
 void func_8038D33C(f32, f32, s32, s32, f32, f32);
 s32 func_801E4630(s32 arg0, s32 arg1) {
     func_801E4630_Struct *p;
-    if (func_801C0DE4(4, 1, 0x40F9999A) != 0) {
+    if (func_801C0DE4(4, 1, 7.8f) != 0) {
         func_801C0EB0(4, 1);
         p = CH;
         func_8038D33C(p->unk4, p->unk8, p->unkC, 0x214, 1.20000005f, 1.0f);

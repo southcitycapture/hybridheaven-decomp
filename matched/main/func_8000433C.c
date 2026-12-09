@@ -7,13 +7,13 @@ typedef struct func_8000433C_Struct {
 
 s32 func_80004484(s32, s32);
 s32 func_800045E8(s32, s32);
-extern s32 func_80004ADC(u16, s32);
-s32 func_80016F90();
+extern s32 fileFillTextures(u16, s32);
+s32 resCount();
 s32 func_80017014(s32);
 
 extern s8 D_8008946D;
 
-extern s32 func_80017064();
+extern s32 resFindFile();
 extern s32 func_80004664(s32, s32);
 void func_8000433C(void) {
     s32 *var_s6;
@@ -31,10 +31,10 @@ void func_8000433C(void) {
         if (temp_v0 != NULL) {
             var_s1 = temp_v0;
 loop_2:
-            if (func_80017014(func_80016F90()) == 0) {
+            if (func_80017014(resCount()) == 0) {
                 temp_s0 = var_s1->unk0 & 0x0FFFFFFF;
                 temp_s2 = temp_s0 & 0xFFFF;
-                if (func_80017064((u16) temp_s2) != -1) {
+                if (resFindFile((u16) temp_s2) != -1) {
                     if (!(var_s1->unk0 & 0x40000000)) {
                         var_s1++;
                         goto loop_2;
@@ -55,7 +55,7 @@ zero_case:
 other_case:
                     var_v0 = func_80004664(temp_s0, temp_a1);
 join:
-                    func_80004ADC(temp_s2, var_v0);
+                    fileFillTextures(temp_s2, var_v0);
                     if (!(var_s1->unk0 & 0x40000000)) {
                         var_s1++;
                         goto loop_2;

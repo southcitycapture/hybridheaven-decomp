@@ -22,8 +22,7 @@ struct func_80132ED0_Struct;
 void func_80132ED0(struct func_80132ED0_Struct *arg0, s32 arg1);
 
 void func_80132DB0(func_80132DB0_Struct *arg0, s32 arg1) {
-    f32 k = (f32)2.0;
-    arg0->unk24->unk30->unk4B = (u32)(arg0->unk94 * k);
+    arg0->unk24->unk30->unk4B = (u32)(arg0->unk94 * (f32)2.0);
     arg0->unk94 = arg0->unk94 - (1.7);
     if (arg0->unk94 <= 1.5) {
         arg0->unk24->unk22 = 0;

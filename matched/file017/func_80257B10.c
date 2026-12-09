@@ -38,7 +38,7 @@ extern void func_8012C89C(void *, s32, s32, s32);
 
 extern u8 D_801BBBF0[];
 void func_80257B10(func_80257B10_A0 *arg0, func_80257B10_A1 *arg1) {
-    extern void func_80257DA0();
+    extern void obj079Main();
     func_80257B10_V sp20;
 
     sp20 = D_80164F40;
@@ -76,5 +76,5 @@ void func_80257B10(func_80257B10_A0 *arg0, func_80257B10_A1 *arg1) {
     arg0->unk74 = func_8012C97C(0x302, 1);
     arg0->unk3C = 0;
     func_8001F74C(arg0);
-    func_800058DC(arg0, func_80257DA0);
+    func_800058DC(arg0, obj079Main);
 }

@@ -135,7 +135,14 @@ void func_80000200(void) { print(D_80000008); }
         bodies = list(D.c_functions(source))
         self.assertEqual([x[0] for x in bodies], ['func_80000100', 'func_80000200'])
         self.assertEqual(D.SYMBOL.findall(bodies[0][2]), [('80000000', '')])
-        self.assertIn(b'a\n\xa4\xa2', list(D.c_bytes(r'a\n\244\242')))
+        self.assertEqual(D.c_bytes(r'a\n\244\242'), b'a\n\xa4\xa2')
+
+    def test_c_literal_bytes_are_euc_jp_only(self):
+        self.assertEqual(D.c_bytes('メモリ不足\\n'), 'メモリ不足\n'.encode('euc_jp'))
+        self.assertNotEqual(D.c_bytes('エラー'), 'エラー'.encode('shift_jis'))
+        for bad in ('\ud55c\uae00', '\U0001F600', '\u20ac 5'):     # not in EUC-JP: no Shift-JIS or UTF-8 fallback
+            with self.assertRaises(ValueError) as cm: D.c_bytes(bad)
+            self.assertIn('not EUC-JP', str(cm.exception))
         kr = 'void f(int);\nvoid other(void) { return; }\nvoid f(x, p)\ns32 x;\nvoid *p;\n{ print(D_80000000); }\n'
         self.assertEqual([x[0] for x in D.c_functions(kr)], ['other', 'f'])
 

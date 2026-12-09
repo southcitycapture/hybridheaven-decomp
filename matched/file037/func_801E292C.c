@@ -21,22 +21,17 @@ struct func_801E292C_StructState {
     s32 unk3C;
 };
 
-typedef struct func_801E292C_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_801E292C_StructVec;
 
 extern s32 D_80006214(s32);
 
 s32 func_801E292C(s32 arg0, s32 arg1)
 {
-    static func_801E292C_StructVec D_801E6E50;
-    static func_801E292C_StructVec D_801E6E60;
-    static func_801E292C_StructVec D_801E6E70;
-    static func_801E292C_StructVec D_801E6E80;
-    static func_801E292C_StructVec D_801E6E90;
-    static func_801E292C_StructVec D_801E6EA0;
+    static Vec3f D_801E6E50;
+    static Vec3f D_801E6E60;
+    static Vec3f D_801E6E70;
+    static Vec3f D_801E6E80;
+    static Vec3f D_801E6E90;
+    static Vec3f D_801E6EA0;
     func_801E2540_StructC *data;
     f32 x, y, z;
 

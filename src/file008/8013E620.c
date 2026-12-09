@@ -2,7 +2,7 @@
 extern s32 func_801415C4(arg0, arg1);
 extern u16 D_80089474[];
 extern u16 D_801BBF42;
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern void func_80017990(void *);
 void func_80140E88(u8 arg0, u8 arg1, s32 arg2);
 s32 func_8014115C(void);
@@ -143,7 +143,7 @@ void func_8013E7C0(void) {
 #define D_801806E4 D_801806E4__func_8013E850
 #define D_8018071C D_8018071C__func_8013E850
 #define D_801BBF42 D_801BBF42__func_8013E850
-#define func_800023A8 func_800023A8__func_8013E850
+#define joyResetRepeat joyResetRepeat__func_8013E850
 #define func_80017990 func_80017990__func_8013E850
 #define func_80140E88 func_80140E88__func_8013E850
 #define func_8014115C func_8014115C__func_8013E850
@@ -154,7 +154,7 @@ void func_8013E7C0(void) {
 #define func_80143B5C func_80143B5C__func_8013E850
 extern u16 D_80089474[];
 extern u16 D_801BBF42;
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern void func_80017990(void *);
 void func_80140E88(u8 arg0, u8 arg1, s32 arg2);
 s32 func_8014115C(void);
@@ -198,7 +198,7 @@ s32 func_8013E850(void)
         if (D_801BBF42 == 2) D_801BEBCC = 1;
         break;
     case 1:
-        func_800023A8(0);
+        joyResetRepeat(0);
         return 2;
     case 2:
         if (D_80089474[2] & 0xB000) {
@@ -226,7 +226,7 @@ s32 func_8013E850(void)
         }
         return 0;
     case 5:
-        func_800023A8(0);
+        joyResetRepeat(0);
         return 1;
     }
     return 0;
@@ -238,7 +238,7 @@ s32 func_8013E850(void)
 #undef D_801806E4
 #undef D_8018071C
 #undef D_801BBF42
-#undef func_800023A8
+#undef joyResetRepeat
 #undef func_80017990
 #undef func_80140E88
 #undef func_8014115C
@@ -284,7 +284,7 @@ void func_8013EA94(void) {
 
 void func_80140E88(u8 arg0, u8 arg1, s32 arg2);
 s32 func_8014150C(u8 arg0, u8 *arg1);
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern void func_80002A94(s32);
 extern void func_80017990(void *);
 extern s32 func_80141268(void);
@@ -335,7 +335,7 @@ state2:
     goto done;
 state3:
     func_80002A94(0);
-    func_800023A8(0);
+    joyResetRepeat(0);
     return 1;
 done:
     return 0;
@@ -453,9 +453,9 @@ void func_8013EF54(void) {
 #define D_80181470 D_80181470__func_8013EFF0
 #define D_80181478 D_80181478__func_8013EFF0
 #define D_801BEBAC D_801BEBAC__func_8013EFF0
-#define func_80002BE0 func_80002BE0__func_8013EFF0
-#define func_80002D00 func_80002D00__func_8013EFF0
-#define func_80002DBC func_80002DBC__func_8013EFF0
+#define contPakProbe contPakProbe__func_8013EFF0
+#define contPakInitRepair contPakInitRepair__func_8013EFF0
+#define contPakFindSave contPakFindSave__func_8013EFF0
 #define func_8013ECE0 func_8013ECE0__func_8013EFF0
 #define func_8013EE48 func_8013EE48__func_8013EFF0
 #define func_8013EEF8 func_8013EEF8__func_8013EFF0
@@ -468,8 +468,8 @@ void func_8013EF54(void) {
 extern u8 D_800692B0[];
 extern u8 *D_801812E8[];
 extern u8 D_801BEBAC[];
-extern s32 func_80002BE0(u8);
-s32 func_80002DBC(u8, s32, u8 *);
+extern s32 contPakProbe(u8);
+s32 contPakFindSave(u8, s32, u8 *);
 
 
 typedef struct func_8013EFF0_StructPair { u8 *p[2]; } func_8013EFF0_StructPair;
@@ -488,7 +488,7 @@ extern u16 D_80089494;
 extern u8 D_801812D8[];
 extern void func_80142F2C(s32);
 extern void D_8014307C(u8, u8, void *);
-extern s32 func_80002D00(u8);
+extern s32 contPakInitRepair(u8);
 
 #define PRESS (*(u16 *)(D_800692B0 + (i << 5) + 0x201C8) & 0xB000)
 #define TOGGLE(n) \
@@ -539,8 +539,8 @@ s32 func_8013EFF0(void)
         if ((u8)D_801BEC03 == 1 || D_801BEBFF == 1) return 0;
         switch (*states.p[i]) {
         case 0:
-            *values.p[i] = func_80002BE0(i);
-            if (*values.p[i] == 2) *values.p[i] = func_80002BE0(i);
+            *values.p[i] = contPakProbe(i);
+            if (*values.p[i] == 2) *values.p[i] = contPakProbe(i);
             switch (*values.p[i]) {
             case 0: *states.p[i] = 100; break;
             case 1: func_8013ECE0(i, 3); *states.p[i] = 10; break;
@@ -552,7 +552,7 @@ s32 func_8013EFF0(void)
             D_8014307C(i, 255, D_801812E8[i]);
             break;
         case 1: if (PRESS) D_801BEBCC = 2; break;
-        case 2: func_800023A8(0); func_800023A8(1); D_801BEBCC = 3; break;
+        case 2: joyResetRepeat(0); joyResetRepeat(1); D_801BEBCC = 3; break;
         case 3: func_80017990(D_801812D8); D_801BEBCC = 4; break;
         case 4: return 2;
         START(10, 1, 1)
@@ -602,7 +602,7 @@ s32 func_8013EFF0(void)
             if (PRESS) {
                 func_8013EEF8(i);
                 if (*choices.p[i] == 0) { func_8013ECE0(i, 1); func_8013EE48(i, 1); *choices.p[i] = 0; *states.p[i] = 34; }
-                else { func_80002D00(i); *states.p[i] = 0; }
+                else { contPakInitRepair(i); *states.p[i] = 0; }
             }
             break;
         case 34:
@@ -637,7 +637,7 @@ s32 func_8013EFF0(void)
         ENDSTATE(42)
         RESET(43)
         case 100:
-            if (func_80002DBC(i, 0, &result) == 9) { func_8013ECE0(i, 12); *states.p[i] = 101; }
+            if (contPakFindSave(i, 0, &result) == 9) { func_8013ECE0(i, 12); *states.p[i] = 101; }
             else if (func_80141934(i + 1) == 253) { func_8013ECE0(i, 14); *states.p[i] = 101; }
             else { func_8013ECE0(i, 15); *states.p[i] = 200; }
             break;
@@ -710,7 +710,7 @@ s32 func_8013EFF0(void)
         }
     }
     if (D_801BEBCD == 255 && (u8)D_801BEBCC == 255) {
-        func_800023A8(0); func_800023A8(1); return 1;
+        joyResetRepeat(0); joyResetRepeat(1); return 1;
     }
     if (D_801BEBCD == 254 && (u8)D_801BEBCC == 254) {
         func_8013ECE0(0, 0); *(u8 *)&D_801BEBCC = 255;
@@ -734,9 +734,9 @@ s32 func_8013EFF0(void)
 #undef D_80181470
 #undef D_80181478
 #undef D_801BEBAC
-#undef func_80002BE0
-#undef func_80002D00
-#undef func_80002DBC
+#undef contPakProbe
+#undef contPakInitRepair
+#undef contPakFindSave
 #undef func_8013ECE0
 #undef func_8013EE48
 #undef func_8013EEF8
@@ -861,7 +861,7 @@ s32 func_801403F8(void)
         }
         break;
     case 1:
-        func_800023A8(0);
+        joyResetRepeat(0);
         return 2;
     case 2:
         if (D_80089474[2] & 0xB000) {
@@ -893,7 +893,7 @@ s32 func_801403F8(void)
         }
         return 0;
     case 5:
-        func_800023A8(0);
+        joyResetRepeat(0);
         return 1;
     }
     return 0;
@@ -1414,8 +1414,6 @@ s32 func_80141268(void) {
 u8 func_80142240(u8 arg0);
 
 u8 func_801414B0(u8 arg0) {
-    u8 r;
-    r = 0;
     if (arg0 == 1) goto a;
     if (arg0 != 2) goto d;
     goto b;
@@ -1424,7 +1422,7 @@ a:
 b:
     return func_80142240(1);
 d:
-    return r;
+    return 0;
 }
 #undef func_80142240
 
@@ -1435,8 +1433,6 @@ u8 func_801422E4(u8 arg0, s32 arg1);
 extern u8 func_80142350();
 
 s32 func_8014150C(u8 arg0, u8 *arg1) {
-    u8 r;
-    r = 0;
     if (arg0 == 1) goto a;
     if (arg0 != 2) goto d;
     goto b;
@@ -1445,7 +1441,7 @@ a:
 b:
     return func_801422E4(1, (s32)arg1);
 d:
-    return r;
+    return 0;
 }
 #undef func_801422E4
 #undef func_80142350
@@ -1455,8 +1451,6 @@ d:
 extern u8 func_80142350();
 
 u8 func_80141568(u8 arg0) {
-    u8 r;
-    r = 0;
     if (arg0 == 1) goto a;
     if (arg0 != 2) goto d;
     goto b;
@@ -1465,7 +1459,7 @@ a:
 b:
     return func_80142350(1);
 d:
-    return r;
+    return 0;
 }
 #undef func_80142350
 
@@ -1511,15 +1505,15 @@ l3:
 #define D_80142350 D_80142350__func_8014168C
 #define D_801BEC10 D_801BEC10__func_8014168C
 #define D_801BEC30 D_801BEC30__func_8014168C
-#define func_800031EC func_800031EC__func_8014168C
-#define func_800032E0 func_800032E0__func_8014168C
+#define contPakReadSave contPakReadSave__func_8014168C
+#define contPakWriteSave contPakWriteSave__func_8014168C
 #define func_8001F430 func_8001F430__func_8014168C
-#define func_8001F540 func_8001F540__func_8014168C
+#define heapFree heapFree__func_8014168C
 #define func_801422E4 func_801422E4__func_8014168C
-extern s32 func_800031EC(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-u8 func_800032E0(u8, s32, s32, s32, s32);
+extern s32 contPakReadSave(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+u8 contPakWriteSave(u8, s32, s32, s32, s32);
 s32 func_8001F430(s32);
-extern s32 func_8001F540(s32);
+extern s32 heapFree(s32);
 u8 func_801422E4(u8 arg0, s32 arg1);
 
 
@@ -1547,13 +1541,13 @@ u8 func_8014168C(arg0, arg1, arg2, arg3)
 a1:
     r = func_801422E4(0, (s32)D_801BEC10);
     if (r == 0) {
-        r = func_800031EC(0, 0, (arg2 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
+        r = contPakReadSave(0, 0, (arg2 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
     }
     if (1) goto b0;
 a2:
     r = func_801422E4(1, (s32)D_801BEC10);
     if (r == 0) {
-        r = func_800031EC(1, 0, (arg2 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
+        r = contPakReadSave(1, 0, (arg2 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
     }
 b0:
     if (r != 0) goto end;
@@ -1570,7 +1564,7 @@ c1:
         r = D_80142350(0, p);
     }
     if (r == 0) {
-        r = func_800032E0(0, 0, (arg3 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
+        r = contPakWriteSave(0, 0, (arg3 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
     }
     if (1) goto end;
 c2:
@@ -1580,20 +1574,20 @@ c2:
         r = D_80142350(1, D_801BEC30);
     }
     if (r == 0) {
-        r = func_800032E0(1, 0, (arg3 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
+        r = contPakWriteSave(1, 0, (arg3 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
     }
 end:
-    func_8001F540(sp20);
+    heapFree(sp20);
     return r;
 }
 #undef D_801422E4
 #undef D_80142350
 #undef D_801BEC10
 #undef D_801BEC30
-#undef func_800031EC
-#undef func_800032E0
+#undef contPakReadSave
+#undef contPakWriteSave
 #undef func_8001F430
-#undef func_8001F540
+#undef heapFree
 #undef func_801422E4
 
 #define func_8014150C func_8014150C__func_80141934
@@ -1763,7 +1757,7 @@ void func_80141BD0(s32 arg0, s32 arg1) {
 #undef func_80141BD0_StructEntry
 #undef func_80141BD0_StructHdr
 
-#define D_8008DC18 D_8008DC18__func_80141D08
+#define gFileLoaderBusy gFileLoaderBusy__func_80141D08
 #define func_80144E68 func_80144E68__func_80141D08
 #define func_8014B8DC func_8014B8DC__func_80141D08
 #define func_8014C294 func_8014C294__func_80141D08
@@ -1772,7 +1766,7 @@ extern void func_80144E68(u8 **);
 extern void func_8014B8DC(void);
 extern u8 *func_8014C294(void);
 extern s32 func_8014C2A0(void);
-extern u8 D_8008DC18[];
+extern u8 gFileLoaderBusy[];
 
 typedef struct func_80141D08_Struct {
     u8 pad0[2];
@@ -1823,7 +1817,7 @@ s32 func_80141D08(s32 arg0) {
         sp2B = 0;
         sp2C = (u8 *)arg0;
         func_80144E68(&sp2C);
-        sp2C = D_8008DC18 + 8;
+        sp2C = gFileLoaderBusy + 8;
         count = 0x64;
         i = 0;
         p = (u8 *)arg0 + 0x300;
@@ -1864,13 +1858,13 @@ s32 func_80141D08(s32 arg0) {
     return sp2B;
 }
 #undef STATE
-#undef D_8008DC18
+#undef gFileLoaderBusy
 #undef func_80144E68
 #undef func_8014B8DC
 #undef func_8014C294
 #undef func_8014C2A0
 
-#define D_8008DC18 D_8008DC18__func_80141F28
+#define gFileLoaderBusy gFileLoaderBusy__func_80141F28
 #define D_8014B8DC D_8014B8DC__func_80141F28
 #define func_80126968 func_80126968__func_80141F28
 #define func_80141268_StructG func_80141268_StructG__func_80141F28
@@ -1878,7 +1872,7 @@ s32 func_80141D08(s32 arg0) {
 #define func_8014C294 func_8014C294__func_80141F28
 #define func_8014C2A0 func_8014C2A0__func_80141F28
 #define G ((func_80141268_StructG *)&D_801BBBF0)
-extern u8 D_8008DC18[];
+extern u8 gFileLoaderBusy[];
 typedef struct func_80141268_StructG {
     u8 unk0;
     u8 pad1[7];
@@ -1936,7 +1930,7 @@ void func_80141F28(s32 arg) {
     }
     buf = arg0;
     func_80144C40(&buf);
-    buf = D_8008DC18 + 8;
+    buf = gFileLoaderBusy + 8;
     n = 100;
     k = 0x300;
     for (i = 0; i < n; i++) {
@@ -1986,7 +1980,7 @@ void func_80141F28(s32 arg) {
 }
 #undef W
 #undef arg0
-#undef D_8008DC18
+#undef gFileLoaderBusy
 #undef D_8014B8DC
 #undef func_80126968
 #undef func_80141268_StructG
@@ -2023,12 +2017,12 @@ s32 func_8014217C(u8 arg0, s32 arg1) {
 }
 
 
-s32 func_80002DBC(u8, s32, u8 *);
-u8 func_80002EF0(u8, s32, s32);
-extern s32 func_8000303C(u8, u8);
-u8 func_800032E0(u8, s32, s32, s32, s32);
+s32 contPakFindSave(u8, s32, u8 *);
+u8 contPakCreateSave(u8, s32, s32);
+extern s32 contPakDeleteEntry(u8, u8);
+u8 contPakWriteSave(u8, s32, s32, s32, s32);
 s32 func_8001F430(s32);
-extern s32 func_8001F540(s32);
+extern s32 heapFree(s32);
 void func_801419A4(s32);
 
 #define func_801419A4 func_801419A4__func_80142240
@@ -2042,28 +2036,28 @@ u8 func_80142240(u8 arg0) {
     u8 sp2A;
     s32 sp24;
 
-    initialResult = func_80002EF0(arg0, 0, 0x3500);
+    initialResult = contPakCreateSave(arg0, 0, 0x3500);
     sp2B = initialResult;
     if ((initialResult == 0) || (initialResult == 0xC)) {
         sp24 = func_8001F430(0x100);
         func_801419A4(sp24);
-        sp2B = func_800032E0(arg0, 0, 0, 0x100, sp24);
-        if ((sp2B != 0) && (func_80002DBC(arg0, 0, &sp2A) == 0)) {
-            func_8000303C(arg0, sp2A);
+        sp2B = contPakWriteSave(arg0, 0, 0, 0x100, sp24);
+        if ((sp2B != 0) && (contPakFindSave(arg0, 0, &sp2A) == 0)) {
+            contPakDeleteEntry(arg0, sp2A);
         }
-        func_8001F540(sp24);
+        heapFree(sp24);
     }
     return sp2B;
 }
 #undef func_801419A4
 
 #define func_8001F430 func_8001F430__func_801422E4
-#define func_8001F540 func_8001F540__func_801422E4
+#define heapFree heapFree__func_801422E4
 #define func_80141A74 func_80141A74__func_801422E4
 
 extern s32 func_8001F430(s32 size);
-extern s32 func_8001F540(s32);
-extern s32 func_800031EC(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 heapFree(s32);
+extern s32 contPakReadSave(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern s32 func_80141A74(s32 a0, s32 a1);
 
 u8 func_801422E4(u8 arg0, s32 arg1) {
@@ -2072,21 +2066,21 @@ u8 func_801422E4(u8 arg0, s32 arg1) {
     s32 temp;
 
     sp20 = func_8001F430(0x100);
-    temp = func_800031EC(arg0, 0, 0, 0x100, sp20);
+    temp = contPakReadSave(arg0, 0, 0, 0x100, sp20);
     var = temp;
     if (temp == 0) {
         var = func_80141A74(arg1, sp20);
     }
-    func_8001F540(sp20);
+    heapFree(sp20);
     return var;
 }
 #undef func_8001F430
-#undef func_8001F540
+#undef heapFree
 #undef func_80141A74
 
 #define func_80141BD0 func_80141BD0__func_80142350
 
-extern s32 func_80002BE0(u8);
+extern s32 contPakProbe(u8);
 extern void func_80141BD0(s32, s32);
 
 u8 func_80142350(arg0, arg1)
@@ -2097,13 +2091,13 @@ u8 func_80142350(arg0, arg1)
     s32 sp20;
     s32 v;
 
-    v = func_80002BE0(arg0);
+    v = contPakProbe(arg0);
     r = v;
     if (v == 0) {
         sp20 = func_8001F430(0x100);
         func_80141BD0(arg1, sp20);
-        r = func_800032E0(arg0, 0, 0, 0x100, sp20);
-        func_8001F540(sp20);
+        r = contPakWriteSave(arg0, 0, 0, 0x100, sp20);
+        heapFree(sp20);
     }
     return r;
 }
@@ -2118,12 +2112,12 @@ u8 func_801423C8(u8 arg0, u8 arg1) {
     s32 temp_v0;
 
     sp20 = func_8001F430(0xD00);
-    temp_v0 = func_800031EC(arg0, 0, ((arg1 * 0xD00) + 0x100) & 0xFFFF, 0xD00, sp20);
+    temp_v0 = contPakReadSave(arg0, 0, ((arg1 * 0xD00) + 0x100) & 0xFFFF, 0xD00, sp20);
     var_v1 = temp_v0;
     if (temp_v0 == 0) {
         var_v1 = func_80141D08(sp20);
     }
-    func_8001F540(sp20);
+    heapFree(sp20);
     return var_v1;
 }
 
@@ -2137,18 +2131,18 @@ u8 func_80142450(u8 arg0, u8 arg1) {
 
     sp20 = func_8001F430(0xD00);
     func_80141F28(sp20);
-    temp_v0 = func_800032E0(arg0, 0, ((arg1 * 0xD00) + 0x100) & 0xFFFF, 0xD00, sp20);
+    temp_v0 = contPakWriteSave(arg0, 0, ((arg1 * 0xD00) + 0x100) & 0xFFFF, 0xD00, sp20);
     sp27 = temp_v0;
-    func_8001F540(sp20);
+    heapFree(sp20);
     return sp27;
 }
 
 #define func_8001F430 func_8001F430__func_801424D0
-#define func_8001F540 func_8001F540__func_801424D0
+#define heapFree heapFree__func_801424D0
 #define func_8014217C func_8014217C__func_801424D0
 
 extern s32 func_8001F430(s32 size);
-extern s32 func_8001F540(s32);
+extern s32 heapFree(s32);
 extern s32 func_8014217C(u8 arg0, s32 arg1);
 
 u8 func_801424D0(u8 arg0, u8 arg1, u8 arg2) {
@@ -2157,16 +2151,16 @@ u8 func_801424D0(u8 arg0, u8 arg1, u8 arg2) {
     s32 ret;
 
     sp20 = func_8001F430(0xD00);
-    ret = func_800031EC(arg0, 0, ((arg1 * 0xD00) + 0x100) & 0xFFFF, 0xD00, sp20);
+    ret = contPakReadSave(arg0, 0, ((arg1 * 0xD00) + 0x100) & 0xFFFF, 0xD00, sp20);
     sp27 = ret;
     if (ret == 0) {
         sp27 = func_8014217C(arg2, sp20);
     }
-    func_8001F540(sp20);
+    heapFree(sp20);
     return sp27;
 }
 #undef func_8001F430
-#undef func_8001F540
+#undef heapFree
 #undef func_8014217C
 
 

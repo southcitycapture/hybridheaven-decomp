@@ -1691,9 +1691,8 @@ extern s32 func_8001EF38(f32, f32);
 
 #define G8C ((func_8036048C_Globals *) D_801BBBF0)
 
-typedef struct func_8036048C_Vec { f32 x, y, z; } func_8036048C_Vec;
 
-s32 func_8036048C(func_8036048C_Obj *arg0, s32 arg1, func_8036048C_Vec v) {
+s32 func_8036048C(func_8036048C_Obj *arg0, s32 arg1, Vec3f v) {
     func_8036048C_Table *tbl;
     func_8036048C_Obj *obj;
     s32 ret;
@@ -2199,14 +2198,20 @@ typedef struct func_80360AA8_Vec {
     s32 unk10;
 } func_80360AA8_Vec;
 
-void func_80360AA8(void *arg0, s32 arg1) {
+typedef struct func_80360AA8_Arg0 {
+    u8 pad0[0x36];
+    u16 unk36;
+    u8 pad38[0x24];
+    s32 unk5C;
+} func_80360AA8_Arg0;
+void func_80360AA8(func_80360AA8_Arg0 *arg0, s32 arg1) {
     s32 sp44;
     func_80360AA8_Struct *v;
     func_80360AA8_Vec sp2C;
 
-    sp44 = *(s32 *) ((u8 *) arg0 + 0x5C);
+    sp44 = arg0->unk5C;
     v = (func_80360AA8_Struct *) ((s32) arg0 == D_801BBCCC ? D_801BC03C : D_801BC3D8);
-    if (*(u16 *) ((u8 *) arg0 + 0x36) != 0x11D) {
+    if (arg0->unk36 != 0x11D) {
         func_80224AC4(arg0, 0);
     }
     if (v->f == 0) {
@@ -2248,7 +2253,11 @@ typedef struct func_8036104C_Arg {
 void func_8036104C(func_8036104C_Arg *arg0, s32 arg1);
 
 
-void func_80360BDC(void *arg0, void *arg1) {
+typedef struct func_80360BDC_Arg0 {
+    u8 pad0[0x36];
+    u16 unk36;
+} func_80360BDC_Arg0;
+void func_80360BDC(func_80360BDC_Arg0 *arg0, void *arg1) {
     u8 *var_a3;
     u8 *var_a2;
     s32 var_v1;
@@ -2264,7 +2273,7 @@ void func_80360BDC(void *arg0, void *arg1) {
         var_a2 = D_801BC3D8;
     }
     var_a3[0x392] = 0;
-    if (*(u16 *)((u8 *)arg0 + 0x36) == 0x11D) {
+    if (arg0->unk36 == 0x11D) {
         var_v1 = 0;
     } else {
         var_v1 = func_80224F5C((s32)arg0, (s32)arg1) & 0xFFFF;
@@ -4440,10 +4449,8 @@ typedef struct func_80362758_Struct {
 
 u8 func_80362758(func_80362758_Struct *arg0, u8 arg1) {
     s32 temp;
-    u8 result;
 
     temp = arg1 & 0xF0;
-    result = 1;
     if (temp == 0) goto case0;
     if (temp == 0x10) goto case10;
     if (temp == 0x20) goto case20;
@@ -4458,7 +4465,7 @@ case20:
 case30:
     return (u8) (arg0->unk2C2 < 0 ? 1 : 0);
 end:
-    return result;
+    return 1;
 }
 
 
@@ -4739,7 +4746,7 @@ typedef struct func_80362A54_Actor {
 typedef struct func_80362A54_Entry {
     s32 f0;
     u16 f4;
-    u8 pad[2];
+    u16 unk6;
     f32 f8;
 } func_80362A54_Entry;
 
@@ -4805,7 +4812,7 @@ typedef struct func_80362A54_Actor {
 typedef struct func_80362A54_Entry {
     s32 f0;
     u16 f4;
-    u8 pad[2];
+    u16 unk6;
     f32 f8;
 } func_80362A54_Entry;
 
@@ -4887,7 +4894,7 @@ typedef struct func_80362A54_Actor {
 typedef struct func_80362A54_Entry {
     s32 f0;
     u16 f4;
-    u8 pad[2];
+    u16 unk6;
     f32 f8;
 } func_80362A54_Entry;
 
@@ -4911,7 +4918,7 @@ typedef struct func_80362A54_Holder {
     func_80362A54_Sub *f2C;
 } func_80362A54_Holder;
 extern void func_80224E00(void *arg0, s16 arg1);
-extern void func_80011380(void *arg0, void *arg1);
+extern void func_80011380(void *arg0, u16 *arg1);
 
 void func_80362A54(func_80362A54_Actor *arg0, void **arg1) {
     func_80362A54_Flags *sp3C;
@@ -4976,11 +4983,11 @@ void func_80362A54(func_80362A54_Actor *arg0, void **arg1) {
         if (temp_v0 == 0x01900015) {
             if (var_v1->f4 == func_80011590((u32) (var_v1->f8 * 10.0f) & 0xFFFF)) {
 block_26:
-                func_80011380(arg1, (u8 *) var_v1 + 6);
+                func_80011380(arg1, &var_v1->unk6);
             }
         }
         if (sp38[0x394] != 0) {
-            func_800113D0(arg1, (u8 *) var_v1 + 6);
+            func_800113D0(arg1, &var_v1->unk6);
         }
         sp3C->f392 = 0;
     }
@@ -5176,14 +5183,18 @@ typedef struct func_80363018_Struct4 {
 
 extern func_80363018_Struct4 D_80386438;
 
-void func_80363018(void *arg0, s32 arg1) {
+typedef struct func_80363018_Arg0 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_80363018_Arg0;
+void func_80363018(func_80363018_Arg0 *arg0, s32 arg1) {
     s32 sp44;
     u8 *t0;
     func_8035F544_Copy sp34;
     func_80363018_Struct4 sp30;
     u32 w;
 
-    sp44 = *(s32 *)((u8 *)arg0 + 0x5C);
+    sp44 = arg0->unk5C;
     if ((u8 *)arg0 == *(u8 **)(D_801BBBF0 + 0xDC)) {
         t0 = D_801BC03C;
     } else {

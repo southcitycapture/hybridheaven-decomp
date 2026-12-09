@@ -2,7 +2,6 @@
 extern u8 D_801BBBF0[];
 
 
-typedef struct func_801C80CC_StructV { f32 x, y, z; } func_801C80CC_StructV;
 typedef struct func_801C80CC_StructN { u8 pad[4]; f32 x; f32 y; f32 z; u8 pad2[2]; s16 unk12; } func_801C80CC_StructN;
 typedef struct func_801C80CC_StructM { u8 pad[0x2C]; func_801C80CC_StructN *unk2C; } func_801C80CC_StructM;
 typedef struct func_801C80CC_StructG {
@@ -24,8 +23,8 @@ s32 func_801C80CC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     u8 res;
     f32 fs2;
     s8 i;
-    func_801C80CC_StructV sp80[3];
-    func_801C80CC_StructV sp74;
+    Vec3f sp80[3];
+    Vec3f sp74;
     func_801C80CC_StructM *m;
 
     res = 0;

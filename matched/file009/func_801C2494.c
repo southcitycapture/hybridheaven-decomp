@@ -35,7 +35,7 @@ void func_801C2494(func_801C1EE0_StructArg *arg0, s32 arg1) {
     func_801C1EE0_StructInner *sp2C;
 
     sp2C = arg0->unk5C;
-    *(s32 *) ((u8 *) arg0 + 0x54) = 1;
+    arg0->unk54 = 1;
     func_8012AAE8(arg0, ((func_801C2494_StructBBBF0 *) &D_801BBBF0)->unk198, ((func_801C2494_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk8, ((func_801C2494_StructBBBF0 *) &D_801BBBF0)->unk1A0, 1.0f);
     if (func_8012CE9C(arg1, sp2C, D_80388500, 0xA) == 0) {
         func_80010550(arg1, sp2C);

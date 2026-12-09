@@ -1,7 +1,7 @@
 #include "common.h"
 #define ZQ(a, b) a##b
 #define ZP(a, b) ZQ(a, b)
-extern void func_8012CF8C(void *, void *, s32, s32);
+extern void func_8012CF8C(void *, s32 *, s32, s32);
 extern s32 func_80133A24(s32);
 
 

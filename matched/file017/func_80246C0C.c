@@ -1,5 +1,5 @@
 #include "common.h"
-struct func_802453F0_StructG {
+struct obj085Init_StructG {
     u8 pad0[0x32];
     s16 unk32;
     u8 pad1[0x198 - 0x34];
@@ -15,7 +15,7 @@ struct func_802453F0_StructG {
     u8 padF2F[3];
     u8 unkF32, unkF33, unkF34, unkF35;
 };
-extern struct func_802453F0_StructG D_801BBBF0;
+extern struct obj085Init_StructG D_801BBBF0;
 extern void func_80020718(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_80133A24(u16);

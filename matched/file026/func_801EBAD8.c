@@ -37,15 +37,12 @@ s32 func_801C0B8C(u64 time);
 s32 func_801EBAD8(s32 arg0, s32 arg1) {
     f32 delta;
     f32 limit;
-    f32 phase_delta;
     f32 value;
     s32 i;
     s32 j;
     s32 k;
     s32 count;
     struct func_801E1E0C_Struct2 *p;
-    s32 active;
-    s32 one = 1;
 
     if (func_801C0B8C(0x01298BE0) != 0) {
         count = 0;
@@ -74,22 +71,20 @@ s32 func_801EBAD8(s32 arg0, s32 arg1) {
         }
     } else {
     limit = 561.0f;
-    phase_delta = 3.74f;
     for (i = 0; i < 5; i++) {
-        active = D_801FD428[i];
-        if (active == 0) {
+        if (D_801FD428[i] == 0) {
             if (i != 0) {
                 if (ITEMS[i - 1]->unk30->unk4 - ITEMS[i]->unk30->unk4 >= 187.0f) {
-                    active = D_801FD428[i] = 1;
+                    D_801FD428[i] = 1;
                 }
             } else {
-                active = D_801FD428[i] = 1;
+                D_801FD428[i] = 1;
             }
         }
         p = ITEMS[i]->unk30;
         value = p->unk4;
-        if (one == active) {
-            p->unk4 = value + phase_delta;
+        if (D_801FD428[i] == 1) {
+            p->unk4 = value + 3.74f;
             p = ITEMS[i]->unk30;
             value = p->unk4;
         }

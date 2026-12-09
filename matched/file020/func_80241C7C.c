@@ -4,7 +4,7 @@ struct func_80241C7C_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
-extern void func_80002A04();
+extern void contPakRumbleInitAll();
 extern u8 D_802469B0[];
 extern f32 D_80246A74;
 extern f32 D_80246A7C;
@@ -15,7 +15,7 @@ extern f32 D_80246A80;
 
 void func_80241C7C(struct func_80241C7C_Struct *arg0, s32 arg1) {
     if (arg0->unk3C == 0x19) {
-        func_80002A04();
+        contPakRumbleInitAll();
     }
     if (arg0->unk3C++ >= 0x1E) {
         func_8011AAF4(D_802469B0, 0x3AA, arg0, 0, 1, 0.0f, (35.29999923706055f), (-81.30000305175781f), (103.69999694824219f), 0.0f, (296.1000061035156f), (-83.69999694824219f), (-214.3000030517578f), 0.0f, 35.0f, -1, -1);

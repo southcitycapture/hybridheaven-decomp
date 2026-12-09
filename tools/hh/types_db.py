@@ -31,6 +31,8 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 import types_mine as M
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 
 DB_PATH = "queue/types.jsonl"
 BIG_TYPE = 40          # types with more fields are shown to a worker compacted to the fields its function uses
@@ -391,16 +393,16 @@ def snippet_ties(seg, text):
     lay = CLayouts(gga_layouts()).parse(text)
     ties = []
     body = strip_c(text)
-    for m in re.finditer(r"^\s*extern\s+(?:struct\s+)?(\w+)\s+(\*?)\s*(D_[0-9A-F]{8})\s*(\[[^\]]*\])?\s*;", body, re.M):
+    for m in re.finditer((r"^\s*extern\s+(?:struct\s+)?(\w+)\s+(\*?)\s*(" + DATA + r")\s*(\[[^\]]*\])?\s*;"), body, re.M):
         t, star, sym, arr = m.groups()
         if t not in lay.structs: continue
         g = M.gkey(seg, sym)
         if star: ties.append((g + "/0", t, "extern pointer"))
         elif arr: ties.append((M.elem(g, lay.structs[t]["size"]), t, "extern array"))
         else: ties.append((g, t, "extern"))
-    for m in re.finditer(r"\(\s*(?:struct\s+)?(\w+)\s*\*\s*\)\s*&\s*(D_[0-9A-F]{8})\b", body):
+    for m in re.finditer((r"\(\s*(?:struct\s+)?(\w+)\s*\*\s*\)\s*&\s*(" + DATA + r")\b"), body):
         if m.group(1) in lay.structs: ties.append((M.gkey(seg, m.group(2)), m.group(1), "cast"))
-    for m in re.finditer(r"^[A-Za-z_][\w \t\*]*?\b(func_[0-9A-F]{8})\s*\(([^)]*)\)\s*\{", body, re.M):
+    for m in re.finditer((r"^[A-Za-z_][\w \t\*]*?\b(" + FUNC + r")\s*\(([^)]*)\)\s*\{"), body, re.M):
         for i, prm in enumerate(split_top(m.group(2), ",")[:4]):
             pm = re.match(r"^\s*(?:struct\s+)?(\w+)\s*\*\s*\w*\s*$", prm)
             if pm and pm.group(1) in lay.structs:
@@ -942,7 +944,7 @@ def load_db(path=DB_PATH):
 def declared_names(text):
     """Identifiers context.h already declares (externs, typedefs, struct tags)."""
     body = strip_c(text)
-    names = set(re.findall(r"\b(D_[0-9A-F]{8}|B_[0-9A-F]{8})\b", body))
+    names = set(re.findall((r"\b(" + DATA + r"|B_[0-9A-F]{8})\b"), body))
     # token-pasted names (`CAT(D_801BBBF, 0)`) that hide a declaration from the line above
     names |= {a + b for a, b in re.findall(r"\b\w+\(\s*([DB]_[0-9A-F]{1,7})\s*,\s*([0-9A-F]{1,7})\s*\)", body)}
     names |= set(re.findall(r"\}\s*(\w+)\s*;", body)) | set(re.findall(r"\bstruct\s+(\w+)", body))

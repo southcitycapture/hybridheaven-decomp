@@ -10,7 +10,7 @@ struct func_80242F10_Outer {
 extern struct func_80242F10_Outer *D_801BBCD0;
 extern f32 D_8024F4F0;
 void func_800058DC(void *, void *);
-extern s32 func_801C3D20(f32, f32, s32);
+extern s32 func_801C3D20(f32, f32, f32);
 void func_80242660(s32 arg0, s32 arg1);
 extern void func_802427D0();
 extern void func_802429F8();
@@ -36,7 +36,7 @@ void func_80242B50(void *arg0, s32 arg1) {
     if ((D_8024F4F0 + 85.0f) <= (*(func_80242B50_Struct **)&D_801BBCD0)->unk2C->unk4) {
         func_800058DC(arg0, (void *)func_802429F8);
     }
-    if (func_801C3D20(221.0f, 42.0f, 0x41880000) != 0) {
+    if (func_801C3D20(221.0f, 42.0f, 17.0f) != 0) {
         func_800058DC(arg0, (void *)func_80242660);
     }
     if (D_80133A24(0xBE) != 0) {

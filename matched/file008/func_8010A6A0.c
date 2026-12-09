@@ -5,12 +5,9 @@ struct func_8010A6A0_StructNode {
     u8 pad[8];
     s16 min[3], max[3];
 };
-struct func_8010A6A0_StructVec {
-    f32 x, y, z;
-};
 struct func_8010A6A0_StructArg {
     struct func_8010A6A0_StructNode *node;
-    struct func_8010A6A0_StructVec a, b;
+    Vec3f a, b;
 };
 
 #define LOOP(n, mn, mx, A, B, Dn, Dp, mnp, mxp, Ap, Dq, mnq, mxq, Aq, COND) \

@@ -1,6 +1,6 @@
 #include "common.h"
 extern void func_800058DC(void *, void *);
-struct func_802453F0_StructB {
+struct obj085Init_StructB {
     u8 pad0[0x4];
     f32 unk4, unk8, unkC;
     u8 pad1[2];
@@ -12,8 +12,8 @@ struct func_802453F0_StructB {
     u8 pad4[0x4C - 0x34];
     u8 unk4C, unk4D, unk4E, unk4F;
 };
-struct func_802453F0_StructA { u8 pad[0x30]; struct func_802453F0_StructB *unk30; };
-struct func_802453F0_StructP { struct func_802453F0_StructA *unk0; };
+struct obj085Init_StructA { u8 pad[0x30]; struct obj085Init_StructB *unk30; };
+struct obj085Init_StructP { struct obj085Init_StructA *unk0; };
 struct func_80245F8C_StructO {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -29,7 +29,7 @@ struct func_80245F8C_StructO {
     u8 pad3[2];
     f32 unkA0;
 };
-void func_80245F8C(struct func_80245F8C_StructO *arg0, struct func_802453F0_StructP *arg1);
+void func_80245F8C(struct func_80245F8C_StructO *arg0, struct obj085Init_StructP *arg1);
 
 
 struct func_80245DCC_Struct { u8 pad[0x9C]; s16 unk9C; u8 pad2[2]; f32 unkA0; f32 unkA4; f32 unkA8; };

@@ -11,7 +11,6 @@ void func_8037EF2C(void *arg) {
     u8 s0 = 2;
     s32 s1 = 0;
     u8 s4 = 0;
-    s32 k = 0x14;
     s32 s5, s6, v;
     s16 y;
     s32 *p;
@@ -21,7 +20,7 @@ void func_8037EF2C(void *arg) {
         s6 = 0x6E;
         if (s1 == arg0->unk96) v = 0xFF; else v = 0x6E;
         p = D_80388C18[s4];
-        y = s1 * k + 0x46;
+        y = s1 * 0x14 + 0x46;
         func_8001B204(s0++ & 0xFF, 0x37, y, D_80389A0C, v, 0, p[0]);
         if (s1 == arg0->unk96) {
             v = D_8038A950[s4];

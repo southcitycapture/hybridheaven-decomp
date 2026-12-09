@@ -3,7 +3,7 @@ extern u8 *D_801DAB14;
 extern void func_8038D33C(f32, f32, s32, s32, f32, f32);
 
 
-typedef struct func_801E5644_S3 { u8 pad[0x4]; f32 f4; u8 pad2[4]; f32 fC; } func_801E5644_S3;
+typedef struct func_801E5644_S3 { u8 pad[0x4]; f32 f4; f32 unk8; f32 fC; } func_801E5644_S3;
 typedef struct func_801E5644_S2 { u8 pad[0x2C]; func_801E5644_S3 *p2C; } func_801E5644_S2;
 typedef struct func_801E5644_S1 { u8 pad[0x24]; func_801E5644_S2 *p24; } func_801E5644_S1;
 typedef struct func_801E5644_S0 { u8 pad[8]; struct func_801E5644_S0b *p8; } func_801E5644_S0;
@@ -32,7 +32,7 @@ s32 func_801E5644(s32 arg0, s32 arg1) {
     }
     if (func_801CEE30(0x4100000, 9) != 0 || func_801CEE30(0x4100000, 0x12) != 0) {
         q = ROOT->p8->p8->p24->p2C;
-        func_8038D33C(q->f4, *(f32 *)((u8 *)q + 8), *(s32 *)((u8 *)q + 0xC), 0x677, 1.20000005f, 1.0f);
+        func_8038D33C(q->f4, q->unk8, *(s32 *)((u8 *)q + 0xC), 0x677, 1.20000005f, 1.0f);
     }
     return 0x1D;
 }

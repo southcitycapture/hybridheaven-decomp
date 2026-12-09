@@ -18,7 +18,7 @@ extern s16 func_80151478(s32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80251750();
-extern void func_801C4058(void *, s32, f32, s32);
+extern void func_801C4058(void *, f32, f32, s32);
 extern void func_800058DC();
 extern void func_80020718(s32);
 void func_802508F0(struct func_802503CC_Struct *arg0, void *arg1);
@@ -42,7 +42,7 @@ void func_80250730(struct func_802503CC_Struct__func_802504AC *arg0, func_802507
             func_8015115C(D_8025DE00, D_80259280);
             func_80020718(0x227);
         } else {
-            func_801C4058(arg0, 0xBE19999A, -0.25f, 0);
+            func_801C4058(arg0, -0.15f, -0.25f, 0);
         }
         arg1->unk1C->unk30->unk4B -= 4;
         if (arg1->unk1C->unk30->unk4B >= 0xFC) {

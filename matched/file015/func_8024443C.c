@@ -3,7 +3,7 @@ extern s32 D_80010550(s32, s32);
 extern void func_800058DC(void *, void *);
 extern void func_800179B0(void *);
 extern s32 func_8013A1B4();
-typedef struct func_80241F20_Node { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; } func_80241F20_Node;
+typedef struct func_80241F20_Node { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } func_80241F20_Node;
 typedef struct func_80241F20_Mid { u8 pad0[0x2C]; func_80241F20_Node *unk2C; } func_80241F20_Mid;
 struct func_80243290_StructTriple { s32 a; s32 b; s32 c; };
 typedef struct func_80244320_Struct {

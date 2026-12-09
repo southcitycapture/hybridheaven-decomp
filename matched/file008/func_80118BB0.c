@@ -43,7 +43,7 @@ void func_80118BB0(func_8011913C_Struct0 *arg0, s32 arg1)
         func_800058DC(arg0, func_801E5010);
     } else {
         func_80117F64((func_80117F64_Struct0 *)arg0, arg1);
-        func_80118038(D_801BBB90, D_801BBB92);
+        cam_operation1_selfview_init(D_801BBB90, D_801BBB92);
         sp84 = (sp68 = func_8001EB64(PITCH), func_8001EB64(YAW)) * (D_801BBBB4 * sp68) + D_801BBB9C;
         sp80 = (func_8001EAD0(PITCH) * D_801BBBB4) + D_801BBBA0;
         a = (sp68 = func_8001EB64(PITCH), func_8001EAD0(YAW)) * (D_801BBBB4 * sp68) + D_801BBBA4;

@@ -16,30 +16,25 @@ extern func_801DB6B8_StructA D_801BC03C;
 extern func_801DB6B8_StructA D_801BC3D8;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-typedef struct func_801DB868_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_801DB868_StructVec;
 typedef struct func_801DB868_StructObj {
     u8 pad[0xC];
     u16 unkC;
     u8 pad2[0x74 - 0xE];
     u8 unk74;
     u8 pad3[0xB0 - 0x75];
-    func_801DB868_StructVec unkB0;
-    func_801DB868_StructVec unkBC;
-    func_801DB868_StructVec unkC8;
-    func_801DB868_StructVec unkD4;
+    Vec3f unkB0;
+    Vec3f unkBC;
+    Vec3f unkC8;
+    Vec3f unkD4;
 } func_801DB868_StructObj;
-void func_801DB788(func_801DB868_StructVec arg0, func_801DB868_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4);
+void func_801DB788(Vec3f arg0, func_801DB868_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4);
 
 
 typedef struct func_801DB868_StructModel {
     u8 pad[0x12];
     s16 unk12;
     u8 pad2[0xA4 - 0x14];
-    func_801DB868_StructVec unkA4;
+    Vec3f unkA4;
 } func_801DB868_StructModel;
 
 typedef struct func_801DB868_StructElem {
@@ -62,7 +57,7 @@ extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_802261CC(void *, void *);
 
 void func_801DB868(func_801DB868_StructElem **arg0, func_801DB868_StructObj *arg1) {
-    func_801DB868_StructVec v;
+    Vec3f v;
     f32 c;
     f32 s;
     s16 angle;

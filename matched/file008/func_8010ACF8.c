@@ -17,7 +17,7 @@ typedef struct func_8010ACF8_StructArg {
     u8 pad1C[4];
     f32 distance;
 } func_8010ACF8_StructArg;
-extern s32 func_8010B73C();
+extern s32 colRayCast();
 
 s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
 {
@@ -71,7 +71,7 @@ s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
                     maxY >= node->min[1] && node->max[1] >= minY &&
                     maxZ >= node->min[2] && node->max[2] >= minZ) {
                     arg0->node = start + node->next;
-                    if (func_8010B73C(arg0)) {
+                    if (colRayCast(arg0)) {
                         result = 1;
                     }
                 }
@@ -79,7 +79,7 @@ s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
             } while (node->type != 0xFF);
         }
     } else {
-        if (func_8010B73C(arg0)) {
+        if (colRayCast(arg0)) {
             result = 1;
         }
     }

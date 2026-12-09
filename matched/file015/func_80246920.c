@@ -18,7 +18,7 @@ struct func_80246920_Struct {
     s16 unk90;
 };
 
-void func_80246920(struct func_80246920_Struct *arg0, volatile s32 arg1)
+void func_80246920(struct func_80246920_Struct *arg0, s32 arg1)
 {
   struct func_80246920_Struct *new_var;
   unsigned int new_var2;

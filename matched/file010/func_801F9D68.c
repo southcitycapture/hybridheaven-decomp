@@ -48,11 +48,10 @@ struct func_801F9D68_StructGlobal {
     struct func_801F9D68_StructNode *unkE8;
 };
 extern void func_801F9EC4(void *, s32);
-struct func_801F9D68_StructVec { f32 x, y, z; };
 
 void func_801F9D68(struct func_801F5230_StructArg *arg0, s32 arg1) {
     struct func_801F5230_StructB *sp5C;
-    struct func_801F9D68_StructVec sp50;
+    Vec3f sp50;
 
     sp5C = arg0->unk5C;
     D_8013A334((f32 *)&sp50, arg1, sp5C, 1);

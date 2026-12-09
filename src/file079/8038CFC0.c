@@ -3,34 +3,34 @@
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500(u8 *);
-extern void func_8038CFF4();
+extern void cpuFile079Move();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuFile079MoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuFile079Move);
 }
 
-#define D_8001EAD0 D_8001EAD0__func_8038CFF4
-#define D_8001EB64 D_8001EB64__func_8038CFF4
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038D830_G func_8038D830_G__func_8038CFF4
-struct func_8038D830_G {
+#define D_8001EAD0 D_8001EAD0__cpuFile079Move
+#define D_8001EB64 D_8001EB64__cpuFile079Move
+#define D_801BBBF0 D_801BBBF0__cpuFile079Move
+#define D_801BBC8C D_801BBC8C__cpuFile079Move
+#define D_801BBCAC D_801BBCAC__cpuFile079Move
+#define D_801BC03C D_801BC03C__cpuFile079Move
+#define D_801BC3D8 D_801BC3D8__cpuFile079Move
+#define func_8001EF38 func_8001EF38__cpuFile079Move
+#define func_80228C20 func_80228C20__cpuFile079Move
+#define func_80228D90 func_80228D90__cpuFile079Move
+#define func_80228FD0 func_80228FD0__cpuFile079Move
+#define func_80229260 func_80229260__cpuFile079Move
+#define func_802292D0 func_802292D0__cpuFile079Move
+#define cpuFile079AttackThink_G cpuFile079AttackThink_G__cpuFile079Move
+struct cpuFile079AttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 };
-extern struct func_8038D830_G D_801BBBF0;
+extern struct cpuFile079AttackThink_G D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
@@ -46,14 +46,14 @@ extern void func_80228FD0();
 extern s32 func_80229260();
 extern void func_802292D0();
 
-typedef struct func_8038CFF4_StructU {
+typedef struct cpuFile079Move_StructU {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x83];
     u8 unk93;
-} func_8038CFF4_StructU;
+} cpuFile079Move_StructU;
 
-typedef struct func_8038CFF4_StructS {
+typedef struct cpuFile079Move_StructS {
     u8 pad0[4];
     s16 unk4;
     s16 unk6;
@@ -83,11 +83,11 @@ typedef struct func_8038CFF4_StructS {
     s16 unk32A;
     u8 pad32C[0x64];
     u8 unk390;
-} func_8038CFF4_StructS;
+} cpuFile079Move_StructS;
 
-typedef struct func_8038CFF4_StructP {
+typedef struct cpuFile079Move_StructP {
     u8 pad0[0xC];
-    func_8038CFF4_StructU *unkC;
+    cpuFile079Move_StructU *unkC;
     u8 pad10[0x80];
     u8 unk90;
     u8 unk91;
@@ -96,15 +96,15 @@ typedef struct func_8038CFF4_StructP {
     u8 unk95;
     u8 pad96[2];
     s16 unk98;
-} func_8038CFF4_StructP;
+} cpuFile079Move_StructP;
 
-typedef struct func_8038CFF4_StructO {
+typedef struct cpuFile079Move_StructO {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_StructO;
+} cpuFile079Move_StructO;
 
 #define GG D_801BBBF0
 #define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
@@ -130,32 +130,32 @@ typedef struct func_8038CFF4_StructO {
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038D830_G
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_f0b380de
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_f0b380de
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_f0b380de
-#define D_801BC03C D_801BC03C__func_8038CFF4_f0b380de
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_f0b380de
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_f0b380de
-#define func_8001EB64 func_8001EB64__func_8038CFF4_f0b380de
-#define func_8001EF38 func_8001EF38__func_8038CFF4_f0b380de
-#define func_80228C20 func_80228C20__func_8038CFF4_f0b380de
-#define func_80228D90 func_80228D90__func_8038CFF4_f0b380de
-#define func_80228FD0 func_80228FD0__func_8038CFF4_f0b380de
-#define func_80229260 func_80229260__func_8038CFF4_f0b380de
-#define func_802292D0 func_802292D0__func_8038CFF4_f0b380de
-#define func_8038CFF4_StructO func_8038CFF4_StructO__func_8038CFF4_f0b380de
-#define func_8038CFF4_StructP func_8038CFF4_StructP__func_8038CFF4_f0b380de
-#define func_8038CFF4_StructS func_8038CFF4_StructS__func_8038CFF4_f0b380de
-#define func_8038CFF4_StructU func_8038CFF4_StructU__func_8038CFF4_f0b380de
-#define func_8038D830_G func_8038D830_G__func_8038CFF4_f0b380de
-struct func_8038D830_G {
+#undef cpuFile079AttackThink_G
+#define D_801BBBF0 D_801BBBF0__cpuFile079Move_f0b380de
+#define D_801BBC8C D_801BBC8C__cpuFile079Move_f0b380de
+#define D_801BBCAC D_801BBCAC__cpuFile079Move_f0b380de
+#define D_801BC03C D_801BC03C__cpuFile079Move_f0b380de
+#define D_801BC3D8 D_801BC3D8__cpuFile079Move_f0b380de
+#define func_8001EAD0 func_8001EAD0__cpuFile079Move_f0b380de
+#define func_8001EB64 func_8001EB64__cpuFile079Move_f0b380de
+#define func_8001EF38 func_8001EF38__cpuFile079Move_f0b380de
+#define func_80228C20 func_80228C20__cpuFile079Move_f0b380de
+#define func_80228D90 func_80228D90__cpuFile079Move_f0b380de
+#define func_80228FD0 func_80228FD0__cpuFile079Move_f0b380de
+#define func_80229260 func_80229260__cpuFile079Move_f0b380de
+#define func_802292D0 func_802292D0__cpuFile079Move_f0b380de
+#define cpuFile079Move_StructO cpuFile079Move_StructO__cpuFile079Move_f0b380de
+#define cpuFile079Move_StructP cpuFile079Move_StructP__cpuFile079Move_f0b380de
+#define cpuFile079Move_StructS cpuFile079Move_StructS__cpuFile079Move_f0b380de
+#define cpuFile079Move_StructU cpuFile079Move_StructU__cpuFile079Move_f0b380de
+#define cpuFile079AttackThink_G cpuFile079AttackThink_G__cpuFile079Move_f0b380de
+struct cpuFile079AttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 };
-extern struct func_8038D830_G D_801BBBF0;
+extern struct cpuFile079AttackThink_G D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
@@ -171,14 +171,14 @@ extern void func_80228FD0();
 extern s32 func_80229260();
 extern void func_802292D0(void *, void *);
 
-typedef struct func_8038CFF4_StructU {
+typedef struct cpuFile079Move_StructU {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x83];
     u8 unk93;
-} func_8038CFF4_StructU;
+} cpuFile079Move_StructU;
 
-typedef struct func_8038CFF4_StructS {
+typedef struct cpuFile079Move_StructS {
     u8 pad0[4];
     s16 unk4;
     s16 unk6;
@@ -208,11 +208,11 @@ typedef struct func_8038CFF4_StructS {
     s16 unk32A;
     u8 pad32C[0x64];
     u8 unk390;
-} func_8038CFF4_StructS;
+} cpuFile079Move_StructS;
 
-typedef struct func_8038CFF4_StructP {
+typedef struct cpuFile079Move_StructP {
     u8 pad0[0xC];
-    func_8038CFF4_StructU *unkC;
+    cpuFile079Move_StructU *unkC;
     u8 pad10[0x80];
     u8 unk90;
     u8 unk91;
@@ -221,30 +221,30 @@ typedef struct func_8038CFF4_StructP {
     u8 unk95;
     u8 pad96[2];
     s16 unk98;
-} func_8038CFF4_StructP;
+} cpuFile079Move_StructP;
 
-typedef struct func_8038CFF4_StructO {
+typedef struct cpuFile079Move_StructO {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_StructO;
+} cpuFile079Move_StructO;
 
-typedef struct func_8038CFF4_StructStatus {
+typedef struct cpuFile079Move_StructStatus {
     u8 pad0[0x30];
     u32 f30_0:3;
     u32 f30_3:4;
     u32 f30_7:4;
     u32 f30_11:2;
     u32 f30_rest:19;
-} func_8038CFF4_StructStatus;
+} cpuFile079Move_StructStatus;
 
-typedef struct func_8038CFF4_StructOpponent {
-    func_8038CFF4_StructStatus status;
+typedef struct cpuFile079Move_StructOpponent {
+    cpuFile079Move_StructStatus status;
     u8 pad34[0x2DE];
     s16 unk312;
-} func_8038CFF4_StructOpponent;
+} cpuFile079Move_StructOpponent;
 
 #define GG D_801BBBF0
 #define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
@@ -253,26 +253,26 @@ typedef struct func_8038CFF4_StructOpponent {
 #define B33(p) (*((u8 *)(p) + 0x33))
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
-void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
+void cpuFile079Move(cpuFile079Move_StructP *arg0, s32 arg1) {
     f32 sp3C;
     f32 cosine;
     s16 sp36;
     s16 sp34;
-    func_8038CFF4_StructO *sp30;
+    cpuFile079Move_StructO *sp30;
     f32 sine;
-    func_8038CFF4_StructS *a1;
-    func_8038CFF4_StructOpponent *t0;
-    func_8038CFF4_StructStatus *opponentStatus;
+    cpuFile079Move_StructS *a1;
+    cpuFile079Move_StructOpponent *t0;
+    cpuFile079Move_StructStatus *opponentStatus;
     f64 fv;
 
     sp34 = (s16)(0x2800 - G232) & 0x1FFF;
-    sp30 = (arg0->unkC->unkC == GG.unkDC) ? (func_8038CFF4_StructO *)D_801BBC8C : (func_8038CFF4_StructO *)D_801BBCAC;
+    sp30 = (arg0->unkC->unkC == GG.unkDC) ? (cpuFile079Move_StructO *)D_801BBC8C : (cpuFile079Move_StructO *)D_801BBCAC;
     if (arg0->unkC->unkC == GG.unkDC) {
-        a1 = (func_8038CFF4_StructS *)&D_801BC03C;
+        a1 = (cpuFile079Move_StructS *)&D_801BC03C;
     } else {
-        a1 = (func_8038CFF4_StructS *)&D_801BC3D8;
+        a1 = (cpuFile079Move_StructS *)&D_801BC3D8;
     }
-    t0 = (arg0->unkC->unkC != GG.unkDC) ? (func_8038CFF4_StructOpponent *)&D_801BC03C : (func_8038CFF4_StructOpponent *)&D_801BC3D8;
+    t0 = (arg0->unkC->unkC != GG.unkDC) ? (cpuFile079Move_StructOpponent *)&D_801BC03C : (cpuFile079Move_StructOpponent *)&D_801BC3D8;
     opponentStatus = &t0->status;
     if ((arg0->unk91 == 1) && (GG.unk1031 == 7)) {
         arg0->unk91 = 2;
@@ -415,29 +415,29 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038CFF4_StructO
-#undef func_8038CFF4_StructP
-#undef func_8038CFF4_StructS
-#undef func_8038CFF4_StructU
-#undef func_8038D830_G
+#undef cpuFile079Move_StructO
+#undef cpuFile079Move_StructP
+#undef cpuFile079Move_StructS
+#undef cpuFile079Move_StructU
+#undef cpuFile079AttackThink_G
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define B33(p) (*((u8 *)(p) + 0x33))
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
+#define D_801BBBF0 D_801BBBF0__cpuFile079Move
+#define D_801BBC8C D_801BBC8C__cpuFile079Move
+#define D_801BBCAC D_801BBCAC__cpuFile079Move
+#define D_801BC03C D_801BC03C__cpuFile079Move
+#define D_801BC3D8 D_801BC3D8__cpuFile079Move
 #define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
 #define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
 #define GG D_801BBBF0
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038D830_G func_8038D830_G__func_8038CFF4
+#define func_8001EF38 func_8001EF38__cpuFile079Move
+#define func_80228C20 func_80228C20__cpuFile079Move
+#define func_80228D90 func_80228D90__cpuFile079Move
+#define func_80228FD0 func_80228FD0__cpuFile079Move
+#define func_80229260 func_80229260__cpuFile079Move
+#define func_802292D0 func_802292D0__cpuFile079Move
+#define cpuFile079AttackThink_G cpuFile079AttackThink_G__cpuFile079Move
 #undef GG
 #undef G232
 #undef GB90
@@ -457,25 +457,25 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038D830_G
+#undef cpuFile079AttackThink_G
 
 extern void func_802294BC(void *);
 extern void func_80229CE0(void *, void *, s32);
 extern s32 func_8022B640(s32);
 
-struct func_8038D638_StructA { u8 pad[0x30]; u32 pre:11; u32 f:2; u32 post:19; };
-struct func_8038D638_StructB { u8 pad[0x38]; u32 top:1; };
-struct func_8038D638_StructC {
+struct cpuFile079ChooseAttack_StructA { u8 pad[0x30]; u32 pre:11; u32 f:2; u32 post:19; };
+struct cpuFile079ChooseAttack_StructB { u8 pad[0x38]; u32 top:1; };
+struct cpuFile079ChooseAttack_StructC {
     u8 pad0[0x92]; u8 unk92; u8 unk93; u8 pad1[6]; s16 unk9A; u8 pad2[5]; u8 unkA1; u8 unkA2;
 };
-struct func_8038D638_StructD { u8 pad[0x2D8]; u8 unk2D8; u8 unk2D9; };
+struct cpuFile079ChooseAttack_StructD { u8 pad[0x2D8]; u8 unk2D8; u8 unk2D9; };
 
-s32 func_8038D638(struct func_8038D638_StructC *a0, struct func_8038D638_StructD *a1, struct func_8038D638_StructA *a2) {
+s32 cpuFile079ChooseAttack(struct cpuFile079ChooseAttack_StructC *a0, struct cpuFile079ChooseAttack_StructD *a1, struct cpuFile079ChooseAttack_StructA *a2) {
     u8 t, v;
     if (a2->f != 0) {
         func_802294BC(a1);
         a0->unk9A |= 8;
-    } else if (((struct func_8038D638_StructB *)a1)->top) {
+    } else if (((struct cpuFile079ChooseAttack_StructB *)a1)->top) {
         a1->unk2D8 = 2;
         a0->unk9A |= 2;
         func_80229CE0(a0, a1, func_8022B640(2) & 0xFF);
@@ -508,7 +508,7 @@ s32 func_8038D638(struct func_8038D638_StructC *a0, struct func_8038D638_StructD
 }
 
 
-struct func_8038D7B8_Struct {
+struct cpuFile079AttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x92 - 0x10];
@@ -519,10 +519,10 @@ struct func_8038D7B8_Struct {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-#define func_8038D830 func_8038D830__decl74
-extern void func_8038D830(void);
+#define cpuFile079AttackThink cpuFile079AttackThink__decl74
+extern void cpuFile079AttackThink(void);
 
-void func_8038D7B8(struct func_8038D7B8_Struct *arg0, s32 arg1) {
+void cpuFile079AttackThinkInit(struct cpuFile079AttackThinkInit_Struct *arg0, s32 arg1) {
     u8 *var_a1;
     u8 *var_a2;
 
@@ -538,26 +538,26 @@ void func_8038D7B8(struct func_8038D7B8_Struct *arg0, s32 arg1) {
     }
     arg0->unk92 = 0;
     arg0->unk93 = 0;
-    func_8038D638(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)func_8038D830);
+    cpuFile079ChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, (void *)cpuFile079AttackThink);
 }
-#undef func_8038D830
+#undef cpuFile079AttackThink
 
-#define D_801BBBF0 D_801BBBF0__func_8038D830
-#define func_8022AB58 func_8022AB58__func_8038D830
-#define func_8022B3E0 func_8022B3E0__func_8038D830
+#define D_801BBBF0 D_801BBBF0__cpuFile079AttackThink
+#define func_8022AB58 func_8022AB58__cpuFile079AttackThink
+#define func_8022B3E0 func_8022B3E0__cpuFile079AttackThink
 extern s32 func_8022AB58();
 extern u8 func_8022B3E0[];
 
-struct func_8038D830_G {
+struct cpuFile079AttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 };
-extern struct func_8038D830_G D_801BBBF0;
+extern struct cpuFile079AttackThink_G D_801BBBF0;
 
-struct func_8038D830_Struct {
+struct cpuFile079AttackThink_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x91 - 0x10];
@@ -570,7 +570,7 @@ struct func_8038D830_Struct {
     void *unkB0;
 };
 
-struct func_8038D830_Obj {
+struct cpuFile079AttackThink_Obj {
     u8 pad0[0x30];
     u32 unk30;
     u8 pad1[4];
@@ -585,33 +585,33 @@ struct func_8038D830_Obj {
 #undef D_801BBBF0
 #undef func_8022AB58
 #undef func_8022B3E0
-#define D_801BBBF0 D_801BBBF0__func_8038D830_17cb6206
-#define func_8022AB58 func_8022AB58__func_8038D830_17cb6206
-#define func_8022B3E0 func_8022B3E0__func_8038D830_17cb6206
-#define func_8038D638 func_8038D638__func_8038D830_17cb6206
-#define func_8038D638_StructA func_8038D638_StructA__func_8038D830_17cb6206
-#define func_8038D638_StructC func_8038D638_StructC__func_8038D830_17cb6206
-#define func_8038D638_StructD func_8038D638_StructD__func_8038D830_17cb6206
-#define func_8038D830_G func_8038D830_G__func_8038D830_17cb6206
-#define func_8038D830_Obj func_8038D830_Obj__func_8038D830_17cb6206
-#define func_8038D830_Struct func_8038D830_Struct__func_8038D830_17cb6206
-struct func_8038D830_G {
+#define D_801BBBF0 D_801BBBF0__cpuFile079AttackThink_17cb6206
+#define func_8022AB58 func_8022AB58__cpuFile079AttackThink_17cb6206
+#define func_8022B3E0 func_8022B3E0__cpuFile079AttackThink_17cb6206
+#define cpuFile079ChooseAttack cpuFile079ChooseAttack__cpuFile079AttackThink_17cb6206
+#define cpuFile079ChooseAttack_StructA cpuFile079ChooseAttack_StructA__cpuFile079AttackThink_17cb6206
+#define cpuFile079ChooseAttack_StructC cpuFile079ChooseAttack_StructC__cpuFile079AttackThink_17cb6206
+#define cpuFile079ChooseAttack_StructD cpuFile079ChooseAttack_StructD__cpuFile079AttackThink_17cb6206
+#define cpuFile079AttackThink_G cpuFile079AttackThink_G__cpuFile079AttackThink_17cb6206
+#define cpuFile079AttackThink_Obj cpuFile079AttackThink_Obj__cpuFile079AttackThink_17cb6206
+#define cpuFile079AttackThink_Struct cpuFile079AttackThink_Struct__cpuFile079AttackThink_17cb6206
+struct cpuFile079AttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
 };
-extern struct func_8038D830_G D_801BBBF0;
-struct func_8038D638_StructA { u8 pad[0x30]; u32 pre:11; u32 f:2; u32 post:19; };
-struct func_8038D638_StructC {
+extern struct cpuFile079AttackThink_G D_801BBBF0;
+struct cpuFile079ChooseAttack_StructA { u8 pad[0x30]; u32 pre:11; u32 f:2; u32 post:19; };
+struct cpuFile079ChooseAttack_StructC {
     u8 pad0[0x92]; u8 unk92; u8 unk93; u8 pad1[6]; s16 unk9A; u8 pad2[5]; u8 unkA1; u8 unkA2;
 };
-struct func_8038D638_StructD { u8 pad[0x2D8]; u8 unk2D8; u8 unk2D9; };
-s32 func_8038D638(struct func_8038D638_StructC *a0, struct func_8038D638_StructD *a1, struct func_8038D638_StructA *a2);
+struct cpuFile079ChooseAttack_StructD { u8 pad[0x2D8]; u8 unk2D8; u8 unk2D9; };
+s32 cpuFile079ChooseAttack(struct cpuFile079ChooseAttack_StructC *a0, struct cpuFile079ChooseAttack_StructD *a1, struct cpuFile079ChooseAttack_StructA *a2);
 extern s32 func_8022AB58();
 extern u8 func_8022B3E0[];
 
-struct func_8038D830_Struct {
+struct cpuFile079AttackThink_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x91 - 0x10];
@@ -624,7 +624,7 @@ struct func_8038D830_Struct {
     void *unkB0;
 };
 
-struct func_8038D830_Obj {
+struct cpuFile079AttackThink_Obj {
     u8 pad0[0x30];
     u32 unk30;
     u8 pad1[4];
@@ -636,19 +636,19 @@ struct func_8038D830_Obj {
     u8 unk390;
 };
 
-void func_8038D830(arg0, arg1)
-struct func_8038D830_Struct *arg0;
+void cpuFile079AttackThink(arg0, arg1)
+struct cpuFile079AttackThink_Struct *arg0;
 s32 arg1;
 {
-    struct func_8038D830_Obj *a1;
-    struct func_8038D830_Obj *a2;
+    struct cpuFile079AttackThink_Obj *a1;
+    struct cpuFile079AttackThink_Obj *a2;
     u32 a3;
 
-    a1 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct func_8038D830_Obj *)&D_801BC03C : (struct func_8038D830_Obj *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct func_8038D830_Obj *)&D_801BC3D8 : (struct func_8038D830_Obj *)&D_801BC03C;
+    a1 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuFile079AttackThink_Obj *)&D_801BC03C : (struct cpuFile079AttackThink_Obj *)&D_801BC3D8;
+    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuFile079AttackThink_Obj *)&D_801BC3D8 : (struct cpuFile079AttackThink_Obj *)&D_801BC03C;
     if (a1->unk390 != 1 || ((((a1->unk30 << 27) >> 30) & 3) == 0)) {
         if (arg0->unkA8 == 2) {
-            func_8038D638(arg0, a1, a2);
+            cpuFile079ChooseAttack(arg0, a1, a2);
             arg0->unkA8 = 0;
             return;
         }
@@ -657,51 +657,51 @@ s32 arg1;
             return;
         }
         if (D_801BBBF0.unk1031 == 7) {
-            arg0->unkB0 = (void *)func_8038D830;
+            arg0->unkB0 = (void *)cpuFile079AttackThink;
             func_800058DC((s32)arg0, func_8022B3E0);
             return;
         }
         if (((a1->unk30 << 27) >> 30) == 3) {
-            func_8038D638(arg0, a1, a2);
+            cpuFile079ChooseAttack(arg0, a1, a2);
             return;
         }
         if (func_8022AB58(arg0, a1, a2) != 0) {
             arg0->unk91 = 0;
-            func_8038D638(arg0, a1, a2);
+            cpuFile079ChooseAttack(arg0, a1, a2);
             return;
         }
         a3 = (a2->unk30 << 11) >> 30;
         if (a3 != 0 && !(arg0->unk9A & 8)) {
-            func_8038D638(arg0, a1, a2);
+            cpuFile079ChooseAttack(arg0, a1, a2);
             return;
         }
         if (a1->b31 && !a1->b28 && !(arg0->unk9A & 2)) {
-            func_8038D638(arg0, a1, a2);
+            cpuFile079ChooseAttack(arg0, a1, a2);
             return;
         }
         if (a1->b31 && a1->b28 && !(arg0->unk9A & 4)) {
-            func_8038D638(arg0, a1, a2);
+            cpuFile079ChooseAttack(arg0, a1, a2);
             return;
         }
         if (a2->b31 == 0 && a3 == 0 && arg0->unk9A != 0) {
             arg0->unk9A = 0;
-            func_8038D638(arg0, a1, a2);
+            cpuFile079ChooseAttack(arg0, a1, a2);
         }
     }
 }
 #undef D_801BBBF0
 #undef func_8022AB58
 #undef func_8022B3E0
-#undef func_8038D638
-#undef func_8038D638_StructA
-#undef func_8038D638_StructC
-#undef func_8038D638_StructD
-#undef func_8038D830_G
-#undef func_8038D830_Obj
-#undef func_8038D830_Struct
-#define D_801BBBF0 D_801BBBF0__func_8038D830
-#define func_8022AB58 func_8022AB58__func_8038D830
-#define func_8022B3E0 func_8022B3E0__func_8038D830
+#undef cpuFile079ChooseAttack
+#undef cpuFile079ChooseAttack_StructA
+#undef cpuFile079ChooseAttack_StructC
+#undef cpuFile079ChooseAttack_StructD
+#undef cpuFile079AttackThink_G
+#undef cpuFile079AttackThink_Obj
+#undef cpuFile079AttackThink_Struct
+#define D_801BBBF0 D_801BBBF0__cpuFile079AttackThink
+#define func_8022AB58 func_8022AB58__cpuFile079AttackThink
+#define func_8022B3E0 func_8022B3E0__cpuFile079AttackThink
 #undef D_801BBBF0
 #undef func_8022AB58
 #undef func_8022B3E0

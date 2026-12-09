@@ -19,8 +19,13 @@ void func_80244240(func_80244240_Struct *arg0, s32 arg1);
 extern u8 D_80252510[];
 extern s32 D_80010550(s32, s32);
 
-void func_802441A8(void *arg0, s32 volatile arg1) {
-    s32 t = *(s32 *)((u8 *)arg0 + 0x5C);
+typedef struct func_802441A8_Arg0 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_802441A8_Arg0;
+
+void func_802441A8(func_802441A8_Arg0 *arg0, s32 arg1) {
+    s32 t = arg0->unk5C;
     D_80010550(arg1, t);
     if (func_80133A24(0x73) != 0) {
         func_801339D0(0x73);

@@ -360,7 +360,7 @@ typedef struct func_801511C4_Struct {
     func_801511C4_V v;
 } func_801511C4_Struct;
 
-s32 func_801511C4(func_801511C4_Struct *arg0, func_801511C4_V *volatile arg1, u16 arg2) {
+s32 func_801511C4(func_801511C4_Struct *arg0, func_801511C4_V *arg1, u16 arg2) {
     if (func_801517CC(arg0) != 0) {
         arg0->unk91 = 2;
         arg0->v = *arg1;
@@ -382,7 +382,7 @@ typedef struct func_8015122C_Struct {
     func_8015122C_V v;
 } func_8015122C_Struct;
 
-s32 func_8015122C(func_8015122C_Struct *arg0, func_8015122C_V *volatile arg1, u16 arg2) {
+s32 func_8015122C(func_8015122C_Struct *arg0, func_8015122C_V *arg1, u16 arg2) {
     if (func_801517CC(arg0) != 0) {
         arg0->unk91 = 3;
         arg0->v = *arg1;
@@ -709,19 +709,17 @@ typedef struct func_80151790_Struct {
 } func_80151790_Struct;
 
 s32 func_80151790(func_80151790_Struct *arg0) {
-    s32 var_v0;
 
     if (func_801517CC() == 0) {
         goto set_one;
     }
-    var_v0 = 0;
     if (arg0->unk91 == 0) {
         goto done;
     }
 set_one:
     return 1;
 done:
-    return var_v0;
+    return 0;
 }
 
 

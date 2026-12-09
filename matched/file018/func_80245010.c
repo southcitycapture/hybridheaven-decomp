@@ -2,7 +2,7 @@
 typedef struct func_802474E4_StructNode {
     u8 pad0[0x4];
     f32 unk4;
-    u8 pad8[0x4];
+    f32 unk8;
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
@@ -19,7 +19,7 @@ extern f32 D_8025C588;
 extern f32 D_8025C58C;
 
 s32 func_80245010(s32 arg0) {
-    if (*(f32 *)(*(u8 **)((u8 *)D_801BBCD0 + 0x2C) + 8) < 199.0f) {
+    if (D_801BBCD0->unk2C->unk8 < 199.0f) {
         func_8011AAF4(D_8025C038, 0x18D, (void *)arg0, 0, 1, 4.0f, -10.0f, 289.0f, 250.0f, 4294967296.0f, -8.0f, 278.0f, 283.0f, 0.0f, 35.0f, -1, -1);
         return 1;
     }

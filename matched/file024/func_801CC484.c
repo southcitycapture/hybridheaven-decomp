@@ -21,7 +21,7 @@ extern void func_8013A28C(s32, struct func_801CC2CC_Struct3);
 extern struct func_801CC2CC_Struct3 D_801CE6C4;
 extern f32 D_801CFE04;
 
-void func_801CC484(struct func_801CC484_Struct1 *arg0, s32 volatile arg1) {
+void func_801CC484(struct func_801CC484_Struct1 *arg0, s32 arg1) {
     struct func_801CC484_Struct3 *temp_v0;
     void *temp_a1;
 

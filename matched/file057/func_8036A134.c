@@ -23,22 +23,17 @@ extern struct func_80369C7C_Struct D_801BBBF0;
 extern f32 func_8002FC20(f32);
 s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern void func_802237B0(void *, s32);
-struct func_8036A5AC_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 typedef struct func_8036A134_StructB { u8 pad[0x68]; f32 unk68; } func_8036A134_StructB;
 typedef struct func_8036A134_StructA { u8 pad0[0x24]; struct func_8036A134_StructQ *unk24; u8 pad1[0x5C - 0x28]; func_8036A134_StructB *unk5C; } func_8036A134_StructA;
 typedef struct func_8036A134_StructQ { u8 pad[0x2C]; struct func_8036A5AC_Vec4 *unk2C; } func_8036A134_StructQ;
 struct func_8036A5AC_Vec4 { u8 pad[4]; f32 x, y, z; };
 
-struct func_8036A5AC_Vec func_8036A134(s32 arg1, f32 arg2, f32 arg3) {
+Vec3f func_8036A134(s32 arg1, f32 arg2, f32 arg3) {
     struct func_80369C7C_Obj1 *sp84;
     struct func_8036A5AC_Vec4 *s0;
     func_8036A134_StructB *sp7C;
-    struct func_8036A5AC_Vec sp70;
+    Vec3f sp70;
     f32 sp6C;
     f32 fs0;
     f32 sp64;

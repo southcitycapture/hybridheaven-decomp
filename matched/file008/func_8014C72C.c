@@ -1,25 +1,25 @@
 #include "common.h"
 extern s32 D_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-typedef struct func_8014C2B0_Struct_Pair {
+typedef struct obj013Init_Struct_Pair {
     s16 unk0;
     u16 unk2;
-} func_8014C2B0_Struct_Pair;
-typedef struct func_8014C2B0_Struct_Table {
-    func_8014C2B0_Struct_Pair *unk0;
+} obj013Init_Struct_Pair;
+typedef struct obj013Init_Struct_Table {
+    obj013Init_Struct_Pair *unk0;
     u16 unk4;
     u8 pad6[0xE - 0x6];
     u16 unkE;
     u16 unk10;
     u8 pad12[2];
-} func_8014C2B0_Struct_Table;
-extern func_8014C2B0_Struct_Table D_8018294C[];
+} obj013Init_Struct_Table;
+extern obj013Init_Struct_Table D_8018294C[];
 extern u8 D_801BBBF0[];
 extern s32 D_801BF180;
 extern s32 D_801C3B5C(void);
 void func_800058DC();
 float func_8001EAD0(short);
 float func_8001EB64(short);
-typedef struct func_8014C2B0_Struct_Data {
+typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -27,11 +27,11 @@ typedef struct func_8014C2B0_Struct_Data {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8014C2B0_Struct_Data;
-typedef struct func_8014C2B0_Struct_Sub {
+} obj013Init_Struct_Data;
+typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
-    func_8014C2B0_Struct_Data *unk30;
-} func_8014C2B0_Struct_Sub;
+    obj013Init_Struct_Data *unk30;
+} obj013Init_Struct_Sub;
 typedef struct func_8014CDA0_Struct {
     u8 pad0[0x92];
     u8 unk92;
@@ -54,7 +54,7 @@ typedef struct func_8014C72C_Struct_Pos {
 } func_8014C72C_Struct_Pos;
 typedef struct func_8014C72C_Struct_Arg {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *sub;
+    obj013Init_Struct_Sub *sub;
     u8 pad28[4];
     s32 flags;
     u8 pad30[8];

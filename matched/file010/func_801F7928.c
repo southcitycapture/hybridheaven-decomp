@@ -7,9 +7,11 @@ void func_800058DC(void *, s32);                    /* extern */
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_801F7928_C { u8 pad0[0x50]; f32 unk50; };
 struct func_801F3FFC_Node {
-    u8 pad0[8];
+    u8 pad0[0x4];
+    f32 unk4;
     f32 unk8;
-    u8 pad1[0x20];
+    f32 unkC;
+    u8 pad10[0x1C];
     struct func_801F3FFC_Node *unk2C;
 };
 struct func_801F7928_D { u8 pad0[0x24]; struct func_801F3FFC_Node *unk24; u8 pad1[0x14]; s16 unk3C; u8 pad2[0x1E]; struct func_801F7928_C *unk5C; };

@@ -83,6 +83,13 @@ def _named_symbols():
             if m: out[m.group(1)] = int(m.group(2), 16)
     return out
 NAMED = _named_symbols()
+def alias_base(u):
+    """the given name a private alias `NAME__OWNER` stands for (the longest NAME that fits), or None"""
+    i = u.find("__", 1)
+    while i > 0:
+        if u[:i] in NAMED: return u[:i]
+        i = u.find("__", i + 1)
+    return None
 UNRESOLVED = []   # names the last exact link couldn't place (an invented alias like func_800058DC_2arg)
 
 RO_LINE = re.compile(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ")
@@ -117,6 +124,9 @@ def linked_func_bytes(obj, name, vram, base=None, rodata=None, want_rodata=False
         m = ADDR_NAME.match(u)
         if m: defs.append("--defsym=%s=0x%s" % (u, m.group(1) or m.group(2))); continue
         if u in NAMED: defs.append("--defsym=%s=0x%X" % (u, NAMED[u])); continue
+        given = alias_base(u)
+        if given:                          # srcbuild's private alias of a given name (docs/NAMING.md): same address
+            defs.append("--defsym=%s=0x%X" % (u, NAMED[given])); continue
         UNRESOLVED.append(u); return None
     out = obj + ".linked"
     def link(base):

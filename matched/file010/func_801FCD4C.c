@@ -12,7 +12,7 @@ struct func_801FCD4C_Struct {
     u8 unkB0;
 };
 
-extern s32 func_80005C70(void);
+extern s32 gobjCountFreeChecked(void);
 extern void func_80005700();
 extern void func_8001F74C(void *);
 extern void func_801FCE0C();
@@ -20,7 +20,7 @@ extern u8 D_80217150[];
 
 void func_801FCD4C(struct func_801FCD4C_Struct *arg0, s32 arg1)
 {
-    if ((arg0->unk38 == 0) && (func_80005C70() < 0x19)) {
+    if ((arg0->unk38 == 0) && (gobjCountFreeChecked() < 0x19)) {
         func_80005700(arg0);
         return;
     }

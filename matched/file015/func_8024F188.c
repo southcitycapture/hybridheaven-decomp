@@ -13,7 +13,7 @@ extern void func_8024F24C();
 extern s32 func_800178E8(void);
 extern void func_80017990(s32);
 extern const f32 D_8025A0A4__load_func_8024F188;
-void func_8024F188(func_8024F188_StructArg *arg0, void ** volatile arg1, void **arg2) {
+void func_8024F188(func_8024F188_StructArg *arg0, void ** arg1, void **arg2) {
     s32 id = arg0->unk5C;
     if (func_80010550(arg1, id, arg2) != 0 && func_800178E8() != 0) {
         func_80017990(D_80254D64);

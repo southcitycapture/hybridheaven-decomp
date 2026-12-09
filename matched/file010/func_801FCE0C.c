@@ -13,6 +13,8 @@ struct func_801FCE0C_Struct {
     f32 unk94;
     f32 unk98;
     f32 unk9C;
+    u8 padA0[0x2];
+    u16 unkA2;
 };
 extern s32 (*D_802171F0[])();
 extern s32 func_80150584();

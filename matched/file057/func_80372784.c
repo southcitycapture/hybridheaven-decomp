@@ -2,12 +2,7 @@
 extern u8 D_8008DA88[];
 typedef s32 (*func_803714B4_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 extern void *func_801CE1C8(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
-typedef struct func_80372654_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80372654_StructVec;
-func_80372654_StructVec func_80372654(void *arg1, void *arg2);
+Vec3f func_80372654(void *arg1, void *arg2);
 struct func_8037296C_Struct {
     u8 pad0[0xC];
     void *unkC;
@@ -34,7 +29,7 @@ extern void func_800058DC(void *a0, void *a1);
 void func_8037296C(struct func_8037296C_Struct *arg0, s32 arg1);
 
 void func_80372784(func_80372784_Struct *arg0, s32 arg1) {
-    func_80372654_StructVec v;
+    Vec3f v;
     void *model;
     f32 scale;
 

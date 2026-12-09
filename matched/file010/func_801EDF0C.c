@@ -131,7 +131,7 @@ extern s32 func_8011B254();
 extern s32 func_8011B260();
 extern s32 func_801C7B18();
 extern void func_801E95D4(void *, s32, void *, u16, s32);
-extern void func_80118500();
+extern void cam_operation1_selfview_main();
 extern void func_80118B70();
 extern void func_801190F4();
 #undef g
@@ -281,7 +281,7 @@ void func_801EDF0C(func_801EDF0C_Arg0 *arg0, s32 arg1, func_801EDF0C_Arg2 *arg2,
             return;
         }
         if ((stick->unk2 & 4) && (func_8011B260() == 0 || func_8011B254() == 2)) {
-            func_800058DC(arg0, func_80118500);
+            func_800058DC(arg0, cam_operation1_selfview_main);
             return;
         }
         if ((stick->unk2 & 2) && func_8011B260() == 0 && func_8011B254() == 2) {

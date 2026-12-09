@@ -494,6 +494,9 @@ typedef struct func_8011A3D4_Inner {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
+    f32 unk48;
+    f32 unk4C;
+    f32 unk50;
 } func_8011A3D4_Inner;
 typedef struct func_8011A3D4_Mid {
     u8 pad0[0x2C];
@@ -551,7 +554,7 @@ s32 func_8011A3D4(void) {
     sp46 = func_80119C20(&g->unkE8->unk2C->unk3C, &g->unkE8->unk2C->unk40, &g->unkE8->unk2C->unk44, g->unk2E8, g->unk2F4, g->unk300, g->unk2E0);
     sp45 = func_80119D38((u8 *)g->unkE8->unk2C + 0x1C, g->unk310, g->unk308);
     func_80119F9C(&sp42, &sp40);
-    func_8011A148(sp42, sp40, sp3E, (f32 *)((u8 *)g->unkE8->unk2C + 0x48), (f32 *)((u8 *)g->unkE8->unk2C + 0x4C), (f32 *)((u8 *)g->unkE8->unk2C + 0x50));
+    func_8011A148(sp42, sp40, sp3E, &g->unkE8->unk2C->unk48, &g->unkE8->unk2C->unk4C, &g->unkE8->unk2C->unk50);
     if ((g->unk318 != -1) && (g->unk31C != -1)) {
         sp44 = func_80119E24((u8 *)g->unkE8->unk2C + 0x48, (u8 *)g->unkE8->unk2C + 0x4C, (u8 *)g->unkE8->unk2C + 0x50, g->unk31C, g->unk318);
     }
@@ -820,7 +823,7 @@ void func_8011AA0C(s32 arg0, s32 arg1, s32 arg2) {
 
 
 /* GGA: frmMove */
-void func_8011AA54(s32 arg0, s32 arg1) {
+void frmMove(s32 arg0, s32 arg1) {
     if (func_8011A3D4() == 0) {
         func_8011AA88(arg0, arg1);
     }

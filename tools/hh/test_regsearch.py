@@ -194,7 +194,7 @@ s32 f(s32 arg) {
         before = set((B.HH / 'build').glob('regsearch-*'))
         with tempfile.TemporaryDirectory(prefix='regsearch-control-', dir=B.HH / 'build') as td:
             src = Path(td) / 'attempt.c'; src.write_text(MATCHED)
-            r = B.search('func_80002A04', 'main', src, seconds=20, jobs=1, log=lambda _: None)
+            r = B.search('contPakRumbleInitAll', 'main', src, seconds=20, jobs=1, log=lambda _: None)
         self.assertTrue(r['match'], r['best'])
         self.assertTrue(r['best']['regions'])
         self.assertEqual(r['chain'], [])
@@ -204,7 +204,7 @@ s32 f(s32 arg) {
         from test_regtrace import SWAPPED
         with tempfile.TemporaryDirectory(prefix='regsearch-control-', dir=B.HH / 'build') as td:
             src = Path(td) / 'attempt.c'; src.write_text(SWAPPED)
-            r = B.search('func_80002A04', 'main', src, seconds=20, jobs=2, log=lambda _: None)
+            r = B.search('contPakRumbleInitAll', 'main', src, seconds=20, jobs=2, log=lambda _: None)
         self.assertTrue(r['match'], r['best'])
         self.assertEqual(len(r['chain']), 1)
         self.assertTrue(r['chain'][0].startswith('swap independent objects'))
@@ -217,7 +217,7 @@ s32 f(s32 arg) {
             (b / 'context.h').write_text('#define CORRECT_HEADER 1\n')
             (a / 'attempt.c').write_text('#include "context.h"\n' + SWAPPED)
             (b / 'attempt.c').write_text('#include "context.h"\n#ifndef CORRECT_HEADER\n#error wrong seed header\n#endif\n' + MATCHED)
-            r = B.search('func_80002A04', 'main', a / 'attempt.c', alternative_source=b / 'attempt.c', seconds=20, jobs=1, log=lambda _: None)
+            r = B.search('contPakRumbleInitAll', 'main', a / 'attempt.c', alternative_source=b / 'attempt.c', seconds=20, jobs=1, log=lambda _: None)
         self.assertTrue(r['match'], r['best'])
         self.assertEqual(r['chain'], [])
         self.assertTrue(r['source'].endswith('/b/attempt.c'))

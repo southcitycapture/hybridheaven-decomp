@@ -32,7 +32,6 @@ void func_801C8060(func_801C8060_Outer *arg0) {
 extern u8 D_801BBBF0[];
 
 
-typedef struct func_801C80CC_StructV { f32 x, y, z; } func_801C80CC_StructV;
 typedef struct func_801C80CC_StructN { u8 pad[4]; f32 x; f32 y; f32 z; u8 pad2[2]; s16 unk12; } func_801C80CC_StructN;
 typedef struct func_801C80CC_StructM { u8 pad[0x2C]; func_801C80CC_StructN *unk2C; } func_801C80CC_StructM;
 typedef struct func_801C80CC_StructG {
@@ -54,8 +53,8 @@ s32 func_801C80CC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     u8 res;
     f32 fs2;
     s8 i;
-    func_801C80CC_StructV sp80[3];
-    func_801C80CC_StructV sp74;
+    Vec3f sp80[3];
+    Vec3f sp74;
     func_801C80CC_StructM *m;
 
     res = 0;
@@ -619,29 +618,28 @@ extern u8 B_801E0C84;
 extern f32 func_8002FC20(f32);
 #undef g
 
-struct func_801C8C28_Pos { u8 pad[4]; f32 x; f32 y; f32 z; };
-struct func_801C8C28_E { u8 pad0[6]; s16 unk6; s16 unk8; s16 unkA; s16 unkC; u8 pad1[4]; u16 unk12; u8 pad2[0x20 - 0x14]; };
-struct func_801C8C28_Arg { u8 pad0[0x38]; struct func_801C8C28_E *unk38; };
-struct func_801C8C28_B { u8 pad[0x2C]; struct func_801C8C28_Pos *unk2C; };
-struct func_801C8C28_A { u8 pad[0x24]; s32 unk24; };
-struct func_801C8C28_G { u8 pad[0x2C]; u16 unk2C; u8 pad2[0xDC-0x2E]; struct func_801C8C28_A *unkDC; struct func_801C8C28_B *unkE0; u8 pad3[0xF5-0xE4]; u8 unkF5; };
+struct obj043Main_Pos { u8 pad[4]; f32 x; f32 y; f32 z; };
+struct obj043Main_E { u8 pad0[6]; s16 unk6; s16 unk8; s16 unkA; s16 unkC; u8 pad1[4]; u16 unk12; u8 pad2[0x20 - 0x14]; };
+struct obj043Main_Arg { u8 pad0[0x38]; struct obj043Main_E *unk38; };
+struct obj043Main_B { u8 pad[0x2C]; struct obj043Main_Pos *unk2C; };
+struct obj043Main_A { u8 pad[0x24]; s32 unk24; };
+struct obj043Main_G { u8 pad[0x2C]; u16 unk2C; u8 pad2[0xDC-0x2E]; struct obj043Main_A *unkDC; struct obj043Main_B *unkE0; u8 pad3[0xF5-0xE4]; u8 unkF5; };
 
-void func_801C8C28(struct func_801C8C28_Arg *arg0, s32 arg1) {
-#define g ((struct func_801C8C28_G *)&D_801BBBF0)
+void obj043Main(struct obj043Main_Arg *arg0, s32 arg1) {
     f32 v[4];
     f32 dx, dy, dz;
     f32 d;
     s8 i;
-    struct func_801C8C28_Pos *p;
+    struct obj043Main_Pos *p;
 
-    if (g->unkDC != NULL) {
-      if (g->unkDC->unk24 != 0 && g->unkF5 != 0) {
-        if (g->unk2C == 4) {
+    if (((struct obj043Main_G *)&D_801BBBF0)->unkDC != NULL) {
+      if (((struct obj043Main_G *)&D_801BBBF0)->unkDC->unk24 != 0 && ((struct obj043Main_G *)&D_801BBBF0)->unkF5 != 0) {
+        if (((struct obj043Main_G *)&D_801BBBF0)->unk2C == 4) {
             for (i = 1; (f32)arg0->unk38[i].unk6 / 10.0 != 0.0; i++) {
                 v[0] = (f32)arg0->unk38[i].unk6 / 10.0;
                 v[1] = (f32)arg0->unk38[i].unk8 / 10.0;
                 v[2] = (f32)arg0->unk38[i].unkA / 10.0;
-                p = g->unkE0->unk2C;
+                p = ((struct obj043Main_G *)&D_801BBBF0)->unkE0->unk2C;
                 dz = p->z - v[2];
                 dx = p->x - v[0];
                 dy = p->y - v[1];

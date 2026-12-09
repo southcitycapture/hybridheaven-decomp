@@ -12,31 +12,31 @@ extern void func_802408F0();
 extern void func_80240904();
 extern void func_80240918();
 extern void func_80240928();
-extern void func_80240964();
 extern void func_80240C44();
 extern void func_80240D6C();
 extern void func_80241184();
 extern void func_802418C4();
 extern void func_80241B70();
-extern void func_80241BB8();
 extern void func_80241D84();
 extern void func_80241DA4();
 extern void func_80241DB8();
-extern void func_80241DE0();
 extern void func_80241F48();
-extern void func_802420FC();
-extern void func_80242240();
-extern void func_80242364();
 extern void func_80242524();
-extern void func_80242868();
-extern void func_802444DC();
-extern void func_80244600();
-extern void func_802447F0();
 extern void func_802450F8();
-extern void func_80248938();
 extern void func_802492E8();
 extern void func_8024AAEC();
 extern void func_8024C58C();
+extern void obj069Init();
+extern void obj070Main();
+extern void obj071Init();
+extern void obj072Main();
+extern void obj073Main();
+extern void obj113Main();
+extern void obj115Init();
+extern void obj116Init();
+extern void obj117Init();
+extern void obj118Init();
+extern void obj119Init();
 extern u32 D_8024D120[];
 extern u32 D_8024D1E8[];
 extern u32 D_8024D338[];
@@ -859,12 +859,12 @@ u32 D_8024F57C[0x49] = {
 u32 D_8024F6A0[0x1E] = {
     0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80242524,
     (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_80241BB8, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)func_80241DE0, (u32)func_8012E654, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E584, (u32)func_80240964, (u32)func_8012E654,
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802420FC,
+    (u32)obj069Init, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
+    (u32)func_8012E584, (u32)obj070Main, (u32)func_8012E654, 0x00000000,
+    (u32)D_80000000, (u32)func_8012E584, (u32)obj071Init, (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj072Main,
     (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_80242240, (u32)func_8012E654,
+    (u32)obj073Main, (u32)func_8012E654,
 };
 
 u32 D_8024F718[0x5] = {
@@ -3503,8 +3503,8 @@ u32 D_80258BE4[0x67] = {
     0x1234003A, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x12340015, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)func_80242364, (u32)func_8012E654, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E5B0, (u32)func_80242868, (u32)func_8012E6BC,
+    (u32)func_8012E584, (u32)obj115Init, (u32)func_8012E654, 0x00000000,
+    (u32)D_80000000, (u32)func_8012E5B0, (u32)obj113Main, (u32)func_8012E6BC,
     0x01910001, 0x00000000, 0x40400000,
 };
 
@@ -3551,15 +3551,15 @@ u32 D_80258DF8[0x26] = {
     0xFC30FE61, 0xFFFFF7FB, 0xE200001C, 0x00504870,
     0xE2001E01, 0x00000000, 0xE3001201, 0x00002000,
     0xE3001001, 0x00000000, 0xDF000000, 0x00000000,
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802444DC,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj116Init,
     (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_80244600, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)func_802447F0, (u32)func_8012E654, 0x00000000,
+    (u32)obj117Init, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
+    (u32)func_8012E584, (u32)obj118Init, (u32)func_8012E654, 0x00000000,
     0x00000000, 0x00000000,
 };
 
 u32 D_80258E90[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80248938,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj119Init,
     (u32)func_8012E654,
 };
 

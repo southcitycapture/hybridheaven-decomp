@@ -1,15 +1,10 @@
 #include "common.h"
 
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} func_803789B0_Entry;
 
 typedef struct {
     u8 pad[0xAA];
-    func_803789B0_Entry e[77];
+    Vec3s e[77];
 } func_803789B0_Struct;
 
 s32 func_803789B0(void *arg0, u8 arg1) {

@@ -6,6 +6,9 @@ HARD rules are compiler-steering tricks: srcbuild add refuses new snippets with 
 queue. SOFT rules are style debt counted separately ("pending"), not refused.
 
     rule_check.py [--json build/rule_check.json]     summary per rule; rule_check.hits(text) for one snippet
+
+Reviewed soft hits are recorded in docs/SOFT_REVIEWED.tsv (see read_reviews below): still counted and listed, with
+their verdict; --strict also fails on a stale review line.
 """
 import json, os, re, sys
 HH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
@@ -301,6 +304,9 @@ def const_locals(body):
         for u in re.finditer(r'(?<![\w.>])%s\b' % re.escape(name), rest):
             pre, post = rest[:u.start()].rstrip(), rest[u.end():].lstrip()
             if pre.endswith('&') and not re.search(r'[\w)\]]\s*&$', pre): other = True; break      # &name
+            # 12-09 (Fable soft review): `(s32)&name`, `(s8 *)&name`: the `)` closes a cast, so this `&` takes the
+            # address too (func_801D1C44's out-parameter `sp63` was listed as a constant-holding local)
+            if re.search(r'\(\s*(?:(?:const\s+)?(?:%s)\s*\**|(?:struct\s+)?[A-Za-z_]\w*\s*\*+)\s*\)\s*&$' % TYPE, pre): other = True; break
             if pre.endswith('++') or pre.endswith('--') or post.startswith('++') or post.startswith('--'): other = True; break
             a = re.match(r'(?:[-+*/%&|^]|<<|>>)?=(?!=)', post)
             if not a: reads += 1; continue
@@ -333,8 +339,14 @@ def hits(text, whole_body=None, macros=None, decls=""):
             out = [x for x in out if x[0] != "const-local" or x[2] in const]
             out += [("const-local", "soft", n) for n in sorted(const - {x[2] for x in out if x[0] == "const-local"})]
             have = {(r, d) for r, _, d in out}
-            for r, k, d in _rules(eb):
+            expanded = _rules(eb)
+            for r, k, d in expanded:
                 if k == "hard" and r in THROUGH_MACROS and (r, d) not in have: add(r, k, d + " (through a macro)")
+            # 12-09 (Fable soft review): a `do { .. } while (0)` that a file macro supplies is the same block (file040's
+            # PLACE wraps each call in one, and the blocks decide which literals get saved registers): listed too
+            written = sum(1 for x in out if x[0] == "do-while-0")
+            for _ in range(sum(1 for x in expanded if x[0] == "do-while-0") - written):
+                add("do-while-0", "soft", "do { ... } while (0) (through a macro)")
     hd = strip(decls)
     # a volatile parameter steers like a volatile local, but 54 registered functions have one: soft until ruled on
     if re.search(r'\bvolatile\b', hd): add("volatile-param", "soft", "volatile parameter")
@@ -342,6 +354,44 @@ def hits(text, whole_body=None, macros=None, decls=""):
     seen = set()
     for chain, why in cast_chains(b, hd) + (cast_chains(strip(expand(b, macros)), hd, same=3) if macros else []):
         if why not in seen: seen.add(why); add("cast-chain", "hard", "%s: %s" % (why, chain))
+    return out
+
+
+_FLOAT_BITS = re.compile(r'^\(?\s*(?:\(\s*[su]32\s*\)\s*)?(-?\s*(?:0[xX][0-9A-Fa-f]{8}|[1-9][0-9]{8,9}))[uU]?\s*\)?$')
+
+
+def round_float_bits(literal):
+    """the float an integer literal is the bit pattern of, as text, when it is a round one: at most 6 significant
+    digits and an exponent between 2**-15 and 2**23 (0x3DCCCCCD -> '0.1', -0x3E280000 -> '-27'); else None"""
+    import struct
+    v = int(literal.replace(' ', ''), 0) & 0xFFFFFFFF
+    if not 0x70 <= (v >> 23) & 0xFF <= 0x96: return None
+    f = struct.unpack('>f', struct.pack('>I', v))[0]
+    for n in range(1, 7):
+        s = '%.*g' % (n, f)
+        if struct.pack('>f', float(s)) == struct.pack('>I', v): return s
+    return None
+
+
+def float_bits_args(b):
+    """(callee, literal) for every call argument of a stripped body that is, alone, an integer literal with a round
+    float's bit pattern. The callee may be a function-like macro: its arguments end up in a call just the same."""
+    out = []
+    for m in re.finditer(r'\b([A-Za-z_]\w*)\s*\(', b):
+        if m.group(1) in ('if', 'while', 'for', 'switch', 'return', 'sizeof'): continue
+        i, d, cur, args = m.end(), 1, '', []
+        while i < len(b):
+            c = b[i]
+            if c in '([{': d += 1
+            elif c in ')]}': d -= 1
+            if d == 0: break
+            if c == ',' and d == 1: args.append(cur); cur = ''
+            else: cur += c
+            i += 1
+        args.append(cur)
+        for a in args:
+            mm = _FLOAT_BITS.match(a.strip())
+            if mm and round_float_bits(mm.group(1)): out.append((m.group(1), ' '.join(mm.group(1).split())))
     return out
 
 
@@ -397,6 +447,22 @@ def _rules(b):
         if m.group(1) in ('&', '|') and re.search(r'[&|]\s*$', b[:m.start(1)]): continue   # skip && / ||
         add("bitop-zero", "hard", m.group(0))
     for m in re.finditer(r'[\w)\]]\s*\*\s*1(?![\w.])', b): add("times-one", "hard", m.group(0))
+    # 12-09 (Fable soft review; SOFT): `x * 1.0f`, `x * 1.0`. cfe folds the multiply away, but not always the
+    # conversion it implies (`(u32)n * 1.0` still goes through a double) nor the evaluation order, so it can be an
+    # honest remnant (a scale constant of 1.0) or a lever. Soft and listed; hard once the two in file011 are repaired.
+    for m in re.finditer(r'[\w)\]]\s*\*\s*1\.0*[fF]?(?![\w.])', b): add("times-one-float", "soft", ' '.join(m.group(0)[1:].split()))
+    # 12-09 (Fable soft review; SOFT): `(u32)x >= 0U`, always true: a 1 the compiler computes instead of loading
+    # (`one = (u32)state >= 0U`). Soft while file010 func_802039B0 needs it five times; a hard-rule candidate.
+    for m in re.finditer(r'>=\s*0[uU]\b(?![.xX])', b): add("unsigned-ge-zero", "soft", ">= 0U")
+    # 12-09 (Fable soft review 2; HARD): a float's bit pattern passed as an integer argument, `f(x, y, 0x41840000)`.
+    # A float that travels in an integer register (o32: any float argument after a non-float one, and the third and
+    # fourth) looks like an int to a decompiler; written that way the call only works against a declaration that
+    # lies about the parameter (`s32`, or none). 974 arguments in 414 functions were like this; every callee has an
+    # f32 parameter there, and every call matches with the true prototype and the float literal (`16.5f`).
+    # 0x40000000 alone is also bit 30, a plausible flag: that one is soft (float-bits-2.0) and reviewed by hand.
+    for name, arg in float_bits_args(b):
+        if int(arg.replace(' ', ''), 0) & 0xFFFFFFFF == 0x40000000: add("float-bits-2.0", "soft", "%s(.. %s ..)" % (name, arg))
+        else: add("float-bits-arg", "hard", "%s(.. %s ..)" % (name, arg))
     # 12-07 (Opus): `x * 0` is always 0; found as `mk = mk * 0` and `!= (t * 0)` on uninitialised locals, which only
     # steer register allocation (func_80233430, func_8024476C)
     for m in re.finditer(r'[\w)\]]\s*\*\s*0(?![\w.xX])', b): add("times-zero", "hard", m.group(0))
@@ -407,6 +473,18 @@ def _rules(b):
         try:
             if float(m.group(1).rstrip('fF')) == float(m.group(2).rstrip('fF')): add("self-cancel", "hard", m.group(0))
         except ValueError: pass
+    # 12-09 (Fable soft review; SOFT): a round constant spelled as a difference of round constants (`2.0 - 1.0` for
+    # 1.0, `1.0 - 0.5`): cfe folds it, but uopt no longer sees a literal, so `x * 1.0` or `x / 1.0` survives to run
+    # time. Where the ROM has that multiply the original had some constant expression or variable there; this
+    # spelling of it is a stand-in, so each one stays on a list. A difference of two real values (the window times
+    # of an interpolation, `95.9 - 93.9`) is not flagged: both literals must be whole or half numbers up to 2.
+    for m in re.finditer(r'(?:(?<=[(=,?:])|(?<=\breturn))\s*(\d+(?:\.\d*)?[fF]?)\s*-\s*(\d+(?:\.\d*)?[fF]?)(?![\w.])(?!\s*[*/%])', b):
+        x, y = float(m.group(1).rstrip('fF')), float(m.group(2).rstrip('fF'))
+        if '.' in m.group(1) + m.group(2) and x != y and max(x, y) <= 2 and (2 * x).is_integer() and (2 * y).is_integer():
+            add("round-const", "soft", ' '.join(m.group(0).split()))
+    # the plain spelling of the same thing, `x / 1.0`: uopt turns it into the run-time multiply by 1.0 that the ROM
+    # has in a few places (main func_80011590). Soft for the same reason: a no-op on paper, so each one is listed.
+    for m in re.finditer(r'[\w)\]]\s*/\s*1\.0*[fF]?(?![\w.])', b): add("round-const", "soft", "/ 1.0")
     for m in re.finditer(r'!!\s*[\w(]', b): add("double-not", "hard", m.group(0))
     # `(0, x)`: a comma expression that only burns a constant (not a call's first argument)
     for m in re.finditer(r'(?<![\w\])\s])\(\s*0\s*,', b): add("comma-zero", "hard", m.group(0))
@@ -535,6 +613,56 @@ def macros_at(text, fn):
     return file_macros(text, at)
 
 
+# ---------------------------------------------------------------- reviewed soft hits (12-09, Fable soft review)
+# docs/SOFT_REVIEWED.tsv: one line per reviewed soft hit, tab-separated
+#     seg  func  rule  detail  n  verdict  reason
+# detail is the hit's detail as this audit prints it (`*`: any detail of that rule in the function); n is how many
+# such hits the line covers (a function that grows another one has an unreviewed hit again). Verdicts:
+#     plausible   read by a person and judged the shape the original plausibly had (the reason says why)
+#     ruled       accepted by an owner's ruling (the reason names it)
+#     debt        not the original's spelling but shown not to steer: the plain form compiles to the same code and
+#                 only a type is missing (byte-offset: tools/hh/byte_offset_check.py NEUTRAL)
+#     suspect     read and judged a likely steering construct with no honest form found yet: a repair queue
+# A reviewed hit is never hidden: it is counted and listed like any other, with its verdict next to it. Lines
+# whose hit is gone are reported as stale (remove them).
+SOFT_REVIEWED = "docs/SOFT_REVIEWED.tsv"
+VERDICTS = ("plausible", "ruled", "debt", "suspect")
+
+
+def read_reviews(path=None):
+    """{(seg, func, rule, detail): [n, verdict, reason]} from the TSV; raises ValueError on a malformed line."""
+    path = path or os.path.join(HH, SOFT_REVIEWED)
+    out = {}
+    if not os.path.exists(path): return out
+    for i, l in enumerate(open(path, encoding="utf-8").read().splitlines(), 1):
+        if not l.strip() or l.startswith("#"): continue
+        f = l.split("\t")
+        if len(f) != 7 or f[5] not in VERDICTS or not f[4].isdigit() or not f[6].strip():
+            raise ValueError("%s line %d: want seg, func, rule, detail, n, verdict (%s), reason" % (path, i, "|".join(VERDICTS)))
+        key = tuple(f[:4])
+        if key in out: raise ValueError("%s line %d: %s listed twice" % (path, i, " ".join(key)))
+        out[key] = [int(f[4]), f[5], f[6]]
+    return out
+
+
+def apply_reviews(rows, reviews):
+    """Give every row a `reviewed` list parallel to its hits: None (a hard hit, or a soft hit nobody reviewed) or
+    [verdict, reason]. A line covers at most its n hits; an exact detail is used before `*`. Returns the stale
+    lines: [(key, n listed, n found)] for lines that cover fewer hits than they list."""
+    left = {k: v[0] for k, v in reviews.items()}
+    for row in rows:
+        marks = []
+        for rule, kind, detail in row["hits"]:
+            mark = None
+            if kind == "soft":
+                for key in ((row["seg"], row["func"], rule, detail), (row["seg"], row["func"], rule, "*")):
+                    if left.get(key, 0) > 0:
+                        left[key] -= 1; mark = reviews[key][1:]; break
+            marks.append(mark)
+        row["reviewed"] = marks
+    return [(k, reviews[k][0], reviews[k][0] - n) for k, n in sorted(left.items()) if n > 0]
+
+
 def main():
     os.chdir(HH); sys.path.insert(0, os.path.join(HH, "tools/hh"))
     import srcbuild
@@ -558,15 +686,34 @@ def main():
         h = function_hits(srcs[path], fn, snippet=False) or []
         rows.append(dict(seg=seg, func=fn, unregistered=True, hits=h))
     out = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else "build/rule_check.json"
+    stale = apply_reviews(rows, read_reviews())
     json.dump(rows, open(out, "w"), indent=0)
-    for (k, r), n in sorted(per_rule.items()): print("%-5s %-15s %5d hits" % (k, r, n))
+    verdicts, state = Counter(), {}
+    for row in rows:
+        for (r, k, _), mark in zip(row["hits"], row["reviewed"]):
+            if k != "soft": continue
+            v = mark[0] if mark else "unreviewed"
+            verdicts[(r, v)] += 1; state.setdefault((row["seg"], row["func"]), set()).add(v)
+    for (k, r), n in sorted(per_rule.items()):
+        print("%-5s %-15s %5d hits" % (k, r, n) + ("" if k != "soft" else "   (%s)" % ", ".join(
+            "%d %s" % (verdicts[(r, v)], v) for v in VERDICTS + ("unreviewed",))))
     print("functions with a HARD hit: %d; with only SOFT hits: %d (of %d registered)" % (
         len(per_kind["hard"]), len(per_kind["soft"] - per_kind["hard"]), len(reg)))
+    # the soft hits by review state (docs/SOFT_REVIEWED.tsv): every one is still counted above and listed in the JSON
+    fns = Counter("unreviewed" if "unreviewed" in s else "suspect" if "suspect" in s else "accepted" for s in state.values())
+    tot = lambda v: sum(n for (_, x), n in verdicts.items() if x == v)
+    print("soft hits: %d; reviewed %d (plausible %d, ruled %d, debt %d, suspect %d: a repair queue), unreviewed %d" % (
+        sum(verdicts.values()), sum(verdicts.values()) - tot("unreviewed"), tot("plausible"), tot("ruled"), tot("debt"),
+        tot("suspect"), tot("unreviewed")))
+    print("functions with a soft hit: %d; every hit reviewed and accepted %d, with a suspect hit %d, with an unreviewed hit %d" % (
+        len(state), fns["accepted"], fns["suspect"], fns["unreviewed"]))
+    for key, n, found in stale: print("STALE %s: %s lists %d, found %d" % (SOFT_REVIEWED, " ".join(key), n, found))
+    print("stale review lines: %d" % len(stale))
     for seg, fn, path in stray:
         h = function_hits(srcs[path], fn, snippet=False) or []
         print("UNREGISTERED C %s %s in %s%s" % (seg, fn, path, (": " + "; ".join("%s %s %s" % x for x in h))[:300] if h else ""))
     print("C definitions in src with no registry entry: %d (the rules above never saw them)" % len(stray))
-    if "--strict" in sys.argv and stray: sys.exit(1)
+    if "--strict" in sys.argv and (stray or stale): sys.exit(1)
 
 
 def unregistered_definitions(reg, srcs=None):

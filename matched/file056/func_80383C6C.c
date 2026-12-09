@@ -17,15 +17,13 @@ struct func_80383C6C_Struct {
 
 void func_80383C6C(struct func_80383C6C_Struct *arg0, s32 arg1) {
     s32 spA4;
-    f64 offset;
     f32 temp_fs3;
     f32 temp_fv0;
     s32 var_s0;
 
     spA4 = arg0->unk3C++;
-    offset = 0.05;
     for (var_s0 = 0; var_s0 < 2; var_s0 += 1) {
-        func_80129FB8((f32) (((f64) (func_8012C6B4(0x640) - 0x320) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (func_8012C6B4(0x640) - 0x320) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (func_8012C6B4(0x640) - 0x320) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, func_8012C6B4(0x28) + 0x8E, 0, 0x94, func_8012C6B4(0x28), 0, 0xB4, -4, (f32) (((f64) func_8012C6B4(0x14) / 1000.0) + offset), 5, 0);
+        func_80129FB8((f32) (((f64) (func_8012C6B4(0x640) - 0x320) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (func_8012C6B4(0x640) - 0x320) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (func_8012C6B4(0x640) - 0x320) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, func_8012C6B4(0x28) + 0x8E, 0, 0x94, func_8012C6B4(0x28), 0, 0xB4, -4, (f32) (((f64) func_8012C6B4(0x14) / 1000.0) + 0.05), 5, 0);
     }
     var_s0 = 0;
     if (spA4 == 2) {

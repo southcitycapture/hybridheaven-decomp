@@ -13,7 +13,6 @@ extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
 
 
-typedef struct func_801C7B18_Vec { f32 x, y, z; } func_801C7B18_Vec;
 typedef struct func_801C7B18_Node { u8 pad0[4]; f32 x, y, z; u8 pad10[2]; s16 angle; } func_801C7B18_Node;
 typedef struct func_801C7B18_Mid { u8 pad0[0x2C]; func_801C7B18_Node *node; } func_801C7B18_Mid;
 typedef struct func_801C7B18_Inner { u8 pad0[0x4C]; u8 unk4C; u8 unk4D; u8 pad4E; s8 unk4F; } func_801C7B18_Inner;
@@ -22,9 +21,9 @@ typedef struct func_801C7B18_G {
     func_801C7B18_Inner *inner;
     func_801C7B18_Mid *mid;
     u8 padE4[0x35C - 0xE4];
-    func_801C7B18_Vec v35C;
+    Vec3f v35C;
     u8 pad368[0x380 - 0x368];
-    func_801C7B18_Vec v380;
+    Vec3f v380;
 } func_801C7B18_G;
 
 #define GG ((func_801C7B18_G *)&D_801BBBF0)
@@ -35,8 +34,8 @@ s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern f32 func_800075B4();
 
 s32 func_801C7B18(void) {
-    func_801C7B18_Vec a;
-    func_801C7B18_Vec b;
+    Vec3f a;
+    Vec3f b;
     f32 dx;
     f32 dz;
     f32 y;

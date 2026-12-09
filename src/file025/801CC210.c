@@ -6,12 +6,12 @@ extern s32 func_801BF6C4(s32);
 extern void func_801CC9FC(void);
 extern void func_801CCA44(void);
 extern void func_801CCAB0(void);
-extern void func_801CC278(s32 arg0, s32 arg1);
+extern void obj041Main(s32 arg0, s32 arg1);
 extern s32 D_801DAABC;
 extern s32 D_801DAB14;
 extern s32 D_801DAB18;
 
-void func_801CC210(s32 arg0, s32 arg1) {
+void obj041Init(s32 arg0, s32 arg1) {
     D_801DAABC = 0;
     D_801DAB14 = 0;
     D_801DAB18 = 0;
@@ -19,7 +19,7 @@ void func_801CC210(s32 arg0, s32 arg1) {
     func_801CC9FC();
     func_801CCA44();
     func_801CCAB0();
-    func_800058DC(arg0, (void *)func_801CC278);
+    func_800058DC(arg0, (void *)obj041Main);
 }
 
 
@@ -27,7 +27,7 @@ extern s32 func_801BF968(void);
 extern void func_8013B130(void);
 extern void func_801CC2C8(s32 arg0, s32 arg1);
 
-void func_801CC278(s32 arg0, s32 arg1) {
+void obj041Main(s32 arg0, s32 arg1) {
     D_801DAABC = 1;
     if (func_801BF968() != 0) {
         func_8013B130();
@@ -537,7 +537,7 @@ void func_801CCCC8(s32 arg0, s32 arg1) {
 void func_801CCCD4(s32 arg0, s32 arg1) {
     s32 temp = D_801DAB14;
 
-    func_800058DC(temp, (void *) func_801CC278);
+    func_800058DC(temp, (void *) obj041Main);
 }
 
 

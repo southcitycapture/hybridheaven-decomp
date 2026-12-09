@@ -14,8 +14,8 @@ extern f32 func_8001EAD0(s16);                             /* extern */
 extern f32 func_8001EB64(s16);                             /* extern */
 extern f32 func_8002FC20(f32);
 extern f32 func_801306D0(s32, f32 *);                      /* extern */
-#define func_80130874 func_80130874__decl
-extern f32 func_80130874(s32, f32 *);
+#define mathSinCos mathSinCos__decl
+extern f32 mathSinCos(s32, f32 *);
 extern f64 D_8018D6C0;
 extern s32 D_801309EC(f32, f32);
 #define func_801303D8 func_801303D8__decl
@@ -28,7 +28,7 @@ extern f32 func_80032720(f32);
 extern s32 func_80130F74(f32 *);
 #define func_80131074 func_80131074__decl
 extern s32 func_80131074(f32 *, f32 *, f32 *);
-extern void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2);
+extern void mathRotAltEuler(u16 *arg0, u16 *arg1, u16 *arg2);
 
 
 
@@ -210,14 +210,14 @@ f32 func_801307E4(u16 angle) {
     return D_801763A4[0x800 - angle];
 }
 
-#undef func_80130874
+#undef mathSinCos
 
 
 /* GGA: mathSinCos (D_801763A0 = GGA gMathSinTable: (sin, cos) pairs over a quarter turn) */
 
 
 /* GGA: mathSinCos (D_801763A0 = GGA gMathSinTable: (sin, cos) pairs over a quarter turn) */
-f32 func_80130874(u16 angle, f32 *c) {
+f32 mathSinCos(u16 angle, f32 *c) {
     angle = (angle & 0x3FF) * 2;
     if (angle < 0x200) { angle++; *c = D_801763A0[angle]; angle--; return D_801763A0[angle]; }
     if (angle < 0x400) { angle = 0x401 - angle; *c = -D_801763A0[angle]; angle--; return D_801763A0[angle]; }
@@ -227,28 +227,28 @@ f32 func_80130874(u16 angle, f32 *c) {
     angle--;
     return -D_801763A0[angle];
 }
-#define func_80130874 func_80130874__decl
+#define mathSinCos mathSinCos__decl
 
 
 
-#undef func_80130874
-#define func_80130874 func_80130874__func_8013099C
+#undef mathSinCos
+#define mathSinCos mathSinCos__func_8013099C
 
-f32 func_80130874(u16 angle, f32 *c);
+f32 mathSinCos(u16 angle, f32 *c);
 
 f32 func_8013099C(u16 arg0) {
     f32 sin;
     f32 cos;
 
     arg0 &= 0x3FF;
-    sin = func_80130874(arg0, &cos);
+    sin = mathSinCos(arg0, &cos);
     if (cos == 0.0f) {
         return 0.0f;
     }
     return sin / cos;
 }
-#undef func_80130874
-#define func_80130874 func_80130874__decl
+#undef mathSinCos
+#define mathSinCos mathSinCos__decl
 
 #undef func_801303D8
 #define func_801303D8 func_801303D8__func_801309EC

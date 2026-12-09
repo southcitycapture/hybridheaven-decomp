@@ -24,7 +24,7 @@ struct func_8000A780_Dst {
 
 typedef struct func_8000A828_StructCmd { u32 unk0, unk4; } func_8000A828_StructCmd;
 extern func_8000A828_StructCmd *D_8008D5BC;
-extern s32 func_80001060(struct func_8000A780_Dst *arg0);
+extern s32 mainIsHiRes(struct func_8000A780_Dst *arg0);
 
 #define BEGIN { func_8000A828_StructCmd *p = D_8008D5BC++;
 #define END }
@@ -42,7 +42,7 @@ void func_8000A828(struct func_8000A780_Dst *arg0) {
     BEGIN p->unk0 = 0xD9D0F9FA; p->unk4 = 0; END
     BEGIN p->unk0 = 0xFCFFFFFF; p->unk4 = 0xFFFDF6FB; END
     BEGIN p->unk0 = 0xE200001C; p->unk4 = 0x504240; END
-    if (func_80001060(arg0) == 0) {
+    if (mainIsHiRes(arg0) == 0) {
 
         if (arg0->unk2C->unk7 != 0) {
             SYNC();

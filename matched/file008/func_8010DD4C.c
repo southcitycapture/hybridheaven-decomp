@@ -9,9 +9,6 @@ typedef struct func_8010DD4C_StructObj {
     f32 *data;
 } func_8010DD4C_StructObj;
 
-typedef struct func_8010DD4C_Vec {
-    f32 x, y, z;
-} func_8010DD4C_Vec;
 
 typedef struct func_8010DD4C_StructState {
     u8 pad0[0x32];
@@ -25,7 +22,7 @@ typedef struct func_8010DD4C_StructState {
     u8 padE4[4];
     func_8010DD4C_StructObj *camera;            /* 0xE8 */
     u8 padEC[0xAC];
-    func_8010DD4C_Vec pos;                                 /* 0x198 */
+    Vec3f pos;                                 /* 0x198 */
     u8 pad1A4[0xA8];
     func_8010DD4C_StructObj *controller;        /* 0x24C */
     u8 pad250[0x48];
@@ -47,11 +44,11 @@ typedef struct func_8010DD4C_StructState {
     u8 pad318[2];
     s16 rot[3];                                 /* 0x31A */
     u8 pad320[0x60];
-    func_8010DD4C_Vec hit;                                 /* 0x380 */
+    Vec3f hit;                                 /* 0x380 */
     u8 pad38C[0x1A];
     u8 target;                                  /* 0x3A6 */
     u8 pad3A7;
-    func_8010DD4C_Vec tpos;                                /* 0x3A8 */
+    Vec3f tpos;                                /* 0x3A8 */
 } func_8010DD4C_StructState;
 
 extern func_8010DD4C_StructState D_801BBBF0;
@@ -74,7 +71,7 @@ extern f32 func_8001EB64(s16);
 extern f32 func_8001EAD0(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern void func_8011A0F0(void *);
-extern void func_800057DC(void *, void *);
+extern void gobjReplace(void *, void *);
 
 #define S D_801BBBF0
 #define CAMNAME(v) ((v) == -1 ? 1 : (v) == 0 ? 2 : (v) == 1 ? 3 : (v) == 2 ? 4 : (v) == 3 ? 5 : \
@@ -202,15 +199,15 @@ void func_8010DD4C(s32 arg0, s32 arg1)
         S.controller->callback = func_8010E668;
         S.requested = 0;
         break;
-    case 0: func_800057DC(S.controller, D_80163750); break;
-    case 1: func_800057DC(S.controller, D_801637D4); break;
-    case 2: func_800057DC(S.controller, D_801638A0); break;
-    case 3: func_800057DC(S.controller, D_80163990); break;
-    case 4: func_800057DC(S.controller, D_80163A24); break;
-    case 5: func_800057DC(S.controller, D_80163AD0); break;
-    case 6: func_800057DC(S.controller, D_80163B40); break;
-    case 7: func_800057DC(S.controller, D_80163BB0); break;
-    case 8: func_800057DC(S.controller, D_80163C2C); break;
+    case 0: gobjReplace(S.controller, D_80163750); break;
+    case 1: gobjReplace(S.controller, D_801637D4); break;
+    case 2: gobjReplace(S.controller, D_801638A0); break;
+    case 3: gobjReplace(S.controller, D_80163990); break;
+    case 4: gobjReplace(S.controller, D_80163A24); break;
+    case 5: gobjReplace(S.controller, D_80163AD0); break;
+    case 6: gobjReplace(S.controller, D_80163B40); break;
+    case 7: gobjReplace(S.controller, D_80163BB0); break;
+    case 8: gobjReplace(S.controller, D_80163C2C); break;
     default:
         (void)D_80163740;
         break;

@@ -4,7 +4,7 @@
 extern s32 func_8012CE9C();
 extern s32 func_80010550(s32, void *);
 extern void func_80242B00();
-extern func_80242A3C_StructVec D_80245DE0;
+extern Vec3f D_80245DE0;
 
 extern void func_800058DC();
 void func_80242A3C(func_80242958_Struct0 *arg0, s32 arg1) {

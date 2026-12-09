@@ -1,8 +1,5 @@
 #include "common.h"
 extern f32 func_8001EAD0(s16);
-typedef struct func_801DE6F4_StructVec {
-    f32 x, y, z;
-} func_801DE6F4_StructVec;
 
 typedef struct func_801DC9C4_StructPos {
     u8 pad[0x30];
@@ -17,7 +14,7 @@ extern s32 func_8001EF38(f32, f32);
 extern void func_800207D0(u16, s32, s32);
 extern f32 func_8002FC20(f32);
 
-void func_801DC9C4(func_801DE6F4_StructVec pos, u16 arg3, f32 arg4) {
+void func_801DC9C4(Vec3f pos, u16 arg3, f32 arg4) {
     u8 pan;
     s16 angle;
     f32 d;

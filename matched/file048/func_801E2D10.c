@@ -65,8 +65,6 @@ extern f32 D_801EA524;
 #define S(n) T->e[n]->unk30
 
 s32 func_801E2D10(s32 arg0, f32 arg1) {
-#define i arg0
-#define f1 arg1
     f32 f2;
 
     func_80005E44(D_8038D8CC, D_801E9D68);
@@ -75,17 +73,17 @@ s32 func_801E2D10(s32 arg0, f32 arg1) {
     func_80005E44(D_8038D8CC, D_801E9D68);
     func_80005E44(D_8038D8CC, D_801E9D68);
     func_80005E44(D_8038D8CC, D_8038D89C);
-    for (i = 0; i < 3; i++) {
+    for (arg0 = 0; arg0 < 3; arg0++) {
         func_80005E44(D_8038D8CC, D_801E9D78);
     }
     func_80005E44(D_8038D8CC, D_8038D89C);
     func_80005E44(D_8038D8CC, D_801E9D68);
     func_80005E44(D_8038D8CC, D_801E9D78);
     func_80005E44(D_8038D8CC, D_8038D89C);
-    for (i = 0; i < 5; i++) {
+    for (arg0 = 0; arg0 < 5; arg0++) {
         func_80005E44(D_8038D8CC, D_801E9D68);
     }
-    for (i = 0; i < 4; i++) {
+    for (arg0 = 0; arg0 < 4; arg0++) {
         func_80005E44(D_8038D8CC, D_8038D89C);
     }
     func_80005E44(D_8038D8CC, D_8038D89C);
@@ -331,24 +329,24 @@ s32 func_801E2D10(s32 arg0, f32 arg1) {
     S(5)->unk18 = 1.0f;
     S(5)->unk1C = 1.0f;
     S(5)->unk20 = 1.0f;
-    for (i = 0; i < 3; i++) {
-        S(i + 6)->unk4 = 0.0f;
-        S(i + 6)->unk8 = 0.0f;
-        S(i + 6)->unkC = 0.0f;
-        S(i + 6)->unk12 = 0;
-        S(i + 6)->unk18 = 1.0f;
-        S(i + 6)->unk1C = 1.0f;
-        S(i + 6)->unk20 = 1.0f;
+    for (arg0 = 0; arg0 < 3; arg0++) {
+        S(arg0 + 6)->unk4 = 0.0f;
+        S(arg0 + 6)->unk8 = 0.0f;
+        S(arg0 + 6)->unkC = 0.0f;
+        S(arg0 + 6)->unk12 = 0;
+        S(arg0 + 6)->unk18 = 1.0f;
+        S(arg0 + 6)->unk1C = 1.0f;
+        S(arg0 + 6)->unk20 = 1.0f;
     }
-    f1 = 0.400000006f;
+    arg1 = 0.400000006f;
     f2 = 0.00999999978f;
     S(9)->unk4 = 0.0f;
     S(9)->unk8 = 0.0f;
     S(9)->unkC = 0.0f;
     S(9)->unk12 = 0;
-    S(9)->unk18 = f1;
-    S(9)->unk1C = f1;
-    S(9)->unk20 = f1;
+    S(9)->unk18 = arg1;
+    S(9)->unk1C = arg1;
+    S(9)->unk20 = arg1;
     S(10)->unk4 = 0.0f;
     S(10)->unk8 = -20.0f;
     S(10)->unkC = 0.0f;
@@ -370,14 +368,14 @@ s32 func_801E2D10(s32 arg0, f32 arg1) {
     S(12)->unk18 = 1.0f;
     S(12)->unk1C = 1.0f;
     S(12)->unk20 = 1.0f;
-    for (i = 0; i < 5; i++) {
-        S(i + 13)->unk4 = 0.0f;
-        S(i + 13)->unk8 = 0.0f;
-        S(i + 13)->unkC = 0.0f;
-        S(i + 13)->unk12 = 0;
-        S(i + 13)->unk18 = 1.0f;
-        S(i + 13)->unk1C = 1.0f;
-        S(i + 13)->unk20 = 1.0f;
+    for (arg0 = 0; arg0 < 5; arg0++) {
+        S(arg0 + 13)->unk4 = 0.0f;
+        S(arg0 + 13)->unk8 = 0.0f;
+        S(arg0 + 13)->unkC = 0.0f;
+        S(arg0 + 13)->unk12 = 0;
+        S(arg0 + 13)->unk18 = 1.0f;
+        S(arg0 + 13)->unk1C = 1.0f;
+        S(arg0 + 13)->unk20 = 1.0f;
     }
     S(18)->unk4 = 0.0f;
     S(18)->unk8 = 0.0f;
@@ -386,14 +384,14 @@ s32 func_801E2D10(s32 arg0, f32 arg1) {
     S(18)->unk18 = 1.0f;
     S(18)->unk1C = 1.0f;
     S(18)->unk20 = 1.0f;
-    for (i = 0; i < 4; i++) {
-        S(i + 19)->unk4 = 0.0f;
-        S(i + 19)->unk8 = 0.0f;
-        S(i + 19)->unkC = 0.0f;
-        S(i + 19)->unk12 = 0;
-        S(i + 19)->unk18 = 1.0f;
-        S(i + 19)->unk1C = 1.0f;
-        S(i + 19)->unk20 = 1.0f;
+    for (arg0 = 0; arg0 < 4; arg0++) {
+        S(arg0 + 19)->unk4 = 0.0f;
+        S(arg0 + 19)->unk8 = 0.0f;
+        S(arg0 + 19)->unkC = 0.0f;
+        S(arg0 + 19)->unk12 = 0;
+        S(arg0 + 19)->unk18 = 1.0f;
+        S(arg0 + 19)->unk1C = 1.0f;
+        S(arg0 + 19)->unk20 = 1.0f;
     }
     return 2;
 }

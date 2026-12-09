@@ -17,7 +17,7 @@ typedef struct func_8012C784_StructE {
 } func_8012C784_StructE;
 extern func_8012C784_StructE *D_80171CF0[];
 extern int func_80005204(unsigned short);
-extern void func_80017064(u16, u8 *, u8 *, u8 *);
+extern void resFindFile(u16, u8 *, u8 *, u8 *);
 typedef struct func_8012D064_Elem {
     s32 unk0;
     u8 unk4;
@@ -131,11 +131,11 @@ block:
                     sp2C = ((func_8012D064_Elem **)t->unk4)[*a3 - 1][*a1].unk0;
                     if ((sp2C & 0x0F000000) == 0x0D000000) {
                         sp2A = t->unk0[1];
-                        func_80017064(sp2A, a1, (u8 *)idx, a3);
+                        resFindFile(sp2A, a1, (u8 *)idx, a3);
                         *state.out = (func_80005204(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
                     } else {
                         sp2A = t->unk0[0];
-                        func_80017064(sp2A, a1, (u8 *)idx, a3);
+                        resFindFile(sp2A, a1, (u8 *)idx, a3);
                         *state.out = (func_80005204(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
                     }
                 }

@@ -44,7 +44,7 @@ extern f64 D_801FC000;
 extern u8 D_801DABE8[];
 extern u8 D_801DAC10[];
 extern func_801E5848_Struct4 D_80171CF0;
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 extern s32 func_801302CC(void);
 extern u32 func_8000522C(s32, s32);
 
@@ -91,7 +91,7 @@ s32 func_801E5848(s32 arg0, s32 arg1) {
     }
     flag = func_801302CC();
     id = *D_80171CF0.unk290->unk0;
-    t = func_80001060();
+    t = mainIsHiRes();
     ox = -105;
     ox2 = -105;
     oy = 75;
@@ -113,7 +113,7 @@ s32 func_801E5848(s32 arg0, s32 arg1) {
     { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xFCFFFFFF; _g->w1 = 0xFFFCF279; }
     { { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xFD100000; _g->w1 = func_8000522C(id, tex[0]); } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF5100000; _g->w1 = 0x07080200; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xE6000000; _g->w1 = 0; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF3000000; _g->w1 = 0x0707F200; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xE7000000; _g->w1 = 0; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF5100800; _g->w1 = 0x00080200; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF2000000; _g->w1 = 0x0003C01C; } }
     if (flag == 0) {
-        t = func_80001060();
+        t = mainIsHiRes();
         if (t) {
             w = 0x100;
         } else {
@@ -138,9 +138,7 @@ s32 func_801E5848(s32 arg0, s32 arg1) {
     if (flag == 0) {
         i = 0;
         d = func_80034C24(func_801C0B2C());
-        do {
-            k = 1000000.0;
-        } while (0);
+        k = 1000000.0;
         if ((s32)(d / k + 5.0) > 0) {
             fx = (f32)x;
             fy = (f32)y + (f32)oy3 * sc;

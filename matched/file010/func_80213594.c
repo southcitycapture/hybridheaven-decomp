@@ -124,7 +124,7 @@ typedef struct {
 } func_80213594_StructPlayer;
 extern f32 func_80130038(f32, f32, f32);
 extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
-extern void func_8002096C(s32, s32, s16);
+extern void sndSetParam(s32, s32, s16);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);
 extern f32 D_801BBF44[];
@@ -476,7 +476,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
     if (fs0 > 768.0f) {
         fs0 = 768.0f;
     }
-    func_8002096C(0x581, 0, (s16) (s32) fs0);
+    sndSetParam(0x581, 0, (s16) (s32) fs0);
     arg1->unk0->unk30->unk4 = arg0->unk94;
     arg1->unk0->unk30->unk8 = arg0->unk98;
     arg1->unk0->unk30->unkC = arg0->unk9C;

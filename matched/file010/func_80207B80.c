@@ -75,7 +75,7 @@ void func_80207B80(func_80207B80_Struct *arg0, func_80207B80_StructO *arg1)
   func_80005E44(arg0, &sp28);
   func_80006214(arg0);
   func_8012C89C(arg0, 0, 0xD8, 1);
- do { arg1->unk0->unk30->unk24 = (s32) arg1->unk0->unk30->unk24 | 0x400; arg1->unk0->unk30->unk30 = ((u32) D_8017AF90) | 0x40000000; arg1->unk0->unk30->unk4 = arg0->unk94; arg1->unk0->unk30->unk8 = arg0->unk98; arg1->unk0->unk30->unkC = arg0->unk9C; arg1->unk0->unk30->unk10 = 0; arg1->unk0->unk30->unk12 = arg0->unkA2; arg1->unk0->unk30->unk14 = 0; arg1->unk0->unk30->unk18 = 0.01f; arg1->unk0->unk30->unk1C = 0.01f; arg1->unk0->unk30->unk20 = 0.01f; arg1->unk0->unk30->unk4C = D_801BBBF0[0xF32]; arg1->unk0->unk30->unk4D = D_801BBBF0[0xF33]; arg1->unk0->unk30->unk4E = D_801BBBF0[0xF34]; arg1->unk0->unk30->unk4F = D_801BBBF0[0xF35]; func_8012C89C(arg0, 1, 0xD8, 0); arg1->unk4->unk30->unk24 |= 0x400; arg1->unk4->unk30->unk30 = ((u32) D_8017AF90) | 0x40000000; arg1->unk4->unk30->unk4 = arg0->unk94;
+ arg1->unk0->unk30->unk24 = (s32) arg1->unk0->unk30->unk24 | 0x400; arg1->unk0->unk30->unk30 = ((u32) D_8017AF90) | 0x40000000; arg1->unk0->unk30->unk4 = arg0->unk94; arg1->unk0->unk30->unk8 = arg0->unk98; arg1->unk0->unk30->unkC = arg0->unk9C; arg1->unk0->unk30->unk10 = 0; arg1->unk0->unk30->unk12 = arg0->unkA2; arg1->unk0->unk30->unk14 = 0; arg1->unk0->unk30->unk18 = 0.01f; arg1->unk0->unk30->unk1C = 0.01f; arg1->unk0->unk30->unk20 = 0.01f; arg1->unk0->unk30->unk4C = D_801BBBF0[0xF32]; arg1->unk0->unk30->unk4D = D_801BBBF0[0xF33]; arg1->unk0->unk30->unk4E = D_801BBBF0[0xF34]; arg1->unk0->unk30->unk4F = D_801BBBF0[0xF35]; func_8012C89C(arg0, 1, 0xD8, 0); arg1->unk4->unk30->unk24 |= 0x400; arg1->unk4->unk30->unk30 = ((u32) D_8017AF90) | 0x40000000; arg1->unk4->unk30->unk4 = arg0->unk94;
   arg1->unk4->unk30->unk8 = arg0->unk98 + 6.0f;
   arg1->unk4->unk30->unkC = arg0->unk9C;
   arg1->unk4->unk30->unk10 = 0;
@@ -88,7 +88,6 @@ void func_80207B80(func_80207B80_Struct *arg0, func_80207B80_StructO *arg1)
   arg1->unk4->unk30->unk4D = D_801BBBF0[0xF33];
   arg1->unk4->unk30->unk4E = D_801BBBF0[0xF34];
   arg1->unk4->unk30->unk4F = D_801BBBF0[0xF35];
- } while (0);
   arg0->unk2C |= 0x800;
   arg0->unk74 = func_8012C97C(0xD8, 2);
   arg0->unk84 = 0;

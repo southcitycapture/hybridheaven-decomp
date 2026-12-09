@@ -1,9 +1,6 @@
 #include "common.h"
 extern s32 func_80010550(s32, void *);
-typedef struct func_80242A3C_StructVec {
-    f32 x, y, z;
-} func_80242A3C_StructVec;
-extern s32 func_8012CE9C(s32, void *, func_80242A3C_StructVec, s32);
+extern s32 func_8012CE9C(s32, void *, Vec3f, s32);
 
 
 typedef struct func_80242C58_Struct0 {
@@ -18,7 +15,7 @@ typedef struct func_80242C58_StructGlobal {
 extern s32 func_801268CC(u16);
 extern s32 func_801270C0(void *);
 extern func_80242C58_StructGlobal D_801BBBF0;
-extern func_80242A3C_StructVec D_80245E04;
+extern Vec3f D_80245E04;
 
 void func_80242C58(func_80242C58_Struct0 *arg0, s32 arg1) {
     void *temp_a1;

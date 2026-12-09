@@ -24,14 +24,12 @@ extern s32 func_80006214(void *);
 void func_801C2DB8(s32 arg0, func_801C2DB8_O **A) {
     func_801C2DB8_V spE8;
     func_801C2DB8_Tab sp5C;
-    f32 k;
     u8 i;
 
     spE8 = D_80164F40;
     sp5C = D_801CCA48;
     if (func_80126A0C(arg0, 0x74, 0) != 0) {
         i = 0;
-        k = (0.009999999776482582f);
         do {
             func_80005E44((void *)arg0, &spE8);
             func_80006214((void *)arg0);
@@ -44,7 +42,7 @@ void func_801C2DB8(s32 arg0, func_801C2DB8_O **A) {
             A[i]->unk30->unkC = sp5C.r[i].f[2];
             A[i]->unk30->unk18 = sp5C.r[i].f[3];
             A[i]->unk30->unk1C = sp5C.r[i].f[4];
-            A[i]->unk30->unk20 = k;
+            A[i]->unk30->unk20 = 0.009999999776482582f;
             A[i]->unk30->unk12 = 0x800;
             func_801451C0(A[i], 3);
             i++;

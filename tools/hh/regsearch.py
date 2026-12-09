@@ -26,6 +26,7 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import debug_strings as D
 import regsweep as S
+import symnames      # given names count as their address names did (docs/NAMING.md)
 
 HH = S.HH
 TYPES = {'s32': (-2**31, 2**31 - 1), 'u32': (0, 2**32 - 1),
@@ -116,7 +117,7 @@ def variants(text, func, context=''):
     includes = re.findall(r'^\s*#\s*include\s*[<"]([^>"]+)', text + '\n' + context, re.M)
     readable = set(locals_) | set(S.params_of(mask(text), func, a)) | set(TYPES) | {'f32', 'f64', 'NULL'}
     for declaration in re.findall(r'\bextern\s+[^;()]+;', environment):
-        readable.update(re.findall(r'\bD_[0-9A-F]{8}\b', declaration))
+        readable.update(re.findall(r'\b' + symnames.DATA + r'\b', declaration))
     macros = set(re.findall(r'^\s*#\s*define\s+(\w+)', environment, re.M)) - {'NULL'}
     ordinary_memory = not re.search(r'\bvolatile\b', environment) and all(
         h in ('common.h', 'context.h', 'known.h', 'functions.h') for h in includes)
@@ -276,8 +277,8 @@ def variants(text, func, context=''):
     # Named external objects cannot alias each other in C. Restrict reordering
     # stores to explicitly nonvolatile declarations, with pure scalar indices
     # and RHSs; pointer-based stores and memory reads are never guessed disjoint.
-    globals_ = set(re.findall(r'(?m)^extern\s+(?![^;]*\bvolatile\b)[^;()]*\b(D_[0-9A-F]{8})\s*(?:\[[^;]*\])?\s*;', mask(text)))
-    store = re.compile(r'^(\s*)(D_[0-9A-F]{8})(\[([^\]]+)\])?\s*=\s*([^;{}]+);\s*$')
+    globals_ = set(re.findall(r'(?m)^extern\s+(?![^;]*\bvolatile\b)[^;()]*\b(' + symnames.DATA + r')\s*(?:\[[^;]*\])?\s*;', mask(text)))
+    store = re.compile(r'^(\s*)(' + symnames.DATA + r')(\[([^\]]+)\])?\s*=\s*([^;{}]+);\s*$')
     for k in range(after, len(clean) - 1):
         x, y = store.fullmatch(clean[k]), store.fullmatch(clean[k + 1])
         if x and y and statement_boundary(k) and x[1] == y[1] and x[2] != y[2] and {x[2], y[2]} <= globals_:

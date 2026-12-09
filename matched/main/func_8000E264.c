@@ -51,8 +51,8 @@ s32 func_8000E264(func_8000E264_StructA *arg0, func_8000E264_StructC *arg1, s32 
             fa1 = 0.0f;
             a2 = (s32)fv1;
         }
-        v0 = (f32 *)(a2 * 12 + (u8 *)a1) + 1;
-        a0 = (f32 *)(a2 * 12 + (u8 *)a1) + 4;
+        v0 = &a1[a2 * 3 + 1];
+        a0 = &a1[a2 * 3 + 4];
     } else {
         fa1 = 0.0f; v0 = a1 + 1; a0 = v0;
     }

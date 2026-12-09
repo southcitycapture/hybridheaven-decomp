@@ -11,39 +11,39 @@ struct func_802488E8_StructBBBF0 {
 };
 extern struct func_802488E8_StructBBBF0 D_801BBBF0;
 extern s32 D_8024F518;
-typedef struct func_80247B6C_StructData {
+typedef struct obj096Main_StructData {
     u8 pad[4];
     f32 unk4, unk8, unkC;
     u8 pad10[0x20];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
-} func_80247B6C_StructData;
-typedef struct func_80247B6C_StructEnt {
+} obj096Main_StructData;
+typedef struct obj096Main_StructEnt {
     u8 pad[0x2C];
-    func_80247B6C_StructData *unk2C;
-} func_80247B6C_StructEnt;
-typedef struct func_80247B6C_StructAnim {
+    obj096Main_StructData *unk2C;
+} obj096Main_StructEnt;
+typedef struct obj096Main_StructAnim {
     u8 pad[0x1C];
     s32 unk1C;
-} func_80247B6C_StructAnim;
-typedef struct func_80247B6C_StructGfx {
+} obj096Main_StructAnim;
+typedef struct obj096Main_StructGfx {
     u8 pad[0x2C];
     s32 unk2C;
     u8 pad30[0x24];
     s32 unk54;
     u8 pad58[4];
-    func_80247B6C_StructAnim *unk5C;
-} func_80247B6C_StructGfx;
-typedef struct func_80247B6C_StructGlobal {
+    obj096Main_StructAnim *unk5C;
+} obj096Main_StructGfx;
+typedef struct obj096Main_StructGlobal {
     u8 pad[0xDC];
-    func_80247B6C_StructGfx *unkDC;
-    func_80247B6C_StructEnt *unkE0;
+    obj096Main_StructGfx *unkDC;
+    obj096Main_StructEnt *unkE0;
     u8 padE4[4];
-    func_80247B6C_StructEnt *unkE8;
+    obj096Main_StructEnt *unkE8;
     u8 padEC[0xA2];
     u16 unk18E;
     s16 unk190;
-} func_80247B6C_StructGlobal;
-#define G (*(func_80247B6C_StructGlobal *)&D_801BBBF0)
+} obj096Main_StructGlobal;
+#define G (*(obj096Main_StructGlobal *)&D_801BBBF0)
 extern void func_800058DC(void *arg0, void *arg1);
 extern s32 func_80010550();
 typedef struct func_80248DE0_StructCBC {
@@ -90,7 +90,7 @@ struct func_80248C04_StrArg {
     u8 *unk5C;
 };
 extern s32 func_801C4908(void *, s32, s32, s32);
-extern s32 func_8012AE54(void *, s32, s32, s32);
+extern s32 func_8012AE54(void *, s32, s32, f32);
 extern s8 D_80249CB0;
 extern func_80248DE0_StructCBC D_80249CC8;
 extern void func_80248970();
@@ -107,7 +107,7 @@ void func_80248C04(struct func_80248C04_StrArg *arg0, s32 arg1) {
     arg0->unk24->unk2C->unk12 = (s16) (arg0->unk24->unk2C->unk12 + G->unkF0C);
     func_801C4908(arg0, G->unk198, G->unk1A0, 0x80);
     arg0->unk24->unk2C->unk12 = (s16) (arg0->unk24->unk2C->unk12 - G->unkF0C);
-    if (func_8012AE54(arg0, G->unk198, G->unk1A0, 0x40400000) == 0) {
+    if (func_8012AE54(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
         arg0->unk48 = 0.0f;
         arg0->unk40 = 0.0f;
         D_80249CB0 = 0;

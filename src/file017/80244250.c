@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-typedef struct func_80244250_StructIn {
+typedef struct obj083Init_StructIn {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -22,20 +22,20 @@ typedef struct func_80244250_StructIn {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80244250_StructIn;
+} obj083Init_StructIn;
 
-typedef struct func_80244250_StructObj {
+typedef struct obj083Init_StructObj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_80244250_StructIn *unk30;
-} func_80244250_StructObj;
+    obj083Init_StructIn *unk30;
+} obj083Init_StructObj;
 
-typedef struct func_80244250_StructA1 {
-    func_80244250_StructObj *o[10];
-} func_80244250_StructA1;
+typedef struct obj083Init_StructA1 {
+    obj083Init_StructObj *o[10];
+} obj083Init_StructA1;
 
-typedef struct func_80244250_StructA0 {
+typedef struct obj083Init_StructA0 {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad30[0xC];
@@ -51,16 +51,16 @@ typedef struct func_80244250_StructA0 {
     u8 pad8A[6];
     u16 unk90;
     u8 unk92;
-} func_80244250_StructA0;
+} obj083Init_StructA0;
 
-typedef struct func_80244250_StructSp {
+typedef struct obj083Init_StructSp {
     s32 a;
     s32 b;
     s32 c;
     s32 d;
-} func_80244250_StructSp;
+} obj083Init_StructSp;
 
-extern func_80244250_StructSp D_80164F40;
+extern obj083Init_StructSp D_80164F40;
 extern u8 D_80258758[];
 extern u8 D_802587F8[];
 extern u8 D_8017AF90[];
@@ -76,10 +76,10 @@ extern s32 func_80133A24();
 struct func_80244D1C_Struct;
 void func_80244D1C(struct func_80244D1C_Struct *arg0, void *arg1);
 
-void func_80244250(func_80244250_StructA0 *arg0, func_80244250_StructA1 *arg1) {
-    func_80244250_StructSp sp40;
+void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
+    obj083Init_StructSp sp40;
     s32 i;
-    func_80244250_StructObj **p;
+    obj083Init_StructObj **p;
     s32 sp34;
     s32 sp30;
     s32 sp2C;
@@ -280,7 +280,6 @@ void func_80244D1C(func_80244D1C_Struct *arg0, void *arg1)
   u8 *temp_v0_4;
   u8 *temp_v0_5;
   func_80244D1C_Struct *new_var;
-  int new_var3;
   temp_v0 = arg0->unk3C;
   temp_v1 = temp_v0 < 2;
   arg0->unk3C = temp_v0 + 1;
@@ -305,10 +304,9 @@ void func_80244D1C(func_80244D1C_Struct *arg0, void *arg1)
     temp_v0_4 = func_801505AC(3);
     temp_v0_4[0x91] = temp_v0_4[0x91] | 0x40;
   }
-  new_var3 = 4;
   if (func_80133A24(0x117) != temp_v0)
   {
-    new_var2 = func_801505AC(new_var3);
+    new_var2 = func_801505AC(4);
     temp_v0_5 = new_var2;
     temp_v0_5[0x91] = temp_v0_5[0x91] | 0x40;
   }

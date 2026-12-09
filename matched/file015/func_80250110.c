@@ -11,7 +11,7 @@ extern void func_800058DC(void *, void *);
 extern func_8024EF6C_Vec D_80254B24;
 extern void func_802501B4();
 
-void func_80250110(func_80250110_Struct *arg0, volatile s32 arg1)
+void func_80250110(func_80250110_Struct *arg0, s32 arg1)
 {
   func_8024EF6C_Vec *g = &D_80254B24;
   s32 new_var;

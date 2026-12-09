@@ -1,11 +1,11 @@
 #include "common.h"
-typedef struct func_80242080_Struct3 {
+typedef struct obj110Init_Struct3 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_80242080_Struct3;
-extern func_80242080_Struct3 D_80164F40;
+} obj110Init_Struct3;
+extern obj110Init_Struct3 D_80164F40;
 extern u8 D_80249A58[];
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
@@ -64,7 +64,7 @@ typedef struct func_802452F4_StructD {
 } func_802452F4_StructD;
 
 void func_802452F4(func_802452F4_StructD *arg0, func_802452F4_StructC **arg1) {
-    func_80242080_Struct3 sp20[2];
+    obj110Init_Struct3 sp20[2];
 
     sp20[1] = D_80164F40;
     sp20[1].unk4 = 0x80000300;

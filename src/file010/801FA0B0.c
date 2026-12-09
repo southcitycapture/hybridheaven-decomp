@@ -55,7 +55,7 @@ extern void func_80145390(s32);
 extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
 extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern void func_801FA0B0(u16, u8);
-extern void func_801FA864(s32 arg0, s32 arg1);
+extern void obj120Main(s32 arg0, s32 arg1);
 extern void func_801FA870(s32 arg0, s32 arg1);
 extern void func_801FAAB8();
 extern void func_801FABC8();
@@ -423,17 +423,17 @@ void func_801FA6B0(struct func_801FA6B0_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_801FA6FC_Local {
+struct obj120Init_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_801FA6FC_Obj {
+struct obj120Init_Obj {
     u8 pad0[0x10];
     s32 unk10;
 };
-struct func_801FA6FC_Inner {
+struct obj120Init_Inner {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -447,30 +447,30 @@ struct func_801FA6FC_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_801FA6FC_Outer {
+struct obj120Init_Outer {
     u8 pad0[0x30];
-    struct func_801FA6FC_Inner *unk30;
+    struct obj120Init_Inner *unk30;
 };
 
-extern struct func_801FA6FC_Local D_80164F40;
+extern struct obj120Init_Local D_80164F40;
 
-#define D_80164F40 D_80164F40__func_801FA6FC
-#define func_801FA6FC_Inner func_801FA6FC_Inner__func_801FA6FC
-#define func_801FA6FC_Local func_801FA6FC_Local__func_801FA6FC
-#define func_801FA6FC_Obj func_801FA6FC_Obj__func_801FA6FC
-#define func_801FA6FC_Outer func_801FA6FC_Outer__func_801FA6FC
+#define D_80164F40 D_80164F40__obj120Init
+#define obj120Init_Inner obj120Init_Inner__obj120Init
+#define obj120Init_Local obj120Init_Local__obj120Init
+#define obj120Init_Obj obj120Init_Obj__obj120Init
+#define obj120Init_Outer obj120Init_Outer__obj120Init
 
-struct func_801FA6FC_Local {
+struct obj120Init_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_801FA6FC_Obj {
+struct obj120Init_Obj {
     u8 pad0[0x10];
     s32 unk10;
 };
-struct func_801FA6FC_Inner {
+struct obj120Init_Inner {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -484,15 +484,15 @@ struct func_801FA6FC_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_801FA6FC_Outer {
+struct obj120Init_Outer {
     u8 pad0[0x30];
-    struct func_801FA6FC_Inner *unk30;
+    struct obj120Init_Inner *unk30;
 };
 
-extern struct func_801FA6FC_Local D_80164F40;
+extern struct obj120Init_Local D_80164F40;
 
-void func_801FA6FC(struct func_801FA6FC_Obj *arg0, struct func_801FA6FC_Outer **arg1) {
-    struct func_801FA6FC_Local sp28;
+void obj120Init(struct obj120Init_Obj *arg0, struct obj120Init_Outer **arg1) {
+    struct obj120Init_Local sp28;
     f32 fv;
     s32 r;
 
@@ -517,17 +517,17 @@ void func_801FA6FC(struct func_801FA6FC_Obj *arg0, struct func_801FA6FC_Outer **
         (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
         (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
         (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
-        func_800058DC((s32) arg0, &func_801FA864);
+        func_800058DC((s32) arg0, &obj120Main);
     }
 }
 #undef D_80164F40
-#undef func_801FA6FC_Inner
-#undef func_801FA6FC_Local
-#undef func_801FA6FC_Obj
-#undef func_801FA6FC_Outer
+#undef obj120Init_Inner
+#undef obj120Init_Local
+#undef obj120Init_Obj
+#undef obj120Init_Outer
 
 
-void func_801FA864(s32 arg0, s32 arg1) {
+void obj120Main(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -645,7 +645,7 @@ struct func_801FAAA4_Struct;
 void func_801FAAA4(struct func_801FAAA4_Struct *arg0, s32 arg1);
 
 void func_801FA8A0(struct func_801FA8A0_Obj *arg0, struct func_801FA8A0_Outer **arg1) {
-    struct func_801FA6FC_Local sp28;
+    struct obj120Init_Local sp28;
 
     sp28 = D_80164F40;
     if (func_80126B14(arg0, func_80126EAC,arg0->unk72, 0x227) != 0) {
@@ -976,7 +976,7 @@ struct func_801FADFC_Struct;
 void func_801FADFC(struct func_801FADFC_Struct *arg0, s32 arg1);
 
 void func_801FAC3C(struct func_801FAC3C_A *arg0, struct func_801FAC3C_A **arg1) {
-    struct func_801FA6FC_Local sp20;
+    struct obj120Init_Local sp20;
 
     sp20 = D_80164F40;
     if (func_80126B14(arg0, func_80126EAC, arg0->unk72, 0x227) != 0) {
@@ -1065,16 +1065,16 @@ void func_801FAE34(s32 arg0, s32 arg1) {
 
 #define D_80164F40 D_80164F40__func_801FAE64
 #define D_802170C4 D_802170C4__func_801FAE64
-#define func_801FA6FC_Local func_801FA6FC_Local__func_801FAE64
+#define obj120Init_Local obj120Init_Local__func_801FAE64
 #define func_801FB100 func_801FB100__func_801FAE64
 #define func_801FB100_Struct func_801FB100_Struct__func_801FAE64
-struct func_801FA6FC_Local {
+struct obj120Init_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_801FA6FC_Local D_80164F40;
+extern struct obj120Init_Local D_80164F40;
 struct func_801FB100_Struct {
     u8 pad[0x3C];
     u16 unk3C;
@@ -1136,7 +1136,7 @@ void func_801FAE64(u8 *arg0, func_801FAE64_Obj **arg1) {
 #undef k
 #undef D_80164F40
 #undef D_802170C4
-#undef func_801FA6FC_Local
+#undef obj120Init_Local
 #undef func_801FB100
 #undef func_801FB100_Struct
 
@@ -1496,7 +1496,7 @@ const u8 D_80218D40[0xC8] =
     "GetNumberOfCounterSwitch() END %d\n\000\000"
     "DecreaseTransportCounter()\n\000"
     "SetTransportCounterSwitchNumber()\n\000";
-/* hh-owned-pool func_801FA6FC 80218E08 80218E0C */
+/* hh-owned-pool obj120Init 80218E08 80218E0C */
 /* hh-owned-pool func_801FA8A0 80218E0C 80218E10 */
 /* hh-owned-pool func_801FAAB8 80218E10 80218E18 */
 /* hh-owned-pool func_801FABC8 80218E18 80218E28 */

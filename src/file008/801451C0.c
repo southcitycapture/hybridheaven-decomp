@@ -492,7 +492,7 @@ typedef struct func_80146208_StructEntry {
 } func_80146208_StructEntry;
 extern func_80146208_StructEntry *D_80171CEC[];
 
-u8 func_80146208(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, volatile u16 arg11) {
+u8 func_80146208(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, u16 arg11) {
     func_80146208_StructData data;
     u8 result;
     func_80146208_StructEntry *entry;
@@ -1400,10 +1400,14 @@ void func_801471DC(struct func_801471DC_Node *arg0) {
 
 
 
-s32 func_80147218(void *arg0) {
+typedef struct func_80147218_Arg0 {
+    u8 pad0[0x24];
+    s32 unk24;
+} func_80147218_Arg0;
+s32 func_80147218(func_80147218_Arg0 *arg0) {
     s32 temp_a1;
 
-    temp_a1 = *(s32 *)((u8 *)arg0 + 0x24);
+    temp_a1 = arg0->unk24;
     if (temp_a1 != 0) {
         func_801471DC(temp_a1);
         return 1;
@@ -1707,7 +1711,6 @@ struct func_8014753C_Arg0 {
 void func_8014753C(struct func_8014753C_Arg0 *arg0, s32 arg1)
 {
   struct func_8014753C_Node *var_a2;
-  int new_var;
   struct func_8014753C_Table *temp_v0;
   s32 *temp_v1;
   u32 var_a3;
@@ -1717,10 +1720,9 @@ void func_8014753C(struct func_8014753C_Arg0 *arg0, s32 arg1)
   var_a3 = 0;
   if (var_a2 != 0)
   {
-    new_var = 0;
     do
     {
-      if (temp_v1[var_a3] >= new_var)
+      if (temp_v1[var_a3] >= 0)
       {
         var_a2->unk2C->unk24 |= 0x100;
         var_a2->unk2C->unk30 = arg1;
@@ -1744,11 +1746,8 @@ s32 func_80147598(void) {
 #define func_8002FC20 func_8002FC20__func_801475C8
 extern f32 func_8002FC20(f32);
 
-typedef struct func_801475C8_Struct {
-    f32 x, y, z;
-} func_801475C8_Struct;
 
-s32 func_801475C8(func_801475C8_Struct *arg0) {
+s32 func_801475C8(Vec3f *arg0) {
     f32 v;
 
     v = arg0->x * arg0->x + arg0->y * arg0->y + arg0->z * arg0->z;
@@ -1770,9 +1769,8 @@ s32 func_801475C8(func_801475C8_Struct *arg0) {
 
 #define func_8002FC20 func_8002FC20__func_801476E0
 
-typedef struct func_801476E0_Struct { f32 x, y, z; } func_801476E0_Struct;
 extern f32 func_8002FC20(f32);
-f32 func_801476E0(func_801476E0_Struct *a, func_801476E0_Struct *b) {
+f32 func_801476E0(Vec3f *a, Vec3f *b) {
     f32 dx = a->x - b->x;
     f32 dy = a->y - b->y;
     f32 dz = a->z - b->z;
@@ -1786,7 +1784,7 @@ f32 func_801476E0(func_801476E0_Struct *a, func_801476E0_Struct *b) {
 
 
 /* GGA: plVecAdd */
-void func_80147734(f32 *arg0, f32 *arg1, f32 *arg2) {
+void plVecAdd(f32 *arg0, f32 *arg1, f32 *arg2) {
     arg2[0] = arg1[0] + arg0[0];
     arg2[1] = arg1[1] + arg0[1];
     arg2[2] = arg1[2] + arg0[2];
@@ -2007,12 +2005,12 @@ s32 func_801479E0(s32 arg0) {
 
 
 void func_80005700(s32 arg0);
-s32 func_800058B8(s32 arg0);
+s32 gobjFind(s32 arg0);
 
 s32 func_80147A6C(void) {
     s32 temp_v0;
 
-    temp_v0 = func_800058B8(1);
+    temp_v0 = gobjFind(1);
     if (temp_v0 != 0) {
         func_80005700(temp_v0);
         return 1;

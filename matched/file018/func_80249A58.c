@@ -60,7 +60,6 @@ extern void func_8024A168();
 extern f32 D_8025C5E8;
 
 void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg1) {
-#define sp38 ((s32)D_80258FE0 | 0x40000000)
     f32 f;
     s32 objectDataAddress;
 
@@ -86,7 +85,7 @@ void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg
     func_8012CF8C(arg0, (s32)arg1[0]->unk30 + 0x40, 0x3D0, 2);
     arg1[0]->unk30->unk3A = 0;
     arg1[0]->unk30->unk24 = 0x300;
-    arg1[0]->unk30->unk30 = sp38;
+    arg1[0]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
     func_800062F8(arg1[0], 0x800005EF);
     arg1[0]->unk30->unk18 = 0.0f;
     arg1[0]->unk30->unk1C = 0.0f;
@@ -110,7 +109,7 @@ void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg
     func_8012CF8C(arg0, (s32)arg1[2]->unk30 + 0x40, 0x3D0, 3);
     arg1[2]->unk30->unk3A = 0;
     arg1[2]->unk30->unk24 = 0x300;
-    arg1[2]->unk30->unk30 = sp38;
+    arg1[2]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
     func_800062F8(arg1[2], 0x800005F0);
     arg1[2]->unk30->unk18 = 0.0f;
     arg1[2]->unk30->unk1C = 0.0f;
@@ -156,7 +155,7 @@ void func_80249A58(func_80249A58_StructArg0 *arg0, func_80249A58_StructObj **arg
     func_8012C89C(arg0, 4, 3, 2);
     func_8012D8C8(arg0, 0x3D0, 9, 0.5f, 2, 4);
     arg1[4]->unk30->unk24 = 0x80300;
-    arg1[4]->unk30->unk30 = sp38;
+    arg1[4]->unk30->unk30 = ((s32)D_80258FE0 | 0x40000000);
     func_800062F8(arg1[4], 0x80000600);
     f = 0.200000003f;
     arg1[4]->unk30->unk18 = f;

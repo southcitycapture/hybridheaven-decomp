@@ -32,17 +32,15 @@ typedef struct func_80241CB4_Glob {
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s32 func_802039B0();
 void func_80241CB4(void) {
-#define g ((func_80241CB4_Glob *) &D_801BBBF0)
 
-    g->unk104C = (s32) (g->unkE8->unk2C->unk30 * 1000.0f);
-    g->unk1050 = (s32) (g->unkE8->unk2C->unk34 * 1000.0f);
-    g->unk1054 = (s32) (g->unkE8->unk2C->unk38 * 1000.0f);
-    g->unk1058 = (s32) (g->unkE8->unk2C->unk3C * 1000.0f);
-    g->unk105C = (s32) (g->unkE8->unk2C->unk40 * 1000.0f);
-    g->unk1060 = (s32) (g->unkE8->unk2C->unk44 * 1000.0f);
+    ((func_80241CB4_Glob *) &D_801BBBF0)->unk104C = (s32) (((func_80241CB4_Glob *) &D_801BBBF0)->unkE8->unk2C->unk30 * 1000.0f);
+    ((func_80241CB4_Glob *) &D_801BBBF0)->unk1050 = (s32) (((func_80241CB4_Glob *) &D_801BBBF0)->unkE8->unk2C->unk34 * 1000.0f);
+    ((func_80241CB4_Glob *) &D_801BBBF0)->unk1054 = (s32) (((func_80241CB4_Glob *) &D_801BBBF0)->unkE8->unk2C->unk38 * 1000.0f);
+    ((func_80241CB4_Glob *) &D_801BBBF0)->unk1058 = (s32) (((func_80241CB4_Glob *) &D_801BBBF0)->unkE8->unk2C->unk3C * 1000.0f);
+    ((func_80241CB4_Glob *) &D_801BBBF0)->unk105C = (s32) (((func_80241CB4_Glob *) &D_801BBBF0)->unkE8->unk2C->unk40 * 1000.0f);
+    ((func_80241CB4_Glob *) &D_801BBBF0)->unk1060 = (s32) (((func_80241CB4_Glob *) &D_801BBBF0)->unkE8->unk2C->unk44 * 1000.0f);
     if (func_802039B0() != 0) {
-        g->unk2 = 2;
+        ((func_80241CB4_Glob *) &D_801BBBF0)->unk2 = 2;
         func_8012FE50(0x10, 0x60, 1, 6, 2);
     }
 }
-#undef g

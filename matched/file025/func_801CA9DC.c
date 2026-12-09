@@ -2,7 +2,7 @@
 extern void func_800058DC(s32 arg0, void (*arg1)(void));
 extern s32 func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
-extern void func_8012CF8C(void *, u8 *, s32, s32);
+extern void func_8012CF8C(void *, s32 *, s32, s32);
 typedef struct func_801CA274_StructD {
     u8 pad[0x30];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
@@ -18,11 +18,20 @@ typedef struct func_801CA9DC_StructB {
     f32 unk4;
     f32 unk8;
     f32 unkC;
-    u8 pad10[8];
+    s16 unk10;
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-    u8 pad24[0x24];
+    s32 unk24;
+    s32 unk28;
+    s16 unk2C;
+    u8 pad2E[0x2];
+    s32 unk30;
+    u8 pad34[0xC];
+    s32 unk40;
+    u8 pad44[0x4];
     u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E, unk4F;
 } func_801CA9DC_StructB;
 typedef struct func_801CA9DC_StructA {
@@ -54,11 +63,11 @@ void func_801CA9DC(func_801CA9DC_StructP *arg0, func_801CA9DC_Struct *arg1)
   func_801CA9DC_StructDisplacement displacement;
   func_80005E44((s32) arg0, D_801DA9B0);
   func_80006214((s32) arg0);
-  *((s32 *) (((u8 *) arg1->unk0->unk30) + 0x30)) = 0;
-  *((s32 *) (((u8 *) arg1->unk0->unk30) + 0x28)) = (s32) D_801D9B60;
+  arg1->unk0->unk30->unk30 = 0;
+  arg1->unk0->unk30->unk28 = (s32) D_801D9B60;
   *((s16 *) arg1->unk0->unk30) = 0;
-  *((s16 *) (((u8 *) arg1->unk0->unk30) + 0x2C)) = 0;
-  func_8012CF8C(arg0, ((u8 *) arg1->unk0->unk30) + 0x40, 0x471, 0);
+  arg1->unk0->unk30->unk2C = 0;
+  func_8012CF8C(arg0, &arg1->unk0->unk30->unk40, 0x471, 0);
   arg1->unk0->unk30->unk4 = arg0->unk90;
   arg1->unk0->unk30->unk8 = arg0->unk94;
   arg1->unk0->unk30->unkC = arg0->unk98;
@@ -68,9 +77,9 @@ void func_801CA9DC(func_801CA9DC_StructP *arg0, func_801CA9DC_Struct *arg1)
   displacement.x = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
   displacement.z = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
   yaw = func_8001EF38(displacement.x, displacement.z);
-  *((s16 *) (((u8 *) arg1->unk0->unk30) + 0x12)) = (yaw + 0x1000) & 0x1FFF;
-  *((s16 *) (((u8 *) arg1->unk0->unk30) + 0x10)) = func_8001EF38((displacement.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34), func_8002FC20((displacement.x * displacement.x) + (displacement.z * displacement.z))) & 0x1FFF;
-  *((s32 *) (((u8 *) arg1->unk0->unk30) + 0x24)) |= 0x300;
+  arg1->unk0->unk30->unk12 = (yaw + 0x1000) & 0x1FFF;
+  arg1->unk0->unk30->unk10 = func_8001EF38((displacement.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34), func_8002FC20((displacement.x * displacement.x) + (displacement.z * displacement.z))) & 0x1FFF;
+  arg1->unk0->unk30->unk24 |= 0x300;
   arg1->unk0->unk30->unk48 = 0xFF;
   arg1->unk0->unk30->unk49 = 0xFF;
   arg1->unk0->unk30->unk4A = 0xFF;

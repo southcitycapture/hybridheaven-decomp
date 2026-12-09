@@ -15,7 +15,7 @@ struct func_801E3A34_Struct0 {
     struct func_801E3A34_Struct1 *unk8;
 };
 
-extern s32 func_801C0DE4(s32, s32, s32);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 extern f64 func_80034C24();
@@ -23,7 +23,7 @@ extern f64 D_801E7248;
 extern struct func_801E3A34_Struct0 *D_8038D8D0;
 
 s32 func_801E3A34(s32 arg0, s32 arg1) {
-    if (func_801C0DE4(3, 2, 0x40200000) != 0) {
+    if (func_801C0DE4(3, 2, 2.5f) != 0) {
         func_801C0EB0(3, 2);
         return 8;
     }

@@ -42,7 +42,7 @@ typedef struct func_803839E8_StructA {
 extern s32 func_80006214(void *);
 extern s32 func_8001F430(s32);
 extern void func_80020744(s32);
-extern void func_80032890(s32, void *);
+extern void osViSetSpecialFeatures(s32, void *);
 extern u8 D_80164F30[];
 void func_80383AD4(s32 arg0, s32 arg1);
 void *func_80383E54(void *arg0, void *arg1);
@@ -56,7 +56,7 @@ void func_803839E8(s32 arg0, func_803839E8_StructA **arg1) {
     (*arg1)->f2C->f28 = (u32)D_8038DDC4 | 0x40000000;
     (*arg1)->f2C->f0 = 0;
     (*arg1)->f28 = 2;
-    func_80032890(6, arg1);
+    osViSetSpecialFeatures(6, arg1);
     func_80020744(1);
     D_8038DBB0 = 0;
     D_8038DBB4 = 0;
@@ -71,7 +71,7 @@ void func_803839E8(s32 arg0, func_803839E8_StructA **arg1) {
 }
 
 
-extern void func_800057DC(s32, void *);
+extern void gobjReplace(s32, void *);
 extern void func_80133AAC(s32);
 extern void func_80383BCC(void);
 extern void func_80383D08(void);
@@ -102,7 +102,7 @@ void func_80383AD4(s32 arg0, s32 arg1) {
     func_80383E54(NULL, D_8038DDC4);
     if (D_8038DBB0 != 0) {
         func_80133AAC(2);
-        func_800057DC(arg0, D_80164E30);
+        gobjReplace(arg0, D_80164E30);
     }
 }
 
@@ -273,7 +273,7 @@ void *func_80383E54(void *arg0, void *arg1)
 #undef func_80383E54_Struct
 
 #define D_8038DBE0 D_8038DBE0__func_80383F34
-#define func_80001060 func_80001060__func_80383F34
+#define mainIsHiRes mainIsHiRes__func_80383F34
 
 
 typedef struct {
@@ -303,7 +303,7 @@ typedef struct func_80383F34_StructSpr {
     u16 s;
     u16 t;
 } func_80383F34_StructSpr;
-extern s32 func_80001060();
+extern s32 mainIsHiRes();
 extern u8 D_8038DBE0[];
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -422,7 +422,7 @@ void func_80383F34(void *arg0, void *arg1, void *arg2, u8 alpha) {
     s32 yh;
     s32 hires;
 
-    hires = func_80001060();
+    hires = mainIsHiRes();
     if (hires != 0) {
         scale = 0x200;
     } else {
@@ -447,7 +447,7 @@ void func_80383F34(void *arg0, void *arg1, void *arg2, u8 alpha) {
     yl = spr->y * 4;
     xh = (spr->x + spr->w) * 4;
     yh = (spr->y + spr->h) * 4;
-    hires = func_80001060();
+    hires = mainIsHiRes();
     if (hires != 0) {
         xl *= 2;
         yl *= 2;
@@ -483,5 +483,5 @@ void func_80383F34(void *arg0, void *arg1, void *arg2, u8 alpha) {
 #undef tex
 #undef spr
 #undef D_8038DBE0
-#undef func_80001060
+#undef mainIsHiRes
 

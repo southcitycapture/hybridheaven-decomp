@@ -454,7 +454,6 @@ struct func_802253B8_Struct {
 };
 
 
-typedef struct func_80223ED4_StructVec { f32 x, y, z; } func_80223ED4_StructVec;
 typedef struct func_80223ED4_StructQ { f32 a, b, c, d; } func_80223ED4_StructQ;
 typedef struct func_80223ED4_StructPos { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; } func_80223ED4_StructPos;
 typedef struct func_80223ED4_StructUnit { u8 pad0[0x2C]; func_80223ED4_StructPos *unk2C; } func_80223ED4_StructUnit;
@@ -480,7 +479,7 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
     u8 *sp80;
     func_80223ED4_StructPos *s0;
     func_80223ED4_StructPos *s1;
-    func_80223ED4_StructVec sp6C;
+    Vec3f sp6C;
     func_80223ED4_StructQ sp5C;
     func_80223ED4_StructQ sp4C;
     f32 sp48;
@@ -512,7 +511,7 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
     } else {
         s0 = ((func_80223ED4_StructG *)&D_801BBBF0)->unkE0->unk2C;
     }
-    sp6C = *(func_80223ED4_StructVec *)(a1 + 0xA4);
+    sp6C = *(Vec3f *)(a1 + 0xA4);
     t = a2[0x392];
     if (t == 6) {
         return;
@@ -1917,11 +1916,6 @@ void func_802266CC(s32 arg0, u16 arg1) {
 #undef func_802264D0
 
 
-typedef struct func_80226710_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80226710_StructVec;
 
 typedef struct func_80226710_StructC {
     u8 pad0[0x4];
@@ -1940,11 +1934,11 @@ typedef struct func_80226710_StructA {
     func_80226710_StructB *unk24;
 } func_80226710_StructA;
 
-extern void func_801DC9C4(func_80226710_StructVec v, u16 w, f32 f);
+extern void func_801DC9C4(Vec3f v, u16 w, f32 f);
 
 void func_80226710(func_80226710_StructA *arg0, u16 arg1, f32 arg2) {
     func_80226710_StructC *temp_v0;
-    func_80226710_StructVec sp20;
+    Vec3f sp20;
 
     temp_v0 = arg0->unk24->unk2C;
     sp20.x = temp_v0->x;

@@ -41,10 +41,10 @@ void func_80115620(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_8011AA54(s32 arg0, void (*arg1)(void));
+extern void frmMove(s32 arg0, void (*arg1)(void));
 
 void func_8011570C(s32 arg0, s32 arg1) {
-    func_8011AA54(arg0, func_80115734);
+    frmMove(arg0, func_80115734);
 }
 
 
@@ -226,7 +226,7 @@ void func_80115B50(s32 arg0, s32 arg1) {
 
 
 void func_80115C3C(s32 arg0, s32 arg1) {
-    func_8011AA54(arg0, func_80115C64);
+    frmMove(arg0, func_80115C64);
 }
 
 /* Readonly diagnostics, formerly D_801884E0.s. */

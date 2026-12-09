@@ -77,7 +77,7 @@ class LayoutTests(unittest.TestCase):
 
     def test_batched_relocations_retain_scalar_hi_lo_addends(self):
         text = Path('src/file025/801CC210.c').read_text()
-        names = ['func_801CC210', 'func_801CCAB0']
+        names = ['obj041Init', 'func_801CCAB0']
         with tempfile.TemporaryDirectory(dir='build') as td:
             obj, err = F.S.compile_file(text, td)
             self.assertIsNotNone(obj, err)

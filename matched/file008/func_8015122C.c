@@ -11,7 +11,7 @@ typedef struct func_8015122C_Struct {
     func_8015122C_V v;
 } func_8015122C_Struct;
 
-s32 func_8015122C(func_8015122C_Struct *arg0, func_8015122C_V *volatile arg1, u16 arg2) {
+s32 func_8015122C(func_8015122C_Struct *arg0, func_8015122C_V *arg1, u16 arg2) {
     if (func_801517CC(arg0) != 0) {
         arg0->unk91 = 3;
         arg0->v = *arg1;

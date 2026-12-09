@@ -28,7 +28,7 @@ extern s32 func_801CF3BC(void);
 extern void func_801CF450(s32 arg0);
 typedef struct func_801E65C4_S4 { u8 pad[0x12]; s16 unk12; } func_801E65C4_S4;
 
-extern s32 func_801C0DE4();
+extern s32 func_801C0DE4(s32, s32, f32);
 extern f64 D_801E9690;
 extern f32 D_801E9698;
 extern f32 D_801E969C;
@@ -53,7 +53,7 @@ c1:
     }
     goto end;
 c2:
-    if (func_801C0DE4(4, 1, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 1, 2.0f) != 0) {
         func_801C0EB0(4, 1);
         D_801E8DF8 = 3;
         return 0xF;

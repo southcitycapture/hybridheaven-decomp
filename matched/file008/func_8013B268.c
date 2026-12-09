@@ -4,7 +4,7 @@ struct func_8013B19C_Struct {
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct D_8017D460[];
+extern struct func_8013B19C_Struct gSkeletonSetups[];
 extern u8 D_801BBBF0[];
 extern u8 D_801BD980[];
 extern u8 D_801BEB00[];
@@ -212,7 +212,7 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
     func_8013B268_Obj *obj;
     u8 source, index;
     s16 missing = 0xFF;
-#define entry ((func_8013B268_Entry *)&D_8017D460[source])
+#define entry ((func_8013B268_Entry *)&gSkeletonSetups[source])
 
     index = func_8013B158();
     source = temp = func_8013B19C(arg1);

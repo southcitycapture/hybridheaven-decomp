@@ -75,7 +75,7 @@ class WallTests(unittest.TestCase):
         self.assertEqual(counts['blocks'], 3)
 
     def test_unmigrated_overlay_table_and_real_register_case(self):
-        off, size, vram, asm = W.T.find_func('func_80247B6C', seg='file016')
+        off, size, vram, asm = W.T.find_func('obj096Main', seg='file016')
         targets = W.target_table_targets(Path(asm).read_text(), off, size, vram)
         self.assertEqual(len(targets), 13)
         row = dict(func='func_8038B7E0', seg='file099', size=1348)

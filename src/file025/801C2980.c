@@ -274,13 +274,11 @@ void func_801C2E9C(struct func_801C2E9C_Struct2 *arg0, struct func_801C2E9C_Stru
 {
   u16 *temp_t8;
   s32 temp_t9;
-  int new_var;
   s32 temp_t0;
   func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, 0xAA, 0);
   temp_t8 = &arg0->unk9C;
   temp_t9 = (((((((((((*temp_t8) + 1) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & (0xFFFFFFFFu & 0xFFFFFFFFFFFFFFFFu)) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu;
-  new_var = 0xFFFF;
-  temp_t0 = temp_t9 & new_var;
+  temp_t0 = temp_t9 & 0xFFFF;
   *((temp_t8)) = temp_t9;
   if (temp_t0 >= 4)
   {
@@ -315,7 +313,7 @@ s32 func_801C2F4C(void) {
 
 
 extern f64 func_80034C24();
-extern s32 func_801C0DE4();
+extern s32 func_801C0DE4(s32, s32, f32);
 u64 func_801C0F18(s32, s32);
 extern f32 D_801DA284;
 
@@ -325,7 +323,7 @@ s32 func_801C2F60(f32 *arg0) {
     temp_ret = func_801C0F18(3, 0x1F40);
     D_801DA284 = (f32) (func_80034C24(temp_ret) / 1000000.0);
     *arg0 = (-40.2000008f) * D_801DA284 * D_801DA284;
-    return func_801C0DE4(3, 0x1F40, 0x40A00000);
+    return func_801C0DE4(3, 0x1F40, 5.0f);
 }
 
 
@@ -927,7 +925,7 @@ typedef struct func_801C39E0_Struct {
     u16 unk9C;
 } func_801C39E0_Struct;
 
-extern s32 func_80001060(f32);
+extern s32 mainIsHiRes(f32);
 extern s32 func_801302CC(f32);
 extern func_801C39E0_StructGfx *D_801DA2AC;
 extern func_801C39E0_StructGfx D_801DEF90[];
@@ -964,7 +962,7 @@ void func_801C39E0(func_801C39E0_Struct *arg0, s32 arg1) {
         GFX10(0xE3001201, 0);
         GFX01(0xE3001402, 0xC00);
         GFX10(0xE3001001, 0);
-        if (func_80001060(max) != 0) {
+        if (mainIsHiRes(max) != 0) {
             if (func_801302CC(max) != 0) {
                 GFX01(0xED080168, 0x980618);
             } else {
@@ -981,7 +979,7 @@ void func_801C39E0(func_801C39E0_Struct *arg0, s32 arg1) {
         b = (f32)(arg0->unk96 - arg0->unk92) * cur / max + (u32)arg0->unk92;
         a = (f32)(arg0->unk97 - arg0->unk93) * cur / max + (u32)arg0->unk93;
         GFX01(0xFA000000, (((u8)(u32)r & 0xFF) << 24) | (((u8)(u32)gg & 0xFF) << 16) | (((u8)(u32)b & 0xFF) << 8) | ((u8)(u32)a & 0xFF));
-        if (func_80001060(max) != 0) {
+        if (mainIsHiRes(max) != 0) {
             GFX10(0xF6A00780, 0);
         } else {
             GFX10(0xF65003C0, 0);
@@ -1650,7 +1648,6 @@ void func_801C4E6C(func_801C4E6C_Struct *arg0, func_801C4E6C_Struct2 **arg1) {
 #undef func_801C51A0
 
 
-typedef struct func_801C51A0_StructVec { f32 x, y, z; } func_801C51A0_StructVec;
 typedef struct func_801C51A0_StructPos {
     u8 pad[4];
     f32 x, y, z;
@@ -1673,8 +1670,8 @@ typedef struct func_801C51A0_StructArg {
     u8 padA2[2];
     func_801C51A0_StructRet *(*unkA4)();
     u8 padA8[4];
-    func_801C51A0_StructVec *(*unkAC)();
-    func_801C51A0_StructVec *(*unkB0)();
+    Vec3f *(*unkAC)();
+    Vec3f *(*unkB0)();
 } func_801C51A0_StructArg;
 typedef struct func_801C51A0_StructObj {
     u8 pad[0x30];
@@ -1692,11 +1689,11 @@ void func_801C51A0(func_801C51A0_StructArg *arg0, func_801C51A0_StructObj **arg1
     func_801C51A0_StructOut *out;
     s32 index;
     func_801C51A0_StructRet *(*fn0)();
-    func_801C51A0_StructVec *(*fn1)();
-    func_801C51A0_StructVec *(*fn2)();
+    Vec3f *(*fn1)();
+    Vec3f *(*fn2)();
     func_801C51A0_StructRet *ret;
-    func_801C51A0_StructVec pos1;
-    func_801C51A0_StructVec pos2;
+    Vec3f pos1;
+    Vec3f pos2;
 
     index = arg0->index;
     base = (s32 *)(D_801DF7A0 + index * 0x348);
@@ -1985,16 +1982,20 @@ typedef struct func_801C5B2C_Struct5 {
     s32 w10;
 } func_801C5B2C_Struct5;
 
-extern u8 D_8005C4B0[];
+extern u8 gMainSched[];
 extern func_801C5B2C_Struct D_800892B0;
 extern func_801C5B2C_Struct5 D_801DA518;
 extern s32 D_801DA514;
 
+typedef struct func_801C5B2C_Temp_v0 {
+    u8 pad0[0x90];
+    u16 unk90;
+} func_801C5B2C_Temp_v0;
 s32 func_801C5B2C(void) {
     func_801C5B2C_Struct5 sp1C;
-    void *temp_v0;
+    func_801C5B2C_Temp_v0 *temp_v0;
 
-    if (*(s32 *) (D_8005C4B0 + 0x898) == 0) {
+    if (*(s32 *) (gMainSched + 0x898) == 0) {
         D_800892B0.unkA6 = 1;
         D_800892B0.unkA4 = 2;
         sp1C = D_801DA518;
@@ -2002,7 +2003,7 @@ s32 func_801C5B2C(void) {
         if (temp_v0 == NULL) {
             return 0;
         }
-        *(u16 *) ((u8 *) temp_v0 + 0x90) = 0;
+        temp_v0->unk90 = 0;
         D_801DA514 = 1;
         return 1;
     }
@@ -2015,7 +2016,7 @@ s32 func_801C5BD4(void) {
     return D_801DA514 == 0;
 }
 
-#define func_80001060 func_80001060__func_801C5BE4
+#define mainIsHiRes mainIsHiRes__func_801C5BE4
 #define func_800058DC func_800058DC__func_801C5BE4
 #define func_801C61C4 func_801C61C4__func_801C5BE4
 extern s32 D_801DA50C;
@@ -2023,8 +2024,8 @@ void func_801C61C4(s32 arg0, void **arg1);
 
 
 extern void func_800058DC();
-extern s32 func_80001060();
-extern void *func_8001F290(s32);
+extern s32 mainIsHiRes();
+extern void *heapMalloc(s32);
 
 typedef struct func_801C5BE4_Gfx {
     u32 w0;
@@ -2042,17 +2043,17 @@ void func_801C5BE4(s32 arg0, s32 arg1) {
     s32 i;
 #define img imgs[1]
 
-    if (func_80001060() != 0) {
-        D_801DA50C = (s32)(D_801DA510 = func_8001F290(0x3360));
+    if (mainIsHiRes() != 0) {
+        D_801DA50C = (s32)(D_801DA510 = heapMalloc(0x3360));
     } else {
-        D_801DA50C = (s32)(D_801DA510 = func_8001F290(0xCD8));
+        D_801DA50C = (s32)(D_801DA510 = heapMalloc(0xCD8));
     }
     G(0xE7000000, 0);
     G(0xE3000A01, 0);
     G(0xE3000C00, 0x80000);
     G(0xD9D0F9FA, 0);
     G(0xD9FFFFFF, 0x220004);
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         G(0xED000000, 0x9FC77C);
     } else {
         G(0xED000000, 0x4FC3BC);
@@ -2066,7 +2067,7 @@ void func_801C5BE4(s32 arg0, s32 arg1) {
     G(0xE3001201, 0x2000);
     G(0xE3001001, 0);
     G(0xE3000C00, 0);
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         for (i = 0, img = D_80400000; i < 153; i++) {
             G(0xFD100000, (u32)(img + (i * 3) * 1280 + 0x200000));
             G(0xF5100000, 0x070982A0);
@@ -2097,7 +2098,7 @@ void func_801C5BE4(s32 arg0, s32 arg1) {
     G(0xDF000000, 0);
     func_800058DC(arg0, func_801C61C4, &D_801DA510);
 }
-#undef func_80001060
+#undef mainIsHiRes
 #undef func_800058DC
 #undef func_801C61C4
 
@@ -2196,12 +2197,12 @@ typedef struct func_801C63B4_Struct {
     u16 unk90;
 } func_801C63B4_Struct;
 
-extern s32 func_8001F540(s32);
+extern s32 heapFree(s32);
 extern void func_801C640C(s32 arg0, s32 arg1);
 
 void func_801C63B4(func_801C63B4_Struct *arg0, void *arg1) {
     if (arg0->unk90++ >= 7) {
-        func_8001F540(D_801DA50C);
+        heapFree(D_801DA50C);
         func_800058DC(arg0, func_801C640C);
     }
 }

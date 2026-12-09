@@ -10,13 +10,11 @@ extern f32 D_80208CAC;
 s32 func_801FB2C0(s32 arg0, s32 arg1)
 {
   f32 m2;
-  int new_var2;
   f32 new_var;
   f32 m1;
   f32 m5;
   m5 = -1.0f;
   m1 = 13.3000002f;
-  new_var2 = 9;
   m2 = (-0.300000012f);
 
   new_var = m5;
@@ -26,5 +24,5 @@ s32 func_801FB2C0(s32 arg0, s32 arg1)
     func_8038BED4();
     return 0xA;
   }
-  return new_var2;
+  return 9;
 }

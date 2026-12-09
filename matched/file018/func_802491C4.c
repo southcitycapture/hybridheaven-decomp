@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_8025C7E8;
-extern void func_801FCA4C(f32, f32, s32, s32, u16);
+extern void func_801FCA4C(f32, f32, s32, f32, u16);
 extern void func_801FCAE0(f32, f32, s32, u16);
 typedef struct func_802491C4_StructNode {
     u8 pad[4];
@@ -60,7 +60,7 @@ done:
     firstPosition.x = node->x;
     firstPosition.y = node->y;
     firstPosition.z = node->z;
-    func_801FCA4C(firstPosition.x, firstPosition.y, firstPosition.z, 0x442F0000, id);
+    func_801FCA4C(firstPosition.x, firstPosition.y, firstPosition.z, 700.0f, id);
     node = arg0->mid->node;
     secondPosition.x = node->x;
     secondPosition.y = node->y;

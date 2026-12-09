@@ -15,14 +15,12 @@ extern u8 **D_80172578;
 
 void func_801FDCD0(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s8 *arg7) {
     struct func_801FDCD0_Struct s;
-    s32 width;
     s32 height;
 
-    width = 0x20;
     height = 0x40;
     s.u24 = arg1;
     s.u26 = arg2;
-    s.u54 = s.u28 = s.u4C = width;
+    s.u54 = s.u28 = s.u4C = 0x20;
     s.u4E = height;
     s.u56 = s.u2A = height;
     s.u2C = arg3;

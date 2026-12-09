@@ -1,12 +1,9 @@
 #include "context.h"
 
-typedef struct func_8000F174_StructVec {
-    f32 x, y, z;
-} func_8000F174_StructVec;
 
 typedef struct func_8000F174_StructSub {
     u8 pad[0x5C];
-    func_8000F174_StructVec vec;
+    Vec3f vec;
 } func_8000F174_StructSub;
 
 typedef struct func_8000F174_StructObj {
@@ -17,9 +14,9 @@ typedef struct func_8000F174_StructObj {
     func_8000F174_StructSub *sub;
 } func_8000F174_StructObj;
 
-void D_8000F174(func_8000F174_StructObj *arg0, func_8000F174_StructVec arg1, u8 arg4);
+void D_8000F174(func_8000F174_StructObj *arg0, Vec3f arg1, u8 arg4);
 
-void func_8000F174(func_8000F174_StructObj *arg0, func_8000F174_StructVec arg1, u8 arg4) {
+void func_8000F174(func_8000F174_StructObj *arg0, Vec3f arg1, u8 arg4) {
     func_8000F174_StructObj *child;
 
     arg0->sub->vec = arg1;

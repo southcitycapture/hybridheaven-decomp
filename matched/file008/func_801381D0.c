@@ -3,7 +3,7 @@ extern void func_800058DC(void *, s32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4(s32);
 extern s32 func_80133A24(u32);
-struct func_80136E10_Struct3 {
+struct obj160Init_Struct3 {
     u8 pad0[0x10];
     u32 unk10;
 };
@@ -11,7 +11,7 @@ struct func_80136E10_Struct3 {
 
 typedef struct func_801381D0_Struct {
     u8 pad0[0x38];
-    struct func_80136E10_Struct3 *unk38;
+    struct obj160Init_Struct3 *unk38;
     u8 pad1[0x94 - 0x3C];
     f32 unk94;
     f32 unk98;

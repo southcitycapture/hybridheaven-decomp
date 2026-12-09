@@ -36,7 +36,7 @@ extern char D_8038D300[];
 extern char D_8038D310[];
 extern char D_8038D324[];
 extern char D_8038D338[];
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern void func_800058DC(s32, void (*)(void));
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_80152230(void);
@@ -122,12 +122,12 @@ void func_8038B7E0(s32 arg0, s32 arg1) {
     }
     func_8001B204(4, 0x8C, 0x32, D_8038D338, D_801BBBF0.unk2);
     if (D_800892B0.unk1C8 & 0x7000) {
-        func_800023A8(0);
+        joyResetRepeat(0);
         func_80152230();
         func_800058DC(arg0, func_80123934);
     }
     if (D_800892B0.unk1C8 & 0x8000) {
-        func_800023A8(0);
+        joyResetRepeat(0);
         func_80152230();
         func_800058DC(arg0, func_80123934);
     }

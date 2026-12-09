@@ -4,49 +4,49 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038DA14();
-u32 D_8038DD30[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038DA14, (u32)func_8022B4A4, 0, 0 };
+extern void cpuHorseManMoveInit();
+extern void cpuHorseManAttackThinkInit();
+u32 D_8038DD30[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuHorseManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuHorseManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500(u8 *);
-extern void func_8038CFF4();
+extern void cpuHorseManMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuHorseManMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuHorseManMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC20 D_801BBC20__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8010843C func_8010843C__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038DA8C_StructG func_8038DA8C_StructG__func_8038CFF4
-typedef struct func_8038DA8C_StructG {
+#define D_801BBBF0 D_801BBBF0__cpuHorseManMove
+#define D_801BBC20 D_801BBC20__cpuHorseManMove
+#define D_801BBC8C D_801BBC8C__cpuHorseManMove
+#define D_801BBCAC D_801BBCAC__cpuHorseManMove
+#define D_801BC03C D_801BC03C__cpuHorseManMove
+#define D_801BC3D8 D_801BC3D8__cpuHorseManMove
+#define func_8001EAD0 func_8001EAD0__cpuHorseManMove
+#define func_8001EB64 func_8001EB64__cpuHorseManMove
+#define func_8010843C func_8010843C__cpuHorseManMove
+#define func_80228C20 func_80228C20__cpuHorseManMove
+#define func_80228D90 func_80228D90__cpuHorseManMove
+#define func_80229260 func_80229260__cpuHorseManMove
+#define func_802292D0 func_802292D0__cpuHorseManMove
+#define cpuHorseManAttackThink_StructG cpuHorseManAttackThink_StructG__cpuHorseManMove
+typedef struct cpuHorseManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038DA8C_StructG;
-extern func_8038DA8C_StructG D_801BBBF0;
+} cpuHorseManAttackThink_StructG;
+extern cpuHorseManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
 
-typedef struct func_8038CFF4_Obj {
+typedef struct cpuHorseManMove_Obj {
     u8 pad0[0xC];
-    struct func_8038CFF4_Obj *unkC;
+    struct cpuHorseManMove_Obj *unkC;
     u8 pad10[0x80];
     u8 unk90;
     u8 unk91;
@@ -56,32 +56,32 @@ typedef struct func_8038CFF4_Obj {
     u8 pad96[2];
     s16 unk98;
     s16 unk9A;
-} func_8038CFF4_Obj;
+} cpuHorseManMove_Obj;
 
-typedef struct func_8038CFF4_Ent {
+typedef struct cpuHorseManMove_Ent {
     u8 pad0[2];
     s16 unk2;
     s16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_Ent;
+} cpuHorseManMove_Ent;
 
-typedef struct func_8038CFF4_Bits {
+typedef struct cpuHorseManMove_Bits {
     u32 a:3;
     u32 b:4;
     u32 c:2;
     u32 d:2;
     u32 e:21;
-} func_8038CFF4_Bits;
+} cpuHorseManMove_Bits;
 
-typedef struct func_8038CFF4_V {
+typedef struct cpuHorseManMove_V {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8038CFF4_V;
+} cpuHorseManMove_V;
 
-typedef struct func_8038CFF4_G {
+typedef struct cpuHorseManMove_G {
     u8 pad0[0x30];
     u16 unk30;
     u8 pad34[0xDC - 0x32];
@@ -95,9 +95,9 @@ typedef struct func_8038CFF4_G {
     f32 unkB94;
     u8 padB98[0x1031 - 0xB98];
     u8 unk1031;
-} func_8038CFF4_G;
+} cpuHorseManMove_G;
 
-typedef struct func_8038CFF4_T {
+typedef struct cpuHorseManMove_T {
     u8 pad0[6];
     s16 unk6;
     u8 pad8[0x30 - 8];
@@ -117,10 +117,10 @@ typedef struct func_8038CFF4_T {
     u8 pad2FD[3];
     u8 pad300[0x312 - 0x300];
     s16 unk312;
-} func_8038CFF4_T;
+} cpuHorseManMove_T;
 #define unk32 u30.b[2]
 
-#define GG (*(func_8038CFF4_G *)&D_801BBBF0)
+#define GG (*(cpuHorseManMove_G *)&D_801BBBF0)
 extern u16 D_801BBC20;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
@@ -145,32 +145,32 @@ extern void func_802292D0(void *, void *);
 #undef func_80228D90
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038DA8C_StructG
+#undef cpuHorseManAttackThink_StructG
 #undef unk32
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_75aff3e7
-#define D_801BBC20 D_801BBC20__func_8038CFF4_75aff3e7
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_75aff3e7
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_75aff3e7
-#define D_801BC03C D_801BC03C__func_8038CFF4_75aff3e7
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_75aff3e7
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_75aff3e7
-#define func_8010843C func_8010843C__func_8038CFF4_75aff3e7
-#define func_80228C20 func_80228C20__func_8038CFF4_75aff3e7
-#define func_80228D90 func_80228D90__func_8038CFF4_75aff3e7
-#define func_80229260 func_80229260__func_8038CFF4_75aff3e7
-#define func_802292D0 func_802292D0__func_8038CFF4_75aff3e7
-#define func_8038DA8C_StructG func_8038DA8C_StructG__func_8038CFF4_75aff3e7
-#define func_8038DA8C_StructO func_8038DA8C_StructO__func_8038CFF4_75aff3e7
-typedef struct func_8038DA8C_StructG {
+#define D_801BBBF0 D_801BBBF0__cpuHorseManMove_75aff3e7
+#define D_801BBC20 D_801BBC20__cpuHorseManMove_75aff3e7
+#define D_801BBC8C D_801BBC8C__cpuHorseManMove_75aff3e7
+#define D_801BBCAC D_801BBCAC__cpuHorseManMove_75aff3e7
+#define D_801BC03C D_801BC03C__cpuHorseManMove_75aff3e7
+#define D_801BC3D8 D_801BC3D8__cpuHorseManMove_75aff3e7
+#define func_8001EAD0 func_8001EAD0__cpuHorseManMove_75aff3e7
+#define func_8010843C func_8010843C__cpuHorseManMove_75aff3e7
+#define func_80228C20 func_80228C20__cpuHorseManMove_75aff3e7
+#define func_80228D90 func_80228D90__cpuHorseManMove_75aff3e7
+#define func_80229260 func_80229260__cpuHorseManMove_75aff3e7
+#define func_802292D0 func_802292D0__cpuHorseManMove_75aff3e7
+#define cpuHorseManAttackThink_StructG cpuHorseManAttackThink_StructG__cpuHorseManMove_75aff3e7
+#define cpuHorseManAttackThink_StructO cpuHorseManAttackThink_StructO__cpuHorseManMove_75aff3e7
+typedef struct cpuHorseManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038DA8C_StructG;
-extern func_8038DA8C_StructG D_801BBBF0;
+} cpuHorseManAttackThink_StructG;
+extern cpuHorseManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-typedef struct func_8038DA8C_StructO {
+typedef struct cpuHorseManAttackThink_StructO {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x91 - 0x10];
@@ -183,28 +183,28 @@ typedef struct func_8038DA8C_StructO {
     u8 unkA8;
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
-} func_8038DA8C_StructO;
+} cpuHorseManAttackThink_StructO;
 
 
-typedef struct func_8038CFF4_StructObj {
+typedef struct cpuHorseManMove_StructObj {
     u8 pad0[12];
-    func_8038DA8C_StructO *unkC;
+    cpuHorseManAttackThink_StructO *unkC;
     u8 pad10[0x80];
     u8 unk90, unk91, unk92, pad93[2], unk95, pad96[2];
     s16 unk98, unk9A;
 } Obj;
-typedef struct func_8038CFF4_StructEnt {
+typedef struct cpuHorseManMove_StructEnt {
     u8 pad[2]; s16 unk2; u16 unk4; s16 unk6, unk8;
 } Ent;
-typedef struct func_8038CFF4_StructPos { u8 pad[4]; f32 unk4, unk8, unkC; } Pos;
-typedef struct func_8038CFF4_StructActor { u8 pad[0x2C]; Pos *pos; } Actor;
-typedef struct func_8038CFF4_StructG {
+typedef struct cpuHorseManMove_StructPos { u8 pad[4]; f32 unk4, unk8, unkC; } Pos;
+typedef struct cpuHorseManMove_StructActor { u8 pad[0x2C]; Pos *pos; } Actor;
+typedef struct cpuHorseManMove_StructG {
     u8 pad0[0x30]; u16 unk30; u8 pad32[0xDC-0x32]; s32 unkDC;
     Actor *unkE0; u8 padE4[12]; Actor *unkF0; u8 padF4[0x232-0xF4];
     s16 unk232; u8 pad234[0xB94-0x234]; f32 unkB94;
     u8 padB98[0x1031-0xB98]; u8 unk1031;
 } G;
-typedef struct func_8038CFF4_StructT {
+typedef struct cpuHorseManMove_StructT {
     u8 pad0[6]; s16 unk6; u8 pad8[0x28];
     union { u32 w; u8 b[4]; struct { u32 hi:13; u32 f:3; u32 lo:16; } bf; } u30;
     u8 pad34[4]; u32 unk38; u8 pad3C[0x2FC-0x3C]; u8 unk2FC;
@@ -222,7 +222,7 @@ extern s32 func_80228D90(void *);
 extern s32 func_80229260();
 extern void func_802292D0(void *, void *);
 
-void func_8038CFF4(Obj *arg0, s32 arg1) {
+void cpuHorseManMove(Obj *arg0, s32 arg1) {
     s32 v, w;
     f32 sp54;
     s16 sp52, sp50;
@@ -348,22 +348,22 @@ void func_8038CFF4(Obj *arg0, s32 arg1) {
 #undef func_80228D90
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038DA8C_StructG
-#undef func_8038DA8C_StructO
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC20 D_801BBC20__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define GG (*(func_8038CFF4_G *)&D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8010843C func_8010843C__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038DA8C_StructG func_8038DA8C_StructG__func_8038CFF4
+#undef cpuHorseManAttackThink_StructG
+#undef cpuHorseManAttackThink_StructO
+#define D_801BBBF0 D_801BBBF0__cpuHorseManMove
+#define D_801BBC20 D_801BBC20__cpuHorseManMove
+#define D_801BBC8C D_801BBC8C__cpuHorseManMove
+#define D_801BBCAC D_801BBCAC__cpuHorseManMove
+#define D_801BC03C D_801BC03C__cpuHorseManMove
+#define D_801BC3D8 D_801BC3D8__cpuHorseManMove
+#define GG (*(cpuHorseManMove_G *)&D_801BBBF0)
+#define func_8001EAD0 func_8001EAD0__cpuHorseManMove
+#define func_8010843C func_8010843C__cpuHorseManMove
+#define func_80228C20 func_80228C20__cpuHorseManMove
+#define func_80228D90 func_80228D90__cpuHorseManMove
+#define func_80229260 func_80229260__cpuHorseManMove
+#define func_802292D0 func_802292D0__cpuHorseManMove
+#define cpuHorseManAttackThink_StructG cpuHorseManAttackThink_StructG__cpuHorseManMove
 #define unk32 u30.b[2]
 #undef unk32
 #undef GG
@@ -381,10 +381,10 @@ void func_8038CFF4(Obj *arg0, s32 arg1) {
 #undef func_80228D90
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038DA8C_StructG
+#undef cpuHorseManAttackThink_StructG
 
 
-typedef struct func_8038D918_StructA {
+typedef struct cpuHorseManChooseAttack_StructA {
     u8 pad0[0x92];
     u8 unk92;
     u8 pad93[0x9A - 0x93];
@@ -392,27 +392,27 @@ typedef struct func_8038D918_StructA {
     u8 pad9C[0xA1 - 0x9C];
     u8 unkA1;
     u8 unkA2;
-} func_8038D918_StructA;
+} cpuHorseManChooseAttack_StructA;
 
-typedef struct func_8038D918_StructB {
+typedef struct cpuHorseManChooseAttack_StructB {
     u8 pad0[0x30];
     u32 unk30;
-} func_8038D918_StructB;
+} cpuHorseManChooseAttack_StructB;
 
-typedef struct func_8038D918_StructC {
+typedef struct cpuHorseManChooseAttack_StructC {
     u8 pad0[0x38];
     u32 unk38;
     u8 pad3C[0x2D8 - 0x3C];
     u8 unk2D8;
     u8 unk2D9;
-} func_8038D918_StructC;
+} cpuHorseManChooseAttack_StructC;
 
 extern s32 func_8012C6B4(s32);
 extern void func_80229404(void *);
 extern void func_80229CE0(void *, void *, s32);
 extern s32 func_8022B640(s32);
 
-void func_8038D918(func_8038D918_StructA *arg0, func_8038D918_StructC *arg1, func_8038D918_StructB *arg2) {
+void cpuHorseManChooseAttack(cpuHorseManChooseAttack_StructA *arg0, cpuHorseManChooseAttack_StructC *arg1, cpuHorseManChooseAttack_StructB *arg2) {
     if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
         func_80229404(arg1);
         arg0->unk9A = (s16) (arg0->unk9A | 8);
@@ -434,7 +434,7 @@ void func_8038D918(func_8038D918_StructA *arg0, func_8038D918_StructC *arg1, fun
 }
 
 
-struct func_8038DA14_Struct {
+struct cpuHorseManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x92 - 0x10];
@@ -445,9 +445,9 @@ struct func_8038DA14_Struct {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-extern void func_8038DA8C();
+extern void cpuHorseManAttackThink();
 
-void func_8038DA14(struct func_8038DA14_Struct *arg0, s32 arg1) {
+void cpuHorseManAttackThinkInit(struct cpuHorseManAttackThinkInit_Struct *arg0, s32 arg1) {
     u8 *var_a1;
     u8 *var_a2;
 
@@ -463,18 +463,18 @@ void func_8038DA14(struct func_8038DA14_Struct *arg0, s32 arg1) {
     }
     arg0->unk92 = 0;
     arg0->unk93 = 0;
-    func_8038D918(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)func_8038DA8C);
+    cpuHorseManChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, (void *)cpuHorseManAttackThink);
 }
 
 
-typedef struct func_8038DA8C_StructG {
+typedef struct cpuHorseManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038DA8C_StructG;
-typedef struct func_8038DA8C_StructO {
+} cpuHorseManAttackThink_StructG;
+typedef struct cpuHorseManAttackThink_StructO {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x91 - 0x10];
@@ -487,8 +487,8 @@ typedef struct func_8038DA8C_StructO {
     u8 unkA8;
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
-} func_8038DA8C_StructO;
-typedef struct func_8038DA8C_StructP {
+} cpuHorseManAttackThink_StructO;
+typedef struct cpuHorseManAttackThink_StructP {
     u8 pad0[0x30];
     union {
         u16 h;
@@ -505,21 +505,21 @@ typedef struct func_8038DA8C_StructP {
         u32 p : 2;
         u32 g : 1;
     } unk38;
-} func_8038DA8C_StructP;
+} cpuHorseManAttackThink_StructP;
 
-extern func_8038DA8C_StructG D_801BBBF0;
+extern cpuHorseManAttackThink_StructG D_801BBBF0;
 extern s32 func_8022AB58();
 extern void func_8022B3E0();
 extern u8 D_8038DA8C[];
 
-#define CALL() func_8038D918((func_8038D918_StructA *)arg0, (func_8038D918_StructC *)a3, (func_8038D918_StructB *)a2)
+#define CALL() cpuHorseManChooseAttack((cpuHorseManChooseAttack_StructA *)arg0, (cpuHorseManChooseAttack_StructC *)a3, (cpuHorseManChooseAttack_StructB *)a2)
 
-void func_8038DA8C(func_8038DA8C_StructO *arg0, s32 arg1) {
-    func_8038DA8C_StructP *a3;
-    func_8038DA8C_StructP *a2;
+void cpuHorseManAttackThink(cpuHorseManAttackThink_StructO *arg0, s32 arg1) {
+    cpuHorseManAttackThink_StructP *a3;
+    cpuHorseManAttackThink_StructP *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038DA8C_StructP *)&D_801BC03C : (func_8038DA8C_StructP *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038DA8C_StructP *)&D_801BC3D8 : (func_8038DA8C_StructP *)&D_801BC03C;
+    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC03C : (cpuHorseManAttackThink_StructP *)&D_801BC3D8;
+    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHorseManAttackThink_StructP *)&D_801BC3D8 : (cpuHorseManAttackThink_StructP *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;

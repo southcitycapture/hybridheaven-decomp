@@ -36,7 +36,7 @@ typedef struct func_80132358_Struct {
     f32 unk94;
     func_80132358_Gfx *unk98;
 } func_80132358_Struct;
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 extern func_80132358_Gfx *func_8001F430(s32);
 extern s32 func_80116E80(u16);
 extern u8 D_80400000[];
@@ -66,7 +66,7 @@ void func_80132358(func_80132358_Struct *arg0, func_80132358_Struct24 **arg1) {
         func_80006214(arg0);
         (*arg1)->unk28 = 4;
         arg0->unk2C |= 0x20;
-        if (func_80001060() != 0) {
+        if (mainIsHiRes() != 0) {
             gfx = func_8001F430(0x4000);
         } else {
             gfx = func_8001F430(0x1000);
@@ -82,7 +82,7 @@ void func_80132358(func_80132358_Struct *arg0, func_80132358_Struct24 **arg1) {
         GFX(0xE3000A01, 0);
         GFX(0xE3000C00, 0x80000);
         GFX(0xD9F1FBFF, 0);
-        if (func_80001060() != 0) {
+        if (mainIsHiRes() != 0) {
             GFX(0xED000000, 0x9FC77C);
         } else {
             GFX(0xED000000, 0x4FC3BC);
@@ -96,7 +96,7 @@ void func_80132358(func_80132358_Struct *arg0, func_80132358_Struct24 **arg1) {
         GFX(0xE3001201, 0x2000);
         GFX(0xE3001001, 0);
         GFX(0xE3000C00, 0);
-        if (func_80001060() != 0) {
+        if (mainIsHiRes() != 0) {
             for (i = 0; i < 153; i++) {
                 GFX(0xFD100000, (u32)D_80400000 + i * 0xF00 + 0x200000); GFX(0xF5100000, 0x070982A0); GFX(0xE6000000, 0); GFX(0xF3000000, 0x0777F00D); GFX(0xE7000000, 0); GFX(0xF5114000, 0x000982A0); GFX(0xF2000000, 0x009FC008);
                 GFX(0xE4A00000 | (((u32)(((i + 1) * 3) << 2) & 0xFFF)), ((u32)((i * 3) << 2) & 0xFFF));

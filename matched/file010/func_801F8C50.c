@@ -34,7 +34,7 @@ void func_801F5F5C(func_801F5F5C_Struct *arg0, s32 arg1);
 struct func_801F8C50_Arg { u8 pad0[0x3C]; u16 unk3C; u8 pad1[0x1E]; s32 unk5C; };
 extern u8 D_80218A84[];
 extern f64 D_80218D10;
-extern void func_801477C4();
+extern void func_801477C4(void *, f32);
 extern s32 func_801FA2E0();
 
 void func_801F8C50(struct func_801F8C50_Arg *arg0, s32 arg1) {
@@ -50,7 +50,7 @@ void func_801F8C50(struct func_801F8C50_Arg *arg0, s32 arg1) {
     (&D_8021B028)[0] = D_801BBCD8->unk2C->f30 - sp70[0];
     (&D_8021B028)[1] = D_801BBCD8->unk2C->f34 - sp70[1];
     (&D_8021B028)[2] = D_801BBCD8->unk2C->f38 - sp70[2];
-    func_801477C4(&D_8021B028, 0x3F8147AE);
+    func_801477C4(&D_8021B028, 1.01f);
     func_80130AA0(0, 0x50, 0, &D_8021B028, &D_8021B02C, &D_8021B030);
     x = sp70[0];
     y = sp70[1];

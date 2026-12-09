@@ -17,7 +17,7 @@ struct func_8024332C_Sub { u8 pad[0x2C]; struct func_8024332C_Sub2 *unk2C; };
 struct func_8024332C_Glob { u8 pad[0x1D]; u8 unk1D; u8 pad2[0xC2]; struct func_8024332C_Sub *unkE0; };
 struct func_8024332C_Struct { u8 pad[0x3C]; u16 unk3C; u8 pad2[0x52]; u16 unk90; u16 unk92; };
 extern void func_802435AC(s32 arg0, s32 arg1);
-extern void func_8037BB4C();
+extern void func_8037BB4C(s16, f32, f32, s16);
 void func_8024332C(struct func_8024332C_Struct *arg0, s32 arg1) {
     s32 t;
     t = arg0->unk3C++;
@@ -32,7 +32,7 @@ void func_8024332C(struct func_8024332C_Struct *arg0, s32 arg1) {
     }
     if (t < 0x3C) {
         if (((struct func_8024332C_Glob *)&D_801BBBF0)->unkE0->unk2C->unk4 >= 320.0f && ((struct func_8024332C_Glob *)&D_801BBBF0)->unkE0->unk2C->unk4 < 360.0f) {
-            func_8037BB4C(0x1000, 0x3E99999A, 0x3F4CCCCD, D_80244738[((struct func_8024332C_Glob *)&D_801BBBF0)->unk1D]);
+            func_8037BB4C(0x1000, 0.3f, 0.8f, D_80244738[((struct func_8024332C_Glob *)&D_801BBBF0)->unk1D]);
         }
     }
     if (t >= 0x5A) {

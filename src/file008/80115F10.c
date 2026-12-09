@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-typedef struct func_80115F10_StructC {
+typedef struct cam_battle_2p_init1_StructC {
     /* 0x00 */ u8 pad0[0x4];
     /* 0x04 */ f32 x;
     /* 0x08 */ f32 y;
@@ -16,22 +16,22 @@ typedef struct func_80115F10_StructC {
     /* 0x3C */ f32 f3C;
     /* 0x40 */ f32 f40;
     /* 0x44 */ f32 f44;
-} func_80115F10_StructC;
+} cam_battle_2p_init1_StructC;
 
-typedef struct func_80115F10_StructB {
+typedef struct cam_battle_2p_init1_StructB {
     /* 0x00 */ u8 pad0[0x24];
-    /* 0x24 */ struct func_80115F10_StructB *p24;
+    /* 0x24 */ struct cam_battle_2p_init1_StructB *p24;
     /* 0x28 */ u8 pad28[4];
-    /* 0x2C */ func_80115F10_StructC *p2C;
-} func_80115F10_StructB;
+    /* 0x2C */ cam_battle_2p_init1_StructC *p2C;
+} cam_battle_2p_init1_StructB;
 
-typedef struct func_80115F10_StructA {
+typedef struct cam_battle_2p_init1_StructA {
     /* 0x000 */ u8 pad0[0x54];
-    /* 0x054 */ func_80115F10_StructB *unk54;
+    /* 0x054 */ cam_battle_2p_init1_StructB *unk54;
     /* 0x058 */ u8 pad58[0x88];
-    /* 0x0E0 */ func_80115F10_StructB *unkE0;
-    /* 0x0E4 */ func_80115F10_StructB *unkE4;
-    /* 0x0E8 */ func_80115F10_StructB *unkE8;
+    /* 0x0E0 */ cam_battle_2p_init1_StructB *unkE0;
+    /* 0x0E4 */ cam_battle_2p_init1_StructB *unkE4;
+    /* 0x0E8 */ cam_battle_2p_init1_StructB *unkE8;
     /* 0x0EC */ u8 padEC[4];
     /* 0x0F0 */ s32 unkF0;
     /* 0x0F4 */ u8 padF4;
@@ -42,12 +42,12 @@ typedef struct func_80115F10_StructA {
     /* 0x29C */ f32 unk29C;
     /* 0x2A0 */ f32 unk2A0;
     /* 0x2A4 */ u8 pad2A4[0x1A4];
-    /* 0x448 */ func_80115F10_StructB **unk448;
+    /* 0x448 */ cam_battle_2p_init1_StructB **unk448;
     /* 0x44C */ u8 pad44C[0xBE5];
     /* 0x1031 */ u8 unk1031;
-} func_80115F10_StructA;
+} cam_battle_2p_init1_StructA;
 
-extern void func_800058DC(func_80115F10_StructB *, void *);
+extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
 extern void *func_80005E44(s32, void *);
 extern void func_8011A7FC(void);
 extern void func_80123270(f32 *, f32 *, f32 *, s16 *);
@@ -64,18 +64,18 @@ extern f32 D_801BBB64;
 extern f32 D_801BBB68;
 extern f32 D_801BBB6C;
 extern f32 D_801BBB70;
-extern func_80115F10_StructA D_801BBBF0;
-extern void func_80116150();
-extern void func_801166C8();
+extern cam_battle_2p_init1_StructA D_801BBBF0;
+extern void cam_battle_2p_init2();
+extern void cam_battle_2p_main();
 
-#define D_801BBBF0 D_801BBBF0__func_80115F10
-#define func_800058DC func_800058DC__func_80115F10
-#define func_80005E44 func_80005E44__func_80115F10
-#define func_80115F10_StructA func_80115F10_StructA__func_80115F10
-#define func_80115F10_StructB func_80115F10_StructB__func_80115F10
-#define func_80115F10_StructC func_80115F10_StructC__func_80115F10
-#define func_80116150 func_80116150__func_80115F10
-typedef struct func_80115F10_StructC {
+#define D_801BBBF0 D_801BBBF0__cam_battle_2p_init1
+#define func_800058DC func_800058DC__cam_battle_2p_init1
+#define func_80005E44 func_80005E44__cam_battle_2p_init1
+#define cam_battle_2p_init1_StructA cam_battle_2p_init1_StructA__cam_battle_2p_init1
+#define cam_battle_2p_init1_StructB cam_battle_2p_init1_StructB__cam_battle_2p_init1
+#define cam_battle_2p_init1_StructC cam_battle_2p_init1_StructC__cam_battle_2p_init1
+#define cam_battle_2p_init2 cam_battle_2p_init2__cam_battle_2p_init1
+typedef struct cam_battle_2p_init1_StructC {
     /* 0x00 */ u8 pad0[0x4];
     /* 0x04 */ f32 x;
     /* 0x08 */ f32 y;
@@ -90,20 +90,20 @@ typedef struct func_80115F10_StructC {
     /* 0x3C */ f32 f3C;
     /* 0x40 */ f32 f40;
     /* 0x44 */ f32 f44;
-} func_80115F10_StructC;
-typedef struct func_80115F10_StructB {
+} cam_battle_2p_init1_StructC;
+typedef struct cam_battle_2p_init1_StructB {
     /* 0x00 */ u8 pad0[0x24];
-    /* 0x24 */ struct func_80115F10_StructB *p24;
+    /* 0x24 */ struct cam_battle_2p_init1_StructB *p24;
     /* 0x28 */ u8 pad28[4];
-    /* 0x2C */ func_80115F10_StructC *p2C;
-} func_80115F10_StructB;
-typedef struct func_80115F10_StructA {
+    /* 0x2C */ cam_battle_2p_init1_StructC *p2C;
+} cam_battle_2p_init1_StructB;
+typedef struct cam_battle_2p_init1_StructA {
     /* 0x000 */ u8 pad0[0x54];
-    /* 0x054 */ func_80115F10_StructB *unk54;
+    /* 0x054 */ cam_battle_2p_init1_StructB *unk54;
     /* 0x058 */ u8 pad58[0x88];
-    /* 0x0E0 */ func_80115F10_StructB *unkE0;
-    /* 0x0E4 */ func_80115F10_StructB *unkE4;
-    /* 0x0E8 */ func_80115F10_StructB *unkE8;
+    /* 0x0E0 */ cam_battle_2p_init1_StructB *unkE0;
+    /* 0x0E4 */ cam_battle_2p_init1_StructB *unkE4;
+    /* 0x0E8 */ cam_battle_2p_init1_StructB *unkE8;
     /* 0x0EC */ u8 padEC[4];
     /* 0x0F0 */ s32 unkF0;
     /* 0x0F4 */ u8 padF4;
@@ -114,16 +114,16 @@ typedef struct func_80115F10_StructA {
     /* 0x29C */ f32 unk29C;
     /* 0x2A0 */ f32 unk2A0;
     /* 0x2A4 */ u8 pad2A4[0x1A4];
-    /* 0x448 */ func_80115F10_StructB **unk448;
+    /* 0x448 */ cam_battle_2p_init1_StructB **unk448;
     /* 0x44C */ u8 pad44C[0xBE5];
     /* 0x1031 */ u8 unk1031;
-} func_80115F10_StructA;
-extern func_80115F10_StructA D_801BBBF0;
-extern void func_800058DC(func_80115F10_StructB *, void *);
-void func_80116150(func_80115F10_StructB *arg0, s32 arg1);
+} cam_battle_2p_init1_StructA;
+extern cam_battle_2p_init1_StructA D_801BBBF0;
+extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
+void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1);
 extern void *func_80005E44(s32, void *);
 
-void func_80115F10(func_80115F10_StructB *arg0, s32 arg1) {
+void cam_battle_2p_init1(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
     s16 sp56;
 
     func_80005E44(arg0, D_80163C78);
@@ -150,18 +150,18 @@ void func_80115F10(func_80115F10_StructB *arg0, s32 arg1) {
     D_801BBBF0.unkE8->p2C->f24 = D_801BBBF0.unk29C;
     D_801BBBF0.unkE8->p2C->f28 = D_801BBBF0.unk2A0;
     if (D_801BBBF0.unk1031 == 0) {
-        func_800058DC(arg0, func_80116150);
+        func_800058DC(arg0, cam_battle_2p_init2);
         return;
     }
-    func_800058DC(arg0, func_801166C8);
+    func_800058DC(arg0, cam_battle_2p_main);
 }
 #undef D_801BBBF0
 #undef func_800058DC
 #undef func_80005E44
-#undef func_80115F10_StructA
-#undef func_80115F10_StructB
-#undef func_80115F10_StructC
-#undef func_80116150
+#undef cam_battle_2p_init1_StructA
+#undef cam_battle_2p_init1_StructB
+#undef cam_battle_2p_init1_StructC
+#undef cam_battle_2p_init2
 
 /* Readonly diagnostics, formerly D_80188A10.s. */
 const u8 D_80188A10[0x3D0] =
@@ -190,24 +190,24 @@ const u8 D_80188A10[0x3D0] =
     "gw.battle_step == BT_WON or BT_LOST or BT_VSWON or BT_END\244\312\244\316\244\313\241\242\ngw.enemy_move_fg != 0 \241\251\241\252\n\000\000\000"
     "\245\327\245\354\245\244\245\344\241\274\302\256\305\331 = %f\n\000\000\000";
 
-#define D_801636F4 D_801636F4__func_80116150
-#define D_801BBB44 D_801BBB44__func_80116150
-#define D_801BBB48 D_801BBB48__func_80116150
-#define D_801BBB4C D_801BBB4C__func_80116150
-#define D_801BBB50 D_801BBB50__func_80116150
-#define D_801BBB54 D_801BBB54__func_80116150
-#define D_801BBB58 D_801BBB58__func_80116150
-#define D_801BBBF0 D_801BBBF0__func_80116150
-#define func_800058DC func_800058DC__func_80116150
-#define func_8001EAD0 func_8001EAD0__func_80116150
-#define func_8001EB64 func_8001EB64__func_80116150
-#define func_8001EF38 func_8001EF38__func_80116150
-#define func_8002FC20 func_8002FC20__func_80116150
-#define func_8010843C func_8010843C__func_80116150
-#define func_80115F10_StructA func_80115F10_StructA__func_80116150
-#define func_80115F10_StructB func_80115F10_StructB__func_80116150
-#define func_80115F10_StructC func_80115F10_StructC__func_80116150
-typedef struct func_80115F10_StructC {
+#define D_801636F4 D_801636F4__cam_battle_2p_init2
+#define D_801BBB44 D_801BBB44__cam_battle_2p_init2
+#define D_801BBB48 D_801BBB48__cam_battle_2p_init2
+#define D_801BBB4C D_801BBB4C__cam_battle_2p_init2
+#define D_801BBB50 D_801BBB50__cam_battle_2p_init2
+#define D_801BBB54 D_801BBB54__cam_battle_2p_init2
+#define D_801BBB58 D_801BBB58__cam_battle_2p_init2
+#define D_801BBBF0 D_801BBBF0__cam_battle_2p_init2
+#define func_800058DC func_800058DC__cam_battle_2p_init2
+#define func_8001EAD0 func_8001EAD0__cam_battle_2p_init2
+#define func_8001EB64 func_8001EB64__cam_battle_2p_init2
+#define func_8001EF38 func_8001EF38__cam_battle_2p_init2
+#define func_8002FC20 func_8002FC20__cam_battle_2p_init2
+#define func_8010843C func_8010843C__cam_battle_2p_init2
+#define cam_battle_2p_init1_StructA cam_battle_2p_init1_StructA__cam_battle_2p_init2
+#define cam_battle_2p_init1_StructB cam_battle_2p_init1_StructB__cam_battle_2p_init2
+#define cam_battle_2p_init1_StructC cam_battle_2p_init1_StructC__cam_battle_2p_init2
+typedef struct cam_battle_2p_init1_StructC {
     /* 0x00 */ u8 pad0[0x4];
     /* 0x04 */ f32 x;
     /* 0x08 */ f32 y;
@@ -222,20 +222,20 @@ typedef struct func_80115F10_StructC {
     /* 0x3C */ f32 f3C;
     /* 0x40 */ f32 f40;
     /* 0x44 */ f32 f44;
-} func_80115F10_StructC;
-typedef struct func_80115F10_StructB {
+} cam_battle_2p_init1_StructC;
+typedef struct cam_battle_2p_init1_StructB {
     /* 0x00 */ u8 pad0[0x24];
-    /* 0x24 */ struct func_80115F10_StructB *p24;
+    /* 0x24 */ struct cam_battle_2p_init1_StructB *p24;
     /* 0x28 */ u8 pad28[4];
-    /* 0x2C */ func_80115F10_StructC *p2C;
-} func_80115F10_StructB;
-typedef struct func_80115F10_StructA {
+    /* 0x2C */ cam_battle_2p_init1_StructC *p2C;
+} cam_battle_2p_init1_StructB;
+typedef struct cam_battle_2p_init1_StructA {
     /* 0x000 */ u8 pad0[0x54];
-    /* 0x054 */ func_80115F10_StructB *unk54;
+    /* 0x054 */ cam_battle_2p_init1_StructB *unk54;
     /* 0x058 */ u8 pad58[0x88];
-    /* 0x0E0 */ func_80115F10_StructB *unkE0;
-    /* 0x0E4 */ func_80115F10_StructB *unkE4;
-    /* 0x0E8 */ func_80115F10_StructB *unkE8;
+    /* 0x0E0 */ cam_battle_2p_init1_StructB *unkE0;
+    /* 0x0E4 */ cam_battle_2p_init1_StructB *unkE4;
+    /* 0x0E8 */ cam_battle_2p_init1_StructB *unkE8;
     /* 0x0EC */ u8 padEC[4];
     /* 0x0F0 */ s32 unkF0;
     /* 0x0F4 */ u8 padF4;
@@ -246,15 +246,15 @@ typedef struct func_80115F10_StructA {
     /* 0x29C */ f32 unk29C;
     /* 0x2A0 */ f32 unk2A0;
     /* 0x2A4 */ u8 pad2A4[0x1A4];
-    /* 0x448 */ func_80115F10_StructB **unk448;
+    /* 0x448 */ cam_battle_2p_init1_StructB **unk448;
     /* 0x44C */ u8 pad44C[0xBE5];
     /* 0x1031 */ u8 unk1031;
-} func_80115F10_StructA;
-extern func_80115F10_StructA D_801BBBF0;
-extern void func_800058DC(func_80115F10_StructB *, void *);
+} cam_battle_2p_init1_StructA;
+extern cam_battle_2p_init1_StructA D_801BBBF0;
+extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
 
 
-typedef struct func_80116150_StructState {
+typedef struct cam_battle_2p_init2_StructState {
     u8 pad0[0x230];
     u8 flag230;
     u8 flag231;
@@ -262,9 +262,9 @@ typedef struct func_80116150_StructState {
     f32 f380;
     u8 pad384[4];
     f32 f388;
-} func_80116150_StructState;
+} cam_battle_2p_init2_StructState;
 
-#define STATE (*(func_80116150_StructState *)&D_801BBBF0)
+#define STATE (*(cam_battle_2p_init2_StructState *)&D_801BBBF0)
 #define OLD_ANGLE (*(s16 *)D_801BBB40)
 
 extern volatile s32 D_801636F4[];
@@ -284,7 +284,7 @@ extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 #define ANGLE_SIGN(a, s) ((s) ? (((a) & 0x1FFF) - 0x2000) : ((a) & 0x1FFF))
 #define ABS(a) (((a) < 0) ? -(a) : (a))
 
-void func_80116150(func_80115F10_StructB *arg0, s32 arg1) {
+void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
     s16 angle;
     f32 dx;
     f32 dy;
@@ -299,7 +299,7 @@ void func_80116150(func_80115F10_StructB *arg0, s32 arg1) {
     s32 r;
     s32 oldAngle;
     u8 mode;
-    func_80115F10_StructC *p;
+    cam_battle_2p_init1_StructC *p;
 
     if (D_801BBBF0.unkE0 != NULL && D_801BBBF0.unkF0 != 0 && D_801BBBF0.unkF5 != 0) {
         if (STATE.flag230 == 0) {
@@ -367,10 +367,10 @@ void func_80116150(func_80115F10_StructB *arg0, s32 arg1) {
                 }
             } else {
                 D_801BBBF0.unk299 = 1;
-                func_800058DC(arg0, func_801166C8);
+                func_800058DC(arg0, cam_battle_2p_main);
             }
         } else {
-            func_800058DC(arg0, func_801166C8);
+            func_800058DC(arg0, cam_battle_2p_main);
             return;
         }
         if ((f64)distance > 20.0) {
@@ -413,40 +413,40 @@ void func_80116150(func_80115F10_StructB *arg0, s32 arg1) {
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_8010843C
-#undef func_80115F10_StructA
-#undef func_80115F10_StructB
-#undef func_80115F10_StructC
+#undef cam_battle_2p_init1_StructA
+#undef cam_battle_2p_init1_StructB
+#undef cam_battle_2p_init1_StructC
 
-#define D_801636F4 D_801636F4__func_801166C8
-#define D_80163C8C D_80163C8C__func_801166C8
-#define D_80163C90 D_80163C90__func_801166C8
-#define D_80163C94 D_80163C94__func_801166C8
-#define D_80163C9C D_80163C9C__func_801166C8
-#define D_801BBB44 D_801BBB44__func_801166C8
-#define D_801BBB48 D_801BBB48__func_801166C8
-#define D_801BBB4C D_801BBB4C__func_801166C8
-#define D_801BBB50 D_801BBB50__func_801166C8
-#define D_801BBB54 D_801BBB54__func_801166C8
-#define D_801BBB58 D_801BBB58__func_801166C8
-#define D_801BBB74 D_801BBB74__func_801166C8
-#define D_801BBB78 D_801BBB78__func_801166C8
-#define D_801BBB7C D_801BBB7C__func_801166C8
-#define D_801BBBF0 D_801BBBF0__func_801166C8
-#define func_800058DC func_800058DC__func_801166C8
-#define func_8001DFFC func_8001DFFC__func_801166C8
-#define func_8001EAD0 func_8001EAD0__func_801166C8
-#define func_8001EB64 func_8001EB64__func_801166C8
-#define func_8001EF38 func_8001EF38__func_801166C8
-#define func_8002FC20 func_8002FC20__func_801166C8
-#define func_80114728 func_80114728__func_801166C8
-#define func_80115F10_StructA func_80115F10_StructA__func_801166C8
-#define func_80115F10_StructB func_80115F10_StructB__func_801166C8
-#define func_80115F10_StructC func_80115F10_StructC__func_801166C8
-#define func_80116150 func_80116150__func_801166C8
-#define func_8011A724 func_8011A724__func_801166C8
+#define D_801636F4 D_801636F4__cam_battle_2p_main
+#define D_80163C8C D_80163C8C__cam_battle_2p_main
+#define D_80163C90 D_80163C90__cam_battle_2p_main
+#define D_80163C94 D_80163C94__cam_battle_2p_main
+#define D_80163C9C D_80163C9C__cam_battle_2p_main
+#define D_801BBB44 D_801BBB44__cam_battle_2p_main
+#define D_801BBB48 D_801BBB48__cam_battle_2p_main
+#define D_801BBB4C D_801BBB4C__cam_battle_2p_main
+#define D_801BBB50 D_801BBB50__cam_battle_2p_main
+#define D_801BBB54 D_801BBB54__cam_battle_2p_main
+#define D_801BBB58 D_801BBB58__cam_battle_2p_main
+#define D_801BBB74 D_801BBB74__cam_battle_2p_main
+#define D_801BBB78 D_801BBB78__cam_battle_2p_main
+#define D_801BBB7C D_801BBB7C__cam_battle_2p_main
+#define D_801BBBF0 D_801BBBF0__cam_battle_2p_main
+#define func_800058DC func_800058DC__cam_battle_2p_main
+#define func_8001DFFC func_8001DFFC__cam_battle_2p_main
+#define func_8001EAD0 func_8001EAD0__cam_battle_2p_main
+#define func_8001EB64 func_8001EB64__cam_battle_2p_main
+#define func_8001EF38 func_8001EF38__cam_battle_2p_main
+#define func_8002FC20 func_8002FC20__cam_battle_2p_main
+#define func_80114728 func_80114728__cam_battle_2p_main
+#define cam_battle_2p_init1_StructA cam_battle_2p_init1_StructA__cam_battle_2p_main
+#define cam_battle_2p_init1_StructB cam_battle_2p_init1_StructB__cam_battle_2p_main
+#define cam_battle_2p_init1_StructC cam_battle_2p_init1_StructC__cam_battle_2p_main
+#define cam_battle_2p_init2 cam_battle_2p_init2__cam_battle_2p_main
+#define func_8011A724 func_8011A724__cam_battle_2p_main
 extern f32 func_8001EAD0(s16);
 /* lastopen study 2026-12-06 (Fable 5.2). try_func: score 491/493 "instructions match but an address is wrong" (2 late-rodata doubles, standalone only). srcbuild infile: IN-FILE MATCH (named-context-isolate), all C neighbours preserved. rule_check: no hard hits (4 soft void-data). Replaces the pad62 no-op with a flag set under (unk231 && unk1031 != 10) and tested by a dead consumer. */
-typedef struct func_80115F10_StructC {
+typedef struct cam_battle_2p_init1_StructC {
     /* 0x00 */ u8 pad0[0x4];
     /* 0x04 */ f32 x;
     /* 0x08 */ f32 y;
@@ -461,20 +461,20 @@ typedef struct func_80115F10_StructC {
     /* 0x3C */ f32 f3C;
     /* 0x40 */ f32 f40;
     /* 0x44 */ f32 f44;
-} func_80115F10_StructC;
-typedef struct func_80115F10_StructB {
+} cam_battle_2p_init1_StructC;
+typedef struct cam_battle_2p_init1_StructB {
     /* 0x00 */ u8 pad0[0x24];
-    /* 0x24 */ struct func_80115F10_StructB *p24;
+    /* 0x24 */ struct cam_battle_2p_init1_StructB *p24;
     /* 0x28 */ u8 pad28[4];
-    /* 0x2C */ func_80115F10_StructC *p2C;
-} func_80115F10_StructB;
-typedef struct func_80115F10_StructA {
+    /* 0x2C */ cam_battle_2p_init1_StructC *p2C;
+} cam_battle_2p_init1_StructB;
+typedef struct cam_battle_2p_init1_StructA {
     /* 0x000 */ u8 pad0[0x54];
-    /* 0x054 */ func_80115F10_StructB *unk54;
+    /* 0x054 */ cam_battle_2p_init1_StructB *unk54;
     /* 0x058 */ u8 pad58[0x88];
-    /* 0x0E0 */ func_80115F10_StructB *unkE0;
-    /* 0x0E4 */ func_80115F10_StructB *unkE4;
-    /* 0x0E8 */ func_80115F10_StructB *unkE8;
+    /* 0x0E0 */ cam_battle_2p_init1_StructB *unkE0;
+    /* 0x0E4 */ cam_battle_2p_init1_StructB *unkE4;
+    /* 0x0E8 */ cam_battle_2p_init1_StructB *unkE8;
     /* 0x0EC */ u8 padEC[4];
     /* 0x0F0 */ s32 unkF0;
     /* 0x0F4 */ u8 padF4;
@@ -485,26 +485,26 @@ typedef struct func_80115F10_StructA {
     /* 0x29C */ f32 unk29C;
     /* 0x2A0 */ f32 unk2A0;
     /* 0x2A4 */ u8 pad2A4[0x1A4];
-    /* 0x448 */ func_80115F10_StructB **unk448;
+    /* 0x448 */ cam_battle_2p_init1_StructB **unk448;
     /* 0x44C */ u8 pad44C[0xBE5];
     /* 0x1031 */ u8 unk1031;
-} func_80115F10_StructA;
-extern func_80115F10_StructA D_801BBBF0;
-extern void func_800058DC(func_80115F10_StructB *, void *);
-extern void func_80116150();
+} cam_battle_2p_init1_StructA;
+extern cam_battle_2p_init1_StructA D_801BBBF0;
+extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
+extern void cam_battle_2p_init2();
 
-typedef struct func_801166C8_StructA {
-    u8 pad0[0x40]; func_80115F10_StructB *p40;
-    u8 pad44[0x9C]; func_80115F10_StructB *unkE0;
-    u8 padE4[4]; func_80115F10_StructB *unkE8;
+typedef struct cam_battle_2p_main_StructA {
+    u8 pad0[0x40]; cam_battle_2p_init1_StructB *p40;
+    u8 pad44[0x9C]; cam_battle_2p_init1_StructB *unkE0;
+    u8 padE4[4]; cam_battle_2p_init1_StructB *unkE8;
     u8 padEC[4]; s32 unkF0; u8 padF4, unkF5;
     u8 padF6[0x13A]; u8 unk230, unk231; s16 unk232;
     u8 pad234[0x68]; f32 unk29C, unk2A0;
     u8 pad2A4[9], unk2AD, pad2AE[7], unk2B5;
-    u8 pad2B6[0x192]; func_80115F10_StructB **unk448;
+    u8 pad2B6[0x192]; cam_battle_2p_init1_StructB **unk448;
     u8 pad44C[0xBE5], unk1031;
-} func_801166C8_StructA;
-#define G (*(func_801166C8_StructA *)&D_801BBBF0)
+} cam_battle_2p_main_StructA;
+#define G (*(cam_battle_2p_main_StructA *)&D_801BBBF0)
 #define ANG (*(s16 *)D_801BBB40)
 extern void func_8011A724(s32);
 extern void func_80114728(void), func_80114758(void);
@@ -528,19 +528,19 @@ extern f32 D_801BBB78;
 extern f32 D_801BBB7C;
 #define COPY_TARGET() do { D_801BBB68 = (*G.unk448)->p24->p2C->x; D_801BBB50 = D_801BBB68; D_801BBB6C = (*G.unk448)->p24->p2C->y; D_801BBB54 = D_801BBB6C; D_801BBB70 = (*G.unk448)->p24->p2C->z; D_801BBB58 = D_801BBB70; } while (0)
 
-void func_801166C8(func_80115F10_StructB *arg0, s32 arg1) {
+void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
     s16 delta, sp64, flag, sp60;
     f32 dx, dz, sp54;
     s32 diff;
     f32 sp4C, sp48, sp44;
     f64 dist;
-    func_80115F10_StructC *p;
+    cam_battle_2p_init1_StructC *p;
     if (G.unk1031 != 15) {
         G.unkE8->p2C->f24 = G.unk29C;
         G.unkE8->p2C->f28 = G.unk2A0;
         if (G.unk2AD) {
             if (G.unk2B5 == 1) { func_8011A724(1); func_8011A7FC(); }
-            else if (G.unk2B5 == 2) { func_800058DC(arg0, func_80116150); return; }
+            else if (G.unk2B5 == 2) { func_800058DC(arg0, cam_battle_2p_init2); return; }
             else { G.unk2AD = 0; G.unk2B5 = 0; }
         }
         if (G.unkE0 && G.unkF0 && G.unkF5) {
@@ -597,15 +597,15 @@ void func_801166C8(func_80115F10_StructB *arg0, s32 arg1) {
             sp64 = ((arg1 / 16) << 16) >> 16; sp64 += ANG;
             sp54 = func_8001EB64((sp64 = sp64 & 0x1fff)) * sp44;
             arg1 = (s32)G.unkE8->p2C;
-            ((func_80115F10_StructC *)arg1)->f30 = ((func_80115F10_StructC *)arg1)->f3C - sp54;
+            ((cam_battle_2p_init1_StructC *)arg1)->f30 = ((cam_battle_2p_init1_StructC *)arg1)->f3C - sp54;
             G.unkE8->p2C->f34 = (D_801BBB48 + D_801BBB54) * 0.5 + 35.0;
             sp54 = func_8001EAD0((s32)sp64) * sp44;
             arg1 = (s32)G.unkE8->p2C;
-            ((func_80115F10_StructC *)arg1)->f38 = ((func_80115F10_StructC *)arg1)->f44 - sp54;
+            ((cam_battle_2p_init1_StructC *)arg1)->f38 = ((cam_battle_2p_init1_StructC *)arg1)->f44 - sp54;
             G.unk232 = sp64; ANG = sp64;
             D_80163C20 = G.unkE8->p2C->f3C; D_80163C24 = G.unkE8->p2C->f40; D_80163C28 = G.unkE8->p2C->f44;
             arg1 = (s32)G.unkE8->p2C;
-            D_801BBB74 = ((func_80115F10_StructC *)arg1)->f30; D_801BBB78 = ((func_80115F10_StructC *)arg1)->f34; D_801BBB7C = ((func_80115F10_StructC *)arg1)->f38;
+            D_801BBB74 = ((cam_battle_2p_init1_StructC *)arg1)->f30; D_801BBB78 = ((cam_battle_2p_init1_StructC *)arg1)->f34; D_801BBB7C = ((cam_battle_2p_init1_StructC *)arg1)->f38;
             p = G.unkE0->p2C;
             D_80163C8C = p->x; D_80163C90 = p->y; D_80163C94 = p->z;
         }
@@ -636,9 +636,9 @@ void func_801166C8(func_80115F10_StructB *arg0, s32 arg1) {
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_80114728
-#undef func_80115F10_StructA
-#undef func_80115F10_StructB
-#undef func_80115F10_StructC
-#undef func_80116150
+#undef cam_battle_2p_init1_StructA
+#undef cam_battle_2p_init1_StructB
+#undef cam_battle_2p_init1_StructC
+#undef cam_battle_2p_init2
 #undef func_8011A724
 

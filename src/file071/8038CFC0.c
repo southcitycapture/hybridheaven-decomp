@@ -4,56 +4,56 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038D74C();
-u32 D_8038DA20[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D74C, (u32)func_8022B4A4, 0, 0 };
+extern void cpuBoneSkinManMoveInit();
+extern void cpuBoneSkinManAttackThinkInit();
+u32 D_8038DA20[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuBoneSkinManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBoneSkinManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500();
-extern void func_8038CFF4();
+extern void cpuBoneSkinManMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuBoneSkinManMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuBoneSkinManMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8022B640 func_8022B640__func_8038CFF4
-#define func_8038D7D4_StructG func_8038D7D4_StructG__func_8038CFF4
-typedef struct func_8038D7D4_StructG {
+#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove
+#define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove
+#define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove
+#define D_801BC03C D_801BC03C__cpuBoneSkinManMove
+#define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove
+#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove
+#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove
+#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove
+#define func_80228C20 func_80228C20__cpuBoneSkinManMove
+#define func_80228D90 func_80228D90__cpuBoneSkinManMove
+#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove
+#define func_80229260 func_80229260__cpuBoneSkinManMove
+#define func_802292D0 func_802292D0__cpuBoneSkinManMove
+#define func_8022B640 func_8022B640__cpuBoneSkinManMove
+#define cpuBoneSkinManAttackThink_StructG cpuBoneSkinManAttackThink_StructG__cpuBoneSkinManMove
+typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D7D4_StructG;
-extern func_8038D7D4_StructG D_801BBBF0;
+} cpuBoneSkinManAttackThink_StructG;
+extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640(s32);
 
 
-typedef struct func_8038CFF4_StructC {
+typedef struct cpuBoneSkinManMove_StructC {
     u8 pad0[0xC];
     s32 unkC;
-} func_8038CFF4_StructC;
+} cpuBoneSkinManMove_StructC;
 
-typedef struct func_8038CFF4_StructA {
+typedef struct cpuBoneSkinManMove_StructA {
     u8 pad0[0xC];
-    func_8038CFF4_StructC *unkC;
+    cpuBoneSkinManMove_StructC *unkC;
     u8 pad10[0x90 - 0x10];
     u8 unk90;
     u8 unk91;
@@ -63,9 +63,9 @@ typedef struct func_8038CFF4_StructA {
     s16 unk96;
     u8 pad98[0x9C - 0x98];
     u32 unk9C;
-} func_8038CFF4_StructA;
+} cpuBoneSkinManMove_StructA;
 
-typedef struct func_8038CFF4_StructB {
+typedef struct cpuBoneSkinManMove_StructB {
     u8 pad0[4];
     u16 unk4;
     s16 unk6;
@@ -100,7 +100,7 @@ typedef struct func_8038CFF4_StructB {
     u8 unk328;
     u8 unk329;
     s16 unk32A;
-} func_8038CFF4_StructB;
+} cpuBoneSkinManMove_StructB;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -133,46 +133,46 @@ extern u8 D_801BBCAC[];
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#undef func_8038D7D4_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_839df435
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_839df435
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_839df435
-#define D_801BC03C D_801BC03C__func_8038CFF4_839df435
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_839df435
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_839df435
-#define func_8001EB64 func_8001EB64__func_8038CFF4_839df435
-#define func_8001EF38 func_8001EF38__func_8038CFF4_839df435
-#define func_80228C20 func_80228C20__func_8038CFF4_839df435
-#define func_80228D90 func_80228D90__func_8038CFF4_839df435
-#define func_80228FD0 func_80228FD0__func_8038CFF4_839df435
-#define func_80229260 func_80229260__func_8038CFF4_839df435
-#define func_802292D0 func_802292D0__func_8038CFF4_839df435
-#define func_8022B640 func_8022B640__func_8038CFF4_839df435
-#define func_8038CFF4_StructA func_8038CFF4_StructA__func_8038CFF4_839df435
-#define func_8038CFF4_StructB func_8038CFF4_StructB__func_8038CFF4_839df435
-#define func_8038CFF4_StructC func_8038CFF4_StructC__func_8038CFF4_839df435
-#define func_8038D7D4_StructG func_8038D7D4_StructG__func_8038CFF4_839df435
-typedef struct func_8038D7D4_StructG {
+#undef cpuBoneSkinManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove_839df435
+#define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove_839df435
+#define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove_839df435
+#define D_801BC03C D_801BC03C__cpuBoneSkinManMove_839df435
+#define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove_839df435
+#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove_839df435
+#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove_839df435
+#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove_839df435
+#define func_80228C20 func_80228C20__cpuBoneSkinManMove_839df435
+#define func_80228D90 func_80228D90__cpuBoneSkinManMove_839df435
+#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove_839df435
+#define func_80229260 func_80229260__cpuBoneSkinManMove_839df435
+#define func_802292D0 func_802292D0__cpuBoneSkinManMove_839df435
+#define func_8022B640 func_8022B640__cpuBoneSkinManMove_839df435
+#define cpuBoneSkinManMove_StructA cpuBoneSkinManMove_StructA__cpuBoneSkinManMove_839df435
+#define cpuBoneSkinManMove_StructB cpuBoneSkinManMove_StructB__cpuBoneSkinManMove_839df435
+#define cpuBoneSkinManMove_StructC cpuBoneSkinManMove_StructC__cpuBoneSkinManMove_839df435
+#define cpuBoneSkinManAttackThink_StructG cpuBoneSkinManAttackThink_StructG__cpuBoneSkinManMove_839df435
+typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D7D4_StructG;
-extern func_8038D7D4_StructG D_801BBBF0;
+} cpuBoneSkinManAttackThink_StructG;
+extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
 
 
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640(s32);
 
-typedef struct func_8038CFF4_StructC {
+typedef struct cpuBoneSkinManMove_StructC {
     u8 pad0[0xC];
     s32 unkC;
-} func_8038CFF4_StructC;
+} cpuBoneSkinManMove_StructC;
 
-typedef struct func_8038CFF4_StructA {
+typedef struct cpuBoneSkinManMove_StructA {
     u8 pad0[0xC];
-    func_8038CFF4_StructC *unkC;
+    cpuBoneSkinManMove_StructC *unkC;
     u8 pad10[0x90 - 0x10];
     u8 unk90;
     u8 unk91;
@@ -182,9 +182,9 @@ typedef struct func_8038CFF4_StructA {
     s16 unk96;
     u8 pad98[0x9C - 0x98];
     u32 unk9C;
-} func_8038CFF4_StructA;
+} cpuBoneSkinManMove_StructA;
 
-typedef struct func_8038CFF4_StructB {
+typedef struct cpuBoneSkinManMove_StructB {
     u8 pad0[4];
     u16 unk4;
     s16 unk6;
@@ -219,7 +219,7 @@ typedef struct func_8038CFF4_StructB {
     u8 unk328;
     u8 unk329;
     s16 unk32A;
-} func_8038CFF4_StructB;
+} cpuBoneSkinManMove_StructB;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -252,48 +252,48 @@ extern u8 D_801BBCAC[];
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#undef func_8038CFF4_StructA
-#undef func_8038CFF4_StructB
-#undef func_8038CFF4_StructC
-#undef func_8038D7D4_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_5e5228d9
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_5e5228d9
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_5e5228d9
-#define D_801BC03C D_801BC03C__func_8038CFF4_5e5228d9
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_5e5228d9
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_5e5228d9
-#define func_8001EB64 func_8001EB64__func_8038CFF4_5e5228d9
-#define func_8001EF38 func_8001EF38__func_8038CFF4_5e5228d9
-#define func_80228C20 func_80228C20__func_8038CFF4_5e5228d9
-#define func_80228D90 func_80228D90__func_8038CFF4_5e5228d9
-#define func_80228FD0 func_80228FD0__func_8038CFF4_5e5228d9
-#define func_80229260 func_80229260__func_8038CFF4_5e5228d9
-#define func_802292D0 func_802292D0__func_8038CFF4_5e5228d9
-#define func_8022B640 func_8022B640__func_8038CFF4_5e5228d9
-#define func_8038CFF4_StructA func_8038CFF4_StructA__func_8038CFF4_5e5228d9
-#define func_8038CFF4_StructB func_8038CFF4_StructB__func_8038CFF4_5e5228d9
-#define func_8038CFF4_StructC func_8038CFF4_StructC__func_8038CFF4_5e5228d9
-#define func_8038D7D4_StructG func_8038D7D4_StructG__func_8038CFF4_5e5228d9
-typedef struct func_8038D7D4_StructG {
+#undef cpuBoneSkinManMove_StructA
+#undef cpuBoneSkinManMove_StructB
+#undef cpuBoneSkinManMove_StructC
+#undef cpuBoneSkinManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove_5e5228d9
+#define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove_5e5228d9
+#define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove_5e5228d9
+#define D_801BC03C D_801BC03C__cpuBoneSkinManMove_5e5228d9
+#define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove_5e5228d9
+#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove_5e5228d9
+#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove_5e5228d9
+#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove_5e5228d9
+#define func_80228C20 func_80228C20__cpuBoneSkinManMove_5e5228d9
+#define func_80228D90 func_80228D90__cpuBoneSkinManMove_5e5228d9
+#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove_5e5228d9
+#define func_80229260 func_80229260__cpuBoneSkinManMove_5e5228d9
+#define func_802292D0 func_802292D0__cpuBoneSkinManMove_5e5228d9
+#define func_8022B640 func_8022B640__cpuBoneSkinManMove_5e5228d9
+#define cpuBoneSkinManMove_StructA cpuBoneSkinManMove_StructA__cpuBoneSkinManMove_5e5228d9
+#define cpuBoneSkinManMove_StructB cpuBoneSkinManMove_StructB__cpuBoneSkinManMove_5e5228d9
+#define cpuBoneSkinManMove_StructC cpuBoneSkinManMove_StructC__cpuBoneSkinManMove_5e5228d9
+#define cpuBoneSkinManAttackThink_StructG cpuBoneSkinManAttackThink_StructG__cpuBoneSkinManMove_5e5228d9
+typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D7D4_StructG;
-extern func_8038D7D4_StructG D_801BBBF0;
+} cpuBoneSkinManAttackThink_StructG;
+extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640(s32);
 
 
-typedef struct func_8038CFF4_StructC {
+typedef struct cpuBoneSkinManMove_StructC {
     u8 pad0[0xC];
     s32 unkC;
-} func_8038CFF4_StructC;
+} cpuBoneSkinManMove_StructC;
 
-typedef struct func_8038CFF4_StructA {
+typedef struct cpuBoneSkinManMove_StructA {
     u8 pad0[0xC];
-    func_8038CFF4_StructC *unkC;
+    cpuBoneSkinManMove_StructC *unkC;
     u8 pad10[0x90 - 0x10];
     u8 unk90;
     u8 unk91;
@@ -303,9 +303,9 @@ typedef struct func_8038CFF4_StructA {
     s16 unk96;
     u8 pad98[0x9C - 0x98];
     u32 unk9C;
-} func_8038CFF4_StructA;
+} cpuBoneSkinManMove_StructA;
 
-typedef struct func_8038CFF4_StructB {
+typedef struct cpuBoneSkinManMove_StructB {
     u8 pad0[4];
     u16 unk4;
     s16 unk6;
@@ -345,7 +345,7 @@ typedef struct func_8038CFF4_StructB {
     u8 unk328;
     u8 unk329;
     s16 unk32A;
-} func_8038CFF4_StructB;
+} cpuBoneSkinManMove_StructB;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -361,19 +361,19 @@ extern u8 D_801BBCAC[];
 #define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
 #define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
 
-void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
+void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
     s16 t;
     s16 sp34;
-    func_8038CFF4_StructB *sp30;
-    func_8038CFF4_StructB *a1;
-    func_8038CFF4_StructB *v1;
+    cpuBoneSkinManMove_StructB *sp30;
+    cpuBoneSkinManMove_StructB *a1;
+    cpuBoneSkinManMove_StructB *v1;
     f32 sp24;
     s32 bb;
 
     sp34 = (s16)(0x2800 - G232) & 0x1FFF;
-    sp30 = (G.unkDC == arg0->unkC->unkC) ? (func_8038CFF4_StructB *)D_801BBC8C : (func_8038CFF4_StructB *)D_801BBCAC;
-    a1 = (G.unkDC == arg0->unkC->unkC) ? (func_8038CFF4_StructB *)D_801BC03C : (func_8038CFF4_StructB *)D_801BC3D8;
-    v1 = (G.unkDC == arg0->unkC->unkC) ? (func_8038CFF4_StructB *)D_801BC3D8 : (func_8038CFF4_StructB *)D_801BC03C;
+    sp30 = (G.unkDC == arg0->unkC->unkC) ? (cpuBoneSkinManMove_StructB *)D_801BBC8C : (cpuBoneSkinManMove_StructB *)D_801BBCAC;
+    a1 = (G.unkDC == arg0->unkC->unkC) ? (cpuBoneSkinManMove_StructB *)D_801BC03C : (cpuBoneSkinManMove_StructB *)D_801BC3D8;
+    v1 = (G.unkDC == arg0->unkC->unkC) ? (cpuBoneSkinManMove_StructB *)D_801BC3D8 : (cpuBoneSkinManMove_StructB *)D_801BC03C;
     if (arg0->unk91 == 1 && G.unk1031 == 7) {
         arg0->unk91 = 2;
     }
@@ -521,31 +521,31 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#undef func_8038CFF4_StructA
-#undef func_8038CFF4_StructB
-#undef func_8038CFF4_StructC
-#undef func_8038D7D4_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_839df435
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_839df435
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_839df435
-#define D_801BC03C D_801BC03C__func_8038CFF4_839df435
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_839df435
+#undef cpuBoneSkinManMove_StructA
+#undef cpuBoneSkinManMove_StructB
+#undef cpuBoneSkinManMove_StructC
+#undef cpuBoneSkinManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove_839df435
+#define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove_839df435
+#define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove_839df435
+#define D_801BC03C D_801BC03C__cpuBoneSkinManMove_839df435
+#define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove_839df435
 #define G D_801BBBF0
 #define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
 #define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_839df435
-#define func_8001EB64 func_8001EB64__func_8038CFF4_839df435
-#define func_8001EF38 func_8001EF38__func_8038CFF4_839df435
-#define func_80228C20 func_80228C20__func_8038CFF4_839df435
-#define func_80228D90 func_80228D90__func_8038CFF4_839df435
-#define func_80228FD0 func_80228FD0__func_8038CFF4_839df435
-#define func_80229260 func_80229260__func_8038CFF4_839df435
-#define func_802292D0 func_802292D0__func_8038CFF4_839df435
-#define func_8022B640 func_8022B640__func_8038CFF4_839df435
-#define func_8038CFF4_StructA func_8038CFF4_StructA__func_8038CFF4_839df435
-#define func_8038CFF4_StructB func_8038CFF4_StructB__func_8038CFF4_839df435
-#define func_8038CFF4_StructC func_8038CFF4_StructC__func_8038CFF4_839df435
-#define func_8038D7D4_StructG func_8038D7D4_StructG__func_8038CFF4_839df435
+#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove_839df435
+#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove_839df435
+#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove_839df435
+#define func_80228C20 func_80228C20__cpuBoneSkinManMove_839df435
+#define func_80228D90 func_80228D90__cpuBoneSkinManMove_839df435
+#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove_839df435
+#define func_80229260 func_80229260__cpuBoneSkinManMove_839df435
+#define func_802292D0 func_802292D0__cpuBoneSkinManMove_839df435
+#define func_8022B640 func_8022B640__cpuBoneSkinManMove_839df435
+#define cpuBoneSkinManMove_StructA cpuBoneSkinManMove_StructA__cpuBoneSkinManMove_839df435
+#define cpuBoneSkinManMove_StructB cpuBoneSkinManMove_StructB__cpuBoneSkinManMove_839df435
+#define cpuBoneSkinManMove_StructC cpuBoneSkinManMove_StructC__cpuBoneSkinManMove_839df435
+#define cpuBoneSkinManAttackThink_StructG cpuBoneSkinManAttackThink_StructG__cpuBoneSkinManMove_839df435
 #undef G
 #undef G232
 #undef GB90
@@ -563,28 +563,28 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#undef func_8038CFF4_StructA
-#undef func_8038CFF4_StructB
-#undef func_8038CFF4_StructC
-#undef func_8038D7D4_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
+#undef cpuBoneSkinManMove_StructA
+#undef cpuBoneSkinManMove_StructB
+#undef cpuBoneSkinManMove_StructC
+#undef cpuBoneSkinManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManMove
+#define D_801BBC8C D_801BBC8C__cpuBoneSkinManMove
+#define D_801BBCAC D_801BBCAC__cpuBoneSkinManMove
+#define D_801BC03C D_801BC03C__cpuBoneSkinManMove
+#define D_801BC3D8 D_801BC3D8__cpuBoneSkinManMove
 #define G D_801BBBF0
 #define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
 #define GB90 (*(f32 *)((u8 *)&D_801BBBF0 + 0xB90))
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8022B640 func_8022B640__func_8038CFF4
-#define func_8038D7D4_StructG func_8038D7D4_StructG__func_8038CFF4
+#define func_8001EAD0 func_8001EAD0__cpuBoneSkinManMove
+#define func_8001EB64 func_8001EB64__cpuBoneSkinManMove
+#define func_8001EF38 func_8001EF38__cpuBoneSkinManMove
+#define func_80228C20 func_80228C20__cpuBoneSkinManMove
+#define func_80228D90 func_80228D90__cpuBoneSkinManMove
+#define func_80228FD0 func_80228FD0__cpuBoneSkinManMove
+#define func_80229260 func_80229260__cpuBoneSkinManMove
+#define func_802292D0 func_802292D0__cpuBoneSkinManMove
+#define func_8022B640 func_8022B640__cpuBoneSkinManMove
+#define cpuBoneSkinManAttackThink_StructG cpuBoneSkinManAttackThink_StructG__cpuBoneSkinManMove
 #undef G
 #undef G232
 #undef GB90
@@ -602,14 +602,14 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#undef func_8038D7D4_StructG
+#undef cpuBoneSkinManAttackThink_StructG
 
 
 extern void func_80229404(void *);
 extern void func_80229CE0(void *, void *, s32);
 extern s32 func_8022B640(s32);
 
-void func_8038D668(void *arg0, void *arg1, void *arg2) {
+void cpuBoneSkinManChooseAttack(void *arg0, void *arg1, void *arg2) {
     u8 *p0 = (u8 *) arg0;
     u8 *p1 = (u8 *) arg1;
     u8 *p2 = (u8 *) arg2;
@@ -633,7 +633,7 @@ void func_8038D668(void *arg0, void *arg1, void *arg2) {
 }
 
 
-struct func_8038D74C_Struct {
+struct cpuBoneSkinManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
 };
@@ -641,10 +641,10 @@ struct func_8038D74C_Struct {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-#define func_8038D7D4 func_8038D7D4__decl51
-extern u8 func_8038D7D4[];
+#define cpuBoneSkinManAttackThink cpuBoneSkinManAttackThink__decl51
+extern u8 cpuBoneSkinManAttackThink[];
 
-void func_8038D74C(struct func_8038D74C_Struct *arg0, void *arg1) {
+void cpuBoneSkinManAttackThinkInit(struct cpuBoneSkinManAttackThinkInit_Struct *arg0, void *arg1) {
     void *var_a1;
     void *var_a2;
 
@@ -659,24 +659,24 @@ void func_8038D74C(struct func_8038D74C_Struct *arg0, void *arg1) {
         var_a2 = D_801BC03C;
     }
     func_80229500(arg0, var_a1, var_a2);
-    func_8038D668(arg0, var_a1, var_a2);
-    func_800058DC(arg0, func_8038D7D4);
+    cpuBoneSkinManChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, cpuBoneSkinManAttackThink);
 }
-#undef func_8038D7D4
+#undef cpuBoneSkinManAttackThink
 
-#define D_801BBBF0 D_801BBBF0__func_8038D7D4
-#define D_8038D7D4 D_8038D7D4__func_8038D7D4
-#define func_8022AB58 func_8022AB58__func_8038D7D4
-#define func_8022B3E0 func_8022B3E0__func_8038D7D4
+#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManAttackThink
+#define D_8038D7D4 D_8038D7D4__cpuBoneSkinManAttackThink
+#define func_8022AB58 func_8022AB58__cpuBoneSkinManAttackThink
+#define func_8022B3E0 func_8022B3E0__cpuBoneSkinManAttackThink
 extern u8 D_8038D7D4[];
 
-typedef struct func_8038D7D4_StructG {
+typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D7D4_StructG;
-typedef struct func_8038D7D4_StructO {
+} cpuBoneSkinManAttackThink_StructG;
+typedef struct cpuBoneSkinManAttackThink_StructO {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x91 - 0x10];
@@ -689,8 +689,8 @@ typedef struct func_8038D7D4_StructO {
     u8 unkA8;
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
-} func_8038D7D4_StructO;
-typedef struct func_8038D7D4_StructP {
+} cpuBoneSkinManAttackThink_StructO;
+typedef struct cpuBoneSkinManAttackThink_StructP {
     u8 pad0[0x30];
     union {
         u16 h;
@@ -707,36 +707,36 @@ typedef struct func_8038D7D4_StructP {
         u32 p : 2;
         u32 g : 1;
     } unk38;
-} func_8038D7D4_StructP;
+} cpuBoneSkinManAttackThink_StructP;
 
-extern func_8038D7D4_StructG D_801BBBF0;
+extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
 extern s32 func_8022AB58();
 extern void func_8022B3E0();
 
-#define CALL() func_8038D668(arg0, a3, a2)
+#define CALL() cpuBoneSkinManChooseAttack(arg0, a3, a2)
 
 #undef CALL
 #undef D_801BBBF0
 #undef func_8022AB58
 #undef func_8022B3E0
-#define D_801BBBF0 D_801BBBF0__func_8038D7D4_f918df01
-#define func_8022AB58 func_8022AB58__func_8038D7D4_f918df01
-#define func_8022B3E0 func_8022B3E0__func_8038D7D4_f918df01
-#define func_8038D668 func_8038D668__func_8038D7D4_f918df01
-#define func_8038D7D4_StructG func_8038D7D4_StructG__func_8038D7D4_f918df01
-#define func_8038D7D4_StructO func_8038D7D4_StructO__func_8038D7D4_f918df01
-#define func_8038D7D4_StructP func_8038D7D4_StructP__func_8038D7D4_f918df01
-typedef struct func_8038D7D4_StructG {
+#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManAttackThink_f918df01
+#define func_8022AB58 func_8022AB58__cpuBoneSkinManAttackThink_f918df01
+#define func_8022B3E0 func_8022B3E0__cpuBoneSkinManAttackThink_f918df01
+#define cpuBoneSkinManChooseAttack cpuBoneSkinManChooseAttack__cpuBoneSkinManAttackThink_f918df01
+#define cpuBoneSkinManAttackThink_StructG cpuBoneSkinManAttackThink_StructG__cpuBoneSkinManAttackThink_f918df01
+#define cpuBoneSkinManAttackThink_StructO cpuBoneSkinManAttackThink_StructO__cpuBoneSkinManAttackThink_f918df01
+#define cpuBoneSkinManAttackThink_StructP cpuBoneSkinManAttackThink_StructP__cpuBoneSkinManAttackThink_f918df01
+typedef struct cpuBoneSkinManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D7D4_StructG;
-extern func_8038D7D4_StructG D_801BBBF0;
-void func_8038D668(void *arg0, void *arg1, void *arg2);
+} cpuBoneSkinManAttackThink_StructG;
+extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
+void cpuBoneSkinManChooseAttack(void *arg0, void *arg1, void *arg2);
 
 
-typedef struct func_8038D7D4_StructO {
+typedef struct cpuBoneSkinManAttackThink_StructO {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x91 - 0x10];
@@ -749,8 +749,8 @@ typedef struct func_8038D7D4_StructO {
     u8 unkA8;
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
-} func_8038D7D4_StructO;
-typedef struct func_8038D7D4_StructP {
+} cpuBoneSkinManAttackThink_StructO;
+typedef struct cpuBoneSkinManAttackThink_StructP {
     u8 pad0[0x30];
     union {
         u16 h;
@@ -767,18 +767,18 @@ typedef struct func_8038D7D4_StructP {
         u32 p : 2;
         u32 g : 1;
     } unk38;
-} func_8038D7D4_StructP;
+} cpuBoneSkinManAttackThink_StructP;
 extern s32 func_8022AB58();
 extern void func_8022B3E0();
 
-#define CALL() func_8038D668(arg0, a3, a2)
+#define CALL() cpuBoneSkinManChooseAttack(arg0, a3, a2)
 
-void func_8038D7D4(func_8038D7D4_StructO *arg0, s32 arg1) {
-    func_8038D7D4_StructP *a3;
-    func_8038D7D4_StructP *a2;
+void cpuBoneSkinManAttackThink(cpuBoneSkinManAttackThink_StructO *arg0, s32 arg1) {
+    cpuBoneSkinManAttackThink_StructP *a3;
+    cpuBoneSkinManAttackThink_StructP *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038D7D4_StructP *)&D_801BC03C : (func_8038D7D4_StructP *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038D7D4_StructP *)&D_801BC3D8 : (func_8038D7D4_StructP *)&D_801BC03C;
+    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C : (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8;
+    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuBoneSkinManAttackThink_StructP *)&D_801BC3D8 : (cpuBoneSkinManAttackThink_StructP *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;
@@ -789,7 +789,7 @@ void func_8038D7D4(func_8038D7D4_StructO *arg0, s32 arg1) {
         return;
     }
     if (D_801BBBF0.unk1031 == 7) {
-        arg0->unkB0 = func_8038D7D4;
+        arg0->unkB0 = cpuBoneSkinManAttackThink;
         func_800058DC((s32)arg0, func_8022B3E0);
         return;
     }
@@ -827,14 +827,14 @@ void func_8038D7D4(func_8038D7D4_StructO *arg0, s32 arg1) {
 #undef D_801BBBF0
 #undef func_8022AB58
 #undef func_8022B3E0
-#undef func_8038D668
-#undef func_8038D7D4_StructG
-#undef func_8038D7D4_StructO
-#undef func_8038D7D4_StructP
-#define CALL() func_8038D668(arg0, a3, a2)
-#define D_801BBBF0 D_801BBBF0__func_8038D7D4
-#define func_8022AB58 func_8022AB58__func_8038D7D4
-#define func_8022B3E0 func_8022B3E0__func_8038D7D4
+#undef cpuBoneSkinManChooseAttack
+#undef cpuBoneSkinManAttackThink_StructG
+#undef cpuBoneSkinManAttackThink_StructO
+#undef cpuBoneSkinManAttackThink_StructP
+#define CALL() cpuBoneSkinManChooseAttack(arg0, a3, a2)
+#define D_801BBBF0 D_801BBBF0__cpuBoneSkinManAttackThink
+#define func_8022AB58 func_8022AB58__cpuBoneSkinManAttackThink
+#define func_8022B3E0 func_8022B3E0__cpuBoneSkinManAttackThink
 #undef CALL
 #undef D_801BBBF0
 #undef D_8038D7D4

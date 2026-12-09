@@ -4,7 +4,7 @@ extern void func_80127014();
 extern void func_801CC3DC();
 extern struct func_801CC2CC_Struct3 D_801CE6AC;
 
-void func_801CC344(struct func_801CC2CC_Struct1 *arg0, s32 volatile arg1) {
+void func_801CC344(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     struct func_801CC2CC_Struct2 *temp_a1;
     u16 sp1A;
 

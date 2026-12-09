@@ -325,7 +325,6 @@ struct func_801E4434_Struct {
 s32 func_801E2540(s32 arg0, s32 arg1)
 {
   int new_var;
-  unsigned short new_var2;
   u8 **pp;
   func_801E2044();
   if (func_801BF6B0(4)->unkC >= 0x14)
@@ -334,8 +333,7 @@ s32 func_801E2540(s32 arg0, s32 arg1)
     func_8038BD50((-1.89999998f), 15.5f, 155.2f);
     new_var = 8;
     D_8038BD88(-2.0f, 16.1000004f, 167.0f);
-    new_var2 = 0x24;
-    pp = (u8 **) (func_801DAAF0 + new_var2);
+    pp = (u8 **) &D_801DAB14;
     *((f32 *) ((*((u8 **) ((*((u8 **) ((*((u8 **) ((*((u8 **) ((*pp) + new_var))) + new_var))) + 0x24))) + 0x2C))) + 4)) = (-8.69999981f);
     *((f32 *) ((*((u8 **) (0x2C + (*((u8 **) ((*((u8 **) ((*((u8 **) ((*pp) + 8))) + new_var))) + 0x24)))))) + new_var)) = 0.0f;
     *((f32 *) ((*((u8 **) ((*((u8 **) ((*((u8 **) ((*((u8 **) ((*pp) + new_var))) + new_var))) + 0x24))) + 0x2C))) + 0xC)) = 174.199997f;

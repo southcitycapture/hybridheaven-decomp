@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8008DC18[];
+extern u8 gFileLoaderBusy[];
 extern s8 D_801BBBF0;
 typedef struct func_80141268_StructG {
     u8 unk0;
@@ -58,7 +58,7 @@ void func_80141F28(s32 arg) {
     }
     buf = arg0;
     func_80144C40(&buf);
-    buf = D_8008DC18 + 8;
+    buf = gFileLoaderBusy + 8;
     n = 100;
     k = 0x300;
     for (i = 0; i < n; i++) {

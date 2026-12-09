@@ -13,11 +13,8 @@ typedef struct func_80149708_Struct {
 extern s32 D_801492C8();
 
 void func_80149708(func_80149708_Struct *arg0, s32 arg1) {
-    do {
-        if (--arg0->unk3C != 0) {
-            break;
-        }
+    if (--arg0->unk3C == 0) {
         func_80126E88(D_801492C8(arg0->unk90, arg0) & 0xFFFF);
         func_80005700((s32)arg0);
-    } while (0);
+    }
 }

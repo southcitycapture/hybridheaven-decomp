@@ -5,7 +5,7 @@ struct func_8013B19C_Struct {
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct D_8017D460[];
+extern struct func_8013B19C_Struct gSkeletonSetups[];
 extern u8 D_801BBBF0[];
 typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
@@ -183,13 +183,13 @@ typedef struct func_8013B8E0_StructSelection {
 } func_8013B8E0_StructSelection;
 
 extern func_8013B8E0_StructPair D_8017D244;
-extern u16 D_8017DBC0[];
+extern u16 gLimbHitParts[];
 extern u8 D_801E1460[];
 extern void func_8012636C(void *, s32);
 extern void func_8012B1E4(void *, s32);
 extern void func_801394CC(void);
 extern void func_80139528(s32);
-extern s32 func_80139894(void *, void *, s32, u16);
+extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 
 void func_8013B8E0(T_func_8012636C_a0 *arg0, func_8013B8E0_StructO **arg1) {
     func_8013B8E0_StructSelection selection;
@@ -205,7 +205,7 @@ void func_8013B8E0(T_func_8012636C_a0 *arg0, func_8013B8E0_StructO **arg1) {
     obj = arg0->obj;
     sp26 = arg0->unk70;
     selection.index = func_8013B19C(arg0->unk36);
-    e = (func_8013B8E0_StructEntry *)&D_8017D460[selection.index];
+    e = (func_8013B8E0_StructEntry *)&gSkeletonSetups[selection.index];
     func_801394CC();
     mode = e->unk11;
     if (mode != 0) {
@@ -219,7 +219,7 @@ void func_8013B8E0(T_func_8012636C_a0 *arg0, func_8013B8E0_StructO **arg1) {
 zero:
         selection.setupEntry = e;
     }
-    if (func_80139894(arg0, obj, selection.setupEntry->unk18, sp26) != 0) {
+    if (humanoidBuildSkeleton(arg0, obj, selection.setupEntry->unk18, sp26) != 0) {
         func_80005700((s32)arg0);
         return;
     }
@@ -267,7 +267,7 @@ zero:
         func_8012B1E4(arg0, 0);
     }
     for (i = 0; i < obj->count; i++) {
-        arg1[i]->unk2C->unk6C = D_8017DBC0[i];
+        arg1[i]->unk2C->unk6C = gLimbHitParts[i];
         if (obj->mode == 0 || obj->mode == 2) {
             arg1[i]->unk2C->unk6C |= 2;
         } else {

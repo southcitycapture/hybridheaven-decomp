@@ -13,11 +13,22 @@ typedef struct {
     func_8037D1DC_E0S *unk2C;
 } func_8037D1DC_E0;
 typedef struct func_8037BE10_StructGlob {
-    u8 pad[0xE0]; func_8037D1DC_E0 *obj;
-    u8 padE4[0x230-0xE4]; u8 flag; u8 pad231; s16 angle;
-    u8 pad234[0x35A-0x234]; u8 type;
-    u8 pad35B[0xEE4-0x35B]; f32 x,y,z; u16 flags;
-    u8 padEF2[3]; u8 mode; u8 padEF6[2]; s32 active; s32 state;
+    u8 pad[0xE0];
+    func_8037D1DC_E0 *obj;
+    u8 padE4[0x230-0xE4];
+    u8 flag;
+    u8 pad231;
+    s16 angle;
+    u8 pad234[0x35A-0x234];
+    u8 type;
+    u8 pad35B[0xEE4-0x35B];
+    f32 x,y,z;
+    u16 flags;
+    u8 padEF2[3];
+    u8 mode;
+    u8 padEF6[2];
+    s32 active;
+    s32 state;
 } func_8037BE10_StructGlob;
 extern func_8037BE10_StructGlob D_801BBBF0;
 typedef struct {
@@ -103,7 +114,12 @@ extern f32 D_80388A74;
 extern void func_801C4A5C(void *, s32);
 extern void func_801E5010(void *, s32);
 
-void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
+typedef struct func_8037C8F8_Arg2 {
+    u8 pad0[0x1C];
+    func_8037C8F8_StructSub unk1C;
+} func_8037C8F8_Arg2;
+
+void func_8037C8F8(void *arg0, s32 arg1, func_8037C8F8_Arg2 *arg2, s32 arg3)
 {
     f32 dist;
     f32 savedZ, savedY, savedX;
@@ -113,7 +129,7 @@ void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
     s16 des, diff, angle;
     func_8037C8F8_StructSub *sub;
 
-    sub = (func_8037C8F8_StructSub *)((u8 *)arg2 + 0x1C);
+    sub = &arg2->unk1C;
     savedX = POS->unk4;
     savedY = POS->unk8;
     savedZ = POS->unkC;

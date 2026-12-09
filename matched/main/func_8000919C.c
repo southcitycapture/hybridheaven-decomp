@@ -27,7 +27,7 @@ extern func_8000919C_Global D_800892B0;
 extern func_8000919C_Gfx *D_8008D5BC;
 extern u16 D_80162DF8[];
 extern s16 D_801BBF40;
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 
 #define GP D_8008D5BC
 #define G1(a, b) { func_8000919C_Gfx *_g = (func_8000919C_Gfx *)(GP++); _g->w0 = (a); _g->w1 = (u32)(b); }
@@ -212,7 +212,7 @@ void func_8000919C(func_8000919C_Arg *arg0) {
                     G1(0xF9000000, 1);
                     LOADTLUT(&D_80162DF8[(layer * 2 + arg0->unk2C->unkB) * 16]);
                     m = (s16)(y + 13);
-                    if (func_80001060() == 0) {
+                    if (mainIsHiRes() == 0) {
                         SCISRECT(x << 2, y << 2, (x1 + 1) << 2, (m + 1) << 2, ofs << 5, 0, 1 << 10, 1 << 10);
                     } else {
                         SCISRECT(x << 3, y << 3, (x1 + 1) << 3, (m + 1) << 3, ofs << 5, 0, 1 << 9, 1 << 9);

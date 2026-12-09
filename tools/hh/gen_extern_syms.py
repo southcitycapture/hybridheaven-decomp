@@ -5,6 +5,7 @@ import re, glob, os, json
 import bss_layout
 import data_layout
 import data_to_c
+import symnames      # given names (symbol_names.tsv) count as their address names did (docs/NAMING.md)
 BSS_INPUTS = {'asm/data/%s/%s.bss.s' % key for key in bss_layout.owners()}
 DATA_INPUTS = data_layout.asm_inputs()    # splat's dump of a C unit's own .data span: compared, not linked
 ref = set(); defined = set(); aliases = set()
@@ -37,10 +38,10 @@ for p in glob.glob("asm/**/*.s", recursive=True):
 for p in glob.glob("src/**/*.c", recursive=True):
     s = open(p).read()
     ref |= set(re.findall(r'\b((?:func_|D_|B_)[0-9A-F]{8})\b', s))
-    aliases |= set(re.findall(r'^#define ((?:func_|D_|B_)[0-9A-F]{8}) (\1__\w+)$', s, re.M))   # srcbuild private names
+    aliases |= set(re.findall(r'^#define ((?:func_|D_|B_)[0-9A-F]{8}|%s) (\1__\w+)$' % symnames.SYM, s, re.M))   # srcbuild private names
     # Self-contained worker snippets can spell the private alias directly instead of defining a macro for it.
-    aliases |= {(base, base + suffix) for base, suffix in re.findall(r'\b((?:func_|D_|B_)[0-9A-F]{8})(__\w+)\b', s)}
-    defined |= set(re.findall(r'^[A-Za-z_][\w\s\*]*?\b(func_[0-9A-F]{8})\s*\([^;]*$', s, re.M))
+    aliases |= {(base, base + suffix) for base, suffix in re.findall(r'\b((?:func_|D_|B_)[0-9A-F]{8}|%s)(__\w+)\b' % symnames.SYM, s)}
+    defined |= set(re.findall(r'^[A-Za-z_][\w\s\*]*?\b(%s)\s*\([^;]*$' % symnames.FUNC, s, re.M))
     if p.startswith("src/data/"):
         defined |= set(data_to_c.defined_symbols(s))   # generated .data units define their aligned labels
 known = set()
@@ -65,5 +66,6 @@ with open("build/extern_syms.ld", "w") as o:
     # tools/hh/shift_check.py: aliases were 5 of every 6 address-pinned references into main). Same address today.
     resolvable = defined | known | set(missing)
     for base, alias in sorted(aliases):
-        o.write("%s = %s;\n" % (alias, base) if base in resolvable else "%s = 0x%s;\n" % (alias, base[-8:]))
+        # a given name is never written as a number: an object defines it (C, asm, an ultralib object) or the link fails
+        o.write("%s = %s;\n" % (alias, base) if base in resolvable or base in symnames.NAMES else "%s = 0x%s;\n" % (alias, base[-8:]))
 print("defined %d cross-overlay symbols, %d private aliases" % (len(missing), len(aliases)))

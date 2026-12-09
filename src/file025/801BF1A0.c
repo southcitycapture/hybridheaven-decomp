@@ -13,7 +13,7 @@ extern s32 D_801D8CEC;
 extern s32 D_801D8CF8;
 extern s32 D_801D8CFC;
 extern s32 D_801D8D64;
-void func_801BF1F8(s32 arg0, s32 arg1);
+void obj036Main(s32 arg0, s32 arg1);
 
 void func_801BF1A0(s32 arg0, s32 arg1) {
     D_801D8D60 = arg0;
@@ -22,7 +22,7 @@ void func_801BF1A0(s32 arg0, s32 arg1) {
     D_801D8CF8 = 0;
     D_801D8CFC = 0;
     func_801BF9B0(arg0);
-    func_800058DC(arg0, func_801BF1F8);
+    func_800058DC(arg0, obj036Main);
 }
 
 
@@ -46,7 +46,7 @@ extern s32 D_801D8CF4;
 extern s32 D_801D8D00;
 extern void func_801BF2AC(s32 arg0, s32 arg1);
 
-void func_801BF1F8(s32 arg0, s32 arg1) {
+void obj036Main(s32 arg0, s32 arg1) {
     func_801BF9A4(0);
     D_801D8CF0 = 0;
     D_801D8D00 = 0;

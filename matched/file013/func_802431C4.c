@@ -58,7 +58,9 @@ void func_80243578(func_80243A70_Struct *arg0, s32 arg1);
 
 
 typedef struct func_802431C4_StructP {
-    u8 pad0[0x78];
+    u8 pad0[0x76];
+    u8 unk76;
+    u8 pad77[0x1];
     u16 unk78;
 } func_802431C4_StructP;
 typedef struct func_802431C4_StructB {
@@ -66,6 +68,8 @@ typedef struct func_802431C4_StructB {
     f32 unk4;
     f32 unk8;
     f32 unkC;
+    u8 pad10[0x2];
+    s16 unk12;
 } func_802431C4_StructB;
 typedef struct func_802431C4_Vec {
     f32 x;
@@ -113,7 +117,7 @@ void func_802431C4(func_802431C4_Struct *arg0, s32 arg1) {
     arg0->unk94 = v1 - 1;
     if (arg0->unk90 != 0) {
         v = arg0->unk24->unk2C;
-        *(s16 *)((u8 *)v + 0x12) += 0x1000;
+        v->unk12 += 0x1000;
         arg0->unk90 = 0;
     }
     d.x = arg0->unk24->unk2C->unk4;
@@ -141,7 +145,7 @@ void func_802431C4(func_802431C4_Struct *arg0, s32 arg1) {
         arg0->unk98 = (s32)arg0->unk24->unk2C->unk4;
         arg0->unk92 = func_8012C6B4(0x78) + 0x3C;
         sp44->unk78 = 1;
-        *((u8 *)sp44 + 0x76) = 1;
+        sp44->unk76 = 1;
         func_800058DC(arg0, func_80243578);
     }
 }

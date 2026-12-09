@@ -36,8 +36,8 @@ s32 func_801E1CEC(s32 arg0, s32 arg1) {
 }
 
 
-void func_8038BD50(f32, f32, s32);
-void D_8038BD88(f32, f32, s32);
+void func_8038BD50(f32, f32, f32);
+void D_8038BD88(f32, f32, f32);
 extern f32 D_801E2E14;
 extern f32 D_801E2E18;
 extern f32 D_801E2E1C;
@@ -45,8 +45,8 @@ extern f32 D_801E2E20;
 
 
 s32 func_801E1CFC(s32 arg0, s32 arg1) {
-    func_8038BD50((16.4f), (2.7f), 0xBF19999A);
-    D_8038BD88((0.8f), (11.7f), 0xC228CCCD);
+    func_8038BD50((16.4f), (2.7f), -0.6f);
+    D_8038BD88((0.8f), (11.7f), -42.2f);
     return 4;
 }
 

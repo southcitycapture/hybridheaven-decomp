@@ -427,9 +427,9 @@ void func_801257DC(void) {
 extern s32 func_800044FC(u16);
 extern s32 func_80004560(u16);
 extern s32 func_800045E8(u16);
-extern s32 func_80004ADC(u16, s32);
-extern s32 func_80004BB0(u16, s32);
-extern s32 func_80017064(u16);
+extern s32 fileFillTextures(u16, s32);
+extern s32 fileFillTexturesStep(u16, s32);
+extern s32 resFindFile(u16);
 
 u16 func_80125808(u16 arg0)
 {
@@ -443,7 +443,7 @@ u16 func_80125808(u16 arg0)
             return 0;
         }
         if (D_800892B0.unk42C0 == 0) {
-            if (func_80017064(*id) != -1) {
+            if (resFindFile(*id) != -1) {
                 return 2;
             }
             D_800892B0.unk42A8 = 0;
@@ -460,47 +460,47 @@ u16 func_80125808(u16 arg0)
             }
             D_800892B0.unk42C0 = 2;
         }
-        if (func_80004BB0(*id, D_800892B0.unk42C4) != 0) {
+        if (fileFillTexturesStep(*id, D_800892B0.unk42C4) != 0) {
             D_800892B0.unk42C0 = 0;
             return 1;
         }
         return 0;
     }
-    if (func_80017064(*id) == -1) {
+    if (resFindFile(*id) == -1) {
         switch (*id) {
             case 0:
                 break;
             default:
                 D_800892B0.unk42C4 = func_800045E8(*id);
-                func_80004ADC(*id, D_800892B0.unk42C4);
+                fileFillTextures(*id, D_800892B0.unk42C4);
                 return 1;
         }
     }
     return 2;
 }
 
-#define D_80037744 D_80037744__func_80125968
-#define D_8008D558 D_8008D558__func_80125968
-#define D_80171CEC D_80171CEC__func_80125968
-#define D_80175490 D_80175490__func_80125968
-#define D_8017DC40 D_8017DC40__func_80125968
-#define D_8017DC42 D_8017DC42__func_80125968
-#define D_801BBBF0 D_801BBBF0__func_80125968
-#define func_80016F90 func_80016F90__func_80125968
-#define func_80017014 func_80017014__func_80125968
-#define func_80020718 func_80020718__func_80125968
-#define func_801257DC func_801257DC__func_80125968
-#define func_80125808 func_80125808__func_80125968
-#define func_801262D4_Struct func_801262D4_Struct__func_80125968
-#define func_8012FF4C func_8012FF4C__func_80125968
-#define func_80151B98 func_80151B98__func_80125968
-#define func_80151BFC func_80151BFC__func_80125968
-#define func_80151C08 func_80151C08__func_80125968
-#define func_80151C34 func_80151C34__func_80125968
-#define func_80151C40 func_80151C40__func_80125968
-#define func_80152608 func_80152608__func_80125968
-#define func_801BF610 func_801BF610__func_80125968
-#define func_801BF61C func_801BF61C__func_80125968
+#define D_80037744 D_80037744__roomRunScript
+#define D_8008D558 D_8008D558__roomRunScript
+#define D_80171CEC D_80171CEC__roomRunScript
+#define gRoomTable gRoomTable__roomRunScript
+#define D_8017DC40 D_8017DC40__roomRunScript
+#define D_8017DC42 D_8017DC42__roomRunScript
+#define D_801BBBF0 D_801BBBF0__roomRunScript
+#define resCount resCount__roomRunScript
+#define func_80017014 func_80017014__roomRunScript
+#define func_80020718 func_80020718__roomRunScript
+#define func_801257DC func_801257DC__roomRunScript
+#define func_80125808 func_80125808__roomRunScript
+#define func_801262D4_Struct func_801262D4_Struct__roomRunScript
+#define func_8012FF4C func_8012FF4C__roomRunScript
+#define func_80151B98 func_80151B98__roomRunScript
+#define func_80151BFC func_80151BFC__roomRunScript
+#define func_80151C08 func_80151C08__roomRunScript
+#define func_80151C34 func_80151C34__roomRunScript
+#define func_80151C40 func_80151C40__roomRunScript
+#define func_80152608 func_80152608__roomRunScript
+#define func_801BF610 func_801BF610__roomRunScript
+#define func_801BF61C func_801BF61C__roomRunScript
 extern u8 D_80037744[];
 extern s32 D_8008D558[];
 extern u16 **D_80171CEC[];
@@ -509,11 +509,11 @@ typedef struct func_801262D4_Struct {
     s32 unk4;
     u16 unk8;
 } func_801262D4_Struct;
-extern func_801262D4_Struct *D_80175490[];
+extern func_801262D4_Struct *gRoomTable[];
 extern u8 D_801BBBF0[];
 void func_801257DC(void);
 u16 func_80125808(u16 arg0);
-extern s32 func_80016F90(void);
+extern s32 resCount(void);
 extern s32 func_80017014(s32);
 extern u16 func_8012FF4C(void);
 extern void func_80020718(u16);
@@ -531,15 +531,15 @@ extern s16 D_8017DC42;
 #define B(o) (*(s8 *)(D_801BBBF0 + (o)))
 #define H(o) (*(u16 *)(D_801BBBF0 + (o)))
 #define F(o) (*(f32 *)(D_801BBBF0 + (o)))
-typedef struct func_80125968_StructState {
+typedef struct roomRunScript_StructState {
     u8 pad0[4];
     u8 flag;
     u8 pad1[0x14];
     u8 running;
     u8 pad2[2];
     s32 unk1C;
-} func_80125968_StructState;
-#define ST ((func_80125968_StructState *)D_8008D558)
+} roomRunScript_StructState;
+#define ST ((roomRunScript_StructState *)D_8008D558)
 #define CUR (*(s16 **)(D_8008D54C + 8))
 
 #undef B
@@ -547,14 +547,14 @@ typedef struct func_80125968_StructState {
 #undef D_80037744
 #undef D_8008D558
 #undef D_80171CEC
-#undef D_80175490
+#undef gRoomTable
 #undef D_8017DC40
 #undef D_8017DC42
 #undef D_801BBBF0
 #undef F
 #undef H
 #undef ST
-#undef func_80016F90
+#undef resCount
 #undef func_80017014
 #undef func_80020718
 #undef func_801257DC
@@ -569,43 +569,45 @@ typedef struct func_80125968_StructState {
 #undef func_80152608
 #undef func_801BF610
 #undef func_801BF61C
-#define D_80037744 D_80037744__func_80125968_999dc27e
-#define D_8008D558 D_8008D558__func_80125968_999dc27e
-#define D_80171CEC D_80171CEC__func_80125968_999dc27e
-#define D_80175490 D_80175490__func_80125968_999dc27e
-#define D_8017DC40 D_8017DC40__func_80125968_999dc27e
-#define D_8017DC42 D_8017DC42__func_80125968_999dc27e
-#define D_801BBBF0 D_801BBBF0__func_80125968_999dc27e
-#define func_80016F90 func_80016F90__func_80125968_999dc27e
-#define func_80017014 func_80017014__func_80125968_999dc27e
-#define func_80020718 func_80020718__func_80125968_999dc27e
-#define func_801257DC func_801257DC__func_80125968_999dc27e
-#define func_80125808 func_80125808__func_80125968_999dc27e
-#define func_80125968_StructState func_80125968_StructState__func_80125968_999dc27e
-#define func_801262D4_Struct func_801262D4_Struct__func_80125968_999dc27e
-#define func_8012FF4C func_8012FF4C__func_80125968_999dc27e
-#define func_80151B98 func_80151B98__func_80125968_999dc27e
-#define func_80151BFC func_80151BFC__func_80125968_999dc27e
-#define func_80151C08 func_80151C08__func_80125968_999dc27e
-#define func_80151C34 func_80151C34__func_80125968_999dc27e
-#define func_80151C40 func_80151C40__func_80125968_999dc27e
-#define func_80152608 func_80152608__func_80125968_999dc27e
-#define func_801BF610 func_801BF610__func_80125968_999dc27e
-#define func_801BF61C func_801BF61C__func_80125968_999dc27e
+#define D_80037744 D_80037744__roomRunScript_999dc27e
+#define D_8008D558 D_8008D558__roomRunScript_999dc27e
+#define D_80171CEC D_80171CEC__roomRunScript_999dc27e
+#define gRoomTable gRoomTable__roomRunScript_999dc27e
+#define D_8017DC40 D_8017DC40__roomRunScript_999dc27e
+#define D_8017DC42 D_8017DC42__roomRunScript_999dc27e
+#define D_801BBBF0 D_801BBBF0__roomRunScript_999dc27e
+#define resCount resCount__roomRunScript_999dc27e
+#define func_80017014 func_80017014__roomRunScript_999dc27e
+#define func_80020718 func_80020718__roomRunScript_999dc27e
+#define func_801257DC func_801257DC__roomRunScript_999dc27e
+#define func_80125808 func_80125808__roomRunScript_999dc27e
+#define roomRunScript_StructState roomRunScript_StructState__roomRunScript_999dc27e
+#define func_801262D4_Struct func_801262D4_Struct__roomRunScript_999dc27e
+#define func_8012FF4C func_8012FF4C__roomRunScript_999dc27e
+#define func_80151B98 func_80151B98__roomRunScript_999dc27e
+#define func_80151BFC func_80151BFC__roomRunScript_999dc27e
+#define func_80151C08 func_80151C08__roomRunScript_999dc27e
+#define func_80151C34 func_80151C34__roomRunScript_999dc27e
+#define func_80151C40 func_80151C40__roomRunScript_999dc27e
+#define func_80152608 func_80152608__roomRunScript_999dc27e
+#define func_801BF610 func_801BF610__roomRunScript_999dc27e
+#define func_801BF61C func_801BF61C__roomRunScript_999dc27e
 typedef struct func_801262D4_Struct {
     s32 unk0;
     s32 unk4;
     u16 unk8;
+    u8 padA[0x2];
+    s16 * unkC;
 } func_801262D4_Struct;
 
 extern u8 D_80037744[];
 extern s32 D_8008D558[];
 extern u16 **D_80171CEC[];
-extern func_801262D4_Struct *D_80175490[];
+extern func_801262D4_Struct *gRoomTable[];
 extern u8 D_801BBBF0[];
 void func_801257DC(void);
 u16 func_80125808(u16 arg0);
-extern s32 func_80016F90(void);
+extern s32 resCount(void);
 extern s32 func_80017014(s32);
 extern u16 func_8012FF4C(void);
 extern void func_80020718(u16);
@@ -624,18 +626,18 @@ extern s16 D_8017DC42;
 #define B(o) (*(s8 *)(D_801BBBF0 + (o)))
 #define H(o) (*(u16 *)(D_801BBBF0 + (o)))
 #define F(o) (*(f32 *)(D_801BBBF0 + (o)))
-typedef struct func_80125968_StructState {
+typedef struct roomRunScript_StructState {
     u8 pad0[4];
     u8 flag;
     u8 pad1[0x14];
     u8 running;
     u8 pad2[2];
     s32 unk1C;
-} func_80125968_StructState;
-#define ST ((func_80125968_StructState *)D_8008D558)
+} roomRunScript_StructState;
+#define ST ((roomRunScript_StructState *)D_8008D558)
 #define CUR (*(s16 **)(D_8008D54C + 8))
 
-s32 func_80125968(u16 arg0, u16 arg1)
+s32 roomRunScript(u16 arg0, u16 arg1)
 {
     s32 op;
     s32 cam;
@@ -643,9 +645,9 @@ s32 func_80125968(u16 arg0, u16 arg1)
     s16 *saved;
     func_801262D4_Struct *obj;
 
-    obj = D_80175490[arg0];
+    obj = gRoomTable[arg0];
     if (D_8008D54C[0x25] == 0) {
-        p = *(s16 **)((u8 *)obj + 0xC);
+        p = obj->unkC;
         *(s32 *)(D_8008D54C + 0x28) = 0;
         if (D_8008D54C[4] != 0) {
             ST->running = 1;
@@ -659,7 +661,7 @@ s32 func_80125968(u16 arg0, u16 arg1)
         switch (op) {
         case 15:
             p++;
-            if (!func_80017014(func_80016F90()) && !func_80125808(*p)) {
+            if (!func_80017014(resCount()) && !func_80125808(*p)) {
                 CUR = saved;
                 return 0;
             }
@@ -672,7 +674,7 @@ s32 func_80125968(u16 arg0, u16 arg1)
             }
         case 1:
             p++;
-            if (!func_80017014(func_80016F90())) {
+            if (!func_80017014(resCount())) {
                 if (ST->flag == 0) {
                     if (!func_80125808((*D_80171CEC[*p])[0] & 0x0FFFFFFF)) {
                         CUR = saved;
@@ -884,16 +886,16 @@ s32 func_80125968(u16 arg0, u16 arg1)
 #undef D_80037744
 #undef D_8008D558
 #undef D_80171CEC
-#undef D_80175490
+#undef gRoomTable
 #undef D_8017DC40
 #undef D_8017DC42
 #undef D_801BBBF0
-#undef func_80016F90
+#undef resCount
 #undef func_80017014
 #undef func_80020718
 #undef func_801257DC
 #undef func_80125808
-#undef func_80125968_StructState
+#undef roomRunScript_StructState
 #undef func_801262D4_Struct
 #undef func_8012FF4C
 #undef func_80151B98
@@ -906,31 +908,31 @@ s32 func_80125968(u16 arg0, u16 arg1)
 #undef func_801BF61C
 #define B(o) (*(s8 *)(D_801BBBF0 + (o)))
 #define CUR (*(s16 **)(D_8008D54C + 8))
-#define D_80037744 D_80037744__func_80125968
-#define D_8008D558 D_8008D558__func_80125968
-#define D_80171CEC D_80171CEC__func_80125968
-#define D_80175490 D_80175490__func_80125968
-#define D_8017DC40 D_8017DC40__func_80125968
-#define D_8017DC42 D_8017DC42__func_80125968
-#define D_801BBBF0 D_801BBBF0__func_80125968
+#define D_80037744 D_80037744__roomRunScript
+#define D_8008D558 D_8008D558__roomRunScript
+#define D_80171CEC D_80171CEC__roomRunScript
+#define gRoomTable gRoomTable__roomRunScript
+#define D_8017DC40 D_8017DC40__roomRunScript
+#define D_8017DC42 D_8017DC42__roomRunScript
+#define D_801BBBF0 D_801BBBF0__roomRunScript
 #define F(o) (*(f32 *)(D_801BBBF0 + (o)))
 #define H(o) (*(u16 *)(D_801BBBF0 + (o)))
-#define ST ((func_80125968_StructState *)D_8008D558)
-#define func_80016F90 func_80016F90__func_80125968
-#define func_80017014 func_80017014__func_80125968
-#define func_80020718 func_80020718__func_80125968
-#define func_801257DC func_801257DC__func_80125968
-#define func_80125808 func_80125808__func_80125968
-#define func_801262D4_Struct func_801262D4_Struct__func_80125968
-#define func_8012FF4C func_8012FF4C__func_80125968
-#define func_80151B98 func_80151B98__func_80125968
-#define func_80151BFC func_80151BFC__func_80125968
-#define func_80151C08 func_80151C08__func_80125968
-#define func_80151C34 func_80151C34__func_80125968
-#define func_80151C40 func_80151C40__func_80125968
-#define func_80152608 func_80152608__func_80125968
-#define func_801BF610 func_801BF610__func_80125968
-#define func_801BF61C func_801BF61C__func_80125968
+#define ST ((roomRunScript_StructState *)D_8008D558)
+#define resCount resCount__roomRunScript
+#define func_80017014 func_80017014__roomRunScript
+#define func_80020718 func_80020718__roomRunScript
+#define func_801257DC func_801257DC__roomRunScript
+#define func_80125808 func_80125808__roomRunScript
+#define func_801262D4_Struct func_801262D4_Struct__roomRunScript
+#define func_8012FF4C func_8012FF4C__roomRunScript
+#define func_80151B98 func_80151B98__roomRunScript
+#define func_80151BFC func_80151BFC__roomRunScript
+#define func_80151C08 func_80151C08__roomRunScript
+#define func_80151C34 func_80151C34__roomRunScript
+#define func_80151C40 func_80151C40__roomRunScript
+#define func_80152608 func_80152608__roomRunScript
+#define func_801BF610 func_801BF610__roomRunScript
+#define func_801BF61C func_801BF61C__roomRunScript
 #undef B
 #undef H
 #undef F
@@ -939,11 +941,11 @@ s32 func_80125968(u16 arg0, u16 arg1)
 #undef D_80037744
 #undef D_8008D558
 #undef D_80171CEC
-#undef D_80175490
+#undef gRoomTable
 #undef D_8017DC40
 #undef D_8017DC42
 #undef D_801BBBF0
-#undef func_80016F90
+#undef resCount
 #undef func_80017014
 #undef func_80020718
 #undef func_801257DC
@@ -1146,10 +1148,10 @@ typedef struct func_801262D4_Struct {
 
 extern s32 func_80005204(u16);
 #define func_80126198 func_80126198__decl144
-extern func_801262D4_Struct *D_80175490[];
+extern func_801262D4_Struct *gRoomTable[];
 
 #undef func_80126198
-#define D_80175490 D_80175490__func_801262D4
+#define gRoomTable gRoomTable__func_801262D4
 #define func_80126198 func_80126198__func_801262D4
 #define func_801262D4_Struct func_801262D4_Struct__func_801262D4
 
@@ -1159,14 +1161,14 @@ typedef struct func_801262D4_Struct {
     u16 unk8;
 } func_801262D4_Struct;
 extern void func_80126198(s32, u16, ...);
-extern func_801262D4_Struct *D_80175490[];
+extern func_801262D4_Struct *gRoomTable[];
 
 void func_801262D4(u16 arg0, u16 arg1) {
     func_801262D4_Struct *temp_v0;
     s32 base;
     s32 offset;
 
-    temp_v0 = D_80175490[arg0];
+    temp_v0 = gRoomTable[arg0];
     if (temp_v0 != NULL) {
         if (temp_v0->unk0 != 0) {
             func_80126198(temp_v0->unk0, arg1);
@@ -1178,7 +1180,7 @@ void func_801262D4(u16 arg0, u16 arg1) {
         }
     }
 }
-#undef D_80175490
+#undef gRoomTable
 #undef func_80126198
 #undef func_801262D4_Struct
 #define func_80126198 func_80126198__decl144
@@ -1435,7 +1437,7 @@ typedef struct func_801266B8_Struct {
 extern void func_80126570(void *, u16);
 
 #undef func_80126570
-#define D_80175490 D_80175490__func_801266B8
+#define gRoomTable gRoomTable__func_801266B8
 #define func_801262D4_Struct func_801262D4_Struct__func_801266B8
 #define func_80126570 func_80126570__func_801266B8
 #define func_801266B8_Struct func_801266B8_Struct__func_801266B8
@@ -1444,7 +1446,7 @@ typedef struct func_801262D4_Struct {
     s32 unk4;
     u16 unk8;
 } func_801262D4_Struct;
-extern func_801262D4_Struct *D_80175490[];
+extern func_801262D4_Struct *gRoomTable[];
 extern void func_80126570(s32, u16, ...);
 
 typedef struct func_801266B8_Struct {
@@ -1458,7 +1460,7 @@ void func_801266B8(u16 arg0, u16 arg1) {
     s32 addr;
     s32 offset;
 
-    temp_v0 = (func_801266B8_Struct *)D_80175490[arg0];
+    temp_v0 = (func_801266B8_Struct *)gRoomTable[arg0];
     if (temp_v0 != NULL) {
         if (temp_v0->unk0 != 0) {
             func_80126570(temp_v0->unk0, arg1);
@@ -1470,7 +1472,7 @@ void func_801266B8(u16 arg0, u16 arg1) {
         }
     }
 }
-#undef D_80175490
+#undef gRoomTable
 #undef func_801262D4_Struct
 #undef func_80126570
 #undef func_801266B8_Struct
@@ -2447,7 +2449,7 @@ void func_801276CC(s32 arg0) {
 #undef D_801BCD4C
 #undef D_801BCD50
 #undef D_801BCD58
-#undef func_80030388
+#undef guLookAtHilite
 #undef func_8012798C_StructObj
 #undef func_8012798C_StructPos
 #define D_8008934C D_8008934C__func_8012798C
@@ -2458,7 +2460,7 @@ void func_801276CC(s32 arg0) {
 #define D_801BCD58 D_801BCD58__func_8012798C
 #define OBJ ((func_8012798C_StructObj *)S.unkE8)
 #define S (*(T_D_801BBBF0 *)D_801BBBF0)
-#define func_80030388 func_80030388__func_8012798C
+#define guLookAtHilite guLookAtHilite__func_8012798C
 #undef S
 #undef OBJ
 #undef D_8008934C
@@ -2468,7 +2470,7 @@ void func_801276CC(s32 arg0) {
 #undef D_801BCD50
 #undef D_801BCD58
 #undef T_D_801BBBF0
-#undef func_80030388
+#undef guLookAtHilite
 
 
 
@@ -2488,5 +2490,5 @@ void func_801276CC(s32 arg0) {
 /* hh-owned-pool func_80124ED0 8018C81C 8018C8D0 */
 /* hh-owned-pool func_801251BC 8018C8D0 8018C9D0 */
 /* hh-owned-pool func_801256C4 8018C9D0 8018CA78 */
-/* hh-owned-pool func_80125968 8018CA78 8018CB00 */
+/* hh-owned-pool roomRunScript 8018CA78 8018CB00 */
 

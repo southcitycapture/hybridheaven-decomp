@@ -32,7 +32,6 @@ void func_801D12FC(struct func_801D12FC_Struct *arg0, s32 *arg1)
 {
   struct func_801D12FC_Sub *temp_v0;
   unsigned int new_var;
-  f64 temp_fv1;
   f32 temp_fv0;
   s32 var_v1;
   s32 temp_v0_2;
@@ -40,12 +39,11 @@ void func_801D12FC(struct func_801D12FC_Struct *arg0, s32 *arg1)
   var_v1 = 0;
   if (arg0->unk94 > 0)
   {
-    temp_fv1 = 1.1;
     do
     {
       temp_v0 = ((struct func_801D12FC_Obj *) arg1[var_v1])->unk30;
       var_v1 = (var_v1 + 1) & 0xFF;
-      temp_v0->unk20 = (f32) (((f64) temp_v0->unk20) * temp_fv1);
+      temp_v0->unk20 = (f32) (((f64) temp_v0->unk20) * 1.1);
       temp_fv0 = temp_v0->unk20;
       temp_v0->unk1C = temp_fv0;
       temp_v0->unk18 = temp_fv0;

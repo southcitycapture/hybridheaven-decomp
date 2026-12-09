@@ -21,12 +21,10 @@ struct func_801E7C00_Node {
 };
 s32 func_801E7C00(s32 arg0, s32 arg1)
 {
-  short new_var;
   struct func_801E7C00_Node **pp;
   if (func_801C0B8C(0x1E8480) != 0)
   {
-    new_var = 9;
-    pp = &((struct func_801E7C00_Node **) func_801DAAF0)[new_var];
+    pp = (struct func_801E7C00_Node **)&D_801DAB14;
     (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unk4 = 30.2999992f;
     (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
     (*pp)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = -32.0f;

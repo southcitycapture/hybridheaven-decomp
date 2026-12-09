@@ -1,7 +1,7 @@
 #include "common.h"
 
-#define func_801FCD4C func_801FCD4C__func_801FCBE0
-#define func_801FCF14 func_801FCF14__func_801FCBE0
+#define func_801FCD4C func_801FCD4C__obj054Init
+#define func_801FCF14 func_801FCF14__obj054Init
 extern void func_800058DC();
 extern u8 func_80126EAC[];
 extern s32 (*D_802171F0[])();
@@ -18,14 +18,14 @@ void func_801FCD4C(struct func_801FCD4C_Struct *arg0, s32 arg1);
 void func_801FCF14(u8 *arg0, void *arg1);
 
 
-struct func_801FCBE0_Struct {
+struct obj054Init_Struct {
     u8 pad0[6];
     s16 src6, src8, srcA, srcC;
     u8 padE[2];
     s32 src10;
     u32 src14, src18;
     u8 pad1C[0x1C];
-    struct func_801FCBE0_Struct *unk38;
+    struct obj054Init_Struct *unk38;
     s16 unk3C;
     u8 pad3E[2];
     f32 unk40, unk44, unk48;
@@ -39,8 +39,8 @@ struct func_801FCBE0_Struct {
 };
 extern s32 func_80126CC0(void *, void *);
 
-void func_801FCBE0(struct func_801FCBE0_Struct *arg0, s32 arg1) {
-    struct func_801FCBE0_Struct *inner;
+void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
+    struct obj054Init_Struct *inner;
     u32 upper;
     u32 bits;
     s32 id;
@@ -98,7 +98,7 @@ struct func_801FCD4C_Struct {
     u8 unkB0;
 };
 
-extern s32 func_80005C70(void);
+extern s32 gobjCountFreeChecked(void);
 extern void func_80005700();
 extern void func_8001F74C(void *);
 extern void func_801FCE0C();
@@ -106,7 +106,7 @@ extern u8 D_80217150[];
 
 void func_801FCD4C(struct func_801FCD4C_Struct *arg0, s32 arg1)
 {
-    if ((arg0->unk38 == 0) && (func_80005C70() < 0x19)) {
+    if ((arg0->unk38 == 0) && (gobjCountFreeChecked() < 0x19)) {
         func_80005700(arg0);
         return;
     }
@@ -138,6 +138,8 @@ struct func_801FCE0C_Struct {
     f32 unk94;
     f32 unk98;
     f32 unk9C;
+    u8 padA0[0x2];
+    u16 unkA2;
 };
 extern s32 func_80150584();
 void func_801FCF14(u8 *arg0, void *arg1);
@@ -288,7 +290,7 @@ struct func_801FD110_Struct {
 
 extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 
-void func_801FD110(struct func_801FD110_Struct *volatile arg0, s32 *arg1) {
+void func_801FD110(struct func_801FD110_Struct *arg0, s32 *arg1) {
     s32 temp_a0;
     s32 temp_v0;
 
@@ -507,7 +509,7 @@ void *func_801FD68C(struct func_801FCE0C_Struct *arg0) {
     void *r;
     struct func_801FD68C_Struct *s1;
 
-    t = *(u16 *)((u8 *)arg0 + 0xA2);
+    t = arg0->unkA2;
     s1 = ((struct func_801FD68C_Struct **)D_80217434)[arg0->unk91];
     r = func_801FDB90(s1->unkC * D_8001EAD0((s16)t) + func_8001EB64((s16)t) * s1->unk4 + arg0->unk94, arg0->unk98 + s1->unk8, s1->unkC * func_8001EB64((s16)t) - D_8001EAD0((s16)t) * s1->unk4 + arg0->unk9C, s1->unk10);
     if (r != 0) {
@@ -557,14 +559,14 @@ struct func_801FD7B4_Struct {
 };
 
 extern void func_80129FB8(f32, f32, s32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-extern void func_801FC830(f32, f32, s32, s32, s32);
+extern void func_801FC830(f32, f32, s32, f32, s32);
 extern void func_801FD884();
 
 void func_801FD7B4(struct func_801FD7B4_Struct *arg0, s32 arg1) {
     f32 zero = 0.0f;
 
     func_80129FB8(arg0->unk90, arg0->unk94, arg0->unk98, zero, zero, zero, zero, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0, 0xB4, -4, (0.03f), 0x14, 0);
-    func_801FC830(arg0->unk90, arg0->unk94, arg0->unk98, 0x43160000, 0x3A8);
+    func_801FC830(arg0->unk90, arg0->unk94, arg0->unk98, 150.0f, 0x3A8);
     arg0->unk3C = 0;
     arg0->unkA0 = 0.0f;
     func_800058DC(arg0, func_801FD884);
@@ -759,14 +761,12 @@ extern u8 **D_80172578;
 
 void func_801FDCD0(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s8 *arg7) {
     struct func_801FDCD0_Struct s;
-    s32 width;
     s32 height;
 
-    width = 0x20;
     height = 0x40;
     s.u24 = arg1;
     s.u26 = arg2;
-    s.u54 = s.u28 = s.u4C = width;
+    s.u54 = s.u28 = s.u4C = 0x20;
     s.u4E = height;
     s.u56 = s.u2A = height;
     s.u2C = arg3;
@@ -813,18 +813,18 @@ void *a0; s8 *a1; s16 a2; s16 a3; s16 a4; s16 a5; u8 a6; u8 a7; u8 a8; u8 a9; u1
     func_80146088(a0, D_802176C0, a1);
 }
 
-#define func_801FDEDC func_801FDEDC__func_801FDE78
+#define obj056Main obj056Main__obj056Init
 
-struct func_801FDE78_Struct {
+struct obj056Init_Struct {
     u8 pad0[0xB0];
     u16 unkB0;
 };
 
 extern s32 func_80002BAC(s32);
 extern void func_80020718(s32);
-extern void func_801FDEDC();
+extern void obj056Main();
 
-void func_801FDE78(struct func_801FDE78_Struct *arg0, void *arg1) {
+void obj056Init(struct obj056Init_Struct *arg0, void *arg1) {
     s32 var_s0;
 
     arg0->unkB0 = 0;
@@ -834,20 +834,20 @@ void func_801FDE78(struct func_801FDE78_Struct *arg0, void *arg1) {
         var_s0 = (var_s0 + 1) & 0xFF;
     } while (var_s0 < 4);
     func_80020718(0xF);
-    func_800058DC(arg0, func_801FDEDC);
+    func_800058DC(arg0, obj056Main);
 }
-#undef func_801FDEDC
+#undef obj056Main
 
-#define func_801FDF1C func_801FDF1C__func_801FDEDC
+#define func_801FDF1C func_801FDF1C__obj056Main
 
-struct func_801FDEDC_Struct {
+struct obj056Main_Struct {
     u8 pad0[0xB0];
     s16 unkB0;
 };
 
 extern void func_801FDF1C();
 
-void func_801FDEDC(struct func_801FDEDC_Struct *arg0, s32 arg1) {
+void obj056Main(struct obj056Main_Struct *arg0, s32 arg1) {
     if (arg0->unkB0++ >= 0x1F) {
         func_800058DC(arg0, func_801FDF1C);
     }
@@ -1214,17 +1214,15 @@ typedef struct func_801FEA04_Struct {
 
 void func_801FEA04(func_801FEA04_Struct *arg0, s32 arg1)
 {
-  int new_var;
   s16 temp_v0;
   u32 flag;
   temp_v0 = arg0->unkB0;
   flag = temp_v0 >= 0x1F;
   arg0->unkB0 = temp_v0 + 1;
-  new_var = 0x0C000C00;
   temp_v0 = 0;
   if (flag != temp_v0)
   {
-    func_80002364(new_var, 0xA, 3, 0);
+    func_80002364(0x0C000C00, 0xA, 3, 0);
     arg0->unkB0 = 0;
     arg0->unk90 = 0;
     func_800058DC(arg0, func_801FEA74);

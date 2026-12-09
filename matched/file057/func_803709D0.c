@@ -29,8 +29,7 @@ extern func_803709D0_StructGlobal D_801BBBF0;
 extern u8 D_80387BB0[];
 extern void *func_80005670();
 
-typedef struct func_803709D0_Vec { f32 x, y, z; } func_803709D0_Vec;
-void func_803709D0(s32 arg0, func_803709D0_Vec arg1, u8 arg4) {
+void func_803709D0(s32 arg0, Vec3f arg1, u8 arg4) {
     u8 *var_v1;
     u8 *var_a2;
     func_803709D0_StructObj *temp_v0;

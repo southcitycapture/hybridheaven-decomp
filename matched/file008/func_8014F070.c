@@ -14,7 +14,7 @@ typedef struct func_8014F070_Struct_G {
 } func_8014F070_Struct_G;
 typedef struct func_8014F070_Struct {
     u8 pad[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
     struct func_8014F940_Struct_P *unk38;
     u8 pad3C[0x54];
@@ -25,7 +25,7 @@ extern s32 func_8014F358(f32, f32);
 extern s32 D_801C3B5C(void);
 
 s32 func_8014F070(func_8014F070_Struct *arg0, s32 arg1) {
-    func_8014C2B0_Struct_Data *data;
+    obj013Init_Struct_Data *data;
     func_8014F070_Struct_Table *entry;
     s32 flag;
     u8 state;

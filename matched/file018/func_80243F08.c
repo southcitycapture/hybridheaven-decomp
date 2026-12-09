@@ -12,7 +12,7 @@ struct func_80243F08_Struct {
 
 extern void func_80127014();
 
-void func_80243F08(struct func_80243F08_Struct *volatile arg0, s32 *arg1) {
+void func_80243F08(struct func_80243F08_Struct *arg0, s32 *arg1) {
     s32 temp_v0;
 
     s32 a;

@@ -4,25 +4,25 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038D600();
-u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D600, (u32)func_8022B4A4, 0, 0 };
+extern void cpuGoldfishManMoveInit();
+extern void cpuGoldfishManAttackThinkInit();
+u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuGoldfishManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuGoldfishManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500(u8 *);
-extern void func_8038CFF4();
+extern void cpuGoldfishManMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuGoldfishManMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuGoldfishManMove);
 }
 
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-typedef struct func_8038CFF4_StructP {
+typedef struct cpuGoldfishManMove_StructP {
     u8 pad0[0x6];
     s16 unk6;
     u8 pad8[0x30 - 0x8];
@@ -51,17 +51,17 @@ typedef struct func_8038CFF4_StructP {
     u32 bf38_1 : 31;
     u8 pad3C[0x312 - 0x3C];
     s16 unk312;
-} func_8038CFF4_StructP;
+} cpuGoldfishManMove_StructP;
 
-typedef struct func_8038CFF4_StructC {
+typedef struct cpuGoldfishManMove_StructC {
     u8 pad0[0x2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_StructC;
+} cpuGoldfishManMove_StructC;
 
-typedef struct func_8038CFF4_StructG {
+typedef struct cpuGoldfishManMove_StructG {
     u8 pad0[0xDC];
     void *unkDC;
     u8 padE0[0x232 - 0xE0];
@@ -70,18 +70,18 @@ typedef struct func_8038CFF4_StructG {
     f32 unkB90;
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
-} func_8038CFF4_StructG;
+} cpuGoldfishManMove_StructG;
 
-typedef struct func_8038CFF4_StructB {
+typedef struct cpuGoldfishManMove_StructB {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x98 - 0x10];
     s16 unk98;
-} func_8038CFF4_StructB;
+} cpuGoldfishManMove_StructB;
 
-typedef struct func_8038CFF4_StructA {
+typedef struct cpuGoldfishManMove_StructA {
     u8 pad0[0xC];
-    func_8038CFF4_StructB *unkC;
+    cpuGoldfishManMove_StructB *unkC;
     u8 pad10[0x90 - 0x10];
     u8 unk90;
     u8 unk91;
@@ -92,9 +92,9 @@ typedef struct func_8038CFF4_StructA {
     s16 unk98;
     s16 unk9A;
     u32 unk9C;
-} func_8038CFF4_StructA;
+} cpuGoldfishManMove_StructA;
 
-extern func_8038CFF4_StructG D_801BBBF0;
+extern cpuGoldfishManMove_StructG D_801BBBF0;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
@@ -106,18 +106,18 @@ extern s32 func_80228E5C();
 extern s32 func_802291FC(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
 
-void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
+void cpuGoldfishManMove(cpuGoldfishManMove_StructA *arg0, s32 arg1) {
     s16 t;
     s16 sp2C;
-    func_8038CFF4_StructC *sp28;
-    func_8038CFF4_StructP *a;
-    func_8038CFF4_StructP *b;
+    cpuGoldfishManMove_StructC *sp28;
+    cpuGoldfishManMove_StructP *a;
+    cpuGoldfishManMove_StructP *b;
     f64 d;
 
     sp2C = (s16)(0x2800 - D_801BBBF0.unk232) & 0x1FFF;
-    sp28 = (func_8038CFF4_StructC *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BBC8C : D_801BBCAC);
-    a = (func_8038CFF4_StructP *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BC03C : D_801BC3D8);
-    b = (func_8038CFF4_StructP *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BC3D8 : D_801BC03C);
+    sp28 = (cpuGoldfishManMove_StructC *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BBC8C : D_801BBCAC);
+    a = (cpuGoldfishManMove_StructP *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BC03C : D_801BC3D8);
+    b = (cpuGoldfishManMove_StructP *)((D_801BBBF0.unkDC == arg0->unkC->unkC) ? D_801BC3D8 : D_801BC03C);
     if (arg0->unk91 == 1 && D_801BBBF0.unk1031 == 7) {
         arg0->unk91 = 2;
     }
@@ -209,7 +209,7 @@ void func_8038CFF4(func_8038CFF4_StructA *arg0, s32 arg1) {
 }
 
 
-struct func_8038D4D4_Struct0 {
+struct cpuGoldfishManChooseAttack_Struct0 {
     u8 pad0[0x9A];
     s16 unk9A;
     u8 pad1[5];
@@ -217,7 +217,7 @@ struct func_8038D4D4_Struct0 {
     u8 unkA2;
 };
 
-struct func_8038D4D4_Struct1 {
+struct cpuGoldfishManChooseAttack_Struct1 {
     u8 pad0[0x38];
     s32 unk38;
     u8 pad1[0x29C];
@@ -225,7 +225,7 @@ struct func_8038D4D4_Struct1 {
     u8 unk2D9;
 };
 
-struct func_8038D4D4_Struct2 {
+struct cpuGoldfishManChooseAttack_Struct2 {
     u8 pad0[0x30];
     s32 unk30;
 };
@@ -234,7 +234,7 @@ extern void func_80229404(void *);
 extern void func_80229CE0(void *, void *, s32);
 extern s32 func_8022B640(s32);
 
-s32 func_8038D4D4(struct func_8038D4D4_Struct0 *arg0, struct func_8038D4D4_Struct1 *arg1, struct func_8038D4D4_Struct2 *arg2) {
+s32 cpuGoldfishManChooseAttack(struct cpuGoldfishManChooseAttack_Struct0 *arg0, struct cpuGoldfishManChooseAttack_Struct1 *arg1, struct cpuGoldfishManChooseAttack_Struct2 *arg2) {
     if ((f64) *(f32 *) &D_801BC3D8[0x3A8] > 15.0) {
         arg1->unk2D8 = 0x13U;
         arg1->unk2D9 = 7U;
@@ -257,7 +257,7 @@ s32 func_8038D4D4(struct func_8038D4D4_Struct0 *arg0, struct func_8038D4D4_Struc
 }
 
 
-struct func_8038D600_Struct {
+struct cpuGoldfishManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x82];
@@ -268,10 +268,10 @@ struct func_8038D600_Struct {
 };
 
 extern s32 D_801BBCCC;
-#define func_8038D680 func_8038D680__decl261
-extern void func_8038D680(void *, s32);
+#define cpuGoldfishManAttackThink cpuGoldfishManAttackThink__decl261
+extern void cpuGoldfishManAttackThink(void *, s32);
 
-void func_8038D600(struct func_8038D600_Struct *arg0, s32 arg1) {
+void cpuGoldfishManAttackThinkInit(struct cpuGoldfishManAttackThinkInit_Struct *arg0, s32 arg1) {
     void *var_a1;
     void *var_a2;
 
@@ -288,17 +288,17 @@ void func_8038D600(struct func_8038D600_Struct *arg0, s32 arg1) {
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     arg0->unk98 = 5;
-    func_8038D4D4(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)func_8038D680);
+    cpuGoldfishManChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, (void *)cpuGoldfishManAttackThink);
 }
-#undef func_8038D680
+#undef cpuGoldfishManAttackThink
 
-#define D_8038D680 D_8038D680__func_8038D680
-#define func_8022AB58 func_8022AB58__func_8038D680
-#define func_8022B3E0 func_8022B3E0__func_8038D680
-#define func_8038CFF4_StructP func_8038CFF4_StructP__func_8038D680
-#define func_8038D680 D_8038D680
-typedef struct func_8038CFF4_StructP {
+#define D_8038D680 D_8038D680__cpuGoldfishManAttackThink
+#define func_8022AB58 func_8022AB58__cpuGoldfishManAttackThink
+#define func_8022B3E0 func_8022B3E0__cpuGoldfishManAttackThink
+#define cpuGoldfishManMove_StructP cpuGoldfishManMove_StructP__cpuGoldfishManAttackThink
+#define cpuGoldfishManAttackThink D_8038D680
+typedef struct cpuGoldfishManMove_StructP {
     u8 pad0[0x6];
     s16 unk6;
     u8 pad8[0x30 - 0x8];
@@ -327,10 +327,10 @@ typedef struct func_8038CFF4_StructP {
     u32 bf38_1 : 31;
     u8 pad3C[0x312 - 0x3C];
     s16 unk312;
-} func_8038CFF4_StructP;
-#undef func_8038D680
+} cpuGoldfishManMove_StructP;
+#undef cpuGoldfishManAttackThink
 
-typedef struct func_8038D680_StructA {
+typedef struct cpuGoldfishManAttackThink_StructA {
     u8 pad0[0xC];
     void *unkC;
     u8 pad10[0x91 - 0x10];
@@ -343,9 +343,9 @@ typedef struct func_8038D680_StructA {
     u8 unkA8;
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
-} func_8038D680_StructA;
+} cpuGoldfishManAttackThink_StructA;
 
-typedef struct func_8038D680_StructP {
+typedef struct cpuGoldfishManAttackThink_StructP {
     u8 pad0[0x30];
     union {
         struct {
@@ -364,19 +364,19 @@ typedef struct func_8038D680_StructP {
     u32 pad38 : 2;
     u32 b28 : 1;
     u32 rest : 28;
-} func_8038D680_StructP;
+} cpuGoldfishManAttackThink_StructP;
 extern s32 func_8022AB58();
 extern u8 func_8022B3E0[];
 extern void D_8038D680(void *, s32);
 
-void func_8038D680(func_8038D680_StructA *arg0, s32 arg1) {
-    func_8038D680_StructP *p;
-    func_8038D680_StructP *q;
+void cpuGoldfishManAttackThink(cpuGoldfishManAttackThink_StructA *arg0, s32 arg1) {
+    cpuGoldfishManAttackThink_StructP *p;
+    cpuGoldfishManAttackThink_StructP *q;
 
-    p = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038D680_StructP *)D_801BC03C : (func_8038D680_StructP *)D_801BC3D8;
-    q = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038D680_StructP *)D_801BC3D8 : (func_8038D680_StructP *)D_801BC03C;
+    p = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuGoldfishManAttackThink_StructP *)D_801BC03C : (cpuGoldfishManAttackThink_StructP *)D_801BC3D8;
+    q = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuGoldfishManAttackThink_StructP *)D_801BC3D8 : (cpuGoldfishManAttackThink_StructP *)D_801BC03C;
     if (arg0->unkA8 == 2) {
-        func_8038D4D4((void *)arg0, (void *)p, (void *)q);
+        cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
         arg0->unkA8 = 0;
         return;
     }
@@ -385,58 +385,58 @@ void func_8038D680(func_8038D680_StructA *arg0, s32 arg1) {
         return;
     }
     if (D_801BBBF0.unk1031 == 7) {
-        arg0->unkB0 = func_8038D680;
+        arg0->unkB0 = cpuGoldfishManAttackThink;
         func_800058DC((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, p, q) != 0) {
         arg0->unk91 = 0;
-        func_8038D4D4((void *)arg0, (void *)p, (void *)q);
+        cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
         return;
     }
     if (D_801BBBF0.unkB90 > 15.0f) {
         if (arg0->unk9A == 0) {
             arg0->unk9A = arg0->unk9A | 0x100;
-            func_8038D4D4((void *)arg0, (void *)p, (void *)q);
+            cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
             return;
         }
     }
     if (D_801BBBF0.unkB90 <= 15.0f) {
         if (arg0->unk9A & 0x100) {
             arg0->unk9A = arg0->unk9A ^ 0x100;
-            func_8038D4D4((void *)arg0, (void *)p, (void *)q);
+            cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
             return;
         }
     }
     if (q->u30.b.b11 != 0 || q->u30.b.b3 == 2) {
-        func_8038D4D4((void *)arg0, (void *)p, (void *)q);
+        cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
         return;
     }
     if (q->u30.b.b11 == 0) {
         if (arg0->unk9A & 8) {
             arg0->unk9A = arg0->unk9A ^ 8;
             arg0->unk92 = arg0->unk93;
-            func_8038D4D4((void *)arg0, (void *)p, (void *)q);
+            cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
             return;
         }
     }
     if (p->b31 && !p->b28 && !(arg0->unk9A & 2)) {
-        func_8038D4D4((void *)arg0, (void *)p, (void *)q);
+        cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
         return;
     }
     if (p->b31 && p->b28 && !(arg0->unk9A & 4)) {
-        func_8038D4D4((void *)arg0, (void *)p, (void *)q);
+        cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
         return;
     }
     if (!p->b31 && (arg0->unk9A & 6)) {
         arg0->unk9A = 0;
-        func_8038D4D4((void *)arg0, (void *)p, (void *)q);
+        cpuGoldfishManChooseAttack((void *)arg0, (void *)p, (void *)q);
     }
 }
 #undef D_8038D680
 #undef func_8022AB58
 #undef func_8022B3E0
-#undef func_8038CFF4_StructP
+#undef cpuGoldfishManMove_StructP
 
 /* starting point: func_8038D900 (file061), whose assembly is 91% the same as this function's */
 

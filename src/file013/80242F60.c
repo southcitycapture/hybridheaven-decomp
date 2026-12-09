@@ -165,42 +165,42 @@ s32 func_80242FD0(func_80242FD0_StructA *arg0) {
 }
 
 
-typedef struct func_80243070_StructB {
+typedef struct obj045Main_StructB {
     u8 pad0[2];
     u16 unk2;
     u8 pad4[12];
     u32 unk10;
-} func_80243070_StructB;
+} obj045Main_StructB;
 
-typedef struct func_80243070_StructA {
+typedef struct obj045Main_StructA {
     u8 pad0[0x38];
-    func_80243070_StructB *unk38;
-} func_80243070_StructA;
+    obj045Main_StructB *unk38;
+} obj045Main_StructA;
 
 
-#define func_8013B570 func_8013B570__func_80243070
-#define func_80243070_StructA func_80243070_StructA__func_80243070
-#define func_80243070_StructB func_80243070_StructB__func_80243070
-#define func_8024310C func_8024310C__func_80243070
-#define func_8024388C func_8024388C__func_80243070
+#define func_8013B570 func_8013B570__obj045Main
+#define obj045Main_StructA obj045Main_StructA__obj045Main
+#define obj045Main_StructB obj045Main_StructB__obj045Main
+#define func_8024310C func_8024310C__obj045Main
+#define func_8024388C func_8024388C__obj045Main
 
 
-typedef struct func_80243070_StructB {
+typedef struct obj045Main_StructB {
     u8 pad0[2];
     u16 unk2;
     u8 pad4[12];
     u32 unk10;
-} func_80243070_StructB;
+} obj045Main_StructB;
 
-typedef struct func_80243070_StructA {
+typedef struct obj045Main_StructA {
     u8 pad0[0x38];
-    func_80243070_StructB *unk38;
-} func_80243070_StructA;
+    obj045Main_StructB *unk38;
+} obj045Main_StructA;
 extern void func_8024310C();
 extern void func_8024388C();
 extern s32 func_8013B570();
 
-void func_80243070(func_80243070_StructA *arg0, s32 arg1) {
+void obj045Main(obj045Main_StructA *arg0, s32 arg1) {
     func_8001F74C(arg0);
     if (func_80126CC0(arg0, func_80127014) != 0) {
         switch (arg0->unk38->unk10 >> 16) {
@@ -214,8 +214,8 @@ void func_80243070(func_80243070_StructA *arg0, s32 arg1) {
     }
 }
 #undef func_8013B570
-#undef func_80243070_StructA
-#undef func_80243070_StructB
+#undef obj045Main_StructA
+#undef obj045Main_StructB
 #undef func_8024310C
 #undef func_8024388C
 
@@ -270,7 +270,9 @@ void func_8024310C(func_8024310C_Struct *arg0, s32 arg1) {
 
 
 typedef struct func_802431C4_StructP {
-    u8 pad0[0x78];
+    u8 pad0[0x76];
+    u8 unk76;
+    u8 pad77[0x1];
     u16 unk78;
 } func_802431C4_StructP;
 typedef struct func_802431C4_StructB {
@@ -383,7 +385,9 @@ void func_80243578(func_80243A70_Struct *arg0, s32 arg1);
 
 
 typedef struct func_802431C4_StructP {
-    u8 pad0[0x78];
+    u8 pad0[0x76];
+    u8 unk76;
+    u8 pad77[0x1];
     u16 unk78;
 } func_802431C4_StructP;
 typedef struct func_802431C4_StructB {
@@ -504,7 +508,9 @@ void func_80243578(func_80243A70_Struct *arg0, s32 arg1);
 
 
 typedef struct func_802431C4_StructP {
-    u8 pad0[0x78];
+    u8 pad0[0x76];
+    u8 unk76;
+    u8 pad77[0x1];
     u16 unk78;
 } func_802431C4_StructP;
 typedef struct func_802431C4_StructB {
@@ -512,6 +518,8 @@ typedef struct func_802431C4_StructB {
     f32 unk4;
     f32 unk8;
     f32 unkC;
+    u8 pad10[0x2];
+    s16 unk12;
 } func_802431C4_StructB;
 typedef struct func_802431C4_Vec {
     f32 x;
@@ -557,7 +565,7 @@ void func_802431C4(func_802431C4_Struct *arg0, s32 arg1) {
     arg0->unk94 = v1 - 1;
     if (arg0->unk90 != 0) {
         v = arg0->unk24->unk2C;
-        *(s16 *)((u8 *)v + 0x12) += 0x1000;
+        v->unk12 += 0x1000;
         arg0->unk90 = 0;
     }
     d.x = arg0->unk24->unk2C->unk4;
@@ -585,7 +593,7 @@ void func_802431C4(func_802431C4_Struct *arg0, s32 arg1) {
         arg0->unk98 = (s32)arg0->unk24->unk2C->unk4;
         arg0->unk92 = func_8012C6B4(0x78) + 0x3C;
         sp44->unk78 = 1;
-        *((u8 *)sp44 + 0x76) = 1;
+        sp44->unk76 = 1;
         func_800058DC(arg0, func_80243578);
     }
 }
@@ -985,70 +993,70 @@ void func_80243A70(func_80243A70_Struct *arg0, s32 arg1) {
 #undef func_8012CE9C
 
 
-typedef struct func_80243B70_StructB {
+typedef struct obj124Init_StructB {
     u8 pad0[6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_80243B70_StructB;
-typedef struct func_80243B70_Struct {
+} obj124Init_StructB;
+typedef struct obj124Init_Struct {
     u8 pad0[0x38];
-    func_80243B70_StructB *unk38;
-} func_80243B70_Struct;
-typedef struct func_80243B70_StructA {
+    obj124Init_StructB *unk38;
+} obj124Init_Struct;
+typedef struct obj124Init_StructA {
     u8 pad0[0x14];
     u32 unk14;
-} func_80243B70_StructA;
-typedef struct func_80243B70_StructP {
+} obj124Init_StructA;
+typedef struct obj124Init_StructP {
     u8 pad0[0x38];
     void *unk38;
-} func_80243B70_StructP;
-typedef struct func_80243B70_StructQ {
+} obj124Init_StructP;
+typedef struct obj124Init_StructQ {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x90 - 0x3E];
     f32 unk90;
     f32 unk94;
     f32 unk98;
-} func_80243B70_StructQ;
-typedef struct func_80243B70_StructR {
+} obj124Init_StructQ;
+typedef struct obj124Init_StructR {
     u8 pad0[0x38];
-    func_80243B70_StructA *unk38;
-} func_80243B70_StructR;
-struct func_80243C6C_Struct;
-void func_80243C6C(struct func_80243C6C_Struct *arg0, s32 arg1);
+    obj124Init_StructA *unk38;
+} obj124Init_StructR;
+struct obj124Main_Struct;
+void obj124Main(struct obj124Main_Struct *arg0, s32 arg1);
 
-void func_80243B70(func_80243B70_StructQ *arg0, s32 arg1) {
+void obj124Init(obj124Init_StructQ *arg0, s32 arg1) {
     u16 t;
-    func_80243B70_StructB *b;
-    t = ((func_80243B70_StructR *)arg0)->unk38->unk14 & 0xFFFF;
+    obj124Init_StructB *b;
+    t = ((obj124Init_StructR *)arg0)->unk38->unk14 & 0xFFFF;
     if (t != 0 && func_80133A24(t) != 0) {
         func_80005700(arg0);
         return;
     }
     func_8001F74C(arg0);
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        b = (func_80243B70_StructB *)((func_80243B70_Struct *)arg0)->unk38;
+        b = (obj124Init_StructB *)((obj124Init_Struct *)arg0)->unk38;
         arg0->unk90 = (f32)b->unk6 / 10.0;
         arg0->unk94 = (f32)b->unk8 / 10.0;
         arg0->unk98 = (f32)b->unkA / 10.0;
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_80243C6C);
+        func_800058DC(arg0, obj124Main);
     }
 }
 
 
 
-typedef struct func_80243C6C_Struct {
+typedef struct obj124Main_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x90 - 0x3E];
     f32 unk90;
     f32 unk94;
     s32 unk98;
-} func_80243C6C_Struct;
+} obj124Main_Struct;
 
-void func_80243C6C(func_80243C6C_Struct *arg0, s32 arg1) {
+void obj124Main(obj124Main_Struct *arg0, s32 arg1) {
     if (((s32) arg0->unk3C % 180) == 0) {
         func_80127430(arg0->unk90, arg0->unk94, arg0->unk98, 0x660, 1.5f, 1.0f);
     }

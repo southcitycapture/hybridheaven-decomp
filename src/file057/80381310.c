@@ -1400,15 +1400,13 @@ struct func_803822F0_StructLocal {
 
 void func_803822F0(void *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s8 *arg7) {
     struct func_803822F0_StructLocal l;
-    s32 width;
-    s32 height;
+    s32 size;
 
-    width = 0x10;
-    height = 0x10;
+    size = 0x10;
     l.x24 = arg1;
     l.y26 = arg2;
-    l.s54 = l.w28 = width;
-    l.s56 = l.h2A = height;
+    l.s54 = l.w28 = size;
+    l.s56 = l.h2A = size;
     l.c2C = arg3;
     l.c2D = arg4;
     l.c2E = arg5;

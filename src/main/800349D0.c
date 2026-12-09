@@ -1,9 +1,9 @@
 #include "common.h"
 
 
-extern s32 D_8004AED0;
+extern s32 __osViCurr;
 
-s32 func_800349D0(void) {
-    return D_8004AED0;
+s32 __osViGetCurrentContext(void) {
+    return __osViCurr;
 }
 

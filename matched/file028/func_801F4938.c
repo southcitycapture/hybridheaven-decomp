@@ -1,10 +1,10 @@
 #include "context.h"
 
-extern void func_801CFD9C(s32, s32, s32, u8, u8, s32);
+extern void func_801CFD9C(s32, s32, f32, u8, u8, s32);
 
 s32 func_801F4938(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x01312D00) != 0) {
-        func_801CFD9C(1, 0, 0x40800000, 0x7F, 0, 0);
+        func_801CFD9C(1, 0, 4.0f, 0x7F, 0, 0);
         return 7;
     }
     return 6;

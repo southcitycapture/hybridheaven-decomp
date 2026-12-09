@@ -1,11 +1,11 @@
 #include "common.h"
-typedef struct func_80242080_Struct3 {
+typedef struct obj110Init_Struct3 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_80242080_Struct3;
-extern func_80242080_Struct3 D_80164F40;
+} obj110Init_Struct3;
+extern obj110Init_Struct3 D_80164F40;
 extern u8 D_80249A58[];
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
@@ -51,7 +51,7 @@ typedef struct func_80245B20_StructColor {
 extern void func_8012D918(void *, s32, s32, s32, s32);
 
 void func_80245B20(func_80245B20_StructP *arg0, func_80245B20_StructA **arg1) {
-    func_80242080_Struct3 sp;
+    obj110Init_Struct3 sp;
     f32 k;
     func_80245B20_StructColor color;
     sp = D_80164F40;

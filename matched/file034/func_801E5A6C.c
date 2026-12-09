@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_801C0DE4(s32, s32, s32);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern f64 D_801E9680;
 extern f32 D_801E9688;
 extern f32 D_801E968C;
@@ -16,7 +16,7 @@ s32 func_801E5A6C(s32 arg0, s32 arg1) {
     if (D_801E8DF8 == 2) goto c2;
     return 0xB;
 c0:
-    if (func_801C0DE4(4, 1, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 1, 2.0f) != 0) {
         func_801C0EB0(4, 1);
         D_801E8DF8 = 1;
         return 0xB;

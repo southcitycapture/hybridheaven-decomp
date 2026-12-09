@@ -5,7 +5,7 @@ typedef struct func_80242440_StructObj {
     s32 unk2C;
 } func_80242440_StructObj;
 
-void func_80242440(func_80242440_StructObj *arg0, func_80242080_Struct1 **arg1) {
+void func_80242440(func_80242440_StructObj *arg0, obj110Init_Struct1 **arg1) {
     extern s32 func_80133A24();
 
     if (func_80133A24(0xBE) == 0) {

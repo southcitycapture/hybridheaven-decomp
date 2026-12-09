@@ -2,17 +2,23 @@
 
 extern u16 D_801BBFA8;
 
+typedef struct func_8015067C_Temp_v0 {
+    u8 pad0[0xA0];
+    u16 unkA0;
+    u16 unkA2;
+} func_8015067C_Temp_v0;
+
 s32 func_8015067C(u16 arg0, u16 arg1) {
-    void *temp_v0;
+    func_8015067C_Temp_v0 *temp_v0;
 
     arg0 &= 0xFFFF;
     if (arg0 < (s32) D_801BBFA8) {
         temp_v0 = (void *) func_801505AC(arg0);
         if (arg1 == 1) {
-            return *(u16 *) ((u8 *) temp_v0 + 0xA0);
+            return temp_v0->unkA0;
         }
         if (arg1 == 2) {
-            return *(u16 *) ((u8 *) temp_v0 + 0xA2);
+            return temp_v0->unkA2;
         }
         goto block_5;
     }

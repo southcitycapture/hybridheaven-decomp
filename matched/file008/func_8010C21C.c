@@ -37,16 +37,11 @@ typedef struct {
     s16 v[9];
 } func_8010C21C_Node;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_8010C21C_Vec;
 
 typedef struct {
     func_8010C21C_Node *node;
-    func_8010C21C_Vec a;
-    func_8010C21C_Vec b;
+    Vec3f a;
+    Vec3f b;
 } func_8010C21C_Arg;
 
 s32 func_8010C21C(func_8010C21C_Arg *arg0) {

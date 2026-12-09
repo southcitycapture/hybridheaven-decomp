@@ -48,15 +48,12 @@ extern void func_801CB22C();
 extern void func_801CB5E4();
 extern void func_801CBA44();
 extern void func_801CBE3C();
-extern void func_801CC210();
 extern void func_801CCCC8();
 extern void func_801CCCD4();
 extern void func_801CCD08();
-extern void func_801CCD20();
 extern void func_801CDB88();
 extern void func_801CDB94();
 extern void func_801CDBC8();
-extern void func_801CDBF0();
 extern void func_801CDE28();
 extern void func_801CDE34();
 extern void func_801CDE68();
@@ -85,6 +82,9 @@ extern void func_801D6C80();
 extern void func_801D7250();
 extern void func_801D8700();
 extern void func_801E93B0();
+extern void obj037Init();
+extern void obj038Init();
+extern void obj041Init();
 extern u32 D_801D9818[];
 extern u32 D_801D9A70[];
 extern u32 D_801D9CC0[];
@@ -1080,7 +1080,7 @@ u32 D_801DAAFC[0x1] = {
 };
 
 u32 D_801DAB00[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CC210,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)obj041Init,
     0x00000000,
 };
 
@@ -1125,7 +1125,7 @@ u32 D_801DAB88[0x3] = {
 };
 
 u32 D_801DAB94[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CCD20,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)obj037Init,
     0x00000000,
 };
 
@@ -1154,7 +1154,7 @@ u32 D_801DABD0[0x1] = {
 };
 
 u32 D_801DABD4[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CDBF0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)obj038Init,
     0x00000000,
 };
 

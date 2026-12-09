@@ -9,7 +9,7 @@ f64 func_80015370(f64 arg0)
   f64 sp18;
   if (arg0 < 0.0)
   {
-    if (func_800152C8(-arg0, &sp18) != (0.0 * 1.0))
+    if (func_800152C8(-arg0, &sp18) != 0)
     {
       sp18 += 1.0;
     }
@@ -28,10 +28,10 @@ f64 func_800153FC(f64 arg0) {
 }
 #undef func_80015370
 
-#define func_80015B50 func_80015B50__func_80015420
-#define func_800163BC func_800163BC__func_80015420
-#define func_80016CB4 func_80016CB4__func_80015420
-struct func_80015B50_Struct {
+#define picReadHeader picReadHeader__picOpen
+#define picCacheClear picCacheClear__picOpen
+#define picBitsInit picBitsInit__picOpen
+struct picReadHeader_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -42,141 +42,141 @@ struct func_80015B50_Struct {
     s32 unk1C;
     s32 unk20;
 };
-void func_80015B50(struct func_80015B50_Struct *arg0);
-void func_80016CB4(s32 arg0);
+void picReadHeader(struct picReadHeader_Struct *arg0);
+void picBitsInit(s32 arg0);
 
-typedef struct func_80015420_Struct {
+typedef struct picOpen_Struct {
     u8 pad[0x18];
     u8 *unk18;
-} func_80015420_Struct;
+} picOpen_Struct;
 
-extern void func_800163BC(void);
+extern void picCacheClear(void);
 extern s32 D_8008DC90;
 extern u8 *D_8008DCA0;
 extern u8 D_8008DCA4;
 
 /* GGA: picOpen */
-func_80015420_Struct *func_80015420(u8 *arg0, func_80015420_Struct *arg1) {
-    func_80016CB4((s32)arg0);
+picOpen_Struct *picOpen(u8 *arg0, picOpen_Struct *arg1) {
+    picBitsInit((s32)arg0);
     arg1->unk18 = arg0;
     D_8008DC90 = 8;
     D_8008DCA0 = arg1->unk18;
     D_8008DCA4 = *D_8008DCA0;
-    func_800163BC();
-    func_80015B50((struct func_80015B50_Struct *)arg1);
+    picCacheClear();
+    picReadHeader((struct picReadHeader_Struct *)arg1);
     return arg1;
 }
-#undef func_80015B50
-#undef func_800163BC
-#undef func_80016CB4
+#undef picReadHeader
+#undef picCacheClear
+#undef picBitsInit
 
-#define func_8001559C func_8001559C__func_80015488
-#define func_800158C0 func_800158C0__func_80015488
-#define func_800163BC func_800163BC__func_80015488
-#define func_800165CC func_800165CC__func_80015488
-#define func_80016634 func_80016634__func_80015488
-#define func_80016730 func_80016730__func_80015488
-#define func_800167FC func_800167FC__func_80015488
-#define func_80016828 func_80016828__func_80015488
-#define func_800168C8 func_800168C8__func_80015488
-#define func_80016950 func_80016950__func_80015488
+#define picDecode15 picDecode15__picDecode
+#define picDecode4 picDecode4__picDecode
+#define picCacheClear picCacheClear__picDecode
+#define picGetDirect picGetDirect__picDecode
+#define picPut15 picPut15__picDecode
+#define picPut16 picPut16__picDecode
+#define picGet8 picGet8__picDecode
+#define picPut8 picPut8__picDecode
+#define picGet4 picGet4__picDecode
+#define picPut4 picPut4__picDecode
 
-typedef struct func_80015488_Struct {
+typedef struct picDecode_Struct {
     u8 pad0[8];
     s32 unk8;
     u8 pad0C[0x18];
     void *unk24;
     void *unk28;
-} func_80015488_Struct;
+} picDecode_Struct;
 
-extern void func_800163BC();
-extern s32 func_8001559C();
-#define func_80015680 func_80015680__decl91
-extern void func_80015680(s32, s32, void *);
-#define func_80015798 func_80015798__decl93
-extern s32 func_80015798(s32, u8 *, void *);
-extern s32 func_800158C0(s32, s32, void *);
-extern s32 func_800165CC();
-extern void func_80016634();
-extern void func_80016730();
-extern u8 func_800167FC();
-extern void func_80016828();
-extern s32 func_800168C8();
-extern void func_80016950();
+extern void picCacheClear();
+extern s32 picDecode15();
+#define picDecode16 picDecode16__decl91
+extern void picDecode16(s32, s32, void *);
+#define picDecode8 picDecode8__decl93
+extern s32 picDecode8(s32, u8 *, void *);
+extern s32 picDecode4(s32, s32, void *);
+extern s32 picGetDirect();
+extern void picPut15();
+extern void picPut16();
+extern u8 picGet8();
+extern void picPut8();
+extern s32 picGet4();
+extern void picPut4();
 
 /* GGA: picDecode */
-func_80015488_Struct *func_80015488(s32 arg0, s32 arg1, func_80015488_Struct *arg2) {
+picDecode_Struct *picDecode(s32 arg0, s32 arg1, picDecode_Struct *arg2) {
     switch (arg2->unk8) {
     case 15:
-        func_800163BC();
-        arg2->unk24 = (void *)func_80016634;
-        arg2->unk28 = (void *)func_800165CC;
-        func_8001559C(arg0, arg1, arg2);
+        picCacheClear();
+        arg2->unk24 = (void *)picPut15;
+        arg2->unk28 = (void *)picGetDirect;
+        picDecode15(arg0, arg1, arg2);
         break;
     case 16:
-        func_800163BC();
-        arg2->unk24 = (void *)func_80016730;
-        arg2->unk28 = (void *)func_800165CC;
-        func_80015680(arg0, arg1, arg2);
+        picCacheClear();
+        arg2->unk24 = (void *)picPut16;
+        arg2->unk28 = (void *)picGetDirect;
+        picDecode16(arg0, arg1, arg2);
         break;
     case 4:
-        arg2->unk24 = (void *)func_80016950;
-        arg2->unk28 = (void *)func_800168C8;
-        func_800158C0(arg0, arg1, arg2);
+        arg2->unk24 = (void *)picPut4;
+        arg2->unk28 = (void *)picGet4;
+        picDecode4(arg0, arg1, arg2);
         break;
     case 8:
-        arg2->unk24 = (void *)func_80016828;
-        arg2->unk28 = (void *)func_800167FC;
-        func_80015798(arg0, arg1, arg2);
+        arg2->unk24 = (void *)picPut8;
+        arg2->unk28 = (void *)picGet8;
+        picDecode8(arg0, arg1, arg2);
         break;
     }
     return arg2;
 }
-#undef func_80015798
-#undef func_80015680
-#undef func_8001559C
-#undef func_800158C0
-#undef func_800163BC
-#undef func_800165CC
-#undef func_80016634
-#undef func_80016730
-#undef func_800167FC
-#undef func_80016828
-#undef func_800168C8
-#undef func_80016950
+#undef picDecode8
+#undef picDecode16
+#undef picDecode15
+#undef picDecode4
+#undef picCacheClear
+#undef picGetDirect
+#undef picPut15
+#undef picPut16
+#undef picGet8
+#undef picPut8
+#undef picGet4
+#undef picPut4
 
-#define func_80015D9C func_80015D9C__func_8001559C
-#define func_80016A9C func_80016A9C__func_8001559C
-typedef struct func_80015D9C_Struct {
+#define picDecodeDirect picDecodeDirect__picDecode15
+#define picClearTransparent picClearTransparent__picDecode15
+typedef struct picDecodeDirect_Struct {
     u8 pad0[8];
     s32 unk8;
     u8 pad0C[0x18];
-    void (*unk24)(struct func_80015D9C_Struct *, s32, s32, s32);
-    s32 (*unk28)(struct func_80015D9C_Struct *, s32, s32);
-} func_80015D9C_Struct;
-void func_80015D9C(func_80015D9C_Struct *arg0);
+    void (*unk24)(struct picDecodeDirect_Struct *, s32, s32, s32);
+    s32 (*unk28)(struct picDecodeDirect_Struct *, s32, s32);
+} picDecodeDirect_Struct;
+void picDecodeDirect(picDecodeDirect_Struct *arg0);
 extern s32 D_8008DFAC;
-typedef struct func_80016A9C_Struct {
+typedef struct picClearTransparent_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0xC];
     s32 unk14;
     u8 pad18[0x10];
-    s32 (*unk28)(struct func_80016A9C_Struct *, s32, s32);
-} func_80016A9C_Struct;
-void func_80016A9C(func_80016A9C_Struct *arg0);
+    s32 (*unk28)(struct picClearTransparent_Struct *, s32, s32);
+} picClearTransparent_Struct;
+void picClearTransparent(picClearTransparent_Struct *arg0);
 
-typedef struct func_8001559C_Struct {
+typedef struct picDecode15_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0xC];
     s32 unk14;
     u8 pad18[4];
     s32 unk1C;
-} func_8001559C_Struct;
+} picDecode15_Struct;
 
 /* GGA: picDecode15 */
-s32 func_8001559C(s32 arg0, s32 arg1, func_8001559C_Struct *arg2) {
+s32 picDecode15(s32 arg0, s32 arg1, picDecode15_Struct *arg2) {
     s32 i;
     s32 count;
 
@@ -186,24 +186,24 @@ s32 func_8001559C(s32 arg0, s32 arg1, func_8001559C_Struct *arg2) {
     for (i = 0; i < count; i++) {
         ((s16 *)D_8008DFAC)[i] = 0;
     }
-    func_80015D9C((void *)arg2);
+    picDecodeDirect((void *)arg2);
     if (arg2->unk14 != 0x80000000) {
-        func_80016A9C((void *)arg2);
+        picClearTransparent((void *)arg2);
     }
     return arg1;
 }
-#undef func_80015D9C
-#undef func_80016A9C
+#undef picDecodeDirect
+#undef picClearTransparent
 
-#define D_8008DFB4 D_8008DFB4__func_80015680
-#define func_800158C0 func_800158C0__func_80015680
-#define func_800158C0_Struct func_800158C0_Struct__func_80015680
-#define func_80016058 func_80016058__func_80015680
-#define func_80016058_Struct func_80016058_Struct__func_80015680
-#define func_80016B6C func_80016B6C__func_80015680
-#define func_80016BA0 func_80016BA0__func_80015680
-#define func_8001F540 func_8001F540__func_80015680
-typedef struct func_800158C0_Struct {
+#define D_8008DFB4 D_8008DFB4__picDecode16
+#define picDecode4 picDecode4__picDecode16
+#define picDecode4_Struct picDecode4_Struct__picDecode16
+#define picDecodeSkips picDecodeSkips__picDecode16
+#define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode16
+#define picIsWritten picIsWritten__picDecode16
+#define func_80016BA0 func_80016BA0__picDecode16
+#define heapFree heapFree__picDecode16
+typedef struct picDecode4_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[8];
@@ -211,79 +211,79 @@ typedef struct func_800158C0_Struct {
     u8 pad14[8];
     s32 unk1C;
     s32 unk20;
-    void (*unk24)(struct func_800158C0_Struct *, s32, s32, s32);
-    s32 (*unk28)(struct func_800158C0_Struct *, s32, s32);
-} func_800158C0_Struct;
-extern s32 func_800158C0(s32 arg0, s32 arg1, func_800158C0_Struct *arg2);
+    void (*unk24)(struct picDecode4_Struct *, s32, s32, s32);
+    s32 (*unk28)(struct picDecode4_Struct *, s32, s32);
+} picDecode4_Struct;
+extern s32 picDecode4(s32 arg0, s32 arg1, picDecode4_Struct *arg2);
 extern s32 D_8008DFB4;
-typedef struct func_80016058_Struct {
+typedef struct picDecodeSkips_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0x1C];
-    void (*unk24)(struct func_80016058_Struct *, s32, s32, s32);
-} func_80016058_Struct;
-extern void func_80016058(func_80016058_Struct *arg0);
-extern s32 func_80016B6C(s32 arg0, s32 arg1);
+    void (*unk24)(struct picDecodeSkips_Struct *, s32, s32, s32);
+} picDecodeSkips_Struct;
+extern void picDecodeSkips(picDecodeSkips_Struct *arg0);
+extern s32 picIsWritten(s32 arg0, s32 arg1);
 extern s32 *func_80016BA0(u32 arg0, s32 *arg1);
-extern s32 func_8001F540();
-#undef func_800158C0
+extern s32 heapFree();
+#undef picDecode4
 
-typedef struct func_80015680_Struct {
+typedef struct picDecode16_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0x14];
     s32 unk1C;
-} func_80015680_Struct;
+} picDecode16_Struct;
 
-typedef struct func_80015680_Arg {
+typedef struct picDecode16_Arg {
     s32 p;
-} func_80015680_Arg;
+} picDecode16_Arg;
 
 /* GGA: picDecode16 */
 #undef D_8008DFB4
-#undef func_80016058
-#undef func_80016058_Struct
-#undef func_80016B6C
+#undef picDecodeSkips
+#undef picDecodeSkips_Struct
+#undef picIsWritten
 #undef func_80016BA0
-#undef func_8001F540
-#define D_8008DFB4 D_8008DFB4__func_80015680_83aff683
-#define func_80015680_Arg func_80015680_Arg__func_80015680_83aff683
-#define func_80015680_Struct func_80015680_Struct__func_80015680_83aff683
-#define func_80016058 func_80016058__func_80015680_83aff683
-#define func_80016058_Struct func_80016058_Struct__func_80015680_83aff683
-#define func_80016B6C func_80016B6C__func_80015680_83aff683
-#define func_80016BA0 func_80016BA0__func_80015680_83aff683
-#define func_80017014 func_80017014__func_80015680_83aff683
-#define func_80017384 func_80017384__func_80015680_83aff683
-#define func_8001F540 func_8001F540__func_80015680_83aff683
+#undef heapFree
+#define D_8008DFB4 D_8008DFB4__picDecode16_83aff683
+#define picDecode16_Arg picDecode16_Arg__picDecode16_83aff683
+#define picDecode16_Struct picDecode16_Struct__picDecode16_83aff683
+#define picDecodeSkips picDecodeSkips__picDecode16_83aff683
+#define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode16_83aff683
+#define picIsWritten picIsWritten__picDecode16_83aff683
+#define func_80016BA0 func_80016BA0__picDecode16_83aff683
+#define func_80017014 func_80017014__picDecode16_83aff683
+#define func_80017384 func_80017384__picDecode16_83aff683
+#define heapFree heapFree__picDecode16_83aff683
 unsigned short func_80017014(int arg0);
 int func_80017384(int arg0, unsigned short arg1);
 extern s32 D_8008DFB4;
-typedef struct func_80016058_Struct {
+typedef struct picDecodeSkips_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0x1C];
-    void (*unk24)(struct func_80016058_Struct *, s32, s32, s32);
-} func_80016058_Struct;
-void func_80016058(struct func_80016058_Struct *arg0);
-s32 func_80016B6C(s32 arg0, s32 arg1);
+    void (*unk24)(struct picDecodeSkips_Struct *, s32, s32, s32);
+} picDecodeSkips_Struct;
+void picDecodeSkips(struct picDecodeSkips_Struct *arg0);
+s32 picIsWritten(s32 arg0, s32 arg1);
 s32 *func_80016BA0(u32 arg0, s32 *arg1);
-extern s32 func_8001F540();
+extern s32 heapFree();
 
 
-typedef struct func_80015680_Struct {
+typedef struct picDecode16_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0x14];
     s32 unk1C;
-} func_80015680_Struct;
+} picDecode16_Struct;
 
-typedef struct func_80015680_Arg {
+typedef struct picDecode16_Arg {
     s32 p;
-} func_80015680_Arg;
+} picDecode16_Arg;
 
 /* GGA: picDecode16 */
-s32 func_80015680(s32 arg0, func_80015680_Arg arg1, func_80015680_Struct *arg2) {
+s32 picDecode16(s32 arg0, picDecode16_Arg arg1, picDecode16_Struct *arg2) {
     s32 allocated;
     s32 src;
     s32 bytes;
@@ -301,58 +301,58 @@ s32 func_80015680(s32 arg0, func_80015680_Arg arg1, func_80015680_Struct *arg2) 
     bytes = (half + 7) & ~7;
     buf = (s32)func_80016BA0(bytes, &allocated);
     D_8008DFB4 = buf;
-    func_80016058((void *)arg2);
+    picDecodeSkips((void *)arg2);
     for (i = 0; i < pixels; i++) {
-        if (func_80016B6C(D_8008DFB4, i) != 0) {
+        if (picIsWritten(D_8008DFB4, i) != 0) {
             prev = ((u16 *)D_8008DFAC)[i];
         }
         ((u16 *)D_8008DFAC)[i] = prev;
     }
     if (allocated != 0) {
-        func_8001F540(D_8008DFB4);
+        heapFree(D_8008DFB4);
     }
     return arg1.p;
 }
 #undef D_8008DFB4
-#undef func_80015680_Arg
-#undef func_80015680_Struct
-#undef func_80016058
-#undef func_80016058_Struct
-#undef func_80016B6C
+#undef picDecode16_Arg
+#undef picDecode16_Struct
+#undef picDecodeSkips
+#undef picDecodeSkips_Struct
+#undef picIsWritten
 #undef func_80016BA0
 #undef func_80017014
 #undef func_80017384
-#undef func_8001F540
-#define D_8008DFB4 D_8008DFB4__func_80015680
-#define func_80016058 func_80016058__func_80015680
-#define func_80016058_Struct func_80016058_Struct__func_80015680
-#define func_80016B6C func_80016B6C__func_80015680
-#define func_80016BA0 func_80016BA0__func_80015680
-#define func_8001F540 func_8001F540__func_80015680
+#undef heapFree
+#define D_8008DFB4 D_8008DFB4__picDecode16
+#define picDecodeSkips picDecodeSkips__picDecode16
+#define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode16
+#define picIsWritten picIsWritten__picDecode16
+#define func_80016BA0 func_80016BA0__picDecode16
+#define heapFree heapFree__picDecode16
 #undef D_8008DFB4
-#undef func_800158C0
-#undef func_800158C0_Struct
-#undef func_80016058
-#undef func_80016058_Struct
-#undef func_80016B6C
+#undef picDecode4
+#undef picDecode4_Struct
+#undef picDecodeSkips
+#undef picDecodeSkips_Struct
+#undef picIsWritten
 #undef func_80016BA0
-#undef func_8001F540
+#undef heapFree
 
-#define D_8008DFB0 D_8008DFB0__func_80015798
-#define D_8008DFB4 D_8008DFB4__func_80015798
-#define func_800158C0 func_800158C0__func_80015798
-#define func_800158C0_Struct func_800158C0_Struct__func_80015798
-#define func_80015A64 func_80015A64__func_80015798
-#define func_80015A64_Struct func_80015A64_Struct__func_80015798
-#define func_80015B50_Struct func_80015B50_Struct__func_80015798
-#define func_80016058 func_80016058__func_80015798
-#define func_80016058_Struct func_80016058_Struct__func_80015798
-#define func_80016B6C func_80016B6C__func_80015798
-#define func_80016BA0 func_80016BA0__func_80015798
-#define func_8001F540 func_8001F540__func_80015798
+#define D_8008DFB0 D_8008DFB0__picDecode8
+#define D_8008DFB4 D_8008DFB4__picDecode8
+#define picDecode4 picDecode4__picDecode8
+#define picDecode4_Struct picDecode4_Struct__picDecode8
+#define picReadPalette picReadPalette__picDecode8
+#define picReadPalette_Struct picReadPalette_Struct__picDecode8
+#define picReadHeader_Struct picReadHeader_Struct__picDecode8
+#define picDecodeSkips picDecodeSkips__picDecode8
+#define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode8
+#define picIsWritten picIsWritten__picDecode8
+#define func_80016BA0 func_80016BA0__picDecode8
+#define heapFree heapFree__picDecode8
 extern u8 *D_8008DFB0;
 extern s32 D_8008DFB4;
-typedef struct func_800158C0_Struct {
+typedef struct picDecode4_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[8];
@@ -360,17 +360,17 @@ typedef struct func_800158C0_Struct {
     u8 pad14[8];
     s32 unk1C;
     s32 unk20;
-    void (*unk24)(struct func_800158C0_Struct *, s32, s32, s32);
-    s32 (*unk28)(struct func_800158C0_Struct *, s32, s32);
-} func_800158C0_Struct;
-typedef struct func_80015A64_Struct {
+    void (*unk24)(struct picDecode4_Struct *, s32, s32, s32);
+    s32 (*unk28)(struct picDecode4_Struct *, s32, s32);
+} picDecode4_Struct;
+typedef struct picReadPalette_Struct {
     u8 pad0[0x14];
     s32 unk14;
     u8 pad18[8];
     u16 *unk20;
-} func_80015A64_Struct;
-extern void func_80015A64(s32 arg0, func_80015A64_Struct *arg1);
-struct func_80015B50_Struct {
+} picReadPalette_Struct;
+extern void picReadPalette(s32 arg0, picReadPalette_Struct *arg1);
+struct picReadHeader_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -381,29 +381,29 @@ struct func_80015B50_Struct {
     s32 unk1C;
     s32 unk20;
 };
-typedef struct func_80016058_Struct {
+typedef struct picDecodeSkips_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0x1C];
-    void (*unk24)(struct func_80016058_Struct *, s32, s32, s32);
-} func_80016058_Struct;
-extern void func_80016058(func_80016058_Struct *arg0);
-extern s32 func_80016B6C(s32 arg0, s32 arg1);
+    void (*unk24)(struct picDecodeSkips_Struct *, s32, s32, s32);
+} picDecodeSkips_Struct;
+extern void picDecodeSkips(picDecodeSkips_Struct *arg0);
+extern s32 picIsWritten(s32 arg0, s32 arg1);
 extern s32 *func_80016BA0(u32 arg0, s32 *arg1);
-extern s32 func_8001F540();
+extern s32 heapFree();
 /* GGA: picDecode8 */
-#undef func_800158C0
-#define D_8008DFB0 D_8008DFB0__func_80015798_1455619d
-#define D_8008DFB4 D_8008DFB4__func_80015798_1455619d
-#define func_800158C0 func_800158C0__func_80015798_1455619d
-#define func_800158C0_Struct func_800158C0_Struct__func_80015798_1455619d
-#define func_80015A64 func_80015A64__func_80015798_1455619d
-#define func_80015A64_Struct func_80015A64_Struct__func_80015798_1455619d
-#define func_80016058 func_80016058__func_80015798_1455619d
-#define func_80016058_Struct func_80016058_Struct__func_80015798_1455619d
-#define func_80016B6C func_80016B6C__func_80015798_1455619d
-#define func_80016BA0 func_80016BA0__func_80015798_1455619d
-typedef struct func_800158C0_Struct {
+#undef picDecode4
+#define D_8008DFB0 D_8008DFB0__picDecode8_1455619d
+#define D_8008DFB4 D_8008DFB4__picDecode8_1455619d
+#define picDecode4 picDecode4__picDecode8_1455619d
+#define picDecode4_Struct picDecode4_Struct__picDecode8_1455619d
+#define picReadPalette picReadPalette__picDecode8_1455619d
+#define picReadPalette_Struct picReadPalette_Struct__picDecode8_1455619d
+#define picDecodeSkips picDecodeSkips__picDecode8_1455619d
+#define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode8_1455619d
+#define picIsWritten picIsWritten__picDecode8_1455619d
+#define func_80016BA0 func_80016BA0__picDecode8_1455619d
+typedef struct picDecode4_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[8];
@@ -411,30 +411,30 @@ typedef struct func_800158C0_Struct {
     u8 pad14[8];
     s32 unk1C;
     s32 unk20;
-    void (*unk24)(struct func_800158C0_Struct *, s32, s32, s32);
-    s32 (*unk28)(struct func_800158C0_Struct *, s32, s32);
-} func_800158C0_Struct;
-typedef struct func_80015A64_Struct {
+    void (*unk24)(struct picDecode4_Struct *, s32, s32, s32);
+    s32 (*unk28)(struct picDecode4_Struct *, s32, s32);
+} picDecode4_Struct;
+typedef struct picReadPalette_Struct {
     u8 pad0[0x14];
     s32 unk14;
     u8 pad18[8];
     u16 *unk20;
-} func_80015A64_Struct;
-typedef struct func_80016058_Struct {
+} picReadPalette_Struct;
+typedef struct picDecodeSkips_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0x1C];
-    void (*unk24)(struct func_80016058_Struct *, s32, s32, s32);
-} func_80016058_Struct;
-extern s32 func_800158C0(s32 arg0, s32 arg1, func_800158C0_Struct *arg2);
-extern void func_80015A64(s32 arg0, func_80015A64_Struct *arg1);
-extern void func_80016058(func_80016058_Struct *arg0);
-extern s32 func_80016B6C(s32 arg0, s32 arg1);
+    void (*unk24)(struct picDecodeSkips_Struct *, s32, s32, s32);
+} picDecodeSkips_Struct;
+extern s32 picDecode4(s32 arg0, s32 arg1, picDecode4_Struct *arg2);
+extern void picReadPalette(s32 arg0, picReadPalette_Struct *arg1);
+extern void picDecodeSkips(picDecodeSkips_Struct *arg0);
+extern s32 picIsWritten(s32 arg0, s32 arg1);
 extern s32 *func_80016BA0(u32 arg0, s32 *arg1);
 extern u8 *D_8008DFB0;
 extern s32 D_8008DFB4;
 /* GGA: picDecode8 */
-s32 func_80015798(s32 arg0, u8 *arg1, struct func_80015B50_Struct *arg2) {
+s32 picDecode8(s32 arg0, u8 *arg1, struct picReadHeader_Struct *arg2) {
     s32 n;
     s32 i;
     s32 sp3C;
@@ -445,61 +445,61 @@ s32 func_80015798(s32 arg0, u8 *arg1, struct func_80015B50_Struct *arg2) {
     n = arg2->unk0 * arg2->unk4;
     if (arg2->unk10 == 1) {
         arg2->unk20 = (arg2->unk1C + arg2->unk0 * arg2->unk4 + 7) & ~7;
-        func_80015A64(0x100, (void *)arg2);
+        picReadPalette(0x100, (void *)arg2);
     }
     D_8008DFB4 = (s32)func_80016BA0(n / 8 + 1, &sp3C);
-    func_80016058((void *)arg2);
+    picDecodeSkips((void *)arg2);
     {
         s32 v;
         for (i = 0; i < n; i++) {
-            if (func_80016B6C(D_8008DFB4, i) != 0) {
+            if (picIsWritten(D_8008DFB4, i) != 0) {
                 v = D_8008DFB0[i];
             }
             *(D_8008DFB0 + i) = v;
         }
     }
     if (sp3C != 0) {
-        func_8001F540(D_8008DFB4);
+        heapFree(D_8008DFB4);
     }
     return (s32)arg1;
 }
 #undef D_8008DFB0
 #undef D_8008DFB4
-#undef func_800158C0
-#undef func_800158C0_Struct
-#undef func_80015A64
-#undef func_80015A64_Struct
-#undef func_80016058
-#undef func_80016058_Struct
-#undef func_80016B6C
+#undef picDecode4
+#undef picDecode4_Struct
+#undef picReadPalette
+#undef picReadPalette_Struct
+#undef picDecodeSkips
+#undef picDecodeSkips_Struct
+#undef picIsWritten
 #undef func_80016BA0
 #undef D_8008DFB0
 #undef D_8008DFB4
-#undef func_800158C0_Struct
-#undef func_80015A64
-#undef func_80015A64_Struct
-#undef func_80015B50_Struct
-#undef func_80016058
-#undef func_80016058_Struct
-#undef func_80016B6C
+#undef picDecode4_Struct
+#undef picReadPalette
+#undef picReadPalette_Struct
+#undef picReadHeader_Struct
+#undef picDecodeSkips
+#undef picDecodeSkips_Struct
+#undef picIsWritten
 #undef func_80016BA0
-#undef func_8001F540
+#undef heapFree
 
-#define func_80015A64 func_80015A64__func_800158C0
-#define func_80016058 func_80016058__func_800158C0
-#define func_80016B6C func_80016B6C__func_800158C0
-#define func_80016BA0 func_80016BA0__func_800158C0
+#define picReadPalette picReadPalette__picDecode4
+#define picDecodeSkips picDecodeSkips__picDecode4
+#define picIsWritten picIsWritten__picDecode4
+#define func_80016BA0 func_80016BA0__picDecode4
 extern u8 *D_8008DFB0;
 extern s32 D_8008DFB4;
 
-struct func_80015A64_Struct;
-struct func_80016058_Struct;
-void func_80015A64(s32 arg0, struct func_80015A64_Struct *arg1);
-void func_80016058(struct func_80016058_Struct *arg0);
+struct picReadPalette_Struct;
+struct picDecodeSkips_Struct;
+void picReadPalette(s32 arg0, struct picReadPalette_Struct *arg1);
+void picDecodeSkips(struct picDecodeSkips_Struct *arg0);
 s32 *func_80016BA0(u32 arg0, s32 *arg1);
-s32 func_80016B6C(s32 arg0, s32 arg1);
+s32 picIsWritten(s32 arg0, s32 arg1);
 
-typedef struct func_800158C0_Struct {
+typedef struct picDecode4_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[8];
@@ -507,45 +507,45 @@ typedef struct func_800158C0_Struct {
     u8 pad14[8];
     s32 unk1C;
     s32 unk20;
-    void (*unk24)(struct func_800158C0_Struct *, s32, s32, s32);
-    s32 (*unk28)(struct func_800158C0_Struct *, s32, s32);
-} func_800158C0_Struct;
+    void (*unk24)(struct picDecode4_Struct *, s32, s32, s32);
+    s32 (*unk28)(struct picDecode4_Struct *, s32, s32);
+} picDecode4_Struct;
 
 /* GGA: picDecode4 */
-#undef func_80015A64
-#undef func_80016058
-#undef func_80016B6C
+#undef picReadPalette
+#undef picDecodeSkips
+#undef picIsWritten
 #undef func_80016BA0
-#define func_800158C0_Struct func_800158C0_Struct__func_800158C0_1f295acf
-#define func_80015A64 func_80015A64__func_800158C0_1f295acf
-#define func_80015A64_Struct func_80015A64_Struct__func_800158C0_1f295acf
-#define func_80016058 func_80016058__func_800158C0_1f295acf
-#define func_80016058_Struct func_80016058_Struct__func_800158C0_1f295acf
-#define func_80016B6C func_80016B6C__func_800158C0_1f295acf
-#define func_80016BA0 func_80016BA0__func_800158C0_1f295acf
-#define func_8001F540 func_8001F540__func_800158C0_1f295acf
-typedef struct func_80015A64_Struct {
+#define picDecode4_Struct picDecode4_Struct__picDecode4_1f295acf
+#define picReadPalette picReadPalette__picDecode4_1f295acf
+#define picReadPalette_Struct picReadPalette_Struct__picDecode4_1f295acf
+#define picDecodeSkips picDecodeSkips__picDecode4_1f295acf
+#define picDecodeSkips_Struct picDecodeSkips_Struct__picDecode4_1f295acf
+#define picIsWritten picIsWritten__picDecode4_1f295acf
+#define func_80016BA0 func_80016BA0__picDecode4_1f295acf
+#define heapFree heapFree__picDecode4_1f295acf
+typedef struct picReadPalette_Struct {
     u8 pad0[0x14];
     s32 unk14;
     u8 pad18[8];
     u16 *unk20;
-} func_80015A64_Struct;
-typedef struct func_80016058_Struct {
+} picReadPalette_Struct;
+typedef struct picDecodeSkips_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0x1C];
-    void (*unk24)(struct func_80016058_Struct *, s32, s32, s32);
-} func_80016058_Struct;
-void func_80016058(struct func_80016058_Struct *arg0);
-extern s32 func_8001F540();
+    void (*unk24)(struct picDecodeSkips_Struct *, s32, s32, s32);
+} picDecodeSkips_Struct;
+void picDecodeSkips(struct picDecodeSkips_Struct *arg0);
+extern s32 heapFree();
 
 
-struct func_80015A64_Struct;
-void func_80015A64(s32 arg0, struct func_80015A64_Struct *arg1);
+struct picReadPalette_Struct;
+void picReadPalette(s32 arg0, struct picReadPalette_Struct *arg1);
 s32 *func_80016BA0(u32 arg0, s32 *arg1);
-s32 func_80016B6C(s32 arg0, s32 arg1);
+s32 picIsWritten(s32 arg0, s32 arg1);
 
-typedef struct func_800158C0_Struct {
+typedef struct picDecode4_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[8];
@@ -553,11 +553,11 @@ typedef struct func_800158C0_Struct {
     u8 pad14[8];
     s32 unk1C;
     s32 unk20;
-    void (*unk24)(struct func_800158C0_Struct *, s32, s32, s32);
-    s32 (*unk28)(struct func_800158C0_Struct *, s32, s32);
-} func_800158C0_Struct;
+    void (*unk24)(struct picDecode4_Struct *, s32, s32, s32);
+    s32 (*unk28)(struct picDecode4_Struct *, s32, s32);
+} picDecode4_Struct;
 
-s32 func_800158C0(s32 arg0, s32 arg1, func_800158C0_Struct *arg2) {
+s32 picDecode4(s32 arg0, s32 arg1, picDecode4_Struct *arg2) {
     s32 temp_s5;
     s32 temp_lo;
     s32 i, j, k;
@@ -573,52 +573,52 @@ s32 func_800158C0(s32 arg0, s32 arg1, func_800158C0_Struct *arg2) {
     if (arg2->unk10 == 1) {
         palette_bytes = (temp_lo / 2) + (temp_lo & 1);
         arg2->unk20 = (arg2->unk1C + palette_bytes + 7) & ~7;
-        func_80015A64(0x10, (struct func_80015A64_Struct *)arg2);
+        picReadPalette(0x10, (struct picReadPalette_Struct *)arg2);
     }
     D_8008DFB4 = (s32)func_80016BA0((temp_lo / 8) + 1, &sp40);
-    func_80016058((struct func_80016058_Struct__func_80016058 *)arg2);
+    picDecodeSkips((struct picDecodeSkips_Struct__picDecodeSkips *)arg2);
     k = 0;
     for (i = 0; i < arg2->unk4; i++) {
         for (j = 0; j < temp_s5; j++) {
-            if (func_80016B6C(D_8008DFB4, k++) != 0) {
+            if (picIsWritten(D_8008DFB4, k++) != 0) {
                 v = arg2->unk28(arg2, j, i);
             }
             arg2->unk24(arg2, j, i, v);
         }
     }
     if (sp40 != 0) {
-        func_8001F540(D_8008DFB4);
+        heapFree(D_8008DFB4);
     }
     return arg1;
 }
-#undef func_800158C0_Struct
-#undef func_80015A64
-#undef func_80015A64_Struct
-#undef func_80016058
-#undef func_80016058_Struct
-#undef func_80016B6C
+#undef picDecode4_Struct
+#undef picReadPalette
+#undef picReadPalette_Struct
+#undef picDecodeSkips
+#undef picDecodeSkips_Struct
+#undef picIsWritten
 #undef func_80016BA0
-#undef func_8001F540
-#define func_80015A64 func_80015A64__func_800158C0
-#define func_80016058 func_80016058__func_800158C0
-#define func_80016B6C func_80016B6C__func_800158C0
-#define func_80016BA0 func_80016BA0__func_800158C0
-#undef func_80015A64
-#undef func_80016058
-#undef func_80016B6C
+#undef heapFree
+#define picReadPalette picReadPalette__picDecode4
+#define picDecodeSkips picDecodeSkips__picDecode4
+#define picIsWritten picIsWritten__picDecode4
+#define func_80016BA0 func_80016BA0__picDecode4
+#undef picReadPalette
+#undef picDecodeSkips
+#undef picIsWritten
 #undef func_80016BA0
 
 
-typedef struct func_80015A64_Struct {
+typedef struct picReadPalette_Struct {
     u8 pad0[0x14];
     s32 unk14;
     u8 pad18[8];
     u16 *unk20;
-} func_80015A64_Struct;
+} picReadPalette_Struct;
 
 /* GGA: picReadPalette */
-extern s32 func_80016D50(s32);
-void func_80015A64(s32 arg0, func_80015A64_Struct *arg1) {
+extern s32 picReadBits(s32);
+void picReadPalette(s32 arg0, picReadPalette_Struct *arg1) {
     s32 r;
     s32 g;
     s32 b;
@@ -627,10 +627,10 @@ void func_80015A64(s32 arg0, func_80015A64_Struct *arg1) {
     s32 i;
 
     for (i = 0; i < arg0; i++) {
-        r = func_80016D50(5);
-        g = func_80016D50(5);
-        b = func_80016D50(5);
-        a = func_80016D50(1);
+        r = picReadBits(5);
+        g = picReadBits(5);
+        b = picReadBits(5);
+        a = picReadBits(1);
         c = (g << 11) | (r << 6) | (b << 1);
         arg1->unk20[i] = a | c;
         if (arg1->unk14 != 0x80000000 && arg1->unk14 == (arg1->unk20[i] & 0xFFFE)) {
@@ -641,42 +641,42 @@ void func_80015A64(s32 arg0, func_80015A64_Struct *arg1) {
 
 
 
-s32 func_80016A24(s8 *);                            /* extern */
+s32 picParseHex(s8 *);                            /* extern */
 extern s32 D_8008DC94;
 extern s32 D_8008DC98;
 extern s32 D_8008DC9C;
 
 /* GGA: picReadHeader */
-extern s32 func_80016D50(s32);
-void func_80015B50(struct func_80015B50_Struct *arg0) {
+extern s32 picReadBits(s32);
+void picReadHeader(struct picReadHeader_Struct *arg0) {
     u8 sp2C[4];
     s32 sp28;
 
-    func_80016D50(8);
-    func_80016D50(8);
-    func_80016D50(8);
+    picReadBits(8);
+    picReadBits(8);
+    picReadBits(8);
     D_8008DC9C = 0x80000000;
-    sp2C[0] = func_80016D50(8) & 0xFF;
+    sp2C[0] = picReadBits(8) & 0xFF;
     if (sp2C[0] != 0x1A) {
-        sp2C[1] = func_80016D50(8);
-        sp2C[2] = func_80016D50(8);
-        sp2C[3] = func_80016D50(8);
-        D_8008DC9C = func_80016A24(sp2C);
-        if (func_80016D50(8) != 0x1A) {
+        sp2C[1] = picReadBits(8);
+        sp2C[2] = picReadBits(8);
+        sp2C[3] = picReadBits(8);
+        D_8008DC9C = picParseHex(sp2C);
+        if (picReadBits(8) != 0x1A) {
             do {
-            } while (func_80016D50(8) != 0x1A);
+            } while (picReadBits(8) != 0x1A);
         }
     }
-    if (func_80016D50(8) != 0) {
+    if (picReadBits(8) != 0) {
         do {
-        } while (func_80016D50(8) != 0);
+        } while (picReadBits(8) != 0);
     }
-    func_80016D50(8);
-    sp28 = func_80016D50(4);
-    func_80016D50(4);
-    arg0->unk8 = func_80016D50(0x10);
-    D_8008DC94 = func_80016D50(0x10);
-    D_8008DC98 = func_80016D50(0x10);
+    picReadBits(8);
+    sp28 = picReadBits(4);
+    picReadBits(4);
+    arg0->unk8 = picReadBits(0x10);
+    D_8008DC94 = picReadBits(0x10);
+    D_8008DC98 = picReadBits(0x10);
     arg0->unk0 = D_8008DC94;
     arg0->unk4 = D_8008DC98;
     arg0->unk1C = 0;
@@ -697,17 +697,17 @@ void func_80015B50(struct func_80015B50_Struct *arg0) {
     arg0->unkC = ((((D_8008DC94 * D_8008DC98 * arg0->unk8) / 8) + ((D_8008DC94 * D_8008DC98 & 1) * 2) + ((arg0->unk8 == 4) << 5) + ((arg0->unk8 == 8) << 9) + 7) & ~7);
 }
 
-#define func_80015F14 func_80015F14__func_80015D9C
-#define func_80016340 func_80016340__func_80015D9C
+#define picChainDirect picChainDirect__picDecodeDirect
+#define picReadColor picReadColor__picDecodeDirect
 
 
-extern s32 func_80016340(void *);
-extern void func_80015F14(void *, s32, s32, s32);
+extern s32 picReadColor(void *);
+extern void picChainDirect(void *, s32, s32, s32);
 
 /* GGA: picDecodeDirect */
-extern s32 func_800162EC(void);
-extern s32 func_80016CE4(void);
-void func_80015D9C(func_80015D9C_Struct *arg0) {
+extern s32 picReadLength(void);
+extern s32 picReadBit(void);
+void picDecodeDirect(picDecodeDirect_Struct *arg0) {
     u32 var_s2;
     s32 var_s4;
     s32 var_s0;
@@ -718,7 +718,7 @@ void func_80015D9C(func_80015D9C_Struct *arg0) {
     var_s1 = 0;
     var_s4 = 0;
     for (;;) {
-        for (var_s2 = func_800162EC() - 1; var_s2 != 0; var_s2 -= 1) {
+        for (var_s2 = picReadLength() - 1; var_s2 != 0; var_s2 -= 1) {
             var_s0 += 1;
             if (var_s0 == D_8008DC94) {
                 var_s1 += 1;
@@ -745,30 +745,30 @@ void func_80015D9C(func_80015D9C_Struct *arg0) {
                 return;
             }
         }
-        var_s4 = func_80016340(arg0);
+        var_s4 = picReadColor(arg0);
         arg0->unk24(arg0, var_s0, var_s1, var_s4);
-        if (func_80016CE4() != 0) {
-            func_80015F14(arg0, var_s0, var_s1, var_s4);
+        if (picReadBit() != 0) {
+            picChainDirect(arg0, var_s0, var_s1, var_s4);
         }
     }
 }
-#undef func_80015F14
-#undef func_80016340
+#undef picChainDirect
+#undef picReadColor
 
 
 /* GGA: picChainDirect */
-extern s32 func_80016D50(s32);
-extern s32 func_80016CE4(void);
-void func_80015F14(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern s32 picReadBits(s32);
+extern s32 picReadBit(void);
+void picChainDirect(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_s2 = 1;
 
     while (1) {
-        switch ((u32)func_80016D50(2)) {
+        switch ((u32)picReadBits(2)) {
         case 0:
-            if (func_80016CE4() == 0) {
+            if (picReadBit() == 0) {
                 return;
             }
-            if (func_80016CE4() == 0) {
+            if (picReadBit() == 0) {
                 arg1 -= 2;
             } else {
                 arg1 += 2;
@@ -789,7 +789,7 @@ void func_80015F14(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
                 var_s2 = 0;
             }
             if (var_s2 != 0) {
-                ((func_80015D9C_Struct *)arg0)->unk24(arg0, arg1, arg2, arg3);
+                ((picDecodeDirect_Struct *)arg0)->unk24(arg0, arg1, arg2, arg3);
             }
         } else {
             return;
@@ -798,19 +798,19 @@ void func_80015F14(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 
-typedef struct func_80016058_Struct {
+typedef struct picDecodeSkips_Struct {
     s32 unk0;
     s32 unk4;
     u8 pad8[0x1C];
-    void (*unk24)(struct func_80016058_Struct *, s32, s32, s32);
-} func_80016058_Struct;
+    void (*unk24)(struct picDecodeSkips_Struct *, s32, s32, s32);
+} picDecodeSkips_Struct;
 
 /* GGA: picDecodeSkips */
-extern s32 func_80016CE4(void);
-extern s32 func_80016D50(s32);
-extern s32 func_80016340(void *);
-extern s32 func_800161A0();
-void func_80016058(func_80016058_Struct *arg0) {
+extern s32 picReadBit(void);
+extern s32 picReadBits(s32);
+extern s32 picReadColor(void *);
+extern s32 picChainSkips();
+void picDecodeSkips(picDecodeSkips_Struct *arg0) {
     s32 temp_lo;
     s32 temp_s0;
     s32 temp_s1;
@@ -824,42 +824,42 @@ void func_80016058(func_80016058_Struct *arg0) {
     if (temp_lo >= 0) {
         do {
             var_s0 = 1;
-            if (func_80016CE4() != 0) {
+            if (picReadBit() != 0) {
                 do {
                     var_s0 += 1;
-                } while (func_80016CE4() != 0);
+                } while (picReadBit() != 0);
             }
-            temp_v0_2 = func_80016D50(var_s0) + (1 << var_s0);
+            temp_v0_2 = picReadBits(var_s0) + (1 << var_s0);
             var_s2 = (var_s2 + temp_v0_2) - 1;
             if (var_s2 < temp_lo) {
                 temp_s0 = var_s2 % arg0->unk0;
                 temp_s1 = var_s2 / arg0->unk0;
-                temp_v0_2 = func_80016340(arg0);
+                temp_v0_2 = picReadColor(arg0);
                 arg0->unk24(arg0, temp_s0, temp_s1, temp_v0_2);
-                if (func_80016CE4() != 0) {
-                    func_800161A0(arg0, temp_s0, temp_s1, temp_v0_2);
+                if (picReadBit() != 0) {
+                    picChainSkips(arg0, temp_s0, temp_s1, temp_v0_2);
                 }
             }
         } while (var_s2 < temp_lo);
     }
 }
 
-#define func_80016CE4 func_80016CE4__func_800161A0
-#define func_80016D50 func_80016D50__func_800161A0
-s32 func_80016CE4();                                /* extern */
-s32 func_80016D50(s32);                             /* extern */
+#define picReadBit picReadBit__picChainSkips
+#define picReadBits picReadBits__picChainSkips
+s32 picReadBit();                                /* extern */
+s32 picReadBits(s32);                             /* extern */
 
-typedef struct func_800161A0_Struct {
+typedef struct picChainSkips_Struct {
     u8 pad[0x24];
-    void (*unk24)(struct func_800161A0_Struct *, s32, s32, s32);
-} func_800161A0_Struct;
+    void (*unk24)(struct picChainSkips_Struct *, s32, s32, s32);
+} picChainSkips_Struct;
 
 /* GGA: picChainSkips */
-s32 func_800161A0(func_800161A0_Struct *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 picChainSkips(picChainSkips_Struct *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
     while (1) {
-        temp_v0 = func_80016D50(2);
+        temp_v0 = picReadBits(2);
         switch ((u32)temp_v0) {
         case 1:
             arg1 -= 1;
@@ -876,10 +876,10 @@ s32 func_800161A0(func_800161A0_Struct *arg0, s32 arg1, s32 arg2, s32 arg3) {
             arg0->unk24(arg0, arg1, arg2, arg3);
             break;
         case 0:
-            if (func_80016CE4() == 0) {
+            if (picReadBit() == 0) {
                 return;
             }
-            if (func_80016CE4() != 0) {
+            if (picReadBit() != 0) {
                 arg1 += 2;
             } else {
                 arg1 -= 2;
@@ -889,63 +889,63 @@ s32 func_800161A0(func_800161A0_Struct *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
 }
-#undef func_80016CE4
-#undef func_80016D50
+#undef picReadBit
+#undef picReadBits
 
 
-s32 func_80016CE4();                                /* extern */
-s32 func_80016D50(s32);                             /* extern */
+s32 picReadBit();                                /* extern */
+s32 picReadBits(s32);                             /* extern */
 
 /* GGA: picReadLength */
-s32 func_800162EC(void) {
+s32 picReadLength(void) {
     s32 var_s0;
 
     var_s0 = 1;
-    if (func_80016CE4() != 0) {
+    if (picReadBit() != 0) {
         do {
             var_s0 += 1;
-        } while (func_80016CE4() != 0);
+        } while (picReadBit() != 0);
     }
-    return (func_80016D50(var_s0) + (1 << var_s0)) - 1;
+    return (picReadBits(var_s0) + (1 << var_s0)) - 1;
 }
 
-#define func_8001643C func_8001643C__func_80016340
-#define func_80016500 func_80016500__func_80016340
-typedef struct func_8001643C_Struct {
+#define picCacheNew picCacheNew__picReadColor
+#define picCacheGet picCacheGet__picReadColor
+typedef struct picCacheNew_Struct {
     u8 pad[8];
     s32 unk8;
-} func_8001643C_Struct;
-s32 func_8001643C(func_8001643C_Struct *arg0, s32 arg1);
+} picCacheNew_Struct;
+s32 picCacheNew(picCacheNew_Struct *arg0, s32 arg1);
 
-extern s32 func_80016500(void *, s32);
+extern s32 picCacheGet(void *, s32);
 
 /* GGA: picReadColor */
-s32 func_80016340(void *arg0) {
+s32 picReadColor(void *arg0) {
     s32 temp_a1;
 
-    temp_a1 = ((func_8001643C_Struct *)arg0)->unk8;
+    temp_a1 = ((picCacheNew_Struct *)arg0)->unk8;
     if (temp_a1 >= 0xF) {
-        if (func_80016CE4() != 0) {
-            return func_80016500(arg0, func_80016D50(7));
+        if (picReadBit() != 0) {
+            return picCacheGet(arg0, picReadBits(7));
         }
-        return func_8001643C(arg0, func_80016D50(((func_8001643C_Struct *)arg0)->unk8));
+        return picCacheNew(arg0, picReadBits(((picCacheNew_Struct *)arg0)->unk8));
     }
-    return func_80016D50(temp_a1);
+    return picReadBits(temp_a1);
 }
-#undef func_8001643C
-#undef func_80016500
+#undef picCacheNew
+#undef picCacheGet
 
 unsigned short func_80017014(int);
-typedef struct func_8001643C_StructEntry {
+typedef struct picCacheNew_StructEntry {
     s16 value;
     s16 unk2;
     s16 next;
-} func_8001643C_StructEntry;
-extern func_8001643C_StructEntry D_8008DCA8[];
+} picCacheNew_StructEntry;
+extern picCacheNew_StructEntry D_8008DCA8[];
 extern s32 D_8008DFA8;
 
 /* GGA: picCacheClear */
-void func_800163BC(void) {
+void picCacheClear(void) {
     s32 i;
 
     for (i = 0; i < 128; i++) {
@@ -963,7 +963,7 @@ void func_800163BC(void) {
 
 
 /* GGA: picCacheNew */
-s32 func_8001643C(func_8001643C_Struct *arg0, s32 arg1) {
+s32 picCacheNew(picCacheNew_Struct *arg0, s32 arg1) {
     if (arg0->unk8 == 15) {
         arg1 = ((arg1 >> 5) & 0x3FF) + ((arg1 & 0x1F) << 10);
         D_8008DFA8 = D_8008DCA8[D_8008DFA8].next;
@@ -979,10 +979,14 @@ s32 func_8001643C(func_8001643C_Struct *arg0, s32 arg1) {
 
 
 /* GGA: picCacheGet */
-s32 func_80016500(void *arg0, s32 arg1) {
-    func_8001643C_StructEntry *node;
+typedef struct picCacheGet_Arg0 {
+    u8 pad0[0x8];
+    s32 unk8;
+} picCacheGet_Arg0;
+s32 picCacheGet(picCacheGet_Arg0 *arg0, s32 arg1) {
+    picCacheNew_StructEntry *node;
     s32 old;
-    func_8001643C_StructEntry *head;
+    picCacheNew_StructEntry *head;
     s32 result;
 
     old = D_8008DFA8;
@@ -997,7 +1001,7 @@ s32 func_80016500(void *arg0, s32 arg1) {
         head->next = arg1;
         node->unk2 = old;
     }
-    if (*(s32 *)((u8 *)arg0 + 8) == 0x10) {
+    if (arg0->unk8 == 0x10) {
         result = D_8008DCA8[arg1].value;
     } else {
         result = D_8008DCA8[arg1].value * 2;
@@ -1008,7 +1012,7 @@ s32 func_80016500(void *arg0, s32 arg1) {
 
 
 /* GGA: picGetDirect */
-s32 func_800165CC(s32 arg0, s32 arg1, s32 arg2) {
+s32 picGetDirect(s32 arg0, s32 arg1, s32 arg2) {
     u16 temp_v1;
 
     temp_v1 = *(u16 *)(D_8008DFAC + ((u32) D_8008DC94 * arg2 * 2) + (arg1 * 2));
@@ -1017,13 +1021,13 @@ s32 func_800165CC(s32 arg0, s32 arg1, s32 arg2) {
 
 
 
-struct func_80016634_Struct {
+struct picPut15_Struct {
     u8 pad[8];
     s32 unk8;
 };
 
 /* GGA: picPut15 */
-void func_80016634(struct func_80016634_Struct *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void picPut15(struct picPut15_Struct *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v1;
 
     if ((arg1 >= 0) && (arg1 < D_8008DC94) && (arg2 >= 0) && (D_8008DC98 >= arg2)) {
@@ -1038,65 +1042,65 @@ void func_80016634(struct func_80016634_Struct *arg0, s32 arg1, s32 arg2, s32 ar
 
 
 /* GGA: picClearPixel */
-void func_800166D4(s32 arg0, s32 arg1) {
+void picClearPixel(s32 arg0, s32 arg1) {
     if ((arg0 >= 0) && (arg0 < D_8008DC94) && (arg1 >= 0) && (D_8008DC98 >= arg1)) {
         *(u16 *)(D_8008DFAC + (D_8008DC94 * arg1 * 2) + (arg0 * 2)) = 0;
     }
 }
 
-#define func_80016B40 func_80016B40__func_80016730
+#define picMarkWritten picMarkWritten__picPut16
 
-extern void func_80016B40(s32, s32);
+extern void picMarkWritten(s32, s32);
 
 /* GGA: picPut16 */
-void func_80016730(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void picPut16(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   int new_var;
   if ((((arg1 >= 0) && (arg1 < D_8008DC94)) && (arg2 >= 0)) && (D_8008DC98 >= arg2))
   {
     new_var = arg3 & 0x7C0;
  do { *((u16 *) ((D_8008DFAC + ((D_8008DC94 * arg2) * 2)) + (arg1 * 2))) = (((((arg3 & 0x3E) >> 1) << 11) | ((new_var >> 6) << 6)) | (((arg3 & 0xF800) >> 11) * 2)) | (arg3 & 1); } while (0);
-    func_80016B40(D_8008DFB4, (D_8008DC94 * arg2) + arg1);
+    picMarkWritten(D_8008DFB4, (D_8008DC94 * arg2) + arg1);
   }
 }
-#undef func_80016B40
+#undef picMarkWritten
 
 
 
 /* GGA: picGet8 */
-u8 func_800167FC(s32 arg0, s32 arg1, s32 arg2) {
+u8 picGet8(s32 arg0, s32 arg1, s32 arg2) {
     return *((D_8008DC94 * arg2) + arg1 + D_8008DFB0);
 }
 
-#define func_80016B40 func_80016B40__func_80016828
+#define picMarkWritten picMarkWritten__picPut8
 
-extern void func_80016B40(s32 arg0, s32 arg1);
+extern void picMarkWritten(s32 arg0, s32 arg1);
 
 /* GGA: picPut8 */
-#undef func_80016B40
-#define func_80016B40 func_80016B40__func_80016828_b1fa0dfc
-extern void func_80016B40(s32 arg0, s32 arg1);
+#undef picMarkWritten
+#define picMarkWritten picMarkWritten__picPut8_b1fa0dfc
+extern void picMarkWritten(s32 arg0, s32 arg1);
 
 /* debug print, compiled out in the release build */
 #define DPRINT(args)
 
 /* GGA: picPut8 */
-void func_80016828(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void picPut8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if ((arg1 < 0) || (arg1 >= D_8008DC94) || (arg2 < 0) || (D_8008DC98 < arg2)) {
         DPRINT((arg1, arg2));
     }
     *(D_8008DFB0 + (D_8008DC94 * arg2) + arg1) = arg3;
-    func_80016B40(D_8008DFB4, (D_8008DC94 * arg2) + arg1);
+    picMarkWritten(D_8008DFB4, (D_8008DC94 * arg2) + arg1);
 }
 #undef DPRINT
-#undef func_80016B40
-#define func_80016B40 func_80016B40__func_80016828
-#undef func_80016B40
+#undef picMarkWritten
+#define picMarkWritten picMarkWritten__picPut8
+#undef picMarkWritten
 
 
 
 /* GGA: picGet4 */
-s32 func_800168C8(s32 arg0, s32 arg1, s32 arg2) {
+s32 picGet4(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v1;
     s32 temp_v0;
 
@@ -1108,12 +1112,12 @@ s32 func_800168C8(s32 arg0, s32 arg1, s32 arg2) {
     return (D_8008DFB0[temp_v1 / 2] & 0xF0) >> 4;
 }
 
-#define func_80016B40 func_80016B40__func_80016950
+#define picMarkWritten picMarkWritten__picPut4
 
-void func_80016B40(s32, s32);
+void picMarkWritten(s32, s32);
 
 /* GGA: picPut4 */
-void func_80016950(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void picPut4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   unsigned short new_var;
   s32 temp_a1;
@@ -1135,16 +1139,16 @@ void func_80016950(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
       temp_v0_2 = (temp_a1 / 2) + D_8008DFB0;
       *temp_v0_2 |= new_var * 0x10;
     }
-    func_80016B40(D_8008DFB4, temp_a1);
+    picMarkWritten(D_8008DFB4, temp_a1);
   }
 }
-#undef func_80016B40
+#undef picMarkWritten
 
 
 extern const u8 D_8004C964[];
 
 /* GGA: picParseHex */
-s32 func_80016A24(s8 *arg0) {
+s32 picParseHex(s8 *arg0) {
     s32 temp_a2;
     s32 var_a0;
     s32 var_v0;
@@ -1171,13 +1175,13 @@ s32 func_80016A24(s8 *arg0) {
     return var_v1;
 }
 
-#define func_800166D4 func_800166D4__func_80016A9C
+#define picClearPixel picClearPixel__picClearTransparent
 
 
-extern void func_800166D4(s32, s32);
+extern void picClearPixel(s32, s32);
 
 /* GGA: picClearTransparent */
-void func_80016A9C(func_80016A9C_Struct *arg0) {
+void picClearTransparent(picClearTransparent_Struct *arg0) {
     s32 var_s0;
     s32 var_s2;
 
@@ -1188,7 +1192,7 @@ void func_80016A9C(func_80016A9C_Struct *arg0) {
             if (arg0->unk0 > 0) {
                 do {
                     if (arg0->unk14 == (arg0->unk28(arg0, var_s0, var_s2) & 0xFFFE)) {
-                        func_800166D4(var_s0, var_s2);
+                        picClearPixel(var_s0, var_s2);
                     }
                     var_s0 += 1;
                 } while (var_s0 < arg0->unk0);
@@ -1197,11 +1201,11 @@ void func_80016A9C(func_80016A9C_Struct *arg0) {
         } while (var_s2 < arg0->unk4);
     }
 }
-#undef func_800166D4
+#undef picClearPixel
 
 
 /* GGA: picMarkWritten */
-void func_80016B40(s32 arg0, s32 arg1) {
+void picMarkWritten(s32 arg0, s32 arg1) {
     u8 *temp_v0;
 
     temp_v0 = (arg1 >> 3) + arg0;
@@ -1214,14 +1218,13 @@ void func_80016B64(void) {
 
 
 /* GGA: picIsWritten */
-s32 func_80016B6C(s32 arg0, s32 arg1) {
-    s32 r = 0;
-    return (*(u8 *)(arg0 + (arg1 >> 3)) & (1 << (arg1 & 7))) ? 1 : r;
+s32 picIsWritten(s32 arg0, s32 arg1) {
+    return (*(u8 *)(arg0 + (arg1 >> 3)) & (1 << (arg1 & 7))) ? 1 : 0;
 }
 
 
-s32 func_80001060();                                /* extern */
-s32 *func_8001F290(u32, s32 *);                     /* extern */
+s32 mainIsHiRes();                                /* extern */
+s32 *heapMalloc(u32, s32 *);                     /* extern */
 extern u16 D_800892B0[];
 extern u8 D_80400000[];
 extern u8 D_8038F800[];
@@ -1244,11 +1247,11 @@ s32 *func_80016BA0(u32 arg0, s32 *arg1) {
 
     temp_a2 = arg0 + 7;
     arg0 = temp_a2 & ~7;
-    temp_v0 = func_8001F290(arg0, arg1);
+    temp_v0 = heapMalloc(arg0, arg1);
     var_a1 = temp_v0;
     if (temp_v0 == NULL) {
         if (((struct func_80016BA0_Struct *)D_800892B0)->unkA4 != 0) {
-            if (func_80001060() != 0) {
+            if (mainIsHiRes() != 0) {
                 idx = ((struct func_80016BA0_Struct *)D_800892B0)->unkA0;
                 if (idx == 2) {
                     var_v1 = 0;
@@ -1291,7 +1294,7 @@ extern s32 D_8004408C;
 extern s32 D_8008DFB8;
 
 /* GGA: picBitsInit */
-void func_80016CB4(s32 arg0) {
+void picBitsInit(s32 arg0) {
     D_80044080 = 0;
     D_80044084 = 0;
     D_80044088 = 8;
@@ -1301,7 +1304,7 @@ void func_80016CB4(s32 arg0) {
 
 
 /* GGA: picReadBit */
-s32 func_80016CE4(void) {
+s32 picReadBit(void) {
     s32 n;
 
     n = --D_80044084;
@@ -1315,7 +1318,7 @@ s32 func_80016CE4(void) {
 }
 
 /* GGA: picReadBits */
-s32 func_80016D50(s32 arg0) {
+s32 picReadBits(s32 arg0) {
     s32 x = 0;
 
     while (arg0 > D_80044084) {
@@ -1334,7 +1337,7 @@ extern s32 func_80017384(s32 arg0, u16 arg1);
 extern s32 func_800173B8(s32, s32);
 
 /* GGA: resClearTable */
-void func_80016DF0(void) {
+void resClearTable(void) {
     s32 var_s0;
 
     var_s0 = 0;
@@ -1349,9 +1352,9 @@ void func_80016DF0(void) {
 #define func_80016EAC func_80016EAC__func_80016E40
 
 extern s32 func_80016EAC(s32, s32);
-extern s32 func_8001F364(s32);
-extern void func_80030640(s32, s32);
-extern void func_800306C0(s32, s32);
+extern s32 heapMallocTop(s32);
+extern void osInvalICache(s32, s32);
+extern void osInvalDCache(s32, s32);
 extern s32 D_801BBC10;
 
 s32 func_80016E40(s32 arg0) {
@@ -1360,17 +1363,17 @@ s32 func_80016E40(s32 arg0) {
     if (D_801BBC10 != 0) {
         return 0;
     }
-    temp_v0 = func_8001F364(arg0);
+    temp_v0 = heapMallocTop(arg0);
     D_801BBC10 = temp_v0;
     func_80016EAC(0xFFFE, temp_v0);
-    func_800306C0(temp_v0, arg0);
-    func_80030640(temp_v0, arg0);
+    osInvalDCache(temp_v0, arg0);
+    osInvalICache(temp_v0, arg0);
     return temp_v0;
 }
 #undef func_80016EAC
 
 
-extern s32 func_80016F90(void);
+extern s32 resCount(void);
 extern s32 func_800173B8(s32, s32);
 extern s32 func_8001703C(s32);
 s32 func_80016EAC(arg0, arg1)
@@ -1379,7 +1382,7 @@ s32 arg1;
 {
     s32 v;
 
-    v = func_80016F90();
+    v = resCount();
     if (v >= 0xFF) {
         return 1;
     }
@@ -1394,26 +1397,26 @@ s32 arg1;
 extern s32 D_80016EAC(u16, s32);
 
 extern s32 func_800173B8(s32, s32);
-extern s32 func_80016F90(void);
+extern s32 resCount(void);
 s32 func_80016F34(u16 arg0, s32 arg1, s32 arg2) {
     if (D_80016EAC(arg0, arg1) != 0) {
         return 1;
     }
-    func_800173B8(func_80016F90(), arg1 + arg2);
+    func_800173B8(resCount(), arg1 + arg2);
     return 0;
 }
 
-#define func_80017014 func_80017014__func_80016F90
+#define func_80017014 func_80017014__resCount
 
 s32 func_80017014(s32);
 
 /* GGA: resCount */
 #undef func_80017014
-#define func_80017014 func_80017014__func_80016F90_b96855ec
+#define func_80017014 func_80017014__resCount_b96855ec
 extern u16 func_80017014(s32 arg0);
 
 /* GGA: resCount */
-s32 func_80016F90(void)
+s32 resCount(void)
 {
   s32 i;
   u32 ret;
@@ -1444,7 +1447,7 @@ s32 func_80016F90(void)
   return i;
 }
 #undef func_80017014
-#define func_80017014 func_80017014__func_80016F90
+#define func_80017014 func_80017014__resCount
 #undef func_80017014
 
 
@@ -1472,12 +1475,12 @@ s32 func_8001703C(s32 arg0) {
     return D_8008DFC4[arg0].value;
 }
 
-#define func_80017014 func_80017014__func_80017064
+#define func_80017014 func_80017014__resFindFile
 
 volatile unsigned char func_80017014(s32);
 
 /* GGA: resFindFile */
-s32 func_80017064(u16 arg0)
+s32 resFindFile(u16 arg0)
 {
   s32 i;
   for (i = 0; i != 0x100; i++)
@@ -1493,79 +1496,79 @@ s32 func_80017064(u16 arg0)
 #undef func_80017014
 
 #define func_8001703C func_8001703C__func_800170C8
-#define func_80017064 func_80017064__func_800170C8
+#define resFindFile resFindFile__func_800170C8
 s32 func_8001703C(s32 arg0);
-s32 func_80017064(s32);
-#define func_800173E4 func_800173E4__decl1290
-extern s32 func_800173E4(s32);
-extern s32 func_8001F540();
+s32 resFindFile(s32);
+#define resRemove resRemove__decl1290
+extern s32 resRemove(s32);
+extern s32 heapFree();
 
 #undef func_8001703C
-#undef func_80017064
+#undef resFindFile
 #undef func_800170C8
-#undef func_800173E4
+#undef resRemove
 #define func_8001703C func_8001703C__func_800170C8_79141b46
-#define func_80017064 func_80017064__func_800170C8_79141b46
-#define func_800173E4 func_800173E4__func_800170C8_79141b46
+#define resFindFile resFindFile__func_800170C8_79141b46
+#define resRemove resRemove__func_800170C8_79141b46
 s32 func_8001703C(s32 arg0);
-s32 func_80017064(u16 arg0);
-extern s32 func_800173E4(s32);
+s32 resFindFile(u16 arg0);
+extern s32 resRemove(s32);
 
 s32 func_800170C8(u16 arg0) {
     s32 idx;
     s32 ret;
 
-    idx = func_80017064(arg0);
+    idx = resFindFile(arg0);
     if (idx == -1) {
         return 0;
     }
-    ret = func_8001F540(func_8001703C(idx));
-    func_800173E4(idx);
+    ret = heapFree(func_8001703C(idx));
+    resRemove(idx);
     return ret;
 }
 #undef func_8001703C
-#undef func_80017064
-#undef func_800173E4
+#undef resFindFile
+#undef resRemove
 #define func_8001703C func_8001703C__func_800170C8
-#define func_80017064 func_80017064__func_800170C8
+#define resFindFile resFindFile__func_800170C8
 #define func_800170C8 func_800170C8__merge_frozen
-#define func_800173E4 func_800173E4__decl1290
-#undef func_800173E4
+#define resRemove resRemove__decl1290
+#undef resRemove
 #undef func_8001703C
-#undef func_80017064
+#undef resFindFile
 
-#define func_80017064 func_80017064__func_80017120
+#define resFindFile resFindFile__func_80017120
 
-s32 func_80017064(s32);
+s32 resFindFile(s32);
 
-#undef func_80017064
-#define func_80017064 func_80017064__func_80017120_adbd7ed4
-#define func_800173E4 func_800173E4__func_80017120_adbd7ed4
-s32 func_80017064(u16 arg0);
-extern s32 func_800173E4(s32);
+#undef resFindFile
+#define resFindFile resFindFile__func_80017120_adbd7ed4
+#define resRemove resRemove__func_80017120_adbd7ed4
+s32 resFindFile(u16 arg0);
+extern s32 resRemove(s32);
 
 
 s32 func_80017120(u16 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_80017064(arg0);
+    temp_v0 = resFindFile(arg0);
     if (temp_v0 == -1) {
         return 0;
     }
-    func_800173E4(temp_v0);
+    resRemove(temp_v0);
     return 0;
 }
-#undef func_80017064
-#undef func_800173E4
-#define func_80017064 func_80017064__func_80017120
-#undef func_80017064
+#undef resFindFile
+#undef resRemove
+#define resFindFile resFindFile__func_80017120
+#undef resFindFile
 
-#define func_800170C8 func_800170C8__func_80017164
+#define func_800170C8 func_800170C8__resFreeList
 
 s32 func_800170C8(s32);                             /* extern */
 
 /* GGA: resFreeList */
-s32 func_80017164(s32 *arg0) {
+s32 resFreeList(s32 *arg0) {
     s32 temp_v1;
 
     for (;;) {
@@ -1579,16 +1582,16 @@ s32 func_80017164(s32 *arg0) {
 }
 #undef func_800170C8
 #define func_800170C8 func_800170C8__merge_frozen
-#define func_80016F90 func_80016F90__func_800171D0
-#define func_80017014 func_80017014__func_800171D0
-#define func_800170C8 func_800170C8__func_800171D0
-s32 func_80016F90();                                /* extern */
+#define resCount resCount__resFreeAllBut
+#define func_80017014 func_80017014__resFreeAllBut
+#define func_800170C8 func_800170C8__resFreeAllBut
+s32 resCount();                                /* extern */
 u16 func_80017014(s32 arg0);
 s32 func_800170C8(s32);                             /* extern */
 
 
 /* GGA: resFreeAllBut */
-s32 func_800171D0(u16 arg0) {
+s32 resFreeAllBut(u16 arg0) {
     s32 temp_v0;
     s32 var_s0;
     s32 var_s1;
@@ -1596,7 +1599,7 @@ s32 func_800171D0(u16 arg0) {
     var_s0 = 0;
     var_s1 = 0;
 loop_1:
-    if (func_80016F90() >= var_s0) {
+    if (resCount() >= var_s0) {
         temp_v0 = func_80017014(var_s0);
         if (temp_v0 != 0) {
             if (temp_v0 != arg0) {
@@ -1609,32 +1612,30 @@ loop_1:
     }
     return var_s1;
 }
-#undef func_80016F90
+#undef resCount
 #undef func_80017014
 #undef func_800170C8
 #define func_800170C8 func_800170C8__merge_frozen
-#define func_80017480 func_80017480__func_80017254
+#define resInList resInList__resFreeNotInList
 
-s32 func_80017480(u16, s32);
+s32 resInList(u16, s32);
 
 /* GGA: resFreeNotInList */
 extern s32 func_800170C8();
-s32 func_80017254(s32 arg0) {
+s32 resFreeNotInList(s32 arg0) {
     u16 temp_s0;
     u16 temp_v0;
     s32 var_s1;
     s32 var_s2;
-    s32 var_s4;
 
     var_s1 = 0;
     var_s2 = 0;
-    var_s4 = -1;
 loop_1:
-    if (func_80016F90() >= var_s1) {
+    if (resCount() >= var_s1) {
         temp_v0 = func_80017014(var_s1);
         temp_s0 = temp_v0;
         if (temp_v0 != 0) {
-            if (func_80017480(temp_s0, arg0) == var_s4) {
+            if (resInList(temp_s0, arg0) == -1) {
                 var_s2 = func_800170C8(temp_s0 & 0xFFFF);
             } else {
                 var_s1 += 1;
@@ -1644,38 +1645,38 @@ loop_1:
     }
     return var_s2;
 }
-#undef func_80017480
+#undef resInList
 
-#define func_800174CC func_800174CC__func_800172F4
+#define resFindAddr resFindAddr__func_800172F4
 
-extern s32 func_800174CC(s32 arg0);
+extern s32 resFindAddr(s32 arg0);
 
-extern s32 func_800173E4(s32);
+extern s32 resRemove(s32);
 s32 func_800172F4(void) {
     s32 temp_s0;
 
     temp_s0 = D_801BBC10;
     if (temp_s0 != 0) {
-        func_800173E4(func_800174CC(temp_s0));
-        func_8001F540(temp_s0);
+        resRemove(resFindAddr(temp_s0));
+        heapFree(temp_s0);
     }
     D_801BBC10 = 0;
     return temp_s0;
 }
-#undef func_800174CC
+#undef resFindAddr
 
 
 /* GGA: resFreeAddr */
-extern s32 func_800174CC(s32);
-extern s32 func_800173E4(s32);
-s32 func_80017344(s32 arg0) {
+extern s32 resFindAddr(s32);
+extern s32 resRemove(s32);
+s32 resFreeAddr(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = func_800174CC(arg0);
+    temp_v0 = resFindAddr(arg0);
     if (temp_v0 == -1) {
         return 0;
     }
-    func_800173E4(temp_v0);
+    resRemove(temp_v0);
     return arg0;
 }
 
@@ -1700,11 +1701,11 @@ s32 func_800173B8(s32 arg0, s32 arg1) {
 
 
 /* GGA: resRemove */
-s32 func_800173E4(s32 arg0) {
+s32 resRemove(s32 arg0) {
     s32 v;
     s32 i;
 
-    if (arg0 >= 0x100 || (v = func_80016F90()) < arg0) {
+    if (arg0 >= 0x100 || (v = resCount()) < arg0) {
         return -1;
     }
     for (i = arg0; i <= v; i++) {
@@ -1716,7 +1717,7 @@ s32 func_800173E4(s32 arg0) {
 
 
 /* GGA: resInList */
-s32 func_80017480(u16 arg0, s32 arg1) {
+s32 resInList(u16 arg0, s32 arg1) {
 loop_1:
     if ((u16)(*(s32 *)arg1 & 0x0FFFFFFF) == arg0) {
         return 0;
@@ -1728,12 +1729,12 @@ loop_1:
     return -1;
 }
 
-#define func_8001703C func_8001703C__func_800174CC
+#define func_8001703C func_8001703C__resFindAddr
 
 extern s32 func_8001703C(s32 arg0);
 
 /* GGA: resFindAddr */
-s32 func_800174CC(s32 arg0) {
+s32 resFindAddr(s32 arg0) {
     s32 i;
 
     for (i = 0; i != 0x100; i++) {
@@ -1878,15 +1879,15 @@ s32 func_8001769C(u16 arg0) {
     return 0;
 }
 
-#define func_80016F90 func_80016F90__func_800177BC
+#define resCount resCount__func_800177BC
 
-s32 func_80016F90();                                /* extern */
+s32 resCount();                                /* extern */
 
 void func_800177BC(void) {
     s32 temp_v0;
     s32 var_v1;
 
-    temp_v0 = func_80016F90();
+    temp_v0 = resCount();
     var_v1 = 0;
     if (temp_v0 >= 0) {
         do {
@@ -1894,7 +1895,7 @@ void func_800177BC(void) {
         } while (temp_v0 >= var_v1);
     }
 }
-#undef func_80016F90
+#undef resCount
 
 
 void func_800177F8(void) {
@@ -2004,7 +2005,7 @@ void func_80017990(s32 arg0) {
 /* Readonly objects, formerly D_8004C880.s D_8004C930.s D_8004C964.s. */
 /* the decoder's diagnostics; D_8004C930 is not an object of its own: splat's label inside the fourth string
    (main/8001EAD0 addresses a float table backwards from it), still defined at its address by the linker script.
-   D_8004C964 is the hex digit table func_80016A24 reads, then more diagnostics. */
+   D_8004C964 is the hex digit table picParseHex reads, then more diagnostics. */
 const u8 D_8004C880[0xE4] =
     "picDecode: unknown format\n\000\000"
     "PIC: decode overrun(pset). x=%d, y=%d\n\000\000"
@@ -2673,11 +2674,11 @@ s32 func_8001800C(u32 arg0)
 
 #define func_80017820 func_80017820__func_800183D0
 
-extern u16 func_80002BE0(u8);
-extern u16 func_80002D00(u8);
-extern u16 func_80002DBC(u8, s32, u8 *);
-extern u16 func_8000303C(u8, u8);
-extern u16 func_80003118(u8, u8 *);
+extern u16 contPakProbe(u8);
+extern u16 contPakInitRepair(u8);
+extern u16 contPakFindSave(u8, s32, u8 *);
+extern u16 contPakDeleteEntry(u8, u8);
+extern u16 contPakFreePages(u8, u8 *);
 extern void func_80017820(u16);
 extern void func_80141108(void);
 extern u16 func_801414B0(s32);
@@ -2689,19 +2690,19 @@ void func_800183D0(u32 arg0) {
     u8 sp1F;
 
     switch ((arg0 >> 16) & 0xF) {
-    case 0: D_8008EBC4 = func_80002BE0(D_8008EBC5); break;
-    case 1: D_8008EBC4 = func_80002D00(D_8008EBC5); break;
+    case 0: D_8008EBC4 = contPakProbe(D_8008EBC5); break;
+    case 1: D_8008EBC4 = contPakInitRepair(D_8008EBC5); break;
     case 2: D_8008EBC4 = func_801414B0(1); break;
-    case 3: D_8008EBC4 = func_8000303C(D_8008EBC5, D_8008EBC7); break;
+    case 3: D_8008EBC4 = contPakDeleteEntry(D_8008EBC5, D_8008EBC7); break;
     case 4:
-        D_8008EBC4 = func_80003118(D_8008EBC5, &sp1F);
+        D_8008EBC4 = contPakFreePages(D_8008EBC5, &sp1F);
         D_8008EBC6 = sp1F;
         break;
     case 5: func_80017820(D_8008EBC4); return;
     case 6: func_80141108(); return;
     case 7: func_801414B0(0); return;
     case 8: D_8008EBC4 = func_801414B0(2); break;
-    case 9: D_8008EBC4 = func_80002DBC(D_8008EBC5, 0, &sp1F); break;
+    case 9: D_8008EBC4 = contPakFindSave(D_8008EBC5, 0, &sp1F); break;
     case 10: D_8008EBC4 = func_80141934(D_8008EBC5); break;
     }
 }

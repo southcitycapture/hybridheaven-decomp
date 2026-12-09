@@ -85,7 +85,7 @@ struct func_8014ADB4_Struct {
     u8 unk9;
 };
 
-u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, volatile u16 arg6) {
+u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, u16 arg6) {
     struct func_8014ADB4_Struct *p;
     s32 sp2C;
 
@@ -128,7 +128,7 @@ u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, vol
 struct func_8014AEF4_Struct { u8 a; u8 b; u16 c; s32 d; u8 e; u8 f; };
 extern s32 func_801FF260(f32, f32, s32, s16, void *, u8, u16);
 
-u16 func_8014AEF4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, unsigned char arg5, volatile u16 arg6)
+u16 func_8014AEF4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, unsigned char arg5, u16 arg6)
 {
   struct func_8014AEF4_Struct *p;
   s32 sp2C;
@@ -187,7 +187,7 @@ struct func_8014B034_Struct {
 
 extern void func_801FF438(s32, u16);
 
-s32 func_8014B034(volatile u16 arg0, u16 arg1) {
+s32 func_8014B034(u16 arg0, u16 arg1) {
     s8 *temp_v0_2;
     struct func_8014B034_Struct *temp_v0;
     u16 id;

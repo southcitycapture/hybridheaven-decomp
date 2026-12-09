@@ -14,7 +14,7 @@ extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern void func_800058DC();
 extern u8 func_80126EAC[];
 
-void func_801FD110(struct func_801FD110_Struct *volatile arg0, s32 *arg1) {
+void func_801FD110(struct func_801FD110_Struct *arg0, s32 *arg1) {
     s32 temp_a0;
     s32 temp_v0;
 

@@ -120,14 +120,11 @@ s32 func_801E1C94(s32 arg0, s32 arg1) {
     f32 save38;
     f32 save3C;
     f32 start30, start38, start3C, start44;
-    s32 sound;
-    u32 period;
     if (func_801C1088(0, 0, 0x78) != 0) {
         func_801C10D8(0, 0);
         return 2;
     }
     v = func_801C1134(0, 0);
-    period = 10;
     if (v < 0x32U) {
         b = (f32)v / 50.0f;
         a = (-66.05555725f * b) + -0.9f;
@@ -166,7 +163,7 @@ edgeloadxback:
     }
 doneSaving:
     if (v < 0x5AU) {
-        r = v % period;
+        r = v % 10;
         m = r;
         if (r == 0) {
             if (D_801E8054 != 0) D_801E8054 = 0;
@@ -179,12 +176,11 @@ doneSaving:
         CAMERA->unk40 = D_801E8050;
         p = CAMERA;
         p->unk34 = p->unk40;
-        sound = 0x677;
         switch (r) {
         case 10:
         case 22:
             p = CAMERA;
-            func_8038D33C(p->unk30, p->unk34, *(s32 *)&p->unk38, sound, 1.5f, 1.0f);
+            func_8038D33C(p->unk30, p->unk34, *(s32 *)&p->unk38, 0x677, 1.5f, 1.0f);
             break;
         }
     }

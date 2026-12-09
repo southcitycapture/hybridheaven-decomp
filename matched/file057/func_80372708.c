@@ -1,10 +1,5 @@
 #include "common.h"
-typedef struct func_80372654_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80372654_StructVec;
-func_80372654_StructVec func_80372654(void *arg1, void *arg2);
+Vec3f func_80372654(void *arg1, void *arg2);
 typedef s32 (*func_803714B4_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 
 
@@ -27,9 +22,9 @@ extern u8 D_80387C28[];
 extern void *D_80005670(void *, void *);
 
 void func_80372708(void *arg0, void *arg1) {
-    func_80372654_StructVec prev;
+    Vec3f prev;
     s32 id;
-    func_80372654_StructVec pos;
+    Vec3f pos;
     struct func_80372708_Struct *obj;
 
     if (arg0) {

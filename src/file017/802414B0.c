@@ -36,7 +36,7 @@ extern f64 D_8025C758;
 extern f64 D_8025C770;
 extern f64 D_8025C788;
 extern f64 D_8025C790;
-extern s16 func_801FD284(s16, s16, s32);
+extern s16 func_801FD284(s16, s16, f32);
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 D_801BBC2C;
 extern s32 func_8001EF38(f32, f32);
@@ -281,7 +281,7 @@ extern void func_8024168C();
 void func_802415DC(struct func_802415DC_StructC *arg0, void *arg1) {
     struct func_802415DC_StructD sp18;
 
-    G_BBCD0->unk2C->unk12 = func_801FD284(G_BBCD0->unk2C->unk12, (s16) ((s16) (arg0->unk9C + 0x1000) & 0x1FFF), 0x3DCCCCCD);
+    G_BBCD0->unk2C->unk12 = func_801FD284(G_BBCD0->unk2C->unk12, (s16) ((s16) (arg0->unk9C + 0x1000) & 0x1FFF), 0.1f);
     if (func_801C3044() == 0) {
         sp18.unk0 = 0x1000;
         sp18.unk4 = 0x0168002D;
@@ -320,10 +320,14 @@ struct func_8024168C_Owner {
 
 extern void func_80241784(s32, s32);
 
-void func_8024168C(void *arg0, s32 arg1) {
+typedef struct func_8024168C_Arg0 {
+    u8 pad0[0xA2];
+    u16 unkA2;
+} func_8024168C_Arg0;
+void func_8024168C(func_8024168C_Arg0 *arg0, s32 arg1) {
     if (func_801C3044() == 0) {
         func_8011AAF4(D_8025C25C__func_8024168C, 0x1C3, arg0, 2, 1, 0.0f, ((struct func_8024168C_Owner *)*(void **)((u8 *)&D_801BBCD0 + 8))->unk2C->unk30, ((struct func_8024168C_Owner *)*(void **)((u8 *)&D_801BBCD0 + 8))->unk2C->unk34, ((struct func_8024168C_Owner *)*(void **)((u8 *)&D_801BBCD0 + 8))->unk2C->unk38, 0.0f, ((struct func_8024168C_Owner *)*(void **)((u8 *)&D_801BBCD0 + 8))->unk2C->unk3C, ((struct func_8024168C_Owner *)*(void **)((u8 *)&D_801BBCD0 + 8))->unk2C->unk40, ((struct func_8024168C_Owner *)*(void **)((u8 *)&D_801BBCD0 + 8))->unk2C->unk44, 0.0f, 35.0f, -1, -1);
-        func_80133980(*(u16 *)((u8 *)arg0 + 0xA2));
+        func_80133980(arg0->unkA2);
         func_8012D918(arg0, 0x2F8, 9, 0, 0);
         func_801C2F0C(1, 0);
         func_80020718(0x14E);
@@ -405,7 +409,7 @@ void *func_80241854(f32 arg0, f32 arg1, f32 arg2, u16 arg3, u16 arg4, u16 arg5, 
 #define D_801BBCD0 D_801BBCD0__func_80241910
 #define D_801BBCD8 D_801BBCD8__func_80241910
 #define func_8001EF38 func_8001EF38__func_80241910
-#define func_8002096C func_8002096C__func_80241910
+#define sndSetParam sndSetParam__func_80241910
 struct func_80241094_StructB {
     u8 pad[0x12];
     s16 unk12;
@@ -435,15 +439,15 @@ struct func_80241910_StructB {
     f32 unk44;
 };
 extern s16 func_8001EF38(f32, f32);
-extern void func_8002096C(s32, s32, s16);
+extern void sndSetParam(s32, s32, s16);
 extern struct func_80241910_StructA *D_801BBCD8;
 
 #undef D_801BBCD0
 #undef D_801BBCD8
 #undef func_8001EF38
-#undef func_8002096C
+#undef sndSetParam
 #define D_801BBCD8 D_801BBCD8__func_80241910_9bbb4bf4
-#define func_8002096C func_8002096C__func_80241910_9bbb4bf4
+#define sndSetParam sndSetParam__func_80241910_9bbb4bf4
 #define func_80241910_StructA func_80241910_StructA__func_80241910_9bbb4bf4
 #define func_80241910_StructB func_80241910_StructB__func_80241910_9bbb4bf4
 
@@ -464,7 +468,7 @@ struct func_80241910_StructA {
     u8 pad0[0x2C];
     struct func_80241910_StructB *unk2C;
 };
-extern void func_8002096C(s32, s32, s16);
+extern void sndSetParam(s32, s32, s16);
 extern struct func_80241910_StructA *D_801BBCD8;
 
 void func_80241910(f32 arg0, f32 arg1, f32 arg2) {
@@ -477,24 +481,24 @@ void func_80241910(f32 arg0, f32 arg1, f32 arg2) {
     angle = func_8001EF38(D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38);
     diff = angle - func_8001EF38(arg0 - (*(struct func_80241910_StructA **)&D_801BBCD0)->unk2C->unk4,
                                  arg2 - (*(struct func_80241910_StructA **)&D_801BBCD0)->unk2C->unkC);
-    func_8002096C(0x189, 2, func_8001EAD0(diff & 0x1FFF) * 127.0f);
+    sndSetParam(0x189, 2, func_8001EAD0(diff & 0x1FFF) * 127.0f);
     x = arg0 - D_801BBCD8->unk2C->unk30;
     y = arg1 - D_801BBCD8->unk2C->unk34;
     z = arg2 - D_801BBCD8->unk2C->unk38;
-    func_8002096C(0x189, 1, (func_8002FC20(x * x + y * y + z * z) - 200.0f) / 250.0f * -64.0f);
+    sndSetParam(0x189, 1, (func_8002FC20(x * x + y * y + z * z) - 200.0f) / 250.0f * -64.0f);
 }
 #undef D_801BBCD8
-#undef func_8002096C
+#undef sndSetParam
 #undef func_80241910_StructA
 #undef func_80241910_StructB
 #define D_801BBCD0 D_801BBCD0__func_80241910
 #define D_801BBCD8 D_801BBCD8__func_80241910
 #define func_8001EF38 func_8001EF38__func_80241910
-#define func_8002096C func_8002096C__func_80241910
+#define sndSetParam sndSetParam__func_80241910
 #undef D_801BBCD0
 #undef D_801BBCD8
 #undef func_8001EF38
-#undef func_8002096C
+#undef sndSetParam
 
 /* Readonly diagnostics, formerly D_8025C2E0.s. */
 const u8 D_8025C2E0[0x44] =
@@ -502,16 +506,16 @@ const u8 D_8025C2E0[0x44] =
     "\243\265\241\274\243\262\245\307\245\342\304\314\276\357\265\257\306\260\n\000"
     "\243\265\241\274\243\262\245\312\245\323\245\262\241\274\245\277\241\274\245\307\245\342\265\257\306\260\n";
 
-#define func_80241BC4 func_80241BC4__func_80241A60
-#define func_80241C34 func_80241C34__func_80241A60
-#define func_80243C30 func_80243C30__func_80241A60
+#define func_80241BC4 func_80241BC4__obj082Init
+#define func_80241C34 func_80241C34__obj082Init
+#define func_80243C30 func_80243C30__obj082Init
 extern void func_80243C30(f32, f32, f32);
 
 extern void func_80241BC4();
 extern void func_80241C34();
 
 extern s32 func_80133A24(s32);
-void func_80241A60(void *arg0, s32 arg1) {
+void obj082Init(void *arg0, s32 arg1) {
     D_8025DDA0 = 0.0f;
     D_8025DDA4 = (-2382.0f);
     D_8025DDA8 = 0.0f;
@@ -540,11 +544,17 @@ void func_80241A60(void *arg0, s32 arg1) {
 
 extern void func_80241C28(s32 arg0, s32 arg1);
 
-void func_80241BC4(void *arg0, void *arg1) {
+typedef struct func_80241BC4_Arg0 {
+    u8 pad0[0x2C];
+    s32 unk2C;
+    u8 pad30[0x44];
+    s32 unk74;
+} func_80241BC4_Arg0;
+void func_80241BC4(func_80241BC4_Arg0 *arg0, void *arg1) {
     func_80005E44(arg0, D_80164F40);
     func_80006214(arg0);
-    *(s32 *)((u8 *)arg0 + 0x2C) = 0xC00;
-    *(s32 *)((u8 *)arg0 + 0x74) = func_8012C97C(0x2FA, 8);
+    arg0->unk2C = 0xC00;
+    arg0->unk74 = func_8012C97C(0x2FA, 8);
     func_800058DC(arg0, func_80241C28);
 }
 #undef func_80241C28

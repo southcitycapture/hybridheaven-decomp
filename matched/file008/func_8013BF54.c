@@ -14,7 +14,7 @@ extern u8 func_8021D8D0[];
 extern void func_801C4A5C(void *, s32);
 extern void func_800058DC(void *, void *);
 
-void func_8013BF54(struct func_8013BF54_Struct *arg0, volatile s32 arg1)
+void func_8013BF54(struct func_8013BF54_Struct *arg0, s32 arg1)
 {
   u8 *g = D_801BBBF0;
   arg0->unk3F = 0;

@@ -25,6 +25,8 @@ subsegment (asm/data/data/<seg>/data_<VRAM>.data.s, not linked) after it, so reg
 import os
 import re
 import sys
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 
 HH = os.path.normpath(os.path.join(os.path.dirname(__file__), "../.."))
 SEGMENTS_FILE = "tools/hh/data_c_segments.txt"
@@ -213,7 +215,7 @@ def render(blob, image, parsed, source=None):
             % (source or blob["asm"], blob["seg"], blob["rom"], blob["end"]),
             "typedef unsigned int u32;\ntypedef unsigned short u16;\ntypedef unsigned char u8;\n\n"]
     for sym in sorted(externs):
-        head.append("extern void %s();\n" % sym if sym.startswith("func_") else "extern u8 %s[];\n" % sym)
+        head.append("extern void %s();\n" % sym if (sym.startswith("func_") or sym in symnames.FUNC_NAMES) else "extern u8 %s[];\n" % sym)
     for sym in sorted(forward):
         head.append("extern %s %s[];\n" % (local[sym]["type"], sym))
     if externs or forward:
@@ -398,10 +400,10 @@ def inline_text(text, image, only=None):
     names, count = set(), 0
     # labels the unit already declares as plain `char` arrays (a string table's entries, 12-07): their definitions
     # take that element type, so the declarations stay compatible
-    char_labels = set(re.findall(r"^extern (?:const )?char (D_[0-9A-F]{8})\[\]\s*;", text, re.M))
+    char_labels = set(re.findall((r"^extern (?:const )?char (" + DATA + r")\[\]\s*;"), text, re.M))
     # labels declared as byte arrays (`extern u8 D_X[];`, e.g. a format string passed to a print function): a block
     # splat wrote as words is accepted for them too when its bytes are padded strings (declared_strings)
-    u8_labels = set(re.findall(r"^extern (?:const )?u8 (D_[0-9A-F]{8})\[\]\s*;", text, re.M))
+    u8_labels = set(re.findall((r"^extern (?:const )?u8 (" + DATA + r")\[\]\s*;"), text, re.M))
 
     def replace(m):
         nonlocal count
@@ -427,7 +429,7 @@ def inline_text(text, image, only=None):
     # Existing declarations keep their shape (including comma-separated names)
     # and acquire the readonly qualification of the objects they refer to.
     def qualify(m):
-        declared = set(re.findall(r"\bD_[0-9A-F]{8}\b", m[0]))
+        declared = set(re.findall(r"\b" + DATA + r"\b", m[0]))
         if not declared & names:
             return m[0]
         if not declared <= names:

@@ -4,8 +4,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void *func_8013A334(void *, void *, void *, u16);
 typedef struct func_8035A490_Obj { u8 pad[0x4C]; u8 unk4C; u8 pad2[0x5C-0x4D]; s32 unk5C; } func_8035A490_Obj;
-typedef struct func_8035A490_Struct { f32 x, y, z; } func_8035A490_Struct;
-func_8035A490_Struct func_8035A490(func_8035A490_Obj *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5);
+Vec3f func_8035A490(func_8035A490_Obj *arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5);
 
 typedef struct func_8035A5B0_Struct {
     u8 pad0[0x3C];
@@ -39,11 +38,11 @@ extern func_8035A5B0_Struct *D_8038CC10;
 extern void *func_80005670(void *, void *);
 extern s32 func_80006214(void *);
 
-void *func_8035A5B0(void *arg0, s32 arg1, func_8035A490_Struct v, u8 arg5) {
+void *func_8035A5B0(void *arg0, s32 arg1, Vec3f v, u8 arg5) {
     func_8035A5B0_Struct *s2;
     u8 *s1;
     s32 sp4C;
-    struct { func_8035A490_Struct v; s32 w[2]; } sp38;
+    struct { Vec3f v; s32 w[2]; } sp38;
 
     if (arg0 != D_801BBBF0.unkDC) {
         s2 = D_801BBBF0.unkDC;

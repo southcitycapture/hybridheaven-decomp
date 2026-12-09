@@ -54,10 +54,8 @@ void func_8038C97C(s32 arg0, u8 arg1, u8 arg2, u8 arg3, u16 arg4, u16 arg5, u8 a
 extern u8 D_801BBD54;
 
 s32 func_8038C9D8(void) {
-    s32 ret;
 
-    ret = 0;
-    return (D_801BBD54 != 0) ? 1 : ret;
+    return (D_801BBD54 != 0) ? 1 : 0;
 }
 
 

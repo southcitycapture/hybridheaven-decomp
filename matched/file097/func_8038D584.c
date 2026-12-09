@@ -32,7 +32,6 @@ void func_8038D584(struct func_8038D584_StructObj *arg0, struct func_8038D584_St
     struct func_8038D584_StructObj *other;
     s32 angle;
     s32 nstate = 2;
-    s32 dir6 = 6;
 
     if (arg1 == (struct func_8038D584_StructObj *)((u8 *)&D_801BBBF0 + 0x44C)) {
         other = (struct func_8038D584_StructObj *)D_801BC3D8;
@@ -56,7 +55,7 @@ void func_8038D584(struct func_8038D584_StructObj *arg0, struct func_8038D584_St
     if (angle <= 0xC00) {
         arg1->flag = other->flag = 0;
         arg0->state = 2;
-        arg1->direction = dir6;
+        arg1->direction = 6;
         return;
     }
 two:

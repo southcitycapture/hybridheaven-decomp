@@ -1,41 +1,41 @@
 #include "common.h"
 
 
-extern void func_80030388(s32 a0, s32 a1, s32 a2, f32 a3, f32 f4, f32 f5, f32 f6, f32 f7, f32 s0, f32 s1, f32 s2, f32 s3, f32 s4, f32 s5, f32 s6, f32 s7, f32 s8, f32 s9, s32 s10, s32 s11);
+extern void guLookAtHilite(s32 a0, s32 a1, s32 a2, f32 a3, f32 f4, f32 f5, f32 f6, f32 f7, f32 s0, f32 s1, f32 s2, f32 s3, f32 s4, f32 s5, f32 s6, f32 s7, f32 s8, f32 s9, s32 s10, s32 s11);
 
 void func_8001F820(void) {
-    func_80030388(0, 0, 0, 0.0f, 0.0f, 0.0f, 10.0f, 10.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x20, 0x20);
+    guLookAtHilite(0, 0, 0, 0.0f, 0.0f, 0.0f, 10.0f, 10.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0x20, 0x20);
 }
 
-#define D_80091BD8 D_80091BD8__func_8001F8A0
-#define D_80096020 D_80096020__func_8001F8A0
-#define D_80096030 D_80096030__func_8001F8A0
-#define D_8009633C D_8009633C__func_8001F8A0
-#define D_80096340 D_80096340__func_8001F8A0
-#define D_80096344 D_80096344__func_8001F8A0
-#define D_80096348 D_80096348__func_8001F8A0
-#define D_80096950 D_80096950__func_8001F8A0
-#define D_80096968 D_80096968__func_8001F8A0
-#define func_8001FBA8 func_8001FBA8__func_8001F8A0
-#define func_80020078 func_80020078__func_8001F8A0
-#define func_80020078_Struct func_80020078_Struct__func_8001F8A0
-#define func_800268C0 func_800268C0__func_8001F8A0
-#define func_8002691C func_8002691C__func_8001F8A0
-#define func_80028260 func_80028260__func_8001F8A0
-#define func_80030610 func_80030610__func_8001F8A0
-#define func_80031670 func_80031670__func_8001F8A0
-#define func_80034A10 func_80034A10__func_8001F8A0
-#define func_80034C90 func_80034C90__func_8001F8A0
-struct func_80020078_Struct {
+#define D_80091BD8 D_80091BD8__amCreateAudioMgr
+#define dmaState dmaState__amCreateAudioMgr
+#define dmaBuffs dmaBuffs__amCreateAudioMgr
+#define D_8009633C D_8009633C__amCreateAudioMgr
+#define D_80096340 D_80096340__amCreateAudioMgr
+#define maxFrameSize maxFrameSize__amCreateAudioMgr
+#define maxRSPCmds maxRSPCmds__amCreateAudioMgr
+#define audDMAMessageQ audDMAMessageQ__amCreateAudioMgr
+#define audDMAMessageBuf audDMAMessageBuf__amCreateAudioMgr
+#define __amMain __amMain__amCreateAudioMgr
+#define __amDmaNew __amDmaNew__amCreateAudioMgr
+#define __amDmaNew_Struct __amDmaNew_Struct__amCreateAudioMgr
+#define func_800268C0 func_800268C0__amCreateAudioMgr
+#define alInit alInit__amCreateAudioMgr
+#define func_80028260 func_80028260__amCreateAudioMgr
+#define osCreateMesgQueue osCreateMesgQueue__amCreateAudioMgr
+#define osAiSetFrequency osAiSetFrequency__amCreateAudioMgr
+#define alHeapDBAlloc alHeapDBAlloc__amCreateAudioMgr
+#define func_80034C90 func_80034C90__amCreateAudioMgr
+struct __amDmaNew_Struct {
     u8 unk0;
     u8 pad[3];
     s32 unk4;
     void *unk8;
 };
-extern struct func_80020078_Struct D_80096020;
+extern struct __amDmaNew_Struct dmaState;
 extern u32 D_8009633C;
-extern u8 D_80096950[];
-void *func_80020078(void **arg0);
+extern u8 audDMAMessageQ[];
+void *__amDmaNew(void **arg0);
 extern void func_800268C0(void *a0, void *a1);
 
 
@@ -77,25 +77,25 @@ typedef struct GgaALSynConfig {
 typedef struct GgaAmConfig { u32 outputRate; u32 framesPerField; u32 maxACMDSize; } GgaAmConfig;
 
 extern u32 D_80096340;              /* GGA frameSize */
-extern u32 D_80096344;              /* GGA maxFrameSize */
-extern u32 D_80096348;              /* GGA maxRSPCmds */
-extern GgaAMDMABuffer D_80096030[39]; /* GGA dmaBuffs */
-extern void *D_80096968[];          /* GGA audDMAMessageBuf */
-void func_8001FBA8(void *arg);
-s32 func_80031670(u32 rate);
-void func_8002691C(void *g, GgaALSynConfig *c);
-void *func_80034A10(void *file, s32 line, void *heap, s32 num, s32 size);
-void func_80030610(void *mq, void *msg, s32 count);
+extern u32 maxFrameSize;              /* GGA maxFrameSize */
+extern u32 maxRSPCmds;              /* GGA maxRSPCmds */
+extern GgaAMDMABuffer dmaBuffs[39]; /* GGA dmaBuffs */
+extern void *audDMAMessageBuf[];          /* GGA audDMAMessageBuf */
+void __amMain(void *arg);
+s32 osAiSetFrequency(u32 rate);
+void alInit(void *g, GgaALSynConfig *c);
+void *alHeapDBAlloc(void *file, s32 line, void *heap, s32 num, s32 size);
+void osCreateMesgQueue(void *mq, void *msg, s32 count);
 void func_80028260(void *t, s32 id, void *entry, void *arg, void *sp, s32 pri);
 void func_80034C90(void *t);
 
 /* GGA: amCreateAudioMgr (HH has no osCartRomInit at the end) */
-void func_8001F8A0(GgaALSynConfig *c, s32 pri, GgaAmConfig *amc) {
+void amCreateAudioMgr(GgaALSynConfig *c, s32 pri, GgaAmConfig *amc) {
     u32 i;
     f32 fsize;
 
-    c->dmaproc = func_80020078;
-    c->outputRate = func_80031670(amc->outputRate);
+    c->dmaproc = __amDmaNew;
+    c->outputRate = osAiSetFrequency(amc->outputRate);
     i = 16;
     do {
         i--;
@@ -109,68 +109,68 @@ void func_8001F8A0(GgaALSynConfig *c, s32 pri, GgaAmConfig *amc) {
         D_80096340 = (D_80096340 & ~0xF) + 0x10;
     }
     D_8009633C = D_80096340 - 16;
-    D_80096344 = D_80096340 + 240 + 16;
-    func_8002691C(D_80091BD8.g, c);
-    D_80096030[0].prev = NULL;
-    D_80096030[0].next = NULL;
+    maxFrameSize = D_80096340 + 240 + 16;
+    alInit(D_80091BD8.g, c);
+    dmaBuffs[0].prev = NULL;
+    dmaBuffs[0].next = NULL;
     for (i = 0; i < 39 - 1; i++) {
-        func_800268C0(&D_80096030[i + 1], &D_80096030[i]);
-        D_80096030[i].ptr = func_80034A10(NULL, 0, c->heap, 1, 0xA00);
+        func_800268C0(&dmaBuffs[i + 1], &dmaBuffs[i]);
+        dmaBuffs[i].ptr = alHeapDBAlloc(NULL, 0, c->heap, 1, 0xA00);
     }
-    D_80096030[i].ptr = func_80034A10(NULL, 0, c->heap, 1, 0xA00);
+    dmaBuffs[i].ptr = alHeapDBAlloc(NULL, 0, c->heap, 1, 0xA00);
     for (i = 0; i < 2; i++) {
-        D_80091BD8.ACMDList[i] = func_80034A10(NULL, 0, c->heap, 1, amc->maxACMDSize * 8);
+        D_80091BD8.ACMDList[i] = alHeapDBAlloc(NULL, 0, c->heap, 1, amc->maxACMDSize * 8);
     }
-    D_80096348 = amc->maxACMDSize;
+    maxRSPCmds = amc->maxACMDSize;
     for (i = 0; i < 3; i++) {
-        D_80091BD8.audioInfo[i] = func_80034A10(NULL, 0, c->heap, 1, sizeof(GgaAudioInfo));
+        D_80091BD8.audioInfo[i] = alHeapDBAlloc(NULL, 0, c->heap, 1, sizeof(GgaAudioInfo));
         D_80091BD8.audioInfo[i]->msg.done.type = 2;
         D_80091BD8.audioInfo[i]->msg.done.info = D_80091BD8.audioInfo[i];
-        D_80091BD8.audioInfo[i]->data = func_80034A10(NULL, 0, c->heap, 1, 4 * D_80096344);
+        D_80091BD8.audioInfo[i]->data = alHeapDBAlloc(NULL, 0, c->heap, 1, 4 * maxFrameSize);
     }
-    func_80030610(D_80091BD8.audioReplyMsgQ, D_80091BD8.audioReplyMsgBuf, 64);
-    func_80030610(D_80091BD8.audioFrameMsgQ, D_80091BD8.audioFrameMsgBuf, 64);
-    func_80030610(D_80096950, D_80096968, 64);
-    func_80028260(D_80091BD8.thread, 3, func_8001FBA8, NULL, &D_80096020, pri);
+    osCreateMesgQueue(D_80091BD8.audioReplyMsgQ, D_80091BD8.audioReplyMsgBuf, 64);
+    osCreateMesgQueue(D_80091BD8.audioFrameMsgQ, D_80091BD8.audioFrameMsgBuf, 64);
+    osCreateMesgQueue(audDMAMessageQ, audDMAMessageBuf, 64);
+    func_80028260(D_80091BD8.thread, 3, __amMain, NULL, &dmaState, pri);
     func_80034C90(D_80091BD8.thread);
 }
 #undef D_80091BD8
-#undef D_80096020
-#undef D_80096030
+#undef dmaState
+#undef dmaBuffs
 #undef D_8009633C
 #undef D_80096340
-#undef D_80096344
-#undef D_80096348
-#undef D_80096950
-#undef D_80096968
-#undef func_8001FBA8
-#undef func_80020078
-#undef func_80020078_Struct
+#undef maxFrameSize
+#undef maxRSPCmds
+#undef audDMAMessageQ
+#undef audDMAMessageBuf
+#undef __amMain
+#undef __amDmaNew
+#undef __amDmaNew_Struct
 #undef func_800268C0
-#undef func_8002691C
+#undef alInit
 #undef func_80028260
-#undef func_80030610
-#undef func_80031670
-#undef func_80034A10
+#undef osCreateMesgQueue
+#undef osAiSetFrequency
+#undef alHeapDBAlloc
 #undef func_80034C90
 
-#define D_80047950 D_80047950__func_8001FBA8
-#define D_8005C4B0 D_8005C4B0__func_8001FBA8
-#define D_80091BD0 D_80091BD0__func_8001FBA8
-#define D_80091BD8 D_80091BD8__func_8001FBA8
-#define GgaAMAudioMgr GgaAMAudioMgr__func_8001FBA8
-#define GgaAudioInfo GgaAudioInfo__func_8001FBA8
-#define GgaAudioMsg GgaAudioMsg__func_8001FBA8
-#define func_800006F4 func_800006F4__func_8001FBA8
-#define func_80000934 func_80000934__func_8001FBA8
-#define func_8001FD14 func_8001FD14__func_8001FBA8
-#define func_8001FD14_Struct func_8001FD14_Struct__func_8001FBA8
-#define func_8001FEBC func_8001FEBC__func_8001FBA8
-#define func_800266B0 func_800266B0__func_8001FBA8
-#define func_800268E4 func_800268E4__func_8001FBA8
+#define D_80047950 D_80047950____amMain
+#define gMainSched gMainSched____amMain
+#define D_80091BD0 D_80091BD0____amMain
+#define D_80091BD8 D_80091BD8____amMain
+#define GgaAMAudioMgr GgaAMAudioMgr____amMain
+#define GgaAudioInfo GgaAudioInfo____amMain
+#define GgaAudioMsg GgaAudioMsg____amMain
+#define mainSchedGetAudioQ mainSchedGetAudioQ____amMain
+#define mainSchedAddClient mainSchedAddClient____amMain
+#define __amHandleFrameMsg __amHandleFrameMsg____amMain
+#define __amHandleFrameMsg_Struct __amHandleFrameMsg_Struct____amMain
+#define func_8001FEBC func_8001FEBC____amMain
+#define osRecvMesg osRecvMesg____amMain
+#define alClose alClose____amMain
 extern u32 D_80047950;
 extern s32 D_80091BD0;
-struct func_8001FD14_Struct {
+struct __amHandleFrameMsg_Struct {
     void *unk0;
     s16 unk4;
     u8 pad6[2];
@@ -192,7 +192,7 @@ struct func_8001FD14_Struct {
     void *unk58;
     void *unk5C;
 };
-s32 func_8001FD14(struct func_8001FD14_Struct *arg0, struct func_8001FD14_Struct *arg1);
+s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandleFrameMsg_Struct *arg1);
 void func_8001FEBC(s32 arg0);
 
 
@@ -220,42 +220,42 @@ typedef struct GgaAMAudioMgr {
 } GgaAMAudioMgr;
 extern GgaAMAudioMgr D_80091BD8; /* GGA __am */
 typedef struct GgaOSScClient { struct GgaOSScClient *next; void *msgQ; } GgaOSScClient;
-extern u8 D_8005C4B0[];          /* GGA gMainSched */
-void func_80000934(void *sc, GgaOSScClient *c, void *msgQ);
-s32 func_800006F4(void *sc);
-void func_800268E4(void *g);
-s32 func_800266B0(void *mq, void **msg, s32 flag); /* osRecvMesg */
+extern u8 gMainSched[];          /* GGA gMainSched */
+void mainSchedAddClient(void *sc, GgaOSScClient *c, void *msgQ);
+s32 mainSchedGetAudioQ(void *sc);
+void alClose(void *g);
+s32 osRecvMesg(void *mq, void **msg, s32 flag); /* osRecvMesg */
 
 /* GGA: __amMain */
 #undef D_80047950
-#undef D_8005C4B0
+#undef gMainSched
 #undef D_80091BD0
 #undef D_80091BD8
 #undef GgaAMAudioMgr
 #undef GgaAudioInfo
 #undef GgaAudioMsg
-#undef func_800006F4
-#undef func_80000934
-#undef func_8001FD14
-#undef func_8001FD14_Struct
+#undef mainSchedGetAudioQ
+#undef mainSchedAddClient
+#undef __amHandleFrameMsg
+#undef __amHandleFrameMsg_Struct
 #undef func_8001FEBC
-#undef func_800266B0
-#undef func_800268E4
-#define D_80047950 D_80047950__func_8001FBA8_0c2be6d2
-#define D_8005C4B0 D_8005C4B0__func_8001FBA8_0c2be6d2
-#define D_80091BD0 D_80091BD0__func_8001FBA8_0c2be6d2
-#define D_80091BD8 D_80091BD8__func_8001FBA8_0c2be6d2
-#define GgaAMAudioMgr GgaAMAudioMgr__func_8001FBA8_0c2be6d2
-#define GgaAudioInfo GgaAudioInfo__func_8001FBA8_0c2be6d2
-#define GgaAudioMsg GgaAudioMsg__func_8001FBA8_0c2be6d2
-#define GgaOSScClient GgaOSScClient__func_8001FBA8_0c2be6d2
-#define func_800006F4 func_800006F4__func_8001FBA8_0c2be6d2
-#define func_80000934 func_80000934__func_8001FBA8_0c2be6d2
-#define func_8001FD14 func_8001FD14__func_8001FBA8_0c2be6d2
-#define func_8001FD14_Struct func_8001FD14_Struct__func_8001FBA8_0c2be6d2
-#define func_8001FEBC func_8001FEBC__func_8001FBA8_0c2be6d2
-#define func_800266B0 func_800266B0__func_8001FBA8_0c2be6d2
-#define func_800268E4 func_800268E4__func_8001FBA8_0c2be6d2
+#undef osRecvMesg
+#undef alClose
+#define D_80047950 D_80047950____amMain_0c2be6d2
+#define gMainSched gMainSched____amMain_0c2be6d2
+#define D_80091BD0 D_80091BD0____amMain_0c2be6d2
+#define D_80091BD8 D_80091BD8____amMain_0c2be6d2
+#define GgaAMAudioMgr GgaAMAudioMgr____amMain_0c2be6d2
+#define GgaAudioInfo GgaAudioInfo____amMain_0c2be6d2
+#define GgaAudioMsg GgaAudioMsg____amMain_0c2be6d2
+#define GgaOSScClient GgaOSScClient____amMain_0c2be6d2
+#define mainSchedGetAudioQ mainSchedGetAudioQ____amMain_0c2be6d2
+#define mainSchedAddClient mainSchedAddClient____amMain_0c2be6d2
+#define __amHandleFrameMsg __amHandleFrameMsg____amMain_0c2be6d2
+#define __amHandleFrameMsg_Struct __amHandleFrameMsg_Struct____amMain_0c2be6d2
+#define func_8001FEBC func_8001FEBC____amMain_0c2be6d2
+#define osRecvMesg osRecvMesg____amMain_0c2be6d2
+#define alClose alClose____amMain_0c2be6d2
 extern u32 D_80047950;
 extern s32 D_80091BD0;
 typedef union GgaAudioMsg {
@@ -280,7 +280,7 @@ typedef struct GgaAMAudioMgr {
     /* 0x3F8 */ u8 g[1];                  /* ALGlobals */
 } GgaAMAudioMgr;
 extern GgaAMAudioMgr D_80091BD8; /* GGA __am */
-struct func_8001FD14_Struct {
+struct __amHandleFrameMsg_Struct {
     void *unk0;
     s16 unk4;
     u8 pad6[2];
@@ -302,33 +302,33 @@ struct func_8001FD14_Struct {
     void *unk58;
     void *unk5C;
 };
-s32 func_8001FD14(struct func_8001FD14_Struct *arg0, struct func_8001FD14_Struct *arg1);
+s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandleFrameMsg_Struct *arg1);
 void func_8001FEBC(s32 arg0);
 
 typedef struct GgaOSScClient { struct GgaOSScClient *next; void *msgQ; } GgaOSScClient;
-extern u8 D_8005C4B0[];          /* GGA gMainSched */
-void func_80000934(void *sc, GgaOSScClient *c, void *msgQ);
-s32 func_800006F4(void *sc);
-void func_800268E4(void *g);
-s32 func_800266B0(void *mq, void **msg, s32 flag); /* osRecvMesg */
+extern u8 gMainSched[];          /* GGA gMainSched */
+void mainSchedAddClient(void *sc, GgaOSScClient *c, void *msgQ);
+s32 mainSchedGetAudioQ(void *sc);
+void alClose(void *g);
+s32 osRecvMesg(void *mq, void **msg, s32 flag); /* osRecvMesg */
 
 /* GGA: __amMain */
-void func_8001FBA8(void *arg) {
+void __amMain(void *arg) {
     u8 done = 0;
     GgaAudioMsg *msgs[2];
     GgaAudioInfo *lastInfo = NULL;
     GgaOSScClient client;
     s32 type;
 
-    func_80000934(D_8005C4B0, &client, D_80091BD8.audioFrameMsgQ);
-    D_80091BD0 = func_800006F4(D_8005C4B0);
+    mainSchedAddClient(gMainSched, &client, D_80091BD8.audioFrameMsgQ);
+    D_80091BD0 = mainSchedGetAudioQ(gMainSched);
     while (!done) {
-        func_800266B0(D_80091BD8.audioFrameMsgQ, msgs, 1);
+        osRecvMesg(D_80091BD8.audioFrameMsgQ, msgs, 1);
         type = msgs[0]->gen.type;
         switch (type) {
             case 1:
-                if (func_8001FD14((void *) D_80091BD8.audioInfo[D_80047950 % 3], (void *) lastInfo)) {
-                    func_800266B0(D_80091BD8.audioReplyMsgQ, msgs, 1);
+                if (__amHandleFrameMsg((void *) D_80091BD8.audioInfo[D_80047950 % 3], (void *) lastInfo)) {
+                    osRecvMesg(D_80091BD8.audioReplyMsgQ, msgs, 1);
                     func_8001FEBC((s32) msgs[0]->done.info);
                     lastInfo = msgs[0]->done.info;
                 }
@@ -340,54 +340,54 @@ void func_8001FBA8(void *arg) {
                 break;
         }
     }
-    func_800268E4(D_80091BD8.g);
+    alClose(D_80091BD8.g);
 }
 #undef D_80047950
-#undef D_8005C4B0
+#undef gMainSched
 #undef D_80091BD0
 #undef D_80091BD8
 #undef GgaAMAudioMgr
 #undef GgaAudioInfo
 #undef GgaAudioMsg
 #undef GgaOSScClient
-#undef func_800006F4
-#undef func_80000934
-#undef func_8001FD14
-#undef func_8001FD14_Struct
+#undef mainSchedGetAudioQ
+#undef mainSchedAddClient
+#undef __amHandleFrameMsg
+#undef __amHandleFrameMsg_Struct
 #undef func_8001FEBC
-#undef func_800266B0
-#undef func_800268E4
-#define D_80047950 D_80047950__func_8001FBA8
-#define D_8005C4B0 D_8005C4B0__func_8001FBA8
-#define D_80091BD0 D_80091BD0__func_8001FBA8
-#define D_80091BD8 D_80091BD8__func_8001FBA8
-#define GgaAMAudioMgr GgaAMAudioMgr__func_8001FBA8
-#define GgaAudioInfo GgaAudioInfo__func_8001FBA8
-#define GgaAudioMsg GgaAudioMsg__func_8001FBA8
-#define func_800006F4 func_800006F4__func_8001FBA8
-#define func_80000934 func_80000934__func_8001FBA8
-#define func_8001FD14 func_8001FD14__func_8001FBA8
-#define func_8001FD14_Struct func_8001FD14_Struct__func_8001FBA8
-#define func_8001FEBC func_8001FEBC__func_8001FBA8
-#define func_800266B0 func_800266B0__func_8001FBA8
-#define func_800268E4 func_800268E4__func_8001FBA8
+#undef osRecvMesg
+#undef alClose
+#define D_80047950 D_80047950____amMain
+#define gMainSched gMainSched____amMain
+#define D_80091BD0 D_80091BD0____amMain
+#define D_80091BD8 D_80091BD8____amMain
+#define GgaAMAudioMgr GgaAMAudioMgr____amMain
+#define GgaAudioInfo GgaAudioInfo____amMain
+#define GgaAudioMsg GgaAudioMsg____amMain
+#define mainSchedGetAudioQ mainSchedGetAudioQ____amMain
+#define mainSchedAddClient mainSchedAddClient____amMain
+#define __amHandleFrameMsg __amHandleFrameMsg____amMain
+#define __amHandleFrameMsg_Struct __amHandleFrameMsg_Struct____amMain
+#define func_8001FEBC func_8001FEBC____amMain
+#define osRecvMesg osRecvMesg____amMain
+#define alClose alClose____amMain
 #undef D_80047950
-#undef D_8005C4B0
+#undef gMainSched
 #undef D_80091BD0
 #undef D_80091BD8
 #undef GgaAMAudioMgr
 #undef GgaAudioInfo
 #undef GgaAudioMsg
-#undef func_800006F4
-#undef func_80000934
-#undef func_8001FD14
-#undef func_8001FD14_Struct
+#undef mainSchedGetAudioQ
+#undef mainSchedAddClient
+#undef __amHandleFrameMsg
+#undef __amHandleFrameMsg_Struct
 #undef func_8001FEBC
-#undef func_800266B0
-#undef func_800268E4
+#undef osRecvMesg
+#undef alClose
 
 
-extern void func_800200B0(void);
+extern void __clearAudioDMA(void);
 extern s32 func_80028A10(s32);
 extern u32 func_80033C60(void);
 extern void func_80034F70(s32, s32);
@@ -404,7 +404,7 @@ extern u8 D_80091EB8[];
 extern u32 D_8009633C;
 extern s32 D_80096340;
 
-struct func_8001FD14_Struct {
+struct __amHandleFrameMsg_Struct {
     void *unk0;
     s16 unk4;
     u8 pad6[2];
@@ -428,13 +428,13 @@ struct func_8001FD14_Struct {
 };
 
 /* GGA: __amHandleFrameMsg */
-#define D_80091BD8 D_80091BD8__func_8001FD14
-#define D_80096340 D_80096340__func_8001FD14
-#define GgaAMAudioMgr GgaAMAudioMgr__func_8001FD14
-#define GgaAudioInfo GgaAudioInfo__func_8001FD14
-#define GgaAudioMsg GgaAudioMsg__func_8001FD14
-#define func_8001FD14_Struct func_8001FD14_Struct__func_8001FD14
-#define func_80026300 func_80026300__func_8001FD14
+#define D_80091BD8 D_80091BD8____amHandleFrameMsg
+#define D_80096340 D_80096340____amHandleFrameMsg
+#define GgaAMAudioMgr GgaAMAudioMgr____amHandleFrameMsg
+#define GgaAudioInfo GgaAudioInfo____amHandleFrameMsg
+#define GgaAudioMsg GgaAudioMsg____amHandleFrameMsg
+#define __amHandleFrameMsg_Struct __amHandleFrameMsg_Struct____amHandleFrameMsg
+#define func_80026300 func_80026300____amHandleFrameMsg
 typedef union GgaAudioMsg {
     struct { s16 type; } gen;
     struct { s16 type; struct GgaAudioInfo *info; } done;
@@ -458,7 +458,7 @@ typedef struct GgaAMAudioMgr {
 } GgaAMAudioMgr;
 extern GgaAMAudioMgr D_80091BD8; /* GGA __am */
 extern u32 D_80096340;              /* GGA frameSize */
-struct func_8001FD14_Struct {
+struct __amHandleFrameMsg_Struct {
     void *unk0;
     s16 unk4;
     u8 pad6[2];
@@ -483,7 +483,7 @@ struct func_8001FD14_Struct {
 extern void func_80026300(s32, void *, s32);
 
 /* OSScTask; offsets 0x10-0x4F are its OSTask "list" member */
-struct func_8001FD14_StructTask {
+struct __amHandleFrameMsg_StructTask {
     /* 0x00 */ void *next;
     /* 0x04 */ u8 pad4[0xC];
     /* 0x10 */ s32 type;
@@ -504,14 +504,14 @@ struct func_8001FD14_StructTask {
 };
 
 /* GGA: __amHandleFrameMsg */
-s32 func_8001FD14(struct func_8001FD14_Struct *arg0, struct func_8001FD14_Struct *arg1) {
+s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandleFrameMsg_Struct *arg1) {
     s32 audioPtr;
     s32 cmdp;
     s32 cmdLen;
     s32 samplesLeft;
-    struct func_8001FD14_StructTask *t;
+    struct __amHandleFrameMsg_StructTask *t;
 
-    func_800200B0();
+    __clearAudioDMA();
     audioPtr = func_80028A10((s32) arg0->unk0);
     if (arg1 != NULL) {
         func_80034F70((s32) arg1->unk0, arg1->unk4 * 4);
@@ -525,7 +525,7 @@ s32 func_8001FD14(struct func_8001FD14_Struct *arg0, struct func_8001FD14_Struct
     if (cmdLen == 0) {
         return 0;
     }
-    t = (struct func_8001FD14_StructTask *) &arg0->unk8;
+    t = (struct __amHandleFrameMsg_StructTask *) &arg0->unk8;
     t->next = NULL;
     t->msgQ = D_80091BD8.audioReplyMsgQ;
     t->msg = (u8 *) arg0 + 0x60;
@@ -549,7 +549,7 @@ s32 func_8001FD14(struct func_8001FD14_Struct *arg0, struct func_8001FD14_Struct
 #undef GgaAMAudioMgr
 #undef GgaAudioInfo
 #undef GgaAudioMsg
-#undef func_8001FD14_Struct
+#undef __amHandleFrameMsg_Struct
 #undef func_80026300
 
 
@@ -570,23 +570,23 @@ void func_8001FEBC(s32 arg0) {
 
 #define D_80047950 D_80047950__func_8001FEFC
 #define D_80047954 D_80047954__func_8001FEFC
-#define D_80096020 D_80096020__func_8001FEFC
+#define dmaState dmaState__func_8001FEFC
 #define D_80096350 D_80096350__func_8001FEFC
-#define D_80096950 D_80096950__func_8001FEFC
-#define func_80020078_Struct func_80020078_Struct__func_8001FEFC
+#define audDMAMessageQ audDMAMessageQ__func_8001FEFC
+#define __amDmaNew_Struct __amDmaNew_Struct__func_8001FEFC
 #define func_80026890 func_80026890__func_8001FEFC
 #define func_800268C0 func_800268C0__func_8001FEFC
-#define func_8002BFA0 func_8002BFA0__func_8001FEFC
+#define osPiStartDma osPiStartDma__func_8001FEFC
 extern u32 D_80047950;
 extern u32 D_80047954;
-struct func_80020078_Struct {
+struct __amDmaNew_Struct {
     u8 unk0;
     u8 pad[3];
     s32 unk4;
     void *unk8;
 };
-extern struct func_80020078_Struct D_80096020;
-extern u8 D_80096950[];
+extern struct __amDmaNew_Struct dmaState;
+extern u8 audDMAMessageQ[];
 extern void func_80026890(void *a0);
 extern void func_800268C0(void *a0, void *a1);
 
@@ -598,7 +598,7 @@ typedef struct func_8001FEFC_Buf {
     u32 lastFrame;
     char *ptr;
 } func_8001FEFC_Buf;
-extern void func_8002BFA0(void *, s32, s32, u32, void *, s32, void *);
+extern void osPiStartDma(void *, s32, s32, u32, void *, s32, void *);
 extern u8 D_80096350[];
 
 /* GGA: __amDma */
@@ -611,7 +611,7 @@ s32 func_8001FEFC(s32 addr, s32 len, void *state) {
     func_8001FEFC_Buf *lastDmaPtr;
 
     lastDmaPtr = 0;
-    dmaPtr = (func_8001FEFC_Buf *)D_80096020.unk4;
+    dmaPtr = (func_8001FEFC_Buf *)dmaState.unk4;
     addrEnd = addr + len;
 
     while (dmaPtr) {
@@ -627,20 +627,20 @@ s32 func_8001FEFC(s32 addr, s32 len, void *state) {
         dmaPtr = dmaPtr->next;
     }
 
-    dmaPtr = D_80096020.unk8;
-    D_80096020.unk8 = dmaPtr->next;
+    dmaPtr = dmaState.unk8;
+    dmaState.unk8 = dmaPtr->next;
     func_80026890(dmaPtr);
 
     if (lastDmaPtr) {
         func_800268C0(dmaPtr, lastDmaPtr);
-    } else if (D_80096020.unk4) {
-        lastDmaPtr = (func_8001FEFC_Buf *)D_80096020.unk4;
-        D_80096020.unk4 = (s32)dmaPtr;
+    } else if (dmaState.unk4) {
+        lastDmaPtr = (func_8001FEFC_Buf *)dmaState.unk4;
+        dmaState.unk4 = (s32)dmaPtr;
         dmaPtr->next = lastDmaPtr;
         dmaPtr->prev = 0;
         lastDmaPtr->prev = dmaPtr;
     } else {
-        D_80096020.unk4 = (s32)dmaPtr;
+        dmaState.unk4 = (s32)dmaPtr;
         dmaPtr->next = 0;
         dmaPtr->prev = 0;
     }
@@ -650,87 +650,87 @@ s32 func_8001FEFC(s32 addr, s32 len, void *state) {
     addr -= delta;
     dmaPtr->startAddr = addr;
     dmaPtr->lastFrame = D_80047950;
-    func_8002BFA0(D_80096350 + D_80047954++ * 0x18, 0, 0, (u32)addr, foundBuffer, 0xA00, D_80096950);
+    osPiStartDma(D_80096350 + D_80047954++ * 0x18, 0, 0, (u32)addr, foundBuffer, 0xA00, audDMAMessageQ);
 
     return func_80028A10((s32)foundBuffer) + delta;
 }
 #undef D_80047950
 #undef D_80047954
-#undef D_80096020
+#undef dmaState
 #undef D_80096350
-#undef D_80096950
-#undef func_80020078_Struct
+#undef audDMAMessageQ
+#undef __amDmaNew_Struct
 #undef func_80026890
 #undef func_800268C0
-#undef func_8002BFA0
+#undef osPiStartDma
 
 
-struct func_80020078_Struct {
+struct __amDmaNew_Struct {
     u8 unk0;
     u8 pad[3];
     s32 unk4;
     void *unk8;
 };
 
-extern struct func_80020078_Struct D_80096020;
-extern u8 D_80096030[];
+extern struct __amDmaNew_Struct dmaState;
+extern u8 dmaBuffs[];
 #define func_8001FEFC func_8001FEFC__decl496
 extern s32 func_8001FEFC(s32, s32, void *);
 
 /* GGA: __amDmaNew */
-void *func_80020078(void **arg0) {
-    if (D_80096020.unk0 == 0) {
-        D_80096020.unk4 = 0;
-        D_80096020.unk8 = D_80096030;
-        D_80096020.unk0 = 1;
+void *__amDmaNew(void **arg0) {
+    if (dmaState.unk0 == 0) {
+        dmaState.unk4 = 0;
+        dmaState.unk8 = dmaBuffs;
+        dmaState.unk0 = 1;
     }
-    *arg0 = &D_80096020;
+    *arg0 = &dmaState;
     return func_8001FEFC;
 }
 #undef func_8001FEFC
 
 
-struct func_800200B0_Struct {
-    struct func_800200B0_Struct *unk0;
+struct __clearAudioDMA_Struct {
+    struct __clearAudioDMA_Struct *unk0;
     s32 unk4;
     u8 pad[4];
     s32 unkC;
 };
 
-extern void func_800266B0(void *a0, void *a1, s32 a2);
+extern void osRecvMesg(void *a0, void *a1, s32 a2);
 extern void func_80026890(void *a0);
 extern void func_800268C0(void *a0, void *a1);
 extern u32 D_80047950;
 extern u32 D_80047954;
-extern u8 D_80096950[];
+extern u8 audDMAMessageQ[];
 
 /* GGA: __clearAudioDMA */
-void func_800200B0(void) {
+void __clearAudioDMA(void) {
     u32 sp40[2];
     u32 var_s0;
-    struct func_800200B0_Struct *var_s0_2;
-    struct func_800200B0_Struct *temp_v0;
+    struct __clearAudioDMA_Struct *var_s0_2;
+    struct __clearAudioDMA_Struct *temp_v0;
 
     var_s0 = 0;
     if (D_80047954 != 0) {
         do {
-            func_800266B0(D_80096950, sp40, 0);
+            osRecvMesg(audDMAMessageQ, sp40, 0);
             var_s0 += 1;
         } while (var_s0 < D_80047954);
     }
-    var_s0_2 = (struct func_800200B0_Struct *) D_80096020.unk4;
+    var_s0_2 = (struct __clearAudioDMA_Struct *) dmaState.unk4;
     if (var_s0_2 != NULL) {
         do {
             temp_v0 = var_s0_2->unk0;
             if ((u32) (var_s0_2->unkC + 4) < D_80047950) {
-                if (var_s0_2 == (struct func_800200B0_Struct *) D_80096020.unk4) {
-                    D_80096020.unk4 = (s32) var_s0_2->unk0;
+                if (var_s0_2 == (struct __clearAudioDMA_Struct *) dmaState.unk4) {
+                    dmaState.unk4 = (s32) var_s0_2->unk0;
                 }
                 func_80026890(var_s0_2);
-                if (D_80096020.unk8 != NULL) {
-                    func_800268C0(var_s0_2, D_80096020.unk8);
+                if (dmaState.unk8 != NULL) {
+                    func_800268C0(var_s0_2, dmaState.unk8);
                 } else {
-                    D_80096020.unk8 = var_s0_2;
+                    dmaState.unk8 = var_s0_2;
                     var_s0_2->unk0 = NULL;
                     var_s0_2->unk4 = 0;
                 }

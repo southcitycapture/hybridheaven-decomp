@@ -11,8 +11,8 @@ extern u8 D_801BEC01;
 extern s8 D_801BEC03;
 extern s8 D_801BEC04;
 extern s8 D_801BEC05;
-extern s32 func_80002BE0(u8);
-s32 func_80002DBC(u8, s32, u8 *);
+extern s32 contPakProbe(u8);
+s32 contPakFindSave(u8, s32, u8 *);
 s32 func_800178E8();                                /* extern */
 extern void func_80142B28(u8, u8);
 
@@ -34,9 +34,9 @@ extern u8 D_801812D8[];
 extern void func_80142F2C(s32);
 extern void D_8014307C(u8, u8, void *);
 extern s32 func_80143B5C(void);
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern void func_80017990(void *);
-extern s32 func_80002D00(u8);
+extern s32 contPakInitRepair(u8);
 
 #define PRESS (*(u16 *)(D_800692B0 + (i << 5) + 0x201C8) & 0xB000)
 #define TOGGLE(n) \
@@ -87,8 +87,8 @@ s32 func_8013EFF0(void)
         if ((u8)D_801BEC03 == 1 || D_801BEBFF == 1) return 0;
         switch (*states.p[i]) {
         case 0:
-            *values.p[i] = func_80002BE0(i);
-            if (*values.p[i] == 2) *values.p[i] = func_80002BE0(i);
+            *values.p[i] = contPakProbe(i);
+            if (*values.p[i] == 2) *values.p[i] = contPakProbe(i);
             switch (*values.p[i]) {
             case 0: *states.p[i] = 100; break;
             case 1: func_8013ECE0(i, 3); *states.p[i] = 10; break;
@@ -100,7 +100,7 @@ s32 func_8013EFF0(void)
             D_8014307C(i, 255, D_801812E8[i]);
             break;
         case 1: if (PRESS) D_801BEBCC = 2; break;
-        case 2: func_800023A8(0); func_800023A8(1); D_801BEBCC = 3; break;
+        case 2: joyResetRepeat(0); joyResetRepeat(1); D_801BEBCC = 3; break;
         case 3: func_80017990(D_801812D8); D_801BEBCC = 4; break;
         case 4: return 2;
         START(10, 1, 1)
@@ -150,7 +150,7 @@ s32 func_8013EFF0(void)
             if (PRESS) {
                 func_8013EEF8(i);
                 if (*choices.p[i] == 0) { func_8013ECE0(i, 1); func_8013EE48(i, 1); *choices.p[i] = 0; *states.p[i] = 34; }
-                else { func_80002D00(i); *states.p[i] = 0; }
+                else { contPakInitRepair(i); *states.p[i] = 0; }
             }
             break;
         case 34:
@@ -185,7 +185,7 @@ s32 func_8013EFF0(void)
         ENDSTATE(42)
         RESET(43)
         case 100:
-            if (func_80002DBC(i, 0, &result) == 9) { func_8013ECE0(i, 12); *states.p[i] = 101; }
+            if (contPakFindSave(i, 0, &result) == 9) { func_8013ECE0(i, 12); *states.p[i] = 101; }
             else if (func_80141934(i + 1) == 253) { func_8013ECE0(i, 14); *states.p[i] = 101; }
             else { func_8013ECE0(i, 15); *states.p[i] = 200; }
             break;
@@ -258,7 +258,7 @@ s32 func_8013EFF0(void)
         }
     }
     if (D_801BEBCD == 255 && (u8)D_801BEBCC == 255) {
-        func_800023A8(0); func_800023A8(1); return 1;
+        joyResetRepeat(0); joyResetRepeat(1); return 1;
     }
     if (D_801BEBCD == 254 && (u8)D_801BEBCC == 254) {
         func_8013ECE0(0, 0); *(u8 *)&D_801BEBCC = 255;

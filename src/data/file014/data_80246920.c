@@ -9,13 +9,13 @@ extern void func_8012E5B0();
 extern void func_8012E654();
 extern void func_8012E6BC();
 extern void func_802408F0();
-extern void func_80240CE0();
-extern void func_80240F54();
-extern void func_8024120C();
-extern void func_80241320();
-extern void func_80241420();
-extern void func_80241580();
-extern void func_802426DC();
+extern void obj031Init();
+extern void obj032Init();
+extern void obj044Init();
+extern void obj061Init();
+extern void obj062Main();
+extern void obj065Init();
+extern void obj080Init();
 extern u32 D_80246920[];
 extern u32 D_80246958[];
 extern u32 D_80246F58[];
@@ -191,10 +191,10 @@ u32 D_802471F4[0x36] = {
     0xF300FD00, 0xFFFFFFFF, 0x00000000, 0x00000000,
     (u32)D_80000000, (u32)func_8012E584, (u32)func_802408F0, (u32)func_8012E654,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E584, (u32)func_80240CE0, (u32)func_8012E654,
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80240F54,
+    (u32)D_80000000, (u32)func_8012E584, (u32)obj031Init, (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj032Init,
     (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E5B0,
-    (u32)func_8024120C, (u32)func_8012E6BC,
+    (u32)obj062Main, (u32)func_8012E6BC,
 };
 
 u32 D_802472CC[0x3] = {
@@ -482,9 +482,9 @@ u32 D_8024732C[0x3FB] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x12340016, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_80241320, (u32)func_8012E654, 0x00000000, 0x00000000,
+    (u32)obj061Init, (u32)func_8012E654, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_80241420, (u32)func_8012E654, 0x00000000,
+    (u32)obj065Init, (u32)func_8012E654, 0x00000000,
 };
 
 u32 D_80248318[0x34] = {
@@ -499,8 +499,8 @@ u32 D_80248318[0x34] = {
     0xD7000002, 0x80008000, 0xE3000F00, 0x00000000,
     0xE3000D01, 0x00000000, 0xDF000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)func_80241580, (u32)func_8012E654, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E584, (u32)func_802426DC, (u32)func_8012E654,
+    (u32)func_8012E584, (u32)obj044Init, (u32)func_8012E654, 0x00000000,
+    (u32)D_80000000, (u32)func_8012E584, (u32)obj080Init, (u32)func_8012E654,
 };
 
 u16 D_802483E8[0xE] = {

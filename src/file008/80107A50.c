@@ -1,10 +1,10 @@
 #include "common.h"
 
 
-extern void func_80005444(s32, s32, s32, s32, s32);
-extern s32 func_80005624(s32);
-extern void func_80016DF0(void);
-extern void func_8001F204(void *, s32);
+extern void initobj(s32, s32, s32, s32, s32);
+extern s32 gobjCreate(s32);
+extern void resClearTable(void);
+extern void heapInit(void *, s32);
 extern void func_80020744(s32);
 extern u8 D_80163518[];
 extern u8 D_8038F800[];
@@ -12,10 +12,10 @@ extern u8 func_801BF1A0[];
 
 void func_80107A50(s32 arg0, s32 arg1) {
     func_80020744(1);
-    func_8001F204(func_801BF1A0, D_8038F800 - func_801BF1A0);
-    func_80016DF0();
-    func_80005444(0x64, 0x12C, 0x190, 0xC8, 0x12C);
-    func_80005624(D_80163518);
+    heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
+    resClearTable();
+    initobj(0x64, 0x12C, 0x190, 0xC8, 0x12C);
+    gobjCreate(D_80163518);
 }
 
 
@@ -69,8 +69,8 @@ void func_80107AC0(void *arg0, s32 arg1) {
 #define D_801BB610 D_801BB610__func_80107B60
 #define D_801BB812 D_801BB812__func_80107B60
 #define D_801BBBF0 D_801BBBF0__func_80107B60
-#define func_80002BE0 func_80002BE0__func_80107B60
-#define func_800035C4 func_800035C4__func_80107B60
+#define contPakProbe contPakProbe__func_80107B60
+#define contPakReadDirectory contPakReadDirectory__func_80107B60
 #define func_80017990 func_80017990__func_80107B60
 #define func_8001A804 func_8001A804__func_80107B60
 #define func_8001B204 func_8001B204__func_80107B60
@@ -104,8 +104,8 @@ extern const u8 D_801857C0[];
 extern const u8 D_801857F0[];
 extern const u8 D_801857F4[];
 extern const u8 D_801857F8[];
-extern s32 func_80002BE0(s32);
-extern void func_800035C4(s32, void *);
+extern s32 contPakProbe(s32);
+extern void contPakReadDirectory(s32, void *);
 extern void func_80017990(void *);
 extern void func_8001A804(u8, u8 *, ...);
 extern s32 func_8001B204(u8, s16, s16, void *, ...);
@@ -150,17 +150,17 @@ void func_80107B60(void *arg0, s32 arg1)
             U(D_801BBAC6) &= 15;
         }
         if (!(U(D_801BBAC8) & 15)) {
-            i = func_80002BE0(0);
+            i = contPakProbe(0);
             if (i) {
-                if (i == 2) func_80002BE0(0);
+                if (i == 2) contPakProbe(0);
                 U(D_801BBAC4) = 1;
                 U(D_801BBAC5) = 1;
             }
         }
         if (U(D_801BBAC5)) {
-            if (func_80002BE0(0) == 2) func_80002BE0(0);
+            if (contPakProbe(0) == 2) contPakProbe(0);
             U(D_801BBAC5) = 0;
-            func_800035C4(0, D_801BB610);
+            contPakReadDirectory(0, D_801BB610);
         }
         if (U(D_801BBAC4)) {
             U(D_801BBAC4) = 0;
@@ -246,8 +246,8 @@ void func_80107B60(void *arg0, s32 arg1)
 #undef D_801BB610
 #undef D_801BB812
 #undef D_801BBBF0
-#undef func_80002BE0
-#undef func_800035C4
+#undef contPakProbe
+#undef contPakReadDirectory
 #undef func_80017990
 #undef func_8001A804
 #undef func_8001B204
@@ -266,13 +266,13 @@ void func_801081F8(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_800023A8(s32 arg0);
-extern void func_800057DC(void *, s32);
+extern void joyResetRepeat(s32 arg0);
+extern void gobjReplace(void *, s32);
 extern void D_80162FC0(void);
 
 void func_80108244(s32 arg0, s32 arg1) {
-    func_800023A8(0);
-    func_800057DC(arg0, D_80162FC0);
+    joyResetRepeat(0);
+    gobjReplace(arg0, D_80162FC0);
 }
 
 

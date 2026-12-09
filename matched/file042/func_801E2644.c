@@ -13,14 +13,14 @@ typedef struct func_801E2644_Struct1 {
 } func_801E2644_Struct1;
 extern func_801E2644_Struct1 *D_8038D8D0;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 a0, s32 a1, s32 a2);
+extern s32 func_801C0DE4(s32 a0, s32 a1, f32 a2);
 extern void func_801C0EB0(s32 a0, s32 a1);
 extern u64 func_801C0F18(s32 a0, s32 a1);
 extern void func_8038D28C(s32 a0);
 s32 func_801E2644(s32 arg0, s32 arg1) {
     u64 temp_ret;
 
-    if (func_801C0DE4(3, 0, 0x40200000) != 0) {
+    if (func_801C0DE4(3, 0, 2.5f) != 0) {
         func_801C0EB0(3, 0);
         func_8038D28C(0x253);
         return 4;

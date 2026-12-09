@@ -1,12 +1,11 @@
 #include "context.h"
 
 typedef struct { s32 a, b, c; } func_801D47B8_Struct3;
-typedef struct { f32 x, y, z; } func_801D47B8_StructF;
 typedef struct { u8 pad[0x76]; u8 unk76; } func_801D47B8_StructB;
 typedef struct { u8 pad[0x5C]; func_801D47B8_StructB *p; } func_801D47B8_StructA;
 extern s32 func_801CC540();
 extern s32 func_80010550(s32, void *);
-extern s32 func_80011140(s32, void *, func_801D47B8_StructF, u32);
+extern s32 func_80011140(s32, void *, Vec3f, u32);
 extern void func_8013A28C(void *, func_801D47B8_Struct3);
 extern void func_801D4AF8(void *);
 extern u8 D_8008DA88[];
@@ -32,7 +31,7 @@ void func_801D47B8(func_801D47B8_StructA *arg0, s32 arg1) {
     }
     f = (void *)D_801DB5AC;
     if (f != 0) {
-        if (func_80011140(arg1, arg0->p, *(func_801D47B8_StructF *)f, (u32)((func_801D47B8_StructF *)f)->z) != 0) {
+        if (func_80011140(arg1, arg0->p, *(Vec3f *)f, (u32)((Vec3f *)f)->z) != 0) {
             D_801DB5AC = 0;
         }
     } else {

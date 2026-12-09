@@ -1,0 +1,25 @@
+#include "context.h"
+extern void func_800058DC();
+extern void func_8001A804(u8, u8 *, ...);
+extern s32 func_80116E80(u16);
+extern s32 func_80126930(s32);
+
+extern void func_80002364();
+extern u8 D_801CF624[];
+extern s16 D_801CFDE4;
+extern s8 D_801CFDE0;
+extern s8 D_801CFDE1;
+extern s8 D_801CFDE2;
+extern void obj168Main();
+
+void obj168Init(s32 arg0, s32 arg1) {
+    func_80126930(0);
+    D_801CFDE4 = 0;
+    D_801CFDE0 = 0;
+    D_801CFDE1 = 0;
+    D_801CFDE2 = 0;
+    func_80116E80(0x100);
+    func_80002364(0x0C000C0C, 0xA, 2, 0);
+    func_8001A804(0, D_801CF624, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
+    func_800058DC(arg0, obj168Main);
+}

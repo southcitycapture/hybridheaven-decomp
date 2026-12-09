@@ -1,17 +1,17 @@
 #include "common.h"
-typedef struct func_8014C2B0_Struct_Pair {
+typedef struct obj013Init_Struct_Pair {
     s16 unk0;
     u16 unk2;
-} func_8014C2B0_Struct_Pair;
-typedef struct func_8014C2B0_Struct_Table {
-    func_8014C2B0_Struct_Pair *unk0;
+} obj013Init_Struct_Pair;
+typedef struct obj013Init_Struct_Table {
+    obj013Init_Struct_Pair *unk0;
     u16 unk4;
     u8 pad6[0xE - 0x6];
     u16 unkE;
     u16 unk10;
     u8 pad12[2];
-} func_8014C2B0_Struct_Table;
-extern func_8014C2B0_Struct_Table D_8018294C[];
+} obj013Init_Struct_Table;
+extern obj013Init_Struct_Table D_8018294C[];
 typedef struct func_8014D2E0_Struct_Table {
     u8 pad[6];
     u16 limit;
@@ -34,7 +34,7 @@ typedef struct func_8014D2E0_Struct_G {
 #define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-typedef struct func_8014C2B0_Struct_Data {
+typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -42,11 +42,11 @@ typedef struct func_8014C2B0_Struct_Data {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8014C2B0_Struct_Data;
-typedef struct func_8014C2B0_Struct_Sub {
+} obj013Init_Struct_Data;
+typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
-    func_8014C2B0_Struct_Data *unk30;
-} func_8014C2B0_Struct_Sub;
+    obj013Init_Struct_Data *unk30;
+} obj013Init_Struct_Sub;
 typedef struct func_8014D2E0_Struct_P {
     u8 pad0[6];
     s16 unk6;
@@ -55,7 +55,7 @@ typedef struct func_8014D2E0_Struct_P {
 } func_8014D2E0_Struct_P;
 typedef struct func_8014D2E0_Struct {
     u8 pad[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
     func_8014D2E0_Struct_P *unk38;
     u8 pad3C[0x54];
@@ -85,20 +85,20 @@ typedef struct func_8014CE54_Struct {
 } func_8014CE54_Struct;
 extern s32 (*D_80182104[])(func_8014CE54_Struct *, s32);
 extern s32 func_8014F358(f32, f32);
-typedef struct func_8014C2B0_Struct_Info {
+typedef struct obj013Init_Struct_Info {
     u8 pad0[0x10];
     u32 unk10;
     u32 unk14;
     u32 unk18;
-} func_8014C2B0_Struct_Info;
-typedef struct func_8014C2B0_Struct {
+} obj013Init_Struct_Info;
+typedef struct obj013Init_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x2C - 0x28];
     s32 unk2C;
     u8 pad30[0x36 - 0x30];
     u16 unk36;
-    func_8014C2B0_Struct_Info *unk38;
+    obj013Init_Struct_Info *unk38;
     u8 pad3C[0x74 - 0x3C];
     s32 unk74;
     f32 unk78;
@@ -122,8 +122,8 @@ typedef struct func_8014C2B0_Struct {
     u8 unkA4;
     u8 unkA5;
     u8 unkA6;
-} func_8014C2B0_Struct;
-typedef struct func_8014C2B0_Struct_ObjSub {
+} obj013Init_Struct;
+typedef struct obj013Init_Struct_ObjSub {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[0x30 - 0x28];
@@ -133,14 +133,14 @@ typedef struct func_8014C2B0_Struct_ObjSub {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_8014C2B0_Struct_ObjSub;
-typedef struct func_8014C2B0_Struct_Obj {
+} obj013Init_Struct_ObjSub;
+typedef struct obj013Init_Struct_Obj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_8014C2B0_Struct_ObjSub *unk30;
-} func_8014C2B0_Struct_Obj;
-extern void (*D_80182268[])(func_8014C2B0_Struct *, func_8014C2B0_Struct_Obj **);
+    obj013Init_Struct_ObjSub *unk30;
+} obj013Init_Struct_Obj;
+extern void (*D_80182268[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
 extern void func_801C2F0C();
 extern s32 func_801C3044();
 

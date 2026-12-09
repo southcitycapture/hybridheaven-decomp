@@ -4,7 +4,9 @@ typedef struct func_80367050_StructP {
     u16 unk4;
 } func_80367050_StructP;
 typedef struct func_80367050_StructB {
-    u8 pad0[0x80];
+    u8 pad0[0x1C];
+    func_80367050_StructP unk1C;
+    u8 pad24[0x5C];
     u16 unk80;
 } func_80367050_StructB;
 typedef struct func_80367050_StructA {
@@ -37,7 +39,7 @@ void func_80367050(func_80367050_StructA *arg0, s32 arg1) {
     }
     b = arg0->unk5C;
     s->unk392 = 0;
-    p = (func_80367050_StructP *)((u8 *)b + 0x1C);
+    p = &b->unk1C;
     if (b->unk80 == 0) {
         if (p->unk0 == 0x0191009F && p->unk4 == func_80011590(1)) {
             func_8013B808(arg0, arg1, 2);

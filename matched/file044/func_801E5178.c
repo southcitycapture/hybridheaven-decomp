@@ -17,7 +17,9 @@ struct func_801E4EE0_Mid {
     struct func_801E4EE0_Leaf *unk30;
 };
 struct func_801E4EE0_Obj {
-    u8 pad0[0x1C];
+    u8 pad0[0x10];
+    u8 *unk10;
+    u8 pad14[0x8];
     struct func_801E4EE0_Mid *unk1C;
 };
 extern struct func_801E4EE0_Obj *D_8038D8D0;

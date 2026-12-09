@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void D_8038BD88(f32, f32, s32);
+extern void D_8038BD88(f32, f32, f32);
 struct func_801E5188_Struct4 {
     u8 pad0[4];
     f32 unk4;
@@ -38,13 +38,13 @@ typedef struct func_801E442C_Struct {
 extern struct func_801E442C_Struct *func_801BF6B0(s32 arg0);
 extern s32 func_801CC470(s32, s32, u16, u16, f32);
 struct func_801E1EDC_R { u8 pad[0x24]; s32 unk24; };
-extern void func_8038BD50(f32, f32, s32);
+extern void func_8038BD50(f32, f32, f32);
 extern void func_8038BE98(f32);
 s32 func_801E1EDC(s32 arg0, s32 arg1) {
     if (((struct func_801E1EDC_R *)func_801BF6B0(4))->unk24 >= 0xA) {
         func_8038BE98(33.2999992f);
-        func_8038BD50(1.89999998f, 13.8000002f, 0xC3D9B333);
-        D_8038BD88((-2.0999999f), 13.6999998f, 0xC3E86666);
+        func_8038BD50(1.89999998f, 13.8000002f, -435.4f);
+        D_8038BD88((-2.0999999f), 13.6999998f, -464.8f);
         G->unk8->unk24->unk2C->unk4 = (-4.9000001f);
         G->unk8->unk24->unk2C->unk8 = 0.0f;
         G->unk8->unk24->unk2C->unkC = (-434.799988f);

@@ -18,6 +18,8 @@ import json
 import os
 import re
 import sys
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 
 HH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 BLOB = r'^static const unsigned char (rodata_%s(?:_([0-9A-F]{8}))?)\[\] = \{([^}]+)\};\n'
@@ -235,7 +237,7 @@ def unfreeze_text(text, cfile, base, image_at, labels, block_of=lambda name: Non
     blobs = list(re.finditer(BLOB % re.escape(cfile), text, re.M))
     if not blobs:
         raise ValueError("no frozen blob")
-    char_labels = set(re.findall(r"^extern (?:const )?char (D_[0-9A-F]{8})\[\]\s*;", text, re.M))
+    char_labels = set(re.findall((r"^extern (?:const )?char (" + DATA + r")\[\]\s*;"), text, re.M))
     names, placed, ranges = set(), [], []
     if place:       # a blob may start inside a function's pool: its first piece is named by its address
         labels = dict(labels)
@@ -301,7 +303,7 @@ def unfreeze_text(text, cfile, base, image_at, labels, block_of=lambda name: Non
             raise ValueError("the identity plan did not expire (GLOBAL_ASM or another frozen piece left)")
 
     def qualify(m):
-        declared = set(re.findall(r"\bD_[0-9A-F]{8}\b", m[0]))
+        declared = set(re.findall(r"\b" + DATA + r"\b", m[0]))
         if not declared & names:
             return m[0]
         if not declared <= names:
@@ -352,7 +354,7 @@ def main(units, place=False):
     import glob
     decls = {}      # label -> {(source, type)}: every unit's declarations, for labels another unit uses
     for src in glob.glob("src/**/*.c", recursive=True):
-        for t, label, _ in re.findall(DECL % r"D_[0-9A-F]{8}", open(src).read(), re.M):
+        for t, label, _ in re.findall(DECL % (DATA), open(src).read(), re.M):
             decls.setdefault(label.split("__")[0], set()).add((src, t))
     for unit in units:
         seg, cfile = unit.split("/")

@@ -42,8 +42,8 @@ s32 func_801E2888(s32 arg0, s32 arg1) {
         P->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
         P->unk8->unk8->unk8->unk24->unk2C->unkC = (40.29999923706055f);
         P->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x185B;
-        func_8038BD50(-43.5f, 5.5f, 0x4255999A);
-        D_8038BD88(-47.0f, (7.800000190734863f), 0x4251999A);
+        func_8038BD50(-43.5f, 5.5f, 53.4f);
+        D_8038BD88(-47.0f, (7.800000190734863f), 52.4f);
         D_8038C158();
         return 0x1A;
     }

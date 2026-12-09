@@ -8,8 +8,8 @@ extern const f32 D_8024ED8C__load_func_802426E4;
 void func_802426E4(void *arg0, s32 arg1) {
     extern s32 func_80133A24();
 
-    func_801C3DC8((s32)arg0, 0x43D98000, 0x431A0000, 0x430A0000, 395.0f, 120.0f, 105.0f, 0.2f, 35.0f);
-    if (func_801C3D20(196.0f, 68.0f, 0x41880000) != 0) {
+    func_801C3DC8((s32)arg0, 435.0f, 154.0f, 138.0f, 395.0f, 120.0f, 105.0f, 0.2f, 35.0f);
+    if (func_801C3D20(196.0f, 68.0f, 17.0f) != 0) {
         if (func_80133A24(0xBE) != 0) {
             func_800058DC(arg0, &func_802427D0);
         } else {

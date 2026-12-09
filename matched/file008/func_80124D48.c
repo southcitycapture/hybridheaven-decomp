@@ -36,7 +36,7 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 7 of 458 fields 
     /* 0x3B4 */ f32 unk3B4; /* 2 uses */
     /* 0x3B8 */ u8 pad3B8[0xD9C];
 } T_D_801BBBF0;
-extern s32 func_80005624(void *);
+extern s32 gobjCreate(void *);
 extern void func_800058DC(s32, void *);
 void func_801235D0(s32 arg0, s32 arg1);
 void func_801237AC(s32 arg0, s32 arg1);
@@ -44,7 +44,7 @@ void func_80123BF0(s32 arg0, s32 arg1);
 extern void func_8014B8DC(void);
 extern s32 func_80002BAC(u8);
 extern void func_80005700(s32);
-extern void func_800057DC(s32, void *);
+extern void gobjReplace(s32, void *);
 extern void func_80123934(s32, s32);
 extern u8 D_80164E58[];
 extern u8 D_80162FC0[];
@@ -64,7 +64,7 @@ void func_80124D48(s32 arg0)
     } while (i != 4);
     if (P->unk17F == 1) {
         func_80005700(D_8008D5D4);
-        D_8008D5D4 = func_80005624(D_80164E58);
+        D_8008D5D4 = gobjCreate(D_80164E58);
         func_800058DC(arg0, func_80123BF0);
         return;
     }
@@ -84,14 +84,14 @@ void func_80124D48(s32 arg0)
     case 3:
         Q->unkA6 = 0;
         Q->unkA4 = 0;
-        func_800057DC(arg0, D_80162FC0);
+        gobjReplace(arg0, D_80162FC0);
         break;
     case 2:
         func_800058DC(arg0, func_801237AC);
         break;
     case 4:
         func_80005700(D_8008D5D4);
-        D_8008D5D4 = func_80005624(D_80164E58);
+        D_8008D5D4 = gobjCreate(D_80164E58);
         func_800058DC(arg0, func_80123BF0);
         break;
     }

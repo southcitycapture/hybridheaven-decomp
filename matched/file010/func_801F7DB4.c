@@ -49,7 +49,7 @@ void func_801F7DB4(func_801F7DB4_Struct *arg0, s32 arg1) {
         }
     }
     arg0->unk9A -= 5;
-    if (*(s16 *) ((u8 *) arg0 + 0x9A) < -0x6E) {
+    if (arg0->unk9A < -0x6E) {
         arg0->unk9A = -0x6E;
     }
     func_80147AA8(0, sp2F, sp2E, sp2D);

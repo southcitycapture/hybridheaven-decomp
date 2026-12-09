@@ -41,14 +41,12 @@ void func_801D1428(func_801D1428_Struct *arg0, func_801D1428_StructC **arg1) {
     u8 i;
     func_801D1428_StructB *v1;
     f32 f;
-    f64 k;
     f32 r;
 
     r = ((f64)(u32)arg0->unk92 + 1.0) / ((f64)(u32)arg0->unk90 + 1.0);
     temp_v0 = D_801CD500(arg0->unk7B, arg0->unk7F, r);
     i = 0;
     if (i < arg0->unk94) {
-        k = 0.8;
         do {
         v1 = arg1[i]->unk30;
         i++;
@@ -56,7 +54,7 @@ void func_801D1428(func_801D1428_Struct *arg0, func_801D1428_StructC **arg1) {
         v1->unk49 = arg0->unk7D;
         v1->unk4A = arg0->unk7E;
         v1->unk4B = temp_v0;
-        v1->unk20 = (f32)((f64)v1->unk20 * k);
+        v1->unk20 = (f32)((f64)v1->unk20 * 0.8);
         f = v1->unk20;
         v1->unk1C = f;
         v1->unk18 = f;

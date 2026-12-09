@@ -2,12 +2,12 @@
 
 extern void **D_8038D8D0;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 a0, s32 a1, u32 a2);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern void func_801C0EB0(s32 a0, s32 a1);
 extern u64 func_801C0F18(s32 a0, s32 a1);
 extern void func_8038D28C(s32 a0);
 s32 func_801E3A90(s32 arg0, s32 arg1) {
-    if (func_801C0DE4(3, 1, 0x41108888) != 0) {
+    if (func_801C0DE4(3, 1, 9.033333f) != 0) {
         func_801C0EB0(3, 1);
         func_8038D28C(0x243);
         return 4;

@@ -1,7 +1,8 @@
 #include "common.h"
 
 typedef struct func_8024A4FC_Inner {
-    u8 pad[0x8];
+    u8 pad[0x4];
+    f32 unk4;
     f32 unk8;
 } func_8024A4FC_Inner;
 typedef struct func_8024A4FC_Outer {
@@ -18,7 +19,7 @@ extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern void func_80249FF4();
 void func_80249EF8(void *arg0, s32 arg1) {
-    if ((-610.0f) <= *(f32 *)(*(u8 **)((u8 *)D_801BBCD0 + 0x2C) + 4)) {
+    if ((-610.0f) <= D_801BBCD0->unk2C->unk4) {
         func_8011AAF4(D_8025CB70, 0x25F, arg0, 0, 1, 0.0f, (-539.0f), -197.0f, -40.0f, 0.0f, (-610.0f), -179.0f, -5.0f, 0.0f, 55.0f, -1, -1);
         func_801C3B2C(2);
         func_801C3B10(1);

@@ -35,14 +35,24 @@ typedef struct {
 
 extern func_80248FBC_Ent D_80249DA0[];
 
-void func_80248FBC(s32 arg0, s32 arg1) {
-    void *sp2C;
+typedef struct func_80248FBC_Sp2C {
+    u8 pad0[0x1C];
+    func_80248FBC_StructA3 unk1C;
+} func_80248FBC_Sp2C;
+
+typedef struct func_80248FBC_Arg0 {
+    u8 pad0[0x5C];
+    void *unk5C;
+} func_80248FBC_Arg0;
+
+void func_80248FBC(func_80248FBC_Arg0 *arg0, s32 arg1) {
+    func_80248FBC_Sp2C *sp2C;
     func_80248FBC_StructA3 *a3;
     s32 done;
 
-    sp2C = *(void **)((u8 *)arg0 + 0x5C);
+    sp2C = arg0->unk5C;
     if (D_8024F518 < 8) {
-        a3 = (func_80248FBC_StructA3 *)((u8 *)sp2C + 0x1C);
+        a3 = &sp2C->unk1C;
         if (D_8024F518 >= 5) {
             if (a3->unk6 & 1) {
                 a3->unk6 &= 0xFFFE;

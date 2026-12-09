@@ -34,7 +34,7 @@ void func_801498CC(func_80148270_Struct *arg0, func_80148074_Struct **arg1) {
         extern s32 func_8001B204();
         func_8001B204(1, 0x7D0, 0xD0, D_8018FB00, 1);
     }
-    *((u8 *)arg0 + 0x94) = 1;
+    arg0->unk94 = 1;
     func_80148074((u8 *)arg0);
     func_800058DC(arg0, func_80149CC0);
 }

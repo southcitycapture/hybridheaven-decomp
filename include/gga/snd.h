@@ -4,10 +4,10 @@
 /* Konami's sound driver (KCE Osaka), shared by Hybrid Heaven and Goemon's Great Adventure.
  * Types from the Goemon's Great Adventure decomp, CC0-1.0,
  * https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp (include/snd.h); the layout is
- * confirmed by matched HH code (main/func_80023174 = GGA trkUpdate and the sndtrack/sndcmd functions).
- * Only types are given here: HH still names its globals by address (queue/gga_names.tsv maps them),
- * e.g. gSndCurTrack = D_800CBDA4 (SndTrack *), gSndCurTrackIndex = D_800CBAB4 (u8),
- * gSndTicks = D_800CBAB2 (u16), gSndParamStepTable = D_80047FD0 (s16[3]). */
+ * confirmed by matched HH code (trkUpdate, main 0x80023174, and the sndtrack/sndcmd functions).
+ * Only types are given here: most HH globals are still named by address (queue/gga_names.tsv maps them),
+ * e.g. gSndCurTrack = D_800CBDA4 (SndTrack *), gSndParamStepTable = D_80047FD0 (s16[3]); gSndCurTrackIndex (u8)
+ * and gSndTicks (u16) carry their names (symbol_names.tsv). */
 
 #include "common.h"
 

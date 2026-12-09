@@ -81,7 +81,7 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
     }
     D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk44 = v;
     D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk38 = 25.0f + v;
-    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk28 = (2.0f - 1.0f) * v + 50.0f;
+    D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk28 = (51.0f - 50.0f) * v + 50.0f;
     {
         extern void func_800058DC();
         func_800058DC(arg0, func_801C8568);

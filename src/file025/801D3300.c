@@ -149,9 +149,9 @@ void func_801D367C(s32 arg0) {
 #define func_80006214 func_80006214__func_801D3688
 
 extern s32 func_80006214(void *);
-void func_801C3370(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_801C3370(s32 arg0, s32 arg1, f32 arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 
-void func_801D3688(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
+void func_801D3688(s32 arg0, s32 arg1, f32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
     if (arg0 != 0) {
         func_80006214(D_801E14A0);
         func_801C3370(D_801E14A0, arg1, arg2, arg3, (s32) arg4, 0, arg5, arg6);
@@ -265,7 +265,7 @@ const u8 D_801DD4D0[0x48] =
 #define D_801DB394 D_801DB394__func_801D38B4
 #define D_801E14A0 D_801E14A0__func_801D38B4
 #define D_801E14D8 D_801E14D8__func_801D38B4
-#define func_80029EE8 func_80029EE8__func_801D38B4
+#define guMtxL2F guMtxL2F__func_801D38B4
 #define func_801D3788_StructList func_801D3788_StructList__func_801D38B4
 #define func_801D3788_StructObject func_801D3788_StructObject__func_801D38B4
 #define func_801D3788_StructRoot func_801D3788_StructRoot__func_801D38B4
@@ -337,7 +337,7 @@ typedef struct func_801D38B4_StructObject {
 
 extern s32 D_801DB394[];
 extern f32 D_801E14D8[][3];
-extern void func_80029EE8(void *, void *);
+extern void guMtxL2F(void *, void *);
 struct func_801D4148_Struct;
 extern void func_801D4148(f32 *, f32 *, f32 *, u16 *, u16 *, u16 *, f32 *, f32 *, f32 *, struct func_801D4148_Struct *);
 
@@ -401,7 +401,7 @@ s32 func_801D38B4(void) {
             if (OBJS[*p] != NULL) {
                 if (OBJS[*p]->matrix != NULL) {
                     pos = D_801E14D8[i];
-                    func_80029EE8(matrix, OBJS[*p]->matrix);
+                    guMtxL2F(matrix, OBJS[*p]->matrix);
                     OBJS[*p]->state->flags &= 0xFFFF;
                     D_801E14D8[i][0] = OBJS[*p]->state->x = matrix[3][0];
                     D_801E14D8[i][1] = OBJS[*p]->state->y = matrix[3][1];
@@ -472,7 +472,7 @@ s32 func_801D38B4(void) {
 #undef D_801DB394
 #undef D_801E14A0
 #undef D_801E14D8
-#undef func_80029EE8
+#undef guMtxL2F
 #undef func_801D3788_StructList
 #undef func_801D3788_StructObject
 #undef func_801D3788_StructRoot

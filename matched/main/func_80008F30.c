@@ -32,7 +32,7 @@ void func_80008F30(func_80008F30_StructArg *arg0) {
     D_8008D5BC = p + 1;
     p->w0 = 0xE7000000;
     p->w1 = 0;
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         GFX2(D_8008D5BC++, 0xDC080008, &D_800433C0);
     } else {
         GFX2(D_8008D5BC++, 0xDC080008, &D_800433A0);

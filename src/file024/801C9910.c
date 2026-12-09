@@ -59,22 +59,22 @@ void func_801C9910(struct func_801C9910_Struct *arg0, f32 arg1) {
 const u8 D_801CF3F4[0x28] =
     "px py sx sy sf wr wg wb wa fr fg fb fa\000";
 
-#define func_801C9AB4 func_801C9AB4__func_801C9A24
+#define obj172Main obj172Main__obj172Init
 void func_800058DC(void *arg0, void *arg1);
 void func_8001A804();
 
 extern s32 func_80116E80(u16);
 extern const u8 D_801CF3F4[];
-extern void func_801C9AB4();
+extern void obj172Main();
 
-void func_801C9A24(s32 arg0, s32 arg1) {
+void obj172Init(s32 arg0, s32 arg1) {
     func_80116E80(0x100);
     func_8001A804(5, D_801CF3F4, 8, 8, 0x130, 0xE0, 4, 0, 0, 0, 1, 0, 0, 0, 1);
-    func_800058DC((void *) arg0, (void *) func_801C9AB4);
+    func_800058DC((void *) arg0, (void *) obj172Main);
 }
-#undef func_801C9AB4
+#undef obj172Main
 
-#define func_801C9C44 func_801C9C44__func_801C9AB4
+#define func_801C9C44 func_801C9C44__obj172Main
 extern f32 D_801CFDD0;
 void func_801C9C44(s32 arg0, s32 arg1);
 
@@ -82,18 +82,18 @@ extern s32 func_80006214();
 extern void func_80145348(void *, s32, s32);
 extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
-struct func_801C9AB4_StructChild {
+struct obj172Main_StructChild {
     u8 pad[0xB];
     u8 unkB;
 };
-struct func_801C9AB4_Struct {
+struct obj172Main_Struct {
     u8 pad[0x28];
     s16 unk28;
     u8 pad2[6];
-    struct func_801C9AB4_StructChild *unk30;
+    struct obj172Main_StructChild *unk30;
 };
 
-void func_801C9AB4(void *arg0, struct func_801C9AB4_Struct **arg1)
+void obj172Main(void *arg0, struct obj172Main_Struct **arg1)
 {
   u8 sp53[8];
   u8 i;
@@ -249,18 +249,18 @@ typedef struct func_801C9DF8_Struct {
     u16 unk3C;
 } func_801C9DF8_Struct;
 
-#define func_801C9AB4_Struct func_801C9AB4_Struct__func_801C9DF8
-#define func_801C9AB4_StructChild func_801C9AB4_StructChild__func_801C9DF8
+#define obj172Main_Struct obj172Main_Struct__func_801C9DF8
+#define obj172Main_StructChild obj172Main_StructChild__func_801C9DF8
 #define func_801C9DF8_Struct func_801C9DF8_Struct__func_801C9DF8
-struct func_801C9AB4_StructChild {
+struct obj172Main_StructChild {
     u8 pad[0xB];
     u8 unkB;
 };
-struct func_801C9AB4_Struct {
+struct obj172Main_Struct {
     u8 pad[0x28];
     s16 unk28;
     u8 pad2[6];
-    struct func_801C9AB4_StructChild *unk30;
+    struct obj172Main_StructChild *unk30;
 };
 
 typedef struct func_801C9DF8_Struct {
@@ -268,7 +268,7 @@ typedef struct func_801C9DF8_Struct {
     u16 unk3C;
 } func_801C9DF8_Struct;
 
-void func_801C9DF8(func_801C9DF8_Struct *arg0, struct func_801C9AB4_Struct **arg1) {
+void func_801C9DF8(func_801C9DF8_Struct *arg0, struct obj172Main_Struct **arg1) {
     s16 v;
     s32 i;
 
@@ -288,8 +288,8 @@ void func_801C9DF8(func_801C9DF8_Struct *arg0, struct func_801C9AB4_Struct **arg
     }
     arg0->unk3C = arg0->unk3C - 1;
 }
-#undef func_801C9AB4_Struct
-#undef func_801C9AB4_StructChild
+#undef obj172Main_Struct
+#undef obj172Main_StructChild
 #undef func_801C9DF8_Struct
 
 /* Readonly diagnostics, formerly frozen rodata_801C9910_801CF444. */

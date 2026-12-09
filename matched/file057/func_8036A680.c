@@ -29,12 +29,7 @@ extern s32 func_80010550();
 extern f32 func_8002FC20(f32);
 extern void func_8013A28C(void *, struct AnimT);
 extern func_8036D30C_Anim func_802256E4(s32, s32);
-struct func_8036A5AC_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-struct func_8036A5AC_Vec func_8036A134(s32 arg1, f32 arg2, f32 arg3);
+Vec3f func_8036A134(s32 arg1, f32 arg2, f32 arg3);
 extern s32 func_8036A4AC(s32, void *, f32, f32, f32);
 struct func_8036A5AC_Q {
     u8 pad0[0x4];
@@ -54,7 +49,7 @@ s32 func_8036A680(func_8036A680_Arg *arg0, struct func_8036A5AC_P **arg1, f32 ar
     s32 sp7C;
     u8 *sp78;
     s32 ret;
-    struct func_8036A5AC_Vec sp68;
+    Vec3f sp68;
     f32 dx, dz;
     f32 d;
     u8 sp5B;

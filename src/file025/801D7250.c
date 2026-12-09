@@ -146,9 +146,9 @@ void func_801D7598(s32 arg0) {
 }
 
 
-void func_801C3370(s32 arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void func_801C3370(s32 arg0, s32 arg1, f32 arg2, u8 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 
-void func_801D75A4(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
+void func_801D75A4(s32 arg0, s32 arg1, f32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
     if (arg0 != 0) {
         func_80006214(D_801E17B0);
         func_801C3370(D_801E17B0, arg1, arg2, arg3, (s32) arg4, 0, arg5, arg6);
@@ -245,7 +245,7 @@ const struct { s32 duration; f32 value; } D_801DD5F0[10] = {
 #define D_801DBAF4 D_801DBAF4__func_801D7798
 #define D_801DBB54 D_801DBB54__func_801D7798
 #define D_801DD5F0 D_801DD5F0__func_801D7798
-#define func_80029EE8 func_80029EE8__func_801D7798
+#define guMtxL2F guMtxL2F__func_801D7798
 #define func_801D766C_StructList func_801D766C_StructList__func_801D7798
 #define func_801D83DC func_801D83DC__func_801D7798
 #define func_801D83DC_Struct func_801D83DC_Struct__func_801D7798
@@ -260,7 +260,6 @@ struct func_801D83DC_Struct {
 };
 
 
-typedef struct func_801D7798_StructVec { f32 x, y, z; } func_801D7798_StructVec;
 typedef struct func_801D7798_StructState {
     s32 unk0;
     f32 x, y, z;
@@ -288,7 +287,7 @@ typedef struct func_801D7798_StructMatrix { f32 m[4][4]; } func_801D7798_StructM
 extern s32 D_801DBAF4[24];
 extern s32 D_801DBB54;
 extern func_801D7798_StructStep D_801DD5F0[];
-extern void func_80029EE8(void *, void *);
+extern void guMtxL2F(void *, void *);
 struct func_801D83DC_Struct;
 void func_801D83DC(f32 *arg0, f32 *arg1, f32 *arg2, u16 *arg3, u16 *arg4, u16 *arg5, f32 *arg6, f32 *arg7, f32 *arg8, struct func_801D83DC_Struct *arg9);
 
@@ -312,15 +311,15 @@ s32 func_801D7798(void)
     func_801D7798_StructObject *obj;
     s32 *base;
     f32 t;
-    func_801D7798_StructVec *pos;
-    func_801D7798_StructVec *end;
+    Vec3f *pos;
+    Vec3f *end;
     func_801D766C_StructList *list0;
     s32 *entries0;
-    static func_801D7798_StructVec D_801E17E8[24];
-    static func_801D7798_StructVec D_801E1908[24];
+    static Vec3f D_801E17E8[24];
+    static Vec3f D_801E1908[24];
     static u32 D_801E1A28[24];
     static s32 sT;
-    static func_801D7798_StructVec D_801E1A90[24];
+    static Vec3f D_801E1A90[24];
 
     switch (D_801DBAF0) {
     case 0:
@@ -356,7 +355,7 @@ s32 func_801D7798(void)
             obj = OBJS[D_801DBAF4[i1]];
             entries = (s32 *)&D_801E1A28[i1];
             if (obj != NULL && obj->matrix != NULL) {
-            func_80029EE8(&matrix, obj->matrix);
+            guMtxL2F(&matrix, obj->matrix);
             obj = OBJS[D_801DBAF4[i1]];
             (*entries) = obj->state->flags;
             obj->state->flags &= 0xFFFF;
@@ -371,7 +370,7 @@ s32 func_801D7798(void)
             OBJS[D_801DBAF4[i1]]->state->rx = rx;
             OBJS[D_801DBAF4[i1]]->state->ry = ry;
             OBJS[D_801DBAF4[i1]]->state->rz = rz;
-            D_801E1A90[i1] = *(func_801D7798_StructVec *)D_801E17D8;
+            D_801E1A90[i1] = *(Vec3f *)D_801E17D8;
             OBJS[D_801DBAF4[i1]]->state->sx = 0.0f;
             OBJS[D_801DBAF4[i1]]->state->sy = 0.0f;
             OBJS[D_801DBAF4[i1]]->state->sz = 0.0f;
@@ -477,7 +476,7 @@ s32 func_801D7798(void)
 #undef D_801DBAF4
 #undef D_801DBB54
 #undef D_801DD5F0
-#undef func_80029EE8
+#undef guMtxL2F
 #undef func_801D766C_StructList
 #undef func_801D83DC
 #undef func_801D83DC_Struct

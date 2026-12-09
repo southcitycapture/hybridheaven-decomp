@@ -4,8 +4,13 @@ extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern u8 D_801BBBF0[];
 extern void func_801DAC84();
 
-void func_801DAC30(void *arg0, s32 arg1) {
-    *(s8 *)((u8 *)arg0 + 0x35) = *(u16 *)(D_801BBBF0 + 0x104);
+typedef struct func_801DAC30_Arg0 {
+    u8 pad0[0x35];
+    s8 unk35;
+} func_801DAC30_Arg0;
+
+void func_801DAC30(func_801DAC30_Arg0 *arg0, s32 arg1) {
+    arg0->unk35 = *(u16 *)(D_801BBBF0 + 0x104);
     *(u16 *)(D_801BBBF0 + 0x104) = *(u16 *)(D_801BBBF0 + 0x104) + 1;
     func_8013B570(arg0, 0x29, 0, 0, func_801DAC84);
 }

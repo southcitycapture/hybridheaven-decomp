@@ -105,9 +105,6 @@ typedef struct func_801BF1C0_Struct {
     u16 unkEF0;
 } func_801BF1C0_Struct;
 
-typedef struct func_801BF1C0_Way {
-    f32 x, y, z;
-} func_801BF1C0_Way;
 
 typedef struct func_801BF1C0_Spl {
     f32 ex, ey, ez;
@@ -129,7 +126,7 @@ s32 func_80126944(void);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern func_801BF1C0_Struct D_801BBBF0[];
 extern func_801BF1C0_StructObj *D_801BBCD8;
-extern func_801BF1C0_Way D_801E0974[];
+extern Vec3f D_801E0974[];
 extern func_801BF1C0_SplH D_801E09B0[];
 extern func_801BF1C0_Spl D_801E09E0[];
 extern char D_801E2170[];
@@ -242,7 +239,6 @@ extern u8 D_8021AFC8;
 #define func_801BF1C0_Struct func_801BF1C0_Struct__func_801BF1C0_a34c3a16
 #define func_801BF1C0_Struct2C func_801BF1C0_Struct2C__func_801BF1C0_a34c3a16
 #define func_801BF1C0_StructObj func_801BF1C0_StructObj__func_801BF1C0_a34c3a16
-#define func_801BF1C0_Way func_801BF1C0_Way__func_801BF1C0_a34c3a16
 #define func_801C5A1C func_801C5A1C__func_801BF1C0_a34c3a16
 
 void func_801BF1A0(s32 arg0);
@@ -294,9 +290,6 @@ typedef struct func_801BF1C0_Struct {
     u16 unkEF0;
 } func_801BF1C0_Struct;
 
-typedef struct func_801BF1C0_Way {
-    f32 x, y, z;
-} func_801BF1C0_Way;
 
 typedef struct func_801BF1C0_Spl {
     f32 ex, ey, ez;
@@ -318,7 +311,7 @@ s32 func_80126944(void);
 s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern func_801BF1C0_Struct D_801BBBF0[];
 extern func_801BF1C0_StructObj *D_801BBCD8;
-extern func_801BF1C0_Way D_801E0974[];
+extern Vec3f D_801E0974[];
 extern func_801BF1C0_SplH D_801E09B0[];
 extern func_801BF1C0_Spl D_801E09E0[];
 extern char D_801E2170[];
@@ -847,7 +840,6 @@ void func_801BF1C0(void *arg0, s32 arg1) {
 #undef func_801BF1C0_Struct
 #undef func_801BF1C0_Struct2C
 #undef func_801BF1C0_StructObj
-#undef func_801BF1C0_Way
 #undef func_801C5A1C
 #define B_801E4012 B_801E4012__func_801BF1C0
 #define CM (D_801BBBF0->unkE8->unk2C)

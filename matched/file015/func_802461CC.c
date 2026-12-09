@@ -5,15 +5,12 @@ extern void func_80020718(s32);
 extern void func_80133980(s32);
 
 
-typedef struct func_802461CC_StructVec {
-    f32 x, y, z;
-} func_802461CC_StructVec;
 typedef struct func_802461CC_StructObj {
     u8 pad[0x22];
     u8 flag;
     u8 pad23[9];
-    func_802461CC_StructVec *p2C;
-    func_802461CC_StructVec *p30;
+    Vec3f *p2C;
+    Vec3f *p30;
 } func_802461CC_StructObj;
 typedef struct func_802461CC_StructGlobal {
     u8 pad[0x24];
@@ -38,8 +35,8 @@ void func_802461CC(func_802461CC_StructState *arg0, func_802461CC_StructObj **ar
     s32 count;
     f32 velocity;
     f64 displacement;
-    func_802461CC_StructVec *p;
-    func_802461CC_StructVec *q;
+    Vec3f *p;
+    Vec3f *q;
 
     count = arg0->count++;
     func_801C4058(arg0, 0.0f, 0.0f, 11);

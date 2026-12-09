@@ -31,7 +31,6 @@ void func_801C95AC(s32 arg0, func_801C95AC_Struct *arg1)
   f32 k;
   f32 k2;
   func_801C95AC_Obj **new_var2;
-  int new_var;
   func_80006214(arg0);
   if (D_801DA648 != 0)
   {
@@ -52,8 +51,7 @@ void func_801C95AC(s32 arg0, func_801C95AC_Struct *arg1)
   k = 90.0f;
   k2 = 2048.0f;
   arg1->o[0]->unk30->unk10 = (s16) ((s32) ((d[0xC / 4] * k2) / k));
-  new_var = 0;
-  arg1->o[new_var]->unk30->unk12 = (s16) ((s32) ((d[0x10 / 4] * k2) / k));
+  arg1->o[0]->unk30->unk12 = (s16) ((s32) ((d[0x10 / 4] * k2) / k));
   arg1->o[0]->unk30->unk14 = (s16) ((s32) ((d[0x14 / 4] * k2) / k));
   arg1->o[0]->unk30->unk18 = d[0];
   arg1->o[0]->unk30->unk1C = d[1];

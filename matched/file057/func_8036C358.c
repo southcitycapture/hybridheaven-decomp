@@ -42,7 +42,6 @@ extern u8 D_8038CC61;
 f32 func_8001EAD0(s16);
 f32 func_8001EB64(s16);
 
-typedef struct func_8036C358_Vec { f32 x, y, z; } func_8036C358_Vec;
 struct func_8036C358_S {
     u8 pad0[0x30];
     u32 : 11;
@@ -61,7 +60,7 @@ struct func_8036C358_U { u8 pad[0x24]; struct func_8036C358_H *unk24; };
 struct func_8036C358_G { u8 pad0[0xDC]; struct func_8036C358_U *unkDC; u8 pad1[0xEC - 0xE0]; struct func_8036C358_U *unkEC; };
 #define func_8036C358_G (*(struct func_8036C358_G *)&D_801BBBF0)
 
-func_8036C358_Vec func_8036C358(s32 a1, s32 a2) {
+Vec3f func_8036C358(s32 a1, s32 a2) {
     struct func_8036C358_U *other;
     struct func_8036C358_P *sp70;
     struct func_8036C358_Q *sp6C;
@@ -69,7 +68,7 @@ func_8036C358_Vec func_8036C358(s32 a1, s32 a2) {
     struct func_8036C2F8_Struct *sp64;
     struct func_8036C358_S *sp60;
     struct func_8036C358_S *sp5C;
-    func_8036C358_Vec v;
+    Vec3f v;
     s32 flags;
     s32 hit;
     f32 xoff, zoff, reach;

@@ -24,7 +24,7 @@ struct func_8000A780_Dst {
 
 typedef struct func_8000A06C_StructGfx { u32 unk0; u32 unk4; } func_8000A06C_StructGfx;
 extern func_8000A06C_StructGfx *D_8008D5BC;
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 #define CMD(a,b) { func_8000A06C_StructGfx *_g = D_8008D5BC++; _g->unk0 = (a); _g->unk4 = (b); }
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -52,7 +52,7 @@ void func_8000A06C(struct func_8000A780_Dst *arg0) {
     s32 texT;
 
     CMD(0xE7000000, 0);
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         CMD(0xED000000, 0x9FC77C);
     } else {
         CMD(0xED000000, 0x4FC3BC);

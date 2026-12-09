@@ -3,7 +3,7 @@
 extern f32 D_801E69B0;
 extern void *D_8038D8D0;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 arg0, s32 arg1, s32 arg2);
+extern s32 func_801C0DE4(s32 arg0, s32 arg1, f32 arg2);
 extern void func_801C0EB0(s32 arg0, s32 arg1);
 extern u64 func_801C0F18(s32 arg0, s32 arg1);
 struct func_801E3944_Struct1 {
@@ -21,7 +21,7 @@ struct func_801E3944_Struct3 {
 s32 func_801E3944(s32 arg0, s32 arg1) {
     f64 temp_f0;
 
-    if (func_801C0DE4(3, 2, 0x41200000) != 0) {
+    if (func_801C0DE4(3, 2, 10.0f) != 0) {
         func_801C0EB0(3, 2);
         return 3;
     }

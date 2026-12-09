@@ -8,7 +8,7 @@ extern f32 func_8001EB64(s16);
 extern void func_80014B88(void *, s16, s16, s16);
 #define func_80014E14 func_80014E14__decl
 extern void func_80014E14(void *, void *, s32, s32, f32);
-extern void func_80029D30(void *, s32);
+extern void guMtxF2L(void *, s32);
 
 
 f32 func_800146A0(f32 arg0) {
@@ -19,10 +19,8 @@ f32 func_800146A0(f32 arg0) {
     f64 b;
     f64 i;
     f64 r;
-    f64 k;
 
     r = 0.0;
-    k = 2.0;
     x = (f64) arg0;
     if (x < 0.0) {
         a = -x;
@@ -35,7 +33,7 @@ f32 func_800146A0(f32 arg0) {
         b = 1.0 / x;
     }
     for (i = 19.0; i >= 1.0; i -= 1.0) {
-        t2 = 1.0 + r + (k * i);
+        t2 = 1.0 + r + 2 * i;
         t0 = i * b * i;
         r = (t0 * b) / t2;
     }
@@ -158,7 +156,7 @@ void func_80014B2C(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s16 arg4, s16 arg5, s
     s32 sp28[16];
 
     func_80014990(sp28, arg1, arg2, arg3, arg4, arg5, arg6);
-    func_80029D30(sp28, arg0);
+    guMtxF2L(sp28, arg0);
 }
 
 
@@ -308,7 +306,7 @@ void func_80015088(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, f
     sp20.f30 = arg7;
     sp20.f34 = arg8;
     sp20.f38 = arg9;
-    func_80029D30(&sp20, arg0);
+    guMtxF2L(&sp20, arg0);
 }
 
 
@@ -343,7 +341,7 @@ void func_80015110(s32 arg0, struct func_80015110_Struct *arg1) {
     sp28.unk30 = arg1->unk4;
     sp28.unk34 = arg1->unk8;
     sp28.unk38 = arg1->unkC;
-    func_80029D30(&sp28, arg0);
+    guMtxF2L(&sp28, arg0);
 }
 
 #undef func_8001518C

@@ -9,14 +9,14 @@ typedef struct func_801262D4_Struct {
 } func_801262D4_Struct;
 extern s32 func_80005204(u16);
 extern void func_80126198(s32, u16, ...);
-extern func_801262D4_Struct *D_80175490[];
+extern func_801262D4_Struct *gRoomTable[];
 
 void func_801262D4(u16 arg0, u16 arg1) {
     func_801262D4_Struct *temp_v0;
     s32 base;
     s32 offset;
 
-    temp_v0 = D_80175490[arg0];
+    temp_v0 = gRoomTable[arg0];
     if (temp_v0 != NULL) {
         if (temp_v0->unk0 != 0) {
             func_80126198(temp_v0->unk0, arg1);

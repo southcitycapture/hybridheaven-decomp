@@ -16,7 +16,7 @@ struct func_8024DEC4_Arg1 {
 };
 
 extern void func_8024F0B0();
-extern void func_801C4058(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void func_801C4058(void *arg0, f32 arg1, f32 arg2, s32 arg3);
 extern void func_80133980(s32 arg0);
 extern void func_800058DC(void *arg0, void *arg1);
 extern s32 func_801516CC(s32 arg0);
@@ -29,7 +29,7 @@ void func_8024DEC4(struct func_8024DEC4_Struct *arg0, struct func_8024DEC4_Arg1 
     s32 var_s0;
 
     func_8024F0B0();
-    func_801C4058(arg0, 0x3ECCCCCD, 0x3DCCCCCD, -0x16);
+    func_801C4058(arg0, 0.4f, 0.1f, -0x16);
     if (arg0->unk3C++ >= 0x5A) {
         func_80133980(0x132);
         arg0->unk3C = 0;

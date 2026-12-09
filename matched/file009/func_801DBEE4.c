@@ -8,10 +8,9 @@ typedef struct func_801DB868_StructGlobal {
 extern func_801DB868_StructGlobal D_801BBBF0;
 
 
-typedef struct func_801DBEE4_StructVec { f32 x, y, z; } func_801DBEE4_StructVec;
 typedef struct func_801DBEE4_StructObj {
     u8 pad[0xA4];
-    func_801DBEE4_StructVec pos;
+    Vec3f pos;
     f32 b0, b4, b8, bc, c0, c4;
 } func_801DBEE4_StructObj;
 typedef struct func_801DBEE4_StructArg {
@@ -38,12 +37,12 @@ extern f64 D_801E3D18;
 s32 func_801DBEE4(func_801DBEE4_StructArg *arg0, func_801DBEE4_StructElem **arg1) {
     s32 i;
     u8 hit;
-    func_801DBEE4_StructVec pos;
+    Vec3f pos;
     s32 test;
     func_801DBEE4_StructObj *obj;
     func_801DBEE4_StructModel *model;
-    func_801DBEE4_StructVec best;
-    func_801DBEE4_StructVec delta;
+    Vec3f best;
+    Vec3f delta;
     f32 maxdist;
     f32 dist;
     f32 cosine;

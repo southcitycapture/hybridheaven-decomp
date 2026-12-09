@@ -572,11 +572,11 @@ void func_8037B23C(struct func_8037AED8_Obj *arg0, s32 arg1)
 extern void func_8037B23C();
 
 void func_8037B530(struct func_8037EB58_Struct *arg0, s32 arg1) {
-    if ((*(s16 *) ((u8 *) arg0 + 0xB0))-- == 0) {
+    if ((arg0->unkB0)-- == 0) {
         func_800058DC(arg0, func_8037B23C);
         return;
     }
-    (*(u8 **) (D_8008DA88 + 0x30))[0xB] = (s8) ((s32) (*(s16 *) ((u8 *) arg0 + 0xB0) * 0xFF) / 20);
+    (*(u8 **) (D_8008DA88 + 0x30))[0xB] = (s8) ((s32) (arg0->unkB0 * 0xFF) / 20);
 }
 #undef func_8037B23C
 
@@ -2580,13 +2580,17 @@ extern s32 func_8037E438(void *, s32, s32, u8, s32, s8 *, s32);
 
 extern void func_8037E7E4();
 
-void func_8037E780(void *arg0, s32 arg1) {
+typedef struct func_8037E780_Arg0 {
+    u8 pad0[0xB0];
+    s16 unkB0;
+} func_8037E780_Arg0;
+void func_8037E780(func_8037E780_Arg0 *arg0, s32 arg1) {
     s8 sp2F;
 
     sp2F = 0;
     func_8037E438(arg0, 0x32, 0x50, ((u8 *)arg0)[0xA8], 8, &sp2F, 0);
     func_80006214(arg0);
-    *(s16 *)((u8 *)arg0 + 0xB0) = 0;
+    arg0->unkB0 = 0;
     func_800058DC(arg0, func_8037E7E4);
 }
 #undef func_8037E7E4

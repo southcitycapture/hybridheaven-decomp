@@ -9,11 +9,11 @@ typedef struct func_801237AC_Struct {
 } func_801237AC_Struct;
 
 extern s32 func_80004484();
-extern void func_80005444(s32, s32, s32, s32, s32);
-extern s32 func_80005624(void *);
-extern void func_80016DF0(void);
+extern void initobj(s32, s32, s32, s32, s32);
+extern s32 gobjCreate(void *);
+extern void resClearTable(void);
 extern s32 func_80016E40(s32);
-extern void func_8001F204(void *, s32);
+extern void heapInit(void *, s32);
 extern struct func_801237AC_Struct D_800892B0;
 extern s32 D_8008D5D4;
 extern u8 D_80164E44[];
@@ -24,15 +24,15 @@ extern u8 func_801BF1A0[];
 
 void func_801237AC(s32 arg0, s32 arg1) {
     D_801BBD6E = 1;
-    func_80016DF0();
+    resClearTable();
     D_801BBC10 = 0;
-    func_8001F204(func_801BF1A0, D_8038F800 - func_801BF1A0);
-    func_80005444(0x64, 0xC8, 0x190, 0xC8, 0x64);
+    heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
+    initobj(0x64, 0xC8, 0x190, 0xC8, 0x64);
     func_80016E40(0x4000);
     func_80004484(0x63);
     D_800892B0.unk92 = 0;
     D_800892B0.unk94 = 0;
     D_800892B0.unk96 = 0;
     D_800892B0.unk98 = 0;
-    D_8008D5D4 = func_80005624(D_80164E44);
+    D_8008D5D4 = gobjCreate(D_80164E44);
 }

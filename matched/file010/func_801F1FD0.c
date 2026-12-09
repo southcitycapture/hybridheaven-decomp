@@ -31,19 +31,19 @@ extern s8 D_8021AFD0;
 typedef struct {
     u8 pad0[8];
     f32 unk8;
-} func_801F1D74_StructF;
+} obj012Main_StructF;
 typedef struct {
     u8 pad0[0x2C];
-    func_801F1D74_StructF *unk2C;
-} func_801F1D74_StructE0;
+    obj012Main_StructF *unk2C;
+} obj012Main_StructE0;
 typedef struct {
     u8 pad0[0x24];
     void *unk24;
     u8 unk28;
     u8 pad29[0xB7];
-    func_801F1D74_StructE0 *unkE0;
-} func_801F1D74_StructG;
-#define GG ((func_801F1D74_StructG *)&D_801BBBF0)
+    obj012Main_StructE0 *unkE0;
+} obj012Main_StructG;
+#define GG ((obj012Main_StructG *)&D_801BBBF0)
 extern void func_800058DC(void *, void *);
 void func_801F28C4(s32 arg0, s32 arg1);
 void func_801F38B8(f32 arg0);
@@ -65,7 +65,6 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
     func_801F1FD0_StructNode *m;
     func_801F1FD0_StructNode *n;
     f64 y;
-    f64 half;
     f32 spd;
     f32 cur;
     f32 increment;
@@ -102,8 +101,7 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
             if (spd / 100.0f < cur) {
                 decrement = spd / 1000.0f;
                 arg0->unkA0 = cur - decrement;
-                half = 0.5;
-                n = arg0->unk24->unk30; y = (f32)(s16)(s->unk10 >> 16) + half;
+                n = arg0->unk24->unk30; y = (f32)(s16)(s->unk10 >> 16) + 0.5;
             }
         }
     }

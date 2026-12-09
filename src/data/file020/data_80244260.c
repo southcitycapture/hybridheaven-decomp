@@ -8,11 +8,11 @@ extern u8 D_80191520[];
 extern void func_8012E584();
 extern void func_8012E654();
 extern void func_802408F0();
-extern void func_80240950();
-extern void func_80241220();
-extern void func_802418E0();
-extern void func_80241FE0();
-extern void func_802430FC();
+extern void obj102Init();
+extern void obj104Init();
+extern void obj105Init();
+extern void obj109Init();
+extern void obj122Init();
 extern u32 D_80244740[];
 extern u32 D_80244F60[];
 extern u32 D_802455A0[];
@@ -32,12 +32,12 @@ extern u32 D_80246830[];
 u32 D_80244260[0x1E] = {
     0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_802408F0,
     (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_80240950, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
-    (u32)func_8012E584, (u32)func_80241220, (u32)func_8012E654, 0x00000000,
-    (u32)D_80000000, (u32)func_8012E584, (u32)func_802418E0, (u32)func_8012E654,
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80241FE0,
+    (u32)obj102Init, (u32)func_8012E654, 0x00000000, (u32)D_80000000,
+    (u32)func_8012E584, (u32)obj104Init, (u32)func_8012E654, 0x00000000,
+    (u32)D_80000000, (u32)func_8012E584, (u32)obj105Init, (u32)func_8012E654,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj109Init,
     (u32)func_8012E654, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_802430FC, (u32)func_8012E654,
+    (u32)obj122Init, (u32)func_8012E654,
 };
 
 u32 D_802442D8[0x18] = {

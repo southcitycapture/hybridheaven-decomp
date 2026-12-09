@@ -555,26 +555,26 @@ s32 func_8012CF10(void *arg1, struct func_8012CF10_Struct *arg2, struct func_801
 
 #define D_80017064 D_80017064__func_8012CF8C
 #define func_80005204 func_80005204__func_8012CF8C
-#define func_80017064 func_80017064__func_8012CF8C
+#define resFindFile resFindFile__func_8012CF8C
 #define func_8012C97C_Struct func_8012C97C_Struct__func_8012CF8C
 extern s32 func_80005204(u16);
-extern s32 func_80017064(u16);
+extern s32 resFindFile(u16);
 typedef struct func_8012C97C_Struct {
     u16 *unk0;
     s32 *unk4;
 } func_8012C97C_Struct;
 
-#define func_80017064 D_80017064
+#define resFindFile D_80017064
 extern s32 D_80017064(u16);
 
 #undef D_80017064
 #undef func_80005204
-#undef func_80017064
+#undef resFindFile
 #undef func_8012C97C_Struct
 #define D_80017064 D_80017064__func_8012CF8C_2145f92f
 #define D_80171CEC D_80171CEC__func_8012CF8C_2145f92f
 #define func_80005204 func_80005204__func_8012CF8C_2145f92f
-#define func_80017064 func_80017064__func_8012CF8C_2145f92f
+#define resFindFile resFindFile__func_8012CF8C_2145f92f
 #define func_8012C97C_Struct func_8012C97C_Struct__func_8012CF8C_2145f92f
 typedef struct func_8012C97C_Struct {
     u16 *unk0;
@@ -582,10 +582,10 @@ typedef struct func_8012C97C_Struct {
 } func_8012C97C_Struct;
 extern func_8012C97C_Struct *D_80171CEC[];
 extern int func_80005204(unsigned short);
-extern s32 func_80017064(u16);
+extern s32 resFindFile(u16);
 
 
-#define func_80017064 D_80017064
+#define resFindFile D_80017064
 extern s32 D_80017064(u16);
 
 s32 func_8012CF8C(arg0, arg1, arg2, arg3)
@@ -602,28 +602,28 @@ s32 arg3;
     sp20 = t->unk4[arg3];
     if ((sp20 & 0x0F000000) == 0x0D000000) {
         sp1E = t->unk0[1];
-        func_80017064(sp1E);
+        resFindFile(sp1E);
         *arg1 = (func_80005204(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
     } else {
         sp1E = t->unk0[0];
-        func_80017064(sp1E);
+        resFindFile(sp1E);
         *arg1 = (func_80005204(sp1E) + sp20 + 0x80000000) & 0xFFFFFF;
     }
 }
-#undef func_80017064
+#undef resFindFile
 #undef D_80017064
 #undef D_80171CEC
 #undef func_80005204
-#undef func_80017064
+#undef resFindFile
 #undef func_8012C97C_Struct
 #define D_80017064 D_80017064__func_8012CF8C
 #define func_80005204 func_80005204__func_8012CF8C
-#define func_80017064 D_80017064
+#define resFindFile D_80017064
 #define func_8012C97C_Struct func_8012C97C_Struct__func_8012CF8C
-#undef func_80017064
+#undef resFindFile
 #undef D_80017064
 #undef func_80005204
-#undef func_80017064
+#undef resFindFile
 #undef func_8012C97C_Struct
 
 
@@ -662,7 +662,7 @@ typedef struct func_8012D064_Elem {
     u8 pad5[3];
 } func_8012D064_Elem;
 
-extern void func_80017064(u16, u8 *, u8 *, u8 *);
+extern void resFindFile(u16, u8 *, u8 *, u8 *);
 extern s32 func_80005204(u16);
 
 #define B_8008DA88 B_8008DA88__func_8012D064
@@ -758,7 +758,7 @@ void func_8012D064(void *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5)
     if (arg3 == 2) {
         *p3E |= 4;
     }
-    *p3D = arg2 * 10.0 * (2.0 - 1.0);
+    *p3D = arg2 * 10.0 / 1.0;
     *p3B = 0;
     e = *p3B + ((func_8012D064_Elem **)D_80171CF0[*p38 - 1]->unk4)[arg1];
     w0 = e->unk0;
@@ -770,11 +770,11 @@ void func_8012D064(void *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5)
     *p3A = arg1 + 1;
     if ((w0 & 0x0F000000) == 0x0D000000) {
         id = D_80171CF0[*p38 - 1]->unk0[1];
-        func_80017064(id, p3C, p3B, p3D);
+        resFindFile(id, p3C, p3B, p3D);
         *p40 = (func_80005204(id) + w0 + 0x80000000) & 0xFFFFFF;
     } else {
         id = D_80171CF0[*p38 - 1]->unk0[0];
-        func_80017064(id, p3C, p3B, p3D);
+        resFindFile(id, p3C, p3B, p3D);
         *p40 = (func_80005204(id) + w0 + 0x80000000) & 0xFFFFFF;
     }
 }
@@ -930,11 +930,11 @@ block:
                     sp2C = ((func_8012D064_Elem **)t->unk4)[*a3 - 1][*a1].unk0;
                     if ((sp2C & 0x0F000000) == 0x0D000000) {
                         sp2A = t->unk0[1];
-                        func_80017064(sp2A, a1, (u8 *)idx, a3);
+                        resFindFile(sp2A, a1, (u8 *)idx, a3);
                         *state.out = (func_80005204(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
                     } else {
                         sp2A = t->unk0[0];
-                        func_80017064(sp2A, a1, (u8 *)idx, a3);
+                        resFindFile(sp2A, a1, (u8 *)idx, a3);
                         *state.out = (func_80005204(sp2A) + sp2C + 0x80000000) & 0xFFFFFF;
                     }
                 }
@@ -1003,10 +1003,14 @@ void func_8012D814(s32 arg0, s32 arg1, s32 arg2, f32 arg3, s32 arg4) {
 
 extern s32 func_8012CF8C();
 
-void func_8012D844(void *arg0, u16 arg1, s32 arg2) {
+typedef struct func_8012D844_Arg0 {
+    u8 pad0[0x24];
+    u8 *unk24;
+} func_8012D844_Arg0;
+void func_8012D844(func_8012D844_Arg0 *arg0, u16 arg1, s32 arg2) {
     u8 *temp_v0;
 
-    temp_v0 = *(u8 **)(((u8 *)arg0) + 0x24);
+    temp_v0 = arg0->unk24;
     if (*(void **)(temp_v0 + 0x2C) != NULL) {
         func_8012CF8C(arg0, *(u8 **)(temp_v0 + 0x2C) + 0x40, arg1, arg2);
         return;
@@ -1161,11 +1165,11 @@ void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 
     offset = resource->unk4[arg2];
     if ((offset & 0x0F000000) == 0x0D000000) {
         id = resource->unk0[1];
-        func_80017064(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
+        resFindFile(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
         STORE_RESOURCE_ADDRESS(destination, id, offset);
     } else {
         id = resource->unk0[0];
-        func_80017064(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
+        resFindFile(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
         STORE_RESOURCE_ADDRESS(destination, id, offset);
     }
 }
@@ -2896,10 +2900,10 @@ void func_80130254(s32 arg0) {
 }
 
 
-s32 func_80001060();                                /* extern */
+s32 mainIsHiRes();                                /* extern */
 
 s32 func_80130264(void) {
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         return 1;
     }
     return 0;

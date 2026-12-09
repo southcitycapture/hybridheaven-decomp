@@ -17,7 +17,7 @@ typedef struct func_8012C97C_Struct {
 } func_8012C97C_Struct;
 extern func_8012C97C_Struct *D_80171CEC[];
 extern int func_80005204(unsigned short);
-extern void func_80017064(u16, u8 *, u8 *, u8 *);
+extern void resFindFile(u16, u8 *, u8 *, u8 *);
 
 
 typedef struct func_8012D918_StructB { u8 pad[0x2C]; s32 unk2C; } func_8012D918_StructB;
@@ -57,11 +57,11 @@ void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 
     offset = resource->unk4[arg2];
     if ((offset & 0x0F000000) == 0x0D000000) {
         id = resource->unk0[1];
-        func_80017064(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
+        resFindFile(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
         STORE_RESOURCE_ADDRESS(destination, id, offset);
     } else {
         id = resource->unk0[0];
-        func_80017064(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
+        resFindFile(id, (u8 *)resource_index, (u8 *)arg2, (u8 *)object_index);
         STORE_RESOURCE_ADDRESS(destination, id, offset);
     }
 }

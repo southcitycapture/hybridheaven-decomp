@@ -22,7 +22,7 @@ extern s32 func_8001EF38(f32, f32);
 typedef struct func_80135E60_Ofs { f32 x; f32 z; } func_80135E60_Ofs;
 #define O ((func_80135E60_Obj *)a0)
 
-s32 func_80135E60(void *a0, f32 arg1, s32 arg2, s32 arg3) {
+s32 func_80135E60(void *a0, f32 arg1, s32 arg2, f32 arg3) {
     func_80135E60_Ofs ofs;
     f32 s;
     s16 d;
@@ -35,7 +35,7 @@ s32 func_80135E60(void *a0, f32 arg1, s32 arg2, s32 arg3) {
     }
     s = func_8001EAD0(O->p24->p30->ang);
     c = func_8001EB64(O->p24->p30->ang);
-    n = -*(f32 *)&arg3;
+    n = -arg3;
     DPRINT((ofs));
     d = func_8001EF38(D_801BBCD0->p2C->x - (s * n + O->p24->p30->x),
                       D_801BBCD0->p2C->z - (c * n + O->p24->p30->z)) - O->p24->p30->ang;

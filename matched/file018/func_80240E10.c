@@ -34,13 +34,18 @@ typedef struct func_80240E10_StructCnt {
 extern u8 D_80254420[];
 extern void func_80240F94();
 
-void func_80240E10(void *arg0, s32 arg1)
+typedef struct func_80240E10_Arg0 {
+    u8 pad0[0x5C];
+    func_80240E10_StructCnt *unk5C;
+} func_80240E10_Arg0;
+
+void func_80240E10(func_80240E10_Arg0 *arg0, s32 arg1)
 {
   func_80240E10_StructArg1 *a1 = (func_80240E10_StructArg1 *) arg1;
   func_80240E10_StructCnt *cnt;
   func_80240E10_StructEnt **p;
   s32 i;
-  cnt = *((func_80240E10_StructCnt **) (((u8 *) arg0) + 0x5C));
+  cnt = arg0->unk5C;
   i = 1; p = a1->e + 1; while (i < cnt->unkC) {
     (*p)->unk2C->unk24 |= 0x100;
     (*p)->unk2C->unk30 = ((u32) D_80254420) | 0x40000000;

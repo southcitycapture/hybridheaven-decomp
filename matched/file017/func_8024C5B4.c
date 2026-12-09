@@ -6,7 +6,7 @@ extern void func_800058DC(s32, void (*)());
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, u16);
-extern void func_8012CF8C(void *, void *, s32, s32);
+extern void func_8012CF8C(void *, s32 *, s32, s32);
 struct func_8024C794_Arg {
     u8 pad[0x3C];
     u16 unk3C;

@@ -28,7 +28,7 @@ void func_80252A54(func_80252A54_A0 *arg0, func_80252A54_A1 *arg1) {
             func_8015115C(D_8025DE10, D_802594C0);
             func_80020718(0x228);
         } else {
-            func_801C4058(arg0, 0xBE19999A, 0xBE800000, 0);
+            func_801C4058(arg0, -0.15f, -0.25f, 0);
         }
         arg1->unk1C->unk30->unk4B -= 4;
         if (arg1->unk1C->unk30->unk4B >= 0xFC) {

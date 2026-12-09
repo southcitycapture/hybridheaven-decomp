@@ -1,9 +1,11 @@
 #include "common.h"
 #define ABSV(x) (((x) < 0) ? -(x) : (x))
 struct func_801F3FFC_Node {
-    u8 pad0[8];
+    u8 pad0[0x4];
+    f32 unk4;
     f32 unk8;
-    u8 pad1[0x20];
+    f32 unkC;
+    u8 pad10[0x1C];
     struct func_801F3FFC_Node *unk2C;
 };
 extern struct func_801F3FFC_Node *D_801BBCD0;
@@ -31,7 +33,7 @@ typedef struct func_801F45E4_StructA1 {
 } func_801F45E4_StructA1;
 void func_801F45E4(func_801F45E4_StructA0 *arg0, func_801F45E4_StructA1 *arg1, f32 arg2, f32 arg3);
 
-extern void func_801477C4(void *, s32);
+extern void func_801477C4(void *, f32);
 
 struct func_801F47EC_Struct {
     u8 pad[0x12];
@@ -45,7 +47,7 @@ s32 func_801F47EC(s32 arg0) {
     func_801F45E4_StructA1 sp34;
 
     func_801F45E4((func_801F45E4_StructA0 *)arg0, &sp34, ((func_801F45E4_Struct2C *)D_801BBCD0->unk2C)->unk4, ((func_801F45E4_Struct2C *)D_801BBCD0->unk2C)->unkC);
-    func_801477C4(&sp34, 0xBF800000);
+    func_801477C4(&sp34, -1.0f);
     t = D_801F4658(&sp34);
     b = ((struct func_801F47EC_Struct *)D_801BBCD0->unk2C)->angle & 0x1FFF;
     a = t - b;

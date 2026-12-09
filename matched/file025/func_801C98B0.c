@@ -46,7 +46,7 @@ typedef struct func_801C98B0_Arg {
     f32 unkAC;
 } func_801C98B0_Arg;
 
-extern void func_8012CF8C(void *, u8 *, s32, s32);
+extern void func_8012CF8C(void *, s32 *, s32, s32);
 extern u8 D_801DA7B8[];
 extern u8 D_801D9908[];
 extern f32 D_801DD2DC;

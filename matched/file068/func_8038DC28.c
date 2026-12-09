@@ -1,4 +1,4 @@
-/* starting point: func_8038D900 (file061), whose assembly is 91% the same as this function's */
+/* starting point: cpuCloneFemaleChooseAttack (file061), whose assembly is 91% the same as this function's */
 #include "context.h"
 
 struct func_8038DC28_StructA {

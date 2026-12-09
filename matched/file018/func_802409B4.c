@@ -1,11 +1,11 @@
 #include "common.h"
-typedef struct func_80241DE0_Struct2 {
+typedef struct obj070Main_Struct2 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_80241DE0_Struct2;
+} obj070Main_Struct2;
 struct func_80242178_Struct {
     u8 pad0[0x40];
     s32 unk40;
@@ -14,7 +14,7 @@ struct func_80242178_Struct {
     u8 pad2[0x10A0 - 0x108C];
     s32 unk10A0;
 };
-/* line 3 only when compiled alone: context.h then already has func_80241DE0_Struct2 and the func_8012C4D0 prototype, which the real file declares later */
+/* line 3 only when compiled alone: context.h then already has obj070Main_Struct2 and the func_8012C4D0 prototype, which the real file declares later */
 typedef struct func_802409B4_Arg {
     s32 unk0;
     s32 unk4;

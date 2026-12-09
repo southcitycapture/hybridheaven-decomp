@@ -35,11 +35,6 @@ typedef struct func_8036BBBC_Tgt {
     u8 pad22[0x80 - 0x22];
     u16 unk80;
 } func_8036BBBC_Tgt;
-typedef struct func_8036BBBC_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_8036BBBC_Vec;
 extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_801DB6B8(s32, s32, s32);
 extern void func_802237B0(void *, s32);
@@ -172,7 +167,7 @@ void func_8036B264(func_8036B264_Arg *arg0, s32 arg1) {
                 if (s0->b9 == 3) {
                     a3 = D_8017BC58[a3];
                 }
-                func_8013A334((func_8036BBBC_Vec *)&sp34, arg1, (func_8036BBBC_Tgt *)sp50, a3);
+                func_8013A334((Vec3f *)&sp34, arg1, (func_8036BBBC_Tgt *)sp50, a3);
                 func_80371A40(arg0, sp34);
                 if (!(t0->unk0 & 1)) {
                     func_802264D0(sp54, 0x3BB);

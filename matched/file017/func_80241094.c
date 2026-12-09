@@ -34,7 +34,7 @@ struct func_80241094_StructD {
 };
 
 extern struct func_80241094_StructA *D_801BBCD0;
-extern s16 func_801FD284(s16, s16, s32);
+extern s16 func_801FD284(s16, s16, f32);
 extern s32 func_801C3044();
 extern s32 func_801C2F0C(u16, void *);
 extern void func_800058DC(void *, void *);
@@ -42,7 +42,7 @@ extern void func_800058DC(void *, void *);
 void func_80241094(struct func_80241094_StructC *arg0, void *arg1) {
     struct func_80241094_StructD sp18;
 
-    D_801BBCD0->unk2C->unk12 = func_801FD284(D_801BBCD0->unk2C->unk12, (s16) ((s16) (arg0->unk9C + 0x1000) & 0x1FFF), 0x3DCCCCCD);
+    D_801BBCD0->unk2C->unk12 = func_801FD284(D_801BBCD0->unk2C->unk12, (s16) ((s16) (arg0->unk9C + 0x1000) & 0x1FFF), 0.1f);
     if (func_801C3044() == 0) {
         sp18.unk0 = 0x1000;
         sp18.unk4 = 0x0168002D;

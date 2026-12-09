@@ -1,7 +1,9 @@
 #include "context.h"
 
 typedef struct func_80371A40_Sub {
-    u8 pad0[0x68];
+    u8 pad0[0x4C];
+    u16 unk4C;
+    u8 pad4E[0x1A];
     void *unk68;
     f32 unk6C;
     f32 unk70;
@@ -29,8 +31,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80387BEC[];
 
-typedef struct func_80371A40_Vec { f32 x, y, z; } func_80371A40_Vec;
-void func_80371A40(func_80371A40_Struct *arg0, func_80371A40_Vec v) {
+void func_80371A40(func_80371A40_Struct *arg0, Vec3f v) {
     void *var_a2;
     func_80371A40_Sub *temp_v0;
     func_80371A40_Sub *temp_v0_2;

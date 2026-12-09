@@ -29,7 +29,6 @@ struct func_8014753C_Arg0 {
 void func_8014753C(struct func_8014753C_Arg0 *arg0, s32 arg1)
 {
   struct func_8014753C_Node *var_a2;
-  int new_var;
   struct func_8014753C_Table *temp_v0;
   s32 *temp_v1;
   u32 var_a3;
@@ -39,10 +38,9 @@ void func_8014753C(struct func_8014753C_Arg0 *arg0, s32 arg1)
   var_a3 = 0;
   if (var_a2 != 0)
   {
-    new_var = 0;
     do
     {
-      if (temp_v1[var_a3] >= new_var)
+      if (temp_v1[var_a3] >= 0)
       {
         var_a2->unk2C->unk24 |= 0x100;
         var_a2->unk2C->unk30 = arg1;

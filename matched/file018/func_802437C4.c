@@ -8,7 +8,7 @@ extern void func_802438BC();
 
 struct func_802437C4_Inner {
     u8 pad0[0x78];
-    s16 unk78;
+    u16 unk78;
 };
 struct func_802437C4_Leaf {
     u8 pad0[0x4];
@@ -32,9 +32,7 @@ struct func_802437C4_Struct {
 void func_802437C4(struct func_802437C4_Struct *arg0, s32 arg1) {
     struct func_802437C4_Inner *sp2C;
     struct func_802437C4_Leaf *temp_v0;
-    u32 one;
 
-    one = 1;
     sp2C = arg0->unk5C;
     if ((func_80242620() == 0) && (func_80242714(arg0) == 0) && (func_8012CE9C(arg1, sp2C, D_80258DA4, 5) == 0)) {
         func_80010550(arg1, sp2C);
@@ -42,7 +40,7 @@ void func_802437C4(struct func_802437C4_Struct *arg0, s32 arg1) {
             temp_v0 = arg0->unk24->unk2C;
             func_80127430(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x66D, 1.20000005f, 1.0f);
             sp2C->unk78 = 1;
-            arg0->unk94 = one;
+            arg0->unk94 = 1;
             func_800058DC(arg0, func_802438BC);
         }
     }

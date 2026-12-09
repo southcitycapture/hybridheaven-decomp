@@ -15,7 +15,13 @@ extern u8 D_801842A0[];
 extern u8 D_8038CE18;
 extern struct func_803767F4_StructOutput D_8038CE1C[];
 
-void func_803764CC(void *arg0) {
+typedef struct func_803764CC_Arg0 {
+    u8 pad0[0x2C0];
+    s16 unk2C0;
+    s16 unk2C2;
+} func_803764CC_Arg0;
+
+void func_803764CC(func_803764CC_Arg0 *arg0) {
     func_803764CC_StructEntry *entries[20];
     func_803764CC_StructOutput *out;
     u8 i;
@@ -31,8 +37,8 @@ void func_803764CC(void *arg0) {
     out = (func_803764CC_StructOutput *)D_8038CE1C;
     for (i = 0; i < count; i++) {
         out->entry = entries[i];
-        if ((entries[i]->type == 2 && *(s16 *)((u8 *)arg0 + 0x2C0) >= 0) ||
-            (entries[i]->type == 3 && *(s16 *)((u8 *)arg0 + 0x2C2) >= 0)) {
+        if ((entries[i]->type == 2 && arg0->unk2C0 >= 0) ||
+            (entries[i]->type == 3 && arg0->unk2C2 >= 0)) {
             out->enabled = 1;
         } else {
             out->enabled = 0;

@@ -18,7 +18,9 @@ typedef struct func_80254D48_Inner {
     u32 unk24;
     u8 pad28[8];
     u32 unk30;
-    u8 pad34[0x14];
+    u8 pad34[0xC];
+    s32 unk40;
+    u8 pad44[0x4];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
@@ -49,6 +51,7 @@ extern f32 D_8025DBF8;
 extern f32 D_8025DBFC;
 extern f32 D_8025DC00;
 
+extern void func_802550A8(void *arg0);
 void func_80254D48(func_80254D48_Struct *arg0, func_80254D48_Args *arg1) {
     f32 k;
     struct { s32 a[3]; } sp20;
@@ -62,7 +65,7 @@ void func_80254D48(func_80254D48_Struct *arg0, func_80254D48_Args *arg1) {
     func_80005E44(arg0, &sp20);
     func_80006214(arg0);
     func_8012C89C(arg0, 0, 3, 2);
-    func_8012CF8C(arg0, (u8 *)arg1->unk0->unk30 + 0x40, 0x375, 0);
+    func_8012CF8C(arg0, &arg1->unk0->unk30->unk40, 0x375, 0);
     k = D_8025DBF8;
     arg1->unk0->unk30->unk24 |= 0x60300;
     arg1->unk0->unk30->unk30 = (u32)D_80175C58 | 0x40000000;

@@ -7,7 +7,7 @@ s32 func_80006214(struct func_80006214_Struct *arg0) {
     s32 var_v1;
     struct func_80006214_Struct *var_v0;
 
-    var_v0 = *(struct func_80006214_Struct **)((u8 *)arg0 + 0x24);
+    var_v0 = arg0->unk24;
     var_v1 = 0;
     if (var_v0 != NULL) {
         void **var_a0 = &D_8008DA88;

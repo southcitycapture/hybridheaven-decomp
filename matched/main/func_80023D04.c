@@ -1,22 +1,22 @@
 #include "common.h"
-extern s32 D_800498F0;
-extern u8 D_800CBAB4;
+extern s32 alGlobals;
+extern u8 gSndCurTrackIndex;
 extern s8 D_800CBAB6;
 extern u8 D_800CBAB7;
-typedef struct func_80022B6C_Struct {
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
-extern func_80022B6C_Struct D_800CBABC;
-extern func_80022B6C_Struct D_800CBAC0;
-extern func_80022B6C_Struct D_800CBAC4[];
+} sndStartRamp_Struct;
+extern sndStartRamp_Struct D_800CBABC;
+extern sndStartRamp_Struct D_800CBAC0;
+extern sndStartRamp_Struct D_800CBAC4[];
 extern u16 D_800CBAC8[];
 extern s8 D_800CBACD;
 extern u8 D_800CBACE;
 extern u8 D_800CBBE0[];
 extern void (*D_80047E0C[])(void);
 extern void *D_800CBDA4;
-typedef struct func_80023BF4_Struct {
+typedef struct trkSetPitch_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x28 - 7];
@@ -30,10 +30,10 @@ typedef struct func_80023BF4_Struct {
     f32 unkB0;
     u8 padB4[0xC6 - 0xB4];
     s16 unkC6;
-} func_80023BF4_Struct;
-#define Q ((func_80023BF4_Struct *) D_800CBDA4)
-extern s32 func_80024114(s32, u8, s8);
-void func_80026950(s32, void *, s32, s32);
+} trkSetPitch_Struct;
+#define Q ((trkSetPitch_Struct *) D_800CBDA4)
+extern s32 trkScaleTicks(s32, u8, s8);
+void alSynSetVol(s32, void *, s32, s32);
 
 
 typedef struct func_80023D04_Struct {
@@ -72,7 +72,7 @@ s32 func_80023D04(void) {
     s32 id;
     s32 i;
     u16 *ids;
-    func_80022B6C_Struct *entry;
+    sndStartRamp_Struct *entry;
 
     Q->unk6 &= 0xFE;
     value = Q->unk48 + Q->unk40 + Q->unk42;
@@ -103,7 +103,7 @@ s32 func_80023D04(void) {
     }
     if (Q->unkBE != 0) {
         value = (Q->unkBE * value) >> 8;
-        sound = func_80024114(sound, Q->unkBE, 2);
+        sound = trkScaleTicks(sound, Q->unkBE, 2);
     }
     scale = D_800CBAC0.unk2;
     if (scale != 0) {
@@ -117,7 +117,7 @@ s32 func_80023D04(void) {
             break;
         default:
             value = (scale * value) >> 16;
-            sound = func_80024114(sound, scale >> 8, 4 - (D_800CBAC0.unk0 >> 8));
+            sound = trkScaleTicks(sound, scale >> 8, 4 - (D_800CBAC0.unk0 >> 8));
             break;
         }
     }
@@ -126,18 +126,18 @@ s32 func_80023D04(void) {
         if (scale != 0) {
             value = (scale * value) >> 16;
             rate = 4 - (D_800CBABC.unk0 >> 8);
-            sound = func_80024114(sound, scale >> 8, (u8)rate);
+            sound = trkScaleTicks(sound, scale >> 8, (u8)rate);
         }
         if (D_800CBACE != 0) {
             value = (D_800CBACE * value) >> 8;
-            if (D_800CBACD < 0) sound = func_80024114(sound, D_800CBACE, 2);
+            if (D_800CBACD < 0) sound = trkScaleTicks(sound, D_800CBACE, 2);
         }
     }
     id = Q->unk0 & 0x7FFF;
     if (D_800CBAB7 != 0 && id != 0x104 && id != 0x300) {
         value = (D_800CBAB7 * value) >> 8;
         if (D_800CBAB6 < 0) {
-            sound = func_80024114(sound, D_800CBAB7, 1);
+            sound = trkScaleTicks(sound, D_800CBAB7, 1);
             id = Q->unk0 & 0x7FFF;
         }
     }
@@ -147,7 +147,7 @@ s32 func_80023D04(void) {
         if (id == *ids) {
             entry = &D_800CBAC4[i];
             value = (entry->unk2 * value) >> 16;
-            sound = func_80024114(sound, entry->unk2, 4 - (entry->unk0 >> 8));
+            sound = trkScaleTicks(sound, entry->unk2, 4 - (entry->unk0 >> 8));
             break;
         }
         i++;
@@ -156,6 +156,6 @@ s32 func_80023D04(void) {
     if (Q->unkB4 != (s16)value || Q->unkB6 != (sound & 0xFFFF)) {
         Q->unkB4 = value;
         Q->unkB6 = sound;
-        func_80026950(D_800498F0, D_800CBBE0 + D_800CBAB4 * 0x1C, (s16)value, sound * 0x1388);
+        alSynSetVol(alGlobals, D_800CBBE0 + gSndCurTrackIndex * 0x1C, (s16)value, sound * 0x1388);
     }
 }

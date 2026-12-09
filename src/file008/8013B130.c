@@ -28,15 +28,15 @@ struct func_8013B19C_Struct {
     u8 pad6[0x1A];
 };
 
-extern struct func_8013B19C_Struct D_8017D460[];
+extern struct func_8013B19C_Struct gSkeletonSetups[];
 
 s32 func_8013B19C(u16 arg0) {
     u8 i;
 
     i = 0;
     arg0 &= 0xFFF;
-    for (; D_8017D460[i].unk4 != 0xFFFF; i++) {
-        if (arg0 == D_8017D460[i].unk4) {
+    for (; gSkeletonSetups[i].unk4 != 0xFFFF; i++) {
+        if (arg0 == gSkeletonSetups[i].unk4) {
             return i;
         }
     }
@@ -67,7 +67,7 @@ s32 func_8013B208(struct func_8013B208_Struct *arg0) {
 #define D_8017BDF4 D_8017BDF4__func_8013B268
 #define D_8017BE08 D_8017BE08__func_8013B268
 #define D_8017D08C D_8017D08C__func_8013B268
-#define D_8017D460 D_8017D460__func_8013B268
+#define gSkeletonSetups gSkeletonSetups__func_8013B268
 #define D_801BBBF0 D_801BBBF0__func_8013B268
 #define D_801BBC8C D_801BBC8C__func_8013B268
 #define D_801BBCAC D_801BBCAC__func_8013B268
@@ -95,7 +95,7 @@ struct func_8013B19C_Struct {
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct D_8017D460[];
+extern struct func_8013B19C_Struct gSkeletonSetups[];
 extern u8 D_801BBBF0[];
 typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
@@ -293,7 +293,7 @@ extern u8 D_80089474[];
 #undef D_8017BDF4
 #undef D_8017BE08
 #undef D_8017D08C
-#undef D_8017D460
+#undef gSkeletonSetups
 #undef D_801BBBF0
 #undef D_801BBC8C
 #undef D_801BBCAC
@@ -320,7 +320,7 @@ extern u8 D_80089474[];
 #define D_8017BDF4 D_8017BDF4__func_8013B268_a4fe2a34
 #define D_8017BE08 D_8017BE08__func_8013B268_a4fe2a34
 #define D_8017D08C D_8017D08C__func_8013B268_a4fe2a34
-#define D_8017D460 D_8017D460__func_8013B268_a4fe2a34
+#define gSkeletonSetups gSkeletonSetups__func_8013B268_a4fe2a34
 #define D_801BBBF0 D_801BBBF0__func_8013B268_a4fe2a34
 #define D_801BBC8C D_801BBC8C__func_8013B268_a4fe2a34
 #define D_801BBCAC D_801BBCAC__func_8013B268_a4fe2a34
@@ -352,7 +352,7 @@ struct func_8013B19C_Struct {
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct D_8017D460[];
+extern struct func_8013B19C_Struct gSkeletonSetups[];
 extern u8 D_801BBBF0[];
 typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
@@ -558,7 +558,7 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
     func_8013B268_Obj *obj;
     u8 source, index;
     s16 missing = 0xFF;
-#define entry ((func_8013B268_Entry *)&D_8017D460[source])
+#define entry ((func_8013B268_Entry *)&gSkeletonSetups[source])
 
     index = func_8013B158();
     source = temp = func_8013B19C(arg1);
@@ -639,7 +639,7 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
 #undef D_8017BDF4
 #undef D_8017BE08
 #undef D_8017D08C
-#undef D_8017D460
+#undef gSkeletonSetups
 #undef D_801BBBF0
 #undef D_801BBC8C
 #undef D_801BBCAC
@@ -669,7 +669,7 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
 #define D_8017BDF4 D_8017BDF4__func_8013B268
 #define D_8017BE08 D_8017BE08__func_8013B268
 #define D_8017D08C D_8017D08C__func_8013B268
-#define D_8017D460 D_8017D460__func_8013B268
+#define gSkeletonSetups gSkeletonSetups__func_8013B268
 #define D_801BBBF0 D_801BBBF0__func_8013B268
 #define D_801BBC8C D_801BBC8C__func_8013B268
 #define D_801BBCAC D_801BBCAC__func_8013B268
@@ -698,7 +698,7 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
 #undef D_8017BDF4
 #undef D_8017BE08
 #undef D_8017D08C
-#undef D_8017D460
+#undef gSkeletonSetups
 #undef D_801BBBF0
 #undef D_801BBC8C
 #undef D_801BBCAC
@@ -740,7 +740,6 @@ extern void *D_8013B570(void *, u16, s32, s32, s32);
 #define func_801DFE00 func_801DFE00__func_8013B5B4
 
 
-typedef struct func_8013B5B4_StructVec { f32 x, y, z; } func_8013B5B4_StructVec;
 struct func_8013B5B4_StructPos { u8 pad[4]; f32 x, y, z; };
 struct func_8013B5B4_StructMid { u8 pad[0x2C]; struct func_8013B5B4_StructPos *pos; };
 struct func_8013B5B4_StructId { u8 pad[0x1A]; u16 id; };
@@ -751,7 +750,7 @@ struct func_8013B5B4_StructObj {
     struct func_8013B5B4_StructId *info;
 };
 extern s32 func_801DFE00(s32, s32, s32);
-extern void func_801DC9C4(func_8013B5B4_StructVec, u16, f32);
+extern void func_801DC9C4(Vec3f, u16, f32);
 extern u16 D_8017D250[][5];
 extern u16 D_8017D252[][5];
 extern u16 D_8017D3B8[][7];
@@ -762,7 +761,7 @@ u16 func_8013B5B4(s32 arg0, volatile u16 arg1) {
     u16 result;
     s32 i;
     struct func_8013B5B4_StructId *info;
-    func_8013B5B4_StructVec pos;
+    Vec3f pos;
     struct func_8013B5B4_StructPos *p;
     s32 a1;
 
@@ -871,8 +870,8 @@ void func_8013B83C(struct func_8013B83C_Outer *arg0, s32 arg1) {
 
 #define D_8017D1D4 D_8017D1D4__func_8013B8E0
 #define D_8017D244 D_8017D244__func_8013B8E0
-#define D_8017D460 D_8017D460__func_8013B8E0
-#define D_8017DBC0 D_8017DBC0__func_8013B8E0
+#define gSkeletonSetups gSkeletonSetups__func_8013B8E0
+#define gLimbHitParts gLimbHitParts__func_8013B8E0
 #define D_801BBBF0 D_801BBBF0__func_8013B8E0
 #define D_801E1460 D_801E1460__func_8013B8E0
 #define func_80005670 func_80005670__func_8013B8E0
@@ -884,7 +883,7 @@ void func_8013B83C(struct func_8013B83C_Outer *arg0, s32 arg1) {
 #define func_8012D894 func_8012D894__func_8013B8E0
 #define func_801394CC func_801394CC__func_8013B8E0
 #define func_80139528 func_80139528__func_8013B8E0
-#define func_80139894 func_80139894__func_8013B8E0
+#define humanoidBuildSkeleton humanoidBuildSkeleton__func_8013B8E0
 #define func_8013B19C func_8013B19C__func_8013B8E0
 #define func_8013B19C_Struct func_8013B19C_Struct__func_8013B8E0
 #define func_8013B83C func_8013B83C__func_8013B8E0
@@ -906,8 +905,8 @@ struct func_8013B19C_Struct {
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct D_8017D460[];
-extern u16 D_8017DBC0[];
+extern struct func_8013B19C_Struct gSkeletonSetups[];
+extern u16 gLimbHitParts[];
 extern u8 D_801BBBF0[];
 typedef struct T_D_80162DD0 { /* size >= 0x14 */
     /* 0x000 */ s32 unk0; /* 1 use */
@@ -922,12 +921,12 @@ typedef struct T_D_8017D1D4 { /* size >= 0x6 */
     /* 0x002 */ u8 pad2[0x2];
     /* 0x004 */ u16 unk4; /* 2 uses */
 } T_D_8017D1D4;
-typedef struct T_D_8017D460_elem_p14 { /* size >= 0x6 */
+typedef struct T_gSkeletonSetups_elem_p14 { /* size >= 0x6 */
     /* 0x000 */ u16 unk0; /* 1 use */
     /* 0x002 */ u8 pad2[0x2];
     /* 0x004 */ u16 unk4; /* 1 use */
-} T_D_8017D460_elem_p14;
-typedef struct T_D_8017D460_elem { /* size 0x20 */
+} T_gSkeletonSetups_elem_p14;
+typedef struct T_gSkeletonSetups_elem { /* size 0x20 */
     /* 0x000 */ s32 unk0; /* 1 use */
     /* 0x004 */ u16 unk4; /* 3 uses */
     /* 0x006 */ u16 unk6; /* 1 use */
@@ -936,11 +935,11 @@ typedef struct T_D_8017D460_elem { /* size 0x20 */
     /* 0x010 */ u8 unk10; /* 1 use */
     /* 0x011 */ u8 unk11; /* 1 use */
     /* 0x012 */ u8 pad12[0x2];
-    /* 0x014 */ struct T_D_8017D460_elem_p14 *unk14; /* 1 use */
+    /* 0x014 */ struct T_gSkeletonSetups_elem_p14 *unk14; /* 1 use */
     /* 0x018 */ s32 unk18; /* 1 use */
     /* 0x01C */ u16 unk1C; /* 1 use */
     /* 0x01E */ u8 pad1E[0x2];
-} T_D_8017D460_elem;
+} T_gSkeletonSetups_elem;
 typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
     /* 0x024 */ struct T_func_801451C0_a0 *mid; /* 369 uses */
@@ -1093,14 +1092,14 @@ extern void func_8012636C(void *, s32);
 extern void func_8012B1E4(void *, s32);
 extern void func_801394CC(void);
 extern void func_80139528(s32);
-extern s32 func_80139894(void *, void *, s32, u16);
+extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
 
 #undef D_8017D1D4
 #undef D_8017D244
-#undef D_8017D460
-#undef D_8017DBC0
+#undef gSkeletonSetups
+#undef gLimbHitParts
 #undef D_801BBBF0
 #undef D_801E1460
 #undef G
@@ -1113,7 +1112,7 @@ extern s32 func_80139894(void *, void *, s32, u16);
 #undef func_8012D894
 #undef func_801394CC
 #undef func_80139528
-#undef func_80139894
+#undef humanoidBuildSkeleton
 #undef func_8013B19C
 #undef func_8013B19C_Struct
 #undef func_8013B83C
@@ -1125,8 +1124,8 @@ extern s32 func_80139894(void *, void *, s32, u16);
 #undef func_8013C6FC_StructInner
 #define D_8017D1D4 D_8017D1D4__func_8013B8E0_9809c7c4
 #define D_8017D244 D_8017D244__func_8013B8E0_9809c7c4
-#define D_8017D460 D_8017D460__func_8013B8E0_9809c7c4
-#define D_8017DBC0 D_8017DBC0__func_8013B8E0_9809c7c4
+#define gSkeletonSetups gSkeletonSetups__func_8013B8E0_9809c7c4
+#define gLimbHitParts gLimbHitParts__func_8013B8E0_9809c7c4
 #define D_801BBBF0 D_801BBBF0__func_8013B8E0_9809c7c4
 #define D_801E1460 D_801E1460__func_8013B8E0_9809c7c4
 #define T_D_801BBBF0 T_D_801BBBF0__func_8013B8E0_9809c7c4
@@ -1142,7 +1141,7 @@ extern s32 func_80139894(void *, void *, s32, u16);
 #define func_8012D894 func_8012D894__func_8013B8E0_9809c7c4
 #define func_801394CC func_801394CC__func_8013B8E0_9809c7c4
 #define func_80139528 func_80139528__func_8013B8E0_9809c7c4
-#define func_80139894 func_80139894__func_8013B8E0_9809c7c4
+#define humanoidBuildSkeleton humanoidBuildSkeleton__func_8013B8E0_9809c7c4
 #define func_8013B19C func_8013B19C__func_8013B8E0_9809c7c4
 #define func_8013B19C_Struct func_8013B19C_Struct__func_8013B8E0_9809c7c4
 #define func_8013B83C func_8013B83C__func_8013B8E0_9809c7c4
@@ -1161,7 +1160,7 @@ struct func_8013B19C_Struct {
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct D_8017D460[];
+extern struct func_8013B19C_Struct gSkeletonSetups[];
 extern u8 D_801BBBF0[];
 typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
@@ -1338,13 +1337,13 @@ typedef struct func_8013B8E0_StructSelection {
 } func_8013B8E0_StructSelection;
 
 extern func_8013B8E0_StructPair D_8017D244;
-extern u16 D_8017DBC0[];
+extern u16 gLimbHitParts[];
 extern u8 D_801E1460[];
 extern void func_8012636C(void *, s32);
 extern void func_8012B1E4(void *, s32);
 extern void func_801394CC(void);
 extern void func_80139528(s32);
-extern s32 func_80139894(void *, void *, s32, u16);
+extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 
 void func_8013B8E0(T_func_8012636C_a0 *arg0, func_8013B8E0_StructO **arg1) {
     func_8013B8E0_StructSelection selection;
@@ -1360,7 +1359,7 @@ void func_8013B8E0(T_func_8012636C_a0 *arg0, func_8013B8E0_StructO **arg1) {
     obj = arg0->obj;
     sp26 = arg0->unk70;
     selection.index = func_8013B19C(arg0->unk36);
-    e = (func_8013B8E0_StructEntry *)&D_8017D460[selection.index];
+    e = (func_8013B8E0_StructEntry *)&gSkeletonSetups[selection.index];
     func_801394CC();
     mode = e->unk11;
     if (mode != 0) {
@@ -1374,7 +1373,7 @@ void func_8013B8E0(T_func_8012636C_a0 *arg0, func_8013B8E0_StructO **arg1) {
 zero:
         selection.setupEntry = e;
     }
-    if (func_80139894(arg0, obj, selection.setupEntry->unk18, sp26) != 0) {
+    if (humanoidBuildSkeleton(arg0, obj, selection.setupEntry->unk18, sp26) != 0) {
         func_80005700((s32)arg0);
         return;
     }
@@ -1422,7 +1421,7 @@ zero:
         func_8012B1E4(arg0, 0);
     }
     for (i = 0; i < obj->count; i++) {
-        arg1[i]->unk2C->unk6C = D_8017DBC0[i];
+        arg1[i]->unk2C->unk6C = gLimbHitParts[i];
         if (obj->mode == 0 || obj->mode == 2) {
             arg1[i]->unk2C->unk6C |= 2;
         } else {
@@ -1443,8 +1442,8 @@ zero:
 #undef G
 #undef D_8017D1D4
 #undef D_8017D244
-#undef D_8017D460
-#undef D_8017DBC0
+#undef gSkeletonSetups
+#undef gLimbHitParts
 #undef D_801BBBF0
 #undef D_801E1460
 #undef T_D_801BBBF0
@@ -1460,7 +1459,7 @@ zero:
 #undef func_8012D894
 #undef func_801394CC
 #undef func_80139528
-#undef func_80139894
+#undef humanoidBuildSkeleton
 #undef func_8013B19C
 #undef func_8013B19C_Struct
 #undef func_8013B83C
@@ -1474,8 +1473,8 @@ zero:
 #undef func_8013C6FC_StructInner
 #define D_8017D1D4 D_8017D1D4__func_8013B8E0
 #define D_8017D244 D_8017D244__func_8013B8E0
-#define D_8017D460 D_8017D460__func_8013B8E0
-#define D_8017DBC0 D_8017DBC0__func_8013B8E0
+#define gSkeletonSetups gSkeletonSetups__func_8013B8E0
+#define gLimbHitParts gLimbHitParts__func_8013B8E0
 #define D_801BBBF0 D_801BBBF0__func_8013B8E0
 #define D_801E1460 D_801E1460__func_8013B8E0
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
@@ -1488,7 +1487,7 @@ zero:
 #define func_8012D894 func_8012D894__func_8013B8E0
 #define func_801394CC func_801394CC__func_8013B8E0
 #define func_80139528 func_80139528__func_8013B8E0
-#define func_80139894 func_80139894__func_8013B8E0
+#define humanoidBuildSkeleton humanoidBuildSkeleton__func_8013B8E0
 #define func_8013B19C func_8013B19C__func_8013B8E0
 #define func_8013B19C_Struct func_8013B19C_Struct__func_8013B8E0
 #define func_8013B83C func_8013B83C__func_8013B8E0
@@ -1501,8 +1500,8 @@ zero:
 #undef G
 #undef D_8017D1D4
 #undef D_8017D244
-#undef D_8017D460
-#undef D_8017DBC0
+#undef gSkeletonSetups
+#undef gLimbHitParts
 #undef D_801BBBF0
 #undef D_801E1460
 #undef func_80005670
@@ -1514,7 +1513,7 @@ zero:
 #undef func_8012D894
 #undef func_801394CC
 #undef func_80139528
-#undef func_80139894
+#undef humanoidBuildSkeleton
 #undef func_8013B19C
 #undef func_8013B19C_Struct
 #undef func_8013B83C
@@ -1615,7 +1614,7 @@ void func_8013BDD8(struct func_8013BDD8_Struct *arg0, s32 arg1) {
 
 extern u16 D_801BBC1C;
 
-void func_8013BE20(u8 *arg0, s32 arg1) {
+void obj029Main(u8 *arg0, s32 arg1) {
     s32 var_v0;
 
     arg0[0x4C] = 0xA;
@@ -1632,7 +1631,7 @@ void func_8013BE20(u8 *arg0, s32 arg1) {
 }
 
 
-struct func_8013BE9C_Struct {
+struct obj030Main_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[6];
@@ -1648,7 +1647,7 @@ struct func_8013BE9C_Struct {
     s32 unk54;
 };
 
-void func_8013BE9C(struct func_8013BE9C_Struct *arg0, s32 arg1) {
+void obj030Main(struct obj030Main_Struct *arg0, s32 arg1) {
     arg0->unk2C = 0x3E0;
     arg0->unk4C = 0xA;
     arg0->unk4D = 0x12;
@@ -1692,7 +1691,7 @@ struct func_8013BF54_Struct {
 };
 extern void func_801C4A5C(void *, s32);
 
-void func_8013BF54(struct func_8013BF54_Struct *arg0, volatile s32 arg1)
+void func_8013BF54(struct func_8013BF54_Struct *arg0, s32 arg1)
 {
   u8 *g = D_801BBBF0;
   arg0->unk3F = 0;

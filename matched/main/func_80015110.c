@@ -24,7 +24,7 @@ struct func_80015110_Local {
 
 extern void func_80014B88(void *, s16, s16, s16);
 extern void func_80014E14(void *, void *, s32, s32, f32);
-extern void func_80029D30(void *, s32);
+extern void guMtxF2L(void *, s32);
 
 void func_80015110(s32 arg0, struct func_80015110_Struct *arg1) {
     struct func_80015110_Local sp28;
@@ -34,5 +34,5 @@ void func_80015110(s32 arg0, struct func_80015110_Struct *arg1) {
     sp28.unk30 = arg1->unk4;
     sp28.unk34 = arg1->unk8;
     sp28.unk38 = arg1->unkC;
-    func_80029D30(&sp28, arg0);
+    guMtxF2L(&sp28, arg0);
 }

@@ -16,7 +16,7 @@ struct func_801C2820_S24 { u8 pad0[0x2C]; struct func_801C2820_S2C *unk2C; };
 struct func_801C2820_S0 { u8 pad0[0x24]; struct func_801C2820_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
 struct func_801C2820_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; f32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
 extern void func_8012A7F4(void *, s32, s32, s32);
-extern s32 func_8012AE54(void *, s32, s32, s32);
+extern s32 func_8012AE54(void *, s32, s32, f32);
 extern void func_8012AEE0(void *, f32);
 struct func_801C2820_S10 { s32 unk0; s32 unk4; s32 unk8; };
 struct func_801C2820_State { s32 done; s32 proximity; s32 saved; };
@@ -55,7 +55,7 @@ void func_801C2820(struct func_801C2820_S0 *arg0, s32 arg1) {
                 arg0->unk24->unk2C->unkC = *(f32 *)&B->unk1BC;
             }
         }
-        state.proximity = func_8012AE54(arg0, B->unk1B8, B->unk1BC, 0x3FC00000);
+        state.proximity = func_8012AE54(arg0, B->unk1B8, B->unk1BC, 1.5f);
         if (state.proximity == 0 || state.done != 0) {
             arg0->unk44 = 0.0f;
             arg0->unk40 = 0.0f;

@@ -37,7 +37,7 @@ class MulfixTests(unittest.TestCase):
         early = [0x14400003, 0, JR, 0, ADD, MUL_S, JR, 0]
         self.assertEqual(M.insertion_points(early, [(0, len(early))]), [6])
         self.assertEqual(M.insertion_points(early), [])                      # rule 3 needs function ranges
-        # one jr $ra (no early return): no return label, no padding (func_8002DD00)
+        # one jr $ra (no early return): no return label, no padding (_doModFunc)
         single = [ADD, MUL_S, JR, 0]
         self.assertEqual(M.insertion_points(single, [(0, 4)]), [])
         # the delay slot was filled from before the jr: the label could not have been there (func_801C87E0)

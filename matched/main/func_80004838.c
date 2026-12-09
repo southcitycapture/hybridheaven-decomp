@@ -7,11 +7,11 @@ typedef struct func_80004310_Struct {
     u8 unk1BD;
 } func_80004310_Struct;
 extern func_80004310_Struct D_800892B0;
-extern s8 D_8008DC18;
-extern void func_80001FE8(s32, s32, s32);
-extern void func_80028A90(u8 *, s32);
-extern void func_80030640(u8 *, s32);
-extern void func_800306C0(u8 *, s32);
+extern s8 gFileLoaderBusy;
+extern void dmaReadRom(s32, s32, s32);
+extern void osWritebackDCache(u8 *, s32);
+extern void osInvalICache(u8 *, s32);
+extern void osInvalDCache(u8 *, s32);
 
 
 typedef struct func_80004838_StructRomTable {
@@ -40,7 +40,7 @@ typedef struct func_80004838_StructState {
 #define ST ((func_80004838_StructState *)&D_800892B0)
 /* context.h types these as s32 / s8; the code uses them as a pointer and an unsigned byte flag */
 #define RAM ((u8 *)arg1)
-#define BUSY (*(u8 *)&D_8008DC18)
+#define BUSY (*(u8 *)&gFileLoaderBusy)
 
 s32 func_80004838(s32 file, s32 arg1) {
     u32 rom;
@@ -71,9 +71,9 @@ s32 func_80004838(s32 file, s32 arg1) {
     if (size != 0) {
         if (D_80038FE0.offsets[(u32)file - 1] & 0x80000000) {
             p = func_80003F44(rom, RAM, (D_80038FE0.offsets[(u32)file - 1 + 1] & 0x7FFFFFFF) - rom);
-            func_80028A90(RAM, p - RAM);
-            func_80030640(RAM, p - RAM);
-            func_800306C0(RAM, p - RAM);
+            osWritebackDCache(RAM, p - RAM);
+            osInvalICache(RAM, p - RAM);
+            osInvalDCache(RAM, p - RAM);
             if (p == NULL) {
                 while (i--) {
                 }
@@ -85,7 +85,7 @@ s32 func_80004838(s32 file, s32 arg1) {
             if (ST->limit != 0) DPRINT(ST->limit);
             left = ST->remaining;
             if (ST->limit < left) {
-                func_80001FE8(ST->source, ST->dest, ST->limit);
+                dmaReadRom(ST->source, ST->dest, ST->limit);
                 ST->remaining -= ST->limit;
                 ST->source += ST->limit;
                 ST->dest += ST->limit;
@@ -94,7 +94,7 @@ s32 func_80004838(s32 file, s32 arg1) {
                 BUSY = 0;
                 return 0;
             }
-            func_80001FE8(ST->source, ST->dest, left);
+            dmaReadRom(ST->source, ST->dest, left);
             p = RAM + ((size + 1) & ~1);
         }
     }

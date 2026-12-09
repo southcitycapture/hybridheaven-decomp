@@ -27,7 +27,7 @@ void func_802508F0(struct func_802503CC_Struct *arg0, void *arg1) {
         func_80380F94(func_8001EAD0((s32)sp44) * sp40 + 125.0, 14.0f, func_8001EB64((s32)sp44) * sp40 + (-142.0), 0.0f, 0.400000006f, 0.0f, 5);
     }
     if (t < 0x78) {
-        func_801C4058(arg0, 0xBE19999A, -0.25f, 0);
+        func_801C4058(arg0, -0.15f, -0.25f, 0);
     }
     if (t == 0x78) {
         func_801FA2E0();

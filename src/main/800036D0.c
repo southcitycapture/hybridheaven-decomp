@@ -56,14 +56,14 @@ extern u16 D_8005D024;
 extern u16 D_8005D026;
 extern u8 D_80089518[];
 
-#define func_80003D3C func_80003D3C__func_80003824
+#define func_80003D3C func_80003D3C__romDecode
 extern u8 *func_80003D3C(u8 *);
 
 #undef func_80003D3C
-#define func_80003D3C func_80003D3C__func_80003824_9d5a280c
+#define func_80003D3C func_80003D3C__romDecode_9d5a280c
 extern u8 *func_80003D3C(u8 *);
 
-u8 *func_80003824(u32 arg0, u8 *arg1, s32 arg2) {
+u8 *romDecode(u32 arg0, u8 *arg1, s32 arg2) {
     u8 *src;
     u8 *byte1, *byte2, *byte3, *payload;
     u8 *base;
@@ -198,7 +198,7 @@ u8 *func_80003824(u32 arg0, u8 *arg1, s32 arg2) {
     return arg1;
 }
 #undef func_80003D3C
-#define func_80003D3C func_80003D3C__func_80003824
+#define func_80003D3C func_80003D3C__romDecode
 #undef func_80003D3C
 
 extern s32 D_8005D020;
@@ -216,7 +216,7 @@ u8 *func_80003D3C(u8 *arg0) {
     return arg0;
 }
 
-extern void func_80001FE8(s32, u8 *, s32);
+extern void dmaReadRom(s32, u8 *, s32);
 
 
 void func_80003DB4(void) {
@@ -227,7 +227,7 @@ void func_80003DB4(void) {
         D_8005D018 = 0;
     }
     if (D_8005D020 > 0) {
-        func_80001FE8(D_8005D010, D_80089518, D_8005D020);
+        dmaReadRom(D_8005D010, D_80089518, D_8005D020);
     }
     D_8005D010 += D_8005D020;
 }
@@ -263,7 +263,7 @@ void func_80003EB8(void) {
         D_8005D038 = 0;
     }
     if (D_8005D040 > 0) {
-        func_80001FE8(D_8005D030, D_8008B518, D_8005D040);
+        dmaReadRom(D_8005D030, D_8008B518, D_8005D040);
     }
     D_8005D030 += D_8005D040;
 }

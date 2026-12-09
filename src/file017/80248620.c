@@ -30,19 +30,19 @@ extern void func_80248CAC();
 extern void func_802490EC();
 extern void func_8024915C(s32 arg0, s32 arg1);
 
-#define func_80248CAC func_80248CAC__func_80248620
-#define func_8024915C func_8024915C__func_80248620
+#define func_80248CAC func_80248CAC__obj092Init
+#define func_8024915C func_8024915C__obj092Init
 
 struct func_802490EC_StructGlobal;
 extern struct func_802490EC_StructGlobal *D_8025DDD0;
 extern void func_8024915C(s32 arg0, s32 arg1);
 
-typedef struct func_80248620_StructB {
+typedef struct obj092Init_StructB {
     u8 pad0[0x30];
     s32 unk30;
-} func_80248620_StructB;
+} obj092Init_StructB;
 
-typedef struct func_80248620_StructA {
+typedef struct obj092Init_StructA {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -50,27 +50,27 @@ typedef struct func_80248620_StructA {
     u8 pad10[2];
     u16 unk12;
     u8 pad14[0x30 - 0x14];
-    struct func_80248620_StructA *unk30p;
+    struct obj092Init_StructA *unk30p;
     u8 pad34[0x4C - 0x34];
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80248620_StructA;
+} obj092Init_StructA;
 
-typedef struct func_80248620_StructObj {
+typedef struct obj092Init_StructObj {
     u8 pad0[0x24];
     u32 unk24;
     u8 pad28[0x30 - 0x28];
     u32 unk30;
-} func_80248620_StructObj;
+} obj092Init_StructObj;
 
-typedef struct func_80248620_StructHold {
+typedef struct obj092Init_StructHold {
     u8 pad0[0x30];
-    func_80248620_StructObj *unk30;
-} func_80248620_StructHold;
+    obj092Init_StructObj *unk30;
+} obj092Init_StructHold;
 
-typedef struct func_80248620_StructP {
+typedef struct obj092Init_StructP {
     u8 pad0[0x90];
     f32 unk90;
     f32 unk94;
@@ -79,9 +79,9 @@ typedef struct func_80248620_StructP {
     u8 pad9E[0xA4 - 0x9E];
     f32 unkA4;
     f32 unkA8;
-} func_80248620_StructP;
+} obj092Init_StructP;
 
-typedef struct func_80248620_StructG {
+typedef struct obj092Init_StructG {
     u8 pad0[0x32];
     s16 unk32;
     u8 pad34[0x198 - 0x34];
@@ -95,15 +95,15 @@ typedef struct func_80248620_StructG {
     u8 unkF20[16];
     u8 pad_F30[2];
     u8 unkF32[4];
-} func_80248620_StructG;
+} obj092Init_StructG;
 
-extern func_80248620_StructG D_801BBBF0;
-typedef struct func_80248620_StructV { s32 w[4]; } func_80248620_StructV;
-extern func_80248620_StructV D_80164F40;
+extern obj092Init_StructG D_801BBBF0;
+typedef struct obj092Init_StructV { s32 w[4]; } obj092Init_StructV;
+extern obj092Init_StructV D_80164F40;
 extern void func_80248CAC();
 
-void func_80248620(func_80248620_StructP *arg0, func_80248620_StructHold **arg1) {
-    func_80248620_StructV sp38;
+void obj092Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
+    obj092Init_StructV sp38;
 
     if (func_80133A24(0x128) != 0) {
         func_801339D0(0x128);
@@ -124,14 +124,14 @@ void func_80248620(func_80248620_StructP *arg0, func_80248620_StructHold **arg1)
         func_8012C89C(arg0, 0, 0x30A, 0);
         (*arg1)->unk30->unk24 |= 0x400;
         (*arg1)->unk30->unk30 = (s32)D_8017AF38 | 0x40000000;
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4 = (f32)((f64)func_8001EB64(arg0->unk9C) * 46.0 + (f64)arg0->unk90);
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk8 = arg0->unk94;
-        ((func_80248620_StructA *)(*arg1)->unk30)->unkC = (f32)((f64)arg0->unk98 - (f64)func_8001EAD0(arg0->unk9C) * 46.0);
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk12 = *(u16 *)&arg0->unk9C;
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4C = D_801BBBF0.unkF32[0];
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4D = D_801BBBF0.unkF32[1];
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4E = D_801BBBF0.unkF32[2];
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4F = D_801BBBF0.unkF32[3];
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4 = (f32)((f64)func_8001EB64(arg0->unk9C) * 46.0 + (f64)arg0->unk90);
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk8 = arg0->unk94;
+        ((obj092Init_StructA *)(*arg1)->unk30)->unkC = (f32)((f64)arg0->unk98 - (f64)func_8001EAD0(arg0->unk9C) * 46.0);
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk12 = *(u16 *)&arg0->unk9C;
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4C = D_801BBBF0.unkF32[0];
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4D = D_801BBBF0.unkF32[1];
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4E = D_801BBBF0.unkF32[2];
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4F = D_801BBBF0.unkF32[3];
         D_801BBBF0.unkF20[0] = 1;
         D_801BBBF0.unkF20[1] = 1;
         D_801BBBF0.unkF20[2] = 1;
@@ -171,8 +171,8 @@ const u8 D_8025CAD0[0x20] =
     "\311\364\262\260\243\261\245\273\245\303\245\310\n\000\000\000"
     "\311\364\262\260\243\262\245\273\245\303\245\310\n\000\000";
 
-void func_80248964(func_80248620_StructP *arg0, func_80248620_StructHold **arg1) {
-    func_80248620_StructV sp38;
+void obj093Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
+    obj092Init_StructV sp38;
 
     if (func_80133A24(0x129) != 0) {
         func_801339D0(0x129);
@@ -193,14 +193,14 @@ void func_80248964(func_80248620_StructP *arg0, func_80248620_StructHold **arg1)
         func_8012C89C(arg0, 0, 0x30A, 0);
         (*arg1)->unk30->unk24 |= 0x400;
         (*arg1)->unk30->unk30 = (u32)D_8017AF38 | 0x40000000;
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4 = func_8001EB64(arg0->unk9C) * 46.0 + arg0->unk90;
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk8 = arg0->unk94;
-        ((func_80248620_StructA *)(*arg1)->unk30)->unkC = arg0->unk98 - func_8001EAD0(arg0->unk9C) * 46.0;
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk12 = *(u16 *)&arg0->unk9C;
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4C = D_801BBBF0.unkF32[0];
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4D = D_801BBBF0.unkF32[1];
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4E = D_801BBBF0.unkF32[2];
-        ((func_80248620_StructA *)(*arg1)->unk30)->unk4F = D_801BBBF0.unkF32[3];
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4 = func_8001EB64(arg0->unk9C) * 46.0 + arg0->unk90;
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk8 = arg0->unk94;
+        ((obj092Init_StructA *)(*arg1)->unk30)->unkC = arg0->unk98 - func_8001EAD0(arg0->unk9C) * 46.0;
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk12 = *(u16 *)&arg0->unk9C;
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4C = D_801BBBF0.unkF32[0];
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4D = D_801BBBF0.unkF32[1];
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4E = D_801BBBF0.unkF32[2];
+        ((obj092Init_StructA *)(*arg1)->unk30)->unk4F = D_801BBBF0.unkF32[3];
         D_801BBBF0.unkF20[0] = 1;
         D_801BBBF0.unkF20[1] = 1;
         D_801BBBF0.unkF20[2] = 1;

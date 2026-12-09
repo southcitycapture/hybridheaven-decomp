@@ -5,10 +5,10 @@
  * built it. libultra types are opaque byte arrays here (HH has no libultra headers).
  * From the Goemon's Great Adventure decomp, CC0-1.0,
  * https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp (same studio, KCE Osaka, and engine).
- * Confirmed in HH by main/func_8001F8A0 (= amCreateAudioMgr) and main/func_8001FBA8 (= __amMain).
+ * Confirmed in HH by amCreateAudioMgr (main 0x8001F8A0) and __amMain (main 0x8001FBA8).
  * HH addresses: __am = D_80091BD8, sched_cmdQ = D_80091BD0, audFrameCt = D_80047950,
- * dmaState = D_80096020, dmaBuffs = D_80096030, minFrameSize/frameSize/maxFrameSize/maxRSPCmds =
- * D_8009633C/D_80096340/D_80096344/D_80096348, audDMAMessageQ = D_80096950, its buffer D_80096968.
+ * minFrameSize/frameSize = D_8009633C/D_80096340 (by address: Fable's soft-hit files use them); dmaState,
+ * dmaBuffs, maxFrameSize, maxRSPCmds, audDMAMessageQ and audDMAMessageBuf carry these names (symbol_names.tsv).
  * HH's amCreateAudioMgr ends after osStartThread (GGA then calls osCartRomInit). */
 
 #include "common.h"

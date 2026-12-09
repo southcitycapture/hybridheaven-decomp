@@ -27,7 +27,12 @@ extern u8 D_802541F4[];
 extern u8 D_802542B0[];
 extern s32 D_8025A2E0;
 
-void func_8024D2A4(void *arg0, void *arg1) {
+typedef struct func_8024D2A4_Arg0 {
+    u8 pad0[0x3C];
+    s16 unk3C;
+} func_8024D2A4_Arg0;
+
+void func_8024D2A4(func_8024D2A4_Arg0 *arg0, void *arg1) {
     if ((func_801C3D20(540.0f, -60.0f, 25.0f) != 0) || (func_801C3D20(560.0f, -100.0f, 25.0f) != 0)) {
         func_80133980(0x7E);
         func_801339D0(0x73);
@@ -38,7 +43,7 @@ void func_8024D2A4(void *arg0, void *arg1) {
         func_801C3B2C(2);
         func_801C3B10(1);
         func_800179B0(D_802542B0);
-        *(s16 *)((u8 *)arg0 + 0x3C) = 0;
+        arg0->unk3C = 0;
         func_801FBB30();
         func_800058DC(arg0, func_8024D384);
     }

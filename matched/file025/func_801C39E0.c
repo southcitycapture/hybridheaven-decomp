@@ -20,7 +20,7 @@ typedef struct func_801C39E0_Struct {
     u16 unk9C;
 } func_801C39E0_Struct;
 
-extern s32 func_80001060(f32);
+extern s32 mainIsHiRes(f32);
 extern s32 func_801302CC(f32);
 extern func_801C39E0_StructGfx *D_801DA2AC;
 extern func_801C39E0_StructGfx D_801DEF90[];
@@ -57,7 +57,7 @@ void func_801C39E0(func_801C39E0_Struct *arg0, s32 arg1) {
         GFX10(0xE3001201, 0);
         GFX01(0xE3001402, 0xC00);
         GFX10(0xE3001001, 0);
-        if (func_80001060(max) != 0) {
+        if (mainIsHiRes(max) != 0) {
             if (func_801302CC(max) != 0) {
                 GFX01(0xED080168, 0x980618);
             } else {
@@ -74,7 +74,7 @@ void func_801C39E0(func_801C39E0_Struct *arg0, s32 arg1) {
         b = (f32)(arg0->unk96 - arg0->unk92) * cur / max + (u32)arg0->unk92;
         a = (f32)(arg0->unk97 - arg0->unk93) * cur / max + (u32)arg0->unk93;
         GFX01(0xFA000000, (((u8)(u32)r & 0xFF) << 24) | (((u8)(u32)gg & 0xFF) << 16) | (((u8)(u32)b & 0xFF) << 8) | ((u8)(u32)a & 0xFF));
-        if (func_80001060(max) != 0) {
+        if (mainIsHiRes(max) != 0) {
             GFX10(0xF6A00780, 0);
         } else {
             GFX10(0xF65003C0, 0);

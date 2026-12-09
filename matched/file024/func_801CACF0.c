@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_800023A8();
+extern void joyResetRepeat();
 extern void func_801CACE4(s32 arg0, s32 arg1);
 extern u8 D_801BBF0A[];
 extern u8 D_801CE3DC[];
@@ -17,6 +17,6 @@ void func_801CACF0(s32 arg0, s32 arg1) {
     }
     temp = D_801CE3DC + idx * 0x30;
     (*(void (**)())(temp + 4))(temp);
-    func_800023A8(0);
+    joyResetRepeat(0);
     func_800058DC(arg0, func_801CACE4);
 }

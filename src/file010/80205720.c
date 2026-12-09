@@ -7,22 +7,22 @@ const u8 D_8021A5A0[0x3C] =
     "\245\323\241\274\245\340\245\267\241\274\245\353\245\311  \245\325\245\351\245\260\310\326\271\346 : %d\n\000\000\000\000"
     "\245\323\241\274\245\340\245\267\241\274\245\353\245\311\276\303\244\250\244\353\n\000\000";
 
-struct func_80205720_Inner {
+struct obj169Init_Inner {
     u8 pad[0x10];
     u32 unk10;
 };
 
-struct func_80205720_Struct {
+struct obj169Init_Struct {
     u8 pad[0x38];
-    struct func_80205720_Inner *unk38;
+    struct obj169Init_Inner *unk38;
 };
 
 extern void func_80005700(void *);
 extern s32 func_80133A24();
-#define func_8020577C func_8020577C__decl
-extern u8 func_8020577C[];
+#define obj169Main obj169Main__decl
+extern u8 obj169Main[];
 
-void func_80205720(struct func_80205720_Struct *arg0, void *arg1) {
+void obj169Init(struct obj169Init_Struct *arg0, void *arg1) {
     void **pa1;
 
     pa1 = &arg1;
@@ -30,47 +30,47 @@ void func_80205720(struct func_80205720_Struct *arg0, void *arg1) {
         func_80005700(arg0);
         return;
     }
-    func_800058DC(arg0, func_8020577C);
+    func_800058DC(arg0, obj169Main);
 }
 
-#undef func_8020577C
-#define D_80164F40 D_80164F40__func_8020577C
-#define D_80217978 D_80217978__func_8020577C
-#define D_802179D8 D_802179D8__func_8020577C
-#define func_80005E44 func_80005E44__func_8020577C
-#define func_80006214 func_80006214__func_8020577C
-#define func_80126CC0 func_80126CC0__func_8020577C
-#define func_80126EAC func_80126EAC__func_8020577C
-#define func_8012C89C func_8012C89C__func_8020577C
-#define func_8012C97C func_8012C97C__func_8020577C
-#define func_80205A60 func_80205A60__func_8020577C
+#undef obj169Main
+#define D_80164F40 D_80164F40__obj169Main
+#define D_80217978 D_80217978__obj169Main
+#define D_802179D8 D_802179D8__obj169Main
+#define func_80005E44 func_80005E44__obj169Main
+#define func_80006214 func_80006214__obj169Main
+#define func_80126CC0 func_80126CC0__obj169Main
+#define func_80126EAC func_80126EAC__obj169Main
+#define func_8012C89C func_8012C89C__obj169Main
+#define func_8012C97C func_8012C97C__obj169Main
+#define func_80205A60 func_80205A60__obj169Main
 
-struct func_8020577C_Struct1 { u8 pad[0x30]; struct func_8020577C_Struct2 *unk30; };
-struct func_8020577C_Struct2 {
+struct obj169Main_Struct1 { u8 pad[0x30]; struct obj169Main_Struct2 *unk30; };
+struct obj169Main_Struct2 {
     u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; s16 unk10; s16 unk12; s16 unk14;
     u8 pad1[0x24 - 0x16]; u32 unk24; u8 pad2[0x30 - 0x28]; u32 unk30;
     u8 pad3[0x48 - 0x34]; u8 unk48; u8 unk49; u8 unk4A; u8 unk4B; u8 unk4C; u8 unk4D; u8 unk4E;
 };
-struct func_8020577C_Src { u8 pad[6]; s16 unk6; s16 unk8; s16 unkA; s16 unkC; u8 pad2[2]; u32 unk10; };
-struct func_8020577C_Obj {
-    u8 pad[0x2C]; u32 unk2C; u8 pad2[0x38 - 0x30]; struct func_8020577C_Src *unk38;
+struct obj169Main_Src { u8 pad[6]; s16 unk6; s16 unk8; s16 unkA; s16 unkC; u8 pad2[2]; u32 unk10; };
+struct obj169Main_Obj {
+    u8 pad[0x2C]; u32 unk2C; u8 pad2[0x38 - 0x30]; struct obj169Main_Src *unk38;
     s16 unk3C; u8 pad4[0x74 - 0x3E]; s32 unk74; f32 unk78; f32 unk7C; f32 unk80;
     s16 unk84; s16 unk86; s16 unk88;
 };
 extern s32 func_80126CC0(void *, void *);
-struct func_8020577C_V { s32 a, b, c, d; };
+struct obj169Main_V { s32 a, b, c, d; };
 extern void func_80126EAC();
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012C97C(s32, s32);
-extern struct func_8020577C_V D_80164F40;
+extern struct obj169Main_V D_80164F40;
 extern u8 D_80217978[];
 extern u8 D_802179D8[];
 extern void func_80205A60();
 
-void func_8020577C(struct func_8020577C_Obj *arg0, struct func_8020577C_Struct1 **arg1) {
-    struct func_8020577C_V sp20;
+void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
+    struct obj169Main_V sp20;
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp20 = D_80164F40;
@@ -115,7 +115,7 @@ void func_8020577C(struct func_8020577C_Obj *arg0, struct func_8020577C_Struct1 
 #undef func_8012C89C
 #undef func_8012C97C
 #undef func_80205A60
-#define func_8020577C func_8020577C__decl
+#define obj169Main obj169Main__decl
 
 #define D_802179D8 D_802179D8__func_80205A60
 #define func_8001EAD0 func_8001EAD0__func_80205A60

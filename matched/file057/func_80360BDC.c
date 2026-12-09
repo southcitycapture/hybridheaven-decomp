@@ -22,7 +22,12 @@ extern void func_8022C0A0(s32 arg0);
 
 extern void func_80360D0C();
 
-void func_80360BDC(void *arg0, void *arg1) {
+typedef struct func_80360BDC_Arg0 {
+    u8 pad0[0x36];
+    u16 unk36;
+} func_80360BDC_Arg0;
+
+void func_80360BDC(func_80360BDC_Arg0 *arg0, void *arg1) {
     u8 *var_a3;
     u8 *var_a2;
     s32 var_v1;
@@ -38,7 +43,7 @@ void func_80360BDC(void *arg0, void *arg1) {
         var_a2 = D_801BC3D8;
     }
     var_a3[0x392] = 0;
-    if (*(u16 *)((u8 *)arg0 + 0x36) == 0x11D) {
+    if (arg0->unk36 == 0x11D) {
         var_v1 = 0;
     } else {
         var_v1 = func_80224F5C((s32)arg0, (s32)arg1) & 0xFFFF;

@@ -22,7 +22,7 @@ s32 func_801DFAA4(func_801DFAA4_StructA *arg0, u8 arg1) {
     f32 *p;
     u16 t;
     u16 id;
-    func_801DE6F4_StructVec v;
+    Vec3f v;
 
     v.x = arg0->unk24->unk2C[1];
     v.y = arg0->unk24->unk2C[2];

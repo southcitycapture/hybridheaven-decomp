@@ -1,6 +1,10 @@
 #include "common.h"
 typedef struct func_801CC660_Struct {
-    u8 pad[0x4C];
+    u8 pad[0x34];
+    u8 unk34;
+    u8 unk35;
+    u8 unk36;
+    u8 pad37[0x15];
     u16 unk4C;
     u16 unk4E;
 } func_801CC660_Struct;

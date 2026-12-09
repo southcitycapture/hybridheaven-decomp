@@ -140,15 +140,15 @@ void func_802415B8(s32 arg0, s32 arg1) {
 }
 
 void func_80241640(s32 arg0, s32 arg1);
-extern struct func_8024175C_Struct D_801BBBF0;
-struct func_8024175C_Struct {
+extern struct obj180Main_Struct D_801BBBF0;
+struct obj180Main_Struct {
     u8 pad[0xF26];
     s8 unkF26;
 };
 
 extern u8 D_80248DDC[];
 
-typedef struct func_802415D8_Struct {
+typedef struct obj177Init_Struct {
     u8 pad[0xF26];
     s8 unkF26;
     s8 unkF27;
@@ -157,12 +157,12 @@ typedef struct func_802415D8_Struct {
     s8 unkF2C;
     s8 unkF2D;
     s8 unkF2E;
-} func_802415D8_Struct;
+} obj177Init_Struct;
 
-void func_802415D8(s32 arg0, s32 arg1)
+void obj177Init(s32 arg0, s32 arg1)
 {
-  func_802415D8_Struct *g;
-  g = (func_802415D8_Struct *) (&D_801BBBF0);
+  obj177Init_Struct *g;
+  g = (obj177Init_Struct *) (&D_801BBBF0);
  g->unkF26 = 0x40; g->unkF28 = -0xF;
   g->unkF27 = 0x40;
   g->unkF2C = -0x40;
@@ -182,7 +182,7 @@ void func_80241640(s32 arg0, s32 arg1) {
 
 extern u8 D_80248E3C[];
 
-typedef struct func_8024164C_Struct {
+typedef struct obj178Init_Struct {
     u8 pad[0xF26];
     s8 unkF26;
     s8 unkF27;
@@ -191,12 +191,12 @@ typedef struct func_8024164C_Struct {
     s8 unkF2C;
     s8 unkF2D;
     s8 unkF2E;
-} func_8024164C_Struct;
+} obj178Init_Struct;
 
-void func_8024164C(s32 arg0, s32 arg1)
+void obj178Init(s32 arg0, s32 arg1)
 {
-  func_8024164C_Struct *g;
-  g = (func_8024164C_Struct *) (&D_801BBBF0);
+  obj178Init_Struct *g;
+  g = (obj178Init_Struct *) (&D_801BBBF0);
  g->unkF26 = 0x40; g->unkF28 = -0x1A;
   g->unkF27 = 0x40;
   g->unkF2C = -0x40;
@@ -208,7 +208,7 @@ void func_8024164C(s32 arg0, s32 arg1)
 
 extern u8 D_80248E54[];
 
-typedef struct func_802416B4_Struct {
+typedef struct obj179Init_Struct {
     u8 pad[0xF26];
     s8 unkF26;
     s8 unkF27;
@@ -217,12 +217,12 @@ typedef struct func_802416B4_Struct {
     s8 unkF2C;
     s8 unkF2D;
     s8 unkF2E;
-} func_802416B4_Struct;
+} obj179Init_Struct;
 
-void func_802416B4(s32 arg0, s32 arg1)
+void obj179Init(s32 arg0, s32 arg1)
 {
-  func_802416B4_Struct *g;
-  g = (func_802416B4_Struct *) (&D_801BBBF0);
+  obj179Init_Struct *g;
+  g = (obj179Init_Struct *) (&D_801BBBF0);
  g->unkF26 = 0x40; g->unkF28 = -0x1A;
   g->unkF27 = 0x40;
   g->unkF2C = -0x40;
@@ -231,19 +231,19 @@ void func_802416B4(s32 arg0, s32 arg1)
  func_80241304(arg0, (s32) D_80248E54); func_800058DC(arg0, &func_80241640);
 }
 
-void func_8024175C(s32 arg0, s32 arg1);
+void obj180Main(s32 arg0, s32 arg1);
 
-void func_8024171C(s32 arg0, s32 arg1) {
+void obj180Init(s32 arg0, s32 arg1) {
     ((u8 *)&D_801BBBF0)[0xF26] = 0x10;
     ((u8 *)&D_801BBBF0)[0xF27] = 0;
     ((u8 *)&D_801BBBF0)[0xF28] = 0;
-    func_800058DC((void *)arg0, (void *)func_8024175C);
+    func_800058DC((void *)arg0, (void *)obj180Main);
 }
 
 
 
 
-void func_8024175C(s32 arg0, s32 arg1) {
+void obj180Main(s32 arg0, s32 arg1) {
     D_801BBBF0.unkF26 = D_801BBBF0.unkF26 + 4;
     if (D_801BBBF0.unkF26 >= 0x70) {
         D_801BBBF0.unkF26 = 0x10;

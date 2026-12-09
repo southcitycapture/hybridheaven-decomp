@@ -1,0 +1,74 @@
+#include "context.h"
+
+struct obj106Init_Copy {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+};
+
+struct obj106Init_Sub {
+    u8 pad0[0x24];
+    s32 unk24;
+    u8 pad1[0x8];
+    s32 unk30;
+    u8 pad2[0x18];
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+    u8 unk4F;
+};
+
+struct obj106Init_Obj {
+    u8 pad0[0x30];
+    struct obj106Init_Sub *unk30;
+};
+
+struct obj106Init_Self {
+    u8 pad0[0x3C];
+    s16 unk3C;
+    u8 pad1[0x52];
+    s16 unk90;
+    s16 unk92;
+    u8 unk94;
+    u8 pad2[0x8];
+    u8 unk9D;
+};
+
+extern s32 func_80126CC0(void *, void *);
+extern void func_800058DC(void *, void *);
+extern void *func_80005E44(s32, void *);
+extern s32 func_80006214(void *);
+extern void func_8001F74C(void *);
+extern void func_8012C89C(void *, s32, s32, s32);
+extern void func_8012D918(void *, s32, s32, s32, s32);
+extern struct obj106Init_Copy D_80164F40;
+extern s32 D_80249708[];
+extern void func_80126EAC(void *, s32);
+extern void obj106Main();
+
+void obj106Init(void *arg0, struct obj106Init_Obj **arg1) {
+    struct obj106Init_Copy sp28;
+
+    if (func_80126CC0(arg0, func_80126EAC) != 0) {
+        sp28 = D_80164F40;
+        sp28.unk4 = 0x80000900;
+        func_80005E44(arg0, &sp28);
+        func_80006214(arg0);
+        func_8012C89C(arg0, 0, 0x39D, 3);
+        func_8012D918(arg0, 0x398, 0, 0, 0);
+        (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x4100;
+        (*arg1)->unk30->unk30 = (s32) D_80249708 | 0x40000000;
+        (*arg1)->unk30->unk4C = 0;
+        (*arg1)->unk30->unk4D = 0;
+        (*arg1)->unk30->unk4E = 0xFF;
+        (*arg1)->unk30->unk4F = 0xFF;
+        ((struct obj106Init_Self *) arg0)->unk3C = 0;
+        ((struct obj106Init_Self *) arg0)->unk90 = 0xA;
+        ((struct obj106Init_Self *) arg0)->unk92 = 0x1E;
+        ((struct obj106Init_Self *) arg0)->unk9D = 0;
+        ((struct obj106Init_Self *) arg0)->unk94 = 0;
+        func_8001F74C(arg0);
+        func_800058DC(arg0, obj106Main);
+    }
+}

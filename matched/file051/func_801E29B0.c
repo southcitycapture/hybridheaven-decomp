@@ -30,14 +30,12 @@ typedef struct func_801E29B0_Node {
 s32 func_801E29B0(s32 arg0, s32 arg1)
 {
   func_801E29B0_Node **new_var2;
-  int new_var;
-  new_var = 0x24;
   if (func_801C0B8C(0x2E0FFDF) != 0)
   {
-    new_var2 = (func_801E29B0_Node **) (((u8 *) func_801DAAF0) + new_var);
     func_8038BE98(33.2999992f);
-    func_8038BD50((-3.9000001f), (-3.20000005f), 0x4079999A);
-    D_8038BD88((-4.0999999f), 15.3999996f, 0x4236CCCD);
+    func_8038BD50((-3.9000001f), (-3.20000005f), 3.9f);
+    D_8038BD88((-4.0999999f), 15.3999996f, 45.7f);
+    new_var2 = (func_801E29B0_Node **)&D_801DAB14;
     (*new_var2)->unk8->unk8->unk8->unk8->unk24->unk2C->unk4 = (-4.69999981f);
     (*new_var2)->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
     (*new_var2)->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = 69.0f;

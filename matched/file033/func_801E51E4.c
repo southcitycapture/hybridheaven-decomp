@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_801C0DE4(s32, s32, s32);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern f64 func_80034C24();
 extern u64 func_801C0F18(s32, s32);
 extern void func_8038D33C(f32, f32, f32, s32, f32, f32);
@@ -9,7 +9,7 @@ extern void func_801C0EB0(s32, s32);
 
 s32 func_801E51E4(s32 arg0, s32 arg1) {
     u8 *p;
-    if (func_801C0DE4(4, 0, 0x40F00000) != 0) {
+    if (func_801C0DE4(4, 0, 7.5f) != 0) {
         func_801C0EB0(4, 0);
         func_801CC4D8(0, 0x03480027, 0, 0, 15.0f);
         return 4;

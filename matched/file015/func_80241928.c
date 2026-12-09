@@ -22,14 +22,14 @@ extern void func_80133980(s32);
 extern void func_801C3B10(s32);
 extern void func_801C3B2C(s32);
 extern u16 func_801C3B5C(void);
-extern s32 func_801C3D20(f32, f32, s32);
+extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FBB30(void);
 extern func_80241928_StructOuter D_801BBBF0;
 extern f32 D_80258550;
 extern void func_802419BC();
 
 void func_80241928(func_80241928_StructArg *arg0, void *arg1) {
-    if (func_801C3D20(-65.0f, D_80258550, 0x420C0000) != 0) {
+    if (func_801C3D20(-65.0f, D_80258550, 35.0f) != 0) {
         func_80133980(0x78);
         func_801C3B2C(2);
         func_801C3B10(1);

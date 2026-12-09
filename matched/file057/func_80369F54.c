@@ -32,9 +32,6 @@ typedef struct func_8036B7EC_Struct {
 } func_8036B7EC_Struct;
 func_8036B7EC_Struct *func_803698D0(u8 *arg0);
 s32 func_80369CF4(struct func_80369C7C_Obj1 *arg0, s16 arg1);
-typedef struct func_80369F54_StructVec {
-    f32 x, y, z;
-} func_80369F54_StructVec;
 
 typedef struct func_80369F54_StructInfo {
     u8 pad[0x54];
@@ -60,7 +57,7 @@ typedef struct func_80369F54_StructOffsets {
     f32 unk14;
 } func_80369F54_StructOffsets;
 
-func_80369F54_StructVec func_80369F54(s32 arg1, s32 arg2) {
+Vec3f func_80369F54(s32 arg1, s32 arg2) {
     struct func_80369C7C_Obj1 *other;
     func_80369F54_StructInfo *info;
     func_80369F54_StructState *state;
@@ -71,7 +68,7 @@ func_80369F54_StructVec func_80369F54(s32 arg1, s32 arg2) {
     s16 angle;
     f32 sine;
     f32 cosine;
-    func_80369F54_StructVec vec;
+    Vec3f vec;
     f32 delta;
     f32 adjust;
     s32 type;

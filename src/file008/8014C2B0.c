@@ -10,7 +10,7 @@ extern f64 D_801906A0;
 extern f64 D_801906A8;
 extern f64 D_801906B0;
 extern f64 D_801906B8;
-extern s16 func_801FD284(s16, s16, s32, void *);
+extern s16 func_801FD284(s16, s16, f32, void *);
 extern s32 D_801BF180;
 extern s32 func_800178E8();
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
@@ -64,7 +64,7 @@ extern void func_80150C8C();
 extern void func_801C3B7C(s32);
 
 
-typedef struct func_8014C2B0_Struct_Data {
+typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -72,28 +72,28 @@ typedef struct func_8014C2B0_Struct_Data {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8014C2B0_Struct_Data;
+} obj013Init_Struct_Data;
 
-typedef struct func_8014C2B0_Struct_Sub {
+typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
-    func_8014C2B0_Struct_Data *unk30;
-} func_8014C2B0_Struct_Sub;
+    obj013Init_Struct_Data *unk30;
+} obj013Init_Struct_Sub;
 
-typedef struct func_8014C2B0_Struct_Info {
+typedef struct obj013Init_Struct_Info {
     u8 pad0[0x10];
     u32 unk10;
     u32 unk14;
     u32 unk18;
-} func_8014C2B0_Struct_Info;
+} obj013Init_Struct_Info;
 
-typedef struct func_8014C2B0_Struct {
+typedef struct obj013Init_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x2C - 0x28];
     s32 unk2C;
     u8 pad30[0x36 - 0x30];
     u16 unk36;
-    func_8014C2B0_Struct_Info *unk38;
+    obj013Init_Struct_Info *unk38;
     u8 pad3C[0x74 - 0x3C];
     s32 unk74;
     f32 unk78;
@@ -117,9 +117,9 @@ typedef struct func_8014C2B0_Struct {
     u8 unkA4;
     u8 unkA5;
     u8 unkA6;
-} func_8014C2B0_Struct;
+} obj013Init_Struct;
 
-typedef struct func_8014C2B0_Struct_ObjSub {
+typedef struct obj013Init_Struct_ObjSub {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[0x30 - 0x28];
@@ -129,30 +129,30 @@ typedef struct func_8014C2B0_Struct_ObjSub {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_8014C2B0_Struct_ObjSub;
+} obj013Init_Struct_ObjSub;
 
-typedef struct func_8014C2B0_Struct_Obj {
+typedef struct obj013Init_Struct_Obj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_8014C2B0_Struct_ObjSub *unk30;
-} func_8014C2B0_Struct_Obj;
+    obj013Init_Struct_ObjSub *unk30;
+} obj013Init_Struct_Obj;
 
-typedef struct func_8014C2B0_Struct_Pair {
+typedef struct obj013Init_Struct_Pair {
     s16 unk0;
     u16 unk2;
-} func_8014C2B0_Struct_Pair;
+} obj013Init_Struct_Pair;
 
-typedef struct func_8014C2B0_Struct_Table {
-    func_8014C2B0_Struct_Pair *unk0;
+typedef struct obj013Init_Struct_Table {
+    obj013Init_Struct_Pair *unk0;
     u16 unk4;
     u8 pad6[0xE - 0x6];
     u16 unkE;
     u16 unk10;
     u8 pad12[2];
-} func_8014C2B0_Struct_Table;
+} obj013Init_Struct_Table;
 
-typedef struct func_8014C2B0_Struct_G {
+typedef struct obj013Init_Struct_G {
     u8 pad0[0x3A6];
     u8 unk3A6;
     u8 pad3A7[0x3B8 - 0x3A7];
@@ -164,26 +164,26 @@ typedef struct func_8014C2B0_Struct_G {
     u8 unkF33;
     u8 unkF34;
     u8 unkF35;
-} func_8014C2B0_Struct_G;
+} obj013Init_Struct_G;
 
-typedef struct func_8014C2B0_Struct_Arg {
+typedef struct obj013Init_Struct_Arg {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_8014C2B0_Struct_Arg;
+} obj013Init_Struct_Arg;
 
 extern void *func_80005E44(s32, void *);
-extern func_8014C2B0_Struct_Arg D_80164F40;
-extern void (*D_80182268[])(func_8014C2B0_Struct *, func_8014C2B0_Struct_Obj **);
-extern void (*D_80182694[])(func_8014C2B0_Struct *, func_8014C2B0_Struct_Obj **);
-extern func_8014C2B0_Struct_Table D_8018294C[];
+extern obj013Init_Struct_Arg D_80164F40;
+extern void (*D_80182268[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
+extern void (*D_80182694[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
+extern obj013Init_Struct_Table D_8018294C[];
 
-#define G ((func_8014C2B0_Struct_G *)D_801BBBF0)
+#define G ((obj013Init_Struct_G *)D_801BBBF0)
 
-void func_8014C2B0(func_8014C2B0_Struct *arg0, func_8014C2B0_Struct_Obj **arg1) {
-    func_8014C2B0_Struct_Arg s;
-    func_8014C2B0_Struct_Pair *list;
+void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
+    obj013Init_Struct_Arg s;
+    obj013Init_Struct_Pair *list;
     s32 j;
     s32 i;
 
@@ -292,7 +292,7 @@ typedef struct func_8014C72C_Struct_Pos {
 } func_8014C72C_Struct_Pos;
 typedef struct func_8014C72C_Struct_Arg {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *sub;
+    obj013Init_Struct_Sub *sub;
     u8 pad28[4];
     s32 flags;
     u8 pad30[8];
@@ -345,10 +345,10 @@ typedef struct func_8014C72C_Struct_Table {
 #define D_801C3B5C D_801C3B5C__func_8014C72C_4d1ba016
 #define func_8001EAD0 func_8001EAD0__func_8014C72C_4d1ba016
 #define func_8001EB64 func_8001EB64__func_8014C72C_4d1ba016
-#define func_8014C2B0_Struct_Data func_8014C2B0_Struct_Data__func_8014C72C_4d1ba016
-#define func_8014C2B0_Struct_Pair func_8014C2B0_Struct_Pair__func_8014C72C_4d1ba016
-#define func_8014C2B0_Struct_Sub func_8014C2B0_Struct_Sub__func_8014C72C_4d1ba016
-#define func_8014C2B0_Struct_Table func_8014C2B0_Struct_Table__func_8014C72C_4d1ba016
+#define obj013Init_Struct_Data obj013Init_Struct_Data__func_8014C72C_4d1ba016
+#define obj013Init_Struct_Pair obj013Init_Struct_Pair__func_8014C72C_4d1ba016
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_8014C72C_4d1ba016
+#define obj013Init_Struct_Table obj013Init_Struct_Table__func_8014C72C_4d1ba016
 #define func_8014C72C_Struct_Arg func_8014C72C_Struct_Arg__func_8014C72C_4d1ba016
 #define func_8014C72C_Struct_Data func_8014C72C_Struct_Data__func_8014C72C_4d1ba016
 #define func_8014C72C_Struct_G func_8014C72C_Struct_G__func_8014C72C_4d1ba016
@@ -360,23 +360,23 @@ typedef struct func_8014C72C_Struct_Table {
 #define func_8014F330 func_8014F330__func_8014C72C_4d1ba016
 #define func_801506EC func_801506EC__func_8014C72C_4d1ba016
 extern s32 D_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-typedef struct func_8014C2B0_Struct_Pair {
+typedef struct obj013Init_Struct_Pair {
     s16 unk0;
     u16 unk2;
-} func_8014C2B0_Struct_Pair;
-typedef struct func_8014C2B0_Struct_Table {
-    func_8014C2B0_Struct_Pair *unk0;
+} obj013Init_Struct_Pair;
+typedef struct obj013Init_Struct_Table {
+    obj013Init_Struct_Pair *unk0;
     u16 unk4;
     u8 pad6[0xE - 0x6];
     u16 unkE;
     u16 unk10;
     u8 pad12[2];
-} func_8014C2B0_Struct_Table;
-extern func_8014C2B0_Struct_Table D_8018294C[];
+} obj013Init_Struct_Table;
+extern obj013Init_Struct_Table D_8018294C[];
 extern s32 D_801C3B5C(void);
 float func_8001EAD0(short);
 float func_8001EB64(short);
-typedef struct func_8014C2B0_Struct_Data {
+typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -384,11 +384,11 @@ typedef struct func_8014C2B0_Struct_Data {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8014C2B0_Struct_Data;
-typedef struct func_8014C2B0_Struct_Sub {
+} obj013Init_Struct_Data;
+typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
-    func_8014C2B0_Struct_Data *unk30;
-} func_8014C2B0_Struct_Sub;
+    obj013Init_Struct_Data *unk30;
+} obj013Init_Struct_Sub;
 typedef struct func_8014CDA0_Struct {
     u8 pad0[0x92];
     u8 unk92;
@@ -409,7 +409,7 @@ typedef struct func_8014C72C_Struct_Pos {
 } func_8014C72C_Struct_Pos;
 typedef struct func_8014C72C_Struct_Arg {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *sub;
+    obj013Init_Struct_Sub *sub;
     u8 pad28[4];
     s32 flags;
     u8 pad30[8];
@@ -549,10 +549,10 @@ extern void func_8014CDA0();
 #undef D_801C3B5C
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_8014C2B0_Struct_Data
-#undef func_8014C2B0_Struct_Pair
-#undef func_8014C2B0_Struct_Sub
-#undef func_8014C2B0_Struct_Table
+#undef obj013Init_Struct_Data
+#undef obj013Init_Struct_Pair
+#undef obj013Init_Struct_Sub
+#undef obj013Init_Struct_Table
 #undef func_8014C72C_Struct_Arg
 #undef func_8014C72C_Struct_Data
 #undef func_8014C72C_Struct_G
@@ -642,10 +642,10 @@ void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
     u8 enabled;
     u8 mode;
     s32 (*callback)(func_8014CE54_Struct *, s32);
-    func_8014C2B0_Struct_Table *table;
+    obj013Init_Struct_Table *table;
     u16 sound;
     func_8014CE54_Struct_Pos *pos;
-    void (*callback2)(func_8014C2B0_Struct *, func_8014C2B0_Struct_Obj **);
+    void (*callback2)(obj013Init_Struct *, obj013Init_Struct_Obj **);
     s32 action;
 
     callback = D_80182104[D_80182950[arg0->unk90].unk0];
@@ -667,7 +667,7 @@ void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
         arg0->unk94 = 0.0f;
         callback2 = D_80182268[table->unk4];
         if (callback2 != NULL) {
-            callback2((func_8014C2B0_Struct *)arg0, (func_8014C2B0_Struct_Obj **)arg1);
+            callback2((obj013Init_Struct *)arg0, (obj013Init_Struct_Obj **)arg1);
         }
         if (arg0->unkA5 != 0) {
             action = 9;
@@ -783,9 +783,15 @@ void func_8014D190(func_8014D190_Struct *arg0, s32 arg1) {
 
 
 
-void func_8014D204(void *arg0, s32 arg1) {
-    *((u32 *) ((u8 *) arg0 + 0x2C)) &= 0xFFFF7FFF;
-    D_801BBFAC[*((u8 *) arg0 + 0x9C)] = 0;
+typedef struct func_8014D204_Arg0 {
+    u8 pad0[0x2C];
+    u32 unk2C;
+    u8 pad30[0x6C];
+    u8 unk9C;
+} func_8014D204_Arg0;
+void func_8014D204(func_8014D204_Arg0 *arg0, s32 arg1) {
+    arg0->unk2C &= 0xFFFF7FFF;
+    D_801BBFAC[arg0->unk9C] = 0;
     func_800058DC((s32) arg0, func_80126EAC);
 }
 
@@ -842,7 +848,7 @@ typedef struct func_8014D2E0_Struct_G {
 } func_8014D2E0_Struct_G;
 typedef struct func_8014D2E0_Struct {
     u8 pad[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
     func_8014D2E0_Struct_P *unk38;
     u8 pad3C[0x54];
@@ -934,8 +940,8 @@ typedef struct func_8014D6BC_Struct_Table {
 } func_8014D6BC_Struct_Table;
 
 
-s32 func_8014D6BC(func_8014C2B0_Struct *arg0, s32 arg1) {
-    func_8014C2B0_Struct_Data *p;
+s32 func_8014D6BC(obj013Init_Struct *arg0, s32 arg1) {
+    obj013Init_Struct_Data *p;
     func_8014D6BC_Struct_Table *t;
     s32 flag;
     u8 state;
@@ -1015,7 +1021,7 @@ typedef struct func_8014F940_Struct_A {
     func_8014F940_Struct_P *unk38;
 } func_8014F940_Struct_A;
 
-s32 func_8014D978(func_8014D2E0_Struct *arg0, func_8014C2B0_Struct_Sub **arg1)
+s32 func_8014D978(func_8014D2E0_Struct *arg0, obj013Init_Struct_Sub **arg1)
 {
     s32 flag;
     u8 state;
@@ -1125,7 +1131,7 @@ typedef struct func_8014F940_Struct_A {
     func_8014F940_Struct_P *unk38;
 } func_8014F940_Struct_A;
 
-s32 func_8014DF54(func_8014D2E0_Struct *arg0, func_8014C2B0_Struct_Sub **arg1)
+s32 func_8014DF54(func_8014D2E0_Struct *arg0, obj013Init_Struct_Sub **arg1)
 {
     func_8014D2E0_Struct_Table *table;
     f32 value;
@@ -1199,11 +1205,11 @@ end:
 #undef func_8014F940_Struct_P
 
 #define D_8018294C D_8018294C__func_8014E3C8
-#define func_8014C2B0_Struct_Data func_8014C2B0_Struct_Data__func_8014E3C8
-#define func_8014C2B0_Struct_Pair func_8014C2B0_Struct_Pair__func_8014E3C8
-#define func_8014C2B0_Struct_Sub func_8014C2B0_Struct_Sub__func_8014E3C8
-#define func_8014C2B0_Struct_Table func_8014C2B0_Struct_Table__func_8014E3C8
-typedef struct func_8014C2B0_Struct_Data {
+#define obj013Init_Struct_Data obj013Init_Struct_Data__func_8014E3C8
+#define obj013Init_Struct_Pair obj013Init_Struct_Pair__func_8014E3C8
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_8014E3C8
+#define obj013Init_Struct_Table obj013Init_Struct_Table__func_8014E3C8
+typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1211,24 +1217,24 @@ typedef struct func_8014C2B0_Struct_Data {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8014C2B0_Struct_Data;
-typedef struct func_8014C2B0_Struct_Sub {
+} obj013Init_Struct_Data;
+typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
-    func_8014C2B0_Struct_Data *unk30;
-} func_8014C2B0_Struct_Sub;
-typedef struct func_8014C2B0_Struct_Pair {
+    obj013Init_Struct_Data *unk30;
+} obj013Init_Struct_Sub;
+typedef struct obj013Init_Struct_Pair {
     s16 unk0;
     u16 unk2;
-} func_8014C2B0_Struct_Pair;
-typedef struct func_8014C2B0_Struct_Table {
-    func_8014C2B0_Struct_Pair *unk0;
+} obj013Init_Struct_Pair;
+typedef struct obj013Init_Struct_Table {
+    obj013Init_Struct_Pair *unk0;
     u16 unk4;
     u8 pad6[0xE - 0x6];
     u16 unkE;
     u16 unk10;
     u8 pad12[2];
-} func_8014C2B0_Struct_Table;
-extern func_8014C2B0_Struct_Table D_8018294C[];
+} obj013Init_Struct_Table;
+extern obj013Init_Struct_Table D_8018294C[];
 
 typedef struct func_8014E3C8_Struct_Pos {
     u8 pad0[0x6];
@@ -1238,7 +1244,7 @@ typedef struct func_8014E3C8_Struct_Pos {
 } func_8014E3C8_Struct_Pos;
 typedef struct func_8014E3C8_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
     func_8014E3C8_Struct_Pos *unk38;
     u8 pad3C[0x38];
@@ -1273,7 +1279,7 @@ typedef struct func_8014E3C8_Struct_Pos {
 } func_8014E3C8_Struct_Pos;
 typedef struct func_8014E3C8_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
     func_8014E3C8_Struct_Pos *unk38;
     u8 pad3C[0x38];
@@ -1293,7 +1299,7 @@ typedef struct func_8014E3C8_Struct_Table {
 #define ET ((func_8014E3C8_Struct_Table *)D_8018294C)
 #define MOVE(i, field, op, fn) arg1[i]->unk30->field op (f64)fn(arg0->unk24->unk30->unk12) * (f64)ET[arg0->unk90].unk8
 
-s32 func_8014E3C8(func_8014E3C8_Struct *arg0, func_8014C2B0_Struct_Sub **arg1) {
+s32 func_8014E3C8(func_8014E3C8_Struct *arg0, obj013Init_Struct_Sub **arg1) {
     u16 sound;
     f32 cur;
     func_8014E3C8_Struct_Table *table;
@@ -1385,10 +1391,10 @@ done:
 #undef ET
 #undef MOVE
 #undef D_8018294C
-#undef func_8014C2B0_Struct_Data
-#undef func_8014C2B0_Struct_Pair
-#undef func_8014C2B0_Struct_Sub
-#undef func_8014C2B0_Struct_Table
+#undef obj013Init_Struct_Data
+#undef obj013Init_Struct_Pair
+#undef obj013Init_Struct_Sub
+#undef obj013Init_Struct_Table
 
 #define DTI(i) (*(func_8014D2E0_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
 #define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
@@ -1445,10 +1451,10 @@ end:
 #undef GD
 
 #define D_801C3B5C D_801C3B5C__func_8014F070
-#define func_8014C2B0_Struct_Data func_8014C2B0_Struct_Data__func_8014F070
-#define func_8014C2B0_Struct_Sub func_8014C2B0_Struct_Sub__func_8014F070
+#define obj013Init_Struct_Data obj013Init_Struct_Data__func_8014F070
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_8014F070
 #define func_8014F940_Struct_P func_8014F940_Struct_P__func_8014F070
-typedef struct func_8014C2B0_Struct_Data {
+typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1456,11 +1462,11 @@ typedef struct func_8014C2B0_Struct_Data {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8014C2B0_Struct_Data;
-typedef struct func_8014C2B0_Struct_Sub {
+} obj013Init_Struct_Data;
+typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
-    func_8014C2B0_Struct_Data *unk30;
-} func_8014C2B0_Struct_Sub;
+    obj013Init_Struct_Data *unk30;
+} obj013Init_Struct_Sub;
 typedef struct func_8014F940_Struct_P {
     u8 pad0[6];
     s16 unk6;
@@ -1482,7 +1488,7 @@ typedef struct func_8014F070_Struct_G {
 } func_8014F070_Struct_G;
 typedef struct func_8014F070_Struct {
     u8 pad[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
     struct func_8014F940_Struct_P *unk38;
     u8 pad3C[0x54];
@@ -1492,7 +1498,7 @@ typedef struct func_8014F070_Struct {
 extern s32 D_801C3B5C(void);
 
 s32 func_8014F070(func_8014F070_Struct *arg0, s32 arg1) {
-    func_8014C2B0_Struct_Data *data;
+    obj013Init_Struct_Data *data;
     func_8014F070_Struct_Table *entry;
     s32 flag;
     u8 state;
@@ -1556,8 +1562,8 @@ done:
     return 1;
 }
 #undef D_801C3B5C
-#undef func_8014C2B0_Struct_Data
-#undef func_8014C2B0_Struct_Sub
+#undef obj013Init_Struct_Data
+#undef obj013Init_Struct_Sub
 #undef func_8014F940_Struct_P
 
 
@@ -1670,7 +1676,7 @@ typedef struct func_8014F400_Struct_Pos {
 
 typedef struct func_8014F400_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
     func_8014F400_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];
@@ -1749,7 +1755,7 @@ typedef struct func_8014F400_Struct_Pos {
 
 typedef struct func_8014F400_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
     func_8014F400_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];
@@ -2209,12 +2215,10 @@ struct func_80150314_Struct {
 };
 
 void func_80150314(struct func_80150314_Struct *arg0, u8 arg1) {
-    f32 temp;
 
-    temp = 0.0f;
     arg0->unk90 = arg1;
     arg0->unk93 = 0;
-    arg0->unk94 = temp;
+    arg0->unk94 = 0.0f;
 }
 
 #ifndef GG
@@ -2229,7 +2233,7 @@ typedef struct func_8015032C_Struct_P {
 } func_8015032C_Struct_P;
 typedef struct func_8015032C_Struct_O {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
     func_8015032C_Struct_P *unk38;
 } func_8015032C_Struct_O;
@@ -2323,10 +2327,8 @@ int func_8015032C(float x, float y, float z, struct func_8015032C_Struct_Result 
 
 
 s32 func_80150584(void) {
-    s32 ret;
 
-    ret = 0;
-    return (D_801BC025 & 1) ? 1 : ret;
+    return (D_801BC025 & 1) ? 1 : 0;
 }
 
 
@@ -2394,17 +2396,22 @@ s32 func_80150614(void) {
 
 
 
+typedef struct func_8015067C_Temp_v0 {
+    u8 pad0[0xA0];
+    u16 unkA0;
+    u16 unkA2;
+} func_8015067C_Temp_v0;
 s32 func_8015067C(u16 arg0, u16 arg1) {
-    void *temp_v0;
+    func_8015067C_Temp_v0 *temp_v0;
 
     arg0 &= 0xFFFF;
     if (arg0 < (s32) D_801BBFA8) {
         temp_v0 = (void *) func_801505AC(arg0);
         if (arg1 == 1) {
-            return *(u16 *) ((u8 *) temp_v0 + 0xA0);
+            return temp_v0->unkA0;
         }
         if (arg1 == 2) {
-            return *(u16 *) ((u8 *) temp_v0 + 0xA2);
+            return temp_v0->unkA2;
         }
         goto block_5;
     }
@@ -2435,8 +2442,8 @@ void func_80150734(s32 arg0, s32 arg1) {
 
 #undef TBL
 #define D_801906EC D_801906EC__func_80150794
-#define func_8014C2B0_Struct_Data func_8014C2B0_Struct_Data__func_80150794
-#define func_8014C2B0_Struct_Sub func_8014C2B0_Struct_Sub__func_80150794
+#define obj013Init_Struct_Data obj013Init_Struct_Data__func_80150794
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_80150794
 #define func_8014F400_Struct func_8014F400_Struct__func_80150794
 #define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__func_80150794
 #define func_8014F400_Struct_Table func_8014F400_Struct_Table__func_80150794
@@ -2449,7 +2456,7 @@ typedef struct func_8014F400_Struct_Table {
     u8 padE[0x14 - 0xE];
 } func_8014F400_Struct_Table;
 #define TBL ((func_8014F400_Struct_Table *)D_8018294C)
-typedef struct func_8014C2B0_Struct_Data {
+typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2457,11 +2464,11 @@ typedef struct func_8014C2B0_Struct_Data {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8014C2B0_Struct_Data;
-typedef struct func_8014C2B0_Struct_Sub {
+} obj013Init_Struct_Data;
+typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
-    func_8014C2B0_Struct_Data *unk30;
-} func_8014C2B0_Struct_Sub;
+    obj013Init_Struct_Data *unk30;
+} obj013Init_Struct_Sub;
 typedef struct func_8014F400_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
@@ -2470,7 +2477,7 @@ typedef struct func_8014F400_Struct_Pos {
 } func_8014F400_Struct_Pos;
 typedef struct func_8014F400_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
     func_8014F400_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];
@@ -2493,8 +2500,8 @@ typedef struct func_80150794_Struct_Local {
 extern f32 D_801906EC;
 
 #undef D_801906EC
-#undef func_8014C2B0_Struct_Data
-#undef func_8014C2B0_Struct_Sub
+#undef obj013Init_Struct_Data
+#undef obj013Init_Struct_Sub
 #undef func_8014F400_Struct
 #undef func_8014F400_Struct_Pos
 #undef func_8014F400_Struct_Table
@@ -2502,31 +2509,31 @@ extern f32 D_801906EC;
 #define D_8018294C D_8018294C__func_80150794_0565bea3
 #define func_8001EAD0 func_8001EAD0__func_80150794_0565bea3
 #define func_8001EB64 func_8001EB64__func_80150794_0565bea3
-#define func_8014C2B0_Struct_Data func_8014C2B0_Struct_Data__func_80150794_0565bea3
-#define func_8014C2B0_Struct_Pair func_8014C2B0_Struct_Pair__func_80150794_0565bea3
-#define func_8014C2B0_Struct_Sub func_8014C2B0_Struct_Sub__func_80150794_0565bea3
-#define func_8014C2B0_Struct_Table func_8014C2B0_Struct_Table__func_80150794_0565bea3
+#define obj013Init_Struct_Data obj013Init_Struct_Data__func_80150794_0565bea3
+#define obj013Init_Struct_Pair obj013Init_Struct_Pair__func_80150794_0565bea3
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_80150794_0565bea3
+#define obj013Init_Struct_Table obj013Init_Struct_Table__func_80150794_0565bea3
 #define func_8014F400_Struct func_8014F400_Struct__func_80150794_0565bea3
 #define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__func_80150794_0565bea3
 #define func_8014F400_Struct_Table func_8014F400_Struct_Table__func_80150794_0565bea3
 #define func_80150794_Struct_Local func_80150794_Struct_Local__func_80150794_0565bea3
 #define func_80150970 func_80150970__func_80150794_0565bea3
-typedef struct func_8014C2B0_Struct_Pair {
+typedef struct obj013Init_Struct_Pair {
     s16 unk0;
     u16 unk2;
-} func_8014C2B0_Struct_Pair;
-typedef struct func_8014C2B0_Struct_Table {
-    func_8014C2B0_Struct_Pair *unk0;
+} obj013Init_Struct_Pair;
+typedef struct obj013Init_Struct_Table {
+    obj013Init_Struct_Pair *unk0;
     u16 unk4;
     u8 pad6[0xE - 0x6];
     u16 unkE;
     u16 unk10;
     u8 pad12[2];
-} func_8014C2B0_Struct_Table;
-extern func_8014C2B0_Struct_Table D_8018294C[];
+} obj013Init_Struct_Table;
+extern obj013Init_Struct_Table D_8018294C[];
 float func_8001EAD0(short);
 float func_8001EB64(short);
-typedef struct func_8014C2B0_Struct_Data {
+typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2534,11 +2541,11 @@ typedef struct func_8014C2B0_Struct_Data {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8014C2B0_Struct_Data;
-typedef struct func_8014C2B0_Struct_Sub {
+} obj013Init_Struct_Data;
+typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
-    func_8014C2B0_Struct_Data *unk30;
-} func_8014C2B0_Struct_Sub;
+    obj013Init_Struct_Data *unk30;
+} obj013Init_Struct_Sub;
 typedef struct func_8014F400_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
@@ -2547,7 +2554,7 @@ typedef struct func_8014F400_Struct_Pos {
 } func_8014F400_Struct_Pos;
 typedef struct func_8014F400_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
     func_8014F400_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];
@@ -2602,26 +2609,26 @@ void func_80150794(func_8014F400_Struct *arg0, s32 arg1) {
 #undef D_8018294C
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_8014C2B0_Struct_Data
-#undef func_8014C2B0_Struct_Pair
-#undef func_8014C2B0_Struct_Sub
-#undef func_8014C2B0_Struct_Table
+#undef obj013Init_Struct_Data
+#undef obj013Init_Struct_Pair
+#undef obj013Init_Struct_Sub
+#undef obj013Init_Struct_Table
 #undef func_8014F400_Struct
 #undef func_8014F400_Struct_Pos
 #undef func_8014F400_Struct_Table
 #undef func_80150794_Struct_Local
 #undef func_80150970
 #define D_801906EC D_801906EC__func_80150794
-#define func_8014C2B0_Struct_Data func_8014C2B0_Struct_Data__func_80150794
-#define func_8014C2B0_Struct_Sub func_8014C2B0_Struct_Sub__func_80150794
+#define obj013Init_Struct_Data obj013Init_Struct_Data__func_80150794
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_80150794
 #define func_8014F400_Struct func_8014F400_Struct__func_80150794
 #define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__func_80150794
 #define func_8014F400_Struct_Table func_8014F400_Struct_Table__func_80150794
 #define func_80150970 func_80150970__func_80150794
 #undef TBL
 #undef D_801906EC
-#undef func_8014C2B0_Struct_Data
-#undef func_8014C2B0_Struct_Sub
+#undef obj013Init_Struct_Data
+#undef obj013Init_Struct_Sub
 #undef func_8014F400_Struct
 #undef func_8014F400_Struct_Pos
 #undef func_8014F400_Struct_Table
@@ -2717,7 +2724,7 @@ void func_801509D8(struct func_801509D8_Struct *arg0, s32 arg1) {
     } else {
         var_a1 = arg0->unk24->unk30->unk12;
     }
-    ((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12 = func_801FD284(((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12, var_a1, 0x3DCCCCCD, arg0);
+    ((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12 = func_801FD284(((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12, var_a1, 0.1f, arg0);
     if (func_801C3044() == 0) {
         sp20.a = 0x1000;
         sp20.b = 0x0168002D;
@@ -2735,7 +2742,7 @@ extern void func_80150B30(s32 arg0, s32 arg1);
 extern void func_801C3B5C();
 extern s32 D_8012FFC0();
 
-void func_80150AB4(func_8014C2B0_Struct *arg0, s32 arg1) {
+void func_80150AB4(obj013Init_Struct *arg0, s32 arg1) {
     if (func_801C3044() == 0) {
         func_80020718(0x3DE);
         if (D_8012FFC0() >= (s32)arg0->unkA6) {

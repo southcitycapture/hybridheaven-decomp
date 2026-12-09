@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 arg0, s32 arg1, s32 arg2);
+extern s32 func_801C0DE4(s32 arg0, s32 arg1, f32 arg2);
 extern void func_801C0EB0(s32 arg0, s32 arg1);
 extern u64 func_801C0F18(s32 arg0, s32 arg1);
 extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
@@ -31,7 +31,7 @@ extern void func_8038D28C();
 s32 func_801E4744(s32 arg0, s32 arg1) {
     u64 temp_ret;
 
-    if (func_801C0DE4(4, 0, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 0, 2.0f) != 0) {
         func_801C0EB0(4, 0);
         func_801CC4D8(0, 0x0348005E, 0, 0, 8.0f);
         return 4;

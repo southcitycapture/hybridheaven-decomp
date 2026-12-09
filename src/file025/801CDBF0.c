@@ -2,7 +2,7 @@
 
 extern void func_800058DC(s32 arg0, void *arg1);
 extern s32 D_801DABCC;
-void func_801CDC8C(s32 arg0, s32 arg1);
+void obj038Main(s32 arg0, s32 arg1);
 extern s32 D_801DAC48;
 extern s32 D_801DAC4C;
 extern s32 D_801DABD0;
@@ -17,7 +17,7 @@ extern func_801CDD3C_StructGfx D_801E0F10[];
 void func_801CDDF8(void);
 extern s32 func_801BF6C4(s32);
 
-void func_801CDBF0(s32 arg0, s32 arg1)
+void obj038Init(s32 arg0, s32 arg1)
 {
   func_801CDD3C_StructGfx *g;
   func_801CDD3C_StructGfx *new_var;
@@ -35,14 +35,14 @@ void func_801CDBF0(s32 arg0, s32 arg1)
   D_801DABE8++;
   g->w1 = 0;
   g->w0 = 0xDF000000;
-  func_800058DC(arg0, (void *) func_801CDC8C);
+  func_800058DC(arg0, (void *) obj038Main);
 }
 
 
 extern s32 func_801BF968(void);
 extern void func_801CDCD0();
 
-void func_801CDC8C(s32 arg0, s32 arg1) {
+void obj038Main(s32 arg0, s32 arg1) {
     D_801DABCC = 1;
     if (func_801BF968() != 0) {
         func_800058DC(arg0, func_801CDCD0);
@@ -129,7 +129,7 @@ void func_801CDE28(s32 arg0, s32 arg1) {
 void func_801CDE34(s32 arg0, s32 arg1) {
     s32 temp = D_801DAC48;
 
-    func_800058DC(temp, (void *) func_801CDC8C);
+    func_800058DC(temp, (void *) obj038Main);
 }
 
 

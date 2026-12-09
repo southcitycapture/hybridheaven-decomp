@@ -23,20 +23,18 @@ s32 func_801E1BE0(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 D_8038C17C(f32, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern s32 D_8038C17C(f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 s32 func_801E1C74(s32 arg0, s32 arg1) {
     f32 a;
     f32 b;
     f32 c;
     f32 d;
-    f32 e;
 
     a = (125.6f);
     b = (9.7f);
     c = (79.2f);
     d = (33.3f);
-    e = (2.4f);
-    if (D_8038C17C(0.0f, e, 0.0f, 0x4220CCCD, a, 0.0f, 9.5f, a, 0.0f, b, c, 0.0f, b, c, d, d) != 0) {
+    if (D_8038C17C(0.0f, 2.4f, 0.0f, 40.2f, a, 0.0f, 9.5f, a, 0.0f, b, c, 0.0f, b, c, d, d) != 0) {
         D_8038C158();
         return 2;
     }
@@ -46,7 +44,7 @@ s32 func_801E1C74(s32 arg0, s32 arg1) {
 s32 func_801E1D24(s32 arg0, s32 arg1) {
     f32 a = (79.2f);
     f32 b = (33.3f);
-    if (D_8038C17C(0.0f, 2.0f, 0.0f, 0x41180000, (125.6f), (1.9f), (17.3f), (97.9f), 0.0f, (9.7f), a, 1.5f, (14.6f), a, b, b) != 0) {
+    if (D_8038C17C(0.0f, 2.0f, 0.0f, 9.5f, (125.6f), (1.9f), (17.3f), (97.9f), 0.0f, (9.7f), a, 1.5f, (14.6f), a, b, b) != 0) {
         return 3;
     }
     return 2;
@@ -155,10 +153,8 @@ s32 func_801E20D8(s32 arg0, s32 arg1) {
     f32 x;
     f32 y;
 
-    do {
-        x = 10.6999998f;
+    x = 10.6999998f;
         y = 56.7000008f;
-    } while (0);
     if (func_8038C17C(0.0f, 7.99999809f, 0.0f, x,
                       y, 0.0f, x, y,
                       0.0f, 13.0f, 43.5f, 0.0f, 13.0f, 43.5f,
@@ -567,8 +563,6 @@ extern u8 func_801D9F00[];
 #define S(n) T->e[n]->unk30
 
 s32 func_801E2D10(s32 arg0, f32 arg1) {
-#define i arg0
-#define f1 arg1
     f32 f2;
 
     func_80005E44(D_8038D8CC, D_801E9D68);
@@ -577,17 +571,17 @@ s32 func_801E2D10(s32 arg0, f32 arg1) {
     func_80005E44(D_8038D8CC, D_801E9D68);
     func_80005E44(D_8038D8CC, D_801E9D68);
     func_80005E44(D_8038D8CC, D_8038D89C);
-    for (i = 0; i < 3; i++) {
+    for (arg0 = 0; arg0 < 3; arg0++) {
         func_80005E44(D_8038D8CC, D_801E9D78);
     }
     func_80005E44(D_8038D8CC, D_8038D89C);
     func_80005E44(D_8038D8CC, D_801E9D68);
     func_80005E44(D_8038D8CC, D_801E9D78);
     func_80005E44(D_8038D8CC, D_8038D89C);
-    for (i = 0; i < 5; i++) {
+    for (arg0 = 0; arg0 < 5; arg0++) {
         func_80005E44(D_8038D8CC, D_801E9D68);
     }
-    for (i = 0; i < 4; i++) {
+    for (arg0 = 0; arg0 < 4; arg0++) {
         func_80005E44(D_8038D8CC, D_8038D89C);
     }
     func_80005E44(D_8038D8CC, D_8038D89C);
@@ -833,24 +827,24 @@ s32 func_801E2D10(s32 arg0, f32 arg1) {
     S(5)->unk18 = 1.0f;
     S(5)->unk1C = 1.0f;
     S(5)->unk20 = 1.0f;
-    for (i = 0; i < 3; i++) {
-        S(i + 6)->unk4 = 0.0f;
-        S(i + 6)->unk8 = 0.0f;
-        S(i + 6)->unkC = 0.0f;
-        S(i + 6)->unk12 = 0;
-        S(i + 6)->unk18 = 1.0f;
-        S(i + 6)->unk1C = 1.0f;
-        S(i + 6)->unk20 = 1.0f;
+    for (arg0 = 0; arg0 < 3; arg0++) {
+        S(arg0 + 6)->unk4 = 0.0f;
+        S(arg0 + 6)->unk8 = 0.0f;
+        S(arg0 + 6)->unkC = 0.0f;
+        S(arg0 + 6)->unk12 = 0;
+        S(arg0 + 6)->unk18 = 1.0f;
+        S(arg0 + 6)->unk1C = 1.0f;
+        S(arg0 + 6)->unk20 = 1.0f;
     }
-    f1 = 0.400000006f;
+    arg1 = 0.400000006f;
     f2 = 0.00999999978f;
     S(9)->unk4 = 0.0f;
     S(9)->unk8 = 0.0f;
     S(9)->unkC = 0.0f;
     S(9)->unk12 = 0;
-    S(9)->unk18 = f1;
-    S(9)->unk1C = f1;
-    S(9)->unk20 = f1;
+    S(9)->unk18 = arg1;
+    S(9)->unk1C = arg1;
+    S(9)->unk20 = arg1;
     S(10)->unk4 = 0.0f;
     S(10)->unk8 = -20.0f;
     S(10)->unkC = 0.0f;
@@ -872,14 +866,14 @@ s32 func_801E2D10(s32 arg0, f32 arg1) {
     S(12)->unk18 = 1.0f;
     S(12)->unk1C = 1.0f;
     S(12)->unk20 = 1.0f;
-    for (i = 0; i < 5; i++) {
-        S(i + 13)->unk4 = 0.0f;
-        S(i + 13)->unk8 = 0.0f;
-        S(i + 13)->unkC = 0.0f;
-        S(i + 13)->unk12 = 0;
-        S(i + 13)->unk18 = 1.0f;
-        S(i + 13)->unk1C = 1.0f;
-        S(i + 13)->unk20 = 1.0f;
+    for (arg0 = 0; arg0 < 5; arg0++) {
+        S(arg0 + 13)->unk4 = 0.0f;
+        S(arg0 + 13)->unk8 = 0.0f;
+        S(arg0 + 13)->unkC = 0.0f;
+        S(arg0 + 13)->unk12 = 0;
+        S(arg0 + 13)->unk18 = 1.0f;
+        S(arg0 + 13)->unk1C = 1.0f;
+        S(arg0 + 13)->unk20 = 1.0f;
     }
     S(18)->unk4 = 0.0f;
     S(18)->unk8 = 0.0f;
@@ -888,14 +882,14 @@ s32 func_801E2D10(s32 arg0, f32 arg1) {
     S(18)->unk18 = 1.0f;
     S(18)->unk1C = 1.0f;
     S(18)->unk20 = 1.0f;
-    for (i = 0; i < 4; i++) {
-        S(i + 19)->unk4 = 0.0f;
-        S(i + 19)->unk8 = 0.0f;
-        S(i + 19)->unkC = 0.0f;
-        S(i + 19)->unk12 = 0;
-        S(i + 19)->unk18 = 1.0f;
-        S(i + 19)->unk1C = 1.0f;
-        S(i + 19)->unk20 = 1.0f;
+    for (arg0 = 0; arg0 < 4; arg0++) {
+        S(arg0 + 19)->unk4 = 0.0f;
+        S(arg0 + 19)->unk8 = 0.0f;
+        S(arg0 + 19)->unkC = 0.0f;
+        S(arg0 + 19)->unk12 = 0;
+        S(arg0 + 19)->unk18 = 1.0f;
+        S(arg0 + 19)->unk1C = 1.0f;
+        S(arg0 + 19)->unk20 = 1.0f;
     }
     return 2;
 }
@@ -1991,8 +1985,7 @@ s32 func_801E6064(s32 arg0, s32 arg1) {
         return 5;
     }
     {
-        f32 scale = 64.0f;
-        f32 q = func_801C1134(3, 6) / scale;
+        f32 q = func_801C1134(3, 6) / (f32)0x40;
         ((func_801E6064_StructP *)D_8038D8D0)->unk24->unk30->unkC = (43.5f - D_801EA5F8) * q + D_801EA5F8;
     }
     func_801E5C00();
@@ -2452,16 +2445,14 @@ struct func_801E6D14_Struct_C {
 
 s32 func_801E6D14(s32 arg0, s32 arg1) {
     u32 temp_v1;
-    f32 scale;
     f32 q;
 
-    scale = 127.0f;
     if (func_801C1088(3, 8, 0x1E) != 0) {
         func_801C10D8(3, 8);
         return 7;
     }
     q = (f32) func_801C1134(3, 8) / 30.0f;
-    temp_v1 = (u32) (scale * q);
+    temp_v1 = (u32) (127.0f * q);
     ((struct func_801E6D14_Struct_C *) ((struct func_801E6D14_Struct_A *) D_8038D8D0)->unk2C->unk30)->unk4B = (s8) temp_v1;
     ((struct func_801E6D14_Struct_C *) ((struct func_801E6D14_Struct_A *) D_8038D8D0)->unk2C->unk30)->unk4F = (s8) temp_v1;
     func_801E685C();
@@ -3257,15 +3248,13 @@ typedef struct func_801E807C_Struct0 { u8 pad[8]; func_801E807C_Struct1 *p; } fu
 #define func_801E807C_CHAIN (((func_801E807C_Struct0 *)D_801DAB14)->p->p->p)
 
 s32 func_801E807C(s32 arg0, s32 arg1) {
-    f32 k;
     f32 t;
     func_801E807C_Struct3 *c;
 
     t = (f32)(func_80034C24(func_801C0F18(4, 0)) / 1000000.0) / 4.4000001f;
-    k = 4.4000001f;
     func_801E807C_CHAIN->a = t * (-2.9000001f) + 7.4000001f;
     func_801E807C_CHAIN->c = t * (-42.6999969f) + 128.5f;
-    if (func_801C0DE4(4, 0, k) != 0) {
+    if (func_801C0DE4(4, 0, 4.4000001f) != 0) {
         func_801C0EB0(4, 0);
         func_801CC4D8(0, 0x0348007A, 0, 0, 5.0f);
         return 6;

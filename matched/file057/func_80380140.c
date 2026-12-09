@@ -29,7 +29,9 @@ typedef struct func_80380140_StructQ { s32 w[4]; } func_80380140_StructQ;
 typedef struct func_80380140_StructC {
     u8 pad0[4]; f32 unk4, unk8, unkC; u8 pad1[8];
     f32 unk18, unk1C, unk20; s32 unk24; u8 pad2[8]; s32 unk30;
-    u8 pad3[0x14]; u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E;
+    u8 pad3[0xC];
+    s32 unk40;
+    u8 pad44[0x4]; u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E;
 } func_80380140_StructC;
 typedef struct func_80380140_StructB { u8 pad[0x30]; func_80380140_StructC *unk30; } func_80380140_StructB;
 typedef struct func_80380140_StructA {
@@ -43,7 +45,7 @@ typedef struct func_80380140_StructE {
 extern func_80380140_StructA *func_8012C4D0(s32, func_80380140_StructV, s32);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, u16, u16);
-extern void func_8012CF8C(void *, void *, u16, u16);
+extern void func_8012CF8C(void *, s32 *, u16, u16);
 typedef enum { RESOURCE_NONE = 0 } ResourceID;
 extern void func_8012D814(void *, ResourceID, u16, f32, s32);
 extern func_80380140_StructV D_803897F4;
@@ -94,7 +96,7 @@ s32 func_80380140(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
             }
         }
         if (s1->unkA != 0) {
-            func_8012CF8C(s0, (u8 *)s0->unk24->unk30 + 0x40, s1->unkA, s1->unkC);
+            func_8012CF8C(s0, &s0->unk24->unk30->unk40, s1->unkA, s1->unkC);
         }
         s0->unk24->unk30->unk24 = s1->unk14;
         s0->unk24->unk30->unk30 = s1->unk18 | 0x40000000;

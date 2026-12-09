@@ -23,7 +23,7 @@ extern void func_800058DC(void *, void *);
 extern void func_801C2580();
 extern s32 func_80011140(s32, s32, struct func_801C2E20_Struct10, s32);
 extern s32 func_801C3B48(s32);
-extern s16 func_801FD284();
+extern s16 func_801FD284(s16, s16, f32);
 extern struct func_801C2E20_Struct10 D_801E0B10;
 
 void func_801C2E20(struct func_801C2E20_Struct0 *arg0, s32 arg1) {
@@ -35,7 +35,7 @@ void func_801C2E20(struct func_801C2E20_Struct0 *arg0, s32 arg1) {
         func_800058DC(arg0, &func_801C2580);
         return;
     }
-    ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12 = func_801FD284(((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12, ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1D4, 0x3DCCCCCD, arg0);
+    ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12 = func_801FD284(((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12, ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1D4, 0.1f);
     if (func_80011140(arg1, sp24, D_801E0B10, 0x19) != 0) {
         func_801C3BAC(0);
         func_801C3B48(4);

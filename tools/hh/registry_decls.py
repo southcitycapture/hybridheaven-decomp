@@ -20,6 +20,8 @@ it uses a type name the snippet does not have. src/ is never touched.
 """
 import argparse, json, os, re, sys
 from collections import Counter, defaultdict
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 HH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 
 ALIAS = re.compile(r"^\s*#\s*define\s+(\w+)\s+[A-Za-z_]\w*\s*$")      # N N__func, and file009's `func_X D_X`
@@ -36,7 +38,7 @@ def signature(line):
     """(return type and name, parameter types or None for an old-style `()`) of a one-line function declaration or
     definition head, parameter names dropped; None if it is not one."""
     flat = " ".join(re.sub(r"/\*.*?\*/|//.*$", "", line).replace("extern ", " ").split())
-    m = re.match(r"^(.*?\b(?:func|D)_[0-9A-F]{8})\s*\((.*)\)\s*;?\s*$", flat)
+    m = re.match((r"^(.*?\b" + SYM + r")\s*\((.*)\)\s*;?\s*$"), flat)
     if not m or "(" in m.group(1): return None
     inner = m.group(2).strip()
     if not inner: return m.group(1).replace(" *", "*"), None
@@ -82,7 +84,7 @@ def in_force(source, S, R, aliases=None, heads=None):
             # are compiled under D_X's declaration
             for n, target in alias.items():
                 l = decls.get((target, alias.get(target)))
-                if n not in out[starts[i]] and l and l not in (DEFINED, OTHER) and re.match(r"(?:func|D)_[0-9A-F]{8}$", target):
+                if n not in out[starts[i]] and l and l not in (DEFINED, OTHER) and re.match((SYM + r"$"), target):
                     out[starts[i]][n] = re.sub(r"\b%s\b" % target, n, l)
             if aliases is not None: aliases[starts[i]] = dict(alias)      # the `#define N M` in force there
             decls[starts[i], alias.get(starts[i])] = DEFINED      # from here on the definition is the declaration
@@ -157,7 +159,7 @@ def undeclared(snips, force, S):
             depth += l.count("{") - l.count("}")
             if n: own.add(n)
         words = set(re.findall(r"[A-Za-z_]\w*", t)) | KEYWORDS | (BASIC if "#include" in t else set())
-        for n in sorted(set(re.findall(r"\b((?:func|D)_[0-9A-F]{8})\b", t)) - own):
+        for n in sorted(set(re.findall((r"\b(" + SYM + r")\b"), t)) - own):
             l = force.get(f, {}).get(n)
             if not l or l in (DEFINED, OTHER): continue
             # a function of the unit called under another declaration than its definition (file009 func_801CD728
@@ -231,7 +233,7 @@ def never_in_force(snippet, name, force, aliases, source, S):
         n = S.decl_name(l, depth) if not l.lstrip().startswith("#") else None
         depth += l.count("{") - l.count("}")
         target = aliases.get(name, {}).get(n) if n else None
-        if (n and n != name and re.match(r"func_[0-9A-F]{8}$", n) and target and n not in force[name] and ";" in l
+        if (n and n != name and re.match((FUNC + r"$"), n) and target and n not in force[name] and ";" in l
                 and not several(l) and not re.search(r"\b%s\b\s*(?:\(|\[|;)" % re.escape(target), re.sub(r"(?m)^\s*#.*$", "", source))
                 and re.search(r"\b%s\s*\(" % n, snippet.replace(l, ""))):
             gone.append((n, l)); continue

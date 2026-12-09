@@ -6,7 +6,7 @@ typedef struct func_80004310_Struct {
 } func_80004310_Struct;
 extern func_80004310_Struct D_800892B0;
 s32 func_80004838(s32, s32);
-extern s32 func_8001F290();
+extern s32 heapMalloc();
 
 
 typedef struct func_80004560_StructEntry {
@@ -28,7 +28,7 @@ s32 func_80004560(s32 arg0) {
     if (D_8008D558 == 0) {
         entry = (func_80004560_StructEntry *) ((s32) &D_80037C5C[arg0 * 2] - 8);
         ((func_80004560_StructState *) &D_800892B0)->data =
-            func_8001F290(entry->end - entry->start);
+            heapMalloc(entry->end - entry->start);
         func_8001752C(arg0, ((func_80004560_StructState *) &D_800892B0)->data);
     }
     if (func_80004838(arg0, ((func_80004560_StructState *) &D_800892B0)->data) == 0) {

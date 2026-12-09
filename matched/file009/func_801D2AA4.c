@@ -45,14 +45,12 @@ void func_801D2AA4(func_801D2AA4_Struct *arg0, s32 **arg1) {
     s32 i;
     func_801D2AA4_Obj *o;
     f64 k1;
-    f64 k9;
     f32 x;
     f32 z;
 
     func_801CD878(arg0, arg1);
     i = 0;
     if (arg0->unk94 > 0) {
-        k9 = 0.9;
         k1 = 0.1;
         do {
             o = *(func_801D2AA4_Obj **)((u8 *)arg1[i] + 0x30);
@@ -63,7 +61,7 @@ void func_801D2AA4(func_801D2AA4_Struct *arg0, s32 **arg1) {
         l:
             o->unk4 = x + (x - arg0->unk6C) * k1;
             o->unkC = z + (z - arg0->unk74) * k1;
-            o->unk20 = o->unk20 * k9;
+            o->unk20 = o->unk20 * 0.9;
             o->unk1C = o->unk20;
             goto m;
         m:

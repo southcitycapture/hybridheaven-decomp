@@ -26,7 +26,7 @@ typedef struct func_80130E34_StructY {
     u8 padC[6];
     s16 offset[1];
 } func_80130E34_StructY;
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 
 f32 func_80130E34(func_80130E34_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5) {
     s32 displayMode;
@@ -38,7 +38,7 @@ f32 func_80130E34(func_80130E34_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     }
     *arg4 = (f32)(((*arg4 * (f32)arg0->scale[0] * 0.75f) + arg0->offset[0]) * 0.25);
     *arg5 = (f32)(((-*arg5 * (f32)((func_80130E34_StructY *)arg0)->scale[0]) + ((func_80130E34_StructY *)arg0)->offset[0]) * 0.25);
-    displayMode = func_80001060();
+    displayMode = mainIsHiRes();
     if (displayMode != 0) {
         *arg4 = (f32)((f64)*arg4 * 0.5);
         *arg5 = (f32)((f64)*arg5 * 0.5);

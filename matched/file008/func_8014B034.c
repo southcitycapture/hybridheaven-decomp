@@ -10,7 +10,7 @@ extern void *func_8014B7CC(u16 arg0);
 extern s32 func_8014B6F8(u16);
 extern void func_801FF438(s32, u16);
 
-s32 func_8014B034(volatile u16 arg0, u16 arg1) {
+s32 func_8014B034(u16 arg0, u16 arg1) {
     s8 *temp_v0_2;
     struct func_8014B034_Struct *temp_v0;
     u16 id;

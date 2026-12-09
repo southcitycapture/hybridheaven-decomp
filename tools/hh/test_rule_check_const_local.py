@@ -39,6 +39,15 @@ class ConstLocal(unittest.TestCase):
         self.assertEqual(soft("void f(void) { s32 n = 0; g(&n); }"), [])
         self.assertEqual(soft("void f(s32 a) { s32 n = 3; g(a & n); }"), ["n"])
 
+    def test_address_taken_through_a_cast_is_not_flagged(self):
+        # 12-09: file009 func_801D1C44 `sp63 = 0; if (func_801CDF5C(arg0, (s32)&sp63) != 0)`: an out-parameter
+        self.assertEqual(soft("void f(O *o) { s8 sp63; sp63 = 0; if (g(o, (s32)&sp63) != 0) { h(); } }"), [])
+        self.assertEqual(soft("void f(O *o) { u8 sp5D; sp5D = 0; g(o, (s8 *)&sp5D); }"), [])
+        self.assertEqual(soft("void f(O *o) { s32 n = 0; g(o, (Thing *)&n); }"), [])
+        # a parenthesized operand before a binary `&` is still a read
+        self.assertEqual(soft("void f(s32 a, s32 b) { s32 n = 3; g((a + b) & n); }"), ["n"])
+        self.assertEqual(soft("void f(s32 a, s32 b) { s32 n = 3; g((a) & n); }"), ["n"])
+
     def test_not_a_constant(self):
         self.assertEqual(soft("void f(s32 a) { s32 n = a; g(n); }"), [])
         self.assertEqual(soft("void f(s32 a) { s32 n = 2 * a; g(n); }"), [])

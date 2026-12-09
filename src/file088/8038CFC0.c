@@ -4,61 +4,61 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038D6AC();
-u32 D_8038D980[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D6AC, (u32)func_8022B4A4, 0, 0 };
+extern void cpuRedEyeMoveInit();
+extern void cpuRedEyeAttackThinkInit();
+u32 D_8038D980[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuRedEyeMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuRedEyeAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500(u8 *);
-extern void func_8038CFF4();
+extern void cpuRedEyeMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuRedEyeMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuRedEyeMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8022559C func_8022559C__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228E5C func_80228E5C__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038D724_StructG func_8038D724_StructG__func_8038CFF4
+#define D_801BBBF0 D_801BBBF0__cpuRedEyeMove
+#define D_801BBC8C D_801BBC8C__cpuRedEyeMove
+#define D_801BBCAC D_801BBCAC__cpuRedEyeMove
+#define D_801BC03C D_801BC03C__cpuRedEyeMove
+#define D_801BC3D8 D_801BC3D8__cpuRedEyeMove
+#define func_8001EAD0 func_8001EAD0__cpuRedEyeMove
+#define func_8022559C func_8022559C__cpuRedEyeMove
+#define func_80228C20 func_80228C20__cpuRedEyeMove
+#define func_80228E5C func_80228E5C__cpuRedEyeMove
+#define func_80229260 func_80229260__cpuRedEyeMove
+#define func_802292D0 func_802292D0__cpuRedEyeMove
+#define cpuRedEyeAttackThink_StructG cpuRedEyeAttackThink_StructG__cpuRedEyeMove
 typedef struct {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 padE0[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D724_StructG;
-extern func_8038D724_StructG D_801BBBF0;
+} cpuRedEyeAttackThink_StructG;
+extern cpuRedEyeAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
 
-typedef struct func_8038CFF4_StructInner { u8 pad[0x1c]; s32 id; } Inner;
-typedef struct func_8038CFF4_StructObj { u8 pad[0x5c]; Inner *inner; } Obj;
-typedef struct func_8038CFF4_StructChild { u8 pad[12]; Obj *obj; } Child;
-typedef struct func_8038CFF4_StructArg {
+typedef struct cpuRedEyeMove_StructInner { u8 pad[0x1c]; s32 id; } Inner;
+typedef struct cpuRedEyeMove_StructObj { u8 pad[0x5c]; Inner *inner; } Obj;
+typedef struct cpuRedEyeMove_StructChild { u8 pad[12]; Obj *obj; } Child;
+typedef struct cpuRedEyeMove_StructArg {
     u8 pad[12]; Child *child; u8 pad10[128]; u8 timer, phase, state;
     u8 pad93[2]; u8 close; u8 pad96[4]; s16 count;
 } Arg;
-typedef union func_8038CFF4_StructFlags {
+typedef union cpuRedEyeMove_StructFlags {
     u32 word; u16 half[2]; u8 byte[4];
     struct { unsigned pad:3, action:4, pad2:2, active:2, ready:2, rest:19; } bits;
 } Flags;
-typedef struct func_8038CFF4_StructState {
+typedef struct cpuRedEyeMove_StructState {
     u8 pad[6]; s16 energy; u8 pad8[40]; Flags flags; u8 pad34[4]; u32 flags38;
     u8 pad3c[0x312-0x3c]; s16 value;
 } State;
-typedef struct func_8038CFF4_StructInput { u8 pad[2]; s16 held; u16 pressed; s16 x,y; } Input;
-typedef struct func_8038CFF4_StructGlobal {
+typedef struct cpuRedEyeMove_StructInput { u8 pad[2]; s16 held; u16 pressed; s16 x,y; } Input;
+typedef struct cpuRedEyeMove_StructGlobal {
     u8 pad[0xdc]; Obj *first; u8 pade0[12]; Obj *second; u8 padf0[0x232-0xf0];
     s16 angle; u8 pad234[0x44c-0x234]; State firstState; u8 padAfter[0xb90-0x44c-sizeof(State)]; f32 distance, range; u8 padb98[0x1031-0xb98]; u8 status;
 } Global;
@@ -72,7 +72,7 @@ extern void func_80228E5C(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *,void *);
 
-void func_8038CFF4(Arg *a, s32 unused) {
+void cpuRedEyeMove(Arg *a, s32 unused) {
     u8 byte;
     s16 angle;
     Input *in;
@@ -168,10 +168,10 @@ far:
 #undef func_80228E5C
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038D724_StructG
+#undef cpuRedEyeAttackThink_StructG
 
 
-struct func_8038D5F8_StructA {
+struct cpuRedEyeChooseAttack_StructA {
     u8 pad0[0x9A];
     s16 unk9A;
     u8 pad1[0x5];
@@ -179,7 +179,7 @@ struct func_8038D5F8_StructA {
     u8 unkA2;
 };
 
-struct func_8038D5F8_StructB {
+struct cpuRedEyeChooseAttack_StructB {
     u8 pad0[0x38];
     u32 unk38;
     u8 pad1[0x29C];
@@ -187,7 +187,7 @@ struct func_8038D5F8_StructB {
     u8 unk2D9;
 };
 
-struct func_8038D5F8_StructC {
+struct cpuRedEyeChooseAttack_StructC {
     u8 pad0[0x30];
     s32 unk30;
 };
@@ -196,10 +196,10 @@ void func_80229404(void *);
 void func_80229CE0(void *, void *, s32);
 s32 func_8022B640(s32);
 
-void func_8038D5F8(void *arg0, void *arg1, void *arg2) {
-    struct func_8038D5F8_StructA *a0;
-    struct func_8038D5F8_StructB *a1;
-    struct func_8038D5F8_StructC *a2;
+void cpuRedEyeChooseAttack(void *arg0, void *arg1, void *arg2) {
+    struct cpuRedEyeChooseAttack_StructA *a0;
+    struct cpuRedEyeChooseAttack_StructB *a1;
+    struct cpuRedEyeChooseAttack_StructC *a2;
 
     a0 = arg0;
     a1 = arg1;
@@ -219,7 +219,7 @@ void func_8038D5F8(void *arg0, void *arg1, void *arg2) {
 }
 
 
-struct func_8038D6AC_Struct {
+struct cpuRedEyeAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x92 - 0x10];
@@ -230,9 +230,9 @@ struct func_8038D6AC_Struct {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-extern void func_8038D724();
+extern void cpuRedEyeAttackThink();
 
-void func_8038D6AC(struct func_8038D6AC_Struct *arg0, s32 arg1) {
+void cpuRedEyeAttackThinkInit(struct cpuRedEyeAttackThinkInit_Struct *arg0, s32 arg1) {
     u8 *var_a1;
     u8 *var_a2;
 
@@ -248,14 +248,14 @@ void func_8038D6AC(struct func_8038D6AC_Struct *arg0, s32 arg1) {
     }
     arg0->unk92 = 0;
     arg0->unk93 = 0;
-    func_8038D5F8(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)func_8038D724);
+    cpuRedEyeChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, (void *)cpuRedEyeAttackThink);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038D724
-#define D_8038D724 D_8038D724__func_8038D724
-#define func_8022AB58 func_8022AB58__func_8038D724
-#define func_8022B3E0 func_8022B3E0__func_8038D724
+#define D_801BBBF0 D_801BBBF0__cpuRedEyeAttackThink
+#define D_8038D724 D_8038D724__cpuRedEyeAttackThink
+#define func_8022AB58 func_8022AB58__cpuRedEyeAttackThink
+#define func_8022B3E0 func_8022B3E0__cpuRedEyeAttackThink
 
 typedef struct {
     u8 pad0[0xC];
@@ -270,7 +270,7 @@ typedef struct {
     u8 unkA8;
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
-} func_8038D724_StructA;
+} cpuRedEyeAttackThink_StructA;
 
 typedef struct {
     u8 pad0[0x30];
@@ -282,7 +282,7 @@ typedef struct {
         u32 b28 : 1;
         u32 rest : 28;
     } unk38;
-} func_8038D724_StructB;
+} cpuRedEyeAttackThink_StructB;
 
 typedef struct {
     u8 pad0[0x30];
@@ -291,29 +291,29 @@ typedef struct {
     u32 pad2 : 4;
     u32 b11 : 2;
     u32 rest : 19;
-} func_8038D724_StructC;
+} cpuRedEyeAttackThink_StructC;
 
 typedef struct {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 padE0[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D724_StructG;
+} cpuRedEyeAttackThink_StructG;
 
-extern func_8038D724_StructG D_801BBBF0;
+extern cpuRedEyeAttackThink_StructG D_801BBBF0;
 extern s32 func_8022AB58();
 extern void func_8022B3E0();
 extern u8 D_8038D724[];
 
-void func_8038D724(func_8038D724_StructA *arg0, s32 arg1) {
-    func_8038D724_StructB *a;
-    func_8038D724_StructC *b;
+void cpuRedEyeAttackThink(cpuRedEyeAttackThink_StructA *arg0, s32 arg1) {
+    cpuRedEyeAttackThink_StructB *a;
+    cpuRedEyeAttackThink_StructC *b;
     u32 v1;
 
-    a = (func_8038D724_StructB *)((D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8);
-    b = (func_8038D724_StructC *)((D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C);
+    a = (cpuRedEyeAttackThink_StructB *)((D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8);
+    b = (cpuRedEyeAttackThink_StructC *)((D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C);
     if (arg0->unkA8 == 2) {
-        func_8038D5F8(arg0, a, b);
+        cpuRedEyeChooseAttack(arg0, a, b);
         arg0->unkA8 = 0;
         return;
     }
@@ -328,26 +328,26 @@ void func_8038D724(func_8038D724_StructA *arg0, s32 arg1) {
     }
     if (func_8022AB58(arg0, a, b) != 0) {
         arg0->unk91 = 0;
-        func_8038D5F8(arg0, a, b);
+        cpuRedEyeChooseAttack(arg0, a, b);
         return;
     }
     if (b->b11 != 0 || b->b3 == 2) {
-        func_8038D5F8(arg0, a, b);
+        cpuRedEyeChooseAttack(arg0, a, b);
         return;
     }
     v1 = a->unk38.b31;
     if (v1 != 0 && !a->unk38.b28 && !(arg0->unk9A & 2)) {
-        func_8038D5F8(arg0, a, b);
+        cpuRedEyeChooseAttack(arg0, a, b);
         return;
     }
     if (v1 != 0 && a->unk38.b28 && !(arg0->unk9A & 4)) {
-        func_8038D5F8(arg0, a, b);
+        cpuRedEyeChooseAttack(arg0, a, b);
         return;
     }
     if (v1 == 0 && (arg0->unk9A & 6)) {
         arg0->unk9A = 0;
         arg0->unk92 = arg0->unk93;
-        func_8038D5F8(arg0, a, b);
+        cpuRedEyeChooseAttack(arg0, a, b);
     }
 }
 #undef D_801BBBF0

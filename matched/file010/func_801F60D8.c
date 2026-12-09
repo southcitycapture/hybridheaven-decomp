@@ -60,7 +60,7 @@ void func_801F60D8(func_801F60D8_Obj *arg0, s32 arg1) {
             func_801F4A48((func_801F4A48_Struct *)arg0);
             if (arg0->unk93 != 0) {
                 q = D_801BBCD0->unk2C;
-                D_801F474C(arg0, arg0->unk90, *(f32 *)((u8 *)q + 4), *(f32 *)((u8 *)q + 0xC));
+                D_801F474C(arg0, arg0->unk90, q->unk4, q->unkC);
                 if ((arg0->unk3C++ % 60) == 0 && func_8012C6B4(3) < 2) {
                     sp2C->unk78 = 1;
                     func_801F3B6C(arg0);

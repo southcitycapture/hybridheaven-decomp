@@ -10,10 +10,10 @@ extern f32 D_80246A68;
 extern f32 D_80246A6C;
 extern void func_802416EC();
 
-extern void func_80002A04(void);
+extern void contPakRumbleInitAll(void);
 void func_802415B4(struct func_802415B4_Struct *arg0, s32 arg1) {
     if (arg0->unk3C == 0x19) {
-        func_80002A04();
+        contPakRumbleInitAll();
     }
     if (arg0->unk3C++ >= 0x1E) {
         func_8011AAF4(D_80246948, 0x2DE, arg0, 0, 1, 0.0f, 63.5f, (-78.6999969f), 146.0f, 0.0f, 398.700012f, -81.0f, (-133.600006f), 0.0f, 35.0f, -1, -1);

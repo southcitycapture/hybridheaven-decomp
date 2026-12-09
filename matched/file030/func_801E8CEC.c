@@ -6,7 +6,7 @@ extern s16 D_80089354;
 extern s32 D_801D8D60;
 
 s32 func_801E8CEC(s32 arg0, s32 arg1) {
-    if (func_801C0DE4(6, 0, 0x3F800000) != 0) {
+    if (func_801C0DE4(6, 0, 1.0f) != 0) {
         D_80089354 = 0;
         D_8038C97C(D_801D8D60, 0, 0, 0, 0x1E, 0, 2);
         func_801C0EB0(6, 0);

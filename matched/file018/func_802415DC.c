@@ -25,10 +25,8 @@ extern void func_80241630();
 
 void func_802415DC(func_802415DC_Struct0 *arg0, func_802415DC_Struct3 *arg1) {
     s32 temp_v0;
-    u16 temp_t0;
     func_802415DC_Struct2 *temp_v0_2;
 
-    temp_t0 = 0x14;
     temp_v0 = arg0->unk92;
     arg0->unk92 = temp_v0 - 1;
     if (temp_v0 != 0) {
@@ -36,6 +34,6 @@ void func_802415DC(func_802415DC_Struct0 *arg0, func_802415DC_Struct3 *arg1) {
         temp_v0_2->unk4B += 0xC;
         return;
     }
-    arg0->unk92 = temp_t0;
+    arg0->unk92 = 0x14;
     func_800058DC((s32) arg0, func_80241630);
 }

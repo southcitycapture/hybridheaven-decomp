@@ -1,17 +1,17 @@
 #include "common.h"
 
-#define func_801CBE88 func_801CBE88__func_801CBDC0
+#define obj181Main obj181Main__obj181Init
 
-struct func_801CBDC0_Struct2 {
+struct obj181Init_Struct2 {
     u8 pad[0x18];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
 };
 
-struct func_801CBDC0_Struct1 {
+struct obj181Init_Struct1 {
     u8 pad[0x30];
-    struct func_801CBDC0_Struct2 *unk30;
+    struct obj181Init_Struct2 *unk30;
 };
 
 extern void *func_80005E44(s32, void *);
@@ -24,9 +24,9 @@ extern u8 D_80164F40[];
 extern s16 D_801CFE00;
 extern s8 D_801CFE02;
 extern s8 D_801CFE03;
-extern void func_801CBE88();
+extern void obj181Main();
 
-void func_801CBDC0(s32 arg0, struct func_801CBDC0_Struct1 **arg1) {
+void obj181Init(s32 arg0, struct obj181Init_Struct1 **arg1) {
     func_80005E44(arg0, D_80164F40);
     func_80006214(arg0);
     func_8012636C(arg0, 0);
@@ -38,9 +38,9 @@ void func_801CBDC0(s32 arg0, struct func_801CBDC0_Struct1 **arg1) {
     D_801CFE03 = 0;
     D_801CFE00 = 0;
     D_801CFE02 = 0;
-    func_800058DC(arg0, func_801CBE88);
+    func_800058DC(arg0, obj181Main);
 }
-#undef func_801CBE88
+#undef obj181Main
 
 
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
@@ -71,10 +71,14 @@ extern f32 D_801CFCE4;
 #define CNT (*(u8 *)&D_801CFE03)
 #define TMR (*(u16 *)&D_801CFE00)
 
-void func_801CBE88(void *arg0, s32 arg1) {
+typedef struct obj181Main_P {
+    u8 pad0[0x12];
+    s16 unk12;
+} obj181Main_P;
+void obj181Main(void *arg0, s32 arg1) {
     s32 v;
     s32 k;
-    void *p;
+    obj181Main_P *p;
 
     if (D_80089474[2] & 0xB000) {
         if (ST < 4) {
@@ -118,9 +122,9 @@ c3:
 c4:
     func_8011AAF4(D_801CFC80, 0xEE, arg0, 0, 1, 10.0f, 15.0f, 226.0f, 860.0f, 10.0f, 12.0f, 160.0f, (6.1e+02f), 0.0f, 35.0f, -1, -1);
     p = ((void **)((u8 *)((void **)arg0)[9]))[12];
-    *(s16 *)((u8 *)p + 0x12) += 0x20;
+    p->unk12 += 0x20;
     p = ((void **)((void **)arg0)[9])[12];
-    *(s16 *)((u8 *)p + 0x12) &= 0x1FFF;
+    p->unk12 &= 0x1FFF;
 }
 #undef CNT
 #undef ST
@@ -129,7 +133,7 @@ c4:
 #define ST (*(u8 *)&D_801CFE02)
 #define TMR (*(u16 *)&D_801CFE00)
 
-#define func_801CC2CC func_801CC2CC__func_801CC294
+#define func_801CC2CC func_801CC2CC__obj182Main
 struct func_801CC2CC_Struct2 {
     u8 pad[0x78];
     s16 unk78;
@@ -142,7 +146,7 @@ void func_801CC2CC(struct func_801CC2CC_Struct1 *arg0, s32 arg1);
 
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 
-void func_801CC294(void *arg0, s32 arg1) {
+void obj182Main(void *arg0, s32 arg1) {
     func_8013B570(arg0, 0x50, 2, 3, func_801CC2CC);
 }
 #undef func_801CC2CC
@@ -177,7 +181,7 @@ extern void func_80127014();
 extern void func_801CC3DC();
 extern struct func_801CC2CC_Struct3 D_801CE6AC;
 
-void func_801CC344(struct func_801CC2CC_Struct1 *arg0, s32 volatile arg1) {
+void func_801CC344(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     struct func_801CC2CC_Struct2 *temp_a1;
     u16 sp1A;
 
@@ -200,7 +204,7 @@ extern struct func_801CC2CC_Struct3 D_801CE6B8;
 struct func_801CC484_Struct1;
 void func_801CC484(struct func_801CC484_Struct1 *arg0, s32 volatile arg1);
 
-void func_801CC3DC(struct func_801CC2CC_Struct1 *arg0, s32 volatile arg1) {
+void func_801CC3DC(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     struct func_801CC2CC_Struct2 *temp_a1;
     u16 sp1A;
 
@@ -280,7 +284,7 @@ struct func_801CC484_Struct1 {
 extern void func_8013A28C(s32, struct func_801CC2CC_Struct3);
 extern struct func_801CC2CC_Struct3 D_801CE6C4;
 
-void func_801CC484(struct func_801CC484_Struct1 *arg0, s32 volatile arg1) {
+void func_801CC484(struct func_801CC484_Struct1 *arg0, s32 arg1) {
     struct func_801CC484_Struct3 *temp_v0;
     void *temp_a1;
 
@@ -339,7 +343,7 @@ extern void func_801CC3DC();
 extern void func_801CC6B0();
 extern struct func_801CC2CC_Struct3 D_801CE6DC;
 
-void func_801CC618(struct func_801CC2CC_Struct1 *arg0, s32 volatile arg1) {
+void func_801CC618(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     struct func_801CC2CC_Struct2 *temp_a1;
     u16 sp1A;
 
@@ -361,7 +365,7 @@ void func_801CC618(struct func_801CC2CC_Struct1 *arg0, s32 volatile arg1) {
 extern void func_801CC748();
 extern struct func_801CC2CC_Struct3 D_801CE6E8;
 
-void func_801CC6B0(struct func_801CC2CC_Struct1 *arg0, s32 volatile arg1) {
+void func_801CC6B0(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     struct func_801CC2CC_Struct2 *temp_a1;
     u16 sp1A;
 
@@ -380,7 +384,7 @@ void func_801CC6B0(struct func_801CC2CC_Struct1 *arg0, s32 volatile arg1) {
 
 extern struct func_801CC2CC_Struct3 D_801CE694;
 
-void func_801CC748(struct func_801CC2CC_Struct1 *arg0, s32 volatile arg1) {
+void func_801CC748(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     struct func_801CC2CC_Struct2 *temp_a1;
     u16 sp1A;
 
@@ -585,5 +589,5 @@ const u8 D_801CFC4C[0x34] =
 const u8 D_801CFC80[0x5C] =
     "/hdisk1/u/nu64/rz011_usa/main/game/source/expansionram.c\000\000\000\000"
     "\245\242\245\244\245\306\245\340\303\313\244\362\306\260\244\253\244\267\244\306\244\244\244\336\244\271\241\243\n\000\000";
-/* hh-owned-pool func_801CBE88 801CFCDC 801CFCE8 */
+/* hh-owned-pool obj181Main 801CFCDC 801CFCE8 */
 /* hh-owned-pool func_801CC484 801CFCE8 801CFCF0 */

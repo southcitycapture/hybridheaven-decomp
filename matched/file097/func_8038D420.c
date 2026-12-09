@@ -24,14 +24,14 @@ void func_8038D420(struct func_8038D420_StructObj *arg0, s32 arg1) {
         return;
     }
     if ((result != 0) && !(arg0->unk9A & 0x80)) {
-        func_800058DC((s32)arg0, func_8038D2C0);
+        func_800058DC((s32)arg0, cpuMiGoaAttackThink);
         return;
     }
     if (result == 0) {
         flags = arg0->unk9A;
         if (flags & 0x80) {
             arg0->unk9A = flags ^ 0x80;
-            func_800058DC((s32)arg0, func_8038D2C0);
+            func_800058DC((s32)arg0, cpuMiGoaAttackThink);
         }
     }
 }

@@ -7,8 +7,8 @@
  * https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp (same studio, KCE Osaka, and engine).
  * HH differences seen so far: 624 files (GGA 2576); fileLoad (main/func_8000469C) clears the busy
  * flag instead of restoring it. HH addresses: gFileRomTable = D_80038FE0, gFileRamRangeTable =
- * D_80037C5C, gFileLoaderBusy = D_8008DC18; romDecode = func_80003824, dmaReadRom = func_80001FE8.
- * Types only: HH code still names symbols by address (queue/gga_names.tsv maps the functions). */
+ * D_80037C5C, gFileLoaderBusy = gFileLoaderBusy; romDecode and dmaReadRom carry their GGA names.
+ * Types only: the rest of HH still names symbols by address (queue/gga_names.tsv maps the functions). */
 
 #include "common.h"
 

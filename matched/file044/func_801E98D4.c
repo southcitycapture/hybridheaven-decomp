@@ -21,7 +21,7 @@ typedef struct func_801E98D4_Node {
     func_801E98D4_Obj *o24;
 } func_801E98D4_Node;
 
-void func_801D3688(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+void func_801D3688(s32 a, s32 b, f32 c, s32 d, s32 e, s32 f, s32 g);
 void func_801D3750(s32 a);
 
 s32 func_801E98D4(s32 arg0, s32 arg1)
@@ -35,7 +35,7 @@ s32 func_801E98D4(s32 arg0, s32 arg1)
         (*pp)->n8->n8->n8->o24->p2C->f8 = 2.0f;
         (*pp)->n8->n8->n8->o24->p2C->fC = 0.0f;
         (*pp)->n8->n8->n8->o24->p2C->s12 = 0xCA1;
-        func_801D3688(1, 2, 0x40400000, 0, 0xFF, 1, 0);
+        func_801D3688(1, 2, 3.0f, 0, 0xFF, 1, 0);
         func_801D3750(1);
         return 4;
     }

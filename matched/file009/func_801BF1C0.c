@@ -50,9 +50,6 @@ typedef struct func_801BF1C0_Struct {
     u16 unkEF0;
 } func_801BF1C0_Struct;
 
-typedef struct func_801BF1C0_Way {
-    f32 x, y, z;
-} func_801BF1C0_Way;
 
 typedef struct func_801BF1C0_Spl {
     f32 ex, ey, ez;
@@ -74,7 +71,7 @@ s32 func_80126944(void);
 s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern func_801BF1C0_Struct D_801BBBF0[];
 extern func_801BF1C0_StructObj *D_801BBCD8;
-extern func_801BF1C0_Way D_801E0974[];
+extern Vec3f D_801E0974[];
 extern func_801BF1C0_SplH D_801E09B0[];
 extern func_801BF1C0_Spl D_801E09E0[];
 extern char D_801E2170[];

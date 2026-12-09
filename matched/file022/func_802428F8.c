@@ -9,7 +9,7 @@ typedef struct func_8024090C_Struct {
 } func_8024090C_Struct;
 extern func_8024090C_Struct D_801BBBF0;
 void func_800058DC(s32 arg0, void *arg1);            /* extern */
-typedef struct func_802427CC_StructGlobal {
+typedef struct obj159Init_StructGlobal {
     u8 pad0[4];
     u16 unk4;
     u8 pad1[0x2A0 - 6];
@@ -32,7 +32,7 @@ typedef struct func_802427CC_StructGlobal {
     u8 unkF2E;
     u8 pad3[6];
     u8 unkF35;
-} func_802427CC_StructGlobal;
+} obj159Init_StructGlobal;
 typedef struct func_802428F8_Struct {
     u8 pad0[0x90];
     u16 unk90;
@@ -42,7 +42,7 @@ void func_8024294C(void *arg0, void *arg1);
 
 void func_802428F8(func_802428F8_Struct *arg0, void *arg1)
 {
-    ((func_802427CC_StructGlobal *)&D_801BBBF0)->unkF20 += 0x4B;
+    ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF20 += 0x4B;
     if (arg0->unk90--) {
         return;
     }

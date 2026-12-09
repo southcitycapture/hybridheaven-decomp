@@ -7,7 +7,8 @@ struct func_801E4D04_StructInner {
     u8 flag;
 };
 struct func_801E4D04_StructOuter {
-    u8 pad[0xC];
+    u8 pad[0x8];
+    u8 *unk8;
     struct func_801E4D04_StructInner *unkC;
 };
 

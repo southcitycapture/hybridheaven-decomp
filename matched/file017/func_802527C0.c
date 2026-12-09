@@ -12,7 +12,7 @@ extern void func_800058DC();
 extern void func_80020718(s32);
 extern s32 func_801515B0(void *, s32, s32);
 extern s32 func_801516CC(s32);
-extern void func_801C4058(void *, s32, s32, s32);
+extern void func_801C4058(void *, f32, f32, s32);
 void func_80252A54(func_80252A54_A0 *arg0, func_80252A54_A1 *arg1);
 extern void func_802538A4();
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
@@ -33,7 +33,7 @@ void func_802527C0(func_802527C0_Obj *arg0, func_802527C0_A *arg1) {
 
     sp38 = arg0->unk3C++;
     func_802538A4(arg0, arg1);
-    func_801C4058(arg0, 0xBCA3D70A, 0xBE19999A, 0);
+    func_801C4058(arg0, -0.02f, -0.15f, 0);
     if (arg0->unk98 < 0xFB) {
         arg0->unk98 += 4;
     }

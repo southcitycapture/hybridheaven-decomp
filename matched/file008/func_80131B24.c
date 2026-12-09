@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2);
+extern void mathRotAltEuler(u16 *arg0, u16 *arg1, u16 *arg2);
 #define arg0_
 #define arg0 ((func_8013173C_Struct *)arg0_)
 
@@ -22,7 +22,7 @@ void func_80131B24(u16 *arg0, u16 *arg1, u16 *arg2, u16 arg3, u16 arg4, u16 arg5
     x = *arg0;
     y = *arg1;
     z = *arg2;
-    func_80131CC4((void *)&x, &y, &z);
+    mathRotAltEuler((void *)&x, &y, &z);
     d = ADIFF(x, arg3) & 0x3FF;
     sum2 = d;
     sum2 += (u16)ADIFF(y, arg4) & 0x3FF;

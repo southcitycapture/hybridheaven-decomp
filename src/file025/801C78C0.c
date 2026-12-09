@@ -380,7 +380,7 @@ void func_801C7F10(void)
   s32 *var_v1;
   s32 *var_v0;
   var_v0 = D_801E05D0;
- var_v0 += 0; do { var_v1 = D_801E0550; loop: var_v1 += 4; var_v1[-3] = 0; var_v1[-2] = 0; var_v1[-1] = 0; var_v1[-4] = 0; if (var_v1 != var_v0) { goto loop; } } while (0);
+ var_v0 += 0; var_v1 = D_801E0550; loop: var_v1 += 4; var_v1[-3] = 0; var_v1[-2] = 0; var_v1[-1] = 0; var_v1[-4] = 0; if (var_v1 != var_v0) { goto loop; }
 }
 
 #define D_801DA698 D_801DA698__func_801C7F40
@@ -488,7 +488,7 @@ void func_801C8098(void)
   s32 *var_v1;
   s32 *var_v0;
   var_v0 = D_801E0650;
- var_v0 += 0; do { var_v1 = D_801E05D0; loop: var_v1 += 4; var_v1[-3] = 0; var_v1[-2] = 0; var_v1[-1] = 0; var_v1[-4] = 0; if (var_v1 != var_v0) { goto loop; } } while (0);
+ var_v0 += 0; var_v1 = D_801E05D0; loop: var_v1 += 4; var_v1[-3] = 0; var_v1[-2] = 0; var_v1[-1] = 0; var_v1[-4] = 0; if (var_v1 != var_v0) { goto loop; }
 }
 
 
@@ -646,17 +646,15 @@ void func_801C83BC(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 dx;
     f32 dz;
     f32 r;
-    f32 scale;
     s32 i;
     s32 j;
 
-    scale = 0.300000012f;
     for (i = 0; i != 30; i++) {
         dx = func_801C78F8() - 0.5f;
         dz = func_801C78F8() - 0.5f;
         for (j = 0; j != 2; j++) {
             r = func_801C78F8();
-            func_801C88A4(arg3 * dx + arg0, arg1, arg3 * dz + arg2, 1.0f, 1.0f, 1.0f, 1.0f, scale * r, 0x5A);
+            func_801C88A4(arg3 * dx + arg0, arg1, arg3 * dz + arg2, 1.0f, 1.0f, 1.0f, 1.0f, 0.300000012f * r, 0x5A);
         }
     }
 
@@ -688,7 +686,6 @@ f32 func_801C78F8(void);
 s32 func_801C8940(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, u16 arg8);
 
 void func_801C851C(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
-    f32 k;
     f32 x;
     f32 a;
     f32 b;
@@ -699,14 +696,13 @@ void func_801C851C(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     D_801E0650[0] = arg0;
     D_801E0650[2] = arg2;
     D_801DA6EC = arg3;
-    k = 0.300000012f;
     for (i = 0; i != 50; i++) {
         a = func_801C78F8() - 0.5f;
         b = func_801C78F8() - 0.5f;
         x = arg3 * a + arg0;
         for (j = 0; j != 1; j++) {
             r = func_801C78F8();
-            func_801C8940(x, arg1, arg3 * b + arg2, 1.0f, 1.0f, 1.0f, 1.0f, k * r, 0x5A);
+            func_801C8940(x, arg1, arg3 * b + arg2, 1.0f, 1.0f, 1.0f, 1.0f, 0.300000012f * r, 0x5A);
         }
     }
 }
@@ -996,7 +992,7 @@ extern void func_800058DC(s32 arg0, void (*arg1)(void));
 extern s32 func_80005E44(s32, void *);
 extern void func_80005700(s32 arg0);
 extern s32 func_80006214(void *);
-extern void func_8012CF8C(void *, u8 *, s32, s32);
+extern void func_8012CF8C(void *, s32 *, s32, s32);
 
 #define P (*arg1)->unk30
 void func_801C8B98(func_801C8B98_Obj *arg0, func_801C8B98_Struct **arg1) {
@@ -1192,14 +1188,14 @@ extern s32 D_801DA788;
 extern s32 D_801D94A8;
 extern s32 D_801D9528;
 extern s32 D_801D95A8;
-s32 func_80001060(void);
+s32 mainIsHiRes(void);
 s32 func_801302CC(void);
 extern void func_801C9140(s32 arg0, void **arg1);
 
 void func_801C907C(s32 arg0, struct func_801C907C_Outer **arg1) {
     func_80005E44(arg0, &D_801DA788);
     func_80006214(arg0);
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         if (func_801302CC() != 0) {
             (*arg1)->unk30->unk30 = (s32) &D_801D95A8 | 0x40000000;
         } else {
@@ -1393,7 +1389,6 @@ void func_801C95AC(s32 arg0, func_801C95AC_Struct *arg1)
   f32 k;
   f32 k2;
   func_801C95AC_Obj **new_var2;
-  int new_var;
   func_80006214(arg0);
   if (D_801DA648 != 0)
   {
@@ -1414,8 +1409,7 @@ void func_801C95AC(s32 arg0, func_801C95AC_Struct *arg1)
   k = 90.0f;
   k2 = 2048.0f;
   arg1->o[0]->unk30->unk10 = (s16) ((s32) ((d[0xC / 4] * k2) / k));
-  new_var = 0;
-  arg1->o[new_var]->unk30->unk12 = (s16) ((s32) ((d[0x10 / 4] * k2) / k));
+  arg1->o[0]->unk30->unk12 = (s16) ((s32) ((d[0x10 / 4] * k2) / k));
   arg1->o[0]->unk30->unk14 = (s16) ((s32) ((d[0x14 / 4] * k2) / k));
   arg1->o[0]->unk30->unk18 = d[0];
   arg1->o[0]->unk30->unk1C = d[1];
@@ -2408,11 +2402,20 @@ typedef struct func_801CA9DC_StructB {
     f32 unk4;
     f32 unk8;
     f32 unkC;
-    u8 pad10[8];
+    s16 unk10;
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-    u8 pad24[0x24];
+    s32 unk24;
+    s32 unk28;
+    s16 unk2C;
+    u8 pad2E[0x2];
+    s32 unk30;
+    u8 pad34[0xC];
+    s32 unk40;
+    u8 pad44[0x4];
     u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E, unk4F;
 } func_801CA9DC_StructB;
 typedef struct func_801CA9DC_StructA {
@@ -2440,11 +2443,11 @@ void func_801CA9DC(func_801CA9DC_StructP *arg0, func_801CA9DC_Struct *arg1)
   func_801CA9DC_StructDisplacement displacement;
   func_80005E44((s32) arg0, D_801DA9B0);
   func_80006214((s32) arg0);
-  *((s32 *) (((u8 *) arg1->unk0->unk30) + 0x30)) = 0;
-  *((s32 *) (((u8 *) arg1->unk0->unk30) + 0x28)) = (s32) D_801D9B60;
+  arg1->unk0->unk30->unk30 = 0;
+  arg1->unk0->unk30->unk28 = (s32) D_801D9B60;
   *((s16 *) arg1->unk0->unk30) = 0;
-  *((s16 *) (((u8 *) arg1->unk0->unk30) + 0x2C)) = 0;
-  func_8012CF8C(arg0, ((u8 *) arg1->unk0->unk30) + 0x40, 0x471, 0);
+  arg1->unk0->unk30->unk2C = 0;
+  func_8012CF8C(arg0, &arg1->unk0->unk30->unk40, 0x471, 0);
   arg1->unk0->unk30->unk4 = arg0->unk90;
   arg1->unk0->unk30->unk8 = arg0->unk94;
   arg1->unk0->unk30->unkC = arg0->unk98;
@@ -2454,9 +2457,9 @@ void func_801CA9DC(func_801CA9DC_StructP *arg0, func_801CA9DC_Struct *arg1)
   displacement.x = D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30;
   displacement.z = D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38;
   yaw = func_8001EF38(displacement.x, displacement.z);
-  *((s16 *) (((u8 *) arg1->unk0->unk30) + 0x12)) = (yaw + 0x1000) & 0x1FFF;
-  *((s16 *) (((u8 *) arg1->unk0->unk30) + 0x10)) = func_8001EF38((displacement.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34), func_8002FC20((displacement.x * displacement.x) + (displacement.z * displacement.z))) & 0x1FFF;
-  *((s32 *) (((u8 *) arg1->unk0->unk30) + 0x24)) |= 0x300;
+  arg1->unk0->unk30->unk12 = (yaw + 0x1000) & 0x1FFF;
+  arg1->unk0->unk30->unk10 = func_8001EF38((displacement.y = D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34), func_8002FC20((displacement.x * displacement.x) + (displacement.z * displacement.z))) & 0x1FFF;
+  arg1->unk0->unk30->unk24 |= 0x300;
   arg1->unk0->unk30->unk48 = 0xFF;
   arg1->unk0->unk30->unk49 = 0xFF;
   arg1->unk0->unk30->unk4A = 0xFF;

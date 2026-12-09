@@ -51,7 +51,7 @@ void func_80245D78(struct func_80245D78_Struct *arg0, s32 arg1);
 typedef struct func_802474E4_StructNode {
     u8 pad0[0x4];
     f32 unk4;
-    u8 pad8[0x4];
+    f32 unk8;
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;

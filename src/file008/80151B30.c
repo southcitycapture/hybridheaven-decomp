@@ -117,7 +117,7 @@ s32 func_80151C40(u8 arg0) {
 }
 
 extern s32 func_80005204(s32);
-extern s32 func_80017064(u16);
+extern s32 resFindFile(u16);
 extern u16 func_80125808(u16);
 extern u16 D_80183370[];
 extern u16 D_80183378[];
@@ -136,7 +136,7 @@ s32 func_80151C6C(void) {
         if (v == 4) {
             a = D_80183378[func_80151C34()];
             func_80125808(a);
-            if (func_80017064(a) == -1) {
+            if (resFindFile(a) == -1) {
                 return 0;
             }
             D_801BBD64 = (func_80005204(a) + 0x80000000) | 0x80000000;
@@ -146,7 +146,7 @@ s32 func_80151C6C(void) {
     }
     a = D_80183370[func_80151C34()];
     func_80125808(a);
-    if (func_80017064(a) == -1) {
+    if (resFindFile(a) == -1) {
         return 0;
     }
     D_801BBD60 = (func_80005204(a) + 0x80000000) | 0x80000000;
@@ -160,11 +160,10 @@ ok:
 
 s32 func_80151D80(void) {
     s32 r;
-    s32 t = 1;
     if (D_801BBD60 == 0) {
         r = 0;
     } else {
-        r = t;
+        r = 1;
     }
     return r;
 }

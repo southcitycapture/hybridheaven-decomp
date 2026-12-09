@@ -176,13 +176,40 @@ class Layout:
 FOLLOWS = dict([("file009", "file008"), ("file024", "file008"), ("file025", "file008"), ("file010", "file009"),
                 ("file011", "file010")] + [("file%03d" % k, "file011") for k in list(range(12, 24)) + [54]] +
                [("file%03d" % k, "file025") for k in range(26, 54)] + [("file%03d" % k, "file057") for k in range(58, 99)])
-# Top-of-memory overlays: func_80016E40(size) sets D_801BBC10 = TOP - size (func_8001F364), func_80004484 loads there.
-# The sizes are literals in the callers (file008 func_801256C4, func_801237AC, func_801079B0; file011 func_8021B200),
-# so these stay at their addresses and a capacity check keeps them (and the 58-98 slot) under TOP.
+# Top-of-memory overlays: func_80016E40(size) sets D_801BBC10 = TOP - size (heapMallocTop func_8001F364: the heap
+# ends at 0x8038F800, a 0x10 header, mask 7 then), func_80004484 / func_80126A0C load the file there. The sizes are
+# literals in the loaders (ALLOC_SITES). In the shiftable build the size comes from the link: __shift_alloc_X =
+# MAX(literal, the segment's RAM extent), the segment is linked at TOP - __shift_alloc_X, and a post-link fixup
+# writes __shift_alloc_X into the loaders' immediates (equal to the literal when nothing grew: shift_fixup --check).
+# file057's allocation also holds the opponent overlay (058-098) that func_8022AF94 loads right after it.
 DATA_SELF = ("file023",)                    # data-only files in a slot whose words point into themselves
 TOP = 0x8038F7E0
 TOP_ALLOC = {"file057": 0x36FC0, "file056": 0x1A000, "file055": 0xC000, "file099": 0x4000, "file100": 0x4000}
-LOW_LIMIT = min(TOP - v for v in TOP_ALLOC.values())                   # 0x80358820: the lowest top overlay
+ALLOC_SITES = {"file099": ["func_801237AC"], "file100": ["func_801256C4"], "file056": ["func_801256C4", "func_8021D624"],
+               "file055": ["func_801079B0", "func_801235D0", "func_80123934"], "file057": ["func_8021B200"]}
+LOW_LIMIT = min(TOP - v for v in TOP_ALLOC.values())                   # 0x80358820: the lowest top overlay (unshifted)
+LOW_LIMIT_EXPR = "__shift_low_limit"                                   # the same, from the link
+
+
+def alloc_exprs(text):
+    """ld assignments of __shift_alloc_X (a top overlay's allocation) and __shift_low_limit"""
+    def extent(seg):
+        e = "SIZEOF(.%s)" % seg
+        return e + (" + SIZEOF(.%s_bss)" % seg if re.search(r'^    \.%s_bss ' % seg, text, re.M) else "")
+    out = []
+    for seg, lit in TOP_ALLOC.items():
+        e = extent(seg)
+        if seg == "file057":
+            # + the largest opponent overlay (058-098), loaded right after file057 (func_8022AF94)
+            kids = [extent(k) for k, f in sorted(FOLLOWS.items()) if f == seg and re.search(r'^    \.%s ' % k, text, re.M)]
+            m = kids[0] if kids else "0"
+            for k in kids[1:]: m = "MAX(%s, %s)" % (m, k)
+            e = "%s + %s" % (e, m)
+        out.append("    __shift_alloc_%s = MAX(0x%X, ALIGN(%s, 0x10));\n" % (seg, lit, e))
+    m = "__shift_alloc_" + list(TOP_ALLOC)[0]
+    for seg in list(TOP_ALLOC)[1:]: m = "MAX(%s, __shift_alloc_%s)" % (m, seg)
+    out.append("    __shift_low_limit = 0x%X - %s;\n" % (TOP, m))
+    return "".join(out)
 # The regions after main: files 2 (frame buffer), 4 and 7 (no ROM data; sizes from the RAM table), then file008.
 # main_VRAM_END is aligned to 0x40 for file 2 (800CE990 -> 800CE9C0).
 REGIONS = [("file002", "ALIGN(main_VRAM_END, 0x40)"), ("file004", "__shift_region_file002 + 0x25800"),
@@ -212,6 +239,7 @@ def chain_script(text):
         seg = m.group(1)
         if seg == "file008": return "    .file008 __shift_region_file008 :"
         if seg in FOLLOWS: return "    .%s %s_VRAM_END :" % (seg, FOLLOWS[seg])
+        if seg in TOP_ALLOC: return "    .%s (0x%X - __shift_alloc_%s) :" % (seg, TOP, seg)
         return m.group(0)
     text = re.sub(r'^    \.(\w+) 0x[0-9A-Fa-f]+ :', vma, text, flags=re.M)
     # a data-only file the allocator also puts in a slot (file023, a bin for rooms 100-109, splat links it after
@@ -219,14 +247,14 @@ def chain_script(text):
     text = re.sub(r'^    \.(\w+) :(?= AT\()', lambda m: "    .%s %s_VRAM_END :" % (m.group(1), FOLLOWS[m.group(1)])
                   if m.group(1) in FOLLOWS else m.group(0), text, flags=re.M)
     regions = "".join("    __shift_region_%s = %s;\n" % r for r in REGIONS)
-    text = text.replace("    file008_ROM_START = __romPos;\n", regions + "    file008_ROM_START = __romPos;\n", 1)
+    text = text.replace("    file008_ROM_START = __romPos;\n", regions + alloc_exprs(text) + "    file008_ROM_START = __romPos;\n", 1)
 
     def cap(m):
         seg = m.group(1)
-        if seg in TOP_ALLOC or FOLLOWS.get(seg) == "file057": lim = TOP
-        elif seg in FOLLOWS or seg == "file008": lim = LOW_LIMIT
+        if seg in TOP_ALLOC or FOLLOWS.get(seg) == "file057": lim = "0x%08X" % TOP
+        elif seg in FOLLOWS or seg == "file008": lim = LOW_LIMIT_EXPR
         else: return m.group(0)
-        return m.group(0) + '    __shift_capacity_%s = ASSERT(%s_VRAM_END <= 0x%08X, "%s: capacity (shift_build chain)");\n' % (seg, seg, lim, seg)
+        return m.group(0) + '    __shift_capacity_%s = ASSERT(%s_VRAM_END <= %s, "%s: capacity (shift_build chain)");\n' % (seg, seg, lim, seg)
     return re.sub(r'^    (\w+)_VRAM_END = \.;\n', cap, text, flags=re.M)
 
 
@@ -302,6 +330,15 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
                     # several overlays have data there: the one with an object descriptor there ({0, 0x80000000,
                     # ...}: file054's D_802467C0, row 164, for room 64)
                     own = {T for T in own if word_at(E, w + 4, seg=T) == 0x80000000 and word_at(E, w, seg=T) == 0} or own
+                if len(own) > 1:
+                    # or {id, 0x80000000, 0, a function of that overlay}: row 38, 0x8038D878, is file100's {0x9090,
+                    # 0x80000000, 0, 0x8038B970} next to its labelled row 39 {0x2123, ..., 0x8038B7E0}; file055 has
+                    # pixels there and the creature overlays code or text strings
+                    def fn_of(T):
+                        f = word_at(E, w + 12, seg=T)
+                        return f is not None and S[T + "_TEXT_START"] <= f < S[T + "_TEXT_END"]
+                    own = {T for T in own if word_at(E, w + 4, seg=T) == 0x80000000 and word_at(E, w + 8, seg=T) == 0
+                           and fn_of(T)} or own
             o = [T for T in hit if T in own]
             pl, tg = at(place_seg, a), (at(o[0], w) if len(o) == 1 else None)
             dat = [T for T in DATA_SELF if own != "data" and T in own and data_range(T)[0] <= w < data_range(T)[1]]
@@ -391,6 +428,28 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
             pl, tg = at(seg, p), at(o, v)
             if pl is None or tg is None: stats["no anchor"] += 1; continue
             fx.append(dict(place=pl, kind="word", value=tg, why="%s %s->%s" % (why, seg, o))); stats[why + " word"] += 1
+    # the top overlays' allocation sizes: the literal in each loader's `li a0, SIZE` (addiu / ori, or lui + ori)
+    # before its func_80016E40 call becomes __shift_alloc_X (alloc_exprs)
+    for seg, funcs in ALLOC_SITES.items():
+        lit = TOP_ALLOC[seg]
+        for fn in funcs:
+            if fn not in S: stats["alloc site: function missing"] += 1; continue
+            fseg = "file008" if S[fn] < 0x801BF1A0 else "file011"
+            found = []
+            for off in range(0, 0x200, 4):
+                w = word_at(E, S[fn] + off, seg=fseg)
+                if w is None: break
+                if lit < 0x8000 and w == 0x24040000 | lit: found.append((off, "simm"))
+                elif lit < 0x10000 and w == 0x34040000 | lit: found.append((off, "uimm"))
+                elif lit >= 0x10000 and w == 0x3C040000 | (lit >> 16):
+                    for o2 in range(off + 4, off + 16, 4):
+                        if word_at(E, S[fn] + o2, seg=fseg) == 0x34840000 | (lit & 0xFFFF):
+                            found += [(off, "hi"), (o2, "lo")]; break
+            if not found: raise SystemExit("shift_build: %s: no `li a0, 0x%X` for %s's allocation" % (fn, lit, seg))
+            for off, kind in found:
+                fx.append(dict(place="%s + 0x%X" % (fn, off), kind=kind, value="__shift_alloc_" + seg,
+                               why="allocation size of %s in %s" % (seg, fn)))
+                taken.add(S[fn] + off); stats["allocation size"] += 1
     # a data-only file's pointers into itself (file023: a bin, so no relocations and no labels; its table at
     # 0x802428A0 holds {0x80242610, 0x80241030}, ...): they follow the file
     for seg in DATA_SELF:

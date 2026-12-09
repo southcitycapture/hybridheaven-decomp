@@ -1,7 +1,7 @@
 #include "common.h"
 extern void func_800058DC(void *arg0, void *arg1);
 extern void func_80020718(s32);
-extern void func_801C4058(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void func_801C4058(void *arg0, f32 arg1, f32 arg2, s32 arg3);
 struct func_8024DDE4_Struct {
     u8 pad[0x3C];
     u16 unk3C;
@@ -25,7 +25,7 @@ extern void func_8024F0B0();
     {
       func_80020718(0x184);
     }
-    func_801C4058(arg0, 0xBE4CCCCD, 0xBECCCCCD, 0);
+    func_801C4058(arg0, -0.2f, -0.4f, 0);
     if ((temp_s1 % 10) == 0)
     {
       func_80380F94(-143.0f, 0.0f, -130.0f, 0.0f, 0.0f, 0.0f, 10);

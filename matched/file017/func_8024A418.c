@@ -1,7 +1,8 @@
 #include "common.h"
 
 typedef struct func_8024A4FC_Inner {
-    u8 pad[0x8];
+    u8 pad[0x4];
+    f32 unk4;
     f32 unk8;
 } func_8024A4FC_Inner;
 typedef struct func_8024A4FC_Outer {

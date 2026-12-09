@@ -33,7 +33,7 @@ extern func_8000919C_Global D_800892B0;
 extern func_8000919C_Gfx *D_8008D5BC;
 extern u16 D_80162DF8[];
 extern s16 D_801BBF40;
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 
 #define GP D_8008D5BC
 #define G1(a, b) { func_8000919C_Gfx *_g = (func_8000919C_Gfx *)(GP++); _g->w0 = (a); _g->w1 = (u32)(b); }
@@ -218,7 +218,7 @@ void func_8000919C(func_8000919C_Arg *arg0) {
                     G1(0xF9000000, 1);
                     LOADTLUT(&D_80162DF8[(layer * 2 + arg0->unk2C->unkB) * 16]);
                     m = (s16)(y + 13);
-                    if (func_80001060() == 0) {
+                    if (mainIsHiRes() == 0) {
                         SCISRECT(x << 2, y << 2, (x1 + 1) << 2, (m + 1) << 2, ofs << 5, 0, 1 << 10, 1 << 10);
                     } else {
                         SCISRECT(x << 3, y << 3, (x1 + 1) << 3, (m + 1) << 3, ofs << 5, 0, 1 << 9, 1 << 9);
@@ -355,7 +355,7 @@ void func_8000A06C(struct func_8000A780_Dst *arg0) {
     s32 texT;
 
     CMD(0xE7000000, 0);
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         CMD(0xED000000, 0x9FC77C);
     } else {
         CMD(0xED000000, 0x4FC3BC);
@@ -487,7 +487,7 @@ void func_8000A780(struct func_8000A780_Dst *arg0, struct func_8000A780_Src *arg
 #undef func_8000A780_Dst2
 
 #define D_8008D5BC D_8008D5BC__func_8000A828
-#define func_80001060 func_80001060__func_8000A828
+#define mainIsHiRes mainIsHiRes__func_8000A828
 #define func_8000A780_Dst func_8000A780_Dst__func_8000A828
 #define func_8000A780_Dst2 func_8000A780_Dst2__func_8000A828
 struct func_8000A780_Dst2 {
@@ -515,7 +515,7 @@ struct func_8000A780_Dst {
 
 typedef struct func_8000A828_StructCmd { u32 unk0, unk4; } func_8000A828_StructCmd;
 extern func_8000A828_StructCmd *D_8008D5BC;
-extern s32 func_80001060(struct func_8000A780_Dst *arg0);
+extern s32 mainIsHiRes(struct func_8000A780_Dst *arg0);
 
 #define BEGIN { func_8000A828_StructCmd *p = D_8008D5BC++;
 #define END }
@@ -533,7 +533,7 @@ void func_8000A828(struct func_8000A780_Dst *arg0) {
     BEGIN p->unk0 = 0xD9D0F9FA; p->unk4 = 0; END
     BEGIN p->unk0 = 0xFCFFFFFF; p->unk4 = 0xFFFDF6FB; END
     BEGIN p->unk0 = 0xE200001C; p->unk4 = 0x504240; END
-    if (func_80001060(arg0) == 0) {
+    if (mainIsHiRes(arg0) == 0) {
 
         if (arg0->unk2C->unk7 != 0) {
             SYNC();
@@ -580,7 +580,7 @@ void func_8000A828(struct func_8000A780_Dst *arg0) {
     }
 }
 #undef D_8008D5BC
-#undef func_80001060
+#undef mainIsHiRes
 #undef func_8000A780_Dst
 #undef func_8000A780_Dst2
 

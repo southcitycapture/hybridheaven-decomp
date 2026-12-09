@@ -6,7 +6,9 @@ typedef struct func_801C1EE0_StructInner {
 } func_801C1EE0_StructInner;
 
 typedef struct func_801C1EE0_StructArg {
-    u8 pad0[0x5C];
+    u8 pad0[0x54];
+    s32 unk54;
+    u8 pad58[0x4];
     func_801C1EE0_StructInner *unk5C;
 } func_801C1EE0_StructArg;
 

@@ -193,24 +193,23 @@ def c_functions(text):
 
 
 def c_bytes(literal):
-    """C literal bytes for the encodings used in the ROM (including octal)."""
-    chunks = re.findall(r'\\(?:[0-7]{1,3}|x[\da-fA-F]+|.)|[^\\]+', literal)
-    for enc in ('euc_jp', 'shift_jis', 'utf-8'):
-        out = bytearray()
-        try:
-            for chunk in chunks:
-                if not chunk.startswith('\\'):
-                    out.extend(chunk.encode(enc))
-                elif re.fullmatch(r'\\[0-7]{1,3}', chunk):
-                    out.append(int(chunk[1:], 8))
-                elif chunk.startswith('\\x'):
-                    out.append(int(chunk[2:], 16))
-                else:
-                    out.extend({'n': b'\n', 'r': b'\r', 't': b'\t', 'b': b'\b', 'a': b'\a',
-                                '\\': b'\\', '"': b'"', "'": b"'", '?': b'?'}.get(chunk[1:], b''))
-        except (UnicodeEncodeError, ValueError):
-            continue
-        yield bytes(out)
+    """The bytes of a C string literal's body as the ROM holds it: EUC-JP, the game's one text encoding (escapes,
+    octal included, are bytes as written). A character EUC-JP cannot encode is an error (ValueError): there is no
+    Shift-JIS or UTF-8 reading to fall back to."""
+    out = bytearray()
+    for chunk in re.findall(r'\\(?:[0-7]{1,3}|x[\da-fA-F]+|.)|[^\\]+', literal):
+        if not chunk.startswith('\\'):
+            try: out.extend(chunk.encode('euc_jp'))
+            except UnicodeEncodeError as ex:
+                raise ValueError('string literal is not EUC-JP: %r (%s)' % (chunk[ex.start:ex.end], literal[:60])) from None
+        elif re.fullmatch(r'\\[0-7]{1,3}', chunk):
+            out.append(int(chunk[1:], 8))
+        elif chunk.startswith('\\x'):
+            out.append(int(chunk[2:], 16))
+        else:
+            out.extend({'n': b'\n', 'r': b'\r', 't': b'\t', 'b': b'\b', 'a': b'\a',
+                        '\\': b'\\', '"': b'"', "'": b"'", '?': b'?'}.get(chunk[1:], b''))
+    return bytes(out)
 
 
 def call_arguments(insns):
@@ -479,7 +478,7 @@ def mine(root):
                         hits.append((row, 'c_symbol'))
                 for m in re.finditer(r'"(?:\\.|[^"\\])*"(?:\s*"(?:\\.|[^"\\])*")*', uncomment(body)):
                     literal = ''.join(re.findall(r'"((?:\\.|[^"\\])*)"', m[0]))
-                    for raw in set(c_bytes(literal)):
+                    for raw in (c_bytes(literal),):
                         candidates = literal_index[raw]
                         direct = [r for r in candidates if any(x['function'] == name and x['segment'] == seg for x in r['references'])]
                         local = [r for r in candidates if r['segment'] in (seg, 'main')]

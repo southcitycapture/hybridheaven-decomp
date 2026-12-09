@@ -1,5 +1,4 @@
 #include "common.h"
-typedef struct func_803671A0_Vec { f32 x, y, z; } func_803671A0_Vec;
 
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
@@ -12,10 +11,10 @@ typedef struct func_803671A0_Dst {
     u8 pad0[0x365];
     u8 unk365;
     u8 pad366[2];
-    func_803671A0_Vec unk368;
+    Vec3f unk368;
 } func_803671A0_Dst;
 
-void func_803671A0(s32 arg0, void *arg1, func_803671A0_Vec arg2, u8 arg3) {
+void func_803671A0(s32 arg0, void *arg1, Vec3f arg2, u8 arg3) {
     f32 d;
     s32 raw;
 

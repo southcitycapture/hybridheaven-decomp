@@ -59,27 +59,23 @@ s32 func_80214D20(struct func_80214D20_StructA0 *arg0, struct func_80214D20_Stru
     s32 sp90;
     struct func_80214D20_StructPalette color;
     struct func_80214D20_StructRandom random;
-    f32 fs2;
     s32 i;
     s32 r;
     s32 m;
-    s32 lim;
     s16 j;
 
     sp90 = arg0->unk3C++;
     i = 0;
     arg0->unk44 = (f32)((f64)arg0->unk44 * (0.8));
     if ((f64)arg0->unk44 < (0.1)) {
-        fs2 = (0.2f);
-        lim = 0x2000;
         do {
             j = i;
-            r = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, (f32)((f64)func_8001EAD0(j) * 4.0), fs2, (f32)((f64)func_8001EB64(j) * 4.0), 0, 0, 0, 0x1D, 0, 0);
+            r = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, (f32)((f64)func_8001EAD0(j) * 4.0), 0.2f, (f32)((f64)func_8001EB64(j) * 4.0), 0, 0, 0, 0x1D, 0, 0);
             if (r != 0) {
                 func_801FD260(r, arg0);
             }
             i += 0x400;
-        } while (i != lim);
+        } while (i != 0x2000);
         return 0;
     }
     white = 0xFF;

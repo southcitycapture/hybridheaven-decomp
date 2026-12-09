@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_80135E60(void *, f32, s32, s32);
+extern s32 func_80135E60(void *, f32, s32, f32);
 void func_801361C8(func_801361C8_Struct *arg0, s32 arg1);
 extern func_801362DC_StructBBBF0 D_801BBBF0;
 
@@ -45,7 +45,7 @@ typedef struct func_801364F4_StructGlobal {
 
 void func_801364F4(func_801364F4_Struct *arg0, s32 arg1)
 {
-  if (func_80135E60(arg0, (f32) ((arg0->data->unk10 >> 16) & 0xFF), 0, 0x41000000))
+  if (func_80135E60(arg0, (f32) ((arg0->data->unk10 >> 16) & 0xFF), 0, 8.0f))
   {
     func_801268F4(0);
     ((func_801364F4_StructGlobal *) (&D_801BBBF0))->state = 5;

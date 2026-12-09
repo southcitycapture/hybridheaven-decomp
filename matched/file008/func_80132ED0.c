@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_80005700();
-extern s32 func_8001F540();
+extern s32 heapFree();
 
 typedef struct func_80132ED0_Struct {
     u8 pad0[0x90];
@@ -16,7 +16,7 @@ void func_80132ED0(func_80132ED0_Struct *arg0, s32 arg1) {
     temp_v0 = arg0->unk90;
     arg0->unk90 = temp_v0 - 1;
     if (temp_v0 == 0) {
-        func_8001F540(arg0->unk98, arg0);
+        heapFree(arg0->unk98, arg0);
         func_80005700(arg0);
     }
 }

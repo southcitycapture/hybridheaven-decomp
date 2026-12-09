@@ -22,7 +22,9 @@ typedef struct func_8024F4F0_Inner {
     u32 unk24;
     u8 pad1[0x8];
     u32 unk30;
-    u8 pad2[0x14];
+    u8 pad2[0xC];
+    s32 unk40;
+    u8 pad44[0x4];
     u8 unk48;
     u8 unk49;
     u8 unk4A;

@@ -16,10 +16,10 @@ const u8 D_8025CA08[0x7C] =
     "\311\364\262\260\243\262\244\330\302\263\244\257\310\342\312\304\272\277\n\000"
     "\311\364\262\260\243\261\244\330\302\263\244\257\310\342\312\304\272\277\n";
 
-#define func_802482A0 func_802482A0__func_80247A00
-#define func_8024836C func_8024836C__func_80247A00
+#define func_802482A0 func_802482A0__obj091Init
+#define func_8024836C func_8024836C__obj091Init
 
-typedef struct func_80247A00_StructT {
+typedef struct obj091Init_StructT {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -42,17 +42,17 @@ typedef struct func_80247A00_StructT {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80247A00_StructT;
-typedef struct func_80247A00_StructN {
+} obj091Init_StructT;
+typedef struct obj091Init_StructN {
     u8 pad[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_80247A00_StructT *unk30;
-} func_80247A00_StructN;
-typedef struct func_80247A00_StructA {
-    func_80247A00_StructN *n[8];
-} func_80247A00_StructA;
-typedef struct func_80247A00_StructO {
+    obj091Init_StructT *unk30;
+} obj091Init_StructN;
+typedef struct obj091Init_StructA {
+    obj091Init_StructN *n[8];
+} obj091Init_StructA;
+typedef struct obj091Init_StructO {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad30[0xC];
@@ -68,17 +68,17 @@ typedef struct func_80247A00_StructO {
     u8 pad8A[6];
     s16 unk90;
     u8 unk92;
-} func_80247A00_StructO;
-typedef struct func_80247A00_StructV {
+} obj091Init_StructO;
+typedef struct obj091Init_StructV {
     s32 a, b, c, d;
-} func_80247A00_StructV;
+} obj091Init_StructV;
 
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012C97C(s32, s32);
 extern void *func_80241854(f32, f32, f32, u16, u16, u16, u16);
-extern func_80247A00_StructV D_80164F40;
+extern obj091Init_StructV D_80164F40;
 extern u8 D_8017AF90[];
 extern u8 D_801BBBF0[];
 extern u8 D_80258AA8[];
@@ -93,8 +93,8 @@ void func_802482A0(struct func_802482A0_StructObj *arg0, s32 arg1);
 struct func_8024836C_Struct;
 void func_8024836C(struct func_8024836C_Struct *arg0, s32 *arg1);
 
-void func_80247A00(func_80247A00_StructO *arg0, func_80247A00_StructA *arg1) {
-    func_80247A00_StructV sp40;
+void obj091Init(obj091Init_StructO *arg0, obj091Init_StructA *arg1) {
+    obj091Init_StructV sp40;
     s32 t;
     s32 i;
     s32 sp34;

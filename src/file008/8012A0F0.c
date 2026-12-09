@@ -1289,7 +1289,7 @@ void func_8012C2DC(s32 arg0) {
 }
 
 
-void func_8012C360(s32 arg0, s32 arg1) {
+void obj001Main(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -1297,7 +1297,7 @@ void func_8012C360(s32 arg0, s32 arg1) {
 }
 
 
-void func_8012C36C(s32 arg0, s32 arg1) {
+void obj003Main(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -1307,7 +1307,7 @@ void func_8012C36C(s32 arg0, s32 arg1) {
 
 extern void func_80005700();
 
-void func_8012C378(s32 arg0, s32 arg1) {
+void obj002Main(s32 arg0, s32 arg1) {
     s32 *p;
     p = &arg1;
     func_80005700(arg0, *p);

@@ -150,16 +150,18 @@ typedef struct { u16 u0, u2, u4, u6, u8; u8 pad[6]; s32 u10, u14, u18; } func_80
 extern func_801E0648_E D_801E2118[];
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
-extern s32 func_80017064(u16);
+extern s32 resFindFile(u16);
 extern void *func_8012C4D0(s32, func_801E0648_S5, s32);
 extern void func_8012C89C(void *, s32, u16, u16);
-extern void func_8012D814();
+extern void func_8012D814(s32, s32, s32, f32, s32);
 
 
 typedef struct { u16 u0,u2,u4,u6,u8,uA,uC; u8 pad[2]; s32 u10,u14,u18; } func_801E02DC_StructEntry;
 typedef struct {
     u8 pad0[4]; f32 f4,f8,fC; s16 s10,s12,s14; u8 pad16[2];
-    f32 f18,f1C,f20; s32 i24; u8 pad28[8]; s32 i30; u8 pad34[0x14];
+    f32 f18,f1C,f20; s32 i24; u8 pad28[8]; s32 i30; u8 pad34[0xC];
+    s32 unk40;
+    u8 pad44[0x4];
     u8 b48,b49,b4A,b4B,b4C,b4D,b4E;
 } func_801E02DC_StructInner;
 typedef struct { u8 pad0[0x30]; func_801E02DC_StructInner *inner; } func_801E02DC_StructMid;
@@ -167,14 +169,14 @@ typedef struct { u8 pad0[0x24]; func_801E02DC_StructMid *mid; u8 pad28[0x14]; s1
 typedef struct { u8 pad[0xF32]; u8 r,g,b; } func_801E02DC_StructColors;
 extern func_801E02DC_StructColors D_801BBBF0;
 extern func_801E0648_S5 D_801E2084;
-extern void func_8012CF8C(void *, void *, u16, u16);
+extern void func_8012CF8C(void *, s32 *, u16, u16);
 
 s32 func_801E02DC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u8 arg7, u8 arg8, u8 arg9, func_801E02DC_StructEntry *entry, s32 arg11, u8 arg12, u8 arg13, s8 arg14, f32 arg15, u8 arg16, u8 arg17) {
     func_801E02DC_StructObj *obj;
     func_801E0648_S4 sp3C;
     func_801E0648_S5 *var_v0;
     entry = (func_801E02DC_StructEntry *)&D_801E2118[arg16];
-    if (func_80017064(entry->u0) == -1) return 0;
+    if (resFindFile(entry->u0) == -1) return 0;
     if (arg16 != 0) var_v0 = &D_801E2084;
     else var_v0 = &D_801E2070;
     obj = func_8012C4D0(D_801BBC2C, *var_v0, 4);
@@ -211,10 +213,10 @@ s32 func_801E02DC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         func_8012C89C(obj, 0, entry->u2, entry->u4);
         arg11 = entry->u6 & 0xFFFF;
         if (arg11 != 0) {
-            if (arg17 & 1) func_8012D814(obj, (arg11 ^ 0U), entry->u8, 0x3F800000, 1);
-            else func_8012D814(obj, (arg11 ^ 0U), entry->u8, 0x3F800000, 0);
+            if (arg17 & 1) func_8012D814(obj, (arg11 ^ 0U), entry->u8, 1.0f, 1);
+            else func_8012D814(obj, (arg11 ^ 0U), entry->u8, 1.0f, 0);
         }
-        if (entry->uA != 0) func_8012CF8C(obj, (u8 *)obj->mid->inner + 0x40, entry->uA, entry->uC);
+        if (entry->uA != 0) func_8012CF8C(obj, &obj->mid->inner->unk40, entry->uA, entry->uC);
         obj->mid->inner->i24 = entry->u14;
         obj->mid->inner->i30 = entry->u18 | 0x40000000;
         return 1;
@@ -244,7 +246,7 @@ typedef struct { u8 pad[0x24]; func_801E0648_StructMid *m; u8 p28[4]; u32 f2C; u
 s32 func_801E0648(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, u8 arg8, u8 arg9) {
     func_801E0648_E *e;
     e = &D_801E2118[arg8];
-    if (func_80017064(e->u0) == -1) return 0;
+    if (resFindFile(e->u0) == -1) return 0;
     {
         func_801E0648_S4 sp3C;
         func_801E0648_StructObj *o;
@@ -283,9 +285,9 @@ s32 func_801E0648(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
             func_8012C89C(o, 0, e->u2, e->u4);
             if (D_801E2118[arg8].u6) {
                 if (arg9 & 1) {
-                    func_8012D814(o, e->u6, e->u8, 0x3F800000, 1);
+                    func_8012D814(o, e->u6, e->u8, 1.0f, 1);
                 } else {
-                    func_8012D814(o, e->u6, e->u8, 0x3F800000, 0);
+                    func_8012D814(o, e->u6, e->u8, 1.0f, 0);
                 }
             }
             o->m->in->i24 = e->u14;

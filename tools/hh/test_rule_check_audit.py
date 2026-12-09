@@ -52,7 +52,7 @@ class VolatileHardware(unittest.TestCase):
         self.assertEqual(hard("{\n    D_1 = R(0xA4600014);\n}", m), [])
 
     def test_or_kseg1(self):
-        self.assertEqual(hard("{\n    v = *(volatile u32 *)((u32)D_800CD6F0.unkC | 0xA0000000);\n}"), [])
+        self.assertEqual(hard("{\n    v = *(volatile u32 *)((u32)__CartRomHandle.unkC | 0xA0000000);\n}"), [])
 
     def test_literal_and_phys(self):
         self.assertEqual(hard("{\n    v = *(volatile u32 *)0xA4600010;\n    w = *(volatile u32 *)PHYS_TO_K1(x);\n}"), [])

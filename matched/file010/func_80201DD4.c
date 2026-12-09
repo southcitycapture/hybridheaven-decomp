@@ -1,7 +1,12 @@
 #include "common.h"
 
-void func_80201DD4(void *arg0, s32 arg1) {
-    u16 *flags = (u16 *) ((u8 *) arg0 + 0xA8);
+typedef struct func_80201DD4_Arg0 {
+    u8 pad0[0xA8];
+    u16 unkA8;
+} func_80201DD4_Arg0;
+
+void func_80201DD4(func_80201DD4_Arg0 *arg0, s32 arg1) {
+    u16 *flags = &arg0->unkA8;
 
     *flags = *flags | 8;
 }

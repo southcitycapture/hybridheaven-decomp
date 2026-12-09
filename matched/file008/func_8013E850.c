@@ -5,7 +5,7 @@ extern u8 D_801BEB84[];
 extern s8 D_801BEBCC;
 extern s8 D_801BEC03;
 extern s8 D_801BEC04;
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 s32 func_800178E8();                                /* extern */
 extern void func_80017990(void *);
 void func_80140E88(u8 arg0, u8 arg1, s32 arg2);
@@ -41,7 +41,7 @@ s32 func_8013E850(void)
         if (D_801BBF42 == 2) D_801BEBCC = 1;
         break;
     case 1:
-        func_800023A8(0);
+        joyResetRepeat(0);
         return 2;
     case 2:
         if (D_80089474[2] & 0xB000) {
@@ -69,7 +69,7 @@ s32 func_8013E850(void)
         }
         return 0;
     case 5:
-        func_800023A8(0);
+        joyResetRepeat(0);
         return 1;
     }
     return 0;

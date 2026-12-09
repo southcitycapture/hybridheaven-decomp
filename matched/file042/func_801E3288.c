@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 a0, s32 a1, s32 a2);
+extern s32 func_801C0DE4(s32 a0, s32 a1, f32 a2);
 extern void func_801C0EB0(s32 a0, s32 a1);
 extern u64 func_801C0F18(s32 a0, s32 a1);
 typedef struct func_801E3474_Struct2C {
@@ -50,7 +50,7 @@ typedef struct func_801E3288_Global {
     func_801E3288_Struct0 *unk24;
 } func_801E3288_Global;
 s32 func_801E3288(s32 arg0, s32 arg1) {
-    if (func_801C0DE4(4, 0, 0x40200000) != 0) {
+    if (func_801C0DE4(4, 0, 2.5f) != 0) {
         func_801C0EB0(4, 0);
         return 5;
     }

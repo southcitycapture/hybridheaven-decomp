@@ -31,7 +31,7 @@ struct func_801509D8_StructLocal {
 };
 
 extern void *D_801BBCD0;
-extern s16 func_801FD284(s16, s16, s32, void *);
+extern s16 func_801FD284(s16, s16, f32, void *);
 extern void func_80150AB4();
 
 void func_801509D8(struct func_801509D8_Struct *arg0, s32 arg1) {
@@ -43,7 +43,7 @@ void func_801509D8(struct func_801509D8_Struct *arg0, s32 arg1) {
     } else {
         var_a1 = arg0->unk24->unk30->unk12;
     }
-    ((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12 = func_801FD284(((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12, var_a1, 0x3DCCCCCD, arg0);
+    ((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12 = func_801FD284(((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12, var_a1, 0.1f, arg0);
     if (func_801C3044() == 0) {
         sp20.a = 0x1000;
         sp20.b = 0x0168002D;

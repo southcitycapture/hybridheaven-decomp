@@ -1548,11 +1548,10 @@ void func_801CE9DC(func_801CE9DC_Struct *arg0, func_801CE9DC_StructA **arg1) {
     func_801CD878(arg0, (void **)arg1);
     i = 0;
     if (i < arg0->unk94) {
-        f64 bias = (0.4);
 
         do {
             p = arg1[i]->unk30;
-            p->unk10 += 16.0 * ((f64)(i - arg0->unk94 / 2) - bias);
+            p->unk10 += 16.0 * ((f64)(i - arg0->unk94 / 2) - 0.4);
             p->unk10 &= 0x1FFF;
             i++;
         } while (i < arg0->unk94);
@@ -3891,7 +3890,6 @@ void func_801D12FC(struct func_801D12FC_Struct *arg0, s32 *arg1)
 {
   struct func_801D12FC_Sub *temp_v0;
   unsigned int new_var;
-  f64 temp_fv1;
   f32 temp_fv0;
   s32 var_v1;
   s32 temp_v0_2;
@@ -3899,12 +3897,11 @@ void func_801D12FC(struct func_801D12FC_Struct *arg0, s32 *arg1)
   var_v1 = 0;
   if (arg0->unk94 > 0)
   {
-    temp_fv1 = 1.1;
     do
     {
       temp_v0 = ((struct func_801D12FC_Obj *) arg1[var_v1])->unk30;
       var_v1 = (var_v1 + 1) & 0xFF;
-      temp_v0->unk20 = (f32) (((f64) temp_v0->unk20) * temp_fv1);
+      temp_v0->unk20 = (f32) (((f64) temp_v0->unk20) * 1.1);
       temp_fv0 = temp_v0->unk20;
       temp_v0->unk1C = temp_fv0;
       temp_v0->unk18 = temp_fv0;
@@ -3996,14 +3993,12 @@ void func_801D1428(func_801D1428_Struct *arg0, func_801D1428_StructC **arg1) {
     u8 i;
     func_801D1428_StructB *v1;
     f32 f;
-    f64 k;
     f32 r;
 
     r = ((f64)(u32)arg0->unk92 + 1.0) / ((f64)(u32)arg0->unk90 + 1.0);
     temp_v0 = D_801CD500(arg0->unk7B, arg0->unk7F, r);
     i = 0;
     if (i < arg0->unk94) {
-        k = 0.8;
         do {
         v1 = arg1[i]->unk30;
         i++;
@@ -4011,7 +4006,7 @@ void func_801D1428(func_801D1428_Struct *arg0, func_801D1428_StructC **arg1) {
         v1->unk49 = arg0->unk7D;
         v1->unk4A = arg0->unk7E;
         v1->unk4B = temp_v0;
-        v1->unk20 = (f32)((f64)v1->unk20 * k);
+        v1->unk20 = (f32)((f64)v1->unk20 * 0.8);
         f = v1->unk20;
         v1->unk1C = f;
         v1->unk18 = f;
@@ -4227,14 +4222,12 @@ void func_801D1918(func_801D1918_Struct *arg0, func_801CEB64_StructOuter **arg1)
     f32 r;
     u8 v;
     s32 i;
-    f64 k;
     func_801CEB64_StructInner *p;
 
     r = (f64)(arg0->unk92 + 1.0) / (f64)(arg0->unk90 + 1.0);
     v = D_801CD500(arg0->unk7B, arg0->unk7F, r);
     i = 0;
     if (arg0->unk94 > 0) {
-        k = 0.8;
         do {
             p = arg1[i]->unk30;
             i = (i + 1) & 0xFF;
@@ -4242,7 +4235,7 @@ void func_801D1918(func_801D1918_Struct *arg0, func_801CEB64_StructOuter **arg1)
             p->unk49 = arg0->unk7D;
             p->unk4A = arg0->unk7E;
             p->unk4B = v;
-            ((f32 *)p)[8] = ((f32 *)p)[8] * k;
+            ((f32 *)p)[8] = ((f32 *)p)[8] * 0.8;
             ((f32 *)p)[7] = ((f32 *)p)[8];
             ((f32 *)p)[6] = ((f32 *)p)[8];
         } while (i < arg0->unk94);
@@ -5140,14 +5133,12 @@ void func_801D2AA4(func_801D2AA4_Struct *arg0, s32 **arg1) {
     s32 i;
     func_801D2AA4_Obj *o;
     f64 k1;
-    f64 k9;
     f32 x;
     f32 z;
 
     func_801CD878(arg0, arg1);
     i = 0;
     if (arg0->unk94 > 0) {
-        k9 = 0.9;
         k1 = 0.1;
         do {
             o = *(func_801D2AA4_Obj **)((u8 *)arg1[i] + 0x30);
@@ -5158,7 +5149,7 @@ void func_801D2AA4(func_801D2AA4_Struct *arg0, s32 **arg1) {
         l:
             o->unk4 = x + (x - arg0->unk6C) * k1;
             o->unkC = z + (z - arg0->unk74) * k1;
-            o->unk20 = o->unk20 * k9;
+            o->unk20 = o->unk20 * 0.9;
             o->unk1C = o->unk20;
             goto m;
         m:
@@ -5572,28 +5563,31 @@ void func_801D3018(func_801D3018_Struct *arg0, s32 arg1) {
 #undef func_801CE0E8
 #undef func_801D12FC
 
-#define D_8017BC7C D_8017BC7C__func_801D3060
+#define gHumanoidParents gHumanoidParents__func_801D3060
 #define D_801E1448 D_801E1448__func_801D3060
 #define func_8013A334 func_8013A334__func_801D3060
-typedef struct func_801D3060_V { f32 x, y, z; } func_801D3060_V;
 typedef struct func_801D3060_T { u16 h[5]; } func_801D3060_T;
 extern void *func_8013A334(void *, void *, void *, u16);
-extern u16 D_8017BC7C[];
+extern u16 gHumanoidParents[];
 extern func_801D3060_T D_801E1448;
-func_801D3060_V func_801D3060(void *arg1, s32 arg2) {
+typedef struct func_801D3060_Arg1 {
+    u8 pad0[0x5C];
+    u8 *unk5C;
+} func_801D3060_Arg1;
+Vec3f func_801D3060(func_801D3060_Arg1 *arg1, s32 arg2) {
     u8 *sp44;
-    func_801D3060_V a;
-    func_801D3060_V b;
+    Vec3f a;
+    Vec3f b;
     u16 v;
     u16 w;
-    sp44 = *(u8 **)((u8 *)arg1 + 0x5C);
+    sp44 = arg1->unk5C;
     v = func_8012C6B4(*(u16 *)(sp44 + 0xC));
     if (v < 2) {
         func_801D3060_T t;
         t = D_801E1448;
         v = t.h[func_8012C6B4(5)];
     }
-    w = D_8017BC7C[v];
+    w = gHumanoidParents[v];
     func_8013A334(&a.x, arg2, sp44, v);
     func_8013A334(&b.x, arg2, sp44, w);
     a.x += (b.x - a.x) * func_8012C6B4(100) / 100.0;
@@ -5601,7 +5595,7 @@ func_801D3060_V func_801D3060(void *arg1, s32 arg2) {
     a.z += (b.z - a.z) * func_8012C6B4(100) / 100.0;
     return a;
 }
-#undef D_8017BC7C
+#undef gHumanoidParents
 #undef D_801E1448
 #undef func_8013A334
 
@@ -6295,8 +6289,6 @@ extern void func_801CD878(void *arg0, void **arg1);
 
 void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
     f64 var_fs2;
-    f64 var_fs3;
-    f64 var_fs4;
     f32 temp_fs0;
     f32 temp_fs1;
     f32 temp_fv0;
@@ -6310,8 +6302,6 @@ void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
     var_s2 = 0;
     if ((s32) arg0->unk94 > 0) {
         var_fs2 = 0.1;
-        var_fs3 = 0.0;
-        var_fs4 = 50.0;
         do {
             temp_s0 = arg1[var_s2]->unk30;
             temp_s0->unk10 = (s16) (temp_s0->unk10 + ((var_s2 - ((s32) arg0->unk94 / 3)) * 16));
@@ -6324,10 +6314,10 @@ void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
             temp_fs1 = temp_s0->unkC - arg0->unk74;
             temp_fv0 = func_8002FC20((temp_fs0 * temp_fs0) + (temp_fs1 * temp_fs1));
             var_fv1 = temp_fv0;
-            if ((f64) var_fv1 <= var_fs3) {
+            if ((f64) var_fv1 <= 0.0) {
                 var_fv1 = 0.01f;
             }
-            if ((f64) var_fv1 > var_fs4) {
+            if ((f64) var_fv1 > 50.0) {
                 func_801D3B78((func_801D3B78_StructA *) arg0, temp_s0);
             } else {
                 temp_fs0 = temp_fs0 / var_fv1;
@@ -7025,17 +7015,15 @@ typedef struct func_801D5208_StructA {
 void func_801D5208(func_801D5208_StructA *arg0, func_801D5208_StructC **arg1) {
     func_801D5208_StructB *p;
     s32 i;
-    f64 k;
     extern void func_801CD878();
 
     func_801CD878();
     i = 0;
     if (arg0->unk94 > 0) {
-        k = 0.1;
         do {
             p = arg1[i]->unk30;
             i = (i + 1) & 0xFF;
-            p->unk20 = (f32)((f64)p->unk20 + (f64)arg0->unk60 * k);
+            p->unk20 = (f32)((f64)p->unk20 + (f64)arg0->unk60 * 0.1);
             p->unk12 = p->unk12 + 0x80;
             p->unk12 = p->unk12 & 0x1FFF;
             p->unk1C = p->unk20;
@@ -7512,7 +7500,7 @@ extern void func_801CD878();
         }
         q = (f32)((f64)(f32)((f64)arg0->unk92 + 1.0) / ((f64)arg0->unk90 + 1.0));
         i = 0;
-        s3 = *(s16 **)(*(s32 *)(*(s32 *)(*(s32 *)((u8 *)arg0 + 0xC) + 0xC) + 0x24) + 0x2C);
+        s3 = *(s16 **)(*(s32 *)(*(s32 *)((s32)arg0->unkC + 0xC) + 0x24) + 0x2C);
         if (arg0->unk94 > 0) {
             do {
                 t = (f32)(((f64)(u32)i + 1.0) / ((f64)(u32)arg0->unk94 + 1.0) + (f64)q);

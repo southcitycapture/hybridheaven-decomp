@@ -20,7 +20,7 @@ typedef struct func_803794DC_StructG {
 
 extern s32 func_80126A0C(s32, s32, s32);
 extern s32 func_80116E80(u16);
-extern func_803794DC_StructA *func_801494A4(s32, u8, s32, s32, f32, s32);
+extern func_803794DC_StructA *func_801494A4(s32, u8, f32, f32, f32, s32);
 extern void func_80149580(s32, void *, u8);
 extern s32 func_80005670(s32, void *);
 extern s32 func_8013D5F4(u8);
@@ -42,7 +42,7 @@ void func_803794DC(s32 arg0, s32 arg1) {
         func_80116E80(0x10);
         D_803889B4 = 0;
         sp3F = *(u16 *)&D_8038A918 & 0xFF;
-        D_8038A910 = func_801494A4(arg0, sp3F, 0x43610000, 0x42A00000, 0.0f, 1);
+        D_8038A910 = func_801494A4(arg0, sp3F, 225.0f, 80.0f, 0.0f, 1);
         func_80130E34(D_801BBCD8->unk2C, *(s32 *)&D_8038A918.unk4, *(s32 *)&D_8038A918.unk8, *(s32 *)&D_8038A918.unkC, &sp44, &sp40);
         if (sp44 < 0.0f) {
             sp44 = 0.0f;

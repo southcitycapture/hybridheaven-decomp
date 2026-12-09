@@ -1,18 +1,15 @@
 #include "context.h"
 
-typedef struct func_801DE6F4_StructVec {
-    f32 x, y, z;
-} func_801DE6F4_StructVec;
 typedef struct func_801DE6F4_StructTable {
     u16 values[2][2];
 } func_801DE6F4_StructTable;
 
 extern s32 func_801DC700(s32, void *);
-extern void func_801DC9C4(func_801DE6F4_StructVec, u16, f32);
+extern void func_801DC9C4(Vec3f, u16, f32);
 extern u8 D_801E1FD0[];
 extern func_801DE6F4_StructTable D_801E2008;
 
-u16 func_801DE6F4(s32 arg0, func_801DE6F4_StructVec arg1, f32 *arg4, u8 arg5) {
+u16 func_801DE6F4(s32 arg0, Vec3f arg1, f32 *arg4, u8 arg5) {
     func_801DE6F4_StructTable table = D_801E2008;
     u8 result;
 

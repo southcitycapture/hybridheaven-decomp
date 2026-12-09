@@ -1,0 +1,16 @@
+#include "context.h"
+struct func_801CC2CC_Struct2 {
+    u8 pad[0x78];
+    s16 unk78;
+};
+struct func_801CC2CC_Struct1 {
+    u8 pad[0x5C];
+    struct func_801CC2CC_Struct2 *unk5C;
+};
+void func_801CC2CC(struct func_801CC2CC_Struct1 *arg0, s32 arg1);
+
+extern void *func_8013B570(void *, u16, u8, u8, s32);
+
+void obj182Main(void *arg0, s32 arg1) {
+    func_8013B570(arg0, 0x50, 2, 3, func_801CC2CC);
+}

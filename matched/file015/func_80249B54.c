@@ -24,7 +24,7 @@ extern s32 func_80010550(s32, s32);
 extern void func_800179B0(void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8013A1B4();
-void func_801C3C60(void *, s32);
+void func_801C3C60(void *, f32);
 struct func_802486B4_Node {
     u8 pad[0x2C];
     f32 *unk2C;
@@ -81,5 +81,5 @@ void func_80249B54(func_80249A84_Struct *arg0, func_80249854_Inner **arg1) {
         func_800058DC(arg0, func_80249CF8);
         return;
     }
-    func_801C3C60(arg0, 0x40A00000);
+    func_801C3C60(arg0, 5.0f);
 }

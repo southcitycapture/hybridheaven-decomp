@@ -15,7 +15,7 @@ struct func_802488D0_Struct {
 extern void func_80127014();
 extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 
-void func_802488D0(struct func_802488D0_Struct *volatile arg0, s32 *arg1) {
+void func_802488D0(struct func_802488D0_Struct *arg0, s32 *arg1) {
     u8 *temp_v0;
 
     s32 a;

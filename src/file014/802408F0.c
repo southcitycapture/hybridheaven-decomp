@@ -1,6 +1,6 @@
 #include "common.h"
 
-#define func_80240A68 func_80240A68__func_802408F0
+#define obj025Main obj025Main__func_802408F0
 
 typedef struct func_802408F0_StructC {
     u8 pad0[0x18];
@@ -45,7 +45,7 @@ extern void func_8012636C(void *, s32);
 extern void func_80126EAC(void *, s32);
 extern s32 func_80126CC0(void *, void *);
 extern void func_8001F74C();
-extern void func_80240A68();
+extern void obj025Main();
 extern u8 D_80164F40[];
 extern u8 D_801BBBF0[];
 extern s32 func_8000522C();
@@ -74,35 +74,35 @@ void func_802408F0(func_802408F0_StructA *arg0, func_802408F0_StructD **arg1) {
         temp = D_80171CEC[arg0->unk36];
         arg0->unk74 = func_8000522C(*temp->unk0, temp->unk4[((u32) arg0->unk38->unk10 >> 8) & 0xFF], D_801BBBF0);
         arg0->unk2C = 0xC00;
-        func_800058DC(arg0, &func_80240A68);
+        func_800058DC(arg0, &obj025Main);
     }
 }
-#undef func_80240A68
+#undef obj025Main
 
-#define func_80240B24 func_80240B24__func_80240A68
-#define func_80240BE4 func_80240BE4__func_80240A68
+#define func_80240B24 func_80240B24__obj025Main
+#define func_80240BE4 func_80240BE4__obj025Main
 extern void func_80020744(s32);
 extern s32 func_801268F4(s32);
 extern s32 func_80133A24(s32);
 
-typedef struct func_80240A68_StructB {
+typedef struct obj025Main_StructB {
     u8 pad0[0x10];
     u32 unk10;
-} func_80240A68_StructB;
+} obj025Main_StructB;
 
-typedef struct func_80240A68_StructA {
+typedef struct obj025Main_StructA {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[0x38 - 0x30];
-    func_80240A68_StructB *unk38;
+    obj025Main_StructB *unk38;
     u8 pad2[0x3E - 0x3C];
     u8 unk3E;
-} func_80240A68_StructA;
+} obj025Main_StructA;
 
 extern void func_80240B24();
 extern void func_80240BE4();
 
-void func_80240A68(func_80240A68_StructA *arg0, s32 arg1) {
+void obj025Main(obj025Main_StructA *arg0, s32 arg1) {
     *(f32 *) (D_801BBBF0 + 0x390) = 0.0f;
     *(f32 *) (D_801BBBF0 + 0x394) = 0.0f;
     *(f32 *) (D_801BBBF0 + 0x398) = 0.0f;

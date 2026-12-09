@@ -1,6 +1,6 @@
 #include "common.h"
 extern s16 D_80089354;
-typedef struct func_80242BE0_Struct_Cam {
+typedef struct obj109Main_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad1[0x4];
@@ -9,12 +9,12 @@ typedef struct func_80242BE0_Struct_Cam {
     f32 unk30;
     f32 unk34;
     f32 unk38;
-} func_80242BE0_Struct_Cam;
-typedef struct func_80242BE0_Struct_Holder {
+} obj109Main_Struct_Cam;
+typedef struct obj109Main_Struct_Holder {
     u8 pad0[0x2C];
-    func_80242BE0_Struct_Cam *unk2C;
-} func_80242BE0_Struct_Holder;
-extern struct func_80242BE0_Struct_Holder *D_801BBCD0;
+    obj109Main_Struct_Cam *unk2C;
+} obj109Main_Struct_Holder;
+extern struct obj109Main_Struct_Holder *D_801BBCD0;
 typedef struct func_80241068_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
@@ -35,7 +35,7 @@ typedef struct func_80241068_Struct_Holder {
     func_80241068_Struct_Cam *unk2C;
 } func_80241068_Struct_Holder;
 #define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
-extern void func_80002A04();
+extern void contPakRumbleInitAll();
 extern void func_800058DC(void *arg0, void *arg1);
 extern void func_8001E978(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 extern f32 func_8001EAD0(s16);
@@ -89,7 +89,7 @@ void func_802416EC(struct func_80241DB4_A *arg0, s32 arg1) {
                       P->unkC - t * 40.0f,
                       0.0f, P->unk4, P->unk8 + 15.0f, P->unkC, 0.0f, 35.0f, -1, -1);
         func_801C2F0C(1, 0);
-        func_80002A04();
+        contPakRumbleInitAll();
         func_801FBB20();
         func_80133980(0x171);
         func_800058DC(arg0, func_802418D4);

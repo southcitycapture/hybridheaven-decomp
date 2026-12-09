@@ -24,7 +24,7 @@ extern func_80377140_Struct D_801BBBF0;
 struct func_803762E0_S { u8 pad[0x78]; s16 unk78; };
 struct func_803762E0_F { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; };
 struct func_803762E0_M { u8 pad[0x2C]; struct func_803762E0_F *unk2C; };
-struct func_803762E0_O { u8 pad[0x24]; struct func_803762E0_M *unk24; u8 pad28[0x10]; struct func_80376160_Inner *unk38; u8 pad3C[0x20]; struct func_803762E0_S *unk5C; };
+struct func_803762E0_O { u8 pad[0x24]; struct func_803762E0_M *unk24; u8 pad28[0x10]; struct obj055Main_Inner *unk38; u8 pad3C[0x20]; struct func_803762E0_S *unk5C; };
 struct func_803762E0_G { u8 pad0[0xE0]; struct func_803762E0_M *unkE0; };
 struct func_8037644C_Struct;
 void func_8037644C(struct func_8037644C_Struct *arg0, s32 arg1);

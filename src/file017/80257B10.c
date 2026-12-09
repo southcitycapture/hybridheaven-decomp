@@ -70,7 +70,7 @@ typedef struct {
 extern func_80257B10_V D_80164F40;
 
 void func_80257B10(func_80257B10_A0 *arg0, func_80257B10_A1 *arg1) {
-    extern void func_80257DA0();
+    extern void obj079Main();
     func_80257B10_V sp20;
 
     sp20 = D_80164F40;
@@ -108,22 +108,22 @@ void func_80257B10(func_80257B10_A0 *arg0, func_80257B10_A1 *arg1) {
     arg0->unk74 = func_8012C97C(0x302, 1);
     arg0->unk3C = 0;
     func_8001F74C(arg0);
-    func_800058DC(arg0, func_80257DA0);
+    func_800058DC(arg0, obj079Main);
 }
 
-#define func_80257E48 func_80257E48__func_80257DA0
+#define func_80257E48 func_80257E48__obj079Main
 
-typedef struct func_80257DA0_Struct {
+typedef struct obj079Main_Struct {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad1[0x74 - 0x3E];
     s32 unk74;
-} func_80257DA0_Struct;
+} obj079Main_Struct;
 
 extern void func_80257E48();
 
 extern s32 func_80133A24(s32);
-void func_80257DA0(func_80257DA0_Struct *arg0, s32 arg1) {
+void obj079Main(obj079Main_Struct *arg0, s32 arg1) {
     if (func_80126944() == 1) {
         arg0->unk74 = func_8012C97C(0x302, 3);
     } else {

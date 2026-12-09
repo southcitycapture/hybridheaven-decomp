@@ -56,7 +56,6 @@ typedef struct func_803711E8_StructSource {
     u8 pad[0x2C];
     func_803711E8_StructAngle *unk2C;
 } func_803711E8_StructSource;
-typedef struct func_803711E8_StructVec { f32 x, y, z; } func_803711E8_StructVec;
 extern u8 D_80387BC4[];
 #ifndef DPRINT
 #define DPRINT(args) ((void)(args))
@@ -68,8 +67,8 @@ void func_803711E8(void *arg0, void *arg1, u8 arg2) {
     func_803711E8_StructState *defaultState;
     void *player5C;
     void *other5C;
-    func_803711E8_StructVec pos;
-    func_803711E8_StructVec direction;
+    Vec3f pos;
+    Vec3f direction;
     func_803709D0_StructObj *result;
 
     if (arg0 != (func_803711E8_StructPlayer *)D_801BBBF0.unkDC)

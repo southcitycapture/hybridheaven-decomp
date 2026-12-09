@@ -20,7 +20,7 @@ extern u8 D_8038B59C[];
 extern u8 D_8038B604[];
 extern void func_80005700(s32);
 extern void func_800058DC(s32, void (*)(void));
-extern void func_8000DDB0(u32, void *, u32);
+extern void dmaReadRomBusy(u32, void *, u32);
 #define func_80373D14 func_80373D14__decl
 extern f32 func_80373D14(void *, f32 *, f32 *, s16 *, u16 *);
 extern void func_80374254();
@@ -60,8 +60,7 @@ struct func_80373C24_Struct {
 };
 
 u16 func_80373C24(struct func_80373C24_Struct *arg0) {
-    f64 one = 2.0 - 1.0;
-    return (u32)((f64)((f32)(*(u16 *)(func_80373BF0(arg0->unk0, arg0->unk2) + 0x1E) & ~0x8000) * arg0->unk8) * one) - 1;
+    return (u32)((f64)((f32)(*(u16 *)(func_80373BF0(arg0->unk0, arg0->unk2) + 0x1E) & ~0x8000) * arg0->unk8) / 1.0) - 1;
 }
 
 #undef func_80373D14
@@ -88,18 +87,16 @@ f32 func_80373D14(struct func_80373D14_Arg *arg0, f32 *arg1, f32 *arg2, s16 *arg
     f32 fv1;
     f32 x;
     f32 den;
-    f64 k;
 
-    k = 2.0 - 1.0;
     v0 = (struct func_80373D14_Struct *)func_80373BF0(arg0->unk0, arg0->unk2);
-    *arg4 = (u32)((f64)((f32)(u32)(u16)(v0->unk1E & 0xFFFF7FFF) * arg0->unk8) * k);
+    *arg4 = (u32)((f64)((f32)(u32)(u16)(v0->unk1E & 0xFFFF7FFF) * arg0->unk8) / 1.0);
     *arg3 = *arg4 | (v0->unk1E & 0x8000);
     v1 = *arg4;
     if ((s32)v1 > 0) {
         *arg4 = v1 - 1;
         v1 = *arg4;
     }
-    fv1 = (f32)((f64)(f32)(u32)v0->unk1C - 1.0);
+    fv1 = (f32)((f64)(f32)(u32)v0->unk1C - 1);
     if (v1 != 0) {
         den = (f32)v1;
         *arg1 = (f32)(u32)arg0->unk4 * fv1 / den;
@@ -181,7 +178,7 @@ struct func_80373F3C_Struct func_80373F3C(u16 *arg1) {
     p = (u32 *)func_80373BF0(arg1[0], arg1[1]);
     func_80373D14((struct func_80373D14_Arg *)arg1, &sp50, &sp4C, &sp56, (u16 *)&sp54);
     addr = r + ((u64)(*p + ((u16)sp50 << 5)) & 0xFFFFFF);
-    func_8000DDB0(addr, &D_8038CC70, sizeof(D_8038CC70));
+    dmaReadRomBusy(addr, &D_8038CC70, sizeof(D_8038CC70));
     s = *(struct func_80373F3C_Struct *)&D_8038CC70;
     if (sp4C != 0.0f) {
         s.f[0] += (D_8038CC70.g[0] - D_8038CC70.a.f[0]) * sp4C;
@@ -312,16 +309,11 @@ typedef struct func_80374F04_StructPos {
 } func_80374F04_StructPos;
 
 
-typedef struct func_80374260_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80374260_StructVec;
 
 typedef struct func_80374260_StructRes {
     u8 pad0[4];
-    func_80374260_StructVec a;
-    func_80374260_StructVec b;
+    Vec3f a;
+    Vec3f b;
 } func_80374260_StructRes;
 
 typedef struct func_80374260_StructSide {
@@ -343,8 +335,8 @@ s32 func_80374260(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
     f32 xs[3];
     f32 ys[3];
     f32 zs[3];
-    func_80374260_StructVec a;
-    func_80374260_StructVec b;
+    Vec3f a;
+    Vec3f b;
     f32 sign;
     f32 t;
     u8 i;

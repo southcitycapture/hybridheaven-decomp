@@ -586,14 +586,14 @@ void func_80375F98(func_80375F98_Arg *arg0, s32 arg1) {
 #undef func_8011AAF4
 
 
-struct func_803760D8_Sub {
+struct obj055Init_Sub {
     u8 pad[0x18];
     s32 unk18;
 };
 
-struct func_803760D8_Struct {
+struct obj055Init_Struct {
     u8 pad[0x38];
-    struct func_803760D8_Sub *unk38;
+    struct obj055Init_Sub *unk38;
 };
 
 extern void func_80005700(void *);
@@ -602,22 +602,22 @@ extern void func_8001F74C(void *);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_80133A24(s32);
 extern void func_80127014();
-extern void func_80376160();
+extern void obj055Main();
 
-#define func_803760D8_Struct func_803760D8_Struct__func_803760D8
+#define obj055Init_Struct obj055Init_Struct__obj055Init
 
 
-struct func_803760D8_StructSub {
+struct obj055Init_StructSub {
     u8 pad[0x18];
     s32 unk18;
 };
 
-struct func_803760D8_Struct {
+struct obj055Init_Struct {
     u8 pad[0x38];
-    struct func_803760D8_StructSub *unk38;
+    struct obj055Init_StructSub *unk38;
 };
 
-void func_803760D8(struct func_803760D8_Struct *arg0, s32 arg1)
+void obj055Init(struct obj055Init_Struct *arg0, s32 arg1)
 {
     u16 id = arg0->unk38->unk18 & 0xFFFF;
 
@@ -627,8 +627,8 @@ void func_803760D8(struct func_803760D8_Struct *arg0, s32 arg1)
     }
     func_8001F74C(arg0);
     if (func_80126CC0(arg0, func_80127014) != 0) {
-        func_800058DC(arg0, func_80376160);
+        func_800058DC(arg0, obj055Main);
     }
 }
-#undef func_803760D8_Struct
+#undef obj055Init_Struct
 

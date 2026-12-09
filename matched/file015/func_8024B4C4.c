@@ -8,15 +8,15 @@ extern void func_800058DC(void *, void *);
 extern void func_80020718(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801518D4(u8, u8, s32);
-typedef struct func_8024B2D8_Struct {
+typedef struct obj100Main_Struct {
     u8 pad[0x3C];
     u16 unk3C;
     u8 pad3E[6];
     f32 unk44;
-} func_8024B2D8_Struct;
+} obj100Main_Struct;
 typedef struct func_8024B350_S1 { u8 pad[4]; struct { u8 pad[0x30]; func_8024B350_S2 *unk30; } *unk4; } func_8024B350_S1;
 void func_8024B654(struct func_8024B654_StructState *arg0, struct func_8024B654_StructObject **arg1);
-void func_8024B4C4(func_8024B2D8_Struct *arg0, func_8024B350_S1 *arg1) {
+void func_8024B4C4(obj100Main_Struct *arg0, func_8024B350_S1 *arg1) {
     f32 v;
     if (arg0->unk44 <= (-0.1)) {
         arg0->unk44 = arg0->unk44 + 0.05;

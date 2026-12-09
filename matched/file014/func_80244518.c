@@ -7,7 +7,7 @@ struct func_80246828_Triple {
 };
 extern struct func_80246828_Triple D_802484B8;
 extern void func_800058DC(void *, void *);
-extern s32 func_8012A564(void *, s32);
+extern s32 func_8012A564(void *, f32);
 struct func_802438E4_Table {
     s32 unk0;
     s32 unk4;
@@ -35,7 +35,7 @@ void func_80244518(struct func_80244518_StructObj *arg0, s32 arg1) {
     struct func_80246478_Child *temp_s1;
 
     temp_s1 = arg0->unk5C;
-    if (func_8012A564(arg0, 0x436A0000) == 0) {
+    if (func_8012A564(arg0, 234.0f) == 0) {
         temp_s1->unk78 = 1;
         arg0->unk2C &= ~0x80;
         func_800058DC(arg0, func_802445F8);

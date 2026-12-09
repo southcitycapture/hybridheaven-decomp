@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_80135E60(void *, f32, s32, s32);
+extern s32 func_80135E60(void *, f32, s32, f32);
 extern s32 func_8013D4A0(s32, s32);
 extern void func_800058DC();
 extern void func_800179B0();
@@ -16,7 +16,7 @@ extern u8 D_80217F5C[];
 
 
 void func_801361C8(func_801361C8_Struct *arg0, s32 arg1) {
-    if (func_80135E60(arg0, (f32) ((arg0->unk38->unk10 >> 16) & 0xFF), 1, 0x41000000) == 0) {
+    if (func_80135E60(arg0, (f32) ((arg0->unk38->unk10 >> 16) & 0xFF), 1, 8.0f) == 0) {
         func_800058DC(arg0, &func_801364B4);
         return;
     }

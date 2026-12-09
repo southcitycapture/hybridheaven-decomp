@@ -27,9 +27,9 @@ extern func_80125774_Struct D_800892B0;
 extern s32 func_800044FC(u16);
 extern s32 func_80004560(u16);
 extern s32 func_800045E8(u16);
-extern s32 func_80004ADC(u16, s32);
-extern s32 func_80004BB0(u16, s32);
-extern s32 func_80017064(u16);
+extern s32 fileFillTextures(u16, s32);
+extern s32 fileFillTexturesStep(u16, s32);
+extern s32 resFindFile(u16);
 
 u16 func_80125808(u16 arg0)
 {
@@ -43,7 +43,7 @@ u16 func_80125808(u16 arg0)
             return 0;
         }
         if (D_800892B0.unk42C0 == 0) {
-            if (func_80017064(*id) != -1) {
+            if (resFindFile(*id) != -1) {
                 return 2;
             }
             D_800892B0.unk42A8 = 0;
@@ -60,19 +60,19 @@ u16 func_80125808(u16 arg0)
             }
             D_800892B0.unk42C0 = 2;
         }
-        if (func_80004BB0(*id, D_800892B0.unk42C4) != 0) {
+        if (fileFillTexturesStep(*id, D_800892B0.unk42C4) != 0) {
             D_800892B0.unk42C0 = 0;
             return 1;
         }
         return 0;
     }
-    if (func_80017064(*id) == -1) {
+    if (resFindFile(*id) == -1) {
         switch (*id) {
             case 0:
                 break;
             default:
                 D_800892B0.unk42C4 = func_800045E8(*id);
-                func_80004ADC(*id, D_800892B0.unk42C4);
+                fileFillTextures(*id, D_800892B0.unk42C4);
                 return 1;
         }
     }

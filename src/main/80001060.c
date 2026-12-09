@@ -7,124 +7,124 @@ s32 D_80037738 = 0;
 u32 D_8003773C = 0;
 u32 D_80037740 = 0;
 u8 D_80037744[4] = { 0 };
-u16 D_80037748 = 0;
+u16 gPreNmiState = 0;
 s16 D_8003774C = 0;
 u16 D_80037750 = 0;
-u16 D_80037754 = 0;
-u16 D_80037758 = 0;
+u16 gExpansionPak = 0;
+u16 gHiRes = 0;
 u64 D_80037760 = 0;
 u64 D_80037768 = 0;
 /* hh-data-storage end */
 
-#define D_80037758 D_80037758__func_80001060
+#define gHiRes gHiRes__mainIsHiRes
 
-extern u16 D_80037758;
+extern u16 gHiRes;
 
-u16 func_80001060(void) {
-    return D_80037758;
+u16 mainIsHiRes(void) {
+    return gHiRes;
 }
-#undef D_80037758
+#undef gHiRes
 
-#define D_80037754 D_80037754__func_8000106C
+#define gExpansionPak gExpansionPak__mainHasExpansionPak
 
-extern u16 D_80037754;
+extern u16 gExpansionPak;
 
-u16 func_8000106C(void) {
-    return D_80037754;
+u16 mainHasExpansionPak(void) {
+    return gExpansionPak;
 }
-#undef D_80037754
+#undef gExpansionPak
 
-#define D_80037754 D_80037754__main
-#define D_80037758 D_80037758__main
-#define func_80001124 func_80001124__main
+#define gExpansionPak gExpansionPak__main
+#define gHiRes gHiRes__main
+#define mainIdleThread mainIdleThread__main
 
-extern void func_80028B10(void);
-extern s32 func_8002C0B0(void);
-extern void func_80001124(void *arg0);
+extern void osInitialize(void);
+extern s32 osGetMemSize(void);
+extern void mainIdleThread(void *arg0);
 extern void func_80028260(void *, s32, void (*)(void *), void *, void *, s32);
 extern void func_80034C90(void *);
 extern s32 D_80000300;
-extern u16 D_80037754;
-extern u16 D_80037758;
-extern u8 D_80057BD0[];
-extern u8 D_80059D80[];
+extern u16 gExpansionPak;
+extern u16 gHiRes;
+extern u8 gIdleThread[];
+extern u8 gBootThread[];
 
 void main(void) {
-    func_80028B10();
+    osInitialize();
     if (D_80000300 == 0) {
         for (;;) {
         }
     }
-    if (func_8002C0B0() == 0x400000) {
-        D_80037754 = 0;
-        D_80037758 = 0;
+    if (osGetMemSize() == 0x400000) {
+        gExpansionPak = 0;
+        gHiRes = 0;
     } else {
-        D_80037754 = 1;
-        D_80037758 = 1;
+        gExpansionPak = 1;
+        gHiRes = 1;
     }
-    func_80028260(D_80057BD0, 1, func_80001124, 0, D_80059D80, 9);
-    func_80034C90(D_80057BD0);
+    func_80028260(gIdleThread, 1, mainIdleThread, 0, gBootThread, 9);
+    func_80034C90(gIdleThread);
 }
-#undef D_80037754
-#undef D_80037758
-#undef func_80001124
+#undef gExpansionPak
+#undef gHiRes
+#undef mainIdleThread
 
-#define func_800011B0 func_800011B0__func_80001124
+#define mainBootThread mainBootThread__mainIdleThread
 
-extern void func_8002AC60(s32, void *, void *, s32);
-extern void func_80030B60(s32, s32);
-extern void func_800011B0(s32 arg0);
+extern void osCreatePiManager(s32, void *, void *, s32);
+extern void osSetThreadPri(s32, s32);
+extern void mainBootThread(s32 arg0);
 extern u8 D_8005BF30[];
 extern u8 D_8005BF48[];
 
-void func_80001124(void *arg0) {
-    func_8002AC60(0x96, D_8005BF30, D_8005BF48, 0xC8);
-    func_80028260(D_80059D80, 5, func_800011B0, arg0, D_8005BF30, 0xA);
-    func_80034C90(D_80059D80);
-    func_80030B60(0, 0);
+void mainIdleThread(void *arg0) {
+    osCreatePiManager(0x96, D_8005BF30, D_8005BF48, 0xC8);
+    func_80028260(gBootThread, 5, mainBootThread, arg0, D_8005BF30, 0xA);
+    func_80034C90(gBootThread);
+    osSetThreadPri(0, 0);
     for (;;) {
     }
 }
-#undef func_800011B0
+#undef mainBootThread
 
-#define D_80037730 D_80037730__func_800011B0
-#define D_80037748 D_80037748__func_800011B0
-#define D_8003774C D_8003774C__func_800011B0
-#define func_80001060 func_80001060__func_800011B0
-#define func_80001BB0 func_80001BB0__func_800011B0
-u16 func_80001060(void);
+#define D_80037730 D_80037730__mainBootThread
+#define gPreNmiState gPreNmiState__mainBootThread
+#define D_8003774C D_8003774C__mainBootThread
+#define mainIsHiRes mainIsHiRes__mainBootThread
+#define mainPreNmiFrame mainPreNmiFrame__mainBootThread
+u16 mainIsHiRes(void);
 
-typedef struct func_800011B0_StructClient {
-    struct func_800011B0_StructClient *next;
+typedef struct mainBootThread_StructClient {
+    struct mainBootThread_StructClient *next;
     void *messageQueue;
-} func_800011B0_StructClient;
-extern void func_80000460(void *, s32, s32);
-extern s32 func_800006FC(void *);
-extern void func_80000934(void *, void *, void *);
-extern void func_80001454(void);
-extern void func_80001BB0(void);
+} mainBootThread_StructClient;
+extern void mainSchedCreate(void *, s32, s32);
+extern s32 mainSchedGetGfxQ(void *);
+extern void mainSchedAddClient(void *, void *, void *);
+extern void mainGameFrame(void);
+extern void mainPreNmiFrame(void);
 extern void func_80001BC0(void);
-extern void func_80001E70(void);
-extern void func_800020B0(void);
-extern void func_8000290C(void);
+extern void dmaInitHandles(void);
+extern void joyInitControllers(void);
+extern void contPakRumbleUpdate(void);
 extern s32 func_8000469C(s32, s32);
-extern void func_80005444(s32, s32, s32, s32, s32);
-extern s32 func_80005624(s32);
+extern void initobj(s32, s32, s32, s32, s32);
+extern s32 gobjCreate(s32);
 extern void func_80007B70(void);
-extern void func_80016DF0(void);
-extern void func_8001F204(void *, s32);
-extern s32 func_800266B0(void *, s16 **, s32);
-extern void func_80030610(void *, void *, s32);
-extern void func_80032890(s32);
+extern void resClearTable(void);
+extern void heapInit(void *, s32);
+extern s32 osRecvMesg(void *, s16 **, s32);
+extern void osCreateMesgQueue(void *, void *, s32);
+extern void osViSetSpecialFeatures(s32);
 extern void func_80133AAC(s32);
 extern s32 D_80037730;
 extern s16 D_8003774C;
-extern u16 D_80037748;
+extern u16 gPreNmiState;
 extern u8 D_8005C268[];
 extern u8 D_8005C280[];
 extern u8 D_8005C288[];
 extern u8 D_8005C2A0[];
-extern u8 D_8005C4B0[];
+extern u8 gMainSched[];
 extern s32 D_8005CD78;
 extern u8 D_800CE9C0[];
 extern u8 D_800F41C0[];
@@ -134,81 +134,81 @@ extern u8 D_80162DD0[];
 extern u8 D_8038F800[];
 extern u8 func_801BF1A0[];
 
-void func_800011B0(s32 arg0) {
+void mainBootThread(s32 arg0) {
     s16 event;
-    func_800011B0_StructClient client;
+    mainBootThread_StructClient client;
     s16 *sp30;
 
     sp30 = NULL;
-    func_80001E70();
+    dmaInitHandles();
     func_80007B70();
     func_80001BC0();
-    func_80030610(D_8005C268, D_8005C280, 1);
-    func_80030610(D_8005C288, D_8005C2A0, 0x40);
-    func_80001060();
-    if (func_80001060() != 0) {
+    osCreateMesgQueue(D_8005C268, D_8005C280, 1);
+    osCreateMesgQueue(D_8005C288, D_8005C2A0, 0x40);
+    mainIsHiRes();
+    if (mainIsHiRes() != 0) {
         if (D_80000300 == 2) {
-            func_80000460(D_8005C4B0, 0x25, 1);
+            mainSchedCreate(gMainSched, 0x25, 1);
         } else {
-            func_80000460(D_8005C4B0, 9, 1);
+            mainSchedCreate(gMainSched, 9, 1);
         }
     } else if (D_80000300 == 2) {
-        func_80000460(D_8005C4B0, 0x1C, 1);
+        mainSchedCreate(gMainSched, 0x1C, 1);
     } else {
-        func_80000460(D_8005C4B0, 0, 1);
+        mainSchedCreate(gMainSched, 0, 1);
     }
     D_80037730 = 0;
-    func_80000934(D_8005C4B0, &client, D_8005C288);
-    D_8005CD78 = func_800006FC(D_8005C4B0);
-    if (func_80001060() != 0) {
-        func_80032890(0xAA);
+    mainSchedAddClient(gMainSched, &client, D_8005C288);
+    D_8005CD78 = mainSchedGetGfxQ(gMainSched);
+    if (mainIsHiRes() != 0) {
+        osViSetSpecialFeatures(0xAA);
     } else {
-        func_80032890(0x4A);
+        osViSetSpecialFeatures(0x4A);
     }
-    func_800020B0();
-    func_80016DF0();
+    joyInitControllers();
+    resClearTable();
     func_8000469C(2, D_800CE9C0);
     func_8000469C(4, D_800F41C0);
     func_8000469C(5, D_8038F800);
     func_8000469C(7, D_800F51C0);
     func_8000469C(8, D_80107830);
-    func_8001F204(func_801BF1A0, D_8038F800 - func_801BF1A0);
-    func_80005444(0xA, 0x64, 0xA, 0xA, 0xA);
-    func_80005624(D_80162DD0);
+    heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
+    initobj(0xA, 0x64, 0xA, 0xA, 0xA);
+    gobjCreate(D_80162DD0);
     func_80133AAC(2);
     do {
-        func_800266B0(D_8005C288, &sp30, 1);
+        osRecvMesg(D_8005C288, &sp30, 1);
         event = *sp30;
         switch (event) {
         case 1:
-            func_8000290C();
-            if (D_80037748 == 0) {
-                func_80001454();
+            contPakRumbleUpdate();
+            if (gPreNmiState == 0) {
+                mainGameFrame();
             } else {
-                func_80001BB0();
+                mainPreNmiFrame();
             }
             continue;
         case 2:
             continue;
         case 3:
-            D_80037748 = 1;
+            gPreNmiState = 1;
             D_8003774C = 0;
             continue;
         }
     } while (1);
 }
 #undef D_80037730
-#undef D_80037748
+#undef gPreNmiState
 #undef D_8003774C
-#undef func_80001060
-#undef func_80001BB0
+#undef mainIsHiRes
+#undef mainPreNmiFrame
 
 extern s32 D_80037730;
-extern u16 D_80037758;
+extern u16 gHiRes;
 extern u8 D_800892B0[];
 void func_80001B30(void);
-extern u32 func_80000EC8(u8 *);
-extern void func_80001D5C(void), func_800021B4(void), func_8000433C(void), func_80005270(void), func_80006790(void), func_80006AF0(void);
+extern u32 mainSchedGetPending(u8 *);
+extern void dmaSubmitFrame(void), joyReadControllers(void), func_8000433C(void), gobjRunAll(void), func_80006790(void), func_80006AF0(void);
 extern void func_8001E978(s32,s32,s32,s32,s32,s32,s32,s32), func_8001EAA4(void);
 extern u64 func_80026E58(u64,u64), func_80026F58(u64,u64);
 extern void func_80029FA0(void *);
@@ -233,11 +233,11 @@ extern u8 D_8004A520[];
 extern u8 D_801BBBF0[];
 extern u8 D_801BBD54;
 extern u16 D_801BBBFC;
-typedef struct func_80001454_StructClock {
+typedef struct mainGameFrame_StructClock {
     u8 pad[10];
     u16 timeA, timeC;
-} func_80001454_StructClock;
-typedef struct func_80001454_StructGlobals {
+} mainGameFrame_StructClock;
+typedef struct mainGameFrame_StructGlobals {
     u8 pad0[0x9C];
     s16 unk9C;
     u8 pad9E[6];
@@ -249,12 +249,12 @@ typedef struct func_80001454_StructGlobals {
     u8 flag4294, flag4295;
     u8 pad2[0x42D0-0x4296];
     s32 flag42D0;
-} func_80001454_StructGlobals;
-#define GLOBALS ((func_80001454_StructGlobals *)D_800892B0)
-#define CLOCK ((func_80001454_StructClock *)D_801BBBF0)
+} mainGameFrame_StructGlobals;
+#define GLOBALS ((mainGameFrame_StructGlobals *)D_800892B0)
+#define CLOCK ((mainGameFrame_StructClock *)D_801BBBF0)
 
-void func_80001454(void) {
-    struct func_80001454_StructState { s32 count; u8 pad[8]; } state;
+void mainGameFrame(void) {
+    struct mainGameFrame_StructState { s32 count; u8 pad[8]; } state;
     u64 t;
     u16 *clk = &D_801BBBFC;
     GLOBALS->flag42D0 = 0;
@@ -280,8 +280,8 @@ void func_80001454(void) {
             if (D_80037734--) break;
             if (D_80000300 == 2) func_80029FA0(D_8004A2F0);
             else func_80029FA0(D_80049A30);
-            func_80032890(0x4A);
-            D_80037758 = 0;
+            osViSetSpecialFeatures(0x4A);
+            gHiRes = 0;
             func_80001BC0();
             D_80037730++;
             break;
@@ -315,8 +315,8 @@ void func_80001454(void) {
             if (D_8003773C--) break;
             if (D_80000300 == 2) func_80029FA0(D_8004A520);
             else func_80029FA0(D_80049C60);
-            func_80032890(0xAA);
-            D_80037758 = 1;
+            osViSetSpecialFeatures(0xAA);
+            gHiRes = 1;
             func_80001BC0();
             D_80037738++;
             break;
@@ -328,14 +328,14 @@ void func_80001454(void) {
             break;
         }
     }
-    state.count = func_80001060();
+    state.count = mainIsHiRes();
     if (state.count != 0) GLOBALS->flag4294 = 1;
     else GLOBALS->flag4294 = 0;
-    if (GLOBALS->flag4295 == 1 || GLOBALS->flag4294 != 1 || func_80000EC8(D_8005C4B0) < 2U) {
+    if (GLOBALS->flag4295 == 1 || GLOBALS->flag4294 != 1 || mainSchedGetPending(gMainSched) < 2U) {
         GLOBALS->flag4295 = GLOBALS->flag4294;
     }
-    func_80000EC8(D_8005C4B0);
-    if (GLOBALS->flag4295 != 0 || func_80000EC8(D_8005C4B0) < 2U) {
+    mainSchedGetPending(gMainSched);
+    if (GLOBALS->flag4295 != 0 || mainSchedGetPending(gMainSched) < 2U) {
         t = func_80031190();
         TIMER_NOW = t;
         t = func_80026F58(t-TIMER_PREV,0x40);
@@ -353,21 +353,21 @@ void func_80001454(void) {
             }
         }
         TIMER_PREV = func_80031190();
-        func_800021B4();
+        joyReadControllers();
         if (GLOBALS->flag4295 == 1) func_80001B30();
         func_80126744();
-        func_80005270();
+        gobjRunAll();
         if (GLOBALS->flagA4 != 2) {
             if (GLOBALS->flag4295 == 2) {
-                if (func_80000EC8(D_8005C4B0) < 2U) goto b53;
+                if (mainSchedGetPending(gMainSched) < 2U) goto b53;
             } else {
 b53:
                 if (GLOBALS->flag4295 != 1) func_80001B30();
                 GLOBALS->unk4290 = GLOBALS->unk4280[GLOBALS->unk9C * 2];
                 func_80006790();
                 if (func_80126944() == 1) func_80006AF0();
-                if (GLOBALS->flag4295 != 1 || func_80000EC8(D_8005C4B0) == 0) {
-                    func_80001D5C();
+                if (GLOBALS->flag4295 != 1 || mainSchedGetPending(gMainSched) == 0) {
+                    dmaSubmitFrame();
                     GLOBALS->unk9C ^= 1;
                 }
             }
@@ -416,6 +416,6 @@ void func_80001B30(void) {
 }
 
 
-void func_80001BB0(void) {
+void mainPreNmiFrame(void) {
 }
 

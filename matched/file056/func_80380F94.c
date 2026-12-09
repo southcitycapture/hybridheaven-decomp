@@ -23,12 +23,12 @@ struct func_80380F94_Struct {
 
 s32 func_80380F94(f32 arg0, f32 arg1, s32 arg2, f32 arg3, f32 arg4, f32 arg5, u8 arg6) {
     struct func_80380F94_Struct *p;
-extern s32 func_80005C70();
+extern s32 gobjCountFreeChecked();
 extern struct func_80380F94_Struct *func_8012C4D0(s32, struct func_80380F94_Vec, s32);
     extern s32 D_801BBC2C;
     extern struct func_80380F94_Vec D_80388D70;
 
-    if (func_80005C70() < 0x21) {
+    if (gobjCountFreeChecked() < 0x21) {
         return 0;
     }
     p = (struct func_80380F94_Struct *)func_8012C4D0(D_801BBC2C, D_80388D70, 4);

@@ -20,7 +20,9 @@ struct func_801E4EE0_Mid {
     struct func_801E4EE0_Leaf *unk30;
 };
 struct func_801E4EE0_Obj {
-    u8 pad0[0x1C];
+    u8 pad0[0x10];
+    u8 *unk10;
+    u8 pad14[0x8];
     struct func_801E4EE0_Mid *unk1C;
 };
 
@@ -38,16 +40,36 @@ extern s32 D_8038D8CC;
 #define Q D_8038D8CC
 extern struct func_801E4EE0_Obj *D_8038D8D0;
 struct func_801E38B4_Leaf {
-    s16 unk0; u8 pad2[2];
-    f32 unk4; f32 unk8; f32 unkC;
-    u8 pad10[2]; s16 unk12; u8 pad14[4];
-    f32 unk18; f32 unk1C; f32 unk20;
-    s32 unk24; void *unk28; s16 unk2C; u8 pad2E[2];
-    s32 unk30; u8 pad34[0x14];
-    u8 unk48; u8 unk49; u8 unk4A; u8 unk4B; u8 unk4C; u8 unk4D; u8 unk4E; u8 unk4F;
+    s16 unk0;
+    u8 pad2[2];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad10[2];
+    s16 unk12;
+    u8 pad14[4];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    s32 unk24;
+    void *unk28;
+    s16 unk2C;
+    u8 pad2E[2];
+    s32 unk30;
+    u8 pad34[0x14];
+    u8 unk48;
+    u8 unk49;
+    u8 unk4A;
+    u8 unk4B;
+    u8 unk4C;
+    u8 unk4D;
+    u8 unk4E;
+    u8 unk4F;
 };
 struct func_801E38B4_Mid {
-    u8 pad0[0x22]; u8 unk22; u8 pad23[0x30-0x23];
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad23[0x30-0x23];
     struct func_801E38B4_Leaf *l;
 };
 struct func_801E38B4_Obj {

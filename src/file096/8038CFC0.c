@@ -4,58 +4,58 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038D860();
-u32 D_8038DBC0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D860, (u32)func_8022B4A4, 0, 0 };
+extern void cpuJerryMoveInit();
+extern void cpuJerryAttackThinkInit();
+u32 D_8038DBC0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuJerryMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuJerryAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500();
-extern void func_8038CFF4();
+extern void cpuJerryMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuJerryMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuJerryMove);
 }
 
-#define D_8001EAD0 D_8001EAD0__func_8038CFF4
-#define D_8001EB64 D_8001EB64__func_8038CFF4
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8022559C func_8022559C__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_802290C8 func_802290C8__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
+#define D_8001EAD0 D_8001EAD0__cpuJerryMove
+#define D_8001EB64 D_8001EB64__cpuJerryMove
+#define D_801BBBF0 D_801BBBF0__cpuJerryMove
+#define D_801BBC8C D_801BBC8C__cpuJerryMove
+#define D_801BBCAC D_801BBCAC__cpuJerryMove
+#define D_801BC03C D_801BC03C__cpuJerryMove
+#define D_801BC3D8 D_801BC3D8__cpuJerryMove
+#define func_8001EAD0 func_8001EAD0__cpuJerryMove
+#define func_8001EB64 func_8001EB64__cpuJerryMove
+#define func_8022559C func_8022559C__cpuJerryMove
+#define func_80228C20 func_80228C20__cpuJerryMove
+#define func_80228D90 func_80228D90__cpuJerryMove
+#define func_802290C8 func_802290C8__cpuJerryMove
+#define func_80229260 func_80229260__cpuJerryMove
+#define func_802292D0 func_802292D0__cpuJerryMove
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 
 
-typedef struct func_8038CFF4_StructT {
+typedef struct cpuJerryMove_StructT {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_8038CFF4_StructT;
+} cpuJerryMove_StructT;
 
-typedef struct func_8038CFF4_StructU {
+typedef struct cpuJerryMove_StructU {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x4C];
-    func_8038CFF4_StructT *unk5C;
-} func_8038CFF4_StructU;
+    cpuJerryMove_StructT *unk5C;
+} cpuJerryMove_StructU;
 
-typedef struct func_8038CFF4_StructG {
+typedef struct cpuJerryMove_StructG {
     u8 padG[0xDC];
     s32 unkDC;
     u8 padE0[0xC];
-    func_8038CFF4_StructU *unkEC;
+    cpuJerryMove_StructU *unkEC;
     u8 padF0[0x142];
     s16 unk232;
     u8 pad234[0x218];
@@ -63,9 +63,9 @@ typedef struct func_8038CFF4_StructG {
     f32 unkB90;
     u8 padB94[0x49D];
     u8 unk1031;
-} func_8038CFF4_StructG;
+} cpuJerryMove_StructG;
 
-typedef struct func_8038CFF4_StructS {
+typedef struct cpuJerryMove_StructS {
     u8 pad0[4];
     s16 unk4;
     s16 unk6;
@@ -84,11 +84,11 @@ typedef struct func_8038CFF4_StructS {
     u8 unk2D9;
     u8 pad2DA[0x38];
     s16 unk312;
-} func_8038CFF4_StructS;
+} cpuJerryMove_StructS;
 
-typedef struct func_8038CFF4_StructP {
+typedef struct cpuJerryMove_StructP {
     u8 pad0[0xC];
-    func_8038CFF4_StructU *unkC;
+    cpuJerryMove_StructU *unkC;
     u8 pad10[0x80];
     u8 unk90;
     u8 unk91;
@@ -99,15 +99,15 @@ typedef struct func_8038CFF4_StructP {
     s16 unk98;
     u8 pad9A[2];
     s32 unk9C;
-} func_8038CFF4_StructP;
+} cpuJerryMove_StructP;
 
-typedef struct func_8038CFF4_StructO {
+typedef struct cpuJerryMove_StructO {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_StructO;
+} cpuJerryMove_StructO;
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
@@ -118,21 +118,21 @@ extern f32 D_8001EB64(s16);
 extern s32 func_8022559C();
 extern s16 func_80228C20();
 extern s32 func_80228D90();
-extern void func_802290C8();
+extern void func_802290C8(void *, void *, u8, f32);
 extern s32 func_80229260();
 extern void func_802292D0();
 
-#define GG (*(func_8038CFF4_StructG *)D_801BBBF0)
+#define GG (*(cpuJerryMove_StructG *)D_801BBBF0)
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
-void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
+void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
     s16 a1s;
     s16 sp3C;
-    func_8038CFF4_StructO *sp38;
+    cpuJerryMove_StructO *sp38;
     s32 activeEntity;
-    func_8038CFF4_StructS *a1;
-    func_8038CFF4_StructS *t1;
+    cpuJerryMove_StructS *a1;
+    cpuJerryMove_StructS *t1;
     u8 sp2B;
     s32 v;
     s16 ang;
@@ -142,22 +142,22 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
     sp3C = (s16)(0x2800 - GG.unk232) & 0x1FFF;
     activeEntity = GG.unkDC;
     if (arg0->unkC->unkC == activeEntity) {
-        sp38 = (func_8038CFF4_StructO *)D_801BBC8C;
+        sp38 = (cpuJerryMove_StructO *)D_801BBC8C;
     } else {
-        sp38 = (func_8038CFF4_StructO *)D_801BBCAC;
+        sp38 = (cpuJerryMove_StructO *)D_801BBCAC;
     }
     if (arg0->unkC->unkC == activeEntity) {
-        a1 = (func_8038CFF4_StructS *)&D_801BC03C;
+        a1 = (cpuJerryMove_StructS *)&D_801BC03C;
     } else {
-        a1 = (func_8038CFF4_StructS *)D_801BC3D8;
+        a1 = (cpuJerryMove_StructS *)D_801BC3D8;
     }
     if (arg0->unkC->unkC == activeEntity) {
-        t1 = (func_8038CFF4_StructS *)D_801BC3D8;
+        t1 = (cpuJerryMove_StructS *)D_801BC3D8;
     } else {
-        t1 = (func_8038CFF4_StructS *)&D_801BC03C;
+        t1 = (cpuJerryMove_StructS *)&D_801BC03C;
     }
     if ((s32)t1 == (s32)D_801BBBF0 + 0x44C) {
-        arg1 = ((func_8038CFF4_StructU *)activeEntity)->unk5C->unk1C;
+        arg1 = ((cpuJerryMove_StructU *)activeEntity)->unk5C->unk1C;
     } else {
         arg1 = GG.unkEC->unk5C->unk1C;
     }
@@ -201,7 +201,7 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
                             arg0->unk92 = 2;
                             return;
                         }
-                        func_802290C8(arg0, sp38, 4, 0x41700000);
+                        func_802290C8(arg0, sp38, 4, 15.0f);
                         return;
                     }
                     if (arg0->unk92 == 2) {
@@ -239,7 +239,7 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
                             }
                             return;
                         }
-                        func_802290C8(arg0, sp38, 4, 0x41700000);
+                        func_802290C8(arg0, sp38, 4, 15.0f);
                         return;
                     }
                 }
@@ -300,7 +300,7 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
 
 extern u8 D_801BC3D8[];
 
-typedef struct func_8038D694_StructA {
+typedef struct cpuJerryChooseAttack_StructA {
     u8 pad0[0x92];
     u8 unk92;
     u8 unk93;
@@ -310,9 +310,9 @@ typedef struct func_8038D694_StructA {
     u8 unkA0;
     u8 unkA1;
     u8 unkA2;
-} func_8038D694_StructA;
+} cpuJerryChooseAttack_StructA;
 
-typedef struct func_8038D694_StructB {
+typedef struct cpuJerryChooseAttack_StructB {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x34];
@@ -320,20 +320,20 @@ typedef struct func_8038D694_StructB {
     u8 pad3C[0x29C];
     u8 unk2D8;
     u8 unk2D9;
-} func_8038D694_StructB;
+} cpuJerryChooseAttack_StructB;
 
-typedef struct func_8038D694_StructC {
+typedef struct cpuJerryChooseAttack_StructC {
     u8 pad0[0x30];
     u32 unk30;
-} func_8038D694_StructC;
+} cpuJerryChooseAttack_StructC;
 
 extern void func_802294BC(void *);
 extern void func_80229CE0(void *, void *, s32);
 extern s32 func_8022B640(s32);
 
-s32 func_8038D694(func_8038D694_StructA *x0, func_8038D694_StructB *x1, func_8038D694_StructC *arg2) {
-    func_8038D694_StructA *arg0 = x0;
-    func_8038D694_StructB *arg1 = x1;
+s32 cpuJerryChooseAttack(cpuJerryChooseAttack_StructA *x0, cpuJerryChooseAttack_StructB *x1, cpuJerryChooseAttack_StructC *arg2) {
+    cpuJerryChooseAttack_StructA *arg0 = x0;
+    cpuJerryChooseAttack_StructB *arg1 = x1;
 
     if ((arg1->unk2 < (arg1->unk0 / 5)) && (arg0->unkA0 != 0)) {
         arg1->unk2D8 = 0xB;
@@ -372,18 +372,18 @@ s32 func_8038D694(func_8038D694_StructA *x0, func_8038D694_StructB *x1, func_803
 }
 
 
-typedef struct func_8038D860_Struct {
+typedef struct cpuJerryAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x90];
     u8 unkA0;
-} func_8038D860_Struct;
+} cpuJerryAttackThinkInit_Struct;
 
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
-extern void func_8038D8F0();
+extern void cpuJerryAttackThink();
 
-void func_8038D860(func_8038D860_Struct *arg0, void *arg1) {
+void cpuJerryAttackThinkInit(cpuJerryAttackThinkInit_Struct *arg0, void *arg1) {
     void *var_a1;
     void *var_a2;
 
@@ -399,17 +399,17 @@ void func_8038D860(func_8038D860_Struct *arg0, void *arg1) {
     }
     func_80229500(arg0, var_a1, var_a2);
     arg0->unkA0 = 5;
-    func_8038D694(arg0, var_a1, var_a2);
-    func_800058DC(arg0, func_8038D8F0);
+    cpuJerryChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, cpuJerryAttackThink);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038D8F0
-#define func_800058DC func_800058DC__func_8038D8F0
-#define func_8022AB58 func_8022AB58__func_8038D8F0
-#define func_8022B3E0 func_8022B3E0__func_8038D8F0
-#define func_8038D694 func_8038D694__func_8038D8F0
+#define D_801BBBF0 D_801BBBF0__cpuJerryAttackThink
+#define func_800058DC func_800058DC__cpuJerryAttackThink
+#define func_8022AB58 func_8022AB58__cpuJerryAttackThink
+#define func_8022B3E0 func_8022B3E0__cpuJerryAttackThink
+#define cpuJerryChooseAttack cpuJerryChooseAttack__cpuJerryAttackThink
 
-typedef struct func_8038D8F0_Struct {
+typedef struct cpuJerryAttackThink_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x81];
@@ -422,8 +422,8 @@ typedef struct func_8038D8F0_Struct {
     u8 unkA8;
     u8 pad4[7];
     s32 unkB0;
-} func_8038D8F0_Struct;
-typedef struct func_8038D8F0_A {
+} cpuJerryAttackThink_Struct;
+typedef struct cpuJerryAttackThink_A {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x2C];
@@ -432,18 +432,18 @@ typedef struct func_8038D8F0_A {
     u32 a38 : 1;
     u32 : 2;
     u32 b38 : 1;
-} func_8038D8F0_A;
-typedef struct func_8038D8F0_B {
+} cpuJerryAttackThink_A;
+typedef struct cpuJerryAttackThink_B {
     u8 pad4[0x30];
     u32 : 11;
     u32 f30 : 2;
-} func_8038D8F0_B;
-typedef struct func_8038D8F0_G {
+} cpuJerryAttackThink_B;
+typedef struct cpuJerryAttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xAB0];
     f32 unkB90;
-} func_8038D8F0_G;
+} cpuJerryAttackThink_G;
 extern u8 D_801BBBF0[];
 extern u8 func_8022B3E0[];
 extern s32 func_8022AB58();
@@ -451,15 +451,15 @@ extern s32 func_8022AB58();
 #undef D_801BBBF0
 #undef func_8022AB58
 #undef func_8022B3E0
-#define D_801BBBF0 D_801BBBF0__func_8038D8F0_c88d5c24
-#define func_8022AB58 func_8022AB58__func_8038D8F0_c88d5c24
-#define func_8022B3E0 func_8022B3E0__func_8038D8F0_c88d5c24
-#define func_8038D8F0_A func_8038D8F0_A__func_8038D8F0_c88d5c24
-#define func_8038D8F0_B func_8038D8F0_B__func_8038D8F0_c88d5c24
-#define func_8038D8F0_G func_8038D8F0_G__func_8038D8F0_c88d5c24
-#define func_8038D8F0_Struct func_8038D8F0_Struct__func_8038D8F0_c88d5c24
+#define D_801BBBF0 D_801BBBF0__cpuJerryAttackThink_c88d5c24
+#define func_8022AB58 func_8022AB58__cpuJerryAttackThink_c88d5c24
+#define func_8022B3E0 func_8022B3E0__cpuJerryAttackThink_c88d5c24
+#define cpuJerryAttackThink_A cpuJerryAttackThink_A__cpuJerryAttackThink_c88d5c24
+#define cpuJerryAttackThink_B cpuJerryAttackThink_B__cpuJerryAttackThink_c88d5c24
+#define cpuJerryAttackThink_G cpuJerryAttackThink_G__cpuJerryAttackThink_c88d5c24
+#define cpuJerryAttackThink_Struct cpuJerryAttackThink_Struct__cpuJerryAttackThink_c88d5c24
 
-typedef struct func_8038D8F0_Struct {
+typedef struct cpuJerryAttackThink_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x81];
@@ -472,8 +472,8 @@ typedef struct func_8038D8F0_Struct {
     u8 unkA8;
     u8 pad4[7];
     s32 unkB0;
-} func_8038D8F0_Struct;
-typedef struct func_8038D8F0_A {
+} cpuJerryAttackThink_Struct;
+typedef struct cpuJerryAttackThink_A {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x2C];
@@ -482,50 +482,50 @@ typedef struct func_8038D8F0_A {
     u32 a38 : 1;
     u32 : 2;
     u32 b38 : 1;
-} func_8038D8F0_A;
-typedef struct func_8038D8F0_B {
+} cpuJerryAttackThink_A;
+typedef struct cpuJerryAttackThink_B {
     u8 pad4[0x30];
     u32 : 11;
     u32 f30 : 2;
-} func_8038D8F0_B;
-typedef struct func_8038D8F0_G {
+} cpuJerryAttackThink_B;
+typedef struct cpuJerryAttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xAB0];
     f32 unkB90;
-} func_8038D8F0_G;
+} cpuJerryAttackThink_G;
 extern u8 D_801BBBF0[];
 extern u8 func_8022B3E0[];
 extern s32 func_8022AB58();
 
-extern s32 func_8038D694();
+extern s32 cpuJerryChooseAttack();
 extern void func_800058DC(void *, s32);
-void func_8038D8F0(func_8038D8F0_Struct *arg0, s32 arg1)
+void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
 {
-  func_8038D8F0_A *a1;
-  func_8038D8F0_B *a2;
+  cpuJerryAttackThink_A *a1;
+  cpuJerryAttackThink_B *a2;
   u32 t;
   u32 f;
   ;
-  if (arg0->unkC == ((func_8038D8F0_G *) D_801BBBF0)->unkDC)
+  if (arg0->unkC == ((cpuJerryAttackThink_G *) D_801BBBF0)->unkDC)
   {
-    a1 = (func_8038D8F0_A *) (&D_801BC03C);
+    a1 = (cpuJerryAttackThink_A *) (&D_801BC03C);
   }
   else
   {
-    a1 = (func_8038D8F0_A *) (&D_801BC3D8);
+    a1 = (cpuJerryAttackThink_A *) (&D_801BC3D8);
   }
-  if (arg0->unkC == ((func_8038D8F0_G *) D_801BBBF0)->unkDC)
+  if (arg0->unkC == ((cpuJerryAttackThink_G *) D_801BBBF0)->unkDC)
   {
-    a2 = (func_8038D8F0_B *) (&D_801BC3D8);
+    a2 = (cpuJerryAttackThink_B *) (&D_801BC3D8);
   }
   else
   {
-    a2 = (func_8038D8F0_B *) (&D_801BC03C);
+    a2 = (cpuJerryAttackThink_B *) (&D_801BC03C);
   }
   if (arg0->unkA8 == 2)
   {
-    func_8038D694();
+    cpuJerryChooseAttack();
     arg0->unkA8 = 0;
     return;
   }
@@ -536,83 +536,83 @@ void func_8038D8F0(func_8038D8F0_Struct *arg0, s32 arg1)
   }
   if (D_801BBBF0[0x1031] == 7)
   {
-    arg0->unkB0 = (s32) func_8038D8F0;
+    arg0->unkB0 = (s32) cpuJerryAttackThink;
     func_800058DC((s32) arg0, func_8022B3E0);
     return;
   }
   if (((a1->unk2 < (a1->unk0 / 5)) && (arg0->unkA0 != 0)) && (!(arg0->unk9A & 0x20)))
   {
-    func_8038D694();
+    cpuJerryChooseAttack();
     return;
   }
   if (func_8022AB58(arg0, a1, a2) != 0)
   {
     arg0->unk91 = 0;
-    func_8038D694();
+    cpuJerryChooseAttack();
     return;
   }
   t = a2->f30;
   if ((t != 0) && (!(arg0->unk9A & 8)))
   {
-    func_8038D694();
+    cpuJerryChooseAttack();
     return;
   }
-  if (((func_8038D8F0_G *) D_801BBBF0)->unkB90 > 20.0f)
+  if (((cpuJerryAttackThink_G *) D_801BBBF0)->unkB90 > 20.0f)
   {
     if (arg0->unk9A == 0)
     {
       arg0->unk9A |= 0x100;
-      func_8038D694();
+      cpuJerryChooseAttack();
       return;
     }
   }
-  if (((func_8038D8F0_G *) D_801BBBF0)->unkB90 <= 15.0f)
+  if (((cpuJerryAttackThink_G *) D_801BBBF0)->unkB90 <= 15.0f)
   {
     if (arg0->unk9A & 0x100)
     {
       arg0->unk9A ^= 0x100;
-      func_8038D694();
+      cpuJerryChooseAttack();
       return;
     }
   }
   f = a1->a38;
   if (((f != 0) && (!a1->b38)) && (!(arg0->unk9A & 2)))
   {
-    func_8038D694();
+    cpuJerryChooseAttack();
     return;
   }
   if (((f != 0) && a1->b38) && (!(arg0->unk9A & 4)))
   {
-    func_8038D694();
+    cpuJerryChooseAttack();
     return;
   }
   if ((f == 0) && (arg0->unk9A & 6))
   {
     arg0->unk9A = 0;
-    func_8038D694();
+    cpuJerryChooseAttack();
     return;
   }
   if ((t == 0) && (arg0->unk9A & 8))
   {
     arg0->unk9A = 0;
-    func_8038D694();
+    cpuJerryChooseAttack();
   }
 }
 #undef D_801BBBF0
 #undef func_8022AB58
 #undef func_8022B3E0
-#undef func_8038D8F0_A
-#undef func_8038D8F0_B
-#undef func_8038D8F0_G
-#undef func_8038D8F0_Struct
-#define D_801BBBF0 D_801BBBF0__func_8038D8F0
-#define func_8022AB58 func_8022AB58__func_8038D8F0
-#define func_8022B3E0 func_8022B3E0__func_8038D8F0
+#undef cpuJerryAttackThink_A
+#undef cpuJerryAttackThink_B
+#undef cpuJerryAttackThink_G
+#undef cpuJerryAttackThink_Struct
+#define D_801BBBF0 D_801BBBF0__cpuJerryAttackThink
+#define func_8022AB58 func_8022AB58__cpuJerryAttackThink
+#define func_8022B3E0 func_8022B3E0__cpuJerryAttackThink
 #undef D_801BBBF0
 #undef func_800058DC
 #undef func_8022AB58
 #undef func_8022B3E0
-#undef func_8038D694
+#undef cpuJerryChooseAttack
 
 extern void func_8022A834(void *, void *);
 

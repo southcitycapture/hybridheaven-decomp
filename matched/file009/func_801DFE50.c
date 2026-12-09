@@ -1,8 +1,5 @@
 #include "common.h"
-typedef struct func_801DE6F4_StructVec {
-    f32 x, y, z;
-} func_801DE6F4_StructVec;
-void func_801DC9C4(func_801DE6F4_StructVec pos, u16 arg3, f32 arg4);
+void func_801DC9C4(Vec3f pos, u16 arg3, f32 arg4);
 typedef struct func_801DFAA4_StructB {
     u8 pad0[0x2C];
     f32 *unk2C;
@@ -31,7 +28,7 @@ void func_801DFE50(func_801DFE50_StructArg *arg0, u8 arg1) {
     func_801DFE50_StructInfo *info;
     s32 eventActive;
     f32 scale;
-    func_801DE6F4_StructVec pos;
+    Vec3f pos;
     u8 variant;
 
     info = arg0->unk5C;

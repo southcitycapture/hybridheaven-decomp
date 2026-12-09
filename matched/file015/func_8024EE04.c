@@ -13,7 +13,12 @@ typedef struct func_8024EE04_Outer {
     func_8024EE04_Inner *unk30;
 } func_8024EE04_Outer;
 
-void func_8024EE04(void *arg0, func_8024EE04_Outer **arg1) {
+typedef struct func_8024EE04_Arg0 {
+    u8 pad0[0x3C];
+    s16 unk3C;
+} func_8024EE04_Arg0;
+
+void func_8024EE04(func_8024EE04_Arg0 *arg0, func_8024EE04_Outer **arg1) {
     func_8024EE04_Inner *temp_v0;
 
     temp_v0 = (*arg1)->unk30;
@@ -21,7 +26,7 @@ void func_8024EE04(void *arg0, func_8024EE04_Outer **arg1) {
     temp_v0 = (*arg1)->unk30;
     if ((s32) temp_v0->unk4B >= 0xFB) {
         temp_v0->unk4B = 0xFF;
-        *(s16 *) ((u8 *) arg0 + 0x3C) = 0;
+        arg0->unk3C = 0;
         func_800058DC(arg0, func_8024EE60);
     }
 }

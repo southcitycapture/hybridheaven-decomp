@@ -1,12 +1,12 @@
 #include "context.h"
 
-extern s32 func_800309B0();
-extern void func_80034690(s32);
+extern s32 __osSpDeviceBusy();
+extern void __osSpSetStatus(s32);
 
 void func_80026C9C(s32 arg0) {
-    if (func_800309B0() != 0) {
+    if (__osSpDeviceBusy() != 0) {
         do {
-        } while (func_800309B0() != 0);
+        } while (__osSpDeviceBusy() != 0);
     }
-    func_80034690(0x125);
+    __osSpSetStatus(0x125);
 }

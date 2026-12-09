@@ -6,7 +6,7 @@ typedef struct func_801C9DF8_Struct {
     u16 unk3C;
 } func_801C9DF8_Struct;
 
-void func_801C9DF8(func_801C9DF8_Struct *arg0, struct func_801C9AB4_Struct **arg1) {
+void func_801C9DF8(func_801C9DF8_Struct *arg0, struct obj172Main_Struct **arg1) {
     s16 v;
     s32 i;
 

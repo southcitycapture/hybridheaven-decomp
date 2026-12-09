@@ -42,7 +42,7 @@ typedef struct func_80146208_StructEntry {
 } func_80146208_StructEntry;
 extern func_80146208_StructEntry *D_80171CEC[];
 
-u8 func_80146208(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, volatile u16 arg11) {
+u8 func_80146208(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, u16 arg11) {
     func_80146208_StructData data;
     u8 result;
     func_80146208_StructEntry *entry;

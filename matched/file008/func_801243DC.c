@@ -51,7 +51,7 @@ typedef struct func_801243DC_Struct {
 #undef S
 #define S (*(func_801243DC_Struct *)&D_801BBBF0)
 #define HALF(p) (*(u16 *)((u8 *)(p) + 0x36))
-extern s32 func_80125968(u16, u16);
+extern s32 roomRunScript(u16, u16);
 extern s32 func_80151C6C(void);
 extern void func_801262D4(u16, u16);
 extern s32 func_80126820(u16);
@@ -82,7 +82,7 @@ void func_801243DC(s32 arg0, s32 arg1) {
         S.x18C = 0;
     }
     S.x17E = 5;
-    if (func_80125968(S.x4, S.x2) != 0) {
+    if (roomRunScript(S.x4, S.x2) != 0) {
         func_80151C6C();
         switch (S.x2C) {
         case 1: case 2: case 3: case 6: case 7: case 8: case 9: case 16: case 17:

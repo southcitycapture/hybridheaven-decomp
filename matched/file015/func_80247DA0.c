@@ -1,16 +1,16 @@
 #include "common.h"
 
-typedef struct func_8024781C_Inner {
+typedef struct obj059Main_Inner {
     u8 pad[0x40];
     f32 a;
     u8 pad2[0x4];
     f32 b;
-} func_8024781C_Inner;
-typedef struct func_8024781C_Struct {
+} obj059Main_Inner;
+typedef struct obj059Main_Struct {
     u8 pad[0xDC];
-    func_8024781C_Inner *inner;
-} func_8024781C_Struct;
-extern func_8024781C_Struct D_801BBBF0;
+    obj059Main_Inner *inner;
+} obj059Main_Struct;
+extern obj059Main_Struct D_801BBBF0;
 extern u8 D_80252B64[];
 extern u8 D_80258C48[];
 extern u8 D_80258C84[];

@@ -84,16 +84,11 @@ typedef struct func_80374F04_StructPos {
 } func_80374F04_StructPos;
 
 
-typedef struct func_80374260_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80374260_StructVec;
 
 typedef struct func_80374260_StructRes {
     u8 pad0[4];
-    func_80374260_StructVec a;
-    func_80374260_StructVec b;
+    Vec3f a;
+    Vec3f b;
 } func_80374260_StructRes;
 
 typedef struct func_80374260_StructSide {
@@ -115,8 +110,8 @@ s32 func_80374260(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
     f32 xs[3];
     f32 ys[3];
     f32 zs[3];
-    func_80374260_StructVec a;
-    func_80374260_StructVec b;
+    Vec3f a;
+    Vec3f b;
     f32 sign;
     f32 t;
     u8 i;

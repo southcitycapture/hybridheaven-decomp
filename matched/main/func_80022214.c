@@ -1,10 +1,10 @@
 #include "common.h"
-extern s32 D_800498F0;
-typedef struct func_80022B6C_Struct {
+extern s32 alGlobals;
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
-extern func_80022B6C_Struct D_800CBAC4[];
+} sndStartRamp_Struct;
+extern sndStartRamp_Struct D_800CBAC4[];
 extern u16 D_800CBAC8[];
 extern u8 D_800CBAD0[];
 extern s16 D_800CBAD8[];
@@ -12,7 +12,7 @@ extern s32 D_800CBB48;
 extern u8 D_800CBBE0[];
 extern u32 D_801B5520;
 extern void (*D_80047E0C[])(void);
-void func_80026950(s32, void *, s32, s32);
+void alSynSetVol(s32, void *, s32, s32);
 
 
 typedef struct func_80022214_Track {
@@ -81,7 +81,7 @@ typedef struct func_80022214_Seq {
     u8 **unk8;
     s16 unkC[3];
 } func_80022214_Seq;
-extern void func_80030770(s32, void *, u8);
+extern void alSynSetFXMix(s32, void *, u8);
 #define seq ((func_80022214_Seq *)D_800CBAD8)
 
 void func_80022214(s32 arg0) {
@@ -112,10 +112,10 @@ void func_80022214(s32 arg0) {
         if (idx < 16) {
             if (t->unk10 != D_800CBAD0[flag]) {
                 t->unk10 = D_800CBAD0[flag];
-                func_80030770(D_800498F0, D_800CBBE0 + idx * 0x1C, t->unk10);
+                alSynSetFXMix(alGlobals, D_800CBBE0 + idx * 0x1C, t->unk10);
             }
             if ((seq->unk5 != 0 || flag != 0) && t->unkE != 0) {
-                func_80026950(D_800498F0, D_800CBBE0 + idx * 0x1C, 0, 5000);
+                alSynSetVol(alGlobals, D_800CBBE0 + idx * 0x1C, 0, 5000);
                 t->unkF = 2;
             }
         } else {

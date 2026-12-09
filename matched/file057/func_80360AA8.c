@@ -29,14 +29,21 @@ typedef struct func_80360AA8_Vec {
     s32 unk10;
 } func_80360AA8_Vec;
 
-void func_80360AA8(void *arg0, s32 arg1) {
+typedef struct func_80360AA8_Arg0 {
+    u8 pad0[0x36];
+    u16 unk36;
+    u8 pad38[0x24];
+    s32 unk5C;
+} func_80360AA8_Arg0;
+
+void func_80360AA8(func_80360AA8_Arg0 *arg0, s32 arg1) {
     s32 sp44;
     func_80360AA8_Struct *v;
     func_80360AA8_Vec sp2C;
 
-    sp44 = *(s32 *) ((u8 *) arg0 + 0x5C);
+    sp44 = arg0->unk5C;
     v = (func_80360AA8_Struct *) ((s32) arg0 == D_801BBCCC ? D_801BC03C : D_801BC3D8);
-    if (*(u16 *) ((u8 *) arg0 + 0x36) != 0x11D) {
+    if (arg0->unk36 != 0x11D) {
         func_80224AC4(arg0, 0);
     }
     if (v->f == 0) {

@@ -23,7 +23,7 @@ void func_8024E3F0(func_8024D9B8_Struct *arg0, func_8024D030_Args *arg1) {
         func_80380F94((f32) ((f64) (func_8001EAD0((s16) (s32) sp44) * sp40) + (-143.0)), 14.0f, (f32) ((f64) (func_8001EB64((s16) (s32) sp44) * sp40) + (-130.0)), 0.0f, 0.400000006f, 0.0f, 5);
     }
     if (t < 0x78) {
-        func_801C4058(arg0, 0xBE19999A, 0xBE800000, 0);
+        func_801C4058(arg0, -0.15f, -0.25f, 0);
     }
     if (t == 0x78) {
         func_801FA2E0();

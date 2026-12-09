@@ -10,12 +10,17 @@ extern s32 func_801517CC(s32);
 extern s32 func_80151430(void *, u16);
 extern u8 D_80254208[];
 
-void func_8024DA04(void *arg0, s32 arg1) {
+typedef struct func_8024DA04_Arg0 {
+    u8 pad0[0x90];
+    s16 unk90;
+} func_8024DA04_Arg0;
+
+void func_8024DA04(func_8024DA04_Arg0 *arg0, s32 arg1) {
     if (func_801517CC(D_8025A2E4) != 0) {
         func_801512CC(D_8025A2E4, 590.8f, 3.7e+02f, 110.7f);
         func_80151430(D_8025A2E4, 0x1000);
         func_8015115C(D_8025A2E4, D_80254208);
-        *(s16 *)((u8 *)arg0 + 0x90) = 0;
+        arg0->unk90 = 0;
         func_800058DC(arg0, &func_8024DA8C);
     }
 }

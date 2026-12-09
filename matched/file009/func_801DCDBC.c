@@ -17,9 +17,6 @@ typedef struct func_801DCDBC_StructA {
     u16 flags;
     f32 scale;
 } func_801DCDBC_StructA;
-typedef struct func_801DCDBC_Vec {
-    f32 x, y, z;
-} func_801DCDBC_Vec;
 typedef struct func_801DCDBC_StructPos {
     u8 pad0[0x12];
     s16 angle;
@@ -60,7 +57,7 @@ extern func_801DCDBC_StructG D_801BBBF0__func_801DCDBC2;
         break;                                          \
     }
 
-void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, func_801DCDBC_Vec pos) {
+void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, Vec3f pos) {
     f32 f = anim->scale;
     f32 d, c, b, a;
 

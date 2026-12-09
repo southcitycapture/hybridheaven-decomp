@@ -1,8 +1,8 @@
 #include "common.h"
-extern s32 func_800031EC(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-u8 func_800032E0(u8, s32, s32, s32, s32);
+extern s32 contPakReadSave(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+u8 contPakWriteSave(u8, s32, s32, s32, s32);
 s32 func_8001F430(s32);
-extern s32 func_8001F540(s32);
+extern s32 heapFree(s32);
 u8 func_801422E4(u8 arg0, s32 arg1);
 
 
@@ -30,13 +30,13 @@ u8 func_8014168C(arg0, arg1, arg2, arg3)
 a1:
     r = func_801422E4(0, (s32)D_801BEC10);
     if (r == 0) {
-        r = func_800031EC(0, 0, (arg2 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
+        r = contPakReadSave(0, 0, (arg2 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
     }
     if (1) goto b0;
 a2:
     r = func_801422E4(1, (s32)D_801BEC10);
     if (r == 0) {
-        r = func_800031EC(1, 0, (arg2 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
+        r = contPakReadSave(1, 0, (arg2 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
     }
 b0:
     if (r != 0) goto end;
@@ -53,7 +53,7 @@ c1:
         r = D_80142350(0, p);
     }
     if (r == 0) {
-        r = func_800032E0(0, 0, (arg3 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
+        r = contPakWriteSave(0, 0, (arg3 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
     }
     if (1) goto end;
 c2:
@@ -63,9 +63,9 @@ c2:
         r = D_80142350(1, D_801BEC30);
     }
     if (r == 0) {
-        r = func_800032E0(1, 0, (arg3 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
+        r = contPakWriteSave(1, 0, (arg3 * 0xD00 + 0x100) & 0xFFFF, 0xD00, sp20);
     }
 end:
-    func_8001F540(sp20);
+    heapFree(sp20);
     return r;
 }

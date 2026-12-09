@@ -20,7 +20,7 @@ typedef struct func_80001BC0_Struct {
     void *f54;
 } func_80001BC0_Struct;
 
-extern s32 func_80001060();
+extern s32 mainIsHiRes();
 extern u8 func_800350D0[];
 extern u8 D_800351A0[], D_8004D4F0[], D_8005C288[], D_80063EB0[], D_800642B0[], D_800682B0[];
 extern u8 D_80400000[];
@@ -39,7 +39,7 @@ void func_80001BC0(void) {
         p->f0 = 0;
         p->f4 = 0;
         p->f8 = 0x40;
-        if (func_80001060() != 0) {
+        if (mainIsHiRes() != 0) {
             p->fC = D_80400000 + (i << 20);
         } else {
             p->fC = D_8038F800[i];

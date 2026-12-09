@@ -33,6 +33,8 @@ typedef struct func_8036D30C_State {
     u32 b38_4 : 1;
     u32 b38_pad : 4;
     u32 rest38 : 24;
+    u8 pad3C[0x2BE];
+    u8 unk2FA;
 } func_8036D30C_State;
 
 extern s32 func_80011590(u16);

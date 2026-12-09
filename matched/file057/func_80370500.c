@@ -13,7 +13,7 @@ typedef struct func_80370500_StructC { u8 pad0[0x30]; f32 coords[3]; f32 unk3C; 
 typedef struct func_80370500_StructD { u8 pad0[0x2C]; func_80370500_StructC *unk2C; } func_80370500_StructD;
 extern f32 func_8001EAD0(s32);
 extern s16 func_8001EF38(f32, f32);
-extern void func_8002096C(s32, s32, s16);
+extern void sndSetParam(s32, s32, s16);
 extern f32 func_8002FC20(f32);
 extern func_80370500_StructD *D_801BBCD8;
 
@@ -43,7 +43,7 @@ void func_80370500(void *arg0) {
             t = 0xC8;
         }
     }
-    func_8002096C(0x5C3, 1, t);
+    sndSetParam(0x5C3, 1, t);
     b = D_801BBCD8->unk2C;
     angle = func_8001EF38(a->coords[2] - b->coords[2], a->coords[0] - b->coords[0]);
     b = D_801BBCD8->unk2C;
@@ -54,5 +54,5 @@ void func_80370500(void *arg0) {
     } else {
         angle = (s16)(angle - angle2) & 0x1FFF;
     }
-    func_8002096C(0x5C3, 2, (s16)((u32)((f64)func_8001EAD0(angle) * 63.0 + 64.0) & 0xFF));
+    sndSetParam(0x5C3, 2, (s16)((u32)((f64)func_8001EAD0(angle) * 63.0 + 64.0) & 0xFF));
 }

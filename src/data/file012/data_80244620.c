@@ -4,17 +4,17 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
+extern void cpuVsP1AttackThinkInit();
+extern void cpuVsP1MoveInit();
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void func_80240F44();
 extern void func_80241340();
-extern void func_802415D8();
-extern void func_8024164C();
-extern void func_802416B4();
-extern void func_8024171C();
-extern void func_802417B0();
-extern void func_80242328();
+extern void obj177Init();
+extern void obj178Init();
+extern void obj179Init();
+extern void obj180Init();
 extern u32 D_80244620[];
 extern u32 D_80244700[];
 extern u32 D_802447E0[];
@@ -1739,13 +1739,13 @@ u32 D_80248E6C[0x3] = {
 u32 D_80248E78[0x24] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80241340,
     0x00000000, 0x00000000, (u32)D_80000000, 0x00000000,
-    (u32)func_802415D8, 0x00000000, 0x00000000, (u32)D_80000000,
-    0x00000000, (u32)func_8024164C, 0x00000000, 0x00000000,
-    (u32)D_80000000, 0x00000000, (u32)func_802416B4, 0x00000000,
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8024171C,
+    (u32)obj177Init, 0x00000000, 0x00000000, (u32)D_80000000,
+    0x00000000, (u32)obj178Init, 0x00000000, 0x00000000,
+    (u32)D_80000000, 0x00000000, (u32)obj179Init, 0x00000000,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)obj180Init,
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
-    (u32)func_8022B350, (u32)func_802417B0, (u32)func_8022B394, 0x00000000,
-    (u32)D_80000000, 0x00000000, (u32)func_80242328, (u32)func_8022B4A4,
+    (u32)func_8022B350, (u32)cpuVsP1MoveInit, (u32)func_8022B394, 0x00000000,
+    (u32)D_80000000, 0x00000000, (u32)cpuVsP1AttackThinkInit, (u32)func_8022B4A4,
 };
 
 char D_80248F08[0xC] = "%&')*,/34";

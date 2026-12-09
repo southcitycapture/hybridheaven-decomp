@@ -3,7 +3,9 @@
 struct func_801F6008_Struct {
     u8 pad0[0x5C];
     struct func_801F5230_StructB *unk5C;
-    u8 pad1[0xAE - 0x60];
+    u8 pad1[0x30];
+    s16 unk90;
+    u8 pad92[0x1C];
     u8 unkAE;
     u8 unkAF;
 };

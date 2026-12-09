@@ -4,7 +4,7 @@ extern func_800213DC_Struct D_800CBDD8[];
 extern u8 D_800CBDD0;
 extern void (*D_80047E0C[])(void);
 extern void func_80021518();
-extern void func_80021824();
+extern void sndStartSlide();
 extern void func_80021EB8(void);
 
 void func_800213DC(void)
@@ -42,15 +42,15 @@ void func_800213DC(void)
         break;
 
       case 2:
-        func_80021824(0);
+        sndStartSlide(0);
         break;
 
       case 3:
-        func_80021824(1);
+        sndStartSlide(1);
         break;
 
       case 4:
-        func_80021824(2);
+        sndStartSlide(2);
         break;
 
     }

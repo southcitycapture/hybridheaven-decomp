@@ -4,36 +4,36 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038D8FC();
-u32 D_8038DC30[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D8FC, (u32)func_8022B4A4, 0, 0 };
+extern void cpuWhaleManMoveInit();
+extern void cpuWhaleManAttackThinkInit();
+u32 D_8038DC30[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuWhaleManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuWhaleManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500();
-extern void func_8038CFF4();
+extern void cpuWhaleManMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuWhaleManMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuWhaleManMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038D98C_G func_8038D98C_G__func_8038CFF4
-struct func_8038D98C_G {
+#define D_801BBBF0 D_801BBBF0__cpuWhaleManMove
+#define D_801BBC8C D_801BBC8C__cpuWhaleManMove
+#define D_801BBCAC D_801BBCAC__cpuWhaleManMove
+#define D_801BC03C D_801BC03C__cpuWhaleManMove
+#define D_801BC3D8 D_801BC3D8__cpuWhaleManMove
+#define func_8001EAD0 func_8001EAD0__cpuWhaleManMove
+#define func_8001EB64 func_8001EB64__cpuWhaleManMove
+#define func_8001EF38 func_8001EF38__cpuWhaleManMove
+#define func_80228C20 func_80228C20__cpuWhaleManMove
+#define func_80228D90 func_80228D90__cpuWhaleManMove
+#define func_80228FD0 func_80228FD0__cpuWhaleManMove
+#define func_80229260 func_80229260__cpuWhaleManMove
+#define func_802292D0 func_802292D0__cpuWhaleManMove
+#define cpuWhaleManAttackThink_G cpuWhaleManAttackThink_G__cpuWhaleManMove
+struct cpuWhaleManAttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xB90 - 0xE0];
@@ -41,26 +41,26 @@ struct func_8038D98C_G {
     u8 pad2[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct func_8038D98C_G D_801BBBF0;
+extern struct cpuWhaleManAttackThink_G D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
 
-struct func_8038CFF4_StructGlobal {
+struct cpuWhaleManMove_StructGlobal {
     u8 pad0[0x232];
     s16 angle;
 };
 
-struct func_8038CFF4_StructLink {
+struct cpuWhaleManMove_StructLink {
     u8 pad0[0xC];
     u32 index;
     u8 pad1[0x88];
     s16 count;
 };
 
-struct func_8038CFF4_StructObj {
+struct cpuWhaleManMove_StructObj {
     u8 pad0[0xC];
-    struct func_8038CFF4_StructLink *link;
+    struct cpuWhaleManMove_StructLink *link;
     u8 pad1[0x80];
     u8 timer;
     u8 phase;
@@ -71,14 +71,14 @@ struct func_8038CFF4_StructObj {
     s16 count;
 };
 
-struct func_8038CFF4_StructInput {
+struct cpuWhaleManMove_StructInput {
     u8 pad0[4];
     u16 buttons;
     s16 x;
     s16 y;
 };
 
-struct func_8038CFF4_StructPlayer {
+struct cpuWhaleManMove_StructPlayer {
     u8 pad0[6];
     s16 distance;
     u8 pad1[0x28];
@@ -107,16 +107,16 @@ struct func_8038CFF4_StructPlayer {
     s16 actionAngle;
 };
 
-extern struct func_8038CFF4_StructInput D_801BBC8C[];
-extern struct func_8038CFF4_StructInput D_801BBCAC[];
+extern struct cpuWhaleManMove_StructInput D_801BBC8C[];
+extern struct cpuWhaleManMove_StructInput D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20(struct func_8038CFF4_StructObj *);
-extern s32 func_80228D90(struct func_8038CFF4_StructObj *);
-extern void func_80228FD0(struct func_8038CFF4_StructObj *, struct func_8038CFF4_StructInput *, s32);
-extern s32 func_80229260(struct func_8038CFF4_StructObj *, struct func_8038CFF4_StructPlayer *, struct func_8038CFF4_StructInput *, s32);
-extern void func_802292D0(struct func_8038CFF4_StructInput *, struct func_8038CFF4_StructPlayer *);
+extern s32 func_80228C20(struct cpuWhaleManMove_StructObj *);
+extern s32 func_80228D90(struct cpuWhaleManMove_StructObj *);
+extern void func_80228FD0(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructInput *, s32);
+extern s32 func_80229260(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructPlayer *, struct cpuWhaleManMove_StructInput *, s32);
+extern void func_802292D0(struct cpuWhaleManMove_StructInput *, struct cpuWhaleManMove_StructPlayer *);
 
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -131,27 +131,27 @@ extern void func_802292D0(struct func_8038CFF4_StructInput *, struct func_8038CF
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038D98C_G
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_c3496aac
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_c3496aac
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_c3496aac
-#define D_801BC03C D_801BC03C__func_8038CFF4_c3496aac
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_c3496aac
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_c3496aac
-#define func_8001EB64 func_8001EB64__func_8038CFF4_c3496aac
-#define func_8001EF38 func_8001EF38__func_8038CFF4_c3496aac
-#define func_80228C20 func_80228C20__func_8038CFF4_c3496aac
-#define func_80228D90 func_80228D90__func_8038CFF4_c3496aac
-#define func_80228FD0 func_80228FD0__func_8038CFF4_c3496aac
-#define func_80229260 func_80229260__func_8038CFF4_c3496aac
-#define func_802292D0 func_802292D0__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructGlobal func_8038CFF4_StructGlobal__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructInput func_8038CFF4_StructInput__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructLink func_8038CFF4_StructLink__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructObj func_8038CFF4_StructObj__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructPlayer func_8038CFF4_StructPlayer__func_8038CFF4_c3496aac
-#define func_8038D98C_G func_8038D98C_G__func_8038CFF4_c3496aac
-struct func_8038D98C_G {
+#undef cpuWhaleManAttackThink_G
+#define D_801BBBF0 D_801BBBF0__cpuWhaleManMove_c3496aac
+#define D_801BBC8C D_801BBC8C__cpuWhaleManMove_c3496aac
+#define D_801BBCAC D_801BBCAC__cpuWhaleManMove_c3496aac
+#define D_801BC03C D_801BC03C__cpuWhaleManMove_c3496aac
+#define D_801BC3D8 D_801BC3D8__cpuWhaleManMove_c3496aac
+#define func_8001EAD0 func_8001EAD0__cpuWhaleManMove_c3496aac
+#define func_8001EB64 func_8001EB64__cpuWhaleManMove_c3496aac
+#define func_8001EF38 func_8001EF38__cpuWhaleManMove_c3496aac
+#define func_80228C20 func_80228C20__cpuWhaleManMove_c3496aac
+#define func_80228D90 func_80228D90__cpuWhaleManMove_c3496aac
+#define func_80228FD0 func_80228FD0__cpuWhaleManMove_c3496aac
+#define func_80229260 func_80229260__cpuWhaleManMove_c3496aac
+#define func_802292D0 func_802292D0__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructGlobal cpuWhaleManMove_StructGlobal__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructInput cpuWhaleManMove_StructInput__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructLink cpuWhaleManMove_StructLink__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructObj cpuWhaleManMove_StructObj__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructPlayer cpuWhaleManMove_StructPlayer__cpuWhaleManMove_c3496aac
+#define cpuWhaleManAttackThink_G cpuWhaleManAttackThink_G__cpuWhaleManMove_c3496aac
+struct cpuWhaleManAttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xB90 - 0xE0];
@@ -159,26 +159,26 @@ struct func_8038D98C_G {
     u8 pad2[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct func_8038D98C_G D_801BBBF0;
+extern struct cpuWhaleManAttackThink_G D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
 
-struct func_8038CFF4_StructGlobal {
+struct cpuWhaleManMove_StructGlobal {
     u8 pad0[0x232];
     s16 angle;
 };
 
-struct func_8038CFF4_StructLink {
+struct cpuWhaleManMove_StructLink {
     u8 pad0[0xC];
     u32 index;
     u8 pad1[0x88];
     s16 count;
 };
 
-struct func_8038CFF4_StructObj {
+struct cpuWhaleManMove_StructObj {
     u8 pad0[0xC];
-    struct func_8038CFF4_StructLink *link;
+    struct cpuWhaleManMove_StructLink *link;
     u8 pad1[0x80];
     u8 timer;
     u8 phase;
@@ -189,14 +189,14 @@ struct func_8038CFF4_StructObj {
     s16 count;
 };
 
-struct func_8038CFF4_StructInput {
+struct cpuWhaleManMove_StructInput {
     u8 pad0[4];
     u16 buttons;
     s16 x;
     s16 y;
 };
 
-struct func_8038CFF4_StructPlayer {
+struct cpuWhaleManMove_StructPlayer {
     u8 pad0[6];
     s16 distance;
     u8 pad1[0x28];
@@ -225,16 +225,16 @@ struct func_8038CFF4_StructPlayer {
     s16 actionAngle;
 };
 
-extern struct func_8038CFF4_StructInput D_801BBC8C[];
-extern struct func_8038CFF4_StructInput D_801BBCAC[];
+extern struct cpuWhaleManMove_StructInput D_801BBC8C[];
+extern struct cpuWhaleManMove_StructInput D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20(struct func_8038CFF4_StructObj *);
-extern s32 func_80228D90(struct func_8038CFF4_StructObj *);
-extern void func_80228FD0(struct func_8038CFF4_StructObj *, struct func_8038CFF4_StructInput *, s32);
-extern s32 func_80229260(struct func_8038CFF4_StructObj *, struct func_8038CFF4_StructPlayer *, struct func_8038CFF4_StructInput *, s32);
-extern void func_802292D0(struct func_8038CFF4_StructInput *, struct func_8038CFF4_StructPlayer *);
+extern s32 func_80228C20(struct cpuWhaleManMove_StructObj *);
+extern s32 func_80228D90(struct cpuWhaleManMove_StructObj *);
+extern void func_80228FD0(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructInput *, s32);
+extern s32 func_80229260(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructPlayer *, struct cpuWhaleManMove_StructInput *, s32);
+extern void func_802292D0(struct cpuWhaleManMove_StructInput *, struct cpuWhaleManMove_StructPlayer *);
 
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -249,32 +249,32 @@ extern void func_802292D0(struct func_8038CFF4_StructInput *, struct func_8038CF
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038CFF4_StructGlobal
-#undef func_8038CFF4_StructInput
-#undef func_8038CFF4_StructLink
-#undef func_8038CFF4_StructObj
-#undef func_8038CFF4_StructPlayer
-#undef func_8038D98C_G
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_15f95fbf
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_15f95fbf
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_15f95fbf
-#define D_801BC03C D_801BC03C__func_8038CFF4_15f95fbf
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_15f95fbf
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_15f95fbf
-#define func_8001EB64 func_8001EB64__func_8038CFF4_15f95fbf
-#define func_8001EF38 func_8001EF38__func_8038CFF4_15f95fbf
-#define func_80228C20 func_80228C20__func_8038CFF4_15f95fbf
-#define func_80228D90 func_80228D90__func_8038CFF4_15f95fbf
-#define func_80228FD0 func_80228FD0__func_8038CFF4_15f95fbf
-#define func_80229260 func_80229260__func_8038CFF4_15f95fbf
-#define func_802292D0 func_802292D0__func_8038CFF4_15f95fbf
-#define func_8038CFF4_StructGlobal func_8038CFF4_StructGlobal__func_8038CFF4_15f95fbf
-#define func_8038CFF4_StructInput func_8038CFF4_StructInput__func_8038CFF4_15f95fbf
-#define func_8038CFF4_StructLink func_8038CFF4_StructLink__func_8038CFF4_15f95fbf
-#define func_8038CFF4_StructObj func_8038CFF4_StructObj__func_8038CFF4_15f95fbf
-#define func_8038CFF4_StructPlayer func_8038CFF4_StructPlayer__func_8038CFF4_15f95fbf
-#define func_8038D98C_G func_8038D98C_G__func_8038CFF4_15f95fbf
-struct func_8038D98C_G {
+#undef cpuWhaleManMove_StructGlobal
+#undef cpuWhaleManMove_StructInput
+#undef cpuWhaleManMove_StructLink
+#undef cpuWhaleManMove_StructObj
+#undef cpuWhaleManMove_StructPlayer
+#undef cpuWhaleManAttackThink_G
+#define D_801BBBF0 D_801BBBF0__cpuWhaleManMove_15f95fbf
+#define D_801BBC8C D_801BBC8C__cpuWhaleManMove_15f95fbf
+#define D_801BBCAC D_801BBCAC__cpuWhaleManMove_15f95fbf
+#define D_801BC03C D_801BC03C__cpuWhaleManMove_15f95fbf
+#define D_801BC3D8 D_801BC3D8__cpuWhaleManMove_15f95fbf
+#define func_8001EAD0 func_8001EAD0__cpuWhaleManMove_15f95fbf
+#define func_8001EB64 func_8001EB64__cpuWhaleManMove_15f95fbf
+#define func_8001EF38 func_8001EF38__cpuWhaleManMove_15f95fbf
+#define func_80228C20 func_80228C20__cpuWhaleManMove_15f95fbf
+#define func_80228D90 func_80228D90__cpuWhaleManMove_15f95fbf
+#define func_80228FD0 func_80228FD0__cpuWhaleManMove_15f95fbf
+#define func_80229260 func_80229260__cpuWhaleManMove_15f95fbf
+#define func_802292D0 func_802292D0__cpuWhaleManMove_15f95fbf
+#define cpuWhaleManMove_StructGlobal cpuWhaleManMove_StructGlobal__cpuWhaleManMove_15f95fbf
+#define cpuWhaleManMove_StructInput cpuWhaleManMove_StructInput__cpuWhaleManMove_15f95fbf
+#define cpuWhaleManMove_StructLink cpuWhaleManMove_StructLink__cpuWhaleManMove_15f95fbf
+#define cpuWhaleManMove_StructObj cpuWhaleManMove_StructObj__cpuWhaleManMove_15f95fbf
+#define cpuWhaleManMove_StructPlayer cpuWhaleManMove_StructPlayer__cpuWhaleManMove_15f95fbf
+#define cpuWhaleManAttackThink_G cpuWhaleManAttackThink_G__cpuWhaleManMove_15f95fbf
+struct cpuWhaleManAttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xB90 - 0xE0];
@@ -282,27 +282,27 @@ struct func_8038D98C_G {
     u8 pad2[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern struct func_8038D98C_G D_801BBBF0;
+extern struct cpuWhaleManAttackThink_G D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
 
 
-struct func_8038CFF4_StructGlobal {
+struct cpuWhaleManMove_StructGlobal {
     u8 pad0[0x232];
     s16 angle;
 };
 
-struct func_8038CFF4_StructLink {
+struct cpuWhaleManMove_StructLink {
     u8 pad0[0xC];
     u32 index;
     u8 pad1[0x88];
     s16 count;
 };
 
-struct func_8038CFF4_StructObj {
+struct cpuWhaleManMove_StructObj {
     u8 pad0[0xC];
-    struct func_8038CFF4_StructLink *link;
+    struct cpuWhaleManMove_StructLink *link;
     u8 pad1[0x80];
     u8 timer;
     u8 phase;
@@ -313,14 +313,14 @@ struct func_8038CFF4_StructObj {
     s16 count;
 };
 
-struct func_8038CFF4_StructInput {
+struct cpuWhaleManMove_StructInput {
     u8 pad0[4];
     u16 buttons;
     s16 x;
     s16 y;
 };
 
-struct func_8038CFF4_StructPlayer {
+struct cpuWhaleManMove_StructPlayer {
     u8 pad0[6];
     s16 distance;
     u8 pad1[0x28];
@@ -349,24 +349,24 @@ struct func_8038CFF4_StructPlayer {
     s16 actionAngle;
 };
 
-extern struct func_8038CFF4_StructInput D_801BBC8C[];
-extern struct func_8038CFF4_StructInput D_801BBCAC[];
+extern struct cpuWhaleManMove_StructInput D_801BBC8C[];
+extern struct cpuWhaleManMove_StructInput D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20(struct func_8038CFF4_StructObj *);
-extern s32 func_80228D90(struct func_8038CFF4_StructObj *);
-extern void func_80228FD0(struct func_8038CFF4_StructObj *, struct func_8038CFF4_StructInput *, s32);
-extern s32 func_80229260(struct func_8038CFF4_StructObj *, struct func_8038CFF4_StructPlayer *, struct func_8038CFF4_StructInput *, s32);
-extern void func_802292D0(struct func_8038CFF4_StructInput *, struct func_8038CFF4_StructPlayer *);
+extern s32 func_80228C20(struct cpuWhaleManMove_StructObj *);
+extern s32 func_80228D90(struct cpuWhaleManMove_StructObj *);
+extern void func_80228FD0(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructInput *, s32);
+extern s32 func_80229260(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructPlayer *, struct cpuWhaleManMove_StructInput *, s32);
+extern void func_802292D0(struct cpuWhaleManMove_StructInput *, struct cpuWhaleManMove_StructPlayer *);
 
-void func_8038CFF4(struct func_8038CFF4_StructObj *arg0, s32 arg1)
+void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
 {
     s16 direction;
     s16 camera;
-    struct func_8038CFF4_StructInput *input;
+    struct cpuWhaleManMove_StructInput *input;
     s32 index;
-    struct func_8038CFF4_StructPlayer *player;
+    struct cpuWhaleManMove_StructPlayer *player;
     void *opponent;
     f32 x;
     f64 distance;
@@ -374,14 +374,14 @@ void func_8038CFF4(struct func_8038CFF4_StructObj *arg0, s32 arg1)
     s32 angleValue2;
 
     index = D_801BBBF0.unkDC;
-    camera = (s16)(0x2800 - ((struct func_8038CFF4_StructGlobal *)&D_801BBBF0)->angle) & 0x1FFF;
+    camera = (s16)(0x2800 - ((struct cpuWhaleManMove_StructGlobal *)&D_801BBBF0)->angle) & 0x1FFF;
     do {
         input = index == arg0->link->index ? D_801BBC8C : D_801BBCAC;
     } while (0);
     if (index == arg0->link->index) {
-        player = (struct func_8038CFF4_StructPlayer *)D_801BC03C;
+        player = (struct cpuWhaleManMove_StructPlayer *)D_801BC03C;
     } else {
-        player = (struct func_8038CFF4_StructPlayer *)D_801BC3D8;
+        player = (struct cpuWhaleManMove_StructPlayer *)D_801BC3D8;
     }
     opponent = index == arg0->link->index ? D_801BC3D8 : D_801BC03C;
     if (arg0->phase == 1 && D_801BBBF0.unk1031 == 7) {
@@ -406,7 +406,7 @@ void func_8038CFF4(struct func_8038CFF4_StructObj *arg0, s32 arg1)
                     arg0->state = 0;
                     return;
                 }
-                if ((((struct func_8038CFF4_StructPlayer *)opponent)->pad30c != 0 && ((struct func_8038CFF4_StructPlayer *)opponent)->other >= 11) || ((struct func_8038CFF4_StructPlayer *)opponent)->kind == 2) {
+                if ((((struct cpuWhaleManMove_StructPlayer *)opponent)->pad30c != 0 && ((struct cpuWhaleManMove_StructPlayer *)opponent)->other >= 11) || ((struct cpuWhaleManMove_StructPlayer *)opponent)->kind == 2) {
                     if (player->distance >= 3) {
                         input->buttons = 0x8000;
                     }
@@ -528,31 +528,31 @@ void func_8038CFF4(struct func_8038CFF4_StructObj *arg0, s32 arg1)
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038CFF4_StructGlobal
-#undef func_8038CFF4_StructInput
-#undef func_8038CFF4_StructLink
-#undef func_8038CFF4_StructObj
-#undef func_8038CFF4_StructPlayer
-#undef func_8038D98C_G
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_c3496aac
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_c3496aac
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_c3496aac
-#define D_801BC03C D_801BC03C__func_8038CFF4_c3496aac
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_c3496aac
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_c3496aac
-#define func_8001EB64 func_8001EB64__func_8038CFF4_c3496aac
-#define func_8001EF38 func_8001EF38__func_8038CFF4_c3496aac
-#define func_80228C20 func_80228C20__func_8038CFF4_c3496aac
-#define func_80228D90 func_80228D90__func_8038CFF4_c3496aac
-#define func_80228FD0 func_80228FD0__func_8038CFF4_c3496aac
-#define func_80229260 func_80229260__func_8038CFF4_c3496aac
-#define func_802292D0 func_802292D0__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructGlobal func_8038CFF4_StructGlobal__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructInput func_8038CFF4_StructInput__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructLink func_8038CFF4_StructLink__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructObj func_8038CFF4_StructObj__func_8038CFF4_c3496aac
-#define func_8038CFF4_StructPlayer func_8038CFF4_StructPlayer__func_8038CFF4_c3496aac
-#define func_8038D98C_G func_8038D98C_G__func_8038CFF4_c3496aac
+#undef cpuWhaleManMove_StructGlobal
+#undef cpuWhaleManMove_StructInput
+#undef cpuWhaleManMove_StructLink
+#undef cpuWhaleManMove_StructObj
+#undef cpuWhaleManMove_StructPlayer
+#undef cpuWhaleManAttackThink_G
+#define D_801BBBF0 D_801BBBF0__cpuWhaleManMove_c3496aac
+#define D_801BBC8C D_801BBC8C__cpuWhaleManMove_c3496aac
+#define D_801BBCAC D_801BBCAC__cpuWhaleManMove_c3496aac
+#define D_801BC03C D_801BC03C__cpuWhaleManMove_c3496aac
+#define D_801BC3D8 D_801BC3D8__cpuWhaleManMove_c3496aac
+#define func_8001EAD0 func_8001EAD0__cpuWhaleManMove_c3496aac
+#define func_8001EB64 func_8001EB64__cpuWhaleManMove_c3496aac
+#define func_8001EF38 func_8001EF38__cpuWhaleManMove_c3496aac
+#define func_80228C20 func_80228C20__cpuWhaleManMove_c3496aac
+#define func_80228D90 func_80228D90__cpuWhaleManMove_c3496aac
+#define func_80228FD0 func_80228FD0__cpuWhaleManMove_c3496aac
+#define func_80229260 func_80229260__cpuWhaleManMove_c3496aac
+#define func_802292D0 func_802292D0__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructGlobal cpuWhaleManMove_StructGlobal__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructInput cpuWhaleManMove_StructInput__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructLink cpuWhaleManMove_StructLink__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructObj cpuWhaleManMove_StructObj__cpuWhaleManMove_c3496aac
+#define cpuWhaleManMove_StructPlayer cpuWhaleManMove_StructPlayer__cpuWhaleManMove_c3496aac
+#define cpuWhaleManAttackThink_G cpuWhaleManAttackThink_G__cpuWhaleManMove_c3496aac
 #undef D_801BBBF0
 #undef D_801BBC8C
 #undef D_801BBCAC
@@ -566,26 +566,26 @@ void func_8038CFF4(struct func_8038CFF4_StructObj *arg0, s32 arg1)
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038CFF4_StructGlobal
-#undef func_8038CFF4_StructInput
-#undef func_8038CFF4_StructLink
-#undef func_8038CFF4_StructObj
-#undef func_8038CFF4_StructPlayer
-#undef func_8038D98C_G
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038D98C_G func_8038D98C_G__func_8038CFF4
+#undef cpuWhaleManMove_StructGlobal
+#undef cpuWhaleManMove_StructInput
+#undef cpuWhaleManMove_StructLink
+#undef cpuWhaleManMove_StructObj
+#undef cpuWhaleManMove_StructPlayer
+#undef cpuWhaleManAttackThink_G
+#define D_801BBBF0 D_801BBBF0__cpuWhaleManMove
+#define D_801BBC8C D_801BBC8C__cpuWhaleManMove
+#define D_801BBCAC D_801BBCAC__cpuWhaleManMove
+#define D_801BC03C D_801BC03C__cpuWhaleManMove
+#define D_801BC3D8 D_801BC3D8__cpuWhaleManMove
+#define func_8001EAD0 func_8001EAD0__cpuWhaleManMove
+#define func_8001EB64 func_8001EB64__cpuWhaleManMove
+#define func_8001EF38 func_8001EF38__cpuWhaleManMove
+#define func_80228C20 func_80228C20__cpuWhaleManMove
+#define func_80228D90 func_80228D90__cpuWhaleManMove
+#define func_80228FD0 func_80228FD0__cpuWhaleManMove
+#define func_80229260 func_80229260__cpuWhaleManMove
+#define func_802292D0 func_802292D0__cpuWhaleManMove
+#define cpuWhaleManAttackThink_G cpuWhaleManAttackThink_G__cpuWhaleManMove
 #undef D_801BBBF0
 #undef D_801BBC8C
 #undef D_801BBCAC
@@ -599,10 +599,10 @@ void func_8038CFF4(struct func_8038CFF4_StructObj *arg0, s32 arg1)
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038D98C_G
+#undef cpuWhaleManAttackThink_G
 
 
-struct func_8038D7D8_StructA {
+struct cpuWhaleManChooseAttack_StructA {
     u8 pad0[0x98];
     s16 unk98;
     s16 unk9A;
@@ -611,7 +611,7 @@ struct func_8038D7D8_StructA {
     u8 unkA2;
 };
 
-struct func_8038D7D8_StructB {
+struct cpuWhaleManChooseAttack_StructB {
     u8 pad0[0x38];
     s32 unk38;
     u8 pad1[0x2D8 - 0x3C];
@@ -619,7 +619,7 @@ struct func_8038D7D8_StructB {
     u8 unk2D9;
 };
 
-struct func_8038D7D8_StructC {
+struct cpuWhaleManChooseAttack_StructC {
     u8 pad0[0x30];
     s32 unk30;
     u8 pad1[0x396 - 0x34];
@@ -631,10 +631,10 @@ void func_802294BC(void *);
 void func_80229CE0(void *, void *, s32);
 extern u8 D_801BC3D8[];
 
-void func_8038D7D8(void *arg0, void *arg1, void *arg2) {
-    struct func_8038D7D8_StructA *a0 = arg0;
-    struct func_8038D7D8_StructB *a1 = arg1;
-    struct func_8038D7D8_StructC *a2 = arg2;
+void cpuWhaleManChooseAttack(void *arg0, void *arg1, void *arg2) {
+    struct cpuWhaleManChooseAttack_StructA *a0 = arg0;
+    struct cpuWhaleManChooseAttack_StructB *a1 = arg1;
+    struct cpuWhaleManChooseAttack_StructC *a2 = arg2;
 
     if (((u32) a1->unk38 >> 0x1F) != 0) {
         a1->unk2D8 = 2;
@@ -658,18 +658,18 @@ void func_8038D7D8(void *arg0, void *arg1, void *arg2) {
 }
 
 
-typedef struct func_8038D8FC_Struct {
+typedef struct cpuWhaleManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x88];
     s16 unk98;
-} func_8038D8FC_Struct;
+} cpuWhaleManAttackThinkInit_Struct;
 
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
-extern void func_8038D98C();
+extern void cpuWhaleManAttackThink();
 
-void func_8038D8FC(func_8038D8FC_Struct *arg0, void *arg1) {
+void cpuWhaleManAttackThinkInit(cpuWhaleManAttackThinkInit_Struct *arg0, void *arg1) {
     void *var_a1;
     void *var_a2;
 
@@ -686,12 +686,12 @@ void func_8038D8FC(func_8038D8FC_Struct *arg0, void *arg1) {
     }
     func_80229500(arg0, var_a1, var_a2);
     arg0->unk98 = 4;
-    func_8038D7D8(arg0, var_a1, var_a2);
-    func_800058DC((s32)arg0, func_8038D98C);
+    cpuWhaleManChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC((s32)arg0, cpuWhaleManAttackThink);
 }
 
 
-struct func_8038D98C_Obj {
+struct cpuWhaleManAttackThink_Obj {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x91 - 0x10];
@@ -704,7 +704,7 @@ struct func_8038D98C_Obj {
     u8 pad4[0xB0 - 0xA9];
     void *unkB0;
 };
-struct func_8038D98C_G {
+struct cpuWhaleManAttackThink_G {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xB90 - 0xE0];
@@ -712,7 +712,7 @@ struct func_8038D98C_G {
     u8 pad2[0x1031 - 0xB94];
     u8 unk1031;
 };
-struct func_8038D98C_P {
+struct cpuWhaleManAttackThink_P {
     u8 pad0[0x30];
     u32 unk30;
     u32 unk34;
@@ -723,29 +723,29 @@ struct func_8038D98C_P {
     u8 pad1[0x396 - 0x3C];
     u8 unk396;
 };
-extern struct func_8038D98C_G D_801BBBF0;
+extern struct cpuWhaleManAttackThink_G D_801BBBF0;
 extern u8 func_8022B3E0[];
 extern u8 D_8038D98C[];
 extern s32 func_8022AB58();
 
-void func_8038D98C(struct func_8038D98C_Obj *arg0, struct func_8038D98C_P *arg1) {
-    struct func_8038D98C_P *a1;
-    struct func_8038D98C_P *a2;
+void cpuWhaleManAttackThink(struct cpuWhaleManAttackThink_Obj *arg0, struct cpuWhaleManAttackThink_P *arg1) {
+    struct cpuWhaleManAttackThink_P *a1;
+    struct cpuWhaleManAttackThink_P *a2;
     u32 t;
     u32 w;
 
     if (D_801BBBF0.unkDC == arg0->unkC) {
-        a1 = (struct func_8038D98C_P *)D_801BC03C;
+        a1 = (struct cpuWhaleManAttackThink_P *)D_801BC03C;
     } else {
-        a1 = (struct func_8038D98C_P *)D_801BC3D8;
+        a1 = (struct cpuWhaleManAttackThink_P *)D_801BC3D8;
     }
     if (D_801BBBF0.unkDC == arg0->unkC) {
-        a2 = (struct func_8038D98C_P *)D_801BC3D8;
+        a2 = (struct cpuWhaleManAttackThink_P *)D_801BC3D8;
     } else {
-        a2 = (struct func_8038D98C_P *)D_801BC03C;
+        a2 = (struct cpuWhaleManAttackThink_P *)D_801BC03C;
     }
     if (arg0->unkA8 == 2) {
-        func_8038D7D8(arg0, a1, a2);
+        cpuWhaleManChooseAttack(arg0, a1, a2);
         arg0->unkA8 = 0;
         return;
     }
@@ -760,45 +760,45 @@ void func_8038D98C(struct func_8038D98C_Obj *arg0, struct func_8038D98C_P *arg1)
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
-        func_8038D7D8(arg0, a1, a2);
+        cpuWhaleManChooseAttack(arg0, a1, a2);
         return;
     }
     if (D_801BBBF0.unkB90 > 25.0f) {
         if (arg0->unk9A == 0 && a2->unk396 == 0 && arg0->unk98 != 0) {
             arg0->unk9A = arg0->unk9A | 0x100;
-            func_8038D7D8(arg0, a1, a2);
+            cpuWhaleManChooseAttack(arg0, a1, a2);
             return;
         }
     }
     if (D_801BBBF0.unkB90 <= 20.0f) {
         if (arg0->unk9A & 0x100) {
             arg0->unk9A = arg0->unk9A ^ 0x100;
-            func_8038D7D8(arg0, a1, a2);
+            cpuWhaleManChooseAttack(arg0, a1, a2);
             return;
         }
     }
     t = (a2->unk30 << 11) >> 30;
     if (t != 0 && !(arg0->unk9A & 8)) {
-        func_8038D7D8(arg0, a1, a2);
+        cpuWhaleManChooseAttack(arg0, a1, a2);
         return;
     }
     if (t == 0 && (arg0->unk9A & 8)) {
         arg0->unk9A = 0;
-        func_8038D7D8(arg0, a1, a2);
+        cpuWhaleManChooseAttack(arg0, a1, a2);
         return;
     }
     w = a1->f31;
     if (w != 0 && !a1->f28 && !(arg0->unk9A & 2)) {
-        func_8038D7D8(arg0, a1, a2);
+        cpuWhaleManChooseAttack(arg0, a1, a2);
         return;
     }
     if (w != 0 && a1->f28 && !(arg0->unk9A & 4)) {
-        func_8038D7D8(arg0, a1, a2);
+        cpuWhaleManChooseAttack(arg0, a1, a2);
         return;
     }
     if (w == 0 && (arg0->unk9A & 6)) {
         arg0->unk9A = 0;
-        func_8038D7D8(arg0, a1, a2);
+        cpuWhaleManChooseAttack(arg0, a1, a2);
     }
 }
 

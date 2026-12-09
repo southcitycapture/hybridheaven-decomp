@@ -6,11 +6,8 @@
  * last 16 bytes). Allocations are 8-aligned, or 4 KB-aligned for the TLB pool.
  * From the Goemon's Great Adventure decomp, CC0-1.0,
  * https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp (same studio, KCE Osaka, and engine).
- * Confirmed in HH by main/func_8001F204 (= GGA heapInit, matched from GGA's C).
- * HH addresses: gHeap = D_80091BC0, gHeapAlignMask = D_80047940; heapMemClear = func_8001F160,
- * heapMemCopy = func_8001F1D4, heapInit = func_8001F204, heapMalloc = func_8001F290,
- * heapMallocPage = func_8001F334, heapMallocTop = func_8001F364, heapRepair = func_8001F498,
- * heapFree = func_8001F540 (queue/gga_names.tsv). Types only: HH code still names symbols by address. */
+ * Confirmed in HH by heapInit (main 0x8001F204, matched from GGA's C). gHeap and the heap* functions carry
+ * their GGA names (symbol_names.tsv); gHeapAlignMask is still D_80047940 (defined in generated src/data). */
 
 #include "common.h"
 

@@ -24,7 +24,7 @@ typedef struct func_8014D2E0_Struct_G {
 } func_8014D2E0_Struct_G;
 typedef struct func_8014D2E0_Struct {
     u8 pad[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
     func_8014D2E0_Struct_P *unk38;
     u8 pad3C[0x54];

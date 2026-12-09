@@ -4,7 +4,7 @@ extern void func_80144E68(u8 **);
 extern void func_8014B8DC(void);
 extern u8 *func_8014C294(void);
 extern s32 func_8014C2A0(void);
-extern u8 D_8008DC18[];
+extern u8 gFileLoaderBusy[];
 
 typedef struct func_80141D08_Struct {
     u8 pad0[2];
@@ -55,7 +55,7 @@ s32 func_80141D08(s32 arg0) {
         sp2B = 0;
         sp2C = (u8 *)arg0;
         func_80144E68(&sp2C);
-        sp2C = D_8008DC18 + 8;
+        sp2C = gFileLoaderBusy + 8;
         count = 0x64;
         i = 0;
         p = (u8 *)arg0 + 0x300;

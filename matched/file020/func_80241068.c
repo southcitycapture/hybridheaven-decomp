@@ -1,5 +1,5 @@
 #include "common.h"
-typedef struct func_80242BE0_Struct_Cam {
+typedef struct obj109Main_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad1[0x4];
@@ -8,13 +8,13 @@ typedef struct func_80242BE0_Struct_Cam {
     f32 unk30;
     f32 unk34;
     f32 unk38;
-} func_80242BE0_Struct_Cam;
-typedef struct func_80242BE0_Struct_Holder {
+} obj109Main_Struct_Cam;
+typedef struct obj109Main_Struct_Holder {
     u8 pad0[0x2C];
-    func_80242BE0_Struct_Cam *unk2C;
-} func_80242BE0_Struct_Holder;
-extern struct func_80242BE0_Struct_Holder *D_801BBCD0;
-extern func_80242BE0_Struct_Holder *D_801BBCD8;
+    obj109Main_Struct_Cam *unk2C;
+} obj109Main_Struct_Holder;
+extern struct obj109Main_Struct_Holder *D_801BBCD0;
+extern obj109Main_Struct_Holder *D_801BBCD8;
 extern void func_800058DC(void *arg0, void *arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);

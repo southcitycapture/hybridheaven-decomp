@@ -16,7 +16,9 @@ typedef struct func_8024F4F0_Inner {
     u32 unk24;
     u8 pad1[0x8];
     u32 unk30;
-    u8 pad2[0x14];
+    u8 pad2[0xC];
+    s32 unk40;
+    u8 pad44[0x4];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
@@ -60,7 +62,7 @@ extern void func_8012C89C(void *, s32, s32, u16);
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
-extern void func_8012CF8C(void *, void *, s32, s32);
+extern void func_8012CF8C(void *, s32 *, s32, s32);
 extern s32 func_8012C97C(s32, s32);
 extern void func_8024FB5C();
 extern func_8024F4F0_V D_80164F40;
@@ -125,7 +127,7 @@ void func_8024F4F0(func_8024F4F0_Ctx *arg0, func_8024F4F0_Args *arg1) {
     arg1->unkC->unk30->unk4E = D_801BBBF0[0xF34];
     arg1->unkC->unk30->unk4F = D_801BBBF0[0xF35];
     func_8012C89C(arg0, 4, 0x302, 0x13);
-    func_8012CF8C(arg0, (u8 *) arg1->unk10->unk30 + 0x40, 0x2F8, 0x13);
+    func_8012CF8C(arg0, &arg1->unk10->unk30->unk40, 0x2F8, 0x13);
     arg1->unk10->unk30->unk24 = arg1->unk10->unk30->unk24 | 0x4100;
     arg1->unk10->unk30->unk30 = (s32) D_80259330 | 0x40000000;
     arg1->unk10->unk30->unk48 = 0x14;
@@ -138,7 +140,7 @@ void func_8024F4F0(func_8024F4F0_Ctx *arg0, func_8024F4F0_Args *arg1) {
     arg1->unk10->unk30->unk4F = 0xFF;
     arg1->unk10->unk22 = 0;
     func_8012C89C(arg0, 5, 0x302, 0x19);
-    func_8012CF8C(arg0, (u8 *) arg1->unk14->unk30 + 0x40, 0x2F8, 0x11);
+    func_8012CF8C(arg0, &arg1->unk14->unk30->unk40, 0x2F8, 0x11);
     arg1->unk14->unk30->unk24 = arg1->unk14->unk30->unk24 | 0x4100;
     arg1->unk14->unk30->unk30 = (s32) D_80259330 | 0x40000000;
     arg1->unk14->unk30->unk48 = 0xFF;

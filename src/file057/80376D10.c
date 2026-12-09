@@ -974,30 +974,19 @@ s32 func_80378764(void) {
 #undef D_80240730
 
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} func_803789B0_Entry;
 
 typedef struct {
     u8 pad[0xAA];
-    func_803789B0_Entry e[77];
+    Vec3s e[77];
 } func_803789B0_Struct;
 
-#define func_803789B0_Entry func_803789B0_Entry__func_803789B0
 #define func_803789B0_Struct func_803789B0_Struct__func_803789B0
 
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} func_803789B0_Entry;
 
 typedef struct {
     u8 pad[0xAA];
-    func_803789B0_Entry e[77];
+    Vec3s e[77];
 } func_803789B0_Struct;
 
 s32 func_803789B0(void *arg0, u8 arg1) {
@@ -1025,7 +1014,6 @@ s32 func_803789B0(void *arg0, u8 arg1) {
     }
     return 1;
 }
-#undef func_803789B0_Entry
 #undef func_803789B0_Struct
 
 extern u8 D_801840E8[];

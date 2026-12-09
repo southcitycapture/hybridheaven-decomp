@@ -27,17 +27,15 @@ extern f64 D_801E36A0;
 void func_801D5208(func_801D5208_StructA *arg0, func_801D5208_StructC **arg1) {
     func_801D5208_StructB *p;
     s32 i;
-    f64 k;
     extern void func_801CD878();
 
     func_801CD878();
     i = 0;
     if (arg0->unk94 > 0) {
-        k = 0.1;
         do {
             p = arg1[i]->unk30;
             i = (i + 1) & 0xFF;
-            p->unk20 = (f32)((f64)p->unk20 + (f64)arg0->unk60 * k);
+            p->unk20 = (f32)((f64)p->unk20 + (f64)arg0->unk60 * 0.1);
             p->unk12 = p->unk12 + 0x80;
             p->unk12 = p->unk12 & 0x1FFF;
             p->unk1C = p->unk20;

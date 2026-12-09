@@ -29,7 +29,7 @@ typedef struct func_80383F34_StructSpr {
     u16 s;
     u16 t;
 } func_80383F34_StructSpr;
-extern s32 func_80001060();
+extern s32 mainIsHiRes();
 extern u8 D_8038DBE0[];
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -148,7 +148,7 @@ void func_80383F34(void *arg0, void *arg1, void *arg2, u8 alpha) {
     s32 yh;
     s32 hires;
 
-    hires = func_80001060();
+    hires = mainIsHiRes();
     if (hires != 0) {
         scale = 0x200;
     } else {
@@ -173,7 +173,7 @@ void func_80383F34(void *arg0, void *arg1, void *arg2, u8 alpha) {
     yl = spr->y * 4;
     xh = (spr->x + spr->w) * 4;
     yh = (spr->y + spr->h) * 4;
-    hires = func_80001060();
+    hires = mainIsHiRes();
     if (hires != 0) {
         xl *= 2;
         yl *= 2;

@@ -29,7 +29,7 @@ typedef struct func_801E65C4_S2 { u8 pad[0x24]; func_801E65C4_S3 *unk24; } func_
 typedef struct func_801E65C4_S1 { u8 pad[8]; func_801E65C4_S2 *unk8; } func_801E65C4_S1;
 typedef struct func_801E65C4_S0 { u8 pad[8]; func_801E65C4_S1 *unk8; } func_801E65C4_S0;
 
-extern s32 func_801C0DE4(s32, s32, s32);
+extern s32 func_801C0DE4(s32, s32, f32);
 s32 func_801E6078(s32 arg0, s32 arg1) {
     u64 t;
     f32 f;
@@ -43,7 +43,7 @@ c0:
     func_801C0D04(4, 1);
     return 0x17;
 c1:
-    if (func_801C0DE4(4, 1, 0x40000000) != 0) {
+    if (func_801C0DE4(4, 1, 2.0f) != 0) {
         func_801C0EB0(4, 1);
         func_801CF450(0);
         D_801E8DF8 = 2;

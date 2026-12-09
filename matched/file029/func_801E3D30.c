@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_801C0DE4();
+extern s32 func_801C0DE4(s32, s32, f32);
 void func_801C0EB0(s32, s32);
 s32 func_801CE2D0(s32, s32);
 extern u8 func_801DAAF0[];
@@ -22,7 +22,7 @@ void func_8038D33C(f32, f32, s32, s32, f32, f32);
 s32 func_801E3D30(s32 arg0, s32 arg1) {
     struct func_801E3D30_Vec *v0;
 
-    if (func_801C0DE4(4, 0, 0x40800002) != 0) {
+    if (func_801C0DE4(4, 0, 4.000001f) != 0) {
         func_801C0EB0(4, 0);
         return 0x12;
     }

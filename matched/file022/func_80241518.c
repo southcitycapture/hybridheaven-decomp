@@ -46,15 +46,13 @@ extern f32 D_80252544;
 
 void func_80241518(func_80241484_Struct_Arg0 *arg0, func_80241518_Obj **arg1) {
     s32 i;
-    f32 hi;
     f32 lim;
 
-    hi = (-613.0f);
     lim = (-595.0f);
     for (i = 0; i < 5; i++) {
         arg1[i]->unk30->unk8 += 0.125;
         if (lim <= arg1[i]->unk30->unk8) {
-            arg1[i]->unk30->unk8 = hi;
+            arg1[i]->unk30->unk8 = -613.0f;
             if (lim == 0.125) {
                 DPRINT((lim));
             }

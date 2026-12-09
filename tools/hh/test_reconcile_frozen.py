@@ -572,7 +572,7 @@ extern int D_80000008;
         self.assertIn('jtbl_80000020', twins[1])
 
     def test_earlier_reference_gets_an_old_style_declaration(self):
-        # file057 func_803596BC / file008 func_801359C0: a neighbour takes the address before the definition, with a
+        # file057 func_803596BC / file008 obj024Main: a neighbour takes the address before the definition, with a
         # declaration of another type; the definition's head names types the file defines only later
         lines = ['extern u8 func_80000010[];', 'void func_80000000(void) { use(func_80000010); }',
                  '#pragma GLOBAL_ASM("asm/nonmatchings/test/file/func_80000010.s")']

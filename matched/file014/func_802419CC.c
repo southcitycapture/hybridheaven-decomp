@@ -4,9 +4,18 @@ extern void func_80020718(u16);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4(s32);
 struct func_80241960_StructArg0 {
-    u8 pad0[0x3C];
+    u8 pad0_[0x2C];
+    s32 unk2C;
+    u8 pad30[0xC];
     u16 unk3C;
-    u8 pad1[0xA0 - 0x3E];
+    u8 unk3E;
+    u8 pad3F[0x1];
+    f32 unk40;
+    f32 unk44;
+    f32 unk48;
+    u8 pad4C[0x50];
+    s16 unk9C;
+    u8 pad9E[0x2];
     f32 unkA0;
 };
 struct func_80241D64_StructV {
@@ -108,13 +117,13 @@ void func_802419CC(struct func_80241960_StructArg0 *arg0, s32 arg1) {
         func_80380F94(35.0f, 5.0f, 310.0f, zero, zero, zero, 0xD);
     }
     if (sp68 >= 0x38) {
-        *(s32 *)((u8 *)arg0 + 0x2C) = 0x60;
-        *((u8 *)arg0 + 0x3E) = 5;
-        *(f32 *)((u8 *)arg0 + 0x40) = zero;
-        *(f32 *)((u8 *)arg0 + 0x44) = 2.5f;
-        *(f32 *)((u8 *)arg0 + 0x48) = (-2.79999995f);
+        arg0->unk2C = 0x60;
+        arg0->unk3E = 5;
+        arg0->unk40 = zero;
+        arg0->unk44 = 2.5f;
+        arg0->unk48 = (-2.79999995f);
         arg0->unk3C = 0;
-        *(s16 *)((u8 *)arg0 + 0x9C) = 0;
+        arg0->unk9C = 0;
         func_800058DC(arg0, func_80241D64);
     }
 }

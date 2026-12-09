@@ -10,11 +10,16 @@ void func_801EFD14(func_801EFD14_Struct *arg0, s32 arg1);
 
 extern void func_80011258(s32, s32, u16);
 
-void func_801EFC50(void *arg0, s32 arg1) {
+typedef struct func_801EFC50_Arg0 {
+    u8 pad0[0x5C];
+    void *unk5C;
+} func_801EFC50_Arg0;
+
+void func_801EFC50(func_801EFC50_Arg0 *arg0, s32 arg1) {
     s32 sp24;
     u16 temp_a2;
 
-    sp24 = (s32) *(void **) ((u8 *) arg0 + 0x5C);
+    sp24 = (s32) arg0->unk5C;
     temp_a2 = (u16) func_80010550(arg1, (void *) sp24);
     if ((*(u16 *) &D_80216C10)++ >= 0x1F) {
         func_80011258(arg1, sp24 + 0x22, temp_a2);

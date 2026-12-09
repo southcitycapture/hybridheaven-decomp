@@ -5,14 +5,11 @@ extern struct func_802438E4_Table D_802484AC;
 extern void *func_8013A334(void *, void *, void *, u16);
 extern u8 D_802436F0[];
 
-typedef struct {
-    f32 x, y, z;
-} func_802435AC_Vec;
 
 extern u16 D_80010550(u32 **, void *);
 void func_802435AC(struct func_80246478_Obj *arg0, s32 arg1) {
     struct func_80246478_Child *s0;
-    func_802435AC_Vec sp58;
+    Vec3f sp58;
 
     s0 = arg0->unk5C;
     func_8013A334(&sp58.x, arg1, s0, 6);

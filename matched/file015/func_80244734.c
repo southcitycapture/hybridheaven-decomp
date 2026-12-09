@@ -3,9 +3,9 @@
 extern void D_800058DC();
 typedef struct func_80244734_StructArg { u8 pad0[0x94]; f32 unk94; } func_80244734_StructArg;
 
-void func_80244734(func_80244734_StructArg *arg0, func_80243420_Mid **arg1) {
-    func_80243420_Vec sp28;
-    func_80243420_Sub *t;
+void func_80244734(func_80244734_StructArg *arg0, obj063Init_Mid **arg1) {
+    obj063Init_Vec sp28;
+    obj063Init_Sub *t;
 
     sp28 = D_80164F40;
     sp28.w[1] = 0x80000600;

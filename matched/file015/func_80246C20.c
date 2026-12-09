@@ -16,7 +16,7 @@ struct func_80246C20_Struct {
     u16 unk90;
 };
 
-void func_80246C20(struct func_80246C20_Struct *arg0, volatile s32 arg1) {
+void func_80246C20(struct func_80246C20_Struct *arg0, s32 arg1) {
     s32 t = arg0->unk5C;
 
     func_80011140(arg1, t, D_80252970, 0xF);

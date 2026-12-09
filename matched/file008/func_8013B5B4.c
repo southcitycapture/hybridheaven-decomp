@@ -1,7 +1,6 @@
 #include "common.h"
 
 
-typedef struct func_8013B5B4_StructVec { f32 x, y, z; } func_8013B5B4_StructVec;
 struct func_8013B5B4_StructPos { u8 pad[4]; f32 x, y, z; };
 struct func_8013B5B4_StructMid { u8 pad[0x2C]; struct func_8013B5B4_StructPos *pos; };
 struct func_8013B5B4_StructId { u8 pad[0x1A]; u16 id; };
@@ -12,7 +11,7 @@ struct func_8013B5B4_StructObj {
     struct func_8013B5B4_StructId *info;
 };
 extern s32 func_801DFE00(s32, s32, s32);
-extern void func_801DC9C4(func_8013B5B4_StructVec, u16, f32);
+extern void func_801DC9C4(Vec3f, u16, f32);
 extern u16 D_8017D250[][5];
 extern u16 D_8017D252[][5];
 extern u16 D_8017D3B8[][7];
@@ -24,7 +23,7 @@ u16 func_8013B5B4(s32 arg0, volatile u16 arg1) {
     u16 result;
     s32 i;
     struct func_8013B5B4_StructId *info;
-    func_8013B5B4_StructVec pos;
+    Vec3f pos;
     struct func_8013B5B4_StructPos *p;
     s32 a1;
 

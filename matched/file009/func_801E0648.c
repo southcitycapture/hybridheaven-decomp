@@ -16,10 +16,10 @@ typedef struct { u16 u0, u2, u4, u6, u8; u8 pad[6]; s32 u10, u14, u18; } func_80
 extern func_801E0648_E D_801E2118[];
 extern void *func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
-extern s32 func_80017064(u16);
+extern s32 resFindFile(u16);
 extern void *func_8012C4D0(s32, func_801E0648_S5, s32);
 extern void func_8012C89C(void *, s32, u16, u16);
-extern void func_8012D814();
+extern void func_8012D814(s32, s32, s32, f32, s32);
 
 typedef struct { u8 pad[4]; f32 f4, f8, fC; s16 s10,s12,s14; u8 pad16[2]; f32 f18,f1C,f20; s32 i24; u8 pad28[8]; u32 flags; u8 pad34[0x14]; u8 b48,b49,b4A,b4B,b4C,b4D,b4E,b4F; } func_801E0648_StructInner;
 typedef struct { u8 pad[0x30]; func_801E0648_StructInner *in; } func_801E0648_StructMid;
@@ -28,7 +28,7 @@ typedef struct { u8 pad[0x24]; func_801E0648_StructMid *m; u8 p28[4]; u32 f2C; u
 s32 func_801E0648(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, u8 arg8, u8 arg9) {
     func_801E0648_E *e;
     e = &D_801E2118[arg8];
-    if (func_80017064(e->u0) == -1) return 0;
+    if (resFindFile(e->u0) == -1) return 0;
     {
         func_801E0648_S4 sp3C;
         func_801E0648_StructObj *o;
@@ -67,9 +67,9 @@ s32 func_801E0648(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
             func_8012C89C(o, 0, e->u2, e->u4);
             if (D_801E2118[arg8].u6) {
                 if (arg9 & 1) {
-                    func_8012D814(o, e->u6, e->u8, 0x3F800000, 1);
+                    func_8012D814(o, e->u6, e->u8, 1.0f, 1);
                 } else {
-                    func_8012D814(o, e->u6, e->u8, 0x3F800000, 0);
+                    func_8012D814(o, e->u6, e->u8, 1.0f, 0);
                 }
             }
             o->m->in->i24 = e->u14;

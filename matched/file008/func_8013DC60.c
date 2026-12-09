@@ -1,5 +1,5 @@
 #include "common.h"
-struct func_8013DA10_StructB {
+struct obj052Main_StructB {
     s16 x0;
     s16 x2;
     s16 x4;
@@ -18,15 +18,15 @@ struct func_8013DA10_StructB {
     f32 f50;
     f32 f54;
 };
-struct func_8013DA10_StructC {
+struct obj052Main_StructC {
     u8 pad[0x2C];
-    struct func_8013DA10_StructB *p2C;
+    struct obj052Main_StructB *p2C;
 };
-struct func_8013DA10_StructD {
+struct obj052Main_StructD {
     u8 pad[0x26C];
-    struct func_8013DA10_StructC *p26C;
+    struct obj052Main_StructC *p26C;
 };
-extern struct func_8013DA10_StructD D_801BBBF0;
+extern struct obj052Main_StructD D_801BBBF0;
 extern f32 D_801BEB40;
 extern f32 D_801BEB44;
 extern f32 D_801BEB48;
@@ -70,11 +70,6 @@ struct func_8013DC60_StructWindow {
     u8 pad0[8];
     s32 f8;
 };
-struct func_8013DC60_StructVector {
-    s16 x;
-    s16 y;
-    s16 z;
-};
 struct func_8013DC60_StructPair {
     s16 x;
     s16 y;
@@ -83,7 +78,7 @@ extern s32 func_80126944();
 extern s32 func_8001F718();
 extern s16 func_80108280(void);
 extern void func_80119F9C(s16 *, s16 *);
-extern struct func_8013DC60_StructVector D_8017E170[][10];
+extern Vec3s D_8017E170[][10];
 extern struct func_8013DC60_StructPair D_8017E404[];
 
 #define G(T, off) (*(T *)((u8 *)&D_801BBBF0 + (off)))

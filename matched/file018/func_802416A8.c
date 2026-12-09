@@ -29,9 +29,7 @@ void func_802416A8(struct func_802416A8_Struct0 *arg0, struct func_802416A8_Stru
     u32 temp_v0;
     struct func_802416A8_Struct1 *temp_v0_2;
     f64 temp_f0;
-    u16 one;
 
-    one = 1;
     temp_v0 = arg0->unk92;
     arg0->unk92 = temp_v0 - 1;
     if (temp_v0 != 0) {
@@ -42,7 +40,7 @@ void func_802416A8(struct func_802416A8_Struct0 *arg0, struct func_802416A8_Stru
         temp_v0_2->unk20 = (f32) ((f64) temp_v0_2->unk20 + temp_f0);
         return;
     }
-    D_801BCC24.unk9C->unk92 = one;
+    D_801BCC24.unk9C->unk92 = 1;
     func_800058DC((s32) arg0, (void *) func_8024173C);
     arg0->unk92 = 0;
 }

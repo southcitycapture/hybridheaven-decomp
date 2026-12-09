@@ -37,9 +37,6 @@ typedef struct func_801EBCC4_StructObj {
     func_801EBCC4_StructPos *pos;
 } func_801EBCC4_StructObj;
 
-typedef struct func_801EBCC4_StructVec {
-    f32 x, y, z;
-} func_801EBCC4_StructVec;
 
 typedef struct func_801EBCC4_StructGlobal {
     u8 pad0[0xE0];
@@ -49,7 +46,7 @@ typedef struct func_801EBCC4_StructGlobal {
     u8 pad2[0x380 - 0x35B];
     f32 x, y, z;
     u8 pad3[0xEE4 - 0x38C];
-    func_801EBCC4_StructVec vec;
+    Vec3f vec;
     u16 flags;
     u8 pad4[3];
     u8 state;
@@ -94,7 +91,7 @@ func_801EBCC4_StructArg2 *charData;
 s32 arg3;
 {
     u8 mode;
-    func_801EBCC4_StructVec saved;
+    Vec3f saved;
     f32 y;
     s32 result;
     func_801EBCC4_StructPos *pos;

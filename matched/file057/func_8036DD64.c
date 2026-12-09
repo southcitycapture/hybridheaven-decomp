@@ -52,18 +52,13 @@ typedef struct func_8036DD64_State {
     u32 rest : 19;
 } func_8036DD64_State;
 
-struct func_8036DD64_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
-struct func_8036DD64_Vec func_8036DD64(s32 arg1) {
+Vec3f func_8036DD64(s32 arg1) {
     func_8036DD64_Obj *other;
     func_8036DD64_Info *info;
     func_8036DD64_Info *otherInfo;
     func_8036DD64_State *state;
-    struct func_8036DD64_Vec vec;
+    Vec3f vec;
     f32 f;
     f32 zero;
     f32 dist;

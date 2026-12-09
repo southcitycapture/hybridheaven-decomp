@@ -1,7 +1,7 @@
 #include "common.h"
 typedef struct func_801C2DB8_V { s32 a, b, c, d; } func_801C2DB8_V;
 extern func_801C2DB8_V D_80164F40;
-extern u16 func_80001060();
+extern u16 mainIsHiRes();
 extern void func_800058DC(s32, void *);
 extern s32 func_80006214(void *);
 
@@ -47,7 +47,7 @@ void func_801C0B30(s32 arg0, func_801C0B30_StructOuter **arg1) {
         CMD(0xE3000A01, 0);
         REV(0xE3000C00, 0x80000);
         CMD(0xD9F1FBFF, 0);
-        if (func_80001060()) {
+        if (mainIsHiRes()) {
             CMD(0xED000000, 0x9FC77C);
         } else {
             CMD(0xED000000, 0x4FC3BC);

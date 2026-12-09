@@ -18,12 +18,10 @@ typedef struct func_801E3FF4_Struct_P {
 } func_801E3FF4_Struct_P;
 s32 func_801E3FF4(s32 arg0, s32 arg1) {
     f32 temp_fv1;
-    f64 temp_one;
     u64 temp_ret;
 
-    temp_one = 1.0;
     temp_ret = func_801C0F18(3, 4);
-    temp_fv1 = (f32) ((func_80034C24(temp_ret) / (1e+06)) / temp_one);
+    temp_fv1 = (f32) ((func_80034C24(temp_ret) / (1e+06)) / (13.5 - 12.5));
     ((func_801E3FF4_Struct_P *) D_8038D8D0)->unk10->unk30->unk4 = (f32) (((10.300003f) * temp_fv1) + (-73.9f));
     ((func_801E3FF4_Struct_P *) D_8038D8D0)->unk10->unk30->unkC = (f32) (((f64) temp_fv1 * (10.400006103515636)) + (283.20001220703125));
     if (func_801C0B8C(0xCDFE60) != 0) {

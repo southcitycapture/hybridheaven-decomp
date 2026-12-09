@@ -33,7 +33,7 @@ void func_80247498(func_80247498_Struct *arg0, s32 arg1);
 extern void func_8024770C();
 
 
-void func_80247380(struct func_80247380_Struct *arg0, volatile s32 arg1) {
+void func_80247380(struct func_80247380_Struct *arg0, s32 arg1) {
     s32 value = arg0->unk5C;
 
     if (func_80010550(arg1, value) != 0) {

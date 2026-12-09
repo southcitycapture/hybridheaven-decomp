@@ -27,10 +27,11 @@ struct func_8002C4D0_Struct {
     s32 maxOutSamples;
 };
 
+extern void func_8002C6E8(void *arg0);
 struct func_8002C4D0_StructG *func_8002C4D0(struct func_8002C4D0_StructG *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
     struct func_8002C4D0_StructN *client;
     struct func_8002C4D0_StructV *output;
-    struct func_8002C4D0_Struct *drvr = (struct func_8002C4D0_Struct *)D_800498F0;
+    struct func_8002C4D0_Struct *drvr = (struct func_8002C4D0_Struct *)alGlobals;
     s16 tmp = 0;
     struct func_8002C4D0_StructG *cmdlEnd = cmdList;
     struct func_8002C4D0_StructG *cmdPtr;

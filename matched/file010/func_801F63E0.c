@@ -27,7 +27,7 @@ void func_801F63E0(struct func_801F6008_Struct *arg0, s32 arg1) {
     if (func_801F55EC((void *)arg0)) {
         if (D_8012CE9C(arg1, (s32)sp2C, D_8021AFF8, 10) == 0) {
             v = (func_801F63E0_Struct2 *)D_801BBCD0->unk2C;
-            func_801F474C(arg0, *(s16 *)((u8 *)arg0 + 0x90), v->unk4, v->unkC);
+            func_801F474C(arg0, arg0->unk90, v->unk4, v->unkC);
             func_80010550(arg1, sp2C);
         }
     }

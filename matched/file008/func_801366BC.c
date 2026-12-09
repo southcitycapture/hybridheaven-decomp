@@ -15,7 +15,7 @@ typedef struct func_801366BC_Struct {
 } func_801366BC_Struct;
 
 void func_801366BC(func_801366BC_Struct *arg0, s32 arg1) {
-    if (func_80135E60(arg0, (f32) ((arg0->unk38->unk10 >> 16) & 0xFF), 1, 0x41000000) == 0) {
+    if (func_80135E60(arg0, (f32) ((arg0->unk38->unk10 >> 16) & 0xFF), 1, 8.0f) == 0) {
         func_800058DC(arg0, &func_80136978);
         return;
     }

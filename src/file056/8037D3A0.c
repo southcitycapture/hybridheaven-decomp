@@ -249,12 +249,16 @@ s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2) {
 
 extern u8 D_80388C00[];
 
-s32 func_8037DCC8(void *arg0, s16 arg1, s16 arg2) {
+typedef struct func_8037DCC8_Arg0 {
+    u8 pad0[0x97];
+    s8 unk97;
+} func_8037DCC8_Arg0;
+s32 func_8037DCC8(func_8037DCC8_Arg0 *arg0, s16 arg1, s16 arg2) {
     u8 sp3F;
     u8 sp3E;
 
     sp3E = func_80006214();
-    func_80146208((s32) arg0, &sp3F, 0x66, arg1, arg2, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[*((s8 *) arg0 + 0x97)]);
+    func_80146208((s32) arg0, &sp3F, 0x66, arg1, arg2, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[arg0->unk97]);
     func_80145348((s32) arg0, 1, 0);
     return D_8008DA88[sp3E];
 }
@@ -725,7 +729,6 @@ void func_8037EF2C(void *arg) {
     u8 s0 = 2;
     s32 s1 = 0;
     u8 s4 = 0;
-    s32 k = 0x14;
     s32 s5, s6, v;
     s16 y;
     s32 *p;
@@ -735,7 +738,7 @@ void func_8037EF2C(void *arg) {
         s6 = 0x6E;
         if (s1 == arg0->unk96) v = 0xFF; else v = 0x6E;
         p = D_80388C18[s4];
-        y = s1 * k + 0x46;
+        y = s1 * 0x14 + 0x46;
         func_8001B204(s0++ & 0xFF, 0x37, y, D_80389A0C, v, 0, p[0]);
         if (s1 == arg0->unk96) {
             v = D_8038A950[s4];

@@ -1,6 +1,6 @@
 #include "common.h"
 extern void func_800058DC(void *, s32);
-extern void func_80136F30();
+extern void obj160Main();
 typedef struct func_80137180_StructInner {
     u8 pad0[0x10];
     u32 unk10;
@@ -47,6 +47,6 @@ void func_801371E0(func_801371E0_Struct0 *arg0, void *arg1) {
     }
     if (arg0->unk90--) {
     } else {
-        func_800058DC(arg0, func_80136F30);
+        func_800058DC(arg0, obj160Main);
     }
 }

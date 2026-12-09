@@ -15,7 +15,6 @@ extern func_801DB6B8_StructA D_801BC3D8;
 s32 func_801DB6B8(s32 arg0, s32 arg1, u8 arg2) {
     func_801DB6B8_StructA *var_v0;
     s32 var_a3;
-    f64 var_dbl;
     f32 var_fv0;
 
     if (arg0 == D_801BBCCC) {
@@ -23,12 +22,7 @@ s32 func_801DB6B8(s32 arg0, s32 arg1, u8 arg2) {
     } else {
         var_v0 = &D_801BC3D8;
     }
-    if (arg2) {
-        var_fv0 = (f32) (f64) var_v0->unk10;
-    } else {
-        var_dbl = 1.0;
-        var_fv0 = (f32) var_dbl;
-    }
+    var_fv0 = arg2 ? var_v0->unk10 : 1.0;
     if (((u32) (var_v0->unk30 << 9) >> 0x1E) == 3) {
         var_a3 = 1;
     } else {

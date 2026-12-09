@@ -14,7 +14,7 @@ extern u16 func_80010550(u32 **, void *);
 extern s32 func_800178E8(void);
 void func_8024AC24(arg0, arg1)
 func_8024AC24_Struct *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {

@@ -1,15 +1,14 @@
 #include "common.h"
 #include "common.h"
-f32 func_80130874(s32, f32 *);
+f32 mathSinCos(s32, f32 *);
 extern f32 func_8002FC20(f32);
 extern void func_801315A8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_8013173C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_801318D8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
 extern void func_80131B24(void *, void *, void *, u16, s32, s32);
 typedef struct { u16 a, b, c, w; } func_801311F8_StructA;
-typedef struct { f32 x, y, z; } func_801311F8_StructB;
 
-void func_801311F8(func_801311F8_StructA *arg0, func_801311F8_StructB *arg1, u16 arg2, u16 arg3, u16 arg4) {
+void func_801311F8(func_801311F8_StructA *arg0, Vec3f *arg1, u16 arg2, u16 arg3, u16 arg4) {
     f32 fs2;
     f32 spC0, spBC, spB8;
     f32 fs1;
@@ -30,9 +29,9 @@ void func_801311F8(func_801311F8_StructA *arg0, func_801311F8_StructB *arg1, u16
     old.b = arg0->b;
     old.c = arg0->c;
     arg0->a = 0x200;
-    spBC = func_80130874(arg2, &spB8);
-    fs1 = func_80130874(arg3, &spB0);
-    spAC = func_80130874(arg4, &spA8);
+    spBC = mathSinCos(arg2, &spB8);
+    fs1 = mathSinCos(arg3, &spB0);
+    spAC = mathSinCos(arg4, &spA8);
     if (fs2 < 0.0f) {
         fv1 = -fs2;
     } else {

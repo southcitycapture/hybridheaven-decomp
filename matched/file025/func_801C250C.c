@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_8001F540(s32);
+extern s32 heapFree(s32);
 extern s32 func_801C288C(s32);
 
 typedef struct func_801C250C_Struct {
@@ -14,12 +14,12 @@ typedef struct func_801C250C_Struct {
 s32 func_801C250C(func_801C250C_Struct *arg0) {
     if (arg0->unkC != 0) {
         func_801C288C(arg0->unk0);
-        func_8001F540(arg0->unkC);
+        heapFree(arg0->unkC);
         arg0->unkC = 0;
     }
     if (arg0->unk10 != 0) {
         func_801C288C(arg0->unk4);
-        func_8001F540(arg0->unk10);
+        heapFree(arg0->unk10);
         arg0->unk10 = 0;
     }
     return 1;

@@ -1,6 +1,6 @@
 #include "context.h"
-extern void func_80002A04();
+extern void contPakRumbleInitAll();
 
-void func_801C276C(s32 arg0, struct func_80002A04_Struct *arg1) {
-    func_80002A04(arg0, arg1);
+void func_801C276C(s32 arg0, struct contPakRumbleInitAll_Struct *arg1) {
+    contPakRumbleInitAll(arg0, arg1);
 }

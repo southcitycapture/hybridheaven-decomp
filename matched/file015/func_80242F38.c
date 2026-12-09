@@ -28,7 +28,7 @@ extern func_80242F38_StructGlobal D_802520F8;
 extern u8 D_80252320[];
 extern void func_80242FE8();
 
-void func_80242F38(func_80242F38_StructArg *arg0, void ** volatile arg1) {
+void func_80242F38(func_80242F38_StructArg *arg0, void ** arg1) {
     s32 temp;
 
     temp = arg0->unk5C;

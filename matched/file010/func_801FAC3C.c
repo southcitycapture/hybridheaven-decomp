@@ -32,7 +32,7 @@ struct func_801FADFC_Struct;
 void func_801FADFC(struct func_801FADFC_Struct *arg0, s32 arg1);
 
 void func_801FAC3C(struct func_801FAC3C_A *arg0, struct func_801FAC3C_A **arg1) {
-    struct func_801FA6FC_Local sp20;
+    struct obj120Init_Local sp20;
 
     sp20 = D_80164F40;
     if (func_80126B14(arg0, func_80126EAC, arg0->unk72, 0x227) != 0) {

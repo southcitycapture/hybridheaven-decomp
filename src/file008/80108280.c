@@ -1154,12 +1154,9 @@ struct func_8010A6A0_StructNode {
     u8 pad[8];
     s16 min[3], max[3];
 };
-struct func_8010A6A0_StructVec {
-    f32 x, y, z;
-};
 struct func_8010A6A0_StructArg {
     struct func_8010A6A0_StructNode *node;
-    struct func_8010A6A0_StructVec a, b;
+    Vec3f a, b;
 };
 
 #define LOOP(n, mn, mx, A, B, Dn, Dp, mnp, mxp, Ap, Dq, mnq, mxq, Aq, COND) \
@@ -1230,7 +1227,7 @@ f32 func_8010A6A0(struct func_8010A6A0_StructArg *arg0) {
 #undef BY
 #undef BZ
 
-#define func_8010B73C func_8010B73C__func_8010ACF8
+#define colRayCast colRayCast__func_8010ACF8
 #define func_80108718 func_80108718_ctx38
 #define func_80108814 func_80108814_ctx48
 
@@ -1250,12 +1247,12 @@ typedef struct func_8010ACF8_StructArg {
     u8 pad1C[4];
     f32 distance;
 } func_8010ACF8_StructArg;
-extern s32 func_8010B73C();
+extern s32 colRayCast();
 
-#undef func_8010B73C
+#undef colRayCast
 #define func_8010ACF8_StructArg func_8010ACF8_StructArg__func_8010ACF8_1562c122
 #define func_8010ACF8_StructNode func_8010ACF8_StructNode__func_8010ACF8_1562c122
-#define func_8010B73C func_8010B73C__func_8010ACF8_1562c122
+#define colRayCast colRayCast__func_8010ACF8_1562c122
 
 
 typedef struct func_8010ACF8_StructNode {
@@ -1274,7 +1271,7 @@ typedef struct func_8010ACF8_StructArg {
     u8 pad1C[4];
     f32 distance;
 } func_8010ACF8_StructArg;
-extern s32 func_8010B73C();
+extern s32 colRayCast();
 
 s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
 {
@@ -1328,7 +1325,7 @@ s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
                     maxY >= node->min[1] && node->max[1] >= minY &&
                     maxZ >= node->min[2] && node->max[2] >= minZ) {
                     arg0->node = start + node->next;
-                    if (func_8010B73C(arg0)) {
+                    if (colRayCast(arg0)) {
                         result = 1;
                     }
                 }
@@ -1336,7 +1333,7 @@ s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
             } while (node->type != 0xFF);
         }
     } else {
-        if (func_8010B73C(arg0)) {
+        if (colRayCast(arg0)) {
             result = 1;
         }
     }
@@ -1344,11 +1341,11 @@ s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
 }
 #undef func_8010ACF8_StructArg
 #undef func_8010ACF8_StructNode
-#undef func_8010B73C
-#define func_8010B73C func_8010B73C__func_8010ACF8
+#undef colRayCast
+#define colRayCast colRayCast__func_8010ACF8
 #undef func_80108718
 #undef func_80108814
-#undef func_8010B73C
+#undef colRayCast
 
 
 typedef struct {
@@ -1576,17 +1573,17 @@ typedef struct {
     u8 type;
     u8 pad1;
     s16 v[9];
-} func_8010B73C_Node;
+} colRayCast_Node;
 
-typedef struct func_8010B73C_StructArg {
-    func_8010B73C_Node *node;
+typedef struct colRayCast_StructArg {
+    colRayCast_Node *node;
     f32 x, y, z;
     f32 ex, ey, ez;
     u8 type;
     u8 pad[3];
     f32 distance;
     f32 nx, ny, nz, d;
-} func_8010B73C_StructArg;
+} colRayCast_StructArg;
 
 #define x0 p[0]
 #define y0 p[1]
@@ -1619,7 +1616,7 @@ typedef struct func_8010B73C_StructArg {
 #define e2y (y2 - y0)
 #define e2z (z2 - z0)
 
-s32 func_8010B73C(func_8010B73C_StructArg *arg0) {
+s32 colRayCast(colRayCast_StructArg *arg0) {
     s32 offset;
     s32 result;
     f32 nx;
@@ -1919,16 +1916,11 @@ typedef struct {
     s16 v[9];
 } func_8010C21C_Node;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_8010C21C_Vec;
 
 typedef struct {
     func_8010C21C_Node *node;
-    func_8010C21C_Vec a;
-    func_8010C21C_Vec b;
+    Vec3f a;
+    Vec3f b;
 } func_8010C21C_Arg;
 
 s32 func_8010C21C(func_8010C21C_Arg *arg0) {
@@ -2189,16 +2181,11 @@ typedef struct {
     s16 v[9];
 } func_8010CC68_Node;
 
-typedef struct {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_8010CC68_Vec;
 
 typedef struct {
     func_8010CC68_Node *node;
-    func_8010CC68_Vec a;
-    func_8010CC68_Vec b;
+    Vec3f a;
+    Vec3f b;
 } func_8010CC68_Arg;
 
 s32 func_8010CC68(func_8010CC68_Arg *arg0) {

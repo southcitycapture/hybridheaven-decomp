@@ -1,7 +1,7 @@
 #include "context.h"
 extern s32 func_801CC470(s32, s32, u16, u16, f32);
 extern u8 *D_801DAB14;
-extern void func_801C53E0(f32, f32, s32);
+extern void func_801C53E0(f32, f32, f32);
 
 typedef struct func_801E33A4_Z {
     u8 pad0[4];
@@ -33,10 +33,10 @@ s32 func_801E33A4(s32 arg0, s32 arg1) {
         ((func_801E33A4_W *)D_801DAB14)->unk8->unk24->unk2C->unk8 = 0.0f;
         ((func_801E33A4_W *)D_801DAB14)->unk8->unk24->unk2C->unkC = (-42.7f);
         func_801CC470(0, 0x03480031, 0, 1, 1.0f);
-        func_8038BD50((29.9f), (-6.2f), (s32)0xC1680000);
-        D_8038BD88(-4.5f, (15.7f), (s32)0xC2520000);
+        func_8038BD50((29.9f), (-6.2f), -14.5f);
+        D_8038BD88(-4.5f, (15.7f), -52.5f);
         z = ((func_801E33A4_W *)D_801DAB14)->unk8->unk24->unk2C;
-        func_801C53E0(z->unk4 + (2.7f), z->unkC, (s32)0x3F4CCCCD);
+        func_801C53E0(z->unk4 + (2.7f), z->unkC, 0.8f);
         func_8038BED4();
         return 0x38;
     }

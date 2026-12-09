@@ -30,11 +30,11 @@ def lib_base(seg, funcs):
     ren = []
     for f in funcs:
         n = os.path.basename(f)[:-2]
-        if not n.startswith("func_"): continue
+        if not n.startswith("func_") and n not in symnames.FUNC_NAMES: continue
         # assembled from .s source (queue/not_c.tsv): left under its library name, so objdiff pairs no
         # C function with it and it stays out of the C measure (it is reported on the "original assembly" line)
         if (seg.split("/")[0], n) in NOT_C: continue
-        off = int(n[5:], 16) - start
+        off = symnames.address(n) - start
         if off in names and names[off] != n: ren += ["--redefine-sym", "%s=%s" % (names[off], n)]
         elif off not in names:
             # IDO omits static functions from .symtab (e.g. sptask's
@@ -45,6 +45,8 @@ def lib_base(seg, funcs):
     return out
 
 import not_c
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 NOT_C = not_c.keys()
 units = []
 sources = {}
@@ -73,7 +75,7 @@ for seg in source_units(yaml.safe_load(open("hybridheaven.yaml"))):
         unit["metadata"] = {"progress_categories": ["main"]}; units.append(unit); continue
     text = sources[seg]
     c_only = c_only_source(text)
-    if re.search(r"^\w[\w\s\*]*\bfunc_[0-9A-F]{8}\s*\([^;]*$", c_only, re.M):     # at least one C function body
+    if re.search((r"^\w[\w\s\*]*\b" + FUNC + r"\s*\([^;]*$"), c_only, re.M):     # at least one C function body
         base_c, base_o = "%s/base/%s.c" % (OUT, seg), "%s/base/%s.o" % (OUT, seg)
         open(base_c, "w").write(c_only)
         result = subprocess.run(CC + ["-o", base_o, base_c], capture_output=True, text=True)

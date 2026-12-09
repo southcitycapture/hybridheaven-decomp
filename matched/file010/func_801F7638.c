@@ -2,9 +2,11 @@
 extern void (*D_80216D10[])(void *, s32);
 extern s32 D_8013A334(f32 *, s32, void *, s32);
 struct func_801F3FFC_Node {
-    u8 pad0[8];
+    u8 pad0[0x4];
+    f32 unk4;
     f32 unk8;
-    u8 pad1[0x20];
+    f32 unkC;
+    u8 pad10[0x1C];
     struct func_801F3FFC_Node *unk2C;
 };
 extern struct func_801F3FFC_Node *D_801BBCD0;
@@ -14,7 +16,7 @@ extern s32 func_80005670();
 void func_800058DC(void *, s32);                    /* extern */
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
-extern void func_80147734(f32 *, f32 *, f32 *);
+extern void plVecAdd(f32 *, f32 *, f32 *);
 extern void func_80147AA8(s32, s32, s32, s32);
 extern void func_80147AF0(s32, s32, s32, s32);
 typedef struct func_801F4620_Struct {
@@ -83,7 +85,7 @@ void func_801F7638(func_801F7638_StructObj *arg0, s32 arg1) {
         func_801F4620(&vec3, vec2.unk0, vec2.unk4, vec2.unk8,
                       arg0->mid->pos->x.f, y, arg0->mid->pos->z);
         func_80130AA0(0, 0x5B, 0, &vec3.unk0, &vec3.unk4, &vec3.unk8);
-        func_80147734(&vec2.unk0, &vec3.unk0, &vec3.unk0);
+        plVecAdd(&vec2.unk0, &vec3.unk0, &vec3.unk0);
         func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x6CF,
                       arg0, 0, 1, 3.0f, vec2.unk0, vec2.unk4, vec2.unk8, 3.0f,
                       vec3.unk0, vec3.unk4 - 2.0f, vec3.unk8, 0.0f, 35.0f, -1, -1);

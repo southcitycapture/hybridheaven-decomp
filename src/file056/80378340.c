@@ -504,7 +504,7 @@ typedef struct func_803794DC_StructA {
     u8 pad0[0x30];
     func_803794DC_StructB *unk30;
 } func_803794DC_StructA;
-extern func_803794DC_StructA *func_801494A4(s32, u8, s32, s32, f32, s32);
+extern func_803794DC_StructA *func_801494A4(s32, u8, f32, f32, f32, s32);
 extern void func_80149580(s32, void *, u8);
 extern s32 func_8014B4A0(u16, void *);
 typedef struct func_803787F0_S1 {
@@ -580,7 +580,7 @@ void func_8037890C(s32 arg0, s32 arg1) {
     container_mode = func_8014C068(*(u16 *)(D_801BBE22 + 0x12));
     if (container_mode != 0) {
         if ((sp67 & 0xFF) != 0) {
-            icon = (s32)func_801494A4(arg0, sp67, 0x43610000, 0x42A00000, 0.0f, 1);
+            icon = (s32)func_801494A4(arg0, sp67, 225.0f, 80.0f, 0.0f, 1);
             D_8038A900 = icon;
             func_8014B4A0(*(u16 *)(D_801BBE22 + 0x12), sp34);
             elevation_mode = func_8014C1F0(*(u16 *)(D_801BBE22 + 0x12));
@@ -1300,7 +1300,7 @@ typedef struct func_803794DC_StructG {
     s32 unk2C;
 } func_803794DC_StructG;
 
-extern func_803794DC_StructA *func_801494A4(s32, u8, s32, s32, f32, s32);
+extern func_803794DC_StructA *func_801494A4(s32, u8, f32, f32, f32, s32);
 extern void func_80149580(s32, void *, u8);
 extern s32 func_8013D5F4(u8);
 extern void func_80130E34(s32, s32, s32, s32, f32 *, f32 *);
@@ -1322,7 +1322,7 @@ void func_803794DC(s32 arg0, s32 arg1) {
         func_80116E80(0x10);
         D_803889B4 = 0;
         sp3F = *(u16 *)&D_8038A918 & 0xFF;
-        D_8038A910 = func_801494A4(arg0, sp3F, 0x43610000, 0x42A00000, 0.0f, 1);
+        D_8038A910 = func_801494A4(arg0, sp3F, 225.0f, 80.0f, 0.0f, 1);
         func_80130E34(D_801BBCD8->unk2C, *(s32 *)&D_8038A918.unk4, *(s32 *)&D_8038A918.unk8, *(s32 *)&D_8038A918.unkC, &sp44, &sp40);
         if (sp44 < 0.0f) {
             sp44 = 0.0f;

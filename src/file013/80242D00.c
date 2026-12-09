@@ -102,14 +102,14 @@ void func_80242D7C(void) {
 #undef func_80242D7C_StructC
 
 
-typedef struct func_80242DB4_Struct {
+typedef struct obj034Main_Struct {
     u8 pad0[0xA8];
     s16 unkA8;
-} func_80242DB4_Struct;
+} obj034Main_Struct;
 
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 
-void func_80242DB4(void *arg0, s32 arg1) {
+void obj034Main(void *arg0, s32 arg1) {
     if (func_80133A24(8) != 0) {
         func_80005700(arg0);
         return;
@@ -117,7 +117,7 @@ void func_80242DB4(void *arg0, s32 arg1) {
     if (func_80126CC0(arg0, func_80127014) != 0) {
         func_80126968();
         func_80020718(7);
-        ((func_80242DB4_Struct *) arg0)->unkA8 = 0x1E;
+        ((obj034Main_Struct *) arg0)->unkA8 = 0x1E;
         func_8013B570(arg0, 0x58, 2, 4, func_80242E44);
     }
 }

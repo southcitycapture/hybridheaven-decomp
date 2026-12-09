@@ -25,8 +25,7 @@ s32 func_801E6064(s32 arg0, s32 arg1) {
         return 5;
     }
     {
-        f32 scale = 64.0f;
-        f32 q = func_801C1134(3, 6) / scale;
+        f32 q = func_801C1134(3, 6) / (f32)0x40;
         ((func_801E6064_StructP *)D_8038D8D0)->unk24->unk30->unkC = (43.5f - D_801EA5F8) * q + D_801EA5F8;
     }
     func_801E5C00();

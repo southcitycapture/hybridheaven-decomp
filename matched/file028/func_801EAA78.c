@@ -1,7 +1,7 @@
 #include "context.h"
 struct func_801E1ED0_Struct *func_801BF6B0(s32);
 s32 func_801C1B1C(void);
-void func_801CF514(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+void func_801CF514(s32 arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5);
 
 /* context.h cannot be included: its lines 149 and 152 declare func_801CF514 as both
    s32 and void, so every compile of it fails. Declare only what this function uses. */

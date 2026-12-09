@@ -14,11 +14,6 @@ extern u8 D_801BC3D8[];
 extern s32 D_8038CC10;
 
 
-typedef struct func_80372A48_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80372A48_StructVec;
 
 typedef struct func_80372A48_StructArg {
     u8 pad[0x5C];
@@ -82,8 +77,8 @@ void *func_80372A48(func_80372A48_StructArg *arg0, void **arg1) {
     f32 sp58;
     f32 sp54;
     f32 sp50;
-    func_80372A48_StructVec sp44;
-    func_80372A48_StructVec sp38;
+    Vec3f sp44;
+    Vec3f sp38;
     f32 sp34;
     f32 sp30;
     f32 sp2C;

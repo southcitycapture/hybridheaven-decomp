@@ -27,12 +27,10 @@ struct func_801EE874_T {
 
 s32 func_801EE874(s32 arg0, s32 arg1)
 {
-  char new_var;
   if (func_801C0B8C(0x05175ADA) != 0)
   {
     u8 **pp;
-    new_var = 0x24;
-    pp = (u8 **) (((u8 *) (&func_801DAAF0)) + new_var);
+    pp = (u8 **)&D_801DAB14;
     ((struct func_801EE874_S4 *) ((struct func_801EE874_S *) (*pp))->unk8->unk8->unk8->unk8)->unk24->unk2C->unk4 = -197.0f;
     ((struct func_801EE874_S4 *) ((struct func_801EE874_S *) (*pp))->unk8->unk8->unk8->unk8)->unk24->unk2C->unk8 = 0.0f;
     ((struct func_801EE874_S4 *) ((struct func_801EE874_S *) (*pp))->unk8->unk8->unk8->unk8)->unk24->unk2C->unkC = (-5.5999999f);

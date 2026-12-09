@@ -15,7 +15,7 @@ typedef struct func_801E397C_Struct_A {
 } func_801E397C_Struct_A;
 extern struct func_801E397C_Struct_A *D_8038D8D0;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32, s32, s32);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern void func_801C0EB0(s32, s32);
 extern u64 func_801C0F18(s32, s32);
 extern f32 D_801E95F8[];
@@ -30,7 +30,7 @@ s32 func_801E41E4(s32 arg0, s32 arg1) {
     f64 divisor = 1.0;
     f64 current;
 
-    if (func_801C0DE4(3, 5, 0x3F800000) != 0) {
+    if (func_801C0DE4(3, 5, 1.0f) != 0) {
         func_801C0EB0(3, 5);
         return 6;
     }

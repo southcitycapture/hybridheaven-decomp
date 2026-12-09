@@ -15,7 +15,7 @@ void func_8024B444(struct func_8024B444_Struct *arg0, struct func_8024B444_Arg1 
     s32 var_s0;
 
     func_8024CCC4();
-    func_801C4058(arg0, 0xBE99999A, 0.0f, -0x22);
+    func_801C4058(arg0, -0.3f, 0.0f, -0x22);
     if (arg0->unk3C++ >= 0x5A) {
         func_80133980(0x132);
         arg0->unk3C = 0;

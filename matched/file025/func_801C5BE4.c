@@ -4,8 +4,8 @@ void func_801C61C4(s32 arg0, void **arg1);
 
 
 extern void func_800058DC();
-extern s32 func_80001060();
-extern void *func_8001F290(s32);
+extern s32 mainIsHiRes();
+extern void *heapMalloc(s32);
 
 typedef struct func_801C5BE4_Gfx {
     u32 w0;
@@ -23,17 +23,17 @@ void func_801C5BE4(s32 arg0, s32 arg1) {
     s32 i;
 #define img imgs[1]
 
-    if (func_80001060() != 0) {
-        D_801DA50C = (s32)(D_801DA510 = func_8001F290(0x3360));
+    if (mainIsHiRes() != 0) {
+        D_801DA50C = (s32)(D_801DA510 = heapMalloc(0x3360));
     } else {
-        D_801DA50C = (s32)(D_801DA510 = func_8001F290(0xCD8));
+        D_801DA50C = (s32)(D_801DA510 = heapMalloc(0xCD8));
     }
     G(0xE7000000, 0);
     G(0xE3000A01, 0);
     G(0xE3000C00, 0x80000);
     G(0xD9D0F9FA, 0);
     G(0xD9FFFFFF, 0x220004);
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         G(0xED000000, 0x9FC77C);
     } else {
         G(0xED000000, 0x4FC3BC);
@@ -47,7 +47,7 @@ void func_801C5BE4(s32 arg0, s32 arg1) {
     G(0xE3001201, 0x2000);
     G(0xE3001001, 0);
     G(0xE3000C00, 0);
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         for (i = 0, img = D_80400000; i < 153; i++) {
             G(0xFD100000, (u32)(img + (i * 3) * 1280 + 0x200000));
             G(0xF5100000, 0x070982A0);

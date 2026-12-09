@@ -1,5 +1,5 @@
 #include "common.h"
-struct func_80005CDC_Struct {
+struct sdataAlloc_Struct {
     u8 pad0[0xB6];
     u16 unkB6;
     u8 padB8[0x4];
@@ -7,8 +7,8 @@ struct func_80005CDC_Struct {
     u8 padC0[0x4];
     u8 *unkC4;
 };
-extern struct func_80005CDC_Struct D_800892B0;
-extern s32 func_800059B0(void *, s32);
+extern struct sdataAlloc_Struct D_800892B0;
+extern s32 gobjAlloc(void *, s32);
 extern void func_80005B98();
 typedef struct func_80005670_StructNode {
     struct func_80005670_StructNode *unk0;
@@ -27,7 +27,7 @@ func_80005670_StructNode *func_80005670(func_80005670_StructNode *arg0, s32 *arg
     func_80005670_StructNode *temp_v0;
 
     if (arg0->unk8 != NULL) {
-        var_a0 = (func_80005670_StructNode *)func_800059B0(arg0->unk8, arg1[1]);
+        var_a0 = (func_80005670_StructNode *)gobjAlloc(arg0->unk8, arg1[1]);
     } else {
         temp_v0 = ((func_80005670_StructPool *)&D_800892B0)->unkAC;
         if (temp_v0 != NULL) {

@@ -120,11 +120,22 @@ typedef struct func_8037BE10_StructObj {
     func_8037BE10_StructInput *input;
 } func_8037BE10_StructObj;
 typedef struct func_8037BE10_StructGlob {
-    u8 pad[0xE0]; func_8037D1DC_E0 *obj;
-    u8 padE4[0x230-0xE4]; u8 flag; u8 pad231; s16 angle;
-    u8 pad234[0x35A-0x234]; u8 type;
-    u8 pad35B[0xEE4-0x35B]; f32 x,y,z; u16 flags;
-    u8 padEF2[3]; u8 mode; u8 padEF6[2]; s32 active; s32 state;
+    u8 pad[0xE0];
+    func_8037D1DC_E0 *obj;
+    u8 padE4[0x230-0xE4];
+    u8 flag;
+    u8 pad231;
+    s16 angle;
+    u8 pad234[0x35A-0x234];
+    u8 type;
+    u8 pad35B[0xEE4-0x35B];
+    f32 x,y,z;
+    u16 flags;
+    u8 padEF2[3];
+    u8 mode;
+    u8 padEF6[2];
+    s32 active;
+    s32 state;
 } func_8037BE10_StructGlob;
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8001EAD0(s16);
@@ -207,11 +218,22 @@ typedef struct func_8037BE10_StructObj {
     func_8037BE10_StructInput *input;
 } func_8037BE10_StructObj;
 typedef struct func_8037BE10_StructGlob {
-    u8 pad[0xE0]; func_8037D1DC_E0 *obj;
-    u8 padE4[0x230-0xE4]; u8 flag; u8 pad231; s16 angle;
-    u8 pad234[0x35A-0x234]; u8 type;
-    u8 pad35B[0xEE4-0x35B]; f32 x,y,z; u16 flags;
-    u8 padEF2[3]; u8 mode; u8 padEF6[2]; s32 active; s32 state;
+    u8 pad[0xE0];
+    func_8037D1DC_E0 *obj;
+    u8 padE4[0x230-0xE4];
+    u8 flag;
+    u8 pad231;
+    s16 angle;
+    u8 pad234[0x35A-0x234];
+    u8 type;
+    u8 pad35B[0xEE4-0x35B];
+    f32 x,y,z;
+    u16 flags;
+    u8 padEF2[3];
+    u8 mode;
+    u8 padEF6[2];
+    s32 active;
+    s32 state;
 } func_8037BE10_StructGlob;
 extern func_8037BE10_StructGlob D_801BBBF0;
 
@@ -559,11 +581,22 @@ typedef struct {
     func_8037D1DC_E0S *unk2C;
 } func_8037D1DC_E0;
 typedef struct func_8037BE10_StructGlob {
-    u8 pad[0xE0]; func_8037D1DC_E0 *obj;
-    u8 padE4[0x230-0xE4]; u8 flag; u8 pad231; s16 angle;
-    u8 pad234[0x35A-0x234]; u8 type;
-    u8 pad35B[0xEE4-0x35B]; f32 x,y,z; u16 flags;
-    u8 padEF2[3]; u8 mode; u8 padEF6[2]; s32 active; s32 state;
+    u8 pad[0xE0];
+    func_8037D1DC_E0 *obj;
+    u8 padE4[0x230-0xE4];
+    u8 flag;
+    u8 pad231;
+    s16 angle;
+    u8 pad234[0x35A-0x234];
+    u8 type;
+    u8 pad35B[0xEE4-0x35B];
+    f32 x,y,z;
+    u16 flags;
+    u8 padEF2[3];
+    u8 mode;
+    u8 padEF6[2];
+    s32 active;
+    s32 state;
 } func_8037BE10_StructGlob;
 extern func_8037BE10_StructGlob D_801BBBF0;
 typedef struct {
@@ -639,7 +672,11 @@ typedef struct func_8037C8F8_StructSub {
 extern func_8037D1DC_Arg D_80388BAC;
 extern func_8037D1DC_Arg D_80388BB8;
 
-void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
+typedef struct func_8037C8F8_Arg2 {
+    u8 pad0[0x1C];
+    func_8037C8F8_StructSub unk1C;
+} func_8037C8F8_Arg2;
+void func_8037C8F8(void *arg0, s32 arg1, func_8037C8F8_Arg2 *arg2, s32 arg3)
 {
     f32 dist;
     f32 savedZ, savedY, savedX;
@@ -649,7 +686,7 @@ void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
     s16 des, diff, angle;
     func_8037C8F8_StructSub *sub;
 
-    sub = (func_8037C8F8_StructSub *)((u8 *)arg2 + 0x1C);
+    sub = &arg2->unk1C;
     savedX = POS->unk4;
     savedY = POS->unk8;
     savedZ = POS->unkC;
@@ -813,14 +850,14 @@ void func_8037C8F8(void *arg0, s32 arg1, void *arg2, s32 arg3)
 #undef D_80216B90
 #undef func_80011140
 
-#define func_801BF1A0 func_801BF1A0__func_8037CFE8
-#define func_8037D1DC_Arg func_8037D1DC_Arg__func_8037CFE8
-#define func_8037D1DC_DC func_8037D1DC_DC__func_8037CFE8
-#define func_8037D1DC_E0 func_8037D1DC_E0__func_8037CFE8
-#define func_8037D1DC_E0S func_8037D1DC_E0S__func_8037CFE8
-#define func_8037D1DC_E8 func_8037D1DC_E8__func_8037CFE8
-#define func_8037D1DC_E8S func_8037D1DC_E8S__func_8037CFE8
-#define func_8037D1DC_Glob func_8037D1DC_Glob__func_8037CFE8
+#define func_801BF1A0 func_801BF1A0__obj068Main
+#define func_8037D1DC_Arg func_8037D1DC_Arg__obj068Main
+#define func_8037D1DC_DC func_8037D1DC_DC__obj068Main
+#define func_8037D1DC_E0 func_8037D1DC_E0__obj068Main
+#define func_8037D1DC_E0S func_8037D1DC_E0S__obj068Main
+#define func_8037D1DC_E8 func_8037D1DC_E8__obj068Main
+#define func_8037D1DC_E8S func_8037D1DC_E8S__obj068Main
+#define func_8037D1DC_Glob func_8037D1DC_Glob__obj068Main
 typedef struct {
     u8 pad0[0x40];
     f32 unk40;
@@ -867,19 +904,19 @@ typedef struct {
 } func_8037D1DC_S1;
 
 
-typedef struct func_8037CFE8_StructB { u8 pad[0x24]; s32 f24; u8 pad2[0x34]; func_8037D1DC_S1 *f5C; } func_8037CFE8_StructB;
+typedef struct obj068Main_StructB { u8 pad[0x24]; s32 f24; u8 pad2[0x34]; func_8037D1DC_S1 *f5C; } obj068Main_StructB;
 
 extern void func_801BF1A0(s32, void *);
 extern void func_80005700(s32);
 
-void func_8037CFE8(s32 arg0, s32 arg1) {
+void obj068Main(s32 arg0, s32 arg1) {
     f32 pos[4];
     func_8037D1DC_E0S *p;
     func_8037D1DC_S1 *q;
     f32 dx, dy, dz;
 
-    if (D_801BBBF0.unkDC != NULL && ((func_8037CFE8_StructB *)D_801BBBF0.unkDC)->f24 != 0 && D_801BBBF0.padEC[9] != 0) {
-        q = ((func_8037CFE8_StructB *)D_801BBBF0.unkDC)->f5C;
+    if (D_801BBBF0.unkDC != NULL && ((obj068Main_StructB *)D_801BBBF0.unkDC)->f24 != 0 && D_801BBBF0.padEC[9] != 0) {
+        q = ((obj068Main_StructB *)D_801BBBF0.unkDC)->f5C;
         if (q->unk1C.unk0 == 0x1680015 || *(u32 *)&q->unk1C == 0x1680017) {
             pos[0] = 37.0f;
             pos[1] = 0.200000003f;

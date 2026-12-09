@@ -7,7 +7,7 @@ struct func_8014AB48_Struct {
     u8 unk1035;
 };
 
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern void func_80005700(s32);
 extern void func_8001F6FC(void);
 extern void func_80020744();
@@ -23,7 +23,7 @@ void func_8014AB48(s32 arg0, s32 arg1) {
     dev->unk1035 = 0;
     dev->unkEF0 &= 0xFFEF;
     if (func_80126944() == 0) {
-        func_800023A8(0);
+        joyResetRepeat(0);
     }
     D_801BBD58 = 0;
     func_8001F6FC();

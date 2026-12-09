@@ -10,13 +10,11 @@ extern f32 D_80208CC4;
 s32 func_801FB37C(s32 arg0, s32 arg1)
 {
   f32 m2;
-  int new_var2;
   f32 new_var;
   f32 m1;
   f32 m5;
   m5 = -0.5f;
   m1 = 15.3999996f;
-  new_var2 = 0xA;
   m2 = 1.60000002f;
 
   new_var = m5;
@@ -26,6 +24,6 @@ s32 func_801FB37C(s32 arg0, s32 arg1)
     func_8038BED4();
     return 0xB;
   }
-  return new_var2;
+  return 0xA;
  dummy_label_296910: ;
 }

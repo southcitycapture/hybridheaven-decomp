@@ -31,7 +31,12 @@ typedef struct func_80240EF8_Local {
     s32 extra[4];
 } func_80240EF8_Local;
 
-void func_80240EF8(void *arg0, void *arg1) {
+typedef struct func_80240EF8_Arg0 {
+    u8 pad0[0x3C];
+    s16 unk3C;
+} func_80240EF8_Arg0;
+
+void func_80240EF8(func_80240EF8_Arg0 *arg0, void *arg1) {
     func_80240EF8_Local sp18;
 
     if (func_801C3044() == 0) {
@@ -40,7 +45,7 @@ void func_80240EF8(void *arg0, void *arg1) {
         sp18.cfg.c = 3.0f;
         sp18.cfg.d = 0x14;
         func_801C2F0C(5, &sp18.cfg);
-        *(s16 *)((u8 *)arg0 + 0x3C) = 0;
+        arg0->unk3C = 0;
         func_80020718(0x153);
         func_80020718(0x154);
         func_800058DC(arg0, func_80240F7C);

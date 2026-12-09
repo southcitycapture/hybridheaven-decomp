@@ -44,9 +44,6 @@ extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern void *func_80367CE8(void *, f32, f32, f32, f32);
 
-typedef struct func_80367D58_Vec {
-    f32 x, y, z;
-} func_80367D58_Vec;
 #define HIT(s) (func_8010843C(s->unk4, s->unk8, s->unkC, s->unk4 + sp54.x, s->unk8, s->unkC + sp54.z) != 0)
 
 u8 func_80367D58(arg0)
@@ -58,7 +55,7 @@ s32 arg0;
     func_80367D58_StructC *s0;
     f32 sp64;
     f32 sp60;
-    func_80367D58_Vec sp54;
+    Vec3f sp54;
     func_80367D58_StructC *s1;
     u8 r;
 

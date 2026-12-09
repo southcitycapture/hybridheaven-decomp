@@ -2,7 +2,7 @@
 
 
 
-void func_80029D30(void *arg0, s32 arg1) {
+void guMtxF2L(void *arg0, s32 arg1) {
     u32 *hi;
     u32 *lo;
     f32 (*row)[4];
@@ -28,7 +28,7 @@ void func_80029D30(void *arg0, s32 arg1) {
 }
 
 
-void func_80029E30(void *arg0)
+void guMtxIdentF(void *arg0)
 {
   f32 *var_v1;
   s32 var_v0;
@@ -73,17 +73,17 @@ void func_80029E30(void *arg0)
 }
 
 
-extern void func_80029D30(void *p, s32 arg1);
+extern void guMtxF2L(void *p, s32 arg1);
 
-void func_80029EB8(s32 arg0) {
+void guMtxIdent(s32 arg0) {
     s32 sp18[16];
 
-    func_80029E30(sp18);
-    func_80029D30(sp18, arg0);
+    guMtxIdentF(sp18);
+    guMtxF2L(sp18, arg0);
 }
 
 
-void func_80029EE8(f32 mf[4][4], s32 *m) {
+void guMtxL2F(f32 mf[4][4], s32 *m) {
     s32 i, j;
     u32 e1, e2;
     u32 *ai, *af;

@@ -75,57 +75,15 @@ extern void func_80022528();
 extern void func_80022694();
 extern void func_80022930();
 extern void func_80022954();
-extern void func_80022978();
-extern void func_800229FC();
-extern void func_80022B6C();
 extern void func_80022BE0();
 extern void func_80022C08();
 extern void func_80022C44();
 extern void func_80022C68();
-extern void func_800243F0();
-extern void func_8002442C();
-extern void func_80024540();
-extern void func_800247C8();
-extern void func_800247F0();
-extern void func_80024820();
-extern void func_8002487C();
-extern void func_80024998();
-extern void func_80024A1C();
-extern void func_80024ADC();
-extern void func_80024B4C();
 extern void func_80024C84();
-extern void func_80024CF8();
-extern void func_80024D50();
-extern void func_80024EB8();
-extern void func_80024EE8();
-extern void func_80024F18();
-extern void func_80025280();
-extern void func_800252F4();
 extern void func_80025448();
-extern void func_800256FC();
-extern void func_800257F8();
-extern void func_80025908();
-extern void func_80025940();
-extern void func_80025A00();
-extern void func_80025A38();
-extern void func_80025AF8();
 extern void func_80025B10();
-extern void func_80025B28();
-extern void func_80025B4C();
-extern void func_80025BD8();
-extern void func_80025C90();
 extern void func_80025CBC();
-extern void func_80025CDC();
-extern void func_80025D78();
-extern void func_80025E78();
 extern void func_80025ED4();
-extern void func_80026058();
-extern void func_80026098();
-extern void func_800260E0();
-extern void func_80026100();
-extern void func_80026120();
-extern void func_8002622C();
-extern void func_800262AC();
 extern void func_800262C4();
 extern void func_800262DC();
 extern void func_801BF1A0();
@@ -133,6 +91,48 @@ extern void func_802408F0();
 extern void func_8038D9F0();
 extern void func_8038DA40();
 extern void func_8038DBA0();
+extern void sndCmdBank();
+extern void sndCmdDetune();
+extern void sndCmdEnd();
+extern void sndCmdEnvAttackDecay();
+extern void sndCmdEnvRelease();
+extern void sndCmdEnvSustain();
+extern void sndCmdEvent();
+extern void sndCmdEventArg();
+extern void sndCmdEventKind2();
+extern void sndCmdEventKind3();
+extern void sndCmdEventKind4();
+extern void sndCmdFxMix();
+extern void sndCmdFxParams();
+extern void sndCmdGlide();
+extern void sndCmdInstrument();
+extern void sndCmdLoop2End();
+extern void sndCmdLoop2Start();
+extern void sndCmdLoopEnd();
+extern void sndCmdLoopStart();
+extern void sndCmdMark();
+extern void sndCmdPan();
+extern void sndCmdPanSlide();
+extern void sndCmdPitchBend();
+extern void sndCmdRepeat();
+extern void sndCmdRepeatStart();
+extern void sndCmdRest();
+extern void sndCmdScaleBase();
+extern void sndCmdSkip1();
+extern void sndCmdTempo();
+extern void sndCmdTempoSlide();
+extern void sndCmdTie();
+extern void sndCmdTranspose();
+extern void sndCmdVibrato();
+extern void sndCmdVibratoRise();
+extern void sndCmdVolInstrument();
+extern void sndCmdVolInstrumentPan();
+extern void sndCmdVolume();
+extern void sndCmdVolumeSlide();
+extern void sndCmdWobble();
+extern void sndSetMono();
+extern void sndSetStereo();
+extern void sndStartRamp();
 extern u32 D_8003C8A4[];
 extern u32 D_8003C8A8[];
 extern u32 D_8003C8D4[];
@@ -469,20 +469,20 @@ extern u32 D_80044804[];
 extern u32 D_800482A8[];
 extern u32 D_80048678[];
 
-u32 D_80037770[0x4] = {
+u32 gRumbleStopFrames[0x4] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_80037780[0x4] = {
+u32 gRumbleReady[0x4] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_80037790[0x8] = {
+u32 gContPakSaveId[0x8] = {
     0x00000000, 0x4E485645, 0x41340000, 0x00002132,
     0x1B2B221D, 0x0F211E1A, 0x2F1E2700, 0x00000000,
 };
 
-u32 D_800377B0[0xA0] = {
+u32 gContPakCharTable[0xA0] = {
     0x00A100A1, 0x00A100A1, 0x00A100A1, 0x00A100A1,
     0x00A100A1, 0x00A100A1, 0x00A100A1, 0x00A100A1,
     0x00A100A1, 0x00A100A1, 0x00A100A1, 0x00A100A1,
@@ -525,8 +525,8 @@ u32 D_800377B0[0xA0] = {
     0x00A100A1, 0x00A100A1, 0x00A100A1, 0x00A100A1,
 };
 
-/* D_80037A32 = D_80037A30 + 0x2 (unaligned: IDO aligns C objects to 4) */
-u16 D_80037A30[0x116] = {
+/* D_80037A32 = gFileSegmentRanges + 0x2 (unaligned: IDO aligns C objects to 4) */
+u16 gFileSegmentRanges[0x116] = {
     0x0002, 0x0003, 0x0065, 0x0011, 0x006A, 0x0003, 0x0071, 0x0004,
     0x0072, 0x0009, 0x0073, 0x000A, 0x007B, 0x0003, 0x007C, 0x0008,
     0x007D, 0x000D, 0x007E, 0x0008, 0x008E, 0x0003, 0x008F, 0x0008,
@@ -1048,7 +1048,7 @@ u32 D_80038FF0[0x272] = {
     0x00E705D2, 0x00000000,
 };
 
-u16 D_800399B8[0x60] = {
+u16 gSubFileArchives[0x60] = {
     0x8000, 0x007B, 0x8044, 0x007D, 0x8094, 0x008E, 0x8172, 0x0090,
     0x8188, 0x009F, 0x8276, 0x00AF, 0x82D4, 0x00B1, 0x82F6, 0x00BC,
     0x8315, 0x00BE, 0x8316, 0x00DF, 0x83AE, 0x00E1, 0x83C7, 0x00F0,
@@ -1063,7 +1063,7 @@ u16 D_800399B8[0x60] = {
     0x8B07, 0x0241, 0x8B2A, 0x0250, 0x8B48, 0x0252, 0x0000, 0x0000,
 };
 
-u32 D_80039A78[0xB8B] = {
+u32 gSubFileOffsets[0xB8B] = {
     0x08000000, 0x08000020, 0x08000360, 0x08000390,
     0x08000400, 0x08000480, 0x08000880, 0x08000C10,
     0x08000EF0, 0x08001100, 0x08001320, 0x080014D0,
@@ -4430,7 +4430,7 @@ u32 D_80042930[0x22] = {
     0x00008B89, 0x0D0171C0,
 };
 
-u32 D_800429B8[0x277] = {
+u32 gFileTextureLists[0x277] = {
     0x00000000, (u32)D_8003C8A4, (u32)D_8003C8A4, (u32)D_8003C8A4,
     (u32)D_8003C8A4, (u32)D_8003C8A4, (u32)D_8003C8A4, (u32)D_8003C8A4,
     (u32)D_8003C8A4, (u32)D_8003C8A4, (u32)D_8003C8A4, (u32)D_8003C8A4,
@@ -6227,34 +6227,34 @@ u16 D_80047E00[0x6] = {
 /* D_80047E3A = D_80047E0C + 0x2E (unaligned: IDO aligns C objects to 4) */
 u32 D_80047E0C[0x71] = {
     (u32)func_80022528, (u32)func_80022694, (u32)func_80022930, (u32)func_80022954,
-    (u32)func_80022978, (u32)func_800229FC, (u32)func_80022B6C, (u32)func_80022B6C,
-    (u32)func_80022B6C, (u32)func_80022B6C, (u32)func_80022C08, 0x80022C2C,
+    (u32)sndSetStereo, (u32)sndSetMono, (u32)sndStartRamp, (u32)sndStartRamp,
+    (u32)sndStartRamp, (u32)sndStartRamp, (u32)func_80022C08, 0x80022C2C,
     (u32)func_80022C44, (u32)func_80022C68, (u32)func_80022BE0, 0x06000300,
-    0x020004CC, (u32)func_800243F0, (u32)func_8002442C, (u32)func_80024540,
-    (u32)func_800247C8, (u32)func_800247F0, (u32)func_80024820, (u32)func_8002487C,
-    (u32)func_80024998, (u32)func_80024A1C, (u32)func_80024ADC, (u32)func_80024B4C,
-    (u32)func_8002622C, (u32)func_80024C84, (u32)func_80024CF8, (u32)func_80024D50,
-    (u32)func_80024EB8, (u32)func_80024EE8, (u32)func_80024F18, (u32)func_80025280,
-    (u32)func_800252F4, (u32)func_80025448, (u32)func_800256FC, (u32)func_800257F8,
-    (u32)func_80025908, (u32)func_80025940, (u32)func_80025A00, (u32)func_80025A38,
-    (u32)func_80025AF8, (u32)func_80025B10, (u32)func_80025B28, (u32)func_80025B4C,
-    (u32)func_80025BD8, (u32)func_80025C90, (u32)func_80025CBC, (u32)func_80025CDC,
-    (u32)func_80025D78, (u32)func_8002622C, (u32)func_8002622C, (u32)func_8002622C,
-    (u32)func_8002622C, (u32)func_80025E78, (u32)func_80025ED4, (u32)func_80026058,
-    (u32)func_80026098, (u32)func_800260E0, (u32)func_80026100, (u32)func_80026120,
-    (u32)func_8002622C, (u32)func_800243F0, (u32)func_8002442C, (u32)func_800262AC,
-    (u32)func_800262C4, (u32)func_800262DC, (u32)func_800262AC, (u32)func_800262C4,
-    (u32)func_800262DC, (u32)func_800262AC, (u32)func_800262AC, (u32)func_800262C4,
-    (u32)func_800262C4, (u32)func_80024C84, (u32)func_800262AC, (u32)func_800262C4,
-    (u32)func_800262AC, (u32)func_800262AC, (u32)func_800262DC, (u32)func_800262AC,
-    (u32)func_800262DC, (u32)func_800262DC, (u32)func_800262DC, (u32)func_800262AC,
-    (u32)func_80025908, (u32)func_80025940, (u32)func_80025A00, (u32)func_80025A38,
-    (u32)func_80025AF8, (u32)func_80025B10, (u32)func_80025B28, (u32)func_80025B4C,
-    (u32)func_800262AC, (u32)func_800262AC, (u32)func_80025CBC, (u32)func_80025CDC,
-    (u32)func_80025D78, (u32)func_8002622C, (u32)func_8002622C, (u32)func_8002622C,
-    (u32)func_8002622C, (u32)func_80025E78, (u32)func_80025ED4, (u32)func_80026058,
-    (u32)func_80026098, (u32)func_800260E0, (u32)func_80026100, (u32)func_80026120,
-    (u32)func_8002622C,
+    0x020004CC, (u32)sndCmdTempo, (u32)sndCmdTempoSlide, (u32)sndCmdInstrument,
+    (u32)sndCmdVolInstrument, (u32)sndCmdVolInstrumentPan, (u32)sndCmdVolume, (u32)sndCmdVolumeSlide,
+    (u32)sndCmdEnvAttackDecay, (u32)sndCmdEnvSustain, (u32)sndCmdEnvRelease, (u32)sndCmdFxParams,
+    (u32)sndCmdEnd, (u32)func_80024C84, (u32)sndCmdPan, (u32)sndCmdPanSlide,
+    (u32)sndCmdTranspose, (u32)sndCmdDetune, (u32)sndCmdVibrato, (u32)sndCmdVibratoRise,
+    (u32)sndCmdWobble, (u32)func_80025448, (u32)sndCmdPitchBend, (u32)sndCmdGlide,
+    (u32)sndCmdLoopStart, (u32)sndCmdLoopEnd, (u32)sndCmdLoop2Start, (u32)sndCmdLoop2End,
+    (u32)sndCmdMark, (u32)func_80025B10, (u32)sndCmdRepeatStart, (u32)sndCmdRepeat,
+    (u32)sndCmdFxMix, (u32)sndCmdBank, (u32)func_80025CBC, (u32)sndCmdRest,
+    (u32)sndCmdTie, (u32)sndCmdEnd, (u32)sndCmdEnd, (u32)sndCmdEnd,
+    (u32)sndCmdEnd, (u32)sndCmdScaleBase, (u32)func_80025ED4, (u32)sndCmdEvent,
+    (u32)sndCmdEventArg, (u32)sndCmdEventKind2, (u32)sndCmdEventKind3, (u32)sndCmdEventKind4,
+    (u32)sndCmdEnd, (u32)sndCmdTempo, (u32)sndCmdTempoSlide, (u32)sndCmdSkip1,
+    (u32)func_800262C4, (u32)func_800262DC, (u32)sndCmdSkip1, (u32)func_800262C4,
+    (u32)func_800262DC, (u32)sndCmdSkip1, (u32)sndCmdSkip1, (u32)func_800262C4,
+    (u32)func_800262C4, (u32)func_80024C84, (u32)sndCmdSkip1, (u32)func_800262C4,
+    (u32)sndCmdSkip1, (u32)sndCmdSkip1, (u32)func_800262DC, (u32)sndCmdSkip1,
+    (u32)func_800262DC, (u32)func_800262DC, (u32)func_800262DC, (u32)sndCmdSkip1,
+    (u32)sndCmdLoopStart, (u32)sndCmdLoopEnd, (u32)sndCmdLoop2Start, (u32)sndCmdLoop2End,
+    (u32)sndCmdMark, (u32)func_80025B10, (u32)sndCmdRepeatStart, (u32)sndCmdRepeat,
+    (u32)sndCmdSkip1, (u32)sndCmdSkip1, (u32)func_80025CBC, (u32)sndCmdRest,
+    (u32)sndCmdTie, (u32)sndCmdEnd, (u32)sndCmdEnd, (u32)sndCmdEnd,
+    (u32)sndCmdEnd, (u32)sndCmdScaleBase, (u32)func_80025ED4, (u32)sndCmdEvent,
+    (u32)sndCmdEventArg, (u32)sndCmdEventKind2, (u32)sndCmdEventKind3, (u32)sndCmdEventKind4,
+    (u32)sndCmdEnd,
 };
 
 u16 D_80047FD0[0x4] = {

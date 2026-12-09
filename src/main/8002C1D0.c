@@ -1,23 +1,23 @@
 #include "common.h"
 
-#define func_800268C0 func_800268C0__func_8002C1D0
-#define func_8002CD2C func_8002CD2C__func_8002C1D0
-#define func_8002CDD4 func_8002CDD4__func_8002C1D0
-#define func_8002CE7C func_8002CE7C__func_8002C1D0
-#define func_8002CF08 func_8002CF08__func_8002C1D0
-#define func_8002CF5C func_8002CF5C__func_8002C1D0
-#define func_8002CFB0 func_8002CFB0__func_8002C1D0
-#define func_8002D000 func_8002D000__func_8002C1D0
-#define func_8002DDB0 func_8002DDB0__func_8002C1D0
-#define func_8002E3C8 func_8002E3C8__func_8002C1D0
-#define func_8002EB40 func_8002EB40__func_8002C1D0
-#define func_8002F010 func_8002F010__func_8002C1D0
-#define func_8003089C func_8003089C__func_8002C1D0
-#define func_80034A10 func_80034A10__func_8002C1D0
-#define func_80034E40 func_80034E40__func_8002C1D0
+#define func_800268C0 func_800268C0__alSynNew
+#define alEnvmixerNew alEnvmixerNew__alSynNew
+#define alLoadNew alLoadNew__alSynNew
+#define alResampleNew alResampleNew__alSynNew
+#define alAuxBusNew alAuxBusNew__alSynNew
+#define alMainBusNew alMainBusNew__alSynNew
+#define alSaveNew alSaveNew__alSynNew
+#define alMainBusParam alMainBusParam__alSynNew
+#define alAuxBusParam alAuxBusParam__alSynNew
+#define alEnvmixerParam alEnvmixerParam__alSynNew
+#define alResampleParam alResampleParam__alSynNew
+#define alLoadParam alLoadParam__alSynNew
+#define alSaveParam alSaveParam__alSynNew
+#define alHeapDBAlloc alHeapDBAlloc__alSynNew
+#define alSynAllocFX alSynAllocFX__alSynNew
 extern void func_800268C0(s32, void *);
 
-struct func_8002C1D0_StructB {
+struct alSynNew_StructB {
     u8 pad0[4];
     s32 unk4;
     s32 unk8;
@@ -27,7 +27,7 @@ struct func_8002C1D0_StructB {
     s32 unk18;
     u8 unk1C;
 };
-struct func_8002C1D0_StructN {
+struct alSynNew_StructN {
     u8 pad0[8];
     s32 unk8;
     u8 *unkC;
@@ -35,11 +35,11 @@ struct func_8002C1D0_StructN {
     u8 unk58[0x8C - 0x58];
     u8 unk8C[0xDC - 0x8C];
 };
-struct func_8002C1D0_StructA {
+struct alSynNew_StructA {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-    struct func_8002C1D0_StructN *unkC;
+    struct alSynNew_StructN *unkC;
     s32 unk10;
     s32 unk14;
     s32 unk18;
@@ -56,58 +56,58 @@ struct func_8002C1D0_StructA {
     s32 unk44;
     s32 unk48;
 };
-extern void func_8002CF08(u8 *, u8 *, s32);
-extern void func_8002CF5C(u8 *, u8 *, s32);
-extern void func_8002CFB0(u8 *);
-extern void func_8002D000(u8 *, s32, u8 *);
-extern void func_8002DDB0(u8 *, s32, u8 *);
-extern void func_8002E3C8(u8 *, s32, u8 *);
-extern void func_8002EB40(u8 *, s32, u8 *);
-extern void func_8002F010(u8 *, s32, s32);
-extern s32 func_8003089C(void *, s32, s32);
-extern void func_8002CD2C(u8 *, s32);
-extern void func_8002CDD4(u8 *, s32, s32);
-extern void func_8002CE7C(u8 *, s32);
-extern u8 *func_80034A10(s32, s32, s32, s32, s32);
-extern void func_80034E40(void *, s32, void *, s32);
+extern void alAuxBusNew(u8 *, u8 *, s32);
+extern void alMainBusNew(u8 *, u8 *, s32);
+extern void alSaveNew(u8 *);
+extern void alMainBusParam(u8 *, s32, u8 *);
+extern void alAuxBusParam(u8 *, s32, u8 *);
+extern void alEnvmixerParam(u8 *, s32, u8 *);
+extern void alResampleParam(u8 *, s32, u8 *);
+extern void alLoadParam(u8 *, s32, s32);
+extern s32 alSaveParam(void *, s32, s32);
+extern void alEnvmixerNew(u8 *, s32);
+extern void alLoadNew(u8 *, s32, s32);
+extern void alResampleNew(u8 *, s32);
+extern u8 *alHeapDBAlloc(s32, s32, s32, s32, s32);
+extern void alSynAllocFX(void *, s32, void *, s32);
 
 #undef func_800268C0
-#undef func_8002CD2C
-#undef func_8002CDD4
-#undef func_8002CE7C
-#undef func_8002CF08
-#undef func_8002CF5C
-#undef func_8002CFB0
-#undef func_8002D000
-#undef func_8002DDB0
-#undef func_8002E3C8
-#undef func_8002EB40
-#undef func_8002F010
-#undef func_8003089C
-#undef func_80034A10
-#undef func_80034E40
-#define func_800268C0 func_800268C0__func_8002C1D0_38e03ab1
-#define func_8002C1D0_StructA func_8002C1D0_StructA__func_8002C1D0_38e03ab1
-#define func_8002C1D0_StructB func_8002C1D0_StructB__func_8002C1D0_38e03ab1
-#define func_8002C1D0_StructN func_8002C1D0_StructN__func_8002C1D0_38e03ab1
-#define func_8002CD2C func_8002CD2C__func_8002C1D0_38e03ab1
-#define func_8002CDD4 func_8002CDD4__func_8002C1D0_38e03ab1
-#define func_8002CE7C func_8002CE7C__func_8002C1D0_38e03ab1
-#define func_8002CF08 func_8002CF08__func_8002C1D0_38e03ab1
-#define func_8002CF5C func_8002CF5C__func_8002C1D0_38e03ab1
-#define func_8002CFB0 func_8002CFB0__func_8002C1D0_38e03ab1
-#define func_8002D000 func_8002D000__func_8002C1D0_38e03ab1
-#define func_8002DDB0 func_8002DDB0__func_8002C1D0_38e03ab1
-#define func_8002E3C8 func_8002E3C8__func_8002C1D0_38e03ab1
-#define func_8002EB40 func_8002EB40__func_8002C1D0_38e03ab1
-#define func_8002F010 func_8002F010__func_8002C1D0_38e03ab1
-#define func_8003089C func_8003089C__func_8002C1D0_38e03ab1
-#define func_80034A10 func_80034A10__func_8002C1D0_38e03ab1
-#define func_80034E40 func_80034E40__func_8002C1D0_38e03ab1
+#undef alEnvmixerNew
+#undef alLoadNew
+#undef alResampleNew
+#undef alAuxBusNew
+#undef alMainBusNew
+#undef alSaveNew
+#undef alMainBusParam
+#undef alAuxBusParam
+#undef alEnvmixerParam
+#undef alResampleParam
+#undef alLoadParam
+#undef alSaveParam
+#undef alHeapDBAlloc
+#undef alSynAllocFX
+#define func_800268C0 func_800268C0__alSynNew_38e03ab1
+#define alSynNew_StructA alSynNew_StructA__alSynNew_38e03ab1
+#define alSynNew_StructB alSynNew_StructB__alSynNew_38e03ab1
+#define alSynNew_StructN alSynNew_StructN__alSynNew_38e03ab1
+#define alEnvmixerNew alEnvmixerNew__alSynNew_38e03ab1
+#define alLoadNew alLoadNew__alSynNew_38e03ab1
+#define alResampleNew alResampleNew__alSynNew_38e03ab1
+#define alAuxBusNew alAuxBusNew__alSynNew_38e03ab1
+#define alMainBusNew alMainBusNew__alSynNew_38e03ab1
+#define alSaveNew alSaveNew__alSynNew_38e03ab1
+#define alMainBusParam alMainBusParam__alSynNew_38e03ab1
+#define alAuxBusParam alAuxBusParam__alSynNew_38e03ab1
+#define alEnvmixerParam alEnvmixerParam__alSynNew_38e03ab1
+#define alResampleParam alResampleParam__alSynNew_38e03ab1
+#define alLoadParam alLoadParam__alSynNew_38e03ab1
+#define alSaveParam alSaveParam__alSynNew_38e03ab1
+#define alHeapDBAlloc alHeapDBAlloc__alSynNew_38e03ab1
+#define alSynAllocFX alSynAllocFX__alSynNew_38e03ab1
 extern void func_800268C0(s32, void *);
 
 
-struct func_8002C1D0_StructB {
+struct alSynNew_StructB {
     u8 pad0[4];
     s32 unk4;
     s32 unk8;
@@ -117,7 +117,7 @@ struct func_8002C1D0_StructB {
     s32 unk18;
     u8 unk1C;
 };
-struct func_8002C1D0_StructN {
+struct alSynNew_StructN {
     u8 pad0[8];
     s32 unk8;
     u8 *unkC;
@@ -125,11 +125,11 @@ struct func_8002C1D0_StructN {
     u8 unk58[0x8C - 0x58];
     u8 unk8C[0xDC - 0x8C];
 };
-struct func_8002C1D0_StructA {
+struct alSynNew_StructA {
     s32 unk0;
     s32 unk4;
     s32 unk8;
-    struct func_8002C1D0_StructN *unkC;
+    struct alSynNew_StructN *unkC;
     s32 unk10;
     s32 unk14;
     s32 unk18;
@@ -147,34 +147,34 @@ struct func_8002C1D0_StructA {
     s32 unk48;
 };
 
-struct func_8002C1D0_Bufs {
+struct alSynNew_Bufs {
     u8 *a;
     u8 *b;
     u8 *c;
 };
-extern void func_8002CF08(u8 *, u8 *, s32);
-extern void func_8002CF5C(u8 *, u8 *, s32);
-extern void func_8002CFB0(u8 *);
-extern void func_8002D000(u8 *, s32, u8 *);
-extern void func_8002DDB0(u8 *, s32, u8 *);
-extern void func_8002E3C8(u8 *, s32, u8 *);
-extern void func_8002EB40(u8 *, s32, u8 *);
-extern void func_8002F010(u8 *, s32, s32);
-extern s32 func_8003089C(void *, s32, s32);
-extern void func_8002CD2C(u8 *, s32);
-extern void func_8002CDD4(u8 *, s32, s32);
-extern void func_8002CE7C(u8 *, s32);
-extern u8 *func_80034A10(s32, s32, s32, s32, s32);
-extern void func_80034E40(void *, s32, void *, s32);
+extern void alAuxBusNew(u8 *, u8 *, s32);
+extern void alMainBusNew(u8 *, u8 *, s32);
+extern void alSaveNew(u8 *);
+extern void alMainBusParam(u8 *, s32, u8 *);
+extern void alAuxBusParam(u8 *, s32, u8 *);
+extern void alEnvmixerParam(u8 *, s32, u8 *);
+extern void alResampleParam(u8 *, s32, u8 *);
+extern void alLoadParam(u8 *, s32, s32);
+extern s32 alSaveParam(void *, s32, s32);
+extern void alEnvmixerNew(u8 *, s32);
+extern void alLoadNew(u8 *, s32, s32);
+extern void alResampleNew(u8 *, s32);
+extern u8 *alHeapDBAlloc(s32, s32, s32, s32, s32);
+extern void alSynAllocFX(void *, s32, void *, s32);
 
-void func_8002C1D0(struct func_8002C1D0_StructA *arg0, struct func_8002C1D0_StructB *arg1) {
+void alSynNew(struct alSynNew_StructA *arg0, struct alSynNew_StructB *arg1) {
     s32 s4;
     s32 s7;
     u8 *v1;
     u8 *s0;
     u8 *n;
-    struct func_8002C1D0_StructN *e;
-    struct func_8002C1D0_Bufs bufs;
+    struct alSynNew_StructN *e;
+    struct alSynNew_Bufs bufs;
 
     s7 = arg1->unk14;
     arg0->unk0 = 0;
@@ -184,18 +184,18 @@ void func_8002C1D0(struct func_8002C1D0_StructA *arg0, struct func_8002C1D0_Stru
     arg0->unk44 = arg1->unk18;
     arg0->unk48 = 0xA0;
     arg0->unk24 = arg1->unk10;
-    bufs.c = func_80034A10(0, 0, s7, 1, 0x1C);
-    func_8002CFB0(bufs.c);
+    bufs.c = alHeapDBAlloc(0, 0, s7, 1, 0x1C);
+    alSaveNew(bufs.c);
     arg0->unk38 = bufs.c;
-    arg0->unk34 = func_80034A10(0, 0, s7, 1, 0x4C);
+    arg0->unk34 = alHeapDBAlloc(0, 0, s7, 1, 0x4C);
     arg0->unk40 = 1;
-    func_8002CF08(arg0->unk34, func_80034A10(0, 0, s7, arg1->unk4, 4), arg1->unk4);
-    arg0->unk30 = func_80034A10(0, 0, s7, 1, 0x20);
-    func_8002CF5C(arg0->unk30, func_80034A10(0, 0, s7, arg1->unk4, 4), arg1->unk4);
+    alAuxBusNew(arg0->unk34, alHeapDBAlloc(0, 0, s7, arg1->unk4, 4), arg1->unk4);
+    arg0->unk30 = alHeapDBAlloc(0, 0, s7, 1, 0x20);
+    alMainBusNew(arg0->unk30, alHeapDBAlloc(0, 0, s7, arg1->unk4, 4), arg1->unk4);
     if (arg1->unk1C != 0) {
-        func_80034E40(arg0, 0, arg1, s7);
+        alSynAllocFX(arg0, 0, arg1, s7);
     } else {
-        func_8002D000(arg0->unk30, 2, arg0->unk34);
+        alMainBusParam(arg0->unk30, 2, arg0->unk34);
     }
     arg0->unk4 = 0;
     arg0->unk8 = 0;
@@ -203,25 +203,25 @@ void func_8002C1D0(struct func_8002C1D0_StructA *arg0, struct func_8002C1D0_Stru
     arg0->unk18 = 0;
     arg0->unkC = 0;
     arg0->unk10 = 0;
-    n = func_80034A10(0, 0, s7, arg1->unk4, 0xDC);
+    n = alHeapDBAlloc(0, 0, s7, arg1->unk4, 0xDC);
     s4 = 0;
     s0 = n;
     for (s4 = 0; s4 < arg1->unk4; s4++) {
-        e = &((struct func_8002C1D0_StructN *)s0)[s4];
+        e = &((struct alSynNew_StructN *)s0)[s4];
         func_800268C0((s32)e, &arg0->unk4);
         e->unk8 = 0;
-        func_8002CDD4(e->unk10, arg0->unk24, s7);
-        func_8002F010(e->unk10, 1, 0);
-        func_8002CE7C(e->unk58, s7);
-        func_8002EB40(e->unk58, 1, e->unk10);
-        func_8002CD2C(e->unk8C, s7);
-        func_8002E3C8(e->unk8C, 1, e->unk58);
-        func_8002DDB0(arg0->unk34, 2, e->unk8C);
+        alLoadNew(e->unk10, arg0->unk24, s7);
+        alLoadParam(e->unk10, 1, 0);
+        alResampleNew(e->unk58, s7);
+        alResampleParam(e->unk58, 1, e->unk10);
+        alEnvmixerNew(e->unk8C, s7);
+        alEnvmixerParam(e->unk8C, 1, e->unk58);
+        alAuxBusParam(arg0->unk34, 2, e->unk8C);
         e->unkC = e->unk8C;
     }
     s4 = 0;
-    func_8003089C(bufs.c, 1, arg0->unk30);
-    v1 = func_80034A10(0, 0, s7, arg1->unk8, 0x1C);
+    alSaveParam(bufs.c, 1, arg0->unk30);
+    v1 = alHeapDBAlloc(0, 0, s7, arg1->unk8, 0x1C);
     arg0->unk2C = 0;
     if (arg1->unk8 > 0) {
         do {
@@ -234,67 +234,67 @@ void func_8002C1D0(struct func_8002C1D0_StructA *arg0, struct func_8002C1D0_Stru
     arg0->unk28 = s7;
 }
 #undef func_800268C0
-#undef func_8002C1D0_StructA
-#undef func_8002C1D0_StructB
-#undef func_8002C1D0_StructN
-#undef func_8002CD2C
-#undef func_8002CDD4
-#undef func_8002CE7C
-#undef func_8002CF08
-#undef func_8002CF5C
-#undef func_8002CFB0
-#undef func_8002D000
-#undef func_8002DDB0
-#undef func_8002E3C8
-#undef func_8002EB40
-#undef func_8002F010
-#undef func_8003089C
-#undef func_80034A10
-#undef func_80034E40
-#define func_800268C0 func_800268C0__func_8002C1D0
-#define func_8002CD2C func_8002CD2C__func_8002C1D0
-#define func_8002CDD4 func_8002CDD4__func_8002C1D0
-#define func_8002CE7C func_8002CE7C__func_8002C1D0
-#define func_8002CF08 func_8002CF08__func_8002C1D0
-#define func_8002CF5C func_8002CF5C__func_8002C1D0
-#define func_8002CFB0 func_8002CFB0__func_8002C1D0
-#define func_8002D000 func_8002D000__func_8002C1D0
-#define func_8002DDB0 func_8002DDB0__func_8002C1D0
-#define func_8002E3C8 func_8002E3C8__func_8002C1D0
-#define func_8002EB40 func_8002EB40__func_8002C1D0
-#define func_8002F010 func_8002F010__func_8002C1D0
-#define func_8003089C func_8003089C__func_8002C1D0
-#define func_80034A10 func_80034A10__func_8002C1D0
-#define func_80034E40 func_80034E40__func_8002C1D0
+#undef alSynNew_StructA
+#undef alSynNew_StructB
+#undef alSynNew_StructN
+#undef alEnvmixerNew
+#undef alLoadNew
+#undef alResampleNew
+#undef alAuxBusNew
+#undef alMainBusNew
+#undef alSaveNew
+#undef alMainBusParam
+#undef alAuxBusParam
+#undef alEnvmixerParam
+#undef alResampleParam
+#undef alLoadParam
+#undef alSaveParam
+#undef alHeapDBAlloc
+#undef alSynAllocFX
+#define func_800268C0 func_800268C0__alSynNew
+#define alEnvmixerNew alEnvmixerNew__alSynNew
+#define alLoadNew alLoadNew__alSynNew
+#define alResampleNew alResampleNew__alSynNew
+#define alAuxBusNew alAuxBusNew__alSynNew
+#define alMainBusNew alMainBusNew__alSynNew
+#define alSaveNew alSaveNew__alSynNew
+#define alMainBusParam alMainBusParam__alSynNew
+#define alAuxBusParam alAuxBusParam__alSynNew
+#define alEnvmixerParam alEnvmixerParam__alSynNew
+#define alResampleParam alResampleParam__alSynNew
+#define alLoadParam alLoadParam__alSynNew
+#define alSaveParam alSaveParam__alSynNew
+#define alHeapDBAlloc alHeapDBAlloc__alSynNew
+#define alSynAllocFX alSynAllocFX__alSynNew
 #undef func_800268C0
-#undef func_8002CD2C
-#undef func_8002CDD4
-#undef func_8002CE7C
-#undef func_8002CF08
-#undef func_8002CF5C
-#undef func_8002CFB0
-#undef func_8002D000
-#undef func_8002DDB0
-#undef func_8002E3C8
-#undef func_8002EB40
-#undef func_8002F010
-#undef func_8003089C
-#undef func_80034A10
-#undef func_80034E40
+#undef alEnvmixerNew
+#undef alLoadNew
+#undef alResampleNew
+#undef alAuxBusNew
+#undef alMainBusNew
+#undef alSaveNew
+#undef alMainBusParam
+#undef alAuxBusParam
+#undef alEnvmixerParam
+#undef alResampleParam
+#undef alLoadParam
+#undef alSaveParam
+#undef alHeapDBAlloc
+#undef alSynAllocFX
 
-#define D_800498F0 D_800498F0__func_8002C4D0
-#define func_8002C6A0_Struct func_8002C6A0_Struct__func_8002C4D0
+#define alGlobals alGlobals__func_8002C4D0
+#define __allocParam_Struct __allocParam_Struct__func_8002C4D0
 #define func_8002C6E8 func_8002C6E8__func_8002C4D0
 #define func_8002C780 func_8002C780__func_8002C4D0
 #define func_8002C780_Struct func_8002C780_Struct__func_8002C4D0
 #define func_8002C7F4 func_8002C7F4__func_8002C4D0
 #define func_8002C7F4_Node func_8002C7F4_Node__func_8002C4D0
 #define func_8002C7F4_Root func_8002C7F4_Root__func_8002C4D0
-struct func_8002C6A0_Struct {
+struct __allocParam_Struct {
     u8 pad[0x2C];
-    struct func_8002C6A0_Struct *unk2C;
+    struct __allocParam_Struct *unk2C;
 };
-extern struct func_8002C6A0_Struct *D_800498F0;
+extern struct __allocParam_Struct *alGlobals;
 extern void func_8002C6E8(void *arg0);
 struct func_8002C780_Struct {
     u8 pad[0x44];
@@ -343,7 +343,7 @@ struct func_8002C4D0_Struct {
 struct func_8002C4D0_StructG *func_8002C4D0(struct func_8002C4D0_StructG *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
     struct func_8002C4D0_StructN *client;
     struct func_8002C4D0_StructV *output;
-    struct func_8002C4D0_Struct *drvr = (struct func_8002C4D0_Struct *)D_800498F0;
+    struct func_8002C4D0_Struct *drvr = (struct func_8002C4D0_Struct *)alGlobals;
     s16 tmp = 0;
     struct func_8002C4D0_StructG *cmdlEnd = cmdList;
     struct func_8002C4D0_StructG *cmdPtr;
@@ -387,8 +387,8 @@ struct func_8002C4D0_StructG *func_8002C4D0(struct func_8002C4D0_StructG *cmdLis
 
     return cmdlEnd;
 }
-#undef D_800498F0
-#undef func_8002C6A0_Struct
+#undef alGlobals
+#undef __allocParam_Struct
 #undef func_8002C6E8
 #undef func_8002C780
 #undef func_8002C780_Struct
@@ -397,40 +397,40 @@ struct func_8002C4D0_StructG *func_8002C4D0(struct func_8002C4D0_StructG *cmdLis
 #undef func_8002C7F4_Root
 
 
-struct func_8002C6A0_Struct {
+struct __allocParam_Struct {
     u8 pad[0x2C];
-    struct func_8002C6A0_Struct *unk2C;
+    struct __allocParam_Struct *unk2C;
 };
 
-extern struct func_8002C6A0_Struct *D_800498F0;
+extern struct __allocParam_Struct *alGlobals;
 
-struct func_8002C6A0_Struct *func_8002C6A0(void) {
-    struct func_8002C6A0_Struct *base;
-    struct func_8002C6A0_Struct *node;
-    struct func_8002C6A0_Struct *ret;
+struct __allocParam_Struct *__allocParam(void) {
+    struct __allocParam_Struct *base;
+    struct __allocParam_Struct *node;
+    struct __allocParam_Struct *ret;
 
     ret = NULL;
-    base = D_800498F0;
+    base = alGlobals;
     node = base->unk2C;
     if (node != NULL) {
         ret = node;
-        base->unk2C = *(struct func_8002C6A0_Struct **)node;
-        *(struct func_8002C6A0_Struct **)node = NULL;
+        base->unk2C = *(struct __allocParam_Struct **)node;
+        *(struct __allocParam_Struct **)node = NULL;
     }
     return ret;
 }
 
 
-struct func_8002C6D0_Struct {
+struct __freeParam_Struct {
     u8 pad[0x2C];
     s32 unk2C;
 };
 
 
-void func_8002C6D0(s32 *arg0) {
-    struct func_8002C6D0_Struct *temp_v0;
+void __freeParam(s32 *arg0) {
+    struct __freeParam_Struct *temp_v0;
 
-    temp_v0 = D_800498F0;
+    temp_v0 = alGlobals;
     *arg0 = temp_v0->unk2C;
     temp_v0->unk2C = (s32)arg0;
 }
@@ -439,22 +439,26 @@ void func_8002C6D0(s32 *arg0) {
 extern void func_80026890(s32);
 extern void func_800268C0(s32, void *);
 
-void func_8002C6E8(void *arg0) {
+typedef struct func_8002C6E8_Arg0 {
+    u8 pad0[0x14];
+    s32 unk14;
+} func_8002C6E8_Arg0;
+void func_8002C6E8(func_8002C6E8_Arg0 *arg0) {
     s32 var_s0;
 
-    var_s0 = *(s32 *)((u8 *)arg0 + 0x14);
+    var_s0 = arg0->unk14;
     if (var_s0 != 0) {
         do {
             func_80026890(var_s0);
             func_800268C0(var_s0, (u8 *)arg0 + 4);
-            var_s0 = *(s32 *)((u8 *)arg0 + 0x14);
+            var_s0 = arg0->unk14;
         } while (var_s0 != 0);
     }
 }
 
 
 
-void func_8002C748(s32 arg0, s32 arg1) {
+void _freePVoice(s32 arg0, s32 arg1) {
     func_80026890(arg1);
     func_800268C0(arg1, arg0 + 0x14);
 }
@@ -474,7 +478,7 @@ s32 func_8002C780(struct func_8002C780_Struct *arg0, s32 arg1) {
 }
 
 
-s32 func_8002C7CC(struct func_8002C780_Struct *arg0, s32 arg1) {
+s32 _timeToSamples(struct func_8002C780_Struct *arg0, s32 arg1) {
     return (s64)(func_8002C780(arg0, arg1) & ~0xF);
 }
 

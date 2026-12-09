@@ -41,13 +41,11 @@ extern f64 D_801FCDF0;
 extern f64 D_801FCDF8;
 
 s32 func_801F1B04(s32 arg0, s32 arg1) {
-    s32 q;
     f64 t;
     u64 r;
 
     if (func_801C0B8C(0x01607A5F) != 0) {
-        q = 7;
-        return q;
+        return 7;
     }
     r = func_801C0B2C();
     t = (f64) (f32) ((func_80034C24(r) / 1000000.0) - 20.099999999999998) / 3.0;
@@ -55,7 +53,7 @@ s32 func_801F1B04(s32 arg0, s32 arg1) {
     ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk34 = (t * 8.7) + 3.0f;
     ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk38 = (t * (-6.199999999999999)) + (-4.9);
     ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk3C = (t * (-0.09999999999999964)) + (-12.9);
-    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (t * (2.0 - 1.0)) + 4.7;
+    ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk40 = (t * (5.7 - 4.7)) + 4.7;
     ((struct func_801E1C38_Struct *)D_801BBBF0.unkE8->unk2C)->unk44 = (t * (-0.6)) + 1.5;
     return 6;
 }

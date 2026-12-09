@@ -306,7 +306,7 @@ void func_8001A804(u8 arg0, u8 *arg1, ...) {
 #define D_800F51C0 D_800F51C0__func_8001AA50
 #define D_800FB3C0 D_800FB3C0__func_8001AA50
 #define D_801077C0 D_801077C0__func_8001AA50
-#define func_80001060 func_80001060__func_8001AA50
+#define mainIsHiRes mainIsHiRes__func_8001AA50
 #define func_80006214 func_80006214__func_8001AA50
 #define func_8001ADD4_Blk700 func_8001ADD4_Blk700__func_8001AA50
 #define func_8001ADD4_BlkE00 func_8001ADD4_BlkE00__func_8001AA50
@@ -390,7 +390,7 @@ typedef struct func_8001AA50_StructPointers {
 } func_8001AA50_StructPointers;
 extern func_8001AA50_StructPointers D_800444F4;
 extern u8 D_8004444C[];
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 
 void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
 {
@@ -429,7 +429,7 @@ void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
         arg1[i]->unk2C->p18 = &E8[i].g;
     }
     arg1[i]->unk22 = 1;
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         arg1[i]->unk2C->s0 = 0x20;
         arg1[i]->unk2C->s2 = 0x10;
         *(s16 *)&arg1[i]->unk2C->b4 = 0x260;
@@ -455,7 +455,7 @@ void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
 #undef D_800F51C0
 #undef D_800FB3C0
 #undef D_801077C0
-#undef func_80001060
+#undef mainIsHiRes
 #undef func_80006214
 #undef func_8001ADD4_Blk700
 #undef func_8001ADD4_BlkE00
@@ -1105,9 +1105,9 @@ struct func_8001BFE4_StructA { u16 d[6]; };
 struct func_8001BFE4_StructB { u8 d[6]; };
 extern struct func_8001BFE4_StructB D_80044624;
 extern struct func_8001BFE4_StructA D_8004462C;
-extern u8 D_8008DC18;
+extern u8 gFileLoaderBusy;
 extern u8 D_801077E0[];
-void func_80001FE8(s32, u8 *, u8);
+void dmaReadRom(s32, u8 *, u8);
 s32 func_8000511C(u16);
 
 #define D_80044624 D_80044624__func_8001BFE4
@@ -1128,13 +1128,13 @@ void func_8001BFE4(u8 arg0, u16 arg1) {
     i = 0x10;
     sp2C = D_80044624;
     sp20 = D_8004462C;
-    D_8008DC18 = 1;
-    func_80001FE8(func_8000511C(sp20.d[arg0]) + sp2C.d[arg0] * (arg1 >> 1), D_801077E0, sp2C.d[arg0]);
+    gFileLoaderBusy = 1;
+    dmaReadRom(func_8000511C(sp20.d[arg0]) + sp2C.d[arg0] * (arg1 >> 1), D_801077E0, sp2C.d[arg0]);
     for (; i--;) {
         /* Wait for the countdown to expire. */
         continue;
     }
-    D_8008DC18 = 0;
+    gFileLoaderBusy = 0;
 }
 #undef D_80044624
 #undef D_8004462C

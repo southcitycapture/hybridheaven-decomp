@@ -12,7 +12,7 @@ void func_80371AF8(func_80371A40_Sub *arg0, s32 arg1) {
     z = arg0->unk74;
     cnt = &arg0->unk79;
     if (sub->unk2F8 != 0 || ++*cnt >= 5) {
-        *(u16 *)((u8 *)arg0 + 0x4C) = 0;
+        arg0->unk4C = 0;
         if (sub->unk2 <= 0 || ((sub->unk30 << 1) >> 30) != 0) {
             D_801CE330(arg0, 0, x, y, z, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0xFF, 10, 10, (0.01f), 0);
         }

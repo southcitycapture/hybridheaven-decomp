@@ -31,10 +31,10 @@ void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
     u8 enabled;
     u8 mode;
     s32 (*callback)(func_8014CE54_Struct *, s32);
-    func_8014C2B0_Struct_Table *table;
+    obj013Init_Struct_Table *table;
     u16 sound;
     func_8014CE54_Struct_Pos *pos;
-    void (*callback2)(func_8014C2B0_Struct *, func_8014C2B0_Struct_Obj **);
+    void (*callback2)(obj013Init_Struct *, obj013Init_Struct_Obj **);
     s32 action;
 
     callback = D_80182104[D_80182950[arg0->unk90].unk0];
@@ -56,7 +56,7 @@ void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
         arg0->unk94 = 0.0f;
         callback2 = D_80182268[table->unk4];
         if (callback2 != NULL) {
-            callback2((func_8014C2B0_Struct *)arg0, (func_8014C2B0_Struct_Obj **)arg1);
+            callback2((obj013Init_Struct *)arg0, (obj013Init_Struct_Obj **)arg1);
         }
         if (arg0->unkA5 != 0) {
             action = 9;

@@ -4,7 +4,7 @@ typedef struct {
     u32 w1;
 } func_80011958_Gfx;
 extern func_80011958_Gfx *D_8008D5BC;
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 extern s32 func_8000522C(u16, s32);
 
 
@@ -181,7 +181,7 @@ void func_80011958(func_80011958_Arg *arg0) {
     y0 = spr.y;
     x1 = spr.x + spr.w;
     y1 = spr.y + spr.h;
-    if (func_80001060()) {
+    if (mainIsHiRes()) {
         x0 *= 2;
         x1 *= 2;
         y0 *= 2;

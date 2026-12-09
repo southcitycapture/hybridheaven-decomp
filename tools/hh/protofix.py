@@ -22,6 +22,8 @@ _argv = sys.argv; sys.argv = ["srcbuild.py", "none"]
 sys.path.insert(0, "tools/hh"); import srcbuild as S
 sys.argv = _argv
 import features as F
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 FEATS = F.features()
 SEGS = collections.defaultdict(list)
 for (seg, n) in FEATS: SEGS[n].append(seg)
@@ -33,16 +35,27 @@ def asm_feat(name, seg):
     return FEATS[(SEGS[name][0], name)] if len(SEGS[name]) == 1 else None
 
 def arity(decl):
+    """Argument registers ($a0-$a3) the declared parameters take, comparable with features.py's `args`; None if
+    unknown. o32: a 64-bit integer takes an even-aligned register pair, so `f(u64, u64)` reads $a0-$a3 and
+    `f(u64)` $a0-$a1. (Before 12-09 every parameter counted one register: protofix took those prototypes for too
+    few arguments and rewrote them to `f();` after every loop cycle, undoing registry_decls.py's sync with the
+    unit: file011/8021B150 func_80026F58/func_80026E58, file025/801D6650 func_80034C24.)"""
     m = re.search(r"\(([^()]*)\)\s*;", decl)
     if not m: return None
     a = m.group(1).strip()
     if a == "": return None                                # already old-style
     if a == "void": return 0
     if "..." in a or re.search(r"\b(f32|f64|float|double)\b", a): return None
-    return a.count(",") + 1
+    slots = 0
+    for p in a.split(","):
+        if "*" in p or "[" in p: slots += 1                # pointers (also to 64-bit or struct types)
+        elif re.search(r"\b(struct|union)\b", p): return None    # by value: size unknown here
+        elif re.search(r"\b(s64|u64|long\s+long)\b", p): slots += slots % 2 + 2
+        else: slots += 1
+    return slots
 
 def ret_type(decl):
-    m = re.match(r"\s*(?:extern\s+)?(.*?)\b(func_[0-9A-F]{8})\s*\(", decl)
+    m = re.match((r"\s*(?:extern\s+)?(.*?)\b(" + FUNC + r")\s*\("), decl)
     return m.group(1).strip() if m else None
 
 def plan(seg, cf, snips, reg_names):

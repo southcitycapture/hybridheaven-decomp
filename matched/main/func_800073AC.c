@@ -1,4 +1,3 @@
-typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
     u8 pad0[0x68];
     u8 b68;
@@ -12,7 +11,7 @@ typedef struct {
 } Mid;
 typedef struct {
     Mid *in;
-    Vec3 pos[1];
+    Vec3f pos[1];
     u8 pad[0x80 - 0x10];
     s8 n;
 } Obj;

@@ -170,6 +170,11 @@
   "src": "src/io/sirawdma.c",
   "flags": "-DNDEBUG"
  },
+ "main/80029580": {
+  "mips": "-mips2 -o32",
+  "opt": "-O1",
+  "src": "src/io/epilinkhandle.c"
+ },
  "main/800295D0": {
   "mips": "-mips2 -o32",
   "opt": "-O1",
@@ -440,6 +445,11 @@
   "opt": "-O2",
   "src": "src/io/epirawread.c",
   "flags": "-DNDEBUG"
+ },
+ "main/80030DC0": {
+  "mips": "-mips2 -o32",
+  "opt": "-O1",
+  "src": "src/io/viswapbuf.c"
  },
  "main/80030E10": {
   "mips": "-mips2 -o32",

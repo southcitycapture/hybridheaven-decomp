@@ -238,11 +238,19 @@
    ],
    "to": "file057",
    "source": "file011's battle code creates objects from these: func_8021BF74/func_8021C198 func_80005670(arg0, D_80389AE8), and D_80389B00, D_80389BA0 likewise; in file057 each is an object descriptor {0, 0x80000000, 0, func, 0} next to file057's descriptor table D_803896A0.. (file056's words there are floats)"
+  },
+  {
+   "from": "file009",
+   "names": [
+    "D_80388500"
+   ],
+   "to": "file056",
+   "source": "file009's func_801C2494 / func_801C3A1C pass D_80388500 by value as a 12-byte struct to file008's func_8012CE9C (an animation request, with 0xA); file056 has a table of such 12-byte rows there, {s16 0x191, s16 0x19, 0x100, 6.0f}, then D_8038850C {0x191, 0x17, 0x1100, 6.0f}, D_80388518, ... that file056's own D_803885D8 points to (file057's words there are a table of small level numbers, file055's are 0x80808080 pixels); file009 is the field code that runs with file056 in the stages"
   }
  ],
  "indexed": [
   {
-   "table": "D_80175490",
+   "table": "gRoomTable",
    "count": 300,
    "index": "room",
    "segment": "file008",

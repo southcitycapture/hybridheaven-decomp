@@ -5,8 +5,8 @@ typedef struct func_80005700_Struct {
     u8 pad4[4];
     struct func_80005700_Struct *unk8;
 } func_80005700_Struct;
-extern struct func_8000582C_Struct *D_8008D768[];
-void func_80005ACC(void *arg0);
+extern struct gobjFindFrom_Struct *D_8008D768[];
+void gobjFree(void *arg0);
 
 void func_80005700(void *arg0) {
     s32 n;
@@ -18,7 +18,7 @@ void func_80005700(void *arg0) {
     if (arg0 == D_8008D5D4) {
         D_8008D5D4 = NULL;
     }
-    func_80005ACC(arg0);
+    gobjFree(arg0);
     tmp = ((func_80005700_Struct *)arg0)->unk8;
     s0 = arg0;
     arg0 = tmp;
@@ -26,7 +26,7 @@ void func_80005700(void *arg0) {
         s0->unk8 = NULL;
         while (arg0 != NULL) {
             s0 = ((func_80005700_Struct *)arg0)->unk0;
-            func_80005ACC(arg0);
+            gobjFree(arg0);
             if (((func_80005700_Struct *)arg0)->unk8 != NULL) {
                 if (s0 != NULL) {
                     D_8008D768[n] = (void *)s0;

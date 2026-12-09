@@ -4,68 +4,68 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038D918();
-u32 D_8038DC70[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D918, (u32)func_8022B4A4, 0, 0 };
+extern void cpuApeFrogManMoveInit();
+extern void cpuApeFrogManAttackThinkInit();
+u32 D_8038DC70[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuApeFrogManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuApeFrogManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500(u8 *);
-extern void func_8038CFF4();
+extern void cpuApeFrogManMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuApeFrogManMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuApeFrogManMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_8022559C func_8022559C__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8022B640 func_8022B640__func_8038CFF4
+#define D_801BBBF0 D_801BBBF0__cpuApeFrogManMove
+#define D_801BBC8C D_801BBC8C__cpuApeFrogManMove
+#define D_801BBCAC D_801BBCAC__cpuApeFrogManMove
+#define D_801BC03C D_801BC03C__cpuApeFrogManMove
+#define D_801BC3D8 D_801BC3D8__cpuApeFrogManMove
+#define func_8001EAD0 func_8001EAD0__cpuApeFrogManMove
+#define func_8001EB64 func_8001EB64__cpuApeFrogManMove
+#define func_8001EF38 func_8001EF38__cpuApeFrogManMove
+#define func_8022559C func_8022559C__cpuApeFrogManMove
+#define func_80228C20 func_80228C20__cpuApeFrogManMove
+#define func_80228D90 func_80228D90__cpuApeFrogManMove
+#define func_80228FD0 func_80228FD0__cpuApeFrogManMove
+#define func_80229260 func_80229260__cpuApeFrogManMove
+#define func_802292D0 func_802292D0__cpuApeFrogManMove
+#define func_8022B640 func_8022B640__cpuApeFrogManMove
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640();
 
 
-struct func_8038CFF4_StructR { u8 pad0[0x1C]; s32 unk1C; };
-struct func_8038CFF4_StructQ {
- u8 pad0[0xC]; struct func_8038CFF4_StructQ *unkC;
- u8 pad1[0x5C-0x10]; struct func_8038CFF4_StructR *unk5C;
+struct cpuApeFrogManMove_StructR { u8 pad0[0x1C]; s32 unk1C; };
+struct cpuApeFrogManMove_StructQ {
+ u8 pad0[0xC]; struct cpuApeFrogManMove_StructQ *unkC;
+ u8 pad1[0x5C-0x10]; struct cpuApeFrogManMove_StructR *unk5C;
 };
-struct func_8038CFF4_StructG {
- u8 pad0[0xDC]; struct func_8038CFF4_StructQ *unkDC;
- u8 pad1[0xEC-0xE0]; struct func_8038CFF4_StructQ *unkEC;
+struct cpuApeFrogManMove_StructG {
+ u8 pad0[0xDC]; struct cpuApeFrogManMove_StructQ *unkDC;
+ u8 pad1[0xEC-0xE0]; struct cpuApeFrogManMove_StructQ *unkEC;
  u8 pad2[0x232-0xF0]; s16 unk232;
  u8 pad3[0x44C-0x234]; u8 unk44C;
  u8 pad3b[0xB90-0x44D]; f32 unkB90;
  u8 pad4[0x1031-0xB94]; u8 unk1031;
 };
-struct func_8038CFF4_StructA {
- u8 pad0[0xC]; struct func_8038CFF4_StructQ *unkC;
+struct cpuApeFrogManMove_StructA {
+ u8 pad0[0xC]; struct cpuApeFrogManMove_StructQ *unkC;
  u8 pad1[0x90-0x10]; u8 unk90,unk91,unk92,pad2[2],unk95;
  s16 unk96,unk98;
 };
-struct func_8038CFF4_StructE {
+struct cpuApeFrogManMove_StructE {
  u8 pad0[6]; s16 unk6; u8 pad1[2]; s16 unkA; u8 pad2[0x30-0xC];
  union { u32 w; u16 h; struct {u16 pad:13;u16 d:3;} hb; struct {u8 b0,b1,unk32,b3;} b;} u30;
  u8 pad3[4]; u32 unk38; u8 pad5[0xA6-0x3C]; u8 unkA6; u8 pad6[0x2FC-0xA7]; u8 unk2FC;
  u8 pad7[0x312-0x2FD]; s16 unk312; u8 pad8[0x328-0x314]; u8 unk328,unk329; s16 unk32A;
 };
-struct func_8038CFF4_StructO {u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8;};
-#define G (*(struct func_8038CFF4_StructG *)D_801BBBF0)
+struct cpuApeFrogManMove_StructO {u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8;};
+#define G (*(struct cpuApeFrogManMove_StructG *)D_801BBBF0)
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
@@ -94,58 +94,58 @@ extern void func_802292D0();
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_e942e9c4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_e942e9c4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_e942e9c4
-#define D_801BC03C D_801BC03C__func_8038CFF4_e942e9c4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_e942e9c4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_e942e9c4
-#define func_8001EB64 func_8001EB64__func_8038CFF4_e942e9c4
-#define func_8001EF38 func_8001EF38__func_8038CFF4_e942e9c4
-#define func_8022559C func_8022559C__func_8038CFF4_e942e9c4
-#define func_80228C20 func_80228C20__func_8038CFF4_e942e9c4
-#define func_80228D90 func_80228D90__func_8038CFF4_e942e9c4
-#define func_80228FD0 func_80228FD0__func_8038CFF4_e942e9c4
-#define func_80229260 func_80229260__func_8038CFF4_e942e9c4
-#define func_802292D0 func_802292D0__func_8038CFF4_e942e9c4
-#define func_8022B640 func_8022B640__func_8038CFF4_e942e9c4
-#define func_8038CFF4_StructA func_8038CFF4_StructA__func_8038CFF4_e942e9c4
-#define func_8038CFF4_StructE func_8038CFF4_StructE__func_8038CFF4_e942e9c4
-#define func_8038CFF4_StructG func_8038CFF4_StructG__func_8038CFF4_e942e9c4
-#define func_8038CFF4_StructO func_8038CFF4_StructO__func_8038CFF4_e942e9c4
-#define func_8038CFF4_StructQ func_8038CFF4_StructQ__func_8038CFF4_e942e9c4
-#define func_8038CFF4_StructR func_8038CFF4_StructR__func_8038CFF4_e942e9c4
+#define D_801BBBF0 D_801BBBF0__cpuApeFrogManMove_e942e9c4
+#define D_801BBC8C D_801BBC8C__cpuApeFrogManMove_e942e9c4
+#define D_801BBCAC D_801BBCAC__cpuApeFrogManMove_e942e9c4
+#define D_801BC03C D_801BC03C__cpuApeFrogManMove_e942e9c4
+#define D_801BC3D8 D_801BC3D8__cpuApeFrogManMove_e942e9c4
+#define func_8001EAD0 func_8001EAD0__cpuApeFrogManMove_e942e9c4
+#define func_8001EB64 func_8001EB64__cpuApeFrogManMove_e942e9c4
+#define func_8001EF38 func_8001EF38__cpuApeFrogManMove_e942e9c4
+#define func_8022559C func_8022559C__cpuApeFrogManMove_e942e9c4
+#define func_80228C20 func_80228C20__cpuApeFrogManMove_e942e9c4
+#define func_80228D90 func_80228D90__cpuApeFrogManMove_e942e9c4
+#define func_80228FD0 func_80228FD0__cpuApeFrogManMove_e942e9c4
+#define func_80229260 func_80229260__cpuApeFrogManMove_e942e9c4
+#define func_802292D0 func_802292D0__cpuApeFrogManMove_e942e9c4
+#define func_8022B640 func_8022B640__cpuApeFrogManMove_e942e9c4
+#define cpuApeFrogManMove_StructA cpuApeFrogManMove_StructA__cpuApeFrogManMove_e942e9c4
+#define cpuApeFrogManMove_StructE cpuApeFrogManMove_StructE__cpuApeFrogManMove_e942e9c4
+#define cpuApeFrogManMove_StructG cpuApeFrogManMove_StructG__cpuApeFrogManMove_e942e9c4
+#define cpuApeFrogManMove_StructO cpuApeFrogManMove_StructO__cpuApeFrogManMove_e942e9c4
+#define cpuApeFrogManMove_StructQ cpuApeFrogManMove_StructQ__cpuApeFrogManMove_e942e9c4
+#define cpuApeFrogManMove_StructR cpuApeFrogManMove_StructR__cpuApeFrogManMove_e942e9c4
 
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 extern s32 func_8022B640();
-struct func_8038CFF4_StructR { u8 pad0[0x1C]; s32 unk1C; };
-struct func_8038CFF4_StructQ {
- u8 pad0[0xC]; struct func_8038CFF4_StructQ *unkC;
- u8 pad1[0x5C-0x10]; struct func_8038CFF4_StructR *unk5C;
+struct cpuApeFrogManMove_StructR { u8 pad0[0x1C]; s32 unk1C; };
+struct cpuApeFrogManMove_StructQ {
+ u8 pad0[0xC]; struct cpuApeFrogManMove_StructQ *unkC;
+ u8 pad1[0x5C-0x10]; struct cpuApeFrogManMove_StructR *unk5C;
 };
-struct func_8038CFF4_StructG {
- u8 pad0[0xDC]; struct func_8038CFF4_StructQ *unkDC;
- u8 pad1[0xEC-0xE0]; struct func_8038CFF4_StructQ *unkEC;
+struct cpuApeFrogManMove_StructG {
+ u8 pad0[0xDC]; struct cpuApeFrogManMove_StructQ *unkDC;
+ u8 pad1[0xEC-0xE0]; struct cpuApeFrogManMove_StructQ *unkEC;
  u8 pad2[0x232-0xF0]; s16 unk232;
  u8 pad3[0x44C-0x234]; u8 unk44C;
  u8 pad3b[0xB90-0x44D]; f32 unkB90;
  u8 pad4[0x1031-0xB94]; u8 unk1031;
 };
-struct func_8038CFF4_StructA {
- u8 pad0[0xC]; struct func_8038CFF4_StructQ *unkC;
+struct cpuApeFrogManMove_StructA {
+ u8 pad0[0xC]; struct cpuApeFrogManMove_StructQ *unkC;
  u8 pad1[0x90-0x10]; u8 unk90,unk91,unk92,pad2[2],unk95;
  s16 unk96,unk98;
 };
-struct func_8038CFF4_StructE {
+struct cpuApeFrogManMove_StructE {
  u8 pad0[6]; s16 unk6; u8 pad1[2]; s16 unkA; u8 pad2[0x30-0xC];
  union { u32 w; u16 h; struct {u16 pad:13;u16 d:3;} hb; struct {u8 b0,b1,unk32,b3;} b;} u30;
  u8 pad3[4]; u32 unk38; u8 pad5[0xA6-0x3C]; u8 unkA6; u8 pad6[0x2FC-0xA7]; u8 unk2FC;
  u8 pad7[0x312-0x2FD]; s16 unk312; u8 pad8[0x328-0x314]; u8 unk328,unk329; s16 unk32A;
 };
-struct func_8038CFF4_StructO {u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8;};
-#define G (*(struct func_8038CFF4_StructG *)D_801BBBF0)
+struct cpuApeFrogManMove_StructO {u8 pad0[2]; s16 unk2; u16 unk4; s16 unk6,unk8;};
+#define G (*(struct cpuApeFrogManMove_StructG *)D_801BBBF0)
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
@@ -158,12 +158,12 @@ extern void func_80228FD0();
 extern s32 func_80229260();
 extern void func_802292D0();
 
-void func_8038CFF4(struct func_8038CFF4_StructA *arg0,s32 arg1) {
+void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
  f32 sp4C, scaled, component; s16 v1,base;
- struct func_8038CFF4_StructO *o;
- struct func_8038CFF4_StructE *e,*t1;
+ struct cpuApeFrogManMove_StructO *o;
+ struct cpuApeFrogManMove_StructE *e,*t1;
  s32 a0v; u32 w,m; s16 sp26,ang; s32 d;
- struct func_8038CFF4_StructQ *q;
+ struct cpuApeFrogManMove_StructQ *q;
  base=(s16)(0x2800-G.unk232)&0x1FFF;
  q=G.unkDC;
  if(q==arg0->unkC->unkC) o=(void *)D_801BBC8C; else o=(void *)D_801BBCAC;
@@ -279,28 +279,28 @@ void func_8038CFF4(struct func_8038CFF4_StructA *arg0,s32 arg1) {
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#undef func_8038CFF4_StructA
-#undef func_8038CFF4_StructE
-#undef func_8038CFF4_StructG
-#undef func_8038CFF4_StructO
-#undef func_8038CFF4_StructQ
-#undef func_8038CFF4_StructR
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define G (*(struct func_8038CFF4_StructG *)D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_8022559C func_8022559C__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8022B640 func_8022B640__func_8038CFF4
+#undef cpuApeFrogManMove_StructA
+#undef cpuApeFrogManMove_StructE
+#undef cpuApeFrogManMove_StructG
+#undef cpuApeFrogManMove_StructO
+#undef cpuApeFrogManMove_StructQ
+#undef cpuApeFrogManMove_StructR
+#define D_801BBBF0 D_801BBBF0__cpuApeFrogManMove
+#define D_801BBC8C D_801BBC8C__cpuApeFrogManMove
+#define D_801BBCAC D_801BBCAC__cpuApeFrogManMove
+#define D_801BC03C D_801BC03C__cpuApeFrogManMove
+#define D_801BC3D8 D_801BC3D8__cpuApeFrogManMove
+#define G (*(struct cpuApeFrogManMove_StructG *)D_801BBBF0)
+#define func_8001EAD0 func_8001EAD0__cpuApeFrogManMove
+#define func_8001EB64 func_8001EB64__cpuApeFrogManMove
+#define func_8001EF38 func_8001EF38__cpuApeFrogManMove
+#define func_8022559C func_8022559C__cpuApeFrogManMove
+#define func_80228C20 func_80228C20__cpuApeFrogManMove
+#define func_80228D90 func_80228D90__cpuApeFrogManMove
+#define func_80228FD0 func_80228FD0__cpuApeFrogManMove
+#define func_80229260 func_80229260__cpuApeFrogManMove
+#define func_802292D0 func_802292D0__cpuApeFrogManMove
+#define func_8022B640 func_8022B640__cpuApeFrogManMove
 #undef G
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -320,7 +320,7 @@ void func_8038CFF4(struct func_8038CFF4_StructA *arg0,s32 arg1) {
 
 extern u8 D_801BC3D8[];
 
-struct func_8038D7E8_StructA {
+struct cpuApeFrogManChooseAttack_StructA {
     u8 pad0[0x9A];
     s16 unk9A;
     u8 pad1[0xA1 - 0x9C];
@@ -328,12 +328,12 @@ struct func_8038D7E8_StructA {
     u8 unkA2;
 };
 
-struct func_8038D7E8_StructB {
+struct cpuApeFrogManChooseAttack_StructB {
     u8 pad0[0x30];
     s32 unk30;
 };
 
-struct func_8038D7E8_StructC {
+struct cpuApeFrogManChooseAttack_StructC {
     u8 pad0[0x38];
     s32 unk38;
     u8 pad1[0xA6 - 0x3C];
@@ -347,7 +347,7 @@ extern void func_80229404();
 extern void func_80229CE0();
 extern s32 func_8022B640();
 
-s32 func_8038D7E8(struct func_8038D7E8_StructA *arg0, struct func_8038D7E8_StructC *arg1, struct func_8038D7E8_StructB *arg2) {
+s32 cpuApeFrogManChooseAttack(struct cpuApeFrogManChooseAttack_StructA *arg0, struct cpuApeFrogManChooseAttack_StructC *arg1, struct cpuApeFrogManChooseAttack_StructB *arg2) {
     if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
         func_80229404(arg1);
         arg0->unk9A = arg0->unk9A | 8;
@@ -372,7 +372,7 @@ s32 func_8038D7E8(struct func_8038D7E8_StructA *arg0, struct func_8038D7E8_Struc
 }
 
 
-struct func_8038D918_Struct {
+struct cpuApeFrogManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x92 - 0x10];
@@ -382,9 +382,9 @@ struct func_8038D918_Struct {
 
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
-extern void func_8038D990();
+extern void cpuApeFrogManAttackThink();
 
-void func_8038D918(struct func_8038D918_Struct *arg0, s32 arg1) {
+void cpuApeFrogManAttackThinkInit(struct cpuApeFrogManAttackThinkInit_Struct *arg0, s32 arg1) {
     u8 *var_a1;
     u8 *var_a2;
 
@@ -400,14 +400,14 @@ void func_8038D918(struct func_8038D918_Struct *arg0, s32 arg1) {
     }
     arg0->unk92 = 0;
     arg0->unk93 = 0;
-    func_8038D7E8(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)func_8038D990);
+    cpuApeFrogManChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, (void *)cpuApeFrogManAttackThink);
 }
 
 extern u8 D_801BBBF0[];
 extern s32 func_8022AB58();
 extern void func_8022B3E0();
-struct func_8038D990_Struct {
+struct cpuApeFrogManAttackThink_Struct {
     u8 pad0[0x91];
     u8 unk91;
     u8 unk92;
@@ -420,23 +420,23 @@ struct func_8038D990_Struct {
     void *unkB0;
 };
 
-#define func_8038D7E8 func_8038D7E8__func_8038D990
-#define func_8038D7E8_StructA func_8038D7E8_StructA__func_8038D990
-#define func_8038D7E8_StructB func_8038D7E8_StructB__func_8038D990
-#define func_8038D7E8_StructC func_8038D7E8_StructC__func_8038D990
-#define func_8038D990_Struct func_8038D990_Struct__func_8038D990
-struct func_8038D7E8_StructA {
+#define cpuApeFrogManChooseAttack cpuApeFrogManChooseAttack__cpuApeFrogManAttackThink
+#define cpuApeFrogManChooseAttack_StructA cpuApeFrogManChooseAttack_StructA__cpuApeFrogManAttackThink
+#define cpuApeFrogManChooseAttack_StructB cpuApeFrogManChooseAttack_StructB__cpuApeFrogManAttackThink
+#define cpuApeFrogManChooseAttack_StructC cpuApeFrogManChooseAttack_StructC__cpuApeFrogManAttackThink
+#define cpuApeFrogManAttackThink_Struct cpuApeFrogManAttackThink_Struct__cpuApeFrogManAttackThink
+struct cpuApeFrogManChooseAttack_StructA {
     u8 pad0[0x9A];
     s16 unk9A;
     u8 pad1[0xA1 - 0x9C];
     u8 unkA1;
     u8 unkA2;
 };
-struct func_8038D7E8_StructB {
+struct cpuApeFrogManChooseAttack_StructB {
     u8 pad0[0x30];
     s32 unk30;
 };
-struct func_8038D7E8_StructC {
+struct cpuApeFrogManChooseAttack_StructC {
     u8 pad0[0x38];
     s32 unk38;
     u8 pad1[0xA6 - 0x3C];
@@ -445,9 +445,9 @@ struct func_8038D7E8_StructC {
     u8 unk2D8;
     u8 unk2D9;
 };
-s32 func_8038D7E8(struct func_8038D7E8_StructA *arg0, struct func_8038D7E8_StructC *arg1, struct func_8038D7E8_StructB *arg2);
+s32 cpuApeFrogManChooseAttack(struct cpuApeFrogManChooseAttack_StructA *arg0, struct cpuApeFrogManChooseAttack_StructC *arg1, struct cpuApeFrogManChooseAttack_StructB *arg2);
 
-struct func_8038D990_Struct {
+struct cpuApeFrogManAttackThink_Struct {
     u8 pad0[0x91];
     u8 unk91;
     u8 unk92;
@@ -460,16 +460,16 @@ struct func_8038D990_Struct {
     void *unkB0;
 };
 
-void func_8038D990(struct func_8038D990_Struct *arg0, s32 arg1) {
-    struct func_8038D7E8_StructC *a3;
-    struct func_8038D7E8_StructB *a2;
+void cpuApeFrogManAttackThink(struct cpuApeFrogManAttackThink_Struct *arg0, s32 arg1) {
+    struct cpuApeFrogManChooseAttack_StructC *a3;
+    struct cpuApeFrogManChooseAttack_StructB *a2;
     s32 v0;
     u32 v1;
 
-    a3 = (*(s32 *)(D_801BBBF0 + 0xDC) == *(s32 *)((u8 *)arg0 + 0xC)) ? (struct func_8038D7E8_StructC *)&D_801BC03C : (struct func_8038D7E8_StructC *)D_801BC3D8;
-    a2 = (*(s32 *)(D_801BBBF0 + 0xDC) == *(s32 *)((u8 *)arg0 + 0xC)) ? (struct func_8038D7E8_StructB *)D_801BC3D8 : (struct func_8038D7E8_StructB *)&D_801BC03C;
+    a3 = (*(s32 *)(D_801BBBF0 + 0xDC) == *(s32 *)((u8 *)arg0 + 0xC)) ? (struct cpuApeFrogManChooseAttack_StructC *)&D_801BC03C : (struct cpuApeFrogManChooseAttack_StructC *)D_801BC3D8;
+    a2 = (*(s32 *)(D_801BBBF0 + 0xDC) == *(s32 *)((u8 *)arg0 + 0xC)) ? (struct cpuApeFrogManChooseAttack_StructB *)D_801BC3D8 : (struct cpuApeFrogManChooseAttack_StructB *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
-        func_8038D7E8((void *)arg0, a3, a2);
+        cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         arg0->unkA8 = 0;
         return;
     }
@@ -478,57 +478,57 @@ void func_8038D990(struct func_8038D990_Struct *arg0, s32 arg1) {
         return;
     }
     if (D_801BBBF0[0x1031] == 7) {
-        arg0->unkB0 = (void *)func_8038D990;
+        arg0->unkB0 = (void *)cpuApeFrogManAttackThink;
         func_800058DC((s32)arg0, (void *)func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a3, a2) != 0) {
         arg0->unk91 = 0;
-        func_8038D7E8((void *)arg0, a3, a2);
+        cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
     if (*(f32 *)(D_801BBBF0 + 0xB90) > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 0x10)) {
-        func_8038D7E8((void *)arg0, a3, a2);
+        cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
     if (*(f32 *)(D_801BBBF0 + 0xB90) < 30.0f && (arg0->unk9A & 0x100)) {
         arg0->unk9A = 0;
-        func_8038D7E8((void *)arg0, a3, a2);
+        cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
     v0 = a2->unk30;
     v1 = ((u32)v0 << 11) >> 30;
     if (v1 != 0 || 2 == (((u32)v0 << 3) >> 28)) {
-        func_8038D7E8((void *)arg0, a3, a2);
+        cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
     if (v1 == 0 && 2 != (((u32)v0 << 3) >> 28) && (arg0->unk9A & 8)) {
         arg0->unk9A = 0;
         arg0->unk92 = arg0->unk93;
-        func_8038D7E8((void *)arg0, a3, a2);
+        cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
     v0 = a3->unk38;
     v1 = (u32)v0 >> 31;
     if (v1 != 0 && !(((u32)v0 << 3) >> 31) && !(arg0->unk9A & 2)) {
-        func_8038D7E8((void *)arg0, a3, a2);
+        cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
     if (v1 != 0 && (((u32)v0 << 3) >> 31) && !(arg0->unk9A & 4)) {
-        func_8038D7E8((void *)arg0, a3, a2);
+        cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
     if (v1 == 0 && (arg0->unk9A & 6)) {
         arg0->unk9A = 0;
         arg0->unk92 = arg0->unk93;
-        func_8038D7E8((void *)arg0, a3, a2);
+        cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
     }
 }
-#undef func_8038D7E8
-#undef func_8038D7E8_StructA
-#undef func_8038D7E8_StructB
-#undef func_8038D7E8_StructC
-#undef func_8038D990_Struct
+#undef cpuApeFrogManChooseAttack
+#undef cpuApeFrogManChooseAttack_StructA
+#undef cpuApeFrogManChooseAttack_StructB
+#undef cpuApeFrogManChooseAttack_StructC
+#undef cpuApeFrogManAttackThink_Struct
 
 
 extern void func_8022A824();

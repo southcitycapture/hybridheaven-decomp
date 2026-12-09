@@ -21,7 +21,7 @@ struct func_801E5E74_N {
     struct func_801E5E74_P *unk24;
 };
 
-extern void func_801CF514(s32, s32, s32, u8, u8, s32);
+extern void func_801CF514(s32, s32, f32, u8, u8, s32);
 extern u8 func_801DAAF0[];
 
 s32 func_801E5E74(s32 arg0, s32 arg1)
@@ -35,6 +35,6 @@ s32 func_801E5E74(s32 arg0, s32 arg1)
   (*(head + new_var))->unk8->unk8->unk8->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
   (*(head + new_var))->unk8->unk8->unk8->unk8->unk8->unk8->unk24->unk2C->unkC = -25.5f;
   (*(head + new_var))->unk8->unk8->unk8->unk8->unk8->unk8->unk24->unk2C->unk12 = 0;
-  func_801CF514(1, 5, 0x3FC00000, 0, 0x7F, 1);
+  func_801CF514(1, 5, 1.5f, 0, 0x7F, 1);
   return 5;
 }

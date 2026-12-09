@@ -33,7 +33,7 @@ void func_801C4200(s32 arg0, s32 arg1) {
         if (D_801CC8C8 != 3) goto end;
         goto case3;
 case0:
-        func_800023A8(0);
+        joyResetRepeat(0);
         func_80020718(10);
         func_8012FE50(20, 190, 1, 1, 0);
         func_800058DC(arg0, func_801C43B0);
@@ -42,7 +42,7 @@ case1:
         func_800058DC(arg0, func_801C43BC);
         return;
 case2:
-        func_800023A8(0);
+        joyResetRepeat(0);
         func_80020718(8);
         func_800058DC(arg0, func_801C47D0);
         return;

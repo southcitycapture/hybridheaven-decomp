@@ -1,0 +1,19 @@
+#include "common.h"
+
+extern void func_800058DC(void *, void *);
+extern void func_80243B88();
+
+typedef struct obj161Main_Struct {
+    u8 pad[0x3C];
+    u16 unk3C;
+} obj161Main_Struct;
+
+extern u8 D_801BBFAC[];
+
+void obj161Main(obj161Main_Struct *arg0, void *arg1)
+{
+    if (arg0->unk3C++ >= 0x3C) {
+        D_801BBFAC[0x78] = 1;
+        func_800058DC(arg0, func_80243B88);
+    }
+}

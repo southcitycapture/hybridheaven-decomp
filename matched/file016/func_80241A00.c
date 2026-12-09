@@ -1,15 +1,15 @@
 #include "common.h"
-typedef struct func_80240A6C_Pos {
+typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
-} func_80240A6C_Pos;
-typedef struct func_80240A6C_Actor {
+} obj106Main_Pos;
+typedef struct obj106Main_Actor {
     u8 pad0[0x2C];
-    func_80240A6C_Pos *unk2C;
-} func_80240A6C_Actor;
-typedef struct func_80240A6C_Global {
+    obj106Main_Pos *unk2C;
+} obj106Main_Actor;
+typedef struct obj106Main_Global {
     u8 pad0[0xE0];
-    func_80240A6C_Actor *unkE0;
+    obj106Main_Actor *unkE0;
     u8 padE4[0x2A4 - 0xE4];
     f32 unk2A4;
     f32 unk2A8;
@@ -33,8 +33,8 @@ typedef struct func_80240A6C_Global {
     u8 unkF46;
     u8 unkF47;
     u8 unkF48;
-} func_80240A6C_Global;
-extern func_80240A6C_Global D_801BBBF0;
+} obj106Main_Global;
+extern obj106Main_Global D_801BBBF0;
 extern void func_80005700(void *);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern s32 func_8012C6B4(s32);

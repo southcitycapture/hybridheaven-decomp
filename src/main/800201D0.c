@@ -1,26 +1,26 @@
-#define func_80020F60 func_80020F60__merge_frozen
-#define func_80022C8C func_80022C8C__merge_frozen
-#define func_80022A84 func_80022A84__merge_frozen
+#define sndServeRequests sndServeRequests__merge_frozen
+#define sndAddSlot sndAddSlot__merge_frozen
+#define sndSetPan sndSetPan__merge_frozen
 #include "common.h"
-extern void func_80023BF4(void);
+extern void trkSetPitch(void);
 extern s32 func_80023D04();
-extern void func_80024180(void);
-extern void func_80024358(void);
-extern void func_80024780(u8);
-extern void func_80025768(void);
-extern void func_8002507C(void);
-extern void func_80028F60(s32, void *, s32);
+extern void trkEnvAttack(void);
+extern void trkEnvTick(void);
+extern void sndCmdDrumInstrument(u8);
+extern void sndCmdPitchBendNote(void);
+extern void sndCmdVibratoReset(void);
+extern void alSynStartVoice(s32, void *, s32);
 extern u8 *D_800CBDA0;
 
 
-typedef struct { s32 a, b, c, d; s32 e; void *f; s32 g; s8 h; void *i; } func_800201D0_StructA;
-typedef struct { s32 a, b, c; } func_800201D0_StructB;
+typedef struct { s32 a, b, c, d; s32 e; void *f; s32 g; s8 h; void *i; } sndInit_StructA;
+typedef struct { s32 a, b, c; } sndInit_StructB;
 
-extern void func_80001FE8();
-extern void func_8001F8A0();
-extern void func_800203C4();
-extern void func_80028694();
-extern void func_800305D0();
+extern void dmaReadRom();
+extern void amCreateAudioMgr();
+extern void sndInitPlayer();
+extern void alBnkfNew();
+extern void alHeapInit();
 extern s32 D_80047960[];
 extern s32 D_80047978[];
 extern s32 D_80047990[];
@@ -33,32 +33,32 @@ extern u8 D_80096AB0[];
 extern u8 D_80191520[];
 
 /* GGA: sndInit */
-#define D_80096A98 D_80096A98__func_800201D0
-#define func_800201D0_StructA func_800201D0_StructA__func_800201D0
-#define func_800201D0_StructB func_800201D0_StructB__func_800201D0
-#define func_800203C4 func_800203C4__func_800201D0
-#define func_800203C4_Struct func_800203C4_Struct__func_800201D0
-#define func_8002059C_A func_8002059C_A__func_800201D0
-#define func_8002059C_B func_8002059C_B__func_800201D0
-#define func_8002059C_C func_8002059C_C__func_800201D0
-#define func_8002059C_T func_8002059C_T__func_800201D0
-typedef struct func_8002059C_C { u8 pad[0x8]; s32 v8; } func_8002059C_C;
-typedef struct func_8002059C_B { u8 pad[0x10]; func_8002059C_C *p10; } func_8002059C_B;
-typedef struct func_8002059C_A { u8 pad[0xC]; func_8002059C_B *arr[1]; } func_8002059C_A;
-typedef struct func_8002059C_T { u8 pad[4]; func_8002059C_A *p4; } func_8002059C_T;
-extern func_8002059C_T *D_80096A98[];
+#define D_80096A98 D_80096A98__sndInit
+#define sndInit_StructA sndInit_StructA__sndInit
+#define sndInit_StructB sndInit_StructB__sndInit
+#define sndInitPlayer sndInitPlayer__sndInit
+#define sndInitPlayer_Struct sndInitPlayer_Struct__sndInit
+#define sndInitVoices_A sndInitVoices_A__sndInit
+#define sndInitVoices_B sndInitVoices_B__sndInit
+#define sndInitVoices_C sndInitVoices_C__sndInit
+#define sndInitVoices_T sndInitVoices_T__sndInit
+typedef struct sndInitVoices_C { u8 pad[0x8]; s32 v8; } sndInitVoices_C;
+typedef struct sndInitVoices_B { u8 pad[0x10]; sndInitVoices_C *p10; } sndInitVoices_B;
+typedef struct sndInitVoices_A { u8 pad[0xC]; sndInitVoices_B *arr[1]; } sndInitVoices_A;
+typedef struct sndInitVoices_T { u8 pad[4]; sndInitVoices_A *p4; } sndInitVoices_T;
+extern sndInitVoices_T *D_80096A98[];
 extern void (*D_80047E0C[])(void);
-typedef struct func_800203C4_Struct { s32 unk0; void *unk4; void *unk8; } func_800203C4_Struct;
-void func_800203C4(func_800203C4_Struct *arg0);
+typedef struct sndInitPlayer_Struct { s32 unk0; void *unk4; void *unk8; } sndInitPlayer_Struct;
+void sndInitPlayer(sndInitPlayer_Struct *arg0);
 
 
-typedef struct { s32 a, b, c, d; s32 e; void *f; s32 g; s8 h; void *i; } func_800201D0_StructA;
-typedef struct { s32 a, b, c; } func_800201D0_StructB;
+typedef struct { s32 a, b, c, d; s32 e; void *f; s32 g; s8 h; void *i; } sndInit_StructA;
+typedef struct { s32 a, b, c; } sndInit_StructB;
 
 /* GGA: sndInit */
-void func_800201D0(void) {
-    func_800201D0_StructA a;
-    func_800201D0_StructB b;
+void sndInit(void) {
+    sndInit_StructA a;
+    sndInit_StructB b;
     s32 i;
     s32 off;
     s32 n;
@@ -68,20 +68,20 @@ void func_800201D0(void) {
     for (i = 0; i < 0x100000;) {
         i++;
     }
-    func_800305D0(D_80096A88, D_80096AB0, 0x35000);
+    alHeapInit(D_80096A88, D_80096AB0, 0x35000);
     off = 0;
     for (j = 0; j < 6; j++) {
         n = D_80047978[j] - D_80047960[j];
         s = D_80047960[j];
-        D_80096A98[j] = (func_8002059C_T *)(D_80191520 + off);
+        D_80096A98[j] = (sndInitVoices_T *)(D_80191520 + off);
         for (i = 0; i != n; i++) {
             (D_80191520 + off)[i] = 0;
         }
-        func_80001FE8(s, D_80096A98[j], n);
+        dmaReadRom(s, D_80096A98[j], n);
         off += n;
     }
     for (j = 0; j < 6; j++) {
-        func_80028694(D_80096A98[j], D_80047990[j]);
+        alBnkfNew(D_80096A98[j], D_80047990[j]);
     }
     a.a = 0x10;
     a.b = 0x10;
@@ -94,24 +94,24 @@ void func_800201D0(void) {
     b.a = 0xAC44;
     b.b = 1;
     b.c = 0x1000;
-    func_8001F8A0(&a, 0xC, &b);
-    func_800203C4((func_800203C4_Struct *)D_80096A70);
+    amCreateAudioMgr(&a, 0xC, &b);
+    sndInitPlayer((sndInitPlayer_Struct *)D_80096A70);
     for (i = 0; i < 0x100000;) {
         i++;
     }
 }
 #undef D_80096A98
-#undef func_800201D0_StructA
-#undef func_800201D0_StructB
-#undef func_800203C4
-#undef func_800203C4_Struct
-#undef func_8002059C_A
-#undef func_8002059C_B
-#undef func_8002059C_C
-#undef func_8002059C_T
+#undef sndInit_StructA
+#undef sndInit_StructB
+#undef sndInitPlayer
+#undef sndInitPlayer_Struct
+#undef sndInitVoices_A
+#undef sndInitVoices_B
+#undef sndInitVoices_C
+#undef sndInitVoices_T
 
-extern s32 D_800498F0;
-extern u16 D_800CBAB2;
+extern s32 alGlobals;
+extern u16 gSndTicks;
 extern u8 D_800CBAB5;
 extern s8 D_800CBAB6;
 extern u8 D_800CBAB7;
@@ -121,18 +121,18 @@ extern u8 D_800CBAB0;
 extern u8 D_800CBB22;
 #define func_80020460 func_80020460__decl81
 extern s32 func_80020460(s32);
-extern void func_80032A60(s32, void *, u8 *, u8 *);
-typedef struct func_800203C4_Struct { s32 unk0; void *unk4; void *unk8; } func_800203C4_Struct;
+extern void alSynAddPlayer(s32, void *, u8 *, u8 *);
+typedef struct sndInitPlayer_Struct { s32 unk0; void *unk4; void *unk8; } sndInitPlayer_Struct;
 
 /* GGA: sndInitPlayer */
-void func_800203C4(func_800203C4_Struct *arg0) {
+void sndInitPlayer(sndInitPlayer_Struct *arg0) {
     D_800CBAB0 = 8;
-    D_800CBAB2 = D_800CBB22 = D_800CBAB5 = D_800CBAB8 = *(u8 *)&D_800CBB21 = 0;
+    gSndTicks = D_800CBB22 = D_800CBAB5 = D_800CBAB8 = *(u8 *)&D_800CBB21 = 0;
     D_800CBAB7 = D_800CBAB6 = 0;
     arg0->unk0 = 0;
     arg0->unk8 = (void *)func_80020460;
     arg0->unk4 = arg0;
-    func_80032A60(D_800498F0, arg0, &D_800CBAB5, &D_800CBB22);
+    alSynAddPlayer(alGlobals, arg0, &D_800CBAB5, &D_800CBB22);
 }
 #undef func_80020460
 
@@ -142,7 +142,7 @@ void func_800203C4(func_800203C4_Struct *arg0) {
 #define D_800CBDB0 D_800CBDB0__func_80020460
 #define D_800CBDB3 D_800CBDB3__func_80020460
 #define D_800CBDD0 D_800CBDD0__func_80020460
-#define func_8002059C func_8002059C__func_80020460
+#define sndInitVoices sndInitVoices__func_80020460
 #define func_800211B4 func_800211B4__func_80020460
 #define func_800213DC func_800213DC__func_80020460
 #define func_80021EB8 func_80021EB8__func_80020460
@@ -156,7 +156,7 @@ extern u8 D_800CBDB0[];
 extern u8 D_800CBDB3;
 extern u8 D_800CBDD0;
 extern void (*D_80047E0C[])(void);
-void func_8002059C(void);
+void sndInitVoices(void);
 void func_800211B4(void);
 void func_800213DC(void);
 extern void func_80021EB8();
@@ -165,7 +165,7 @@ void func_80022778(u8 arg0);
 void func_80022DC0(void);
 
 
-extern void func_80020F60(void);
+extern void sndServeRequests(void);
 s32 func_80020460(s32 arg0) {
     u32 w;
     u8 *end;
@@ -173,7 +173,7 @@ s32 func_80020460(s32 arg0) {
 
     if (D_800CBAB0 != 0) {
         if (D_800CBAB0 == 8) {
-            func_8002059C();
+            sndInitVoices();
         }
         D_800CBAB0--;
     } else {
@@ -205,10 +205,10 @@ loop:
             func_800213DC();
         }
         if (D_800CBAB1 == 0) {
-            func_80020F60();
+            sndServeRequests();
         }
         func_80022DC0();
-        D_800CBAB2++;
+        gSndTicks++;
     }
     return 0x1388;
 }
@@ -218,7 +218,7 @@ loop:
 #undef D_800CBDB0
 #undef D_800CBDB3
 #undef D_800CBDD0
-#undef func_8002059C
+#undef sndInitVoices
 #undef func_800211B4
 #undef func_800213DC
 #undef func_80021EB8
@@ -226,13 +226,13 @@ loop:
 #undef func_80022778
 #undef func_80022DC0
 
-#define D_80096A98 D_80096A98__func_8002059C
+#define D_80096A98 D_80096A98__sndInitVoices
 
-typedef struct func_8002059C_C { u8 pad[0x8]; s32 v8; } func_8002059C_C;
-typedef struct func_8002059C_B { u8 pad[0x10]; func_8002059C_C *p10; } func_8002059C_B;
-typedef struct func_8002059C_A { u8 pad[0xC]; func_8002059C_B *arr[1]; } func_8002059C_A;
-typedef struct func_8002059C_T { u8 pad[4]; func_8002059C_A *p4; } func_8002059C_T;
-typedef struct func_8002059C_S {
+typedef struct sndInitVoices_C { u8 pad[0x8]; s32 v8; } sndInitVoices_C;
+typedef struct sndInitVoices_B { u8 pad[0x10]; sndInitVoices_C *p10; } sndInitVoices_B;
+typedef struct sndInitVoices_A { u8 pad[0xC]; sndInitVoices_B *arr[1]; } sndInitVoices_A;
+typedef struct sndInitVoices_T { u8 pad[4]; sndInitVoices_A *p4; } sndInitVoices_T;
+typedef struct sndInitVoices_S {
     u8 pad[0xC];
     u8 unkC;
     u8 unkD;
@@ -244,49 +244,49 @@ typedef struct func_8002059C_S {
     f32 unkB0;
     u16 unkB4;
     u16 unkB6;
-} func_8002059C_S;
-typedef struct func_8002059C_L { s16 a; s16 b; s8 c; } func_8002059C_L;
+} sndInitVoices_S;
+typedef struct sndInitVoices_L { s16 a; s16 b; s8 c; } sndInitVoices_L;
 
 extern u32 D_801B5520;
 extern void *D_800CBDA4;
 extern u8 D_800CBBE0[];
 extern void func_80022528(void);
-extern func_8002059C_T *D_80096A98[];
+extern sndInitVoices_T *D_80096A98[];
 extern s32 D_800CBE08;
 extern u8 D_801B62A0[];
-extern s32 func_800288C8(s32, void *, func_8002059C_L *);
-extern void func_80033D20(s32, void *, s32, f32, s32, s32, s32, s32);
-extern s32 func_80030930(s32, s32, s32);
+extern s32 alSynAllocVoice(s32, void *, sndInitVoices_L *);
+extern void alSynStartVoiceParams(s32, void *, s32, f32, s32, s32, s32, s32);
+extern s32 alSynGetFXRef(s32, s32, s32);
 
-#define P ((func_8002059C_S *)D_800CBDA4)
+#define P ((sndInitVoices_S *)D_800CBDA4)
 
 /* GGA: sndInitVoices */
 #undef D_80096A98
 #undef P
-#define func_800288C8 func_800288C8__func_8002059C_762b68b6
+#define alSynAllocVoice alSynAllocVoice__sndInitVoices_762b68b6
 
 
-typedef struct func_8002059C_StructWave {
+typedef struct sndInitVoices_StructWave {
     u8 pad[0x8];
     s32 v8;
-} func_8002059C_StructWave;
+} sndInitVoices_StructWave;
 
-typedef struct func_8002059C_StructInstrument {
+typedef struct sndInitVoices_StructInstrument {
     u8 pad[0x10];
-    func_8002059C_StructWave *p10;
-} func_8002059C_StructInstrument;
+    sndInitVoices_StructWave *p10;
+} sndInitVoices_StructInstrument;
 
-typedef struct func_8002059C_StructBank {
+typedef struct sndInitVoices_StructBank {
     u8 pad[0xC];
-    func_8002059C_StructInstrument *arr[1];
-} func_8002059C_StructBank;
+    sndInitVoices_StructInstrument *arr[1];
+} sndInitVoices_StructBank;
 
-typedef struct func_8002059C_StructBankEntry {
+typedef struct sndInitVoices_StructBankEntry {
     u8 pad[4];
-    func_8002059C_StructBank *p4;
-} func_8002059C_StructBankEntry;
+    sndInitVoices_StructBank *p4;
+} sndInitVoices_StructBankEntry;
 
-typedef struct func_8002059C_StructTrack {
+typedef struct sndInitVoices_StructTrack {
     u8 pad[0xC];
     u8 unkC;
     u8 unkD;
@@ -298,36 +298,36 @@ typedef struct func_8002059C_StructTrack {
     f32 unkB0;
     u16 unkB4;
     u16 unkB6;
-} func_8002059C_StructTrack;
+} sndInitVoices_StructTrack;
 
-typedef struct func_8002059C_StructVoiceConfig {
+typedef struct sndInitVoices_StructVoiceConfig {
     s16 a;
     s16 b;
     s8 c;
-} func_8002059C_StructVoiceConfig;
+} sndInitVoices_StructVoiceConfig;
 
-extern s32 func_800288C8(s32, void *, func_8002059C_StructVoiceConfig *);
+extern s32 alSynAllocVoice(s32, void *, sndInitVoices_StructVoiceConfig *);
 
-#define P ((func_8002059C_StructTrack *)D_800CBDA4)
+#define P ((sndInitVoices_StructTrack *)D_800CBDA4)
 
-void func_8002059C(void) {
-    func_8002059C_StructVoiceConfig sp70;
+void sndInitVoices(void) {
+    sndInitVoices_StructVoiceConfig sp70;
     s32 i;
     void *voice;
-    func_8002059C_StructBank *a;
-    func_8002059C_StructInstrument *b;
-    func_8002059C_StructWave *c;
+    sndInitVoices_StructBank *a;
+    sndInitVoices_StructInstrument *b;
+    sndInitVoices_StructWave *c;
 
     for (i = 0; i < 16; i++) {
         voice = &D_800CBBE0[i * 0x1C];
         sp70.a = 0xA;
         sp70.b = 0;
         sp70.c = 0;
-        func_800288C8(D_800498F0, voice, &sp70);
+        alSynAllocVoice(alGlobals, voice, &sp70);
         D_800CBDA4 = (u8 *)&D_801B5520 + i * 0xD8;
-        ((func_8002059C_StructTrack *)D_800CBDA4)->unkD = 0;
+        ((sndInitVoices_StructTrack *)D_800CBDA4)->unkD = 0;
         P->unkC = P->unkD;
-        a = ((func_8002059C_StructBankEntry *)D_80096A98[P->unkC])->p4;
+        a = ((sndInitVoices_StructBankEntry *)D_80096A98[P->unkC])->p4;
         b = a->arr[P->unkD];
         c = b->p10;
         P->unk14 = c->v8;
@@ -335,15 +335,15 @@ void func_8002059C(void) {
         P->unkB4 = 0;
         P->unkB6 = 0;
         P->unkE = 1;
-        func_80033D20(D_800498F0, voice, P->unk14, 1.0f, 0, 0x40, 0, 0);
+        alSynStartVoiceParams(alGlobals, voice, P->unk14, 1.0f, 0, 0x40, 0, 0);
     }
     func_80022528();
-    D_800CBE08 = func_80030930(D_800498F0, 0, 0);
+    D_800CBE08 = alSynGetFXRef(alGlobals, 0, 0);
 }
 #undef P
-#undef func_800288C8
-#define D_80096A98 D_80096A98__func_8002059C
-#define P ((func_8002059C_S *)D_800CBDA4)
+#undef alSynAllocVoice
+#define D_80096A98 D_80096A98__sndInitVoices
+#define P ((sndInitVoices_S *)D_800CBDA4)
 #undef P
 #undef D_80096A98
 
@@ -373,7 +373,7 @@ void func_80020770(u16 arg0, u8 arg1) {
 
 
 /* GGA: sndPlayVol */
-void func_800207A0(u16 arg0, u8 arg1) {
+void sndPlayVol(u16 arg0, u8 arg1) {
     func_800207D0(arg0, 0, arg1);
 }
 
@@ -391,7 +391,6 @@ void func_800207D0(u16 id, u8 pan, u8 vol) {
     u16 *idp;
     u32 req;
     s32 i;
-    u8 flag;
 
     if (id) {
         idp = &id;
@@ -415,9 +414,8 @@ void func_800207D0(u16 id, u8 pan, u8 vol) {
             }
             D_800CBB28[D_800CBB22] = req;
             D_800CBB22++;
-            flag = 1;
             if (*idp >= 0x607 && *idp < 0x634) {
-                D_800CBBD8[0] = flag;
+                D_800CBBD8[0] = 1;
             }
         }
         D_800CBAB1 = 0;
@@ -455,16 +453,16 @@ void func_800208C4(u16 arg0) {
 }
 
 extern u8 D_800CBB20;
-typedef struct { u16 a; s16 b; u8 c; u8 p; } func_8002096C_Struct;
-extern func_8002096C_Struct D_800CBAF0[];
+typedef struct { u16 a; s16 b; u8 c; u8 p; } sndSetParam_Struct;
+extern sndSetParam_Struct D_800CBAF0[];
 
 /* GGA: sndSetParam */
-void func_8002096C(arg0, arg1, arg2)
+void sndSetParam(arg0, arg1, arg2)
 u16 arg0;
 u8 arg1;
 s16 arg2;
 {
-    func_8002096C_Struct *p;
+    sndSetParam_Struct *p;
     s32 n = D_800CBB20;
     if (n < 8 && arg0 != 0 && arg1 < 3) {
         p = &D_800CBAF0[n];
@@ -476,11 +474,11 @@ s16 arg2;
     }
 }
 
-#define func_80024114 func_80024114__func_800209E4
-#undef func_80024114
+#define trkScaleTicks trkScaleTicks__sndParamValue
+#undef trkScaleTicks
 
 /* GGA: sndParamValue */
-s32 func_800209E4(arg0, arg1)
+s32 sndParamValue(arg0, arg1)
 u8 arg0;
 u8 arg1;
 {
@@ -501,69 +499,69 @@ u8 arg1;
     }
     return D_800CBAF0[arg0].b;
 }
-#undef func_80024114
+#undef trkScaleTicks
 
 
-typedef struct func_80020A7C_Struct {
+typedef struct sndApplyParam_Struct {
     u32 unk0;
     u8 pad4[0xA2 - 0x4];
     s16 unkA2[(0xD8 - 0xA2) / 2];
-} func_80020A7C_Struct;
+} sndApplyParam_Struct;
 
-#define func_800209E4 func_800209E4__decl241
-extern s16 func_800209E4(u8, u8);
+#define sndParamValue sndParamValue__decl241
+extern s16 sndParamValue(u8, u8);
 
 /* GGA: sndApplyParam */
-#undef func_800209E4
-#define D_800CBAF0 D_800CBAF0__func_80020A7C
-#define func_8002096C_Struct func_8002096C_Struct__func_80020A7C
-#define func_800209E4 func_800209E4__func_80020A7C
-#define func_80020A7C_Struct func_80020A7C_Struct__func_80020A7C
-typedef struct { u16 a; s16 b; u8 c; u8 p; } func_8002096C_Struct;
-extern func_8002096C_Struct D_800CBAF0[];
-extern s32 func_800209E4(arg0, arg1);
+#undef sndParamValue
+#define D_800CBAF0 D_800CBAF0__sndApplyParam
+#define sndSetParam_Struct sndSetParam_Struct__sndApplyParam
+#define sndParamValue sndParamValue__sndApplyParam
+#define sndApplyParam_Struct sndApplyParam_Struct__sndApplyParam
+typedef struct { u16 a; s16 b; u8 c; u8 p; } sndSetParam_Struct;
+extern sndSetParam_Struct D_800CBAF0[];
+extern s32 sndParamValue(arg0, arg1);
 
 
-typedef struct func_80020A7C_Struct {
+typedef struct sndApplyParam_Struct {
     u32 unk0;
     u8 pad4[0xA2 - 0x4];
     s16 unkA2[(0xD8 - 0xA2) / 2];
-} func_80020A7C_Struct;
+} sndApplyParam_Struct;
 
-void func_80020A7C(s32 arg0) {
+void sndApplyParam(s32 arg0) {
     extern s16 D_80047E00[][2];
     s32 result;
     s32 value;
     s32 i;
     u32 index;
     s16 *limits;
-    func_8002096C_Struct *config;
+    sndSetParam_Struct *config;
 
     config = &D_800CBAF0[arg0];
     index = config->c;
     for (i = 0; i < 16; i++) {
-        D_800CBDA4 = &((func_80020A7C_Struct *)&D_801B5520)[i];
-        if (config->a == (((func_80020A7C_Struct *)D_800CBDA4)->unk0 & 0x7FFF)) {
+        D_800CBDA4 = &((sndApplyParam_Struct *)&D_801B5520)[i];
+        if (config->a == (((sndApplyParam_Struct *)D_800CBDA4)->unk0 & 0x7FFF)) {
             limits = D_80047E00[index];
-            result = func_800209E4((u8)arg0, (u8)index);
+            result = sndParamValue((u8)arg0, (u8)index);
             value = result;
             if (result < limits[0]) {
                 value = limits[0];
             } else if (limits[1] < result) {
                 value = limits[1];
             }
-            if ((s16)value != ((func_80020A7C_Struct *)D_800CBDA4)->unkA2[index]) {
-                ((func_80020A7C_Struct *)D_800CBDA4)->unkA2[index] = value;
+            if ((s16)value != ((sndApplyParam_Struct *)D_800CBDA4)->unkA2[index]) {
+                ((sndApplyParam_Struct *)D_800CBDA4)->unkA2[index] = value;
             }
         }
     }
 }
 #undef D_800CBAF0
-#undef func_8002096C_Struct
-#undef func_800209E4
-#undef func_80020A7C_Struct
-#define func_800209E4 func_800209E4__decl241
-#undef func_800209E4
+#undef sndSetParam_Struct
+#undef sndParamValue
+#undef sndApplyParam_Struct
+#define sndParamValue sndParamValue__decl241
+#undef sndParamValue
 
 extern u8 D_800CBAD0[];
 
@@ -743,15 +741,15 @@ s32 func_80020EA0(s32 arg0) {
 }
 #undef func_80020EA0_Struct
 
-#undef func_80020F60
-#undef func_80022C8C
-#define D_800CBB28 D_800CBB28__func_80020F60
-#define D_800CBB48 D_800CBB48__func_80020F60
-#define func_80020A7C func_80020A7C__func_80020F60
-#define func_80021094 func_80021094__func_80020F60
-#define func_80021968 func_80021968__func_80020F60
-#define func_80021EB8 func_80021EB8__func_80020F60
-#define func_80022C8C func_80022C8C__func_80020F60
+#undef sndServeRequests
+#undef sndAddSlot
+#define D_800CBB28 D_800CBB28__sndServeRequests
+#define D_800CBB48 D_800CBB48__sndServeRequests
+#define sndApplyParam sndApplyParam__sndServeRequests
+#define func_80021094 func_80021094__sndServeRequests
+#define func_80021968 func_80021968__sndServeRequests
+#define func_80021EB8 func_80021EB8__sndServeRequests
+#define sndAddSlot sndAddSlot__sndServeRequests
 extern s32 D_800CBB48;
 void func_80021EB8(void);
 
@@ -759,11 +757,11 @@ void func_80021EB8(void);
 extern u32 D_800CBB28[];
 void func_80021094(void);
 void func_80021968(s32);
-void func_80022C8C(void);
-void func_80020A7C(s32);
+void sndAddSlot(void);
+void sndApplyParam(s32);
 
 /* GGA: sndServeRequests */
-void func_80020F60(void) {
+void sndServeRequests(void) {
     s32 i = 0;
     u16 id;
 
@@ -780,26 +778,26 @@ void func_80020F60(void) {
         } else if (id < 0x8000) {
             func_80021968(0);
         } else {
-            func_80022C8C();
+            sndAddSlot();
         }
     }
     i = 0;
     func_80021094();
     while (D_800CBB20 != 0) {
-        func_80020A7C(i);
+        sndApplyParam(i);
         i++;
         D_800CBB20--;
     }
 }
 #undef D_800CBB28
 #undef D_800CBB48
-#undef func_80020A7C
+#undef sndApplyParam
 #undef func_80021094
 #undef func_80021968
 #undef func_80021EB8
-#undef func_80022C8C
-#define func_80020F60 func_80020F60__merge_frozen
-#define func_80022C8C func_80022C8C__merge_frozen
+#undef sndAddSlot
+#define sndServeRequests sndServeRequests__merge_frozen
+#define sndAddSlot sndAddSlot__merge_frozen
 
 
 typedef struct func_80021094_Struct {
@@ -926,7 +924,7 @@ extern func_800213DC_Struct D_800CBDD8[];
 extern u8 D_800CBDD0;
 extern void (*D_80047E0C[])(void);
 extern void func_80021518();
-extern void func_80021824();
+extern void sndStartSlide();
 extern void func_80021EB8(void);
 
 void func_800213DC(void)
@@ -964,15 +962,15 @@ void func_800213DC(void)
         break;
 
       case 2:
-        func_80021824(0);
+        sndStartSlide(0);
         break;
 
       case 3:
-        func_80021824(1);
+        sndStartSlide(1);
         break;
 
       case 4:
-        func_80021824(2);
+        sndStartSlide(2);
         break;
 
     }
@@ -987,7 +985,7 @@ void func_800213DC(void)
 #define func_800213DC_Struct func_800213DC_Struct__func_80021518
 #define func_80021EB8_StructState func_80021EB8_StructState__func_80021518
 #define func_80022694 func_80022694__func_80021518
-#define func_80022874 func_80022874__func_80021518
+#define sndStopTrack sndStopTrack__func_80021518
 #define state ((func_80021EB8_StructState *) D_800CBAD8)
 typedef struct { u16 a; u8 t; u8 p[3]; } func_800213DC_Struct;
 extern func_800213DC_Struct D_800CBDD8[];
@@ -1109,7 +1107,7 @@ typedef struct SndFade {
     /* 0x2 */ u16 level;
 } SndFade;
 extern void func_80022694(void);
-extern void func_80022874(s32);
+extern void sndStopTrack(s32);
 
 void func_80021518(u32 arg0)
 {
@@ -1158,7 +1156,7 @@ void func_80021518(u32 arg0)
     } else {
         for (i = 0; i < 20; i++) {
             if ((((SndTrack *)&D_801B5520)[i].id & 0x7FFF) == arg0) {
-                func_80022874(i);
+                sndStopTrack(i);
             }
         }
     }
@@ -1170,12 +1168,12 @@ void func_80021518(u32 arg0)
 #undef func_800213DC_Struct
 #undef func_80021EB8_StructState
 #undef func_80022694
-#undef func_80022874
+#undef sndStopTrack
 
-#define D_800CBDD8 D_800CBDD8__func_80021824
-#define D_801B5520 D_801B5520__func_80021824
-#define func_80021EB8_StructEvent func_80021EB8_StructEvent__func_80021824
-#define func_80021EB8_StructState func_80021EB8_StructState__func_80021824
+#define D_800CBDD8 D_800CBDD8__sndStartSlide
+#define D_801B5520 D_801B5520__sndStartSlide
+#define func_80021EB8_StructEvent func_80021EB8_StructEvent__sndStartSlide
+#define func_80021EB8_StructState func_80021EB8_StructState__sndStartSlide
 #define event ((func_80021EB8_StructEvent *) entry)
 #define state ((func_80021EB8_StructState *) D_800CBAD8)
 typedef struct func_80021EB8_StructEvent {
@@ -1391,7 +1389,7 @@ extern SndCmd D_800CBDD8[]; /* GGA gSndEventQueue */
 extern SndTrack D_801B5520[]; /* GGA gSndTracks */
 
 /* GGA: sndStartSlide */
-void func_80021824(s32 kind, u32 id) {
+void sndStartSlide(s32 kind, u32 id) {
     u8 ticks = D_800CBDD8[D_800CBDD0].ticks;
     s16 target = D_800CBDD8[D_800CBDD0].target;
     s32 i;
@@ -1913,11 +1911,11 @@ loaded:
 #undef func_800227EC
 
 
-extern u8 *func_80003824(u32, u8 *, s32);
+extern u8 *romDecode(u32, u8 *, s32);
 extern void func_80022128(u16, u8);
 extern u8 *D_800479E8[];
 extern u8 *D_80047BF4[];
-extern u8 D_8008DC18;
+extern u8 gFileLoaderBusy;
 extern s8 D_800CBB21;
 extern u16 D_800CBB4C;
 extern u8 D_800CBB4E;
@@ -1945,7 +1943,7 @@ void func_80022044(void) {
     s32 bank;
 
     if (--D_800CBB4E == 0) {
-        if (D_8008DC18 != 0) {
+        if (gFileLoaderBusy != 0) {
             D_800CBB4E = 1;
             return;
         }
@@ -1954,9 +1952,9 @@ void func_80022044(void) {
         size = D_80047BF4[index] - D_800479E8[index];
         bank = D_80153072[index].bank;
         if (bank != 0) {
-            func_80003824(D_800479E8[index], D_801B8600 + (bank << 12) - 0x1000, size);
+            romDecode(D_800479E8[index], D_801B8600 + (bank << 12) - 0x1000, size);
         } else {
-            func_80003824(D_800479E8[index], D_801B6600, size);
+            romDecode(D_800479E8[index], D_801B6600, size);
         }
         func_80022128(D_800CBB4C, 5);
         D_800CBB4C = 0;
@@ -2033,16 +2031,16 @@ void func_80022128(u16 arg0, u8 arg1)
 
 #define D_800CBAC4 D_800CBAC4__func_80022214
 #define D_800CBAC8 D_800CBAC8__func_80022214
-#define func_80022B6C_Struct func_80022B6C_Struct__func_80022214
-#define func_80026950 func_80026950__func_80022214
-#define func_80030770 func_80030770__func_80022214
-typedef struct func_80022B6C_Struct {
+#define sndStartRamp_Struct sndStartRamp_Struct__func_80022214
+#define alSynSetVol alSynSetVol__func_80022214
+#define alSynSetFXMix alSynSetFXMix__func_80022214
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
-extern func_80022B6C_Struct D_800CBAC4[];
+} sndStartRamp_Struct;
+extern sndStartRamp_Struct D_800CBAC4[];
 extern u16 D_800CBAC8[];
-void func_80026950(s32, void *, s32, s32);
+void alSynSetVol(s32, void *, s32, s32);
 
 
 typedef struct func_80022214_Track {
@@ -2111,7 +2109,7 @@ typedef struct func_80022214_Seq {
     u8 **unk8;
     s16 unkC[3];
 } func_80022214_Seq;
-extern void func_80030770(s32, void *, u8);
+extern void alSynSetFXMix(s32, void *, u8);
 #define seq ((func_80022214_Seq *)D_800CBAD8)
 
 void func_80022214(s32 arg0) {
@@ -2142,10 +2140,10 @@ void func_80022214(s32 arg0) {
         if (idx < 16) {
             if (t->unk10 != D_800CBAD0[flag]) {
                 t->unk10 = D_800CBAD0[flag];
-                func_80030770(D_800498F0, D_800CBBE0 + idx * 0x1C, t->unk10);
+                alSynSetFXMix(alGlobals, D_800CBBE0 + idx * 0x1C, t->unk10);
             }
             if ((seq->unk5 != 0 || flag != 0) && t->unkE != 0) {
-                func_80026950(D_800498F0, D_800CBBE0 + idx * 0x1C, 0, 5000);
+                alSynSetVol(alGlobals, D_800CBBE0 + idx * 0x1C, 0, 5000);
                 t->unkF = 2;
             }
         } else {
@@ -2196,19 +2194,19 @@ void func_80022214(s32 arg0) {
 #undef seq
 #undef D_800CBAC4
 #undef D_800CBAC8
-#undef func_80022B6C_Struct
-#undef func_80026950
-#undef func_80030770
+#undef sndStartRamp_Struct
+#undef alSynSetVol
+#undef alSynSetFXMix
 
 #define D_800CBAC4 D_800CBAC4__func_80022528
 #define func_80022694 func_80022694__func_80022528
-#define func_80022B6C_Struct func_80022B6C_Struct__func_80022528
-typedef struct func_80022B6C_Struct {
+#define sndStartRamp_Struct sndStartRamp_Struct__func_80022528
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
+} sndStartRamp_Struct;
 extern void func_80022694(void);
-extern func_80022B6C_Struct D_800CBAC4[];
+extern sndStartRamp_Struct D_800CBAC4[];
 extern u16 D_800CBAC8[];
 
 void func_80022528(void) {
@@ -2243,9 +2241,9 @@ void func_80022528(void) {
 }
 #undef D_800CBAC4
 #undef func_80022694
-#undef func_80022B6C_Struct
+#undef sndStartRamp_Struct
 
-void func_80022874(s32 arg0);
+void sndStopTrack(s32 arg0);
 extern s8 D_800CBAB6;
 extern u8 D_800CBAB7;
 extern u16 D_800CBACA;
@@ -2277,7 +2275,7 @@ void func_80022694(void) {
     do {
         flags = *entry & 0x7FFF;
         if (flags >= 0x10U && flags < 0x100U) {
-            func_80022874(i);
+            sndStopTrack(i);
         }
         i++;
         entry = (u32 *)((u8 *)entry + 0xD8);
@@ -2285,11 +2283,11 @@ void func_80022694(void) {
 }
 
 
-extern void func_80022C8C(void);
+extern void sndAddSlot(void);
 
-#undef func_80022C8C
-#define func_80022C8C func_80022C8C__func_80022778
-extern void func_80022C8C(u8, u8 *);
+#undef sndAddSlot
+#define sndAddSlot sndAddSlot__func_80022778
+extern void sndAddSlot(u8, u8 *);
 
 void func_80022778(u8 arg0)
 {
@@ -2300,20 +2298,20 @@ void func_80022778(u8 arg0)
     if ((v >= 0x10) && (v < 0x100) && (arg0 == ((u8 *) p)[0xD5]))
     {
       D_800CBB48 = v;
-      func_80022C8C(arg0, D_801B6600);
+      sndAddSlot(arg0, D_801B6600);
       return;
     }
     p += 0x36;
   }
   while (((u8 *) p) != D_801B6600);
 }
-#undef func_80022C8C
-#define func_80022C8C func_80022C8C__merge_frozen
+#undef sndAddSlot
+#define sndAddSlot sndAddSlot__merge_frozen
 
 #define D_801B5520 D_801B5520__func_800227EC
-#define func_80022874 func_80022874__func_800227EC
+#define sndStopTrack sndStopTrack__func_800227EC
 
-extern void func_80022874(s32);
+extern void sndStopTrack(s32);
 extern u8 D_801B5520[];
 
 void func_800227EC(u8 arg0)
@@ -2321,13 +2319,13 @@ void func_800227EC(u8 arg0)
   s32 var_s0;
   u8 *var_s1;
   u32 temp_v0;
- var_s0 = 0; do { var_s1 = D_801B5520; } while (0);
+ var_s0 = 0; var_s1 = D_801B5520;
   do
   {
     temp_v0 = (*((u32 *) var_s1)) & 0x7FFF;
     if (((temp_v0 >= 0x10U) && (temp_v0 < 0x100U)) && (arg0 == var_s1[0xD5]))
     {
-      func_80022874(var_s0);
+      sndStopTrack(var_s0);
     }
     var_s0 += 1;
     var_s1 += 0xD8;
@@ -2335,11 +2333,11 @@ void func_800227EC(u8 arg0)
   while (var_s0 != 0x14);
 }
 #undef D_801B5520
-#undef func_80022874
+#undef sndStopTrack
 
 extern void *D_800CBDA4;
 
-typedef struct func_80022874_Struct {
+typedef struct sndStopTrack_Struct {
     s32 unk0;
     u8 unk4;
     u8 pad5[0xE - 0x5];
@@ -2348,23 +2346,23 @@ typedef struct func_80022874_Struct {
     u8 padF[0xB4 - 0x10];
     u16 unkB4;
     u16 unkB6;
-} func_80022874_Struct;
+} sndStopTrack_Struct;
 
-extern s32 D_800498F0;
+extern s32 alGlobals;
 extern u8 D_800CBBE0[];
-void func_80026950(s32, void *, s32, s32);
+void alSynSetVol(s32, void *, s32, s32);
 
 /* GGA: sndStopTrack */
-void func_80022874(s32 arg0) {
-    D_800CBDA4 = (func_80022874_Struct *)((arg0 * 0xD8) + (s32)&D_801B5520);
-    ((func_80022874_Struct *)D_800CBDA4)->unk0 = 0;
-    ((func_80022874_Struct *)D_800CBDA4)->unk4 = 0;
+void sndStopTrack(s32 arg0) {
+    D_800CBDA4 = (sndStopTrack_Struct *)((arg0 * 0xD8) + (s32)&D_801B5520);
+    ((sndStopTrack_Struct *)D_800CBDA4)->unk0 = 0;
+    ((sndStopTrack_Struct *)D_800CBDA4)->unk4 = 0;
     if (arg0 < 0x10) {
-        if (((func_80022874_Struct *)D_800CBDA4)->unkE != 0) {
-            ((func_80022874_Struct *)D_800CBDA4)->unkF = 2;
-            ((func_80022874_Struct *)D_800CBDA4)->unkB4 = 0;
-            ((func_80022874_Struct *)D_800CBDA4)->unkB6 = 0;
-            func_80026950(D_800498F0, (u8 *)D_800CBBE0 + arg0 * 0x1C, 0, 0x1388);
+        if (((sndStopTrack_Struct *)D_800CBDA4)->unkE != 0) {
+            ((sndStopTrack_Struct *)D_800CBDA4)->unkF = 2;
+            ((sndStopTrack_Struct *)D_800CBDA4)->unkB4 = 0;
+            ((sndStopTrack_Struct *)D_800CBDA4)->unkB6 = 0;
+            alSynSetVol(alGlobals, (u8 *)D_800CBBE0 + arg0 * 0x1C, 0, 0x1388);
         }
     }
 }
@@ -2387,24 +2385,24 @@ void func_80022954(void) {
 
 extern u8 D_800CBAB8;
 
-extern void func_80022A84(s32);
+extern void sndSetPan(s32);
 
-typedef struct func_80022978_Struct {
+typedef struct sndSetStereo_Struct {
     u32 unk0;
     u8 pad4[0xD8 - 0x4];
-} func_80022978_Struct;
+} sndSetStereo_Struct;
 
 /* GGA: sndSetStereo */
-void func_80022978(void) {
-    func_80022978_Struct *ptr;
+void sndSetStereo(void) {
+    sndSetStereo_Struct *ptr;
     s32 i;
 
     if (D_800CBAB8 != 0) {
         D_800CBAB8 = 0;
-        for (i = 0, ptr = (func_80022978_Struct *)&D_801B5520; i != 16; i++, ptr++) {
+        for (i = 0, ptr = (sndSetStereo_Struct *)&D_801B5520; i != 16; i++, ptr++) {
             D_800CBDA4 = ptr;
-            if (((func_80022978_Struct *)D_800CBDA4)->unk0 != 0) {
-                func_80022A84(i & 0xFF);
+            if (((sndSetStereo_Struct *)D_800CBDA4)->unk0 != 0) {
+                sndSetPan(i & 0xFF);
             }
         }
     }
@@ -2412,32 +2410,32 @@ void func_80022978(void) {
 
 
 
-typedef struct func_800229FC_Struct {
+typedef struct sndSetMono_Struct {
     u32 value;
     u8 pad[0xD4];
-} func_800229FC_Struct;
+} sndSetMono_Struct;
 
 /* GGA: sndSetMono */
-void func_800229FC(void) {
+void sndSetMono(void) {
     s32 i;
-    func_800229FC_Struct *ptr;
+    sndSetMono_Struct *ptr;
 
     if (D_800CBAB8 == 0) {
         D_800CBAB8 = 1;
-        for (i = 0, ptr = (func_800229FC_Struct *)&D_801B5520; i != 0x10; i++, ptr++) {
+        for (i = 0, ptr = (sndSetMono_Struct *)&D_801B5520; i != 0x10; i++, ptr++) {
             D_800CBDA4 = ptr;
-            if (((func_800229FC_Struct *)D_800CBDA4)->value != 0) {
-                func_80022A84(i & 0xFF);
+            if (((sndSetMono_Struct *)D_800CBDA4)->value != 0) {
+                sndSetPan(i & 0xFF);
             }
         }
     }
 }
 
-#undef func_80022A84
-#define func_8002B380 func_8002B380__func_80022A84
-extern void func_8002B380(s32, void *, s32, s32);
+#undef sndSetPan
+#define alSynSetPan alSynSetPan__sndSetPan
+extern void alSynSetPan(s32, void *, s32, s32);
 
-typedef struct func_80022A84_Struct {
+typedef struct sndSetPan_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x58 - 7];
@@ -2446,21 +2444,21 @@ typedef struct func_80022A84_Struct {
     s16 unkAC;
     u8 padAE[0xCA - 0xAE];
     s16 unkCA;
-} func_80022A84_Struct;
+} sndSetPan_Struct;
 
-typedef struct func_80022A84_Ent {
+typedef struct sndSetPan_Ent {
     u8 pad[0x1C];
-} func_80022A84_Ent;
+} sndSetPan_Ent;
 
 /* GGA: sndSetPan */
-#undef func_8002B380
-#define func_80022A84_Ent func_80022A84_Ent__func_80022A84_385ae4a2
-#define func_80022A84_Struct func_80022A84_Struct__func_80022A84_385ae4a2
-#define func_8002B380 func_8002B380__func_80022A84_385ae4a2
+#undef alSynSetPan
+#define sndSetPan_Ent sndSetPan_Ent__sndSetPan_385ae4a2
+#define sndSetPan_Struct sndSetPan_Struct__sndSetPan_385ae4a2
+#define alSynSetPan alSynSetPan__sndSetPan_385ae4a2
 
-extern void func_8002B380(s32, void *, s32, s32);
+extern void alSynSetPan(s32, void *, s32, s32);
 
-typedef struct func_80022A84_Struct {
+typedef struct sndSetPan_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x58 - 7];
@@ -2469,27 +2467,27 @@ typedef struct func_80022A84_Struct {
     s16 unkAC;
     u8 padAE[0xCA - 0xAE];
     s16 unkCA;
-} func_80022A84_Struct;
+} sndSetPan_Struct;
 
-typedef struct func_80022A84_Ent {
+typedef struct sndSetPan_Ent {
     u8 pad[0x1C];
-} func_80022A84_Ent;
+} sndSetPan_Ent;
 
 /* GGA: sndSetPan */
-void func_80022A84(u8 arg0) {
+void sndSetPan(u8 arg0) {
     s16 temp_a0;
     s16 var_v0;
     s32 temp_a3;
 
     temp_a3 = arg0 & 0xFF;
     if (temp_a3 < 0x10) {
-        ((func_80022A84_Struct *)D_800CBDA4)->unk6 |= 1;
+        ((sndSetPan_Struct *)D_800CBDA4)->unk6 |= 1;
         if (D_800CBAB8 != 0) {
             var_v0 = 0x40;
         } else {
-            temp_a0 = ((func_80022A84_Struct *)D_800CBDA4)->unkCA;
-            var_v0 = (((func_80022A84_Struct *)D_800CBDA4)->unk58 >> 8) & 0x7F;
-            var_v0 += ((func_80022A84_Struct *)D_800CBDA4)->unkAC;
+            temp_a0 = ((sndSetPan_Struct *)D_800CBDA4)->unkCA;
+            var_v0 = (((sndSetPan_Struct *)D_800CBDA4)->unk58 >> 8) & 0x7F;
+            var_v0 += ((sndSetPan_Struct *)D_800CBDA4)->unkAC;
             if (temp_a0 != 0) {
                 var_v0 += temp_a0 / 256;
             }
@@ -2499,28 +2497,28 @@ void func_80022A84(u8 arg0) {
                 var_v0 = 0x7F;
             }
         }
-        func_8002B380(D_800498F0, &((func_80022A84_Ent *)D_800CBBE0)[temp_a3], var_v0 & 0xFF, temp_a3);
+        alSynSetPan(alGlobals, &((sndSetPan_Ent *)D_800CBBE0)[temp_a3], var_v0 & 0xFF, temp_a3);
     }
 }
-#undef func_80022A84_Ent
-#undef func_80022A84_Struct
-#undef func_8002B380
-#define func_8002B380 func_8002B380__func_80022A84
-#undef func_8002B380
-#define func_80022A84 func_80022A84__merge_frozen
+#undef sndSetPan_Ent
+#undef sndSetPan_Struct
+#undef alSynSetPan
+#define alSynSetPan alSynSetPan__sndSetPan
+#undef alSynSetPan
+#define sndSetPan sndSetPan__merge_frozen
 
 
-typedef struct func_80022B6C_Struct {
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
+} sndStartRamp_Struct;
 
 extern u16 D_80047E3A[];
-extern func_80022B6C_Struct D_800CBABC;
-extern func_80022B6C_Struct D_800CBAC0;
+extern sndStartRamp_Struct D_800CBABC;
+extern sndStartRamp_Struct D_800CBAC0;
 
 /* GGA: sndStartRamp */
-void func_80022B6C(void) {
+void sndStartRamp(void) {
     if (D_800CBB48 != 0xA) {
         if (D_800CBABC.unk2 == 0) {
             D_800CBABC.unk2 = 0xFFFFU;
@@ -2583,38 +2581,38 @@ void func_80022C68(void) {
     }
 }
 
-#undef func_80022C8C
-#define D_800CBAC4 D_800CBAC4__func_80022C8C
-#define func_80022B6C_Struct func_80022B6C_Struct__func_80022C8C
+#undef sndAddSlot
+#define D_800CBAC4 D_800CBAC4__sndAddSlot
+#define sndStartRamp_Struct sndStartRamp_Struct__sndAddSlot
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
-typedef struct func_80022B6C_Struct {
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
-extern func_80022B6C_Struct D_800CBAC4[];
+} sndStartRamp_Struct;
+extern sndStartRamp_Struct D_800CBAC4[];
 
 
 /* GGA: sndAddSlot */
 #undef CAT
 #undef CAT2
 #undef D_800CBAC4
-#undef func_80022B6C_Struct
-#define D_800CBAC4 D_800CBAC4__func_80022C8C_7a23a831
-#define func_80022B6C_Struct func_80022B6C_Struct__func_80022C8C_7a23a831
+#undef sndStartRamp_Struct
+#define D_800CBAC4 D_800CBAC4__sndAddSlot_7a23a831
+#define sndStartRamp_Struct sndStartRamp_Struct__sndAddSlot_7a23a831
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
-typedef struct func_80022B6C_Struct {
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
-extern func_80022B6C_Struct D_800CBAC4[];
+} sndStartRamp_Struct;
+extern sndStartRamp_Struct D_800CBAC4[];
 
 
 /* GGA: sndAddSlot */
-void func_80022C8C(void) {
+void sndAddSlot(void) {
     s32 value;
     s32 i;
 
@@ -2636,52 +2634,52 @@ void func_80022C8C(void) {
 #undef CAT2
 #undef CAT
 #undef D_800CBAC4
-#undef func_80022B6C_Struct
+#undef sndStartRamp_Struct
 #define CAT(a, b) CAT2(a, b)
 #define CAT2(a, b) a##b
-#define D_800CBAC4 D_800CBAC4__func_80022C8C
-#define func_80022B6C_Struct func_80022B6C_Struct__func_80022C8C
+#define D_800CBAC4 D_800CBAC4__sndAddSlot
+#define sndStartRamp_Struct sndStartRamp_Struct__sndAddSlot
 #undef CAT2
 #undef CAT
 #undef D_800CBAC4
-#undef func_80022B6C_Struct
-#define func_80022C8C func_80022C8C__merge_frozen
+#undef sndStartRamp_Struct
+#define sndAddSlot sndAddSlot__merge_frozen
 
-#define D_800CBAC4 D_800CBAC4__func_80022D20
-#define func_80022B6C_Struct func_80022B6C_Struct__func_80022D20
-#define func_80024114 func_80024114__func_80022D20
+#define D_800CBAC4 D_800CBAC4__sndFreeSlot
+#define sndStartRamp_Struct sndStartRamp_Struct__sndFreeSlot
+#define trkScaleTicks trkScaleTicks__sndFreeSlot
 #define ZQ(a, b) a##_##b
 #define ZP(a, b) ZQ(a, b)
-typedef struct func_80022B6C_Struct {
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
-extern func_80022B6C_Struct D_800CBAC4[];
-extern s32 func_80024114(s32, u8, s8);
+} sndStartRamp_Struct;
+extern sndStartRamp_Struct D_800CBAC4[];
+extern s32 trkScaleTicks(s32, u8, s8);
 
 
 /* GGA: sndFreeSlot */
 #undef D_800CBAC4
-#undef func_80022B6C_Struct
-#define D_800CBAC4 D_800CBAC4__func_80022D20_a14cebdc
-#define func_80022874 func_80022874__func_80022D20_a14cebdc
-#define func_80022B6C_Struct func_80022B6C_Struct__func_80022D20_a14cebdc
-typedef struct func_80022B6C_Struct {
+#undef sndStartRamp_Struct
+#define D_800CBAC4 D_800CBAC4__sndFreeSlot_a14cebdc
+#define sndStopTrack sndStopTrack__sndFreeSlot_a14cebdc
+#define sndStartRamp_Struct sndStartRamp_Struct__sndFreeSlot_a14cebdc
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
-extern func_80022B6C_Struct D_800CBAC4[];
-extern void func_80022874(s32);
+} sndStartRamp_Struct;
+extern sndStartRamp_Struct D_800CBAC4[];
+extern void sndStopTrack(s32);
 
 
 /* GGA: sndFreeSlot */
-void func_80022D20(u16 arg0) {
+void sndFreeSlot(u16 arg0) {
     u32 *var_s1;
     s32 var_s0;
 
     for (var_s0 = 0, var_s1 = &D_801B5520; var_s0 < 0x14; var_s0++) {
         if (D_800CBAC8[arg0] == (*var_s1 & 0x7FFF)) {
-            func_80022874(var_s0);
+            sndStopTrack(var_s0);
         }
         var_s1 = (u32 *)((u8 *)var_s1 + 0xD8);
     }
@@ -2689,15 +2687,15 @@ void func_80022D20(u16 arg0) {
     D_800CBAC8[arg0] = D_800CBAC4[arg0].unk2;
 }
 #undef D_800CBAC4
-#undef func_80022874
-#undef func_80022B6C_Struct
-#define D_800CBAC4 D_800CBAC4__func_80022D20
-#define func_80022B6C_Struct func_80022B6C_Struct__func_80022D20
+#undef sndStopTrack
+#undef sndStartRamp_Struct
+#define D_800CBAC4 D_800CBAC4__sndFreeSlot
+#define sndStartRamp_Struct sndStartRamp_Struct__sndFreeSlot
 #undef ZQ
 #undef ZP
 #undef D_800CBAC4
-#undef func_80022B6C_Struct
-#undef func_80024114
+#undef sndStartRamp_Struct
+#undef trkScaleTicks
 
 
 typedef struct func_80022DC0_Struct {
@@ -2713,14 +2711,14 @@ typedef struct func_80022DC0_Struct {
 } func_80022DC0_Struct;
 
 extern void func_80022528(void);
-extern void func_80022D20(u16);
-extern void func_80023174(void);
-extern void func_80034EE0(s32, void *);
+extern void sndFreeSlot(u16);
+extern void trkUpdate(void);
+extern void alSynStopVoice(s32, void *);
 extern u32 D_801B61C8;
-extern u16 D_800CBAB2;
-extern u8 D_800CBAB4;
+extern u16 gSndTicks;
+extern u8 gSndCurTrackIndex;
 extern u8 D_800CBAB5;
-extern func_80022B6C_Struct D_800CBAC4[];
+extern sndStartRamp_Struct D_800CBAC4[];
 extern u16 D_800CBAC8[];
 
 #define CUR ((func_80022DC0_Struct *)D_800CBDA4)
@@ -2732,7 +2730,7 @@ void func_80022DC0(void) {
     if (D_800CBBD8[0] == 2 && (D_801B61C8 & 0x7FFF) < 0x607) {
         D_800CBBD8[0] = 0;
     }
-    if (D_800CBAB6 != 0 && !(D_800CBAB2 & 3)) {
+    if (D_800CBAB6 != 0 && !(gSndTicks & 3)) {
         D_800CBAB7 += D_800CBAB6;
         if (D_800CBAB7 < 0x80) {
             if (D_800CBAB6 < 0) {
@@ -2743,37 +2741,37 @@ void func_80022DC0(void) {
             D_800CBAB6 = 0;
         }
     }
-    if (D_800CBAC0.unk2 != 0 && D_800CBAB5 == 0 && !(D_800CBAB2 & 3)) {
+    if (D_800CBAC0.unk2 != 0 && D_800CBAB5 == 0 && !(gSndTicks & 3)) {
         D_800CBAC0.unk2 -= D_800CBAC0.unk0;
         if (D_800CBAC0.unk2 < 0x1000) {
             func_80022528();
         }
     }
-    if (D_800CBABC.unk2 != 0 && D_800CBAB5 == 0 && !(D_800CBAB2 & 3)) {
+    if (D_800CBABC.unk2 != 0 && D_800CBAB5 == 0 && !(gSndTicks & 3)) {
         D_800CBABC.unk2 -= D_800CBABC.unk0;
         if (D_800CBABC.unk2 < 0x1000) {
             func_80022694();
         }
     }
-    if (D_800CBAB5 == 0 && !(D_800CBAB2 & 3)) {
+    if (D_800CBAB5 == 0 && !(gSndTicks & 3)) {
         p = D_800CBAC8;
         i = 0;
         do {
             if (*p != 0) {
                 D_800CBAC4[i].unk2 -= D_800CBAC4[i].unk0;
                 if (D_800CBAC4[i].unk2 < 0x1000) {
-                    func_80022D20(i);
+                    sndFreeSlot(i);
                 }
             }
             i++;
             p++;
         } while (i != 1);
     }
-    if (*(u8 *)&D_800CBACC != 0 && D_800CBAB5 == 0 && !(D_800CBAB2 & 7)) {
+    if (*(u8 *)&D_800CBACC != 0 && D_800CBAB5 == 0 && !(gSndTicks & 7)) {
         (*(u8 *)&D_800CBACC)--;
         D_800CBACA++;
     }
-    if (D_800CBACD != 0 && !(D_800CBAB2 & 3)) {
+    if (D_800CBACD != 0 && !(gSndTicks & 3)) {
         D_800CBACE += D_800CBACD;
         if (D_800CBACE < 0xB1) {
             if (D_800CBACD < 0) {
@@ -2784,13 +2782,13 @@ void func_80022DC0(void) {
             D_800CBACD = 0;
         }
     }
-    for (D_800CBAB4 = 0; D_800CBAB4 < 20; D_800CBAB4++) {
-        D_800CBDA4 = &((func_80022DC0_Struct *)&D_801B5520)[D_800CBAB4];
+    for (gSndCurTrackIndex = 0; gSndCurTrackIndex < 20; gSndCurTrackIndex++) {
+        D_800CBDA4 = &((func_80022DC0_Struct *)&D_801B5520)[gSndCurTrackIndex];
         if (CUR->unkF != 0) {
             CUR->unkF--;
             if (CUR->unkF == 0 && CUR->unkE != 0) {
                 CUR->unkE = 0;
-                func_80034EE0(D_800498F0, &D_800CBBE0[D_800CBAB4 * 0x1C]);
+                alSynStopVoice(alGlobals, &D_800CBBE0[gSndCurTrackIndex * 0x1C]);
             }
         }
         if (CUR->unk0 != 0) {
@@ -2799,29 +2797,29 @@ void func_80022DC0(void) {
             } else if ((CUR->unk0 & 0x7FFF) < 0x100) {
                 if (D_800CBAB5 == 0) {
                     CUR->unk1A += D_800CBACA;
-                    func_80023174();
+                    trkUpdate();
                 }
             } else {
-                func_80023174();
+                trkUpdate();
             }
         }
     }
 }
 
-#undef func_80022A84
-#define D_80047FD0 D_80047FD0__func_80023174
-#define SndEvent SndEvent__func_80023174
-#define SndFade SndFade__func_80023174
-#define SndLimit SndLimit__func_80023174
-#define SndRamp SndRamp__func_80023174
-#define SndSpawn SndSpawn__func_80023174
-#define SndTrack SndTrack__func_80023174
-#define func_80021EB8_StructEvent func_80021EB8_StructEvent__func_80023174
-#define func_80021EB8_StructState func_80021EB8_StructState__func_80023174
-#define func_80022A84 func_80022A84__func_80023174
-#define func_80023520 func_80023520__func_80023174
-#define func_80023958 func_80023958__func_80023174
-#define func_80023B48 func_80023B48__func_80023174
+#undef sndSetPan
+#define D_80047FD0 D_80047FD0__trkUpdate
+#define SndEvent SndEvent__trkUpdate
+#define SndFade SndFade__trkUpdate
+#define SndLimit SndLimit__trkUpdate
+#define SndRamp SndRamp__trkUpdate
+#define SndSpawn SndSpawn__trkUpdate
+#define SndTrack SndTrack__trkUpdate
+#define func_80021EB8_StructEvent func_80021EB8_StructEvent__trkUpdate
+#define func_80021EB8_StructState func_80021EB8_StructState__trkUpdate
+#define sndSetPan sndSetPan__trkUpdate
+#define trkNextNote trkNextNote__trkUpdate
+#define trkMusicTick trkMusicTick__trkUpdate
+#define trkSeTick trkSeTick__trkUpdate
 #define event ((func_80021EB8_StructEvent *) entry)
 #define state ((func_80021EB8_StructState *) D_800CBAD8)
 typedef struct func_80021EB8_StructEvent {
@@ -2830,10 +2828,10 @@ typedef struct func_80021EB8_StructEvent {
     s32 value;
 } func_80021EB8_StructEvent;
 #define event ((func_80021EB8_StructEvent *) entry)
-void func_80022A84(u8 arg0);
-void func_80023520(void);
-void func_80023958(void);
-void func_80023B48(void);
+void sndSetPan(u8 arg0);
+void trkNextNote(void);
+void trkMusicTick(void);
+void trkSeTick(void);
 typedef struct func_80021EB8_StructState {
     u8 a, b, c, d, e, f;
     u8 pad[2];
@@ -2993,111 +2991,109 @@ typedef struct SndRamp {
 extern s16 D_80047FD0[3];
 
 /* GGA: trkUpdate */
-extern void func_8002622C(void);
-extern void func_80025500(void);
-extern void func_800244C8(void);
-extern void func_80024918(void);
-extern void func_80024E0C(void);
-extern void func_8002538C(void);
-void func_80023174(void) {
-#define TRK ((SndTrack *)D_800CBDA4)
+extern void sndCmdEnd(void);
+extern void sndCmdPortamentoCheck(void);
+extern void sndCmdTempoSlideTick(void);
+extern void sndCmdVolumeSlideTick(void);
+extern void sndCmdPanSlideTick(void);
+extern void sndCmdWobbleTick(void);
+void trkUpdate(void) {
     s32 kind;
     s16 lvl;
 
-    if ((D_800CBAB2 & 3) == 0) {
+    if ((gSndTicks & 3) == 0) {
         for (kind = 0; kind < 3; kind++) {
-            if (TRK->param[kind] != TRK->param0[kind]) {
-                if (TRK->param0[kind] < TRK->param[kind]) {
-                    TRK->param0[kind] += D_80047FD0[kind];
-                    if (TRK->param[kind] < TRK->param0[kind]) {
-                        TRK->param0[kind] = TRK->param[kind];
+            if (((SndTrack *)D_800CBDA4)->param[kind] != ((SndTrack *)D_800CBDA4)->param0[kind]) {
+                if (((SndTrack *)D_800CBDA4)->param0[kind] < ((SndTrack *)D_800CBDA4)->param[kind]) {
+                    ((SndTrack *)D_800CBDA4)->param0[kind] += D_80047FD0[kind];
+                    if (((SndTrack *)D_800CBDA4)->param[kind] < ((SndTrack *)D_800CBDA4)->param0[kind]) {
+                        ((SndTrack *)D_800CBDA4)->param0[kind] = ((SndTrack *)D_800CBDA4)->param[kind];
                     }
                 } else {
-                    TRK->param0[kind] -= D_80047FD0[kind];
-                    if (TRK->param0[kind] < TRK->param[kind]) {
-                        TRK->param0[kind] = TRK->param[kind];
+                    ((SndTrack *)D_800CBDA4)->param0[kind] -= D_80047FD0[kind];
+                    if (((SndTrack *)D_800CBDA4)->param0[kind] < ((SndTrack *)D_800CBDA4)->param[kind]) {
+                        ((SndTrack *)D_800CBDA4)->param0[kind] = ((SndTrack *)D_800CBDA4)->param[kind];
                     }
                 }
                 switch (kind) {
                     case 0:
-                        TRK->flags |= 2;
+                        ((SndTrack *)D_800CBDA4)->flags |= 2;
                         break;
                     case 1:
-                        TRK->flags |= 1;
+                        ((SndTrack *)D_800CBDA4)->flags |= 1;
                         break;
                     case 2:
-                        func_80022A84(D_800CBAB4);
+                        sndSetPan(gSndCurTrackIndex);
                         break;
                 }
             }
         }
     }
-    TRK->tempoAcc += TRK->tempo >> 8;
-    if (TRK->tempoAcc >= 0x100) {
-        TRK->tempoAcc &= 0xFF;
-        if (TRK->stopFadeLevel != 0) {
-            lvl = TRK->stopFadeLevel;
-            lvl -= TRK->stopFadeStep;
+    ((SndTrack *)D_800CBDA4)->tempoAcc += ((SndTrack *)D_800CBDA4)->tempo >> 8;
+    if (((SndTrack *)D_800CBDA4)->tempoAcc >= 0x100) {
+        ((SndTrack *)D_800CBDA4)->tempoAcc &= 0xFF;
+        if (((SndTrack *)D_800CBDA4)->stopFadeLevel != 0) {
+            lvl = ((SndTrack *)D_800CBDA4)->stopFadeLevel;
+            lvl -= ((SndTrack *)D_800CBDA4)->stopFadeStep;
             if (lvl < 0x10) {
-                func_8002622C();
+                sndCmdEnd();
                 return;
             }
-            TRK->stopFadeLevel = lvl;
-            TRK->flags |= 1;
+            ((SndTrack *)D_800CBDA4)->stopFadeLevel = lvl;
+            ((SndTrack *)D_800CBDA4)->flags |= 1;
         }
         for (kind = 0; kind < 3; kind++) {
-            if (TRK->slideTicks[kind] != 0) {
-                TRK->slideTicks[kind]--;
-                if (TRK->slideTicks[kind] != 0) {
-                    TRK->slide[kind] += TRK->slideStep[kind];
+            if (((SndTrack *)D_800CBDA4)->slideTicks[kind] != 0) {
+                ((SndTrack *)D_800CBDA4)->slideTicks[kind]--;
+                if (((SndTrack *)D_800CBDA4)->slideTicks[kind] != 0) {
+                    ((SndTrack *)D_800CBDA4)->slide[kind] += ((SndTrack *)D_800CBDA4)->slideStep[kind];
                 } else {
-                    TRK->slide[kind] = TRK->slideTarget[kind];
+                    ((SndTrack *)D_800CBDA4)->slide[kind] = ((SndTrack *)D_800CBDA4)->slideTarget[kind];
                 }
                 switch (kind) {
                     case 0:
-                        TRK->flags |= 2;
+                        ((SndTrack *)D_800CBDA4)->flags |= 2;
                         break;
                     case 1:
-                        TRK->flags |= 1;
+                        ((SndTrack *)D_800CBDA4)->flags |= 1;
                         break;
                     case 2:
-                        func_80022A84(D_800CBAB4);
+                        sndSetPan(gSndCurTrackIndex);
                         break;
                 }
             }
         }
-        TRK->waitTicks--;
-        if (TRK->waitTicks == 0) {
-            func_80023520();
-            func_80025500();
-            if (D_800CBAB4 >= 16) {
+        ((SndTrack *)D_800CBDA4)->waitTicks--;
+        if (((SndTrack *)D_800CBDA4)->waitTicks == 0) {
+            trkNextNote();
+            sndCmdPortamentoCheck();
+            if (gSndCurTrackIndex >= 16) {
                 return;
             }
         } else {
-            if (D_800CBAB4 >= 16) {
+            if (gSndCurTrackIndex >= 16) {
                 return;
             }
-            func_80023958();
+            trkMusicTick();
         }
-        if (TRK->tempoSlideTicks != 0) {
-            func_800244C8();
+        if (((SndTrack *)D_800CBDA4)->tempoSlideTicks != 0) {
+            sndCmdTempoSlideTick();
         }
-        if (TRK->volSlideTicks != 0) {
-            func_80024918();
+        if (((SndTrack *)D_800CBDA4)->volSlideTicks != 0) {
+            sndCmdVolumeSlideTick();
         }
-        if (TRK->panSlideTicks != 0) {
-            func_80024E0C();
+        if (((SndTrack *)D_800CBDA4)->panSlideTicks != 0) {
+            sndCmdPanSlideTick();
         }
     } else {
-        if (D_800CBAB4 >= 16) {
+        if (gSndCurTrackIndex >= 16) {
             return;
         }
-        func_80023B48();
+        trkSeTick();
     }
-    if (TRK->wobbleSpeed != 0) {
-        func_8002538C();
+    if (((SndTrack *)D_800CBDA4)->wobbleSpeed != 0) {
+        sndCmdWobbleTick();
     }
-#undef TRK
 }
 #undef event
 #undef state
@@ -3110,18 +3106,18 @@ void func_80023174(void) {
 #undef SndTrack
 #undef func_80021EB8_StructEvent
 #undef func_80021EB8_StructState
-#undef func_80022A84
-#undef func_80023520
-#undef func_80023958
-#undef func_80023B48
-#define func_80022A84 func_80022A84__merge_frozen
+#undef sndSetPan
+#undef trkNextNote
+#undef trkMusicTick
+#undef trkSeTick
+#define sndSetPan sndSetPan__merge_frozen
 
-extern s32 D_800498F0;
-extern u8 D_800CBAB4;
+extern s32 alGlobals;
+extern u8 gSndCurTrackIndex;
 extern u8 D_800CBBE0[];
 extern void *D_800CBDA4;
 
-typedef struct func_80023520_Struct {
+typedef struct trkNextNote_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7;
@@ -3149,13 +3145,13 @@ typedef struct func_80023520_Struct {
     u16 unk9A;
     u8 pad9C[0x1A];
     u16 unkB6;
-} func_80023520_Struct;
+} trkNextNote_Struct;
 extern void (*D_80047B10[])(u8);
 extern void (*D_80047BD0[])(u8);
-#define PZ ((func_80023520_Struct *)D_800CBDA4)
+#define PZ ((trkNextNote_Struct *)D_800CBDA4)
 
 /* GGA: trkNextNote */
-void func_80023520(void) {
+void trkNextNote(void) {
     u8 first[4];
     s32 code;
     u8 value;
@@ -3166,13 +3162,13 @@ void func_80023520(void) {
     } else if (PZ->unkE != 0) {
         PZ->unkF = 0;
         PZ->unkE = 0;
-        func_80034EE0(D_800498F0, D_800CBBE0 + D_800CBAB4 * 0x1C);
+        alSynStopVoice(alGlobals, D_800CBBE0 + gSndCurTrackIndex * 0x1C);
     }
     D_800CBDA0 = PZ->unk8;
     value = *D_800CBDA0++;
     code = value;
     while (value >= 0xD0) {
-        if (D_800CBAB4 >= 0x10) {
+        if (gSndCurTrackIndex >= 0x10) {
             D_80047BD0[code](value);
         } else {
             D_80047B10[code](value);
@@ -3200,7 +3196,7 @@ void func_80023520(void) {
             D_800CBDA0++;
         }
         PZ->unk6 |= 4;
-        func_80024780(value);
+        sndCmdDrumInstrument(value);
         PZ->unk25 = 0x3C;
     } else {
         PZ->unk6 &= 0xFB;
@@ -3232,27 +3228,27 @@ void func_80023520(void) {
     }
     PZ->unk48 = value & 0x7F;
     PZ->unk8 = D_800CBDA0;
-    if (D_800CBAB4 < 0x10) {
+    if (gSndCurTrackIndex < 0x10) {
         if (PZ->unk8A == 0) {
             PZ->unk7D = 0;
         } else {
-            func_80025768();
+            sndCmdPitchBendNote();
         }
         PZ->unk36 = 0;
         if (PZ->unk9A != 0) {
-            func_8002507C();
+            sndCmdVibratoReset();
         }
-        func_80023BF4();
+        trkSetPitch();
         if (first[2] == 0) {
             PZ->unkB6 = 0xFFFF;
-            func_80024180();
+            trkEnvAttack();
             PZ->unkE = 1;
-            func_80028F60(D_800498F0, D_800CBBE0 + D_800CBAB4 * 0x1C, PZ->unk14);
+            alSynStartVoice(alGlobals, D_800CBBE0 + gSndCurTrackIndex * 0x1C, PZ->unk14);
             return;
         }
         PZ->unk6 |= 1;
         if (PZ->unk4C != 0) {
-            func_80024358();
+            trkEnvTick();
         }
         if (PZ->unk6 & 1) {
             func_80023D04();
@@ -3262,16 +3258,16 @@ void func_80023520(void) {
 #undef PZ
 
 
-extern void func_800255FC(void);
-extern void func_800250D4(void);
-extern void func_80023BF4(void);
-extern void func_8002430C(void);
-extern void func_800242C8(void);
-extern void func_80024358(void);
+extern void sndCmdPortamentoTick(void);
+extern void sndCmdVibratoTick(void);
+extern void trkSetPitch(void);
+extern void trkEnvReleaseNow(void);
+extern void trkEnvRelease(void);
+extern void trkEnvTick(void);
 extern s32 func_80023D04();
 extern void func_80023A74(void);
 
-typedef struct func_80023958_Struct {
+typedef struct trkMusicTick_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x1A];
@@ -3285,37 +3281,37 @@ typedef struct func_80023958_Struct {
     u8 unk7D;
     u8 pad7E[0x9A - 0x7E];
     u16 unk9A;
-} func_80023958_Struct;
+} trkMusicTick_Struct;
 
 /* GGA: trkMusicTick */
-void func_80023958(void) {
+void trkMusicTick(void) {
     u8 temp_v1;
 
-    if (((func_80023958_Struct *) D_800CBDA4)->unk7D != 0) {
-        func_800255FC();
+    if (((trkMusicTick_Struct *) D_800CBDA4)->unk7D != 0) {
+        sndCmdPortamentoTick();
     }
-    if (((func_80023958_Struct *) D_800CBDA4)->unk9A != 0) {
-        func_800250D4();
+    if (((trkMusicTick_Struct *) D_800CBDA4)->unk9A != 0) {
+        sndCmdVibratoTick();
     }
-    if (((func_80023958_Struct *) D_800CBDA4)->unk6 & 2) {
-        func_80023BF4();
+    if (((trkMusicTick_Struct *) D_800CBDA4)->unk6 & 2) {
+        trkSetPitch();
     }
-    if ((((func_80023958_Struct *) D_800CBDA4)->unk22 != 0) && (((func_80023958_Struct *) D_800CBDA4)->unk21 == 1)) {
-        func_8002430C();
+    if ((((trkMusicTick_Struct *) D_800CBDA4)->unk22 != 0) && (((trkMusicTick_Struct *) D_800CBDA4)->unk21 == 1)) {
+        trkEnvReleaseNow();
         return;
     }
-    temp_v1 = ((func_80023958_Struct *) D_800CBDA4)->unk24;
+    temp_v1 = ((trkMusicTick_Struct *) D_800CBDA4)->unk24;
     if (temp_v1 != 0) {
-        ((func_80023958_Struct *) D_800CBDA4)->unk24 = (u8) (temp_v1 - 1);
-        if (((func_80023958_Struct *) D_800CBDA4)->unk24 == 0) {
-            func_800242C8();
+        ((trkMusicTick_Struct *) D_800CBDA4)->unk24 = (u8) (temp_v1 - 1);
+        if (((trkMusicTick_Struct *) D_800CBDA4)->unk24 == 0) {
+            trkEnvRelease();
             return;
         }
     }
-    if (((func_80023958_Struct *) D_800CBDA4)->unk4C != 0) {
-        func_80024358();
+    if (((trkMusicTick_Struct *) D_800CBDA4)->unk4C != 0) {
+        trkEnvTick();
     }
-    if (((func_80023958_Struct *) D_800CBDA4)->unk6 & 1) {
+    if (((trkMusicTick_Struct *) D_800CBDA4)->unk6 & 1) {
         func_80023D04();
         return;
     }
@@ -3349,7 +3345,7 @@ void func_80023A74(void) {
 }
 
 
-struct func_80023B48_Struct {
+struct trkSeTick_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x45];
@@ -3361,29 +3357,29 @@ struct func_80023B48_Struct {
 };
 
 
-extern void func_80025150();
-extern void func_80025694(void);
+extern void sndCmdVibratoStep();
+extern void sndCmdPortamentoTickSe(void);
 
 /* GGA: trkSeTick */
-void func_80023B48(void) {
-    struct func_80023B48_Struct *temp_v0;
+void trkSeTick(void) {
+    struct trkSeTick_Struct *temp_v0;
 
-    temp_v0 = (struct func_80023B48_Struct *) D_800CBDA4;
+    temp_v0 = (struct trkSeTick_Struct *) D_800CBDA4;
     if (temp_v0->unk7D != 0) {
-        func_80025694();
-        temp_v0 = (struct func_80023B48_Struct *) D_800CBDA4;
+        sndCmdPortamentoTickSe();
+        temp_v0 = (struct trkSeTick_Struct *) D_800CBDA4;
     }
     if (temp_v0->unk9A != 0) {
-        func_80025150();
-        temp_v0 = (struct func_80023B48_Struct *) D_800CBDA4;
+        sndCmdVibratoStep();
+        temp_v0 = (struct trkSeTick_Struct *) D_800CBDA4;
     }
     if (temp_v0->unk6 & 2) {
-        func_80023BF4();
-        temp_v0 = (struct func_80023B48_Struct *) D_800CBDA4;
+        trkSetPitch();
+        temp_v0 = (struct trkSeTick_Struct *) D_800CBDA4;
     }
     if (temp_v0->unk4C != 0) {
-        func_80024358();
-        temp_v0 = (struct func_80023B48_Struct *) D_800CBDA4;
+        trkEnvTick();
+        temp_v0 = (struct trkSeTick_Struct *) D_800CBDA4;
     }
     if (temp_v0->unk6 & 1) {
         func_80023D04();
@@ -3391,7 +3387,7 @@ void func_80023B48(void) {
 }
 
 
-typedef struct func_80023BF4_Struct {
+typedef struct trkSetPitch_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x28 - 7];
@@ -3405,17 +3401,17 @@ typedef struct func_80023BF4_Struct {
     f32 unkB0;
     u8 padB4[0xC6 - 0xB4];
     s16 unkC6;
-} func_80023BF4_Struct;
+} trkSetPitch_Struct;
 
 extern f32 D_80047FD8[];
-extern void func_8002AB10(s32, void *, f32);
+extern void alSynSetPitch(s32, void *, f32);
 
-#define Q ((func_80023BF4_Struct *) D_800CBDA4)
+#define Q ((trkSetPitch_Struct *) D_800CBDA4)
 
 /* GGA: trkSetPitch */
 #undef Q
-#define func_80023BF4_Struct func_80023BF4_Struct__func_80023BF4
-#define func_80023D04_Struct func_80023D04_Struct__func_80023BF4
+#define trkSetPitch_Struct trkSetPitch_Struct__trkSetPitch
+#define func_80023D04_Struct func_80023D04_Struct__trkSetPitch
 typedef struct func_80023D04_Struct {
     u32 unk0;
     u8 pad4[2];
@@ -3442,7 +3438,7 @@ typedef struct func_80023D04_Struct {
 } func_80023D04_Struct;
 #define Q ((func_80023D04_Struct *) D_800CBDA4)
 
-typedef struct func_80023BF4_Struct {
+typedef struct trkSetPitch_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x28 - 7];
@@ -3456,13 +3452,13 @@ typedef struct func_80023BF4_Struct {
     f32 unkB0;
     u8 padB4[0xC6 - 0xB4];
     s16 unkC6;
-} func_80023BF4_Struct;
+} trkSetPitch_Struct;
 
 
-#define Q ((func_80023BF4_Struct *) D_800CBDA4)
+#define Q ((trkSetPitch_Struct *) D_800CBDA4)
 
 /* GGA: trkSetPitch */
-void func_80023BF4(void) {
+void trkSetPitch(void) {
     f32 *tbl;
     f32 v;
     u32 frac;
@@ -3484,18 +3480,18 @@ void func_80023BF4(void) {
     v += tbl[0];
     if (v != Q->unkB0) {
         Q->unkB0 = v;
-        func_8002AB10(D_800498F0, &D_800CBBE0[D_800CBAB4 * 0x1C], v);
+        alSynSetPitch(alGlobals, &D_800CBBE0[gSndCurTrackIndex * 0x1C], v);
     }
 }
 #undef Q
-#undef func_80023BF4_Struct
+#undef trkSetPitch_Struct
 #undef func_80023D04_Struct
-#define Q ((func_80023BF4_Struct *) D_800CBDA4)
+#define Q ((trkSetPitch_Struct *) D_800CBDA4)
 #undef Q
 
 
-#define func_80024114 func_80024114__decl1044
-extern s32 func_80024114(s32, u8, s8);
+#define trkScaleTicks trkScaleTicks__decl1044
+extern s32 trkScaleTicks(s32, u8, s8);
 typedef struct func_80023D04_Struct {
     u32 unk0;
     u8 pad4[2];
@@ -3523,23 +3519,23 @@ typedef struct func_80023D04_Struct {
 #define Q ((func_80023D04_Struct *) D_800CBDA4)
 
 #undef Q
-#undef func_80024114
+#undef trkScaleTicks
 #define D_800CBABC D_800CBABC__func_80023D04
 #define D_800CBAC0 D_800CBAC0__func_80023D04
 #define D_800CBAC4 D_800CBAC4__func_80023D04
-#define func_80022B6C_Struct func_80022B6C_Struct__func_80023D04
-#define func_80023BF4_Struct func_80023BF4_Struct__func_80023D04
+#define sndStartRamp_Struct sndStartRamp_Struct__func_80023D04
+#define trkSetPitch_Struct trkSetPitch_Struct__func_80023D04
 #define func_80023D04_Struct func_80023D04_Struct__func_80023D04
-#define func_80024114 func_80024114__func_80023D04
-#define Q ((func_80023BF4_Struct *) D_800CBDA4)
-typedef struct func_80022B6C_Struct {
+#define trkScaleTicks trkScaleTicks__func_80023D04
+#define Q ((trkSetPitch_Struct *) D_800CBDA4)
+typedef struct sndStartRamp_Struct {
     u16 unk0;
     u16 unk2;
-} func_80022B6C_Struct;
-extern func_80022B6C_Struct D_800CBABC;
-extern func_80022B6C_Struct D_800CBAC0;
-extern func_80022B6C_Struct D_800CBAC4[];
-typedef struct func_80023BF4_Struct {
+} sndStartRamp_Struct;
+extern sndStartRamp_Struct D_800CBABC;
+extern sndStartRamp_Struct D_800CBAC0;
+extern sndStartRamp_Struct D_800CBAC4[];
+typedef struct trkSetPitch_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x28 - 7];
@@ -3553,9 +3549,9 @@ typedef struct func_80023BF4_Struct {
     f32 unkB0;
     u8 padB4[0xC6 - 0xB4];
     s16 unkC6;
-} func_80023BF4_Struct;
-#define Q ((func_80023BF4_Struct *) D_800CBDA4)
-extern s32 func_80024114(s32, u8, s8);
+} trkSetPitch_Struct;
+#define Q ((trkSetPitch_Struct *) D_800CBDA4)
+extern s32 trkScaleTicks(s32, u8, s8);
 
 
 typedef struct func_80023D04_Struct {
@@ -3594,7 +3590,7 @@ s32 func_80023D04(void) {
     s32 id;
     s32 i;
     u16 *ids;
-    func_80022B6C_Struct *entry;
+    sndStartRamp_Struct *entry;
 
     Q->unk6 &= 0xFE;
     value = Q->unk48 + Q->unk40 + Q->unk42;
@@ -3625,7 +3621,7 @@ s32 func_80023D04(void) {
     }
     if (Q->unkBE != 0) {
         value = (Q->unkBE * value) >> 8;
-        sound = func_80024114(sound, Q->unkBE, 2);
+        sound = trkScaleTicks(sound, Q->unkBE, 2);
     }
     scale = D_800CBAC0.unk2;
     if (scale != 0) {
@@ -3639,7 +3635,7 @@ s32 func_80023D04(void) {
             break;
         default:
             value = (scale * value) >> 16;
-            sound = func_80024114(sound, scale >> 8, 4 - (D_800CBAC0.unk0 >> 8));
+            sound = trkScaleTicks(sound, scale >> 8, 4 - (D_800CBAC0.unk0 >> 8));
             break;
         }
     }
@@ -3648,18 +3644,18 @@ s32 func_80023D04(void) {
         if (scale != 0) {
             value = (scale * value) >> 16;
             rate = 4 - (D_800CBABC.unk0 >> 8);
-            sound = func_80024114(sound, scale >> 8, (u8)rate);
+            sound = trkScaleTicks(sound, scale >> 8, (u8)rate);
         }
         if (D_800CBACE != 0) {
             value = (D_800CBACE * value) >> 8;
-            if (D_800CBACD < 0) sound = func_80024114(sound, D_800CBACE, 2);
+            if (D_800CBACD < 0) sound = trkScaleTicks(sound, D_800CBACE, 2);
         }
     }
     id = Q->unk0 & 0x7FFF;
     if (D_800CBAB7 != 0 && id != 0x104 && id != 0x300) {
         value = (D_800CBAB7 * value) >> 8;
         if (D_800CBAB6 < 0) {
-            sound = func_80024114(sound, D_800CBAB7, 1);
+            sound = trkScaleTicks(sound, D_800CBAB7, 1);
             id = Q->unk0 & 0x7FFF;
         }
     }
@@ -3669,7 +3665,7 @@ s32 func_80023D04(void) {
         if (id == *ids) {
             entry = &D_800CBAC4[i];
             value = (entry->unk2 * value) >> 16;
-            sound = func_80024114(sound, entry->unk2, 4 - (entry->unk0 >> 8));
+            sound = trkScaleTicks(sound, entry->unk2, 4 - (entry->unk0 >> 8));
             break;
         }
         i++;
@@ -3678,31 +3674,31 @@ s32 func_80023D04(void) {
     if (Q->unkB4 != (s16)value || Q->unkB6 != (sound & 0xFFFF)) {
         Q->unkB4 = value;
         Q->unkB6 = sound;
-        func_80026950(D_800498F0, D_800CBBE0 + D_800CBAB4 * 0x1C, (s16)value, sound * 0x1388);
+        alSynSetVol(alGlobals, D_800CBBE0 + gSndCurTrackIndex * 0x1C, (s16)value, sound * 0x1388);
     }
 }
 #undef Q
 #undef D_800CBABC
 #undef D_800CBAC0
 #undef D_800CBAC4
-#undef func_80022B6C_Struct
-#undef func_80023BF4_Struct
+#undef sndStartRamp_Struct
+#undef trkSetPitch_Struct
 #undef func_80023D04_Struct
-#undef func_80024114
+#undef trkScaleTicks
 #define Q ((func_80023D04_Struct *) D_800CBDA4)
-#define func_80024114 func_80024114__decl1044
-#undef func_80024114
+#define trkScaleTicks trkScaleTicks__decl1044
+#undef trkScaleTicks
 #undef Q
 
 
-typedef struct func_80024114_Struct {
+typedef struct trkScaleTicks_Struct {
     u8 pad[0x49];
     u8 unk49;
-} func_80024114_Struct;
+} trkScaleTicks_Struct;
 
 /* GGA: trkScaleTicks */
-s32 func_80024114(s32 arg0, u8 arg1, s8 arg2) {
-    if (((func_80024114_Struct *)D_800CBDA4)->unk49 >= 2) {
+s32 trkScaleTicks(s32 arg0, u8 arg1, s8 arg2) {
+    if (((trkScaleTicks_Struct *)D_800CBDA4)->unk49 >= 2) {
         if (arg0 < 0x200) {
             arg0 = (arg1 * arg0) >> 8;
         } else {
@@ -3716,9 +3712,9 @@ s32 func_80024114(s32 arg0, u8 arg1, s8 arg2) {
 }
 
 
-extern void func_8002420C(void);
+extern void trkEnvDecay(void);
 
-struct func_80024180_Struct {
+struct trkEnvAttack_Struct {
     u8 pad[0x49];
     u8 unk49;
     u16 unk4A;
@@ -3727,24 +3723,24 @@ struct func_80024180_Struct {
 };
 
 /* GGA: trkEnvAttack */
-void func_80024180(void) {
-    ((struct func_80024180_Struct *) D_800CBDA4)->unk4C = 0;
-    if (((struct func_80024180_Struct *) D_800CBDA4)->unk4E != 0) {
-        ((struct func_80024180_Struct *) D_800CBDA4)->unk4A = 0x20;
+void trkEnvAttack(void) {
+    ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4C = 0;
+    if (((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4E != 0) {
+        ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4A = 0x20;
         func_80023D04();
-        ((struct func_80024180_Struct *) D_800CBDA4)->unk49 = 0;
-        ((struct func_80024180_Struct *) D_800CBDA4)->unk4A = 0x100;
-        ((struct func_80024180_Struct *) D_800CBDA4)->unk4C = ((struct func_80024180_Struct *) D_800CBDA4)->unk4E;
+        ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk49 = 0;
+        ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4A = 0x100;
+        ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4C = ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4E;
         func_80023D04();
         return;
     }
-    ((struct func_80024180_Struct *) D_800CBDA4)->unk4A = 0x100;
+    ((struct trkEnvAttack_Struct *) D_800CBDA4)->unk4A = 0x100;
     func_80023D04();
-    func_8002420C();
+    trkEnvDecay();
 }
 
 
-struct func_8002420C_Struct {
+struct trkEnvDecay_Struct {
     u8 pad0[0x49];
     u8 unk49;
     u16 unk4A;
@@ -3755,42 +3751,42 @@ struct func_8002420C_Struct {
     u16 unk54;
 };
 
-extern void func_80024278(void);
+extern void trkEnvSustain(void);
 
 /* GGA: trkEnvDecay */
-void func_8002420C(void) {
-    if (((struct func_8002420C_Struct *) D_800CBDA4)->unk54 != 0) {
-        ((struct func_8002420C_Struct *) D_800CBDA4)->unk49 = 1;
-        ((struct func_8002420C_Struct *) D_800CBDA4)->unk4A = ((struct func_8002420C_Struct *) D_800CBDA4)->unk4A - ((struct func_8002420C_Struct *) D_800CBDA4)->unk54;
-        ((struct func_8002420C_Struct *) D_800CBDA4)->unk4C = ((struct func_8002420C_Struct *) D_800CBDA4)->unk50;
+void trkEnvDecay(void) {
+    if (((struct trkEnvDecay_Struct *) D_800CBDA4)->unk54 != 0) {
+        ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk49 = 1;
+        ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk4A = ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk4A - ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk54;
+        ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk4C = ((struct trkEnvDecay_Struct *) D_800CBDA4)->unk50;
         func_80023D04();
         return;
     }
-    func_80024278();
+    trkEnvSustain();
 }
 
 
-typedef struct func_80024278_Struct {
+typedef struct trkEnvSustain_Struct {
     u8 pad0[0x49];
     u8 unk49;
     u16 unk4A;
     u16 unk4C;
     u8 pad4E[0x52 - 0x4E];
     u16 unk52;
-} func_80024278_Struct;
+} trkEnvSustain_Struct;
 
 /* GGA: trkEnvSustain */
-void func_80024278(void) {
-    ((func_80024278_Struct *) D_800CBDA4)->unk49 = 2;
-    if (((func_80024278_Struct *) D_800CBDA4)->unk52 != 0) {
-        ((func_80024278_Struct *) D_800CBDA4)->unk4A = 0;
-        ((func_80024278_Struct *) D_800CBDA4)->unk4C = ((func_80024278_Struct *) D_800CBDA4)->unk52;
+void trkEnvSustain(void) {
+    ((trkEnvSustain_Struct *) D_800CBDA4)->unk49 = 2;
+    if (((trkEnvSustain_Struct *) D_800CBDA4)->unk52 != 0) {
+        ((trkEnvSustain_Struct *) D_800CBDA4)->unk4A = 0;
+        ((trkEnvSustain_Struct *) D_800CBDA4)->unk4C = ((trkEnvSustain_Struct *) D_800CBDA4)->unk52;
         func_80023D04();
     }
 }
 
 
-struct func_800242C8_Struct {
+struct trkEnvRelease_Struct {
     u8 pad0[0x49];
     u8 unk49;
     u16 unk4A;
@@ -3800,15 +3796,15 @@ struct func_800242C8_Struct {
 };
 
 /* GGA: trkEnvRelease */
-void func_800242C8(void) {
-    ((struct func_800242C8_Struct *) D_800CBDA4)->unk49 = 3;
-    ((struct func_800242C8_Struct *) D_800CBDA4)->unk4A = 0;
-    ((struct func_800242C8_Struct *) D_800CBDA4)->unk4C = ((struct func_800242C8_Struct *) D_800CBDA4)->unk56;
+void trkEnvRelease(void) {
+    ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk49 = 3;
+    ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk4A = 0;
+    ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk4C = ((struct trkEnvRelease_Struct *) D_800CBDA4)->unk56;
     func_80023D04();
 }
 
 
-struct func_8002430C_Struct {
+struct trkEnvReleaseNow_Struct {
     u8 pad0[0xF];
     u8 unkF;
     u8 pad10[0x49 - 0x10];
@@ -3819,46 +3815,46 @@ struct func_8002430C_Struct {
 
 
 /* GGA: trkEnvReleaseNow */
-void func_8002430C(void) {
-    ((struct func_8002430C_Struct *)D_800CBDA4)->unkF = 1;
-    ((struct func_8002430C_Struct *)D_800CBDA4)->unk49 = 3;
-    ((struct func_8002430C_Struct *)D_800CBDA4)->unk4A = 0;
-    ((struct func_8002430C_Struct *)D_800CBDA4)->unk4C = 1;
+void trkEnvReleaseNow(void) {
+    ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unkF = 1;
+    ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unk49 = 3;
+    ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unk4A = 0;
+    ((struct trkEnvReleaseNow_Struct *)D_800CBDA4)->unk4C = 1;
     func_80023D04();
 }
 
 
-typedef struct func_80024358_Struct {
+typedef struct trkEnvTick_Struct {
     u8 pad0[0x49];
     u8 unk49;
     u8 pad4A[2];
     u16 unk4C;
     u8 pad4E[0xB6 - 0x4E];
     u16 unkB6;
-} func_80024358_Struct;
+} trkEnvTick_Struct;
 
 /* GGA: trkEnvTick */
-void func_80024358(void) {
+void trkEnvTick(void) {
 
-    ((func_80024358_Struct *)D_800CBDA4)->unk4C--;
-    if (((func_80024358_Struct *)D_800CBDA4)->unkB6 != 0) {
-        ((func_80024358_Struct *)D_800CBDA4)->unkB6--;
+    ((trkEnvTick_Struct *)D_800CBDA4)->unk4C--;
+    if (((trkEnvTick_Struct *)D_800CBDA4)->unkB6 != 0) {
+        ((trkEnvTick_Struct *)D_800CBDA4)->unkB6--;
     }
-    if (((func_80024358_Struct *)D_800CBDA4)->unk4C == 0) {
-        switch (((func_80024358_Struct *)D_800CBDA4)->unk49) {
+    if (((trkEnvTick_Struct *)D_800CBDA4)->unk4C == 0) {
+        switch (((trkEnvTick_Struct *)D_800CBDA4)->unk49) {
         case 0:
-            func_8002420C();
+            trkEnvDecay();
             return;
         case 1:
-            func_80024278();
+            trkEnvSustain();
             break;
         }
     }
 }
 
 
-#undef func_80022A84
+#undef sndSetPan
 
-#undef func_80022C8C
+#undef sndAddSlot
 
-#undef func_80020F60
+#undef sndServeRequests

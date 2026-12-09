@@ -18,12 +18,18 @@ extern u8 func_80222E84[];
 extern func_8036D30C_Anim D_80387B38;
 
 extern void func_8013A28C();
-void func_8036E780(void *arg0, struct func_80369C7C_Obj2 **arg1) {
+
+typedef struct func_8036E780_Arg0 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_8036E780_Arg0;
+
+void func_8036E780(func_8036E780_Arg0 *arg0, struct func_80369C7C_Obj2 **arg1) {
     s32 sp34;
     func_8036E780_State *st;
     func_8036D30C_Anim sp24;
 
-    sp34 = *(s32 *)((u8 *)arg0 + 0x5C);
+    sp34 = arg0->unk5C;
     if (arg0 == (void *)D_801BBBF0.unkDC) {
         st = (func_8036E780_State *)D_801BC03C;
     } else {

@@ -12,7 +12,6 @@ void func_800207D0(u16 id, u8 pan, u8 vol) {
     u16 *idp;
     u32 req;
     s32 i;
-    u8 flag;
 
     if (id) {
         idp = &id;
@@ -36,9 +35,8 @@ void func_800207D0(u16 id, u8 pan, u8 vol) {
             }
             D_800CBB28[D_800CBB22] = req;
             D_800CBB22++;
-            flag = 1;
             if (*idp >= 0x607 && *idp < 0x634) {
-                D_800CBBD8[0] = flag;
+                D_800CBBD8[0] = 1;
             }
         }
         D_800CBAB1 = 0;

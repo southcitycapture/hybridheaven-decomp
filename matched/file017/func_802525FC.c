@@ -4,7 +4,7 @@ extern void func_80020718(s32);
 
 
 extern void func_802538A4();
-extern void func_801C4058(void *, s32, s32, s32);
+extern void func_801C4058(void *, f32, f32, s32);
 extern void func_80133980(s32);
 extern s32 func_801516CC(s32);
 extern void func_8024CF18(s32, s32);
@@ -20,7 +20,7 @@ void func_802525FC(func_802525FC_Struct *arg0)
   temp_s0 = arg0->unk3C;
   arg0->unk3C = temp_s0 + 1;
   func_802538A4();
-  func_801C4058(arg0, 0xBCA3D70A, 0xBE19999A, 0);
+  func_801C4058(arg0, -0.02f, -0.15f, 0);
   if (((s32) temp_s0) >= 0x2D)
   {
     func_80133980(0x131);

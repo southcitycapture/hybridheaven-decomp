@@ -2,7 +2,7 @@
 
 extern f32 D_801DA284;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4();
+extern s32 func_801C0DE4(s32, s32, f32);
 u64 func_801C0F18(s32, s32);
 s32 func_801C2F60(f32 *arg0) {
     u64 temp_ret;
@@ -10,5 +10,5 @@ s32 func_801C2F60(f32 *arg0) {
     temp_ret = func_801C0F18(3, 0x1F40);
     D_801DA284 = (f32) (func_80034C24(temp_ret) / 1000000.0);
     *arg0 = (-40.2000008f) * D_801DA284 * D_801DA284;
-    return func_801C0DE4(3, 0x1F40, 0x40A00000);
+    return func_801C0DE4(3, 0x1F40, 5.0f);
 }

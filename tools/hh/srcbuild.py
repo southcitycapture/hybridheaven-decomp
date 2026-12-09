@@ -17,23 +17,25 @@ import functools, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from multiprocessing import Pool
 HH = os.path.normpath(os.path.join(os.path.dirname(__file__), "../..")); os.chdir(HH)
 sys.path.insert(0, os.path.join(HH, "tools/hh"))
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 import try_func, workdir, idoflags
 from elftools.elf.elffile import ELFFile
 IMG = open("build/expanded.bin", "rb").read()
 IDO = "tools/ido/7.1/cc"
 CFLAGS = idoflags.CFLAGS         # -G 0 -non_shared -Xcpluscomm -mips2 -Wab,-r4300_mul -O2 -I include -I src (Task 26)
 ASFLAGS = "-EB -march=vr4300 -mabi=32 -G 0 -I include -I build/include".split()
-DECL = re.compile(r"^\s*extern\b[^;]*?\b((?:func|D)_[0-9A-F]{8}|[A-Za-z_]\w*)\s*(?:\(|\[|;)")
-DEFN = re.compile(r"^(?!extern\b)[A-Za-z_][\w\s\*]*?\b(func_[0-9A-F]{8})\s*\([^;]*$")
+DECL = re.compile((r"^\s*extern\b[^;]*?\b(" + SYM + r"|[A-Za-z_]\w*)\s*(?:\(|\[|;)"))
+DEFN = re.compile(r"^(?!extern\b)[A-Za-z_][\w\s\*]*?\b(" + FUNC + r")\s*\([^;]*$")
 # a one-line old-style definition, `void f(arg0) T *arg0; {` (DEFN excludes `;`): existing_ok must see it as a definition,
 # or a file holding one is never "already right" and gets re-rendered (and, once frozen, rebuilt one at a time) every time
-KR_DEFN = re.compile(r"^[A-Za-z_][\w\s\*]*?\b(func_[0-9A-F]{8})\s*\([^;{]*\)\s*(?:[^{};]*;)+\s*\{\s*$")
+KR_DEFN = re.compile(r"^[A-Za-z_][\w\s\*]*?\b(" + FUNC + r")\s*\([^;{]*\)\s*(?:[^{};]*;)+\s*\{\s*$")
 FPTR_DECL = re.compile(r"^\s*extern\b[^;(]*\(\s*\*+\s*(?:const\s+)?([A-Za-z_]\w*)\s*(?:(?:\[[^\]]*\]\s*)*\)\s*\(|\()")
 # group 1 also names a pointer-to-function typedef, `typedef s32 (*Fn)(s32, s32);` (12-04: unrecognized, file025
 # func_801BFAA0's copy of a neighbour's `func_801C0464_Fn` was neither deduplicated nor made private)
 TYPEDEF = re.compile(r"\btypedef\b(?:[^;(]*\(\s*\*+\s*(?=\w+\s*(?:\[[^\]]*\]\s*)*\)\s*\()|.*?\b)(\w+)(?:\s*\[[^\]]*\])*(?:\s*\)\s*\([^;]*\))?\s*;\s*$|^\s*}\s*(\w+)\s*;\s*$")
 # a file-scope prototype without `extern` (`void func_800062F8(s32, s32);`); only used at brace depth 0
-PROTO = re.compile(r"^\s*(?!return\b|else\b|case\b|goto\b)(?:[A-Za-z_]\w*[\s\*]+)+\**\s*((?:func|D)_[0-9A-F]{8}|[A-Za-z_]\w*)\s*\([^;{]*\)\s*;\s*(?://.*|/\*.*\*/)?$")
+PROTO = re.compile((r"^\s*(?!return\b|else\b|case\b|goto\b)(?:[A-Za-z_]\w*[\s\*]+)+\**\s*(" + SYM + r"|[A-Za-z_]\w*)\s*\([^;{]*\)\s*;\s*(?://.*|/\*.*\*/)?$"))
 
 _RD = {}
 def _rd(path):
@@ -53,6 +55,11 @@ def entries(seg, cfile):
         m = re.search(r"nonmatching (\S+), (0x[0-9A-F]+)\s+[gj]label \1\s+/\* ([0-9A-F]+) ([0-9A-F]+) ", s)   # jlabel: also a jump target
         if m: out.append((m.group(1), p, int(m.group(3), 16), int(m.group(2), 16), int(m.group(4), 16)))
     return sorted(out, key=lambda e: e[2])
+
+@functools.lru_cache(maxsize=None)
+def func_asm(seg, cfile):
+    """the asm files of one C file's functions (address-named `func_X.s` or given a name: docs/NAMING.md)"""
+    return tuple(e[1] for e in entries(seg, cfile))
 
 def _text_ends():
     """Expanded-image offset where each segment's text ends (start of its data subsegment)."""
@@ -222,11 +229,11 @@ def _rodata_blocks(seg, cfile):
     out = []
     # labels splat already migrated into a function's own asm: a leftover block with the same label would duplicate it
     owned = set()
-    for p in glob.glob("asm/nonmatchings/%s/%s/func_*.s" % (seg, cfile)):
+    for p in func_asm(seg, cfile):
         owned |= set(re.findall(r"^\s*dlabel\s+(\S+)", _rd(p), re.M))
     for p in glob.glob("asm/nonmatchings/%s/%s/*.s" % (seg, cfile)):
         b = os.path.basename(p)
-        if b.startswith(("func_", "_pad", "pad", "_ro_", "_mrg_", "_ap_", "_lr_")): continue
+        if b.startswith(("func_", "_pad", "pad", "_ro_", "_mrg_", "_ap_", "_lr_")) or p in func_asm(seg, cfile): continue
         if set(re.findall(r"^\s*dlabel\s+(\S+)", _rd(p), re.M)) & owned: continue
         if not open(p).readline().startswith(".section .rodata") and ".section .late_rodata" not in open(p).read(200): continue
         v = rodata_min(p)
@@ -256,7 +263,7 @@ def late_split(seg, cfile, blocks):
     labels some items on the wrong side (file048/801E1BE0: 2 'late' floats, 34 regular items, 86 late, 8 regular
     strays). Chosen as the boundary that disagrees with splat's labels least. None if the file has no late items."""
     pts = []
-    for f in glob.glob("asm/nonmatchings/%s/%s/func_*.s" % (seg, cfile)):
+    for f in func_asm(seg, cfile):
         pts += [(v, sect == ".late_rodata") for sect, v, _ in _ro_items(_rd(f))]
     pts += [(v, False) for v, _ in blocks]
     if not any(l for _, l in pts): return None
@@ -276,7 +283,7 @@ def late_orphans(seg, cfile, blocks):
     whole late region as a plain .rodata block and shifted 0x88 bytes; file009 came out a byte too big)."""
     L = late_split(seg, cfile, blocks)
     if L is None: return {}
-    funcs = glob.glob("asm/nonmatchings/%s/%s/func_*.s" % (seg, cfile))
+    funcs = func_asm(seg, cfile)
     out = {}
     for v, p in blocks:
         if v < L: continue
@@ -290,7 +297,7 @@ def early_lates(seg, cfile, blocks):
     """Asm functions whose .late_rodata holds items before the file's late split: really regular rodata."""
     L = late_split(seg, cfile, blocks)
     if L is None: return set()
-    return {f for f in glob.glob("asm/nonmatchings/%s/%s/func_*.s" % (seg, cfile))
+    return {f for f in func_asm(seg, cfile)
             if any(sect == ".late_rodata" and v < L for sect, v, _ in _ro_items(_rd(f)))}
 
 def with_late(path, blocks, split=None):
@@ -369,7 +376,7 @@ def named_rodata(ro, snippet):
     keep = [ls for n, ls in items if n and re.search(r"\b%s\b" % re.escape(n), snippet)]
     return ".section .rodata\n" + "\n".join(l for ls in keep for l in ls) + "\n" if keep else None
 
-LATE_ITEM = re.compile(r"dlabel (D_[0-9A-F]{8})\n\s*/\* [0-9A-F]+ [0-9A-F]{8} ([0-9A-F]{8,16}) \*/ \.(float|double)")
+LATE_ITEM = re.compile((r"dlabel (" + DATA + r")\n\s*/\* [0-9A-F]+ [0-9A-F]{8} ([0-9A-F]{8,16}) \*/ \.(float|double)"))
 
 _LL = {}
 def late_literals(path, snippet):
@@ -419,7 +426,7 @@ def decl_index():
             depth = 0
             for l in text.splitlines():
                 n = decl_name(l, depth); depth += l.count("{") - l.count("}")
-                if n and re.match(r"(func|D)_[0-9A-F]{8}$", n): c[n][l.strip()] += 1
+                if n and re.match(r"(?:%s|%s)$" % (FUNC, DATA), n): c[n][l.strip()] += 1
         _DECLS = {n: cnt.most_common(1)[0][0] for n, cnt in c.items()}
     return _DECLS
 
@@ -432,9 +439,9 @@ def missing_decls(snippet, declared):
         depth += l.count("{") - l.count("}")
     # data only: an undeclared D_ name is a compile error, while an undeclared function is an implicit declaration
     # the original match may rely on (a prototype would change its argument handling)
-    used = set(re.findall(r"\b(D_[0-9A-F]{8})\b", snippet)) - own - declared
+    used = set(re.findall((r"\b(" + DATA + r")\b"), snippet)) - own - declared
     idx = decl_index()
-    basic = re.compile(r"^extern\s+(?:volatile\s+)?(?:unsigned\s+|signed\s+)?(?:[usf](?:8|16|32|64)|v[us](?:8|16|32)|char|short|int|long|float|double|void)\s*\**\s*D_[0-9A-F]{8}\s*(?:\[[0-9xA-Fa-f]*\]\s*)*;$")
+    basic = re.compile((r"^extern\s+(?:volatile\s+)?(?:unsigned\s+|signed\s+)?(?:[usf](?:8|16|32|64)|v[us](?:8|16|32)|char|short|int|long|float|double|void)\s*\**\s*" + DATA + r"\s*(?:\[[0-9xA-Fa-f]*\]\s*)*;$"))
     return [idx[n] for n in sorted(used) if n in idx and basic.match(idx[n])
             and not re.search(r"\bextern\b[^;]*\b%s\b" % n, snippet)]     # declared somewhere in the snippet itself
 
@@ -490,7 +497,7 @@ def hoisted_decls(seg, snips, unproto=False):
             depth = 0
             for l in t.splitlines():
                 name = decl_name(l, depth); depth += l.count("{") - l.count("}")
-                if name and name.startswith("func_") and "(" in l: allf.setdefault(name, set()).add(re.sub(r"\s+", " ", l.strip()))
+                if name and re.fullmatch(FUNC, name) and "(" in l: allf.setdefault(name, set()).add(re.sub(r"\s+", " ", l.strip()))
         for name, fs in allf.items():
             if len(fs) > 1 and name not in snips:
                 forms[name] = ["extern %s %s();" % ("s32" if name in v0_all(seg, snips) else "void", name)]
@@ -548,7 +555,7 @@ def padded_block(path):
         open(os.path.join(HH, twin), "w").write(".section .rodata\n\n.word 0\n" + "\n".join(body) + "\n")
     return twin
 
-ADDR_SYM = re.compile(r"^(?:func|D|B)_[0-9A-F]{8}$")
+ADDR_SYM = re.compile(r"^(?:%s|B_[0-9A-F]{8})$" % SYM)   # given names too (symnames)
 TAG_DEF = re.compile(r"^\s*(?:typedef\s+)?(?:struct|union|enum)\s+(\w+)\s*\{")
 
 def _norm_decl(line):
@@ -596,7 +603,7 @@ SKEL_MARK = re.compile(r"^/\* (?:hh-[a-z-]+ |Readonly (?:diagnostics|constants r
 SKEL_OPEN = re.compile(r"^/\* (?:(hh-(?:bss|data)-storage)\b.*\bbegin\b|(Readonly objects), formerly )")
 OBJ_DEF = re.compile(r"^(?!\s*(?:extern|typedef|return|struct\s+\w+\s*\{|union\s+\w+\s*\{|enum\b)\b)\s*[A-Za-z_][\w\s\*]*?[\s\*]([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*(=|;)")
 
-SKEL_DEFN = re.compile(r"^(?!extern\b|typedef\b|return\b)[A-Za-z_][\w \t\*]*?\b(func_[0-9A-F]{8}|main)\s*\(")   # main/80001060 defines `main`
+SKEL_DEFN = re.compile(r"^(?!extern\b|typedef\b|return\b)[A-Za-z_][\w \t\*]*?\b(" + FUNC + r"|main)\s*\(")   # main/80001060 defines `main`
 
 def _definition_start(lines, cl, i):
     """Line of the opening brace when a function definition (ANSI or old-style, however its parameter declarations
@@ -778,7 +785,7 @@ def skeleton_items(text, snips):
         else: prev = None
     return [tuple(it) for it in items]
 
-INT_HEAD = re.compile(r"^\s*(?:static\s+)?(?:s32|int|long|signed|signed\s+int)\s+func_[0-9A-F]{8}\s*\(")
+INT_HEAD = re.compile(r"^\s*(?:static\s+)?(?:s32|int|long|signed|signed\s+int)\s+" + FUNC + r"\s*\(")
 
 NARROW_PARAM = re.compile(r"\b(?:u8|s8|u16|s16|char|short|f32|float)\b(?!\s*\*)")
 
@@ -795,7 +802,7 @@ def forward_uses(snippet, name, declared, file_defs, file_heads, decl_text):
         depth += l.count("{") - l.count("}")
     code = re.sub(r"/\*.*?\*/|//[^\n]*", " ", snippet, flags=re.S)
     lines, hidden = [], set()
-    for n in sorted(set(re.findall(r"\b(func_[0-9A-F]{8})\b", code)) - own - {name} - declared):
+    for n in sorted(set(re.findall(r"\b(" + FUNC + r")\b", code)) - own - {name} - declared):
         if n not in file_defs or file_defs[n] == name: continue
         head = file_heads.get(n)
         if re.search(r"\b%s\b(?!\s*\()" % n, code):                  # used as a value: must be declared
@@ -910,7 +917,7 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
     const_lines = {}                           # function -> its declaration line without `const` -> the source's line
     spelled = {}                               # function G -> names X some other snippet writes as `X__G`
     for n, t in snips.items():
-        for x, g in re.findall(r"\b([A-Za-z_]\w*?)__(func_[0-9A-F]{8})\b", t):
+        for x, g in re.findall(r"\b([A-Za-z_]\w*?)__(" + FUNC + r")\b", t):
             if g != n and g in snips: spelled.setdefault(g, set()).add(x)
     if skel is not None:
         import registry_decls, registry_sync
@@ -919,7 +926,7 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
         mforce = macros_in_force(skel, snips)
         tforce = types_in_force(skel, snips, mforce)
         # (and the types the source's declarations are written with, for the address-named symbols a snippet uses)
-        tforce2 = types_in_force(skel, {n: "\n".join(l for x in set(re.findall(r"\b((?:func|D)_[0-9A-F]{8})\b", t))
+        tforce2 = types_in_force(skel, {n: "\n".join(l for x in set(re.findall(r"\b(" + SYM + r")\b", t))
                                                       for l in [force.get(n, {}).get(x)] if l)
                                         for n, t in snips.items()})
         for kind, names, ls, _ in skel:
@@ -1021,7 +1028,7 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
                 n = decl_name(l, 0)
                 if (n in priv and n in file_defs and n not in decl_text and force.get(name, {}).get(n)
                         and n not in faliases.get(name, {})
-                        and not re.search(r"\b(?:struct|union|enum)\b|\b\w+_(?:Struct|Obj|Arg)\w*\b|\bfunc_[0-9A-F]{8}_\w+", l)
+                        and not re.search(r"\b(?:struct|union|enum)\b|\b\w+_(?:Struct|Obj|Arg)\w*\b|\b" + FUNC + r"_\w+", l)
                         and _norm_decl(force[name][n]) == _norm_decl(l)):
                     priv.discard(n)
         # Identical declaration text can still name a different type once a private tag/typedef is renamed (as in
@@ -1053,13 +1060,13 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
                     # readonly storage defines the second one further down, file015/80244C10)
                     import registry_decls
                     if registry_decls.several(l) and re.match(r"\s*extern\b[^(]*;\s*$", l):
-                        priv |= set(re.findall(r"\b((?:func|D)_[0-9A-F]{8})\b", l)) - {name}
+                        priv |= set(re.findall(r"\b(" + SYM + r")\b", l)) - {name}
         if scoped:
             fwd, hidden = forward_uses(snips[name], name, declared, file_defs, file_heads, decl_text)
             # a function an earlier snippet declared inside a body with another return type than int: this snippet's
             # undeclared call would clash with it (main/80015370 func_80019E7C, func_8001A804)
             own_d = {n for l in snips[name].splitlines() for n in [decl_name(l, 0)] if n}
-            hidden |= {n for n in set(re.findall(r"\b(func_[0-9A-F]{8})\s*\(", snips[name])) & inner_seen
+            hidden |= {n for n in set(re.findall(r"\b(" + FUNC + r")\s*\(", snips[name])) & inner_seen
                        if n not in declared and n not in own_d and n != name
                        and not re.search(r"\bextern\b[^;]*\b%s\b" % n, snips[name])}
             priv |= (set() if kept_priv else hidden) | {decl_name(l, 0) for l in fwd}
@@ -1090,7 +1097,7 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
             # (and for a symbol it uses without declaring, whose declaration in force the retry gives it below:
             # file008 func_8014CE54 indexes D_80182950, a `func_8014D070_Struct_Table[]` in its part of the source)
             owned = {n for l in snips[name].splitlines() for n in [decl_name(l, 0)] if n}
-            for n in set(re.findall(r"\b((?:func|D)_[0-9A-F]{8})\b", snips[name])) - {name} - owned:
+            for n in set(re.findall(r"\b(" + SYM + r")\b", snips[name])) - {name} - owned:
                 srcl = force.get(name, {}).get(n)
                 if srcl and srcl not in (RD.DEFINED, RD.OTHER) and decl_text.get(n) != _norm_decl(srcl):
                     swapw |= set(re.findall(r"[A-Za-z_]\w*", srcl))
@@ -1120,7 +1127,7 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
             # snippet gets the source's, privately. Tried with the private retry, after the plain render.
             import registry_decls as RD
             own = {n for l in snips[name].splitlines() for n in [decl_name(l, 0)] if n}
-            for n in sorted(set(re.findall(r"\b((?:func|D)_[0-9A-F]{8})\b", snips[name])) - {name} - own - {decl_name(x, 0) for x in fwd}):
+            for n in sorted(set(re.findall(r"\b(" + SYM + r")\b", snips[name])) - {name} - own - {decl_name(x, 0) for x in fwd}):
                 l = force.get(name, {}).get(n)
                 if l is None and n in declared and re.search(r"\b%s\s*\(" % n, snips[name]) \
                         and not re.search(r"\bextern\b[^;]*\b%s\b" % n, snips[name]):
@@ -1214,9 +1221,9 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
             # (not one it declares inside a body: that `extern void f();` holds for IDO after the block too, a later
             # undeclared call clashes with it and the next snippet's file-scope declaration must stay public;
             # file009/801CD500 func_801CE7A8, func_8012D7A8, 12-08)
-            inner = set(re.findall(r"(?m)^[ \t]+extern\b[^;(]*?\b(func_[0-9A-F]{8})\s*\(", snips[name]))
+            inner = set(re.findall(r"(?m)^[ \t]+extern\b[^;(]*?\b(" + FUNC + r")\s*\(", snips[name]))
             inner_seen.update(n for n in inner if not re.search(r"(?m)^[ \t]+extern\s+(?:s32|int)\s+%s\s*\(" % n, snips[name]))
-            for n in set(re.findall(r"\b(func_[0-9A-F]{8})\s*\(", snips[name])) - declared - priv - inner:
+            for n in set(re.findall(r"\b(" + FUNC + r")\s*\(", snips[name])) - declared - priv - inner:
                 decl_text.setdefault(n, "IMPLICIT")
         return kb, body
     pre = {}
@@ -1291,7 +1298,7 @@ def render(seg, cfile, snips, pad=0, keep_ro=True, hoist=False, close_macros=Fal
                 # has `extern u8 D_80000000[];` under `#define D_80000000 D_80000000__func_8010FABC` and then
                 # `u32 D_801638A0[5] = { .., (u32)D_80000000, ..}`; the declaration goes with the function's text,
                 # so the storage gets it here)
-                for w in set(re.findall(r"\b(?:func|D)_[0-9A-F]{8}\b", "\n".join(ls))):
+                for w in set(re.findall(r"\b" + SYM + r"\b", "\n".join(ls))):
                     if w in acands and w in aliased and w not in cands and w not in declared: cands[w] = acands[w]
                 lines += need(ls) + ls + [""]
                 for n in name: declared.add(n); emitted.add(n)
@@ -1645,7 +1652,7 @@ def _settle(seg, cfile, snips, td, hoist, legacy=False):
             # asm-processor's error for a kept late-rodata block with no instructions to carry it names the block, not
             # a line: it is that function's (12-07: unattributed, it cost file026/801E1BE0 its last 572 snippets one
             # compile at a time, and the block's function was the last to go)
-            m = re.search(r"too short \.text block\s+within \S*/_ro_(func_[0-9A-F]{8})\.s", err)
+            m = re.search(r"too short \.text block\s+within \S*/_ro_(" + FUNC + r")\.s", err)
             blamed = bad is not None
             if bad is None and m and m.group(1) in snips: bad = m.group(1)
             if bad is None:            # error not attributable: fall back to dropping the last snippet
@@ -1753,7 +1760,7 @@ def defined_functions(text):
     # a #define continued with backslashes is one directive (main/8000AFE0: the body of a multi-line macro after an
     # `extern` prototype read as K&R parameter declarations, so the unit "defined" func_8000522C) (12-08)
     code = "\n".join(l for l in re.sub(r"\\\n", " ", text).splitlines() if not l.lstrip().startswith("#"))
-    return set(re.findall(r"^[A-Za-z_][\w \*]*?\b(func_[0-9A-F]{8}|main)\s*\([^;{}]*\)\s*(?:[^(){};#]*;)*\s*\{", code, re.M))
+    return set(re.findall(r"^[A-Za-z_][\w \*]*?\b(" + FUNC + r"|main)\s*\([^;{}]*\)\s*(?:[^(){};#]*;)*\s*\{", code, re.M))
 
 def existing_ok(seg, cfile, snips, td, bodies=True, asm_ok=()):
     """The current src file, if it already is a correct build of exactly these snippets: it compiles, its C function

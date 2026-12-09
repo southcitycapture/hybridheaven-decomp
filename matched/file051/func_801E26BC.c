@@ -1,8 +1,8 @@
 #include "common.h"
 extern u8 *D_801DAB14;
-extern void D_8038BD88(f32, f32, s32);
+extern void D_8038BD88(f32, f32, f32);
 extern s32 func_801C0B8C(u64);
-extern void func_8038BD50(f32, f32, s32);
+extern void func_8038BD50(f32, f32, f32);
 extern void func_8038BE98(f32);
 
 
@@ -22,8 +22,8 @@ extern f32 D_801E78C4;
 s32 func_801E26BC(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x020E6DA0) != 0) {
         func_8038BE98((33.29999923706055f));
-        func_8038BD50((-12.600000381469727f), 17.0f, 0x412E6666);
-        D_8038BD88((-10.800000190734863f), 15.0f, 0xC1233333);
+        func_8038BD50((-12.600000381469727f), 17.0f, 10.9f);
+        D_8038BD88((-10.800000190734863f), 15.0f, -10.2f);
         *(f32 *)(C1 + 4) = (-13.800000190734863f);
         *(f32 *)(C1 + 8) = 0.0f;
         *(f32 *)(C1 + 0xC) = (-9.100000381469727f);

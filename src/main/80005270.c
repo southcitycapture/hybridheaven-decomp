@@ -1,17 +1,17 @@
 #include "common.h"
 
 extern s32 D_8008D5D0;
-struct func_80005A04_Struct {
-    struct func_80005A04_Struct *unk0;
-    struct func_80005A04_Struct *unk4;
-    struct func_80005A04_Struct *unk8;
-    struct func_80005A04_Struct *unkC;
+struct gobjInsert_Struct {
+    struct gobjInsert_Struct *unk0;
+    struct gobjInsert_Struct *unk4;
+    struct gobjInsert_Struct *unk8;
+    struct gobjInsert_Struct *unkC;
     u8 pad10[4];
     u32 unk14;
 };
-extern struct func_80005A04_Struct *D_8008D5D4;
-extern struct func_80005CDC_Struct D_800892B0;
-struct func_80005CDC_Struct {
+extern struct gobjInsert_Struct *D_8008D5D4;
+extern struct sdataAlloc_Struct D_800892B0;
+struct sdataAlloc_Struct {
     u8 pad0[0xB6];
     u16 unkB6;
     u8 padB8[0x4];
@@ -23,6 +23,8 @@ extern void *D_8008DA88;
 struct func_80006214_Struct {
     u8 pad0[0x10];
     struct func_80006214_Struct *unk10;
+    u8 pad14[0x10];
+    struct func_80006214_Struct *unk24;
 };
 s32 func_80006214(struct func_80006214_Struct *arg0);
 
@@ -30,26 +32,26 @@ extern s32 func_8001F718();
 extern s32 func_8001F76C(void *);
 extern u32 D_8008D5D8[];
 
-typedef struct func_80005270_Struct {
-    struct func_80005270_Struct *unk0;
+typedef struct gobjRunAll_Struct {
+    struct gobjRunAll_Struct *unk0;
     u8 pad4[4];
-    struct func_80005270_Struct *unk8;
+    struct gobjRunAll_Struct *unk8;
     u8 pad[0xC];
     u32 unk18;
     u32 unk1C;
     u32 unk20;
-} func_80005270_Struct;
+} gobjRunAll_Struct;
 
 #define G8 ((u8 *)&D_800892B0)
 
-void func_80005270(void) {
-    func_80005270_Struct *s0;
-    func_80005270_Struct *s3;
-    func_80005270_Struct *v1;
+void gobjRunAll(void) {
+    gobjRunAll_Struct *s0;
+    gobjRunAll_Struct *s3;
+    gobjRunAll_Struct *v1;
     s32 i;
     u32 f;
 
-    s0 = *(func_80005270_Struct **)(G8 + 0xC8);
+    s0 = *(gobjRunAll_Struct **)(G8 + 0xC8);
     i = 0;
     G8[0x1BC] = 0;
     D_8008D5D4 = (void *)s0;
@@ -57,21 +59,21 @@ void func_80005270(void) {
         do {
             D_8008D5D0 = (s32)s0->unk0;
             func_80006214((void *)s0);
-            s3 = (func_80005270_Struct *)D_8008D5D4;
+            s3 = (gobjRunAll_Struct *)D_8008D5D4;
             if (func_8001F718() == 0 || func_8001F76C(D_8008D5D4) == 0) {
-                s0 = (func_80005270_Struct *)D_8008D5D4;
+                s0 = (gobjRunAll_Struct *)D_8008D5D4;
                 f = s0->unk18;
                 if (f != 0 && !(f & 0x800000)) {
                     ((void (*)(void *, void *))f)(s0, &D_8008DA88);
-                    s0 = (func_80005270_Struct *)D_8008D5D4;
+                    s0 = (gobjRunAll_Struct *)D_8008D5D4;
                 }
                 v1 = s0;
                 if (s3 == v1) {
                     f = s0->unk1C;
                     if (f != 0 && !(f & 0x800000)) {
                         ((void (*)(void *, void *))f)(s0, &D_8008DA88);
-                        v1 = (func_80005270_Struct *)D_8008D5D4;
-                        s0 = (func_80005270_Struct *)D_8008D5D4;
+                        v1 = (gobjRunAll_Struct *)D_8008D5D4;
+                        s0 = (gobjRunAll_Struct *)D_8008D5D4;
                     }
                 }
                 if (s3 == v1) {
@@ -79,10 +81,10 @@ void func_80005270(void) {
                     if (f != 0 && !(f & 0x800000)) {
                         ((void (*)(void *, void *))f)(s0, &D_8008DA88);
                     }
-                    s0 = (func_80005270_Struct *)D_8008D5D4;
+                    s0 = (gobjRunAll_Struct *)D_8008D5D4;
                 }
             }
-            s0 = (func_80005270_Struct *)D_8008D5D4;
+            s0 = (gobjRunAll_Struct *)D_8008D5D4;
             if (s0 != NULL && s0->unk8 != NULL) {
                 if (D_8008D5D0 != 0) {
                     D_8008D5D8[i] = D_8008D5D0;
@@ -94,7 +96,7 @@ void func_80005270(void) {
             } else {
                 D_8008D5D4 = (void *)D_8008D5D0;
             }
-            s0 = (func_80005270_Struct *)D_8008D5D4;
+            s0 = (gobjRunAll_Struct *)D_8008D5D4;
         } while (s0 != NULL && G8[0x1BC] == 0);
     }
 }
@@ -103,26 +105,26 @@ extern void func_800279F0(void *, s32);
 extern s32 D_80043394;
 extern u16 D_80043398;
 
-extern void *func_8001F290();
+extern void *heapMalloc();
 extern void *D_800792F0;
 extern void *D_80089338;
 
-typedef struct func_80005444_StructNode {
-    struct func_80005444_StructNode *next;
+typedef struct initobj_StructNode {
+    struct initobj_StructNode *next;
     u8 pad[0xB0];
-} func_80005444_StructNode;
-typedef struct func_80005444_StructSmall {
-    struct func_80005444_StructSmall *next;
+} initobj_StructNode;
+typedef struct initobj_StructSmall {
+    struct initobj_StructSmall *next;
     u8 pad[0x30];
-} func_80005444_StructSmall;
+} initobj_StructSmall;
 
 #undef G8
-#define D_800892B0 D_800892B0__func_80005444
-#define func_80005444_StructNode func_80005444_StructNode__func_80005444
-#define func_80005444_StructSmall func_80005444_StructSmall__func_80005444
-#define func_80005CDC_Struct func_80005CDC_Struct__func_80005444
+#define D_800892B0 D_800892B0__initobj
+#define initobj_StructNode initobj_StructNode__initobj
+#define initobj_StructSmall initobj_StructSmall__initobj
+#define sdataAlloc_Struct sdataAlloc_Struct__initobj
 #define G8 ((u8 *)&D_800892B0)
-struct func_80005CDC_Struct {
+struct sdataAlloc_Struct {
     u8 pad0[0xB6];
     u16 unkB6;
     u8 padB8[0x4];
@@ -130,27 +132,27 @@ struct func_80005CDC_Struct {
     u8 padC0[0x4];
     u8 *unkC4;
 };
-extern struct func_80005CDC_Struct D_800892B0;
+extern struct sdataAlloc_Struct D_800892B0;
 #define G8 ((u8 *)&D_800892B0)
 
-typedef struct func_80005444_StructNode {
-    struct func_80005444_StructNode *next;
+typedef struct initobj_StructNode {
+    struct initobj_StructNode *next;
     u8 pad[0xB0];
-} func_80005444_StructNode;
-typedef struct func_80005444_StructSmall {
-    struct func_80005444_StructSmall *next;
+} initobj_StructNode;
+typedef struct initobj_StructSmall {
+    struct initobj_StructSmall *next;
     u8 pad[0x30];
-} func_80005444_StructSmall;
+} initobj_StructSmall;
 
-void func_80005444(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
+void initobj(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
     u16 i;
     s32 count;
     s32 size;
-    func_80005444_StructNode *p;
-    func_80005444_StructSmall *q;
+    initobj_StructNode *p;
+    initobj_StructSmall *q;
 
     G8[0x1BC] = 1;
-    p = func_8001F290(arg0 * 0xB4);
+    p = heapMalloc(arg0 * 0xB4);
     *(void **)(G8 + 0xAC) = p;
     D_80043398 = arg0;
     D_80043394 = 0x43781902;
@@ -161,9 +163,9 @@ void func_80005444(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
     p->next = NULL;
     *(s32 *)(G8 + 0xC8) = 0;
     i = 0;
-    p = func_8001F290(arg1 * 0x34, p, arg1);
+    p = heapMalloc(arg1 * 0x34, p, arg1);
     *(void **)(G8 + 0xB0) = p;
-    q = (func_80005444_StructSmall *)p;
+    q = (initobj_StructSmall *)p;
     for (; i < arg1 - 1; i++) {
         q->next = q + 1;
         q++;
@@ -172,38 +174,38 @@ void func_80005444(u16 arg0, u16 arg1, u16 arg2, u16 arg3, u16 arg4) {
     *(s32 *)(G8 + 0x17C) = 0;
     *(u16 *)(G8 + 0xB4) = arg3;
     count = arg3;
-    *(void **)(G8 + 0xB8) = func_8001F290(count * 0xB8);
+    *(void **)(G8 + 0xB8) = heapMalloc(count * 0xB8);
     size = count * sizeof(u8);
-    *(void **)(G8 + 0xC0) = func_8001F290(size);
+    *(void **)(G8 + 0xC0) = heapMalloc(size);
     func_800279F0(*(void **)(G8 + 0xC0), size);
     D_800892B0.unkB6 = arg4;
     count = arg4;
-    D_800892B0.unkBC = (s32)func_8001F290(count * 0x50);
+    D_800892B0.unkBC = (s32)heapMalloc(count * 0x50);
     size = count * sizeof(*D_800892B0.unkC4);
-    D_800892B0.unkC4 = func_8001F290(size);
+    D_800892B0.unkC4 = heapMalloc(size);
     func_800279F0(D_800892B0.unkC4, size);
     count = arg2 << 6;
-    D_800792F0 = func_8001F290(count);
-    D_80089338 = func_8001F290(count);
+    D_800792F0 = heapMalloc(count);
+    D_80089338 = heapMalloc(count);
     *(u16 *)(G8 + 0x90) = arg2;
 }
 #undef G8
 #undef D_800892B0
-#undef func_80005444_StructNode
-#undef func_80005444_StructSmall
-#undef func_80005CDC_Struct
+#undef initobj_StructNode
+#undef initobj_StructSmall
+#undef sdataAlloc_Struct
 #define G8 ((u8 *)&D_800892B0)
 
 
 extern u8 D_80089378[];
-extern s32 func_800059B0(void *, s32);
+extern s32 gobjAlloc(void *, s32);
 extern void func_80005B98();
 
-s32 func_80005624(s32 arg0) {
+s32 gobjCreate(s32 arg0) {
     s32 var;
     s32 temp_v0;
 
-    temp_v0 = func_800059B0(D_80089378, ((s32 *)arg0)[1]);
+    temp_v0 = gobjAlloc(D_80089378, ((s32 *)arg0)[1]);
     var = temp_v0;
     if (temp_v0 != 0) {
         func_80005B98(var, arg0);
@@ -229,7 +231,7 @@ func_80005670_StructNode *func_80005670(func_80005670_StructNode *arg0, s32 *arg
     func_80005670_StructNode *temp_v0;
 
     if (arg0->unk8 != NULL) {
-        var_a0 = (func_80005670_StructNode *)func_800059B0(arg0->unk8, arg1[1]);
+        var_a0 = (func_80005670_StructNode *)gobjAlloc(arg0->unk8, arg1[1]);
     } else {
         temp_v0 = ((func_80005670_StructPool *)&D_800892B0)->unkAC;
         if (temp_v0 != NULL) {
@@ -256,8 +258,8 @@ typedef struct func_80005700_Struct {
     u8 pad4[4];
     struct func_80005700_Struct *unk8;
 } func_80005700_Struct;
-extern struct func_8000582C_Struct *D_8008D768[];
-void func_80005ACC(void *arg0);
+extern struct gobjFindFrom_Struct *D_8008D768[];
+void gobjFree(void *arg0);
 
 void func_80005700(void *arg0) {
     s32 n;
@@ -269,7 +271,7 @@ void func_80005700(void *arg0) {
     if (arg0 == D_8008D5D4) {
         D_8008D5D4 = NULL;
     }
-    func_80005ACC(arg0);
+    gobjFree(arg0);
     tmp = ((func_80005700_Struct *)arg0)->unk8;
     s0 = arg0;
     arg0 = tmp;
@@ -277,7 +279,7 @@ void func_80005700(void *arg0) {
         s0->unk8 = NULL;
         while (arg0 != NULL) {
             s0 = ((func_80005700_Struct *)arg0)->unk0;
-            func_80005ACC(arg0);
+            gobjFree(arg0);
             if (((func_80005700_Struct *)arg0)->unk8 != NULL) {
                 if (s0 != NULL) {
                     D_8008D768[n] = (void *)s0;
@@ -298,12 +300,12 @@ void func_80005700(void *arg0) {
 #define func_80005670 func_80005670__decl228
 extern void *func_80005670(void *, s32 *);
 
-struct func_800057DC_Struct {
+struct gobjReplace_Struct {
     u8 pad[0xC];
     s32 unkC;
 };
 
-void func_800057DC(struct func_800057DC_Struct *arg0, s32 arg1) {
+void gobjReplace(struct gobjReplace_Struct *arg0, s32 arg1) {
     s32 sp1C;
 
     sp1C = arg0->unkC;
@@ -311,24 +313,24 @@ void func_800057DC(struct func_800057DC_Struct *arg0, s32 arg1) {
     if (sp1C != 0) {
         func_80005670(sp1C, arg1);
     } else {
-        func_80005624(arg1);
+        gobjCreate(arg1);
     }
 }
 #undef func_80005670
 
 
-typedef struct func_8000582C_Struct {
-    struct func_8000582C_Struct *unk0;
+typedef struct gobjFindFrom_Struct {
+    struct gobjFindFrom_Struct *unk0;
     u8 pad4[4];
-    struct func_8000582C_Struct *unk8;
+    struct gobjFindFrom_Struct *unk8;
     u8 padC[4];
     s32 unk10;
-} func_8000582C_Struct;
+} gobjFindFrom_Struct;
 
 
-func_8000582C_Struct *func_8000582C(s32 arg0, func_8000582C_Struct *arg1) {
+gobjFindFrom_Struct *gobjFindFrom(s32 arg0, gobjFindFrom_Struct *arg1) {
     s32 count;
-    func_8000582C_Struct *child;
+    gobjFindFrom_Struct *child;
 
     count = 0;
     while (arg1 != NULL) {
@@ -356,8 +358,8 @@ func_8000582C_Struct *func_8000582C(s32 arg0, func_8000582C_Struct *arg1) {
 
 
 
-void *func_800058B8(s32 a) {
-    return func_8000582C(a, D_80089378);
+void *gobjFind(s32 a) {
+    return gobjFindFrom(a, D_80089378);
 }
 
 
@@ -384,8 +386,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800058E4(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+void gobjSetPreProc(void *arg0, s32 arg1) {
+    ((GObj *) arg0)->pre = (GObjProc) arg1;
 }
 
 /* machine draft (m2c), tried by autopilot */
@@ -402,33 +404,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800058EC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+void gobjSetAftProc(void *arg0, s32 arg1) {
+    ((GObj *) arg0)->aft = (GObjProc) arg1;
 }
 
 
-struct func_800058F4_Inner {
+struct gobjSetPriority_Inner {
     u8 pad0[8];
     void *unk8;
 };
 
-struct func_800058F4_Struct {
+struct gobjSetPriority_Struct {
     s32 unk0;
-    struct func_800058F4_Struct *unk4;
+    struct gobjSetPriority_Struct *unk4;
     u8 pad8[4];
-    struct func_800058F4_Inner *unkC;
+    struct gobjSetPriority_Inner *unkC;
     u8 pad10[4];
     s32 unk14;
 };
 
-extern void func_80005A04(void *a0, void *a1);
-extern void func_80005B48(void *arg0);
+extern void gobjInsert(void *a0, void *a1);
+extern void gobjUnlink(void *arg0);
 
-void func_800058F4(struct func_800058F4_Struct *arg0, s32 arg1) {
-    struct func_800058F4_Struct *v1;
-    struct func_800058F4_Struct *v0;
-    struct func_800058F4_Struct *sp1C;
-    struct func_800058F4_Inner *temp_v0;
+void gobjSetPriority(struct gobjSetPriority_Struct *arg0, s32 arg1) {
+    struct gobjSetPriority_Struct *v1;
+    struct gobjSetPriority_Struct *v0;
+    struct gobjSetPriority_Struct *sp1C;
+    struct gobjSetPriority_Inner *temp_v0;
 
     if ((s32) arg0 == D_8008D5D0) {
         v0 = arg0->unk4;
@@ -439,15 +441,15 @@ void func_800058F4(struct func_800058F4_Struct *arg0, s32 arg1) {
     }
     if ((v0 != NULL) || (arg0->unk0 != 0)) {
         sp1C = v1;
-        func_80005B48(arg0);
+        gobjUnlink(arg0);
         temp_v0 = arg0->unkC;
         arg0->unk14 = arg1;
         if (temp_v0 == NULL) {
             sp1C = v1;
-            func_80005A04(D_80089378, arg0);
+            gobjInsert(D_80089378, arg0);
         } else {
             sp1C = v1;
-            func_80005A04(temp_v0->unk8, arg0);
+            gobjInsert(temp_v0->unk8, arg0);
         }
         if (sp1C != NULL) {
             D_8008D5D0 = sp1C->unk0;
@@ -456,28 +458,28 @@ void func_800058F4(struct func_800058F4_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_800059B0_Struct {
-    struct func_800059B0_Struct *next;
+struct gobjAlloc_Struct {
+    struct gobjAlloc_Struct *next;
     u8 pad4[4];
     s32 unk8;
     u8 padC[8];
     s32 unk14;
 };
 
-struct func_800059B0_Globals {
+struct gobjAlloc_Globals {
     u8 pad[0xAC];
-    struct func_800059B0_Struct *free;
+    struct gobjAlloc_Struct *free;
 };
 
 extern void D_80005A04();
 
-s32 func_800059B0(void *arg0, s32 arg1)
+s32 gobjAlloc(void *arg0, s32 arg1)
 {
-    struct func_800059B0_Struct *node;
+    struct gobjAlloc_Struct *node;
 
-    if (((struct func_800059B0_Globals *)&D_800892B0)->free != NULL) {
-        node = ((struct func_800059B0_Globals *)&D_800892B0)->free;
-        ((struct func_800059B0_Globals *)&D_800892B0)->free = node->next;
+    if (((struct gobjAlloc_Globals *)&D_800892B0)->free != NULL) {
+        node = ((struct gobjAlloc_Globals *)&D_800892B0)->free;
+        ((struct gobjAlloc_Globals *)&D_800892B0)->free = node->next;
         D_80005A04(arg0, (node->unk8 = 0, node),node->unk14 = arg1);
         return (s32)node;
     }
@@ -487,62 +489,62 @@ s32 func_800059B0(void *arg0, s32 arg1)
 
 
 
-void func_80005A04(void *a0, void *a1) {
-    struct func_80005A04_Struct *arg1;
-    struct func_80005A04_Struct *temp_v1;
-    struct func_80005A04_Struct *temp_v0_2;
-    struct func_80005A04_Struct *temp_v0_3;
-    struct func_80005A04_Struct *temp_v0_4;
+void gobjInsert(void *a0, void *a1) {
+    struct gobjInsert_Struct *arg1;
+    struct gobjInsert_Struct *temp_v1;
+    struct gobjInsert_Struct *temp_v0_2;
+    struct gobjInsert_Struct *temp_v0_3;
+    struct gobjInsert_Struct *temp_v0_4;
     u32 temp_v0;
 
     arg1 = a1;
     temp_v0 = arg1->unk14;
-    if (((struct func_80005A04_Struct *) a0)->unk14 < temp_v0) {
+    if (((struct gobjInsert_Struct *) a0)->unk14 < temp_v0) {
         arg1->unk0 = a0;
-        arg1->unk4 = ((struct func_80005A04_Struct *) a0)->unk4;
-        arg1->unkC = ((struct func_80005A04_Struct *) a0)->unkC;
-        ((struct func_80005A04_Struct *) a0)->unk4 = arg1;
+        arg1->unk4 = ((struct gobjInsert_Struct *) a0)->unk4;
+        arg1->unkC = ((struct gobjInsert_Struct *) a0)->unkC;
+        ((struct gobjInsert_Struct *) a0)->unk4 = arg1;
         temp_v0_2 = arg1->unk4;
         if (temp_v0_2 != NULL) {
             temp_v0_2->unk0 = arg1;
         }
         if (arg1->unkC != NULL) {
-            temp_v0_3 = ((struct func_80005A04_Struct *) a0)->unkC;
-            if (((struct func_80005A04_Struct *) a0) == temp_v0_3->unk8) {
+            temp_v0_3 = ((struct gobjInsert_Struct *) a0)->unkC;
+            if (((struct gobjInsert_Struct *) a0) == temp_v0_3->unk8) {
                 temp_v0_3->unk8 = arg1;
             }
         }
     } else {
 loop_6:
-        temp_v1 = ((struct func_80005A04_Struct *) a0)->unk0;
+        temp_v1 = ((struct gobjInsert_Struct *) a0)->unk0;
         if (temp_v1 != NULL && temp_v1->unk14 >= temp_v0) {
             a0 = temp_v1;
             goto loop_6;
         }
         arg1->unk0 = temp_v1;
         arg1->unk4 = a0;
-        arg1->unkC = ((struct func_80005A04_Struct *) a0)->unkC;
-        ((struct func_80005A04_Struct *) a0)->unk0 = arg1;
+        arg1->unkC = ((struct gobjInsert_Struct *) a0)->unkC;
+        ((struct gobjInsert_Struct *) a0)->unk0 = arg1;
         temp_v0_4 = arg1->unk0;
         if (temp_v0_4 != NULL) {
             temp_v0_4->unk4 = arg1;
         }
-        if (((struct func_80005A04_Struct *) a0) == D_8008D5D4) {
-            *(struct func_80005A04_Struct **) &D_8008D5D0 = arg1;
+        if (((struct gobjInsert_Struct *) a0) == D_8008D5D4) {
+            *(struct gobjInsert_Struct **) &D_8008D5D0 = arg1;
         }
     }
 }
 
-struct func_80005CDC_Struct;
+struct sdataAlloc_Struct;
 extern void func_80006088(void *);
 
-void func_80005ACC(void *arg0) {
+void gobjFree(void *arg0) {
     void *s0;
 
     if ((s32) arg0 == D_8008D5D0) {
         D_8008D5D0 = *(s32 *) arg0;
     }
-    func_80005B48(arg0);
+    gobjUnlink(arg0);
     ((void **) arg0)[0] = *(void **) ((u8 *) &D_800892B0 + 0xAC);
     *(void **) ((u8 *) &D_800892B0 + 0xAC) = arg0;
     s0 = ((void **) arg0)[9];
@@ -555,29 +557,22 @@ void func_80005ACC(void *arg0) {
 }
 
 
-struct func_80005B48_Struct {
-    struct func_80005B48_Struct *unk0;
-    struct func_80005B48_Struct *unk4;
-    struct func_80005B48_Struct *unk8;
-    struct func_80005B48_Struct *unkC;
-};
+void gobjUnlink(void *arg0) {
+    GObj *a;
+    GObj *temp_v0;
 
-void func_80005B48(void *arg0) {
-    struct func_80005B48_Struct *a;
-    struct func_80005B48_Struct *temp_v0;
-
-    a = (struct func_80005B48_Struct *) arg0;
-    temp_v0 = a->unk4;
+    a = (GObj *) arg0;
+    temp_v0 = a->prev;
     if (temp_v0 != NULL) {
-        temp_v0->unk0 = a->unk0;
+        temp_v0->next = a->next;
     }
-    temp_v0 = a->unk0;
+    temp_v0 = a->next;
     if (temp_v0 != NULL) {
-        temp_v0->unk4 = a->unk4;
+        temp_v0->prev = a->prev;
     }
-    temp_v0 = a->unkC;
-    if ((temp_v0 != NULL) && (a == temp_v0->unk8)) {
-        temp_v0->unk8 = a->unk0;
+    temp_v0 = a->parent;
+    if ((temp_v0 != NULL) && (a == temp_v0->child)) {
+        temp_v0->child = a->next;
     }
 }
 
@@ -610,7 +605,7 @@ void func_80005B98(func_80005B98_Struct *arg0, s32 *arg1) {
 
 
 
-u16 func_80005BF8(void) {
+u16 gobjMax(void) {
     if (D_80043394 == 0x43781902) {
         return D_80043398;
     }
@@ -618,33 +613,33 @@ u16 func_80005BF8(void) {
 }
 
 
-extern s32 func_80005CB0(void);
+extern s32 gobjCountFree(void);
 
-s32 func_80005C24(void) {
+s32 gobjCountUsed(void) {
     if (D_80043394 == 0x43781902) {
-        return (D_80043398 - func_80005CB0()) & 0xFFFF;
+        return (D_80043398 - gobjCountFree()) & 0xFFFF;
     }
     return 0;
 }
 
 
 
-s32 func_80005C70(void) {
+s32 gobjCountFreeChecked(void) {
     if (D_80043394 == 0x43781902) {
-        return func_80005CB0();
+        return gobjCountFree();
     }
     return 0;
 }
 
 
-struct func_80005CB0_Struct {
-    struct func_80005CB0_Struct *next;
+struct gobjCountFree_Struct {
+    struct gobjCountFree_Struct *next;
 };
 
-extern struct func_80005CB0_Struct *D_8008935C;
+extern struct gobjCountFree_Struct *D_8008935C;
 
-s32 func_80005CB0(void) {
-    struct func_80005CB0_Struct *var_v0;
+s32 gobjCountFree(void) {
+    struct gobjCountFree_Struct *var_v0;
     s32 var_v1;
 
     var_v0 = D_8008935C;
@@ -661,7 +656,7 @@ s32 func_80005CB0(void) {
 
 
 
-s32 func_80005CDC(void) {
+s32 sdataAlloc(void) {
     s32 var_a0;
     s32 var_v0;
     u8 *var_v1;
@@ -685,7 +680,7 @@ s32 func_80005CDC(void) {
 }
 
 
-struct func_80005D3C_Struct {
+struct ndataAlloc_Struct {
     u8 pad[0xB4];
     u16 unkB4;
     u8 padB6[2];
@@ -694,8 +689,8 @@ struct func_80005D3C_Struct {
     u8 *unkC0;
 };
 
-s32 func_80005D3C(void) {
-    struct func_80005D3C_Struct *g = (struct func_80005D3C_Struct *)&D_800892B0;
+s32 ndataAlloc(void) {
+    struct ndataAlloc_Struct *g = (struct ndataAlloc_Struct *)&D_800892B0;
     u8 *p = g->unkC0;
     s32 a = g->unkB8;
     s32 i = 0;
@@ -716,34 +711,34 @@ end:
 }
 
 
-extern s32 func_80005D3C(void);
+extern s32 ndataAlloc(void);
 
-struct func_80005D9C_Struct {
+struct dobjAllocData_Struct {
     u8 pad[0x2A];
     u16 unk2A;
     s32 unk2C;
     s32 unk30;
 };
 
-s32 func_80005D9C(void *arg0, u16 arg1) {
+s32 dobjAllocData(void *arg0, u16 arg1) {
     s32 ret;
 
     arg1 = arg1 & 0xFFFF;
     switch (arg1) {
     case 12:
-        ret = ((struct func_80005D9C_Struct *)arg0)->unk30 = func_80005CDC();
-        ((struct func_80005D9C_Struct *)arg0)->unk2C = 0;
-        ((struct func_80005D9C_Struct *)arg0)->unk2A = arg1;
+        ret = ((struct dobjAllocData_Struct *)arg0)->unk30 = sdataAlloc();
+        ((struct dobjAllocData_Struct *)arg0)->unk2C = 0;
+        ((struct dobjAllocData_Struct *)arg0)->unk2A = arg1;
         return ret;
     case 13:
-        ret = ((struct func_80005D9C_Struct *)arg0)->unk30 = func_80005CDC();
-        ((struct func_80005D9C_Struct *)arg0)->unk2C = 0;
-        ((struct func_80005D9C_Struct *)arg0)->unk2A = arg1;
+        ret = ((struct dobjAllocData_Struct *)arg0)->unk30 = sdataAlloc();
+        ((struct dobjAllocData_Struct *)arg0)->unk2C = 0;
+        ((struct dobjAllocData_Struct *)arg0)->unk2A = arg1;
         return ret;
     default:
-        ret = ((struct func_80005D9C_Struct *)arg0)->unk2C = func_80005D3C();
-        ((struct func_80005D9C_Struct *)arg0)->unk30 = 0;
-        ((struct func_80005D9C_Struct *)arg0)->unk2A = arg1;
+        ret = ((struct dobjAllocData_Struct *)arg0)->unk2C = ndataAlloc();
+        ((struct dobjAllocData_Struct *)arg0)->unk30 = 0;
+        ((struct dobjAllocData_Struct *)arg0)->unk2A = arg1;
         return ret;
     }
 }
@@ -761,21 +756,21 @@ struct func_80005E44_Res {
     s32 unkC;
 };
 
-extern void func_80006370(s32, void *);
-extern void *func_800063BC(void *, u32);
-extern s32 func_800065EC(void *, void *);
+extern void gobjAttachDobj(s32, void *);
+extern void *dobjAlloc(void *, u32);
+extern s32 dobjInit(void *, void *);
 extern u8 D_8008942C[];
 
 void *func_80005E44(s32 arg0, struct func_80005E44_Struct *arg1) {
     struct func_80005E44_Res *temp_v0;
 
-    temp_v0 = func_800063BC(D_8008942C, arg1->unk4);
+    temp_v0 = dobjAlloc(D_8008942C, arg1->unk4);
     if (temp_v0 != NULL) {
-        if (func_80005D9C(temp_v0, arg1->unkA) == 0) {
+        if (dobjAllocData(temp_v0, arg1->unkA) == 0) {
             return NULL;
         }
-        func_80006370(arg0, temp_v0);
-        if (func_800065EC(temp_v0, arg1) != 0) {
+        gobjAttachDobj(arg0, temp_v0);
+        if (dobjInit(temp_v0, arg1) != 0) {
             func_80006088(temp_v0);
             return NULL;
         }
@@ -785,27 +780,27 @@ void *func_80005E44(s32 arg0, struct func_80005E44_Struct *arg1) {
 }
 
 
-struct func_80005ED8_Struct {
+struct dobjCreateWithPriority_Struct {
     u8 pad[0xC];
     s32 unkC;
 };
 
-struct func_80005ED8_Arg {
+struct dobjCreateWithPriority_Arg {
     u8 pad[0xA];
     u16 unkA;
 };
 
 
-void *func_80005ED8(s32 arg0, void *arg1, s32 arg2) {
-    struct func_80005ED8_Struct *temp_v0;
+void *dobjCreateWithPriority(s32 arg0, void *arg1, s32 arg2) {
+    struct dobjCreateWithPriority_Struct *temp_v0;
 
-    temp_v0 = func_800063BC(D_8008942C, arg2);
+    temp_v0 = dobjAlloc(D_8008942C, arg2);
     if (temp_v0 != NULL) {
-        if (func_80005D9C(temp_v0, ((struct func_80005ED8_Arg *) arg1)->unkA) == 0) {
+        if (dobjAllocData(temp_v0, ((struct dobjCreateWithPriority_Arg *) arg1)->unkA) == 0) {
             return NULL;
         }
-        func_80006370(arg0, temp_v0);
-        if (func_800065EC(temp_v0, arg1) != 0) {
+        gobjAttachDobj(arg0, temp_v0);
+        if (dobjInit(temp_v0, arg1) != 0) {
             func_80006088(temp_v0);
             return NULL;
         }
@@ -821,7 +816,7 @@ void *func_80005F6C(s32 arg0, struct func_80005E44_Struct *arg1) {
 
 
 void func_80005F8C(s32 arg0, void *arg1, s32 arg2) {
-    func_80005ED8(arg0, arg1, arg2);
+    dobjCreateWithPriority(arg0, arg1, arg2);
 }
 
 
@@ -857,7 +852,7 @@ func_80005FAC_Node *func_80005FAC(s32 arg0, func_80005FAC_Arg1 *arg1, func_80005
     func_80005FAC_Node *temp_v0;
 
     if (arg1->unk8 != NULL) {
-        var_s0 = (func_80005FAC_Node *) func_800063BC(arg1->unk8, arg2->unk4);
+        var_s0 = (func_80005FAC_Node *) dobjAlloc(arg1->unk8, arg2->unk4);
     } else {
         temp_v0 = ((func_80005FAC_Pool *) &D_800892B0)->unkB0;
         if (temp_v0 != NULL) {
@@ -874,11 +869,11 @@ func_80005FAC_Node *func_80005FAC(s32 arg0, func_80005FAC_Arg1 *arg1, func_80005
         }
     }
     if (var_s0 != NULL) {
-        if (func_80005D9C(var_s0, arg2->unkA) == 0) {
+        if (dobjAllocData(var_s0, arg2->unkA) == 0) {
             return NULL;
         }
-        func_80006370(arg0, var_s0);
-        if (func_800065EC(var_s0, arg2) != 0) {
+        gobjAttachDobj(arg0, var_s0);
+        if (dobjInit(var_s0, arg2) != 0) {
             func_80006088(var_s0);
             return NULL;
         }
@@ -892,10 +887,10 @@ struct func_80006088_Struct {
     u8 pad4[4];
     struct func_80006088_Struct *unk8;
 };
-struct func_800064C4_Struct;
-struct func_80006248_Struct;
-extern struct func_80006248_Struct *D_8008D8F8[];
-void func_800064C4(struct func_800064C4_Struct *arg0);
+struct dobjFree_Struct;
+struct dobjFindFrom_Struct;
+extern struct dobjFindFrom_Struct *D_8008D8F8[];
+void dobjFree(struct dobjFree_Struct *arg0);
 
 void func_80006088(void *arg0) {
     s32 var_s2;
@@ -903,15 +898,15 @@ void func_80006088(void *arg0) {
     struct func_80006088_Struct *var_s0;
 
     var_s2 = 0;
-    func_800064C4(arg0);
+    dobjFree(arg0);
     if (((struct func_80006088_Struct *)arg0)->unk8 != NULL) {
         var_s0 = ((struct func_80006088_Struct *)arg0)->unk8;
         while (var_s0 != NULL) {
             temp_s1 = var_s0->unk0;
-            func_800064C4((struct func_800064C4_Struct *)var_s0);
+            dobjFree((struct dobjFree_Struct *)var_s0);
             if (var_s0->unk8 != NULL) {
                 if (temp_s1 != NULL) {
-                    D_8008D8F8[var_s2] = (struct func_80006248_Struct *)temp_s1;
+                    D_8008D8F8[var_s2] = (struct dobjFindFrom_Struct *)temp_s1;
                     var_s2 += 1;
                 }
                 var_s0 = var_s0->unk8;
@@ -927,26 +922,26 @@ void func_80006088(void *arg0) {
 }
 
 
-struct func_80006148_Struct {
+struct dobjReplace_Struct {
     u8 pad0[0xC];
     void *unkC;
-    struct func_80006148_Struct *unk10;
-    struct func_80006148_Struct *unk14;
+    struct dobjReplace_Struct *unk10;
+    struct dobjReplace_Struct *unk14;
     s32 unk18;
 };
-struct func_80006148_Owner {
+struct dobjReplace_Owner {
     u8 pad0[0x24];
-    struct func_80006148_Struct *unk24;
+    struct dobjReplace_Struct *unk24;
 };
 
-void *func_80006148(struct func_80006148_Struct *arg0, s32 arg1) {
+void *dobjReplace(struct dobjReplace_Struct *arg0, s32 arg1) {
     s32 temp_a3;
-    struct func_80006148_Struct *temp_v1;
-    struct func_80006148_Struct *sp24;
-    struct func_80006148_Struct *sp20;
+    struct dobjReplace_Struct *temp_v1;
+    struct dobjReplace_Struct *sp24;
+    struct dobjReplace_Struct *sp20;
     void *temp_s0;
-    struct func_80006148_Struct *var_v0;
-    struct func_80006148_Struct *temp_v1_2;
+    struct dobjReplace_Struct *var_v0;
+    struct dobjReplace_Struct *temp_v1_2;
 
     temp_a3 = arg0->unk18;
     temp_s0 = arg0->unkC;
@@ -972,7 +967,7 @@ void *func_80006148(struct func_80006148_Struct *arg0, s32 arg1) {
     if (sp24 != NULL) {
         sp24->unk10 = var_v0;
     } else {
-        ((struct func_80006148_Owner *) var_v0->unk18)->unk24 = var_v0;
+        ((struct dobjReplace_Owner *) var_v0->unk18)->unk24 = var_v0;
     }
     if (sp20 != NULL) {
         sp20->unk14 = var_v0;
@@ -987,7 +982,7 @@ s32 func_80006214(struct func_80006214_Struct *arg0) {
     s32 var_v1;
     struct func_80006214_Struct *var_v0;
 
-    var_v0 = *(struct func_80006214_Struct **)((u8 *)arg0 + 0x24);
+    var_v0 = arg0->unk24;
     var_v1 = 0;
     if (var_v0 != NULL) {
         void **var_a0 = &D_8008DA88;
@@ -1002,17 +997,17 @@ s32 func_80006214(struct func_80006214_Struct *arg0) {
 }
 
 
-struct func_80006248_Struct {
-    struct func_80006248_Struct *unk0;
+struct dobjFindFrom_Struct {
+    struct dobjFindFrom_Struct *unk0;
     u8 pad4[4];
-    struct func_80006248_Struct *unk8;
+    struct dobjFindFrom_Struct *unk8;
     u8 padC[0x14];
     u16 unk20;
 };
 
-void *func_80006248(s32 arg0, struct func_80006248_Struct *arg1) {
+void *dobjFindFrom(s32 arg0, struct dobjFindFrom_Struct *arg1) {
     s32 count;
-    struct func_80006248_Struct *child;
+    struct dobjFindFrom_Struct *child;
 
     count = 0;
     if (arg1 != NULL) {
@@ -1043,13 +1038,13 @@ loop:
 
 
 
-void func_800062D4(s32 a) {
-    func_80006248(a, D_8008942C);
+void dobjFind(s32 a) {
+    dobjFindFrom(a, D_8008942C);
 }
 
 
-extern void func_8000659C();
-extern void func_80006414();
+extern void dobjUnlink();
+extern void dobjInsert();
 
 struct func_800062F8_Inner {
     u8 pad0[8];
@@ -1069,59 +1064,59 @@ void func_800062F8(struct func_800062F8_Struct *arg0, s32 arg1) {
     struct func_800062F8_Inner *temp_v0;
 
     if ((arg0->unk4 != NULL) || (arg0->unk0 != NULL)) {
-        func_8000659C(arg0);
+        dobjUnlink(arg0);
         temp_v0 = arg0->unkC;
         arg0->unk24 = arg1;
         if (temp_v0 == NULL) {
-            func_80006414(D_8008942C, arg0);
+            dobjInsert(D_8008942C, arg0);
             return;
         }
-        func_80006414(temp_v0->unk8, arg0);
+        dobjInsert(temp_v0->unk8, arg0);
     }
 }
 
 
-struct func_80006370_StructNode {
+struct gobjAttachDobj_StructNode {
     u8 pad[0x10];
-    struct func_80006370_StructNode *next;
-    struct func_80006370_StructNode *prev;
+    struct gobjAttachDobj_StructNode *next;
+    struct gobjAttachDobj_StructNode *prev;
     s32 owner;
 };
 
-struct func_80006370_StructOwner {
+struct gobjAttachDobj_StructOwner {
     u8 pad[0x24];
-    struct func_80006370_StructNode *head;
+    struct gobjAttachDobj_StructNode *head;
 };
 
-void func_80006370(s32 arg0, void *arg1) {
-    struct func_80006370_StructNode **link;
-    struct func_80006370_StructNode *first;
-    struct func_80006370_StructNode *next;
+void gobjAttachDobj(s32 arg0, void *arg1) {
+    struct gobjAttachDobj_StructNode **link;
+    struct gobjAttachDobj_StructNode *first;
+    struct gobjAttachDobj_StructNode *next;
 
-    first = ((struct func_80006370_StructOwner *)arg0)->head;
+    first = ((struct gobjAttachDobj_StructOwner *)arg0)->head;
     if (first != NULL) {
-        link = &((struct func_80006370_StructOwner *)arg0)->head;
+        link = &((struct gobjAttachDobj_StructOwner *)arg0)->head;
         if (first != NULL) {
             next = *link;
             do {
-                ((struct func_80006370_StructNode *)arg1)->prev = next;
-                link = (struct func_80006370_StructNode **)*link;
-                next = ((struct func_80006370_StructNode *)link)->next;
-                link = &((struct func_80006370_StructNode *)link)->next;
+                ((struct gobjAttachDobj_StructNode *)arg1)->prev = next;
+                link = (struct gobjAttachDobj_StructNode **)*link;
+                next = ((struct gobjAttachDobj_StructNode *)link)->next;
+                link = &((struct gobjAttachDobj_StructNode *)link)->next;
             } while (next != NULL);
         }
         *link = arg1;
     } else {
-        ((struct func_80006370_StructOwner *)arg0)->head = arg1;
-        ((struct func_80006370_StructNode *)arg1)->prev = NULL;
+        ((struct gobjAttachDobj_StructOwner *)arg0)->head = arg1;
+        ((struct gobjAttachDobj_StructNode *)arg1)->prev = NULL;
     }
-    ((struct func_80006370_StructNode *)arg1)->next = NULL;
-    ((struct func_80006370_StructNode *)arg1)->owner = arg0;
+    ((struct gobjAttachDobj_StructNode *)arg1)->next = NULL;
+    ((struct gobjAttachDobj_StructNode *)arg1)->owner = arg0;
 }
 
 
-struct func_800063BC_Struct {
-    struct func_800063BC_Struct *next;
+struct dobjAlloc_Struct {
+    struct dobjAlloc_Struct *next;
     u8 pad4[4];
     s32 unk8;
     u8 padC[0x10];
@@ -1130,41 +1125,41 @@ struct func_800063BC_Struct {
     u32 unk24;
 };
 
-struct func_800063BC_StructGlobals {
+struct dobjAlloc_StructGlobals {
     u8 pad[0xB0];
-    struct func_800063BC_Struct *free;
+    struct dobjAlloc_Struct *free;
 };
 
-void *func_800063BC(void *arg0, u32 arg1)
+void *dobjAlloc(void *arg0, u32 arg1)
 {
-  struct func_800063BC_Struct *node;
+  struct dobjAlloc_Struct *node;
   ;
-  if (((struct func_800063BC_StructGlobals *) (&D_800892B0))->free != 0)
+  if (((struct dobjAlloc_StructGlobals *) (&D_800892B0))->free != 0)
   {
-    node = ((struct func_800063BC_StructGlobals *) (&D_800892B0))->free;
-    ((struct func_800063BC_StructGlobals *) (&D_800892B0))->free = ((struct func_800063BC_StructGlobals *) (&D_800892B0))->free->next;
+    node = ((struct dobjAlloc_StructGlobals *) (&D_800892B0))->free;
+    ((struct dobjAlloc_StructGlobals *) (&D_800892B0))->free = ((struct dobjAlloc_StructGlobals *) (&D_800892B0))->free->next;
     node->unk24 = arg1;
     node->unk8 = 0;
     node->unk1C = 0;
-    func_80006414(arg0, (struct func_80006414_Struct *) node);
+    dobjInsert(arg0, (struct dobjInsert_Struct *) node);
     return node;
   }
   return 0;
 }
 
 
-struct func_80006414_Struct {
-    struct func_80006414_Struct *unk0;
-    struct func_80006414_Struct *unk4;
-    struct func_80006414_Struct *unk8;
-    struct func_80006414_Struct *unkC;
+struct dobjInsert_Struct {
+    struct dobjInsert_Struct *unk0;
+    struct dobjInsert_Struct *unk4;
+    struct dobjInsert_Struct *unk8;
+    struct dobjInsert_Struct *unkC;
     u8 pad10[0x14];
     u32 unk24;
 };
 
-void func_80006414(struct func_80006414_Struct *arg0, struct func_80006414_Struct *arg1) {
-    struct func_80006414_Struct *temp_v1;
-    struct func_80006414_Struct *temp_v0;
+void dobjInsert(struct dobjInsert_Struct *arg0, struct dobjInsert_Struct *arg1) {
+    struct dobjInsert_Struct *temp_v1;
+    struct dobjInsert_Struct *temp_v0;
     u32 temp_v0_key;
 
     temp_v0_key = arg1->unk24;
@@ -1204,12 +1199,12 @@ void func_80006414(struct func_80006414_Struct *arg0, struct func_80006414_Struc
 
 
 
-struct func_800064C4_Struct {
-    struct func_800064C4_Struct *unk0;
+struct dobjFree_Struct {
+    struct dobjFree_Struct *unk0;
     u8 pad4[0xC];
-    struct func_800064C4_Struct *unk10;
-    struct func_800064C4_Struct *unk14;
-    struct func_800064C4_Struct *unk18;
+    struct dobjFree_Struct *unk10;
+    struct dobjFree_Struct *unk14;
+    struct dobjFree_Struct *unk18;
     s32 unk1C;
     u8 pad20[0x4];
     void *unk24;
@@ -1218,9 +1213,9 @@ struct func_800064C4_Struct {
     s32 unk30;
 };
 
-struct func_800064C4_Globals {
+struct dobjFree_Globals {
     u8 pad0[0xB0];
-    struct func_800064C4_Struct *unkB0;
+    struct dobjFree_Struct *unkB0;
     u32 unkB4;
     u32 unkB8;
     u32 unkBC;
@@ -1228,15 +1223,15 @@ struct func_800064C4_Globals {
     u8 *unkC4;
 };
 
-#define FUNC800064C4_G ((struct func_800064C4_Globals *) &D_800892B0)
+#define FUNC800064C4_G ((struct dobjFree_Globals *) &D_800892B0)
 
-void func_800064C4(struct func_800064C4_Struct *arg0) {
-    struct func_800064C4_Struct *temp_v0;
-    struct func_800064C4_Struct *temp_v0_2;
+void dobjFree(struct dobjFree_Struct *arg0) {
+    struct dobjFree_Struct *temp_v0;
+    struct dobjFree_Struct *temp_v0_2;
     s32 temp_v1;
     s32 temp_v1_2;
 
-    func_8000659C();
+    dobjUnlink();
     temp_v0 = arg0->unk14;
     if (temp_v0 != NULL) {
         temp_v0->unk10 = arg0->unk10;
@@ -1264,29 +1259,22 @@ void func_800064C4(struct func_800064C4_Struct *arg0) {
 }
 
 
-struct func_8000659C_Struct {
-    struct func_8000659C_Struct *unk0;
-    struct func_8000659C_Struct *unk4;
-    struct func_8000659C_Struct *unk8;
-    struct func_8000659C_Struct *unkC;
-};
+void dobjUnlink(void *arg0) {
+    DObj *a;
+    DObj *temp_v0;
 
-void func_8000659C(void *arg0) {
-    struct func_8000659C_Struct *a;
-    struct func_8000659C_Struct *temp_v0;
-
-    a = (struct func_8000659C_Struct *) arg0;
-    temp_v0 = a->unk4;
+    a = (DObj *) arg0;
+    temp_v0 = a->prev;
     if (temp_v0 != NULL) {
-        temp_v0->unk0 = a->unk0;
+        temp_v0->next = a->next;
     }
-    temp_v0 = a->unk0;
+    temp_v0 = a->next;
     if (temp_v0 != NULL) {
-        temp_v0->unk4 = a->unk4;
+        temp_v0->prev = a->prev;
     }
-    temp_v0 = a->unkC;
-    if ((temp_v0 != NULL) && (a == temp_v0->unk8)) {
-        temp_v0->unk8 = a->unk0;
+    temp_v0 = a->parent;
+    if ((temp_v0 != NULL) && (a == temp_v0->child)) {
+        temp_v0->child = a->next;
     }
 }
 
@@ -1370,7 +1358,7 @@ const u8 D_8004BFE0[0x408] =
     "\nError gmtx buffer over size\n\000\000\000"
     "\nError gvp buffer over size\n\000\000\000";
 
-struct func_800065EC_Struct {
+struct dobjInit_Struct {
     u8 pad0[0x20];
     s16 unk20;
     u8 pad22[2];
@@ -1378,7 +1366,7 @@ struct func_800065EC_Struct {
     u16 unk28;
     u16 unk2A;
 };
-struct func_800065EC_Struct1 {
+struct dobjInit_Struct1 {
     s32 unk0;
     s32 unk4;
     u16 unk8;
@@ -1399,9 +1387,9 @@ extern void func_8000D100(void *, s32);
 extern void func_80011900(void *, s32);
 extern void func_80013730(void *, s32);
 
-s32 func_800065EC(void *a0, void *a1) {
-    struct func_800065EC_Struct *arg0 = a0;
-    struct func_800065EC_Struct1 *arg1 = a1;
+s32 dobjInit(void *a0, void *a1) {
+    struct dobjInit_Struct *arg0 = a0;
+    struct dobjInit_Struct1 *arg1 = a1;
 
     arg0->unk2A = arg1->unkA;
     arg0->unk20 = arg1->unk0;
@@ -1454,7 +1442,7 @@ extern u32 D_8008D5C4;
 
 
 
-u32 func_80006754(void)
+u32 gvpAlloc(void)
 {
     s32 current;
 

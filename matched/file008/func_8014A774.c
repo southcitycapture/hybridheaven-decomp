@@ -54,7 +54,7 @@ typedef struct func_801493A0_Outer {
 extern void func_8014ABD0(s32, s32);
 
 extern void func_80130E34(s32, s32, s32, s32, f32 *, f32 *);
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern func_80148DDC_S *D_801BBCDC;
 extern u8 D_801BCC20;
 
@@ -125,7 +125,7 @@ void func_8014A774(s32 arg0, s32 arg1) {
             func_801471DC((s32)D_801BED18);
             D_801BCC25 = 1;
             if (func_80126944() == 0) {
-                func_800023A8(0);
+                joyResetRepeat(0);
             }
             func_80148FC4((func_80148FC4_Struct *)arg0, (s32)func_8014ABD0, 2, 1);
         }

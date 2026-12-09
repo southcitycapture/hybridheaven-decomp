@@ -18,16 +18,16 @@ void func_80240918(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-#define func_80240A6C func_80240A6C__func_80240924
+#define obj106Main obj106Main__obj106Init
 
-struct func_80240924_Copy {
+struct obj106Init_Copy {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
 
-struct func_80240924_Sub {
+struct obj106Init_Sub {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad1[0x8];
@@ -39,12 +39,12 @@ struct func_80240924_Sub {
     u8 unk4F;
 };
 
-struct func_80240924_Obj {
+struct obj106Init_Obj {
     u8 pad0[0x30];
-    struct func_80240924_Sub *unk30;
+    struct obj106Init_Sub *unk30;
 };
 
-struct func_80240924_Self {
+struct obj106Init_Self {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad1[0x52];
@@ -61,13 +61,13 @@ extern s32 func_80006214(void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
-extern struct func_80240924_Copy D_80164F40;
+extern struct obj106Init_Copy D_80164F40;
 extern s32 D_80249708[];
 extern void func_80126EAC(void *, s32);
-extern void func_80240A6C();
+extern void obj106Main();
 
-void func_80240924(void *arg0, struct func_80240924_Obj **arg1) {
-    struct func_80240924_Copy sp28;
+void obj106Init(void *arg0, struct obj106Init_Obj **arg1) {
+    struct obj106Init_Copy sp28;
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp28 = D_80164F40;
@@ -82,29 +82,29 @@ void func_80240924(void *arg0, struct func_80240924_Obj **arg1) {
         (*arg1)->unk30->unk4D = 0;
         (*arg1)->unk30->unk4E = 0xFF;
         (*arg1)->unk30->unk4F = 0xFF;
-        ((struct func_80240924_Self *) arg0)->unk3C = 0;
-        ((struct func_80240924_Self *) arg0)->unk90 = 0xA;
-        ((struct func_80240924_Self *) arg0)->unk92 = 0x1E;
-        ((struct func_80240924_Self *) arg0)->unk9D = 0;
-        ((struct func_80240924_Self *) arg0)->unk94 = 0;
+        ((struct obj106Init_Self *) arg0)->unk3C = 0;
+        ((struct obj106Init_Self *) arg0)->unk90 = 0xA;
+        ((struct obj106Init_Self *) arg0)->unk92 = 0x1E;
+        ((struct obj106Init_Self *) arg0)->unk9D = 0;
+        ((struct obj106Init_Self *) arg0)->unk94 = 0;
         func_8001F74C(arg0);
-        func_800058DC(arg0, func_80240A6C);
+        func_800058DC(arg0, obj106Main);
     }
 }
-#undef func_80240A6C
+#undef obj106Main
 
 /* Readonly diagnostics, formerly D_8024EBE0.s. */
 const u8 D_8024EBE0[0x8] =
     "\310\257\274\315\n\000\000";
 
-#define func_80241F1C func_80241F1C__func_80240A6C
-#define func_80241FD0 func_80241FD0__func_80240A6C
+#define func_80241F1C func_80241F1C__obj106Main
+#define func_80241FD0 func_80241FD0__obj106Main
 extern s32 func_8012C6B4(s32);
 void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
-typedef struct func_80240A6C_Self {
+typedef struct obj106Main_Self {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x52];
@@ -113,31 +113,31 @@ typedef struct func_80240A6C_Self {
     u8 unk94;
     u8 pad2[0x8];
     u8 unk9D;
-} func_80240A6C_Self;
+} obj106Main_Self;
 
-typedef struct func_80240A6C_Sub {
+typedef struct obj106Main_Sub {
     u8 pad0[0x4D];
     u8 unk4D;
-} func_80240A6C_Sub;
+} obj106Main_Sub;
 
-typedef struct func_80240A6C_Obj {
+typedef struct obj106Main_Obj {
     u8 pad0[0x30];
-    func_80240A6C_Sub *unk30;
-} func_80240A6C_Obj;
+    obj106Main_Sub *unk30;
+} obj106Main_Obj;
 
-typedef struct func_80240A6C_Pos {
+typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
-} func_80240A6C_Pos;
+} obj106Main_Pos;
 
-typedef struct func_80240A6C_Actor {
+typedef struct obj106Main_Actor {
     u8 pad0[0x2C];
-    func_80240A6C_Pos *unk2C;
-} func_80240A6C_Actor;
+    obj106Main_Pos *unk2C;
+} obj106Main_Actor;
 
-typedef struct func_80240A6C_Global {
+typedef struct obj106Main_Global {
     u8 pad0[0xE0];
-    func_80240A6C_Actor *unkE0;
+    obj106Main_Actor *unkE0;
     u8 padE4[0x2A4 - 0xE4];
     f32 unk2A4;
     f32 unk2A8;
@@ -161,23 +161,18 @@ typedef struct func_80240A6C_Global {
     u8 unkF46;
     u8 unkF47;
     u8 unkF48;
-} func_80240A6C_Global;
+} obj106Main_Global;
 
-typedef struct func_80240A6C_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80240A6C_Vec;
 
-typedef struct func_80240A6C_Step {
+typedef struct obj106Main_Step {
     u8 unk0;
     u8 unk1;
     u16 unk2;
-} func_80240A6C_Step;
+} obj106Main_Step;
 
-extern func_80240A6C_Global D_801BBBF0;
+extern obj106Main_Global D_801BBBF0;
 extern u8 D_802497A8[];
-extern func_80240A6C_Step D_80249958[20];
+extern obj106Main_Step D_80249958[20];
 #define B_80249958 D_80249958
 extern u8 D_8024EB60[];
 
@@ -188,26 +183,26 @@ extern s32 func_80150584(void);
 
 #undef func_80241F1C
 #undef func_80241FD0
-#define D_801BBBF0 D_801BBBF0__func_80240A6C_383fa395
-#define D_802497A8 D_802497A8__func_80240A6C_383fa395
-#define D_80249958 D_80249958__func_80240A6C_383fa395
-#define func_80240A6C_Actor func_80240A6C_Actor__func_80240A6C_383fa395
-#define func_80240A6C_Global func_80240A6C_Global__func_80240A6C_383fa395
-#define func_80240A6C_Pos func_80240A6C_Pos__func_80240A6C_383fa395
-#define func_80240A6C_Step func_80240A6C_Step__func_80240A6C_383fa395
-#define func_80241F1C func_80241F1C__func_80240A6C_383fa395
-#define func_80241FD0 func_80241FD0__func_80240A6C_383fa395
-typedef struct func_80240A6C_Pos {
+#define D_801BBBF0 D_801BBBF0__obj106Main_383fa395
+#define D_802497A8 D_802497A8__obj106Main_383fa395
+#define D_80249958 D_80249958__obj106Main_383fa395
+#define obj106Main_Actor obj106Main_Actor__obj106Main_383fa395
+#define obj106Main_Global obj106Main_Global__obj106Main_383fa395
+#define obj106Main_Pos obj106Main_Pos__obj106Main_383fa395
+#define obj106Main_Step obj106Main_Step__obj106Main_383fa395
+#define func_80241F1C func_80241F1C__obj106Main_383fa395
+#define func_80241FD0 func_80241FD0__obj106Main_383fa395
+typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
-} func_80240A6C_Pos;
-typedef struct func_80240A6C_Actor {
+} obj106Main_Pos;
+typedef struct obj106Main_Actor {
     u8 pad0[0x2C];
-    func_80240A6C_Pos *unk2C;
-} func_80240A6C_Actor;
-typedef struct func_80240A6C_Global {
+    obj106Main_Pos *unk2C;
+} obj106Main_Actor;
+typedef struct obj106Main_Global {
     u8 pad0[0xE0];
-    func_80240A6C_Actor *unkE0;
+    obj106Main_Actor *unkE0;
     u8 padE4[0x2A4 - 0xE4];
     f32 unk2A4;
     f32 unk2A8;
@@ -231,19 +226,19 @@ typedef struct func_80240A6C_Global {
     u8 unkF46;
     u8 unkF47;
     u8 unkF48;
-} func_80240A6C_Global;
-extern func_80240A6C_Global D_801BBBF0;
-typedef struct func_80240A6C_Step {
+} obj106Main_Global;
+extern obj106Main_Global D_801BBBF0;
+typedef struct obj106Main_Step {
     u8 unk0;
     u8 unk1;
     u16 unk2;
-} func_80240A6C_Step;
-extern func_80240A6C_Step D_80249958[20];
+} obj106Main_Step;
+extern obj106Main_Step D_80249958[20];
 void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
-typedef struct func_80240A6C_StructSelf {
+typedef struct obj106Main_StructSelf {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x52];
@@ -252,27 +247,22 @@ typedef struct func_80240A6C_StructSelf {
     u8 unk94;
     u8 pad2[0x8];
     u8 unk9D;
-} func_80240A6C_StructSelf;
+} obj106Main_StructSelf;
 
-typedef struct func_80240A6C_StructSub {
+typedef struct obj106Main_StructSub {
     u8 pad0[0x4D];
     u8 unk4D;
-} func_80240A6C_StructSub;
+} obj106Main_StructSub;
 
-typedef struct func_80240A6C_StructObj {
+typedef struct obj106Main_StructObj {
     u8 pad0[0x30];
-    func_80240A6C_StructSub *unk30;
-} func_80240A6C_StructObj;
+    obj106Main_StructSub *unk30;
+} obj106Main_StructObj;
 
-typedef struct func_80240A6C_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80240A6C_StructVec;
 
-extern func_80240A6C_StructVec D_802497A8[];
+extern Vec3f D_802497A8[];
 
-void func_80240A6C(func_80240A6C_StructSelf *arg0, func_80240A6C_StructObj **arg1) {
+void obj106Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     s32 sp8C;
     s32 idx;
     f32 x;
@@ -328,23 +318,23 @@ void func_80240A6C(func_80240A6C_StructSelf *arg0, func_80240A6C_StructObj **arg
 #undef D_801BBBF0
 #undef D_802497A8
 #undef D_80249958
-#undef func_80240A6C_Actor
-#undef func_80240A6C_Global
-#undef func_80240A6C_Pos
-#undef func_80240A6C_Step
+#undef obj106Main_Actor
+#undef obj106Main_Global
+#undef obj106Main_Pos
+#undef obj106Main_Step
 #undef func_80241F1C
 #undef func_80241FD0
-#define func_80241F1C func_80241F1C__func_80240A6C
-#define func_80241FD0 func_80241FD0__func_80240A6C
+#define func_80241F1C func_80241F1C__obj106Main
+#define func_80241FD0 func_80241FD0__obj106Main
 #undef func_80241F1C
 #undef func_80241FD0
 
-#define func_80241164 func_80241164__func_8024101C
+#define obj107Main obj107Main__obj107Init
 
-extern void func_80241164();
+extern void obj107Main();
 
-void func_8024101C(struct func_80240924_Self *arg0, struct func_80240924_Obj **arg1) {
-    struct func_80240924_Copy sp28;
+void obj107Init(struct obj106Init_Self *arg0, struct obj106Init_Obj **arg1) {
+    struct obj106Init_Copy sp28;
 
     if (func_80126CC0(arg0, &func_80126EAC) != 0) {
         sp28 = D_80164F40;
@@ -365,28 +355,28 @@ void func_8024101C(struct func_80240924_Self *arg0, struct func_80240924_Obj **a
         arg0->unk9D = 0;
         arg0->unk94 = 0;
         func_8001F74C(arg0);
-        func_800058DC(arg0, &func_80241164);
+        func_800058DC(arg0, &obj107Main);
     }
 }
-#undef func_80241164
+#undef obj107Main
 
-#define func_80240A6C_Actor func_80240A6C_Actor__func_80241164
-#define func_80240A6C_Global func_80240A6C_Global__func_80241164
-#define func_80240A6C_Pos func_80240A6C_Pos__func_80241164
-#define func_80240A6C_Step func_80240A6C_Step__func_80241164
-#define func_80241F1C func_80241F1C__func_80241164
-#define func_80241FD0 func_80241FD0__func_80241164
-typedef struct func_80240A6C_Pos {
+#define obj106Main_Actor obj106Main_Actor__obj107Main
+#define obj106Main_Global obj106Main_Global__obj107Main
+#define obj106Main_Pos obj106Main_Pos__obj107Main
+#define obj106Main_Step obj106Main_Step__obj107Main
+#define func_80241F1C func_80241F1C__obj107Main
+#define func_80241FD0 func_80241FD0__obj107Main
+typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
-} func_80240A6C_Pos;
-typedef struct func_80240A6C_Actor {
+} obj106Main_Pos;
+typedef struct obj106Main_Actor {
     u8 pad0[0x2C];
-    func_80240A6C_Pos *unk2C;
-} func_80240A6C_Actor;
-typedef struct func_80240A6C_Global {
+    obj106Main_Pos *unk2C;
+} obj106Main_Actor;
+typedef struct obj106Main_Global {
     u8 pad0[0xE0];
-    func_80240A6C_Actor *unkE0;
+    obj106Main_Actor *unkE0;
     u8 padE4[0x2A4 - 0xE4];
     f32 unk2A4;
     f32 unk2A8;
@@ -410,18 +400,18 @@ typedef struct func_80240A6C_Global {
     u8 unkF46;
     u8 unkF47;
     u8 unkF48;
-} func_80240A6C_Global;
-typedef struct func_80240A6C_Step {
+} obj106Main_Global;
+typedef struct obj106Main_Step {
     u8 unk0;
     u8 unk1;
     u16 unk2;
-} func_80240A6C_Step;
+} obj106Main_Step;
 
 void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
-typedef struct func_80241164_Self {
+typedef struct obj107Main_Self {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x52];
@@ -430,31 +420,31 @@ typedef struct func_80241164_Self {
     u8 unk94;
     u8 pad2[0x8];
     u8 unk9D;
-} func_80241164_Self;
+} obj107Main_Self;
 
-typedef struct func_80241164_Sub {
+typedef struct obj107Main_Sub {
     u8 pad0[0x4D];
     u8 unk4D;
-} func_80241164_Sub;
+} obj107Main_Sub;
 
-typedef struct func_80241164_Obj {
+typedef struct obj107Main_Obj {
     u8 pad0[0x30];
-    func_80241164_Sub *unk30;
-} func_80241164_Obj;
+    obj107Main_Sub *unk30;
+} obj107Main_Obj;
 
-typedef struct func_80241164_Pos {
+typedef struct obj107Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
-} func_80241164_Pos;
+} obj107Main_Pos;
 
-typedef struct func_80241164_Actor {
+typedef struct obj107Main_Actor {
     u8 pad0[0x2C];
-    func_80241164_Pos *unk2C;
-} func_80241164_Actor;
+    obj107Main_Pos *unk2C;
+} obj107Main_Actor;
 
-typedef struct func_80241164_Global {
+typedef struct obj107Main_Global {
     u8 pad0[0xE0];
-    func_80241164_Actor *unkE0;
+    obj107Main_Actor *unkE0;
     u8 padE4[0x2A4 - 0xE4];
     f32 unk2A4;
     f32 unk2A8;
@@ -478,56 +468,50 @@ typedef struct func_80241164_Global {
     u8 unkF46;
     u8 unkF47;
     u8 unkF48;
-} func_80241164_Global;
+} obj107Main_Global;
 
-typedef struct func_80241164_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80241164_Vec;
 
-typedef struct func_80241164_Step {
+typedef struct obj107Main_Step {
     u8 unk0;
     u8 unk1;
     u16 unk2;
-} func_80241164_Step;
+} obj107Main_Step;
 
 extern u8 D_80249880[];
-extern func_80241164_Step D_8024996C[];
+extern obj107Main_Step D_8024996C[];
 extern u8 D_8024EB98[];
 
 
-#undef func_80240A6C_Actor
-#undef func_80240A6C_Global
-#undef func_80240A6C_Pos
-#undef func_80240A6C_Step
+#undef obj106Main_Actor
+#undef obj106Main_Global
+#undef obj106Main_Pos
+#undef obj106Main_Step
 #undef func_80241F1C
 #undef func_80241FD0
-#define D_801BBBF0 D_801BBBF0__func_80241164_b8117166
-#define D_80249880 D_80249880__func_80241164_b8117166
-#define D_80249958 D_80249958__func_80241164_b8117166
-#define D_8024996C D_8024996C__func_80241164_b8117166
-#define func_80240A6C_Actor func_80240A6C_Actor__func_80241164_b8117166
-#define func_80240A6C_Global func_80240A6C_Global__func_80241164_b8117166
-#define func_80240A6C_Pos func_80240A6C_Pos__func_80241164_b8117166
-#define func_80240A6C_Step func_80240A6C_Step__func_80241164_b8117166
-#define func_80240A6C_StructObj func_80240A6C_StructObj__func_80241164_b8117166
-#define func_80240A6C_StructSelf func_80240A6C_StructSelf__func_80241164_b8117166
-#define func_80240A6C_StructSub func_80240A6C_StructSub__func_80241164_b8117166
-#define func_80240A6C_StructVec func_80240A6C_StructVec__func_80241164_b8117166
-#define func_80241F1C func_80241F1C__func_80241164_b8117166
-#define func_80241FD0 func_80241FD0__func_80241164_b8117166
-typedef struct func_80240A6C_Pos {
+#define D_801BBBF0 D_801BBBF0__obj107Main_b8117166
+#define D_80249880 D_80249880__obj107Main_b8117166
+#define D_80249958 D_80249958__obj107Main_b8117166
+#define D_8024996C D_8024996C__obj107Main_b8117166
+#define obj106Main_Actor obj106Main_Actor__obj107Main_b8117166
+#define obj106Main_Global obj106Main_Global__obj107Main_b8117166
+#define obj106Main_Pos obj106Main_Pos__obj107Main_b8117166
+#define obj106Main_Step obj106Main_Step__obj107Main_b8117166
+#define obj106Main_StructObj obj106Main_StructObj__obj107Main_b8117166
+#define obj106Main_StructSelf obj106Main_StructSelf__obj107Main_b8117166
+#define obj106Main_StructSub obj106Main_StructSub__obj107Main_b8117166
+#define func_80241F1C func_80241F1C__obj107Main_b8117166
+#define func_80241FD0 func_80241FD0__obj107Main_b8117166
+typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
-} func_80240A6C_Pos;
-typedef struct func_80240A6C_Actor {
+} obj106Main_Pos;
+typedef struct obj106Main_Actor {
     u8 pad0[0x2C];
-    func_80240A6C_Pos *unk2C;
-} func_80240A6C_Actor;
-typedef struct func_80240A6C_Global {
+    obj106Main_Pos *unk2C;
+} obj106Main_Actor;
+typedef struct obj106Main_Global {
     u8 pad0[0xE0];
-    func_80240A6C_Actor *unkE0;
+    obj106Main_Actor *unkE0;
     u8 padE4[0x2A4 - 0xE4];
     f32 unk2A4;
     f32 unk2A8;
@@ -551,23 +535,23 @@ typedef struct func_80240A6C_Global {
     u8 unkF46;
     u8 unkF47;
     u8 unkF48;
-} func_80240A6C_Global;
-extern func_80240A6C_Global D_801BBBF0;
-typedef struct func_80240A6C_Step {
+} obj106Main_Global;
+extern obj106Main_Global D_801BBBF0;
+typedef struct obj106Main_Step {
     u8 unk0;
     u8 unk1;
     u16 unk2;
-} func_80240A6C_Step;
-extern func_80240A6C_Step D_80249958[20];
-typedef struct func_80240A6C_StructSub {
+} obj106Main_Step;
+extern obj106Main_Step D_80249958[20];
+typedef struct obj106Main_StructSub {
     u8 pad0[0x4D];
     u8 unk4D;
-} func_80240A6C_StructSub;
-typedef struct func_80240A6C_StructObj {
+} obj106Main_StructSub;
+typedef struct obj106Main_StructObj {
     u8 pad0[0x30];
-    func_80240A6C_StructSub *unk30;
-} func_80240A6C_StructObj;
-typedef struct func_80240A6C_StructSelf {
+    obj106Main_StructSub *unk30;
+} obj106Main_StructObj;
+typedef struct obj106Main_StructSelf {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x52];
@@ -576,20 +560,15 @@ typedef struct func_80240A6C_StructSelf {
     u8 unk94;
     u8 pad2[0x8];
     u8 unk9D;
-} func_80240A6C_StructSelf;
-typedef struct func_80240A6C_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80240A6C_StructVec;
+} obj106Main_StructSelf;
 void *func_80241F1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5);
 void *func_80241FD0(f32 arg0, f32 arg1, f32 arg2, u8 arg3);
 
 
-extern func_80240A6C_StructVec D_80249880[];
-extern func_80240A6C_Step D_8024996C[];
+extern Vec3f D_80249880[];
+extern obj106Main_Step D_8024996C[];
 
-void func_80241164(func_80240A6C_StructSelf *arg0, func_80240A6C_StructObj **arg1) {
+void obj107Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     s32 sp8C;
     f32 x;
     s32 idx;
@@ -646,26 +625,25 @@ void func_80241164(func_80240A6C_StructSelf *arg0, func_80240A6C_StructObj **arg
 #undef D_80249880
 #undef D_80249958
 #undef D_8024996C
-#undef func_80240A6C_Actor
-#undef func_80240A6C_Global
-#undef func_80240A6C_Pos
-#undef func_80240A6C_Step
-#undef func_80240A6C_StructObj
-#undef func_80240A6C_StructSelf
-#undef func_80240A6C_StructSub
-#undef func_80240A6C_StructVec
+#undef obj106Main_Actor
+#undef obj106Main_Global
+#undef obj106Main_Pos
+#undef obj106Main_Step
+#undef obj106Main_StructObj
+#undef obj106Main_StructSelf
+#undef obj106Main_StructSub
 #undef func_80241F1C
 #undef func_80241FD0
-#define func_80240A6C_Actor func_80240A6C_Actor__func_80241164
-#define func_80240A6C_Global func_80240A6C_Global__func_80241164
-#define func_80240A6C_Pos func_80240A6C_Pos__func_80241164
-#define func_80240A6C_Step func_80240A6C_Step__func_80241164
-#define func_80241F1C func_80241F1C__func_80241164
-#define func_80241FD0 func_80241FD0__func_80241164
-#undef func_80240A6C_Actor
-#undef func_80240A6C_Global
-#undef func_80240A6C_Pos
-#undef func_80240A6C_Step
+#define obj106Main_Actor obj106Main_Actor__obj107Main
+#define obj106Main_Global obj106Main_Global__obj107Main
+#define obj106Main_Pos obj106Main_Pos__obj107Main
+#define obj106Main_Step obj106Main_Step__obj107Main
+#define func_80241F1C func_80241F1C__obj107Main
+#define func_80241FD0 func_80241FD0__obj107Main
+#undef obj106Main_Actor
+#undef obj106Main_Global
+#undef obj106Main_Pos
+#undef obj106Main_Step
 #undef func_80241F1C
 #undef func_80241FD0
 
@@ -673,10 +651,14 @@ void func_80241164(func_80240A6C_StructSelf *arg0, func_80240A6C_StructObj **arg
 
 extern void func_8024174C();
 
-void func_80241714(void *arg0, s16 arg1)
+typedef struct func_80241714_Arg0 {
+    u8 pad0[0x3C];
+    s16 unk3C;
+} func_80241714_Arg0;
+void func_80241714(func_80241714_Arg0 *arg0, s16 arg1)
 {
   func_8001F74C(arg0);
-  *((s16 *) (((u8 *) arg0) + 0x3C)) = 0;
+  arg0->unk3C = 0;
   
   func_800058DC(arg0, (void *) func_8024174C);
 }
@@ -741,29 +723,33 @@ void func_8024174C(struct func_8024174C_Struct *arg0, s32 arg1) {
 
 extern void func_80241A00();
 
-void func_802419C8(void *arg0, s16 arg1)
+typedef struct func_802419C8_Arg0 {
+    u8 pad0[0x3C];
+    s16 unk3C;
+} func_802419C8_Arg0;
+void func_802419C8(func_802419C8_Arg0 *arg0, s16 arg1)
 {
   func_8001F74C(arg0);
-  *((s16 *) (((u8 *) arg0) + 0x3C)) = 0;
+  arg0->unk3C = 0;
   
   func_800058DC(arg0, (void *) func_80241A00);
 }
 #undef func_80241A00
 
-#define func_80240A6C_Actor func_80240A6C_Actor__func_80241A00
-#define func_80240A6C_Global func_80240A6C_Global__func_80241A00
-#define func_80240A6C_Pos func_80240A6C_Pos__func_80241A00
-typedef struct func_80240A6C_Pos {
+#define obj106Main_Actor obj106Main_Actor__func_80241A00
+#define obj106Main_Global obj106Main_Global__func_80241A00
+#define obj106Main_Pos obj106Main_Pos__func_80241A00
+typedef struct obj106Main_Pos {
     u8 pad0[0x4];
     f32 unk4;
-} func_80240A6C_Pos;
-typedef struct func_80240A6C_Actor {
+} obj106Main_Pos;
+typedef struct obj106Main_Actor {
     u8 pad0[0x2C];
-    func_80240A6C_Pos *unk2C;
-} func_80240A6C_Actor;
-typedef struct func_80240A6C_Global {
+    obj106Main_Pos *unk2C;
+} obj106Main_Actor;
+typedef struct obj106Main_Global {
     u8 pad0[0xE0];
-    func_80240A6C_Actor *unkE0;
+    obj106Main_Actor *unkE0;
     u8 padE4[0x2A4 - 0xE4];
     f32 unk2A4;
     f32 unk2A8;
@@ -787,7 +773,7 @@ typedef struct func_80240A6C_Global {
     u8 unkF46;
     u8 unkF47;
     u8 unkF48;
-} func_80240A6C_Global;
+} obj106Main_Global;
 
 
 typedef struct func_80241A00_Struct {
@@ -846,9 +832,9 @@ void func_80241A00(func_80241A00_Struct *arg0, s32 arg1) {
         func_80005700(arg0);
     }
 }
-#undef func_80240A6C_Actor
-#undef func_80240A6C_Global
-#undef func_80240A6C_Pos
+#undef obj106Main_Actor
+#undef obj106Main_Global
+#undef obj106Main_Pos
 
 typedef struct func_80241FD0_Struct {
     s32 unk0;

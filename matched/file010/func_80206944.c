@@ -31,7 +31,7 @@ typedef struct {
     u16 unkA4;
 } func_80206944_Arg0;
 
-extern void func_8012CF8C(void *, void *, s32, s32);
+extern void func_8012CF8C(void *, s32 *, s32, s32);
 extern u8 D_8017B5A8[];
 extern struct func_802070F4_Local D_80164F40;
 

@@ -1,14 +1,11 @@
 #include "context.h"
 
-typedef struct func_80007114_StructVec {
-    f32 x, y, z;
-} func_80007114_StructVec;
 
 struct func_80007114_StructData {
     u8 pad0[0x70];
     f32 speed;
     u8 pad74[0x24];
-    func_80007114_StructVec pos;
+    Vec3f pos;
 };
 struct func_80007114_StructObject {
     u8 pad0[0x2C];
@@ -16,7 +13,7 @@ struct func_80007114_StructObject {
 };
 struct func_80007114_Struct {
     struct func_80007114_StructObject *object;
-    func_80007114_StructVec points[10];
+    Vec3f points[10];
     f32 distance;
     s8 count;
 };
@@ -27,11 +24,11 @@ extern f32 D_800075B4();
 #define arg3 org.z
 void func_80007114(arg0, org)
     struct func_80007114_Struct *arg0;
-    func_80007114_StructVec org;
+    Vec3f org;
 {
-    func_80007114_StructVec pos;
-    func_80007114_StructVec delta;
-    func_80007114_StructVec zero;
+    Vec3f pos;
+    Vec3f delta;
+    Vec3f zero;
     s8 i;
 
     zero.z = 0.0f;

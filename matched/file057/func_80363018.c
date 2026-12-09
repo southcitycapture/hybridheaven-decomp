@@ -25,14 +25,19 @@ typedef struct func_80363018_Struct4 {
 
 extern func_80363018_Struct4 D_80386438;
 
-void func_80363018(void *arg0, s32 arg1) {
+typedef struct func_80363018_Arg0 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_80363018_Arg0;
+
+void func_80363018(func_80363018_Arg0 *arg0, s32 arg1) {
     s32 sp44;
     u8 *t0;
     func_8035F544_Copy sp34;
     func_80363018_Struct4 sp30;
     u32 w;
 
-    sp44 = *(s32 *)((u8 *)arg0 + 0x5C);
+    sp44 = arg0->unk5C;
     if ((u8 *)arg0 == *(u8 **)(D_801BBBF0 + 0xDC)) {
         t0 = D_801BC03C;
     } else {

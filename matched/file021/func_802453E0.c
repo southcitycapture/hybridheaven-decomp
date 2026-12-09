@@ -1,17 +1,17 @@
 #include "common.h"
-struct func_8024522C_Struct {
+struct obj145Main_Struct {
     u8 pad0[0x6];
     s16 unk6;
     u8 pad1[0x10 - 0x8];
     u32 unk10;
 };
-struct func_8024522C_Struct0 {
+struct obj145Main_Struct0 {
     u8 pad0[0x38];
-    struct func_8024522C_Struct *unk38;
+    struct obj145Main_Struct *unk38;
     u8 pad1[0x90 - 0x3C];
     u16 unk90;
 };
-#define A ((struct func_8024522C_Struct0 *)arg0)
+#define A ((struct obj145Main_Struct0 *)arg0)
 typedef struct func_8024345C_Inner2 {
     u8 pad0[0x22];
     u8 unk22;
@@ -32,17 +32,17 @@ extern struct func_8024345C_Struct D_801BBBF0;
 extern void func_800058DC(s32, void *);
 extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
 extern s32 func_80133A24(s32 arg0);
-struct func_8024522C_Struct3 {
+struct obj145Main_Struct3 {
     u8 pad0[0x10];
     s16 unk10;
     u8 pad1[0x4B - 0x12];
     u8 unk4B;
 };
-struct func_8024522C_Struct2 {
+struct obj145Main_Struct2 {
     u8 pad0[0x30];
-    struct func_8024522C_Struct3 *unk30;
+    struct obj145Main_Struct3 *unk30;
 };
-void func_8024522C(s32 arg0, struct func_8024522C_Struct2 **arg1);
+void obj145Main(s32 arg0, struct obj145Main_Struct2 **arg1);
 
 
 extern f64 D_80257140;
@@ -55,8 +55,8 @@ struct func_802453E0_Global {
 };
 #define COLOR ((struct func_802453E0_Global *)&D_801BBBF0)
 
-void func_802453E0(s32 arg0, struct func_8024522C_Struct2 **arg1) {
-    struct func_8024522C_Struct3 *y;
+void func_802453E0(s32 arg0, struct obj145Main_Struct2 **arg1) {
+    struct obj145Main_Struct3 *y;
     s32 old_timer;
 
     if ((A->unk38->unk10 >> 24) == 3) {
@@ -90,6 +90,6 @@ void func_802453E0(s32 arg0, struct func_8024522C_Struct2 **arg1) {
         COLOR->red = 0x28;
         COLOR->green = 0x28;
         COLOR->blue = 0x28;
-        func_800058DC(arg0, func_8024522C);
+        func_800058DC(arg0, obj145Main);
     }
 }

@@ -23,7 +23,7 @@ typedef struct func_8012C784_StructE {
 } func_8012C784_StructE;
 extern func_8012C784_StructE *D_80171CF0[];
 extern int func_80005204(unsigned short);
-extern void func_80017064(u16, u8 *, u8 *, u8 *);
+extern void resFindFile(u16, u8 *, u8 *, u8 *);
 typedef struct func_8012D064_Elem {
     s32 unk0;
     u8 unk4;
@@ -84,7 +84,7 @@ void func_8012D064(void *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5)
     if (arg3 == 2) {
         *p3E |= 4;
     }
-    *p3D = arg2 * 10.0 * (2.0 - 1.0);
+    *p3D = arg2 * 10.0 / 1.0;
     *p3B = 0;
     e = *p3B + ((func_8012D064_Elem **)D_80171CF0[*p38 - 1]->unk4)[arg1];
     w0 = e->unk0;
@@ -96,11 +96,11 @@ void func_8012D064(void *arg0, s32 arg1, f32 arg2, s32 arg3, s32 arg4, s32 arg5)
     *p3A = arg1 + 1;
     if ((w0 & 0x0F000000) == 0x0D000000) {
         id = D_80171CF0[*p38 - 1]->unk0[1];
-        func_80017064(id, p3C, p3B, p3D);
+        resFindFile(id, p3C, p3B, p3D);
         *p40 = (func_80005204(id) + w0 + 0x80000000) & 0xFFFFFF;
     } else {
         id = D_80171CF0[*p38 - 1]->unk0[0];
-        func_80017064(id, p3C, p3B, p3D);
+        resFindFile(id, p3C, p3B, p3D);
         *p40 = (func_80005204(id) + w0 + 0x80000000) & 0xFFFFFF;
     }
 }

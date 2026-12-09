@@ -1,8 +1,8 @@
-#define func_80026140 func_80026140__merge_frozen
+#define sndCmdQueueEvent sndCmdQueueEvent__merge_frozen
 #include "common.h"
 
 
-struct func_800243F0_Struct {
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
@@ -10,17 +10,17 @@ struct func_800243F0_Struct {
 };
 
 extern u8 *D_800CBDA0;
-extern struct func_800243F0_Struct *D_800CBDA4;
+extern struct sndCmdTempo_Struct *D_800CBDA4;
 
 /* GGA: sndCmdTempo */
-void func_800243F0(void) {
+void sndCmdTempo(void) {
     D_800CBDA4->unk18 = (s16) (*D_800CBDA0 << 8);
     D_800CBDA0 += 1;
     D_800CBDA4->unk1D = 0;
 }
 
 
-struct func_8002442C_Struct {
+struct sndCmdTempoSlide_Struct {
     u8 pad0[0x18];
     u16 unk18;
     u8 pad1[0x2];
@@ -30,21 +30,21 @@ struct func_8002442C_Struct {
 };
 
 /* GGA: sndCmdTempoSlide */
-void func_8002442C(void) {
-    struct func_8002442C_Struct *s;
+void sndCmdTempoSlide(void) {
+    struct sndCmdTempoSlide_Struct *s;
     s32 q;
 
-    ((struct func_8002442C_Struct *) D_800CBDA4)->unk1D = *D_800CBDA0;
+    ((struct sndCmdTempoSlide_Struct *) D_800CBDA4)->unk1D = *D_800CBDA0;
     D_800CBDA0 += 1;
-    ((struct func_8002442C_Struct *) D_800CBDA4)->unk1C = *D_800CBDA0;
+    ((struct sndCmdTempoSlide_Struct *) D_800CBDA4)->unk1C = *D_800CBDA0;
     D_800CBDA0 += 1;
-    s = (struct func_8002442C_Struct *) D_800CBDA4;
+    s = (struct sndCmdTempoSlide_Struct *) D_800CBDA4;
     q = (s32) ((s->unk1C << 8) & 0xFFFF) - (s32) s->unk18;
     s->unk1E = (s16) (q / (s32) s->unk1D);
 }
 
 
-struct func_800244C8_Struct {
+struct sndCmdTempoSlideTick_Struct {
     u8 pad[0x18];
     u16 unk18;
     u8 unk1A[2];
@@ -54,26 +54,26 @@ struct func_800244C8_Struct {
 };
 
 /* GGA: sndCmdTempoSlideTick */
-void func_800244C8(void) {
+void sndCmdTempoSlideTick(void) {
     s32 var_v1;
 
-    ((struct func_800244C8_Struct *) D_800CBDA4)->unk1D = (u8) (((struct func_800244C8_Struct *) D_800CBDA4)->unk1D - 1);
-    if (((struct func_800244C8_Struct *) D_800CBDA4)->unk1D != 0) {
-        var_v1 = ((struct func_800244C8_Struct *) D_800CBDA4)->unk18;
-        var_v1 += ((struct func_800244C8_Struct *) D_800CBDA4)->unk1E;
+    ((struct sndCmdTempoSlideTick_Struct *) D_800CBDA4)->unk1D = (u8) (((struct sndCmdTempoSlideTick_Struct *) D_800CBDA4)->unk1D - 1);
+    if (((struct sndCmdTempoSlideTick_Struct *) D_800CBDA4)->unk1D != 0) {
+        var_v1 = ((struct sndCmdTempoSlideTick_Struct *) D_800CBDA4)->unk18;
+        var_v1 += ((struct sndCmdTempoSlideTick_Struct *) D_800CBDA4)->unk1E;
         if (var_v1 < 0x100) {
             var_v1 = 0x100;
         } else if (var_v1 >= 0xFF01) {
             var_v1 = 0xFF00;
         }
-        ((struct func_800244C8_Struct *) D_800CBDA4)->unk18 = (u16) var_v1;
+        ((struct sndCmdTempoSlideTick_Struct *) D_800CBDA4)->unk18 = (u16) var_v1;
         return;
     }
-    ((struct func_800244C8_Struct *) D_800CBDA4)->unk18 = (u16) (((struct func_800244C8_Struct *) D_800CBDA4)->unk1C << 8);
+    ((struct sndCmdTempoSlideTick_Struct *) D_800CBDA4)->unk18 = (u16) (((struct sndCmdTempoSlideTick_Struct *) D_800CBDA4)->unk1C << 8);
 }
 
 
-struct func_80024540_Struct {
+struct sndCmdInstrument_Struct {
     u32 unk0;
     u8 pad4[8];
     u8 unkC;
@@ -85,15 +85,15 @@ struct func_80024540_Struct {
 };
 extern s8 *D_800482A0[];
 extern s8 D_80048894[];
-extern void func_80024614(s8 *);
+extern void sndCmdInstrumentSetup(s8 *);
 
 /* GGA: sndCmdInstrument */
-void func_80024540(void) {
+void sndCmdInstrument(void) {
     s8 *var_a0;
     u32 var_v0;
     u8 temp_a1;
 
-    var_v0 = ((struct func_80024540_Struct *)D_800CBDA4)->unk0 & 0x7F0000;
+    var_v0 = ((struct sndCmdInstrument_Struct *)D_800CBDA4)->unk0 & 0x7F0000;
     if (var_v0 != 0) {
         var_v0 >>= 8;
         if (var_v0 < 0xA00U) {
@@ -101,36 +101,36 @@ void func_80024540(void) {
         } else if (var_v0 >= 0x7501U) {
             var_v0 = 0x7500;
         }
-        ((struct func_80024540_Struct *)D_800CBDA4)->unk5B = 0;
-        ((struct func_80024540_Struct *)D_800CBDA4)->unk58 = var_v0 | 0x8000;
+        ((struct sndCmdInstrument_Struct *)D_800CBDA4)->unk5B = 0;
+        ((struct sndCmdInstrument_Struct *)D_800CBDA4)->unk58 = var_v0 | 0x8000;
     }
-    ((struct func_80024540_Struct *)D_800CBDA4)->unkD = *D_800CBDA0;
+    ((struct sndCmdInstrument_Struct *)D_800CBDA4)->unkD = *D_800CBDA0;
     D_800CBDA0 += 1;
-    temp_a1 = ((struct func_80024540_Struct *)D_800CBDA4)->unkC;
+    temp_a1 = ((struct sndCmdInstrument_Struct *)D_800CBDA4)->unkC;
     if ((s32)temp_a1 < 2) {
         var_a0 = D_800482A0[temp_a1];
-        var_a0 += ((struct func_80024540_Struct *)D_800CBDA4)->unkD * 7;
+        var_a0 += ((struct sndCmdInstrument_Struct *)D_800CBDA4)->unkD * 7;
     } else {
         var_a0 = D_80048894;
     }
-    func_80024614(var_a0);
+    sndCmdInstrumentSetup(var_a0);
 }
 
-#define D_80048100 D_80048100__func_80024614
-#define D_80096A98 D_80096A98__func_80024614
-#define D_800CBAB4 D_800CBAB4__func_80024614
-#define D_800CBDA4 D_800CBDA4__func_80024614
-#define func_80022A84 func_80022A84__func_80024614
-#define func_800243F0_Struct func_800243F0_Struct__func_80024614
-extern u8 D_800CBAB4;
-struct func_800243F0_Struct {
+#define D_80048100 D_80048100__sndCmdInstrumentSetup
+#define D_80096A98 D_80096A98__sndCmdInstrumentSetup
+#define gSndCurTrackIndex gSndCurTrackIndex__sndCmdInstrumentSetup
+#define D_800CBDA4 D_800CBDA4__sndCmdInstrumentSetup
+#define sndSetPan sndSetPan__sndCmdInstrumentSetup
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdInstrumentSetup
+extern u8 gSndCurTrackIndex;
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
-extern void func_80022A84(u8);
+extern struct sndCmdTempo_Struct *D_800CBDA4;
+extern void sndSetPan(u8);
 
 /* types from include/gga/snd.h (GGA, CC0) */
 typedef struct SndTrack {
@@ -291,48 +291,46 @@ extern GgaALBankFile *D_80096A98[];
 extern u16 D_80048100[]; /* GGA gSndEnvelopeTimes (HH's asm names its +0xFE, +0x7A, +0xFA) */
 
 /* GGA: sndCmdInstrumentSetup */
-void func_80024614(s8 *inst) {
-#define TRK ((SndTrack *)D_800CBDA4)
+void sndCmdInstrumentSetup(s8 *inst) {
     s32 decay;
     s32 sustain;
     GgaALBank *bank;
     GgaALInstrument *in;
     GgaALSound *snd;
 
-    bank = D_80096A98[TRK->bank]->bankArray[0];
-    in = bank->instArray[TRK->inst];
+    bank = D_80096A98[((SndTrack *)D_800CBDA4)->bank]->bankArray[0];
+    in = bank->instArray[((SndTrack *)D_800CBDA4)->inst];
     snd = in->soundArray[0];
-    TRK->wave = snd->wavetable;
-    TRK->instTune = *inst++ << 8;
-    TRK->instTune += *inst++ * 4;
-    TRK->envAttack = D_80048100[0x7F - *inst++];
+    ((SndTrack *)D_800CBDA4)->wave = snd->wavetable;
+    ((SndTrack *)D_800CBDA4)->instTune = *inst++ << 8;
+    ((SndTrack *)D_800CBDA4)->instTune += *inst++ * 4;
+    ((SndTrack *)D_800CBDA4)->envAttack = D_80048100[0x7F - *inst++];
     decay = *(u8 *) inst++;
-    TRK->envDecay = D_80048100[0x3D - ((decay & 0xF0) >> 2)];
-    TRK->envDecayLevel = (decay & 0xF) * 4;
+    ((SndTrack *)D_800CBDA4)->envDecay = D_80048100[0x3D - ((decay & 0xF0) >> 2)];
+    ((SndTrack *)D_800CBDA4)->envDecayLevel = (decay & 0xF) * 4;
     sustain = *(u8 *) inst++;
     sustain &= 0xFF;
     if (sustain == 0) {
-        TRK->envSustain = 0;
+        ((SndTrack *)D_800CBDA4)->envSustain = 0;
     } else {
-        TRK->envSustain = D_80048100[0x7F - sustain] + 1;
+        ((SndTrack *)D_800CBDA4)->envSustain = D_80048100[0x7F - sustain] + 1;
     }
-    TRK->envRelease = D_80048100[0x7D - *inst++ * 4];
-    if (TRK->pan < 0x8000) {
-        TRK->pan = *inst << 8;
-        TRK->panSlideTicks = 0;
+    ((SndTrack *)D_800CBDA4)->envRelease = D_80048100[0x7D - *inst++ * 4];
+    if (((SndTrack *)D_800CBDA4)->pan < 0x8000) {
+        ((SndTrack *)D_800CBDA4)->pan = *inst << 8;
+        ((SndTrack *)D_800CBDA4)->panSlideTicks = 0;
     }
-    func_80022A84(D_800CBAB4);
-#undef TRK
+    sndSetPan(gSndCurTrackIndex);
 }
 #undef D_80048100
 #undef D_80096A98
-#undef D_800CBAB4
+#undef gSndCurTrackIndex
 #undef D_800CBDA4
-#undef func_80022A84
-#undef func_800243F0_Struct
+#undef sndSetPan
+#undef sndCmdTempo_Struct
 
 
-struct func_80024780_Struct {
+struct sndCmdDrumInstrument_Struct {
     u8 pad0[0xD];
     u8 unkD;
     u8 pad1[0x25 - 0xE];
@@ -340,44 +338,42 @@ struct func_80024780_Struct {
 };
 
 extern s8 D_8004889C[];
-extern void func_80024614(s8 *);
+extern void sndCmdInstrumentSetup(s8 *);
 
 /* GGA: sndCmdDrumInstrument */
-void func_80024780(void)
+void sndCmdDrumInstrument(void)
 {
-  int new_var;
-  struct func_80024780_Struct *temp_v0;
+  struct sndCmdDrumInstrument_Struct *temp_v0;
   s8 *temp_a0;
   temp_v0 = D_800CBDA4;
-  new_var = 8;
-  temp_a0 = (s8 *) (D_8004889C + ((temp_v0->unk25 * new_var) - 0x240));
+  temp_a0 = (s8 *) (D_8004889C + ((temp_v0->unk25 * 8) - 0x240));
   temp_v0->unkD = temp_a0[0];
   temp_a0 = temp_a0 + 1;
-  func_80024614(temp_a0);
+  sndCmdInstrumentSetup(temp_a0);
 }
 
 
-extern void func_80024540(void);
-extern void func_80024820(void);
+extern void sndCmdInstrument(void);
+extern void sndCmdVolume(void);
 
 /* GGA: sndCmdVolInstrument */
-void func_800247C8(void) {
-    func_80024820();
-    func_80024540();
+void sndCmdVolInstrument(void) {
+    sndCmdVolume();
+    sndCmdInstrument();
 }
 
 
-extern void func_80024CF8(void);
+extern void sndCmdPan(void);
 
 /* GGA: sndCmdVolInstrumentPan */
-void func_800247F0(void) {
-    func_80024820();
-    func_80024540();
-    func_80024CF8();
+void sndCmdVolInstrumentPan(void) {
+    sndCmdVolume();
+    sndCmdInstrument();
+    sndCmdPan();
 }
 
 
-struct func_80024820_Struct {
+struct sndCmdVolume_Struct {
     u32 unk0;
     u8 pad4[0x3A - 4];
     s16 unk3A;
@@ -386,25 +382,25 @@ struct func_80024820_Struct {
 };
 
 /* GGA: sndCmdVolume */
-void func_80024820(void) {
-    struct func_80024820_Struct *ptr;
+void sndCmdVolume(void) {
+    struct sndCmdVolume_Struct *ptr;
     u32 temp_a1;
     u8 temp_v0;
 
     temp_v0 = *D_800CBDA0;
     D_800CBDA0 += 1;
-    ptr = (struct func_80024820_Struct *) D_800CBDA4;
+    ptr = (struct sndCmdVolume_Struct *) D_800CBDA4;
     temp_a1 = ptr->unk0;
     if ((temp_a1 / 0x1000000) != 0) {
         ptr->unk3A = (s16) (temp_v0 * (temp_a1 >> 24));
     } else {
         ptr->unk3A = (s16) (temp_v0 << 8);
     }
-    ((struct func_80024820_Struct *) D_800CBDA4)->unk47 = 0;
+    ((struct sndCmdVolume_Struct *) D_800CBDA4)->unk47 = 0;
 }
 
 
-struct func_8002487C_Struct {
+struct sndCmdVolumeSlide_Struct {
     u8 pad0[0x3A];
     u16 unk3A;
     u8 pad1[0x44 - 0x3C];
@@ -414,19 +410,19 @@ struct func_8002487C_Struct {
 };
 
 /* GGA: sndCmdVolumeSlide */
-void func_8002487C(void)
+void sndCmdVolumeSlide(void)
 {
   s32 new_var;
-  ((struct func_8002487C_Struct *) D_800CBDA4)->unk47 = D_800CBDA0[0];
-  ((struct func_8002487C_Struct *) D_800CBDA4)->unk46 = (D_800CBDA0 += 1)[0];
+  ((struct sndCmdVolumeSlide_Struct *) D_800CBDA4)->unk47 = D_800CBDA0[0];
+  ((struct sndCmdVolumeSlide_Struct *) D_800CBDA4)->unk46 = (D_800CBDA0 += 1)[0];
   D_800CBDA0 += 1;
-  new_var = (s32) (((((struct func_8002487C_Struct *) D_800CBDA4)->unk46 << 8) & 0xFFFF) - ((struct func_8002487C_Struct *) D_800CBDA4)->unk3A);
-  ((struct func_8002487C_Struct *) D_800CBDA4)->unk44 = (s16) (new_var / ((s32) ((struct func_8002487C_Struct *) D_800CBDA4)->unk47));
+  new_var = (s32) (((((struct sndCmdVolumeSlide_Struct *) D_800CBDA4)->unk46 << 8) & 0xFFFF) - ((struct sndCmdVolumeSlide_Struct *) D_800CBDA4)->unk3A);
+  ((struct sndCmdVolumeSlide_Struct *) D_800CBDA4)->unk44 = (s16) (new_var / ((s32) ((struct sndCmdVolumeSlide_Struct *) D_800CBDA4)->unk47));
 }
 
 
 /* GGA: sndCmdVolumeSlideTick */
-void func_80024918(void) {
+void sndCmdVolumeSlideTick(void) {
     s32 var_v1;
 
     *((u8 *) D_800CBDA4 + 0x6) = (u8) (*((u8 *) D_800CBDA4 + 0x6) | 1);
@@ -446,7 +442,7 @@ void func_80024918(void) {
 }
 
 
-struct func_80024998_Struct {
+struct sndCmdEnvAttackDecay_Struct {
     u8 pad[0x4E];
     u16 f4E;
     u16 f50;
@@ -458,19 +454,19 @@ extern u8 D_800481FE[];
 extern u8 D_8004817A[];
 
 /* GGA: sndCmdEnvAttackDecay */
-void func_80024998(void) {
+void sndCmdEnvAttackDecay(void) {
     u8 temp;
 
-    ((struct func_80024998_Struct *) D_800CBDA4)->f4E = *(u16 *) &D_800481FE[-(*D_800CBDA0 * 2)];
+    ((struct sndCmdEnvAttackDecay_Struct *) D_800CBDA4)->f4E = *(u16 *) &D_800481FE[-(*D_800CBDA0 * 2)];
     D_800CBDA0 = D_800CBDA0 + 1;
     temp = *D_800CBDA0;
     D_800CBDA0 = D_800CBDA0 + 1;
-    ((struct func_80024998_Struct *) D_800CBDA4)->f50 = *(u16 *) &D_8004817A[-(((s32) (temp & 0xF0) >> 2) * 2)];
-    ((struct func_80024998_Struct *) D_800CBDA4)->f54 = (s16) ((temp & 0xF) * 4);
+    ((struct sndCmdEnvAttackDecay_Struct *) D_800CBDA4)->f50 = *(u16 *) &D_8004817A[-(((s32) (temp & 0xF0) >> 2) * 2)];
+    ((struct sndCmdEnvAttackDecay_Struct *) D_800CBDA4)->f54 = (s16) ((temp & 0xF) * 4);
 }
 
 
-struct func_80024A1C_Struct {
+struct sndCmdEnvSustain_Struct {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x49 - 0x23];
@@ -481,10 +477,10 @@ struct func_80024A1C_Struct {
     u16 unk52;
 };
 
-#define OBJ ((struct func_80024A1C_Struct *)D_800CBDA4)
+#define OBJ ((struct sndCmdEnvSustain_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdEnvSustain */
-void func_80024A1C(void) {
+void sndCmdEnvSustain(void) {
     u16 temp_a0;
     s32 temp_v0;
 
@@ -507,9 +503,9 @@ void func_80024A1C(void) {
     }
 }
 
-#define D_800CBDA4 D_800CBDA4__func_80024ADC
+#define D_800CBDA4 D_800CBDA4__sndCmdEnvRelease
 
-struct func_80024ADC_Struct {
+struct sndCmdEnvRelease_Struct {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x49 - 0x23];
@@ -521,10 +517,10 @@ struct func_80024ADC_Struct {
 };
 
 extern u8 D_800481FA[];
-extern struct func_80024ADC_Struct *D_800CBDA4;
+extern struct sndCmdEnvRelease_Struct *D_800CBDA4;
 
 /* GGA: sndCmdEnvRelease */
-void func_80024ADC(void)
+void sndCmdEnvRelease(void)
 {
   D_800CBDA4->unk56 = *((u16 *) (&D_800481FA[-(((*D_800CBDA0) << 1) << 2)]));
   D_800CBDA0 += 1;
@@ -536,24 +532,24 @@ void func_80024ADC(void)
 #undef D_800CBDA4
 
 
-extern void func_80028EE0(s32, s32, s32, s32 *);
-extern void func_80030770(s32, void *, u8);
+extern void alSynSetFXParam(s32, s32, s32, s32 *);
+extern void alSynSetFXMix(s32, void *, u8);
 extern s32 D_800479CC;
 extern s32 D_800479D0;
-extern s32 D_800498F0;
-extern u8 D_800CBAB4;
+extern s32 alGlobals;
+extern u8 gSndCurTrackIndex;
 extern u8 D_800CBBE0[];
 extern s32 D_800CBE08;
 
 /* GGA: sndCmdFxParams */
-void func_80024B4C(void) {
+void sndCmdFxParams(void) {
     u8 temp_v1;
     u8 temp_v1_2;
     u8 temp_a2;
     s32 sp20;
 
     if (((u8 *)D_800CBDA4)[0x10] != 0) {
-        func_80030770(D_800498F0, (D_800CBAB4 * 0x1C) + D_800CBBE0, 0);
+        alSynSetFXMix(alGlobals, (gSndCurTrackIndex * 0x1C) + D_800CBBE0, 0);
     }
     temp_v1 = *D_800CBDA0;
     D_800CBDA0 += 1;
@@ -561,17 +557,17 @@ void func_80024B4C(void) {
     if (sp20 == 0) {
         sp20 = D_800479CC;
     }
-    func_80028EE0(D_800498F0, D_800CBE08, 3, &sp20);
+    alSynSetFXParam(alGlobals, D_800CBE08, 3, &sp20);
     temp_v1_2 = *D_800CBDA0;
     D_800CBDA0 += 1;
     sp20 = temp_v1_2 << 7;
     if (sp20 == 0) {
         sp20 = D_800479D0;
     }
-    func_80028EE0(D_800498F0, D_800CBE08, 4, &sp20);
+    alSynSetFXParam(alGlobals, D_800CBE08, 4, &sp20);
     temp_a2 = ((u8 *)D_800CBDA4)[0x10];
     if (temp_a2 != 0) {
-        func_80030770(D_800498F0, (D_800CBAB4 * 0x1C) + D_800CBBE0, temp_a2);
+        alSynSetFXMix(alGlobals, (gSndCurTrackIndex * 0x1C) + D_800CBBE0, temp_a2);
     }
 }
 
@@ -603,28 +599,28 @@ void func_80024C84(void) {
 
 
 
-struct func_80024CF8_Struct {
+struct sndCmdPan_Struct {
     u8 pad[0x58];
     s16 unk58;
     u8 unk5A;
     u8 unk5B;
 };
 
-extern void func_80022A84(u8);
+extern void sndSetPan(u8);
 
 /* GGA: sndCmdPan */
-void func_80024CF8(void) {
+void sndCmdPan(void) {
     u8 temp_v1;
 
-    ((struct func_80024CF8_Struct *) D_800CBDA4)->unk5B = 0;
+    ((struct sndCmdPan_Struct *) D_800CBDA4)->unk5B = 0;
     temp_v1 = *D_800CBDA0;
     D_800CBDA0 += 1;
-    ((struct func_80024CF8_Struct *) D_800CBDA4)->unk58 = (s16) (temp_v1 << 8);
-    func_80022A84(D_800CBAB4);
+    ((struct sndCmdPan_Struct *) D_800CBDA4)->unk58 = (s16) (temp_v1 << 8);
+    sndSetPan(gSndCurTrackIndex);
 }
 
 
-struct func_80024D50_Struct {
+struct sndCmdPanSlide_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x58 - 7];
@@ -635,21 +631,21 @@ struct func_80024D50_Struct {
 };
 
 /* GGA: sndCmdPanSlide */
-void func_80024D50(void) {
+void sndCmdPanSlide(void) {
     s32 diff;
-    ((struct func_80024D50_Struct *) D_800CBDA4)->unk5B = *D_800CBDA0;
+    ((struct sndCmdPanSlide_Struct *) D_800CBDA4)->unk5B = *D_800CBDA0;
     D_800CBDA0++;
-    ((struct func_80024D50_Struct *) D_800CBDA4)->unk5A = *D_800CBDA0;
+    ((struct sndCmdPanSlide_Struct *) D_800CBDA4)->unk5A = *D_800CBDA0;
     D_800CBDA0++;
-    if ((((struct func_80024D50_Struct *) D_800CBDA4)->unk58 >= 0x8000) || !(((struct func_80024D50_Struct *) D_800CBDA4)->unk6 & 4)) {
-        diff = ((((struct func_80024D50_Struct *) D_800CBDA4)->unk5A << 8) & 0xFFFF) - (((struct func_80024D50_Struct *) D_800CBDA4)->unk58 & 0x7FFF);
-        ((struct func_80024D50_Struct *) D_800CBDA4)->unk5C = diff / ((struct func_80024D50_Struct *) D_800CBDA4)->unk5B;
+    if ((((struct sndCmdPanSlide_Struct *) D_800CBDA4)->unk58 >= 0x8000) || !(((struct sndCmdPanSlide_Struct *) D_800CBDA4)->unk6 & 4)) {
+        diff = ((((struct sndCmdPanSlide_Struct *) D_800CBDA4)->unk5A << 8) & 0xFFFF) - (((struct sndCmdPanSlide_Struct *) D_800CBDA4)->unk58 & 0x7FFF);
+        ((struct sndCmdPanSlide_Struct *) D_800CBDA4)->unk5C = diff / ((struct sndCmdPanSlide_Struct *) D_800CBDA4)->unk5B;
     }
 }
 
-#define func_80022A84 func_80022A84__func_80024E0C
+#define sndSetPan sndSetPan__sndCmdPanSlideTick
 
-struct func_80024E0C_Struct {
+struct sndCmdPanSlideTick_Struct {
     u8 pad[0x58];
     u16 unk58;
     u8 unk5A;
@@ -657,55 +653,55 @@ struct func_80024E0C_Struct {
     s16 unk5C;
 };
 
-extern void func_80022A84();
+extern void sndSetPan();
 
 /* GGA: sndCmdPanSlideTick */
-void func_80024E0C(void) {
+void sndCmdPanSlideTick(void) {
     s32 temp_a1;
     s32 var_v1;
 
-    temp_a1 = ((struct func_80024E0C_Struct *) D_800CBDA4)->unk58;
-    ((struct func_80024E0C_Struct *) D_800CBDA4)->unk5B = (u8) (((struct func_80024E0C_Struct *) D_800CBDA4)->unk5B - 1);
+    temp_a1 = ((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk58;
+    ((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk5B = (u8) (((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk5B - 1);
     temp_a1 &= 0x8000;
     temp_a1 &= 0xFFFF;
-    if (((struct func_80024E0C_Struct *) D_800CBDA4)->unk5B != 0) {
-        var_v1 = ((struct func_80024E0C_Struct *) D_800CBDA4)->unk58 & 0x7FFF;
-        var_v1 += ((struct func_80024E0C_Struct *) D_800CBDA4)->unk5C;
+    if (((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk5B != 0) {
+        var_v1 = ((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk58 & 0x7FFF;
+        var_v1 += ((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk5C;
         if (var_v1 < 0) {
             var_v1 = 0;
         } else if (var_v1 >= 0x8000) {
             var_v1 = 0x7F00;
         }
-        ((struct func_80024E0C_Struct *) D_800CBDA4)->unk58 = (u16) var_v1;
+        ((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk58 = (u16) var_v1;
     } else {
-        ((struct func_80024E0C_Struct *) D_800CBDA4)->unk58 = (u16) (((struct func_80024E0C_Struct *) D_800CBDA4)->unk5A << 8);
+        ((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk58 = (u16) (((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk5A << 8);
     }
-    ((struct func_80024E0C_Struct *) D_800CBDA4)->unk58 = (u16) (temp_a1 | ((struct func_80024E0C_Struct *) D_800CBDA4)->unk58);
-    func_80022A84(D_800CBAB4, temp_a1, (void **) &D_800CBDA4);
+    ((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk58 = (u16) (temp_a1 | ((struct sndCmdPanSlideTick_Struct *) D_800CBDA4)->unk58);
+    sndSetPan(gSndCurTrackIndex, temp_a1, (void **) &D_800CBDA4);
 }
-#undef func_80022A84
+#undef sndSetPan
 
 
 /* GGA: sndCmdTranspose */
-void func_80024EB8(void) {
+void sndCmdTranspose(void) {
     *(s16 *)((u8 *)D_800CBDA4 + 0x2E) = (s16) (*D_800CBDA0 << 8);
     D_800CBDA0 += 1;
 }
 
 
-struct func_80024EE8_Struct {
+struct sndCmdDetune_Struct {
     u8 pad[0x30];
     s16 unk30;
 };
 
 /* GGA: sndCmdDetune */
-void func_80024EE8(void) {
-    ((struct func_80024EE8_Struct *) D_800CBDA4)->unk30 = *((s8 *) D_800CBDA0) * 4;
+void sndCmdDetune(void) {
+    ((struct sndCmdDetune_Struct *) D_800CBDA4)->unk30 = *((s8 *) D_800CBDA0) * 4;
     D_800CBDA0++;
 }
 
 
-struct func_80024F18_Struct {
+struct sndCmdVibrato_Struct {
     u8 pad0[0x93];
     u8 unk93;
     u8 pad94;
@@ -718,10 +714,10 @@ struct func_80024F18_Struct {
     u8 pad9F;
     s16 unkA0;
 };
-#define P ((struct func_80024F18_Struct *)D_800CBDA4)
+#define P ((struct sndCmdVibrato_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdVibrato */
-void func_80024F18(void) {
+void sndCmdVibrato(void) {
     s32 a;
     u8 v;
 
@@ -762,7 +758,7 @@ void func_80024F18(void) {
 #undef P
 
 
-struct func_8002507C_Struct {
+struct sndCmdVibratoReset_Struct {
     u8 pad0[0x93];
     u8 unk93;
     u8 unk94;
@@ -777,20 +773,20 @@ struct func_8002507C_Struct {
 };
 
 /* GGA: sndCmdVibratoReset */
-void func_8002507C(void) {
-    ((struct func_8002507C_Struct *) D_800CBDA4)->unk94 = ((struct func_8002507C_Struct *) D_800CBDA4)->unk93;
-    ((struct func_8002507C_Struct *) D_800CBDA4)->unk9F = ((struct func_8002507C_Struct *) D_800CBDA4)->unk9E;
-    if (((struct func_8002507C_Struct *) D_800CBDA4)->unk9E == 0) {
-        ((struct func_8002507C_Struct *) D_800CBDA4)->unk9C = ((struct func_8002507C_Struct *) D_800CBDA4)->unk9A;
+void sndCmdVibratoReset(void) {
+    ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk94 = ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk93;
+    ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk9F = ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk9E;
+    if (((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk9E == 0) {
+        ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk9C = ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk9A;
     } else {
-        ((struct func_8002507C_Struct *) D_800CBDA4)->unk9C = 0;
+        ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk9C = 0;
     }
-    ((struct func_8002507C_Struct *) D_800CBDA4)->unk96 = 0;
-    ((struct func_8002507C_Struct *) D_800CBDA4)->unk98 = (u8) ((struct func_8002507C_Struct *) D_800CBDA4)->unk96;
+    ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk96 = 0;
+    ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk98 = (u8) ((struct sndCmdVibratoReset_Struct *) D_800CBDA4)->unk96;
 }
 
 
-struct func_800250D4_Struct {
+struct sndCmdVibratoTick_Struct {
     u8 pad0[0x94];
     u8 unk94;
     u8 pad1[0x5];
@@ -801,37 +797,37 @@ struct func_800250D4_Struct {
     u16 unkA0;
 };
 
-extern void func_80025150(void *);
+extern void sndCmdVibratoStep(void *);
 
 /* GGA: sndCmdVibratoTick */
-void func_800250D4(void)
+void sndCmdVibratoTick(void)
 {
   u8 temp_v1;
   u8 temp_v1_2;
-  temp_v1 = ((struct func_800250D4_Struct *) D_800CBDA4)->unk94;
+  temp_v1 = ((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unk94;
   if (temp_v1)
   {
-    ((struct func_800250D4_Struct *) D_800CBDA4)->unk94 = (u8) (temp_v1 - 1);
+    ((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unk94 = (u8) (temp_v1 - 1);
     return;
   }
-  temp_v1_2 = ((struct func_800250D4_Struct *) D_800CBDA4)->unk9F;
+  temp_v1_2 = ((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unk9F;
   if (temp_v1_2)
   {
-    ((struct func_800250D4_Struct *) D_800CBDA4)->unk9F = (u8) (temp_v1_2 - 1);
-    if (((struct func_800250D4_Struct *) D_800CBDA4)->unk9F != 0)
+    ((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unk9F = (u8) (temp_v1_2 - 1);
+    if (((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unk9F != 0)
     {
-      ((struct func_800250D4_Struct *) D_800CBDA4)->unk9C = (u16) (((struct func_800250D4_Struct *) D_800CBDA4)->unk9C + ((struct func_800250D4_Struct *) D_800CBDA4)->unkA0);
+      ((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unk9C = (u16) (((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unk9C + ((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unkA0);
     }
     else
     {
-      ((struct func_800250D4_Struct *) D_800CBDA4)->unk9C = (u16) ((struct func_800250D4_Struct *) D_800CBDA4)->unk9A;
+      ((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unk9C = (u16) ((struct sndCmdVibratoTick_Struct *) D_800CBDA4)->unk9A;
     }
   }
-  func_80025150(&D_800CBDA4);
+  sndCmdVibratoStep(&D_800CBDA4);
 }
 
 
-struct func_80025150_Struct {
+struct sndCmdVibratoStep_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad1[0x36 - 7];
@@ -846,23 +842,23 @@ struct func_80025150_Struct {
     u16 unk9C;
 };
 extern u8 D_80048200[];
-#define P ((struct func_80025150_Struct *)D_800CBDA4)
+#define P ((struct sndCmdVibratoStep_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdVibratoStep */
 #undef P
-#define D_800CBDA4 D_800CBDA4__func_80025150
-#define func_800243F0_Struct func_800243F0_Struct__func_80025150
-#define func_80024F18_Struct func_80024F18_Struct__func_80025150
-#define func_80025150_Struct func_80025150_Struct__func_80025150
-#define P ((struct func_80024F18_Struct *)D_800CBDA4)
-struct func_800243F0_Struct {
+#define D_800CBDA4 D_800CBDA4__sndCmdVibratoStep
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdVibratoStep
+#define sndCmdVibrato_Struct sndCmdVibrato_Struct__sndCmdVibratoStep
+#define sndCmdVibratoStep_Struct sndCmdVibratoStep_Struct__sndCmdVibratoStep
+#define P ((struct sndCmdVibrato_Struct *)D_800CBDA4)
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
-struct func_80024F18_Struct {
+extern struct sndCmdTempo_Struct *D_800CBDA4;
+struct sndCmdVibrato_Struct {
     u8 pad0[0x93];
     u8 unk93;
     u8 pad94;
@@ -875,10 +871,10 @@ struct func_80024F18_Struct {
     u8 pad9F;
     s16 unkA0;
 };
-#define P ((struct func_80024F18_Struct *)D_800CBDA4)
+#define P ((struct sndCmdVibrato_Struct *)D_800CBDA4)
 
 
-struct func_80025150_Struct {
+struct sndCmdVibratoStep_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad1[0x36 - 7];
@@ -892,12 +888,12 @@ struct func_80025150_Struct {
     u8 pad3[2];
     u16 unk9C;
 };
-#define P ((struct func_80025150_Struct *)D_800CBDA4)
+#define P ((struct sndCmdVibratoStep_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdVibratoStep */
-void func_80025150(void *arg0) {
+void sndCmdVibratoStep(void *arg0) {
     arg0 = D_800CBDA4;
-    if (((struct func_80025150_Struct *)arg0)->unk94 == 0) {
+    if (((struct sndCmdVibratoStep_Struct *)arg0)->unk94 == 0) {
         P->unk96 = P->unk96 + P->unk95;
         if (P->unk96 >= 0x100) {
             P->unk96 = P->unk96 & 0xFF;
@@ -920,13 +916,13 @@ void func_80025150(void *arg0) {
 }
 #undef P
 #undef D_800CBDA4
-#undef func_800243F0_Struct
-#undef func_80024F18_Struct
-#undef func_80025150_Struct
-#define P ((struct func_80025150_Struct *)D_800CBDA4)
+#undef sndCmdTempo_Struct
+#undef sndCmdVibrato_Struct
+#undef sndCmdVibratoStep_Struct
+#define P ((struct sndCmdVibratoStep_Struct *)D_800CBDA4)
 
 
-struct func_80025280_Struct {
+struct sndCmdVibratoRise_Struct {
     u8 pad0[0x9A];
     u16 unk9A;
     u8 pad9C[0x2];
@@ -936,21 +932,21 @@ struct func_80025280_Struct {
 };
 
 /* GGA: sndCmdVibratoRise */
-void func_80025280(void) {
+void sndCmdVibratoRise(void) {
     u8 temp_v0;
-    struct func_80025280_Struct *s;
+    struct sndCmdVibratoRise_Struct *s;
 
     temp_v0 = *D_800CBDA0;
-    ((struct func_80025280_Struct *) D_800CBDA4)->unk9E = temp_v0;
+    ((struct sndCmdVibratoRise_Struct *) D_800CBDA4)->unk9E = temp_v0;
     D_800CBDA0 += 1;
     if (temp_v0 != 0) {
-        s = (struct func_80025280_Struct *) D_800CBDA4;
+        s = (struct sndCmdVibratoRise_Struct *) D_800CBDA4;
         s->unkA0 = (s16) ((s32) s->unk9A / (s32) s->unk9E);
     }
 }
 
 
-struct func_800252F4_Struct {
+struct sndCmdWobble_Struct {
     u8 pad0[0x8D];
     u8 unk8D;
     u16 unk8E;
@@ -959,22 +955,22 @@ struct func_800252F4_Struct {
 };
 
 /* GGA: sndCmdWobble */
-void func_800252F4(void) {
-    ((struct func_800252F4_Struct *) D_800CBDA4)->unk92 = *D_800CBDA0;
+void sndCmdWobble(void) {
+    ((struct sndCmdWobble_Struct *) D_800CBDA4)->unk92 = *D_800CBDA0;
     D_800CBDA0++;
-    ((struct func_800252F4_Struct *) D_800CBDA4)->unk8E = (u16) (*D_800CBDA0 << 8);
+    ((struct sndCmdWobble_Struct *) D_800CBDA4)->unk8E = (u16) (*D_800CBDA0 << 8);
     D_800CBDA0++;
-    ((struct func_800252F4_Struct *) D_800CBDA4)->unk8E += *D_800CBDA0;
+    ((struct sndCmdWobble_Struct *) D_800CBDA4)->unk8E += *D_800CBDA0;
     D_800CBDA0++;
-    ((struct func_800252F4_Struct *) D_800CBDA4)->unk8D = 0;
-    ((struct func_800252F4_Struct *) D_800CBDA4)->unk90 = (s16) ((struct func_800252F4_Struct *) D_800CBDA4)->unk8D;
-    if (((struct func_800252F4_Struct *) D_800CBDA4)->unk92 == 0) {
+    ((struct sndCmdWobble_Struct *) D_800CBDA4)->unk8D = 0;
+    ((struct sndCmdWobble_Struct *) D_800CBDA4)->unk90 = (s16) ((struct sndCmdWobble_Struct *) D_800CBDA4)->unk8D;
+    if (((struct sndCmdWobble_Struct *) D_800CBDA4)->unk92 == 0) {
         *(s16 *) ((u8 *) D_800CBDA4 + 0x38) = 0;
     }
 }
 
 
-struct func_8002538C_Struct {
+struct sndCmdWobbleTick_Struct {
     u8 pad0[0x6];
     u8 unk6;
     u8 pad7[0x30];
@@ -989,19 +985,19 @@ struct func_8002538C_Struct {
 extern u8 D_80048220[];
 
 /* GGA: sndCmdWobbleTick */
-void func_8002538C(void) {
+void sndCmdWobbleTick(void) {
     s32 temp_v1;
 
-    ((struct func_8002538C_Struct *) D_800CBDA4)->unk90 = ((struct func_8002538C_Struct *) D_800CBDA4)->unk90 + ((struct func_8002538C_Struct *) D_800CBDA4)->unk92;
-    temp_v1 = ((struct func_8002538C_Struct *) D_800CBDA4)->unk90;
+    ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk90 = ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk90 + ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk92;
+    temp_v1 = ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk90;
     if (temp_v1 >= 0x100) {
-        ((struct func_8002538C_Struct *) D_800CBDA4)->unk90 = temp_v1 & 0xFF;
-        ((struct func_8002538C_Struct *) D_800CBDA4)->unk6 |= 2;
-        ((struct func_8002538C_Struct *) D_800CBDA4)->unk38 = D_80048220[((struct func_8002538C_Struct *) D_800CBDA4)->unk8D];
-        ((struct func_8002538C_Struct *) D_800CBDA4)->unk8D++;
-        ((struct func_8002538C_Struct *) D_800CBDA4)->unk8D &= 0x7F;
-        ((struct func_8002538C_Struct *) D_800CBDA4)->unk38 += D_80048220[((struct func_8002538C_Struct *) D_800CBDA4)->unk8D] << 8;
-        ((struct func_8002538C_Struct *) D_800CBDA4)->unk38 &= ((struct func_8002538C_Struct *) D_800CBDA4)->unk8E;
+        ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk90 = temp_v1 & 0xFF;
+        ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk6 |= 2;
+        ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk38 = D_80048220[((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk8D];
+        ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk8D++;
+        ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk8D &= 0x7F;
+        ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk38 += D_80048220[((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk8D] << 8;
+        ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk38 &= ((struct sndCmdWobbleTick_Struct *) D_800CBDA4)->unk8E;
     }
 }
 
@@ -1012,7 +1008,7 @@ void func_80025448(void) {
 }
 
 
-struct func_80025460_Struct {
+struct sndCmdPortamentoCalc_Struct {
     u8 pad0[0x18];
     u16 unk18;
     u8 pad1[0x28 - 0x1A];
@@ -1025,19 +1021,19 @@ struct func_80025460_Struct {
 };
 
 /* GGA: sndCmdPortamentoCalc */
-#define D_800CBDA4 D_800CBDA4__func_80025460
-#define func_800243F0_Struct func_800243F0_Struct__func_80025460
-#define func_80025460_Struct func_80025460_Struct__func_80025460
-struct func_800243F0_Struct {
+#define D_800CBDA4 D_800CBDA4__sndCmdPortamentoCalc
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdPortamentoCalc
+#define sndCmdPortamentoCalc_Struct sndCmdPortamentoCalc_Struct__sndCmdPortamentoCalc
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
+extern struct sndCmdTempo_Struct *D_800CBDA4;
 
 
-struct func_80025460_Struct {
+struct sndCmdPortamentoCalc_Struct {
     u8 pad0[0x18];
     u16 unk18;
     u8 pad1[0x28 - 0x1A];
@@ -1050,29 +1046,29 @@ struct func_80025460_Struct {
 };
 
 /* GGA: sndCmdPortamentoCalc */
-void func_80025460(void)
+void sndCmdPortamentoCalc(void)
 {
     s32 divisor;
     s32 temp_a0;
 
-    divisor = (s32) (((((u32) (((struct func_80025460_Struct *) D_800CBDA4)->unk7D << 0x10)) / ((struct func_80025460_Struct *) D_800CBDA4)->unk18) + 1) & 0xFFFF);
-    temp_a0 = ((struct func_80025460_Struct *) D_800CBDA4)->unk80 - ((struct func_80025460_Struct *) D_800CBDA4)->unk28;
-    ((struct func_80025460_Struct *) D_800CBDA4)->unk84 = temp_a0 / divisor;
-    if (((struct func_80025460_Struct *) D_800CBDA4)->unk84 == 0) {
+    divisor = (s32) (((((u32) (((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk7D << 0x10)) / ((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk18) + 1) & 0xFFFF);
+    temp_a0 = ((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk80 - ((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk28;
+    ((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk84 = temp_a0 / divisor;
+    if (((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk84 == 0) {
         if (temp_a0 < 0) {
-            ((struct func_80025460_Struct *) D_800CBDA4)->unk84 = ((struct func_80025460_Struct *) D_800CBDA4)->unk84 - 1;
+            ((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk84 = ((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk84 - 1;
             return;
         }
-        ((struct func_80025460_Struct *) D_800CBDA4)->unk84 = ((struct func_80025460_Struct *) D_800CBDA4)->unk84 + 1;
+        ((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk84 = ((struct sndCmdPortamentoCalc_Struct *) D_800CBDA4)->unk84 + 1;
     }
 }
 #undef D_800CBDA4
-#undef func_800243F0_Struct
-#undef func_80025460_Struct
+#undef sndCmdTempo_Struct
+#undef sndCmdPortamentoCalc_Struct
 
 
 
-struct func_80025500_Struct {
+struct sndCmdPortamentoCheck_Struct {
     u8 pad0[8];
     u8 *unk8;
     u8 padC[0x25 - 0xC];
@@ -1089,16 +1085,16 @@ struct func_80025500_Struct {
     u8 unk8C;
 };
 
-#define OBJ ((struct func_80025500_Struct *)D_800CBDA4)
+#define OBJ ((struct sndCmdPortamentoCheck_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdPortamentoCheck */
-void func_80025500(void) {
+void sndCmdPortamentoCheck(void) {
     s32 valid;
     s32 value;
 
     valid = *D_800CBDA0++ == 0xE4;
     if (valid) {
-        if (D_800CBAB4 < 0x10 && OBJ->unk8A == 0) {
+        if (gSndCurTrackIndex < 0x10 && OBJ->unk8A == 0) {
             OBJ->unk8C = 0;
             OBJ->unk7C = *D_800CBDA0;
             D_800CBDA0++;
@@ -1107,7 +1103,7 @@ void func_80025500(void) {
             value = *D_800CBDA0++;
             value = (value - OBJ->unk25) << 8;
             OBJ->unk80 = OBJ->unk28 + value;
-            func_80025460();
+            sndCmdPortamentoCalc();
         } else {
             D_800CBDA0 += 3;
         }
@@ -1116,7 +1112,7 @@ void func_80025500(void) {
 }
 
 
-struct func_800255FC_Struct {
+struct sndCmdPortamentoTick_Struct {
     u8 pad_0[6];
     u8 unk6;
     u8 pad_7[0x21];
@@ -1131,35 +1127,35 @@ struct func_800255FC_Struct {
     u8 unk8C;
 };
 
-extern void func_80025834();
+extern void sndCmdGlideTick();
 
 /* GGA: sndCmdPortamentoTick */
-void func_800255FC(void)
+void sndCmdPortamentoTick(void)
 {
   long temp_v1;
-  if (((struct func_800255FC_Struct *) D_800CBDA4)->unk8C == 0)
+  if (((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk8C == 0)
   {
-    temp_v1 = ((struct func_800255FC_Struct *) D_800CBDA4)->unk7C;
+    temp_v1 = ((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk7C;
     if (temp_v1 != 0)
     {
-      ((struct func_800255FC_Struct *) D_800CBDA4)->unk7C = (u8) (temp_v1 - 1);
+      ((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk7C = (u8) (temp_v1 - 1);
       return;
     }
-    ((struct func_800255FC_Struct *) D_800CBDA4)->unk6 = (u8) (((struct func_800255FC_Struct *) D_800CBDA4)->unk6 | 2);
-    ((struct func_800255FC_Struct *) D_800CBDA4)->unk7D = (u8) (((struct func_800255FC_Struct *) D_800CBDA4)->unk7D - 1);
-    if (((struct func_800255FC_Struct *) D_800CBDA4)->unk7D != 0)
+    ((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk6 = (u8) (((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk6 | 2);
+    ((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk7D = (u8) (((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk7D - 1);
+    if (((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk7D != 0)
     {
-      ((struct func_800255FC_Struct *) D_800CBDA4)->unk28 = ((struct func_800255FC_Struct *) D_800CBDA4)->unk28 + ((struct func_800255FC_Struct *) D_800CBDA4)->unk84;
+      ((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk28 = ((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk28 + ((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk84;
       return;
     }
-    ((struct func_800255FC_Struct *) D_800CBDA4)->unk28 = ((struct func_800255FC_Struct *) D_800CBDA4)->unk80;
+    ((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk28 = ((struct sndCmdPortamentoTick_Struct *) D_800CBDA4)->unk80;
     return;
   }
-  func_80025834((void **) &D_800CBDA4);
+  sndCmdGlideTick((void **) &D_800CBDA4);
 }
 
 
-struct func_80025694_Struct {
+struct sndCmdPortamentoTickSe_Struct {
     u8 pad0[0x6];
     u8 unk6;
     u8 pad1[0x28 - 0x7];
@@ -1173,21 +1169,21 @@ struct func_80025694_Struct {
 };
 
 /* GGA: sndCmdPortamentoTickSe */
-void func_80025694(void) {
-    extern void func_80025834();
+void sndCmdPortamentoTickSe(void) {
+    extern void sndCmdGlideTick();
 
-    if (((struct func_80025694_Struct *) D_800CBDA4)->unk8C == 0) {
-        if (((struct func_80025694_Struct *) D_800CBDA4)->unk7C == 0) {
-            ((struct func_80025694_Struct *) D_800CBDA4)->unk6 = (u8) (((struct func_80025694_Struct *) D_800CBDA4)->unk6 | 2);
-            ((struct func_80025694_Struct *) D_800CBDA4)->unk28 = (s32) (((struct func_80025694_Struct *) D_800CBDA4)->unk28 + ((struct func_80025694_Struct *) D_800CBDA4)->unk84);
+    if (((struct sndCmdPortamentoTickSe_Struct *) D_800CBDA4)->unk8C == 0) {
+        if (((struct sndCmdPortamentoTickSe_Struct *) D_800CBDA4)->unk7C == 0) {
+            ((struct sndCmdPortamentoTickSe_Struct *) D_800CBDA4)->unk6 = (u8) (((struct sndCmdPortamentoTickSe_Struct *) D_800CBDA4)->unk6 | 2);
+            ((struct sndCmdPortamentoTickSe_Struct *) D_800CBDA4)->unk28 = (s32) (((struct sndCmdPortamentoTickSe_Struct *) D_800CBDA4)->unk28 + ((struct sndCmdPortamentoTickSe_Struct *) D_800CBDA4)->unk84);
         }
     } else {
-        func_80025834();
+        sndCmdGlideTick();
     }
 }
 
 
-struct func_800256FC_Struct {
+struct sndCmdPitchBend_Struct {
     u8 pad0[0x88];
     u8 unk88;
     u8 unk89;
@@ -1196,18 +1192,18 @@ struct func_800256FC_Struct {
 };
 
 /* GGA: sndCmdPitchBend */
-void func_800256FC(void) {
-    ((struct func_800256FC_Struct *) D_800CBDA4)->unk8C = 0;
-    ((struct func_800256FC_Struct *) D_800CBDA4)->unk88 = *D_800CBDA0;
+void sndCmdPitchBend(void) {
+    ((struct sndCmdPitchBend_Struct *) D_800CBDA4)->unk8C = 0;
+    ((struct sndCmdPitchBend_Struct *) D_800CBDA4)->unk88 = *D_800CBDA0;
     D_800CBDA0++;
-    ((struct func_800256FC_Struct *) D_800CBDA4)->unk89 = *D_800CBDA0;
+    ((struct sndCmdPitchBend_Struct *) D_800CBDA4)->unk89 = *D_800CBDA0;
     D_800CBDA0++;
-    ((struct func_800256FC_Struct *) D_800CBDA4)->unk8A = (s16) ((s8) *D_800CBDA0 << 8);
+    ((struct sndCmdPitchBend_Struct *) D_800CBDA4)->unk8A = (s16) ((s8) *D_800CBDA0 << 8);
     D_800CBDA0++;
 }
 
 
-typedef struct func_80025768_Struct {
+typedef struct sndCmdPitchBendNote_Struct {
     u8 pad0[0x28];
     s32 unk28;
     u8 pad2C[0x7C - 0x2C];
@@ -1220,35 +1216,35 @@ typedef struct func_80025768_Struct {
     u8 unk89;
     s16 unk8A;
     u8 unk8C;
-} func_80025768_Struct;
+} sndCmdPitchBendNote_Struct;
 
 
 /* GGA: sndCmdPitchBendNote */
-void func_80025768(void) {
-    if (((func_80025768_Struct *) D_800CBDA4)->unk8C == 0) {
-        ((func_80025768_Struct *) D_800CBDA4)->unk7C = ((func_80025768_Struct *) D_800CBDA4)->unk88;
-        ((func_80025768_Struct *) D_800CBDA4)->unk7D = ((func_80025768_Struct *) D_800CBDA4)->unk89;
-        ((func_80025768_Struct *) D_800CBDA4)->unk80 = ((func_80025768_Struct *) D_800CBDA4)->unk28;
-        ((func_80025768_Struct *) D_800CBDA4)->unk28 = ((func_80025768_Struct *) D_800CBDA4)->unk28 - ((func_80025768_Struct *) D_800CBDA4)->unk8A;
-        func_80025460();
+void sndCmdPitchBendNote(void) {
+    if (((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk8C == 0) {
+        ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk7C = ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk88;
+        ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk7D = ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk89;
+        ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk80 = ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk28;
+        ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk28 = ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk28 - ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk8A;
+        sndCmdPortamentoCalc();
         return;
     }
-    ((func_80025768_Struct *) D_800CBDA4)->unk80 = ((func_80025768_Struct *) D_800CBDA4)->unk28;
-    ((func_80025768_Struct *) D_800CBDA4)->unk28 = ((func_80025768_Struct *) D_800CBDA4)->unk84;
-    ((func_80025768_Struct *) D_800CBDA4)->unk7D = 1;
+    ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk80 = ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk28;
+    ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk28 = ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk84;
+    ((sndCmdPitchBendNote_Struct *) D_800CBDA4)->unk7D = 1;
 }
 
 
 
 /* GGA: sndCmdGlide */
-void func_800257F8(void) {
+void sndCmdGlide(void) {
     ((u8 *) D_800CBDA4)[0x8C] = 1;
     *(s16 *) ((u8 *) D_800CBDA4 + 0x8A) = *D_800CBDA0;
     D_800CBDA0 += 1;
 }
 
 
-struct func_80025834_Struct {
+struct sndCmdGlideTick_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x28 - 7];
@@ -1261,24 +1257,24 @@ struct func_80025834_Struct {
     s16 unk8A;
 };
 
-#define S ((struct func_80025834_Struct *)D_800CBDA4)
+#define S ((struct sndCmdGlideTick_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdGlideTick */
 #undef S
-#define D_800CBDA4 D_800CBDA4__func_80025834
-#define func_800243F0_Struct func_800243F0_Struct__func_80025834
-#define func_80025834_Struct func_80025834_Struct__func_80025834
-#define S ((struct func_80025834_Struct *)D_800CBDA4)
-struct func_800243F0_Struct {
+#define D_800CBDA4 D_800CBDA4__sndCmdGlideTick
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdGlideTick
+#define sndCmdGlideTick_Struct sndCmdGlideTick_Struct__sndCmdGlideTick
+#define S ((struct sndCmdGlideTick_Struct *)D_800CBDA4)
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
+extern struct sndCmdTempo_Struct *D_800CBDA4;
 
 
-struct func_80025834_Struct {
+struct sndCmdGlideTick_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x28 - 7];
@@ -1291,10 +1287,10 @@ struct func_80025834_Struct {
     s16 unk8A;
 };
 
-#define S ((struct func_80025834_Struct *)D_800CBDA4)
+#define S ((struct sndCmdGlideTick_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdGlideTick */
-void func_80025834() {
+void sndCmdGlideTick() {
     s32 diff;
     u32 step;
 
@@ -1325,13 +1321,13 @@ void func_80025834() {
 }
 #undef S
 #undef D_800CBDA4
-#undef func_800243F0_Struct
-#undef func_80025834_Struct
-#define S ((struct func_80025834_Struct *)D_800CBDA4)
+#undef sndCmdTempo_Struct
+#undef sndCmdGlideTick_Struct
+#define S ((struct sndCmdGlideTick_Struct *)D_800CBDA4)
 
 
 /* GGA: sndCmdLoopStart */
-void func_80025908(void) {
+void sndCmdLoopStart(void) {
     ((u8 *) D_800CBDA4)[0x5E] = 0;
     *(s32 *)((u8 *) D_800CBDA4 + 0x60) = (s32) D_800CBDA0;
     *(s16 *)((u8 *) D_800CBDA4 + 0x40) = 0;
@@ -1339,7 +1335,7 @@ void func_80025908(void) {
 }
 
 
-struct func_80025940_Struct {
+struct sndCmdLoopEnd_Struct {
     u8 pad0[0x32];
     s16 unk32;
     u8 pad34[0x40 - 0x34];
@@ -1349,24 +1345,24 @@ struct func_80025940_Struct {
     u8 pad5F;
     u8 *unk60;
 };
-#define O ((struct func_80025940_Struct *)D_800CBDA4)
+#define O ((struct sndCmdLoopEnd_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdLoopEnd */
 #undef O
-#define D_800CBDA4 D_800CBDA4__func_80025940
-#define func_800243F0_Struct func_800243F0_Struct__func_80025940
-#define func_80025940_Struct func_80025940_Struct__func_80025940
-#define O ((struct func_80025940_Struct *)D_800CBDA4)
-struct func_800243F0_Struct {
+#define D_800CBDA4 D_800CBDA4__sndCmdLoopEnd
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdLoopEnd
+#define sndCmdLoopEnd_Struct sndCmdLoopEnd_Struct__sndCmdLoopEnd
+#define O ((struct sndCmdLoopEnd_Struct *)D_800CBDA4)
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
+extern struct sndCmdTempo_Struct *D_800CBDA4;
 
 
-struct func_80025940_Struct {
+struct sndCmdLoopEnd_Struct {
     u8 pad0[0x32];
     s16 unk32;
     u8 pad34[0x40 - 0x34];
@@ -1376,10 +1372,10 @@ struct func_80025940_Struct {
     u8 pad5F;
     u8 *unk60;
 };
-#define O ((struct func_80025940_Struct *)D_800CBDA4)
+#define O ((struct sndCmdLoopEnd_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdLoopEnd */
-void func_80025940(void) {
+void sndCmdLoopEnd(void) {
     s16 temp_v0;
 
     temp_v0 = *D_800CBDA0++;
@@ -1403,12 +1399,12 @@ loop_done:
 }
 #undef O
 #undef D_800CBDA4
-#undef func_800243F0_Struct
-#undef func_80025940_Struct
-#define O ((struct func_80025940_Struct *)D_800CBDA4)
+#undef sndCmdTempo_Struct
+#undef sndCmdLoopEnd_Struct
+#define O ((struct sndCmdLoopEnd_Struct *)D_800CBDA4)
 
 
-struct func_80025A00_Struct {
+struct sndCmdLoop2Start_Struct {
     u8 pad0[0x34];
     s16 unk34;
     u8 pad1[0x42 - 0x36];
@@ -1420,15 +1416,15 @@ struct func_80025A00_Struct {
 };
 
 /* GGA: sndCmdLoop2Start */
-void func_80025A00(void) {
-    ((struct func_80025A00_Struct *) D_800CBDA4)->unk64 = 0;
-    ((struct func_80025A00_Struct *) D_800CBDA4)->unk68 = (s32) D_800CBDA0;
-    ((struct func_80025A00_Struct *) D_800CBDA4)->unk42 = 0;
-    ((struct func_80025A00_Struct *) D_800CBDA4)->unk34 = ((struct func_80025A00_Struct *) D_800CBDA4)->unk42;
+void sndCmdLoop2Start(void) {
+    ((struct sndCmdLoop2Start_Struct *) D_800CBDA4)->unk64 = 0;
+    ((struct sndCmdLoop2Start_Struct *) D_800CBDA4)->unk68 = (s32) D_800CBDA0;
+    ((struct sndCmdLoop2Start_Struct *) D_800CBDA4)->unk42 = 0;
+    ((struct sndCmdLoop2Start_Struct *) D_800CBDA4)->unk34 = ((struct sndCmdLoop2Start_Struct *) D_800CBDA4)->unk42;
 }
 
 
-struct func_80025A38_Struct {
+struct sndCmdLoop2End_Struct {
     u8 pad0[0x34];
     s16 unk34;
     u8 pad1[0x42 - 0x36];
@@ -1439,22 +1435,22 @@ struct func_80025A38_Struct {
     u8 *unk68;
 };
 
-#define THIS ((struct func_80025A38_Struct *)D_800CBDA4)
+#define THIS ((struct sndCmdLoop2End_Struct *)D_800CBDA4)
 
 /* GGA: sndCmdLoop2End */
-#define D_800CBDA4 D_800CBDA4__func_80025A38
-#define func_800243F0_Struct func_800243F0_Struct__func_80025A38
-#define func_80025A38_Struct func_80025A38_Struct__func_80025A38
-struct func_800243F0_Struct {
+#define D_800CBDA4 D_800CBDA4__sndCmdLoop2End
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdLoop2End
+#define sndCmdLoop2End_Struct sndCmdLoop2End_Struct__sndCmdLoop2End
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
+extern struct sndCmdTempo_Struct *D_800CBDA4;
 
 
-struct func_80025A38_Struct {
+struct sndCmdLoop2End_Struct {
     u8 pad0[0x34];
     s16 unk34;
     u8 pad1[0x42 - 0x36];
@@ -1465,9 +1461,9 @@ struct func_80025A38_Struct {
     u8 *loopStart;
 };
 
-#define TRACK ((struct func_80025A38_Struct *)D_800CBDA4)
+#define TRACK ((struct sndCmdLoop2End_Struct *)D_800CBDA4)
 
-void func_80025A38(void)
+void sndCmdLoop2End(void)
 {
     s32 limit;
 
@@ -1494,13 +1490,13 @@ endLoop:
 }
 #undef TRACK
 #undef D_800CBDA4
-#undef func_800243F0_Struct
-#undef func_80025A38_Struct
+#undef sndCmdTempo_Struct
+#undef sndCmdLoop2End_Struct
 #undef THIS
 
 
 /* GGA: sndCmdMark */
-void func_80025AF8(void) {
+void sndCmdMark(void) {
     *(s32 *) ((u8 *) D_800CBDA4 + 0x6C) = (s32) D_800CBDA0;
 }
 
@@ -1512,13 +1508,13 @@ void func_80025B10(void) {
 
 
 /* GGA: sndCmdRepeatStart */
-void func_80025B28(void) {
+void sndCmdRepeatStart(void) {
     ((u8 *) D_800CBDA4)[0x70] = 0;
     ((s32 *) D_800CBDA4)[0x74 / 4] = D_800CBDA0;
 }
 
 
-struct func_80025B4C_Struct {
+struct sndCmdRepeat_Struct {
     u8 pad[0x70];
     u8 unk70;
     u8 pad71[0x74 - 0x71];
@@ -1527,9 +1523,9 @@ struct func_80025B4C_Struct {
 };
 
 /* GGA: sndCmdRepeat */
-#define func_80025B4C_Struct func_80025B4C_Struct__func_80025B4C
+#define sndCmdRepeat_Struct sndCmdRepeat_Struct__sndCmdRepeat
 
-struct func_80025B4C_Struct {
+struct sndCmdRepeat_Struct {
     u8 pad[0x70];
     u8 unk70;
     u8 pad71[0x74 - 0x71];
@@ -1538,33 +1534,33 @@ struct func_80025B4C_Struct {
 };
 
 /* GGA: sndCmdRepeat */
-void func_80025B4C(void)
+void sndCmdRepeat(void)
 {
   ;
-  switch ((s32) ((struct func_80025B4C_Struct *) D_800CBDA4)->unk70)
+  switch ((s32) ((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk70)
   {
     case 0:
-      ((struct func_80025B4C_Struct *) D_800CBDA4)->unk70 = (u8) (((struct func_80025B4C_Struct *) D_800CBDA4)->unk70 + 1);
+      ((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk70 = (u8) (((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk70 + 1);
       return;
 
     case 1:
-      ((struct func_80025B4C_Struct *) D_800CBDA4)->unk70 = (u8) (((struct func_80025B4C_Struct *) D_800CBDA4)->unk70 + 1);
-      ((struct func_80025B4C_Struct *) D_800CBDA4)->unk78 = (s32) D_800CBDA0;
-      D_800CBDA0 = (u8 *) ((struct func_80025B4C_Struct *) D_800CBDA4)->unk74;
+      ((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk70 = (u8) (((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk70 + 1);
+      ((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk78 = (s32) D_800CBDA0;
+      D_800CBDA0 = (u8 *) ((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk74;
       return;
 
     case 2:
-      ((struct func_80025B4C_Struct *) D_800CBDA4)->unk70 = (u8) (((struct func_80025B4C_Struct *) D_800CBDA4)->unk70 - 1);
-      D_800CBDA0 = (u8 *) ((struct func_80025B4C_Struct *) D_800CBDA4)->unk78;
+      ((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk70 = (u8) (((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk70 - 1);
+      D_800CBDA0 = (u8 *) ((struct sndCmdRepeat_Struct *) D_800CBDA4)->unk78;
       return;
 
   }
 
 }
-#undef func_80025B4C_Struct
+#undef sndCmdRepeat_Struct
 
 
-struct func_80025BD8_Struct {
+struct sndCmdFxMix_Struct {
     u32 unk0;
     u8 pad4[0xC];
     u8 unk10;
@@ -1572,41 +1568,41 @@ struct func_80025BD8_Struct {
 extern u8 D_800CBAD0[];
 
 /* GGA: sndCmdFxMix */
-#define func_80025BD8_Struct func_80025BD8_Struct__func_80025BD8
+#define sndCmdFxMix_Struct sndCmdFxMix_Struct__sndCmdFxMix
 
-struct func_80025BD8_Struct {
+struct sndCmdFxMix_Struct {
     u32 unk0;
     u8 pad4[0xC];
     u8 unk10;
 };
 
 /* GGA: sndCmdFxMix */
-#undef func_80025BD8_Struct
-#define D_800CBDA4 D_800CBDA4__func_80025BD8_5f8996b9
-#define func_800243F0_Struct func_800243F0_Struct__func_80025BD8_5f8996b9
-#define func_80025BD8_Struct func_80025BD8_Struct__func_80025BD8_5f8996b9
-struct func_800243F0_Struct {
+#undef sndCmdFxMix_Struct
+#define D_800CBDA4 D_800CBDA4__sndCmdFxMix_5f8996b9
+#define sndCmdTempo_Struct sndCmdTempo_Struct__sndCmdFxMix_5f8996b9
+#define sndCmdFxMix_Struct sndCmdFxMix_Struct__sndCmdFxMix_5f8996b9
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
+extern struct sndCmdTempo_Struct *D_800CBDA4;
 
 
-struct func_80025BD8_Struct {
+struct sndCmdFxMix_Struct {
     u32 unk0;
     u8 pad4[0xC];
     u8 unk10;
 };
 
 /* GGA: sndCmdFxMix */
-void func_80025BD8(void) {
+void sndCmdFxMix(void) {
     s32 var_a0;
     u8 var_a2;
-    struct func_80025BD8_Struct *ptr;
+    struct sndCmdFxMix_Struct *ptr;
 
-    ptr = (struct func_80025BD8_Struct *) D_800CBDA4;
+    ptr = (struct sndCmdFxMix_Struct *) D_800CBDA4;
     if ((ptr->unk0 & 0x7FFF) < 0x100U) {
         var_a0 = 0;
     } else {
@@ -1620,19 +1616,19 @@ void func_80025BD8(void) {
     }
     if (var_a2 != ptr->unk10) {
         ptr->unk10 = var_a2;
-        func_80030770(D_800498F0, D_800CBBE0 + D_800CBAB4 * 0x1C, var_a2);
+        alSynSetFXMix(alGlobals, D_800CBBE0 + gSndCurTrackIndex * 0x1C, var_a2);
     }
 }
 #undef D_800CBDA4
-#undef func_800243F0_Struct
-#undef func_80025BD8_Struct
-#define func_80025BD8_Struct func_80025BD8_Struct__func_80025BD8
-#undef func_80025BD8_Struct
+#undef sndCmdTempo_Struct
+#undef sndCmdFxMix_Struct
+#define sndCmdFxMix_Struct sndCmdFxMix_Struct__sndCmdFxMix
+#undef sndCmdFxMix_Struct
 
 
 
 /* GGA: sndCmdBank */
-void func_80025C90(void) {
+void sndCmdBank(void) {
     *((u8 *)D_800CBDA4 + 0xC) = *D_800CBDA0;
     D_800CBDA0 += 1;
 }
@@ -1641,13 +1637,13 @@ void func_80025C90(void) {
 extern s8 D_800CBBD8;
 
 void func_80025CBC(void) {
-    if (D_800CBAB4 == 0xF) {
+    if (gSndCurTrackIndex == 0xF) {
         D_800CBBD8 = 0;
     }
 }
 
 
-struct func_80025CDC_Struct {
+struct sndCmdRest_Struct {
     u8 pad0[0xE];
     u8 unkE;
     u8 unkF;
@@ -1656,21 +1652,21 @@ struct func_80025CDC_Struct {
     u8 unk22;
 };
 
-extern void func_80026950(s32, void *, s32, s32);
+extern void alSynSetVol(s32, void *, s32, s32);
 
 /* GGA: sndCmdRest */
-void func_80025CDC(void) {
-    if (((struct func_80025CDC_Struct *) D_800CBDA4)->unkE != 0) {
-        ((struct func_80025CDC_Struct *) D_800CBDA4)->unkF = 1;
-        func_80026950(D_800498F0, D_800CBBE0 + D_800CBAB4 * 0x1C, 0, 0x1388);
+void sndCmdRest(void) {
+    if (((struct sndCmdRest_Struct *) D_800CBDA4)->unkE != 0) {
+        ((struct sndCmdRest_Struct *) D_800CBDA4)->unkF = 1;
+        alSynSetVol(alGlobals, D_800CBBE0 + gSndCurTrackIndex * 0x1C, 0, 0x1388);
     }
-    ((struct func_80025CDC_Struct *) D_800CBDA4)->unk21 = *D_800CBDA0;
+    ((struct sndCmdRest_Struct *) D_800CBDA4)->unk21 = *D_800CBDA0;
     D_800CBDA0 += 1;
-    ((struct func_80025CDC_Struct *) D_800CBDA4)->unk22 = 1;
+    ((struct sndCmdRest_Struct *) D_800CBDA4)->unk22 = 1;
 }
 
 
-typedef struct func_80025D78_Struct {
+typedef struct sndCmdTie_Struct {
     u8 pad0[6];
     u8 unk6;
     u8 pad7[0x1A];
@@ -1680,34 +1676,34 @@ typedef struct func_80025D78_Struct {
     u8 unk24;
     u8 pad25[0x27];
     u16 unk4C;
-} func_80025D78_Struct;
+} sndCmdTie_Struct;
 
 extern s32 func_80023D04(void);
-extern void func_80024358(void *);
+extern void trkEnvTick(void *);
 
 /* GGA: sndCmdTie */
-void func_80025D78(void) {
+void sndCmdTie(void) {
     s32 temp_v1;
 
-    ((func_80025D78_Struct *) D_800CBDA4)->unk21 = *D_800CBDA0;
+    ((sndCmdTie_Struct *) D_800CBDA4)->unk21 = *D_800CBDA0;
     D_800CBDA0 += 1;
-    ((func_80025D78_Struct *) D_800CBDA4)->unk22 = *D_800CBDA0;
+    ((sndCmdTie_Struct *) D_800CBDA4)->unk22 = *D_800CBDA0;
     D_800CBDA0 += 1;
-    if ((s32) D_800CBAB4 < 0x10) {
-        temp_v1 = ((func_80025D78_Struct *) D_800CBDA4)->unk22;
+    if ((s32) gSndCurTrackIndex < 0x10) {
+        temp_v1 = ((sndCmdTie_Struct *) D_800CBDA4)->unk22;
         if (temp_v1 == 0) {
-            ((func_80025D78_Struct *) D_800CBDA4)->unk24 = 0;
+            ((sndCmdTie_Struct *) D_800CBDA4)->unk24 = 0;
         } else {
-            ((func_80025D78_Struct *) D_800CBDA4)->unk24 = (u8) ((s32) (((func_80025D78_Struct *) D_800CBDA4)->unk21 * temp_v1) >> 7);
-            if (((func_80025D78_Struct *) D_800CBDA4)->unk24 == 0) {
-                ((func_80025D78_Struct *) D_800CBDA4)->unk24 = 1;
+            ((sndCmdTie_Struct *) D_800CBDA4)->unk24 = (u8) ((s32) (((sndCmdTie_Struct *) D_800CBDA4)->unk21 * temp_v1) >> 7);
+            if (((sndCmdTie_Struct *) D_800CBDA4)->unk24 == 0) {
+                ((sndCmdTie_Struct *) D_800CBDA4)->unk24 = 1;
             }
         }
-        ((func_80025D78_Struct *) D_800CBDA4)->unk6 = (u8) (((func_80025D78_Struct *) D_800CBDA4)->unk6 | 1);
-        if (((func_80025D78_Struct *) D_800CBDA4)->unk4C != 0) {
-            func_80024358(&D_800CBDA4);
+        ((sndCmdTie_Struct *) D_800CBDA4)->unk6 = (u8) (((sndCmdTie_Struct *) D_800CBDA4)->unk6 | 1);
+        if (((sndCmdTie_Struct *) D_800CBDA4)->unk4C != 0) {
+            trkEnvTick(&D_800CBDA4);
         }
-        if (((func_80025D78_Struct *) D_800CBDA4)->unk6 & 1) {
+        if (((sndCmdTie_Struct *) D_800CBDA4)->unk6 & 1) {
             func_80023D04();
         }
     }
@@ -1715,7 +1711,7 @@ void func_80025D78(void) {
 
 
 /* GGA: sndCmdScaleBase */
-void func_80025E78(void) {
+void sndCmdScaleBase(void) {
     u8 temp_v0;
 
     temp_v0 = *D_800CBDA0;
@@ -1729,21 +1725,21 @@ void func_80025E78(void) {
 #define D_800488A4 D_800488A4__func_80025ED4
 #define D_800498E8 D_800498E8__func_80025ED4
 #define D_800498EC D_800498EC__func_80025ED4
-#define D_800CBAB2 D_800CBAB2__func_80025ED4
+#define gSndTicks gSndTicks__func_80025ED4
 #define D_800CBDA4 D_800CBDA4__func_80025ED4
 #define D_800CBDB3 D_800CBDB3__func_80025ED4
 #define D_800CBDB8 D_800CBDB8__func_80025ED4
 #define D_800CBE10 D_800CBE10__func_80025ED4
 #define SndFade SndFade__func_80025ED4
 #define SndTrack SndTrack__func_80025ED4
-#define func_800243F0_Struct func_800243F0_Struct__func_80025ED4
-struct func_800243F0_Struct {
+#define sndCmdTempo_Struct sndCmdTempo_Struct__func_80025ED4
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
+extern struct sndCmdTempo_Struct *D_800CBDA4;
 typedef struct SndTrack {
     /* 0x00 */ u32 id; /* the sound playing (low 15 bits) */
     /* 0x04 */ u8 prio; /* the playing sound's priority */
@@ -1869,7 +1865,7 @@ struct func_80025ED4_StructLast {
 extern SndLimit D_800488A4[][8];
 extern struct func_80025ED4_StructLast D_800498E8;
 extern u8 D_800498EC;
-extern u16 D_800CBAB2;
+extern u16 gSndTicks;
 extern u8 D_800CBDB3;
 extern struct func_80025ED4_Struct D_800CBDB8[];
 extern u16 D_800CBE10;
@@ -1877,34 +1873,34 @@ extern u16 D_800CBE10;
 #undef D_800488A4
 #undef D_800498E8
 #undef D_800498EC
-#undef D_800CBAB2
+#undef gSndTicks
 #undef D_800CBDA4
 #undef D_800CBDB3
 #undef D_800CBDB8
 #undef D_800CBE10
 #undef SndFade
 #undef SndTrack
-#undef func_800243F0_Struct
+#undef sndCmdTempo_Struct
 #define D_800488A4 D_800488A4__func_80025ED4_3ed28399
 #define D_800498E8 D_800498E8__func_80025ED4_3ed28399
 #define D_800498EC D_800498EC__func_80025ED4_3ed28399
-#define D_800CBAB2 D_800CBAB2__func_80025ED4_3ed28399
+#define gSndTicks gSndTicks__func_80025ED4_3ed28399
 #define D_800CBDA4 D_800CBDA4__func_80025ED4_3ed28399
 #define D_800CBDB3 D_800CBDB3__func_80025ED4_3ed28399
 #define D_800CBDB8 D_800CBDB8__func_80025ED4_3ed28399
 #define D_800CBE10 D_800CBE10__func_80025ED4_3ed28399
 #define SndFade SndFade__func_80025ED4_3ed28399
 #define SndTrack SndTrack__func_80025ED4_3ed28399
-#define func_800243F0_Struct func_800243F0_Struct__func_80025ED4_3ed28399
+#define sndCmdTempo_Struct sndCmdTempo_Struct__func_80025ED4_3ed28399
 #define func_80025ED4_Struct func_80025ED4_Struct__func_80025ED4_3ed28399
 #define func_80025ED4_StructLast func_80025ED4_StructLast__func_80025ED4_3ed28399
-struct func_800243F0_Struct {
+struct sndCmdTempo_Struct {
     u8 pad[0x18];
     s16 unk18;
     u8 pad2[0x1D - 0x1A];
     u8 unk1D;
 };
-extern struct func_800243F0_Struct *D_800CBDA4;
+extern struct sndCmdTempo_Struct *D_800CBDA4;
 typedef struct SndTrack {
     /* 0x00 */ u32 id; /* the sound playing (low 15 bits) */
     /* 0x04 */ u8 prio; /* the playing sound's priority */
@@ -2030,7 +2026,7 @@ struct func_80025ED4_StructLast {
 extern SndLimit D_800488A4[][8];
 extern struct func_80025ED4_StructLast D_800498E8;
 extern u8 D_800498EC;
-extern u16 D_800CBAB2;
+extern u16 gSndTicks;
 extern u8 D_800CBDB3;
 extern struct func_80025ED4_Struct D_800CBDB8[];
 extern u16 D_800CBE10;
@@ -2056,7 +2052,7 @@ void func_80025ED4(void) {
         r = D_80048220[idx++] << 8;
         idx &= 0x7F;
         r += D_80048220[idx];
-        r += (D_800CBE10 >> 7) + (D_800CBAB2 >> 1);
+        r += (D_800CBE10 >> 7) + (gSndTicks >> 1);
         if ((r & 0xFF) >= thr) {
             v = r >> 8;
             v &= 7;
@@ -2075,89 +2071,89 @@ void func_80025ED4(void) {
 #undef D_800488A4
 #undef D_800498E8
 #undef D_800498EC
-#undef D_800CBAB2
+#undef gSndTicks
 #undef D_800CBDA4
 #undef D_800CBDB3
 #undef D_800CBDB8
 #undef D_800CBE10
 #undef SndFade
 #undef SndTrack
-#undef func_800243F0_Struct
+#undef sndCmdTempo_Struct
 #undef func_80025ED4_Struct
 #undef func_80025ED4_StructLast
 #define D_800488A4 D_800488A4__func_80025ED4
 #define D_800498E8 D_800498E8__func_80025ED4
 #define D_800498EC D_800498EC__func_80025ED4
-#define D_800CBAB2 D_800CBAB2__func_80025ED4
+#define gSndTicks gSndTicks__func_80025ED4
 #define D_800CBDA4 D_800CBDA4__func_80025ED4
 #define D_800CBDB3 D_800CBDB3__func_80025ED4
 #define D_800CBDB8 D_800CBDB8__func_80025ED4
 #define D_800CBE10 D_800CBE10__func_80025ED4
 #define SndFade SndFade__func_80025ED4
 #define SndTrack SndTrack__func_80025ED4
-#define func_800243F0_Struct func_800243F0_Struct__func_80025ED4
+#define sndCmdTempo_Struct sndCmdTempo_Struct__func_80025ED4
 #undef D_800488A4
 #undef D_800498E8
 #undef D_800498EC
-#undef D_800CBAB2
+#undef gSndTicks
 #undef D_800CBDA4
 #undef D_800CBDB3
 #undef D_800CBDB8
 #undef D_800CBE10
 #undef SndFade
 #undef SndTrack
-#undef func_800243F0_Struct
+#undef sndCmdTempo_Struct
 
 
-extern void func_80026140(s32, u8, s32, s32);
+extern void sndCmdQueueEvent(s32, u8, s32, s32);
 
 /* GGA: sndCmdEvent */
-void func_80026058(void) {
+void sndCmdEvent(void) {
     u8 temp_a1;
 
     temp_a1 = *D_800CBDA0;
     D_800CBDA0 += 1;
-    func_80026140(0, temp_a1, 0, 0);
+    sndCmdQueueEvent(0, temp_a1, 0, 0);
 }
 
 
 
 /* GGA: sndCmdEventArg */
-void func_80026098(void) {
+void sndCmdEventArg(void) {
     u8 temp_a1;
     u8 temp_a2;
 
     temp_a1 = *D_800CBDA0++;
     temp_a2 = *D_800CBDA0++;
-    func_80026140(1, temp_a1, temp_a2, 0);
+    sndCmdQueueEvent(1, temp_a1, temp_a2, 0);
 }
 
 
-extern void func_800261C4(u8 arg0);
+extern void sndCmdEventValue(u8 arg0);
 
 /* GGA: sndCmdEventKind2 */
-void func_800260E0(void) {
-    func_800261C4(2);
+void sndCmdEventKind2(void) {
+    sndCmdEventValue(2);
 }
 
 
 
 /* GGA: sndCmdEventKind3 */
-void func_80026100(void) {
-    func_800261C4(3);
+void sndCmdEventKind3(void) {
+    sndCmdEventValue(3);
 }
 
 
 
 /* GGA: sndCmdEventKind4 */
-void func_80026120(void) {
-    func_800261C4(4);
+void sndCmdEventKind4(void) {
+    sndCmdEventValue(4);
 }
 
-#undef func_80026140
-#define D_800497A4 D_800497A4__func_80026140
-#define D_800CBDD0 D_800CBDD0__func_80026140
-#define D_800CBDD8 D_800CBDD8__func_80026140
+#undef sndCmdQueueEvent
+#define D_800497A4 D_800497A4__sndCmdQueueEvent
+#define D_800CBDD0 D_800CBDD0__sndCmdQueueEvent
+#define D_800CBDD8 D_800CBDD8__sndCmdQueueEvent
 
 
 extern u16 D_800497A4[];
@@ -2165,7 +2161,7 @@ extern u8 D_800CBDD0;
 extern u8 D_800CBDD8[];
 
 /* GGA: sndCmdQueueEvent */
-void func_80026140(u8 arg0, u8 arg1, u8 arg2, s16 arg3) {
+void sndCmdQueueEvent(u8 arg0, u8 arg1, u8 arg2, s16 arg3) {
     u16 v;
     u8 *p;
     s32 n;
@@ -2183,15 +2179,15 @@ void func_80026140(u8 arg0, u8 arg1, u8 arg2, s16 arg3) {
 #undef D_800497A4
 #undef D_800CBDD0
 #undef D_800CBDD8
-#define func_80026140 func_80026140__merge_frozen
+#define sndCmdQueueEvent sndCmdQueueEvent__merge_frozen
 
 
 /* GGA: sndCmdEventValue */
-#undef func_80026140
+#undef sndCmdQueueEvent
 
 
 /* GGA: sndCmdEventValue */
-void func_800261C4(u8 arg0) {
+void sndCmdEventValue(u8 arg0) {
     u8 temp_a1;
     u8 temp_a2;
     s16 v;
@@ -2200,12 +2196,12 @@ void func_800261C4(u8 arg0) {
     temp_a2 = *D_800CBDA0++;
     v = (s8) *D_800CBDA0++;
     v <<= 8;
-    func_80026140(arg0, temp_a1, temp_a2, v);
+    sndCmdQueueEvent(arg0, temp_a1, temp_a2, v);
 }
-#define func_80026140 func_80026140__merge_frozen
+#define sndCmdQueueEvent sndCmdQueueEvent__merge_frozen
 
 
-struct func_8002622C_Struct {
+struct sndCmdEnd_Struct {
     s32 unk0;
     u8 unk4;
     u8 pad5[9];
@@ -2215,19 +2211,19 @@ struct func_8002622C_Struct {
 
 
 /* GGA: sndCmdEnd */
-void func_8002622C(void) {
-    if (((struct func_8002622C_Struct *) D_800CBDA4)->unkE != 0) {
-        ((struct func_8002622C_Struct *) D_800CBDA4)->unkF = 1;
-        func_80026950(D_800498F0, D_800CBBE0 + D_800CBAB4 * 0x1C, 0, 0x1388);
+void sndCmdEnd(void) {
+    if (((struct sndCmdEnd_Struct *) D_800CBDA4)->unkE != 0) {
+        ((struct sndCmdEnd_Struct *) D_800CBDA4)->unkF = 1;
+        alSynSetVol(alGlobals, D_800CBBE0 + gSndCurTrackIndex * 0x1C, 0, 0x1388);
     }
-    ((struct func_8002622C_Struct *) D_800CBDA4)->unk0 = 0;
-    ((struct func_8002622C_Struct *) D_800CBDA4)->unk4 = ((struct func_8002622C_Struct *) D_800CBDA4)->unk0;
+    ((struct sndCmdEnd_Struct *) D_800CBDA4)->unk0 = 0;
+    ((struct sndCmdEnd_Struct *) D_800CBDA4)->unk4 = ((struct sndCmdEnd_Struct *) D_800CBDA4)->unk0;
 }
 
 
 
 /* GGA: sndCmdSkip1 */
-void func_800262AC(void) {
+void sndCmdSkip1(void) {
     D_800CBDA0 += 1;
 }
 
@@ -2244,4 +2240,4 @@ void func_800262DC(void) {
 }
 
 
-#undef func_80026140
+#undef sndCmdQueueEvent

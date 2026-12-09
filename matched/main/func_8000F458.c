@@ -1,23 +1,18 @@
 #include "common.h"
 extern f32 D_8000E748(void *, f32 *, s32 *, s32, u16 *);
-typedef struct func_80010884_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80010884_Vec;
-extern func_80010884_Vec D_800631B0[4];
-extern func_80010884_Vec D_800631C8;
-typedef struct func_8000E980_Struct6 {
+extern Vec3f D_800631B0[4];
+extern Vec3f D_800631C8;
+typedef struct motionReadJointKey_Struct6 {
     s16 v[3];
-} func_8000E980_Struct6;
-typedef struct func_8000E980_StructC {
-    func_8000E980_Struct6 *unk0;
+} motionReadJointKey_Struct6;
+typedef struct motionReadJointKey_StructC {
+    motionReadJointKey_Struct6 *unk0;
     u8 pad4[8];
     u8 unkC;
-} func_8000E980_StructC;
-extern struct func_8000E980_StructC D_800631E0;
-void func_8000DDB0(u32 a0, void *a1, s32 a2);
-s64 func_8000E58C(s32 arg0);
+} motionReadJointKey_StructC;
+extern struct motionReadJointKey_StructC gMotionHeader;
+void dmaReadRomBusy(u32 a0, void *a1, s32 a2);
+s64 motionRomBase(s32 arg0);
 typedef struct func_8000E5D4_Struct {
     s32 unk0;
     s32 unk4;
@@ -52,10 +47,10 @@ typedef struct func_8000F458_StructObj {
 typedef struct func_8000F458_StructArg {
     u8 pad[0x1C];
     func_80010884_Key key;
-    func_80010884_Vec pos;
+    Vec3f pos;
     f32 scale;
-    func_80010884_Vec delta;
-    func_80010884_Vec rotated;
+    Vec3f delta;
+    Vec3f rotated;
     u8 pad50[0x26];
     u8 reset;
 } func_8000F458_StructArg;
@@ -67,7 +62,7 @@ void func_8000F458(u32 **arg0, void *arg1) {
     u16 index;
     u16 end;
     s64 base;
-    func_80010884_Vec pos;
+    Vec3f pos;
     f32 z;
     f32 sine;
     f32 cosine;
@@ -85,10 +80,10 @@ void func_8000F458(u32 **arg0, void *arg1) {
     s1 = ((func_8000F458_StructObj **)arg0)[0]->sub;
     s2 = ((func_8000F458_StructObj **)arg0)[1]->sub;
     flags = a->key.unk6;
-    base = func_8000E58C(a->key.unk0);
+    base = motionRomBase(a->key.unk0);
     kp = &a->key;
     duration = D_8000E748(kp, &frame, (s32 *)&blend, (s32)&mode, &count);
-    func_8000DDB0(((s64)((u16)frame * 24 + ((func_8000E5D4_Struct *)&D_800631E0)->unk4) & 0xFFFFFF) + base, D_800631B0, 0x30);
+    dmaReadRomBusy(((s64)((u16)frame * 24 + ((func_8000E5D4_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 0x30);
     s2->x = D_800631B0[1].x - D_800631B0[0].x;
     s2->z = D_800631B0[1].z - D_800631B0[0].z;
     height = D_800631B0[1].y;
@@ -114,7 +109,7 @@ void func_8000F458(u32 **arg0, void *arg1) {
                     if (index == end) {
                         a->pos = D_800631B0[0];
                     } else {
-                        func_8000DDB0(((s64)(end * 24 + ((func_8000E5D4_Struct *)&D_800631E0)->unk4) & 0xFFFFFF) + base, D_800631B0, 12);
+                        dmaReadRomBusy(((s64)(end * 24 + ((func_8000E5D4_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 12);
                         a->pos = D_800631B0[0];
                     }
                 }
@@ -123,7 +118,7 @@ void func_8000F458(u32 **arg0, void *arg1) {
             if (!((u32)frame & 0xFFFF)) {
                 a->pos = D_800631B0[0];
             } else {
-                func_8000DDB0(((s64)((func_8000E5D4_Struct *)&D_800631E0)->unk4 & 0xFFFFFF) + base, D_800631B0, 12);
+                dmaReadRomBusy(((s64)((func_8000E5D4_Struct *)&gMotionHeader)->unk4 & 0xFFFFFF) + base, D_800631B0, 12);
                 a->pos = D_800631B0[0];
             }
         }

@@ -27,16 +27,14 @@ struct func_80240E7C_Struct3 {
 void func_80240E7C(struct func_80240E7C_Struct3 *arg0, struct func_80240E7C_Struct0 *arg1)
 {
   s16 temp_v1;
-  int new_var;
   struct func_80240E7C_Struct2 *temp_v0;
   struct func_80240E7C_Struct3 *temp_a3;
   temp_a3 = arg0;
   temp_v0 = arg1->unk4->unk30;
-  new_var = 0;
   arg1->unk4->unk30->unk8 = (f32) (((f64) temp_v0->unk8) - 0.5);
   temp_v1 = temp_a3->unk90;
   temp_a3->unk90 = temp_v1 - 1;
-  if (temp_v1 == new_var)
+  if (temp_v1 == 0)
   {
     arg1->unk4->unk30->unk8 = -60.0f;
     func_80133980(1, arg1);

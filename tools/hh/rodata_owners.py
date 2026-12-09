@@ -16,6 +16,8 @@ function only when that function is its only user (no other function, data item 
 """
 import re
 from collections import namedtuple
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 
 Interval = namedtuple('Interval', 'lo hi kind users')
 
@@ -118,7 +120,7 @@ def releasable(owners, label, name, text=None):
     return True
 
 
-DEFINITION = re.compile(r'^(?!extern\b)[A-Za-z_][\w\s\*]*?\b(func_[0-9A-F]{8})\s*\(')
+DEFINITION = re.compile((r'^(?!extern\b)[A-Za-z_][\w\s\*]*?\b(' + FUNC + r')\s*\('))
 
 
 def _c_outside(text, name):

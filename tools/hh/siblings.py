@@ -37,6 +37,8 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import stitch as ST
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 HH = ST.HH
 
 SYM = re.compile(r'\b((?:func|D|jtbl|jlabel)_[0-9A-Fa-f]{8}\w*)\b')
@@ -211,8 +213,8 @@ def skeleton(src, dst):
 def shield(text, func, ctx):
     """Hide context.h's declarations of FUNC and of functions the skeleton declares itself (the workers'
     `#define NAME NAME_ctx` / `#include` / `#undef` idiom), so the skeleton's own prototypes win."""
-    own = {func} | set(re.findall(r'^[^#\n]*?\b(func_[0-9A-F]{8})\s*\([^;{]*\)\s*;', text, re.M))
-    own &= set(re.findall(r'\bfunc_[0-9A-F]{8}\b', ctx))
+    own = {func} | set(re.findall((r'^[^#\n]*?\b(' + FUNC + r')\s*\([^;{]*\)\s*;'), text, re.M))
+    own &= set(re.findall((r'\b' + FUNC + r'\b'), ctx))
     if not own or '#include "context.h"' not in text:
         return None
     pre = ''.join('#define %s %s_ctx\n' % (n, n) for n in sorted(own))

@@ -2,13 +2,11 @@
 s32 func_801E3790(s32 arg0, s32 arg1)
 {
   f32 m2;
-  int new_var2;
   f32 new_var;
   f32 m1;
   f32 m5;
   m5 = 1.0;
   m1 = (15.6f);
-  new_var2 = 0x3C;
   m2 = (-53.9f);
   
   new_var = m5;
@@ -18,5 +16,5 @@ s32 func_801E3790(s32 arg0, s32 arg1)
     func_8038BED4();
     return 0x3D;
   }
-  return new_var2;
+  return 0x3C;
 }

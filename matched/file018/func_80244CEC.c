@@ -3,7 +3,7 @@
 typedef struct func_802474E4_StructNode {
     u8 pad0[0x4];
     f32 unk4;
-    u8 pad8[0x4];
+    f32 unk8;
     f32 unkC;
     u8 pad10[0x2];
     s16 unk12;
@@ -36,13 +36,10 @@ typedef struct func_80244CEC_StructObj {
     func_80244CEC_StructMid *mid;
 } func_80244CEC_StructObj;
 
-typedef struct func_80244CEC_Vec {
-    f32 x, y, z;
-} func_80244CEC_Vec;
 
 s32 func_80244CEC(func_80244CEC_StructObj *arg0) {
     f32 length;
-    func_80244CEC_Vec pos;
+    Vec3f pos;
     f32 dZ;
     f32 x, dx, dy;
     f32 z0, az, ax;

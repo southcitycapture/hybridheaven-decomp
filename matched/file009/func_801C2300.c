@@ -62,7 +62,7 @@ void func_801C2300(func_801C2300_StructObj *arg0, s32 arg1) {
     } else if (G->unk194 == 1U) {
         temp_s1->unk78 = 1;
         func_800058DC(arg0, func_801C1B38);
-    } else if (func_8012AE54(arg0, G->unk198, G->unk1A0, 0x40400000) == 0) {
+    } else if (func_8012AE54(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
         temp_s1->unk78 = 1;
         func_800058DC(arg0, func_801C2494);
     } else if (func_8012CE9C(arg1, temp_s1, *(func_801C2494_Struct388500 *)&D_801E0B00, 10) == 0) {

@@ -136,7 +136,7 @@ void func_800068C0(u16 arg0, struct func_800068C0_StructNode *arg1) {
 #define func_8000919C func_8000919C__func_800069A8
 #define func_8000A06C func_8000A06C__func_800069A8
 #define func_8000A828 func_8000A828__func_800069A8
-#define func_8000C768 func_8000C768__func_800069A8
+#define dobjDraw dobjDraw__func_800069A8
 #define func_8000D1CC func_8000D1CC__func_800069A8
 #define func_80011958 func_80011958__func_800069A8
 #define func_80013828 func_80013828__func_800069A8
@@ -148,7 +148,7 @@ extern void func_80008F30(void *);
 extern void func_8000919C(void *);
 extern void func_8000A06C(void *);
 extern void func_8000A828(void *);
-extern void func_8000C768(void *);
+extern void dobjDraw(void *);
 extern void func_8000D1CC(void *);
 extern void func_80011958(void *);
 extern void func_80013828(void *);
@@ -166,8 +166,8 @@ void func_800069A8(struct func_800069A8_Struct *arg0) {
     case 3: func_80008754(arg0); break;
     case 4: func_80008B9C(arg0); break;
     case 5: func_80008F30(arg0); break;
-    case 6: func_8000C768(arg0); break;
-    case 12: func_8000C768(arg0); break;
+    case 6: dobjDraw(arg0); break;
+    case 12: dobjDraw(arg0); break;
     case 7: func_8000D1CC(arg0); break;
     case 13: func_80011958(arg0); break;
     case 8: func_8000A828(arg0); break;
@@ -184,7 +184,7 @@ void func_800069A8(struct func_800069A8_Struct *arg0) {
 #undef func_8000919C
 #undef func_8000A06C
 #undef func_8000A828
-#undef func_8000C768
+#undef dobjDraw
 #undef func_8000D1CC
 #undef func_80011958
 #undef func_80013828

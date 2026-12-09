@@ -11,7 +11,7 @@ extern struct func_801CA274_StructE *D_801BBCD8;
 extern void func_80005700(s32 arg0);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
-extern void func_8012CF8C(void *, u8 *, s32, s32);
+extern void func_8012CF8C(void *, s32 *, s32, s32);
 
 
 typedef struct func_801CAC78_StructObj {

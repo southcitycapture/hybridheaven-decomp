@@ -14,14 +14,12 @@ extern s32 func_8012FE50();
 extern struct func_80246730_Struct D_801BBBF0;
 
 void func_80246730(void) {
-    s32 five;
 
-    five = 2;
     if (D_801BBBF0.unk34D == 0) {
         D_801BBBF0.unk3A6 = 0xF;
         D_801BBBF0.unk3A7 = 2;
         D_801BBBF0.unk4 = 0x4B;
-        func_8012FE50(0xF, D_801BBBF0.unk4, 1, 6, five);
+        func_8012FE50(0xF, D_801BBBF0.unk4, 1, 6, 2);
         return;
     }
     D_801BBBF0.unk4 = 0xC2;

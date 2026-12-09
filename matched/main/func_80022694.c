@@ -1,5 +1,5 @@
 #include "context.h"
-void func_80022874(s32 arg0);
+void sndStopTrack(s32 arg0);
 extern s8 D_800CBAB6;
 extern u8 D_800CBAB7;
 extern u16 D_800CBACA;
@@ -31,7 +31,7 @@ void func_80022694(void) {
     do {
         flags = *entry & 0x7FFF;
         if (flags >= 0x10U && flags < 0x100U) {
-            func_80022874(i);
+            sndStopTrack(i);
         }
         i++;
         entry = (u32 *)((u8 *)entry + 0xD8);

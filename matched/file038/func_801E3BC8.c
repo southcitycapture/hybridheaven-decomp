@@ -6,7 +6,7 @@ extern f32 D_801E7258;
 s32 func_801E3BC8(s32 arg0, s32 arg1) {
     u64 temp_ret;
 
-    if (func_801C0DE4(3, 2, 0x3EAAAAB0) != 0) {
+    if (func_801C0DE4(3, 2, 0.3333335f) != 0) {
         func_801C0EB0(3, 2);
         return 0xB;
     }

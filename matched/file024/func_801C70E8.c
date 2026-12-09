@@ -9,7 +9,12 @@ extern void func_801C72F8();
 extern void D_800058DC(void *, void *);
 extern s32 D_8001B204(s32, s32, s32, void *, ...);
 
-void func_801C70E8(void *arg0, s32 arg1) {
+typedef struct func_801C70E8_Arg0 {
+    u8 pad0[0x3C];
+    s16 unk3C;
+} func_801C70E8_Arg0;
+
+void func_801C70E8(func_801C70E8_Arg0 *arg0, s32 arg1) {
     u16 temp_a1;
     u16 temp_a3;
     s32 var_a2;
@@ -33,7 +38,7 @@ void func_801C70E8(void *arg0, s32 arg1) {
         var_a2 = 1;
     } else if (temp_a3 & 0x8000) {
         func_80020744(0x104);
-        *(s16 *)((u8 *)arg0 + 0x3C) = 0x14;
+        arg0->unk3C = 0x14;
         func_80020718(7);
         D_800058DC(arg0, func_801C72F8);
         return;

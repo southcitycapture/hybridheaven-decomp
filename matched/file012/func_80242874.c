@@ -2,7 +2,7 @@
 
 extern u8 D_801BC3D8[];
 extern void func_800058DC(void *, s32);
-extern void func_80242364(void *, s32);
+extern void cpuVsP1AttackThink(void *, s32);
 
 
 struct func_80242874_Struct {
@@ -78,51 +78,51 @@ u8 arg1;
     }
     if (D_801BBBF0[0x1031] == 7) {
         arg0->unkAC = D_80242874;
-        arg0->unkB0 = (void *)func_80242364;
+        arg0->unkB0 = (void *)cpuVsP1AttackThink;
         func_800058DC((s32)arg0, func_8022B3E0);
         return;
     }
     if ((f64)((struct func_80242874_StructInfo *)a1)->unk2 <= (f64)((struct func_80242874_StructInfo *)a1)->unk0 * (0.3) && !(arg0->unk9A & 0x20) && arg0->unkA0 != 0) {
-        func_800058DC((s32)arg0, (void *)func_80242364);
+        func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
         return;
     }
     if (func_8022AB58(arg0, a1) != 0) {
         arg0->unk91 = 0;
-        func_800058DC((s32)arg0, (void *)func_80242364);
+        func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
         return;
     }
     v = a1->unk38;
     bits = (u32)v >> 31;
     if (bits != 0 && !(arg0->unk9A & 2)) {
-        func_800058DC((s32)arg0, (void *)func_80242364);
+        func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
         return;
     }
     if (bits != 0 && (((u32)v << 3) >> 31) &&!(arg0->unk9A & 4)) {
-        func_800058DC((s32)arg0, (void *)func_80242364);
+        func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
         return;
     }
     {
         u32 f = (a3->unk30 << 11) >> 30;
         if (f != 0) {
-            func_800058DC((s32)arg0, (void *)func_80242364);
+            func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
             return;
         }
         if (bits == 0 && f == 0 && arg0->unk9A != 0) {
             arg0->unk9A = 0;
             arg0->unk92 = arg0->unk93;
-            func_800058DC((s32)arg0, (void *)func_80242364);
+            func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
             return;
         }
     }
     if (arg0->unk9A == 0) {
         if (a1->unk6 == a1->unk4) {
             if (a1->unk2D8 != 0xA) {
-                func_800058DC((s32)arg0, (void *)func_80242364);
+                func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
                 return;
             }
         }
         if (a1->unk6 == 0xC8 && func_8012C6B4(4) <= 0) {
-            func_800058DC((s32)arg0, (void *)func_80242364);
+            func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
         }
     }
 }

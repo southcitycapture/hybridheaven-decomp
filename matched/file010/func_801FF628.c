@@ -27,7 +27,7 @@ typedef struct func_801FF628_StructA {
     u16 unkA8;
 } func_801FF628_StructA;
 
-extern s32 func_801C3D20(f32, f32, s32);
+extern s32 func_801C3D20(f32, f32, f32);
 extern func_801FF628_StructP *D_801BBCD0;
 extern void *D_80217870[];
 extern void *D_80217880[];
@@ -53,7 +53,7 @@ void func_801FF628(func_801FF628_StructA *arg0, s32 arg1)
   }
   if (arg0->unk74 != 0)
   {
- do { if (func_801C3D20(arg0->unk90, arg0->unk98, 0x41A00000) != 0) { temp_fv1 = D_801BBCD0->unk2C->unk8; temp_fv0 = arg0->unk94; if (((temp_fv0 - 5.0f) <= temp_fv1) && (temp_fv1 < (temp_fv0 + 40.0f))) { arg0->unk2C = arg0->unk2C | 0x800; return; } } } while (0);
+ if (func_801C3D20(arg0->unk90, arg0->unk98, 20.0f) != 0) { temp_fv1 = D_801BBCD0->unk2C->unk8; temp_fv0 = arg0->unk94; if (((temp_fv0 - 5.0f) <= temp_fv1) && (temp_fv1 < (temp_fv0 + 40.0f))) { arg0->unk2C = arg0->unk2C | 0x800; return; } }
     arg0->unk2C = arg0->unk2C & (~0x800);
   }
 }

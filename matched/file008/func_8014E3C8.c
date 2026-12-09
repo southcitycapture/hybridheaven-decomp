@@ -4,7 +4,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80020718(s32);
 extern u8 D_801BBBF0[];
-extern func_8014C2B0_Struct_Table D_8018294C[];
+extern obj013Init_Struct_Table D_8018294C[];
 
 typedef struct func_8014E3C8_Struct_Pos {
     u8 pad0[0x6];
@@ -14,7 +14,7 @@ typedef struct func_8014E3C8_Struct_Pos {
 } func_8014E3C8_Struct_Pos;
 typedef struct func_8014E3C8_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
     func_8014E3C8_Struct_Pos *unk38;
     u8 pad3C[0x38];
@@ -34,7 +34,7 @@ typedef struct func_8014E3C8_Struct_Table {
 #define ET ((func_8014E3C8_Struct_Table *)D_8018294C)
 #define MOVE(i, field, op, fn) arg1[i]->unk30->field op (f64)fn(arg0->unk24->unk30->unk12) * (f64)ET[arg0->unk90].unk8
 
-s32 func_8014E3C8(func_8014E3C8_Struct *arg0, func_8014C2B0_Struct_Sub **arg1) {
+s32 func_8014E3C8(func_8014E3C8_Struct *arg0, obj013Init_Struct_Sub **arg1) {
     u16 sound;
     f32 cur;
     func_8014E3C8_Struct_Table *table;

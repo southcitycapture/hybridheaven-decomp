@@ -7,12 +7,12 @@ const u8 D_8018D6A0[0x10] =
 /* Declarations shared with file008/80130310. */
 #define func_80130F74 func_80130F74__decl
 #define func_80131074 func_80131074__decl
-#define func_80130874 func_80130874__decl
+#define mathSinCos mathSinCos__decl
 extern s32 D_801309EC(f32, f32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
-extern void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2);
+extern void mathRotAltEuler(u16 *arg0, u16 *arg1, u16 *arg2);
 
 
 
@@ -123,7 +123,7 @@ f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
 #define func_80130F74 func_80130F74__decl
 #define func_80131074 func_80131074__decl
 
-#define func_80001060 func_80001060__func_80130E34
+#define mainIsHiRes mainIsHiRes__func_80130E34
 #define func_80130CBC func_80130CBC__func_80130E34
 #define func_80130CBC_Struct func_80130CBC_Struct__func_80130E34
 typedef struct func_80130CBC_Struct {
@@ -153,12 +153,12 @@ typedef struct func_80130E34_StructY {
     u8 padC[6];
     s16 offset[1];
 } func_80130E34_StructY;
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 
-#undef func_80001060
+#undef mainIsHiRes
 #undef func_80130CBC
 #undef func_80130CBC_Struct
-#define func_80001060 func_80001060__func_80130E34_783573d0
+#define mainIsHiRes mainIsHiRes__func_80130E34_783573d0
 #define func_80130CBC func_80130CBC__func_80130E34_783573d0
 #define func_80130CBC_Struct func_80130CBC_Struct__func_80130E34_783573d0
 #define func_80130E34_Struct func_80130E34_Struct__func_80130E34_783573d0
@@ -190,7 +190,7 @@ typedef struct func_80130E34_StructY {
     u8 padC[6];
     s16 offset[1];
 } func_80130E34_StructY;
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 
 f32 func_80130E34(func_80130E34_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5) {
     s32 displayMode;
@@ -202,22 +202,22 @@ f32 func_80130E34(func_80130E34_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     }
     *arg4 = (f32)(((*arg4 * (f32)arg0->scale[0] * 0.75f) + arg0->offset[0]) * 0.25);
     *arg5 = (f32)(((-*arg5 * (f32)((func_80130E34_StructY *)arg0)->scale[0]) + ((func_80130E34_StructY *)arg0)->offset[0]) * 0.25);
-    displayMode = func_80001060();
+    displayMode = mainIsHiRes();
     if (displayMode != 0) {
         *arg4 = (f32)((f64)*arg4 * 0.5);
         *arg5 = (f32)((f64)*arg5 * 0.5);
     }
     return result;
 }
-#undef func_80001060
+#undef mainIsHiRes
 #undef func_80130CBC
 #undef func_80130CBC_Struct
 #undef func_80130E34_Struct
 #undef func_80130E34_StructY
-#define func_80001060 func_80001060__func_80130E34
+#define mainIsHiRes mainIsHiRes__func_80130E34
 #define func_80130CBC func_80130CBC__func_80130E34
 #define func_80130CBC_Struct func_80130CBC_Struct__func_80130E34
-#undef func_80001060
+#undef mainIsHiRes
 #undef func_80130CBC
 #undef func_80130CBC_Struct
 
@@ -278,64 +278,58 @@ s32 func_80131074(f32 *arg0, f32 *arg1, f32 *arg2) {
 }
 #define func_80131074 func_80131074__decl
 
-#undef func_80130874
-#define func_80130874 func_80130874__func_801311F8
+#undef mathSinCos
+#define mathSinCos mathSinCos__func_801311F8
 #define func_801315A8 func_801315A8__func_801311F8
 #define func_8013173C func_8013173C__func_801311F8
 #define func_801318D8 func_801318D8__func_801311F8
 #define func_80131B24 func_80131B24__func_801311F8
-f32 func_80130874(s32, f32 *);
+f32 mathSinCos(s32, f32 *);
 extern void func_801315A8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_8013173C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_801318D8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
 extern void func_80131B24(void *, void *, void *, u16, s32, s32);
 
 typedef struct { u16 a, b, c; } func_801311F8_StructA;
-typedef struct { f32 x, y, z; } func_801311F8_StructB;
 
-#undef func_80130874
+#undef mathSinCos
 #undef func_801315A8
 #undef func_8013173C
 #undef func_801318D8
 #undef func_80131B24
-#define func_80130874 func_80130874__func_801311F8_b522ece5
+#define mathSinCos mathSinCos__func_801311F8_b522ece5
 #define func_801311F8_StructA func_801311F8_StructA__func_801311F8_b522ece5
-#define func_801311F8_StructB func_801311F8_StructB__func_801311F8_b522ece5
 #define func_801315A8 func_801315A8__func_801311F8_b522ece5
 #define func_8013173C func_8013173C__func_801311F8_b522ece5
 #define func_801318D8 func_801318D8__func_801311F8_b522ece5
 #define func_80131B24 func_80131B24__func_801311F8_b522ece5
-f32 func_80130874(s32, f32 *);
+f32 mathSinCos(s32, f32 *);
 extern void func_801315A8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_8013173C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_801318D8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
 extern void func_80131B24(void *, void *, void *, u16, s32, s32);
 typedef struct { u16 a, b, c; } func_801311F8_StructA;
-typedef struct { f32 x, y, z; } func_801311F8_StructB;
 
-#undef func_80130874
+#undef mathSinCos
 #undef func_801311F8_StructA
-#undef func_801311F8_StructB
 #undef func_801315A8
 #undef func_8013173C
 #undef func_801318D8
 #undef func_80131B24
-#define func_80130874 func_80130874__func_801311F8_e94833be
+#define mathSinCos mathSinCos__func_801311F8_e94833be
 #define func_801311F8_StructA func_801311F8_StructA__func_801311F8_e94833be
-#define func_801311F8_StructB func_801311F8_StructB__func_801311F8_e94833be
 #define func_801315A8 func_801315A8__func_801311F8_e94833be
 #define func_8013173C func_8013173C__func_801311F8_e94833be
 #define func_801318D8 func_801318D8__func_801311F8_e94833be
 #define func_80131B24 func_80131B24__func_801311F8_e94833be
-f32 func_80130874(s32, f32 *);
+f32 mathSinCos(s32, f32 *);
 extern void func_801315A8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_8013173C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_801318D8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
 extern void func_80131B24(void *, void *, void *, u16, s32, s32);
 typedef struct { u16 a, b, c, w; } func_801311F8_StructA;
-typedef struct { f32 x, y, z; } func_801311F8_StructB;
 
-void func_801311F8(func_801311F8_StructA *arg0, func_801311F8_StructB *arg1, u16 arg2, u16 arg3, u16 arg4) {
+void func_801311F8(func_801311F8_StructA *arg0, Vec3f *arg1, u16 arg2, u16 arg3, u16 arg4) {
     f32 fs2;
     f32 spC0, spBC, spB8;
     f32 fs1;
@@ -356,9 +350,9 @@ void func_801311F8(func_801311F8_StructA *arg0, func_801311F8_StructB *arg1, u16
     old.b = arg0->b;
     old.c = arg0->c;
     arg0->a = 0x200;
-    spBC = func_80130874(arg2, &spB8);
-    fs1 = func_80130874(arg3, &spB0);
-    spAC = func_80130874(arg4, &spA8);
+    spBC = mathSinCos(arg2, &spB8);
+    fs1 = mathSinCos(arg3, &spB0);
+    spAC = mathSinCos(arg4, &spA8);
     if (fs2 < 0.0f) {
         fv1 = -fs2;
     } else {
@@ -392,38 +386,35 @@ void func_801311F8(func_801311F8_StructA *arg0, func_801311F8_StructB *arg1, u16
     func_801318D8(arg0, spA4, len, sp94, fs0, spBC, spB8, fs1, spB0, spAC, spA8, arg1, fs2, spC0);
     func_80131B24(arg0, &arg0->b, &arg0->c, old.a, old.b, old.c);
 }
-#undef func_80130874
+#undef mathSinCos
 #undef func_801311F8_StructA
-#undef func_801311F8_StructB
 #undef func_801315A8
 #undef func_8013173C
 #undef func_801318D8
 #undef func_80131B24
-#define func_80130874 func_80130874__func_801311F8_b522ece5
+#define mathSinCos mathSinCos__func_801311F8_b522ece5
 #define func_801311F8_StructA func_801311F8_StructA__func_801311F8_b522ece5
-#define func_801311F8_StructB func_801311F8_StructB__func_801311F8_b522ece5
 #define func_801315A8 func_801315A8__func_801311F8_b522ece5
 #define func_8013173C func_8013173C__func_801311F8_b522ece5
 #define func_801318D8 func_801318D8__func_801311F8_b522ece5
 #define func_80131B24 func_80131B24__func_801311F8_b522ece5
-#undef func_80130874
+#undef mathSinCos
 #undef func_801311F8_StructA
-#undef func_801311F8_StructB
 #undef func_801315A8
 #undef func_8013173C
 #undef func_801318D8
 #undef func_80131B24
-#define func_80130874 func_80130874__func_801311F8
+#define mathSinCos mathSinCos__func_801311F8
 #define func_801315A8 func_801315A8__func_801311F8
 #define func_8013173C func_8013173C__func_801311F8
 #define func_801318D8 func_801318D8__func_801311F8
 #define func_80131B24 func_80131B24__func_801311F8
-#undef func_80130874
+#undef mathSinCos
 #undef func_801315A8
 #undef func_8013173C
 #undef func_801318D8
 #undef func_80131B24
-#define func_80130874 func_80130874__decl
+#define mathSinCos mathSinCos__decl
 
 
 typedef struct func_801315A8_Struct {
@@ -518,22 +509,19 @@ void func_8013173C(void *arg0_, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 
 
 typedef struct func_801318D8_Struct { u16 f0; u16 f2; u16 f4; } func_801318D8_Struct;
-typedef struct func_801318D8_Vec { f32 x, y, z; } func_801318D8_Vec;
 
 #define S ((func_801318D8_Struct *)arg0)
-#define V ((func_801318D8_Vec *)arg11)
+#define V ((Vec3f *)arg11)
 
 #undef S
 #undef V
 #define func_801318D8_Struct func_801318D8_Struct__func_801318D8_2c4d5ded
-#define func_801318D8_Vec func_801318D8_Vec__func_801318D8_2c4d5ded
 
 
 typedef struct func_801318D8_Struct { u16 f0; u16 f2; u16 f4; } func_801318D8_Struct;
-typedef struct func_801318D8_Vec { f32 x, y, z; } func_801318D8_Vec;
 
 #define S ((func_801318D8_Struct *)arg0)
-#define V ((func_801318D8_Vec *)arg11)
+#define V ((Vec3f *)arg11)
 
 #undef S
 #undef V
@@ -542,10 +530,9 @@ typedef struct func_801318D8_Vec { f32 x, y, z; } func_801318D8_Vec;
 
 
 typedef struct func_801318D8_Struct { u16 f0; u16 f2; u16 f4; } func_801318D8_Struct;
-typedef struct func_801318D8_StructVec { f32 x, y, z; } func_801318D8_StructVec;
 
 #define S ((func_801318D8_Struct *)arg0)
-#define V ((func_801318D8_StructVec *)arg11)
+#define V ((Vec3f *)arg11)
 
 void func_801318D8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, void *arg11, f32 arg12, f32 arg13) {
     f32 sp3C;
@@ -583,14 +570,13 @@ void func_801318D8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
 #undef V
 #undef func_801318D8_Struct
 #define S ((func_801318D8_Struct *)arg0)
-#define V ((func_801318D8_Vec *)arg11)
+#define V ((Vec3f *)arg11)
 #define func_801318D8_Struct func_801318D8_Struct__func_801318D8_2c4d5ded
 #undef S
 #undef V
 #undef func_801318D8_Struct
-#undef func_801318D8_Vec
 #define S ((func_801318D8_Struct *)arg0)
-#define V ((func_801318D8_Vec *)arg11)
+#define V ((Vec3f *)arg11)
 #undef S
 #undef V
 
@@ -625,7 +611,7 @@ void func_80131B24(u16 *arg0, u16 *arg1, u16 *arg2, u16 arg3, u16 arg4, u16 arg5
     x = *arg0;
     y = *arg1;
     z = *arg2;
-    func_80131CC4((void *)&x, &y, &z);
+    mathRotAltEuler((void *)&x, &y, &z);
     d = ADIFF(x, arg3) & 0x3FF;
     sum2 = d;
     sum2 += (u16)ADIFF(y, arg4) & 0x3FF;
@@ -644,7 +630,7 @@ void func_80131B24(u16 *arg0, u16 *arg1, u16 *arg2, u16 arg3, u16 arg4, u16 arg5
 /* GGA: mathRotAltEuler */
 
 /* GGA: mathRotAltEuler */
-void func_80131CC4(u16 *arg0, u16 *arg1, u16 *arg2) {
+void mathRotAltEuler(u16 *arg0, u16 *arg1, u16 *arg2) {
     *arg1 = (0x200 - *arg1) & 0x3FF;
     *arg0 = (*arg0 + 0x200) & 0x3FF;
     *arg2 = (*arg2 + 0x200) & 0x3FF;

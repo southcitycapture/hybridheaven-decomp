@@ -19,6 +19,9 @@ typedef struct func_80244874_Obj {
     u16 unk3C;
     u8 pad3E[0x90 - 0x3E];
     u8 unk90;
+    u8 pad91[0x7];
+    f32 unk98;
+    f32 unk9C;
 } func_80244874_Obj;
 void func_802458F0(func_80244874_Obj *arg0, s32 arg1);
 

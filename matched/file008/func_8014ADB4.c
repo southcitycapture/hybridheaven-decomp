@@ -15,7 +15,7 @@ struct func_8014ADB4_Struct {
     u8 unk9;
 };
 
-u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, volatile u16 arg6) {
+u16 func_8014ADB4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, u8 arg5, u16 arg6) {
     struct func_8014ADB4_Struct *p;
     s32 sp2C;
 

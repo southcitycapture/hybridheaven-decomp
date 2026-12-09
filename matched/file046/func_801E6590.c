@@ -21,7 +21,7 @@ typedef struct func_801E6590_Node {
 extern f32 D_801EB3B8;
 extern f32 D_801EB3BC;
 extern s32 func_801D3708(void);
-extern void func_801D3688(s32, s32, s32, u8, u8, s32, s32);
+extern void func_801D3688(s32, s32, f32, u8, u8, s32, s32);
 
 s32 func_801E6590(s32 arg0, s32 arg1)
 {
@@ -33,7 +33,7 @@ s32 func_801E6590(s32 arg0, s32 arg1)
   (*(((func_801E6590_Node **) func_801DAAF0) + new_var))->unk8->unk8->unk8->unk24->unk2C->unk12 = 0x1000;
   if (func_801D3708() != 0)
   {
-    func_801D3688(1, 2, 0x3F000000, 0xFE, 0xFF, 1, 0);
+    func_801D3688(1, 2, 0.5f, 0xFE, 0xFF, 1, 0);
     return new_var;
  } return 8;
 }

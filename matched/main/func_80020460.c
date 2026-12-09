@@ -3,14 +3,14 @@
 #define LQ(p, l) p##_##l
 extern u8 D_800CBAB0;
 extern u8 D_800CBAB1;
-extern u16 D_800CBAB2;
+extern u16 gSndTicks;
 extern s32 D_800CBB48;
 extern u16 D_800CBB4C;
 extern u8 D_800CBDB0[];
 extern u8 D_800CBDB3;
 extern u8 D_800CBDD0;
 extern void (*D_80047E0C[])(void);
-void func_8002059C(void);
+void sndInitVoices(void);
 void func_800211B4(void);
 void func_800213DC(void);
 extern void func_80021EB8();
@@ -19,7 +19,7 @@ void func_80022778(u8 arg0);
 void func_80022DC0(void);
 
 
-extern void func_80020F60(void);
+extern void sndServeRequests(void);
 s32 func_80020460(s32 arg0) {
     u32 w;
     u8 *end;
@@ -27,7 +27,7 @@ s32 func_80020460(s32 arg0) {
 
     if (D_800CBAB0 != 0) {
         if (D_800CBAB0 == 8) {
-            func_8002059C();
+            sndInitVoices();
         }
         D_800CBAB0--;
     } else {
@@ -59,10 +59,10 @@ loop:
             func_800213DC();
         }
         if (D_800CBAB1 == 0) {
-            func_80020F60();
+            sndServeRequests();
         }
         func_80022DC0();
-        D_800CBAB2++;
+        gSndTicks++;
     }
     return 0x1388;
 }

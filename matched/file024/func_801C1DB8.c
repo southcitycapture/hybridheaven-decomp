@@ -1,5 +1,5 @@
 #include "common.h"
-extern u16 D_80037754;
+extern u16 gExpansionPak;
 extern u8 D_801BBC0D;
 extern u8 D_801CC8C4;
 extern void func_800058DC(s32, void *);
@@ -8,7 +8,7 @@ extern void func_80020718(s32);
 s32 func_801C1334(void);
 u16 func_801C1340(void);
 
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern void func_801BF1A0(void);
 extern void func_801C2050(s32, s32);
 extern void func_801C3940(s32, s32);
@@ -64,7 +64,7 @@ s32 arg1;
                 func_800058DC((s32)arg0, (void *)func_801C3940);
                 break;
             case 1:
-                func_800023A8(0);
+                joyResetRepeat(0);
                 func_80020718(8);
                 func_800058DC((s32)arg0, (void *)func_801C3CDC);
                 break;
@@ -75,7 +75,7 @@ s32 arg1;
                 func_800058DC((s32)arg0, (void *)func_801C4960);
                 break;
             case 4:
-                if (D_80037754 & 1) {
+                if (gExpansionPak & 1) {
                     func_800058DC((s32)arg0, (void *)func_801C5108);
                 }
                 break;

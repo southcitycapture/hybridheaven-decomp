@@ -31,7 +31,6 @@ struct func_80242714_Top {
 s32 func_80242714(arg)
 void *arg;
 {
-#define arg0 ((struct func_80242714_Top *)arg)
     struct func_80242714_Inner *p;
     struct func_80242714_Top *o = (struct func_80242714_Top *)D_8025C6F0;
     struct func_80242714_Leaf *a;
@@ -41,13 +40,13 @@ void *arg;
 
     if (o != NULL) {
         a = o->unk24->unk2C;
-        b = arg0->unk24->unk2C;
-        p = arg0->unk5C;
+        b = ((struct func_80242714_Top *)arg)->unk24->unk2C;
+        p = ((struct func_80242714_Top *)arg)->unk5C;
         dx = a->unk4 - b->unk4;
         dz = a->unkC - b->unkC;
         if (dx * dx + dz * dz < 3600.0f) {
             p->unk78 = 1;
-            func_800058DC(arg0, func_80243B94);
+            func_800058DC(((struct func_80242714_Top *)arg), func_80243B94);
             return 1;
         }
     }
@@ -60,11 +59,10 @@ void *arg;
         if (D_8025C6E4 < (s32)(u8)D_8025C6FC) {
             func_80020744(0x279);
         }
-        func_800058DC(arg0, func_80243F68);
+        func_800058DC(((struct func_80242714_Top *)arg), func_80243F68);
         return 1;
     }
     D_8025C6FD = 0;
     D_8025C700 += 1;
     return 0;
 }
-#undef arg0

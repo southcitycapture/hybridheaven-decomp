@@ -4,52 +4,52 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038D750();
-u32 D_8038D9F0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D750, (u32)func_8022B4A4, 0, 0 };
+extern void cpuMookManMoveInit();
+extern void cpuMookManAttackThinkInit();
+u32 D_8038D9F0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuMookManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuMookManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500();
-extern void func_8038CFF4();
+extern void cpuMookManMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuMookManMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuMookManMove);
 }
 
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038D750_Struct func_8038D750_Struct__func_8038CFF4
-#define func_8038D7D8_StructG func_8038D7D8_StructG__func_8038CFF4
-typedef struct func_8038D7D8_StructG {
+#define D_801BBBF0 D_801BBBF0__cpuMookManMove
+#define D_801BBC8C D_801BBC8C__cpuMookManMove
+#define D_801BBCAC D_801BBCAC__cpuMookManMove
+#define D_801BC03C D_801BC03C__cpuMookManMove
+#define D_801BC3D8 D_801BC3D8__cpuMookManMove
+#define func_8001EAD0 func_8001EAD0__cpuMookManMove
+#define func_8001EB64 func_8001EB64__cpuMookManMove
+#define func_8001EF38 func_8001EF38__cpuMookManMove
+#define func_80228C20 func_80228C20__cpuMookManMove
+#define func_80228D90 func_80228D90__cpuMookManMove
+#define func_80228FD0 func_80228FD0__cpuMookManMove
+#define func_80229260 func_80229260__cpuMookManMove
+#define func_802292D0 func_802292D0__cpuMookManMove
+#define cpuMookManAttackThinkInit_Struct cpuMookManAttackThinkInit_Struct__cpuMookManMove
+#define cpuMookManAttackThink_StructG cpuMookManAttackThink_StructG__cpuMookManMove
+typedef struct cpuMookManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D7D8_StructG;
-extern func_8038D7D8_StructG D_801BBBF0;
+} cpuMookManAttackThink_StructG;
+extern cpuMookManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-struct func_8038D750_Struct {
+struct cpuMookManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
 };
 
 
-typedef struct func_8038CFF4_StructG {
+typedef struct cpuMookManMove_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 padE0[0x232 - 0xE0];
@@ -58,17 +58,17 @@ typedef struct func_8038CFF4_StructG {
     f32 unkB90;
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
-} func_8038CFF4_StructG;
+} cpuMookManMove_StructG;
 
-typedef struct func_8038CFF4_StructS {
+typedef struct cpuMookManMove_StructS {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_StructS;
+} cpuMookManMove_StructS;
 
-typedef struct func_8038CFF4_StructA {
+typedef struct cpuMookManMove_StructA {
     u8 pad0[4];
     s16 unk4;
     s16 unk6;
@@ -103,11 +103,11 @@ typedef struct func_8038CFF4_StructA {
     u8 unk328;
     u8 unk329;
     s16 unk32A;
-} func_8038CFF4_StructA;
+} cpuMookManMove_StructA;
 
-typedef struct func_8038CFF4_StructE {
+typedef struct cpuMookManMove_StructE {
     u8 pad0[0xC];
-    struct func_8038D750_Struct *unkC;
+    struct cpuMookManAttackThinkInit_Struct *unkC;
     u8 pad10[0x90 - 0x10];
     u8 unk90;
     u8 unk91;
@@ -116,7 +116,7 @@ typedef struct func_8038CFF4_StructE {
     u8 unk95;
     u8 pad96[6];
     u32 unk9C;
-} func_8038CFF4_StructE;
+} cpuMookManMove_StructE;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -128,7 +128,7 @@ extern void func_802292D0(void *, void *);
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-#define GLOBAL (*(func_8038CFF4_StructG *)&D_801BBBF0)
+#define GLOBAL (*(cpuMookManMove_StructG *)&D_801BBBF0)
 
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -144,43 +144,43 @@ extern u8 D_801BBCAC[];
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038D750_Struct
-#undef func_8038D7D8_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_ecebcdb5
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_ecebcdb5
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_ecebcdb5
-#define D_801BC03C D_801BC03C__func_8038CFF4_ecebcdb5
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_ecebcdb5
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_ecebcdb5
-#define func_8001EB64 func_8001EB64__func_8038CFF4_ecebcdb5
-#define func_8001EF38 func_8001EF38__func_8038CFF4_ecebcdb5
-#define func_80228C20 func_80228C20__func_8038CFF4_ecebcdb5
-#define func_80228D90 func_80228D90__func_8038CFF4_ecebcdb5
-#define func_80228FD0 func_80228FD0__func_8038CFF4_ecebcdb5
-#define func_80229260 func_80229260__func_8038CFF4_ecebcdb5
-#define func_802292D0 func_802292D0__func_8038CFF4_ecebcdb5
-#define func_8038CFF4_StructA func_8038CFF4_StructA__func_8038CFF4_ecebcdb5
-#define func_8038CFF4_StructE func_8038CFF4_StructE__func_8038CFF4_ecebcdb5
-#define func_8038CFF4_StructG func_8038CFF4_StructG__func_8038CFF4_ecebcdb5
-#define func_8038CFF4_StructS func_8038CFF4_StructS__func_8038CFF4_ecebcdb5
-#define func_8038D750_Struct func_8038D750_Struct__func_8038CFF4_ecebcdb5
-#define func_8038D7D8_StructG func_8038D7D8_StructG__func_8038CFF4_ecebcdb5
-typedef struct func_8038D7D8_StructG {
+#undef cpuMookManAttackThinkInit_Struct
+#undef cpuMookManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuMookManMove_ecebcdb5
+#define D_801BBC8C D_801BBC8C__cpuMookManMove_ecebcdb5
+#define D_801BBCAC D_801BBCAC__cpuMookManMove_ecebcdb5
+#define D_801BC03C D_801BC03C__cpuMookManMove_ecebcdb5
+#define D_801BC3D8 D_801BC3D8__cpuMookManMove_ecebcdb5
+#define func_8001EAD0 func_8001EAD0__cpuMookManMove_ecebcdb5
+#define func_8001EB64 func_8001EB64__cpuMookManMove_ecebcdb5
+#define func_8001EF38 func_8001EF38__cpuMookManMove_ecebcdb5
+#define func_80228C20 func_80228C20__cpuMookManMove_ecebcdb5
+#define func_80228D90 func_80228D90__cpuMookManMove_ecebcdb5
+#define func_80228FD0 func_80228FD0__cpuMookManMove_ecebcdb5
+#define func_80229260 func_80229260__cpuMookManMove_ecebcdb5
+#define func_802292D0 func_802292D0__cpuMookManMove_ecebcdb5
+#define cpuMookManMove_StructA cpuMookManMove_StructA__cpuMookManMove_ecebcdb5
+#define cpuMookManMove_StructE cpuMookManMove_StructE__cpuMookManMove_ecebcdb5
+#define cpuMookManMove_StructG cpuMookManMove_StructG__cpuMookManMove_ecebcdb5
+#define cpuMookManMove_StructS cpuMookManMove_StructS__cpuMookManMove_ecebcdb5
+#define cpuMookManAttackThinkInit_Struct cpuMookManAttackThinkInit_Struct__cpuMookManMove_ecebcdb5
+#define cpuMookManAttackThink_StructG cpuMookManAttackThink_StructG__cpuMookManMove_ecebcdb5
+typedef struct cpuMookManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D7D8_StructG;
-extern func_8038D7D8_StructG D_801BBBF0;
+} cpuMookManAttackThink_StructG;
+extern cpuMookManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-struct func_8038D750_Struct {
+struct cpuMookManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
 };
 
 
-typedef struct func_8038CFF4_StructG {
+typedef struct cpuMookManMove_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 padE0[0x232 - 0xE0];
@@ -189,17 +189,17 @@ typedef struct func_8038CFF4_StructG {
     f32 unkB90;
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
-} func_8038CFF4_StructG;
+} cpuMookManMove_StructG;
 
-typedef struct func_8038CFF4_StructS {
+typedef struct cpuMookManMove_StructS {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_StructS;
+} cpuMookManMove_StructS;
 
-typedef struct func_8038CFF4_StructA {
+typedef struct cpuMookManMove_StructA {
     u8 pad0[4];
     s16 unk4;
     s16 unk6;
@@ -234,11 +234,11 @@ typedef struct func_8038CFF4_StructA {
     u8 unk328;
     u8 unk329;
     s16 unk32A;
-} func_8038CFF4_StructA;
+} cpuMookManMove_StructA;
 
-typedef struct func_8038CFF4_StructE {
+typedef struct cpuMookManMove_StructE {
     u8 pad0[0xC];
-    struct func_8038D750_Struct *unkC;
+    struct cpuMookManAttackThinkInit_Struct *unkC;
     u8 pad10[0x90 - 0x10];
     u8 unk90;
     u8 unk91;
@@ -247,7 +247,7 @@ typedef struct func_8038CFF4_StructE {
     u8 unk95;
     u8 pad96[6];
     u32 unk9C;
-} func_8038CFF4_StructE;
+} cpuMookManMove_StructE;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -259,7 +259,7 @@ extern void func_802292D0(void *, void *);
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-#define GLOBAL (*(func_8038CFF4_StructG *)&D_801BBBF0)
+#define GLOBAL (*(cpuMookManMove_StructG *)&D_801BBBF0)
 
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -275,47 +275,47 @@ extern u8 D_801BBCAC[];
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038CFF4_StructA
-#undef func_8038CFF4_StructE
-#undef func_8038CFF4_StructG
-#undef func_8038CFF4_StructS
-#undef func_8038D750_Struct
-#undef func_8038D7D8_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_914686d1
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_914686d1
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_914686d1
-#define D_801BC03C D_801BC03C__func_8038CFF4_914686d1
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_914686d1
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_914686d1
-#define func_8001EB64 func_8001EB64__func_8038CFF4_914686d1
-#define func_8001EF38 func_8001EF38__func_8038CFF4_914686d1
-#define func_80228C20 func_80228C20__func_8038CFF4_914686d1
-#define func_80228D90 func_80228D90__func_8038CFF4_914686d1
-#define func_80228FD0 func_80228FD0__func_8038CFF4_914686d1
-#define func_80229260 func_80229260__func_8038CFF4_914686d1
-#define func_802292D0 func_802292D0__func_8038CFF4_914686d1
-#define func_8038CFF4_StructA func_8038CFF4_StructA__func_8038CFF4_914686d1
-#define func_8038CFF4_StructE func_8038CFF4_StructE__func_8038CFF4_914686d1
-#define func_8038CFF4_StructG func_8038CFF4_StructG__func_8038CFF4_914686d1
-#define func_8038CFF4_StructS func_8038CFF4_StructS__func_8038CFF4_914686d1
-#define func_8038D750_Struct func_8038D750_Struct__func_8038CFF4_914686d1
-#define func_8038D7D8_StructG func_8038D7D8_StructG__func_8038CFF4_914686d1
-typedef struct func_8038D7D8_StructG {
+#undef cpuMookManMove_StructA
+#undef cpuMookManMove_StructE
+#undef cpuMookManMove_StructG
+#undef cpuMookManMove_StructS
+#undef cpuMookManAttackThinkInit_Struct
+#undef cpuMookManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuMookManMove_914686d1
+#define D_801BBC8C D_801BBC8C__cpuMookManMove_914686d1
+#define D_801BBCAC D_801BBCAC__cpuMookManMove_914686d1
+#define D_801BC03C D_801BC03C__cpuMookManMove_914686d1
+#define D_801BC3D8 D_801BC3D8__cpuMookManMove_914686d1
+#define func_8001EAD0 func_8001EAD0__cpuMookManMove_914686d1
+#define func_8001EB64 func_8001EB64__cpuMookManMove_914686d1
+#define func_8001EF38 func_8001EF38__cpuMookManMove_914686d1
+#define func_80228C20 func_80228C20__cpuMookManMove_914686d1
+#define func_80228D90 func_80228D90__cpuMookManMove_914686d1
+#define func_80228FD0 func_80228FD0__cpuMookManMove_914686d1
+#define func_80229260 func_80229260__cpuMookManMove_914686d1
+#define func_802292D0 func_802292D0__cpuMookManMove_914686d1
+#define cpuMookManMove_StructA cpuMookManMove_StructA__cpuMookManMove_914686d1
+#define cpuMookManMove_StructE cpuMookManMove_StructE__cpuMookManMove_914686d1
+#define cpuMookManMove_StructG cpuMookManMove_StructG__cpuMookManMove_914686d1
+#define cpuMookManMove_StructS cpuMookManMove_StructS__cpuMookManMove_914686d1
+#define cpuMookManAttackThinkInit_Struct cpuMookManAttackThinkInit_Struct__cpuMookManMove_914686d1
+#define cpuMookManAttackThink_StructG cpuMookManAttackThink_StructG__cpuMookManMove_914686d1
+typedef struct cpuMookManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D7D8_StructG;
-extern func_8038D7D8_StructG D_801BBBF0;
+} cpuMookManAttackThink_StructG;
+extern cpuMookManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-struct func_8038D750_Struct {
+struct cpuMookManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
 };
 
 
-typedef struct func_8038CFF4_StructG {
+typedef struct cpuMookManMove_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 padE0[0x232 - 0xE0];
@@ -324,17 +324,17 @@ typedef struct func_8038CFF4_StructG {
     f32 unkB90;
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
-} func_8038CFF4_StructG;
+} cpuMookManMove_StructG;
 
-typedef struct func_8038CFF4_StructS {
+typedef struct cpuMookManMove_StructS {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_StructS;
+} cpuMookManMove_StructS;
 
-typedef struct func_8038CFF4_StructA {
+typedef struct cpuMookManMove_StructA {
     u8 pad0[4];
     s16 unk4;
     s16 unk6;
@@ -369,11 +369,11 @@ typedef struct func_8038CFF4_StructA {
     u8 unk328;
     u8 unk329;
     s16 unk32A;
-} func_8038CFF4_StructA;
+} cpuMookManMove_StructA;
 
-typedef struct func_8038CFF4_StructE {
+typedef struct cpuMookManMove_StructE {
     u8 pad0[0xC];
-    struct func_8038D750_Struct *unkC;
+    struct cpuMookManAttackThinkInit_Struct *unkC;
     u8 pad10[0x90 - 0x10];
     u8 unk90;
     u8 unk91;
@@ -382,7 +382,7 @@ typedef struct func_8038CFF4_StructE {
     u8 unk95;
     u8 pad96[6];
     u32 unk9C;
-} func_8038CFF4_StructE;
+} cpuMookManMove_StructE;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -394,23 +394,23 @@ extern void func_802292D0(void *, void *);
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 
-#define GLOBAL (*(func_8038CFF4_StructG *)&D_801BBBF0)
+#define GLOBAL (*(cpuMookManMove_StructG *)&D_801BBBF0)
 
-void func_8038CFF4(func_8038CFF4_StructE *arg0, s32 arg1) {
+void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
     s16 ang;
     s16 sp34;
-    func_8038CFF4_StructS *sp30;
-    func_8038CFF4_StructA *a1;
-    func_8038CFF4_StructA *v1;
+    cpuMookManMove_StructS *sp30;
+    cpuMookManMove_StructA *a1;
+    cpuMookManMove_StructA *v1;
     f32 sp24;
     s32 t;
     u32 v;
 
     sp34 = (s16)(0x2800 - GLOBAL.unk232) & 0x1FFF;
     t = GLOBAL.unkDC;
-    sp30 = (func_8038CFF4_StructS *)((t == arg0->unkC->unkC) ? D_801BBC8C : D_801BBCAC);
-    a1 = (func_8038CFF4_StructA *)((t == arg0->unkC->unkC) ? D_801BC03C : D_801BC3D8);
-    v1 = (func_8038CFF4_StructA *)((t == arg0->unkC->unkC) ? D_801BC3D8 : D_801BC03C);
+    sp30 = (cpuMookManMove_StructS *)((t == arg0->unkC->unkC) ? D_801BBC8C : D_801BBCAC);
+    a1 = (cpuMookManMove_StructA *)((t == arg0->unkC->unkC) ? D_801BC03C : D_801BC3D8);
+    v1 = (cpuMookManMove_StructA *)((t == arg0->unkC->unkC) ? D_801BC3D8 : D_801BC03C);
     if ((arg0->unk91 == 1) && (GLOBAL.unk1031 == 7)) {
         arg0->unk91 = 2;
     }
@@ -569,32 +569,32 @@ void func_8038CFF4(func_8038CFF4_StructE *arg0, s32 arg1) {
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038CFF4_StructA
-#undef func_8038CFF4_StructE
-#undef func_8038CFF4_StructG
-#undef func_8038CFF4_StructS
-#undef func_8038D750_Struct
-#undef func_8038D7D8_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_ecebcdb5
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_ecebcdb5
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_ecebcdb5
-#define D_801BC03C D_801BC03C__func_8038CFF4_ecebcdb5
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_ecebcdb5
-#define GLOBAL (*(func_8038CFF4_StructG *)&D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_ecebcdb5
-#define func_8001EB64 func_8001EB64__func_8038CFF4_ecebcdb5
-#define func_8001EF38 func_8001EF38__func_8038CFF4_ecebcdb5
-#define func_80228C20 func_80228C20__func_8038CFF4_ecebcdb5
-#define func_80228D90 func_80228D90__func_8038CFF4_ecebcdb5
-#define func_80228FD0 func_80228FD0__func_8038CFF4_ecebcdb5
-#define func_80229260 func_80229260__func_8038CFF4_ecebcdb5
-#define func_802292D0 func_802292D0__func_8038CFF4_ecebcdb5
-#define func_8038CFF4_StructA func_8038CFF4_StructA__func_8038CFF4_ecebcdb5
-#define func_8038CFF4_StructE func_8038CFF4_StructE__func_8038CFF4_ecebcdb5
-#define func_8038CFF4_StructG func_8038CFF4_StructG__func_8038CFF4_ecebcdb5
-#define func_8038CFF4_StructS func_8038CFF4_StructS__func_8038CFF4_ecebcdb5
-#define func_8038D750_Struct func_8038D750_Struct__func_8038CFF4_ecebcdb5
-#define func_8038D7D8_StructG func_8038D7D8_StructG__func_8038CFF4_ecebcdb5
+#undef cpuMookManMove_StructA
+#undef cpuMookManMove_StructE
+#undef cpuMookManMove_StructG
+#undef cpuMookManMove_StructS
+#undef cpuMookManAttackThinkInit_Struct
+#undef cpuMookManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuMookManMove_ecebcdb5
+#define D_801BBC8C D_801BBC8C__cpuMookManMove_ecebcdb5
+#define D_801BBCAC D_801BBCAC__cpuMookManMove_ecebcdb5
+#define D_801BC03C D_801BC03C__cpuMookManMove_ecebcdb5
+#define D_801BC3D8 D_801BC3D8__cpuMookManMove_ecebcdb5
+#define GLOBAL (*(cpuMookManMove_StructG *)&D_801BBBF0)
+#define func_8001EAD0 func_8001EAD0__cpuMookManMove_ecebcdb5
+#define func_8001EB64 func_8001EB64__cpuMookManMove_ecebcdb5
+#define func_8001EF38 func_8001EF38__cpuMookManMove_ecebcdb5
+#define func_80228C20 func_80228C20__cpuMookManMove_ecebcdb5
+#define func_80228D90 func_80228D90__cpuMookManMove_ecebcdb5
+#define func_80228FD0 func_80228FD0__cpuMookManMove_ecebcdb5
+#define func_80229260 func_80229260__cpuMookManMove_ecebcdb5
+#define func_802292D0 func_802292D0__cpuMookManMove_ecebcdb5
+#define cpuMookManMove_StructA cpuMookManMove_StructA__cpuMookManMove_ecebcdb5
+#define cpuMookManMove_StructE cpuMookManMove_StructE__cpuMookManMove_ecebcdb5
+#define cpuMookManMove_StructG cpuMookManMove_StructG__cpuMookManMove_ecebcdb5
+#define cpuMookManMove_StructS cpuMookManMove_StructS__cpuMookManMove_ecebcdb5
+#define cpuMookManAttackThinkInit_Struct cpuMookManAttackThinkInit_Struct__cpuMookManMove_ecebcdb5
+#define cpuMookManAttackThink_StructG cpuMookManAttackThink_StructG__cpuMookManMove_ecebcdb5
 #undef GLOBAL
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -609,28 +609,28 @@ void func_8038CFF4(func_8038CFF4_StructE *arg0, s32 arg1) {
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038CFF4_StructA
-#undef func_8038CFF4_StructE
-#undef func_8038CFF4_StructG
-#undef func_8038CFF4_StructS
-#undef func_8038D750_Struct
-#undef func_8038D7D8_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define GLOBAL (*(func_8038CFF4_StructG *)&D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038D750_Struct func_8038D750_Struct__func_8038CFF4
-#define func_8038D7D8_StructG func_8038D7D8_StructG__func_8038CFF4
+#undef cpuMookManMove_StructA
+#undef cpuMookManMove_StructE
+#undef cpuMookManMove_StructG
+#undef cpuMookManMove_StructS
+#undef cpuMookManAttackThinkInit_Struct
+#undef cpuMookManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuMookManMove
+#define D_801BBC8C D_801BBC8C__cpuMookManMove
+#define D_801BBCAC D_801BBCAC__cpuMookManMove
+#define D_801BC03C D_801BC03C__cpuMookManMove
+#define D_801BC3D8 D_801BC3D8__cpuMookManMove
+#define GLOBAL (*(cpuMookManMove_StructG *)&D_801BBBF0)
+#define func_8001EAD0 func_8001EAD0__cpuMookManMove
+#define func_8001EB64 func_8001EB64__cpuMookManMove
+#define func_8001EF38 func_8001EF38__cpuMookManMove
+#define func_80228C20 func_80228C20__cpuMookManMove
+#define func_80228D90 func_80228D90__cpuMookManMove
+#define func_80228FD0 func_80228FD0__cpuMookManMove
+#define func_80229260 func_80229260__cpuMookManMove
+#define func_802292D0 func_802292D0__cpuMookManMove
+#define cpuMookManAttackThinkInit_Struct cpuMookManAttackThinkInit_Struct__cpuMookManMove
+#define cpuMookManAttackThink_StructG cpuMookManAttackThink_StructG__cpuMookManMove
 #undef GLOBAL
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -645,11 +645,11 @@ void func_8038CFF4(func_8038CFF4_StructE *arg0, s32 arg1) {
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8038D750_Struct
-#undef func_8038D7D8_StructG
+#undef cpuMookManAttackThinkInit_Struct
+#undef cpuMookManAttackThink_StructG
 
 
-struct func_8038D680_StructA {
+struct cpuMookManChooseAttack_StructA {
     u8 pad0[0x9A];
     s16 unk9A;
     u8 pad1[5];
@@ -657,13 +657,15 @@ struct func_8038D680_StructA {
     u8 unkA2;
 };
 
-struct func_8038D680_StructB {
-    u8 pad0[0x2D8];
+struct cpuMookManChooseAttack_StructB {
+    u8 pad0[0x38];
+    s32 unk38;
+    u8 pad3C[0x29C];
     u8 unk2D8;
     u8 unk2D9;
 };
 
-struct func_8038D680_StructC {
+struct cpuMookManChooseAttack_StructC {
     u8 pad0[0x30];
     u32 unk30;
 };
@@ -672,11 +674,11 @@ extern void func_80229404(void *);
 extern void func_80229CE0(void *, void *, s32);
 extern s32 func_8022B640(s32);
 
-void func_8038D680(struct func_8038D680_StructA *arg0, struct func_8038D680_StructB *arg1, struct func_8038D680_StructC *arg2) {
+void cpuMookManChooseAttack(struct cpuMookManChooseAttack_StructA *arg0, struct cpuMookManChooseAttack_StructB *arg1, struct cpuMookManChooseAttack_StructC *arg2) {
     if (((arg2->unk30 << 0xB) >> 0x1E) != 0) {
         func_80229404(arg1);
         arg0->unk9A = (s16) (arg0->unk9A | 8);
-    } else if (((u32) *(s32 *) ((u8 *) arg1 + 0x38) >> 0x1F) != 0) {
+    } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = 2;
         func_80229CE0(arg0, arg1, 0);
@@ -693,7 +695,7 @@ void func_8038D680(struct func_8038D680_StructA *arg0, struct func_8038D680_Stru
 }
 
 
-struct func_8038D750_Struct {
+struct cpuMookManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
 };
@@ -701,10 +703,10 @@ struct func_8038D750_Struct {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-#define func_8038D7D8 func_8038D7D8__decl67
-extern u8 func_8038D7D8[];
+#define cpuMookManAttackThink cpuMookManAttackThink__decl67
+extern u8 cpuMookManAttackThink[];
 
-void func_8038D750(struct func_8038D750_Struct *arg0, void *arg1) {
+void cpuMookManAttackThinkInit(struct cpuMookManAttackThinkInit_Struct *arg0, void *arg1) {
     void *var_a1;
     void *var_a2;
 
@@ -719,42 +721,44 @@ void func_8038D750(struct func_8038D750_Struct *arg0, void *arg1) {
         var_a2 = D_801BC03C;
     }
     func_80229500(arg0, var_a1, var_a2);
-    func_8038D680(arg0, var_a1, var_a2);
-    func_800058DC(arg0, func_8038D7D8);
+    cpuMookManChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, cpuMookManAttackThink);
 }
-#undef func_8038D7D8
+#undef cpuMookManAttackThink
 
-#define D_801BBBF0 D_801BBBF0__func_8038D7D8
-#define D_8038D7D8 D_8038D7D8__func_8038D7D8
-#define func_8022AB58 func_8022AB58__func_8038D7D8
-#define func_8022B3E0 func_8022B3E0__func_8038D7D8
-#define func_8038D680_StructA func_8038D680_StructA__func_8038D7D8
-#define func_8038D680_StructB func_8038D680_StructB__func_8038D7D8
-#define func_8038D680_StructC func_8038D680_StructC__func_8038D7D8
-struct func_8038D680_StructA {
+#define D_801BBBF0 D_801BBBF0__cpuMookManAttackThink
+#define D_8038D7D8 D_8038D7D8__cpuMookManAttackThink
+#define func_8022AB58 func_8022AB58__cpuMookManAttackThink
+#define func_8022B3E0 func_8022B3E0__cpuMookManAttackThink
+#define cpuMookManChooseAttack_StructA cpuMookManChooseAttack_StructA__cpuMookManAttackThink
+#define cpuMookManChooseAttack_StructB cpuMookManChooseAttack_StructB__cpuMookManAttackThink
+#define cpuMookManChooseAttack_StructC cpuMookManChooseAttack_StructC__cpuMookManAttackThink
+struct cpuMookManChooseAttack_StructA {
     u8 pad0[0x9A];
     s16 unk9A;
     u8 pad1[5];
     u8 unkA1;
     u8 unkA2;
 };
-struct func_8038D680_StructB {
-    u8 pad0[0x2D8];
+struct cpuMookManChooseAttack_StructB {
+    u8 pad0[0x38];
+    s32 unk38;
+    u8 pad3C[0x29C];
     u8 unk2D8;
     u8 unk2D9;
 };
-struct func_8038D680_StructC {
+struct cpuMookManChooseAttack_StructC {
     u8 pad0[0x30];
     u32 unk30;
 };
 
-typedef struct func_8038D7D8_StructG {
+typedef struct cpuMookManAttackThink_StructG {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x1031 - 0xE0];
     u8 unk1031;
-} func_8038D7D8_StructG;
-typedef struct func_8038D7D8_StructO {
+} cpuMookManAttackThink_StructG;
+typedef struct cpuMookManAttackThink_StructO {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x91 - 0x10];
@@ -767,8 +771,8 @@ typedef struct func_8038D7D8_StructO {
     u8 unkA8;
     u8 padA9[0xB0 - 0xA9];
     void *unkB0;
-} func_8038D7D8_StructO;
-typedef struct func_8038D7D8_StructP {
+} cpuMookManAttackThink_StructO;
+typedef struct cpuMookManAttackThink_StructP {
     u8 pad0[0x30];
     union {
         u16 h;
@@ -785,21 +789,21 @@ typedef struct func_8038D7D8_StructP {
         u32 p : 2;
         u32 g : 1;
     } unk38;
-} func_8038D7D8_StructP;
+} cpuMookManAttackThink_StructP;
 
-extern func_8038D7D8_StructG D_801BBBF0;
+extern cpuMookManAttackThink_StructG D_801BBBF0;
 extern s32 func_8022AB58();
 extern void func_8022B3E0();
 extern u8 D_8038D7D8[];
 
-#define CALL() func_8038D680((struct func_8038D680_StructA *)arg0, (struct func_8038D680_StructB *)a3, (struct func_8038D680_StructC *)a2)
+#define CALL() cpuMookManChooseAttack((struct cpuMookManChooseAttack_StructA *)arg0, (struct cpuMookManChooseAttack_StructB *)a3, (struct cpuMookManChooseAttack_StructC *)a2)
 
-void func_8038D7D8(func_8038D7D8_StructO *arg0, s32 arg1) {
-    func_8038D7D8_StructP *a3;
-    func_8038D7D8_StructP *a2;
+void cpuMookManAttackThink(cpuMookManAttackThink_StructO *arg0, s32 arg1) {
+    cpuMookManAttackThink_StructP *a3;
+    cpuMookManAttackThink_StructP *a2;
 
-    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038D7D8_StructP *)&D_801BC03C : (func_8038D7D8_StructP *)&D_801BC3D8;
-    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038D7D8_StructP *)&D_801BC3D8 : (func_8038D7D8_StructP *)&D_801BC03C;
+    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuMookManAttackThink_StructP *)&D_801BC03C : (cpuMookManAttackThink_StructP *)&D_801BC3D8;
+    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuMookManAttackThink_StructP *)&D_801BC3D8 : (cpuMookManAttackThink_StructP *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL();
         arg0->unkA8 = 0;
@@ -849,9 +853,9 @@ void func_8038D7D8(func_8038D7D8_StructO *arg0, s32 arg1) {
 #undef D_8038D7D8
 #undef func_8022AB58
 #undef func_8022B3E0
-#undef func_8038D680_StructA
-#undef func_8038D680_StructB
-#undef func_8038D680_StructC
+#undef cpuMookManChooseAttack_StructA
+#undef cpuMookManChooseAttack_StructB
+#undef cpuMookManChooseAttack_StructC
 
 
 typedef struct func_8038D9E4_Struct { u8 pad[0xA5]; u8 unkA5; } func_8038D9E4_Struct;

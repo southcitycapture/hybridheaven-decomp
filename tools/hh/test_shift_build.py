@@ -100,11 +100,12 @@ class Script(unittest.TestCase):
         out = SB.chain_script(ld)
         self.assertIn("    .file008 __shift_region_file008 :", out)
         self.assertIn("    .file009 file008_VRAM_END :", out)
-        self.assertIn("    .file057 0x80358820 :", out)                      # top of memory: fixed
+        self.assertIn("    .file057 (0x8038F7E0 - __shift_alloc_file057) :", out)    # top of memory: TOP - allocation
+        self.assertIn("__shift_alloc_file057 = MAX(0x36FC0, ALIGN(SIZEOF(.file057) + SIZEOF(.file058), 0x10));", out)
         self.assertIn("    .file058 file057_VRAM_END :", out)
         self.assertIn("__shift_region_file002 = ALIGN(main_VRAM_END, 0x40);", out)
         self.assertIn('__shift_capacity_file058 = ASSERT(file058_VRAM_END <= 0x8038F7E0', out)
-        self.assertIn('__shift_capacity_file009 = ASSERT(file009_VRAM_END <= 0x80358820', out)
+        self.assertIn('__shift_capacity_file009 = ASSERT(file009_VRAM_END <= __shift_low_limit', out)
         # the region chain reproduces the matching addresses
         r2 = (0x800CE990 + 0x3F) & ~0x3F
         self.assertEqual((r2, r2 + 0x25800, r2 + 0x26800, r2 + 0x26800 + 0x12670), (0x800CE9C0, 0x800F41C0, 0x800F51C0, 0x80107830))
@@ -119,6 +120,9 @@ class Script(unittest.TestCase):
         self.assertEqual(SF.encode("lo", 0x35290DC0, 0x80DC0), 0x35290DC0)
         self.assertEqual(SF.encode("ahi", 0x3C080000, 0x8005DBD0), 0x3C088006)    # %hi carries
         self.assertEqual(SF.encode("word", 0, 0x80001234), 0x80001234)
+        self.assertEqual(SF.encode("simm", 0x24044000, 0x4400), 0x24044400)        # li a0, size (addiu)
+        self.assertEqual(SF.encode("uimm", 0x3404C000, 0xC400), 0x3404C400)        # li a0, size (ori)
+        self.assertRaises(ValueError, SF.encode, "simm", 0x24044000, 0x8000)      # no longer fits one addiu
 
     def test_graph_proven(self):
         g = SB.Graph(json.load(open(os.path.join(SB.HH, "tools/hh/overlay_graph.json"))))
@@ -210,14 +214,23 @@ class Built(unittest.TestCase):
     def test_indexed_fixups(self):
         fj = os.path.join(self.d, "fixups.json")
         if not os.path.exists(fj): self.skipTest("no shiftable link")
+        # the reasons name tables by their symbols: an image linked before the last rename or graph change carries the
+        # old names, so it is not evidence either way (the gates run the tests before they relink build/shift)
+        inputs = [os.path.join(SB.HH, p) for p in ("symbol_addrs.txt", "tools/hh/overlay_graph.json", "tools/hh/shift_build.py")]
+        newer = [os.path.relpath(p, SB.HH) for p in inputs if os.path.exists(p) and os.path.getmtime(p) > os.path.getmtime(fj)]
+        if newer: self.skipTest("build/shift/fixups.json is older than %s: stale image, run make SHIFT=1" % ", ".join(newer))
         why = {f["why"] for f in json.load(open(fj))}
         self.assertIn("table (D_801D8C00 index 10) file025->file036", why)       # cutscene k is file026 + k
         self.assertIn("table (D_801760C0 index 164) file008->file054", why)      # a descriptor: room 64's objects
         self.assertIn("table (D_801760C0 index 6) file008->file024", why)        # data, not file009's function
-        self.assertIn("table (D_80175490 index 0) file008->file013", why)        # room 0's script
-        self.assertIn("table (D_80175490 index 101) file008->file023", why)      # into the data-only file023
+        self.assertIn("table (gRoomTable index 0) file008->file013", why)        # room 0's script
+        self.assertIn("table (gRoomTable index 101) file008->file023", why)      # into the data-only file023
         self.assertIn("self pointer (file023 is data)", why)                     # its own table, in the stage slot
         self.assertIn("ram table file023 start", why)
+        self.assertIn("table (D_801760C0 index 38) file008->file100", why)        # {0x9090, 0x80000000, 0, file100 func}
+        for seg, fn in (("file055", "func_801079B0"), ("file056", "func_8021D624"), ("file057", "func_8021B200"),
+                        ("file099", "func_801237AC"), ("file100", "func_801256C4")):
+            self.assertIn("allocation size of %s in %s" % (seg, fn), why)      # the loader's literal, from the link
 
     def test_play_expand(self):
         import shift_play

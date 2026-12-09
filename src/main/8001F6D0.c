@@ -27,10 +27,8 @@ void func_8001F6FC(void) {
 extern s32 D_8008D54C;
 
 s32 func_8001F718(void) {
-    s32 ret;
 
-    ret = 0;
-    return (D_8008D54C & 1) ? 1 : ret;
+    return (D_8008D54C & 1) ? 1 : 0;
 }
 
 
@@ -81,8 +79,12 @@ s32 func_8001F76C(struct func_8001F76C_Struct *arg0) {
 }
 
 
-void func_8001F790(void *arg0) {
-    *(u16 *)((u8 *)arg0 + 0x28) |= 2;
+typedef struct func_8001F790_Arg0 {
+    u8 pad0[0x28];
+    u16 unk28;
+} func_8001F790_Arg0;
+void func_8001F790(func_8001F790_Arg0 *arg0) {
+    arg0->unk28 |= 2;
 }
 
 

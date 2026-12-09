@@ -1,6 +1,5 @@
 #include "context.h"
 
-typedef struct func_801C51A0_StructVec { f32 x, y, z; } func_801C51A0_StructVec;
 typedef struct func_801C51A0_StructPos {
     u8 pad[4];
     f32 x, y, z;
@@ -23,8 +22,8 @@ typedef struct func_801C51A0_StructArg {
     u8 padA2[2];
     func_801C51A0_StructRet *(*unkA4)();
     u8 padA8[4];
-    func_801C51A0_StructVec *(*unkAC)();
-    func_801C51A0_StructVec *(*unkB0)();
+    Vec3f *(*unkAC)();
+    Vec3f *(*unkB0)();
 } func_801C51A0_StructArg;
 typedef struct func_801C51A0_StructObj {
     u8 pad[0x30];
@@ -43,11 +42,11 @@ void func_801C51A0(func_801C51A0_StructArg *arg0, func_801C51A0_StructObj **arg1
     func_801C51A0_StructOut *out;
     s32 index;
     func_801C51A0_StructRet *(*fn0)();
-    func_801C51A0_StructVec *(*fn1)();
-    func_801C51A0_StructVec *(*fn2)();
+    Vec3f *(*fn1)();
+    Vec3f *(*fn2)();
     func_801C51A0_StructRet *ret;
-    func_801C51A0_StructVec pos1;
-    func_801C51A0_StructVec pos2;
+    Vec3f pos1;
+    Vec3f pos2;
 
     index = arg0->index;
     base = (s32 *)(D_801DF7A0 + index * 0x348);

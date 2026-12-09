@@ -26,7 +26,7 @@ struct func_801FAAA4_Struct;
 void func_801FAAA4(struct func_801FAAA4_Struct *arg0, s32 arg1);
 
 void func_801FA8A0(struct func_801FA8A0_Obj *arg0, struct func_801FA8A0_Outer **arg1) {
-    struct func_801FA6FC_Local sp28;
+    struct obj120Init_Local sp28;
 
     sp28 = D_80164F40;
     if (func_80126B14(arg0, func_80126EAC,arg0->unk72, 0x227) != 0) {

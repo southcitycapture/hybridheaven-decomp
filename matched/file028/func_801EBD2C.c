@@ -6,11 +6,9 @@ extern s32 D_80206298;
 s32 func_801EBD2C(s32 arg0, s32 arg1)
 {
   func_801E3D90_StructB **p;
-  unsigned short new_var;
   if (func_801C0B8C(0x53EC60) != 0)
   {
-    new_var = 0x24;
-    p = func_801DAAF0 + new_var;
+    p = (func_801E3D90_StructB **)&D_801DAB14;
     (*p)->unk8->unk24->unk2C->unk4 = 0.0f;
     (*p)->unk8->unk24->unk2C->unk8 = 21.0f;
     (*p)->unk8->unk24->unk2C->unkC = 17.0f;

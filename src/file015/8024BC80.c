@@ -74,10 +74,10 @@ extern void func_8024CA84();
 extern void func_8024CBB0();
 extern void func_8024D19C();
 
-#define func_8024BDE8 func_8024BDE8__func_8024BC80
-#define func_8024C2F4 func_8024C2F4__func_8024BC80
+#define func_8024BDE8 func_8024BDE8__obj066Init
+#define func_8024C2F4 func_8024C2F4__obj066Init
 
-typedef struct func_8024BC80_StructB {
+typedef struct obj066Init_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -90,30 +90,30 @@ typedef struct func_8024BC80_StructB {
     f32 unk20;
     u8 pad24[0xC];
     void *unk30;
-} func_8024BC80_StructB;
+} obj066Init_StructB;
 
-typedef struct func_8024BC80_StructA {
+typedef struct obj066Init_StructA {
     u8 pad[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    func_8024BC80_StructB *unk30;
-} func_8024BC80_StructA;
+    obj066Init_StructB *unk30;
+} obj066Init_StructA;
 
-typedef struct func_8024BC80_Arg0 {
+typedef struct obj066Init_Arg0 {
     u8 pad[0x3C];
     s16 unk3C;
-} func_8024BC80_Arg0;
+} obj066Init_Arg0;
 
 void func_8024C2F4(s32 arg0, s32 arg1);
 void func_8024BDE8(void *arg0, void **arg1);
-typedef struct func_8024BC80_Struct4 {
+typedef struct obj066Init_Struct4 {
     s32 w[4];
-} func_8024BC80_Struct4;
-extern func_8024BC80_Struct4 D_80164F40;
+} obj066Init_Struct4;
+extern obj066Init_Struct4 D_80164F40;
 
-void func_8024BC80(func_8024BC80_Arg0 *arg0, func_8024BC80_StructA **arg1) {
-    func_8024BC80_Struct4 sp;
-    func_8024BC80_StructB *tb;
+void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
+    obj066Init_Struct4 sp;
+    obj066Init_StructB *tb;
     f32 t;
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
@@ -539,7 +539,7 @@ const u8 D_802594C4[0x74] =
 #define D_802541C4 D_802541C4__func_8024C3D8
 #define func_80005FAC func_80005FAC__func_8024C3D8
 #define func_801511C4 func_801511C4__func_8024C3D8
-#define func_8024BC80_Struct4 func_8024BC80_Struct4__func_8024C3D8
+#define obj066Init_Struct4 obj066Init_Struct4__func_8024C3D8
 #define func_8024C5B4 func_8024C5B4__func_8024C3D8
 #define func_8024C5B4_Struct func_8024C5B4_Struct__func_8024C3D8
 struct func_8024C5B4_Struct {
@@ -552,9 +552,9 @@ struct func_8024C5B4_Struct {
     f32 unk1FC;
 };
 extern struct func_8024C5B4_Struct D_801BBBF0;
-typedef struct func_8024BC80_Struct4 {
+typedef struct obj066Init_Struct4 {
     s32 w[4];
-} func_8024BC80_Struct4;
+} obj066Init_Struct4;
 
 typedef struct func_8024C3D8_StructC {
     u16 unk0;
@@ -592,7 +592,7 @@ typedef struct func_8024C3D8_StructD {
 } func_8024C3D8_StructD;
 extern func_8024C3D8_StructG D_80171CF0;
 extern u8 D_80253980[];
-extern func_8024BC80_Struct4 D_802541C4;
+extern obj066Init_Struct4 D_802541C4;
 extern f32 D_80259728__load;
 extern f32 D_8025972C__load;
 extern f32 D_80259730__load;
@@ -605,7 +605,7 @@ void func_8024C5B4(s32 arg0, s32 arg1);
 extern func_8024C3D8_StructR *func_80005FAC(s32, void *, void *);
 
 void func_8024C3D8(u8 *arg0, void **arg1) {
-    func_8024BC80_Struct4 sp20;
+    obj066Init_Struct4 sp20;
     func_8024C3D8_StructR *r;
     func_8024C3D8_StructC *c;
 
@@ -647,7 +647,7 @@ void func_8024C3D8(u8 *arg0, void **arg1) {
 #undef D_802541C4
 #undef func_80005FAC
 #undef func_801511C4
-#undef func_8024BC80_Struct4
+#undef obj066Init_Struct4
 #undef func_8024C5B4
 #undef func_8024C5B4_Struct
 

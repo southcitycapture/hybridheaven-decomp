@@ -42,7 +42,7 @@ typedef struct func_80249DD0_Arg {
 void func_80249F30(void *arg0, s32 arg1);
 void func_80249DD0(arg0, arg1)
 func_80249DD0_Arg *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {

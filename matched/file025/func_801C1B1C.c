@@ -12,7 +12,7 @@ s32 func_801C1B1C(void)
   s32 *var_s3;
   s32 var_s2;
   var_s2 = 1;
- do { if (D_801D8DC0 == 0) { return 0; } var_s0 = D_801DED70; var_s3 = D_801DEF70; } while (0);
+ if (D_801D8DC0 == 0) { return 0; } var_s0 = D_801DED70; var_s3 = D_801DEF70;
   do
   {
     if (var_s0[0] != (-1))

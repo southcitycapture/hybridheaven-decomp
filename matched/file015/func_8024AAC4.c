@@ -41,7 +41,7 @@ extern f32 D_802592FC, D_80259300, D_80259304, D_80259308, D_8025930C;
 
 void func_8024AAC4(arg0, arg1)
 func_80249DD0_Arg *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {

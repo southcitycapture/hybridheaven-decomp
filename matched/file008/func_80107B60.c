@@ -33,8 +33,8 @@ extern const u8 D_801857C0[];
 extern const u8 D_801857F0[];
 extern const u8 D_801857F4[];
 extern const u8 D_801857F8[];
-extern s32 func_80002BE0(s32);
-extern void func_800035C4(s32, void *);
+extern s32 contPakProbe(s32);
+extern void contPakReadDirectory(s32, void *);
 extern void func_80017990(void *);
 extern void func_8001A804(u8, u8 *, ...);
 extern s32 func_8001B204(u8, s16, s16, void *, ...);
@@ -79,17 +79,17 @@ void func_80107B60(void *arg0, s32 arg1)
             U(D_801BBAC6) &= 15;
         }
         if (!(U(D_801BBAC8) & 15)) {
-            i = func_80002BE0(0);
+            i = contPakProbe(0);
             if (i) {
-                if (i == 2) func_80002BE0(0);
+                if (i == 2) contPakProbe(0);
                 U(D_801BBAC4) = 1;
                 U(D_801BBAC5) = 1;
             }
         }
         if (U(D_801BBAC5)) {
-            if (func_80002BE0(0) == 2) func_80002BE0(0);
+            if (contPakProbe(0) == 2) contPakProbe(0);
             U(D_801BBAC5) = 0;
-            func_800035C4(0, D_801BB610);
+            contPakReadDirectory(0, D_801BB610);
         }
         if (U(D_801BBAC4)) {
             U(D_801BBAC4) = 0;

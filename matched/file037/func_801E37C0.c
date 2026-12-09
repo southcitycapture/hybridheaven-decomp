@@ -2,7 +2,7 @@
 
 extern void *D_8038D8D0;
 extern f64 func_80034C24();
-extern s32 func_801C0DE4(s32 arg0, s32 arg1, s32 arg2);
+extern s32 func_801C0DE4(s32 arg0, s32 arg1, f32 arg2);
 extern void func_801C0EB0(s32 arg0, s32 arg1);
 extern u64 func_801C0F18(s32 arg0, s32 arg1);
 struct func_801E37C0_Struct3 {
@@ -20,7 +20,7 @@ struct func_801E37C0_Struct1 {
 s32 func_801E37C0(s32 arg0, s32 arg1) {
     u64 temp_ret;
 
-    if (func_801C0DE4(3, 1, 0x40F00000) != 0) {
+    if (func_801C0DE4(3, 1, 7.5f) != 0) {
         func_801C0EB0(3, 1);
         return 4;
     }

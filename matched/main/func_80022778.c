@@ -1,7 +1,7 @@
 #include "common.h"
 extern void (*D_80047E0C[])(void);
 #include "common.h"
-extern void func_80022C8C(u8, u8 *);
+extern void sndAddSlot(u8, u8 *);
 extern u8 D_801B6600[];
 extern u32 D_801B5520;
 extern s32 D_800CBB48;
@@ -15,7 +15,7 @@ void func_80022778(u8 arg0)
     if ((v >= 0x10) && (v < 0x100) && (arg0 == ((u8 *) p)[0xD5]))
     {
       D_800CBB48 = v;
-      func_80022C8C(arg0, D_801B6600);
+      sndAddSlot(arg0, D_801B6600);
       return;
     }
     p += 0x36;

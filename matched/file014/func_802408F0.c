@@ -43,7 +43,7 @@ extern void func_8012636C(void *, s32);
 extern void func_80126EAC(void *, s32);
 extern s32 func_80126CC0(void *, void *);
 extern void func_8001F74C();
-extern void func_80240A68();
+extern void obj025Main();
 extern u8 D_80164F40[];
 extern u8 D_801BBBF0[];
 extern s32 func_8000522C();
@@ -72,6 +72,6 @@ void func_802408F0(func_802408F0_StructA *arg0, func_802408F0_StructD **arg1) {
         temp = D_80171CEC[arg0->unk36];
         arg0->unk74 = func_8000522C(*temp->unk0, temp->unk4[((u32) arg0->unk38->unk10 >> 8) & 0xFF], D_801BBBF0);
         arg0->unk2C = 0xC00;
-        func_800058DC(arg0, &func_80240A68);
+        func_800058DC(arg0, &obj025Main);
     }
 }

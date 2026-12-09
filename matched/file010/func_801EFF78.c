@@ -38,7 +38,6 @@ typedef struct func_801EFF78_StructObj {
  u8 pad[0x2C]; s32 unk2C, unk30; u8 pad2[0x40-0x34]; f32 unk40, unk44, unk48;
  u8 pad3[0x5C-0x4C]; func_801EFF78_StructData *unk5C;
 } func_801EFF78_StructObj;
-typedef struct func_801EFF78_StructVec { f32 x,y,z; } func_801EFF78_StructVec;
 extern s16 D_80216BF8;
 extern u8 D_8021AFC9;
 extern func_801EFD14_Table D_80216C14;
@@ -52,7 +51,7 @@ extern void func_80020718(s32);
 extern s32 B_80011140(s32, void *, func_801EFD14_Table, s32);
 extern void D_80011198(void *, void *);
 extern s32 func_801F152C();
-extern void func_801DC9C4(func_801EFF78_StructVec, s32, f32);
+extern void func_801DC9C4(Vec3f, s32, f32);
 #define G (*(func_801EFF78_StructGlobal *)&D_801BBBF0)
 void func_801EFF78(func_801EFF78_StructObj *arg0, s32 arg1) {
     func_801EFF78_StructData *data;
@@ -60,7 +59,7 @@ void func_801EFF78(func_801EFF78_StructObj *arg0, s32 arg1) {
     s32 pad;
     func_801EFF78_StructInput *input;
     f32 x, y;
-    func_801EFF78_StructVec pos;
+    Vec3f pos;
     func_801EFF78_StructPos *p;
     data=arg0->unk5C;
     anim=&data->anim;

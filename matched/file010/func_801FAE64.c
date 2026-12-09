@@ -1,11 +1,11 @@
 #include "common.h"
-struct func_801FA6FC_Local {
+struct obj120Init_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_801FA6FC_Local D_80164F40;
+extern struct obj120Init_Local D_80164F40;
 extern u8 D_801BBBF0[];
 extern u8 D_80216F30[];
 extern s32 D_802170C0;

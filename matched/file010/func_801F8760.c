@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
-extern void func_80147734(f32 *, f32 *, f32 *);
+extern void plVecAdd(f32 *, f32 *, f32 *);
 extern u8 D_80218A0C[];
 extern u8 func_801F8900[];
 
@@ -26,7 +26,7 @@ void func_801F8760(func_801F8760_Struct *arg0, s32 arg1) {
         func_80130AA0(0, 0xFFBC, 0, &sp74, &sp78, &sp7C);
         func_801F4208((void *)arg0, (func_801F4208_Out *)&sp68);
         sp6C = D_801BBCD0->unk2C->unk8;
-        func_80147734(&sp74, &sp68, &sp74);
+        plVecAdd(&sp74, &sp68, &sp74);
         sp78 = sp78 + 6.0f;
         func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x7B2, arg0, 0, 1, 3.0f, sp74, sp78, sp7C, 3.0f, sp68, sp6C - 2.0f, sp70, 0.0f, 50.0f, -1, -1);
         { extern void func_801479A8(); func_801479A8(arg0); }

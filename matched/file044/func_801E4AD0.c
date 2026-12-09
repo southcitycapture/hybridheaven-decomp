@@ -17,6 +17,6 @@ s32 func_801E4AD0(s32 arg0, s32 arg1) {
     temp_v0 = func_801C1134(3, 4);
     var_ft1 = (f32) temp_v0;
     temp_ft4 = var_ft1 / 10.0f;
-    *(f32 *) (*(u8 **) (*(u8 **) ((u8 *) D_8038D8D0 + 0x10) + 0x30) + 0xC) = 17.0f * temp_ft4;
+    *(f32 *) (*(u8 **) (D_8038D8D0->unk10 + 0x30) + 0xC) = 17.0f * temp_ft4;
     return 6;
 }

@@ -14,7 +14,7 @@ extern s32 func_80005E44(s32, void *);
 extern s32 func_80006214(void *);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
-extern void func_8012CF8C(void *, u8 *, s32, s32);
+extern void func_8012CF8C(void *, s32 *, s32, s32);
 struct func_801CA510_Node {
     u8 pad0[0x10];
     u16 unk10;

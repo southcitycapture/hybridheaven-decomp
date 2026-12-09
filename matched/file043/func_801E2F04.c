@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern struct func_801E4428_StructTop *D_801DAB14;
-extern void D_8038BD88(f32, f32, s32);
+extern void D_8038BD88(f32, f32, f32);
 extern void D_8038C158();
 extern void *func_801BF6B0(s32);
 extern s32 func_801C1B1C();
@@ -25,7 +25,7 @@ struct func_801E2F04_StructC {
     u8 pad0[0xC];
     s32 unkC;
 };
-extern void func_8038BD50(f32, f32, s32);
+extern void func_8038BD50(f32, f32, f32);
 extern void func_8038BE98(f32);
 s32 func_801E2F04(s32 arg0, s32 arg1) {
     struct func_801E2F04_StructE *e;
@@ -37,8 +37,8 @@ s32 func_801E2F04(s32 arg0, s32 arg1) {
     e->unk8 = e->unk8 + 1.0f;
     ((struct func_801E2F04_StructA *) D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0xC71;
     func_8038BE98(16.3999996f);
-    func_8038BD50((-75.9000015f), 14.3000002f, 0x42C93333);
-    D_8038BD88((-87.8000031f), 17.0f, 0x42EDCCCD);
+    func_8038BD50((-75.9000015f), 14.3000002f, 100.6f);
+    D_8038BD88((-87.8000031f), 17.0f, 118.9f);
     D_8038C158();
     return 0x30;
 }

@@ -10,7 +10,7 @@ struct func_8024F818_Struct {
 extern func_8024EF6C_Vec D_80254B00;
 extern void func_8024F8C0();
 
-void func_8024F818(struct func_8024F818_Struct *arg0, volatile s32 arg1)
+void func_8024F818(struct func_8024F818_Struct *arg0, s32 arg1)
 {
   s32 new_var;
   new_var = arg0->unk5C;

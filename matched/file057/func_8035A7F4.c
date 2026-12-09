@@ -5,11 +5,6 @@ typedef struct func_8035A7F4_Struct {
     s32 unk5C;
 } func_8035A7F4_Struct;
 
-typedef struct func_8035A7F4_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_8035A7F4_Vec;
 
 extern s32 D_8035A3D8();
 extern s32 D_8013A334(void *, s32, s32, u16);
@@ -18,9 +13,9 @@ extern void *func_8035A5B0();
 void func_8035A7F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 sp4C;
     u8 *sp48;
-    func_8035A7F4_Vec sp3C;
-    func_8035A7F4_Vec sp30;
-    func_8035A7F4_Vec sp24;
+    Vec3f sp3C;
+    Vec3f sp30;
+    Vec3f sp24;
 
     sp4C = ((func_8035A7F4_Struct *)arg0)->unk5C;
     if ((func_8035A7F4_Struct *)arg0 == *(func_8035A7F4_Struct **)&D_801BBCCC) {

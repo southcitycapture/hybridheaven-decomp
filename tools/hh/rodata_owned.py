@@ -12,8 +12,10 @@ import tempfile
 import difflib
 
 import kept_blocks
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 
-POOL = re.compile(r'^/\* hh-owned-pool (func_[0-9A-F]{8}) ([0-9A-F]+) ([0-9A-F]+) \*/$', re.M)
+POOL = re.compile((r'^/\* hh-owned-pool (' + FUNC + r') ([0-9A-F]+) ([0-9A-F]+) \*/$'), re.M)
 PRAGMA = re.compile(r'^#pragma GLOBAL_ASM\("([^"]+)"\)', re.M)
 
 
@@ -150,7 +152,7 @@ def place_frozen(S, seg, cfile, text, name, log=None, owners=None):
                 owners is not None and (had_plan or re.search(r'GLOBAL_ASM\("[^\n]*_ro_named_', text))):
             return _why(log, 'no compiler pool entry pairs with an original readonly item')
         # Keep track of earlier placements when adding another C function.
-        picked = set(re.findall(r'^/\* hh-placed-function (func_[0-9A-F]{8}) \*/$', text, re.M))
+        picked = set(re.findall((r'^/\* hh-placed-function (' + FUNC + r') \*/$'), text, re.M))
         picked.add(name)
         functions = {n: addrfix.target_refs(p, v) for n, p, _, _, v in S.entries(seg, cfile) if n in picked}
         chunks = []
@@ -193,7 +195,7 @@ def place_frozen(S, seg, cfile, text, name, log=None, owners=None):
                     kept_blocks.rebuild(S, seg, cfile, path, recipe)
                     out.append('#pragma GLOBAL_ASM("%s")' % path)
                 cursor = max(cursor, hi)
-            functions = re.findall(r'^glabel (func_[0-9A-F]{8})$', block, re.M)
+            functions = re.findall((r'^glabel (' + FUNC + r')$'), block, re.M)
             if functions:
                 recipe = dict(functions=functions, rodata=[])
                 key = hashlib.sha1(json.dumps(recipe, sort_keys=True).encode()).hexdigest()[:16]
@@ -475,7 +477,7 @@ def _donate(S, seg, cfile, lines, i, cursor, end, start):
     size = min(capacity, end - cursor)
     if not size:
         return cursor
-    recipe = dict(functions=re.findall(r'^glabel (func_[0-9A-F]{8})', block, re.M), rodata=[],
+    recipe = dict(functions=re.findall((r'^glabel (' + FUNC + r')'), block, re.M), rodata=[],
                   rodata_bytes=[cursor, start + cursor - int(cfile, 16), size])
     key = hashlib.sha1(json.dumps(recipe, sort_keys=True).encode()).hexdigest()[:16]
     out = 'asm/nonmatchings/%s/%s/_mrg_keep_tail_%s.s' % (seg, cfile, key)
@@ -548,7 +550,7 @@ def repartition(S, seg, cfile, text, log=None):
         block = S._rd(path)
         if not S._ro_items(block):
             return match[0]
-        functions = re.findall(r'^glabel (func_[0-9A-F]{8})', block, re.M)
+        functions = re.findall((r'^glabel (' + FUNC + r')'), block, re.M)
         if not functions:
             return ''
         recipe = dict(functions=functions, rodata=[])

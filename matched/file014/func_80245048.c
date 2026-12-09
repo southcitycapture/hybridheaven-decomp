@@ -26,13 +26,13 @@ void func_80245048(struct func_80245048_StructObj *arg0, s32 arg1)
       arg0->unkA2++;
       if ((arg0->unk38->unk10 >> 24) != 3)
       {
-        if (func_8012A564(arg0, 0x43340000) != 0)
+        if (func_8012A564(arg0, 180.0f) != 0)
         {
           return;
         }
       }
       else
-        if (func_8012A564(arg0, 0x42C80000) != 0)
+        if (func_8012A564(arg0, 100.0f) != 0)
       {
         return;
       }

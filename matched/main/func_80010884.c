@@ -1,12 +1,7 @@
 #include "common.h"
-typedef struct func_80010884_Vec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_80010884_Vec;
-extern func_80010884_Vec D_800631B0[4];
-void func_8000DDB0(u32 a0, void *a1, s32 a2);
-s64 func_8000E58C(s32 arg0);
+extern Vec3f D_800631B0[4];
+void dmaReadRomBusy(u32 a0, void *a1, s32 a2);
+s64 motionRomBase(s32 arg0);
 typedef struct func_8000E748_Struct {
     s32 unk0;
     u16 unk4;
@@ -48,8 +43,8 @@ typedef struct func_80010884_Arg1 {
     f32 unk4C;
 } func_80010884_Arg1;
 
-extern func_80010884_Vec D_800631BC;
-extern func_80010884_Vec D_800631D4;
+extern Vec3f D_800631BC;
+extern Vec3f D_800631D4;
 extern u32 D_800631E4;
 
 void func_80010884(func_80010884_Obj **arg0, func_80010884_Arg1 *arg1, func_80010884_Key arg2, u16 arg5) {
@@ -79,10 +74,10 @@ void func_80010884(func_80010884_Obj **arg0, func_80010884_Arg1 *arg1, func_8001
             t = 1.0f;
         }
     }
-    off = func_8000E58C(arg2.unk0);
+    off = motionRomBase(arg2.unk0);
     func_8000E748((func_8000E748_Struct *)&arg2, &time[0], &unk60[1], &a[0], &b[0]);
     addr = off + ((s64)(((u16)time[0] * 0x18) + D_800631E4) & 0xFFFFFF);
-    func_8000DDB0(addr, D_800631B0, 0x18);
+    dmaReadRomBusy(addr, D_800631B0, 0x18);
     key = &arg1->unk1C;
     D_800631B0[2] = D_800631B0[0];
     D_800631B0[3] = D_800631B0[1];
@@ -90,10 +85,10 @@ void func_80010884(func_80010884_Obj **arg0, func_80010884_Arg1 *arg1, func_8001
         D_800631B0[2].x *= -1.0f;
         D_800631B0[3].x *= -1.0f;
     }
-    off = func_8000E58C(key->unk0);
+    off = motionRomBase(key->unk0);
     func_8000E748((func_8000E748_Struct *)key, &time[1], &unk60[2], &a[1], &b[1]);
     addr = off + ((s64)(((u16)time[1] * 0x18) + D_800631E4) & 0xFFFFFF);
-    func_8000DDB0(addr, D_800631B0, 0x18);
+    dmaReadRomBusy(addr, D_800631B0, 0x18);
     if (flags[1] & 0x10) {
         D_800631B0[0].x *= -1.0f;
         D_800631B0[1].x *= -1.0f;

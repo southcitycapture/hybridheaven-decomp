@@ -1,11 +1,10 @@
 #include "context.h"
 
-struct func_801C787C_StructV { f32 x, y, z; };
 struct func_801C787C_StructG {
     u8 pad[0xEC4];
     s32 unkEC4;
     u8 padEC8[0xED8 - 0xEC8];
-    struct func_801C787C_StructV v[2];
+    Vec3f v[2];
     u8 padEF0[0xEF6 - 0xEF0];
     u8 unkEF6;
 };
@@ -25,7 +24,7 @@ extern f64 D_801E2ED8;
 #define G ((struct func_801C787C_StructG *)&D_801BBBF0)
 
 void func_801C787C(struct func_801C787C_StructA *arg0) {
-    struct func_801C787C_StructV sp60[2];
+    Vec3f sp60[2];
     f32 sp58[2];
     u8 i;
     u16 sp54;

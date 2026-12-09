@@ -4,7 +4,7 @@ extern s32 D_801E83BC;
 extern f64 func_80034C24();
 extern s32 func_801C0B8C(u64 time);
 extern void func_801C0D04(s32, s32);
-extern s32 func_801C0DE4(s32 a0, s32 a1, u32 a2);
+extern s32 func_801C0DE4(s32, s32, f32);
 extern void func_801C0EB0(s32 a0, s32 a1);
 extern u64 func_801C0F18(s32 a0, s32 a1);
 extern s32 func_801CC470(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4);
@@ -89,7 +89,7 @@ s32 func_801E6AAC(s32 arg0, s32 arg1) {
         }
         break;
     case 1:
-        if (func_801C0DE4(4, 0, 0x40800000) != 0) {
+        if (func_801C0DE4(4, 0, 4.0f) != 0) {
             func_801C0EB0(4, 0);
             func_801C0D04(4, 0);
             D_801E83BC = 2;
@@ -100,7 +100,7 @@ s32 func_801E6AAC(s32 arg0, s32 arg1) {
             ((f32) (func_80034C24(temp_ret) / 1000000.0) / scale) * 122.0f;
         break;
     case 2:
-        if (func_801C0DE4(4, 0, 0x40800000) != 0) {
+        if (func_801C0DE4(4, 0, 4.0f) != 0) {
             func_801C0EB0(4, 0);
             return 0x28;
         }

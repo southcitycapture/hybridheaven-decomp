@@ -17,7 +17,7 @@ extern func_801FCAE0_Struct1 *D_801BBCD8;
 f32 func_8001EAD0(s16);
 s16 func_8001EF38(f32, f32);
 extern void (*D_80217120[])(void);
-void func_8002096C(u16, s32, s16);
+void sndSetParam(u16, s32, s16);
 
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
@@ -37,7 +37,7 @@ void func_801FC558(s32 arg0) {
     dx = targetX - D_801BBCD8->unk2C->unk30;
     dz = targetZ - D_801BBCD8->unk2C->unk38;
     dist = func_8002FC20(dx * dx + dz * dz);
-    func_8002096C(0x1F9, 1, (s16)(s32)(((func_8001EAD0((s16)angle) * dist) / 268.0f) * -64.0f));
+    sndSetParam(0x1F9, 1, (s16)(s32)(((func_8001EAD0((s16)angle) * dist) / 268.0f) * -64.0f));
     facing = (s16)(func_8001EF38(D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38) + 0x270) & 0x1FFF;
-    func_8002096C(0x1F9, 2, (s16)(s32)(func_8001EB64((s16)facing) * 127.0f));
+    sndSetParam(0x1F9, 2, (s16)(s32)(func_8001EB64((s16)facing) * 127.0f));
 }

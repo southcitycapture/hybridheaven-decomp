@@ -1,9 +1,9 @@
 #include "common.h"
-extern s32 D_80037780[];
+extern s32 gRumbleReady[];
 
-extern u8 D_8005CE20[];
-extern u8 D_8005CE70[];
-extern s32 func_80027D04();
+extern u8 gSiMesgQueue[];
+extern u8 gContPakPfs[];
+extern s32 osMotorInit();
 
 s32 func_80002A94(arg0)
 u8 arg0;
@@ -13,11 +13,11 @@ u8 arg0;
     u8 *entry;
 
     idx = arg0 & 0xFF;
-    entry = &D_8005CE70[idx * 0x68]; arg0 = idx; ret = func_80027D04(D_8005CE20, entry, idx);
+    entry = &gContPakPfs[idx * 0x68]; arg0 = idx; ret = osMotorInit(gSiMesgQueue, entry, idx);
     switch (ret) {
     case 0:
         ret = 0;
-        D_80037780[arg0] = 1;
+        gRumbleReady[arg0] = 1;
         break;
     case 1:
         ret = 1;

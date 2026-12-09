@@ -1,23 +1,18 @@
 #include "context.h"
 void func_801DB74C(f32 arg0, f32 *arg1, f32 *arg2);
-typedef struct func_801DB868_StructVec {
-    f32 x;
-    f32 y;
-    f32 z;
-} func_801DB868_StructVec;
 typedef struct func_801DB868_StructObj {
     u8 pad[0xC];
     u16 unkC;
     u8 pad2[0x74 - 0xE];
     u8 unk74;
     u8 pad3[0xB0 - 0x75];
-    func_801DB868_StructVec unkB0;
-    func_801DB868_StructVec unkBC;
-    func_801DB868_StructVec unkC8;
-    func_801DB868_StructVec unkD4;
+    Vec3f unkB0;
+    Vec3f unkBC;
+    Vec3f unkC8;
+    Vec3f unkD4;
 } func_801DB868_StructObj;
 
-void func_801DB788(func_801DB868_StructVec arg0, func_801DB868_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4)
+void func_801DB788(Vec3f arg0, func_801DB868_StructObj *arg1, f32 arg2, f32 arg3, s32 arg4)
 {
   f32 sp2C;
   f32 sp28;

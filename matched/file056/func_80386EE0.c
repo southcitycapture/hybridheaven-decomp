@@ -32,7 +32,7 @@ void func_80386EE0(struct func_80386420_StructArg0 *arg0, struct func_80386EE0_S
   temp_v0 = (*arg1)->unk30;
   temp_v0->unk18 = (f32) (((f64) temp_v0->unk18) + 0.001);
   temp_v0 = (*arg1)->unk30;
-  *((s16 *) (((u8 *) temp_v0) + 0x12)) = (s16) (((short) ((*((s16 *) (((u8 *) temp_v0) + 0x12))) + 0x555)) & 0x1FFF);
+  temp_v0->unk12 = (s16) (((short) ((temp_v0->unk12) + 0x555)) & 0x1FFF);
   if (((s32) temp_a2) < 4)
   {
     temp_v0 = (*arg1)->unk30;

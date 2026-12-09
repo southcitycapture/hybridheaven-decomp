@@ -5,6 +5,8 @@ recreate these mixed blocks even when the neighbour is later split or another re
 """
 import hashlib, json, os, re
 from pathlib import Path
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 
 BYTE_RANGE = re.compile(r'^# hh-rodata-range ([0-9A-F]+) ([0-9A-F]+) ([0-9A-F]+)$', re.M)
 
@@ -82,7 +84,7 @@ def annotate(S, seg, cfile, text):
         for section, _, lines in ([] if raw else S._ro_items(block)):
             label = re.search(r'dlabel (\w+)', '\n'.join(lines)).group(1)
             ro.append([section, items[label][0], label])
-        recipe = dict(functions=re.findall(r'^glabel (func_[0-9A-F]{8})', block, re.M), rodata=ro)
+        recipe = dict(functions=re.findall((r'^glabel (' + FUNC + r')'), block, re.M), rodata=ro)
         if raw:
             address, offset, size = (int(x, 16) for x in raw.groups())
             # Merging two donors can append more readonly words than the first

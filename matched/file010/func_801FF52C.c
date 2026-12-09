@@ -2,9 +2,14 @@
 
 s32 func_80126A0C(void *arg0, u16 arg1, s32 arg2);
 
-void func_801FF52C(void *arg0, s32 arg1) {
+typedef struct func_801FF52C_Arg0 {
+    u8 pad0[0xA8];
+    u16 unkA8;
+} func_801FF52C_Arg0;
+
+void func_801FF52C(func_801FF52C_Arg0 *arg0, s32 arg1) {
     if (func_80126A0C(arg0, D_8021774C[((u8 *) arg0)[0x9F]], 0) != 0) {
-        *(u16 *) ((u8 *) arg0 + 0xA8) = *(u16 *) ((u8 *) arg0 + 0xA8) & 0xFFFB;
+        arg0->unkA8 = arg0->unkA8 & 0xFFFB;
         func_800058DC(arg0, &func_801FF588);
     }
 }

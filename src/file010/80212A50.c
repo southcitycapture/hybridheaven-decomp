@@ -541,7 +541,7 @@ void func_80213430(func_80213430_StructArg *arg0, func_80213430_StructOuter **ar
 #define D_801BBF44 D_801BBF44__func_80213594
 #define D_801BBF54 D_801BBF54__func_80213594
 #define func_80020718 func_80020718__func_80213594
-#define func_8002096C func_8002096C__func_80213594
+#define sndSetParam sndSetParam__func_80213594
 #define func_8012C6B4 func_8012C6B4__func_80213594
 #define func_8012FF58 func_8012FF58__func_80213594
 #define func_80130038 func_80130038__func_80213594
@@ -661,7 +661,7 @@ typedef struct {
 } func_80213594_StructPlayer;
 extern f32 func_80130038(f32, f32, f32);
 extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
-extern void func_8002096C(s32, s32, s16);
+extern void sndSetParam(s32, s32, s16);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);
 extern f32 D_801BBF44[];
@@ -1013,7 +1013,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
     if (fs0 > 768.0f) {
         fs0 = 768.0f;
     }
-    func_8002096C(0x581, 0, (s16) (s32) fs0);
+    sndSetParam(0x581, 0, (s16) (s32) fs0);
     arg1->unk0->unk30->unk4 = arg0->unk94;
     arg1->unk0->unk30->unk8 = arg0->unk98;
     arg1->unk0->unk30->unkC = arg0->unk9C;
@@ -1027,7 +1027,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
 #undef D_801BBF44
 #undef D_801BBF54
 #undef func_80020718
-#undef func_8002096C
+#undef sndSetParam
 #undef func_8012C6B4
 #undef func_8012FF58
 #undef func_80130038
@@ -1131,27 +1131,23 @@ s32 func_80214D20(struct func_80214D20_StructA0 *arg0, struct func_80214D20_Stru
     s32 sp90;
     struct func_80214D20_StructPalette color;
     struct func_80214D20_StructRandom random;
-    f32 fs2;
     s32 i;
     s32 r;
     s32 m;
-    s32 lim;
     s16 j;
 
     sp90 = arg0->unk3C++;
     i = 0;
     arg0->unk44 = (f32)((f64)arg0->unk44 * (0.8));
     if ((f64)arg0->unk44 < (0.1)) {
-        fs2 = (0.2f);
-        lim = 0x2000;
         do {
             j = i;
-            r = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, (f32)((f64)func_8001EAD0(j) * 4.0), fs2, (f32)((f64)func_8001EB64(j) * 4.0), 0, 0, 0, 0x1D, 0, 0);
+            r = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, (f32)((f64)func_8001EAD0(j) * 4.0), 0.2f, (f32)((f64)func_8001EB64(j) * 4.0), 0, 0, 0, 0x1D, 0, 0);
             if (r != 0) {
                 func_801FD260(r, arg0);
             }
             i += 0x400;
-        } while (i != lim);
+        } while (i != 0x2000);
         return 0;
     }
     white = 0xFF;

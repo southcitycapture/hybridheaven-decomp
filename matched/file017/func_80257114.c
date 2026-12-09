@@ -92,24 +92,20 @@ struct func_80257418_Struct0 {
 };
 void func_80257418(s32 arg0, struct func_80257418_Struct0 **arg1);
 void func_80257114(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
-#define p ((func_80256CB0_StructI *)arg1->unk0->unk30)
     u32 t = arg0->unk92++;
-#define a ((s16)(((s32)t * 30) % 8192))
-    p->unk4A = (u32)(func_8001EAD0(a) * 127.0f + 128.0f);
-    p->unk4D = (u32)(func_8001EAD0(a) * 127.0f + 128.0f);
-    p->unk12 = (s16)(arg0->unk92 * 2.0 + p->unk12) & 0x1FFF;
-    p->unk18 += 0.00005;
-    p->unk20 += 0.00005;
-    if (p->unk4B >= 0x11) {
-        p->unk4B--;
+    ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk4A = (u32)(func_8001EAD0(((s16)(((s32)t * 30) % 8192))) * 127.0f + 128.0f);
+    ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk4D = (u32)(func_8001EAD0(((s16)(((s32)t * 30) % 8192))) * 127.0f + 128.0f);
+    ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk12 = (s16)(arg0->unk92 * 2.0 + ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk12) & 0x1FFF;
+    ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk18 += 0.00005;
+    ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk20 += 0.00005;
+    if (((func_80256CB0_StructI *)arg1->unk0->unk30)->unk4B >= 0x11) {
+        ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk4B--;
     }
     if (func_80133A24(0x13C) != 0) {
-        p->unk4 = G->unkE0->unk2C->unk4;
-        p->unkC = G->unkE0->unk2C->unkC;
-        p->unk4B = 0xFF;
-        p->unk20 = (f64)p->unk20 * (0.2);
+        ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk4 = G->unkE0->unk2C->unk4;
+        ((func_80256CB0_StructI *)arg1->unk0->unk30)->unkC = G->unkE0->unk2C->unkC;
+        ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk4B = 0xFF;
+        ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk20 = (f64)((func_80256CB0_StructI *)arg1->unk0->unk30)->unk20 * (0.2);
         func_800058DC(arg0, func_80257418);
     }
 }
-#undef a
-#undef p

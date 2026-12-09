@@ -11,13 +11,13 @@ struct func_80007B70_Struct {
     s32 unk1A0;
 };
 
-extern void func_8001F160(void *a0, s32 a1);
+extern void heapMemClear(void *a0, s32 a1);
 extern void func_8001F6D0(void);
 extern u8 D_800692B0[];
 extern struct func_80007B70_Struct D_800892B0;
 
 void func_80007B70(void) {
-    func_8001F160(D_800692B0, 0x24308);
+    heapMemClear(D_800692B0, 0x24308);
     D_800892B0.unk98 = 1;
     D_800892B0.unk9A = 2;
     D_800892B0.unkDC = -1;

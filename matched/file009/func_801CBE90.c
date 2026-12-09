@@ -20,7 +20,9 @@ struct func_801CBE90_Mid {
 struct func_801CBE90_Top {
     u8 pad[0x24];
     struct func_801CBE90_Node *unk24;
-    u8 pad2[0x34];
+    u8 pad2[0x4];
+    s32 unk2C;
+    u8 pad30[0x2C];
     struct func_801CBE90_Mid *unk5C;
 };
 

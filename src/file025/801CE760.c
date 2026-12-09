@@ -332,9 +332,9 @@ void func_801CEE68(s32 arg0) {
 }
 
 
-extern void func_801C3370(s32, s32, s32, u8, s32, s32, s32, s32);
+extern void func_801C3370(s32, s32, f32, u8, s32, s32, s32, s32);
 
-void func_801CEE74(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
+void func_801CEE74(s32 arg0, s32 arg1, f32 arg2, u8 arg3, u8 arg4, s32 arg5, s32 arg6) {
     if (arg0 != 0) {
         func_80006214(D_801E11F0);
         func_801C3370(D_801E11F0, arg1, arg2, arg3, (s32) arg4, 0, arg5, arg6);

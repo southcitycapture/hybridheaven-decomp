@@ -5,7 +5,7 @@ extern u16 func_8014B518();
 extern u8 *func_8014B670(void);
 extern s32 func_801FF260(f32, f32, s32, s16, void *, u8, u16);
 
-u16 func_8014AEF4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, unsigned char arg5, volatile u16 arg6)
+u16 func_8014AEF4(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, unsigned char arg5, u16 arg6)
 {
   struct func_8014AEF4_Struct *p;
   s32 sp2C;

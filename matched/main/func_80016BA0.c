@@ -1,7 +1,7 @@
 #include "context.h"
 
-s32 func_80001060();                                /* extern */
-s32 *func_8001F290(u32, s32 *);                     /* extern */
+s32 mainIsHiRes();                                /* extern */
+s32 *heapMalloc(u32, s32 *);                     /* extern */
 extern u16 D_800892B0[];
 extern u8 D_80400000[];
 extern u8 D_8038F800[];
@@ -24,11 +24,11 @@ s32 *func_80016BA0(u32 arg0, s32 *arg1) {
 
     temp_a2 = arg0 + 7;
     arg0 = temp_a2 & ~7;
-    temp_v0 = func_8001F290(arg0, arg1);
+    temp_v0 = heapMalloc(arg0, arg1);
     var_a1 = temp_v0;
     if (temp_v0 == NULL) {
         if (((struct func_80016BA0_Struct *)D_800892B0)->unkA4 != 0) {
-            if (func_80001060() != 0) {
+            if (mainIsHiRes() != 0) {
                 idx = ((struct func_80016BA0_Struct *)D_800892B0)->unkA0;
                 if (idx == 2) {
                     var_v1 = 0;

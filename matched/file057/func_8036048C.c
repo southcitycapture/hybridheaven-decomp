@@ -35,8 +35,7 @@ extern s32 func_8001EF38(f32, f32);
 
 #define G8C ((func_8036048C_Globals *) D_801BBBF0)
 
-typedef struct func_8036048C_Vec { f32 x, y, z; } func_8036048C_Vec;
-s32 func_8036048C(func_8036048C_Obj *arg0, s32 arg1, func_8036048C_Vec v) {
+s32 func_8036048C(func_8036048C_Obj *arg0, s32 arg1, Vec3f v) {
     func_8036048C_Table *tbl;
     func_8036048C_Obj *obj;
     s32 ret;

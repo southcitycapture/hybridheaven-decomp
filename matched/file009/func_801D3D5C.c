@@ -23,8 +23,6 @@ extern void func_801CD878(void *arg0, void **arg1);
 
 void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
     f64 var_fs2;
-    f64 var_fs3;
-    f64 var_fs4;
     f32 temp_fs0;
     f32 temp_fs1;
     f32 temp_fv0;
@@ -38,8 +36,6 @@ void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
     var_s2 = 0;
     if ((s32) arg0->unk94 > 0) {
         var_fs2 = 0.1;
-        var_fs3 = 0.0;
-        var_fs4 = 50.0;
         do {
             temp_s0 = arg1[var_s2]->unk30;
             temp_s0->unk10 = (s16) (temp_s0->unk10 + ((var_s2 - ((s32) arg0->unk94 / 3)) * 16));
@@ -52,10 +48,10 @@ void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
             temp_fs1 = temp_s0->unkC - arg0->unk74;
             temp_fv0 = func_8002FC20((temp_fs0 * temp_fs0) + (temp_fs1 * temp_fs1));
             var_fv1 = temp_fv0;
-            if ((f64) var_fv1 <= var_fs3) {
+            if ((f64) var_fv1 <= 0.0) {
                 var_fv1 = 0.01f;
             }
-            if ((f64) var_fv1 > var_fs4) {
+            if ((f64) var_fv1 > 50.0) {
                 func_801D3B78((func_801D3B78_StructA *) arg0, temp_s0);
             } else {
                 temp_fs0 = temp_fs0 / var_fv1;

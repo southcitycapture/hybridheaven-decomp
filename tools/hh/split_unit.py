@@ -26,6 +26,7 @@ import json, os, re, sys
 HH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import unfreeze as U
+import symnames      # given names count as their address names did (docs/NAMING.md)
 
 FUNC_ADDR = re.compile(r"func_([0-9A-F]{8})$")
 
@@ -43,7 +44,7 @@ def segment(seg):
 def split_text(text, seg, cfile, new, new_ro):
     """(old text, new text) of one unit split before the first function at or after `new` (vram)"""
     spans = U.function_spans(text)
-    addr = lambda n: int(FUNC_ADDR.match(n)[1], 16) if FUNC_ADDR.match(n) else None
+    addr = lambda n: int(FUNC_ADDR.match(n)[1], 16) if FUNC_ADDR.match(n) else (symnames.address(n) if n in symnames.FUNC_NAMES else None)
     first = next((i for i, (h, e, n) in enumerate(spans) if addr(n) is not None and addr(n) >= new), None)
     if first is None or first == 0:
         raise ValueError("no function on both sides of %08X" % new)

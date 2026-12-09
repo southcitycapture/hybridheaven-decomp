@@ -2,7 +2,7 @@
 
 void func_80008E60(func_800085A0_S *arg0, u32 *arg1) {
     arg0->flag = 1;
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         arg0->p->a = 0x20;
         arg0->p->b = 0x10;
         arg0->p->c = 0x260;

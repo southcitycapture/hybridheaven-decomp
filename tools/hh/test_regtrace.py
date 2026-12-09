@@ -18,27 +18,27 @@ int f(int a, int b) {
 }
 """
 
-# func_80002A04 (main), self-contained: the registry's matching C
+# contPakRumbleInitAll (main), self-contained: the registry's matching C
 MATCHED = """typedef int s32;
 s32 func_80002A94(s32);
-extern s32 D_80037770[];
-extern s32 D_80037780[];
+extern s32 gRumbleStopFrames[];
+extern s32 gRumbleReady[];
 
-void func_80002A04(void) {
+void contPakRumbleInitAll(void) {
     s32 var_s0;
 
     for (var_s0 = 0; var_s0 != 4; var_s0++) {
         if (func_80002A94(var_s0 & 0xFF) == 0) {
-            D_80037780[var_s0] = 1;
-            D_80037770[var_s0] = 3;
+            gRumbleReady[var_s0] = 1;
+            gRumbleStopFrames[var_s0] = 3;
         }
     }
 }
 """
 # the two stores in the other order: same instructions, but the hoisted constants and addresses are coloured in a
 # different order ($s1-$s4), because uopt breaks the priority tie by first use
-SWAPPED = MATCHED.replace("            D_80037780[var_s0] = 1;\n            D_80037770[var_s0] = 3;\n",
-                          "            D_80037770[var_s0] = 3;\n            D_80037780[var_s0] = 1;\n")
+SWAPPED = MATCHED.replace("            gRumbleReady[var_s0] = 1;\n            gRumbleStopFrames[var_s0] = 3;\n",
+                          "            gRumbleStopFrames[var_s0] = 3;\n            gRumbleReady[var_s0] = 1;\n")
 
 
 class UcodeTests(unittest.TestCase):
@@ -98,7 +98,7 @@ class TraceTests(unittest.TestCase):
     def trace(self, text):
         with tempfile.TemporaryDirectory(dir=str(R.HH / "build")) as td:
             p = Path(td) / "attempt.c"; p.write_text(text)
-            return R.trace("func_80002A04", "main", str(p))
+            return R.trace("contPakRumbleInitAll", "main", str(p))
 
     def test_matching_source_has_no_register_differences(self):
         t = self.trace(MATCHED)
@@ -164,10 +164,10 @@ class SweepTests(unittest.TestCase):
     def test_sweep_finds_the_statement_order(self):
         with tempfile.TemporaryDirectory(dir=str(R.HH / "build")) as td:
             p = Path(td) / "attempt.c"; p.write_text(SWAPPED)
-            res = S.sweep("func_80002A04", "main", str(p), rounds=1, jobs=2, log=lambda *a: None)
+            res = S.sweep("contPakRumbleInitAll", "main", str(p), rounds=1, jobs=2, log=lambda *a: None)
         self.assertTrue(res["match"])
         self.assertTrue(res["change"].startswith("swap stmts"))
-        self.assertIn("D_80037780[var_s0] = 1;\n            D_80037770", res["text"])
+        self.assertIn("gRumbleReady[var_s0] = 1;\n            gRumbleStopFrames", res["text"])
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 #include "common.h"
 
-#define func_80244998 func_80244998__func_80244930
+#define func_80244998 func_80244998__obj171Main
 
 extern s32 func_80126CC0(s32 arg0, void *arg1);
 extern s32 func_8015105C(s32 arg0);
@@ -11,25 +11,25 @@ extern s32 D_8025A290;
 extern s8 D_801BBBF0[];
 
 #undef func_80244998
-#define D_801BBBF0 D_801BBBF0__func_80244930_21d420bd
-#define func_80244998 func_80244998__func_80244930_21d420bd
+#define D_801BBBF0 D_801BBBF0__obj171Main_21d420bd
+#define func_80244998 func_80244998__obj171Main_21d420bd
 extern u8 D_801BBBF0[];
 extern void func_80244998(arg0, arg1);
 
 
-struct func_80244930_Struct {
+struct obj171Main_Struct {
     u8 pad0[0xBA2];
     s8 a;
     s8 pad1;
     s8 b;
 };
 
-void func_80244930(s32 arg0, s32 arg1) {
-    struct func_80244930_Struct *p;
+void obj171Main(s32 arg0, s32 arg1) {
+    struct obj171Main_Struct *p;
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         D_8025A290 = func_8015105C(0x57);
-        p = (struct func_80244930_Struct *)D_801BBBF0;
+        p = (struct obj171Main_Struct *)D_801BBBF0;
         p->a = 1;
         p->b = 1;
         func_800058DC(arg0, func_80244998, 1);
@@ -37,13 +37,13 @@ void func_80244930(s32 arg0, s32 arg1) {
 }
 #undef D_801BBBF0
 #undef func_80244998
-#define func_80244998 func_80244998__func_80244930
+#define func_80244998 func_80244998__obj171Main
 #undef func_80244998
 
 #define func_80244A04 func_80244A04__func_80244998
 
 extern s32 func_801517CC(s32);
-extern void func_801512CC();
+extern void func_801512CC(void *, f32, f32, f32);
 extern s32 func_80151430(void *, u16);
 extern void func_80244A04(void *arg0, void *arg1);
 
@@ -52,7 +52,7 @@ s32 arg0;
 s32 arg1;
 {
     if (func_801517CC(D_8025A290) != 0) {
-        func_801512CC(D_8025A290, 0xC3160000, 0xC3EB0000, 0x43A28000);
+        func_801512CC(D_8025A290, -150.0f, -470.0f, 325.0f);
         func_80151430(D_8025A290, 0x400);
         {
             extern void func_800058DC();
@@ -81,9 +81,13 @@ extern void func_80244AC0();
 extern void func_80244AC0();
 extern f32 D_80258778;
 
-void func_80244A04(void *arg0, void *arg1)
+typedef struct func_80244A04_Arg0 {
+    u8 pad0[0x3C];
+    s16 unk3C;
+} func_80244A04_Arg0;
+void func_80244A04(func_80244A04_Arg0 *arg0, void *arg1)
 {
-extern void func_800058DC();
+  extern void func_800058DC();
   if (func_801270C0(D_8025A290) != 0)
   {
     *((s16 *) (D_801BBBF0 + 0x3A4)) = 0;
@@ -93,7 +97,7 @@ extern void func_800058DC();
     *((f32 *) ((*((u8 **) ((*((u8 **) (D_801BBBF0 + 0xE0))) + 0x2C))) + 0x8)) = -470.0f;
     *((f32 *) ((*((u8 **) ((*((u8 **) (D_801BBBF0 + 0xE0))) + 0x2C))) + 0xC)) = D_80258778;
     *((s16 *) ((*((u8 **) ((*((u8 **) (D_801BBBF0 + ((0xE0))))) + 0x2C))) + 0x12)) = 0x1400;
-    *((s16 *) (((u8 *) arg0) + 0x3C)) = 0;
+    arg0->unk3C = 0;
     func_80126968();
     func_800058DC(arg0, &func_80244AC0);
   }

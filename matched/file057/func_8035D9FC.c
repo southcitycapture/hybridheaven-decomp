@@ -28,10 +28,17 @@ typedef struct func_8035D9FC_Entry {
     u8 b38_2 : 1;
     u8 b38_3 : 1;
     u8 b38_4 : 3;
+    u8 pad39[0x359];
+    u8 unk392;
 } func_8035D9FC_Entry;
 
-void func_8035D9FC(void *arg0, s32 arg1) {
-    s32 sp1C = *(s32 *)((u8 *)arg0 + 0x5C);
+typedef struct func_8035D9FC_Arg0 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_8035D9FC_Arg0;
+
+void func_8035D9FC(func_8035D9FC_Arg0 *arg0, s32 arg1) {
+    s32 sp1C = arg0->unk5C;
     func_8035D9FC_Entry *e;
 
     if (arg0 == *(void **)(D_801BBBF0 + 0xDC)) {
@@ -61,6 +68,6 @@ void func_8035D9FC(void *arg0, s32 arg1) {
             e->b38_1 = 0;
             func_800058DC(arg0, func_80222708);
         }
-        *((u8 *)e + 0x392) = 0;
+        e->unk392 = 0;
     }
 }

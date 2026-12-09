@@ -8,7 +8,7 @@ typedef struct func_80132358_Gfx {
     u32 w1;
 } func_80132358_Gfx;
 #define GFX(a, b) { func_80132358_Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 extern void func_800058DC(s32, void (*)(void));
 extern s32 func_80005E44(void *, void *);
 extern s32 func_80006214(void *);
@@ -65,7 +65,7 @@ void func_80132F18(func_80132F18_Struct *arg0, func_80132F18_Struct24 **arg1) {
     s32 i;
     func_80132358_Gfx *gfx;
 
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         arg0->unk91 = 0x4D;
     } else {
         arg0->unk91 = 0x26;
@@ -85,7 +85,7 @@ void func_80132F18(func_80132F18_Struct *arg0, func_80132F18_Struct24 **arg1) {
             }
         }
         func_80006214(arg0);
-        if (func_80001060() != 0) {
+        if (mainIsHiRes() != 0) {
             gfx = func_8001F430(0x2000);
         } else {
             gfx = func_8001F430(0x1000);
@@ -101,7 +101,7 @@ void func_80132F18(func_80132F18_Struct *arg0, func_80132F18_Struct24 **arg1) {
             arg1[i]->unk30->unk12 = 0x1000;
             arg1[i]->unk24 = 0x80000600;
             arg1[i]->unk30->unk28 = gfx;
-            if (func_80001060() != 0) {
+            if (mainIsHiRes() != 0) {
                 arg1[i]->unk30->unk18 = 0.0112f;
                 arg1[i]->unk30->unk1C = 0.0117f;
                 arg1[i]->unk30->unk4 = 0.0f;

@@ -121,7 +121,7 @@ void func_8035991C(void *arg0, s32 arg1)
     func_80011198(D_8008DA88, temp_s0);
     if (temp_s0->unk22 & 1)
     {
-      func_800113D0(D_8008DA88, ((u8 *) temp_s0) + 0x22);
+      func_800113D0(D_8008DA88, &temp_s0->unk22);
     }
     if (((sp2C->unk36 == 0x11D) && (sp24->unk390 != 2)) && (((sp24->unk30 << 0x1B) >> 0x1E) == 0))
     {

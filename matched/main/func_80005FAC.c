@@ -32,7 +32,7 @@ func_80005FAC_Node *func_80005FAC(s32 arg0, func_80005FAC_Arg1 *arg1, func_80005
     func_80005FAC_Node *temp_v0;
 
     if (arg1->unk8 != NULL) {
-        var_s0 = (func_80005FAC_Node *) func_800063BC(arg1->unk8, arg2->unk4);
+        var_s0 = (func_80005FAC_Node *) dobjAlloc(arg1->unk8, arg2->unk4);
     } else {
         temp_v0 = ((func_80005FAC_Pool *) &D_800892B0)->unkB0;
         if (temp_v0 != NULL) {
@@ -49,11 +49,11 @@ func_80005FAC_Node *func_80005FAC(s32 arg0, func_80005FAC_Arg1 *arg1, func_80005
         }
     }
     if (var_s0 != NULL) {
-        if (func_80005D9C(var_s0, arg2->unkA) == 0) {
+        if (dobjAllocData(var_s0, arg2->unkA) == 0) {
             return NULL;
         }
-        func_80006370(arg0, var_s0);
-        if (func_800065EC(var_s0, arg2) != 0) {
+        gobjAttachDobj(arg0, var_s0);
+        if (dobjInit(var_s0, arg2) != 0) {
             func_80006088(var_s0);
             return NULL;
         }

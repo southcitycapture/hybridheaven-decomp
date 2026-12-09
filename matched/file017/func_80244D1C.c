@@ -20,7 +20,6 @@ void func_80244D1C(func_80244D1C_Struct *arg0, void *arg1)
   u8 *temp_v0_4;
   u8 *temp_v0_5;
   func_80244D1C_Struct *new_var;
-  int new_var3;
   temp_v0 = arg0->unk3C;
   temp_v1 = temp_v0 < 2;
   arg0->unk3C = temp_v0 + 1;
@@ -45,10 +44,9 @@ void func_80244D1C(func_80244D1C_Struct *arg0, void *arg1)
     temp_v0_4 = func_801505AC(3);
     temp_v0_4[0x91] = temp_v0_4[0x91] | 0x40;
   }
-  new_var3 = 4;
   if (func_80133A24(0x117) != temp_v0)
   {
-    new_var2 = func_801505AC(new_var3);
+    new_var2 = func_801505AC(4);
     temp_v0_5 = new_var2;
     temp_v0_5[0x91] = temp_v0_5[0x91] | 0x40;
   }

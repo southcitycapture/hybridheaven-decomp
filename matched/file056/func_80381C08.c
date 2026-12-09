@@ -33,7 +33,7 @@ struct func_803813A8_StructOut {
 extern u8 D_80388E98[];
 extern f32 D_80389AFC;
 extern f32 D_80389B00;
-struct func_80381C08_Struct { u8 pad0[0x94]; f32 unk94; f32 unk98; f32 unk9C; u8 pad1[0xA0-0x9C-4]; };
+struct func_80381C08_Struct { u8 pad0_[0x3C]; s16 unk3C; u8 pad3E[0x56]; f32 unk94; f32 unk98; f32 unk9C; u8 pad1[0xA0-0x9C-4]; };
 
 void func_80381C08(struct func_80381C08_Struct *arg0, struct func_803813A8_StructOut **arg1) {
     struct { struct func_803813A8_Struct16 a; } sp;
@@ -58,5 +58,5 @@ void func_80381C08(struct func_80381C08_Struct *arg0, struct func_803813A8_Struc
     (*arg1)->unk30->unk4C = 0;
     (*arg1)->unk30->unk4D = 0;
     (*arg1)->unk30->unk4E = 0;
-    *(s16 *)((u8 *)arg0 + 0x3C) = 0;
+    arg0->unk3C = 0;
 }

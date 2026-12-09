@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_80016F90(void);
+extern s32 resCount(void);
 extern s32 func_800173B8(s32, s32);
 extern s32 func_8001703C(s32);
 unsigned short func_80017014(int);
@@ -10,7 +10,7 @@ s32 arg1;
 {
     s32 v;
 
-    v = func_80016F90();
+    v = resCount();
     if (v >= 0xFF) {
         return 1;
     }

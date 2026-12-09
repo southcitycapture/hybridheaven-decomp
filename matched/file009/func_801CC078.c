@@ -2,7 +2,11 @@
 extern u8 D_8008DA88[];
 extern u16 D_801BCAE0;
 typedef struct func_801CC660_Struct {
-    u8 pad[0x4C];
+    u8 pad[0x34];
+    u8 unk34;
+    u8 unk35;
+    u8 unk36;
+    u8 pad37[0x15];
     u16 unk4C;
     u16 unk4E;
 } func_801CC660_Struct;
@@ -17,12 +21,11 @@ extern s32 D_801CE330(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, 
 extern void func_801CC260();
 struct func_801CC078_StructInner { u8 pad[0x5C]; s32 unk5C; };
 struct func_801CC078_StructOuter { u8 pad[0xC]; struct func_801CC078_StructInner *unkC; };
-struct func_801CC078_StructVec { f32 x, y, z; };
 
 void func_801CC078(void *object, s32 arg1)
 {
     s32 data;
-    struct func_801CC078_StructVec pos;
+    Vec3f pos;
     u16 duration;
     u16 intensity;
     u8 r, g, b;

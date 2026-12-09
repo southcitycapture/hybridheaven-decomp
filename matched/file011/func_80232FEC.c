@@ -10,17 +10,12 @@ typedef struct func_80232FEC_E {
     u8 pad38[0x3D];
     u8 unk75;
 } func_80232FEC_E;
-typedef struct func_80232FEC_Ent {
-    s16 x;
-    s16 y;
-    s16 z;
-} func_80232FEC_Ent;
 typedef struct func_80232FEC_P {
     u8 pad0[0xAA];
-    func_80232FEC_Ent e[14];
-    func_80232FEC_Ent f[20];
+    Vec3s e[14];
+    Vec3s f[20];
     u8 pad176[0x12];
-    func_80232FEC_Ent g[37];
+    Vec3s g[37];
 } func_80232FEC_P;
 typedef struct func_80232FEC_G {
     u8 pad0[0xDC];

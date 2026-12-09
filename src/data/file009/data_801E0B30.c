@@ -11,11 +11,11 @@ extern void func_8012E584();
 extern void func_8012E654();
 extern void func_801C83C0();
 extern void func_801C8A94();
-extern void func_801C8C28();
 extern void func_801C8E48();
 extern void func_801CB71C();
 extern void func_801CBEF8();
 extern void func_801CCFEC();
+extern void obj043Main();
 extern u8 D_801E0CA0[];
 extern u32 D_801E0CA8[];
 
@@ -34,7 +34,7 @@ u32 D_801E0B74[0x1] = {
 u32 D_801E0B78[0x16] = {
     0x00000000, 0x00000000, 0x00000000, (u32)D_80000000,
     (u32)func_8012E114, (u32)func_801C83C0, (u32)func_8012E454, 0x00000000,
-    (u32)D_80000000, 0x00000000, (u32)func_801C8C28, 0x00000000,
+    (u32)D_80000000, 0x00000000, (u32)obj043Main, 0x00000000,
     0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801CB71C,
     0x00000000, 0x00000000, (u32)D_80000000, 0x00000000,
     (u32)func_801C8A94, 0x00000000,

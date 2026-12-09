@@ -18,7 +18,7 @@ typedef struct func_80249A84_Locals {
 } func_80249A84_Locals;
 
 extern s32 func_80010550(s32, s32);
-void func_801C3C60(void *, s32);
+void func_801C3C60(void *, f32);
 extern func_8024AA38_Struct D_8025307C;
 extern u8 D_802530C4[];
 extern void func_80249B54();
@@ -40,5 +40,5 @@ void func_80249A84(func_80249A84_Struct *arg0, s32 arg1) {
         func_800058DC(arg0, func_80249B54);
         return;
     }
-    func_801C3C60(arg0, 0x40A00000);
+    func_801C3C60(arg0, 5.0f);
 }

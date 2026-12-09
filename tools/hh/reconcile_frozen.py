@@ -26,8 +26,10 @@ else:
 from elftools.elf.elffile import ELFFile
 import kept_blocks
 import bss_layout
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 
-ADDR_SYM = re.compile(r"^(?:func|D|B)_[0-9A-F]{8}$")
+ADDR_SYM = re.compile(r"^(?:%s|B_[0-9A-F]{8})$" % SYM)   # given names too (symnames)
 # a file-scope data definition (initialized or not) of an address-named object: `u32 D_801638EC[4] = {`, `s32 B_X;`
 DATA_DEF = re.compile(r"^(?!\s*(?:extern|typedef|return)\b)\s*[A-Za-z_][\w\s]*?[\s\*]((?:D|B)_[0-9A-F]{8})\s*(?:\[[^\]]*\]\s*)*(?:=|;)")
 TAG_DEF = re.compile(r"^\s*(?:typedef\s+)?(?:struct|union|enum)\s+(\w+)\s*\{")
@@ -170,7 +172,7 @@ def merged_paths(block, landing=None):
     root = parts.index('nonmatchings')
     seg, cf = parts[root + 1:root + 3]
     text = open(block).read()
-    names = re.findall(r"^glabel (func_[0-9A-F]{8})", text, re.M)
+    names = re.findall((r"^glabel (" + FUNC + r")"), text, re.M)
     # A kept block's donors can be text-only even though splat migrated data
     # into their original function files. Reopening those originals here would
     # resurrect released pools and shift already matched C neighbours.
@@ -226,23 +228,23 @@ def normalize(snippet):
     snippet = re.sub(r'\btypedef\s+([\w\s]+?)\s+(\w+)\s*;',
                      lambda m: '' if primitives.get(m[2]) == ' '.join(m[1].split()) else m[0], snippet)
     # A multiline extern prototype must not look like a function definition to DEFN / private_names.
-    snippet = re.sub(r"(?m)^\s*extern\s+[^;{}]*?\bfunc_[0-9A-F]{8}\s*\([^;{}]*\)\s*;",
+    snippet = re.sub((r"(?m)^\s*extern\s+[^;{}]*?\b" + FUNC + r"\s*\([^;{}]*\)\s*;"),
                      lambda m: " ".join(m.group().split()), snippet)
     lines = snippet.splitlines(); out = []
-    defs = {m.group(1) for l in lines for m in [re.match(r"^\s*#define\s+((?:func|D)_[0-9A-F]{8})\s+\1_ctx\s*$", l)] if m}
-    defs |= {m.group(1) for l in lines for m in [re.match(r'^\s*#define\s+((?:func|D|B)_[0-9A-F]{8})\s+\1__\w+\s*$', l)] if m}
+    defs = {m.group(1) for l in lines for m in [re.match((r"^\s*#define\s+(" + SYM + r")\s+\1_ctx\s*$"), l)] if m}
+    defs |= {m.group(1) for l in lines for m in [re.match(r'^\s*#define\s+(%s|B_[0-9A-F]{8})\s+\1__\w+\s*$' % SYM, l)] if m}
     # Workers also hide snapshot declarations using arbitrary aliases or token-pasting macros. These aliases
     # bracket context.h only; importing just the used declarations makes that temporary hiding unnecessary.
     include = next((i for i, l in enumerate(lines) if l.strip() == '#include "context.h"'), None)
     if include is not None:
         hidden = {m.group(1) for l in lines[:include]
-                  for m in [re.match(r"^\s*#define\s+((?:func|D)_[0-9A-F]{8})\b", l)] if m}
+                  for m in [re.match((r"^\s*#define\s+(" + SYM + r")\b"), l)] if m}
         for l in lines[include + 1:]:
             if S.DEFN.match(l): break
             m = re.match(r"^\s*#undef\s+(\w+)\s*$", l)
             if m and m.group(1) in hidden: defs.add(m.group(1))
     for l in lines:
-        m = re.match(r"^\s*#(define|undef)\s+((?:func|D|B)_[0-9A-F]{8})\b", l)
+        m = re.match(r"^\s*#(define|undef)\s+(%s|B_[0-9A-F]{8})\b" % SYM, l)
         if m and m.group(2) in defs: continue
         m = MULTI.match(l)
         if m and "(" not in l:
@@ -391,7 +393,7 @@ def drop_standins(snippet, name):
         out.append(lines[k]); k += 1
     return "\n".join(out) + ("\n" if snippet.endswith("\n") else "")
 
-ALIAS_USE = re.compile(r"\b([A-Za-z_]\w*?)__(?:func_[0-9A-F]{8}(?:_[0-9a-f]{8})?(?:_new)*|merge_frozen|unit)\b")
+ALIAS_USE = re.compile((r"\b([A-Za-z_]\w*?)__(?:" + FUNC + r"(?:_[0-9a-f]{8})?(?:_new)*|merge_frozen|unit)\b"))
 
 def without_leaked_aliases(snippet):
     """`snippet` with render's private alias names (`T__func_X`, srcbuild.render / body_for) that it uses without
@@ -575,14 +577,14 @@ def body_for(seg, cfile, name, snippet, sc, i, alias, literals=True):
                 priv.add(d.group(1))
     if alias == "shield":       # functions the snippet calls without declaring, which the file declares or defines
         depth = 0               # before it: the snippet sees them as it did alone (implicit `int f()`)
-        called = set(re.findall(r"\b(func_[0-9A-F]{8})\s*\(", snippet)) - own - {name}
+        called = set(re.findall((r"\b(" + FUNC + r")\s*\("), snippet)) - own - {name}
         priv |= {n for n in called if n in declared}
     # functions defined further down that the snippet uses without declaring: an aliased forward declaration
-    used = set(re.findall(r"\b(func_[0-9A-F]{8})\b", snippet)) - own - {name}
+    used = set(re.findall((r"\b(" + FUNC + r")\b"), snippet)) - own - {name}
     fwd = sorted(n for n in used if n in file_defs and n not in declared)
     # data the snippet uses that only a later neighbour declares (context.h had it): that declaration, aliased
     md_names = {S.decl_name(l, 0) for l in md}
-    later = sorted(n for n in set(re.findall(r"\b(D_[0-9A-F]{8})\b", snippet)) - own - declared - md_names
+    later = sorted(n for n in set(re.findall((r"\b(" + DATA + r")\b"), snippet)) - own - declared - md_names
                    if n in sc.decl_line)
     # An object the snippet defines itself stays private when a later neighbour declares it (that neighbour's
     # declaration may have another type), but that declaration is not copied in: it would redeclare the definition
@@ -762,7 +764,7 @@ def own_decl_fixes(lines, name, snippet, at):
     for l in snippet.splitlines():
         n = S.decl_name(l, depth); depth += l.count("{") - l.count("}")
         if n: own.add(n)
-    called = set(re.findall(r"\b(func_[0-9A-F]{8})\s*\(", snippet)) - own - {name}
+    called = set(re.findall((r"\b(" + FUNC + r")\s*\("), snippet)) - own - {name}
     bad, later, depth = [], [], 0
     first = next((j for j, l in enumerate(lines) if S.DEFN.match(l)), len(lines))
     sc = Scan("\n".join(lines) + "\n")
@@ -959,7 +961,7 @@ def insert_variants(seg, cfile, text, name, snippet, _file_alias=False):
 # a whole definition on one line, `void *f(arg0) void *arg0; { .. }` or `void f(void) { .. }`: DEFN rejects the `;`s of
 # its body and KR_DEFN wants the line to end at `{`, so neither found it (12-06, file057 func_8035FFA8's frozen trick
 # definition: no candidate could replace it in place and integration fell back to a registry re-render)
-ONE_LINE_DEFN = re.compile(r"^(?!extern\b|typedef\b)[A-Za-z_][\w\s\*]*?\b(func_[0-9A-F]{8})\s*\([^;{]*\)\s*(?:[^{};]*;)*\s*\{")
+ONE_LINE_DEFN = re.compile((r"^(?!extern\b|typedef\b)[A-Za-z_][\w\s\*]*?\b(" + FUNC + r")\s*\([^;{]*\)\s*(?:[^{};]*;)*\s*\{"))
 
 def _definition_span(lines, name):
     """(first, last) line of NAME's definition in `lines` (ANSI or K&R header through the closing brace), or None."""
@@ -1067,7 +1069,7 @@ def adopt_after(text, seg, cfile, function, lines):
         out = out.replace(marker, "".join("#undef %s\n" % n for n in clash) + marker, 1)
     return out
 
-NEIGHBOUR_ALIAS =r"^\s*#define\s+%s\s+%s__func_[0-9A-F]{8}\w*\s*$"
+NEIGHBOUR_ALIAS =(r"^\s*#define\s+%s\s+%s__" + FUNC + r"\w*\s*$")
 
 def real_earlier_refs(text, name, snippet, loc):
     """Frozen texts in which the neighbours before `name`'s entry (`loc`, locate's result) use the real `name`.

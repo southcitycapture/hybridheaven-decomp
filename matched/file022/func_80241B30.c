@@ -9,10 +9,10 @@ typedef struct func_80240B0C_StructMid {
     u8 pad0[0x2C];
     func_80240B0C_StructVec *unk2C;
 } func_80240B0C_StructMid;
-typedef struct func_8024167C_Sub {
+typedef struct obj131Main_Sub {
     u8 pad0[0x63];
     u8 unk63;
-} func_8024167C_Sub;
+} obj131Main_Sub;
 typedef struct func_80241F2C_Vec {
     u8 pad0[0x30];
     f32 unk30;

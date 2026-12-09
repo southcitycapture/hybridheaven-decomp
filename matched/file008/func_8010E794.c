@@ -10,8 +10,15 @@ extern void func_8011A878(f32 arg0, f32 arg1);
 extern void func_8011AA0C(s32 arg0, void *arg1, void *arg2);
 extern u8 D_8010E794[];
 
+typedef struct func_8010E794_Temp_v0 {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+} func_8010E794_Temp_v0;
+
 void func_8010E794(s32 arg0, s32 arg1) {
-    void *temp_v0;
+    func_8010E794_Temp_v0 *temp_v0;
 
     *(f32 *)(*(s32 *)(*(s32 *)(D_801BBBF0 + 0xE8) + 0x2C) + 0x24) = *(f32 *)(D_801BBBF0 + 0x29C);
     *(f32 *)(*(s32 *)(*(s32 *)(D_801BBBF0 + 0xE8) + 0x2C) + 0x28) = *(f32 *)(D_801BBBF0 + 0x2A0);
@@ -32,8 +39,8 @@ block_6:
     func_8011A878(D_801637AC, D_801637B4);
     if (*(u16 *)(D_801BBBF0 + 0x2C) != 0x10) {
         temp_v0 = *(void **)(*(s32 *)(D_801BBBF0 + 0xE0) + 0x2C);
-        D_801637AC = *(f32 *)((u8 *)temp_v0 + 0x4);
-        D_801637B0 = *(f32 *)((u8 *)temp_v0 + 0x8);
-        D_801637B4 = *(f32 *)((u8 *)temp_v0 + 0xC);
+        D_801637AC = temp_v0->unk4;
+        D_801637B0 = temp_v0->unk8;
+        D_801637B4 = temp_v0->unkC;
     }
 }

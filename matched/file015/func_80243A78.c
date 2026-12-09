@@ -5,7 +5,7 @@ extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32,
 extern void func_80133980(s32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3044();
-typedef struct func_80241F20_Node { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; } func_80241F20_Node;
+typedef struct func_80241F20_Node { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[2]; s16 unk12; } func_80241F20_Node;
 typedef struct func_80241F20_Mid { u8 pad0[0x2C]; func_80241F20_Node *unk2C; } func_80241F20_Mid;
 typedef struct func_80241F20_Struct {
     u8 pad0[0xE0];

@@ -56,7 +56,6 @@ void func_801C7C64(func_801C659C_Ret *arg0, s32 arg1);
 
 
 
-typedef struct func_801C7364_StructVec { f32 x, y, z; } func_801C7364_StructVec;
 typedef struct func_801C7364_StructInner {
     u8 pad0[4];
     f32 x, y, z;
@@ -77,10 +76,10 @@ extern void func_8012D918(s32, s32, s32, u8, s32);
 extern void func_800058DC(void *, void *);
 extern u8 D_801CCD78[];
 extern u8 D_801CCF80[][3];
-extern func_801C7364_StructVec D_801CCF88[];
-extern func_801C7364_StructVec D_801CCFC4[];
-extern func_801C7364_StructVec D_801CD000[];
-extern func_801C7364_StructVec D_801CD064[];
+extern Vec3f D_801CCF88[];
+extern Vec3f D_801CCFC4[];
+extern Vec3f D_801CD000[];
+extern Vec3f D_801CD064[];
 extern u8 D_801CFDA4[];
 
 void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {

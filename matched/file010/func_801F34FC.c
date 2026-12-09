@@ -18,7 +18,7 @@ void func_801F34FC(struct func_801F290C_O *arg0, s32 arg1) {
         G->u28 |= (u8)((arg0->u38->u14 >> 16) >> 12);
         return;
     }
-    *(f32 *)((u8 *)arg0 + 0xA0) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0xA4) = 0.0f;
-    func_800058DC((s32)arg0, func_801F2EB0);
+    arg0->unkA0 = 0.0f;
+    arg0->unkA4 = 0.0f;
+    func_800058DC((s32)arg0, obj050Main);
 }

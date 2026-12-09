@@ -42,7 +42,7 @@ typedef struct func_80249FC4_Arg {
 extern void func_8024A120();
 void func_80249FC4(arg0, arg1)
 func_80249FC4_Arg *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {

@@ -23,7 +23,7 @@ extern const f32 D_8025A094__load_func_8024F024;
 extern const f32 D_8025A098__load_func_8024F024;
 extern const f32 D_8025A09C__load_func_8024F024;
 extern const f32 D_8025A0A0__load_func_8024F024;
-void func_8024F024(func_8024F024_Struct *arg0, s32 volatile arg1) {
+void func_8024F024(func_8024F024_Struct *arg0, s32 arg1) {
     extern s32 func_80010550();
     func_8024F024_Glob *g;
     s32 t = arg0->unk5C;

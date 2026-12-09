@@ -10,7 +10,12 @@ extern u8 D_801BBBF0[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
-void func_80376B2C(void *arg0) {
+typedef struct func_80376B2C_Arg0 {
+    u8 pad0[0x38];
+    u32 unk38;
+} func_80376B2C_Arg0;
+
+void func_80376B2C(func_80376B2C_Arg0 *arg0) {
     u8 *var_v0;
     u32 temp_v1;
 
@@ -19,7 +24,7 @@ void func_80376B2C(void *arg0) {
     } else {
         var_v0 = &D_801BC03C;
     }
-    temp_v1 = *(u32 *) ((u8 *) arg0 + 0x38);
+    temp_v1 = arg0->unk38;
     if ((temp_v1 >> 0x1F) == 0) {
         if (((u32) (*(u32 *) (var_v0 + 0x30) << 0xB) >> 0x1E) != 0) {
             func_803767F4();

@@ -38,8 +38,19 @@ extern void func_8035DD80();
 extern void func_8035D660();
 
 extern s32 func_80006214(void *);
-void func_8035D3C8(void *arg0, s32 arg1) {
-    void *sp54;
+
+typedef struct func_8035D3C8_Sp54 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_8035D3C8_Sp54;
+
+typedef struct func_8035D3C8_Arg0 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_8035D3C8_Arg0;
+
+void func_8035D3C8(func_8035D3C8_Arg0 *arg0, s32 arg1) {
+    func_8035D3C8_Sp54 *sp54;
     s32 temp_a1;
     s32 sp4C;
     u8 *var_v1;
@@ -53,8 +64,8 @@ void func_8035D3C8(void *arg0, s32 arg1) {
     } else {
         sp54 = *(void **)(D_801BBBF0 + 0xEC);
     }
-    temp_a1 = *(s32 *)((u8 *)arg0 + 0x5C);
-    sp4C = *(s32 *)((u8 *)sp54 + 0x5C);
+    temp_a1 = arg0->unk5C;
+    sp4C = sp54->unk5C;
     if (arg0 == ((func_8035F544_Globals *)D_801BBBF0)->unkDC) {
         var_v1 = D_801BC03C;
     } else {

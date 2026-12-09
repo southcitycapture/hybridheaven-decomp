@@ -10,20 +10,19 @@ struct func_801E394C_StructB { u8 pad[0x2C]; struct func_801E394C_StructC *unk2C
 struct func_801E394C_StructA { u8 pad[0x24]; struct func_801E394C_StructB *unk24; };
 struct func_801E394C_Struct { u8 pad[8]; struct func_801E394C_StructA *unk8; };
 void func_8038D33C(f32, f32, s32, s32, f32, f32);
-extern s32 func_801C0DE4();
+extern s32 func_801C0DE4(s32, s32, f32);
 extern s32 func_801CE2D0();
 s32 func_801E394C(s32 arg0, s32 arg1) {
     u64 t;
-    f32 k;
+    f32 time = 1.0f;
     struct func_801E394C_StructC *p;
-    if (func_801C0DE4(4, 0, 0x3F800000) != 0) {
+    if (func_801C0DE4(4, 0, time) != 0) {
         func_801C0EB0(4, 0);
         func_801CC4D8(0, 0x0348007A, 0, 0, 15.0f);
         return 7;
     }
     t = func_801C0F18(4, 0);
-    k = 1.0f;
-    ((struct func_801E394C_Struct *)D_801DAB14)->unk8->unk24->unk2C->unk4 = (f32)(func_80034C24(t) / 1000000.0) * k * 13.0f + (-55.5999985f);
+    ((struct func_801E394C_Struct *)D_801DAB14)->unk8->unk24->unk2C->unk4 = (f32)(func_80034C24(t) / 1000000.0) * time * 13.0f + (-55.5999985f);
     if (func_801CE2D0(0x01680003, 0x14) != 0 || func_801CE2D0(0x01680003, 0x28) != 0) {
         p = ((struct func_801E394C_Struct *)D_801DAB14)->unk8->unk24->unk2C;
         func_8038D33C(p->unk4, p->unk8, p->unkC, 0x676, 1.20000005f, 1.0f);

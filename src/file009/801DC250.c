@@ -118,9 +118,6 @@ const u8 D_801E3D20[0xC] =
     "type = %d\n\000";
 
 extern f32 func_8001EAD0(s16);
-typedef struct func_801DE6F4_StructVec {
-    f32 x, y, z;
-} func_801DE6F4_StructVec;
 
 typedef struct func_801DC9C4_StructPos {
     u8 pad[0x30];
@@ -135,7 +132,7 @@ extern s32 func_8001EF38(f32, f32);
 extern void func_800207D0(u16, s32, s32);
 extern f32 func_8002FC20(f32);
 
-void func_801DC9C4(func_801DE6F4_StructVec pos, u16 arg3, f32 arg4) {
+void func_801DC9C4(Vec3f pos, u16 arg3, f32 arg4) {
     u8 pan;
     s16 angle;
     f32 d;
@@ -291,9 +288,6 @@ typedef struct func_801DCDBC_StructA {
     u16 flags;
     f32 scale;
 } func_801DCDBC_StructA;
-typedef struct func_801DCDBC_Vec {
-    f32 x, y, z;
-} func_801DCDBC_Vec;
 typedef struct func_801DCDBC_StructPos {
     u8 pad0[0x12];
     s16 angle;
@@ -334,7 +328,7 @@ extern func_801DCDBC_StructG D_801BBBF0__func_801DCDBC2;
         break;                                          \
     }
 
-void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, func_801DCDBC_Vec pos) {
+void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, Vec3f pos) {
     f32 f = anim->scale;
     f32 d, c, b, a;
 
@@ -611,21 +605,17 @@ void func_801DE5E4(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4) {
 
 #define func_801DC700 func_801DC700__func_801DE6F4
 #define func_801DC9C4 func_801DC9C4__func_801DE6F4
-#define func_801DE6F4_StructVec func_801DE6F4_StructVec__func_801DE6F4
 
-typedef struct func_801DE6F4_StructVec {
-    f32 x, y, z;
-} func_801DE6F4_StructVec;
 typedef struct func_801DE6F4_StructTable {
     u16 values[2][2];
 } func_801DE6F4_StructTable;
 
 extern s32 func_801DC700(s32, void *);
-extern void func_801DC9C4(func_801DE6F4_StructVec, u16, f32);
+extern void func_801DC9C4(Vec3f, u16, f32);
 extern u8 D_801E1FD0[];
 extern func_801DE6F4_StructTable D_801E2008;
 
-u16 func_801DE6F4(s32 arg0, func_801DE6F4_StructVec arg1, f32 *arg4, u8 arg5) {
+u16 func_801DE6F4(s32 arg0, Vec3f arg1, f32 *arg4, u8 arg5) {
     func_801DE6F4_StructTable table = D_801E2008;
     u8 result;
 
@@ -642,7 +632,6 @@ u16 func_801DE6F4(s32 arg0, func_801DE6F4_StructVec arg1, f32 *arg4, u8 arg5) {
 }
 #undef func_801DC700
 #undef func_801DC9C4
-#undef func_801DE6F4_StructVec
 
 #define D_801BBBF0 D_801BBBF0__func_801DE7EC
 #define D_801E1F58 D_801E1F58__func_801DE7EC
@@ -653,11 +642,9 @@ u16 func_801DE6F4(s32 arg0, func_801DE6F4_StructVec arg1, f32 *arg4, u8 arg5) {
 #define func_801DC9C4 func_801DC9C4__func_801DE7EC
 #define func_801DCDBC func_801DCDBC__func_801DE7EC
 #define func_801DCDBC_StructA func_801DCDBC_StructA__func_801DE7EC
-#define func_801DCDBC_Vec func_801DCDBC_Vec__func_801DE7EC
 #define func_801DE590 func_801DE590__func_801DE7EC
 #define func_801DE5E4 func_801DE5E4__func_801DE7EC
 #define func_801DE6F4 func_801DE6F4__func_801DE7EC
-#define func_801DE6F4_StructVec func_801DE6F4_StructVec__func_801DE7EC
 #define func_801DFE28 func_801DFE28__func_801DE7EC
 typedef struct func_801DC510_StructA { s32 id; u16 k; u8 pad6[2]; f32 scale; } func_801DC510_StructA;
 typedef struct func_801DC510_StructB { s32 id; u16 a; u16 b; u16 c; u8 pad[2]; } func_801DC510_StructB;
@@ -668,17 +655,11 @@ typedef struct func_801DCDBC_StructA {
     u16 flags;
     f32 scale;
 } func_801DCDBC_StructA;
-typedef struct func_801DCDBC_Vec {
-    f32 x, y, z;
-} func_801DCDBC_Vec;
-void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, func_801DCDBC_Vec pos);
-typedef struct func_801DE6F4_StructVec {
-    f32 x, y, z;
-} func_801DE6F4_StructVec;
-u16 func_801DE6F4(s32 arg0, func_801DE6F4_StructVec arg1, f32 *arg4, u8 arg5);
+void func_801DCDBC(func_801DCDBC_StructA *anim, u16 *arg1, f32 *arg2, Vec3f pos);
+u16 func_801DE6F4(s32 arg0, Vec3f arg1, f32 *arg4, u8 arg5);
 
 extern u8 D_801BBBF0[];
-extern void func_801DC9C4(func_801DE6F4_StructVec, u16, f32);
+extern void func_801DC9C4(Vec3f, u16, f32);
 void func_801DE590(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_801DE5E4(s32 arg0, s32 *arg1, u16 *arg2, f32 *arg3, u8 arg4);
 u8 func_801DFE28(s32 arg0);
@@ -709,7 +690,7 @@ extern func_801DC510_StructB D_801E1F7C[];
 extern func_801DC510_StructB D_801E1F58[];
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern s32 func_80126944(void);
-#define DCDBC() func_801DCDBC((func_801DCDBC_StructA *)anim, &sound, &volume, *(func_801DCDBC_Vec *)&pos)
+#define DCDBC() func_801DCDBC((func_801DCDBC_StructA *)anim, &sound, &volume, *(Vec3f *)&pos)
 
 #define G ((func_801DE7EC_StructG *)D_801BBBF0)
 #define FRAME(n) func_80011590((u32)(anim->scale * (n)) & 0xFFFF)
@@ -723,7 +704,7 @@ void func_801DE7EC(func_801DE7EC_StructActor *actor, func_801DE7EC_StructArg *ar
     func_801DC510_StructA *anim = &arg->anim;
     u16 sound = 0;
     f32 volume;
-    func_801DE6F4_StructVec pos;
+    Vec3f pos;
     f32 d, c, b, a;
 
     if (G->unk4 >= 220) return;
@@ -862,11 +843,9 @@ void func_801DE7EC(func_801DE7EC_StructActor *actor, func_801DE7EC_StructArg *ar
 #undef func_801DC9C4
 #undef func_801DCDBC
 #undef func_801DCDBC_StructA
-#undef func_801DCDBC_Vec
 #undef func_801DE590
 #undef func_801DE5E4
 #undef func_801DE6F4
-#undef func_801DE6F4_StructVec
 #undef func_801DFE28
 
 
@@ -892,7 +871,7 @@ s32 func_801DFAA4(func_801DFAA4_StructA *arg0, u8 arg1) {
     f32 *p;
     u16 t;
     u16 id;
-    func_801DE6F4_StructVec v;
+    Vec3f v;
 
     v.x = arg0->unk24->unk2C[1];
     v.y = arg0->unk24->unk2C[2];
@@ -965,13 +944,9 @@ u8 func_801DFE28(s32 arg0) {
 #undef func_801DFCAC
 
 #define func_801DC9C4 func_801DC9C4__func_801DFE50
-#define func_801DE6F4_StructVec func_801DE6F4_StructVec__func_801DFE50
 #define func_801DFAA4_StructB func_801DFAA4_StructB__func_801DFE50
 #define func_801DFE00 func_801DFE00__func_801DFE50
-typedef struct func_801DE6F4_StructVec {
-    f32 x, y, z;
-} func_801DE6F4_StructVec;
-void func_801DC9C4(func_801DE6F4_StructVec pos, u16 arg3, f32 arg4);
+void func_801DC9C4(Vec3f pos, u16 arg3, f32 arg4);
 typedef struct func_801DFAA4_StructB {
     u8 pad0[0x2C];
     f32 *unk2C;
@@ -998,7 +973,7 @@ void func_801DFE50(func_801DFE50_StructArg *arg0, u8 arg1) {
     func_801DFE50_StructInfo *info;
     s32 eventActive;
     f32 scale;
-    func_801DE6F4_StructVec pos;
+    Vec3f pos;
     u8 variant;
 
     info = arg0->unk5C;
@@ -1035,7 +1010,6 @@ void func_801DFE50(func_801DFE50_StructArg *arg0, u8 arg1) {
     }
 }
 #undef func_801DC9C4
-#undef func_801DE6F4_StructVec
 #undef func_801DFAA4_StructB
 #undef func_801DFE00
 

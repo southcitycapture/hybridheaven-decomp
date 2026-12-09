@@ -4,49 +4,49 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0();
-extern void func_8038DDC0();
-u32 D_8038E120[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038DDC0, (u32)func_8022B4A4, 0, 0 };
+extern void cpuHunterMoveInit();
+extern void cpuHunterAttackThinkInit();
+u32 D_8038E120[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuHunterMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuHunterAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
 extern void func_800058DC(void *, s32);
 extern void func_80229500();
-extern void func_8038CFF4();
+extern void cpuHunterMove();
 
-void func_8038CFC0(s32 arg0, s32 arg1) {
+void cpuHunterMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &func_8038CFF4);
+    func_800058DC(arg0, &cpuHunterMove);
 }
 
-#define D_8001EAD0 D_8001EAD0__func_8038CFF4
-#define D_8001EB64 D_8001EB64__func_8038CFF4
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_8010843C func_8010843C__func_8038CFF4
-#define func_8022559C func_8022559C__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8022B640 func_8022B640__func_8038CFF4
-#define func_8038DE50_Glob func_8038DE50_Glob__func_8038CFF4
-typedef struct func_8038DE50_Glob {
+#define D_8001EAD0 D_8001EAD0__cpuHunterMove
+#define D_8001EB64 D_8001EB64__cpuHunterMove
+#define D_801BBBF0 D_801BBBF0__cpuHunterMove
+#define D_801BBC8C D_801BBC8C__cpuHunterMove
+#define D_801BBCAC D_801BBCAC__cpuHunterMove
+#define D_801BC03C D_801BC03C__cpuHunterMove
+#define D_801BC3D8 D_801BC3D8__cpuHunterMove
+#define func_8001EAD0 func_8001EAD0__cpuHunterMove
+#define func_8001EB64 func_8001EB64__cpuHunterMove
+#define func_8001EF38 func_8001EF38__cpuHunterMove
+#define func_8010843C func_8010843C__cpuHunterMove
+#define func_8022559C func_8022559C__cpuHunterMove
+#define func_80228C20 func_80228C20__cpuHunterMove
+#define func_80228D90 func_80228D90__cpuHunterMove
+#define func_80228FD0 func_80228FD0__cpuHunterMove
+#define func_80229260 func_80229260__cpuHunterMove
+#define func_802292D0 func_802292D0__cpuHunterMove
+#define func_8022B640 func_8022B640__cpuHunterMove
+#define cpuHunterAttackThink_Glob cpuHunterAttackThink_Glob__cpuHunterMove
+typedef struct cpuHunterAttackThink_Glob {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xAB0];
     f32 unkB90;
     u8 pad2[0x49D];
     u8 unk1031;
-} func_8038DE50_Glob;
-extern func_8038DE50_Glob D_801BBBF0;
+} cpuHunterAttackThink_Glob;
+extern cpuHunterAttackThink_Glob D_801BBBF0;
 extern u8 D_801BC3D8;
 
 
@@ -67,35 +67,35 @@ extern s32 func_80229260();
 extern void func_802292D0();
 extern s32 func_8022B640();
 
-typedef struct func_8038CFF4_StructT {
+typedef struct cpuHunterMove_StructT {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_8038CFF4_StructT;
+} cpuHunterMove_StructT;
 
-typedef struct func_8038CFF4_StructU {
+typedef struct cpuHunterMove_StructU {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x4C];
-    func_8038CFF4_StructT *unk5C;
-} func_8038CFF4_StructU;
+    cpuHunterMove_StructT *unk5C;
+} cpuHunterMove_StructU;
 
-typedef struct func_8038CFF4_StructPos {
+typedef struct cpuHunterMove_StructPos {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8038CFF4_StructPos;
+} cpuHunterMove_StructPos;
 
-typedef struct func_8038CFF4_StructE {
+typedef struct cpuHunterMove_StructE {
     u8 pad0[0x2C];
-    func_8038CFF4_StructPos *unk2C;
-} func_8038CFF4_StructE;
+    cpuHunterMove_StructPos *unk2C;
+} cpuHunterMove_StructE;
 
-typedef struct func_8038CFF4_StructG {
+typedef struct cpuHunterMove_StructG {
     u8 padG[0xDC];
     s32 unkDC;
     u8 padE0[0xC];
-    func_8038CFF4_StructU *unkEC;
+    cpuHunterMove_StructU *unkEC;
     u8 padF0[0x142];
     s16 unk232;
     u8 pad234[0x218];
@@ -103,9 +103,9 @@ typedef struct func_8038CFF4_StructG {
     f32 unkB90;
     u8 padB94[0x49D];
     u8 unk1031;
-} func_8038CFF4_StructG;
+} cpuHunterMove_StructG;
 
-typedef struct func_8038CFF4_StructS {
+typedef struct cpuHunterMove_StructS {
     u8 pad0[4];
     s16 unk4;
     s16 unk6;
@@ -134,11 +134,11 @@ typedef struct func_8038CFF4_StructS {
     u8 unk328;
     u8 unk329;
     s16 unk32A;
-} func_8038CFF4_StructS;
+} cpuHunterMove_StructS;
 
-typedef struct func_8038CFF4_StructP {
+typedef struct cpuHunterMove_StructP {
     u8 pad0[0xC];
-    func_8038CFF4_StructU *unkC;
+    cpuHunterMove_StructU *unkC;
     u8 pad10[0x80];
     u8 unk90;
     u8 unk91;
@@ -148,20 +148,20 @@ typedef struct func_8038CFF4_StructP {
     u8 pad96[2];
     s16 unk98;
     s16 unk9A;
-} func_8038CFF4_StructP;
+} cpuHunterMove_StructP;
 
-typedef struct func_8038CFF4_StructO {
+typedef struct cpuHunterMove_StructO {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_StructO;
+} cpuHunterMove_StructO;
 
 extern u8 D_801BC03C;
 #define GG D_801BBBF0
 #define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GEC (*(func_8038CFF4_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
+#define GEC (*(cpuHunterMove_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 #define B30(p) (*((u8 *)(p) + 0x30))
@@ -190,43 +190,43 @@ extern u8 D_801BC03C;
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#undef func_8038DE50_Glob
-#define D_8001EAD0 D_8001EAD0__func_8038CFF4_3e4561dd
-#define D_8001EB64 D_8001EB64__func_8038CFF4_3e4561dd
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_3e4561dd
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_3e4561dd
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_3e4561dd
-#define D_801BC03C D_801BC03C__func_8038CFF4_3e4561dd
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_3e4561dd
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_3e4561dd
-#define func_8001EB64 func_8001EB64__func_8038CFF4_3e4561dd
-#define func_8001EF38 func_8001EF38__func_8038CFF4_3e4561dd
-#define func_8010843C func_8010843C__func_8038CFF4_3e4561dd
-#define func_8022559C func_8022559C__func_8038CFF4_3e4561dd
-#define func_80228C20 func_80228C20__func_8038CFF4_3e4561dd
-#define func_80228D90 func_80228D90__func_8038CFF4_3e4561dd
-#define func_80228FD0 func_80228FD0__func_8038CFF4_3e4561dd
-#define func_80229260 func_80229260__func_8038CFF4_3e4561dd
-#define func_802292D0 func_802292D0__func_8038CFF4_3e4561dd
-#define func_8022B640 func_8022B640__func_8038CFF4_3e4561dd
-#define func_8038CFF4_StructE func_8038CFF4_StructE__func_8038CFF4_3e4561dd
-#define func_8038CFF4_StructG func_8038CFF4_StructG__func_8038CFF4_3e4561dd
-#define func_8038CFF4_StructO func_8038CFF4_StructO__func_8038CFF4_3e4561dd
-#define func_8038CFF4_StructP func_8038CFF4_StructP__func_8038CFF4_3e4561dd
-#define func_8038CFF4_StructPos func_8038CFF4_StructPos__func_8038CFF4_3e4561dd
-#define func_8038CFF4_StructS func_8038CFF4_StructS__func_8038CFF4_3e4561dd
-#define func_8038CFF4_StructT func_8038CFF4_StructT__func_8038CFF4_3e4561dd
-#define func_8038CFF4_StructU func_8038CFF4_StructU__func_8038CFF4_3e4561dd
-#define func_8038DE50_Glob func_8038DE50_Glob__func_8038CFF4_3e4561dd
-typedef struct func_8038DE50_Glob {
+#undef cpuHunterAttackThink_Glob
+#define D_8001EAD0 D_8001EAD0__cpuHunterMove_3e4561dd
+#define D_8001EB64 D_8001EB64__cpuHunterMove_3e4561dd
+#define D_801BBBF0 D_801BBBF0__cpuHunterMove_3e4561dd
+#define D_801BBC8C D_801BBC8C__cpuHunterMove_3e4561dd
+#define D_801BBCAC D_801BBCAC__cpuHunterMove_3e4561dd
+#define D_801BC03C D_801BC03C__cpuHunterMove_3e4561dd
+#define D_801BC3D8 D_801BC3D8__cpuHunterMove_3e4561dd
+#define func_8001EAD0 func_8001EAD0__cpuHunterMove_3e4561dd
+#define func_8001EB64 func_8001EB64__cpuHunterMove_3e4561dd
+#define func_8001EF38 func_8001EF38__cpuHunterMove_3e4561dd
+#define func_8010843C func_8010843C__cpuHunterMove_3e4561dd
+#define func_8022559C func_8022559C__cpuHunterMove_3e4561dd
+#define func_80228C20 func_80228C20__cpuHunterMove_3e4561dd
+#define func_80228D90 func_80228D90__cpuHunterMove_3e4561dd
+#define func_80228FD0 func_80228FD0__cpuHunterMove_3e4561dd
+#define func_80229260 func_80229260__cpuHunterMove_3e4561dd
+#define func_802292D0 func_802292D0__cpuHunterMove_3e4561dd
+#define func_8022B640 func_8022B640__cpuHunterMove_3e4561dd
+#define cpuHunterMove_StructE cpuHunterMove_StructE__cpuHunterMove_3e4561dd
+#define cpuHunterMove_StructG cpuHunterMove_StructG__cpuHunterMove_3e4561dd
+#define cpuHunterMove_StructO cpuHunterMove_StructO__cpuHunterMove_3e4561dd
+#define cpuHunterMove_StructP cpuHunterMove_StructP__cpuHunterMove_3e4561dd
+#define cpuHunterMove_StructPos cpuHunterMove_StructPos__cpuHunterMove_3e4561dd
+#define cpuHunterMove_StructS cpuHunterMove_StructS__cpuHunterMove_3e4561dd
+#define cpuHunterMove_StructT cpuHunterMove_StructT__cpuHunterMove_3e4561dd
+#define cpuHunterMove_StructU cpuHunterMove_StructU__cpuHunterMove_3e4561dd
+#define cpuHunterAttackThink_Glob cpuHunterAttackThink_Glob__cpuHunterMove_3e4561dd
+typedef struct cpuHunterAttackThink_Glob {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xAB0];
     f32 unkB90;
     u8 pad2[0x49D];
     u8 unk1031;
-} func_8038DE50_Glob;
-extern func_8038DE50_Glob D_801BBBF0;
+} cpuHunterAttackThink_Glob;
+extern cpuHunterAttackThink_Glob D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 
@@ -247,35 +247,35 @@ extern s32 func_80229260();
 extern void func_802292D0();
 extern s32 func_8022B640();
 
-typedef struct func_8038CFF4_StructT {
+typedef struct cpuHunterMove_StructT {
     u8 pad0[0x1C];
     s32 unk1C;
-} func_8038CFF4_StructT;
+} cpuHunterMove_StructT;
 
-typedef struct func_8038CFF4_StructU {
+typedef struct cpuHunterMove_StructU {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x4C];
-    func_8038CFF4_StructT *unk5C;
-} func_8038CFF4_StructU;
+    cpuHunterMove_StructT *unk5C;
+} cpuHunterMove_StructU;
 
-typedef struct func_8038CFF4_StructPos {
+typedef struct cpuHunterMove_StructPos {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_8038CFF4_StructPos;
+} cpuHunterMove_StructPos;
 
-typedef struct func_8038CFF4_StructE {
+typedef struct cpuHunterMove_StructE {
     u8 pad0[0x2C];
-    func_8038CFF4_StructPos *unk2C;
-} func_8038CFF4_StructE;
+    cpuHunterMove_StructPos *unk2C;
+} cpuHunterMove_StructE;
 
-typedef struct func_8038CFF4_StructG {
+typedef struct cpuHunterMove_StructG {
     u8 padG[0xDC];
     s32 unkDC;
     u8 padE0[0xC];
-    func_8038CFF4_StructU *unkEC;
+    cpuHunterMove_StructU *unkEC;
     u8 padF0[0x142];
     s16 unk232;
     u8 pad234[0x218];
@@ -283,9 +283,9 @@ typedef struct func_8038CFF4_StructG {
     f32 unkB90;
     u8 padB94[0x49D];
     u8 unk1031;
-} func_8038CFF4_StructG;
+} cpuHunterMove_StructG;
 
-typedef struct func_8038CFF4_StructS {
+typedef struct cpuHunterMove_StructS {
     u8 pad0[4];
     s16 unk4;
     s16 unk6;
@@ -314,11 +314,11 @@ typedef struct func_8038CFF4_StructS {
     u8 unk328;
     u8 unk329;
     s16 unk32A;
-} func_8038CFF4_StructS;
+} cpuHunterMove_StructS;
 
-typedef struct func_8038CFF4_StructP {
+typedef struct cpuHunterMove_StructP {
     u8 pad0[0xC];
-    func_8038CFF4_StructU *unkC;
+    cpuHunterMove_StructU *unkC;
     u8 pad10[0x80];
     u8 unk90;
     u8 unk91;
@@ -328,31 +328,31 @@ typedef struct func_8038CFF4_StructP {
     u8 pad96[2];
     s16 unk98;
     s16 unk9A;
-} func_8038CFF4_StructP;
+} cpuHunterMove_StructP;
 
-typedef struct func_8038CFF4_StructO {
+typedef struct cpuHunterMove_StructO {
     u8 pad0[2];
     s16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8038CFF4_StructO;
+} cpuHunterMove_StructO;
 
 #define GG D_801BBBF0
 #define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GEC (*(func_8038CFF4_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
+#define GEC (*(cpuHunterMove_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
 #define B32(p) (*((u8 *)(p) + 0x32))
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 #define B30(p) (*((u8 *)(p) + 0x30))
 
-void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
+void cpuHunterMove(cpuHunterMove_StructP *arg0, s32 arg1) {
     s16 sp56;
     s16 sp54;
-    func_8038CFF4_StructO *sp50;
-    func_8038CFF4_StructS *a1;
-    func_8038CFF4_StructS *t1;
+    cpuHunterMove_StructO *sp50;
+    cpuHunterMove_StructS *a1;
+    cpuHunterMove_StructS *t1;
     u8 sp47;
-    func_8038CFF4_StructE *sp40;
+    cpuHunterMove_StructE *sp40;
     f32 sp3C;
     const s32 desiredVariation = 1;
     s32 activeEntity;
@@ -365,30 +365,30 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
     sp54 = (s16)(0x2800 - G232) & 0x1FFF;
     activeEntity = GG.unkDC;
     if (arg0->unkC->unkC == activeEntity) {
-        sp50 = (func_8038CFF4_StructO *)D_801BBC8C;
+        sp50 = (cpuHunterMove_StructO *)D_801BBC8C;
     } else {
-        sp50 = (func_8038CFF4_StructO *)D_801BBCAC;
+        sp50 = (cpuHunterMove_StructO *)D_801BBCAC;
     }
     if (arg0->unkC->unkC == activeEntity) {
-        a1 = (func_8038CFF4_StructS *)&D_801BC03C;
+        a1 = (cpuHunterMove_StructS *)&D_801BC03C;
     } else {
-        a1 = (func_8038CFF4_StructS *)&D_801BC3D8;
+        a1 = (cpuHunterMove_StructS *)&D_801BC3D8;
     }
     if (arg0->unkC->unkC == activeEntity) {
-        t1 = (func_8038CFF4_StructS *)&D_801BC3D8;
+        t1 = (cpuHunterMove_StructS *)&D_801BC3D8;
     } else {
-        t1 = (func_8038CFF4_StructS *)&D_801BC03C;
+        t1 = (cpuHunterMove_StructS *)&D_801BC03C;
     }
     if ((s32)t1 == (s32)&D_801BBBF0 + 0x44C) {
-        arg1 = ((func_8038CFF4_StructU *)activeEntity)->unk5C->unk1C;
+        arg1 = ((cpuHunterMove_StructU *)activeEntity)->unk5C->unk1C;
     } else {
         arg1 = GEC->unk5C->unk1C;
     }
     sp47 = func_8022559C(arg1, a1);
     if (arg0->unkC->unkC == GG.unkDC) {
-        sp40 = *(func_8038CFF4_StructE **)((u8 *)&D_801BBBF0 + 0xE0);
+        sp40 = *(cpuHunterMove_StructE **)((u8 *)&D_801BBBF0 + 0xE0);
     } else {
-        sp40 = *(func_8038CFF4_StructE **)((u8 *)&D_801BBBF0 + 0xF0);
+        sp40 = *(cpuHunterMove_StructE **)((u8 *)&D_801BBBF0 + 0xF0);
     }
     if ((arg0->unk91 == 1) && (GG.unk1031 == 7)) {
         arg0->unk91 = 2;
@@ -596,40 +596,40 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#undef func_8038CFF4_StructE
-#undef func_8038CFF4_StructG
-#undef func_8038CFF4_StructO
-#undef func_8038CFF4_StructP
-#undef func_8038CFF4_StructPos
-#undef func_8038CFF4_StructS
-#undef func_8038CFF4_StructT
-#undef func_8038CFF4_StructU
-#undef func_8038DE50_Glob
+#undef cpuHunterMove_StructE
+#undef cpuHunterMove_StructG
+#undef cpuHunterMove_StructO
+#undef cpuHunterMove_StructP
+#undef cpuHunterMove_StructPos
+#undef cpuHunterMove_StructS
+#undef cpuHunterMove_StructT
+#undef cpuHunterMove_StructU
+#undef cpuHunterAttackThink_Glob
 #define B30(p) (*((u8 *)(p) + 0x30))
 #define B32(p) (*((u8 *)(p) + 0x32))
-#define D_8001EAD0 D_8001EAD0__func_8038CFF4
-#define D_8001EB64 D_8001EB64__func_8038CFF4
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
+#define D_8001EAD0 D_8001EAD0__cpuHunterMove
+#define D_8001EB64 D_8001EB64__cpuHunterMove
+#define D_801BBBF0 D_801BBBF0__cpuHunterMove
+#define D_801BBC8C D_801BBC8C__cpuHunterMove
+#define D_801BBCAC D_801BBCAC__cpuHunterMove
+#define D_801BC03C D_801BC03C__cpuHunterMove
+#define D_801BC3D8 D_801BC3D8__cpuHunterMove
 #define G232 (*(s16 *)((u8 *)&D_801BBBF0 + 0x232))
-#define GEC (*(func_8038CFF4_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
+#define GEC (*(cpuHunterMove_StructU **)((u8 *)&D_801BBBF0 + 0xEC))
 #define GG D_801BBBF0
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_8001EF38 func_8001EF38__func_8038CFF4
-#define func_8010843C func_8010843C__func_8038CFF4
-#define func_8022559C func_8022559C__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_80229260 func_80229260__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8022B640 func_8022B640__func_8038CFF4
-#define func_8038DE50_Glob func_8038DE50_Glob__func_8038CFF4
+#define func_8001EAD0 func_8001EAD0__cpuHunterMove
+#define func_8001EB64 func_8001EB64__cpuHunterMove
+#define func_8001EF38 func_8001EF38__cpuHunterMove
+#define func_8010843C func_8010843C__cpuHunterMove
+#define func_8022559C func_8022559C__cpuHunterMove
+#define func_80228C20 func_80228C20__cpuHunterMove
+#define func_80228D90 func_80228D90__cpuHunterMove
+#define func_80228FD0 func_80228FD0__cpuHunterMove
+#define func_80229260 func_80229260__cpuHunterMove
+#define func_802292D0 func_802292D0__cpuHunterMove
+#define func_8022B640 func_8022B640__cpuHunterMove
+#define cpuHunterAttackThink_Glob cpuHunterAttackThink_Glob__cpuHunterMove
 #undef GG
 #undef G232
 #undef GEC
@@ -654,10 +654,10 @@ void func_8038CFF4(func_8038CFF4_StructP *arg0, s32 arg1) {
 #undef func_80229260
 #undef func_802292D0
 #undef func_8022B640
-#undef func_8038DE50_Glob
+#undef cpuHunterAttackThink_Glob
 
 
-typedef struct func_8038DB8C_StructA {
+typedef struct cpuHunterChooseAttack_StructA {
     u8 pad0[0x92];
     u8 unk92;
     u8 pad93[0x6];
@@ -666,9 +666,9 @@ typedef struct func_8038DB8C_StructA {
     u8 unkA0;
     u8 unkA1;
     u8 unkA2;
-} func_8038DB8C_StructA;
+} cpuHunterChooseAttack_StructA;
 
-typedef struct func_8038DB8C_StructB {
+typedef struct cpuHunterChooseAttack_StructB {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x34];
@@ -678,23 +678,23 @@ typedef struct func_8038DB8C_StructB {
     u8 padA7[0x231];
     u8 unk2D8;
     u8 unk2D9;
-} func_8038DB8C_StructB;
+} cpuHunterChooseAttack_StructB;
 
-typedef struct func_8038DB8C_StructC {
+typedef struct cpuHunterChooseAttack_StructC {
     u8 pad0[0x30];
     struct {
         u32 a : 11;
         u32 b : 2;
         u32 c : 19;
     } unk30;
-} func_8038DB8C_StructC;
+} cpuHunterChooseAttack_StructC;
 
 extern void func_802294BC();
 extern void func_80229CE0();
 extern s32 func_8022B640();
 extern u8 D_801BC3D8;
 
-s32 func_8038DB8C(func_8038DB8C_StructA *arg0, func_8038DB8C_StructB *arg1, func_8038DB8C_StructC *arg2) {
+s32 cpuHunterChooseAttack(cpuHunterChooseAttack_StructA *arg0, cpuHunterChooseAttack_StructB *arg1, cpuHunterChooseAttack_StructC *arg2) {
     u8 v;
     u8 w;
 
@@ -751,18 +751,18 @@ done:;
 }
 
 
-typedef struct func_8038DDC0_Struct {
+typedef struct cpuHunterAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x90];
     u8 unkA0;
-} func_8038DDC0_Struct;
+} cpuHunterAttackThinkInit_Struct;
 
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
-extern void func_8038DE50();
+extern void cpuHunterAttackThink();
 
-void func_8038DDC0(func_8038DDC0_Struct *arg0, void *arg1) {
+void cpuHunterAttackThinkInit(cpuHunterAttackThinkInit_Struct *arg0, void *arg1) {
     void *var_a1;
     void *var_a2;
 
@@ -778,12 +778,12 @@ void func_8038DDC0(func_8038DDC0_Struct *arg0, void *arg1) {
     }
     func_80229500(arg0, var_a1, var_a2);
     arg0->unkA0 = 1;
-    func_8038DB8C(arg0, var_a1, var_a2);
-    func_800058DC(arg0, func_8038DE50);
+    cpuHunterChooseAttack(arg0, var_a1, var_a2);
+    func_800058DC(arg0, cpuHunterAttackThink);
 }
 
 
-typedef struct func_8038DE50_Struct {
+typedef struct cpuHunterAttackThink_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad1[0x81];
@@ -796,59 +796,59 @@ typedef struct func_8038DE50_Struct {
     u8 unkA8;
     u8 pad5[0x7];
     s32 unkB0;
-} func_8038DE50_Struct;
+} cpuHunterAttackThink_Struct;
 
-typedef struct func_8038DE50_Bits38 {
+typedef struct cpuHunterAttackThink_Bits38 {
     u32 hi : 1;
     u32 pad : 2;
     u32 b28 : 1;
     u32 rest : 28;
-} func_8038DE50_Bits38;
+} cpuHunterAttackThink_Bits38;
 
-typedef struct func_8038DE50_Ctl {
+typedef struct cpuHunterAttackThink_Ctl {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x2C];
     u16 unk30;
     u8 pad32[6];
-    func_8038DE50_Bits38 unk38;
-} func_8038DE50_Ctl;
+    cpuHunterAttackThink_Bits38 unk38;
+} cpuHunterAttackThink_Ctl;
 
-typedef struct func_8038DE50_Glob {
+typedef struct cpuHunterAttackThink_Glob {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xAB0];
     f32 unkB90;
     u8 pad2[0x49D];
     u8 unk1031;
-} func_8038DE50_Glob;
+} cpuHunterAttackThink_Glob;
 
-extern func_8038DE50_Glob D_801BBBF0;
+extern cpuHunterAttackThink_Glob D_801BBBF0;
 extern s32 func_8022AB58();
 extern void func_8022B3E0();
 
-#define CALL() func_8038DB8C((func_8038DB8C_StructA *)arg0, (func_8038DB8C_StructB *)a, b)
+#define CALL() cpuHunterChooseAttack((cpuHunterChooseAttack_StructA *)arg0, (cpuHunterChooseAttack_StructB *)a, b)
 
 #undef CALL
-#define D_801BBBF0 D_801BBBF0__func_8038DE50
-#define func_8038DB8C func_8038DB8C__func_8038DE50
-#define func_8038DB8C_StructA func_8038DB8C_StructA__func_8038DE50
-#define func_8038DB8C_StructB func_8038DB8C_StructB__func_8038DE50
-#define func_8038DB8C_StructC func_8038DB8C_StructC__func_8038DE50
-#define func_8038DE50_Bits38 func_8038DE50_Bits38__func_8038DE50
-#define func_8038DE50_Ctl func_8038DE50_Ctl__func_8038DE50
-#define func_8038DE50_Glob func_8038DE50_Glob__func_8038DE50
-#define func_8038DE50_Struct func_8038DE50_Struct__func_8038DE50
-typedef struct func_8038DE50_Glob {
+#define D_801BBBF0 D_801BBBF0__cpuHunterAttackThink
+#define cpuHunterChooseAttack cpuHunterChooseAttack__cpuHunterAttackThink
+#define cpuHunterChooseAttack_StructA cpuHunterChooseAttack_StructA__cpuHunterAttackThink
+#define cpuHunterChooseAttack_StructB cpuHunterChooseAttack_StructB__cpuHunterAttackThink
+#define cpuHunterChooseAttack_StructC cpuHunterChooseAttack_StructC__cpuHunterAttackThink
+#define cpuHunterAttackThink_Bits38 cpuHunterAttackThink_Bits38__cpuHunterAttackThink
+#define cpuHunterAttackThink_Ctl cpuHunterAttackThink_Ctl__cpuHunterAttackThink
+#define cpuHunterAttackThink_Glob cpuHunterAttackThink_Glob__cpuHunterAttackThink
+#define cpuHunterAttackThink_Struct cpuHunterAttackThink_Struct__cpuHunterAttackThink
+typedef struct cpuHunterAttackThink_Glob {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xAB0];
     f32 unkB90;
     u8 pad2[0x49D];
     u8 unk1031;
-} func_8038DE50_Glob;
-extern func_8038DE50_Glob D_801BBBF0;
-typedef struct func_8038DB8C_StructA {
+} cpuHunterAttackThink_Glob;
+extern cpuHunterAttackThink_Glob D_801BBBF0;
+typedef struct cpuHunterChooseAttack_StructA {
     u8 pad0[0x92];
     u8 unk92;
     u8 pad93[0x6];
@@ -857,8 +857,8 @@ typedef struct func_8038DB8C_StructA {
     u8 unkA0;
     u8 unkA1;
     u8 unkA2;
-} func_8038DB8C_StructA;
-typedef struct func_8038DB8C_StructB {
+} cpuHunterChooseAttack_StructA;
+typedef struct cpuHunterChooseAttack_StructB {
     s16 unk0;
     s16 unk2;
     u8 pad4[0x34];
@@ -868,39 +868,39 @@ typedef struct func_8038DB8C_StructB {
     u8 padA7[0x231];
     u8 unk2D8;
     u8 unk2D9;
-} func_8038DB8C_StructB;
-typedef struct func_8038DB8C_StructC {
+} cpuHunterChooseAttack_StructB;
+typedef struct cpuHunterChooseAttack_StructC {
     u8 pad0[0x30];
     struct {
         u32 a : 11;
         u32 b : 2;
         u32 c : 19;
     } unk30;
-} func_8038DB8C_StructC;
-s32 func_8038DB8C(func_8038DB8C_StructA *arg0, func_8038DB8C_StructB *arg1, func_8038DB8C_StructC *arg2);
+} cpuHunterChooseAttack_StructC;
+s32 cpuHunterChooseAttack(cpuHunterChooseAttack_StructA *arg0, cpuHunterChooseAttack_StructB *arg1, cpuHunterChooseAttack_StructC *arg2);
 
 
-typedef struct func_8038DE50_Struct {
+typedef struct cpuHunterAttackThink_Struct {
     u8 pad0[0xC]; s32 unkC; u8 pad1[0x81]; u8 unk91;
     u8 pad2[8]; s16 unk9A; u8 pad3[4]; u8 unkA0;
     u8 pad4[7]; u8 unkA8; u8 pad5[7]; s32 unkB0;
-} func_8038DE50_Struct;
-typedef struct func_8038DE50_Bits38 {
+} cpuHunterAttackThink_Struct;
+typedef struct cpuHunterAttackThink_Bits38 {
     u32 hi : 1; u32 pad : 2; u32 b28 : 1; u32 rest : 28;
-} func_8038DE50_Bits38;
-typedef struct func_8038DE50_Ctl {
+} cpuHunterAttackThink_Bits38;
+typedef struct cpuHunterAttackThink_Ctl {
     s16 unk0; s16 unk2; u8 pad4[0x2C]; u16 unk30;
-    u8 pad32[6]; func_8038DE50_Bits38 unk38;
-} func_8038DE50_Ctl;
-#define CALL() func_8038DB8C((func_8038DB8C_StructA *)arg0, (func_8038DB8C_StructB *)a, b)
+    u8 pad32[6]; cpuHunterAttackThink_Bits38 unk38;
+} cpuHunterAttackThink_Ctl;
+#define CALL() cpuHunterChooseAttack((cpuHunterChooseAttack_StructA *)arg0, (cpuHunterChooseAttack_StructB *)a, b)
 
-void func_8038DE50(func_8038DE50_Struct *arg0, s32 arg1) {
-    func_8038DE50_Ctl *a;
-    func_8038DB8C_StructC *b;
+void cpuHunterAttackThink(cpuHunterAttackThink_Struct *arg0, s32 arg1) {
+    cpuHunterAttackThink_Ctl *a;
+    cpuHunterChooseAttack_StructC *b;
     u32 sub;
 
-    a = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038DE50_Ctl *)&D_801BC03C : (func_8038DE50_Ctl *)&D_801BC3D8;
-    b = (D_801BBBF0.unkDC == arg0->unkC) ? (func_8038DB8C_StructC *)&D_801BC3D8 : (func_8038DB8C_StructC *)&D_801BC03C;
+    a = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHunterAttackThink_Ctl *)&D_801BC03C : (cpuHunterAttackThink_Ctl *)&D_801BC3D8;
+    b = (D_801BBBF0.unkDC == arg0->unkC) ? (cpuHunterChooseAttack_StructC *)&D_801BC3D8 : (cpuHunterChooseAttack_StructC *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         CALL(); arg0->unkA8 = 0; return;
     }
@@ -908,7 +908,7 @@ void func_8038DE50(func_8038DE50_Struct *arg0, s32 arg1) {
         arg0->unkA8 = 1; return;
     }
     if (D_801BBBF0.unk1031 == 7) {
-        arg0->unkB0 = (s32)func_8038DE50;
+        arg0->unkB0 = (s32)cpuHunterAttackThink;
         func_800058DC((s32)arg0, func_8022B3E0); return;
     }
     if ((a->unk2 < a->unk0 / 5) && (arg0->unkA0 != 0) && !(arg0->unk9A & 0x20)) {
@@ -931,15 +931,15 @@ void func_8038DE50(func_8038DE50_Struct *arg0, s32 arg1) {
 }
 #undef CALL
 #undef D_801BBBF0
-#undef func_8038DB8C
-#undef func_8038DB8C_StructA
-#undef func_8038DB8C_StructB
-#undef func_8038DB8C_StructC
-#undef func_8038DE50_Bits38
-#undef func_8038DE50_Ctl
-#undef func_8038DE50_Glob
-#undef func_8038DE50_Struct
-#define CALL() func_8038DB8C((func_8038DB8C_StructA *)arg0, (func_8038DB8C_StructB *)a, b)
+#undef cpuHunterChooseAttack
+#undef cpuHunterChooseAttack_StructA
+#undef cpuHunterChooseAttack_StructB
+#undef cpuHunterChooseAttack_StructC
+#undef cpuHunterAttackThink_Bits38
+#undef cpuHunterAttackThink_Ctl
+#undef cpuHunterAttackThink_Glob
+#undef cpuHunterAttackThink_Struct
+#define CALL() cpuHunterChooseAttack((cpuHunterChooseAttack_StructA *)arg0, (cpuHunterChooseAttack_StructB *)a, b)
 #undef CALL
 
 extern void func_8022A834(void *, void *);

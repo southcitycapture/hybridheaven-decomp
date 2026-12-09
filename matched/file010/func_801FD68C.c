@@ -17,7 +17,7 @@ void *func_801FD68C(struct func_801FCE0C_Struct *arg0) {
     void *r;
     struct func_801FD68C_Struct *s1;
 
-    t = *(u16 *)((u8 *)arg0 + 0xA2);
+    t = arg0->unkA2;
     s1 = ((struct func_801FD68C_Struct **)D_80217434)[arg0->unk91];
     r = func_801FDB90(s1->unkC * D_8001EAD0((s16)t) + func_8001EB64((s16)t) * s1->unk4 + arg0->unk94, arg0->unk98 + s1->unk8, s1->unkC * func_8001EB64((s16)t) - D_8001EAD0((s16)t) * s1->unk4 + arg0->unk9C, s1->unk10);
     if (r != 0) {

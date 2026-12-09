@@ -1,9 +1,9 @@
 #include "context.h"
 
 void func_8000B258(s32 arg0, void *arg1) {
-#define a ((f32 (*)[4])arg0)
-#define b ((f32 (*)[4])arg1)
     f32 t[4][4];
+    f32 (*a)[4] = (f32 (*)[4])arg0;
+    f32 (*b)[4] = arg1;
 
     t[0][0] = b[0][0]*a[0][0] + b[1][0]*a[0][1] + b[2][0]*a[0][2];
     t[0][1] = b[0][1]*a[0][0] + b[1][1]*a[0][1] + b[2][1]*a[0][2];
@@ -34,5 +34,3 @@ void func_8000B258(s32 arg0, void *arg1) {
     a[2][3] = 0.0f;
     a[3][3] = 1.0f;
 }
-#undef a
-#undef b

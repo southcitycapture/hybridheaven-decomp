@@ -35,18 +35,16 @@ void func_801334A4(func_801334A4_Struct *arg0, func_801334A4_StructC **arg1) {
     s32 a;
     s16 k;
     s16 t;
-    s32 div;
     func_801334A4_StructC **p;
 
     arg0->unk96 = arg0->unk96 + 1;
-    div = 38;
     i = 1;
     if (arg0->unk91 > 0) {
         p = arg1 + 1;
         a = 0x2000;
         do {
             (*p)->unk30->unk4B = arg0->unk94 * 2;
-            d = (f64)(a / div);
+            d = (f64)(a / 38);
             t = (s32)(d + d);
             r = func_8001EAD0(t);
             (*p)->unk30->unk4 = (f64)(*p)->unk30->unk4 + (f64)r;

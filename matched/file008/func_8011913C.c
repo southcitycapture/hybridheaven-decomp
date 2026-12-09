@@ -111,7 +111,7 @@ extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern void func_80117650(f32, f32, f32, f32, f32, f32);
-extern void func_80118038(void *, void *);
+extern void cam_operation1_selfview_init(void *, void *);
 extern void func_80119F9C(void *, void *);
 extern void func_8011A148(s16, s16, s16, void *, void *, void *);
 extern void func_8011E480(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
@@ -165,7 +165,7 @@ void func_8011913C(func_8011913C_Struct0 *arg0) {
 extern void func_80117F64();
         func_80117F64(arg0);
     }
-    func_80118038(D_801BBB90, D_801BBB92);
+    cam_operation1_selfview_init(D_801BBB90, D_801BBB92);
     if (PITCH >= 0x601) {
         PITCH = 0x600;
     }

@@ -1,0 +1,15 @@
+#include "common.h"
+
+extern const u8 D_8024A350[];
+extern void func_80005700(void *);
+extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
+struct obj061Main_Struct {
+    u8 pad[0x3C];
+    u16 unk3C;
+};
+void obj061Main(struct obj061Main_Struct *arg0, s32 arg1) {
+    if (arg0->unk3C++ > 0) {
+        func_8011AAF4(D_8024A350, 0x50, arg0, 0, 1, 0.0f, 465.0f, -74.0f, -117.0f, 0.0f, 265.0f, -138.0f, -72.0f, 0.0f, 50.0f, -1, -1);
+        func_80005700(arg0);
+    }
+}

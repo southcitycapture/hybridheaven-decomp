@@ -15,7 +15,7 @@ extern u8 func_8024ADE0[];
 extern s32 func_800178E8(void);
 void func_8024AD4C(arg0, arg1)
 struct func_8024AC24_Struct *arg0;
-volatile s32 arg1;
+s32 arg1;
 {
     s32 t = arg0->unk5C;
     if (func_80010550(arg1, t) != 0) {

@@ -59,7 +59,7 @@ extern u8 D_801BBAE8[];
 extern u8 D_801BBAEA[];
 extern u8 D_801BBBF0[];
 
-typedef struct func_8010F6E0_StructC {
+typedef struct cam_danjon_init1_StructC {
     u8 pad0[0x18];
     f32 f18;
     f32 f1C;
@@ -73,9 +73,9 @@ typedef struct func_8010F6E0_StructC {
     f32 f3C;
     f32 f40;
     f32 f44;
-} func_8010F6E0_StructC;
+} cam_danjon_init1_StructC;
 
-typedef struct func_8010F6E0_StructD {
+typedef struct cam_danjon_init1_StructD {
     u8 pad0[0x4];
     f32 f4;
     f32 f8;
@@ -84,23 +84,23 @@ typedef struct func_8010F6E0_StructD {
     f32 f18;
     f32 f1C;
     f32 f20;
-} func_8010F6E0_StructD;
+} cam_danjon_init1_StructD;
 
-typedef struct func_8010F6E0_StructB {
+typedef struct cam_danjon_init1_StructB {
     u8 pad0[0x22];
     u8 f22;
     u8 pad23[0xD];
-    func_8010F6E0_StructD *f30;
-} func_8010F6E0_StructB;
+    cam_danjon_init1_StructD *f30;
+} cam_danjon_init1_StructB;
 
-typedef struct func_8010F6E0_StructE {
+typedef struct cam_danjon_init1_StructE {
     u8 pad0[0x2C];
-    func_8010F6E0_StructC *f2C;
-} func_8010F6E0_StructE;
+    cam_danjon_init1_StructC *f2C;
+} cam_danjon_init1_StructE;
 
-typedef struct func_8010F6E0_StructA {
+typedef struct cam_danjon_init1_StructA {
     u8 pad0[0x24];
-    func_8010F6E0_StructE *f24;
+    cam_danjon_init1_StructE *f24;
     u8 pad28[0x68];
     f32 f90;
     f32 f94;
@@ -108,14 +108,14 @@ typedef struct func_8010F6E0_StructA {
     f32 f9C;
     f32 fA0;
     f32 fA4;
-} func_8010F6E0_StructA;
+} cam_danjon_init1_StructA;
 
-typedef struct func_8010F6E0_StructG {
+typedef struct cam_danjon_init1_StructG {
     u8 pad0[0x54];
     void *f54;
     u8 pad58[0x8C];
-    struct func_8010F6E0_StructA *fE4;
-    func_8010F6E0_StructE *fE8;
+    struct cam_danjon_init1_StructA *fE4;
+    cam_danjon_init1_StructE *fE8;
     u8 padEC[0x1B0];
     f32 f29C;
     f32 f2A0;
@@ -123,13 +123,13 @@ typedef struct func_8010F6E0_StructG {
     u8 f2AC;
     u8 pad2AD[0x8];
     u8 f2B5;
-} func_8010F6E0_StructG;
+} cam_danjon_init1_StructG;
 
-typedef struct func_8010F6E0_StructArg1 {
+typedef struct cam_danjon_init1_StructArg1 {
     u8 pad0[4];
-    func_8010F6E0_StructB *f4;
-    func_8010F6E0_StructB *f8;
-} func_8010F6E0_StructArg1;
+    cam_danjon_init1_StructB *f4;
+    cam_danjon_init1_StructB *f8;
+} cam_danjon_init1_StructArg1;
 
 extern u8 D_80163870;
 extern u8 D_80163874;
@@ -150,23 +150,23 @@ extern void func_8011A7FC();
 extern void func_8011AA0C();
 extern void func_8012C89C();
 void func_8010FA10(void *arg0, s32 arg1);
-extern void func_8010FABC();
+extern void cam_danjon_main();
 
-#define G ((func_8010F6E0_StructG *)D_801BBBF0)
+#define G ((cam_danjon_init1_StructG *)D_801BBBF0)
 
 #undef G
-#define func_8010F6E0_StructA func_8010F6E0_StructA__func_8010F6E0
-#define func_8010F6E0_StructArg1 func_8010F6E0_StructArg1__func_8010F6E0
-#define func_8010F6E0_StructB func_8010F6E0_StructB__func_8010F6E0
-#define func_8010F6E0_StructC func_8010F6E0_StructC__func_8010F6E0
-#define func_8010F6E0_StructD func_8010F6E0_StructD__func_8010F6E0
-#define func_8010F6E0_StructE func_8010F6E0_StructE__func_8010F6E0
-#define func_8010F6E0_StructG func_8010F6E0_StructG__func_8010F6E0
-#define func_80119F9C func_80119F9C__func_8010F6E0
-#define G ((func_8010F6E0_StructG *)D_801BBBF0)
+#define cam_danjon_init1_StructA cam_danjon_init1_StructA__cam_danjon_init1
+#define cam_danjon_init1_StructArg1 cam_danjon_init1_StructArg1__cam_danjon_init1
+#define cam_danjon_init1_StructB cam_danjon_init1_StructB__cam_danjon_init1
+#define cam_danjon_init1_StructC cam_danjon_init1_StructC__cam_danjon_init1
+#define cam_danjon_init1_StructD cam_danjon_init1_StructD__cam_danjon_init1
+#define cam_danjon_init1_StructE cam_danjon_init1_StructE__cam_danjon_init1
+#define cam_danjon_init1_StructG cam_danjon_init1_StructG__cam_danjon_init1
+#define func_80119F9C func_80119F9C__cam_danjon_init1
+#define G ((cam_danjon_init1_StructG *)D_801BBBF0)
 extern void func_80119F9C(s16 *, s16 *);
 
-typedef struct func_8010F6E0_StructC {
+typedef struct cam_danjon_init1_StructC {
     u8 pad0[0x18];
     f32 f18;
     f32 f1C;
@@ -180,9 +180,9 @@ typedef struct func_8010F6E0_StructC {
     f32 f3C;
     f32 f40;
     f32 f44;
-} func_8010F6E0_StructC;
+} cam_danjon_init1_StructC;
 
-typedef struct func_8010F6E0_StructD {
+typedef struct cam_danjon_init1_StructD {
     u8 pad0[0x4];
     f32 f4;
     f32 f8;
@@ -191,23 +191,23 @@ typedef struct func_8010F6E0_StructD {
     f32 f18;
     f32 f1C;
     f32 f20;
-} func_8010F6E0_StructD;
+} cam_danjon_init1_StructD;
 
-typedef struct func_8010F6E0_StructB {
+typedef struct cam_danjon_init1_StructB {
     u8 pad0[0x22];
     u8 f22;
     u8 pad23[0xD];
-    func_8010F6E0_StructD *f30;
-} func_8010F6E0_StructB;
+    cam_danjon_init1_StructD *f30;
+} cam_danjon_init1_StructB;
 
-typedef struct func_8010F6E0_StructE {
+typedef struct cam_danjon_init1_StructE {
     u8 pad0[0x2C];
-    func_8010F6E0_StructC *f2C;
-} func_8010F6E0_StructE;
+    cam_danjon_init1_StructC *f2C;
+} cam_danjon_init1_StructE;
 
-typedef struct func_8010F6E0_StructA {
+typedef struct cam_danjon_init1_StructA {
     u8 pad0[0x24];
-    func_8010F6E0_StructE *f24;
+    cam_danjon_init1_StructE *f24;
     u8 pad28[0x68];
     f32 f90;
     f32 f94;
@@ -215,14 +215,14 @@ typedef struct func_8010F6E0_StructA {
     f32 f9C;
     f32 fA0;
     f32 fA4;
-} func_8010F6E0_StructA;
+} cam_danjon_init1_StructA;
 
-typedef struct func_8010F6E0_StructG {
+typedef struct cam_danjon_init1_StructG {
     u8 pad0[0x54];
     void *f54;
     u8 pad58[0x8C];
-    struct func_8010F6E0_StructA *fE4;
-    func_8010F6E0_StructE *fE8;
+    struct cam_danjon_init1_StructA *fE4;
+    cam_danjon_init1_StructE *fE8;
     u8 padEC[0x1B0];
     f32 f29C;
     f32 f2A0;
@@ -230,18 +230,18 @@ typedef struct func_8010F6E0_StructG {
     u8 f2AC;
     u8 pad2AD[0x8];
     u8 f2B5;
-} func_8010F6E0_StructG;
+} cam_danjon_init1_StructG;
 
-typedef struct func_8010F6E0_StructArg1 {
+typedef struct cam_danjon_init1_StructArg1 {
     u8 pad0[4];
-    func_8010F6E0_StructB *f4;
-    func_8010F6E0_StructB *f8;
-} func_8010F6E0_StructArg1;
+    cam_danjon_init1_StructB *f4;
+    cam_danjon_init1_StructB *f8;
+} cam_danjon_init1_StructArg1;
 
 
-#define G ((func_8010F6E0_StructG *)D_801BBBF0)
+#define G ((cam_danjon_init1_StructG *)D_801BBBF0)
 
-void func_8010F6E0(func_8010F6E0_StructA *arg0, func_8010F6E0_StructArg1 *arg1) {
+void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg1 *arg1) {
 extern void func_80119F9C();
     D_8016387C = 1;
     D_80163880 = 0;
@@ -287,31 +287,31 @@ extern void func_80119F9C();
     G->fE8->f2C->f28 = G->f2A0;
     if (G->f2B5 == 1) {
         func_8011A7FC();
-        func_800058DC(arg0, func_8010FABC);
+        func_800058DC(arg0, cam_danjon_main);
     } else if (G->f2B5 == 2) {
-        func_8011AA0C(arg0, func_8010FA10, func_8010FABC);
+        func_8011AA0C(arg0, func_8010FA10, cam_danjon_main);
     } else {
-        func_800058DC(arg0, func_8010FABC);
+        func_800058DC(arg0, cam_danjon_main);
     }
     func_8001F74C(arg0);
 }
 #undef G
-#undef func_8010F6E0_StructA
-#undef func_8010F6E0_StructArg1
-#undef func_8010F6E0_StructB
-#undef func_8010F6E0_StructC
-#undef func_8010F6E0_StructD
-#undef func_8010F6E0_StructE
-#undef func_8010F6E0_StructG
+#undef cam_danjon_init1_StructA
+#undef cam_danjon_init1_StructArg1
+#undef cam_danjon_init1_StructB
+#undef cam_danjon_init1_StructC
+#undef cam_danjon_init1_StructD
+#undef cam_danjon_init1_StructE
+#undef cam_danjon_init1_StructG
 #undef func_80119F9C
-#define G ((func_8010F6E0_StructG *)D_801BBBF0)
+#define G ((cam_danjon_init1_StructG *)D_801BBBF0)
 
 
 extern void func_80119F9C();
-extern void func_8011AA54(void *, void *);
+extern void frmMove(void *, void *);
 
 void func_8010FA10(void *arg0, s32 arg1) {
-    func_8011AA54(arg0, func_8010FABC);
+    frmMove(arg0, cam_danjon_main);
     *(f32 *)((u8 *)arg0 + 0x9C) = *(f32 *)((u8 *)*(void **)((u8 *)*(void **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x3C);
     *(f32 *)((u8 *)arg0 + 0xA0) = *(f32 *)((u8 *)*(void **)((u8 *)*(void **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x40);
     *(f32 *)((u8 *)arg0 + 0xA4) = *(f32 *)((u8 *)*(void **)((u8 *)*(void **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x44);
@@ -321,49 +321,49 @@ void func_8010FA10(void *arg0, s32 arg1) {
     func_80119F9C(D_801BBAE8, D_801BBAEA, arg0);
 }
 
-#define D_80000000 D_80000000__func_8010FABC
-#define D_80089474 D_80089474__func_8010FABC
-#define D_801636F4 D_801636F4__func_8010FABC
-#define D_801636F8 D_801636F8__func_8010FABC
-#define D_80163888 D_80163888__func_8010FABC
-#define D_8016388C D_8016388C__func_8010FABC
-#define D_80163890 D_80163890__func_8010FABC
-#define D_80163894 D_80163894__func_8010FABC
-#define D_80163898 D_80163898__func_8010FABC
-#define D_8016389C D_8016389C__func_8010FABC
-#define D_801638EC D_801638EC__func_8010FABC
-#define D_801638FC D_801638FC__func_8010FABC
-#define D_80164EF0 D_80164EF0__func_8010FABC
-#define D_801BBAE0 D_801BBAE0__func_8010FABC
-#define D_801BBAE4 D_801BBAE4__func_8010FABC
-#define D_801BBAEC D_801BBAEC__func_8010FABC
-#define D_801BBAEE D_801BBAEE__func_8010FABC
-#define D_801BBBF0 D_801BBBF0__func_8010FABC
-#define D_801BBE22 D_801BBE22__func_8010FABC
-#define func_8001DFFC func_8001DFFC__func_8010FABC
-#define func_8001EAD0 func_8001EAD0__func_8010FABC
-#define func_8001EB64 func_8001EB64__func_8010FABC
-#define func_8001EF38 func_8001EF38__func_8010FABC
-#define func_8002FC20 func_8002FC20__func_8010FABC
-#define func_801084C4 func_801084C4__func_8010FABC
-#define func_8010F6E0 func_8010F6E0__func_8010FABC
-#define func_8010F6E0_StructA func_8010F6E0_StructA__func_8010FABC
-#define func_8010F6E0_StructArg1 func_8010F6E0_StructArg1__func_8010FABC
-#define func_8010F6E0_StructB func_8010F6E0_StructB__func_8010FABC
-#define func_8010F6E0_StructC func_8010F6E0_StructC__func_8010FABC
-#define func_8010F6E0_StructD func_8010F6E0_StructD__func_8010FABC
-#define func_8010F6E0_StructE func_8010F6E0_StructE__func_8010FABC
-#define func_801130D0 func_801130D0__func_8010FABC
-#define func_80117650 func_80117650__func_8010FABC
-#define func_80119F9C func_80119F9C__func_8010FABC
-#define func_8011A0F0 func_8011A0F0__func_8010FABC
-#define func_8011A148 func_8011A148__func_8010FABC
-#define func_8011B474 func_8011B474__func_8010FABC
-#define func_8011BC20 func_8011BC20__func_8010FABC
-#define func_8011CF90 func_8011CF90__func_8010FABC
-#define func_8011E480 func_8011E480__func_8010FABC
-#define func_80121220 func_80121220__func_8010FABC
-typedef struct func_8010F6E0_StructC {
+#define D_80000000 D_80000000__cam_danjon_main
+#define D_80089474 D_80089474__cam_danjon_main
+#define D_801636F4 D_801636F4__cam_danjon_main
+#define D_801636F8 D_801636F8__cam_danjon_main
+#define D_80163888 D_80163888__cam_danjon_main
+#define D_8016388C D_8016388C__cam_danjon_main
+#define D_80163890 D_80163890__cam_danjon_main
+#define D_80163894 D_80163894__cam_danjon_main
+#define D_80163898 D_80163898__cam_danjon_main
+#define D_8016389C D_8016389C__cam_danjon_main
+#define D_801638EC D_801638EC__cam_danjon_main
+#define D_801638FC D_801638FC__cam_danjon_main
+#define D_80164EF0 D_80164EF0__cam_danjon_main
+#define D_801BBAE0 D_801BBAE0__cam_danjon_main
+#define D_801BBAE4 D_801BBAE4__cam_danjon_main
+#define D_801BBAEC D_801BBAEC__cam_danjon_main
+#define D_801BBAEE D_801BBAEE__cam_danjon_main
+#define D_801BBBF0 D_801BBBF0__cam_danjon_main
+#define D_801BBE22 D_801BBE22__cam_danjon_main
+#define func_8001DFFC func_8001DFFC__cam_danjon_main
+#define func_8001EAD0 func_8001EAD0__cam_danjon_main
+#define func_8001EB64 func_8001EB64__cam_danjon_main
+#define func_8001EF38 func_8001EF38__cam_danjon_main
+#define func_8002FC20 func_8002FC20__cam_danjon_main
+#define func_801084C4 func_801084C4__cam_danjon_main
+#define cam_danjon_init1 cam_danjon_init1__cam_danjon_main
+#define cam_danjon_init1_StructA cam_danjon_init1_StructA__cam_danjon_main
+#define cam_danjon_init1_StructArg1 cam_danjon_init1_StructArg1__cam_danjon_main
+#define cam_danjon_init1_StructB cam_danjon_init1_StructB__cam_danjon_main
+#define cam_danjon_init1_StructC cam_danjon_init1_StructC__cam_danjon_main
+#define cam_danjon_init1_StructD cam_danjon_init1_StructD__cam_danjon_main
+#define cam_danjon_init1_StructE cam_danjon_init1_StructE__cam_danjon_main
+#define func_801130D0 func_801130D0__cam_danjon_main
+#define func_80117650 func_80117650__cam_danjon_main
+#define func_80119F9C func_80119F9C__cam_danjon_main
+#define func_8011A0F0 func_8011A0F0__cam_danjon_main
+#define func_8011A148 func_8011A148__cam_danjon_main
+#define func_8011B474 func_8011B474__cam_danjon_main
+#define func_8011BC20 func_8011BC20__cam_danjon_main
+#define func_8011CF90 func_8011CF90__cam_danjon_main
+#define func_8011E480 func_8011E480__cam_danjon_main
+#define func_80121220 func_80121220__cam_danjon_main
+typedef struct cam_danjon_init1_StructC {
     u8 pad0[0x18];
     f32 f18;
     f32 f1C;
@@ -377,14 +377,14 @@ typedef struct func_8010F6E0_StructC {
     f32 f3C;
     f32 f40;
     f32 f44;
-} func_8010F6E0_StructC;
-typedef struct func_8010F6E0_StructE {
+} cam_danjon_init1_StructC;
+typedef struct cam_danjon_init1_StructE {
     u8 pad0[0x2C];
-    func_8010F6E0_StructC *f2C;
-} func_8010F6E0_StructE;
-typedef struct func_8010F6E0_StructA {
+    cam_danjon_init1_StructC *f2C;
+} cam_danjon_init1_StructE;
+typedef struct cam_danjon_init1_StructA {
     u8 pad0[0x24];
-    func_8010F6E0_StructE *f24;
+    cam_danjon_init1_StructE *f24;
     u8 pad28[0x68];
     f32 f90;
     f32 f94;
@@ -392,8 +392,8 @@ typedef struct func_8010F6E0_StructA {
     f32 f9C;
     f32 fA0;
     f32 fA4;
-} func_8010F6E0_StructA;
-typedef struct func_8010F6E0_StructD {
+} cam_danjon_init1_StructA;
+typedef struct cam_danjon_init1_StructD {
     u8 pad0[0x4];
     f32 f4;
     f32 f8;
@@ -402,22 +402,22 @@ typedef struct func_8010F6E0_StructD {
     f32 f18;
     f32 f1C;
     f32 f20;
-} func_8010F6E0_StructD;
-typedef struct func_8010F6E0_StructB {
+} cam_danjon_init1_StructD;
+typedef struct cam_danjon_init1_StructB {
     u8 pad0[0x22];
     u8 f22;
     u8 pad23[0xD];
-    func_8010F6E0_StructD *f30;
-} func_8010F6E0_StructB;
-typedef struct func_8010F6E0_StructArg1 {
+    cam_danjon_init1_StructD *f30;
+} cam_danjon_init1_StructB;
+typedef struct cam_danjon_init1_StructArg1 {
     u8 pad0[4];
-    func_8010F6E0_StructB *f4;
-    func_8010F6E0_StructB *f8;
-} func_8010F6E0_StructArg1;
-void func_8010F6E0(func_8010F6E0_StructA *arg0, func_8010F6E0_StructArg1 *arg1);
+    cam_danjon_init1_StructB *f4;
+    cam_danjon_init1_StructB *f8;
+} cam_danjon_init1_StructArg1;
+void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg1 *arg1);
 
 
-typedef struct func_8010FABC_StructX {
+typedef struct cam_danjon_main_StructX {
     u8 pad0[4];
     f32 unk4; f32 unk8; f32 unkC;
     u8 pad10[2];
@@ -429,16 +429,16 @@ typedef struct func_8010FABC_StructX {
     u8 pad23;
     f32 unk24;
     f32 unk28;
-    struct func_8010FABC_StructX *unk2C;
+    struct cam_danjon_main_StructX *unk2C;
     f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44;
     f32 unk48; f32 unk4C; f32 unk50;
     u8 pad54[8];
-    struct func_8010FABC_StructX *unk5C;
+    struct cam_danjon_main_StructX *unk5C;
     u8 pad60[0x30];
     f32 unk90; f32 unk94; f32 unk98; f32 unk9C; f32 unkA0; f32 unkA4;
 } X;
 
-typedef struct func_8010FABC_StructG {
+typedef struct cam_danjon_main_StructG {
     u8 pad0[0x40];
     struct { u8 pad[0x24]; s32 unk24; } *unk40;
     u8 pad44[0x3A];
@@ -472,8 +472,8 @@ typedef struct func_8010FABC_StructG {
     f32 unk320;
     u8 pad324[0x5C];
     f32 unk380; f32 unk384; f32 unk388;
-} func_8010FABC_G;
-extern func_8010FABC_G D_801BBBF0;
+} cam_danjon_main_G;
+extern cam_danjon_main_G D_801BBBF0;
 #define GG (&D_801BBBF0)
 #define PL (GG->unkE0->unk2C)
 #define CAM (GG->unkE8->unk2C)
@@ -533,12 +533,12 @@ extern s16 D_801BBE22;
 
 
 /* The unit's .data ahead of this function's statics (0x801638A0-0x8016390B): the camera mode descriptor that
-   names func_8010F6E0, the parameter block it points to, and the two descriptors func_8010F6E0 hands to
+   names cam_danjon_init1, the parameter block it points to, and the two descriptors cam_danjon_init1 hands to
    func_80005E44. Raw words as in the generated data units (tools/hh/data_to_c.py); pointers stay relocations. */
 extern u8 D_80000000[];
 extern u8 D_80164EF0[];
 u32 D_801638A0[5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8010F6E0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_danjon_init1,
     0x00000000,
 };
 u32 D_801638B4[14] = {
@@ -598,9 +598,9 @@ u32 D_801638FC[4] = {
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_801084C4
-#undef func_8010F6E0_StructArg1
-#undef func_8010F6E0_StructB
-#undef func_8010F6E0_StructD
+#undef cam_danjon_init1_StructArg1
+#undef cam_danjon_init1_StructB
+#undef cam_danjon_init1_StructD
 #undef func_801130D0
 #undef func_80117650
 #undef func_80119F9C
@@ -611,45 +611,45 @@ u32 D_801638FC[4] = {
 #undef func_8011CF90
 #undef func_8011E480
 #undef func_80121220
-#define D_80089474 D_80089474__func_8010FABC_5bff46c7
-#define D_801636F4 D_801636F4__func_8010FABC_5bff46c7
-#define D_801636F8 D_801636F8__func_8010FABC_5bff46c7
-#define D_80163888 D_80163888__func_8010FABC_5bff46c7
-#define D_8016388C D_8016388C__func_8010FABC_5bff46c7
-#define D_80163890 D_80163890__func_8010FABC_5bff46c7
-#define D_80163894 D_80163894__func_8010FABC_5bff46c7
-#define D_80163898 D_80163898__func_8010FABC_5bff46c7
-#define D_8016389C D_8016389C__func_8010FABC_5bff46c7
-#define D_801BBAE0 D_801BBAE0__func_8010FABC_5bff46c7
-#define D_801BBAE4 D_801BBAE4__func_8010FABC_5bff46c7
-#define D_801BBAEC D_801BBAEC__func_8010FABC_5bff46c7
-#define D_801BBAEE D_801BBAEE__func_8010FABC_5bff46c7
-#define D_801BBBF0 D_801BBBF0__func_8010FABC_5bff46c7
-#define D_801BBE22 D_801BBE22__func_8010FABC_5bff46c7
-#define X X__func_8010FABC_5bff46c7
-#define func_8001DFFC func_8001DFFC__func_8010FABC_5bff46c7
-#define func_8001EAD0 func_8001EAD0__func_8010FABC_5bff46c7
-#define func_8001EB64 func_8001EB64__func_8010FABC_5bff46c7
-#define func_8001EF38 func_8001EF38__func_8010FABC_5bff46c7
-#define func_8002FC20 func_8002FC20__func_8010FABC_5bff46c7
-#define func_801084C4 func_801084C4__func_8010FABC_5bff46c7
-#define func_8010F6E0_StructArg1 func_8010F6E0_StructArg1__func_8010FABC_5bff46c7
-#define func_8010F6E0_StructB func_8010F6E0_StructB__func_8010FABC_5bff46c7
-#define func_8010F6E0_StructD func_8010F6E0_StructD__func_8010FABC_5bff46c7
-#define func_8010FABC_G func_8010FABC_G__func_8010FABC_5bff46c7
-#define func_8010FABC_StructG func_8010FABC_StructG__func_8010FABC_5bff46c7
-#define func_8010FABC_StructX func_8010FABC_StructX__func_8010FABC_5bff46c7
-#define func_801130D0 func_801130D0__func_8010FABC_5bff46c7
-#define func_80117650 func_80117650__func_8010FABC_5bff46c7
-#define func_80119F9C func_80119F9C__func_8010FABC_5bff46c7
-#define func_8011A0F0 func_8011A0F0__func_8010FABC_5bff46c7
-#define func_8011A148 func_8011A148__func_8010FABC_5bff46c7
-#define func_8011B474 func_8011B474__func_8010FABC_5bff46c7
-#define func_8011BC20 func_8011BC20__func_8010FABC_5bff46c7
-#define func_8011CF90 func_8011CF90__func_8010FABC_5bff46c7
-#define func_8011E480 func_8011E480__func_8010FABC_5bff46c7
-#define func_80121220 func_80121220__func_8010FABC_5bff46c7
-typedef struct func_8010F6E0_StructD {
+#define D_80089474 D_80089474__cam_danjon_main_5bff46c7
+#define D_801636F4 D_801636F4__cam_danjon_main_5bff46c7
+#define D_801636F8 D_801636F8__cam_danjon_main_5bff46c7
+#define D_80163888 D_80163888__cam_danjon_main_5bff46c7
+#define D_8016388C D_8016388C__cam_danjon_main_5bff46c7
+#define D_80163890 D_80163890__cam_danjon_main_5bff46c7
+#define D_80163894 D_80163894__cam_danjon_main_5bff46c7
+#define D_80163898 D_80163898__cam_danjon_main_5bff46c7
+#define D_8016389C D_8016389C__cam_danjon_main_5bff46c7
+#define D_801BBAE0 D_801BBAE0__cam_danjon_main_5bff46c7
+#define D_801BBAE4 D_801BBAE4__cam_danjon_main_5bff46c7
+#define D_801BBAEC D_801BBAEC__cam_danjon_main_5bff46c7
+#define D_801BBAEE D_801BBAEE__cam_danjon_main_5bff46c7
+#define D_801BBBF0 D_801BBBF0__cam_danjon_main_5bff46c7
+#define D_801BBE22 D_801BBE22__cam_danjon_main_5bff46c7
+#define X X__cam_danjon_main_5bff46c7
+#define func_8001DFFC func_8001DFFC__cam_danjon_main_5bff46c7
+#define func_8001EAD0 func_8001EAD0__cam_danjon_main_5bff46c7
+#define func_8001EB64 func_8001EB64__cam_danjon_main_5bff46c7
+#define func_8001EF38 func_8001EF38__cam_danjon_main_5bff46c7
+#define func_8002FC20 func_8002FC20__cam_danjon_main_5bff46c7
+#define func_801084C4 func_801084C4__cam_danjon_main_5bff46c7
+#define cam_danjon_init1_StructArg1 cam_danjon_init1_StructArg1__cam_danjon_main_5bff46c7
+#define cam_danjon_init1_StructB cam_danjon_init1_StructB__cam_danjon_main_5bff46c7
+#define cam_danjon_init1_StructD cam_danjon_init1_StructD__cam_danjon_main_5bff46c7
+#define cam_danjon_main_G cam_danjon_main_G__cam_danjon_main_5bff46c7
+#define cam_danjon_main_StructG cam_danjon_main_StructG__cam_danjon_main_5bff46c7
+#define cam_danjon_main_StructX cam_danjon_main_StructX__cam_danjon_main_5bff46c7
+#define func_801130D0 func_801130D0__cam_danjon_main_5bff46c7
+#define func_80117650 func_80117650__cam_danjon_main_5bff46c7
+#define func_80119F9C func_80119F9C__cam_danjon_main_5bff46c7
+#define func_8011A0F0 func_8011A0F0__cam_danjon_main_5bff46c7
+#define func_8011A148 func_8011A148__cam_danjon_main_5bff46c7
+#define func_8011B474 func_8011B474__cam_danjon_main_5bff46c7
+#define func_8011BC20 func_8011BC20__cam_danjon_main_5bff46c7
+#define func_8011CF90 func_8011CF90__cam_danjon_main_5bff46c7
+#define func_8011E480 func_8011E480__cam_danjon_main_5bff46c7
+#define func_80121220 func_80121220__cam_danjon_main_5bff46c7
+typedef struct cam_danjon_init1_StructD {
     u8 pad0[0x4];
     f32 f4;
     f32 f8;
@@ -658,22 +658,22 @@ typedef struct func_8010F6E0_StructD {
     f32 f18;
     f32 f1C;
     f32 f20;
-} func_8010F6E0_StructD;
-typedef struct func_8010F6E0_StructB {
+} cam_danjon_init1_StructD;
+typedef struct cam_danjon_init1_StructB {
     u8 pad0[0x22];
     u8 f22;
     u8 pad23[0xD];
-    func_8010F6E0_StructD *f30;
-} func_8010F6E0_StructB;
-typedef struct func_8010F6E0_StructArg1 {
+    cam_danjon_init1_StructD *f30;
+} cam_danjon_init1_StructB;
+typedef struct cam_danjon_init1_StructArg1 {
     u8 pad0[4];
-    func_8010F6E0_StructB *f4;
-    func_8010F6E0_StructB *f8;
-} func_8010F6E0_StructArg1;
+    cam_danjon_init1_StructB *f4;
+    cam_danjon_init1_StructB *f8;
+} cam_danjon_init1_StructArg1;
 
 
 
-typedef struct func_8010FABC_StructX {
+typedef struct cam_danjon_main_StructX {
     u8 pad0[4];
     f32 unk4; f32 unk8; f32 unkC;
     u8 pad10[2];
@@ -685,16 +685,16 @@ typedef struct func_8010FABC_StructX {
     u8 pad23;
     f32 unk24;
     f32 unk28;
-    struct func_8010FABC_StructX *unk2C;
+    struct cam_danjon_main_StructX *unk2C;
     f32 unk30; f32 unk34; f32 unk38; f32 unk3C; f32 unk40; f32 unk44;
     f32 unk48; f32 unk4C; f32 unk50;
     u8 pad54[8];
-    struct func_8010FABC_StructX *unk5C;
+    struct cam_danjon_main_StructX *unk5C;
     u8 pad60[0x30];
     f32 unk90; f32 unk94; f32 unk98; f32 unk9C; f32 unkA0; f32 unkA4;
 } X;
 
-typedef struct func_8010FABC_StructG {
+typedef struct cam_danjon_main_StructG {
     u8 pad0[0x40];
     struct { u8 pad[0x24]; s32 unk24; } *unk40;
     u8 pad44[0x3A];
@@ -728,9 +728,9 @@ typedef struct func_8010FABC_StructG {
     f32 unk320;
     u8 pad324[0x5C];
     f32 unk380; f32 unk384; f32 unk388;
-} func_8010FABC_G;
+} cam_danjon_main_G;
 /* context.h declares D_801BBBF0 as bytes; this function reads it as the game-state struct. */
-extern func_8010FABC_G D_801BBBF0;
+extern cam_danjon_main_G D_801BBBF0;
 #define GG (&D_801BBBF0)
 #define PL (GG->unkE0->unk2C)
 #define CAM (GG->unkE8->unk2C)
@@ -790,7 +790,7 @@ extern s16 D_801BBAEE;
 extern s16 D_801BBE22;
 
 
-void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
+void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
     static f32 D_8016390C = 0.0f;
     static f32 D_80163910 = 0.0f;
     static f32 D_80163914 = 0.0f;
@@ -801,7 +801,7 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
     static s32 D_80163928 = 0;
     static f32 D_8016392C = 0.0f;
     static f32 D_80163930 = 0;
-    static struct func_8010FABC_StructDoorState { unsigned int active:8; } door = { 0 };
+    static struct cam_danjon_main_StructDoorState { unsigned int active:8; } door = { 0 };
 #define D_80163934 door.active
     static u8 D_80163938 = 0;
     static f32 D_8016393C = 1.7f;
@@ -811,7 +811,7 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
     static f32 D_8016394C = 8.0f;
     static s32 D_80163950 = 0;
     static s32 D_80163954 = 0;
-    static struct func_8010FABC_StructCount { s32 value; } vibration = { 0 };
+    static struct cam_danjon_main_StructCount { s32 value; } vibration = { 0 };
 #define D_80163958 vibration.value
     static s32 D_8016395C = 0;
     static s32 D_80163960 = 0;
@@ -907,7 +907,7 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
             func_8011A7FC();
         } else if (GG->unk2B5 == 2) {
             DP((0)); /* 203 */
-            func_8011AA0C(arg0, func_8010FA10, func_8010FABC);
+            func_8011AA0C(arg0, func_8010FA10, cam_danjon_main);
             return;
         } else {
             DP((GG->unk2B5)); /* 204 */
@@ -1578,12 +1578,12 @@ void func_8010FABC(X *arg0, func_8010F6E0_StructArg1 *arg1) {
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_801084C4
-#undef func_8010F6E0_StructArg1
-#undef func_8010F6E0_StructB
-#undef func_8010F6E0_StructD
-#undef func_8010FABC_G
-#undef func_8010FABC_StructG
-#undef func_8010FABC_StructX
+#undef cam_danjon_init1_StructArg1
+#undef cam_danjon_init1_StructB
+#undef cam_danjon_init1_StructD
+#undef cam_danjon_main_G
+#undef cam_danjon_main_StructG
+#undef cam_danjon_main_StructX
 #undef func_801130D0
 #undef func_80117650
 #undef func_80119F9C
@@ -1748,21 +1748,21 @@ const u8 D_80186844[0xBDC] =
 #define DPRINT(args) ((void)(args))
 #define DPX(args) if (D_801636F4 != 0) (void)(args)
 #define DQ(args) if (D_80163978 != 0) { (void)(args); }
-#define D_80089474 D_80089474__func_8010FABC
-#define D_801636F4 D_801636F4__func_8010FABC
-#define D_801636F8 D_801636F8__func_8010FABC
-#define D_80163888 D_80163888__func_8010FABC
-#define D_8016388C D_8016388C__func_8010FABC
-#define D_80163890 D_80163890__func_8010FABC
-#define D_80163894 D_80163894__func_8010FABC
-#define D_80163898 D_80163898__func_8010FABC
-#define D_8016389C D_8016389C__func_8010FABC
-#define D_801BBAE0 D_801BBAE0__func_8010FABC
-#define D_801BBAE4 D_801BBAE4__func_8010FABC
-#define D_801BBAEC D_801BBAEC__func_8010FABC
-#define D_801BBAEE D_801BBAEE__func_8010FABC
-#define D_801BBBF0 D_801BBBF0__func_8010FABC
-#define D_801BBE22 D_801BBE22__func_8010FABC
+#define D_80089474 D_80089474__cam_danjon_main
+#define D_801636F4 D_801636F4__cam_danjon_main
+#define D_801636F8 D_801636F8__cam_danjon_main
+#define D_80163888 D_80163888__cam_danjon_main
+#define D_8016388C D_8016388C__cam_danjon_main
+#define D_80163890 D_80163890__cam_danjon_main
+#define D_80163894 D_80163894__cam_danjon_main
+#define D_80163898 D_80163898__cam_danjon_main
+#define D_8016389C D_8016389C__cam_danjon_main
+#define D_801BBAE0 D_801BBAE0__cam_danjon_main
+#define D_801BBAE4 D_801BBAE4__cam_danjon_main
+#define D_801BBAEC D_801BBAEC__cam_danjon_main
+#define D_801BBAEE D_801BBAEE__cam_danjon_main
+#define D_801BBBF0 D_801BBBF0__cam_danjon_main
+#define D_801BBE22 D_801BBE22__cam_danjon_main
 #define GG (&D_801BBBF0)
 #define HB ((f64) GG->unk320 + 25.0)
 #define MAG(a) ABS(WRAP(a))
@@ -1772,25 +1772,25 @@ const u8 D_80186844[0xBDC] =
 #define SQ(x) ((x) * (x))
 #define TY ((f64) PL->unk8 + 25.0 + (f64) GG->unk320)
 #define WRAP(d) (((d) & 0x1000) ? (((d) & 0x1FFF) - 0x2000) : ((d) & 0x1FFF))
-#define func_8001DFFC func_8001DFFC__func_8010FABC
-#define func_8001EAD0 func_8001EAD0__func_8010FABC
-#define func_8001EB64 func_8001EB64__func_8010FABC
-#define func_8001EF38 func_8001EF38__func_8010FABC
-#define func_8002FC20 func_8002FC20__func_8010FABC
-#define func_801084C4 func_801084C4__func_8010FABC
-#define func_8010F6E0_StructArg1 func_8010F6E0_StructArg1__func_8010FABC
-#define func_8010F6E0_StructB func_8010F6E0_StructB__func_8010FABC
-#define func_8010F6E0_StructD func_8010F6E0_StructD__func_8010FABC
-#define func_801130D0 func_801130D0__func_8010FABC
-#define func_80117650 func_80117650__func_8010FABC
-#define func_80119F9C func_80119F9C__func_8010FABC
-#define func_8011A0F0 func_8011A0F0__func_8010FABC
-#define func_8011A148 func_8011A148__func_8010FABC
-#define func_8011B474 func_8011B474__func_8010FABC
-#define func_8011BC20 func_8011BC20__func_8010FABC
-#define func_8011CF90 func_8011CF90__func_8010FABC
-#define func_8011E480 func_8011E480__func_8010FABC
-#define func_80121220 func_80121220__func_8010FABC
+#define func_8001DFFC func_8001DFFC__cam_danjon_main
+#define func_8001EAD0 func_8001EAD0__cam_danjon_main
+#define func_8001EB64 func_8001EB64__cam_danjon_main
+#define func_8001EF38 func_8001EF38__cam_danjon_main
+#define func_8002FC20 func_8002FC20__cam_danjon_main
+#define func_801084C4 func_801084C4__cam_danjon_main
+#define cam_danjon_init1_StructArg1 cam_danjon_init1_StructArg1__cam_danjon_main
+#define cam_danjon_init1_StructB cam_danjon_init1_StructB__cam_danjon_main
+#define cam_danjon_init1_StructD cam_danjon_init1_StructD__cam_danjon_main
+#define func_801130D0 func_801130D0__cam_danjon_main
+#define func_80117650 func_80117650__cam_danjon_main
+#define func_80119F9C func_80119F9C__cam_danjon_main
+#define func_8011A0F0 func_8011A0F0__cam_danjon_main
+#define func_8011A148 func_8011A148__cam_danjon_main
+#define func_8011B474 func_8011B474__cam_danjon_main
+#define func_8011BC20 func_8011BC20__cam_danjon_main
+#define func_8011CF90 func_8011CF90__cam_danjon_main
+#define func_8011E480 func_8011E480__cam_danjon_main
+#define func_80121220 func_80121220__cam_danjon_main
 #undef GG
 #undef PL
 #undef CAM
@@ -2093,13 +2093,13 @@ const u8 D_80186844[0xBDC] =
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_801084C4
-#undef func_8010F6E0
-#undef func_8010F6E0_StructA
-#undef func_8010F6E0_StructArg1
-#undef func_8010F6E0_StructB
-#undef func_8010F6E0_StructC
-#undef func_8010F6E0_StructD
-#undef func_8010F6E0_StructE
+#undef cam_danjon_init1
+#undef cam_danjon_init1_StructA
+#undef cam_danjon_init1_StructArg1
+#undef cam_danjon_init1_StructB
+#undef cam_danjon_init1_StructC
+#undef cam_danjon_init1_StructD
+#undef cam_danjon_init1_StructE
 #undef func_801130D0
 #undef func_80117650
 #undef func_80119F9C
@@ -2221,5 +2221,5 @@ void func_801130D0(void) {
 
 
 /* hh-layout-unit file008/8010F6E0 */
-/* hh-placed-function func_8010F6E0 */
-/* hh-placed-function func_8010FABC */
+/* hh-placed-function cam_danjon_init1 */
+/* hh-placed-function cam_danjon_main */

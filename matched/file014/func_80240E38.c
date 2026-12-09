@@ -3,24 +3,24 @@
 extern u8 D_801BBBF0[];
 extern void func_800058DC(void *, void *);
 extern void func_80020744(s32);
-typedef struct func_80240D74_StructC {
+typedef struct obj031Main_StructC {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
     f32 unkC;
     s16 unk10;
     s16 unk12;
-} func_80240D74_StructC;
-typedef struct func_80240D74_StructB {
+} obj031Main_StructC;
+typedef struct obj031Main_StructB {
     u8 pad0[0x30];
-    func_80240D74_StructC *unk30;
-} func_80240D74_StructB;
-typedef struct func_80240D74_StructA {
+    obj031Main_StructC *unk30;
+} obj031Main_StructB;
+typedef struct obj031Main_StructA {
     u8 pad0[0x24];
-    func_80240D74_StructB *unk24;
+    obj031Main_StructB *unk24;
     u8 pad1[0x94 - 0x28];
     s16 unk94;
-} func_80240D74_StructA;
+} obj031Main_StructA;
 typedef struct func_80240E38_StructC {
     u8 pad[4];
     f32 unk4;
@@ -45,9 +45,9 @@ typedef struct func_80240E38_StructGlobal {
     s32 unk106C;
 } func_80240E38_StructGlobal;
 extern void func_80240F48(s32, s32);
-void func_80240E38(func_80240D74_StructA *arg0, s32 arg1) {
+void func_80240E38(obj031Main_StructA *arg0, s32 arg1) {
     s16 temp_a1;
-    func_80240D74_StructC *temp_v1;
+    obj031Main_StructC *temp_v1;
 
     ((func_80240E38_StructGlobal *)D_801BBBF0)->unk354 = 1;
     temp_v1 = arg0->unk24->unk30;

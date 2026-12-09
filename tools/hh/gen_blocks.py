@@ -20,6 +20,8 @@ for source in glob.glob('asm/matchings/**/*.s', recursive=True):
 annotate = "--annotate" in sys.argv
 sys.argv = ["srcbuild.py", "none"]; sys.path.insert(0, "tools/hh"); import srcbuild as S
 import reconcile_frozen as R
+import symnames      # given names count as their address names did (docs/NAMING.md)
+FUNC, SYM, DATA = symnames.FUNC, symnames.SYM, symnames.DATA
 reg = S.registry()
 
 PRAGMA = re.compile(r'#pragma GLOBAL_ASM\("([^"]+)"\)')
@@ -32,7 +34,7 @@ for src in glob.glob("src/*/*.c"):
     recipes = {p: json.loads(r) for p, r in kept_blocks.RECIPE.findall(text)}
     # everything src names on its own: functions it includes directly, and functions it defines in C
     named = {os.path.basename(p)[:-2] for p in PRAGMA.findall(text)}
-    named |= set(re.findall(r"^[A-Za-z_][\w\s\*]*?\b(func_[0-9A-F]{8})\s*\([^;]*$", text, re.M))
+    named |= set(re.findall((r"^[A-Za-z_][\w\s\*]*?\b(" + FUNC + r")\s*\([^;]*$"), text, re.M))
     for p in PRAGMA.findall(text):
         b = os.path.basename(p)
         if p in recipes:

@@ -2,7 +2,7 @@
 extern void func_800058DC(void *, void *);
 extern s32 func_8012C97C(s32, s32);
 extern s32 func_801C2F0C(u16, void *);
-struct func_80246290_StructB {
+struct obj088Init_StructB {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     s16 unk10, unk12, unk14;
@@ -13,11 +13,11 @@ struct func_80246290_StructB {
     u8 pad3[0x48 - 0x34];
     u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E, unk4F;
 };
-struct func_80246290_StructN {
+struct obj088Init_StructN {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0x30 - 0x23];
-    struct func_80246290_StructB *unk30;
+    struct obj088Init_StructB *unk30;
 };
 struct func_80247930_Struct {
     u8 pad[0x3C];
@@ -61,11 +61,11 @@ extern f32 func_8001EB64();
 extern f32 func_8001EAD0();
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-void func_802476F0(struct func_802476F0_StructObj *arg0,struct func_80246290_StructN **arg1) {
+void func_802476F0(struct func_802476F0_StructObj *arg0,struct obj088Init_StructN **arg1) {
     f32 offsetX;
     f32 offsetZ;
-    struct func_80246290_StructB *modelX;
-    struct func_80246290_StructB *modelZ;
+    struct obj088Init_StructB *modelX;
+    struct obj088Init_StructB *modelZ;
     struct func_802476F0_StructParams params;
 
     if ((D_80258A88 == 0) && (func_801C2FF8() != 0)) {

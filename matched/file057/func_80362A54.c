@@ -27,7 +27,7 @@ typedef struct func_80362A54_Actor {
 typedef struct func_80362A54_Entry {
     s32 f0;
     u16 f4;
-    u8 pad[2];
+    u16 unk6;
     f32 f8;
 } func_80362A54_Entry;
 
@@ -51,7 +51,7 @@ typedef struct func_80362A54_Holder {
     func_80362A54_Sub *f2C;
 } func_80362A54_Holder;
 extern void func_80224E00(void *arg0, s16 arg1);
-extern void func_80011380(void *arg0, void *arg1);
+extern void func_80011380(void *arg0, u16 *arg1);
 
 void func_80362A54(func_80362A54_Actor *arg0, void **arg1) {
     func_80362A54_Flags *sp3C;
@@ -116,11 +116,11 @@ void func_80362A54(func_80362A54_Actor *arg0, void **arg1) {
         if (temp_v0 == 0x01900015) {
             if (var_v1->f4 == func_80011590((u32) (var_v1->f8 * 10.0f) & 0xFFFF)) {
 block_26:
-                func_80011380(arg1, (u8 *) var_v1 + 6);
+                func_80011380(arg1, &var_v1->unk6);
             }
         }
         if (sp38[0x394] != 0) {
-            func_800113D0(arg1, (u8 *) var_v1 + 6);
+            func_800113D0(arg1, &var_v1->unk6);
         }
         sp3C->f392 = 0;
     }

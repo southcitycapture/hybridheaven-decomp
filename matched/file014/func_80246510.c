@@ -33,6 +33,10 @@ struct func_80246478_Obj {
     struct func_80246478_Child *unk5C;
     u8 pad2[0x34];
     s16 unk94;
+    u8 pad96[0x6];
+    s16 unk9C;
+    s16 unk9E;
+    s16 unkA0;
 };
 
 extern const u8 D_8024A9F4[];

@@ -26,12 +26,17 @@ typedef struct func_80147E34_Struct {
     u8 padEnd[4];
 } func_80147E34_Struct;
 
+typedef struct func_80147E34_Res {
+    u8 pad0[0x30];
+    u8 *unk30;
+} func_80147E34_Res;
+
 s32 func_80147E34(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6)
 {
   func_80147E34_Struct s;
   u8 **p;
   u16 *h;
-  void *res;
+  func_80147E34_Res *res;
   u8 new_var;
   s32 t;
   u16 h0;
@@ -106,12 +111,12 @@ s32 func_80147E34(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s
     func_80006214(arg0);
     if (((u8) arg6) == 2)
     {
-      ((s32 *) (*((u8 **) (((u8 *) res) + 0x30))))[0x30 / 4] = ((s32) D_80181CA8) | 0x40000000;
+      ((s32 *) (res->unk30))[0x30 / 4] = ((s32) D_80181CA8) | 0x40000000;
       func_801451C0(res, 1);
     }
     else
     {
-      ((s32 *) (*((u8 **) (((u8 *) res) + 0x30))))[0x30 / 4] = ((s32) D_80181C40) | 0x40000000;
+      ((s32 *) (res->unk30))[0x30 / 4] = ((s32) D_80181C40) | 0x40000000;
       func_801451C0(res, 0);
     }
   }

@@ -32,8 +32,8 @@ void func_802458F0(func_80244874_Obj *arg0, s32 arg1) {
         F(0x1F8) = 22.7000008f;
         F(0x1FC) = 48.5f;
         func_8015115C(D_80248804, D_802468C4);
-        *(f32 *)((u8 *)arg0 + 0x98) = 7395.0f;
-        *(f32 *)((u8 *)arg0 + 0x9C) = 0.0f;
+        arg0->unk98 = 7395.0f;
+        arg0->unk9C = 0.0f;
         arg0->unk3C = 0;
         func_80020718(0x19E);
         func_800058DC(arg0, func_80245AF4);

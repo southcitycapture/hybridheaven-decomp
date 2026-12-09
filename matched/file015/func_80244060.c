@@ -11,10 +11,15 @@ void func_802440EC(void *arg0, void *arg1);
 
 extern s32 func_8013A1B4();
 
-void func_80244060(void *arg0, s32 volatile arg1, s32 arg2) {
+typedef struct func_80244060_Arg0 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_80244060_Arg0;
+
+void func_80244060(func_80244060_Arg0 *arg0, s32 arg1, s32 arg2) {
     s32 unk5C;
 
-    unk5C = *(s32 *) ((u8 *) arg0 + 0x5C);
+    unk5C = arg0->unk5C;
     func_80010550(arg1, unk5C, arg2);
     if (func_80133A24(0x73) != 0) {
         func_801339D0(0x73);

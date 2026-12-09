@@ -72,7 +72,7 @@ typedef struct func_8001AA50_StructPointers {
 } func_8001AA50_StructPointers;
 extern func_8001AA50_StructPointers D_800444F4;
 extern u8 D_8004444C[];
-extern s32 func_80001060(void);
+extern s32 mainIsHiRes(void);
 
 void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
 {
@@ -111,7 +111,7 @@ void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
         arg1[i]->unk2C->p18 = &E8[i].g;
     }
     arg1[i]->unk22 = 1;
-    if (func_80001060() != 0) {
+    if (mainIsHiRes() != 0) {
         arg1[i]->unk2C->s0 = 0x20;
         arg1[i]->unk2C->s2 = 0x10;
         *(s16 *)&arg1[i]->unk2C->b4 = 0x260;

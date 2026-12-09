@@ -2,7 +2,7 @@
 
 extern void func_802430D4();
 
-void func_80243020(u8 *arg0, void ** volatile arg1)
+void func_80243020(u8 *arg0, void ** arg1)
 {
   s32 new_var;
   new_var = *((s32 *) (arg0 + 0x5C));

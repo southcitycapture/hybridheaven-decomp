@@ -4,61 +4,61 @@ extern s32 D_80000000;
 extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
-extern void func_8038CFC0(s32 arg0, f32 arg1);
-extern void func_8038D5D8();
-u32 D_8038D800[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)func_8038CFC0, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)func_8038D5D8, (u32)func_8022B4A4, 0, 0 };
+extern void cpuPineconeManMoveInit(s32 arg0, f32 arg1);
+extern void cpuPineconeManAttackThinkInit();
+u32 D_8038D800[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuPineconeManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuPineconeManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 extern void func_80229500();
-void func_8038CFF4();
+void cpuPineconeManMove();
 
-#define func_800058DC func_800058DC__func_8038CFC0
-#define func_8038CFF4 func_8038CFF4__func_8038CFC0
+#define func_800058DC func_800058DC__cpuPineconeManMoveInit
+#define cpuPineconeManMove cpuPineconeManMove__cpuPineconeManMoveInit
 extern void func_800058DC(void *, s32);
 
-void func_8038CFF4();
+void cpuPineconeManMove();
 
 #define DPRINT(args)
 
-void func_8038CFC0(s32 arg0, f32 arg1) {
+void cpuPineconeManMoveInit(s32 arg0, f32 arg1) {
 extern void func_800058DC();
     func_80229500(arg0);
     if (arg0 != 0) {
         DPRINT((arg0));
     }
-    func_800058DC(arg0, func_8038CFF4);
+    func_800058DC(arg0, cpuPineconeManMove);
 }
 #undef DPRINT
 #undef func_800058DC
-#undef func_8038CFF4
+#undef cpuPineconeManMove
 
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_802291FC func_802291FC__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038D660_StructG func_8038D660_StructG__func_8038CFF4
-struct func_8038D660_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
-extern struct func_8038D660_StructG D_801BBBF0;
+#define D_801BBBF0 D_801BBBF0__cpuPineconeManMove
+#define D_801BBC8C D_801BBC8C__cpuPineconeManMove
+#define D_801BBCAC D_801BBCAC__cpuPineconeManMove
+#define D_801BC03C D_801BC03C__cpuPineconeManMove
+#define D_801BC3D8 D_801BC3D8__cpuPineconeManMove
+#define func_8001EAD0 func_8001EAD0__cpuPineconeManMove
+#define func_8001EB64 func_8001EB64__cpuPineconeManMove
+#define func_80228C20 func_80228C20__cpuPineconeManMove
+#define func_80228D90 func_80228D90__cpuPineconeManMove
+#define func_80228FD0 func_80228FD0__cpuPineconeManMove
+#define func_802291FC func_802291FC__cpuPineconeManMove
+#define func_802292D0 func_802292D0__cpuPineconeManMove
+#define cpuPineconeManAttackThink_StructG cpuPineconeManAttackThink_StructG__cpuPineconeManMove
+struct cpuPineconeManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
+extern struct cpuPineconeManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
 
-struct func_8038CFF4_StructInner {
+struct cpuPineconeManMove_StructInner {
     u8 pad[0xC];
     s32 unkC;
 };
 
-struct func_8038CFF4_StructArg {
+struct cpuPineconeManMove_StructArg {
     u8 pad0[0xC];
-    struct func_8038CFF4_StructInner *unkC;
+    struct cpuPineconeManMove_StructInner *unkC;
     u8 pad1[0x91 - 0x10];
     u8 unk91;
     u8 unk92;
@@ -68,7 +68,7 @@ struct func_8038CFF4_StructArg {
     u32 unk9C;
 };
 
-struct func_8038CFF4_StructGlobal {
+struct cpuPineconeManMove_StructGlobal {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x232 - 0xE0];
@@ -79,7 +79,7 @@ struct func_8038CFF4_StructGlobal {
     u8 unk1031;
 };
 
-struct func_8038CFF4_StructState {
+struct cpuPineconeManMove_StructState {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[0x30 - 8];
@@ -110,14 +110,14 @@ struct func_8038CFF4_StructState {
     u8 unk388;
 };
 
-struct func_8038CFF4_StructOut {
+struct cpuPineconeManMove_StructOut {
     u8 pad[4];
     u16 unk4;
     s16 unk6;
     s16 unk8;
 };
 
-#define GLOBAL (*(struct func_8038CFF4_StructGlobal *)&D_801BBBF0)
+#define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
@@ -142,39 +142,39 @@ extern void func_802292D0(void *, void *);
 #undef func_80228FD0
 #undef func_802291FC
 #undef func_802292D0
-#undef func_8038D660_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_7ecf9f40
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_7ecf9f40
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_7ecf9f40
-#define D_801BC03C D_801BC03C__func_8038CFF4_7ecf9f40
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_7ecf9f40
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_7ecf9f40
-#define func_8001EB64 func_8001EB64__func_8038CFF4_7ecf9f40
-#define func_80228C20 func_80228C20__func_8038CFF4_7ecf9f40
-#define func_80228D90 func_80228D90__func_8038CFF4_7ecf9f40
-#define func_80228FD0 func_80228FD0__func_8038CFF4_7ecf9f40
-#define func_802291FC func_802291FC__func_8038CFF4_7ecf9f40
-#define func_802292D0 func_802292D0__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructArg func_8038CFF4_StructArg__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructGlobal func_8038CFF4_StructGlobal__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructInner func_8038CFF4_StructInner__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructOut func_8038CFF4_StructOut__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructState func_8038CFF4_StructState__func_8038CFF4_7ecf9f40
-#define func_8038D660_StructG func_8038D660_StructG__func_8038CFF4_7ecf9f40
-struct func_8038D660_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
-extern struct func_8038D660_StructG D_801BBBF0;
+#undef cpuPineconeManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuPineconeManMove_7ecf9f40
+#define D_801BBC8C D_801BBC8C__cpuPineconeManMove_7ecf9f40
+#define D_801BBCAC D_801BBCAC__cpuPineconeManMove_7ecf9f40
+#define D_801BC03C D_801BC03C__cpuPineconeManMove_7ecf9f40
+#define D_801BC3D8 D_801BC3D8__cpuPineconeManMove_7ecf9f40
+#define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_7ecf9f40
+#define func_8001EB64 func_8001EB64__cpuPineconeManMove_7ecf9f40
+#define func_80228C20 func_80228C20__cpuPineconeManMove_7ecf9f40
+#define func_80228D90 func_80228D90__cpuPineconeManMove_7ecf9f40
+#define func_80228FD0 func_80228FD0__cpuPineconeManMove_7ecf9f40
+#define func_802291FC func_802291FC__cpuPineconeManMove_7ecf9f40
+#define func_802292D0 func_802292D0__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructArg cpuPineconeManMove_StructArg__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructGlobal cpuPineconeManMove_StructGlobal__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructInner cpuPineconeManMove_StructInner__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructOut cpuPineconeManMove_StructOut__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructState cpuPineconeManMove_StructState__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManAttackThink_StructG cpuPineconeManAttackThink_StructG__cpuPineconeManMove_7ecf9f40
+struct cpuPineconeManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
+extern struct cpuPineconeManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
 
-struct func_8038CFF4_StructInner {
+struct cpuPineconeManMove_StructInner {
     u8 pad[0xC];
     s32 unkC;
 };
 
-struct func_8038CFF4_StructArg {
+struct cpuPineconeManMove_StructArg {
     u8 pad0[0xC];
-    struct func_8038CFF4_StructInner *unkC;
+    struct cpuPineconeManMove_StructInner *unkC;
     u8 pad1[0x91 - 0x10];
     u8 unk91;
     u8 unk92;
@@ -184,7 +184,7 @@ struct func_8038CFF4_StructArg {
     u32 unk9C;
 };
 
-struct func_8038CFF4_StructGlobal {
+struct cpuPineconeManMove_StructGlobal {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x232 - 0xE0];
@@ -195,7 +195,7 @@ struct func_8038CFF4_StructGlobal {
     u8 unk1031;
 };
 
-struct func_8038CFF4_StructState {
+struct cpuPineconeManMove_StructState {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[0x30 - 8];
@@ -226,14 +226,14 @@ struct func_8038CFF4_StructState {
     u8 unk388;
 };
 
-struct func_8038CFF4_StructOut {
+struct cpuPineconeManMove_StructOut {
     u8 pad[4];
     u16 unk4;
     s16 unk6;
     s16 unk8;
 };
 
-#define GLOBAL (*(struct func_8038CFF4_StructGlobal *)&D_801BBBF0)
+#define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
@@ -258,45 +258,45 @@ extern void func_802292D0(void *, void *);
 #undef func_80228FD0
 #undef func_802291FC
 #undef func_802292D0
-#undef func_8038CFF4_StructArg
-#undef func_8038CFF4_StructGlobal
-#undef func_8038CFF4_StructInner
-#undef func_8038CFF4_StructOut
-#undef func_8038CFF4_StructState
-#undef func_8038D660_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_0ad0f531
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_0ad0f531
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_0ad0f531
-#define D_801BC03C D_801BC03C__func_8038CFF4_0ad0f531
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_0ad0f531
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_0ad0f531
-#define func_8001EB64 func_8001EB64__func_8038CFF4_0ad0f531
-#define func_80228C20 func_80228C20__func_8038CFF4_0ad0f531
-#define func_80228D90 func_80228D90__func_8038CFF4_0ad0f531
-#define func_80228FD0 func_80228FD0__func_8038CFF4_0ad0f531
-#define func_802291FC func_802291FC__func_8038CFF4_0ad0f531
-#define func_802292D0 func_802292D0__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructArg func_8038CFF4_StructArg__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructGlobal func_8038CFF4_StructGlobal__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructInner func_8038CFF4_StructInner__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructOut func_8038CFF4_StructOut__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructState func_8038CFF4_StructState__func_8038CFF4_0ad0f531
-#define func_8038D660_StructG func_8038D660_StructG__func_8038CFF4_0ad0f531
-struct func_8038D660_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
+#undef cpuPineconeManMove_StructArg
+#undef cpuPineconeManMove_StructGlobal
+#undef cpuPineconeManMove_StructInner
+#undef cpuPineconeManMove_StructOut
+#undef cpuPineconeManMove_StructState
+#undef cpuPineconeManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuPineconeManMove_0ad0f531
+#define D_801BBC8C D_801BBC8C__cpuPineconeManMove_0ad0f531
+#define D_801BBCAC D_801BBCAC__cpuPineconeManMove_0ad0f531
+#define D_801BC03C D_801BC03C__cpuPineconeManMove_0ad0f531
+#define D_801BC3D8 D_801BC3D8__cpuPineconeManMove_0ad0f531
+#define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_0ad0f531
+#define func_8001EB64 func_8001EB64__cpuPineconeManMove_0ad0f531
+#define func_80228C20 func_80228C20__cpuPineconeManMove_0ad0f531
+#define func_80228D90 func_80228D90__cpuPineconeManMove_0ad0f531
+#define func_80228FD0 func_80228FD0__cpuPineconeManMove_0ad0f531
+#define func_802291FC func_802291FC__cpuPineconeManMove_0ad0f531
+#define func_802292D0 func_802292D0__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructArg cpuPineconeManMove_StructArg__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructGlobal cpuPineconeManMove_StructGlobal__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructInner cpuPineconeManMove_StructInner__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructOut cpuPineconeManMove_StructOut__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructState cpuPineconeManMove_StructState__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManAttackThink_StructG cpuPineconeManAttackThink_StructG__cpuPineconeManMove_0ad0f531
+struct cpuPineconeManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
 
-extern struct func_8038D660_StructG D_801BBBF0;
+extern struct cpuPineconeManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
 
-struct func_8038CFF4_StructInner {
+struct cpuPineconeManMove_StructInner {
     u8 pad[0xC];
     s32 unkC;
 };
 
-struct func_8038CFF4_StructArg {
+struct cpuPineconeManMove_StructArg {
     u8 pad0[0xC];
-    struct func_8038CFF4_StructInner *unkC;
+    struct cpuPineconeManMove_StructInner *unkC;
     u8 pad1[0x91 - 0x10];
     u8 unk91;
     u8 unk92;
@@ -306,7 +306,7 @@ struct func_8038CFF4_StructArg {
     u32 unk9C;
 };
 
-struct func_8038CFF4_StructGlobal {
+struct cpuPineconeManMove_StructGlobal {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x232 - 0xE0];
@@ -317,7 +317,7 @@ struct func_8038CFF4_StructGlobal {
     u8 unk1031;
 };
 
-struct func_8038CFF4_StructState {
+struct cpuPineconeManMove_StructState {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[0x30 - 8];
@@ -348,14 +348,14 @@ struct func_8038CFF4_StructState {
     u8 unk388;
 };
 
-struct func_8038CFF4_StructOut {
+struct cpuPineconeManMove_StructOut {
     u8 pad[4];
     u16 unk4;
     s16 unk6;
     s16 unk8;
 };
 
-#define GLOBAL (*(struct func_8038CFF4_StructGlobal *)&D_801BBBF0)
+#define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
@@ -380,45 +380,45 @@ extern void func_802292D0(void *, void *);
 #undef func_80228FD0
 #undef func_802291FC
 #undef func_802292D0
-#undef func_8038CFF4_StructArg
-#undef func_8038CFF4_StructGlobal
-#undef func_8038CFF4_StructInner
-#undef func_8038CFF4_StructOut
-#undef func_8038CFF4_StructState
-#undef func_8038D660_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_45a346ba
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_45a346ba
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_45a346ba
-#define D_801BC03C D_801BC03C__func_8038CFF4_45a346ba
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_45a346ba
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_45a346ba
-#define func_8001EB64 func_8001EB64__func_8038CFF4_45a346ba
-#define func_80228C20 func_80228C20__func_8038CFF4_45a346ba
-#define func_80228D90 func_80228D90__func_8038CFF4_45a346ba
-#define func_80228FD0 func_80228FD0__func_8038CFF4_45a346ba
-#define func_802291FC func_802291FC__func_8038CFF4_45a346ba
-#define func_802292D0 func_802292D0__func_8038CFF4_45a346ba
-#define func_8038CFF4_StructArg func_8038CFF4_StructArg__func_8038CFF4_45a346ba
-#define func_8038CFF4_StructGlobal func_8038CFF4_StructGlobal__func_8038CFF4_45a346ba
-#define func_8038CFF4_StructInner func_8038CFF4_StructInner__func_8038CFF4_45a346ba
-#define func_8038CFF4_StructOut func_8038CFF4_StructOut__func_8038CFF4_45a346ba
-#define func_8038CFF4_StructState func_8038CFF4_StructState__func_8038CFF4_45a346ba
-#define func_8038D660_StructG func_8038D660_StructG__func_8038CFF4_45a346ba
-struct func_8038D660_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
-extern struct func_8038D660_StructG D_801BBBF0;
+#undef cpuPineconeManMove_StructArg
+#undef cpuPineconeManMove_StructGlobal
+#undef cpuPineconeManMove_StructInner
+#undef cpuPineconeManMove_StructOut
+#undef cpuPineconeManMove_StructState
+#undef cpuPineconeManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuPineconeManMove_45a346ba
+#define D_801BBC8C D_801BBC8C__cpuPineconeManMove_45a346ba
+#define D_801BBCAC D_801BBCAC__cpuPineconeManMove_45a346ba
+#define D_801BC03C D_801BC03C__cpuPineconeManMove_45a346ba
+#define D_801BC3D8 D_801BC3D8__cpuPineconeManMove_45a346ba
+#define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_45a346ba
+#define func_8001EB64 func_8001EB64__cpuPineconeManMove_45a346ba
+#define func_80228C20 func_80228C20__cpuPineconeManMove_45a346ba
+#define func_80228D90 func_80228D90__cpuPineconeManMove_45a346ba
+#define func_80228FD0 func_80228FD0__cpuPineconeManMove_45a346ba
+#define func_802291FC func_802291FC__cpuPineconeManMove_45a346ba
+#define func_802292D0 func_802292D0__cpuPineconeManMove_45a346ba
+#define cpuPineconeManMove_StructArg cpuPineconeManMove_StructArg__cpuPineconeManMove_45a346ba
+#define cpuPineconeManMove_StructGlobal cpuPineconeManMove_StructGlobal__cpuPineconeManMove_45a346ba
+#define cpuPineconeManMove_StructInner cpuPineconeManMove_StructInner__cpuPineconeManMove_45a346ba
+#define cpuPineconeManMove_StructOut cpuPineconeManMove_StructOut__cpuPineconeManMove_45a346ba
+#define cpuPineconeManMove_StructState cpuPineconeManMove_StructState__cpuPineconeManMove_45a346ba
+#define cpuPineconeManAttackThink_StructG cpuPineconeManAttackThink_StructG__cpuPineconeManMove_45a346ba
+struct cpuPineconeManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
+extern struct cpuPineconeManAttackThink_StructG D_801BBBF0;
 
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
 
-struct func_8038CFF4_StructInner {
+struct cpuPineconeManMove_StructInner {
     u8 pad[0xC];
     s32 unkC;
 };
 
-struct func_8038CFF4_StructArg {
+struct cpuPineconeManMove_StructArg {
     u8 pad0[0xC];
-    struct func_8038CFF4_StructInner *unkC;
+    struct cpuPineconeManMove_StructInner *unkC;
     u8 pad1[0x91 - 0x10];
     u8 unk91;
     u8 unk92;
@@ -428,7 +428,7 @@ struct func_8038CFF4_StructArg {
     u32 unk9C;
 };
 
-struct func_8038CFF4_StructGlobal {
+struct cpuPineconeManMove_StructGlobal {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0x232 - 0xE0];
@@ -439,7 +439,7 @@ struct func_8038CFF4_StructGlobal {
     u8 unk1031;
 };
 
-struct func_8038CFF4_StructState {
+struct cpuPineconeManMove_StructState {
     u8 pad0[6];
     s16 unk6;
     u8 pad1[0x30 - 8];
@@ -470,14 +470,14 @@ struct func_8038CFF4_StructState {
     u8 unk388;
 };
 
-struct func_8038CFF4_StructOut {
+struct cpuPineconeManMove_StructOut {
     u8 pad[4];
     u16 unk4;
     s16 unk6;
     s16 unk8;
 };
 
-#define GLOBAL (*(struct func_8038CFF4_StructGlobal *)&D_801BBBF0)
+#define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
 
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
@@ -489,13 +489,13 @@ extern void func_80228FD0(void *, void *, s32);
 extern s32 func_802291FC(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
 
-void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
+void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
     s16 angles[2];
     s16 sp32;
-    struct func_8038CFF4_StructOut *sp2C;
+    struct cpuPineconeManMove_StructOut *sp2C;
     s16 *angle_ptr = &angles[1];
-    struct func_8038CFF4_StructState *var_a1;
-    struct func_8038CFF4_StructState *var_t0;
+    struct cpuPineconeManMove_StructState *var_a1;
+    struct cpuPineconeManMove_StructState *var_t0;
     s16 temp_v0_4;
     s16 temp_v0_6;
     s32 temp_v1_2;
@@ -510,15 +510,15 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
     sp32 = (s16)(0x2800 - GLOBAL.unk232) & 0x1FFF;
     temp_v1 = GLOBAL.unkDC;
     sp2C = (temp_v1 == arg0->unkC->unkC)
-        ? (struct func_8038CFF4_StructOut *)D_801BBC8C
-        : (struct func_8038CFF4_StructOut *)D_801BBCAC;
+        ? (struct cpuPineconeManMove_StructOut *)D_801BBC8C
+        : (struct cpuPineconeManMove_StructOut *)D_801BBCAC;
     var_a1 = (temp_v1 == arg0->unkC->unkC)
-        ? (struct func_8038CFF4_StructState *)D_801BC03C
-        : (struct func_8038CFF4_StructState *)D_801BC3D8;
+        ? (struct cpuPineconeManMove_StructState *)D_801BC03C
+        : (struct cpuPineconeManMove_StructState *)D_801BC3D8;
     if (temp_v1 == arg0->unkC->unkC) {
-        var_t0 = (struct func_8038CFF4_StructState *)D_801BC3D8;
+        var_t0 = (struct cpuPineconeManMove_StructState *)D_801BC3D8;
     } else {
-        var_t0 = (struct func_8038CFF4_StructState *)D_801BC03C;
+        var_t0 = (struct cpuPineconeManMove_StructState *)D_801BC03C;
     }
     if ((arg0->unk91 == 1) && (GLOBAL.unk1031 == 7)) {
         arg0->unk91 = 2;
@@ -594,7 +594,7 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
                                 temp_v1_2 = (s16) (func_80228C20(arg0) + sp32) & 0x1FFF;
                                 angles[1] = temp_v1_2;
                                 trig_value = -func_8001EB64(temp_v1_2) * 80.0f;
-                                arg0 = (struct func_8038CFF4_StructArg *)(s32)*angle_ptr;
+                                arg0 = (struct cpuPineconeManMove_StructArg *)(s32)*angle_ptr;
                                 sp2C->unk6 = (s16) (s32) trig_value;
                                 sp2C->unk8 = (s16) (s32) (func_8001EAD0((s32)arg0) * 80.0f);
                                 if ((f64) GLOBAL.unkB90 < 11.0) {
@@ -634,31 +634,31 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
 #undef func_80228FD0
 #undef func_802291FC
 #undef func_802292D0
-#undef func_8038CFF4_StructArg
-#undef func_8038CFF4_StructGlobal
-#undef func_8038CFF4_StructInner
-#undef func_8038CFF4_StructOut
-#undef func_8038CFF4_StructState
-#undef func_8038D660_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_0ad0f531
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_0ad0f531
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_0ad0f531
-#define D_801BC03C D_801BC03C__func_8038CFF4_0ad0f531
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_0ad0f531
-#define GLOBAL (*(struct func_8038CFF4_StructGlobal *)&D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_0ad0f531
-#define func_8001EB64 func_8001EB64__func_8038CFF4_0ad0f531
-#define func_80228C20 func_80228C20__func_8038CFF4_0ad0f531
-#define func_80228D90 func_80228D90__func_8038CFF4_0ad0f531
-#define func_80228FD0 func_80228FD0__func_8038CFF4_0ad0f531
-#define func_802291FC func_802291FC__func_8038CFF4_0ad0f531
-#define func_802292D0 func_802292D0__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructArg func_8038CFF4_StructArg__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructGlobal func_8038CFF4_StructGlobal__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructInner func_8038CFF4_StructInner__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructOut func_8038CFF4_StructOut__func_8038CFF4_0ad0f531
-#define func_8038CFF4_StructState func_8038CFF4_StructState__func_8038CFF4_0ad0f531
-#define func_8038D660_StructG func_8038D660_StructG__func_8038CFF4_0ad0f531
+#undef cpuPineconeManMove_StructArg
+#undef cpuPineconeManMove_StructGlobal
+#undef cpuPineconeManMove_StructInner
+#undef cpuPineconeManMove_StructOut
+#undef cpuPineconeManMove_StructState
+#undef cpuPineconeManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuPineconeManMove_0ad0f531
+#define D_801BBC8C D_801BBC8C__cpuPineconeManMove_0ad0f531
+#define D_801BBCAC D_801BBCAC__cpuPineconeManMove_0ad0f531
+#define D_801BC03C D_801BC03C__cpuPineconeManMove_0ad0f531
+#define D_801BC3D8 D_801BC3D8__cpuPineconeManMove_0ad0f531
+#define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
+#define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_0ad0f531
+#define func_8001EB64 func_8001EB64__cpuPineconeManMove_0ad0f531
+#define func_80228C20 func_80228C20__cpuPineconeManMove_0ad0f531
+#define func_80228D90 func_80228D90__cpuPineconeManMove_0ad0f531
+#define func_80228FD0 func_80228FD0__cpuPineconeManMove_0ad0f531
+#define func_802291FC func_802291FC__cpuPineconeManMove_0ad0f531
+#define func_802292D0 func_802292D0__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructArg cpuPineconeManMove_StructArg__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructGlobal cpuPineconeManMove_StructGlobal__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructInner cpuPineconeManMove_StructInner__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructOut cpuPineconeManMove_StructOut__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManMove_StructState cpuPineconeManMove_StructState__cpuPineconeManMove_0ad0f531
+#define cpuPineconeManAttackThink_StructG cpuPineconeManAttackThink_StructG__cpuPineconeManMove_0ad0f531
 #undef GLOBAL
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -672,31 +672,31 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
 #undef func_80228FD0
 #undef func_802291FC
 #undef func_802292D0
-#undef func_8038CFF4_StructArg
-#undef func_8038CFF4_StructGlobal
-#undef func_8038CFF4_StructInner
-#undef func_8038CFF4_StructOut
-#undef func_8038CFF4_StructState
-#undef func_8038D660_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4_7ecf9f40
-#define D_801BBC8C D_801BBC8C__func_8038CFF4_7ecf9f40
-#define D_801BBCAC D_801BBCAC__func_8038CFF4_7ecf9f40
-#define D_801BC03C D_801BC03C__func_8038CFF4_7ecf9f40
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4_7ecf9f40
-#define GLOBAL (*(struct func_8038CFF4_StructGlobal *)&D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4_7ecf9f40
-#define func_8001EB64 func_8001EB64__func_8038CFF4_7ecf9f40
-#define func_80228C20 func_80228C20__func_8038CFF4_7ecf9f40
-#define func_80228D90 func_80228D90__func_8038CFF4_7ecf9f40
-#define func_80228FD0 func_80228FD0__func_8038CFF4_7ecf9f40
-#define func_802291FC func_802291FC__func_8038CFF4_7ecf9f40
-#define func_802292D0 func_802292D0__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructArg func_8038CFF4_StructArg__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructGlobal func_8038CFF4_StructGlobal__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructInner func_8038CFF4_StructInner__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructOut func_8038CFF4_StructOut__func_8038CFF4_7ecf9f40
-#define func_8038CFF4_StructState func_8038CFF4_StructState__func_8038CFF4_7ecf9f40
-#define func_8038D660_StructG func_8038D660_StructG__func_8038CFF4_7ecf9f40
+#undef cpuPineconeManMove_StructArg
+#undef cpuPineconeManMove_StructGlobal
+#undef cpuPineconeManMove_StructInner
+#undef cpuPineconeManMove_StructOut
+#undef cpuPineconeManMove_StructState
+#undef cpuPineconeManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuPineconeManMove_7ecf9f40
+#define D_801BBC8C D_801BBC8C__cpuPineconeManMove_7ecf9f40
+#define D_801BBCAC D_801BBCAC__cpuPineconeManMove_7ecf9f40
+#define D_801BC03C D_801BC03C__cpuPineconeManMove_7ecf9f40
+#define D_801BC3D8 D_801BC3D8__cpuPineconeManMove_7ecf9f40
+#define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
+#define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_7ecf9f40
+#define func_8001EB64 func_8001EB64__cpuPineconeManMove_7ecf9f40
+#define func_80228C20 func_80228C20__cpuPineconeManMove_7ecf9f40
+#define func_80228D90 func_80228D90__cpuPineconeManMove_7ecf9f40
+#define func_80228FD0 func_80228FD0__cpuPineconeManMove_7ecf9f40
+#define func_802291FC func_802291FC__cpuPineconeManMove_7ecf9f40
+#define func_802292D0 func_802292D0__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructArg cpuPineconeManMove_StructArg__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructGlobal cpuPineconeManMove_StructGlobal__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructInner cpuPineconeManMove_StructInner__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructOut cpuPineconeManMove_StructOut__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManMove_StructState cpuPineconeManMove_StructState__cpuPineconeManMove_7ecf9f40
+#define cpuPineconeManAttackThink_StructG cpuPineconeManAttackThink_StructG__cpuPineconeManMove_7ecf9f40
 #undef GLOBAL
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -710,26 +710,26 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
 #undef func_80228FD0
 #undef func_802291FC
 #undef func_802292D0
-#undef func_8038CFF4_StructArg
-#undef func_8038CFF4_StructGlobal
-#undef func_8038CFF4_StructInner
-#undef func_8038CFF4_StructOut
-#undef func_8038CFF4_StructState
-#undef func_8038D660_StructG
-#define D_801BBBF0 D_801BBBF0__func_8038CFF4
-#define D_801BBC8C D_801BBC8C__func_8038CFF4
-#define D_801BBCAC D_801BBCAC__func_8038CFF4
-#define D_801BC03C D_801BC03C__func_8038CFF4
-#define D_801BC3D8 D_801BC3D8__func_8038CFF4
-#define GLOBAL (*(struct func_8038CFF4_StructGlobal *)&D_801BBBF0)
-#define func_8001EAD0 func_8001EAD0__func_8038CFF4
-#define func_8001EB64 func_8001EB64__func_8038CFF4
-#define func_80228C20 func_80228C20__func_8038CFF4
-#define func_80228D90 func_80228D90__func_8038CFF4
-#define func_80228FD0 func_80228FD0__func_8038CFF4
-#define func_802291FC func_802291FC__func_8038CFF4
-#define func_802292D0 func_802292D0__func_8038CFF4
-#define func_8038D660_StructG func_8038D660_StructG__func_8038CFF4
+#undef cpuPineconeManMove_StructArg
+#undef cpuPineconeManMove_StructGlobal
+#undef cpuPineconeManMove_StructInner
+#undef cpuPineconeManMove_StructOut
+#undef cpuPineconeManMove_StructState
+#undef cpuPineconeManAttackThink_StructG
+#define D_801BBBF0 D_801BBBF0__cpuPineconeManMove
+#define D_801BBC8C D_801BBC8C__cpuPineconeManMove
+#define D_801BBCAC D_801BBCAC__cpuPineconeManMove
+#define D_801BC03C D_801BC03C__cpuPineconeManMove
+#define D_801BC3D8 D_801BC3D8__cpuPineconeManMove
+#define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
+#define func_8001EAD0 func_8001EAD0__cpuPineconeManMove
+#define func_8001EB64 func_8001EB64__cpuPineconeManMove
+#define func_80228C20 func_80228C20__cpuPineconeManMove
+#define func_80228D90 func_80228D90__cpuPineconeManMove
+#define func_80228FD0 func_80228FD0__cpuPineconeManMove
+#define func_802291FC func_802291FC__cpuPineconeManMove
+#define func_802292D0 func_802292D0__cpuPineconeManMove
+#define cpuPineconeManAttackThink_StructG cpuPineconeManAttackThink_StructG__cpuPineconeManMove
 #undef GLOBAL
 #undef D_801BBBF0
 #undef D_801BBC8C
@@ -743,10 +743,10 @@ void func_8038CFF4(struct func_8038CFF4_StructArg *arg0, s32 arg1) {
 #undef func_80228FD0
 #undef func_802291FC
 #undef func_802292D0
-#undef func_8038D660_StructG
+#undef cpuPineconeManAttackThink_StructG
 
 
-struct func_8038D4F4_Arg0 {
+struct cpuPineconeManChooseAttack_Arg0 {
     u8 pad[0x92];
     u8 unk92;
     u8 unk93;
@@ -757,13 +757,13 @@ struct func_8038D4F4_Arg0 {
     u8 unkA2;
 };
 
-struct func_8038D4F4_Arg1 {
+struct cpuPineconeManChooseAttack_Arg1 {
     u8 pad[0x2D8];
     u8 unk2D8;
     u8 unk2D9;
 };
 
-struct func_8038D4F4_Arg2 {
+struct cpuPineconeManChooseAttack_Arg2 {
     u8 pad[0x30];
     s32 unk30;
     u8 pad2[0x2D1 - 0x34];
@@ -776,14 +776,10 @@ void func_802294BC(void *);
 void func_80229CE0(void *, void *, s32);
 s32 func_8022B640(s32);
 
-void func_8038D4F4(struct func_8038D4F4_Arg0 *arg0, struct func_8038D4F4_Arg1 *arg1, struct func_8038D4F4_Arg2 *arg2)
+void cpuPineconeManChooseAttack(struct cpuPineconeManChooseAttack_Arg0 *arg0, struct cpuPineconeManChooseAttack_Arg1 *arg1, struct cpuPineconeManChooseAttack_Arg2 *arg2)
 {
   u32 temp_v0;
-  s32 temp_t4;
-  s32 temp_t5;
   temp_v0 = arg2->unk30;
-  temp_t4 = 1;
-  temp_t5 = 1;
   if ((((((u32) (temp_v0 << 0xB)) >> 0x1E) != 0) || ((((u32) (temp_v0 * 8)) >> 0x1C) == 2)) && (((s32) arg2->unk2D1) >= 5))
   {
     func_802294BC(arg1);
@@ -792,12 +788,12 @@ void func_8038D4F4(struct func_8038D4F4_Arg0 *arg0, struct func_8038D4F4_Arg1 *a
   else
     if (arg2->unk388 < 6)
   {
-    arg1->unk2D8 = temp_t4;
+    arg1->unk2D8 = 1;
     func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
   }
   else
   {
-    arg1->unk2D8 = temp_t5;
+    arg1->unk2D8 = 1;
     func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
     arg0->unk93 = (arg0->unk92 = 0);
   }
@@ -808,16 +804,16 @@ void func_8038D4F4(struct func_8038D4F4_Arg0 *arg0, struct func_8038D4F4_Arg1 *a
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 
-struct func_8038D5D8_Struct {
+struct cpuPineconeManAttackThinkInit_Struct {
     u8 pad0[0xC];
     s32 unkC;
 };
 
-struct func_8038D660_StructA;
-void func_8038D660(struct func_8038D660_StructA *arg0, s32 arg1);
+struct cpuPineconeManAttackThink_StructA;
+void cpuPineconeManAttackThink(struct cpuPineconeManAttackThink_StructA *arg0, s32 arg1);
 extern s32 D_801BBCCC;
 
-void func_8038D5D8(struct func_8038D5D8_Struct *arg0, void *arg1) {
+void cpuPineconeManAttackThinkInit(struct cpuPineconeManAttackThinkInit_Struct *arg0, void *arg1) {
     void *var_a1;
     void *var_a2;
     extern void func_800058DC();
@@ -833,28 +829,28 @@ void func_8038D5D8(struct func_8038D5D8_Struct *arg0, void *arg1) {
         var_a2 = &D_801BC03C;
     }
     func_80229500(arg0, var_a1, var_a2);
-    func_8038D4F4((void *)arg0, var_a1, var_a2);
-    func_800058DC(arg0, func_8038D660);
+    cpuPineconeManChooseAttack((void *)arg0, var_a1, var_a2);
+    func_800058DC(arg0, cpuPineconeManAttackThink);
 }
 
-struct func_8038D660_StructA { u8 pad[0xC]; s32 unkC; u8 pad2[0x91-0x10]; u8 unk91; u8 pad3[0xA8-0x92]; u8 unkA8; u8 pad4[0xB0-0xA9]; void *unkB0; };
-struct func_8038D660_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
-struct func_8038D660_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
-extern struct func_8038D660_StructG D_801BBBF0;
+struct cpuPineconeManAttackThink_StructA { u8 pad[0xC]; s32 unkC; u8 pad2[0x91-0x10]; u8 unk91; u8 pad3[0xA8-0x92]; u8 unkA8; u8 pad4[0xB0-0xA9]; void *unkB0; };
+struct cpuPineconeManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x1031-0xE0]; u8 unk1031; };
+struct cpuPineconeManAttackThink_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
+extern struct cpuPineconeManAttackThink_StructG D_801BBBF0;
 extern u8 func_8022B3E0[];
 extern void func_800058DC();
 extern s32 func_8022AB58();
 
-void func_8038D660(struct func_8038D660_StructA *arg0, s32 arg1) {
-    struct func_8038D660_StructB *a1;
-    struct func_8038D660_StructB *a2;
+void cpuPineconeManAttackThink(struct cpuPineconeManAttackThink_StructA *arg0, s32 arg1) {
+    struct cpuPineconeManAttackThink_StructB *a1;
+    struct cpuPineconeManAttackThink_StructB *a2;
     u32 v;
     s32 t;
 
     a1 = (D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC03C : &D_801BC3D8;
     a2 = (D_801BBBF0.unkDC == arg0->unkC) ? &D_801BC3D8 : &D_801BC03C;
     if (arg0->unkA8 == 2) {
-        func_8038D4F4((void *)arg0, (void *)a1, (void *)a2);
+        cpuPineconeManChooseAttack((void *)arg0, (void *)a1, (void *)a2);
         arg0->unkA8 = 0;
         return;
     }
@@ -863,25 +859,25 @@ void func_8038D660(struct func_8038D660_StructA *arg0, s32 arg1) {
         return;
     }
     if (D_801BBBF0.unk1031 == 7) {
-        arg0->unkB0 = func_8038D660;
+        arg0->unkB0 = cpuPineconeManAttackThink;
         func_800058DC(arg0, func_8022B3E0, a2);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {
         arg0->unk91 = 0;
-        func_8038D4F4((void *)arg0, (void *)a1, (void *)a2);
+        cpuPineconeManChooseAttack((void *)arg0, (void *)a1, (void *)a2);
         return;
     }
     v = (a2->unk30.w << 11) >> 30;
-    if (v != 0 && !(((struct func_8038D4F4_Arg0 *)arg0)->unk9A & 8)) {
-        func_8038D4F4((void *)arg0, (void *)a1, (void *)a2);
+    if (v != 0 && !(((struct cpuPineconeManChooseAttack_Arg0 *)arg0)->unk9A & 8)) {
+        cpuPineconeManChooseAttack((void *)arg0, (void *)a1, (void *)a2);
         return;
     }
     if (v == 0) {
-        t = ((struct func_8038D4F4_Arg0 *)arg0)->unk9A;
+        t = ((struct cpuPineconeManChooseAttack_Arg0 *)arg0)->unk9A;
         if (t & 8) {
-            ((struct func_8038D4F4_Arg0 *)arg0)->unk9A = t ^ 8;
-            func_8038D4F4((void *)arg0, (void *)a1, (void *)a2);
+            ((struct cpuPineconeManChooseAttack_Arg0 *)arg0)->unk9A = t ^ 8;
+            cpuPineconeManChooseAttack((void *)arg0, (void *)a1, (void *)a2);
         }
     }
 }

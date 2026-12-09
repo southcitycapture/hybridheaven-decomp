@@ -38,7 +38,7 @@ struct func_801E71F4_StructA { u8 pad[8]; struct func_801E71F4_StructB *unk8; };
 s32 func_801E71F4(s32 arg0, s32 arg1) {
     u64 t;
     f64 r;
-    f32 four = 4.0f;
+    f32 time = 4.0f;
     s32 st = D_801E8468;
 
     if (st == 0) goto c0;
@@ -60,6 +60,6 @@ c1:
 tail:
     t = func_801C0F18(4, 1);
     r = func_80034C24(t);
-    ((struct func_801E71F4_StructA *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = (147.0f - D_801E846C) * ((f32)(r / 1000000.0) / four) + D_801E846C;
+    ((struct func_801E71F4_StructA *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = (147.0f - D_801E846C) * ((f32)(r / 1000000.0) / time) + D_801E846C;
     return 6;
 }

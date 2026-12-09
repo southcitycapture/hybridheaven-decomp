@@ -2,7 +2,7 @@
 
 void func_80140E88(u8 arg0, u8 arg1, s32 arg2);
 s32 func_8014150C(u8 arg0, u8 *arg1);
-extern void func_800023A8(s32);
+extern void joyResetRepeat(s32);
 extern void func_80002A94(s32);
 extern void func_80017990(void *);
 extern s32 func_80141268(void);
@@ -53,7 +53,7 @@ state2:
     goto done;
 state3:
     func_80002A94(0);
-    func_800023A8(0);
+    joyResetRepeat(0);
     return 1;
 done:
     return 0;

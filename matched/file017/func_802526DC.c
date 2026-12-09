@@ -15,7 +15,7 @@ struct func_802526DC_Arg1 {
     struct func_802526DC_Sub *unk1C;
 };
 
-extern void func_801C4058(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+extern void func_801C4058(void *arg0, f32 arg1, f32 arg2, s32 arg3);
 extern void func_80133980(s32 arg0);
 extern void func_800058DC(void *arg0, void *arg1);
 extern s32 func_801516CC(s32 arg0);
@@ -27,7 +27,7 @@ void func_802526DC(struct func_802526DC_Struct *arg0, struct func_802526DC_Arg1 
     s32 var_s0;
 
     func_802538A4((func_802538A4_Struct *)arg0, (s32)arg1);
-    func_801C4058(arg0, 0xBCA3D70A, 0xBE19999A, 0);
+    func_801C4058(arg0, -0.02f, -0.15f, 0);
     if (arg0->unk3C++ >= 0x5A) {
         func_80133980(0x132);
         arg0->unk3C = 0;

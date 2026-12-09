@@ -27,7 +27,6 @@ typedef struct func_80129040_StructA {
 } func_80129040_StructA;
 void func_80129040(func_80129040_StructA *arg0, func_80129040_StructB **arg1) {
     f64 k;
-    f64 c;
     f64 d;
     f64 c2, k3, c3, d3;
     f32 r;
@@ -41,9 +40,8 @@ void func_80129040(func_80129040_StructA *arg0, func_80129040_StructB **arg1) {
     arg0->unk92 += 0xA;
     r = func_8001EAD0((s16)(arg0->unk92 / k));
     k = (0.0439453125);
-    c = (0.02);
     d = (0.002);
-    (*arg1)->unk30->unk18 = arg0->unk94 * (c + d * r);
+    (*arg1)->unk30->unk18 = arg0->unk94 * ((0.02) + d * r);
     if (arg0->unk9C != 0.0f) {
         (*arg1)->unk30->unk4B -= 0x10;
         r = func_8001EAD0((s16)(arg0->unk92 / k));

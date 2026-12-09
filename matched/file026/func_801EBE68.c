@@ -39,7 +39,6 @@ extern const f32 D_801FC848;
 s32 func_801EBE68(s32 arg0, s32 arg1) {
     f32 delta;
     f32 limit;
-    f32 phase_delta;
     f32 value;
     s32 i;
     s32 j;
@@ -77,7 +76,6 @@ s32 func_801EBE68(s32 arg0, s32 arg1) {
     }
     if (func_801C0B8C(0x071E275A) != 0) {
         limit = 561.0f;
-        phase_delta = 3.74f;
         for (i = 0; i < 5; i++) {
             active = D_801FD428[i];
             if (active == 0) {
@@ -94,7 +92,7 @@ s32 func_801EBE68(s32 arg0, s32 arg1) {
             p = ITEMS[i]->unk30;
             value = p->unk4;
             if (D_801FD428[i] != 1) goto not_active;
-            p->unk4 = value + phase_delta;
+            p->unk4 = value + 3.74f;
             p = ITEMS[i]->unk30;
             value = p->unk4;
 not_active:

@@ -9,7 +9,7 @@ typedef struct func_8014F400_Struct_Pos {
 
 typedef struct func_8014F400_Struct {
     u8 pad0[0x24];
-    func_8014C2B0_Struct_Sub *unk24;
+    obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
     func_8014F400_Struct_Pos *unk38;
     u8 pad3C[0x90 - 0x3C];

@@ -3,8 +3,8 @@
 
 extern void func_8038BEC8(f32 arg0);
 extern void func_8038BE98(f32 arg0);
-extern void func_8038BD50(f32 arg0, f32 arg1, s32 arg2);
-extern void D_8038BD88(f32 arg0, f32 arg1, s32 arg2);
+extern void func_8038BD50(f32 arg0, f32 arg1, f32 arg2);
+extern void D_8038BD88(f32 arg0, f32 arg1, f32 arg2);
 extern void D_8038C158(void);
 
 s32 func_801E1BE0(s32 arg0, s32 arg1) {
@@ -14,8 +14,8 @@ s32 func_801E1BE0(s32 arg0, s32 arg1) {
         return 1;
     }
     func_8038BE98(33.2999992f);
-    func_8038BD50(78.0999985f, 11.3000002f, 0xC2C1CCCD);
-    D_8038BD88(-212.0f, 152.899994f, 0x42893333);
+    func_8038BD50(78.0999985f, 11.3000002f, -96.9f);
+    D_8038BD88(-212.0f, 152.899994f, 68.6f);
     return 0;
 }
 
@@ -26,9 +26,7 @@ s32 func_801E1C78(s32 arg0, s32 arg1)
 {
   f32 temp0 = 9.89999962f;
   f32 temp1 = 15.3000002f;
-  float new_var;
-  new_var = 33.0f;
- do { if (D_8038C17C(0.0f, 5.0f, 13.9f, temp0, 89.1999969f, 9.5f, temp0, 114.800003f, 0.0f, temp1, 100.0f, 0.0f, temp1, 100.0f, new_var, 33.0f) != 0) { return 2; } } while (0);
+ if (D_8038C17C(0.0f, 5.0f, 13.9f, temp0, 89.1999969f, 9.5f, temp0, 114.800003f, 0.0f, temp1, 100.0f, 0.0f, temp1, 100.0f, 33.0f, 33.0f) != 0) { return 2; }
   return 1;
 }
 

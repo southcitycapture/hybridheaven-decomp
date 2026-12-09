@@ -25,8 +25,13 @@ typedef struct func_80359F54_StructState {
     void *ptr324;
 } func_80359F54_StructState;
 
+typedef struct func_80359F54_Other {
+    u8 pad0[0x5C];
+    u8 *unk5C;
+} func_80359F54_Other;
+
 void func_80359F54(void *arg0, s32 arg1) {
-    void *other;
+    func_80359F54_Other *other;
     void *sp2C;
     u8 *inner;
     func_80359F54_StructState *state;
@@ -36,7 +41,7 @@ void func_80359F54(void *arg0, s32 arg1) {
     } else {
         other = ((func_8035991C_Globals *)D_801BBBF0)->unkEC;
     }
-    inner = *(u8 **)((u8 *)other + 0x5C);
+    inner = other->unk5C;
     if (arg0 == ((func_8035991C_Globals *)D_801BBBF0)->unkDC) {
         state = (func_80359F54_StructState *)D_801BC03C;
     } else {
