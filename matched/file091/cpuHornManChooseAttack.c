@@ -16,7 +16,7 @@ typedef struct cpuHornManChooseAttack_Arg1 {
 } cpuHornManChooseAttack_Arg1;
 
 extern void func_802294BC(void *a);
-extern void func_80229CE0(void *a, void *b, s32 c);
+extern void battleCpuPickTechnique(void *a, void *b, s32 c);
 
 void cpuHornManChooseAttack(void *arg0, void *arg1, void *arg2) {
     if (((u32) (((u32 *) arg2)[12] << 0xB) >> 0x1E) != 0) {
@@ -27,7 +27,7 @@ void cpuHornManChooseAttack(void *arg0, void *arg1, void *arg2) {
         ((cpuHornManChooseAttack_Arg1 *) arg1)->unk2D9 = 3;
     } else {
         ((cpuHornManChooseAttack_Arg1 *) arg1)->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     }
     ((cpuHornManChooseAttack_Struct *) arg0)->unkA1 = ((cpuHornManChooseAttack_Arg1 *) arg1)->unk2D8;
     ((cpuHornManChooseAttack_Struct *) arg0)->unkA2 = ((cpuHornManChooseAttack_Arg1 *) arg1)->unk2D9;

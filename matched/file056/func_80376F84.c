@@ -6,15 +6,15 @@ typedef struct func_80377140_Struct {
 } func_80377140_Struct;
 extern func_80377140_Struct D_801BBBF0;
 extern u8 D_803887E4[];
-extern void *func_80005670(s32, void *);
-extern void func_800058DC(void *, void *);
+extern void *gobjCreateChild(s32, void *);
+extern void gobjSetMidProc(void *, void *);
 typedef struct func_8037769C_Glob {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 } func_8037769C_Glob;
 extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
-extern s32 func_8014C0A8(u16);
+extern s32 itemObjBoxIsOpened(u16);
 struct func_803770A8_StructInner {
     u8 pad[0x1C];
     s32 unk1C;
@@ -74,7 +74,7 @@ void func_803770A8(struct func_803770A8_Struct *arg0, s32 arg1);
 extern s32 D_8014B4A0(u16, f32 *);
 extern u8 D_80388790[];
 extern func_8037769C_Glob D_80388784;
-extern func_80376F84_D D_8017DC40;
+extern func_80376F84_D gPlayerParams;
 
 void func_80376F84(func_80376F84_Arg0 *arg0, s32 arg1) {
     func_80376F84_Obj *sp34;
@@ -89,10 +89,10 @@ void func_80376F84(func_80376F84_Arg0 *arg0, s32 arg1) {
     if (sp34->unk1C != 0x01680059) {
         func_80011140(arg1, sp34, D_80388784, 0xA);
     }
-    if (func_8014C0A8(D_801BBBF0.unk8) == 0) {
+    if (itemObjBoxIsOpened(D_801BBBF0.unk8) == 0) {
         D_803887E4[0] = 1;
-        D_8017DC40.unk2 = D_8017DC40.unk0;
-        func_80005670((s32)arg0, D_80388790);
-        func_800058DC(arg0, (void *)func_803770A8);
+        gPlayerParams.unk2 = gPlayerParams.unk0;
+        gobjCreateChild((s32)arg0, D_80388790);
+        gobjSetMidProc(arg0, (void *)func_803770A8);
     }
 }

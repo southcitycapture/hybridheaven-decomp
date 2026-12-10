@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern f32 *func_8000522C(u16, s32);
+extern f32 *resSegToAddr(u16, s32);
 extern f32 func_80015214(f32);
 
 typedef struct func_8000DEC8_StructSub {
@@ -31,7 +31,7 @@ s32 func_8000DEC8(func_8000DEC8_StructObj *obj, func_8000DEC8_StructArg *key) {
     f32 *p;
     f32 *q;
 
-    anim = func_8000522C(key->unk2, key->unk4);
+    anim = resSegToAddr(key->unk2, key->unk4);
     q = anim + 1;
     if (anim != obj->unk2C->anim) {
         obj->unk2C->time = 0.0f;

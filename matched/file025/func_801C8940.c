@@ -19,7 +19,7 @@ typedef struct func_801C8940_Struct {
 s32 func_801C8940(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, u16 arg8) {
     func_801C8940_Struct *temp_v0;
 
-    temp_v0 = func_80005670(D_8038D8CC, &D_801DA74C);
+    temp_v0 = gobjCreateChild(D_8038D8CC, &D_801DA74C);
     if (temp_v0 == NULL) {
         return 0;
     }

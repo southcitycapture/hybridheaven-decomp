@@ -37,6 +37,6 @@ void func_8024FB64(void *arg0, void *arg1) {
         func_8011AAF4(D_80259C7C, 0x4C8, arg0, 0, 1, 0.0f, *(f32 *)(b + 0x1E8), *(f32 *)(b + 0x1EC), *(f32 *)(b + 0x1F0), 0.0f, *(f32 *)(b + 0x1F4), *(f32 *)(b + 0x1F8), *(f32 *)(b + 0x1FC), 0.0f, 35.0f, -1, -1);
         func_8013A1B4(arg1, *(func_8024EF6C_Vec *)((u8 *)&D_80254AB8 + 0x54), 0xFFFFFF);
         ((func_8024FB64_Struct *)arg0)->unk90 = 0;
-        func_800058DC(arg0, func_8024FCC0);
+        gobjSetMidProc(arg0, func_8024FCC0);
     }
 }

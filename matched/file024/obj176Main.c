@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_8017DD93;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 struct obj176Init_StructArg0 {
     u8 pad[0x90];
     u8 unk90;
@@ -81,7 +81,7 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct 
         }
         if (D_80089474.buttons & 0x8000) {
             if (arg0->unk90 == 0) {
-                func_800058DC(arg0, func_801CBBEC);
+                gobjSetMidProc(arg0, func_801CBBEC);
                 return;
             }
             func_8001B204(0, 0, 0, D_801CFA6C);
@@ -95,9 +95,9 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct 
                 i = (i + 1) & 0xFF;
             } while (i < 9);
             func_8037D508();
-            func_800058DC(arg0, func_801CBB88);
+            gobjSetMidProc(arg0, func_801CBB88);
         }
     } else {
-        if ((301 <= arg0->unkAC++) || (D_80089474.buttons & 0x4000)) func_800058DC(arg0, func_801CBBEC);
+        if ((301 <= arg0->unkAC++) || (D_80089474.buttons & 0x4000)) gobjSetMidProc(arg0, func_801CBBEC);
     }
 }

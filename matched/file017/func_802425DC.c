@@ -16,8 +16,8 @@ extern f32 D_8025C6F4;
 extern f32 D_8025C6F8;
 extern f32 D_8025C6FC;
 extern void func_8024278C(void *, void *);
-extern void func_80020718(s32);
-extern void func_800058DC(void *, void *);
+extern void sndPlay(s32);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80243CC0(void *, s32);
 
 void func_802425DC(struct func_802425DC_StructE *arg0, s32 arg1) {
@@ -26,8 +26,8 @@ void func_802425DC(struct func_802425DC_StructE *arg0, s32 arg1) {
         arg0->unk3C = 0;
         D_801BBBF0.owner->camera->unk4 = 65.0f;
         D_801BBBF0.owner->camera->unkC = 0.0f;
-        func_80020718(0x6C6);
-        func_800058DC(arg0, func_8024278C);
+        sndPlay(0x6C6);
+        gobjSetMidProc(arg0, func_8024278C);
     }
     func_80243CC0(arg0, arg1);
 }

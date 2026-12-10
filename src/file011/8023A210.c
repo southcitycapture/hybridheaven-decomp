@@ -3,7 +3,7 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8023C084(void *arg0, s32 arg1);
+extern void battleCmdFailMarkInit(void *arg0, s32 arg1);
 extern const char D_802405EC[];
 extern const char D_802405F4[];
 extern const char D_802405FC[];
@@ -28,7 +28,7 @@ extern const char D_802406B4[];
 extern const char D_802406B8[];
 extern const char D_802406C0[];
 extern const char D_802406CC[];
-u32 D_8023E530[5] = { 0, (u32)&D_80000000, 0, (u32)func_8023C084, 0 };
+u32 D_8023E530[5] = { 0, (u32)&D_80000000, 0, (u32)battleCmdFailMarkInit, 0 };
 s32 D_8023E544 = 0;
 s32 D_8023E548 = 0x00020103;
 char *D_8023E54C[0x18] = { D_802405EC, D_802405F4, D_802405FC, D_80240604, D_80240608, D_8024060C, D_80240614, D_80240618, D_80240620, D_80240628, D_80240630, D_80240634, D_80240638, D_80240644, D_8024064C, D_80240654, D_8024065C, D_80240664, D_8024066C, D_80240674, D_802406B4, D_802406B8, D_802406C0, D_802406CC };
@@ -233,13 +233,13 @@ struct func_8023A4AC_Struct {
     s32 unk98;
 };
 
-extern s32 func_8013C8F0(s32, s32);
+extern s32 battleComboCanUse(s32, s32);
 
 s32 func_8023A4AC(struct func_8023A4AC_Struct *arg0, u8 arg1) {
     s32 field;
 
     field = arg0->unk98;
-    return func_8013C8F0(field, ((arg1 + 2) & 0xFF) % 5 & 0xFF);
+    return battleComboCanUse(field, ((arg1 + 2) & 0xFF) % 5 & 0xFF);
 }
 
 
@@ -301,20 +301,20 @@ s32 func_8023A5A4(s32 a) {
 }
 #undef func_8023A51C
 
-extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
+extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
-extern u8 func_80006214(s32);
+extern u8 gobjCollectDobjs(s32);
 extern s32 D_8008DA88[];
 
 void func_8023A5D4(s32 arg0) {
     u8 sp47;
     u8 sp46;
 
-    sp46 = func_80006214(arg0);
-    func_80146208((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 - 8), D_80240880.unk16 - 0x12, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 0);
-    func_80146208((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 + 2), D_80240880.unk16 - 8, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 2);
-    func_80146208((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 - 8), D_80240880.unk16 + 2, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 1);
-    func_80146208((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 - 0x12), D_80240880.unk16 - 8, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 3);
+    sp46 = gobjCollectDobjs(arg0);
+    dobjCreateSprite((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 - 8), D_80240880.unk16 - 0x12, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 0);
+    dobjCreateSprite((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 + 2), D_80240880.unk16 - 8, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 2);
+    dobjCreateSprite((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 - 8), D_80240880.unk16 + 2, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 1);
+    dobjCreateSprite((void *) arg0, &sp47, 6, (s16) (D_80240880.unk14 - 0x12), D_80240880.unk16 - 8, 0x10, 0x10, 0, 0, 0xFF, 0x20B, 3);
     *(s32 *) ((u8 *) &D_80240880 + 8) = D_8008DA88[sp46];
 }
 
@@ -355,16 +355,16 @@ void func_8023A790(s32 arg0) {
 
     off = B[0x20] * 4;
     colors = D_8023E548;
-    saved = func_80006214(arg0);
+    saved = gobjCollectDobjs(arg0);
     for (n = 0; n < 4; n++) {
     u8 r;
     u8 idx;
     q = ((func_8023A790_StructEntry *)(B + off + (s32)n))->value / 10;
     r = ((func_8023A790_StructEntry *)(B + off + (s32)n))->value % 10;
     q = (s32)q % 4;
-    idx = func_80006214(arg0);
-    func_80146208((void *)arg0, &output, 6, 0xE1, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[q]);
-    func_80146208((void *)arg0, &output, 6, 0xF2, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[r]);
+    idx = gobjCollectDobjs(arg0);
+    dobjCreateSprite((void *)arg0, &output, 6, 0xE1, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[q]);
+    dobjCreateSprite((void *)arg0, &output, 6, 0xF2, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[r]);
     if (((func_8023A790_StructEntry *)(B + off + (s32)n))->active == 0) {
         ((u8 *)D_8008DA88[idx + 1])[0x22] = 0;
         ((u8 *)D_8008DA88[idx])[0x22] = ((u8 *)D_8008DA88[idx + 1])[0x22];
@@ -387,7 +387,7 @@ const u8 D_802405E8[0x4] =
     "Z+\000";
 
 extern s32 func_8001B204(s32, s32, s16, void *, ...);
-extern void func_80147D60(s32);
+extern void msgClearLines(s32);
 extern const u8 D_802405E0[];
 extern const u8 D_802405E8[];
 #define B ((u8 *)&D_80240880)
@@ -398,7 +398,7 @@ void func_8023A9D8(u8 arg0) {
     s32 i;
     s32 j;
 
-    func_80147D60(8);
+    msgClearLines(8);
     p = B + idx;
     for (i = 0, j = 0; i < 4; j = i) {
         u8 *e = p + j;
@@ -414,15 +414,15 @@ void func_8023A9D8(u8 arg0) {
 }
 
 
-s32 func_80146178(s32 a0, u8 *buf, s32 a2, s32 a3, s32 s4, s32 s5, s32 s6, s32 s7, s32 s8, s32 s9, s32 s10);
+s32 dobjCreateFillRect(s32 a0, u8 *buf, s32 a2, s32 a3, s32 s4, s32 s5, s32 s6, s32 s7, s32 s8, s32 s9, s32 s10);
 
 void func_8023AB40(s32 a0) {
     u8 buf[4];
 
-    func_80146178(a0, &buf[3],0x3A, 0x4D, 0xCC, 0x54, 2, 0, 0, 0, 0x66);
+    dobjCreateFillRect(a0, &buf[3],0x3A, 0x4D, 0xCC, 0x54, 2, 0, 0, 0, 0x66);
 }
 
-extern void func_80145348(void *, s32, s32);
+extern void gobjSetLastDobjColors(void *, s32, s32);
 
 extern s32 D_80240884;
 
@@ -430,15 +430,15 @@ void func_8023AB94(s32 arg0) {
     u8 sp47;
     u8 sp46;
 
-    sp46 = func_80006214(arg0);
-    func_80146208((void *)arg0, &sp47, 0xE6, 0x2E, 0x70, 8, 8, 8, 0, 0xFF, 0x209, 6);
-    func_80145348((void *)arg0, 0x1A, 3);
-    func_80146208((void *)arg0, &sp47, 0x66, 0x10A, 0x70, 8, 8, 0, 0, 0xFF, 0x209, 6);
-    func_80145348((void *)arg0, 0x1A, 3);
+    sp46 = gobjCollectDobjs(arg0);
+    dobjCreateSprite((void *)arg0, &sp47, 0xE6, 0x2E, 0x70, 8, 8, 8, 0, 0xFF, 0x209, 6);
+    gobjSetLastDobjColors((void *)arg0, 0x1A, 3);
+    dobjCreateSprite((void *)arg0, &sp47, 0x66, 0x10A, 0x70, 8, 8, 0, 0, 0xFF, 0x209, 6);
+    gobjSetLastDobjColors((void *)arg0, 0x1A, 3);
     D_80240884 = D_8008DA88[sp46];
 }
 
-extern s32 func_801453CC(s32, s32, s32, u8, s32, s32, s32);
+extern s32 dobjPulseColors(s32, s32, s32, u8, s32, s32, s32);
 
 
 struct func_8023AC94_Obj {
@@ -458,8 +458,8 @@ struct func_8023AC94_Top {
 };
 
 void func_8023AC94(void) {
-    func_801453CC((s32)((struct func_8023AC94_Top *)&D_80240880)->unk4, 0x180, 5, 0x1A, 1, 3, 0x1A);
-    func_801453CC((s32)((struct func_8023AC94_Top *)&D_80240880)->unk4->unk10, 0, 5, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors((s32)((struct func_8023AC94_Top *)&D_80240880)->unk4, 0x180, 5, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors((s32)((struct func_8023AC94_Top *)&D_80240880)->unk4->unk10, 0, 5, 0x1A, 1, 3, 0x1A);
     if (((struct func_8023AC94_Top *)&D_80240880)->unk20 == 0) {
         ((struct func_8023AC94_Top *)&D_80240880)->unk4->unk22 = 0;
     } else {
@@ -476,31 +476,31 @@ void func_8023AC94(void) {
 
 void func_8023AD74(void) {
     if (*(s32 *) &D_80240880 != 0) {
-        func_801453CC(*(s32 *) &D_80240880, 0x100, 4, D_80240880.unk19, (s32) D_80240880.unk18, 0, 0);
+        dobjPulseColors(*(s32 *) &D_80240880, 0x100, 4, D_80240880.unk19, (s32) D_80240880.unk18, 0, 0);
     }
 }
 
 
 extern u8 D_802408A0;
 
-struct func_8023ADBC_Sub {
+struct battleCmdCButtonRead_Sub {
     u16 unk0;
     u16 unk2;
     u16 unk4;
 };
 
-struct func_8023ADBC_Struct {
+struct battleCmdCButtonRead_Struct {
     u8 pad0[0x94];
-    struct func_8023ADBC_Sub *unk94;
+    struct battleCmdCButtonRead_Sub *unk94;
 };
 
-s32 func_8023ADBC(void *arg0) {
-    struct func_8023ADBC_Sub *v0;
+s32 battleCmdCButtonRead(void *arg0) {
+    struct battleCmdCButtonRead_Sub *v0;
     s32 v1 = 0;
     s32 a0;
     s32 a1;
 
-    v0 = ((struct func_8023ADBC_Struct *)arg0)->unk94;
+    v0 = ((struct battleCmdCButtonRead_Struct *)arg0)->unk94;
     a1 = v0->unk4;
     if (a1 & 8) {
         v1 = 1;
@@ -521,12 +521,12 @@ s32 func_8023ADBC(void *arg0) {
     return v1;
 }
 
-#define D_8023A3C4 D_8023A3C4__func_8023AE34
-#define D_8023A4EC D_8023A4EC__func_8023AE34
-#define D_80240880 D_80240880__func_8023AE34
-#define func_8023A210 func_8023A210__func_8023AE34
-#define func_8023A234 func_8023A234__func_8023AE34
-#define func_8023A2BC_Struct func_8023A2BC_Struct__func_8023AE34
+#define D_8023A3C4 D_8023A3C4__battleCmdCButtonReadCode
+#define D_8023A4EC D_8023A4EC__battleCmdCButtonReadCode
+#define D_80240880 D_80240880__battleCmdCButtonReadCode
+#define func_8023A210 func_8023A210__battleCmdCButtonReadCode
+#define func_8023A234 func_8023A234__battleCmdCButtonReadCode
+#define func_8023A2BC_Struct func_8023A2BC_Struct__battleCmdCButtonReadCode
 struct func_8023A2BC_Struct {
     u8 pad0[0x10];
     s16 unk10;
@@ -545,16 +545,16 @@ s32 func_8023A210(void);
 s32 func_8023A234(void);
 
 
-typedef struct func_8023AE34_Struct2 {
+typedef struct battleCmdCButtonReadCode_Struct2 {
     u8 pad[2];
     u16 unk2;
     u16 unk4;
-} func_8023AE34_Struct2;
+} battleCmdCButtonReadCode_Struct2;
 
-typedef struct func_8023AE34_Struct {
+typedef struct battleCmdCButtonReadCode_Struct {
     u8 pad[0x94];
-    func_8023AE34_Struct2 *unk94;
-} func_8023AE34_Struct;
+    battleCmdCButtonReadCode_Struct2 *unk94;
+} battleCmdCButtonReadCode_Struct;
 
 extern s32 D_8023A3C4(u8);
 extern s32 D_8023A4EC(u8);
@@ -565,14 +565,14 @@ extern s32 D_8023A4EC(u8);
 #undef func_8023A210
 #undef func_8023A234
 #undef func_8023A2BC_Struct
-#define D_8023A3C4 D_8023A3C4__func_8023AE34_305c8d83
-#define D_8023A4EC D_8023A4EC__func_8023AE34_305c8d83
-#define D_80240880 D_80240880__func_8023AE34_305c8d83
-#define func_8023A210 func_8023A210__func_8023AE34_305c8d83
-#define func_8023A234 func_8023A234__func_8023AE34_305c8d83
-#define func_8023A2BC_Struct func_8023A2BC_Struct__func_8023AE34_305c8d83
-#define func_8023AE34_Struct func_8023AE34_Struct__func_8023AE34_305c8d83
-#define func_8023AE34_Struct2 func_8023AE34_Struct2__func_8023AE34_305c8d83
+#define D_8023A3C4 D_8023A3C4__battleCmdCButtonReadCode_305c8d83
+#define D_8023A4EC D_8023A4EC__battleCmdCButtonReadCode_305c8d83
+#define D_80240880 D_80240880__battleCmdCButtonReadCode_305c8d83
+#define func_8023A210 func_8023A210__battleCmdCButtonReadCode_305c8d83
+#define func_8023A234 func_8023A234__battleCmdCButtonReadCode_305c8d83
+#define func_8023A2BC_Struct func_8023A2BC_Struct__battleCmdCButtonReadCode_305c8d83
+#define battleCmdCButtonReadCode_Struct battleCmdCButtonReadCode_Struct__battleCmdCButtonReadCode_305c8d83
+#define battleCmdCButtonReadCode_Struct2 battleCmdCButtonReadCode_Struct2__battleCmdCButtonReadCode_305c8d83
 struct func_8023A2BC_Struct {
     u8 pad0[0x10];
     s16 unk10;
@@ -591,28 +591,28 @@ s32 func_8023A210(void);
 s32 func_8023A234(void);
 
 
-typedef struct func_8023AE34_Struct2 {
+typedef struct battleCmdCButtonReadCode_Struct2 {
     u8 pad[2];
     u16 unk2;
     u16 unk4;
-} func_8023AE34_Struct2;
+} battleCmdCButtonReadCode_Struct2;
 
-typedef struct func_8023AE34_Struct {
+typedef struct battleCmdCButtonReadCode_Struct {
     u8 pad[0x94];
-    func_8023AE34_Struct2 *unk94;
-} func_8023AE34_Struct;
+    battleCmdCButtonReadCode_Struct2 *unk94;
+} battleCmdCButtonReadCode_Struct;
 
 extern u8 D_8023A3C4(u8, u16, void *);
 extern s32 D_8023A4EC(u8);
 
-s32 func_8023AE34(void *arg0) {
-    func_8023AE34_Struct2 *temp_v0;
+s32 battleCmdCButtonReadCode(void *arg0) {
+    battleCmdCButtonReadCode_Struct2 *temp_v0;
     u16 sp22;
     u16 sp20;
     u16 sp1E;
     u8 idx;
 
-    temp_v0 = ((func_8023AE34_Struct *)arg0)->unk94;
+    temp_v0 = ((battleCmdCButtonReadCode_Struct *)arg0)->unk94;
     sp1E = 0xFF;
     sp22 = temp_v0->unk4;
     sp20 = temp_v0->unk2;
@@ -670,14 +670,14 @@ s32 func_8023AE34(void *arg0) {
 #undef func_8023A210
 #undef func_8023A234
 #undef func_8023A2BC_Struct
-#undef func_8023AE34_Struct
-#undef func_8023AE34_Struct2
-#define D_8023A3C4 D_8023A3C4__func_8023AE34
-#define D_8023A4EC D_8023A4EC__func_8023AE34
-#define D_80240880 D_80240880__func_8023AE34
-#define func_8023A210 func_8023A210__func_8023AE34
-#define func_8023A234 func_8023A234__func_8023AE34
-#define func_8023A2BC_Struct func_8023A2BC_Struct__func_8023AE34
+#undef battleCmdCButtonReadCode_Struct
+#undef battleCmdCButtonReadCode_Struct2
+#define D_8023A3C4 D_8023A3C4__battleCmdCButtonReadCode
+#define D_8023A4EC D_8023A4EC__battleCmdCButtonReadCode
+#define D_80240880 D_80240880__battleCmdCButtonReadCode
+#define func_8023A210 func_8023A210__battleCmdCButtonReadCode
+#define func_8023A234 func_8023A234__battleCmdCButtonReadCode
+#define func_8023A2BC_Struct func_8023A2BC_Struct__battleCmdCButtonReadCode
 #undef D_8023A3C4
 #undef D_8023A4EC
 #undef D_80240880
@@ -770,27 +770,27 @@ const char D_80240674[0x4] =
 const u8 D_80240678[0x4] = "";
 /* end readonly objects */
 
-/* Readonly diagnostics, formerly _ro_func_8023AFD0.s. */
+/* Readonly diagnostics, formerly _ro_battleCmdCButtonSetLabels.s. */
 const u8 D_8024067C[0x8] =
     "COMBO\000\000";
 
-#define D_8023E3B8 D_8023E3B8__func_8023AFD0
-#define D_8023E54C D_8023E54C__func_8023AFD0
-#define D_80240678 D_80240678__func_8023AFD0
-#define D_8024067C D_8024067C__func_8023AFD0
-#define D_80240684 D_80240684__func_8023AFD0
-#define D_80240688 D_80240688__func_8023AFD0
-#define D_80240690 D_80240690__func_8023AFD0
-#define D_8024069C D_8024069C__func_8023AFD0
-#define D_802406A0 D_802406A0__func_8023AFD0
-#define D_802406A8 D_802406A8__func_8023AFD0
-#define D_802406AC D_802406AC__func_8023AFD0
-#define D_80240880 D_80240880__func_8023AFD0
-#define func_80234CE8 func_80234CE8__func_8023AFD0
-#define func_80236320 func_80236320__func_8023AFD0
-#define func_8023639C func_8023639C__func_8023AFD0
-#define func_8023A2BC_Struct func_8023A2BC_Struct__func_8023AFD0
-#define func_8023B2E8_Struct func_8023B2E8_Struct__func_8023AFD0
+#define D_8023E3B8 D_8023E3B8__battleCmdCButtonSetLabels
+#define D_8023E54C D_8023E54C__battleCmdCButtonSetLabels
+#define D_80240678 D_80240678__battleCmdCButtonSetLabels
+#define D_8024067C D_8024067C__battleCmdCButtonSetLabels
+#define D_80240684 D_80240684__battleCmdCButtonSetLabels
+#define D_80240688 D_80240688__battleCmdCButtonSetLabels
+#define D_80240690 D_80240690__battleCmdCButtonSetLabels
+#define D_8024069C D_8024069C__battleCmdCButtonSetLabels
+#define D_802406A0 D_802406A0__battleCmdCButtonSetLabels
+#define D_802406A8 D_802406A8__battleCmdCButtonSetLabels
+#define D_802406AC D_802406AC__battleCmdCButtonSetLabels
+#define D_80240880 D_80240880__battleCmdCButtonSetLabels
+#define battleCmdAvailability battleCmdAvailability__battleCmdCButtonSetLabels
+#define func_80236320 func_80236320__battleCmdCButtonSetLabels
+#define func_8023639C func_8023639C__battleCmdCButtonSetLabels
+#define func_8023A2BC_Struct func_8023A2BC_Struct__battleCmdCButtonSetLabels
+#define func_8023B2E8_Struct func_8023B2E8_Struct__battleCmdCButtonSetLabels
 typedef struct func_8023B2E8_Struct {
     u8 pad[0xC];
     u8 *unkC;
@@ -818,7 +818,7 @@ struct func_8023A2BC_Struct {
 extern struct func_8023A2BC_Struct D_80240880;
 extern s32 func_8023639C();
 extern s32 func_80236320();
-extern s32 func_80234CE8();
+extern s32 battleCmdAvailability();
 extern s32 D_8023E3B8;
 extern u32 D_8023E54C[];
 extern u8 D_80240678[];
@@ -831,14 +831,14 @@ extern const u8 D_802406A0[];
 extern u8 D_802406A8[];
 extern const u8 D_802406AC[];
 
-typedef struct func_8023AFD0_Struct {
+typedef struct battleCmdCButtonSetLabels_Struct {
     u8 pad0[0x24];
     u8 *unk24[5];
-} func_8023AFD0_Struct;
+} battleCmdCButtonSetLabels_Struct;
 
-#define S (((func_8023AFD0_Struct *)&D_80240880)->unk24)
+#define S (((battleCmdCButtonSetLabels_Struct *)&D_80240880)->unk24)
 
-void func_8023AFD0(u8 arg0) {
+void battleCmdCButtonSetLabels(u8 arg0) {
     u8 i;
     s32 j;
     u32 *src;
@@ -860,7 +860,7 @@ void func_8023AFD0(u8 arg0) {
             S[2] = D_80240690;
         }
         if (func_80236C9C() != 0) {
-            j = func_80234CE8(D_8023E3B8);
+            j = battleCmdAvailability(D_8023E3B8);
             if (!(j & 1)) {
                 S[2] = D_8024069C;
                 S[1] = D_8024069C;
@@ -890,7 +890,7 @@ void func_8023AFD0(u8 arg0) {
 #undef D_802406A8
 #undef D_802406AC
 #undef D_80240880
-#undef func_80234CE8
+#undef battleCmdAvailability
 #undef func_80236320
 #undef func_8023639C
 #undef func_8023A2BC_Struct
@@ -1062,7 +1062,7 @@ void func_8023B2E8(void) {
 
     sp1C = (func_8023B2E8_StructEntry *)(S->unkC + 4);
     sp1B = S->unk20 * 4;
-    func_80147D60(4);
+    msgClearLines(4);
     for (i = 0; i < 4; i++) {
         S->unk24[i] = D_802406D8;
     }
@@ -1122,7 +1122,7 @@ void func_8023B3CC(u8 arg0)
 
 
 
-s32 func_8023B4FC(u8 arg0) {
+s32 battleCmdCButtonNextLevel(u8 arg0) {
     u8 val;
     s32 ret;
 
@@ -1140,7 +1140,7 @@ s32 func_8023B4FC(u8 arg0) {
 
 
 
-s32 func_8023B550(void) {
+s32 battleCmdCButtonPrevLevel(void) {
     u8 v;
 
     v = D_802408A0;
@@ -1171,11 +1171,11 @@ void func_8023B5B4(s32 arg0) {
 }
 
 
-extern void func_80145310(s32, u8, s32);
+extern void dobjSetPaletteColors(s32, u8, s32);
 
 void func_8023B5D4(void) {
     if (*(s32 *)&D_80240880 != 0) {
-        func_80145310(*(s32 *)&D_80240880, D_80240880.unk18, 1);
+        dobjSetPaletteColors(*(s32 *)&D_80240880, D_80240880.unk18, 1);
     }
 }
 
@@ -1185,28 +1185,28 @@ extern void func_8023A790(s32);
 extern void func_8023B2E8(void);
 extern s8 func_8023A398(void *, s32);
 
-typedef struct func_8023B608_Ent {
+typedef struct battleCmdCButtonTechListSetup_Ent {
     u8 unk0;
     u8 pad1[7];
-} func_8023B608_Ent;
+} battleCmdCButtonTechListSetup_Ent;
 
 #undef B
 #undef func_8023A398
-#define func_8023A398 func_8023A398__func_8023B608
-#define func_8023A790 func_8023A790__func_8023B608
-#define func_8023B2E8 func_8023B2E8__func_8023B608
-#define func_8023B608_Ent func_8023B608_Ent__func_8023B608
+#define func_8023A398 func_8023A398__battleCmdCButtonTechListSetup
+#define func_8023A790 func_8023A790__battleCmdCButtonTechListSetup
+#define func_8023B2E8 func_8023B2E8__battleCmdCButtonTechListSetup
+#define battleCmdCButtonTechListSetup_Ent battleCmdCButtonTechListSetup_Ent__battleCmdCButtonTechListSetup
 #define B ((u8 *)&D_80240880)
 extern void func_8023A790(s32);
 extern void func_8023B2E8(void);
 extern s8 func_8023A398(void *, s32);
 
-typedef struct func_8023B608_Ent {
+typedef struct battleCmdCButtonTechListSetup_Ent {
     u8 unk0;
     u8 pad1[7];
-} func_8023B608_Ent;
+} battleCmdCButtonTechListSetup_Ent;
 
-void func_8023B608(void *arg0, void *arg1) {
+void battleCmdCButtonTechListSetup(void *arg0, void *arg1) {
     s32 v;
     s32 i;
     u8 *data;
@@ -1221,7 +1221,7 @@ void func_8023B608(void *arg0, void *arg1) {
     if (v > 0) {
         data = (u8 *)arg1 + 4;
         do {
-            B[0x38 + i] = ((func_8023B608_Ent *)data)[i].unk0;
+            B[0x38 + i] = ((battleCmdCButtonTechListSetup_Ent *)data)[i].unk0;
             B[0x51 + i] = func_8024402C(func_8023A398(arg0, i & 0xFF));
             i = (i + 1) & 0xFF;
         } while (i < B[0x23]);
@@ -1236,154 +1236,154 @@ void func_8023B608(void *arg0, void *arg1) {
 #undef func_8023A398
 #undef func_8023A790
 #undef func_8023B2E8
-#undef func_8023B608_Ent
+#undef battleCmdCButtonTechListSetup_Ent
 #define B ((u8 *)&D_80240880)
 #define func_8023A398 func_8023A398__merge_frozen
 
-#define func_8023B608 func_8023B608__func_8023B704
-#define func_8023B86C func_8023B86C__func_8023B704
+#define battleCmdCButtonTechListSetup battleCmdCButtonTechListSetup__battleCmdCButtonInit
+#define battleCmdCButtonMenu battleCmdCButtonMenu__battleCmdCButtonInit
 extern u8 D_8038CEC0[];
 extern u8 D_801BBBF0[];
 extern s8 func_802242D0(s32);
 extern s32 func_80236374(void *);
-extern void func_8023AFD0(u8);
+extern void battleCmdCButtonSetLabels(u8);
 extern void D_80145310(void *, u8, u8);
 extern void func_8023B148(void *, s32);
-extern void func_8023B608(void *, void *);
-extern void func_800058DC(void *, void *);
-extern void func_8023BD7C();
-struct func_8023B86C_Struct;
-void func_8023B86C(struct func_8023B86C_Struct *arg0, s32 arg1);
+extern void battleCmdCButtonTechListSetup(void *, void *);
+extern void gobjSetMidProc(void *, void *);
+extern void battleCmdCButtonTechList();
+struct battleCmdCButtonMenu_Struct;
+void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1);
 
-void func_8023B704(u8 *arg0, s32 *arg1) {
+void battleCmdCButtonInit(u8 *arg0, s32 *arg1) {
     u8 sp4F;
     u8 sp4E;
 
     func_8023A2BC();
     arg0[0xA8] = func_802242D0(D_801BBBF0[0x1030] == 0 ? *(s32 *)(D_801BBBF0 + 0xDC) : *(s32 *)(D_801BBBF0 + 0xEC));
     if (func_80236C9C() == 0) {
-        sp4E = func_80006214((s32)arg0);
-        func_80146208(arg0, &sp4F, 0x66, D_80240880.unk10, D_80240880.unk12, 0x20, 0x18, 0, 0, 0xFF, 0x20C, D_80240880.unk1A);
+        sp4E = gobjCollectDobjs((s32)arg0);
+        dobjCreateSprite(arg0, &sp4F, 0x66, D_80240880.unk10, D_80240880.unk12, 0x20, 0x18, 0, 0, 0xFF, 0x20C, D_80240880.unk1A);
         D_80145310(arg1[sp4E], D_80240880.unk19, 0);
         *(s32 *)B = arg1[sp4E];
     } else {
         *(s32 *)B = 0;
     }
     if (func_80236374(arg0) != 0) {
-        func_8023B608(arg0, D_8038CEC0);
-        func_800058DC(arg0, (void *)func_8023BD7C);
+        battleCmdCButtonTechListSetup(arg0, D_8038CEC0);
+        gobjSetMidProc(arg0, (void *)battleCmdCButtonTechList);
         return;
     }
     B[0x20] = 0;
     func_8023A5D4((s32)arg0);
-    func_8023AFD0(B[0x20]);
+    battleCmdCButtonSetLabels(B[0x20]);
     func_8023B148(arg0, 0xFF);
-    func_800058DC(arg0, (void *)func_8023B86C);
+    gobjSetMidProc(arg0, (void *)battleCmdCButtonMenu);
 }
-#undef func_8023B608
-#undef func_8023B86C
+#undef battleCmdCButtonTechListSetup
+#undef battleCmdCButtonMenu
 
-#define func_8023B608 func_8023B608__func_8023B86C
-#define func_8023BBDC func_8023BBDC__func_8023B86C
+#define battleCmdCButtonTechListSetup battleCmdCButtonTechListSetup__battleCmdCButtonMenu
+#define battleCmdCButtonCancelFade battleCmdCButtonCancelFade__battleCmdCButtonMenu
 
-struct func_8023B86C_Struct {
+struct battleCmdCButtonMenu_Struct {
     u8 pad0[0x24];
     s32 unk24;
 };
 
-extern void func_80147148(s32, s32);
+extern void dobjListSetVisible(s32, s32);
 extern void func_80020744(s32);
-extern void func_801471DC(s32);
-extern void func_80148FC4(void *, void *, s32, s32);
+extern void dobjListDestroy(s32);
+extern void itemMenuSetProcDelayed(void *, void *, s32, s32);
 extern void func_80236BC8(s32);
 extern void func_80236A3C(void);
-extern s32 func_80236BD8(void);
-extern void func_8023B608(void *, void *);
+extern s32 battleCmdDimmerCreate(void);
+extern void battleCmdCButtonTechListSetup(void *, void *);
 extern s32 func_8023639C();
-extern void func_80237630(void *, s32);
-extern void func_8023BA64();
-extern void func_8023BBDC();
+extern void battleCmdItemScreenOpen(void *, s32);
+extern void battleCmdCButtonLevelChange();
+extern void battleCmdCButtonCancelFade();
 extern s32 D_80240888;
 extern u8 D_802408A1;
 extern u8 D_8038CE18[];
 
-void func_8023B86C(struct func_8023B86C_Struct *arg0, s32 arg1) {
-    struct func_8023ADBC_Sub *sp24;
+void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1) {
+    struct battleCmdCButtonRead_Sub *sp24;
     u8 sp23x[4];
 #define sp23 sp23x[3]
     u8 a;
 
-    sp24 = ((struct func_8023ADBC_Struct *)arg0)->unk94;
-    sp23 = func_8023ADBC(arg0);
+    sp24 = ((struct battleCmdCButtonRead_Struct *)arg0)->unk94;
+    sp23 = battleCmdCButtonRead(arg0);
     func_8023AD74();
     func_8023B148(arg0, 0xFF);
-    func_80147148(arg0->unk24, 1);
+    dobjListSetVisible(arg0->unk24, 1);
     a = sp23;
     if ((a != 0) && (func_8023B57C(a) != 0)) {
         func_80020744(0x104);
         if (D_802408A0 == 0) {
             if (func_8023639C(arg0) != 0) {
                 if (sp23 == 3) {
-                    func_801471DC(D_80240888);
-                    func_8023B608(arg0, D_8038CEC0);
-                    func_800058DC(arg0, func_8023BD7C);
+                    dobjListDestroy(D_80240888);
+                    battleCmdCButtonTechListSetup(arg0, D_8038CEC0);
+                    gobjSetMidProc(arg0, battleCmdCButtonTechList);
                     return;
                 }
                 if (sp23 == 2) {
-                    func_801471DC(D_80240888);
-                    func_8023B608(arg0, D_8038CE18);
-                    func_800058DC(arg0, func_8023BD7C);
+                    dobjListDestroy(D_80240888);
+                    battleCmdCButtonTechListSetup(arg0, D_8038CE18);
+                    gobjSetMidProc(arg0, battleCmdCButtonTechList);
                     return;
                 }
             }
             if (sp23 == 4) {
-                func_80147148(arg0->unk24, 0);
-                func_80147D60(4);
+                dobjListSetVisible(arg0->unk24, 0);
+                msgClearLines(4);
                 func_80236BC8(0);
                 func_80236A3C();
-                func_80236BD8();
-                func_80148FC4(arg0, func_80237630, 6, 0);
+                battleCmdDimmerCreate();
+                itemMenuSetProcDelayed(arg0, battleCmdItemScreenOpen, 6, 0);
                 return;
             }
         }
         func_8023B5B4(sp23);
-        D_802408A1 = func_8023B4FC(sp23);
-        func_800058DC(arg0, func_8023BA64);
+        D_802408A1 = battleCmdCButtonNextLevel(sp23);
+        gobjSetMidProc(arg0, battleCmdCButtonLevelChange);
         return;
     }
     if (sp24->unk4 & 0x4000) {
         if (D_802408A0 == 0) {
-            func_800058DC(arg0, func_8023BBDC);
+            gobjSetMidProc(arg0, battleCmdCButtonCancelFade);
             return;
         }
-        D_802408A1 = func_8023B550();
-        func_800058DC(arg0, func_8023BA64);
+        D_802408A1 = battleCmdCButtonPrevLevel();
+        gobjSetMidProc(arg0, battleCmdCButtonLevelChange);
     }
 }
-#undef func_8023B608
-#undef func_8023BBDC
+#undef battleCmdCButtonTechListSetup
+#undef battleCmdCButtonCancelFade
 
 #undef B
 #undef func_8023B148
-#define D_80240880 D_80240880__func_8023BA64
-#define func_8023A234 func_8023A234__func_8023BA64
-#define func_8023A2BC_Struct func_8023A2BC_Struct__func_8023BA64
-#define func_8023A424 func_8023A424__func_8023BA64
-#define func_8023A424_Struct func_8023A424_Struct__func_8023BA64
-#define func_8023A4AC func_8023A4AC__func_8023BA64
-#define func_8023A4AC_Struct func_8023A4AC_Struct__func_8023BA64
-#define func_8023A5A4 func_8023A5A4__func_8023BA64
-#define func_8023AD74 func_8023AD74__func_8023BA64
-#define func_8023AFD0 func_8023AFD0__func_8023BA64
-#define func_8023B148 func_8023B148__func_8023BA64
-#define func_8023B2E8_Struct func_8023B2E8_Struct__func_8023BA64
-#define func_8023B5D4 func_8023B5D4__func_8023BA64
-#define func_8023B86C func_8023B86C__func_8023BA64
-#define func_8023B86C_Struct func_8023B86C_Struct__func_8023BA64
-#define func_8023BF10 func_8023BF10__func_8023BA64
-#define func_8023C020 func_8023C020__func_8023BA64
-#define func_8023C020_Inner func_8023C020_Inner__func_8023BA64
-#define func_8023C020_Struct func_8023C020_Struct__func_8023BA64
+#define D_80240880 D_80240880__battleCmdCButtonLevelChange
+#define func_8023A234 func_8023A234__battleCmdCButtonLevelChange
+#define func_8023A2BC_Struct func_8023A2BC_Struct__battleCmdCButtonLevelChange
+#define func_8023A424 func_8023A424__battleCmdCButtonLevelChange
+#define func_8023A424_Struct func_8023A424_Struct__battleCmdCButtonLevelChange
+#define func_8023A4AC func_8023A4AC__battleCmdCButtonLevelChange
+#define func_8023A4AC_Struct func_8023A4AC_Struct__battleCmdCButtonLevelChange
+#define func_8023A5A4 func_8023A5A4__battleCmdCButtonLevelChange
+#define func_8023AD74 func_8023AD74__battleCmdCButtonLevelChange
+#define battleCmdCButtonSetLabels battleCmdCButtonSetLabels__battleCmdCButtonLevelChange
+#define func_8023B148 func_8023B148__battleCmdCButtonLevelChange
+#define func_8023B2E8_Struct func_8023B2E8_Struct__battleCmdCButtonLevelChange
+#define func_8023B5D4 func_8023B5D4__battleCmdCButtonLevelChange
+#define battleCmdCButtonMenu battleCmdCButtonMenu__battleCmdCButtonLevelChange
+#define battleCmdCButtonMenu_Struct battleCmdCButtonMenu_Struct__battleCmdCButtonLevelChange
+#define battleCmdCButtonAttackChosen battleCmdCButtonAttackChosen__battleCmdCButtonLevelChange
+#define battleCmdCButtonComboChosen battleCmdCButtonComboChosen__battleCmdCButtonLevelChange
+#define battleCmdCButtonComboChosen_Inner battleCmdCButtonComboChosen_Inner__battleCmdCButtonLevelChange
+#define battleCmdCButtonComboChosen_Struct battleCmdCButtonComboChosen_Struct__battleCmdCButtonLevelChange
 #define B ((u8 *)&D_80240880)
 #define S ((func_8023B2E8_Struct *)&D_80240880)
 struct func_8023A2BC_Struct {
@@ -1425,28 +1425,28 @@ struct func_8023A4AC_Struct {
 s32 func_8023A4AC(struct func_8023A4AC_Struct *arg0, u8 arg1);
 s32 func_8023A5A4(s32 a);
 void func_8023AD74(void);
-extern void func_8023AFD0(u8);
+extern void battleCmdCButtonSetLabels(u8);
 extern void func_8023B148(void *, s32);
 void func_8023B5D4(void);
-struct func_8023B86C_Struct {
+struct battleCmdCButtonMenu_Struct {
     u8 pad0[0x24];
     s32 unk24;
 };
-void func_8023B86C(struct func_8023B86C_Struct *arg0, s32 arg1);
-void func_8023BF10(void *arg0, void *arg1);
-struct func_8023C020_Inner {
+void battleCmdCButtonMenu(struct battleCmdCButtonMenu_Struct *arg0, s32 arg1);
+void battleCmdCButtonAttackChosen(void *arg0, void *arg1);
+struct battleCmdCButtonComboChosen_Inner {
     u8 pad0[0x2D8];
     u8 unk2D8;
 };
-struct func_8023C020_Struct {
+struct battleCmdCButtonComboChosen_Struct {
     u8 pad0[0x98];
-    struct func_8023C020_Inner *unk98;
+    struct battleCmdCButtonComboChosen_Inner *unk98;
 };
-void func_8023C020(struct func_8023C020_Struct *arg0, s32 arg1);
+void battleCmdCButtonComboChosen(struct battleCmdCButtonComboChosen_Struct *arg0, s32 arg1);
 
 
 
-void func_8023BA64(struct func_8023A4AC_Struct *arg0, s32 arg1) {
+void battleCmdCButtonLevelChange(struct func_8023A4AC_Struct *arg0, s32 arg1) {
     static s16 countdown = 240;
     if (countdown >= 0x79) {
         func_8023B5D4();
@@ -1458,18 +1458,18 @@ void func_8023BA64(struct func_8023A4AC_Struct *arg0, s32 arg1) {
         return;
     }
     countdown = 240;
-    func_80147D60(4);
+    msgClearLines(4);
     if (S->unk21 == 5) {
         if (S->unk20 == 4) {
             if (func_8023A4AC(arg0, B[0x1F]) != 0) {
-                func_800058DC(arg0, func_8023C020);
+                gobjSetMidProc(arg0, battleCmdCButtonComboChosen);
                 return;
             }
             S->unk21 = 0;
             func_8023A234();
         } else {
             if (func_8023A5A4((s32)arg0) != 0) {
-                func_800058DC(arg0, func_8023BF10);
+                gobjSetMidProc(arg0, battleCmdCButtonAttackChosen);
                 return;
             }
             S->unk21 = 0;
@@ -1479,9 +1479,9 @@ void func_8023BA64(struct func_8023A4AC_Struct *arg0, s32 arg1) {
         S->unk21 = 0;
         func_8023A234();
     }
-    func_8023AFD0(S->unk21);
+    battleCmdCButtonSetLabels(S->unk21);
     S->unk20 = S->unk21;
-    func_800058DC(arg0, func_8023B86C);
+    gobjSetMidProc(arg0, battleCmdCButtonMenu);
 }
 #undef B
 #undef S
@@ -1494,20 +1494,20 @@ void func_8023BA64(struct func_8023A4AC_Struct *arg0, s32 arg1) {
 #undef func_8023A4AC_Struct
 #undef func_8023A5A4
 #undef func_8023AD74
-#undef func_8023AFD0
+#undef battleCmdCButtonSetLabels
 #undef func_8023B148
 #undef func_8023B2E8_Struct
 #undef func_8023B5D4
-#undef func_8023B86C
-#undef func_8023B86C_Struct
-#undef func_8023BF10
-#undef func_8023C020
-#undef func_8023C020_Inner
-#undef func_8023C020_Struct
+#undef battleCmdCButtonMenu
+#undef battleCmdCButtonMenu_Struct
+#undef battleCmdCButtonAttackChosen
+#undef battleCmdCButtonComboChosen
+#undef battleCmdCButtonComboChosen_Inner
+#undef battleCmdCButtonComboChosen_Struct
 #define B ((u8 *)&D_80240880)
 #define func_8023B148 func_8023B148__merge_frozen
 
-/* hh-data-storage after func_8023BA64 begin (tools/hh/data_splits.json) */
+/* hh-data-storage after battleCmdCButtonLevelChange begin (tools/hh/data_splits.json) */
 s32 D_8023E5B8[2] = { 0, 0 };
 char D_8023E5C0[] = "★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★５マッチモード %d/%d 面です\n";
 char D_8023E634[] = "★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★サバイバルモード %d/%d 面です\n";
@@ -1528,40 +1528,40 @@ char D_8023E88C[] = "戦闘ステップ終了\n";
 char D_8023E8A0[] = "固定MOVE領域を転送中\n";
 char D_8023E8B8[] = "battle_save_init\n";
 char D_8023E8CC[] = "battle_save_init2\n";
-/* hh-data-storage after func_8023BA64 end */
+/* hh-data-storage after battleCmdCButtonLevelChange end */
 
 
 
-typedef struct func_8023BBDC_StructData {
+typedef struct battleCmdCButtonCancelFade_StructData {
     u8 pad[0xB];
     u8 value;
-} func_8023BBDC_StructData;
+} battleCmdCButtonCancelFade_StructData;
 
-typedef struct func_8023BBDC_StructNode {
+typedef struct battleCmdCButtonCancelFade_StructNode {
     u8 pad[0x10];
-    struct func_8023BBDC_StructNode *next;
+    struct battleCmdCButtonCancelFade_StructNode *next;
     u8 pad14[0x1C];
-    func_8023BBDC_StructData *data;
-} func_8023BBDC_StructNode;
+    battleCmdCButtonCancelFade_StructData *data;
+} battleCmdCButtonCancelFade_StructNode;
 
-typedef struct func_8023BBDC_StructState {
+typedef struct battleCmdCButtonCancelFade_StructState {
     u8 pad[0x44];
     s16 timer;
-} func_8023BBDC_StructState;
+} battleCmdCButtonCancelFade_StructState;
 
-typedef struct func_8023BBDC_Struct {
+typedef struct battleCmdCButtonCancelFade_Struct {
     u8 pad[0x24];
-    func_8023BBDC_StructNode *node;
+    battleCmdCButtonCancelFade_StructNode *node;
     u8 pad28[0x70];
-    func_8023BBDC_StructState *state;
-} func_8023BBDC_Struct;
+    battleCmdCButtonCancelFade_StructState *state;
+} battleCmdCButtonCancelFade_Struct;
 
-extern void func_8023A154(void *, s32);
+extern void battleCmdCancel(void *, s32);
 
-void func_8023BBDC(func_8023BBDC_Struct *arg0, s32 arg1) {
-    func_8023BBDC_StructState *state;
+void battleCmdCButtonCancelFade(battleCmdCButtonCancelFade_Struct *arg0, s32 arg1) {
+    battleCmdCButtonCancelFade_StructState *state;
     s16 value;
-    func_8023BBDC_StructNode *node;
+    battleCmdCButtonCancelFade_StructNode *node;
     extern void func_8023B148();
 
     node = arg0->node;
@@ -1577,29 +1577,29 @@ void func_8023BBDC(func_8023BBDC_Struct *arg0, s32 arg1) {
             node = node->next;
         }
     } else {
-        func_80147D60(4);
+        msgClearLines(4);
         state->timer = 20;
-        func_800058DC(arg0, func_8023A154);
+        gobjSetMidProc(arg0, battleCmdCancel);
     }
 }
 
-#define D_80147D60 D_80147D60__func_8023BC98
-#define D_8023A9D8 D_8023A9D8__func_8023BC98
-#define D_8023B3CC D_8023B3CC__func_8023BC98
+#define D_80147D60 D_80147D60__battleCmdCButtonTechListCancelFade
+#define D_8023A9D8 D_8023A9D8__battleCmdCButtonTechListCancelFade
+#define D_8023B3CC D_8023B3CC__battleCmdCButtonTechListCancelFade
 
-struct func_8023BC98_Node {
+struct battleCmdCButtonTechListCancelFade_Node {
     u8 pad0[0x10];
-    struct func_8023BC98_Node *unk10;
+    struct battleCmdCButtonTechListCancelFade_Node *unk10;
     u8 pad14[0x30 - 0x14];
-    struct func_8023BC98_Sub *unk30;
+    struct battleCmdCButtonTechListCancelFade_Sub *unk30;
 };
-struct func_8023BC98_Sub {
+struct battleCmdCButtonTechListCancelFade_Sub {
     u8 pad0[0xB];
     u8 unkB;
 };
-struct func_8023BC98_Obj {
+struct battleCmdCButtonTechListCancelFade_Obj {
     u8 pad0[0x24];
-    struct func_8023BC98_Node *unk24;
+    struct battleCmdCButtonTechListCancelFade_Node *unk24;
     u8 pad28[0x98 - 0x28];
     u8 *unk98;
 };
@@ -1607,32 +1607,32 @@ extern void D_8023A9D8(u8);
 extern void D_8023B3CC(s32);
 extern void D_80147D60(u8);
 
-#define arg0 ((struct func_8023BC98_Obj *)argp)
+#define arg0 ((struct battleCmdCButtonTechListCancelFade_Obj *)argp)
 #undef D_80147D60
 #undef D_8023A9D8
 #undef D_8023B3CC
 #undef arg0
-#define D_80147D60 D_80147D60__func_8023BC98_7494b383
-#define D_8023A9D8 D_8023A9D8__func_8023BC98_7494b383
-#define D_8023B3CC D_8023B3CC__func_8023BC98_7494b383
-#define func_8023BC98_Node func_8023BC98_Node__func_8023BC98_7494b383
-#define func_8023BC98_Obj func_8023BC98_Obj__func_8023BC98_7494b383
-#define func_8023BC98_Sub func_8023BC98_Sub__func_8023BC98_7494b383
+#define D_80147D60 D_80147D60__battleCmdCButtonTechListCancelFade_7494b383
+#define D_8023A9D8 D_8023A9D8__battleCmdCButtonTechListCancelFade_7494b383
+#define D_8023B3CC D_8023B3CC__battleCmdCButtonTechListCancelFade_7494b383
+#define battleCmdCButtonTechListCancelFade_Node battleCmdCButtonTechListCancelFade_Node__battleCmdCButtonTechListCancelFade_7494b383
+#define battleCmdCButtonTechListCancelFade_Obj battleCmdCButtonTechListCancelFade_Obj__battleCmdCButtonTechListCancelFade_7494b383
+#define battleCmdCButtonTechListCancelFade_Sub battleCmdCButtonTechListCancelFade_Sub__battleCmdCButtonTechListCancelFade_7494b383
 
 
-struct func_8023BC98_Node {
+struct battleCmdCButtonTechListCancelFade_Node {
     u8 pad0[0x10];
-    struct func_8023BC98_Node *unk10;
+    struct battleCmdCButtonTechListCancelFade_Node *unk10;
     u8 pad14[0x30 - 0x14];
-    struct func_8023BC98_Sub *unk30;
+    struct battleCmdCButtonTechListCancelFade_Sub *unk30;
 };
-struct func_8023BC98_Sub {
+struct battleCmdCButtonTechListCancelFade_Sub {
     u8 pad0[0xB];
     u8 unkB;
 };
-struct func_8023BC98_Obj {
+struct battleCmdCButtonTechListCancelFade_Obj {
     u8 pad0[0x24];
-    struct func_8023BC98_Node *unk24;
+    struct battleCmdCButtonTechListCancelFade_Node *unk24;
     u8 pad28[0x98 - 0x28];
     u8 *unk98;
 };
@@ -1640,11 +1640,11 @@ extern void D_8023A9D8();
 extern void D_8023B3CC(s32);
 extern void D_80147D60();
 
-#define arg0 ((struct func_8023BC98_Obj *)argp)
-void func_8023BC98(void *argp, s32 arg1) {
+#define arg0 ((struct battleCmdCButtonTechListCancelFade_Obj *)argp)
+void battleCmdCButtonTechListCancelFade(void *argp, s32 arg1) {
     u8 *a3;
     s16 t;
-    struct func_8023BC98_Node *p;
+    struct battleCmdCButtonTechListCancelFade_Node *p;
 
     p = arg0->unk24;
     a3 = arg0->unk98;
@@ -1665,61 +1665,61 @@ void func_8023BC98(void *argp, s32 arg1) {
     } else {
         D_80147D60(8, t, arg0, a3);
         *(s16 *)(a3 + 0x44) = 0xA;
-        func_800058DC(arg0, func_8023A154);
+        gobjSetMidProc(arg0, battleCmdCancel);
     }
 }
 #undef arg0
 #undef D_80147D60
 #undef D_8023A9D8
 #undef D_8023B3CC
-#undef func_8023BC98_Node
-#undef func_8023BC98_Obj
-#undef func_8023BC98_Sub
-#define D_80147D60 D_80147D60__func_8023BC98
-#define D_8023A9D8 D_8023A9D8__func_8023BC98
-#define D_8023B3CC D_8023B3CC__func_8023BC98
-#define arg0 ((struct func_8023BC98_Obj *)argp)
+#undef battleCmdCButtonTechListCancelFade_Node
+#undef battleCmdCButtonTechListCancelFade_Obj
+#undef battleCmdCButtonTechListCancelFade_Sub
+#define D_80147D60 D_80147D60__battleCmdCButtonTechListCancelFade
+#define D_8023A9D8 D_8023A9D8__battleCmdCButtonTechListCancelFade
+#define D_8023B3CC D_8023B3CC__battleCmdCButtonTechListCancelFade
+#define arg0 ((struct battleCmdCButtonTechListCancelFade_Obj *)argp)
 #undef arg0
 #undef D_80147D60
 #undef D_8023A9D8
 #undef D_8023B3CC
 
-#define func_8023AE34 func_8023AE34__func_8023BD7C
-#define func_8023BC98 func_8023BC98__func_8023BD7C
-#define func_8023BFA8 func_8023BFA8__func_8023BD7C
+#define battleCmdCButtonReadCode battleCmdCButtonReadCode__battleCmdCButtonTechList
+#define battleCmdCButtonTechListCancelFade battleCmdCButtonTechListCancelFade__battleCmdCButtonTechList
+#define battleCmdCButtonCodeTechChosen battleCmdCButtonCodeTechChosen__battleCmdCButtonTechList
 
-typedef struct func_8023BD7C_Sub {
+typedef struct battleCmdCButtonTechList_Sub {
     u8 pad0[4];
     u16 unk4;
     u8 pad6[6];
     u16 unkC;
-} func_8023BD7C_Sub;
+} battleCmdCButtonTechList_Sub;
 
-typedef struct func_8023BD7C_Arg {
+typedef struct battleCmdCButtonTechList_Arg {
     u8 pad0[0x94];
-    func_8023BD7C_Sub *unk94;
-} func_8023BD7C_Arg;
+    battleCmdCButtonTechList_Sub *unk94;
+} battleCmdCButtonTechList_Arg;
 
-typedef struct func_8023BD7C_Inner {
+typedef struct battleCmdCButtonTechList_Inner {
     u8 pad0[0x10];
     s32 unk10;
-} func_8023BD7C_Inner;
+} battleCmdCButtonTechList_Inner;
 
-typedef struct func_8023BD7C_G {
-    func_8023BD7C_Inner *unk0;
+typedef struct battleCmdCButtonTechList_G {
+    battleCmdCButtonTechList_Inner *unk0;
     u8 pad4[0x1C];
     u8 unk20;
     u8 unk21;
     u8 unk22;
-} func_8023BD7C_G;
+} battleCmdCButtonTechList_G;
 
-#define G ((func_8023BD7C_G *)&D_80240880)
-extern s32 func_8023AE34(void *);
-void func_8023BC98(void *, s32);
-void func_8023BFA8(void *arg0, s32 arg1);
+#define G ((battleCmdCButtonTechList_G *)&D_80240880)
+extern s32 battleCmdCButtonReadCode(void *);
+void battleCmdCButtonTechListCancelFade(void *, s32);
+void battleCmdCButtonCodeTechChosen(void *arg0, s32 arg1);
 
-void func_8023BD7C(func_8023BD7C_Arg *arg0, s32 arg1) {
-    func_8023BD7C_Sub *sp1C;
+void battleCmdCButtonTechList(battleCmdCButtonTechList_Arg *arg0, s32 arg1) {
+    battleCmdCButtonTechList_Sub *sp1C;
     u8 flag;
 
     flag = 0;
@@ -1735,39 +1735,39 @@ void func_8023BD7C(func_8023BD7C_Arg *arg0, s32 arg1) {
     }
     if (flag) {
         func_80020744(0x300);
-        func_801471DC(D_80240888);
+        dobjListDestroy(D_80240888);
         func_8023B2E8();
         func_8023A790((s32)arg0);
     }
     func_8023AC94();
     func_8023A9D8(0xFF);
     func_8023B3CC(0xFF);
-    if (func_8023AE34(arg0) != 0) {
+    if (battleCmdCButtonReadCode(arg0) != 0) {
         func_80020744(0x104);
-        func_800058DC(arg0, func_8023BFA8);
+        gobjSetMidProc(arg0, battleCmdCButtonCodeTechChosen);
         return;
     }
     if (sp1C->unk4 & 0x4000) {
         if (func_80236374(arg0) != 0) {
-            func_800058DC(arg0, func_8023BC98);
+            gobjSetMidProc(arg0, battleCmdCButtonTechListCancelFade);
             return;
         }
-        func_80147D60(8);
-        func_801471DC(G->unk0->unk10);
+        msgClearLines(8);
+        dobjListDestroy(G->unk0->unk10);
         D_802408A0 = 0;
         func_8023A5D4((s32)arg0);
-        func_8023AFD0(D_802408A0);
+        battleCmdCButtonSetLabels(D_802408A0);
         func_8023B148(arg0, 0xFF);
-        func_800058DC(arg0, func_8023B86C);
+        gobjSetMidProc(arg0, battleCmdCButtonMenu);
     }
 }
 #undef G
-#undef func_8023AE34
-#undef func_8023BC98
-#undef func_8023BFA8
+#undef battleCmdCButtonReadCode
+#undef battleCmdCButtonTechListCancelFade
+#undef battleCmdCButtonCodeTechChosen
 
 
-struct func_8023BF10_StructB {
+struct battleCmdCButtonAttackChosen_StructB {
     u8 pad[0x2D4];
     void *unk2D4;
     u8 unk2D8;
@@ -1775,70 +1775,70 @@ struct func_8023BF10_StructB {
 };
 
 extern void func_80376BE4(void *);
-extern void func_8023A09C();
-extern u8 D_801842A0[];
+extern void battleCmdDecide();
+extern u8 gTechTable[];
 
-void func_8023BF10(void *arg0, void *arg1) {
+void battleCmdCButtonAttackChosen(void *arg0, void *arg1) {
     s8 temp_v0;
-    struct func_8023BF10_StructB *sp18;
+    struct battleCmdCButtonAttackChosen_StructB *sp18;
     u8 *cfg;
 
     cfg = (u8 *) &D_80240880;
-    sp18 = *(struct func_8023BF10_StructB **) ((u8 *) arg0 + 0x98);
+    sp18 = *(struct battleCmdCButtonAttackChosen_StructB **) ((u8 *) arg0 + 0x98);
     temp_v0 = func_80243E50(cfg[0x1B], ((s32) (cfg[0x1C] - 1) / 2) & 0xFF, cfg[0x1D], cfg[0x1E]);
-    sp18->unk2D4 = (void *) ((temp_v0 * 0x1C) + D_801842A0);
+    sp18->unk2D4 = (void *) ((temp_v0 * 0x1C) + gTechTable);
     sp18->unk2D9 = temp_v0;
     func_80376BE4(sp18);
-    func_800058DC(arg0, func_8023A09C);
+    gobjSetMidProc(arg0, battleCmdDecide);
 }
 
-#define func_8023A3C4 func_8023A3C4__func_8023BFA8
+#define func_8023A3C4 func_8023A3C4__battleCmdCButtonCodeTechChosen
 
 extern s32 func_8023A3C4(s32);
 
-struct func_8023BFA8_Struct {
+struct battleCmdCButtonCodeTechChosen_Struct {
     u8 pad0[0x98];
-    struct func_8023BFA8_Struct2 *unk98;
+    struct battleCmdCButtonCodeTechChosen_Struct2 *unk98;
 };
 
-struct func_8023BFA8_Struct2 {
+struct battleCmdCButtonCodeTechChosen_Struct2 {
     u8 pad0[0x2D9];
     u8 unk2D9;
 };
 
-struct func_8023BFA8_Struct3 {
+struct battleCmdCButtonCodeTechChosen_Struct3 {
     u8 pad0[0x6A];
     u8 unk6A;
     u8 unk6B;
 };
 
 
-void func_8023BFA8(void *arg0, s32 arg1) {
-    struct func_8023BFA8_Struct2 *sp1C;
+void battleCmdCButtonCodeTechChosen(void *arg0, s32 arg1) {
+    struct battleCmdCButtonCodeTechChosen_Struct2 *sp1C;
 
-    sp1C = ((struct func_8023BFA8_Struct *)arg0)->unk98;
+    sp1C = ((struct battleCmdCButtonCodeTechChosen_Struct *)arg0)->unk98;
     sp1C->unk2D9 = func_8023A398(arg0, func_8023A3C4((D_80240880.unk6B + (D_80240880.unk6A * 0xA)) & 0xFF) & 0xFF);
     func_80376BE4(sp1C);
-    func_800058DC(arg0, &func_8023A09C);
+    gobjSetMidProc(arg0, &battleCmdDecide);
 }
 #undef func_8023A3C4
 
 
-struct func_8023C020_Struct {
+struct battleCmdCButtonComboChosen_Struct {
     u8 pad0[0x98];
-    struct func_8023C020_Inner *unk98;
+    struct battleCmdCButtonComboChosen_Inner *unk98;
 };
 
-struct func_8023C020_Inner {
+struct battleCmdCButtonComboChosen_Inner {
     u8 pad0[0x2D8];
     u8 unk2D8;
 };
 
-extern s32 func_8013CD04(void *, s32, s32);
+extern s32 battleComboStart(void *, s32, s32);
 extern u8 D_8024089F;
 
-void func_8023C020(struct func_8023C020_Struct *arg0, s32 arg1) {
-    struct func_8023C020_Inner *temp_a0;
+void battleCmdCButtonComboChosen(struct battleCmdCButtonComboChosen_Struct *arg0, s32 arg1) {
+    struct battleCmdCButtonComboChosen_Inner *temp_a0;
     s32 temp_a1;
 
     temp_a1 = (D_8024089F + 2) & 0xFF;
@@ -1846,83 +1846,83 @@ void func_8023C020(struct func_8023C020_Struct *arg0, s32 arg1) {
     temp_a1 = temp_a1 & 0xFF;
     temp_a0 = arg0->unk98;
     temp_a0->unk2D8 = 0xA;
-    func_8013CD04(temp_a0, temp_a1, 0);
-    func_800058DC(arg0, func_8023A09C);
+    battleComboStart(temp_a0, temp_a1, 0);
+    gobjSetMidProc(arg0, battleCmdDecide);
 }
 
-#define func_8023C134 func_8023C134__func_8023C084
+#define battleCmdFailMarkHold battleCmdFailMarkHold__battleCmdFailMarkInit
 
-typedef struct func_8023C084_Struct_Sub {
+typedef struct battleCmdFailMarkInit_Struct_Sub {
     u8 pad0[0x28];
     s16 unk28;
-} func_8023C084_Struct_Sub;
+} battleCmdFailMarkInit_Struct_Sub;
 
-typedef struct func_8023C084_Struct {
+typedef struct battleCmdFailMarkInit_Struct {
     u8 pad0[0x24];
-    func_8023C084_Struct_Sub *unk24;
+    battleCmdFailMarkInit_Struct_Sub *unk24;
     u8 pad1[0x14];
     s16 unk3C;
-} func_8023C084_Struct;
+} battleCmdFailMarkInit_Struct;
 
-extern s32 func_80116E80(u16);
-extern void func_8023C134();
+extern s32 camera_create(u16);
+extern void battleCmdFailMarkHold();
 
-void func_8023C084(void *arg0, s32 arg1) {
+void battleCmdFailMarkInit(void *arg0, s32 arg1) {
     u8 sp47;
 
-    func_80116E80(4);
-    func_80146208(arg0, &sp47, 0x66, 0x80, 0x68, 0x40, 0x20, 0, 0, 0xFF, 0x20B, 4);
-    func_80145348(arg0, 1, 0x21);
-    ((func_8023C084_Struct *)arg0)->unk24->unk28 = 4;
-    ((func_8023C084_Struct *)arg0)->unk3C = 0xF;
-    func_800058DC(arg0, (void *)func_8023C134);
+    camera_create(4);
+    dobjCreateSprite(arg0, &sp47, 0x66, 0x80, 0x68, 0x40, 0x20, 0, 0, 0xFF, 0x20B, 4);
+    gobjSetLastDobjColors(arg0, 1, 0x21);
+    ((battleCmdFailMarkInit_Struct *)arg0)->unk24->unk28 = 4;
+    ((battleCmdFailMarkInit_Struct *)arg0)->unk3C = 0xF;
+    gobjSetMidProc(arg0, (void *)battleCmdFailMarkHold);
 }
-#undef func_8023C134
+#undef battleCmdFailMarkHold
 
-#define func_8023C1A4 func_8023C1A4__func_8023C134
-struct func_8023C1A4_StructB {
+#define battleCmdFailMarkFadeOut battleCmdFailMarkFadeOut__battleCmdFailMarkHold
+struct battleCmdFailMarkFadeOut_StructB {
     u8 padB[0xB];
     u8 unkB;
 };
-struct func_8023C1A4_StructA {
+struct battleCmdFailMarkFadeOut_StructA {
     u8 padA[0x30];
-    struct func_8023C1A4_StructB *unk30;
+    struct battleCmdFailMarkFadeOut_StructB *unk30;
 };
-struct func_8023C1A4_Struct {
+struct battleCmdFailMarkFadeOut_Struct {
     u8 pad0[0x24];
-    struct func_8023C1A4_StructA *unk24;
+    struct battleCmdFailMarkFadeOut_StructA *unk24;
 };
-void func_8023C1A4(struct func_8023C1A4_Struct *arg0, s32 arg1);
+void battleCmdFailMarkFadeOut(struct battleCmdFailMarkFadeOut_Struct *arg0, s32 arg1);
 
-struct func_8023C134_Struct {
+struct battleCmdFailMarkHold_Struct {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[0x3C - 0x28];
     u16 unk3C;
 };
 
-void func_8023C134(struct func_8023C134_Struct *arg0, s32 arg1) {
-    func_801453CC(arg0->unk24, 0x400, 4, 1, 3, 3, 0x21);
+void battleCmdFailMarkHold(struct battleCmdFailMarkHold_Struct *arg0, s32 arg1) {
+    dobjPulseColors(arg0->unk24, 0x400, 4, 1, 3, 3, 0x21);
     if (arg0->unk3C-- > 0) {
     } else {
-        func_800058DC(arg0, func_8023C1A4);
+        gobjSetMidProc(arg0, battleCmdFailMarkFadeOut);
     }
 }
-#undef func_8023C1A4
+#undef battleCmdFailMarkFadeOut
 
 
 
 
 
-extern s32 func_801170DC(u16);
-extern void func_80005700(void *);
+extern s32 camera_delete(u16);
+extern void gobjDestroy(void *);
 
-void func_8023C1A4(struct func_8023C1A4_Struct *arg0, s32 arg1) {
+void battleCmdFailMarkFadeOut(struct battleCmdFailMarkFadeOut_Struct *arg0, s32 arg1) {
     s16 sp2E;
     s16 temp_v1;
-    struct func_8023C1A4_StructA *temp_v0;
+    struct battleCmdFailMarkFadeOut_StructA *temp_v0;
 
-    func_801453CC((s32) arg0->unk24, 0x300, 4, 1, 3, 3, 0x21);
+    dobjPulseColors((s32) arg0->unk24, 0x300, 4, 1, 3, 3, 0x21);
     temp_v0 = arg0->unk24;
     if (temp_v0 != NULL) {
         temp_v1 = temp_v0->unk30->unkB;
@@ -1934,8 +1934,8 @@ void func_8023C1A4(struct func_8023C1A4_Struct *arg0, s32 arg1) {
         return;
     }
     D_8023E544 = 0;
-    func_801170DC(4);
-    func_80005700(arg0);
+    camera_delete(4);
+    gobjDestroy(arg0);
 }
 
 

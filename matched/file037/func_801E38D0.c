@@ -9,7 +9,7 @@ s32 func_801E38D0(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x11EDD81) != 0) {
         func_8038D28C(0x24B);
         func_801C0D04(3, 2);
-        D_801E69B0 = *(f32 *)(*(u8 **)(*(u8 **)((u8 *)D_8038D8D0 + 0x8) + 0x30) + 0x8);
+        D_801E69B0 = ((DObj **)D_8038D8D0)[2]->sdata->y;
         return 2;
     }
     return 1;

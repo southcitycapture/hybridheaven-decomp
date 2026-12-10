@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_8017AE98[];
 extern u8 D_8038D840[];
@@ -28,8 +28,8 @@ struct func_801E2EE0_Data {
 };
 
 s32 func_801E2EE0(s32 arg0, s32 arg1) {
-    func_80005E44(D_8038D850, D_8038D840);
-    func_80006214(D_8038D850);
+    dobjCreate(D_8038D850, D_8038D840);
+    gobjCollectDobjs(D_8038D850);
     func_8012C89C(D_8038D850, 0, 0x443, 0);
     (*D_8038D854)->unk2C->unk4 = 0.0f;
     (*D_8038D854)->unk2C->unk8 = 0.0f;

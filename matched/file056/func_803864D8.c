@@ -21,7 +21,7 @@ struct func_803864D8_StructOuter {
 };
 extern f64 D_80389CF0;
 extern f64 D_80389CF8;
-extern void func_80005700();
+extern void gobjDestroy();
 
 void func_803864D8(struct func_803864D8_StructArg0 *arg0, struct func_803864D8_StructOuter **arg1) {
     u16 temp_a2;
@@ -46,7 +46,7 @@ void func_803864D8(struct func_803864D8_StructArg0 *arg0, struct func_803864D8_S
         temp = (*arg1)->unk30;
         temp->unk4B -= 0x18;
         if ((*arg1)->unk30->unk4B < 0x18) {
-            func_80005700(arg0, arg1);
+            gobjDestroy(arg0, arg1);
         }
     }
 }

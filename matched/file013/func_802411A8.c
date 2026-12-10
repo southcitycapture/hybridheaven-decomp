@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_80241200(void *, void *);
 
 struct func_802411A8_Inner {
@@ -28,6 +28,6 @@ void func_802411A8(struct func_802411A8_Self *arg0, struct func_802411A8_Outer *
     arg0->unk90 = temp_v1 - 1;
     if (temp_v1 == 0) {
         arg0->unk90 = 0x40;
-        func_800058DC(arg0, func_80241200);
+        gobjSetMidProc(arg0, func_80241200);
     }
 }

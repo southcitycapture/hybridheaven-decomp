@@ -26,7 +26,7 @@ extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_80127014();
 extern void func_8012E5B0();
 extern void func_8012E6BC();
-extern void func_80241708();
+extern void obj131StartScript();
 
 void obj131Main(void *arg0, s32 arg1) {
     obj131Main_Glob *g = (obj131Main_Glob *)&D_801BBBF0;
@@ -36,6 +36,6 @@ void obj131Main(void *arg0, s32 arg1) {
     if (g->unkDC->unk63 != 0 && func_80126CC0(arg0, func_80127014) != 0) {
         obj->unk18 = func_8012E5B0;
         obj->unk20 = func_8012E6BC;
-        func_8013B570(obj, obj->unk38[1], 2, 3, func_80241708);
+        func_8013B570(obj, obj->unk38[1], 2, 3, obj131StartScript);
     }
 }

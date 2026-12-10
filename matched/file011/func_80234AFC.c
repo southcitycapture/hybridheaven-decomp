@@ -10,9 +10,9 @@ typedef struct func_80235394_Struct {
 } func_80235394_Struct;
 #define ARG0_80235394 ((func_80235394_Struct *)arg0)
 extern u8 D_802407E8[];
-u8 func_80006214();
+u8 gobjCollectDobjs();
 extern void (*D_80216D10[])(void *, s32);
-extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
+extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 typedef struct func_80234AFC_Obj {
     u8 pad[0xA1];
     s8 unkA1;
@@ -64,10 +64,10 @@ void func_80234AFC(func_80234AFC_Obj *arg0, func_80234AFC_Tgt **arg1) {
         h = func_8023A1D4((u8 *)**it->unk4) / 2;
         x = (s16)(arg0->unkA2 * -0x118 + 0xA0);
         y = arg0->unkA3 * -9 + i * 0x12 + 0x85;
-        r = func_80006214(arg0);
+        r = gobjCollectDobjs(arg0);
         FUNC_80234AFC_E->unk0 = x;
         FUNC_80234AFC_E->unk2 = y;
-        func_80146208((s32)arg0, &sp7D, 0x26, (s16)x, y, h * 8, 0x10, 0, 0, 0xFF, 0x220, 3);
+        dobjCreateSprite((s32)arg0, &sp7D, 0x26, (s16)x, y, h * 8, 0x10, 0, 0, 0xFF, 0x220, 3);
         arg1[r]->unk22 = 0;
     }
 }

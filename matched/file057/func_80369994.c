@@ -3,7 +3,7 @@ extern u8 D_8008DA88[];
 typedef struct func_8036BF98_Entry {
     u8 pad[0x1C];
 } func_8036BF98_Entry;
-extern func_8036BF98_Entry D_801842A0[];
+extern func_8036BF98_Entry gTechTable[];
 struct func_80369C7C_Obj3 {
     u8 pad0[0x12];
     s16 unk12;
@@ -27,8 +27,8 @@ struct func_80369C7C_Struct {
 extern struct func_80369C7C_Struct D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(s32, void *);                    /* extern */
-extern void func_80006214(void *);
+extern void gobjSetMidProc(s32, void *);                    /* extern */
+extern void gobjCollectDobjs(void *);
 typedef struct func_8036D9F8_Struct3 { s32 w[3]; } func_8036D9F8_Struct3;
 extern s32 func_80011140(s32, s32, func_8036D9F8_Struct3, s32);
 extern void func_80011198(s32, s32);
@@ -121,7 +121,7 @@ void func_80369994(func_80369994_StructS *arg0, s32 arg1) {
                 a2->unk2D9 = 0x4A;
             }
             a2->unk374 = 0;
-            a2->unk2D4 = &D_801842A0[a2->unk2D9];
+            a2->unk2D4 = &gTechTable[a2->unk2D9];
         }
     } else {
         if (a2->unk2D8 != 7 && a2->unk2D8 != 6) {
@@ -133,7 +133,7 @@ void func_80369994(func_80369994_StructS *arg0, s32 arg1) {
                 a2->unk2D9 = 0x47;
             }
             a2->unk374 = 0;
-            a2->unk2D4 = &D_801842A0[a2->unk2D9];
+            a2->unk2D4 = &gTechTable[a2->unk2D9];
         }
     }
     func_80011198(arg1, (s32)p2);
@@ -147,9 +147,9 @@ void func_80369994(func_80369994_StructS *arg0, s32 arg1) {
     p2->unk80 = p1->unk80 = 3;
     anim = D_802256E4((s32)arg0, 0, (s32)p2);
     func_80011140(arg1, (s32)p2, anim, 1);
-    func_800058DC((s32)arg0, func_8036A874);
-    func_80006214(t1);
+    gobjSetMidProc((s32)arg0, func_8036A874);
+    gobjCollectDobjs(t1);
     func_80011198((s32)D_8008DA88, (s32)p1);
-    func_80006214(arg0);
-    func_800058DC((s32)t1, func_8036AFBC);
+    gobjCollectDobjs(arg0);
+    gobjSetMidProc((s32)t1, func_8036AFBC);
 }

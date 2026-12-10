@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 struct obj085Init_StructB {
     u8 pad0[0x4];
     f32 unk4, unk8, unkC;
@@ -42,7 +42,7 @@ extern void func_801C3B2C(s32);
 extern void func_801C3B10(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_800208C4(s32);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern struct func_80245DCC_Struct2 *D_801BBCD0;
 extern s32 D_802588F0;
 extern u8 D_8025C890[];
@@ -67,9 +67,9 @@ void func_80245DCC(struct func_80245DCC_Struct *arg0, s32 arg1)
                     D_801BBCD0->unk2C->unk4, 15.0f, D_801BBCD0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
                 arg0->unkA0 = 0.0f;
                 func_800208C4(0x44);
-                func_80020718(0x12F);
+                sndPlay(0x12F);
                 D_802588F0 = 0;
-                func_800058DC(arg0, func_80245F8C);
+                gobjSetMidProc(arg0, func_80245F8C);
                 return;
             }
         }

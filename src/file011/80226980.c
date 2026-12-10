@@ -81,153 +81,137 @@ const u8 D_8023F070[0x20] =
 
 extern u8 D_801BBBF0[];
 
-extern u8 func_80006214(s32);
-extern void func_801451C0(void *, s32);
-extern void func_80145310(void *, s32, s32);
-extern s32 func_80146178(s32, u8 *, s16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_80146208(s32, u8 *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_801465A0(s32, s32, u16, s32, s32);
-extern u8 func_80146894(void *, s32, u8 *, f32, f32, s8);
+extern u8 gobjCollectDobjs(s32);
+extern void dobjSetPaletteColor(void *, s32);
+extern void dobjSetPaletteColors(void *, s32, s32);
+extern s32 dobjCreateFillRect(s32, u8 *, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 dobjCreateSprite(s32, u8 *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void hudCreateNumber(s32, s32, u16, s32, s32);
+extern u8 hudGaugeCreateDial(void *, s32, u8 *, f32, f32, s8);
 
 struct func_80226AA4_Struct { u8 pad[0x28]; s16 unk28; };
 
 
 #define D_8023F090 D_8023F090__func_80226AA4
-#define func_80147598 func_80147598__func_80226AA4
+#define gameIsBattleMode gameIsBattleMode__func_80226AA4
 #define func_80226AA4_Struct func_80226AA4_Struct__func_80226AA4
-extern s32 func_80147598();
+extern s32 gameIsBattleMode();
 extern f32 D_8023F090;
 
 struct func_80226AA4_Struct { u8 pad[0x28]; s16 unk28; };
 
-u8 func_80226AA4(void *arg0p, s32 arg1p, s8 *arg2p) {
-#define arg0 ((s32)arg0p)
-#define arg1 ((s32 *)arg1p)
-#define arg2 ((u8 *)arg2p)
 #define g ((u8 *)&D_801BEC68)
 #define O(x) ((struct func_80226AA4_Struct *)(x))
+u8 func_80226AA4(s32 arg0, s32 *arg1, u8 *arg2) {
     u32 s1;
-#define k2 s1
-#define k3 s1
-#define k4 s1
     u8 s2;
-#define t s1
-#define t2 s1
     s8 i;
 
     s2 = 0;
     g[0] = *arg2;
     for (i = 0; i < 3; i++) {
-        s1 = func_80006214(arg0) & 0xFF;
-        if (func_80147598() != 0) {
-            s2 += (func_80146208(arg0, arg2, 0x66, (s16)((i << 6) + 0x144), 0x17, 0x40, 0x20, 0, 0, 0xFF, 0x20C, i + 2));
+        s1 = gobjCollectDobjs(arg0) & 0xFF;
+        if (gameIsBattleMode() != 0) {
+            s2 += (dobjCreateSprite(arg0, arg2, 0x66, (s16)((i << 6) + 0x144), 0x17, 0x40, 0x20, 0, 0, 0xFF, 0x20C, i + 2));
         } else {
-            s2 += (func_80146208(arg0, arg2, 0x66, (s16)((i << 6) + 0x144), 0x17, 0x40, 0x20, 0, 0, 0xFF, 0x20A, i));
+            s2 += (dobjCreateSprite(arg0, arg2, 0x66, (s16)((i << 6) + 0x144), 0x17, 0x40, 0x20, 0, 0, 0xFF, 0x20A, i));
         }
-        func_80145310((void *)arg1[s1], 1, 0);
+        dobjSetPaletteColors((void *)arg1[s1], 1, 0);
     }
     g[5] = *arg2;
-    s2 += (func_80146178(arg0, arg2, 0x16C, 0x22, 0x50, 4, 2, 0, 0, 0xFF, 0x80));
+    s2 += (dobjCreateFillRect(arg0, arg2, 0x16C, 0x22, 0x50, 4, 2, 0, 0, 0xFF, 0x80));
     g[4] = *arg2;
-    s2 += (func_80146208(arg0, arg2, 0x66, 0x16C, 0x22, 0x20, 4, 0, 0, 0xFF, 0x209, 4));
-    func_80145310((void *)arg1[g[4]], 5, 3);
+    s2 += (dobjCreateSprite(arg0, arg2, 0x66, 0x16C, 0x22, 0x20, 4, 0, 0, 0xFF, 0x209, 4));
+    dobjSetPaletteColors((void *)arg1[g[4]], 5, 3);
     g[1] = *arg2;
-    s2 += (func_80146178(arg0, arg2, 0x16C, 0x18, 0x77, 3, 2, 0xFA, 0x14, 0xA, 0xA0));
+    s2 += (dobjCreateFillRect(arg0, arg2, 0x16C, 0x18, 0x77, 3, 2, 0xFA, 0x14, 0xA, 0xA0));
     g[2] = *arg2;
-    s2 += (func_80146178(arg0, arg2, 0x16C, 0x18, 0x77, 3, 2, 0x80, 0x80, 0, 0x80));
+    s2 += (dobjCreateFillRect(arg0, arg2, 0x16C, 0x18, 0x77, 3, 2, 0x80, 0x80, 0, 0x80));
     i = 0;
     g[0x1C] = *arg2;
     do {
-        t = func_80146178(arg0, arg2, (s16)(i * 0x1E + 0x16C), 0x1C, 0x1C, 2, 0, 0, 0, 0x80, 0xFF);
+        s1 = dobjCreateFillRect(arg0, arg2, (s16)(i * 0x1E + 0x16C), 0x1C, 0x1C, 2, 0, 0, 0, 0x80, 0xFF);
         i += 1;
-        s2 = (s2 + t) & 0xFF;
+        s2 = (s2 + s1) & 0xFF;
     } while (i < 4);
     i = 0;
     g[0x1A] = *arg2;
     do {
-        t = func_80146178(arg0, arg2, (s16)(i * 0x1E + 0x16C), 0x1C, 0x1C, 2, 0, 0xFF, 0, 0, 0xFF);
+        s1 = dobjCreateFillRect(arg0, arg2, (s16)(i * 0x1E + 0x16C), 0x1C, 0x1C, 2, 0, 0xFF, 0, 0, 0xFF);
         i += 1;
-        s2 = (s2 + t) & 0xFF;
+        s2 = (s2 + s1) & 0xFF;
     } while (i < 4);
-    if (func_80147598() == 0) {
+    if (gameIsBattleMode() == 0) {
         g[6] = *arg2;
-        func_801465A0(arg0, arg1p, *(u16 *)(D_801BBBF0 + 0x44E), 0x193, 0x2D);
+        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(D_801BBBF0 + 0x44E), 0x193, 0x2D);
         *arg2 = *arg2 + 4;
         g[7] = *arg2;
-        func_801465A0(arg0, arg1p, *(u16 *)(D_801BBBF0 + 0x44C), 0x1BB, 0x2D);
+        hudCreateNumber(arg0, (s32)arg1, *(u16 *)(D_801BBBF0 + 0x44C), 0x1BB, 0x2D);
         *arg2 += 4;
     }
-    if (func_80147598() != 0) {
+    if (gameIsBattleMode() != 0) {
         g[0xA] = *arg2;
-        k2 = func_80006214(arg0) & 0xFF;
-        s2 += (func_80146208(arg0, arg2, 0x26, 0x147, 0x13, 0x20, 0x20, 0, 0, 0xFF, 0x209, 0));
-        O(arg1[k2])->unk28 = 0x800;
-        func_801451C0((void *)arg1[k2], 0);
+        s1 = gobjCollectDobjs(arg0) & 0xFF;
+        s2 += (dobjCreateSprite(arg0, arg2, 0x26, 0x147, 0x13, 0x20, 0x20, 0, 0, 0xFF, 0x209, 0));
+        O(arg1[s1])->unk28 = 0x800;
+        dobjSetPaletteColor((void *)arg1[s1], 0);
         g[0xB] = *arg2;
-        s2 += (func_80146894(arg0, 1, arg2, 342.0f, 35.0f, 0xB));
+        s2 += (hudGaugeCreateDial(arg0, 1, arg2, 342.0f, 35.0f, 0xB));
         g[0xC] = *arg2;
-        s2 += (func_80146208(arg0, arg2, 4, 0x147, 0x13, 0x20, 0x20, 0, 0, 0xFF, 0x209, 2));
+        s2 += (dobjCreateSprite(arg0, arg2, 4, 0x147, 0x13, 0x20, 0x20, 0, 0, 0xFF, 0x209, 2));
     }
     i = 0;
     g[0x1E] = *arg2;
     g[0xD] = *arg2;
     do {
-        k3 = func_80006214(arg0) & 0xFF;
-        s2 += (func_80146208(arg0, arg2, 0x66, (s16)((i << 6) - 0xC4), 0xB9, 0x40, 0x20, 0, 0, 0xFF, 0x20C, i + 5));
-        func_80145310((void *)arg1[k3], 1, 0);
+        s1 = gobjCollectDobjs(arg0) & 0xFF;
+        s2 += (dobjCreateSprite(arg0, arg2, 0x66, (s16)((i << 6) - 0xC4), 0xB9, 0x40, 0x20, 0, 0, 0xFF, 0x20C, i + 5));
+        dobjSetPaletteColors((void *)arg1[s1], 1, 0);
         i += 1;
     } while (i < 3);
     g[0x12] = *arg2;
-    s2 += (func_80146178(arg0, arg2, -0x7C, 0xCA, 0x50, 4, 2, 0, 0, 0xFF, 0x80));
+    s2 += (dobjCreateFillRect(arg0, arg2, -0x7C, 0xCA, 0x50, 4, 2, 0, 0, 0xFF, 0x80));
     g[0x11] = *arg2;
-    s2 += (func_80146208(arg0, arg2, 0xE6, -0x7C, 0xCA, 0x20, 4, 0x20, 0, 0xFF, 0x209, 4));
-    func_80145310((void *)arg1[g[0x11]], 5, 3);
+    s2 += (dobjCreateSprite(arg0, arg2, 0xE6, -0x7C, 0xCA, 0x20, 4, 0x20, 0, 0xFF, 0x209, 4));
+    dobjSetPaletteColors((void *)arg1[g[0x11]], 5, 3);
     g[0xE] = *arg2;
-    s2 += (func_80146178(arg0, arg2, -0xA3, 0xD2, 0x77, 3, 2, 0xFA, 0x14, 0xA, 0xA0));
+    s2 += (dobjCreateFillRect(arg0, arg2, -0xA3, 0xD2, 0x77, 3, 2, 0xFA, 0x14, 0xA, 0xA0));
     g[0xF] = *arg2;
-    s2 += (func_80146178(arg0, arg2, -0xA3, 0xD2, 0x77, 3, 2, 0x80, 0x80, 0, 0x80));
+    s2 += (dobjCreateFillRect(arg0, arg2, -0xA3, 0xD2, 0x77, 3, 2, 0x80, 0x80, 0, 0x80));
     i = 0;
     g[0x1D] = *arg2;
     do {
-        t2 = func_80146178(arg0, arg2, (s16)(-0x48 - i * 0x1E), 0xD6, 0x1C, 2, 0, 0, 0, 0x80, 0xFF);
+        s1 = dobjCreateFillRect(arg0, arg2, (s16)(-0x48 - i * 0x1E), 0xD6, 0x1C, 2, 0, 0, 0, 0x80, 0xFF);
         i += 1;
-        s2 = (s2 + t2) & 0xFF;
+        s2 = (s2 + s1) & 0xFF;
     } while (i < 4);
     i = 0;
     g[0x1B] = *arg2;
     do {
-        t2 = func_80146178(arg0, arg2, (s16)(-0x48 - i * 0x1E), 0xD6, 0x1C, 2, 0, 0xFF, 0, 0, 0xFF);
+        s1 = dobjCreateFillRect(arg0, arg2, (s16)(-0x48 - i * 0x1E), 0xD6, 0x1C, 2, 0, 0xFF, 0, 0, 0xFF);
         i += 1;
-        s2 = (s2 + t2) & 0xFF;
+        s2 = (s2 + s1) & 0xFF;
     } while (i < 4);
     g[0x17] = *arg2;
-    k4 = func_80006214(arg0) & 0xFF;
-    s2 += (func_80146208(arg0, arg2, 0x26, -0x27, 0xBB, 0x20, 0x20, 0, 0, 0xFF, 0x209, 0));
-    O(arg1[k4])->unk28 = 0x800;
-    func_801451C0((void *)arg1[k4], 0);
+    s1 = gobjCollectDobjs(arg0) & 0xFF;
+    s2 += (dobjCreateSprite(arg0, arg2, 0x26, -0x27, 0xBB, 0x20, 0x20, 0, 0, 0xFF, 0x209, 0));
+    O(arg1[s1])->unk28 = 0x800;
+    dobjSetPaletteColor((void *)arg1[s1], 0);
     g[0x18] = *arg2;
-    s2 += (func_80146894(arg0, 1, arg2, -24.5f, D_8023F090, 0x18));
+    s2 += (hudGaugeCreateDial(arg0, 1, arg2, -24.5f, D_8023F090, 0x18));
     g[0x19] = *arg2;
-    s2 += (func_80146208(arg0, arg2, 4, -0x27, 0xBB, 0x20, 0x20, 0, 0, 0xFF, 0x209, 2));
+    s2 += (dobjCreateSprite(arg0, arg2, 4, -0x27, 0xBB, 0x20, 0x20, 0, 0, 0xFF, 0x209, 2));
     g[0x1F] = *arg2;
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     return s2;
-#undef arg0
-#undef arg1
-#undef arg2
+}
 #undef g
 #undef O
-#undef k2
-#undef k3
-#undef k4
-#undef t
-#undef t2
-}
 #undef D_8023F090
-#undef func_80147598
+#undef gameIsBattleMode
 #undef func_80226AA4_Struct
 
-#define func_801451C0 func_801451C0__func_80227484
+#define dobjSetPaletteColor dobjSetPaletteColor__func_80227484
 
 struct func_80227484_Struct2 {
     s16 unk0;
@@ -255,8 +239,8 @@ struct func_80227484_List {
     struct func_80227484_Struct1 *e[1];
 };
 
-extern void func_801451C0();
-extern s32 func_801453CC();
+extern void dobjSetPaletteColor();
+extern s32 dobjPulseColors();
 extern u8 D_801BCC21;
 
 void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3 *arg1, s8 arg2) {
@@ -283,14 +267,14 @@ void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3
     }
     if (D_801BCC21 != 5 && a < b) {
         s0 = &arg0->e[idx];
-        func_801453CC(*s0, 0x100, (arg2 + 2) & 0xFF, 0x14, 0xE, 0x14, 0xE);
+        dobjPulseColors(*s0, 0x100, (arg2 + 2) & 0xFF, 0x14, 0xE, 0x14, 0xE);
     } else if (a < b) {
         s0 = &arg0->e[idx];
-        func_80145310(*s0, 0x14, 0x14);
+        dobjSetPaletteColors(*s0, 0x14, 0x14);
     } else {
         s0 = &arg0->e[idx];
-        func_801451C0(*s0, 0x14);
-        func_801453CC(*s0, 0x100, (arg2 + 2) & 0xFF, 0x22, 0x22, 0x14, 3);
+        dobjSetPaletteColor(*s0, 0x14);
+        dobjPulseColors(*s0, 0x100, (arg2 + 2) & 0xFF, 0x22, 0x22, 0x14, 3);
     }
     if (arg2 == 0) {
         v1 = &arg0->e[sp4E];
@@ -307,13 +291,13 @@ void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3
     a = (s32)(((f32)arg1->unk4A / (f32)arg1->unk8) * 80.0f);
     (*v1)->unk30->unk4 = a - c;
     (*v1)->unk30->unk0 = c + 0x40;
-    func_801451C0(*v1, 0x15, c);
+    dobjSetPaletteColor(*v1, 0x15, c);
     if (arg2 == 1) {
         (*s0)->unk30->unk0 = 0x100 - c;
         (*v1)->unk30->unk0 = (*s0)->unk30->unk0 - (*v1)->unk30->unk4;
     }
 }
-#undef func_801451C0
+#undef dobjSetPaletteColor
 
 
 struct func_80227750_Inner {
@@ -328,18 +312,18 @@ struct func_80227750_Outer {
     struct func_80227750_Inner *unk30;
 };
 
-extern s8 func_8012C6B4(s32 arg0);
+extern s8 randInt(s32 arg0);
 
 void func_80227750(struct func_80227750_Outer *arg0) {
     struct func_80227750_Inner *sp1C;
 
     sp1C = arg0->unk30;
-    sp1C->unk8 = func_8012C6B4(0xFF);
-    sp1C->unk9 = func_8012C6B4(0xFF);
-    sp1C->unkA = func_8012C6B4(0xFF);
+    sp1C->unk8 = randInt(0xFF);
+    sp1C->unk9 = randInt(0xFF);
+    sp1C->unkA = randInt(0xFF);
 }
 
-extern f32 D_801BEC60[];
+extern f32 gHudGaugeEased[];
 extern u8 D_802407C8[];
 
 typedef struct func_802277A0_Struct {
@@ -367,13 +351,13 @@ void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg
     s8 i;
 
     if (arg2 == (func_802277A0_Struct *)(D_801BBBF0 + 0x44C)) {
-        s7 = ((u8 *)&D_801BEC60)[0x22];
+        s7 = ((u8 *)&gHudGaugeEased)[0x22];
         sp54 = arg0 + 0x98;
         sp50 = arg0 + 0x9A;
         sp4C = (u16 *)(arg0 + 0x94);
         s5 = 0;
     } else {
-        s7 = ((u8 *)&D_801BEC60)[0x23];
+        s7 = ((u8 *)&gHudGaugeEased)[0x23];
         sp54 = arg0 + 0x99;
         sp50 = arg0 + 0x9B;
         sp4C = (u16 *)(arg0 + 0x96);
@@ -419,7 +403,7 @@ void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg
             return;
         }
         if (*sp4C >= 0x28) {
-            func_801451C0((arg1 + *sp50)[s7], 3);
+            dobjSetPaletteColor((arg1 + *sp50)[s7], 3);
             *sp54 = 0;
         }
     }
@@ -458,15 +442,15 @@ void func_80227A80(u8 *arg0, struct func_80227A80_Outer *arg1, struct func_80227
     i2->unk0 = i1->unk0 + i1->unk4;
     i2->unk4 = i2->unk4 - i1->unk4;
     if (CURV < 100 && (f64)v1 < 30.0) {
-        func_801451C0(arg1, 3);
+        dobjSetPaletteColor(arg1, 3);
         D_802407DC[arg3] = 1;
         return;
     }
     if (v1 == 100) {
-        func_801453CC(arg1, 0x200, arg3, 0x17, 0x18, 0x22, 0x22);
+        dobjPulseColors(arg1, 0x200, arg3, 0x17, 0x18, 0x22, 0x22);
         return;
     }
-    func_801451C0(arg1, 0x18);
+    dobjSetPaletteColor(arg1, 0x18);
     D_802407DC[arg3] = 0;
 }
 
@@ -487,9 +471,9 @@ struct func_8022811C_Glob {
     u8 unkE;
     u8 unkF;
 };
-extern void func_80146BE0(s16, s32);
-extern void func_80146CD4(s16, s32);
-extern s32 func_80147598();
+extern void hudGaugeSetColor(s16, s32);
+extern void hudGaugeSetDial(s16, s32);
+extern s32 gameIsBattleMode();
 u8 func_802269CC(void);
 struct func_80227484_Struct2 {
     s16 unk0;
@@ -532,8 +516,8 @@ struct func_80227A80_Inner { s16 unk0; s16 unk2; s16 unk4; };
 struct func_80227A80_Outer { u8 pad[0x30]; struct func_80227A80_Inner *unk30; };
 void func_80227A80(u8 *arg0, struct func_80227A80_Outer *arg1, struct func_80227A80_Outer *arg2, u8 arg3);
 
-extern void func_8014677C(void *, u8, u16);
-extern f32 func_80146A9C(void *, u8);
+extern void hudSetNumber(void *, u8, u16);
+extern f32 hudGaugeEase(void *, u8);
 
 struct func_80227D44_StructState {
     s16 unk0;
@@ -660,14 +644,14 @@ void func_80227D44(void *arg0, void *arg1, void *arg2) {
     }
     func_80227A80((u8 *) state, (struct func_80227A80_Outer *) sp3C, (struct func_80227A80_Outer *) sp38, (u8) sp2D);
     func_802277A0(arg0, (func_802277A0_Ent **) arg1, (func_802277A0_Struct *) state);
-    if (func_80147598() != 0) {
-        sp32 = (s16) ((func_80146A9C(state, (u8) sp2D) / (f32) state->unk0) * 8192.0f);
-        func_80146CD4(sp32, sp2D);
-        func_80146BE0(sp32, sp34);
+    if (gameIsBattleMode() != 0) {
+        sp32 = (s16) ((hudGaugeEase(state, (u8) sp2D) / (f32) state->unk0) * 8192.0f);
+        hudGaugeSetDial(sp32, sp2D);
+        hudGaugeSetColor(sp32, sp34);
     }
-    if ((sp2D == 0) && (func_80147598() == 0)) {
-        func_8014677C(arg1, ((u8 *) &D_801BEC68)[sp30], state->unk46);
-        func_8014677C(arg1, ((u8 *) &D_801BEC68)[sp2E], (u16) state->unk0);
+    if ((sp2D == 0) && (gameIsBattleMode() == 0)) {
+        hudSetNumber(arg1, ((u8 *) &D_801BEC68)[sp30], state->unk46);
+        hudSetNumber(arg1, ((u8 *) &D_801BEC68)[sp2E], (u16) state->unk0);
     }
 }
 #undef func_802269CC
@@ -721,19 +705,19 @@ void func_8022811C(void *arg0, struct func_8022811C_Outer **arg1) {
 #undef func_80227D44
 #undef func_8022811C_Glob
 
-extern void func_801470E8(s32 a, s32 b, s32 c, u8 d);
+extern void dobjArraySetVisible(s32 a, s32 b, s32 c, u8 d);
 extern u8 B_801BEC68[];
 
 void func_802281BC(s32 arg0, u8 arg1)
 {
-    func_801470E8(arg0, B_801BEC68[5], 2, arg1);
-    func_801470E8(arg0, B_801BEC68[1], 2, arg1);
-    func_801470E8(arg0, B_801BEC68[0x1A], 4, arg1);
-    func_801470E8(arg0, B_801BEC68[0x1C], 4, arg1);
-    func_801470E8(arg0, B_801BEC68[0x12], 2, arg1);
-    func_801470E8(arg0, B_801BEC68[0xE], 2, arg1);
-    func_801470E8(arg0, B_801BEC68[0x1B], 4, arg1);
-    func_801470E8(arg0, B_801BEC68[0x1D], 4, arg1);
+    dobjArraySetVisible(arg0, B_801BEC68[5], 2, arg1);
+    dobjArraySetVisible(arg0, B_801BEC68[1], 2, arg1);
+    dobjArraySetVisible(arg0, B_801BEC68[0x1A], 4, arg1);
+    dobjArraySetVisible(arg0, B_801BEC68[0x1C], 4, arg1);
+    dobjArraySetVisible(arg0, B_801BEC68[0x12], 2, arg1);
+    dobjArraySetVisible(arg0, B_801BEC68[0xE], 2, arg1);
+    dobjArraySetVisible(arg0, B_801BEC68[0x1B], 4, arg1);
+    dobjArraySetVisible(arg0, B_801BEC68[0x1D], 4, arg1);
 }
 
 
@@ -827,56 +811,56 @@ void func_80228320(u8 *arg0, u8 *arg1) {
 #undef func_802269CC
 #undef func_8022811C_Glob
 
-#define D_801BEC60 D_801BEC60__func_80228484
-#define func_80226A2C func_80226A2C__func_80228484
-#define func_80226AA4 func_80226AA4__func_80228484
-#define func_80228298 func_80228298__func_80228484
-#define func_802286D0 func_802286D0__func_80228484
+#define gHudGaugeEased gHudGaugeEased__battleGaugeInit
+#define func_80226A2C func_80226A2C__battleGaugeInit
+#define func_80226AA4 func_80226AA4__battleGaugeInit
+#define func_80228298 func_80228298__battleGaugeInit
+#define battleGaugeDelay battleGaugeDelay__battleGaugeInit
 
-struct func_80228484_Struct { f32 f0; f32 f4; u8 pad[0xB]; u8 u13; u8 pad2[0xC]; u8 u20; };
-extern struct func_80228484_Struct D_801BEC60;
-extern void func_80002364(s32, s32, s32, s32);
-extern void func_80005700(void *);
-extern void func_800058DC(void *, void *);
-extern s32 func_80116E80(u16);
-extern s32 func_801170DC(u16);
-extern void func_80146AE4(s32);
-extern void func_80146AF4(s32);
+struct battleGaugeInit_Struct { f32 f0; f32 f4; u8 pad[0xB]; u8 u13; u8 pad2[0xC]; u8 u20; };
+extern struct battleGaugeInit_Struct gHudGaugeEased;
+extern void joySetRepeat(s32, s32, s32, s32);
+extern void gobjDestroy(void *);
+extern void gobjSetMidProc(void *, void *);
+extern s32 camera_create(u16);
+extern s32 camera_delete(u16);
+extern void hudGaugeSetAlarmMute(s32);
+extern void hudGaugeSetAlarmOn(s32);
 extern void func_80226A2C(s32);
 extern u8 func_80226AA4(void *, s32, s8 *);
 extern void func_80228298(void *);
-extern u8 func_802286D0[];
+extern u8 battleGaugeDelay[];
 
 #define H(o) (*(s16 *)(D_801BBBF0 + (o)))
 
-#undef D_801BEC60
+#undef gHudGaugeEased
 #undef func_80226A2C
 #undef func_80226AA4
 #undef func_80228298
-#undef func_802286D0
-#define D_801BEC60 D_801BEC60__func_80228484_34561feb
-#define func_802269B0 func_802269B0__func_80228484_34561feb
-#define func_802269D8 func_802269D8__func_80228484_34561feb
-#define func_80226A2C func_80226A2C__func_80228484_34561feb
-#define func_80226AA4 func_80226AA4__func_80228484_34561feb
-#define func_80228298 func_80228298__func_80228484_34561feb
-#define func_80228484_Struct func_80228484_Struct__func_80228484_34561feb
-#define func_802286D0 func_802286D0__func_80228484_34561feb
-#define func_802286D0_Struct func_802286D0_Struct__func_80228484_34561feb
-extern u8 D_801BEC60[];
+#undef battleGaugeDelay
+#define gHudGaugeEased gHudGaugeEased__battleGaugeInit_34561feb
+#define func_802269B0 func_802269B0__battleGaugeInit_34561feb
+#define func_802269D8 func_802269D8__battleGaugeInit_34561feb
+#define func_80226A2C func_80226A2C__battleGaugeInit_34561feb
+#define func_80226AA4 func_80226AA4__battleGaugeInit_34561feb
+#define func_80228298 func_80228298__battleGaugeInit_34561feb
+#define battleGaugeInit_Struct battleGaugeInit_Struct__battleGaugeInit_34561feb
+#define battleGaugeDelay battleGaugeDelay__battleGaugeInit_34561feb
+#define battleGaugeDelay_Struct battleGaugeDelay_Struct__battleGaugeInit_34561feb
+extern u8 gHudGaugeEased[];
 void func_802269B0(s32 arg0);
 void func_802269D8(void);
 void func_80226A2C(s32 arg0);
 u8 func_80226AA4(void *arg0p, s32 arg1p, s8 *arg2p);
 void func_80228298(void *arg0);
-struct func_802286D0_Struct { u8 pad[0x3C]; u16 unk3C; };
-void func_802286D0(struct func_802286D0_Struct *arg0, s32 arg1);
+struct battleGaugeDelay_Struct { u8 pad[0x3C]; u16 unk3C; };
+void battleGaugeDelay(struct battleGaugeDelay_Struct *arg0, s32 arg1);
 
 
-struct func_80228484_Struct { f32 f0; f32 f4; u8 pad[0xB]; u8 u13; u8 pad2[0xC]; u8 u20; };
-#define STR ((struct func_80228484_Struct *)D_801BEC60)
+struct battleGaugeInit_Struct { f32 f0; f32 f4; u8 pad[0xB]; u8 u13; u8 pad2[0xC]; u8 u20; };
+#define STR ((struct battleGaugeInit_Struct *)gHudGaugeEased)
 
-struct func_80228484_StructFighter {
+struct battleGaugeInit_StructFighter {
     s16 max;
     s16 cur;
     u8 pad4[2];
@@ -890,13 +874,13 @@ struct func_80228484_StructFighter {
     s16 unk4C;
     u8 pad4E[0x34E];
 };
-struct func_80228484_StructState {
+struct battleGaugeInit_StructState {
     u8 pad[0x44C];
-    struct func_80228484_StructFighter fighter[2];
+    struct battleGaugeInit_StructFighter fighter[2];
 };
-#define BS ((struct func_80228484_StructState *)D_801BBBF0)
+#define BS ((struct battleGaugeInit_StructState *)D_801BBBF0)
 
-void func_80228484(u8 *arg0, s32 arg1)
+void battleGaugeInit(u8 *arg0, s32 arg1)
 {
   u8 sp2F;
   s8 sp2E;
@@ -904,7 +888,7 @@ void func_80228484(u8 *arg0, s32 arg1)
   s32 max0;
   s32 max1;
   sp2E = 0;
-  func_80002364(0x0F000000, 8, 2, 3);
+  joySetRepeat(0x0F000000, 8, 2, 3);
   *((u16 *) (arg0 + 0x94)) = (*((u16 *) (arg0 + 0x96)) = 0);
   arg0[0x98] = (arg0[0x99] = 0);
   arg0[0x9A] = (arg0[0x9B] = 0);
@@ -915,30 +899,30 @@ void func_80228484(u8 *arg0, s32 arg1)
   STR->f4 = (f32) BS->fighter[1].unk46;
   func_802269B0(0);
   func_802269D8();
-  func_80146AF4(0);
-  func_80146AE4(0);
-  func_80116E80(0x200);
-  func_80116E80(0x400);
-  func_80116E80(0x800);
+  hudGaugeSetAlarmOn(0);
+  hudGaugeSetAlarmMute(0);
+  camera_create(0x200);
+  camera_create(0x400);
+  camera_create(0x800);
   sp2F = func_80226AA4(arg0, arg1, &sp2E);
   func_80226A2C(arg1);
-  if (func_80147598() != 0)
+  if (gameIsBattleMode() != 0)
   {
     max0 = BS->fighter[0].max;
     if (max0 != 0)
     {
       sp2C = (s16) ((s32) ((((f32) BS->fighter[0].cur) / ((f32) max0)) * 8192.0f));
     }
-    func_80146CD4(sp2C, 0);
-    func_80146BE0(sp2C, ((s32 *) arg1)[STR->u13]);
+    hudGaugeSetDial(sp2C, 0);
+    hudGaugeSetColor(sp2C, ((s32 *) arg1)[STR->u13]);
   }
   max1 = BS->fighter[1].max;
   if (max1 != 0)
   {
     sp2C = (s16) ((s32) ((((f32) BS->fighter[1].cur) / ((f32) max1)) * 8192.0f));
   }
-  func_80146CD4(sp2C, 1);
-  func_80146BE0(sp2C, ((s32 *) arg1)[STR->u20]);
+  hudGaugeSetDial(sp2C, 1);
+  hudGaugeSetColor(sp2C, ((s32 *) arg1)[STR->u20]);
   BS->fighter[0].unk48 = BS->fighter[0].unkA;
   BS->fighter[0].unk4A = BS->fighter[0].unk48;
   BS->fighter[1].unk48 = BS->fighter[1].unkA;
@@ -947,55 +931,55 @@ void func_80228484(u8 *arg0, s32 arg1)
   BS->fighter[1].unk4C = BS->fighter[1].unk6;
   if (sp2F != 0)
   {
-    func_80005700(arg0);
-    func_801170DC(0x200);
-    func_801170DC(0x400);
+    gobjDestroy(arg0);
+    camera_delete(0x200);
+    camera_delete(0x400);
     return;
   }
   *((s16 *) (arg0 + 0x3C)) = 0;
-  func_800058DC(arg0, func_802286D0);
+  gobjSetMidProc(arg0, battleGaugeDelay);
 }
 #undef STR
 #undef BS
-#undef D_801BEC60
+#undef gHudGaugeEased
 #undef func_802269B0
 #undef func_802269D8
 #undef func_80226A2C
 #undef func_80226AA4
 #undef func_80228298
-#undef func_80228484_Struct
-#undef func_802286D0
-#undef func_802286D0_Struct
-#define D_801BEC60 D_801BEC60__func_80228484
-#define func_80226A2C func_80226A2C__func_80228484
-#define func_80226AA4 func_80226AA4__func_80228484
-#define func_80228298 func_80228298__func_80228484
-#define func_802286D0 func_802286D0__func_80228484
-#undef D_801BEC60
+#undef battleGaugeInit_Struct
+#undef battleGaugeDelay
+#undef battleGaugeDelay_Struct
+#define gHudGaugeEased gHudGaugeEased__battleGaugeInit
+#define func_80226A2C func_80226A2C__battleGaugeInit
+#define func_80226AA4 func_80226AA4__battleGaugeInit
+#define func_80228298 func_80228298__battleGaugeInit
+#define battleGaugeDelay battleGaugeDelay__battleGaugeInit
+#undef gHudGaugeEased
 #undef func_80226A2C
 #undef func_80226AA4
 #undef func_80228298
-#undef func_802286D0
+#undef battleGaugeDelay
 
-#define func_80228710 func_80228710__func_802286D0
+#define battleGaugeSetSlideTargets battleGaugeSetSlideTargets__battleGaugeDelay
 #define CAT2(a,b) a##b
 #define CAT(a,b) CAT2(a,b)
 
 
-struct func_802286D0_Struct { u8 pad[0x3C]; u16 unk3C; };
-extern u8 func_80228710[];
+struct battleGaugeDelay_Struct { u8 pad[0x3C]; u16 unk3C; };
+extern u8 battleGaugeSetSlideTargets[];
 
-void func_802286D0(struct func_802286D0_Struct *arg0, s32 arg1) {
+void battleGaugeDelay(struct battleGaugeDelay_Struct *arg0, s32 arg1) {
     arg0->unk3C = arg0->unk3C + 1;
     if (arg0->unk3C >= 0x12) {
-        func_800058DC(arg0, func_80228710);
+        gobjSetMidProc(arg0, battleGaugeSetSlideTargets);
     }
 }
-#undef func_80228710
+#undef battleGaugeSetSlideTargets
 
-#define func_8022811C_Glob func_8022811C_Glob__func_80228710
-#define func_802281BC func_802281BC__func_80228710
-#define func_80228884 func_80228884__func_80228710
+#define func_8022811C_Glob func_8022811C_Glob__battleGaugeSetSlideTargets
+#define func_802281BC func_802281BC__battleGaugeSetSlideTargets
+#define battleGaugeSlideIn battleGaugeSlideIn__battleGaugeSetSlideTargets
 struct func_8022811C_Glob {
     u8 pad[0xE];
     u8 unkE;
@@ -1003,36 +987,36 @@ struct func_8022811C_Glob {
 };
 extern s16 D_80240760[];
 void func_802281BC(s32 arg0, u8 arg1);
-struct func_80228884_Obj {
+struct battleGaugeSlideIn_Obj {
     u8 pad[0x2A];
     u16 unk2A;
     u8 pad2C[4];
     void *unk30;
 };
-struct func_80228884_Struct {
+struct battleGaugeSlideIn_Struct {
     u8 pad[0x90];
     u8 unk90;
     u8 pad91[3];
     u16 unk94;
 };
-void func_80228884(struct func_80228884_Struct *arg0, struct func_80228884_Obj **arg1);
+void battleGaugeSlideIn(struct battleGaugeSlideIn_Struct *arg0, struct battleGaugeSlideIn_Obj **arg1);
 
 
-struct func_80228710_StructInner {
+struct battleGaugeSetSlideTargets_StructInner {
     s16 unk0;
     s16 unk2;
     f32 unk4;
 };
 
-struct func_80228710_StructEntry {
+struct battleGaugeSetSlideTargets_StructEntry {
     u8 pad[0x2A];
     u16 unk2A;
     u8 pad2[4];
-    struct func_80228710_StructInner *unk30;
+    struct battleGaugeSetSlideTargets_StructInner *unk30;
 };
 
-void func_80228710(void *arg0, struct func_80228710_StructEntry **arg1) {
-    struct func_80228710_StructEntry *entry;
+void battleGaugeSetSlideTargets(void *arg0, struct battleGaugeSetSlideTargets_StructEntry **arg1) {
+    struct battleGaugeSetSlideTargets_StructEntry *entry;
     s8 i;
 
     for (i = 0; i < (&D_801BEC68)[1].unkE; i++) {
@@ -1052,48 +1036,48 @@ void func_80228710(void *arg0, struct func_80228710_StructEntry **arg1) {
         }
     }
     func_802281BC((s32)arg1, 0);
-    func_800058DC(arg0, (void *)func_80228884);
+    gobjSetMidProc(arg0, (void *)battleGaugeSlideIn);
 }
 #undef func_8022811C_Glob
 #undef func_802281BC
-#undef func_80228884
+#undef battleGaugeSlideIn
 
-#define func_800058DC func_800058DC__func_80228884
-#define func_80228884_Obj func_80228884_Obj__func_80228884
-#define func_80228884_Struct func_80228884_Struct__func_80228884
-#define func_80228ABC func_80228ABC__func_80228884
+#define gobjSetMidProc gobjSetMidProc__battleGaugeSlideIn
+#define battleGaugeSlideIn_Obj battleGaugeSlideIn_Obj__battleGaugeSlideIn
+#define battleGaugeSlideIn_Struct battleGaugeSlideIn_Struct__battleGaugeSlideIn
+#define battleGaugeMain battleGaugeMain__battleGaugeSlideIn
 
-struct func_80228884_Struct {
+struct battleGaugeSlideIn_Struct {
     u8 pad[0x90];
     u8 unk90;
     u8 pad91[3];
     u16 unk94;
 };
-struct func_80228884_Obj {
+struct battleGaugeSlideIn_Obj {
     u8 pad[0x2A];
     u16 unk2A;
     u8 pad2C[4];
     void *unk30;
 };
-struct func_80228884_F {
+struct battleGaugeSlideIn_F {
     s16 s0;
     s16 s2;
     f32 f4;
 };
 extern s8 D_801BCC25;
-extern u8 func_80228ABC[];
-extern void func_800058DC(void *a, void *b);
+extern u8 battleGaugeMain[];
+extern void gobjSetMidProc(void *a, void *b);
 
-void func_80228884(struct func_80228884_Struct *arg0, struct func_80228884_Obj **arg1) {
+void battleGaugeSlideIn(struct battleGaugeSlideIn_Struct *arg0, struct battleGaugeSlideIn_Obj **arg1) {
     s8 i;
     f32 v;
     f32 a;
-    struct func_80228884_F *fp;
+    struct battleGaugeSlideIn_F *fp;
     s16 *sp;
     s16 s;
 
     arg0->unk94 = arg0->unk94 + 1;
-    for (i = 0; i < ((u8 *)&D_801BEC60)[0x27]; i++) {
+    for (i = 0; i < ((u8 *)&gHudGaugeEased)[0x27]; i++) {
         if (arg1[i]->unk2A == 0xC) {
             fp = arg1[i]->unk30;
             a = fp->f4;
@@ -1103,7 +1087,7 @@ void func_80228884(struct func_80228884_Struct *arg0, struct func_80228884_Obj *
                     v /= (v < 0.0f ? -v : v);
                 }
             }
-            fp->f4 = a * 1.0f + (f32)(s16)(s32)v;
+            fp->f4 += (f32)(s16)(s32)v;
         } else if (arg1[i]->unk2A == 0xD) {
             sp = (s16 *)arg1[i]->unk30;
             s = *sp;
@@ -1118,38 +1102,38 @@ void func_80228884(struct func_80228884_Struct *arg0, struct func_80228884_Obj *
     }
     if (arg0->unk94 >= 0x3D) {
         arg0->unk90 = 1;
-        func_800058DC(arg0, func_80228ABC);
+        gobjSetMidProc(arg0, battleGaugeMain);
     }
     D_801BCC25 = 0;
 }
-#undef func_800058DC
-#undef func_80228884_Obj
-#undef func_80228884_Struct
-#undef func_80228ABC
+#undef gobjSetMidProc
+#undef battleGaugeSlideIn_Obj
+#undef battleGaugeSlideIn_Struct
+#undef battleGaugeMain
 
-#define D_801BEC60 D_801BEC60__func_80228ABC
-#define func_80228320 func_80228320__func_80228ABC
+#define gHudGaugeEased gHudGaugeEased__battleGaugeMain
+#define func_80228320 func_80228320__battleGaugeMain
 extern s32 func_80236BA4();
-extern void func_80147148(s32, s32);
+extern void dobjListSetVisible(s32, s32);
 extern void func_80228320(u8 *, u8 *);
-extern u8 D_801BEC60[];
+extern u8 gHudGaugeEased[];
 
-typedef struct func_80228ABC_Struct { u8 pad0[0x24]; s32 u24; u8 pad[0x6C]; u16 u94; u16 u96; } func_80228ABC_Struct;
+typedef struct battleGaugeMain_Struct { u8 pad0[0x24]; s32 u24; u8 pad[0x6C]; u16 u94; u16 u96; } battleGaugeMain_Struct;
 
-void func_80228ABC(func_80228ABC_Struct *arg0, u8 *arg1)
+void battleGaugeMain(battleGaugeMain_Struct *arg0, u8 *arg1)
 {
   u8 i;
   u8 *p;
   s32 off;
   u8 one;
   u8 *new_var;
-  new_var = D_801BEC60;
+  new_var = gHudGaugeEased;
   arg0->u94 = arg0->u94 + 1;
   arg0->u96 = arg0->u96 + 1;
   func_8022811C(arg0, (void *) arg1);
   if (func_80236BA4() == 0)
   {
-    func_80147148(arg0->u24, 0);
+    dobjListSetVisible(arg0->u24, 0);
     func_802269B0(0);
     return;
   }
@@ -1159,7 +1143,7 @@ void func_80228ABC(func_80228ABC_Struct *arg0, u8 *arg1)
     func_80228320(arg1, D_801BC3D8);
     p = new_var + 8;
  i = 0; one = 1; do { off = i << 2; (*((u8 **) ((arg1 + (p[0] << 2)) + off)))[0x22] = one; (*((u8 **) ((arg1 + (p[0xD] << 2)) + off)))[0x22] = func_802269CC(); (*((u8 **) ((arg1 + (p[0x17] << 2)) + off)))[0x22] = func_802269CC();
-      if (func_80147598() != 0)
+      if (gameIsBattleMode() != 0)
       {
         (*((u8 **) ((arg1 + (p[0xA] << 2)) + off)))[0x22] = one;
       }
@@ -1169,7 +1153,7 @@ void func_80228ABC(func_80228ABC_Struct *arg0, u8 *arg1)
     func_802269B0(1);
   }
 }
-#undef D_801BEC60
+#undef gHudGaugeEased
 #undef func_80228320
 
 /* Readonly constants retained after the last ASM donor became C. */

@@ -6,7 +6,7 @@ typedef struct func_801C9234_Struct {
     f32 unk8;
 } func_801C9234_Struct;
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern func_801C9234_Struct D_801CFD10[];
 extern func_801C9234_Struct D_801CFD40[];
 extern u8 func_801C9328[];
@@ -23,5 +23,5 @@ void func_801C9234(void *arg0, s32 arg1) {
     D_801CFD40[((u8 *)arg0)[0x90]].unk0 = -1.0f;
     D_801CFD40[((u8 *)arg0)[0x90]].unk4 = 0.0f;
     D_801CFD40[((u8 *)arg0)[0x90]].unk8 = 1.0f;
-    func_800058DC(arg0, func_801C9328, temp_a2, D_801CFD10);
+    gobjSetMidProc(arg0, func_801C9328, temp_a2, D_801CFD10);
 }

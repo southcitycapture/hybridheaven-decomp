@@ -43,7 +43,7 @@ void func_8024F6C4(func_8024F6C4_Struct *arg0, func_8024F6C4_Sub **arg1) {
         s = (*arg1)->unk2C;
         s->unk12 += 0x74;
         if (func_80010550((void **)arg1, sp54, (void **)arg0) != 0) {
-            func_800058DC(arg0, func_8024F818);
+            gobjSetMidProc(arg0, func_8024F818);
         }
     }
 }

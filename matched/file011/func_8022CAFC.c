@@ -5,7 +5,7 @@ struct func_80232278_Struct {
     u8 pad1[0x48 - 0x10];
     u16 unk48;
 };
-extern struct func_80232278_Struct D_8017DC40;
+extern struct func_80232278_Struct gPlayerParams;
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -196,7 +196,7 @@ typedef struct func_8022CAFC_StructGS {
     func_8022CAFC_StructArg *unkDC;
 } func_8022CAFC_StructGS;
 
-#define DCX ((func_8022CAFC_StructDC *)&D_8017DC40)
+#define DCX ((func_8022CAFC_StructDC *)&gPlayerParams)
 #define GX ((func_8022CAFC_StructGS *)D_801BBBF0)
 
 extern func_8022CAFC_StructTbl D_8023C940[];

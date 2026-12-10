@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801BBCCC;
-struct func_8021F9C8_Struct {
+struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
     u8 pad1[0x30 - 0x4];
@@ -11,16 +11,16 @@ struct func_8021F9C8_Struct {
     u8 pad3[0x392 - 0x329];
     u8 unk392;
 };
-extern struct func_8021F9C8_Struct D_801BC03C;
-extern struct func_8021F9C8_Struct D_801BC3D8;
+extern struct battleFighterQuickStep_Struct D_801BC03C;
+extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern u8 D_8022560C(void *);
 extern s32 func_80010550(s32, s32);
-struct func_8021E52C_Struct {
+struct battleFighterTurnToOpponent_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_80011140(s32, s32, struct func_8021E52C_Struct, s32);
+extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
 extern void func_800112B0();
 extern void func_8013A28C();
 typedef struct {
@@ -30,31 +30,31 @@ typedef struct {
     u8 unk74;
     u8 pad75[0x9C - 0x75];
     u8 unk9C;
-} func_8021E59C_Struct3C;
+} battleFighterControl_Struct3C;
 typedef struct {
     u8 pad0[0x2];
     u16 unk2;
     u16 unk4;
     s16 unk6;
     s16 unk8;
-} func_8021E59C_Struct68;
+} battleFighterControl_Struct68;
 typedef struct {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad38[0x5C - 0x38];
-    func_8021E59C_Struct3C *unk5C;
+    battleFighterControl_Struct3C *unk5C;
     u8 pad60[0x68 - 0x60];
-    func_8021E59C_Struct68 *unk68;
-} func_8021E59C_Actor;
-struct func_8021FB0C_Struct2C {
+    battleFighterControl_Struct68 *unk68;
+} battleFighterControl_Actor;
+struct battleFighterStartStanceSwitch_Struct2C {
     u8 pad0[0x12];
     s16 unk12;
 };
-struct func_8021FB0C_Struct0 {
+struct battleFighterStartStanceSwitch_Struct0 {
     u8 pad0[0x2C];
-    struct func_8021FB0C_Struct2C *unk2C;
+    struct battleFighterStartStanceSwitch_Struct2C *unk2C;
 };
-void func_8021FB0C(func_8021E59C_Actor *arg0, struct func_8021FB0C_Struct0 **arg1);
+void battleFighterStartStanceSwitch(battleFighterControl_Actor *arg0, struct battleFighterStartStanceSwitch_Struct0 **arg1);
 extern void func_802237B0(s32, s32);
 extern s32 func_80224AC4(s32, s32);
 extern s32 func_80224BEC(void *, void *);
@@ -92,7 +92,7 @@ void func_8021ECD4(void *arg0, s32 arg1) {
     s32 data;
     struct func_8021ECD4_StructAngle *xform;
     struct func_8021ECD4_StructState *state;
-    struct func_8021E52C_Struct value;
+    struct battleFighterTurnToOpponent_Struct value;
     u8 action;
     s16 angle;
 
@@ -164,7 +164,7 @@ extern void func_800112B0();
             func_8013A28C(arg1, value);
             func_80010550(arg1, data);
             *(u8 *)((u8 *)state + 0x32) &= ~0xE0;
-            if (*(u16 *)(flags + 4) & 0x4000) func_8021FB0C((func_8021E59C_Actor *)arg0, (struct func_8021FB0C_Struct0 **)arg1);
+            if (*(u16 *)(flags + 4) & 0x4000) battleFighterStartStanceSwitch((battleFighterControl_Actor *)arg0, (struct battleFighterStartStanceSwitch_Struct0 **)arg1);
         }
         break;
     case 2:
@@ -176,7 +176,7 @@ extern void func_800112B0();
             func_80010550(arg1, data);
             *(u8 *)((u8 *)state + 0x32) &= ~0xE0;
         }
-        if (*(u16 *)(flags + 4) & 0x4000) func_8021FB0C((func_8021E59C_Actor *)arg0, (struct func_8021FB0C_Struct0 **)arg1);
+        if (*(u16 *)(flags + 4) & 0x4000) battleFighterStartStanceSwitch((battleFighterControl_Actor *)arg0, (struct battleFighterStartStanceSwitch_Struct0 **)arg1);
         break;
     case 0:
         func_802237B0((s32)arg0, 0);
@@ -184,7 +184,7 @@ extern void func_800112B0();
         func_800111E0(arg1, (void *)(data + 0x22));
         *(u8 *)((u8 *)state + 0x32) &= ~0xE0;
         if (*(u16 *)(flags + 4) & 0x4000) {
-            func_8021FB0C((func_8021E59C_Actor *)arg0, (struct func_8021FB0C_Struct0 **)arg1);
+            battleFighterStartStanceSwitch((battleFighterControl_Actor *)arg0, (struct battleFighterStartStanceSwitch_Struct0 **)arg1);
         } else if (func_80224B64((s32)arg0)) {
             func_80224BEC((s32)arg0, arg1);
         } else if (value.unk0 != *(s32 *)(data + 0x1C)) {

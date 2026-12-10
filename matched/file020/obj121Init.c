@@ -1,7 +1,7 @@
 #include "context.h"
-extern void func_800058DC(void *, void *);
-void func_802432C0(void *arg0, void *arg1);
-void func_802435AC(s32 arg0, s32 arg1);
+extern void gobjSetMidProc(void *, void *);
+void obj121WaitPlayer(void *arg0, void *arg1);
+void obj121Idle(s32 arg0, s32 arg1);
 extern s32 func_80133A24();
 
 struct obj121Init_Struct {
@@ -12,8 +12,8 @@ struct obj121Init_Struct {
 void obj121Init(struct obj121Init_Struct *arg0, s32 arg1) {
     arg0->unk3C = 0;
     if (func_80133A24(0x16F) == 0) {
-        func_800058DC(arg0, &func_802432C0);
+        gobjSetMidProc(arg0, &obj121WaitPlayer);
         return;
     }
-    func_800058DC(arg0, &func_802435AC);
+    gobjSetMidProc(arg0, &obj121Idle);
 }

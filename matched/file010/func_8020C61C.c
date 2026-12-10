@@ -12,7 +12,7 @@ struct func_8020C39C_StructPlayer {
 extern struct func_8020C39C_StructPlayer *D_801BBCD0;
 extern s16 D_80217CAC;
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_8012C6B4();
+extern s32 randInt();
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 struct func_80206598_Inner {
     u8 pad0[0x18];
@@ -67,13 +67,13 @@ s32 func_8020C61C(struct func_8020C61C_StructActor *arg0, struct func_80206598_O
                 (u16)((u16)(D_801BBCD0->inner->angle + 0x1000) & 0x1FFF), 3.0f, 0.4f, 0xF);
         }
         if (arg0->unk92-- == 0) {
-            random.x = func_8012C6B4(0x190);
-            random.z = func_8012C6B4(0x190);
+            random.x = randInt(0x190);
+            random.z = randInt(0x190);
             func_80129FB8((f32)(((f64)(random.x - 0xC8) / 100.0) + arg0->unk94),
                 arg0->unk98 + 5.0f,
                 (f32)(((f64)(random.z - 0xC8) / 100.0) + arg0->unk9C),
                 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0, 0xA0, -6, 0.07f, 0x12, 0);
-            arg0->unk92 = func_8012C6B4(0x3C) + 0x1E;
+            arg0->unk92 = randInt(0x3C) + 0x1E;
         }
         break;
     case 4:

@@ -44,11 +44,11 @@ typedef struct func_80244218_StructActor {
 
 extern func_80244218_StructConfig D_80164F40;
 extern u8 D_802503C8[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(func_80244218_StructActor *, s32, s32, s32);
 extern void func_8012D8C8(func_80244218_StructActor *, s32, u32, f32, u16, s32);
-extern void func_800058DC(func_80244218_StructActor *, void (*)(struct func_80244444_Struct *, struct func_80244444_Outer **));
+extern void gobjSetMidProc(func_80244218_StructActor *, void (*)(struct func_80244444_Struct *, struct func_80244444_Outer **));
 
 void func_80244218(func_80244218_StructActor *arg0, void *arg1) {
     func_80244218_StructConfig config;
@@ -61,11 +61,11 @@ void func_80244218(func_80244218_StructActor *arg0, void *arg1) {
     config.unk4 = 0x80000300;
     i = 0;
     do {
-        func_80005E44(arg0, &config);
+        dobjCreate(arg0, &config);
         i++;
     } while (i <= 0);
-    func_80006214(arg0);
-    for (i = 0, cur = items; i <= 0; i = (s32)((i | 0U) + 1), cur = (func_80244218_StructOuter **)((u8 *)cur + 4)) {
+    gobjCollectDobjs(arg0);
+    for (i = 0, cur = items; i <= 0; i = (s32)((i | 0U) + 1), cur++) {
         func_8012C89C(arg0, i, 0x4B2, 0);
         func_8012D8C8(arg0, 0x4B2, 1U, 1.0f, (u8)1, i);
         (*cur)->unk30->unk24 = 0x60300;
@@ -85,5 +85,5 @@ void func_80244218(func_80244218_StructActor *arg0, void *arg1) {
     items[0]->unk30->unk8 = arg0->unk94 + 17.0f;
     items[0]->unk30->unkC = arg0->unk98;
     arg0->unk3C = 0;
-    func_800058DC(arg0, func_80244444);
+    gobjSetMidProc(arg0, func_80244444);
 }

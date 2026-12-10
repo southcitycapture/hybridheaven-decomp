@@ -3,7 +3,7 @@ extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801BCC21;
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern s32 func_802242D0(s32);
 
 typedef struct cpuVsP1Move_StructInfo {
@@ -34,7 +34,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s16 func_80228C20(Actor *);
+extern s16 battleAngleToOpponent(Actor *);
 extern s32 func_80228D90();
 extern void func_80228FD0(Actor *, Control *, s32);
 extern void func_802290C8(Actor *, Control *, s32, f32);
@@ -128,8 +128,8 @@ void cpuVsP1Move(Actor *arg0, s32 arg1) {
         if ((f64)a1->unk2 <= (f64)a1->unk0 * 0.3 && arg0->unkC->unkA0 != 0) {
             if (a1->unk2D8 == 11 && a1->unk6 >= 31) {
                 if (DIST > 30.0f) goto attack;
-                sp28 = func_8001EB64((s16)((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF));
-                cosine = func_8001EAD0((s16)((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF));
+                sp28 = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF));
+                cosine = func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF));
                 pos = sp3C->unk2C;
                 if (func_8010843C(pos->unk4, pos->unk8, pos->unkC, sp28 * 20.0f + pos->unk4, pos->unk8, cosine * 20.0f + pos->unkC)) {
 attack:
@@ -137,23 +137,23 @@ attack:
                 }
             }
             arg0->unk9A = 0;
-            arg0->unk96 = func_80228C20(arg0) + 0x1000;
+            arg0->unk96 = battleAngleToOpponent(arg0) + 0x1000;
             sp46 = (s16)((s16)(arg0->unk96 + sp44) & 0x1FFF);
             goto movement;
         }
-        sp28 = func_8001EB64((s16)(func_80228C20(arg0) & 0x1FFF));
-        cosine = func_8001EAD0((s16)(func_80228C20(arg0) & 0x1FFF));
+        sp28 = func_8001EB64((s16)(battleAngleToOpponent(arg0) & 0x1FFF));
+        cosine = func_8001EAD0((s16)(battleAngleToOpponent(arg0) & 0x1FFF));
         pos = sp3C->unk2C;
         if (func_8010843C(pos->unk4, pos->unk8, pos->unkC, sp28 * 20.0f + pos->unk4, pos->unk8, cosine * 20.0f + pos->unkC) == 0) {
-            sp2E = func_80228C20(arg0);
+            sp2E = battleAngleToOpponent(arg0);
             arg0->unk96 = (s32)(func_8001EAD0((s16)((arg0->unk9C & 0xFF) << 7)) * 1024.0f + (f32)sp2E);
         } else {
-            sp28 = func_8001EB64((s16)((s16)(func_80228C20(arg0) + 0x800) & 0x1FFF));
-            cosine = func_8001EAD0((s16)((s16)(func_80228C20(arg0) + 0x800) & 0x1FFF));
+            sp28 = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF));
+            cosine = func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF));
             pos = sp3C->unk2C;
             if (func_8010843C(pos->unk4, pos->unk8, pos->unkC, sp28 * 60.0f + pos->unk4, pos->unk8, cosine * 60.0f + pos->unkC) == 0)
-                arg0->unk96 = func_80228C20(arg0) + 0x800;
-            else arg0->unk96 = func_80228C20(arg0) - 0x800;
+                arg0->unk96 = battleAngleToOpponent(arg0) + 0x800;
+            else arg0->unk96 = battleAngleToOpponent(arg0) - 0x800;
         }
         sp46 = (s16)((s16)(arg0->unk96 + sp44) & 0x1FFF);
 movement:
@@ -170,7 +170,7 @@ movement:
                 return;
             }
             if (!(a1->unk38 >> 31) && a1->unk6 >= 200 && (f64)a1->unk8 * 0.3 <= (f64)a1->unkA) {
-                if (func_8012C6B4(10) < 3) { sp40->unk2 = 0x10; return; }
+                if (randInt(10) < 3) { sp40->unk2 = 0x10; return; }
             }
             sp40->unk6 = (s32)(-func_8001EB64(sp46) * 80.0f);
             sp40->unk8 = (s32)(func_8001EAD0(sp46) * 80.0f);

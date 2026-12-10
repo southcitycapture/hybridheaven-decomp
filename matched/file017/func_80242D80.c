@@ -1,7 +1,7 @@
 #include "context.h"
 struct func_80242EEC_Struct;
 extern void func_80243CC0(void *, s32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80242EEC(struct func_80242EEC_Struct *, s32);
 struct func_80242D80_SA { u8 pad[0x30]; struct func_80242D80_SB *p30; };
 struct func_80242D80_SB { u8 pad[8]; f32 f8; };
@@ -22,7 +22,7 @@ void func_80242D80(struct func_80242D80_SC *arg0, struct func_80242D80_SA **arg1
     if (v >= -360.0f) {
         arg1[0]->p30->f8 = -360.0f;
         arg0->s3C = 0;
-        func_800058DC(arg0, func_80242EEC);
+        gobjSetMidProc(arg0, func_80242EEC);
         v = arg1[0]->p30->f8;
     }
     ((struct func_80242D80_SD *)D_801BBCD0)->p2C->f8 = v;

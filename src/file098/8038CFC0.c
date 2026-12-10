@@ -1,33 +1,33 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuAlienBoss2MoveInit();
 extern void cpuAlienBoss2AttackThinkInit();
-u32 D_8038DC70[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuAlienBoss2MoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuAlienBoss2AttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DC70[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuAlienBoss2MoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuAlienBoss2AttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 extern s32 D_801BBCCC;
 extern void func_80229500();
 extern s32 func_8022AB58();
-extern s32 func_8022B640();
+extern s32 battleRand();
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 extern void D_8038DA0C();
 extern void func_802294BC();
-extern void func_80229CE0();
+extern void battleCpuPickTechnique();
 extern void func_8022B3E0();
 extern void cpuAlienBoss2Move();
 extern void cpuAlienBoss2AttackThink();
 
 
-extern void func_800058DC(void *a, void *b);
+extern void gobjSetMidProc(void *a, void *b);
 
 void cpuAlienBoss2MoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &cpuAlienBoss2Move);
+    gobjSetMidProc(arg0, &cpuAlienBoss2Move);
 }
 
 #define B_801BBBF0 B_801BBBF0__cpuAlienBoss2Move
@@ -39,7 +39,7 @@ void cpuAlienBoss2MoveInit(s32 arg0, s32 arg1) {
 #define func_8001EB64 func_8001EB64__cpuAlienBoss2Move
 #define func_8001EF38 func_8001EF38__cpuAlienBoss2Move
 #define func_8022559C func_8022559C__cpuAlienBoss2Move
-#define func_80228C20 func_80228C20__cpuAlienBoss2Move
+#define battleAngleToOpponent battleAngleToOpponent__cpuAlienBoss2Move
 #define func_80228D90 func_80228D90__cpuAlienBoss2Move
 #define func_80228E5C func_80228E5C__cpuAlienBoss2Move
 #define func_80228FD0 func_80228FD0__cpuAlienBoss2Move
@@ -132,7 +132,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern u8 func_8022559C(s32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228E5C();
 extern void func_80228FD0();
@@ -156,7 +156,7 @@ extern void func_802292D0();
 #undef func_8001EB64
 #undef func_8001EF38
 #undef func_8022559C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228E5C
 #undef func_80228FD0
@@ -171,7 +171,7 @@ extern void func_802292D0();
 #define func_8001EB64 func_8001EB64__cpuAlienBoss2Move_6f41e9b6
 #define func_8001EF38 func_8001EF38__cpuAlienBoss2Move_6f41e9b6
 #define func_8022559C func_8022559C__cpuAlienBoss2Move_6f41e9b6
-#define func_80228C20 func_80228C20__cpuAlienBoss2Move_6f41e9b6
+#define battleAngleToOpponent battleAngleToOpponent__cpuAlienBoss2Move_6f41e9b6
 #define func_80228D90 func_80228D90__cpuAlienBoss2Move_6f41e9b6
 #define func_80228E5C func_80228E5C__cpuAlienBoss2Move_6f41e9b6
 #define func_80228FD0 func_80228FD0__cpuAlienBoss2Move_6f41e9b6
@@ -270,7 +270,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern u8 func_8022559C(s32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228E5C();
 extern void func_80228FD0();
@@ -320,7 +320,7 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
     }
     if (GG->unk1031 >= 7 && GG->unk1031 != 0xF) {
         arg0->unk98 = 0;
-        arg0->unk92 = arg0->unk95 = *((u8 *)arg0 + 0x99);
+        arg0->unk92 = arg0->unk95 = arg0->unk98;
     }
     if (GG->unk1031 != 5) {
         return;
@@ -416,7 +416,7 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
                 arg0->unk91 = 0;
                 if (s1->unk6 == s1->unk4 && TOP(s1) == 0) {
                     s1->unk2D8 = 0xA;
-                    s1->unk2D9 = func_8022B640(2);
+                    s1->unk2D9 = battleRand(2);
                 }
                 return;
             }
@@ -427,8 +427,8 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
             arg0->unk90++;
             s1->unk328 = 3;
             s1->unk329 = 0;
-            sp20 = func_8001EB64(func_80228C20(arg0) + 0x800) * 80.0f / 20.0;
-            s1->unk32A = (s16)(func_8001EF38(sp20, func_8001EAD0(func_80228C20(arg0) + 0x800) * 80.0f / 20.0) - sp34) & 0x1FFF;
+            sp20 = func_8001EB64(battleAngleToOpponent(arg0) + 0x800) * 80.0f / 20.0;
+            s1->unk32A = (s16)(func_8001EF38(sp20, func_8001EAD0(battleAngleToOpponent(arg0) + 0x800) * 80.0f / 20.0) - sp34) & 0x1FFF;
             if (TOP(s1) != 0 && s1->b28) {
                 arg0->unk92 = 4;
             }
@@ -448,14 +448,14 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
         arg0->unk98 = 0x14;
     }
     if (arg0->unk98-- > 0) {
-        s1 = (cpuAlienBoss2Move_StructS *)(s32)(s16)func_80228C20(arg0);
+        s1 = (cpuAlienBoss2Move_StructS *)(s32)(s16)battleAngleToOpponent(arg0);
         sp36 = func_8001EAD0(arg0->unk9C * 0x10) * 1024.0f + (f32)(s32)s1 + (f32)sp34;
         sp36 &= 0x1FFF;
         *(s16 *)(sp30 + 2) = 0x2000;
         *(s16 *)(sp30 + 6) = (s32)(-func_8001EB64(sp36) * 40.0f);
         *(s16 *)(sp30 + 8) = (s32)(func_8001EAD0(sp36) * 40.0f);
     } else {
-        sp36 = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+        sp36 = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
         if (sp27 >= 0x15 || GG->unkB90 > 20.0f) {
             *(s16 *)(sp30 + 6) = (s32)(-func_8001EB64(sp36) * 80.0f);
             *(s16 *)(sp30 + 8) = (s32)(func_8001EAD0(sp36) * 80.0f);
@@ -482,7 +482,7 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
 #undef func_8001EB64
 #undef func_8001EF38
 #undef func_8022559C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228E5C
 #undef func_80228FD0
@@ -507,7 +507,7 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
 #define func_8001EB64 func_8001EB64__cpuAlienBoss2Move
 #define func_8001EF38 func_8001EF38__cpuAlienBoss2Move
 #define func_8022559C func_8022559C__cpuAlienBoss2Move
-#define func_80228C20 func_80228C20__cpuAlienBoss2Move
+#define battleAngleToOpponent battleAngleToOpponent__cpuAlienBoss2Move
 #define func_80228D90 func_80228D90__cpuAlienBoss2Move
 #define func_80228E5C func_80228E5C__cpuAlienBoss2Move
 #define func_80228FD0 func_80228FD0__cpuAlienBoss2Move
@@ -528,7 +528,7 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
 #undef func_8001EB64
 #undef func_8001EF38
 #undef func_8022559C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228E5C
 #undef func_80228FD0
@@ -565,7 +565,7 @@ s32 cpuAlienBoss2ChooseAttack(cpuAlienBoss2ChooseAttack_StructA *arg0, cpuAlienB
     if (arg1->flag != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = arg0->unk9A | 2;
-        func_80229CE0(arg0, arg1, (u8)func_8022B640(2));
+        battleCpuPickTechnique(arg0, arg1, (u8)battleRand(2));
     } else if ((arg1->unk2 < (arg1->unk0 / 5)) && (arg0->unkA0 != 0)) {
         arg1->unk2D8 = 0xB;
         arg1->unk2D9 = 3;
@@ -576,13 +576,13 @@ s32 cpuAlienBoss2ChooseAttack(cpuAlienBoss2ChooseAttack_StructA *arg0, cpuAlienB
         arg0->unk9A = 8;
     } else if ((f64)*(f32 *)(&D_801BC3D8 + 0x3A8) > 20.0) {
         arg1->unk2D8 = 0x13;
-        arg1->unk2D9 = func_8022B640(5);
-    } else if (func_8022B640(2) == 0) {
+        arg1->unk2D9 = battleRand(5);
+    } else if (battleRand(2) == 0) {
         arg1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else {
         arg1->unk2D8 = 1;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     }
     arg0->unkA1 = arg1->unk2D8;
     arg0->unkA2 = arg1->unk2D9;
@@ -614,7 +614,7 @@ void cpuAlienBoss2AttackThinkInit(cpuAlienBoss2AttackThinkInit_Struct *arg0, voi
     func_80229500(arg0, var_a1, var_a2);
     arg0->unkA0 = 99;
     cpuAlienBoss2ChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuAlienBoss2AttackThink);
+    gobjSetMidProc(arg0, cpuAlienBoss2AttackThink);
 }
 
 
@@ -705,7 +705,7 @@ void cpuAlienBoss2AttackThink(cpuAlienBoss2AttackThink_StructO *arg0, void *arg1
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkAC = D_8038DA0C;
         arg0->unkB0 = D_8038DA0C;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (a1->flag && !(arg0->unk9A & 2)) {

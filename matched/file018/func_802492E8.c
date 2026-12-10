@@ -82,7 +82,7 @@ typedef struct func_802492E8_StructA0 {
     s16 unk90;
     s16 unk92;
 } func_802492E8_StructA0;
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern f32 D_8025C5E0;
 extern void D_800062F8(void *, s32);
 
@@ -98,13 +98,13 @@ void func_802492E8(func_802492E8_StructA0 *arg0, func_802492E8_StructA1 *arg1) {
     i = 0;
     for (i = 0; i != 0xB; ) {
         if (func_80005F6C(arg0, D_80164F40) == 0) {
-            func_80005700(arg0);
+            gobjDestroy(arg0);
             D_8025C728[arg0->unk90].unk0 = 0;
             return;
         }
         i++;
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 1, 3, 2);
     func_8012CF8C(arg0, (s32)arg1->unk4->unk30 + 0x40, 0x3D0, 0);
     arg1->unk4->unk30->unk24 = 0x100;
@@ -127,5 +127,5 @@ void func_802492E8(func_802492E8_StructA0 *arg0, func_802492E8_StructA1 *arg1) {
     arg1->unk4->unk30->unk12 = e->unk10;
     func_80248D10((void *)arg0);
     arg0->unk92 = 8;
-    func_800058DC(arg0, func_8024951C);
+    gobjSetMidProc(arg0, func_8024951C);
 }

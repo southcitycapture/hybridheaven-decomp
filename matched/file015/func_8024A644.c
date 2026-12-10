@@ -43,6 +43,6 @@ void func_8024A644(s32 arg0, s32 arg1) {
         GG->unk1F8 = (D_802592F0__load_func_8024A644);
         GG->unk1FC = (D_802592F4__load_func_8024A644);
         func_8011AAF4(D_802591F0, 0x143, (void *)arg0, 0, 1, 0.0f, GG->unk1E8, GG->unk1EC, GG->unk1F0, 0.0f, GG->unk1F4, GG->unk1F8, GG->unk1FC, 0.0f, 35.0f, -1, -1);
-        func_800058DC((void *)arg0, (void *)func_8024A780);
+        gobjSetMidProc((void *)arg0, (void *)func_8024A780);
     }
 }

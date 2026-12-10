@@ -2,8 +2,8 @@
 extern s32 D_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 D_80248800;
 extern s32 D_80248804;
-extern void func_800058DC(void *, void (*)(void));
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, void (*)(void));
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8015115C(void *, void *);
 extern s32 func_8015122C(void *, void *, u16);
@@ -25,7 +25,7 @@ void func_80242158(void *arg0, s32 arg1) {
         func_8011AAF4(D_8024785C, 0x423, arg0, 0, 1, 0.0f, -9.1f, 12.2f, 7.2f, 0.0f, 0.4f, 16.0f, 12.2f, 0.0f, 35.0f, -1, -1);
         func_801512CC(D_80248804, 1.0f, 0.0f, 12.0f);
         func_8015115C(D_80248804, D_8024693C);
-        func_80020718(0x215);
-        func_800058DC(arg0, (void (*)(void))func_8024231C);
+        sndPlay(0x215);
+        gobjSetMidProc(arg0, (void (*)(void))func_8024231C);
     }
 }

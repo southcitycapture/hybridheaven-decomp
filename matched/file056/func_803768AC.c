@@ -26,7 +26,7 @@ extern u8 D_80388940[];
 extern u8 D_80389EE1;
 extern u8 func_80376ADC[];
 extern void func_803769FC();
-extern void *func_80005670(s32, void *);
+extern void *gobjCreateChild(s32, void *);
 
 void func_803768AC(struct func_803768AC_Struct *arg0, s32 arg1) {
     u8 *sp2C;
@@ -39,19 +39,19 @@ void func_803768AC(struct func_803768AC_Struct *arg0, s32 arg1) {
         if ((arg0->unk92 == 0x5A) && ((arg0->unk38->unk10 >> 0x18) != 2)) {
             v = arg0->unk24->unk2C;
             func_80379498(0x27, ((s32 *)v)[1], (f32)((f64)v[2] + 14.0), ((s32 *)v)[3], 225.0f, 80.0f);
-            func_80005670((s32)arg0, D_80388940);
+            gobjCreateChild((s32)arg0, D_80388940);
         }
         if (arg0->unk92--) {
         } else {
             if ((arg0->unk38->unk10 >> 0x18) == 2) {
                 func_801FA2E0();
-                func_800058DC(arg0, func_80376ADC);
+                gobjSetMidProc(arg0, func_80376ADC);
                 return;
             }
             if (D_80389EE1 != 0) {
                 func_80375F98(arg0, 0);
             }
-            func_800058DC(arg0, (void *)func_803769FC);
+            gobjSetMidProc(arg0, (void *)func_803769FC);
         }
     }
 }

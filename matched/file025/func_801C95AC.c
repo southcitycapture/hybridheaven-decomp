@@ -31,7 +31,7 @@ void func_801C95AC(s32 arg0, func_801C95AC_Struct *arg1)
   f32 k;
   f32 k2;
   func_801C95AC_Obj **new_var2;
-  func_80006214(arg0);
+  gobjCollectDobjs(arg0);
   if (D_801DA648 != 0)
   {
     arg1->o[0]->unk22 = 1;
@@ -76,6 +76,6 @@ void func_801C95AC(s32 arg0, func_801C95AC_Struct *arg1)
   new_var2[2]->unk30->unk20 = d[0x50 / 4];
   if (D_801DA644 == 0)
   {
-    func_80005700(arg0);
+    gobjDestroy(arg0);
   }
 }

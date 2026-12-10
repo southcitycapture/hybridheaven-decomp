@@ -2,7 +2,7 @@
 
 extern void func_8001F74C();
 extern void func_8001F75C();
-extern void func_80005700();
+extern void gobjDestroy();
 extern u16 D_801BCAE0;
 extern f64 D_801E4008;
 
@@ -58,6 +58,6 @@ void func_801E0040(func_801E0040_StructA *arg0, func_801E0040_StructC **arg1) {
     if (v >= 0x100) v = 0xFF;
     (*arg1)->p->b4B = v;
     if ((arg0->flags & 0x20) || v == 0) {
-        func_80005700(arg0, arg1);
+        gobjDestroy(arg0, arg1);
     }
 }

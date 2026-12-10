@@ -23,9 +23,9 @@ struct obj084Init_StructG {
     u8 unkF32, unkF33, unkF34, unkF35;
 };
 #define G (*(struct obj084Init_StructG *)&D_801BBBF0)
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80126CC0(void *, void *);
@@ -74,8 +74,8 @@ void obj084Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp38 = *(struct obj084Init_Sq *)D_80164F40;
         sp38.b = 0x80000900;
-        func_80005E44(arg0, &sp38);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp38);
+        gobjCollectDobjs(arg0);
         arg0->unk9C = 0x2AA;
         arg0->unk90 = 202.0f;
         arg0->unk94 = 0.0f;
@@ -116,9 +116,9 @@ void obj084Init(struct obj084Init_StructO *arg0, struct obj084Init_StructP *arg1
         arg0->unkA8 = 355.0f;
         *(void **)&D_8025DDB0 = func_80241790(265.0f, 0.0f, 458.0f, 0x2AA, 0x118, 0x128, 0x114, 0x2A);
         if (func_80133A24(0x118) == 0) {
-            func_800058DC(arg0, func_80245DCC);
+            gobjSetMidProc(arg0, func_80245DCC);
             return;
         }
-        func_800058DC(arg0, func_80246284);
+        gobjSetMidProc(arg0, func_80246284);
     }
 }

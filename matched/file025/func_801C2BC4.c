@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 D_801DA250[];
-extern void func_80005700();
+extern void gobjDestroy();
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 typedef struct func_801C2980_Struct {
     u8 pad[0x90];
@@ -29,6 +29,6 @@ void func_801C2BC4(func_801C2980_Struct *arg0, struct func_801C2E9C_Struct **arg
     func_8012CF8C(arg0, (*arg1)->unk30 + 0x40, 0xA8, D_801DA250[index]);
     arg0->unk9C++;
     if (arg0->unkA0 < arg0->unk9C) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

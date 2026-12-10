@@ -22,7 +22,7 @@ typedef struct func_80011678_Rec {
     f32 v[7];
 } func_80011678_Rec;
 
-extern f32 *func_8000522C(u16, s32);
+extern f32 *resSegToAddr(u16, s32);
 
 s32 func_80011678(func_80011678_StructObj *arg0, func_80011678_StructArg *arg1) {
     f32 *data;
@@ -30,7 +30,7 @@ s32 func_80011678(func_80011678_StructObj *arg0, func_80011678_StructArg *arg1) 
     s32 index, count;
     f32 *base, *next, *entry;
 
-    data = func_8000522C(arg1->unk2, arg1->unk4);
+    data = resSegToAddr(arg1->unk2, arg1->unk4);
     if (data != arg0->unk2C->unk58) {
         arg0->unk2C->unk54 = 0.0f;
         arg0->unk2C->unk58 = data;

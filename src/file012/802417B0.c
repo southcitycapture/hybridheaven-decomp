@@ -1,13 +1,13 @@
 #include "common.h"
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500(u8 *);
 extern void cpuVsP1Move();
 
 void cpuVsP1MoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &cpuVsP1Move);
+    gobjSetMidProc(arg0, &cpuVsP1Move);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuVsP1Move
@@ -19,9 +19,9 @@ void cpuVsP1MoveInit(s32 arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuVsP1Move
 #define func_8001EB64 func_8001EB64__cpuVsP1Move
 #define func_8010843C func_8010843C__cpuVsP1Move
-#define func_8012C6B4 func_8012C6B4__cpuVsP1Move
+#define randInt randInt__cpuVsP1Move
 #define func_802242D0 func_802242D0__cpuVsP1Move
-#define func_80228C20 func_80228C20__cpuVsP1Move
+#define battleAngleToOpponent battleAngleToOpponent__cpuVsP1Move
 #define func_80228D90 func_80228D90__cpuVsP1Move
 #define func_80228FD0 func_80228FD0__cpuVsP1Move
 #define func_802290C8 func_802290C8__cpuVsP1Move
@@ -32,7 +32,7 @@ extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801BCC21;
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern s32 func_802242D0(s32);
 
 
@@ -64,7 +64,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s16 func_80228C20(Actor *);
+extern s16 battleAngleToOpponent(Actor *);
 extern s32 func_80228D90(void *);
 extern void func_80228FD0(Actor *, Control *, s32);
 extern void func_802290C8(Actor *, Control *, s32, f32);
@@ -83,9 +83,9 @@ extern void func_80242D80();
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_8012C6B4
+#undef randInt
 #undef func_802242D0
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802290C8
@@ -106,9 +106,9 @@ extern void func_80242D80();
 #define func_8001EAD0 func_8001EAD0__cpuVsP1Move_bb73ebbd
 #define func_8001EB64 func_8001EB64__cpuVsP1Move_bb73ebbd
 #define func_8010843C func_8010843C__cpuVsP1Move_bb73ebbd
-#define func_8012C6B4 func_8012C6B4__cpuVsP1Move_bb73ebbd
+#define randInt randInt__cpuVsP1Move_bb73ebbd
 #define func_802242D0 func_802242D0__cpuVsP1Move_bb73ebbd
-#define func_80228C20 func_80228C20__cpuVsP1Move_bb73ebbd
+#define battleAngleToOpponent battleAngleToOpponent__cpuVsP1Move_bb73ebbd
 #define func_80228D90 func_80228D90__cpuVsP1Move_bb73ebbd
 #define func_80228FD0 func_80228FD0__cpuVsP1Move_bb73ebbd
 #define func_802290C8 func_802290C8__cpuVsP1Move_bb73ebbd
@@ -124,7 +124,7 @@ extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_801BCC21;
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern s32 func_802242D0(s32);
 
 typedef struct cpuVsP1Move_StructInfo {
@@ -155,7 +155,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s16 func_80228C20(Actor *);
+extern s16 battleAngleToOpponent(Actor *);
 extern s32 func_80228D90();
 extern void func_80228FD0(Actor *, Control *, s32);
 extern void func_802290C8(Actor *, Control *, s32, f32);
@@ -249,8 +249,8 @@ void cpuVsP1Move(Actor *arg0, s32 arg1) {
         if ((f64)a1->unk2 <= (f64)a1->unk0 * 0.3 && arg0->unkC->unkA0 != 0) {
             if (a1->unk2D8 == 11 && a1->unk6 >= 31) {
                 if (DIST > 30.0f) goto attack;
-                sp28 = func_8001EB64((s16)((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF));
-                cosine = func_8001EAD0((s16)((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF));
+                sp28 = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF));
+                cosine = func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF));
                 pos = sp3C->unk2C;
                 if (func_8010843C(pos->unk4, pos->unk8, pos->unkC, sp28 * 20.0f + pos->unk4, pos->unk8, cosine * 20.0f + pos->unkC)) {
 attack:
@@ -258,23 +258,23 @@ attack:
                 }
             }
             arg0->unk9A = 0;
-            arg0->unk96 = func_80228C20(arg0) + 0x1000;
+            arg0->unk96 = battleAngleToOpponent(arg0) + 0x1000;
             sp46 = (s16)((s16)(arg0->unk96 + sp44) & 0x1FFF);
             goto movement;
         }
-        sp28 = func_8001EB64((s16)(func_80228C20(arg0) & 0x1FFF));
-        cosine = func_8001EAD0((s16)(func_80228C20(arg0) & 0x1FFF));
+        sp28 = func_8001EB64((s16)(battleAngleToOpponent(arg0) & 0x1FFF));
+        cosine = func_8001EAD0((s16)(battleAngleToOpponent(arg0) & 0x1FFF));
         pos = sp3C->unk2C;
         if (func_8010843C(pos->unk4, pos->unk8, pos->unkC, sp28 * 20.0f + pos->unk4, pos->unk8, cosine * 20.0f + pos->unkC) == 0) {
-            sp2E = func_80228C20(arg0);
+            sp2E = battleAngleToOpponent(arg0);
             arg0->unk96 = (s32)(func_8001EAD0((s16)((arg0->unk9C & 0xFF) << 7)) * 1024.0f + (f32)sp2E);
         } else {
-            sp28 = func_8001EB64((s16)((s16)(func_80228C20(arg0) + 0x800) & 0x1FFF));
-            cosine = func_8001EAD0((s16)((s16)(func_80228C20(arg0) + 0x800) & 0x1FFF));
+            sp28 = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF));
+            cosine = func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF));
             pos = sp3C->unk2C;
             if (func_8010843C(pos->unk4, pos->unk8, pos->unkC, sp28 * 60.0f + pos->unk4, pos->unk8, cosine * 60.0f + pos->unkC) == 0)
-                arg0->unk96 = func_80228C20(arg0) + 0x800;
-            else arg0->unk96 = func_80228C20(arg0) - 0x800;
+                arg0->unk96 = battleAngleToOpponent(arg0) + 0x800;
+            else arg0->unk96 = battleAngleToOpponent(arg0) - 0x800;
         }
         sp46 = (s16)((s16)(arg0->unk96 + sp44) & 0x1FFF);
 movement:
@@ -291,7 +291,7 @@ movement:
                 return;
             }
             if (!(a1->unk38 >> 31) && a1->unk6 >= 200 && (f64)a1->unk8 * 0.3 <= (f64)a1->unkA) {
-                if (func_8012C6B4(10) < 3) { sp40->unk2 = 0x10; return; }
+                if (randInt(10) < 3) { sp40->unk2 = 0x10; return; }
             }
             sp40->unk6 = (s32)(-func_8001EB64(sp46) * 80.0f);
             sp40->unk8 = (s32)(func_8001EAD0(sp46) * 80.0f);
@@ -313,9 +313,9 @@ movement:
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_8012C6B4
+#undef randInt
 #undef func_802242D0
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802290C8
@@ -337,9 +337,9 @@ movement:
 #define func_8001EAD0 func_8001EAD0__cpuVsP1Move
 #define func_8001EB64 func_8001EB64__cpuVsP1Move
 #define func_8010843C func_8010843C__cpuVsP1Move
-#define func_8012C6B4 func_8012C6B4__cpuVsP1Move
+#define randInt randInt__cpuVsP1Move
 #define func_802242D0 func_802242D0__cpuVsP1Move
-#define func_80228C20 func_80228C20__cpuVsP1Move
+#define battleAngleToOpponent battleAngleToOpponent__cpuVsP1Move
 #define func_80228D90 func_80228D90__cpuVsP1Move
 #define func_80228FD0 func_80228FD0__cpuVsP1Move
 #define func_802290C8 func_802290C8__cpuVsP1Move
@@ -356,9 +356,9 @@ movement:
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_8012C6B4
+#undef randInt
 #undef func_802242D0
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802290C8
@@ -385,7 +385,7 @@ void cpuVsP1AttackThinkInit(struct cpuVsP1AttackThinkInit_Struct *arg0, s32 arg1
     arg0->unk93 = 0;
     arg0->unk9A = 0;
     arg0->unkA0 = 3;
-    func_800058DC(arg0, cpuVsP1AttackThink);
+    gobjSetMidProc(arg0, cpuVsP1AttackThink);
 }
 #undef cpuVsP1AttackThink
 
@@ -394,13 +394,13 @@ void cpuVsP1AttackThinkInit(struct cpuVsP1AttackThinkInit_Struct *arg0, s32 arg1
 #define D_801BC3D8 D_801BC3D8__cpuVsP1AttackThink
 #define D_80248F08 D_80248F08__cpuVsP1AttackThink
 #define D_80248F14 D_80248F14__cpuVsP1AttackThink
-#define func_8012C6B4 func_8012C6B4__cpuVsP1AttackThink
+#define randInt randInt__cpuVsP1AttackThink
 #define func_80242874 func_80242874__cpuVsP1AttackThink
 #define func_80376300 func_80376300__cpuVsP1AttackThink
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void func_80242874(arg0, arg1);
 
 
@@ -508,33 +508,33 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                     a->unk2D8 = 2;
                     if (((s32)(a->unk38 << 3) >> 31) == 0) {
                         cpuVsP1AttackThink_T9 t = D_80248F08;
-                        a->unk2D9 = t.b[func_8012C6B4(9)];
+                        a->unk2D9 = t.b[randInt(9)];
                         arg0->unk9A = 2;
                     } else if (((a->unk38 << 4) >> 30) == 1) {
                         cpuVsP1AttackThink_T3 t = D_80248F14;
-                        a->unk2D9 = t.b[func_8012C6B4(3)];
+                        a->unk2D9 = t.b[randInt(3)];
                         arg0->unk9A = 4;
                     }
                 } else {
                     if (a->unk6 >= 0xC8 && a->unk2BC >= 0 && a->unk2BE >= 0 && a->unk2C0 >= 0 && a->unk2C2 >= 0) {
                         a->unk2D8 = 0xA;
                         if (a->unk6 == a->unk4) {
-                            a->unk2D9 = func_8012C6B4(9) % 6;
+                            a->unk2D9 = randInt(9) % 6;
                             if (a->unk2D9 == 5) {
                                 a->unk2D9 = 2;
                             }
                         } else if (a->unk6 >= 0x190) {
-                            a->unk2D9 = func_8012C6B4(7) % 4;
+                            a->unk2D9 = randInt(7) % 4;
                             if (a->unk2D9 >= 2) {
                                 a->unk2D9 = a->unk2D9 + 1;
                             }
                         } else if (a->unk6 >= 0x12C) {
-                            a->unk2D9 = func_8012C6B4(3);
+                            a->unk2D9 = randInt(3);
                             if (a->unk2D9 == 2) {
                                 a->unk2D9 = 4;
                             }
                         } else {
-                            a->unk2D9 = func_8012C6B4(2);
+                            a->unk2D9 = randInt(2);
                         }
                     } else {
                         if (GAME->unkB90 < 10.0) {
@@ -551,7 +551,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                             }
                         }
                         if (a->unk2D8 == 0) {
-                            a->unk2D9 = func_8012C6B4(6) + 8;
+                            a->unk2D9 = randInt(6) + 8;
                             if (a->unk2BC < 0) {
                                 a->unk2D9 = a->unk2D9 | 1;
                             } else if (a->unk2BE < 0) {
@@ -559,7 +559,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                             }
                         } else {
                             a->unk2D8 = 1;
-                            a->unk2D9 = func_8012C6B4(0x12) + 0xE;
+                            a->unk2D9 = randInt(0x12) + 0xE;
                             if (a->unk2C0 < 0) {
                                 a->unk2D9 = a->unk2D9 | 1;
                             } else if (a->unk2C2 < 0) {
@@ -573,7 +573,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
         arg0->unkA1 = a->unk2D8;
         arg0->unkA2 = a->unk2D9;
         if (arg0->unk9A != 8) {
-            func_800058DC((s32)arg0, func_80242874);
+            gobjSetMidProc((s32)arg0, func_80242874);
         }
     }
 }
@@ -583,7 +583,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
 #undef D_801BC3D8
 #undef D_80248F08
 #undef D_80248F14
-#undef func_8012C6B4
+#undef randInt
 #undef func_80242874
 #undef func_80376300
 
@@ -593,7 +593,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
 #define D_801BCC21 D_801BCC21__func_80242874
 #define D_80242874 D_80242874__func_80242874
 #define D_802491E0 D_802491E0__func_80242874
-#define func_8012C6B4 func_8012C6B4__func_80242874
+#define randInt randInt__func_80242874
 #define func_8022AB58 func_8022AB58__func_80242874
 #define func_8022B3E0 func_8022B3E0__func_80242874
 extern u8 D_801BC3D8[];
@@ -640,14 +640,14 @@ extern u8 D_80242874[];
 extern f64 D_802491E0;
 extern u8 func_8022B3E0[];
 extern s32 func_8022AB58(void *, void *);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 
 #undef D_801BBBF0
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef D_801BCC21
 #undef D_80242874
-#undef func_8012C6B4
+#undef randInt
 #undef func_8022AB58
 #undef func_8022B3E0
 #define D_801BBBF0 D_801BBBF0__func_80242874_3d8c4cb1
@@ -655,7 +655,7 @@ extern s32 func_8012C6B4(s32);
 #define D_801BC3D8 D_801BC3D8__func_80242874_3d8c4cb1
 #define D_801BCC21 D_801BCC21__func_80242874_3d8c4cb1
 #define D_80242874 D_80242874__func_80242874_3d8c4cb1
-#define func_8012C6B4 func_8012C6B4__func_80242874_3d8c4cb1
+#define randInt randInt__func_80242874_3d8c4cb1
 #define func_8022AB58 func_8022AB58__func_80242874_3d8c4cb1
 #define func_8022B3E0 func_8022B3E0__func_80242874_3d8c4cb1
 #define func_80242874_Struct func_80242874_Struct__func_80242874_3d8c4cb1
@@ -705,14 +705,14 @@ extern u8 D_801BC03C[];
 extern u8 D_80242874[];
 extern u8 func_8022B3E0[];
 extern s32 func_8022AB58(void *, void *);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 
 #undef D_801BBBF0
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef D_801BCC21
 #undef D_80242874
-#undef func_8012C6B4
+#undef randInt
 #undef func_8022AB58
 #undef func_8022B3E0
 #undef func_80242874_Struct
@@ -724,7 +724,7 @@ extern s32 func_8012C6B4(s32);
 #define D_801BC3D8 D_801BC3D8__func_80242874_5fc14322
 #define D_801BCC21 D_801BCC21__func_80242874_5fc14322
 #define D_80242874 D_80242874__func_80242874_5fc14322
-#define func_8012C6B4 func_8012C6B4__func_80242874_5fc14322
+#define randInt randInt__func_80242874_5fc14322
 #define func_8022AB58 func_8022AB58__func_80242874_5fc14322
 #define func_8022B3E0 func_8022B3E0__func_80242874_5fc14322
 #define func_80242874_Struct func_80242874_Struct__func_80242874_5fc14322
@@ -775,7 +775,7 @@ extern u8 D_801BC03C[];
 extern u8 D_80242874[];
 extern u8 func_8022B3E0[];
 extern s32 func_8022AB58(void *, void *);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 
 void func_80242874(arg0, arg1)
 struct func_80242874_Struct *arg0;
@@ -809,50 +809,50 @@ u8 arg1;
     if (D_801BBBF0[0x1031] == 7) {
         arg0->unkAC = D_80242874;
         arg0->unkB0 = (void *)cpuVsP1AttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if ((f64)((struct func_80242874_StructInfo *)a1)->unk2 <= (f64)((struct func_80242874_StructInfo *)a1)->unk0 * (0.3) && !(arg0->unk9A & 0x20) && arg0->unkA0 != 0) {
-        func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
+        gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
         return;
     }
     if (func_8022AB58(arg0, a1) != 0) {
         arg0->unk91 = 0;
-        func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
+        gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
         return;
     }
     v = a1->unk38;
     bits = (u32)v >> 31;
     if (bits != 0 && !(arg0->unk9A & 2)) {
-        func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
+        gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
         return;
     }
     if (bits != 0 && (((u32)v << 3) >> 31) &&!(arg0->unk9A & 4)) {
-        func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
+        gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
         return;
     }
     {
         u32 f = (a3->unk30 << 11) >> 30;
         if (f != 0) {
-            func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
+            gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
             return;
         }
         if (bits == 0 && f == 0 && arg0->unk9A != 0) {
             arg0->unk9A = 0;
             arg0->unk92 = arg0->unk93;
-            func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
+            gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
             return;
         }
     }
     if (arg0->unk9A == 0) {
         if (a1->unk6 == a1->unk4) {
             if (a1->unk2D8 != 0xA) {
-                func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
+                gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
                 return;
             }
         }
-        if (a1->unk6 == 0xC8 && func_8012C6B4(4) <= 0) {
-            func_800058DC((s32)arg0, (void *)cpuVsP1AttackThink);
+        if (a1->unk6 == 0xC8 && randInt(4) <= 0) {
+            gobjSetMidProc((s32)arg0, (void *)cpuVsP1AttackThink);
         }
     }
 }
@@ -861,7 +861,7 @@ u8 arg1;
 #undef D_801BC3D8
 #undef D_801BCC21
 #undef D_80242874
-#undef func_8012C6B4
+#undef randInt
 #undef func_8022AB58
 #undef func_8022B3E0
 #undef func_80242874_Struct
@@ -873,7 +873,7 @@ u8 arg1;
 #define D_801BC3D8 D_801BC3D8__func_80242874_3d8c4cb1
 #define D_801BCC21 D_801BCC21__func_80242874_3d8c4cb1
 #define D_80242874 D_80242874__func_80242874_3d8c4cb1
-#define func_8012C6B4 func_8012C6B4__func_80242874_3d8c4cb1
+#define randInt randInt__func_80242874_3d8c4cb1
 #define func_8022AB58 func_8022AB58__func_80242874_3d8c4cb1
 #define func_8022B3E0 func_8022B3E0__func_80242874_3d8c4cb1
 #define func_80242874_Struct func_80242874_Struct__func_80242874_3d8c4cb1
@@ -885,7 +885,7 @@ u8 arg1;
 #undef D_801BC3D8
 #undef D_801BCC21
 #undef D_80242874
-#undef func_8012C6B4
+#undef randInt
 #undef func_8022AB58
 #undef func_8022B3E0
 #undef func_80242874_Struct
@@ -897,7 +897,7 @@ u8 arg1;
 #define D_801BC3D8 D_801BC3D8__func_80242874
 #define D_801BCC21 D_801BCC21__func_80242874
 #define D_80242874 D_80242874__func_80242874
-#define func_8012C6B4 func_8012C6B4__func_80242874
+#define randInt randInt__func_80242874
 #define func_8022AB58 func_8022AB58__func_80242874
 #define func_8022B3E0 func_8022B3E0__func_80242874
 #undef D_801BBBF0
@@ -906,7 +906,7 @@ u8 arg1;
 #undef D_801BCC21
 #undef D_80242874
 #undef D_802491E0
-#undef func_8012C6B4
+#undef randInt
 #undef func_8022AB58
 #undef func_8022B3E0
 

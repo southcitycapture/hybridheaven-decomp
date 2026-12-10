@@ -15,7 +15,8 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);

@@ -1,16 +1,16 @@
 #include "common.h"
 extern s32 B_8001EF38(f32, f32);
-struct func_8012A72C_Vec {
+struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
 };
-struct func_8012A72C_Obj {
+struct objAngleToPlayer_Obj {
     u8 pad0[0x2C];
-    struct func_8012A72C_Vec *vec;
+    struct objAngleToPlayer_Vec *vec;
 };
-extern struct func_8012A72C_Obj *D_801BBCD0;
+extern struct objAngleToPlayer_Obj *D_801BBCD0;
 typedef struct T_func_801EFE0C_ret { /* size >= 0x18 */
     /* 0x000 */ u8 pad0[0x4];
     /* 0x004 */ f32 x; /* 182 uses */

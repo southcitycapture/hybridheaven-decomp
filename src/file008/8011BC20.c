@@ -1,34 +1,34 @@
 #include "common.h"
 
-#define B_80164DF0 B_80164DF0__func_8011BC20
-#define D_801636F8 D_801636F8__func_8011BC20
-#define D_80164DF0 D_80164DF0__func_8011BC20
-#define D_801BBBF0 D_801BBBF0__func_8011BC20
-#define func_8001EAD0 func_8001EAD0__func_8011BC20
-#define func_8001EB64 func_8001EB64__func_8011BC20
-#define func_8001EF38 func_8001EF38__func_8011BC20
-#define func_8002FC20 func_8002FC20__func_8011BC20
-#define func_8010843C func_8010843C__func_8011BC20
-#define func_80119F9C func_80119F9C__func_8011BC20
+#define B_80164DF0 B_80164DF0__camPushEyeSides
+#define D_801636F8 D_801636F8__camPushEyeSides
+#define D_80164DF0 D_80164DF0__camPushEyeSides
+#define D_801BBBF0 D_801BBBF0__camPushEyeSides
+#define func_8001EAD0 func_8001EAD0__camPushEyeSides
+#define func_8001EB64 func_8001EB64__camPushEyeSides
+#define func_8001EF38 func_8001EF38__camPushEyeSides
+#define func_8002FC20 func_8002FC20__camPushEyeSides
+#define func_8010843C func_8010843C__camPushEyeSides
+#define camGetViewAngles camGetViewAngles__camPushEyeSides
 
 
-typedef struct func_8011BC20_Node {
+typedef struct camPushEyeSides_Node {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
     f32 unk38;
-} func_8011BC20_Node;
+} camPushEyeSides_Node;
 
-typedef struct func_8011BC20_Ent {
+typedef struct camPushEyeSides_Ent {
     u8 pad0[0x2C];
-    func_8011BC20_Node *unk2C;
-} func_8011BC20_Ent;
+    camPushEyeSides_Node *unk2C;
+} camPushEyeSides_Ent;
 
-typedef struct func_8011BC20_Struct {
+typedef struct camPushEyeSides_Struct {
     u8 pad0[0xA0];
     u16 unkA0;
     u8 pad1[0xE8 - 0xA2];
-    func_8011BC20_Ent *unkE8;
+    camPushEyeSides_Ent *unkE8;
     u8 pad2[0x35A - 0xEC];
     u8 unk35A;
     u8 pad3[0x368 - 0x35B];
@@ -39,9 +39,9 @@ typedef struct func_8011BC20_Struct {
     f32 unk380;
     u8 pad5[4];
     f32 unk388;
-} func_8011BC20_Struct;
+} camPushEyeSides_Struct;
 
-extern func_8011BC20_Struct D_801BBBF0;
+extern camPushEyeSides_Struct D_801BBBF0;
 extern s32 D_801636F8;
 extern f32 D_80164DF0;
 extern f32 B_80164DF0;
@@ -51,7 +51,7 @@ f32 func_8001EB64(s16);
 s16 func_8001EF38(f32, f32);
 f32 func_8002FC20(f32);
 s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-void func_80119F9C(s16 *, s16 *);
+void camGetViewAngles(s16 *, s16 *);
 
 #define P D_801BBBF0
 #define N (P.unkE8->unk2C)
@@ -67,40 +67,40 @@ void func_80119F9C(s16 *, s16 *);
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_8010843C
-#undef func_80119F9C
-#define B_80164DF0 B_80164DF0__func_8011BC20_78ed9c00
-#define D_801636F8 D_801636F8__func_8011BC20_78ed9c00
-#define D_80164DF0 D_80164DF0__func_8011BC20_78ed9c00
-#define D_801BBBF0 D_801BBBF0__func_8011BC20_78ed9c00
-#define func_8001EAD0 func_8001EAD0__func_8011BC20_78ed9c00
-#define func_8001EB64 func_8001EB64__func_8011BC20_78ed9c00
-#define func_8001EF38 func_8001EF38__func_8011BC20_78ed9c00
-#define func_8002FC20 func_8002FC20__func_8011BC20_78ed9c00
-#define func_8010843C func_8010843C__func_8011BC20_78ed9c00
-#define func_80119F9C func_80119F9C__func_8011BC20_78ed9c00
-#define func_8011BC20_Ent func_8011BC20_Ent__func_8011BC20_78ed9c00
-#define func_8011BC20_Node func_8011BC20_Node__func_8011BC20_78ed9c00
-#define func_8011BC20_Struct func_8011BC20_Struct__func_8011BC20_78ed9c00
+#undef camGetViewAngles
+#define B_80164DF0 B_80164DF0__camPushEyeSides_78ed9c00
+#define D_801636F8 D_801636F8__camPushEyeSides_78ed9c00
+#define D_80164DF0 D_80164DF0__camPushEyeSides_78ed9c00
+#define D_801BBBF0 D_801BBBF0__camPushEyeSides_78ed9c00
+#define func_8001EAD0 func_8001EAD0__camPushEyeSides_78ed9c00
+#define func_8001EB64 func_8001EB64__camPushEyeSides_78ed9c00
+#define func_8001EF38 func_8001EF38__camPushEyeSides_78ed9c00
+#define func_8002FC20 func_8002FC20__camPushEyeSides_78ed9c00
+#define func_8010843C func_8010843C__camPushEyeSides_78ed9c00
+#define camGetViewAngles camGetViewAngles__camPushEyeSides_78ed9c00
+#define camPushEyeSides_Ent camPushEyeSides_Ent__camPushEyeSides_78ed9c00
+#define camPushEyeSides_Node camPushEyeSides_Node__camPushEyeSides_78ed9c00
+#define camPushEyeSides_Struct camPushEyeSides_Struct__camPushEyeSides_78ed9c00
 
 
 
-typedef struct func_8011BC20_Node {
+typedef struct camPushEyeSides_Node {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
     f32 unk38;
-} func_8011BC20_Node;
+} camPushEyeSides_Node;
 
-typedef struct func_8011BC20_Ent {
+typedef struct camPushEyeSides_Ent {
     u8 pad0[0x2C];
-    func_8011BC20_Node *unk2C;
-} func_8011BC20_Ent;
+    camPushEyeSides_Node *unk2C;
+} camPushEyeSides_Ent;
 
-typedef struct func_8011BC20_Struct {
+typedef struct camPushEyeSides_Struct {
     u8 pad0[0xA0];
     u16 unkA0;
     u8 pad1[0xE8 - 0xA2];
-    func_8011BC20_Ent *unkE8;
+    camPushEyeSides_Ent *unkE8;
     u8 pad2[0x35A - 0xEC];
     u8 unk35A;
     u8 pad3[0x368 - 0x35B];
@@ -111,9 +111,9 @@ typedef struct func_8011BC20_Struct {
     f32 unk380;
     u8 pad5[4];
     f32 unk388;
-} func_8011BC20_Struct;
+} camPushEyeSides_Struct;
 
-extern func_8011BC20_Struct D_801BBBF0;
+extern camPushEyeSides_Struct D_801BBBF0;
 extern s32 D_801636F8;
 extern f32 D_80164DF0;
 extern f32 B_80164DF0;
@@ -123,12 +123,12 @@ f32 func_8001EB64(s16);
 s16 func_8001EF38(f32, f32);
 f32 func_8002FC20(f32);
 s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-void func_80119F9C(s16 *, s16 *);
+void camGetViewAngles(s16 *, s16 *);
 
 #define P D_801BBBF0
 #define N (P.unkE8->unk2C)
 
-void func_8011BC20(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5, s32 arg6) {
+void camPushEyeSides(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5, s32 arg6) {
     s16 spDE;
     s32 t;
     f32 spD4;
@@ -183,7 +183,7 @@ void func_8011BC20(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5, s
     if (P.unkA0 & 0x200) {
         D_80164DF0 = B_80164DF0 - 0.5;
     }
-    func_80119F9C(&sp4A, &sp48);
+    camGetViewAngles(&sp4A, &sp48);
     dx = N->unk30 - arg0;
     dy = N->unk34 - arg1;
     dz = N->unk38 - arg2;
@@ -456,22 +456,22 @@ void func_8011BC20(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5, s
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_8010843C
-#undef func_80119F9C
-#undef func_8011BC20_Ent
-#undef func_8011BC20_Node
-#undef func_8011BC20_Struct
-#define B_80164DF0 B_80164DF0__func_8011BC20
-#define D_801636F8 D_801636F8__func_8011BC20
-#define D_80164DF0 D_80164DF0__func_8011BC20
-#define D_801BBBF0 D_801BBBF0__func_8011BC20
+#undef camGetViewAngles
+#undef camPushEyeSides_Ent
+#undef camPushEyeSides_Node
+#undef camPushEyeSides_Struct
+#define B_80164DF0 B_80164DF0__camPushEyeSides
+#define D_801636F8 D_801636F8__camPushEyeSides
+#define D_80164DF0 D_80164DF0__camPushEyeSides
+#define D_801BBBF0 D_801BBBF0__camPushEyeSides
 #define N (P.unkE8->unk2C)
 #define P D_801BBBF0
-#define func_8001EAD0 func_8001EAD0__func_8011BC20
-#define func_8001EB64 func_8001EB64__func_8011BC20
-#define func_8001EF38 func_8001EF38__func_8011BC20
-#define func_8002FC20 func_8002FC20__func_8011BC20
-#define func_8010843C func_8010843C__func_8011BC20
-#define func_80119F9C func_80119F9C__func_8011BC20
+#define func_8001EAD0 func_8001EAD0__camPushEyeSides
+#define func_8001EB64 func_8001EB64__camPushEyeSides
+#define func_8001EF38 func_8001EF38__camPushEyeSides
+#define func_8002FC20 func_8002FC20__camPushEyeSides
+#define func_8010843C func_8010843C__camPushEyeSides
+#define camGetViewAngles camGetViewAngles__camPushEyeSides
 #undef P
 #undef N
 #undef B_80164DF0
@@ -483,5 +483,5 @@ void func_8011BC20(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4, s32 arg5, s
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_8010843C
-#undef func_80119F9C
+#undef camGetViewAngles
 

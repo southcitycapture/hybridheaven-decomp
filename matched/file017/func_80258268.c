@@ -22,7 +22,7 @@ extern func_80258268_StructOuter *D_801BBCD8;
 extern const u8 D_8025DD18[];
 extern f32 D_8025DD98;
 extern s32 func_801C2F0C(u16, void *);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 D_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 
 void func_80258268(void *arg0, s32 arg1) {
@@ -38,6 +38,6 @@ void func_80258268(void *arg0, s32 arg1) {
             D_801BBCD8->inner->a, D_801BBCD8->inner->b, D_801BBCD8->inner->c, 0.0f,
             D_801BBCD8->inner->d, D_801BBCD8->inner->e, D_801BBCD8->inner->f, 0.0f, 35.0f, -1, -1);
         func_801C2F0C(1, NULL);
-        func_800058DC(arg0, func_802583FC);
+        gobjSetMidProc(arg0, func_802583FC);
     }
 }

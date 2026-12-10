@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 
 typedef struct func_8024E87C_Obj {
     u8 pad[0x3C];
@@ -28,6 +28,6 @@ void func_8024E87C(void *arg0, void *arg1) {
         sp18.unk8 = 5.0f;
         func_801C2F0C(5, &sp18);
         ((func_8024E87C_Obj *)arg0)->unk3C = 0;
-        func_800058DC(arg0, func_8024E8EC);
+        gobjSetMidProc(arg0, func_8024E8EC);
     }
 }

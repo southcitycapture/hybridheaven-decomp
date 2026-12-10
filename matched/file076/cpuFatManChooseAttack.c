@@ -24,8 +24,8 @@ struct cpuFatManChooseAttack_StructC {
 };
 
 extern void func_802294BC();
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640();
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand();
 
 s32 cpuFatManChooseAttack(struct cpuFatManChooseAttack_StructA *arg0, struct cpuFatManChooseAttack_StructC *arg1, struct cpuFatManChooseAttack_StructB *arg2) {
     if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
@@ -34,17 +34,17 @@ s32 cpuFatManChooseAttack(struct cpuFatManChooseAttack_StructA *arg0, struct cpu
     } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = 2;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     } else if ((*(f32 *) &D_801BC3D8[0x3A8] > 30.0f) && !(arg1->unkA6 & 1)) {
         arg1->unk2D8 = 0xB;
         arg1->unk2D9 = 0x1E;
         arg0->unk9A = (s16) (arg0->unk9A | 0x100);
-    } else if (func_8022B640(2) == 0) {
+    } else if (battleRand(2) == 0) {
         arg1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else {
         arg1->unk2D8 = 1;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     }
     arg0->unkA1 = (u8) arg1->unk2D8;
     arg0->unkA2 = (u8) arg1->unk2D9;

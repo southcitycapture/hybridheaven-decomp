@@ -36,6 +36,6 @@ void func_8036DB90(struct func_8036D9F8_Arg *arg0, s32 arg1) {
             anim.id = 0x0190001B;
         }
         func_8013A28C((void *)arg1, anim);
-        func_800058DC((s32)arg0, func_80366278);
+        gobjSetMidProc((s32)arg0, func_80366278);
     }
 }

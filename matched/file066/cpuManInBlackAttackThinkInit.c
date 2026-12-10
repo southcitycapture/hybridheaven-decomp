@@ -14,7 +14,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void cpuManInBlackAttackThink();
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 cpuManInBlackChooseAttack();
 
 void cpuManInBlackAttackThinkInit(cpuManInBlackAttackThinkInit_Struct *arg0, s32 arg1) {
@@ -27,5 +27,5 @@ void cpuManInBlackAttackThinkInit(cpuManInBlackAttackThinkInit_Struct *arg0, s32
     arg0->unk93 = 0;
     arg0->unkA8 = 0;
     cpuManInBlackChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuManInBlackAttackThink);
+    gobjSetMidProc(arg0, cpuManInBlackAttackThink);
 }

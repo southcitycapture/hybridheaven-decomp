@@ -5,7 +5,7 @@ struct func_80232278_Struct {
     u8 pad1[0x48 - 0x10];
     u16 unk48;
 };
-extern struct func_80232278_Struct D_8017DC40;
+extern struct func_80232278_Struct gPlayerParams;
 extern u8 D_8017DD92;
 extern u8 D_801BBBF0[];
 struct func_8022C314_Struct {
@@ -94,7 +94,7 @@ extern void func_80379410();
     struct { u8 head[16]; Pair tbl; } sp28;
     s32 stage;
     ent = (s32)self - 0x44C;
-    if (ent == (s32)D_801BBBF0) src = (Src *)&D_8017DC40;
+    if (ent == (s32)D_801BBBF0) src = (Src *)&gPlayerParams;
     else src = (Src *)D_8017DCDE;
     sp28.tbl = D_8023E30C;
     self->unk0 = src->unk0;

@@ -279,8 +279,8 @@ extern s32 D_801CCF48(s32, void *);
 extern void D_8038BA70(void);
 extern void D_8038C158(void);
 extern void D_8038C97C(s32, s32, s32, s32, s32, s32, s32);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_801BF628(s32, void *);
 extern s32 func_801C2420(s32, void *);
@@ -632,8 +632,8 @@ struct func_801E2F34_Struct_Q {
 };
 
 s32 func_801E2F34(s32 arg0, s32 arg1) {
-    func_80005E44(D_8038D850, D_8038D840);
-    func_80006214(D_8038D850);
+    dobjCreate(D_8038D850, D_8038D840);
+    gobjCollectDobjs(D_8038D850);
     func_8012C89C(D_8038D850, 0, 0x443, 0);
     (*D_8038D854)->unk2C->unk4 = 0.0f;
     (*D_8038D854)->unk2C->unk8 = 0.0f;
@@ -717,12 +717,12 @@ s32 func_801E3114(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        func_80005E44(D_8038D8CC, D_8038D89C);
+        dobjCreate(D_8038D8CC, D_8038D89C);
     }
     for (i = 0; i != 5; i++) {
-        func_80005E44(D_8038D8CC, D_801E8248);
+        dobjCreate(D_8038D8CC, D_801E8248);
     }
-    func_80006214(D_8038D8CC);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x263, 0);
     func_8012C89C(D_8038D8CC, 1, 0x267, 0);
     func_8012C89C(D_8038D8CC, 2, 0x263, 0);
@@ -932,7 +932,7 @@ s32 func_801E3A90(s32 arg0, s32 arg1) {
         func_8038D28C(0x243);
         return 4;
     }
-    *(f32 *) (*(u8 **) (*(u8 **) ((u8 *) D_8038D8D0 + 4) + 0x30) + 8) = (f32) ((((f32) (func_80034C24(func_801C0F18(3, 1)) / 1000000.0)) / 9.03333282f) * -120.0f + 145.0f);
+    ((DObj **)D_8038D8D0)[1]->sdata->y = (f32) ((((f32) (func_80034C24(func_801C0F18(3, 1)) / 1000000.0)) / 9.03333282f) * -120.0f + 145.0f);
     return 3;
 }
 
@@ -1154,9 +1154,9 @@ s32 func_801E3F3C() {
 l1:
     v = (u32)(-128.0f * t + 255.0f);
 done:
-    *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_8038D8D0 + 0x18) + 0x30) + 0x48) = v;
-    *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_8038D8D0 + 0x18) + 0x30) + 0x49) = v;
-    *(u8 *)(*(u8 **)(*(u8 **)((u8 *)D_8038D8D0 + 0x18) + 0x30) + 0x4A) = v;
+    ((DObj **)D_8038D8D0)[6]->sdata->r = v;
+    ((DObj **)D_8038D8D0)[6]->sdata->g = v;
+    ((DObj **)D_8038D8D0)[6]->sdata->b = v;
     D_801E82DC = D_801E82DC + 1;
     if ((u32)D_801E82DC >= 0x1F) {
         D_801E82DC = 0;
@@ -1663,15 +1663,15 @@ s32 func_801E5C3C(s32 arg0, s32 arg1) {
 }
 
 
-extern void *func_80005670(void *, s32 *);
+extern void *gobjCreateChild(void *, s32 *);
 extern void func_801CEDBC(s32 a0);
 extern void func_801CEDC8(s32 a0);
 
 s32 func_801E5CD0(s32 arg0, s32 arg1) {
-    func_80005670(*(void **)((u8 *)func_801DAAF0 + 0x24), func_801DAC30 + 0x2C);
+    gobjCreateChild((void *)((GObj **)func_801DAAF0)[9], func_801DAC30 + 0x2C);
     func_801CEDBC(0);
     func_801CEDC8(0);
-    func_80005670(*(void **)(*(u8 **)((u8 *)func_801DAAF0 + 0x24) + 8), D_801DAD14);
+    gobjCreateChild((void *)((GObj **)func_801DAAF0)[9]->child, D_801DAD14);
     func_801CC530();
     return 2;
 }
@@ -2319,7 +2319,7 @@ s32 func_801E6E84(s32 arg0, s32 arg1)
 s32 func_801E6F6C(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x14EAD16) != 0) {
         D_801E8468 = 0;
-        D_801E846C = *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)((u8 *)func_801DAAF0 + 0x24) + 0x8) + 0x8) + 0x24) + 0x2C) + 0x8);
+        D_801E846C = ((GObj **)func_801DAAF0)[9]->child->child->dobjs->ndata->y;
         func_801C0D04(4, 1);
         return 4;
     }
@@ -2378,7 +2378,7 @@ s32 func_801E6FE4(s32 arg0, s32 arg1) {
 s32 func_801E7158(s32 arg0, s32 arg1) {
     if (func_801C0B8C(0x01F7080B) != 0) {
         D_801E8468 = 0;
-        D_801E846C = *(f32 *)(*(s32 *)(*(s32 *)(*(s32 *)(*(s32 *)(*(s32 *)((u8 *)func_801DAAF0 + 0x24) + 0x8) + 0x8) + 0x24) + 0x2C) + 0x8);
+        D_801E846C = ((GObj **)func_801DAAF0)[9]->child->child->dobjs->ndata->y;
         func_801CC4D8(1, 0x02A80039, 0, 0, 5.0f);
         func_801C0D04(4, 1);
         return 6;
@@ -2449,7 +2449,7 @@ s32 func_801E7338(s32 arg0, s32 arg1)
   temp_ret = func_801C0F18(4, 1);
   time = 4.0f;
   new_var = func_80034C24(temp_ret);
-  *((f32 *) ((*((u8 **) ((*((u8 **) ((*((u8 **) ((*((u8 **) ((*((u8 **) (((u8 *) func_801DAAF0) + 0x24))) + 8))) + 8))) + 0x24))) + 0x2C))) + 8)) = (f32) (((268.0f - D_801E846C) * (((f32) (new_var / 1000000.0)) / time)) + D_801E846C);
+  ((GObj **)func_801DAAF0)[9]->child->child->dobjs->ndata->y = (f32) (((268.0f - D_801E846C) * (((f32) (new_var / 1000000.0)) / time)) + D_801E846C);
   return 7;
 }
 

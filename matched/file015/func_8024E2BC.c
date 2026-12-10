@@ -17,6 +17,6 @@ void func_8024E2BC(func_8024E2BC_Struct *arg0, s32 arg1) {
     if (func_80151790(D_8025A2E4) == 0) {
         func_8015115C(D_8025A2E4, D_80254250);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_8024E324);
+        gobjSetMidProc(arg0, func_8024E324);
     }
 }

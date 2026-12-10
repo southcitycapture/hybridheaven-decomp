@@ -29,11 +29,11 @@ void func_801D4618(u8 *arg0, func_801D4618_StructA **arg1) {
             p = arg1[i]->unk30;
             p->unk4 += func_8001EAD0(ang) * 5.0;
             p->unkC += func_8001EB64(ang) * 5.0;
-            p->unk8 += func_8012C6B4(200) / 10.0;
-            p->unk20 *= func_8012C6B4(2) + 1.0;
+            p->unk8 += randInt(200) / 10.0;
+            p->unk20 *= randInt(2) + 1.0;
             p->unk1C = p->unk20;
             p->unk18 = p->unk20;
         }
-        func_800058DC(arg0, (s32)func_801D47E0);
+        gobjSetMidProc(arg0, (s32)func_801D47E0);
     }
 }

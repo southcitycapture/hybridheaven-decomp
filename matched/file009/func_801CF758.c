@@ -44,6 +44,6 @@ void func_801CF758(func_801CF758_StructObj *arg0, func_801CF758_StructInput **ar
     }
     if (((arg0->unk90 < arg0->unk92++) && (var_v1 != 0)) || (arg0->unkC->unkC->unk4C & 0x8000)) {
         func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        func_800058DC(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)func_801CE898);
     }
 }

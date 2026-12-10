@@ -36,7 +36,7 @@ struct func_80377BA0_Struct {
     u8 unk95;
 };
 
-extern void *func_80005670(s32, void *);
+extern void *gobjCreateChild(s32, void *);
 extern s32 *func_80377B48(u8);
 extern struct func_80377BA0_Struct D_80388800;
 
@@ -46,7 +46,7 @@ struct func_80377BA0_Struct *func_80377BA0(s32 arg0, u8 arg1, f32 arg2, f32 arg3
   s32 *temp_v0;
   temp_v0 = func_80377B48(arg1);
   D_80388800.unkC = *temp_v0;
-  temp_v0_2 = func_80005670(arg0, &D_80388800);
+  temp_v0_2 = gobjCreateChild(arg0, &D_80388800);
   temp_v0_2->unk30 = 0;
   temp_v0_2->unk2C = 0;
   if (((!temp_v0_2) && (!temp_v0_2)) != 0)

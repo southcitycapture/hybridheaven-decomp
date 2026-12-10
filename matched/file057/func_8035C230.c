@@ -4,9 +4,9 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80385630[];
 extern u8 D_80385640[];
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 extern u16 func_80011590(s32);
-void func_80020718(s32 arg0);
+void sndPlay(s32 arg0);
 extern s32 func_802254F8(s32, u16, u8);
 typedef struct func_8035991C_Globals {
     u8 pad0[0xDC];
@@ -89,7 +89,7 @@ void func_8035C230(func_8035C230_StructObj *arg0, s32 arg1) {
             } else {
                 var = 0x3A6;
             }
-            func_80020718((u16) var);
+            sndPlay((u16) var);
             func_802254F8(arg0, 5, 7);
             v1->unk32D = (u8) (v1->unk32D + 1);
             func_8035A7D4((s32) arg0, arg1);
@@ -115,7 +115,7 @@ L3CC:
                 v1->unk390 = 0;
                 v1->bf1 = 0;
             }
-            func_800058DC(arg0, &func_8035C4C0);
+            gobjSetMidProc(arg0, &func_8035C4C0);
             return;
         }
         if (arg0->unk36 == 0x31) {

@@ -1,21 +1,21 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuBellowsManMoveInit();
 extern void cpuBellowsManAttackThinkInit();
-u32 D_8038DBC0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuBellowsManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBellowsManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DBC0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBellowsManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBellowsManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 #define D_801BBBF0 D_801BBBF0__cpuBellowsManMoveInit
 #define D_80229500 D_80229500__cpuBellowsManMoveInit
-#define func_800058DC func_800058DC__cpuBellowsManMoveInit
-#define func_8022B640 func_8022B640__cpuBellowsManMoveInit
+#define gobjSetMidProc gobjSetMidProc__cpuBellowsManMoveInit
+#define battleRand battleRand__cpuBellowsManMoveInit
 #define cpuBellowsManMove cpuBellowsManMove__cpuBellowsManMoveInit
-extern void func_800058DC(void *, void *);
-extern s32 func_8022B640(s32);
+extern void gobjSetMidProc(void *, void *);
+extern s32 battleRand(s32);
 
 struct cpuBellowsManMoveInit_S2 {
     u8 pad[0x5C];
@@ -39,14 +39,14 @@ extern void D_80229500(u8 *);
 
 #undef D_801BBBF0
 #undef D_80229500
-#undef func_800058DC
-#undef func_8022B640
+#undef gobjSetMidProc
+#undef battleRand
 #undef cpuBellowsManMove
 #define B_801BBBF0 B_801BBBF0__cpuBellowsManMoveInit_94e6ee7d
 #define D_801BBBF0 D_801BBBF0__cpuBellowsManMoveInit_94e6ee7d
 #define D_80229500 D_80229500__cpuBellowsManMoveInit_94e6ee7d
-#define func_800058DC func_800058DC__cpuBellowsManMoveInit_94e6ee7d
-#define func_8022B640 func_8022B640__cpuBellowsManMoveInit_94e6ee7d
+#define gobjSetMidProc gobjSetMidProc__cpuBellowsManMoveInit_94e6ee7d
+#define battleRand battleRand__cpuBellowsManMoveInit_94e6ee7d
 #define cpuBellowsManMoveInit_Struct cpuBellowsManMoveInit_Struct__cpuBellowsManMoveInit_94e6ee7d
 #define cpuBellowsManMove cpuBellowsManMove__cpuBellowsManMoveInit_94e6ee7d
 #define cpuBellowsManMove_StructG cpuBellowsManMove_StructG__cpuBellowsManMoveInit_94e6ee7d
@@ -80,8 +80,8 @@ struct cpuBellowsManMove_StructG {
 };
 extern struct cpuBellowsManMove_StructG B_801BBBF0;
 #define D_801BBBF0 B_801BBBF0
-extern void func_800058DC(void *, void *);
-extern s32 func_8022B640(s32);
+extern void gobjSetMidProc(void *, void *);
+extern s32 battleRand(s32);
 struct cpuBellowsManMove_StructQ {
     u8 pad0[0xC];
     struct cpuBellowsManMove_StructO *unkC;
@@ -123,14 +123,14 @@ void cpuBellowsManMoveInit(struct cpuBellowsManMoveInit_Struct *arg0, s32 arg1) 
     }
     D_80229500(arg0, &D_801BBBF0);
     v1[0x9C] = 1;
-    arg0->unk96 = func_8022B640(8) << 10;
-    func_800058DC(arg0, cpuBellowsManMove);
+    arg0->unk96 = battleRand(8) << 10;
+    gobjSetMidProc(arg0, cpuBellowsManMove);
 }
 #undef B_801BBBF0
 #undef D_801BBBF0
 #undef D_80229500
-#undef func_800058DC
-#undef func_8022B640
+#undef gobjSetMidProc
+#undef battleRand
 #undef cpuBellowsManMoveInit_Struct
 #undef cpuBellowsManMove
 #undef cpuBellowsManMove_StructG
@@ -140,13 +140,13 @@ void cpuBellowsManMoveInit(struct cpuBellowsManMoveInit_Struct *arg0, s32 arg1) 
 #undef cpuBellowsManMove_StructY
 #define D_801BBBF0 D_801BBBF0__cpuBellowsManMoveInit
 #define D_80229500 D_80229500__cpuBellowsManMoveInit
-#define func_800058DC func_800058DC__cpuBellowsManMoveInit
-#define func_8022B640 func_8022B640__cpuBellowsManMoveInit
+#define gobjSetMidProc gobjSetMidProc__cpuBellowsManMoveInit
+#define battleRand battleRand__cpuBellowsManMoveInit
 #define cpuBellowsManMove cpuBellowsManMove__cpuBellowsManMoveInit
 #undef D_801BBBF0
 #undef D_80229500
-#undef func_800058DC
-#undef func_8022B640
+#undef gobjSetMidProc
+#undef battleRand
 #undef cpuBellowsManMove
 
 #define B_801BBBF0 B_801BBBF0__cpuBellowsManMove
@@ -158,12 +158,12 @@ void cpuBellowsManMoveInit(struct cpuBellowsManMoveInit_Struct *arg0, s32 arg1) 
 #define func_8001EAD0 func_8001EAD0__cpuBellowsManMove
 #define func_8001EB64 func_8001EB64__cpuBellowsManMove
 #define func_8010843C func_8010843C__cpuBellowsManMove
-#define func_80228C20 func_80228C20__cpuBellowsManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuBellowsManMove
 #define func_80228D90 func_80228D90__cpuBellowsManMove
 #define func_80228FD0 func_80228FD0__cpuBellowsManMove
 #define func_80229260 func_80229260__cpuBellowsManMove
 #define func_802292D0 func_802292D0__cpuBellowsManMove
-#define func_8022B640 func_8022B640__cpuBellowsManMove
+#define battleRand battleRand__cpuBellowsManMove
 #define cpuBellowsManMoveInit_G cpuBellowsManMoveInit_G__cpuBellowsManMove
 #define cpuBellowsManMoveInit_S2 cpuBellowsManMoveInit_S2__cpuBellowsManMove
 struct cpuBellowsManMoveInit_S2 {
@@ -179,7 +179,7 @@ struct cpuBellowsManMoveInit_G {
 extern struct cpuBellowsManMoveInit_G D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_8022B640(s32);
+extern s32 battleRand(s32);
 
 
 struct cpuBellowsManMove_StructY {
@@ -273,7 +273,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -288,12 +288,12 @@ extern void func_802292D0(void *, void *);
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8022B640
+#undef battleRand
 #define B_801BBBF0 B_801BBBF0__cpuBellowsManMove_c03f4e28
 #define D_801BBBF0 D_801BBBF0__cpuBellowsManMove_c03f4e28
 #define D_801BBC8C D_801BBC8C__cpuBellowsManMove_c03f4e28
@@ -303,12 +303,12 @@ extern void func_802292D0(void *, void *);
 #define func_8001EAD0 func_8001EAD0__cpuBellowsManMove_c03f4e28
 #define func_8001EB64 func_8001EB64__cpuBellowsManMove_c03f4e28
 #define func_8010843C func_8010843C__cpuBellowsManMove_c03f4e28
-#define func_80228C20 func_80228C20__cpuBellowsManMove_c03f4e28
+#define battleAngleToOpponent battleAngleToOpponent__cpuBellowsManMove_c03f4e28
 #define func_80228D90 func_80228D90__cpuBellowsManMove_c03f4e28
 #define func_80228FD0 func_80228FD0__cpuBellowsManMove_c03f4e28
 #define func_80229260 func_80229260__cpuBellowsManMove_c03f4e28
 #define func_802292D0 func_802292D0__cpuBellowsManMove_c03f4e28
-#define func_8022B640 func_8022B640__cpuBellowsManMove_c03f4e28
+#define battleRand battleRand__cpuBellowsManMove_c03f4e28
 #define cpuBellowsManMove_StructA cpuBellowsManMove_StructA__cpuBellowsManMove_c03f4e28
 #define cpuBellowsManMove_StructG cpuBellowsManMove_StructG__cpuBellowsManMove_c03f4e28
 #define cpuBellowsManMove_StructO cpuBellowsManMove_StructO__cpuBellowsManMove_c03f4e28
@@ -345,7 +345,7 @@ extern struct cpuBellowsManMove_StructG B_801BBBF0;
 #define D_801BBBF0 B_801BBBF0
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_8022B640(s32);
+extern s32 battleRand(s32);
 struct cpuBellowsManMove_StructQ {
     u8 pad0[0xC];
     struct cpuBellowsManMove_StructO *unkC;
@@ -403,7 +403,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -527,7 +527,7 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
                     *(u16 *)(sp50 + 4) = 0x8000;
                     if (a1->unk6 == a1->unk4 && a1->unk38 == 0) {
                         a1->unk2D8 = 0xA;
-                        a1->unk2D9 = func_8022B640(2);
+                        a1->unk2D9 = battleRand(2);
                     }
                 } else {
                     if (sp40->unk9C == 2) {
@@ -549,32 +549,32 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
         }
         if (a1->unk6 < 0x64) {
             if ((f64)D_801BBBF0.unkB90 < 30.0) {
-                sinVal = func_8001EB64((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
-                cosVal = func_8001EAD0((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
+                sinVal = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
+                cosVal = func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
                 p = sp4C->unk2C;
                 x = p->unk4;
                 y = p->unk8;
                 z = p->unkC;
                 if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
-                    sp56 = (s16)(func_80228C20(arg0) + sp54 + 0x1000) & 0x1FFF;
+                    sp56 = (s16)(battleAngleToOpponent(arg0) + sp54 + 0x1000) & 0x1FFF;
                 } else {
-                    sinVal = func_8001EB64((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF);
-                    cosVal = func_8001EAD0((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF);
+                    sinVal = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF);
+                    cosVal = func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF);
                     p = sp4C->unk2C;
                     x = p->unk4;
                     y = p->unk8;
                     z = p->unkC;
                     if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
-                        sp56 = (s16)(func_80228C20(arg0) + sp54 + 0xC00) & 0x1FFF;
+                        sp56 = (s16)(battleAngleToOpponent(arg0) + sp54 + 0xC00) & 0x1FFF;
                     } else {
-                        sinVal = func_8001EB64((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF);
-                        cosVal = func_8001EAD0((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF);
+                        sinVal = func_8001EB64((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF);
+                        cosVal = func_8001EAD0((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF);
                         p = sp4C->unk2C;
                         x = p->unk4;
                         y = p->unk8;
                         z = p->unkC;
                         if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
-                            sp56 = (s16)(func_80228C20(arg0) + sp54 - 0xC00) & 0x1FFF;
+                            sp56 = (s16)(battleAngleToOpponent(arg0) + sp54 - 0xC00) & 0x1FFF;
                         }
                     }
                 }
@@ -585,7 +585,7 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
                 sp40->unk9C = 3;
             }
         } else {
-            sp56 = (s16)(func_80228C20(arg0) + sp54) & 0x1FFF;
+            sp56 = (s16)(battleAngleToOpponent(arg0) + sp54) & 0x1FFF;
             *(s16 *)(sp50 + 6) = (s32)(-func_8001EB64(sp56) * 80.0f);
             *(s16 *)(sp50 + 8) = (s32)(func_8001EAD0(sp56) * 80.0f);
             if (arg0->unk9C == 0x1F) {
@@ -603,12 +603,12 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8022B640
+#undef battleRand
 #undef cpuBellowsManMove_StructA
 #undef cpuBellowsManMove_StructG
 #undef cpuBellowsManMove_StructO
@@ -625,12 +625,12 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuBellowsManMove
 #define func_8001EB64 func_8001EB64__cpuBellowsManMove
 #define func_8010843C func_8010843C__cpuBellowsManMove
-#define func_80228C20 func_80228C20__cpuBellowsManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuBellowsManMove
 #define func_80228D90 func_80228D90__cpuBellowsManMove
 #define func_80228FD0 func_80228FD0__cpuBellowsManMove
 #define func_80229260 func_80229260__cpuBellowsManMove
 #define func_802292D0 func_802292D0__cpuBellowsManMove
-#define func_8022B640 func_8022B640__cpuBellowsManMove
+#define battleRand battleRand__cpuBellowsManMove
 #undef B_801BBBF0
 #undef D_801BBC8C
 #undef D_801BBCAC
@@ -639,19 +639,19 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
 #undef func_802292D0
-#undef func_8022B640
+#undef battleRand
 #undef cpuBellowsManMoveInit_G
 #undef cpuBellowsManMoveInit_S2
 
 
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 void cpuBellowsManChooseAttack(u8 *arg0, u8 *arg1, u8 *arg2) {
     if (((*(u32 *)(arg2 + 0x30) << 11) >> 30) != 0) {
@@ -659,14 +659,14 @@ void cpuBellowsManChooseAttack(u8 *arg0, u8 *arg1, u8 *arg2) {
         *(s16 *)(arg0 + 0x9A) = 8;
     } else if ((*(u32 *)(arg1 + 0x38) >> 31) != 0) {
         arg1[0x2D8] = 2;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
-    } else if (func_8022B640(3) == 0) {
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
+    } else if (battleRand(3) == 0) {
         arg1[0x2D8] = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
         arg0[0x92] = 0;
     } else {
         arg1[0x2D8] = 1;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
         arg0[0x92] = 1;
     }
     arg0[0xA1] = arg1[0x2D8];
@@ -679,7 +679,7 @@ struct cpuBellowsManAttackThinkInit_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80229500();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
@@ -703,7 +703,7 @@ void cpuBellowsManAttackThinkInit(struct cpuBellowsManAttackThinkInit_Struct *ar
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuBellowsManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuBellowsManAttackThink);
+    gobjSetMidProc(arg0, cpuBellowsManAttackThink);
 }
 #undef cpuBellowsManAttackThink
 
@@ -919,7 +919,7 @@ void cpuBellowsManAttackThink(cpuBellowsManAttackThink_StructA *arg0, s32 arg1) 
     }
     if (status == 7) {
         arg0->unkB0 = D_8038D9D0;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a3, a2) != 0) {

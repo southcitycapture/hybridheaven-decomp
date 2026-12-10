@@ -15,7 +15,7 @@ struct func_801FD884_Struct {
     f32 unk9C;
     f32 unkA0;
 };
-s32 func_80108590(f32, f32, f32, f32, f32, f32);
+s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 
 void func_801FD884(struct func_801FD884_Struct *arg0, s32 arg1) {
     f32 d[6];
@@ -32,7 +32,7 @@ void func_801FD884(struct func_801FD884_Struct *arg0, s32 arg1) {
     d[1] = arg0->unk48;
     arg0->unk98 += d[1];
     arg0->unkA0 = arg0->unkA0 + arg0->unk9C;
-    if ((arg0->unkA0 >= 150.0f) || (temp_fv0 = arg0->unk90, temp_fv1 = arg0->unk94, temp_ft4 = arg0->unk98, (func_80108590(temp_fv0 - (temp_ft5 * two), temp_fv1 - (d[2] * two), temp_ft4 - (d[1] * two), temp_fv0 - temp_ft5, temp_fv1 - d[2], temp_ft4 - d[1]) != 0))) {
+    if ((arg0->unkA0 >= 150.0f) || (temp_fv0 = arg0->unk90, temp_fv1 = arg0->unk94, temp_ft4 = arg0->unk98, (colLineTestPlayer(temp_fv0 - (temp_ft5 * two), temp_fv1 - (d[2] * two), temp_ft4 - (d[1] * two), temp_fv0 - temp_ft5, temp_fv1 - d[2], temp_ft4 - d[1]) != 0))) {
         func_801FDB3C((s32)arg0);
     }
 }

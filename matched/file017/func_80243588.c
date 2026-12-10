@@ -32,7 +32,7 @@ void func_80243588(struct func_80243588_StructSelf *arg0, s32 arg1)
         }
     }
     if (timer == 165) {
-        func_80020718(10);
+        sndPlay(10);
     }
     if (timer == 180) {
         ((struct func_80243588_StructGlobal *)&D_801BBBF0)->unk4 = 50;

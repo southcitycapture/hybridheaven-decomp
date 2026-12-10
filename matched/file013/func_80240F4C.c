@@ -22,7 +22,7 @@ void func_80240F4C(struct func_80240F4C_Self *arg0, s32 arg1)
   arg0->unk90 = arg0->unk90 - 1.0f;
   if (var_v0 == 0)
   {
-    func_80126E88(((*((u16 *) (*((void **) D_80171CEC[arg0->unk36])))) & 0x0FFFFFFF) & 0xFFFF, arg0);
-    func_80005700(arg0);
+    func_80126E88(((*((u16 *) (*((void **) gKindTable[arg0->unk36])))) & 0x0FFFFFFF) & 0xFFFF, arg0);
+    gobjDestroy(arg0);
   }
 }

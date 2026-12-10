@@ -30,7 +30,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern func_8036F528_Vec D_80387B7C;
 extern void func_8013A2E0();
-void func_800058DC(s32, void *);
+void gobjSetMidProc(s32, void *);
 extern void func_8036F5E8();
 
 void func_8036F528(s32 arg0, s32 arg1) {
@@ -47,5 +47,5 @@ void func_8036F528(s32 arg0, s32 arg1) {
     func_8013A2E0(arg1, fr.v);
     var_v0->unk390 = 2;
     var_v0->unk33 = (u8) ((var_v0->unk33 & 0xFFE7) | 0x10);
-    func_800058DC(arg0, &func_8036F5E8);
+    gobjSetMidProc(arg0, &func_8036F5E8);
 }

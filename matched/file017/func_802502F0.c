@@ -36,7 +36,7 @@ void func_802502F0(struct func_802503CC_Struct *arg0)
             func_8024CF18(D_8025DE00, i);
         }
         func_8015115C(D_8025DE00, D_80259274);
-        func_80020718(0x185);
-        func_800058DC((s32)arg0, (void (*)())((void (*)(struct func_8024B444_Struct *arg0, struct func_8024B444_Arg1 *arg1))func_802503CC));
+        sndPlay(0x185);
+        gobjSetMidProc((s32)arg0, (void (*)())((void (*)(struct func_8024B444_Struct *arg0, struct func_8024B444_Arg1 *arg1))func_802503CC));
     }
 }

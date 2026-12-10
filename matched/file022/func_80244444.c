@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80005700();
+extern void gobjDestroy();
 
 struct func_80244444_Struct {
     u8 pad[0xA0];
@@ -28,7 +28,7 @@ void func_80244444(struct func_80244444_Struct *arg0, struct func_80244444_Outer
         var_v0 = temp_a0->unk4B;
         var_v0 += temp_v1;
         if (var_v0 < 0) {
-            func_80005700(arg0, arg1);
+            gobjDestroy(arg0, arg1);
             return;
         }
         if (var_v0 >= 0x100) {

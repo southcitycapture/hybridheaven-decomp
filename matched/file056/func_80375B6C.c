@@ -38,7 +38,7 @@ extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_8011AAF4(u8 *, s32, s32, u8, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern u8 D_80388F60[];
 extern u8 D_80388FA0[];
 
@@ -64,7 +64,7 @@ s32 func_80375B6C(func_80375B6C_StructArg *arg0, u8 arg1) {
     func_80375B6C_StructArg *actor = arg0;
 
     count = 0;
-    angle = func_8012C6B4(0x20) << 8;
+    angle = randInt(0x20) << 8;
     dx = (player = actor->mid->pos,
           other = ((func_80375B6C_StructGlobal *)&D_801BBBF0)->mid->pos,
           player->x - other->x);
@@ -77,7 +77,7 @@ s32 func_80375B6C(func_80375B6C_StructArg *arg0, u8 arg1) {
         var_fv1 = 20.0f;
     }
     *distancePtr = var_fv1;
-    *distancePtr += (f32)func_8012C6B4(0xA);
+    *distancePtr += (f32)randInt(0xA);
     destZ = &v[4];
 loop_3:
     switch (mode) {
@@ -102,7 +102,7 @@ generic:
         var_fs1 = (f32)(((f64)(other->y + player->y) * 0.5) + 15.0);
         var_fs2 = (f32)((f64)(other->z + player->z) * 0.5);
         var_fs4 = (*distancePtr * func_8001EAD0(angle)) + var_fs0;
-        v[5] = (f32)((f64)((f32)func_8012C6B4(0xA) + var_fs1) - 5.0);
+        v[5] = (f32)((f64)((f32)randInt(0xA) + var_fs1) - 5.0);
         *destZ = (*distancePtr * func_8001EB64(angle)) + var_fs2;
         break;
     }

@@ -44,7 +44,7 @@ void obj145Init(struct obj145Init_A *arg0, struct obj145Init_Out **arg1) {
     u32 v;
     func_8001F74C(arg0);
     func_80005F6C(arg0, D_80164F40);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     v = arg0->unk38->unk10 >> 24;
     if (v == 0) {
         func_8012C89C(arg0, 0, 0x507, 3);
@@ -76,7 +76,7 @@ void obj145Init(struct obj145Init_A *arg0, struct obj145Init_Out **arg1) {
     (*arg1)->unk30->unk18 = 1.0f;
     (*arg1)->unk30->unk1C = 1.0f;
     (*arg1)->unk30->unk20 = 1.0f;
-    func_800062F8(*arg1, 0x80000500);
+    dobjSetPriority(*arg1, 0x80000500);
     arg0->unk90 = 0x1E;
-    func_800058DC((s32)arg0, obj145Main);
+    gobjSetMidProc((s32)arg0, obj145Main);
 }

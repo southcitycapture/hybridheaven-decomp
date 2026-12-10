@@ -6,7 +6,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void func_802237B0(void *arg0, s32 arg1);
-extern void func_80222450(void *arg0, s32 arg1, u16 arg2, void *arg3);
+extern void battleFighterReturnToReady(void *arg0, s32 arg1, u16 arg2, void *arg3);
 
 typedef struct func_8036265C_Struct {
     u8 pad[0x38];
@@ -35,5 +35,5 @@ void func_8036265C(func_8036265C_Arg *arg0, s32 arg1)
   var_v0->unk38_7 = 0;
   var_v0->unk38_56 = 0;
   value = ((u16 *) temp_a3->unk7C)[3];
-  func_80222450(arg0, arg1, value, temp_a3);
+  battleFighterReturnToReady(arg0, arg1, value, temp_a3);
 }

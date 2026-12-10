@@ -1,7 +1,7 @@
 #include "common.h"
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 extern u8 D_80164F40[];
-extern u32 *D_80171CEC[];
+extern u32 *gKindTable[];
 struct func_801F38B8_Node {
     u8 pad0[0x8];
     f32 unk8;
@@ -28,11 +28,11 @@ struct func_801F38B8_Base {
     struct func_801F38B8_Mid *unkE0;
 };
 extern struct func_801F38B8_Base D_801BBBF0;
-extern s32 func_8000522C(u16, s32);
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
-extern void func_800062F8(void *, s32);
+extern s32 resSegToAddr(u16, s32);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
+extern void dobjSetPriority(void *, s32);
 extern s32 func_8000C3B0(void *);
 extern void func_8012636C(void *, s32);
 extern void func_8012C89C(void *, s32, u32, s32);
@@ -134,8 +134,8 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
     f64 h;
 
     if (*(s32 *)(BASE + 0xE0) != 0) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         arg0->unk2C |= 0xC20;
         func_8012636C(arg0, 0);
         x = arg0->unk38;
@@ -150,9 +150,9 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
             arg0->unk24->unk30->unk8 = (f32)((obj012Init_Data *)x)->unk8 / 10.0 + 0.5;
         }
         func_8012C89C(arg0, 0, arg0->unk38->unk18 >> 20, (arg0->unk38->unk18 >> 16) & 0xF);
-        arg0->unk74 = func_8000522C(*(u16 *)D_80171CEC[arg0->unk36][0],
-                                    ((s32 *)D_80171CEC[arg0->unk36][1])[((arg0->unk38->unk18 >> 16) & 0xF) + 1]);
-        func_800062F8(arg1[0], 0x80000C00);
+        arg0->unk74 = resSegToAddr(*(u16 *)gKindTable[arg0->unk36][0],
+                                    ((s32 *)gKindTable[arg0->unk36][1])[((arg0->unk38->unk18 >> 16) & 0xF) + 1]);
+        dobjSetPriority(arg1[0], 0x80000C00);
         {
             u8 i;
             i = 0;
@@ -170,8 +170,8 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
             x = &arg1[1];
             spawn = *(obj012Init_Spawn *)D_80164F40;
             spawn.unk4 = 0x80000400;
-            func_80005E44(arg0, &spawn);
-            func_80006214(arg0);
+            dobjCreate(arg0, &spawn);
+            gobjCollectDobjs(arg0);
             func_8012636C(arg0, 1);
             (*(obj012Init_Mid **)x)->unk30->unk8 = arg1[0]->unk30->unk8;
             (*(obj012Init_Mid **)x)->unk30->unk24 |= 0x100;
@@ -182,6 +182,6 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
             (*(obj012Init_Mid **)x)->unk30->unk4A = 0xFF;
             func_8012C89C(arg0, 1, arg0->unk38->unk18 >> 20, ((arg0->unk38->unk18 >> 16) & 0xF) + 2);
         }
-        func_800058DC(arg0, obj012Main);
+        gobjSetMidProc(arg0, obj012Main);
     }
 }

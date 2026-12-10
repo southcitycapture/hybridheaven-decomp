@@ -26,7 +26,7 @@ void func_80252A54(func_80252A54_A0 *arg0, func_80252A54_A1 *arg1) {
             t = func_8001EB64(a);
             func_8011AAF4(D_8025D628, 0x355, arg0, 0, 1, 0.0f, s * 100.0f + 150.0, 45.0f, t * 100.0f + 125.0, 0.0f, 150.0f, 12.0f, 125.0f, 0.0f, 35.0f, -1, -1);
             func_8015115C(D_8025DE10, D_802594C0);
-            func_80020718(0x228);
+            sndPlay(0x228);
         } else {
             func_801C4058(arg0, -0.15f, -0.25f, 0);
         }
@@ -34,7 +34,7 @@ void func_80252A54(func_80252A54_A0 *arg0, func_80252A54_A1 *arg1) {
         if (arg1->unk1C->unk30->unk4B >= 0xFC) {
             arg1->unk1C->unk22 = 0;
             arg0->unk3C = 0;
-            func_800058DC(arg0, func_80252C14);
+            gobjSetMidProc(arg0, func_80252C14);
         }
     }
 }

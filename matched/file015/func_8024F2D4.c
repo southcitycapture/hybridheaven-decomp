@@ -31,6 +31,6 @@ void func_8024F2D4(func_8024F2D4_Arg0 *arg0, func_8024F2D4_Obj **arg1) {
     temp_v0->unk12 = (s16) (temp_v0->unk12 - 0x3A);
     if (func_80010550((void **) temp_a2, temp_a1, (void **) temp_a2) != 0) {
         func_800179B0(D_80254E1C);
-        func_800058DC(arg0, func_8024F334);
+        gobjSetMidProc(arg0, func_8024F334);
     }
 }

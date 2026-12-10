@@ -7,7 +7,7 @@ struct func_801C2E20_Struct10 {
     f32 unk8;
 };
 extern struct func_801C2E20_Struct10 D_801E0B10;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern void func_8012A7F4(void *, s32, s32, s32);
 extern s32 func_8012AE54(void *, s32, s32, f32);
@@ -38,7 +38,7 @@ void func_801C2C80(struct func_801C2820_S0 *arg0, s32 arg1) {
     sp34 = arg0->unk5C;
     if (B->unk1B4 & 1) {
         B->unk1B4 = B->unk1B4 & 0xFFFE;
-        func_800058DC(arg0, func_801C2580);
+        gobjSetMidProc(arg0, func_801C2580);
         return;
     }
     arg0->unk24->unk2C->unk12 += B->unk1D0;
@@ -62,7 +62,7 @@ void func_801C2C80(struct func_801C2820_S0 *arg0, s32 arg1) {
             arg0->unk48 = 0.0f;
             param->unk0 = 0x01680041;
             param->unk6 = 0;
-            func_800058DC(arg0, func_801C2E20);
+            gobjSetMidProc(arg0, func_801C2E20);
         }
     }
 }

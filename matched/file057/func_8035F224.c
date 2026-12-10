@@ -13,9 +13,9 @@ typedef struct func_8035FCF8_Sub {
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 func_80010550(s32, s32);
-extern s32 func_802233B0();
+extern s32 battleFighterStartKnockOut();
 extern void func_802237B0(void *arg0, s32 arg1);
 extern s32 func_802320DC();
 extern u16 func_80011590();
@@ -62,7 +62,7 @@ void func_8035F224(void *arg0, s32 arg1) {
         other = D_801BC3D8;
     }
     if (entry->unk2 <= 0 || entry->bf2 != 0) {
-        func_802233B0(arg0, arg1, entry);
+        battleFighterStartKnockOut(arg0, arg1, entry);
         return;
     }
     if (((func_8035F224_Globals *)D_801BBBF0)->unk1031 != 0xF) {
@@ -75,7 +75,7 @@ void func_8035F224(void *arg0, s32 arg1) {
                     func_8035F8D8(arg0, arg1);
                     return;
                 }
-                func_800058DC(arg0, func_8035F544);
+                gobjSetMidProc(arg0, func_8035F544);
                 return;
             }
         }
@@ -86,7 +86,7 @@ void func_8035F224(void *arg0, s32 arg1) {
                 return;
             }
             if (sp1E != 0) {
-                func_800058DC(arg0, func_8035F6B4);
+                gobjSetMidProc(arg0, func_8035F6B4);
             }
         }
     }

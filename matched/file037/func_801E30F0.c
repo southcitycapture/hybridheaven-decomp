@@ -38,9 +38,9 @@ s32 func_801E30F0(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i != 7; i++) {
-        func_80005E44(D_8038D8CC, D_801E6978);
+        dobjCreate(D_8038D8CC, D_801E6978);
     }
-    func_80006214(D_8038D8CC);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x444, 1);
     func_8012C89C(D_8038D8CC, 1, 0x444, 2);
     func_8012C89C(D_8038D8CC, 2, 0x263, 0);

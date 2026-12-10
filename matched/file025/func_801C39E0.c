@@ -40,12 +40,12 @@ void func_801C39E0(func_801C39E0_Struct *arg0, s32 arg1) {
         D_801DA2B0 = 0;
         D_801DA2B4 = 0;
         D_801DA2B8 = 0;
-        func_80005700();
+        gobjDestroy();
         return;
     }
     if (D_801DA2B8 != 0) {
         D_801DA2B8 = 0;
-        func_800058DC(arg0, func_801C3940);
+        gobjSetMidProc(arg0, func_801C3940);
         return;
     }
     if (arg0->unk9C >= arg0->unk98) {

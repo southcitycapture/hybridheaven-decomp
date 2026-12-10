@@ -40,7 +40,7 @@ typedef struct func_801CF2D4_Struct {
 } func_801CF2D4_Struct;
 void func_801CF2D4(func_801CF2D4_Struct *arg0, func_801CF2D4_Slot **arg1);
 
-extern void func_800058DC(void *arg0, s32 arg1);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
 s32 func_801CE0E8(void *arg0, s8 *a1);
 
 
@@ -86,6 +86,6 @@ void func_801CF1D0(func_801CF1D0_Struct *arg0, func_801CF1D0_Struct1 **arg1) {
             p->unk1C = t;
             p->unk18 = t;
         }
-        func_800058DC(arg0, (s32)func_801CF2D4);
+        gobjSetMidProc(arg0, (s32)func_801CF2D4);
     }
 }

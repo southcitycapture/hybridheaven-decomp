@@ -7,7 +7,7 @@ struct cpuBeastShockwaveAttackThinkInit_Struct {
     s16 unk98;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 void cpuBeastShockwaveChooseAttack(void *, void *, void *);
 extern s32 D_801BBCCC;
@@ -32,5 +32,5 @@ void cpuBeastShockwaveAttackThinkInit(struct cpuBeastShockwaveAttackThinkInit_St
     func_80229500(arg0, var_a1, var_a2);
     cpuBeastShockwaveChooseAttack(arg0, var_a1, var_a2);
     arg0->unk98 = 5;
-    func_800058DC(arg0, cpuBeastShockwaveAttackThink);
+    gobjSetMidProc(arg0, cpuBeastShockwaveAttackThink);
 }

@@ -45,7 +45,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8022559C();
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90(void *);
 extern void func_80228E5C(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -117,8 +117,8 @@ void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
             arg0->unk90++;
             var_a1->unk328 = 3;
             var_a1->unk329 = 0;
-            sp24 = (f64)(func_8001EB64((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0;
-            var_a1->unk32A = (s16)(func_8001EF38(sp24, (f64)(func_8001EAD0((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0) - sp3C) & 0x1FFF;
+            sp24 = (f64)(func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0;
+            var_a1->unk32A = (s16)(func_8001EF38(sp24, (f64)(func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0) - sp3C) & 0x1FFF;
             a0 = BF38(var_a1)->f38_0;
             if (a0 != 0 && BF38(var_a1)->f38_3) { arg0->unk92 = 4; a0 = BF38(var_a1)->f38_0; }
             if (a0 == 0) { arg0->unk92 = 1; }
@@ -128,7 +128,7 @@ void cpuPigManMove(struct cpuPigManMove_StructAA *arg0, s32 arg1) {
         arg = U8_32(var_a1);
         if ((arg & 3) == 2U) { U8_32(var_a1) = arg & 0xFFFC; }
         if (G0.unkB90 > 30.0f && var_a1->unk6 >= 100 && !(var_a1->unkA6 & 1)) { sp38->unk4 = 0x8000; return; }
-        temp_a1 = (s16)(func_80228C20(arg0) + sp3C) & 0x1FFF;
+        temp_a1 = (s16)(battleAngleToOpponent(arg0) + sp3C) & 0x1FFF;
         if (G0.unkB90 > 35.0f) { arg0->unk9A = 30; }
         v = arg0->unk9A-- > 0;
         if (v) { sp38->unk2 = 0x2000; sp38->unk6 = -func_8001EB64(temp_a1) * 40.0f; sp38->unk8 = func_8001EAD0(temp_a1) * 40.0f; return; }

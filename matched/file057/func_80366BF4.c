@@ -23,9 +23,9 @@ typedef struct func_80366BF4_G {
 
 extern func_80366BF4_G D_801BBBF0;
 extern u8 D_801BCC21;
-extern s32 func_802233B0();
-extern void func_8022397C();
-extern void func_80222450();
+extern s32 battleFighterStartKnockOut();
+extern void battleFighterOpenDefenceCommand();
+extern void battleFighterReturnToReady();
 
 void func_80366BF4(s32 arg0, s32 arg1)
 {
@@ -54,7 +54,7 @@ void func_80366BF4(s32 arg0, s32 arg1)
   {
     if ((v0->unk2 <= 0) || (v0->f1 != 0))
     {
-      func_802233B0(arg0);
+      battleFighterStartKnockOut(arg0);
       return;
     }
     if ((a0->unk2 <= 0) || (a0->f1 != 0))
@@ -67,12 +67,12 @@ void func_80366BF4(s32 arg0, s32 arg1)
     {
       if (((*((u16 *) (&v0->pad0[0x30]))) & 7) == 5)
       {
-        func_8022397C(arg0);
+        battleFighterOpenDefenceCommand(arg0);
         return;
       }
       if ((v0->f2 != 4) || (a0->unk2 <= 0))
       {
-        func_80222450(arg0, arg1, 5);
+        battleFighterReturnToReady(arg0, arg1, 5);
       }
     }
   }

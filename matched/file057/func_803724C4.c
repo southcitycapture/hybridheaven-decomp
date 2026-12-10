@@ -15,5 +15,5 @@ void func_803724C4(struct func_803724C4_Struct *arg0, s32 arg1) {
     f32 sp78 = arg0->unk80;
     func_801CE1C8(arg0, 0x2C, sp84, sp70, sp7C, 0xFF, 0xFF, 0xFF, 0x80, 0xFF, 0xFF, 0xFF, 0x80, 0, 0xFF, 0x80, 0, 0, 0xFF, 0x80, 0, 1, 0xA, (0.1f), (0.35f), (0.01f), 0.0f, 5);
     func_801CE3F8(arg0, 0x2E, sp84, *(s32 *)&sp78, sp7C, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0x80, 0x20, 1, 0xC, (0.055f), 1);
-    func_800058DC(arg0, func_8037118C);
+    gobjSetMidProc(arg0, func_8037118C);
 }

@@ -23,7 +23,7 @@ void obj079Main(obj079Main_Struct *arg0, s32 arg1) {
             if (func_80133A24(0x135) != 0) {
                 if (func_80133A24(0x136) != 0) {
                     arg0->unk3C = 0;
-                    func_800058DC(arg0, func_80257E48);
+                    gobjSetMidProc(arg0, func_80257E48);
                 }
             }
         }

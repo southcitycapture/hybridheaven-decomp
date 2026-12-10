@@ -42,7 +42,8 @@ BIN_O     := $(patsubst assets/%.bin,$(BUILD)/assets/%.o,$(BIN_IN))
 SHIFT_BOOT ?= main:0x40 file008:0x40 file024:0x10 file025:0x10 file026:0x10 file100:0x10
 # Then the gameplay suite (tools/hh/shift_play.py, scripts in tools/hh/play/, docs/SHIFTABLE.md sections 11-12): new
 # game into the first stage and its pause menu, a creature battle, the cutscenes and room 64 by warp, the stages
-# 014-023 by warp, file099's level select, and one battle per creature kind (files 058-098). Each padded ROM plays the
+# 014-023 by warp, file099's level select, a stretch of the first stage played without warps (stage1), and one
+# battle per creature kind (files 058-098). Each padded ROM plays the
 # scripts that load one of its padded segments; every screenshot must equal the matching ROM's (frames the matching
 # ROM does not reproduce are skipped), the run must not hang, and the overlays must load in the same order. Default:
 # every overlay the scripts run, padded together in one ROM per group of overlays that share RAM.

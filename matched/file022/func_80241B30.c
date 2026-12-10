@@ -1,19 +1,19 @@
 #include "context.h"
-typedef struct func_80240B0C_StructVec {
+typedef struct obj130ScriptRun_StructVec {
     s32 unk0;
     f32 unk4;
     f32 unk8;
     f32 unkC;
-} func_80240B0C_StructVec;
-typedef struct func_80240B0C_StructMid {
+} obj130ScriptRun_StructVec;
+typedef struct obj130ScriptRun_StructMid {
     u8 pad0[0x2C];
-    func_80240B0C_StructVec *unk2C;
-} func_80240B0C_StructMid;
+    obj130ScriptRun_StructVec *unk2C;
+} obj130ScriptRun_StructMid;
 typedef struct obj131Main_Sub {
     u8 pad0[0x63];
     u8 unk63;
 } obj131Main_Sub;
-typedef struct func_80241F2C_Vec {
+typedef struct obj155ScriptRun_Vec {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -21,14 +21,14 @@ typedef struct func_80241F2C_Vec {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80241F2C_Vec;
-typedef struct func_80241F2C_Mid {
+} obj155ScriptRun_Vec;
+typedef struct obj155ScriptRun_Mid {
     u8 pad0[0x2C];
-    func_80241F2C_Vec *unk2C;
-} func_80241F2C_Mid;
-typedef struct func_80241F2C_Glob {
+    obj155ScriptRun_Vec *unk2C;
+} obj155ScriptRun_Mid;
+typedef struct obj155ScriptRun_Glob {
     u8 pad0[0xE8];
-    func_80241F2C_Mid * volatile unkE8;
+    obj155ScriptRun_Mid * volatile unkE8;
     u8 pad1[0x104C - 0xEC];
     s32 unk104C;
     s32 unk1050;
@@ -36,7 +36,7 @@ typedef struct func_80241F2C_Glob {
     s32 unk1058;
     s32 unk105C;
     s32 unk1060;
-} func_80241F2C_Glob;
+} obj155ScriptRun_Glob;
 
 extern void func_80020744(s32 arg0);
 extern s32 D_801BCCF0;

@@ -3,7 +3,7 @@
 extern u8 D_800892B0[];
 extern const u8 D_801CF2F4[];
 extern void (*D_801CCB04)(void *, s32, u8);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern void func_80020744(s32);
 extern void func_801C72F8();
 extern void D_800058DC(void *, void *);
@@ -39,7 +39,7 @@ void func_801C70E8(func_801C70E8_Arg0 *arg0, s32 arg1) {
     } else if (temp_a3 & 0x8000) {
         func_80020744(0x104);
         arg0->unk3C = 0x14;
-        func_80020718(7);
+        sndPlay(7);
         D_800058DC(arg0, func_801C72F8);
         return;
     }

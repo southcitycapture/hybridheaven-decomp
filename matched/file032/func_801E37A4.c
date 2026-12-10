@@ -40,9 +40,9 @@ s32 func_801E37A4(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i != 2; i++) {
-        func_80005E44(D_8038D8CC, func_8038D830 + 0x5C);
+        dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
     }
-    func_80006214(D_8038D8CC);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x43A, 2);
     func_8012C89C(D_8038D8CC, 1, 0x43A, 1);
     P[0]->unk0->unk30->unk4 = 0.0f;

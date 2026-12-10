@@ -32,7 +32,7 @@ s32 func_801E5644(s32 arg0, s32 arg1) {
     }
     if (func_801CEE30(0x4100000, 9) != 0 || func_801CEE30(0x4100000, 0x12) != 0) {
         q = ROOT->p8->p8->p24->p2C;
-        func_8038D33C(q->f4, q->unk8, *(s32 *)((u8 *)q + 0xC), 0x677, 1.20000005f, 1.0f);
+        func_8038D33C(q->f4, q->unk8, *(s32 *)&q->fC, 0x677, 1.20000005f, 1.0f);
     }
     return 0x1D;
 }

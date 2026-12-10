@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_80248C48[];
 extern u16 D_80249500;
-extern void func_800058DC(void *a0, void *a1);
+extern void gobjSetMidProc(void *a0, void *a1);
 typedef struct func_802408F0_Struct {
     u8 pad[0x5C];
     void *unk5C;
@@ -28,7 +28,7 @@ typedef struct func_8024092C_StructC {
     s32 pad8;
     s32 param;
 } func_8024092C_StructC;
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void func_8013A28C(s32, func_8024092C_StructB);
 extern u32 func_8000E634(func_8024092C_StructB *);
 
@@ -40,7 +40,7 @@ void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
     u16 n;
     s32 id;
 
-    n = func_8012C6B4(2);
+    n = randInt(2);
     id = arg0->id;
     switch (id) {
     case 0x29:
@@ -106,5 +106,5 @@ void func_8024092C(func_8024092C_StructA *arg0, s32 arg1)
     func_8013A28C(arg1, local);
     time = func_8000E634(&local);
     func_80240DA4((func_80240DA4_SC *) arg0, entry->param, time / 10.0, 10);
-    func_800058DC(arg0, func_80240BD4);
+    gobjSetMidProc(arg0, func_80240BD4);
 }

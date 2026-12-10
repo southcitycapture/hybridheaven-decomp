@@ -15,7 +15,7 @@ extern u8 D_80252B64[];
 extern u8 D_80258C48[];
 extern u8 D_80258C84[];
 #define G ((struct func_8024806C_StructGlobal *)&D_801BBBF0)
-void func_800058DC(s32, void *);
+void gobjSetMidProc(s32, void *);
 s32 func_800178E8();
 void func_800179B0(void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -57,6 +57,6 @@ void func_80247DA0(s32 arg0, s32 arg1) {
         p.f14 = 1.0f;
         func_801C2F0C(2, (s16 *)&p);
         func_800179B0(D_80252B64);
-        func_800058DC(arg0, (void *)func_80247FA4);
+        gobjSetMidProc(arg0, (void *)func_80247FA4);
     }
 }

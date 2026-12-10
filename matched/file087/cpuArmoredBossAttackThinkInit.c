@@ -16,7 +16,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 cpuArmoredBossChooseAttack();
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void cpuArmoredBossAttackThink();
 
 void cpuArmoredBossAttackThinkInit(struct cpuArmoredBossAttackThinkInit_Struct *arg0, s32 arg1) {
@@ -38,5 +38,5 @@ void cpuArmoredBossAttackThinkInit(struct cpuArmoredBossAttackThinkInit_Struct *
     arg0->unkA0 = 5;
     arg0->unk98 = 0;
     cpuArmoredBossChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuArmoredBossAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuArmoredBossAttackThink);
 }

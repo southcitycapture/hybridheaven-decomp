@@ -35,12 +35,12 @@ extern void func_8012636C(void *arg0, s32 arg1);
 extern s32 func_8012C97C(s32 arg0, s32 arg1);
 extern void func_8012D918(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
-void obj099Init(struct obj099Init_Arg *arg0, struct func_80246B34_StructObj **arg1) {
-    struct func_80246B34_StructInit sp28;
+void obj099Init(struct obj099Init_Arg *arg0, struct obj098ChildSetup_StructObj **arg1) {
+    struct obj098ChildSetup_StructInit sp28;
     sp28 = D_80164F40;
     sp28.unk4 = 0x80000900;
-    func_80005E44((s32)arg0, &sp28);
-    func_80006214((s32)arg0);
+    dobjCreate((s32)arg0, &sp28);
+    gobjCollectDobjs((s32)arg0);
     func_8012636C(arg0, 0);
     func_8012C89C(arg0, 0, 0x3A0, 5);
     func_8012D918(arg0, 0x3A0, 7, 0, 0);
@@ -59,5 +59,5 @@ void obj099Init(struct obj099Init_Arg *arg0, struct func_80246B34_StructObj **ar
     arg0->unk86 = arg0->unk24->unk30->unk12;
     arg0->unk88 = 0;
     func_8001F74C((s32) arg0);
-    func_800058DC((s32) arg0, obj099Main);
+    gobjSetMidProc((s32) arg0, obj099Main);
 }

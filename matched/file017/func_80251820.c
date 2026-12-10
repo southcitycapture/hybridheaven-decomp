@@ -56,9 +56,9 @@ typedef struct func_80251820_Ctx {
 
 typedef struct func_80251820_V { s32 w[4]; } func_80251820_V;
 
-extern void func_800058DC();
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc();
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012CF8C(void *, s32 *, s32, s32);
@@ -79,22 +79,22 @@ void func_80251820(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
     /* the 16-byte global at 0x80164F40; its type is only declared later in the file */
     *(func_80251820_V *) sp38 = *(func_80251820_V *) D_80164F40__func_80251820;
     sp38[1] = 0x80000900;
-    func_80005E44(arg0, sp38);
+    dobjCreate(arg0, sp38);
     sp38[1] = 0x80000900;
-    func_80005E44(arg0, sp38);
+    dobjCreate(arg0, sp38);
     sp38[1] = 0x80000600;
-    func_80005E44(arg0, sp38);
+    dobjCreate(arg0, sp38);
     sp38[1] = 0x80000900;
-    func_80005E44(arg0, sp38);
+    dobjCreate(arg0, sp38);
     sp38[1] = 0x80000600;
-    func_80005E44(arg0, sp38);
+    dobjCreate(arg0, sp38);
     sp38[1] = 0x80000600;
-    func_80005E44(arg0, sp38);
+    dobjCreate(arg0, sp38);
     sp38[1] = 0x80000900;
-    func_80005E44(arg0, sp38);
+    dobjCreate(arg0, sp38);
     sp38[1] = 0x80000300;
-    func_80005E44(arg0, sp38);
-    func_80006214(arg0);
+    dobjCreate(arg0, sp38);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0x302, 4);
     arg1->unk0->unk30->unk24 = arg1->unk0->unk30->unk24 | 0x500;
     arg1->unk0->unk30->unk30 = (s32) D_802594D0 | 0x40000000;
@@ -178,5 +178,5 @@ void func_80251820(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
     arg0->unk2C = 0x800;
     arg0->unk74 = func_8012C97C(0x302, 5);
     func_8001F74C(arg0);
-    func_800058DC(arg0, (void *) func_80251E6C);
+    gobjSetMidProc(arg0, (void *) func_80251E6C);
 }

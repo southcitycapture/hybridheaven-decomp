@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuMookManMoveInit();
 extern void cpuMookManAttackThinkInit();
-u32 D_8038D9F0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuMookManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuMookManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D9F0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuMookManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuMookManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuMookManMove();
 
 void cpuMookManMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &cpuMookManMove);
+    gobjSetMidProc(arg0, &cpuMookManMove);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuMookManMove
@@ -27,7 +27,7 @@ void cpuMookManMoveInit(s32 arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuMookManMove
 #define func_8001EB64 func_8001EB64__cpuMookManMove
 #define func_8001EF38 func_8001EF38__cpuMookManMove
-#define func_80228C20 func_80228C20__cpuMookManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuMookManMove
 #define func_80228D90 func_80228D90__cpuMookManMove
 #define func_80228FD0 func_80228FD0__cpuMookManMove
 #define func_80229260 func_80229260__cpuMookManMove
@@ -120,7 +120,7 @@ typedef struct cpuMookManMove_StructE {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -139,7 +139,7 @@ extern u8 D_801BBCAC[];
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -154,7 +154,7 @@ extern u8 D_801BBCAC[];
 #define func_8001EAD0 func_8001EAD0__cpuMookManMove_ecebcdb5
 #define func_8001EB64 func_8001EB64__cpuMookManMove_ecebcdb5
 #define func_8001EF38 func_8001EF38__cpuMookManMove_ecebcdb5
-#define func_80228C20 func_80228C20__cpuMookManMove_ecebcdb5
+#define battleAngleToOpponent battleAngleToOpponent__cpuMookManMove_ecebcdb5
 #define func_80228D90 func_80228D90__cpuMookManMove_ecebcdb5
 #define func_80228FD0 func_80228FD0__cpuMookManMove_ecebcdb5
 #define func_80229260 func_80229260__cpuMookManMove_ecebcdb5
@@ -251,7 +251,7 @@ typedef struct cpuMookManMove_StructE {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -270,7 +270,7 @@ extern u8 D_801BBCAC[];
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -289,7 +289,7 @@ extern u8 D_801BBCAC[];
 #define func_8001EAD0 func_8001EAD0__cpuMookManMove_914686d1
 #define func_8001EB64 func_8001EB64__cpuMookManMove_914686d1
 #define func_8001EF38 func_8001EF38__cpuMookManMove_914686d1
-#define func_80228C20 func_80228C20__cpuMookManMove_914686d1
+#define battleAngleToOpponent battleAngleToOpponent__cpuMookManMove_914686d1
 #define func_80228D90 func_80228D90__cpuMookManMove_914686d1
 #define func_80228FD0 func_80228FD0__cpuMookManMove_914686d1
 #define func_80229260 func_80229260__cpuMookManMove_914686d1
@@ -386,7 +386,7 @@ typedef struct cpuMookManMove_StructE {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -524,8 +524,8 @@ void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
             arg0->unk90++;
             a1->unk328 = 3;
             a1->unk329 = 0;
-            sp24 = (f32)((f64)(func_8001EB64((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0);
-            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0)) - sp34) & 0x1FFF;
+            sp24 = (f32)((f64)(func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0);
+            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0)) - sp34) & 0x1FFF;
             if (a1->flags.bits.f31 && a1->flags.bits.f28) {
                 arg0->unk92 = 4;
             }
@@ -546,7 +546,7 @@ void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
             return;
         }
         if (v < 0x30) {
-            ang = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+            ang = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
             sp30->unk2 = 0x2000;
             sp30->unk6 = -func_8001EB64(ang) * 40.0f;
             sp30->unk8 = func_8001EAD0(ang) * 40.0f;
@@ -564,7 +564,7 @@ void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -584,7 +584,7 @@ void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuMookManMove_ecebcdb5
 #define func_8001EB64 func_8001EB64__cpuMookManMove_ecebcdb5
 #define func_8001EF38 func_8001EF38__cpuMookManMove_ecebcdb5
-#define func_80228C20 func_80228C20__cpuMookManMove_ecebcdb5
+#define battleAngleToOpponent battleAngleToOpponent__cpuMookManMove_ecebcdb5
 #define func_80228D90 func_80228D90__cpuMookManMove_ecebcdb5
 #define func_80228FD0 func_80228FD0__cpuMookManMove_ecebcdb5
 #define func_80229260 func_80229260__cpuMookManMove_ecebcdb5
@@ -604,7 +604,7 @@ void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -624,7 +624,7 @@ void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuMookManMove
 #define func_8001EB64 func_8001EB64__cpuMookManMove
 #define func_8001EF38 func_8001EF38__cpuMookManMove
-#define func_80228C20 func_80228C20__cpuMookManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuMookManMove
 #define func_80228D90 func_80228D90__cpuMookManMove
 #define func_80228FD0 func_80228FD0__cpuMookManMove
 #define func_80229260 func_80229260__cpuMookManMove
@@ -640,7 +640,7 @@ void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -671,8 +671,8 @@ struct cpuMookManChooseAttack_StructC {
 };
 
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 void cpuMookManChooseAttack(struct cpuMookManChooseAttack_StructA *arg0, struct cpuMookManChooseAttack_StructB *arg1, struct cpuMookManChooseAttack_StructC *arg2) {
     if (((arg2->unk30 << 0xB) >> 0x1E) != 0) {
@@ -681,14 +681,14 @@ void cpuMookManChooseAttack(struct cpuMookManChooseAttack_StructA *arg0, struct 
     } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = 2;
-        func_80229CE0(arg0, arg1, 0);
+        battleCpuPickTechnique(arg0, arg1, 0);
     } else {
-        if (func_8022B640(2) == 0) {
+        if (battleRand(2) == 0) {
             arg1->unk2D8 = 0;
         } else {
             arg1->unk2D8 = 1;
         }
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     }
     arg0->unkA1 = arg1->unk2D8;
     arg0->unkA2 = arg1->unk2D9;
@@ -722,7 +722,7 @@ void cpuMookManAttackThinkInit(struct cpuMookManAttackThinkInit_Struct *arg0, vo
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuMookManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuMookManAttackThink);
+    gobjSetMidProc(arg0, cpuMookManAttackThink);
 }
 #undef cpuMookManAttackThink
 
@@ -815,7 +815,7 @@ void cpuMookManAttackThink(cpuMookManAttackThink_StructO *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = D_8038D7D8;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a3, a2) != 0) {

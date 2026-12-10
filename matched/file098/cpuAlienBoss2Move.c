@@ -8,7 +8,7 @@ typedef struct cpuAlienBoss2AttackThink_StructG {
 extern cpuAlienBoss2AttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
-extern s32 func_8022B640();
+extern s32 battleRand();
 extern void cpuAlienBoss2AttackThink();
 
 
@@ -87,7 +87,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern u8 func_8022559C(s32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228E5C();
 extern void func_80228FD0();
@@ -137,7 +137,7 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
     }
     if (GG->unk1031 >= 7 && GG->unk1031 != 0xF) {
         arg0->unk98 = 0;
-        arg0->unk92 = arg0->unk95 = *((u8 *)arg0 + 0x99);
+        arg0->unk92 = arg0->unk95 = arg0->unk98;
     }
     if (GG->unk1031 != 5) {
         return;
@@ -233,7 +233,7 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
                 arg0->unk91 = 0;
                 if (s1->unk6 == s1->unk4 && TOP(s1) == 0) {
                     s1->unk2D8 = 0xA;
-                    s1->unk2D9 = func_8022B640(2);
+                    s1->unk2D9 = battleRand(2);
                 }
                 return;
             }
@@ -244,8 +244,8 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
             arg0->unk90++;
             s1->unk328 = 3;
             s1->unk329 = 0;
-            sp20 = func_8001EB64(func_80228C20(arg0) + 0x800) * 80.0f / 20.0;
-            s1->unk32A = (s16)(func_8001EF38(sp20, func_8001EAD0(func_80228C20(arg0) + 0x800) * 80.0f / 20.0) - sp34) & 0x1FFF;
+            sp20 = func_8001EB64(battleAngleToOpponent(arg0) + 0x800) * 80.0f / 20.0;
+            s1->unk32A = (s16)(func_8001EF38(sp20, func_8001EAD0(battleAngleToOpponent(arg0) + 0x800) * 80.0f / 20.0) - sp34) & 0x1FFF;
             if (TOP(s1) != 0 && s1->b28) {
                 arg0->unk92 = 4;
             }
@@ -265,14 +265,14 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
         arg0->unk98 = 0x14;
     }
     if (arg0->unk98-- > 0) {
-        s1 = (cpuAlienBoss2Move_StructS *)(s32)(s16)func_80228C20(arg0);
+        s1 = (cpuAlienBoss2Move_StructS *)(s32)(s16)battleAngleToOpponent(arg0);
         sp36 = func_8001EAD0(arg0->unk9C * 0x10) * 1024.0f + (f32)(s32)s1 + (f32)sp34;
         sp36 &= 0x1FFF;
         *(s16 *)(sp30 + 2) = 0x2000;
         *(s16 *)(sp30 + 6) = (s32)(-func_8001EB64(sp36) * 40.0f);
         *(s16 *)(sp30 + 8) = (s32)(func_8001EAD0(sp36) * 40.0f);
     } else {
-        sp36 = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+        sp36 = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
         if (sp27 >= 0x15 || GG->unkB90 > 20.0f) {
             *(s16 *)(sp30 + 6) = (s32)(-func_8001EB64(sp36) * 80.0f);
             *(s16 *)(sp30 + 8) = (s32)(func_8001EAD0(sp36) * 80.0f);

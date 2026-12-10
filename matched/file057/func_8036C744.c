@@ -65,10 +65,10 @@ void func_8036C744(struct func_80369C7C_Obj1 *arg0, s32 arg1) {
         if (a3->unk2D8 == 0xF && a3->unk2DB != 0) {
             s0->unk2DA = 0;
             a3->unk2DB = 1;
-            func_80006214(sp34);
+            gobjCollectDobjs(sp34);
             func_8036BA40(sp34, D_8008DA88);
-            func_80006214(arg0);
-            func_800058DC((s32)arg0, func_8036B14C);
+            gobjCollectDobjs(arg0);
+            gobjSetMidProc((s32)arg0, func_8036B14C);
             return;
         }
         rec = func_8036BF98(s0);
@@ -78,27 +78,27 @@ void func_8036C744(struct func_80369C7C_Obj1 *arg0, s32 arg1) {
         t0->unk82 = rec->unk8;
         t0->unk7C->unk8 = (s32)t0->unk7C;
         func_8036C054((s32)s0->unk314, (s32)arg0, arg1);
-        func_8013AE20((s32)arg0, arg1, 0);
+        humanoidSetHandModels((s32)arg0, arg1, 0);
         s0->unk2DE = 0;
         s0->unk2EC = (f32)(u32)s0->unk2D4->unk12 / 100.0;
         if (s0->unk2EC <= 0.0f) {
             s0->unk2EC = 1.0f;
         }
-        func_800058DC((s32)arg0, func_8036CC5C);
+        gobjSetMidProc((s32)arg0, func_8036CC5C);
         if ((a3->unk2D8 == 0xE || a3->unk2D8 == 0xE) && a3->unk2DB != 0) {
             if (func_8036AA8C(sp34) != 0) {
                 if (func_8036AB2C(sp34) != 0) {
                     s0->unk2DA = 0;
                     a3->unk2DB = 1;
-                    func_80006214(sp34);
+                    gobjCollectDobjs(sp34);
                     func_8036D938(sp34, D_8008DA88);
-                    func_80006214(arg0);
+                    gobjCollectDobjs(arg0);
                     return;
                 }
             }
         }
         s0->unk2DA = 1;
         a3->unk2DB = 0;
-        func_800058DC((s32)sp34, func_8036B0D4);
+        gobjSetMidProc((s32)sp34, func_8036B0D4);
     }
 }

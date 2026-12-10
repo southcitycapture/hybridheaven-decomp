@@ -5,7 +5,7 @@ extern s8 D_8017DD92;
 extern u8 D_8017DD7E[];
 extern u8 D_8017DD84[];
 
-s32 func_80152890(u8 arg0)
+s32 battleModeCountCreatures(u8 arg0)
 {
   s32 var_v1;
   s32 var_a0;
@@ -64,14 +64,14 @@ s32 func_80152890(u8 arg0)
   return var_v1 & 0xFF;
 }
 
-#define D_80183AD0 D_80183AD0__func_80152980
-#define func_80140274 func_80140274__func_80152980
-#define func_801402AC func_801402AC__func_80152980
-extern u16 D_80183AD0;
-extern s32 func_80140274(u8 *);
-extern s32 func_801402AC(u8 *);
+#define gBattleCreatureTable gBattleCreatureTable__battleModeGetCreature
+#define pakSelectedAreaPak1 pakSelectedAreaPak1__battleModeGetCreature
+#define pakSelectedAreaPak2 pakSelectedAreaPak2__battleModeGetCreature
+extern u16 gBattleCreatureTable;
+extern s32 pakSelectedAreaPak1(u8 *);
+extern s32 pakSelectedAreaPak2(u8 *);
 
-u16 func_80152980(u8 arg0, u8 arg1) {
+u16 battleModeGetCreature(u8 arg0, u8 arg1) {
     u8 *ptr;
     u16 *entry;
     u8 count;
@@ -84,8 +84,8 @@ u16 func_80152980(u8 arg0, u8 arg1) {
     }
     count = 0;
     index = 0;
-    if ((!arg0 && func_80140274(ptr) < 3) ||
-        (arg0 && func_801402AC(ptr) < 3)) {
+    if ((!arg0 && pakSelectedAreaPak1(ptr) < 3) ||
+        (arg0 && pakSelectedAreaPak2(ptr) < 3)) {
         if (arg1 == 0) return 0x11C;
         if (arg1 == 1) return 0x11B;
     } else {
@@ -110,18 +110,18 @@ u16 func_80152980(u8 arg0, u8 arg1) {
         index++;
     }
     index--;
-    entry = (u16 *)((u8 *)&D_80183AD0 + index * 12);
+    entry = (u16 *)((u8 *)&gBattleCreatureTable + index * 12);
     return *entry;
 }
-#undef D_80183AD0
-#undef func_80140274
-#undef func_801402AC
+#undef gBattleCreatureTable
+#undef pakSelectedAreaPak1
+#undef pakSelectedAreaPak2
 
 
 extern s8 D_8017DD8A;
 extern s8 D_8017DD8B;
 
-void func_80152BC8(u8 arg0, s8 arg1) {
+void battleModeAddHandicap(u8 arg0, s8 arg1) {
     s8 *var_v0;
 
     if (!arg0) {
@@ -132,30 +132,30 @@ void func_80152BC8(u8 arg0, s8 arg1) {
     *var_v0 += arg1;
 }
 
-extern u16 D_80183AD0;
+extern u16 gBattleCreatureTable;
 
-typedef struct func_80152C04_Struct {
+typedef struct battleModeGetCreatureName_Struct {
     u16 id;
     u8 pad[2];
     s32 value;
     u8 pad2[4];
-} func_80152C04_Struct;
+} battleModeGetCreatureName_Struct;
 
-s32 func_80152C04(u16 arg0) {
+s32 battleModeGetCreatureName(u16 arg0) {
     u8 i;
 
     i = 0;
-    while (arg0 != ((func_80152C04_Struct *)&D_80183AD0)[i].id && i < 0x2C) {
+    while (arg0 != ((battleModeGetCreatureName_Struct *)&gBattleCreatureTable)[i].id && i < 0x2C) {
         i++;
     }
-    return ((func_80152C04_Struct *)&D_80183AD0)[i].value;
+    return ((battleModeGetCreatureName_Struct *)&gBattleCreatureTable)[i].value;
 }
 
 
 extern u8 D_8017DC89;
 extern u8 D_8017DD27;
 
-u8 func_80152C68(s32 arg0) {
+u8 battleModeGetLevel(s32 arg0) {
     s32 *p = &arg0;
 
     arg0 &= 0xFF;
@@ -166,11 +166,11 @@ u8 func_80152C68(s32 arg0) {
 }
 
 
-extern u8 D_8017DD7C;
+extern u8 gBattleModeRecord;
 extern u8 D_8017DD7D;
 
-#define D_8017DD7C D_8017DD7C__func_80152C90
-extern u8 D_8017DD7C[];
+#define gBattleModeRecord gBattleModeRecord__func_80152C90
+extern u8 gBattleModeRecord[];
 
 
 
@@ -178,7 +178,7 @@ u8 func_80152C90(u8 arg0) {
     u8 var_v1;
 
     if (arg0 == 0) {
-        var_v1 = D_8017DD7C[0];
+        var_v1 = gBattleModeRecord[0];
     } else {
         var_v1 = D_8017DD7D;
     }
@@ -187,7 +187,7 @@ u8 func_80152C90(u8 arg0) {
     }
     return var_v1;
 }
-#undef D_8017DD7C
+#undef gBattleModeRecord
 
 
 extern s16 D_8017DD8C;
@@ -196,7 +196,7 @@ extern s16 D_8017DD8E;
 
 
 
-void func_80152CC8(u8 arg0, u16 arg1) {
+void battleModeSetCreature(u8 arg0, u16 arg1) {
     *(arg0 == 0 ? &D_8017DD8C : &D_8017DD8E) = arg1;
 }
 
@@ -205,7 +205,7 @@ void func_80152CC8(u8 arg0, u16 arg1) {
 
 
 
-void func_80152CF8(s32 arg0) {
+void battleModeSetMode(s32 arg0) {
     s32 *p;
     p = &arg0;
     D_8017DD92 = *p + 1;
@@ -213,7 +213,7 @@ void func_80152CF8(s32 arg0) {
 
 
 
-void func_80152D0C(s32 arg0) {
+void battleModeSetPlayerCreature(s32 arg0) {
     s32 *p = &arg0;
 
     arg0 &= 0xFF;
@@ -227,22 +227,22 @@ void func_80152D0C(s32 arg0) {
 
 extern s8 D_8017DD93;
 
-void func_80152D3C(s32 arg0) {
+void battleModeSetClearFlag(s32 arg0) {
     s32 *p = &arg0;
     D_8017DD93 = arg0;
 }
 
 
-typedef struct func_80152D4C_Struct {
+typedef struct battleModePickOpponents_Struct {
     u8 pad0[0x18];
     u16 unk18[5];
-} func_80152D4C_Struct;
+} battleModePickOpponents_Struct;
 
-extern s32 func_8012C6B4(s32 arg0);
-#define func_80152980 func_80152980__decl190
-extern u16 func_80152980(s32 arg0, s32 arg1);
+extern s32 randInt(s32 arg0);
+#define battleModeGetCreature battleModeGetCreature__decl190
+extern u16 battleModeGetCreature(s32 arg0, s32 arg1);
 
-void func_80152D4C(void) {
+void battleModePickOpponents(void) {
     u8 sp[5];
     u8 v;
     u8 j;
@@ -250,18 +250,18 @@ void func_80152D4C(void) {
     u8 t;
 
     n = 0;
-    v = func_80152890(0) - 2;
+    v = battleModeCountCreatures(0) - 2;
     if (v < 5) {
-        ((func_80152D4C_Struct *)&D_8017DD7C)->unk18[2] =
-            (((func_80152D4C_Struct *)&D_8017DD7C)->unk18[1] =
-                 (((func_80152D4C_Struct *)&D_8017DD7C)->unk18[0] = 0x51, 0x52),
+        ((battleModePickOpponents_Struct *)&gBattleModeRecord)->unk18[2] =
+            (((battleModePickOpponents_Struct *)&gBattleModeRecord)->unk18[1] =
+                 (((battleModePickOpponents_Struct *)&gBattleModeRecord)->unk18[0] = 0x51, 0x52),
              0x50);
-        ((func_80152D4C_Struct *)&D_8017DD7C)->unk18[4] =
-            (((func_80152D4C_Struct *)&D_8017DD7C)->unk18[3] = 0x53, 0xF9);
+        ((battleModePickOpponents_Struct *)&gBattleModeRecord)->unk18[4] =
+            (((battleModePickOpponents_Struct *)&gBattleModeRecord)->unk18[3] = 0x53, 0xF9);
         return;
     }
     do {
-        sp[n] = func_8012C6B4(v) + 2;
+        sp[n] = randInt(v) + 2;
         if (!n) {
             n++;
         } else if (n == 1 && sp[1] != sp[0]) {
@@ -286,13 +286,13 @@ void func_80152D4C(void) {
         }
     }
     for (n = 0; n < 5; n++) {
-        ((func_80152D4C_Struct *)&D_8017DD7C)->unk18[n] = func_80152980(0, sp[n]);
+        ((battleModePickOpponents_Struct *)&gBattleModeRecord)->unk18[n] = battleModeGetCreature(0, sp[n]);
     }
 }
-#undef func_80152980
+#undef battleModeGetCreature
 
 
-typedef struct func_80152F7C_Struct {
+typedef struct battleModeSetNextOpponent_Struct {
     u8 pad0[0x12];
     u16 unk12;
     u8 pad1[2];
@@ -301,39 +301,39 @@ typedef struct func_80152F7C_Struct {
     u16 unk18[3];
     u8 pad3[4];
     u8 unk22;
-} func_80152F7C_Struct;
+} battleModeSetNextOpponent_Struct;
 
 
-#define D_STRUCT (*(func_80152F7C_Struct *) &D_8017DD7C)
+#define D_STRUCT (*(battleModeSetNextOpponent_Struct *) &gBattleModeRecord)
 
-void func_80152F7C(void) {
+void battleModeSetNextOpponent(void) {
     if (D_STRUCT.unk16 == 2) {
-        if (func_80152890(0) < 3) {
-            D_STRUCT.unk12 = D_80183AD0;
+        if (battleModeCountCreatures(0) < 3) {
+            D_STRUCT.unk12 = gBattleCreatureTable;
             return;
         }
-        D_STRUCT.unk12 = func_80152980(0, (D_STRUCT.unk22 + 2) & 0xFF);
+        D_STRUCT.unk12 = battleModeGetCreature(0, (D_STRUCT.unk22 + 2) & 0xFF);
         return;
     }
     D_STRUCT.unk12 = D_STRUCT.unk18[D_STRUCT.unk22];
 }
 
 
-u16 func_80153008(void) {
+u16 battleModeGetOpponentRoom(void) {
     s32 var_v1;
     s32 stride;
 
     var_v1 = 0;
     stride = 0xC;
-    if ((u16)D_8017DD8E != *(u16 *)((u8 *)&D_80183AD0)) {
+    if ((u16)D_8017DD8E != *(u16 *)((u8 *)&gBattleCreatureTable)) {
         do {
             var_v1 = (var_v1 + 1) & 0xFF;
             stride = 0xC;
-            if ((u16)D_8017DD8E == *(u16 *)((u8 *)&D_80183AD0 + var_v1 * stride)) {
+            if ((u16)D_8017DD8E == *(u16 *)((u8 *)&gBattleCreatureTable + var_v1 * stride)) {
                 break;
             }
         } while (var_v1 < 0x29);
     }
-    return *(u16 *)((u8 *)&D_80183AD0 + var_v1 * stride + 8);
+    return *(u16 *)((u8 *)&gBattleCreatureTable + var_v1 * stride + 8);
 }
 

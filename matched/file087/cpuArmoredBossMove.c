@@ -5,9 +5,9 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_8022B640();
+extern s32 battleRand();
 extern f32 func_8001EAD0(s16), func_8001EB64(s16);
-extern s32 func_8001EF38(f32, f32), func_80228C20(), func_80228D90(), func_80229260();
+extern s32 func_8001EF38(f32, f32), battleAngleToOpponent(), func_80228D90(), func_80229260();
 extern void func_80228FD0(), func_802292D0();
 typedef struct cpuArmoredBossMove_StructG {
     u8 pad0[0xDC]; s32 unkDC; u8 pad1[0x152]; s16 unk232;
@@ -91,7 +91,7 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
                                 B8(a1,0x32) &= 0xFFFC;
                                 sp30->unk4 = 0x8000;
                                 if (a1->unk6 == a1->unk4 && a1->unk2FC >= 6 && !BF(a1)->f38_0) {
-                                    a1->unk2D8 = 10; a1->unk2D9 = func_8022B640(2,a1);
+                                    a1->unk2D8 = 10; a1->unk2D9 = battleRand(2,a1);
                                 }
                                 arg0->unk91 = 0; arg0->unk98++;
                             }
@@ -100,8 +100,8 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
                         arg0->unk90++;
                         a1->unk328 = 3;
                         a1->unk329 = 0;
-                        sp20 = func_8001EB64(func_80228C20(arg0)+0x800)*80.0f/20.0;
-                        a1->unk32A = (s16)(func_8001EF38(sp20,func_8001EAD0(func_80228C20(arg0)+0x800)*80.0f/20.0)-sp34) & 0x1FFF;
+                        sp20 = func_8001EB64(battleAngleToOpponent(arg0)+0x800)*80.0f/20.0;
+                        a1->unk32A = (s16)(func_8001EF38(sp20,func_8001EAD0(battleAngleToOpponent(arg0)+0x800)*80.0f/20.0)-sp34) & 0x1FFF;
                         arg1 = BF(a1)->f38_0;
                         if (arg1 && BF(a1)->f38_3) { arg0->unk92 = 4; arg1 = BF(a1)->f38_0; }
                         if (!arg1) arg0->unk92 = 1;
@@ -114,24 +114,24 @@ void cpuArmoredBossMove(A *arg0, s32 arg1) {
                 if (GG.unkB90 > 60.0f || arg0->unk9A) {
                     if (GG.unkB90 > 60.0f) arg0->unk9A = 30; else arg0->unk9A--;
                     if (!(a1->unkA6 & 16) && a1->unk6 >= 100 && func_80228D90(arg0)) { sp30->unk4 = 0x8000; return; }
-                    sp30->unk2 = 0x2000; sp36 = func_80228C20(arg0)+sp34;
+                    sp30->unk2 = 0x2000; sp36 = battleAngleToOpponent(arg0)+sp34;
                     sp30->unk6 = -func_8001EB64(sp36)*40.0f; sp30->unk8 = func_8001EAD0(sp36)*40.0f; return;
                 }
                 if ((arg0->unk9C & 255) < 0x20) {
-                    sp36 = func_80228C20(arg0)+sp34+0x800;
+                    sp36 = battleAngleToOpponent(arg0)+sp34+0x800;
                     sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f; return;
                 }
                 if ((arg0->unk9C & 255) >= 0x40) {
                     if ((arg0->unk9C & 255) < 0x80) {
-                        sp36 = func_80228C20(arg0)+sp34+0x1800;
+                        sp36 = battleAngleToOpponent(arg0)+sp34+0x1800;
                         sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f; return;
                     }
                     if ((arg0->unk9C & 255) < 0xA0) {
-                        sp36 = func_80228C20(arg0)+sp34+0x800;
+                        sp36 = battleAngleToOpponent(arg0)+sp34+0x800;
                         sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f; return;
                     }
                     if ((arg0->unk9C & 255) >= 0xC0 && (arg0->unk9C & 255) < 0xE0) {
-                        sp36 = func_80228C20(arg0)+sp34;
+                        sp36 = battleAngleToOpponent(arg0)+sp34;
                         sp30->unk6 = -func_8001EB64(sp36)*80.0f; sp30->unk8 = func_8001EAD0(sp36)*80.0f;
                     }
                 }

@@ -2,7 +2,7 @@
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern void func_800208C4(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C3B10(s32);
@@ -30,9 +30,9 @@ void func_80248CAC(func_80248CAC_Struct *arg0, s32 arg1)
     {
       func_801C3B2C(2);
       func_801C3B10(1);
- t = ((s16) (((u16) arg0->unk9C) - 0xE3)) & 0x1FFF; a = t; s = func_8001EAD0(a); func_8011AAF4(D_8025CAF0, 0x14E, arg0, 0, 1, f = 0.0f, (s * 30.0f) + D_801BBCD0->unk2C->unk4, -185.0f, (func_8001EB64((s16) t) * 30.0f) + D_801BBCD0->unk2C->unkC, f, D_801BBCD0->unk2C->unk4, -185.0f, D_801BBCD0->unk2C->unkC, f, 35.0f, -1, -1); arg0->unkA0 = f; func_800208C4(0x44); func_80020718(0x12F);
+ t = ((s16) (((u16) arg0->unk9C) - 0xE3)) & 0x1FFF; a = t; s = func_8001EAD0(a); func_8011AAF4(D_8025CAF0, 0x14E, arg0, 0, 1, f = 0.0f, (s * 30.0f) + D_801BBCD0->unk2C->unk4, -185.0f, (func_8001EB64((s16) t) * 30.0f) + D_801BBCD0->unk2C->unkC, f, D_801BBCD0->unk2C->unk4, -185.0f, D_801BBCD0->unk2C->unkC, f, 35.0f, -1, -1); arg0->unkA0 = f; func_800208C4(0x44); sndPlay(0x12F);
       D_80258C18 = 0;
-      func_800058DC(arg0, func_80248E64);
+      gobjSetMidProc(arg0, func_80248E64);
       return;
     }
   }

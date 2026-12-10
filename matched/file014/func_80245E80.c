@@ -16,7 +16,7 @@ void func_80245E80(struct func_80245E80_StructObj *arg0, s32 arg1)
     u16 old;
 
     child = arg0->unk5C;
-    if (func_8012CE9C(arg1, child, *(struct func_802438E4_Table *)&D_802484C4, 10) == 0) {
+    if (func_8012CE9C(arg1, child, *(struct obj035Think_Table *)&D_802484C4, 10) == 0) {
         func_80010550(arg1, child);
         old = arg0->unkA2;
         arg0->unkA2 = old - 1;
@@ -25,7 +25,7 @@ void func_80245E80(struct func_80245E80_StructObj *arg0, s32 arg1)
             func_801268F4(0);
             arg0->unk94 = arg0->unkA4;
             func_801FBB30();
-            func_800058DC(arg0, func_80245FE4);
+            gobjSetMidProc(arg0, func_80245FE4);
         }
     }
 }

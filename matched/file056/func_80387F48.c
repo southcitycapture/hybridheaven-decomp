@@ -1,6 +1,6 @@
 #include "common.h"
-extern u16 D_8017DC40;
-extern void func_800058DC(s32, void *);
+extern u16 gPlayerParams;
+extern void gobjSetMidProc(s32, void *);
 void func_80388388(void *arg0, s32 *arg1);
 
 
@@ -21,9 +21,9 @@ typedef struct func_80387F48_Struct {
     u8 pad9D[0x13];
     s32 unkB0;
 } func_80387F48_Struct;
-extern s32 func_80116E80(u16);
-extern s32 func_8013D5F4(u8);
-extern s32 func_80006214(void *);
+extern s32 camera_create(u16);
+extern s32 itemGetName(u8);
+extern s32 gobjCollectDobjs(void *);
 extern s32 D_8001B204();
 extern void D_80387DDC();
 extern const u8 D_80389DD0[];
@@ -46,7 +46,7 @@ void func_80387F48(func_80387F48_Struct *arg0, s32 arg1) {
     if (k) {
         return;
     }
-    func_80116E80(0x10);
+    camera_create(0x10);
     D_80387DDC(arg0, 0x2E, 0x33, 0, &sp47);
     D_80387DDC(arg0, 0x3E, 0x33, 1, &sp47);
     D_80387DDC(arg0, 0x4E, 0x33, 1, &sp47);
@@ -61,28 +61,28 @@ void func_80387F48(func_80387F48_Struct *arg0, s32 arg1) {
     D_80387DDC(arg0, 0xDE, 0x33, 1, &sp47);
     D_80387DDC(arg0, 0xEE, 0x33, 1, &sp47);
     D_80387DDC(arg0, 0xFE, 0x33, 2, &sp47);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     if (arg0->unk98 == 0) {
         goto zero;
     }
     k = arg0->unk98 - 1;
     switch (k) {
     case 0:
-        D_8001B204(3, 0x3A, 0x3F, D_80389DD0, 4, func_8013D5F4(0x10));
+        D_8001B204(3, 0x3A, 0x3F, D_80389DD0, 4, itemGetName(0x10));
         D_8001B204(4, 0x3A, 0x4B, D_80389DD8, 4, 2, arg0->unk9A);
         goto end;
     case 1:
-        D_8001B204(3, 0x3A, 0x3F, D_80389DF8, 4, func_8013D5F4(0x11));
+        D_8001B204(3, 0x3A, 0x3F, D_80389DF8, 4, itemGetName(0x11));
         D_8001B204(4, 0x3A, 0x4B, D_80389E00, 4, 2, arg0->unk9A);
         goto end;
     case 2:
-        D_8001B204(3, 0x3A, 0x3F, D_80389E20, 4, func_8013D5F4(0x12));
+        D_8001B204(3, 0x3A, 0x3F, D_80389E20, 4, itemGetName(0x12));
         D_8001B204(4, 0x3A, 0x4B, D_80389E28, 4, 2, arg0->unk9A);
         goto end;
     }
     goto end;
 zero:
-    D_8001B204(3, 0x3A, 0x3F, D_80389E44, 4, func_8013D5F4(arg0->unk92.b[1]));
+    D_8001B204(3, 0x3A, 0x3F, D_80389E44, 4, itemGetName(arg0->unk92.b[1]));
     switch (arg0->unk92.h) {
     case 4:
     case 0xC:
@@ -95,15 +95,15 @@ zero:
     if (arg0->unk90 != 0) {
         v = arg0->unk90;
         if (v == 0xFFFF) {
-            (&D_8017DC40)[1] = (&D_8017DC40)[0];
+            (&gPlayerParams)[1] = (&gPlayerParams)[0];
         } else {
-            (&D_8017DC40)[1] = (&D_8017DC40)[1] + v;
-            if ((&D_8017DC40)[0] < (&D_8017DC40)[1]) {
-                (&D_8017DC40)[1] = (&D_8017DC40)[0];
+            (&gPlayerParams)[1] = (&gPlayerParams)[1] + v;
+            if ((&gPlayerParams)[0] < (&gPlayerParams)[1]) {
+                (&gPlayerParams)[1] = (&gPlayerParams)[0];
             }
         }
     }
 end:
     arg0->unkB0 = 0x3C;
-    func_800058DC((s32)arg0, func_80388388);
+    gobjSetMidProc((s32)arg0, func_80388388);
 }

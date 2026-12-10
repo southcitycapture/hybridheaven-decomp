@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_802407DC[];
-extern void func_801451C0(void *, s32);
-extern s32 func_801453CC();
+extern void dobjSetPaletteColor(void *, s32);
+extern s32 dobjPulseColors();
 
 
 struct func_80227A80_Inner { s16 unk0; s16 unk2; s16 unk4; };
@@ -35,14 +35,14 @@ void func_80227A80(u8 *arg0, struct func_80227A80_Outer *arg1, struct func_80227
     i2->unk0 = i1->unk0 + i1->unk4;
     i2->unk4 = i2->unk4 - i1->unk4;
     if (CURV < 100 && (f64)v1 < 30.0) {
-        func_801451C0(arg1, 3);
+        dobjSetPaletteColor(arg1, 3);
         D_802407DC[arg3] = 1;
         return;
     }
     if (v1 == 100) {
-        func_801453CC(arg1, 0x200, arg3, 0x17, 0x18, 0x22, 0x22);
+        dobjPulseColors(arg1, 0x200, arg3, 0x17, 0x18, 0x22, 0x22);
         return;
     }
-    func_801451C0(arg1, 0x18);
+    dobjSetPaletteColor(arg1, 0x18);
     D_802407DC[arg3] = 0;
 }

@@ -177,7 +177,7 @@ void func_801C278C(s32 arg0, s32 arg1, s32 arg2)
   }
 }
 
-#define D_80171CEC D_80171CEC__func_801C27BC
+#define gKindTable gKindTable__func_801C27BC
 #define func_80016EAC func_80016EAC__func_801C27BC
 #define resCount resCount__func_801C27BC
 #define func_80017014 func_80017014__func_801C27BC
@@ -186,7 +186,7 @@ extern s32 resCount(void);
 extern s32 func_80017014(s32);
 extern void func_80016EAC(u16, s32);
 extern s32 heapMalloc(s32);
-extern u16 **D_80171CEC[];
+extern u16 **gKindTable[];
 
 typedef struct func_801C27BC_Struct {
     s32 unk0;
@@ -199,7 +199,7 @@ s32 func_801C27BC(s32 arg0, func_801C27BC_Struct *arg1, s32 arg2) {
     s32 temp_v0;
 
     func_80017014(resCount());
-    id = (*D_80171CEC[arg0])[arg2] & 0x0FFFFFFF;
+    id = (*gKindTable[arg0])[arg2] & 0x0FFFFFFF;
     if (resFindFile(id) == -1) {
         if (id) {
             if (arg1->unk4 != 0) {
@@ -214,7 +214,7 @@ s32 func_801C27BC(s32 arg0, func_801C27BC_Struct *arg1, s32 arg2) {
     }
     return 0;
 }
-#undef D_80171CEC
+#undef gKindTable
 #undef func_80016EAC
 #undef resCount
 #undef func_80017014

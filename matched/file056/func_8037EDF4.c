@@ -16,15 +16,15 @@ void func_8037EDF4(void *arg0) {
     s = (struct func_8037EDF4_Struct *)D_8038A9C8;
     for (i = 0; i < 6; i++) {
         if (D_8038A950[i] == 1) {
-            func_80145310(s, 0x10, 0x11);
+            dobjSetPaletteColors(s, 0x10, 0x11);
         } else {
-            func_80145310(s, 2, 0);
+            dobjSetPaletteColors(s, 2, 0);
         }
         s = s->unk10;
         if (D_8038A950[i] == 2U) {
-            func_80145310(s, 0x10, 0x11);
+            dobjSetPaletteColors(s, 0x10, 0x11);
         } else {
-            func_80145310(s, 2, 0);
+            dobjSetPaletteColors(s, 2, 0);
         }
         s = s->unk10;
         if (i == ((s8 *)arg0)[0x96]) {

@@ -33,6 +33,6 @@ void func_801C1E74(void *arg0, s32 arg1) {
         ((func_801C1E74_StructBBBF0 *) &D_801BBBF0)->unkEF0 = ((func_801C1E74_StructBBBF0 *) &D_801BBBF0)->unkEF0 & 0xFFBF;
         ((func_801C1E74_StructBBBF0 *) &D_801BBBF0)->unkDC->unk2C = ((func_801C1E74_StructBBBF0 *) &D_801BBBF0)->unkDC->unk2C | 0x40;
         ((func_801C1E74_StructArg *) arg0)->unk54 = ((func_801C1E74_StructBBBF0 *) &D_801BBBF0)->unkEFC;
-        func_800058DC(arg0, &func_801E5010);
+        gobjSetMidProc(arg0, &func_801E5010);
     }
 }

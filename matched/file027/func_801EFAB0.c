@@ -17,15 +17,15 @@ extern struct func_801E390C_Struct1 *D_8038D8D0;
 struct func_801EFAB0_S1 { u8 pad0[4]; f32 x; f32 y; f32 z; u8 pad1[2]; s16 h; u8 pad2[4]; f32 a; f32 b; f32 c; };
 struct func_801EFAB0_S0 { u8 pad[0x30]; struct func_801EFAB0_S1 *p; };
 #define Q(i) ((struct func_801EFAB0_S0 **)D_8038D8D0)[i]->p
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 s32 func_801EFAB0(s32 arg0, s32 arg1) {
     s32 i;
     for (i = 0; i != 8; i++) {
-        func_80005E44(D_8038D8CC, D_8038D88C);
+        dobjCreate(D_8038D8CC, D_8038D88C);
     }
-    func_80006214(D_8038D8CC);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x2D2, 0);
     func_8012C89C(D_8038D8CC, 1, 0x2D4, 0);
     func_8012C89C(D_8038D8CC, 2, 0x2D4, 1);

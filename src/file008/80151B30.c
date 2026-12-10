@@ -1,9 +1,9 @@
 #include "common.h"
 
-s32 func_80151C08(s32 arg0);
-s32 func_80151C40(u8 arg0);
+s32 demoSetRecordFlag(s32 arg0);
+s32 demoSetIndex(u8 arg0);
 
-typedef struct func_80151B30_Struct {
+typedef struct demoJoyInit_Struct {
     u8 pad0[0x1D];
     u8 unk1D;
     u8 pad1[0x16E - 0x1E];
@@ -12,17 +12,17 @@ typedef struct func_80151B30_Struct {
     u32 unk174;
     u8 pad2[0x17A - 0x178];
     u16 unk17A;
-} func_80151B30_Struct;
+} demoJoyInit_Struct;
 
-extern func_80151B30_Struct D_801BBBF0;
-extern s32 func_80151B98(s32 arg0);
-extern s32 func_80151BD0(s32 arg0);
+extern demoJoyInit_Struct D_801BBBF0;
+extern s32 demoSetNextMode(s32 arg0);
+extern s32 demoSetMode(s32 arg0);
 
-void func_80151B30(void) {
-    func_80151B98(1);
-    func_80151BD0(0);
-    func_80151C08(0);
-    func_80151C40(0);
+void demoJoyInit(void) {
+    demoSetNextMode(1);
+    demoSetMode(0);
+    demoSetRecordFlag(0);
+    demoSetIndex(0);
     if (D_801BBBF0.unk17A != 0) {
         D_801BBBF0.unk1D = (u8) (D_801BBBF0.unk17A - 1);
         D_801BBBF0.unk17A = 0;
@@ -35,7 +35,7 @@ void func_80151B30(void) {
 extern s8 D_801BBD5A;
 
 
-u8 func_80151B8C(void) {
+u8 demoGetNextMode(void) {
     return D_801BBD5A;
 }
 
@@ -43,7 +43,7 @@ u8 func_80151B8C(void) {
 
 
 
-s32 func_80151B98(s32 arg0) {
+s32 demoSetNextMode(s32 arg0) {
     s32 *p = &arg0;
     *p &= 0xFF;
     if (*p < 5) {
@@ -56,7 +56,7 @@ s32 func_80151B98(s32 arg0) {
 
 extern u8 D_801BBD5B;
 
-u8 func_80151BC4(void) {
+u8 demoGetMode(void) {
     return D_801BBD5B;
 }
 
@@ -65,7 +65,7 @@ u8 func_80151BC4(void) {
 
 
 
-s32 func_80151BD0(s32 arg0) {
+s32 demoSetMode(s32 arg0) {
     s32 *p;
 
     p = &arg0;
@@ -80,7 +80,7 @@ s32 func_80151BD0(s32 arg0) {
 
 extern u8 D_801BBD5C;
 
-u8 func_80151BFC(void) {
+u8 demoGetRecordFlag(void) {
     return D_801BBD5C;
 }
 
@@ -89,7 +89,7 @@ u8 func_80151BFC(void) {
 
 
 
-s32 func_80151C08(s32 arg0) {
+s32 demoSetRecordFlag(s32 arg0) {
     arg0 = *(u32 *)&arg0 & 0xFF;
     if (arg0 < 2) {
         D_801BBD5C = arg0;
@@ -101,13 +101,13 @@ s32 func_80151C08(s32 arg0) {
 
 extern u8 D_801BBD5D;
 
-u8 func_80151C34(void) {
+u8 demoGetIndex(void) {
     return D_801BBD5D;
 }
 
 
 
-s32 func_80151C40(u8 arg0) {
+s32 demoSetIndex(u8 arg0) {
     arg0 = arg0 & 0xFF;
     if (arg0 < 4) {
         D_801BBD5D = arg0;
@@ -118,24 +118,24 @@ s32 func_80151C40(u8 arg0) {
 
 extern s32 func_80005204(s32);
 extern s32 resFindFile(u16);
-extern u16 func_80125808(u16);
-extern u16 D_80183370[];
+extern u16 fileEnsureLoaded(u16);
+extern u16 gDemoJoyFiles[];
 extern u16 D_80183378[];
 extern s32 D_801BBD60;
 extern s32 D_801BBD64;
 
-s32 func_80151C6C(void) {
+s32 demoJoyLoadData(void) {
     s32 v;
     u16 a;
 
-    v = func_80151B8C();
+    v = demoGetNextMode();
     if ((v != 2) && (v != 4)) {
         return 0;
     }
     if (v != 2) {
         if (v == 4) {
-            a = D_80183378[func_80151C34()];
-            func_80125808(a);
+            a = D_80183378[demoGetIndex()];
+            fileEnsureLoaded(a);
             if (resFindFile(a) == -1) {
                 return 0;
             }
@@ -144,8 +144,8 @@ s32 func_80151C6C(void) {
             goto fail;
         }
     }
-    a = D_80183370[func_80151C34()];
-    func_80125808(a);
+    a = gDemoJoyFiles[demoGetIndex()];
+    fileEnsureLoaded(a);
     if (resFindFile(a) == -1) {
         return 0;
     }
@@ -158,7 +158,7 @@ ok:
 }
 
 
-s32 func_80151D80(void) {
+s32 demoJoyIsLoaded(void) {
     s32 r;
     if (D_801BBD60 == 0) {
         r = 0;
@@ -169,7 +169,7 @@ s32 func_80151D80(void) {
 }
 
 
-typedef struct func_80151DA4_Struct {
+typedef struct demoJoyReadPad_Struct {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -177,9 +177,9 @@ typedef struct func_80151DA4_Struct {
     s16 unk8;
     u8 pad[0x1C - 0xA];
     s32 unk1C;
-} func_80151DA4_Struct;
+} demoJoyReadPad_Struct;
 
-typedef struct func_80151DA4_Rec {
+typedef struct demoJoyReadPad_Rec {
     u16 unk0;
     u16 unk2;
     u8 unk4;
@@ -192,13 +192,13 @@ typedef struct func_80151DA4_Rec {
     s16 unkE;
     u8 unk10;
     u8 unk11;
-} func_80151DA4_Rec;
+} demoJoyReadPad_Rec;
 
-typedef struct func_80151DA4_Rec6 {
+typedef struct demoJoyReadPad_Rec6 {
     u16 w[3];
-} func_80151DA4_Rec6;
+} demoJoyReadPad_Rec6;
 
-typedef struct func_80151DA4_Obj {
+typedef struct demoJoyReadPad_Obj {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
@@ -215,45 +215,45 @@ typedef struct func_80151DA4_Obj {
     s32 unk48;
     s32 unk4C;
     s32 unk50;
-} func_80151DA4_Obj;
+} demoJoyReadPad_Obj;
 
-typedef struct func_80151DA4_Holder {
+typedef struct demoJoyReadPad_Holder {
     u8 pad[0x2C];
-    func_80151DA4_Obj *unk2C;
-} func_80151DA4_Holder;
+    demoJoyReadPad_Obj *unk2C;
+} demoJoyReadPad_Holder;
 
 #define G_U16(o) (*(u16 *)((u8 *)&D_801BBBF0 + (o)))
-#define G_PTR(o) (*(func_80151DA4_Holder **)((u8 *)&D_801BBBF0 + (o)))
+#define G_PTR(o) (*(demoJoyReadPad_Holder **)((u8 *)&D_801BBBF0 + (o)))
 
-extern func_80151DA4_Struct D_80089474;
+extern demoJoyReadPad_Struct D_80089474;
 extern u8 D_800892B0[];
 extern const u8 D_801909F0[];
 extern const u8 D_801909FC[];
 extern const u8 D_80190A08[];
 
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern void func_80020718(s32);
-extern void func_80119F9C(s16 *, s16 *);
-extern void func_8011A0F0(s16 *);
-extern void func_8011A148(s16, s16, s16, s32 *, s32 *, s32 *);
+extern void sndPlay(s32);
+extern void camGetViewAngles(s16 *, s16 *);
+extern void camGetRoll(s16 *);
+extern void camUpFromRoll(s16, s16, s16, s32 *, s32 *, s32 *);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern s32 func_80130078(void);
-extern void func_80133830(void);
-extern void func_80133950(void);
-extern void func_80133A70(void);
+extern s32 roomIsTransitionActive(void);
+extern void flagAClearAll(void);
+extern void flagBClearAll(void);
+extern void evtFlagClearAll(void);
 
 #undef G_PTR
 #undef G_U16
-#define D_80089474 D_80089474__func_80151DA4
-#define func_80151DA4_Holder func_80151DA4_Holder__func_80151DA4
-#define func_80151DA4_Obj func_80151DA4_Obj__func_80151DA4
-#define func_80151DA4_Rec func_80151DA4_Rec__func_80151DA4
-#define func_80151DA4_Rec6 func_80151DA4_Rec6__func_80151DA4
-#define func_80151DA4_Struct func_80151DA4_Struct__func_80151DA4
-#define G_PTR(o) (*(func_80151DA4_Holder **)((u8 *)&D_801BBBF0 + (o)))
+#define D_80089474 D_80089474__demoJoyReadPad
+#define demoJoyReadPad_Holder demoJoyReadPad_Holder__demoJoyReadPad
+#define demoJoyReadPad_Obj demoJoyReadPad_Obj__demoJoyReadPad
+#define demoJoyReadPad_Rec demoJoyReadPad_Rec__demoJoyReadPad
+#define demoJoyReadPad_Rec6 demoJoyReadPad_Rec6__demoJoyReadPad
+#define demoJoyReadPad_Struct demoJoyReadPad_Struct__demoJoyReadPad
+#define G_PTR(o) (*(demoJoyReadPad_Holder **)((u8 *)&D_801BBBF0 + (o)))
 #define G_U16(o) (*(u16 *)((u8 *)&D_801BBBF0 + (o)))
 
-typedef struct func_80151DA4_Struct {
+typedef struct demoJoyReadPad_Struct {
     u16 unk0;
     u16 unk2;
     u16 unk4;
@@ -261,9 +261,9 @@ typedef struct func_80151DA4_Struct {
     s16 unk8;
     u8 pad[0x1C - 0xA];
     s32 unk1C;
-} func_80151DA4_Struct;
+} demoJoyReadPad_Struct;
 
-typedef struct func_80151DA4_Rec {
+typedef struct demoJoyReadPad_Rec {
     u16 unk0;
     u16 unk2;
     u8 unk4;
@@ -276,13 +276,13 @@ typedef struct func_80151DA4_Rec {
     s16 unkE;
     u8 unk10;
     u8 unk11;
-} func_80151DA4_Rec;
+} demoJoyReadPad_Rec;
 
-typedef struct func_80151DA4_Rec6 {
+typedef struct demoJoyReadPad_Rec6 {
     u16 w[3];
-} func_80151DA4_Rec6;
+} demoJoyReadPad_Rec6;
 
-typedef struct func_80151DA4_Obj {
+typedef struct demoJoyReadPad_Obj {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
@@ -299,25 +299,25 @@ typedef struct func_80151DA4_Obj {
     s32 unk48;
     s32 unk4C;
     s32 unk50;
-} func_80151DA4_Obj;
+} demoJoyReadPad_Obj;
 
-typedef struct func_80151DA4_Holder {
+typedef struct demoJoyReadPad_Holder {
     u8 pad[0x2C];
-    func_80151DA4_Obj *unk2C;
-} func_80151DA4_Holder;
+    demoJoyReadPad_Obj *unk2C;
+} demoJoyReadPad_Holder;
 
 #define G_U16(o) (*(u16 *)((u8 *)&D_801BBBF0 + (o)))
-#define G_PTR(o) (*(func_80151DA4_Holder **)((u8 *)&D_801BBBF0 + (o)))
+#define G_PTR(o) (*(demoJoyReadPad_Holder **)((u8 *)&D_801BBBF0 + (o)))
 
-extern func_80151DA4_Struct D_80089474;
+extern demoJoyReadPad_Struct D_80089474;
 
-func_80151DA4_Struct func_80151DA4(void) {
-    func_80151DA4_Struct s;
-    func_80151DA4_Rec *rec;
+demoJoyReadPad_Struct demoJoyReadPad(void) {
+    demoJoyReadPad_Struct s;
+    demoJoyReadPad_Rec *rec;
     s16 a;
     s16 b;
     s16 c;
-    func_80151DA4_Obj *o;
+    demoJoyReadPad_Obj *o;
 
     s = D_80089474;
     if (D_801BBBF0.unk170 != 0) {
@@ -330,13 +330,13 @@ func_80151DA4_Struct func_80151DA4(void) {
         } else {
             func_8001B204(0xF, 0, 0, D_80190A08);
         }
-        if (func_80130078() == 0 && (*(u16 *)(D_800892B0 + 0x1C8) & 0xF000)) {
+        if (roomIsTransitionActive() == 0 && (*(u16 *)(D_800892B0 + 0x1C8) & 0xF000)) {
             G_U16(4) = 0x73;
             func_8012FE50(2, G_U16(4), 1, 1, 2);
-            func_80020718(0xA);
+            sndPlay(0xA);
         }
         while (1) {
-            rec = (func_80151DA4_Rec *)(D_801BBBF0.unk16E * 6 + D_801BBBF0.unk170);
+            rec = (demoJoyReadPad_Rec *)(D_801BBBF0.unk16E * 6 + D_801BBBF0.unk170);
             if (rec->unk0 != 0xC00) {
                 break;
             }
@@ -345,16 +345,16 @@ func_80151DA4_Struct func_80151DA4(void) {
             if (rec->unk2 != 2) goto end;
             goto c2;
             c0: {
-                func_80133830();
-                func_80133950();
-                func_80133A70();
+                flagAClearAll();
+                flagBClearAll();
+                evtFlagClearAll();
                 D_801BBBF0.unk16E = 0;
                 goto end;
             }
             c1: {
-                func_80133830();
-                func_80133950();
-                func_80133A70();
+                flagAClearAll();
+                flagBClearAll();
+                evtFlagClearAll();
                 G_U16(4) = 0x73;
                 func_8012FE50(2, G_U16(4), 1, 1, 2);
                 G_U16(2) = 1;
@@ -365,16 +365,16 @@ func_80151DA4_Struct func_80151DA4(void) {
                     G_PTR(0xE0)->unk2C->unk4 = rec->unk6 / 40.0;
                     G_PTR(0xE0)->unk2C->unkC = rec->unk8 / 40.0;
                     G_PTR(0xE0)->unk2C->unk12 = rec->unk4 + (rec->unk5 << 8);
-                    func_8011A0F0(&c);
+                    camGetRoll(&c);
                     G_PTR(0xE8)->unk2C->unk30 = rec->unkC / 40.0;
                     G_PTR(0xE8)->unk2C->unk38 = rec->unkE / 40.0;
                     G_PTR(0xE8)->unk2C->unk3C = (s16)(rec->unkA + (rec->unkB << 8)) / 40.0;
                     G_PTR(0xE8)->unk2C->unk44 = (s16)(rec->unk10 + (rec->unk11 << 8)) / 40.0;
                 }
                 if (G_U16(0x2C) != 5) {
-                    func_80119F9C(&a, &b);
+                    camGetViewAngles(&a, &b);
                     o = G_PTR(0xE8)->unk2C;
-                    func_8011A148(a, b, c, &o->unk48, &o->unk4C, &o->unk50);
+                    camUpFromRoll(a, b, c, &o->unk48, &o->unk4C, &o->unk50);
                 }
                 D_801BBBF0.unk16E += 2;
             }
@@ -392,28 +392,28 @@ func_80151DA4_Struct func_80151DA4(void) {
 #undef G_PTR
 #undef G_U16
 #undef D_80089474
-#undef func_80151DA4_Holder
-#undef func_80151DA4_Obj
-#undef func_80151DA4_Rec
-#undef func_80151DA4_Rec6
-#undef func_80151DA4_Struct
-#define G_PTR(o) (*(func_80151DA4_Holder **)((u8 *)&D_801BBBF0 + (o)))
+#undef demoJoyReadPad_Holder
+#undef demoJoyReadPad_Obj
+#undef demoJoyReadPad_Rec
+#undef demoJoyReadPad_Rec6
+#undef demoJoyReadPad_Struct
+#define G_PTR(o) (*(demoJoyReadPad_Holder **)((u8 *)&D_801BBBF0 + (o)))
 #define G_U16(o) (*(u16 *)((u8 *)&D_801BBBF0 + (o)))
 
 extern u16 D_801BBD5E;
 extern s32 func_80150584(void);
-#define func_80151C34 func_80151C34__func_801521C8
-u8 func_80151C34(void);
+#define demoGetIndex demoGetIndex__demoJoyRecordFrame
+u8 demoGetIndex(void);
 
 
 
-void func_801521C8(void)
+void demoJoyRecordFrame(void)
 {
     int count = D_801BBD5E;
     u16 *counter;
 
     if (count == 0) {
-        func_80151C34();
+        demoGetIndex();
     }
     counter = &D_801BBD5E;
     if (D_801BBD5E % 30 == 0) {
@@ -421,7 +421,7 @@ void func_801521C8(void)
     }
     D_801BBD5E = *counter + 1;
 }
-#undef func_80151C34
+#undef demoGetIndex
 
 
 /* Readonly diagnostics, formerly D_80190700.s. */

@@ -376,7 +376,7 @@ extern int D_80000008;
 
     # 12-04 (opus-weekend): honest swaps of trick recipes into frozen files
     def test_function_pointer_declarators_name_the_object_not_its_return_type(self):
-        self.assertEqual(S.decl_name('extern s32 (*D_80182104[])(T *, s32);', 0), 'D_80182104')
+        self.assertEqual(S.decl_name('extern s32 (*gDoorApproachProcs[])(T *, s32);', 0), 'gDoorApproachProcs')
         self.assertEqual(S.decl_name('extern void (*D_80000000)(void);', 0), 'D_80000000')
         self.assertEqual(S.decl_name('extern void (*func_80000000(s32))(void);', 0), 'func_80000000')
         self.assertEqual(S.decl_name('extern s32 func_80000000(s32 (*)(void));', 0), 'func_80000000')

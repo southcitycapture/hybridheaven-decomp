@@ -54,8 +54,8 @@ struct func_801C4D3C_Struct2;
 void func_801C4D3C(struct func_801C4D3C_Struct2 *arg0, struct func_801C4D3C_Struct **arg1);
 
 void func_801C4A98(func_801C4A98_Struct *arg0, func_801C4A98_StructA **arg1) {
-    func_80005E44(arg0, D_8038D89C);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_8038D89C);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xA7, 0);
     func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DD, 0x14);
     (*arg1)->unk30->unk4 = arg0->unk90;
@@ -77,5 +77,5 @@ void func_801C4A98(func_801C4A98_Struct *arg0, func_801C4A98_StructA **arg1) {
     (*arg1)->unk30->unk1C = (u32)arg0->unkA7 * 0.0625f;
     (*arg1)->unk30->unk20 = 1.0f;
     (*arg1)->unk30->unk30 = arg0->unkA8 | 0x40000000;
-    func_800058DC(arg0, (void *)func_801C4D3C);
+    gobjSetMidProc(arg0, (void *)func_801C4D3C);
 }

@@ -46,7 +46,7 @@ void obj018Init(struct obj018Init_Self *arg0, struct obj018Init_StructA *arg1)
   func_80005F6C(arg0, D_80164F40);
   func_80005F6C(arg0, D_80164F40);
   func_80005F6C(arg0, D_80164F40);
-  func_80006214(arg0);
+  gobjCollectDobjs(arg0);
   fs0 = 676.3f;
   func_801264D4(arg0, 0, fs0, 15.0f, 339.0f, 0);
   func_801264D4(arg0, 1, fs0, 15.0f, 339.0f, 0);
@@ -90,5 +90,5 @@ void obj018Init(struct obj018Init_Self *arg0, struct obj018Init_StructA *arg1)
   arg1->unk8->unk30->unk8 = 25.0f;
   arg1->unk8->unk30->unkC = 345.0f;
   func_8012C89C(arg0, 2, 0x80, 5);
-  func_800058DC(arg0, obj018Main);
+  gobjSetMidProc(arg0, obj018Main);
 }

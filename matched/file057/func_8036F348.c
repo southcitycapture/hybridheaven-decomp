@@ -8,7 +8,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern void func_8013A2E0();
-void func_800058DC(s32, void *);
+void gobjSetMidProc(s32, void *);
 
 typedef struct func_8036F348_Struct {
     u8 pad0[0x10];
@@ -39,6 +39,6 @@ void func_8036F348(func_8036F348_Arg0 *arg0, s32 arg1) {
         sp18.z = var_v0->unk10;
         var_v0->unk31 = (var_v0->unk31 & 0xFF9F) | 0x40;
         func_8013A2E0(arg1, sp18);
-        func_800058DC((s32) arg0, func_8036F40C);
+        gobjSetMidProc((s32) arg0, func_8036F40C);
     }
 }

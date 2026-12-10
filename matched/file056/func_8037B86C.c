@@ -8,7 +8,7 @@ typedef struct func_8037B86C_StructG { u8 pad[4]; u16 unk4; u8 pad2[0xDA]; func_
 typedef struct func_8037B86C_Struct { u8 pad[0x40]; f32 x; f32 y; f32 z; u8 pad2[0x10]; u8 *unk5C; } func_8037B86C_Struct;
 extern const u8 D_803896E8[];
 extern s16 D_80089356;
-extern void func_800023EC(void);
+extern void joyResetRepeatAll(void);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_8037B9E4();
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -26,8 +26,8 @@ void func_8037B86C(func_8037B86C_Struct *arg0, s32 arg1) {
         ((func_8037A320_StructE *)(t0 += 0x1C))->h6 = 0x100;
         func_8013A28C(arg1, *(func_8037A320_StructE *)t0);
         D_80089356 = 0;
-        func_800023EC();
+        joyResetRepeatAll();
         func_8012FE50(8, 0x75, 4, 4, 0);
-        func_800058DC(arg0, func_8037B9E4);
+        gobjSetMidProc(arg0, func_8037B9E4);
     }
 }

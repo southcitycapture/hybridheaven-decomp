@@ -7,7 +7,7 @@ struct func_801C83C0_StructActor {
 };
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern u8 D_801E0960[];
-extern void *func_80005670(void *, void *);
+extern void *gobjCreateChild(void *, void *);
 void func_801C84FC();
 void func_801C86C4();
 
@@ -45,5 +45,5 @@ c3:
 done:
     func_8013B570(arg0, arg0->unk36, 0, 0, func_801C84FC);
     func_801C86C4((void *)arg0, arg1);
-    func_80005670(arg0, D_801E0960);
+    gobjCreateChild(arg0, D_801E0960);
 }

@@ -7,7 +7,7 @@ typedef struct func_8024D9B8_Q { u8 pad0[0x2C]; func_8024D9B8_P *unk2C; } func_8
 typedef struct func_8024D9B8_G { u8 pad0[0xE0]; func_8024D9B8_Q *unkE0; } func_8024D9B8_G;
 extern void func_8024CF9C(f32, f32, f32);
 extern s16 func_8001EF38(f32, f32);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_801517CC(s32);
 extern s32 func_801512CC(s32, f32, f32, f32);
 extern s32 func_80151430(void *, s32);
@@ -31,7 +31,7 @@ void func_8024D9B8(func_8024D9B8_Struct *arg0, s32 arg1) {
         func_8024CF9C(-143.0f, 0.100000001f, -130.0f);
         p = ((func_8024D9B8_G *)D_801BBBF0)->unkE0->unk2C;
         ((func_8024D9B8_G *)D_801BBBF0)->unkE0->unk2C->unk12 = func_8001EF38((-143.0) - p->unk4, (-130.0) - p->unkC);
-        func_80020718(0x182);
+        sndPlay(0x182);
     }
     if (t >= 0x1E && func_801517CC(D_8025DDF0) != 0) {
         func_801512CC(D_8025DDF0, -143.0f, 0.0f, -130.0f);
@@ -46,6 +46,6 @@ void func_8024D9B8(func_8024D9B8_Struct *arg0, s32 arg1) {
             } while (i < func_801516CC(D_8025DDF0));
         }
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_8024DB60);
+        gobjSetMidProc(arg0, func_8024DB60);
     }
 }

@@ -51,10 +51,10 @@ extern u16 D_80217C70[];
 extern s32 func_8000C3B0(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
-extern s32 func_8012C6B4();
+extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
+extern s32 randInt();
 extern void func_8012C89C(void *, s32, s32, s32);
-extern u16 func_8012FF58();
+extern u16 roomGetStartRoom();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -85,7 +85,7 @@ extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
 extern s16 func_8001EF38(f32,f32);
 extern s32 func_801FD4F4(s16,s16,s32);
 extern f32 func_8002FC20(f32);
-extern void func_800062F8(void *,s32);
+extern void dobjSetPriority(void *,s32);
 
 #define CRAWLER_RESTORE(mi,mbase,moff) \
     b[mi]->model->flags = 0x13; \
@@ -112,7 +112,7 @@ extern void func_800062F8(void *,s32);
     b[1]->model->r2 = D_801BBBF0[0xF32]; b[1]->model->g2 = D_801BBBF0[0xF33]; \
     b[1]->model->b2 = D_801BBBF0[0xF34]; b[1]->model->a2 = D_801BBBF0[0xF35]; \
     b[1]->model->sz = 1.0f; b[1]->model->sx = b[1]->model->sy = b[1]->model->sz; \
-    func_800062F8(b[1],0x80000A00)
+    dobjSetPriority(b[1],0x80000A00)
 
 s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 {
@@ -146,11 +146,11 @@ s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
         if (a->timer-- == 0 || (sine = func_8001EAD0(a->angle), cosine = func_8001EB64(a->angle),
             func_8010843C(a->x,a->y+0.5,a->z,sine*6.0f+a->x,a->y+0.5,cosine*6.0f+a->z))) {
             a->vx = 0.0f; a->vz = 0.0f;
-            if (!func_8012C6B4(4)) {
+            if (!randInt(4)) {
                 a->state = 3; a->timer = 0; a->turn = 0;
             } else {
-                a->state = 4; a->timer = func_8012C6B4(20)+10;
-                if (!func_8012C6B4(2)) a->turn=91; else a->turn=-91;
+                a->state = 4; a->timer = randInt(20)+10;
+                if (!randInt(2)) a->turn=91; else a->turn=-91;
             }
         }
         break;
@@ -164,8 +164,8 @@ s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
         } else {
             a->ax += 91;
             if (a->timer++ >= 10) {
-                a->state=4; a->ax=0; a->timer=func_8012C6B4(20)+10;
-                if (!func_8012C6B4(2)) a->turn=91; else a->turn=-91;
+                a->state=4; a->ax=0; a->timer=randInt(20)+10;
+                if (!randInt(2)) a->turn=91; else a->turn=-91;
             }
         }
         break;
@@ -175,14 +175,14 @@ s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
         if (func_8010843C(a->x,a->y+0.5,a->z,sine*6.0f+a->x,a->y+0.5,cosine*6.0f+a->z)) {
             a->timer=6;
         } else if (a->timer-- == 0) {
-            a->state=2; a->timer=func_8012C6B4(60)+10;
+            a->state=2; a->timer=randInt(60)+10;
             a->vx=func_8001EAD0(a->angle)*0.4;
             a->vz=func_8001EB64(a->angle)*0.4;
         }
         break;
     case 6:
         if (a->vy >= -4.0f) a->vy -= 0.3;
-        if (func_80108590(a->x,a->y-a->vy,a->z,a->x,a->y-0.6,a->z)) {
+        if (colLineTestPlayer(a->x,a->y-a->vy,a->z,a->x,a->y-0.6,a->z)) {
             a->state=3; a->timer=0; a->turn=0; a->y=D_801BBF74;
             a->vx=0.0f; a->vy=0.0f; a->vz=0.0f;
         }
@@ -190,7 +190,7 @@ s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
     case 10:
         a->timer += 455;
         if (a->timer >= 0x2000) {
-            a->state=2; a->timer=func_8012C6B4(60)+10;
+            a->state=2; a->timer=randInt(60)+10;
             a->vx=func_8001EAD0(a->angle)*0.4;
             a->vz=func_8001EB64(a->angle)*0.4;
             CRAWLER_RESTORE(0,D_801BBBF0,0xF32);
@@ -199,7 +199,7 @@ s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
         break;
     case 7:
         if (!(a->flags & 2)) {
-            if (!func_80108590(a->x,a->y-a->vy,a->z,a->x,a->y-0.6,a->z)) {
+            if (!colLineTestPlayer(a->x,a->y-a->vy,a->z,a->x,a->y-0.6,a->z)) {
                 if (a->vy >= -4.0f) a->vy-=0.3;
                 a->vx *= 0.5; a->vz *= 0.5;
             } else { a->y=D_801BBF74; a->vy=0.0f; }
@@ -218,7 +218,7 @@ s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
             func_80380F94(a->x,a->y,a->z,0.0f,0.0f,0.0f,0);
             func_801FC830(a->x,a->y,a->z,400.0f,D_80217C70[func_80212A48((void *)a)%3]);
             if (!func_80150584()) {
-                damage=func_8012FF58();
+                damage=roomGetStartRoom();
                 if (func_801FD644(a->x,a->y,a->z,10.5f,(s16)(B_801BBCD0->pos->ay+0x1000)&0x1FFF,2.0f,0.4f,(u32)((damage/10+1)*10*func_801FD780(a->kind)))) {
                     func_80380F94(a->x,a->y,a->z,0,0,0,2);
                 }

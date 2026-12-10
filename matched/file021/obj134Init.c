@@ -2,10 +2,10 @@
 
 void func_8012C89C(void *, s32, s32, s32);
 extern void func_8001F74C();
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
-extern void func_800062F8(void *, u32);
+extern s32 gobjCollectDobjs(void *);
+extern void dobjSetPriority(void *, u32);
 struct obj134Init_Struct16 { s32 a, b, c, d; };
 struct obj134Init_Inner {
     u8 pad0[0x24];
@@ -41,7 +41,7 @@ void obj134Init(struct obj134Init_Arg *arg0, struct obj134Init_Outer **arg1) {
         sp28 = *(struct obj134Init_Struct16 *)D_80164F40;
         *(u32 *)((u8 *)&sp28 + 4) = 0x80000600;
         func_80005F6C(arg0, &sp28);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         if ((arg0->unk38->unk10 >> 24) != 0) {
             func_8012C89C(arg0, 0, 0x501, 7);
             func_8012D918(arg0, 0x501, 4, 0, 0);
@@ -59,7 +59,7 @@ void obj134Init(struct obj134Init_Arg *arg0, struct obj134Init_Outer **arg1) {
         if ((arg0->unk38->unk10 >> 24) != 0) {
             func_80020744(0x6BB);
         }
-        func_800062F8(*arg1, 0x80000400);
-        func_800058DC((s32)arg0, obj134Main);
+        dobjSetPriority(*arg1, 0x80000400);
+        gobjSetMidProc((s32)arg0, obj134Main);
     }
 }

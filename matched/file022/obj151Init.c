@@ -95,9 +95,9 @@ typedef struct {
     u8 unkF34;
     u8 unkF35;
 } obj151Init_Big;
-extern void func_800058DC(s32, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void gobjSetMidProc(s32, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 extern s32 func_8000C3B0(obj151Init_Obj *);
 extern void func_8001F74C();
 extern void func_8012C784(s32, s32, u8);
@@ -132,8 +132,8 @@ void obj151Init(s32 arg0, obj151Init_Obj **arg1) {
         case 3:
             p->unk4 = 0x80000400;
             addr = (s32) D_8017B608 | 0x40000000;
-            func_80005E44(arg0, p);
-            func_80006214(arg0);
+            dobjCreate(arg0, p);
+            gobjCollectDobjs(arg0);
             arg1[i]->unk30->unkC = 0.0f;
             arg1[i]->unk30->unk8 = f = arg1[i]->unk30->unkC;
             arg1[i]->unk30->unk4 = f;
@@ -154,8 +154,8 @@ void obj151Init(s32 arg0, obj151Init_Obj **arg1) {
         case 7:
             p->unk4 = 0x80000C00;
             addr = (s32) D_8017AE98;
-            func_80005E44(arg0, p);
-            func_80006214(arg0);
+            dobjCreate(arg0, p);
+            gobjCollectDobjs(arg0);
             arg1[i]->unk30->unkC = 0.0f;
             arg1[i]->unk30->unk8 = f = arg1[i]->unk30->unkC;
             arg1[i]->unk30->unk4 = f;
@@ -192,5 +192,5 @@ void obj151Init(s32 arg0, obj151Init_Obj **arg1) {
     D_802528C6 = big->unkF26;
     D_802528C7 = big->unkF27;
     D_802528C8 = big->unkF28;
-    func_800058DC(arg0, obj151Main);
+    gobjSetMidProc(arg0, obj151Main);
 }

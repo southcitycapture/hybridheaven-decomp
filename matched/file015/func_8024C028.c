@@ -29,7 +29,7 @@ typedef struct func_8024C8F0_Struct {
     u8 unkF28;
 } func_8024C8F0_Struct;
 #define G ((func_8024C8F0_Struct *)&D_801BBBF0)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct func_8024BF80_Struct {
     s16 unk0;
@@ -104,6 +104,6 @@ void func_8024C028(void *arg0, func_8024C028_StructArg **arg1) {
         func_801FBB20();
         (*arg1)->flag = 0;
         G->flag = 0;
-        func_800058DC(arg0, func_8024C2F4);
+        gobjSetMidProc(arg0, func_8024C2F4);
     }
 }

@@ -28,6 +28,6 @@ void func_8035908C(func_8035908C_StructArg *arg0, s32 arg1) {
         D_801CE330(arg0, 0xC, arg0->x + x, arg0->y, arg0->z + z,
             0x30, 0x80, 0xA0, 0xFF, 0x30, 0x80, 0xA0, 0, 0x14, 0x14,
             (0.01f), 9);
-        func_800058DC(arg0, func_80359194);
+        gobjSetMidProc(arg0, func_80359194);
     }
 }

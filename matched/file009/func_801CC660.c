@@ -10,7 +10,7 @@ typedef struct func_801CC660_Struct {
     u16 unk4E;
 } func_801CC660_Struct;
 
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 extern s32 func_80126944(void);
 extern s32 func_80126E88(s32);
 extern func_801CC660_Struct *D_801E4080;
@@ -24,7 +24,7 @@ void func_801CC660(s32 arg0, s32 arg1) {
             func_80126E88(0x1AD);
             func_80126E88(0x1AF);
         }
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         D_801E4080 = NULL;
     }
 }

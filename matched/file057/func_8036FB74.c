@@ -8,7 +8,7 @@ typedef struct func_8036F898_StructA {
 extern struct func_8036F898_StructA D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC();
+extern void gobjSetMidProc();
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
 extern s32 func_80011140(s32, void *, func_8036EA80_Vec, s32);
 extern s32 func_80224AC4(void *, s32);
@@ -119,13 +119,13 @@ void func_8036FB74(arg0, arg1)
     if (result == 0) return;
     if (flag != 0) return;
     if (sp2C == 0x03200063) {
-        func_800058DC(arg0, func_8036FEA4);
+        gobjSetMidProc(arg0, func_8036FEA4);
         return;
     }
     if (s->unk2D9 < 5) {
-        func_800058DC(arg0, func_8036FF7C);
+        gobjSetMidProc(arg0, func_8036FF7C);
         return;
     }
-    func_800058DC(arg0, func_8037036C);
+    gobjSetMidProc(arg0, func_8037036C);
     }
 }

@@ -33,8 +33,8 @@ extern s32 D_8038D8CC;
 extern u8 D_801EA4F0[];
 extern u8 D_801D9040[];
 extern u8 D_801DA198[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 
 #define T (*(func_801E3ED4_StructT **)&D_8038D8D0)
@@ -44,12 +44,12 @@ s32 func_801E3ED4(s32 arg0, s32 arg1) {
     f32 k;
 
     for (i = 0; i < 8; i++) {
-        func_80005E44(D_8038D8CC, D_801EA4F0);
+        dobjCreate(D_8038D8CC, D_801EA4F0);
     }
     for (i = 0; i < 12; i++) {
-        func_80005E44(D_8038D8CC, D_801EA4F0);
+        dobjCreate(D_8038D8CC, D_801EA4F0);
     }
-    func_80006214(D_8038D8CC);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x263, 0);
     func_8012C89C(D_8038D8CC, 1, 0x267, 0);
     func_8012C89C(D_8038D8CC, 2, 0x443, 0);

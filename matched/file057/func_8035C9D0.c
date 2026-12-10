@@ -87,9 +87,9 @@ void func_8035C9D0(func_8035C9D0_Obj *arg0, func_8035C910_Struct *arg1) {
     struct {
         func_8035C9D0_Copy d;
     } v;
-    extern s32 func_802233B0();
-    extern s32 func_8022397C();
-    extern void func_8022310C();
+    extern s32 battleFighterStartKnockOut();
+    extern s32 battleFighterOpenDefenceCommand();
+    extern void battleFighterStartBattleEnd();
     extern void func_802237B0();
     extern void func_8035CDA8();
 
@@ -108,16 +108,16 @@ void func_8035C9D0(func_8035C9D0_Obj *arg0, func_8035C910_Struct *arg1) {
     t1 = o->unk24->unk2C->unk12;
     v.d = D_8038565C;
     if (t->unk2 <= 0 || t->A != 0) {
-        func_802233B0(arg0, arg1, GL9, a3);
+        battleFighterStartKnockOut(arg0, arg1, GL9, a3);
         return;
     }
     if (GL9->unk1031 >= 10 && GL9->unk1031 != 0xF) {
-        func_8022310C(arg0, arg1, GL9, a3);
+        battleFighterStartBattleEnd(arg0, arg1, GL9, a3);
         return;
     }
     if (GL9->unk1031 != 0xF) {
         if (t->B == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         func_802237B0(arg0, 1, GL9, a3);
@@ -151,7 +151,7 @@ void func_8035C9D0(func_8035C9D0_Obj *arg0, func_8035C910_Struct *arg1) {
             }
             t->unk2EC = t->unk308;
             t->unk2E8 = 0;
-            func_800058DC(arg0, func_8035CDA8);
+            gobjSetMidProc(arg0, func_8035CDA8);
         }
         t->unk392 = 4;
     }

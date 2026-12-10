@@ -23,6 +23,6 @@ void func_80241D14(func_80241D14_Struct *arg0, s32 arg1) {
         func_8011AAF4(D_80247730, 0x3D5, arg0, 0, 1, 0.0f, D_80248200__load_func_80241D14, 18.5f, (D_80248204__load_func_80241D14), 0.0f, D_80248208__load_func_80241D14, D_8024820C__load_func_80241D14, -32.0f, 0.0f, 35.0f, -1, -1);
         func_800179B0(D_80246F3C);
         func_8015115C(D_80248800, D_80246834);
-        func_800058DC(arg0, func_80241E3C);
+        gobjSetMidProc(arg0, func_80241E3C);
     }
 }

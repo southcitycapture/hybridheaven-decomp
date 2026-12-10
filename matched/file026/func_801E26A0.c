@@ -11,7 +11,7 @@ extern f32 D_801FBD44;
 extern u8 *D_8008DA88[];
 extern s32 func_8038D8B8[];
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 
 extern const f32 D_801FBD3C__load_func_801E26A0;
 extern const f32 D_801FBD40__load_func_801E26A0;
@@ -21,7 +21,7 @@ s32 func_801E26A0(s32 arg0, s32 arg1) {
         func_8038BD50((-16.4f), 21.5, 27.0);
         D_8038BD88((-18.6f), 12.8f, 0.16);
         func_8038D28C(0x694);
-        func_80006214(func_8038D8B8[5]);
+        gobjCollectDobjs(func_8038D8B8[5]);
         D_8008DA88[6][0x22] = 0;
         D_8038C158();
         return 4;

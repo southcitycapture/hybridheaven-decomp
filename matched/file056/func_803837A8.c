@@ -58,6 +58,6 @@ case0:
 case1:
     (*arg1)->unk30->unk4B = (u8) ((*arg1)->unk30->unk4B - 0xA);
     if ((s32) (*arg1)->unk30->unk4B < 0xA) {
-        func_80005700();
+        gobjDestroy();
     }
 }

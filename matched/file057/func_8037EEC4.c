@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern f32 func_8001EAD0(s16);
-extern u8 D_8017DD7C;
+extern u8 gBattleModeRecord;
 extern u8 D_8017DD7D;
 extern void func_8037F170();
 void func_8037F3D4(s32 arg0, s32 arg1);
@@ -30,7 +30,7 @@ void func_8037EEC4(func_8037EEC4_Struct *arg0, s32 arg1) {
     u8 v;
 
     if (arg0->unkA8 == 0) {
-        a1 = &D_8017DD7C;
+        a1 = &gBattleModeRecord;
     } else {
         a1 = &D_8017DD7D;
     }
@@ -56,10 +56,10 @@ void func_8037EEC4(func_8037EEC4_Struct *arg0, s32 arg1) {
     }
     if (*a1 % 10 != 0) {
         func_8037E438(arg0, 0x32, 0x50, arg0->unkA8, 0xB, (s8 *)&s, arg0->unk90++);
-        arg0->unkAB = func_80006214(arg0);
+        arg0->unkAB = gobjCollectDobjs(arg0);
         arg0->unkB0 = 0;
-        func_800058DC(arg0, func_8037F170);
+        gobjSetMidProc(arg0, func_8037F170);
         return;
     }
-    func_800058DC(arg0, func_8037F3D4);
+    gobjSetMidProc(arg0, func_8037F3D4);
 }

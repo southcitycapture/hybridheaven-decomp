@@ -37,8 +37,8 @@ void func_80212EAC(func_80212EAC_Arg0 *arg0, func_80212EAC_Outer **arg1) {
 
     sp28 = D_80164F40;
     sp28.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 0);
     func_8012D918(arg0, 0x4B7, 0, 0, 0);
     (*arg1)->unk30->unk24 |= 0x60300;

@@ -5,7 +5,7 @@ typedef struct func_80245588_StructG {
     f32 f1E8, f1EC, f1F0, f1F4, f1F8, f1FC;
 } func_80245588_StructG;
 #define G ((func_80245588_StructG *)D_801BBBF0)
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80133980(s32);
 extern void func_801339D0(s32);
@@ -52,6 +52,6 @@ void func_80245E8C(func_80245E8C_Struct *arg0, s32 arg1) {
         func_8011AAF4(D_80258940, 0x337, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
         arg0->h3C = 0;
         arg0->f40 = D_80258B4C;
-        func_800058DC(arg0, func_80246020);
+        gobjSetMidProc(arg0, func_80246020);
     }
 }

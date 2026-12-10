@@ -33,7 +33,7 @@ struct func_8037D93C_Table {
 extern void func_8037D5B4();
 extern s32 func_8037D320(void *, u8);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_8037DC64();
 extern void func_8037DAE0();
 extern u8 D_801BBBF0[];
@@ -62,10 +62,10 @@ void func_8037D93C(void *arg0, s32 arg1) {
         obj->unkA2 = *(u16 *) &D_801BBBF0[0x882];
         if (obj->unk93 == 0xA) {
             obj->unkB0 = 0xA;
-            func_800058DC(obj, func_8037DC64);
+            gobjSetMidProc(obj, func_8037DC64);
             return;
         }
         obj->unkB0 = 0x20;
-        func_800058DC(obj, func_8037DAE0);
+        gobjSetMidProc(obj, func_8037DAE0);
     }
 }

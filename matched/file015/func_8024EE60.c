@@ -12,7 +12,7 @@ void func_8024EE60(func_8024EE60_Struct *arg0, func_8024EE60_Struct_P *arg1) {
         arg1->unk4->unk30->unk4B += 3;
         if (arg1->unk4->unk30->unk4B >= 0xFB) {
             arg1->unk4->unk30->unk4B = 0xFF;
-            func_800058DC(arg0, func_8024EED0);
+            gobjSetMidProc(arg0, func_8024EED0);
         }
     }
 }

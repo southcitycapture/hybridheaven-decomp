@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 void func_80245360(void *arg0, s32 arg1);
 typedef struct func_80246E60_StructGlobal {
@@ -46,7 +46,7 @@ extern u8 D_80258E90[];
 extern u8 D_80258F88[];
 extern f32 D_8025C590;
 extern s32 D_801BBC30[];
-extern void func_80005670();
+extern void gobjCreateChild();
 
 void func_802451EC(u8 *arg0, func_802451EC_Obj **arg1) {
     func_802451EC_Ctl *s0;
@@ -63,7 +63,7 @@ void func_802451EC(u8 *arg0, func_802451EC_Obj **arg1) {
         (*arg1)->unk2C->unk18 = k;
         (*arg1)->unk2C->unk1C = k;
         (*arg1)->unk2C->unk20 = k;
-        func_80005670(D_801BBC30[1], D_80258E90);
+        gobjCreateChild(D_801BBC30[1], D_80258E90);
         i = 1;
         p = arg1 + 1;
         a3 = D_80258F88;
@@ -82,6 +82,6 @@ void func_802451EC(u8 *arg0, func_802451EC_Obj **arg1) {
         }
         s0->unk78 = 1;
         *(s16 *)(arg0 + 0x94) = 0x90;
-        func_800058DC(arg0, (void *)func_80245360);
+        gobjSetMidProc(arg0, (void *)func_80245360);
     }
 }

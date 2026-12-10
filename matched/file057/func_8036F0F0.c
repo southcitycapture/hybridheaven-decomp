@@ -15,11 +15,11 @@ typedef struct func_8036EA80_StructD {
 #define DA ((func_8036EA80_StructD *)&D_801BBBF0)
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC();
-extern void func_8021E59C();
-extern s32 func_802233B0();
-extern void func_802237EC();
-extern void func_8022397C();
+extern void gobjSetMidProc();
+extern void battleFighterControl();
+extern s32 battleFighterStartKnockOut();
+extern void battleFighterOpenAttackCommand();
+extern void battleFighterOpenDefenceCommand();
 extern s32 func_80224AC4(void *, s32);
 #include "ctxfix.h"
 
@@ -85,13 +85,13 @@ void func_8036F0F0(func_8036F0F0_Arg *arg0, s32 arg1) {
         o = (func_8036F0F0_StructS *)D_801BC3D8;
     }
     if (s->unk2 <= 0 || s->b1 != 0) {
-        func_802233B0(arg0, arg1, a2, DA);
+        battleFighterStartKnockOut(arg0, arg1, a2, DA);
         return;
     }
     if (DA->unk1031 != 0xF) {
         func_80224AC4(arg0, 0);
         if (s->b13 == 5) {
-            func_8022397C(arg0, arg1, a2);
+            battleFighterOpenDefenceCommand(arg0, arg1, a2);
             return;
         }
         if (s->unk390 != 5) {
@@ -101,7 +101,7 @@ void func_8036F0F0(func_8036F0F0_Arg *arg0, s32 arg1) {
             return;
         }
         if ((a2->unk4 & 0x8000) && !o->b7 && t0->unk1C == 0x03200062 && s->unk6 >= 0x1F) {
-            func_802237EC(arg0, arg1);
+            battleFighterOpenAttackCommand(arg0, arg1);
             return;
         }
         v = (s->b9 == 3) ? 1 : 0;
@@ -112,7 +112,7 @@ void func_8036F0F0(func_8036F0F0_Arg *arg0, s32 arg1) {
         if (s->b27 == 3) {
             s->unk390 = 0;
             s->b27 = 0;
-            func_800058DC(arg0, func_8021E59C);
+            gobjSetMidProc(arg0, battleFighterControl);
         } else if (t0->unk1C == 0x03200062) {
             s->b27 = 2;
         } else {

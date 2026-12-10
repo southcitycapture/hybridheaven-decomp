@@ -52,7 +52,7 @@ typedef struct func_8035CDA8_Globals {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32, f32, void *);
-extern s32 func_80108480(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 typedef struct func_8035DB6C_StructB {
     u8 pad0[4];
     f32 unk4;
@@ -103,13 +103,13 @@ void func_8035DB6C(func_8035DB6C_StructO *arg0, s16 arg1, f32 arg2, f32 arg3, u8
     }
     sp3C = s1->unk4 + z * sp30 + x * sp34;
     arg2 = s1->unkC + z * sp34 - x * sp30;
-    if (func_80108480(s0->unk4, s0->unk8, s0->unkC, sp3C, s0->unk8, arg2) == 0) {
+    if (colLineTestBattle(s0->unk4, s0->unk8, s0->unkC, sp3C, s0->unk8, arg2) == 0) {
         s0->unk4 = sp3C;
         s0->unkC = arg2;
     } else {
         sp3C = s0->unk4 - (sp3C - s1->unk4);
         arg2 = s0->unkC - (arg2 - s1->unkC);
-        if (func_80108480(s1->unk4, s1->unk8, s1->unkC, sp3C, s1->unk8, arg2) == 0) {
+        if (colLineTestBattle(s1->unk4, s1->unk8, s1->unkC, sp3C, s1->unk8, arg2) == 0) {
             s1->unk4 = sp3C;
             s1->unkC = arg2;
         }

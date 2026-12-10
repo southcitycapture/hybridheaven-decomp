@@ -26,9 +26,9 @@ extern u8 D_801BBB98[];
 extern cam_operation1_selfview_main_StructA *D_801BBCD0;
 extern cam_operation1_selfview_main_StructA *D_801BBCD8;
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_801182F4(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7);
+extern void camSelfviewEyeAt(s16 arg0, s16 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7);
 extern s32 func_80117DA0();
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern void cam_operation2_init();
 
 void cam_operation1_selfview_main(s32 arg0, s32 arg1) {
@@ -37,7 +37,7 @@ void cam_operation1_selfview_main(s32 arg0, s32 arg1) {
 
     *(s16 *)D_801BBB90 = (s16)(0x800 - D_801BBCD0->unk2C->unk12) & 0x1FFF;
     *(s16 *)D_801BBB92 = 0;
-    func_801182F4(*(s16 *)D_801BBB90, *(s16 *)D_801BBB92, &sp74, &sp70, &sp6C, &sp68, &sp64, &sp60);
+    camSelfviewEyeAt(*(s16 *)D_801BBB90, *(s16 *)D_801BBB92, &sp74, &sp70, &sp6C, &sp68, &sp64, &sp60);
     v = D_801BBCD8->unk2C;
     sp8C = v->unk30 + (sp74 - v->unk30) * 0.25;
     sp88 = v->unk34 + (sp70 - v->unk34) * 0.25;
@@ -51,6 +51,6 @@ void cam_operation1_selfview_main(s32 arg0, s32 arg1) {
         *(s16 *)D_801BBB92 = 0;
         *(s16 *)D_801BBB98 = 0;
         D_801BBBB8 = 8.0f;
-        func_800058DC(arg0, cam_operation2_init);
+        gobjSetMidProc(arg0, cam_operation2_init);
     }
 }

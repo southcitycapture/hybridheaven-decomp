@@ -2,5 +2,5 @@
 
 /* GGA: sndCmdMark */
 void sndCmdMark(void) {
-    *(s32 *) ((u8 *) D_800CBDA4 + 0x6C) = (s32) D_800CBDA0;
+    ((SndTrack *)D_800CBDA4)->mark = D_800CBDA0;
 }

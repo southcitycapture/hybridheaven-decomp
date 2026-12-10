@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 void cpuBeastShockwaveChooseAttack(void *arg0, void *arg1, void *arg2);
 
 
@@ -64,7 +64,7 @@ void cpuBeastShockwaveAttackThink(struct cpuBeastShockwaveAttackThink_StructObj 
     }
     if (G.unk1031 == 7) {
         arg0->unkB0 = cpuBeastShockwaveAttackThink;
-        func_800058DC((s32) arg0, func_8022B3E0);
+        gobjSetMidProc((s32) arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, var_a1, var_a2) != 0) {

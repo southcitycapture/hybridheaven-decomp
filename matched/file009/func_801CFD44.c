@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *arg0, s32 arg1);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern void func_801CBD70(void);
 void func_801CD878(void *arg0, void **arg1);
 void func_801CD994(u8 arg0, u8 arg1, u8 arg2, u8 arg3);
@@ -37,6 +37,6 @@ void func_801CFD44(func_801CFD44_Struct *arg0, func_801CFD44_StructE **arg1) {
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
         func_801CBD70();
         func_801CE5B0((void *)arg0, (s32 *)arg1);
-        func_800058DC(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)func_801CE898);
     }
 }

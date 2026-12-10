@@ -20,7 +20,7 @@ typedef struct func_80249DD0_G {
     f32 unk1FC;
 } func_80249DD0_G;
 #define G_DD0 ((func_80249DD0_G *)&D_801BBBF0)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern s32 func_800178E8(void);
 extern void func_800179B0(void *);
@@ -55,7 +55,7 @@ s32 arg1;
             G_DD0->unk1F8 = D_80259308;
             G_DD0->unk1FC = D_8025930C;
             func_8011AAF4(D_80259268, 0x1B8, arg0, 0, 1, 0.0f, G_DD0->unk1E8, G_DD0->unk1EC, G_DD0->unk1F0, 0.0f, G_DD0->unk1F4, G_DD0->unk1F8, G_DD0->unk1FC, 0.0f, 35.0f, -1, -1);
-            func_800058DC(arg0, D_8024AC24);
+            gobjSetMidProc(arg0, D_8024AC24);
         }
     }
 }

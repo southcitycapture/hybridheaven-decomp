@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void *func_80005670(s32, void *);
+extern void *gobjCreateChild(s32, void *);
 extern s32 D_8038D8CC;
 extern u8 D_801DA704[];
 
@@ -20,7 +20,7 @@ typedef struct func_801C86FC_Struct {
 s32 func_801C86FC(s32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u16 arg6) {
     struct func_801C86FC_Struct *temp_v0;
 
-    temp_v0 = func_80005670(D_8038D8CC, D_801DA704);
+    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA704);
     if (temp_v0 == NULL) {
         return 0;
     }

@@ -11,7 +11,7 @@ extern f64 D_801906A8;
 extern f64 D_801906B0;
 extern f64 D_801906B8;
 extern s16 func_801FD284(s16, s16, f32, void *);
-extern s32 D_801BF180;
+extern s32 gDoorCameraBusy;
 extern s32 func_800178E8();
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80126880(s32 arg0);
@@ -26,41 +26,41 @@ extern u16 D_801BBDA0;
 extern u16 D_801BBFA8;
 extern u32 D_801BBFAC[];
 extern u8 D_8017AF38[];
-extern u8 D_801826AC[];
+extern u8 gDoorFrontCamDesc[];
 extern u8 D_801826D8[];
-extern u8 D_801826E0[];
-extern u8 D_80182734[];
+extern u8 gMsgEnterCodeKey[];
+extern u8 gMsgCodeExpired[];
 extern u8 D_801BBBF0[];
 extern u8 D_801BC025;
 extern void *D_801BBCD0;
-extern void *func_80005670(void *, s32 *);
-extern void func_800058DC();
-extern s32 func_80006214(void *);
+extern void *gobjCreateChild(void *, s32 *);
+extern void gobjSetMidProc();
+extern s32 gobjCollectDobjs(void *);
 extern void func_800179B0();
 extern void func_8001F74C(void *);
 extern void func_8001F7D4(void *);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern void func_8012636C(void *, s32);
 extern s32 func_80126820(u16);
 extern void func_80126EAC(void *, s32);
 extern void func_8012C89C(void *, s32, s16, s32);
-extern void func_8014BC18();
-extern void func_8014C6F4();
-extern void func_8014C72C();
-extern void func_8014CE54();
-extern void func_8014D070();
-extern void func_8014D190();
-extern void func_8014D204();
+extern void itemObjRemoveMarked();
+extern void doorWaitPlayerReady();
+extern void doorIdle();
+extern void doorStartOpen();
+extern void doorOpenMain();
+extern void doorRequestRoomUnload();
+extern void doorDestruct();
 extern void func_8014F400();
-extern void func_8014FF14();
-extern void func_801501C0();
-extern void func_80150734();
-extern void func_80150794();
-extern void func_801509D8();
-extern void func_80150AB4();
-extern void func_80150B74();
-extern void func_80150BAC();
-extern void func_80150C8C();
+extern void doorFrontCamMain();
+extern void doorPassCamMain();
+extern void doorCodeWaitPrompt();
+extern void doorCodeWalkToDoor();
+extern void doorCodeTurnToDoor();
+extern void doorCodeCheckKey();
+extern void doorCodeWaitExpired();
+extern void doorCodeStepBack();
+extern void doorCodeEnd();
 extern void func_801C3B7C(s32);
 
 
@@ -173,10 +173,10 @@ typedef struct obj013Init_Struct_Arg {
     s32 unkC;
 } obj013Init_Struct_Arg;
 
-extern void *func_80005E44(s32, void *);
+extern void *dobjCreate(s32, void *);
 extern obj013Init_Struct_Arg D_80164F40;
-extern void (*D_80182268[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
-extern void (*D_80182694[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
+extern void (*gDoorSetupProcs[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
+extern void (*gDoorArrivalProcs[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
 extern obj013Init_Struct_Table D_8018294C[];
 
 #define G ((obj013Init_Struct_G *)D_801BBBF0)
@@ -187,7 +187,7 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
     s32 j;
     s32 i;
 
-    if (func_80126CC0(arg0, func_8014D204) != 0) {
+    if (func_80126CC0(arg0, doorDestruct) != 0) {
         func_8001F7D4(arg0);
         arg0->unk90 = arg0->unk38->unk10 >> 24;
         arg0->unk91 = (arg0->unk38->unk10 >> 16) & 0xFF;
@@ -210,9 +210,9 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
         s = D_80164F40;
         s.unk4 = 0x80000C00;
         for (i = 0; list[i].unk0 != -1; i++) {
-            func_80005E44(arg0, &s);
+            dobjCreate(arg0, &s);
         }
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         for (i = 0; list[i].unk0 != -1; i++) {
             if (!(list[i].unk2 & 0x8000)) {
                 func_8012636C(arg0, i);
@@ -246,34 +246,34 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
             arg0->unk74 = func_8012C97C(arg0->unk36, D_8018294C[arg0->unk90].unkE);
         }
         if (arg0->unkA4 == G->unk3A6) {
-            if (D_80182694[(arg0->unk38->unk10 >> 8) & 0xFF] != NULL) {
-                D_80182694[(arg0->unk38->unk10 >> 8) & 0xFF](arg0, arg1);
+            if (gDoorArrivalProcs[(arg0->unk38->unk10 >> 8) & 0xFF] != NULL) {
+                gDoorArrivalProcs[(arg0->unk38->unk10 >> 8) & 0xFF](arg0, arg1);
             }
         }
         if (arg0->unk91 & 0x10) {
-            if (D_80182268[D_8018294C[arg0->unk90].unk4] != NULL) {
-                D_80182268[D_8018294C[arg0->unk90].unk4](arg0, arg1);
+            if (gDoorSetupProcs[D_8018294C[arg0->unk90].unk4] != NULL) {
+                gDoorSetupProcs[D_8018294C[arg0->unk90].unk4](arg0, arg1);
             }
-            func_800058DC((s32)arg0, func_8014D070);
+            gobjSetMidProc((s32)arg0, doorOpenMain);
         } else {
-            func_800058DC((s32)arg0, func_8014C6F4);
+            gobjSetMidProc((s32)arg0, doorWaitPlayerReady);
         }
     }
 }
 
 
 
-void func_8014C6F4(u64 arg0) {
+void doorWaitPlayerReady(u64 arg0) {
     if (func_801C3D90(arg0) != 0) {
-        func_800058DC(*(s32 *)&arg0, &func_8014C72C);
+        gobjSetMidProc(*(s32 *)&arg0, &doorIdle);
     }
 }
 
-#define func_8014CDA0 func_8014CDA0__func_8014C72C
-#define func_8014CDA0_Struct func_8014CDA0_Struct__func_8014C72C
-#define func_8014F330 func_8014F330__func_8014C72C
-#define func_801506EC func_801506EC__func_8014C72C
-typedef struct func_8014CDA0_Struct {
+#define doorRequestRoomLoad doorRequestRoomLoad__doorIdle
+#define doorRequestRoomLoad_Struct doorRequestRoomLoad_Struct__doorIdle
+#define doorIsPlayerTarget doorIsPlayerTarget__doorIdle
+#define doorCodePrompt doorCodePrompt__doorIdle
+typedef struct doorRequestRoomLoad_Struct {
     u8 pad0[0x92];
     u8 unk92;
     u8 pad93[0xA0 - 0x93];
@@ -281,44 +281,44 @@ typedef struct func_8014CDA0_Struct {
     u16 unkA2;
     u8 unkA4;
     u8 unkA5;
-} func_8014CDA0_Struct;
-extern void func_8014CDA0(func_8014CDA0_Struct *arg0, s32 arg1);
-extern s32 func_8014F330(s32 arg0);
-extern void func_801506EC(s32 arg0, s32 arg1);
+} doorRequestRoomLoad_Struct;
+extern void doorRequestRoomLoad(doorRequestRoomLoad_Struct *arg0, s32 arg1);
+extern s32 doorIsPlayerTarget(s32 arg0);
+extern void doorCodePrompt(s32 arg0, s32 arg1);
 
-typedef struct func_8014C72C_Struct_Pos {
+typedef struct doorIdle_Struct_Pos {
     u8 pad[6];
     s16 x, y, z;
-} func_8014C72C_Struct_Pos;
-typedef struct func_8014C72C_Struct_Arg {
+} doorIdle_Struct_Pos;
+typedef struct doorIdle_Struct_Arg {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *sub;
     u8 pad28[4];
     s32 flags;
     u8 pad30[8];
-    func_8014C72C_Struct_Pos *pos;
+    doorIdle_Struct_Pos *pos;
     u8 pad3C[0x54];
     u8 index, flags91, state, state93;
     f32 value;
     u8 pad98[4];
     u8 id;
-} func_8014C72C_Struct_Arg;
-typedef struct func_8014C72C_Struct_Data {
+} doorIdle_Struct_Arg;
+typedef struct doorIdle_Struct_Data {
     u8 pad0[4];
     f32 x, y, z;
     s16 pad10, angle;
     u8 pad14[0x1C];
     f32 a, b, c, d, e, f;
-} func_8014C72C_Struct_Data;
-typedef struct func_8014C72C_Struct_Obj {
+} doorIdle_Struct_Data;
+typedef struct doorIdle_Struct_Obj {
     u8 pad[0x2C];
-    func_8014C72C_Struct_Data *data;
-} func_8014C72C_Struct_Obj;
-typedef struct func_8014C72C_Struct_G {
+    doorIdle_Struct_Data *data;
+} doorIdle_Struct_Obj;
+typedef struct doorIdle_Struct_G {
     u8 pad0[0xE0];
-    func_8014C72C_Struct_Obj *obj;
+    doorIdle_Struct_Obj *obj;
     u8 padE4[4];
-    func_8014C72C_Struct_Obj *cam;
+    doorIdle_Struct_Obj *cam;
     u8 padEC[0xAC];
     f32 x, y, z;
     u8 pad1A4[0xC];
@@ -327,38 +327,38 @@ typedef struct func_8014C72C_Struct_G {
     f32 cx, cy, cz;
     u8 pad334[0x101];
     u8 flags;
-} func_8014C72C_Struct_G;
-typedef struct func_8014C72C_Struct_Table {
+} doorIdle_Struct_G;
+typedef struct doorIdle_Struct_Table {
     u16 value;
     u8 pad[18];
-} func_8014C72C_Struct_Table;
-#define FG ((func_8014C72C_Struct_G *)D_801BBBF0)
+} doorIdle_Struct_Table;
+#define FG ((doorIdle_Struct_G *)D_801BBBF0)
 
 #undef FG
-#undef func_8014CDA0
-#undef func_8014CDA0_Struct
-#undef func_8014F330
-#undef func_801506EC
-#define D_8011AAF4 D_8011AAF4__func_8014C72C_4d1ba016
-#define D_8018294C D_8018294C__func_8014C72C_4d1ba016
-#define D_80182958 D_80182958__func_8014C72C_4d1ba016
-#define D_801C3B5C D_801C3B5C__func_8014C72C_4d1ba016
-#define func_8001EAD0 func_8001EAD0__func_8014C72C_4d1ba016
-#define func_8001EB64 func_8001EB64__func_8014C72C_4d1ba016
-#define obj013Init_Struct_Data obj013Init_Struct_Data__func_8014C72C_4d1ba016
-#define obj013Init_Struct_Pair obj013Init_Struct_Pair__func_8014C72C_4d1ba016
-#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_8014C72C_4d1ba016
-#define obj013Init_Struct_Table obj013Init_Struct_Table__func_8014C72C_4d1ba016
-#define func_8014C72C_Struct_Arg func_8014C72C_Struct_Arg__func_8014C72C_4d1ba016
-#define func_8014C72C_Struct_Data func_8014C72C_Struct_Data__func_8014C72C_4d1ba016
-#define func_8014C72C_Struct_G func_8014C72C_Struct_G__func_8014C72C_4d1ba016
-#define func_8014C72C_Struct_Obj func_8014C72C_Struct_Obj__func_8014C72C_4d1ba016
-#define func_8014C72C_Struct_Pos func_8014C72C_Struct_Pos__func_8014C72C_4d1ba016
-#define func_8014C72C_Struct_Table func_8014C72C_Struct_Table__func_8014C72C_4d1ba016
-#define func_8014CDA0 func_8014CDA0__func_8014C72C_4d1ba016
-#define func_8014CDA0_Struct func_8014CDA0_Struct__func_8014C72C_4d1ba016
-#define func_8014F330 func_8014F330__func_8014C72C_4d1ba016
-#define func_801506EC func_801506EC__func_8014C72C_4d1ba016
+#undef doorRequestRoomLoad
+#undef doorRequestRoomLoad_Struct
+#undef doorIsPlayerTarget
+#undef doorCodePrompt
+#define D_8011AAF4 D_8011AAF4__doorIdle_4d1ba016
+#define D_8018294C D_8018294C__doorIdle_4d1ba016
+#define D_80182958 D_80182958__doorIdle_4d1ba016
+#define D_801C3B5C D_801C3B5C__doorIdle_4d1ba016
+#define func_8001EAD0 func_8001EAD0__doorIdle_4d1ba016
+#define func_8001EB64 func_8001EB64__doorIdle_4d1ba016
+#define obj013Init_Struct_Data obj013Init_Struct_Data__doorIdle_4d1ba016
+#define obj013Init_Struct_Pair obj013Init_Struct_Pair__doorIdle_4d1ba016
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__doorIdle_4d1ba016
+#define obj013Init_Struct_Table obj013Init_Struct_Table__doorIdle_4d1ba016
+#define doorIdle_Struct_Arg doorIdle_Struct_Arg__doorIdle_4d1ba016
+#define doorIdle_Struct_Data doorIdle_Struct_Data__doorIdle_4d1ba016
+#define doorIdle_Struct_G doorIdle_Struct_G__doorIdle_4d1ba016
+#define doorIdle_Struct_Obj doorIdle_Struct_Obj__doorIdle_4d1ba016
+#define doorIdle_Struct_Pos doorIdle_Struct_Pos__doorIdle_4d1ba016
+#define doorIdle_Struct_Table doorIdle_Struct_Table__doorIdle_4d1ba016
+#define doorRequestRoomLoad doorRequestRoomLoad__doorIdle_4d1ba016
+#define doorRequestRoomLoad_Struct doorRequestRoomLoad_Struct__doorIdle_4d1ba016
+#define doorIsPlayerTarget doorIsPlayerTarget__doorIdle_4d1ba016
+#define doorCodePrompt doorCodePrompt__doorIdle_4d1ba016
 extern s32 D_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct obj013Init_Struct_Pair {
     s16 unk0;
@@ -389,7 +389,7 @@ typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
     obj013Init_Struct_Data *unk30;
 } obj013Init_Struct_Sub;
-typedef struct func_8014CDA0_Struct {
+typedef struct doorRequestRoomLoad_Struct {
     u8 pad0[0x92];
     u8 unk92;
     u8 pad93[0xA0 - 0x93];
@@ -397,45 +397,45 @@ typedef struct func_8014CDA0_Struct {
     u16 unkA2;
     u8 unkA4;
     u8 unkA5;
-} func_8014CDA0_Struct;
-void func_8014CDA0(func_8014CDA0_Struct *arg0, s32 arg1);
-s32 func_8014F330(s32 arg0);
-void func_801506EC(s32 arg0, s32 arg1);
+} doorRequestRoomLoad_Struct;
+void doorRequestRoomLoad(doorRequestRoomLoad_Struct *arg0, s32 arg1);
+s32 doorIsPlayerTarget(s32 arg0);
+void doorCodePrompt(s32 arg0, s32 arg1);
 
 
-typedef struct func_8014C72C_Struct_Pos {
+typedef struct doorIdle_Struct_Pos {
     u8 pad[6];
     s16 x, y, z;
-} func_8014C72C_Struct_Pos;
-typedef struct func_8014C72C_Struct_Arg {
+} doorIdle_Struct_Pos;
+typedef struct doorIdle_Struct_Arg {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *sub;
     u8 pad28[4];
     s32 flags;
     u8 pad30[8];
-    func_8014C72C_Struct_Pos *pos;
+    doorIdle_Struct_Pos *pos;
     u8 pad3C[0x54];
     u8 index, flags91, state, state93;
     f32 value;
     u8 pad98[4];
     u8 id;
-} func_8014C72C_Struct_Arg;
-typedef struct func_8014C72C_Struct_Data {
+} doorIdle_Struct_Arg;
+typedef struct doorIdle_Struct_Data {
     u8 pad0[4];
     f32 x, y, z;
     s16 pad10, angle;
     u8 pad14[0x1C];
     f32 a, b, c, d, e, f;
-} func_8014C72C_Struct_Data;
-typedef struct func_8014C72C_Struct_Obj {
+} doorIdle_Struct_Data;
+typedef struct doorIdle_Struct_Obj {
     u8 pad[0x2C];
-    func_8014C72C_Struct_Data *data;
-} func_8014C72C_Struct_Obj;
-typedef struct func_8014C72C_Struct_G {
+    doorIdle_Struct_Data *data;
+} doorIdle_Struct_Obj;
+typedef struct doorIdle_Struct_G {
     u8 pad0[0xE0];
-    func_8014C72C_Struct_Obj *obj;
+    doorIdle_Struct_Obj *obj;
     u8 padE4[4];
-    func_8014C72C_Struct_Obj *cam;
+    doorIdle_Struct_Obj *cam;
     u8 padEC[0xAC];
     f32 x, y, z;
     u8 pad1A4[0xC];
@@ -444,27 +444,27 @@ typedef struct func_8014C72C_Struct_G {
     f32 cx, cy, cz;
     u8 pad334[0x101];
     u8 flags;
-} func_8014C72C_Struct_G;
-typedef struct func_8014C72C_Struct_Table {
+} doorIdle_Struct_G;
+typedef struct doorIdle_Struct_Table {
     u16 value;
     u8 pad[18];
-} func_8014C72C_Struct_Table;
-#define FG ((func_8014C72C_Struct_G *)D_801BBBF0)
+} doorIdle_Struct_Table;
+#define FG ((doorIdle_Struct_G *)D_801BBBF0)
 
-void func_8014C72C(func_8014C72C_Struct_Arg *arg0) {
+void doorIdle(doorIdle_Struct_Arg *arg0) {
     s16 angle;
     void (*callback)(void);
-    func_8014C72C_Struct_Pos *pos;
-    func_8014C72C_Struct_Data *data;
+    doorIdle_Struct_Pos *pos;
+    doorIdle_Struct_Data *data;
     f64 height, playerHeight;
     u16 type;
     f32 trig;
-    extern void (*D_80181FA0[])(void);
-    extern func_8014C72C_Struct_Table D_80182958[];
+    extern void (*gDoorIdleProcs[])(void);
+    extern doorIdle_Struct_Table D_80182958[];
     extern const u8 D_801902C8[];
     extern const f64 D_80190670;
     extern const f64 D_80190678;
-    extern s32 D_801BF180;
+    extern s32 gDoorCameraBusy;
 extern s16 func_8001EF38(f32, f32);
 extern s32 func_80126944(void);
 extern void func_801C3B10(s32);
@@ -476,13 +476,13 @@ extern s32 func_801C3D20(f32, f32, f32);
     extern s32 D_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C3B88();
 extern void func_801C3B7C(s32);
-extern s32 func_8014F330(s32 arg0);
+extern s32 doorIsPlayerTarget(s32 arg0);
 extern float func_8001EAD0(short);
 extern float func_8001EB64(short);
-extern void func_801506EC();
-extern void func_8014CDA0();
+extern void doorCodePrompt();
+extern void doorRequestRoomLoad();
 
-    callback = D_80181FA0[D_8018294C[arg0->index].unk4];
+    callback = gDoorIdleProcs[D_8018294C[arg0->index].unk4];
     if (callback != NULL) {
         callback();
     }
@@ -494,7 +494,7 @@ extern void func_8014CDA0();
     } else {
         arg0->flags &= ~0x800;
     }
-    if (func_8014F330((s32)arg0) != 0 && func_80126944() != 1) {
+    if (doorIsPlayerTarget((s32)arg0) != 0 && func_80126944() != 1) {
         func_801C3B88();
         func_801C3B7C(0);
         if (arg0->flags91 & 0x40) {
@@ -516,7 +516,7 @@ extern void func_8014CDA0();
             D_8011AAF4(D_801902C8, 0x4EC, (s32)arg0, 0, 1, 0.0f,
                 FG->cam->data->a, FG->cam->data->b, FG->cam->data->c, 0.0f,
                 FG->cam->data->d, FG->cam->data->e, FG->cam->data->f, 0.0f, 35.0f, -1, -1);
-            D_801BF180 = 1;
+            gDoorCameraBusy = 1;
             if (arg0->state == 1) {
                 angle = (s16)(arg0->sub->unk30->unk12 + 0x1000) & 0x1FFF;
             } else {
@@ -536,10 +536,10 @@ extern void func_8014CDA0();
             FG->cz = (((f32)(u32)D_80182958[arg0->index].value * 0.5 + 5.0 + D_80190678) * trig) + (f32)arg0->pos->z / 10.0;
         }
         if (arg0->flags91 & 0x20) {
-            func_800058DC(arg0, func_801506EC);
+            gobjSetMidProc(arg0, doorCodePrompt);
             return;
         }
-        func_800058DC(arg0, func_8014CDA0);
+        gobjSetMidProc(arg0, doorRequestRoomLoad);
     }
 }
 #undef FG
@@ -553,29 +553,29 @@ extern void func_8014CDA0();
 #undef obj013Init_Struct_Pair
 #undef obj013Init_Struct_Sub
 #undef obj013Init_Struct_Table
-#undef func_8014C72C_Struct_Arg
-#undef func_8014C72C_Struct_Data
-#undef func_8014C72C_Struct_G
-#undef func_8014C72C_Struct_Obj
-#undef func_8014C72C_Struct_Pos
-#undef func_8014C72C_Struct_Table
-#undef func_8014CDA0
-#undef func_8014CDA0_Struct
-#undef func_8014F330
-#undef func_801506EC
-#define FG ((func_8014C72C_Struct_G *)D_801BBBF0)
-#define func_8014CDA0 func_8014CDA0__func_8014C72C
-#define func_8014CDA0_Struct func_8014CDA0_Struct__func_8014C72C
-#define func_8014F330 func_8014F330__func_8014C72C
-#define func_801506EC func_801506EC__func_8014C72C
+#undef doorIdle_Struct_Arg
+#undef doorIdle_Struct_Data
+#undef doorIdle_Struct_G
+#undef doorIdle_Struct_Obj
+#undef doorIdle_Struct_Pos
+#undef doorIdle_Struct_Table
+#undef doorRequestRoomLoad
+#undef doorRequestRoomLoad_Struct
+#undef doorIsPlayerTarget
+#undef doorCodePrompt
+#define FG ((doorIdle_Struct_G *)D_801BBBF0)
+#define doorRequestRoomLoad doorRequestRoomLoad__doorIdle
+#define doorRequestRoomLoad_Struct doorRequestRoomLoad_Struct__doorIdle
+#define doorIsPlayerTarget doorIsPlayerTarget__doorIdle
+#define doorCodePrompt doorCodePrompt__doorIdle
 #undef FG
-#undef func_8014CDA0
-#undef func_8014CDA0_Struct
-#undef func_8014F330
-#undef func_801506EC
+#undef doorRequestRoomLoad
+#undef doorRequestRoomLoad_Struct
+#undef doorIsPlayerTarget
+#undef doorCodePrompt
 
 
-typedef struct func_8014CDA0_Struct {
+typedef struct doorRequestRoomLoad_Struct {
     u8 pad0[0x92];
     u8 unk92;
     u8 pad93[0xA0 - 0x93];
@@ -583,10 +583,10 @@ typedef struct func_8014CDA0_Struct {
     u16 unkA2;
     u8 unkA4;
     u8 unkA5;
-} func_8014CDA0_Struct;
+} doorRequestRoomLoad_Struct;
 
 
-void func_8014CDA0(func_8014CDA0_Struct *arg0, s32 arg1) {
+void doorRequestRoomLoad(doorRequestRoomLoad_Struct *arg0, s32 arg1) {
     if ((D_801BBBF0[0x182] == 0) && (D_801BBBF0[0x187] == 0)) {
         if (arg0->unkA5 != 0) {
             if (arg0->unk92 == 1) {
@@ -599,25 +599,25 @@ void func_8014CDA0(func_8014CDA0_Struct *arg0, s32 arg1) {
         } else {
             func_80126820(arg0->unkA2);
         }
-        func_800058DC(arg0, func_8014CE54);
+        gobjSetMidProc(arg0, doorStartOpen);
     }
 }
 
-#define D_80182950 D_80182950__func_8014CE54
-#define func_8014D070_Struct_Table func_8014D070_Struct_Table__func_8014CE54
-typedef struct func_8014D070_Struct_Table {
+#define D_80182950 D_80182950__doorStartOpen
+#define doorOpenMain_Struct_Table doorOpenMain_Struct_Table__doorStartOpen
+typedef struct doorOpenMain_Struct_Table {
     u16 unk0;
     u8 pad[18];
-} func_8014D070_Struct_Table;
-extern func_8014D070_Struct_Table D_80182950[];
+} doorOpenMain_Struct_Table;
+extern doorOpenMain_Struct_Table D_80182950[];
 
-typedef struct func_8014CE54_Struct_Pos {
+typedef struct doorStartOpen_Struct_Pos {
     u8 pad[6];
     s16 x, y, z;
-} func_8014CE54_Struct_Pos;
-typedef struct func_8014CE54_Struct {
+} doorStartOpen_Struct_Pos;
+typedef struct doorStartOpen_Struct {
     u8 pad0[0x38];
-    func_8014CE54_Struct_Pos *pos;
+    doorStartOpen_Struct_Pos *pos;
     u8 pad3C[0x74 - 0x3C];
     s32 unk74;
     u8 pad78[0x90 - 0x78];
@@ -628,34 +628,34 @@ typedef struct func_8014CE54_Struct {
     u16 unk9E;
     u8 padA0[5];
     u8 unkA5;
-} func_8014CE54_Struct;
-extern s32 (*D_80182104[])(func_8014CE54_Struct *, s32);
+} doorStartOpen_Struct;
+extern s32 (*gDoorApproachProcs[])(doorStartOpen_Struct *, s32);
 extern u16 D_801BBBF4;
-extern u8 D_801BBF96;
+extern u8 gEntryDoor;
 extern u8 D_801BBF97;
-extern s32 func_80126950(void);
+extern s32 roomGetSpawnLatch(void);
 extern void func_801FC830(f32, f32, f32, f32, s32);
 extern s32 func_8012FE50(s32, u16, u8, s32, s32);
 
-void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
+void doorStartOpen(doorStartOpen_Struct *arg0, s32 arg1) {
     s32 flag;
     u8 enabled;
     u8 mode;
-    s32 (*callback)(func_8014CE54_Struct *, s32);
+    s32 (*callback)(doorStartOpen_Struct *, s32);
     obj013Init_Struct_Table *table;
     u16 sound;
-    func_8014CE54_Struct_Pos *pos;
+    doorStartOpen_Struct_Pos *pos;
     void (*callback2)(obj013Init_Struct *, obj013Init_Struct_Obj **);
     s32 action;
 
-    callback = D_80182104[D_80182950[arg0->unk90].unk0];
+    callback = gDoorApproachProcs[D_80182950[arg0->unk90].unk0];
     flag = 0;
     if (callback == NULL) {
         flag = 1;
     } else if (callback(arg0, arg1) == 0) {
         flag = 1;
     }
-    if (flag && func_80126950() == 0) {
+    if (flag && roomGetSpawnLatch() == 0) {
         table = &D_8018294C[arg0->unk90];
         sound = *(u16 *)table->pad12;
         if (sound != 0) {
@@ -665,7 +665,7 @@ void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
             table = &D_8018294C[arg0->unk90];
         }
         arg0->unk94 = 0.0f;
-        callback2 = D_80182268[table->unk4];
+        callback2 = gDoorSetupProcs[table->unk4];
         if (callback2 != NULL) {
             callback2((obj013Init_Struct *)arg0, (obj013Init_Struct_Obj **)arg1);
         }
@@ -678,24 +678,24 @@ void func_8014CE54(func_8014CE54_Struct *arg0, s32 arg1) {
                 mode = 6;
             }
             if (arg0->unk91 & 8) {
-                func_80020718(10);
+                sndPlay(10);
                 action = 16;
                 enabled = 0;
             }
             func_8012FE50(action, D_801BBBF4, mode, 1, enabled);
-            D_801BBF96 = arg0->unkA5;
+            gEntryDoor = arg0->unkA5;
             D_801BBF97 = arg0->unk92;
         }
         arg0->unk98 = arg0->unk74;
         arg0->unk74 = 0;
-        func_800058DC(arg0, func_8014D070);
+        gobjSetMidProc(arg0, doorOpenMain);
     }
 }
 #undef D_80182950
-#undef func_8014D070_Struct_Table
+#undef doorOpenMain_Struct_Table
 
 
-typedef struct func_8014D070_Struct_Data {
+typedef struct doorOpenMain_Struct_Data {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -703,16 +703,16 @@ typedef struct func_8014D070_Struct_Data {
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_8014D070_Struct_Data;
+} doorOpenMain_Struct_Data;
 
-typedef struct func_8014D070_Struct_Sub {
+typedef struct doorOpenMain_Struct_Sub {
     u8 pad0[0x30];
-    func_8014D070_Struct_Data *unk30;
-} func_8014D070_Struct_Sub;
+    doorOpenMain_Struct_Data *unk30;
+} doorOpenMain_Struct_Sub;
 
-typedef struct func_8014D070_Struct {
+typedef struct doorOpenMain_Struct {
     u8 pad0[0x24];
-    func_8014D070_Struct_Sub *unk24;
+    doorOpenMain_Struct_Sub *unk24;
     u8 pad1[0x74 - 0x28];
     s32 unk74;
     f32 unk78;
@@ -725,47 +725,47 @@ typedef struct func_8014D070_Struct {
     u8 unk90;
     u8 pad3[0x98 - 0x91];
     s32 unk98;
-} func_8014D070_Struct;
+} doorOpenMain_Struct;
 
-typedef struct func_8014D070_Struct_Table {
+typedef struct doorOpenMain_Struct_Table {
     u16 unk0;
     u8 pad[18];
-} func_8014D070_Struct_Table;
+} doorOpenMain_Struct_Table;
 
-extern s32 (*D_801823CC[])(func_8014D070_Struct *, s32);
-extern s32 (*D_80182530[])(func_8014D070_Struct *, s32);
-extern func_8014D070_Struct_Table D_80182950[];
+extern s32 (*gDoorOpenProcs[])(doorOpenMain_Struct *, s32);
+extern s32 (*gDoorAfterOpenProcs[])(doorOpenMain_Struct *, s32);
+extern doorOpenMain_Struct_Table D_80182950[];
 
-void func_8014D070(func_8014D070_Struct *arg0, s32 arg1) {
+void doorOpenMain(doorOpenMain_Struct *arg0, s32 arg1) {
     arg0->unk78 = arg0->unk24->unk30->unk4;
     arg0->unk7C = arg0->unk24->unk30->unk8;
     arg0->unk80 = arg0->unk24->unk30->unkC;
     arg0->unk84 = arg0->unk24->unk30->unk10;
     arg0->unk86 = arg0->unk24->unk30->unk12;
     arg0->unk88 = arg0->unk24->unk30->unk14;
-    if ((D_801823CC[D_80182950[arg0->unk90].unk0] != NULL) &&
-        (D_801823CC[D_80182950[arg0->unk90].unk0](arg0, arg1) == 0)) {
+    if ((gDoorOpenProcs[D_80182950[arg0->unk90].unk0] != NULL) &&
+        (gDoorOpenProcs[D_80182950[arg0->unk90].unk0](arg0, arg1) == 0)) {
         arg0->unk74 = arg0->unk98;
         func_801C3B7C(0);
-        func_8014BC18();
-        if (D_80182530[D_80182950[arg0->unk90].unk0] != NULL) {
-            D_80182530[D_80182950[arg0->unk90].unk0](arg0, arg1);
+        itemObjRemoveMarked();
+        if (gDoorAfterOpenProcs[D_80182950[arg0->unk90].unk0] != NULL) {
+            gDoorAfterOpenProcs[D_80182950[arg0->unk90].unk0](arg0, arg1);
         }
-        func_800058DC((s32) arg0, func_8014D190);
+        gobjSetMidProc((s32) arg0, doorRequestRoomUnload);
     }
 }
 
 
-typedef struct func_8014D190_Struct {
+typedef struct doorRequestRoomUnload_Struct {
     u8 pad0[0x92];
     u8 unk92;
     u8 pad1[0xA0 - 0x93];
     u16 unkA0;
     u16 unkA2;
-} func_8014D190_Struct;
+} doorRequestRoomUnload_Struct;
 
 
-void func_8014D190(func_8014D190_Struct *arg0, s32 arg1) {
+void doorRequestRoomUnload(doorRequestRoomUnload_Struct *arg0, s32 arg1) {
     u16 var_v0;
     u8 *base;
 
@@ -777,33 +777,33 @@ void func_8014D190(func_8014D190_Struct *arg0, s32 arg1) {
     if (func_80126880(var_v0 & 0xFFFF) != 0) {
         base = (u8 *) &D_801BBBF0;
         base[0x435] = (u8) (base[0x435] & 0xFFFE);
-        func_800058DC(arg0, func_8014C72C);
+        gobjSetMidProc(arg0, doorIdle);
     }
 }
 
 
 
-typedef struct func_8014D204_Arg0 {
+typedef struct doorDestruct_Arg0 {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad30[0x6C];
     u8 unk9C;
-} func_8014D204_Arg0;
-void func_8014D204(func_8014D204_Arg0 *arg0, s32 arg1) {
+} doorDestruct_Arg0;
+void doorDestruct(doorDestruct_Arg0 *arg0, s32 arg1) {
     arg0->unk2C &= 0xFFFF7FFF;
     D_801BBFAC[arg0->unk9C] = 0;
-    func_800058DC((s32) arg0, func_80126EAC);
+    gobjSetMidProc((s32) arg0, func_80126EAC);
 }
 
 
 
-struct func_8014D254_Struct {
+struct doorApproachFrontCamera_Struct {
     u8 pad[0x93];
     u8 unk93;
     f32 unk94;
 };
 
-s32 func_8014D254(struct func_8014D254_Struct *arg0, s32 arg1) {
+s32 doorApproachFrontCamera(struct doorApproachFrontCamera_Struct *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = (s32) arg0->unk94;
@@ -812,7 +812,7 @@ s32 func_8014D254(struct func_8014D254_Struct *arg0, s32 arg1) {
         func_8014F400();
         return 1;
     }
-    if (D_801BF180 == 0) {
+    if (gDoorCameraBusy == 0) {
         arg0->unk93 = 1;
         arg0->unk94 = 0.0f;
         return 0;
@@ -821,59 +821,59 @@ s32 func_8014D254(struct func_8014D254_Struct *arg0, s32 arg1) {
 }
 
 
-void func_8014D2D0(void *arg0, s32 arg1) {
+void doorElevatorSetup(void *arg0, s32 arg1) {
     ((u8 *)arg0)[0x93] = 4;
 }
 
 #ifndef GG
 #endif
 
-typedef struct func_8014D2E0_Struct_Table {
+typedef struct doorOpenSlide_Struct_Table {
     u8 pad[6];
     u16 limit;
     f32 speed;
     u8 padC[8];
-} func_8014D2E0_Struct_Table;
-typedef struct func_8014D2E0_Struct_P {
+} doorOpenSlide_Struct_Table;
+typedef struct doorOpenSlide_Struct_P {
     u8 pad0[6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014D2E0_Struct_P;
-typedef struct func_8014D2E0_Struct_G {
+} doorOpenSlide_Struct_P;
+typedef struct doorOpenSlide_Struct_G {
     u8 pad0[0x198];
     f32 unk198;
     u8 pad19C[4];
     f32 unk1A0;
-} func_8014D2E0_Struct_G;
-typedef struct func_8014D2E0_Struct {
+} doorOpenSlide_Struct_G;
+typedef struct doorOpenSlide_Struct {
     u8 pad[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
-    func_8014D2E0_Struct_P *unk38;
+    doorOpenSlide_Struct_P *unk38;
     u8 pad3C[0x54];
     u8 unk90;
     u8 unk91;
     u8 unk92;
     u8 unk93;
     f32 unk94;
-} func_8014D2E0_Struct;
-extern s32 func_8014F358(f32, f32);
-extern void func_8014F940();
+} doorOpenSlide_Struct;
+extern s32 doorWalkPlayerThrough(f32, f32);
+extern void doorStartPassCamera();
 extern void func_801C2F0C();
-typedef struct func_8014D2E0_Struct_Speed {
+typedef struct doorOpenSlide_Struct_Speed {
     f32 speed;
     u8 pad[16];
-} func_8014D2E0_Struct_Speed;
-extern func_8014D2E0_Struct_Speed D_80182954[];
-#define DTI(i) (*(func_8014D2E0_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
-#define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
+} doorOpenSlide_Struct_Speed;
+extern doorOpenSlide_Struct_Speed D_80182954[];
+#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
+#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
 
-s32 func_8014D2E0(func_8014D2E0_Struct *arg0, s32 arg1) {
+s32 doorOpenSlide(doorOpenSlide_Struct *arg0, s32 arg1) {
     u8 state;
     s32 flag;
     f32 sum;
-    func_8014D2E0_Struct_Table *entry;
+    doorOpenSlide_Struct_Table *entry;
     state = arg0->unk93;
     if (state == 1) goto state1;
     if (state == 2) goto state2;
@@ -886,7 +886,7 @@ s32 func_8014D2E0(func_8014D2E0_Struct *arg0, s32 arg1) {
         sum = (f64)arg0->unk94 + (f64)entry->speed;
         arg0->unk94 = sum;
         if (sum >= (f32)(u32)entry->limit) {
-            if (func_8014F358(GD->unk198, GD->unk1A0)) {
+            if (doorWalkPlayerThrough(GD->unk198, GD->unk1A0)) {
                 arg0->unk93 = 2;
                 arg0->unk94 = 0.0f;
             }
@@ -897,7 +897,7 @@ s32 func_8014D2E0(func_8014D2E0_Struct *arg0, s32 arg1) {
         flag = arg0->unk94 == 5.0f;
         arg0->unk94 += 1.0f;
         if (flag) {
-            func_8014F940(arg0);
+            doorStartPassCamera(arg0);
         }
         if (func_801C3044() == 0) {
             func_801C2F0C(1, NULL);
@@ -930,19 +930,19 @@ done:
 #undef DTI
 #undef GD
 
-#define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
+#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
 
-typedef struct func_8014D6BC_Struct_Table {
+typedef struct doorOpenLift_Struct_Table {
     u8 pad[6];
     u16 unk6;
     f32 unk8;
     u8 padC[8];
-} func_8014D6BC_Struct_Table;
+} doorOpenLift_Struct_Table;
 
 
-s32 func_8014D6BC(obj013Init_Struct *arg0, s32 arg1) {
+s32 doorOpenLift(obj013Init_Struct *arg0, s32 arg1) {
     obj013Init_Struct_Data *p;
-    func_8014D6BC_Struct_Table *t;
+    doorOpenLift_Struct_Table *t;
     s32 flag;
     u8 state;
     f32 total;
@@ -955,12 +955,12 @@ s32 func_8014D6BC(obj013Init_Struct *arg0, s32 arg1) {
     state1:
     {
         p = arg0->unk24->unk30;
-        p->unk8 += (f64)((func_8014D6BC_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
-        t = &((func_8014D6BC_Struct_Table *)D_8018294C)[arg0->unk90];
+        p->unk8 += (f64)((doorOpenLift_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
+        t = &((doorOpenLift_Struct_Table *)D_8018294C)[arg0->unk90];
         total = (f64)arg0->unk94 + (f64)t->unk8;
         arg0->unk94 = total;
         if ((f32)(u32)t->unk6 <= total) {
-            if (func_8014F358(GD->unk198, GD->unk1A0)) {
+            if (doorWalkPlayerThrough(GD->unk198, GD->unk1A0)) {
                 arg0->unk93 = 2;
                 arg0->unk94 = 0.0f;
             }
@@ -975,7 +975,7 @@ s32 func_8014D6BC(obj013Init_Struct *arg0, s32 arg1) {
         }
         arg0->unk94 += 1.0f;
         if (flag) {
-            func_8014F940(arg0);
+            doorStartPassCamera(arg0);
         }
         if (func_801C3044() == 0) {
             func_801C2F0C(1, NULL);
@@ -983,7 +983,7 @@ s32 func_8014D6BC(obj013Init_Struct *arg0, s32 arg1) {
                 arg0->unk93 = 3;
                 arg0->unk94 = 0.0f;
             } else {
-                arg0->unk24->unk30->unk8 = (f32)((func_8014D2E0_Struct_P *)arg0->unk38)->unk8 / 10.0;
+                arg0->unk24->unk30->unk8 = (f32)((doorOpenSlide_Struct_P *)arg0->unk38)->unk8 / 10.0;
                 return 0;
             }
         }
@@ -992,12 +992,12 @@ s32 func_8014D6BC(obj013Init_Struct *arg0, s32 arg1) {
     state3:
     {
         p = arg0->unk24->unk30;
-        p->unk8 = (f64)p->unk8 - (f64)((func_8014D6BC_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
-        t = &((func_8014D6BC_Struct_Table *)D_8018294C)[arg0->unk90];
+        p->unk8 = (f64)p->unk8 - (f64)((doorOpenLift_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
+        t = &((doorOpenLift_Struct_Table *)D_8018294C)[arg0->unk90];
         total = (f64)arg0->unk94 + (f64)t->unk8;
         arg0->unk94 = total;
         if ((f32)(u32)t->unk6 <= total) {
-            arg0->unk24->unk30->unk8 = (f32)((func_8014D2E0_Struct_P *)arg0->unk38)->unk8 / 10.0;
+            arg0->unk24->unk30->unk8 = (f32)((doorOpenSlide_Struct_P *)arg0->unk38)->unk8 / 10.0;
             return 0;
         }
     }
@@ -1006,27 +1006,27 @@ s32 func_8014D6BC(obj013Init_Struct *arg0, s32 arg1) {
 }
 #undef GD
 
-#define func_8014F940_Struct_A func_8014F940_Struct_A__func_8014D978
-#define func_8014F940_Struct_P func_8014F940_Struct_P__func_8014D978
-#define DTI(i) (*(func_8014D2E0_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
-#define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
-typedef struct func_8014F940_Struct_P {
+#define doorStartPassCamera_Struct_A doorStartPassCamera_Struct_A__doorOpenDoubleSlide
+#define doorStartPassCamera_Struct_P doorStartPassCamera_Struct_P__doorOpenDoubleSlide
+#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
+#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
+typedef struct doorStartPassCamera_Struct_P {
     u8 pad0[6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F940_Struct_P;
-typedef struct func_8014F940_Struct_A {
+} doorStartPassCamera_Struct_P;
+typedef struct doorStartPassCamera_Struct_A {
     u8 pad0[0x38];
-    func_8014F940_Struct_P *unk38;
-} func_8014F940_Struct_A;
+    doorStartPassCamera_Struct_P *unk38;
+} doorStartPassCamera_Struct_A;
 
-s32 func_8014D978(func_8014D2E0_Struct *arg0, obj013Init_Struct_Sub **arg1)
+s32 doorOpenDoubleSlide(doorOpenSlide_Struct *arg0, obj013Init_Struct_Sub **arg1)
 {
     s32 flag;
     u8 state;
     f32 progress;
-    func_8014D2E0_Struct_Table *table;
+    doorOpenSlide_Struct_Table *table;
 
     state = arg0->unk93;
     if (state == 1) goto state1;
@@ -1043,7 +1043,7 @@ state1:
         progress = arg0->unk94 + (f64)table->speed;
         arg0->unk94 = progress;
         if ((f32)(u32)table->limit <= progress) {
-            if (func_8014F358(GD->unk198, GD->unk1A0)) {
+            if (doorWalkPlayerThrough(GD->unk198, GD->unk1A0)) {
                 arg0->unk93 = 2;
                 arg0->unk94 = 0.0f;
             }
@@ -1055,7 +1055,7 @@ state2:
         flag = arg0->unk94 == 5.0f;
         arg0->unk94 += 1.0f;
         if (flag) {
-            func_8014F940((func_8014F940_Struct_A *)arg0);
+            doorStartPassCamera((doorStartPassCamera_Struct_A *)arg0);
         }
         if (func_801C3044() == 0) {
             func_801C2F0C(1, 0);
@@ -1094,46 +1094,46 @@ end:
 }
 #undef DTI
 #undef GD
-#undef func_8014F940_Struct_A
-#undef func_8014F940_Struct_P
+#undef doorStartPassCamera_Struct_A
+#undef doorStartPassCamera_Struct_P
 
-#define func_8014F940_Struct_A func_8014F940_Struct_A__func_8014DF54
-#define func_8014F940_Struct_P func_8014F940_Struct_P__func_8014DF54
-#define DTI(i) (*(func_8014D2E0_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
-#define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
-typedef struct func_8014F940_Struct_P {
+#define doorStartPassCamera_Struct_A doorStartPassCamera_Struct_A__doorOpenTripleLift
+#define doorStartPassCamera_Struct_P doorStartPassCamera_Struct_P__doorOpenTripleLift
+#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
+#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
+typedef struct doorStartPassCamera_Struct_P {
     u8 pad0[6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F940_Struct_P;
-typedef struct func_8014F940_Struct_A {
+} doorStartPassCamera_Struct_P;
+typedef struct doorStartPassCamera_Struct_A {
     u8 pad0[0x38];
-    func_8014F940_Struct_P *unk38;
-} func_8014F940_Struct_A;
+    doorStartPassCamera_Struct_P *unk38;
+} doorStartPassCamera_Struct_A;
 
 #undef DTI
 #undef GD
-#undef func_8014F940_Struct_A
-#undef func_8014F940_Struct_P
-#define func_8014F940_Struct_A func_8014F940_Struct_A__func_8014DF54_c05c6912
-#define func_8014F940_Struct_P func_8014F940_Struct_P__func_8014DF54_c05c6912
-#define DTI(i) (*(func_8014D2E0_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
-#define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
-typedef struct func_8014F940_Struct_P {
+#undef doorStartPassCamera_Struct_A
+#undef doorStartPassCamera_Struct_P
+#define doorStartPassCamera_Struct_A doorStartPassCamera_Struct_A__doorOpenTripleLift_c05c6912
+#define doorStartPassCamera_Struct_P doorStartPassCamera_Struct_P__doorOpenTripleLift_c05c6912
+#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
+#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
+typedef struct doorStartPassCamera_Struct_P {
     u8 pad0[6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F940_Struct_P;
-typedef struct func_8014F940_Struct_A {
+} doorStartPassCamera_Struct_P;
+typedef struct doorStartPassCamera_Struct_A {
     u8 pad0[0x38];
-    func_8014F940_Struct_P *unk38;
-} func_8014F940_Struct_A;
+    doorStartPassCamera_Struct_P *unk38;
+} doorStartPassCamera_Struct_A;
 
-s32 func_8014DF54(func_8014D2E0_Struct *arg0, obj013Init_Struct_Sub **arg1)
+s32 doorOpenTripleLift(doorOpenSlide_Struct *arg0, obj013Init_Struct_Sub **arg1)
 {
-    func_8014D2E0_Struct_Table *table;
+    doorOpenSlide_Struct_Table *table;
     f32 value;
 
     if (arg0->unk93 == 1) goto state1;
@@ -1148,7 +1148,7 @@ state1:
         table = &DTI(arg0->unk90);
         arg0->unk94 = value = (f32)((f64)arg0->unk94 + (f64)table->speed);
         if ((f32)(u32)table->limit <= value) {
-            if (func_8014F358(GD->unk198, GD->unk1A0)) {
+            if (doorWalkPlayerThrough(GD->unk198, GD->unk1A0)) {
                 arg0->unk93 = 2;
                 arg0->unk94 = 0.0f;
             }
@@ -1158,7 +1158,7 @@ state1:
 state2:
     {
         if (arg0->unk94++ == 5.0f) {
-            func_8014F940((func_8014F940_Struct_A *)arg0);
+            doorStartPassCamera((doorStartPassCamera_Struct_A *)arg0);
         }
         if (func_801C3044() == 0) {
             func_801C2F0C(1, 0);
@@ -1179,7 +1179,7 @@ state3:
         arg1[0]->unk30->unk8 -= (f64)DTI(arg0->unk90).speed / 3.0;
         arg1[1]->unk30->unk8 -= 2.0 * (f64)DTI(arg0->unk90).speed / 3.0;
         arg1[2]->unk30->unk8 -= (f64)DTI(arg0->unk90).speed;
-        value = (f64)arg0->unk94 + (f64)((func_8014D6BC_Struct_Table *)&DTI(arg0->unk90))->unk8;
+        value = (f64)arg0->unk94 + (f64)((doorOpenLift_Struct_Table *)&DTI(arg0->unk90))->unk8;
         arg0->unk94 = value;
         if ((f32)(u32)DTI(arg0->unk90).limit <= value) {
             arg1[0]->unk30->unk8 = (f32)arg0->unk38->unk8 / 10.0;
@@ -1193,22 +1193,22 @@ end:
 }
 #undef DTI
 #undef GD
-#undef func_8014F940_Struct_A
-#undef func_8014F940_Struct_P
-#define DTI(i) (*(func_8014D2E0_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
-#define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
-#define func_8014F940_Struct_A func_8014F940_Struct_A__func_8014DF54
-#define func_8014F940_Struct_P func_8014F940_Struct_P__func_8014DF54
+#undef doorStartPassCamera_Struct_A
+#undef doorStartPassCamera_Struct_P
+#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
+#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
+#define doorStartPassCamera_Struct_A doorStartPassCamera_Struct_A__doorOpenTripleLift
+#define doorStartPassCamera_Struct_P doorStartPassCamera_Struct_P__doorOpenTripleLift
 #undef DTI
 #undef GD
-#undef func_8014F940_Struct_A
-#undef func_8014F940_Struct_P
+#undef doorStartPassCamera_Struct_A
+#undef doorStartPassCamera_Struct_P
 
-#define D_8018294C D_8018294C__func_8014E3C8
-#define obj013Init_Struct_Data obj013Init_Struct_Data__func_8014E3C8
-#define obj013Init_Struct_Pair obj013Init_Struct_Pair__func_8014E3C8
-#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_8014E3C8
-#define obj013Init_Struct_Table obj013Init_Struct_Table__func_8014E3C8
+#define D_8018294C D_8018294C__doorElevatorRun
+#define obj013Init_Struct_Data obj013Init_Struct_Data__doorElevatorRun
+#define obj013Init_Struct_Pair obj013Init_Struct_Pair__doorElevatorRun
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__doorElevatorRun
+#define obj013Init_Struct_Table obj013Init_Struct_Table__doorElevatorRun
 typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
@@ -1236,73 +1236,73 @@ typedef struct obj013Init_Struct_Table {
 } obj013Init_Struct_Table;
 extern obj013Init_Struct_Table D_8018294C[];
 
-typedef struct func_8014E3C8_Struct_Pos {
+typedef struct doorElevatorRun_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014E3C8_Struct_Pos;
-typedef struct func_8014E3C8_Struct {
+} doorElevatorRun_Struct_Pos;
+typedef struct doorElevatorRun_Struct {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
-    func_8014E3C8_Struct_Pos *unk38;
+    doorElevatorRun_Struct_Pos *unk38;
     u8 pad3C[0x38];
     s32 unk74;
     u8 pad78[0x18];
     u8 unk90, unk91, unk92, unk93;
     f32 unk94;
     s32 unk98;
-} func_8014E3C8_Struct;
-typedef struct func_8014E3C8_Struct_Table {
+} doorElevatorRun_Struct;
+typedef struct doorElevatorRun_Struct_Table {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 padC[6];
     u16 unk12;
-} func_8014E3C8_Struct_Table;
-#define ET ((func_8014E3C8_Struct_Table *)D_8018294C)
+} doorElevatorRun_Struct_Table;
+#define ET ((doorElevatorRun_Struct_Table *)D_8018294C)
 #define MOVE(i, field, op, fn) arg1[i]->unk30->field op (f64)fn(arg0->unk24->unk30->unk12) * (f64)ET[arg0->unk90].unk8
 
 #undef D_8018294C
 #undef ET
 #undef MOVE
-#define func_8014E3C8_Struct func_8014E3C8_Struct__func_8014E3C8_020ee69a
-#define func_8014E3C8_Struct_Pos func_8014E3C8_Struct_Pos__func_8014E3C8_020ee69a
-#define func_8014E3C8_Struct_Table func_8014E3C8_Struct_Table__func_8014E3C8_020ee69a
+#define doorElevatorRun_Struct doorElevatorRun_Struct__doorElevatorRun_020ee69a
+#define doorElevatorRun_Struct_Pos doorElevatorRun_Struct_Pos__doorElevatorRun_020ee69a
+#define doorElevatorRun_Struct_Table doorElevatorRun_Struct_Table__doorElevatorRun_020ee69a
 
-typedef struct func_8014E3C8_Struct_Pos {
+typedef struct doorElevatorRun_Struct_Pos {
     u8 pad0[0x6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014E3C8_Struct_Pos;
-typedef struct func_8014E3C8_Struct {
+} doorElevatorRun_Struct_Pos;
+typedef struct doorElevatorRun_Struct {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
-    func_8014E3C8_Struct_Pos *unk38;
+    doorElevatorRun_Struct_Pos *unk38;
     u8 pad3C[0x38];
     s32 unk74;
     u8 pad78[0x18];
     u8 unk90, unk91, unk92, unk93;
     f32 unk94;
     s32 unk98;
-} func_8014E3C8_Struct;
-typedef struct func_8014E3C8_Struct_Table {
+} doorElevatorRun_Struct;
+typedef struct doorElevatorRun_Struct_Table {
     u8 pad0[6];
     u16 unk6;
     f32 unk8;
     u8 padC[6];
     u16 unk12;
-} func_8014E3C8_Struct_Table;
-#define ET ((func_8014E3C8_Struct_Table *)D_8018294C)
+} doorElevatorRun_Struct_Table;
+#define ET ((doorElevatorRun_Struct_Table *)D_8018294C)
 #define MOVE(i, field, op, fn) arg1[i]->unk30->field op (f64)fn(arg0->unk24->unk30->unk12) * (f64)ET[arg0->unk90].unk8
 
-s32 func_8014E3C8(func_8014E3C8_Struct *arg0, obj013Init_Struct_Sub **arg1) {
+s32 doorElevatorRun(doorElevatorRun_Struct *arg0, obj013Init_Struct_Sub **arg1) {
     u16 sound;
     f32 cur;
-    func_8014E3C8_Struct_Table *table;
+    doorElevatorRun_Struct_Table *table;
     s32 state;
     state = arg0->unk93;
     if (state == 1) goto opening;
@@ -1315,7 +1315,7 @@ s32 func_8014E3C8(func_8014E3C8_Struct *arg0, obj013Init_Struct_Sub **arg1) {
                     arg0->unk98 = arg0->unk74;
                     arg0->unk74 = 0;
                     sound = ET[arg0->unk90].unk12;
-                    if (sound != 0) func_80020718(sound);
+                    if (sound != 0) sndPlay(sound);
                 }
                 goto done;
 opening:
@@ -1345,7 +1345,7 @@ waiting:
             arg0->unk94 = 0.0f;
             arg0->unk74 = arg0->unk98;
             sound = ET[arg0->unk90].unk12;
-            if (sound != 0) func_80020718(sound);
+            if (sound != 0) sndPlay(sound);
         }
         goto done;
 closing:
@@ -1382,11 +1382,11 @@ done:
 }
 #undef ET
 #undef MOVE
-#undef func_8014E3C8_Struct
-#undef func_8014E3C8_Struct_Pos
-#undef func_8014E3C8_Struct_Table
-#define D_8018294C D_8018294C__func_8014E3C8
-#define ET ((func_8014E3C8_Struct_Table *)D_8018294C)
+#undef doorElevatorRun_Struct
+#undef doorElevatorRun_Struct_Pos
+#undef doorElevatorRun_Struct_Table
+#define D_8018294C D_8018294C__doorElevatorRun
+#define ET ((doorElevatorRun_Struct_Table *)D_8018294C)
 #define MOVE(i, field, op, fn) arg1[i]->unk30->field op (f64)fn(arg0->unk24->unk30->unk12) * (f64)ET[arg0->unk90].unk8
 #undef ET
 #undef MOVE
@@ -1396,12 +1396,12 @@ done:
 #undef obj013Init_Struct_Sub
 #undef obj013Init_Struct_Table
 
-#define DTI(i) (*(func_8014D2E0_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
-#define GD ((func_8014D2E0_Struct_G *)D_801BBBF0)
+#define DTI(i) (*(doorOpenSlide_Struct_Table *)((u8 *)D_8018294C + (i) * 20))
+#define GD ((doorOpenSlide_Struct_G *)D_801BBBF0)
 
-s32 func_8014ECD0(func_8014D2E0_Struct *arg0, s32 arg1) {
+s32 doorOpenSlideNoPassCamera(doorOpenSlide_Struct *arg0, s32 arg1) {
     f32 t;
-    func_8014D2E0_Struct_Table *p;
+    doorOpenSlide_Struct_Table *p;
 
     if (arg0->unk93 == 1) goto c1;
     if (arg0->unk93 == 2) goto c2;
@@ -1414,7 +1414,7 @@ c1:
     t = (f64)arg0->unk94 + (f64)p->speed;
     arg0->unk94 = t;
     if (p->limit <= t) {
-        if (func_8014F358(GD->unk198, GD->unk1A0) != 0) {
+        if (doorWalkPlayerThrough(GD->unk198, GD->unk1A0) != 0) {
             arg0->unk93 = 2;
             arg0->unk94 = 0.0f;
         }
@@ -1450,10 +1450,10 @@ end:
 #undef DTI
 #undef GD
 
-#define D_801C3B5C D_801C3B5C__func_8014F070
-#define obj013Init_Struct_Data obj013Init_Struct_Data__func_8014F070
-#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_8014F070
-#define func_8014F940_Struct_P func_8014F940_Struct_P__func_8014F070
+#define D_801C3B5C D_801C3B5C__doorOpenLiftWaitEvent
+#define obj013Init_Struct_Data obj013Init_Struct_Data__doorOpenLiftWaitEvent
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__doorOpenLiftWaitEvent
+#define doorStartPassCamera_Struct_P doorStartPassCamera_Struct_P__doorOpenLiftWaitEvent
 typedef struct obj013Init_Struct_Data {
     u8 pad0[4];
     f32 unk4;
@@ -1467,39 +1467,39 @@ typedef struct obj013Init_Struct_Sub {
     u8 pad0[0x30];
     obj013Init_Struct_Data *unk30;
 } obj013Init_Struct_Sub;
-typedef struct func_8014F940_Struct_P {
+typedef struct doorStartPassCamera_Struct_P {
     u8 pad0[6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F940_Struct_P;
+} doorStartPassCamera_Struct_P;
 
-typedef struct func_8014F070_Struct_Table {
+typedef struct doorOpenLiftWaitEvent_Struct_Table {
     u8 pad[6];
     u16 unk6;
     f32 unk8;
     u8 padC[8];
-} func_8014F070_Struct_Table;
-typedef struct func_8014F070_Struct_G {
+} doorOpenLiftWaitEvent_Struct_Table;
+typedef struct doorOpenLiftWaitEvent_Struct_G {
     u8 pad[0x198];
     f32 unk198;
     f32 unk19C;
     f32 unk1A0;
-} func_8014F070_Struct_G;
-typedef struct func_8014F070_Struct {
+} doorOpenLiftWaitEvent_Struct_G;
+typedef struct doorOpenLiftWaitEvent_Struct {
     u8 pad[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x10];
-    struct func_8014F940_Struct_P *unk38;
+    struct doorStartPassCamera_Struct_P *unk38;
     u8 pad3C[0x54];
     u8 unk90, unk91, unk92, unk93;
     f32 unk94;
-} func_8014F070_Struct;
+} doorOpenLiftWaitEvent_Struct;
 extern s32 D_801C3B5C(void);
 
-s32 func_8014F070(func_8014F070_Struct *arg0, s32 arg1) {
+s32 doorOpenLiftWaitEvent(doorOpenLiftWaitEvent_Struct *arg0, s32 arg1) {
     obj013Init_Struct_Data *data;
-    func_8014F070_Struct_Table *entry;
+    doorOpenLiftWaitEvent_Struct_Table *entry;
     s32 flag;
     u8 state;
     f32 value;
@@ -1512,12 +1512,12 @@ s32 func_8014F070(func_8014F070_Struct *arg0, s32 arg1) {
 state1:
     {
         data = arg0->unk24->unk30;
-        data->unk8 += (f64)((func_8014F070_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
-        entry = &((func_8014F070_Struct_Table *)D_8018294C)[arg0->unk90];
+        data->unk8 += (f64)((doorOpenLiftWaitEvent_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
+        entry = &((doorOpenLiftWaitEvent_Struct_Table *)D_8018294C)[arg0->unk90];
         value = (f64)arg0->unk94 + (f64)entry->unk8;
         arg0->unk94 = value;
         if (value >= (f32)(u32)entry->unk6) {
-            if (func_8014F358(((func_8014F070_Struct_G *)D_801BBBF0)->unk198, ((func_8014F070_Struct_G *)D_801BBBF0)->unk1A0)) {
+            if (doorWalkPlayerThrough(((doorOpenLiftWaitEvent_Struct_G *)D_801BBBF0)->unk198, ((doorOpenLiftWaitEvent_Struct_G *)D_801BBBF0)->unk1A0)) {
                 arg0->unk93 = 2;
                 arg0->unk94 = 0.0f;
             }
@@ -1532,7 +1532,7 @@ state2:
         }
         arg0->unk94 += 1.0f;
         if (flag) {
-            func_8014F940(arg0);
+            doorStartPassCamera(arg0);
         }
         if (D_801C3B5C() == 4) {
             func_801C2F0C(1, 0);
@@ -1549,8 +1549,8 @@ state2:
 state3:
     {
         data = arg0->unk24->unk30;
-        data->unk8 -= (f64)((func_8014F070_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
-        entry = &((func_8014F070_Struct_Table *)D_8018294C)[arg0->unk90];
+        data->unk8 -= (f64)((doorOpenLiftWaitEvent_Struct_Table *)D_8018294C)[arg0->unk90].unk8;
+        entry = &((doorOpenLiftWaitEvent_Struct_Table *)D_8018294C)[arg0->unk90];
         value = (f64)arg0->unk94 + (f64)entry->unk8;
         arg0->unk94 = value;
         if (value >= (f32)(u32)entry->unk6) {
@@ -1564,32 +1564,32 @@ done:
 #undef D_801C3B5C
 #undef obj013Init_Struct_Data
 #undef obj013Init_Struct_Sub
-#undef func_8014F940_Struct_P
+#undef doorStartPassCamera_Struct_P
 
 
 
-s32 func_8014F330(s32 arg0) {
+s32 doorIsPlayerTarget(s32 arg0) {
     return func_801C3B88() == arg0;
 }
 
-#define D_80190680 D_80190680__func_8014F358
-#define D_801C2F0C D_801C2F0C__func_8014F358
-#define func_801C3C3C func_801C3C3C__func_8014F358
+#define D_80190680 D_80190680__doorWalkPlayerThrough
+#define D_801C2F0C D_801C2F0C__doorWalkPlayerThrough
+#define func_801C3C3C func_801C3C3C__doorWalkPlayerThrough
 extern s32 D_801C2F0C(s32, void *);
 
-typedef struct func_8014F358_Struct_Obj {
+typedef struct doorWalkPlayerThrough_Struct_Obj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x14];
     f32 unk44;
-} func_8014F358_Struct_Obj;
+} doorWalkPlayerThrough_Struct_Obj;
 
-typedef struct func_8014F358_Struct_G {
+typedef struct doorWalkPlayerThrough_Struct_G {
     u8 pad0[0xDC];
-    func_8014F358_Struct_Obj *unkDC;
-} func_8014F358_Struct_G;
+    doorWalkPlayerThrough_Struct_Obj *unkDC;
+} doorWalkPlayerThrough_Struct_G;
 
-typedef struct func_8014F358_Struct_Arg {
+typedef struct doorWalkPlayerThrough_Struct_Arg {
     f32 x;
     f32 y;
     f32 z;
@@ -1599,32 +1599,32 @@ typedef struct func_8014F358_Struct_Arg {
     s16 unk18;
     s16 unk1A;
     s32 unk1C;
-} func_8014F358_Struct_Arg;
+} doorWalkPlayerThrough_Struct_Arg;
 extern void func_801C3C3C(s32);
 extern f32 D_80190680;
 
 #undef D_801C2F0C
 #undef func_801C3C3C
-#define D_801C2F0C D_801C2F0C__func_8014F358_471de1af
-#define func_8014F358_Struct_Arg func_8014F358_Struct_Arg__func_8014F358_471de1af
-#define func_8014F358_Struct_G func_8014F358_Struct_G__func_8014F358_471de1af
-#define func_8014F358_Struct_Obj func_8014F358_Struct_Obj__func_8014F358_471de1af
-#define func_801C3C3C func_801C3C3C__func_8014F358_471de1af
+#define D_801C2F0C D_801C2F0C__doorWalkPlayerThrough_471de1af
+#define doorWalkPlayerThrough_Struct_Arg doorWalkPlayerThrough_Struct_Arg__doorWalkPlayerThrough_471de1af
+#define doorWalkPlayerThrough_Struct_G doorWalkPlayerThrough_Struct_G__doorWalkPlayerThrough_471de1af
+#define doorWalkPlayerThrough_Struct_Obj doorWalkPlayerThrough_Struct_Obj__doorWalkPlayerThrough_471de1af
+#define func_801C3C3C func_801C3C3C__doorWalkPlayerThrough_471de1af
 extern s32 D_801C2F0C(s32, void *);
 
-typedef struct func_8014F358_Struct_Obj {
+typedef struct doorWalkPlayerThrough_Struct_Obj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x14];
     f32 unk44;
-} func_8014F358_Struct_Obj;
+} doorWalkPlayerThrough_Struct_Obj;
 
-typedef struct func_8014F358_Struct_G {
+typedef struct doorWalkPlayerThrough_Struct_G {
     u8 pad0[0xDC];
-    func_8014F358_Struct_Obj *unkDC;
-} func_8014F358_Struct_G;
+    doorWalkPlayerThrough_Struct_Obj *unkDC;
+} doorWalkPlayerThrough_Struct_G;
 
-typedef struct func_8014F358_Struct_Arg {
+typedef struct doorWalkPlayerThrough_Struct_Arg {
     f32 x;
     f32 y;
     f32 z;
@@ -1634,10 +1634,10 @@ typedef struct func_8014F358_Struct_Arg {
     s16 unk18;
     s16 unk1A;
     s32 unk1C;
-} func_8014F358_Struct_Arg;
+} doorWalkPlayerThrough_Struct_Arg;
 extern void func_801C3C3C(s32);
-s32 func_8014F358(f32 arg0, f32 arg1) {
-    func_8014F358_Struct_Arg s;
+s32 doorWalkPlayerThrough(f32 arg0, f32 arg1) {
+    doorWalkPlayerThrough_Struct_Arg s;
 
     s.x = arg0;
     s.y = arg1;
@@ -1649,19 +1649,19 @@ s32 func_8014F358(f32 arg0, f32 arg1) {
     s.unk14 = 1.0f;
     if (D_801C2F0C(2, &s) != 0) {
         func_801C3C3C(0);
-        ((func_8014F358_Struct_G *)D_801BBBF0)->unkDC->unk2C &= ~0x40;
-        ((func_8014F358_Struct_G *)D_801BBBF0)->unkDC->unk44 = 0.0f;
+        ((doorWalkPlayerThrough_Struct_G *)D_801BBBF0)->unkDC->unk2C &= ~0x40;
+        ((doorWalkPlayerThrough_Struct_G *)D_801BBBF0)->unkDC->unk44 = 0.0f;
         return 1;
     }
     return 0;
 }
 #undef D_801C2F0C
-#undef func_8014F358_Struct_Arg
-#undef func_8014F358_Struct_G
-#undef func_8014F358_Struct_Obj
+#undef doorWalkPlayerThrough_Struct_Arg
+#undef doorWalkPlayerThrough_Struct_G
+#undef doorWalkPlayerThrough_Struct_Obj
 #undef func_801C3C3C
-#define D_801C2F0C D_801C2F0C__func_8014F358
-#define func_801C3C3C func_801C3C3C__func_8014F358
+#define D_801C2F0C D_801C2F0C__doorWalkPlayerThrough
+#define func_801C3C3C func_801C3C3C__doorWalkPlayerThrough
 #undef D_80190680
 #undef D_801C2F0C
 #undef func_801C3C3C
@@ -1850,7 +1850,7 @@ void func_8014F400(arg0)
     GG->unk1F4 = GG->unkE8->unk2C->unk3C;
     GG->unk1F8 = GG->unkE8->unk2C->unk40;
     GG->unk1FC = GG->unkE8->unk2C->unk44;
-    func_80005670(arg0, D_801826AC);
+    gobjCreateChild(arg0, gDoorFrontCamDesc);
 }
 #undef GG
 #undef TBL
@@ -1864,7 +1864,7 @@ void func_8014F400(arg0)
 #define TBL ((func_8014F400_Struct_Table *)D_8018294C)
 
 
-typedef struct func_8014F940_Struct_Cam {
+typedef struct doorStartPassCamera_Struct_Cam {
     u8 pad0[0x30];
     f32 unk30;
     f32 unk34;
@@ -1872,14 +1872,14 @@ typedef struct func_8014F940_Struct_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_8014F940_Struct_Cam;
-typedef struct func_8014F940_Struct_E8 {
+} doorStartPassCamera_Struct_Cam;
+typedef struct doorStartPassCamera_Struct_E8 {
     u8 pad0[0x2C];
-    func_8014F940_Struct_Cam *unk2C;
-} func_8014F940_Struct_E8;
-typedef struct func_8014F940_Struct_G {
+    doorStartPassCamera_Struct_Cam *unk2C;
+} doorStartPassCamera_Struct_E8;
+typedef struct doorStartPassCamera_Struct_G {
     u8 pad0[0xE8];
-    func_8014F940_Struct_E8 *unkE8;
+    doorStartPassCamera_Struct_E8 *unkE8;
     u8 pad1[0x198 - 0xEC];
     f32 unk198;
     u8 pad2[0x1A0 - 0x19C];
@@ -1902,26 +1902,26 @@ typedef struct func_8014F940_Struct_G {
     f32 unk340;
     f32 unk344;
     f32 unk348;
-} func_8014F940_Struct_G;
-typedef struct func_8014F940_Struct_P {
+} doorStartPassCamera_Struct_G;
+typedef struct doorStartPassCamera_Struct_P {
     u8 pad0[6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
-} func_8014F940_Struct_P;
-typedef struct func_8014F940_Struct_A {
+} doorStartPassCamera_Struct_P;
+typedef struct doorStartPassCamera_Struct_A {
     u8 pad0[0x38];
-    func_8014F940_Struct_P *unk38;
-} func_8014F940_Struct_A;
+    doorStartPassCamera_Struct_P *unk38;
+} doorStartPassCamera_Struct_A;
 
-#define GF ((func_8014F940_Struct_G *)D_801BBBF0)
+#define GF ((doorStartPassCamera_Struct_G *)D_801BBBF0)
 extern f32 func_8002FC20(f32);
-extern u8 D_801826C0[];
+extern u8 gDoorPassCamDesc[];
 
-void func_8014F940(func_8014F940_Struct_A *arg0)
+void doorStartPassCamera(doorStartPassCamera_Struct_A *arg0)
 {
-  func_8014F940_Struct_Cam *c;
-  func_8014F940_Struct_P *p;
+  doorStartPassCamera_Struct_Cam *c;
+  doorStartPassCamera_Struct_P *p;
   f32 dx;
   f32 dz;
   f32 dy;
@@ -1929,19 +1929,19 @@ void func_8014F940(func_8014F940_Struct_A *arg0)
   f64 b;
   f64 a2;
   f64 b2;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk1E8 = ((func_8014F940_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk30;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk1EC = ((func_8014F940_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk34;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk1F0 = ((func_8014F940_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk38;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk1F4 = ((func_8014F940_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk3C;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk1F8 = ((func_8014F940_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk40;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk1FC = ((func_8014F940_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk44;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk334 = ((func_8014F940_Struct_G *) D_801BBBF0)->unk328;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk338 = ((func_8014F940_Struct_G *) D_801BBBF0)->unk32C;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk33C = ((func_8014F940_Struct_G *) D_801BBBF0)->unk330;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk340 = ((func_8014F940_Struct_G *) D_801BBBF0)->unk198;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk344 = (((f64) ((f32) arg0->unk38->unk8)) / 10.0) + 15.0;
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk348 = ((func_8014F940_Struct_G *) D_801BBBF0)->unk1A0;
-  c = ((func_8014F940_Struct_G *) D_801BBBF0)->unkE8->unk2C;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1E8 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk30;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1EC = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk34;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1F0 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk38;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1F4 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk3C;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1F8 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk40;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1FC = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C->unk44;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk334 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk328;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk338 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk32C;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk33C = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk330;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk340 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk198;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk344 = (((f64) ((f32) arg0->unk38->unk8)) / 10.0) + 15.0;
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk348 = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk1A0;
+  c = ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unkE8->unk2C;
   p = arg0->unk38;
   a = c->unk30;
   b = ((f64) ((f32) p->unk6)) / 10.0;
@@ -1974,18 +1974,18 @@ void func_8014F940(func_8014F940_Struct_A *arg0)
   {
     dz = a - b;
   }
-  ((func_8014F940_Struct_G *) D_801BBBF0)->unk200 = func_8002FC20(((dx * dx) + (dy * dy)) + (dz * dz)) / 12.0;
-  func_80005670(arg0, D_801826C0);
+  ((doorStartPassCamera_Struct_G *) D_801BBBF0)->unk200 = func_8002FC20(((dx * dx) + (dy * dy)) + (dz * dz)) / 12.0;
+  gobjCreateChild(arg0, gDoorPassCamDesc);
 }
 #undef GF
 
-#define D_801904A0 D_801904A0__func_8014FB38
-#define D_801906C0 D_801906C0__func_8014FB38
-#define D_801906C8 D_801906C8__func_8014FB38
-#define func_8011AAF4 func_8011AAF4__func_8014FB38
+#define D_801904A0 D_801904A0__doorPlaceArrivingPlayer
+#define D_801906C0 D_801906C0__doorPlaceArrivingPlayer
+#define D_801906C8 D_801906C8__doorPlaceArrivingPlayer
+#define func_8011AAF4 func_8011AAF4__doorPlaceArrivingPlayer
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-typedef struct func_8014FB38_Struct_G {
+typedef struct doorPlaceArrivingPlayer_Struct_G {
     u8 pad0[0x32];
     s16 unk32;
     u8 pad34[0x198 - 0x34];
@@ -1995,14 +1995,14 @@ typedef struct func_8014FB38_Struct_G {
     u8 pad334[0x3A7 - 0x334];
     u8 unk3A7;
     f32 unk3A8, unk3AC, unk3B0, unk3B4;
-} func_8014FB38_Struct_G;
+} doorPlaceArrivingPlayer_Struct_G;
 extern const u8 D_801904A0[];
 extern f64 D_801906C0;
 extern f64 D_801906C8;
-#define FBG ((func_8014FB38_Struct_G *)D_801BBBF0)
+#define FBG ((doorPlaceArrivingPlayer_Struct_G *)D_801BBBF0)
 #define FBT(i) (*(u16 *)&D_80182950[i].pad[6])
 
-void func_8014FB38(func_8014F400_Struct *arg0, s32 arg1) {
+void doorPlaceArrivingPlayer(func_8014F400_Struct *arg0, s32 arg1) {
     u16 angle;
     f32 distance;
 
@@ -2040,9 +2040,9 @@ void func_8014FB38(func_8014F400_Struct *arg0, s32 arg1) {
 
 
 
-void func_8014FEE0(s32 arg0, s32 arg1) {
-    D_801BF180 = 1;
-    func_800058DC(arg0, (void *) func_8014FF14);
+void doorFrontCamInit(s32 arg0, s32 arg1) {
+    gDoorCameraBusy = 1;
+    gobjSetMidProc(arg0, (void *) doorFrontCamMain);
 }
 
 #ifndef GG
@@ -2052,10 +2052,10 @@ extern const u8 D_801904E8[];
 extern f64 D_801906D0;
 extern f64 D_801906D8;
 extern f64 D_801906E0;
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-typedef struct func_8014FF14_Struct {
+typedef struct doorFrontCamMain_Struct {
     u8 pad0[0x1E8];
     f32 unk1E8;
     f32 unk1EC;
@@ -2072,24 +2072,24 @@ typedef struct func_8014FF14_Struct {
     f32 unk340;
     f32 unk344;
     f32 unk348;
-} func_8014FF14_Struct;
+} doorFrontCamMain_Struct;
 
-#define S ((func_8014FF14_Struct *)D_801BBBF0)
+#define S ((doorFrontCamMain_Struct *)D_801BBBF0)
 
 #undef GG
 #undef S
-#define func_8001EAD0 func_8001EAD0__func_8014FF14
-#define func_8001EB64 func_8001EB64__func_8014FF14
-#define func_8014FF14_Struct func_8014FF14_Struct__func_8014FF14
+#define func_8001EAD0 func_8001EAD0__doorFrontCamMain
+#define func_8001EB64 func_8001EB64__doorFrontCamMain
+#define doorFrontCamMain_Struct doorFrontCamMain_Struct__doorFrontCamMain
 #ifndef GG
 float func_8001EAD0(short);
 float func_8001EB64(short);
 #endif
 #define GG ((func_8014F400_Struct_G *)D_801BBBF0)
-#define S ((func_8014FF14_Struct *)D_801BBBF0)
+#define S ((doorFrontCamMain_Struct *)D_801BBBF0)
 
 
-typedef struct func_8014FF14_Struct {
+typedef struct doorFrontCamMain_Struct {
     u8 pad0[0x1E8];
     f32 unk1E8;
     f32 unk1EC;
@@ -2106,11 +2106,11 @@ typedef struct func_8014FF14_Struct {
     f32 unk340;
     f32 unk344;
     f32 unk348;
-} func_8014FF14_Struct;
+} doorFrontCamMain_Struct;
 
-#define S ((func_8014FF14_Struct *)D_801BBBF0)
+#define S ((doorFrontCamMain_Struct *)D_801BBBF0)
 
-void func_8014FF14(s32 arg0, s32 arg1) {
+void doorFrontCamMain(s32 arg0, s32 arg1) {
     f32 x;
     f32 a;
     f32 b;
@@ -2152,8 +2152,8 @@ void func_8014FF14(s32 arg0, s32 arg1) {
             }
             if ((s32)r3 == 0) {
                 S->unk2AC = 1;
-                D_801BF180 = 0;
-                func_80005700(arg0);
+                gDoorCameraBusy = 0;
+                gobjDestroy(arg0);
             }
         }
     }
@@ -2162,28 +2162,28 @@ void func_8014FF14(s32 arg0, s32 arg1) {
 #undef S
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_8014FF14_Struct
+#undef doorFrontCamMain_Struct
 #define GG ((func_8014F400_Struct_G *)D_801BBBF0)
-#define S ((func_8014FF14_Struct *)D_801BBBF0)
+#define S ((doorFrontCamMain_Struct *)D_801BBBF0)
 #undef S
 
 
 
-void func_80150198(s32 arg0, s32 arg1) {
-    func_800058DC(arg0, func_801501C0);
+void doorPassCamInit(s32 arg0, s32 arg1) {
+    gobjSetMidProc(arg0, doorPassCamMain);
 }
 
-#define D_8011AAF4 D_8011AAF4__func_801501C0
-#define D_80190548 D_80190548__func_801501C0
-#define D_80190580 D_80190580__func_801501C0
-#define GF ((func_8014F940_Struct_G *)D_801BBBF0)
-#define S ((func_8014FF14_Struct *)D_801BBBF0)
+#define D_8011AAF4 D_8011AAF4__doorPassCamMain
+#define D_80190548 D_80190548__doorPassCamMain
+#define D_80190580 D_80190580__doorPassCamMain
+#define GF ((doorStartPassCamera_Struct_G *)D_801BBBF0)
+#define S ((doorFrontCamMain_Struct *)D_801BBBF0)
 
 extern const u8 D_80190548[];
 extern const u8 D_80190580[];
 extern s32 D_8011AAF4(u8 *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-void func_801501C0(s32 arg0, s32 arg1) {
+void doorPassCamMain(s32 arg0, s32 arg1) {
     if (D_8011AAF4(D_80190548, 0x8AF, arg0, 0, 2,
         GF->unk200, GF->unk334, GF->unk338, GF->unk33C,
         GF->unk200, GF->unk340, GF->unk344, GF->unk348,
@@ -2196,7 +2196,7 @@ void func_801501C0(s32 arg0, s32 arg1) {
             0.0f, GF->unk340, GF->unk344, GF->unk348,
             0.0f, 35.0f, -1, -1);
         S->unk2AC = 1;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 #undef GF
@@ -2206,7 +2206,7 @@ void func_801501C0(s32 arg0, s32 arg1) {
 #undef D_80190580
 
 
-struct func_80150314_Struct {
+struct doorSetKind_Struct {
     u8 pad[0x90];
     u8 unk90;
     u8 pad2[2];
@@ -2214,7 +2214,7 @@ struct func_80150314_Struct {
     f32 unk94;
 };
 
-void func_80150314(struct func_80150314_Struct *arg0, u8 arg1) {
+void doorSetKind(struct doorSetKind_Struct *arg0, u8 arg1) {
 
     arg0->unk90 = arg1;
     arg0->unk93 = 0;
@@ -2224,77 +2224,77 @@ void func_80150314(struct func_80150314_Struct *arg0, u8 arg1) {
 #ifndef GG
 #endif
 
-typedef struct func_8015032C_Struct_P {
+typedef struct doorFindNearest_Struct_P {
     u8 pad0[6];
     s16 unk6;
     s16 unk8;
     s16 unkA;
     s16 unkC;
-} func_8015032C_Struct_P;
-typedef struct func_8015032C_Struct_O {
+} doorFindNearest_Struct_P;
+typedef struct doorFindNearest_Struct_O {
     u8 pad0[0x24];
     obj013Init_Struct_Sub *unk24;
     u8 pad28[0x38 - 0x28];
-    func_8015032C_Struct_P *unk38;
-} func_8015032C_Struct_O;
-typedef struct func_8015032C_Struct_R {
+    doorFindNearest_Struct_P *unk38;
+} doorFindNearest_Struct_O;
+typedef struct doorFindNearest_Struct_R {
     f32 unk0;
     f32 unk4;
     f32 unk8;
     s16 unkC;
     s16 unkE;
-} func_8015032C_Struct_R;
+} doorFindNearest_Struct_R;
 extern f32 D_801906E8;
 
-#define D_801BBBF0 D_801BBBF0__func_8015032C
-#define func_8002FC20 func_8002FC20__func_8015032C
+#define D_801BBBF0 D_801BBBF0__doorFindNearest
+#define func_8002FC20 func_8002FC20__doorFindNearest
 
 
-struct func_8015032C_Struct_Location {
+struct doorFindNearest_Struct_Location {
     unsigned char pad[4];
     float x, y, z;
 };
-struct func_8015032C_Struct_Transform {
+struct doorFindNearest_Struct_Transform {
     unsigned char pad[0x30];
-    struct func_8015032C_Struct_Location *location;
+    struct doorFindNearest_Struct_Location *location;
 };
-struct func_8015032C_Struct_Point {
+struct doorFindNearest_Struct_Point {
     unsigned char pad[6];
     short x, y, z, angle;
 };
-struct func_8015032C_Struct_Object {
+struct doorFindNearest_Struct_Object {
     unsigned char pad[0x24];
-    struct func_8015032C_Struct_Transform *transform;
+    struct doorFindNearest_Struct_Transform *transform;
     unsigned char pad28[0x10];
-    struct func_8015032C_Struct_Point *point;
+    struct doorFindNearest_Struct_Point *point;
 };
-struct func_8015032C_Struct_Scene {
+struct doorFindNearest_Struct_Scene {
     unsigned char pad[0x3B8];
     unsigned short count;
     unsigned char pad3BA[2];
-    struct func_8015032C_Struct_Object *objects[30];
+    struct doorFindNearest_Struct_Object *objects[30];
 };
-struct func_8015032C_Struct_Result {
+struct doorFindNearest_Struct_Result {
     float x, y, z;
     short angle, index;
 };
 extern unsigned char D_801BBBF0[];
 extern float func_8002FC20(float);
 
-int func_8015032C(float x, float y, float z, struct func_8015032C_Struct_Result *result) {
+int doorFindNearest(float x, float y, float z, struct doorFindNearest_Struct_Result *result) {
     float best;
     float bestX, bestY, bestZ, bestAngle;
     float dx, dz, distance;
     int found, bestIndex, i;
-    struct func_8015032C_Struct_Object *object;
-    struct func_8015032C_Struct_Location *loc;
-    struct func_8015032C_Struct_Point *point;
+    struct doorFindNearest_Struct_Object *object;
+    struct doorFindNearest_Struct_Location *loc;
+    struct doorFindNearest_Struct_Point *point;
 
     found = 0;
     best = 1000000000.0f;
     bestIndex = 0;
-    for (i = 0; i < ((struct func_8015032C_Struct_Scene *)D_801BBBF0)->count; i++) {
-        object = ((struct func_8015032C_Struct_Scene *)D_801BBBF0)->objects[i];
+    for (i = 0; i < ((struct doorFindNearest_Struct_Scene *)D_801BBBF0)->count; i++) {
+        object = ((struct doorFindNearest_Struct_Scene *)D_801BBBF0)->objects[i];
         loc = object->transform->location;
         dx = x < loc->x ? -(x - loc->x) : x - loc->x;
         dz = z < loc->z ? -(z - loc->z) : z - loc->z;
@@ -2366,7 +2366,7 @@ s32 func_801505AC(arg0)
 
 
 
-s32 func_801505E4(void) {
+s32 doorGetPassingIndex(void) {
     if (func_80150584() != 0) {
         return D_801BBDA0;
     }
@@ -2374,16 +2374,16 @@ s32 func_801505E4(void) {
 }
 
 
-struct func_80150614_Struct {
+struct doorGetPassingSide_Struct {
     u8 pad[0x92];
     u8 unk92;
 };
 
-s32 func_80150614(void) {
-    struct func_80150614_Struct *obj;
+s32 doorGetPassingSide(void) {
+    struct doorGetPassingSide_Struct *obj;
 
     if (func_80150584() != 0) {
-        obj = (struct func_80150614_Struct *)func_801505AC(func_801505E4() & 0xFFFF);
+        obj = (struct doorGetPassingSide_Struct *)func_801505AC(doorGetPassingIndex() & 0xFFFF);
         if (obj->unk92 == 1) {
             return 1;
         }
@@ -2396,13 +2396,13 @@ s32 func_80150614(void) {
 
 
 
-typedef struct func_8015067C_Temp_v0 {
+typedef struct doorGetSideLevel_Temp_v0 {
     u8 pad0[0xA0];
     u16 unkA0;
     u16 unkA2;
-} func_8015067C_Temp_v0;
-s32 func_8015067C(u16 arg0, u16 arg1) {
-    func_8015067C_Temp_v0 *temp_v0;
+} doorGetSideLevel_Temp_v0;
+s32 doorGetSideLevel(u16 arg0, u16 arg1) {
+    doorGetSideLevel_Temp_v0 *temp_v0;
 
     arg0 &= 0xFFFF;
     if (arg0 < (s32) D_801BBFA8) {
@@ -2421,33 +2421,33 @@ block_5:
 
 
 
-void func_801506EC(s32 arg0, s32 arg1) {
+void doorCodePrompt(s32 arg0, s32 arg1) {
     func_8014F400();
-    func_800179B0(D_801826E0);
+    func_800179B0(gMsgEnterCodeKey);
     func_8012FFC0();
-    func_800058DC(arg0, func_80150734);
+    gobjSetMidProc(arg0, doorCodeWaitPrompt);
 }
 
 
 
-void func_80150734(s32 arg0, s32 arg1) {
+void doorCodeWaitPrompt(s32 arg0, s32 arg1) {
     if (func_800178E8() != 0) {
         if (func_8012FFC0() == 0) {
-            func_800058DC(arg0, func_80150BAC);
+            gobjSetMidProc(arg0, doorCodeStepBack);
             return;
         }
-        func_800058DC(arg0, func_80150794);
+        gobjSetMidProc(arg0, doorCodeWalkToDoor);
     }
 }
 
 #undef TBL
-#define D_801906EC D_801906EC__func_80150794
-#define obj013Init_Struct_Data obj013Init_Struct_Data__func_80150794
-#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_80150794
-#define func_8014F400_Struct func_8014F400_Struct__func_80150794
-#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__func_80150794
-#define func_8014F400_Struct_Table func_8014F400_Struct_Table__func_80150794
-#define func_80150970 func_80150970__func_80150794
+#define D_801906EC D_801906EC__doorCodeWalkToDoor
+#define obj013Init_Struct_Data obj013Init_Struct_Data__doorCodeWalkToDoor
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__doorCodeWalkToDoor
+#define func_8014F400_Struct func_8014F400_Struct__doorCodeWalkToDoor
+#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__doorCodeWalkToDoor
+#define func_8014F400_Struct_Table func_8014F400_Struct_Table__doorCodeWalkToDoor
+#define doorCodeWaitArrive doorCodeWaitArrive__doorCodeWalkToDoor
 typedef struct func_8014F400_Struct_Table {
     u8 pad0[0x6];
     u16 unk6;
@@ -2485,9 +2485,9 @@ typedef struct func_8014F400_Struct {
     u8 unk91;
     u8 unk92;
 } func_8014F400_Struct;
-extern void func_80150970(s32 arg0, s32 arg1);
+extern void doorCodeWaitArrive(s32 arg0, s32 arg1);
 
-typedef struct func_80150794_Struct_Local {
+typedef struct doorCodeWalkToDoor_Struct_Local {
     f32 x;
     f32 z;
     f32 y;
@@ -2496,7 +2496,7 @@ typedef struct func_80150794_Struct_Local {
     f32 scale;
     s16 a;
     s16 b;
-} func_80150794_Struct_Local;
+} doorCodeWalkToDoor_Struct_Local;
 extern f32 D_801906EC;
 
 #undef D_801906EC
@@ -2505,19 +2505,19 @@ extern f32 D_801906EC;
 #undef func_8014F400_Struct
 #undef func_8014F400_Struct_Pos
 #undef func_8014F400_Struct_Table
-#undef func_80150970
-#define D_8018294C D_8018294C__func_80150794_0565bea3
-#define func_8001EAD0 func_8001EAD0__func_80150794_0565bea3
-#define func_8001EB64 func_8001EB64__func_80150794_0565bea3
-#define obj013Init_Struct_Data obj013Init_Struct_Data__func_80150794_0565bea3
-#define obj013Init_Struct_Pair obj013Init_Struct_Pair__func_80150794_0565bea3
-#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_80150794_0565bea3
-#define obj013Init_Struct_Table obj013Init_Struct_Table__func_80150794_0565bea3
-#define func_8014F400_Struct func_8014F400_Struct__func_80150794_0565bea3
-#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__func_80150794_0565bea3
-#define func_8014F400_Struct_Table func_8014F400_Struct_Table__func_80150794_0565bea3
-#define func_80150794_Struct_Local func_80150794_Struct_Local__func_80150794_0565bea3
-#define func_80150970 func_80150970__func_80150794_0565bea3
+#undef doorCodeWaitArrive
+#define D_8018294C D_8018294C__doorCodeWalkToDoor_0565bea3
+#define func_8001EAD0 func_8001EAD0__doorCodeWalkToDoor_0565bea3
+#define func_8001EB64 func_8001EB64__doorCodeWalkToDoor_0565bea3
+#define obj013Init_Struct_Data obj013Init_Struct_Data__doorCodeWalkToDoor_0565bea3
+#define obj013Init_Struct_Pair obj013Init_Struct_Pair__doorCodeWalkToDoor_0565bea3
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__doorCodeWalkToDoor_0565bea3
+#define obj013Init_Struct_Table obj013Init_Struct_Table__doorCodeWalkToDoor_0565bea3
+#define func_8014F400_Struct func_8014F400_Struct__doorCodeWalkToDoor_0565bea3
+#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__doorCodeWalkToDoor_0565bea3
+#define func_8014F400_Struct_Table func_8014F400_Struct_Table__doorCodeWalkToDoor_0565bea3
+#define doorCodeWalkToDoor_Struct_Local doorCodeWalkToDoor_Struct_Local__doorCodeWalkToDoor_0565bea3
+#define doorCodeWaitArrive doorCodeWaitArrive__doorCodeWalkToDoor_0565bea3
 typedef struct obj013Init_Struct_Pair {
     s16 unk0;
     u16 unk2;
@@ -2569,10 +2569,10 @@ typedef struct func_8014F400_Struct_Table {
     u16 unkC;
     u8 padE[0x14 - 0xE];
 } func_8014F400_Struct_Table;
-void func_80150970(s32 arg0, s32 arg1);
+void doorCodeWaitArrive(s32 arg0, s32 arg1);
 
 
-typedef struct func_80150794_Struct_Local {
+typedef struct doorCodeWalkToDoor_Struct_Local {
     f32 x;
     f32 z;
     f32 y;
@@ -2582,10 +2582,10 @@ typedef struct func_80150794_Struct_Local {
     s16 a;
     s16 b;
     s32 unk1C;
-} func_80150794_Struct_Local;
+} doorCodeWalkToDoor_Struct_Local;
 
-void func_80150794(func_8014F400_Struct *arg0, s32 arg1) {
-    func_80150794_Struct_Local sp28;
+void doorCodeWalkToDoor(func_8014F400_Struct *arg0, s32 arg1) {
+    doorCodeWalkToDoor_Struct_Local sp28;
     s16 angle;
 
     if (func_800178E8() != 0) {
@@ -2603,7 +2603,7 @@ void func_80150794(func_8014F400_Struct *arg0, s32 arg1) {
         sp28.y = 0.200000003f;
         sp28.scale = 1.0f;
         func_801C2F0C(2, &sp28);
-        func_800058DC(arg0, func_80150970);
+        gobjSetMidProc(arg0, doorCodeWaitArrive);
     }
 }
 #undef D_8018294C
@@ -2616,15 +2616,15 @@ void func_80150794(func_8014F400_Struct *arg0, s32 arg1) {
 #undef func_8014F400_Struct
 #undef func_8014F400_Struct_Pos
 #undef func_8014F400_Struct_Table
-#undef func_80150794_Struct_Local
-#undef func_80150970
-#define D_801906EC D_801906EC__func_80150794
-#define obj013Init_Struct_Data obj013Init_Struct_Data__func_80150794
-#define obj013Init_Struct_Sub obj013Init_Struct_Sub__func_80150794
-#define func_8014F400_Struct func_8014F400_Struct__func_80150794
-#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__func_80150794
-#define func_8014F400_Struct_Table func_8014F400_Struct_Table__func_80150794
-#define func_80150970 func_80150970__func_80150794
+#undef doorCodeWalkToDoor_Struct_Local
+#undef doorCodeWaitArrive
+#define D_801906EC D_801906EC__doorCodeWalkToDoor
+#define obj013Init_Struct_Data obj013Init_Struct_Data__doorCodeWalkToDoor
+#define obj013Init_Struct_Sub obj013Init_Struct_Sub__doorCodeWalkToDoor
+#define func_8014F400_Struct func_8014F400_Struct__doorCodeWalkToDoor
+#define func_8014F400_Struct_Pos func_8014F400_Struct_Pos__doorCodeWalkToDoor
+#define func_8014F400_Struct_Table func_8014F400_Struct_Table__doorCodeWalkToDoor
+#define doorCodeWaitArrive doorCodeWaitArrive__doorCodeWalkToDoor
 #undef TBL
 #undef D_801906EC
 #undef obj013Init_Struct_Data
@@ -2632,11 +2632,11 @@ void func_80150794(func_8014F400_Struct *arg0, s32 arg1) {
 #undef func_8014F400_Struct
 #undef func_8014F400_Struct_Pos
 #undef func_8014F400_Struct_Table
-#undef func_80150970
+#undef doorCodeWaitArrive
 #define TBL ((func_8014F400_Struct_Table *)D_8018294C)
 
 
-struct func_80150970_Struct {
+struct doorCodeWaitArrive_Struct {
     s16 a;
     s16 pad0;
     s32 b;
@@ -2645,15 +2645,15 @@ struct func_80150970_Struct {
     s16 pad1;
 };
 
-extern void func_801C2F0C(s32 arg0, struct func_80150970_Struct *arg1);
+extern void func_801C2F0C(s32 arg0, struct doorCodeWaitArrive_Struct *arg1);
 
-#define func_800058DC func_800058DC__func_80150970
-#define func_80150970_Struct func_80150970_Struct__func_80150970
-#define func_801509D8 func_801509D8__func_80150970
-#define func_801C2F0C func_801C2F0C__func_80150970
+#define gobjSetMidProc gobjSetMidProc__doorCodeWaitArrive
+#define doorCodeWaitArrive_Struct doorCodeWaitArrive_Struct__doorCodeWaitArrive
+#define doorCodeTurnToDoor doorCodeTurnToDoor__doorCodeWaitArrive
+#define func_801C2F0C func_801C2F0C__doorCodeWaitArrive
 
 
-struct func_80150970_Struct {
+struct doorCodeWaitArrive_Struct {
     s16 a;
     s16 pad0;
     s32 b;
@@ -2662,12 +2662,12 @@ struct func_80150970_Struct {
     s16 pad1;
     s32 unk10[4];
 };
-extern void func_800058DC(s32 arg0, void *arg1);
-extern void func_801C2F0C(s32 arg0, struct func_80150970_Struct *arg1);
-extern void func_801509D8();
+extern void gobjSetMidProc(s32 arg0, void *arg1);
+extern void func_801C2F0C(s32 arg0, struct doorCodeWaitArrive_Struct *arg1);
+extern void doorCodeTurnToDoor();
 
-void func_80150970(s32 arg0, s32 arg1) {
-    struct func_80150970_Struct sp18;
+void doorCodeWaitArrive(s32 arg0, s32 arg1) {
+    struct doorCodeWaitArrive_Struct sp18;
 
     if (func_801C3044() == 0) {
         sp18.a = 0;
@@ -2675,38 +2675,38 @@ void func_80150970(s32 arg0, s32 arg1) {
         sp18.d = 0x14;
         sp18.c = 1.0f;
         func_801C2F0C(3, &sp18);
-        func_800058DC(arg0, &func_801509D8);
+        gobjSetMidProc(arg0, &doorCodeTurnToDoor);
     }
 }
-#undef func_800058DC
-#undef func_80150970_Struct
-#undef func_801509D8
+#undef gobjSetMidProc
+#undef doorCodeWaitArrive_Struct
+#undef doorCodeTurnToDoor
 #undef func_801C2F0C
 
 
-struct func_801509D8_Struct {
+struct doorCodeTurnToDoor_Struct {
     u8 pad0[0x24];
-    struct func_801509D8_StructC *unk24;
+    struct doorCodeTurnToDoor_StructC *unk24;
     u8 pad1[0x92 - 0x28];
     u8 unk92;
 };
 
-struct func_801509D8_StructA {
+struct doorCodeTurnToDoor_StructA {
     u8 pad0[0x2C];
-    struct func_801509D8_StructB *unk2C;
+    struct doorCodeTurnToDoor_StructB *unk2C;
 };
 
-struct func_801509D8_StructB {
+struct doorCodeTurnToDoor_StructB {
     u8 pad0[0x12];
     s16 unk12;
 };
 
-struct func_801509D8_StructC {
+struct doorCodeTurnToDoor_StructC {
     u8 pad0[0x30];
-    struct func_801509D8_StructB *unk30;
+    struct doorCodeTurnToDoor_StructB *unk30;
 };
 
-struct func_801509D8_StructLocal {
+struct doorCodeTurnToDoor_StructLocal {
     s16 a;
     s16 pad0;
     s32 b;
@@ -2715,8 +2715,8 @@ struct func_801509D8_StructLocal {
 };
 
 
-void func_801509D8(struct func_801509D8_Struct *arg0, s32 arg1) {
-    struct func_801509D8_StructLocal sp20;
+void doorCodeTurnToDoor(struct doorCodeTurnToDoor_Struct *arg0, s32 arg1) {
+    struct doorCodeTurnToDoor_StructLocal sp20;
     s16 var_a1;
 
     if (arg0->unk92 == 1) {
@@ -2724,69 +2724,69 @@ void func_801509D8(struct func_801509D8_Struct *arg0, s32 arg1) {
     } else {
         var_a1 = arg0->unk24->unk30->unk12;
     }
-    ((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12 = func_801FD284(((struct func_801509D8_StructA *) D_801BBCD0)->unk2C->unk12, var_a1, 0.1f, arg0);
+    ((struct doorCodeTurnToDoor_StructA *) D_801BBCD0)->unk2C->unk12 = func_801FD284(((struct doorCodeTurnToDoor_StructA *) D_801BBCD0)->unk2C->unk12, var_a1, 0.1f, arg0);
     if (func_801C3044() == 0) {
         sp20.a = 0x1000;
         sp20.b = 0x0168002D;
         sp20.c = 3.0f;
-        func_801C2F0C(4, (struct func_80150970_Struct *) &sp20);
-        func_800058DC((s32) arg0, func_80150AB4);
+        func_801C2F0C(4, (struct doorCodeWaitArrive_Struct *) &sp20);
+        gobjSetMidProc((s32) arg0, doorCodeCheckKey);
     }
 }
 
-#define func_80150B30 func_80150B30__func_80150AB4
-extern void func_80150B30(s32 arg0, s32 arg1);
+#define doorCodeShowExpired doorCodeShowExpired__doorCodeCheckKey
+extern void doorCodeShowExpired(s32 arg0, s32 arg1);
 #ifndef GG
 #endif
 
 extern void func_801C3B5C();
 extern s32 D_8012FFC0();
 
-void func_80150AB4(obj013Init_Struct *arg0, s32 arg1) {
+void doorCodeCheckKey(obj013Init_Struct *arg0, s32 arg1) {
     if (func_801C3044() == 0) {
-        func_80020718(0x3DE);
+        sndPlay(0x3DE);
         if (D_8012FFC0() >= (s32)arg0->unkA6) {
             func_801C3B5C();
-            func_800058DC(arg0, func_8014CDA0);
+            gobjSetMidProc(arg0, doorRequestRoomLoad);
             return;
         }
-        func_800058DC(arg0, func_80150B30);
+        gobjSetMidProc(arg0, doorCodeShowExpired);
     }
 }
-#undef func_80150B30
+#undef doorCodeShowExpired
 
 
 
-void func_80150B30(s32 arg0, s32 arg1) {
-    func_80020718(0x3DD);
-    func_800179B0(D_80182734);
-    func_800058DC(arg0, func_80150B74);
+void doorCodeShowExpired(s32 arg0, s32 arg1) {
+    sndPlay(0x3DD);
+    func_800179B0(gMsgCodeExpired);
+    gobjSetMidProc(arg0, doorCodeWaitExpired);
 }
 
 
 
-void func_80150B74(u64 arg0) {
+void doorCodeWaitExpired(u64 arg0) {
     if (func_800178E8(arg0) != 0) {
-        func_800058DC(*(s32 *)&arg0, &func_80150BAC);
+        gobjSetMidProc(*(s32 *)&arg0, &doorCodeStepBack);
     }
 }
 
 
-typedef struct func_80150BAC_StructB {
+typedef struct doorCodeStepBack_StructB {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad1[0x4];
     f32 unkC;
     u8 pad2[0x2];
     s16 unk12;
-} func_80150BAC_StructB;
+} doorCodeStepBack_StructB;
 
-typedef struct func_80150BAC_StructA {
+typedef struct doorCodeStepBack_StructA {
     u8 pad0[0x2C];
-    func_80150BAC_StructB *unk2C;
-} func_80150BAC_StructA;
+    doorCodeStepBack_StructB *unk2C;
+} doorCodeStepBack_StructA;
 
-typedef struct func_80150BAC_StructC {
+typedef struct doorCodeStepBack_StructC {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -2796,15 +2796,15 @@ typedef struct func_80150BAC_StructC {
     s16 unk18;
     s16 unk1A;
     u8 pad1C[0x4];
-} func_80150BAC_StructC;
+} doorCodeStepBack_StructC;
 
 
-#define func_80150970_Struct func_80150970_Struct__func_80150BAC
-#define func_80150BAC_StructA func_80150BAC_StructA__func_80150BAC
-#define func_80150BAC_StructB func_80150BAC_StructB__func_80150BAC
-#define func_80150BAC_StructC func_80150BAC_StructC__func_80150BAC
-#define func_80150C8C func_80150C8C__func_80150BAC
-struct func_80150970_Struct {
+#define doorCodeWaitArrive_Struct doorCodeWaitArrive_Struct__doorCodeStepBack
+#define doorCodeStepBack_StructA doorCodeStepBack_StructA__doorCodeStepBack
+#define doorCodeStepBack_StructB doorCodeStepBack_StructB__doorCodeStepBack
+#define doorCodeStepBack_StructC doorCodeStepBack_StructC__doorCodeStepBack
+#define doorCodeEnd doorCodeEnd__doorCodeStepBack
+struct doorCodeWaitArrive_Struct {
     s16 a;
     s16 pad0;
     s32 b;
@@ -2813,21 +2813,21 @@ struct func_80150970_Struct {
     s16 pad1;
 };
 
-typedef struct func_80150BAC_StructB {
+typedef struct doorCodeStepBack_StructB {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad1[0x4];
     f32 unkC;
     u8 pad2[0x2];
     s16 unk12;
-} func_80150BAC_StructB;
+} doorCodeStepBack_StructB;
 
-typedef struct func_80150BAC_StructA {
+typedef struct doorCodeStepBack_StructA {
     u8 pad0[0x2C];
-    func_80150BAC_StructB *unk2C;
-} func_80150BAC_StructA;
+    doorCodeStepBack_StructB *unk2C;
+} doorCodeStepBack_StructA;
 
-typedef struct func_80150BAC_StructC {
+typedef struct doorCodeStepBack_StructC {
     f32 unk0;
     f32 unk4;
     f32 unk8;
@@ -2837,33 +2837,33 @@ typedef struct func_80150BAC_StructC {
     s16 unk18;
     s16 unk1A;
     u8 pad1C[0x4];
-} func_80150BAC_StructC;
+} doorCodeStepBack_StructC;
 
-extern void func_80150C8C();
+extern void doorCodeEnd();
 
-void func_80150BAC(s32 arg0, s32 arg1) {
-    func_80150BAC_StructC sp20;
+void doorCodeStepBack(s32 arg0, s32 arg1) {
+    doorCodeStepBack_StructC sp20;
 
-    sp20.unk0 = ((func_80150BAC_StructA *)D_801BBCD0)->unk2C->unk4 - (func_8001EAD0(((func_80150BAC_StructA *)D_801BBCD0)->unk2C->unk12) * 8.0f);
-    sp20.unk4 = ((func_80150BAC_StructA *)D_801BBCD0)->unk2C->unkC - (func_8001EB64(((func_80150BAC_StructA *)D_801BBCD0)->unk2C->unk12) * 8.0f);
+    sp20.unk0 = ((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unk4 - (func_8001EAD0(((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unk12) * 8.0f);
+    sp20.unk4 = ((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unkC - (func_8001EB64(((doorCodeStepBack_StructA *)D_801BBCD0)->unk2C->unk12) * 8.0f);
     sp20.unkC = 0x1102;
     sp20.unk10 = 0x01680003;
     sp20.unk18 = 0x1000;
     sp20.unk1A = 0x5A;
     sp20.unk8 = (0.2f);
     sp20.unk14 = 1.0f;
-    func_801C2F0C(2, (struct func_80150970_Struct *)&sp20);
-    func_800058DC(arg0, (void *)func_80150C8C);
+    func_801C2F0C(2, (struct doorCodeWaitArrive_Struct *)&sp20);
+    gobjSetMidProc(arg0, (void *)doorCodeEnd);
 }
-#undef func_80150970_Struct
-#undef func_80150BAC_StructA
-#undef func_80150BAC_StructB
-#undef func_80150BAC_StructC
-#undef func_80150C8C
+#undef doorCodeWaitArrive_Struct
+#undef doorCodeStepBack_StructA
+#undef doorCodeStepBack_StructB
+#undef doorCodeStepBack_StructC
+#undef doorCodeEnd
 
-#define func_8001EAD0 func_8001EAD0__func_80150C8C
-#define func_8001EB64 func_8001EB64__func_80150C8C
-#define func_8011AAF4 func_8011AAF4__func_80150C8C
+#define func_8001EAD0 func_8001EAD0__doorCodeEnd
+#define func_8001EB64 func_8001EB64__doorCodeEnd
+#define func_8011AAF4 func_8011AAF4__doorCodeEnd
 #ifndef GG
 float func_8001EAD0(short);
 float func_8001EB64(short);
@@ -2874,7 +2874,7 @@ extern const u8 D_80190634[];
 extern s32 D_801C2F0C(s32, void *);
 extern func_8014F400_Struct_Obj *D_801BBCD8;
 
-void func_80150C8C(s32 arg0, s32 arg1) {
+void doorCodeEnd(s32 arg0, s32 arg1) {
     if (func_801C3044() == 0) {
         D_801C2F0C(1, NULL);
         func_8011AAF4(D_80190634, 0xA20, arg0, 2, 1, 0.0f,
@@ -2882,7 +2882,7 @@ void func_80150C8C(s32 arg0, s32 arg1) {
                      D_801BBCD8->unk2C->unk3C, D_801BBCD8->unk2C->unk40, D_801BBCD8->unk2C->unk44, 0.0f,
                      35.0f, -1, -1);
         D_801BBBF0[0x435] &= 0xFFFE;
-        func_800058DC(arg0, func_8014C72C);
+        gobjSetMidProc(arg0, doorIdle);
     }
 }
 #undef func_8001EAD0
@@ -2944,10 +2944,10 @@ const u8 D_80190634[0x3C] =
 /* Readonly objects, formerly frozen rodata_8014C2B0. */
 static const f64 D_80190670__rodata[] = { 0.01 };
 static const f64 D_80190678__rodata[] = { 0.01 };
-/* hh-owned-pool func_8014F358 80190680 80190684 */
+/* hh-owned-pool doorWalkPlayerThrough 80190680 80190684 */
 /* hh-owned-pool func_8014F400 80190688 801906C0 */
-/* hh-owned-pool func_8014FB38 801906C0 801906D0 */
-/* hh-owned-pool func_8014FF14 801906D0 801906E8 */
-/* hh-owned-pool func_8015032C 801906E8 801906EC */
-/* hh-owned-pool func_80150794 801906EC 801906F0 */
-/* hh-owned-pool func_80150BAC 801906F0 801906F4 */
+/* hh-owned-pool doorPlaceArrivingPlayer 801906C0 801906D0 */
+/* hh-owned-pool doorFrontCamMain 801906D0 801906E8 */
+/* hh-owned-pool doorFindNearest 801906E8 801906EC */
+/* hh-owned-pool doorCodeWalkToDoor 801906EC 801906F0 */
+/* hh-owned-pool doorCodeStepBack 801906F0 801906F4 */

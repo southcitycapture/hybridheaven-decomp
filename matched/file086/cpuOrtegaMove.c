@@ -40,12 +40,17 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8022559C();
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern void func_80228E5C(void *, void *, s32);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
+
+typedef struct cpuOrtegaMove_Arg0 {
+    u8 pad0[0x99];
+    u8 unk99;
+} cpuOrtegaMove_Arg0;
 
 void cpuOrtegaMove(s32 arg0, s32 arg1) {
     struct cpuOrtegaMove_StructAngles { s16 sp3C; s16 sp3E; } angles;
@@ -82,8 +87,8 @@ void cpuOrtegaMove(s32 arg0, s32 arg1) {
     if ((a1->bd != 0) && (a1->bb != 1)) {
         if ((D_801BBBF0.unk1031 >= 7) && (D_801BBBF0.unk1031 != 0xF)) {
             A0->unk98 = 0;
-            A0->unk95 = *((u8 *)arg0 + 0x99);
-            A0->unk92 = *((u8 *)arg0 + 0x99);
+            A0->unk95 = ((cpuOrtegaMove_Arg0 *)arg0)->unk99;
+            A0->unk92 = ((cpuOrtegaMove_Arg0 *)arg0)->unk99;
         }
         if ((D_801BBBF0.unk1031 == 5) && !a1->bf && (func_80229260(A0, a1, sp38, 4) == 0)) {
             f64 fv0 = (f64)G.unkB90;
@@ -180,8 +185,8 @@ void cpuOrtegaMove(s32 arg0, s32 arg1) {
                             A0->unk90 = A0->unk90 + 1;
                             a1->unk328 = 3;
                             a1->unk329 = 0;
-                            sp24 = (f32)((f64)(func_8001EB64((s16)(func_80228C20(A0) + 0x800)) * 80.0f) / 20.0);
-                            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(func_80228C20(A0) + 0x800)) * 80.0f) / 20.0)) - angles.sp3C) & 0x1FFF;
+                            sp24 = (f32)((f64)(func_8001EB64((s16)(battleAngleToOpponent(A0) + 0x800)) * 80.0f) / 20.0);
+                            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(battleAngleToOpponent(A0) + 0x800)) * 80.0f) / 20.0)) - angles.sp3C) & 0x1FFF;
                             if (a1->c31 && a1->c28) {
                                 A0->unk92 = 4;
                             }
@@ -201,7 +206,7 @@ void cpuOrtegaMove(s32 arg0, s32 arg1) {
                 }
                 if (A0->unk92 != 0x63) {
                     if (A0->unk98 == 0) {
-                        angles.sp3E = (s16)(func_80228C20(A0) + angles.sp3C) & 0x1FFF;
+                        angles.sp3E = (s16)(battleAngleToOpponent(A0) + angles.sp3C) & 0x1FFF;
                         if (G.unkB90 > 60.0f) {
                             A0->unk9A = 0x1E;
                         }

@@ -25,11 +25,11 @@ void *dobjReplace(struct dobjReplace_Struct *arg0, s32 arg1) {
     temp_s0 = arg0->unkC;
     sp24 = arg0->unk14;
     sp20 = arg0->unk10;
-    func_80006088(arg0);
+    dobjDestroy(arg0);
     if (temp_s0 != NULL) {
-        temp_s0 = func_80005FAC(temp_a3, (func_80005FAC_Arg1 *) temp_s0, (func_80005FAC_Arg2 *) arg1);
+        temp_s0 = dobjCreateChild(temp_a3, (dobjCreateChild_Arg1 *) temp_s0, (dobjCreateChild_Arg2 *) arg1);
     } else {
-        temp_s0 = func_80005E44(temp_a3, (struct func_80005E44_Struct *) arg1);
+        temp_s0 = dobjCreate(temp_a3, (struct dobjCreate_Struct *) arg1);
     }
     var_v0 = temp_s0;
     temp_v1 = var_v0->unk14;

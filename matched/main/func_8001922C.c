@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s32 func_80018BD8(void);
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_800189C8(void);
 extern void func_80017BB8();
 extern u16 D_800892B0[];
@@ -16,7 +16,7 @@ void func_8001922C(s32 arg0, s32 arg1) {
 
     D_8008EBFC = D_800892B0[0x1E8 / 2] | D_800892B0[0x1C8 / 2];
     if (func_80018BD8() == 0) {
-        func_800058DC(arg0, func_80017BB8);
+        gobjSetMidProc(arg0, func_80017BB8);
         return;
     }
     temp_v0 = ((u16 *)D_80044124[D_8008EBC0])[2];
@@ -28,7 +28,7 @@ void func_8001922C(s32 arg0, s32 arg1) {
         }
         if (D_8008EBCC == 0) {
             func_800189C8();
-            func_800058DC(arg0, func_80017BB8);
+            gobjSetMidProc(arg0, func_80017BB8);
         }
     }
 }

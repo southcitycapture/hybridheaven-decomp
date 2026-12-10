@@ -24,6 +24,6 @@ void func_801C1C44(s32 arg0, s32 arg1) {
         } else {
             func_8001B204(5, 0x7D0, 0x9E, D_801CECCC, 6);
         }
-        func_800058DC(arg0, func_801C1D7C);
+        gobjSetMidProc(arg0, func_801C1D7C);
     }
 }

@@ -18,7 +18,7 @@ typedef struct func_80234724_StructState {
 } func_80234724_StructState;
 
 void func_80234724(arg0, arg1, arg2)
-struct func_802380EC_Struct *arg0;
+struct battleCmdComboSlotSelect_Struct *arg0;
 s32 arg1;
 s8 arg2;
 {
@@ -59,6 +59,6 @@ s8 arg2;
         }
     }
 end:
-    func_80145310((s32)pair->unk0, 1, 3);
-    func_80145310((s32)pair->unk4, 1, 3);
+    dobjSetPaletteColors((s32)pair->unk0, 1, 3);
+    dobjSetPaletteColors((s32)pair->unk4, 1, 3);
 }

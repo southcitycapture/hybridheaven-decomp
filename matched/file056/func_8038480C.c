@@ -27,25 +27,25 @@ void func_8038480C(struct func_8038480C_Struct *arg0, s32 arg1) {
         k0 = (0.003000000026077032f);
         k1 = (-0.029999999329447746f);
         for (; i != 16; i++) {
-            a = func_8012C6B4(300);
-            b = func_8012C6B4(300);
-            c = func_8012C6B4(100);
-            d = func_8012C6B4(191);
+            a = randInt(300);
+            b = randInt(300);
+            c = randInt(100);
+            d = randInt(191);
             func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C,
                           (a - 150) / 100.0, (b - 150) / 100.0, -((c + 30) / 100.0), k1,
-                          255, d + 64, 0, func_8012C6B4(112), 0, 0, 180, -18, k0, 21, 0);
+                          255, d + 64, 0, randInt(112), 0, 0, 180, -18, k0, 21, 0);
         }
     }
-    p = func_8012C6B4(300);
-    q = func_8012C6B4(300);
-    a = func_8012C6B4(300);
-    b = func_8012C6B4(191);
-    c = func_8012C6B4(112);
-    d = func_8012C6B4(80);
+    p = randInt(300);
+    q = randInt(300);
+    a = randInt(300);
+    b = randInt(191);
+    c = randInt(112);
+    d = randInt(80);
     func_80129FB8((p - 150) / 100.0 + arg0->unk94, (q - 150) / 100.0 + arg0->unk98, (a - 150) / 100.0 + arg0->unk9C,
                   0.0f, 0.0f, 0.0f, 0.0f,
-                  255, b + 64, 0, c, 0, 0, 120, -4, d / (1000.0) + (0.07), func_8012C6B4(1), 0);
+                  255, b + 64, 0, c, 0, 0, 120, -4, d / (1000.0) + (0.07), randInt(1), 0);
     if (cnt >= 6) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

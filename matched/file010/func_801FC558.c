@@ -3,7 +3,7 @@
 typedef struct func_801FCAE0_Struct2 {
     u8 pad0[0x30];
     f32 unk30;
-    u8 pad1[4];
+    f32 unk34;
     f32 unk38;
     f32 unk3C;
     u8 pad2[4];

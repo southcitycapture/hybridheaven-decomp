@@ -2,7 +2,7 @@
 typedef struct func_801F63E0_Struct3 { s32 w0; s32 w1; s32 w2; } func_801F63E0_Struct3;
 extern s32 D_8012CE9C(s32, s32, func_801F63E0_Struct3, s32);
 extern void (*D_80216D10[])(void *, s32);
-void func_800058DC(void *, s32);                    /* extern */
+void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 func_80010550();
 void func_80020744(s32);
 typedef struct func_801F5F5C_Inner {
@@ -54,7 +54,7 @@ void func_801F8974(func_801F8974_Struct *arg0, s32 arg1)
             var_v1 = arg0->unk3C;
         }
         if (var_v1 == 0x1C) {
-            func_800058DC(arg0, (s32)func_801F5F5C);
+            gobjSetMidProc(arg0, (s32)func_801F5F5C);
         }
     }
 }

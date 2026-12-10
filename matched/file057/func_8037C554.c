@@ -70,7 +70,7 @@ void func_8037C554(struct func_8037C554_StructA *arg0, s32 arg1) {
             func_8037BFB8(arg0, var_v0, var_v1, var_s0, arg0->unk99, &sp5B);
             var_s0 = (var_s0 + 1) & 0xFFFF;
         } while (var_s0 < 6);
-        arg0->unkAB = func_80006214(arg0);
-        func_800058DC(arg0, func_8037C778);
+        arg0->unkAB = gobjCollectDobjs(arg0);
+        gobjSetMidProc(arg0, func_8037C778);
     }
 }

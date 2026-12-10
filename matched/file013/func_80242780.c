@@ -7,7 +7,7 @@ struct func_80242840_Struct {
 };
 void func_80242840(struct func_80242840_Struct *arg0, s32 arg1);
 
-extern s32 func_8000522C(u16, s32);
+extern s32 resSegToAddr(u16, s32);
 extern s32 D_80006214();
 extern u8 D_80164F30[];
 struct func_80242780_StructA { u16 *unk0; struct func_80242780_StructB *unk4; };
@@ -26,7 +26,7 @@ void func_80242780(struct func_80242780_Self *arg0, struct func_80242780_StructE
     func_80005F6C(arg0, D_80164F30);
     D_80006214(arg0);
     p = D_80171EEC;
-    arg0->unk74 = func_8000522C(*p->unk0, p->unk4->unk24);
+    arg0->unk74 = resSegToAddr(*p->unk0, p->unk4->unk24);
     arg1->unk0->unk2C->unk18 = 1.0f;
     arg1->unk0->unk2C->unk1C = 1.0f;
     arg1->unk0->unk2C->unk20 = 1.0f;
@@ -37,5 +37,5 @@ void func_80242780(struct func_80242780_Self *arg0, struct func_80242780_StructE
     arg0->unk78 = 0.0f;
     arg0->unk7C = 0.0f;
     arg0->unk80 = 0.0f;
-    func_800058DC(arg0, func_80242840);
+    gobjSetMidProc(arg0, func_80242840);
 }

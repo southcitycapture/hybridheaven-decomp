@@ -25,15 +25,15 @@ extern u8 D_801BC025[];
 extern u8 *D_801DAEE4;
 extern u8 D_801CFAC8[];
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801CFAC8(struct func_801CFAC8_S *arg0, struct func_801CFAC8_A *arg1) {
     u8 *p;
     if (func_801CC540() != 0) {
-        func_800058DC(arg0, (void (*)(void))D_801CFAC8);
+        gobjSetMidProc(arg0, (void (*)(void))D_801CFAC8);
         return;
     }
     if (D_801DAECC != 0) {
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8013A28C(D_8008DA88, *(struct func_801CFAC8_V *)D_801DAECC);
         p = arg0->p5C;
         p[0x76] = 1;

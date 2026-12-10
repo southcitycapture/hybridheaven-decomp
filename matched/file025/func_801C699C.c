@@ -14,7 +14,7 @@ typedef struct func_801C6580_Struct5 {
 } func_801C6580_Struct5;
 extern func_801C6580_Struct5 *D_801BBCD8;
 extern s32 D_801DA230;
-extern void func_80005700();
+extern void gobjDestroy();
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
@@ -99,6 +99,6 @@ void func_801C699C(func_801C699C_Struct *arg0, func_801C6580_Struct2 **arg1) {
     arg0->unkB0++;
     arg0->unkB0 %= arg0->unkB2;
     if (D_801DA230 == 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

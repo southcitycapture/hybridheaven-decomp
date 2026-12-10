@@ -30,5 +30,5 @@ void cpuWhaleManAttackThinkInit(cpuWhaleManAttackThinkInit_Struct *arg0, void *a
     func_80229500(arg0, var_a1, var_a2);
     arg0->unk98 = 4;
     cpuWhaleManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC((s32)arg0, cpuWhaleManAttackThink);
+    gobjSetMidProc((s32)arg0, cpuWhaleManAttackThink);
 }

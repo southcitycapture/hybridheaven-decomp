@@ -28,7 +28,7 @@ struct func_801C1B38_Global {
     u16 unk192;
 };
 extern u8 D_801BBBF0[];
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern void func_801E5010();
 extern void func_801C1C1C();
 
@@ -37,7 +37,7 @@ void func_801C1B38(struct func_801C1B38_Obj1B38 *arg0, s32 arg1) {
     struct func_801C1B38_Sub1B38 *inner = arg0->unk5C;
 
     if (((struct func_801C1B38_Global *)D_801BBBF0)->unk192 == 7) {
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
         return;
     }
     arg0->unk2C &= ~0x80;
@@ -55,5 +55,5 @@ void func_801C1B38(struct func_801C1B38_Obj1B38 *arg0, s32 arg1) {
     param->unk4 = 0;
     param->unk6 = 0x1100;
     inner->unk78 = 1;
-    func_800058DC(arg0, func_801C1C1C);
+    gobjSetMidProc(arg0, func_801C1C1C);
 }

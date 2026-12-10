@@ -51,8 +51,14 @@ typedef struct func_80257E48_Ent {
 
 extern void func_80257F34();
 
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern u8 D_801BBBF0[];
+
+typedef struct func_80257E48_D_801BBBF0 {
+    u8 pad0[0xDC];
+    func_80257E48_Gfx *unkDC;
+} func_80257E48_D_801BBBF0;
+
 void func_80257E48(func_80257E48_Obj *arg0, func_80257E48_Arg1 *arg1) {
     func_80257E48_Ent *temp_v0_2;
     func_80257E48_Mtx *temp_v1;
@@ -60,8 +66,8 @@ void func_80257E48(func_80257E48_Obj *arg0, func_80257E48_Arg1 *arg1) {
     if ((s32) arg0->unk3C++ >= 0x258) {
         func_801C3B2C(2);
         func_801C3B10(1);
-        ((func_80257E48_Gfx *) *(func_80257E48_Gfx **)((u8 *) D_801BBBF0 + 0xDC))->unk40 = 0.0f;
-        ((func_80257E48_Gfx *) *(func_80257E48_Gfx **)((u8 *) D_801BBBF0 + 0xDC))->unk48 = 0.0f;
+        ((func_80257E48_Gfx *) ((func_80257E48_D_801BBBF0 *)D_801BBBF0)->unkDC)->unk40 = 0.0f;
+        ((func_80257E48_Gfx *) ((func_80257E48_D_801BBBF0 *)D_801BBBF0)->unkDC)->unk48 = 0.0f;
         arg1->unk4->unk22 = 0;
         arg1->unk8->unk22 = 1;
         arg0->unk3C = 0;
@@ -73,7 +79,7 @@ void func_80257E48(func_80257E48_Obj *arg0, func_80257E48_Arg1 *arg1) {
         temp_v1->unk8 = temp_v1->unk8 - 20.0f;
         temp_v0_2->unk74 = 0;
         func_80126820(0x20);
-        func_80020718(0x18B);
-        func_800058DC(arg0, func_80257F34);
+        sndPlay(0x18B);
+        gobjSetMidProc(arg0, func_80257F34);
     }
 }

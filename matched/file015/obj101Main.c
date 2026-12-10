@@ -42,6 +42,6 @@ void obj101Main(obj101Main_Struct *arg0, s32 arg1) {
         func_8001E978(D_8025A2F0, 0xFF, 0xFF, 0xFF, 0x1E, 0, 2, 0);
         func_8011AAF4(D_80259E9C, 0x607, arg0, 0, 1, 0.0f, (-133.100006f), (-114.599998f), 450.0f, 0.0f, (-188.100006f), (-119.099998f), 450.0f, 0.0f, 35.0f, -1, -1);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_80250AB0);
+        gobjSetMidProc(arg0, func_80250AB0);
     }
 }

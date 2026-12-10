@@ -1,9 +1,9 @@
 #include "common.h"
 extern s32 D_8025DDF0;
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8015115C(void *, void *);
 extern void func_801C4058(void *arg0, f32 arg1, f32 arg2, s32 arg3);
@@ -82,7 +82,7 @@ void func_8024E230(u8 *arg0, u8 *arg1) {
             c = func_8001EB64(ang);
             func_8011AAF4(D_8025D0D0, 0x354, arg0, 0, 1, 0.0f, (f32)((f64)(s * 100.0f) + (-143.0)), 45.0f, (f32)((f64)(c * 100.0f) + (-130.0)), 0.0f, -143.0f, 12.0f, -130.0f, 0.0f, 35.0f, -1, -1);
             func_8015115C(D_8025DDF0, D_80259060);
-            func_80020718(0x225);
+            sndPlay(0x225);
         } else {
             func_801C4058(arg0, -0.15f, -0.25f, 0);
         }
@@ -90,7 +90,7 @@ void func_8024E230(u8 *arg0, u8 *arg1) {
         if ((*(u8 **)(*(u8 **)(arg1 + 0x1C) + 0x30))[0x4B] >= 0xFC) {
             (*(u8 **)(arg1 + 0x1C))[0x22] = 0;
             *(u16 *)(arg0 + 0x3C) = 0;
-            func_800058DC(arg0, func_8024E3F0);
+            gobjSetMidProc(arg0, func_8024E3F0);
         }
     }
 }

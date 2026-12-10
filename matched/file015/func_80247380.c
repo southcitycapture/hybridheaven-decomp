@@ -14,9 +14,9 @@ struct func_802466A4_Vec {
     s32 z;
 };
 extern struct func_802466A4_Vec D_802529B8;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 func_80010550();
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern void func_801339D0(s32);
 extern s32 func_80133A24(s32);
 extern s32 func_8013A1B4();
@@ -38,17 +38,17 @@ void func_80247380(struct func_80247380_Struct *arg0, s32 arg1) {
 
     if (func_80010550(arg1, value) != 0) {
         if (arg0->unk92++ >= 2) {
-            func_800058DC(arg0, func_80247498);
+            gobjSetMidProc(arg0, func_80247498);
         } else {
             arg0->unk3C = 0;
             func_8013A1B4(arg1, D_802529B8, 0xFFFFFF);
         }
     }
     if ((arg0->unk3C++ == 0x13) && (D_801BBCD8->unk2C->unk38 < 500.0f)) {
-        func_80020718(0x1B6);
+        sndPlay(0x1B6);
     }
     if (func_80133A24(0x77) != 0) {
         func_801339D0(0x77);
-        func_800058DC(arg0, func_8024770C);
+        gobjSetMidProc(arg0, func_8024770C);
     }
 }

@@ -19,13 +19,13 @@ struct sdataAlloc_Struct {
     u8 *unkC4;
 };
 extern void *D_8008DA88;
-struct func_80006214_Struct {
+struct gobjCollectDobjs_Struct {
     u8 pad0[0x10];
-    struct func_80006214_Struct *unk10;
+    struct gobjCollectDobjs_Struct *unk10;
     u8 pad14[0x10];
-    struct func_80006214_Struct *unk24;
+    struct gobjCollectDobjs_Struct *unk24;
 };
-s32 func_80006214(struct func_80006214_Struct *arg0);
+s32 gobjCollectDobjs(struct gobjCollectDobjs_Struct *arg0);
 
 extern s32 func_8001F718();
 extern s32 func_8001F76C(void *);
@@ -57,7 +57,7 @@ void gobjRunAll(void) {
     if (s0 != NULL && !(G8[0x1BC] & 0xFF)) {
         do {
             D_8008D5D0 = (s32)s0->unk0;
-            func_80006214((void *)s0);
+            gobjCollectDobjs((void *)s0);
             s3 = (gobjRunAll_Struct *)D_8008D5D4;
             if (func_8001F718() == 0 || func_8001F76C(D_8008D5D4) == 0) {
                 s0 = (gobjRunAll_Struct *)D_8008D5D4;

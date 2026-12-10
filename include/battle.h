@@ -1,0 +1,145 @@
+#ifndef BATTLE_H
+#define BATTLE_H
+/* The battle system: file011 (resident while a battle runs, shared by story battles and battle mode), file057
+ * (battle motion and camera, path player/battle_motion_camera.c) and one CPU overlay per opponent kind
+ * (file058-098, slot 0x8038CFC0; docs/OVERLAYS.md). docs/NAMING.md section 6e has the evidence for the names.
+ *
+ * The battle state lives inside the large file008 bss object at D_801BBBF0 (the game work; its debug texts
+ * write "gw.back_attack", "gw.md_em->b_kind"). The offsets the battle code uses, each from the code that reads
+ * or writes it:
+ *   +0x02A  u16   the random seed (randInt: seed = (seed * 23 + 0x929) % 4535)
+ *   +0x0DC  GOBJ* the player side's fighter object  (battleFighterInit stores it for side bytes 0 and 2;
+ *                 every "is this the player?" test compares a GOBJ with it)
+ *   +0x0EC  GOBJ* the opponent side's fighter object (side bytes 1 and 3)
+ *   +0x44C  BattleFighter for the player side  (= D_801BC03C, an interior label)
+ *   +0x7E8  BattleFighter for the opponent side (= D_801BC3D8)
+ *   +0x1030 u8    which side acts (battle mode tests `side != +0x1030`, func_8022B3E0)
+ *   +0x1031 u8    the battle step: 5 = main (fighters move freely and can request the command window;
+ *                 battleMgrStepMain, battleFighterControl), 6 = select (the window is open, set by the defence
+ *                 side; battleMgrStepSelect), 7 = the action runs (battleMgrExecAction), 8/9 judge and back to main,
+ *                 0xA-0xD the endings, 0xE = the CPU objects are destroyed (func_8022B4A4), 0xF = paused
+ *                 (battleMgrPaused; file057's pause object resumes step 5 or 6)
+ * The labels stay until the object at D_801BBBF0 gets its struct (it is used by almost every overlay). */
+
+/* One entry of a fighter's technique table (BattleFighter.techSkill, 0x56 entries copied from D_80183CE0 by
+ * func_8022C478, which counts the entries with `known` set per technique group into techGroupCount). */
+typedef struct BattleTechSkill {
+    /* 0x0 */ u8 known;
+    /* 0x1 */ u8 unk1;
+    /* 0x2 */ s16 skill;            /* proficiency: func_8022EE7C scales stamina damage by it */
+    /* 0x4 */ u8 unk4;              /* zeroed per battle by func_8022C478 */
+    /* 0x5 */ u8 unk5;
+} BattleTechSkill;
+
+/* One side of a battle, 0x39C bytes: D_801BC03C (player side) and D_801BC3D8 (opponent side). A function finds
+ * the other side's record by comparing its own with D_801BBBF0 + 0x44C (func_80229404, battleCpuPickTechnique).
+ * Konami's texts call it `bw` ("bw ポインターＮＵＬＬ"). Each field names the functions that show what it is;
+ * the rest stay unkXX/pad. Three max/current pairs with a pending loss each: HP (0, 2, loss 0x40), power
+ * (4, 6, loss 0x44; 100 per power stock), stamina (8, 0xA, loss 0x42); func_80227D44 applies the losses once a
+ * frame and clamps each value to [0, max]. */
+typedef struct BattleFighter {
+    /* 0x000 */ s16 hpMax;          /* func_8022C7A4 from the save stats (gPlayerParams), func_8022CAFC for the
+                                       opponent (player hpMax * enemy percent, capped) */
+    /* 0x002 */ s16 hp;             /* func_80227D44: -= hpLoss, clamped; func_8023011C sets the KO bits when a
+                                       hit would take it to 0; battleMgrStepMain ends the fight at <= 0 */
+    /* 0x004 */ s16 powerMax;       /* power stocks * 100 (func_8022C7A4, func_8022CAFC) */
+    /* 0x006 */ s16 power;          /* func_80227D44: -= powerLoss, += powerGain; func_8022C0A0 spends 100 (or 70)
+                                       per command; == powerMax is the full gauge */
+    /* 0x008 */ s16 staminaMax;
+    /* 0x00A */ s16 stamina;        /* func_80227D44: -= staminaLoss, += staminaGain */
+    /* 0x00C */ u8 padC[4];
+    /* 0x010 */ f32 delayRate;      /* func_8022C010: baseDelayRate times the status factors (slow/fast, legs) */
+    /* 0x014 */ u8 pad14[0xC];
+    /* 0x020 */ f32 baseDelayRate;  /* func_8022CAFC: from the two sides' speed difference */
+    /* 0x024 */ u8 pad24[0xC];
+    /* 0x030 */ u32 unk30;          /* flag bits: bits 29-30 the KO/down state (func_8023011C sets 1;
+                                       func_8022B4A4 ends the CPU object on it), bits 25-28 a stun from a head
+                                       break (func_8022F680), bits 21-22 the stance (3 mirrors the motions),
+                                       bits 19-20 picked by func_80229404, bits 16-18 the command request
+                                       (2 attack window, 4 defence window), bit 23 the command is decided */
+    /* 0x034 */ u8 pad34[0xC];
+    /* 0x040 */ s16 hpLoss;         /* func_80230DD4 stores the damage of a hit; func_8022FFFC poison ticks */
+    /* 0x042 */ s16 staminaLoss;    /* func_8022EE7C (stamina damage), func_8022C0A0 (technique cost) */
+    /* 0x044 */ s16 powerLoss;      /* func_8022C0A0: the power a command spends */
+    /* 0x046 */ s16 hpStart;        /* the HP at battle start (func_8022C7A4, func_8022CAFC); the gauge starts
+                                       from it (battleGaugeInit) */
+    /* 0x048 */ u8 pad48[2];
+    /* 0x04A */ s16 staminaLimit;   /* stamina recovers only below it (func_8022F99C) */
+    /* 0x04C */ s16 powerShown;     /* the gauge's trailing power value (func_80227D44) */
+    /* 0x04E */ u16 attack;         /* baseAttack with the status effects (func_8022BD28) */
+    /* 0x050 */ u16 defense;        /* baseDefense with the status effects (func_8022BECC) */
+    /* 0x052 */ u16 unk52;
+    /* 0x054 */ u16 speed;          /* func_8022CAFC derives both sides' delayRate from the difference */
+    /* 0x056 */ u8 pad56[2];
+    /* 0x058 */ u16 baseAttack;     /* the save stats (+0x40) or the opponent's derived value */
+    /* 0x05A */ u16 baseDefense;
+    /* 0x05C */ u16 baseSpeed;
+    /* 0x05E */ u16 powerGain;      /* func_8022FC38: 1 on the frames power charges */
+    /* 0x060 */ u16 staminaGain;    /* func_8022F99C */
+    /* 0x062 */ s16 powerChargeRate;
+    /* 0x064 */ s16 staminaRecoverRate;
+    /* 0x066 */ u16 powerCharge;    /* fractional accumulators of the two charges */
+    /* 0x068 */ u16 staminaRecover;
+    /* 0x06A */ u8 pad6A[0x18];
+    /* 0x082 */ u16 partAttack[6];  /* per body part (head, body, arms, legs): func_8022DB40 mixes them by
+                                       technique kind into attackPower */
+    /* 0x08E */ u16 partDefense[6]; /* func_8022F0E0: defensePower from the parts a technique hits */
+    /* 0x09A */ u16 attackPower;    /* func_8022DB40 */
+    /* 0x09C */ u16 defensePower;   /* func_8022F0E0 (damage = attack power - defence power, func_80230DD4) */
+    /* 0x09E */ u16 poisonTimer;    /* func_8022FFFC: HP loss every 10 ticks while nonzero */
+    /* 0x0A0 */ s16 legsBroken;     /* func_8022F680 sets it when a leg's partHp goes below 0 */
+    /* 0x0A2 */ u8 padA2[4];
+    /* 0x0A6 */ u8 statusFlags;     /* 1/2 attack up/down, 4/8 defence up/down, 0x10/0x20 fast/slow */
+    /* 0x0A7 */ u8 padA7;
+    /* 0x0A8 */ BattleTechSkill techSkill[0x56];
+    /* 0x2AC */ s16 partBreakTimer[6]; /* func_8022F680 starts it when a part breaks, func_8022F850 counts down */
+    /* 0x2B8 */ s16 partHp[6];      /* per-part durability (func_8022C5AC, func_8022F248); < 0 is broken.
+                                       battleCpuPickTechnique: both arms ([2],[3]) broken -> command 1, both
+                                       legs ([4],[5]) -> command 0 */
+    /* 0x2C4 */ s16 partHpPct[6];   /* partHp = partHpPct * hpMax / 100 */
+    /* 0x2D0 */ u8 pad2D0[4];
+    /* 0x2D4 */ u8 *techEntry;      /* &gTechTable[tech * 0x1C]: the chosen technique's table entry (func_8022C1B4) */
+    /* 0x2D8 */ u8 command;         /* the command kind: 0, 1, 2 select the CPU lists (battleCpuPickTechnique),
+                                       9 a free-combo hit, 0xA a stored combo, 0xD/0xF-0x12 defence answers,
+                                       0xE an evade direction, 0x14 no defence (the command window procs) */
+    /* 0x2D9 */ u8 tech;            /* the chosen technique: an index into gTechTable (0x1C-byte entries) */
+    /* 0x2DA */ u8 unk2DA;
+    /* 0x2DB */ u8 guarded;         /* func_80230728 (the guard roll) sets 1 on success; func_80230DD4 then
+                                       cancels or cuts the damage */
+    /* 0x2DC */ u8 pad2DC;
+    /* 0x2DD */ u8 counterAttack;   /* set when the turn passes to this side as a reply (file057) */
+    /* 0x2DE */ u8 pad2DE;
+    /* 0x2DF */ u8 hitPartCount;
+    /* 0x2E0 */ u8 pad2E0[0x10];
+    /* 0x2F0 */ u8 hitParts;        /* mask of the parts the technique hits (func_8022C1B4 from techEntry[0xC]) */
+    /* 0x2F1 */ u8 pad2F1[3];
+    /* 0x2F4 */ f32 hitTiming;      /* 0..1 by the animation frame in the hit window (file057 func_8036153C);
+                                       scales the damage (func_80230DD4) */
+    /* 0x2F8 */ u8 hitReaction;     /* 1-4 by the damage as a share of hpMax (func_8023011C) */
+    /* 0x2F9 */ u8 pad2F9[7];
+    /* 0x300 */ u16 powerAtCommit;  /* power when the command runs (func_8022C0A0); below 100 scales damage */
+    /* 0x302 */ s16 staminaAtCommit;
+    /* 0x304 */ u8 pad304[8];
+    /* 0x30C */ u8 goodHits;        /* counted by func_80230DD4, ranked by func_80232A80 */
+    /* 0x30D */ u8 pad30D;
+    /* 0x30E */ u16 powerFullTime;  /* frames at full power (func_8022FC38), a rank penalty */
+    /* 0x310 */ u8 pad310[0x24];
+    /* 0x334 */ u8 *enemyData;      /* the opponent's parameter entry in D_8023C940 (func_8022CAFC, by actor id):
+                                       stat percents and caps, part levels, part HP percents and the
+                                       CPU's technique lists (func_80229404 reads +0x7F..+0x82) */
+    /* 0x338 */ u8 pad338[0x385 - 0x338];
+    /* 0x385 */ u8 techGroupCount[11]; /* entries per technique group: the CPU lists' lengths (func_8022CAFC),
+                                       or the player's known techniques per group (func_8022C478) */
+    /* 0x390 */ u8 pad390[5];
+    /* 0x395 */ u8 enemyDataIndex;
+    /* 0x396 */ u8 stunTimer;       /* func_802300F0 counts it down and clears the stun bits */
+    /* 0x397 */ u8 recoilParts;     /* func_80232D08 */
+    /* 0x398 */ u8 powerStockPause; /* power charge pauses after each full stock (func_8022FC38) */
+    /* 0x399 */ u8 guardRate;       /* scales the guard roll (func_80230728): -5 per success, +20 per failure */
+    /* 0x39A */ u8 pad39A[2];
+} BattleFighter;
+
+/* Size check: a wrong pad makes this array size negative. */
+typedef char BattleFighterSizeCheck[(sizeof(BattleFighter) == 0x39C) ? 1 : -1];
+
+#endif

@@ -92,7 +92,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8022559C();
-extern s16 func_80228C20(void *);
+extern s16 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern void func_80228E5C(void *, void *, s32);
 extern void func_80228FD0(void *, void *, s32);
@@ -194,7 +194,7 @@ void cpuBeastInvisibleMove(cpuBeastInvisibleMove_StructA *arg0, s32 arg1) {
                     if (arg0->unk98 == 50) {
                         q->unk9C = 3;
                     }
-                    s = func_80228C20(arg0);
+                    s = battleAngleToOpponent(arg0);
                     t = (s16)(func_8001EAD0(arg0->unk9C << 7) * 1024.0f + s + ang) & 0x1FFF;
                     c->unk6 = -func_8001EB64(t) * 80.0f;
                     c->unk8 = func_8001EAD0(t) * 80.0f;
@@ -205,7 +205,7 @@ void cpuBeastInvisibleMove(cpuBeastInvisibleMove_StructA *arg0, s32 arg1) {
                     if (arg0->unk98 == 110) {
                         q->unk9C = 3;
                     }
-                    s = func_80228C20(arg0);
+                    s = battleAngleToOpponent(arg0);
                     t = (s16)(func_8001EAD0(arg0->unk9C << 7) * 1024.0f + s + 4096.0f + ang) & 0x1FFF;
                     c->unk6 = -func_8001EB64(t) * 80.0f;
                     c->unk8 = func_8001EAD0(t) * 80.0f;

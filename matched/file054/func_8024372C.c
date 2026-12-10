@@ -11,8 +11,8 @@ struct func_80246730_Struct {
 };
 extern struct func_80246730_Struct D_801BBBF0;
 #define F(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
-extern void func_800058DC(void *, void (*)(void));
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, void (*)(void));
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8015115C(void *, void *);
 extern s32 func_801512CC(void *, f32, f32, f32);
@@ -87,7 +87,7 @@ void func_8024372C(struct func_8024372C_Struct *arg0, struct func_8024372C_Args 
         goto c16;
     }
     func_802465F8(0.0f, 7.0f, -12.0f, 0.2f);
-    func_80020718(0x19C);
+    sndPlay(0x19C);
     goto done;
 c16:
     func_802465F8(5.0f, 13.0f, -13.0f, 0.2f);
@@ -116,6 +116,6 @@ done:
         arg0->unk3C = 0;
         arg0->unk90 = 0;
         arg0->unkA0 = 759.0f;
-        func_800058DC(arg0, (void (*)(void)) func_80243A8C);
+        gobjSetMidProc(arg0, (void (*)(void)) func_80243A8C);
     }
 }

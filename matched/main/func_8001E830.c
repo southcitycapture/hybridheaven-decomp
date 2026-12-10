@@ -22,8 +22,8 @@ struct func_8001EA48_Struct {
 
 
 extern struct func_8001EA48_Struct D_801BBBF0;
-extern void func_80005700();
-extern s32 func_801170DC(s32);
+extern void gobjDestroy();
+extern s32 camera_delete(s32);
 extern s16 D_80089354;
 extern s32 D_801BBD50;
 
@@ -31,7 +31,7 @@ void func_8001E830(s32 arg0, s32 arg1) {
     D_80089354 = 2;
     ((func_8001E4C0_StructState *)&D_801BBBF0)->unk15D = 0;
     ((func_8001E4C0_StructState *)&D_801BBBF0)->unk164 = 0;
-    func_80005700(arg0);
+    gobjDestroy(arg0);
     D_801BBD50 = 0;
-    func_801170DC(4);
+    camera_delete(4);
 }

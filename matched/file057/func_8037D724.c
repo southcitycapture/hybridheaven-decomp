@@ -2,8 +2,8 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, s32);
+extern s32 gobjCollectDobjs(void *);
 
 
 struct func_8037D724_StructC {
@@ -126,6 +126,6 @@ void func_8037D724(struct func_8037D724_Struct *arg0, s32 arg1) {
     }
     func_8037D218(arg0, sp34, var_a2, arg0->unk90, &sp37);
     func_8037D218(arg0, sp32, sp2E, arg0->unk90 ^ 1, &sp37);
-    arg0->unkAB = func_80006214(arg0);
-    func_800058DC(arg0, func_8037D93C);
+    arg0->unkAB = gobjCollectDobjs(arg0);
+    gobjSetMidProc(arg0, func_8037D93C);
 }

@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern void func_80152BC8(u8, s8);
-extern void func_80152CC8(u8, u16);
+extern void battleModeAddHandicap(u8, s8);
+extern void battleModeSetCreature(u8, u16);
 extern void func_801C6D94(s32, void *);
 extern s8 D_801CD0C8[];
 extern func_801C659C_Obj *D_801CFD80[];
@@ -19,8 +19,8 @@ void obj170Main(void *arg0, s32 arg1) {
                 D_801CFD80[i]->unk30->unk10 = 0x2000;
                 i = 0;
                 do {
-                    func_80152CC8(i, D_801CFDAC[i]);
-                    func_80152BC8(i, D_801CD0C8[i]);
+                    battleModeSetCreature(i, D_801CFDAC[i]);
+                    battleModeAddHandicap(i, D_801CD0C8[i]);
                     i++;
                 } while (i < 2);
                 D_800058DC(arg0, func_801C6D94);

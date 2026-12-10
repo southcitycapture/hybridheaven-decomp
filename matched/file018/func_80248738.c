@@ -23,6 +23,6 @@ void func_80248738(func_80248738_Struct *arg0, s32 arg1) {
         temp_a3->unk78 = 1;
         arg0->unk2C = arg0->unk2C & ~0x80;
         D_8025C704 = 1;
-        func_800058DC(arg0, func_802487AC);
+        gobjSetMidProc(arg0, func_802487AC);
     }
 }

@@ -48,6 +48,6 @@ void func_8024F3D8(func_8024F3D8_Arg0 *arg0, func_8024F3D8_Obj **arg1)
   if (454.0 <= ((f64) temp_v0->unkC))
   {
     temp_v0->unkC = 454.0f;
-    func_800058DC(arg0, &func_8024F4D4);
+    gobjSetMidProc(arg0, &func_8024F4D4);
   }
 }

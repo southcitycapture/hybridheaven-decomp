@@ -31,7 +31,7 @@ void func_8037DD2C(struct func_8037DD2C_Arg *arg0, s32 arg1) {
                 G->unk4->unk30->unkD = 0xFF;
             }
             arg0->unkB0 = *(u8 *)&arg0->unkA4 = 8;
-            func_800058DC(arg0, (void *)func_8037E1C4);
+            gobjSetMidProc(arg0, (void *)func_8037E1C4);
             return;
         }
         func_8001B204(0xD, 0, 0x64, "");
@@ -39,6 +39,6 @@ void func_8037DD2C(struct func_8037DD2C_Arg *arg0, s32 arg1) {
         arg0->unkA4 = ((s16 *)G->unk4->unk30)[0];
         arg0->unkA6 = ((s16 *)G->unk4->unk30)[1];
         arg0->unkB0 = 0;
-        func_800058DC(arg0, func_8037DEE4);
+        gobjSetMidProc(arg0, func_8037DEE4);
     }
 }

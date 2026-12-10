@@ -15,14 +15,14 @@ struct func_8037FCF8_Obj {
     struct func_8037FCF8_Sub *unkA4;
 };
 extern void func_80020744(s32);
-extern void func_80148C60(void *, s32, s32);
+extern void itemMenuShowPageTabs(void *, s32, s32);
 extern void func_8037DA84(void *, void *);
-extern void func_801498CC();
-extern void func_8014AB48();
-extern void func_80148E44(void *a0);
-extern void func_80148FC4(void *, s32, u8, u8);
+extern void pauseMenuBuild();
+extern void pauseMenuClose();
+extern void itemMenuClear(void *a0);
+extern void itemMenuSetProcDelayed(void *, s32, u8, u8);
 extern s32 func_8037FED4;
-extern void func_801471DC(s32 a0);
+extern void dobjListDestroy(s32 a0);
 extern s32 D_8038A9A0;
 extern s32 D_8038A9A4;
 extern void *D_8038A9A8;
@@ -46,20 +46,20 @@ void func_8037FCF8(struct func_8037FCF8_Obj *arg0, u8 *arg1) {
     if (old != arg0->unk91) {
         func_80020744(0x300);
     }
-    func_80148C60(arg0, D_8038A9A0, 4);
-    func_801453CC(D_8038A9A8, 0x100, 0, 0, 1, 0x22, 0x22);
+    itemMenuShowPageTabs(arg0, D_8038A9A0, 4);
+    dobjPulseColors(D_8038A9A8, 0x100, 0, 0, 1, 0x22, 0x22);
     if (arg0->unk94 != 0) {
-        func_801471DC(D_8038A9A4);
+        dobjListDestroy(D_8038A9A4);
         func_8037DA84(arg0, arg1);
         arg0->unk94 = 0;
     }
     if (sub->unk4 & 0x4000) {
-        func_801471DC(*(s32 *)(arg1 + 4));
-        func_80148FC4(arg0, func_801498CC, 3, 0);
+        dobjListDestroy(*(s32 *)(arg1 + 4));
+        itemMenuSetProcDelayed(arg0, pauseMenuBuild, 3, 0);
         return;
     }
     if (sub->unk4 & 0x1000) {
-        func_80148E44(arg0);
-        func_80148FC4(arg0, func_8014AB48, 3, 1);
+        itemMenuClear(arg0);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 3, 1);
     }
 }

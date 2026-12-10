@@ -11,7 +11,7 @@ struct func_802488E8_StructBBBF0 {
 };
 extern struct func_802488E8_StructBBBF0 D_801BBBF0;
 extern s32 D_8024F518;
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 func_80010550();
 void func_80248DE0(void *arg0, s32 arg1);
 
@@ -39,5 +39,5 @@ void func_80248D60(u8 *arg0, s32 arg1) {
     func_800111E0(arg1, (data.ptr = t) + 0x22);
     func_800113D0(arg1, data.address + 0x22);
     func_80010550(arg1, data.address);
-    func_800058DC(arg0, func_80248DE0);
+    gobjSetMidProc(arg0, func_80248DE0);
 }

@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern void func_800058DC(void *obj, void *fn);
+extern void gobjSetMidProc(void *obj, void *fn);
 
-extern void *func_80005E44(s32, void *);
+extern void *dobjCreate(s32, void *);
 extern u8 D_8038DCAC[];
 extern void func_803839DC(s32 arg0, s32 arg1);
 
 void func_803839A0(s32 arg0, s32 arg1) {
-    func_80005E44(arg0, D_8038DCAC);
-    func_800058DC(arg0, func_803839DC);
+    dobjCreate(arg0, D_8038DCAC);
+    gobjSetMidProc(arg0, func_803839DC);
 }
 
 
@@ -39,7 +39,7 @@ typedef struct func_803839E8_StructA {
     func_803839E8_StructB *f2C;
 } func_803839E8_StructA;
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_8001F430(s32);
 extern void func_80020744(s32);
 extern void osViSetSpecialFeatures(s32, void *);
@@ -50,8 +50,8 @@ extern s32 D_8038DBB4;
 extern s32 D_8038DBC4;
 
 void func_803839E8(s32 arg0, func_803839E8_StructA **arg1) {
-    func_80005E44(arg0, D_80164F30);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_80164F30);
+    gobjCollectDobjs(arg0);
     D_8038DDC4 = (void *)func_8001F430(0x178);
     (*arg1)->f2C->f28 = (u32)D_8038DDC4 | 0x40000000;
     (*arg1)->f2C->f0 = 0;
@@ -67,12 +67,12 @@ void func_803839E8(s32 arg0, func_803839E8_StructA **arg1) {
     D_8038DBCC = 0;
     D_8038DBD4 = 0;
     func_80383E54(0, D_8038DDC4);
-    func_800058DC((void *)arg0, func_80383AD4);
+    gobjSetMidProc((void *)arg0, func_80383AD4);
 }
 
 
 extern void gobjReplace(s32, void *);
-extern void func_80133AAC(s32);
+extern void gameSetFrameInterval(s32);
 extern void func_80383BCC(void);
 extern void func_80383D08(void);
 extern u8 D_80089474[];
@@ -101,7 +101,7 @@ void func_80383AD4(s32 arg0, s32 arg1) {
     func_80383D08();
     func_80383E54(NULL, D_8038DDC4);
     if (D_8038DBB0 != 0) {
-        func_80133AAC(2);
+        gameSetFrameInterval(2);
         gobjReplace(arg0, D_80164E30);
     }
 }

@@ -9,12 +9,12 @@ struct func_8024C5B4_Struct {
     f32 unk1FC;
 };
 extern struct func_8024C5B4_Struct D_801BBBF0;
-typedef struct func_8024B350_S2 { u8 pad[8]; f32 unk8; } func_8024B350_S2;
-typedef struct func_8024B350_G { u8 pad[0x2C]; func_8024B350_S2 *unk2C; } func_8024B350_G;
-extern func_8024B350_G *D_801BBCD0;
+typedef struct obj100Descend_S2 { u8 pad[8]; f32 unk8; } obj100Descend_S2;
+typedef struct obj100Descend_G { u8 pad[0x2C]; obj100Descend_S2 *unk2C; } obj100Descend_G;
+extern obj100Descend_G *D_801BBCD0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
 
@@ -94,7 +94,7 @@ s32 func_8024B758(func_8024B758_Struct *arg0, s32 arg1) {
             func_8011AAF4(D_802593A0, 0x144, arg0, 0, 1, 0.0f, 100.8f, -113.9f, 749.3f, 0.0f, 100.6f, -113.9f, 735.2f, 0.0f, 35.0f, -1, -1);
             arg0->unk93 = 3;
             arg0->unk94 = 0.0f;
-            func_80020718(0x122);
+            sndPlay(0x122);
         }
         break;
     case 3:

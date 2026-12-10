@@ -23,7 +23,7 @@ struct func_802420C4_Obj {
     s16 unk94;
 };
 
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_80242164();
 
 void func_802420C4(struct func_802420C4_Obj *arg0, struct func_802420C4_Pair *arg1) {
@@ -45,6 +45,6 @@ void func_802420C4(struct func_802420C4_Obj *arg0, struct func_802420C4_Pair *ar
     arg0->unk94 = temp_a2 - 1;
     if (temp_a2 == 0) {
         arg0->unk94 = 0xF;
-        func_800058DC(arg0, func_80242164);
+        gobjSetMidProc(arg0, func_80242164);
     }
 }

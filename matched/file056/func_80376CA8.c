@@ -1,6 +1,6 @@
 #include "common.h"
 extern u16 D_801BBBF8;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern void func_80011198(s32, s32);
 typedef struct func_8037769C_Glob {
@@ -36,7 +36,7 @@ void func_80376CA8(struct func_80376CA8_Struct *arg0, s32 arg1) {
     if (func_8012AE54(arg0, *(s32 *)&sp2C[0], *(s32 *)&sp2C[2], 3.0f) == 0) {
         func_80011198(arg1, (s32)temp_s0);
         func_80011140(arg1, temp_s0, D_80216B90, 5);
-        func_800058DC(arg0, &func_80376DC0);
+        gobjSetMidProc(arg0, &func_80376DC0);
     }
     if (temp_s0->unk1C == 0x0168003E) {
         func_80010550(arg1, temp_s0);

@@ -1,7 +1,7 @@
 #include "common.h"
 #define CAT2(a, b) a##b
 #define CAT(a, b) CAT2(a, b)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 void func_80240C58(s32 arg0, s32 arg1);
 
 
@@ -24,6 +24,6 @@ void func_80240C00(struct func_80240C00_StructC *arg0, struct func_80240C00_Stru
     arg0->unk9C = (s16)(arg0->unk9C + 0x2D) & 0x1FFF;
     (*arg1)->unk30->unk12 = arg0->unk9C;
     if (arg0->unk3C++ >= 0x5A) {
-        func_800058DC(arg0, func_80240C58);
+        gobjSetMidProc(arg0, func_80240C58);
     }
 }

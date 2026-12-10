@@ -1,7 +1,7 @@
 #include "common.h"
 
 #define D_80172570 D_80172570__func_801FEAE0
-#define D_80181A84 D_80181A84__func_801FEAE0
+#define gSpriteDobjDesc gSpriteDobjDesc__func_801FEAE0
 #define func_80146088 func_80146088__func_801FEAE0
 
 
@@ -27,14 +27,14 @@ typedef struct func_801FEAE0_StructDesc {
     func_801FEAE0_Struct *unkC;
 } func_801FEAE0_StructDesc;
 extern func_801FEAE0_StructData *D_80172570;
-extern func_801FEAE0_StructDesc D_80181A84;
+extern func_801FEAE0_StructDesc gSpriteDobjDesc;
 extern s32 func_80146088(void *, func_801FEAE0_StructDesc *, s8 *);
 
 #undef D_80172570
-#undef D_80181A84
+#undef gSpriteDobjDesc
 #undef func_80146088
 #define D_80172570 D_80172570__func_801FEAE0_e9f301c7
-#define D_80181A84 D_80181A84__func_801FEAE0_e9f301c7
+#define gSpriteDobjDesc gSpriteDobjDesc__func_801FEAE0_e9f301c7
 #define func_80146088 func_80146088__func_801FEAE0_e9f301c7
 #define func_801FEAE0_Struct func_801FEAE0_Struct__func_801FEAE0_e9f301c7
 #define func_801FEAE0_StructData func_801FEAE0_StructData__func_801FEAE0_e9f301c7
@@ -65,7 +65,7 @@ typedef struct func_801FEAE0_StructDesc {
     func_801FEAE0_Struct *unkC;
 } func_801FEAE0_StructDesc;
 extern func_801FEAE0_StructData *D_80172570;
-extern func_801FEAE0_StructDesc D_80181A84;
+extern func_801FEAE0_StructDesc gSpriteDobjDesc;
 extern s32 func_80146088(void *, func_801FEAE0_StructDesc *, s8 *);
 
 s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
@@ -117,23 +117,23 @@ s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     sp24.unk2A = 16;
     sp24.unk2E = arg1 * 12;
     sp24.unk2C = 0;
-    D_80181A84.unkC = &sp24;
-    return func_80146088(arg0, &D_80181A84, arg5);
+    gSpriteDobjDesc.unkC = &sp24;
+    return func_80146088(arg0, &gSpriteDobjDesc, arg5);
 }
 #undef D_80172570
-#undef D_80181A84
+#undef gSpriteDobjDesc
 #undef func_80146088
 #undef func_801FEAE0_Struct
 #undef func_801FEAE0_StructData
 #undef func_801FEAE0_StructDesc
 #define D_80172570 D_80172570__func_801FEAE0
-#define D_80181A84 D_80181A84__func_801FEAE0
+#define gSpriteDobjDesc gSpriteDobjDesc__func_801FEAE0
 #define func_80146088 func_80146088__func_801FEAE0
 #undef D_80172570
-#undef D_80181A84
+#undef gSpriteDobjDesc
 #undef func_80146088
 
-#define func_80006214 func_80006214__func_801FEC58
+#define gobjCollectDobjs gobjCollectDobjs__func_801FEC58
 #define func_801FEAE0 func_801FEAE0__func_801FEC58
 
 typedef struct func_801FEC58_Struct {
@@ -142,7 +142,7 @@ typedef struct func_801FEC58_Struct {
     u8 pad91[0xAB - 0x91];
     u8 unkAB;
 } func_801FEC58_Struct;
-extern s8 func_80006214(void *);
+extern s8 gobjCollectDobjs(void *);
 extern s32 func_801FEAE0(void *, u8, s16, s16, s32, s8 *, u8);
 
 void func_801FEC58(arg0, arg1, arg2, arg3, arg4)
@@ -185,14 +185,14 @@ void func_801FEC58(arg0, arg1, arg2, arg3, arg4)
         arg0->unk90++;
     }
     func_801FEAE0(arg0, arg1, arg2, arg3, 0x20, &sp37, arg4);
-    arg0->unkAB = func_80006214(arg0);
+    arg0->unkAB = gobjCollectDobjs(arg0);
     arg0->unk90++;
 }
-#undef func_80006214
+#undef gobjCollectDobjs
 #undef func_801FEAE0
 
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801FEC58();
 #define func_801FEF20 func_801FEF20__decl150
 extern s32 func_801FEF20;
@@ -225,7 +225,7 @@ void func_801FEE94(func_801FEE94_Struct *arg0, s32 arg1) {
         }
         func_801FEC58(arg0, arg0->unk94, arg0->unkA4, arg0->unkA6, arg0->unk97);
         arg0->unkB0 = -0x14;
-        func_800058DC(arg0, &func_801FEF20);
+        gobjSetMidProc(arg0, &func_801FEF20);
     }
 }
 #undef func_801FEF20
@@ -249,7 +249,7 @@ const u8 D_80219230[0x110] =
 
 #define D_80219340 D_80219340__func_801FEF20
 #define D_80219348 D_80219348__func_801FEF20
-#define func_80005700 func_80005700__func_801FEF20
+#define gobjDestroy gobjDestroy__func_801FEF20
 
 
 typedef struct func_801FEF20_StructC {
@@ -279,7 +279,7 @@ typedef struct func_801FEF20_Struct {
     u8 padA8[0xB0 - 0xA8];
     s16 unkB0;
 } func_801FEF20_Struct;
-extern void func_80005700();
+extern void gobjDestroy();
 extern f64 D_80219340;
 extern f64 D_80219348;
 
@@ -317,12 +317,12 @@ void func_801FEF20(func_801FEF20_Struct *arg0, func_801FEF20_StructB **arg1) {
             arg1[i]->unk30->unk34 = f;
         }
     } else {
-        func_80005700();
+        gobjDestroy();
     }
 }
 #undef D_80219340
 #undef D_80219348
-#undef func_80005700
+#undef gobjDestroy
 
 /* Readonly constants retained after the last ASM donor became C. */
 static const f64 D_80219340__rodata[] = {1.2};

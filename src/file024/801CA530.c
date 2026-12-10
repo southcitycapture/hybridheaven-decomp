@@ -12,10 +12,10 @@ typedef struct func_801CA530_Struct {
     u16 unk9A;
 } func_801CA530_Struct;
 
-extern func_801CA530_Struct D_8017DC40;
+extern func_801CA530_Struct gPlayerParams;
 
 s32 func_801CA530(void) {
-    func_801CA530_Struct *p = &D_8017DC40;
+    func_801CA530_Struct *p = &gPlayerParams;
     return (p->unk9A + p->unk8E + p->unk90 + p->unk92 + p->unk94 + p->unk96 + p->unk98) & 0xFFFF;
 }
 
@@ -44,7 +44,7 @@ typedef struct func_801CA5AC_Struct {
 } func_801CA5AC_Struct;
 
 extern func_801CA5AC_Struct D_80183CE0[];
-extern s32 D_80184140[];
+extern s32 gTechNames[];
 
 s32 func_801CA5AC(void) {
     u8 best;
@@ -60,7 +60,7 @@ s32 func_801CA5AC(void) {
             best = value;
         }
     }
-    return D_80184140[selected];
+    return gTechNames[selected];
 }
 
 

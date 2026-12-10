@@ -2,7 +2,7 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC();
+extern void gobjSetMidProc();
 typedef struct func_8035F544_Copy { s32 unk0; s32 unk4; s32 unk8; } func_8035F544_Copy;
 extern s32 func_80011140(s32, s32, func_8035F544_Copy, s32);
 extern void *func_80225664(void *, s32, s32);
@@ -34,7 +34,7 @@ void func_80362234(func_80362234_StructArg *arg0, s32 arg1) {
     }
     func_80225664((void *)&sp24, arg0, 0x01900157);
     if (func_80011140(arg1, sp34, sp24, 10) != 0) {
-        func_800058DC(arg0, func_8036265C);
+        gobjSetMidProc(arg0, func_8036265C);
     }
     state->unk392 = 0;
 }

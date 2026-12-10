@@ -5,7 +5,7 @@ f32 func_8002FC20(f32, f32);                        /* extern */
 extern f64 D_8018B2B8;
 
 
-void func_80121140(f32 arg0, f32 *arg1) {
+void camEaseCurve(f32 arg0, f32 *arg1) {
     f32 var_fv1;
     f64 temp_fv0;
 
@@ -18,34 +18,34 @@ void func_80121140(f32 arg0, f32 *arg1) {
     *arg1 = var_fv1;
 }
 
-#define B_80164E14 B_80164E14__func_80121220
-#define B_80164E18 B_80164E18__func_80121220
-#define B_80164E1C B_80164E1C__func_80121220
-#define B_80164E20 B_80164E20__func_80121220
-#define D_801636FC D_801636FC__func_80121220
-#define D_80164E10 D_80164E10__func_80121220
-#define D_80164E20 D_80164E20__func_80121220
-#define D_801BBBF0 D_801BBBF0__func_80121220
-#define func_8001EAD0 func_8001EAD0__func_80121220
-#define func_8001EB64 func_8001EB64__func_80121220
-#define func_8001EF38 func_8001EF38__func_80121220
-#define func_8002FC20 func_8002FC20__func_80121220
-#define func_8010843C func_8010843C__func_80121220
-#define func_80108508 func_80108508__func_80121220
-#define func_801085D4 func_801085D4__func_80121220
-#define func_80119F9C func_80119F9C__func_80121220
-#define func_80121140 func_80121140__func_80121220
-#define func_80164E20 func_80164E20__func_80121220
+#define B_80164E14 B_80164E14__camAvoidWallsRotate
+#define B_80164E18 B_80164E18__camAvoidWallsRotate
+#define B_80164E1C B_80164E1C__camAvoidWallsRotate
+#define B_80164E20 B_80164E20__camAvoidWallsRotate
+#define D_801636FC D_801636FC__camAvoidWallsRotate
+#define D_80164E10 D_80164E10__camAvoidWallsRotate
+#define D_80164E20 D_80164E20__camAvoidWallsRotate
+#define D_801BBBF0 D_801BBBF0__camAvoidWallsRotate
+#define func_8001EAD0 func_8001EAD0__camAvoidWallsRotate
+#define func_8001EB64 func_8001EB64__camAvoidWallsRotate
+#define func_8001EF38 func_8001EF38__camAvoidWallsRotate
+#define func_8002FC20 func_8002FC20__camAvoidWallsRotate
+#define func_8010843C func_8010843C__camAvoidWallsRotate
+#define colLineTestCamAvoid colLineTestCamAvoid__camAvoidWallsRotate
+#define colLineAnyHit colLineAnyHit__camAvoidWallsRotate
+#define camGetViewAngles camGetViewAngles__camAvoidWallsRotate
+#define camEaseCurve camEaseCurve__camAvoidWallsRotate
+#define func_80164E20 func_80164E20__camAvoidWallsRotate
 /* context.h gives func_8002FC20 two f32 parameters; the function takes one (the target never sets $f14) */
-void func_80121140(f32 arg0, f32 *arg1);
+void camEaseCurve(f32 arg0, f32 *arg1);
 extern f32 func_8002FC20(f32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80108508(f32, f32, f32, f32, f32, f32);
-extern s32 func_801085D4(s32, f32, f32, f32, f32, f32, f32);
-extern void func_80119F9C(s16 *, s16 *);
+extern s32 colLineTestCamAvoid(f32, f32, f32, f32, f32, f32);
+extern s32 colLineAnyHit(s32, f32, f32, f32, f32, f32, f32);
+extern void camGetViewAngles(s16 *, s16 *);
 extern s32 D_801636FC;
 extern u8 D_80164E10;
 /* One s16 counter (total yaw turned), at 0x80164E20. The target reloads its address for every access and keeps
@@ -57,33 +57,33 @@ extern s16 B_80164E1C[];
 extern s16 B_80164E18[];
 extern s16 B_80164E14[];
 
-typedef struct func_80121220_StructPos {
+typedef struct camAvoidWallsRotate_StructPos {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     u8 pad10[0x30 - 0x10];
     f32 unk30, unk34, unk38, unk3C, unk40, unk44;
-} func_80121220_StructPos;
-typedef struct func_80121220_StructObj {
+} camAvoidWallsRotate_StructPos;
+typedef struct camAvoidWallsRotate_StructObj {
     u8 pad[0x2C];
-    func_80121220_StructPos *unk2C;
-} func_80121220_StructObj;
-typedef struct func_80121220_StructAnim {
+    camAvoidWallsRotate_StructPos *unk2C;
+} camAvoidWallsRotate_StructObj;
+typedef struct camAvoidWallsRotate_StructAnim {
     u8 pad[0x1C];
     s32 unk1C;
-} func_80121220_StructAnim;
-typedef struct func_80121220_StructDC {
+} camAvoidWallsRotate_StructAnim;
+typedef struct camAvoidWallsRotate_StructDC {
     u8 pad[0x5C];
-    func_80121220_StructAnim *unk5C;
-} func_80121220_StructDC;
-typedef struct func_80121220_StructGlobal {
+    camAvoidWallsRotate_StructAnim *unk5C;
+} camAvoidWallsRotate_StructDC;
+typedef struct camAvoidWallsRotate_StructGlobal {
     u8 pad0[0x7E];
     u16 unk7E;
     u16 unk80;
     u8 pad82[0xDC - 0x82];
-    func_80121220_StructDC *unkDC;
-    func_80121220_StructObj *unkE0;
+    camAvoidWallsRotate_StructDC *unkDC;
+    camAvoidWallsRotate_StructObj *unkE0;
     u8 padE4[4];
-    func_80121220_StructObj *unkE8;
+    camAvoidWallsRotate_StructObj *unkE8;
     u8 padEC[0x2AC - 0xEC];
     u8 unk2AC;
     u8 pad2AD[0x320 - 0x2AD];
@@ -92,8 +92,8 @@ typedef struct func_80121220_StructGlobal {
     f32 unk35C, unk360, unk364;
     u8 pad368[0x380 - 0x368];
     f32 unk380, unk384, unk388;
-} func_80121220_StructGlobal;
-extern func_80121220_StructGlobal D_801BBBF0;
+} camAvoidWallsRotate_StructGlobal;
+extern camAvoidWallsRotate_StructGlobal D_801BBBF0;
 
 #define G D_801BBBF0
 #define E0 (D_801BBBF0.unkE0->unk2C)
@@ -109,7 +109,7 @@ extern func_80121220_StructGlobal D_801BBBF0;
 #define COS func_8001EB64
 #define SIN func_8001EAD0
 
-void func_80121220(f32 arg0, f32 arg1) {
+void camAvoidWallsRotate(f32 arg0, f32 arg1) {
     f32 dx;
     f32 dy;
     f32 dz;
@@ -217,7 +217,7 @@ void func_80121220(f32 arg0, f32 arg1) {
     if (D_801636FC != 0) {
         DPRINT((D_80164E10));
     }
-    func_80119F9C(&spC6, &spC4);
+    camGetViewAngles(&spC6, &spC4);
     dx = E0->unk4 - E8->unk30;
     dy = (E0->unk8 + 15.0) - E8->unk34;
     dz = E0->unkC - E8->unk38;
@@ -256,23 +256,23 @@ void func_80121220(f32 arg0, f32 arg1) {
     sp224 = (4.5f * COS(s0)) * COS(s4) + E8->unk30;
     sp220 = SIN(s0) * 4.5f + E8->unk34;
     p4z = (4.5f * COS(s0)) * SIN(s4) + E8->unk38;
-    func_801085D4(0x11, E8->unk30, E8->unk34, E8->unk38, E0->unk4, E0->unk8 + 15.0, E0->unkC);
+    colLineAnyHit(0x11, E8->unk30, E8->unk34, E8->unk38, E0->unk4, E0->unk8 + 15.0, E0->unkC);
     sp140 = 0;
-    sp14C = func_801085D4(0x11, sp23C, sp238, p2z, sp1E8, sp1E4, sp1E0);
+    sp14C = colLineAnyHit(0x11, sp23C, sp238, p2z, sp1E8, sp1E4, sp1E0);
     if (sp14C != 0) {
-        sp140 = func_801085D4(1, E8->unk30, E8->unk34, E8->unk38, sp23C, sp238, p2z);
-        func_801085D4(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1E8, sp1E4, sp1E0);
+        sp140 = colLineAnyHit(1, E8->unk30, E8->unk34, E8->unk38, sp23C, sp238, p2z);
+        colLineAnyHit(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1E8, sp1E4, sp1E0);
     }
     sp12C = 0;
-    sp138 = func_801085D4(0x11, sp224, sp220, p4z, sp1D0, sp1CC, sp1C8);
+    sp138 = colLineAnyHit(0x11, sp224, sp220, p4z, sp1D0, sp1CC, sp1C8);
     if (sp138 != 0) {
-        sp12C = func_801085D4(1, E8->unk30, E8->unk34, E8->unk38, sp224, sp220, p4z);
-        func_801085D4(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1D0, sp1CC, sp1C8);
+        sp12C = colLineAnyHit(1, E8->unk30, E8->unk34, E8->unk38, sp224, sp220, p4z);
+        colLineAnyHit(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1D0, sp1CC, sp1C8);
     }
     if (D_801636FC != 0) {
         DPRINT((sp140, sp14C, sp138, sp12C, dist0));
     }
-    if ((sp138 != 0) && (((func_80121220_StructAnim *) s3)->unk1C == 0x01680053)) {
+    if ((sp138 != 0) && (((camAvoidWallsRotate_StructAnim *) s3)->unk1C == 0x01680053)) {
         G.unk35C = G.unk360 = G.unk364 = 0.0f;
         func_8010843C(sp224, sp220, p4z, sp1D0, sp1CC, sp1C8);
         vecCPx = G.unk35C;
@@ -331,7 +331,7 @@ void func_80121220(f32 arg0, f32 arg1) {
                 sp23C = (4.5f * COS(s0)) * COS(s4) + x;
                 sp238 = SIN(s0) * 4.5f + sp184;
                 p2z = (4.5f * COS(s0)) * SIN(s4) + z;
-                s3 = func_801085D4(0x11, sp23C, sp238, p2z, sp1E8, sp1E4, sp1E0);
+                s3 = colLineAnyHit(0x11, sp23C, sp238, p2z, sp1E8, sp1E4, sp1E0);
             } else if ((sp138 != 0) && (sp12C == 0) && (sp14C == 0)) {
                 if (D_801636FC != 0) {
                     DPRINT((s1));
@@ -342,7 +342,7 @@ void func_80121220(f32 arg0, f32 arg1) {
                 sp1C8 = (3.0f * COS(s0)) * SIN(s4) + E0->unkC;
                 sp224 = (4.5f * COS(s0)) * COS(s4) + x;
                 sp220 = SIN(s0) * 4.5f + sp184;
-                s3 = func_801085D4(0x11, sp224, sp220, (4.5f * COS(s0)) * SIN(s4) + z, sp1D0, sp1CC, sp1C8);
+                s3 = colLineAnyHit(0x11, sp224, sp220, (4.5f * COS(s0)) * SIN(s4) + z, sp1D0, sp1CC, sp1C8);
             }
             cnt++;
             G.unk2AC = 2;
@@ -401,42 +401,42 @@ void func_80121220(f32 arg0, f32 arg1) {
     sp1F4 = COS(b) * 4.5f + E8->unk30;
     sp1F0 = E8->unk34;
     sp1EC = SIN(b) * 4.5f + E8->unk38;
-    sp158 = func_801085D4(0x11, E8->unk30, E8->unk34, E8->unk38, E0->unk4, E0->unk8 + 15.0, E0->unkC);
+    sp158 = colLineAnyHit(0x11, E8->unk30, E8->unk34, E8->unk38, E0->unk4, E0->unk8 + 15.0, E0->unkC);
     sp120 = 0;
     spF0 = func_8002FC20(SQ(sp1B8 - sp20C) + SQ(sp1B4 - sp208) + SQ(sp1B0 - p3z));
-    r1 = func_80108508(sp20C, sp208, p3z, sp1B8, sp1B4, sp1B0);
+    r1 = colLineTestCamAvoid(sp20C, sp208, p3z, sp1B8, sp1B4, sp1B0);
     if (r1 != 0) {
         spE8 = func_8002FC20(SQ(G.unk380 - sp20C) + SQ(G.unk384 - sp208) + SQ(G.unk388 - p3z));
     } else {
         spE8 = spF0;
     }
-    r2 = func_80108508(sp1B8, sp1B4, sp1B0, sp20C, sp208, p3z);
+    r2 = colLineTestCamAvoid(sp1B8, sp1B4, sp1B0, sp20C, sp208, p3z);
     if (r2 != 0) {
         spE0 = func_8002FC20(SQ(G.unk380 - sp20C) + SQ(G.unk384 - sp208) + SQ(G.unk388 - p3z));
     } else {
         spE0 = spF0;
     }
     if ((r1 | r2) != 0) {
-        func_801085D4(1, E8->unk30, E8->unk34, E8->unk38, sp20C, sp208, p3z);
-        sp120 = func_801085D4(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1B8, sp1B4, sp1B0);
+        colLineAnyHit(1, E8->unk30, E8->unk34, E8->unk38, sp20C, sp208, p3z);
+        sp120 = colLineAnyHit(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1B8, sp1B4, sp1B0);
     }
     s1_5 = 0;
     spEC = func_8002FC20(SQ(sp1A0 - sp1F4) + SQ(sp19C - sp1F0) + SQ(sp198 - sp1EC));
-    r3 = func_80108508(sp1F4, sp1F0, sp1EC, sp1A0, sp19C, sp198);
+    r3 = colLineTestCamAvoid(sp1F4, sp1F0, sp1EC, sp1A0, sp19C, sp198);
     if (r3 != 0) {
         spE4 = func_8002FC20(SQ(G.unk380 - sp1F4) + SQ(G.unk384 - sp1F0) + SQ(G.unk388 - sp1EC));
     } else {
         spE4 = spEC;
     }
-    r4 = func_80108508(sp1A0, sp19C, sp198, sp1F4, sp1F0, sp1EC);
+    r4 = colLineTestCamAvoid(sp1A0, sp19C, sp198, sp1F4, sp1F0, sp1EC);
     if (r4 != 0) {
         spDC = func_8002FC20(SQ(G.unk380 - sp1F4) + SQ(G.unk384 - sp1F0) + SQ(G.unk388 - sp1EC));
     } else {
         spDC = spEC;
     }
     if ((r3 | r4) != 0) {
-        func_801085D4(1, E8->unk30, E8->unk34, E8->unk38, sp1F4, sp1F0, sp1EC);
-        s1_5 = func_801085D4(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1A0, sp19C, sp198);
+        colLineAnyHit(1, E8->unk30, E8->unk34, E8->unk38, sp1F4, sp1F0, sp1EC);
+        s1_5 = colLineAnyHit(1, E0->unk4, E0->unk8 + 15.0, E0->unkC, sp1A0, sp19C, sp198);
     }
     if (D_801636FC != 0) {
         DPRINT((sp120, sp158, s1_5, hDist0));
@@ -462,25 +462,25 @@ void func_80121220(f32 arg0, f32 arg1) {
         z = E8->unk38;
     }
     if ((r1 | r2) != 0) {
-        func_80121140(spE8 / spF0, &spD4);
+        camEaseCurve(spE8 / spF0, &spD4);
         rateL1 = spD4;
         DPRINT((spE8, spF0, rateL1));
-        func_80121140(spE0 / spF0, &spD4);
+        camEaseCurve(spE0 / spF0, &spD4);
         rateL2 = spD4;
         DPRINT((spE0, spF0, rateL2));
-        func_80121140((spE8 + spE0) * 0.5 / spF0, &spD4);
+        camEaseCurve((spE8 + spE0) * 0.5 / spF0, &spD4);
         if (D_801636FC != 0) {
             rate12 = (spE8 + spE0) * 0.5 / spF0;
             DPRINT((rate12, spD4));
         }
     } else if ((r3 | r4) != 0) {
-        func_80121140(spE4 / spEC, &spD4);
+        camEaseCurve(spE4 / spEC, &spD4);
         rateR1 = spD4;
         DPRINT((spE4, spEC, rateR1));
-        func_80121140(spDC / spEC, &spD4);
+        camEaseCurve(spDC / spEC, &spD4);
         rateR2 = spD4;
         DPRINT((spDC, spEC, rateR2));
-        func_80121140((spE4 + spDC) * 0.5 / spEC, &spD4);
+        camEaseCurve((spE4 + spDC) * 0.5 / spEC, &spD4);
         if (D_801636FC != 0) {
             rate12 = (spE4 + spDC) * 0.5 / spEC;
             DPRINT((rate12, spD4));
@@ -495,7 +495,7 @@ void func_80121220(f32 arg0, f32 arg1) {
         x = E0->unk4 - COS(s4) * sp250;
         sp184 = E8->unk34 + (((E0->unk8 + 25.0 + G.unk320) - E8->unk34) * 0.125);
         z = E0->unkC - SIN(s4) * sp250;
-        s3 = func_801085D4(0x11, x, sp184, z, E0->unk4, E0->unk8 + 15.0, E0->unkC);
+        s3 = colLineAnyHit(0x11, x, sp184, z, E0->unk4, E0->unk8 + 15.0, E0->unkC);
     } else if (ABS(arg1) < arg0) {
         spBE = 16.0f * spD4 * arg0 + 1.0f;
     } else {
@@ -538,7 +538,7 @@ void func_80121220(f32 arg0, f32 arg1) {
             sp184 = E8->unk34 + (((E0->unk8 + 25.0 + G.unk320) - E8->unk34) * 0.125);
             z = E0->unkC - SIN(s4) * sp250;
             if ((spBB != 0) || (((sp120 | s1_5) != 0) && (sp158 != 0))) {
-                s3 = func_801085D4(0x11, x, sp184, z, E0->unk4, E0->unk8 + 15.0, E0->unkC);
+                s3 = colLineAnyHit(0x11, x, sp184, z, E0->unk4, E0->unk8 + 15.0, E0->unkC);
                 if (D_801636FC != 0) {
                     DPRINT(((sp16C > 0.0) ? 'R' : 'L'));
                 }
@@ -552,7 +552,7 @@ void func_80121220(f32 arg0, f32 arg1) {
                 sp1B8 = COS(a) * 3.0f + E0->unk4;
                 sp1B4 = E0->unk8 + 15.0;
                 sp1B0 = SIN(a) * 3.0f + E0->unkC;
-                s3 = func_801085D4(1, sp20C, sp184, p3z, sp1B8, sp1B4, sp1B0);
+                s3 = colLineAnyHit(1, sp20C, sp184, p3z, sp1B8, sp1B4, sp1B0);
             } else if (((r3 | r4) != 0) && (s1_5 == 0)) {
                 if (D_801636FC != 0) {
                     DPRINT((s1));
@@ -563,7 +563,7 @@ void func_80121220(f32 arg0, f32 arg1) {
                 sp1A0 = COS(b) * 3.0f + E0->unk4;
                 sp19C = E0->unk8 + 15.0;
                 sp198 = SIN(b) * 3.0f + E0->unkC;
-                s3 = func_801085D4(1, sp1F4, sp184, sp1EC, sp1A0, sp19C, sp198);
+                s3 = colLineAnyHit(1, sp1F4, sp184, sp1EC, sp1A0, sp19C, sp198);
             }
             cnt++;
             G.unk2AC = 2;
@@ -612,10 +612,10 @@ void func_80121220(f32 arg0, f32 arg1) {
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_8010843C
-#undef func_80108508
-#undef func_801085D4
-#undef func_80119F9C
-#undef func_80121140
+#undef colLineTestCamAvoid
+#undef colLineAnyHit
+#undef camGetViewAngles
+#undef camEaseCurve
 #undef func_80164E20
 
 

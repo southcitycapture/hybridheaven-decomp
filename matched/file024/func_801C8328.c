@@ -38,8 +38,8 @@ extern u8 D_801CCC40[];
 extern u8 D_801CCCA8[];
 extern u16 D_801CFDAC[];
 extern s32 func_801C5AD4(u8);
-extern void func_8014753C(void *, s32);
-extern void func_80147370(void *, s32, s32, s32, s32);
+extern void gobjOverrideDobjDls(void *, s32);
+extern void gobjSetDobjsRGBA(void *, s32, s32, s32, s32);
 extern u8 func_801C8568[];
 
 void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
@@ -49,7 +49,7 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
     func_801C8328_Struct *r;
 
     sp2C = arg0->unk5C;
-    r = func_80005670((s32)arg0, D_801CD13C);
+    r = gobjCreateChild((s32)arg0, D_801CD13C);
     if (r != NULL) {
         r->unk90 = arg0->unk90;
     }
@@ -60,11 +60,11 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
         arg0->unk24->unk2C->unk12 = 0;
     }
     if (func_801C5AD4(arg0->unk90) != 0) {
-        func_8014753C(arg0, (s32)D_801CCC40 | 0x40000000);
-        func_80147370(arg0, 0, 0, 0, 0);
+        gobjOverrideDobjDls(arg0, (s32)D_801CCC40 | 0x40000000);
+        gobjSetDobjsRGBA(arg0, 0, 0, 0, 0);
     } else {
-        func_8014753C(arg0, (s32)D_801CCCA8 | 0x40000000);
-        func_80147370(arg0, 0, 0, 0, 0xFF);
+        gobjOverrideDobjDls(arg0, (s32)D_801CCCA8 | 0x40000000);
+        gobjSetDobjsRGBA(arg0, 0, 0, 0, 0xFF);
     }
     arg0->unk98 = 0;
     arg0->unk3C = 0;
@@ -83,7 +83,7 @@ void func_801C8328(func_801C8328_Struct *arg0, s32 arg1) {
     D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk38 = 25.0f + v;
     D_801BBBF0.unk28C[arg0->unk90]->unk2C->unk28 = (51.0f - 50.0f) * v + 50.0f;
     {
-        extern void func_800058DC();
-        func_800058DC(arg0, func_801C8568);
+        extern void gobjSetMidProc();
+        gobjSetMidProc(arg0, func_801C8568);
     }
 }

@@ -6,14 +6,14 @@ extern void func_8021F184(void *, s32, s16, f32);
 extern void func_802237B0(s32, s32);
 
 void func_8021EB88(s32 arg0, s32 arg1) {
-    func_8021E59C_Struct68 *t = ((func_8021E59C_Actor *)arg0)->unk68;
-    struct func_8021F9C8_Struct *sp38;
+    battleFighterControl_Struct68 *t = ((battleFighterControl_Actor *)arg0)->unk68;
+    struct battleFighterQuickStep_Struct *sp38;
     f32 a;
     f32 b;
     s32 pad;
     s16 sp2A;
 
-    if (arg0 == ((func_8021E59C_Dev *)&D_801BBBF0)->unkDC) {
+    if (arg0 == ((battleFighterControl_Dev *)&D_801BBBF0)->unkDC) {
         sp38 = &D_801BC03C;
     } else {
         sp38 = &D_801BC3D8;

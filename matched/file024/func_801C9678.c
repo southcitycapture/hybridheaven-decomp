@@ -22,7 +22,7 @@ typedef struct func_801C9678_StructPair {
 
 extern func_801C9678_StructPair D_801CD0A0[];
 extern f64 D_801CF3E0;
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 
 void func_801C9678(func_801C9678_Struct *arg0, s32 arg1)
 {
@@ -46,6 +46,6 @@ void func_801C9678(func_801C9678_Struct *arg0, s32 arg1)
     arg0->unk9C = arg0->unk9C - 0.01;
     if (arg0->unk9C < 0.0f) {
         *((&D_801CFD70) + arg0->unk90) = 0;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

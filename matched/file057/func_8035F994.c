@@ -3,8 +3,8 @@ extern u8 D_8008DA88[];
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC();
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc();
+extern s32 gobjCollectDobjs(void *);
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
 extern void func_8013A28C(s32, func_80360EF8_Struct);
 extern void func_802237B0();
@@ -139,7 +139,7 @@ void func_8035F994(func_8035F994_StructObj *arg0, s32 arg1)
     state->unk328 = 4;
     func_802237B0(arg0, 1);
     state->unk44 += 10;
-    func_800058DC(arg0, func_8035FCF8);
+    gobjSetMidProc(arg0, func_8035FCF8);
     sub = other->unk5C;
     sub->anim.unk0 = table2[direction];
     sub->anim.unk6 = 0;
@@ -149,11 +149,11 @@ void func_8035F994(func_8035F994_StructObj *arg0, s32 arg1)
         anim->unk6 ^= 0x10;
     }
     anim->unk8 = 1.0f;
-    func_80006214(other);
+    gobjCollectDobjs(other);
     func_8013A28C((s32)D_8008DA88, *(func_80360EF8_Struct *)anim);
     otherState->flags32 = 0;
     otherState->flag38b = 1;
     otherState->flag38d = 2;
     func_802237B0(other, 1);
-    func_800058DC(other, func_8035FCF8);
+    gobjSetMidProc(other, func_8035FCF8);
 }

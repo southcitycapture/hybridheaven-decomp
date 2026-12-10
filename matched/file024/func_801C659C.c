@@ -21,17 +21,17 @@ extern void (*D_801CCB04)(void *, s32, u8);
 extern void *D_801CFD78[];
 extern u8 D_801CFDB0[];
 extern s32 D_801CFDB8[];
-extern void *func_80005670(s32, void *);
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void *gobjCreateChild(s32, void *);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
 } func_801C659C_Ret;
 extern func_801C659C_Ret *func_8012C4D0(s32, func_801C659C_Arg20, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_80147250(void *, s32, s32, s32, s32);
+extern void dobjSetRGBA(void *, s32, s32, s32, s32);
 typedef struct func_801C659C_Obj30 {
     u8 pad0[4];
     f32 unk4;
@@ -92,10 +92,10 @@ typedef struct func_801C659C_Glob {
 } func_801C659C_Glob;
 extern s32 mainIsHiRes(s32);
 extern void func_800208C4(s32);
-extern s32 func_80116E80(u16);
-extern void func_80145348(s32, s32, s32);
-extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
-extern u8 func_80152890(u8);
+extern s32 camera_create(u16);
+extern void gobjSetLastDobjColors(s32, s32, s32);
+extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
+extern u8 battleModeCountCreatures(u8);
 extern func_801C659C_Struct16 D_80164F30;
 extern u8 D_801CCBB0[];
 extern u8 D_801CCBF8[];
@@ -120,23 +120,23 @@ void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
     sp6C = D_80164F40;
     func_800208C4(0x5C);
     for (i = 0; i < 2; i++) {
-        D_801CFDB0[i] = func_80152890(i);
+        D_801CFDB0[i] = battleModeCountCreatures(i);
         D_801CFDA8[i] = 0;
         D_801CFDB8[i] = 0;
     }
-    func_80116E80(0x10);
-    func_80116E80(0x2000);
-    func_80116E80(0x4000);
-    func_80116E80(0x200);
+    camera_create(0x10);
+    camera_create(0x2000);
+    camera_create(0x4000);
+    camera_create(0x200);
     sp6C.unk4 = -3;
     sp6C.unk8 = 0x2000;
-    func_80005E44(arg0, &sp6C);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp6C);
+    gobjCollectDobjs(arg0);
     arg1[0]->unk30->unk30 = (s32)D_801CCBB0;
     sp6C.unk4 = -3;
     sp6C.unk8 = 0x4000;
-    func_80005E44(arg0, &sp6C);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp6C);
+    gobjCollectDobjs(arg0);
     arg1[1]->unk30->unk30 = (s32)D_801CCBF8;
     for (i = 0; i < 2; i++) {
         v = i * 2 - 1;
@@ -163,7 +163,7 @@ void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
         }
     }
     for (i = 0; i < 2; i++) {
-        D_801CFD78[i] = func_80005670(arg0, D_801CD100);
+        D_801CFD78[i] = gobjCreateChild(arg0, D_801CD100);
         if (D_801CFD78[i] != NULL) {
             ((func_801C659C_Ret *)D_801CFD78[i])->unk90 = i;
         }
@@ -177,16 +177,16 @@ void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
     for (i = 0; i < 4; i++) {
         (&D_801CFD70)[i] = 0;
     }
-    func_80005670(arg0, D_801CD150);
-    func_80146208(arg0, &sp6A, 0x66, 0x90, 0x19, 0x20, 0x20, 0, 0, 0xFF, 0x229, 0xC);
-    func_80145348(arg0, 1, 0x1B);
-    func_80146208(arg0, &sp6A, 0x66, 0x7A, 0x28, 0x10, 0x10, 0, 0, 0xFF, 0x229, 0xA);
-    func_80145348(arg0, 1, 3);
-    func_80146208(arg0, &sp6A, 0x66, 0xB6, 0x28, 0x10, 0x10, 0, 0, 0xFF, 0x229, 0xB);
-    func_80145348(arg0, 1, 0xD);
+    gobjCreateChild(arg0, D_801CD150);
+    dobjCreateSprite(arg0, &sp6A, 0x66, 0x90, 0x19, 0x20, 0x20, 0, 0, 0xFF, 0x229, 0xC);
+    gobjSetLastDobjColors(arg0, 1, 0x1B);
+    dobjCreateSprite(arg0, &sp6A, 0x66, 0x7A, 0x28, 0x10, 0x10, 0, 0, 0xFF, 0x229, 0xA);
+    gobjSetLastDobjColors(arg0, 1, 3);
+    dobjCreateSprite(arg0, &sp6A, 0x66, 0xB6, 0x28, 0x10, 0x10, 0, 0, 0xFF, 0x229, 0xB);
+    gobjSetLastDobjColors(arg0, 1, 0xD);
     sp6C.unk8 = 0x10;
-    func_80005E44(arg0, &sp6C);
-    n = func_80006214(arg0) - 1;
+    dobjCreate(arg0, &sp6C);
+    n = gobjCollectDobjs(arg0) - 1;
     idx = n;
     func_8012C89C(arg0, idx, 0x229, 2);
     arg1[idx]->unk30->unk24 = 0x101;
@@ -198,6 +198,6 @@ void func_801C659C(s32 arg0, func_801C659C_Obj **arg1) {
     arg1[idx]->unk30->unk18 = 3.0f;
     arg1[idx]->unk30->unk1C = 3.0f;
     arg1[idx]->unk30->unk20 = 3.0f;
-    func_80147250(arg1[idx], 0, 0, 0, 0);
-    func_800058DC(arg0, obj170Main);
+    dobjSetRGBA(arg1[idx], 0, 0, 0, 0);
+    gobjSetMidProc(arg0, obj170Main);
 }

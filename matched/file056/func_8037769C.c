@@ -36,6 +36,6 @@ void func_8037769C(struct func_8037769C_Struct *arg0, s32 arg1)
     temp_v0->unk6 = 0;
     temp_v0->unk8 = 1.0f;
     func_8013A28C(arg1, *temp_v0);
-    func_800058DC(arg0, (void *) new_var);
+    gobjSetMidProc(arg0, (void *) new_var);
   }
 }

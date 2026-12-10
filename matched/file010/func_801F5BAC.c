@@ -15,7 +15,7 @@ struct func_801F5BAC_In {
 };
 struct func_801F5BAC_Struct { u8 pad0[0xC]; struct func_801F5BAC_In *unkC; u8 pad1[0x3C - 0x10]; u16 unk3C; };
 
-extern void func_80147370(void *, s32, s32, s32, s32);
+extern void gobjSetDobjsRGBA(void *, s32, s32, s32, s32);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);
 extern f64 D_80218CB0;
@@ -30,7 +30,7 @@ void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     u16 k = 20;
 
     t = (u16)(u32)((f32)(arg0->unk3C * 0xA0) / (f32)k);
-    func_80147370(arg0->unkC, (u8)(u32)(t * (0.8)), (u8)(u32)(t * 0.5), (u8)(u32)(t * (0.2)), 0xFF);
+    gobjSetDobjsRGBA(arg0->unkC, (u8)(u32)(t * (0.8)), (u8)(u32)(t * 0.5), (u8)(u32)(t * (0.2)), 0xFF);
     func_8012A94C(arg0->unkC, 0x100);
     n = arg0->unkC->unk24->unk2C;
     x = n->unk4; y = n->unk8; z = n->unkC;
@@ -38,6 +38,6 @@ void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     func_801FCAE0(x, y, z, 0x1D8);
     arg0->unk3C = arg0->unk3C - 1;
     if (arg0->unk3C == 0) {
-        func_800058DC(arg0, (s32)func_801F5EFC);
+        gobjSetMidProc(arg0, (s32)func_801F5EFC);
     }
 }

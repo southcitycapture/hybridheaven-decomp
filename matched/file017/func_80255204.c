@@ -24,6 +24,6 @@ void func_80255204(s16 *arg0) {
         sp18.unk8 = 4.0f;
         func_801C2F0C(5, &sp18);
         arg0[0x92 / 2] = 0;
-        func_800058DC(arg0, func_80255278);
+        gobjSetMidProc(arg0, func_80255278);
     }
 }

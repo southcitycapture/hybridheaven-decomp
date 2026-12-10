@@ -2,7 +2,7 @@
 extern u8 *D_8008DA88;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 struct func_8037AED8_Obj {
     u8 pad[0xA4];
     s16 unkA4;
@@ -92,6 +92,6 @@ void func_8037B23C(struct func_8037AED8_Obj *arg0, s32 arg1)
   if (n == 0x1E)
   {
     arg0->unkB0 = 0x14;
-    func_800058DC(arg0, func_8037B530);
+    gobjSetMidProc(arg0, func_8037B530);
   }
 }

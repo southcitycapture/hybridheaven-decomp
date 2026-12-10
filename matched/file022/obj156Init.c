@@ -21,21 +21,21 @@ typedef struct obj156Init_Outer {
 } obj156Init_Outer;
 
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
-extern void func_800062F8(void *, s32);
+extern s32 gobjCollectDobjs(void *);
+extern void dobjSetPriority(void *, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void obj156Main();
 extern u8 D_80164F40[];
 extern u8 D_8017AF38[];
 
-extern void func_800058DC(s32 arg0, void *arg1);
+extern void gobjSetMidProc(s32 arg0, void *arg1);
 void obj156Init(s32 arg0, void **arg1) {
     f32 temp_fv0;
     obj156Init_Inner *temp_v0;
 
     func_80005F6C(arg0, D_80164F40);
-    func_80006214(arg0);
-    func_800062F8(*arg1, 0x80000C00);
+    gobjCollectDobjs(arg0);
+    dobjSetPriority(*arg1, 0x80000C00);
     ((obj156Init_Outer *) *arg1)->unk30->unk30 = D_8017AF38;
     ((obj156Init_Outer *) *arg1)->unk30->unk24 = 0x400;
     ((obj156Init_Outer *) *arg1)->unk30->unk4C = ((u8 *) &D_801BBBF0)[0xF32];
@@ -48,5 +48,5 @@ void obj156Init(s32 arg0, void **arg1) {
     temp_fv0 = temp_v0->unk20;
     temp_v0->unk1C = temp_fv0;
     ((obj156Init_Outer *) *arg1)->unk30->unk18 = temp_fv0;
-    func_800058DC((void *) arg0, obj156Main);
+    gobjSetMidProc((void *) arg0, obj156Main);
 }

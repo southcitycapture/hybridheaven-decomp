@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80005700();
+extern void gobjDestroy();
 extern u8 D_801BBBF0[];
 extern f64 D_80389BE8;
 extern f64 D_80389BF0;
@@ -60,7 +60,7 @@ void func_80384518(struct func_80384518_StructArg *arg0, struct func_80384518_St
         temp_v0 = (*arg1)->unk30;
         temp_v0->unk4B -= 4;
         if ((*arg1)->unk30->unk4B < 4) {
-            func_80005700();
+            gobjDestroy();
         }
     }
 }

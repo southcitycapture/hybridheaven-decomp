@@ -5,7 +5,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s8 D_80360588(s32, s32);
 extern f32 D_8036153C(void *);
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_801DB6B8(void *, s32, s32);
 extern s32 func_802254F8(s32, u16, u8);
 void func_8035FEC0(s32 arg0);
@@ -151,7 +151,7 @@ void func_803639F0(u8 *arg0, s32 arg1) {
                     a3 = (u8 *)first;
                 }
                 func_80367288(arg0, arg1, 0xF, a3);
-                func_800058DC(a3, (void *)func_80364D2C);
+                gobjSetMidProc(a3, (void *)func_80364D2C);
             }
             func_80361B7C((void *)sp2C, (void *)sp34, (void *)sp28);
         } else {
@@ -173,9 +173,9 @@ void func_803639F0(u8 *arg0, s32 arg1) {
             ((func_803639F0_StructBits *)s1)->f = ((func_803639F0_StructBits *)s1)->f ^ 1;
         }
         if (sp2C->unk2 <= 0 || sp2C->f30 != 0) {
-            func_800058DC(arg0, (void *)func_8036265C);
+            gobjSetMidProc(arg0, (void *)func_8036265C);
         } else {
-            func_800058DC(arg0, (void *)func_80363FFC);
+            gobjSetMidProc(arg0, (void *)func_80363FFC);
         }
     }
     s1[0x392] = 4;

@@ -14,7 +14,7 @@ typedef struct func_8037EBB0_StructEntry {
     u8 pad4[2];
 } func_8037EBB0_StructEntry;
 
-extern u8 *D_80184140[];
+extern u8 *gTechNames[];
 extern u8 D_803899FC[];
 extern u8 D_80389A08[];
 extern void B_8001B204(u8, ...);
@@ -40,7 +40,7 @@ void func_8037EBB0(void *arg0) {
     for (i = 0, idx = ((func_8037EBB0_Struct *)arg0)->unk96; i < 10; idx++, i++) {
         v = D_8038A960[idx];
         if ((s32)v < 0xFF && done == 0) {
-            func_8037D418(sp60, D_80184140[v], (u8)(s1 = ((func_8037EBB0_StructEntry *)D_80183CE0)[v].unk3));
+            func_8037D418(sp60, gTechNames[v], (u8)(s1 = ((func_8037EBB0_StructEntry *)D_80183CE0)[v].unk3));
             B_8001B204(j++, 0x37, (y << 16) >> 16, D_803899FC, 0xFF, 0, sp60, s1);
         } else {
             done = 1;

@@ -1,9 +1,9 @@
 #include "common.h"
-extern s32 func_80005670();
-extern void func_800058DC(void *, void *);
+extern s32 gobjCreateChild();
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_800178E8(void);
 extern void func_800179B0(void *);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80133980(s32);
 extern s32 func_801C2F0C(u16, void *);
@@ -121,15 +121,15 @@ void func_802552E4(func_80253C20_Ctx *arg0, func_80253C20_Args *arg1)
         case 5:
             arg0->unk92 = 0;
             arg1->unk8->unk22 = 1;
-            func_80005670(arg0, D_802596F8);
+            gobjCreateChild(arg0, D_802596F8);
             func_80133980(0x139);
             cmd.a = 0x1002;
             cmd.b = 0x3480027;
             cmd.c = 10.0f;
             cmd.d = 20;
             func_801C2F0C(5, &cmd);
-            func_80020718(0x18E);
-            func_800058DC(arg0, func_802556EC);
+            sndPlay(0x18E);
+            gobjSetMidProc(arg0, func_802556EC);
             break;
         }
     }

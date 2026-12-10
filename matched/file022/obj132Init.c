@@ -1,6 +1,6 @@
 #include "context.h"
 extern func_8024090C_Struct D_801BBBF0;
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_80133A24(s32);
 
 typedef struct obj132Init_Struct {
@@ -27,6 +27,6 @@ void obj132Init(s32 arg0, s32 arg1)
     p = (obj132Init_Struct *) (&D_801BBBF0);
     temp = p->unk40 & 0xFFFFFFFFFFFFFFFF;
     p->unk10A0 = temp;
-    func_800058DC((void *) arg0, obj132Main);
+    gobjSetMidProc((void *) arg0, obj132Main);
   }
 }

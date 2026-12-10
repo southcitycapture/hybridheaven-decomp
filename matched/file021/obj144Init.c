@@ -1,9 +1,9 @@
 #include "context.h"
 extern u8 D_80164F40[];
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
-extern void func_800062F8(void *, u32);
+extern s32 gobjCollectDobjs(void *);
+extern void dobjSetPriority(void *, u32);
 extern void func_8001F74C();
 void func_8012C89C(void *, s32, s32, s32);
 
@@ -38,7 +38,7 @@ void obj144Init(s32 arg0, obj144Init_StructOuter **arg1) {
 
     func_8001F74C(arg0);
     func_80005F6C((void *) arg0, D_80164F40);
-    func_80006214((void *) arg0);
+    gobjCollectDobjs((void *) arg0);
     func_8012C89C((void *) arg0, 0, 0x507, 2);
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk24 = temp_v0->unk24 | 0x300;
@@ -53,6 +53,6 @@ void obj144Init(s32 arg0, obj144Init_StructOuter **arg1) {
     (*arg1)->unk30->unk18 = 1.0f;
     (*arg1)->unk30->unk1C = 1.0f;
     (*arg1)->unk30->unk20 = 1.0f;
-    func_800062F8(*arg1, 0x80000500);
-    func_800058DC(arg0, (void *) obj144Main);
+    dobjSetPriority(*arg1, 0x80000500);
+    gobjSetMidProc(arg0, (void *) obj144Main);
 }

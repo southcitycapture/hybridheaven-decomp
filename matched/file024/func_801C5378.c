@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80130254(s32);
+extern void gfxSetHiResVariant(s32);
 extern s32 func_80130264(void);
 extern s16 D_80037750;
 extern const u8 D_801CF088[];
@@ -32,7 +32,7 @@ void func_801C5378(s32 arg0, s32 arg1) {
     }
     func_8001B204(0, 0x6B, (s16)(D_801CC8C8 * 10 + 0x8A), D_801CF088);
     if (func_801C1334() & 0x4000) {
-        func_800058DC(arg0, func_801C56B8);
+        gobjSetMidProc(arg0, func_801C56B8);
     }
     if (func_801C1334() & 0xB000) {
       switch (D_801CC8C8) {
@@ -61,17 +61,17 @@ void func_801C5378(s32 arg0, s32 arg1) {
             if (((D_801CFD0E == 1) && func_80130290()) ||
                 ((D_801CFD0E == 2) && func_801302CC()) ||
                 ((D_801CFD0E == 0) && !func_80130264())) {
-                func_800058DC(arg0, func_801C56B8);
+                gobjSetMidProc(arg0, func_801C56B8);
                 return;
             }
             if (D_801CFD0E == 2) {
-                func_80130254(1);
+                gfxSetHiResVariant(1);
                 D_801CFD0E = 1;
             } else {
-                func_80130254(0);
+                gfxSetHiResVariant(0);
             }
             D_80037750 = D_801CFD0E + 1;
-            func_800058DC(arg0, func_801C56AC);
+            gobjSetMidProc(arg0, func_801C56AC);
             break;
         }
       }

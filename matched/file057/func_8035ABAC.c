@@ -3,7 +3,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 D_8038CC14;
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_801CE4D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, f32 arg17, s32 arg18);
 typedef struct func_8035AF30_Struct {
     u8 pad0[0x4C];
@@ -74,7 +74,7 @@ void func_8035ABAC(func_8035ABAC_Struct *arg0, s32 arg1) {
     }
     if (arg0->unk7D != 0) {
         if (arg0->unk7C == 0) {
-            func_800058DC(arg0, func_8035AF30);
+            gobjSetMidProc(arg0, func_8035AF30);
             return;
         }
         v->unk2FA = 1;
@@ -92,6 +92,6 @@ void func_8035ABAC(func_8035ABAC_Struct *arg0, s32 arg1) {
             func_801CE4D4(arg0, 0x1D, arg0->unk80, arg0->unk84, arg0->unk88, arg0->unk34, arg0->unk35, arg0->unk36, 0xFF, 0, arg0->unk38, arg0->unk39, arg0->unk3A, 0xFF, 0, 1, 0x18, 0.00999999978f, 5);
             func_801CE4D4(arg0, 0x1E, arg0->unk80, arg0->unk84, arg0->unk88, arg0->unk34, arg0->unk35, arg0->unk36, 0xFF, 0, arg0->unk38, arg0->unk39, arg0->unk3A, 0xFF, 0, 1, 0x1E, 0.00999999978f, 1);
         }
-        func_800058DC(arg0, func_8035AF30);
+        gobjSetMidProc(arg0, func_8035AF30);
     }
 }

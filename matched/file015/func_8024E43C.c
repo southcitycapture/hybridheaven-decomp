@@ -11,13 +11,13 @@ typedef struct func_8024E43C_StructA { func_8024E43C_StructO *a; func_8024E43C_S
 typedef struct func_8024E43C_StructR { u8 pad[0xA6]; u8 unkA6; } func_8024E43C_StructR;
 typedef struct func_8024E43C_StructS { u8 pad[0x3C]; s16 unk3C; } func_8024E43C_StructS;
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_801FBB30(void);
 extern func_8024E43C_StructV D_80164F40;
 extern void func_8024E60C(s32, s32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801339D0(s32);
 extern u8 D_80254B78[];
 extern u8 D_80254BC8[];
@@ -28,10 +28,10 @@ void func_8024E43C(func_8024E43C_StructS *arg0, func_8024E43C_StructA *arg1) {
         func_801FBB30();
         *(func_8024E43C_StructV *)&sp24 = D_80164F40;
         sp24.w[1] = 0x80000C00;
-        func_80005E44(arg0, &sp24);
+        dobjCreate(arg0, &sp24);
         sp24.w[1] = 0x80000300;
-        func_80005E44(arg0, &sp24);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp24);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x28C, 0);
         arg1->a->p->flags24 |= 0x100;
         arg1->a->p->ptr30 = (u32)D_80254B78 | 0x40000000;
@@ -51,6 +51,6 @@ void func_8024E43C(func_8024E43C_StructS *arg0, func_8024E43C_StructA *arg1) {
         func_801339D0(0x7B);
         arg0->unk3C = 0;
         ((func_8024E43C_StructR *)func_801505AC(1))->unkA6 = 0xFF;
-        func_800058DC(arg0, (void *)func_8024E60C);
+        gobjSetMidProc(arg0, (void *)func_8024E60C);
     }
 }

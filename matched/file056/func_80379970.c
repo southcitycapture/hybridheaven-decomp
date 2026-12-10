@@ -2,7 +2,7 @@
 typedef void func_8037B86C_Struct;
 typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
 extern s32 D_80011140(s32, s32, func_8037AA80_Struct, s32);
-extern u16 D_8017DC40[2];
+extern u16 gPlayerParams[2];
 typedef struct func_8037BAEC_StructBBBF0 {
     u8 pad[0xEF0];
     u16 unkEF0;
@@ -38,7 +38,7 @@ typedef struct func_8037BAEC_StructA930 {
 extern func_8037BAEC_StructA930 D_8038A930;
 extern u8 D_8038A93D;
 extern u8 D_8038A93E;
-void func_800058DC(void *, void *);
+void gobjSetMidProc(void *, void *);
 extern s32 func_801518D4(u8, u8, s32);
 extern void func_801C4A5C(void *, s32);
 extern void func_801DFE50(void *, s32);
@@ -106,10 +106,10 @@ void func_80379970(func_8037AB08_O *arg0, s32 arg1) {
     p = &s0->e;
     D_8038A93E = ((func_8037AB08_B *) &D_801BBBF0)->unk230;
     ((func_8037AB08_B *) &D_801BBBF0)->unk230 = 1;
-    if (D_80388A68 >= (s32) D_8017DC40[1]) {
+    if (D_80388A68 >= (s32) gPlayerParams[1]) {
         var_a1 = 5;
     } else {
-        if (((f64) (u32) D_8017DC40[0] * 0.05) < (f64) D_80388A68) {
+        if (((f64) (u32) gPlayerParams[0] * 0.05) < (f64) D_80388A68) {
             var_a1 = 4;
         } else {
             var_a1 = 3;
@@ -136,7 +136,7 @@ void func_80379970(func_8037AB08_O *arg0, s32 arg1) {
         }
         func_800113D0(arg1, &p->h6);
         func_80011198(arg1, s0);
-        func_800058DC(arg0, &func_8037B240);
+        gobjSetMidProc(arg0, &func_8037B240);
         return;
     }
     func_800113D0(arg1, &p->h6);
@@ -197,5 +197,5 @@ void func_80379970(func_8037AB08_O *arg0, s32 arg1) {
         D_80011140(arg1, (s32) s0, D_80388A14, 2);
         break;
     }
-    func_800058DC(arg0, &func_80379F04);
+    gobjSetMidProc(arg0, &func_80379F04);
 }

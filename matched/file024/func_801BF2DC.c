@@ -28,8 +28,8 @@ extern u8 D_801CE890[];
 extern u8 D_801CE89C[];
 extern void func_801BF630();
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern void func_800058DC(s32, void *);
-extern void func_80002364(s32, s32, s32, s32);
+extern void gobjSetMidProc(s32, void *);
+extern void joySetRepeat(s32, s32, s32, s32);
 extern u16 *D_801CFCF0;
 
 void func_801BF2DC(s32 arg0, s32 arg1) {
@@ -64,6 +64,6 @@ void func_801BF2DC(s32 arg0, s32 arg1) {
     }
     D_801CFCF0[0] = 0;
     D_801CFCF0[1] = 0;
-    func_80002364(0x0C000C0C, 0xA, 2, 0);
-    func_800058DC(arg0, func_801BF630);
+    joySetRepeat(0x0C000C0C, 0xA, 2, 0);
+    gobjSetMidProc(arg0, func_801BF630);
 }

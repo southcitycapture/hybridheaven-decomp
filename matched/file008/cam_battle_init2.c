@@ -31,18 +31,18 @@ typedef struct cam_battle_init1_Struct {
 } cam_battle_init1_Struct;
 extern cam_battle_init1_Struct D_801BBBF0;
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32, f32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern u8 cam_battle_main[];
-extern void func_80114728();
-extern void func_80114758();
-extern void func_80119F9C(s16 *, s16 *);
-extern void func_8011A724(s32);
-extern void func_8011A7FC();
+extern void camBattleStepSwitchStub();
+extern void camBattleActionSwitchStub();
+extern void camGetViewAngles(s16 *, s16 *);
+extern void camSetSlotInstant(s32);
+extern void camChangeFinishInstant();
 
 
 typedef struct cam_battle_init2_StructPos {
@@ -140,10 +140,10 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
     GW.unkE8->unk2C->unk28 = GW.unk2A0;
     if (GW.unk2AD != 0) {
         if (GW.unk2B5 == 1) {
-            func_8011A724(1);
-            func_8011A7FC();
+            camSetSlotInstant(1);
+            camChangeFinishInstant();
         } else if (GW.unk2B5 == 2) {
-            func_800058DC((void *)arg0, cam_battle_main);
+            gobjSetMidProc((void *)arg0, cam_battle_main);
             return;
         } else {
             GW.unk2AD = 0;
@@ -203,10 +203,10 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         p = GW.unkE0->unk2C;
         DPRINT((D_8002FC20(SQ(p->unk4 - D_801639F4) + SQ(p->unkC - D_801639FC))));
         if (D_801636F4 != 0) {
-            func_80114728();
+            camBattleStepSwitchStub();
         }
         if (D_801636F4 != 0) {
-            func_80114758();
+            camBattleActionSwitchStub();
         }
         if (D_801636F4 != 0) {
             DPRINT((GW.unk230 ? 1 : 2, GW.unk230, SGN(sp78 & 0x1FFF), ABS(sp78 & 0x1FFF), GW.unk231, sp60));
@@ -363,7 +363,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         D_801BBB24 = p->unk30;
         D_801BBB28 = p->unk34;
         D_801BBB2C = p->unk38;
-        func_80119F9C(D_801BBB30, &D_801BBAF2);
+        camGetViewAngles(D_801BBB30, &D_801BBAF2);
         p = (cam_battle_init2_StructPos *)GW.unkE0->unk2C;
         D_801639F4 = p->unk4;
         D_801639F8 = p->unk8;

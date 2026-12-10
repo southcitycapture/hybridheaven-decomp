@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_800058DC(void *, void *);
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, void *);
+extern void sndPlay(s32);
 extern s32 func_801518D4(u8, u8, s32);
 extern struct func_801F38B8_Base D_801BBBF0;
 struct func_801F38B8_Node {
@@ -87,39 +87,39 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
     cur = arg0->unk24->unk30->unk8;
     if (cur == (f32)p->unk8 / 10.0 + 0.5) {
         if ((f32)arg0->unk90 < GG->unkE0->unk2C->unk8) {
-            func_800058DC((s32)arg0, func_801F2A20);
+            gobjSetMidProc((s32)arg0, func_801F2A20);
             return;
         }
         if (arg0 == GG->unk24) {
             kind = p->unk18 & 0xFF;
             if (kind == 2) {
-                func_80020718(0x177);
+                sndPlay(0x177);
             } else if (kind == 1) {
-                func_80020718(0x178);
+                sndPlay(0x178);
             } else {
-                func_80020718(0x1FA);
+                sndPlay(0x1FA);
             }
             func_801518D4(0, 7, 6);
-            func_800058DC((s32)arg0, func_801F1FD0);
+            gobjSetMidProc((s32)arg0, func_801F1FD0);
             return;
         }
     }
     if (cur == (f32)(s16)(p->unk10 >> 16) + 0.5) {
         if (GG->unkE0->unk2C->unk8 < (f32)arg0->unk90) {
-            func_800058DC((s32)arg0, func_801F2B44);
+            gobjSetMidProc((s32)arg0, func_801F2B44);
             return;
         }
         if (arg0 == GG->unk24) {
             kind = p->unk18 & 0xFF;
             if (kind == 1) {
-                func_80020718(0x177);
+                sndPlay(0x177);
             } else if (kind == 2) {
-                func_80020718(0x178);
+                sndPlay(0x178);
             } else {
-                func_80020718(0x1FA);
+                sndPlay(0x1FA);
             }
             func_801518D4(0, 7, 6);
-            func_800058DC((s32)arg0, func_801F2438);
+            gobjSetMidProc((s32)arg0, func_801F2438);
         }
     }
 }

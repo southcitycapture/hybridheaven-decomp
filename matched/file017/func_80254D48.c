@@ -58,12 +58,12 @@ void func_80254D48(func_80254D48_Struct *arg0, func_80254D48_Args *arg1) {
 
     *(func_80257B10_V *)&sp20 = D_80164F40;
     sp20.a[1] = 0x80000300;
-    func_80005E44(arg0, &sp20);
+    dobjCreate(arg0, &sp20);
     sp20.a[1] = 0x80000300;
-    func_80005E44(arg0, &sp20);
+    dobjCreate(arg0, &sp20);
     sp20.a[1] = 0x80000300;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 2);
     func_8012CF8C(arg0, &arg1->unk0->unk30->unk40, 0x375, 0);
     k = D_8025DBF8;
@@ -113,5 +113,5 @@ void func_80254D48(func_80254D48_Struct *arg0, func_80254D48_Args *arg1) {
     arg0->unk9C = 0.0f;
     arg0->unkA0 = 0.0f;
     func_8001F74C(arg0);
-    func_800058DC(arg0, func_802550A8);
+    gobjSetMidProc(arg0, func_802550A8);
 }

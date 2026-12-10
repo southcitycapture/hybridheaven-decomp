@@ -4,7 +4,7 @@
 
 
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern u16 func_80010550();
 extern void func_80020744();
 extern void func_80246510();
@@ -23,6 +23,6 @@ void func_80246478(struct func_80246478_Obj *arg0, s32 arg1) {
     if (temp_v1 == 0) {
         temp_a1->unk78 = 1;
         func_80020744(0x668, temp_a1, arg0);
-        func_800058DC(arg0, &func_80246510);
+        gobjSetMidProc(arg0, &func_80246510);
     }
 }

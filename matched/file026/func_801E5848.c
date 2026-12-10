@@ -46,7 +46,7 @@ extern u8 D_801DAC10[];
 extern func_801E5848_Struct4 D_80171CF0;
 extern s32 mainIsHiRes(void);
 extern s32 func_801302CC(void);
-extern u32 func_8000522C(s32, s32);
+extern u32 resSegToAddr(s32, s32);
 
 #define GP (*(func_801E5848_Gfx **)D_801DABE8)
 #define OBJ5848 (*(func_801E5848_Struct1 **)&D_801DAC4C)
@@ -111,7 +111,7 @@ s32 func_801E5848(s32 arg0, s32 arg1) {
     { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xDE000000; _g->w1 = (u32)D_801DAC10; }
     { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xE200001C; _g->w1 = 0x0F0A7008; }
     { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xFCFFFFFF; _g->w1 = 0xFFFCF279; }
-    { { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xFD100000; _g->w1 = func_8000522C(id, tex[0]); } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF5100000; _g->w1 = 0x07080200; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xE6000000; _g->w1 = 0; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF3000000; _g->w1 = 0x0707F200; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xE7000000; _g->w1 = 0; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF5100800; _g->w1 = 0x00080200; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF2000000; _g->w1 = 0x0003C01C; } }
+    { { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xFD100000; _g->w1 = resSegToAddr(id, tex[0]); } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF5100000; _g->w1 = 0x07080200; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xE6000000; _g->w1 = 0; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF3000000; _g->w1 = 0x0707F200; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xE7000000; _g->w1 = 0; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF5100800; _g->w1 = 0x00080200; } { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF2000000; _g->w1 = 0x0003C01C; } }
     if (flag == 0) {
         t = mainIsHiRes();
         if (t) {
@@ -128,7 +128,7 @@ s32 func_801E5848(s32 arg0, s32 arg1) {
         { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xE1000000; _g->w1 = 0; }
         { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF1000000; _g->w1 = ((w & 0xFFFF) << 16) | (w & 0xFFFF); }
     }
-    { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xFD100000; _g->w1 = func_8000522C(id, tex[1]); }
+    { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xFD100000; _g->w1 = resSegToAddr(id, tex[1]); }
     { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF5100000; _g->w1 = 0x07080200; }
     { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xE6000000; _g->w1 = 0; }
     { func_801E5848_Gfx *_g = GP++; _g->w0 = 0xF3000000; _g->w1 = 0x0703F800; }

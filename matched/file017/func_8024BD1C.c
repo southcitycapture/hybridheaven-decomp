@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_800058DC(s32, void (*)());
-extern void func_80020718(s32);
+extern void gobjSetMidProc(s32, void (*)());
+extern void sndPlay(s32);
 extern s32 func_80133A24(s32);
 extern s32 func_801C2F0C(u16, void *);
 extern void func_8024CEA0();
@@ -35,7 +35,7 @@ void func_8024BD1C(func_8024BD1C_A0 *arg0, func_8024BD1C_A1 *arg1) {
         arg1->unk10->unk22 = 0;
         arg1->unkC->unk22 = 0;
         arg1->unk0->unk30->unk30 = (u32)D_80258E38 | 0x40000000;
-        func_80020718(0x18A);
+        sndPlay(0x18A);
         a = func_80133A24(0x135) == 0;
         b = func_80133A24(0x134) == 0;
         c = func_80133A24(0x133) == 0;
@@ -68,6 +68,6 @@ void func_8024BD1C(func_8024BD1C_A0 *arg0, func_8024BD1C_A1 *arg1) {
             func_801C2F0C(4, (s32)&sp);
             break;
         }
-        func_800058DC((s32)arg0, func_8024BF7C);
+        gobjSetMidProc((s32)arg0, func_8024BF7C);
     }
 }

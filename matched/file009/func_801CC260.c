@@ -17,9 +17,9 @@ typedef struct T_func_801CC9B0_ret_801CC9EC { /* size >= 0x50 */
     /* 0x04C */ u16 unk4C; /* 13 uses */
     /* 0x04E */ u16 unk4E; /* 4 uses */
 } T_func_801CC9B0_ret_801CC9EC;
-extern void func_800058DC(void *, void *);
-extern s32 func_80006214(void *);
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, void *);
+extern s32 gobjCollectDobjs(void *);
+extern void sndPlay(s32);
 extern s32 func_80126944(void);
 extern void *func_8013A334(s32 *, u8 *, void *, s32);
 struct func_801CC260_StructV { u8 pad[4]; s32 x, y; f32 z; };
@@ -103,8 +103,8 @@ default_last:
             r, g, b, 255, r2, g2, b2,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 1, life,
             0.00999999978f, scale1, scale2, 0.0f, 12);
-        func_80020718(0x10D);
-        func_80006214(arg0->b);
+        sndPlay(0x10D);
+        gobjCollectDobjs(arg0->b);
         func_8013A334((s32 *)pos, D_8008DA88, data, 27);
         D_80006214(arg0);
         l = life;
@@ -118,6 +118,6 @@ default_last:
         func_801CE330(arg0, 3, pos[0], pos[1] + 2.0, pos[2],
             255, 255, 255, 255, cr, cg, cb, 0, crate,
             l - 10, 0.00999999978f, 8);
-        func_800058DC(arg0, func_801CC660);
+        gobjSetMidProc(arg0, func_801CC660);
     }
 }

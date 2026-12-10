@@ -3,8 +3,8 @@ extern u8 D_80388C00[];
 extern s32 D_8038A99C;
 extern s32 D_8038A9B0;
 extern s32 D_8038A9B4;
-extern void func_80145348(s32, s32, s32);
-extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
+extern void gobjSetLastDobjColors(s32, s32, s32);
+extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 typedef struct func_8037DF24_Struct {
     u8 pad0[0x10];
     struct func_8037DF24_Struct *unk10;
@@ -24,20 +24,20 @@ s32 func_8037E118(void *arg0, s32 arg1) {
 
     table = (s32 *)arg1;
     r = D_80006214(arg0);
-    func_80146208((s32)arg0, &sp5E, 0x26, 0x70, 0x25, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
-    func_80146208((s32)arg0, &sp5E, 0x66, 0x70, 0x28, 0x60, 0x10, 0, 0, 0xFF, 0x21E, 0);
-    func_80145348((s32)arg0, 1, 0);
+    dobjCreateSprite((s32)arg0, &sp5E, 0x26, 0x70, 0x25, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
+    dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x70, 0x28, 0x60, 0x10, 0, 0, 0xFF, 0x21E, 0);
+    gobjSetLastDobjColors((s32)arg0, 1, 0);
     D_8038A99C = table[r];
     r = D_80006214(arg0);
     for (i = 0; i < 4; i++) {
-        func_80146208((s32)arg0, &sp5E, 0x66, 0x78, i * 30 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
-        func_80145348((s32)arg0, 2, 0);
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x78, i * 30 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
+        gobjSetLastDobjColors((s32)arg0, 2, 0);
     }
     D_8038A9B0 = table[r];
     r = D_80006214(arg0);
     for (i = 0; i < 4; i++) {
-        func_80146208((s32)arg0, &sp5E, 0x66, 0x78, i * 30 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[i]);
-        func_80145348((s32)arg0, 2, 0);
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x78, i * 30 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[i]);
+        gobjSetLastDobjColors((s32)arg0, 2, 0);
     }
     D_8038A9B4 = table[r];
     func_8037DF24(arg0);

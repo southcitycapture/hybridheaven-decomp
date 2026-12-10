@@ -6,7 +6,7 @@ extern u8 D_801BC03C;
 extern u8 D_801BC3D8[];
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern s32 func_8022B640();
+extern s32 battleRand();
 struct cpuApeFrogManMove_StructR { u8 pad0[0x1C]; s32 unk1C; };
 struct cpuApeFrogManMove_StructQ {
  u8 pad0[0xC]; struct cpuApeFrogManMove_StructQ *unkC;
@@ -37,7 +37,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32,f32);
 extern s32 func_8022559C();
-extern s16 func_80228C20();
+extern s16 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -107,7 +107,7 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
  if(arg0->unk91==1)arg0->unk91=2;
  if((e->u30.b.unk32&3)==2U)e->u30.b.unk32=e->u30.b.unk32&0xFFFC;
  if(e->unkA<0xA){
-  d=(s16)(base+func_80228C20(arg0))&0x1FFF;
+  d=(s16)(base+battleAngleToOpponent(arg0))&0x1FFF;
   ang=d;
   o->unk6=-func_8001EB64(d)*40.0f;
   o->unk8=func_8001EAD0(ang)*40.0f;
@@ -125,25 +125,25 @@ void cpuApeFrogManMove(struct cpuApeFrogManMove_StructA *arg0,s32 arg1) {
    if(arg0->unk98==0)arg0->unk92=0;else arg0->unk98--;
   } else if(G.unkB90<20.0 && arg0->unk98==0){
    arg0->unk92=0xA;
-   sp26=func_80228C20(arg0);
-   if(func_8022B640(2)==0) a0v=0x800; else a0v=-0x800;
+   sp26=battleAngleToOpponent(arg0);
+   if(battleRand(2)==0) a0v=0x800; else a0v=-0x800;
    arg0->unk96=(s16)((s32)((u32)a0v+sp26)+base)&0x1FFF;
    arg0->unk98=0x32;
   } else if(arg0->unk98==0){
    e->unk328=3;
    e->unk329=0;
-   scaled=func_8001EB64(func_80228C20(arg0)+0x1000)*80.0f;
+   scaled=func_8001EB64(battleAngleToOpponent(arg0)+0x1000)*80.0f;
    sp4C=scaled/20.0;
-   component=(func_8001EAD0(func_80228C20(arg0)+0x1000)*80.0f)/20.0;
+   component=(func_8001EAD0(battleAngleToOpponent(arg0)+0x1000)*80.0f)/20.0;
    e->unk32A=(s16)(func_8001EF38(sp4C,component)-base)&0x1FFF;
    arg0->unk98=0x14;
   } else arg0->unk98--;
  } else if(arg0->unk98==0){
   e->unk328=3;
   e->unk329=0;
-  scaled=func_8001EB64(func_80228C20(arg0))*80.0f;
+  scaled=func_8001EB64(battleAngleToOpponent(arg0))*80.0f;
   sp4C=scaled/20.0;
-  component=(func_8001EAD0(func_80228C20(arg0))*80.0f)/20.0;
+  component=(func_8001EAD0(battleAngleToOpponent(arg0))*80.0f)/20.0;
   e->unk32A=(s16)(func_8001EF38(sp4C,component)-base)&0x1FFF;
   arg0->unk98=0x28;
  } else arg0->unk98--;

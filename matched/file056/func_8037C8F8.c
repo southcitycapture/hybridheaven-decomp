@@ -38,7 +38,7 @@ typedef struct {
 } func_8037C8F8_StructArg;
 extern func_8037C8F8_StructArg D_80216B90;
 extern s16 D_80388A70;
-extern void func_800058DC(s32, void (*)(void));
+extern void gobjSetMidProc(s32, void (*)(void));
 extern u16 func_80010550(u32 **, void *);
 extern u16 func_80011140(s32, s32, func_8037C8F8_StructArg, s32);
 extern f32 func_8001EAD0(s16);
@@ -257,6 +257,6 @@ void func_8037C8F8(void *arg0, s32 arg1, func_8037C8F8_Arg2 *arg2, s32 arg3)
         break;
     }
     if (!(GLB->flags & 0x40)) {
-        func_800058DC((s32)arg0, func_801E5010);
+        gobjSetMidProc((s32)arg0, func_801E5010);
     }
 }

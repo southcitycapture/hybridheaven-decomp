@@ -25,9 +25,9 @@ u8 arg1;
 
 extern s32 D_80126944(u8);
 extern s32 D_8013D4A0(u8, u8);
-extern u8 D_8017E004[];
+extern u8 gItemInventory[];
 
-s32 func_8013D520(u8 arg0, s8 arg1, u8 arg2) {
+s32 itemAddCount(u8 arg0, s8 arg1, u8 arg2) {
     func_8013D4A0_Struct *p;
 
     if (arg2 == 0) {
@@ -38,9 +38,9 @@ s32 func_8013D520(u8 arg0, s8 arg1, u8 arg2) {
     if (D_80126944(arg0) == 1) {
         p->a[arg0] += arg1;
     } else {
-        D_8017E004[arg0 * 8 - 4] += arg1;
+        gItemInventory[arg0 * 8 - 4] += arg1;
         if (D_8013D4A0(arg0, arg2) >= 100) {
-            D_8017E004[arg0 * 8 - 4] = 99;
+            gItemInventory[arg0 * 8 - 4] = 99;
             return 1;
         }
     }
@@ -48,14 +48,14 @@ s32 func_8013D520(u8 arg0, s8 arg1, u8 arg2) {
 }
 
 
-typedef struct func_8013D5F4_Struct {
+typedef struct itemGetName_Struct {
     s32 *ptr;
     s32 pad;
-} func_8013D5F4_Struct;
+} itemGetName_Struct;
 
-extern func_8013D5F4_Struct D_8017DFFC[];
+extern itemGetName_Struct D_8017DFFC[];
 
-s32 func_8013D5F4(u8 arg0) {
+s32 itemGetName(u8 arg0) {
     return *D_8017DFFC[arg0].ptr;
 }
 

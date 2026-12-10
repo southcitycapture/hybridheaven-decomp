@@ -21,7 +21,7 @@ s32 arg1;
         if (func_800178E8() != 0) {
             func_8013A1B4(arg1, D_802534B8, 0xFFFFFF);
             func_800179B0(D_80253738);
-            func_800058DC(arg0, func_8024ACB8);
+            gobjSetMidProc(arg0, func_8024ACB8);
         }
     }
 }

@@ -15,7 +15,7 @@ typedef struct func_8012A630_StructArg {
     func_8012A630_StructObj *obj;
 } func_8012A630_StructArg;
 
-extern struct func_8012A72C_Obj *D_801BBCD0;
+extern struct objAngleToPlayer_Obj *D_801BBCD0;
 
 s32 func_8012A630(arg0, arg1)
     func_8012A630_StructArg *arg0;

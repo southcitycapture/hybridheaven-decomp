@@ -10,7 +10,7 @@ extern void gobjReplace(void *a0, void *a1);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern u16 D_80089474[];
-extern u8 D_80162FC0[];
+extern u8 gBootLogoDesc[];
 extern const u8 D_8018D6E0[];
 extern const u8 D_8018D6E8[];
 extern s16 D_801BBBF4;
@@ -36,7 +36,7 @@ void obj009Main(struct obj009Main_Struct *arg0, s32 arg1) {
         func_8012FE50(2, 0x73, 2, 2, 0);
     }
     if ((s32) arg0->unk3C >= 0x1771) {
-        gobjReplace(arg0, D_80162FC0);
+        gobjReplace(arg0, gBootLogoDesc);
     }
     arg0->unk3C = (u16) (arg0->unk3C + 1);
 }
@@ -51,16 +51,16 @@ void obj009Main(struct obj009Main_Struct *arg0, s32 arg1) {
 #define D_8018D75C D_8018D75C__obj011Init
 #define D_801BBBF0 D_801BBBF0__obj011Init
 #define D_801BBD54 D_801BBD54__obj011Init
-#define func_800058DC func_800058DC__obj011Init
-#define func_80005E44 func_80005E44__obj011Init
-#define func_80006214 func_80006214__obj011Init
+#define gobjSetMidProc gobjSetMidProc__obj011Init
+#define dobjCreate dobjCreate__obj011Init
+#define gobjCollectDobjs gobjCollectDobjs__obj011Init
 #define func_8012C89C func_8012C89C__obj011Init
-#define func_8013222C func_8013222C__obj011Init
-#define func_8013234C func_8013234C__obj011Init
+#define obj011StartSlide obj011StartSlide__obj011Init
+#define wipeProcNop wipeProcNop__obj011Init
 extern s8 D_801BBD54;
-extern void func_800058DC(s32, void (*)(void));
-void func_8013222C(void *arg0, s32 arg1);
-void func_8013234C(s32 arg0, s32 arg1);
+extern void gobjSetMidProc(s32, void (*)(void));
+void obj011StartSlide(void *arg0, s32 arg1);
+void wipeProcNop(s32 arg0, s32 arg1);
 
 
 typedef struct obj011Init_Struct30 {
@@ -95,8 +95,8 @@ typedef struct obj011Init_StructGlobal {
     u8 pad58[0x110];
     s16 unk168;
 } obj011Init_StructGlobal;
-extern s32 func_80005E44(void *, void *);
-extern s32 func_80006214(void *);
+extern s32 dobjCreate(void *, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern u8 D_80164F40[];
 extern u8 D_80178C94[];
@@ -113,32 +113,32 @@ extern obj011Init_StructGlobal D_801BBBF0;
 #undef D_8017B2A0
 #undef D_801BBBF0
 #undef D_801BBD54
-#undef func_800058DC
-#undef func_80005E44
-#undef func_80006214
+#undef gobjSetMidProc
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_8012C89C
-#undef func_8013222C
-#undef func_8013234C
+#undef obj011StartSlide
+#undef wipeProcNop
 #define D_80164F40 D_80164F40__obj011Init_2cb3a84f
 #define D_80178C94 D_80178C94__obj011Init_2cb3a84f
 #define D_8017AE58 D_8017AE58__obj011Init_2cb3a84f
 #define D_8017B2A0 D_8017B2A0__obj011Init_2cb3a84f
 #define D_801BBBF0 D_801BBBF0__obj011Init_2cb3a84f
 #define D_801BBD54 D_801BBD54__obj011Init_2cb3a84f
-#define func_800058DC func_800058DC__obj011Init_2cb3a84f
-#define func_80005E44 func_80005E44__obj011Init_2cb3a84f
-#define func_80006214 func_80006214__obj011Init_2cb3a84f
+#define gobjSetMidProc gobjSetMidProc__obj011Init_2cb3a84f
+#define dobjCreate dobjCreate__obj011Init_2cb3a84f
+#define gobjCollectDobjs gobjCollectDobjs__obj011Init_2cb3a84f
 #define func_8012C89C func_8012C89C__obj011Init_2cb3a84f
 #define obj011Init_Struct obj011Init_Struct__obj011Init_2cb3a84f
 #define obj011Init_Struct24 obj011Init_Struct24__obj011Init_2cb3a84f
 #define obj011Init_Struct30 obj011Init_Struct30__obj011Init_2cb3a84f
 #define obj011Init_StructGlobal obj011Init_StructGlobal__obj011Init_2cb3a84f
-#define func_8013222C func_8013222C__obj011Init_2cb3a84f
-#define func_8013234C func_8013234C__obj011Init_2cb3a84f
+#define obj011StartSlide obj011StartSlide__obj011Init_2cb3a84f
+#define wipeProcNop wipeProcNop__obj011Init_2cb3a84f
 extern s8 D_801BBD54;
-extern void func_800058DC(s32, void (*)(void));
-void func_8013222C(void *arg0, s32 arg1);
-void func_8013234C(s32 arg0, s32 arg1);
+extern void gobjSetMidProc(s32, void (*)(void));
+void obj011StartSlide(void *arg0, s32 arg1);
+void wipeProcNop(s32 arg0, s32 arg1);
 
 
 typedef struct obj011Init_Struct30 {
@@ -173,8 +173,8 @@ typedef struct obj011Init_StructGlobal {
     u8 pad58[0x110];
     s16 unk168;
 } obj011Init_StructGlobal;
-extern s32 func_80005E44(void *, void *);
-extern s32 func_80006214(void *);
+extern s32 dobjCreate(void *, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern u8 D_80164F40[];
 extern u8 D_80178C94[];
@@ -189,12 +189,12 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
 
     D_801BBBF0.unk168 = 1;
     if (arg0->unk98 == 4) {
-        func_80005E44(D_801BBBF0.unk54, D_80178C94);
-        func_800058DC((s32)arg0, (void (*)(void))func_8013234C);
+        dobjCreate(D_801BBBF0.unk54, D_80178C94);
+        gobjSetMidProc((s32)arg0, (void (*)(void))wipeProcNop);
         return;
     }
-    if (func_80005E44(arg0, D_80164F40) != 0) {
-        func_80006214(arg0);
+    if (dobjCreate(arg0, D_80164F40) != 0) {
+        gobjCollectDobjs(arg0);
         (*arg1)->unk28 = 1;
         D_801BBD54 = 1;
         if (arg0->unk92 != 0) {
@@ -229,7 +229,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             arg0->unk24->unk30->unk8 = 7.0f;
             arg0->unk24->unk30->unkC = 60.0f;
             arg0->unk24->unk30->unk12 = 0x1000;
-            func_800058DC((s32)arg0, (void (*)(void))func_8013222C);
+            gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             return;
         }
         case1: {
@@ -237,7 +237,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk30->unk30 = (u32)D_8017AE58 | 0x40000000;
             (*arg1)->unk30->unk24 = 0;
             func_8012C89C(arg0, 0, 5, 2);
-            func_800058DC((s32)arg0, (void (*)(void))func_8013222C);
+            gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             arg0->unk24->unk30->unk4 = (f32)arg0->unk94;
             arg0->unk24->unk30->unk8 = 7.0f;
             arg0->unk24->unk30->unkC = 110.0f;
@@ -258,7 +258,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             arg0->unk24->unk30->unk8 = 7.0f;
             arg0->unk24->unk30->unkC = 60.0f;
             arg0->unk24->unk30->unk12 = 0x1000;
-            func_800058DC((s32)arg0, (void (*)(void))func_8013222C);
+            gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             return;
         }
         case3: {
@@ -266,7 +266,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk30->unk30 = (u32)D_8017AE58 | 0x40000000;
             (*arg1)->unk30->unk24 = 0;
             func_8012C89C(arg0, 0, 5, 3);
-            func_800058DC((s32)arg0, (void (*)(void))func_8013222C);
+            gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             arg0->unk24->unk30->unk4 = (f32)-arg0->unk94;
             arg0->unk24->unk30->unk8 = 7.0f;
             arg0->unk24->unk30->unkC = 110.0f;
@@ -281,28 +281,28 @@ end:;
 #undef D_8017B2A0
 #undef D_801BBBF0
 #undef D_801BBD54
-#undef func_800058DC
-#undef func_80005E44
-#undef func_80006214
+#undef gobjSetMidProc
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_8012C89C
 #undef obj011Init_Struct
 #undef obj011Init_Struct24
 #undef obj011Init_Struct30
 #undef obj011Init_StructGlobal
-#undef func_8013222C
-#undef func_8013234C
+#undef obj011StartSlide
+#undef wipeProcNop
 #define D_80164F40 D_80164F40__obj011Init
 #define D_80178C94 D_80178C94__obj011Init
 #define D_8017AE58 D_8017AE58__obj011Init
 #define D_8017B2A0 D_8017B2A0__obj011Init
 #define D_801BBBF0 D_801BBBF0__obj011Init
 #define D_801BBD54 D_801BBD54__obj011Init
-#define func_800058DC func_800058DC__obj011Init
-#define func_80005E44 func_80005E44__obj011Init
-#define func_80006214 func_80006214__obj011Init
+#define gobjSetMidProc gobjSetMidProc__obj011Init
+#define dobjCreate dobjCreate__obj011Init
+#define gobjCollectDobjs gobjCollectDobjs__obj011Init
 #define func_8012C89C func_8012C89C__obj011Init
-#define func_8013222C func_8013222C__obj011Init
-#define func_8013234C func_8013234C__obj011Init
+#define obj011StartSlide obj011StartSlide__obj011Init
+#define wipeProcNop wipeProcNop__obj011Init
 #undef D_80164F40
 #undef D_80178C94
 #undef D_8017AE58
@@ -312,85 +312,85 @@ end:;
 #undef D_8018D75C
 #undef D_801BBBF0
 #undef D_801BBD54
-#undef func_800058DC
-#undef func_80005E44
-#undef func_80006214
+#undef gobjSetMidProc
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_8012C89C
-#undef func_8013222C
-#undef func_8013234C
+#undef obj011StartSlide
+#undef wipeProcNop
 
 
-extern void func_800058DC(s32, void (*)(void));
-extern void func_8013225C();
+extern void gobjSetMidProc(s32, void (*)(void));
+extern void obj011Slide();
 
-typedef struct func_8013222C_Arg0 {
+typedef struct obj011StartSlide_Arg0 {
     u8 pad0[0x90];
     u16 unk90;
-} func_8013222C_Arg0;
-void func_8013222C(func_8013222C_Arg0 *arg0, s32 arg1) {
+} obj011StartSlide_Arg0;
+void obj011StartSlide(obj011StartSlide_Arg0 *arg0, s32 arg1) {
     arg0->unk90 = 0x23;
-    func_800058DC((s32)arg0, func_8013225C);
+    gobjSetMidProc((s32)arg0, obj011Slide);
 }
 
-#define func_80132308 func_80132308__func_8013225C
-#define func_80132308_Struct func_80132308_Struct__func_8013225C
-typedef struct func_80132308_Struct {
+#define obj011Finish obj011Finish__obj011Slide
+#define obj011Finish_Struct obj011Finish_Struct__obj011Slide
+typedef struct obj011Finish_Struct {
     u8 pad0[0x92];
     s16 unk92;
-} func_80132308_Struct;
-void func_80132308(func_80132308_Struct *arg0, s32 arg1);
+} obj011Finish_Struct;
+void obj011Finish(obj011Finish_Struct *arg0, s32 arg1);
 
-typedef struct func_8013225C_S30 {
+typedef struct obj011Slide_S30 {
     u8 pad[4];
     f32 unk4;
-} func_8013225C_S30;
-typedef struct func_8013225C_S24 {
+} obj011Slide_S30;
+typedef struct obj011Slide_S24 {
     u8 pad[0x30];
-    func_8013225C_S30 *unk30;
-} func_8013225C_S24;
-typedef struct func_8013225C_Struct {
+    obj011Slide_S30 *unk30;
+} obj011Slide_S24;
+typedef struct obj011Slide_Struct {
     u8 pad0[0x24];
-    func_8013225C_S24 *unk24;
+    obj011Slide_S24 *unk24;
     u8 pad1[0x68];
     s16 unk90;
     u8 pad2[4];
     s16 unk96;
     s16 unk98;
-} func_8013225C_Struct;
+} obj011Slide_Struct;
 
-#undef func_80132308
-#undef func_80132308_Struct
-#define func_8013225C_S24 func_8013225C_S24__func_8013225C_6f7ed488
-#define func_8013225C_S30 func_8013225C_S30__func_8013225C_6f7ed488
-#define func_8013225C_Struct func_8013225C_Struct__func_8013225C_6f7ed488
-#define func_80132308 func_80132308__func_8013225C_6f7ed488
-#define func_80132308_Struct func_80132308_Struct__func_8013225C_6f7ed488
-typedef struct func_80132308_Struct {
+#undef obj011Finish
+#undef obj011Finish_Struct
+#define obj011Slide_S24 obj011Slide_S24__obj011Slide_6f7ed488
+#define obj011Slide_S30 obj011Slide_S30__obj011Slide_6f7ed488
+#define obj011Slide_Struct obj011Slide_Struct__obj011Slide_6f7ed488
+#define obj011Finish obj011Finish__obj011Slide_6f7ed488
+#define obj011Finish_Struct obj011Finish_Struct__obj011Slide_6f7ed488
+typedef struct obj011Finish_Struct {
     u8 pad0[0x92];
     s16 unk92;
-} func_80132308_Struct;
-void func_80132308(func_80132308_Struct *arg0, s32 arg1);
+} obj011Finish_Struct;
+void obj011Finish(obj011Finish_Struct *arg0, s32 arg1);
 
 
-typedef struct func_8013225C_S30 {
+typedef struct obj011Slide_S30 {
     u8 pad[4];
     f32 unk4;
-} func_8013225C_S30;
-typedef struct func_8013225C_S24 {
+} obj011Slide_S30;
+typedef struct obj011Slide_S24 {
     u8 pad[0x30];
-    func_8013225C_S30 *unk30;
-} func_8013225C_S24;
-typedef struct func_8013225C_Struct {
+    obj011Slide_S30 *unk30;
+} obj011Slide_S24;
+typedef struct obj011Slide_Struct {
     u8 pad0[0x24];
-    func_8013225C_S24 *unk24;
+    obj011Slide_S24 *unk24;
     u8 pad1[0x68];
     s16 unk90;
     u8 pad2[4];
     s16 unk96;
     s16 unk98;
-} func_8013225C_Struct;
+} obj011Slide_Struct;
 
-void func_8013225C(func_8013225C_Struct *arg0, s32 arg1)
+void obj011Slide(obj011Slide_Struct *arg0, s32 arg1)
 {
     switch (arg0->unk98) {
     case 0:
@@ -405,118 +405,118 @@ void func_8013225C(func_8013225C_Struct *arg0, s32 arg1)
     if (arg0->unk90--) {
         return;
     }
-    func_800058DC((s32) arg0, (void (*)(void)) func_80132308);
+    gobjSetMidProc((s32) arg0, (void (*)(void)) obj011Finish);
 }
-#undef func_8013225C_S24
-#undef func_8013225C_S30
-#undef func_8013225C_Struct
-#undef func_80132308
-#undef func_80132308_Struct
-#define func_80132308 func_80132308__func_8013225C
-#define func_80132308_Struct func_80132308_Struct__func_8013225C
-#undef func_80132308
-#undef func_80132308_Struct
+#undef obj011Slide_S24
+#undef obj011Slide_S30
+#undef obj011Slide_Struct
+#undef obj011Finish
+#undef obj011Finish_Struct
+#define obj011Finish obj011Finish__obj011Slide
+#define obj011Finish_Struct obj011Finish_Struct__obj011Slide
+#undef obj011Finish
+#undef obj011Finish_Struct
 
 
-extern void func_80005700();
+extern void gobjDestroy();
 extern s16 D_80089354;
 extern s8 D_801BBD54;
 
-typedef struct func_80132308_Struct {
+typedef struct obj011Finish_Struct {
     u8 pad0[0x92];
     s16 unk92;
-} func_80132308_Struct;
+} obj011Finish_Struct;
 
-void func_80132308(func_80132308_Struct *arg0, s32 arg1) {
+void obj011Finish(obj011Finish_Struct *arg0, s32 arg1) {
     D_801BBD54 = 0;
     if (arg0->unk92 == 0) {
         D_80089354 = 2;
     }
-    func_80005700(arg0);
+    gobjDestroy(arg0);
 }
 
 
-void func_8013234C(s32 arg0, s32 arg1) {
+void wipeProcNop(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define D_80164F40 D_80164F40__func_80132358
-#define D_8038F800 D_8038F800__func_80132358
-#define D_80400000 D_80400000__func_80132358
-#define mainIsHiRes mainIsHiRes__func_80132358
-#define func_80005E44 func_80005E44__func_80132358
-#define func_80006214 func_80006214__func_80132358
-#define func_8001F430 func_8001F430__func_80132358
-#define func_80116E80 func_80116E80__func_80132358
-#define func_8013234C func_8013234C__func_80132358
-#define func_80132D28 func_80132D28__func_80132358
-#define func_80132D74 func_80132D74__func_80132358
+#define D_80164F40 D_80164F40__wipeFadeInit
+#define D_8038F800 D_8038F800__wipeFadeInit
+#define D_80400000 D_80400000__wipeFadeInit
+#define mainIsHiRes mainIsHiRes__wipeFadeInit
+#define dobjCreate dobjCreate__wipeFadeInit
+#define gobjCollectDobjs gobjCollectDobjs__wipeFadeInit
+#define func_8001F430 func_8001F430__wipeFadeInit
+#define camera_create camera_create__wipeFadeInit
+#define wipeProcNop wipeProcNop__wipeFadeInit
+#define wipeFadeWaitFrameBuffer wipeFadeWaitFrameBuffer__wipeFadeInit
+#define wipeFadeStart wipeFadeStart__wipeFadeInit
 extern u8 D_80164F40[];
-extern s32 func_80005E44(void *, void *);
-extern s32 func_80006214(void *);
-void func_8013234C(s32 arg0, s32 arg1);
+extern s32 dobjCreate(void *, void *);
+extern s32 gobjCollectDobjs(void *);
+void wipeProcNop(s32 arg0, s32 arg1);
 
 
-typedef struct func_80132358_Gfx {
+typedef struct wipeFadeInit_Gfx {
     u32 w0;
     u32 w1;
-} func_80132358_Gfx;
+} wipeFadeInit_Gfx;
 
-typedef struct func_80132358_Struct30 {
+typedef struct wipeFadeInit_Struct30 {
     s16 unk0;
     u8 pad2[0x22];
     u32 unk24;
-    func_80132358_Gfx *unk28;
-} func_80132358_Struct30;
+    wipeFadeInit_Gfx *unk28;
+} wipeFadeInit_Struct30;
 
-typedef struct func_80132358_Struct24 {
+typedef struct wipeFadeInit_Struct24 {
     u8 pad0[0x24];
     u32 unk24;
     s16 unk28;
     u8 pad2A[6];
-    func_80132358_Struct30 *unk30;
-} func_80132358_Struct24;
+    wipeFadeInit_Struct30 *unk30;
+} wipeFadeInit_Struct24;
 
-typedef struct func_80132358_Struct {
+typedef struct wipeFadeInit_Struct {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad30[0x60];
     u8 unk90;
     u8 pad91[3];
     f32 unk94;
-    func_80132358_Gfx *unk98;
-} func_80132358_Struct;
+    wipeFadeInit_Gfx *unk98;
+} wipeFadeInit_Struct;
 extern s32 mainIsHiRes(void);
-extern func_80132358_Gfx *func_8001F430(s32);
-extern s32 func_80116E80(u16);
+extern wipeFadeInit_Gfx *func_8001F430(s32);
+extern s32 camera_create(u16);
 extern u8 D_80400000[];
 extern u8 D_8038F800[];
-void func_80132D74(s32 arg0, s32 arg1);
-void func_80132D28(void *arg0, s32 arg1);
+void wipeFadeStart(s32 arg0, s32 arg1);
+void wipeFadeWaitFrameBuffer(void *arg0, s32 arg1);
 
-#define GFX(a, b) { func_80132358_Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
+#define GFX(a, b) { wipeFadeInit_Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
 
-void func_80132358(func_80132358_Struct *arg0, func_80132358_Struct24 **arg1) {
-    func_80132358_Gfx *gfx;
+void wipeFadeInit(wipeFadeInit_Struct *arg0, wipeFadeInit_Struct24 **arg1) {
+    wipeFadeInit_Gfx *gfx;
     s32 i;
     s32 one;
 
     if (arg0->unk90 == 2) {
-        func_80116E80(4);
-        func_800058DC((s32)arg0, (void (*)(void))func_8013234C);
+        camera_create(4);
+        gobjSetMidProc((s32)arg0, (void (*)(void))wipeProcNop);
         return;
     }
     one = 1;
     D_801BBD54 = one;
     switch ((u32)arg0->unk90) {
     case 0:
-        if (func_80005E44(arg0, D_80164F40) == 0) {
+        if (dobjCreate(arg0, D_80164F40) == 0) {
             return;
         }
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         (*arg1)->unk28 = 4;
         arg0->unk2C |= 0x20;
         if (mainIsHiRes() != 0) {
@@ -529,7 +529,7 @@ void func_80132358(func_80132358_Struct *arg0, func_80132358_Struct24 **arg1) {
         (*arg1)->unk30->unk24 |= 0x100;
         (*arg1)->unk30->unk0 = 0;
         (*arg1)->unk24 = 0x80000600;
-        func_800058DC((s32)arg0, (void (*)(void))func_80132D74);
+        gobjSetMidProc((s32)arg0, (void (*)(void))wipeFadeStart);
         arg0->unk94 = 127.0f;
         GFX(0xE7000000, 0);
         GFX(0xE3000A01, 0);
@@ -566,7 +566,7 @@ void func_80132358(func_80132358_Struct *arg0, func_80132358_Struct24 **arg1) {
         gfx->w0 = 0xDF000000; gfx->w1 = 0;
         break;
     case 1:
-        func_800058DC((s32)arg0, (void (*)(void))func_80132D28);
+        gobjSetMidProc((s32)arg0, (void (*)(void))wipeFadeWaitFrameBuffer);
         break;
     }
 }
@@ -575,176 +575,176 @@ void func_80132358(func_80132358_Struct *arg0, func_80132358_Struct24 **arg1) {
 #undef D_8038F800
 #undef D_80400000
 #undef mainIsHiRes
-#undef func_80005E44
-#undef func_80006214
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_8001F430
-#undef func_80116E80
-#undef func_8013234C
-#undef func_80132D28
-#undef func_80132D74
+#undef camera_create
+#undef wipeProcNop
+#undef wipeFadeWaitFrameBuffer
+#undef wipeFadeStart
 
 
-typedef struct func_80132D28_Struct {
+typedef struct wipeFadeWaitFrameBuffer_Struct {
     u8 pad0[0xA4];
     s16 unkA4;
     s16 unkA6;
-} func_80132D28_Struct;
+} wipeFadeWaitFrameBuffer_Struct;
 
-typedef struct func_80132D28_StructC {
+typedef struct wipeFadeWaitFrameBuffer_StructC {
     u8 pad0[0x898];
     s32 unk898;
-} func_80132D28_StructC;
+} wipeFadeWaitFrameBuffer_StructC;
 
-extern func_80132D28_StructC gMainSched;
-extern func_80132D28_Struct D_800892B0;
+extern wipeFadeWaitFrameBuffer_StructC gMainSched;
+extern wipeFadeWaitFrameBuffer_Struct D_800892B0;
 
-void func_80132D28(void *arg0, s32 arg1) {
+void wipeFadeWaitFrameBuffer(void *arg0, s32 arg1) {
     if (gMainSched.unk898 == 0) {
         D_800892B0.unkA6 = 1;
         D_800892B0.unkA4 = 2;
         D_801BBD54 = 0;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 
 
 extern s16 D_80089356;
-extern void func_80132DB0();
+extern void wipeFadeMain();
 
-void func_80132D74(s32 arg0, s32 arg1) {
+void wipeFadeStart(s32 arg0, s32 arg1) {
     D_801BBD54 = 0;
     D_80089356 = 1;
-    func_800058DC(arg0, func_80132DB0);
+    gobjSetMidProc(arg0, wipeFadeMain);
 }
 
 
-typedef struct func_80132DB0_Struct30 {
+typedef struct wipeFadeMain_Struct30 {
     u8 pad[0x4B];
     u8 unk4B;
-} func_80132DB0_Struct30;
-typedef struct func_80132DB0_Struct24 {
+} wipeFadeMain_Struct30;
+typedef struct wipeFadeMain_Struct24 {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    func_80132DB0_Struct30 *unk30;
-} func_80132DB0_Struct24;
-typedef struct func_80132DB0_Struct {
+    wipeFadeMain_Struct30 *unk30;
+} wipeFadeMain_Struct24;
+typedef struct wipeFadeMain_Struct {
     u8 pad[0x24];
-    func_80132DB0_Struct24 *unk24;
+    wipeFadeMain_Struct24 *unk24;
     u8 pad2[0x68];
     u16 unk90;
     u8 pad3[2];
     f32 unk94;
-} func_80132DB0_Struct;
+} wipeFadeMain_Struct;
 
 extern f64 D_8018D760;
-struct func_80132ED0_Struct;
-void func_80132ED0(struct func_80132ED0_Struct *arg0, s32 arg1);
+struct wipeFadeFreeGfx_Struct;
+void wipeFadeFreeGfx(struct wipeFadeFreeGfx_Struct *arg0, s32 arg1);
 
-#define func_80132DB0_Struct func_80132DB0_Struct__func_80132DB0
-#define func_80132DB0_Struct24 func_80132DB0_Struct24__func_80132DB0
-#define func_80132DB0_Struct30 func_80132DB0_Struct30__func_80132DB0
-#define func_80132ED0 func_80132ED0__func_80132DB0
-#define func_80132ED0_Struct func_80132ED0_Struct__func_80132DB0
-typedef struct func_80132ED0_Struct {
+#define wipeFadeMain_Struct wipeFadeMain_Struct__wipeFadeMain
+#define wipeFadeMain_Struct24 wipeFadeMain_Struct24__wipeFadeMain
+#define wipeFadeMain_Struct30 wipeFadeMain_Struct30__wipeFadeMain
+#define wipeFadeFreeGfx wipeFadeFreeGfx__wipeFadeMain
+#define wipeFadeFreeGfx_Struct wipeFadeFreeGfx_Struct__wipeFadeMain
+typedef struct wipeFadeFreeGfx_Struct {
     u8 pad0[0x90];
     u16 unk90;
     u8 pad1[0x6];
     s32 unk98;
-} func_80132ED0_Struct;
+} wipeFadeFreeGfx_Struct;
 
-typedef struct func_80132DB0_Struct30 {
+typedef struct wipeFadeMain_Struct30 {
     u8 pad[0x4B];
     u8 unk4B;
-} func_80132DB0_Struct30;
-typedef struct func_80132DB0_Struct24 {
+} wipeFadeMain_Struct30;
+typedef struct wipeFadeMain_Struct24 {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    func_80132DB0_Struct30 *unk30;
-} func_80132DB0_Struct24;
-typedef struct func_80132DB0_Struct {
+    wipeFadeMain_Struct30 *unk30;
+} wipeFadeMain_Struct24;
+typedef struct wipeFadeMain_Struct {
     u8 pad[0x24];
-    func_80132DB0_Struct24 *unk24;
+    wipeFadeMain_Struct24 *unk24;
     u8 pad2[0x68];
     u16 unk90;
     u8 pad3[2];
     f32 unk94;
-} func_80132DB0_Struct;
-struct func_80132ED0_Struct;
-void func_80132ED0(struct func_80132ED0_Struct *arg0, s32 arg1);
+} wipeFadeMain_Struct;
+struct wipeFadeFreeGfx_Struct;
+void wipeFadeFreeGfx(struct wipeFadeFreeGfx_Struct *arg0, s32 arg1);
 
-void func_80132DB0(func_80132DB0_Struct *arg0, s32 arg1) {
+void wipeFadeMain(wipeFadeMain_Struct *arg0, s32 arg1) {
     arg0->unk24->unk30->unk4B = (u32)(arg0->unk94 * (f32)2.0);
     arg0->unk94 = arg0->unk94 - (1.7);
     if (arg0->unk94 <= 1.5) {
         arg0->unk24->unk22 = 0;
         D_80089356 = 0;
         arg0->unk90 = 5;
-        func_800058DC((s32)arg0, (void (*)(void))func_80132ED0);
+        gobjSetMidProc((s32)arg0, (void (*)(void))wipeFadeFreeGfx);
     }
 }
-#undef func_80132DB0_Struct
-#undef func_80132DB0_Struct24
-#undef func_80132DB0_Struct30
-#undef func_80132ED0
-#undef func_80132ED0_Struct
+#undef wipeFadeMain_Struct
+#undef wipeFadeMain_Struct24
+#undef wipeFadeMain_Struct30
+#undef wipeFadeFreeGfx
+#undef wipeFadeFreeGfx_Struct
 
 
 extern s32 heapFree();
 
-typedef struct func_80132ED0_Struct {
+typedef struct wipeFadeFreeGfx_Struct {
     u8 pad0[0x90];
     u16 unk90;
     u8 pad1[0x6];
     s32 unk98;
-} func_80132ED0_Struct;
+} wipeFadeFreeGfx_Struct;
 
-void func_80132ED0(func_80132ED0_Struct *arg0, s32 arg1) {
+void wipeFadeFreeGfx(wipeFadeFreeGfx_Struct *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk90;
     arg0->unk90 = temp_v0 - 1;
     if (temp_v0 == 0) {
         heapFree(arg0->unk98, arg0);
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 
-#define D_80164F40 D_80164F40__func_80132F18
-#define D_80178CA4 D_80178CA4__func_80132F18
-#define D_80178CE0 D_80178CE0__func_80132F18
-#define D_80178D48 D_80178D48__func_80132F18
-#define D_80179708 D_80179708__func_80132F18
-#define D_8038F800 D_8038F800__func_80132F18
-#define D_80400000 D_80400000__func_80132F18
-#define mainIsHiRes mainIsHiRes__func_80132F18
-#define func_80005E44 func_80005E44__func_80132F18
-#define func_80006214 func_80006214__func_80132F18
-#define func_8001F430 func_8001F430__func_80132F18
-#define func_80132358_Gfx func_80132358_Gfx__func_80132F18
-#define func_8013341C func_8013341C__func_80132F18
-#define func_80133458 func_80133458__func_80132F18
-#define func_80133730 func_80133730__func_80132F18
-#define GFX(a, b) { func_80132358_Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
+#define D_80164F40 D_80164F40__wipeStripsInit
+#define D_80178CA4 D_80178CA4__wipeStripsInit
+#define D_80178CE0 D_80178CE0__wipeStripsInit
+#define D_80178D48 D_80178D48__wipeStripsInit
+#define D_80179708 D_80179708__wipeStripsInit
+#define D_8038F800 D_8038F800__wipeStripsInit
+#define D_80400000 D_80400000__wipeStripsInit
+#define mainIsHiRes mainIsHiRes__wipeStripsInit
+#define dobjCreate dobjCreate__wipeStripsInit
+#define gobjCollectDobjs gobjCollectDobjs__wipeStripsInit
+#define func_8001F430 func_8001F430__wipeStripsInit
+#define wipeFadeInit_Gfx wipeFadeInit_Gfx__wipeStripsInit
+#define wipeStripsStart wipeStripsStart__wipeStripsInit
+#define wipeStripsWaitFrameBuffer wipeStripsWaitFrameBuffer__wipeStripsInit
+#define wipeStripsProcNop wipeStripsProcNop__wipeStripsInit
+#define GFX(a, b) { wipeFadeInit_Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
 extern u8 D_80164F40[];
 extern u8 D_8038F800[];
 extern u8 D_80400000[];
-typedef struct func_80132358_Gfx {
+typedef struct wipeFadeInit_Gfx {
     u32 w0;
     u32 w1;
-} func_80132358_Gfx;
-#define GFX(a, b) { func_80132358_Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
+} wipeFadeInit_Gfx;
+#define GFX(a, b) { wipeFadeInit_Gfx *_g = gfx++; _g->w0 = (a); _g->w1 = (b); }
 extern s32 mainIsHiRes(void);
-extern s32 func_80005E44(void *, void *);
-extern s32 func_80006214(void *);
-extern func_80132358_Gfx *func_8001F430(s32);
-void func_8013341C(s32 arg0, s32 arg1);
-void func_80133458(void *arg0, s32 arg1);
-void func_80133730(s32 arg0, s32 arg1);
+extern s32 dobjCreate(void *, void *);
+extern s32 gobjCollectDobjs(void *);
+extern wipeFadeInit_Gfx *func_8001F430(s32);
+void wipeStripsStart(s32 arg0, s32 arg1);
+void wipeStripsWaitFrameBuffer(void *arg0, s32 arg1);
+void wipeStripsProcNop(s32 arg0, s32 arg1);
 
 
-typedef struct func_80132F18_Struct30 {
+typedef struct wipeStripsInit_Struct30 {
     s16 unk0;
     u8 pad2[2];
     f32 unk4, unk8, unkC;
@@ -753,20 +753,20 @@ typedef struct func_80132F18_Struct30 {
     u8 pad14[4];
     f32 unk18, unk1C, unk20;
     u32 unk24;
-    func_80132358_Gfx *unk28;
+    wipeFadeInit_Gfx *unk28;
     u8 pad2C[4];
     u32 unk30;
-} func_80132F18_Struct30;
+} wipeStripsInit_Struct30;
 
-typedef struct func_80132F18_Struct24 {
+typedef struct wipeStripsInit_Struct24 {
     u8 pad0[0x24];
     u32 unk24;
     s16 unk28;
     u8 pad2A[6];
-    func_80132F18_Struct30 *unk30;
-} func_80132F18_Struct24;
+    wipeStripsInit_Struct30 *unk30;
+} wipeStripsInit_Struct24;
 
-typedef struct func_80132F18_Struct {
+typedef struct wipeStripsInit_Struct {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad30[0x60];
@@ -775,21 +775,21 @@ typedef struct func_80132F18_Struct {
     u8 pad92[2];
     s16 unk94;
     u8 pad96[2];
-    func_80132358_Gfx *unk98;
-} func_80132F18_Struct;
+    wipeFadeInit_Gfx *unk98;
+} wipeStripsInit_Struct;
 
-typedef struct func_80132F18_Vtx {
+typedef struct wipeStripsInit_Vtx {
     s32 w[4];
-} func_80132F18_Vtx;
+} wipeStripsInit_Vtx;
 
 extern u8 D_80178CA4[];
 extern u8 D_80178CE0[];
-extern func_80132F18_Vtx D_80178D48[];
+extern wipeStripsInit_Vtx D_80178D48[];
 extern s32 D_80179708[][4];
 
-void func_80132F18(func_80132F18_Struct *arg0, func_80132F18_Struct24 **arg1) {
+void wipeStripsInit(wipeStripsInit_Struct *arg0, wipeStripsInit_Struct24 **arg1) {
     s32 i;
-    func_80132358_Gfx *gfx;
+    wipeFadeInit_Gfx *gfx;
 
     if (mainIsHiRes() != 0) {
         arg0->unk91 = 0x4D;
@@ -797,8 +797,8 @@ void func_80132F18(func_80132F18_Struct *arg0, func_80132F18_Struct24 **arg1) {
         arg0->unk91 = 0x26;
     }
     if (arg0->unk90 == 2) {
-        func_80005E44(arg0, &D_80178CA4);
-        func_800058DC((s32)arg0, (void (*)(void))func_80133730);
+        dobjCreate(arg0, &D_80178CA4);
+        gobjSetMidProc((s32)arg0, (void (*)(void))wipeStripsProcNop);
         return;
     }
     D_801BBD54 = 1;
@@ -806,11 +806,11 @@ void func_80132F18(func_80132F18_Struct *arg0, func_80132F18_Struct24 **arg1) {
     case 0:
         arg0->unk2C |= 0x20;
         for (i = 0; i <= arg0->unk91; i++) {
-            if (func_80005E44(arg0, D_80164F40) == 0) {
+            if (dobjCreate(arg0, D_80164F40) == 0) {
                 return;
             }
         }
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         if (mainIsHiRes() != 0) {
             gfx = func_8001F430(0x2000);
         } else {
@@ -846,11 +846,11 @@ void func_80132F18(func_80132F18_Struct *arg0, func_80132F18_Struct24 **arg1) {
             GFX(0xD7000000, 0x80008000);
             GFX(0xDF000000, 0);
         }
-        func_800058DC((s32)arg0, (void (*)(void))func_8013341C);
+        gobjSetMidProc((s32)arg0, (void (*)(void))wipeStripsStart);
         arg0->unk94 = 0x7E;
         break;
     case 1:
-        func_800058DC((s32)arg0, (void (*)(void))func_80133458);
+        gobjSetMidProc((s32)arg0, (void (*)(void))wipeStripsWaitFrameBuffer);
         break;
     }
 }
@@ -863,47 +863,47 @@ void func_80132F18(func_80132F18_Struct *arg0, func_80132F18_Struct24 **arg1) {
 #undef D_8038F800
 #undef D_80400000
 #undef mainIsHiRes
-#undef func_80005E44
-#undef func_80006214
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_8001F430
-#undef func_80132358_Gfx
-#undef func_8013341C
-#undef func_80133458
-#undef func_80133730
+#undef wipeFadeInit_Gfx
+#undef wipeStripsStart
+#undef wipeStripsWaitFrameBuffer
+#undef wipeStripsProcNop
 
 
-extern void func_801334A4();
+extern void wipeStripsMain();
 
-void func_8013341C(s32 arg0, s32 arg1) {
+void wipeStripsStart(s32 arg0, s32 arg1) {
     D_801BBD54 = 0;
     D_80089356 = 1;
-    func_800058DC(arg0, func_801334A4);
+    gobjSetMidProc(arg0, wipeStripsMain);
 }
 
 
-typedef struct func_80133458_Struct {
+typedef struct wipeStripsWaitFrameBuffer_Struct {
     u8 pad0[0xA4];
     s16 unkA4;
     s16 unkA6;
-} func_80133458_Struct;
+} wipeStripsWaitFrameBuffer_Struct;
 
-typedef struct func_80133458_StructC {
+typedef struct wipeStripsWaitFrameBuffer_StructC {
     u8 pad0[0x898];
     s32 unk898;
-} func_80133458_StructC;
+} wipeStripsWaitFrameBuffer_StructC;
 
 
-void func_80133458(void *arg0, s32 arg1) {
+void wipeStripsWaitFrameBuffer(void *arg0, s32 arg1) {
     if (gMainSched.unk898 == 0) {
         D_800892B0.unkA6 = 1;
         D_800892B0.unkA4 = 2;
         D_801BBD54 = 0;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 
 
-typedef struct func_801334A4_StructB {
+typedef struct wipeStripsMain_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -913,32 +913,32 @@ typedef struct func_801334A4_StructB {
     s16 unk14;
     u8 pad16[0x35];
     u8 unk4B;
-} func_801334A4_StructB;
+} wipeStripsMain_StructB;
 
-typedef struct func_801334A4_StructC {
+typedef struct wipeStripsMain_StructC {
     u8 pad[0x30];
-    func_801334A4_StructB *unk30;
-} func_801334A4_StructC;
+    wipeStripsMain_StructB *unk30;
+} wipeStripsMain_StructC;
 
-typedef struct func_801334A4_Struct {
+typedef struct wipeStripsMain_Struct {
     u8 pad[0x91];
     u8 unk91;
     u8 pad92[2];
     s16 unk94;
     s16 unk96;
-} func_801334A4_Struct;
+} wipeStripsMain_Struct;
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 
-void func_801334A4(func_801334A4_Struct *arg0, func_801334A4_StructC **arg1) {
+void wipeStripsMain(wipeStripsMain_Struct *arg0, wipeStripsMain_StructC **arg1) {
     f64 d;
     f32 r;
     s32 i;
     s32 a;
     s16 k;
     s16 t;
-    func_801334A4_StructC **p;
+    wipeStripsMain_StructC **p;
 
     arg0->unk96 = arg0->unk96 + 1;
     i = 1;
@@ -969,12 +969,12 @@ void func_801334A4(func_801334A4_Struct *arg0, func_801334A4_StructC **arg1) {
     arg0->unk94 = arg0->unk94 - 2;
     if (arg0->unk94 == 0) {
         D_80089356 = 0;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 
 
-void func_80133730(s32 arg0, s32 arg1) {
+void wipeStripsProcNop(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -997,5 +997,5 @@ const u8 D_8018D6E8[0x6C] =
     "\245\325\245\354\241\274\245\340\245\320\245\303\245\325\245\241\244\275\244\316\244\336\244\336\n\000\000";
 /* hh-layout-unit file008/80131D00 */
 /* hh-placed-function obj011Init */
-/* hh-placed-function func_80132DB0 */
-/* hh-placed-function func_80132F18 */
+/* hh-placed-function wipeFadeMain */
+/* hh-placed-function wipeStripsInit */

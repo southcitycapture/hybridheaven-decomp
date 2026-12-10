@@ -22,8 +22,8 @@ struct func_8037296C_StructC {
     f32 unk8[3];
 };
 
-extern void func_800058DC(void *a0, void *a1);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *a0, void *a1);
+extern s32 gobjCollectDobjs(void *);
 extern void func_80372654(f32 *arg0, void *arg1, void *arg2);
 extern u8 D_8008DA88[];
 extern s32 D_801BBCCC;
@@ -44,9 +44,9 @@ void func_8037296C(struct func_8037296C_Struct *arg0, s32 arg1)
     sp3C = (struct func_8037296C_StructB *) D_801BC3D8;
   }
   ;
-  func_80006214(arg0->unkC);
+  gobjCollectDobjs(arg0->unkC);
   func_80372654(sp20.unk8, arg0->unkC, D_8008DA88);
-  func_80006214(arg0);
+  gobjCollectDobjs(arg0);
   arg0->unk6C = sp20.unk8[0];
   arg0->unk70 = sp20.unk8[1];
   arg0->unk74 = sp20.unk8[2];
@@ -56,6 +56,6 @@ void func_8037296C(struct func_8037296C_Struct *arg0, s32 arg1)
   }
   if (((s32) arg0->unk4C) >= (arg0->unk4E | 0x8000))
   {
-    func_800058DC(arg0, func_803711C8);
+    gobjSetMidProc(arg0, func_803711C8);
   }
 }

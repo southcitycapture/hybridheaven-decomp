@@ -13,5 +13,5 @@ void func_801C2030(func_801C1EE0_StructArg *arg0, s32 arg1) {
     D_801E0B00.unk6 = src->unkF00;
     D_801E0B00.unk8 = src->unkF08;
     inner->unk78 = 1;
-    func_800058DC(arg0, &func_801C2090, src);
+    gobjSetMidProc(arg0, &func_801C2090, src);
 }

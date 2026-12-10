@@ -15,10 +15,10 @@ typedef struct func_803643CC_Glob {
     s32 unkEC;
 } func_803643CC_Glob;
 #define G80364D2C ((func_803643CC_Glob *)&D_801BBBF0)
-extern void func_800058DC(s32, void *);
-extern u8 func_80222E84[];
+extern void gobjSetMidProc(s32, void *);
+extern u8 battleFighterDownWaitEnd[];
 extern void func_802237B0(s32, s32);
-extern void func_8022397C();
+extern void battleFighterOpenDefenceCommand();
 
 
 typedef struct func_8036648C_StructA {
@@ -50,7 +50,7 @@ typedef struct func_8036648C_StructO {
     u8 pad0[0x5C];
     func_8036648C_StructI *unk5C;
 } func_8036648C_StructO;
-extern void func_8013C6FC(s32, s32, s32);
+extern void humanoidSetNode22To24Motion(s32, s32, s32);
 extern void func_80366648();
 extern u8 D_80386450[];
 extern u8 D_80386470[];
@@ -77,7 +77,7 @@ void func_8036648C(func_8036648C_StructO *arg0, s32 arg1) {
     o = arg0->unk5C;
     a->unk392 = 0;
     if (a->unk2 <= 0 || a->u30.bf.b29 != 0) {
-        func_800058DC((s32)arg0, func_80222E84);
+        gobjSetMidProc((s32)arg0, battleFighterDownWaitEnd);
         return;
     }
     if (GB[0x1031] == 0xF) {
@@ -88,7 +88,7 @@ void func_8036648C(func_8036648C_StructO *arg0, s32 arg1) {
             return;
         }
         if ((a->u30.h & 7) == 5U) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         if (a->u30.bf.b31 == 1) {
@@ -110,7 +110,7 @@ void func_8036648C(func_8036648C_StructO *arg0, s32 arg1) {
     } else {
         o->unk7C = D_80386450;
     }
-    func_8013C6FC((s32)arg0, arg1, 1);
+    humanoidSetNode22To24Motion((s32)arg0, arg1, 1);
     o->unk80 = 2;
-    func_800058DC((s32)arg0, (void *)func_80366648);
+    gobjSetMidProc((s32)arg0, (void *)func_80366648);
 }

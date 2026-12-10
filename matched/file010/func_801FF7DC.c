@@ -6,7 +6,7 @@ typedef struct func_801FF7DC_Struct {
 } func_801FF7DC_Struct;
 
 extern s32 func_801C3D90();
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801FF83C();
 extern void (*D_8021793C[])();
 
@@ -18,6 +18,6 @@ void func_801FF7DC(func_801FF7DC_Struct *arg0, s32 arg1) {
         if (temp_v0 != NULL) {
             temp_v0(arg0, arg1);
         }
-        func_800058DC(arg0, func_801FF83C);
+        gobjSetMidProc(arg0, func_801FF83C);
     }
 }

@@ -22,7 +22,7 @@ struct func_801FCF98_Struct {
 extern void func_80133980(s32);
 extern s32 func_80133A24();
 extern s32 func_8014ADB4(f32, f32, f32, s32, s32, s32, s32);
-extern s32 func_8014B36C(s32);
+extern s32 itemObjMarkRemove(s32);
 
 void func_801FCF98(struct func_801FCF98_Struct *arg0) {
     u16 pad;
@@ -52,7 +52,7 @@ void func_801FCF98(struct func_801FCF98_Struct *arg0) {
             a3 >= D_801BBC0D + 1) {
             lo = arg0->unk38->unk18 & 0xFFFF;
             if (lo == 0) {
-                func_8014B36C(func_8014ADB4(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, 0, arg0->unk38->unk10 & 0xFF, 3) & 0xFFFF);
+                itemObjMarkRemove(func_8014ADB4(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, 0, arg0->unk38->unk10 & 0xFF, 3) & 0xFFFF);
             } else {
                 func_8014ADB4(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unkA2, lo, arg0->unk38->unk10 & 0xFF, 0);
             }

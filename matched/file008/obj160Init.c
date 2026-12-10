@@ -30,10 +30,10 @@ struct obj160Init_Struct1 {
     struct obj160Init_Struct2 *unk30;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
-extern void func_800062F8(void *, u32);
+extern s32 gobjCollectDobjs(void *);
+extern void dobjSetPriority(void *, u32);
 extern void func_8012636C(void *, s32);
 extern void func_8012C784(void *, s32, u32);
 extern u8 D_80164F40[];
@@ -46,9 +46,9 @@ void obj160Init(struct obj160Init_Struct0 *arg0, struct obj160Init_Struct1 **arg
     struct obj160Init_Struct2 *temp_v0;
 
     func_80005F6C(arg0, D_80164F40);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     func_8012636C(arg0, 0);
-    func_800062F8(*arg1, 0x80000C00);
+    dobjSetPriority(*arg1, 0x80000C00);
     (*arg1)->unk30->unk30 = D_8017AF38;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = D_801BBBF0[0xF32];
@@ -61,5 +61,5 @@ void obj160Init(struct obj160Init_Struct0 *arg0, struct obj160Init_Struct1 **arg
     temp_fv0 = temp_v0->unk20;
     temp_v0->unk1C = temp_fv0;
     (*arg1)->unk30->unk18 = temp_fv0;
-    func_800058DC(arg0, obj160Main);
+    gobjSetMidProc(arg0, obj160Main);
 }

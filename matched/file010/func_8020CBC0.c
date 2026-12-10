@@ -13,10 +13,10 @@ extern struct func_8020C39C_StructPlayer *D_801BBCD0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
-extern void func_80020718(s32);
-extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
-extern s32 func_8012C6B4();
-extern u16 func_8012FF58();
+extern void sndPlay(s32);
+extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
+extern s32 randInt();
+extern u16 roomGetStartRoom();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -112,29 +112,29 @@ s32 func_8020CBC0(struct func_8020CBC0_StructA *a, struct func_8020CBC0_StructO 
                     D_801BBCD0->inner->y >= a->y - 15.0f &&
                     D_801BBCD0->inner->y < a->y + 10.0f) {
                     sn = func_8001EAD0(a->ay);
-                    if (func_80108590(sn * 5.0 + a->x, a->y + 1.0,
+                    if (colLineTestPlayer(sn * 5.0 + a->x, a->y + 1.0,
                         func_8001EB64(a->ay) * 5.0 + a->z,
                         D_801BBCD0->inner->x, a->y + 1.0, D_801BBCD0->inner->z) == 0) {
                         a->state = 9;
                         a->timer = 0;
                         divisor1 = 10;
-                        a->duration = func_8012FF58() / divisor1 * divisor1 + 20;
+                        a->duration = roomGetStartRoom() / divisor1 * divisor1 + 20;
                         func_80212A28((void *)a);
-                        func_80020718(D_80217C78[func_80212A48((void *)a) % 3]);
+                        sndPlay(D_80217C78[func_80212A48((void *)a) % 3]);
                     }
                 }
             } else {
                 if (func_801C3D20(a->x, a->z, 45.0f) &&
                     D_801BBCD0->inner->y >= a->y - 15.0f &&
                     D_801BBCD0->inner->y < a->y + 10.0f &&
-                    func_80108590(a->x, a->y + 1.0, a->z,
+                    colLineTestPlayer(a->x, a->y + 1.0, a->z,
                         D_801BBCD0->inner->x, a->y + 1.0, D_801BBCD0->inner->z) == 0) {
                     a->state = 4;
                     a->timer = 0;
                     divisor2 = 10;
-                    a->duration = func_8012FF58() / divisor2 * divisor2 + 20;
+                    a->duration = roomGetStartRoom() / divisor2 * divisor2 + 20;
                     func_80212A28((void *)a);
-                    func_80020718(D_80217C78[func_80212A48((void *)a) % 3]);
+                    sndPlay(D_80217C78[func_80212A48((void *)a) % 3]);
                 }
             }
         }
@@ -152,7 +152,7 @@ s32 func_8020CBC0(struct func_8020CBC0_StructA *a, struct func_8020CBC0_StructO 
             a->state = 15;
             a->timer = 0;
             a->duration = 0;
-            func_80020718(D_80217C80[func_80212A48((void *)a) % 3]);
+            sndPlay(D_80217C80[func_80212A48((void *)a) % 3]);
         }
         break;
     case 15:
@@ -183,7 +183,7 @@ s32 func_8020CBC0(struct func_8020CBC0_StructA *a, struct func_8020CBC0_StructO 
             sn = func_8001EAD0(a->ay);
             cs = func_8001EB64(a->ay);
             sn2 = func_8001EAD0(a->ay);
-            lift = a->duration ? func_8012C6B4(35) / 1000.0 + 0.2 : 0.0;
+            lift = a->duration ? randInt(35) / 1000.0 + 0.2 : 0.0;
             shot = func_801FD168(sn * 4.5 + a->x, a->y + 3.2,
                 cs * 4.5 + a->z, sn2 * speed, lift,
                 func_8001EB64(a->ay) * speed,

@@ -25,9 +25,9 @@ struct obj065Init_Node {
     struct obj065Init_Obj *unk30;
 };
 
-extern void func_800058DC(s32, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(s32, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012CF8C(s32, void *, s32, s32);
 extern struct obj065Init_Copy D_80164F40;
@@ -39,8 +39,8 @@ void obj065Init(s32 arg0, struct obj065Init_Node **arg1) {
 
     sp20 = D_80164F40;
     sp20.unk4 = 0x80000C00;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0x238, 3);
     func_8012CF8C(arg0, (u8 *) (*arg1)->unk30 + 0x40, 0x238, 4);
     (*arg1)->unk30->unk30 = (s32) D_80248318 | 0x40000000;
@@ -49,7 +49,7 @@ void obj065Init(s32 arg0, struct obj065Init_Node **arg1) {
     (*arg1)->unk30->unk4D = 0;
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4F = 0xFF;
-    func_800058DC(arg0, obj065Main);
+    gobjSetMidProc(arg0, obj065Main);
 }
 
 

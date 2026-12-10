@@ -16,8 +16,8 @@ void obj093Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp38 = D_80164F40;
         sp38.w[1] = 0x80000900;
-        func_80005E44(arg0, &sp38);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp38);
+        gobjCollectDobjs(arg0);
         arg0->unk90 = -20.0f;
         arg0->unk94 = -200.0f;
         arg0->unk98 = (-463.0f);
@@ -58,9 +58,9 @@ void obj093Init(obj092Init_StructP *arg0, obj092Init_StructHold **arg1) {
         arg0->unkA8 = -470.0f;
         D_8025DDD0 = (struct func_802490EC_StructGlobal *)func_80241790(60.0f, -200.0f, -6.1e+02f, 0xC00, 0x127, 0x129, 0x125, 0x2E);
         if (func_80133A24(0x127) == 0) {
-            func_800058DC(arg0, func_80248CAC);
+            gobjSetMidProc(arg0, func_80248CAC);
             return;
         }
-        func_800058DC(arg0, func_8024915C);
+        gobjSetMidProc(arg0, func_8024915C);
     }
 }

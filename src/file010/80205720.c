@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 
 /* Readonly diagnostics, formerly D_8021A5A0.s. */
 const u8 D_8021A5A0[0x3C] =
@@ -17,7 +17,7 @@ struct obj169Init_Struct {
     struct obj169Init_Inner *unk38;
 };
 
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern s32 func_80133A24();
 #define obj169Main obj169Main__decl
 extern u8 obj169Main[];
@@ -27,18 +27,18 @@ void obj169Init(struct obj169Init_Struct *arg0, void *arg1) {
 
     pa1 = &arg1;
     if (func_80133A24(arg0->unk38->unk10 >> 0x10, *pa1) != 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         return;
     }
-    func_800058DC(arg0, obj169Main);
+    gobjSetMidProc(arg0, obj169Main);
 }
 
 #undef obj169Main
 #define D_80164F40 D_80164F40__obj169Main
 #define D_80217978 D_80217978__obj169Main
 #define D_802179D8 D_802179D8__obj169Main
-#define func_80005E44 func_80005E44__obj169Main
-#define func_80006214 func_80006214__obj169Main
+#define dobjCreate dobjCreate__obj169Main
+#define gobjCollectDobjs gobjCollectDobjs__obj169Main
 #define func_80126CC0 func_80126CC0__obj169Main
 #define func_80126EAC func_80126EAC__obj169Main
 #define func_8012C89C func_8012C89C__obj169Main
@@ -60,8 +60,8 @@ struct obj169Main_Obj {
 extern s32 func_80126CC0(void *, void *);
 struct obj169Main_V { s32 a, b, c, d; };
 extern void func_80126EAC();
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012C97C(s32, s32);
 extern struct obj169Main_V D_80164F40;
@@ -75,8 +75,8 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp20 = D_80164F40;
         sp20.b = 0x80000400;
-        func_80005E44(arg0, &sp20);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp20);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x4DA, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (u32)D_80217978 | 0x40000000;
@@ -102,14 +102,14 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
         arg0->unk86 = arg0->unk38->unkC;
         arg0->unk88 = 0;
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_80205A60);
+        gobjSetMidProc(arg0, func_80205A60);
     }
 }
 #undef D_80164F40
 #undef D_80217978
 #undef D_802179D8
-#undef func_80005E44
-#undef func_80006214
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_80126CC0
 #undef func_80126EAC
 #undef func_8012C89C
@@ -186,7 +186,7 @@ extern s32 func_80133A24();
     if (func_80133A24(arg0->unk38->unk10 >> 16)) {
         struct func_80205A60_Pos *q = (void *)(*arg1)->unk30;
         func_801FC830(q->x, q->y, q->z, 600.0f, 0x154);
-        func_800058DC(arg0, (void *)func_80206118);
+        gobjSetMidProc(arg0, (void *)func_80206118);
     }
 }
 #undef D_802179D8
@@ -222,7 +222,7 @@ void func_80206118(void *arg0, void **arg1) {
     if (((struct func_80206118_Struct1 *) *arg1)->unk30->unk4B < 8) {
         ((struct func_80206118_Struct0 *) arg0)->unk2C &= ~0x800;
         ((struct func_80206118_Struct1 *) *arg1)->unk22 = 0;
-        func_800058DC(arg0, func_80206180);
+        gobjSetMidProc(arg0, func_80206180);
     }
 }
 

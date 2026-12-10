@@ -32,7 +32,7 @@ s32 func_801C5B2C(void) {
         D_800892B0.unkA6 = 1;
         D_800892B0.unkA4 = 2;
         sp1C = D_801DA518;
-        temp_v0 = func_80005670(D_8038D8CC, &sp1C);
+        temp_v0 = gobjCreateChild(D_8038D8CC, &sp1C);
         if (temp_v0 == NULL) {
             return 0;
         }

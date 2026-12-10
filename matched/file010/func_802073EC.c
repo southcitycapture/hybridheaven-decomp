@@ -45,10 +45,10 @@ void func_802073EC(struct func_802073EC_Struct_A *arg0, struct func_802073EC_Str
     f = 0.0f;
     sp28 = D_80164F40;
     sp28.unk4 = 0x80000900;
-    func_80005E44(arg0, &sp28);
+    dobjCreate(arg0, &sp28);
     sp28.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xD7, 0);
     k = (0.009999999776482582f);
     arg1[0]->unk30->unk24 |= 0x400;

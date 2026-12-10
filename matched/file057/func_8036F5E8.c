@@ -21,7 +21,7 @@ typedef struct func_8036F5E8_S {
 } func_8036F5E8_S;
 typedef struct func_8036F5E8_Obj { u8 pad0[2]; u16 unk2; u16 unk4; } func_8036F5E8_Obj;
 typedef struct func_8036F5E8_Arg { u8 pad0[0x5C]; s32 unk5C; u8 pad1[8]; func_8036F5E8_Obj *unk68; } func_8036F5E8_Arg;
-extern void func_802237EC();
+extern void battleFighterOpenAttackCommand();
 void func_8036F7D4(void *arg0, s32 arg1);
 
 void func_8036F5E8(void *arg0, s32 arg1) {
@@ -44,12 +44,12 @@ void func_8036F5E8(void *arg0, s32 arg1) {
     }
     sp18 = ((func_8036F5E8_Arg *)arg0)->unk5C;
     if (v1->unk2 <= 0 || v1->b1 != 0) {
-        func_802233B0(arg0, arg1, a2);
+        battleFighterStartKnockOut(arg0, arg1, a2);
         return;
     }
     if ((DA->unk1031 == 5 || a2->unk2 <= 0 || a2->b1 != 0) && v1->b0 == 0) {
         if (v1->b13 == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         if (v1->b3 != 1 || a2->unk2 <= 0 || a2->b1 != 0) {
@@ -60,7 +60,7 @@ void func_8036F5E8(void *arg0, s32 arg1) {
             }
             if ((t0->unk4 & 0x8000) && !a2->b7 && v1->unk6 >= 0x1F) {
                 v1->unk328 = 0;
-                func_802237EC(arg0);
+                battleFighterOpenAttackCommand(arg0);
             } else if (v1->b27 == 3) {
                 func_8036F7D4(arg0, arg1);
             }

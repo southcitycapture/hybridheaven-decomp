@@ -2,9 +2,9 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(s32, void *);                    /* extern */
+extern void gobjSetMidProc(s32, void *);                    /* extern */
 extern s32 func_80010550();
-extern u8 func_80222E84[];
+extern u8 battleFighterDownWaitEnd[];
 extern void func_80365FE0(void *, s32);
 extern void func_80225540(void *);
 
@@ -52,7 +52,7 @@ void func_8036D7FC(func_8036D7FC_Obj *arg0, s32 arg1) {
             if (var_v1->b60 == 0) {
                 var_v1->b60 = 1;
             }
-            func_800058DC((s32)arg0, func_80222E84);
+            gobjSetMidProc((s32)arg0, battleFighterDownWaitEnd);
             return;
         }
         var_v1->b80 = 0;

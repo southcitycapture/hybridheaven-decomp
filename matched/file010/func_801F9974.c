@@ -34,7 +34,7 @@ void func_801F9974(struct func_801F9974_Struct *arg0, s32 arg1) {
             if (func_801F53C4((void *)arg0) != 0) {
                 func_801F536C();
             }
-            func_800058DC(arg0, (s32)func_801F9A8C);
+            gobjSetMidProc(arg0, (s32)func_801F9A8C);
             return;
         }
     }

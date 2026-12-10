@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_8012C97C(s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 struct obj088Init_StructB {
@@ -99,6 +99,6 @@ void func_802476F0(struct func_802476F0_StructObj *arg0,struct obj088Init_Struct
         params.duration = 0x14;
         params.scale = 1.0f;
         func_801C2F0C(3, &params);
-        func_800058DC(arg0, func_80247930);
+        gobjSetMidProc(arg0, func_80247930);
     }
 }

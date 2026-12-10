@@ -1,6 +1,6 @@
 #include "common.h"
 #define DPRINT(args) ((void)(args))
-extern s32 func_8000469C(s32, s32);
+extern s32 fileLoad(s32, s32);
 extern s32 fileRomSize(u32, s32 *);
 
 extern void dmaReadRom(s32, s32, s32);
@@ -34,5 +34,5 @@ u8 *func_80004EE8(s32 arg0, u8 *arg1)
     }
     return (u8 *)end;
   }
-  return (u8 *)func_8000469C(arg0, (s32)arg1);
+  return (u8 *)fileLoad(arg0, (s32)arg1);
 }

@@ -31,6 +31,6 @@ void func_80246B40(func_80246B40_StructObj *arg0, s32 arg1) {
             temp_v0_3 = func_801505AC(2);
             temp_v0_3->unk91 = temp_v0_3->unk91 | 0x40;
         }
-        func_800058DC(arg0, &func_80246BD4);
+        gobjSetMidProc(arg0, &func_80246BD4);
     }
 }

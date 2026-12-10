@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_80133A24();
 extern void *func_801505AC();
 extern void func_80244DF8(void);
@@ -50,5 +50,5 @@ void func_80244D1C(func_80244D1C_Struct *arg0, void *arg1)
     temp_v0_5 = new_var2;
     temp_v0_5[0x91] = temp_v0_5[0x91] | 0x40;
   }
-  func_800058DC(new_var, func_80244DF8);
+  gobjSetMidProc(new_var, func_80244DF8);
 }

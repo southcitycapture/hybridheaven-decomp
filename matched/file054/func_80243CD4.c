@@ -69,6 +69,6 @@ end:
         F80243CD4(0x1FC) = (-134.199997f);
         func_8015115C(D_80248800, D_8024687C);
         arg0->unk3C = 0;
-        func_800058DC(arg0, (void (*)(void))func_80244014);
+        gobjSetMidProc(arg0, (void (*)(void))func_80244014);
     }
 }

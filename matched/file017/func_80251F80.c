@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 extern s32 D_8025DE10;
-extern void func_800058DC();
+extern void gobjSetMidProc();
 typedef struct func_80251E6C_Obj {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -37,7 +37,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C3D20(f32, f32, f32);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern const u8 D_8025D5E0[];
 extern f32 D_8025D798;
 extern f64 D_8025D7A0;
@@ -67,6 +67,6 @@ void func_80251F80(func_80251E6C_Obj *arg0, s32 arg1) {
             125.0 - func_8001EB64(sp66) * 70.0f, 0.0f, 150.0f, 14.0f, 125.0f, 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
         D_8025DE10 = func_8015105C(0xFD);
-        func_800058DC(arg0, func_802521D0);
+        gobjSetMidProc(arg0, func_802521D0);
     }
 }

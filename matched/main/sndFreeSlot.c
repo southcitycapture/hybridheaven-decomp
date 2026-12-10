@@ -19,7 +19,7 @@ void sndFreeSlot(u16 arg0) {
         if (D_800CBAC8[arg0] == (*var_s1 & 0x7FFF)) {
             sndStopTrack(var_s0);
         }
-        var_s1 = (u32 *)((u8 *)var_s1 + 0xD8);
+        var_s1 = (u32 *)((SndTrack *)var_s1 + 1);
     }
     D_800CBAC4[arg0].unk2 = 0;
     D_800CBAC8[arg0] = D_800CBAC4[arg0].unk2;

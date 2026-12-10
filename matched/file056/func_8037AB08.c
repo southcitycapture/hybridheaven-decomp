@@ -31,7 +31,7 @@ void func_8037AB08(func_8037AB08_O *arg0, s32 arg1) {
             D_80216BF8 = 0x2D;
             ((func_8037AB08_B *)&D_801BBBF0)->unkEF0 |= 0x2000;
             ((func_8037AB08_B *)&D_801BBBF0)->unk230 = D_8038A93E;
-            func_800058DC(arg0, func_801E5010);
+            gobjSetMidProc(arg0, func_801E5010);
         }
     }
 }

@@ -3,7 +3,7 @@ struct func_801F7928_B { u8 pad0[0x30]; f32 f30; f32 f34; f32 f38; f32 f3c; f32 
 struct func_801F7928_A { u8 pad0[0x2C]; struct func_801F7928_B *unk2C; };
 extern struct func_801F7928_A *D_801BBCD8;
 extern void (*D_80216D10[])(void *, s32);
-void func_800058DC(void *, s32);                    /* extern */
+void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_801F7928_C { u8 pad0[0x50]; f32 unk50; };
 struct func_801F3FFC_Node {
@@ -31,6 +31,6 @@ void func_801F7928(struct func_801F7928_D *arg0, s32 arg1) {
     func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x6DD, arg0, 0, 1, 3.0f, D_801BBCD8->unk2C->f30, D_801BBCD8->unk2C->f34 + t, D_801BBCD8->unk2C->f38, 3.0f, D_801BBCD8->unk2C->f3c, D_801BBCD8->unk2C->f40 + t, D_801BBCD8->unk2C->f44, 0.0f, 35.0f, -1, -1);
     if ((c->unk50 + arg0->unk24->unk2C->unk8) < D_801BBCD8->unk2C->f34) {
         arg0->unk3C = 0;
-        func_800058DC(arg0, (s32)func_801F7A5C);
+        gobjSetMidProc(arg0, (s32)func_801F7A5C);
     }
 }

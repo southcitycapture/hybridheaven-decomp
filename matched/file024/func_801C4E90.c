@@ -29,7 +29,7 @@ void func_801C4E90(s32 arg0, s32 arg1) {
     }
     func_8001B204(0, 0x7D0, (s16)(D_801CC8C8 * 10 + 0x8A), D_801CEF78);
     if (func_801C1334() & 0x4000) {
-        func_800058DC(arg0, D_801C3940);
+        gobjSetMidProc(arg0, D_801C3940);
     }
     if (func_801C1334() & 0xB000) {
         if (D_801CC8C8 == 0) goto c0;
@@ -56,7 +56,7 @@ c2:
         D_801BBC0D = 0;
         goto end;
 c3:
-        func_800058DC(arg0, func_801C3940);
+        gobjSetMidProc(arg0, func_801C3940);
     }
 end:
     return;

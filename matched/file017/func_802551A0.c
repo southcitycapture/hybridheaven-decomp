@@ -7,7 +7,7 @@
 extern void func_8025799C();
 extern void func_800179B0(void *);
 extern void func_800208C4(s32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80255204(s16 *arg0);
 extern u8 D_80259A30[];
 
@@ -31,6 +31,6 @@ void func_802551A0(func_802551A0_Ctx *arg0) {
         DPRINT((&state));
         func_800179B0(D_80259A30);
         func_800208C4(0x73);
-        func_800058DC(arg0, func_80255204);
+        gobjSetMidProc(arg0, func_80255204);
     }
 }

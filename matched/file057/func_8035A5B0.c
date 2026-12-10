@@ -35,8 +35,8 @@ typedef struct func_8035A5B0_G {
 extern func_8035A5B0_G D_801BBBF0;
 extern u8 D_80385554[];
 extern func_8035A5B0_Struct *D_8038CC10;
-extern void *func_80005670(void *, void *);
-extern s32 func_80006214(void *);
+extern void *gobjCreateChild(void *, void *);
+extern s32 gobjCollectDobjs(void *);
 
 void *func_8035A5B0(void *arg0, s32 arg1, Vec3f v, u8 arg5) {
     func_8035A5B0_Struct *s2;
@@ -55,19 +55,19 @@ void *func_8035A5B0(void *arg0, s32 arg1, Vec3f v, u8 arg5) {
     } else {
         s1 = D_801BC3D8;
     }
-    D_8038CC10 = func_80005670(arg0, D_80385554);
+    D_8038CC10 = gobjCreateChild(arg0, D_80385554);
     if (D_8038CC10 != NULL) {
         D_8038CC10->unk40 = arg5;
         D_8038CC10->unk6C = v.x;
         D_8038CC10->unk70 = v.y;
         D_8038CC10->unk74 = v.z;
-        func_80006214(s2);
+        gobjCollectDobjs(s2);
         if (s1[0x2DA] != 0) {
             func_8013A334(&sp38.v,(s32)D_8008DA88, sp4C, 0x1A);
         } else {
             sp38.v = func_8035A490((void *)s2, (s32)D_8008DA88, v.x, v.y, v.z);
         }
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         D_8038CC10->unk80 = sp38.v.x;
         D_8038CC10->unk84 = sp38.v.y;
         D_8038CC10->unk88 = sp38.v.z;

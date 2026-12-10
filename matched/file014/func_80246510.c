@@ -6,14 +6,14 @@ struct func_80246828_Triple {
     s32 unk8;
 };
 extern struct func_80246828_Triple D_802484B8;
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-struct func_802438E4_Table {
+struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
 struct func_80246478_Child {
     u8 pad0[0x78];
     s16 unk78;
@@ -61,8 +61,8 @@ void func_80246510(struct func_80246478_Obj *arg0, s32 arg1) {
     s0 = arg0->unk5C;
     D_8013A334(sp58, arg1, s0, 6);
     func_8011AAF4(D_8024A9F4, 0x5C0, arg0, 0, 1, 4294967296.0f, ((struct func_80246510_Struct3 *)D_801BBCD8->unk2C)->unk30, -544.0f, ((struct func_80246510_Struct3 *)D_801BBCD8->unk2C)->unk38, 4.0f, sp58[0], sp58[1], sp58[2], 0.0f, 35.0f, -1, -1);
-    if ((func_8012CE9C(arg1, s0, *(struct func_802438E4_Table *)&D_802484B8, 0xA) == 0) && (D_80010550(arg1, s0) != 0)) {
+    if ((func_8012CE9C(arg1, s0, *(struct obj035Think_Table *)&D_802484B8, 0xA) == 0) && (D_80010550(arg1, s0) != 0)) {
         s0->unk78 = 1;
-        func_800058DC(arg0, func_8024664C);
+        gobjSetMidProc(arg0, func_8024664C);
     }
 }

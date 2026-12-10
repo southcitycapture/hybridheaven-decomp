@@ -1,7 +1,7 @@
 #include "common.h"
 
 #define obj108Main obj108Main__func_802408F0
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 
 extern f32 D_80246C60;
 extern void obj108Main();
@@ -14,7 +14,7 @@ struct func_802408F0_Struct {
 void func_802408F0(struct func_802408F0_Struct *arg0, s32 arg1) {
     D_80246C60 = 100000.0f;
     arg0->unk3C = 0;
-    func_800058DC(arg0, &obj108Main);
+    gobjSetMidProc(arg0, &obj108Main);
 }
 #undef obj108Main
 
@@ -30,8 +30,8 @@ void obj108Main(struct obj108Main_Struct *arg0, s32 arg1) {
     D_80246C60 = 100000.0f;
 }
 
-#define func_80240CF8 func_80240CF8__obj102Init
-#define func_80241214 func_80241214__obj102Init
+#define obj102WaitPlayer obj102WaitPlayer__obj102Init
+#define obj102Idle obj102Idle__obj102Init
 extern void func_8012C89C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 typedef struct obj122Init_Struct_Quad {
     s32 unk0;
@@ -43,8 +43,8 @@ typedef union obj122Init_Union_Quad {
     s64 align;
     obj122Init_Struct_Quad w;
 } obj122Init_Union_Quad;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern obj122Init_Union_Quad D_80164F40;
 
 struct obj102Init_Inner {
@@ -84,8 +84,8 @@ struct obj102Init_Arg0 {
     s16 unk86;
     s16 unk88;
 };
-void func_80241214(s32 arg0, s32 arg1);
-void func_80240CF8(void *arg0, s32 arg1);
+void obj102Idle(s32 arg0, s32 arg1);
+void obj102WaitPlayer(void *arg0, s32 arg1);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_80133A24(s32);
 extern s32 func_8012C97C(s32, s32);
@@ -98,19 +98,19 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         if (func_80133A24(0x16E) != 0) {
-            func_800058DC(arg0, func_80241214);
+            gobjSetMidProc(arg0, obj102Idle);
             return;
         }
         sp38 = *(struct obj102Init_Quad *)&D_80164F40;
         sp38.unk4 = 0x80000300;
-        func_80005E44((s32)arg0, &sp38);
+        dobjCreate((s32)arg0, &sp38);
         sp38.unk4 = 0x80000300;
-        func_80005E44((s32)arg0, &sp38);
+        dobjCreate((s32)arg0, &sp38);
         sp38.unk4 = 0x80000600;
-        func_80005E44((s32)arg0, &sp38);
+        dobjCreate((s32)arg0, &sp38);
         sp38.unk4 = 0x80000600;
-        func_80005E44((s32)arg0, &sp38);
-        func_80006214((s32)arg0);
+        dobjCreate((s32)arg0, &sp38);
+        gobjCollectDobjs((s32)arg0);
         func_8012C89C(arg0, 0, 0x284, 1);
         arg1[0]->unk30->unk24 |= 0x100;
         arg1[0]->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
@@ -159,13 +159,13 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         arg0->unk84 = 0;
         arg0->unk86 = 0;
         arg0->unk88 = 0;
-        func_800058DC(arg0, func_80240CF8);
+        gobjSetMidProc(arg0, obj102WaitPlayer);
     }
 }
-#undef func_80240CF8
-#undef func_80241214
+#undef obj102WaitPlayer
+#undef obj102Idle
 
-#define func_80240DF4 func_80240DF4__func_80240CF8
+#define obj102PlayerAct6 obj102PlayerAct6__obj102WaitPlayer
 
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern u8 D_802468E0[];
@@ -174,23 +174,23 @@ s32 func_801C3D20(f32, f32, f32);
 void func_801C3B10(s32);
 void func_801C3B2C(s32);
 void func_801FBB30(void);
-void func_80240DF4(void *arg0, void *arg1);
+void obj102PlayerAct6(void *arg0, void *arg1);
 
-void func_80240CF8(void *arg0, s32 arg1) {
+void obj102WaitPlayer(void *arg0, s32 arg1) {
     if (func_801C3D20(595.0f, (-691.0f), 5.0f) != 0) {
         func_801FBB30();
         func_801C3B2C(2);
         func_801C3B10(1);
         func_8011AAF4(D_802468E0, 0x1D1, arg0, 0, 1, 0.0f, 642.5f, 12.3999996f, (-637.0f), 0.0f, 621.099976f, 13.6999998f, (-649.400024f), 0.0f, 35.0f, -1, -1);
-        func_800058DC(arg0, &func_80240DF4);
+        gobjSetMidProc(arg0, &obj102PlayerAct6);
     }
 }
-#undef func_80240DF4
+#undef obj102PlayerAct6
 
-#define func_80240E8C func_80240E8C__func_80240DF4
+#define obj102PlayerAct5 obj102PlayerAct5__obj102PlayerAct6
 extern s32 func_801C2F0C(u16, void *);
 
-struct func_80240DF4_Struct {
+struct obj102PlayerAct6_Struct {
     f32 a;
     f32 b;
     f32 c;
@@ -202,11 +202,11 @@ struct func_80240DF4_Struct {
     s16 i;
 };
 
-extern void func_80240E8C(void *arg0, s32 arg1);
+extern void obj102PlayerAct5(void *arg0, s32 arg1);
 
 extern s32 func_801C2FF8(void);
-void func_80240DF4(void *arg0, void *arg1) {
-    struct func_80240DF4_Struct buf;
+void obj102PlayerAct6(void *arg0, void *arg1) {
+    struct obj102PlayerAct6_Struct buf;
 
     if (func_801C2FF8() != 0) {
         buf.a = 595.0f;
@@ -219,15 +219,15 @@ void func_80240DF4(void *arg0, void *arg1) {
         buf.h = 0x5A;
         buf.i = 0x15A2;
         func_801C2F0C(6, (void *) &buf);
-        func_800058DC(arg0, func_80240E8C);
+        gobjSetMidProc(arg0, obj102PlayerAct5);
     }
 }
-#undef func_80240E8C
+#undef obj102PlayerAct5
 
-#define func_80240EF8 func_80240EF8__func_80240E8C
-void func_80240EF8(void *arg0, void *arg1);
+#define obj102PlayerAct5Sound obj102PlayerAct5Sound__obj102PlayerAct5
+void obj102PlayerAct5Sound(void *arg0, void *arg1);
 
-struct func_80240E8C_Struct {
+struct obj102PlayerAct5_Struct {
     s16 a;
     s32 b;
     f32 c;
@@ -236,8 +236,8 @@ struct func_80240E8C_Struct {
 };
 
 extern s32 func_801C3044();
-void func_80240E8C(void *arg0, s32 arg1) {
-    struct func_80240E8C_Struct sp18;
+void obj102PlayerAct5(void *arg0, s32 arg1) {
+    struct obj102PlayerAct5_Struct sp18;
 
     if (func_801C3044() == 0) {
         sp18.a = 0x1000;
@@ -245,66 +245,66 @@ void func_80240E8C(void *arg0, s32 arg1) {
         sp18.d = 0xF;
         sp18.c = 3.0f;
         func_801C2F0C(5, (void *) &sp18);
-        func_800058DC(arg0, (void *) func_80240EF8);
+        gobjSetMidProc(arg0, (void *) obj102PlayerAct5Sound);
     }
 }
-#undef func_80240EF8
+#undef obj102PlayerAct5Sound
 
-#define func_80240F7C func_80240F7C__func_80240EF8
+#define obj102FadeParts obj102FadeParts__obj102PlayerAct5Sound
 
-typedef struct func_80240EF8_Struct {
+typedef struct obj102PlayerAct5Sound_Struct {
     s16 a;
     s32 b;
     f32 c;
     s16 d;
-} func_80240EF8_Struct;
+} obj102PlayerAct5Sound_Struct;
 
 extern s32 func_801C3044();
-extern void func_80020718(s32 arg0);
-extern void func_80240F7C();
+extern void sndPlay(s32 arg0);
+extern void obj102FadeParts();
 
-#undef func_80240F7C
-#define func_801C2F0C func_801C2F0C__func_80240EF8_33a5d8e8
-#define func_80240EF8_Struct func_80240EF8_Struct__func_80240EF8_33a5d8e8
-#define func_80240F7C func_80240F7C__func_80240EF8_33a5d8e8
-#define func_80240F7C_Struct func_80240F7C_Struct__func_80240EF8_33a5d8e8
-#define func_80240F7C_StructInner func_80240F7C_StructInner__func_80240EF8_33a5d8e8
-#define func_80240F7C_StructObj func_80240F7C_StructObj__func_80240EF8_33a5d8e8
-typedef struct func_80240EF8_Struct {
+#undef obj102FadeParts
+#define func_801C2F0C func_801C2F0C__obj102PlayerAct5Sound_33a5d8e8
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj102PlayerAct5Sound_33a5d8e8
+#define obj102FadeParts obj102FadeParts__obj102PlayerAct5Sound_33a5d8e8
+#define obj102FadeParts_Struct obj102FadeParts_Struct__obj102PlayerAct5Sound_33a5d8e8
+#define obj102FadeParts_StructInner obj102FadeParts_StructInner__obj102PlayerAct5Sound_33a5d8e8
+#define obj102FadeParts_StructObj obj102FadeParts_StructObj__obj102PlayerAct5Sound_33a5d8e8
+typedef struct obj102PlayerAct5Sound_Struct {
     s16 a;
     s32 b;
     f32 c;
     s16 d;
-} func_80240EF8_Struct;
+} obj102PlayerAct5Sound_Struct;
 extern s32 func_801C2F0C(u16, void *);
-struct func_80240F7C_Struct {
+struct obj102FadeParts_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
-struct func_80240F7C_StructInner {
+struct obj102FadeParts_StructInner {
     u8 pad[0x4B];
     u8 unk4B;
 };
-struct func_80240F7C_StructObj {
+struct obj102FadeParts_StructObj {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_80240F7C_StructInner *unk30;
+    struct obj102FadeParts_StructInner *unk30;
 };
-void func_80240F7C(struct func_80240F7C_Struct *arg0, struct func_80240F7C_StructObj **arg1);
+void obj102FadeParts(struct obj102FadeParts_Struct *arg0, struct obj102FadeParts_StructObj **arg1);
 
 
-typedef struct func_80240EF8_Local {
-    func_80240EF8_Struct cfg;
+typedef struct obj102PlayerAct5Sound_Local {
+    obj102PlayerAct5Sound_Struct cfg;
     s32 extra[4];
-} func_80240EF8_Local;
+} obj102PlayerAct5Sound_Local;
 
-typedef struct func_80240EF8_Arg0 {
+typedef struct obj102PlayerAct5Sound_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
-} func_80240EF8_Arg0;
-void func_80240EF8(func_80240EF8_Arg0 *arg0, void *arg1) {
-    func_80240EF8_Local sp18;
+} obj102PlayerAct5Sound_Arg0;
+void obj102PlayerAct5Sound(obj102PlayerAct5Sound_Arg0 *arg0, void *arg1) {
+    obj102PlayerAct5Sound_Local sp18;
 
     if (func_801C3044() == 0) {
         sp18.cfg.a = 0x1000;
@@ -313,111 +313,111 @@ void func_80240EF8(func_80240EF8_Arg0 *arg0, void *arg1) {
         sp18.cfg.d = 0x14;
         func_801C2F0C(5, &sp18.cfg);
         arg0->unk3C = 0;
-        func_80020718(0x153);
-        func_80020718(0x154);
-        func_800058DC(arg0, func_80240F7C);
+        sndPlay(0x153);
+        sndPlay(0x154);
+        gobjSetMidProc(arg0, obj102FadeParts);
     }
 }
 #undef func_801C2F0C
-#undef func_80240EF8_Struct
-#undef func_80240F7C
-#undef func_80240F7C_Struct
-#undef func_80240F7C_StructInner
-#undef func_80240F7C_StructObj
-#define func_80240F7C func_80240F7C__func_80240EF8
-#undef func_80240F7C
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102FadeParts
+#undef obj102FadeParts_Struct
+#undef obj102FadeParts_StructInner
+#undef obj102FadeParts_StructObj
+#define obj102FadeParts obj102FadeParts__obj102PlayerAct5Sound
+#undef obj102FadeParts
 
 
-struct func_80241068_Struct;
-#define func_80241068 func_80241068__decl325
-void func_80241068(struct func_80241068_Struct *arg0, s32 arg1);
+struct obj102CamReturn_Struct;
+#define obj102CamReturn obj102CamReturn__decl325
+void obj102CamReturn(struct obj102CamReturn_Struct *arg0, s32 arg1);
 
 
-struct func_80240F7C_StructInner {
+struct obj102FadeParts_StructInner {
     u8 pad[0x4B];
     u8 unk4B;
 };
 
-struct func_80240F7C_StructObj {
+struct obj102FadeParts_StructObj {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_80240F7C_StructInner *unk30;
+    struct obj102FadeParts_StructInner *unk30;
 };
 
-struct func_80240F7C_Struct {
+struct obj102FadeParts_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
-#define func_80240F7C_Struct func_80240F7C_Struct__func_80240F7C
-#define func_80240F7C_StructInner func_80240F7C_StructInner__func_80240F7C
-#define func_80240F7C_StructObj func_80240F7C_StructObj__func_80240F7C
-#define func_80241068 func_80241068__func_80240F7C
-#define func_80241068_Struct func_80241068_Struct__func_80240F7C
-typedef struct func_80241068_Struct {
+#define obj102FadeParts_Struct obj102FadeParts_Struct__obj102FadeParts
+#define obj102FadeParts_StructInner obj102FadeParts_StructInner__obj102FadeParts
+#define obj102FadeParts_StructObj obj102FadeParts_StructObj__obj102FadeParts
+#define obj102CamReturn obj102CamReturn__obj102FadeParts
+#define obj102CamReturn_Struct obj102CamReturn_Struct__obj102FadeParts
+typedef struct obj102CamReturn_Struct {
     u8 pad[0x74];
     s32 unk74;
-} func_80241068_Struct;
+} obj102CamReturn_Struct;
 
-struct func_80241068_Struct;
-void func_80241068(struct func_80241068_Struct *arg0, s32 arg1);
+struct obj102CamReturn_Struct;
+void obj102CamReturn(struct obj102CamReturn_Struct *arg0, s32 arg1);
 
 
-struct func_80240F7C_StructInner {
+struct obj102FadeParts_StructInner {
     u8 pad[0x4B];
     u8 unk4B;
 };
 
-struct func_80240F7C_StructObj {
+struct obj102FadeParts_StructObj {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_80240F7C_StructInner *unk30;
+    struct obj102FadeParts_StructInner *unk30;
 };
 
-struct func_80240F7C_Struct {
+struct obj102FadeParts_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
 
-#undef func_80240F7C_Struct
-#undef func_80240F7C_StructInner
-#undef func_80240F7C_StructObj
-#undef func_80241068
-#undef func_80241068_Struct
-#define func_80240F7C_Struct func_80240F7C_Struct__func_80240F7C_38b17c48
-#define func_80240F7C_StructInner func_80240F7C_StructInner__func_80240F7C_38b17c48
-#define func_80240F7C_StructObj func_80240F7C_StructObj__func_80240F7C_38b17c48
-#define func_80241068 func_80241068__func_80240F7C_38b17c48
-#define func_80241068_Struct func_80241068_Struct__func_80240F7C_38b17c48
-struct func_80240F7C_Struct {
+#undef obj102FadeParts_Struct
+#undef obj102FadeParts_StructInner
+#undef obj102FadeParts_StructObj
+#undef obj102CamReturn
+#undef obj102CamReturn_Struct
+#define obj102FadeParts_Struct obj102FadeParts_Struct__obj102FadeParts_38b17c48
+#define obj102FadeParts_StructInner obj102FadeParts_StructInner__obj102FadeParts_38b17c48
+#define obj102FadeParts_StructObj obj102FadeParts_StructObj__obj102FadeParts_38b17c48
+#define obj102CamReturn obj102CamReturn__obj102FadeParts_38b17c48
+#define obj102CamReturn_Struct obj102CamReturn_Struct__obj102FadeParts_38b17c48
+struct obj102FadeParts_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
-struct func_80240F7C_StructInner {
+struct obj102FadeParts_StructInner {
     u8 pad[0x4B];
     u8 unk4B;
 };
-struct func_80240F7C_StructObj {
+struct obj102FadeParts_StructObj {
     u8 pad[0x22];
     u8 unk22;
     u8 pad2[0xD];
-    struct func_80240F7C_StructInner *unk30;
+    struct obj102FadeParts_StructInner *unk30;
 };
-typedef struct func_80241068_Struct {
+typedef struct obj102CamReturn_Struct {
     u8 pad[0x74];
     s32 unk74;
-} func_80241068_Struct;
-void func_80241068(func_80241068_Struct *arg0, s32 arg1);
+} obj102CamReturn_Struct;
+void obj102CamReturn(obj102CamReturn_Struct *arg0, s32 arg1);
 
 
-void func_80240F7C(struct func_80240F7C_Struct *arg0, struct func_80240F7C_StructObj **arg1) {
+void obj102FadeParts(struct obj102FadeParts_Struct *arg0, struct obj102FadeParts_StructObj **arg1) {
     u8 temp_a0;
     u8 temp_a0_2;
-    struct func_80240F7C_StructObj *temp_v0;
-    struct func_80240F7C_StructInner *temp_v1;
-    struct func_80240F7C_StructInner *temp_v1_2;
+    struct obj102FadeParts_StructObj *temp_v0;
+    struct obj102FadeParts_StructInner *temp_v1;
+    struct obj102FadeParts_StructInner *temp_v1_2;
 
     temp_v0 = arg1[0];
     if (temp_v0->unk22 != 0) {
@@ -446,37 +446,37 @@ void func_80240F7C(struct func_80240F7C_Struct *arg0, struct func_80240F7C_Struc
         }
     }
     if (arg0->unk3C++ >= 0x4B) {
-        func_800058DC(arg0, &func_80241068);
+        gobjSetMidProc(arg0, &obj102CamReturn);
     }
 }
-#undef func_80240F7C_Struct
-#undef func_80240F7C_StructInner
-#undef func_80240F7C_StructObj
-#undef func_80241068
-#undef func_80241068_Struct
-#define func_80240F7C_Struct func_80240F7C_Struct__func_80240F7C
-#define func_80240F7C_StructInner func_80240F7C_StructInner__func_80240F7C
-#define func_80240F7C_StructObj func_80240F7C_StructObj__func_80240F7C
-#define func_80241068 func_80241068__func_80240F7C
-#define func_80241068_Struct func_80241068_Struct__func_80240F7C
-#undef func_80241068
-#undef func_80240F7C_Struct
-#undef func_80240F7C_StructInner
-#undef func_80240F7C_StructObj
-#undef func_80241068
-#undef func_80241068_Struct
+#undef obj102FadeParts_Struct
+#undef obj102FadeParts_StructInner
+#undef obj102FadeParts_StructObj
+#undef obj102CamReturn
+#undef obj102CamReturn_Struct
+#define obj102FadeParts_Struct obj102FadeParts_Struct__obj102FadeParts
+#define obj102FadeParts_StructInner obj102FadeParts_StructInner__obj102FadeParts
+#define obj102FadeParts_StructObj obj102FadeParts_StructObj__obj102FadeParts
+#define obj102CamReturn obj102CamReturn__obj102FadeParts
+#define obj102CamReturn_Struct obj102CamReturn_Struct__obj102FadeParts
+#undef obj102CamReturn
+#undef obj102FadeParts_Struct
+#undef obj102FadeParts_StructInner
+#undef obj102FadeParts_StructObj
+#undef obj102CamReturn
+#undef obj102CamReturn_Struct
 
-#define D_801BBCD0 D_801BBCD0__func_80241068
-#define D_801BBCD8 D_801BBCD8__func_80241068
-#define D_80246914 D_80246914__func_80241068
-#define func_8001EAD0 func_8001EAD0__func_80241068
-#define func_8001EB64 func_8001EB64__func_80241068
-#define func_80133980 func_80133980__func_80241068
-#define func_801C3DC8 func_801C3DC8__func_80241068
-#define func_801FBB20 func_801FBB20__func_80241068
-#define func_80241214 func_80241214__func_80241068
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241068
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241068
+#define D_801BBCD0 D_801BBCD0__obj102CamReturn
+#define D_801BBCD8 D_801BBCD8__obj102CamReturn
+#define D_80246914 D_80246914__obj102CamReturn
+#define func_8001EAD0 func_8001EAD0__obj102CamReturn
+#define func_8001EB64 func_8001EB64__obj102CamReturn
+#define func_80133980 func_80133980__obj102CamReturn
+#define func_801C3DC8 func_801C3DC8__obj102CamReturn
+#define func_801FBB20 func_801FBB20__obj102CamReturn
+#define obj102Idle obj102Idle__obj102CamReturn
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj102CamReturn
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj102CamReturn
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 typedef struct obj109Main_Struct_Cam {
@@ -497,9 +497,9 @@ typedef struct obj109Main_Struct_Holder {
 struct obj109Main_Struct_Holder;
 extern struct obj109Main_Struct_Holder *D_801BBCD0;
 extern struct obj109Main_Struct_Holder *D_801BBCD8;
-void func_80241214(s32 arg0, s32 arg1);
+void obj102Idle(s32 arg0, s32 arg1);
 
-typedef struct func_80241068_Struct_Cam {
+typedef struct obj102CamReturn_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -513,24 +513,24 @@ typedef struct func_80241068_Struct_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80241068_Struct_Cam;
-typedef struct func_80241068_Struct {
+} obj102CamReturn_Struct_Cam;
+typedef struct obj102CamReturn_Struct {
     u8 pad[0x74];
     s32 unk74;
-} func_80241068_Struct;
+} obj102CamReturn_Struct;
 
 extern s32 func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_801FBB20(void);
 extern void func_80133980(s32);
 extern u8 D_80246914[];
 
-typedef struct func_80241068_Struct_Holder {
+typedef struct obj102CamReturn_Struct_Holder {
     u8 pad[0x2C];
-    func_80241068_Struct_Cam *unk2C;
-} func_80241068_Struct_Holder;
+    obj102CamReturn_Struct_Cam *unk2C;
+} obj102CamReturn_Struct_Holder;
 
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
-#define Q ((*(func_80241068_Struct_Holder **)&D_801BBCD8)->unk2C)
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
+#define Q ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD8)->unk2C)
 
 #undef D_801BBCD0
 #undef D_801BBCD8
@@ -542,26 +542,26 @@ typedef struct func_80241068_Struct_Holder {
 #undef func_80133980
 #undef func_801C3DC8
 #undef func_801FBB20
-#undef func_80241214
+#undef obj102Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
-#define D_801BBCD0 D_801BBCD0__func_80241068_31789219
-#define D_801BBCD8 D_801BBCD8__func_80241068_31789219
-#define D_80246914 D_80246914__func_80241068_31789219
-#define func_8001EAD0 func_8001EAD0__func_80241068_31789219
-#define func_8001EB64 func_8001EB64__func_80241068_31789219
-#define func_80133980 func_80133980__func_80241068_31789219
-#define func_801C2F0C func_801C2F0C__func_80241068_31789219
-#define func_801C3DC8 func_801C3DC8__func_80241068_31789219
-#define func_801FBB20 func_801FBB20__func_80241068_31789219
-#define func_80240EF8_Struct func_80240EF8_Struct__func_80241068_31789219
-#define func_80241068_Struct func_80241068_Struct__func_80241068_31789219
-#define func_80241068_Struct_Cam func_80241068_Struct_Cam__func_80241068_31789219
-#define func_80241068_Struct_Holder func_80241068_Struct_Holder__func_80241068_31789219
-#define func_80241214 func_80241214__func_80241068_31789219
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241068_31789219
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241068_31789219
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+#define D_801BBCD0 D_801BBCD0__obj102CamReturn_31789219
+#define D_801BBCD8 D_801BBCD8__obj102CamReturn_31789219
+#define D_80246914 D_80246914__obj102CamReturn_31789219
+#define func_8001EAD0 func_8001EAD0__obj102CamReturn_31789219
+#define func_8001EB64 func_8001EB64__obj102CamReturn_31789219
+#define func_80133980 func_80133980__obj102CamReturn_31789219
+#define func_801C2F0C func_801C2F0C__obj102CamReturn_31789219
+#define func_801C3DC8 func_801C3DC8__obj102CamReturn_31789219
+#define func_801FBB20 func_801FBB20__obj102CamReturn_31789219
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj102CamReturn_31789219
+#define obj102CamReturn_Struct obj102CamReturn_Struct__obj102CamReturn_31789219
+#define obj102CamReturn_Struct_Cam obj102CamReturn_Struct_Cam__obj102CamReturn_31789219
+#define obj102CamReturn_Struct_Holder obj102CamReturn_Struct_Holder__obj102CamReturn_31789219
+#define obj102Idle obj102Idle__obj102CamReturn_31789219
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj102CamReturn_31789219
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj102CamReturn_31789219
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 typedef struct obj109Main_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
@@ -578,7 +578,7 @@ typedef struct obj109Main_Struct_Holder {
 } obj109Main_Struct_Holder;
 extern obj109Main_Struct_Holder *D_801BBCD8;
 extern struct obj109Main_Struct_Holder *D_801BBCD0;
-typedef struct func_80241068_Struct_Cam {
+typedef struct obj102CamReturn_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -592,33 +592,33 @@ typedef struct func_80241068_Struct_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80241068_Struct_Cam;
-typedef struct func_80241068_Struct_Holder {
+} obj102CamReturn_Struct_Cam;
+typedef struct obj102CamReturn_Struct_Holder {
     u8 pad[0x2C];
-    func_80241068_Struct_Cam *unk2C;
-} func_80241068_Struct_Holder;
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+    obj102CamReturn_Struct_Cam *unk2C;
+} obj102CamReturn_Struct_Holder;
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80133980(s32);
-typedef struct func_80240EF8_Struct {
+typedef struct obj102PlayerAct5Sound_Struct {
     s16 a;
     s32 b;
     f32 c;
     s16 d;
-} func_80240EF8_Struct;
+} obj102PlayerAct5Sound_Struct;
 extern s32 func_801C2F0C(u16, void *);
 extern void func_801FBB20(void);
-void func_80241214(s32 arg0, s32 arg1);
+void obj102Idle(s32 arg0, s32 arg1);
 
-typedef struct func_80241068_Struct {
+typedef struct obj102CamReturn_Struct {
     u8 pad[0x74];
     s32 unk74;
-} func_80241068_Struct;
+} obj102CamReturn_Struct;
 extern s32 func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 extern u8 D_80246914[];
 
-#define Q ((*(func_80241068_Struct_Holder **)&D_801BBCD8)->unk2C)
+#define Q ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD8)->unk2C)
 
 #undef D_801BBCD0
 #undef D_801BBCD8
@@ -629,29 +629,29 @@ extern u8 D_80246914[];
 #undef func_801C2F0C
 #undef func_801C3DC8
 #undef func_801FBB20
-#undef func_80240EF8_Struct
-#undef func_80241068_Struct
-#undef func_80241068_Struct_Cam
-#undef func_80241068_Struct_Holder
-#undef func_80241214
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102CamReturn_Struct
+#undef obj102CamReturn_Struct_Cam
+#undef obj102CamReturn_Struct_Holder
+#undef obj102Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
-#define D_801BBCD0 D_801BBCD0__func_80241068_f60360d1
-#define D_801BBCD8 D_801BBCD8__func_80241068_f60360d1
-#define D_80246914 D_80246914__func_80241068_f60360d1
-#define func_8001EAD0 func_8001EAD0__func_80241068_f60360d1
-#define func_8001EB64 func_8001EB64__func_80241068_f60360d1
-#define func_80133980 func_80133980__func_80241068_f60360d1
-#define func_801C2F0C func_801C2F0C__func_80241068_f60360d1
-#define func_801C3DC8 func_801C3DC8__func_80241068_f60360d1
-#define func_801FBB20 func_801FBB20__func_80241068_f60360d1
-#define func_80240EF8_Struct func_80240EF8_Struct__func_80241068_f60360d1
-#define func_80241068_Struct func_80241068_Struct__func_80241068_f60360d1
-#define func_80241068_Struct_Cam func_80241068_Struct_Cam__func_80241068_f60360d1
-#define func_80241068_Struct_Holder func_80241068_Struct_Holder__func_80241068_f60360d1
-#define func_80241214 func_80241214__func_80241068_f60360d1
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241068_f60360d1
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241068_f60360d1
+#define D_801BBCD0 D_801BBCD0__obj102CamReturn_f60360d1
+#define D_801BBCD8 D_801BBCD8__obj102CamReturn_f60360d1
+#define D_80246914 D_80246914__obj102CamReturn_f60360d1
+#define func_8001EAD0 func_8001EAD0__obj102CamReturn_f60360d1
+#define func_8001EB64 func_8001EB64__obj102CamReturn_f60360d1
+#define func_80133980 func_80133980__obj102CamReturn_f60360d1
+#define func_801C2F0C func_801C2F0C__obj102CamReturn_f60360d1
+#define func_801C3DC8 func_801C3DC8__obj102CamReturn_f60360d1
+#define func_801FBB20 func_801FBB20__obj102CamReturn_f60360d1
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj102CamReturn_f60360d1
+#define obj102CamReturn_Struct obj102CamReturn_Struct__obj102CamReturn_f60360d1
+#define obj102CamReturn_Struct_Cam obj102CamReturn_Struct_Cam__obj102CamReturn_f60360d1
+#define obj102CamReturn_Struct_Holder obj102CamReturn_Struct_Holder__obj102CamReturn_f60360d1
+#define obj102Idle obj102Idle__obj102CamReturn_f60360d1
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj102CamReturn_f60360d1
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj102CamReturn_f60360d1
 typedef struct obj109Main_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
@@ -671,19 +671,19 @@ extern obj109Main_Struct_Holder *D_801BBCD8;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80133980(s32);
-typedef struct func_80240EF8_Struct {
+typedef struct obj102PlayerAct5Sound_Struct {
     s16 a;
     s32 b;
     f32 c;
     s16 d;
-} func_80240EF8_Struct;
+} obj102PlayerAct5Sound_Struct;
 extern s32 func_801C2F0C(u16, void *);
 extern void func_801FBB20(void);
-typedef struct func_80241068_Struct {
+typedef struct obj102CamReturn_Struct {
     u8 pad[0x74];
     s32 unk74;
-} func_80241068_Struct;
-typedef struct func_80241068_Struct_Cam {
+} obj102CamReturn_Struct;
+typedef struct obj102CamReturn_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -697,19 +697,19 @@ typedef struct func_80241068_Struct_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80241068_Struct_Cam;
-typedef struct func_80241068_Struct_Holder {
+} obj102CamReturn_Struct_Cam;
+typedef struct obj102CamReturn_Struct_Holder {
     u8 pad[0x2C];
-    func_80241068_Struct_Cam *unk2C;
-} func_80241068_Struct_Holder;
-void func_80241214(s32 arg0, s32 arg1);
+    obj102CamReturn_Struct_Cam *unk2C;
+} obj102CamReturn_Struct_Holder;
+void obj102Idle(s32 arg0, s32 arg1);
 extern s32 func_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
 extern u8 D_80246914[];
 
-#define CAM ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
-#define CAM2 ((*(func_80241068_Struct_Holder **)&D_801BBCD8)->unk2C)
+#define CAM ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
+#define CAM2 ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD8)->unk2C)
 
-void func_80241068(func_80241068_Struct *arg0, s32 arg1) {
+void obj102CamReturn(obj102CamReturn_Struct *arg0, s32 arg1) {
     s32 hit;
     f32 s;
 
@@ -721,7 +721,7 @@ void func_80241068(func_80241068_Struct *arg0, s32 arg1) {
         func_801C2F0C(1, 0);
         func_801FBB20();
         func_80133980(0x16E);
-        func_800058DC(arg0, (void *)func_80241214);
+        gobjSetMidProc(arg0, (void *)obj102Idle);
     }
 }
 #undef CAM
@@ -735,29 +735,29 @@ void func_80241068(func_80241068_Struct *arg0, s32 arg1) {
 #undef func_801C2F0C
 #undef func_801C3DC8
 #undef func_801FBB20
-#undef func_80240EF8_Struct
-#undef func_80241068_Struct
-#undef func_80241068_Struct_Cam
-#undef func_80241068_Struct_Holder
-#undef func_80241214
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102CamReturn_Struct
+#undef obj102CamReturn_Struct_Cam
+#undef obj102CamReturn_Struct_Holder
+#undef obj102Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
-#define D_801BBCD0 D_801BBCD0__func_80241068_31789219
-#define D_801BBCD8 D_801BBCD8__func_80241068_31789219
-#define D_80246914 D_80246914__func_80241068_31789219
-#define func_8001EAD0 func_8001EAD0__func_80241068_31789219
-#define func_8001EB64 func_8001EB64__func_80241068_31789219
-#define func_80133980 func_80133980__func_80241068_31789219
-#define func_801C2F0C func_801C2F0C__func_80241068_31789219
-#define func_801C3DC8 func_801C3DC8__func_80241068_31789219
-#define func_801FBB20 func_801FBB20__func_80241068_31789219
-#define func_80240EF8_Struct func_80240EF8_Struct__func_80241068_31789219
-#define func_80241068_Struct func_80241068_Struct__func_80241068_31789219
-#define func_80241068_Struct_Cam func_80241068_Struct_Cam__func_80241068_31789219
-#define func_80241068_Struct_Holder func_80241068_Struct_Holder__func_80241068_31789219
-#define func_80241214 func_80241214__func_80241068_31789219
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241068_31789219
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241068_31789219
+#define D_801BBCD0 D_801BBCD0__obj102CamReturn_31789219
+#define D_801BBCD8 D_801BBCD8__obj102CamReturn_31789219
+#define D_80246914 D_80246914__obj102CamReturn_31789219
+#define func_8001EAD0 func_8001EAD0__obj102CamReturn_31789219
+#define func_8001EB64 func_8001EB64__obj102CamReturn_31789219
+#define func_80133980 func_80133980__obj102CamReturn_31789219
+#define func_801C2F0C func_801C2F0C__obj102CamReturn_31789219
+#define func_801C3DC8 func_801C3DC8__obj102CamReturn_31789219
+#define func_801FBB20 func_801FBB20__obj102CamReturn_31789219
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj102CamReturn_31789219
+#define obj102CamReturn_Struct obj102CamReturn_Struct__obj102CamReturn_31789219
+#define obj102CamReturn_Struct_Cam obj102CamReturn_Struct_Cam__obj102CamReturn_31789219
+#define obj102CamReturn_Struct_Holder obj102CamReturn_Struct_Holder__obj102CamReturn_31789219
+#define obj102Idle obj102Idle__obj102CamReturn_31789219
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj102CamReturn_31789219
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj102CamReturn_31789219
 #undef P
 #undef Q
 #undef D_801BBCD0
@@ -769,26 +769,26 @@ void func_80241068(func_80241068_Struct *arg0, s32 arg1) {
 #undef func_801C2F0C
 #undef func_801C3DC8
 #undef func_801FBB20
-#undef func_80240EF8_Struct
-#undef func_80241068_Struct
-#undef func_80241068_Struct_Cam
-#undef func_80241068_Struct_Holder
-#undef func_80241214
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102CamReturn_Struct
+#undef obj102CamReturn_Struct_Cam
+#undef obj102CamReturn_Struct_Holder
+#undef obj102Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
-#define D_801BBCD0 D_801BBCD0__func_80241068
-#define D_801BBCD8 D_801BBCD8__func_80241068
-#define D_80246914 D_80246914__func_80241068
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
-#define Q ((*(func_80241068_Struct_Holder **)&D_801BBCD8)->unk2C)
-#define func_8001EAD0 func_8001EAD0__func_80241068
-#define func_8001EB64 func_8001EB64__func_80241068
-#define func_80133980 func_80133980__func_80241068
-#define func_801C3DC8 func_801C3DC8__func_80241068
-#define func_801FBB20 func_801FBB20__func_80241068
-#define func_80241214 func_80241214__func_80241068
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241068
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241068
+#define D_801BBCD0 D_801BBCD0__obj102CamReturn
+#define D_801BBCD8 D_801BBCD8__obj102CamReturn
+#define D_80246914 D_80246914__obj102CamReturn
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
+#define Q ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD8)->unk2C)
+#define func_8001EAD0 func_8001EAD0__obj102CamReturn
+#define func_8001EB64 func_8001EB64__obj102CamReturn
+#define func_80133980 func_80133980__obj102CamReturn
+#define func_801C3DC8 func_801C3DC8__obj102CamReturn
+#define func_801FBB20 func_801FBB20__obj102CamReturn
+#define obj102Idle obj102Idle__obj102CamReturn
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj102CamReturn
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj102CamReturn
 #undef P
 #undef Q
 #undef D_801BBCD0
@@ -799,12 +799,12 @@ void func_80241068(func_80241068_Struct *arg0, s32 arg1) {
 #undef func_80133980
 #undef func_801C3DC8
 #undef func_801FBB20
-#undef func_80241214
+#undef obj102Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
 
 
-void func_80241214(s32 arg0, s32 arg1) {
+void obj102Idle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -812,8 +812,8 @@ void func_80241214(s32 arg0, s32 arg1) {
 }
 
 #define func_80126CC0 func_80126CC0__obj104Init
-#define func_802413A0 func_802413A0__obj104Init
-#define func_802418D4 func_802418D4__obj104Init
+#define obj104WaitPlayer obj104WaitPlayer__obj104Init
+#define obj104Idle obj104Idle__obj104Init
 struct obj104Init_Inner {
     u8 pad0[0x4];
     f32 u4;
@@ -833,8 +833,8 @@ struct obj104Init_Outer {
     u8 pad[0x30];
     struct obj104Init_Inner *unk30;
 };
-void func_802413A0(void *arg0, s32 arg1);
-void func_802418D4(s32 arg0, s32 arg1);
+void obj104WaitPlayer(void *arg0, s32 arg1);
+void obj104Idle(s32 arg0, s32 arg1);
 extern s32 func_80126CC0(s32, void *);
 struct obj104Init_Buf {
     s32 w0;
@@ -851,8 +851,8 @@ void obj104Init(s32 arg0, struct obj104Init_Outer **arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp20 = *(struct obj104Init_Buf *)&D_80164F40;
         sp20.w4 = 0x80000600;
-        func_80005E44(arg0, &sp20);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp20);
+        gobjCollectDobjs(arg0);
         func_8012C89C((void *)arg0, 0, 0x292, 2);
         (*arg1)->unk30->u24 |= 0x400;
         (*arg1)->unk30->u30 = (s32)D_8017AF90 | 0x40000000;
@@ -865,44 +865,44 @@ void obj104Init(s32 arg0, struct obj104Init_Outer **arg1) {
         (*arg1)->unk30->u4F = D_801BBBF0[0xF35];
         if (func_80133A24(0x171) != 0) {
             func_8012C89C((void *)arg0, 0, 0x292, 3);
-            func_800058DC((void *)arg0, (void *)func_802418D4);
+            gobjSetMidProc((void *)arg0, (void *)obj104Idle);
             return;
         }
-        func_800058DC((void *)arg0, (void *)func_802413A0);
+        gobjSetMidProc((void *)arg0, (void *)obj104WaitPlayer);
     }
 }
 #undef func_80126CC0
-#undef func_802413A0
-#undef func_802418D4
+#undef obj104WaitPlayer
+#undef obj104Idle
 
 
 s32 func_80126944(void);
 s32 func_801C3B20(void);
-#define func_80241420 func_80241420__decl514
-extern void func_80241420(void *, s32);
+#define obj104PlayerAct6 obj104PlayerAct6__decl514
+extern void obj104PlayerAct6(void *, s32);
 
-void func_802413A0(void *arg0, s32 arg1) {
+void obj104WaitPlayer(void *arg0, s32 arg1) {
     if (func_80126944() == 0) {
         if (func_801C3D20(-180.0f, -90.0f, 20.0f) != 0) {
             if (func_801C3B20() == 0) {
                 func_801FBB30();
                 func_801C3B2C(2);
                 func_801C3B10(1);
-                func_800058DC(arg0, func_80241420);
+                gobjSetMidProc(arg0, obj104PlayerAct6);
             }
         }
     }
 }
-#undef func_80241420
+#undef obj104PlayerAct6
 
-#define func_801C2FF8 func_801C2FF8__func_80241420
-#define func_802414B8 func_802414B8__func_80241420
-#define func_80241420 func_80241420_x
-extern void func_802414B8(void *arg0, s32 arg1);
-#undef func_80241420
+#define func_801C2FF8 func_801C2FF8__obj104PlayerAct6
+#define obj104PlayerAct5 obj104PlayerAct5__obj104PlayerAct6
+#define obj104PlayerAct6 obj104PlayerAct6_x
+extern void obj104PlayerAct5(void *arg0, s32 arg1);
+#undef obj104PlayerAct6
 extern s32 func_801C2FF8();
 
-struct func_80241420_Struct {
+struct obj104PlayerAct6_Struct {
     f32 a;
     f32 b;
     f32 c;
@@ -914,8 +914,8 @@ struct func_80241420_Struct {
     s16 i;
 };
 
-void func_80241420(void *arg0, s32 arg1) {
-    struct func_80241420_Struct s;
+void obj104PlayerAct6(void *arg0, s32 arg1) {
+    struct obj104PlayerAct6_Struct s;
 
     if (func_801C2FF8() != 0) {
         s.a = -180.0f;
@@ -928,16 +928,16 @@ void func_80241420(void *arg0, s32 arg1) {
         s.h = 0x5A;
         s.i = 0x1800;
         func_801C2F0C(6, (void *)&s);
-        func_800058DC(arg0, (void *)func_802414B8);
+        gobjSetMidProc(arg0, (void *)obj104PlayerAct5);
     }
 }
 #undef func_801C2FF8
-#undef func_802414B8
+#undef obj104PlayerAct5
 
-#define func_80241524 func_80241524__func_802414B8
-extern void func_80241524();
+#define obj104SetModel obj104SetModel__obj104PlayerAct5
+extern void obj104SetModel();
 
-struct func_802414B8_Struct {
+struct obj104PlayerAct5_Struct {
     s16 a;
     s32 b;
     f32 c;
@@ -945,8 +945,8 @@ struct func_802414B8_Struct {
     u8 pad[0x10];
 };
 
-void func_802414B8(void *arg0, s32 arg1) {
-    struct func_802414B8_Struct sp18;
+void obj104PlayerAct5(void *arg0, s32 arg1) {
+    struct obj104PlayerAct5_Struct sp18;
 
     if (func_801C3044() == 0) {
         sp18.a = 0x1000;
@@ -954,45 +954,45 @@ void func_802414B8(void *arg0, s32 arg1) {
         sp18.d = 0xF;
         sp18.c = 3.0f;
         func_801C2F0C(5, (void *) &sp18);
-        func_800058DC(arg0, (void *) func_80241524);
+        gobjSetMidProc(arg0, (void *) obj104SetModel);
     }
 }
-#undef func_80241524
+#undef obj104SetModel
 
-#define func_802415B4 func_802415B4__func_80241524
+#define obj104CutCamera obj104CutCamera__obj104SetModel
 
-struct func_80241524_Struct {
+struct obj104SetModel_Struct {
     u8 pad[0x3C];
     s16 unk3C;
 };
 
 extern void func_8001E978(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-extern void func_802415B4();
+extern void obj104CutCamera();
 extern s16 D_80089354;
 
-void func_80241524(struct func_80241524_Struct *arg0, s32 arg1) {
+void obj104SetModel(struct obj104SetModel_Struct *arg0, s32 arg1) {
     if (func_801C3044() == 0) {
         func_8012C89C(arg0, 0, 0x292, 3);
         D_80089354 = 0;
         func_8001E978(arg0, 0, 0, 0, 0x14, 0, 1, 0);
         arg0->unk3C = 0;
-        func_80020718(0x153);
-        func_800058DC(arg0, func_802415B4);
+        sndPlay(0x153);
+        gobjSetMidProc(arg0, obj104CutCamera);
     }
 }
-#undef func_802415B4
+#undef obj104CutCamera
 
 
-struct func_802415B4_Struct {
+struct obj104CutCamera_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
 extern u8 D_80246948[];
 
-extern void func_802416EC();
+extern void obj104CamReturn();
 
 extern void contPakRumbleInitAll(void);
-void func_802415B4(struct func_802415B4_Struct *arg0, s32 arg1) {
+void obj104CutCamera(struct obj104CutCamera_Struct *arg0, s32 arg1) {
     if (arg0->unk3C == 0x19) {
         contPakRumbleInitAll();
     }
@@ -1001,28 +1001,28 @@ void func_802415B4(struct func_802415B4_Struct *arg0, s32 arg1) {
         D_80089354 = 0;
         func_8001E978(arg0, 0, 0, 0, 0x14, 0, 2, 0);
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_802416EC);
+        gobjSetMidProc(arg0, obj104CamReturn);
     }
 }
 
-#define D_801BBCD0 D_801BBCD0__func_802416EC
-#define D_8024697C D_8024697C__func_802416EC
-#define contPakRumbleInitAll contPakRumbleInitAll__func_802416EC
-#define func_8001EAD0 func_8001EAD0__func_802416EC
-#define func_8001EB64 func_8001EB64__func_802416EC
-#define func_80133980 func_80133980__func_802416EC
-#define func_801505AC func_801505AC__func_802416EC
-#define func_801C2F0C func_801C2F0C__func_802416EC
-#define func_801FBB20 func_801FBB20__func_802416EC
-#define func_80240EF8_Struct func_80240EF8_Struct__func_802416EC
-#define func_80241068_Struct_Cam func_80241068_Struct_Cam__func_802416EC
-#define func_80241068_Struct_Holder func_80241068_Struct_Holder__func_802416EC
-#define func_802418D4 func_802418D4__func_802416EC
-#define func_80241DB4_A func_80241DB4_A__func_802416EC
-#define func_80241DB4_Struct func_80241DB4_Struct__func_802416EC
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_802416EC
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_802416EC
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+#define D_801BBCD0 D_801BBCD0__obj104CamReturn
+#define D_8024697C D_8024697C__obj104CamReturn
+#define contPakRumbleInitAll contPakRumbleInitAll__obj104CamReturn
+#define func_8001EAD0 func_8001EAD0__obj104CamReturn
+#define func_8001EB64 func_8001EB64__obj104CamReturn
+#define func_80133980 func_80133980__obj104CamReturn
+#define func_801505AC func_801505AC__obj104CamReturn
+#define func_801C2F0C func_801C2F0C__obj104CamReturn
+#define func_801FBB20 func_801FBB20__obj104CamReturn
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj104CamReturn
+#define obj102CamReturn_Struct_Cam obj102CamReturn_Struct_Cam__obj104CamReturn
+#define obj102CamReturn_Struct_Holder obj102CamReturn_Struct_Holder__obj104CamReturn
+#define obj104Idle obj104Idle__obj104CamReturn
+#define obj105CamReturn_A obj105CamReturn_A__obj104CamReturn
+#define obj105CamReturn_Struct obj105CamReturn_Struct__obj104CamReturn
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj104CamReturn
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj104CamReturn
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 typedef struct obj109Main_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
@@ -1038,7 +1038,7 @@ typedef struct obj109Main_Struct_Holder {
     obj109Main_Struct_Cam *unk2C;
 } obj109Main_Struct_Holder;
 extern struct obj109Main_Struct_Holder *D_801BBCD0;
-typedef struct func_80241068_Struct_Cam {
+typedef struct obj102CamReturn_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -1052,40 +1052,40 @@ typedef struct func_80241068_Struct_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80241068_Struct_Cam;
-typedef struct func_80241068_Struct_Holder {
+} obj102CamReturn_Struct_Cam;
+typedef struct obj102CamReturn_Struct_Holder {
     u8 pad[0x2C];
-    func_80241068_Struct_Cam *unk2C;
-} func_80241068_Struct_Holder;
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+    obj102CamReturn_Struct_Cam *unk2C;
+} obj102CamReturn_Struct_Holder;
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 extern void contPakRumbleInitAll();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80133980(s32);
-struct func_80241DB4_Struct {
+struct obj105CamReturn_Struct {
     u8 pad[0x93];
     u8 unk93;
     f32 unk94;
     u8 pad2[0xA0 - 0x98];
     u16 unkA0;
 };
-extern struct func_80241DB4_Struct *func_801505AC(s32);
-typedef struct func_80240EF8_Struct {
+extern struct obj105CamReturn_Struct *func_801505AC(s32);
+typedef struct obj102PlayerAct5Sound_Struct {
     s16 a;
     s32 b;
     f32 c;
     s16 d;
-} func_80240EF8_Struct;
+} obj102PlayerAct5Sound_Struct;
 extern s32 func_801C2F0C(u16, void *);
 extern void func_801FBB20(void);
-void func_802418D4(s32 arg0, s32 arg1);
-struct func_80241DB4_A { u8 pad[0x3C]; u16 unk3C; };
+void obj104Idle(s32 arg0, s32 arg1);
+struct obj105CamReturn_A { u8 pad[0x3C]; u16 unk3C; };
 
 
 extern u8 D_8024697C[];
 
-void func_802416EC(struct func_80241DB4_A *arg0, s32 arg1) {
-    struct func_80241DB4_Struct *o;
+void obj104CamReturn(struct obj105CamReturn_A *arg0, s32 arg1) {
+    struct obj105CamReturn_Struct *o;
     s32 v;
     f32 t;
     f32 s;
@@ -1112,7 +1112,7 @@ void func_802416EC(struct func_80241DB4_A *arg0, s32 arg1) {
         contPakRumbleInitAll();
         func_801FBB20();
         func_80133980(0x171);
-        func_800058DC(arg0, func_802418D4);
+        gobjSetMidProc(arg0, obj104Idle);
     }
 }
 #undef P
@@ -1125,17 +1125,17 @@ void func_802416EC(struct func_80241DB4_A *arg0, s32 arg1) {
 #undef func_801505AC
 #undef func_801C2F0C
 #undef func_801FBB20
-#undef func_80240EF8_Struct
-#undef func_80241068_Struct_Cam
-#undef func_80241068_Struct_Holder
-#undef func_802418D4
-#undef func_80241DB4_A
-#undef func_80241DB4_Struct
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102CamReturn_Struct_Cam
+#undef obj102CamReturn_Struct_Holder
+#undef obj104Idle
+#undef obj105CamReturn_A
+#undef obj105CamReturn_Struct
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
 
 
-void func_802418D4(s32 arg0, s32 arg1) {
+void obj104Idle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -1143,10 +1143,10 @@ void func_802418D4(s32 arg0, s32 arg1) {
 }
 
 #define func_80126CC0 func_80126CC0__obj105Init
-#define func_80241A68 func_80241A68__obj105Init
-#define func_80241FD4 func_80241FD4__obj105Init
-void func_80241A68(void *arg0, s32 arg1);
-void func_80241FD4(s32 arg0, s32 arg1);
+#define obj105WaitPlayer obj105WaitPlayer__obj105Init
+#define obj105Idle obj105Idle__obj105Init
+void obj105WaitPlayer(void *arg0, s32 arg1);
+void obj105Idle(s32 arg0, s32 arg1);
 
 typedef struct obj105Init_Struct_In {
     u8 pad0[0x4];
@@ -1179,8 +1179,8 @@ void obj105Init(s32 arg0, obj105Init_Struct_Out **arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp20 = *(obj105Init_Struct_Q *)&D_80164F40;
         sp20.b =0x80000600;
-        func_80005E44(arg0, &sp20);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp20);
+        gobjCollectDobjs(arg0);
         func_8012C89C((void *)arg0, 0, 0x292, 4);
         (*arg1)->unk30->unk24 |= 0x400;
         (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
@@ -1193,37 +1193,37 @@ void obj105Init(s32 arg0, obj105Init_Struct_Out **arg1) {
         (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
         if (func_80133A24(0x172) != 0) {
             func_8012C89C((void *)arg0, 0, 0x292, 5);
-            func_800058DC((void *)arg0, func_80241FD4);
+            gobjSetMidProc((void *)arg0, obj105Idle);
             return;
         }
         func_80133980(0x2A1);
-        func_800058DC((void *)arg0, func_80241A68);
+        gobjSetMidProc((void *)arg0, obj105WaitPlayer);
     }
 }
 #undef func_80126CC0
-#undef func_80241A68
-#undef func_80241FD4
+#undef obj105WaitPlayer
+#undef obj105Idle
 
-#define func_80241AE8 func_80241AE8__func_80241A68
+#define obj105PlayerAct6 obj105PlayerAct6__obj105WaitPlayer
 
-extern void func_80241AE8();
+extern void obj105PlayerAct6();
 
-void func_80241A68(void *arg0, s32 arg1) {
+void obj105WaitPlayer(void *arg0, s32 arg1) {
     if (func_80126944() == 0) {
         if (func_801C3D20(-180.0f, 100.0f, 20.0f) != 0) {
             if (func_801C3B20() == 0) {
                 func_801FBB30();
                 func_801C3B2C(2);
                 func_801C3B10(1);
-                func_800058DC(arg0, func_80241AE8);
+                gobjSetMidProc(arg0, obj105PlayerAct6);
             }
         }
     }
 }
-#undef func_80241AE8
+#undef obj105PlayerAct6
 
-#define func_80241B80 func_80241B80__func_80241AE8
-struct func_80241AE8_Struct {
+#define obj105PlayerAct5 obj105PlayerAct5__obj105PlayerAct6
+struct obj105PlayerAct6_Struct {
     f32 a, b, c;
     s16 d; s16 pad;
     s32 e;
@@ -1231,9 +1231,9 @@ struct func_80241AE8_Struct {
     s16 g, h, i;
 };
 extern s32 func_801C2FF8();
-extern void func_80241B80(void *arg0, s32 arg1);
-void func_80241AE8(s32 arg0, s32 arg1) {
-    struct func_80241AE8_Struct s;
+extern void obj105PlayerAct5(void *arg0, s32 arg1);
+void obj105PlayerAct6(s32 arg0, s32 arg1) {
+    struct obj105PlayerAct6_Struct s;
     if (func_801C2FF8() != 0) {
         s.a = -180.0f;
         s.b = 100.0f;
@@ -1244,16 +1244,16 @@ void func_80241AE8(s32 arg0, s32 arg1) {
         s.g = 0;
         s.h = 0x5A;
         s.i = 0x1800;
-        func_801C2F0C(6, (struct func_80240EF8_Struct *)&s);
-        func_800058DC(arg0, func_80241B80);
+        func_801C2F0C(6, (struct obj102PlayerAct5Sound_Struct *)&s);
+        gobjSetMidProc(arg0, obj105PlayerAct5);
     }
 }
-#undef func_80241B80
+#undef obj105PlayerAct5
 
-#define func_80241BEC func_80241BEC__func_80241B80
-extern void func_80241BEC();
+#define obj105SetModel obj105SetModel__obj105PlayerAct5
+extern void obj105SetModel();
 
-struct func_80241B80_Struct {
+struct obj105PlayerAct5_Struct {
     s16 a;
     s32 b;
     f32 c;
@@ -1261,8 +1261,8 @@ struct func_80241B80_Struct {
     u8 pad[0x10];
 };
 
-void func_80241B80(void *arg0, s32 arg1) {
-    struct func_80241B80_Struct sp18;
+void obj105PlayerAct5(void *arg0, s32 arg1) {
+    struct obj105PlayerAct5_Struct sp18;
 
     if (func_801C3044() == 0) {
         sp18.a = 0x1000;
@@ -1270,48 +1270,48 @@ void func_80241B80(void *arg0, s32 arg1) {
         sp18.d = 0xF;
         sp18.c = 3.0f;
         func_801C2F0C(5, (void *) &sp18);
-        func_800058DC(arg0, (void *) func_80241BEC);
+        gobjSetMidProc(arg0, (void *) obj105SetModel);
     }
 }
-#undef func_80241BEC
+#undef obj105SetModel
 
 
-struct func_80241BEC_Struct {
+struct obj105SetModel_Struct {
     u8 pad[0x3C];
     s16 unk3C;
 };
 
-#define func_80241C7C func_80241C7C__decl789
-extern void func_80241C7C(void *, s32);
+#define obj105CutCamera obj105CutCamera__decl789
+extern void obj105CutCamera(void *, s32);
 
-void func_80241BEC(struct func_80241BEC_Struct *arg0, s32 arg1) {
+void obj105SetModel(struct obj105SetModel_Struct *arg0, s32 arg1) {
     if (func_801C3044() == 0) {
         func_8012C89C(arg0, 0, 0x292, 5);
         D_80089354 = 0;
         func_8001E978(arg0, 0, 0, 0, 0x14, 0, 1, 0);
         arg0->unk3C = 0;
-        func_80020718(0x153);
-        func_800058DC(arg0, func_80241C7C);
+        sndPlay(0x153);
+        gobjSetMidProc(arg0, obj105CutCamera);
     }
 }
-#undef func_80241C7C
+#undef obj105CutCamera
 
 
 
-#define D_802469B0 D_802469B0__func_80241C7C
-#define D_80246A70 D_80246A70__func_80241C7C
-#define D_80246A74 D_80246A74__func_80241C7C
-#define D_80246A78 D_80246A78__func_80241C7C
-#define D_80246A7C D_80246A7C__func_80241C7C
-#define D_80246A80 D_80246A80__func_80241C7C
-#define D_80246A84 D_80246A84__func_80241C7C
-#define contPakRumbleInitAll contPakRumbleInitAll__func_80241C7C
-#define func_80241DB4 func_80241DB4__func_80241C7C
-#define func_80241DB4_A func_80241DB4_A__func_80241C7C
-struct func_80241DB4_A { u8 pad[0x3C]; u16 unk3C; };
-extern void func_80241DB4(struct func_80241DB4_A *arg0, s32 arg1);
+#define D_802469B0 D_802469B0__obj105CutCamera
+#define D_80246A70 D_80246A70__obj105CutCamera
+#define D_80246A74 D_80246A74__obj105CutCamera
+#define D_80246A78 D_80246A78__obj105CutCamera
+#define D_80246A7C D_80246A7C__obj105CutCamera
+#define D_80246A80 D_80246A80__obj105CutCamera
+#define D_80246A84 D_80246A84__obj105CutCamera
+#define contPakRumbleInitAll contPakRumbleInitAll__obj105CutCamera
+#define obj105CamReturn obj105CamReturn__obj105CutCamera
+#define obj105CamReturn_A obj105CamReturn_A__obj105CutCamera
+struct obj105CamReturn_A { u8 pad[0x3C]; u16 unk3C; };
+extern void obj105CamReturn(struct obj105CamReturn_A *arg0, s32 arg1);
 
-struct func_80241C7C_Struct {
+struct obj105CutCamera_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
@@ -1324,7 +1324,7 @@ extern f32 D_80246A70;
 extern f32 D_80246A78;
 extern f32 D_80246A80;
 
-void func_80241C7C(struct func_80241C7C_Struct *arg0, s32 arg1) {
+void obj105CutCamera(struct obj105CutCamera_Struct *arg0, s32 arg1) {
     if (arg0->unk3C == 0x19) {
         contPakRumbleInitAll();
     }
@@ -1333,7 +1333,7 @@ void func_80241C7C(struct func_80241C7C_Struct *arg0, s32 arg1) {
         D_80089354 = 0;
         func_8001E978(arg0, 0, 0, 0, 0x14, 0, 2, 0);
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_80241DB4);
+        gobjSetMidProc(arg0, obj105CamReturn);
     }
 }
 #undef D_802469B0
@@ -1344,24 +1344,24 @@ void func_80241C7C(struct func_80241C7C_Struct *arg0, s32 arg1) {
 #undef D_80246A80
 #undef D_80246A84
 #undef contPakRumbleInitAll
-#undef func_80241DB4
-#undef func_80241DB4_A
+#undef obj105CamReturn
+#undef obj105CamReturn_A
 
-#define D_801BBCD0 D_801BBCD0__func_80241DB4
-#define D_802469E4 D_802469E4__func_80241DB4
-#define contPakRumbleInitAll contPakRumbleInitAll__func_80241DB4
-#define func_8001EAD0 func_8001EAD0__func_80241DB4
-#define func_8001EB64 func_8001EB64__func_80241DB4
-#define func_80126820 func_80126820__func_80241DB4
-#define func_801339D0 func_801339D0__func_80241DB4
-#define func_801505AC func_801505AC__func_80241DB4
-#define func_801FBB20 func_801FBB20__func_80241DB4
-#define func_80240EF8_Struct func_80240EF8_Struct__func_80241DB4
-#define func_80241068_Struct_Cam func_80241068_Struct_Cam__func_80241DB4
-#define func_80241068_Struct_Holder func_80241068_Struct_Holder__func_80241DB4
-#define func_80241FD4 func_80241FD4__func_80241DB4
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241DB4
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241DB4
+#define D_801BBCD0 D_801BBCD0__obj105CamReturn
+#define D_802469E4 D_802469E4__obj105CamReturn
+#define contPakRumbleInitAll contPakRumbleInitAll__obj105CamReturn
+#define func_8001EAD0 func_8001EAD0__obj105CamReturn
+#define func_8001EB64 func_8001EB64__obj105CamReturn
+#define func_80126820 func_80126820__obj105CamReturn
+#define func_801339D0 func_801339D0__obj105CamReturn
+#define func_801505AC func_801505AC__obj105CamReturn
+#define func_801FBB20 func_801FBB20__obj105CamReturn
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj105CamReturn
+#define obj102CamReturn_Struct_Cam obj102CamReturn_Struct_Cam__obj105CamReturn
+#define obj102CamReturn_Struct_Holder obj102CamReturn_Struct_Holder__obj105CamReturn
+#define obj105Idle obj105Idle__obj105CamReturn
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj105CamReturn
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj105CamReturn
 typedef struct obj109Main_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
@@ -1377,7 +1377,7 @@ typedef struct obj109Main_Struct_Holder {
     obj109Main_Struct_Cam *unk2C;
 } obj109Main_Struct_Holder;
 extern struct obj109Main_Struct_Holder *D_801BBCD0;
-typedef struct func_80241068_Struct_Cam {
+typedef struct obj102CamReturn_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -1391,38 +1391,38 @@ typedef struct func_80241068_Struct_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80241068_Struct_Cam;
-typedef struct func_80241068_Struct_Holder {
+} obj102CamReturn_Struct_Cam;
+typedef struct obj102CamReturn_Struct_Holder {
     u8 pad[0x2C];
-    func_80241068_Struct_Cam *unk2C;
-} func_80241068_Struct_Holder;
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+    obj102CamReturn_Struct_Cam *unk2C;
+} obj102CamReturn_Struct_Holder;
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 extern void contPakRumbleInitAll();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-typedef struct func_80240EF8_Struct {
+typedef struct obj102PlayerAct5Sound_Struct {
     s16 a;
     s32 b;
     f32 c;
     s16 d;
-} func_80240EF8_Struct;
+} obj102PlayerAct5Sound_Struct;
 extern void func_801FBB20(void);
-void func_80241FD4(s32 arg0, s32 arg1);
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+void obj105Idle(s32 arg0, s32 arg1);
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 
 extern void func_801339D0(s32);
 extern s32 func_80126820(u16);
-struct func_80241DB4_Struct {
+struct obj105CamReturn_Struct {
     u8 pad[0x93];
     u8 unk93;
     f32 unk94;
     u8 pad2[0xA0 - 0x98];
     u16 unkA0;
 };
-extern struct func_80241DB4_Struct *func_801505AC(s32);
+extern struct obj105CamReturn_Struct *func_801505AC(s32);
 extern u8 D_802469E4[];
 
-struct func_80241DB4_A { u8 pad[0x3C]; u16 unk3C; };
+struct obj105CamReturn_A { u8 pad[0x3C]; u16 unk3C; };
 
 #undef D_801BBCD0
 #undef D_802469E4
@@ -1434,31 +1434,31 @@ struct func_80241DB4_A { u8 pad[0x3C]; u16 unk3C; };
 #undef func_801339D0
 #undef func_801505AC
 #undef func_801FBB20
-#undef func_80240EF8_Struct
-#undef func_80241068_Struct_Cam
-#undef func_80241068_Struct_Holder
-#undef func_80241FD4
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102CamReturn_Struct_Cam
+#undef obj102CamReturn_Struct_Holder
+#undef obj105Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
-#define D_801BBCD0 D_801BBCD0__func_80241DB4_eaa42538
-#define D_802469E4 D_802469E4__func_80241DB4_eaa42538
-#define contPakRumbleInitAll contPakRumbleInitAll__func_80241DB4_eaa42538
-#define func_8001EAD0 func_8001EAD0__func_80241DB4_eaa42538
-#define func_8001EB64 func_8001EB64__func_80241DB4_eaa42538
-#define func_80126820 func_80126820__func_80241DB4_eaa42538
-#define func_801339D0 func_801339D0__func_80241DB4_eaa42538
-#define func_801505AC func_801505AC__func_80241DB4_eaa42538
-#define func_801C2F0C func_801C2F0C__func_80241DB4_eaa42538
-#define func_801FBB20 func_801FBB20__func_80241DB4_eaa42538
-#define func_80240EF8_Struct func_80240EF8_Struct__func_80241DB4_eaa42538
-#define func_80241068_Struct_Cam func_80241068_Struct_Cam__func_80241DB4_eaa42538
-#define func_80241068_Struct_Holder func_80241068_Struct_Holder__func_80241DB4_eaa42538
-#define func_80241DB4_A func_80241DB4_A__func_80241DB4_eaa42538
-#define func_80241DB4_Struct func_80241DB4_Struct__func_80241DB4_eaa42538
-#define func_80241FD4 func_80241FD4__func_80241DB4_eaa42538
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241DB4_eaa42538
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241DB4_eaa42538
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+#define D_801BBCD0 D_801BBCD0__obj105CamReturn_eaa42538
+#define D_802469E4 D_802469E4__obj105CamReturn_eaa42538
+#define contPakRumbleInitAll contPakRumbleInitAll__obj105CamReturn_eaa42538
+#define func_8001EAD0 func_8001EAD0__obj105CamReturn_eaa42538
+#define func_8001EB64 func_8001EB64__obj105CamReturn_eaa42538
+#define func_80126820 func_80126820__obj105CamReturn_eaa42538
+#define func_801339D0 func_801339D0__obj105CamReturn_eaa42538
+#define func_801505AC func_801505AC__obj105CamReturn_eaa42538
+#define func_801C2F0C func_801C2F0C__obj105CamReturn_eaa42538
+#define func_801FBB20 func_801FBB20__obj105CamReturn_eaa42538
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj105CamReturn_eaa42538
+#define obj102CamReturn_Struct_Cam obj102CamReturn_Struct_Cam__obj105CamReturn_eaa42538
+#define obj102CamReturn_Struct_Holder obj102CamReturn_Struct_Holder__obj105CamReturn_eaa42538
+#define obj105CamReturn_A obj105CamReturn_A__obj105CamReturn_eaa42538
+#define obj105CamReturn_Struct obj105CamReturn_Struct__obj105CamReturn_eaa42538
+#define obj105Idle obj105Idle__obj105CamReturn_eaa42538
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj105CamReturn_eaa42538
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj105CamReturn_eaa42538
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 typedef struct obj109Main_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
@@ -1474,7 +1474,7 @@ typedef struct obj109Main_Struct_Holder {
     obj109Main_Struct_Cam *unk2C;
 } obj109Main_Struct_Holder;
 extern struct obj109Main_Struct_Holder *D_801BBCD0;
-typedef struct func_80241068_Struct_Cam {
+typedef struct obj102CamReturn_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -1488,33 +1488,33 @@ typedef struct func_80241068_Struct_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80241068_Struct_Cam;
-typedef struct func_80241068_Struct_Holder {
+} obj102CamReturn_Struct_Cam;
+typedef struct obj102CamReturn_Struct_Holder {
     u8 pad[0x2C];
-    func_80241068_Struct_Cam *unk2C;
-} func_80241068_Struct_Holder;
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+    obj102CamReturn_Struct_Cam *unk2C;
+} obj102CamReturn_Struct_Holder;
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 extern void contPakRumbleInitAll();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-struct func_80241DB4_Struct {
+struct obj105CamReturn_Struct {
     u8 pad[0x93];
     u8 unk93;
     f32 unk94;
     u8 pad2[0xA0 - 0x98];
     u16 unkA0;
 };
-extern struct func_80241DB4_Struct *func_801505AC(s32);
-typedef struct func_80240EF8_Struct {
+extern struct obj105CamReturn_Struct *func_801505AC(s32);
+typedef struct obj102PlayerAct5Sound_Struct {
     s16 a;
     s32 b;
     f32 c;
     s16 d;
-} func_80240EF8_Struct;
+} obj102PlayerAct5Sound_Struct;
 extern s32 func_801C2F0C(u16, void *);
 extern void func_801FBB20(void);
-struct func_80241DB4_A { u8 pad[0x3C]; u16 unk3C; };
-void func_80241FD4(s32 arg0, s32 arg1);
+struct obj105CamReturn_A { u8 pad[0x3C]; u16 unk3C; };
+void obj105Idle(s32 arg0, s32 arg1);
 extern void func_801339D0(s32);
 extern s32 func_80126820(u16);
 extern u8 D_802469E4[];
@@ -1530,33 +1530,33 @@ extern u8 D_802469E4[];
 #undef func_801505AC
 #undef func_801C2F0C
 #undef func_801FBB20
-#undef func_80240EF8_Struct
-#undef func_80241068_Struct_Cam
-#undef func_80241068_Struct_Holder
-#undef func_80241DB4_A
-#undef func_80241DB4_Struct
-#undef func_80241FD4
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102CamReturn_Struct_Cam
+#undef obj102CamReturn_Struct_Holder
+#undef obj105CamReturn_A
+#undef obj105CamReturn_Struct
+#undef obj105Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
-#define D_801BBCD0 D_801BBCD0__func_80241DB4_f5662e55
-#define D_802469E4 D_802469E4__func_80241DB4_f5662e55
-#define contPakRumbleInitAll contPakRumbleInitAll__func_80241DB4_f5662e55
-#define func_8001EAD0 func_8001EAD0__func_80241DB4_f5662e55
-#define func_8001EB64 func_8001EB64__func_80241DB4_f5662e55
-#define func_80126820 func_80126820__func_80241DB4_f5662e55
-#define func_801339D0 func_801339D0__func_80241DB4_f5662e55
-#define func_801505AC func_801505AC__func_80241DB4_f5662e55
-#define func_801C2F0C func_801C2F0C__func_80241DB4_f5662e55
-#define func_801FBB20 func_801FBB20__func_80241DB4_f5662e55
-#define func_80240EF8_Struct func_80240EF8_Struct__func_80241DB4_f5662e55
-#define func_80241068_Struct_Cam func_80241068_Struct_Cam__func_80241DB4_f5662e55
-#define func_80241068_Struct_Holder func_80241068_Struct_Holder__func_80241DB4_f5662e55
-#define func_80241DB4_A func_80241DB4_A__func_80241DB4_f5662e55
-#define func_80241DB4_Struct func_80241DB4_Struct__func_80241DB4_f5662e55
-#define func_80241FD4 func_80241FD4__func_80241DB4_f5662e55
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241DB4_f5662e55
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241DB4_f5662e55
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+#define D_801BBCD0 D_801BBCD0__obj105CamReturn_f5662e55
+#define D_802469E4 D_802469E4__obj105CamReturn_f5662e55
+#define contPakRumbleInitAll contPakRumbleInitAll__obj105CamReturn_f5662e55
+#define func_8001EAD0 func_8001EAD0__obj105CamReturn_f5662e55
+#define func_8001EB64 func_8001EB64__obj105CamReturn_f5662e55
+#define func_80126820 func_80126820__obj105CamReturn_f5662e55
+#define func_801339D0 func_801339D0__obj105CamReturn_f5662e55
+#define func_801505AC func_801505AC__obj105CamReturn_f5662e55
+#define func_801C2F0C func_801C2F0C__obj105CamReturn_f5662e55
+#define func_801FBB20 func_801FBB20__obj105CamReturn_f5662e55
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj105CamReturn_f5662e55
+#define obj102CamReturn_Struct_Cam obj102CamReturn_Struct_Cam__obj105CamReturn_f5662e55
+#define obj102CamReturn_Struct_Holder obj102CamReturn_Struct_Holder__obj105CamReturn_f5662e55
+#define obj105CamReturn_A obj105CamReturn_A__obj105CamReturn_f5662e55
+#define obj105CamReturn_Struct obj105CamReturn_Struct__obj105CamReturn_f5662e55
+#define obj105Idle obj105Idle__obj105CamReturn_f5662e55
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj105CamReturn_f5662e55
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj105CamReturn_f5662e55
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 typedef struct obj109Main_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
@@ -1572,7 +1572,7 @@ typedef struct obj109Main_Struct_Holder {
     obj109Main_Struct_Cam *unk2C;
 } obj109Main_Struct_Holder;
 extern struct obj109Main_Struct_Holder *D_801BBCD0;
-typedef struct func_80241068_Struct_Cam {
+typedef struct obj102CamReturn_Struct_Cam {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -1586,41 +1586,41 @@ typedef struct func_80241068_Struct_Cam {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_80241068_Struct_Cam;
-typedef struct func_80241068_Struct_Holder {
+} obj102CamReturn_Struct_Cam;
+typedef struct obj102CamReturn_Struct_Holder {
     u8 pad[0x2C];
-    func_80241068_Struct_Cam *unk2C;
-} func_80241068_Struct_Holder;
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
+    obj102CamReturn_Struct_Cam *unk2C;
+} obj102CamReturn_Struct_Holder;
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
 extern void contPakRumbleInitAll();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-struct func_80241DB4_Struct {
+struct obj105CamReturn_Struct {
     u8 pad[0x93];
     u8 unk93;
     f32 unk94;
     u8 pad2[0xA0 - 0x98];
     u16 unkA0;
 };
-extern struct func_80241DB4_Struct *func_801505AC(s32);
-typedef struct func_80240EF8_Struct {
+extern struct obj105CamReturn_Struct *func_801505AC(s32);
+typedef struct obj102PlayerAct5Sound_Struct {
     s16 a;
     s32 b;
     f32 c;
     s16 d;
-} func_80240EF8_Struct;
+} obj102PlayerAct5Sound_Struct;
 extern s32 func_801C2F0C(u16, void *);
 extern void func_801FBB20(void);
-struct func_80241DB4_A { u8 pad[0x3C]; u16 unk3C; };
-void func_80241FD4(s32 arg0, s32 arg1);
+struct obj105CamReturn_A { u8 pad[0x3C]; u16 unk3C; };
+void obj105Idle(s32 arg0, s32 arg1);
 extern void func_801339D0(s32);
 extern s32 func_80126820(u16);
 extern u8 D_802469E4[];
 
-void func_80241DB4(struct func_80241DB4_A *arg0, s32 arg1) {
-    func_80241068_Struct_Cam *c;
+void obj105CamReturn(struct obj105CamReturn_A *arg0, s32 arg1) {
+    obj102CamReturn_Struct_Cam *c;
     s32 t;
-    struct func_80241DB4_Struct *p;
+    struct obj105CamReturn_Struct *p;
     f32 s;
 
     t = arg0->unk3C++;
@@ -1648,7 +1648,7 @@ void func_80241DB4(struct func_80241DB4_A *arg0, s32 arg1) {
         func_80133980(0x172);
         p = func_801505AC(7);
         p->unkA0 |= 0x20;
-        func_800058DC(arg0, func_80241FD4);
+        gobjSetMidProc(arg0, obj105Idle);
     }
 }
 #undef P
@@ -1662,33 +1662,33 @@ void func_80241DB4(struct func_80241DB4_A *arg0, s32 arg1) {
 #undef func_801505AC
 #undef func_801C2F0C
 #undef func_801FBB20
-#undef func_80240EF8_Struct
-#undef func_80241068_Struct_Cam
-#undef func_80241068_Struct_Holder
-#undef func_80241DB4_A
-#undef func_80241DB4_Struct
-#undef func_80241FD4
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102CamReturn_Struct_Cam
+#undef obj102CamReturn_Struct_Holder
+#undef obj105CamReturn_A
+#undef obj105CamReturn_Struct
+#undef obj105Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
-#define D_801BBCD0 D_801BBCD0__func_80241DB4_eaa42538
-#define D_802469E4 D_802469E4__func_80241DB4_eaa42538
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
-#define contPakRumbleInitAll contPakRumbleInitAll__func_80241DB4_eaa42538
-#define func_8001EAD0 func_8001EAD0__func_80241DB4_eaa42538
-#define func_8001EB64 func_8001EB64__func_80241DB4_eaa42538
-#define func_80126820 func_80126820__func_80241DB4_eaa42538
-#define func_801339D0 func_801339D0__func_80241DB4_eaa42538
-#define func_801505AC func_801505AC__func_80241DB4_eaa42538
-#define func_801C2F0C func_801C2F0C__func_80241DB4_eaa42538
-#define func_801FBB20 func_801FBB20__func_80241DB4_eaa42538
-#define func_80240EF8_Struct func_80240EF8_Struct__func_80241DB4_eaa42538
-#define func_80241068_Struct_Cam func_80241068_Struct_Cam__func_80241DB4_eaa42538
-#define func_80241068_Struct_Holder func_80241068_Struct_Holder__func_80241DB4_eaa42538
-#define func_80241DB4_A func_80241DB4_A__func_80241DB4_eaa42538
-#define func_80241DB4_Struct func_80241DB4_Struct__func_80241DB4_eaa42538
-#define func_80241FD4 func_80241FD4__func_80241DB4_eaa42538
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241DB4_eaa42538
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241DB4_eaa42538
+#define D_801BBCD0 D_801BBCD0__obj105CamReturn_eaa42538
+#define D_802469E4 D_802469E4__obj105CamReturn_eaa42538
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
+#define contPakRumbleInitAll contPakRumbleInitAll__obj105CamReturn_eaa42538
+#define func_8001EAD0 func_8001EAD0__obj105CamReturn_eaa42538
+#define func_8001EB64 func_8001EB64__obj105CamReturn_eaa42538
+#define func_80126820 func_80126820__obj105CamReturn_eaa42538
+#define func_801339D0 func_801339D0__obj105CamReturn_eaa42538
+#define func_801505AC func_801505AC__obj105CamReturn_eaa42538
+#define func_801C2F0C func_801C2F0C__obj105CamReturn_eaa42538
+#define func_801FBB20 func_801FBB20__obj105CamReturn_eaa42538
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj105CamReturn_eaa42538
+#define obj102CamReturn_Struct_Cam obj102CamReturn_Struct_Cam__obj105CamReturn_eaa42538
+#define obj102CamReturn_Struct_Holder obj102CamReturn_Struct_Holder__obj105CamReturn_eaa42538
+#define obj105CamReturn_A obj105CamReturn_A__obj105CamReturn_eaa42538
+#define obj105CamReturn_Struct obj105CamReturn_Struct__obj105CamReturn_eaa42538
+#define obj105Idle obj105Idle__obj105CamReturn_eaa42538
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj105CamReturn_eaa42538
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj105CamReturn_eaa42538
 #undef P
 #undef D_801BBCD0
 #undef D_802469E4
@@ -1700,30 +1700,30 @@ void func_80241DB4(struct func_80241DB4_A *arg0, s32 arg1) {
 #undef func_801505AC
 #undef func_801C2F0C
 #undef func_801FBB20
-#undef func_80240EF8_Struct
-#undef func_80241068_Struct_Cam
-#undef func_80241068_Struct_Holder
-#undef func_80241DB4_A
-#undef func_80241DB4_Struct
-#undef func_80241FD4
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102CamReturn_Struct_Cam
+#undef obj102CamReturn_Struct_Holder
+#undef obj105CamReturn_A
+#undef obj105CamReturn_Struct
+#undef obj105Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
-#define D_801BBCD0 D_801BBCD0__func_80241DB4
-#define D_802469E4 D_802469E4__func_80241DB4
-#define P ((*(func_80241068_Struct_Holder **)&D_801BBCD0)->unk2C)
-#define contPakRumbleInitAll contPakRumbleInitAll__func_80241DB4
-#define func_8001EAD0 func_8001EAD0__func_80241DB4
-#define func_8001EB64 func_8001EB64__func_80241DB4
-#define func_80126820 func_80126820__func_80241DB4
-#define func_801339D0 func_801339D0__func_80241DB4
-#define func_801505AC func_801505AC__func_80241DB4
-#define func_801FBB20 func_801FBB20__func_80241DB4
-#define func_80240EF8_Struct func_80240EF8_Struct__func_80241DB4
-#define func_80241068_Struct_Cam func_80241068_Struct_Cam__func_80241DB4
-#define func_80241068_Struct_Holder func_80241068_Struct_Holder__func_80241DB4
-#define func_80241FD4 func_80241FD4__func_80241DB4
-#define obj109Main_Struct_Cam obj109Main_Struct_Cam__func_80241DB4
-#define obj109Main_Struct_Holder obj109Main_Struct_Holder__func_80241DB4
+#define D_801BBCD0 D_801BBCD0__obj105CamReturn
+#define D_802469E4 D_802469E4__obj105CamReturn
+#define P ((*(obj102CamReturn_Struct_Holder **)&D_801BBCD0)->unk2C)
+#define contPakRumbleInitAll contPakRumbleInitAll__obj105CamReturn
+#define func_8001EAD0 func_8001EAD0__obj105CamReturn
+#define func_8001EB64 func_8001EB64__obj105CamReturn
+#define func_80126820 func_80126820__obj105CamReturn
+#define func_801339D0 func_801339D0__obj105CamReturn
+#define func_801505AC func_801505AC__obj105CamReturn
+#define func_801FBB20 func_801FBB20__obj105CamReturn
+#define obj102PlayerAct5Sound_Struct obj102PlayerAct5Sound_Struct__obj105CamReturn
+#define obj102CamReturn_Struct_Cam obj102CamReturn_Struct_Cam__obj105CamReturn
+#define obj102CamReturn_Struct_Holder obj102CamReturn_Struct_Holder__obj105CamReturn
+#define obj105Idle obj105Idle__obj105CamReturn
+#define obj109Main_Struct_Cam obj109Main_Struct_Cam__obj105CamReturn
+#define obj109Main_Struct_Holder obj109Main_Struct_Holder__obj105CamReturn
 #undef P
 #undef D_801BBCD0
 #undef D_802469E4
@@ -1734,15 +1734,15 @@ void func_80241DB4(struct func_80241DB4_A *arg0, s32 arg1) {
 #undef func_801339D0
 #undef func_801505AC
 #undef func_801FBB20
-#undef func_80240EF8_Struct
-#undef func_80241068_Struct_Cam
-#undef func_80241068_Struct_Holder
-#undef func_80241FD4
+#undef obj102PlayerAct5Sound_Struct
+#undef obj102CamReturn_Struct_Cam
+#undef obj102CamReturn_Struct_Holder
+#undef obj105Idle
 #undef obj109Main_Struct_Cam
 #undef obj109Main_Struct_Holder
 
 
-void func_80241FD4(s32 arg0, s32 arg1) {
+void obj105Idle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -1757,16 +1757,16 @@ void func_80241FD4(s32 arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__obj109Init
 #define func_8001EB64 func_8001EB64__obj109Init
 #define func_8001F74C func_8001F74C__obj109Init
-#define func_8012C6B4 func_8012C6B4__obj109Init
+#define randInt randInt__obj109Init
 #define func_8012D8C8 func_8012D8C8__obj109Init
-#define func_80241420 func_80241420__obj109Init
+#define obj104PlayerAct6 obj104PlayerAct6__obj109Init
 #define obj109Main obj109Main__obj109Init
 #define obj109Main_Struct obj109Main_Struct__obj109Init
 #define obj109Main_Struct_Obj obj109Main_Struct_Obj__obj109Init
 #define obj122Init_Struct_Quad obj122Init_Struct_Quad__obj109Init
 #define obj122Init_Union_Quad obj122Init_Union_Quad__obj109Init
 #define POS(f) ((f32)arg0->unk38->f / 10.0)
-#define func_80241420 func_80241420_early
+#define obj104PlayerAct6 obj104PlayerAct6_early
 typedef struct obj122Init_Struct_Quad {
     s32 unk0;
     s32 unk4;
@@ -1782,8 +1782,8 @@ extern obj122Init_Union_Quad D_80164F40;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_8001F74C(s32);
-extern s16 func_8012C6B4(s32);
-void func_80241420(void *arg0, s32 arg1);
+extern s16 randInt(s32);
+void obj104PlayerAct6(void *arg0, s32 arg1);
 typedef struct obj109Main_Struct_Obj {
     u8 pad0[0x6];
     s16 unk6;
@@ -1832,7 +1832,7 @@ extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
 extern u8 D_802442D8[];
 
 #define CAM(i) arg1[i]->unk30
-#define GETR r = func_8012C6B4(0x2000)
+#define GETR r = randInt(0x2000)
 #define ARG1 r
 
 void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
@@ -1848,9 +1848,9 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
         sp88 = D_80164F40;
         sp88.w.unk4 = 0x80000300;
         for (i = 0; i < 0xE; i++) {
-            func_80005E44((s32)arg0, &sp88);
+            dobjCreate((s32)arg0, &sp88);
         }
-        func_80006214((s32)arg0);
+        gobjCollectDobjs((s32)arg0);
         for (i = 0; i < 0xE; i++) {
             func_8012C89C(arg0, i, 0x4B2, 0);
             func_8012D8C8(arg0, 0x4B2, 1, 1.0f, 1, i);
@@ -1873,7 +1873,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
             CAM(0)->unk8 = POS(unk8) + 17.0;
             CAM(0)->unkC = POS(unkA);
             for (i = 1; i < 6; i++) {
-                v = func_8012C6B4(0x32) / 1000.0 + 0.2;
+                v = randInt(0x32) / 1000.0 + 0.2;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -1883,7 +1883,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unkC = func_8001EB64(r) * 10.0f + POS(unkA);
             }
             for (i = 6; i != 0xE; i++) {
-                v = func_8012C6B4(0x32) / 1000.0 + 0.1;
+                v = randInt(0x32) / 1000.0 + 0.1;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -1903,7 +1903,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
             CAM(0)->unk8 = POS(unk8) + 8.0;
             CAM(0)->unkC = POS(unkA);
             for (i = 1; i < 6; i++) {
-                v = func_8012C6B4(0x1E) / 1000.0 + 0.12;
+                v = randInt(0x1E) / 1000.0 + 0.12;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -1913,7 +1913,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unkC = func_8001EB64(r) * 7.0f + POS(unkA);
             }
             for (i = 6; i != 0xE; i++) {
-                v = func_8012C6B4(0x1E) / 1000.0 + 0.06;
+                v = randInt(0x1E) / 1000.0 + 0.06;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -1933,7 +1933,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
             CAM(0)->unk8 = POS(unk8);
             CAM(0)->unkC = POS(unkA);
             for (i = 1; i < 6; i++) {
-                v = func_8012C6B4(0x14) / 1000.0 + 0.05;
+                v = randInt(0x14) / 1000.0 + 0.05;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -1943,12 +1943,12 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unkC = func_8001EB64(r) * 6.0f + POS(unkA);
             }
             for (i = 6; i != 0xE; i++) {
-                v = func_8012C6B4(0x14) / 1000.0 + 0.03;
+                v = randInt(0x14) / 1000.0 + 0.03;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
-                r = func_8012C6B4(0x2000);
-                m = func_8012C6B4(0x3C) / 10.0 + 10.0;
+                r = randInt(0x2000);
+                m = randInt(0x3C) / 10.0 + 10.0;
                 t = r;
                 CAM(i)->unk4 = func_8001EAD0(t) * m + POS(unk6);
                 CAM(i)->unk8 = POS(unk8);
@@ -1959,7 +1959,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
             break;
         }
         arg0->unk94 = 0;
-        func_800058DC(arg0, obj109Main);
+        gobjSetMidProc(arg0, obj109Main);
     }
 }
 #undef POS
@@ -1971,9 +1971,9 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001F74C
-#undef func_8012C6B4
+#undef randInt
 #undef func_8012D8C8
-#undef func_80241420
+#undef obj104PlayerAct6
 #undef obj109Main
 #undef obj109Main_Struct
 #undef obj109Main_Struct_Obj
@@ -2019,7 +2019,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s16 func_8012C6B4(s32);
+extern s16 randInt(s32);
 extern f32 func_8012FFDC(f32, f32, f32, f32, f32, f32);
 extern s32 func_80150584(void);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
@@ -2042,7 +2042,7 @@ void obj109Main(obj109Main_Struct *arg0, s32 arg1) {
     f32 sc[2];
 
     if ((arg0->unk38->unk10 >> 0x18) != 2 && arg0->unk94 == 0 && func_80150584() == 0) {
-        func_80020718(0x1A0);
+        sndPlay(0x1A0);
         arg0->unk94 = 1;
     }
     if ((arg0->unk38->unk10 >> 0x18) != 2) {
@@ -2055,11 +2055,11 @@ void obj109Main(obj109Main_Struct *arg0, s32 arg1) {
     }
     if ((arg0->unk38->unk10 >> 0x18) != 2) {
         if (!(arg0->unk3C++ & 1)) {
-            sp76 = func_8012C6B4(0x2000);
-            sp7C = func_8012C6B4(0x3E8) / 100.0;
+            sp76 = randInt(0x2000);
+            sp7C = randInt(0x3E8) / 100.0;
             sc[0] = func_8001EAD0((s32)sp76);
             sc[1] = func_8001EB64((s32)sp76);
-            r = func_8012C6B4(0x46);
+            r = randInt(0x46);
             func_80129FB8(sc[0] * sp7C + POS(unk6), arg0->unk90 + POS(unk8) + 4.0, sc[1] * sp7C + POS(unkA), 0.0f, 0.800000012f, 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4, r / 1000.0 + 0.15, 0xB, 0);
         }
     }
@@ -2113,8 +2113,8 @@ void obj122Init(s32 arg0, obj122Init_Struct_Outer **arg1) {
 
     sp28.w = D_80164F40.w;
     sp28.w.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C((void *) arg0, 0, 0x293, 2);
     func_8012D918(arg0, 0x293, 3, 0, 0);
     (*arg1)->unk30->unk24 |= 0x4100;
@@ -2125,7 +2125,7 @@ void obj122Init(s32 arg0, obj122Init_Struct_Outer **arg1) {
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4F = 0xFF;
     func_8001F74C(arg0);
-    func_800058DC((void *) arg0, (void *) obj122Main);
+    gobjSetMidProc((void *) arg0, (void *) obj122Main);
 }
 #undef obj122Main
 
@@ -2144,10 +2144,10 @@ void obj122Main(s32 arg0, struct obj122Main_Outer **arg1) {
 /* Readonly constants retained after the last ASM donor became C. */
 /* hh-owned-pool func_802408F0 80246A30 80246A34 */
 /* hh-owned-pool obj108Main 80246A34 80246A38 */
-/* hh-owned-pool func_80240CF8 80246A38 80246A58 */
-/* hh-owned-pool func_80240DF4 80246A58 80246A60 */
-/* hh-owned-pool func_80241068 80246A60 80246A64 */
-/* hh-owned-pool func_802415B4 80246A64 80246A70 */
-/* hh-owned-pool func_80241C7C 80246A70 80246A88 */
+/* hh-owned-pool obj102WaitPlayer 80246A38 80246A58 */
+/* hh-owned-pool obj102PlayerAct6 80246A58 80246A60 */
+/* hh-owned-pool obj102CamReturn 80246A60 80246A64 */
+/* hh-owned-pool obj104CutCamera 80246A64 80246A70 */
+/* hh-owned-pool obj105CutCamera 80246A70 80246A88 */
 /* hh-owned-pool obj109Init 80246A88 80246AE8 */
 /* hh-owned-pool obj109Main 80246AE8 80246B00 */

@@ -7,10 +7,10 @@ void func_8024763C(func_8024763C_Struct *arg0, s32 arg1) {
     if (func_80011140(arg1, t, D_802529B8, 0xA) != 0) {
         func_8013A1B4(arg1, D_802529B8, 0xFFFFFF);
         arg0->h92 = 0;
-        func_800058DC(arg0, (void *)func_80247380);
+        gobjSetMidProc(arg0, (void *)func_80247380);
     }
     if (func_80133A24(0x77) != 0) {
         func_801339D0(0x77);
-        func_800058DC(arg0, (void *)func_8024770C);
+        gobjSetMidProc(arg0, (void *)func_8024770C);
     }
 }

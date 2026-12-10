@@ -21,7 +21,7 @@ typedef struct T_func_801CC9B0_ret_801CC9EC { /* size >= 0x50 */
     /* 0x04C */ u16 unk4C; /* 13 uses */
     /* 0x04E */ u16 unk4E; /* 4 uses */
 } T_func_801CC9B0_ret_801CC9EC;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 void func_801CC6F0(void *arg0, s32 arg1);
 void func_801CC830(u8 *arg0, s32 arg1);
 
@@ -64,24 +64,24 @@ void func_801CBEF8(void *arg0, s32 arg1)
         case 16:
         case 17:
         case 18:
-            func_800058DC(arg0, func_801CC6F0);
+            gobjSetMidProc(arg0, func_801CC6F0);
             break;
         case 30:
         case 31:
         case 32:
             D_801E4080->unk4C = 2;
-            func_800058DC(arg0, func_801CC830);
+            gobjSetMidProc(arg0, func_801CC830);
             break;
         case 5:
         case 6:
         case 7:
         case 8:
             D_801E4080->unk4C = 2;
-            func_800058DC(arg0, func_801CC260);
+            gobjSetMidProc(arg0, func_801CC260);
             break;
         case 1:
         default:
-            func_800058DC(arg0, func_801CC078);
+            gobjSetMidProc(arg0, func_801CC078);
             break;
         }
     }

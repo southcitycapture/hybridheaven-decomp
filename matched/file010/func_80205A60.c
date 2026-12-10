@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 func_80133A24();
 void func_80206118(void *arg0, void **arg1);
 
@@ -42,6 +42,6 @@ extern s32 func_80133A24();
     if (func_80133A24(arg0->unk38->unk10 >> 16)) {
         struct func_80205A60_Pos *q = (void *)(*arg1)->unk30;
         func_801FC830(q->x, q->y, q->z, 600.0f, 0x154);
-        func_800058DC(arg0, (void *)func_80206118);
+        gobjSetMidProc(arg0, (void *)func_80206118);
     }
 }

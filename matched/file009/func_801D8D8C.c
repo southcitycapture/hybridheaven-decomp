@@ -35,7 +35,7 @@ extern func_801D8948_StructBBF0 D_801BBBF0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8014F358(f32, f32);
+extern s32 doorWalkPlayerThrough(f32, f32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3B5C(void);
 typedef struct {
@@ -87,7 +87,7 @@ c1:
     arg0->unk24->unk30->unkC -= func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)D_8018294C[arg0->unk90].unk8;
     e = &D_8018294C[arg0->unk90];
     arg0->unk94 = t = arg0->unk94 + (f64)e->unk8;
-    if ((f32)(u32)e->unk6 <= t && func_8014F358(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
+    if ((f32)(u32)e->unk6 <= t && doorWalkPlayerThrough(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
         arg0->unk93 = 2;
         arg0->unk94 = 0.0f;
     }

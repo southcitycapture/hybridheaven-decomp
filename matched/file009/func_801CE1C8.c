@@ -13,7 +13,7 @@ typedef struct func_801CE1C8_StructC {
 } func_801CE1C8_StructC;
 
 extern u8 D_801E1398[];
-extern func_801CE1C8_StructB *func_80005670(func_801CE1C8_StructA *, void *);
+extern func_801CE1C8_StructB *gobjCreateChild(func_801CE1C8_StructA *, void *);
 
 func_801CE1C8_StructB *func_801CE1C8(func_801CE1C8_StructA *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u16 arg22, f32 arg23, f32 arg24, f32 arg25, f32 arg26, u8 arg27) {
     func_801CE1C8_StructB *r;
@@ -21,7 +21,7 @@ func_801CE1C8_StructB *func_801CE1C8(func_801CE1C8_StructA *arg0, u8 arg1, f32 a
 
     sp18 = (func_801CE1C8_StructC *)func_801CE170(arg1);
     *(s32 *)(D_801E1398 + 0xC) = sp18->unk0;
-    r = func_80005670(arg0, &D_801E1398);
+    r = gobjCreateChild(arg0, &D_801E1398);
     if (r != NULL) {
         arg0->unk4E = arg0->unk4E + 1;
         r->unk30 = 0;

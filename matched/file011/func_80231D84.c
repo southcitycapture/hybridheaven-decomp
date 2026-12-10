@@ -30,12 +30,12 @@ struct func_80230728_Struct {
     u8 unk399;
 };
 #define arg0 ((struct func_80230728_Struct *)a0)
-s32 func_8022B640(u16 arg0);
+s32 battleRand(u16 arg0);
 
 extern s32 func_8013D4A0(u8, s32);
-extern s32 func_8013D5F4(u8);
+extern s32 itemGetName(u8);
 extern s32 func_8014ADB4(f32, f32, s32, s16, s32, u8, s32);
-extern s32 func_8014B36C(s32);
+extern s32 itemObjMarkRemove(s32);
 extern s32 func_80379230(void *, u8);
 extern u8 D_8017DD92;
 extern u16 D_801BBC1C;
@@ -56,32 +56,32 @@ u8 func_80231D84(f32 x, f32 y, s32 z, s16 angle, u8 spawn) {
                 t = D_8022B640(0x25, D_801BBBF0) + 1;
                 id = t;
                 while (func_80379230(D_801BC03C, t) != 0 && tries < 0x64) {
-                    func_8013D5F4(id);
-                    t = func_8022B640(0x25) + 1;
+                    itemGetName(id);
+                    t = battleRand(0x25) + 1;
                     id = t;
                     tries++;
                 }
                 if (tries >= 0x64) {
                     id = 0xA;
-                    func_8013D5F4(0xA);
+                    itemGetName(0xA);
                 } else {
-                    func_8013D5F4(id);
+                    itemGetName(id);
                 }
             } else {
                 v = *(s16 *)D_801BC03C;
                 if (v < 0x1F4) {
-                    if ((func_8022B640(v / 100) & 0xFF) < 3) id = 1; else id = 2;
+                    if ((battleRand(v / 100) & 0xFF) < 3) id = 1; else id = 2;
                 } else if (v < 0x3E8) {
-                    if ((func_8022B640(v / 100 - 4) & 0xFF) < 2) id = 2; else id = 3;
+                    if ((battleRand(v / 100 - 4) & 0xFF) < 2) id = 2; else id = 3;
                 } else {
-                    if ((func_8022B640(v / 100 - 9) & 0xFF) < 2) id = 3; else id = 4;
+                    if ((battleRand(v / 100 - 9) & 0xFF) < 2) id = 3; else id = 4;
                 }
-                func_8013D5F4(id);
+                itemGetName(id);
             }
             if (id && id < 0x26) {
                 if (func_8013D4A0(id, 1) < 0x63) {
                     if (spawn != 0 && D_801BBC1C != 5) {
-                        func_8014B36C(func_8014ADB4(x, y, z, angle, 0, id, 0) & 0xFFFF);
+                        itemObjMarkRemove(func_8014ADB4(x, y, z, angle, 0, id, 0) & 0xFFFF);
                         return 0;
                     }
                     D_801BC03C[id + 0x337]++;

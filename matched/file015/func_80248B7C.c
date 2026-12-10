@@ -12,7 +12,7 @@ struct func_8024A434_StructBBF0 {
 };
 extern struct func_8024A434_StructBBF0 D_801BBBF0;
 extern void *D_8025A2B0;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 struct func_802486B4_Arg {
@@ -102,6 +102,6 @@ void func_80248B7C(struct func_802486B4_Arg *arg0, s32 arg1) {
         func_8011AAF4(D_80258E80, 0x1E8, arg0, 0, 1, 0.0f, gv->unk1E8, gv->unk1EC, gv->unk1F0, 0.0f, gv->unk1F4, gv->unk1F8, gv->unk1FC, 0.0f, 35.0f, -1, -1);
         arg0->unk2C &= ~0x800;
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_80248E18);
+        gobjSetMidProc(arg0, func_80248E18);
     }
 }

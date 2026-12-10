@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern s32 func_80108480(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 
 s32 func_801C5A1C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    if (func_80108480(arg0, arg1, arg2, arg3, arg4, arg5) != 0) {
+    if (colLineTestBattle(arg0, arg1, arg2, arg3, arg4, arg5) != 0) {
         return 1;
     }
     return 0;

@@ -10,6 +10,6 @@ void func_801C9140(s32 arg0, void **arg1) {
         ((u8 *)*arg1)[0x22] = 0;
     }
     if (D_801DA614 == 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

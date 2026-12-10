@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *a0, void *a1);
+extern void gobjSetMidProc(void *a0, void *a1);
 extern void *func_801CE1C8(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
 typedef struct { u8 pad[0x2C]; f32 *unk2C; } func_80372D9C_StructA;
 typedef struct { u8 pad[0xC8]; f32 unkC8; f32 unkCC; f32 unkD0; f32 unkD4; f32 unkD8; f32 unkDC; } func_80372D9C_StructC;
@@ -152,6 +152,6 @@ l1:
         arg0->unk84 = y;
         arg0->unk88 = z;
         arg0->unk44 = distance + 1.0;
-        func_800058DC(arg0, func_80373634);
+        gobjSetMidProc(arg0, func_80373634);
     }
 }

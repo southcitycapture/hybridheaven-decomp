@@ -30,7 +30,7 @@ void func_802550A8(func_802550A8_Arg0 *arg0) {
         sp18.unk8 = 3.0f;
         func_801C2F0C(3, &sp18);
         arg0->unk90 = 0;
-        func_80020718(0x18D);
-        func_800058DC(arg0, func_80255134);
+        sndPlay(0x18D);
+        gobjSetMidProc(arg0, func_80255134);
     }
 }

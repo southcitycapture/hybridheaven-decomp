@@ -8,10 +8,10 @@ typedef struct func_8021B150_Struct {
     u32 unk24;
 } func_8021B150_Struct;
 
-extern func_8021B150_Struct D_8017DD7C;
+extern func_8021B150_Struct gBattleModeRecord;
 
 void func_8021B150(s32 arg0, s32 arg1) {
-    if ((D_8017DD7C.unk16 != 0 || (u8) D_801BCC21 == 5 || (u8) D_801BCC21 == 6 || (u8) D_801BCC21 == 7) && D_8017DD7C.unk24 < 0xFFFFFFFFU) {
-        D_8017DD7C.unk24 = D_8017DD7C.unk24 + 1;
+    if ((gBattleModeRecord.unk16 != 0 || (u8) D_801BCC21 == 5 || (u8) D_801BCC21 == 6 || (u8) D_801BCC21 == 7) && gBattleModeRecord.unk24 < 0xFFFFFFFFU) {
+        gBattleModeRecord.unk24 = gBattleModeRecord.unk24 + 1;
     }
 }

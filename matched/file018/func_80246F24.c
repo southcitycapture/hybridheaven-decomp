@@ -32,7 +32,7 @@ void func_80246F24(func_80246F24_Struct *arg0, s32 arg1) {
                 temp_v0 = arg0->unk24->unk2C;
                 func_80127430(temp_v0->x, temp_v0->y, temp_v0->z, 0x66D, 1.20000005f, 1.0f);
                 sp2C->unk78 = 1;
-                func_800058DC(arg0, func_8024700C);
+                gobjSetMidProc(arg0, func_8024700C);
             }
         }
     }

@@ -10,10 +10,10 @@ typedef struct { u8 pad0[0x24]; func_801E4AA0_B *p24; u8 pad28[4]; u32 w2C; u8 p
 typedef struct { u16 *p0; s32 *p4; } func_801E4AA0_T;
 typedef struct { u8 pad[0xF32]; u8 b[4]; } func_801E4AA0_G;
 
-extern s32 func_8000522C();
-extern void func_800058DC();
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern s32 resSegToAddr();
+extern void gobjSetMidProc();
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void *func_8000C3B0();
 extern void func_8001F74C();
 extern void func_8012636C();
@@ -22,7 +22,7 @@ extern void func_8012C784();
 extern u8 func_80126EAC[];
 extern u8 func_801E4CCC[];
 extern func_801E4AA0_Vec D_80164F40;
-extern func_801E4AA0_T *D_80171CEC[];
+extern func_801E4AA0_T *gKindTable[];
 extern u8 D_8017AE98[];
 extern func_801E4AA0_G D_801BBBF0;
 
@@ -35,15 +35,15 @@ void func_801E4AA0(func_801E4AA0_A *arg0, func_801E4AA0_D **arg1) {
         sp28 = D_80164F40;
         func_8001F74C(arg0);
         sp28.w[1] = 0x80000C00;
-        func_80005E44(arg0, &sp28);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp28);
+        gobjCollectDobjs(arg0);
         func_8012636C(arg0, 0);
         func_8012C784(arg0, 0, (arg0->p38->w14 >> 8) & 0xFF);
         (*arg1)->p30->f18 = 1.0f;
         (*arg1)->p30->f1C = 1.0f;
         (*arg1)->p30->f20 = 1.0f;
         arg0->w2C |= 0x800;
-        arg0->w74 = func_8000522C(*D_80171CEC[arg0->h36]->p0, D_80171CEC[arg0->h36]->p4[arg0->p38->w14 >> 24]);
+        arg0->w74 = resSegToAddr(*gKindTable[arg0->h36]->p0, gKindTable[arg0->h36]->p4[arg0->p38->w14 >> 24]);
         b = arg0->p24;
         arg0->f78 = b->p30->f4;
         arg0->f7C = b->p30->f8;
@@ -64,6 +64,6 @@ void func_801E4AA0(func_801E4AA0_A *arg0, func_801E4AA0_D **arg1) {
         if (a1 & 2) {
             (*arg1)->b22 = 0;
         }
-        func_800058DC(arg0, func_801E4CCC);
+        gobjSetMidProc(arg0, func_801E4CCC);
     }
 }

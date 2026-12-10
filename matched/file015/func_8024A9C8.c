@@ -21,5 +21,5 @@ void func_8024A9C8(void *arg0, struct func_8024A9C8_Obj **arg1) {
     (*arg1)->unk2C->unk8 = -200.0f;
     (*arg1)->unk2C->unkC = -540.0f;
     (*arg1)->unk2C->unk12 = 0x1800;
-    func_800058DC(arg0, (void *) func_8024AA38);
+    gobjSetMidProc(arg0, (void *) func_8024AA38);
 }

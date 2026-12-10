@@ -21,7 +21,7 @@ s32 arg1;
         if (arg0->unk94--) {
         } else {
             p->unk78 = 1;
-            func_800058DC(arg0, func_80242C60);
+            gobjSetMidProc(arg0, func_80242C60);
         }
     }
 }

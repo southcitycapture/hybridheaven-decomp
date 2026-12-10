@@ -1,11 +1,11 @@
 #include "common.h"
 extern s16 D_8024AB46;
-struct func_802438E4_Table {
+struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
 struct func_80244B3C_StructSub {
     u8 pad0[4];
     f32 unk4;
@@ -46,7 +46,7 @@ extern void func_8037BB4C(s16, f32, f32, s16);
 extern u16 D_80010550(u32 **, void *);
 extern func_802455D8_Mid *D_801BBCD0;
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern struct func_802438E4_Table D_80248524;
+extern struct obj035Think_Table D_80248524;
 extern f64 D_8024AB00;
 extern f64 D_8024AB08;
 extern f64 D_8024AB10;

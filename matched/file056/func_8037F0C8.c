@@ -17,5 +17,5 @@ struct func_8037F0C8_Struct {
 
 void func_8037F0C8(struct func_8037F0C8_Struct *arg0) {
     ((struct func_8037F0C8_Inner *) D_8038A9C0)->unk30->unk2 = (s16) ((arg0->unk96 * 0x14) + 0x4A);
-    func_801453CC(D_8038A9C0, 0x180, 0, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors(D_8038A9C0, 0x180, 0, 0x1A, 1, 3, 0x1A);
 }

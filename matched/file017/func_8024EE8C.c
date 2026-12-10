@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801C3DC8(void *, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -61,6 +61,6 @@ void func_8024EE8C(func_8024EE8C_Struct *arg0, s32 arg1) {
         arg0->unk74 = 0;
         func_801C2F0C(1, 0);
         func_801FBB20();
-        func_800058DC(arg0, (void *)func_8024F030);
+        gobjSetMidProc(arg0, (void *)func_8024F030);
     }
 }

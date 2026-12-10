@@ -1,8 +1,8 @@
 #include "common.h"
 
-extern u8 func_80006214(void);
-extern void func_80145348(s32, s32, s32);
-extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
+extern u8 gobjCollectDobjs(void);
+extern void gobjSetLastDobjColors(s32, s32, s32);
+extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
 typedef struct func_8037D5C4_StructB { u8 pad[0x22]; u8 f22; } func_8037D5C4_StructB;
 
@@ -25,16 +25,16 @@ void func_8037D5C4(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
 
     sp76 = 0;
     leadingDone = 0;
-    sp72 = func_80006214();
+    sp72 = gobjCollectDobjs();
     for (i = 0; i < 4; i++) {
         digit = arg2 % 10;
         digits[i] = digit;
         if (arg7 == 0) {
-            func_80146208(arg0, &sp76, 0x26, (s16)(arg3 - i * 6), arg4, 7, 8, digits[i] * 7, 0, 0xFF, 0x21D, 8);
+            dobjCreateSprite(arg0, &sp76, 0x26, (s16)(arg3 - i * 6), arg4, 7, 8, digits[i] * 7, 0, 0xFF, 0x21D, 8);
         } else if (arg7 == 1) {
-            func_80146208(arg0, &sp76, 0x66, (s16)(arg3 - i * 8), arg4, 8, 0xC, digits[i] * 8, 0, 0xFF, 0x21D, 9);
+            dobjCreateSprite(arg0, &sp76, 0x66, (s16)(arg3 - i * 8), arg4, 8, 0xC, digits[i] * 8, 0, 0xFF, 0x21D, 9);
         }
-        func_80145348(arg0, *((u8 *)&arg5 + 3), *((u8 *)&arg6 + 3));
+        gobjSetLastDobjColors(arg0, *((u8 *)&arg5 + 3), *((u8 *)&arg6 + 3));
         arg2 = arg2 / 10;
     }
     for (i = 0; i < 3; i++) {

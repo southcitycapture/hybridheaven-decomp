@@ -37,16 +37,16 @@ void func_801FB488(struct func_801FB488_Struct *arg0, struct func_801FB488_Struc
     if (value != 4) goto end;
     goto four;
 two:
-    func_80145310(arg1->unk0, 1, 1);
-    func_80145310(arg1->unk4, 1, 1);
+    dobjSetPaletteColors(arg1->unk0, 1, 1);
+    dobjSetPaletteColors(arg1->unk4, 1, 1);
     value = arg0->unk90;
     goto end;
 four:
-    func_80145310(arg1->unk0, 3, 3);
-    func_80145310(arg1->unk4, 3, 3);
+    dobjSetPaletteColors(arg1->unk0, 3, 3);
+    dobjSetPaletteColors(arg1->unk4, 3, 3);
     value = arg0->unk90;
 end:
     if ((s32)value >= 0x3D) {
-        func_800058DC((s32)arg0, (void *)func_801FB554);
+        gobjSetMidProc((s32)arg0, (void *)func_801FB554);
     }
 }

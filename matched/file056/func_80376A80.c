@@ -26,6 +26,6 @@ void func_80376A80(struct func_80376A80_Struct *arg0, s32 arg1) {
     sp1C = arg0->unk5C;
     if (func_803757E0(arg0, arg1, 0, ((u32) arg0->unk38->unk10 >> 8) & 0xFF) == 0) {
         sp1C->unk78 = 1;
-        func_800058DC(arg0, &func_803762E0);
+        gobjSetMidProc(arg0, &func_803762E0);
     }
 }

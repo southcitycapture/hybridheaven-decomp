@@ -28,9 +28,9 @@ typedef struct {
     u8 pad0[0x30];
     func_80243988_Sub *unk30;
 } func_80243988_Obj;
-extern void func_80005700(func_80243988_Struct *);
+extern void gobjDestroy(func_80243988_Struct *);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern f64 D_8025C778;
 extern f64 D_8025C780;
 
@@ -52,15 +52,15 @@ void func_80243988(func_80243988_Struct *arg0, func_80243988_Obj **arg1) {
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk14 = (s32)(s16)(s32)((arg0->unk48 * 10.0f) + temp_v0->unk14) & 0x1FFF;
     if ((u32)(temp_v1 % 2) <= 0) {
-        sp[0] = func_8012C6B4(0xC8);
-        sp[1] = func_8012C6B4(0xC8);
-        sp[2] = func_8012C6B4(0xC8);
+        sp[0] = randInt(0xC8);
+        sp[1] = randInt(0xC8);
+        sp[2] = randInt(0xC8);
         func_80129FB8((sp[0] - 0x64) / 10.0 + arg0->unk90, (sp[1] - 0x64) / 10.0 + arg0->unk94,
                       (sp[2] - 0x64) / 10.0 + arg0->unk98, 0.0f, 0.0f, 0.0f, 0.0f,
                       0x60, 0x60, 0x60, 0x60, 0x60, 0x60, 0x64, -6,
-                      func_8012C6B4(0x28) / 100.0 + 0.3, 5, 0);
+                      randInt(0x28) / 100.0 + 0.3, 5, 0);
     }
     if (arg0->unk94 < -400.0f) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

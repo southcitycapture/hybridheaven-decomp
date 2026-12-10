@@ -126,7 +126,7 @@ s32 func_8020394C(void) {
 #define D_8021B13C D_8021B13C__func_802039B0
 #define D_8021B140 D_8021B140__func_802039B0
 #define D_8021B144 D_8021B144__func_802039B0
-#define func_80006214 func_80006214__func_802039B0
+#define gobjCollectDobjs gobjCollectDobjs__func_802039B0
 #define func_8000E634 func_8000E634__func_802039B0
 #define func_80010550 func_80010550__func_802039B0
 #define func_800178E8 func_800178E8__func_802039B0
@@ -258,7 +258,7 @@ extern const char D_8021A11C[];
 extern const char D_8021A1B0[];
 extern const char D_8021A21C[];
 extern const char D_8021A284[];
-extern void func_80006214(void *);
+extern void gobjCollectDobjs(void *);
 extern s32 func_8000E634(s32);
 extern u8 func_80010550(func_802039B0_StructObj24 **, void *);
 extern s32 func_800178E8(void);
@@ -316,7 +316,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
     D_8021B144 = G->camera->pos->unk30 * 1000.0f;
     for (i = 0; i < 5; i++) {
         if (G->entries[i].obj != NULL) {
-            func_80006214(G->entries[i].obj);
+            gobjCollectDobjs(G->entries[i].obj);
             obj = arg1;
             st = G->entries[i].state;
             if (st == 1U) {
@@ -342,7 +342,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
             }
         }
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     if (F0 != 0) {
         F1 = func_8011AAF4(D_802196FC, 0xF2, arg0, 0, 2,
             PT(D_8021B118) / 1000.0f,
@@ -929,7 +929,7 @@ s32 func_802039B0(func_802039B0_StructArg *arg0, func_802039B0_StructObj24 **arg
 #undef D_8021B13C
 #undef D_8021B140
 #undef D_8021B144
-#undef func_80006214
+#undef gobjCollectDobjs
 #undef func_8000E634
 #undef func_80010550
 #undef func_800178E8

@@ -14,16 +14,16 @@ typedef struct obj063Init_Arg {
 extern obj063Init_Vec D_80164F40;
 extern u8 D_802523C4[], D_802523D8[], D_802523EC[];
 extern s32 D_8025A280, D_8025A284, D_8025A288;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8000C3B0(void *);
 extern s32 func_8012C97C(u16, s32);
-extern s32 func_80005670(void *, void *);
+extern s32 gobjCreateChild(void *, void *);
 extern void func_801339D0(s32);
 extern u8 obj063Main[];
 
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern void func_801C3B2C(u16);
 extern void func_801C3B10(s32);
 extern void func_801FBB30(void);
@@ -32,8 +32,8 @@ void obj063Init(obj063Init_Arg *arg0, obj063Init_Mid **arg1) {
     f32 t;
     sp = D_80164F40;
     sp.w[1] = 0x80000600;
-    func_80005E44(arg0, &sp);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0x294, 0);
     (*arg1)->unk30->unk24 |= 0x13;
     (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
@@ -62,10 +62,10 @@ void obj063Init(obj063Init_Arg *arg0, obj063Init_Mid **arg1) {
     func_801C3B10(1);
     func_801339D0(0x73);
     func_801339D0(0x77);
-    D_8025A280 = func_80005670(arg0, D_802523C4);
-    D_8025A284 = func_80005670(arg0, D_802523D8);
-    D_8025A288 = func_80005670(arg0, D_802523EC);
+    D_8025A280 = gobjCreateChild(arg0, D_802523C4);
+    D_8025A284 = gobjCreateChild(arg0, D_802523D8);
+    D_8025A288 = gobjCreateChild(arg0, D_802523EC);
     func_801FBB30();
-    func_80020718(0x1AD);
-    func_800058DC(arg0, obj063Main);
+    sndPlay(0x1AD);
+    gobjSetMidProc(arg0, obj063Main);
 }

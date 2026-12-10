@@ -17,18 +17,18 @@ struct func_80236788_Struct {
     u8 unkAA;
 };
 extern u8 D_8023E3A8;
-extern void func_80237250();
-extern void func_80238E60();
-extern void func_8023748C();
-extern void func_80237EC8();
-extern void func_802380EC();
-extern void func_802398FC();
-extern void func_80238928();
-extern void func_80239048();
-extern void func_802378DC();
-extern void func_80237B7C();
-extern void func_802397A8();
-extern void func_802393F8();
+extern void battleCmdTopMenu();
+extern void battleCmdDefenseMenu();
+extern void battleCmdItemMenu();
+extern void battleCmdComboMenu();
+extern void battleCmdComboSlotSelect();
+extern void battleCmdDefenseDir2Select();
+extern void battleCmdDefenseMenuInit();
+extern void battleCmdDefenseDir8Init();
+extern void battleCmdAttackMenu();
+extern void battleCmdTechList();
+extern void battleCmdDefenseDir8Select();
+extern void battleCmdDefenseDir2Init();
 #define G ((struct func_80236788_Struct *)D_8023E3B8)
 
 u8 func_80236788(void) {
@@ -36,13 +36,13 @@ u8 func_80236788(void) {
 
     if (G != NULL) {
         a2 = G->unk98;
-        if (G->unk1C == (void *)func_80237250) {
+        if (G->unk1C == (void *)battleCmdTopMenu) {
             return 1;
         }
         if (D_8023E3A8 == 1) {
             return 8;
         }
-        if ((G->unk1C == (void *)func_80238E60) || (G->unk1C == (void *)func_80238928)) {
+        if ((G->unk1C == (void *)battleCmdDefenseMenu) || (G->unk1C == (void *)battleCmdDefenseMenuInit)) {
             if (G->unkA2 == 0) {
                 return 0xA;
             }
@@ -75,7 +75,7 @@ u8 func_80236788(void) {
                 return 0xB;
             }
         }
-        if (G->unk1C == (void *)func_8023748C) {
+        if (G->unk1C == (void *)battleCmdItemMenu) {
             if (G->unkA5 == 0) {
                 return 6;
             }
@@ -83,7 +83,7 @@ u8 func_80236788(void) {
                 return 7;
             }
         }
-        if (G->unk1C == (void *)func_802378DC) {
+        if (G->unk1C == (void *)battleCmdAttackMenu) {
             if (func_80236374((void *)G) != 0) {
                 return 4;
             }
@@ -105,10 +105,10 @@ u8 func_80236788(void) {
                 return 5;
             }
         }
-        if (G->unk1C == (void *)func_80237B7C) {
+        if (G->unk1C == (void *)battleCmdTechList) {
             return G->unkAA;
         }
-        if (G->unk1C == (void *)func_80237EC8) {
+        if (G->unk1C == (void *)battleCmdComboMenu) {
             if (G->unkA5 == 0) {
                 return 8;
             }
@@ -116,10 +116,10 @@ u8 func_80236788(void) {
                 return 9;
             }
         }
-        if (G->unk1C == (void *)func_802380EC) {
+        if (G->unk1C == (void *)battleCmdComboSlotSelect) {
             return 9;
         }
-        if ((G->unk1C == (void *)func_802397A8) || (G->unk1C == (void *)func_802398FC) || (G->unk1C == (void *)func_80239048) || (G->unk1C == (void *)func_802393F8)) {
+        if ((G->unk1C == (void *)battleCmdDefenseDir8Select) || (G->unk1C == (void *)battleCmdDefenseDir2Select) || (G->unk1C == (void *)battleCmdDefenseDir8Init) || (G->unk1C == (void *)battleCmdDefenseDir2Init)) {
             return 0xB;
         }
     }

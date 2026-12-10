@@ -24,14 +24,14 @@ struct func_801F295C_StructA {
 #define P(i) ((*(struct func_801F295C_StructA ***)&D_8038D8D0)[i]->p30)
 
 s32 func_801F295C(s32 arg0, s32 arg1) {
-    func_80005E44(D_8038D8CC, func_8038D830 + 0x5C);
-    func_80005E44(D_8038D8CC, func_8038D830 + 0x5C);
-    func_80005E44(D_8038D8CC, D_8038D89C);
-    func_80005E44(D_8038D8CC, func_8038D830 + 0x5C);
-    func_80005E44(D_8038D8CC, func_8038D830 + 0x5C);
-    func_80005E44(D_8038D8CC, D_8038D89C);
-    func_80005E44(D_8038D8CC, func_8038D830 + 0x5C);
-    func_80006214(D_8038D8CC);
+    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
+    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
+    dobjCreate(D_8038D8CC, D_8038D89C);
+    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
+    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
+    dobjCreate(D_8038D8CC, D_8038D89C);
+    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x2D9, 0);
     func_8012C89C(D_8038D8CC, 1, 0x2D9, 1);
     func_8012C89C(D_8038D8CC, 2, 0x2D7, 0);

@@ -82,7 +82,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern s32 func_80228E5C();
 extern void func_80228FD0(void *, void *, s32);
@@ -195,7 +195,7 @@ void cpuFile069Move(cpuFile069Move_StructA *arg0, s32 arg1) {
                     return;
                 }
                 if (a->unk6 >= 100) {
-                    angles.direction = (s16)(func_80228C20(arg0) + angles.base) & 0x1FFF;
+                    angles.direction = (s16)(battleAngleToOpponent(arg0) + angles.base) & 0x1FFF;
                     sp28->unk6 = -func_8001EB64(angles.direction) * 80.0f;
                     sp28->unk8 = func_8001EAD0(angles.direction) * 80.0f;
                     return;
@@ -204,7 +204,7 @@ void cpuFile069Move(cpuFile069Move_StructA *arg0, s32 arg1) {
                     func_80228FD0(arg0, sp28, 0x20);
                     return;
                 }
-                angles.direction = (s16)(func_80228C20(arg0) + angles.base + 0x1000) & 0x1FFF;
+                angles.direction = (s16)(battleAngleToOpponent(arg0) + angles.base + 0x1000) & 0x1FFF;
                 sp28->unk6 = -func_8001EB64(angles.direction) * 80.0f;
                 sp28->unk8 = func_8001EAD0(angles.direction) * 80.0f;
             }

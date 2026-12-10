@@ -7,8 +7,8 @@ struct func_802070F4_Local {
 };
 extern struct func_802070F4_Local D_80164F40;
 extern u8 D_801BBBF0[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_8000C3B0(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 struct func_80206598_Inner {
@@ -49,15 +49,15 @@ struct func_80206598_Arg0 {
 };
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8012C6B4();
+extern s32 randInt();
 void func_80206598(struct func_80206598_Arg0 *arg0, struct func_80206598_Outer **arg1) {
     struct func_80206598_Local loc;
 
     loc = *(struct func_80206598_Local *)&D_80164F40;
     loc.unk4 = 0x80000900;
-    func_80005E44(arg0, &loc);
-    func_80005E44(arg0, &loc);
-    func_80006214(arg0);
+    dobjCreate(arg0, &loc);
+    dobjCreate(arg0, &loc);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xCF, 2);
     arg1[0]->unk30->unk24 = 0x13;
     arg1[0]->unk30->unk30 = func_8000C3B0(arg1[0]);
@@ -78,7 +78,7 @@ void func_80206598(struct func_80206598_Arg0 *arg0, struct func_80206598_Outer *
     arg1[1]->unk30->unk4D = D_801BBBF0[0xF33];
     arg1[1]->unk30->unk4E = D_801BBBF0[0xF34];
     arg1[1]->unk30->unk4F = D_801BBBF0[0xF35];
-    arg0->unk3C = func_8012C6B4(0x3C) + 10;
+    arg0->unk3C = randInt(0x3C) + 10;
     arg0->unk44 = 0.0f;
     arg0->unk40 = func_8001EAD0(arg0->unkA2) * (0.4);
     arg0->unk48 = func_8001EB64(arg0->unkA2) * (0.4);

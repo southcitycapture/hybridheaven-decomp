@@ -9,7 +9,7 @@ extern struct func_802070F4_Local D_80164F40;
 extern u8 D_8017AF90[];
 extern u8 D_801BBBF0[];
 extern u8 D_80217B60[];
-extern void *func_80005E44(s32, void *);
+extern void *dobjCreate(s32, void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012C97C(s32, s32);
 
@@ -49,10 +49,10 @@ void func_80208548(struct func_80208548_StructArg *arg0, struct func_80208548_St
     struct func_802070F4_Local sp20 = D_80164F40;
 
     sp20.unk4 = 0x80000900;
-    func_80005E44(arg0, &sp20);
+    dobjCreate(arg0, &sp20);
     if (!(arg0->unkAC & 0x10)) {
         sp20.unk4 = 0x80000600;
-        func_80005E44(arg0, &sp20);
+        dobjCreate(arg0, &sp20);
     }
     D_80006214(arg0);
     arg1[0]->unk30->unk24 |= 0x400;

@@ -9,9 +9,9 @@ typedef struct func_801CA274_StructE {
 } func_801CA274_StructE;
 extern struct func_801CA274_StructE *D_801BBCD8;
 extern u8 D_801D9908[];
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
-extern s32 func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
+extern s32 dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern void func_8012CF8C(void *, s32 *, s32, s32);
@@ -72,8 +72,8 @@ void func_801CA274(func_801CA274_StructA *arg0, func_801CA274_StructB **arg1)
     f32 deltaX;
     f32 deltaZ;
 
-    func_80005E44((s32) arg0, D_801DA8F0);
-    func_80006214((s32) arg0);
+    dobjCreate((s32) arg0, D_801DA8F0);
+    gobjCollectDobjs((s32) arg0);
     (*arg1)->unk30->unk30 = 0;
     (*arg1)->unk30->unk28 = D_801D9908;
     (*arg1)->unk30->unk0 = 0;
@@ -100,5 +100,5 @@ void func_801CA274(func_801CA274_StructA *arg0, func_801CA274_StructB **arg1)
     (*arg1)->unk30->unk12 = new_var & 0x1FFF;
     (*arg1)->unk30->unk10 = func_8001EF38(D_801BBCD8->unk2C->unk40 - D_801BBCD8->unk2C->unk34,
                                         func_8002FC20((deltaX * deltaX) + (deltaZ * deltaZ))) & 0x1FFF;
-    func_800058DC((s32) arg0, (void (*)(void)) func_801CA510);
+    gobjSetMidProc((s32) arg0, (void (*)(void)) func_801CA510);
 }

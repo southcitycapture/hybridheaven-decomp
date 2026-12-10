@@ -69,7 +69,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *, void *);
+extern s32 battleAngleToOpponent(void *, void *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -174,7 +174,7 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
             arg0->unk98 = arg0->unk98 - 1;
         }
         if ((arg0->unk9C & 0x7F) < 0x3F) {
-            ang = func_80228C20(arg0, a1) + sp34;
+            ang = battleAngleToOpponent(arg0, a1) + sp34;
             sp30->unk6 = -func_8001EB64(ang) * 80.0f;
             sp30->unk8 = func_8001EAD0(ang) * 80.0f;
         }

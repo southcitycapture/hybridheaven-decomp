@@ -1,39 +1,39 @@
 #include "common.h"
 
 
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern void obj008Main();
 
 void obj008Init(s32 arg0, s32 arg1) {
-    func_800058DC(arg0, obj008Main);
+    gobjSetMidProc(arg0, obj008Main);
 }
 
 
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_8018DE20[];
-extern void func_80139328();
+extern void obj008Wait();
 
 void obj008Main(s32 arg0, s32 arg1) {
     func_8001B204(0, 0x7D0, 0x50, D_8018DE20, 0xA);
-    func_800058DC(arg0, &func_80139328);
+    gobjSetMidProc(arg0, &obj008Wait);
 }
 
 
-typedef struct func_80139328_StructGlobal {
+typedef struct obj008Wait_StructGlobal {
     u8 pad[4];
     u16 unk4;
-} func_80139328_StructGlobal;
+} obj008Wait_StructGlobal;
 
-typedef struct func_80139328_StructArg {
+typedef struct obj008Wait_StructArg {
     u8 pad[0x3C];
     u16 unk3C;
-} func_80139328_StructArg;
+} obj008Wait_StructArg;
 
 extern s32 func_8012FE50(s32, s32, s32, s32, s32);
-extern func_80139328_StructGlobal D_80089474;
-extern func_80139328_StructGlobal D_801BBBF0;
+extern obj008Wait_StructGlobal D_80089474;
+extern obj008Wait_StructGlobal D_801BBBF0;
 
-void func_80139328(func_80139328_StructArg *arg0, s32 arg1) {
+void obj008Wait(obj008Wait_StructArg *arg0, s32 arg1) {
     s32 var_v0;
 
     D_801BBBF0.unk4 = 0x73;

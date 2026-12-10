@@ -3,10 +3,10 @@ struct func_80245DCC_Struct3 { u8 pad[4]; f32 unk4; u8 pad2[4]; f32 unkC; };
 struct func_80245DCC_Struct2 { u8 pad[0x2C]; struct func_80245DCC_Struct3 *unk2C; };
 extern struct func_80245DCC_Struct2 *D_801BBCD0;
 extern s32 D_80258A88;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern void func_800208C4(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C3B10(s32);
@@ -39,9 +39,9 @@ void func_80247530(struct func_80247530_Struct *arg0, s32 arg1)
                           (f * 30.0f) + D_801BBCD0->unk2C->unkC, 0.0f, D_801BBCD0->unk2C->unk4, -90.0f, D_801BBCD0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
             arg0->unkA0 = 0.0f;
             func_800208C4(0x44);
-            func_80020718(0x12F);
+            sndPlay(0x12F);
             D_80258A88 = 0;
-            func_800058DC(arg0, func_802476F0);
+            gobjSetMidProc(arg0, func_802476F0);
             return;
         }
     }

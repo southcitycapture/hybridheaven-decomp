@@ -32,5 +32,5 @@ void cpuPoisonSacManAttackThinkInit(cpuPoisonSacManAttackThinkInit_Struct *arg0,
     func_80229500(arg0, var_a1, var_a2);
     arg0->unk98 = 3;
     cpuPoisonSacManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuPoisonSacManAttackThink);
+    gobjSetMidProc(arg0, cpuPoisonSacManAttackThink);
 }

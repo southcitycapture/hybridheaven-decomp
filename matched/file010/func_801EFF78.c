@@ -7,12 +7,13 @@ typedef struct func_801EFD14_Table {
 } func_801EFD14_Table;
 extern func_801EFD14_Table D_80216B90;
 extern func_801EFD14_Table D_80216BA8;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 func_80010550(s32, void *);
 extern s32 func_800113D0(s32 *, u16 *);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
@@ -46,8 +47,8 @@ extern func_801EFD14_Table D_80216C2C;
 extern func_801EFD14_Table D_80216C38;
 extern func_801EFD14_Table D_80216C44;
 extern void func_80379970();
-extern void func_8013AE20(void *, s32, s32);
-extern void func_80020718(s32);
+extern void humanoidSetHandModels(void *, s32, s32);
+extern void sndPlay(s32);
 extern s32 B_80011140(s32, void *, func_801EFD14_Table, s32);
 extern void D_80011198(void *, void *);
 extern s32 func_801F152C();
@@ -66,15 +67,15 @@ void func_801EFF78(func_801EFF78_StructObj *arg0, s32 arg1) {
     input=G.unkDC->unk68;
     y=G.unk19*(x=input->unk6/20.0, input->unk8/20.0);
     if (G.unkEF0 & 0x1000) {
-        func_8013AE20(arg0,arg1,0);
+        humanoidSetHandModels(arg0,arg1,0);
         D_80011198(arg1,data);
-        func_800058DC(arg0,func_80379970);
+        gobjSetMidProc(arg0,func_80379970);
         return;
     }
     if (G.unk18E) {
-        func_8013AE20(arg0,arg1,0);
+        humanoidSetHandModels(arg0,arg1,0);
         D_80011198(arg1,data);
-        func_800058DC(arg0,func_801E5010);
+        gobjSetMidProc(arg0,func_801E5010);
         return;
     }
     if (G.unkEF0 & 0x2000) {
@@ -97,8 +98,8 @@ void func_801EFF78(func_801EFF78_StructObj *arg0, s32 arg1) {
         arg0->unk48=0.0f;
         func_801E4F60((G.unkEFC | 4 | 8)&0xFFFF);
         G.unkEF0 |= 0x208;
-        func_8013AE20(arg0,arg1,0);
-        func_800058DC(arg0,func_801E5010);
+        humanoidSetHandModels(arg0,arg1,0);
+        gobjSetMidProc(arg0,func_801E5010);
         return;
     }
     G.unkEF0 |= 0x80;
@@ -110,10 +111,10 @@ void func_801EFF78(func_801EFF78_StructObj *arg0, s32 arg1) {
         }
         if (anim->frame==3) {
             if (anim->flags & 2) {
-                func_8013AE20(arg0,arg1,0);
-                func_80020718(0x6C1);
+                humanoidSetHandModels(arg0,arg1,0);
+                sndPlay(0x6C1);
             } else {
-                func_8013AE20(arg0,arg1,2);
+                humanoidSetHandModels(arg0,arg1,2);
             }
         }
         if (func_80010550(arg1,data)) {
@@ -121,7 +122,7 @@ void func_801EFF78(func_801EFF78_StructObj *arg0, s32 arg1) {
                 func_8013A28C(arg1, *(func_801E74DC_Sub *)&D_80216B90);
                 func_80010550(arg1,data);
                 func_80010550(arg1,data);
-                func_800058DC(arg0,func_801E5010);
+                gobjSetMidProc(arg0,func_801E5010);
                 return;
             }
             D_8021AFC9=0;
@@ -143,11 +144,11 @@ void func_801EFF78(func_801EFF78_StructObj *arg0, s32 arg1) {
             if (anim->flags & 1) {
                 if (!(input->unk2 & 0x10)) {
                     if (x*x+y*y > 10.0) {
-                        func_8013AE20(arg0,arg1,0);
+                        humanoidSetHandModels(arg0,arg1,0);
                         func_8013A28C(arg1, *(func_801E74DC_Sub *)&D_80216BA8);
                         func_80010550(arg1,data);
                         func_80010550(arg1,data);
-                        func_800058DC(arg0,func_801E5010);
+                        gobjSetMidProc(arg0,func_801E5010);
                         return;
                     }
                     func_800113D0(arg1,&anim->flags);
@@ -206,11 +207,11 @@ void func_801EFF78(func_801EFF78_StructObj *arg0, s32 arg1) {
             if (anim->flags & 1) {
                 if (!(input->unk2 & 0x10)) {
                     if (x*x+y*y > 10.0) {
-                        func_8013AE20(arg0,arg1,0);
+                        humanoidSetHandModels(arg0,arg1,0);
                         func_8013A28C(arg1, *(func_801E74DC_Sub *)&D_80216BA8);
                         func_80010550(arg1,data);
                         func_80010550(arg1,data);
-                        func_800058DC(arg0,func_801E5010);
+                        gobjSetMidProc(arg0,func_801E5010);
                         return;
                     }
                     func_800113D0(arg1,&anim->flags);
@@ -269,11 +270,11 @@ void func_801EFF78(func_801EFF78_StructObj *arg0, s32 arg1) {
             if (anim->flags & 1) {
                 if (!(input->unk2 & 0x10)) {
                     if (x*x+y*y > 10.0) {
-                        func_8013AE20(arg0,arg1,0);
+                        humanoidSetHandModels(arg0,arg1,0);
                         func_8013A28C(arg1, *(func_801E74DC_Sub *)&D_80216BA8);
                         func_80010550(arg1,data);
                         func_80010550(arg1,data);
-                        func_800058DC(arg0,func_801E5010);
+                        gobjSetMidProc(arg0,func_801E5010);
                         return;
                     }
                     func_800113D0(arg1,&anim->flags);

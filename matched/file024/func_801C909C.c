@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 extern f32 D_801CF3D4;
 
 typedef struct func_801C909C_Inner {
@@ -29,9 +29,9 @@ void func_801C909C(s32 arg0, func_801C909C_Obj *arg1)
   s16 temp_v0;
   f32 k;
   f32 cmp;
-  arg1->unk4->unk30->unk48 = func_8012C6B4(0x100);
-  arg1->unk4->unk30->unk49 = func_8012C6B4(0x100);
-  temp_v0 = func_8012C6B4(0x100);
+  arg1->unk4->unk30->unk48 = randInt(0x100);
+  arg1->unk4->unk30->unk49 = randInt(0x100);
+  temp_v0 = randInt(0x100);
   k = (0.6000000238418579f);
  goto dummy_label_48230; dummy_label_48230: ;
   arg1->unk4->unk30->unk4A = temp_v0;
@@ -42,6 +42,6 @@ void func_801C909C(s32 arg0, func_801C909C_Obj *arg1)
   temp_v1->unk8 = arg1->unk4->unk30->unk8 + k;
   if (cmp > 60.0f)
   {
-    func_80005700(arg0);
+    gobjDestroy(arg0);
   }
 }

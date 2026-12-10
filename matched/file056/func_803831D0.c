@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_80005700();
-extern s32 func_8012C6B4(s32);
+extern void gobjDestroy();
+extern s32 randInt(s32);
 
 
 struct func_803831D0_Struct { u8 pad0[0x3C]; u16 unk3C; };
@@ -22,17 +22,17 @@ void func_803831D0(struct func_803831D0_Struct *arg0, s32 arg1) {
     s32 sp60;
 
     sp6C = arg0->unk3C++;
-    sp60 = func_8012C6B4(0x258);
-    sp64 = func_8012C6B4(0x258);
-    sp68 = func_8012C6B4(0x14);
+    sp60 = randInt(0x258);
+    sp64 = randInt(0x258);
+    sp68 = randInt(0x14);
     D_80129FB8((sp60 - 0x12C) / 100.0 + T->unk4, T->unk8 + 2.0f, (sp64 - 0x12C) / 100.0 + T->unkC, 0.0f, 0.600000024f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x82, -4, sp68 / 1000.0 + 0.04, 4, 0);
     if ((sp6C < 5) && !(sp6C % 2)) {
-        sp60 = func_8012C6B4(0x320);
-        sp64 = func_8012C6B4(0x4B0);
-        sp68 = func_8012C6B4(0x320);
+        sp60 = randInt(0x320);
+        sp64 = randInt(0x4B0);
+        sp68 = randInt(0x320);
         D_80129FB8((sp60 - 0x190) / 100.0 + T->unk4, (sp64 - 0x258) / 100.0 + T->unk8 + 12.0, (sp68 - 0x190) / 100.0 + T->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0x7A, 0, 0xB2, 0x14, 0, 0x64, -6, 0.150000006f, 3, 0);
     }
     if (sp6C >= 0xF) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

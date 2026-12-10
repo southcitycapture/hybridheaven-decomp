@@ -8,7 +8,7 @@ typedef struct cpuBoneSkinManAttackThink_StructG {
 extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_8022B640(s32);
+extern s32 battleRand(s32);
 
 
 typedef struct cpuBoneSkinManMove_StructC {
@@ -74,7 +74,7 @@ typedef struct cpuBoneSkinManMove_StructB {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -190,8 +190,8 @@ void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
                             arg0->unk90 = arg0->unk90 + 1;
                             a1->unk328 = 3;
                             a1->unk329 = 0;
-                            sp24 = (f32)((f64)(func_8001EB64((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0);
-                            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0)) - sp34) & 0x1FFF;
+                            sp24 = (f32)((f64)(func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0);
+                            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0)) - sp34) & 0x1FFF;
                             if (a1->unk38.f != 0 && a1->unk38.g != 0) {
                                 arg0->unk92 = 4;
                             }
@@ -209,7 +209,7 @@ void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
                     a1->unk30.by.b2 = a1->unk30.by.b2 & 0xFFFC;
                 }
                 if (a1->unk6 >= 0x64 && (arg0->unk9C & 0x3F) < 0xA) {
-                    t = func_80228C20(arg0) + sp34;
+                    t = battleAngleToOpponent(arg0) + sp34;
                     sp30->unk6 = -func_8001EB64(t) * 80.0f;
                     sp30->unk8 = func_8001EAD0(t) * 80.0f;
                     return;
@@ -221,7 +221,7 @@ void cpuBoneSkinManMove(cpuBoneSkinManMove_StructA *arg0, s32 arg1) {
                 if (a1->unk6 < 0x32) {
                     a1->unk328 = 3;
                     a1->unk329 = 0;
-                    arg0->unk96 = (func_8022B640(2) << 12) + 0x800;
+                    arg0->unk96 = (battleRand(2) << 12) + 0x800;
                     sp24 = -func_8001EB64(arg0->unk96) * 2;
                     a1->unk32A = func_8001EF38(sp24, func_8001EAD0(arg0->unk96) * 2);
                 }

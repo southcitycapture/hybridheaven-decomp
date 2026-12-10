@@ -6,7 +6,7 @@ struct func_80242D80_Struct {
 extern struct func_80242D80_Struct D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 struct func_802432F8_Struct {
     u8 pad0[0x34];
     u16 *unk34;
@@ -68,7 +68,7 @@ u16 arg1;
     if ((u8)(state->flags.part.high & 4)) {
       if (other->unk31) {
         if ((other->unk2D8 == 11) || (1 == ((state->flags.word << 3) >> 28)) || (((state->flags.word << 3) >> 28) == 4) || (1 == ((u32)state->flags.part.low >> 7))) {
-            func_800058DC((s32)arg0, (void *)func_80243E2C);
+            gobjSetMidProc((s32)arg0, (void *)func_80243E2C);
         } else {
           copied = arg1;
           *counter = *counter + 1;
@@ -95,10 +95,10 @@ u16 arg1;
                 break;
             }
             if ((copied == 14) && ((state->unk38 >> 31) == 0)) {
-                func_800058DC((s32)arg0, (void *)func_802432F8);
+                gobjSetMidProc((s32)arg0, (void *)func_802432F8);
                 return;
             }
-            func_800058DC((s32)arg0, (void *)func_80243DDC);
+            gobjSetMidProc((s32)arg0, (void *)func_80243DDC);
           }
         }
       }

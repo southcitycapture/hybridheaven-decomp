@@ -23,7 +23,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
-extern s32 func_80228C20(void *, void *, s16);
+extern s32 battleAngleToOpponent(void *, void *, s16);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 
@@ -97,18 +97,18 @@ void cpuMachineMan3Move(struct cpuMachineMan3Move_StructP *arg0, s32 arg1) {
     t = arg0->unk9C % 0x130;
     phase = t;
     if (phase < 0x30) {
-        heading = func_80228C20(arg0, a1, a2) + a2;
+        heading = battleAngleToOpponent(arg0, a1, a2) + a2;
         a0 = heading & 0x1FFF;
     } else if (t < 0x60) {
-        a0 = (s16)(func_80228C20(arg0, a1, a2) + a2 + 0x800) & 0x1FFF;
+        a0 = (s16)(battleAngleToOpponent(arg0, a1, a2) + a2 + 0x800) & 0x1FFF;
     } else if (t < 0x90) {
-        a0 = (s16)(func_80228C20(arg0, a1, a2) + a2) & 0x1FFF;
+        a0 = (s16)(battleAngleToOpponent(arg0, a1, a2) + a2) & 0x1FFF;
     } else if (t < 0xC0) {
-        a0 = (s16)(func_80228C20(arg0, a1, a2) + a2 - 0x800) & 0x1FFF;
+        a0 = (s16)(battleAngleToOpponent(arg0, a1, a2) + a2 - 0x800) & 0x1FFF;
     } else if (t < 0xE0) {
-        a0 = (s16)(func_80228C20(arg0, a1, a2) + a2) & 0x1FFF;
+        a0 = (s16)(battleAngleToOpponent(arg0, a1, a2) + a2) & 0x1FFF;
     } else if (t < 0x110) {
-        a0 = (s16)(func_80228C20(arg0, a1, a2) + a2 + 0x800) & 0x1FFF;
+        a0 = (s16)(battleAngleToOpponent(arg0, a1, a2) + a2 + 0x800) & 0x1FFF;
     } else return;
     if (arg0->unk98 != 0) arg0->unk98 = arg0->unk98 - 1;
     sp24->unk2 = 0x2000;

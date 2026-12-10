@@ -12,6 +12,6 @@ void obj146Init(s32 arg0, s32 arg1) {
         ((s8 *)&D_801BBBF0)[0xF2C] = -0x20;
         ((s8 *)&D_801BBBF0)[0xF2D] = -0x40;
         ((s8 *)&D_801BBBF0)[0xF2E] = 0;
-        func_800058DC(arg0, obj146Main);
+        gobjSetMidProc(arg0, obj146Main);
     }
 }

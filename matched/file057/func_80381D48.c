@@ -35,6 +35,6 @@ void func_80381D48(s32 arg0, s32 arg1) {
     func_8001B204(0x12, 0x1C, 0xBA, D_8038C9C0, 4, *(s32 *)(sp24 + 0xEC));
     func_8001B204(0x13, 0xAA, 0xC8, D_8038C9C8, 2, 0);
     if (*(u16 *)((u8 *)&D_801BBC8E + 2) & 0x4000) {
-        func_800058DC((void *)arg0, (void *)func_80381E78);
+        gobjSetMidProc((void *)arg0, (void *)func_80381E78);
     }
 }

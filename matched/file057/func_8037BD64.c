@@ -36,9 +36,9 @@ void func_8037BD64(struct func_8037BD64_Struct *arg0, s32 arg1) {
         }
         var_s1++;
     } while (var_s1 < 6);
-    arg0->unkAB = func_80006214(arg0);
+    arg0->unkAB = gobjCollectDobjs(arg0);
     arg0->unkAD = var_s4;
     arg0->unkC->unkAF = 1;
     arg0->unkB0 = 0x3C;
-    func_800058DC(arg0, func_8037BEA4);
+    gobjSetMidProc(arg0, func_8037BEA4);
 }

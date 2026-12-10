@@ -41,7 +41,7 @@ void func_802437C4(struct func_802437C4_Struct *arg0, s32 arg1) {
             func_80127430(temp_v0->unk4, temp_v0->unk8, temp_v0->unkC, 0x66D, 1.20000005f, 1.0f);
             sp2C->unk78 = 1;
             arg0->unk94 = 1;
-            func_800058DC(arg0, func_802438BC);
+            gobjSetMidProc(arg0, func_802438BC);
         }
     }
 }

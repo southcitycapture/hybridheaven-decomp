@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 u16 func_80230500(s32 arg0, u8 arg1);
 
 
@@ -64,7 +64,7 @@ s32 func_80230B58(struct func_80230B58_Struct *source, struct func_80230B58_Stru
     if (x < s) {
         source->unk2DA = 1;
         source->unk2D9 = target->unk2D4->unk1A;
-        source->unk2D4 = (void *)(D_801842A0 + source->unk2D9 * 0x1C);
+        source->unk2D4 = (void *)(gTechTable + source->unk2D9 * 0x1C);
         target->unk2DA = 0;
         source->unk2DB = 1;
         target->unk2DB = 0;

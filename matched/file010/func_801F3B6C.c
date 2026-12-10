@@ -11,7 +11,7 @@ struct func_801F3B6C_A { u8 pad0[0x24]; struct func_801F3B6C_M *unk24; u8 pad1[0
 struct func_801F3B6C_S { u8 pad[0x1A]; u16 unk1A; };
 struct func_801F7928_A;
 extern struct func_801F7928_A *D_801BBCD8;
-extern struct func_801F3B6C_E D_8017D250[];
+extern struct func_801F3B6C_E gKindVoiceTable[];
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80127430(f32, f32, f32, u16, f32, f32);
 
@@ -31,10 +31,10 @@ void func_801F3B6C(struct func_801F3B6C_A *arg0) {
     i = 0;
     r = func_8010843C(n->unk30, n->unk34, n->unk38, p->unk4, p->unk8 + 2.0f, p->unkC);
     if (r == 0) {
-        for (; D_8017D250[i].a != 0; i++) {
-            if (key == D_8017D250[i].a) break;
+        for (; gKindVoiceTable[i].a != 0; i++) {
+            if (key == gKindVoiceTable[i].a) break;
         }
-        id = D_8017D250[i].b;
+        id = gKindVoiceTable[i].b;
         if (id != 0) {
             p = arg0->unk24->unk2C;
             func_80127430(p->unk4, p->unk8, p->unkC, id, 1.0f, 1.0f);

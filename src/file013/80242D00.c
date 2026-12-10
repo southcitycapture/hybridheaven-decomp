@@ -6,9 +6,9 @@ extern s32 D_801BCC78;
 extern s32 func_80126CC0(void *arg0, void *arg1);
 extern s32 func_80133A24(s32 arg0);
 extern u8 D_80245E78[];
-extern void func_80005700(void *arg0);
-extern void func_800058DC(s32 arg0, void (*arg1)());
-extern void func_80020718(s32 arg0);
+extern void gobjDestroy(void *arg0);
+extern void gobjSetMidProc(s32 arg0, void (*arg1)());
+extern void sndPlay(s32 arg0);
 extern void func_800208C4(s32);
 extern s32 func_80126968(void);
 extern void func_80127014();
@@ -32,7 +32,7 @@ void func_80242D00(void) {
     func_801293C8((s32)D_8008D5D4, 0.0f);
     temp_a0 = ((func_80242D00_Struct *)D_8008D5D4)->unk64;
     if (temp_a0 != NULL) {
-        func_80005700(temp_a0);
+        gobjDestroy(temp_a0);
         ((func_80242D00_Struct *)D_8008D5D4)->unk64 = NULL;
     }
 }
@@ -111,12 +111,12 @@ extern void *func_8013B570(void *, u16, u8, u8, s32);
 
 void obj034Main(void *arg0, s32 arg1) {
     if (func_80133A24(8) != 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         return;
     }
     if (func_80126CC0(arg0, func_80127014) != 0) {
         func_80126968();
-        func_80020718(7);
+        sndPlay(7);
         ((obj034Main_Struct *) arg0)->unkA8 = 0x1E;
         func_8013B570(arg0, 0x58, 2, 4, func_80242E44);
     }
@@ -128,7 +128,7 @@ void func_80242E44(s32 arg0, s32 arg1) {
     func_80203830(arg0, D_80245E78);
     D_801BCC78 = arg0;
     func_8020394C();
-    func_800058DC(arg0, func_80242E90);
+    gobjSetMidProc(arg0, func_80242E90);
 }
 
 

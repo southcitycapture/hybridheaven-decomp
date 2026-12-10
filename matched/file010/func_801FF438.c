@@ -29,7 +29,7 @@ struct func_801FF180_Struct {
     u16 unkA8;
 };
 
-extern void func_80005700();
+extern void gobjDestroy();
 extern func_801FF438_Struct D_80217724;
 
 s32 func_801FF438(u8 *arg0, s32 arg1) {
@@ -38,7 +38,7 @@ s32 func_801FF438(u8 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         saved = arg0[0x9F];
-        func_80005700();
+        gobjDestroy();
         replacement = func_8012C4D0(D_801BBC2C, D_80217724, 3);
         replacement->unk9F = saved;
         return 1;

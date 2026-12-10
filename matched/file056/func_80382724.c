@@ -16,8 +16,8 @@ void func_80382724(func_80382724_StructC *arg0, func_80382724_StructA **arg1) {
 
     sp28 = D_80164F40;
     sp28.b = 0x80000600;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0x4B4, 0);
     func_8012D918(arg0, 0x4B4, 1, 0, 0);
     (*arg1)->p30->i24 = 0x300;

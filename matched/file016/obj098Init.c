@@ -2,13 +2,13 @@
 
 extern u8 D_80249B94[];
 extern f32 D_8024F500;
-extern void *func_80005670(void *, s32 *);
-extern void func_800058DC(s32 arg0, void *arg1);
+extern void *gobjCreateChild(void *, s32 *);
+extern void gobjSetMidProc(s32 arg0, void *arg1);
 extern void func_8001F74C(s32 arg0);
 extern void obj098Main(s32 arg0, s32 arg1);
 void obj098Init(s32 arg0, s32 arg1) {
     D_8024F500 = 100000.0f;
-    func_80005670(arg0, D_80249B94);
+    gobjCreateChild(arg0, D_80249B94);
     func_8001F74C(arg0);
-    func_800058DC(arg0, obj098Main);
+    gobjSetMidProc(arg0, obj098Main);
 }

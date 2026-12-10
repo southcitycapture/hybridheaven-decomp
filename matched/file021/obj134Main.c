@@ -1,21 +1,21 @@
 #include "common.h"
-typedef struct func_8024345C_Inner2 {
+typedef struct obj139WaitFlag1A2_Inner2 {
     u8 pad0[0x22];
     u8 unk22;
-} func_8024345C_Inner2;
-typedef struct func_8024345C_Inner {
+} obj139WaitFlag1A2_Inner2;
+typedef struct obj139WaitFlag1A2_Inner {
     u8 pad0[0x24];
-    struct func_8024345C_Inner2 *unk24;
-} func_8024345C_Inner;
-typedef struct func_8024345C_Struct {
+    struct obj139WaitFlag1A2_Inner2 *unk24;
+} obj139WaitFlag1A2_Inner;
+typedef struct obj139WaitFlag1A2_Struct {
     u8 pad0[0xF23];
     u8 unkF23;
     u8 unkF24;
     u8 unkF25;
     u8 pad1[0x1044 - 0xF26];
-    struct func_8024345C_Inner *unk1044;
-} func_8024345C_Struct;
-extern struct func_8024345C_Struct D_801BBBF0;
+    struct obj139WaitFlag1A2_Inner *unk1044;
+} obj139WaitFlag1A2_Struct;
+extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_8012D918(void *, s32, s32, s32, s32);

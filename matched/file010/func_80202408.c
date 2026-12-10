@@ -50,9 +50,9 @@ typedef struct func_80202408_P {
 void func_80202408(func_80202408_P *arg0, func_80202408_C *arg1) {
     func_80202408_B *v;
     f32 f;
-    func_80005E44(arg0, D_80164F40);
-    func_80005E44(arg0, D_80164F40);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, D_80164F40);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xCD, 3);
     arg1->unk0->unk30->unk24 = 0x13;
     arg1->unk0->unk30->unk30 = func_8000C3B0(arg1->unk0);

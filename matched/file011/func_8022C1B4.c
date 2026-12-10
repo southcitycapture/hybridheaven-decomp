@@ -22,9 +22,8 @@ void func_8022C0A0(void);
 s32 func_8022C1B4(s32 arg0) {
     struct func_8022C1B4_Struct *var_v1;
     struct func_8022C1B4_Struct *var_a1;
-    s32 var_v0;
-    extern void func_80232E94();
-    extern u8 D_801842A0[];
+extern void func_80232E94();
+    extern u8 gTechTable[];
 
     if (D_801BCC20 == 0) {
         var_v1 = (struct func_8022C1B4_Struct *) D_801BC03C;
@@ -36,7 +35,6 @@ s32 func_8022C1B4(s32 arg0) {
     } else {
         var_a1 = (struct func_8022C1B4_Struct *) D_801BC03C;
     }
-    var_v0 = 0;
     if ((var_v1->unk2D8 == 0xF) && (var_v1->unk2DA != 0) && (var_a1->unk2FA != 0)) {
         if (((u32) (var_v1->unk30 << 0xB) >> 0x1E) == 1) {
             if (func_80376300(var_a1) != 0) {
@@ -51,7 +49,7 @@ s32 func_8022C1B4(s32 arg0) {
                 var_v1->unk2D9 = 0x51;
             }
         }
-        var_v1->unk2D4 = D_801842A0 + var_v1->unk2D9 * 0x1C;
+        var_v1->unk2D4 = gTechTable + var_v1->unk2D9 * 0x1C;
         func_8022C0A0();
         var_a1->unk2F0 = var_v1->unk2D4[0xC];
         var_a1->unk2DF = var_v1->unk2DF = 1;
@@ -59,5 +57,5 @@ s32 func_8022C1B4(s32 arg0) {
         func_80232E94(arg0);
         return 1;
     }
-    return var_v0;
+    return 0;
 }

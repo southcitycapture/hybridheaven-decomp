@@ -15,14 +15,14 @@ typedef struct T_D_8017E494 { /* size >= 0x10 */
     /* 0x00C */ f32 *unkC; /* 1 use */
 } T_D_8017E494;
 extern T_D_8017E494 D_8017E494;
-typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
+typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x63];
     /* 0x063 */ u8 unk63; /* 18 uses */
     /* 0x064 */ u8 pad64[0x50];
-} T_func_80107830_a0;
-extern struct T_func_80107830_a0 *D_801BBCCC;
-extern s32 D_801BEB50;
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
+} T_bootSoundInit_a0;
+extern struct T_bootSoundInit_a0 *D_801BBCCC;
+extern s32 gMapMarkers;
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 func_801302CC();
 void obj052Main(s32 arg0, s32 arg1);
 
@@ -55,8 +55,8 @@ typedef struct obj052Init_StructA {
     u8 pad23[0xD];
     obj052Init_StructB *unk30;
 } obj052Init_StructA;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 extern void func_8012C784(s32, s32, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 D_8017B3E0;
@@ -67,13 +67,13 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
 
     sp54 = D_8017E494;
     if (D_801BBCCC->unk63 != 0) {
-        func_80005E44(arg0, &D_8017E484);
-        func_80005E44(arg0, &D_8017E484);
+        dobjCreate(arg0, &D_8017E484);
+        dobjCreate(arg0, &D_8017E484);
         for (i = 0; i < 3; i++) {
-            ((T_D_8017E494 *)&D_801BEB50)[i] = sp54;
-            func_80005E44(arg0, &D_8017E484);
+            ((T_D_8017E494 *)&gMapMarkers)[i] = sp54;
+            dobjCreate(arg0, &D_8017E484);
         }
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         arg1[0]->unk22 = 0;
         arg1[0]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
         arg1[0]->unk30->unk24 |= 0x100;
@@ -127,6 +127,6 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
             arg1[i + 2]->unk30->unk20 = 0.3f;
             func_8012C89C(arg0, i + 2, 0x3F3, 0);
         }
-        func_800058DC(arg0, (void (*)(void))obj052Main);
+        gobjSetMidProc(arg0, (void (*)(void))obj052Main);
     }
 }

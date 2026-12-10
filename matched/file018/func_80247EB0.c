@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
 typedef struct func_80246E60_StructGlobal {
@@ -24,6 +24,6 @@ void func_80247EB0(u8 *arg0, s32 arg1) {
         *(s32 *)(arg0 + 0x2C) &= ~0x80;
         v = *(u8 **)(*(u8 **)(arg0 + 0x24) + 0x2C);
         func_80127430(*(f32 *)(v + 4), *(f32 *)(v + 8), *(s32 *)(v + 0xC), 0x6C9, (1.8f), 1.0f);
-        func_800058DC(arg0, func_8024564C);
+        gobjSetMidProc(arg0, func_8024564C);
     }
 }

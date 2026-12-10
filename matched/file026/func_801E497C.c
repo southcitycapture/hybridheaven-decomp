@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern struct func_801EC668_StructA func_801DAAF0;
-extern void *func_80005670(void *, s32 *);
+extern void *gobjCreateChild(void *, s32 *);
 extern void func_801CC530(void);
 extern void func_801D03E0(s32 a);
 extern void func_801D03EC(s32 a);
@@ -24,15 +24,15 @@ extern u8 D_801DADE8[];
 extern u8 D_801DB130[];
 
 s32 func_801E497C(s32 arg0, s32 arg1) {
-    func_80005670(((struct func_801E497C_Root *)&func_801DAAF0)->unk24, D_801DB130);
+    gobjCreateChild(((struct func_801E497C_Root *)&func_801DAAF0)->unk24, D_801DB130);
     func_801CEDBC(0);
     func_801CEDC8(0);
-    func_80005670(((struct func_801E497C_Root *)&func_801DAAF0)->unk24->unk8, D_801DAD14);
-    func_80005670(((struct func_801E497C_Root *)&func_801DAAF0)->unk24->unk8->unk8, D_801DADE8);
+    gobjCreateChild(((struct func_801E497C_Root *)&func_801DAAF0)->unk24->unk8, D_801DAD14);
+    gobjCreateChild(((struct func_801E497C_Root *)&func_801DAAF0)->unk24->unk8->unk8, D_801DADE8);
     func_801D048C(0);
     func_801D03E0(0);
     func_801D03EC(0);
-    func_80005670(((struct func_801E497C_Root *)&func_801DAAF0)->unk24->unk8->unk8->unk8, func_801DAEE8 + 0x1C);
+    gobjCreateChild(((struct func_801E497C_Root *)&func_801DAAF0)->unk24->unk8->unk8->unk8, func_801DAEE8 + 0x1C);
     func_801CC530();
     return 2;
 }

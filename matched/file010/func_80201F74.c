@@ -2,8 +2,8 @@
 extern u8 D_80164F40[];
 extern u8 D_801BBBF0[];
 extern void (*D_8021793C[])();
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 
 
@@ -51,15 +51,15 @@ extern s32 func_8000C3B0(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8012C97C(s32, s32);
-extern void func_80020718();
+extern void sndPlay();
 
 void func_80201F74(struct func_80201F74_StructActor *arg0, struct func_80201F74_StructObj **arg1) {
     struct func_80201F74_StructModel *v;
 
-    func_80005E44(arg0, D_80164F40);
-    func_80005E44(arg0, D_80164F40);
-    func_80005E44(arg0, D_80164F40);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, D_80164F40);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xCD, 0);
     arg1[0]->unk30->unk24 = 0x13;
     arg1[0]->unk30->unk30 = func_8000C3B0(arg1[0]);

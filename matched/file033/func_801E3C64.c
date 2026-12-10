@@ -32,8 +32,8 @@ extern u8 D_801BBBF0[];
 extern u8 D_801DA0E8[];
 
 s32 func_801E3C64(s32 arg0, s32 arg1) {
-    func_80005E44(D_8038D8CC, func_8038D830 + 0x5C);
-    func_80006214(D_8038D8CC);
+    dobjCreate(D_8038D8CC, func_8038D830 + 0x5C);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x43A, 2);
     (*D_8038D8D0)->unk30->unk4 = 0.0f;
     (*D_8038D8D0)->unk30->unk8 = 0.0f;

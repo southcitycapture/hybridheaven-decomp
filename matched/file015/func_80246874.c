@@ -21,10 +21,10 @@ void func_80246874(void *arg0, s32 arg1) {
         if (func_80133A24(0x73) != 0) {
             func_801339D0(0x73);
             func_8013A1B4((void **) arg1, D_8025297C, 0xFFFFFF);
-            func_800058DC(arg0, func_802469F8);
+            gobjSetMidProc(arg0, func_802469F8);
             return;
         }
         ((struct func_80246874_Obj *) arg0)->unk90 = 0;
-        func_800058DC(arg0, func_80246920);
+        gobjSetMidProc(arg0, func_80246920);
     }
 }

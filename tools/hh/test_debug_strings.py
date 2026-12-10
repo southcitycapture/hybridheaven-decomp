@@ -1,3 +1,4 @@
+import re
 """Focused regressions for segment identity, Japanese decoding and call evidence."""
 import unittest
 from pathlib import Path
@@ -134,7 +135,27 @@ void func_80000200(void) { print(D_80000008); }
 '''
         bodies = list(D.c_functions(source))
         self.assertEqual([x[0] for x in bodies], ['func_80000100', 'func_80000200'])
-        self.assertEqual(D.SYMBOL.findall(bodies[0][2]), [('80000000', '')])
+        self.assertEqual(D.SYMBOL.findall(bodies[0][2]), [('D_80000000', '')])
+
+    def test_named_symbols_count_as_their_address_names(self):
+        names, addresses = set(D.symnames.DATA_NAMES), dict(D.symnames.ADDRESSES)
+        symbol = D.SYMBOL
+        try:
+            D.symnames.DATA_NAMES.add('gTestText'); D.symnames.ADDRESSES['gTestText'] = 0x80000010
+            D.SYMBOL = D.symbol_pattern(D.symnames.DATA_NAMES)
+            self.assertEqual(D.symbol_address('gTestText'), 0x80000010)
+            self.assertEqual(D.symbol_address('D_8000abcd'), 0x8000ABCD)
+            self.assertIsNone(D.symbol_address('func_80000010'))
+            self.assertIsNone(D.symbol_address('notASymbol'))
+            self.assertEqual(D.SYMBOL.findall('print(gTestText + 4, D_80000020); gTestTextual(); p->gTestText; gTestText(1);'),
+                             [('gTestText', '4'), ('D_80000020', '')])
+            asm = ('glabel func_80000100\n'
+                   '    /* 100 80000100 3C048000 */  lui $a0, %hi(gTestText)\n'
+                   '    /* 104 80000104 24840010 */  addiu $a0, $a0, %lo(gTestText)\n')
+            self.assertEqual([hex(a) for a, _ in D.asm_references(asm)], ['0x80000010'])
+        finally:
+            D.symnames.DATA_NAMES.clear(); D.symnames.DATA_NAMES.update(names)
+            D.symnames.ADDRESSES.clear(); D.symnames.ADDRESSES.update(addresses); D.SYMBOL = symbol
         self.assertEqual(D.c_bytes(r'a\n\244\242'), b'a\n\xa4\xa2')
 
     def test_c_literal_bytes_are_euc_jp_only(self):

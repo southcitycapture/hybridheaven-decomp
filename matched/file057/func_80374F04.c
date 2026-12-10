@@ -82,7 +82,7 @@ typedef struct func_80374F04_StructPos {
     u8 pad10[2];
     s16 unk12;
 } func_80374F04_StructPos;
-extern void *func_80005670();
+extern void *gobjCreateChild();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void *func_80374DF0(arg0);
@@ -147,7 +147,7 @@ void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
             if (r == 0) return;
 found:
             pos = arg0->unk24->unk2C;
-            NEW = func_80005670(arg0, D_80387C64, pos);
+            NEW = gobjCreateChild(arg0, D_80387C64, pos);
             if (NEW != NULL) {
                 NEW->unk2C = arg0;
                 NEW->unk34 = pos->unk4;

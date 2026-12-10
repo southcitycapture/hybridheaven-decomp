@@ -13,7 +13,7 @@ typedef struct func_801F9104_StructPos {
 } func_801F9104_StructPos;
 extern s32 D_8012A94C(void *, s32);
 extern void *func_8013A334(void *, void *, void *, u16);
-void func_800058DC(void *, s32);
+void gobjSetMidProc(void *, s32);
 void func_801F91C0(u8 *arg0, s32 arg1);
 extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 
@@ -27,6 +27,6 @@ void func_801F9104(func_801F9104_StructObj *arg0, s32 arg1) {
     func_8013A334(vec, arg1, t, 6);
     arg1 = D_8012A94C(arg0, 0x100);
     if (D_801F3C90(arg0, 1.0f, (0.15f), POS->unk4, POS->unk8 + 25.0f, POS->unkC, (0.15f), vec[0], vec[1], vec[2], (0.15f), 35.0f) != 0) {
-        func_800058DC(arg0, (s32)func_801F91C0);
+        gobjSetMidProc(arg0, (s32)func_801F91C0);
     }
 }

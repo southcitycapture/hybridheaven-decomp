@@ -28,6 +28,6 @@ void func_80379190(func_80379190_Arg *arg0, s32 arg1) {
         func_8001F6FC();
         func_8001F74C(D_801BBCCC);
         func_80126E88(0xC1);
-        func_800058DC((s32) arg0, func_801E5010);
+        gobjSetMidProc((s32) arg0, func_801E5010);
     }
 }

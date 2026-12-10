@@ -13,7 +13,7 @@ typedef struct func_80243828_Struct {
     f32 unk98;
 } func_80243828_Struct;
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8002FC20(f32);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 extern f64 D_8025C770;
@@ -37,8 +37,8 @@ void func_80243828(func_80243828_Struct *arg0, s32 arg1) {
         arg0->unk3C = 0;
         if (*(u8 *)&arg0->unk98 == 0) {
             *(u8 *)&arg0->unk98 = 1;
-            func_80020718(0x196);
+            sndPlay(0x196);
         }
-        func_800058DC(arg0, func_80243988);
+        gobjSetMidProc(arg0, func_80243988);
     }
 }

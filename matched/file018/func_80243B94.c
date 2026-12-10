@@ -13,7 +13,7 @@ s32 arg1;
         if (func_8012CE9C(arg1, s0, (&D_80258DA4)[4], 0xA) == 0 && func_80010550(arg1, s0) != 0) {
             s0->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            func_800058DC(arg0, func_80243C54);
+            gobjSetMidProc(arg0, func_80243C54);
         }
     }
 }

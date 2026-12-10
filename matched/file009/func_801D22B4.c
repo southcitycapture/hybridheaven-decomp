@@ -2,7 +2,7 @@
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
 extern void D_801CD924(u8 arg0, u8 arg1, u8 arg2, f32 arg3);
-extern void func_800058DC(void *arg0, s32 arg1);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
 typedef struct func_801CE5B0_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -107,11 +107,11 @@ void func_801D22B4(func_801D22B4_StructA *arg0, func_801D22B4_StructB **arg1) {
     D_801CD924(0x30, 0x80, 0xA0, r);
     if (arg0->unkC->unk4C & 0x8000) {
         func_801CE5B0((func_801CE5B0_Struct *)arg0, (s32 *)arg1);
-        func_800058DC(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)func_801CE898);
         return;
     }
     if (arg0->unk90 < arg0->unk92++) {
         arg0->unkC->unk4C = arg0->unkC->unk4C + 1;
-        func_800058DC(arg0, (s32)func_801D2530);
+        gobjSetMidProc(arg0, (s32)func_801D2530);
     }
 }

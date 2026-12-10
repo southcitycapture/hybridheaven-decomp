@@ -1,7 +1,7 @@
 #include "common.h"
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
-extern void func_800058DC(void *arg0, s32 arg1);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
 typedef struct func_801CE5B0_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -80,6 +80,6 @@ void func_801CECA4(func_801CECA4_Struct *arg0, func_801CECA4_StructA **arg1) {
     arg0->unk92 = old + 1;
     if (c || (arg0->unkC->unk4C & 0x8000)) {
         func_801CE5B0((void *)arg0, (s32 *)arg1);
-        func_800058DC(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)func_801CE898);
     }
 }

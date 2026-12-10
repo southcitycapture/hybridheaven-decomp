@@ -29,9 +29,9 @@ void func_80246920(struct func_80246920_Struct *arg0, s32 arg1)
     new_var = arg0;
     if (D_801BBCD8->unk2C->unk38 < 500.0f)
     {
-      func_80020718(0x1B5);
+      sndPlay(0x1B5);
     }
     new_var->unk90 = 0;
-    func_800058DC(new_var, func_80246760);
+    gobjSetMidProc(new_var, func_80246760);
   }
 }

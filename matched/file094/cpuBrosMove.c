@@ -29,7 +29,7 @@ extern u8 D_801BC3D8[];
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 #define GLOB (*(struct cpuBrosMove_StructG *)D_801BBBF0__cpuBrosMove)
-extern s32 func_8022B640(), func_80228C20(), func_80228D90(), func_80228FD0(), func_802291FC(), func_802292D0();
+extern s32 battleRand(), battleAngleToOpponent(), func_80228D90(), func_80228FD0(), func_802291FC(), func_802292D0();
 extern f32 func_8001EAD0(s16), func_8001EB64(s16);
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
 #define V (*(s32 *)((u8 *)arg0->unkC + 0xC))
@@ -56,13 +56,13 @@ void cpuBrosMove(struct cpuBrosMove_StructArg *arg0, s32 arg1) {
                     if ((*((u8 *)a1 + 0x32) & 3) == 2U) *((u8 *)a1 + 0x32) &= 0xFFFC;
                     if ((a1->unk38 >> 31) != 0) { arg0->unk90 = 0; arg0->unk92 = 3; return; }
                     if (a1->unk6 >= 0x46 && (f64)GLOB.unkB94 < 12.0) {
-                        sp5E = (s16)(func_80228C20(arg0, a1) + sp56) & 0x1FFF;
+                        sp5E = (s16)(battleAngleToOpponent(arg0, a1) + sp56) & 0x1FFF;
                         sp50->unk6 = -func_8001EB64(sp5E) * 80.0f;
                         sp50->unk8 = func_8001EAD0(sp5E) * 80.0f;
                         arg0->unk90 = 0; arg0->unk92 = Approach; return;
                     }
                     if (GLOB.unkB94 > 60.0f) {
-                        sp5E = (s16)(func_80228C20(arg0, a1) + sp56) & 0x1FFF;
+                        sp5E = (s16)(battleAngleToOpponent(arg0, a1) + sp56) & 0x1FFF;
                         sp50->unk6 = -func_8001EB64(sp5E) * 80.0f;
                         sp50->unk8 = func_8001EAD0(sp5E) * 80.0f; return;
                     }
@@ -73,17 +73,17 @@ void cpuBrosMove(struct cpuBrosMove_StructArg *arg0, s32 arg1) {
                         }
                     }
                     if (GLOB.unk30 & 0x80) {
-                        sp38 = func_8001EB64((s16)((s16)((f32)func_80228C20(arg0, a1) + k) & 0x1FFF));
-                        sp34 = func_8001EAD0((s16)((s16)((f32)func_80228C20(arg0) + k) & 0x1FFF));
+                        sp38 = func_8001EB64((s16)((s16)((f32)battleAngleToOpponent(arg0, a1) + k) & 0x1FFF));
+                        sp34 = func_8001EAD0((s16)((s16)((f32)battleAngleToOpponent(arg0) + k) & 0x1FFF));
                         p = ((struct cpuBrosMove_StructVec **)sp44)[11];
                         if (func_8010843C(p->unk4,p->unk8,p->unkC,sp38 * 20.0f + p->unk4,p->unk8,sp34 * 20.0f + p->unkC) == 0)
-                            sp5E = (s16)((f32)func_80228C20(arg0) + k + (f32)sp56) & 0x1FFF;
+                            sp5E = (s16)((f32)battleAngleToOpponent(arg0) + k + (f32)sp56) & 0x1FFF;
                     } else {
-                        sp38 = func_8001EB64((s16)((s16)((f32)func_80228C20(arg0, a1) - k) & 0x1FFF));
-                        sp34 = func_8001EAD0((s16)((s16)((f32)func_80228C20(arg0) - k) & 0x1FFF));
+                        sp38 = func_8001EB64((s16)((s16)((f32)battleAngleToOpponent(arg0, a1) - k) & 0x1FFF));
+                        sp34 = func_8001EAD0((s16)((s16)((f32)battleAngleToOpponent(arg0) - k) & 0x1FFF));
                         p = ((struct cpuBrosMove_StructVec **)sp44)[11];
                         if (func_8010843C(p->unk4,p->unk8,p->unkC,sp38 * 20.0f + p->unk4,p->unk8,sp34 * 20.0f + p->unkC) == 0)
-                            sp5E = (s16)((f32)func_80228C20(arg0) + (-2048.0f * sp58) + (f32)sp56) & 0x1FFF;
+                            sp5E = (s16)((f32)battleAngleToOpponent(arg0) + (-2048.0f * sp58) + (f32)sp56) & 0x1FFF;
                     }
                     sp50->unk6 = -func_8001EB64(sp5E) * 80.0f;
                     sp50->unk8 = func_8001EAD0(sp5E) * 80.0f; return;
@@ -102,7 +102,7 @@ void cpuBrosMove(struct cpuBrosMove_StructArg *arg0, s32 arg1) {
                     if ((a1->unk38 >> 31) != 0) { arg0->unk90 = 0; arg0->unk92 = 3; return; }
                     if ((f64)GLOB.unkB94 > 15.0) { arg0->unk92 = 0; return; }
                     if ((*((u8 *)a1 + 0x32) & 3) == 2U) {
-                        sp5E = (s16)(func_80228C20(arg0, a1) + sp56) & 0x1FFF;
+                        sp5E = (s16)(battleAngleToOpponent(arg0, a1) + sp56) & 0x1FFF;
                         sp50->unk6 = -func_8001EB64(sp5E) * 40.0f;
                         sp50->unk8 = func_8001EAD0(sp5E) * 40.0f; arg0->unk92 = 4; return;
                     }
@@ -117,7 +117,7 @@ void cpuBrosMove(struct cpuBrosMove_StructArg *arg0, s32 arg1) {
                         if (func_80228D90(arg0, a1) != 0) {
                             *((u8 *)a1 + 0x32) &= 0xFFFC; *(u16 *)&sp50->unk4 = 0x8000;
                             if (a1->unk6 == a1->unk4 && (a1->unk38 >> 31) == 0) {
-                                a1->unk2D8 = 0xA; a1->unk2D9 = func_8022B640(2, a1);
+                                a1->unk2D8 = 0xA; a1->unk2D9 = battleRand(2, a1);
                             } else if (a1->unk2D8 == 0xB) arg0->unkC->unkA0 = arg0->unkC->unkA0 - 1;
                             arg0->unk91 = 0; arg0->unk92 = 0; return;
                         }

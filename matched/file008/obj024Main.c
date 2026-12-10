@@ -21,17 +21,17 @@ typedef struct obj024Main_StructAnim { u16 *unk0; struct obj024Main_StructAnimDa
 extern u8 D_80164F40[];
 extern u8 D_3000210[];
 extern u8 D_8017AE98[];
-extern obj024Main_StructAnim *D_80171CEC[];
+extern obj024Main_StructAnim *gKindTable[];
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012636C(void *, s32);
 extern void func_8012C784(void *, s32, s32);
 extern s32 func_8000C3B0(void *);
-extern s32 func_8000522C(u16, s32);
+extern s32 resSegToAddr(u16, s32);
 
 #define INIT_ANIM() \
         func_80005F6C(arg0, D_80164F40); \
-        func_80006214(arg0); \
+        gobjCollectDobjs(arg0); \
         func_8012C784(arg0, 0, 2); \
         (*arg1)->unk30->unk24 = 0x13; \
         (*arg1)->unk30->unk30 = func_8000C3B0(*arg1); \
@@ -41,8 +41,8 @@ extern s32 func_8000522C(u16, s32);
         (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35]; \
         func_8012636C(arg0, 0); \
         arg0->unk2C |= 0xC00; \
-        anim = D_80171CEC[arg0->unk36]; \
-        arg0->unk74 = func_8000522C(*anim->unk0, anim->unk4->unkC); \
+        anim = gKindTable[arg0->unk36]; \
+        arg0->unk74 = resSegToAddr(*anim->unk0, anim->unk4->unkC); \
         arg0->unk78 = arg0->unk24->p30->x; \
         arg0->unk7C = arg0->unk24->p30->y; \
         arg0->unk80 = arg0->unk24->p30->z; \
@@ -56,7 +56,7 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
     switch (arg0->unk38->unk10 >> 24) {
     case 0:
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         *(s16 *)arg0->unk24->p30 = 0x73;
         ((obj024Main_StructModel *)arg0->unk24->p30)->unk28 = D_3000210;
         arg0->unk90 = arg0->unk38->unk10;
@@ -67,15 +67,15 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         (*arg1)->unk30->unk30 = (s32)D_8017AE98;
         func_8012636C(arg0, 0);
         (*arg1)->unk22 = 0;
-        func_800058DC(arg0, func_80135DE4);
+        gobjSetMidProc(arg0, obj024TriggerMain);
         return;
     case 4:
-        arg0->unk8C = func_80136DC4;
-        func_800058DC(arg0, func_80136CA8);
+        arg0->unk8C = obj024ViewZoneUnload;
+        gobjSetMidProc(arg0, obj024ViewZoneMain);
         return;
     case 1:
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8012C784(arg0, 0, 2);
         (*arg1)->unk30->unk24 = 0x13;
         (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
@@ -85,28 +85,28 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
         func_8012636C(arg0, 0);
         arg0->unk2C |= 0xC00;
-        anim = D_80171CEC[arg0->unk36];
-        arg0->unk74 = func_8000522C(*anim->unk0, anim->unk4->unkC);
+        anim = gKindTable[arg0->unk36];
+        arg0->unk74 = resSegToAddr(*anim->unk0, anim->unk4->unkC);
         arg0->unk78 = arg0->unk24->p30->x;
         arg0->unk7C = arg0->unk24->p30->y;
         arg0->unk80 = arg0->unk24->p30->z;
         arg0->unk84 = 0;
         arg0->unk86 = arg0->unk24->p30->ang;
         arg0->unk88 = 0;
-        func_800058DC(arg0, func_80136000);
+        gobjSetMidProc(arg0, obj024PanelWait);
         return;
     case 2:
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         *(s16 *)arg0->unk24->p30 = 0x73;
         ((obj024Main_StructModel *)arg0->unk24->p30)->unk28 = D_3000210;
         func_8012636C(arg0, 0);
         (*arg1)->unk22 = 0;
-        func_800058DC(arg0, func_801369B8);
+        gobjSetMidProc(arg0, obj024SignWait);
         return;
     case 3:
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8012C784(arg0, 0, 2);
         (*arg1)->unk30->unk24 = 0x13;
         (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
@@ -116,17 +116,17 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
         func_8012636C(arg0, 0);
         arg0->unk2C |= 0xC00;
-        anim = D_80171CEC[arg0->unk36];
-        arg0->unk74 = func_8000522C(*anim->unk0, anim->unk4->unkC);
+        anim = gKindTable[arg0->unk36];
+        arg0->unk74 = resSegToAddr(*anim->unk0, anim->unk4->unkC);
         arg0->unk78 = arg0->unk24->p30->x;
         arg0->unk7C = arg0->unk24->p30->y;
         arg0->unk80 = arg0->unk24->p30->z;
         arg0->unk84 = 0;
         arg0->unk86 = arg0->unk24->p30->ang;
         arg0->unk88 = 0;
-        func_800058DC(arg0, func_801364F4);
+        gobjSetMidProc(arg0, obj024Panel2Wait);
         return;
     }
-    func_800058DC(arg0, func_80135DD8);
+    gobjSetMidProc(arg0, obj024Idle);
 }
 #undef INIT_ANIM

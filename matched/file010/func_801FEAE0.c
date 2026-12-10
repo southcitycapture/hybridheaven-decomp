@@ -25,7 +25,7 @@ typedef struct func_801FEAE0_StructDesc {
     func_801FEAE0_Struct *unkC;
 } func_801FEAE0_StructDesc;
 extern func_801FEAE0_StructData *D_80172570;
-extern func_801FEAE0_StructDesc D_80181A84;
+extern func_801FEAE0_StructDesc gSpriteDobjDesc;
 extern s32 func_80146088(void *, func_801FEAE0_StructDesc *, s8 *);
 
 s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
@@ -77,6 +77,6 @@ s32 func_801FEAE0(arg0, arg1, arg2, arg3, arg4, arg5, arg6)
     sp24.unk2A = 16;
     sp24.unk2E = arg1 * 12;
     sp24.unk2C = 0;
-    D_80181A84.unkC = &sp24;
-    return func_80146088(arg0, &D_80181A84, arg5);
+    gSpriteDobjDesc.unkC = &sp24;
+    return func_80146088(arg0, &gSpriteDobjDesc, arg5);
 }

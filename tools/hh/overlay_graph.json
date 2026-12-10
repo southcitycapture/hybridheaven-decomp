@@ -278,7 +278,7 @@
    "source": "src/file025/801BF1A0.c: indexed by the cutscene number D_801D8CE4 (set by func_801BF61C from the room script, op 12 in file008 func_80125968); cutscene k is file026+k, loaded for room type 100+k (func_801251BC: file(type-74))"
   },
   {
-   "table": "D_801760C0",
+   "table": "gPlacementTypeDescs",
    "count": 184,
    "index": "data",
    "segment": "file008",
@@ -288,11 +288,11 @@
  "switch": [
   {
    "from": "file011",
-   "loader": "func_8022AF94",
+   "loader": "battleLoadCpuOverlay",
    "load_call": "case (\\w+):\\s*func_8000469C\\((\\w+)",
    "functions": [
-    "func_80229524",
-    "func_8022ABD8"
+    "battleCreateCpuObjects",
+    "battleCallCpuOverlay"
    ],
    "names": "(?:func|D)_8038[C-F][0-9A-F]{3}",
    "source": "file011 func_8022AF94 loads the battle's creature overlay by the creature's kind (arg0->unk36): case 0x50 -> file 0x3A (file058), 0x51 -> file059, ... (41 cases); func_80229524 (creates the creature's two objects from its overlay's descriptors) and func_8022ABD8 (calls its overlay's entry) switch on the same unk36. A name used in case k is in the overlay loaded for k. Where cases of several overlays share code (case 0xF0: case 0x50:), those overlays hold the object at the same address by construction ('twins': pad them alike)."

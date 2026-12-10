@@ -19,12 +19,12 @@ struct func_80216550_Struct2 {
     u16 unk244;
 };
 extern s32 func_8013D4A0(u8);
-extern s32 func_8014B3F0(u16);
+extern s32 itemObjGetKind(u16);
 extern s32 func_8014B4A0(u16, void *);
-extern s32 func_8014BC78(f32, f32, f32, f32);
-extern s32 func_8014C068(u16);
-extern s32 func_8014C0A8(u16);
-extern s32 func_8014C1F0(u16);
+extern s32 itemObjFindNear(f32, f32, f32, f32);
+extern s32 itemObjIsBox(u16);
+extern s32 itemObjBoxIsOpened(u16);
+extern s32 itemObjBoxGetStyle(u16);
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -43,11 +43,11 @@ s32 func_80216550(void) {
     s16 d;
 
     o = D_801BBCD0->inner;
-    v = func_8014BC78(o->x, o->y, o->z, 5.0f);
+    v = itemObjFindNear(o->x, o->y, o->z, 5.0f);
     h = v;
     if (v != 0) {
         ((struct func_80216550_Struct2 *)D_801BBBF0)->unk244 = h;
-        k = func_8014B3F0(((struct func_80216550_Struct2 *)D_801BBBF0)->unk244);
+        k = itemObjGetKind(((struct func_80216550_Struct2 *)D_801BBBF0)->unk244);
         if (k != 0) {
         func_8014B4A0(h, pos);
         o = D_801BBCD0->inner;
@@ -56,13 +56,13 @@ s32 func_80216550(void) {
             ang = (s16)(0x1800 - func_8001EF38(o->z - pos[2], o->x - pos[0])) & 0x1FFF;
             o = D_801BBCD0->inner;
             o->angle = o->angle & 0x1FFF;
-            if (func_8014C068(h) != 0) {
-                if (func_8014C0A8(h) == 0) {
+            if (itemObjIsBox(h) != 0) {
+                if (itemObjBoxIsOpened(h) == 0) {
                 o = D_801BBCD0->inner;
                 d = ABS(WRAP((s16)(o->angle - ang)));
                 if (d < 0x401) {
                     o->angle = ang;
-                    if ((u8)func_8014C1F0(h) == 2) {
+                    if ((u8)itemObjBoxGetStyle(h) == 2) {
                         return 2;
                     }
                     return 1;
@@ -79,16 +79,16 @@ s32 func_80216550(void) {
         }
     } else {
     o = D_801BBCD0->inner;
-    v = func_8014BC78(o->x, o->y, o->z, 8.0f);
+    v = itemObjFindNear(o->x, o->y, o->z, 8.0f);
     h = v;
     if (v != 0) {
         *(u16 *)(D_801BBBF0 + 0x244) = h;
-        farKind = func_8014B3F0(*(u16 *)(D_801BBBF0 + 0x244));
+        farKind = itemObjGetKind(*(u16 *)(D_801BBBF0 + 0x244));
         if ((farKind & 0xFF) != 0) {
-            if (func_8014C068(h) != 0) {
-                farType = func_8014C1F0(h);
+            if (itemObjIsBox(h) != 0) {
+                farType = itemObjBoxGetStyle(h);
                 if (farType == 2) {
-                    if (func_8014C0A8(h) == 0) {
+                    if (itemObjBoxIsOpened(h) == 0) {
         func_8014B4A0(h, pos);
         o = D_801BBCD0->inner;
         farDistance = ABS(o->y - pos[1]);

@@ -82,12 +82,12 @@ extern u8 D_80252919;
 extern s8 D_8025291A;
 extern s8 D_8025291B;
 extern s8 D_8025291C;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 extern u32 func_8000C3B0(obj153Init_StructNode *);
 extern void func_8012C784(s32, s32, u8);
 extern void obj153Main(s32, void *);
-extern void func_800058DC(s32, void (*)(void));
+extern void gobjSetMidProc(s32, void (*)(void));
 
 void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
     obj153Init_StructConfig configs[11];
@@ -103,8 +103,8 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
         switch (entry->type) {
         case 3:
             configs[i].b = 0x80000400;
-            func_80005E44(arg0, &configs[i]);
-            func_80006214(arg0);
+            dobjCreate(arg0, &configs[i]);
+            gobjCollectDobjs(arg0);
             arg1[i]->object->x = arg1[i]->object->y = arg1[i]->object->z = 0.0f;
             arg1[i]->object->angle = 0;
             arg1[i]->object->flags |= 0x100;
@@ -122,8 +122,8 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
             break;
         case 7:
             configs[i].b = 0x80000C00;
-            func_80005E44(arg0, &configs[i]);
-            func_80006214(arg0);
+            dobjCreate(arg0, &configs[i]);
+            gobjCollectDobjs(arg0);
             arg1[i]->object->x = arg1[i]->object->y = arg1[i]->object->z = 0.0f;
             arg1[i]->object->angle = 0;
             arg1[i]->object->model = (u32)D_8017AE98;
@@ -157,5 +157,5 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
     D_8025291A = D_801BBBF0.color6;
     D_8025291B = D_801BBBF0.color7;
     D_8025291C = D_801BBBF0.color8;
-    func_800058DC(arg0, obj153Main);
+    gobjSetMidProc(arg0, obj153Main);
 }

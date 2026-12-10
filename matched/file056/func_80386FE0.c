@@ -51,9 +51,9 @@ void func_80386FE0(func_80386FE0_StructA *arg0, func_80386FE0_Struct1 *arg1)
     }
     for (i = 0; i != 0x10; i++)
     {
-      x = func_8012C6B4(0xC8);
-      y = func_8012C6B4(0x258);
-      func_80129FB8(arg0->f94, arg0->f98, arg0->f9C, (-(((f64) x) / 100.0)) - 5.0, ((f64) (y - 0xFA)) / 100.0, ((f64) (func_8012C6B4(0x258) - 0x12C)) / 100.0, -0.03999999910593033f, 0xFF, 0xFF, 0xFF, 0x64, 0, 0xFF, 0xF0, -0xC, fs3, 0x15, 0);
+      x = randInt(0xC8);
+      y = randInt(0x258);
+      func_80129FB8(arg0->f94, arg0->f98, arg0->f9C, (-(((f64) x) / 100.0)) - 5.0, ((f64) (y - 0xFA)) / 100.0, ((f64) (randInt(0x258) - 0x12C)) / 100.0, -0.03999999910593033f, 0xFF, 0xFF, 0xFF, 0x64, 0, 0xFF, 0xF0, -0xC, fs3, 0x15, 0);
     }
 
   }
@@ -69,6 +69,6 @@ void func_80386FE0(func_80386FE0_StructA *arg0, func_80386FE0_Struct1 *arg1)
   arg1->b->p30->b4B = arg1->a->p30->b4B;
   if (arg1->a->p30->b4B < 0x11)
   {
-    func_80005700(arg0);
+    gobjDestroy(arg0);
   }
 }

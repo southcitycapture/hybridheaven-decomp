@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_80258FE0[];
-extern void func_800062F8(void *, s32);
-extern s32 func_8012C6B4(s32);
+extern void dobjSetPriority(void *, s32);
+extern s32 randInt(s32);
 s32 func_80245010(s32 arg0);
 typedef struct func_802474E4_StructNode {
     u8 pad0[0x4];
@@ -95,7 +95,7 @@ void func_8024CA4C(func_8024CA4C_Arg0 *arg0, func_8024CA4C_Obj **arg1) {
         D_8012D8C8(arg0, 0x3D0, 7, i * 1e-2, 2, i);
         arg1[i]->p->f24 = 0x60300;
         arg1[i]->p->f30 = (s32)D_80258FE0 | 0x40000000;
-        func_800062F8(arg1[i], 0x800005FF);
+        dobjSetPriority(arg1[i], 0x800005FF);
         arg1[i]->p->f18 = 0.4f;
         arg1[i]->p->f1C = 0.4f;
         arg1[i]->p->f20 = 0.4f;
@@ -106,9 +106,9 @@ void func_8024CA4C(func_8024CA4C_Arg0 *arg0, func_8024CA4C_Obj **arg1) {
         arg1[i]->p->b4C = 0xFF;
         arg1[i]->p->b4D = 0;
         arg1[i]->p->b4E = 0;
-        arg1[i]->p->f4 = arg1[1]->p->f4 + ((f32)func_8012C6B4(200) - 100.0) / 5.0;
-        arg1[i]->p->f8 = (arg1[1]->p->f8 + 10.0f) + ((f32)func_8012C6B4(200) - 100.0) / 5.0 + 40.0;
-        arg1[i]->p->fC = arg1[1]->p->fC + ((f32)func_8012C6B4(200) - 100.0) / 5.0;
+        arg1[i]->p->f4 = arg1[1]->p->f4 + ((f32)randInt(200) - 100.0) / 5.0;
+        arg1[i]->p->f8 = (arg1[1]->p->f8 + 10.0f) + ((f32)randInt(200) - 100.0) / 5.0 + 40.0;
+        arg1[i]->p->fC = arg1[1]->p->fC + ((f32)randInt(200) - 100.0) / 5.0;
         arg0->s96 += 1;
         if (arg0->s96 == 0xB) {
             arg0->s96 = 6;
@@ -133,7 +133,7 @@ void func_8024CA4C(func_8024CA4C_Arg0 *arg0, func_8024CA4C_Obj **arg1) {
         D_8012D8C8(arg0, 0x3D0, 0xA, 0.5f, 1, 5);
         arg1[5]->p->f24 = 0x80300;
         arg1[5]->p->f30 = (s32)D_80258FE0 | 0x40000000;
-        func_800062F8(arg1[5], 0x80000600);
+        dobjSetPriority(arg1[5], 0x80000600);
         arg1[5]->p->f18 = 0.2f;
         arg1[5]->p->f1C = 0.0f;
         arg1[5]->p->f20 = 0.2f;

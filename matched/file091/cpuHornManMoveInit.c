@@ -40,7 +40,7 @@ typedef struct cpuHornManMove_StructO {
 void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1);
 
 #define DPRINT(args)
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 
 void cpuHornManMoveInit(void *arg0, s32 arg1)
@@ -49,5 +49,5 @@ void cpuHornManMoveInit(void *arg0, s32 arg1)
         DPRINT((arg0));
     }
     func_80229500();
-    func_800058DC(arg0, (void *)cpuHornManMove);
+    gobjSetMidProc(arg0, (void *)cpuHornManMove);
 }

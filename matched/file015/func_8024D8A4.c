@@ -26,8 +26,8 @@ struct func_8024D8A4_Top {
     struct func_8024D8A4_Sub *unk30;
 };
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 func_8015105C(s32);
 struct func_8024D8A4_Words {
@@ -45,8 +45,8 @@ void func_8024D8A4(s32 arg0, struct func_8024D8A4_Top **arg1) {
 
     sp20 = D_80164F40;
     sp20.w1 = 0x80000C00;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 1);
     (*arg1)->unk30->unk30 = D_80254260;
     (*arg1)->unk30->unk24 = 0x100;
@@ -61,5 +61,5 @@ void func_8024D8A4(s32 arg0, struct func_8024D8A4_Top **arg1) {
     (*arg1)->unk30->unk1C = 1.0f;
     (*arg1)->unk30->unk20 = 1.0f;
     D_8025A2E4 = func_8015105C(0x30);
-    func_800058DC((void *) arg0, (void *) func_8024DA04);
+    gobjSetMidProc((void *) arg0, (void *) func_8024DA04);
 }

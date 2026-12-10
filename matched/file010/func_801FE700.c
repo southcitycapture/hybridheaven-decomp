@@ -36,5 +36,5 @@ void func_801FE700(struct func_801FE700_Struct *arg0, u8 *arg1) {
         return;
     }
     arg0->unkB0 = 0;
-    func_800058DC(arg0, func_801FE790);
+    gobjSetMidProc(arg0, func_801FE790);
 }

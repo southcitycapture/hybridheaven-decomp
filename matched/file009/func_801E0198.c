@@ -29,7 +29,7 @@ typedef struct {
 extern u16 D_801BCAE0;
 void func_8001F74C();
 void func_8001F75C();
-void func_80005700();
+void gobjDestroy();
 
 void func_801E0198(func_801E0198_Obj *arg0, func_801E0198_Outer **arg1) {
     s32 var_v1;
@@ -53,6 +53,6 @@ void func_801E0198(func_801E0198_Obj *arg0, func_801E0198_Outer **arg1) {
     }
     (*arg1)->sub->b = (u8) var_v1;
     if ((arg0->flags & 0x20) || (var_v1 == 0)) {
-        func_80005700(arg0, arg1);
+        gobjDestroy(arg0, arg1);
     }
 }

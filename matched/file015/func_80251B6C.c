@@ -26,6 +26,6 @@ void func_80251B6C(s32 arg0, func_80251B6C_Struct_Ref **arg1)
   }
   if (func_80133A24(0x7B) != 0)
   {
-    func_80005700(arg0);
+    gobjDestroy(arg0);
   }
 }

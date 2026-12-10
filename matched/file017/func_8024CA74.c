@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_8012C6B4(s32);
 extern u8 D_801BBBF0[];
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern s32 func_80133A24(s32);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 
@@ -36,7 +36,7 @@ typedef struct func_8024CA74_Struct {
     u8 pad98[0xE];
     u16 unkA6;
 } func_8024CA74_Struct;
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern void *func_8013A334(void *, void *, void *, u16);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
@@ -61,7 +61,7 @@ void func_8024CA74(func_8024CA74_Struct *arg0, func_8024CA74_StructObj **arg1) {
     (*arg1)->unk30->unk4C = D_801BBBF0[0x208];
     (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
-    func_80006214(arg0->unk94);
+    gobjCollectDobjs(arg0->unk94);
     func_8013A334(v, D_8008DA88, arg0->unk94->unk5C, arg0->unk90);
     D_80006214(arg0);
     (*arg1)->unk30->unk4 = v[0];
@@ -82,7 +82,7 @@ void func_8024CA74(func_8024CA74_Struct *arg0, func_8024CA74_StructObj **arg1) {
     if (func_80133A24(0x132) != 0) {
         (*arg1)->unk30->unk4B -= 2;
         if ((*arg1)->unk30->unk4B < 0x14) {
-            func_80005700(arg0);
+            gobjDestroy(arg0);
         }
     } else {
         p = (*arg1)->unk30;

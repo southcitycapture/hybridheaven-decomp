@@ -9,7 +9,7 @@ typedef struct func_8024F4D4_Struct {
 
 extern s32 func_80011140(s32, s32, func_8024EF6C_Vec, s32);
 extern void func_8013A1B4();
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern func_8024EF6C_Vec D_80254AE8;
 extern void func_8024F588(struct func_8024F588_Arg0 *, void **);
 
@@ -21,6 +21,6 @@ void func_8024F4D4(func_8024F4D4_Struct *arg0, s32 arg1)
   if ((func_80011140(arg1, new_var, *g, 0x28) != 0) && (func_800178E8() != 0))
   {
     func_8013A1B4(arg1, *g, 0xFFFFFF);
-    func_800058DC(arg0, func_8024F588);
+    gobjSetMidProc(arg0, func_8024F588);
   }
 }

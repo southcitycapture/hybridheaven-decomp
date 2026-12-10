@@ -66,7 +66,7 @@ typedef struct func_8000BC78_Global {
     u8 pad0[0x4290];
     func_8000BC78_Vtx *vtx;
 } func_8000BC78_Global;
-extern func_8000BC78_Header *func_8000522C(u16, s32);
+extern func_8000BC78_Header *resSegToAddr(u16, s32);
 
 #define gVtxPtr (((func_8000BC78_Global *)D_800892B0)->vtx)
 
@@ -206,10 +206,10 @@ void func_8000BC78(func_8000BC78_Arg *arg0) {
     func_8000C4A8_StructCmd *gfx;
 
     if (arg0->unk2C != NULL) {
-        hdr = func_8000522C(arg0->unk2C->unk0, arg0->unk2C->unk28);
+        hdr = resSegToAddr(arg0->unk2C->unk0, arg0->unk2C->unk28);
         flags = arg0->unk2C->unk24;
     } else {
-        hdr = func_8000522C(arg0->unk30->unk0, arg0->unk30->unk28);
+        hdr = resSegToAddr(arg0->unk30->unk0, arg0->unk30->unk28);
         flags = arg0->unk30->unk24;
     }
     gDPSetTextureImage(D_8008D5BC++, 0, 2, 1, 0x04000000);

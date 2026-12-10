@@ -5,7 +5,7 @@ struct cpuBoneSkinManAttackThinkInit_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuBoneSkinManChooseAttack(void *, void *, void *);
 extern s32 D_801BBCCC;
@@ -29,5 +29,5 @@ void cpuBoneSkinManAttackThinkInit(struct cpuBoneSkinManAttackThinkInit_Struct *
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuBoneSkinManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuBoneSkinManAttackThink);
+    gobjSetMidProc(arg0, cpuBoneSkinManAttackThink);
 }

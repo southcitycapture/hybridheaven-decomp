@@ -45,7 +45,7 @@ void func_80386EE0(struct func_80386420_StructArg0 *arg0, struct func_80386EE0_S
     temp_v0->unk4B = (u8) (temp_v0->unk4B - 0x10);
     if (((s32) (*arg1)->unk30->unk4B) < 0x10)
     {
-      func_80005700();
+      gobjDestroy();
     }
   }
 }

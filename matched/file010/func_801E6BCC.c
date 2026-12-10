@@ -17,7 +17,8 @@ extern func_801EFD14_Table D_80216BA8;
 extern void func_800111E0(s32, void *);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
@@ -34,7 +35,7 @@ typedef struct func_801E7274_Arg0 {
 extern u16 D_80216BF4;
 extern u8 D_8021AFC2;
 extern func_801EFD14_Table D_80216BE4;
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void D_80011198(s32, void *);
 extern s32 func_80011140__func_801E6BCC(s32, void *, func_801EFD14_Table, s32);
 
@@ -77,7 +78,7 @@ u16 arg3;
         if (D_80216BF4 >= 301) {
             D_80216BF4 = 0;
             D_8021AFC2 = 0;
-            if (func_8012C6B4(4) == 3) {
+            if (randInt(4) == 3) {
                 state->id = 0x1680054;
                 state->frame = 0;
                 state->flags = 0;

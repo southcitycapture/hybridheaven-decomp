@@ -37,7 +37,7 @@ void func_8024B368(func_8024B2A4_Struct *arg0)
             func_8024CF18(D_8025DDE0, i);
         }
         func_8015115C(D_8025DDE0, D_80258DCC);
-        func_80020718(0x185);
-        func_800058DC((s32)arg0, (void (*)())func_8024B444);
+        sndPlay(0x185);
+        gobjSetMidProc((s32)arg0, (void (*)())func_8024B444);
     }
 }

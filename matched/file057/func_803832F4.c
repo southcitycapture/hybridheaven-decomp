@@ -5,8 +5,8 @@ typedef struct func_80383210_StructGlobal {
     u8 unk22;
 } func_80383210_StructGlobal;
 extern func_80383210_StructGlobal D_80240730;
-extern void *func_80005670(void *, void *);
-extern void func_800058DC(void *, s32);
+extern void *gobjCreateChild(void *, void *);
+extern void gobjSetMidProc(void *, s32);
 struct func_803831B8_Struct {
     u8 pad0[0x9C];
     u8 unk9C;
@@ -29,7 +29,7 @@ void func_803832F4(func_80383210_Struct *arg0, s32 arg1) {
 
     arg0->unkB0--;
     if (arg0->unkB0 < 0) {
-        sp1C = func_80005670(arg0, D_80389B3C);
+        sp1C = gobjCreateChild(arg0, D_80389B3C);
         sp1C->unkA9 = func_803831B8((struct func_803831B8_Struct *)arg0, arg0->unk9C + 0x1A + (u8 *)&D_80240730);
         sp1C->unkB0 = 0;
         arg0->unkA9++;
@@ -38,6 +38,6 @@ void func_803832F4(func_80383210_Struct *arg0, s32 arg1) {
             return;
         }
         arg0->unkB0 = 0xC8;
-        func_800058DC(arg0, (void *)func_803833A8);
+        gobjSetMidProc(arg0, (void *)func_803833A8);
     }
 }

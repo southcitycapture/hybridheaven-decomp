@@ -42,7 +42,7 @@ void func_801C3A1C(void *arg0, s32 arg1) {
         func_80010550(arg1, sp2C);
         if (func_8012A7F4(arg0, ((func_801C3A1C_StructBBBF0 *)D_801BBBF0)->unkF14, ((func_801C3A1C_StructBBBF0 *)D_801BBBF0)->unkF18, 0x100) == 0) {
             sp2C->unk78 = 1;
-            func_800058DC(arg0, (void *)func_801C3174);
+            gobjSetMidProc(arg0, (void *)func_801C3174);
         }
     }
 }

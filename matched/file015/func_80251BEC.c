@@ -40,8 +40,8 @@ void func_80251BEC(func_80251BEC_StructA *arg0, func_80251BEC_StructN **arg1) {
     func_8024E43C_StructV sp20;
     sp20 = D_80164F40;
     sp20.w[1] = 0x80000600;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 5);
     func_8012CF8C(arg0, (s32)(*arg1)->unk30 + 0x40, 0x28C, 2);
     (*arg1)->unk30->unk24 |= 0x60300;
@@ -63,5 +63,5 @@ void func_80251BEC(func_80251BEC_StructA *arg0, func_80251BEC_StructN **arg1) {
     } else {
         (*arg1)->unk30->unk18 = 0.25f;
     }
-    func_800058DC(arg0, (void *)func_80251DB4);
+    gobjSetMidProc(arg0, (void *)func_80251DB4);
 }

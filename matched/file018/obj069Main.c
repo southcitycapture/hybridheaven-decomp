@@ -1,5 +1,5 @@
 #include "common.h"
-struct func_80242178_Struct {
+struct obj072StartScript_Struct {
     u8 pad0[0x40];
     s32 unk40;
     u8 pad1[0x1088 - 0x44];
@@ -7,7 +7,7 @@ struct func_80242178_Struct {
     u8 pad2[0x10A0 - 0x108C];
     s32 unk10A0;
 };
-extern struct func_80242178_Struct D_801BBBF0;
+extern struct obj072StartScript_Struct D_801BBBF0;
 typedef struct func_802409B4_Globals {
     u8 pad0[0x40];
     s32 unk40;
@@ -32,7 +32,7 @@ extern void func_8012E5B0(void *, s32);
 extern void func_8012E6BC(void *, s32);
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 func_80203830(void *, s32);
-void func_80241CA0(s32 arg0, s32 arg1);
+void obj069ScriptBegin(s32 arg0, s32 arg1);
 
 typedef struct obj069Main_Struct {
     u8 pad0[0x18];
@@ -49,7 +49,7 @@ void obj069Main(obj069Main_Struct *arg0, s32 arg1) {
     func_80203830((s32)arg0, D_802545D0);
     arg0->unk18 = func_8012E5B0;
     arg0->unk20 = func_8012E6BC;
-    func_8013B570(arg0, arg0->unk38->unk2, 2, 4, func_80241CA0);
+    func_8013B570(arg0, arg0->unk38->unk2, 2, 4, obj069ScriptBegin);
     G->unk1088 = (s32)arg0;
     G->unk10A0 = G->unk40;
 }

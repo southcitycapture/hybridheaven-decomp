@@ -14,7 +14,7 @@ void func_8037E780(func_8037E780_Arg0 *arg0, s32 arg1) {
 
     sp2F = 0;
     func_8037E438(arg0, 0x32, 0x50, ((u8 *)arg0)[0xA8], 8, &sp2F, 0);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     arg0->unkB0 = 0;
-    func_800058DC(arg0, func_8037E7E4);
+    gobjSetMidProc(arg0, func_8037E7E4);
 }

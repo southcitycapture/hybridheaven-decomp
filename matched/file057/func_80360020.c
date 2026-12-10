@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_80020718(s32 arg0);
+extern void sndPlay(s32 arg0);
 
 typedef struct func_80360020_Struct0 {
     u8 pad[0x36];
@@ -28,5 +28,5 @@ void func_80360020(func_80360020_Struct0 *arg0, func_80360020_Struct1 *arg1) {
             var_a0 = 0x3B6;
         }
     }
-    func_80020718(var_a0);
+    sndPlay(var_a0);
 }

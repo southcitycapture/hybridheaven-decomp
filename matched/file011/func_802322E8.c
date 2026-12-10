@@ -14,7 +14,7 @@ typedef struct func_80233288_Struct {
 
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
-extern struct func_80232278_Struct D_8017DC40;
+extern struct func_80232278_Struct gPlayerParams;
 
 typedef struct {
     u8 pad0[2];
@@ -61,9 +61,9 @@ extern u8 D_8017DC5C[];
 extern u8 D_8017DC68[];
 extern u8 D_8017DC74[];
 extern u8 D_8017DC96[];
-extern func_802322E8_Flags D_8017DD7C;
+extern func_802322E8_Flags gBattleModeRecord;
 
-#define DC40 ((func_802322E8_Struct *)&D_8017DC40)
+#define DC40 ((func_802322E8_Struct *)&gPlayerParams)
 #define SRC ((func_802322E8_Entry *)(D_801BBBF0 + 0x4F4))
 #define DST ((func_802322E8_Entry *)D_80183CE0)
 #define COPY(x) (*(func_802322E8_Copy *)(x))
@@ -103,23 +103,23 @@ void func_802322E8(void) {
     } else {
         DC40->unk87 = (f32)(u32)DC40->unk84 / (f32)(u32)DC40->unk74 * 100.0f;
     }
-    func_80379410(D_801BC03C, 0, &D_8017DC40);
+    func_80379410(D_801BC03C, 0, &gPlayerParams);
     if (D_801BBBF0[0xB7D] != 0x26) {
         if (D_801BBBF0[0xB7D] < 8) {
-            D_8017DD7C.unk2 |= 1 << D_801BBBF0[0xB7D];
+            gBattleModeRecord.unk2 |= 1 << D_801BBBF0[0xB7D];
         } else if (D_801BBBF0[0xB7D] < 0x10) {
-            D_8017DD7C.unk3 |= 1 << (D_801BBBF0[0xB7D] + 0x18);
+            gBattleModeRecord.unk3 |= 1 << (D_801BBBF0[0xB7D] + 0x18);
         } else if (D_801BBBF0[0xB7D] < 0x18) {
-            D_8017DD7C.unk4 |= 1 << (D_801BBBF0[0xB7D] + 0x10);
+            gBattleModeRecord.unk4 |= 1 << (D_801BBBF0[0xB7D] + 0x10);
         } else if (D_801BBBF0[0xB7D] < 0x20) {
-            D_8017DD7C.unk5 |= 1 << (D_801BBBF0[0xB7D] + 8);
+            gBattleModeRecord.unk5 |= 1 << (D_801BBBF0[0xB7D] + 8);
         } else if (D_801BBBF0[0xB7D] < 0x28) {
-            D_8017DD7C.unk6 |= 1 << D_801BBBF0[0xB7D];
+            gBattleModeRecord.unk6 |= 1 << D_801BBBF0[0xB7D];
         } else if (D_801BBBF0[0xB7D] < 0x30) {
-            D_8017DD7C.unk7 |= 1 << (D_801BBBF0[0xB7D] + 0x18);
+            gBattleModeRecord.unk7 |= 1 << (D_801BBBF0[0xB7D] + 0x18);
         }
         if (D_801BBBF0[0xB7D] == 0x28) {
-            D_8017DD7C.unk7 |= 3;
+            gBattleModeRecord.unk7 |= 3;
         }
     }
 }

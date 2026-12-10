@@ -30,15 +30,15 @@ typedef struct cam_battle_init1_Struct {
 } cam_battle_init1_Struct;
 extern cam_battle_init1_Struct D_801BBBF0;
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32, f32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern u8 cam_battle_init2[];
-extern void func_80114728();
-extern void func_80114758();
+extern void camBattleStepSwitchStub();
+extern void camBattleActionSwitchStub();
 typedef struct {
     u8 pad0[0x30];
     f32 unk30;
@@ -47,11 +47,11 @@ typedef struct {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801152B8_Struct1;
+} camFree2AnglesFromView_Struct1;
 typedef struct {
     u8 pad0[0x2C];
-    func_801152B8_Struct1 *unk2C;
-} func_801152B8_Struct0;
+    camFree2AnglesFromView_Struct1 *unk2C;
+} camFree2AnglesFromView_Struct0;
 
 
 typedef struct {
@@ -75,7 +75,7 @@ typedef struct {
     u8 pad0[0xE0];
     cam_battle_main_StructB *unkE0;
     u8 padE4[4];
-    func_801152B8_Struct0 *unkE8;
+    camFree2AnglesFromView_Struct0 *unkE8;
     s32 unkEC;
     s32 unkF0;
     u8 padF4;
@@ -104,11 +104,11 @@ s32 arg1;
     s16 sp56;
     s16 sp54;
     f32 sp50;
-    func_801152B8_Struct1 *p;
+    camFree2AnglesFromView_Struct1 *p;
     f32 sp48;
     f32 sp44;
     f32 sp40;
-    func_801152B8_Struct0 *e;
+    camFree2AnglesFromView_Struct0 *e;
     s32 v0, dist, v1;
     s16 sp2E;
     s16 sp2C;
@@ -153,10 +153,10 @@ s32 arg1;
         D_80163984 = G.unkE8->unk2C->unk40;
         D_80163988 = G.unkE8->unk2C->unk44;
         if (D_801636F4 != 0) {
-            func_80114728();
+            camBattleStepSwitchStub();
         }
         if (D_801636F4 != 0) {
-            func_80114758();
+            camBattleActionSwitchStub();
         }
         if (G.unk1031 == 0 || G.unk1031 == 1 || G.unk1031 == 2 || G.unk1031 == 3) {
             sp56 = (s16)(sp54 - 0x200) & 0x1FFF;
@@ -193,10 +193,10 @@ s32 arg1;
                     p = G.unkE8->unk2C;
                     D_8016398C = (s16)(sp2A - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
                 }
-                func_800058DC((void *)arg0, (void *)cam_battle_init2);
+                gobjSetMidProc((void *)arg0, (void *)cam_battle_init2);
             }
         } else {
-            func_800058DC((void *)arg0, (void *)cam_battle_init2);
+            gobjSetMidProc((void *)arg0, (void *)cam_battle_init2);
             return;
         }
         if (sp44 > 20.0) {

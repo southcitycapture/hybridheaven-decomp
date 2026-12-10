@@ -5,7 +5,7 @@ typedef struct func_80377140_Struct {
     u16 unk8;
 } func_80377140_Struct;
 extern func_80377140_Struct D_801BBBF0;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 
 extern s32 func_801269C0(void);
 extern void func_801C4A5C(s32, s32);
@@ -14,7 +14,7 @@ extern const u8 D_8038916C[];
 extern s16 D_80089354;
 extern s32 D_8014B4A0(u16, f32 *);
 void func_8037741C(s32 arg0, s32 arg1);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern u8 D_80389EF2;
 extern u16 D_801BBBF8;
 extern f32 func_8001EAD0(s16);
@@ -80,12 +80,12 @@ void func_803771E8(s32 arg0, s32 arg1) {
         D_80389EF2 = 0;
         v = G->unk8;
         if (v == 0x8002) {
-            func_80020718(0x103);
+            sndPlay(0x103);
             v = D_801BBBF8;
         }
         if (v == 0x8014) {
-            func_80020718(0x232);
+            sndPlay(0x232);
         }
-        func_800058DC((void *)arg0, (void *)func_8037741C);
+        gobjSetMidProc((void *)arg0, (void *)func_8037741C);
     }
 }

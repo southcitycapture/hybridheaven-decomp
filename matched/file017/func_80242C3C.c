@@ -41,7 +41,7 @@ typedef struct func_80241C34_StructCamOwner {
     func_80241C34_StructCam *unk2C;
 } func_80241C34_StructCamOwner;
 #define CAM (((func_80241C34_StructCamOwner **)((u8 *)&D_801BBBF0 + 0xE0))[0]->unk2C)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 struct func_80242D80_SB { u8 pad[8]; f32 f8; };
 struct func_80242D80_SA { u8 pad[0x30]; struct func_80242D80_SB *p30; };
 struct func_80242D80_SC { u8 pad[0x3C]; s16 s3C; u8 pad2[0x56]; f32 f94; };
@@ -97,7 +97,7 @@ void func_80242C3C(struct func_80242C3C_StructSelf *arg0, struct func_80242C3C_S
         D_801BBBF0.unkF35 = 0xB9;
         D_801BBBF0.unk29C = 5.0f;
         D_801BBBF0.unk2A0 = 1535.0f;
-        func_800058DC(arg0, func_80242D80);
+        gobjSetMidProc(arg0, func_80242D80);
         var_fv0 = (*arg1)->unk30->unk8;
     }
     CAM->unk8 = var_fv0;

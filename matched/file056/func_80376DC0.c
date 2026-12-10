@@ -6,7 +6,7 @@ typedef struct func_8037769C_Glob {
     s32 unk8;
 } func_8037769C_Glob;
 extern struct func_8037769C_Glob D_80216B90;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
 extern s32 func_8014B4A0(u16, void *);
 struct func_80376B80_Obj {
@@ -17,7 +17,7 @@ struct func_80376B80_Obj {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8014C194();
+extern s32 itemObjBoxFinishOpen();
 extern const u8 D_8038910C[];
 extern void func_80376F84();
 
@@ -40,13 +40,13 @@ void func_80376DC0(struct func_80376DC0_Struct *arg0, s32 arg1) {
     obj = arg0->unk5C;
     func_80011140(arg1, obj, D_80216B90, 5);
     if (obj->unk1C == 0x01680041) {
-        func_8014C194(D_801BBBF8, obj);
+        itemObjBoxFinishOpen(D_801BBBF8, obj);
         func_8014B4A0(D_801BBBF8, (f32 *)&sp6C);
         pos.x = sp6C.f[0] + func_8001EAD0(sp6C.h + 0xC00) * 9.5;
         pos.y = sp6C.f[1] + 17.0;
         func_8011AAF4(D_8038910C, 0x17A, (s32)arg0, 0, 1, 10.0f, pos.x, pos.y,
                       sp6C.f[2] + func_8001EB64(sp6C.h + 0xC00) * 9.5, 10.0f, sp6C.f[0],
                       sp6C.f[1] + (15.6), sp6C.f[2], 0.0f, 35.0f, -1, -1);
-        func_800058DC(arg0, func_80376F84);
+        gobjSetMidProc(arg0, func_80376F84);
     }
 }

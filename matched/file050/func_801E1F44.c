@@ -10,8 +10,8 @@ typedef struct func_801E1F44_StructNode {
 } Node;
 typedef struct func_801E1F44_StructItem { u8 pad0[0x22]; u8 active; u8 pad23[13]; Node *node; } Item;
 typedef struct func_801E1F44_StructRoot { Item *items[8]; Item *pool[14]; } Root;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32,s32,s32,s32);
 extern void func_8012CF8C(s32,s32,s32,s32);
 extern u8 D_801D96C8[];
@@ -37,7 +37,7 @@ extern Data D_801E3A64;
 #define COLOR(n,k,r,g,b,a) (N(n)->color[k]=r, N(n)->color[(k)+1]=g, N(n)->color[(k)+2]=b, N(n)->color[(k)+3]=a)
 #define DL(p) ((s32)(p)|segment)
 #define LOAD_PAIR(n,hi,lo) do { presets[n][1]=hi; presets[n][0]=lo; } while (0)
-#define ADD(v) func_80005E44(D_8038D8CC,&v)
+#define ADD(v) dobjCreate(D_8038D8CC,&v)
 #define ADD_MANY(v,n) do { for (index=0;index<(n);index++) ADD(v); } while (0)
 #define BIND(n,a,b) func_8012C89C(D_8038D8CC,n,a,b)
 #define BIND_TRIO(n,id) do { BIND(n,id,2); BIND((n)+1,id,3); BIND((n)+2,id,4); } while (0)
@@ -52,7 +52,7 @@ s32 func_801E1F44(s32 index,s32 arg1) {
     ADD_MANY(presets[1][0],2);
     ADD(presets[1][0]); ADD(presets[3][1]); ADD(presets[1][1]); ADD(presets[1][0]);
     ADD_MANY(presets[1][1],14);
-    func_80006214(D_8038D8CC);
+    gobjCollectDobjs(D_8038D8CC);
     BIND(0,0x463,0); BIND_TRIO(1,0x463); BIND(4,0x463,5);
     BIND_TRIO(5,0x464);
     index=0; do { BIND(index+8,0x46E,0); } while(++index<14);

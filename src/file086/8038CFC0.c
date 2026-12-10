@@ -1,15 +1,15 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuOrtegaMoveInit();
 extern void cpuOrtegaAttackThinkInit();
-u32 D_8038DC20[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuOrtegaMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuOrtegaAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DC20[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuOrtegaMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuOrtegaAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
-extern void func_800058DC(void *a, void *b);
+extern void gobjSetMidProc(void *a, void *b);
 extern void func_80229500();
 extern s8 D_8038DCB0;
 extern void cpuOrtegaMove(s32 arg0, s32 arg1);
@@ -18,7 +18,7 @@ void cpuOrtegaMoveInit(s32 arg0, s32 arg1) {
     extern void func_80229500();
     D_8038DCB0 = 0;
     func_80229500();
-    func_800058DC((void *)arg0, (void *)cpuOrtegaMove);
+    gobjSetMidProc((void *)arg0, (void *)cpuOrtegaMove);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuOrtegaMove
@@ -30,7 +30,7 @@ void cpuOrtegaMoveInit(s32 arg0, s32 arg1) {
 #define func_8001EB64 func_8001EB64__cpuOrtegaMove
 #define func_8001EF38 func_8001EF38__cpuOrtegaMove
 #define func_8022559C func_8022559C__cpuOrtegaMove
-#define func_80228C20 func_80228C20__cpuOrtegaMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuOrtegaMove
 #define func_80228D90 func_80228D90__cpuOrtegaMove
 #define func_80228E5C func_80228E5C__cpuOrtegaMove
 #define func_80228FD0 func_80228FD0__cpuOrtegaMove
@@ -77,13 +77,17 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8022559C();
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern void func_80228E5C(void *, void *, s32);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
 
+typedef struct cpuOrtegaMove_Arg0 {
+    u8 pad0[0x99];
+    u8 unk99;
+} cpuOrtegaMove_Arg0;
 void cpuOrtegaMove(s32 arg0, s32 arg1) {
     struct cpuOrtegaMove_StructAngles { s16 sp3C; s16 sp3E; } angles;
     struct cpuOrtegaMove_StructOutput { u8 pad[4]; struct cpuOrtegaMove_StructQ *ptr; } output;
@@ -119,8 +123,8 @@ void cpuOrtegaMove(s32 arg0, s32 arg1) {
     if ((a1->bd != 0) && (a1->bb != 1)) {
         if ((D_801BBBF0.unk1031 >= 7) && (D_801BBBF0.unk1031 != 0xF)) {
             A0->unk98 = 0;
-            A0->unk95 = *((u8 *)arg0 + 0x99);
-            A0->unk92 = *((u8 *)arg0 + 0x99);
+            A0->unk95 = ((cpuOrtegaMove_Arg0 *)arg0)->unk99;
+            A0->unk92 = ((cpuOrtegaMove_Arg0 *)arg0)->unk99;
         }
         if ((D_801BBBF0.unk1031 == 5) && !a1->bf && (func_80229260(A0, a1, sp38, 4) == 0)) {
             f64 fv0 = (f64)G.unkB90;
@@ -217,8 +221,8 @@ void cpuOrtegaMove(s32 arg0, s32 arg1) {
                             A0->unk90 = A0->unk90 + 1;
                             a1->unk328 = 3;
                             a1->unk329 = 0;
-                            sp24 = (f32)((f64)(func_8001EB64((s16)(func_80228C20(A0) + 0x800)) * 80.0f) / 20.0);
-                            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(func_80228C20(A0) + 0x800)) * 80.0f) / 20.0)) - angles.sp3C) & 0x1FFF;
+                            sp24 = (f32)((f64)(func_8001EB64((s16)(battleAngleToOpponent(A0) + 0x800)) * 80.0f) / 20.0);
+                            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(battleAngleToOpponent(A0) + 0x800)) * 80.0f) / 20.0)) - angles.sp3C) & 0x1FFF;
                             if (a1->c31 && a1->c28) {
                                 A0->unk92 = 4;
                             }
@@ -238,7 +242,7 @@ void cpuOrtegaMove(s32 arg0, s32 arg1) {
                 }
                 if (A0->unk92 != 0x63) {
                     if (A0->unk98 == 0) {
-                        angles.sp3E = (s16)(func_80228C20(A0) + angles.sp3C) & 0x1FFF;
+                        angles.sp3E = (s16)(battleAngleToOpponent(A0) + angles.sp3C) & 0x1FFF;
                         if (G.unkB90 > 60.0f) {
                             A0->unk9A = 0x1E;
                         }
@@ -277,7 +281,7 @@ void cpuOrtegaMove(s32 arg0, s32 arg1) {
 #undef func_8001EB64
 #undef func_8001EF38
 #undef func_8022559C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228E5C
 #undef func_80228FD0
@@ -311,8 +315,8 @@ typedef struct cpuOrtegaChooseAttack_StructC {
 } cpuOrtegaChooseAttack_StructC;
 
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 void cpuOrtegaChooseAttack(cpuOrtegaChooseAttack_StructA *arg0, cpuOrtegaChooseAttack_StructB *arg1, cpuOrtegaChooseAttack_StructC *arg2) {
     if (((arg2->unk30 << 0xB) >> 0x1E) != 0) {
@@ -321,19 +325,19 @@ void cpuOrtegaChooseAttack(cpuOrtegaChooseAttack_StructA *arg0, cpuOrtegaChooseA
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = arg0->unk9A | 2;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     } else if ((arg1->unk2 < (arg1->unk0 / 5)) && (arg0->unkA0 != 0)) {
         arg1->unk2D8 = 0xB;
         arg1->unk2D9 = 1;
         arg0->unkA0 = arg0->unkA0 - 1;
         arg0->unk9A = arg0->unk9A | 0x20;
     } else {
-        if (func_8022B640(2) != 0) {
+        if (battleRand(2) != 0) {
             arg1->unk2D8 = 0;
         } else {
             arg1->unk2D8 = 1;
         }
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     }
     arg0->unkA1 = arg1->unk2D8;
     arg0->unkA2 = arg1->unk2D9;
@@ -369,7 +373,7 @@ void cpuOrtegaAttackThinkInit(cpuOrtegaAttackThinkInit_Struct *arg0, void *arg1)
     func_80229500(arg0, var_a1, var_a2);
     arg0->unkA0 = 5;
     cpuOrtegaChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuOrtegaAttackThink);
+    gobjSetMidProc(arg0, cpuOrtegaAttackThink);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuOrtegaAttackThink
@@ -442,7 +446,7 @@ void cpuOrtegaAttackThink(cpuOrtegaAttackThink_StructArg *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = D_8038D9A8;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, var_a1) != 0) {

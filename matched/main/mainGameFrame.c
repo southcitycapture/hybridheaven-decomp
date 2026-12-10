@@ -16,8 +16,8 @@ extern u64 func_80026E58(u64,u64), func_80026F58(u64,u64);
 extern void func_80029FA0(void *);
 extern u64 func_80031190(void), func_80034AB8(f64);
 extern f64 func_80034C24(u64);
-extern void func_80126744(void);
-extern s32 func_80126944(void), func_80133AA0(void);
+extern void roomLatchFrameFlags(void);
+extern s32 func_80126944(void), gameGetFrameInterval(void);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern u32 D_80037734;
 extern u32 D_8003773C;
@@ -157,7 +157,7 @@ void mainGameFrame(void) {
         TIMER_PREV = func_80031190();
         joyReadControllers();
         if (GLOBALS->flag4295 == 1) func_80001B30();
-        func_80126744();
+        roomLatchFrameFlags();
         gobjRunAll();
         if (GLOBALS->flagA4 != 2) {
             if (GLOBALS->flag4295 == 2) {
@@ -176,7 +176,7 @@ b53:
         }
         func_8000433C();
         GLOBALS->unkA8 += 1;
-        state.count = func_80133AA0();
+        state.count = gameGetFrameInterval();
         if (state.count > 0) {
             do {
                 t = func_80031190();

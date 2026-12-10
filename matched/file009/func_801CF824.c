@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern s32 func_801CE0E8(void *, s8 *);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801CF894();
 
 void func_801CF824(void *arg0, void **arg1) {
@@ -20,6 +20,6 @@ void func_801CF824(void *arg0, void **arg1) {
                 p++;
             } while (i < (s32) ((u8 *) arg0)[0x94]);
         }
-        func_800058DC(arg0, func_801CF894);
+        gobjSetMidProc(arg0, func_801CF894);
     }
 }

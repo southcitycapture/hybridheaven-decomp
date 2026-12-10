@@ -54,7 +54,7 @@ typedef struct {
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
 extern void func_801FCF98(func_8020FB98_Struct *);
 extern s32 func_801FD68C(func_8020FB98_Struct *);
@@ -96,7 +96,7 @@ s32 func_8020FB98(func_8020FB98_Struct *arg0, func_8020FB98_Outer **arg1) {
         arg1[1]->unk30->unk4A = (u32)(func_8001EAD0(ang) * 127.0f + 128.0f);
     }
     if (arg0->unk90 != 7 && arg0->unk90 != 0 && !(arg0->unkAC & 2)) {
-        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, arg0->unk98 - (0.6), arg0->unk9C) != 0) {
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, arg0->unk98 - (0.6), arg0->unk9C) != 0) {
             if (arg0->unk44 <= -2.0) {
                 func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x1FE);
                 func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0x1F);

@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern s32 func_80133A24(s32 arg0);
 struct obj148Main_Arg0 {
     u8 pad0[0x90];
@@ -14,7 +14,7 @@ struct obj148Main_Outer {
     u8 pad0[0x30];
     struct obj148Main_Inner *unk30;
 };
-extern void func_802459C8(s32 arg0, s32 arg1);
+extern void obj148Idle(s32 arg0, s32 arg1);
 void obj148Main(struct obj148Main_Arg0 *arg0, struct obj148Main_Outer **arg1) {
     struct obj148Main_Inner *temp_v0;
     s32 temp_v1;
@@ -25,7 +25,7 @@ void obj148Main(struct obj148Main_Arg0 *arg0, struct obj148Main_Outer **arg1) {
         temp_v1 = arg0->unk90;
         arg0->unk90 = temp_v1 - 1;
         if (temp_v1 == 0) {
-            func_800058DC((s32) arg0, func_802459C8);
+            gobjSetMidProc((s32) arg0, obj148Idle);
         }
     }
 }

@@ -53,6 +53,6 @@ void func_802423C0(struct func_802423C0_Obj *arg0, struct func_802423C0_Pair *ar
     arg0->unk94 = 0x12;
     arg1->unk0->unk30->unk4 = 0.0f;
     arg1->unk4->unk30->unk4 = 0.0f;
-    func_800058DC(arg0, (void *) func_802424D8);
+    gobjSetMidProc(arg0, (void *) func_802424D8);
   }
 }

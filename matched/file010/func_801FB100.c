@@ -6,10 +6,10 @@ struct func_801FB100_Struct {
 };
 
 extern u8 D_80217014[];
-extern void *func_80005670(void *, s32 *);
+extern void *gobjCreateChild(void *, s32 *);
 
 void func_801FB100(struct func_801FB100_Struct *arg0, s32 arg1) {
     if (!((++arg0->unk3C) & 0x1F)) {
-        func_80005670(arg0, D_80217014);
+        gobjCreateChild(arg0, D_80217014);
     }
 }

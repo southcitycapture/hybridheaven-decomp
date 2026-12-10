@@ -6,7 +6,7 @@ struct cpuMachineMan3AttackThinkInit_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
@@ -29,5 +29,5 @@ void cpuMachineMan3AttackThinkInit(struct cpuMachineMan3AttackThinkInit_Struct *
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuMachineMan3ChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuMachineMan3AttackThink);
+    gobjSetMidProc(arg0, cpuMachineMan3AttackThink);
 }

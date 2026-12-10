@@ -19,11 +19,11 @@ void func_8035B650(func_8035B650_StructA *arg0, s32 arg1)
   s32 c;
   if (((func_8035B650_Struct *) D_8038CC14)->unk31 == 1)
   {
-    func_80020718(0x106);
+    sndPlay(0x106);
     arg0->unk3E = 0;
     ((func_8035B650_Struct *) D_8038CC14)->unk31 = 2;
     func_802254F8(arg0, 5, 7);
-    func_800058DC(arg0, func_8035B438);
+    gobjSetMidProc(arg0, func_8035B438);
     return;
   }
   t = arg0->unk3E;
@@ -35,6 +35,6 @@ void func_8035B650(func_8035B650_StructA *arg0, s32 arg1)
     func_801CE4D4(arg0, 0xC, v->unk4, v->unk8, v->unkC, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x80, 0xA0, 0xC0, 0xFF, 0, t, 0x1C, (0.009999999776482582f), 1);
     func_801CE4D4(arg0, 0x26, v->unk4, v->unk8, v->unkC, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x80, 0xA0, 0xC0, 0xFF, 0, 0xA, 0x1E, (0.009999999776482582f), 4);
     arg0->unk3E = 0;
-    func_800058DC(arg0, func_8035B820);
+    gobjSetMidProc(arg0, func_8035B820);
   }
 }

@@ -1,7 +1,8 @@
 #include "context.h"
 
 struct func_801C9910_Struct {
-    u8 pad0[0x22];
+    u8 pad0[0x4];
+    u8 unk4[0x1E];      /* the text func_8001B204 prints (its format argument) */
     u8 unk22;
     u8 pad1;
     s16 unk24;
@@ -26,7 +27,7 @@ void func_801C9910(struct func_801C9910_Struct *arg0, f32 arg1) {
     } else if (sp2C < 0xF0) {
         if (arg0->unk2A == 0) {
             arg0->unk2A = 1;
-            func_8001B204(arg0->unk22, arg0->unk24, sp2C, (u8 *) arg0 + 4, arg0->unk28, arg0->unk29);
+            func_8001B204(arg0->unk22, arg0->unk24, sp2C, arg0->unk4, arg0->unk28, arg0->unk29);
         }
         var_a3 = 0;
         if (sp2C < 8) {

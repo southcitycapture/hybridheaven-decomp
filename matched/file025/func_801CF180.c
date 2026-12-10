@@ -23,17 +23,17 @@ extern s32 func_80010550(void *, void *);
 extern void func_801CF5A0(void *);
 extern void func_801CF700(void *);
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801CF180(struct func_801CF180_P *arg0, s32 arg1_) {
     struct func_801CF180_Arg *arg1 = (struct func_801CF180_Arg *)arg1_;
     struct func_801CF180_Struct *p;
     struct func_801CF180_Q *q;
     if (func_801CC540() != 0) {
-        func_800058DC(arg0, func_801CF180);
+        gobjSetMidProc(arg0, func_801CF180);
         return;
     }
     if (D_801DADFC != 0) {
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8013A28C(D_8008DA88, *(struct func_801CF180_Struct *)D_801DADFC);
         q = arg0->q;
         q->f = 1;

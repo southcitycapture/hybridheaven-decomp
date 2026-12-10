@@ -82,5 +82,5 @@ void func_8036D30C(s32 arg0, struct func_80369C7C_Obj2 **arg1) {
     st->b30_7 = 1;
     *a = anim;
     func_8013A28C(arg1, *a);
-    func_800058DC(arg0, func_8036D7FC);
+    gobjSetMidProc(arg0, func_8036D7FC);
 }

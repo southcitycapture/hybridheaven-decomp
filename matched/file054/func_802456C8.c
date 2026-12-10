@@ -10,7 +10,7 @@ struct func_80246730_Struct {
 };
 extern struct func_80246730_Struct D_801BBBF0;
 extern s32 D_80248804;
-extern void func_800058DC(void *, void (*)(void));
+extern void gobjSetMidProc(void *, void (*)(void));
 extern s32 func_800178E8(void);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_80151790(s32);
@@ -88,6 +88,6 @@ void func_802456C8(func_802456C8_Struct *arg0, s32 arg1) {
         CAMERA->unk1F8 = (17.600000381469727f);
         CAMERA->unk1FC = (-140.8000030517578f);
         arg0->unk3C = 0;
-        func_800058DC(arg0, (void (*)(void))func_802458F0);
+        gobjSetMidProc(arg0, (void (*)(void))func_802458F0);
     }
 }

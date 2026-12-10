@@ -50,6 +50,6 @@ void func_8036D9F8(struct func_8036D9F8_Arg *arg0, s32 arg1) {
         if ((arg0->unk36 == 0xF6) || (arg0->unk36 == 0xF4) || (arg0->unk36 == 0xF5)) {
             func_80226710(arg0, 0x230, 1.0f);
         }
-        func_800058DC((s32) arg0, (void *) func_8036DB90);
+        gobjSetMidProc((s32) arg0, (void *) func_8036DB90);
     }
 }

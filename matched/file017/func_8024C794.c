@@ -1,7 +1,7 @@
 #include "context.h"
 
-extern s32 func_8012C6B4();
-extern void func_80005700(void *);
+extern s32 randInt();
+extern void gobjDestroy(void *);
 extern u8 D_801BBBF0[];
 
 struct func_8024C794_Arg {
@@ -53,7 +53,7 @@ case0:
     goto end;
 
 case1:
-    (*arg1)->unk30->unk4B = func_8012C6B4(0x1E, arg1) + 0xAA;
+    (*arg1)->unk30->unk4B = randInt(0x1E, arg1) + 0xAA;
     if (func_80133A24(0x132) != 0) {
         arg0->unk3C = 2;
     }
@@ -62,7 +62,7 @@ case1:
 case2:
     (*arg1)->unk30->unk4B = (*arg1)->unk30->unk4B - 4;
     if ((*arg1)->unk30->unk4B < 4) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 
 end:

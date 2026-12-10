@@ -63,6 +63,6 @@ void func_8024358C(struct func_8024358C_StructArg0 *arg0, struct func_8024358C_S
         temp_fv0 = arg1->unk0->unk30->unk20;
         arg1->unk0->unk30->unk1C = temp_fv0;
         arg1->unk0->unk30->unk18 = temp_fv0;
-        func_800058DC((s32) arg0, (void *) func_802436A8);
+        gobjSetMidProc((s32) arg0, (void *) func_802436A8);
     }
 }

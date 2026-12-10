@@ -2,7 +2,7 @@
 void *func_80383E54(void *arg0, void *arg1);
 
 extern void gobjReplace(s32, void *);
-extern void func_80133AAC(s32);
+extern void gameSetFrameInterval(s32);
 extern void func_80383BCC(void);
 extern void func_80383D08(void);
 extern u8 D_80089474[];
@@ -36,7 +36,7 @@ void func_80383AD4(s32 arg0, s32 arg1) {
     func_80383D08();
     func_80383E54(NULL, D_8038DDC4);
     if (D_8038DBB0 != 0) {
-        func_80133AAC(2);
+        gameSetFrameInterval(2);
         gobjReplace(arg0, D_80164E30);
     }
 }

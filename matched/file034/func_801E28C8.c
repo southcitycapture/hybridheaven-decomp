@@ -26,8 +26,8 @@ typedef struct func_801E28C8_P {
     func_801E28C8_Q *unk2C;
 } func_801E28C8_P;
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 D_8017AF38[];
 extern u8 D_8038D840[];
@@ -35,8 +35,8 @@ extern s32 D_8038D850;
 extern func_801E28C8_P **D_8038D854;
 
 s32 func_801E28C8(s32 arg0, s32 arg1) {
-    func_80005E44(D_8038D850, D_8038D840);
-    func_80006214(D_8038D850);
+    dobjCreate(D_8038D850, D_8038D840);
+    gobjCollectDobjs(D_8038D850);
     func_8012C89C(D_8038D850, 0, 0x288, 0);
     (*D_8038D854)->unk2C->unk4 = 0.0f;
     (*D_8038D854)->unk2C->unk8 = 0.0f;

@@ -31,13 +31,82 @@ Owner of a name referenced from segment S (`bind`):
 The unshifted shiftable link must give the matching image byte for byte (`make SHIFT=1` checks it).
 """
 import argparse, bisect, collections, json, os, re, struct, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import symnames
+
+
+def _renames():
+    out = {}
+    if os.path.exists(symnames.TABLE):
+        for line in open(symnames.TABLE):
+            f = line.rstrip("\n").split("\t")
+            if not line.startswith("#") and len(f) == 7 and f[5] == "applied": out[f[2]] = f[3]
+    return out
+
+
+RENAMED = _renames()
+
+
+def _guarded(fn_job):
+    fn, job = fn_job
+    try:
+        return ("ok", fn(job))
+    except BaseException as e:                    # SystemExit too: a dead worker would leave Pool.map waiting forever
+        return ("error", "%s: %s" % (type(e).__name__, e))
+
+
+def pool_map(fn, jobs, j, timeout=900):
+    """[fn(job)] over a fork pool of j workers. A job that raises fails the run (SystemExit with its message), and so
+    does one that takes longer than `timeout` seconds: nothing waits forever. fn must be a module-level function."""
+    import multiprocessing
+    with multiprocessing.get_context("fork").Pool(max(1, j)) as pool:
+        pending = [pool.apply_async(_guarded, ((fn, job),)) for job in jobs]
+        out = []
+        for job, r in zip(jobs, pending):
+            try:
+                st, v = r.get(timeout)
+            except multiprocessing.TimeoutError:
+                pool.terminate(); raise SystemExit("worker timed out after %ds on %r" % (timeout, job))
+            if st != "ok":
+                pool.terminate(); raise SystemExit("worker failed on %r: %s" % (job, v))
+            out.append(v)
+        return out
+
+
+def symname(old):
+    """the name the tree uses now for the address-named symbol OLD (symbol_names.tsv, docs/NAMING.md)"""
+    return RENAMED.get(old, old)
+
+
+def addr_name(n):
+    """N's address name (func_X / D_X) when N is a given name, else N"""
+    if n in symnames.NAMES:
+        a = symnames.address(n)
+        if a is not None: return ("func_%08X" if n in symnames.FUNC_NAMES else "D_%08X") % a
+    return n
 
 HH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 OUT = "build/shift"
 SYMFILES = ["undefined_syms_auto.txt", "undefined_funcs_auto.txt", "build/extern_syms.ld", "build/libultra_syms.ld"]
 ASSERT = re.compile(r'^[ \t]*ASSERT\(ABSOLUTE\(\.\) == 0x[0-9A-Fa-f]+, "[^"]*"\);\n', re.M)
 INPUT = re.compile(r'^([ \t]+)(build/\S+\.o)\((\.\w+)\);$', re.M)
-ADDR_NAME = re.compile(r'^(func_|D_|B_|jtbl_|\.L)[0-9A-F]{8}')
+LABEL_SHAPE = re.compile(r'(func_|D_|B_|jtbl_|\.L)[0-9A-F]{8}')
+
+
+def is_label(n):
+    """an address-named label (func_/D_/B_/jtbl_/.L) or a symbol given a name (symnames.py, symbol_names.tsv)"""
+    return bool(LABEL_SHAPE.match(n)) or n in symnames.NAMES
+
+
+def resolve_pattern(pat):
+    """a regex (overlay_graph.json) with address names in it: each as the name the tree uses now (symname)"""
+    return re.sub(r'\b(?:func|D)_[0-9A-F]{8}\b', lambda m: re.escape(symname(m.group(0))), pat)
+
+
+def split_qualified(n):
+    """SEG__NAME (a name qualified with its segment by this build) -> (SEG, NAME), else None"""
+    m = re.fullmatch(r'(main|file\d{3})__(.+)', n)
+    return (m.group(1), m.group(2)) if m and is_label(m.group(2)) else None
 DEF = re.compile(r'^\s*("?)([.\w]+)\1\s*=\s*([^;]+);')
 SHN_UNDEF, SHN_ABS = 0, 0xFFF1
 
@@ -137,7 +206,7 @@ def ld(script_path, symfiles, out, muldefs=True, emit_relocs=False, mapfile=None
     for f in symfiles: cmd += ["-T", f]
     cmd += ["--no-check-sections"] + (["-z", "muldefs"] if muldefs else []) + (["--emit-relocs"] if emit_relocs else [])
     if mapfile: cmd += ["-Map", mapfile]
-    r = subprocess.run(cmd + ["-o", out], capture_output=True, text=True)
+    r = subprocess.run(cmd + ["-o", out], capture_output=True, text=True, timeout=600)
     return r
 
 
@@ -187,6 +256,7 @@ TOP = 0x8038F7E0
 TOP_ALLOC = {"file057": 0x36FC0, "file056": 0x1A000, "file055": 0xC000, "file099": 0x4000, "file100": 0x4000}
 ALLOC_SITES = {"file099": ["func_801237AC"], "file100": ["func_801256C4"], "file056": ["func_801256C4", "func_8021D624"],
                "file055": ["func_801079B0", "func_801235D0", "func_80123934"], "file057": ["func_8021B200"]}
+SINGLE_LI = {"file055", "file099", "file100"}                          # one-instruction `li a0, SIZE` loaders (checked)
 LOW_LIMIT = min(TOP - v for v in TOP_ALLOC.values())                   # 0x80358820: the lowest top overlay (unshifted)
 LOW_LIMIT_EXPR = "__shift_low_limit"                                   # the same, from the link
 
@@ -205,7 +275,12 @@ def alloc_exprs(text):
             m = kids[0] if kids else "0"
             for k in kids[1:]: m = "MAX(%s, %s)" % (m, k)
             e = "%s + %s" % (e, m)
-        out.append("    __shift_alloc_%s = MAX(0x%X, ALIGN(%s, 0x10));\n" % (seg, lit, e))
+        need = "ALIGN(%s, 0x10)" % e
+        if seg in SINGLE_LI:
+            # its loaders load the size with one instruction (`li a0, SIZE`: addiu, or ori): past 0xFFFF only a lui
+            # can, so the allocation rounds up to a multiple of 0x10000 there (make_fixups, kind li)
+            need = "(%s > 0xFFFF ? ALIGN(%s, 0x10000) : %s)" % (need, need, need)
+        out.append("    __shift_alloc_%s = MAX(0x%X, %s);\n" % (seg, lit, need))
     m = "__shift_alloc_" + list(TOP_ALLOC)[0]
     for seg in list(TOP_ALLOC)[1:]: m = "MAX(%s, __shift_alloc_%s)" % (m, seg)
     out.append("    __shift_low_limit = 0x%X - %s;\n" % (TOP, m))
@@ -225,7 +300,7 @@ REGION_BASE = {"file002": 0x800CE9C0, "file004": 0x800F41C0, "file007": 0x800F51
 
 def region_sym(n, e):
     """a script name inside a RAM-only region (D_801077E0, file007 + 0x12620: a DMA target) moves with the region"""
-    if n in REGION_SYMS: return REGION_SYMS[n]
+    if addr_name(n) in REGION_SYMS: return REGION_SYMS[addr_name(n)]
     a = int(e, 16) if e and re.fullmatch(r'0x[0-9A-Fa-f]+', e) else None
     for r, b in REGION_BASE.items():
         if a is not None and b <= a < b + REGION_SIZE[r]:
@@ -258,7 +333,49 @@ def chain_script(text):
     return re.sub(r'^    (\w+)_VRAM_END = \.;\n', cap, text, flags=re.M)
 
 
-def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True, indexed=()):
+def switch_sites(sw):
+    """[(function, offset in it, relocation type, name, overlay)]: every reference in sw's functions to a name that
+    several cases use (a "twin" name: file058 and file073 both have D_8038DC30), with the overlay of its own case.
+    Each case has its own instructions (IDO emits case bodies in source order and merges none: checked by count), so
+    the k-th group of sites of a name is the k-th case that uses it."""
+    loader = open("matched/%s/%s.c" % (sw["from"], symname(sw["loader"]))).read()
+    load = {int(c, 0): "file%03d" % int(f, 0) for c, f in re.findall(resolve_pattern(sw["load_call"]), loader)}
+    objs = sorted(glob_objs(sw["from"]))
+    out = []
+    for fn0 in sw["functions"]:
+        fn = symname(fn0)
+        cases = switch_cases(open("matched/%s/%s.c" % (sw["from"], fn)).read())
+        users = collections.defaultdict(list)                       # name -> its cases, in source order
+        for c, names in cases.items():
+            if c in load:
+                for n in names:
+                    if re.fullmatch(sw["names"], addr_name(n)): users[n].append(c)
+        users = {n: cs for n, cs in users.items() if len({load[c] for c in cs}) > 1}
+        if not users: continue
+        o = next((E for E in map(Elf, objs) if any(n == fn and x != SHN_UNDEF for n, v, x, i in E.sym)), None)
+        if o is None: raise SystemExit("shift_build: no object of %s defines %s" % (sw["from"], fn))
+        text = o.byname[".text"]
+        starts = sorted(v for n, v, x, i in o.sym if x == text and (i & 0xF) == 2)
+        f0 = next(v for n, v, x, i in o.sym if n == fn and x == text)
+        f1 = next((v for v in starts if v > f0), o.sec[text]["size"])
+        symtab = [n for n, v, x, i in o.sym]
+        for n, cs in users.items():
+            sites = sorted((off, t) for sec, off, t, si in o.relocs() if sec == text and f0 <= off < f1
+                           and symtab[si] in (n, "%s__%s" % (n, fn)))
+            if not sites or len(sites) % len(cs):
+                raise SystemExit("shift_build: %s: %d sites of %s for %d cases" % (fn, len(sites), n, len(cs)))
+            k = len(sites) // len(cs)
+            for i, (off, t) in enumerate(sites):
+                out.append((fn, off - f0, t, n, load[cs[i // k]]))
+    return out
+
+
+def glob_objs(seg):
+    import glob
+    return glob.glob("build/src/%s/*.o" % seg)
+
+
+def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True, indexed=(), switches=()):
     """post-link fixups (shift_fixup.py): literal label addresses in data, the RAM table, the entry code's bss size"""
     S = {}
     for n, v, x, info in E.sym:
@@ -273,7 +390,7 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
     data_range = lambda seg: (S[seg + "_VRAM"], S[seg + "_VRAM_END"])
     data_at = lambda seg, a: "__anc_%s_1 + 0x%X" % (seg, a - S[seg + "_VRAM"])
     # RAM table D_80037C5C: row N-1 = {start, end} of file N
-    T0 = S["D_80037C5C"]; place_seg = "main"
+    T0 = S[symname("D_80037C5C")]; place_seg = "main"
     words = {}
     for i, sec in enumerate(E.sec):
         if sec["name"] == ".main" and sec["addr"] <= T0 < sec["addr"] + sec["size"]:
@@ -289,13 +406,13 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
             if exp is None and expr.startswith("__shift_region"):
                 b = expr.split(" + "); exp = S[b[0]] + (int(b[1], 16) if len(b) > 1 else 0)
             if word(a + k) != exp: stats["ram table: row differs, skipped"] += 1; continue
-            fx.append(dict(place="D_80037C5C + 0x%X" % (a + k - T0), kind="word", value=expr, why="ram table %s %s" % (seg, "end" if k else "start")))
+            fx.append(dict(place="%s + 0x%X" % (symname("D_80037C5C"), a + k - T0), kind="word", value=expr, why="ram table %s %s" % (seg, "end" if k else "start")))
             taken.add(a + k); stats["ram table"] += 1
     # ROM offsets into the asset blob after main (rom_4E7D0, blocker 14): the DMA tables D_80047960 (18 words) and
     # D_800479E8/D_80047BF4 (262 words, start and end of each piece). The blob follows main in the ROM, so these
     # move when main grows.
     blob = S.get("rom_4E7D0_ROM_START"), S.get("rom_4E7D0_ROM_END")
-    for tab, n in (("D_80047960", 18), ("D_800479E8", 262)):
+    for tab, n in ((symname("D_80047960"), 18), (symname("D_800479E8"), 262)):
         if tab not in S or None in blob: continue
         for k in range(n):
             a = S[tab] + 4 * k; w = word(a)
@@ -359,10 +476,10 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
     symseg = {}                                        # symbol index -> segment it belongs to
     for k, (n, v, x, info) in enumerate(E.sym):
         if (info & 15) == 3 or not n: continue
-        q = re.match(r'(\w+?)__(func_|D_|B_|jtbl_)', n)
+        q = split_qualified(n)
         if x in sec_seg: labels[v].add(sec_seg[x]); symseg[k] = sec_seg[x]
-        elif x == SHN_ABS and q and q.group(1) in L.range: labels[v].add(q.group(1)); symseg[k] = q.group(1)
-        elif x == SHN_ABS and re.match(r'(func_|D_|B_|jtbl_|\.L)[0-9A-F]{8}', n): labels[v].add("abs")
+        elif x == SHN_ABS and q and q[0] in L.range: labels[v].add(q[0]); symseg[k] = q[0]
+        elif x == SHN_ABS and is_label(n): labels[v].add("abs")
     for v, seg in more_labels: labels[v].add(seg)
     # relocated words: the segment their symbol belongs to (a table row's other columns name its overlay)
     rseg = {}
@@ -428,24 +545,39 @@ def make_fixups(E, L, segs, choose=None, more_labels=(), co_ok=lambda S, T: True
             pl, tg = at(seg, p), at(o, v)
             if pl is None or tg is None: stats["no anchor"] += 1; continue
             fx.append(dict(place=pl, kind="word", value=tg, why="%s %s->%s" % (why, seg, o))); stats[why + " word"] += 1
+    # names that several switch cases use (twins): each site to its own case's overlay (switch_sites)
+    for sw in switches:
+        for fn, off, t, n, T in switch_sites(sw):
+            a = int(addr_name(n).split("_")[1], 16)
+            tg = at(T, a)
+            if tg is None: raise SystemExit("shift_build: no anchor for %s in %s" % (n, T))
+            if t == 4: kind = "j26"
+            elif t == 5: kind = "ahi"
+            elif t == 6:
+                ins = word_at(E, S[fn] + off, seg=sw["from"])
+                kind = "lo" if ins is not None and ins >> 26 == 0x0D else "alo"     # ori, else addiu / load / store
+            else: raise SystemExit("shift_build: %s + 0x%X: relocation type %d" % (fn, off, t))
+            fx.append(dict(place="%s + 0x%X" % (fn, off), kind=kind, value=tg, why="switch case site %s->%s (%s)" % (sw["from"], T, n)))
+            taken.add(S[fn] + off); stats["switch case site"] += 1
     # the top overlays' allocation sizes: the literal in each loader's `li a0, SIZE` (addiu / ori, or lui + ori)
     # before its func_80016E40 call becomes __shift_alloc_X (alloc_exprs)
     for seg, funcs in ALLOC_SITES.items():
         lit = TOP_ALLOC[seg]
-        for fn in funcs:
-            if fn not in S: stats["alloc site: function missing"] += 1; continue
+        for fn in map(symname, funcs):
+            if fn not in S: raise SystemExit("shift_build: allocation site %s missing" % fn)
             fseg = "file008" if S[fn] < 0x801BF1A0 else "file011"
             found = []
             for off in range(0, 0x200, 4):
                 w = word_at(E, S[fn] + off, seg=fseg)
                 if w is None: break
-                if lit < 0x8000 and w == 0x24040000 | lit: found.append((off, "simm"))
-                elif lit < 0x10000 and w == 0x34040000 | lit: found.append((off, "uimm"))
+                if lit < 0x10000 and w in (0x24040000 | lit, 0x34040000 | lit): found.append((off, "li"))
                 elif lit >= 0x10000 and w == 0x3C040000 | (lit >> 16):
                     for o2 in range(off + 4, off + 16, 4):
                         if word_at(E, S[fn] + o2, seg=fseg) == 0x34840000 | (lit & 0xFFFF):
                             found += [(off, "hi"), (o2, "lo")]; break
             if not found: raise SystemExit("shift_build: %s: no `li a0, 0x%X` for %s's allocation" % (fn, lit, seg))
+            if (found[0][1] == "li") != (seg in SINGLE_LI):
+                raise SystemExit("shift_build: %s loads %s's size with %s: update SINGLE_LI" % (fn, seg, found[0][1]))
             for off, kind in found:
                 fx.append(dict(place="%s + 0x%X" % (fn, off), kind=kind, value="__shift_alloc_" + seg,
                                why="allocation size of %s in %s" % (seg, fn)))
@@ -491,7 +623,7 @@ def word_at(E, a, size=4, seg=None):
 
 def room_overlays(E, S, room):
     """the code overlays file008's func_801251BC loads for room (D_801BBBF4): by the room's type D_80175940[room]"""
-    t = word_at(E, S["D_80175940"] + 2 * room, 2, seg="file008")
+    t = word_at(E, S[symname("D_80175940")] + 2 * room, 2, seg="file008")
     if t in (1, 2, 3, 7, 8): return {"file009", "file010"}
     if t in (9, 16, 17): return {"file024"} | ({"file056"} if t == 17 else set())
     if t in (5, 6, 10, 11, 15):
@@ -515,7 +647,8 @@ def switch_cases(text):
             cur = (cur if open_ else []) + [k]; open_ = True
             for c in cur: out.setdefault(c, set())
             continue
-        for c in cur: out.setdefault(c, set()).update(re.findall(r'\b((?:func|D)_[0-9A-F]{8})\b', tok))
+        syms = {n for n in re.findall(r'\b([A-Za-z_]\w*)\b', tok) if symnames.is_symbol(n)}
+        for c in cur: out.setdefault(c, set()).update(syms)
         if cur: open_ = not re.search(r'\b(break|return)\b', tok)
     return out
 
@@ -524,14 +657,14 @@ def switch_binds(sw):
     """overlay_graph.json "switch": a function of segment `from` switches on a value that its loader also switches
     on to pick the overlay (file011: func_8022AF94 loads file 0x3A for case 0x50, ...); a name used in case k means
     the overlay loaded for k. Returns ({(from, name__function): overlay}, [overlays several cases share a name in])"""
-    loader = open("matched/%s/%s.c" % (sw["from"], sw["loader"])).read()
-    load = {int(c, 0): "file%03d" % int(f, 0) for c, f in re.findall(sw["load_call"], loader)}
+    loader = open("matched/%s/%s.c" % (sw["from"], symname(sw["loader"]))).read()
+    load = {int(c, 0): "file%03d" % int(f, 0) for c, f in re.findall(resolve_pattern(sw["load_call"]), loader)}
     binds, owners = {}, collections.defaultdict(set)
     for fn in sw["functions"]:
-        for case, names in switch_cases(open("matched/%s/%s.c" % (sw["from"], fn)).read()).items():
+        for case, names in switch_cases(open("matched/%s/%s.c" % (sw["from"], symname(fn))).read()).items():
             if case not in load: continue
             for n in names:
-                if not re.fullmatch(sw["names"], n): continue
+                if not re.fullmatch(sw["names"], addr_name(n)): continue      # a renamed name: by its address
                 owners[(fn, n)].add(load[case])
     groups = []                                  # overlays that must keep these addresses equal: union of shared sets
     for ts in owners.values():
@@ -544,7 +677,7 @@ def switch_binds(sw):
     for (fn, n), ts in owners.items(): plain[n].add(frozenset(ts))
     for (fn, n), ts in sorted(owners.items()):
         # srcbuild gives a name a private alias (n__function) only where the file's functions declare it differently
-        binds[(sw["from"], "%s__%s" % (n, fn))] = min(ts)
+        binds[(sw["from"], "%s__%s" % (n, symname(fn)))] = min(ts)
         if len(plain[n]) == 1: binds[(sw["from"], n)] = min(ts)   # twins (one shared case) hold it at one address
     return binds, twins
 
@@ -824,7 +957,8 @@ def generate(qualify=True, anchor=True, verbose=True, graph="tools/hh/overlay_gr
             elif t["index"] == "data": own = lambda k: "data"
             else: raise SystemExit("overlay_graph.json: unknown index %s" % t["index"])
             idx.append((t["table"], t["count"], own, t["segment"]))
-        fx, fstats = make_fixups(RE, L, segs, choose if qualify else None, co_ok=co, indexed=idx)
+        fx, fstats = make_fixups(RE, L, segs, choose if qualify else None, co_ok=co, indexed=idx,
+                                 switches=(json.load(open(graph)).get("switch", []) if graph and os.path.exists(graph) else []))
         os.remove(OUT + "/relocs.elf")
     json.dump(fx, open(OUT + "/fixups.json", "w"), indent=0)
     rep = dict(objects_renamed=len(renames), renames=sum(len(m) for m in renames.values()),

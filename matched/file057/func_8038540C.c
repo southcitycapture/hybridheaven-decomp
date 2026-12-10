@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_800023EC(void);
+extern void joyResetRepeatAll(void);
 struct func_8038540C_Struct {
     u8 pad0[0xB0];
     s16 unkB0;
@@ -31,7 +31,7 @@ void func_8038540C(struct func_8038540C_Struct *arg0, s32 arg1) {
         func_8001B204(0xC, 0, 0, "");
         func_8001B204(0xD, 0, 0, "");
         func_80126E88(0x12F);
-        func_800023EC();
-        func_80005700(arg0);
+        joyResetRepeatAll();
+        gobjDestroy(arg0);
     }
 }

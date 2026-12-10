@@ -23,6 +23,6 @@ void func_8024EB90(struct func_8024EACC_Obj *arg0, s32 arg1) {
         G_(5) = 478.3f;
         func_8011AAF4(D_80259BBC, 0x309, arg0, 0, 1, 0.0f, G_(0), G_(1), G_(2), 0.0f, G_(3), G_(4), G_(5), 0.0f, 46.4f, -1, -1);
         func_80133980(0x73);
-        func_800058DC(arg0, func_8024ECAC);
+        gobjSetMidProc(arg0, func_8024ECAC);
     }
 }

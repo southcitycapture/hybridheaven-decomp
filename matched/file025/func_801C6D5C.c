@@ -9,8 +9,8 @@ void func_801C6D5C(func_801C6580_Struct *arg0, func_801C6580_Struct2 **arg1)
   f32 sp28;
   f32 sp24;
   func_801C6580_Struct4 *t;
-  func_80005E44(arg0, D_801DA594);
-  func_80006214(arg0);
+  dobjCreate(arg0, D_801DA594);
+  gobjCollectDobjs(arg0);
   (*arg1)->unk30->unk30 = 0;
   (*arg1)->unk30->unk28 = D_801D9908;
   (*arg1)->unk30->unk0 = 0;
@@ -38,5 +38,5 @@ void func_801C6D5C(func_801C6580_Struct *arg0, func_801C6580_Struct2 **arg1)
   (*arg1)->unk30->unk4E = 0;
   (*arg1)->unk30->unk4F = 0xFF;
   (*arg1)->unk22 = 0;
-  func_800058DC(arg0, func_801C70A0);
+  gobjSetMidProc(arg0, func_801C70A0);
 }

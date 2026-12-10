@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 typedef struct cpuManInBlackChooseAttack_Struct0 {
     u8 pad0[0x9A];
     s16 unk9A;
@@ -82,7 +82,7 @@ void cpuManInBlackAttackThink(cpuManInBlackAttackThink_Struct1 *arg0, s32 arg1) 
     }
     if (((cpuManInBlackAttackThink_Struct0 *)D_801BBBF0)->unk1031 == 7) {
         arg0->unkB0 = cpuManInBlackAttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a3) != 0) {

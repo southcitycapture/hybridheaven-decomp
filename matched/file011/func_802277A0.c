@@ -1,9 +1,9 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 extern u16 D_801BBC1C;
-extern f32 D_801BEC60[];
+extern f32 gHudGaugeEased[];
 extern u8 D_802407C8[];
-extern void func_801451C0(void *, s32);
+extern void dobjSetPaletteColor(void *, s32);
 u8 func_802269CC(void);
 struct func_80227750_Inner {
     u8 pad[8];
@@ -41,13 +41,13 @@ void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg
     s8 i;
 
     if (arg2 == (func_802277A0_Struct *)(D_801BBBF0 + 0x44C)) {
-        s7 = ((u8 *)&D_801BEC60)[0x22];
+        s7 = ((u8 *)&gHudGaugeEased)[0x22];
         sp54 = arg0 + 0x98;
         sp50 = arg0 + 0x9A;
         sp4C = (u16 *)(arg0 + 0x94);
         s5 = 0;
     } else {
-        s7 = ((u8 *)&D_801BEC60)[0x23];
+        s7 = ((u8 *)&gHudGaugeEased)[0x23];
         sp54 = arg0 + 0x99;
         sp50 = arg0 + 0x9B;
         sp4C = (u16 *)(arg0 + 0x96);
@@ -93,7 +93,7 @@ void func_802277A0(u8 *arg0, func_802277A0_Ent **arg1, func_802277A0_Struct *arg
             return;
         }
         if (*sp4C >= 0x28) {
-            func_801451C0((arg1 + *sp50)[s7], 3);
+            dobjSetPaletteColor((arg1 + *sp50)[s7], 3);
             *sp54 = 0;
         }
     }

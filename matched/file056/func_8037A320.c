@@ -11,7 +11,7 @@ typedef struct func_8037A320_StructG {
 } func_8037A320_StructG;
 extern func_8037A320_StructG *D_801BBCD0;
 extern u8 D_80388A6C;
-void func_800058DC(void *, void *);
+void gobjSetMidProc(void *, void *);
 extern s32 func_80010550(u32 **, void *);
 typedef struct func_8037A320_StructE {
     u32 w0;
@@ -96,7 +96,7 @@ extern s32 func_80010550();
                 e->h6 = 0;
                 func_8013A28C(arg1, *e);
                 D_80388A6C = D_80388A6C % 4;
-                func_800058DC(arg0, func_8037AC08);
+                gobjSetMidProc(arg0, func_8037AC08);
                 return;
             }
             arg0->unk48 = 0.0f;
@@ -126,7 +126,7 @@ extern s32 func_80010550();
                 func_801CD228(arg0, arg1);
             }
             D_80388A6C = D_80388A6C % 4;
-            func_800058DC(arg0, func_8037A6F4);
+            gobjSetMidProc(arg0, func_8037A6F4);
         }
     }
 }

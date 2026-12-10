@@ -38,7 +38,7 @@ void func_801D3788(f32 arg0, f32 arg1, f32 arg2)
   D_801E14C8[0] = arg0;
   D_801E14C8[1] = arg1;
   D_801E14C8[2] = arg2;
- func_80006214(D_801E14A0); list = ((func_801D3788_StructRoot *) D_801E14A0)->list; offset = 4; object = (func_801D3788_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (func_801D3788_StructObject **) (((u8 *) D_8008DA88) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
+ gobjCollectDobjs(D_801E14A0); list = ((func_801D3788_StructRoot *) D_801E14A0)->list; offset = 4; object = (func_801D3788_StructObject **) list->entries; entry = ((s32 *) object) + 1; if (((s32) list->count) >= 2) { do { object = (func_801D3788_StructObject **) (((u8 *) D_8008DA88) + offset); if ((*entry) < 0) { } else { state = (*object)->state; state->flags = state->flags | 0x100; state = (*object)->state; if ((state->flags & 0xFF) == 0x15) {
           state->address = ((s32) D_801D9360) | 0x40000000;
         }
         else

@@ -1,22 +1,22 @@
 #include "context.h"
-extern void func_800058DC(void *, void *);
-struct func_80241834_StructObj2C {
+extern void gobjSetMidProc(void *, void *);
+struct obj044MovePlayer_StructObj2C {
     u8 pad0[0xC];
     f32 unkC;
     u8 pad1[0x12 - 0x10];
     u16 unk12;
 };
-struct func_80241834_StructObj1 {
+struct obj044MovePlayer_StructObj1 {
     u8 pad0[0x2C];
-    struct func_80241834_StructObj2C *unk2C;
+    struct obj044MovePlayer_StructObj2C *unk2C;
 };
-struct func_80241834_StructBBBF0 {
+struct obj044MovePlayer_StructBBBF0 {
     u8 pad0[0xE0];
-    struct func_80241834_StructObj1 *unkE0;
+    struct obj044MovePlayer_StructObj1 *unkE0;
 };
-extern struct func_80241834_StructBBBF0 D_801BBBF0;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern struct obj044MovePlayer_StructBBBF0 D_801BBBF0;
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern u8 D_80164F40[];
 
 struct obj044Init_StructGlobal {
@@ -64,8 +64,8 @@ void obj044Init(s32 arg0, struct obj044Init_StructA **arg1) {
     struct obj044Init_StructB *temp_v1;
 
     if (((struct obj044Init_StructGlobal *)&D_801BBBF0)->unkE0 != 0) {
-        func_80005E44((void *)arg0, &D_80164F40);
-        func_80006214((void *)arg0);
+        dobjCreate((void *)arg0, &D_80164F40);
+        gobjCollectDobjs((void *)arg0);
         (*arg1)->unk30->unk24 = 0x13;
         (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
         (*arg1)->unk30->unk4C = ((struct obj044Init_StructGlobal *)&D_801BBBF0)->unkF32;
@@ -82,6 +82,6 @@ void obj044Init(s32 arg0, struct obj044Init_StructA **arg1) {
         (*arg1)->unk30->unk8 = 5.0f;
         (*arg1)->unk30->unkC = 310.0f;
         (*arg1)->unk30->unk12 = 0;
-        func_800058DC((void *)arg0, (void *)obj044Main);
+        gobjSetMidProc((void *)arg0, (void *)obj044Main);
     }
 }

@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_80005670();
+extern s32 gobjCreateChild();
 typedef struct func_802543F8_Struct_Inner {
     u8 pad[0x22];
     u8 unk22;
@@ -74,8 +74,8 @@ typedef struct func_80253C20_Ctx {
 
 extern s32 func_80126CC0(void *, void *);
 extern void func_80126EAC();
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012CF8C(void *, s32 *, s32, s32);
@@ -94,26 +94,26 @@ void func_80253C20(func_80253C20_Ctx *arg0, func_80253C20_Args *arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         *(func_80257B10_V *) sp30 = D_80164F40;
         sp30[1] = 0x80000900;
-        func_80005E44(arg0, sp30);
+        dobjCreate(arg0, sp30);
         sp30[1] = 0x80000900;
-        func_80005E44(arg0, sp30);
+        dobjCreate(arg0, sp30);
         sp30[1] = 0x80000900;
-        func_80005E44(arg0, sp30);
+        dobjCreate(arg0, sp30);
         sp30[1] = 0x80000900;
-        func_80005E44(arg0, sp30);
+        dobjCreate(arg0, sp30);
         sp30[1] = 0x80000900;
-        func_80005E44(arg0, sp30);
+        dobjCreate(arg0, sp30);
         sp30[1] = 0x80000600;
-        func_80005E44(arg0, sp30);
+        dobjCreate(arg0, sp30);
         sp30[1] = 0x80000600;
-        func_80005E44(arg0, sp30);
+        dobjCreate(arg0, sp30);
         sp30[1] = 0x80000600;
-        func_80005E44(arg0, sp30);
+        dobjCreate(arg0, sp30);
         sp30[1] = 0x80000900;
-        func_80005E44(arg0, sp30);
+        dobjCreate(arg0, sp30);
         sp30[1] = 0x80000300;
-        func_80005E44(arg0, sp30);
-        func_80006214(arg0);
+        dobjCreate(arg0, sp30);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x303, 0);
         arg1->unk0->unk30->unk24 = arg1->unk0->unk30->unk24 | 0x400;
         arg1->unk0->unk30->unk30 = (s32) D_8017AF90 | 0x40000000;
@@ -211,9 +211,9 @@ void func_80253C20(func_80253C20_Ctx *arg0, func_80253C20_Args *arg1) {
         arg0->unk94 = 2;
         arg0->unk2C = 0x800;
         arg0->unk74 = func_8012C97C(0x303, 2);
-        D_8025DE20 = (u8 *) func_80005670(arg0, D_802596E4);
-        func_80005670(arg0, D_8025970C);
+        D_8025DE20 = (u8 *) gobjCreateChild(arg0, D_802596E4);
+        gobjCreateChild(arg0, D_8025970C);
         func_8001F74C(arg0);
-        func_800058DC(arg0, (void *) func_802543F8);
+        gobjSetMidProc(arg0, (void *) func_802543F8);
     }
 }

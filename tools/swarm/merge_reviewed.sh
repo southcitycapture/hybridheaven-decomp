@@ -34,7 +34,11 @@ for kv in $(awk '/reserved:/ && $1 !~ /^#/ {print $1":"$2}' queue/link_blocklist
     leak="${leak:+$leak
 }reserved function defined as C: ${kv/:/ }"; fi
 done
-[ -n "$leak" ] && echo "refused (disassembly in published paths, or a reserved function in C):
+# docs/SOFT_REVIEWED.tsv must not go stale (12-09: a naming merge left 15 review lines stale on master, 26 soft hits
+# unreviewed again, unnoticed): rule_check must report `stale review lines: 0` on the merged tree
+gate=$(.venv/bin/python tools/swarm/review_gate.py 2>&1) || leak="${leak:+$leak
+}$gate"
+[ -n "$leak" ] && echo "refused (disassembly in published paths, a reserved function in C, or stale review lines):
 $leak" >> build/merge_make.log
 if [ -z "$leak" ] && grep -q 'z64: OK' build/merge_make.log && .venv/bin/python -m unittest discover -s tools/hh -p 'test_*.py' 2>&1 | tail -1 | grep -q '^OK'; then
   git commit -q -m "$MSG
@@ -43,7 +47,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_012QMfxWK1cnmK7U8jmgxKKK" && git log --oneline -1
   .venv/bin/python tools/hh/progress.py 2>&1 | grep -E '^(code|data|fully)'
 else
-  echo "ROM, tests or publish scan FAILED: rolling back to $OLD"; grep -A4 "^refused" build/merge_make.log
+  echo "ROM, tests, publish scan or review table FAILED: rolling back to $OLD"; grep -A4 "^refused" build/merge_make.log
   .venv/bin/python -m unittest discover -s tools/hh -p 'test_*.py' 2>&1 | grep -E '^(FAIL|ERROR):' | head -5
   git merge --abort 2>/dev/null; git reset -q --keep "$OLD"; regen; make -j8 2>&1 | tail -1
 fi

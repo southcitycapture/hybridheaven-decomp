@@ -2,7 +2,7 @@
 extern f32 D_8025C71C;
 extern f32 D_8025C720;
 extern f32 D_8025C724;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 typedef struct func_80246E60_StructGlobal {
     s32 unk0;
@@ -45,7 +45,7 @@ void func_802453E0(func_802453E0_Struct *arg0, s32 arg1) {
         if (timer == 0) {
             inner->unk78 = 1;
             D_8025C7E8 = 1;
-            func_800058DC(arg0, (void *) func_80247FEC);
+            gobjSetMidProc(arg0, (void *) func_80247FEC);
             return;
         }
     }

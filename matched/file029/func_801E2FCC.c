@@ -9,16 +9,16 @@ extern s32 D_8038D850;
 extern struct func_801E2FCC_Struct1 *D_8038D854;
 extern struct func_801E2FCC_V D_801E615C;
 extern u8 D_8017AE98[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 
 s32 func_801E2FCC(s32 arg0, s32 arg1) {
     struct func_801E2FCC_V sp18;
     sp18 = D_801E615C;
-    func_80005E44(D_8038D850, D_8038D840);
-    func_80005E44(D_8038D850, &sp18);
-    func_80006214(D_8038D850);
+    dobjCreate(D_8038D850, D_8038D840);
+    dobjCreate(D_8038D850, &sp18);
+    gobjCollectDobjs(D_8038D850);
     func_8012C89C(D_8038D850, 0, 0x2DB, 0);
     func_8012C89C(D_8038D850, 1, 0x2DB, 1);
     D_8038D854->u0->u2C->f4 = 0.0f;

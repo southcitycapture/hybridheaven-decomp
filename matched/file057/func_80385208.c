@@ -30,7 +30,7 @@ extern const u8 D_8038CB68[];
 extern const u8 D_8038CB74[];
 extern const u8 D_8038CB80[];
 extern void func_8038540C();
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 
 void func_80385208(func_80385208_Arg *arg0, void *arg1) {
@@ -39,7 +39,7 @@ void func_80385208(func_80385208_Arg *arg0, void *arg1) {
 
     var_v0 = D_801BBBF0.unkA8;
     if ((var_v0 & 0x800) || (D_801BBBF0.unkC8 & 0x800)) {
-        func_80020718(0x300);
+        sndPlay(0x300);
         arg0->unkC->unkA4 -= 1;
         var_v1 = arg0->unkC->unkA4;
         if (var_v1 < 0) {
@@ -50,7 +50,7 @@ void func_80385208(func_80385208_Arg *arg0, void *arg1) {
         var_v0 = D_801BBC8E.unkA;
     }
     if ((var_v0 & 0x400) || (D_801BBBF0.unkC8 & 0x400)) {
-        func_80020718(0x300);
+        sndPlay(0x300);
         arg0->unkC->unkA4 += 1;
         var_v1 = arg0->unkC->unkA4;
         if (var_v1 >= 3) {
@@ -61,8 +61,8 @@ void func_80385208(func_80385208_Arg *arg0, void *arg1) {
     }
     if ((D_801BBBF0.unkA0 & 0x8000) || (D_801BBBF0.unkC0 & 0x8000)) {
         func_8001B204(0xD, 0x6A, (s16) ((arg0->unkC->unkA4 * 0xC) + 0x80), D_8038CB80, 1, 1, 4);
-        func_80020718(0x104);
+        sndPlay(0x104);
         arg0->unkB0 = 0x14;
-        func_800058DC(arg0, (void *) func_8038540C);
+        gobjSetMidProc(arg0, (void *) func_8038540C);
     }
 }

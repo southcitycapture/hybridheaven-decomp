@@ -6,7 +6,7 @@ struct cpuMuscleManAttackThinkInit_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
@@ -29,5 +29,5 @@ void cpuMuscleManAttackThinkInit(struct cpuMuscleManAttackThinkInit_Struct *arg0
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuMuscleManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuMuscleManAttackThink);
+    gobjSetMidProc(arg0, cpuMuscleManAttackThink);
 }

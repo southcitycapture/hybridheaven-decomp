@@ -3,10 +3,10 @@
 #define LQ(p,l) p##_##l
 extern u8 D_801BBBF0[];
 extern s32 D_8025DDF0;
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_801515B0(void *, u8, u8);
 extern s32 func_801516CC(s32 arg0);
 extern void func_801C4058(void *arg0, f32 arg1, f32 arg2, s32 arg3);
@@ -89,7 +89,7 @@ void func_8024DFA8(struct func_8024D650_Struct *arg0, func_8024D030_Args *arg1) 
     }
     if (sp38 >= 0x34) {
         if (sp38 == 0x34) {
-            func_80020718(0x186);
+            sndPlay(0x186);
         }
         if (!(sp38 % 4)) {
             func_80380F94(-143.0f, 0.0f, -130.0f, 0.0f, 0.0f, 0.0f, 0xB);
@@ -128,7 +128,7 @@ void func_8024DFA8(struct func_8024D650_Struct *arg0, func_8024D030_Args *arg1) 
             GB(f32, 0x29C) = 5.0f;
             GB(f32, 0x2A0) = 1800.0f;
             arg0->unk3C = 0;
-            func_800058DC(arg0, func_8024E230);
+            gobjSetMidProc(arg0, func_8024E230);
         }
     }
 }

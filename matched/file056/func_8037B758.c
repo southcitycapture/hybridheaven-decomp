@@ -5,7 +5,7 @@ typedef struct func_8037BAEC_StructBBBF0 {
 } func_8037BAEC_StructBBBF0;
 extern func_8037BAEC_StructBBBF0 D_801BBBF0;
 extern s8 D_8038A93C;
-void func_800058DC(void *, void *);
+void gobjSetMidProc(void *, void *);
 s32 func_80010550(s32, s32, s32);
 void func_80020744(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -33,5 +33,5 @@ void func_8037B758(func_8037B758_Struct *arg0, s32 arg1) {
     }
     D_8038A93C = 0;
     func_80020744(0xA);
-    func_800058DC(arg0, func_8037B86C);
+    gobjSetMidProc(arg0, func_8037B86C);
 }

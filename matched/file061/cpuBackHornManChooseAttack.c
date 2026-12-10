@@ -23,8 +23,8 @@ typedef struct cpuBackHornManChooseAttack_StructC {
     u32 f : 2;
     u32 rest : 19;
 } cpuBackHornManChooseAttack_StructC;
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 s32 cpuBackHornManChooseAttack(arg0, arg1, arg2)
     cpuBackHornManChooseAttack_StructA *arg0;
@@ -39,9 +39,9 @@ s32 cpuBackHornManChooseAttack(arg0, arg1, arg2)
         arg1->unk2D8 = 2;
         arg0->unk9A |= 2;
         if (arg2->unk2 < 0x28) {
-            func_80229CE0(arg0, arg1, 2);
+            battleCpuPickTechnique(arg0, arg1, 2);
         } else {
-            func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+            battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
         }
     }
     arg0->unkA1 = arg1->unk2D8;

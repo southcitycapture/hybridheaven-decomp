@@ -127,15 +127,15 @@ typedef struct cam_battle_init1_Struct {
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } cam_battle_init1_Struct;
 
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern void func_80114728();
-extern void func_80114758();
-extern s32 func_8011A1B8(u8);
-extern void func_8011A7FC();
-extern void func_80123270(f32 *, f32 *, f32 *, void *);
-extern void func_8012329C(f32 *, f32 *, f32 *, void *);
-extern void func_80123360(f32, f32, s32, s32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, void *);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern void camBattleStepSwitchStub();
+extern void camBattleActionSwitchStub();
+extern s32 camera_set_position(u8);
+extern void camChangeFinishInstant();
+extern void camBattleGetPlayerStart(f32 *, f32 *, f32 *, void *);
+extern void camBattleGetEnemyStart(f32 *, f32 *, f32 *, void *);
+extern void camBattleFrameFighters(f32, f32, s32, s32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, void *);
 extern s32 D_801636F4;
 extern f32 D_80163980;
 extern f32 D_80163984;
@@ -156,7 +156,7 @@ extern void cam_battle_init2(s32 arg0, s32 arg1);
 void cam_battle_init1(cam_battle_init1_StructO *arg0, s32 arg1) {
     s16 sp56;
 
-    func_80005E44(arg0, D_801639DC);
+    dobjCreate(arg0, D_801639DC);
     D_801BBBF0.unkE8 = (D_801BBBF0.unkE4 = D_801BBBF0.unk54 = arg0)->unk24;
     if (D_801BBBF0.unkE0 != NULL && D_801BBBF0.unkF0 != 0 && D_801BBBF0.unkF5 != 0) {
         D_801BBB0C = D_801BBBF0.unkE0->unk2C[1];
@@ -166,32 +166,32 @@ void cam_battle_init1(cam_battle_init1_StructO *arg0, s32 arg1) {
         D_801BBB1C = (*D_801BBBF0.unk448)->unk24->unk2C[2];
         D_801BBB20 = (*D_801BBBF0.unk448)->unk24->unk2C[3];
     } else {
-        func_80123270(&D_801BBB0C, &D_801BBB10, &D_801BBB14, &sp56);
-        func_8012329C(&D_801BBB18, &D_801BBB1C, &D_801BBB20, &sp56);
+        camBattleGetPlayerStart(&D_801BBB0C, &D_801BBB10, &D_801BBB14, &sp56);
+        camBattleGetEnemyStart(&D_801BBB18, &D_801BBB1C, &D_801BBB20, &sp56);
     }
     if (D_801636F4 != 0) {
-        func_80114728();
+        camBattleStepSwitchStub();
     }
     if (D_801636F4 != 0) {
-        func_80114758();
+        camBattleActionSwitchStub();
     }
     if (D_801BBBF0.unk1031 == 0) {
-        func_80123360(D_801BBB0C, D_801BBB10, *(s32 *)&D_801BBB14, *(s32 *)&D_801BBB18, D_801BBB1C, D_801BBB20, D_801BBBF0.unkE8->unk2C + 12, D_801BBBF0.unkE8->unk2C + 13, D_801BBBF0.unkE8->unk2C + 14, D_801BBBF0.unkE8->unk2C + 15, D_801BBBF0.unkE8->unk2C + 16, D_801BBBF0.unkE8->unk2C + 17, D_801BBAF0);
+        camBattleFrameFighters(D_801BBB0C, D_801BBB10, *(s32 *)&D_801BBB14, *(s32 *)&D_801BBB18, D_801BBB1C, D_801BBB20, D_801BBBF0.unkE8->unk2C + 12, D_801BBBF0.unkE8->unk2C + 13, D_801BBBF0.unkE8->unk2C + 14, D_801BBBF0.unkE8->unk2C + 15, D_801BBBF0.unkE8->unk2C + 16, D_801BBBF0.unkE8->unk2C + 17, D_801BBAF0);
     } else {
-        func_8011A1B8(0);
+        camera_set_position(0);
     }
     D_80163980 = D_801BBBF0.unkE8->unk2C[15];
     D_80163984 = D_801BBBF0.unkE8->unk2C[16];
     D_80163988 = D_801BBBF0.unkE8->unk2C[17];
-    func_8011A7FC();
+    camChangeFinishInstant();
     D_801BBBF0.unk299 = 0;
     D_801BBBF0.unkE8->unk2C[9] = D_801BBBF0.unk29C;
     D_801BBBF0.unkE8->unk2C[10] = D_801BBBF0.unk2A0;
     if (D_801BBBF0.unk1031 == 0) {
-        func_800058DC(arg0, cam_battle_main);
+        gobjSetMidProc(arg0, cam_battle_main);
         return;
     }
-    func_800058DC(arg0, cam_battle_init2);
+    gobjSetMidProc(arg0, cam_battle_init2);
 }
 #undef cam_battle_main
 
@@ -210,8 +210,8 @@ void cam_battle_init1(cam_battle_init1_StructO *arg0, s32 arg1) {
 #define func_801084C4 func_801084C4__cam_battle_main
 #define cam_battle_init1_Struct cam_battle_init1_Struct__cam_battle_main
 #define cam_battle_init1_StructO cam_battle_init1_StructO__cam_battle_main
-#define func_801152B8_Struct0 func_801152B8_Struct0__cam_battle_main
-#define func_801152B8_Struct1 func_801152B8_Struct1__cam_battle_main
+#define camFree2AnglesFromView_Struct0 camFree2AnglesFromView_Struct0__cam_battle_main
+#define camFree2AnglesFromView_Struct1 camFree2AnglesFromView_Struct1__cam_battle_main
 typedef struct cam_battle_init1_StructO { u8 pad0[0x24]; struct cam_battle_init1_StructO *unk24; u8 pad28[4]; f32 *unk2C; } cam_battle_init1_StructO;
 typedef struct cam_battle_init1_Struct {
     u8 pad0[0x54]; cam_battle_init1_StructO *unk54;
@@ -232,11 +232,11 @@ typedef struct {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801152B8_Struct1;
+} camFree2AnglesFromView_Struct1;
 typedef struct {
     u8 pad0[0x2C];
-    func_801152B8_Struct1 *unk2C;
-} func_801152B8_Struct0;
+    camFree2AnglesFromView_Struct1 *unk2C;
+} camFree2AnglesFromView_Struct0;
 
 
 typedef struct {
@@ -260,7 +260,7 @@ typedef struct {
     u8 pad0[0xE0];
     cam_battle_main_StructB *unkE0;
     u8 padE4[4];
-    func_801152B8_Struct0 *unkE8;
+    camFree2AnglesFromView_Struct0 *unkE8;
     s32 unkEC;
     s32 unkF0;
     u8 padF4;
@@ -314,8 +314,8 @@ extern f32 D_801BBB08;
 #undef func_801084C4
 #undef cam_battle_init1_Struct
 #undef cam_battle_init1_StructO
-#undef func_801152B8_Struct0
-#undef func_801152B8_Struct1
+#undef camFree2AnglesFromView_Struct0
+#undef camFree2AnglesFromView_Struct1
 #define D_8016398C D_8016398C__cam_battle_main_75cbddc7
 #define D_801BBAF4 D_801BBAF4__cam_battle_main_75cbddc7
 #define D_801BBAF8 D_801BBAF8__cam_battle_main_75cbddc7
@@ -335,9 +335,9 @@ extern f32 D_801BBB08;
 #define cam_battle_main_StructA cam_battle_main_StructA__cam_battle_main_75cbddc7
 #define cam_battle_main_StructB cam_battle_main_StructB__cam_battle_main_75cbddc7
 #define cam_battle_main_StructC cam_battle_main_StructC__cam_battle_main_75cbddc7
-#define func_80114728 func_80114728__cam_battle_main_75cbddc7
-#define func_801152B8_Struct0 func_801152B8_Struct0__cam_battle_main_75cbddc7
-#define func_801152B8_Struct1 func_801152B8_Struct1__cam_battle_main_75cbddc7
+#define camBattleStepSwitchStub camBattleStepSwitchStub__cam_battle_main_75cbddc7
+#define camFree2AnglesFromView_Struct0 camFree2AnglesFromView_Struct0__cam_battle_main_75cbddc7
+#define camFree2AnglesFromView_Struct1 camFree2AnglesFromView_Struct1__cam_battle_main_75cbddc7
 typedef struct cam_battle_init1_StructO { u8 pad0[0x24]; struct cam_battle_init1_StructO *unk24; u8 pad28[4]; f32 *unk2C; } cam_battle_init1_StructO;
 typedef struct cam_battle_init1_Struct {
     u8 pad0[0x54]; cam_battle_init1_StructO *unk54;
@@ -350,7 +350,7 @@ typedef struct cam_battle_init1_Struct {
 extern cam_battle_init1_Struct D_801BBBF0;
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32, f32);
-extern void func_80114728();
+extern void camBattleStepSwitchStub();
 typedef struct {
     u8 pad0[0x30];
     f32 unk30;
@@ -359,11 +359,11 @@ typedef struct {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801152B8_Struct1;
+} camFree2AnglesFromView_Struct1;
 typedef struct {
     u8 pad0[0x2C];
-    func_801152B8_Struct1 *unk2C;
-} func_801152B8_Struct0;
+    camFree2AnglesFromView_Struct1 *unk2C;
+} camFree2AnglesFromView_Struct0;
 
 
 typedef struct {
@@ -387,7 +387,7 @@ typedef struct {
     u8 pad0[0xE0];
     cam_battle_main_StructB *unkE0;
     u8 padE4[4];
-    func_801152B8_Struct0 *unkE8;
+    camFree2AnglesFromView_Struct0 *unkE8;
     s32 unkEC;
     s32 unkF0;
     u8 padF4;
@@ -444,9 +444,9 @@ extern f32 D_801BBB08;
 #undef cam_battle_main_StructA
 #undef cam_battle_main_StructB
 #undef cam_battle_main_StructC
-#undef func_80114728
-#undef func_801152B8_Struct0
-#undef func_801152B8_Struct1
+#undef camBattleStepSwitchStub
+#undef camFree2AnglesFromView_Struct0
+#undef camFree2AnglesFromView_Struct1
 #define D_8016398C D_8016398C__cam_battle_main_5c4e1e9d
 #define D_801BBAF4 D_801BBAF4__cam_battle_main_5c4e1e9d
 #define D_801BBAF8 D_801BBAF8__cam_battle_main_5c4e1e9d
@@ -467,10 +467,10 @@ extern f32 D_801BBB08;
 #define cam_battle_main_StructB cam_battle_main_StructB__cam_battle_main_5c4e1e9d
 #define cam_battle_main_StructC cam_battle_main_StructC__cam_battle_main_5c4e1e9d
 #define cam_battle_init2 cam_battle_init2__cam_battle_main_5c4e1e9d
-#define func_80114728 func_80114728__cam_battle_main_5c4e1e9d
-#define func_80114758 func_80114758__cam_battle_main_5c4e1e9d
-#define func_801152B8_Struct0 func_801152B8_Struct0__cam_battle_main_5c4e1e9d
-#define func_801152B8_Struct1 func_801152B8_Struct1__cam_battle_main_5c4e1e9d
+#define camBattleStepSwitchStub camBattleStepSwitchStub__cam_battle_main_5c4e1e9d
+#define camBattleActionSwitchStub camBattleActionSwitchStub__cam_battle_main_5c4e1e9d
+#define camFree2AnglesFromView_Struct0 camFree2AnglesFromView_Struct0__cam_battle_main_5c4e1e9d
+#define camFree2AnglesFromView_Struct1 camFree2AnglesFromView_Struct1__cam_battle_main_5c4e1e9d
 #define ANGLE (*(s16 *)D_801BBAF0)
 #define DPRINT(args) ((void)(args))
 #define WRAP(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
@@ -500,8 +500,8 @@ extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32, f32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern u8 cam_battle_init2[];
-extern void func_80114728();
-extern void func_80114758();
+extern void camBattleStepSwitchStub();
+extern void camBattleActionSwitchStub();
 typedef struct {
     u8 pad0[0x30];
     f32 unk30;
@@ -510,11 +510,11 @@ typedef struct {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801152B8_Struct1;
+} camFree2AnglesFromView_Struct1;
 typedef struct {
     u8 pad0[0x2C];
-    func_801152B8_Struct1 *unk2C;
-} func_801152B8_Struct0;
+    camFree2AnglesFromView_Struct1 *unk2C;
+} camFree2AnglesFromView_Struct0;
 
 
 typedef struct {
@@ -538,7 +538,7 @@ typedef struct {
     u8 pad0[0xE0];
     cam_battle_main_StructB *unkE0;
     u8 padE4[4];
-    func_801152B8_Struct0 *unkE8;
+    camFree2AnglesFromView_Struct0 *unkE8;
     s32 unkEC;
     s32 unkF0;
     u8 padF4;
@@ -567,11 +567,11 @@ s32 arg1;
     s16 sp56;
     s16 sp54;
     f32 sp50;
-    func_801152B8_Struct1 *p;
+    camFree2AnglesFromView_Struct1 *p;
     f32 sp48;
     f32 sp44;
     f32 sp40;
-    func_801152B8_Struct0 *e;
+    camFree2AnglesFromView_Struct0 *e;
     s32 v0, dist, v1;
     s16 sp2E;
     s16 sp2C;
@@ -616,10 +616,10 @@ s32 arg1;
         D_80163984 = G.unkE8->unk2C->unk40;
         D_80163988 = G.unkE8->unk2C->unk44;
         if (D_801636F4 != 0) {
-            func_80114728();
+            camBattleStepSwitchStub();
         }
         if (D_801636F4 != 0) {
-            func_80114758();
+            camBattleActionSwitchStub();
         }
         if (G.unk1031 == 0 || G.unk1031 == 1 || G.unk1031 == 2 || G.unk1031 == 3) {
             sp56 = (s16)(sp54 - 0x200) & 0x1FFF;
@@ -656,10 +656,10 @@ s32 arg1;
                     p = G.unkE8->unk2C;
                     D_8016398C = (s16)(sp2A - func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30)) & 0x1FFF;
                 }
-                func_800058DC((void *)arg0, (void *)cam_battle_init2);
+                gobjSetMidProc((void *)arg0, (void *)cam_battle_init2);
             }
         } else {
-            func_800058DC((void *)arg0, (void *)cam_battle_init2);
+            gobjSetMidProc((void *)arg0, (void *)cam_battle_init2);
             return;
         }
         if (sp44 > 20.0) {
@@ -706,10 +706,10 @@ s32 arg1;
 #undef cam_battle_main_StructB
 #undef cam_battle_main_StructC
 #undef cam_battle_init2
-#undef func_80114728
-#undef func_80114758
-#undef func_801152B8_Struct0
-#undef func_801152B8_Struct1
+#undef camBattleStepSwitchStub
+#undef camBattleActionSwitchStub
+#undef camFree2AnglesFromView_Struct0
+#undef camFree2AnglesFromView_Struct1
 #define ANGLE (*(s16 *)D_801BBAF0)
 #define D_8016398C D_8016398C__cam_battle_main_75cbddc7
 #define D_801BBAF4 D_801BBAF4__cam_battle_main_75cbddc7
@@ -732,9 +732,9 @@ s32 arg1;
 #define cam_battle_main_StructA cam_battle_main_StructA__cam_battle_main_75cbddc7
 #define cam_battle_main_StructB cam_battle_main_StructB__cam_battle_main_75cbddc7
 #define cam_battle_main_StructC cam_battle_main_StructC__cam_battle_main_75cbddc7
-#define func_80114728 func_80114728__cam_battle_main_75cbddc7
-#define func_801152B8_Struct0 func_801152B8_Struct0__cam_battle_main_75cbddc7
-#define func_801152B8_Struct1 func_801152B8_Struct1__cam_battle_main_75cbddc7
+#define camBattleStepSwitchStub camBattleStepSwitchStub__cam_battle_main_75cbddc7
+#define camFree2AnglesFromView_Struct0 camFree2AnglesFromView_Struct0__cam_battle_main_75cbddc7
+#define camFree2AnglesFromView_Struct1 camFree2AnglesFromView_Struct1__cam_battle_main_75cbddc7
 #undef G
 #undef ANGLE
 #undef WRAP
@@ -758,9 +758,9 @@ s32 arg1;
 #undef cam_battle_main_StructA
 #undef cam_battle_main_StructB
 #undef cam_battle_main_StructC
-#undef func_80114728
-#undef func_801152B8_Struct0
-#undef func_801152B8_Struct1
+#undef camBattleStepSwitchStub
+#undef camFree2AnglesFromView_Struct0
+#undef camFree2AnglesFromView_Struct1
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ANGLE (*(s16 *)D_801BBAF0)
 #define D_8016398C D_8016398C__cam_battle_main
@@ -780,8 +780,8 @@ s32 arg1;
 #define func_801084C4 func_801084C4__cam_battle_main
 #define cam_battle_init1_Struct cam_battle_init1_Struct__cam_battle_main
 #define cam_battle_init1_StructO cam_battle_init1_StructO__cam_battle_main
-#define func_801152B8_Struct0 func_801152B8_Struct0__cam_battle_main
-#define func_801152B8_Struct1 func_801152B8_Struct1__cam_battle_main
+#define camFree2AnglesFromView_Struct0 camFree2AnglesFromView_Struct0__cam_battle_main
+#define camFree2AnglesFromView_Struct1 camFree2AnglesFromView_Struct1__cam_battle_main
 #undef G
 #undef ANGLE
 #undef WRAP
@@ -801,8 +801,8 @@ s32 arg1;
 #undef func_801084C4
 #undef cam_battle_init1_Struct
 #undef cam_battle_init1_StructO
-#undef func_801152B8_Struct0
-#undef func_801152B8_Struct1
+#undef camFree2AnglesFromView_Struct0
+#undef camFree2AnglesFromView_Struct1
 
 #define D_8002FC20 D_8002FC20__cam_battle_init2
 #define D_8016398C D_8016398C__cam_battle_init2
@@ -831,10 +831,10 @@ s32 arg1;
 #define cam_battle_init1_Struct cam_battle_init1_Struct__cam_battle_init2
 #define cam_battle_init1_StructO cam_battle_init1_StructO__cam_battle_init2
 #define cam_battle_main cam_battle_main__cam_battle_init2
-#define func_80114728 func_80114728__cam_battle_init2
-#define func_80114758 func_80114758__cam_battle_init2
-#define func_80119F9C func_80119F9C__cam_battle_init2
-#define func_8011A724 func_8011A724__cam_battle_init2
+#define camBattleStepSwitchStub camBattleStepSwitchStub__cam_battle_init2
+#define camBattleActionSwitchStub camBattleActionSwitchStub__cam_battle_init2
+#define camGetViewAngles camGetViewAngles__cam_battle_init2
+#define camSetSlotInstant camSetSlotInstant__cam_battle_init2
 #define func_8022560C func_8022560C__cam_battle_init2
 #define func_80233430 func_80233430__cam_battle_init2
 #define ABS(x) (((x) < 0) ? -(x) : (x))
@@ -867,10 +867,10 @@ extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32, f32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern u8 cam_battle_main[];
-extern void func_80114728();
-extern void func_80114758();
-extern void func_80119F9C(s16 *, s16 *);
-extern void func_8011A724(s32);
+extern void camBattleStepSwitchStub();
+extern void camBattleActionSwitchStub();
+extern void camGetViewAngles(s16 *, s16 *);
+extern void camSetSlotInstant(s32);
 
 
 typedef struct cam_battle_init2_StructPos {
@@ -968,10 +968,10 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
     GW.unkE8->unk2C->unk28 = GW.unk2A0;
     if (GW.unk2AD != 0) {
         if (GW.unk2B5 == 1) {
-            func_8011A724(1);
-            func_8011A7FC();
+            camSetSlotInstant(1);
+            camChangeFinishInstant();
         } else if (GW.unk2B5 == 2) {
-            func_800058DC((void *)arg0, cam_battle_main);
+            gobjSetMidProc((void *)arg0, cam_battle_main);
             return;
         } else {
             GW.unk2AD = 0;
@@ -1031,10 +1031,10 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         p = GW.unkE0->unk2C;
         DPRINT((D_8002FC20(SQ(p->unk4 - D_801639F4) + SQ(p->unkC - D_801639FC))));
         if (D_801636F4 != 0) {
-            func_80114728();
+            camBattleStepSwitchStub();
         }
         if (D_801636F4 != 0) {
-            func_80114758();
+            camBattleActionSwitchStub();
         }
         if (D_801636F4 != 0) {
             DPRINT((GW.unk230 ? 1 : 2, GW.unk230, SGN(sp78 & 0x1FFF), ABS(sp78 & 0x1FFF), GW.unk231, sp60));
@@ -1191,7 +1191,7 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
         D_801BBB24 = p->unk30;
         D_801BBB28 = p->unk34;
         D_801BBB2C = p->unk38;
-        func_80119F9C(D_801BBB30, &D_801BBAF2);
+        camGetViewAngles(D_801BBB30, &D_801BBAF2);
         p = (cam_battle_init2_StructPos *)GW.unkE0->unk2C;
         D_801639F4 = p->unk4;
         D_801639F8 = p->unk8;
@@ -1232,20 +1232,20 @@ void cam_battle_init2(s32 arg0, s32 arg1) {
 #undef cam_battle_init1_Struct
 #undef cam_battle_init1_StructO
 #undef cam_battle_main
-#undef func_80114728
-#undef func_80114758
-#undef func_80119F9C
-#undef func_8011A724
+#undef camBattleStepSwitchStub
+#undef camBattleActionSwitchStub
+#undef camGetViewAngles
+#undef camSetSlotInstant
 #undef func_8022560C
 #undef func_80233430
 
-#define D_801BCC21 D_801BCC21__func_80114728
+#define D_801BCC21 D_801BCC21__camBattleStepSwitchStub
 
 
 extern u8 D_801BCC21;
 extern u8 jtbl_80188048[];
 
-void func_80114728(void)
+void camBattleStepSwitchStub(void)
 {
     switch (D_801BCC21) {
     case 0:
@@ -1269,19 +1269,19 @@ void func_80114728(void)
 }
 #undef D_801BCC21
 
-#define D_801BBCCC D_801BBCCC__func_80114758
-#define func_8022560C func_8022560C__func_80114758
+#define D_801BBCCC D_801BBCCC__camBattleActionSwitchStub
+#define func_8022560C func_8022560C__camBattleActionSwitchStub
 
 
-typedef struct func_80114758_Struct {
+typedef struct camBattleActionSwitchStub_Struct {
     u8 pad[0x5C];
     s32 unk5C;
-} func_80114758_Struct;
+} camBattleActionSwitchStub_Struct;
 
-extern func_80114758_Struct *D_801BBCCC;
+extern camBattleActionSwitchStub_Struct *D_801BBCCC;
 extern u16 func_8022560C(s32);
 
-void func_80114758(void)
+void camBattleActionSwitchStub(void)
 {
     s32 value;
 
@@ -1315,5 +1315,5 @@ void func_80114758(void)
 /* hh-layout-unit file008/80113140 */
 /* hh-placed-function cam_battle_main */
 /* hh-placed-function cam_battle_init2 */
-/* hh-placed-function func_80114728 */
-/* hh-placed-function func_80114758 */
+/* hh-placed-function camBattleStepSwitchStub */
+/* hh-placed-function camBattleActionSwitchStub */

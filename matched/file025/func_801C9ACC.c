@@ -11,6 +11,6 @@ void func_801C9ACC(u8 *arg0, func_801C8B98_Struct **arg1) {
     *(f32 *)(arg0 + 0x90) += *(f32 *)(arg0 + 0x94);
     *(u16 *)(arg0 + 0xB0) += 1;
     if (*(u16 *)(arg0 + 0xB0) >= *(u16 *)(arg0 + 0xB2)) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

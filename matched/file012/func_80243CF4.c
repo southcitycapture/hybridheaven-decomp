@@ -13,7 +13,7 @@ struct func_80243CF4_Struct {
     u8 unk42;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 void func_80243CF4(struct func_80243CF4_Struct *arg0, s32 arg1)
 {
     struct func_80243CF4_B *b = arg0->unk2C;
@@ -25,7 +25,7 @@ void func_80243CF4(struct func_80243CF4_Struct *arg0, s32 arg1)
     if (*p > 0x14) {
         *p = 0;
         if (w == v) {
-            func_800058DC((s32)arg0, (void *)func_80243DDC);
+            gobjSetMidProc((s32)arg0, (void *)func_80243DDC);
         } else if (w > v) {
             *p = 10;
             c->unkC = 0x400;

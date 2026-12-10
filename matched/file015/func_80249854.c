@@ -25,7 +25,7 @@ typedef struct func_80249854_Arg0 {
     s16 unk9C;
 } func_80249854_Arg0;
 
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_8024990C();
 
 extern struct func_8024AA38_Struct D_80253064;
@@ -37,5 +37,5 @@ void func_80249854(void *arg0, func_80249854_Inner **arg1) {
     (*arg1)->unk2C->unk12 = 0x800;
     func_8013A1B4((s32)arg1, D_80253064, 0xFFFFFF);
     ((func_80249854_Arg0 *)arg0)->unk9C = 0;
-    func_800058DC(arg0, (void *)func_8024990C);
+    gobjSetMidProc(arg0, (void *)func_8024990C);
 }

@@ -4,7 +4,7 @@ extern s32 func_800113D0(s32 *, u16 *);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_80010550(s32, s32);
 extern u16 func_80011590();
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
@@ -100,7 +100,7 @@ void func_80362A54(func_80362A54_Actor *arg0, void **arg1) {
             func_80224E00(arg0, sp22);
             func_8013A28C((s32) arg1, sp24);
             func_80010550((s32) arg1, (s32) sp34);
-            func_800058DC(arg0, (void *) func_80362DF4);
+            gobjSetMidProc(arg0, (void *) func_80362DF4);
         }
     } else {
         var_v1 = (func_80362A54_Entry *) sp34;

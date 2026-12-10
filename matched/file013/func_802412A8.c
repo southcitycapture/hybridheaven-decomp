@@ -15,6 +15,6 @@ void func_802412A8(struct func_802412A8_Struct *arg0, s32 arg1) {
     if (temp_v0 == 0) {
         arg0->unk90 = 0x3F;
         func_80020744(0x1C4);
-        func_800058DC(arg0, func_802412FC);
+        gobjSetMidProc(arg0, func_802412FC);
     }
 }

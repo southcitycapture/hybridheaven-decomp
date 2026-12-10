@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_800058DC(s32, void (*)(void));
-extern void func_80005E44(s32, void *);
+extern void gobjSetMidProc(s32, void (*)(void));
+extern void dobjCreate(s32, void *);
 typedef struct func_8001E4C0_StructState {
     u8 pad[0x154];
     u16 unk154;
@@ -44,7 +44,7 @@ typedef struct func_8001E4C0_StructDraw {
     void *data;
 } func_8001E4C0_StructDraw;
 extern func_8001E4C0_StructDraw D_800448F4;
-extern s32 func_80116E80();
+extern s32 camera_create();
 
 struct func_8001E87C_Struct;
 extern struct func_8001EA48_Struct D_801BBBF0;
@@ -104,8 +104,8 @@ void func_8001E4C0(s32 arg0, s32 arg1) {
     else D_800448F4.flags = 4;
     if (mode) var_v0 = 128;
     else var_v0 = 4;
-    func_80116E80(var_v0 & 0xFFFF, &D_800448F4, &D_801BBBF0);
-    func_80005E44(arg0, &D_800448F4);
+    camera_create(var_v0 & 0xFFFF, &D_800448F4, &D_801BBBF0);
+    dobjCreate(arg0, &D_800448F4);
     state = S4C0.unk15D;
     if (S4C0.unk15D == 2) S4C0.unk158 = S4C0.unk154;
     else S4C0.unk158 = 0;
@@ -114,12 +114,12 @@ void func_8001E4C0(s32 arg0, s32 arg1) {
     ((func_8001E4C0_Bits *)&S4C0.unk15D)->flag = 1;
     S4C0.unk164 = 1;
     if ((S4C0.unk15D & 0xF) == 0) {
-        func_800058DC(arg0, (void (*)(void))func_8001E768);
+        gobjSetMidProc(arg0, (void (*)(void))func_8001E768);
         return;
     }
     if ((S4C0.unk15D & 0xF) == 2) {
-        func_800058DC(arg0, (void (*)(void))func_8001E87C);
+        gobjSetMidProc(arg0, (void (*)(void))func_8001E87C);
         return;
     }
-    func_800058DC(arg0, (void (*)(void))func_8001E66C);
+    gobjSetMidProc(arg0, (void (*)(void))func_8001E66C);
 }

@@ -3,10 +3,10 @@ typedef struct func_801F40BC_StructB func_801F40BC_StructB;
 extern void (*D_80216D10[])(void *, s32);
 extern s32 D_8012A94C(void *, s32);
 extern s16 D_8021B0C0;
-void func_800058DC(void *, s32);                    /* extern */
+void gobjSetMidProc(void *, s32);                    /* extern */
 f32 func_8001EAD0(s16);
-extern s32 func_8012C6B4(s32);
-extern void func_80147370(void *, s32, s32, s32, s32);
+extern s32 randInt(s32);
+extern void gobjSetDobjsRGBA(void *, s32, s32, s32, s32);
 struct func_801F5BAC_Node { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
 struct func_801F5BAC_Mid {
     u8 pad0[0x22];
@@ -38,12 +38,12 @@ void func_801F59B8(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     f64 temp_ft4;
 
     sp3C = arg0->unkC->unkA8;
-    sp39 = func_8012C6B4(0xA0);
-    sp38 = func_8012C6B4(0xA0);
-    sp37 = func_8012C6B4(0xA0);
+    sp39 = randInt(0xA0);
+    sp38 = randInt(0xA0);
+    sp37 = randInt(0xA0);
     temp_ft4 = (f64)(func_8001EAD0(D_8021B0C0) + 1.0f) * 0.5;
     arg0->unkC->unk24->unk22 = 1;
-    func_80147370(arg0->unkC, sp39, sp38, sp37, (u32)(temp_ft4 * (255.0)));
+    gobjSetDobjsRGBA(arg0->unkC, sp39, sp38, sp37, (u32)(temp_ft4 * (255.0)));
     B_8021B0C0 = D_8021B0C0 + 0x44;
     D_8012A94C(arg0->unkC, 0x100);
     fv0 = arg0->unkC->unk24->unk2C->unkC;
@@ -58,6 +58,6 @@ void func_801F59B8(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     }
     if (arg0->unk3C == 0) {
         arg0->unk3C = 0x14;
-        func_800058DC(arg0, (s32)func_801F5BAC);
+        gobjSetMidProc(arg0, (s32)func_801F5BAC);
     }
 }

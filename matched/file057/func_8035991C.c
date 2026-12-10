@@ -3,7 +3,7 @@ void func_80359674(func_80359674_StructOuter *arg0, s32 arg1);
 void func_80359F08(void *arg0, s32 arg1);
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern u8 D_8008DA88[];
 extern void func_80011198(void *, void *);
 extern u8 D_801BBBF0[];
@@ -99,15 +99,15 @@ void func_8035991C(void *arg0, s32 arg1)
   {
     sp24 = (func_8035991C_Sp24 *) D_801BC3D8;
   }
-  func_80006214(sp2C);
+  gobjCollectDobjs(sp2C);
   func_801CBE04(sp2C, D_8008DA88);
-  func_80006214(arg0);
+  gobjCollectDobjs(arg0);
   hdr = (func_8035991C_Hdr *) D_8038CC10;
   if (hdr->unk4C != 0)
   {
     if (hdr->unk30 != 0x13)
     {
-      func_800058DC(arg0, (void *) func_80359F08);
+      gobjSetMidProc(arg0, (void *) func_80359F08);
       return;
     }
     out = D_801E4070;
@@ -116,7 +116,7 @@ void func_8035991C(void *arg0, s32 arg1)
     out->unkC = temp_s0->unk20;
     out->unk6 = temp_s0->unk1C;
     out->unk8 = 0;
-    func_80006214(sp2C);
+    gobjCollectDobjs(sp2C);
     func_80359674((func_80359674_StructOuter *) sp2C, (s32) D_8008DA88);
     func_80011198(D_8008DA88, temp_s0);
     if (temp_s0->unk22 & 1)
@@ -156,7 +156,7 @@ void func_8035991C(void *arg0, s32 arg1)
     {
       temp_s0->unk9C = new_var;
     }
-    func_80006214(arg0);
-    func_800058DC(arg0, (void *) func_80359B54);
+    gobjCollectDobjs(arg0);
+    gobjSetMidProc(arg0, (void *) func_80359B54);
   }
 }

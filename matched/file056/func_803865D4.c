@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_80005700();
+extern void gobjDestroy();
 
 
 extern f64 D_80389D00;
@@ -70,6 +70,6 @@ void func_803865D4(struct func_803865D4_StructArg *arg0, struct func_803865D4_St
   }
   if ((arg0->unk30 & 0x20) || ((*arg1)->unk30->unk4B == 0))
   {
-    func_80005700();
+    gobjDestroy();
   }
 }

@@ -76,7 +76,7 @@ typedef struct func_80367518_StructGlobal {
     f32 unk103C;
     f32 unk1040;
 } func_80367518_StructGlobal;
-extern void *func_80005670(void *, void *);
+extern void *gobjCreateChild(void *, void *);
 extern u8 D_803868E8[];
 #define GL ((func_80367518_StructGlobal *)&D_801BBBF0)
 extern f64 D_8038AA08;
@@ -89,7 +89,7 @@ void func_80367518(func_80367518_StructArg *arg0, func_80367518_StructArg *arg1)
     f64 temp_fv0;
 
     sp34 = arg0->unk5C;
-    sp30 = func_80005670(arg0, D_803868E8);
+    sp30 = gobjCreateChild(arg0, D_803868E8);
     if (sp30 != NULL) {
         func_8013A334(v, (s32)arg1, sp34, 0x13);
         sp30->unk2C = v[0];

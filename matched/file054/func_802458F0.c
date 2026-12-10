@@ -35,7 +35,7 @@ void func_802458F0(func_80244874_Obj *arg0, s32 arg1) {
         arg0->unk98 = 7395.0f;
         arg0->unk9C = 0.0f;
         arg0->unk3C = 0;
-        func_80020718(0x19E);
-        func_800058DC(arg0, func_80245AF4);
+        sndPlay(0x19E);
+        gobjSetMidProc(arg0, func_80245AF4);
     }
 }

@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 
 typedef struct func_801C3940_Struct {
     u8 pad[0x90];
@@ -29,5 +29,5 @@ void func_801C3940(func_801C3940_Struct *arg0, s32 arg1) {
     arg0->unk97 = D_801DF797;
     arg0->unk98 = *(u16 *) &D_801DF798;
     arg0->unk9C = D_801DF79A;
-    func_800058DC(arg0, func_801C39E0);
+    gobjSetMidProc(arg0, func_801C39E0);
 }

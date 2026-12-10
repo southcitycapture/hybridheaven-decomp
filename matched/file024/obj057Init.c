@@ -14,10 +14,10 @@ typedef struct func_801C3C14_Struct {
 extern func_801C3C14_Struct D_801BBBF0;
 extern s32 D_801CC8A8;
 extern u8 D_801CC8CC;
-extern void func_80002364(s32, s32, s32, s32);
-extern s32 func_80005670(s32, void *);
-extern void func_800058DC(s32, void *);
-extern s32 func_80116E80(u16);
+extern void joySetRepeat(s32, s32, s32, s32);
+extern s32 gobjCreateChild(s32, void *);
+extern void gobjSetMidProc(s32, void *);
+extern s32 camera_create(u16);
 s32 func_801C125C(s8 arg0);
 typedef struct func_801C1308_Struct {
     u8 pad[0x17];
@@ -62,10 +62,10 @@ void obj057Init(void *arg0, s32 arg1) {
     sp5C = v / temp;
     D_801C11BC(0x64);
     if (D_801CC8CC == 2) {
-        func_80116E80(0x100);
-        D_801CC8A8 = func_80005670((s32)arg0, D_801CC9BC);
-        D_801CC8AC = func_80005670((s32)arg0, D_801CC9E4);
-        D_801CC8B0 = func_80005670((s32)arg0, D_801CCA0C);
+        camera_create(0x100);
+        D_801CC8A8 = gobjCreateChild((s32)arg0, D_801CC9BC);
+        D_801CC8AC = gobjCreateChild((s32)arg0, D_801CC9E4);
+        D_801CC8B0 = gobjCreateChild((s32)arg0, D_801CCA0C);
         t = 10.0f;
         z = 0.0f;
         v = (t < 0.0f) ? -t : t;
@@ -79,8 +79,8 @@ void obj057Init(void *arg0, s32 arg1) {
         flags->unk1A = 0;
         flags->unk1B = 1;
         flags->unk1C = 1;
-        func_80002364(0x0C000C0C, 0xA, 2, 0);
+        joySetRepeat(0x0C000C0C, 0xA, 2, 0);
         func_800208C4(0x87);
-        func_800058DC((s32)arg0, obj057Main);
+        gobjSetMidProc((s32)arg0, obj057Main);
     }
 }

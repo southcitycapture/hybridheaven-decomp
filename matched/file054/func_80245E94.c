@@ -18,7 +18,7 @@ void func_80245E94(u8 *arg0, u8 *arg1) {
     t = (*(u16 *)(arg0 + 0x3C))++;
     if (t >= 0x1E) {
         if (t == 0x1E) {
-            func_80020718(0x67);
+            sndPlay(0x67);
         }
         P(arg1, 4)[1] = P(arg1, 4)[1] + 0.7666666666666667;
         P(arg1, 8)[1] = P(arg1, 8)[1] + (-0.7666666666666667);
@@ -35,7 +35,7 @@ void func_80245E94(u8 *arg0, u8 *arg1) {
     }
     if (t >= 0x5A) {
         func_80246730();
-        func_80020718(0xA);
-        func_800058DC(arg0, (void (*)(void))func_802460D0);
+        sndPlay(0xA);
+        gobjSetMidProc(arg0, (void (*)(void))func_802460D0);
     }
 }

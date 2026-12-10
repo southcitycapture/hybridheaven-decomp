@@ -2,10 +2,10 @@
 
 extern u8 D_80175C58[];
 extern u8 D_801BBBF0[];
-extern void func_80005700();
+extern void gobjDestroy();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern s32 func_80133A24(s32);
 
 
@@ -58,7 +58,7 @@ void func_803841EC(struct func_803841EC_StructA *arg0, struct func_803841EC_Stru
     (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
     if (!(arg0->unkA6++ & 0xF)) {
-        random = func_8012C6B4(0x2000);
+        random = randInt(0x2000);
         angle = random;
         sine = func_8001EAD0((s16)angle);
         cosine = func_8001EB64((s16)angle);
@@ -93,7 +93,7 @@ void func_803841EC(struct func_803841EC_StructA *arg0, struct func_803841EC_Stru
         if (func_80133A24(0x131) != 0) {
             (*arg1)->unk30->unk4B -= 2;
             if ((*arg1)->unk30->unk4B < 2) {
-                func_80005700(arg0);
+                gobjDestroy(arg0);
             }
         }
         break;

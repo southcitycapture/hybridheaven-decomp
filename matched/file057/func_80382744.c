@@ -20,6 +20,6 @@ void func_80382744(func_803825CC_Struct *arg0, s32 arg1) {
         D_801BC33A = r;
         func_8001B204(5, 0x74, 0x8B, D_8038CA74, 4, r);
         arg0->unkB0 = 0x14;
-        func_800058DC(arg0, func_803828F0);
+        gobjSetMidProc(arg0, func_803828F0);
     }
 }

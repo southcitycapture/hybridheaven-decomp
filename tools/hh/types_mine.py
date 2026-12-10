@@ -116,8 +116,9 @@ def scope_of(seg, name):
 def function_index():
     """(seg, func) -> asm path, for every canonical function (generated _mrg_/_ro_ blocks excluded)."""
     out = {}
-    for p in glob.glob(os.path.join(HH, "asm/nonmatchings/*/*/func_*.s")):
+    for p in glob.glob(os.path.join(HH, "asm/nonmatchings/*/*/*.s")):   # func_ and named (symbol_names.tsv) ones
         parts = p.split("/")
+        if parts[-1].startswith("_"): continue                           # _mrg_/_ro_ blocks
         out[(parts[-3], parts[-1][:-2])] = p
     return out
 

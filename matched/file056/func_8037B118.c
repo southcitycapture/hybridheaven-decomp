@@ -35,12 +35,12 @@ void func_8037B118(func_8037B118_StructA *arg0, s32 arg1) {
                 ((func_8037B118_StructV2 *)v)->h4 = 0;
                 ((func_8037B118_StructV2 *)v)->h6 = 0;
                 func_8013A28C(arg1, *v);
-                func_800058DC(arg0, func_8037AA80);
+                gobjSetMidProc(arg0, func_8037AA80);
                 return;
             }
             D_8038A93C = 0;
             func_80020744(0xA);
-            func_800058DC(arg0, func_8037B86C);
+            gobjSetMidProc(arg0, func_8037B86C);
         }
     }
 }

@@ -15,7 +15,7 @@ typedef struct func_80248190_StructA {
     func_80248190_StructB *p;
 } func_80248190_StructA;
 
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -38,6 +38,6 @@ void func_80248190(s32 arg0, s32 arg1) {
         func_801FBB20();
         func_800208C4(0x26);
         func_800208C4(0x33);
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

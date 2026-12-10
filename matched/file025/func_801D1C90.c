@@ -33,7 +33,7 @@ typedef struct func_801D2360_StructObject {
     func_801D2360_StructData *unk2C;
     s32 unk30;
 } func_801D2360_StructObject;
-extern func_801D2360_StructObject *func_80005FAC(void *, s32, void *);
+extern func_801D2360_StructObject *dobjCreateChild(void *, s32, void *);
 
 typedef struct func_801D1C90_StructData {
     u16 unk0;
@@ -74,7 +74,7 @@ void func_801D1C90(func_801D1C90_StructObject *arg0, func_801D1C90_StructObject 
 
     if (arg0->unk24 != 0) {
         if (D_801DB1B8 != 0) {
-            D_801DB1B4 = (u8 *)func_80005FAC(arg0, arg1->unk30, D_801DB1A0);
+            D_801DB1B4 = (u8 *)dobjCreateChild(arg0, arg1->unk30, D_801DB1A0);
             *(s32 *)((u8 *)OBJ->unk2C + 0x28) = (s32)(*(func_801D1C90_StructSource **)(D_80171CF0 + 0x10E0))->unk4[1];
             OBJ->unk2C->unk0 = *(*(func_801D1C90_StructSource **)(D_80171CF0 + 0x10E0))->unk0;
             OBJ->unk2C->unk2C = (*(func_801D1C90_StructSource **)(D_80171CF0 + 0x10E0))->unk0[1];
@@ -92,8 +92,8 @@ void func_801D1C90(func_801D1C90_StructObject *arg0, func_801D1C90_StructObject 
             D_801DB1B4 = 0;
             D_801DB1BC = 0;
         }
-        func_800058DC(arg0, (void (*)(void))func_801D1E08);
+        gobjSetMidProc(arg0, (void (*)(void))func_801D1E08);
         return;
     }
-    func_800058DC(arg0, (void (*)(void))func_801D1C90);
+    gobjSetMidProc(arg0, (void (*)(void))func_801D1C90);
 }

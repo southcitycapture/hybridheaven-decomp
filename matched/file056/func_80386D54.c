@@ -17,16 +17,16 @@ struct func_80386D54_StructOuter {
     struct func_80386D54_StructInner *unk30;
 };
 
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void func_80380F94(f32, f32, s32, f32, f32, f32, s32);
 
 void func_80386D54(struct func_80386D54_StructArg0 *arg0, struct func_80386D54_StructOuter **arg1)
 {
   s32 sp34;
   u8 temp_a0;
-  extern void func_80005700();
+  extern void gobjDestroy();
   sp34 = arg0->unk3C++;
-  func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) func_8012C6B4(0x2000), 0.0f, 0.0f, 0x18);
+  func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) randInt(0x2000), 0.0f, 0.0f, 0x18);
   temp_a0 = (*arg1)->unk30->unk4B;
   ;
   if (((s32) temp_a0) < 0xF0)
@@ -35,6 +35,6 @@ void func_80386D54(struct func_80386D54_StructArg0 *arg0, struct func_80386D54_S
   }
   if (sp34 >= 0x3C)
   {
-    func_80005700(arg0);
+    gobjDestroy(arg0);
   }
 }

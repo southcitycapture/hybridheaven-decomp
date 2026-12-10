@@ -63,6 +63,6 @@ void func_8024FC74(func_8024FC74_Arg *arg0, s32 arg1) {
             (-142.0) - func_8001EB64(sp66) * 70.0f, 0.0f, 125.0f, 14.0f, -142.0f, 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
         D_8025DE00 = func_8015105C(0xFC);
-        func_800058DC(arg0, func_8024FEC4);
+        gobjSetMidProc(arg0, func_8024FEC4);
     }
 }

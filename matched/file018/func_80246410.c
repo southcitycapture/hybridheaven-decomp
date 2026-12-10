@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 typedef struct func_80244AB0_Node {
     u8 pad0[0x4];
     f32 unk4;
@@ -18,7 +18,7 @@ typedef struct func_80244AB0_Struct {
 } func_80244AB0_Struct;
 s32 func_80244AB0(func_80244AB0_Struct *arg0);
 
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void func_80246488();
 
 struct func_80246410_Struct {
@@ -44,8 +44,8 @@ void func_80246410(struct func_80246410_Struct *arg0, s32 arg1)
   {
     arg0->unk2C |= 0x80;
     *(s16 *)(inner + 0x78) = 1;
-    arg0->unk94 = func_8012C6B4(0x40) + 0x40;
+    arg0->unk94 = randInt(0x40) + 0x40;
     arg0->unk9C = arg0->unk30;
-    func_800058DC(arg0, (void *) func_80246488);
+    gobjSetMidProc(arg0, (void *) func_80246488);
   }
 }

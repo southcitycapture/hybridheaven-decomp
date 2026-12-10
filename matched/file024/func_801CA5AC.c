@@ -7,7 +7,7 @@ typedef struct func_801CA5AC_Struct {
 } func_801CA5AC_Struct;
 
 extern func_801CA5AC_Struct D_80183CE0[];
-extern s32 D_80184140[];
+extern s32 gTechNames[];
 
 s32 func_801CA5AC(void) {
     u8 best;
@@ -23,5 +23,5 @@ s32 func_801CA5AC(void) {
             best = value;
         }
     }
-    return D_80184140[selected];
+    return gTechNames[selected];
 }

@@ -41,6 +41,6 @@ void func_801CFF50(func_801CFF50_Struct *arg0, func_801CFF50_StructOuter **arg1)
         temp_v0->unk1C = temp_fv0;
         temp_v0->unk18 = temp_fv0;
         func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
-        func_800058DC(arg0, (s32) &func_801CFFF4);
+        gobjSetMidProc(arg0, (s32) &func_801CFFF4);
     }
 }

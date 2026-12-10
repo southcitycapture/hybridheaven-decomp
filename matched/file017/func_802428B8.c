@@ -24,8 +24,8 @@ void func_802428B8(struct func_802428B8_StructD *arg0, struct func_802428B8_Stru
         arg1->unk0->unk30->unk8 = (-2382.0f);
         ((struct func_802428B8_StructE *)D_801BBCD0)->unk2C->unk8 = arg1->unk0->unk30->unk8;
         arg0->unk3C = 0;
-        func_80020718(0x6C6);
-        func_800058DC(arg0, func_80242A5C);
+        sndPlay(0x6C6);
+        gobjSetMidProc(arg0, func_80242A5C);
     } else {
         func_801C419C(arg0, 0, 0, 0xB, 55.0f);
     }

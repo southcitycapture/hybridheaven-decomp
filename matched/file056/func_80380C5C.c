@@ -1,12 +1,12 @@
 #include "common.h"
 extern u8 D_8038A950[];
 extern void func_80020744(s32);
-extern void func_801471DC(s32 a0);
-extern void func_80147DCC(s32 a0);
-extern void func_80148E44(void *a0);
-extern void func_80148FC4(void *, s32, u8, u8);
-extern void func_801498CC();
-extern void func_8014AB48();
+extern void dobjListDestroy(s32 a0);
+extern void msgClearLinesFrom(s32 a0);
+extern void itemMenuClear(void *a0);
+extern void itemMenuSetProcDelayed(void *, s32, u8, u8);
+extern void pauseMenuBuild();
+extern void pauseMenuClose();
 void func_8037EDF4(void *arg0);
 void func_8037EF2C(void *arg);
 struct func_8037F0C8_Struct {
@@ -62,11 +62,11 @@ void func_80380C5C(func_80380C5C_Obj *arg0, s32 arg1) {
     func_8037F0C8((void *)arg0);
     func_8037F370((u8 *)arg0);
     if (sp24->unk4 & 0x4000) {
-        func_80147DCC(2);
-        func_801471DC(D_8038A99C);
-        func_80148FC4(arg0, func_801498CC, 5, 0);
+        msgClearLinesFrom(2);
+        dobjListDestroy(D_8038A99C);
+        itemMenuSetProcDelayed(arg0, pauseMenuBuild, 5, 0);
     } else if (sp24->unk4 & 0x1000) {
-        func_80148E44(arg0);
-        func_80148FC4(arg0, func_8014AB48, 5, 1);
+        itemMenuClear(arg0);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 5, 1);
     }
 }

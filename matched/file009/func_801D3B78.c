@@ -29,13 +29,13 @@ typedef struct func_801D3B78_StructB {
 void func_801D3B78(func_801D3B78_StructA *arg0, func_801D3B78_StructB *arg1) {
     f32 t;
 
-    arg1->unk8 = (f32) (((f64) func_8012C6B4(0xC8) / 10.0) + (f64) arg0->unk70);
-    arg1->unk4 = (f32) ((((f64) func_8012C6B4(0x64) - 50.5) / 10.0) + (f64) arg0->unk6C);
-    arg1->unkC = (f32) ((((f64) func_8012C6B4(0x64) - 50.5) / 10.0) + (f64) arg0->unk74);
-    arg1->unk10 = func_8012C6B4(0x2000);
-    arg1->unk12 = func_8012C6B4(0x2000);
-    arg1->unk14 = func_8012C6B4(0x2000);
-    t = (f32) ((f64) ((f32) (func_8012C6B4(0x32) + 0x32) * arg0->unk60) / 100.0);
+    arg1->unk8 = (f32) (((f64) randInt(0xC8) / 10.0) + (f64) arg0->unk70);
+    arg1->unk4 = (f32) ((((f64) randInt(0x64) - 50.5) / 10.0) + (f64) arg0->unk6C);
+    arg1->unkC = (f32) ((((f64) randInt(0x64) - 50.5) / 10.0) + (f64) arg0->unk74);
+    arg1->unk10 = randInt(0x2000);
+    arg1->unk12 = randInt(0x2000);
+    arg1->unk14 = randInt(0x2000);
+    t = (f32) ((f64) ((f32) (randInt(0x32) + 0x32) * arg0->unk60) / 100.0);
     arg1->unk20 = t;
     arg1->unk1C = t;
     arg1->unk18 = t;

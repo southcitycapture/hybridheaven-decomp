@@ -13,7 +13,7 @@ typedef struct func_80379244_StructG {
 } func_80379244_StructG;
 extern func_80379244_StructG *D_801BBCD0;
 extern u8 D_801BBE22[];
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern s32 func_8014B4A0(u16, void *);
 extern u8 func_801E5010[];
 typedef struct func_803784CC_Struct {
@@ -33,7 +33,7 @@ typedef struct func_80379244_StructA {
     u8 pad0[0x5C];
     s32 unk5C;
 } func_80379244_StructA;
-extern u16 func_8014BC78(f32, f32, f32, f32);
+extern u16 itemObjFindNear(f32, f32, f32, f32);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_801ED72C(void *, s32, void *, u16);
 
@@ -54,7 +54,7 @@ void func_80379244(func_80379244_StructA *arg0, s32 arg1) {
 
     sp40 = arg0->unk5C;
     p = D_801BBCD0->unk2C;
-    v = func_8014BC78(p->unk4, p->unk8, p->unkC, 5.0f);
+    v = itemObjFindNear(p->unk4, p->unk8, p->unkC, 5.0f);
     h = v;
     if (v != 0) {
         *(u16 *)(D_801BBE22 + 0x12) = h;
@@ -71,17 +71,17 @@ void func_80379244(func_80379244_StructA *arg0, s32 arg1) {
             d = ABS(WRAP(a));
             if (d < 0x401) {
                 p->unk12 = t1;
-                func_800058DC((s32)arg0, func_803784CC);
+                gobjSetMidProc((s32)arg0, func_803784CC);
                 return;
             }
             func_801ED72C(arg0, arg1, sp40, 0);
-            func_800058DC((s32)arg0, func_801E5010);
+            gobjSetMidProc((s32)arg0, func_801E5010);
             return;
         }
         func_801ED72C(arg0, arg1, sp40, 0);
-        func_800058DC((s32)arg0, func_801E5010);
+        gobjSetMidProc((s32)arg0, func_801E5010);
         return;
     }
     func_801ED72C(arg0, arg1, sp40, 0);
-    func_800058DC((s32)arg0, func_801E5010);
+    gobjSetMidProc((s32)arg0, func_801E5010);
 }

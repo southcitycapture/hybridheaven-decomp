@@ -69,6 +69,6 @@ done:
         func_80151430(D_80248800, 0xF49);
         func_8015115C(D_80248800, D_80246888);
         (*pp)->unk3C = 0;
-        func_800058DC(*pp, func_802445C8);
+        gobjSetMidProc(*pp, func_802445C8);
     }
 }

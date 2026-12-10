@@ -14,6 +14,6 @@ void func_8037B9A4(void *arg0, u8 arg1, s16 arg2, s16 arg3, s32 arg4)
     data.unk1C = ((s32 *)D_80172574->unk4)[(u16)(arg1 + 7)];
     data.unk2E = 0;
     data.unk2C = 0;
-    D_80181A84.unkC = &data.unk0;
-    func_80146088(arg0, &D_80181A84, arg4);
+    gSpriteDobjDesc.unkC = &data.unk0;
+    func_80146088(arg0, &gSpriteDobjDesc, arg4);
 }

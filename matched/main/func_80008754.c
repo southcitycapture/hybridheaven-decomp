@@ -20,14 +20,14 @@ typedef struct func_80008F30_StructGfx {
 } func_80008F30_StructGfx;
 extern func_80008F30_StructGfx *D_8008D5BC;
 #define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
-extern s32 func_8000671C(void);
+extern s32 gmtxAlloc(void);
 extern void func_8002A2C8(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_80031F84(s32, s32, s32, s32, f32, f32, f32, f32);
 
 
 typedef struct func_80008754_StructIn {
     s16 a, b, c, d;
-    u8 pad[0x10];
+    u8 unk8[0x10];
     s32 v18, v1c, v20;
     f32 f24, f28, f2c, f30;
     f32 f34, f38, f3c, f40, f44, f48, f4c, f50, f54;
@@ -45,12 +45,12 @@ void func_80008754(func_80008754_StructObj *arg0) {
     s32 sp38;
     func_80008754_StructIn *in1;
 
-    sp3c = func_8000671C();
-    sp38 = func_8000671C();
+    sp3c = gmtxAlloc();
+    sp38 = gmtxAlloc();
     arg0->matrix = sp3c;
     D_800892B0.arg = (func_80008F30_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);
-    GFX2(D_8008D5BC++, 0xDC080008, (u32)((u8 *)arg0->p + 8));
+    GFX2(D_8008D5BC++, 0xDC080008, (u32)arg0->p->unk8);
     GFX2(D_8008D5BC++, 0xD9C0F9FA, 0);
     GFX2(D_8008D5BC++, 0xD7000000, 0);
     in1 = arg0->p;

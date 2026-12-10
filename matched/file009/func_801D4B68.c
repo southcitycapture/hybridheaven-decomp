@@ -1,10 +1,10 @@
 #include "common.h"
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
-extern void func_800058DC(void *arg0, s32 arg1);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void func_8012D7A8(void);
 typedef struct func_801CE5B0_Struct {
     u8 pad[0x94];
@@ -51,11 +51,11 @@ void func_801D4B68(func_801D4B68_StructA *arg0, func_801D4B68_StructD **arg1) {
         do {
             s = arg1[i]->unk30;
             if (s->unk3B == 0 && s->unk3C != 0) {
-                a = func_8012C6B4(0x2000);
+                a = randInt(0x2000);
                 s->unk4 = func_8001EAD0(a) * 5.0 + arg0->unk6C;
                 s->unkC = func_8001EB64(a) * 5.0 + arg0->unk74;
-                s->unk8 = func_8012C6B4(0xC8) / 10.0 + arg0->unk70;
-                s->unk3B = func_8012C6B4(3);
+                s->unk8 = randInt(0xC8) / 10.0 + arg0->unk70;
+                s->unk3B = randInt(3);
             }
             f = (u32)s->unk3B * 0.125;
             D_801CD5E0(arg0, s, f);
@@ -66,6 +66,6 @@ void func_801D4B68(func_801D4B68_StructA *arg0, func_801D4B68_StructD **arg1) {
     c = arg0->unk90 < arg0->unk92++;
     if (c || (arg0->unkC->unk4C & 0x8000)) {
         func_801CE5B0((void *)arg0, (void *)arg1);
-        func_800058DC(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)func_801CE898);
     }
 }

@@ -27,7 +27,7 @@ extern u64 func_801C0F18();
 extern u8 D_801BBBF0[];
 extern u8 D_801DAB88[];
 extern u8 D_801E0CF8[];
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern s32 func_801BF6C4(s32);
 extern void func_801C0D04(s32, s32);
 extern void func_801C0EB0();
@@ -50,7 +50,7 @@ void obj037Init(s32 arg0) {
     D_801E0C38 = 0;
     func_801CCF48();
     func_801BF6C4(1);
-    func_800058DC(arg0, obj037Main);
+    gobjSetMidProc(arg0, obj037Main);
 }
 #undef obj037Main
 
@@ -62,7 +62,7 @@ void obj037Main(s32 arg0, s32 arg1) {
     D_801E0C38 = 1;
     func_801CD71C();
     if (func_801BF968() != 0) {
-        func_800058DC(arg0, &func_801CCDAC);
+        gobjSetMidProc(arg0, &func_801CCDAC);
     }
 }
 #undef func_801CCDAC
@@ -220,8 +220,8 @@ void func_801CCEC8(s32 arg0, s8 arg1, s8 arg2, s8 arg3) {
 #define D_801DAB80 D_801DAB80__func_801CCF48
 #define D_801DABA8 D_801DABA8__func_801CCF48
 #define D_801DD3B0 D_801DD3B0__func_801CCF48
-#define func_80005E44 func_80005E44__func_801CCF48
-#define func_80006214 func_80006214__func_801CCF48
+#define dobjCreate dobjCreate__func_801CCF48
+#define gobjCollectDobjs gobjCollectDobjs__func_801CCF48
 #define func_801CD8D0 func_801CD8D0_ctx2
 typedef struct func_801CD8D0_StructGfx {
     u32 w0;
@@ -230,15 +230,15 @@ typedef struct func_801CD8D0_StructGfx {
 extern func_801CD8D0_StructGfx *D_801DAB80;
 extern func_801CD8D0_StructGfx D_801DD3B0[];
 #undef func_801CD8D0
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern u8 D_801DAB28[];
 extern u8 D_801DABA8[];
 typedef struct func_801CCF48_S { u8 pad[0x30]; struct func_801CCF48_S *p30; } func_801CCF48_S;
 s32 func_801CCF48(s32 arg0, func_801CCF48_S **arg1) {
     s32 i;
-    func_80005E44(arg0, D_801DABA8);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_801DABA8);
+    gobjCollectDobjs(arg0);
     D_801DAB20 = 1;
     *D_801DAB80 = D_801DD3B0[D_801DAB20];
     func_801CCE50(0, 0, 0);
@@ -254,8 +254,8 @@ s32 func_801CCF48(s32 arg0, func_801CCF48_S **arg1) {
 #undef D_801DAB80
 #undef D_801DABA8
 #undef D_801DD3B0
-#undef func_80005E44
-#undef func_80006214
+#undef dobjCreate
+#undef gobjCollectDobjs
 #define func_801CCF48 func_801CCF48__decl
 
 
@@ -655,7 +655,7 @@ extern void obj037Main();
 void func_801CDB94(s32 arg0, s32 arg1) {
     s32 temp = D_801DABB8;
 
-    func_800058DC(temp, (void *) obj037Main);
+    gobjSetMidProc(temp, (void *) obj037Main);
 }
 #undef obj037Main
 

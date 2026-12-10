@@ -27,7 +27,7 @@ void func_801F6008(struct func_801F6008_Struct *arg0, s32 arg1)
   if (func_801F48C8(arg0, 0xA) != 0)
   {
     sp24->unk78 = 1;
-    func_800058DC(arg0, (s32) func_801F60D8);
+    gobjSetMidProc(arg0, (s32) func_801F60D8);
   }
   if (func_801C3B3C() == 0)
   {
@@ -37,7 +37,7 @@ void func_801F6008(struct func_801F6008_Struct *arg0, s32 arg1)
     {
       arg0->unkAF = func_801F53E8(arg0);
       func_801F5230((struct func_801F5230_StructArg *) arg0);
-      func_800058DC(arg0, (s32) func_801F70E0);
+      gobjSetMidProc(arg0, (s32) func_801F70E0);
     }
   }
 }

@@ -27,7 +27,7 @@ extern u8 D_801DA4E4[];
 extern f32 D_801DA500;
 s32 func_801C5414(s32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4, u16 arg5, u16 arg6, f32 arg7, f32 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u16 arg15, s32 arg16) {
     func_801C5414_Struct *p;
-    p = func_80005670(D_8038D8CC, D_801DA4E4);
+    p = gobjCreateChild(D_8038D8CC, D_801DA4E4);
     if (p == NULL) {
         return 0;
     }

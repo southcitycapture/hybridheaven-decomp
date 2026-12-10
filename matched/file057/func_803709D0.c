@@ -27,7 +27,7 @@ typedef struct func_803709D0_StructObj {
 
 extern func_803709D0_StructGlobal D_801BBBF0;
 extern u8 D_80387BB0[];
-extern void *func_80005670();
+extern void *gobjCreateChild();
 
 void func_803709D0(s32 arg0, Vec3f arg1, u8 arg4) {
     u8 *var_v1;
@@ -45,7 +45,7 @@ void func_803709D0(s32 arg0, Vec3f arg1, u8 arg4) {
         var_a2 = D_801BC3D8;
     }
     if (arg4 < 6) {
-        temp_v0 = func_80005670((void *)arg0, D_80387BB0, var_a2);
+        temp_v0 = gobjCreateChild((void *)arg0, D_80387BB0, var_a2);
         if (temp_v0 != NULL) {
             temp_v0->unk68 = var_v1;
             temp_v0->unk6C = arg1.x;

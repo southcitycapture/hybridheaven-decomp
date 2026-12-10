@@ -3,7 +3,7 @@ extern u8 D_8008DA88[];
 extern u8 D_801BBBF0[];
 typedef struct func_801C86C4_StructV { s32 a, b, c; } func_801C86C4_StructV;
 extern func_801C86C4_StructV D_801E0BF4;
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 typedef struct func_801C8914_Struct {
     s32 unk0;
     s32 unk4;
@@ -19,7 +19,7 @@ void func_801C89D8(void) {
     func_801C86C4_StructN *sp1C;
 
     sp1C = ((func_801C86C4_StructO *)*(void **)((u8 *)&D_801BBBF0 + 0xDC))->unk5C;
-    func_80006214(*(void **)((u8 *)&D_801BBBF0 + 0xDC));
+    gobjCollectDobjs(*(void **)((u8 *)&D_801BBBF0 + 0xDC));
     *(s32 *)(*(u8 **)((u8 *)&D_801BBBF0 + 0xDC) + 0x2C) = 0x3E0;
     *(u16 *)((u8 *)&D_801BBBF0 + 0xEF0) = 0x80;
     sp1C->v = D_801E0BF4;

@@ -8,7 +8,7 @@ struct func_8014B4A0_StructOutput {
 };
 
 s32 func_8014B4A0(u16 arg0, struct func_8014B4A0_StructOutput *arg1) {
-    struct func_8014B420_Struct *entry;
+    struct itemObjSetPos_Struct *entry;
 
     entry = D_8014B7CC(arg0);
     if ((entry != NULL) && (entry->unk4 != NULL)) {

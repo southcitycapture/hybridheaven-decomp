@@ -6,12 +6,12 @@ typedef struct {
     u8 pad1[0x14 - 0xC];
 } func_801D8948_Struct14;
 extern func_801D8948_Struct14 D_8018294C[];
-extern void func_80020718(s32 arg0);
+extern void sndPlay(s32 arg0);
 s32 func_8012C97C(u16, u16);
 extern void func_80133980(s32 arg0);
 s32 func_80133A24(s32);
-extern s32 func_8014F330(void *);
-void func_80150314(void *, s32);
+extern s32 doorIsPlayerTarget(void *);
+void doorSetKind(void *, s32);
 extern void func_801C3B7C(s32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
 
@@ -38,7 +38,7 @@ s32 func_801D9F00(func_801D9F00_Struct *arg0, s32 arg1)
     const u8 *movementKind;
 
     if (arg0->kind == 0x64 && func_80133A24(0x147) != 0) {
-        func_80150314(arg0, 0x67);
+        doorSetKind(arg0, 0x67);
         arg0->flag = 0;
         arg0->handle = func_8012C97C(arg0->id, SETTINGS[arg0->kind].anim);
         return 0;
@@ -50,7 +50,7 @@ s32 func_801D9F00(func_801D9F00_Struct *arg0, s32 arg1)
     if (arg0->state == 3) goto state3;
     return 1;
 state0:
-    if (func_8014F330(arg0) != 0) {
+    if (doorIsPlayerTarget(arg0) != 0) {
         func_801C3B7C(0);
         arg0->state = 1;
         arg0->timer = 0.0f;
@@ -61,7 +61,7 @@ state0:
         }
         if (arg0->kind == 0x65) {
             func_80133980(0x141);
-            func_80020718(0x6B9);
+            sndPlay(0x6B9);
         }
     }
     goto done;
@@ -76,7 +76,7 @@ state1:
     }
     goto done;
 state2:
-    if (func_8014F330(arg0) != 0) {
+    if (doorIsPlayerTarget(arg0) != 0) {
         func_801C3B7C(0);
         arg0->state = 3;
         arg0->timer = 0.0f;

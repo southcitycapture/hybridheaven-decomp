@@ -11,7 +11,7 @@ typedef struct func_8037769C_Glob {
     s32 unk8;
 } func_8037769C_Glob;
 extern struct func_8037769C_Glob D_80216B90;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -76,6 +76,6 @@ void func_8037775C(struct func_8037775C_Struct *arg0, s32 arg1)
     func_80011140(arg1, (void *) sp8C, D_80216B90, 5);
     func_8001F6FC();
     func_8001F74C(*((void **) (((u8 *) (&D_801BBBF0)) + 0xDC)));
-    func_800058DC(arg0, func_801E5010);
+    gobjSetMidProc(arg0, func_801E5010);
   }
 }

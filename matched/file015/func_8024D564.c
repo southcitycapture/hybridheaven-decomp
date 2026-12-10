@@ -16,6 +16,6 @@ void func_8024D564(void *arg0, void *arg1) {
     D_801BBCD0->unk2C->unk12 = func_801FD284(D_801BBCD0->unk2C->unk12, 0, 0.05f);
     if (func_80133A24(0x77) != 0) {
         func_801339D0(0x77);
-        func_800058DC(arg0, (void *)func_8024D5DC);
+        gobjSetMidProc(arg0, (void *)func_8024D5DC);
     }
 }

@@ -28,7 +28,7 @@ typedef struct func_801FEF20_Struct {
     u8 padA8[0xB0 - 0xA8];
     s16 unkB0;
 } func_801FEF20_Struct;
-extern void func_80005700();
+extern void gobjDestroy();
 extern f64 D_80219340;
 extern f64 D_80219348;
 
@@ -66,6 +66,6 @@ void func_801FEF20(func_801FEF20_Struct *arg0, func_801FEF20_StructB **arg1) {
             arg1[i]->unk30->unk34 = f;
         }
     } else {
-        func_80005700();
+        gobjDestroy();
     }
 }

@@ -107,7 +107,7 @@ extern void func_80001BC0(void);
 extern void dmaInitHandles(void);
 extern void joyInitControllers(void);
 extern void contPakRumbleUpdate(void);
-extern s32 func_8000469C(s32, s32);
+extern s32 fileLoad(s32, s32);
 extern void initobj(s32, s32, s32, s32, s32);
 extern s32 gobjCreate(s32);
 extern void func_80007B70(void);
@@ -116,7 +116,7 @@ extern void heapInit(void *, s32);
 extern s32 osRecvMesg(void *, s16 **, s32);
 extern void osCreateMesgQueue(void *, void *, s32);
 extern void osViSetSpecialFeatures(s32);
-extern void func_80133AAC(s32);
+extern void gameSetFrameInterval(s32);
 extern s32 D_80037730;
 extern s16 D_8003774C;
 extern u16 gPreNmiState;
@@ -167,15 +167,15 @@ void mainBootThread(s32 arg0) {
     }
     joyInitControllers();
     resClearTable();
-    func_8000469C(2, D_800CE9C0);
-    func_8000469C(4, D_800F41C0);
-    func_8000469C(5, D_8038F800);
-    func_8000469C(7, D_800F51C0);
-    func_8000469C(8, D_80107830);
+    fileLoad(2, D_800CE9C0);
+    fileLoad(4, D_800F41C0);
+    fileLoad(5, D_8038F800);
+    fileLoad(7, D_800F51C0);
+    fileLoad(8, D_80107830);
     heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
     initobj(0xA, 0x64, 0xA, 0xA, 0xA);
     gobjCreate(D_80162DD0);
-    func_80133AAC(2);
+    gameSetFrameInterval(2);
     do {
         osRecvMesg(D_8005C288, &sp30, 1);
         event = *sp30;
@@ -214,8 +214,8 @@ extern u64 func_80026E58(u64,u64), func_80026F58(u64,u64);
 extern void func_80029FA0(void *);
 extern u64 func_80031190(void), func_80034AB8(f64);
 extern f64 func_80034C24(u64);
-extern void func_80126744(void);
-extern s32 func_80126944(void), func_80133AA0(void);
+extern void roomLatchFrameFlags(void);
+extern s32 func_80126944(void), gameGetFrameInterval(void);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern u32 D_80037734;
 extern u32 D_8003773C;
@@ -355,7 +355,7 @@ void mainGameFrame(void) {
         TIMER_PREV = func_80031190();
         joyReadControllers();
         if (GLOBALS->flag4295 == 1) func_80001B30();
-        func_80126744();
+        roomLatchFrameFlags();
         gobjRunAll();
         if (GLOBALS->flagA4 != 2) {
             if (GLOBALS->flag4295 == 2) {
@@ -374,7 +374,7 @@ b53:
         }
         func_8000433C();
         GLOBALS->unkA8 += 1;
-        state.count = func_80133AA0();
+        state.count = gameGetFrameInterval();
         if (state.count > 0) {
             do {
                 t = func_80031190();

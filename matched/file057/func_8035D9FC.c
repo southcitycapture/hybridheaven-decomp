@@ -2,13 +2,13 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 func_80010550(s32, s32);
-extern s32 func_802233B0(s32, s32);
+extern s32 battleFighterStartKnockOut(s32, s32);
 extern void func_802237B0(void *arg0, s32 arg1);
-extern void func_8022397C(void *arg0);
+extern void battleFighterOpenDefenceCommand(void *arg0);
 
-extern void func_80222708(s32, s32);
+extern void battleFighterEndAction(s32, s32);
 
 typedef struct func_8035D9FC_Entry {
     u8 pad0[2];
@@ -47,16 +47,16 @@ void func_8035D9FC(func_8035D9FC_Arg0 *arg0, s32 arg1) {
         e = (func_8035D9FC_Entry *)D_801BC3D8;
     }
     if (e->unk2 <= 0 || e->f1 != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (D_801BBBF0[0x1031] >= 0xA && D_801BBBF0[0x1031] != 0xF) {
-        func_8022310C(arg0, arg1);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (D_801BBBF0[0x1031] != 0xF) {
         if (e->f5 == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         func_802237B0(arg0, 1);
@@ -66,7 +66,7 @@ void func_8035D9FC(func_8035D9FC_Arg0 *arg0, s32 arg1) {
             e->b38_0 = 0;
             e->b38_2 = 0;
             e->b38_1 = 0;
-            func_800058DC(arg0, func_80222708);
+            gobjSetMidProc(arg0, battleFighterEndAction);
         }
         e->unk392 = 0;
     }

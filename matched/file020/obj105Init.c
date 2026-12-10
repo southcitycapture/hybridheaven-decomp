@@ -1,6 +1,6 @@
 #include "context.h"
-void func_80241A68(void *arg0, s32 arg1);
-void func_80241FD4(s32 arg0, s32 arg1);
+void obj105WaitPlayer(void *arg0, s32 arg1);
+void obj105Idle(s32 arg0, s32 arg1);
 
 typedef struct obj105Init_Struct_In {
     u8 pad0[0x4];
@@ -37,8 +37,8 @@ void obj105Init(s32 arg0, obj105Init_Struct_Out **arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp20 = *(obj105Init_Struct_Q *)&D_80164F40;
         sp20.b =0x80000600;
-        func_80005E44(arg0, &sp20);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp20);
+        gobjCollectDobjs(arg0);
         func_8012C89C((void *)arg0, 0, 0x292, 4);
         (*arg1)->unk30->unk24 |= 0x400;
         (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
@@ -51,10 +51,10 @@ void obj105Init(s32 arg0, obj105Init_Struct_Out **arg1) {
         (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
         if (func_80133A24(0x172) != 0) {
             func_8012C89C((void *)arg0, 0, 0x292, 5);
-            func_800058DC((void *)arg0, func_80241FD4);
+            gobjSetMidProc((void *)arg0, obj105Idle);
             return;
         }
         func_80133980(0x2A1);
-        func_800058DC((void *)arg0, func_80241A68);
+        gobjSetMidProc((void *)arg0, obj105WaitPlayer);
     }
 }

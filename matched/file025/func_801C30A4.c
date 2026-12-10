@@ -33,8 +33,8 @@ typedef struct func_801C30A4_StructA {
 extern void func_801C3260();
 
 void func_801C30A4(func_801C2FE0_Struct *arg0, func_801C30A4_StructA **arg1) {
-    func_80005E44(arg0, D_8038D89C);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_8038D89C);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xA7, 0);
     func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x2DC, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
@@ -54,5 +54,5 @@ void func_801C30A4(func_801C2FE0_Struct *arg0, func_801C30A4_StructA **arg1) {
     (*arg1)->unk30->unk1C = 2.0f;
     (*arg1)->unk30->unk20 = 1.0f;
     (*arg1)->unk30->unk30 = arg0->unk98 | 0x40000000;
-    func_800058DC(arg0, func_801C3260);
+    gobjSetMidProc(arg0, func_801C3260);
 }

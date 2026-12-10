@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 
 
 typedef struct cpuBackHornManAttackThink_Struct {
@@ -65,7 +65,7 @@ void cpuBackHornManAttackThink(cpuBackHornManAttackThink_Struct *arg0, s32 arg1)
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = (s32)cpuBackHornManAttackThink;
-        func_800058DC((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
         return;
     }
     if (((a2->unk30.word << 11) >> 30) == 0) {

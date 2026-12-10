@@ -12,7 +12,7 @@ struct func_8037865C_Struct {
     u8 unk54;
     u8 unk55;
 };
-extern struct func_8037865C_Struct D_8017DC40;
+extern struct func_8037865C_Struct gPlayerParams;
 struct func_80376D48_Player {
     u16 unk0;
     u16 unk2;
@@ -38,7 +38,7 @@ struct func_80376D48_Player {
     u8 unk54;
     u8 unk55;
 };
-#define P (*(struct func_80376D48_Player *)&D_8017DC40)
+#define P (*(struct func_80376D48_Player *)&gPlayerParams)
 
 
 u16 func_80378E3C(s32 arg0) {

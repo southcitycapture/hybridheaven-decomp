@@ -30,8 +30,8 @@ typedef struct obj122Init_Struct_Outer {
     obj122Init_Struct_Inner *unk30;
 } obj122Init_Struct_Outer;
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001F74C(s32);
 extern void func_8012D918(s32, s32, s32, s32, s32);
 extern obj122Init_Union_Quad D_80164F40;
@@ -42,8 +42,8 @@ void obj122Init(s32 arg0, obj122Init_Struct_Outer **arg1) {
 
     sp28.w = D_80164F40.w;
     sp28.w.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C((void *) arg0, 0, 0x293, 2);
     func_8012D918(arg0, 0x293, 3, 0, 0);
     (*arg1)->unk30->unk24 |= 0x4100;
@@ -54,5 +54,5 @@ void obj122Init(s32 arg0, obj122Init_Struct_Outer **arg1) {
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4F = 0xFF;
     func_8001F74C(arg0);
-    func_800058DC((void *) arg0, (void *) obj122Main);
+    gobjSetMidProc((void *) arg0, (void *) obj122Main);
 }

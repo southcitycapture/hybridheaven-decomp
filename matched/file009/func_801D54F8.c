@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *arg0, s32 arg1);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern void func_801CD5E0(void *, void *, f32);
 extern void func_801CD728(void *, void *, f32);
 s32 func_801CE0E8(void *arg0, s8 *a1);
@@ -108,6 +108,6 @@ void func_801D54F8(func_801D5664_Struct *arg0, func_801D54F8_StructE **arg1) {
                 s->unkC = arg0->unkC->unk74;
             } while (i < arg0->unk94);
         }
-        func_800058DC(arg0, (s32)func_801D5664);
+        gobjSetMidProc(arg0, (s32)func_801D5664);
     }
 }

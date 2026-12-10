@@ -25,12 +25,12 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_8008DA88[];
 extern func_8036E578_Struct D_80387B2C;
-extern void func_800058DC(s32, void *);
-extern void func_80006214(void *);
+extern void gobjSetMidProc(s32, void *);
+extern void gobjCollectDobjs(void *);
 extern void func_80011198(s32, s32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern void func_802237B0(void *, s32);
 extern void func_8013A28C(void *, func_8036E578_Struct);
 extern void func_8036E780();
@@ -79,10 +79,10 @@ void func_8036E578(void *arg0) {
             sp24.id = 0x019001C3;
         }
     }
-    func_80006214(sp44);
+    gobjCollectDobjs(sp44);
     func_80011198((s32)D_8008DA88, sp40);
     func_8013A28C(D_8008DA88, sp24);
-    func_80006214(arg0);
-    func_80020718(0x3BD);
-    func_800058DC((s32)sp44, func_8036E780);
+    gobjCollectDobjs(arg0);
+    sndPlay(0x3BD);
+    gobjSetMidProc((s32)sp44, func_8036E780);
 }

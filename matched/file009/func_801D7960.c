@@ -7,7 +7,7 @@ struct func_801D7960_Struct {
     u8 unk9C;
 };
 
-extern void func_80020718(s32 arg0);
+extern void sndPlay(s32 arg0);
 extern void func_801FCBA8(s32);
 
 void func_801D7960(struct func_801D7960_Struct *arg0, s32 arg1) {
@@ -23,6 +23,6 @@ void func_801D7960(struct func_801D7960_Struct *arg0, s32 arg1) {
         if ((temp_v0 == 0) || (temp_v0 == 7)) {
             func_801FCBA8(0x38);
         }
-        func_80020718(0x17B);
+        sndPlay(0x17B);
     }
 }

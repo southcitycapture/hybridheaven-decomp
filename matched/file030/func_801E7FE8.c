@@ -25,9 +25,9 @@ s32 func_801E7FE8(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        func_80005E44(HANDLE, func_8038D830 + 0x5C);
+        dobjCreate(HANDLE, func_8038D830 + 0x5C);
     }
-    func_80006214(HANDLE);
+    gobjCollectDobjs(HANDLE);
     func_8012C89C(HANDLE, 0, 0x48A, 0);
     func_8012C89C(HANDLE, 1, 0x2D2, 0);
     OBJ[0]->unk30->unk4 = 0.0f;

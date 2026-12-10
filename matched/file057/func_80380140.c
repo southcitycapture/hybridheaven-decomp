@@ -20,9 +20,9 @@ typedef struct func_803805A0_StructO {
     func_803805A0_StructF *unk2C;
     u32 unk30;
 } func_803805A0_StructO;
-extern func_803805A0_StructO *func_80005E44();
+extern func_803805A0_StructO *dobjCreate();
 extern void (*D_803897C0)(void *);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 
 typedef struct func_80380140_StructV { s32 w[5]; } func_80380140_StructV;
 typedef struct func_80380140_StructQ { s32 w[4]; } func_80380140_StructQ;
@@ -50,7 +50,7 @@ typedef enum { RESOURCE_NONE = 0 } ResourceID;
 extern void func_8012D814(void *, ResourceID, u16, f32, s32);
 extern func_80380140_StructV D_803897F4;
 extern func_80380140_StructQ D_80164F40;
-extern func_80380140_StructE D_80175D98[];
+extern func_80380140_StructE gParticleTypes[];
 extern s32 D_801BBC2C;
 
 s32 func_80380140(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, s8 arg14, f32 arg15, u8 arg16, u8 arg17) {
@@ -70,10 +70,10 @@ s32 func_80380140(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         s0->unk3C = 0;
         s0->unk2C |= 0x60;
         sp3C = D_80164F40;
-        s1 = &D_80175D98[arg16];
+        s1 = &gParticleTypes[arg16];
         sp3C.w[1] = s1->unk10;
-        func_80005E44(s0, &sp3C);
-        func_80006214(s0);
+        dobjCreate(s0, &sp3C);
+        gobjCollectDobjs(s0);
         s0->unk24->unk30->unk4 = arg0;
         s0->unk24->unk30->unk8 = arg1;
         s0->unk24->unk30->unkC = arg2;

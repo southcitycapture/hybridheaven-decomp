@@ -12,8 +12,8 @@ typedef struct obj059Main_Struct {
 } obj059Main_Struct;
 extern obj059Main_Struct D_801BBBF0;
 extern u8 D_80258BD0[];
-void func_800058DC(s32, void *);
-extern void func_80020718(s32);
+void gobjSetMidProc(s32, void *);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2FF8();
 typedef struct func_802478B4_Struct {
@@ -53,7 +53,7 @@ void func_802478B4(s32 arg0, s32 arg1) {
         p->e = (-154.199997f);
         p->f = 186.100006f;
         func_8011AAF4(D_80258BD0, 0xBF, arg0, 0, 1, 0.0f, p->a, p->b, p->c, 0.0f, p->d, p->e, p->f, 0.0f, 35.0f, -1, -1);
-        func_80020718(7);
-        func_800058DC(arg0, (void *)func_80247A2C);
+        sndPlay(7);
+        gobjSetMidProc(arg0, (void *)func_80247A2C);
     }
 }

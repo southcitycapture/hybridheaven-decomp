@@ -21,7 +21,7 @@ extern s16 D_80089354;
 extern s32 D_8025A2D0;
 extern s32 D_8025A2D4;
 extern s32 D_8025A2D8;
-extern s32 func_80005670(void *, void *);
+extern s32 gobjCreateChild(void *, void *);
 extern s32 func_800178E8(void);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_80133A24(s32);
@@ -41,10 +41,10 @@ extern u8 D_802539B0[];
 extern const u8 D_80259578[];
 extern const u8 D_802595B8[];
 extern u8 func_80126EAC[];
-extern void func_80005700();
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjDestroy();
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8012C89C(void *, s32, s32, s32);
@@ -118,13 +118,13 @@ void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         if (func_80133A24(0x7D) != 0) {
-            func_800058DC(arg0, func_8024C2F4);
+            gobjSetMidProc(arg0, func_8024C2F4);
             return;
         }
         sp = D_80164F40;
         sp.w[1] = 0x80000C00;
-        func_80005E44(arg0, &sp);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x260, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 1.0f;
@@ -139,7 +139,7 @@ void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
         (*arg1)->unk22 = 0;
         arg0->unk3C = 0;
         D_801BC3D8[0x3BA] = 1;
-        func_800058DC(arg0, func_8024BDE8);
+        gobjSetMidProc(arg0, func_8024BDE8);
     }
 }
 #undef func_8024BDE8
@@ -150,17 +150,21 @@ extern struct func_8024C5B4_Struct D_801BBBF0;
 extern void func_8024BE88();
 
 
+typedef struct func_8024BDE8_Arg0 {
+    u8 pad0[0x3C];
+    u16 unk3C;
+} func_8024BDE8_Arg0;
 void func_8024BDE8(void *arg0, void **arg1) {
     if (func_80133A24(0x7C) != 0) {
         func_801339D0(0x73);
         func_801339D0(0x77);
-        D_8025A2D0 = func_80005670(arg0, D_80253954);
+        D_8025A2D0 = gobjCreateChild(arg0, D_80253954);
         *((u8 *)*arg1 + 0x22) = 1;
         *(f32 *)((u8 *)*(void **)((u8 *)&D_801BBBF0 + 0xDC) + 0x40) = 0.0f;
         *(f32 *)((u8 *)*(void **)((u8 *)&D_801BBBF0 + 0xDC) + 0x48) = 0.0f;
-        *(u16 *)((u8 *)arg0 + 0x3C) = 0;
+        ((func_8024BDE8_Arg0 *)arg0)->unk3C = 0;
         func_801FBB30();
-        func_800058DC(arg0, func_8024BE88);
+        gobjSetMidProc(arg0, func_8024BE88);
     }
 }
 #undef func_8024BE88
@@ -182,7 +186,7 @@ void func_8024BE88(func_8024BE88_Struct *arg0, s32 arg1) {
         if (flag != 0) {
             func_801C3B2C(2);
             func_801C3B10(1);
-            func_800058DC(arg0, func_8024BEF0);
+            gobjSetMidProc(arg0, func_8024BEF0);
         }
     }
 }
@@ -226,7 +230,7 @@ void func_8024BEF0(s32 arg0, s32 arg1) {
         sp18.unk18 = 0;
         sp18.unk1A = 0x96;
         func_801C2F0C(2, (void *)&sp18);
-        func_800058DC(arg0, func_8024BF80);
+        gobjSetMidProc(arg0, func_8024BF80);
     }
 }
 #undef func_8024BF80
@@ -254,22 +258,22 @@ void func_8024BF80(s32 arg0, s32 arg1) {
         sp18.unkC = 0x14;
         sp18.unk8 = 10.0f;
         func_801C2F0C(5, &sp18);
-        func_800058DC((void *) arg0, (void *) func_8024BFEC);
+        gobjSetMidProc((void *) arg0, (void *) func_8024BFEC);
     }
 }
 #undef func_801C2F0C
 #undef func_8024BFEC
 
-#define func_800058DC func_800058DC__func_8024BFEC
+#define gobjSetMidProc gobjSetMidProc__func_8024BFEC
 
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 
 void func_8024BFEC(s32 arg0, s32 arg1) {
     if (func_80133A24(115) != 0) {
-        func_800058DC(arg0, func_8024C028);
+        gobjSetMidProc(arg0, func_8024C028);
     }
 }
-#undef func_800058DC
+#undef gobjSetMidProc
 
 
 
@@ -451,7 +455,7 @@ void func_8024C028(void *arg0, func_8024C028_StructArg **arg1) {
         func_801FBB20();
         (*arg1)->flag = 0;
         G->flag = 0;
-        func_800058DC(arg0, func_8024C2F4);
+        gobjSetMidProc(arg0, func_8024C2F4);
     }
 }
 #undef G
@@ -499,7 +503,7 @@ extern void func_8024C350();
 void func_8024C300(s32 arg0, s32 arg1) {
     D_8025A2D4 = func_8015105C(0x30);
     D_8025A2D8 = func_8015105C(0x141);
-    func_800058DC((void *) arg0, (void *) func_8024C350);
+    gobjSetMidProc((void *) arg0, (void *) func_8024C350);
 }
 #undef func_8024C350
 
@@ -516,7 +520,7 @@ void func_8024C350(func_8024C350_Struct *arg0, s32 arg1) {
         func_80151430(D_8025A2D4, 0x1000);
         func_8015115C(D_8025A2D4, D_80253968);
         arg0->unk90 = 0;
-        func_800058DC(arg0, &func_8024C3D8);
+        gobjSetMidProc(arg0, &func_8024C3D8);
     }
 }
 
@@ -537,7 +541,7 @@ const u8 D_802594C4[0x74] =
 #define D_801BBBF0 D_801BBBF0__func_8024C3D8
 #define D_80253980 D_80253980__func_8024C3D8
 #define D_802541C4 D_802541C4__func_8024C3D8
-#define func_80005FAC func_80005FAC__func_8024C3D8
+#define dobjCreateChild dobjCreateChild__func_8024C3D8
 #define func_801511C4 func_801511C4__func_8024C3D8
 #define obj066Init_Struct4 obj066Init_Struct4__func_8024C3D8
 #define func_8024C5B4 func_8024C5B4__func_8024C3D8
@@ -602,7 +606,7 @@ extern f32 D_8025973C__load;
 extern s32 func_801511C4(void *, void *, u16);
 extern s32 D_801512CC(void *, f32, f32, f32);
 void func_8024C5B4(s32 arg0, s32 arg1);
-extern func_8024C3D8_StructR *func_80005FAC(s32, void *, void *);
+extern func_8024C3D8_StructR *dobjCreateChild(s32, void *, void *);
 
 void func_8024C3D8(u8 *arg0, void **arg1) {
     obj066Init_Struct4 sp20;
@@ -621,8 +625,8 @@ void func_8024C3D8(u8 *arg0, void **arg1) {
         D_801512CC(D_8025A2D8, -760.3f, 0, -6.1f);
         func_80151430(D_8025A2D8, 0x1800);
         sp20 = D_802541C4;
-        func_80006214((void *)D_8025A2D8);
-        r = func_80005FAC(D_8025A2D8, arg1[0x30 / 4], &sp20);
+        gobjCollectDobjs((void *)D_8025A2D8);
+        r = dobjCreateChild(D_8025A2D8, arg1[0x30 / 4], &sp20);
         r->unk2C->unk28 = *D_80171CF0.unk984->unk4;
         r->unk2C->unk0 = D_80171CF0.unk984->unk0[0];
         r->unk2C->unk2C = D_80171CF0.unk984->unk0[1];
@@ -636,8 +640,8 @@ void func_8024C3D8(u8 *arg0, void **arg1) {
         c = r->unk2C;
         c->unk24 = c->unk24 | 0x40015;
         r->unk22 = 1;
-        func_80006214(arg0);
-        func_800058DC(arg0, (void *)func_8024C5B4);
+        gobjCollectDobjs(arg0);
+        gobjSetMidProc(arg0, (void *)func_8024C5B4);
     }
 }
 #undef D_801512CC
@@ -645,7 +649,7 @@ void func_8024C3D8(u8 *arg0, void **arg1) {
 #undef D_801BBBF0
 #undef D_80253980
 #undef D_802541C4
-#undef func_80005FAC
+#undef dobjCreateChild
 #undef func_801511C4
 #undef obj066Init_Struct4
 #undef func_8024C5B4
@@ -664,7 +668,7 @@ struct func_8024C5B4_Struct {
 
 void func_8024C5B4(s32 arg0, s32 arg1) {
     if (func_801C3DC8(arg0, D_801BBBF0.unk1E8, D_801BBBF0.unk1EC, D_801BBBF0.unk1F0, D_801BBBF0.unk1F4, D_801BBBF0.unk1F8, D_801BBBF0.unk1FC, 0.200000003f, 35.0f) == 0) {
-        func_800058DC((void *)arg0, (void *)func_8024C630);
+        gobjSetMidProc((void *)arg0, (void *)func_8024C630);
     }
 }
 
@@ -835,7 +839,7 @@ void func_8024C630(func_8024C630_Struct *arg0, s32 arg1) {
                     arg0, 0, 1, 0.0f, G->unk1E8, G->unk1EC, G->unk1F0, 0.0f,
                     G->unk1F4, G->unk1F8, G->unk1FC, 0.0f, 20.2590008f, -1, -1);
                 func_800179B0(D_80253D50);
-                func_800058DC(arg0, &func_8024C824);
+                gobjSetMidProc(arg0, &func_8024C824);
                 break;
             }
         }
@@ -908,7 +912,7 @@ typedef struct func_8024C824_Outer {
 void func_8024C824(s32 arg0, s32 arg1) {
     ((func_8024C824_Outer *) &D_801BBBF0)->unkE0->unk2C->unk4 = 38.0999985f;
     ((func_8024C824_Outer *) &D_801BBBF0)->unkE0->unk2C->unkC = (-555.299988f);
-    func_800058DC((void *) arg0, (void *) &func_8024C87C);
+    gobjSetMidProc((void *) arg0, (void *) &func_8024C87C);
 }
 #undef func_8024C87C
 
@@ -926,7 +930,7 @@ void func_8024C87C(func_8024C87C_Struct *arg0, s32 arg1) {
         D_80089354 = 0;
         func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 0x14, 0, 1, 0);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_8024C8F0);
+        gobjSetMidProc(arg0, func_8024C8F0);
     }
 }
 #undef func_8024C8F0
@@ -993,7 +997,7 @@ void func_8024C8F0(func_8024C8F0_StructArg *arg0, s32 arg1) {
         func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 8, 0, 2, 0);
         func_8015115C(D_8025A2D8, D_802539B0);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_8024CA84);
+        gobjSetMidProc(arg0, func_8024CA84);
     }
 }
 
@@ -1018,7 +1022,7 @@ void func_8024CA84(func_8024CA84_Struct *arg0, s32 arg1) {
         D_80089354 = 0;
         func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 0x14, 0, 1, 0);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_8024CBB0);
+        gobjSetMidProc(arg0, func_8024CBB0);
     }
 }
 
@@ -1090,7 +1094,7 @@ void func_8024CBB0(func_8024CBB0_Arg *arg0, s32 arg1) {
         D_80089354 = 0;
         func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 8, 0, 2, 0);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_8024CDE8);
+        gobjSetMidProc(arg0, func_8024CDE8);
     }
 }
 
@@ -1130,8 +1134,8 @@ void func_8024CDE8(func_8024CDE8_Struct *arg0, s32 arg1) {
         func_800179B0(D_80253E2C);
         func_8015115C(D_8025A2D4, D_80253980);
         arg0->unk92 = 0;
-        func_80006214(arg0);
-        func_800058DC(arg0, func_8024CF30);
+        gobjCollectDobjs(arg0);
+        gobjSetMidProc(arg0, func_8024CF30);
     }
 }
 #undef G
@@ -1235,7 +1239,7 @@ void func_8024CF30(func_8024CDE8_Struct *arg0, s32 arg1) {
                 0.0f, G->unk1E8, G->unk1EC, G->unk1F0, 0.0f, G->unk1F4, G->unk1F8,
                 G->unk1FC, 0.0f, 35.0f, -1, -1);
             func_801511C4(D_8025A2D4, D_80253974, 0xA);
-            func_800058DC(arg0, func_8024D134);
+            gobjSetMidProc(arg0, func_8024D134);
             break;
         }
     }
@@ -1271,7 +1275,7 @@ void func_8024D134(func_8024D134_Struct *arg0, s32 arg1) {
     if (func_80151790(D_8025A2D4) == 0) {
         func_8015115C(D_8025A2D4, D_80253974);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_8024D19C);
+        gobjSetMidProc(arg0, func_8024D19C);
     }
 }
 #undef func_8024D19C
@@ -1291,7 +1295,7 @@ void func_8024D19C(func_8024D19C_Struct *arg0, s32 arg1) {
         func_80151114(D_8025A2D4, arg0);
         func_80151114(D_8025A2D8);
         func_80133980(0x73);
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 

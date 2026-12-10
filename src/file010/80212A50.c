@@ -52,19 +52,19 @@ typedef struct {
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
 } func_8020FB98_Struct;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
-extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
-extern u16 func_8012FF58(void);
+extern u16 roomGetStartRoom(void);
 extern s32 func_8013E570(s32, s32, s32, s32, s32);
 extern u8 func_80146088(s32, void *, s32, s16);
 extern s32 func_80150584();
@@ -85,7 +85,7 @@ extern u8 D_80217DE8[];
 extern u8 func_801FD110[];
 extern u8 D_80217CE0[];
 extern f32 D_801BBF74;
-extern void *D_80171CEC[];
+extern void *gKindTable[];
 
 
 
@@ -108,10 +108,10 @@ void func_80212A50(F_A0 *arg0, F_Out **arg1)
   s32 v;
   sp30 = D_80164F40;
   sp30.unk4 = 0x80000900;
-  func_80005E44(arg0, &sp30);
+  dobjCreate(arg0, &sp30);
   sp30.unk4 = 0x80000600;
-  func_80005E44(arg0, &sp30);
-  func_80006214(arg0);
+  dobjCreate(arg0, &sp30);
+  gobjCollectDobjs(arg0);
   func_8012C89C(arg0, 0, 0xD9, 0);
   arg1[0]->unk30->unk24 = 0x13;
   arg1[0]->unk30->unk30 = ((s32) D_8017AF90) | 0x40000000;
@@ -225,8 +225,8 @@ void func_80212CF8(func_80212CF8_Struct0 *arg0, func_80212CF8_StructO **arg1) {
 
     sp = D_80164F40;
     sp.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 0);
     func_8012D918(arg0, 0x4B7, 0, 0, 0);
     ((s32 *)(*arg1)->unk30)[9] |= 0x60300;
@@ -325,8 +325,8 @@ void func_80212EAC(func_80212EAC_Arg0 *arg0, func_80212EAC_Outer **arg1) {
 
     sp28 = D_80164F40;
     sp28.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 0);
     func_8012D918(arg0, 0x4B7, 0, 0, 0);
     (*arg1)->unk30->unk24 |= 0x60300;
@@ -409,10 +409,10 @@ void func_80213044(func_80213044_Arg0 *arg0, func_80213044_Arg1 *arg1) {
 
     *(struct func_802070F4_Local *) (s32) &sp38 = D_80164F40;
     sp38.unk4 = 0x80000300;
-    func_80005E44(arg0, (void *) (s32) &sp38);
-    func_80005E44(arg0, (void *) (s32) &sp38);
-    func_80005E44(arg0, (void *) (s32) &sp38);
-    func_80006214(arg0);
+    dobjCreate(arg0, (void *) (s32) &sp38);
+    dobjCreate(arg0, (void *) (s32) &sp38);
+    dobjCreate(arg0, (void *) (s32) &sp38);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0x4B2, 0);
     func_8012D8C8(arg0, 0x4B2, 1, 1.0f, 1, 0);
     arg1->unk0->unk30->unk24 |= 0x60300;
@@ -516,8 +516,8 @@ void func_80213430(func_80213430_StructArg *arg0, func_80213430_StructOuter **ar
     struct func_802070F4_Local sp28 = D_80164F40;
 
     sp28.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 0);
     func_8012D918(arg0, 0x4B7, 0, 0, 0);
     (*arg1)->unk30->unk24 |= 0x60300;
@@ -540,11 +540,11 @@ void func_80213430(func_80213430_StructArg *arg0, func_80213430_StructOuter **ar
 #define D_801BBF40 D_801BBF40__func_80213594
 #define D_801BBF44 D_801BBF44__func_80213594
 #define D_801BBF54 D_801BBF54__func_80213594
-#define func_80020718 func_80020718__func_80213594
+#define sndPlay sndPlay__func_80213594
 #define sndSetParam sndSetParam__func_80213594
-#define func_8012C6B4 func_8012C6B4__func_80213594
-#define func_8012FF58 func_8012FF58__func_80213594
-#define func_80130038 func_80130038__func_80213594
+#define randInt randInt__func_80213594
+#define roomGetStartRoom roomGetStartRoom__func_80213594
+#define mathVec3Length mathVec3Length__func_80213594
 #define func_80133A24 func_80133A24__func_80213594
 #define func_8013E5C4 func_8013E5C4__func_80213594
 #define func_801FCA4C func_801FCA4C__func_80213594
@@ -566,9 +566,9 @@ struct func_8020C39C_StructPlayer {
     struct func_8020C39C_StructInner *inner;
 };
 extern struct func_8020C39C_StructPlayer *D_801BBCD0;
-extern void func_80020718(s32);
-extern s32 func_8012C6B4();
-extern u16 func_8012FF58();
+extern void sndPlay(s32);
+extern s32 randInt();
+extern u16 roomGetStartRoom();
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -659,7 +659,7 @@ typedef struct {
     u8 pad0[0x2C];
     func_80213594_StructPos *unk2C;
 } func_80213594_StructPlayer;
-extern f32 func_80130038(f32, f32, f32);
+extern f32 mathVec3Length(f32, f32, f32);
 extern s32 func_8013E5C4(s32, s32, s32, s32, s32);
 extern void sndSetParam(s32, s32, s16);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
@@ -709,13 +709,13 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
     case 0:
         return 1;
     case 2:
-        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 3.6), arg0->unk9C) == 0) {
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 3.6), arg0->unk9C) == 0) {
             arg0->unk90 = 6;
             arg0->unk3C = 0;
         } else if (s0 >= 0x4B) {
             arg0->unk90 = 4;
             arg0->unk3C = 0;
-            func_80020718(0x581);
+            sndPlay(0x581);
         }
         break;
     case 4:
@@ -736,8 +736,8 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
             arg0->unk92 = arg0->unk92 + 1;
             arg0->unk40 = 0.0;
             arg0->unk48 = 0.0;
-            func_80020718(0x649);
-            if (func_8012FF58() >= 0x28) {
+            sndPlay(0x649);
+            if (roomGetStartRoom() >= 0x28) {
                 spA0 = ((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94;
                 fs1 = ((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C;
                 fs0 = (f32) ((f64) func_8002FC20((spA0 * spA0) + (fs1 * fs1)) * 0.023437499999999997);
@@ -758,13 +758,13 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
                 spAE = (s16)(arg0->unkA2 + hit) & 0x1FFF;
                 v1 = spAE;
                 sp80 = func_8001EAD0(v1), sp84 = func_8001EB64(v1), fs1 = func_8001EAD0(v1), sp90 = func_8001EB64(v1);
-                func_801FD168((f32) (((f64) sp80 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) sp84 * 10.0) + (f64) arg0->unk9C), (f32) (f64) fs1, 0.0, (f32) (f64) sp90, 0, 0, 0, 0x10, 0, (func_8012FF58() / 10) * 0x14);
+                func_801FD168((f32) (((f64) sp80 * 10.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) sp84 * 10.0) + (f64) arg0->unk9C), (f32) (f64) fs1, 0.0, (f32) (f64) sp90, 0, 0, 0, 0x10, 0, (roomGetStartRoom() / 10) * 0x14);
                 hit += 0x1000;
             } while (hit != 0x2000);
         }
         if (func_80150584() != 0) {
             arg0->unk90 = 0;
-            func_80020718(0x649);
+            sndPlay(0x649);
         }
         break;
     case 11:
@@ -773,7 +773,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
                 arg0->unk90 = 4;
                 arg0->unkA0 = func_8001EF38(((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unk4 - arg0->unk94, ((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unkC - arg0->unk9C);
                 arg0->unk3C = 0;
-                func_80020718(0x581);
+                sndPlay(0x581);
             } else {
                 arg0->unk90 = 9;
                 arg0->unk3C = 0;
@@ -804,7 +804,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
             arg0->unk90 = 0xF;
             arg0->unk3C = 0;
             arg0->unk44 = 0.0;
-            func_80020718(0x581);
+            sndPlay(0x581);
         }
         break;
     case 15:
@@ -839,7 +839,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
             break;
         case 0x2A:
         case 0x36:
-            if (func_8012FF58() >= 0x28) {
+            if (roomGetStartRoom() >= 0x28) {
                 v0 = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0, -4.0f, 0.0, 0x800, 0, 0, 0x17, 0, 0);
                 if (v0 != 0) {
                     func_801FD260(v0, arg0);
@@ -849,7 +849,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         case 0x5F:
             arg0->unk90 = 0x10;
             arg0->unk3C = 0;
-            func_80020718(0x5D1);
+            sndPlay(0x5D1);
             arg1->unk4->unk22 = 1;
             break;
         }
@@ -869,7 +869,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
             }
         } else if (s0 >= 0x96) {
             if (s0 == 0x96) {
-                func_80020718(0x6C0);
+                sndPlay(0x6C0);
             }
             if (arg1->unk4->unk30->unk4B >= 0xB) {
                 arg1->unk4->unk30->unk4B = arg1->unk4->unk30->unk4B - 0xA;
@@ -904,13 +904,13 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
             arg1->unk4->unk30->unkC = arg0->unk9C;
             if ((s0 >= 0x1E) && (s0 < 0x96)) {
                 if (!(s0 % 4)) {
-                    if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 60.0), arg0->unk9C) != 0) {
+                    if (colLineTestPlayer(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 60.0), arg0->unk9C) != 0) {
                         func_80380F94(arg0->unk94, D_801BBF74, arg0->unk9C, 0, 0.0, 0.0, 0x20);
                     }
                 }
-                s0 = func_8012FF58() & 0xFFFF;
+                s0 = roomGetStartRoom() & 0xFFFF;
                 if (func_801FD644(arg0->unk94, arg0->unk98 - 8.0f, arg0->unk9C, 5.0f, arg0->unkA2, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * (f32) (((s0 / 10) * 0x19) + 0xA))) == 0) {
-                    s0 = func_8012FF58() & 0xFFFF;
+                    s0 = roomGetStartRoom() & 0xFFFF;
                     func_801FD644(arg0->unk94, arg0->unk98 - 20.0f, arg0->unk9C, 5.0f, arg0->unkA2, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * (f32) (((s0 / 10) * 0x19) + 0xA)));
                 }
             }
@@ -918,7 +918,7 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         break;
     case 6:
         arg0->unk44 = (f32) ((f64) arg0->unk44 - 0.1);
-        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 3.6), arg0->unk9C) != 0) {
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 3.6), arg0->unk9C) != 0) {
             if ((f64) arg0->unk44 < -0.5) {
                 func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, 0x1FE);
                 func_80380F94(arg0->unk94, arg0->unk98 - 2.0f, arg0->unk9C, 0, 0.0, 0.0, 0x1F);
@@ -932,14 +932,14 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         break;
     case 7:
         arg0->unk44 = (f32) ((f64) arg0->unk44 - 0.1);
-        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 3.6), arg0->unk9C) != 0) {
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, (f32) ((f64) arg0->unk98 - 3.6), arg0->unk9C) != 0) {
             arg0->unk98 = D_801BBF74 + 3.0f;
             arg0->unk90 = 8;
             arg0->unk3C = 0;
             arg0->unk44 = 0.0;
             func_80380F94(arg0->unk94, arg0->unk98 - 2.0f, arg0->unk9C, 0, 0.0, 0.0, 0x1F);
-            func_80020718(0x117);
-            func_80020718(0x649);
+            sndPlay(0x117);
+            sndPlay(0x649);
         }
         break;
     case 8:
@@ -953,9 +953,9 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         case 9:
         case 15:
         case 21:
-            scatterX = func_8012C6B4(0xA);
-            i = func_8012C6B4(0xA);
-            func_80380F94((f32) (scatterX - 5) + arg0->unk94, (f32) i + arg0->unk98, (f32) (func_8012C6B4(0xA) - 5) + arg0->unk9C, 0, 0.0, 0.0, 0x12);
+            scatterX = randInt(0xA);
+            i = randInt(0xA);
+            func_80380F94((f32) (scatterX - 5) + arg0->unk94, (f32) i + arg0->unk98, (f32) (randInt(0xA) - 5) + arg0->unk9C, 0, 0.0, 0.0, 0x12);
             break;
         case 18:
             arg1->unk0->unk22 = 0;
@@ -968,12 +968,12 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
         }
         break;
     }
-    spA0 = func_80130038(arg0->unk40, 0.0, arg0->unk48);
+    spA0 = mathVec3Length(arg0->unk40, 0.0, arg0->unk48);
     if (spA0 != (f32) 0.0) {
         spAE = func_8001EF38(arg0->unk40, arg0->unk48);
         fs1 = func_8001EAD0(spAE);
-        if (func_80108590(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) (((f64) fs1 * 12.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) func_8001EB64(spAE) * 12.0) + (f64) arg0->unk9C)) != 0) {
-            len = func_80130038(*(f32 *) (D_801BBBF0 + 0x35C), 0.0, *(f32 *) (D_801BBBF0 + 0x364));
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) (((f64) fs1 * 12.0) + (f64) arg0->unk94), arg0->unk98, (f32) (((f64) func_8001EB64(spAE) * 12.0) + (f64) arg0->unk9C)) != 0) {
+            len = mathVec3Length(*(f32 *) (D_801BBBF0 + 0x35C), 0.0, *(f32 *) (D_801BBBF0 + 0x364));
             sp84 = D_801BBF44[2];
             fs1 = -(((arg0->unk48 * D_801BBF54) + (arg0->unk40 * sp84)) / (spA0 * len));
             fs0 = spA0 * fs1;
@@ -996,13 +996,13 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
                 arg1->unk4->unk22 = 0;
                 obj = (s32) arg0->unk24->unk30;
                 func_8013E5C4(arg1->unk0, 0, obj + 4, obj + 8, obj + 0xC);
-                func_80020718(0x649);
-                func_80020718(0x6C0);
+                sndPlay(0x649);
+                sndPlay(0x6C0);
             }
             func_801FDB3C(s0);
         }
     }
-    s0 = func_8012FF58() & 0xFFFF;
+    s0 = roomGetStartRoom() & 0xFFFF;
     if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 3.0f, arg0->unkA2, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * (f32) ((s0 / 10) * 0xF))) != 0) {
         func_80129FB8(((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unk4, (f32) ((f64) ((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unk8 + 9.0), ((func_80213594_StructPlayer *) D_801BBCD0)->unk2C->unkC, 0, 0.0, 0.0, 0.0, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0xD2, -6, 0.1f, 0x16, 0);
     }
@@ -1026,11 +1026,11 @@ s32 func_80213594(func_80213594_StructArg0 *arg0, func_80213594_StructArg1 *arg1
 #undef D_801BBF40
 #undef D_801BBF44
 #undef D_801BBF54
-#undef func_80020718
+#undef sndPlay
 #undef sndSetParam
-#undef func_8012C6B4
-#undef func_8012FF58
-#undef func_80130038
+#undef randInt
+#undef roomGetStartRoom
+#undef mathVec3Length
 #undef func_80133A24
 #undef func_8013E5C4
 #undef func_801FCA4C
@@ -1075,11 +1075,11 @@ struct func_80214D20_StructA0 {
     u16 unkA2;
 };
 
-#define func_8012C6B4 func_8012C6B4__func_80214D20
+#define randInt randInt__func_80214D20
 #define func_80214D20_StructA0 func_80214D20_StructA0__func_80214D20
 #define func_80214D20_StructIn func_80214D20_StructIn__func_80214D20
 #define func_80214D20_StructOut func_80214D20_StructOut__func_80214D20
-extern s32 func_8012C6B4();
+extern s32 randInt();
 
 
 struct func_80214D20_StructIn {
@@ -1170,10 +1170,10 @@ s32 func_80214D20(struct func_80214D20_StructA0 *arg0, struct func_80214D20_Stru
         (*arg1)->unk30->unk4E = (u32)((f64)(u32)(*arg1)->unk30->unk4E * 0.5);
     }
     if (m == 0) {
-        random.x = func_8012C6B4(0xC8);
-        random.y = func_8012C6B4(0xC8);
-        random.z = func_8012C6B4(0xC8);
-        random.size = func_8012C6B4(0x28);
+        random.x = randInt(0xC8);
+        random.y = randInt(0xC8);
+        random.z = randInt(0xC8);
+        random.size = randInt(0x28);
         func_80129FB8((f32)(((f64)(random.x - 0x64) / 100.0) + (f64)arg0->unk94), (f32)(((f64)(random.y - 0x64) / 100.0) + (f64)arg0->unk98), (f32)(((f64)(random.z - 0x64) / 100.0) + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x34, 0x50, -6, (f32)(((f64)random.size / (1e+03)) + (0.15)), 9, 0);
     }
     if (!(sp90 % 4)) {
@@ -1188,7 +1188,7 @@ s32 func_80214D20(struct func_80214D20_StructA0 *arg0, struct func_80214D20_Stru
     (*arg1)->unk30->unkC = arg0->unk9C;
     return 1;
 }
-#undef func_8012C6B4
+#undef randInt
 #undef func_80214D20_StructA0
 #undef func_80214D20_StructIn
 #undef func_80214D20_StructOut
@@ -1284,9 +1284,9 @@ s32 func_80215604(struct func_80215604_StructA *arg0, struct func_80215604_Struc
         return 0;
     }
     if (old % 2 == 0) {
-        func_80129FB8((func_8012C6B4(0xA0) - 0x50) / 100.0 + arg0->unk94, (func_8012C6B4(0xA0) - 0x50) / 100.0 + arg0->unk98, (func_8012C6B4(0xA0) - 0x50) / 100.0 + arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x34, 0x78, -6, func_8012C6B4(0x14) / (1e+03) + (0.08), 9, 0);
+        func_80129FB8((randInt(0xA0) - 0x50) / 100.0 + arg0->unk94, (randInt(0xA0) - 0x50) / 100.0 + arg0->unk98, (randInt(0xA0) - 0x50) / 100.0 + arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x34, 0x78, -6, randInt(0x14) / (1e+03) + (0.08), 9, 0);
     }
-    if (func_80108590(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unk40 + arg0->unk94, arg0->unk44 + arg0->unk98, arg0->unk48 + arg0->unk9C) != 0) {
+    if (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, arg0->unk40 + arg0->unk94, arg0->unk44 + arg0->unk98, arg0->unk48 + arg0->unk9C) != 0) {
         t = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0x1E, 0, 0);
         if (t != 0) {
             func_801FD260(t, arg0);
@@ -1411,7 +1411,7 @@ s32 func_80215D84(func_8020FB98_Struct *arg0, func_80215D84_Outer **arg1) {
         } else {
             d = 3.0;
         }
-        r = func_8012FF58();
+        r = roomGetStartRoom();
         hit = func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, d, arg0->unkA2, 1.0f, 1.0f,
                             func_801FD780(arg0->unk91) * ((r / 10) * 15 + 5));
         if (hit != 0) {

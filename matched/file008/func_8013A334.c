@@ -17,9 +17,9 @@ typedef struct func_8013A334_StructData {
     u16 *id;
     Vec3f **vectors;
 } func_8013A334_StructData;
-extern func_8013A334_StructData *D_80171CEC[];
+extern func_8013A334_StructData *gKindTable[];
 extern Vec3f D_8017BCC0;
-extern Vec3f *func_8000522C(u16, Vec3f *, Vec3f *, u16);
+extern Vec3f *resSegToAddr(u16, Vec3f *, Vec3f *, u16);
 extern void func_8000B67C(void *, f32 *);
 
 Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_StructInput *arg2, u16 arg3) {
@@ -35,10 +35,10 @@ Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_
     id = arg2->id & 0xFFF;
     if (arg1[0]->matrix == NULL) { *arg0 = result; return arg0; }
     if (arg3 >= 25) {
-        data = D_80171CEC[id];
+        data = gKindTable[id];
         vecs = data->vectors;
         base = vecs[arg2->index];
-        vec = *func_8000522C(*data->id, &base[(s32)arg3 - 1], base, arg3);
+        vec = *resSegToAddr(*data->id, &base[(s32)arg3 - 1], base, arg3);
         if (arg1[gHumanoidParents[arg3]]->matrix == NULL) { *arg0 = result; return arg0; }
         func_8000B67C(arg1[gHumanoidParents[arg3]]->matrix, &matrix[0][0]);
         result.x = matrix[0][0] * vec.x + matrix[1][0] * vec.y + matrix[2][0] * vec.z + matrix[3][0];

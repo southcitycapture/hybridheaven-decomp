@@ -10,7 +10,7 @@ struct func_802488E8_StructArg {
     s32 unk54;
 };
 
-extern void func_80005700(void *arg0);
+extern void gobjDestroy(void *arg0);
 extern s32 func_80126944(void);
 extern s32 D_8024F518;
 
@@ -21,6 +21,6 @@ void obj094Main(struct func_802488E8_StructArg *arg0, s32 arg1) {
         arg0->unk2C |= 0xC00;
     }
     if (D_8024F518 >= 0xB) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

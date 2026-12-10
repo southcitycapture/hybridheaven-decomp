@@ -19,5 +19,5 @@ void cpuCloneFemaleMoveInit(s32 arg0, s32 arg1)
     func_80229500();
     ((struct cpuCloneFemaleMoveInit_Struct *) arg0)->unk98 = 5;
   }
-  func_800058DC(new_var, &cpuCloneFemaleMove);
+  gobjSetMidProc(new_var, &cpuCloneFemaleMove);
 }

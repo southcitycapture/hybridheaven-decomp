@@ -24,14 +24,14 @@ void func_80384948(func_80384948_Struct *arg0, s32 arg1) {
             if ((t % 5) == 0) {
                 do {
                     func_8001B204((u8)i, 0, 0, D_8038CB1C);
-                    func_80006088(((s32 *)arg1)[i + 2]);
+                    dobjDestroy(((s32 *)arg1)[i + 2]);
                     i--;
                 } while (i >= 0);
             }
-            func_800058DC(arg0, func_8038481C);
+            gobjSetMidProc(arg0, func_8038481C);
             return;
         }
         arg0->unkB0 = 0xC8;
-        func_800058DC(arg0, func_80384AB4);
+        gobjSetMidProc(arg0, func_80384AB4);
     }
 }

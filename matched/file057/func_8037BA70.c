@@ -31,6 +31,6 @@ void func_8037BA70(struct func_8037BA70_StructObj *arg0, s32 arg1) {
         arg0->unkA4 = D_801BC03C;
     }
     func_8037B9A4(arg0, arg0->unk90, (s16)var_v0, (s16)var_v1, &sp2B);
-    func_80006214(arg0);
-    func_800058DC(arg0, func_8037BB28);
+    gobjCollectDobjs(arg0);
+    gobjSetMidProc(arg0, func_8037BB28);
 }

@@ -6,7 +6,7 @@ extern s32 func_80010550(s32, void *);
 extern void func_80242B00();
 extern Vec3f D_80245DE0;
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 void func_80242A3C(func_80242958_Struct0 *arg0, s32 arg1) {
     func_80242958_Struct5C *sp24;
     func_80242958_Struct04 *temp_v0;
@@ -21,6 +21,6 @@ void func_80242A3C(func_80242958_Struct0 *arg0, s32 arg1) {
     if (func_8012CE9C(arg1, sp24, D_80245DE0, 10) == 0 &&
         func_80010550(arg1, sp24) != 0) {
         sp24->unk78 = 1;
-        func_800058DC((s32)arg0, func_80242B00);
+        gobjSetMidProc((s32)arg0, func_80242B00);
     }
 }

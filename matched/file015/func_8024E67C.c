@@ -16,7 +16,7 @@ struct func_8024EACC_Glob {
     struct func_8024EACC_Sub *unkE0;
 };
 extern struct func_8024EACC_Glob D_801BBBF0;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_80133A24(s32);
 
@@ -64,6 +64,6 @@ void func_8024E67C(func_8024E67C_StructO *arg0, s32 arg1) {
         (*(func_8024E67C_StructP **)((u8 *)&D_801BBBF0 + 0xDC))->unk40 = 0.0f;
         (*(func_8024E67C_StructP **)((u8 *)&D_801BBBF0 + 0xDC))->unk48 = 0.0f;
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_8024E7EC);
+        gobjSetMidProc(arg0, func_8024E7EC);
     }
 }

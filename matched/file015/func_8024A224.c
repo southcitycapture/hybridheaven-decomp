@@ -23,9 +23,9 @@ typedef struct func_8024A120_G {
     f32 unk1FC;
 } func_8024A120_G;
 #define GG ((func_8024A120_G *)&D_801BBBF0)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550(s32, s32);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
 extern void func_80133980(s32);
 typedef struct func_8024A120_Obj {
@@ -43,10 +43,10 @@ void func_8024A224(func_8024A120_Obj *arg0, s32 arg1) {
         sp58 = func_80010550(arg1, t);
         res = D_8011AAF4(D_802590AC, 0x3E0, arg0, 0, 2, 1.10300004f, GG->unk1E8, GG->unk1EC, GG->unk1F0, 1.37399995f, GG->unk1F4, GG->unk1F8, GG->unk1FC, 0.0f, 35.0f, -1, -1);
         if (res == 0 && sp58 != 0) {
-            func_80020718(0x1BB);
+            sndPlay(0x1BB);
             func_80129FB8(120.0f, -190.0f, -440.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0, 0x80, 0x80, 0x80, -4, 0.100000001f, 0, 0);
             func_80133980(0x73);
-            func_800058DC(arg0, func_8024A3B4);
+            gobjSetMidProc(arg0, func_8024A3B4);
         }
     }
 }

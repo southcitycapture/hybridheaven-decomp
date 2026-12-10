@@ -78,7 +78,7 @@ extern u8 D_801BBCAC[];
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern s32 func_80228E5C();
 extern s32 func_802291FC(void *, void *, void *, s32);
@@ -164,7 +164,7 @@ void cpuGoldfishManMove(cpuGoldfishManMove_StructA *arg0, s32 arg1) {
                     a->u30.b.bf22 = 0;
                 }
                 if ((arg0->unk9C & 0xFF) > 160) {
-                    t = (s16)(func_80228C20(arg0) + sp2C) & 0x1FFF;
+                    t = (s16)(battleAngleToOpponent(arg0) + sp2C) & 0x1FFF;
                     if (D_801BBBF0.unkB90 > 50.0f) {
                         arg0->unk9A = 30;
                     }

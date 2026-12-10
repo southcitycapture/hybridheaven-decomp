@@ -13,5 +13,5 @@ void func_80377478(s32 arg0, s32 arg1) {
     L.sp60 = L.v[1] + 25.0;
     func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/player/player_save_point.c", 0x212, arg0, 0, 1, 10.0f, L.sp64, L.sp60,
         L.v[2] + func_8001EB64(L.h) * (7e+01), 10.0f, L.v[0], L.v[1] + 15.0, L.v[2], 0.0f, 35.0f, -1, -1);
-    func_800058DC((void *)arg0, (void *)func_803775C0);
+    gobjSetMidProc((void *)arg0, (void *)func_803775C0);
 }

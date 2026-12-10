@@ -43,6 +43,6 @@ void func_80245FE4(func_80245FE4_Obj *arg0, s32 arg1) {
                        4.0f, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8,
                        arg0->unk24->unk2C->unkC, 0.0f, 35.0f, -1, -1) == 0) {
         child->unk78 = 1;
-        func_800058DC(arg0, func_802460F0);
+        gobjSetMidProc(arg0, func_802460F0);
     }
 }

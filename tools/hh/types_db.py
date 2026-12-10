@@ -961,6 +961,10 @@ def context_types(seg, func, base="", previous=""):
     facts = M.mine(seg, func).json()
     have = declared_names(base)
     mine = declared_names(previous) - have
+    if fn not in byfunc:        # a function named after the db was built (symbol_names.tsv): its address name
+        import symnames
+        a = symnames.address(func)
+        if a is not None: fn = "%s:func_%08X" % (seg, a)
     want = set(byfunc.get(fn, ()))
     gl = []
     for g in facts["globals"]:

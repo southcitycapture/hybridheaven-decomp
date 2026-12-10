@@ -4,10 +4,10 @@ extern void func_80133980(s32);
 typedef struct func_80256034_Ctx { u8 pad0[0x92]; u16 unk92; } func_80256034_Ctx;
 typedef struct func_80256034_Node { u8 pad0[0x22]; u8 unk22; } func_80256034_Node;
 extern u8 D_801BBBF0[];
-extern s32 func_80005670();
-extern void func_800058DC(void *, void *);
+extern s32 gobjCreateChild();
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern s32 func_801C2F0C(u16, void *);
 void func_80256308(s32 arg0, s32 arg1);
 
@@ -39,18 +39,18 @@ void func_80256034(func_80256034_Ctx *arg0, func_80256034_Node **arg1) {
     t = arg0->unk92++;
     func_8011AAF4(D_8025DB6C, 0x57F, arg0, 0, 2, 0.25f, -60.0f, 20.0f, 17.0f, 4294967296.0f, -83.0f, 10.0f, -6.0f, 0.0f, 55.0f, -1, -1);
     if (t == 8) {
-        func_80005670(arg0, D_80259734);
-        func_80005670(arg0, D_80259748);
+        gobjCreateChild(arg0, D_80259734);
+        gobjCreateChild(arg0, D_80259748);
     }
     (*arg1)->unk22 = 0;
     if (t == 0x72) {
         func_80133980(0x13C);
         for (i = 0; i != 0x20; i++) {
-            ang = func_8012C6B4(0x2000);
-            r = func_8012C6B4(0x1F4) / 100.0;
+            ang = randInt(0x2000);
+            r = randInt(0x1F4) / 100.0;
             a = ang;
             c = func_8001EAD0(a); s = func_8001EB64(a);
-            rnd = func_8012C6B4(0x28);
+            rnd = randInt(0x28);
             pos = ((func_80256034_G *)D_801BBBF0)->unkE0->unk2C;
             v = rnd / 10.0 + 4.0;
             func_80380F94(c * r + pos->unk4, pos->unk8 + 12.0f, s * r + pos->unkC, 0.0f, v, 0.0f, 8);
@@ -63,6 +63,6 @@ void func_80256034(func_80256034_Ctx *arg0, func_80256034_Node **arg1) {
         cmd.c = 10.0f;
         func_801C2F0C(5, &cmd);
         func_80133980(0x13D);
-        func_800058DC(arg0, func_80256308);
+        gobjSetMidProc(arg0, func_80256308);
     }
 }

@@ -2,9 +2,9 @@
 
 extern void func_801C2BC4();
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern u8 D_8038D89C[];
 
@@ -34,8 +34,8 @@ typedef struct func_801C2A1C_Struct2 {
 } func_801C2A1C_Struct2;
 
 void func_801C2A1C(func_801C2980_Struct *arg0, func_801C2A1C_Struct2 **arg1) {
-    func_80005E44(arg0, D_8038D89C);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_8038D89C);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xA7, 0);
     func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0xA8, 0);
     (*arg1)->unk30->unk4 = arg0->unk90;
@@ -51,5 +51,5 @@ void func_801C2A1C(func_801C2980_Struct *arg0, func_801C2A1C_Struct2 **arg1) {
     (*arg1)->unk30->unk1C = 1.0f;
     (*arg1)->unk30->unk20 = 1.0f;
     (*arg1)->unk30->unk30 = arg0->unk98 | 0x40000000;
-    func_800058DC(arg0, func_801C2BC4);
+    gobjSetMidProc(arg0, func_801C2BC4);
 }

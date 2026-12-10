@@ -14,6 +14,6 @@ void func_801D2200(func_801CE5B0_Struct *arg0, func_801D2200_StructE **arg1) {
             t->unk10 = 0x800;
             t->unk8 = t->unk8 + (i + 1) * 3.0;
         }
-        func_800058DC(arg0, (s32)func_801D22B4);
+        gobjSetMidProc(arg0, (s32)func_801D22B4);
     }
 }

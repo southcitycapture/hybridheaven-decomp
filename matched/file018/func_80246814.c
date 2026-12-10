@@ -6,7 +6,7 @@ typedef struct func_80246E60_StructGlobal {
 } func_80246E60_StructGlobal;
 typedef struct func_80244CEC_StructObj func_80244CEC_StructObj;
 s32 func_80244CEC(func_80244CEC_StructObj *arg0);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern void func_80020744(s32);
 extern s32 func_8012A7F4(void *, f32, f32, s16);
@@ -74,10 +74,10 @@ void func_80246814(arg0, arg1)
             if (D_8025C6FB == 4) {
                 inner->unk78 = 1;
                 func_801268F4(0);
-                func_800058DC(arg0, (void *)func_802475F0);
+                gobjSetMidProc(arg0, (void *)func_802475F0);
             } else {
                 inner->unk78 = 1;
-                func_800058DC(arg0, (void *)func_802472C8);
+                gobjSetMidProc(arg0, (void *)func_802472C8);
             }
         } else {
             func_8012A7F4(arg0,

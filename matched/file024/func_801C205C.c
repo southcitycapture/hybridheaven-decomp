@@ -1,8 +1,8 @@
 #include "common.h"
 extern s32 D_801CFD08;
-extern void func_800058DC(s32, void *);
-extern void func_80145348(u8 *, s32, s32);
-extern u8 func_80146208(s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void gobjSetMidProc(s32, void *);
+extern void gobjSetLastDobjColors(u8 *, s32, s32);
+extern u8 dobjCreateSprite(s32, u8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_801C1040(s32, s32, s32);
 typedef struct func_801C220C_Struct2 { u8 pad[0x3C]; u16 unk3C; } func_801C220C_Struct2;
 void func_801C220C(func_801C220C_Struct2 *arg0, s32 arg1);
@@ -16,11 +16,11 @@ void func_801C205C(u8 *arg0, s32 *arg1) {
 
     n = D_80006214(arg0);
     for (i = 0; i < 4; i++) {
-        func_80146208(arg0, buf + 3, 0x66, (s16)((i << 6) + 0x10), 0xBC, 0x40, 0x20, 0, 0, 0, 0x228, i + 0x15);
-        func_80145348(arg0, 1, 0);
+        dobjCreateSprite(arg0, buf + 3, 0x66, (s16)((i << 6) + 0x10), 0xBC, 0x40, 0x20, 0, 0, 0, 0x228, i + 0x15);
+        gobjSetLastDobjColors(arg0, 1, 0);
     }
-    func_80146208(arg0, buf + 3, 0x66, (s16)((i << 6) + 0x10), 0xBC, 0x20, 0x20, 0, 0, 0, 0x228, i + 0x15);
-    func_80145348(arg0, 1, 0);
+    dobjCreateSprite(arg0, buf + 3, 0x66, (s16)((i << 6) + 0x10), 0xBC, 0x20, 0x20, 0, 0, 0, 0x228, i + 0x15);
+    gobjSetLastDobjColors(arg0, 1, 0);
     D_801CFD08 = arg1[n];
     n = D_80006214(arg0);
     for (i = 0; i < n; i++) {
@@ -28,5 +28,5 @@ void func_801C205C(u8 *arg0, s32 *arg1) {
         func_801C1040(arg1[i], 0, 1);
     }
     *(s16 *)(arg0 + 0x3C) = 0;
-    func_800058DC((s32)arg0, (void *)func_801C220C);
+    gobjSetMidProc((s32)arg0, (void *)func_801C220C);
 }

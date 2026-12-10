@@ -53,8 +53,8 @@ extern f32 D_801DD2DC;
 extern void func_801C9ACC();
 
 void func_801C98B0(func_801C98B0_Arg *arg0, func_801C98B0_Outer **arg1) {
-    func_80005E44((s32)arg0, D_801DA7B8);
-    func_80006214((s32)arg0);
+    dobjCreate((s32)arg0, D_801DA7B8);
+    gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
     (*arg1)->unk30->unk28 = (s32)D_801D9908;
     (*arg1)->unk30->unk0 = 0;
@@ -80,5 +80,5 @@ void func_801C98B0(func_801C98B0_Arg *arg0, func_801C98B0_Outer **arg1) {
     (*arg1)->unk30->unk4F = 0xFF;
     arg0->unk90 = (-1.79999995f);
     arg0->unk94 = -0.5f;
-    func_800058DC((s32)arg0, func_801C9ACC);
+    gobjSetMidProc((s32)arg0, func_801C9ACC);
 }

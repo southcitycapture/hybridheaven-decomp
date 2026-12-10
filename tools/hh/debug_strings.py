@@ -18,7 +18,22 @@ SOURCE = re.compile(r'(?:[A-Za-z]:)?[/\\]?(?:[A-Za-z0-9_.\-]+[/\\])*[A-Za-z_][A-
 INSN = re.compile(r'/\* ([0-9A-F]+) ([0-9A-F]{8}) ([0-9A-F]{8}) \*/[ \t]*(\w+)[ \t]*(.*)')
 LABEL = re.compile(r'^\s*(?:dlabel|glabel|jlabel)\s+(\w+)', re.M)
 RELOC = re.compile(r'%(hi|lo)\((\w+)(?:\s*\+\s*(0x[\dA-Fa-f]+|\d+))?\)')
-SYMBOL = re.compile(r'\bD_([0-9A-Fa-f]{8})(?:\s*\+\s*(0x[\dA-Fa-f]+|\d+))?')
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import symnames      # a variable given a name counts as its address name did (docs/NAMING.md)
+# a data symbol and an optional constant offset: `D_80186F78`, `D_80186F78 + 4`, or a given name (`gSndTicks`)
+def symbol_pattern(names):
+    return re.compile(r'(?<![\w.>])(D_[0-9A-Fa-f]{8}%s)\b(?!\s*\()(?:\s*\+\s*(0x[\dA-Fa-f]+|\d+))?'
+                      % ''.join('|' + re.escape(n) for n in sorted(names, key=lambda n: (-len(n), n))))
+
+
+SYMBOL = symbol_pattern(symnames.DATA_NAMES)
+
+
+def symbol_address(name):
+    """the address of a data symbol named by address (either case) or by symbol_names.tsv, else None"""
+    m = re.fullmatch(r'D_([0-9A-Fa-f]{8})', name)
+    return int(m[1], 16) if m else symnames.ADDRESSES.get(name) if name in symnames.DATA_NAMES else None
 DIRECTIVE = re.compile(r'/\* ([\dA-F]+) ([\dA-F]{8})(?: [\dA-F]+)? \*/\s*\.(\w+)')
 
 
@@ -145,13 +160,12 @@ def asm_references(text):
         if m[1] == 'hi' and op == 'lui':
             hi[(word >> 16) & 31] = (key[0], (word & 0xffff) << 16)
         elif m[1] == 'lo' and op in ('addiu', 'ori') and hi.get((word >> 21) & 31, (None,))[0] == key[0]:
-            address = re.fullmatch(r'D_([0-9A-Fa-f]{8})', key[0])
-            if address:
+            if symbol_address(key[0]) is not None:
                 immediate = word & 0xffff
                 actual = (hi[(word >> 21) & 31][1] + (immediate if immediate < 0x8000 else immediate - 0x10000)) & 0xffffffff
                 if op == 'ori':
                     actual = hi[(word >> 21) & 31][1] | immediate
-                if actual == int(address[1], 16) + key[1]:
+                if actual == symbol_address(key[0]) + key[1]:
                     out.append((actual, pc))
     return out
 
@@ -390,9 +404,9 @@ def mine(root):
                                           insns=insns, targets=asm_references(text),
                                           entries={int(x, 16) for x in re.findall(r'^\s*\.L([0-9A-F]{8}):', text, re.M)})
         for label in LABEL.findall(text):
-            m = re.fullmatch(r'D_([\dA-Fa-f]{8})', label)
-            if m:
-                symbols[(seg, int(m[1], 16))].append(str(path.relative_to(root)))
+            address = symbol_address(label)
+            if address is not None:
+                symbols[(seg, address)].append(str(path.relative_to(root)))
     for path in sorted((root / 'asm/data').rglob('*.s')):
         if '.bss.' in path.name:
             continue
@@ -409,8 +423,9 @@ def mine(root):
     for path in sorted((root / 'src/data').rglob('*.c')):
         seg = path.parts[-2]
         text = uncomment(path.read_text())
-        for m in re.finditer(r'^\s*(?!extern\b)\w+\s+D_([\dA-F]{8})\s*\[', text, re.M):
-            symbols[(seg, int(m[1], 16))].append(str(path.relative_to(root)))
+        for m in re.finditer(r'^\s*(?!extern\b)\w+\s+(\w+)\s*\[', text, re.M):
+            if symbol_address(m[1]) is not None:
+                symbols[(seg, symbol_address(m[1]))].append(str(path.relative_to(root)))
     resolve = lambda seg, address: target_segment(segs, seg, address)
 
     target_anchors = defaultdict(set)
@@ -430,7 +445,7 @@ def mine(root):
         anchors.update(a - delta for a in target_anchors[name])
         preferred = {a - delta for a in target_anchors[name]}
         for _, text in asm_data[name]:
-            anchors.update(int(m[1], 16) - delta for m in re.finditer(r'\bD_([\dA-F]{8})', text))
+            anchors.update(symbol_address(m[1]) - delta for m in SYMBOL.finditer(text))
         covered_until = -1
         for start, end, kind, owner in seg['ranges']:
             previous_end = covered_until
@@ -473,7 +488,7 @@ def mine(root):
                     continue
                 hits = []
                 for m in SYMBOL.finditer(masked):
-                    row = lookup(seg, int(m[1], 16) + int(m[2] or '0', 0))
+                    row = lookup(seg, symbol_address(m[1]) + int(m[2] or '0', 0))
                     if row:
                         hits.append((row, 'c_symbol'))
                 for m in re.finditer(r'"(?:\\.|[^"\\])*"(?:\s*"(?:\\.|[^"\\])*")*', uncomment(body)):

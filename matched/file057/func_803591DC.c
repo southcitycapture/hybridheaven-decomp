@@ -75,13 +75,13 @@ end:
     t = arg0->unk7C ? 0x14 : 0xA;
 #define DD ((func_803591DC_StructD *)D_8038CC10)
     func_801CE330(arg0, 8, arg0->unk6C, arg0->unk70, arg0->unk74, DD->unk34, DD->unk35, DD->unk36, 0xFF, DD->unk34, DD->unk35, DD->unk36, 0, 1, t, v, 0xC);
-    func_80020718(0x10B);
+    sndPlay(0x10B);
     D_8038CC10->unk4C = 1;
     if (arg0->unk7C != 0) {
-        func_800058DC(arg0, func_803593F0);
+        gobjSetMidProc(arg0, func_803593F0);
         return;
     }
     arg0->unk4C = arg0->unk4C + 2;
     arg0->unk4E = arg0->unk4E + 2;
-    func_800058DC(arg0, func_80359520);
+    gobjSetMidProc(arg0, func_80359520);
 }

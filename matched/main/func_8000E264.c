@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern f32 *func_8000522C(s32, s32);
+extern f32 *resSegToAddr(s32, s32);
 extern f32 func_80015214(f32);
 
 typedef struct func_8000E264_StructB {
@@ -32,7 +32,7 @@ s32 func_8000E264(func_8000E264_StructA *arg0, func_8000E264_StructC *arg1, s32 
 
     a2 = arg1->unk2;
     if (a2 != 0) {
-        a1 = func_8000522C(a2, (s32)arg1->unk4);
+        a1 = resSegToAddr(a2, (s32)arg1->unk4);
     } else {
         a1 = arg1->unk4;
     }

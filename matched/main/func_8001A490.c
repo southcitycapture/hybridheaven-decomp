@@ -39,8 +39,8 @@ typedef struct func_8001A490_StructEnt {
 } func_8001A490_StructEnt;
 
 extern func_8001A490_StructTable D_800442E8;
-extern void func_80005E44(s32, void *);
-extern void func_800058DC(s32, void (*)(void));
+extern void dobjCreate(s32, void *);
+extern void gobjSetMidProc(s32, void (*)(void));
 struct func_8001A584_StructObj;
 struct func_8001A584_StructEnt;
 extern struct func_8001A584_StructEnt D_8008EEA0[];
@@ -70,8 +70,8 @@ void func_8001A490(s32 arg0, s32 arg1) {
         E(i).w0E = 0;
         E(i).w10 = 0;
         E(i).w12 = 0;
-        func_80005E44(arg0, values[i]);
+        dobjCreate(arg0, values[i]);
     }
-    func_80005E44(arg0, values[3]);
-    func_800058DC(arg0, (void (*)(void))func_8001A584);
+    dobjCreate(arg0, values[3]);
+    gobjSetMidProc(arg0, (void (*)(void))func_8001A584);
 }

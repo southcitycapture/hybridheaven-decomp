@@ -24,7 +24,7 @@ struct cpuBellowsManMove_StructG {
 extern struct cpuBellowsManMove_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_8022B640(s32);
+extern s32 battleRand(s32);
 struct cpuBellowsManMove_StructQ {
     u8 pad0[0xC];
     struct cpuBellowsManMove_StructO *unkC;
@@ -82,7 +82,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -206,7 +206,7 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
                     *(u16 *)(sp50 + 4) = 0x8000;
                     if (a1->unk6 == a1->unk4 && a1->unk38 == 0) {
                         a1->unk2D8 = 0xA;
-                        a1->unk2D9 = func_8022B640(2);
+                        a1->unk2D9 = battleRand(2);
                     }
                 } else {
                     if (sp40->unk9C == 2) {
@@ -228,32 +228,32 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
         }
         if (a1->unk6 < 0x64) {
             if ((f64)D_801BBBF0.unkB90 < 30.0) {
-                sinVal = func_8001EB64((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
-                cosVal = func_8001EAD0((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
+                sinVal = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
+                cosVal = func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
                 p = sp4C->unk2C;
                 x = p->unk4;
                 y = p->unk8;
                 z = p->unkC;
                 if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
-                    sp56 = (s16)(func_80228C20(arg0) + sp54 + 0x1000) & 0x1FFF;
+                    sp56 = (s16)(battleAngleToOpponent(arg0) + sp54 + 0x1000) & 0x1FFF;
                 } else {
-                    sinVal = func_8001EB64((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF);
-                    cosVal = func_8001EAD0((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF);
+                    sinVal = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF);
+                    cosVal = func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF);
                     p = sp4C->unk2C;
                     x = p->unk4;
                     y = p->unk8;
                     z = p->unkC;
                     if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
-                        sp56 = (s16)(func_80228C20(arg0) + sp54 + 0xC00) & 0x1FFF;
+                        sp56 = (s16)(battleAngleToOpponent(arg0) + sp54 + 0xC00) & 0x1FFF;
                     } else {
-                        sinVal = func_8001EB64((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF);
-                        cosVal = func_8001EAD0((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF);
+                        sinVal = func_8001EB64((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF);
+                        cosVal = func_8001EAD0((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF);
                         p = sp4C->unk2C;
                         x = p->unk4;
                         y = p->unk8;
                         z = p->unkC;
                         if (func_8010843C(x, y, z, sinVal * 20.0f + x, y, z + cosVal * 20.0f) == 0) {
-                            sp56 = (s16)(func_80228C20(arg0) + sp54 - 0xC00) & 0x1FFF;
+                            sp56 = (s16)(battleAngleToOpponent(arg0) + sp54 - 0xC00) & 0x1FFF;
                         }
                     }
                 }
@@ -264,7 +264,7 @@ void cpuBellowsManMove(struct cpuBellowsManMove_StructX *arg0, s32 arg1) {
                 sp40->unk9C = 3;
             }
         } else {
-            sp56 = (s16)(func_80228C20(arg0) + sp54) & 0x1FFF;
+            sp56 = (s16)(battleAngleToOpponent(arg0) + sp54) & 0x1FFF;
             *(s16 *)(sp50 + 6) = (s32)(-func_8001EB64(sp56) * 80.0f);
             *(s16 *)(sp50 + 8) = (s32)(func_8001EAD0(sp56) * 80.0f);
             if (arg0->unk9C == 0x1F) {

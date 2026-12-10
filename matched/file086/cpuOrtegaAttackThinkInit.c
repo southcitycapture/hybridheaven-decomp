@@ -13,7 +13,7 @@ extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
 extern void cpuOrtegaAttackThink();
 extern void func_80229500();
-extern void func_800058DC(void *a, void *b);
+extern void gobjSetMidProc(void *a, void *b);
 
 void cpuOrtegaAttackThinkInit(cpuOrtegaAttackThinkInit_Struct *arg0, void *arg1) {
     void *var_a1;
@@ -32,5 +32,5 @@ void cpuOrtegaAttackThinkInit(cpuOrtegaAttackThinkInit_Struct *arg0, void *arg1)
     func_80229500(arg0, var_a1, var_a2);
     arg0->unkA0 = 5;
     cpuOrtegaChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuOrtegaAttackThink);
+    gobjSetMidProc(arg0, cpuOrtegaAttackThink);
 }

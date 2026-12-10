@@ -16,7 +16,7 @@ extern u16 D_80217C88[];
 extern u16 D_80217C90[];
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
-extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -67,7 +67,7 @@ extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8012C6B4();
+extern s32 randInt();
 
 typedef struct func_80211E34_StructA {
     u8 pad0[0x3C]; u16 unk3C; u8 pad3E[2];
@@ -105,7 +105,7 @@ s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
         if ((func_80150584() == 0) && (func_801C3D20(arg0->unk94, arg0->unk9C, 60.0f) != 0)) {
-            if ((arg0->unk98 - 18.0f <= D_801BBCD0->inner->y) && (D_801BBCD0->inner->y < arg0->unk98 + 3.0f) && (func_80108590(arg0->unk94, arg0->unk98, arg0->unk9C, D_801BBCD0->inner->x, arg0->unk98, D_801BBCD0->inner->z) == 0)) {
+            if ((arg0->unk98 - 18.0f <= D_801BBCD0->inner->y) && (D_801BBCD0->inner->y < arg0->unk98 + 3.0f) && (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, D_801BBCD0->inner->x, arg0->unk98, D_801BBCD0->inner->z) == 0)) {
                 arg0->unk90 = 4;
                 arg0->unk3C = 0;
                 arg1->unk4->unk30->unk48 = 0xFF;
@@ -117,7 +117,7 @@ s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
     case 4:
         arg0->unk40 = 0.0f;
         arg0->unk48 = 0.0f;
-        sp6A = (s16)(func_8012C6B4(0x555) + D_801BBCD0->inner->angle - 0x2AA) & 0x1FFF;
+        sp6A = (s16)(randInt(0x555) + D_801BBCD0->inner->angle - 0x2AA) & 0x1FFF;
         sp74 = func_8001EAD0((s16)sp6A) * 40.0f + D_801BBCD0->inner->x;
         sp70 = func_8001EB64((s16)sp6A) * 40.0f + D_801BBCD0->inner->z;
         sp6A = func_8001EF38(D_801BBCD0->inner->x - arg0->unk94, D_801BBCD0->inner->z - arg0->unk9C);
@@ -203,7 +203,7 @@ s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
         sp6A = func_8001EF38(arg0->unk40, arg0->unk48);
         speed = func_8002FC20(arg0->unk48 * arg0->unk48 + arg0->unk40 * arg0->unk40);
         if ((f64)speed < 6.0) speed = 6.0f;
-        if (func_80108590(arg0->unk94, arg0->unk98, arg0->unk9C, func_8001EAD0((s16)sp6A) * speed + arg0->unk94, arg0->unk98, func_8001EB64((s16)sp6A) * speed + arg0->unk9C)) {
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98, arg0->unk9C, func_8001EAD0((s16)sp6A) * speed + arg0->unk94, arg0->unk98, func_8001EB64((s16)sp6A) * speed + arg0->unk9C)) {
             sp6A = func_8001EF38(D_801BBF44[2], D_801BBF54);
             arg0->unk40 = (f64)func_8001EAD0((s16)sp6A) * 3.0;
             arg0->unk48 = (f64)func_8001EB64((s16)sp6A) * 3.0;

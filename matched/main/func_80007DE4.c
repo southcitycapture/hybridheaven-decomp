@@ -35,7 +35,7 @@ typedef struct {
     u8 pad2[0xC];
     func_80007DE4_StructIn *p;
 } func_80007DE4_StructA;
-extern s32 func_8000671C(void);
+extern s32 gmtxAlloc(void);
 extern func_80007DE4_StructV *gvpAlloc(void);
 extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
 extern void func_8002A2C8(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -48,8 +48,8 @@ void func_80007DE4(func_80007DE4_StructA *arg0) {
     s32 sp38;
     func_80007DE4_StructV *v;
 
-    sp3C = func_8000671C();
-    sp38 = func_8000671C();
+    sp3C = gmtxAlloc();
+    sp38 = gmtxAlloc();
     v = gvpAlloc();
     arg0->matrix = sp3C;
     D_800892B0.arg = (func_80008F30_StructArg *)arg0;

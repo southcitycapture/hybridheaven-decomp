@@ -24,5 +24,5 @@ void func_801C56B8(struct func_801C56B8_Struct *arg0, s32 arg1) {
     } else {
         func_8001B204(5, 0x7D0, 0x9E, D_801CF170, 6);
     }
-    func_800058DC(arg0, func_801C1DB8);
+    gobjSetMidProc(arg0, func_801C1DB8);
 }

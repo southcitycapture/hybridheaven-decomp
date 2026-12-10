@@ -58,7 +58,7 @@ void func_80364D2C(s32 arg0, s32 arg1) {
     sp38 = D_803869EC;
     if (sp50->unk2F8 != 0) {
         sp29 = D_803643CC(arg0, arg1);
-        func_80006214(sp54);
+        gobjCollectDobjs(sp54);
         func_80360400(&sp2C, sp54, D_8008DA88);
         D_80006214(arg0);
         if (t0->unk2D8 == 0xA || t0->unk2D8 == 9) {

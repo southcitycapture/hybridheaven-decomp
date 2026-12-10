@@ -22,8 +22,8 @@ struct cpuGoldfishManChooseAttack_Struct2 {
 };
 
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 s32 cpuGoldfishManChooseAttack(struct cpuGoldfishManChooseAttack_Struct0 *arg0, struct cpuGoldfishManChooseAttack_Struct1 *arg1, struct cpuGoldfishManChooseAttack_Struct2 *arg2) {
     if ((f64) *(f32 *) &D_801BC3D8[0x3A8] > 15.0) {
@@ -35,13 +35,13 @@ s32 cpuGoldfishManChooseAttack(struct cpuGoldfishManChooseAttack_Struct0 *arg0, 
     } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2U;
         arg0->unk9A = (s16) (arg0->unk9A | 2);
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
-    } else if (func_8022B640(0xA) < 7) {
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
+    } else if (battleRand(0xA) < 7) {
         arg1->unk2D8 = 0U;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else {
         arg1->unk2D8 = 1U;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     }
     arg0->unkA1 = (u8) arg1->unk2D8;
     arg0->unkA2 = (u8) arg1->unk2D9;

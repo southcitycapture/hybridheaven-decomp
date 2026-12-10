@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_800058DC(void *, void (*)(void));
+extern void gobjSetMidProc(void *, void (*)(void));
 extern void func_800179B0(void *);
 extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_800208C4(s32);
@@ -26,6 +26,6 @@ void func_80241024(func_80241024_Struct *arg0, s32 arg1) {
     }
     if (temp >= 0x3C) {
         func_800179B0(D_802469F0);
-        func_800058DC(arg0, (void (*)(void)) func_802410C8);
+        gobjSetMidProc(arg0, (void (*)(void)) func_802410C8);
     }
 }

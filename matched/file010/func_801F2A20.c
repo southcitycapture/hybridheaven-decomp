@@ -29,7 +29,7 @@ struct func_801F2A20_Arg1 {
 extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 extern void obj012Main(obj012Main_Arg0 *arg0, s32 arg1);
 
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 void func_801F2A20(struct func_801F2A20_Arg0 *arg0, struct func_801F2A20_Arg1 *arg1) {
     struct func_801F2A20_Struct30 *p;
     u32 v;
@@ -39,7 +39,7 @@ void func_801F2A20(struct func_801F2A20_Arg0 *arg0, struct func_801F2A20_Arg1 *a
 
     if (func_8012AAE8(arg0, p->unk4, (f32)((f64)(f32)(s16)(v >> 16) + 0.5), p->unkC, (f32)(v & 0xFFFF)) == 0) {
         arg0->unk24->unk30->unk8 = (f32)((f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5);
-        func_800058DC((s32)arg0, obj012Main);
+        gobjSetMidProc((s32)arg0, obj012Main);
     }
     if ((arg0->unk38->unk18 >> 8) & 0xFF) {
         arg1->unk4->unk30->unk8 = arg1->unk0->unk30->unk8;

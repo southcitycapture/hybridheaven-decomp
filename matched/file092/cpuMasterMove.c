@@ -24,7 +24,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s16 func_80228C20(void *);
+extern s16 battleAngleToOpponent(void *);
 extern s32 func_80228D90(void *);
 extern s32 func_802291FC(void *, void *, void *, s32);
 #define G ((struct cpuMasterMove_StructG *)&D_801BBBF0)
@@ -62,18 +62,18 @@ void cpuMasterMove(struct cpuMasterMove_StructA *arg0, s32 arg1) {
             if (arg0->unk92 == 0) {
                 state.p[0x390] = 0;
                 if ((G->unkB90 < 40.0f) && (state.p[0x390] != 1)) {
-                    sp2C = func_8001EB64((s16)((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF));
-                    if (func_8010843C(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (func_8001EAD0((s16)((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF)) * 40.0f)) != 0) {
-                        sp2C = func_8001EB64((s16)((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF));
-                        if (func_8010843C(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (func_8001EAD0((s16)((s16)(func_80228C20(arg0) + 0x400) & 0x1FFF)) * 40.0f)) == 0) {
-                            sp4E = (s16)(func_80228C20(arg0) + sp4C + 0x400) & 0x1FFF;
+                    sp2C = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF));
+                    if (func_8010843C(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF)) * 40.0f)) != 0) {
+                        sp2C = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF));
+                        if (func_8010843C(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) + 0x400) & 0x1FFF)) * 40.0f)) == 0) {
+                            sp4E = (s16)(battleAngleToOpponent(arg0) + sp4C + 0x400) & 0x1FFF;
                         }
-                        sp2C = func_8001EB64((s16)((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF));
-                        if (func_8010843C(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (func_8001EAD0((s16)((s16)(func_80228C20(arg0) - 0x400) & 0x1FFF)) * 40.0f)) == 0) {
-                            sp4E = (s16)((func_80228C20(arg0) + sp4C) - 0x400) & 0x1FFF;
+                        sp2C = func_8001EB64((s16)((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF));
+                        if (func_8010843C(position.x = sp44->coords[1], position.y = sp44->coords[2], position.z = sp44->coords[3], (sp2C * 40.0f) + position.x, position.y, position.z + (func_8001EAD0((s16)((s16)(battleAngleToOpponent(arg0) - 0x400) & 0x1FFF)) * 40.0f)) == 0) {
+                            sp4E = (s16)((battleAngleToOpponent(arg0) + sp4C) - 0x400) & 0x1FFF;
                         }
                     } else {
-                        sp32 = func_80228C20(arg0);
+                        sp32 = battleAngleToOpponent(arg0);
                         sp4E = (s16)((func_8001EAD0((s16)(arg0->unk9C << 8)) * 1024.0f) + (f32)(sp32 + 0x1000) + (f32)sp4C) & 0x1FFF;
                     }
                     sp48->unk2 = 0x2000;

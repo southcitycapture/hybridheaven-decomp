@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_80242714(void *);
-void func_800058DC(void *, void (*)());
+void gobjSetMidProc(void *, void (*)());
 extern s32 func_80010550();
 struct func_80242C60_Cfg {
     s32 unk0;
@@ -36,19 +36,19 @@ void func_8024368C(struct func_8024368C_Struct *arg0, s32 arg1) {
         if ((arg0->unk30 & 8) || (arg0->unk30 & 0x80)) {
             (*pp)->unk78 = 1;
             arg0->unk94 = 0x40;
-            func_800058DC(arg0, (void (*)())D_802438BC);
+            gobjSetMidProc(arg0, (void (*)())D_802438BC);
             return;
         }
         if (func_8012CE9C(arg1, p, D_80258DB0, 10) == 0) {
             func_80010550(arg1, *pp);
             if (arg0->unk94-- == 0) {
                 (*pp)->unk78 = 1;
-                func_800058DC(arg0, func_80242E5C);
+                gobjSetMidProc(arg0, func_80242E5C);
                 return;
             }
             if (func_8012A564(arg0, 1.8e+02f) == 0) {
                 (*pp)->unk78 = 1;
-                func_800058DC(arg0, func_80242E5C);
+                gobjSetMidProc(arg0, func_80242E5C);
             }
         }
     }

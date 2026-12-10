@@ -18,7 +18,7 @@ typedef struct func_80249970_StructObj {
 void func_80249970(func_80249970_StructObj *arg0, func_80249970_StructInner **arg1) {
     func_80249970_StructSub *temp_v0;
     s32 temp_a1;
-    extern void func_800058DC();
+    extern void gobjSetMidProc();
     extern void func_802499E8();
 
     temp_a1 = arg0->unk5C;
@@ -28,6 +28,6 @@ void func_80249970(func_80249970_StructObj *arg0, func_80249970_StructInner **ar
     temp_v0 = (*arg1)->unk2C;
     if (temp_v0->unk12 >= 0xFDD) {
         temp_v0->unk12 = 0xFDD;
-        func_800058DC(arg0, func_802499E8, arg1);
+        gobjSetMidProc(arg0, func_802499E8, arg1);
     }
 }

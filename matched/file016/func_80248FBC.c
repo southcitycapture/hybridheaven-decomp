@@ -3,7 +3,7 @@ extern s8 D_80249CB4;
 extern s32 D_8024F518;
 extern u8 D_8024F51E[];
 extern u8 D_8024F51F;
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 func_80010550();
 typedef struct func_80248DE0_StructCBC {
     s32 unk0;
@@ -23,7 +23,7 @@ typedef struct {
     u8 b;
 } func_80248FBC_Ent;
 
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_801518D4(u8, u8, s32);
 void func_802491C8(s32 arg0, s32 arg1);
 
@@ -67,7 +67,7 @@ void func_80248FBC(func_80248FBC_Arg0 *arg0, s32 arg1) {
                         if (D_80249DA0[*(u8 *)&D_80249CB4 + 1].p == NULL) {
                             if (D_8024F518 == 5) {
                                 D_8024F518 = 6;
-                                func_80020718(0x174);
+                                sndPlay(0x174);
                                 func_801518D4(0, 7, 6);
                             }
                             func_800111E0(arg1, &a3->unk6);
@@ -92,6 +92,6 @@ void func_80248FBC(func_80248FBC_Arg0 *arg0, s32 arg1) {
             }
         }
     } else {
-        func_800058DC((void *)arg0, func_802491C8);
+        gobjSetMidProc((void *)arg0, func_802491C8);
     }
 }

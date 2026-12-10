@@ -18,9 +18,9 @@ void func_80246D34(struct func_80246D34_Struct *arg0, s32 arg1) {
     if ((arg0->unk90++ >= 0x1E) && (func_80011140(arg1, sp2C, D_80252994, 0xF) != 0)) {
         func_8013A1B4(arg1, D_80252994, 0xFFFFFF);
         if (D_801BBCD8->unk2C->unk38 < 500.0f) {
-            func_80020718(0x1B5);
+            sndPlay(0x1B5);
         }
         arg0->unk90 = 0;
-        func_800058DC(arg0, &func_80246E34);
+        gobjSetMidProc(arg0, &func_80246E34);
     }
 }

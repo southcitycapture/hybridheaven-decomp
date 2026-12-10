@@ -33,8 +33,8 @@ struct func_80248C04_StrGlob {
     u16 unkF0C;
 };
 #define G ((struct func_80248C04_StrGlob *) &D_801BBBF0)
-extern void func_80005700(void *arg0);
-extern void func_80020718(s32);
+extern void gobjDestroy(void *arg0);
+extern void sndPlay(s32);
 extern s32 func_801518D4(u8, u8, s32);
 
 
@@ -109,7 +109,7 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
         if ((f64)G.unkE0->unk2C->unk8 < -400.0) {
             NODES[0]->unk30->unk8 = -520.0f;
             NODES[0]->unk30->unkC = 490.0f;
-            func_80005700((void *)D_8024F510);
+            gobjDestroy((void *)D_8024F510);
             D_8024F518 = 14;
             return;
         }
@@ -135,7 +135,7 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
     case 2:
         func_80249284();
         if (anim->unk1C == 0x03480042) {
-            func_80020718(0x1FA);
+            sndPlay(0x1FA);
             D_8024F518 = 3;
         }
         break;
@@ -143,7 +143,7 @@ void obj096Main(obj096Main_StructObj *arg0, void *arg1) {
         func_80249284();
         NODES[1]->unk30->unkC -= 0.5;
         if ((f64)NODES[1]->unk30->unkC <= 10.0) {
-            func_80020718(0x1FC);
+            sndPlay(0x1FC);
             arg0->unkA0 = 0.0f;
             D_8024F518 = 4;
         }
@@ -193,7 +193,7 @@ loop6:
         return;
     }
     case 9: {
-        func_80020718(0x176);
+        sndPlay(0x176);
         for (i = 0; i < 2; i = (i + 1) & 0xFF) {
             NODES[i]->unk30->unk8 = -340.5f;
             NODES[i]->unk30->unkC = 310.5f;
@@ -219,8 +219,8 @@ loop6:
     }
     case 11: {
         if ((f64)arg0->unkA0 < 0.01) {
-            func_80020718(0x175);
-            func_80020718(0x1FA);
+            sndPlay(0x175);
+            sndPlay(0x1FA);
             func_801518D4(0, 7, 6);
             i = 0;
 loop11a:
@@ -249,7 +249,7 @@ loop11a:
     }
     case 12: {
         if ((f64)(NODES[1]->unk30->unkC += 0.5) >= (f64)NODES[0]->unk30->unkC + 30.0) {
-            func_80020718(0x1FC);
+            sndPlay(0x1FC);
             func_801FBB20();
             D_8024F518 = 13;
             func_8011AAF4(FILEPATH, 0x254, arg0, 2, 1, 10.0f, 84.7f, -499.7f, 522.5f, 10.0f, 39.5f, -505.9f, 499.7f, 0.0f, 35.0f, -1, -1);

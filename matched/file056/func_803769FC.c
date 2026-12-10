@@ -20,9 +20,9 @@ struct func_803769FC_Obj {
 };
 
 extern s32 func_803757E0(void *, s32, s32, s32);
-extern s32 func_8012A774(void *, s16, s32);
+extern s32 objTurnToAngle(void *, s16, s32);
 extern s16 D_801BBD84;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80376A80();
 
 void func_803769FC(struct func_803769FC_Obj *arg0, s32 arg1) {
@@ -30,10 +30,10 @@ void func_803769FC(struct func_803769FC_Obj *arg0, s32 arg1) {
 
     sp1C = arg0->unk5C;
     if (func_803757E0(arg0, arg1, 1, (arg0->unk38->unk10 >> 8) & 0xFF) == 0) {
-        if (func_8012A774(arg0, arg0->unk38->unkC, 0x80) != 0) {
+        if (objTurnToAngle(arg0, arg0->unk38->unkC, 0x80) != 0) {
             sp1C->unk78 = 1;
             D_801BBD84 = 2;
-            func_800058DC(arg0, &func_80376A80);
+            gobjSetMidProc(arg0, &func_80376A80);
         }
     }
 }

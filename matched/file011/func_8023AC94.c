@@ -1,6 +1,6 @@
 #include "context.h"
 extern struct func_8023A2BC_Struct D_80240880;
-extern s32 func_801453CC(s32, s32, s32, u8, s32, s32, s32);
+extern s32 dobjPulseColors(s32, s32, s32, u8, s32, s32, s32);
 
 
 struct func_8023AC94_Obj {
@@ -20,8 +20,8 @@ struct func_8023AC94_Top {
 };
 
 void func_8023AC94(void) {
-    func_801453CC((s32)((struct func_8023AC94_Top *)&D_80240880)->unk4, 0x180, 5, 0x1A, 1, 3, 0x1A);
-    func_801453CC((s32)((struct func_8023AC94_Top *)&D_80240880)->unk4->unk10, 0, 5, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors((s32)((struct func_8023AC94_Top *)&D_80240880)->unk4, 0x180, 5, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors((s32)((struct func_8023AC94_Top *)&D_80240880)->unk4->unk10, 0, 5, 0x1A, 1, 3, 0x1A);
     if (((struct func_8023AC94_Top *)&D_80240880)->unk20 == 0) {
         ((struct func_8023AC94_Top *)&D_80240880)->unk4->unk22 = 0;
     } else {

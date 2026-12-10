@@ -6,8 +6,8 @@ void func_8038259C(struct func_803813A8_StructA *arg0, struct func_803813A8_Stru
     struct func_803813A8_Struct16 sp28;
     sp28 = D_80164F40;
     sp28.b = 0x80000600;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0x4B5, 0);
     func_8012D918(arg0, 0x4B5, 2, 0, 0);
     (*arg1)->unk30->unk24 = 0x300;

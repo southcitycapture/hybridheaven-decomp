@@ -59,5 +59,5 @@ void func_8035C048(func_8035C048_StructArg *arg0, void *arg1) {
     if (inner->unk22 & 1) {
         func_800113D0(arg1, &inner->unk22);
     }
-    func_800058DC(arg0, (void *)func_8035C11C);
+    gobjSetMidProc(arg0, (void *)func_8035C11C);
 }

@@ -186,7 +186,7 @@ s32 colRayCast(colRayCast_StructArg *arg0) {
             }
             if (!(maxx < (f32)lo0) && !((f32)hi0 < minx) && !(maxy < (f32)lo1) && !((f32)hi1 < miny) &&
                 !(maxz < (f32)lo2) && !((f32)hi2 < minz) &&
-                ((s32 (*)(u8, s16 *))D_801BBAD4)(arg0->node[offset].type, p) != 0) {
+                ((s32 (*)(u8, s16 *))gColSurfaceFilter)(arg0->node[offset].type, p) != 0) {
                 nx = e1y * e2z - e2y * e1z;
                 ny = e2x * e1z - e1x * e2z;
                 nz = e1x * e2y - e2x * e1y;

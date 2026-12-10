@@ -1,6 +1,6 @@
 #include "context.h"
 extern s32 func_80011258(s32 *, u16 *);
-extern void func_80006214(void *);
+extern void gobjCollectDobjs(void *);
 extern u8 D_8008DA88[];
 extern u8 D_8038CC62;
 typedef struct func_8036B158_Struct { u8 pad[0x5C]; s32 unk5C; } func_8036B158_Struct;
@@ -27,14 +27,14 @@ void func_8036B158(func_8036B158_Struct *arg0, s32 arg1) {
     v0[0x374] = v0[0x374] - 1;
     if (v0[0x374] < 0) {
         func_80011258(arg1, v1 + 0x22);
-        func_80006214(a2);
+        gobjCollectDobjs(a2);
         func_80011258((s32)D_8008DA88, sp24 + 0x22);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         v0[0x374] = 0;
         return;
     }
     func_800111E0(arg1, v1 + 0x22);
-    func_80006214(a2);
+    gobjCollectDobjs(a2);
     func_800111E0((s32)D_8008DA88, sp24 + 0x22);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
 }

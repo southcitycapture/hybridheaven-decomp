@@ -4,14 +4,14 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
+extern void battleCpuClearPad();
 extern void cpuFile069AttackThinkInit();
 extern void cpuFile069MoveInit();
-extern void func_8022B350();
 extern void func_8022B394();
 extern void func_8022B4A4();
 
 u32 D_8038DA30[0x24] = {
-    0x00000000, (u32)D_80000000, (u32)func_8022B350, (u32)cpuFile069MoveInit,
+    0x00000000, (u32)D_80000000, (u32)battleCpuClearPad, (u32)cpuFile069MoveInit,
     (u32)func_8022B394, 0x00000000, (u32)D_80000000, 0x00000000,
     (u32)cpuFile069AttackThinkInit, (u32)func_8022B4A4, 0x00000000, 0x00000000,
     0xA3C3A3D0, 0xA3D528A4, 0xD5A4B8A4, 0xC4A4DCC3,

@@ -24,7 +24,7 @@ void func_8037A960(func_8037A320_StructA *arg0, s32 arg1) {
                 e->h4 = 0;
                 e->h6 = 0;
                 func_8013A28C(arg1, *e);
-                func_800058DC(arg0, func_8037AA80);
+                gobjSetMidProc(arg0, func_8037AA80);
             }
         }
     }

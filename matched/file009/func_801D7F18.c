@@ -1,7 +1,7 @@
 #include "common.h"
 
 s32 func_80133A24(s32);
-void func_80150314(void *, s32);
+void doorSetKind(void *, s32);
 
 
 typedef struct {
@@ -102,7 +102,7 @@ case3:
     g = (f64) arg0->unk94 + p->unk8;
     arg0->unk94 = g;
     if ((f32) (u32) p->unk6 <= g) {
-        func_80150314(arg0, 0xE);
+        doorSetKind(arg0, 0xE);
         arg0->unkA0 = 8;
         func_801C3B5C();
         return 0;

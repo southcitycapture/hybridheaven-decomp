@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern void func_802429A8();
 
 typedef struct func_80242958_Struct04 {
@@ -35,5 +35,5 @@ void func_80242958(func_80242958_Struct0 *arg0, s32 arg1) {
     temp_t7 = arg0;
     temp_v0 = temp_t7->unk24->unk2C;
     temp_v0->unk4 = temp_v0->unk4 - 800.0f;
-    func_800058DC(arg0, func_802429A8);
+    gobjSetMidProc(arg0, func_802429A8);
 }

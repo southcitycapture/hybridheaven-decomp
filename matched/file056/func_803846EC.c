@@ -52,7 +52,7 @@ void func_803846EC(struct func_803846EC_StructArg0 *arg0, struct func_803846EC_S
         temp_v0 = (*arg1)->unk30;
         temp_v0->unk4B -= 0x20;
         if ((s32) (*arg1)->unk30->unk4B < 0x20) {
-            func_80005700();
+            gobjDestroy();
         }
     }
 }

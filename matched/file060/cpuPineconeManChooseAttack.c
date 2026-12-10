@@ -27,8 +27,8 @@ struct cpuPineconeManChooseAttack_Arg2 {
 };
 
 void func_802294BC(void *);
-void func_80229CE0(void *, void *, s32);
-s32 func_8022B640(s32);
+void battleCpuPickTechnique(void *, void *, s32);
+s32 battleRand(s32);
 
 void cpuPineconeManChooseAttack(struct cpuPineconeManChooseAttack_Arg0 *arg0, struct cpuPineconeManChooseAttack_Arg1 *arg1, struct cpuPineconeManChooseAttack_Arg2 *arg2)
 {
@@ -43,12 +43,12 @@ void cpuPineconeManChooseAttack(struct cpuPineconeManChooseAttack_Arg0 *arg0, st
     if (arg2->unk388 < 6)
   {
     arg1->unk2D8 = 1;
-    func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+    battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
   }
   else
   {
     arg1->unk2D8 = 1;
-    func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+    battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     arg0->unk93 = (arg0->unk92 = 0);
   }
   arg0->unkA1 = arg1->unk2D8;

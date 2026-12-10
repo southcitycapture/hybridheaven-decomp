@@ -36,6 +36,6 @@ void func_802503CC(struct func_802503CC_Struct *arg0, struct func_802503CC_Arg1 
         for (var_s0 = 0; var_s0 < func_801516CC(D_8025DE00); var_s0++) {
             func_80151700(D_8025DE00, var_s0 & 0xFF, D_8017BAD8);
         }
-        func_800058DC(arg0, func_802504AC);
+        gobjSetMidProc(arg0, func_802504AC);
     }
 }

@@ -32,8 +32,8 @@ void func_80207814(func_80207814_Arg0 *arg0, func_80207814_Outer **arg1) {
     func_80207814_Struct sp;
     sp = *(func_80207814_Struct *)&D_80164F40;
     sp.w[1] = 0x80000600;
-    func_80005E44(arg0, &sp);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xD0, 0);
     (*arg1)->unk30->unk24 |= 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80217B00 | 0x40000000;

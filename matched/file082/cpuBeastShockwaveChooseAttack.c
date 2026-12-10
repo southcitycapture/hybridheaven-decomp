@@ -22,8 +22,8 @@ struct cpuBeastShockwaveChooseAttack_StructC {
 };
 
 void func_802294BC(void *);
-void func_80229CE0(void *, void *, s32);
-s32 func_8022B640(s32);
+void battleCpuPickTechnique(void *, void *, s32);
+s32 battleRand(s32);
 
 void cpuBeastShockwaveChooseAttack(void *arg0, void *arg1, void *arg2) {
     struct cpuBeastShockwaveChooseAttack_StructA *a0;
@@ -39,12 +39,12 @@ void cpuBeastShockwaveChooseAttack(void *arg0, void *arg1, void *arg2) {
     } else if (((u32) (a2->unk30 << 0xB) >> 0x1E) != 0) {
         func_802294BC(arg1);
         a0->unk9A = 8;
-    } else if (func_8022B640(2) == 0) {
+    } else if (battleRand(2) == 0) {
         a1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else {
         a1->unk2D8 = 1;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     }
     a0->unkA1 = a1->unk2D8;
     a0->unkA2 = a1->unk2D9;

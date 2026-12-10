@@ -40,12 +40,12 @@ void func_801C2170(func_801C2170_StructArg *arg0, s32 arg1) {
     func_8012AEE0(arg0, G2->unkF04);
     arg0->unk24->unk2C->unk12 -= G2->unkF0C;
     if (func_8012AE54(arg0, G2->unk198, G2->unk1A0, 3.0f) == 0) {
-        func_800058DC(arg0, func_801C1B38);
+        gobjSetMidProc(arg0, func_801C1B38);
         return;
     }
     if (G2->unk194 == 1U) {
         sp2C->unk78 = 1;
-        func_800058DC(arg0, func_801C1B38);
+        gobjSetMidProc(arg0, func_801C1B38);
         return;
     }
     if (func_8012CE9C(arg1, sp2C, *(func_801C2494_Struct388500 *)&D_801E0B00, 10) == 0) {

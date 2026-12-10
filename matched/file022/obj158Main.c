@@ -11,8 +11,8 @@ typedef struct obj158Main_Outer {
 } obj158Main_Outer;
 
 extern s32 func_80133A24(s32);
-extern void func_8024247C();
-extern void func_800058DC(s32 arg0, void *arg1);
+extern void obj158Fall();
+extern void gobjSetMidProc(s32 arg0, void *arg1);
 
 void obj158Main(obj158Main_Outer *arg0, void *arg1) {
     if ((arg0->unk38->unk10 >> 0x18) != 0) {
@@ -23,6 +23,6 @@ void obj158Main(obj158Main_Outer *arg0, void *arg1) {
     }
     if (func_80133A24(0x1F0) != 0) {
 block_4:
-        func_800058DC(arg0, func_8024247C);
+        gobjSetMidProc(arg0, obj158Fall);
     }
 }

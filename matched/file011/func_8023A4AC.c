@@ -5,11 +5,11 @@ struct func_8023A4AC_Struct {
     s32 unk98;
 };
 
-extern s32 func_8013C8F0(s32, s32);
+extern s32 battleComboCanUse(s32, s32);
 
 s32 func_8023A4AC(struct func_8023A4AC_Struct *arg0, u8 arg1) {
     s32 field;
 
     field = arg0->unk98;
-    return func_8013C8F0(field, ((arg1 + 2) & 0xFF) % 5 & 0xFF);
+    return battleComboCanUse(field, ((arg1 + 2) & 0xFF) % 5 & 0xFF);
 }

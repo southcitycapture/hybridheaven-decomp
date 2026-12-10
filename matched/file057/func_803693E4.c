@@ -11,8 +11,8 @@ typedef struct func_80369094_Struct {
 } func_80369094_Struct;
 extern struct func_80369094_Struct D_801BC03C;
 extern struct func_80369094_Struct D_801BC3D8;
-extern void func_800058DC(s32, void *);
-s32 func_80006214();
+extern void gobjSetMidProc(s32, void *);
+s32 gobjCollectDobjs();
 s32 func_80010550(void *, s32);
 typedef struct func_80368E58_Struct { s32 a; s32 b; s32 c; } func_80368E58_Struct;
 extern void func_8013A28C(s32, func_80368E58_Struct);
@@ -57,7 +57,7 @@ typedef struct func_803693E4_StructRet {
 extern void func_8022C0A0(void);
 extern void func_80231CEC(void);
 extern void func_8035EF60();
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 extern func_80368E58_Struct D_80385650;
 extern void func_8035DF80();
 extern struct func_80369094_Struct *D_803677B0(u8);
@@ -91,13 +91,13 @@ void func_803693E4(func_80367C30_Struct *arg0, s32 arg1) {
                 c = a->unk2D9;
                 if (c != 0x4F) {
                     c = a->unk2D9 = 0x4F;
-                    a->unk2D4 = D_801842A0 + c * 0x1C;
+                    a->unk2D4 = gTechTable + c * 0x1C;
                 }
             } else {
                 c = a->unk2D9;
                 if (c < 0x25 || (c >= 0x4E && c != 0x4E)) {
                     c = a->unk2D9 = 0x4E;
-                    a->unk2D4 = D_801842A0 + c * 0x1C;
+                    a->unk2D4 = gTechTable + c * 0x1C;
                 }
             }
             t = (func_80368E58_Struct *)D_803677B0(c);
@@ -108,8 +108,8 @@ void func_803693E4(func_80367C30_Struct *arg0, s32 arg1) {
             sa->unk82 = sb->unk82 = 0;
             sa->unk80 = sb->unk80 = 2;
             func_80374F04((s32)arg0, 1.0f);
-            func_800058DC((s32)arg0, func_80368374);
-            func_800058DC((s32)o, func_80368374);
+            gobjSetMidProc((s32)arg0, func_80368374);
+            gobjSetMidProc((s32)o, func_80368374);
             return;
         }
         if (a->unk2D8 == 0x11 && a->unk2DA != 0) {
@@ -122,15 +122,15 @@ void func_803693E4(func_80367C30_Struct *arg0, s32 arg1) {
         func_8013A28C(arg1, *t);
         a->b30_7 = 0;
         a->b38_0 = 1;
-        func_800058DC((s32)arg0, func_8035DF80);
+        gobjSetMidProc((s32)arg0, func_8035DF80);
         sb->v = D_80385650;
         t = &sb->v;
         if (b->b30_9 == 3) ((u16 *)t)[3] ^= 0x10;
-        func_80006214(o);
+        gobjCollectDobjs(o);
         func_8013A28C((s32)D_8008DA88, *t);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         b->b30_7 = 0;
         b->b38_0 = 1;
-        func_800058DC((s32)o, func_8035DF80);
+        gobjSetMidProc((s32)o, func_8035DF80);
     }
 }

@@ -1,6 +1,6 @@
 #include "context.h"
 extern u16 D_801BCAE0;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 
 
 typedef struct func_801EFD14_Obj {
@@ -24,7 +24,7 @@ void func_801EFD14(func_801EFD14_Struct *arg0, s32 arg1) {
     temp_v1 = temp_a1->unk1C;
     if (temp_v1 == 0x01680041) {
         D_801BCAE0 = 0x80;
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
     } else if (temp_v1 != 0x03480010) {
         func_80011140(arg1, temp_a1, D_80216BCC, 0x14);
     } else {

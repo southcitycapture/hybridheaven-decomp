@@ -67,9 +67,9 @@ typedef struct func_8014F400_Struct_G {
 #define GG ((func_8014F400_Struct_G *)D_801BBBF0)
 #define TBL ((func_8014F400_Struct_Table *)D_8018294C)
 
-extern void *func_80005670(void *, s32 *);
+extern void *gobjCreateChild(void *, s32 *);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern u8 D_801826AC[];
+extern u8 gDoorFrontCamDesc[];
 void func_8014F400(arg0)
     func_8014F400_Struct *arg0;
 {
@@ -108,5 +108,5 @@ void func_8014F400(arg0)
     GG->unk1F4 = GG->unkE8->unk2C->unk3C;
     GG->unk1F8 = GG->unkE8->unk2C->unk40;
     GG->unk1FC = GG->unkE8->unk2C->unk44;
-    func_80005670(arg0, D_801826AC);
+    gobjCreateChild(arg0, gDoorFrontCamDesc);
 }

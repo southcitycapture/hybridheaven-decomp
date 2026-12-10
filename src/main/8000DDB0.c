@@ -15,8 +15,8 @@ void dmaReadRomBusy(u32 a0, void *a1, s32 a2) {
 }
 
 
-extern s32 func_80005E44(s32, s32);
-extern s32 func_80005FAC(s32, s32, s32);
+extern s32 dobjCreate(s32, s32);
+extern s32 dobjCreateChild(s32, s32, s32);
 
 typedef struct dobjCreateTree_StructEntry {
     u16 index;
@@ -33,12 +33,12 @@ u16 dobjCreateTree(s32 arg0, dobjCreateTree_StructEntry *arg1) {
 
     result = 0;
     count = arg1->index;
-    temp = func_80005E44(arg0, arg1->value);
+    temp = dobjCreate(arg0, arg1->value);
     arg1++;
     objects[0] = temp;
     if (temp != 0) {
         for (i = 1; i < count; i++, arg1++) {
-            temp = func_80005FAC(arg0, objects[arg1->index], arg1->value);
+            temp = dobjCreateChild(arg0, objects[arg1->index], arg1->value);
             objects[i] = temp;
             if (temp == 0) {
                 result = 1;
@@ -55,9 +55,9 @@ u16 dobjCreateTree(s32 arg0, dobjCreateTree_StructEntry *arg1) {
 const u8 D_8004C790[0x30] =
     "err mot_set_suu = 0!! in RotatePolygon2_parts\n\000";
 
-#define func_8000522C func_8000522C__func_8000DEC8
+#define resSegToAddr resSegToAddr__func_8000DEC8
 #define func_80015214 func_80015214__func_8000DEC8
-extern f32 *func_8000522C(u16, s32);
+extern f32 *resSegToAddr(u16, s32);
 extern f32 func_80015214(f32);
 
 typedef struct func_8000DEC8_StructSub {
@@ -80,14 +80,14 @@ typedef struct func_8000DEC8_StructArg {
     s32 unk4;
 } func_8000DEC8_StructArg;
 
-#undef func_8000522C
+#undef resSegToAddr
 #undef func_80015214
-#define func_8000522C func_8000522C__func_8000DEC8_d2e36d4c
+#define resSegToAddr resSegToAddr__func_8000DEC8_d2e36d4c
 #define func_8000DEC8_StructArg func_8000DEC8_StructArg__func_8000DEC8_d2e36d4c
 #define func_8000DEC8_StructObj func_8000DEC8_StructObj__func_8000DEC8_d2e36d4c
 #define func_8000DEC8_StructSub func_8000DEC8_StructSub__func_8000DEC8_d2e36d4c
 #define func_80015214 func_80015214__func_8000DEC8_d2e36d4c
-extern f32 *func_8000522C(u16, s32);
+extern f32 *resSegToAddr(u16, s32);
 extern f32 func_80015214(f32);
 
 typedef struct func_8000DEC8_StructSub {
@@ -118,7 +118,7 @@ s32 func_8000DEC8(func_8000DEC8_StructObj *obj, func_8000DEC8_StructArg *key) {
     f32 *p;
     f32 *q;
 
-    anim = func_8000522C(key->unk2, key->unk4);
+    anim = resSegToAddr(key->unk2, key->unk4);
     q = anim + 1;
     if (anim != obj->unk2C->anim) {
         obj->unk2C->time = 0.0f;
@@ -185,19 +185,19 @@ s32 func_8000DEC8(func_8000DEC8_StructObj *obj, func_8000DEC8_StructArg *key) {
         }
     }
 }
-#undef func_8000522C
+#undef resSegToAddr
 #undef func_8000DEC8_StructArg
 #undef func_8000DEC8_StructObj
 #undef func_8000DEC8_StructSub
 #undef func_80015214
-#define func_8000522C func_8000522C__func_8000DEC8
+#define resSegToAddr resSegToAddr__func_8000DEC8
 #define func_80015214 func_80015214__func_8000DEC8
-#undef func_8000522C
+#undef resSegToAddr
 #undef func_80015214
 
-#define func_8000522C func_8000522C__func_8000E264
+#define resSegToAddr resSegToAddr__func_8000E264
 #define func_80015214 func_80015214__func_8000E264
-extern f32 *func_8000522C(s32, s32);
+extern f32 *resSegToAddr(s32, s32);
 extern f32 func_80015214(f32);
 
 typedef struct func_8000E264_StructB {
@@ -229,7 +229,7 @@ s32 func_8000E264(func_8000E264_StructA *arg0, func_8000E264_StructC *arg1, s32 
 
     a2 = arg1->unk2;
     if (a2 != 0) {
-        a1 = func_8000522C(a2, (s32)arg1->unk4);
+        a1 = resSegToAddr(a2, (s32)arg1->unk4);
     } else {
         a1 = arg1->unk4;
     }
@@ -271,29 +271,29 @@ s32 func_8000E264(func_8000E264_StructA *arg0, func_8000E264_StructC *arg1, s32 
     arg0->unk2C->unk50 = arg0->unk2C->unk50 + 1.0f;
     return 0;
 }
-#undef func_8000522C
+#undef resSegToAddr
 #undef func_80015214
 
 
 s32 func_8000511C(u16);
-extern u32 *D_80171CEC[];
+extern u32 *gKindTable[];
 
 s64 motionRomBase(s32 arg0) {
     s32 ret;
 
-    ret = func_8000511C(**(u16 **) D_80171CEC[((u32) (arg0 & 0xFFFF0000) >> 0x10) & 0xFFFF]);
+    ret = func_8000511C(**(u16 **) gKindTable[((u32) (arg0 & 0xFFFF0000) >> 0x10) & 0xFFFF]);
     return ret;
 }
 
-typedef struct func_8000E5D4_Struct {
+typedef struct motionLoadHeader_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_8000E5D4_Struct;
+} motionLoadHeader_Struct;
 extern struct motionReadJointKey_StructC gMotionHeader;
-void func_8000E5D4(s32 arg0) {
-    *(func_8000E5D4_Struct *)&gMotionHeader = *((func_8000E5D4_Struct **)D_80171CEC[(u16)((arg0 & 0xFFFF0000) >> 16)][1])[(u16)(arg0 & 0xFFFF)];
+void motionLoadHeader(s32 arg0) {
+    *(motionLoadHeader_Struct *)&gMotionHeader = *((motionLoadHeader_Struct **)gKindTable[(u16)((arg0 & 0xFFFF0000) >> 16)][1])[(u16)(arg0 & 0xFFFF)];
 }
 
 
@@ -305,12 +305,12 @@ struct func_8000E634_Struct {
 extern u16 D_800631EA;
 
 u16 func_8000E634(struct func_8000E634_Struct *arg0) {
-    func_8000E5D4(arg0->unk0);
+    motionLoadHeader(arg0->unk0);
     return (u32)(((f64)((f32)(u32)(D_800631EA & 0xFFFF7FFF & 0xFFFF) * arg0->unk8) / 1.0) + 0.5) - 1;
 }
 
 #define gMotionHeader gMotionHeader__func_8000E748
-#define func_8000E5D4 func_8000E5D4__func_8000E748
+#define motionLoadHeader motionLoadHeader__func_8000E748
 #define motionReadJointKey_Struct6 motionReadJointKey_Struct6__func_8000E748
 #define motionReadJointKey_StructC motionReadJointKey_StructC__func_8000E748
 typedef struct motionReadJointKey_Struct6 {
@@ -322,7 +322,7 @@ typedef struct motionReadJointKey_StructC {
     u8 unkC;
 } motionReadJointKey_StructC;
 extern struct motionReadJointKey_StructC gMotionHeader;
-void func_8000E5D4(s32 arg0);
+void motionLoadHeader(s32 arg0);
 
 typedef struct func_8000E748_Struct {
     s32 unk0;
@@ -338,11 +338,11 @@ typedef struct func_8000E748_StructD {
 } func_8000E748_StructD;
 
 #undef gMotionHeader
-#undef func_8000E5D4
+#undef motionLoadHeader
 #undef motionReadJointKey_Struct6
 #undef motionReadJointKey_StructC
 #define gMotionHeader gMotionHeader__func_8000E748_2e1a4bd9
-#define func_8000E5D4 func_8000E5D4__func_8000E748_2e1a4bd9
+#define motionLoadHeader motionLoadHeader__func_8000E748_2e1a4bd9
 #define func_8000E748_Struct func_8000E748_Struct__func_8000E748_2e1a4bd9
 #define func_8000E748_StructD func_8000E748_StructD__func_8000E748_2e1a4bd9
 #define motionReadJointKey_Struct6 motionReadJointKey_Struct6__func_8000E748_2e1a4bd9
@@ -356,7 +356,7 @@ typedef struct motionReadJointKey_StructC {
     u8 unkC;
 } motionReadJointKey_StructC;
 extern struct motionReadJointKey_StructC gMotionHeader;
-void func_8000E5D4(s32 arg0);
+void motionLoadHeader(s32 arg0);
 typedef struct func_8000E748_Struct {
     s32 unk0;
     u16 unk4;
@@ -375,7 +375,7 @@ f32 func_8000E748(func_8000E748_Struct *arg0, f32 *arg1, f32 *arg2, s16 *arg3, u
     f32 max;
     s32 v;
 
-    func_8000E5D4(arg0->unk0);
+    motionLoadHeader(arg0->unk0);
     *arg4 = (u32)((f32)(u32)(((func_8000E748_StructD *)&gMotionHeader)->unkA & 0xFFFF7FFF & 0xFFFF) * arg0->unk8 * 1.00000000000000000001 + 0.5);
     *arg3 = *arg4 | (((func_8000E748_StructD *)&gMotionHeader)->unkA & 0x8000);
     v = *arg4;
@@ -398,17 +398,17 @@ f32 func_8000E748(func_8000E748_Struct *arg0, f32 *arg1, f32 *arg2, s16 *arg3, u
     return max;
 }
 #undef gMotionHeader
-#undef func_8000E5D4
+#undef motionLoadHeader
 #undef func_8000E748_Struct
 #undef func_8000E748_StructD
 #undef motionReadJointKey_Struct6
 #undef motionReadJointKey_StructC
 #define gMotionHeader gMotionHeader__func_8000E748
-#define func_8000E5D4 func_8000E5D4__func_8000E748
+#define motionLoadHeader motionLoadHeader__func_8000E748
 #define motionReadJointKey_Struct6 motionReadJointKey_Struct6__func_8000E748
 #define motionReadJointKey_StructC motionReadJointKey_StructC__func_8000E748
 #undef gMotionHeader
-#undef func_8000E5D4
+#undef motionLoadHeader
 #undef motionReadJointKey_Struct6
 #undef motionReadJointKey_StructC
 
@@ -449,7 +449,7 @@ extern f32 func_8000E748(void *, f32 *, f32 *, s16 *, u16 *);
 #define gMotionHeader gMotionHeader__motionReadJointKey
 #define dmaReadRomBusy dmaReadRomBusy__motionReadJointKey
 #define motionRomBase motionRomBase__motionReadJointKey
-#define func_8000E5D4 func_8000E5D4__motionReadJointKey
+#define motionLoadHeader motionLoadHeader__motionReadJointKey
 #define func_8000E748 func_8000E748__motionReadJointKey
 #define func_8000E748_Struct func_8000E748_Struct__motionReadJointKey
 #define motionReadJointKey_Struct6 motionReadJointKey_Struct6__motionReadJointKey
@@ -466,7 +466,7 @@ typedef struct motionReadJointKey_StructC {
 extern struct motionReadJointKey_StructC gMotionHeader;
 void dmaReadRomBusy(u32 a0, void *a1, s32 a2);
 s64 motionRomBase(s32 arg0);
-void func_8000E5D4(s32 arg0);
+void motionLoadHeader(s32 arg0);
 typedef struct func_8000E748_Struct {
     s32 unk0;
     u16 unk4;
@@ -501,7 +501,7 @@ void motionReadJointKey(func_8000E748_Struct arg0, u16 arg3, motionReadJointKey_
     u32 frame;
 
     base = motionRomBase(arg0.unk0);
-    func_8000E5D4(arg0.unk0);
+    motionLoadHeader(arg0.unk0);
     sp37 = D_800631ED;
     byte_count = 6 * sp37;
     func_8000E748(&arg0, &frames.current, &frames.next, &sp34, &sp32);
@@ -522,7 +522,7 @@ void motionReadJointKey(func_8000E748_Struct arg0, u16 arg3, motionReadJointKey_
 #undef gMotionHeader
 #undef dmaReadRomBusy
 #undef motionRomBase
-#undef func_8000E5D4
+#undef motionLoadHeader
 #undef func_8000E748
 #undef func_8000E748_Struct
 #undef motionReadJointKey_Struct6
@@ -586,7 +586,7 @@ void func_8000EC64(func_8000EC64_Struct *arg0, u16 arg1)
 #define gMotionHeader gMotionHeader__func_8000EC9C
 #define dmaReadRomBusy dmaReadRomBusy__func_8000EC9C
 #define motionRomBase motionRomBase__func_8000EC9C
-#define func_8000E5D4 func_8000E5D4__func_8000EC9C
+#define motionLoadHeader motionLoadHeader__func_8000EC9C
 #define motionReadJointKey_Struct6 motionReadJointKey_Struct6__func_8000EC9C
 #define motionReadJointKey_StructB motionReadJointKey_StructB__func_8000EC9C
 #define motionReadJointKey_StructC motionReadJointKey_StructC__func_8000EC9C
@@ -604,7 +604,7 @@ typedef struct motionReadJointKey_StructC {
 extern struct motionReadJointKey_StructC gMotionHeader;
 void dmaReadRomBusy(u32 a0, void *a1, s32 a2);
 s64 motionRomBase(s32 arg0);
-void func_8000E5D4(s32 arg0);
+void motionLoadHeader(s32 arg0);
 typedef struct motionReadJointKey_StructB {
     motionReadJointKey_Struct6 unk0;
     u8 pad[2];
@@ -643,7 +643,7 @@ u16 func_8000EC9C(func_80010068_Key arg0, f32 arg3, motionReadJointKey_StructB *
     s16 o2;
 
     sp88 = motionRomBase(arg0.unk0);
-    func_8000E5D4(arg0.unk0);
+    motionLoadHeader(arg0.unk0);
     d0 = (&gMotionHeader.unkC)[1];
     a3 = gMotionHeader.unkC;
     if (arg3 != 0.0f) {
@@ -734,7 +734,7 @@ u16 func_8000EC9C(func_80010068_Key arg0, f32 arg3, motionReadJointKey_StructB *
 #undef gMotionHeader
 #undef dmaReadRomBusy
 #undef motionRomBase
-#undef func_8000E5D4
+#undef motionLoadHeader
 #undef motionReadJointKey_Struct6
 #undef motionReadJointKey_StructB
 #undef motionReadJointKey_StructC
@@ -900,7 +900,7 @@ f32 func_8000F3D8(f32 arg0) {
 #define gMotionHeader gMotionHeader__func_8000F458
 #define dmaReadRomBusy dmaReadRomBusy__func_8000F458
 #define motionRomBase motionRomBase__func_8000F458
-#define func_8000E5D4_Struct func_8000E5D4_Struct__func_8000F458
+#define motionLoadHeader_Struct motionLoadHeader_Struct__func_8000F458
 #define motionReadJointKey_Struct6 motionReadJointKey_Struct6__func_8000F458
 #define motionReadJointKey_StructC motionReadJointKey_StructC__func_8000F458
 #define func_8000F3D8 func_8000F3D8__func_8000F458
@@ -921,12 +921,12 @@ typedef struct motionReadJointKey_StructC {
 extern struct motionReadJointKey_StructC gMotionHeader;
 void dmaReadRomBusy(u32 a0, void *a1, s32 a2);
 s64 motionRomBase(s32 arg0);
-typedef struct func_8000E5D4_Struct {
+typedef struct motionLoadHeader_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_8000E5D4_Struct;
+} motionLoadHeader_Struct;
 f32 func_8000F3D8(f32 arg0);
 typedef struct func_80010884_Key {
     s32 unk0;
@@ -990,7 +990,7 @@ void func_8000F458(u32 **arg0, void *arg1) {
     base = motionRomBase(a->key.unk0);
     kp = &a->key;
     duration = D_8000E748(kp, &frame, (s32 *)&blend, (s32)&mode, &count);
-    dmaReadRomBusy(((s64)((u16)frame * 24 + ((func_8000E5D4_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 0x30);
+    dmaReadRomBusy(((s64)((u16)frame * 24 + ((motionLoadHeader_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 0x30);
     s2->x = D_800631B0[1].x - D_800631B0[0].x;
     s2->z = D_800631B0[1].z - D_800631B0[0].z;
     height = D_800631B0[1].y;
@@ -1016,7 +1016,7 @@ void func_8000F458(u32 **arg0, void *arg1) {
                     if (index == end) {
                         a->pos = D_800631B0[0];
                     } else {
-                        dmaReadRomBusy(((s64)(end * 24 + ((func_8000E5D4_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 12);
+                        dmaReadRomBusy(((s64)(end * 24 + ((motionLoadHeader_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 12);
                         a->pos = D_800631B0[0];
                     }
                 }
@@ -1025,7 +1025,7 @@ void func_8000F458(u32 **arg0, void *arg1) {
             if (!((u32)frame & 0xFFFF)) {
                 a->pos = D_800631B0[0];
             } else {
-                dmaReadRomBusy(((s64)((func_8000E5D4_Struct *)&gMotionHeader)->unk4 & 0xFFFFFF) + base, D_800631B0, 12);
+                dmaReadRomBusy(((s64)((motionLoadHeader_Struct *)&gMotionHeader)->unk4 & 0xFFFFFF) + base, D_800631B0, 12);
                 a->pos = D_800631B0[0];
             }
         }
@@ -1086,7 +1086,7 @@ zero:
 #undef gMotionHeader
 #undef dmaReadRomBusy
 #undef motionRomBase
-#undef func_8000E5D4_Struct
+#undef motionLoadHeader_Struct
 #undef motionReadJointKey_Struct6
 #undef motionReadJointKey_StructC
 #undef func_8000F3D8
@@ -2306,7 +2306,7 @@ typedef struct func_80011678_Rec {
     f32 v[7];
 } func_80011678_Rec;
 
-extern f32 *func_8000522C(u16, s32);
+extern f32 *resSegToAddr(u16, s32);
 
 s32 func_80011678(func_80011678_StructObj *arg0, func_80011678_StructArg *arg1) {
     f32 *data;
@@ -2314,7 +2314,7 @@ s32 func_80011678(func_80011678_StructObj *arg0, func_80011678_StructArg *arg1) 
     s32 index, count;
     f32 *base, *next, *entry;
 
-    data = func_8000522C(arg1->unk2, arg1->unk4);
+    data = resSegToAddr(arg1->unk2, arg1->unk4);
     if (data != arg0->unk2C->unk58) {
         arg0->unk2C->unk54 = 0.0f;
         arg0->unk2C->unk58 = data;

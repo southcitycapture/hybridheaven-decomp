@@ -11,7 +11,7 @@ extern f32 D_802483D4;
 extern u8 D_80246984[];
 extern u8 D_80247BE0[];
 extern u8 D_80247C1C[];
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern u8 func_80243018[];
 
 #define G(o) (*(f32 *) ((u8 *) &D_801BBBF0 + (o)))
@@ -25,7 +25,7 @@ void func_80242D38(struct func_80242D38_Struct *arg0, s32 arg1) {
     if (v >= 6) {
         if (v == 6) {
             func_8015115C(D_80248804, D_80246984);
-            func_80020718(0x19A);
+            sndPlay(0x19A);
         }
         if (!(v % 2)) {
             d = 0.5;
@@ -50,6 +50,6 @@ void func_80242D38(struct func_80242D38_Struct *arg0, s32 arg1) {
         G(0x1FC) = -32.5f;
         func_8011AAF4(D_80247C1C, 0x4DD, arg0, 0, 1, 0.0f, G(0x1E8), G(0x1EC), G(0x1F0), 0.0f, G(0x1F4), G(0x1F8), G(0x1FC), 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
-        func_800058DC(arg0, (void (*)(void)) func_80243018);
+        gobjSetMidProc(arg0, (void (*)(void)) func_80243018);
     }
 }

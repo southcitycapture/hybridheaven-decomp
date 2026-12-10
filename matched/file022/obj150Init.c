@@ -1,6 +1,6 @@
 #include "context.h"
 extern func_8024090C_Struct D_801BBBF0;
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_80133A24(s32);
 
 extern void func_80133980(s32);
@@ -22,6 +22,6 @@ void obj150Init(s32 arg0, s32 arg1)
     v3 = (s32 *) (&D_801BBBF0);
     t8 = (v3[0x40 / 4] & 0xFFFFFFFFu) & 0xFFFFFFFFFFFFFFFFu;
     v3[0x10A0 / 4] = t8;
-    func_800058DC((void *) arg0, obj150Main);
+    gobjSetMidProc((void *) arg0, obj150Main);
   }
 }

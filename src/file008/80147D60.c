@@ -4,7 +4,7 @@
 extern s32 func_8001B204(s32, s32, s32, void *);
 extern u8 D_8018F9A0[];
 
-void func_80147D60(u8 arg0) {
+void msgClearLines(u8 arg0) {
     s32 temp_s1;
     s32 var_s0;
 
@@ -21,7 +21,7 @@ void func_80147D60(u8 arg0) {
 
 extern const u8 D_8018F9A4[];
 
-void func_80147DCC(u8 arg0) {
+void msgClearLinesFrom(u8 arg0) {
     s32 i;
 
     arg0 &= 0xFF;
@@ -34,28 +34,28 @@ void func_80147DCC(u8 arg0) {
     }
 }
 
-#define D_80171CEC D_80171CEC__func_80147E34
-#define D_80181C40 D_80181C40__func_80147E34
-#define D_80181CA8 D_80181CA8__func_80147E34
-#define D_8018FB54 D_8018FB54__func_80147E34
-#define D_8018FB58 D_8018FB58__func_80147E34
-#define func_80005700 func_80005700__func_80147E34
-#define func_80005E44 func_80005E44__func_80147E34
-#define func_80006214 func_80006214__func_80147E34
-#define func_801170DC func_801170DC__func_80147E34
-#define func_801451C0 func_801451C0__func_80147E34
-extern void func_80005700(s32);
-extern s32 func_80006214();
-extern void func_801451C0(void *, s32);
-extern void *func_80005E44(void *, void *);
-extern s32 func_801170DC(u16);
-extern u8 D_80171CEC[];
+#define gKindTable gKindTable__itemMenuCreateIcon
+#define D_80181C40 D_80181C40__itemMenuCreateIcon
+#define D_80181CA8 D_80181CA8__itemMenuCreateIcon
+#define D_8018FB54 D_8018FB54__itemMenuCreateIcon
+#define D_8018FB58 D_8018FB58__itemMenuCreateIcon
+#define gobjDestroy gobjDestroy__itemMenuCreateIcon
+#define dobjCreate dobjCreate__itemMenuCreateIcon
+#define gobjCollectDobjs gobjCollectDobjs__itemMenuCreateIcon
+#define camera_delete camera_delete__itemMenuCreateIcon
+#define dobjSetPaletteColor dobjSetPaletteColor__itemMenuCreateIcon
+extern void gobjDestroy(s32);
+extern s32 gobjCollectDobjs();
+extern void dobjSetPaletteColor(void *, s32);
+extern void *dobjCreate(void *, void *);
+extern s32 camera_delete(u16);
+extern u8 gKindTable[];
 extern u8 D_80181C40[];
 extern u8 D_80181CA8[];
 extern f32 D_8018FB54;
 extern f32 D_8018FB58;
 
-typedef struct func_80147E34_Struct {
+typedef struct itemMenuCreateIcon_Struct {
     s32 w0;
     s32 w4;
     s16 h8;
@@ -74,34 +74,34 @@ typedef struct func_80147E34_Struct {
     u8 pad32[14];
     f32 f40[3];
     u8 padEnd[4];
-} func_80147E34_Struct;
+} itemMenuCreateIcon_Struct;
 
-#undef D_80171CEC
+#undef gKindTable
 #undef D_80181C40
 #undef D_80181CA8
-#undef func_80005700
-#undef func_80005E44
-#undef func_80006214
-#undef func_801170DC
-#undef func_801451C0
-#define D_80171CEC D_80171CEC__func_80147E34_1c9ede79
-#define D_80181C40 D_80181C40__func_80147E34_1c9ede79
-#define D_80181CA8 D_80181CA8__func_80147E34_1c9ede79
-#define func_80005700 func_80005700__func_80147E34_1c9ede79
-#define func_80005E44 func_80005E44__func_80147E34_1c9ede79
-#define func_80006214 func_80006214__func_80147E34_1c9ede79
-#define func_801170DC func_801170DC__func_80147E34_1c9ede79
-#define func_801451C0 func_801451C0__func_80147E34_1c9ede79
-#define func_80147E34_Struct func_80147E34_Struct__func_80147E34_1c9ede79
-extern void func_80005700(s32);
-extern s32 func_80006214();
-extern void func_801451C0(void *, s32);
-extern void *func_80005E44(void *, void *);
-extern s32 func_801170DC(u16);
-extern u8 D_80171CEC[];
+#undef gobjDestroy
+#undef dobjCreate
+#undef gobjCollectDobjs
+#undef camera_delete
+#undef dobjSetPaletteColor
+#define gKindTable gKindTable__itemMenuCreateIcon_1c9ede79
+#define D_80181C40 D_80181C40__itemMenuCreateIcon_1c9ede79
+#define D_80181CA8 D_80181CA8__itemMenuCreateIcon_1c9ede79
+#define gobjDestroy gobjDestroy__itemMenuCreateIcon_1c9ede79
+#define dobjCreate dobjCreate__itemMenuCreateIcon_1c9ede79
+#define gobjCollectDobjs gobjCollectDobjs__itemMenuCreateIcon_1c9ede79
+#define camera_delete camera_delete__itemMenuCreateIcon_1c9ede79
+#define dobjSetPaletteColor dobjSetPaletteColor__itemMenuCreateIcon_1c9ede79
+#define itemMenuCreateIcon_Struct itemMenuCreateIcon_Struct__itemMenuCreateIcon_1c9ede79
+extern void gobjDestroy(s32);
+extern s32 gobjCollectDobjs();
+extern void dobjSetPaletteColor(void *, s32);
+extern void *dobjCreate(void *, void *);
+extern s32 camera_delete(u16);
+extern u8 gKindTable[];
 extern u8 D_80181C40[];
 extern u8 D_80181CA8[];
-typedef struct func_80147E34_Struct {
+typedef struct itemMenuCreateIcon_Struct {
     s32 w0;
     s32 w4;
     s16 h8;
@@ -120,35 +120,35 @@ typedef struct func_80147E34_Struct {
     u8 pad32[14];
     f32 f40[3];
     u8 padEnd[4];
-} func_80147E34_Struct;
+} itemMenuCreateIcon_Struct;
 
-#undef D_80171CEC
+#undef gKindTable
 #undef D_80181C40
 #undef D_80181CA8
-#undef func_80005700
-#undef func_80005E44
-#undef func_80006214
-#undef func_801170DC
-#undef func_801451C0
-#undef func_80147E34_Struct
-#define D_80171CEC D_80171CEC__func_80147E34_abb28a6e
-#define D_80181C40 D_80181C40__func_80147E34_abb28a6e
-#define D_80181CA8 D_80181CA8__func_80147E34_abb28a6e
-#define func_80005700 func_80005700__func_80147E34_abb28a6e
-#define func_80005E44 func_80005E44__func_80147E34_abb28a6e
-#define func_80006214 func_80006214__func_80147E34_abb28a6e
-#define func_801170DC func_801170DC__func_80147E34_abb28a6e
-#define func_801451C0 func_801451C0__func_80147E34_abb28a6e
-#define func_80147E34_Struct func_80147E34_Struct__func_80147E34_abb28a6e
-extern void func_80005700(s32);
-extern s32 func_80006214();
-extern void func_801451C0(void *, s32);
-extern void *func_80005E44(void *, void *);
-extern s32 func_801170DC(u16);
-extern u8 D_80171CEC[];
+#undef gobjDestroy
+#undef dobjCreate
+#undef gobjCollectDobjs
+#undef camera_delete
+#undef dobjSetPaletteColor
+#undef itemMenuCreateIcon_Struct
+#define gKindTable gKindTable__itemMenuCreateIcon_abb28a6e
+#define D_80181C40 D_80181C40__itemMenuCreateIcon_abb28a6e
+#define D_80181CA8 D_80181CA8__itemMenuCreateIcon_abb28a6e
+#define gobjDestroy gobjDestroy__itemMenuCreateIcon_abb28a6e
+#define dobjCreate dobjCreate__itemMenuCreateIcon_abb28a6e
+#define gobjCollectDobjs gobjCollectDobjs__itemMenuCreateIcon_abb28a6e
+#define camera_delete camera_delete__itemMenuCreateIcon_abb28a6e
+#define dobjSetPaletteColor dobjSetPaletteColor__itemMenuCreateIcon_abb28a6e
+#define itemMenuCreateIcon_Struct itemMenuCreateIcon_Struct__itemMenuCreateIcon_abb28a6e
+extern void gobjDestroy(s32);
+extern s32 gobjCollectDobjs();
+extern void dobjSetPaletteColor(void *, s32);
+extern void *dobjCreate(void *, void *);
+extern s32 camera_delete(u16);
+extern u8 gKindTable[];
 extern u8 D_80181C40[];
 extern u8 D_80181CA8[];
-typedef struct func_80147E34_Struct {
+typedef struct itemMenuCreateIcon_Struct {
     s32 w0;
     s32 w4;
     s16 h8;
@@ -167,23 +167,23 @@ typedef struct func_80147E34_Struct {
     u8 pad32[14];
     f32 f40[3];
     u8 padEnd[4];
-} func_80147E34_Struct;
+} itemMenuCreateIcon_Struct;
 
-typedef struct func_80147E34_Res {
+typedef struct itemMenuCreateIcon_Res {
     u8 pad0[0x30];
     u8 *unk30;
-} func_80147E34_Res;
-s32 func_80147E34(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6)
+} itemMenuCreateIcon_Res;
+s32 itemMenuCreateIcon(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6)
 {
-  func_80147E34_Struct s;
+  itemMenuCreateIcon_Struct s;
   u8 **p;
   u16 *h;
-  func_80147E34_Res *res;
+  itemMenuCreateIcon_Res *res;
   u8 new_var;
   s32 t;
   u16 h0;
   u16 h1;
-  p = *((u8 ***) (D_80171CEC + (arg1 * 4)));
+  p = *((u8 ***) (gKindTable + (arg1 * 4)));
   t = ((s32 *) p[1])[arg2];
   h = (u16 *) p[0];
   h0 = h[0];
@@ -242,76 +242,76 @@ s32 func_80147E34(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s
   }
   s.hA = 0xC;
   s.pC = s.f10;
-  res = func_80005E44(arg0, &s);
+  res = dobjCreate(arg0, &s);
   if (res == 0)
   {
-    func_80005700((s32) arg0);
-    func_801170DC(0x10);
+    gobjDestroy((s32) arg0);
+    camera_delete(0x10);
   }
   else
   {
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     if (((u8) arg6) == 2)
     {
       ((s32 *) (res->unk30))[0x30 / 4] = ((s32) D_80181CA8) | 0x40000000;
-      func_801451C0(res, 1);
+      dobjSetPaletteColor(res, 1);
     }
     else
     {
       ((s32 *) (res->unk30))[0x30 / 4] = ((s32) D_80181C40) | 0x40000000;
-      func_801451C0(res, 0);
+      dobjSetPaletteColor(res, 0);
     }
   }
   return (s32) res;
 }
 #undef c
-#undef D_80171CEC
+#undef gKindTable
 #undef D_80181C40
 #undef D_80181CA8
-#undef func_80005700
-#undef func_80005E44
-#undef func_80006214
-#undef func_801170DC
-#undef func_801451C0
-#undef func_80147E34_Struct
-#define D_80171CEC D_80171CEC__func_80147E34_1c9ede79
-#define D_80181C40 D_80181C40__func_80147E34_1c9ede79
-#define D_80181CA8 D_80181CA8__func_80147E34_1c9ede79
-#define func_80005700 func_80005700__func_80147E34_1c9ede79
-#define func_80005E44 func_80005E44__func_80147E34_1c9ede79
-#define func_80006214 func_80006214__func_80147E34_1c9ede79
-#define func_801170DC func_801170DC__func_80147E34_1c9ede79
-#define func_801451C0 func_801451C0__func_80147E34_1c9ede79
-#define func_80147E34_Struct func_80147E34_Struct__func_80147E34_1c9ede79
+#undef gobjDestroy
+#undef dobjCreate
+#undef gobjCollectDobjs
+#undef camera_delete
+#undef dobjSetPaletteColor
+#undef itemMenuCreateIcon_Struct
+#define gKindTable gKindTable__itemMenuCreateIcon_1c9ede79
+#define D_80181C40 D_80181C40__itemMenuCreateIcon_1c9ede79
+#define D_80181CA8 D_80181CA8__itemMenuCreateIcon_1c9ede79
+#define gobjDestroy gobjDestroy__itemMenuCreateIcon_1c9ede79
+#define dobjCreate dobjCreate__itemMenuCreateIcon_1c9ede79
+#define gobjCollectDobjs gobjCollectDobjs__itemMenuCreateIcon_1c9ede79
+#define camera_delete camera_delete__itemMenuCreateIcon_1c9ede79
+#define dobjSetPaletteColor dobjSetPaletteColor__itemMenuCreateIcon_1c9ede79
+#define itemMenuCreateIcon_Struct itemMenuCreateIcon_Struct__itemMenuCreateIcon_1c9ede79
 #undef c
-#undef D_80171CEC
+#undef gKindTable
 #undef D_80181C40
 #undef D_80181CA8
-#undef func_80005700
-#undef func_80005E44
-#undef func_80006214
-#undef func_801170DC
-#undef func_801451C0
-#undef func_80147E34_Struct
-#define D_80171CEC D_80171CEC__func_80147E34
-#define D_80181C40 D_80181C40__func_80147E34
-#define D_80181CA8 D_80181CA8__func_80147E34
-#define func_80005700 func_80005700__func_80147E34
-#define func_80005E44 func_80005E44__func_80147E34
-#define func_80006214 func_80006214__func_80147E34
-#define func_801170DC func_801170DC__func_80147E34
-#define func_801451C0 func_801451C0__func_80147E34
+#undef gobjDestroy
+#undef dobjCreate
+#undef gobjCollectDobjs
+#undef camera_delete
+#undef dobjSetPaletteColor
+#undef itemMenuCreateIcon_Struct
+#define gKindTable gKindTable__itemMenuCreateIcon
+#define D_80181C40 D_80181C40__itemMenuCreateIcon
+#define D_80181CA8 D_80181CA8__itemMenuCreateIcon
+#define gobjDestroy gobjDestroy__itemMenuCreateIcon
+#define dobjCreate dobjCreate__itemMenuCreateIcon
+#define gobjCollectDobjs gobjCollectDobjs__itemMenuCreateIcon
+#define camera_delete camera_delete__itemMenuCreateIcon
+#define dobjSetPaletteColor dobjSetPaletteColor__itemMenuCreateIcon
 #undef c
-#undef D_80171CEC
+#undef gKindTable
 #undef D_80181C40
 #undef D_80181CA8
 #undef D_8018FB54
 #undef D_8018FB58
-#undef func_80005700
-#undef func_80005E44
-#undef func_80006214
-#undef func_801170DC
-#undef func_801451C0
+#undef gobjDestroy
+#undef dobjCreate
+#undef gobjCollectDobjs
+#undef camera_delete
+#undef dobjSetPaletteColor
 
 #define D_801BBC1C D_801BBC1C__func_80148044
 
@@ -330,31 +330,31 @@ void func_8014806C(void) {
 }
 
 
-typedef struct func_80148074_Struct {
+typedef struct pauseMenuUpdateHighlight_Struct {
     u8 pad0[0x10];
-    struct func_80148074_Struct *unk10;
-} func_80148074_Struct;
+    struct pauseMenuUpdateHighlight_Struct *unk10;
+} pauseMenuUpdateHighlight_Struct;
 
-extern void func_80145310(void *, s32, s32);
-extern void func_801451C0(void *, s32);
-extern func_80148074_Struct *D_801BED18;
-extern func_80148074_Struct *D_801BED1C;
+extern void dobjSetPaletteColors(void *, s32, s32);
+extern void dobjSetPaletteColor(void *, s32);
+extern pauseMenuUpdateHighlight_Struct *gPauseMenuFrames;
+extern pauseMenuUpdateHighlight_Struct *gPauseMenuLabels;
 
-void func_80148074(u8 *arg0)
+void pauseMenuUpdateHighlight(u8 *arg0)
 {
   s8 var_s0;
-  func_80148074_Struct *var_s2;
-  func_80148074_Struct *var_s1;
- var_s0 = 0; var_s1 = D_801BED18; var_s2 = D_801BED1C; do {
+  pauseMenuUpdateHighlight_Struct *var_s2;
+  pauseMenuUpdateHighlight_Struct *var_s1;
+ var_s0 = 0; var_s1 = gPauseMenuFrames; var_s2 = gPauseMenuLabels; do {
     if (var_s0 == arg0[0xA2])
     {
-      func_80145310(var_s1, 6, 7);
-      func_801451C0(var_s2, 1);
+      dobjSetPaletteColors(var_s1, 6, 7);
+      dobjSetPaletteColor(var_s2, 1);
     }
     else
     {
-      func_80145310(var_s1, 8, 9);
-      func_801451C0(var_s2, 2);
+      dobjSetPaletteColors(var_s1, 8, 9);
+      dobjSetPaletteColor(var_s2, 2);
     }
     var_s1 = var_s1->unk10;
     var_s0 += 1;
@@ -366,117 +366,117 @@ void func_80148074(u8 *arg0)
 
 
 
-s32 func_80148124(s32 arg0, s32 arg1) {
+s32 itemMenuGridIndex(s32 arg0, s32 arg1) {
     s32 *p = &arg0;
     return (p[1] * 4 + p[0]) & 0xFF;
 }
 
 extern u8 *D_8008D8F8[];
 
-extern s32 func_80006214(void *);
-extern s32 func_80146208();
-void func_8014813C(s8 *arg0, u8 arg1, s16 arg2, s16 arg3) {
+extern s32 gobjCollectDobjs(void *);
+extern s32 dobjCreateSprite();
+void itemMenuCreateCount(s8 *arg0, u8 arg1, s16 arg2, s16 arg3) {
     s8 sp47;
 
     sp47 = 0;
-    func_80146208(arg0, &sp47, 0x26, arg2, arg3, 5, 7, (arg1 % 10 & 0xFF) * 5, 0, 0xFF, 0x21C, 6);
-    func_80146208(arg0, &sp47, 0x26, (s16)(arg2 - 4), arg3, 5, 7, (arg1 / 10 & 0xFF) * 5, 0, 0xFF, 0x21C, 6);
+    dobjCreateSprite(arg0, &sp47, 0x26, arg2, arg3, 5, 7, (arg1 % 10 & 0xFF) * 5, 0, 0xFF, 0x21C, 6);
+    dobjCreateSprite(arg0, &sp47, 0x26, (s16)(arg2 - 4), arg3, 5, 7, (arg1 / 10 & 0xFF) * 5, 0, 0xFF, 0x21C, 6);
     if ((arg1 / 10 & 0xFF) == 0) {
-        D_8008D8F8[99 + func_80006214(arg0)][0x22] = 0;
+        D_8008D8F8[99 + gobjCollectDobjs(arg0)][0x22] = 0;
     }
 }
 
 
 extern u8 D_80181ABD[];
 
-typedef struct func_80148270_Struct {
+typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad92[0x2];
     u8 unk94;
-} func_80148270_Struct;
+} itemMenuSlotHasItem_Struct;
 
-s32 func_80148270(func_80148270_Struct *arg0) {
+s32 itemMenuSlotHasItem(itemMenuSlotHasItem_Struct *arg0) {
     if (D_80181ABD[(arg0->unk91 * 0x78) + (arg0->unk90 * 6)] == 0) {
         return 0;
     }
     return 1;
 }
 
-extern u8 D_80181ABC[];
+extern u8 gItemTable[];
 extern u8 D_801BBBF0[];
-extern s32 D_801BED24;
+extern s32 gItemMenuPageDobjs;
 
 extern u8 func_8013D4A0(u8, s32);
-extern s32 func_80147E34(void *, u16, u8, f32, f32, f32, s32);
+extern s32 itemMenuCreateIcon(void *, u16, u8, f32, f32, f32, s32);
 
-typedef struct func_801482BC_Struct {
+typedef struct itemMenuBuildPage_Struct {
     u8 pad0[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad92[6];
     void *unk98;
-} func_801482BC_Struct;
+} itemMenuBuildPage_Struct;
 
-typedef struct func_801482BC_Rec {
+typedef struct itemMenuBuildPage_Rec {
     u8 pad0[2];
     u16 unk2;
     u8 unk4;
     u8 unk5;
-} func_801482BC_Rec;
+} itemMenuBuildPage_Rec;
 
-typedef struct func_801482BC_Obj {
+typedef struct itemMenuBuildPage_Obj {
     u8 pad0[0x22];
     u8 unk22;
-} func_801482BC_Obj;
+} itemMenuBuildPage_Obj;
 
-typedef struct func_801482BC_Blk {
+typedef struct itemMenuBuildPage_Blk {
     u8 pad[0x44C];
-} func_801482BC_Blk;
+} itemMenuBuildPage_Blk;
 
-extern s32 func_80006214(void *);
-void func_801482BC(void *arg0, s32 arg1) {
+extern s32 gobjCollectDobjs(void *);
+void itemMenuBuildPage(void *arg0, s32 arg1) {
     s8 i;
     s8 j;
     u8 sp7D;
-    func_801482BC_Blk *sp64;
-    func_801482BC_Struct *p;
+    itemMenuBuildPage_Blk *sp64;
+    itemMenuBuildPage_Struct *p;
     u8 r;
     u8 t4;
     u8 k;
-    func_801482BC_Blk *s1;
+    itemMenuBuildPage_Blk *s1;
     extern s32 D_80148124(u8, u8);
 
     p = arg0;
     s1 = p->unk98;
-    sp7D = func_80006214(p);
+    sp7D = gobjCollectDobjs(p);
     sp64 = s1 - 1;
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 4; j++) {
             p->unk90 = D_80148124(j, i);
-            r = func_8013D4A0(((func_801482BC_Rec (*)[20])D_80181ABC)[p->unk91][p->unk90].pad0[1],
-                              (u8)((sp64 == (func_801482BC_Blk *)D_801BBBF0) ? 0 : 1));
-            t4 = func_80006214(p);
-            func_80147E34(p, ((func_801482BC_Rec (*)[20])D_80181ABC)[p->unk91][p->unk90].unk2,
-                          ((func_801482BC_Rec (*)[20])D_80181ABC)[p->unk91][p->unk90].unk4,
+            r = func_8013D4A0(((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].pad0[1],
+                              (u8)((sp64 == (itemMenuBuildPage_Blk *)D_801BBBF0) ? 0 : 1));
+            t4 = gobjCollectDobjs(p);
+            itemMenuCreateIcon(p, ((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].unk2,
+                          ((itemMenuBuildPage_Rec (*)[20])gItemTable)[p->unk91][p->unk90].unk4,
                           (f32)(j * 32 + 0x2A), (f32)(i * 32 + 0x3B), 0.0f, 0);
-            func_8014813C((s8 *)p, r, (s16)(j * 32 + 0x32), (s16)(i * 32 + 0x41));
-            if (r == 0 || func_80148270((func_80148270_Struct *)p) == 0) {
+            itemMenuCreateCount((s8 *)p, r, (s16)(j * 32 + 0x32), (s16)(i * 32 + 0x41));
+            if (r == 0 || itemMenuSlotHasItem((itemMenuSlotHasItem_Struct *)p) == 0) {
                 k = 0;
                 do {
-                    (*(func_801482BC_Obj **)(arg1 + t4 * 4 + k++ * 4))->unk22 = 0;
+                    (*(itemMenuBuildPage_Obj **)(arg1 + t4 * 4 + k++ * 4))->unk22 = 0;
                 } while (k < 3);
             }
         }
     }
-    D_801BED24 = ((s32 *)arg1)[sp7D];
+    gItemMenuPageDobjs = ((s32 *)arg1)[sp7D];
 }
 
-extern s32 D_80181D5C;
-extern s32 D_80181D60;
+extern s32 gItemPreviewDobj;
+extern s32 gItemPreviewHiDobj;
 
-typedef struct func_80148500_Struct {
+typedef struct itemMenuCreatePreview_Struct {
     u8 pad0[0x90];
     s8 unk90;
     s8 unk91;
@@ -484,49 +484,49 @@ typedef struct func_80148500_Struct {
     void *unk98;
     u8 pad9C[4];
     s16 unkA0;
-} func_80148500_Struct;
+} itemMenuCreatePreview_Struct;
 
-typedef struct func_80148500_Rec {
+typedef struct itemMenuCreatePreview_Rec {
     u8 pad0[2];
     u16 unk2;
     u8 unk4;
     u8 unk5;
-} func_80148500_Rec;
+} itemMenuCreatePreview_Rec;
 
-typedef struct func_80148500_Obj {
+typedef struct itemMenuCreatePreview_Obj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    struct func_80148500_Inner *unk30;
-} func_80148500_Obj;
+    struct itemMenuCreatePreview_Inner *unk30;
+} itemMenuCreatePreview_Obj;
 
-struct func_80148500_Inner {
+struct itemMenuCreatePreview_Inner {
     u8 pad0[0x12];
     s16 unk12;
 };
 
-typedef struct func_80148500_Blk {
+typedef struct itemMenuCreatePreview_Blk {
     u8 pad[0x44C];
-} func_80148500_Blk;
+} itemMenuCreatePreview_Blk;
 
 
-#define func_80147E34 func_80147E34__func_80148500
-#define func_80148270 func_80148270__func_80148500
-#define func_80148270_Struct func_80148270_Struct__func_80148500
-#define func_80148500_Blk func_80148500_Blk__func_80148500
-#define func_80148500_Inner func_80148500_Inner__func_80148500
-#define func_80148500_Obj func_80148500_Obj__func_80148500
-#define func_80148500_Rec func_80148500_Rec__func_80148500
-#define func_80148500_Struct func_80148500_Struct__func_80148500
-typedef struct func_80148270_Struct {
+#define itemMenuCreateIcon itemMenuCreateIcon__itemMenuCreatePreview
+#define itemMenuSlotHasItem itemMenuSlotHasItem__itemMenuCreatePreview
+#define itemMenuSlotHasItem_Struct itemMenuSlotHasItem_Struct__itemMenuCreatePreview
+#define itemMenuCreatePreview_Blk itemMenuCreatePreview_Blk__itemMenuCreatePreview
+#define itemMenuCreatePreview_Inner itemMenuCreatePreview_Inner__itemMenuCreatePreview
+#define itemMenuCreatePreview_Obj itemMenuCreatePreview_Obj__itemMenuCreatePreview
+#define itemMenuCreatePreview_Rec itemMenuCreatePreview_Rec__itemMenuCreatePreview
+#define itemMenuCreatePreview_Struct itemMenuCreatePreview_Struct__itemMenuCreatePreview
+typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad92[0x2];
     u8 unk94;
-} func_80148270_Struct;
-s32 func_80148270(func_80148270_Struct *arg0);
-typedef struct func_80148500_Struct {
+} itemMenuSlotHasItem_Struct;
+s32 itemMenuSlotHasItem(itemMenuSlotHasItem_Struct *arg0);
+typedef struct itemMenuCreatePreview_Struct {
     u8 pad0[0x90];
     s8 unk90;
     s8 unk91;
@@ -534,72 +534,72 @@ typedef struct func_80148500_Struct {
     void *unk98;
     u8 pad9C[4];
     s16 unkA0;
-} func_80148500_Struct;
+} itemMenuCreatePreview_Struct;
 
 
-typedef struct func_80148500_Rec {
+typedef struct itemMenuCreatePreview_Rec {
     u8 pad0[2];
     u16 unk2;
     u8 unk4;
     u8 unk5;
-} func_80148500_Rec;
+} itemMenuCreatePreview_Rec;
 
-typedef struct func_80148500_Obj {
+typedef struct itemMenuCreatePreview_Obj {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    struct func_80148500_Inner *unk30;
-} func_80148500_Obj;
+    struct itemMenuCreatePreview_Inner *unk30;
+} itemMenuCreatePreview_Obj;
 
-struct func_80148500_Inner {
+struct itemMenuCreatePreview_Inner {
     u8 pad0[0x12];
     s16 unk12;
 };
 
-typedef struct func_80148500_Blk {
+typedef struct itemMenuCreatePreview_Blk {
     u8 pad[0x44C];
-} func_80148500_Blk;
-extern s32 func_80147E34(void *, u16, u8, f32, f32, f32, s32);
+} itemMenuCreatePreview_Blk;
+extern s32 itemMenuCreateIcon(void *, u16, u8, f32, f32, f32, s32);
 
-void func_80148500(func_80148500_Struct *arg0) {
+void itemMenuCreatePreview(itemMenuCreatePreview_Struct *arg0) {
     void *cur;
     u8 sp33;
     s32 var_v0;
     s16 h;
 
     cur = arg0->unk98;
-    if (cur == (void *)((func_80148500_Blk *)D_801BBBF0 + 1)) {
+    if (cur == (void *)((itemMenuCreatePreview_Blk *)D_801BBBF0 + 1)) {
         var_v0 = 0;
     } else {
         var_v0 = 1;
     }
     sp33 = func_8013D4A0(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], var_v0 & 0xFF);
-    D_80181D5C = func_80147E34(arg0, ((func_80148500_Rec *)(D_80181ABC + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk2, ((func_80148500_Rec *)(D_80181ABC + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk4, 225.0f, 88.0f, 0.0f, 1);
-    D_80181D60 = func_80147E34(arg0, ((func_80148500_Rec *)(D_80181ABC + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk2, ((func_80148500_Rec *)(D_80181ABC + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk5, 225.0f, 88.0f, 0.0f, 2);
+    gItemPreviewDobj = itemMenuCreateIcon(arg0, ((itemMenuCreatePreview_Rec *)(gItemTable + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk2, ((itemMenuCreatePreview_Rec *)(gItemTable + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk4, 225.0f, 88.0f, 0.0f, 1);
+    gItemPreviewHiDobj = itemMenuCreateIcon(arg0, ((itemMenuCreatePreview_Rec *)(gItemTable + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk2, ((itemMenuCreatePreview_Rec *)(gItemTable + arg0->unk91 * 0x78 + arg0->unk90 * 6))->unk5, 225.0f, 88.0f, 0.0f, 2);
     h = arg0->unkA0;
-    ((func_80148500_Obj *)D_80181D5C)->unk30->unk12 = h;
-    ((func_80148500_Obj *)D_80181D60)->unk30->unk12 = h;
-    if ((sp33 == 0) || (func_80148270((func_80148270_Struct *)arg0) == 0)) {
-        ((func_80148500_Obj *)D_80181D5C)->unk22 = 0;
-        ((func_80148500_Obj *)D_80181D60)->unk22 = 0;
+    ((itemMenuCreatePreview_Obj *)gItemPreviewDobj)->unk30->unk12 = h;
+    ((itemMenuCreatePreview_Obj *)gItemPreviewHiDobj)->unk30->unk12 = h;
+    if ((sp33 == 0) || (itemMenuSlotHasItem((itemMenuSlotHasItem_Struct *)arg0) == 0)) {
+        ((itemMenuCreatePreview_Obj *)gItemPreviewDobj)->unk22 = 0;
+        ((itemMenuCreatePreview_Obj *)gItemPreviewHiDobj)->unk22 = 0;
     }
 }
-#undef func_80147E34
-#undef func_80148270
-#undef func_80148270_Struct
-#undef func_80148500_Blk
-#undef func_80148500_Inner
-#undef func_80148500_Obj
-#undef func_80148500_Rec
-#undef func_80148500_Struct
+#undef itemMenuCreateIcon
+#undef itemMenuSlotHasItem
+#undef itemMenuSlotHasItem_Struct
+#undef itemMenuCreatePreview_Blk
+#undef itemMenuCreatePreview_Inner
+#undef itemMenuCreatePreview_Obj
+#undef itemMenuCreatePreview_Rec
+#undef itemMenuCreatePreview_Struct
 
 
-struct func_801486A8_Obj {
+struct itemMenuSpinPreview_Obj {
     u8 pad0[0xA0];
     s16 unkA0;
 };
 
-struct func_801486A8_Inner {
+struct itemMenuSpinPreview_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -609,23 +609,23 @@ struct func_801486A8_Inner {
     s16 unk14;
 };
 
-struct func_801486A8_Outer {
+struct itemMenuSpinPreview_Outer {
     u8 pad0[0x30];
-    struct func_801486A8_Inner *unk30;
+    struct itemMenuSpinPreview_Inner *unk30;
 };
 
-void func_801486A8(struct func_801486A8_Obj *arg0, s16 arg1) {
+void itemMenuSpinPreview(struct itemMenuSpinPreview_Obj *arg0, s16 arg1) {
     s16 temp_v0;
 
     arg0->unkA0 = arg0->unkA0 + arg1;
-    ((struct func_801486A8_Outer *) D_80181D60)->unk30->unk4 = ((struct func_801486A8_Outer *) D_80181D5C)->unk30->unk4;
-    ((struct func_801486A8_Outer *) D_80181D60)->unk30->unk8 = ((struct func_801486A8_Outer *) D_80181D5C)->unk30->unk8;
-    ((struct func_801486A8_Outer *) D_80181D60)->unk30->unkC = ((struct func_801486A8_Outer *) D_80181D5C)->unk30->unkC;
-    ((struct func_801486A8_Outer *) D_80181D60)->unk30->unk10 = ((struct func_801486A8_Outer *) D_80181D5C)->unk30->unk10;
+    ((struct itemMenuSpinPreview_Outer *) gItemPreviewHiDobj)->unk30->unk4 = ((struct itemMenuSpinPreview_Outer *) gItemPreviewDobj)->unk30->unk4;
+    ((struct itemMenuSpinPreview_Outer *) gItemPreviewHiDobj)->unk30->unk8 = ((struct itemMenuSpinPreview_Outer *) gItemPreviewDobj)->unk30->unk8;
+    ((struct itemMenuSpinPreview_Outer *) gItemPreviewHiDobj)->unk30->unkC = ((struct itemMenuSpinPreview_Outer *) gItemPreviewDobj)->unk30->unkC;
+    ((struct itemMenuSpinPreview_Outer *) gItemPreviewHiDobj)->unk30->unk10 = ((struct itemMenuSpinPreview_Outer *) gItemPreviewDobj)->unk30->unk10;
     temp_v0 = arg0->unkA0;
-    ((struct func_801486A8_Outer *) D_80181D5C)->unk30->unk12 = temp_v0;
-    ((struct func_801486A8_Outer *) D_80181D60)->unk30->unk12 = temp_v0;
-    ((struct func_801486A8_Outer *) D_80181D60)->unk30->unk14 = ((struct func_801486A8_Outer *) D_80181D5C)->unk30->unk14;
+    ((struct itemMenuSpinPreview_Outer *) gItemPreviewDobj)->unk30->unk12 = temp_v0;
+    ((struct itemMenuSpinPreview_Outer *) gItemPreviewHiDobj)->unk30->unk12 = temp_v0;
+    ((struct itemMenuSpinPreview_Outer *) gItemPreviewHiDobj)->unk30->unk14 = ((struct itemMenuSpinPreview_Outer *) gItemPreviewDobj)->unk30->unk14;
 }
 
 
@@ -633,7 +633,7 @@ void func_801486A8(struct func_801486A8_Obj *arg0, s16 arg1) {
 
 
 
-s32 func_80148768(s32 arg0) {
+s32 itemTableFind(s32 arg0) {
     s32 var_v1;
     s32 *value;
     u8 *base;
@@ -641,7 +641,7 @@ s32 func_80148768(s32 arg0) {
 
     value = &arg0;
     key = *value & 0xFF;
-    base = D_80181ABC;
+    base = gItemTable;
     for (var_v1 = 0; var_v1 < 0x3C; ) {
         if (key == base[var_v1 * 6 + 1]) {
             break;
@@ -652,7 +652,7 @@ s32 func_80148768(s32 arg0) {
 }
 
 
-s32 func_801487B4(u8 arg0) {
+s32 itemTargetsOther(u8 arg0) {
     if (((arg0 >= 0x23) && (arg0 < 0x26)) || (arg0 == 0x13)) {
         return 1;
     }
@@ -660,7 +660,7 @@ s32 func_801487B4(u8 arg0) {
 }
 
 
-s32 func_801487F0(u8 arg0) {
+s32 itemIsInstantInBattle(u8 arg0) {
     if ((arg0 >= 0x14) && (arg0 < 0x1E)) {
         return 1;
     }
@@ -670,27 +670,27 @@ s32 func_801487F0(u8 arg0) {
 
 extern u8 func_802242D0(void *);
 
-typedef struct func_80148820_StructB {
+typedef struct itemMenuCanUse_StructB {
     u8 pad[0x5C];
     u8 *unk5C;
-} func_80148820_StructB;
+} itemMenuCanUse_StructB;
 
-typedef struct func_80148820_StructC {
+typedef struct itemMenuCanUse_StructC {
     u8 pad[0x33];
     s8 f : 1;
-} func_80148820_StructC;
+} itemMenuCanUse_StructC;
 
-typedef struct func_80148820_Struct {
+typedef struct itemMenuCanUse_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad2[6];
-    func_80148820_StructC *unk98;
+    itemMenuCanUse_StructC *unk98;
     s32 unk9C;
-} func_80148820_Struct;
+} itemMenuCanUse_Struct;
 
-s32 func_80148820(func_80148820_Struct *arg0) {
-    func_80148820_StructC *sp24;
+s32 itemMenuCanUse(itemMenuCanUse_Struct *arg0) {
+    itemMenuCanUse_StructC *sp24;
     s32 sp20;
     u8 sp1F;
     u8 sp1E;
@@ -710,11 +710,11 @@ s32 func_80148820(func_80148820_Struct *arg0) {
             a0 = *(void **)(D_801BBBF0 + 0xEC);
         }
         sp1F = func_802242D0(a0);
-        if ((func_801487B4(sp1E) != 0) || (func_801487F0(sp1E) != 0)) {
+        if ((itemTargetsOther(sp1E) != 0) || (itemIsInstantInBattle(sp1E) != 0)) {
             if (sp20 == (s32)D_801BBBF0 + 0x44C) {
-                v = (*(func_80148820_StructB **)(D_801BBBF0 + 0xDC))->unk5C;
+                v = (*(itemMenuCanUse_StructB **)(D_801BBBF0 + 0xDC))->unk5C;
             } else {
-                v = (*(func_80148820_StructB **)(D_801BBBF0 + 0xEC))->unk5C;
+                v = (*(itemMenuCanUse_StructB **)(D_801BBBF0 + 0xEC))->unk5C;
             }
             if (v[0x9C] == 2) {
                 return 0;
@@ -727,57 +727,57 @@ s32 func_80148820(func_80148820_Struct *arg0) {
     return 1;
 }
 
-#define D_8018F9C0 D_8018F9C0__func_80148958
-#define D_8018F9C8 D_8018F9C8__func_80148958
-#define D_8018F9CC D_8018F9CC__func_80148958
-#define D_8018F9D4 D_8018F9D4__func_80148958
-#define D_8018F9E0 D_8018F9E0__func_80148958
-#define func_8013D5F4 func_8013D5F4__func_80148958
-#define func_80147DCC func_80147DCC__func_80148958
-#define func_80148270 func_80148270__func_80148958
-#define func_80148270_Struct func_80148270_Struct__func_80148958
-#define func_80148820 func_80148820__func_80148958
-#define func_80148820_Struct func_80148820_Struct__func_80148958
-#define func_80148820_StructC func_80148820_StructC__func_80148958
-void func_80147DCC(u8 arg0);
-typedef struct func_80148270_Struct {
+#define D_8018F9C0 D_8018F9C0__itemMenuShowInfo
+#define D_8018F9C8 D_8018F9C8__itemMenuShowInfo
+#define D_8018F9CC D_8018F9CC__itemMenuShowInfo
+#define D_8018F9D4 D_8018F9D4__itemMenuShowInfo
+#define D_8018F9E0 D_8018F9E0__itemMenuShowInfo
+#define itemGetName itemGetName__itemMenuShowInfo
+#define msgClearLinesFrom msgClearLinesFrom__itemMenuShowInfo
+#define itemMenuSlotHasItem itemMenuSlotHasItem__itemMenuShowInfo
+#define itemMenuSlotHasItem_Struct itemMenuSlotHasItem_Struct__itemMenuShowInfo
+#define itemMenuCanUse itemMenuCanUse__itemMenuShowInfo
+#define itemMenuCanUse_Struct itemMenuCanUse_Struct__itemMenuShowInfo
+#define itemMenuCanUse_StructC itemMenuCanUse_StructC__itemMenuShowInfo
+void msgClearLinesFrom(u8 arg0);
+typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad92[0x2];
     u8 unk94;
-} func_80148270_Struct;
-s32 func_80148270(func_80148270_Struct *arg0);
-typedef struct func_80148820_StructC {
+} itemMenuSlotHasItem_Struct;
+s32 itemMenuSlotHasItem(itemMenuSlotHasItem_Struct *arg0);
+typedef struct itemMenuCanUse_StructC {
     u8 pad[0x33];
     s8 f : 1;
-} func_80148820_StructC;
-typedef struct func_80148820_Struct {
+} itemMenuCanUse_StructC;
+typedef struct itemMenuCanUse_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad2[6];
-    func_80148820_StructC *unk98;
+    itemMenuCanUse_StructC *unk98;
     s32 unk9C;
-} func_80148820_Struct;
-s32 func_80148820(func_80148820_Struct *arg0);
-extern s32 func_8013D5F4(u8);
+} itemMenuCanUse_Struct;
+s32 itemMenuCanUse(itemMenuCanUse_Struct *arg0);
+extern s32 itemGetName(u8);
 extern const u8 D_8018F9C0[];
 extern const u8 D_8018F9C8[];
 extern const u8 D_8018F9CC[];
 extern const u8 D_8018F9D4[];
 extern const u8 D_8018F9E0[];
 
-typedef struct func_80148958_Struct {
+typedef struct itemMenuShowInfo_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     s8 unk92;
     u8 pad2[5];
     void *unk98;
-} func_80148958_Struct;
+} itemMenuShowInfo_Struct;
 
-void func_80148958(func_80148958_Struct *arg0) {
+void itemMenuShowInfo(itemMenuShowInfo_Struct *arg0) {
     s32 v;
     u8 sp2B;
 extern s32 func_8001B204();
@@ -789,103 +789,103 @@ extern s32 func_8001B204();
         v = 1;
     }
     sp2B = func_8013D4A0(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], v & 0xFF);
-    if (sp2B != 0 && func_80148270((func_80148270_Struct *)arg0) != 0) {
-        func_8001B204(3, 0xA2, 0x94, D_8018F9C0, 0, func_8013D5F4(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]));
+    if (sp2B != 0 && itemMenuSlotHasItem((itemMenuSlotHasItem_Struct *)arg0) != 0) {
+        func_8001B204(3, 0xA2, 0x94, D_8018F9C0, 0, itemGetName(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]));
         func_8001B204(4, 0xFA, 0xA3, D_8018F9C8, 0);
         func_8001B204(5, 0x104, 0xA3, D_8018F9CC, 1, sp2B);
-        if ((D_80181ABC[arg0->unk91 * 0x78 + arg0->unk90 * 6] & (v = 0, arg0->unk92)) && func_80148820((func_80148820_Struct *)arg0) != 0) {
+        if ((gItemTable[arg0->unk91 * 0x78 + arg0->unk90 * 6] & (v = 0, arg0->unk92)) && itemMenuCanUse((itemMenuCanUse_Struct *)arg0) != 0) {
             func_8001B204(6, 0xEB, 0xB9, D_8018F9D4, 0, 0);
             return;
         }
         func_8001B204(6, 0xCF, 0xB9, D_8018F9E0, 0, 1);
         return;
     }
-    func_80147DCC(3);
+    msgClearLinesFrom(3);
 }
 #undef D_8018F9C0
 #undef D_8018F9C8
 #undef D_8018F9CC
 #undef D_8018F9D4
 #undef D_8018F9E0
-#undef func_8013D5F4
-#undef func_80147DCC
-#undef func_80148270
-#undef func_80148270_Struct
-#undef func_80148820
-#undef func_80148820_Struct
-#undef func_80148820_StructC
+#undef itemGetName
+#undef msgClearLinesFrom
+#undef itemMenuSlotHasItem
+#undef itemMenuSlotHasItem_Struct
+#undef itemMenuCanUse
+#undef itemMenuCanUse_Struct
+#undef itemMenuCanUse_StructC
 
 
-typedef struct func_80148B2C_Struct {
+typedef struct itemMenuSetCursorPos_Struct {
     u8 pad[0x30];
     void *unk30;
-} func_80148B2C_Struct;
+} itemMenuSetCursorPos_Struct;
 
-typedef struct func_80148B2C_Pos {
+typedef struct itemMenuSetCursorPos_Pos {
     s16 unk0;
     s16 unk2;
-} func_80148B2C_Pos;
+} itemMenuSetCursorPos_Pos;
 
-extern func_80148B2C_Struct *D_801BED20;
+extern itemMenuSetCursorPos_Struct *gItemMenuCursor;
 
-void func_80148B2C(s8 arg0, s8 arg1) {
-    func_80148B2C_Pos *temp_v0;
+void itemMenuSetCursorPos(s8 arg0, s8 arg1) {
+    itemMenuSetCursorPos_Pos *temp_v0;
 
-    temp_v0 = (func_80148B2C_Pos *) D_801BED20->unk30;
+    temp_v0 = (itemMenuSetCursorPos_Pos *) gItemMenuCursor->unk30;
     temp_v0->unk0 = (s16) ((arg0 << 5) + 0x1B);
     temp_v0->unk2 = (s16) ((arg1 << 5) + 0x2C);
 }
 
 extern f32 func_8001EAD0(s16);
 extern s16 D_80181DA4[];
-typedef struct func_80148B6C_Struct { u8 pad[0xB]; u8 unkB; } func_80148B6C_Struct;
-typedef struct func_80148B6C_Outer { u8 pad[0x30]; func_80148B6C_Struct *unk30; } func_80148B6C_Outer;
-#define func_80148B6C_Outer func_80148B6C_Outer__func_80148B6C
-#define func_80148B6C_Struct func_80148B6C_Struct__func_80148B6C
-typedef struct func_80148B6C_Struct { u8 pad[0xB]; u8 unkB; } func_80148B6C_Struct;
-typedef struct func_80148B6C_Outer { u8 pad[0x30]; func_80148B6C_Struct *unk30; } func_80148B6C_Outer;
-#undef func_80148B6C_Outer
-#undef func_80148B6C_Struct
-#define D_801BED20 D_801BED20__func_80148B6C_6399b0b9
-#define func_80148B2C_Struct func_80148B2C_Struct__func_80148B6C_6399b0b9
-#define func_80148B6C_Outer func_80148B6C_Outer__func_80148B6C_6399b0b9
-#define func_80148B6C_Struct func_80148B6C_Struct__func_80148B6C_6399b0b9
-typedef struct func_80148B2C_Struct {
+typedef struct itemMenuBlinkCursor_Struct { u8 pad[0xB]; u8 unkB; } itemMenuBlinkCursor_Struct;
+typedef struct itemMenuBlinkCursor_Outer { u8 pad[0x30]; itemMenuBlinkCursor_Struct *unk30; } itemMenuBlinkCursor_Outer;
+#define itemMenuBlinkCursor_Outer itemMenuBlinkCursor_Outer__itemMenuBlinkCursor
+#define itemMenuBlinkCursor_Struct itemMenuBlinkCursor_Struct__itemMenuBlinkCursor
+typedef struct itemMenuBlinkCursor_Struct { u8 pad[0xB]; u8 unkB; } itemMenuBlinkCursor_Struct;
+typedef struct itemMenuBlinkCursor_Outer { u8 pad[0x30]; itemMenuBlinkCursor_Struct *unk30; } itemMenuBlinkCursor_Outer;
+#undef itemMenuBlinkCursor_Outer
+#undef itemMenuBlinkCursor_Struct
+#define gItemMenuCursor gItemMenuCursor__itemMenuBlinkCursor_6399b0b9
+#define itemMenuSetCursorPos_Struct itemMenuSetCursorPos_Struct__itemMenuBlinkCursor_6399b0b9
+#define itemMenuBlinkCursor_Outer itemMenuBlinkCursor_Outer__itemMenuBlinkCursor_6399b0b9
+#define itemMenuBlinkCursor_Struct itemMenuBlinkCursor_Struct__itemMenuBlinkCursor_6399b0b9
+typedef struct itemMenuSetCursorPos_Struct {
     u8 pad[0x30];
     void *unk30;
-} func_80148B2C_Struct;
-extern func_80148B2C_Struct *D_801BED20;
-typedef struct func_80148B6C_Struct { u8 pad[0xB]; u8 unkB; } func_80148B6C_Struct;
-typedef struct func_80148B6C_Outer { u8 pad[0x30]; func_80148B6C_Struct *unk30; } func_80148B6C_Outer;
-void func_80148B6C(void)
+} itemMenuSetCursorPos_Struct;
+extern itemMenuSetCursorPos_Struct *gItemMenuCursor;
+typedef struct itemMenuBlinkCursor_Struct { u8 pad[0xB]; u8 unkB; } itemMenuBlinkCursor_Struct;
+typedef struct itemMenuBlinkCursor_Outer { u8 pad[0x30]; itemMenuBlinkCursor_Struct *unk30; } itemMenuBlinkCursor_Outer;
+void itemMenuBlinkCursor(void)
 {
-  func_80148B6C_Struct *sp1C;
+  itemMenuBlinkCursor_Struct *sp1C;
   int i;
   u32 r;
-  sp1C = ((func_80148B6C_Outer *) D_801BED20)->unk30;
+  sp1C = ((itemMenuBlinkCursor_Outer *) gItemMenuCursor)->unk30;
   i = 0;
   r = (u32) (((func_8001EAD0(D_80181DA4[i]) + 1.0f) * 255.0f) / 2);
   sp1C->unkB = r;
   D_80181DA4[i] += 0x200;
 }
-#undef D_801BED20
-#undef func_80148B2C_Struct
-#undef func_80148B6C_Outer
-#undef func_80148B6C_Struct
-#define func_80148B6C_Outer func_80148B6C_Outer__func_80148B6C
-#define func_80148B6C_Struct func_80148B6C_Struct__func_80148B6C
-#undef func_80148B6C_Outer
-#undef func_80148B6C_Struct
+#undef gItemMenuCursor
+#undef itemMenuSetCursorPos_Struct
+#undef itemMenuBlinkCursor_Outer
+#undef itemMenuBlinkCursor_Struct
+#define itemMenuBlinkCursor_Outer itemMenuBlinkCursor_Outer__itemMenuBlinkCursor
+#define itemMenuBlinkCursor_Struct itemMenuBlinkCursor_Struct__itemMenuBlinkCursor
+#undef itemMenuBlinkCursor_Outer
+#undef itemMenuBlinkCursor_Struct
 
 
-typedef struct func_80148C60_Struct {
+typedef struct itemMenuShowPageTabs_Struct {
     u8 pad0[0x10];
-    struct func_80148C60_Struct *unk10;
+    struct itemMenuShowPageTabs_Struct *unk10;
     u8 pad14[0xE];
     u8 unk22;
-} func_80148C60_Struct;
+} itemMenuShowPageTabs_Struct;
 
-void func_80148C60(func_80148270_Struct *arg0, func_80148C60_Struct *arg1, u8 arg2) {
+void itemMenuShowPageTabs(itemMenuSlotHasItem_Struct *arg0, itemMenuShowPageTabs_Struct *arg1, u8 arg2) {
     s32 i;
     s32 previous;
 
@@ -906,95 +906,95 @@ void func_80148C60(func_80148270_Struct *arg0, func_80148C60_Struct *arg1, u8 ar
 }
 
 
-typedef struct func_80148CB0_StructInner {
+typedef struct itemMenuCheckPageTurn_StructInner {
     u8 pad[4];
     u16 unk4;
-} func_80148CB0_StructInner;
+} itemMenuCheckPageTurn_StructInner;
 
-typedef struct func_80148CB0_Struct {
+typedef struct itemMenuCheckPageTurn_Struct {
     u8 pad[0x91];
     s8 unk91;
     u8 unk92;
     s8 unk93;
     u8 pad94[0x10];
-    func_80148CB0_StructInner *unkA4;
-} func_80148CB0_Struct;
+    itemMenuCheckPageTurn_StructInner *unkA4;
+} itemMenuCheckPageTurn_Struct;
 
 extern void func_80020744();
-extern void func_801471DC(s32);
-extern s32 D_801BED28;
+extern void dobjListDestroy(s32);
+extern s32 gItemMenuPageTabs;
 
-#define func_80020744 func_80020744__func_80148CB0
-#define func_80148270_Struct func_80148270_Struct__func_80148CB0
-#define func_801482BC func_801482BC__func_80148CB0
-#define func_80148C60 func_80148C60__func_80148CB0
-#define func_80148C60_Struct func_80148C60_Struct__func_80148CB0
-#define func_80148CB0_Struct func_80148CB0_Struct__func_80148CB0
-#define func_80148CB0_StructInner func_80148CB0_StructInner__func_80148CB0
+#define func_80020744 func_80020744__itemMenuCheckPageTurn
+#define itemMenuSlotHasItem_Struct itemMenuSlotHasItem_Struct__itemMenuCheckPageTurn
+#define itemMenuBuildPage itemMenuBuildPage__itemMenuCheckPageTurn
+#define itemMenuShowPageTabs itemMenuShowPageTabs__itemMenuCheckPageTurn
+#define itemMenuShowPageTabs_Struct itemMenuShowPageTabs_Struct__itemMenuCheckPageTurn
+#define itemMenuCheckPageTurn_Struct itemMenuCheckPageTurn_Struct__itemMenuCheckPageTurn
+#define itemMenuCheckPageTurn_StructInner itemMenuCheckPageTurn_StructInner__itemMenuCheckPageTurn
 extern void func_80020744(s32);
-typedef struct func_80148270_Struct {
+typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad92[0x2];
     u8 unk94;
-} func_80148270_Struct;
-void func_801482BC(void *arg0, s32 arg1);
-typedef struct func_80148C60_Struct {
+} itemMenuSlotHasItem_Struct;
+void itemMenuBuildPage(void *arg0, s32 arg1);
+typedef struct itemMenuShowPageTabs_Struct {
     u8 pad0[0x10];
-    struct func_80148C60_Struct *unk10;
+    struct itemMenuShowPageTabs_Struct *unk10;
     u8 pad14[0xE];
     u8 unk22;
-} func_80148C60_Struct;
-void func_80148C60(func_80148270_Struct *arg0, func_80148C60_Struct *arg1, u8 arg2);
-typedef struct func_80148CB0_StructInner {
+} itemMenuShowPageTabs_Struct;
+void itemMenuShowPageTabs(itemMenuSlotHasItem_Struct *arg0, itemMenuShowPageTabs_Struct *arg1, u8 arg2);
+typedef struct itemMenuCheckPageTurn_StructInner {
     u8 pad[4];
     u16 unk4;
-} func_80148CB0_StructInner;
-typedef struct func_80148CB0_Struct {
+} itemMenuCheckPageTurn_StructInner;
+typedef struct itemMenuCheckPageTurn_Struct {
     u8 pad[0x91];
     s8 unk91;
     u8 unk92;
     s8 unk93;
     u8 pad94[0x10];
-    func_80148CB0_StructInner *unkA4;
-} func_80148CB0_Struct;
+    itemMenuCheckPageTurn_StructInner *unkA4;
+} itemMenuCheckPageTurn_Struct;
 
-s32 func_80148CB0(func_80148CB0_Struct *arg0, s32 arg1)
+s32 itemMenuCheckPageTurn(itemMenuCheckPageTurn_Struct *arg0, s32 arg1)
 {
     unsigned char new_var;
-    func_80148CB0_StructInner *new_var2;
+    itemMenuCheckPageTurn_StructInner *new_var2;
     s32 result;
     new_var = 0;
     result = new_var;
     new_var2 = arg0->unkA4;
     if ((new_var2->unk4 & 0x10) || (new_var2->unk4 & 0x2000)) {
         func_80020744(0x300);
-        func_801471DC(D_801BED24);
+        dobjListDestroy(gItemMenuPageDobjs);
         arg0->unk91++;
         arg0->unk91 %= arg0->unk93;
-        func_801482BC(arg0, arg1);
+        itemMenuBuildPage(arg0, arg1);
         result = 1;
     }
-    func_80148C60((func_80148270_Struct *)arg0, (func_80148C60_Struct *)D_801BED28, (u8)arg0->unk93);
+    itemMenuShowPageTabs((itemMenuSlotHasItem_Struct *)arg0, (itemMenuShowPageTabs_Struct *)gItemMenuPageTabs, (u8)arg0->unk93);
     return result;
 }
 #undef func_80020744
-#undef func_80148270_Struct
-#undef func_801482BC
-#undef func_80148C60
-#undef func_80148C60_Struct
-#undef func_80148CB0_Struct
-#undef func_80148CB0_StructInner
+#undef itemMenuSlotHasItem_Struct
+#undef itemMenuBuildPage
+#undef itemMenuShowPageTabs
+#undef itemMenuShowPageTabs_Struct
+#undef itemMenuCheckPageTurn_Struct
+#undef itemMenuCheckPageTurn_StructInner
 
 
-typedef struct func_80148D84_Struct {
+typedef struct itemMenuWrapCursor_Struct {
     u8 pad[0x95];
     s8 unk95;
     s8 unk96;
-} func_80148D84_Struct;
+} itemMenuWrapCursor_Struct;
 
-void func_80148D84(func_80148D84_Struct *arg0) {
+void itemMenuWrapCursor(itemMenuWrapCursor_Struct *arg0) {
     if (arg0->unk95 < 0) {
         arg0->unk95 = 3;
     }
@@ -1009,56 +1009,56 @@ void func_80148D84(func_80148D84_Struct *arg0) {
     }
 }
 
-typedef struct func_80148DDC_V { s32 a, b, c; } func_80148DDC_V;
-typedef struct func_80148DDC_S { u8 pad[0x5C]; s32 unk5C; } func_80148DDC_S;
-extern func_80148DDC_V *func_8013A334();
+typedef struct gobjGetJointPos_V { s32 a, b, c; } gobjGetJointPos_V;
+typedef struct gobjGetJointPos_S { u8 pad[0x5C]; s32 unk5C; } gobjGetJointPos_S;
+extern gobjGetJointPos_V *func_8013A334();
 extern u8 D_8008DA88[];
-extern s32 func_80006214(void *);
-func_80148DDC_V func_80148DDC(func_80148DDC_S *arg0, u16 arg1) {
-    func_80148DDC_V r;
-    func_80006214(arg0);
+extern s32 gobjCollectDobjs(void *);
+gobjGetJointPos_V gobjGetJointPos(gobjGetJointPos_S *arg0, u16 arg1) {
+    gobjGetJointPos_V r;
+    gobjCollectDobjs(arg0);
     func_8013A334(&r, D_8008DA88, arg0->unk5C, arg1);
     return r;
 }
 
 
-extern s32 func_80147218(void *);
+extern s32 gobjDestroyDobjs(void *);
 
-void func_80148E44(s32 arg0) {
-    func_80147D60(0x1C);
-    func_80147218(arg0);
+void itemMenuClear(s32 arg0) {
+    msgClearLines(0x1C);
+    gobjDestroyDobjs(arg0);
 }
 
-extern u8 D_80181D58;
+extern u8 gItemMenuLoaded;
 
 
-void func_80148E70(s32 arg0) {
+void itemMenuSetLoaded(s32 arg0) {
     s32 *p = &arg0;
-    D_80181D58 = arg0;
+    gItemMenuLoaded = arg0;
 }
 
 
 
-s32 func_80148E80(void) {
-    if (D_80181D58 == 0) {
+s32 itemMenuIsUnloaded(void) {
+    if (gItemMenuLoaded == 0) {
         return 1;
     }
     return 0;
 }
 
 
-typedef struct func_80148EA4_Struct { u16 v[14]; } func_80148EA4_Struct;
-extern func_80148EA4_Struct D_80181DA8;
+typedef struct itemMenuLoadModels_Struct { u16 v[14]; } itemMenuLoadModels_Struct;
+extern itemMenuLoadModels_Struct gItemModelKindList;
 extern s32 func_80126944(void);
 extern s32 func_80126A0C(s32, u16, s32);                   /* extern */
 
-s32 func_80148EA4(void *arg0) {
-    func_80148EA4_Struct sp;
+s32 itemMenuLoadModels(void *arg0) {
+    itemMenuLoadModels_Struct sp;
     u8 n;
     u8 i;
     s32 t;
 
-    sp = D_80181DA8;
+    sp = gItemModelKindList;
     n = 0xE;
     if (func_80126944() == 1) {
         n = 0xB;
@@ -1071,35 +1071,35 @@ s32 func_80148EA4(void *arg0) {
     }
     if (D_801BBBF0[0x1036] >= n) {
         D_801BBBF0[0x1036] = 0;
-        func_80148E70(1);
+        itemMenuSetLoaded(1);
         return 1;
     }
     return 0;
 }
 
 
-extern void func_800058DC(void *, void *);
-extern void func_8014AAB4();
-extern s32 D_801BED10;
-extern u8 D_801BED14;
+extern void gobjSetMidProc(void *, void *);
+extern void itemMenuDelayWait();
+extern s32 gItemMenuNextProc;
+extern u8 gItemMenuReleaseIdx;
 
-typedef struct func_80148FC4_Struct {
+typedef struct itemMenuSetProcDelayed_Struct {
     u8 pad[0x3C];
     s16 unk3C;
-} func_80148FC4_Struct;
+} itemMenuSetProcDelayed_Struct;
 
-void func_80148FC4(func_80148FC4_Struct *arg0, s32 arg1, u8 arg2, u8 arg3) {
-    D_801BED10 = arg1;
+void itemMenuSetProcDelayed(itemMenuSetProcDelayed_Struct *arg0, s32 arg1, u8 arg2, u8 arg3) {
+    gItemMenuNextProc = arg1;
     arg0->unk3C = 5;
-    (&D_801BED14)[0] = arg2;
-    (&D_801BED14)[1] = arg3;
-    func_800058DC(arg0, (void *)func_8014AAB4);
+    (&gItemMenuReleaseIdx)[0] = arg2;
+    (&gItemMenuReleaseIdx)[1] = arg3;
+    gobjSetMidProc(arg0, (void *)itemMenuDelayWait);
 }
 
 
 extern s32 func_80126E88(s32);
 
-s32 func_80149014(void) {
+s32 pauseReleaseBg(void) {
     if (func_80126E88(0x113) != 0) {
         return 1;
     }
@@ -1108,7 +1108,7 @@ s32 func_80149014(void) {
 
 
 
-s32 func_80149040(void) {
+s32 itemMenuReleaseModels(void) {
     u8 sum;
     u8 sp26;
 
@@ -1130,7 +1130,7 @@ s32 func_80149040(void) {
         sum += func_80126E88(0x120);
         sp26 = 0xE;
     }
-    func_80148E70(0);
+    itemMenuSetLoaded(0);
     if (sum == sp26) {
         return 1;
     }
@@ -1139,7 +1139,7 @@ s32 func_80149040(void) {
 
 
 
-s32 func_80149178(void) {
+s32 pauseReleaseRightPage(void) {
     if (func_80126E88(0x122) != 0) {
         return 1;
     }
@@ -1148,7 +1148,7 @@ s32 func_80149178(void) {
 
 
 
-s32 func_801491A4(void) {
+s32 pauseReleaseLeftPage(void) {
     if (func_80126E88(0x123) != 0) {
         return 1;
     }
@@ -1157,7 +1157,7 @@ s32 func_801491A4(void) {
 
 
 
-s32 func_801491D0(void) {
+s32 pauseReleaseDownPage(void) {
     if (func_80126E88(0x124) != 0) {
         return 1;
     }
@@ -1168,7 +1168,7 @@ s32 func_801491D0(void) {
 extern u16 D_801BBC1C;
 
 extern s32 func_80236C9C(void);
-s32 func_801491FC(void) {
+s32 itemMenuReleaseBattleKinds(void) {
     s32 var_s0;
     s32 var_v1;
 
@@ -1199,63 +1199,63 @@ s32 func_801491FC(void) {
 }
 
 
-typedef struct func_801492C8_Struct {
+typedef struct itemGetModelKind_Struct {
     u8 pad[0x5C];
-} func_801492C8_Struct;
+} itemGetModelKind_Struct;
 
-extern func_801492C8_Struct D_80181DC4;
+extern itemGetModelKind_Struct gItemModelKinds;
 
-#define D_80181DC4 D_80181DC4__func_801492C8
-#define func_801492C8_Struct func_801492C8_Struct__func_801492C8
+#define gItemModelKinds gItemModelKinds__itemGetModelKind
+#define itemGetModelKind_Struct itemGetModelKind_Struct__itemGetModelKind
 
 
-typedef struct func_801492C8_Struct {
+typedef struct itemGetModelKind_Struct {
     u8 pad[0x5C];
-} func_801492C8_Struct;
+} itemGetModelKind_Struct;
 
-extern func_801492C8_Struct D_80181DC4;
+extern itemGetModelKind_Struct gItemModelKinds;
 
-s32 func_801492C8(s32 arg0) {
-    func_801492C8_Struct sp4;
+s32 itemGetModelKind(s32 arg0) {
+    itemGetModelKind_Struct sp4;
     s32 *p;
 
     p = &arg0;
     arg0 = arg0 & 0xFF;
-    sp4 = D_80181DC4;
+    sp4 = gItemModelKinds;
     return ((u16 *) &sp4)[*p];
 }
-#undef D_80181DC4
-#undef func_801492C8_Struct
+#undef gItemModelKinds
+#undef itemGetModelKind_Struct
 
 
 
-#define func_801492C8 func_801492C8__func_80149330
-s32 func_801492C8(s32 arg0);
+#define itemGetModelKind itemGetModelKind__itemLoadModel
+s32 itemGetModelKind(s32 arg0);
 
 
-typedef struct func_80149330_Struct {
+typedef struct itemLoadModel_Struct {
     s32 w0;
-} func_80149330_Struct;
+} itemLoadModel_Struct;
 
-s32 func_80149330(func_80149330_Struct arg0) {
-    if (func_80126A0C(0, (u16)func_801492C8(arg0.w0 & 0xFF), 0) == 0) {
+s32 itemLoadModel(itemLoadModel_Struct arg0) {
+    if (func_80126A0C(0, (u16)itemGetModelKind(arg0.w0 & 0xFF), 0) == 0) {
         return 0;
     }
     return 1;
 }
-#undef func_801492C8
+#undef itemGetModelKind
 
 
 extern s8 D_80181C28[];
 
-void func_80149370(void) {
+void itemMenuApplyLightDir(void) {
     D_801BBBF0[0xF2F] = -D_80181C28[0x10];
     D_801BBBF0[0xF30] = D_80181C28[0x11];
     D_801BBBF0[0xF31] = D_80181C28[0x12];
 }
 
 
-typedef struct func_801493A0_Inner {
+typedef struct itemPreviewSyncHighlight_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1267,103 +1267,103 @@ typedef struct func_801493A0_Inner {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801493A0_Inner;
+} itemPreviewSyncHighlight_Inner;
 
-typedef struct func_801493A0_Outer {
+typedef struct itemPreviewSyncHighlight_Outer {
     u8 pad[0x30];
-    func_801493A0_Inner *unk30;
-} func_801493A0_Outer;
+    itemPreviewSyncHighlight_Inner *unk30;
+} itemPreviewSyncHighlight_Outer;
 
-void func_801493A0(void) {
-    ((func_801493A0_Outer *) D_80181D60)->unk30->unk4 = ((func_801493A0_Outer *) D_80181D5C)->unk30->unk4;
-    ((func_801493A0_Outer *) D_80181D60)->unk30->unk8 = ((func_801493A0_Outer *) D_80181D5C)->unk30->unk8;
-    ((func_801493A0_Outer *) D_80181D60)->unk30->unkC = ((func_801493A0_Outer *) D_80181D5C)->unk30->unkC;
-    ((func_801493A0_Outer *) D_80181D60)->unk30->unk10 = ((func_801493A0_Outer *) D_80181D5C)->unk30->unk10;
-    ((func_801493A0_Outer *) D_80181D60)->unk30->unk12 = ((func_801493A0_Outer *) D_80181D5C)->unk30->unk12;
-    ((func_801493A0_Outer *) D_80181D60)->unk30->unk14 = ((func_801493A0_Outer *) D_80181D5C)->unk30->unk14;
-    ((func_801493A0_Outer *) D_80181D60)->unk30->unk18 = ((func_801493A0_Outer *) D_80181D5C)->unk30->unk18;
-    ((func_801493A0_Outer *) D_80181D60)->unk30->unk1C = ((func_801493A0_Outer *) D_80181D5C)->unk30->unk1C;
-    ((func_801493A0_Outer *) D_80181D60)->unk30->unk20 = ((func_801493A0_Outer *) D_80181D5C)->unk30->unk20;
-    func_80149370();
+void itemPreviewSyncHighlight(void) {
+    ((itemPreviewSyncHighlight_Outer *) gItemPreviewHiDobj)->unk30->unk4 = ((itemPreviewSyncHighlight_Outer *) gItemPreviewDobj)->unk30->unk4;
+    ((itemPreviewSyncHighlight_Outer *) gItemPreviewHiDobj)->unk30->unk8 = ((itemPreviewSyncHighlight_Outer *) gItemPreviewDobj)->unk30->unk8;
+    ((itemPreviewSyncHighlight_Outer *) gItemPreviewHiDobj)->unk30->unkC = ((itemPreviewSyncHighlight_Outer *) gItemPreviewDobj)->unk30->unkC;
+    ((itemPreviewSyncHighlight_Outer *) gItemPreviewHiDobj)->unk30->unk10 = ((itemPreviewSyncHighlight_Outer *) gItemPreviewDobj)->unk30->unk10;
+    ((itemPreviewSyncHighlight_Outer *) gItemPreviewHiDobj)->unk30->unk12 = ((itemPreviewSyncHighlight_Outer *) gItemPreviewDobj)->unk30->unk12;
+    ((itemPreviewSyncHighlight_Outer *) gItemPreviewHiDobj)->unk30->unk14 = ((itemPreviewSyncHighlight_Outer *) gItemPreviewDobj)->unk30->unk14;
+    ((itemPreviewSyncHighlight_Outer *) gItemPreviewHiDobj)->unk30->unk18 = ((itemPreviewSyncHighlight_Outer *) gItemPreviewDobj)->unk30->unk18;
+    ((itemPreviewSyncHighlight_Outer *) gItemPreviewHiDobj)->unk30->unk1C = ((itemPreviewSyncHighlight_Outer *) gItemPreviewDobj)->unk30->unk1C;
+    ((itemPreviewSyncHighlight_Outer *) gItemPreviewHiDobj)->unk30->unk20 = ((itemPreviewSyncHighlight_Outer *) gItemPreviewDobj)->unk30->unk20;
+    itemMenuApplyLightDir();
 }
 
-#define func_80147E34 func_80147E34__func_801494A4
-#define func_801482BC_Rec func_801482BC_Rec__func_801494A4
-#define func_80148768 func_80148768__func_801494A4
-s32 func_80147E34(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
-typedef struct func_801482BC_Rec {
+#define itemMenuCreateIcon itemMenuCreateIcon__itemCreateModelById
+#define itemMenuBuildPage_Rec itemMenuBuildPage_Rec__itemCreateModelById
+#define itemTableFind itemTableFind__itemCreateModelById
+s32 itemMenuCreateIcon(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+typedef struct itemMenuBuildPage_Rec {
     u8 pad0[2];
     u16 unk2;
     u8 unk4;
     u8 unk5;
-} func_801482BC_Rec;
-s32 func_80148768(s32 arg0);
+} itemMenuBuildPage_Rec;
+s32 itemTableFind(s32 arg0);
 
 
-#undef func_80147E34
-#undef func_801482BC_Rec
-#undef func_80148768
-#define func_80147E34 func_80147E34__func_801494A4_5edfcd46
-#define func_801482BC_Rec func_801482BC_Rec__func_801494A4_5edfcd46
-#define func_80148768 func_80148768__func_801494A4_5edfcd46
-s32 func_80147E34(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
-typedef struct func_801482BC_Rec {
+#undef itemMenuCreateIcon
+#undef itemMenuBuildPage_Rec
+#undef itemTableFind
+#define itemMenuCreateIcon itemMenuCreateIcon__itemCreateModelById_5edfcd46
+#define itemMenuBuildPage_Rec itemMenuBuildPage_Rec__itemCreateModelById_5edfcd46
+#define itemTableFind itemTableFind__itemCreateModelById_5edfcd46
+s32 itemMenuCreateIcon(void *arg0, u16 arg1, u8 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6);
+typedef struct itemMenuBuildPage_Rec {
     u8 pad0[2];
     u16 unk2;
     u8 unk4;
     u8 unk5;
-} func_801482BC_Rec;
-s32 func_80148768(s32 arg0);
+} itemMenuBuildPage_Rec;
+s32 itemTableFind(s32 arg0);
 
 
-s32 func_801494A4(void *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
+s32 itemCreateModelById(void *arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5) {
     u8 index;
     s32 result;
-    func_801482BC_Rec *e;
+    itemMenuBuildPage_Rec *e;
     void *mode;
 
-    index = func_80148768(arg1 & 0xFF);
+    index = itemTableFind(arg1 & 0xFF);
     mode = (void *)(u32)*((u8 *)&arg5 + 3);
     if (*((u8 *)&arg5 + 3) == 1) {
-        e = &((func_801482BC_Rec *)D_80181ABC)[index];
-        result = func_80147E34(*(void **)&arg0, e->unk2, e->unk4, arg2, arg3, arg4, (s32)mode);
+        e = &((itemMenuBuildPage_Rec *)gItemTable)[index];
+        result = itemMenuCreateIcon(*(void **)&arg0, e->unk2, e->unk4, arg2, arg3, arg4, (s32)mode);
     } else if (mode == (void *)2) {
-        e = &((func_801482BC_Rec *)D_80181ABC)[index];
-        result = func_80147E34(*(void **)&arg0, e->unk2, e->unk5, arg2, arg3, arg4, (s32)mode);
+        e = &((itemMenuBuildPage_Rec *)gItemTable)[index];
+        result = itemMenuCreateIcon(*(void **)&arg0, e->unk2, e->unk5, arg2, arg3, arg4, (s32)mode);
     }
     return result;
 }
-#undef func_80147E34
-#undef func_801482BC_Rec
-#undef func_80148768
-#define func_80147E34 func_80147E34__func_801494A4
-#define func_801482BC_Rec func_801482BC_Rec__func_801494A4
-#define func_80148768 func_80148768__func_801494A4
-#undef func_80147E34
-#undef func_801482BC_Rec
-#undef func_80148768
+#undef itemMenuCreateIcon
+#undef itemMenuBuildPage_Rec
+#undef itemTableFind
+#define itemMenuCreateIcon itemMenuCreateIcon__itemCreateModelById
+#define itemMenuBuildPage_Rec itemMenuBuildPage_Rec__itemCreateModelById
+#define itemTableFind itemTableFind__itemCreateModelById
+#undef itemMenuCreateIcon
+#undef itemMenuBuildPage_Rec
+#undef itemTableFind
 
 
-typedef struct func_80149580_Five {
+typedef struct itemHighlightCreate_Five {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
-} func_80149580_Five;
+} itemHighlightCreate_Five;
 
-typedef struct func_80149580_Ret {
+typedef struct itemHighlightCreate_Ret {
     u8 pad[0x90];
     u8 unk90;
-} func_80149580_Ret;
+} itemHighlightCreate_Ret;
 
-extern func_80149580_Five D_80181D8C;
-extern struct func_80149684_Struct *D_801BED2C;
-extern func_80149580_Ret *func_8012C4D0(s32, func_80149580_Five, s32);
-extern s32 func_801494A4(void *, u8, f32, f32, f32, s32);
+extern itemHighlightCreate_Five gItemHighlightDesc;
+extern struct itemHighlightDestroy_Struct *D_801BED2C;
+extern itemHighlightCreate_Ret *func_8012C4D0(s32, itemHighlightCreate_Five, s32);
+extern s32 itemCreateModelById(void *, u8, f32, f32, f32, s32);
 
-extern s32 func_80006214(void *);
-void func_80149580(s32 arg0, struct func_801486A8_Outer *arg1, u8 arg2) {
+extern s32 gobjCollectDobjs(void *);
+void itemHighlightCreate(s32 arg0, struct itemMenuSpinPreview_Outer *arg1, u8 arg2) {
     f32 unk4;
     f32 unk8;
     f32 unkC;
@@ -1373,69 +1373,69 @@ void func_80149580(s32 arg0, struct func_801486A8_Outer *arg1, u8 arg2) {
     unkC = arg1->unk30->unkC;
     if (arg1 != NULL) {
         *(s16 *)(D_801BBBF0 + 0x168) = 2;
-        D_801BED2C = (struct func_80149684_Struct *)func_8012C4D0(*(s32 *)(D_801BBBF0 + 0x3C), D_80181D8C, 8);
-        ((func_80149580_Ret *)D_801BED2C)->unk90 = arg2;
-        D_80181D60 = func_801494A4(D_801BED2C, arg2, unk4, unk8, unkC, 2);
-        D_80181D5C = (s32)arg1;
-        func_80149370();
-        func_801493A0();
-        func_80006214(arg0);
+        D_801BED2C = (struct itemHighlightDestroy_Struct *)func_8012C4D0(*(s32 *)(D_801BBBF0 + 0x3C), gItemHighlightDesc, 8);
+        ((itemHighlightCreate_Ret *)D_801BED2C)->unk90 = arg2;
+        gItemPreviewHiDobj = itemCreateModelById(D_801BED2C, arg2, unk4, unk8, unkC, 2);
+        gItemPreviewDobj = (s32)arg1;
+        itemMenuApplyLightDir();
+        itemPreviewSyncHighlight();
+        gobjCollectDobjs(arg0);
     }
 }
 
 
-extern void func_80006088(s32);
-extern void func_80149708();
+extern void dobjDestroy(s32);
+extern void itemHighlightRelease();
 extern s16 D_801BBD58;
 
-struct func_80149684_Struct {
+struct itemHighlightDestroy_Struct {
     u8 pad[0x3C];
     s16 unk3C;
 };
 
-void func_80149684(void) {
-    func_80006088(D_80181D60);
+void itemHighlightDestroy(void) {
+    dobjDestroy(gItemPreviewHiDobj);
     D_801BBD58 = 0;
-    D_80181D60 = 0;
-    D_80181D5C = 0;
+    gItemPreviewHiDobj = 0;
+    gItemPreviewDobj = 0;
     D_801BED2C->unk3C = 5;
-    func_800058DC(D_801BED2C, func_80149708);
+    gobjSetMidProc(D_801BED2C, itemHighlightRelease);
 }
 
 
 
-void func_801496E4(s32 arg0, s32 arg1) {
-    func_801493A0();
+void itemHighlightMain(s32 arg0, s32 arg1) {
+    itemPreviewSyncHighlight();
 }
 
-#define D_801492C8 D_801492C8__func_80149708
-#define func_80005700 func_80005700__func_80149708
-extern void func_80005700(s32);
+#define D_801492C8 D_801492C8__itemHighlightRelease
+#define gobjDestroy gobjDestroy__itemHighlightRelease
+extern void gobjDestroy(s32);
 
 
-typedef struct func_80149708_Struct {
+typedef struct itemHighlightRelease_Struct {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad1[0x90 - 0x3E];
     u8 unk90;
-} func_80149708_Struct;
+} itemHighlightRelease_Struct;
 
 extern s32 D_801492C8();
 
-void func_80149708(func_80149708_Struct *arg0, s32 arg1) {
+void itemHighlightRelease(itemHighlightRelease_Struct *arg0, s32 arg1) {
     if (--arg0->unk3C == 0) {
         func_80126E88(D_801492C8(arg0->unk90, arg0) & 0xFFFF);
-        func_80005700((s32)arg0);
+        gobjDestroy((s32)arg0);
     }
 }
 #undef D_801492C8
-#undef func_80005700
+#undef gobjDestroy
 
 void func_8014975C(void) {
 }
 
 
-struct func_80149764_Struct {
+struct pauseMenuInit_Struct {
     u8 pad0[0x28];
     s16 unk28;
     u8 pad1[0x92 - 0x2A];
@@ -1451,15 +1451,15 @@ struct func_80149764_Struct {
 
 extern s32 func_80148044();
 extern void func_801FBB30();
-extern s32 func_80116E80(u16);
-extern s32 func_80146178(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
-extern s32 func_80006214();
+extern s32 camera_create(u16);
+extern s32 dobjCreateFillRect(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
+extern s32 gobjCollectDobjs();
 extern s8 D_801BCC25;
 extern u8 D_801BBC8C;
 extern u8 D_801BC03C;
-extern void func_801498CC();
+extern void pauseMenuBuild();
 
-void func_80149764(struct func_80149764_Struct *arg0, s32 *arg1) {
+void pauseMenuInit(struct pauseMenuInit_Struct *arg0, s32 *arg1) {
     u8 sp47;
 
     sp47 = 0;
@@ -1469,76 +1469,76 @@ void func_80149764(struct func_80149764_Struct *arg0, s32 *arg1) {
             func_801FBB30();
         }
         func_80020744(3);
-        func_80116E80(0x200);
-        func_80116E80(0x10);
-        func_80116E80(0x800);
-        func_80146178(arg0, &sp47, 0, 0, 0x140, 0xF0, 2, 0, 0, 0, 0x66);
-        ((struct func_80149764_Struct *)arg1[func_80006214(arg0) - 1])->unk28 = 0x800;
+        camera_create(0x200);
+        camera_create(0x10);
+        camera_create(0x800);
+        dobjCreateFillRect(arg0, &sp47, 0, 0, 0x140, 0xF0, 2, 0, 0, 0, 0x66);
+        ((struct pauseMenuInit_Struct *)arg1[gobjCollectDobjs(arg0) - 1])->unk28 = 0x800;
         arg0->unk92 = 1;
         arg0->unkA4 = &D_801BBC8C;
         arg0->unk93 = 3;
         arg0->unkA2 = 1;
         arg0->unk98 = &D_801BC03C;
-        func_800058DC(arg0, func_801498CC);
+        gobjSetMidProc(arg0, pauseMenuBuild);
     }
 }
 
 
-extern void func_80149E84();
+extern void itemMenuInit();
 
-typedef struct func_80149880_Inner {
+typedef struct itemMenuBattleInit_Inner {
     u8 pad[0x94];
     s32 unk94;
-} func_80149880_Inner;
+} itemMenuBattleInit_Inner;
 
-typedef struct func_80149880_Struct {
+typedef struct itemMenuBattleInit_Struct {
     u8 pad0[0xC];
-    func_80149880_Inner *unkC;
+    itemMenuBattleInit_Inner *unkC;
     u8 pad1[0x92 - 0x10];
     u8 unk92;
     u8 unk93;
     u8 pad2[0xA4 - 0x94];
     s32 unkA4;
-} func_80149880_Struct;
+} itemMenuBattleInit_Struct;
 
-void func_80149880(func_80149880_Struct *arg0, s32 arg1) {
+void itemMenuBattleInit(itemMenuBattleInit_Struct *arg0, s32 arg1) {
     D_801BCC25 = 3;
     arg0->unk92 = 2;
     arg0->unkA4 = arg0->unkC->unk94;
     arg0->unk93 = 2;
-    func_800058DC(arg0, (void *) func_80149E84);
+    gobjSetMidProc(arg0, (void *) itemMenuInit);
 }
 
 
-extern void func_80002364(s32, u16, u16, u8);
-extern s32 func_80146208(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void joySetRepeat(s32, u16, u16, u8);
+extern s32 dobjCreateSprite(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern const u8 D_8018FAD8[];
 extern const u8 D_8018FAE8[];
 extern const u8 D_8018FB00[];
-#define func_80149CC0 func_80149CC0__decl913
-extern u8 func_80149CC0[];
+#define pauseMenuSelect pauseMenuSelect__decl913
+extern u8 pauseMenuSelect[];
 
-void func_801498CC(func_80148270_Struct *arg0, func_80148074_Struct **arg1) {
+void pauseMenuBuild(itemMenuSlotHasItem_Struct *arg0, pauseMenuUpdateHighlight_Struct **arg1) {
     u8 buf[4];
     u8 s0;
 
     buf[0] = 0;
-    func_80002364(0x0F000F0F, 0xA, 2, 0);
+    joySetRepeat(0x0F000F0F, 0xA, 2, 0);
     arg0->unk91 = 0;
-    buf[2] = func_80006214(arg0);
-    s0 = func_80146208(arg0, (s8 *)buf, 0x66, 0x1A, 0x70, 0x80, 0x10, 0, 0, 0xFF, 0x20E, 4);
-    s0 += func_80146208(arg0, (s8 *)buf, 0x66, 0x60, 0x5C, 0x80, 0x10, 0, 0, 0xFF, 0x20E, 4);
-    s0 += func_80146208(arg0, (s8 *)buf, 0x66, 0xA6, 0x70, 0x80, 0x10, 0, 0, 0xFF, 0x20E, 4);
-    s0 += func_80146208(arg0, (s8 *)buf, 0x66, 0x60, 0x84, 0x80, 0x10, 0, 0, 0xFF, 0x20E, 4);
-    D_801BED18 = arg1[buf[2]];
-    buf[2] = func_80006214(arg0);
-    s0 += func_80146208(arg0, (s8 *)buf, 0x26, 0x26, 0x70, 0x68, 0x10, 0, 0, 0xFF, 0x20E, 2);
-    s0 += func_80146208(arg0, (s8 *)buf, 0x26, 0x6C, 0x5C, 0x68, 0x10, 0, 0, 0xFF, 0x20E, 0);
-    s0 += func_80146208(arg0, (s8 *)buf, 0x26, 0xB2, 0x70, 0x68, 0x10, 0, 0, 0xFF, 0x20E, 1);
-    if (s0 += func_80146208(arg0, (s8 *)buf, 0x26, 0x6C, 0x84, 0x68, 0x10, 0, 0, 0xFF, 0x20E, 3)) {
+    buf[2] = gobjCollectDobjs(arg0);
+    s0 = dobjCreateSprite(arg0, (s8 *)buf, 0x66, 0x1A, 0x70, 0x80, 0x10, 0, 0, 0xFF, 0x20E, 4);
+    s0 += dobjCreateSprite(arg0, (s8 *)buf, 0x66, 0x60, 0x5C, 0x80, 0x10, 0, 0, 0xFF, 0x20E, 4);
+    s0 += dobjCreateSprite(arg0, (s8 *)buf, 0x66, 0xA6, 0x70, 0x80, 0x10, 0, 0, 0xFF, 0x20E, 4);
+    s0 += dobjCreateSprite(arg0, (s8 *)buf, 0x66, 0x60, 0x84, 0x80, 0x10, 0, 0, 0xFF, 0x20E, 4);
+    gPauseMenuFrames = arg1[buf[2]];
+    buf[2] = gobjCollectDobjs(arg0);
+    s0 += dobjCreateSprite(arg0, (s8 *)buf, 0x26, 0x26, 0x70, 0x68, 0x10, 0, 0, 0xFF, 0x20E, 2);
+    s0 += dobjCreateSprite(arg0, (s8 *)buf, 0x26, 0x6C, 0x5C, 0x68, 0x10, 0, 0, 0xFF, 0x20E, 0);
+    s0 += dobjCreateSprite(arg0, (s8 *)buf, 0x26, 0xB2, 0x70, 0x68, 0x10, 0, 0, 0xFF, 0x20E, 1);
+    if (s0 += dobjCreateSprite(arg0, (s8 *)buf, 0x26, 0x6C, 0x84, 0x68, 0x10, 0, 0, 0xFF, 0x20E, 3)) {
     }
-    D_801BED1C = arg1[buf[2]];
-    func_80146208(arg0, (s8 *)buf, 4, 0x95, 0xA1, 0x10, 0x10, 0, 0, 0xFF, 0x20E, 5);
+    gPauseMenuLabels = arg1[buf[2]];
+    dobjCreateSprite(arg0, (s8 *)buf, 4, 0x95, 0xA1, 0x10, 0x10, 0, 0, 0xFF, 0x20E, 5);
     func_8001B204(2, 0x7D0, 0xA0, D_8018FAD8);
     func_8001B204(0, 0x7D0, 0xD0, D_8018FAE8);
     {
@@ -1546,45 +1546,45 @@ void func_801498CC(func_80148270_Struct *arg0, func_80148074_Struct **arg1) {
         func_8001B204(1, 0x7D0, 0xD0, D_8018FB00, 1);
     }
     arg0->unk94 = 1;
-    func_80148074((u8 *)arg0);
-    func_800058DC(arg0, func_80149CC0);
+    pauseMenuUpdateHighlight((u8 *)arg0);
+    gobjSetMidProc(arg0, pauseMenuSelect);
 }
-#undef func_80149CC0
+#undef pauseMenuSelect
 
-#define func_80148FC4_Struct func_80148FC4_Struct__func_80149CC0
-#define func_8014AB48 func_8014AB48__func_80149CC0
-#define func_8037F42C func_8037F42C__func_80149CC0
-#define func_8037FE88 func_8037FE88__func_80149CC0
-#define func_803809A4 func_803809A4__func_80149CC0
-#define func_80149CC0 D_80149CC0
-typedef struct func_80148FC4_Struct {
+#define itemMenuSetProcDelayed_Struct itemMenuSetProcDelayed_Struct__pauseMenuSelect
+#define pauseMenuClose pauseMenuClose__pauseMenuSelect
+#define func_8037F42C func_8037F42C__pauseMenuSelect
+#define func_8037FE88 func_8037FE88__pauseMenuSelect
+#define func_803809A4 func_803809A4__pauseMenuSelect
+#define pauseMenuSelect D_80149CC0
+typedef struct itemMenuSetProcDelayed_Struct {
     u8 pad[0x3C];
     s16 unk3C;
-} func_80148FC4_Struct;
-#undef func_80149CC0
+} itemMenuSetProcDelayed_Struct;
+#undef pauseMenuSelect
 
-typedef struct func_80149CC0_Inner {
+typedef struct pauseMenuSelect_Inner {
     u8 pad0[4];
     u16 unk4;
     u8 pad1[6];
     u16 unkC;
-} func_80149CC0_Inner;
-typedef struct func_80149CC0_Struct {
+} pauseMenuSelect_Inner;
+typedef struct pauseMenuSelect_Struct {
     u8 pad0[0x94];
     s8 unk94;
     u8 pad1[0xA2 - 0x95];
     u8 unkA2;
     u8 pad2[1];
-    func_80149CC0_Inner *unkA4;
-} func_80149CC0_Struct;
+    pauseMenuSelect_Inner *unkA4;
+} pauseMenuSelect_Struct;
 
 extern u8 func_8037FE88[];
 extern u8 func_8037F42C[];
 extern u8 func_803809A4[];
-extern void func_8014AB48();
+extern void pauseMenuClose();
 
-void func_80149CC0(func_80149CC0_Struct *arg0, s32 arg1) {
-    func_80149CC0_Inner *in = arg0->unkA4;
+void pauseMenuSelect(pauseMenuSelect_Struct *arg0, s32 arg1) {
+    pauseMenuSelect_Inner *in = arg0->unkA4;
     s32 old = (s8)arg0->unkA2;
     u16 f = in->unkC;
 
@@ -1605,52 +1605,52 @@ void func_80149CC0(func_80149CC0_Struct *arg0, s32 arg1) {
         if (arg0->unkA2 ^ old) {
             func_80020744(0x300);
         }
-        func_80148074((u8 *)arg0);
+        pauseMenuUpdateHighlight((u8 *)arg0);
     }
     f = in->unk4;
     if ((f & 0x8000) && arg0->unk94 != 0) {
-        func_80147DCC(2);
+        msgClearLinesFrom(2);
         func_80020744(0x104);
-        func_801471DC((s32)D_801BED18);
+        dobjListDestroy((s32)gPauseMenuFrames);
         if (arg0->unkA2 == 0) goto c0;
         if (arg0->unkA2 == 1) goto c1;
         if (arg0->unkA2 == 2) goto c2;
         if (arg0->unkA2 != 3) goto end;
         goto c3;
 c0:
-        func_800058DC(arg0, func_8037FE88);
+        gobjSetMidProc(arg0, func_8037FE88);
         return;
 c1:
-        func_800058DC(arg0, func_80149E84);
+        gobjSetMidProc(arg0, itemMenuInit);
         return;
 c2:
-        func_800058DC(arg0, func_8037F42C);
+        gobjSetMidProc(arg0, func_8037F42C);
         return;
 c3:
-        func_800058DC(arg0, func_803809A4);
+        gobjSetMidProc(arg0, func_803809A4);
         return;
     } else if ((f & 0x4000) || (f & 0x1000)) {
-        func_80148E44((s32)arg0);
-        func_80148FC4((func_80148FC4_Struct *)arg0, (s32)func_8014AB48, 1, 0);
+        itemMenuClear((s32)arg0);
+        itemMenuSetProcDelayed((itemMenuSetProcDelayed_Struct *)arg0, (s32)pauseMenuClose, 1, 0);
     }
 end:
     return;
 }
-#undef func_80148FC4_Struct
-#undef func_8014AB48
+#undef itemMenuSetProcDelayed_Struct
+#undef pauseMenuClose
 #undef func_8037F42C
 #undef func_8037FE88
 #undef func_803809A4
 
 
-typedef struct func_80149E84_Struct {
+typedef struct itemMenuInit_Struct {
     u8 pad0[0x10];
-    struct func_80149E84_Struct *unk10;
+    struct itemMenuInit_Struct *unk10;
     u8 pad14[0x22 - 0x14];
     u8 unk22;
-} func_80149E84_Struct;
+} itemMenuInit_Struct;
 
-typedef struct func_80149E84_Obj {
+typedef struct itemMenuInit_Obj {
     u8 pad0[0x90];
     s8 unk90;
     s8 unk91;
@@ -1660,33 +1660,33 @@ typedef struct func_80149E84_Obj {
     s8 unk96;
     u8 pad97[9];
     s16 unkA0;
-} func_80149E84_Obj;
+} itemMenuInit_Obj;
 
-extern void func_80145348();
-extern void func_80148958();
+extern void gobjSetLastDobjColors();
+extern void itemMenuShowInfo();
 extern const u8 D_8018FB1C[];
-#define func_8014A234 func_8014A234__decl1212
-extern u8 func_8014A234[];
+#define itemMenuMain itemMenuMain__decl1212
+extern u8 itemMenuMain[];
 
-void func_80149E84(func_80149E84_Obj *arg0, func_80148074_Struct **arg1) {
+void itemMenuInit(itemMenuInit_Obj *arg0, pauseMenuUpdateHighlight_Struct **arg1) {
     s8 sp4F;
 
-    if (func_80148EA4(arg0) != 0) {
+    if (itemMenuLoadModels(arg0) != 0) {
         arg0->unk96 = 0;
         arg0->unk90 = 0;
         arg0->unk94 = 0;
         arg0->unk95 = arg0->unk96;
-        func_80146208(arg0, &sp4F, 0x76, 0x1B, 0x2C, 0x80, 0xA0, 0, 0, 0xFF, 0x21C, 0);
-        func_80145348(arg0, 2, 0);
-        D_801BED18 = arg1[func_80006214(arg0) - 1];
-        func_80146208(arg0, &sp4F, 0x26, 0x1B, 0x2C, 0x20, 0x20, 0, 0, 0xFF, 0x21C, 1);
-        D_801BED20 = (func_80148B2C_Struct *)arg1[func_80006214(arg0) - 1];
-        func_80146208(arg0, &sp4F, 0x26, 0x1D, 0x1E, 0x28, 8, 0, 0, 0xFF, 0x21C, 4);
-        D_801BED28 = (s32)arg1[func_80006214(arg0) - 1];
-        func_80146208(arg0, &sp4F, 0x26, 0x1E, 0x1E, 0x28, 8, 0, 0, 0xFF, 0x21C, 3);
-        func_80146208(arg0, &sp4F, 0x26, 0x28, 0x1E, 0x18, 8, 0, 0, 0xFF, 0x21C, 2);
+        dobjCreateSprite(arg0, &sp4F, 0x76, 0x1B, 0x2C, 0x80, 0xA0, 0, 0, 0xFF, 0x21C, 0);
+        gobjSetLastDobjColors(arg0, 2, 0);
+        gPauseMenuFrames = arg1[gobjCollectDobjs(arg0) - 1];
+        dobjCreateSprite(arg0, &sp4F, 0x26, 0x1B, 0x2C, 0x20, 0x20, 0, 0, 0xFF, 0x21C, 1);
+        gItemMenuCursor = (itemMenuSetCursorPos_Struct *)arg1[gobjCollectDobjs(arg0) - 1];
+        dobjCreateSprite(arg0, &sp4F, 0x26, 0x1D, 0x1E, 0x28, 8, 0, 0, 0xFF, 0x21C, 4);
+        gItemMenuPageTabs = (s32)arg1[gobjCollectDobjs(arg0) - 1];
+        dobjCreateSprite(arg0, &sp4F, 0x26, 0x1E, 0x1E, 0x28, 8, 0, 0, 0xFF, 0x21C, 3);
+        dobjCreateSprite(arg0, &sp4F, 0x26, 0x28, 0x1E, 0x18, 8, 0, 0, 0xFF, 0x21C, 2);
         {
-            func_80149E84_Struct *p = (func_80149E84_Struct *)D_801BED28;
+            itemMenuInit_Struct *p = (itemMenuInit_Struct *)gItemMenuPageTabs;
             s32 i = 0;
             s32 j = 0;
             do {
@@ -1700,79 +1700,79 @@ void func_80149E84(func_80149E84_Obj *arg0, func_80148074_Struct **arg1) {
                 p = p->unk10;
             } while (i < 3);
         }
-        func_80146208(arg0, &sp4F, 0x66, 0x4C, 0x1E, 8, 8, 0, 0, 0xFF, 0x209, 6);
-        func_80145348(arg0, 0x1A, 3);
-        func_80146208(arg0, &sp4F, 0x26, 0x57, 0x1E, 0x10, 8, 0, 0, 0xFF, 0x21C, 7);
+        dobjCreateSprite(arg0, &sp4F, 0x66, 0x4C, 0x1E, 8, 8, 0, 0, 0xFF, 0x209, 6);
+        gobjSetLastDobjColors(arg0, 0x1A, 3);
+        dobjCreateSprite(arg0, &sp4F, 0x26, 0x57, 0x1E, 0x10, 8, 0, 0, 0xFF, 0x21C, 7);
         func_8001B204(2, 0x69, 0x19, D_8018FB1C);
-        func_80146178(arg0, &sp4F, 0xA0, 0x8F, 0x84, 0x3D, 2, 0, 0, 0, 0x50);
+        dobjCreateFillRect(arg0, &sp4F, 0xA0, 0x8F, 0x84, 0x3D, 2, 0, 0, 0, 0x50);
         D_801BBD58 = 2;
-        func_80149370();
-        func_801482BC(arg0, arg1);
+        itemMenuApplyLightDir();
+        itemMenuBuildPage(arg0, arg1);
         arg0->unk90 = 0;
         arg0->unkA0 = 0;
-        func_80148500((func_80148500_Struct *)arg0);
-        func_80148958(arg0);
-        func_800058DC(arg0, func_8014A234);
+        itemMenuCreatePreview((itemMenuCreatePreview_Struct *)arg0);
+        itemMenuShowInfo(arg0);
+        gobjSetMidProc(arg0, itemMenuMain);
     }
 }
-#undef func_8014A234
+#undef itemMenuMain
 
-#define D_801BBCCC D_801BBCCC__func_8014A234
-#define D_801BCAE0 D_801BCAE0__func_8014A234
-#define D_801BED18 D_801BED18__func_8014A234
-#define func_8001F75C func_8001F75C__func_8014A234
-#define func_8013D520 func_8013D520__func_8014A234
-#define func_80147D60 func_80147D60__func_8014A234
-#define func_80147DCC func_80147DCC__func_8014A234
-#define func_80148074_Struct func_80148074_Struct__func_8014A234
-#define func_80148124 func_80148124__func_8014A234
-#define func_80148270 func_80148270__func_8014A234
-#define func_80148270_Struct func_80148270_Struct__func_8014A234
-#define func_80148500 func_80148500__func_8014A234
-#define func_80148500_Struct func_80148500_Struct__func_8014A234
-#define func_801486A8 func_801486A8__func_8014A234
-#define func_801486A8_Obj func_801486A8_Obj__func_8014A234
-#define func_80148820 func_80148820__func_8014A234
-#define func_80148820_Struct func_80148820_Struct__func_8014A234
-#define func_80148820_StructC func_80148820_StructC__func_8014A234
-#define func_80148B2C func_80148B2C__func_8014A234
-#define func_80148B6C func_80148B6C__func_8014A234
-#define func_80148CB0 func_80148CB0__func_8014A234
-#define func_80148CB0_Struct func_80148CB0_Struct__func_8014A234
-#define func_80148CB0_StructInner func_80148CB0_StructInner__func_8014A234
-#define func_80148D84 func_80148D84__func_8014A234
-#define func_80148D84_Struct func_80148D84_Struct__func_8014A234
-#define func_80148DDC_S func_80148DDC_S__func_8014A234
-#define func_80148E44 func_80148E44__func_8014A234
-#define func_80148FC4 func_80148FC4__func_8014A234
-#define func_80148FC4_Struct func_80148FC4_Struct__func_8014A234
-#define func_80149370 func_80149370__func_8014A234
-#define func_801498CC func_801498CC__func_8014A234
-#define func_8014A67C func_8014A67C__func_8014A234
-#define func_8014AB48 func_8014AB48__func_8014A234
-#define func_801FBB20 func_801FBB20__func_8014A234
-#define func_80232128 func_80232128__func_8014A234
-#define func_80236C60 func_80236C60__func_8014A234
-#define func_80387A20 func_80387A20__func_8014A234
-typedef struct func_80148DDC_S { u8 pad[0x5C]; s32 unk5C; } func_80148DDC_S;
-extern func_80148DDC_S *D_801BBCCC;
-typedef struct func_80148074_Struct {
+#define D_801BBCCC D_801BBCCC__itemMenuMain
+#define D_801BCAE0 D_801BCAE0__itemMenuMain
+#define gPauseMenuFrames gPauseMenuFrames__itemMenuMain
+#define func_8001F75C func_8001F75C__itemMenuMain
+#define itemAddCount itemAddCount__itemMenuMain
+#define msgClearLines msgClearLines__itemMenuMain
+#define msgClearLinesFrom msgClearLinesFrom__itemMenuMain
+#define pauseMenuUpdateHighlight_Struct pauseMenuUpdateHighlight_Struct__itemMenuMain
+#define itemMenuGridIndex itemMenuGridIndex__itemMenuMain
+#define itemMenuSlotHasItem itemMenuSlotHasItem__itemMenuMain
+#define itemMenuSlotHasItem_Struct itemMenuSlotHasItem_Struct__itemMenuMain
+#define itemMenuCreatePreview itemMenuCreatePreview__itemMenuMain
+#define itemMenuCreatePreview_Struct itemMenuCreatePreview_Struct__itemMenuMain
+#define itemMenuSpinPreview itemMenuSpinPreview__itemMenuMain
+#define itemMenuSpinPreview_Obj itemMenuSpinPreview_Obj__itemMenuMain
+#define itemMenuCanUse itemMenuCanUse__itemMenuMain
+#define itemMenuCanUse_Struct itemMenuCanUse_Struct__itemMenuMain
+#define itemMenuCanUse_StructC itemMenuCanUse_StructC__itemMenuMain
+#define itemMenuSetCursorPos itemMenuSetCursorPos__itemMenuMain
+#define itemMenuBlinkCursor itemMenuBlinkCursor__itemMenuMain
+#define itemMenuCheckPageTurn itemMenuCheckPageTurn__itemMenuMain
+#define itemMenuCheckPageTurn_Struct itemMenuCheckPageTurn_Struct__itemMenuMain
+#define itemMenuCheckPageTurn_StructInner itemMenuCheckPageTurn_StructInner__itemMenuMain
+#define itemMenuWrapCursor itemMenuWrapCursor__itemMenuMain
+#define itemMenuWrapCursor_Struct itemMenuWrapCursor_Struct__itemMenuMain
+#define gobjGetJointPos_S gobjGetJointPos_S__itemMenuMain
+#define itemMenuClear itemMenuClear__itemMenuMain
+#define itemMenuSetProcDelayed itemMenuSetProcDelayed__itemMenuMain
+#define itemMenuSetProcDelayed_Struct itemMenuSetProcDelayed_Struct__itemMenuMain
+#define itemMenuApplyLightDir itemMenuApplyLightDir__itemMenuMain
+#define pauseMenuBuild pauseMenuBuild__itemMenuMain
+#define itemMenuUseStart itemMenuUseStart__itemMenuMain
+#define pauseMenuClose pauseMenuClose__itemMenuMain
+#define func_801FBB20 func_801FBB20__itemMenuMain
+#define func_80232128 func_80232128__itemMenuMain
+#define battleCmdDimmerClose battleCmdDimmerClose__itemMenuMain
+#define func_80387A20 func_80387A20__itemMenuMain
+typedef struct gobjGetJointPos_S { u8 pad[0x5C]; s32 unk5C; } gobjGetJointPos_S;
+extern gobjGetJointPos_S *D_801BBCCC;
+typedef struct pauseMenuUpdateHighlight_Struct {
     u8 pad0[0x10];
-    struct func_80148074_Struct *unk10;
-} func_80148074_Struct;
-extern func_80148074_Struct *D_801BED18;
-void func_80147D60(u8 arg0);
-void func_80147DCC(u8 arg0);
-s32 func_80148124(s32 arg0, s32 arg1);
-typedef struct func_80148270_Struct {
+    struct pauseMenuUpdateHighlight_Struct *unk10;
+} pauseMenuUpdateHighlight_Struct;
+extern pauseMenuUpdateHighlight_Struct *gPauseMenuFrames;
+void msgClearLines(u8 arg0);
+void msgClearLinesFrom(u8 arg0);
+s32 itemMenuGridIndex(s32 arg0, s32 arg1);
+typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad92[0x2];
     u8 unk94;
-} func_80148270_Struct;
-s32 func_80148270(func_80148270_Struct *arg0);
-typedef struct func_80148500_Struct {
+} itemMenuSlotHasItem_Struct;
+s32 itemMenuSlotHasItem(itemMenuSlotHasItem_Struct *arg0);
+typedef struct itemMenuCreatePreview_Struct {
     u8 pad0[0x90];
     s8 unk90;
     s8 unk91;
@@ -1780,81 +1780,81 @@ typedef struct func_80148500_Struct {
     void *unk98;
     u8 pad9C[4];
     s16 unkA0;
-} func_80148500_Struct;
-void func_80148500(func_80148500_Struct *arg0);
-struct func_801486A8_Obj {
+} itemMenuCreatePreview_Struct;
+void itemMenuCreatePreview(itemMenuCreatePreview_Struct *arg0);
+struct itemMenuSpinPreview_Obj {
     u8 pad0[0xA0];
     s16 unkA0;
 };
-void func_801486A8(struct func_801486A8_Obj *arg0, s16 arg1);
-typedef struct func_80148820_StructC {
+void itemMenuSpinPreview(struct itemMenuSpinPreview_Obj *arg0, s16 arg1);
+typedef struct itemMenuCanUse_StructC {
     u8 pad[0x33];
     s8 f : 1;
-} func_80148820_StructC;
-typedef struct func_80148820_Struct {
+} itemMenuCanUse_StructC;
+typedef struct itemMenuCanUse_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad2[6];
-    func_80148820_StructC *unk98;
+    itemMenuCanUse_StructC *unk98;
     s32 unk9C;
-} func_80148820_Struct;
-s32 func_80148820(func_80148820_Struct *arg0);
-void func_80148B2C(s8 arg0, s8 arg1);
-void func_80148B6C(void);
-typedef struct func_80148CB0_StructInner {
+} itemMenuCanUse_Struct;
+s32 itemMenuCanUse(itemMenuCanUse_Struct *arg0);
+void itemMenuSetCursorPos(s8 arg0, s8 arg1);
+void itemMenuBlinkCursor(void);
+typedef struct itemMenuCheckPageTurn_StructInner {
     u8 pad[4];
     u16 unk4;
-} func_80148CB0_StructInner;
-typedef struct func_80148CB0_Struct {
+} itemMenuCheckPageTurn_StructInner;
+typedef struct itemMenuCheckPageTurn_Struct {
     u8 pad[0x91];
     s8 unk91;
     u8 unk92;
     s8 unk93;
     u8 pad94[0x10];
-    func_80148CB0_StructInner *unkA4;
-} func_80148CB0_Struct;
-s32 func_80148CB0(func_80148CB0_Struct *arg0, s32 arg1);
-typedef struct func_80148D84_Struct {
+    itemMenuCheckPageTurn_StructInner *unkA4;
+} itemMenuCheckPageTurn_Struct;
+s32 itemMenuCheckPageTurn(itemMenuCheckPageTurn_Struct *arg0, s32 arg1);
+typedef struct itemMenuWrapCursor_Struct {
     u8 pad[0x95];
     s8 unk95;
     s8 unk96;
-} func_80148D84_Struct;
-void func_80148D84(func_80148D84_Struct *arg0);
-void func_80148E44(s32 arg0);
-typedef struct func_80148FC4_Struct {
+} itemMenuWrapCursor_Struct;
+void itemMenuWrapCursor(itemMenuWrapCursor_Struct *arg0);
+void itemMenuClear(s32 arg0);
+typedef struct itemMenuSetProcDelayed_Struct {
     u8 pad[0x3C];
     s16 unk3C;
-} func_80148FC4_Struct;
-void func_80148FC4(func_80148FC4_Struct *arg0, s32 arg1, u8 arg2, u8 arg3);
-void func_80149370(void);
-void func_801498CC(func_80148270_Struct *arg0, func_80148074_Struct **arg1);
-void func_8014A67C(func_80148270_Struct *arg0, s32 arg1);
-void func_8014AB48(s32 arg0, s32 arg1);
+} itemMenuSetProcDelayed_Struct;
+void itemMenuSetProcDelayed(itemMenuSetProcDelayed_Struct *arg0, s32 arg1, u8 arg2, u8 arg3);
+void itemMenuApplyLightDir(void);
+void pauseMenuBuild(itemMenuSlotHasItem_Struct *arg0, pauseMenuUpdateHighlight_Struct **arg1);
+void itemMenuUseStart(itemMenuSlotHasItem_Struct *arg0, s32 arg1);
+void pauseMenuClose(s32 arg0, s32 arg1);
 extern void func_801FBB20();
-extern s32 func_80236C60(void);
+extern s32 battleCmdDimmerClose(void);
 
-#undef func_8014A234
+#undef itemMenuMain
 
-typedef struct func_8014A234_StructInner {
+typedef struct itemMenuMain_StructInner {
     u8 pad[0xAA];
     s8 unkAA;
     s8 unkAB;
-} func_8014A234_StructInner;
-typedef struct func_8014A234_StructInput {
+} itemMenuMain_StructInner;
+typedef struct itemMenuMain_StructInput {
     u8 pad[4];
     u16 unk4;
     u8 pad6[6];
     u16 unkC;
-} func_8014A234_StructInput;
-typedef struct func_8014A234_StructRecord {
+} itemMenuMain_StructInput;
+typedef struct itemMenuMain_StructRecord {
     u8 mask;
     u8 kind;
     u8 pad[4];
-} func_8014A234_StructRecord;
-typedef struct func_8014A234_Struct {
+} itemMenuMain_StructRecord;
+typedef struct itemMenuMain_Struct {
     u8 pad[0xC];
-    func_8014A234_StructInner *unkC;
+    itemMenuMain_StructInner *unkC;
     u8 pad10[0x80];
     s8 unk90;
     s8 unk91;
@@ -1865,113 +1865,113 @@ typedef struct func_8014A234_Struct {
     u8 pad97;
     u8 *unk98;
     u8 pad9C[8];
-    func_8014A234_StructInput *unkA4;
-} func_8014A234_Struct;
+    itemMenuMain_StructInput *unkA4;
+} itemMenuMain_Struct;
 extern void func_8001F75C(void *);
 extern void func_80232128(void *);
-extern s32 func_8013D520(u8, s8, u8);
+extern s32 itemAddCount(u8, s8, u8);
 extern void func_80387A20(void *, u8);
 extern u16 D_801BCAE0;
 
 #undef D_801BBCCC
 #undef D_801BCAE0
-#undef D_801BED18
+#undef gPauseMenuFrames
 #undef func_8001F75C
-#undef func_8013D520
-#undef func_80147D60
-#undef func_80147DCC
-#undef func_80148074_Struct
-#undef func_80148124
-#undef func_80148270
-#undef func_80148270_Struct
-#undef func_80148500
-#undef func_80148500_Struct
-#undef func_801486A8
-#undef func_801486A8_Obj
-#undef func_80148820
-#undef func_80148820_Struct
-#undef func_80148820_StructC
-#undef func_80148B2C
-#undef func_80148B6C
-#undef func_80148CB0
-#undef func_80148CB0_Struct
-#undef func_80148CB0_StructInner
-#undef func_80148D84
-#undef func_80148D84_Struct
-#undef func_80148DDC_S
-#undef func_80148E44
-#undef func_80148FC4
-#undef func_80148FC4_Struct
-#undef func_80149370
-#undef func_801498CC
-#undef func_8014A67C
-#undef func_8014AB48
+#undef itemAddCount
+#undef msgClearLines
+#undef msgClearLinesFrom
+#undef pauseMenuUpdateHighlight_Struct
+#undef itemMenuGridIndex
+#undef itemMenuSlotHasItem
+#undef itemMenuSlotHasItem_Struct
+#undef itemMenuCreatePreview
+#undef itemMenuCreatePreview_Struct
+#undef itemMenuSpinPreview
+#undef itemMenuSpinPreview_Obj
+#undef itemMenuCanUse
+#undef itemMenuCanUse_Struct
+#undef itemMenuCanUse_StructC
+#undef itemMenuSetCursorPos
+#undef itemMenuBlinkCursor
+#undef itemMenuCheckPageTurn
+#undef itemMenuCheckPageTurn_Struct
+#undef itemMenuCheckPageTurn_StructInner
+#undef itemMenuWrapCursor
+#undef itemMenuWrapCursor_Struct
+#undef gobjGetJointPos_S
+#undef itemMenuClear
+#undef itemMenuSetProcDelayed
+#undef itemMenuSetProcDelayed_Struct
+#undef itemMenuApplyLightDir
+#undef pauseMenuBuild
+#undef itemMenuUseStart
+#undef pauseMenuClose
 #undef func_801FBB20
 #undef func_80232128
-#undef func_80236C60
+#undef battleCmdDimmerClose
 #undef func_80387A20
-#define D_801BBCCC D_801BBCCC__func_8014A234_982b32ae
-#define D_801BCAE0 D_801BCAE0__func_8014A234_982b32ae
-#define D_801BED18 D_801BED18__func_8014A234_982b32ae
-#define func_8001F75C func_8001F75C__func_8014A234_982b32ae
-#define func_8013D520 func_8013D520__func_8014A234_982b32ae
-#define func_80147D60 func_80147D60__func_8014A234_982b32ae
-#define func_80147DCC func_80147DCC__func_8014A234_982b32ae
-#define func_80148074_Struct func_80148074_Struct__func_8014A234_982b32ae
-#define func_80148124 func_80148124__func_8014A234_982b32ae
-#define func_80148270 func_80148270__func_8014A234_982b32ae
-#define func_80148270_Struct func_80148270_Struct__func_8014A234_982b32ae
-#define func_80148500 func_80148500__func_8014A234_982b32ae
-#define func_80148500_Struct func_80148500_Struct__func_8014A234_982b32ae
-#define func_801486A8 func_801486A8__func_8014A234_982b32ae
-#define func_801486A8_Obj func_801486A8_Obj__func_8014A234_982b32ae
-#define func_80148820 func_80148820__func_8014A234_982b32ae
-#define func_80148820_Struct func_80148820_Struct__func_8014A234_982b32ae
-#define func_80148820_StructC func_80148820_StructC__func_8014A234_982b32ae
-#define func_80148958 func_80148958__func_8014A234_982b32ae
-#define func_80148958_Struct func_80148958_Struct__func_8014A234_982b32ae
-#define func_80148B2C func_80148B2C__func_8014A234_982b32ae
-#define func_80148B6C func_80148B6C__func_8014A234_982b32ae
-#define func_80148CB0 func_80148CB0__func_8014A234_982b32ae
-#define func_80148CB0_Struct func_80148CB0_Struct__func_8014A234_982b32ae
-#define func_80148CB0_StructInner func_80148CB0_StructInner__func_8014A234_982b32ae
-#define func_80148D84 func_80148D84__func_8014A234_982b32ae
-#define func_80148D84_Struct func_80148D84_Struct__func_8014A234_982b32ae
-#define func_80148DDC_S func_80148DDC_S__func_8014A234_982b32ae
-#define func_80148E44 func_80148E44__func_8014A234_982b32ae
-#define func_80148FC4 func_80148FC4__func_8014A234_982b32ae
-#define func_80148FC4_Struct func_80148FC4_Struct__func_8014A234_982b32ae
-#define func_80149370 func_80149370__func_8014A234_982b32ae
-#define func_801498CC func_801498CC__func_8014A234_982b32ae
-#define func_8014A234_Struct func_8014A234_Struct__func_8014A234_982b32ae
-#define func_8014A234_StructInner func_8014A234_StructInner__func_8014A234_982b32ae
-#define func_8014A234_StructInput func_8014A234_StructInput__func_8014A234_982b32ae
-#define func_8014A234_StructRecord func_8014A234_StructRecord__func_8014A234_982b32ae
-#define func_8014A67C func_8014A67C__func_8014A234_982b32ae
-#define func_8014AB48 func_8014AB48__func_8014A234_982b32ae
-#define func_801FBB20 func_801FBB20__func_8014A234_982b32ae
-#define func_80232128 func_80232128__func_8014A234_982b32ae
-#define func_80236C60 func_80236C60__func_8014A234_982b32ae
-#define func_80387A20 func_80387A20__func_8014A234_982b32ae
-typedef struct func_80148DDC_S { u8 pad[0x5C]; s32 unk5C; } func_80148DDC_S;
-extern func_80148DDC_S *D_801BBCCC;
-typedef struct func_80148074_Struct {
+#define D_801BBCCC D_801BBCCC__itemMenuMain_982b32ae
+#define D_801BCAE0 D_801BCAE0__itemMenuMain_982b32ae
+#define gPauseMenuFrames gPauseMenuFrames__itemMenuMain_982b32ae
+#define func_8001F75C func_8001F75C__itemMenuMain_982b32ae
+#define itemAddCount itemAddCount__itemMenuMain_982b32ae
+#define msgClearLines msgClearLines__itemMenuMain_982b32ae
+#define msgClearLinesFrom msgClearLinesFrom__itemMenuMain_982b32ae
+#define pauseMenuUpdateHighlight_Struct pauseMenuUpdateHighlight_Struct__itemMenuMain_982b32ae
+#define itemMenuGridIndex itemMenuGridIndex__itemMenuMain_982b32ae
+#define itemMenuSlotHasItem itemMenuSlotHasItem__itemMenuMain_982b32ae
+#define itemMenuSlotHasItem_Struct itemMenuSlotHasItem_Struct__itemMenuMain_982b32ae
+#define itemMenuCreatePreview itemMenuCreatePreview__itemMenuMain_982b32ae
+#define itemMenuCreatePreview_Struct itemMenuCreatePreview_Struct__itemMenuMain_982b32ae
+#define itemMenuSpinPreview itemMenuSpinPreview__itemMenuMain_982b32ae
+#define itemMenuSpinPreview_Obj itemMenuSpinPreview_Obj__itemMenuMain_982b32ae
+#define itemMenuCanUse itemMenuCanUse__itemMenuMain_982b32ae
+#define itemMenuCanUse_Struct itemMenuCanUse_Struct__itemMenuMain_982b32ae
+#define itemMenuCanUse_StructC itemMenuCanUse_StructC__itemMenuMain_982b32ae
+#define itemMenuShowInfo itemMenuShowInfo__itemMenuMain_982b32ae
+#define itemMenuShowInfo_Struct itemMenuShowInfo_Struct__itemMenuMain_982b32ae
+#define itemMenuSetCursorPos itemMenuSetCursorPos__itemMenuMain_982b32ae
+#define itemMenuBlinkCursor itemMenuBlinkCursor__itemMenuMain_982b32ae
+#define itemMenuCheckPageTurn itemMenuCheckPageTurn__itemMenuMain_982b32ae
+#define itemMenuCheckPageTurn_Struct itemMenuCheckPageTurn_Struct__itemMenuMain_982b32ae
+#define itemMenuCheckPageTurn_StructInner itemMenuCheckPageTurn_StructInner__itemMenuMain_982b32ae
+#define itemMenuWrapCursor itemMenuWrapCursor__itemMenuMain_982b32ae
+#define itemMenuWrapCursor_Struct itemMenuWrapCursor_Struct__itemMenuMain_982b32ae
+#define gobjGetJointPos_S gobjGetJointPos_S__itemMenuMain_982b32ae
+#define itemMenuClear itemMenuClear__itemMenuMain_982b32ae
+#define itemMenuSetProcDelayed itemMenuSetProcDelayed__itemMenuMain_982b32ae
+#define itemMenuSetProcDelayed_Struct itemMenuSetProcDelayed_Struct__itemMenuMain_982b32ae
+#define itemMenuApplyLightDir itemMenuApplyLightDir__itemMenuMain_982b32ae
+#define pauseMenuBuild pauseMenuBuild__itemMenuMain_982b32ae
+#define itemMenuMain_Struct itemMenuMain_Struct__itemMenuMain_982b32ae
+#define itemMenuMain_StructInner itemMenuMain_StructInner__itemMenuMain_982b32ae
+#define itemMenuMain_StructInput itemMenuMain_StructInput__itemMenuMain_982b32ae
+#define itemMenuMain_StructRecord itemMenuMain_StructRecord__itemMenuMain_982b32ae
+#define itemMenuUseStart itemMenuUseStart__itemMenuMain_982b32ae
+#define pauseMenuClose pauseMenuClose__itemMenuMain_982b32ae
+#define func_801FBB20 func_801FBB20__itemMenuMain_982b32ae
+#define func_80232128 func_80232128__itemMenuMain_982b32ae
+#define battleCmdDimmerClose battleCmdDimmerClose__itemMenuMain_982b32ae
+#define func_80387A20 func_80387A20__itemMenuMain_982b32ae
+typedef struct gobjGetJointPos_S { u8 pad[0x5C]; s32 unk5C; } gobjGetJointPos_S;
+extern gobjGetJointPos_S *D_801BBCCC;
+typedef struct pauseMenuUpdateHighlight_Struct {
     u8 pad0[0x10];
-    struct func_80148074_Struct *unk10;
-} func_80148074_Struct;
-extern func_80148074_Struct *D_801BED18;
-void func_80147D60(u8 arg0);
-void func_80147DCC(u8 arg0);
-s32 func_80148124(s32 arg0, s32 arg1);
-typedef struct func_80148270_Struct {
+    struct pauseMenuUpdateHighlight_Struct *unk10;
+} pauseMenuUpdateHighlight_Struct;
+extern pauseMenuUpdateHighlight_Struct *gPauseMenuFrames;
+void msgClearLines(u8 arg0);
+void msgClearLinesFrom(u8 arg0);
+s32 itemMenuGridIndex(s32 arg0, s32 arg1);
+typedef struct itemMenuSlotHasItem_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad92[0x2];
     u8 unk94;
-} func_80148270_Struct;
-s32 func_80148270(func_80148270_Struct *arg0);
-typedef struct func_80148500_Struct {
+} itemMenuSlotHasItem_Struct;
+s32 itemMenuSlotHasItem(itemMenuSlotHasItem_Struct *arg0);
+typedef struct itemMenuCreatePreview_Struct {
     u8 pad0[0x90];
     s8 unk90;
     s8 unk91;
@@ -1979,92 +1979,92 @@ typedef struct func_80148500_Struct {
     void *unk98;
     u8 pad9C[4];
     s16 unkA0;
-} func_80148500_Struct;
-void func_80148500(func_80148500_Struct *arg0);
-struct func_801486A8_Obj {
+} itemMenuCreatePreview_Struct;
+void itemMenuCreatePreview(itemMenuCreatePreview_Struct *arg0);
+struct itemMenuSpinPreview_Obj {
     u8 pad0[0xA0];
     s16 unkA0;
 };
-void func_801486A8(struct func_801486A8_Obj *arg0, s16 arg1);
-typedef struct func_80148820_StructC {
+void itemMenuSpinPreview(struct itemMenuSpinPreview_Obj *arg0, s16 arg1);
+typedef struct itemMenuCanUse_StructC {
     u8 pad[0x33];
     s8 f : 1;
-} func_80148820_StructC;
-typedef struct func_80148820_Struct {
+} itemMenuCanUse_StructC;
+typedef struct itemMenuCanUse_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     u8 pad2[6];
-    func_80148820_StructC *unk98;
+    itemMenuCanUse_StructC *unk98;
     s32 unk9C;
-} func_80148820_Struct;
-s32 func_80148820(func_80148820_Struct *arg0);
-typedef struct func_80148958_Struct {
+} itemMenuCanUse_Struct;
+s32 itemMenuCanUse(itemMenuCanUse_Struct *arg0);
+typedef struct itemMenuShowInfo_Struct {
     u8 pad[0x90];
     s8 unk90;
     s8 unk91;
     s8 unk92;
     u8 pad2[5];
     void *unk98;
-} func_80148958_Struct;
-void func_80148958(func_80148958_Struct *arg0);
-void func_80148B2C(s8 arg0, s8 arg1);
-void func_80148B6C(void);
-typedef struct func_80148CB0_StructInner {
+} itemMenuShowInfo_Struct;
+void itemMenuShowInfo(itemMenuShowInfo_Struct *arg0);
+void itemMenuSetCursorPos(s8 arg0, s8 arg1);
+void itemMenuBlinkCursor(void);
+typedef struct itemMenuCheckPageTurn_StructInner {
     u8 pad[4];
     u16 unk4;
-} func_80148CB0_StructInner;
-typedef struct func_80148CB0_Struct {
+} itemMenuCheckPageTurn_StructInner;
+typedef struct itemMenuCheckPageTurn_Struct {
     u8 pad[0x91];
     s8 unk91;
     u8 unk92;
     s8 unk93;
     u8 pad94[0x10];
-    func_80148CB0_StructInner *unkA4;
-} func_80148CB0_Struct;
-s32 func_80148CB0(func_80148CB0_Struct *arg0, s32 arg1);
-typedef struct func_80148D84_Struct {
+    itemMenuCheckPageTurn_StructInner *unkA4;
+} itemMenuCheckPageTurn_Struct;
+s32 itemMenuCheckPageTurn(itemMenuCheckPageTurn_Struct *arg0, s32 arg1);
+typedef struct itemMenuWrapCursor_Struct {
     u8 pad[0x95];
     s8 unk95;
     s8 unk96;
-} func_80148D84_Struct;
-void func_80148D84(func_80148D84_Struct *arg0);
-void func_80148E44(s32 arg0);
-typedef struct func_80148FC4_Struct {
+} itemMenuWrapCursor_Struct;
+void itemMenuWrapCursor(itemMenuWrapCursor_Struct *arg0);
+void itemMenuClear(s32 arg0);
+typedef struct itemMenuSetProcDelayed_Struct {
     u8 pad[0x3C];
     s16 unk3C;
-} func_80148FC4_Struct;
-void func_80148FC4(func_80148FC4_Struct *arg0, s32 arg1, u8 arg2, u8 arg3);
-void func_80149370(void);
-extern void func_801498CC();
-void func_8014A67C(func_80148270_Struct *arg0, s32 arg1);
-extern void func_8014AB48();
+} itemMenuSetProcDelayed_Struct;
+void itemMenuSetProcDelayed(itemMenuSetProcDelayed_Struct *arg0, s32 arg1, u8 arg2, u8 arg3);
+void itemMenuApplyLightDir(void);
+extern void pauseMenuBuild();
+void itemMenuUseStart(itemMenuSlotHasItem_Struct *arg0, s32 arg1);
+extern void pauseMenuClose();
 extern void func_801FBB20();
-extern s32 func_80236C60(void);
+extern s32 battleCmdDimmerClose(void);
 
 
-typedef struct func_8014A234_StructInner {
+typedef struct itemMenuMain_StructInner {
     u8 pad[0xAA];
     s8 unkAA;
     s8 unkAB;
-} func_8014A234_StructInner;
+} itemMenuMain_StructInner;
 
-typedef struct func_8014A234_StructInput {
+typedef struct itemMenuMain_StructInput {
     u8 pad[4];
     u16 unk4;
     u8 pad6[6];
     u16 unkC;
-} func_8014A234_StructInput;
+} itemMenuMain_StructInput;
 
-typedef struct func_8014A234_StructRecord {
+typedef struct itemMenuMain_StructRecord {
     u8 mask;
     u8 kind;
     u8 pad[4];
-} func_8014A234_StructRecord;
+} itemMenuMain_StructRecord;
 
-typedef struct func_8014A234_Struct {
+typedef struct itemMenuMain_Struct {
     u8 pad[0xC];
-    func_8014A234_StructInner *unkC;
+    itemMenuMain_StructInner *unkC;
     u8 pad10[0x80];
     s8 unk90;
     s8 unk91;
@@ -2075,16 +2075,16 @@ typedef struct func_8014A234_Struct {
     u8 pad97;
     u8 *unk98;
     u8 pad9C[8];
-    func_8014A234_StructInput *unkA4;
-} func_8014A234_Struct;
+    itemMenuMain_StructInput *unkA4;
+} itemMenuMain_Struct;
 extern void func_8001F75C(void *);
 extern void func_80232128(void *);
-extern s32 func_8013D520(u8, s8, u8);
+extern s32 itemAddCount(u8, s8, u8);
 extern void func_80387A20(void *, u8);
 extern u16 D_801BCAE0;
 
-void func_8014A234(func_8014A234_Struct *arg0, s32 arg1) {
-    func_8014A234_StructInput *sp2C;
+void itemMenuMain(itemMenuMain_Struct *arg0, s32 arg1) {
+    itemMenuMain_StructInput *sp2C;
     u8 *sp28;
     u16 temp_v0;
     s8 var_a2;
@@ -2101,46 +2101,46 @@ void func_8014A234(func_8014A234_Struct *arg0, s32 arg1) {
     else if (temp_v0 & 0x400) var_a3 = 1;
     else if (temp_v0 & 0x200) var_a2 = -1;
     else if (temp_v0 & 0x100) var_a2 = 1;
-    func_80149370();
-    func_80148B6C();
-    func_801486A8((void *)arg0, 0x80);
+    itemMenuApplyLightDir();
+    itemMenuBlinkCursor();
+    itemMenuSpinPreview((void *)arg0, 0x80);
     if (var_a2 || var_a3) {
         func_80020744(0x300);
         arg0->unk95 += var_a2;
         arg0->unk96 += var_a3;
-        func_80148D84((void *)arg0);
-        func_80148B2C(arg0->unk95, arg0->unk96);
-        arg0->unk90 = func_80148124((u8)arg0->unk95, (u8)arg0->unk96);
-        func_80006088(D_80181D5C);
-        func_80006088(D_80181D60);
-        func_80148500((void *)arg0);
-        func_80148958((void *)arg0);
+        itemMenuWrapCursor((void *)arg0);
+        itemMenuSetCursorPos(arg0->unk95, arg0->unk96);
+        arg0->unk90 = itemMenuGridIndex((u8)arg0->unk95, (u8)arg0->unk96);
+        dobjDestroy(gItemPreviewDobj);
+        dobjDestroy(gItemPreviewHiDobj);
+        itemMenuCreatePreview((void *)arg0);
+        itemMenuShowInfo((void *)arg0);
         return;
     }
-    if (func_80148CB0((void *)arg0, arg1)) {
-        arg0->unk90 = func_80148124((u8)arg0->unk95, (u8)arg0->unk96);
-        func_80148500((void *)arg0);
-        func_80148958((void *)arg0);
+    if (itemMenuCheckPageTurn((void *)arg0, arg1)) {
+        arg0->unk90 = itemMenuGridIndex((u8)arg0->unk95, (u8)arg0->unk96);
+        itemMenuCreatePreview((void *)arg0);
+        itemMenuShowInfo((void *)arg0);
         return;
     }
     temp_v0 = sp2C->unk4;
     if (temp_v0 & 0x4000) {
-        func_80147DCC(2);
+        msgClearLinesFrom(2);
         if (func_80126944() == 0) {
-            func_801471DC((s32)D_801BED18);
-            func_80148FC4((void *)arg0, (s32)func_801498CC, 2, 0);
+            dobjListDestroy((s32)gPauseMenuFrames);
+            itemMenuSetProcDelayed((void *)arg0, (s32)pauseMenuBuild, 2, 0);
             return;
         }
         if (func_80126944() == 1) {
-            func_80236C60();
-            func_80148E44((s32)arg0);
+            battleCmdDimmerClose();
+            itemMenuClear((s32)arg0);
             func_801FBB20();
-            func_80148FC4((void *)arg0, (s32)func_8014AB48, 2, 0);
+            itemMenuSetProcDelayed((void *)arg0, (s32)pauseMenuClose, 2, 0);
         }
     } else {
         if ((temp_v0 & 0x1000) && (func_80126944() == 0)) {
-            func_80148E44((s32)arg0);
-            func_80148FC4((void *)arg0, (s32)func_8014AB48, 2, 1);
+            itemMenuClear((s32)arg0);
+            itemMenuSetProcDelayed((void *)arg0, (s32)pauseMenuClose, 2, 1);
             return;
         }
         m = sp2C->unk4;
@@ -2148,14 +2148,14 @@ void func_8014A234(func_8014A234_Struct *arg0, s32 arg1) {
         else sp23 = 1;
         if (m & 0x8000) {
             s32 k;
-            func_8014A234_StructRecord *p;
+            itemMenuMain_StructRecord *p;
             k = sp23;
-            p = (func_8014A234_StructRecord *)&D_80181ABC[arg0->unk91 * 0x78 + arg0->unk90 * 6];
-            if ((arg0->unk92 & p->mask) && func_8013D4A0(p->kind, k) && func_80148270((void *)arg0) && func_80148820((void *)arg0)) {
+            p = (itemMenuMain_StructRecord *)&gItemTable[arg0->unk91 * 0x78 + arg0->unk90 * 6];
+            if ((arg0->unk92 & p->mask) && func_8013D4A0(p->kind, k) && itemMenuSlotHasItem((void *)arg0) && itemMenuCanUse((void *)arg0)) {
                 func_8001F75C(D_801BBCCC);
                 sp28[0x2D9] = D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6];
                 func_80232128(sp28);
-                func_8013D520(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], -1, sp23);
+                itemAddCount(D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6], -1, sp23);
                 if (func_80126944() == 0) {
                     func_80387A20(D_801BBCCC, D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6]);
                 } else if (func_80126944() == 1) {
@@ -2163,245 +2163,245 @@ void func_8014A234(func_8014A234_Struct *arg0, s32 arg1) {
                     arg0->unkC->unkAA = arg0->unk91;
                     D_801BCAE0 = *(u16 *)(D_801BBBF0 + 0xEF0) & 0xFFEF;
                 }
-                func_80147D60(0x1C);
+                msgClearLines(0x1C);
                 D_801BCC25 = 2;
                 func_801FBB20();
                 func_80020744(4);
                 func_80020744(0x104);
-                func_800058DC(arg0, func_8014A67C);
+                gobjSetMidProc(arg0, itemMenuUseStart);
             }
         }
     }
 }
 #undef D_801BBCCC
 #undef D_801BCAE0
-#undef D_801BED18
+#undef gPauseMenuFrames
 #undef func_8001F75C
-#undef func_8013D520
-#undef func_80147D60
-#undef func_80147DCC
-#undef func_80148074_Struct
-#undef func_80148124
-#undef func_80148270
-#undef func_80148270_Struct
-#undef func_80148500
-#undef func_80148500_Struct
-#undef func_801486A8
-#undef func_801486A8_Obj
-#undef func_80148820
-#undef func_80148820_Struct
-#undef func_80148820_StructC
-#undef func_80148958
-#undef func_80148958_Struct
-#undef func_80148B2C
-#undef func_80148B6C
-#undef func_80148CB0
-#undef func_80148CB0_Struct
-#undef func_80148CB0_StructInner
-#undef func_80148D84
-#undef func_80148D84_Struct
-#undef func_80148DDC_S
-#undef func_80148E44
-#undef func_80148FC4
-#undef func_80148FC4_Struct
-#undef func_80149370
-#undef func_801498CC
-#undef func_8014A234_Struct
-#undef func_8014A234_StructInner
-#undef func_8014A234_StructInput
-#undef func_8014A234_StructRecord
-#undef func_8014A67C
-#undef func_8014AB48
+#undef itemAddCount
+#undef msgClearLines
+#undef msgClearLinesFrom
+#undef pauseMenuUpdateHighlight_Struct
+#undef itemMenuGridIndex
+#undef itemMenuSlotHasItem
+#undef itemMenuSlotHasItem_Struct
+#undef itemMenuCreatePreview
+#undef itemMenuCreatePreview_Struct
+#undef itemMenuSpinPreview
+#undef itemMenuSpinPreview_Obj
+#undef itemMenuCanUse
+#undef itemMenuCanUse_Struct
+#undef itemMenuCanUse_StructC
+#undef itemMenuShowInfo
+#undef itemMenuShowInfo_Struct
+#undef itemMenuSetCursorPos
+#undef itemMenuBlinkCursor
+#undef itemMenuCheckPageTurn
+#undef itemMenuCheckPageTurn_Struct
+#undef itemMenuCheckPageTurn_StructInner
+#undef itemMenuWrapCursor
+#undef itemMenuWrapCursor_Struct
+#undef gobjGetJointPos_S
+#undef itemMenuClear
+#undef itemMenuSetProcDelayed
+#undef itemMenuSetProcDelayed_Struct
+#undef itemMenuApplyLightDir
+#undef pauseMenuBuild
+#undef itemMenuMain_Struct
+#undef itemMenuMain_StructInner
+#undef itemMenuMain_StructInput
+#undef itemMenuMain_StructRecord
+#undef itemMenuUseStart
+#undef pauseMenuClose
 #undef func_801FBB20
 #undef func_80232128
-#undef func_80236C60
+#undef battleCmdDimmerClose
 #undef func_80387A20
-#define D_801BBCCC D_801BBCCC__func_8014A234
-#define D_801BCAE0 D_801BCAE0__func_8014A234
-#define D_801BED18 D_801BED18__func_8014A234
-#define func_8001F75C func_8001F75C__func_8014A234
-#define func_8013D520 func_8013D520__func_8014A234
-#define func_80147D60 func_80147D60__func_8014A234
-#define func_80147DCC func_80147DCC__func_8014A234
-#define func_80148074_Struct func_80148074_Struct__func_8014A234
-#define func_80148124 func_80148124__func_8014A234
-#define func_80148270 func_80148270__func_8014A234
-#define func_80148270_Struct func_80148270_Struct__func_8014A234
-#define func_80148500 func_80148500__func_8014A234
-#define func_80148500_Struct func_80148500_Struct__func_8014A234
-#define func_801486A8 func_801486A8__func_8014A234
-#define func_801486A8_Obj func_801486A8_Obj__func_8014A234
-#define func_80148820 func_80148820__func_8014A234
-#define func_80148820_Struct func_80148820_Struct__func_8014A234
-#define func_80148820_StructC func_80148820_StructC__func_8014A234
-#define func_80148B2C func_80148B2C__func_8014A234
-#define func_80148B6C func_80148B6C__func_8014A234
-#define func_80148CB0 func_80148CB0__func_8014A234
-#define func_80148CB0_Struct func_80148CB0_Struct__func_8014A234
-#define func_80148CB0_StructInner func_80148CB0_StructInner__func_8014A234
-#define func_80148D84 func_80148D84__func_8014A234
-#define func_80148D84_Struct func_80148D84_Struct__func_8014A234
-#define func_80148DDC_S func_80148DDC_S__func_8014A234
-#define func_80148E44 func_80148E44__func_8014A234
-#define func_80148FC4 func_80148FC4__func_8014A234
-#define func_80148FC4_Struct func_80148FC4_Struct__func_8014A234
-#define func_80149370 func_80149370__func_8014A234
-#define func_801498CC func_801498CC__func_8014A234
-#define func_8014A67C func_8014A67C__func_8014A234
-#define func_8014AB48 func_8014AB48__func_8014A234
-#define func_801FBB20 func_801FBB20__func_8014A234
-#define func_80232128 func_80232128__func_8014A234
-#define func_80236C60 func_80236C60__func_8014A234
-#define func_80387A20 func_80387A20__func_8014A234
+#define D_801BBCCC D_801BBCCC__itemMenuMain
+#define D_801BCAE0 D_801BCAE0__itemMenuMain
+#define gPauseMenuFrames gPauseMenuFrames__itemMenuMain
+#define func_8001F75C func_8001F75C__itemMenuMain
+#define itemAddCount itemAddCount__itemMenuMain
+#define msgClearLines msgClearLines__itemMenuMain
+#define msgClearLinesFrom msgClearLinesFrom__itemMenuMain
+#define pauseMenuUpdateHighlight_Struct pauseMenuUpdateHighlight_Struct__itemMenuMain
+#define itemMenuGridIndex itemMenuGridIndex__itemMenuMain
+#define itemMenuSlotHasItem itemMenuSlotHasItem__itemMenuMain
+#define itemMenuSlotHasItem_Struct itemMenuSlotHasItem_Struct__itemMenuMain
+#define itemMenuCreatePreview itemMenuCreatePreview__itemMenuMain
+#define itemMenuCreatePreview_Struct itemMenuCreatePreview_Struct__itemMenuMain
+#define itemMenuSpinPreview itemMenuSpinPreview__itemMenuMain
+#define itemMenuSpinPreview_Obj itemMenuSpinPreview_Obj__itemMenuMain
+#define itemMenuCanUse itemMenuCanUse__itemMenuMain
+#define itemMenuCanUse_Struct itemMenuCanUse_Struct__itemMenuMain
+#define itemMenuCanUse_StructC itemMenuCanUse_StructC__itemMenuMain
+#define itemMenuSetCursorPos itemMenuSetCursorPos__itemMenuMain
+#define itemMenuBlinkCursor itemMenuBlinkCursor__itemMenuMain
+#define itemMenuCheckPageTurn itemMenuCheckPageTurn__itemMenuMain
+#define itemMenuCheckPageTurn_Struct itemMenuCheckPageTurn_Struct__itemMenuMain
+#define itemMenuCheckPageTurn_StructInner itemMenuCheckPageTurn_StructInner__itemMenuMain
+#define itemMenuWrapCursor itemMenuWrapCursor__itemMenuMain
+#define itemMenuWrapCursor_Struct itemMenuWrapCursor_Struct__itemMenuMain
+#define gobjGetJointPos_S gobjGetJointPos_S__itemMenuMain
+#define itemMenuClear itemMenuClear__itemMenuMain
+#define itemMenuSetProcDelayed itemMenuSetProcDelayed__itemMenuMain
+#define itemMenuSetProcDelayed_Struct itemMenuSetProcDelayed_Struct__itemMenuMain
+#define itemMenuApplyLightDir itemMenuApplyLightDir__itemMenuMain
+#define pauseMenuBuild pauseMenuBuild__itemMenuMain
+#define itemMenuUseStart itemMenuUseStart__itemMenuMain
+#define pauseMenuClose pauseMenuClose__itemMenuMain
+#define func_801FBB20 func_801FBB20__itemMenuMain
+#define func_80232128 func_80232128__itemMenuMain
+#define battleCmdDimmerClose battleCmdDimmerClose__itemMenuMain
+#define func_80387A20 func_80387A20__itemMenuMain
 #undef D_801BBCCC
 #undef D_801BCAE0
-#undef D_801BED18
+#undef gPauseMenuFrames
 #undef func_8001F75C
-#undef func_8013D520
-#undef func_80147D60
-#undef func_80147DCC
-#undef func_80148074_Struct
-#undef func_80148124
-#undef func_80148270
-#undef func_80148270_Struct
-#undef func_80148500
-#undef func_80148500_Struct
-#undef func_801486A8
-#undef func_801486A8_Obj
-#undef func_80148820
-#undef func_80148820_Struct
-#undef func_80148820_StructC
-#undef func_80148B2C
-#undef func_80148B6C
-#undef func_80148CB0
-#undef func_80148CB0_Struct
-#undef func_80148CB0_StructInner
-#undef func_80148D84
-#undef func_80148D84_Struct
-#undef func_80148DDC_S
-#undef func_80148E44
-#undef func_80148FC4
-#undef func_80148FC4_Struct
-#undef func_80149370
-#undef func_801498CC
-#undef func_8014A67C
-#undef func_8014AB48
+#undef itemAddCount
+#undef msgClearLines
+#undef msgClearLinesFrom
+#undef pauseMenuUpdateHighlight_Struct
+#undef itemMenuGridIndex
+#undef itemMenuSlotHasItem
+#undef itemMenuSlotHasItem_Struct
+#undef itemMenuCreatePreview
+#undef itemMenuCreatePreview_Struct
+#undef itemMenuSpinPreview
+#undef itemMenuSpinPreview_Obj
+#undef itemMenuCanUse
+#undef itemMenuCanUse_Struct
+#undef itemMenuCanUse_StructC
+#undef itemMenuSetCursorPos
+#undef itemMenuBlinkCursor
+#undef itemMenuCheckPageTurn
+#undef itemMenuCheckPageTurn_Struct
+#undef itemMenuCheckPageTurn_StructInner
+#undef itemMenuWrapCursor
+#undef itemMenuWrapCursor_Struct
+#undef gobjGetJointPos_S
+#undef itemMenuClear
+#undef itemMenuSetProcDelayed
+#undef itemMenuSetProcDelayed_Struct
+#undef itemMenuApplyLightDir
+#undef pauseMenuBuild
+#undef itemMenuUseStart
+#undef pauseMenuClose
 #undef func_801FBB20
 #undef func_80232128
-#undef func_80236C60
+#undef battleCmdDimmerClose
 #undef func_80387A20
 
 
-typedef struct func_8014A67C_Struct {
+typedef struct itemMenuUseStart_Struct {
     u8 pad0[0x10];
-    struct func_8014A67C_Struct *next;
+    struct itemMenuUseStart_Struct *next;
     u8 pad1[0xE];
     u8 flag;
-} func_8014A67C_Struct;
+} itemMenuUseStart_Struct;
 
-extern void func_8014A774(s32, s32);
-extern void func_8014ABD0(s32, s32);
+extern void itemMenuUseFly(s32, s32);
+extern void itemMenuUseEnd(s32, s32);
 
-void func_8014A67C(func_80148270_Struct *arg0, s32 arg1) {
+void itemMenuUseStart(itemMenuSlotHasItem_Struct *arg0, s32 arg1) {
     u32 savedValue;
     u8 value;
-    func_8014A67C_Struct *node;
+    itemMenuUseStart_Struct *node;
 
-    node = (func_8014A67C_Struct *)D_801BED18;
+    node = (itemMenuUseStart_Struct *)gPauseMenuFrames;
     value = D_80181ABD[arg0->unk91 * 0x78 + arg0->unk90 * 6];
     if (node != NULL) {
         do {
-            if ((node != (func_8014A67C_Struct *)D_80181D5C) &&
-                (node != (func_8014A67C_Struct *)D_80181D60)) {
+            if ((node != (itemMenuUseStart_Struct *)gItemPreviewDobj) &&
+                (node != (itemMenuUseStart_Struct *)gItemPreviewHiDobj)) {
                 node->flag = 0;
             }
             node = node->next;
         } while (node != NULL);
     }
     savedValue = value;
-    if (func_80126944() == 1 && func_801487F0(savedValue) != 0) {
-        func_80147218((s32)arg0);
-        func_80148FC4(arg0, func_8014ABD0, 2, 0);
+    if (func_80126944() == 1 && itemIsInstantInBattle(savedValue) != 0) {
+        gobjDestroyDobjs((s32)arg0);
+        itemMenuSetProcDelayed(arg0, itemMenuUseEnd, 2, 0);
         return;
     }
-    func_800058DC(arg0, func_8014A774);
+    gobjSetMidProc(arg0, itemMenuUseFly);
 }
 
 
-extern void func_80130E34(s32, s32, s32, s32, f32 *, f32 *);
+extern void camProjectScreen(s32, s32, s32, s32, f32 *, f32 *);
 extern void joyResetRepeat(s32);
 extern f64 D_8018FB60;
-extern func_80148DDC_S *D_801BBCCC;
-extern func_80148DDC_S *D_801BBCDC;
+extern gobjGetJointPos_S *D_801BBCCC;
+extern gobjGetJointPos_S *D_801BBCDC;
 extern u8 D_801BCC20;
 
-typedef struct func_8014A774_Struct_Cam {
+typedef struct itemMenuUseFly_Struct_Cam {
     u8 pad[0x2C];
     s32 unk2C;
-} func_8014A774_Struct_Cam;
-extern func_8014A774_Struct_Cam *D_801BBCD8;
+} itemMenuUseFly_Struct_Cam;
+extern itemMenuUseFly_Struct_Cam *D_801BBCD8;
 
-#define D_801BBCD8 D_801BBCD8__func_8014A774
-#define func_801486A8_Obj func_801486A8_Obj__func_8014A774
-#define func_8014A774_Struct_Cam func_8014A774_Struct_Cam__func_8014A774
-struct func_801486A8_Obj {
+#define D_801BBCD8 D_801BBCD8__itemMenuUseFly
+#define itemMenuSpinPreview_Obj itemMenuSpinPreview_Obj__itemMenuUseFly
+#define itemMenuUseFly_Struct_Cam itemMenuUseFly_Struct_Cam__itemMenuUseFly
+struct itemMenuSpinPreview_Obj {
     u8 pad0[0xA0];
     s16 unkA0;
 };
 
 
-typedef struct func_8014A774_Struct_Cam {
+typedef struct itemMenuUseFly_Struct_Cam {
     u8 pad[0x2C];
     s32 unk2C;
-} func_8014A774_Struct_Cam;
-extern func_8014A774_Struct_Cam *D_801BBCD8;
+} itemMenuUseFly_Struct_Cam;
+extern itemMenuUseFly_Struct_Cam *D_801BBCD8;
 
 #undef D_801BBCD8
-#undef func_801486A8_Obj
-#undef func_8014A774_Struct_Cam
-#define D_801BBCD8 D_801BBCD8__func_8014A774_1b66ee47
-#define func_801486A8_Obj func_801486A8_Obj__func_8014A774_1b66ee47
-#define func_8014A774_Struct_Cam func_8014A774_Struct_Cam__func_8014A774_1b66ee47
-struct func_801486A8_Obj {
+#undef itemMenuSpinPreview_Obj
+#undef itemMenuUseFly_Struct_Cam
+#define D_801BBCD8 D_801BBCD8__itemMenuUseFly_1b66ee47
+#define itemMenuSpinPreview_Obj itemMenuSpinPreview_Obj__itemMenuUseFly_1b66ee47
+#define itemMenuUseFly_Struct_Cam itemMenuUseFly_Struct_Cam__itemMenuUseFly_1b66ee47
+struct itemMenuSpinPreview_Obj {
     u8 pad0[0xA0];
     s16 unkA0;
 };
 
-typedef struct func_8014A774_Struct_Cam {
+typedef struct itemMenuUseFly_Struct_Cam {
     u8 pad[0x2C];
     s32 unk2C;
-} func_8014A774_Struct_Cam;
-extern func_8014A774_Struct_Cam *D_801BBCD8;
+} itemMenuUseFly_Struct_Cam;
+extern itemMenuUseFly_Struct_Cam *D_801BBCD8;
 
 #undef D_801BBCD8
-#undef func_801486A8_Obj
-#undef func_8014A774_Struct_Cam
-#define D_801BBCCC D_801BBCCC__func_8014A774_27df5092
-#define D_801BBCD8 D_801BBCD8__func_8014A774_27df5092
-#define D_801BBCDC D_801BBCDC__func_8014A774_27df5092
-#define D_801BED18 D_801BED18__func_8014A774_27df5092
-#define func_80148074_Struct func_80148074_Struct__func_8014A774_27df5092
-#define func_80148500_Struct func_80148500_Struct__func_8014A774_27df5092
-#define func_801486A8 func_801486A8__func_8014A774_27df5092
-#define func_801486A8_Obj func_801486A8_Obj__func_8014A774_27df5092
-#define func_801487B4 func_801487B4__func_8014A774_27df5092
-#define func_80148DDC func_80148DDC__func_8014A774_27df5092
-#define func_80148DDC_S func_80148DDC_S__func_8014A774_27df5092
-#define func_80148DDC_V func_80148DDC_V__func_8014A774_27df5092
-#define func_80148FC4 func_80148FC4__func_8014A774_27df5092
-#define func_80148FC4_Struct func_80148FC4_Struct__func_8014A774_27df5092
-#define func_801493A0_Inner func_801493A0_Inner__func_8014A774_27df5092
-#define func_801493A0_Outer func_801493A0_Outer__func_8014A774_27df5092
-#define func_8014A774_Struct_Cam func_8014A774_Struct_Cam__func_8014A774_27df5092
-#define func_8014ABD0 func_8014ABD0__func_8014A774_27df5092
-typedef struct func_80148DDC_S { u8 pad[0x5C]; s32 unk5C; } func_80148DDC_S;
-extern func_80148DDC_S *D_801BBCCC;
-typedef struct func_80148074_Struct {
+#undef itemMenuSpinPreview_Obj
+#undef itemMenuUseFly_Struct_Cam
+#define D_801BBCCC D_801BBCCC__itemMenuUseFly_27df5092
+#define D_801BBCD8 D_801BBCD8__itemMenuUseFly_27df5092
+#define D_801BBCDC D_801BBCDC__itemMenuUseFly_27df5092
+#define gPauseMenuFrames gPauseMenuFrames__itemMenuUseFly_27df5092
+#define pauseMenuUpdateHighlight_Struct pauseMenuUpdateHighlight_Struct__itemMenuUseFly_27df5092
+#define itemMenuCreatePreview_Struct itemMenuCreatePreview_Struct__itemMenuUseFly_27df5092
+#define itemMenuSpinPreview itemMenuSpinPreview__itemMenuUseFly_27df5092
+#define itemMenuSpinPreview_Obj itemMenuSpinPreview_Obj__itemMenuUseFly_27df5092
+#define itemTargetsOther itemTargetsOther__itemMenuUseFly_27df5092
+#define gobjGetJointPos gobjGetJointPos__itemMenuUseFly_27df5092
+#define gobjGetJointPos_S gobjGetJointPos_S__itemMenuUseFly_27df5092
+#define gobjGetJointPos_V gobjGetJointPos_V__itemMenuUseFly_27df5092
+#define itemMenuSetProcDelayed itemMenuSetProcDelayed__itemMenuUseFly_27df5092
+#define itemMenuSetProcDelayed_Struct itemMenuSetProcDelayed_Struct__itemMenuUseFly_27df5092
+#define itemPreviewSyncHighlight_Inner itemPreviewSyncHighlight_Inner__itemMenuUseFly_27df5092
+#define itemPreviewSyncHighlight_Outer itemPreviewSyncHighlight_Outer__itemMenuUseFly_27df5092
+#define itemMenuUseFly_Struct_Cam itemMenuUseFly_Struct_Cam__itemMenuUseFly_27df5092
+#define itemMenuUseEnd itemMenuUseEnd__itemMenuUseFly_27df5092
+typedef struct gobjGetJointPos_S { u8 pad[0x5C]; s32 unk5C; } gobjGetJointPos_S;
+extern gobjGetJointPos_S *D_801BBCCC;
+typedef struct pauseMenuUpdateHighlight_Struct {
     u8 pad0[0x10];
-    struct func_80148074_Struct *unk10;
-} func_80148074_Struct;
-extern func_80148074_Struct *D_801BED18;
-typedef struct func_80148500_Struct {
+    struct pauseMenuUpdateHighlight_Struct *unk10;
+} pauseMenuUpdateHighlight_Struct;
+extern pauseMenuUpdateHighlight_Struct *gPauseMenuFrames;
+typedef struct itemMenuCreatePreview_Struct {
     u8 pad0[0x90];
     s8 unk90;
     s8 unk91;
@@ -2409,21 +2409,21 @@ typedef struct func_80148500_Struct {
     void *unk98;
     u8 pad9C[4];
     s16 unkA0;
-} func_80148500_Struct;
-struct func_801486A8_Obj {
+} itemMenuCreatePreview_Struct;
+struct itemMenuSpinPreview_Obj {
     u8 pad0[0xA0];
     s16 unkA0;
 };
-void func_801486A8(struct func_801486A8_Obj *arg0, s16 arg1);
-s32 func_801487B4(u8 arg0);
-typedef struct func_80148DDC_V { s32 a, b, c; } func_80148DDC_V;
-func_80148DDC_V func_80148DDC(func_80148DDC_S *arg0, u16 arg1);
-typedef struct func_80148FC4_Struct {
+void itemMenuSpinPreview(struct itemMenuSpinPreview_Obj *arg0, s16 arg1);
+s32 itemTargetsOther(u8 arg0);
+typedef struct gobjGetJointPos_V { s32 a, b, c; } gobjGetJointPos_V;
+gobjGetJointPos_V gobjGetJointPos(gobjGetJointPos_S *arg0, u16 arg1);
+typedef struct itemMenuSetProcDelayed_Struct {
     u8 pad[0x3C];
     s16 unk3C;
-} func_80148FC4_Struct;
-void func_80148FC4(func_80148FC4_Struct *arg0, s32 arg1, u8 arg2, u8 arg3);
-typedef struct func_801493A0_Inner {
+} itemMenuSetProcDelayed_Struct;
+void itemMenuSetProcDelayed(itemMenuSetProcDelayed_Struct *arg0, s32 arg1, u8 arg2, u8 arg3);
+typedef struct itemPreviewSyncHighlight_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2435,61 +2435,61 @@ typedef struct func_801493A0_Inner {
     f32 unk18;
     f32 unk1C;
     f32 unk20;
-} func_801493A0_Inner;
-typedef struct func_801493A0_Outer {
+} itemPreviewSyncHighlight_Inner;
+typedef struct itemPreviewSyncHighlight_Outer {
     u8 pad[0x30];
-    func_801493A0_Inner *unk30;
-} func_801493A0_Outer;
-extern void func_8014ABD0(s32, s32);
-extern func_80148DDC_S *D_801BBCDC;
+    itemPreviewSyncHighlight_Inner *unk30;
+} itemPreviewSyncHighlight_Outer;
+extern void itemMenuUseEnd(s32, s32);
+extern gobjGetJointPos_S *D_801BBCDC;
 
-typedef struct func_8014A774_Struct_Cam {
+typedef struct itemMenuUseFly_Struct_Cam {
     u8 pad[0x2C];
     s32 unk2C;
-} func_8014A774_Struct_Cam;
-extern func_8014A774_Struct_Cam *D_801BBCD8;
+} itemMenuUseFly_Struct_Cam;
+extern itemMenuUseFly_Struct_Cam *D_801BBCD8;
 
-void func_8014A774(s32 arg0, s32 arg1) {
+void itemMenuUseFly(s32 arg0, s32 arg1) {
     f32 sp54;
     f32 sp50;
     f32 ten;
     f32 fa0;
     f32 ft5;
     f32 fa1;
-    func_80148DDC_V sp34;
+    gobjGetJointPos_V sp34;
     u8 *sp30;
     f32 fv0;
     s32 mode;
 
     sp54 = 160.0f;
     sp50 = 120.0f;
-    sp30 = ((func_80148500_Struct *)arg0)->unk98;
+    sp30 = ((itemMenuCreatePreview_Struct *)arg0)->unk98;
     mode = func_80126944();
     if (mode == 0) {
-        sp34 = func_80148DDC(D_801BBCCC, 3);
+        sp34 = gobjGetJointPos(D_801BBCCC, 3);
     } else if (func_80126944() == 1) {
         if (D_801BCC20 != 0) {
-            if (func_801487B4(sp30[0x2D9]) != 0) {
-                sp34 = func_80148DDC(D_801BBCCC, 3);
+            if (itemTargetsOther(sp30[0x2D9]) != 0) {
+                sp34 = gobjGetJointPos(D_801BBCCC, 3);
             } else {
-                sp34 = func_80148DDC(D_801BBCDC, 3);
+                sp34 = gobjGetJointPos(D_801BBCDC, 3);
             }
-        } else if (func_801487B4(sp30[0x2D9]) != 0) {
-            sp34 = func_80148DDC(D_801BBCDC, 3);
+        } else if (itemTargetsOther(sp30[0x2D9]) != 0) {
+            sp34 = gobjGetJointPos(D_801BBCDC, 3);
         } else {
-            sp34 = func_80148DDC(D_801BBCCC, 3);
+            sp34 = gobjGetJointPos(D_801BBCCC, 3);
         }
     }
-    func_80130E34(D_801BBCD8->unk2C, sp34.a, sp34.b, sp34.c, &sp54, &sp50);
-    func_80006214(arg0);
+    camProjectScreen(D_801BBCD8->unk2C, sp34.a, sp34.b, sp34.c, &sp54, &sp50);
+    gobjCollectDobjs(arg0);
     if (sp54 < 0.0f) {
         sp54 = 0;
     }
     if (sp50 < 0.0f) {
         sp50 = 0;
     }
-#define P1 (*(func_801493A0_Outer **)&D_80181D5C)
-#define P2 (*(func_801493A0_Outer **)&D_80181D60)
+#define P1 (*(itemPreviewSyncHighlight_Outer **)&gItemPreviewDobj)
+#define P2 (*(itemPreviewSyncHighlight_Outer **)&gItemPreviewHiDobj)
     ten = 10.0f;
     fa0 = (sp54 - P1->unk30->unk4) / ten;
     ft5 = (sp50 - P1->unk30->unk8) / ten;
@@ -2504,15 +2504,15 @@ void func_8014A774(s32 arg0, s32 arg1) {
     P2->unk30->unk20 = fv0;
     P2->unk30->unk1C = fv0;
     P2->unk30->unk18 = fv0;
-    func_801486A8((struct func_801486A8_Obj *)arg0, 0x2E0);
+    itemMenuSpinPreview((struct itemMenuSpinPreview_Obj *)arg0, 0x2E0);
     if ((fa0 < 0.0f ? -fa0 : fa0) < 1.0f) {
         if ((ft5 < 0.0f ? -ft5 : ft5) < 1.0f) {
-            func_801471DC((s32)D_801BED18);
+            dobjListDestroy((s32)gPauseMenuFrames);
             D_801BCC25 = 1;
             if (func_80126944() == 0) {
                 joyResetRepeat(0);
             }
-            func_80148FC4((func_80148FC4_Struct *)arg0, (s32)func_8014ABD0, 2, 1);
+            itemMenuSetProcDelayed((itemMenuSetProcDelayed_Struct *)arg0, (s32)itemMenuUseEnd, 2, 1);
         }
     }
 }
@@ -2521,80 +2521,80 @@ void func_8014A774(s32 arg0, s32 arg1) {
 #undef D_801BBCCC
 #undef D_801BBCD8
 #undef D_801BBCDC
-#undef D_801BED18
-#undef func_80148074_Struct
-#undef func_80148500_Struct
-#undef func_801486A8
-#undef func_801486A8_Obj
-#undef func_801487B4
-#undef func_80148DDC
-#undef func_80148DDC_S
-#undef func_80148DDC_V
-#undef func_80148FC4
-#undef func_80148FC4_Struct
-#undef func_801493A0_Inner
-#undef func_801493A0_Outer
-#undef func_8014A774_Struct_Cam
-#undef func_8014ABD0
-#define D_801BBCD8 D_801BBCD8__func_8014A774_1b66ee47
-#define func_801486A8_Obj func_801486A8_Obj__func_8014A774_1b66ee47
-#define func_8014A774_Struct_Cam func_8014A774_Struct_Cam__func_8014A774_1b66ee47
+#undef gPauseMenuFrames
+#undef pauseMenuUpdateHighlight_Struct
+#undef itemMenuCreatePreview_Struct
+#undef itemMenuSpinPreview
+#undef itemMenuSpinPreview_Obj
+#undef itemTargetsOther
+#undef gobjGetJointPos
+#undef gobjGetJointPos_S
+#undef gobjGetJointPos_V
+#undef itemMenuSetProcDelayed
+#undef itemMenuSetProcDelayed_Struct
+#undef itemPreviewSyncHighlight_Inner
+#undef itemPreviewSyncHighlight_Outer
+#undef itemMenuUseFly_Struct_Cam
+#undef itemMenuUseEnd
+#define D_801BBCD8 D_801BBCD8__itemMenuUseFly_1b66ee47
+#define itemMenuSpinPreview_Obj itemMenuSpinPreview_Obj__itemMenuUseFly_1b66ee47
+#define itemMenuUseFly_Struct_Cam itemMenuUseFly_Struct_Cam__itemMenuUseFly_1b66ee47
 #undef P1
 #undef P2
 #undef D_801BBCD8
-#undef func_801486A8_Obj
-#undef func_8014A774_Struct_Cam
-#define D_801BBCD8 D_801BBCD8__func_8014A774
-#define func_801486A8_Obj func_801486A8_Obj__func_8014A774
-#define func_8014A774_Struct_Cam func_8014A774_Struct_Cam__func_8014A774
+#undef itemMenuSpinPreview_Obj
+#undef itemMenuUseFly_Struct_Cam
+#define D_801BBCD8 D_801BBCD8__itemMenuUseFly
+#define itemMenuSpinPreview_Obj itemMenuSpinPreview_Obj__itemMenuUseFly
+#define itemMenuUseFly_Struct_Cam itemMenuUseFly_Struct_Cam__itemMenuUseFly
 #undef P1
 #undef P2
 #undef D_801BBCD8
-#undef func_801486A8_Obj
-#undef func_8014A774_Struct_Cam
+#undef itemMenuSpinPreview_Obj
+#undef itemMenuUseFly_Struct_Cam
 
 
-typedef struct func_8014AAB4_Struct {
+typedef struct itemMenuDelayWait_Struct {
     u8 pad[0x3C];
     u16 unk3C;
-} func_8014AAB4_Struct;
+} itemMenuDelayWait_Struct;
 
-extern s32 D_80181AA0[];
+extern s32 gPauseReleaseProcs[];
 extern u8 D_801BED15;
 
-void func_8014AAB4(func_8014AAB4_Struct *arg0, s32 arg1) {
+void itemMenuDelayWait(itemMenuDelayWait_Struct *arg0, s32 arg1) {
     void (*temp_v0)();
 
     if (--arg0->unk3C == 0) {
-        temp_v0 = (void (*)())D_80181AA0[D_801BED14];
+        temp_v0 = (void (*)())gPauseReleaseProcs[gItemMenuReleaseIdx];
         if (temp_v0 != NULL) {
             temp_v0();
         }
-        temp_v0 = (void (*)())D_80181AA0[D_801BED15];
+        temp_v0 = (void (*)())gPauseReleaseProcs[D_801BED15];
         if (temp_v0 != NULL) {
             temp_v0(arg0);
         }
-        func_800058DC(arg0, (void *)D_801BED10);
+        gobjSetMidProc(arg0, (void *)gItemMenuNextProc);
     }
 }
 
 
-struct func_8014AB48_Struct {
+struct pauseMenuClose_Struct {
     u8 pad0[0xEF0];
     u16 unkEF0;
     u8 pad1[0x1035 - 0xEF2];
     u8 unk1035;
 };
 
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 extern void func_8001F6FC(void);
 extern void func_801FBB20();
 
-void func_8014AB48(s32 arg0, s32 arg1) {
-    struct func_8014AB48_Struct *dev;
+void pauseMenuClose(s32 arg0, s32 arg1) {
+    struct pauseMenuClose_Struct *dev;
 
-    func_80147D60(0x1C);
-    dev = (struct func_8014AB48_Struct *) D_801BBBF0;
+    msgClearLines(0x1C);
+    dev = (struct pauseMenuClose_Struct *) D_801BBBF0;
     dev->unk1035 = 0;
     dev->unkEF0 &= 0xFFEF;
     if (func_80126944() == 0) {
@@ -2606,30 +2606,30 @@ void func_8014AB48(s32 arg0, s32 arg1) {
     if (func_80148044() == 0) {
         func_801FBB20();
     }
-    func_80005700(arg0);
+    gobjDestroy(arg0);
 }
 
 
-typedef struct func_8014ABD0_Struct {
+typedef struct itemMenuUseEnd_Struct {
     u8 pad0[0x168];
     s16 unk168;
     u8 pad1[0xEF0 - 0x16A];
     u16 unkEF0;
     u8 pad2[0x1035 - 0xEF2];
     u8 unk1035;
-} func_8014ABD0_Struct;
+} itemMenuUseEnd_Struct;
 
-extern s32 func_80236C60(void);
+extern s32 battleCmdDimmerClose(void);
 
-void func_8014ABD0(s32 arg0, s32 arg1) {
-    if (((func_8014ABD0_Struct *) D_801BBBF0)->unk1035 == 0) {
+void itemMenuUseEnd(s32 arg0, s32 arg1) {
+    if (((itemMenuUseEnd_Struct *) D_801BBBF0)->unk1035 == 0) {
         if (func_80126944() == 1) {
-            func_80236C60();
+            battleCmdDimmerClose();
         }
-        ((func_8014ABD0_Struct *) D_801BBBF0)->unk168 = 0;
-        ((func_8014ABD0_Struct *) D_801BBBF0)->unkEF0 = ((func_8014ABD0_Struct *) D_801BBBF0)->unkEF0 & 0xFFEF;
+        ((itemMenuUseEnd_Struct *) D_801BBBF0)->unk168 = 0;
+        ((itemMenuUseEnd_Struct *) D_801BBBF0)->unkEF0 = ((itemMenuUseEnd_Struct *) D_801BBBF0)->unkEF0 & 0xFFEF;
         func_8001F6FC();
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 

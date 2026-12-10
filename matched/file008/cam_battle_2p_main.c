@@ -55,9 +55,9 @@ typedef struct cam_battle_2p_init1_StructA {
     /* 0x1031 */ u8 unk1031;
 } cam_battle_2p_init1_StructA;
 extern cam_battle_2p_init1_StructA D_801BBBF0;
-extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
+extern void gobjSetMidProc(cam_battle_2p_init1_StructB *, void *);
 extern void cam_battle_2p_init2();
-extern void func_8011A7FC(void);
+extern void camChangeFinishInstant(void);
 
 typedef struct cam_battle_2p_main_StructA {
     u8 pad0[0x40]; cam_battle_2p_init1_StructB *p40;
@@ -72,8 +72,8 @@ typedef struct cam_battle_2p_main_StructA {
 } cam_battle_2p_main_StructA;
 #define G (*(cam_battle_2p_main_StructA *)&D_801BBBF0)
 #define ANG (*(s16 *)D_801BBB40)
-extern void func_8011A724(s32);
-extern void func_80114728(void), func_80114758(void);
+extern void camSetSlotInstant(s32);
+extern void camBattleStepSwitchStub(void), camBattleActionSwitchStub(void);
 extern f32 func_8002FC20(f32);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8001EB64(s16), func_8001EAD0(s16);
@@ -105,8 +105,8 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
         G.unkE8->p2C->f24 = G.unk29C;
         G.unkE8->p2C->f28 = G.unk2A0;
         if (G.unk2AD) {
-            if (G.unk2B5 == 1) { func_8011A724(1); func_8011A7FC(); }
-            else if (G.unk2B5 == 2) { func_800058DC(arg0, cam_battle_2p_init2); return; }
+            if (G.unk2B5 == 1) { camSetSlotInstant(1); camChangeFinishInstant(); }
+            else if (G.unk2B5 == 2) { gobjSetMidProc(arg0, cam_battle_2p_init2); return; }
             else { G.unk2AD = 0; G.unk2B5 = 0; }
         }
         if (G.unkE0 && G.unkF0 && G.unkF5) {
@@ -138,8 +138,8 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             p = G.unkE0->p2C;
             dx = p->x - D_80163C8C; dz = p->z - D_80163C94;
             func_8002FC20(dx * dx + dz * dz);
-            if (D_801636F4) func_80114728();
-            if (D_801636F4) func_80114758();
+            if (D_801636F4) camBattleStepSwitchStub();
+            if (D_801636F4) camBattleActionSwitchStub();
             dist = sp48;
             G.unkE8->p2C->f3C = D_80163C20 + (((D_801BBB44 + D_801BBB50) * 0.5 - D_80163C20) * 0.25);
             G.unkE8->p2C->f40 = (D_801BBB48 + D_801BBB54) * 0.5 + 8.0;

@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 struct cpuBrosChooseAttack_A {
     u8 pad0[0x92];
     u8 unk92;
@@ -93,7 +93,7 @@ void cpuBrosAttackThink(struct cpuBrosAttackThink_Struct *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuBrosAttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if ((a3->unk2 < (a3->unk0 / 5)) && (arg0->unkA0 != 0) && !(arg0->unk9A & 0x20)) {

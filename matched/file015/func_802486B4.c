@@ -24,7 +24,7 @@ struct func_802486B4_Arg {
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 struct func_802487F8_Arg;
 void func_802487F8(struct func_802487F8_Arg *arg0, s32 arg1);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801339D0(s32);
 s32 func_80133A24(s32);
 extern void *D_8025A2B0;
@@ -33,12 +33,12 @@ extern struct func_8024A434_StructBBF0 D_801BBBF0;
 extern u8 D_80253044[];
 extern const u8 D_80258D80[];
 
-extern void *func_80005670(void *, s32 *);
+extern void *gobjCreateChild(void *, s32 *);
 void func_802486B4(struct func_802486B4_Arg *arg0, s32 arg1) {
     struct func_802486B4_Node *n;
     struct func_802486B4_Struct *g;
     if (func_80133A24(0x70) != 0) {
-        D_8025A2B0 = (void *)func_80005670(arg0, D_80253044);
+        D_8025A2B0 = (void *)gobjCreateChild(arg0, D_80253044);
         g = (struct func_802486B4_Struct *)&D_801BBBF0;
         n = g->unkE8;
         g->unk1E8 = n->unk2C[0xC];
@@ -51,6 +51,6 @@ void func_802486B4(struct func_802486B4_Arg *arg0, s32 arg1) {
         func_801339D0(0x73);
         arg0->unk3C = 0;
         arg0->unk2C |= 0x800;
-        func_800058DC(arg0, func_802487F8);
+        gobjSetMidProc(arg0, func_802487F8);
     }
 }

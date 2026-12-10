@@ -81,13 +81,13 @@ const u8 D_8018A6B0[0x538] =
     "\000\000\000\000"
     "\000\000\000";
 
-#define D_801636F8 D_801636F8__func_8011E480
-#define D_801BBBF0 D_801BBBF0__func_8011E480
-#define func_8001EAD0 func_8001EAD0__func_8011E480
-#define func_8001EB64 func_8001EB64__func_8011E480
-#define func_8001EF38 func_8001EF38__func_8011E480
-#define func_8002FC20 func_8002FC20__func_8011E480
-#define func_801084C4 func_801084C4__func_8011E480
+#define D_801636F8 D_801636F8__camFitEyeAt
+#define D_801BBBF0 D_801BBBF0__camFitEyeAt
+#define func_8001EAD0 func_8001EAD0__camFitEyeAt
+#define func_8001EB64 func_8001EB64__camFitEyeAt
+#define func_8001EF38 func_8001EF38__camFitEyeAt
+#define func_8002FC20 func_8002FC20__camFitEyeAt
+#define func_801084C4 func_801084C4__camFitEyeAt
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
@@ -95,8 +95,8 @@ extern f32 func_8002FC20(f32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern s32 D_801636F8;
 
-typedef struct { u8 pad[0x380]; f32 unk380, unk384, unk388; } func_8011E480_Struct;
-extern func_8011E480_Struct D_801BBBF0;
+typedef struct { u8 pad[0x380]; f32 unk380, unk384, unk388; } camFitEyeAt_Struct;
+extern camFitEyeAt_Struct D_801BBBF0;
 
 #define A0 ((s16)(arg0+0x1000)&0x1FFF)
 #define A1 ((s16)(arg0-0x800)&0x1FFF)
@@ -134,14 +134,14 @@ extern func_8011E480_Struct D_801BBBF0;
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_801084C4
-#define D_801636F8 D_801636F8__func_8011E480_25f77ee7
-#define D_801BBBF0 D_801BBBF0__func_8011E480_25f77ee7
-#define func_8001EAD0 func_8001EAD0__func_8011E480_25f77ee7
-#define func_8001EB64 func_8001EB64__func_8011E480_25f77ee7
-#define func_8001EF38 func_8001EF38__func_8011E480_25f77ee7
-#define func_8002FC20 func_8002FC20__func_8011E480_25f77ee7
-#define func_801084C4 func_801084C4__func_8011E480_25f77ee7
-#define func_8011E480_Struct func_8011E480_Struct__func_8011E480_25f77ee7
+#define D_801636F8 D_801636F8__camFitEyeAt_25f77ee7
+#define D_801BBBF0 D_801BBBF0__camFitEyeAt_25f77ee7
+#define func_8001EAD0 func_8001EAD0__camFitEyeAt_25f77ee7
+#define func_8001EB64 func_8001EB64__camFitEyeAt_25f77ee7
+#define func_8001EF38 func_8001EF38__camFitEyeAt_25f77ee7
+#define func_8002FC20 func_8002FC20__camFitEyeAt_25f77ee7
+#define func_801084C4 func_801084C4__camFitEyeAt_25f77ee7
+#define camFitEyeAt_Struct camFitEyeAt_Struct__camFitEyeAt_25f77ee7
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
@@ -149,8 +149,8 @@ extern f32 func_8002FC20(f32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern s32 D_801636F8;
 
-typedef struct { u8 pad[0x380]; f32 unk380, unk384, unk388; } func_8011E480_Struct;
-extern func_8011E480_Struct D_801BBBF0;
+typedef struct { u8 pad[0x380]; f32 unk380, unk384, unk388; } camFitEyeAt_Struct;
+extern camFitEyeAt_Struct D_801BBBF0;
 
 #define E480_A0 ((s16)(arg0+0x1000)&0x1FFF)
 #define E480_A1 ((s16)(arg0-0x800)&0x1FFF)
@@ -182,7 +182,7 @@ extern func_8011E480_Struct D_801BBBF0;
     if (v<0) { if (E480_VPITCH(y,E480_SQ(x)+E480_SQ(z))&0x1000) { E480_VPITCH(y,E480_SQ(x)+E480_SQ(z)); } else { E480_VPITCH(y,E480_SQ(x)+E480_SQ(z)); } } \
     else if (E480_VPITCH(y,E480_SQ(x)+E480_SQ(z))&0x1000) { E480_VPITCH(y,E480_SQ(x)+E480_SQ(z)); } else { E480_VPITCH(y,E480_SQ(x)+E480_SQ(z)); E480_RL }
 
-void func_8011E480(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7) {
+void camFitEyeAt(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg5, f32 *arg6, f32 *arg7) {
     f32 x, y, z, r;
     s32 sp164, sp160, sp15C, sp158, sp154;
     f32 sp150, sp14C, sp148, sp144, sp140, sp13C;
@@ -424,14 +424,14 @@ void func_8011E480(s16 arg0, s32 arg1, f32 *arg2, f32 *arg3, f32 *arg4, f32 *arg
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_801084C4
-#undef func_8011E480_Struct
-#define D_801636F8 D_801636F8__func_8011E480
-#define D_801BBBF0 D_801BBBF0__func_8011E480
-#define func_8001EAD0 func_8001EAD0__func_8011E480
-#define func_8001EB64 func_8001EB64__func_8011E480
-#define func_8001EF38 func_8001EF38__func_8011E480
-#define func_8002FC20 func_8002FC20__func_8011E480
-#define func_801084C4 func_801084C4__func_8011E480
+#undef camFitEyeAt_Struct
+#define D_801636F8 D_801636F8__camFitEyeAt
+#define D_801BBBF0 D_801BBBF0__camFitEyeAt
+#define func_8001EAD0 func_8001EAD0__camFitEyeAt
+#define func_8001EB64 func_8001EB64__camFitEyeAt
+#define func_8001EF38 func_8001EF38__camFitEyeAt
+#define func_8002FC20 func_8002FC20__camFitEyeAt
+#define func_801084C4 func_801084C4__camFitEyeAt
 #undef A0
 #undef A1
 #undef A2

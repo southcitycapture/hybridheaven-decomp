@@ -13,12 +13,17 @@ typedef struct func_8035A734_StructTmp {
 
 extern void *func_8035A5B0();
 
+typedef struct func_8035A734_Arg0 {
+    u8 pad0[0x5C];
+    s32 unk5C;
+} func_8035A734_Arg0;
+
 void func_8035A734(void *arg0, s32 arg1, u16 arg2) {
     s32 sp34;
     u8 *sp30;
     func_8035A734_StructTmp sp24;
 
-    sp34 = *(s32 *)((u8 *)arg0 + 0x5C);
+    sp34 = ((func_8035A734_Arg0 *)arg0)->unk5C;
     if (arg0 == (void *)D_801BBCCC) {
         sp30 = D_801BC03C;
     } else {

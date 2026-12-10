@@ -18,5 +18,5 @@ void func_801CACF0(s32 arg0, s32 arg1) {
     temp = D_801CE3DC + idx * 0x30;
     (*(void (**)())(temp + 4))(temp);
     joyResetRepeat(0);
-    func_800058DC(arg0, func_801CACE4);
+    gobjSetMidProc(arg0, func_801CACE4);
 }

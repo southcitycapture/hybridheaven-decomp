@@ -4,7 +4,7 @@
 extern u8 D_802468C4[];
 extern u8 D_802468E8[];
 extern s32 D_80248804;
-extern void func_800058DC(void *, void (*)(void));
+extern void gobjSetMidProc(void *, void (*)(void));
 extern s32 func_800178E8(void);
 extern void func_800179B0(void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -40,6 +40,6 @@ void func_80241304(u8 *arg0, s32 arg1) {
         func_800179B0(D_80246B28);
         func_8015122C(D_80248804, D_802468E8, 5);
         arg0[0x90] = 0;
-        func_800058DC(arg0, (void (*)(void))func_802414E8);
+        gobjSetMidProc(arg0, (void (*)(void))func_802414E8);
     }
 }

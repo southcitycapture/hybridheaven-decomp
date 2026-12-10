@@ -22,7 +22,7 @@ typedef struct func_801D2530_Elem {
     s32 unk30;
 } func_801D2530_Elem;
 extern void func_801D2088(s32, s32, s32);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern u8 func_801D2638[];
 extern u8 func_801D277C[];
 
@@ -36,17 +36,17 @@ void func_801D2530(func_801D2530_Struct *arg0, func_801D2530_Elem **arg1) {
     v = arg0->unkC->unk4C;
     if (v & 0x8000) {
         func_801CE5B0((void *)arg0, (s32 *)arg1);
-        func_800058DC(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)func_801CE898);
         return;
     }
     if (v >= 3) {
         arg0->unk92 = 0;
         if (arg0->unk88 == 1.0f) {
-            func_80020718(0x10E);
-            func_800058DC(arg0, (s32)func_801D2638);
+            sndPlay(0x10E);
+            gobjSetMidProc(arg0, (s32)func_801D2638);
         } else {
-            func_80020718(0x10F);
-            func_800058DC(arg0, (s32)func_801D277C);
+            sndPlay(0x10F);
+            gobjSetMidProc(arg0, (s32)func_801D277C);
         }
     }
 }

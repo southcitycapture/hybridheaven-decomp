@@ -1,6 +1,6 @@
 #include "common.h"
 /* lastopen study 2026-12-06 (Fable 5.2). (source: queue/blastFableFinal best.c minus its #define alias, which was a hard decl-alias hit) rule_check: no hits. Standalone needs the alias (context declares D_80248F20 as u8[]): with it 109/110, only the jump-table address. infile today: FAIL "unplaced writable storage: .data=0x20"; dry run with data span 0x80248F20+0x20, function func_80242ED4 -> ACC named-isolate (same case as file014 func_80242A90 / D_80248480). */
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 struct func_80242D80_Struct {
     u8 pad[4];
     u16 unk4;
@@ -8,8 +8,8 @@ struct func_80242D80_Struct {
 extern struct func_80242D80_Struct D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void *func_80005670(void *, void *);
-extern void func_800058DC(void *, s32);
+extern void *gobjCreateChild(void *, void *);
+extern void gobjSetMidProc(void *, s32);
 struct func_80242E30_Struct {
     u8 pad0[0x34];
     s16 *unk34;
@@ -79,12 +79,12 @@ struct func_80242ED4_Struct {
     u8 unk42;
     u8 unk43;
 };
-extern void func_8022ABD8(struct func_80242ED4_StructActor *, struct func_80242ED4_StructTable *, struct func_80242ED4_Struct *);
+extern void battleCallCpuOverlay(struct func_80242ED4_StructActor *, struct func_80242ED4_StructTable *, struct func_80242ED4_Struct *);
 
 void func_80242ED4(struct func_80242ED4_Struct *arg0, u8 arg1);
 
 /* The object definition that registers this function (ROM 0x80248F20, 0x20 bytes; func_80242E58 passes it to
-   func_80005670). as1 schedules func_80242ED4 differently once its address has been emitted as data earlier in the
+   gobjCreateChild). as1 schedules func_80242ED4 differently once its address has been emitted as data earlier in the
    same file: without this definition `move a0,a3` lands after the `lb` instead of in the `bne` delay slot and the
    default case's `li 0xD` is hoisted above the switch. Same case as file014 func_80242A90 / D_80248480. */
 struct func_80242ED4_StructDef {
@@ -124,11 +124,11 @@ void func_80242ED4(struct func_80242ED4_Struct *arg0, u8 arg1)
 
         if (!((struct func_80242ED4_StructFlags *) p)->flags.bytes.low7) {
             if (!(((struct func_80242ED4_StructFlags *) p)->flags.unk30 & 7)) {
-                func_800058DC((s32) arg0, (void *) func_80243E2C);
+                gobjSetMidProc((s32) arg0, (void *) func_80243E2C);
             }
             return;
         }
-        func_8022ABD8(b, a1, arg0);
+        battleCallCpuOverlay(b, a1, arg0);
             switch (b->unkA5) {
             case 0:
                 if (((struct func_80242ED4_StructBits *) a1)->unk38 >> 31) {
@@ -155,7 +155,7 @@ void func_80242ED4(struct func_80242ED4_Struct *arg0, u8 arg1)
                 break;
             case 3:
             case 4:
-                a1->unk2D4 = D_801842A0 + a1->unk2D9 * 0x1C;
+                a1->unk2D4 = gTechTable + a1->unk2D9 * 0x1C;
                 break;
             default:
                 a1->unk2D8 = 0xD;
@@ -164,5 +164,5 @@ void func_80242ED4(struct func_80242ED4_Struct *arg0, u8 arg1)
 
         b->unkA5 = 0;
 finish:
-    func_800058DC((s32) arg0, (void *) func_8024308C);
+    gobjSetMidProc((s32) arg0, (void *) func_8024308C);
 }

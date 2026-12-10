@@ -11,6 +11,6 @@ void func_801C480C(func_801C4644_Struct *arg0, func_801C2A1C_Struct2 **arg1) {
     (*arg1)->unk30->unk8 = value - ((value * numerator) / denominator);
     arg0->uA8++;
     if (arg0->uAC < arg0->uA8) {
-        func_80005700();
+        gobjDestroy();
     }
 }

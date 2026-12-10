@@ -12,7 +12,7 @@ typedef struct func_80247A1C_StructArg0 {
     s16 unk90;
 } func_80247A1C_StructArg0;
 #define DPRINT(args) ((void)(args))
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern const u8 D_8025C338[];
@@ -31,6 +31,6 @@ void func_80247A1C(func_80247A1C_StructArg0 *arg0, s32 arg1) {
         obj->unk78 = 1;
         arg0->unk90 = 0x80;
         DPRINT((hit, ret));
-        func_800058DC(arg0, &func_80247B20);
+        gobjSetMidProc(arg0, &func_80247B20);
     }
 }

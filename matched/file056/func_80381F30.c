@@ -10,15 +10,15 @@ struct func_80381F30_Arg0 {
 extern u8 D_80388E98[];
 extern f64 D_80389B08;
 extern f64 D_80389B10;
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 void func_80381F30(struct func_80381F30_Arg0 *arg0, struct func_803813A8_StructOut **arg1) {
     struct func_803813A8_Struct16 sp30;
     f32 t;
 
     sp30 = D_80164F40;
     sp30.b = 0x80000300;
-    func_80005E44(arg0, &sp30);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp30);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 4);
     func_8012D814(arg0, 1, 1, 1.0f, 0);
     (*arg1)->unk30->unk24 = 0x60300;
@@ -26,7 +26,7 @@ void func_80381F30(struct func_80381F30_Arg0 *arg0, struct func_803813A8_StructO
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    t = (f64)func_8012C6B4(0x3C) / (1000.0) + (0.05);
+    t = (f64)randInt(0x3C) / (1000.0) + (0.05);
     (*arg1)->unk30->unk20 = t;
     (*arg1)->unk30->unk1C = t;
     (*arg1)->unk30->unk18 = t;

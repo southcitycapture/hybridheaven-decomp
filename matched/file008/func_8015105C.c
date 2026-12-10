@@ -23,13 +23,13 @@ typedef struct func_8015105C_Vals {
 
 extern void func_8001F790(void *);
 extern func_8015105C_Struct *func_8012C4D0(s32, func_8015105C_Vals, s32);
-extern func_8015105C_Vals D_80183300;
+extern func_8015105C_Vals gMotionModelDesc;
 extern s32 D_801BBC2C;
 
 func_8015105C_Struct *func_8015105C(u16 arg0) {
     func_8015105C_Struct *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, D_80183300, 1);
+    temp_v0 = func_8012C4D0(D_801BBC2C, gMotionModelDesc, 1);
     if (temp_v0 != NULL) {
         func_8001F790(temp_v0);
         temp_v0->unk2C = temp_v0->unk2C | 0x20;

@@ -1,12 +1,12 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-struct func_801CB71C_Struct3 { u8 pad[0x24]; s32 unk24; };
-struct func_801CB71C_Struct4 { u8 pad[0x4]; f32 unk4; f32 unk8; f32 unkC; };
-struct func_801CB71C_Struct5 { u8 pad[0x2C]; struct func_801CB71C_Struct4 *unk2C; };
-struct func_801CB71C_Struct2 {
+struct obj046Init_Struct3 { u8 pad[0x24]; s32 unk24; };
+struct obj046Init_Struct4 { u8 pad[0x4]; f32 unk4; f32 unk8; f32 unkC; };
+struct obj046Init_Struct5 { u8 pad[0x2C]; struct obj046Init_Struct4 *unk2C; };
+struct obj046Init_Struct2 {
     u8 pad0[0xDC];
-    struct func_801CB71C_Struct3 *unkDC;
-    struct func_801CB71C_Struct5 *unkE0;
+    struct obj046Init_Struct3 *unkDC;
+    struct obj046Init_Struct5 *unkE0;
     u8 pad1[0xF5 - 0xE4];
     u8 unkF5;
     u8 pad2[0xEF0 - 0xF6];
@@ -16,7 +16,7 @@ struct func_801CB71C_Struct2 {
     u8 pad4[2];
     s32 unkEF8;
 };
-#define g ((struct func_801CB71C_Struct2 *)&D_801BBBF0)
+#define g ((struct obj046Init_Struct2 *)&D_801BBBF0)
 
 extern void func_800208C4(u16);
 extern s32 func_80020DAC(u16);

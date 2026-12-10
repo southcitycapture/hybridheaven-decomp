@@ -26,6 +26,11 @@ typedef struct func_80359B54_Globals {
     void *unkEC;
 } func_80359B54_Globals;
 
+typedef struct func_80359B54_D_8038CC10 {
+    u8 pad0[0x4C];
+    u16 unk4C;
+} func_80359B54_D_8038CC10;
+
 void func_80359B54(func_80359B54_Struct *arg0, s32 arg1) {
     u8 *var_a3;
     func_80359B54_Struct *var_a0;
@@ -43,12 +48,12 @@ void func_80359B54(func_80359B54_Struct *arg0, s32 arg1) {
         var_a0 = ((func_80359B54_Globals *)D_801BBBF0)->unkEC;
     }
     temp_v1 = var_a0->unk5C;
-    func_80006214(var_a0);
+    gobjCollectDobjs(var_a0);
     if (D_801DB6B8(var_a0, D_8008DA88, 0) != 0) {
-        temp_a2 = *(u16 *)((u8 *)D_8038CC10 + 0x4C);
+        temp_a2 = ((func_80359B54_D_8038CC10 *)D_8038CC10)->unk4C;
         if (temp_a2 >= 2) {
             if (var_a3[0x2DA] != 0) {
-                *(u16 *)((u8 *)D_8038CC10 + 0x4C) = temp_a2 + 1;
+                ((func_80359B54_D_8038CC10 *)D_8038CC10)->unk4C = temp_a2 + 1;
                 D_800058DC(arg0, func_80359CD0, temp_a2, var_a3);
             } else {
                 if (temp_v1->unk7C == D_803855A0) {
@@ -68,5 +73,5 @@ void func_80359B54(func_80359B54_Struct *arg0, s32 arg1) {
             }
         }
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
 }

@@ -3,10 +3,10 @@ struct AnimT { int id; unsigned short frame; unsigned char pad6[2]; float speed;
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(s32, void *);                    /* extern */
+extern void gobjSetMidProc(s32, void *);                    /* extern */
 extern s32 func_80010550();
 extern void func_8013A28C(void *, struct AnimT);
-extern u8 func_80222708[];
+extern u8 battleFighterEndAction[];
 typedef struct func_8036B7EC_Struct {
     u32 unk0;
     u8 pad[0xC - 4];
@@ -82,6 +82,6 @@ void func_8036B6D4(func_8036B6D4_StructArg *arg0, struct func_80369C7C_Obj2 **ar
             (*arg1)->unk2C->unk12 += 0x1000;
             (*arg1)->unk2C->unk12 &= 0x1FFF;
         }
-        func_800058DC((s32) arg0, func_80222708);
+        gobjSetMidProc((s32) arg0, battleFighterEndAction);
     }
 }

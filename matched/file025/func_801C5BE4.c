@@ -3,7 +3,7 @@ extern s32 D_801DA50C;
 void func_801C61C4(s32 arg0, void **arg1);
 
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 mainIsHiRes();
 extern void *heapMalloc(s32);
 
@@ -76,5 +76,5 @@ void func_801C5BE4(s32 arg0, s32 arg1) {
     }
     G(0xD7000000, 0x80008000);
     G(0xDF000000, 0);
-    func_800058DC(arg0, func_801C61C4, &D_801DA510);
+    gobjSetMidProc(arg0, func_801C61C4, &D_801DA510);
 }

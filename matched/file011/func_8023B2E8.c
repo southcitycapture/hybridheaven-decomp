@@ -28,7 +28,7 @@ void func_8023B2E8(void) {
 
     sp1C = (func_8023B2E8_StructEntry *)(S->unkC + 4);
     sp1B = S->unk20 * 4;
-    func_80147D60(4);
+    msgClearLines(4);
     for (i = 0; i < 4; i++) {
         S->unk24[i] = D_802406D8;
     }

@@ -17,7 +17,7 @@ struct func_8024806C_StructGlobal {
     f32 x, y, z;
 };
 #define G ((struct func_8024806C_StructGlobal *)&D_801BBBF0)
-void func_800058DC(s32, void *);
+void gobjSetMidProc(s32, void *);
 s32 func_801C3044();
 struct func_8024806C_Struct {
     s16 a;
@@ -44,6 +44,6 @@ void func_8024806C(struct func_8024806C_StructArg *arg0, s32 arg1) {
         G->x = (-367.799988f);
         G->y = (-143.100006f);
         G->z = 187.600006f;
-        func_800058DC((s32)arg0, func_80248108);
+        gobjSetMidProc((s32)arg0, func_80248108);
     }
 }

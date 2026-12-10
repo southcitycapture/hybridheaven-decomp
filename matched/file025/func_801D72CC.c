@@ -6,8 +6,8 @@ extern u8 D_801D72CC[];
 
 void func_801D72CC(struct func_801D72CC_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
-        func_800058DC(arg0, (void (*)(void))func_801D7314);
+        gobjSetMidProc(arg0, (void (*)(void))func_801D7314);
         return;
     }
-    func_800058DC(arg0, (void (*)(void))D_801D72CC);
+    gobjSetMidProc(arg0, (void (*)(void))D_801D72CC);
 }

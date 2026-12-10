@@ -29,5 +29,5 @@ void obj177Init(s32 arg0, s32 arg1)
   g->unkF2C = -0x40;
   g->unkF2D = -0x40;
   g->unkF2E = -0xF;
- func_80241304(arg0, (s32) D_80248DDC); func_800058DC(arg0, &func_80241640);
+ func_80241304(arg0, (s32) D_80248DDC); gobjSetMidProc(arg0, &func_80241640);
 }

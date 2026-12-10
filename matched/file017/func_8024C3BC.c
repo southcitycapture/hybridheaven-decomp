@@ -7,7 +7,7 @@ struct func_8024C560_Struct {
     s32 pad0;
     struct func_8024C560_StructInner *unk4;
 };
-extern void func_800058DC(s32, void (*)());
+extern void gobjSetMidProc(s32, void (*)());
 extern s32 func_801C2F0C(u16, void *);
 void func_8024C560(s32 arg0, struct func_8024C560_Struct *arg1);
 
@@ -52,6 +52,6 @@ void func_8024C3BC(func_8024C3BC_StructArg *arg0, s32 arg1) {
         arg0->state = 0;
         func_801C2F0C(1, NULL);
         func_801FBB20();
-        func_800058DC((s32) arg0, func_8024C560);
+        gobjSetMidProc((s32) arg0, func_8024C560);
     }
 }

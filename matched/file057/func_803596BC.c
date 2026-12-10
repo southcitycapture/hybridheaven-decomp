@@ -7,7 +7,7 @@ typedef struct func_80358964_StructA {
     s16 unk4C;
 } func_80358964_StructA;
 extern func_80358964_StructA *D_8038CC10;
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_80011198(void *, void *);
 extern s32 func_800113D0(s32 *, u16 *);
 extern void func_801CBE04(void *arg0, void *arg1);
@@ -84,6 +84,6 @@ extern void func_80011198();
         }
         inner->unk82 = 3;
         inner->unk80 = 3;
-        func_800058DC(arg0, (void *) func_803597DC);
+        gobjSetMidProc(arg0, (void *) func_803597DC);
     }
 }

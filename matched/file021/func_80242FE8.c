@@ -2,10 +2,10 @@
 
 extern u8 D_8017AF38[];
 extern u8 D_802510A0[];
-extern struct func_8024345C_Struct D_801BBBF0;
+extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
 #define F42FE8_GB(n) (((u8 *)&D_801BBBF0)[n])
-extern void func_800058DC(s32, void *);
-extern void func_800062F8(void *, u32);
+extern void gobjSetMidProc(s32, void *);
+extern void dobjSetPriority(void *, u32);
 extern void func_8012C784(void *, s32, u32);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
@@ -53,7 +53,7 @@ void func_80242FE8(s32 arg0, func_80242FE8_StructA *arg1) {
         arg1->unk0->unk30->unk8 = -504.0f;
         arg1->unk0->unk30->unkC = 171.600006f;
         arg1->unk0->unk30->unk12 = 0x5A3;
-        func_800062F8(arg1->unk4, 0x80000C00);
+        dobjSetPriority(arg1->unk4, 0x80000C00);
         func_8012C89C((void *)arg0, 1, 0x501, 0x18);
         arg1->unk4->unk30->unk24 |= 0x300;
         arg1->unk4->unk30->unk30 = (s32)D_802510A0 | 0x40000000;
@@ -84,6 +84,6 @@ void func_80242FE8(s32 arg0, func_80242FE8_StructA *arg1) {
         func_8012C89C((void *)arg0, 2, 0x501, 0x19);
         arg1->unk8->unk30->unk20 = 0.00999999978f;
         arg1->unk8->unk30->unk18 = arg1->unk8->unk30->unk1C = arg1->unk8->unk30->unk20;
-        func_800058DC(arg0, func_802432D4);
+        gobjSetMidProc(arg0, func_802432D4);
     }
 }

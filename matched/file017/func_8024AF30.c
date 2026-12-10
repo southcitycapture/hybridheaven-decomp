@@ -2,8 +2,8 @@
 extern u8 D_801BBBF0[];
 void func_8024CF9C(f32 arg0, f32 arg1, f32 arg2);
 extern s16 func_8001EF38(f32, f32);
-extern void func_80020718(s32);
-extern void func_800058DC(s32, void (*)());
+extern void sndPlay(s32);
+extern void gobjSetMidProc(s32, void (*)());
 extern s32 func_801512CC(s32, f32, f32, f32);
 extern s32 func_80151430(void *, s32);
 extern s32 func_801515B0(void *, u8, u8);
@@ -33,7 +33,7 @@ void func_8024AF30(func_8024AF30_Struct *arg0, s32 arg1) {
         func_8024CF9C(-128.0f, 0.100000001f, 150.0f);
         p = ((func_8024AF30_G *)D_801BBBF0)->unkE0->unk2C;
         ((func_8024AF30_G *)D_801BBBF0)->unkE0->unk2C->unk12 = func_8001EF38(-128.0 - p->unk4, 150.0 - p->unkC);
-        func_80020718(0x182);
+        sndPlay(0x182);
     }
     if (t >= 0x1E && func_801517CC(D_8025DDE0) != 0) {
         func_801512CC(D_8025DDE0, -128.0f, 0.0f, 150.0f);
@@ -48,6 +48,6 @@ void func_8024AF30(func_8024AF30_Struct *arg0, s32 arg1) {
             } while (i < func_801516CC(D_8025DDE0));
         }
         arg0->unk3C = 0;
-        func_800058DC((s32)arg0, func_8024B0E0);
+        gobjSetMidProc((s32)arg0, func_8024B0E0);
     }
 }

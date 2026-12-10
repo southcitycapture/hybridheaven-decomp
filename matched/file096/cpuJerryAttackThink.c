@@ -40,7 +40,7 @@ extern u8 func_8022B3E0[];
 extern s32 func_8022AB58();
 
 extern s32 cpuJerryChooseAttack();
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
 {
   cpuJerryAttackThink_A *a1;
@@ -78,7 +78,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
   if (D_801BBBF0[0x1031] == 7)
   {
     arg0->unkB0 = (s32) cpuJerryAttackThink;
-    func_800058DC((s32) arg0, func_8022B3E0);
+    gobjSetMidProc((s32) arg0, func_8022B3E0);
     return;
   }
   if (((a1->unk2 < (a1->unk0 / 5)) && (arg0->unkA0 != 0)) && (!(arg0->unk9A & 0x20)))

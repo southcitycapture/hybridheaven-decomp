@@ -12,7 +12,7 @@ struct func_8037B5A0_Struct2 {
     u8 pad[0xC];
     void *unkC;
 };
-extern struct func_8037B5A0_Struct2 D_80181A84;
+extern struct func_8037B5A0_Struct2 gSpriteDobjDesc;
 extern f32 func_8001EAD0(s16);
 void func_80146088(void *a0, void *a1, s32 a2);
 
@@ -75,6 +75,6 @@ void func_8037BFB8(arg0, arg1, arg2, arg3, arg4, arg5)
     sp.texture = *(*tex)->unk0;
     sp.image = ((s32 *)(*tex)->unk4)[(u16)index];
     sp.v = sp.u = 0;
-    D_80181A84.unkC = (s16 *)&sp;
-    func_80146088(arg0, &D_80181A84, (s32)arg5);
+    gSpriteDobjDesc.unkC = (s16 *)&sp;
+    func_80146088(arg0, &gSpriteDobjDesc, (s32)arg5);
 }

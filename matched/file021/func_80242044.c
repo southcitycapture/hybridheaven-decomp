@@ -1,5 +1,5 @@
 #include "context.h"
-void func_802421B0(s32 arg0, s32 arg1);
+void obj129ChangeRoom(s32 arg0, s32 arg1);
 
 struct func_80242044_Inner {
     u8 pad0[0x30];
@@ -40,6 +40,6 @@ void func_80242044(s32 arg0, s32 arg1) {
         }
     }
     if (func_802039B0(arg0, arg1) != 0) {
-        func_800058DC((void *)arg0, (void *)func_802421B0);
+        gobjSetMidProc((void *)arg0, (void *)obj129ChangeRoom);
     }
 }

@@ -10,7 +10,7 @@ void obj111Init(s32 arg0, s32 arg1) {
         if (func_801C3D90() != 0) {
             func_8001F74C(arg0);
             func_801BF1B0(0);
-            func_800058DC(arg0, obj111Main);
+            gobjSetMidProc(arg0, obj111Main);
         }
     }
 }

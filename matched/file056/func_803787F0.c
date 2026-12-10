@@ -22,8 +22,8 @@ typedef struct func_803787F0_S0 {
     func_803787F0_S1 *unk5C;
 } func_803787F0_S0;
 
-extern s32 func_8014C068(u16);
-extern s32 func_8014C138(u16);
+extern s32 itemObjIsBox(u16);
+extern s32 itemObjBoxOpen(u16);
 extern struct func_803790F0_Struct2 *D_8038A904;
 
 void func_803787F0(func_803787F0_S0 *arg0, s32 arg1) {
@@ -39,11 +39,11 @@ void func_803787F0(func_803787F0_S0 *arg0, s32 arg1) {
     }
     if (*p == 0x0168003C || *p == 0x0168002D) {
         if (a != 0) {
-            if (func_8014C068(*(u16 *)((u8 *)&D_801BBBF0 + 0x244)) != 0) {
-                func_8014C138(*(u16 *)((u8 *)&D_801BBBF0 + 0x244));
-                func_800058DC((s32)arg0, func_803787B0);
+            if (itemObjIsBox(*(u16 *)((u8 *)&D_801BBBF0 + 0x244)) != 0) {
+                itemObjBoxOpen(*(u16 *)((u8 *)&D_801BBBF0 + 0x244));
+                gobjSetMidProc((s32)arg0, func_803787B0);
             } else {
-                func_800058DC((s32)arg0, func_8037890C);
+                gobjSetMidProc((s32)arg0, func_8037890C);
             }
         }
     }

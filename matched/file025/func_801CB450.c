@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_80005700(s32 arg0);
+extern void gobjDestroy(s32 arg0);
 
 
 typedef struct func_801CB450_StructArg {
@@ -37,6 +37,6 @@ void func_801CB450(func_801CB450_StructArg *arg0, func_801CB450_StructOuter **ar
     (*arg1)->unk30->unk12 += 0x71;
     (*arg1)->unk30->unk14 += 0x71;
     if (arg0->unkB0++ > arg0->unkB2) {
-        func_80005700((s32)arg0);
+        gobjDestroy((s32)arg0);
     }
 }

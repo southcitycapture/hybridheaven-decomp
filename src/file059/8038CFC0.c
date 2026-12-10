@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuSickleManMoveInit();
 extern void cpuSickleManAttackThinkInit();
-u32 D_8038D960[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuSickleManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuSickleManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D960[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuSickleManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuSickleManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuSickleManMove();
 
 void cpuSickleManMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &cpuSickleManMove);
+    gobjSetMidProc(arg0, &cpuSickleManMove);
 }
 
 #define D_8001EAD0 D_8001EAD0__cpuSickleManMove
@@ -27,7 +27,7 @@ void cpuSickleManMoveInit(s32 arg0, s32 arg1) {
 #define D_801BC03C D_801BC03C__cpuSickleManMove
 #define D_801BC3D8 D_801BC3D8__cpuSickleManMove
 #define func_8022559C func_8022559C__cpuSickleManMove
-#define func_80228C20 func_80228C20__cpuSickleManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuSickleManMove
 #define func_80228D90 func_80228D90__cpuSickleManMove
 #define func_80228FD0 func_80228FD0__cpuSickleManMove
 #define func_802291FC func_802291FC__cpuSickleManMove
@@ -44,7 +44,7 @@ extern u8 D_801BBCAC[];
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
 extern s32 func_8022559C(s32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_802291FC();
@@ -127,7 +127,7 @@ typedef struct cpuSickleManMove_StructO {
 #undef GG
 #undef H30
 #undef func_8022559C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -141,7 +141,7 @@ typedef struct cpuSickleManMove_StructO {
 #define D_801BC03C D_801BC03C__cpuSickleManMove_9c5122fd
 #define D_801BC3D8 D_801BC3D8__cpuSickleManMove_9c5122fd
 #define func_8022559C func_8022559C__cpuSickleManMove_9c5122fd
-#define func_80228C20 func_80228C20__cpuSickleManMove_9c5122fd
+#define battleAngleToOpponent battleAngleToOpponent__cpuSickleManMove_9c5122fd
 #define func_80228D90 func_80228D90__cpuSickleManMove_9c5122fd
 #define func_80228FD0 func_80228FD0__cpuSickleManMove_9c5122fd
 #define func_802291FC func_802291FC__cpuSickleManMove_9c5122fd
@@ -163,7 +163,7 @@ extern u8 D_801BBCAC[];
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
 extern s32 func_8022559C();
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_802291FC();
@@ -328,7 +328,7 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
                     }
                     func_80228FD0(arg0, sp34, 4);
                 } else if (state == 4) {
-                    sp3E = (s16)(func_80228C20(arg0) + sp3A) & 0x1FFF;
+                    sp3E = (s16)(battleAngleToOpponent(arg0) + sp3A) & 0x1FFF;
                     sp34->unk6 = -D_8001EB64(sp3E) * 80.0f;
                     sp34->unk8 = D_8001EAD0(sp3E) * 80.0f;
                     if (GB90 < 12.0) {
@@ -346,7 +346,7 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
                 }
                 cooldown = arg0->unk98;
                 if (cooldown == 0) {
-                    sp3E = (s16)(func_80228C20(arg0) + sp3A) & 0x1FFF;
+                    sp3E = (s16)(battleAngleToOpponent(arg0) + sp3A) & 0x1FFF;
                     if (GB90 > 60.0f) {
                         arg0->unk9A = 0x1E;
                     }
@@ -385,7 +385,7 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef func_8022559C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -410,7 +410,7 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
 #define GG D_801BBBF0
 #define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 #define func_8022559C func_8022559C__cpuSickleManMove
-#define func_80228C20 func_80228C20__cpuSickleManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuSickleManMove
 #define func_80228D90 func_80228D90__cpuSickleManMove
 #define func_80228FD0 func_80228FD0__cpuSickleManMove
 #define func_802291FC func_802291FC__cpuSickleManMove
@@ -430,7 +430,7 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
 #undef D_801BC03C
 #undef D_801BC3D8
 #undef func_8022559C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -461,8 +461,8 @@ struct cpuSickleManChooseAttack_Struct3 {
     u8 u2D9;
 };
 extern void func_802294BC(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 void cpuSickleManChooseAttack(void *arg0, void *arg1, void *arg2) {
     struct cpuSickleManChooseAttack_Struct1 *a0 = arg0;
@@ -473,10 +473,10 @@ void cpuSickleManChooseAttack(void *arg0, void *arg1, void *arg2) {
         a0->u9A = 8;
     } else if (a2->u385 < 8) {
         a1->u2D8 = 0;
-        func_80229CE0(a0, a1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(a0, a1, battleRand(2) & 0xFF);
     } else {
         a1->u2D8 = 0;
-        func_80229CE0(a0, a1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(a0, a1, battleRand(2) & 0xFF);
         a0->u93 = a0->u92 = 0;
     }
     a0->uA1 = a1->u2D8;
@@ -511,7 +511,7 @@ void cpuSickleManAttackThinkInit(struct cpuSickleManAttackThinkInit_Struct *arg0
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuSickleManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuSickleManAttackThink);
+    gobjSetMidProc(arg0, cpuSickleManAttackThink);
 }
 #undef cpuSickleManAttackThink
 
@@ -543,7 +543,7 @@ void cpuSickleManAttackThink(struct cpuSickleManAttackThink_StructA *arg0, s32 a
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = D_8038D7D4;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {

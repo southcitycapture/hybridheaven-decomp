@@ -27,6 +27,6 @@ void func_801EFC50(func_801EFC50_Arg0 *arg0, s32 arg1) {
     if (temp_a2 != 0) {
         *(u16 *) &D_80216C10 = 0;
         func_80011140(arg1, (void *) sp24, D_80216BCC, 0x14);
-        func_800058DC(arg0, &func_801EFD14);
+        gobjSetMidProc(arg0, &func_801EFD14);
     }
 }

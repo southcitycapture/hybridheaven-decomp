@@ -10,7 +10,7 @@ typedef struct obj059Main_Struct {
     obj059Main_Inner *inner;
 } obj059Main_Struct;
 extern obj059Main_Struct D_801BBBF0;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 s32 func_801C3044();
@@ -111,7 +111,7 @@ void func_80247B60(func_80247B60_StructState *arg0, s32 arg1)
         sp60.c = 5.0f;
         sp60.d = 20;
         func_801C2F0C(5, &sp60.a);
-        func_800058DC((s32) arg0, func_80247DA0);
+        gobjSetMidProc((s32) arg0, func_80247DA0);
       }
 
     }

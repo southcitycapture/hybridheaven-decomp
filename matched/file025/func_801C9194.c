@@ -3,9 +3,9 @@ typedef struct func_801C7BA8_Struct {
     s32 raw[0x1B];
 } func_801C7BA8_Struct;
 extern func_801C7BA8_Struct D_801E04E0;
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
-extern s32 func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
+extern s32 dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 
 typedef struct func_801C9C48_Struct30 {
     u8 pad0[4];
@@ -45,10 +45,10 @@ extern void func_801C95AC();
 void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1);
 
 void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1) {
-    func_80005E44(arg0, D_801DA798);
-    func_80005E44(arg0, D_801DA798);
-    func_80005E44(arg0, D_801DA7A8);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_801DA798);
+    dobjCreate(arg0, D_801DA798);
+    dobjCreate(arg0, D_801DA7A8);
+    gobjCollectDobjs(arg0);
     func_8012C89C((void *)arg0, 0, 0x447, 0);
     func_8012C89C((void *)arg0, 1, 0x447, 0);
     func_8012C89C((void *)arg0, 2, 0x447, 1);
@@ -85,5 +85,5 @@ void func_801C9194(s32 arg0, func_801C9C48_Struct1 **arg1) {
     Q(2) = 1.0f; Q(1) = 1.0f; Q(0) = 1.0f;
     Q(0xB) = 1.0f; Q(0xA) = 1.0f; Q(9) = 1.0f;
     Q(0x14) = 1.0f; Q(0x13) = 1.0f; Q(0x12) = 1.0f;
-    func_800058DC(arg0, (void (*)(void))func_801C95AC);
+    gobjSetMidProc(arg0, (void (*)(void))func_801C95AC);
 }

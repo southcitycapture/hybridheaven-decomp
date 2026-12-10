@@ -2,7 +2,7 @@
 
 extern u8 D_801DA5C4[];
 extern void *D_8038D8CC;
-extern void *func_80005670(void *, void *);
+extern void *gobjCreateChild(void *, void *);
 typedef struct func_801C7364_Struct {
     u8 pad[0x90];
     f32 unk90, unk94, unk98, unk9C, unkA0, unkA4;
@@ -14,7 +14,7 @@ extern f32 func_801C78F8(void);
 s32 func_801C7364(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7) {
     func_801C7364_Struct *p;
 
-    p = func_80005670(D_8038D8CC, D_801DA5C4);
+    p = gobjCreateChild(D_8038D8CC, D_801DA5C4);
     if (p == NULL) {
         return 0;
     }

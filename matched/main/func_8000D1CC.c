@@ -49,7 +49,7 @@ typedef struct func_8000D1CC_StructView {
     s16 left, top, right, bottom;
 } View;
 extern s32 func_80005204(u16);
-extern Elem *func_8000522C(u16, s32);
+extern Elem *resSegToAddr(u16, s32);
 extern void func_8000D638(s16, s16, s16, s16, u8, u8, u8, u8, s32, u8);
 extern u8 D_80043760[];
 extern u8 D_80043778[];
@@ -80,7 +80,7 @@ void func_8000D1CC(func_8000D100_StructArg0 *arg0) {
     DL(0xE6000000, 0)
     DL(0xF0000000, 0x073FC000)
     DL(0xE7000000, 0)
-    e = func_8000522C(arg0->unk2C->unk26, arg0->unk2C->unk2C);
+    e = resSegToAddr(arg0->unk2C->unk26, arg0->unk2C->unk2C);
     n = e->image;
     k = e->flip;
     while (n--) {

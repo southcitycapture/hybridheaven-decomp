@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360EF8_Struct;
 extern void func_8013A28C(s32, func_80360EF8_Struct);
 extern void func_802237B0(void *arg0, s32 arg1);
@@ -35,7 +35,7 @@ typedef struct func_8035EF60_StructGlobals {
 } Globals;
 extern void func_803711E8();
 extern void func_802264D0();
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern u8 D_8008DA88[];
 
 extern void *func_8013A334(void *, void *, void *, u16);
@@ -73,7 +73,7 @@ void func_8035EF60(Obj *arg0, s32 arg1) {
     p->unk6 = 0;
     if (b->mode == 3) p->unk6 ^= 0x10;
     func_8013A28C(arg1, *(func_80360EF8_Struct *)p);
-    func_800058DC(arg0, func_8035F6B4);
+    gobjSetMidProc(arg0, func_8035F6B4);
     p = &otherData->unk1C;
     if (!b->f4) p->unk0 = 0x190007F;
     else p->unk0 = 0x19000C7;
@@ -81,8 +81,8 @@ void func_8035EF60(Obj *arg0, s32 arg1) {
     p->unk8 = 1.0f;
     p->unk6 = 0;
     if (a->mode == 3) p->unk6 ^= 0x10;
-    func_80006214(other);
+    gobjCollectDobjs(other);
     func_8013A28C((s32)D_8008DA88, *(func_80360EF8_Struct *)p);
-    func_80006214(arg0);
-    func_800058DC(other, func_8035F224);
+    gobjCollectDobjs(arg0);
+    gobjSetMidProc(other, func_8035F224);
 }

@@ -13,9 +13,9 @@ typedef struct SchedClient {
 } SchedClient;
 
 typedef struct Sched {
-    /* 0x000 */ s16 retraceMsg;     /* = 1; broadcast on each VI retrace (event thread, 0x29A) */
-    /* 0x002 */ s16 preNmiMsg;      /* = 3; broadcast on the reset interrupt (0x29D, OS_EVENT_PRENMI) */
-    /* 0x004 */ s16 faultMsg;       /* = 4; broadcast when func_80034A70 returns a faulted thread (0x29E, event 12) */
+    /* 0x000 */ u16 retraceMsg;     /* = 1; broadcast on each VI retrace (event thread, 0x29A) */
+    /* 0x002 */ u16 preNmiMsg;      /* = 3; broadcast on the reset interrupt (0x29D, OS_EVENT_PRENMI) */
+    /* 0x004 */ u16 faultMsg;       /* = 4; broadcast when func_80034A70 returns a faulted thread (0x29E, event 12) */
     /* 0x006 */ u8 pad6[2];
     /* 0x008 */ OSMesgQueue audioQ;     /* mainSchedGetAudioQ; the audio thread receives tasks on it */
     /* 0x020 */ OSMesg audioMsgs[8];

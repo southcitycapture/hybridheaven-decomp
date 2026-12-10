@@ -28,8 +28,8 @@ typedef struct func_801C3090_Obj {
 extern f32 D_801CF294;
 void func_801C3288();
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801C3090(s32 arg0, func_801C3090_Obj **arg1) {
     func_801C2DB8_V sp60;
     u8 i;
@@ -37,8 +37,8 @@ void func_801C3090(s32 arg0, func_801C3090_Obj **arg1) {
 
     sp60 = D_80164F40;
     for (i = 0, k = (0.10000000149011612f); i < 3; i++) {
-        func_80005E44((void *)arg0, &sp60);
-        func_80006214((void *)arg0);
+        dobjCreate((void *)arg0, &sp60);
+        gobjCollectDobjs((void *)arg0);
         func_8012C89C(arg0, i, 0x228, 0x2A);
         arg1[i]->unk30->unk24 = 0x15;
         arg1[i]->unk30->unk30 = func_8000C3B0(arg1[i]);
@@ -56,5 +56,5 @@ void func_801C3090(s32 arg0, func_801C3090_Obj **arg1) {
         arg1[i]->unk30->unk4E = ((u8 *)&D_801BBBF0)[0xF34];
         arg1[i]->unk30->unk4F = 0x61;
     }
-    func_800058DC(arg0, func_801C3288);
+    gobjSetMidProc(arg0, func_801C3288);
 }

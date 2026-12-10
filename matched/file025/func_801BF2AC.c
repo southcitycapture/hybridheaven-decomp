@@ -18,6 +18,6 @@ void func_801BF2AC(s32 arg0, s32 arg1) {
     if (ok) {
         func_801C0A30();
         func_801C0C44();
-        func_800058DC(arg0, func_801BF388);
+        gobjSetMidProc(arg0, func_801BF388);
     }
 }

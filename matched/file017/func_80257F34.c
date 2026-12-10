@@ -12,7 +12,7 @@ typedef struct func_80258268_StructOuter {
     func_80258268_StructInner *inner;
 } func_80258268_StructOuter;
 extern func_80258268_StructOuter *D_801BBCD0;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80133980(s32);
@@ -87,7 +87,7 @@ void func_80257F34(func_80257F34_Struct_A0 *arg0, func_80257F34_Struct_A1 *arg1)
         if (n->unk30->unk4B < 6) {
             n->unk22 = 0;
             func_80133980(0x137);
-            func_800058DC(arg0, func_80258268);
+            gobjSetMidProc(arg0, func_80258268);
         }
     }
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 extern void (*D_8021793C[])();
-extern void func_80020718();
+extern void sndPlay();
 extern s32 func_8012C97C(s32, s32);
 
 
@@ -38,7 +38,7 @@ void func_80203254(struct func_80203254_Struct *arg0, struct func_80203254_Struc
   switch (arg0->unk9E) {
   case 1:
     if ((arg0->unkA2++) == 0) {
-      func_80020718(0x114);
+      sndPlay(0x114);
     }
     m = arg1->unk4->unk30;
     fv = m->unk8 + 0.4;
@@ -52,7 +52,7 @@ void func_80203254(struct func_80203254_Struct *arg0, struct func_80203254_Struc
     break;
   case 3:
     if ((arg0->unkA2++) == 0) {
-      func_80020718(0x115);
+      sndPlay(0x115);
     }
     m = arg1->unk4->unk30;
     fv = m->unk8 - 0.4;

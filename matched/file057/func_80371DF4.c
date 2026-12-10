@@ -25,7 +25,7 @@ void func_80371DF4(s32 arg0, func_80371DF4_StructSource **arg1) {
         data = D_801BC3D8;
     }
     pos = (*arg1)->pos;
-    obj = func_80005670((void *)arg0, D_80387C00, data);
+    obj = gobjCreateChild((void *)arg0, D_80387C00, data);
     if (obj != NULL) {
         obj->unk68 = data;
         obj->unk6C = pos->x;

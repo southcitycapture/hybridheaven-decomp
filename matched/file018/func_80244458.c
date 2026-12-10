@@ -1,5 +1,5 @@
 #include "context.h"
-void func_800058DC(void *, void (*)());
+void gobjSetMidProc(void *, void (*)());
 
 struct func_80244458_Struct1 {
     u8 pad0[0x2C];
@@ -19,7 +19,7 @@ extern s8 D_8025C704;
 
 void func_80244458(void *arg0, s32 *arg1)
 {
-  func_800058DC(arg0, func_80243F08);
+  gobjSetMidProc(arg0, func_80243F08);
   D_8025C6F8 = 1;
   D_8025C6FA = 0;
   D_8025C6EC = 0;

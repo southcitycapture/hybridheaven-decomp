@@ -41,8 +41,8 @@ struct func_80381084_StructCopy {
     s32 unkC;
 };
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern u8 D_8017B5A8[];
 struct func_803813A8_Struct16 { s32 a, b, c, d; };
@@ -51,8 +51,8 @@ void func_80381084(struct func_80381084_StructArg0 *arg0, struct func_80381084_S
 
     sp20 = D_80164F40;
     sp20.b = 0x80000600;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xCF, 7);
     (*arg1)->unk30->unk24 |= 0x100;
     (*arg1)->unk30->unk30 = (s32) D_8017B5A8 | 0x40000000;

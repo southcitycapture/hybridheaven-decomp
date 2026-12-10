@@ -24,14 +24,14 @@ void func_80246B68(func_80246B68_Struct *arg0, s32 arg1) {
         (func_8012CE9C(arg1, sp2C, D_80258F48, 10) == 0)) {
         func_80010550(arg1, sp2C);
         if (arg0->unk94-- == 0) {
-            func_800058DC(arg0, func_80247FEC);
+            gobjSetMidProc(arg0, func_80247FEC);
             return;
         }
         func_8012A94C(arg0, 0x80);
         if (func_8012A564(arg0, 108.0f) != 0) {
             sp2C->unk78 = 1;
-            arg0->unk94 = func_8012C6B4(0x80) + 0x80;
-            func_800058DC(arg0, func_80246488);
+            arg0->unk94 = randInt(0x80) + 0x80;
+            gobjSetMidProc(arg0, func_80246488);
         }
     }
 }

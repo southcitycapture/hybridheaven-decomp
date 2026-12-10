@@ -1,6 +1,6 @@
 #include "context.h"
 extern func_8024EF6C_Vec D_80254AD0;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550(void **, s32, void **);
 extern s32 func_800178E8(void);
 extern void func_800179B0(void *);
@@ -21,6 +21,6 @@ void func_8024FE38(func_8024FE38_Struct *arg0, s32 arg1, s32 arg2) {
     if ((func_80010550(arg1, val, arg2) != 0) && (func_800178E8() != 0)) {
         func_8013A1B4((void **)arg1, D_80254AD0, 0xFFFFFF);
         func_800179B0(D_8025513C);
-        func_800058DC(arg0, (void *)func_8024FECC);
+        gobjSetMidProc(arg0, (void *)func_8024FECC);
     }
 }

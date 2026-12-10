@@ -10,7 +10,7 @@ struct func_8037EABC_Struct {
     s8 unk96;
 };
 
-extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
+extern s16 dobjPulseColors(void *, s16, u8, u8, u8, u8, u8);
 extern struct func_8037EABC_Struct *D_8038A9C0;
 
 void func_8037EABC(struct func_8037EABC_Struct *arg0) {
@@ -18,16 +18,16 @@ void func_8037EABC(struct func_8037EABC_Struct *arg0) {
 
     temp_s0 = D_8038A9C0;
     temp_s0->unk22 = 1;
-    func_801453CC(temp_s0, 0x180, 0, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors(temp_s0, 0x180, 0, 0x1A, 1, 3, 0x1A);
     if (arg0->unk96 == 0) {
         temp_s0->unk22 = 0;
-        func_80145310(temp_s0, 0, 1);
+        dobjSetPaletteColors(temp_s0, 0, 1);
     }
     temp_s0 = temp_s0->unk10;
     temp_s0->unk22 = 1;
-    func_801453CC(temp_s0, 0, 0, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors(temp_s0, 0, 0, 0x1A, 1, 3, 0x1A);
     if (((s32) arg0->unk95 < 0xA) || (arg0->unk95 == (arg0->unk96 + 0xA))) {
         temp_s0->unk22 = 0;
-        func_80145310(temp_s0, 0, 1);
+        dobjSetPaletteColors(temp_s0, 0, 1);
     }
 }

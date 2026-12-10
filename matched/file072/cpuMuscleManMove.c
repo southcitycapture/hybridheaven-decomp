@@ -15,7 +15,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -206,8 +206,8 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
                         arg0->unk90 = arg0->unk90 + 1;
                         a1->unk328 = 3;
                         a1->unk329 = 0;
-                        sp24 = func_8001EB64((s16)(func_80228C20(arg0) + 0x800)) * 80.0f / 20.0;
-                        a1->unk32A = (s16)(func_8001EF38(sp24, func_8001EAD0((s16)(func_80228C20(arg0) + 0x800)) * 80.0f / 20.0) - sp34) & 0x1FFF;
+                        sp24 = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f / 20.0;
+                        a1->unk32A = (s16)(func_8001EF38(sp24, func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f / 20.0) - sp34) & 0x1FFF;
                         if ((a1->f38_0 != 0) && a1->f38_3) {
                             arg0->unk92 = 4;
                         }
@@ -227,13 +227,13 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
                 }
                 v = arg0->unk9C & 0x3F;
                 if ((u32)v < 10) {
-                    a = func_80228C20(arg0) + sp34;
+                    a = battleAngleToOpponent(arg0) + sp34;
                     sp30->unk6 = -func_8001EB64(a) * 80.0f;
                     sp30->unk8 = func_8001EAD0(a) * 80.0f;
                     return;
                 }
                 if ((u32)v >= 0x31) {
-                    a = func_80228C20(arg0) + sp34;
+                    a = battleAngleToOpponent(arg0) + sp34;
                     sp30->unk2 = 0x2000;
                     sp30->unk6 = -func_8001EB64(a) * 40.0f;
                     sp30->unk8 = func_8001EAD0(a) * 40.0f;

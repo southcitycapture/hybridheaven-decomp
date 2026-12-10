@@ -15,6 +15,6 @@ void obj112Init(void *arg0, s32 arg1) {
         ((obj112Init_Struct *)arg0)->unk3C = 0;
         func_8001F74C(arg0);
         func_801BF1B0(0);
-        func_800058DC(arg0, obj112Main);
+        gobjSetMidProc(arg0, obj112Main);
     }
 }

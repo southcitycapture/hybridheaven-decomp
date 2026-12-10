@@ -44,11 +44,11 @@ extern u8 *D_801CFD90[];
 extern func_801C5F04_StructNode *D_801CFD98[];
 extern s8 D_801CFDA6[];
 extern void (*D_801CCB04)(void *, s32, u8);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_80147250(void *, s32, s32, s32, s32);
-extern void func_801472C0(void *, s32, s32, s32, s32);
+extern void dobjSetRGBA(void *, s32, s32, s32, s32);
+extern void dobjSetRGBA2(void *, s32, s32, s32, s32);
 void func_801C5DAC(u8 *arg0);
 void func_801C5F04(void *arg0);
 void func_801C63CC(u8 arg0);
@@ -70,10 +70,10 @@ typedef struct func_801C7364_StructObj {
     u8 pad[0x30];
     func_801C7364_StructInner *inner;
 } func_801C7364_StructObj;
-extern void func_80002364(s32, s32, s32, s32);
-extern void *func_80005FAC(s32, void *, void *);
+extern void joySetRepeat(s32, s32, s32, s32);
+extern void *dobjCreateChild(s32, void *, void *);
 extern void func_8012D918(s32, s32, s32, u8, s32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern u8 D_801CCD78[];
 extern u8 D_801CCF80[][3];
 extern Vec3f D_801CCF88[];
@@ -92,10 +92,10 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
 
     ps = &start;
     a.unk8 = b.unk8 = 0x10;
-    func_80002364(0xF000F0F, 10, 2, arg0->unk90);
-    func_80002364(0xF00EF1F, 10, 2, 3);
-    func_80005E44((s32)arg0, &a);
-    func_80006214((s32)arg0);
+    joySetRepeat(0xF000F0F, 10, 2, arg0->unk90);
+    joySetRepeat(0xF00EF1F, 10, 2, 3);
+    dobjCreate((s32)arg0, &a);
+    gobjCollectDobjs((s32)arg0);
     index = 0;
     func_8012C89C((s32)arg0, index, 0x229, 0);
     (*arg1)->inner->flags |= 0x300;
@@ -106,14 +106,14 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
     arg1[index]->inner->sx = 0.1f;
     do { (*arg1)->inner->sy = 0.1f; (*arg1)->inner->sz = 0.1f; } while (0);
     (*arg1)->inner->rotX = 0;
-    func_80147250(*arg1, D_801CCF80[arg0->unk90][0], D_801CCF80[arg0->unk90][1], D_801CCF80[arg0->unk90][2], 255);
-    func_801472C0(arg1[index], 0, 0, 0, 255);
+    dobjSetRGBA(*arg1, D_801CCF80[arg0->unk90][0], D_801CCF80[arg0->unk90][1], D_801CCF80[arg0->unk90][2], 255);
+    dobjSetRGBA2(arg1[index], 0, 0, 0, 255);
     D_801CFD80[arg0->unk90] = (void *)arg1[index];
     index++;
     *ps = index;
     for (i = 0; i < 5; i++) {
-        func_80005FAC((s32)arg0, *arg1, &b);
-        func_80006214((s32)arg0);
+        dobjCreateChild((s32)arg0, *arg1, &b);
+        gobjCollectDobjs((s32)arg0);
         func_8012C89C((s32)arg0, index, 0x229, 2);
         arg1[index]->inner->flags |= 0x40300;
         arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
@@ -124,8 +124,8 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
         arg1[index]->inner->sy = D_801CCF88[i].y;
         arg1[index]->inner->sz = D_801CCF88[i].z;
         index++;
-        func_80005FAC((s32)arg0, *arg1, &b);
-        func_80006214((s32)arg0);
+        dobjCreateChild((s32)arg0, *arg1, &b);
+        gobjCollectDobjs((s32)arg0);
         func_8012C89C((s32)arg0, index, 0x229, 1);
         arg1[index]->inner->flags |= 0x40300;
         arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
@@ -140,8 +140,8 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
     D_801CFD88[arg0->unk90] = (void *)arg1[*ps];
     *ps = index;
     for (i = 0; i < 4; i++) {
-        func_80005FAC((s32)arg0, *arg1, &b);
-        func_80006214((s32)arg0);
+        dobjCreateChild((s32)arg0, *arg1, &b);
+        gobjCollectDobjs((s32)arg0);
         func_8012C89C((s32)arg0, index, 0x229, 3);
         arg1[index]->inner->flags |= 0x40300;
         arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
@@ -155,8 +155,8 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
         index++;
     }
     D_801CFD90[arg0->unk90] = (void *)arg1[*ps];
-    func_80005FAC((s32)arg0, *arg1, &b);
-    func_80006214((s32)arg0);
+    dobjCreateChild((s32)arg0, *arg1, &b);
+    gobjCollectDobjs((s32)arg0);
     func_8012C89C((s32)arg0, index, 0x229, 8);
     arg1[index]->inner->flags |= 0x40300;
     arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
@@ -164,11 +164,11 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
     arg1[index]->inner->sx = 1.0f;
     arg1[index]->inner->sy = 1.0f;
     arg1[index]->inner->sz = 1.0f;
-    func_80147250(arg1[index], 255, 255, 255, 255);
-    func_801472C0(arg1[index], 170, 170, 0, 255);
+    dobjSetRGBA(arg1[index], 255, 255, 255, 255);
+    dobjSetRGBA2(arg1[index], 170, 170, 0, 255);
     index++;
-    func_80005FAC((s32)arg0, *arg1, &b);
-    func_80006214((s32)arg0);
+    dobjCreateChild((s32)arg0, *arg1, &b);
+    gobjCollectDobjs((s32)arg0);
     func_8012C89C((s32)arg0, index, 0x229, 4);
     arg1[index]->inner->flags |= 0x40300;
     arg1[index]->inner->data = (s32)D_801CCE00 | 0x40000000;
@@ -176,12 +176,12 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
     arg1[index]->inner->sx = 1.0f;
     arg1[index]->inner->sy = 1.0f;
     arg1[index]->inner->sz = 1.0f;
-    func_80147250(arg1[index], 255, 255, 255, 255);
-    func_801472C0(arg1[index], 0, 128, 255, 255);
+    dobjSetRGBA(arg1[index], 255, 255, 255, 255);
+    dobjSetRGBA2(arg1[index], 0, 128, 255, 255);
     index++;
     *ps = index;
-    func_80005FAC((s32)arg0, *arg1, &b);
-    func_80006214((s32)arg0);
+    dobjCreateChild((s32)arg0, *arg1, &b);
+    gobjCollectDobjs((s32)arg0);
     func_8012C89C((s32)arg0, index, 0x229, 5);
     func_8012D918((s32)arg0, 0x229, 6, index, 0);
     arg1[index]->inner->flags |= 0x40300;
@@ -190,12 +190,12 @@ void func_801C7364(func_801C659C_Ret *arg0, func_801C7364_StructObj **arg1) {
     arg1[index]->inner->sx = 1.0f;
     arg1[index]->inner->sy = 1.0f;
     arg1[index]->inner->sz = 1.0f;
-    func_80147250(arg1[index], 255, 255, 255, 255);
+    dobjSetRGBA(arg1[index], 255, 255, 255, 255);
     D_801CFDA4[arg0->unk90] = *ps;
     D_801CFD98[arg0->unk90] = (void *)arg1[*ps];
     D_801CFDA6[arg0->unk90] = 1;
     func_801C5F04(arg0);
     func_801C5DAC((u8 *)arg0);
     func_801C63CC(arg0->unk90);
-    func_800058DC(arg0, func_801C7C64);
+    gobjSetMidProc(arg0, func_801C7C64);
 }

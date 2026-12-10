@@ -19,7 +19,7 @@ typedef struct func_8024AA38_Struct {
 extern func_8024AA38_Struct D_80253088;
 extern u8 D_80253164[];
 extern const u8 D_80258FEC[];
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern void func_800179B0(void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -78,7 +78,7 @@ void func_80249B54(func_80249A84_Struct *arg0, func_80249854_Inner **arg1) {
         func_8011AAF4(D_80258FEC, 0x359, arg0, 0, 1, 0.0f, g->unk1E8, g->unk1EC, g->unk1F0, 0.0f, g->unk1F4, g->unk1F8, g->unk1FC, 0.0f, 35.0f, -1, -1);
         func_800179B0(D_80253164);
         func_8013A1B4(arg1, D_80253088, 0xFFFFFF);
-        func_800058DC(arg0, func_80249CF8);
+        gobjSetMidProc(arg0, func_80249CF8);
         return;
     }
     func_801C3C60(arg0, 5.0f);

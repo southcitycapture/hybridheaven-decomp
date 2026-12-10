@@ -1,6 +1,6 @@
 #include "context.h"
-extern void func_800058DC(void *, void *);
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, void *);
+extern void sndPlay(s32);
 
 
 extern void func_802538A4();
@@ -32,7 +32,7 @@ void func_802525FC(func_802525FC_Struct *arg0)
       while (var_s0 < func_801516CC(D_8025DE10));
     }
     func_8015115C(D_8025DE10, D_802594B4);
-    func_80020718(0x185);
-    func_800058DC(arg0, func_802526DC);
+    sndPlay(0x185);
+    gobjSetMidProc(arg0, func_802526DC);
   }
 }

@@ -41,5 +41,5 @@ void func_801C4C7C(s32 arg0, s32 arg1) {
     func_8001B204(4, 0x7D0, 0xA8, D_801CEF64);
     func_8001B204(5, 0, 0, D_801CEF70);
     func_8001B204(6, 0, 0, D_801CEF74);
-    func_800058DC(arg0, func_801C4E90);
+    gobjSetMidProc(arg0, func_801C4E90);
 }

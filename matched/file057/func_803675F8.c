@@ -23,7 +23,7 @@ typedef struct func_803675F8_StructData {
     f32 unk30, unk34, unk38;
 } func_803675F8_StructData;
 
-extern s32 func_80005E44(void *, void *);
+extern s32 dobjCreate(void *, void *);
 extern void func_803676B8();
 extern void func_80367788(s32, s32);
 extern u8 D_803868FC[];
@@ -44,10 +44,10 @@ void func_803675F8(func_803675F8_Struct *arg0, s32 arg1) {
     D_8038CC20.unk38 = (0.009999999776482582f);
     D_8038CC20.unk34 = D_8038CC20.unk38;
     D_8038CC20.unk30 = D_8038CC20.unk38;
-    if (func_80005E44(arg0, D_803868FC) != 0) {
+    if (dobjCreate(arg0, D_803868FC) != 0) {
         arg0->unk54 = 0;
-        func_800058DC((s32) arg0, func_803676B8);
+        gobjSetMidProc((s32) arg0, func_803676B8);
         return;
     }
-    func_800058DC((s32) arg0, func_80367788);
+    gobjSetMidProc((s32) arg0, func_80367788);
 }

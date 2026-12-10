@@ -1,7 +1,7 @@
 #include "context.h"
 
-struct func_8014B420_Struct;
-extern struct func_8014B420_Struct *D_8014B7CC(u16);
+struct itemObjSetPos_Struct;
+extern struct itemObjSetPos_Struct *D_8014B7CC(u16);
 
 s32 func_8014B2FC(arg0, arg1)
     u16 arg0;

@@ -6,7 +6,7 @@ typedef struct func_8024AA38_Struct {
     s32 unk8;
 } func_8024AA38_Struct;
 extern func_8024AA38_Struct D_80253070;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern void func_8013A1B4();
 struct func_802499E8_Arg {
@@ -29,6 +29,6 @@ void func_802499E8(struct func_802499E8_Arg *arg0, void **arg1) {
     func_80010550(arg1, val);
     if ((f64) ((struct func_802499E8_Struct *) *arg1)->unk2C->unkC <= (-436.5)) {
         func_8013A1B4((s32) arg1, D_80253070, 0xFFFFFF);
-        func_800058DC(arg0, (void *) func_80249A84);
+        gobjSetMidProc(arg0, (void *) func_80249A84);
     }
 }

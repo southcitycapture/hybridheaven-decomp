@@ -8,11 +8,11 @@ typedef struct func_803673B4_StructGlobal {
 extern struct func_803673B4_StructGlobal D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void func_80011198(s32 arg0, void *arg1);
 extern void *func_8013A334(void *, void *, void *, u16);
-extern void func_8013B808(void *, s32, s32);
-extern void func_8013C6FC(s32, s32, s32);
+extern void modelPlayVoiceResetExtra(void *, s32, s32);
+extern void humanoidSetNode22To24Motion(s32, s32, s32);
 extern void func_802237B0(s32, s32);
 extern void func_803602D4();
 typedef struct func_80364F74_Struct2 {
@@ -114,7 +114,7 @@ extern u8 D_8038691C[];
 extern u8 D_80386898[];
 extern u8 D_80386660[];
 extern s32 func_800113D0(s32 *, u16 *);
-extern void func_8013AE20();
+extern void humanoidSetHandModels();
 extern s32 D_802254F8();
 extern void func_80367518();
 extern void func_8036D30C();
@@ -171,7 +171,7 @@ void func_8036445C(s32 arg0_, s32 arg1_, u8 arg2, u8 arg3) {
         } else {
             a1->unk7C = D_8038691C;
             v1->unk320 = 0;
-            func_800058DC((s32)arg0, func_803650AC);
+            gobjSetMidProc((s32)arg0, func_803650AC);
             return;
         }
     }
@@ -181,7 +181,7 @@ void func_8036445C(s32 arg0_, s32 arg1_, u8 arg2, u8 arg3) {
     v1->fd = 1;
     v1->fi = 0;
     func_803602D4(arg0, arg1);
-    func_8013AE20(arg0, arg1, 0);
+    humanoidSetHandModels(arg0, arg1, 0);
     if (v1->ff - 3 == 0) {
         if (arg2 == 1) {
             arg2 = 3;
@@ -217,7 +217,7 @@ void func_8036445C(s32 arg0_, s32 arg1_, u8 arg2, u8 arg3) {
         t0 = v1->unk2F8 - 1;
     }
     if (t0 >= 2) {
-        func_8013C6FC(arg0_, arg1_, 0);
+        humanoidSetNode22To24Motion(arg0_, arg1_, 0);
         if (arg3 == 2) {
             if (arg2 == 2 || arg2 == 3) {
                 v1->fg = 3;
@@ -294,13 +294,13 @@ void func_8036445C(s32 arg0_, s32 arg1_, u8 arg2, u8 arg3) {
     if (v1->unk2F8 >= 3 || v1->unk2F8 < 6) {
         v1->unk365 = 0;
         if (arg3 == 2) {
-            func_8013A334((u8 *)v1 + 0x368, (s32)arg1, (s32)a1, 0x1C);
+            func_8013A334(v1->unk368, (s32)arg1, (s32)a1, 0x1C);
         } else {
-            func_8013A334((u8 *)v1 + 0x368, (s32)arg1, (s32)a1, 0x20);
+            func_8013A334(v1->unk368, (s32)arg1, (s32)a1, 0x20);
         }
     }
     if (sp36) {
-        func_8013B808(arg0_, arg1_, sp36);
+        modelPlayVoiceResetExtra(arg0_, arg1_, sp36);
     }
-    func_800058DC((s32)arg0, func_803650AC);
+    gobjSetMidProc((s32)arg0, func_803650AC);
 }

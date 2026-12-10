@@ -6,7 +6,7 @@ extern s32 D_8025C6F4;
 
 void obj118Init(s32 arg0, struct obj117Init_Struct1 **arg1) {
     func_80005F6C((void *) arg0, D_80164F40);
-    func_80006214((void *) arg0);
+    gobjCollectDobjs((void *) arg0);
     D_8025C6F4 = arg0;
     func_8012C89C((void *) arg0, 0, 0x3CB, 6);
     func_8012C2DC(0);
@@ -15,5 +15,5 @@ void obj118Init(s32 arg0, struct obj117Init_Struct1 **arg1) {
     (*arg1)->unk30->unkC = 404.0f;
     (*arg1)->unk30->unk12 = 0x1000;
     func_8012C228(arg0, 0x3CB, 0xA);
-    func_800058DC((void *) arg0, obj118Main);
+    gobjSetMidProc((void *) arg0, obj118Main);
 }

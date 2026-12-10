@@ -17,6 +17,6 @@ void obj095Main(void *arg0, struct obj094Init_Node **arg1)
         (*arg1)->unk30->unkC = (*arg1)->unk30->unkC - 1.0;
     }
     if (D_8024F518 >= 0xB) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

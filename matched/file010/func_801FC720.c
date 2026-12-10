@@ -17,7 +17,7 @@ s32 func_801FC720(u16 arg0, u16 arg1, s32 arg2) {
         return 1;
     }
     if (arg1 == 1) {
-        func_80020718(D_801BBBF0.unk228);
+        sndPlay(D_801BBBF0.unk228);
         D_801BBBF0.unk21C = 0;
         return 1;
     }
@@ -35,7 +35,7 @@ c2:
     D_801BBBF0.unk226 = arg2;
     if (1) goto end;
 c3:
-    func_80020718(D_801BBBF0.unk228);
+    sndPlay(D_801BBBF0.unk228);
     return 1;
 c5:
     D_801BBBF0.unk226 = arg2;

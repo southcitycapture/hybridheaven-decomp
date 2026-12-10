@@ -44,7 +44,7 @@ void func_80243578(func_80243A70_Struct *arg0, s32 arg1) {
             if ((--arg0->unk92 == 0) || (func_80242FD0((func_80242FD0_StructA *)arg0) == 0)) {
                 func_80242F80(arg0, &D_80246C88);
                 func_8013A1B4(arg1, D_80246C88, 0x1FFFFF);
-                func_800058DC(arg0, func_80243688);
+                gobjSetMidProc(arg0, func_80243688);
             }
         }
     }

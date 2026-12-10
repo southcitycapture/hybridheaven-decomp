@@ -7,6 +7,6 @@ void func_80384228(void *arg0, s32 arg1) {
 
     obj->unkB0 = obj->unkB0 - 1;
     if (obj->unkB0 < 0) {
-        func_800058DC(arg0, func_80384268);
+        gobjSetMidProc(arg0, func_80384268);
     }
 }

@@ -24,16 +24,16 @@ typedef struct func_801F70E0_StructGlobal {
     u8 padE4[4];
     func_801F70E0_StructMid *other;
 } func_801F70E0_StructGlobal;
-extern void func_80147768(f32 *, f32);
+extern void plVecSetLength(f32 *, f32);
 extern s32 func_801FA374();
 extern f32 D_8021B028;
 extern f32 D_8021B02C;
 extern f32 D_8021B030;
 extern s32 D_8013A334(f32 *, s32, void *, s32);
 extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
+extern void mathRotVecEuler(s32, u16, s32, f32 *, f32 *, f32 *);
 extern s32 func_801FA2E0();
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void func_801F73F0();
 
 #define VEC ((func_801F4620_Struct *)&D_8021B028)
@@ -57,20 +57,20 @@ void func_801F70E0(func_801F70E0_StructArg *arg0, s32 arg1) {
             func_801FA2E0(flag);
         }
         func_801F4620(VEC, PLAYER->pos->x, PLAYER->pos->y, PLAYER->pos->z, arg0->mid->pos->x, arg0->mid->pos->y, arg0->mid->pos->z);
-        func_80147768(&D_8021B028, 8.0f);
+        plVecSetLength(&D_8021B028, 8.0f);
         sp58 = *VEC;
-        dir = func_8012C6B4(2) * 2 - 1;
-        func_80130AA0(0, dir * 0x71C, 0, &D_8021B028, &D_8021B02C, &D_8021B030);
+        dir = randInt(2) * 2 - 1;
+        mathRotVecEuler(0, dir * 0x71C, 0, &D_8021B028, &D_8021B02C, &D_8021B030);
         VEC->unk0 += GLOBAL->obj->pos->x;
         VEC->unk4 += GLOBAL->obj->pos->y + 5.0;
         VEC->unk8 += GLOBAL->obj->pos->z;
         if (func_8010843C(GLOBAL->other->pos->a, GLOBAL->other->pos->b, GLOBAL->other->pos->c, VEC->unk0, VEC->unk4, VEC->unk8)) {
             dir = -dir;
-            func_80130AA0(0, dir * 0x71C, 0, &sp58.unk0, &sp58.unk4, &sp58.unk8);
+            mathRotVecEuler(0, dir * 0x71C, 0, &sp58.unk0, &sp58.unk4, &sp58.unk8);
             VEC->unk0 = sp58.unk0 += PLAYER->pos->x;
             VEC->unk4 = sp58.unk4 += PLAYER->pos->y + 5.0;
             VEC->unk8 = sp58.unk8 += PLAYER->pos->z;
         }
-        func_800058DC(arg0, (s32)func_801F73F0);
+        gobjSetMidProc(arg0, (s32)func_801F73F0);
     }
 }

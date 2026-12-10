@@ -26,15 +26,15 @@ void func_801BF388(s32 arg0, s32 arg1) {
         D_8038CA8C();
         func_8038D224();
     } else {
-        func_800058DC(arg0, (void *)func_801BF54C);
+        gobjSetMidProc(arg0, (void *)func_801BF54C);
         return;
     }
     if (func_801C02FC() != 0) {
         if ((func_801C012C() != 0) && (func_801C0190() != 0)) {
-            func_800058DC(arg0, (void *)func_801BF4A4);
+            gobjSetMidProc(arg0, (void *)func_801BF4A4);
         }
     } else if ((func_801C0C68(0x3C) != 0) && (func_801C012C() != 0) && (func_801C0190() != 0)) {
         D_801D8CFC = 1;
-        func_800058DC(arg0, (void *)func_801BF4A4);
+        gobjSetMidProc(arg0, (void *)func_801BF4A4);
     }
 }

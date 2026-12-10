@@ -11,19 +11,19 @@ extern void func_801D4AF8(void *);
 extern u8 D_8008DA88[];
 extern u8 D_801BC025[];
 extern u8 D_801D47B8[];
-extern void func_800058DC(void *, void (*)(void));
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, void (*)(void));
+extern s32 gobjCollectDobjs(void *);
 void func_801D4C58(s32 arg0);
 
 void func_801D47B8(func_801D47B8_StructA *arg0, s32 arg1) {
     void *f;
 
     if (func_801CC540() != 0) {
-        func_800058DC(arg0, (void (*)(void))D_801D47B8);
+        gobjSetMidProc(arg0, (void (*)(void))D_801D47B8);
         return;
     }
     if (D_801DB5A8 != 0) {
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8013A28C(D_8008DA88, *(func_801D47B8_Struct3 *)D_801DB5A8);
         f = arg0->p;
         ((func_801D47B8_StructB *)f)->unk76 = 1;

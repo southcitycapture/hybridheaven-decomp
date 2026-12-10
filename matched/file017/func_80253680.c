@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_801C2F0C(u16, void *);
 struct func_80253824_StructInner {
     u8 pad[0x22];
@@ -52,6 +52,6 @@ void func_80253680(func_80253680_StructArg *arg0, s32 arg1) {
         arg0->state = 0;
         func_801C2F0C(1, NULL);
         func_801FBB20();
-        func_800058DC(arg0, func_80253824);
+        gobjSetMidProc(arg0, func_80253824);
     }
 }

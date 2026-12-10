@@ -1,6 +1,6 @@
 #include "common.h"
 extern s16 D_80388A68;
-void func_800058DC(void *, void *);
+void gobjSetMidProc(void *, void *);
 typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
 extern u16 func_80011140(s32, s32, func_8037AA80_Struct, s32);
 typedef struct func_8037A320_StructE {
@@ -38,12 +38,12 @@ typedef struct func_8037B240_StructResult {
 typedef struct func_8037B240_StructEntry {
     u32 w0; s16 h4; u16 h6; f32 w8;
 } func_8037B240_StructEntry;
-extern u16 D_8017DC40[2];
+extern u16 gPlayerParams[2];
 extern u8 D_802176F0[];
 extern func_8037AA80_Struct D_80388A20;
 extern func_8037AA80_Struct D_80388A2C;
 extern u8 D_8038A93D;
-extern func_8037B240_StructResult *func_80005670(void *, void *);
+extern func_8037B240_StructResult *gobjCreateChild(void *, void *);
 
 void func_8037B240(func_8037A320_StructA *arg0, s32 arg1) {
     struct func_8037B240_StructLocals {
@@ -56,7 +56,7 @@ void func_8037B240(func_8037A320_StructA *arg0, s32 arg1) {
 #define p (*parent)
 
     p = arg0->unk5C;
-    if ((f64)(u32)D_8017DC40[0] * 0.05 < (f64)D_80388A68) {
+    if ((f64)(u32)gPlayerParams[0] * 0.05 < (f64)D_80388A68) {
         func_801518D4(0, 7, 6);
         if (0 < (u32)D_8038A93D) {
             func_80011140(arg1, (s32)p, D_80388A2C, 15);
@@ -74,15 +74,15 @@ void func_8037B240(func_8037A320_StructA *arg0, s32 arg1) {
     eLocal = (func_8037B240_StructEntry *)p;
     eLocal = (func_8037B240_StructEntry *)&((func_8037A320_StructP *)eLocal)->e;
     if (eLocal->w0 == 0x01680037) {
-        result = func_80005670(arg0, D_802176F0);
+        result = gobjCreateChild(arg0, D_802176F0);
         if (result != NULL) {
             result->unk94 = D_80388A68;
             result->unk96 = 0;
             result->unk97 = 0;
         }
-        if (D_8017DC40[1] > D_80388A68) {
-            D_8017DC40[1] -= D_80388A68;
-            func_800058DC(arg0, func_8037B4E4);
+        if (gPlayerParams[1] > D_80388A68) {
+            gPlayerParams[1] -= D_80388A68;
+            gobjSetMidProc(arg0, func_8037B4E4);
             return;
         }
         eLocal->w0 = 0x01680038;
@@ -94,7 +94,7 @@ void func_8037B240(func_8037A320_StructA *arg0, s32 arg1) {
         eLocal->h4 = 0;
         eLocal->w8 = 8.0f;
         func_8013A28C(arg1, *(func_8037A320_StructE *)eLocal);
-        D_8017DC40[1] = 0;
-        func_800058DC(arg0, func_8037B5FC);
+        gPlayerParams[1] = 0;
+        gobjSetMidProc(arg0, func_8037B5FC);
     }
 }

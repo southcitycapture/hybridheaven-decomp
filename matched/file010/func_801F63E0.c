@@ -13,14 +13,14 @@ void func_801F63E0(struct func_801F6008_Struct *arg0, s32 arg1) {
     sp2C = arg0->unk5C;
     if (func_801F5630() && func_801F55EC((void *)arg0)) {
         sp2C->unk78 = 1;
-        func_800058DC(arg0, (s32)func_801F74FC);
+        gobjSetMidProc(arg0, (s32)func_801F74FC);
         return;
     }
     if (func_801C3B3C() == 0) {
         if (func_801F3FFC((void *)arg0, (f32)arg0->unkAE)) {
             arg0->unkAF = func_801F53E8((s32)arg0);
             func_801F5230((void *)arg0);
-            func_800058DC(arg0, (s32)func_801F70E0);
+            gobjSetMidProc(arg0, (s32)func_801F70E0);
             return;
         }
     }

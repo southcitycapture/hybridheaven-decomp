@@ -1,7 +1,7 @@
 #include "common.h"
-extern void func_80005700();
+extern void gobjDestroy();
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 
 extern f32 D_80389DC0;
 extern f32 D_80389DC4;
@@ -28,11 +28,11 @@ void func_803877F0(struct func_803877F0_Struct *arg0, s32 arg1)
   {
     for (; i != 8; i++)
     {
-      x = func_8012C6B4(0xC8);
-      y = func_8012C6B4(0xC8);
-      func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) (((f64) (x - 0x64)) / 100.0), (f32) (((f64) (y - 0x32)) / 100.0), (f32) (-(((f64) (func_8012C6B4(0xC8) - 0x64)) / 100.0)), -0.0199999996f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xDC, -0xE, 0.00499999989f, 0x15, 0);
+      x = randInt(0xC8);
+      y = randInt(0xC8);
+      func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, (f32) (((f64) (x - 0x64)) / 100.0), (f32) (((f64) (y - 0x32)) / 100.0), (f32) (-(((f64) (randInt(0xC8) - 0x64)) / 100.0)), -0.0199999996f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xDC, -0xE, 0.00499999989f, 0x15, 0);
     }
     func_80129FB8(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0x78, -4, 0.0399999991f, 0, 0);
-    func_80005700(arg0);
+    gobjDestroy(arg0);
   }
 }

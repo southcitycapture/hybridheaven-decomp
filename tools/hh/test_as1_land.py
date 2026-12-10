@@ -12,10 +12,10 @@ UNIT = '''#include "common.h"
 
 #define func_80000100 func_80000100__func_80000000
 extern void func_80000100(s32, s32);
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 
 void func_80000000(s32 arg0) {
-    func_800058DC(arg0, func_80000100);
+    gobjSetMidProc(arg0, func_80000100);
 }
 #undef func_80000100
 
@@ -24,7 +24,7 @@ void func_80000000(s32 arg0) {
 #define func_80000100 func_80000100__func_80000200
 extern void func_80000100(s32, s32);
 void func_80000200(s32 arg0) {
-    func_800058DC(arg0, func_80000100);
+    gobjSetMidProc(arg0, func_80000100);
 }
 #undef func_80000100
 '''
@@ -52,20 +52,20 @@ class RealEarlierRefsTests(unittest.TestCase):
         self.assertIn('#undef func_80000100', after)
 
     def test_differing_declaration_gets_a_prototype_variant(self):
-        unit = UNIT.replace('extern void func_80000100(s32, s32);\nextern void func_800058DC',
-                            'extern s32 func_80000100();\nextern void func_800058DC', 1)
+        unit = UNIT.replace('extern void func_80000100(s32, s32);\nextern void gobjSetMidProc',
+                            'extern s32 func_80000100();\nextern void gobjSetMidProc', 1)
         variants = dict(R.real_earlier_refs(unit, 'func_80000100', SNIPPET, self.loc(unit)))
         self.assertIn('extern s32 func_80000100();', variants['real-refs'].split('func_80000100.s')[0])
         self.assertIn('extern void func_80000100(s32 arg0, s32 arg1);',
                       variants['real-refs-decl'].split('func_80000100.s')[0])
 
     def test_use_before_any_declaration_gets_the_units_declaration_first(self):
-        unit = UNIT.replace('extern void func_80000100(s32, s32);\nextern void func_800058DC',
-                            'extern void func_800058DC', 1)
+        unit = UNIT.replace('extern void func_80000100(s32, s32);\nextern void gobjSetMidProc',
+                            'extern void gobjSetMidProc', 1)
         real = dict(R.real_earlier_refs(unit, 'func_80000100', SNIPPET, self.loc(unit)))['real-refs']
         lines = real.splitlines()
         decl = lines.index('extern void func_80000100(s32, s32);')    # the later region's form
-        use = next(i for i, l in enumerate(lines) if 'func_800058DC(arg0, func_80000100)' in l)
+        use = next(i for i, l in enumerate(lines) if 'gobjSetMidProc(arg0, func_80000100)' in l)
         self.assertLess(decl, use)
 
     def test_nothing_without_an_earlier_alias_region(self):
@@ -79,7 +79,7 @@ class StandinTests(unittest.TestCase):
     def test_drops_a_commented_reference_standin(self):
         attempt = ('#include "context.h"\n\ntypedef int T;\n\n/* Stand-in for the earlier reference.\n'
                    '   Not part of the function. */\nvoid func_80000100_Ref(s32 arg0) {\n'
-                   '    func_800058DC(arg0, func_80000100);\n}\n\n' + SNIPPET)
+                   '    gobjSetMidProc(arg0, func_80000100);\n}\n\n' + SNIPPET)
         out = R.drop_standins(attempt, 'func_80000100')
         self.assertNotIn('_Ref', out)
         self.assertNotIn('Stand-in', out)

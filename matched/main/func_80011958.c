@@ -5,7 +5,7 @@ typedef struct {
 } func_80011958_Gfx;
 extern func_80011958_Gfx *D_8008D5BC;
 extern s32 mainIsHiRes(void);
-extern s32 func_8000522C(u16, s32);
+extern s32 resSegToAddr(u16, s32);
 
 
 typedef struct {
@@ -225,30 +225,30 @@ void func_80011958(func_80011958_Arg *arg0) {
         }
         if (spr.flags & 0x2000) {
             if (spr.flags & 0x20) {
-                F958_LOADMULTITILE(D_8008D5BC++, func_8000522C(spr.tex0a, spr.tex0b), 0, 0, 3, 1, 1, spr.width, spr.height);
-                F958_LOADMULTITILE(D_8008D5BC++, func_8000522C(spr.tex1a, spr.tex1b), 0x100, 1, 3, 1, 1, spr.width, spr.height);
+                F958_LOADMULTITILE(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 0, 3, 1, 1, spr.width, spr.height);
+                F958_LOADMULTITILE(D_8008D5BC++, resSegToAddr(spr.tex1a, spr.tex1b), 0x100, 1, 3, 1, 1, spr.width, spr.height);
             } else {
-                F958_LOADMULTITILE(D_8008D5BC++, func_8000522C(spr.tex0a, spr.tex0b), 0, 0, 0, 2, 2, spr.width, spr.height);
-                F958_LOADMULTITILE(D_8008D5BC++, func_8000522C(spr.tex1a, spr.tex1b), 0x100, 1, 0, 2, 2, spr.width, spr.height);
+                F958_LOADMULTITILE(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 0, 0, 2, 2, spr.width, spr.height);
+                F958_LOADMULTITILE(D_8008D5BC++, resSegToAddr(spr.tex1a, spr.tex1b), 0x100, 1, 0, 2, 2, spr.width, spr.height);
             }
         } else if (spr.flags & 0x10) {
             F958_MASKS(masks, vs, spr.width);
             F958_MASKS(maskt, vt, spr.height);
             if (spr.flags & 0x20) {
-                F958_LOADTEXBLOCK(D_8008D5BC++, func_8000522C(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 0, 0, masks, maskt);
+                F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 0, 0, masks, maskt);
             } else {
-                F958_LOADTEXBLOCK(D_8008D5BC++, func_8000522C(spr.tex0a, spr.tex0b), 0, 2, 2, 0, 0, 2, 2, spr.width, spr.height, 0, 0, masks, maskt);
+                F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 2, 2, 0, 0, 2, 2, spr.width, spr.height, 0, 0, masks, maskt);
             }
         } else if (spr.flags & 0x20) {
             if (spr.flags & 0x80) {
                 F958_MASKS(masks, vs, spr.width);
                 F958_MASKS(maskt, vt, spr.height);
-                F958_LOADTEXBLOCK(D_8008D5BC++, func_8000522C(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 1, 1, masks, maskt);
+                F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 1, 1, masks, maskt);
             } else {
-                F958_LOADTEXBLOCK(D_8008D5BC++, func_8000522C(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 2, 2, 0, 0);
+                F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 3, 1, 2, 1, 1, 1, 1, spr.width, spr.height, 2, 2, 0, 0);
             }
         } else {
-            F958_LOADTEXBLOCK(D_8008D5BC++, func_8000522C(spr.tex0a, spr.tex0b), 0, 2, 2, 0, 0, 2, 2, spr.width, spr.height, 2, 2, 0, 0);
+            F958_LOADTEXBLOCK(D_8008D5BC++, resSegToAddr(spr.tex0a, spr.tex0b), 0, 2, 2, 0, 0, 2, 2, spr.width, spr.height, 2, 2, 0, 0);
         }
         xl = x0 << 2;
         yl = y0 << 2;

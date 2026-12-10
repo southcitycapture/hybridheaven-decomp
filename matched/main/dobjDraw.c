@@ -54,7 +54,7 @@ typedef struct dobjDraw_StructObj {
     dobjDraw_StructSub *unk2C, *unk30;
 } dobjDraw_StructObj;
 extern s32 func_80005204(u16);
-extern s32 func_8000671C(void);
+extern s32 gmtxAlloc(void);
 extern dobjDraw_StructGfx D_80043750;
 extern dobjDraw_StructGfx D_80043758;
 extern s32 D_801BCD48;
@@ -76,7 +76,7 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
     dobjDraw_StructGfx *t0, *t5;
     dobjDraw_StructSub *t3;
     t5 = NULL; t1 = 0; a2 = 0; t0 = NULL;
-    arg0->unk1C = func_8000671C();
+    arg0->unk1C = gmtxAlloc();
     if (arg0->unk2C != NULL) t3 = arg0->unk2C; else t3 = arg0->unk30;
     if (arg0->unk2C != NULL) {
         if (arg0->unk2C->unk58 != 0) G2(0xDB060010, func_80005204(arg0->unk2C->unk58) + 0x80000000);

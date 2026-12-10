@@ -11,8 +11,8 @@ typedef struct func_8001B204_Ent {
 } func_8001B204_Ent;
 extern func_8001B204_Ent D_8008EF70__e[];
 #define ENT D_8008EF70__e
-extern void func_800058DC(s32, void (*)(void));
-extern void func_80005E44(s32, void *);
+extern void gobjSetMidProc(s32, void (*)(void));
+extern void dobjCreate(s32, void *);
 typedef struct func_8001B0B0_StructSub {
     s16 unk0;
     s16 unk2;
@@ -82,7 +82,7 @@ extern func_8001ADD4_BlkE00 D_800FB3C0[];
 #define BE00 D_800FB3C0
 extern s64 D_801077C0[];
 extern s32 D_80116E80(u16);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 
 void func_8001ADD4(s32 arg0, func_8001ADD4_StructObj **arg1) {
     s32 i;
@@ -102,9 +102,9 @@ void func_8001ADD4(s32 arg0, func_8001ADD4_StructObj **arg1) {
         ENT[i].s6 = 0;
         *(func_8001ADD4_StructA *)((u8 *)&ENT[i] + 8) = sp70;
         *(func_8001ADD4_StructB *)((u8 *)&ENT[i] + 0x12) = sp68;
-        func_80005E44(arg0, (void *)sp48.w[i >> 2]);
+        dobjCreate(arg0, (void *)sp48.w[i >> 2]);
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     for (i = 0; i != 0x1C; i++) {
         arg1[i]->unk22 = 0;
         arg1[i]->unk2C->s0 = 0;
@@ -123,5 +123,5 @@ void func_8001ADD4(s32 arg0, func_8001ADD4_StructObj **arg1) {
     D_801077C0[1] = 0;
     D_801077C0[2] = 0;
     D_801077C0[3] = 0;
-    func_800058DC(arg0, (void (*)(void))func_8001B0B0);
+    gobjSetMidProc(arg0, (void (*)(void))func_8001B0B0);
 }

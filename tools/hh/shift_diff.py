@@ -12,7 +12,7 @@ or address the build does not know about. Also checked: the RAM table D_80037C5C
 import argparse, collections, json, multiprocessing, os, re, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shift_build import Elf, HH, parse_script
-import shift_fixup, shift_probe
+import shift_build, shift_fixup, shift_probe
 
 OUT = "build/shift/diff"
 G = {}
@@ -63,7 +63,7 @@ def job(arg):
             res["unexplained"] += 1
             if len(sample) < 6: sample.append("%s+%X %08X->%08X" % (s["name"], a - s["addr"], w0, w))
     # RAM table rows
-    T = syms["D_80037C5C"]; main = next(x for x in sh.sec if x["type"] == 1 and x["addr"] <= T < x["addr"] + x["size"] and x["name"].startswith(".main"))
+    T = syms[shift_build.symname("D_80037C5C")]; main = next(x for x in sh.sec if x["type"] == 1 and x["addr"] <= T < x["addr"] + x["size"] and x["name"].startswith(".main"))
     for name in G["segs"]:
         if not re.fullmatch(r'file\d{3}', name): continue
         a = T + 8 * (int(name[4:]) - 1) - main["addr"] + main["off"]
@@ -86,7 +86,7 @@ def main():
     G["base"] = load(elf); os.remove(elf)
     todo = list(segs) if a.all else a.segments.split(",")
     jobs = [(s, int(p, 0)) for s in todo for p in a.pads.split(",")]
-    with multiprocessing.get_context("fork").Pool(a.j) as pool: res = pool.map(job, jobs, chunksize=1)
+    res = shift_build.pool_map(job, jobs, a.j)
     tot = collections.Counter(); bad = []
     for seg, pad, r in res:
         for k, v in r.items():

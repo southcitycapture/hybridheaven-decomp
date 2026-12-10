@@ -14,6 +14,8 @@ typedef struct func_801F5078_Arg0 {
     u8 *unk5C;
     u8 pad60[0x12];
     u16 unk72;
+    u8 pad74[0x3C];
+    void (*unkB0)();
 } func_801F5078_Arg0;
 
 typedef struct func_801F5078_V {
@@ -29,5 +31,5 @@ void func_801F5078(func_801F5078_Arg0 *arg0, s32 arg1) {
     *(s16 *) (p + 0x78) = 1;
     v = func_8012C4D0(arg0, D_80217000, 1);
     v->unk72 = arg0->unk72;
-    *(void **) ((u8 *) arg0 + 0xB0) = func_801F8A44;
+    arg0->unkB0 = func_801F8A44;
 }

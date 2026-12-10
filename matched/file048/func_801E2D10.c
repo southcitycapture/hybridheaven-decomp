@@ -44,8 +44,8 @@ extern struct func_801E58E4_P *D_8038D8D0;
 extern s32 D_8038D8CC;
 extern s32 func_8012CF8C(s32, s32, s32, s32);
 extern u8 D_801D96C8[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 D_8038D89C[];
 extern u8 D_801E9D68[];
@@ -67,27 +67,27 @@ extern f32 D_801EA524;
 s32 func_801E2D10(s32 arg0, f32 arg1) {
     f32 f2;
 
-    func_80005E44(D_8038D8CC, D_801E9D68);
-    func_80005E44(D_8038D8CC, D_801E9D68);
-    func_80005E44(D_8038D8CC, D_801E9D68);
-    func_80005E44(D_8038D8CC, D_801E9D68);
-    func_80005E44(D_8038D8CC, D_801E9D68);
-    func_80005E44(D_8038D8CC, D_8038D89C);
+    dobjCreate(D_8038D8CC, D_801E9D68);
+    dobjCreate(D_8038D8CC, D_801E9D68);
+    dobjCreate(D_8038D8CC, D_801E9D68);
+    dobjCreate(D_8038D8CC, D_801E9D68);
+    dobjCreate(D_8038D8CC, D_801E9D68);
+    dobjCreate(D_8038D8CC, D_8038D89C);
     for (arg0 = 0; arg0 < 3; arg0++) {
-        func_80005E44(D_8038D8CC, D_801E9D78);
+        dobjCreate(D_8038D8CC, D_801E9D78);
     }
-    func_80005E44(D_8038D8CC, D_8038D89C);
-    func_80005E44(D_8038D8CC, D_801E9D68);
-    func_80005E44(D_8038D8CC, D_801E9D78);
-    func_80005E44(D_8038D8CC, D_8038D89C);
+    dobjCreate(D_8038D8CC, D_8038D89C);
+    dobjCreate(D_8038D8CC, D_801E9D68);
+    dobjCreate(D_8038D8CC, D_801E9D78);
+    dobjCreate(D_8038D8CC, D_8038D89C);
     for (arg0 = 0; arg0 < 5; arg0++) {
-        func_80005E44(D_8038D8CC, D_801E9D68);
+        dobjCreate(D_8038D8CC, D_801E9D68);
     }
     for (arg0 = 0; arg0 < 4; arg0++) {
-        func_80005E44(D_8038D8CC, D_8038D89C);
+        dobjCreate(D_8038D8CC, D_8038D89C);
     }
-    func_80005E44(D_8038D8CC, D_8038D89C);
-    func_80006214(D_8038D8CC);
+    dobjCreate(D_8038D8CC, D_8038D89C);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x46A, 0);
     func_8012C89C(D_8038D8CC, 1, 0x46A, 1);
     S(1)->unk30 = (s32)D_801D9768 | 0x40000000;

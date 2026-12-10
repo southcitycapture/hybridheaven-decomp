@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_80037C5C[];
+extern s32 gFileRamRangeTable[];
 typedef struct func_80004310_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
@@ -26,7 +26,7 @@ s32 func_80004560(s32 arg0) {
     func_80004560_StructEntry *entry;
 
     if (D_8008D558 == 0) {
-        entry = (func_80004560_StructEntry *) ((s32) &D_80037C5C[arg0 * 2] - 8);
+        entry = (func_80004560_StructEntry *) ((s32) &gFileRamRangeTable[arg0 * 2] - 8);
         ((func_80004560_StructState *) &D_800892B0)->data =
             heapMalloc(entry->end - entry->start);
         func_8001752C(arg0, ((func_80004560_StructState *) &D_800892B0)->data);

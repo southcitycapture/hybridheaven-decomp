@@ -30,21 +30,21 @@ typedef struct func_801E32D4_Struct0 {
     func_801E32D4_Struct1 *unk30;
 } func_801E32D4_Struct0;
 #define O(i) (((func_801E32D4_Struct0 **)D_8038D8D0)[i]->unk30)
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 s32 func_801E32D4(s32 arg0, s32 arg1) {
     s32 i;
     f32 s;
 
     for (i = 0; i < 7; i++) {
-        func_80005E44(D_8038D8CC, D_8038D88C);
+        dobjCreate(D_8038D8CC, D_8038D88C);
     }
     for (i = 0; i != 2; i++) {
-        func_80005E44(D_8038D8CC, D_8038D89C);
+        dobjCreate(D_8038D8CC, D_8038D89C);
     }
-    func_80005E44(D_8038D8CC, D_8038D88C);
-    func_80006214(D_8038D8CC);
+    dobjCreate(D_8038D8CC, D_8038D88C);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x2D2, 0);
     func_8012C89C(D_8038D8CC, 1, 0x2D4, 0);
     func_8012C89C(D_8038D8CC, 2, 0x2D4, 1);

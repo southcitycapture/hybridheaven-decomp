@@ -12,5 +12,5 @@ void func_802419C8(func_802419C8_Arg0 *arg0, s16 arg1)
   func_8001F74C(arg0);
   arg0->unk3C = 0;
   
-  func_800058DC(arg0, (void *) func_80241A00);
+  gobjSetMidProc(arg0, (void *) func_80241A00);
 }

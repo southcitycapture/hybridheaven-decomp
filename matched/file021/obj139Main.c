@@ -19,8 +19,8 @@ struct obj139Main_X {
     struct obj139Main_Y *unk30;
 };
 extern u8 func_80242FE8[];
-struct func_8024345C_Struct;
-extern struct func_8024345C_Struct D_801BBBF0;
+struct obj139WaitFlag1A2_Struct;
+extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
 extern void func_80020744(s32);
 extern void func_802436A8();
 extern void func_8012636C(void *, s32);
@@ -31,8 +31,8 @@ void obj139Main(void *arg0, struct obj139Main_X **arg1) {
     func_80005F6C(arg0, D_80164F40);
     func_80005F6C(arg0, D_80164F40);
     func_80005F6C(arg0, D_80164F40);
-    func_80006214(arg0);
-    func_800062F8(*arg1, 0x80000C00);
+    gobjCollectDobjs(arg0);
+    dobjSetPriority(*arg1, 0x80000C00);
     func_8012636C(arg0, 0);
     (*arg1)->unk30->unk30 = D_8017AF38;
     (*arg1)->unk30->unk24 = 0x400;
@@ -52,8 +52,8 @@ void obj139Main(void *arg0, struct obj139Main_X **arg1) {
         ((u8 *)&D_801BBBF0)[0xF23] = 0x96;
         ((u8 *)&D_801BBBF0)[0xF24] = 1;
         ((u8 *)&D_801BBBF0)[0xF25] = 1;
-        func_800058DC((s32)arg0, func_802436A8);
+        gobjSetMidProc((s32)arg0, func_802436A8);
     } else {
-        func_800058DC((s32)arg0, func_80242FE8);
+        gobjSetMidProc((s32)arg0, func_80242FE8);
     }
 }

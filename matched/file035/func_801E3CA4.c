@@ -16,15 +16,15 @@ extern func_801E3CA4_Config D_801E8460;
 extern u8 D_8017AE98[];
 extern s32 D_8038D850;
 extern func_801E3CA4_Model **D_8038D854;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 
 s32 func_801E3CA4(s32 arg0, s32 arg1) {
     func_801E3CA4_Config config = D_801E8460;
 
-    func_80005E44(D_8038D850, &config);
-    func_80006214(D_8038D850);
+    dobjCreate(D_8038D850, &config);
+    gobjCollectDobjs(D_8038D850);
     func_8012C89C(D_8038D850, 0, 0x43E, 0);
     (*D_8038D854)->transform->x = 0.0f;
     (*D_8038D854)->transform->y = 0.0f;

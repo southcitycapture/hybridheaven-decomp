@@ -5,8 +5,8 @@ const u8 D_8018D6A0[0x10] =
     "\000\000\000";
 
 /* Declarations shared with file008/80130310. */
-#define func_80130F74 func_80130F74__decl
-#define func_80131074 func_80131074__decl
+#define mathVecNormalize mathVecNormalize__decl
+#define mathVecToDirFrame mathVecToDirFrame__decl
 #define mathSinCos mathSinCos__decl
 extern s32 D_801309EC(f32, f32);
 extern f32 func_8001EAD0(s16);
@@ -17,7 +17,7 @@ extern void mathRotAltEuler(u16 *arg0, u16 *arg1, u16 *arg2);
 
 
 
-void func_80130AA0(s16 arg0, s16 arg1, s16 arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
+void mathRotVecEuler(s16 arg0, s16 arg1, s16 arg2, f32 *arg3, f32 *arg4, f32 *arg5) {
     f32 sa, ca, sb, cb, sc, cc;
     s32 angle;
     f32 sasb;
@@ -45,7 +45,7 @@ void func_80130AA0(s16 arg0, s16 arg1, s16 arg2, f32 *arg3, f32 *arg4, f32 *arg5
 
 
 
-void func_80130C40(s16 arg0, f32 *arg1, f32 *arg2) {
+void mathRot2D(s16 arg0, f32 *arg1, f32 *arg2) {
     f32 sp1C;
     f32 temp_fa0;
     f32 temp_fv0;
@@ -61,7 +61,7 @@ void func_80130C40(s16 arg0, f32 *arg1, f32 *arg2) {
 
 
 
-typedef struct func_80130CBC_Struct {
+typedef struct camProjectView_Struct {
     u8 pad0[0x1C];
     f32 f1C;
     u8 pad20[0x10];
@@ -71,17 +71,17 @@ typedef struct func_80130CBC_Struct {
     f32 f3C;
     f32 f40;
     f32 f44;
-} func_80130CBC_Struct;
+} camProjectView_Struct;
 
-#undef func_80130F74
-#undef func_80131074
-#define func_80130CBC_Struct func_80130CBC_Struct__func_80130CBC
-#define func_80130F74 func_80130F74__func_80130CBC
-#define func_80131074 func_80131074__func_80130CBC
-extern s32 func_80130F74(f32 *);
-extern s32 func_80131074(f32 *, f32 *, f32 *);
+#undef mathVecNormalize
+#undef mathVecToDirFrame
+#define camProjectView_Struct camProjectView_Struct__camProjectView
+#define mathVecNormalize mathVecNormalize__camProjectView
+#define mathVecToDirFrame mathVecToDirFrame__camProjectView
+extern s32 mathVecNormalize(f32 *);
+extern s32 mathVecToDirFrame(f32 *, f32 *, f32 *);
 
-typedef struct func_80130CBC_Struct {
+typedef struct camProjectView_Struct {
     u8 pad0[0x1C];
     f32 f1C;
     u8 pad20[0x10];
@@ -91,9 +91,9 @@ typedef struct func_80130CBC_Struct {
     f32 f3C;
     f32 f40;
     f32 f44;
-} func_80130CBC_Struct;
+} camProjectView_Struct;
 
-f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5) {
+f32 camProjectView(camProjectView_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5) {
     f32 sp44[3];
     f32 sp38[3];
     f32 sp2C[3];
@@ -106,8 +106,8 @@ f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     sp38[0] = arg1 - arg0->f30;
     sp38[1] = arg2 - arg0->f34;
     sp38[2] = arg3 - arg0->f38;
-    func_80130F74(sp44);
-    func_80131074(sp38, sp2C, sp44);
+    mathVecNormalize(sp44);
+    mathVecToDirFrame(sp38, sp2C, sp44);
     sp24 = func_8001EB64((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f));
     r = (-sp2C[2] * func_8001EAD0((s16) (s32) (((arg0->f1C / 2) * 8192.0f) / 360.0f))) / sp24;
     if (r < 0.0f) {
@@ -117,16 +117,16 @@ f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     *arg5 = sp2C[1] / r;
     return r;
 }
-#undef func_80130CBC_Struct
-#undef func_80130F74
-#undef func_80131074
-#define func_80130F74 func_80130F74__decl
-#define func_80131074 func_80131074__decl
+#undef camProjectView_Struct
+#undef mathVecNormalize
+#undef mathVecToDirFrame
+#define mathVecNormalize mathVecNormalize__decl
+#define mathVecToDirFrame mathVecToDirFrame__decl
 
-#define mainIsHiRes mainIsHiRes__func_80130E34
-#define func_80130CBC func_80130CBC__func_80130E34
-#define func_80130CBC_Struct func_80130CBC_Struct__func_80130E34
-typedef struct func_80130CBC_Struct {
+#define mainIsHiRes mainIsHiRes__camProjectScreen
+#define camProjectView camProjectView__camProjectScreen
+#define camProjectView_Struct camProjectView_Struct__camProjectScreen
+typedef struct camProjectView_Struct {
     u8 pad0[0x1C];
     f32 f1C;
     u8 pad20[0x10];
@@ -136,34 +136,34 @@ typedef struct func_80130CBC_Struct {
     f32 f3C;
     f32 f40;
     f32 f44;
-} func_80130CBC_Struct;
-f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5);
+} camProjectView_Struct;
+f32 camProjectView(camProjectView_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5);
 
 
-typedef struct func_80130E34_Struct {
+typedef struct camProjectScreen_Struct {
     u8 pad0[8];
     s16 scale[2];
     u8 padC[4];
     s16 offset[2];
-} func_80130E34_Struct;
+} camProjectScreen_Struct;
 
-typedef struct func_80130E34_StructY {
+typedef struct camProjectScreen_StructY {
     u8 pad0[0xA];
     s16 scale[1];
     u8 padC[6];
     s16 offset[1];
-} func_80130E34_StructY;
+} camProjectScreen_StructY;
 extern s32 mainIsHiRes(void);
 
 #undef mainIsHiRes
-#undef func_80130CBC
-#undef func_80130CBC_Struct
-#define mainIsHiRes mainIsHiRes__func_80130E34_783573d0
-#define func_80130CBC func_80130CBC__func_80130E34_783573d0
-#define func_80130CBC_Struct func_80130CBC_Struct__func_80130E34_783573d0
-#define func_80130E34_Struct func_80130E34_Struct__func_80130E34_783573d0
-#define func_80130E34_StructY func_80130E34_StructY__func_80130E34_783573d0
-typedef struct func_80130CBC_Struct {
+#undef camProjectView
+#undef camProjectView_Struct
+#define mainIsHiRes mainIsHiRes__camProjectScreen_783573d0
+#define camProjectView camProjectView__camProjectScreen_783573d0
+#define camProjectView_Struct camProjectView_Struct__camProjectScreen_783573d0
+#define camProjectScreen_Struct camProjectScreen_Struct__camProjectScreen_783573d0
+#define camProjectScreen_StructY camProjectScreen_StructY__camProjectScreen_783573d0
+typedef struct camProjectView_Struct {
     u8 pad0[0x1C];
     f32 f1C;
     u8 pad20[0x10];
@@ -173,35 +173,35 @@ typedef struct func_80130CBC_Struct {
     f32 f3C;
     f32 f40;
     f32 f44;
-} func_80130CBC_Struct;
-f32 func_80130CBC(func_80130CBC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5);
+} camProjectView_Struct;
+f32 camProjectView(camProjectView_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5);
 
 
-typedef struct func_80130E34_Struct {
+typedef struct camProjectScreen_Struct {
     u8 pad0[8];
     s16 scale[2];
     u8 padC[4];
     s16 offset[2];
-} func_80130E34_Struct;
+} camProjectScreen_Struct;
 
-typedef struct func_80130E34_StructY {
+typedef struct camProjectScreen_StructY {
     u8 pad0[0xA];
     s16 scale[1];
     u8 padC[6];
     s16 offset[1];
-} func_80130E34_StructY;
+} camProjectScreen_StructY;
 extern s32 mainIsHiRes(void);
 
-f32 func_80130E34(func_80130E34_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5) {
+f32 camProjectScreen(camProjectScreen_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5) {
     s32 displayMode;
     f32 result;
 
-    result = func_80130CBC((func_80130CBC_Struct *)arg0, arg1, arg2, arg3, arg4, arg5);
+    result = camProjectView((camProjectView_Struct *)arg0, arg1, arg2, arg3, arg4, arg5);
     if (result < 0.0f) {
         return result;
     }
     *arg4 = (f32)(((*arg4 * (f32)arg0->scale[0] * 0.75f) + arg0->offset[0]) * 0.25);
-    *arg5 = (f32)(((-*arg5 * (f32)((func_80130E34_StructY *)arg0)->scale[0]) + ((func_80130E34_StructY *)arg0)->offset[0]) * 0.25);
+    *arg5 = (f32)(((-*arg5 * (f32)((camProjectScreen_StructY *)arg0)->scale[0]) + ((camProjectScreen_StructY *)arg0)->offset[0]) * 0.25);
     displayMode = mainIsHiRes();
     if (displayMode != 0) {
         *arg4 = (f32)((f64)*arg4 * 0.5);
@@ -210,23 +210,23 @@ f32 func_80130E34(func_80130E34_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 
     return result;
 }
 #undef mainIsHiRes
-#undef func_80130CBC
-#undef func_80130CBC_Struct
-#undef func_80130E34_Struct
-#undef func_80130E34_StructY
-#define mainIsHiRes mainIsHiRes__func_80130E34
-#define func_80130CBC func_80130CBC__func_80130E34
-#define func_80130CBC_Struct func_80130CBC_Struct__func_80130E34
+#undef camProjectView
+#undef camProjectView_Struct
+#undef camProjectScreen_Struct
+#undef camProjectScreen_StructY
+#define mainIsHiRes mainIsHiRes__camProjectScreen
+#define camProjectView camProjectView__camProjectScreen
+#define camProjectView_Struct camProjectView_Struct__camProjectScreen
 #undef mainIsHiRes
-#undef func_80130CBC
-#undef func_80130CBC_Struct
+#undef camProjectView
+#undef camProjectView_Struct
 
-#undef func_80130F74
+#undef mathVecNormalize
 
 
 #define DPRINT(args) ((void)(args))
 
-s32 func_80130F74(f32 *a) {
+s32 mathVecNormalize(f32 *a) {
     f32 d;
     d = a[0] * a[0] + a[1] * a[1] + a[2] * a[2];
     if (d != 0.0f && d != 1.0f) {
@@ -247,12 +247,12 @@ s32 func_80130F74(f32 *a) {
     return 1;
 }
 #undef DPRINT
-#define func_80130F74 func_80130F74__decl
+#define mathVecNormalize mathVecNormalize__decl
 
-#undef func_80131074
+#undef mathVecToDirFrame
 
 
-s32 func_80131074(f32 *arg0, f32 *arg1, f32 *arg2) {
+s32 mathVecToDirFrame(f32 *arg0, f32 *arg1, f32 *arg2) {
     f32 temp[3];
     f32 len;
 
@@ -276,60 +276,60 @@ s32 func_80131074(f32 *arg0, f32 *arg1, f32 *arg2) {
     arg1[2] = temp[2];
     return 1;
 }
-#define func_80131074 func_80131074__decl
+#define mathVecToDirFrame mathVecToDirFrame__decl
 
 #undef mathSinCos
-#define mathSinCos mathSinCos__func_801311F8
-#define func_801315A8 func_801315A8__func_801311F8
-#define func_8013173C func_8013173C__func_801311F8
-#define func_801318D8 func_801318D8__func_801311F8
-#define func_80131B24 func_80131B24__func_801311F8
+#define mathSinCos mathSinCos__mathEulerOnNormal
+#define mathEulerOnNormalUp mathEulerOnNormalUp__mathEulerOnNormal
+#define mathEulerOnNormalDown mathEulerOnNormalDown__mathEulerOnNormal
+#define mathEulerOnNormalSlope mathEulerOnNormalSlope__mathEulerOnNormal
+#define mathEulerPickNearest mathEulerPickNearest__mathEulerOnNormal
 f32 mathSinCos(s32, f32 *);
-extern void func_801315A8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_8013173C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_801318D8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
-extern void func_80131B24(void *, void *, void *, u16, s32, s32);
+extern void mathEulerOnNormalUp(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern void mathEulerOnNormalDown(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern void mathEulerOnNormalSlope(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
+extern void mathEulerPickNearest(void *, void *, void *, u16, s32, s32);
 
-typedef struct { u16 a, b, c; } func_801311F8_StructA;
+typedef struct { u16 a, b, c; } mathEulerOnNormal_StructA;
 
 #undef mathSinCos
-#undef func_801315A8
-#undef func_8013173C
-#undef func_801318D8
-#undef func_80131B24
-#define mathSinCos mathSinCos__func_801311F8_b522ece5
-#define func_801311F8_StructA func_801311F8_StructA__func_801311F8_b522ece5
-#define func_801315A8 func_801315A8__func_801311F8_b522ece5
-#define func_8013173C func_8013173C__func_801311F8_b522ece5
-#define func_801318D8 func_801318D8__func_801311F8_b522ece5
-#define func_80131B24 func_80131B24__func_801311F8_b522ece5
+#undef mathEulerOnNormalUp
+#undef mathEulerOnNormalDown
+#undef mathEulerOnNormalSlope
+#undef mathEulerPickNearest
+#define mathSinCos mathSinCos__mathEulerOnNormal_b522ece5
+#define mathEulerOnNormal_StructA mathEulerOnNormal_StructA__mathEulerOnNormal_b522ece5
+#define mathEulerOnNormalUp mathEulerOnNormalUp__mathEulerOnNormal_b522ece5
+#define mathEulerOnNormalDown mathEulerOnNormalDown__mathEulerOnNormal_b522ece5
+#define mathEulerOnNormalSlope mathEulerOnNormalSlope__mathEulerOnNormal_b522ece5
+#define mathEulerPickNearest mathEulerPickNearest__mathEulerOnNormal_b522ece5
 f32 mathSinCos(s32, f32 *);
-extern void func_801315A8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_8013173C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_801318D8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
-extern void func_80131B24(void *, void *, void *, u16, s32, s32);
-typedef struct { u16 a, b, c; } func_801311F8_StructA;
+extern void mathEulerOnNormalUp(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern void mathEulerOnNormalDown(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern void mathEulerOnNormalSlope(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
+extern void mathEulerPickNearest(void *, void *, void *, u16, s32, s32);
+typedef struct { u16 a, b, c; } mathEulerOnNormal_StructA;
 
 #undef mathSinCos
-#undef func_801311F8_StructA
-#undef func_801315A8
-#undef func_8013173C
-#undef func_801318D8
-#undef func_80131B24
-#define mathSinCos mathSinCos__func_801311F8_e94833be
-#define func_801311F8_StructA func_801311F8_StructA__func_801311F8_e94833be
-#define func_801315A8 func_801315A8__func_801311F8_e94833be
-#define func_8013173C func_8013173C__func_801311F8_e94833be
-#define func_801318D8 func_801318D8__func_801311F8_e94833be
-#define func_80131B24 func_80131B24__func_801311F8_e94833be
+#undef mathEulerOnNormal_StructA
+#undef mathEulerOnNormalUp
+#undef mathEulerOnNormalDown
+#undef mathEulerOnNormalSlope
+#undef mathEulerPickNearest
+#define mathSinCos mathSinCos__mathEulerOnNormal_e94833be
+#define mathEulerOnNormal_StructA mathEulerOnNormal_StructA__mathEulerOnNormal_e94833be
+#define mathEulerOnNormalUp mathEulerOnNormalUp__mathEulerOnNormal_e94833be
+#define mathEulerOnNormalDown mathEulerOnNormalDown__mathEulerOnNormal_e94833be
+#define mathEulerOnNormalSlope mathEulerOnNormalSlope__mathEulerOnNormal_e94833be
+#define mathEulerPickNearest mathEulerPickNearest__mathEulerOnNormal_e94833be
 f32 mathSinCos(s32, f32 *);
-extern void func_801315A8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_8013173C(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_801318D8(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
-extern void func_80131B24(void *, void *, void *, u16, s32, s32);
-typedef struct { u16 a, b, c, w; } func_801311F8_StructA;
+extern void mathEulerOnNormalUp(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern void mathEulerOnNormalDown(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+extern void mathEulerOnNormalSlope(void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, void *, f32, f32);
+extern void mathEulerPickNearest(void *, void *, void *, u16, s32, s32);
+typedef struct { u16 a, b, c, w; } mathEulerOnNormal_StructA;
 
-void func_801311F8(func_801311F8_StructA *arg0, Vec3f *arg1, u16 arg2, u16 arg3, u16 arg4) {
+void mathEulerOnNormal(mathEulerOnNormal_StructA *arg0, Vec3f *arg1, u16 arg2, u16 arg3, u16 arg4) {
     f32 fs2;
     f32 spC0, spBC, spB8;
     f32 fs1;
@@ -337,7 +337,7 @@ void func_801311F8(func_801311F8_StructA *arg0, Vec3f *arg1, u16 arg2, u16 arg3,
     f32 fs0, fv1, ft5;
     f32 sp94;
     f32 t0, horizSq, lenSq, lenUp, lenDown, len;
-    func_801311F8_StructA old;
+    mathEulerOnNormal_StructA old;
 
     horizSq = (arg1->y * arg1->y) + (arg1->x * arg1->x);
     fs2 = func_8002FC20(horizSq);
@@ -363,16 +363,16 @@ void func_801311F8(func_801311F8_StructA *arg0, Vec3f *arg1, u16 arg2, u16 arg3,
             spA4 = spB0 * spAC;
             fs0 = spB0 * spA8;
             lenUp = func_8002FC20((fs1 * fs1) + (fs0 * fs0));
-            func_801315A8(arg0, spA4, lenUp, fs1, fs0, spBC, spB8, fs1, spB0, spAC, spA8);
-            func_80131B24(arg0, &arg0->b, &arg0->c, old.a, old.b, old.c);
+            mathEulerOnNormalUp(arg0, spA4, lenUp, fs1, fs0, spBC, spB8, fs1, spB0, spAC, spA8);
+            mathEulerPickNearest(arg0, &arg0->b, &arg0->c, old.a, old.b, old.c);
             return;
         }
         spA4 = -spB0 * spAC;
         fs2 = -fs1;
         fs0 = spB0 * spA8;
         lenDown = func_8002FC20((fs2 * fs2) + (fs0 * fs0));
-        func_8013173C(arg0, spA4, lenDown, fs2, fs0, spBC, spB8, fs1, spB0, spAC, spA8);
-        func_80131B24(arg0, &arg0->b, &arg0->c, old.a, old.b, old.c);
+        mathEulerOnNormalDown(arg0, spA4, lenDown, fs2, fs0, spBC, spB8, fs1, spB0, spAC, spA8);
+        mathEulerPickNearest(arg0, &arg0->b, &arg0->c, old.a, old.b, old.c);
         return;
     }
     fv1 = spB0 * spAC;
@@ -383,56 +383,56 @@ void func_801311F8(func_801311F8_StructA *arg0, Vec3f *arg1, u16 arg2, u16 arg3,
     sp94 = (arg1->y * fv1) + ((((-spB0 * spA8 * arg1->x) + (ft5 * arg1->y)) / fs2) * spC0);
     lenSq = (sp94 * sp94) + (fs0 * fs0);
     len = func_8002FC20(lenSq);
-    func_801318D8(arg0, spA4, len, sp94, fs0, spBC, spB8, fs1, spB0, spAC, spA8, arg1, fs2, spC0);
-    func_80131B24(arg0, &arg0->b, &arg0->c, old.a, old.b, old.c);
+    mathEulerOnNormalSlope(arg0, spA4, len, sp94, fs0, spBC, spB8, fs1, spB0, spAC, spA8, arg1, fs2, spC0);
+    mathEulerPickNearest(arg0, &arg0->b, &arg0->c, old.a, old.b, old.c);
 }
 #undef mathSinCos
-#undef func_801311F8_StructA
-#undef func_801315A8
-#undef func_8013173C
-#undef func_801318D8
-#undef func_80131B24
-#define mathSinCos mathSinCos__func_801311F8_b522ece5
-#define func_801311F8_StructA func_801311F8_StructA__func_801311F8_b522ece5
-#define func_801315A8 func_801315A8__func_801311F8_b522ece5
-#define func_8013173C func_8013173C__func_801311F8_b522ece5
-#define func_801318D8 func_801318D8__func_801311F8_b522ece5
-#define func_80131B24 func_80131B24__func_801311F8_b522ece5
+#undef mathEulerOnNormal_StructA
+#undef mathEulerOnNormalUp
+#undef mathEulerOnNormalDown
+#undef mathEulerOnNormalSlope
+#undef mathEulerPickNearest
+#define mathSinCos mathSinCos__mathEulerOnNormal_b522ece5
+#define mathEulerOnNormal_StructA mathEulerOnNormal_StructA__mathEulerOnNormal_b522ece5
+#define mathEulerOnNormalUp mathEulerOnNormalUp__mathEulerOnNormal_b522ece5
+#define mathEulerOnNormalDown mathEulerOnNormalDown__mathEulerOnNormal_b522ece5
+#define mathEulerOnNormalSlope mathEulerOnNormalSlope__mathEulerOnNormal_b522ece5
+#define mathEulerPickNearest mathEulerPickNearest__mathEulerOnNormal_b522ece5
 #undef mathSinCos
-#undef func_801311F8_StructA
-#undef func_801315A8
-#undef func_8013173C
-#undef func_801318D8
-#undef func_80131B24
-#define mathSinCos mathSinCos__func_801311F8
-#define func_801315A8 func_801315A8__func_801311F8
-#define func_8013173C func_8013173C__func_801311F8
-#define func_801318D8 func_801318D8__func_801311F8
-#define func_80131B24 func_80131B24__func_801311F8
+#undef mathEulerOnNormal_StructA
+#undef mathEulerOnNormalUp
+#undef mathEulerOnNormalDown
+#undef mathEulerOnNormalSlope
+#undef mathEulerPickNearest
+#define mathSinCos mathSinCos__mathEulerOnNormal
+#define mathEulerOnNormalUp mathEulerOnNormalUp__mathEulerOnNormal
+#define mathEulerOnNormalDown mathEulerOnNormalDown__mathEulerOnNormal
+#define mathEulerOnNormalSlope mathEulerOnNormalSlope__mathEulerOnNormal
+#define mathEulerPickNearest mathEulerPickNearest__mathEulerOnNormal
 #undef mathSinCos
-#undef func_801315A8
-#undef func_8013173C
-#undef func_801318D8
-#undef func_80131B24
+#undef mathEulerOnNormalUp
+#undef mathEulerOnNormalDown
+#undef mathEulerOnNormalSlope
+#undef mathEulerPickNearest
 #define mathSinCos mathSinCos__decl
 
 
-typedef struct func_801315A8_Struct {
+typedef struct mathEulerOnNormalUp_Struct {
     u16 f0;
     u16 f2;
     u16 f4;
-} func_801315A8_Struct;
+} mathEulerOnNormalUp_Struct;
 
-#define func_801315A8_Struct func_801315A8_Struct__func_801315A8
+#define mathEulerOnNormalUp_Struct mathEulerOnNormalUp_Struct__mathEulerOnNormalUp
 
 
-typedef struct func_801315A8_Struct {
+typedef struct mathEulerOnNormalUp_Struct {
     u16 f0;
     u16 f2;
     u16 f4;
-} func_801315A8_Struct;
+} mathEulerOnNormalUp_Struct;
 
-void func_801315A8(func_801315A8_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10) {
+void mathEulerOnNormalUp(mathEulerOnNormalUp_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10) {
     f32 v;
 
     arg0->f2 = D_801309EC(arg1, arg2);
@@ -454,24 +454,24 @@ void func_801315A8(func_801315A8_Struct *arg0, f32 arg1, f32 arg2, f32 arg3, f32
         arg0->f4 = D_801309EC(arg3 / arg2, arg4 / arg2);
     }
 }
-#undef func_801315A8_Struct
+#undef mathEulerOnNormalUp_Struct
 
 
 
-typedef struct func_8013173C_Struct { u16 unk0; u16 unk2; u16 unk4; } func_8013173C_Struct;
+typedef struct mathEulerOnNormalDown_Struct { u16 unk0; u16 unk2; u16 unk4; } mathEulerOnNormalDown_Struct;
 #define F2 D_801309EC
 
-#define arg0 ((func_8013173C_Struct *)arg0_)
+#define arg0 ((mathEulerOnNormalDown_Struct *)arg0_)
 #undef F2
 #undef arg0
-#define func_8013173C_Struct func_8013173C_Struct__func_8013173C_c0e8cf92
+#define mathEulerOnNormalDown_Struct mathEulerOnNormalDown_Struct__mathEulerOnNormalDown_c0e8cf92
 
 
-typedef struct func_8013173C_Struct { u16 unk0; u16 unk2; u16 unk4; } func_8013173C_Struct;
+typedef struct mathEulerOnNormalDown_Struct { u16 unk0; u16 unk2; u16 unk4; } mathEulerOnNormalDown_Struct;
 #define F2 D_801309EC
 
-#define arg0 ((func_8013173C_Struct *)arg0_)
-void func_8013173C(void *arg0_, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10) {
+#define arg0 ((mathEulerOnNormalDown_Struct *)arg0_)
+void mathEulerOnNormalDown(void *arg0_, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10) {
     f32 var_fv0;
     f32 x, y;
 
@@ -500,41 +500,41 @@ void func_8013173C(void *arg0_, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5
 }
 #undef F2
 #undef arg0
-#undef func_8013173C_Struct
+#undef mathEulerOnNormalDown_Struct
 #define F2 D_801309EC
-#define arg0 ((func_8013173C_Struct *)arg0_)
+#define arg0 ((mathEulerOnNormalDown_Struct *)arg0_)
 #undef F2
 #undef arg0
 
 
 
-typedef struct func_801318D8_Struct { u16 f0; u16 f2; u16 f4; } func_801318D8_Struct;
+typedef struct mathEulerOnNormalSlope_Struct { u16 f0; u16 f2; u16 f4; } mathEulerOnNormalSlope_Struct;
 
-#define S ((func_801318D8_Struct *)arg0)
+#define S ((mathEulerOnNormalSlope_Struct *)arg0)
 #define V ((Vec3f *)arg11)
 
 #undef S
 #undef V
-#define func_801318D8_Struct func_801318D8_Struct__func_801318D8_2c4d5ded
+#define mathEulerOnNormalSlope_Struct mathEulerOnNormalSlope_Struct__mathEulerOnNormalSlope_2c4d5ded
 
 
-typedef struct func_801318D8_Struct { u16 f0; u16 f2; u16 f4; } func_801318D8_Struct;
+typedef struct mathEulerOnNormalSlope_Struct { u16 f0; u16 f2; u16 f4; } mathEulerOnNormalSlope_Struct;
 
-#define S ((func_801318D8_Struct *)arg0)
+#define S ((mathEulerOnNormalSlope_Struct *)arg0)
 #define V ((Vec3f *)arg11)
 
 #undef S
 #undef V
-#undef func_801318D8_Struct
-#define func_801318D8_Struct func_801318D8_Struct__func_801318D8_ff2139ff
+#undef mathEulerOnNormalSlope_Struct
+#define mathEulerOnNormalSlope_Struct mathEulerOnNormalSlope_Struct__mathEulerOnNormalSlope_ff2139ff
 
 
-typedef struct func_801318D8_Struct { u16 f0; u16 f2; u16 f4; } func_801318D8_Struct;
+typedef struct mathEulerOnNormalSlope_Struct { u16 f0; u16 f2; u16 f4; } mathEulerOnNormalSlope_Struct;
 
-#define S ((func_801318D8_Struct *)arg0)
+#define S ((mathEulerOnNormalSlope_Struct *)arg0)
 #define V ((Vec3f *)arg11)
 
-void func_801318D8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, void *arg11, f32 arg12, f32 arg13) {
+void mathEulerOnNormalSlope(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7, f32 arg8, f32 arg9, f32 arg10, void *arg11, f32 arg12, f32 arg13) {
     f32 sp3C;
     f32 sp38;
     f32 fa1;
@@ -568,14 +568,14 @@ void func_801318D8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
 }
 #undef S
 #undef V
-#undef func_801318D8_Struct
-#define S ((func_801318D8_Struct *)arg0)
+#undef mathEulerOnNormalSlope_Struct
+#define S ((mathEulerOnNormalSlope_Struct *)arg0)
 #define V ((Vec3f *)arg11)
-#define func_801318D8_Struct func_801318D8_Struct__func_801318D8_2c4d5ded
+#define mathEulerOnNormalSlope_Struct mathEulerOnNormalSlope_Struct__mathEulerOnNormalSlope_2c4d5ded
 #undef S
 #undef V
-#undef func_801318D8_Struct
-#define S ((func_801318D8_Struct *)arg0)
+#undef mathEulerOnNormalSlope_Struct
+#define S ((mathEulerOnNormalSlope_Struct *)arg0)
 #define V ((Vec3f *)arg11)
 #undef S
 #undef V
@@ -585,19 +585,19 @@ void func_801318D8(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
 #define ADIFF(a, b) ((((a) - (b)) & 0x200) ? ((b) - (a)) : ((a) - (b)))
 
 #undef ADIFF
-#define func_8013173C_Struct func_8013173C_Struct__func_80131B24
+#define mathEulerOnNormalDown_Struct mathEulerOnNormalDown_Struct__mathEulerPickNearest
 #define ADIFF(a, b) ((((a) - (b)) & 0x200) ? ((b) - (a)) : ((a) - (b)))
-#define arg0 ((func_8013173C_Struct *)arg0_)
+#define arg0 ((mathEulerOnNormalDown_Struct *)arg0_)
 #define arg0_
-#define arg0 ((func_8013173C_Struct *)arg0_)
+#define arg0 ((mathEulerOnNormalDown_Struct *)arg0_)
 
 #undef arg0
 #undef arg0_
-#undef func_8013173C_Struct
+#undef mathEulerOnNormalDown_Struct
 
 #define ADIFF(a, b) ((((a) - (b)) & 0x200) ? ((b) - (a)) : ((a) - (b)))
 
-void func_80131B24(u16 *arg0, u16 *arg1, u16 *arg2, u16 arg3, u16 arg4, u16 arg5) {
+void mathEulerPickNearest(u16 *arg0, u16 *arg1, u16 *arg2, u16 arg3, u16 arg4, u16 arg5) {
     u16 sum;
     u16 sum2;
     u16 d;
@@ -623,7 +623,7 @@ void func_80131B24(u16 *arg0, u16 *arg1, u16 *arg2, u16 arg3, u16 arg4, u16 arg5
     }
 }
 #undef ADIFF
-#undef func_8013173C_Struct
+#undef mathEulerOnNormalDown_Struct
 #define ADIFF(a, b) ((((a) - (b)) & 0x200) ? ((b) - (a)) : ((a) - (b)))
 
 
@@ -635,9 +635,9 @@ void mathRotAltEuler(u16 *arg0, u16 *arg1, u16 *arg2) {
     *arg0 = (*arg0 + 0x200) & 0x3FF;
     *arg2 = (*arg2 + 0x200) & 0x3FF;
 }
-/* hh-owned-pool func_80131074 8018D6B0 8018D6B8 */
-/* hh-owned-pool func_801311F8 8018D6B8 8018D6C0 */
-/* hh-owned-pool func_801315A8 8018D6C0 8018D6C8 */
-/* hh-owned-pool func_8013173C 8018D6C8 8018D6D0 */
-/* hh-owned-pool func_801318D8 8018D6D0 8018D6D8 */
+/* hh-owned-pool mathVecToDirFrame 8018D6B0 8018D6B8 */
+/* hh-owned-pool mathEulerOnNormal 8018D6B8 8018D6C0 */
+/* hh-owned-pool mathEulerOnNormalUp 8018D6C0 8018D6C8 */
+/* hh-owned-pool mathEulerOnNormalDown 8018D6C8 8018D6D0 */
+/* hh-owned-pool mathEulerOnNormalSlope 8018D6D0 8018D6D8 */
 /* hh-layout-unit file008/80130AA0 */

@@ -31,5 +31,5 @@ void cpuBeastIceAttackThinkInit(struct cpuBeastIceAttackThinkInit_Struct *arg0, 
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     cpuBeastIceChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC((s32)arg0, (void *)cpuBeastIceAttackThink);
+    gobjSetMidProc((s32)arg0, (void *)cpuBeastIceAttackThink);
 }

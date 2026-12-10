@@ -25,7 +25,7 @@ typedef struct func_8001800C_Struct {
 } func_8001800C_Struct;
 extern func_8001800C_Struct D_8008EC18[];
 extern u8 *D_8008EE8C;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 void func_800189C8(void);
 s32 func_80018BD8(void);
 extern void *func_8001B154(s32);
@@ -74,7 +74,7 @@ void func_80019460(s32 arg0, s32 arg1) {
             }
         }
         *(func_80019460_Struct8 *)D_8008EE8C = sp2C;
-        func_800058DC(arg0, func_80019758);
+        gobjSetMidProc(arg0, func_80019758);
         return;
     }
     if (*(u16 *)((u8 *)D_80044124[D_8008EBC0] + 4) & 0xF000) {

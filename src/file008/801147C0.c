@@ -12,8 +12,8 @@ const u8 D_80188130[0x15C] =
     "\244\263\244\363\244\312\244\310\244\263\244\336\244\307\315\350\244\306\244\267\244\336\244\303\244\306\244\244\244\353\244\303\241\252\241\252\241\252\n";
 
 /* Declarations shared with file008/80113140. */
-#define D_801BBCCC D_801BBCCC__func_80114758
-#define func_8022560C func_8022560C__func_80114758
+#define D_801BBCCC D_801BBCCC__camBattleActionSwitchStub
+#define func_8022560C func_8022560C__camBattleActionSwitchStub
 typedef struct cam_battle_init1_StructO { u8 pad0[0x24]; struct cam_battle_init1_StructO *unk24; u8 pad28[4]; f32 *unk2C; } cam_battle_init1_StructO;
 typedef struct cam_battle_init1_Struct {
     u8 pad0[0x54]; cam_battle_init1_StructO *unk54;
@@ -23,10 +23,10 @@ typedef struct cam_battle_init1_Struct {
     u8 pad2A4[0x448-0x2A4]; cam_battle_init1_StructO **unk448;
     u8 pad44C[0x1031-0x44C]; u8 unk1031;
 } cam_battle_init1_Struct;
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_8011A1B8(u8);
-extern void func_8011A7FC();
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 camera_set_position(u8);
+extern void camChangeFinishInstant();
 extern cam_battle_init1_Struct D_801BBBF0;
 
 #undef D_801BBCCC
@@ -39,25 +39,25 @@ extern u8 D_80163A70[];
 extern u8 D_80163A80[];
 extern s16 D_80163A18;
 extern void joyResetRepeat();
-extern void func_80002364();
+extern void joySetRepeat();
 extern void func_8012C89C();
 extern void cam_free2_main();
-extern void func_801152B8(void);
-extern s32 func_80006214(void *);
-extern void func_8011A724(s32);
-extern void func_8011AA0C(s32, void (*)(s32, s32), void (*)());
-void func_80114980(s32 arg0, s32 arg1);
+extern void camFree2AnglesFromView(void);
+extern s32 gobjCollectDobjs(void *);
+extern void camSetSlotInstant(s32);
+extern void camMoveSmoothOrFinish(s32, void (*)(s32, s32), void (*)());
+void camFree2SmoothSwitch(s32 arg0, s32 arg1);
 void cam_free2_init1(cam_battle_init1_StructO *arg0, cam_free2_init1_S1 *arg1) {
     cam_free2_init1_S4 *t;
-    func_80005E44(arg0, D_80163A70);
-    func_80005E44(arg0, D_80163A80);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_80163A70);
+    dobjCreate(arg0, D_80163A80);
+    gobjCollectDobjs(arg0);
     D_801BBBF0.unkE8 = (D_801BBBF0.unkE4 = D_801BBBF0.unk54 = arg0)->unk24;
     arg1->unk4->unk22 = 0;
-    func_8011A724(0);
+    camSetSlotInstant(0);
     D_80163A18 = 0;
     joyResetRepeat(3);
-    func_80002364(0xC000, 0xA, 0, 3);
+    joySetRepeat(0xC000, 0xA, 0, 3);
     func_8012C89C(arg0, 1, 0xCA, 1);
     arg1->unk4->unk30->unk20 = (0.005f);
     t = arg1->unk4->unk30;
@@ -69,28 +69,28 @@ void cam_free2_init1(cam_battle_init1_StructO *arg0, cam_free2_init1_S1 *arg1) {
     D_801BBBF0.unkE8->unk2C[9] = D_801BBBF0.unk29C;
     D_801BBBF0.unkE8->unk2C[10] = D_801BBBF0.unk2A0;
     if (((u8 *)&D_801BBBF0)[0x2B5] == 1) {
-        func_801152B8();
-        func_8011A7FC();
-        func_800058DC(arg0, cam_free2_main);
+        camFree2AnglesFromView();
+        camChangeFinishInstant();
+        gobjSetMidProc(arg0, cam_free2_main);
         return;
     }
     if (((u8 *)&D_801BBBF0)[0x2B5] == 2) {
-        func_8011AA0C((s32)arg0, func_80114980, cam_free2_main);
+        camMoveSmoothOrFinish((s32)arg0, camFree2SmoothSwitch, cam_free2_main);
         return;
     }
-    func_800058DC(arg0, cam_free2_main);
+    gobjSetMidProc(arg0, cam_free2_main);
 }
 
 
-extern s32 func_8011A3D4(void);
-extern void func_801152B8(void);
-extern void func_8011AA88(s32 arg0, void (*arg1)(void));
+extern s32 camMoveSmooth(void);
+extern void camFree2AnglesFromView(void);
+extern void camMoveSmoothEnd(s32 arg0, void (*arg1)(void));
 extern void cam_free2_main();
 
-void func_80114980(s32 arg0, s32 arg1) {
-    if (func_8011A3D4() == 0) {
-        func_801152B8();
-        func_8011AA88(arg0, cam_free2_main);
+void camFree2SmoothSwitch(s32 arg0, s32 arg1) {
+    if (camMoveSmooth() == 0) {
+        camFree2AnglesFromView();
+        camMoveSmoothEnd(arg0, cam_free2_main);
     }
 }
 
@@ -273,8 +273,8 @@ const u8 D_80188308[0x184] =
 #define cam_free2_init1_S1 cam_free2_init1_S1__cam_free2_main
 #define cam_free2_init1_S4 cam_free2_init1_S4__cam_free2_main
 #define cam_free2_init1_S5 cam_free2_init1_S5__cam_free2_main
-#define func_80119F9C func_80119F9C__cam_free2_main
-#define func_8011A0F0 func_8011A0F0__cam_free2_main
+#define camGetViewAngles camGetViewAngles__cam_free2_main
+#define camGetRoll camGetRoll__cam_free2_main
 extern s16 D_80163A10;
 extern s16 D_80163A14;
 typedef struct cam_battle_init1_StructO { u8 pad0[0x24]; struct cam_battle_init1_StructO *unk24; u8 pad28[4]; f32 *unk2C; } cam_battle_init1_StructO;
@@ -291,8 +291,8 @@ extern s32 func_8001EF38(f32, f32);
 typedef struct { u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[8]; f32 unk18; f32 unk1C; f32 unk20; } cam_free2_init1_S4;
 typedef struct { u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; cam_free2_init1_S4 *unk30; } cam_free2_init1_S5;
 typedef struct { u8 pad0[4]; cam_free2_init1_S5 *unk4; } cam_free2_init1_S1;
-extern void func_80119F9C(s16 *, s16 *);
-extern void func_8011A0F0(s16 *);
+extern void camGetViewAngles(s16 *, s16 *);
+extern void camGetRoll(s16 *);
 
 
 typedef struct cam_free2_main_StructP {
@@ -470,8 +470,8 @@ extern const u8 D_80188308[];
 #undef cam_free2_init1_S1
 #undef cam_free2_init1_S4
 #undef cam_free2_init1_S5
-#undef func_80119F9C
-#undef func_8011A0F0
+#undef camGetViewAngles
+#undef camGetRoll
 #define D_8011A148 D_8011A148__cam_free2_main_370f798a
 #define D_80163800 D_80163800__cam_free2_main_370f798a
 #define D_80163804 D_80163804__cam_free2_main_370f798a
@@ -543,8 +543,8 @@ extern const u8 D_80188308[];
 #define cam_free2_main_StructE cam_free2_main_StructE__cam_free2_main_370f798a
 #define cam_free2_main_StructG cam_free2_main_StructG__cam_free2_main_370f798a
 #define cam_free2_main_StructP cam_free2_main_StructP__cam_free2_main_370f798a
-#define func_80119F9C func_80119F9C__cam_free2_main_370f798a
-#define func_8011A0F0 func_8011A0F0__cam_free2_main_370f798a
+#define camGetViewAngles camGetViewAngles__cam_free2_main_370f798a
+#define camGetRoll camGetRoll__cam_free2_main_370f798a
 extern s16 D_80163A10;
 extern s16 D_80163A14;
 typedef struct cam_battle_init1_StructO { u8 pad0[0x24]; struct cam_battle_init1_StructO *unk24; u8 pad28[4]; f32 *unk2C; } cam_battle_init1_StructO;
@@ -561,8 +561,8 @@ extern s32 func_8001EF38(f32, f32);
 typedef struct { u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[8]; f32 unk18; f32 unk1C; f32 unk20; } cam_free2_init1_S4;
 typedef struct { u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; cam_free2_init1_S4 *unk30; } cam_free2_init1_S5;
 typedef struct { u8 pad0[4]; cam_free2_init1_S5 *unk4; } cam_free2_init1_S1;
-extern void func_80119F9C(s16 *, s16 *);
-extern void func_8011A0F0(s16 *);
+extern void camGetViewAngles(s16 *, s16 *);
+extern void camGetRoll(s16 *);
 
 
 typedef struct cam_free2_main_StructP {
@@ -684,18 +684,18 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
     X.unkE8->unk2C->unk28 = X.unk2A0;
     if (X.unk2AD != 0) {
         if (X.unk2B5 == 1) {
-            func_8011A1B8(1);
-            func_801152B8();
-            func_8011A7FC();
+            camera_set_position(1);
+            camFree2AnglesFromView();
+            camChangeFinishInstant();
         } else if (X.unk2B5 == 2) {
-            func_8011AA0C(arg0, func_80114980, cam_free2_main);
+            camMoveSmoothOrFinish(arg0, camFree2SmoothSwitch, cam_free2_main);
             return;
         } else {
             X.unk2AD = 0;
             X.unk2B5 = 0;
         }
     }
-    func_8011A0F0(&D_80163A18);
+    camGetRoll(&D_80163A18);
     func_8001DFFC(0, 0x14, 0x14, D_8018828C);
     func_8001DFFC(1, 0x14, 0x1E, D_801882AC);
     func_8001DFFC(2, 0x14, 0x1E, D_801882B0);
@@ -846,7 +846,7 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
     arg1->unk4->unk30->unkC = X.unkE8->unk2C->unk44;
     p = X.unkE8->unk2C;
     X.unk232 = func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30);
-    func_80119F9C(&D_80163A10, &D_80163A14);
+    camGetViewAngles(&D_80163A10, &D_80163A14);
     p = X.unkE8->unk2C;
     D_8011A148(D_80163A10, D_80163A14, D_80163A18, &p->unk48, &p->unk4C, &p->unk50);
     if (X.unk80 & 0x20) {
@@ -927,8 +927,8 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
 #undef cam_free2_main_StructE
 #undef cam_free2_main_StructG
 #undef cam_free2_main_StructP
-#undef func_80119F9C
-#undef func_8011A0F0
+#undef camGetViewAngles
+#undef camGetRoll
 #define D_8011A148 D_8011A148__cam_free2_main
 #define D_80163800 D_80163800__cam_free2_main
 #define D_80163804 D_80163804__cam_free2_main
@@ -997,8 +997,8 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
 #define cam_free2_init1_S1 cam_free2_init1_S1__cam_free2_main
 #define cam_free2_init1_S4 cam_free2_init1_S4__cam_free2_main
 #define cam_free2_init1_S5 cam_free2_init1_S5__cam_free2_main
-#define func_80119F9C func_80119F9C__cam_free2_main
-#define func_8011A0F0 func_8011A0F0__cam_free2_main
+#define camGetViewAngles camGetViewAngles__cam_free2_main
+#define camGetRoll camGetRoll__cam_free2_main
 #undef X
 #undef D_8011A148
 #undef D_80163800
@@ -1067,8 +1067,8 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
 #undef cam_free2_init1_S1
 #undef cam_free2_init1_S4
 #undef cam_free2_init1_S5
-#undef func_80119F9C
-#undef func_8011A0F0
+#undef camGetViewAngles
+#undef camGetRoll
 
 
 typedef struct {
@@ -1079,26 +1079,26 @@ typedef struct {
     f32 unk3C;
     f32 unk40;
     f32 unk44;
-} func_801152B8_Struct1;
+} camFree2AnglesFromView_Struct1;
 
 typedef struct {
     u8 pad0[0x2C];
-    func_801152B8_Struct1 *unk2C;
-} func_801152B8_Struct0;
+    camFree2AnglesFromView_Struct1 *unk2C;
+} camFree2AnglesFromView_Struct0;
 
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32, f32);
 extern s16 D_80163A10;
 extern s16 D_80163A14;
 extern f32 D_80163A1C;
-extern func_801152B8_Struct0 *D_801BBCD8;
+extern camFree2AnglesFromView_Struct0 *D_801BBCD8;
 
-void func_801152B8(void) {
+void camFree2AnglesFromView(void) {
     f32 a;
     f32 b;
     f32 c;
     f32 r;
-    func_801152B8_Struct1 *p;
+    camFree2AnglesFromView_Struct1 *p;
 
     p = D_801BBCD8->unk2C;
     a = p->unk3C - p->unk30;
@@ -1115,37 +1115,37 @@ void func_801152B8(void) {
 }
 
 extern u8 D_80163B1C[];
-extern s32 func_80006214(void *);
-void func_801154A4(s32 arg0, s32 arg1);
-void func_8011547C(s32 arg0, s32 arg1);
-extern void func_8011A724(s32);
-extern void func_8011AA0C(s32, void (*)(s32, s32), void (*)());
+extern s32 gobjCollectDobjs(void *);
+void cam_fix_pan_main(s32 arg0, s32 arg1);
+void camFixPanSmoothSwitch(s32 arg0, s32 arg1);
+extern void camSetSlotInstant(s32);
+extern void camMoveSmoothOrFinish(s32, void (*)(s32, s32), void (*)());
 
-void func_80115390(s32 arg0, s32 arg1) {
-    func_80005E44((void *)arg0, D_80163B1C);
-    func_80006214((void *)arg0);
+void cam_fix_pan_init1(s32 arg0, s32 arg1) {
+    dobjCreate((void *)arg0, D_80163B1C);
+    gobjCollectDobjs((void *)arg0);
     D_801BBBF0.unkE4 = D_801BBBF0.unk54 = (cam_battle_init1_StructO *)arg0;
     D_801BBBF0.unkE8 = D_801BBBF0.unkE4->unk24;
-    func_8011A724(0);
+    camSetSlotInstant(0);
     D_801BBBF0.unkE8->unk2C[9] = D_801BBBF0.unk29C;
     D_801BBBF0.unkE8->unk2C[10] = D_801BBBF0.unk2A0;
     if (((u8 *)&D_801BBBF0)[0x2B5] == 1) {
-        func_8011A7FC();
-        func_800058DC((void *)arg0, func_801154A4);
+        camChangeFinishInstant();
+        gobjSetMidProc((void *)arg0, cam_fix_pan_main);
         return;
     }
     if (((u8 *)&D_801BBBF0)[0x2B5] == 2) {
-        func_8011AA0C(arg0, func_8011547C, func_801154A4);
+        camMoveSmoothOrFinish(arg0, camFixPanSmoothSwitch, cam_fix_pan_main);
         return;
     }
-    func_800058DC((void *)arg0, func_801154A4);
+    gobjSetMidProc((void *)arg0, cam_fix_pan_main);
 }
 
 
 extern void frmMove(s32 arg0, void (*arg1)(void));
 
-void func_8011547C(s32 arg0, s32 arg1) {
-    frmMove(arg0, func_801154A4);
+void camFixPanSmoothSwitch(s32 arg0, s32 arg1) {
+    frmMove(arg0, cam_fix_pan_main);
 }
 
 
@@ -1154,13 +1154,13 @@ void func_8011547C(s32 arg0, s32 arg1) {
 extern f32 D_80163B2C;
 extern f32 D_80163B30;
 extern f32 D_80163B34;
-extern void func_80119F9C(s16 *, s16 *);
-extern void func_8011A0F0(s16 *);
-extern void func_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
-extern void func_8011A878(f32, f32);
+extern void camGetViewAngles(s16 *, s16 *);
+extern void camGetRoll(s16 *);
+extern void camUpFromRoll(s16, s16, s16, f32 *, f32 *, f32 *);
+extern void camUpdateControlYaw(f32, f32);
 extern u8 D_801154A4[];
 
-void func_801154A4(s32 arg0, s32 arg1) {
+void cam_fix_pan_main(s32 arg0, s32 arg1) {
     s16 sp36;
     s16 sp34;
     s16 sp32;
@@ -1170,28 +1170,28 @@ void func_801154A4(s32 arg0, s32 arg1) {
     D_801BBBF0.unkE8->unk2C[10] = D_801BBBF0.unk2A0;
     if (B[0x2AD] != 0) {
         if (B[0x2B5] == 1) {
-            func_8011A724(1);
-            func_8011A7FC();
+            camSetSlotInstant(1);
+            camChangeFinishInstant();
         } else if (B[0x2B5] == 2) {
-            func_8011AA0C(arg0, func_8011547C, (void (*)())D_801154A4);
+            camMoveSmoothOrFinish(arg0, camFixPanSmoothSwitch, (void (*)())D_801154A4);
             return;
         } else {
             B[0x2AD] = 0;
             B[0x2B5] = 0;
         }
     }
-    func_8011A0F0(&sp32);
+    camGetRoll(&sp32);
     D_801BBBF0.unkE8->unk2C[15] = D_801BBBF0.unkE0->unk2C[1];
     D_801BBBF0.unkE8->unk2C[16] = D_801BBBF0.unkE0->unk2C[2];
     D_801BBBF0.unkE8->unk2C[17] = D_801BBBF0.unkE0->unk2C[3];
-    func_8011A878(D_80163B2C, D_80163B34);
+    camUpdateControlYaw(D_80163B2C, D_80163B34);
     v = D_801BBBF0.unkE0->unk2C;
     D_80163B2C = v[1];
     D_80163B30 = v[2];
     D_80163B34 = v[3];
-    func_80119F9C(&sp36, &sp34);
+    camGetViewAngles(&sp36, &sp34);
     v = D_801BBBF0.unkE8->unk2C;
-    func_8011A148(sp36, sp34, sp32, &v[18], &v[19], &v[20]);
+    camUpFromRoll(sp36, sp34, sp32, &v[18], &v[19], &v[20]);
 }
 /* hh-owned-pool cam_free2_main 80188490 801884E0 */
 /* hh-placed-function cam_free2_init1 */

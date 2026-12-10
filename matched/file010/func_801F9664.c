@@ -12,11 +12,11 @@ extern f32 D_8021B028;
 extern f32 D_8021B02C;
 extern f32 D_8021B030;
 extern void (*D_80216D10[])(void *, s32);
-void func_800058DC(void *, s32);                    /* extern */
+void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 func_80010550();
 void func_80020744(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 
 
 typedef struct func_801F9664_Struct {
@@ -42,9 +42,9 @@ void func_801F9664(u8 *arg0, s32 arg1) {
     }
     if (func_80010550(arg1, sp64) != 0) {
         *(s16 *)(sp64 + 0x78) = 1;
-        D_8021B028 = (f32) (func_8012C6B4(0xA) - 5);
-        D_8021B02C = (f32) func_8012C6B4(0x14);
-        D_8021B030 = (f32) (func_8012C6B4(0xA) - 5);
-        func_800058DC(arg0, (s32)func_801F97E0);
+        D_8021B028 = (f32) (randInt(0xA) - 5);
+        D_8021B02C = (f32) randInt(0x14);
+        D_8021B030 = (f32) (randInt(0xA) - 5);
+        gobjSetMidProc(arg0, (s32)func_801F97E0);
     }
 }

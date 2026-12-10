@@ -35,7 +35,7 @@ void func_8037BEA4(void *arg0, void *arg1) {
     self->unkB0 = hp - 1;
     if (hp <= 0 || func_80236BA4((s32) arg0, t) == 0) {
         self->unkC[0xAF] = 0;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         return;
     }
     if (self->unkB0 < 0x28) {

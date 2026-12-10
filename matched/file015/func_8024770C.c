@@ -20,6 +20,6 @@ void func_8024770C(func_8024770C_Struct *arg0, s32 arg1)
   if (func_80011140(arg1, new_var, *g, 0xA) != 0)
   {
     func_8013A1B4(arg1, *g, 0xFFFFFF);
-    func_800058DC(arg0, func_802477B0);
+    gobjSetMidProc(arg0, func_802477B0);
   }
 }

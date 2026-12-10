@@ -21,6 +21,6 @@ void func_80387764(s32 arg0, struct func_80387764_Out **arg1) {
     (*arg1)->unk30->unk20 = (*arg1)->unk30->unk20 + k;
     (*arg1)->unk30->unk4B = (*arg1)->unk30->unk4B - 0x10;
     if ((*arg1)->unk30->unk4B < 0x10) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

@@ -81,7 +81,7 @@ extern struct cpuWhaleManMove_StructInput D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20(struct cpuWhaleManMove_StructObj *);
+extern s32 battleAngleToOpponent(struct cpuWhaleManMove_StructObj *);
 extern s32 func_80228D90(struct cpuWhaleManMove_StructObj *);
 extern void func_80228FD0(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructInput *, s32);
 extern s32 func_80229260(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructPlayer *, struct cpuWhaleManMove_StructInput *, s32);
@@ -186,8 +186,8 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
                         if (player->flag31 != 0 && player->flag28 == 0 && player->flag27 == 1) {
                             player->action = 3;
                             player->action2 = 0;
-                            x = (func_8001EB64((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0;
-                            player->actionAngle = (s16)(func_8001EF38(x, (func_8001EAD0((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0) - camera) & 0x1FFF;
+                            x = (func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0;
+                            player->actionAngle = (s16)(func_8001EF38(x, (func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0) - camera) & 0x1FFF;
                         }
                     } else if (arg0->state == 4) {
                         if (player->distance >= 100) {
@@ -222,17 +222,17 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
                     return;
                 }
                 if (player->distance >= 100) {
-                    angleValue = (s16)(func_80228C20(arg0) + camera) & 0x1FFF;
+                    angleValue = (s16)(battleAngleToOpponent(arg0) + camera) & 0x1FFF;
                     direction = angleValue;
                     input->x = -func_8001EB64(angleValue) * 80.0f;
                     input->y = func_8001EAD0(direction) * 80.0f;
                 } else if (D_801BBBF0.unkB90 < 25.0f && D_801BBBF0.unkB90 > 20.0f) {
-                    angleValue2 = (s16)(func_80228C20(arg0) + camera + 0x1000) & 0x1FFF;
+                    angleValue2 = (s16)(battleAngleToOpponent(arg0) + camera + 0x1000) & 0x1FFF;
                     direction = angleValue2;
                     input->x = -func_8001EB64(angleValue2) * 80.0f;
                     input->y = func_8001EAD0(direction) * 80.0f;
                 } else if (D_801BBBF0.unkB90 < 20.0f) {
-                    direction = (s16)(func_80228C20(arg0) + camera) & 0x1FFF;
+                    direction = (s16)(battleAngleToOpponent(arg0) + camera) & 0x1FFF;
                     input->x = -func_8001EB64(direction) * 80.0f;
                     input->y = func_8001EAD0(direction) * 80.0f;
                 } else {

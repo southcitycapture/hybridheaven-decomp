@@ -47,12 +47,12 @@ typedef struct cam_battle_2p_init1_StructA {
     /* 0x1031 */ u8 unk1031;
 } cam_battle_2p_init1_StructA;
 
-extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
-extern void *func_80005E44(s32, void *);
-extern void func_8011A7FC(void);
-extern void func_80123270(f32 *, f32 *, f32 *, s16 *);
-extern void func_8012329C(f32 *, f32 *, f32 *, s16 *);
-extern void func_80123360(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, void *);
+extern void gobjSetMidProc(cam_battle_2p_init1_StructB *, void *);
+extern void *dobjCreate(s32, void *);
+extern void camChangeFinishInstant(void);
+extern void camBattleGetPlayerStart(f32 *, f32 *, f32 *, s16 *);
+extern void camBattleGetEnemyStart(f32 *, f32 *, f32 *, s16 *);
+extern void camBattleFrameFighters(f32, f32, f32, f32, f32, f32, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *, void *);
 extern f32 D_80163C20;
 extern f32 D_80163C24;
 extern f32 D_80163C28;
@@ -69,8 +69,8 @@ extern void cam_battle_2p_init2();
 extern void cam_battle_2p_main();
 
 #define D_801BBBF0 D_801BBBF0__cam_battle_2p_init1
-#define func_800058DC func_800058DC__cam_battle_2p_init1
-#define func_80005E44 func_80005E44__cam_battle_2p_init1
+#define gobjSetMidProc gobjSetMidProc__cam_battle_2p_init1
+#define dobjCreate dobjCreate__cam_battle_2p_init1
 #define cam_battle_2p_init1_StructA cam_battle_2p_init1_StructA__cam_battle_2p_init1
 #define cam_battle_2p_init1_StructB cam_battle_2p_init1_StructB__cam_battle_2p_init1
 #define cam_battle_2p_init1_StructC cam_battle_2p_init1_StructC__cam_battle_2p_init1
@@ -119,14 +119,14 @@ typedef struct cam_battle_2p_init1_StructA {
     /* 0x1031 */ u8 unk1031;
 } cam_battle_2p_init1_StructA;
 extern cam_battle_2p_init1_StructA D_801BBBF0;
-extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
+extern void gobjSetMidProc(cam_battle_2p_init1_StructB *, void *);
 void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1);
-extern void *func_80005E44(s32, void *);
+extern void *dobjCreate(s32, void *);
 
 void cam_battle_2p_init1(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
     s16 sp56;
 
-    func_80005E44(arg0, D_80163C78);
+    dobjCreate(arg0, D_80163C78);
     D_801BBBF0.unk54 = arg0;
     D_801BBBF0.unkE4 = D_801BBBF0.unk54;
     D_801BBBF0.unkE8 = D_801BBBF0.unkE4->p24;
@@ -138,26 +138,26 @@ void cam_battle_2p_init1(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
         D_801BBB6C = (*D_801BBBF0.unk448)->p24->p2C->y;
         D_801BBB70 = (*D_801BBBF0.unk448)->p24->p2C->z;
     } else {
-        func_80123270(&D_801BBB5C, &D_801BBB60, &D_801BBB64, &sp56);
-        func_8012329C(&D_801BBB68, &D_801BBB6C, &D_801BBB70, &sp56);
+        camBattleGetPlayerStart(&D_801BBB5C, &D_801BBB60, &D_801BBB64, &sp56);
+        camBattleGetEnemyStart(&D_801BBB68, &D_801BBB6C, &D_801BBB70, &sp56);
     }
-    func_80123360(D_801BBB5C, D_801BBB60, D_801BBB64, D_801BBB68, D_801BBB6C, D_801BBB70, &D_801BBBF0.unkE8->p2C->f30, &D_801BBBF0.unkE8->p2C->f34, &D_801BBBF0.unkE8->p2C->f38, &D_801BBBF0.unkE8->p2C->f3C, &D_801BBBF0.unkE8->p2C->f40, &D_801BBBF0.unkE8->p2C->f44, D_801BBB40);
+    camBattleFrameFighters(D_801BBB5C, D_801BBB60, D_801BBB64, D_801BBB68, D_801BBB6C, D_801BBB70, &D_801BBBF0.unkE8->p2C->f30, &D_801BBBF0.unkE8->p2C->f34, &D_801BBBF0.unkE8->p2C->f38, &D_801BBBF0.unkE8->p2C->f3C, &D_801BBBF0.unkE8->p2C->f40, &D_801BBBF0.unkE8->p2C->f44, D_801BBB40);
     D_80163C20 = D_801BBBF0.unkE8->p2C->f3C;
     D_80163C24 = D_801BBBF0.unkE8->p2C->f40;
     D_80163C28 = D_801BBBF0.unkE8->p2C->f44;
-    func_8011A7FC();
+    camChangeFinishInstant();
     D_801BBBF0.unk299 = 0;
     D_801BBBF0.unkE8->p2C->f24 = D_801BBBF0.unk29C;
     D_801BBBF0.unkE8->p2C->f28 = D_801BBBF0.unk2A0;
     if (D_801BBBF0.unk1031 == 0) {
-        func_800058DC(arg0, cam_battle_2p_init2);
+        gobjSetMidProc(arg0, cam_battle_2p_init2);
         return;
     }
-    func_800058DC(arg0, cam_battle_2p_main);
+    gobjSetMidProc(arg0, cam_battle_2p_main);
 }
 #undef D_801BBBF0
-#undef func_800058DC
-#undef func_80005E44
+#undef gobjSetMidProc
+#undef dobjCreate
 #undef cam_battle_2p_init1_StructA
 #undef cam_battle_2p_init1_StructB
 #undef cam_battle_2p_init1_StructC
@@ -198,7 +198,7 @@ const u8 D_80188A10[0x3D0] =
 #define D_801BBB54 D_801BBB54__cam_battle_2p_init2
 #define D_801BBB58 D_801BBB58__cam_battle_2p_init2
 #define D_801BBBF0 D_801BBBF0__cam_battle_2p_init2
-#define func_800058DC func_800058DC__cam_battle_2p_init2
+#define gobjSetMidProc gobjSetMidProc__cam_battle_2p_init2
 #define func_8001EAD0 func_8001EAD0__cam_battle_2p_init2
 #define func_8001EB64 func_8001EB64__cam_battle_2p_init2
 #define func_8001EF38 func_8001EF38__cam_battle_2p_init2
@@ -251,7 +251,7 @@ typedef struct cam_battle_2p_init1_StructA {
     /* 0x1031 */ u8 unk1031;
 } cam_battle_2p_init1_StructA;
 extern cam_battle_2p_init1_StructA D_801BBBF0;
-extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
+extern void gobjSetMidProc(cam_battle_2p_init1_StructB *, void *);
 
 
 typedef struct cam_battle_2p_init2_StructState {
@@ -367,10 +367,10 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
                 }
             } else {
                 D_801BBBF0.unk299 = 1;
-                func_800058DC(arg0, cam_battle_2p_main);
+                gobjSetMidProc(arg0, cam_battle_2p_main);
             }
         } else {
-            func_800058DC(arg0, cam_battle_2p_main);
+            gobjSetMidProc(arg0, cam_battle_2p_main);
             return;
         }
         if ((f64)distance > 20.0) {
@@ -407,7 +407,7 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
 #undef D_801BBB54
 #undef D_801BBB58
 #undef D_801BBBF0
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
@@ -432,18 +432,18 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
 #define D_801BBB78 D_801BBB78__cam_battle_2p_main
 #define D_801BBB7C D_801BBB7C__cam_battle_2p_main
 #define D_801BBBF0 D_801BBBF0__cam_battle_2p_main
-#define func_800058DC func_800058DC__cam_battle_2p_main
+#define gobjSetMidProc gobjSetMidProc__cam_battle_2p_main
 #define func_8001DFFC func_8001DFFC__cam_battle_2p_main
 #define func_8001EAD0 func_8001EAD0__cam_battle_2p_main
 #define func_8001EB64 func_8001EB64__cam_battle_2p_main
 #define func_8001EF38 func_8001EF38__cam_battle_2p_main
 #define func_8002FC20 func_8002FC20__cam_battle_2p_main
-#define func_80114728 func_80114728__cam_battle_2p_main
+#define camBattleStepSwitchStub camBattleStepSwitchStub__cam_battle_2p_main
 #define cam_battle_2p_init1_StructA cam_battle_2p_init1_StructA__cam_battle_2p_main
 #define cam_battle_2p_init1_StructB cam_battle_2p_init1_StructB__cam_battle_2p_main
 #define cam_battle_2p_init1_StructC cam_battle_2p_init1_StructC__cam_battle_2p_main
 #define cam_battle_2p_init2 cam_battle_2p_init2__cam_battle_2p_main
-#define func_8011A724 func_8011A724__cam_battle_2p_main
+#define camSetSlotInstant camSetSlotInstant__cam_battle_2p_main
 extern f32 func_8001EAD0(s16);
 /* lastopen study 2026-12-06 (Fable 5.2). try_func: score 491/493 "instructions match but an address is wrong" (2 late-rodata doubles, standalone only). srcbuild infile: IN-FILE MATCH (named-context-isolate), all C neighbours preserved. rule_check: no hard hits (4 soft void-data). Replaces the pad62 no-op with a flag set under (unk231 && unk1031 != 10) and tested by a dead consumer. */
 typedef struct cam_battle_2p_init1_StructC {
@@ -490,7 +490,7 @@ typedef struct cam_battle_2p_init1_StructA {
     /* 0x1031 */ u8 unk1031;
 } cam_battle_2p_init1_StructA;
 extern cam_battle_2p_init1_StructA D_801BBBF0;
-extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
+extern void gobjSetMidProc(cam_battle_2p_init1_StructB *, void *);
 extern void cam_battle_2p_init2();
 
 typedef struct cam_battle_2p_main_StructA {
@@ -506,8 +506,8 @@ typedef struct cam_battle_2p_main_StructA {
 } cam_battle_2p_main_StructA;
 #define G (*(cam_battle_2p_main_StructA *)&D_801BBBF0)
 #define ANG (*(s16 *)D_801BBB40)
-extern void func_8011A724(s32);
-extern void func_80114728(void), func_80114758(void);
+extern void camSetSlotInstant(s32);
+extern void camBattleStepSwitchStub(void), camBattleActionSwitchStub(void);
 extern f32 func_8002FC20(f32);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8001EB64(s16), func_8001EAD0(s16);
@@ -539,8 +539,8 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
         G.unkE8->p2C->f24 = G.unk29C;
         G.unkE8->p2C->f28 = G.unk2A0;
         if (G.unk2AD) {
-            if (G.unk2B5 == 1) { func_8011A724(1); func_8011A7FC(); }
-            else if (G.unk2B5 == 2) { func_800058DC(arg0, cam_battle_2p_init2); return; }
+            if (G.unk2B5 == 1) { camSetSlotInstant(1); camChangeFinishInstant(); }
+            else if (G.unk2B5 == 2) { gobjSetMidProc(arg0, cam_battle_2p_init2); return; }
             else { G.unk2AD = 0; G.unk2B5 = 0; }
         }
         if (G.unkE0 && G.unkF0 && G.unkF5) {
@@ -572,8 +572,8 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
             p = G.unkE0->p2C;
             dx = p->x - D_80163C8C; dz = p->z - D_80163C94;
             func_8002FC20(dx * dx + dz * dz);
-            if (D_801636F4) func_80114728();
-            if (D_801636F4) func_80114758();
+            if (D_801636F4) camBattleStepSwitchStub();
+            if (D_801636F4) camBattleActionSwitchStub();
             dist = sp48;
             G.unkE8->p2C->f3C = D_80163C20 + (((D_801BBB44 + D_801BBB50) * 0.5 - D_80163C20) * 0.25);
             G.unkE8->p2C->f40 = (D_801BBB48 + D_801BBB54) * 0.5 + 8.0;
@@ -629,16 +629,16 @@ void cam_battle_2p_main(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
 #undef D_801BBB78
 #undef D_801BBB7C
 #undef D_801BBBF0
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef func_8001DFFC
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
 #undef func_8002FC20
-#undef func_80114728
+#undef camBattleStepSwitchStub
 #undef cam_battle_2p_init1_StructA
 #undef cam_battle_2p_init1_StructB
 #undef cam_battle_2p_init1_StructC
 #undef cam_battle_2p_init2
-#undef func_8011A724
+#undef camSetSlotInstant
 

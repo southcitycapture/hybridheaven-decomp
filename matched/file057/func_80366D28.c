@@ -36,7 +36,7 @@ typedef struct func_80366D28_Struct3 {
 } func_80366D28_Struct3;
 
 extern void func_80366F88(s32 arg0, s32 arg1);
-extern void func_8013B808(void *, s32, s32);
+extern void modelPlayVoiceResetExtra(void *, s32, s32);
 void func_80366EC0(s32 arg0, s32 arg1);
 extern u8 D_80386878[];
 extern u8 D_80386888[];
@@ -80,7 +80,7 @@ void func_80366D28(s32 arg0, s32 arg1, u8 arg2) {
         }
         p->unk82 = 5;
         p->unk80 = 3;
-        func_8013B808((void *)arg0, arg1, 2);
-        func_800058DC(arg0, (void *)func_80366EC0);
+        modelPlayVoiceResetExtra((void *)arg0, arg1, 2);
+        gobjSetMidProc(arg0, (void *)func_80366EC0);
     }
 }

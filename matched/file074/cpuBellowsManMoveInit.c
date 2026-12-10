@@ -22,8 +22,8 @@ struct cpuBellowsManMove_StructG {
     u8 unk1031;
 };
 extern struct cpuBellowsManMove_StructG D_801BBBF0;
-extern void func_800058DC(void *, void *);
-extern s32 func_8022B640(s32);
+extern void gobjSetMidProc(void *, void *);
+extern s32 battleRand(s32);
 struct cpuBellowsManMove_StructQ {
     u8 pad0[0xC];
     struct cpuBellowsManMove_StructO *unkC;
@@ -65,6 +65,6 @@ void cpuBellowsManMoveInit(struct cpuBellowsManMoveInit_Struct *arg0, s32 arg1) 
     }
     D_80229500(arg0, &D_801BBBF0);
     v1[0x9C] = 1;
-    arg0->unk96 = func_8022B640(8) << 10;
-    func_800058DC(arg0, cpuBellowsManMove);
+    arg0->unk96 = battleRand(8) << 10;
+    gobjSetMidProc(arg0, cpuBellowsManMove);
 }

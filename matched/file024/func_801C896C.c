@@ -1,8 +1,8 @@
 #include "common.h"
 extern void (*D_801CCB04)(void *, s32, u8);
-extern void func_800058DC();
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void gobjSetMidProc();
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 typedef struct func_801C8328_Src {
     u8 pad[0x50];
@@ -87,8 +87,8 @@ void func_801C896C(func_801C8328_Struct *arg0, func_801C896C_StructOuter **arg1)
     source = arg0->unk5C;
     sp20 = source->unk50 - 18.0f;
     sp28.unk4 = 0x800008FF;
-    func_80005E44((s32)arg0, &sp28);
-    func_80006214((s32)arg0);
+    dobjCreate((s32)arg0, &sp28);
+    gobjCollectDobjs((s32)arg0);
     func_8012C89C((s32)arg0, 0, 0x229, 9);
     (*arg1)->unk30->unk24 |= 0x100;
     (*arg1)->unk30->unk30 = (s32)D_8017B7F8 | 0x40000000;
@@ -106,7 +106,7 @@ void func_801C896C(func_801C8328_Struct *arg0, func_801C896C_StructOuter **arg1)
     (*arg1)->unk30->unk1C = 0.10000000149011612f;
     (*arg1)->unk30->unk20 = 0.10000000149011612f;
     {
-extern void func_800058DC();
-        func_800058DC(arg0, (void *)func_801C8B20);
+extern void gobjSetMidProc();
+        gobjSetMidProc(arg0, (void *)func_801C8B20);
     }
 }

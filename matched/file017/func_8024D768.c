@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 extern s32 D_8025DDF0;
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
@@ -73,6 +73,6 @@ void func_8024D768(func_8024D768_Arg *arg0, s32 arg1) {
                       0.0f, -143.0f, 14.0f, -130.0f, 0.0f, 35.0f, -1, -1);
         arg0->unk3C = 0;
         D_8025DDF0 = func_8015105C(0xFA);
-        func_800058DC(arg0, (void *)func_8024D9B8);
+        gobjSetMidProc(arg0, (void *)func_8024D9B8);
     }
 }

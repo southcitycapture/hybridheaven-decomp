@@ -49,7 +49,7 @@ typedef struct func_801C8E84_Init {
     func_801C8E84_Pair e[3];
 } func_801C8E84_Init;
 extern func_801C8E84_Init D_801E0C88;
-extern u8 func_8012C6B4(s32);
+extern u8 randInt(s32);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern s32 func_801E02DC(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 #define GX ((func_801C8E84_G *)&D_801BBBF0)
@@ -105,7 +105,7 @@ void func_801C8E84(s32 arg0, s32 arg1) {
     }
 #undef DPRINT
     if (((GX->unk4 == 0x4D || GX->unk4 == 0x50) && GX->unk35B >= 2) || (GX->unk4 == 0x51 && GX->unk35B == 2)) {
-        spEB = func_8012C6B4(3);
+        spEB = randInt(3);
         anim = &s2->aa[0];
         s2 = 0;
         switch (anim->id) {
@@ -175,17 +175,17 @@ void func_801C8E84(s32 arg0, s32 arg1) {
         case 0x1680017:
         case 0x1680037:
         case 0x1680038:
-            if (func_8012C6B4(0x1E) == 0) {
+            if (randInt(0x1E) == 0) {
                 SMOKE(0.05f);
             }
             break;
         case 0x168004C:
             s2 = (void *)&spD0.e[spEB];
             for (i = 0; i < 3; i++) {
-                a = (func_8012C6B4(9) << 8) - 0x400;
+                a = (randInt(9) << 8) - 0x400;
                 SPARK(a, 3.0, 0.5);
             }
-            if (func_8012C6B4(2) == 0) {
+            if (randInt(2) == 0) {
                 SMOKE(0.02f);
             }
             break;
@@ -206,12 +206,12 @@ void func_801C8E84(s32 arg0, s32 arg1) {
         case 0x1900071:
         case 0x1900072:
             if (anim->frame < (u16)(5.0f * spEC)) {
-                if (func_8012C6B4(3) == 0) {
+                if (randInt(3) == 0) {
                     SMOKE(0.02f);
                 }
                 s2 = (void *)&spD0.e[spEB];
                 for (i = 0; i < 4; i++) {
-                    a = func_8012C6B4(0x20) << 8;
+                    a = randInt(0x20) << 8;
                     SPARK(a, 5.0, 0.5);
                 }
             }
@@ -221,18 +221,18 @@ void func_801C8E84(s32 arg0, s32 arg1) {
         case 0x1680051:
         case 0x1680052:
             if (anim->frame < (u16)(5.0f * spEC)) {
-                if (func_8012C6B4(2) == 0) {
+                if (randInt(2) == 0) {
                     SMOKE(0.02f);
                 }
                 s2 = (void *)&spD0.e[spEB];
                 for (i = 0; i < 4; i++) {
-                    a = func_8012C6B4(0x20) << 8;
+                    a = randInt(0x20) << 8;
                     SPARK(a, 2.0, 0.3);
                 }
             }
         case 0x1680058:
         default:
-            if (func_8012C6B4(0x1E) == 0) {
+            if (randInt(0x1E) == 0) {
                 SMOKE(0.02f);
             }
             break;

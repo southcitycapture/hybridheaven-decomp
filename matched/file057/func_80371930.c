@@ -1,5 +1,5 @@
 #include "common.h"
-extern void *func_80005670();
+extern void *gobjCreateChild();
 typedef s32 (*func_803714B4_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 
 
@@ -19,7 +19,7 @@ extern void *func_8013A334(void *, void *, void *, u16);
 extern u8 D_80387BD8[];
 
 void func_80371930(func_80371930_Struct *arg0, s32 arg1, u8 arg2) {
-    void *func_80005670();
+    void *gobjCreateChild();
     f32 sp2C[5];
     func_80371930_Obj *temp_v0;
     s32 source;
@@ -30,7 +30,7 @@ void func_80371930(func_80371930_Struct *arg0, s32 arg1, u8 arg2) {
     part = 0x20;
     func_8013A334(sp2C, arg1, source, part);
     objDef = D_80387BD8;
-    temp_v0 = func_80005670(arg0, objDef);
+    temp_v0 = gobjCreateChild(arg0, objDef);
     if (temp_v0 != NULL) {
         temp_v0->unk6C = sp2C[0];
         temp_v0->unk70 = sp2C[1];

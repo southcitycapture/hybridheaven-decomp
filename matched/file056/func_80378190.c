@@ -78,6 +78,6 @@ void func_80378190(struct func_80378190_Ctx *arg0, void **arg1) {
         D_803887E4[0] = 0;
     }
     if (D_803887E4[0] == 0) {
-        func_800058DC(arg0, (void *) func_80378034);
+        gobjSetMidProc(arg0, (void *) func_80378034);
     }
 }

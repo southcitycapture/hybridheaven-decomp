@@ -1,8 +1,8 @@
 #include "common.h"
 extern u8 D_80389EE0;
 extern u8 D_80389EE1;
-extern void *func_80005670(s32, void *);
-extern void func_800058DC(void *, void *);
+extern void *gobjCreateChild(s32, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_803757E0(void *, s32, s32, s32);
 struct func_803768AC_S24 {
     u8 pad0[0x2C];
@@ -47,7 +47,7 @@ struct func_803764BC_Ctx {
 };
 extern s32 func_80133A24(s32);
 extern void func_80133980(s32);
-extern s32 func_8013D520();
+extern s32 itemAddCount();
 extern void func_800179B0(s32);
 extern s32 func_80375B6C(void *, s32);
 extern s16 D_801BBF42[];
@@ -108,10 +108,10 @@ void func_803764BC(struct func_803764BC_Ctx *arg0, s32 arg1) {
             func_800179B0(D_803884B8[arg0->unk38->unk14 >> 16]);
             func_80133980(arg0->unk38->unk14 & 0xFFFF);
             D_801BBC06 = 1;
-            func_8013D520(0x27, 1);
+            itemAddCount(0x27, 1);
             arg0->unk92 = 0x5A;
             D_80389EE0 = 0x27;
-            func_80005670((s32) arg0, D_803884A4);
+            gobjCreateChild((s32) arg0, D_803884A4);
         }
         break;
     case 0:
@@ -137,5 +137,5 @@ void func_803764BC(struct func_803764BC_Ctx *arg0, s32 arg1) {
     }
 
     sp24->unk78 = 1;
-    func_800058DC(arg0, (void *) func_803768AC);
+    gobjSetMidProc(arg0, (void *) func_803768AC);
 }

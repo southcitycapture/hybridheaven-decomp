@@ -64,8 +64,8 @@ typedef struct {
     f32 unk94;
 } func_801D996C_Struct;
 extern s32 func_801C3044();
-extern s32 func_8014F358(f32, f32);
-extern void func_8014F940(void *);
+extern s32 doorWalkPlayerThrough(f32, f32);
+extern void doorStartPassCamera(void *);
 
 u32 func_801D996C(func_801D996C_Struct *arg0, s32 arg1) {
     s32 id;
@@ -91,7 +91,7 @@ c1:
     entry = &D_8018294C[arg0->unk90];
     v = arg0->unk94 = (f64)arg0->unk94 + (f64)entry->unk8;
     if ((f32)entry->unk6 <= v) {
-        if (func_8014F358(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
+        if (doorWalkPlayerThrough(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
             arg0->unk93 = 2;
             arg0->unk94 = 0.0f;
         }
@@ -99,7 +99,7 @@ c1:
     goto end;
 c2:
     if (arg0->unk92 == 2) {
-        if (arg0->unk94++ == 5.0f) func_8014F940(arg0);
+        if (arg0->unk94++ == 5.0f) doorStartPassCamera(arg0);
     }
     if (func_801C3044() == 0) {
         func_801C2F0C(1, 0);

@@ -21,7 +21,7 @@ void func_80234E30(struct func_80234E30_Struct *arg0, struct func_80234E30_Node 
     if (var_v0 > 0) {
         do {
             if (D_802407E8[var_s0 * 0xC + 8] == 0) {
-                func_80145310((s32)arg1, 2, 0xE);
+                dobjSetPaletteColors((s32)arg1, 2, 0xE);
                 var_v0 = arg0->unkA3;
             }
             var_s0 = (var_s0 + 1) & 0xFF;

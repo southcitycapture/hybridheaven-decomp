@@ -44,7 +44,7 @@ typedef struct obj096Main_StructGlobal {
     s16 unk190;
 } obj096Main_StructGlobal;
 #define G (*(obj096Main_StructGlobal *)&D_801BBBF0)
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 func_80010550();
 typedef struct func_80248DE0_StructCBC {
     s32 unk0;
@@ -114,7 +114,7 @@ void func_80248C04(struct func_80248C04_StrArg *arg0, s32 arg1) {
         G->unkEF0 = (u16) (G->unkEF0 | 0x10);
         G->unkE0->unk2C->unk12 = 0x1800;
         D_8024F518 = 2;
-        func_800058DC(arg0, func_80248970);
+        gobjSetMidProc(arg0, func_80248970);
         return;
     }
     if ((key->unk0 == 0x0168003E) && (key->unk6 == 0x100)) {

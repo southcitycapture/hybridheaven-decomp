@@ -19,6 +19,6 @@ void func_80371AF8(func_80371A40_Sub *arg0, s32 arg1) {
         D_801CE330(arg0, 0xD, x, y, z, 0xFF, 0, 0, 0xFF, 0xFF, 0xE0, 0, 0xFF, 1, 0x18, (0.05f), 1);
         D_801CE330(arg0, 0x11, x, y, z, 0xFF, 0xE0, 0, 0xFF, 0xFF, 0xE0, 0, 0, 0x14, 0x1E, (0.005f), 1);
         sub->unk2F8 = 0;
-        func_800058DC(arg0, (void *)func_80371D04);
+        gobjSetMidProc(arg0, (void *)func_80371D04);
     }
 }

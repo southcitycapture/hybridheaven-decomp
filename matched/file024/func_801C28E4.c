@@ -1,7 +1,7 @@
 #include "context.h"
 void func_801C2A38(s32 arg0, s32 arg1);
 typedef struct func_801C28E4_S { u8 pad[0x30]; s16 *unk30; } func_801C28E4_S;
-extern void func_80145310(void *, s32, s32);
+extern void dobjSetPaletteColors(void *, s32, s32);
 void func_801C28E4(s32 arg0, func_801C28E4_S **arg1)
 {
   func_801C28E4_S **p = arg1;
@@ -32,16 +32,16 @@ void func_801C28E4(s32 arg0, func_801C28E4_S **arg1)
   n = D_801CFD04;
   for (i = 0; i < 9; i++)
   {
-    func_80145310(n, 0x1D, 0x1E);
+    dobjSetPaletteColors(n, 0x1D, 0x1E);
     n = n->unk10;
   }
 
   n = D_801CFD00;
   for (i = 0; i != 12; i++)
   {
-    func_80145310(n, 0x1F, 0xD);
+    dobjSetPaletteColors(n, 0x1F, 0xD);
     n = n->unk10;
   }
 
-  func_800058DC(arg0, func_801C2A38);
+  gobjSetMidProc(arg0, func_801C2A38);
 }

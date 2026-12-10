@@ -24,5 +24,5 @@ void func_8035A310(func_8035A310_Arg *arg0, s32 arg1) {
     v->unk330 = 0;
     v->b6 = 0;
     v->b5 = 0;
-    func_80005700();
+    gobjDestroy();
 }

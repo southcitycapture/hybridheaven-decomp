@@ -60,7 +60,7 @@ void func_801CCDE4(arg0, arg1)
             func_801CBE90(arg0, (void *)arg1);
             t0->unk1C = t0->unk88;
             func_8013A28C((void *)arg1, t0->unk1C);
-            func_800058DC(arg0, v0->unk324);
+            gobjSetMidProc(arg0, v0->unk324);
             return;
         }
         func_801CBE90(arg0, (void *)arg1);
@@ -69,6 +69,6 @@ void func_801CCDE4(arg0, arg1)
         arg0->unk2C |= 0x80;
         *(u16 *)(D_801BBBF0 + 0xEF0) &= 0xFFEF;
         func_8001F6FC();
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
     }
 }

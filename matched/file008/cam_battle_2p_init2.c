@@ -53,7 +53,7 @@ typedef struct cam_battle_2p_init1_StructA {
     /* 0x1031 */ u8 unk1031;
 } cam_battle_2p_init1_StructA;
 extern cam_battle_2p_init1_StructA D_801BBBF0;
-extern void func_800058DC(cam_battle_2p_init1_StructB *, void *);
+extern void gobjSetMidProc(cam_battle_2p_init1_StructB *, void *);
 extern void cam_battle_2p_main();
 
 
@@ -170,10 +170,10 @@ void cam_battle_2p_init2(cam_battle_2p_init1_StructB *arg0, s32 arg1) {
                 }
             } else {
                 D_801BBBF0.unk299 = 1;
-                func_800058DC(arg0, cam_battle_2p_main);
+                gobjSetMidProc(arg0, cam_battle_2p_main);
             }
         } else {
-            func_800058DC(arg0, cam_battle_2p_main);
+            gobjSetMidProc(arg0, cam_battle_2p_main);
             return;
         }
         if ((f64)distance > 20.0) {

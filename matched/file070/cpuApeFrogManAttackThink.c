@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 struct cpuApeFrogManChooseAttack_StructA {
     u8 pad0[0x9A];
     s16 unk9A;
@@ -59,7 +59,7 @@ void cpuApeFrogManAttackThink(struct cpuApeFrogManAttackThink_Struct *arg0, s32 
     }
     if (D_801BBBF0[0x1031] == 7) {
         arg0->unkB0 = (void *)cpuApeFrogManAttackThink;
-        func_800058DC((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a3, a2) != 0) {

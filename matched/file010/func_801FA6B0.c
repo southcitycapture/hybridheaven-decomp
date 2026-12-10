@@ -12,6 +12,6 @@ extern s32 func_80126E88();
 void func_801FA6B0(struct func_801FA6B0_Struct *arg0, s32 arg1) {
     if (--arg0->unk3C == 0) {
         func_80126E88(arg0->unk94, arg0);
-        func_80005700((s32)arg0);
+        gobjDestroy((s32)arg0);
     }
 }

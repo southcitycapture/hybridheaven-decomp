@@ -37,7 +37,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern struct func_801DB190_G D_800892B0;
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80108634(f32, f32, f32);
+extern s32 colPointTestMoving(f32, f32, f32);
 
 #define G ((struct func_801DAEE8_StructG *)D_801BBBF0)
 #define H ((struct func_801DAEE8_StructH *)&D_800892B0)
@@ -48,7 +48,7 @@ void func_801DAEE8(s32 arg0, s32 arg1) {
     f32 fv1;
     f32 fa1;
 
-    if (func_80108634(G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
+    if (colPointTestMoving(G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
         G->unkE0->unk2C->unk4 = G->unk374;
         G->unkE0->unk2C->unk8 = G->unk378;
         G->unkE0->unk2C->unkC = G->unk37C;

@@ -1,6 +1,6 @@
 #include "common.h"
 extern void (*D_80216D10[])(void *, s32);
-void func_800058DC(void *, s32);                    /* extern */
+void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 func_801C3B3C();
 struct func_801F3FFC_Node {
     u8 pad0[0x4];
@@ -58,6 +58,6 @@ void func_801F8E4C(func_801F8E4C_Struct *arg0, s32 arg1) {
             arg0->unk92 = 0x10;
             arg0->unk98 = 0x1000 / arg0->unk92;
         }
-        func_800058DC(arg0, (s32)func_801F8F3C);
+        gobjSetMidProc(arg0, (s32)func_801F8F3C);
     }
 }

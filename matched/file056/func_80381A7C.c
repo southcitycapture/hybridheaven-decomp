@@ -10,8 +10,8 @@ void func_80381A7C(struct func_80381A7C_A0 *arg0, struct func_803813A8_StructOut
 
     sp20 = D_80164F40;
     sp20.b = 0x80000300;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 3);
     (*arg1)->unk30->unk24 = 0x300;
     (*arg1)->unk30->unk30 = (s32)D_80388E98 | 0x40000000;

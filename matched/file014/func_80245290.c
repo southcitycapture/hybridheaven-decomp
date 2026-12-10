@@ -1,14 +1,14 @@
 #include "common.h"
 extern u16 D_80010550(u32 **, void *);
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern void func_80020744();
 extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-struct func_802438E4_Table {
+struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
 extern void *func_8013A334(void *, void *, void *, u16);
 struct func_80246478_Child {
     u8 pad0[0x78];
@@ -32,7 +32,7 @@ struct func_80245290_Struct {
     s16 unkA0;
 };
 extern const u8 D_8024A71C[];
-extern struct func_802438E4_Table D_802484E8;
+extern struct obj035Think_Table D_802484E8;
 extern void func_8024541C();
 
 void func_80245290(struct func_80245290_Struct *arg0, s32 arg1) {
@@ -52,7 +52,7 @@ extern void func_80020744();
             } else {
                 func_80020744(0x66B);
             }
-            func_800058DC(arg0, func_8024541C);
+            gobjSetMidProc(arg0, func_8024541C);
         }
     }
 }

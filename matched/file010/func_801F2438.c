@@ -26,7 +26,7 @@ struct func_801F38B8_Base {
     struct func_801F38B8_Mid *unkE0;
 };
 extern struct func_801F38B8_Base D_801BBBF0;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 void func_801F28C4(s32 arg0, s32 arg1);
 void func_801F38B8(f32 arg0);
 
@@ -94,7 +94,7 @@ void func_801F2438(struct func_801F2438_StructObj *arg0, struct func_801F2438_St
     if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, (f32)((f32)temp_v1->unk8 / 10.0 + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f32)arg0->unk38->unk8 / 10.0 + 0.5;
         (*(struct func_801F2438_StructGlobalMid **)&D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
-        func_800058DC(arg0, func_801F28C4);
+        gobjSetMidProc(arg0, func_801F28C4);
     } else {
         POS->unk8 = (arg0->unk24->unk30->unk8 - arg0->unkA0) + 1.0;
     }

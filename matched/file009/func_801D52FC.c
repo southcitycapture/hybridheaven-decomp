@@ -32,6 +32,6 @@ void func_801D52FC(func_801D52FC_StructA *arg0, func_801D52FC_StructB **arg1) {
         o->unk8 = arg0->unkC->unk70;
         o->unkC = arg0->unkC->unk74;
         o->unk3E |= 1;
-        func_800058DC(arg0, (s32)func_801D5380);
+        gobjSetMidProc(arg0, (s32)func_801D5380);
     }
 }

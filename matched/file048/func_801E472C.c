@@ -18,6 +18,6 @@ s32 func_801E472C(s32 arg0, s32 arg1) {
     temp_v0 = func_801C1134(3, 2);
     var_ft1 = (f32) temp_v0;
     temp_ft4 = var_ft1 / 10.0f;
-    *(f32 *) (*(u8 **) (*(u8 **) ((u8 *) D_8038D8D0 + 0xC) + 0x30) + 0xC) = (-3.0f * temp_ft4) + 68.0f;
+    ((DObj **)D_8038D8D0)[3]->sdata->z = (-3.0f * temp_ft4) + 68.0f;
     return 2;
 }

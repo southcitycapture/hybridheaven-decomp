@@ -5,7 +5,7 @@ struct cpuFatManAttackThinkInit_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern s32 cpuFatManChooseAttack();
 extern s32 D_801BBCCC;
@@ -29,5 +29,5 @@ void cpuFatManAttackThinkInit(struct cpuFatManAttackThinkInit_Struct *arg0, void
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuFatManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuFatManAttackThink);
+    gobjSetMidProc(arg0, cpuFatManAttackThink);
 }

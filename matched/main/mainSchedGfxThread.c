@@ -23,13 +23,14 @@ typedef struct mainSchedGfxThread_Msg {
     u8 pad0[8];
     u32 unk8;
     s32 unkC;
-    u8 pad10[0x40];
+    u8 unk10[0x40];
     void *unk50;
     void *unk54;
 } mainSchedGfxThread_Msg;
 
 typedef struct mainSchedGfxThread_Obj {
-    u8 pad0[0x78];
+    u8 pad0[0x40];
+    u8 unk40[0x38];
     u8 unk78[0x70];
     u8 unkE8[0x38];
     u8 unk120[0x38];
@@ -51,7 +52,7 @@ void mainSchedGfxThread(mainSchedGfxThread_Obj *arg0) {
     u8 *cmdQ;
 
     msg = NULL;
-    cmdQ = (u8 *)arg0 + 0x40;
+    cmdQ = arg0->unk40;
 loop_1:
     osRecvMesg(cmdQ, &task, 1);
     while (func_80035050() == task->unkC || func_80028F20() == task->unkC) {
@@ -65,8 +66,8 @@ loop_1:
         arg0->unk894 = 0;
     }
     arg0->unk88C = (s32)task;
-    func_80026B0C((u8 *)task + 0x10);
-    func_80026C9C((u8 *)task + 0x10);
+    func_80026B0C(task->unk10);
+    func_80026C9C(task->unk10);
     osRecvMesg(arg0->unkE8, &msg, 1);
     arg0->unk88C = 0;
     osRecvMesg(arg0->unk120, &msg, 1);

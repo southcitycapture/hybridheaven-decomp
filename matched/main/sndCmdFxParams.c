@@ -16,7 +16,7 @@ void sndCmdFxParams(void) {
     u8 temp_a2;
     s32 sp20;
 
-    if (((u8 *)D_800CBDA4)[0x10] != 0) {
+    if (((SndTrack *)D_800CBDA4)->fxmix != 0) {
         alSynSetFXMix(alGlobals, (gSndCurTrackIndex * 0x1C) + D_800CBBE0, 0);
     }
     temp_v1 = *D_800CBDA0;
@@ -33,7 +33,7 @@ void sndCmdFxParams(void) {
         sp20 = D_800479D0;
     }
     alSynSetFXParam(alGlobals, D_800CBE08, 4, &sp20);
-    temp_a2 = ((u8 *)D_800CBDA4)[0x10];
+    temp_a2 = ((SndTrack *)D_800CBDA4)->fxmix;
     if (temp_a2 != 0) {
         alSynSetFXMix(alGlobals, (gSndCurTrackIndex * 0x1C) + D_800CBBE0, temp_a2);
     }

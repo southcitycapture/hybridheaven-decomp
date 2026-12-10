@@ -18,7 +18,8 @@ extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
@@ -142,7 +143,7 @@ void func_801E8BD0(void *a0, s32 arg1, void *a2, u16 arg3, void *a4) {
         movement = fv1 * fa0;
         P->unk4 += (func_8001EAD0(P->unk12) * movement) * 0.02;
         P->unkC += (func_8001EB64(P->unk12) * movement) * 0.02;
-        if (arg0->unk44 < 0.0) func_800113D0(arg1, (u8 *)sub + 6);
+        if (arg0->unk44 < 0.0) func_800113D0(arg1, (u16 *)&sub->unk6);
         if (arg0->unk30 & 4) {
             if (g->unkEF6 == 0x18) {
                 func_801E4F60(1); arg0->unk3E = 0xAF; D_80216C00 = P->unk12;

@@ -34,18 +34,18 @@ void func_802431FC(struct func_802431FC_Struct *arg0, s32 arg1) {
         done = arg0->unk94-- == 0;
         if (done) {
             (*pp)->unk78 = 1;
-            func_800058DC(arg0, func_80243C54);
+            gobjSetMidProc(arg0, func_80243C54);
             return;
         }
         flags = arg0->unk30;
         if (flags & 0x10) {
             (*pp)->unk78 = 1;
-            func_800058DC(arg0, D_80243B94);
+            gobjSetMidProc(arg0, D_80243B94);
             return;
         }
         if (flags & 0x80) {
             (*pp)->unk78 = 1;
-            func_800058DC(arg0, D_80243B94);
+            gobjSetMidProc(arg0, D_80243B94);
             return;
         }
         if (func_8012A564(arg0, 72.0f) != 0) {
@@ -53,7 +53,7 @@ void func_802431FC(struct func_802431FC_Struct *arg0, s32 arg1) {
             arg0->unk94 = 1;
             c = arg0->unk24->unk2C;
             func_80127430(c->unk4, c->unk8, c->unkC, 0x66D, 1.20000005f, 1.0f);
-            func_800058DC(arg0, func_8024339C);
+            gobjSetMidProc(arg0, func_8024339C);
             return;
         }
         func_8012A94C(arg0, 0x40);

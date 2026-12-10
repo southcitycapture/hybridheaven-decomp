@@ -30,9 +30,9 @@ typedef struct obj159Init_StructArg {
     u16 unk90;
 } obj159Init_StructArg;
 
-extern void func_800058DC(s32 arg0, void *arg1);
+extern void gobjSetMidProc(s32 arg0, void *arg1);
 void obj159Init(obj159Init_StructArg *arg0, s32 arg1) {
-    extern u16 func_8012C6B4();
+    extern u16 randInt();
     if ((((obj159Init_StructGlobal *)&D_801BBBF0)->unk4 == 0x5A) || (func_80133A24(0x1F4) != 0)) {
         ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF22 = 0xA;
         ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF23 = 0xFF;
@@ -51,7 +51,7 @@ void obj159Init(obj159Init_StructArg *arg0, s32 arg1) {
         ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF2E = 0x7D;
         ((obj159Init_StructGlobal *)&D_801BBBF0)->unkF35 = 0xC4;
         ((obj159Init_StructGlobal *)&D_801BBBF0)->unk2A0 = 1800.0f;
-        arg0->unk90 = func_8012C6B4(0x32);
-        func_800058DC((s32)arg0, func_802428B8);
+        arg0->unk90 = randInt(0x32);
+        gobjSetMidProc((s32)arg0, func_802428B8);
     }
 }

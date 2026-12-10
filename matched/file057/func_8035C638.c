@@ -3,7 +3,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC();
+extern void gobjSetMidProc();
 void func_8035C7E8(s32 arg0, s32 arg1);
 
 
@@ -100,5 +100,5 @@ void func_8035C638(func_8035C638_Arg *arg0) {
         a1->unk370 = 0.0f;
         a1->unk368 = 0.0f;
     }
-    func_800058DC(s0, func_8035C7E8);
+    gobjSetMidProc(s0, func_8035C7E8);
 }

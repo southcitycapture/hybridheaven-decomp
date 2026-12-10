@@ -28,7 +28,7 @@ void func_80256BC4(struct func_80256BC4_StructArg0 *arg0, struct func_80256BC4_S
     f64 temp_fv0;
     struct func_80256BC4_StructArg0 *var_a2 = arg0;
     struct func_80256BC4_StructInner *var_v0;
-    extern void func_80005700();
+    extern void gobjDestroy();
     extern s32 func_80133A24();
 
     var_a2->unk90 = var_a2->unk90 + 1;
@@ -45,7 +45,7 @@ void func_80256BC4(struct func_80256BC4_StructArg0 *arg0, struct func_80256BC4_S
         var_v0 = (*arg1)->unk30;
         var_v0->unk4B = var_v0->unk4B - 2;
         if ((s32) (*arg1)->unk30->unk4B < 2) {
-            func_80005700(var_a2, arg1);
+            gobjDestroy(var_a2, arg1);
         }
     }
 }

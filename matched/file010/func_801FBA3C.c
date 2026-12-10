@@ -25,7 +25,7 @@ void func_801FBA3C(struct func_801FBA3C_Struct *arg0, struct func_801FBA3C_Entry
     } while (var_a0 < 4);
     if (arg1[0]->unk22 == 0) {
         D_802170B4 = 0;
-        func_80005700((s32)arg0);
+        gobjDestroy((s32)arg0);
         func_801FA624(0x112);
     }
 }

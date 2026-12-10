@@ -27,7 +27,7 @@ typedef struct func_8024A120_G {
     f32 unk1FC;
 } func_8024A120_G;
 #define GG ((func_8024A120_G *)&D_801BBBF0)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550(s32, s32);
 extern void func_8013A1B4();
 typedef struct func_8024A120_Sub {
@@ -61,6 +61,6 @@ void func_8024A120(func_8024A120_Obj *arg0, func_8024A120_Node **arg1) {
         GG->unk1FC = (-438.700012f);
         func_8013A1B4(arg1, D_802530B8, 0xFFFFFF);
         arg0->unk9C = 0;
-        func_800058DC(arg0, func_8024A224);
+        gobjSetMidProc(arg0, func_8024A224);
     }
 }

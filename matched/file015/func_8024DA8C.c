@@ -5,7 +5,7 @@ struct func_8024DA8C_Struct {
     s16 unk90;
 };
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801339D0(s32);
 extern s32 func_80133A24(s32);
 extern s32 func_801511C4(void *, void *, u16);
@@ -20,6 +20,6 @@ void func_8024DA8C(struct func_8024DA8C_Struct *arg0, s32 arg1) {
         func_801511C4(D_8025A2E4, D_80254214, 0x14);
         func_801512CC(D_8025A2E4, 590.8f, -1.3e+02f, 110.7f);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_8024DB10);
+        gobjSetMidProc(arg0, func_8024DB10);
     }
 }

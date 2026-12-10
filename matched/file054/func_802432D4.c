@@ -48,7 +48,7 @@ void func_802432D4(func_802432D4_Struct *arg0, s32 arg1) {
     if ((t >= 0x3C) && (func_800178E8() != 0)) {
         arg0->unk3C = 0;
         arg0->unk94 = 0.0f;
-        func_80020718(0x19B);
-        func_800058DC(arg0, (void (*)(void))func_802434E0);
+        sndPlay(0x19B);
+        gobjSetMidProc(arg0, (void (*)(void))func_802434E0);
     }
 }

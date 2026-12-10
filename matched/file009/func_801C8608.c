@@ -15,7 +15,7 @@ extern u8 D_8013ADD4[];
 extern u8 D_801C1970[];
 extern u8 D_801E5010[];
 extern u8 D_801EFBEC[];
-extern u8 D_8021D8D0[];
+extern void battleFighterInit();
 
 void func_801C8608(struct func_801C8608_Outer *arg0, s32 arg1) {
     struct func_801C8608_Inner *temp_v1;
@@ -38,17 +38,17 @@ void func_801C8608(struct func_801C8608_Outer *arg0, s32 arg1) {
     goto case3000;
 case0:
     if (D_801BCAE0 & 0x40) {
-        func_800058DC(arg0, D_801EFBEC);
+        gobjSetMidProc(arg0, D_801EFBEC);
         return;
     }
-    func_800058DC(arg0, D_801E5010);
+    gobjSetMidProc(arg0, D_801E5010);
     return;
 case1000:
-    func_800058DC(arg0, D_8021D8D0);
+    gobjSetMidProc(arg0, battleFighterInit);
     return;
 case3000:
-    func_800058DC(arg0, D_801C1970);
+    gobjSetMidProc(arg0, D_801C1970);
     return;
 deflt:
-    func_800058DC(arg0, D_8013ADD4);
+    gobjSetMidProc(arg0, D_8013ADD4);
 }

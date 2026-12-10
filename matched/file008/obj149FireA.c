@@ -1,0 +1,84 @@
+#include "context.h"
+extern void gobjSetMidProc(void *, s32);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 randInt(s32);
+extern s32 func_80133A24(u32);
+
+
+typedef struct obj149FireA_StructInner {
+    u8 pad0[6];
+    s16 unk6;
+    s16 unk8;
+    s16 unkA;
+    u8 padC[4];
+    u32 unk10;
+} obj149FireA_StructInner;
+
+typedef struct obj149FireA_Struct {
+    u8 pad0[0x38];
+    obj149FireA_StructInner *unk38;
+    u8 pad3C[0x60];
+    u16 unk9C;
+    u16 unk9E;
+} obj149FireA_Struct;
+
+void obj149FireA(obj149FireA_Struct *arg0, s32 arg1) {
+    s32 sp7C;
+    s32 sp78;
+    s32 sp74;
+    s32 sp70;
+    s32 sp6C;
+    s32 sp68;
+    s32 sp64;
+    s32 sp60;
+    s32 sp5C;
+    s32 temp_v1;
+    obj149FireA_StructInner *temp_v1_2;
+    obj149FireA_StructInner *temp_v1_3;
+
+    arg0->unk9E++;
+    if ((s32)arg0->unk9E % 3 == 0) {
+        arg0->unk9C--;
+        temp_v1 = randInt(0x7B) & 3;
+        switch (temp_v1) {
+        case 0:
+        sp6C = randInt(0xA);
+        sp70 = randInt(0xA);
+        sp74 = randInt(0xA);
+        sp78 = randInt(15);
+        temp_v1_2 = arg0->unk38;
+        func_80129FB8((f32)(((f64)sp6C + (f64)(f32)temp_v1_2->unk6 / 10.0) - 5.0),
+                     (f32)(((f64)sp70 + (f64)(f32)temp_v1_2->unk8 / 10.0) - 5.0),
+                     (f32)(((f64)sp74 + (f64)(f32)temp_v1_2->unkA / 10.0) - 5.0),
+                     0.0f, 0.0f, 0.0f, 0.0f, 75, 75, 75, 50, 50, 50, 128, 8,
+                     (f32)((f64)(f32)sp78 / 20.0), 10, 0);
+        return;
+        case 1:
+            sp7C = 9;
+            break;
+        case 2:
+            sp7C = 0xC;
+            break;
+        case 3:
+            sp7C = 0xD;
+            break;
+        }
+        sp5C = randInt(10);
+        sp60 = randInt(10);
+        sp64 = randInt(10);
+        sp68 = randInt(128);
+        sp6C = randInt(31);
+        sp70 = randInt(31);
+        sp74 = randInt(31);
+        sp78 = randInt(15);
+        temp_v1_3 = arg0->unk38;
+        func_80129FB8((f32)(((f64)sp5C + (f64)(f32)temp_v1_3->unk6 / 10.0) - 5.0),
+                     (f32)(((f64)sp60 + (f64)(f32)temp_v1_3->unk8 / 10.0) - 5.0),
+                     (f32)(((f64)sp64 + (f64)(f32)temp_v1_3->unkA / 10.0) - 5.0),
+                     0.0f, 0.0f, 0.0f, 0.0f, 255, 255, sp68, sp6C + 224, sp70, sp74, 255, 8,
+                     (f32)((f64)(f32)sp78 / 30.0), sp7C, 0);
+    }
+    if (func_80133A24(arg0->unk38->unk10 >> 16) == 0) {
+        gobjSetMidProc(arg0, obj149FireADone);
+    }
+}

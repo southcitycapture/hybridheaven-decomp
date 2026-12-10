@@ -10,8 +10,8 @@ extern u8 D_8008DA88[];
 extern u8 D_801BBBF0[];
 extern u8 D_801E4070[];
 extern func_80358964_StructA *D_8038CC10;
-void func_800058DC(void *arg0, void *arg1);
-extern s32 func_80006214(void *);
+void gobjSetMidProc(void *arg0, void *arg1);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_801DB6B8(s32, s32, u8);
 void func_80359F08(void *arg0, s32 arg1);
 
@@ -39,7 +39,7 @@ typedef struct func_80359DAC_Hw {
 
 extern u8 D_80385590[];
 extern u16 func_80011590(s32);
-extern void func_8013B808(void *, void *, s32);
+extern void modelPlayVoiceResetExtra(void *, void *, s32);
 extern void func_80359698(void *, void *);
 
 void func_80359DAC(void *arg0, s32 arg1) {
@@ -52,10 +52,10 @@ void func_80359DAC(void *arg0, s32 arg1) {
         var_s0 = ((func_80359DAC_Base *)D_801BBBF0)->unkEC;
     }
     temp_v1 = ((func_80359DAC_Obj *)var_s0)->unk5C;
-    func_80006214(var_s0);
+    gobjCollectDobjs(var_s0);
     if (((func_80359DAC_Obj *)temp_v1)->unk80 == 0) {
         if (((func_80359DAC_Obj *)temp_v1)->unk20 == 0) {
-            func_8013B808(var_s0, D_8008DA88, 0);
+            modelPlayVoiceResetExtra(var_s0, D_8008DA88, 0);
         } else if (((func_80359DAC_Obj *)temp_v1)->unk7C == (s32)D_80385590) {
             if (((func_80359DAC_Obj *)temp_v1)->unk20 == func_80011590(3)) {
                 ((func_80359DAC_Hw *)D_8038CC10)->unk4C++;
@@ -69,7 +69,7 @@ void func_80359DAC(void *arg0, s32 arg1) {
     func_801DB6B8(var_s0, (s32)D_8008DA88, 0);
     if (((func_80359DAC_Obj *)temp_v1)->unk7C == (s32)D_801E4070 && ((func_80359DAC_Obj *)temp_v1)->unk80 == 0) {
         func_80359698(var_s0, D_8008DA88);
-        func_800058DC(arg0, func_80359F08);
+        gobjSetMidProc(arg0, func_80359F08);
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
 }

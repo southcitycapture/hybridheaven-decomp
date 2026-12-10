@@ -1,6 +1,6 @@
 #include "common.h"
 extern f32 func_8001EAD0(s16);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80133A24(s32);
 typedef struct func_80251820_Args { s32 unk0; } func_80251820_Args;
 void func_802569D0(s32 arg0, func_80251820_Args *arg1);
@@ -32,6 +32,6 @@ void func_802567F0(func_802567F0_Arg0 *arg0, func_802567F0_StructA **arg1)
   (*arg1)->unk30->unk4D = (u32) ((func_8001EAD0(a) * 127.0f) + 128.0f);
   if (func_80133A24(0x138) != 0)
   {
-    func_800058DC(arg0, func_802569D0);
+    gobjSetMidProc(arg0, func_802569D0);
   }
 }

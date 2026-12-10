@@ -14,7 +14,7 @@ typedef struct {
 
 s32 func_8012C97C(u16, u16);
 s32 func_80133A24(s32);
-void func_80150314(void *, s32);
+void doorSetKind(void *, s32);
 extern u8 D_8018295A[];
 extern u8 D_8018295C[];
 
@@ -27,7 +27,7 @@ void func_801D6AD0(func_801D6AD0_Struct *arg0, s32 arg1) {
     if (func_80133A24(0xA) != 0) {
         arg0->unk94 = 0.0f;
         arg0->unk74 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295C + arg0->unk90 * 0x14));
-        func_80150314(arg0, 2);
+        doorSetKind(arg0, 2);
     }
 }
 
@@ -53,7 +53,7 @@ void func_801D6BC4(struct func_801D6BC4_Struct *arg0, s32 arg1) {
     if (func_80133A24(0xA) != 0) {
         arg0->unk94 = 0.0f;
         arg0->unk74 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295C + arg0->unk90 * 0x14));
-        func_80150314(arg0, 2);
+        doorSetKind(arg0, 2);
     }
 }
 
@@ -228,11 +228,11 @@ void func_801D7040(u8 *arg0, s32 arg1) {
 }
 
 
-extern void func_80020718(s32 arg0);
+extern void sndPlay(s32 arg0);
 
 void func_801D7078(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 2) {
-        func_80020718(0x1F7);
+        sndPlay(0x1F7);
         func_801FC720(0x69D, 2, 1);
     }
 }
@@ -243,7 +243,7 @@ extern void func_800208C4(s32);
 void func_801D70BC(void *arg0, s32 arg1) {
     if (((u8 *)arg0)[0x92] == 1) {
         func_800208C4(0x1B);
-        func_80020718(0x69C);
+        sndPlay(0x69C);
         return;
     }
     func_800208C4(0x1A);
@@ -270,10 +270,10 @@ void func_801D714C(s32 arg0, s32 arg1) {
 s32 func_801505AC(s32);
 
 void func_801D7174(s32 arg0, s32 arg1) {
-    func_80150314(func_801505AC(0), 0xD);
-    func_80150314(func_801505AC(1), 0xB);
-    func_80150314(func_801505AC(2), 0xA);
-    func_80150314(func_801505AC(3), 0xC);
+    doorSetKind(func_801505AC(0), 0xD);
+    doorSetKind(func_801505AC(1), 0xB);
+    doorSetKind(func_801505AC(2), 0xA);
+    doorSetKind(func_801505AC(3), 0xC);
 }
 
 
@@ -285,7 +285,7 @@ typedef struct {
 
 void func_801D71E4(func_801D71E4_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x20);
+        sndPlay(0x20);
     }
 }
 
@@ -332,7 +332,7 @@ void func_801D72D4(func_801D72D4_Struct *arg0, s32 arg1) {
 
 
 void func_801D7308(s32 arg0, s32 arg1) {
-    func_80020718(8);
+    sndPlay(8);
 }
 
 
@@ -344,7 +344,7 @@ typedef struct {
 
 void func_801D7330(func_801D7330_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
-        func_80020718(0x6BA);
+        sndPlay(0x6BA);
     }
 }
 
@@ -357,7 +357,7 @@ typedef struct {
 
 void func_801D7364(func_801D7364_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x6BA);
+        sndPlay(0x6BA);
     }
 }
 
@@ -365,7 +365,7 @@ void func_801D7364(func_801D7364_Struct *arg0, s32 arg1) {
 
 void func_801D7398(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 2) {
-        func_80020718(0x6BA);
+        sndPlay(0x6BA);
         func_801FC720(0x6AA, 2, 1);
     }
 }
@@ -404,7 +404,7 @@ void func_801D7464(struct func_801D7464_Struct *arg0, s32 arg1) {
     if (D_801BBCDC[0xA] == 3) {
         arg0->unk91 |= 8;
         arg0->unk9E = 0x76;
-        func_80020718(8);
+        sndPlay(8);
     }
 }
 
@@ -426,7 +426,7 @@ void func_801D74C0(struct func_801D74C0_Struct *arg0, s32 arg1) {
     if (D_801BBCDC[0xA] == 4) {
         arg0->unk91 |= 8;
         arg0->unk9E = 0x76;
-        func_80020718(8);
+        sndPlay(8);
     }
 }
 
@@ -443,7 +443,7 @@ void func_801D750C(struct func_801D750C_Struct *arg0, s32 arg1) {
     if (D_801BBCDC[0xA] == 4) {
         arg0->unk91 |= 8;
         arg0->unk9E = 0x76;
-        func_80020718(8);
+        sndPlay(8);
     }
 }
 
@@ -456,7 +456,7 @@ typedef struct {
 
 void func_801D7558(func_801D7558_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
-        func_80020718(0x6BA);
+        sndPlay(0x6BA);
     }
 }
 
@@ -506,7 +506,7 @@ struct func_801D769C_Struct {
     u8 unk92;
 };
 
-s32 func_8012FF58();
+s32 roomGetStartRoom();
 
 void func_801D769C(struct func_801D769C_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
@@ -514,7 +514,7 @@ void func_801D769C(struct func_801D769C_Struct *arg0, s32 arg1) {
         func_800208C4(0x2C);
         return;
     }
-    if (func_8012FF58() < 0x46) {
+    if (roomGetStartRoom() < 0x46) {
         func_800208C4(0x2D);
         return;
     }
@@ -631,7 +631,7 @@ void func_801D7960(struct func_801D7960_Struct *arg0, s32 arg1) {
         if ((temp_v0 == 0) || (temp_v0 == 7)) {
             func_801FCBA8(0x38);
         }
-        func_80020718(0x17B);
+        sndPlay(0x17B);
     }
 }
 
@@ -664,7 +664,7 @@ typedef struct {
 
 void func_801D7A64(func_801D7A64_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x17C);
+        sndPlay(0x17C);
     }
 }
 
@@ -779,7 +779,7 @@ typedef struct {
 
 void func_801D7D30(func_801D7D30_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x6B9);
+        sndPlay(0x6B9);
         func_800208C4(0x53);
         return;
     }
@@ -789,7 +789,7 @@ void func_801D7D30(func_801D7D30_Struct *arg0, s32 arg1) {
 
 void func_801D7D7C(u8 *arg0, s32 arg1) {
     if (arg0[0x92] != 1) {
-        func_80020718(0x6B9);
+        sndPlay(0x6B9);
     }
 }
 
@@ -802,7 +802,7 @@ typedef struct {
 
 void func_801D7DB0(func_801D7DB0_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x6B9);
+        sndPlay(0x6B9);
     }
 }
 
@@ -1027,7 +1027,7 @@ case3:
     g = (f64) arg0->unk94 + p->unk8;
     arg0->unk94 = g;
     if ((f32) (u32) p->unk6 <= g) {
-        func_80150314(arg0, 0xE);
+        doorSetKind(arg0, 0xE);
         arg0->unkA0 = 8;
         func_801C3B5C();
         return 0;
@@ -1594,7 +1594,7 @@ typedef struct {
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8014F358(f32, f32);
+extern s32 doorWalkPlayerThrough(f32, f32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3B5C(void);
 extern func_801D8948_Struct14 D_8018294C[];
@@ -1694,7 +1694,7 @@ c1:
     arg0->unk24->unk30->unkC -= func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)D_8018294C[arg0->unk90].unk8;
     e = &D_8018294C[arg0->unk90];
     arg0->unk94 = t = arg0->unk94 + (f64)e->unk8;
-    if ((f32)(u32)e->unk6 <= t && func_8014F358(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
+    if ((f32)(u32)e->unk6 <= t && doorWalkPlayerThrough(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
         arg0->unk93 = 2;
         arg0->unk94 = 0.0f;
     }
@@ -1834,7 +1834,7 @@ c1:
     arg0->unk24->unk30->unkC -= func_8001EAD0(arg0->unk24->unk30->unk12) * (f64)D_8018294C[arg0->unk90].unk8;
     e = &D_8018294C[arg0->unk90];
     arg0->unk94 = t = arg0->unk94 + (f64)e->unk8;
-    if ((f32)(u32)e->unk6 <= t && func_8014F358(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
+    if ((f32)(u32)e->unk6 <= t && doorWalkPlayerThrough(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
         arg0->unk93 = 2;
         arg0->unk94 = 0.0f;
     }
@@ -1894,7 +1894,7 @@ typedef struct {
     u8 unk93;
     f32 unk94;
 } func_801D91D0_Struct;
-extern void func_8014F940(void *);
+extern void doorStartPassCamera(void *);
 
 s32 func_801D91D0(func_801D91D0_Struct *arg0, s32 arg1) {
     s32 v;
@@ -1912,7 +1912,7 @@ c1:
     t = (f64)arg0->unk94 + (f64)p->unk8;
     arg0->unk94 = t;
     if (p->unk6 <= t) {
-        if (func_8014F358(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
+        if (doorWalkPlayerThrough(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
             arg0->unk93 = 2;
             arg0->unk94 = 0.0f;
         }
@@ -1926,7 +1926,7 @@ c2:
     arg0->unk94 = arg0->unk94 + 1.0f;
     if (v != 0) {
         if (func_80133A24(0x7A) != 0) {
-            func_8014F940(arg0);
+            doorStartPassCamera(arg0);
         }
     }
     if (func_801C3B5C() == 4) {
@@ -1966,7 +1966,7 @@ struct func_801D95C0_Struct {
     u8 pad3C[0x90 - 0x3C];
     u8 unk90; u8 unk91; u8 pad92; u8 unk93; f32 unk94; s32 unk98;
 };
-extern s32 func_8014F330(void *);
+extern s32 doorIsPlayerTarget(void *);
 extern void func_801C3B7C(s32);
 
 s32 func_801D95C0(struct func_801D95C0_Struct *arg0, s32 arg1) {
@@ -1974,7 +1974,7 @@ s32 func_801D95C0(struct func_801D95C0_Struct *arg0, s32 arg1) {
     f32 t;
 
     if (func_80133A24(0x7F) != 0) {
-        func_80150314(arg0, 0x2A);
+        doorSetKind(arg0, 0x2A);
         arg0->unk91 = 0;
         arg0->unk98 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295A + arg0->unk90 * 0x14));
         return 0;
@@ -1985,11 +1985,11 @@ s32 func_801D95C0(struct func_801D95C0_Struct *arg0, s32 arg1) {
     if (arg0->unk93 != 3) goto end;
     goto c3;
 c0:
-    if (func_8014F330(arg0) != 0) {
+    if (doorIsPlayerTarget(arg0) != 0) {
         func_801C3B7C(0);
         arg0->unk93 = 1;
         arg0->unk94 = 0.0f;
-        func_80020718(0x122);
+        sndPlay(0x122);
     }
     goto end;
 c1:
@@ -2004,11 +2004,11 @@ c1:
     }
     goto end;
 c2:
-    if (func_8014F330(arg0) != 0) {
+    if (doorIsPlayerTarget(arg0) != 0) {
         func_801C3B7C(0);
         arg0->unk93 = 3;
         arg0->unk94 = 0.0f;
-        func_80020718(0x122);
+        sndPlay(0x122);
     }
     goto end;
 c3:
@@ -2207,7 +2207,7 @@ c1:
     entry = &D_8018294C[arg0->unk90];
     v = arg0->unk94 = (f64)arg0->unk94 + (f64)entry->unk8;
     if ((f32)entry->unk6 <= v) {
-        if (func_8014F358(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
+        if (doorWalkPlayerThrough(D_801BBBF0.unk198, D_801BBBF0.unk1A0) != 0) {
             arg0->unk93 = 2;
             arg0->unk94 = 0.0f;
         }
@@ -2215,7 +2215,7 @@ c1:
     goto end;
 c2:
     if (arg0->unk92 == 2) {
-        if (arg0->unk94++ == 5.0f) func_8014F940(arg0);
+        if (arg0->unk94++ == 5.0f) doorStartPassCamera(arg0);
     }
     if (func_801C3044() == 0) {
         func_801C2F0C(1, 0);
@@ -2363,7 +2363,7 @@ s32 func_801D9F00(func_801D9F00_Struct *arg0, s32 arg1)
     const u8 *movementKind;
 
     if (arg0->kind == 0x64 && func_80133A24(0x147) != 0) {
-        func_80150314(arg0, 0x67);
+        doorSetKind(arg0, 0x67);
         arg0->flag = 0;
         arg0->handle = func_8012C97C(arg0->id, SETTINGS[arg0->kind].anim);
         return 0;
@@ -2375,7 +2375,7 @@ s32 func_801D9F00(func_801D9F00_Struct *arg0, s32 arg1)
     if (arg0->state == 3) goto state3;
     return 1;
 state0:
-    if (func_8014F330(arg0) != 0) {
+    if (doorIsPlayerTarget(arg0) != 0) {
         func_801C3B7C(0);
         arg0->state = 1;
         arg0->timer = 0.0f;
@@ -2386,7 +2386,7 @@ state0:
         }
         if (arg0->kind == 0x65) {
             func_80133980(0x141);
-            func_80020718(0x6B9);
+            sndPlay(0x6B9);
         }
     }
     goto done;
@@ -2401,7 +2401,7 @@ state1:
     }
     goto done;
 state2:
-    if (func_8014F330(arg0) != 0) {
+    if (doorIsPlayerTarget(arg0) != 0) {
         func_801C3B7C(0);
         arg0->state = 3;
         arg0->timer = 0.0f;
@@ -2581,7 +2581,7 @@ typedef struct {
 
 void func_801DA890(func_801DA890_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x6AB);
+        sndPlay(0x6AB);
     }
 }
 
@@ -2594,7 +2594,7 @@ typedef struct {
 
 void func_801DA8C4(func_801DA8C4_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
-        func_80020718(0x6AB);
+        sndPlay(0x6AB);
     }
 }
 
@@ -2607,7 +2607,7 @@ typedef struct {
 
 void func_801DA8F8(func_801DA8F8_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x6AB);
+        sndPlay(0x6AB);
     }
 }
 
@@ -2626,7 +2626,7 @@ typedef struct {
 
 void func_801DA954(func_801DA954_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x6AB);
+        sndPlay(0x6AB);
     }
 }
 
@@ -2659,7 +2659,7 @@ typedef struct {
 
 void func_801DAA10(func_801DAA10_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x65B);
+        sndPlay(0x65B);
     }
 }
 
@@ -2672,7 +2672,7 @@ typedef struct {
 
 void func_801DAA44(func_801DAA44_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
-        func_80020718(0x65B);
+        sndPlay(0x65B);
     }
 }
 
@@ -2709,7 +2709,7 @@ typedef struct {
 
 void func_801DAB18(func_801DAB18_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
-        func_80020718(0x64E);
+        sndPlay(0x64E);
     }
 }
 
@@ -2722,7 +2722,7 @@ typedef struct {
 
 void func_801DAB4C(func_801DAB4C_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 1) {
-        func_80020718(0x64E);
+        sndPlay(0x64E);
     }
 }
 
@@ -2735,14 +2735,14 @@ typedef struct {
 
 void func_801DAB80(func_801DAB80_Struct *arg0, s32 arg1) {
     if (arg0->unk92 == 2) {
-        func_80020718(0x64E);
+        sndPlay(0x64E);
     }
 }
 
 
 
 void func_801DABB4(s32 arg0, s32 arg1) {
-    func_80020718(416);
+    sndPlay(416);
 }
 
 
@@ -2750,8 +2750,8 @@ void func_801DABB4(s32 arg0, s32 arg1) {
 void func_801DABDC(u8 *arg0, s32 arg1) {
     if (arg0[0x92] == 1) {
         func_80133980(0x287);
-        func_80020718(0x649);
-        func_80020718(0x6C0);
+        sndPlay(0x649);
+        sndPlay(0x6C0);
     }
 }
 

@@ -45,7 +45,7 @@ typedef struct func_80373634_Struct {
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_80005700();
+extern void gobjDestroy();
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 func_8035AFEC(s32, u8);
@@ -104,8 +104,8 @@ void func_80373634(func_80373634_Struct *arg0, s32 arg1) {
         }
     }
     if ((s32) arg0->unk4C >= (s32) arg0->unk4E) {
-extern void func_80005700();
+extern void gobjDestroy();
         D_8038CC10 = 0;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

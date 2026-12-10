@@ -25,7 +25,7 @@ typedef struct func_80371A40_Struct {
     func_80371A40_Sub *unk5C;
 } func_80371A40_Struct;
 
-extern void *func_80005670();
+extern void *gobjCreateChild();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -45,7 +45,7 @@ void func_80371A40(func_80371A40_Struct *arg0, Vec3f v) {
     if ((temp_v0->unk9C == 1) || (temp_v0->unk9C == 2)) {
         temp_v0->unk9C = 3;
     }
-    temp_v0_2 = func_80005670(arg0, D_80387BEC, var_a2);
+    temp_v0_2 = gobjCreateChild(arg0, D_80387BEC, var_a2);
     if (temp_v0_2 != NULL) {
         temp_v0_2->unk68 = var_a2;
         temp_v0_2->unk6C = v.x;

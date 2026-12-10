@@ -16,13 +16,13 @@ struct func_80243E38_Struct { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; u8 pad1[
 struct func_80243E38_Mid { u8 pad0[0x2C]; struct func_80243E38_Struct *unk2C; };
 struct func_80243E38_Obj { u8 pad0[0x18]; struct func_80243E38_Mid *unk18; u8 pad1[0x8]; struct func_80243E38_Mid *unk24; u8 pad2[0x8]; s32 unk30; u8 pad3[0x28]; struct func_80246478_Child *unk5C; u8 pad4[0x34]; s16 unk94; };
 extern u16 func_80010454(u32 **, void *, u32);
-extern s32 func_8012CF10(s32, void *, struct func_802438E4_Table, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 func_8012CF10(s32, void *, struct obj035Think_Table, s32, s32);
+extern s32 randInt(s32);
 extern void func_8037BB4C(s16, f32, f32, s16);
 extern f32 D_8024AAE0;
 extern f32 D_8024AAE4;
 extern s16 D_8024AB46;
-extern struct func_802438E4_Table D_8024850C;
+extern struct obj035Think_Table D_8024850C;
 extern u8 func_80244988[];
 extern u8 func_802448C8[];
 extern u8 func_8024412C[];
@@ -37,21 +37,21 @@ void func_80243E38(struct func_80243E38_Obj *arg0, s32 arg1) {
     f32 a, b, c, t;
 
     sp54 = arg0->unk5C;
-    if (func_80242890() == 0) {
+    if (obj035CheckEvents() == 0) {
         if (arg0->unk30 & 0x10) {
             sp54->unk78 = 1;
             s = arg0->unk24->unk2C;
             func_80127430(s->unk4, s->unk8, *(s32 *)&s->unkC, 0x337, 1.2f, 1.0f);
-            func_800058DC(arg0, func_80244988);
+            gobjSetMidProc(arg0, func_80244988);
             return;
         }
         if (arg0->unk30 & 0x80) {
             sp54->unk78 = 1;
             if (func_80133A24(0x4F) != 0 && D_801BBBF4 == 0x10) {
-                func_800058DC(arg0, func_80244988);
+                gobjSetMidProc(arg0, func_80244988);
                 return;
             }
-            func_800058DC(arg0, func_802448C8);
+            gobjSetMidProc(arg0, func_802448C8);
             return;
         }
         func_8013A334(sp48, arg1, sp54, 0xC);
@@ -76,8 +76,8 @@ void func_80243E38(struct func_80243E38_Obj *arg0, s32 arg1) {
             func_80010550(arg1, sp54);
             if (((u8 *)((struct func_80243E38_Obj *)arg1)->unk18->unk2C)[0x6A] != 0) {
                 sp54->unk78 = 1;
-                arg0->unk94 = func_8012C6B4(0x40) + 0x10;
-                func_800058DC(arg0, func_8024412C);
+                arg0->unk94 = randInt(0x40) + 0x10;
+                gobjSetMidProc(arg0, func_8024412C);
             }
         }
     }

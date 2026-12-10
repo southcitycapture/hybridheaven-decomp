@@ -29,8 +29,8 @@ void func_802463F0(struct func_802463F0_StructO *arg0, struct func_802463F0_Stru
     s32 l[4];
     *(func_802408F0_V *)l = D_80164F40;
     l[1] =0x80000600;
-    func_80005E44(arg0, l);
-    func_80006214(arg0);
+    dobjCreate(arg0, l);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 2);
     func_8012D918(arg0, 0x2DD, 0x14, 0, 0);
     (*arg1)->unk30->unk24 = 0x60300;
@@ -49,5 +49,5 @@ void func_802463F0(struct func_802463F0_StructO *arg0, struct func_802463F0_Stru
     (*arg1)->unk30->unk4D = 0x20;
     (*arg1)->unk30->unk4E = 0;
     arg0->unk3C = 0;
-    func_800058DC(arg0, (void (*)(void))func_80246598);
+    gobjSetMidProc(arg0, (void (*)(void))func_80246598);
 }

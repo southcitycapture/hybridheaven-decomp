@@ -10,7 +10,7 @@ typedef struct cpuPoisonSacManAttackThink_StructG {
 extern cpuPoisonSacManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s16 func_80228C20(void *);
+extern s16 battleAngleToOpponent(void *);
 
 
 
@@ -217,7 +217,7 @@ void cpuPoisonSacManMove(cpuPoisonSacManMove_StructActor *arg0, cpuPoisonSacManM
                     a1->u30.b[2] = a1->u30.b[2] & 0xFFFC;
                     *(u16 *)&sp50[2] = 0x8000;
                     arg0->unk91 = 0;
-                    arg0->unk96 = func_80228C20(arg0);
+                    arg0->unk96 = battleAngleToOpponent(arg0);
                     arg0->unkAC = 0;
                     return;
                 }
@@ -227,8 +227,8 @@ void cpuPoisonSacManMove(cpuPoisonSacManMove_StructActor *arg0, cpuPoisonSacManM
             arg0->unk90 = arg0->unk90 + 1;
             a1->unk328 = 3;
             a1->unk329 = 0;
-            sp40 = (func_8001EB64(func_80228C20(arg0) + 0x800) * 80.0f) / 20.0;
-            sp30 = (func_8001EAD0(func_80228C20(arg0) + 0x800) * 80.0f) / 20.0;
+            sp40 = (func_8001EB64(battleAngleToOpponent(arg0) + 0x800) * 80.0f) / 20.0;
+            sp30 = (func_8001EAD0(battleAngleToOpponent(arg0) + 0x800) * 80.0f) / 20.0;
             a1->unk32A = (s16)(func_8001EF38(sp40, sp30) - sp54) & 0x1FFF;
             if (a1->u38.b31 && a1->u38.b28) {
                 arg0->unk92 = 4;
@@ -251,7 +251,7 @@ void cpuPoisonSacManMove(cpuPoisonSacManMove_StructActor *arg0, cpuPoisonSacManM
             }
             arg0->unk98 = arg0->unk98 - 1;
             if (arg0->unk98 == 0) {
-                arg0->unk96 = func_80228C20(arg0);
+                arg0->unk96 = battleAngleToOpponent(arg0);
                 arg0->unkAC = 0;
             }
             return;

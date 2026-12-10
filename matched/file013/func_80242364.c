@@ -13,6 +13,6 @@ void func_80242364(struct func_80242364_Struct *arg0, s32 arg1) {
         *(s32 *) (D_801BCAE0 + 0x20) = 0x2A80003;
         arg0->unk94 = 0x1F;
         func_80020744(0x1BE);
-        func_800058DC(arg0, (void *) func_802423C0);
+        gobjSetMidProc(arg0, (void *) func_802423C0);
     }
 }

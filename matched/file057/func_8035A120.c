@@ -7,7 +7,7 @@ typedef struct func_8035A070_StructCopy {
 } func_8035A070_StructCopy;
 extern func_8035A070_StructCopy D_8038CBC0;
 extern func_8035A070_StructCopy D_8038CBE8;
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 
 
 typedef struct func_8035A120_StructArg {
@@ -100,7 +100,7 @@ void func_8035A120(func_8035A120_StructArg *arg0, s32 arg1) {
         } else if (var_v1->unk30.f20) {
             col.a = 0;
         } else {
-            func_800058DC(arg0, (void *) func_8035A310);
+            gobjSetMidProc(arg0, (void *) func_8035A310);
             return;
         }
         if (var_v1->unk32E != 0) {

@@ -15,10 +15,10 @@ typedef struct func_80249A58_StructTbl {
     u8 pad1[0x13];
 } func_80249A58_StructTbl;
 extern struct func_80249A58_StructTbl D_8025C728[];
-extern void func_80005700(void *);
-extern void func_800058DC(void *, void *);
+extern void gobjDestroy(void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80005F6C(void *, void *);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_8001F74C();
@@ -153,7 +153,7 @@ void func_8024AAEC(func_8024AAEC_StructArg *arg0, func_8024AAEC_StructObj **arg1
     D_801BBBF0.unk104++;
 loop:
     if (func_80005F6C(arg0, D_80164F40) == 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         D_8025C728[arg0->unk90].unk0 = 0;
         return;
     }
@@ -161,7 +161,7 @@ loop:
     if (i != 11) {
         goto loop;
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     arg0->unk44 = 10.0f;
     base = ((func_8024AAEC_StructGlobal *)D_8025C6F0)->unk24->unk2C->unk12;
     switch (arg0->unk92) {
@@ -189,9 +189,9 @@ loop:
     arg0->unk2C |= 0x60;
     if (D_8025C6F0 != NULL) {
         value = ((func_8024AAEC_StructGlobal *)D_8025C6F0)->unk5C;
-        func_80006214(D_8025C6F0);
+        gobjCollectDobjs(D_8025C6F0);
         func_8013A334(pos, (s32)arg1, value, 6);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
     }
     func_8012C89C(arg0, 0, 3, 4);
     func_8012CF8C(arg0, (s32)(*arg1)->unk30->unk40, 0x3D0, 6);
@@ -217,5 +217,5 @@ loop:
     arg0->unk92 = 2;
     arg0->unk94 = 0;
     func_80248D10((struct func_80248D10_Struct *)arg0);
-    func_800058DC(arg0, (void *)func_8024AF84);
+    gobjSetMidProc(arg0, (void *)func_8024AF84);
 }

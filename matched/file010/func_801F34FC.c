@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 void func_801F34FC(struct func_801F290C_O *arg0, s32 arg1) {
     struct func_801F290C_S *s;
     struct func_801F290C_S *p;
@@ -20,5 +20,5 @@ void func_801F34FC(struct func_801F290C_O *arg0, s32 arg1) {
     }
     arg0->unkA0 = 0.0f;
     arg0->unkA4 = 0.0f;
-    func_800058DC((s32)arg0, obj050Main);
+    gobjSetMidProc((s32)arg0, obj050Main);
 }

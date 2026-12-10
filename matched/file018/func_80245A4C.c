@@ -7,7 +7,7 @@ typedef struct func_80246E60_StructGlobal {
 } func_80246E60_StructGlobal;
 extern func_80246E60_StructGlobal D_80258F3C;
 extern u32 D_8025C708;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern s32 func_8001EF38(f32, f32);
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
@@ -77,7 +77,7 @@ void func_80245A4C(func_80245A4C_Struct *arg0, s32 arg1) {
                 work.inner->unk78 = 1;
                 work.node = arg0->unk24->unk2C;
                 func_80127430(work.node->unk4, work.node->unk8, work.node->unkC, 0x66A, 1.79999995f, 1.0f);
-                func_800058DC(arg0, func_80245B90);
+                gobjSetMidProc(arg0, func_80245B90);
             }
             func_8012A7F4(arg0, work.goalX, work.goalZ, 0x40);
         }

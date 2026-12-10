@@ -62,5 +62,5 @@ void func_8035B9AC(func_8035B9AC_Arg *arg0, s32 arg1) {
     func_801CE1C8(arg0, 0x29, *(s32 *)&arg0->unk6C, *(s32 *)&arg0->unk70, arg0->unk74, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 2, 0x28, 0.0500000007f, 0.0500000007f, 0.0500000007f, 0.0f, 5);
     func_802254F8(arg0, 0x3C, 4);
     arg0->unk3E = 0;
-    func_800058DC(arg0, func_8035BCCC);
+    gobjSetMidProc(arg0, func_8035BCCC);
 }

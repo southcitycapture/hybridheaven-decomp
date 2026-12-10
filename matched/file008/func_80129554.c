@@ -5,7 +5,7 @@ extern func_801293C8_G D_801BBBF0;
 typedef struct func_801293C8_A { u8 pad[0xC]; u16 unkC; } func_801293C8_A;
 typedef struct func_801293C8_Arg { u8 pad[0x5C]; func_801293C8_A *unk5C; } func_801293C8_Arg;
 void func_801293C8(func_801293C8_Arg *arg0, f32 arg1);
-extern s8 func_8012C6B4(s32);
+extern s8 randInt(s32);
 extern void *func_8013A334(void *, void *, void *, u16);
 
 
@@ -51,7 +51,7 @@ typedef struct func_80129554_StructGlobal {
     u16 unkBA0;
 } func_80129554_StructGlobal;
 extern void func_80020744(s32);
-extern void func_800062F8(void *, u32);
+extern void dobjSetPriority(void *, u32);
 extern func_80129554_StructActor *D_8012A0F0(void *, f32, f32, f32, f32, s32);
 #define SPAWN D_8012A0F0
 extern u8 D_8017AFE8[];
@@ -86,7 +86,7 @@ s32 func_80129554(func_80129554_StructActor *arg0, s32 arg1, s32 arg2)
         func_80020744(0x136);
         G->unkB9C = 0x5F;
         G->unkB9E = 0;
-        func_800062F8(B_8008DA88, 0x80000900);
+        dobjSetPriority(B_8008DA88, 0x80000900);
         for (i = 1; i < info->count; i++) {
             if (base[i] < 0) continue;
             MODEL(i)->render->flags |= 0x100;
@@ -101,9 +101,9 @@ s32 func_80129554(func_80129554_StructActor *arg0, s32 arg1, s32 arg2)
         G->unkB9E += 3;
         func_801293C8((func_801293C8_Arg *)arg0, (f32)(u32)G->unkB9E * 0.015625);
         func_801293C8((func_801293C8_Arg *)arg0, (f32)(u32)G->unkB9E * 0.0078125);
-        red = func_8012C6B4(20) + (f32)(u32)G->unkB9E * 1.5;
-        green = func_8012C6B4(20) + G->unkB9E;
-        blue = func_8012C6B4(20) + G->unkB9E;
+        red = randInt(20) + (f32)(u32)G->unkB9E * 1.5;
+        green = randInt(20) + G->unkB9E;
+        blue = randInt(20) + G->unkB9E;
         if (arg1 < red) red = arg1;
         if (arg1 < green) green = arg1;
         if (arg1 < blue) blue = arg1;
@@ -139,8 +139,8 @@ s32 func_80129554(func_80129554_StructActor *arg0, s32 arg1, s32 arg2)
 
                 obj->kind = 0;
 
-                obj->p1 = func_8012C6B4(2) + 2;
-                obj->p2 = func_8012C6B4(2) + 2;
+                obj->p1 = randInt(2) + 2;
+                obj->p2 = randInt(2) + 2;
                 obj->p3 = 2;
                 func_8013A334(pos.i, D_8008DA88, info, i);
                 obj->model->effect->r = 255;

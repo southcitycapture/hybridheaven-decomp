@@ -9,8 +9,8 @@ typedef struct func_801CC660_Struct {
     u16 unk4E;
 } func_801CC660_Struct;
 extern func_801CC660_Struct *D_801E4080;
-extern void *func_80005670(void *, void *);
-extern void func_800058DC(void *, void *);
+extern void *gobjCreateChild(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 struct func_801CBE04_Inner {
     u8 pad[0xC];
     u16 unkC;
@@ -42,9 +42,9 @@ void func_801CC9B0(struct func_801CC9B0_Struct *arg0, void **arg1) {
         var_v0 = D_801BC3D8;
     }
     saved[3] = var_v0[0x2D9];
-    D_801E4080 = func_80005670(arg0, D_801E0CE8);
+    D_801E4080 = gobjCreateChild(arg0, D_801E0CE8);
     ((u8 *)D_801E4080)[0x30] = saved[3];
     arg0->unk2C = arg0->unk2C & ~0x80;
     func_801CBE04((void *)arg0, arg1);
-    func_800058DC(arg0, func_801CCA44);
+    gobjSetMidProc(arg0, func_801CCA44);
 }

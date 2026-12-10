@@ -1,27 +1,27 @@
 #include "common.h"
 
 
-void func_801277B0(s32 arg0, s32 arg1) {
+void roomMarkerIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_80127918 func_80127918__func_801277BC
+#define roomMarkerMain roomMarkerMain__roomMarkerInit
 
 extern s32 func_80005F6C(s32, void *);
-extern s32 func_80006214(s32);
-extern void func_800058DC(void *, s32);
+extern s32 gobjCollectDobjs(s32);
+extern void gobjSetMidProc(void *, s32);
 extern u8 D_80164F30[];
-extern void func_80127918(s32 arg0, s32 arg1);
+extern void roomMarkerMain(s32 arg0, s32 arg1);
 
-void func_801277BC(s32 arg0, s32 arg1) {
+void roomMarkerInit(s32 arg0, s32 arg1) {
     func_80005F6C(arg0, D_80164F30);
-    func_80006214(arg0);
-    func_800058DC(arg0, func_80127918);
+    gobjCollectDobjs(arg0);
+    gobjSetMidProc(arg0, roomMarkerMain);
 }
-#undef func_80127918
+#undef roomMarkerMain
 
 /* Readonly diagnostics, formerly D_8018CB20.s. */
 const u8 D_8018CB20[0x28] =
@@ -140,11 +140,11 @@ const u8 D_8018CC04[0x4] =
 const u8 D_8018CC08[0x8] =
     "MEMORY\000";
 
-#define func_80127918 func_80127918__func_80127800
-extern void func_80127918(s32 arg0, s32 arg1);
+#define roomMarkerMain roomMarkerMain__roomMarkerInitAtPos
+extern void roomMarkerMain(s32 arg0, s32 arg1);
 extern u8 D_801BBBF0[];
 
-typedef struct func_80127800_Struct {
+typedef struct roomMarkerInitAtPos_Struct {
     s16 unk0;
     u8 pad2[2];
     f32 unk4;
@@ -159,19 +159,19 @@ typedef struct func_80127800_Struct {
     f32 unk20;
     u8 pad24[4];
     void *unk28;
-} func_80127800_Struct;
+} roomMarkerInitAtPos_Struct;
 
-typedef struct func_80127800_Mid {
+typedef struct roomMarkerInitAtPos_Mid {
     u8 pad[0x2C];
-    func_80127800_Struct *unk2C;
-} func_80127800_Mid;
+    roomMarkerInitAtPos_Struct *unk2C;
+} roomMarkerInitAtPos_Mid;
 
-typedef struct func_80127800_Obj {
+typedef struct roomMarkerInitAtPos_Obj {
     u8 pad[0x24];
-    func_80127800_Mid *unk24;
-} func_80127800_Obj;
+    roomMarkerInitAtPos_Mid *unk24;
+} roomMarkerInitAtPos_Obj;
 
-typedef struct func_80127800_Globals {
+typedef struct roomMarkerInitAtPos_Globals {
     u8 pad[0x112];
     s16 unk112;
     s16 unk114;
@@ -179,72 +179,72 @@ typedef struct func_80127800_Globals {
     s16 unk118;
     s16 unk11A;
     s16 unk11C;
-} func_80127800_Globals;
+} roomMarkerInitAtPos_Globals;
 
 extern u8 D_3000210[];
 
-void func_80127800(void *arg0, func_80127800_Mid **arg1) {
+void roomMarkerInitAtPos(void *arg0, roomMarkerInitAtPos_Mid **arg1) {
     f32 temp;
 
     func_80005F6C((s32) arg0, D_80164F30);
-    func_80006214((s32) arg0);
+    gobjCollectDobjs((s32) arg0);
     if (1) {
         temp = 0.100000001f;
     }
-    ((func_80127800_Obj *) arg0)->unk24->unk2C->unk0 = 0x73;
-    ((func_80127800_Obj *) arg0)->unk24->unk2C->unk28 = D_3000210;
-    ((func_80127800_Obj *) arg0)->unk24->unk2C->unk4 = (f32) ((func_80127800_Globals *) &D_801BBBF0)->unk112;
-    ((func_80127800_Obj *) arg0)->unk24->unk2C->unk8 = (f32) ((func_80127800_Globals *) &D_801BBBF0)->unk114;
-    ((func_80127800_Obj *) arg0)->unk24->unk2C->unkC = (f32) ((func_80127800_Globals *) &D_801BBBF0)->unk116;
-    ((func_80127800_Obj *) arg0)->unk24->unk2C->unk10 = ((func_80127800_Globals *) &D_801BBBF0)->unk118;
-    ((func_80127800_Obj *) arg0)->unk24->unk2C->unk12 = ((func_80127800_Globals *) &D_801BBBF0)->unk11A;
-    ((func_80127800_Obj *) arg0)->unk24->unk2C->unk14 = ((func_80127800_Globals *) &D_801BBBF0)->unk11C;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk0 = 0x73;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk28 = D_3000210;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk4 = (f32) ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk112;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk8 = (f32) ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk114;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unkC = (f32) ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk116;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk10 = ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk118;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk12 = ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk11A;
+    ((roomMarkerInitAtPos_Obj *) arg0)->unk24->unk2C->unk14 = ((roomMarkerInitAtPos_Globals *) &D_801BBBF0)->unk11C;
     (*arg1)->unk2C->unk18 = temp;
     (*arg1)->unk2C->unk1C = temp;
     (*arg1)->unk2C->unk20 = temp;
-    func_800058DC((s32) arg0, (void *) func_80127918);
+    gobjSetMidProc((s32) arg0, (void *) roomMarkerMain);
 }
-#undef func_80127918
+#undef roomMarkerMain
 
 
-void func_80127918(s32 arg0, s32 arg1) {
+void roomMarkerMain(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-#define func_8012798C func_8012798C__func_80127924
+#define roomLightMain roomLightMain__roomLightInit
 
-typedef struct func_80127924_StructB {
+typedef struct roomLightInit_StructB {
     u8 pad0[0x30];
     void *unk30;
-} func_80127924_StructB;
+} roomLightInit_StructB;
 
-typedef struct func_80127924_StructA {
+typedef struct roomLightInit_StructA {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad1[0x30 - 0x28];
-    func_80127924_StructB *unk30;
-} func_80127924_StructA;
+    roomLightInit_StructB *unk30;
+} roomLightInit_StructA;
 
 extern u8 D_80164F40[];
 extern u8 D_8017B768[];
-extern u8 func_8012798C[];
+extern u8 roomLightMain[];
 
-void func_80127924(s32 arg0, func_80127924_StructA **arg1) {
+void roomLightInit(s32 arg0, roomLightInit_StructA **arg1) {
     func_80005F6C(arg0, D_80164F40);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     (*arg1)->unk30->unk30 = D_8017B768;
     (*arg1)->unk24 = -3;
-    func_800058DC(arg0, func_8012798C);
+    gobjSetMidProc(arg0, roomLightMain);
 }
-#undef func_8012798C
+#undef roomLightMain
 
-extern void (*D_80089470)(void);
+extern void (*gOverlayLoadPtr)(void);
 
 
-typedef struct func_8012798C_StructLight {
+typedef struct roomLightMain_StructLight {
     u8 unk0, unk1, unk2, unk3;
     u8 unk4, unk5, unk6, unk7;
     u8 unk8, unk9, unkA, unkB;
@@ -254,19 +254,19 @@ typedef struct func_8012798C_StructLight {
     u8 unk18, unk19, unk1A, unk1B;
     u8 unk1C, unk1D, unk1E, unk1F;
     u8 unk20, unk21, unk22, unk23;
-} func_8012798C_StructLight;
+} roomLightMain_StructLight;
 
-typedef struct func_8012798C_StructPos {
+typedef struct roomLightMain_StructPos {
     u8 pad[0x30];
     f32 x, y, z, a, b, c;
-} func_8012798C_StructPos;
+} roomLightMain_StructPos;
 
-typedef struct func_8012798C_StructObj {
+typedef struct roomLightMain_StructObj {
     u8 pad[0x2C];
-    func_8012798C_StructPos *pos;
-} func_8012798C_StructObj;
+    roomLightMain_StructPos *pos;
+} roomLightMain_StructObj;
 
-typedef struct func_8012798C_StructGlobals {
+typedef struct roomLightMain_StructGlobals {
     u8 pad0[0xE8];
     void *unkE8;
     u8 padEC[0x7C];
@@ -276,24 +276,24 @@ typedef struct func_8012798C_StructGlobals {
     s8 unkF26, unkF27, unkF28;
     u8 unkF29, unkF2A, unkF2B;
     s8 unkF2C, unkF2D, unkF2E, unkF2F, unkF30, unkF31;
-} func_8012798C_StructGlobals;
+} roomLightMain_StructGlobals;
 
-typedef struct func_8012798C_StructVector {
+typedef struct roomLightMain_StructVector {
     s32 x, y, z;
-} func_8012798C_StructVector;
+} roomLightMain_StructVector;
 
 extern s16 D_8008934C;
 extern void *D_801BCD48;
 extern void *D_801BCD4C;
 extern void *D_801BCD50;
-extern func_8012798C_StructLight D_801BCD58;
+extern roomLightMain_StructLight D_801BCD58;
 extern void guLookAtHilite(void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 
-#define S (*(func_8012798C_StructGlobals *)D_801BBBF0)
-#define OBJ ((func_8012798C_StructObj *)S.unkE8)
+#define S (*(roomLightMain_StructGlobals *)D_801BBBF0)
+#define OBJ ((roomLightMain_StructObj *)S.unkE8)
 
-void func_8012798C(s32 arg0, s32 arg1) {
-    func_8012798C_StructVector color;
+void roomLightMain(s32 arg0, s32 arg1) {
+    roomLightMain_StructVector color;
 
     if (OBJ != NULL) {
         D_801BCD58.unk10 = S.unkF26;

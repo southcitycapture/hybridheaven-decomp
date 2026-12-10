@@ -45,12 +45,12 @@ void func_801C36F8(func_801C36F8_StructObj *arg0, s32 arg1) {
     temp->unk12 -= ((func_801C36F8_StructGlobal *)D_801BBBF0)->unkF0C;
     if (func_8012AE54(arg0, ((func_801C36F8_StructGlobal *)D_801BBBF0)->unk198,
                      ((func_801C36F8_StructGlobal *)D_801BBBF0)->unk1A0, 3.0f) == 0) {
-        func_800058DC(arg0, func_801C3174);
+        gobjSetMidProc(arg0, func_801C3174);
         return;
     }
     if (((func_801C36F8_StructGlobal *)D_801BBBF0)->unk1DA == 1U) {
         sp2C->unk78 = 1;
-        func_800058DC(arg0, func_801C3174);
+        gobjSetMidProc(arg0, func_801C3174);
         return;
     }
     if (func_8012CE9C(arg1, (s32)sp2C, D_801E0B20, 10) == 0) {

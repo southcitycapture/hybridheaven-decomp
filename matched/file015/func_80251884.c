@@ -47,6 +47,6 @@ void func_80251884(func_80251884_Arg *arg0, func_80251884_Ref **arg1)
   }
   if (func_80133A24(0x7B) != 0)
   {
-    func_80005700(g);
+    gobjDestroy(g);
   }
 }

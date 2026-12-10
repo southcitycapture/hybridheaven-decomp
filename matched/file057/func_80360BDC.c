@@ -60,9 +60,9 @@ void func_80360BDC(func_80360BDC_Arg0 *arg0, void *arg1) {
             func_8022C0A0((s32)arg0);
         }
         if (var_a3[0x391] != 0) {
-            func_800058DC(arg0, func_80360D0C);
+            gobjSetMidProc(arg0, func_80360D0C);
         } else {
-            func_800058DC(arg0, func_8036104C);
+            gobjSetMidProc(arg0, func_8036104C);
         }
     }
     var_a3[0x392] = 0;

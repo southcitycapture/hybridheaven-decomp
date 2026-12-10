@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_8008DA88[];
 extern s32 D_801E13D4[];
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3);
 
 
@@ -46,12 +46,12 @@ u8 func_801CDE00(func_801CDE00_Struct *arg0, s32 arg1) {
         data = (s32 *)(arg0->entry->data + 0x40);
         func_8012CF8C(arg0, data, id, value);
         if (arg0->count >= 2) {
-            func_80006214(arg0);
+            gobjCollectDobjs(arg0);
             i = 1;
             if (arg0->count >= 2) {
-                entry = (void **)((u8 *)D_8008DA88 + 4);
+                entry = (void **)&((DObj **)D_8008DA88)[1];
                 do {
-                    *(s32 *)(*(u8 **)((u8 *)*entry + 0x30) + 0x40) = *data;
+                    ((DObj *)*entry)->sdata->seg9 = *data;
                     i++;
                     entry++;
                 } while (i < arg0->count);

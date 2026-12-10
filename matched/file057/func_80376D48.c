@@ -12,7 +12,7 @@ struct func_8037865C_Struct {
     u8 unk54;
     u8 unk55;
 };
-extern struct func_8037865C_Struct D_8017DC40;
+extern struct func_8037865C_Struct gPlayerParams;
 extern u8 D_801BBBF0[];
 extern u8 D_801BC3D8[];
 extern u8 D_80388410[];
@@ -99,7 +99,7 @@ struct func_80376D48_Tables {
     u16 unk882[99];
 };
 
-#define P (*(struct func_80376D48_Player *)&D_8017DC40)
+#define P (*(struct func_80376D48_Player *)&gPlayerParams)
 #define G (*(struct func_80376D48_Global *)D_801BBBF0)
 #define B (*(struct func_80376D48_Battle *)D_801BC3D8)
 #define T (*(struct func_80376D48_Tables *)D_80388410)

@@ -32,7 +32,7 @@ void func_8037DAE0(struct func_8037DAE0_Arg *arg0, s32 arg1) {
     s32 v;
 
     if (arg0->unkB0-- < 0) {
-        func_800058DC(arg0, (void *)func_8037DD2C);
+        gobjSetMidProc(arg0, (void *)func_8037DD2C);
         return;
     }
     arg1 = arg0->unk90;

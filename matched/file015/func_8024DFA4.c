@@ -14,7 +14,7 @@ extern u8 D_80254214[];
 extern u8 D_8025422C[];
 extern u8 D_80254250[];
 extern s32 D_8025A2E4;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 s32 func_800178E8();
 extern void func_800179B0(void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -115,7 +115,7 @@ void func_8024DFA4(struct func_8024DFA4_StructArg *arg0, s32 arg1)
             ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->b,
             ((struct func_8024DFA4_StructCamera *)&D_801BBBF0)->c, 0.0f, 35.0f, -1, -1);
         func_801511C4(D_8025A2E4, D_80254250, 10);
-        func_800058DC(arg0, func_8024E2BC);
+        gobjSetMidProc(arg0, func_8024E2BC);
         break;
     }
 }

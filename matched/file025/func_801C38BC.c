@@ -5,9 +5,9 @@ typedef struct func_801C39E0_StructGfx {
 } func_801C39E0_StructGfx;
 extern func_801C39E0_StructGfx *D_801DA2AC;
 extern func_801C39E0_StructGfx D_801DEF90[];
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 typedef struct func_801C2A1C_Struct3 {
     u8 pad0[4];
     f32 unk4;
@@ -54,8 +54,8 @@ extern u8 D_801DA2D0[];
 void func_801C38BC(s32 arg0, func_801C2A1C_Struct2 **arg1) {
     s32 tagged;
     func_801C39E0_StructGfx *start, *g;
-    func_80005E44((void *)arg0, D_801DA2D0);
-    func_80006214((void *)arg0);
+    dobjCreate((void *)arg0, D_801DA2D0);
+    gobjCollectDobjs((void *)arg0);
     D_801DA2AC = D_801DEF90;
     start = D_801DA2AC;
     g = D_801DA2AC++;
@@ -63,5 +63,5 @@ void func_801C38BC(s32 arg0, func_801C2A1C_Struct2 **arg1) {
     g->w1 = 0;
     tagged = 0x40000000 | (s32)D_801DEF90;
     (*arg1)->unk30->unk30 = tagged;
-    func_800058DC((void *)arg0, func_801C3940);
+    gobjSetMidProc((void *)arg0, func_801C3940);
 }

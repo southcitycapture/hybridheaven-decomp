@@ -1,7 +1,7 @@
 #include "common.h"
 #define LP(p,l) LQ(p,l)
 #define LQ(p,l) p##_##l
-extern s32 D_80037C5C[];
+extern s32 gFileRamRangeTable[];
 typedef struct func_80004310_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
@@ -58,7 +58,7 @@ s32 func_80004838(s32 file, s32 arg1) {
     }
     rom = D_80038FE0.offsets[(u32)file - 1] & 0x7FFFFFFF;
     size = (D_80038FE0.offsets[(u32)file - 1 + 1] & 0x7FFFFFFF) - rom;
-    end = RAM + (D_80037C5C[((u32)file - 1) * 2 + 1] - D_80037C5C[((u32)file - 1) * 2]);
+    end = RAM + (gFileRamRangeTable[((u32)file - 1) * 2 + 1] - gFileRamRangeTable[((u32)file - 1) * 2]);
     if (BUSY != 0) DPRINT(BUSY);
     BUSY = 1;
     if (ST->active == 0) {

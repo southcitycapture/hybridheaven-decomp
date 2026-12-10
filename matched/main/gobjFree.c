@@ -1,7 +1,7 @@
 #include "context.h"
 struct sdataAlloc_Struct;
 extern struct sdataAlloc_Struct D_800892B0;
-extern void func_80006088(void *);
+extern void dobjDestroy(void *);
 
 void gobjFree(void *arg0) {
     void *s0;
@@ -15,7 +15,7 @@ void gobjFree(void *arg0) {
     s0 = ((void **) arg0)[9];
     if (s0 != NULL) {
         do {
-            func_80006088(s0);
+            dobjDestroy(s0);
             s0 = ((void **) arg0)[9];
         } while (s0 != NULL);
     }

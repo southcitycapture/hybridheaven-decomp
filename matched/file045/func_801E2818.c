@@ -48,14 +48,14 @@ s32 func_801E2818(s32 arg0, s32 arg1) {
     if (*(s32 *)((u8 *)func_801BF6B0(2) + 0xC) < 2) {
         return 1;
     }
-    func_80005E44(D_8038D8CC, D_8038D88C);
-    func_80005E44(D_8038D8CC, D_801E80F8);
-    func_80005E44(D_8038D8CC, D_801E80F8);
-    func_80005E44(D_8038D8CC, D_801E8108);
+    dobjCreate(D_8038D8CC, D_8038D88C);
+    dobjCreate(D_8038D8CC, D_801E80F8);
+    dobjCreate(D_8038D8CC, D_801E80F8);
+    dobjCreate(D_8038D8CC, D_801E8108);
     for (i = 0; i != 2; i++) {
-        func_80005E44(D_8038D8CC, D_801E80E8);
+        dobjCreate(D_8038D8CC, D_801E80E8);
     }
-    func_80006214(D_8038D8CC);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x463, 2);
     func_8012C89C(D_8038D8CC, 1, 0x463, 3);
     func_8012C89C(D_8038D8CC, 2, 0x463, 4);

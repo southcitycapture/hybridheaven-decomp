@@ -31,9 +31,9 @@ void obj143Init(obj143Init_Arg0 *arg0, obj142Init_Struct_Outer **arg1) {
     obj142Init_Struct_Inner *temp_v0;
 
     func_80005F6C(arg0, D_80164F40);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     func_8012636C(arg0, 0);
-    func_800062F8(*arg1, 0x80000C00);
+    dobjSetPriority(*arg1, 0x80000C00);
     (*arg1)->unk30->unk30 = D_8017AF38;
     (*arg1)->unk30->unk24 = 0x400;
     (*arg1)->unk30->unk4C = *((u8 *)&D_801BBBF0 + 0xF32);
@@ -46,5 +46,5 @@ void obj143Init(obj143Init_Arg0 *arg0, obj142Init_Struct_Outer **arg1) {
     temp_fv0 = temp_v0->unk20;
     temp_v0->unk1C = temp_fv0;
     (*arg1)->unk30->unk18 = temp_fv0;
-    func_800058DC((s32) arg0, &obj143Main);
+    gobjSetMidProc((s32) arg0, &obj143Main);
 }

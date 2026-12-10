@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80243DDC();
 
 
@@ -63,7 +63,7 @@ void func_802436A4(func_802436A4_Struct_A *arg0, s32 arg1) {
             return;
         }
         *p = 0;
-        func_800058DC((s32)arg0, (void *)func_80243DDC);
+        gobjSetMidProc((s32)arg0, (void *)func_80243DDC);
     }
   }
 }

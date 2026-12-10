@@ -57,6 +57,6 @@ void func_80251E6C(func_80251E6C_Obj *arg0, func_80251E6C_Args *arg1) {
         arg0->unk98 = 0;
         func_801339D0(0x131);
         func_801339D0(0x132);
-        func_800058DC(arg0, func_80251F80);
+        gobjSetMidProc(arg0, func_80251F80);
     }
 }

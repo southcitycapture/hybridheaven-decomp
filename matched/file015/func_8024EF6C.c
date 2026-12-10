@@ -30,5 +30,5 @@ void func_8024EF6C(void *arg0, func_8024EF6C_Outer **arg1) {
     (*arg1)->unk2C->unkC = 406.0f;
     (*arg1)->unk2C->unk12 = 0x800;
     func_8013A1B4((void **)arg1, D_80254AB8, 0xFFFFFF);
-    func_800058DC(arg0, (void *)func_8024F024);
+    gobjSetMidProc(arg0, (void *)func_8024F024);
 }

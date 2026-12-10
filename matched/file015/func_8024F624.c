@@ -20,6 +20,6 @@ void func_8024F624(struct func_8024F624_Struct *arg0, void **arg1, void **arg2) 
         func_801C3B7C(func_801505AC(8));
         func_8013A1B4(arg1, D_80254AE8, 0xFFFFFF);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_8024F6C4);
+        gobjSetMidProc(arg0, func_8024F6C4);
     }
 }

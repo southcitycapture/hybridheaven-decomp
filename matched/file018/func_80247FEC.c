@@ -27,7 +27,7 @@ extern f32 D_8025C724;
 extern u8 D_8025C7E8;
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -87,7 +87,7 @@ void func_80247FEC(func_80247FEC_Struct *arg0, s32 arg1) {
         if (D_8025C7E8 != 0) {
             sp80->unk78 = 1;
             arg0->unk90 = 0x20;
-            func_800058DC(arg0, func_80248280);
+            gobjSetMidProc(arg0, func_80248280);
             return;
         }
         if ((v < 0x200) || ((v >= 0x1E01) && (v < 0x1FFF))) {
@@ -114,7 +114,7 @@ void func_80247FEC(func_80247FEC_Struct *arg0, s32 arg1) {
                 D_8025C704 = 0;
                 func_8011AAF4(D_8025C414, 0x59D, arg0, 0, 1, 4.0f, p->unk2C->f[0], p->unk2C->f[1], p->unk2C->f[2], 4294967296.0f, D_8025C71C, D_8025C720, D_8025C724, 0.0f, 35.0f, -1, -1);
             }
-            func_800058DC(arg0, func_80248280);
+            gobjSetMidProc(arg0, func_80248280);
         }
         func_8012A94C(arg0, 0x80);
     }

@@ -15,6 +15,6 @@ extern void func_8024F078();
 void func_8024F030(s32 arg0, struct func_8024F030_Struct *arg1) {
     if (func_80133A24(0x138) != 0) {
         arg1->unk4->unk22 = 0;
-        func_800058DC(arg0, func_8024F078);
+        gobjSetMidProc(arg0, func_8024F078);
     }
 }

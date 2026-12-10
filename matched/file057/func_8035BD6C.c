@@ -31,6 +31,6 @@ void func_8035BD6C(func_8035BD6C_O *arg0, s32 arg1) {
     c = arg0->f3E++ >= 0x15;
     if (c) {
         arg0->f3E = 0;
-        func_800058DC(arg0, func_8035BF98);
+        gobjSetMidProc(arg0, func_8035BF98);
     }
 }

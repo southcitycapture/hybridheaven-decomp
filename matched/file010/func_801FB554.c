@@ -15,7 +15,7 @@ void func_801FB554(struct func_801FB554_Obj *arg0, struct func_801FB554_Args *ar
     arg1->unk4->unk30->unk9 = arg1->unk4->unk30->unkA;
     if (arg1->unk0->unk22 == 0) {
         D_802170B4 = 0;
-        func_80005700((s32) arg0);
+        gobjDestroy((s32) arg0);
         func_801FA624(0x112);
     }
 }

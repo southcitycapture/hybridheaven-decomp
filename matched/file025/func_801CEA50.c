@@ -9,7 +9,7 @@ extern s32 D_801DAD34;
 extern s32 D_801DAD38;
 extern s32 D_801DAD3C;
 extern u8 *D_801DAD50;
-extern void func_800058DC(void *, void (*)(void));
+extern void gobjSetMidProc(void *, void (*)(void));
 extern s32 func_80010550(void *, void *);
 struct func_801CF180_Struct { s32 x; s32 y; f32 z; };
 extern s32 func_80011140(void *, void *, struct func_801CF180_Struct, u32);
@@ -26,7 +26,7 @@ struct func_801CEE30_Struct {
     u16 unk4;
 };
 extern struct func_801CEE30_Struct D_801E1208;
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 D_801DAD60;
 extern s8 D_801DAD5C;
 void func_801CF080(s32 arg0);
@@ -56,12 +56,12 @@ void func_801CEA50(u8 *arg0, u8 *arg1)
   struct func_801CF180_Q *q;
   if (func_801CC540() != 0)
   {
-    func_800058DC(arg0, func_801CEA50);
+    gobjSetMidProc(arg0, func_801CEA50);
     return;
   }
   if (D_801DAD28 != 0)
   {
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     func_8013A28C(D_8008DA88, *((struct func_801CF180_Struct *) D_801DAD28));
     q = ((struct func_801CF180_P *) arg0)->q;
     q->f = 1;

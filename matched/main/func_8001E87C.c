@@ -1,9 +1,9 @@
 #include "context.h"
 
 extern s16 D_80089354;
-extern s32 func_80006214(void *);
-extern void func_80005700();
-extern s32 func_801170DC(s32);
+extern s32 gobjCollectDobjs(void *);
+extern void gobjDestroy();
+extern s32 camera_delete(s32);
 
 
 
@@ -13,7 +13,7 @@ void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1) {
     *(u16 *) ((u8 *) &D_801BBBF0 + 0x158) = (u16) (*(u16 *) ((u8 *) &D_801BBBF0 + 0x158) - 1);
     D_80089354 = 0;
     if (*(u16 *) ((u8 *) &D_801BBBF0 + 0x158) != 0) {
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         (*arg1)->unk30->unk10 = 0x1002;
         (*arg1)->unk30->unkB = (s8) ((s32) (*(u16 *) ((u8 *) &D_801BBBF0 + 0x158) * 0xFF) / (s32) *(u16 *) ((u8 *) &D_801BBBF0 + 0x154));
         return;
@@ -21,12 +21,12 @@ void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1) {
     (*arg1)->unk22 = 0;
     *(u8 *) ((u8 *) &D_801BBBF0 + 0x164) = 0;
     *(u8 *) ((u8 *) &D_801BBBF0 + 0x15D) = (u8) (*(u8 *) ((u8 *) &D_801BBBF0 + 0x15D) & 0xF);
-    func_80005700();
+    gobjDestroy();
     *(s32 *) ((u8 *) &D_801BBBF0 + 0x160) = 0;
     if (*(u8 *) ((u8 *) &D_801BBBF0 + 0x15E) != 0) {
         var_v0 = 0x80;
     } else {
         var_v0 = 4;
     }
-    func_801170DC(var_v0 & 0xFFFF);
+    camera_delete(var_v0 & 0xFFFF);
 }

@@ -1,5 +1,5 @@
 #include "context.h"
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 
 struct func_801C8A94_Obj {
     u8 pad[0x12];
@@ -15,22 +15,22 @@ struct func_801C8A94_Node {
 };
 struct func_801C8BC0_Node;
 void func_801C8BC0(s32 arg0, struct func_801C8BC0_Node **arg1);
-extern void *func_80005E44(s32, void *);
+extern void *dobjCreate(s32, void *);
 extern void func_8012C89C(void *, s32, u16, u16);
 extern u16 D_801E0BE4[];
 extern u16 D_801E0C24[];
 extern f32 D_801E3020;
 
 void func_801C8A94(void *arg0, struct func_801C8A94_Node **arg1) {
-    extern void func_800058DC(void *, void *);
+    extern void gobjSetMidProc(void *, void *);
     s8 i;
     u16 *p;
     f32 k;
 
     for (i = 0; i < 0x10; i++) {
-        func_80005E44(arg0, D_801E0BE4);
+        dobjCreate(arg0, D_801E0BE4);
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     for (i = 0; i < 0x10; i++) {
         p = (u16 *)((u8 *)D_801E0C24 + i * 6);
         func_8012C89C(arg0, i, p[0], p[1]);
@@ -42,5 +42,5 @@ void func_801C8A94(void *arg0, struct func_801C8A94_Node **arg1) {
         arg1[i]->unk30->unk20 = k;
         arg1[i]->unk30->unk12 = 0;
     }
-    func_800058DC(arg0, func_801C8BC0);
+    gobjSetMidProc(arg0, func_801C8BC0);
 }

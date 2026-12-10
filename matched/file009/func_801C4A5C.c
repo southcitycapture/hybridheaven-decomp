@@ -34,7 +34,7 @@ extern f32 D_801E4020[6];
 extern f32 D_801BC918[];
 
 #define g ((func_801C4A5C_StructGlobal *)&D_801BBBF0)
-extern void func_80130C40(s16, f32 *, f32 *);
+extern void mathRot2D(s16, f32 *, f32 *);
 
 #define act ((func_801C4A5C_StructActor *)arg0)
 void func_801C4A5C(void *arg0, s32 arg1)
@@ -193,7 +193,7 @@ void func_801C4A5C(void *arg0, s32 arg1)
                 dz = -(f32)(u32)act->height * 0.25;
                 break;
             }
-            func_80130C40((s16)-*angle, &dx, &dz);
+            mathRot2D((s16)-*angle, &dx, &dz);
             if (arg1) {
                 outx[entry->index] = *px + dx;
                 outy[entry->index] = *py + dy;

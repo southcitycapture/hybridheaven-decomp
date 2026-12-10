@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuBeastFireMoveInit();
 extern void cpuBeastFireAttackThinkInit();
-u32 D_8038D7D0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuBeastFireMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastFireAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D7D0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBeastFireMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastFireAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuBeastFireMove();
 
 void cpuBeastFireMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &cpuBeastFireMove);
+    gobjSetMidProc(arg0, &cpuBeastFireMove);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuBeastFireMove
@@ -26,7 +26,7 @@ void cpuBeastFireMoveInit(s32 arg0, s32 arg1) {
 #define D_801BC3D8 D_801BC3D8__cpuBeastFireMove
 #define func_8001EAD0 func_8001EAD0__cpuBeastFireMove
 #define func_8001EB64 func_8001EB64__cpuBeastFireMove
-#define func_80228C20 func_80228C20__cpuBeastFireMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuBeastFireMove
 #define func_80228D90 func_80228D90__cpuBeastFireMove
 #define func_80228FD0 func_80228FD0__cpuBeastFireMove
 #define func_802291FC func_802291FC__cpuBeastFireMove
@@ -100,7 +100,7 @@ extern void func_802292D0(struct cpuBeastFireMove_StructA *, struct cpuBeastFire
 #undef G8
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -113,7 +113,7 @@ extern void func_802292D0(struct cpuBeastFireMove_StructA *, struct cpuBeastFire
 #define D_801BC3D8 D_801BC3D8__cpuBeastFireMove_d9f69b05
 #define func_8001EAD0 func_8001EAD0__cpuBeastFireMove_d9f69b05
 #define func_8001EB64 func_8001EB64__cpuBeastFireMove_d9f69b05
-#define func_80228C20 func_80228C20__cpuBeastFireMove_d9f69b05
+#define battleAngleToOpponent battleAngleToOpponent__cpuBeastFireMove_d9f69b05
 #define func_80228D90 func_80228D90__cpuBeastFireMove_d9f69b05
 #define func_80228FD0 func_80228FD0__cpuBeastFireMove_d9f69b05
 #define func_802291FC func_802291FC__cpuBeastFireMove_d9f69b05
@@ -191,7 +191,7 @@ extern void func_802292D0(struct cpuBeastFireMove_StructA *, struct cpuBeastFire
 #undef G8
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -208,7 +208,7 @@ extern void func_802292D0(struct cpuBeastFireMove_StructA *, struct cpuBeastFire
 #define D_801BC3D8 D_801BC3D8__cpuBeastFireMove_e7233790
 #define func_8001EAD0 func_8001EAD0__cpuBeastFireMove_e7233790
 #define func_8001EB64 func_8001EB64__cpuBeastFireMove_e7233790
-#define func_80228C20 func_80228C20__cpuBeastFireMove_e7233790
+#define battleAngleToOpponent battleAngleToOpponent__cpuBeastFireMove_e7233790
 #define func_80228D90 func_80228D90__cpuBeastFireMove_e7233790
 #define func_80228FD0 func_80228FD0__cpuBeastFireMove_e7233790
 #define func_802291FC func_802291FC__cpuBeastFireMove_e7233790
@@ -271,7 +271,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(struct cpuBeastFireMove_StructO *, struct cpuBeastFireMove_StructB *);
+extern s32 battleAngleToOpponent(struct cpuBeastFireMove_StructO *, struct cpuBeastFireMove_StructB *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, u8);
 extern s32 func_802291FC(struct cpuBeastFireMove_StructO *, struct cpuBeastFireMove_StructB *, struct cpuBeastFireMove_StructA *, s32);
@@ -363,7 +363,7 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
                     a1->flags.byte[2] &= 0xFFFC;
                 }
                 if ((arg0->unk9C & 0xFF) >= 0xC0) {
-                    h = (s16)(func_80228C20(arg0, a1) + sp34) & 0x1FFF;
+                    h = (s16)(battleAngleToOpponent(arg0, a1) + sp34) & 0x1FFF;
                     sp30->unk6 = -func_8001EB64(h) * 40.0f;
                     sp30->unk8 = func_8001EAD0(h) * 40.0f;
                     return;
@@ -386,7 +386,7 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
 #undef D_801BC3D8
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -404,7 +404,7 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
 #define G8 ((u8 *)&D_801BBBF0)
 #define func_8001EAD0 func_8001EAD0__cpuBeastFireMove_d9f69b05
 #define func_8001EB64 func_8001EB64__cpuBeastFireMove_d9f69b05
-#define func_80228C20 func_80228C20__cpuBeastFireMove_d9f69b05
+#define battleAngleToOpponent battleAngleToOpponent__cpuBeastFireMove_d9f69b05
 #define func_80228D90 func_80228D90__cpuBeastFireMove_d9f69b05
 #define func_80228FD0 func_80228FD0__cpuBeastFireMove_d9f69b05
 #define func_802291FC func_802291FC__cpuBeastFireMove_d9f69b05
@@ -422,7 +422,7 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
 #undef D_801BC3D8
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -440,7 +440,7 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
 #define G8 ((u8 *)&D_801BBBF0)
 #define func_8001EAD0 func_8001EAD0__cpuBeastFireMove
 #define func_8001EB64 func_8001EB64__cpuBeastFireMove
-#define func_80228C20 func_80228C20__cpuBeastFireMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuBeastFireMove
 #define func_80228D90 func_80228D90__cpuBeastFireMove
 #define func_80228FD0 func_80228FD0__cpuBeastFireMove
 #define func_802291FC func_802291FC__cpuBeastFireMove
@@ -454,7 +454,7 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
 #undef D_801BC3D8
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -485,8 +485,8 @@ struct cpuBeastFireChooseAttack_StructGlobal {
     f32 unkB90;
 };
 extern void func_802294BC(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 extern struct cpuBeastFireChooseAttack_StructGlobal D_801BBBF0;
 
 void cpuBeastFireChooseAttack(void *arg0, void *arg1, void *arg2) {
@@ -508,11 +508,11 @@ void cpuBeastFireChooseAttack(void *arg0, void *arg1, void *arg2) {
         a->unk92 = 0;
     } else {
         b->unk2D8 = 1;
-        if (func_8022B640(2) == 0) {
+        if (battleRand(2) == 0) {
             b->unk2D9 = 0x23;
             a->unk92 = 0;
         } else {
-            func_80229CE0(a, b, 0);
+            battleCpuPickTechnique(a, b, 0);
             a->unk92 = 1;
         }
     }
@@ -548,7 +548,7 @@ void cpuBeastFireAttackThinkInit(struct cpuBeastFireAttackThinkInit_Struct *arg0
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuBeastFireChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuBeastFireAttackThink);
+    gobjSetMidProc(arg0, cpuBeastFireAttackThink);
 }
 #undef cpuBeastFireAttackThink
 
@@ -626,7 +626,7 @@ void cpuBeastFireAttackThink(struct cpuBeastFireAttackThink_StructObj *arg0, voi
     }
     if (G.unk1031 == 7) {
         arg0->unkB0 = D_8038D5D0;
-        func_800058DC((s32) arg0, func_8022B3E0);
+        gobjSetMidProc((s32) arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, var_a1, var_a2) != 0) {

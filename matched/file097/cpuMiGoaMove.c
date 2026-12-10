@@ -21,7 +21,7 @@ extern u8 D_801BC3D8[];
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
@@ -119,7 +119,7 @@ void cpuMiGoaMove(struct cpuMiGoaMove_StructObj *arg0, s32 arg1) {
                 if (a2->unk6 >= 0x1C2) {
                     a3->unk2 = 0x2000;
                 }
-                v = (s16)(func_80228C20(arg0) + t1) & 0x1FFF;
+                v = (s16)(battleAngleToOpponent(arg0) + t1) & 0x1FFF;
                 a3->unk6 = -func_8001EB64(v) * 40.0f;
                 a3->unk8 = func_8001EAD0(v) * 40.0f;
                 if (a2->unk6 >= 0x1F4) {

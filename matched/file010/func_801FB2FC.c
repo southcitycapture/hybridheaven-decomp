@@ -11,7 +11,7 @@ struct func_801FB2FC_Obj {
     struct func_801FB2FC_Sub *unk30;
 };
 
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 extern s32 func_801FA248(void *, s32);
 extern f64 D_80218E50;
 
@@ -25,6 +25,6 @@ void func_801FB2FC(s32 arg0, struct func_801FB2FC_Obj **arg1) {
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk1C = (f32) ((f64) temp_v0->unk1C * scale);
     if (func_801FA248(*arg1, 2) == 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

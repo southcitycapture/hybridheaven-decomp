@@ -21,10 +21,10 @@ struct obj117Init_Struct0 {
 
 s32 func_80133A24(s32);
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_8012C89C(void *, s32, s32, s32);
 void func_8012C2DC(s32);
-void func_800058DC(void *, void (*)());
+void gobjSetMidProc(void *, void (*)());
 extern u8 D_80164F40[];
 extern f32 D_8025BF80;
 extern void obj117Main();
@@ -32,7 +32,7 @@ extern void obj117Main();
 void obj117Init(struct obj117Init_Struct0 *arg0, struct obj117Init_Struct1 **arg1) {
     if (func_80133A24(0x146) == 0) {
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x3CB, 5);
         func_8012C2DC(0);
         (*arg1)->unk30->unk4 = 403.0f;
@@ -40,6 +40,6 @@ void obj117Init(struct obj117Init_Struct0 *arg0, struct obj117Init_Struct1 **arg
         (*arg1)->unk30->unkC = 240.0f;
         (*arg1)->unk30->unk12 = 0;
         arg0->unk90 = 0x30;
-        func_800058DC(arg0, obj117Main);
+        gobjSetMidProc(arg0, obj117Main);
     }
 }

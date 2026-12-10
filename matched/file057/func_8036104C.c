@@ -2,7 +2,7 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 typedef struct func_8035F544_Copy { s32 unk0; s32 unk4; s32 unk8; } func_8035F544_Copy;
 extern s32 func_80011140(s32, s32, func_8035F544_Copy, s32);
 extern s32 func_80224AC4();
@@ -105,7 +105,7 @@ void func_8036104C(func_8036104C_Arg *arg0, s32 arg1) {
     u16 n;
     u8 res;
     func_8035F544_Copy pos;
-    extern void func_8013AE20();
+    extern void humanoidSetHandModels();
 
     sub = arg0->unk5C;
     if (arg0 == (func_8036104C_Arg *)D_801BBCCC) {
@@ -144,7 +144,7 @@ void func_8036104C(func_8036104C_Arg *arg0, s32 arg1) {
             sub->unk80 = info->unk8 != 0 ? 3 : 2;
             sub->unk82 = info->unk8;
             func_80360400(&s->unk314, (s32)arg0, arg1);
-            func_8013AE20(arg0, arg1, 0);
+            humanoidSetHandModels(arg0, arg1, 0);
             s->unk2DE = 0;
             s->unk2EC = (f32)s->unk2D4->unk12 / 100.0;
             if (s->unk2D9 != 0x24) {
@@ -175,9 +175,9 @@ void func_8036104C(func_8036104C_Arg *arg0, s32 arg1) {
                 }
             }
             if (s->unk2D8 == 0xA || s->unk2D8 == 9) {
-                func_800058DC(arg0, func_80363340);
+                gobjSetMidProc(arg0, func_80363340);
             } else {
-                func_800058DC(arg0, func_80361BCC);
+                gobjSetMidProc(arg0, func_80361BCC);
             }
         }
     }

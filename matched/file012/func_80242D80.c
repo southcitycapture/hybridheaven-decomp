@@ -6,9 +6,9 @@ struct func_80242D80_Struct {
 };
 
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern s32 func_80130078(void);
+extern s32 roomIsTransitionActive(void);
 extern u16 D_80089358;
 extern struct func_80242D80_Struct D_80089474;
 extern struct func_80242D80_Struct D_801BBBF0;
@@ -21,9 +21,9 @@ void func_80242D80(void) {
     } else {
         func_8001B204(0x13, 0, 0, D_80249188);
     }
-    if ((func_80130078() == 0) && (D_80089474.unk4 & 0xF000)) {
+    if ((roomIsTransitionActive() == 0) && (D_80089474.unk4 & 0xF000)) {
         D_801BBBF0.unk4 = 0x73;
         func_8012FE50(2, D_801BBBF0.unk4, 1, 1, 2);
-        func_80020718(0xA);
+        sndPlay(0xA);
     }
 }

@@ -28,12 +28,12 @@ struct obj052Main_StructD {
     struct obj052Main_StructC *p26C;
 };
 
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
-void func_8013DC38(s32 arg0, s32 arg1);
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
+void mapViewStart(s32 arg0, s32 arg1);
 extern s32 mainIsHiRes();
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
-extern s32 func_80116E80(u16);
+extern s32 camera_create(u16);
 extern s32 func_801302CC();
 extern struct obj052Main_StructD D_801BBBF0;
 extern f32 D_801BEB40;
@@ -48,7 +48,7 @@ void obj052Main(s32 arg0, s32 arg1) {
     D_801BEB48 = 0.0f;
     D_801BEB4C = 0;
     D_801BEB4E = 0;
-    func_80116E80(0x20);
+    camera_create(0x20);
     if (mainIsHiRes() == 0) {
         D_801BBBF0.p26C->p2C->x0 = 0xC5;
         D_801BBBF0.p26C->p2C->x2 = 0x8F;
@@ -76,5 +76,5 @@ void obj052Main(s32 arg0, s32 arg1) {
     D_801BBBF0.p26C->p2C->f48 = 0.0f;
     D_801BBBF0.p26C->p2C->f4C = func_8001EAD0(-0x800);
     D_801BBBF0.p26C->p2C->f54 = func_8001EB64(-0x800);
-    func_800058DC(arg0, (void (*)(void))func_8013DC38);
+    gobjSetMidProc(arg0, (void (*)(void))mapViewStart);
 }

@@ -25,6 +25,6 @@ void func_801CEC10(func_801CEC10_StructOuter *arg0, func_801CEC10_StructInner **
                 var_s0 = (var_s0 + 1) & 0xFF;
             } while (var_s0 < (s32) arg0->unk94);
         }
-        func_800058DC((void *) arg0, (s32) func_801CECA4);
+        gobjSetMidProc((void *) arg0, (s32) func_801CECA4);
     }
 }

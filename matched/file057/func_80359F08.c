@@ -11,6 +11,6 @@ void func_80359F08(void *arg0, s32 arg1) {
     if (temp_v1 >= 5) {
         temp_v0->unk4C = (u16) (temp_v1 | 0x8000);
         D_801BCC25 = 0;
-        func_800058DC(arg0, &func_80359F54);
+        gobjSetMidProc(arg0, &func_80359F54);
     }
 }

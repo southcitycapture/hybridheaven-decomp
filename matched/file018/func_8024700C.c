@@ -51,6 +51,6 @@ void func_8024700C(func_8024700C_StructA *arg0, func_8024700C_StructB *arg1) {
         ((func_8024700C_StructA *)q)->unk94 = 0x40;
         p = ((func_8024700C_StructA *)q)->unk24->unk2C;
         func_80127430(p->unk4, ((f32 *)p)[2], *(s32 *)&p->unkC, 0x668, 1.79999995f, 1.0f);
-        func_800058DC(arg0, func_80247224);
+        gobjSetMidProc(arg0, func_80247224);
     }
 }

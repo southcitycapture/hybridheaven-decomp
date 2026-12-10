@@ -49,16 +49,12 @@ void func_8038D584(struct func_8038D584_StructObj *arg0, struct func_8038D584_St
         arg0->state = 4;
         return;
     }
-    if (angle < 0x400) {
-        goto two;
-    }
-    if (angle <= 0xC00) {
+    if (angle >= 0x400 && angle <= 0xC00) {
         arg1->flag = other->flag = 0;
         arg0->state = 2;
         arg1->direction = 6;
         return;
     }
-two:
     arg1->flag = other->flag = 0;
     arg0->state = nstate;
     arg1->direction = 2;

@@ -3,7 +3,7 @@ struct func_80377FC4_Struct {
     u8 pad[4];
     s32 *unk4;
 };
-extern struct func_80377FC4_Struct *D_80171CEC[];
+extern struct func_80377FC4_Struct *gKindTable[];
 typedef struct {
     f32 unk0;
     f32 unk4;
@@ -71,7 +71,7 @@ typedef struct {
     func_80377D68_Gfx *unk30;
 } func_80377D68_Node;
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_80146088();
 extern func_80377D68_Node *D_8008DA88[];
 extern u8 D_80388770[];
@@ -92,8 +92,8 @@ s32 func_80377D68(func_80377D68_Obj *arg0, u16 arg1, s32 arg2, s32 arg3) {
     s32 a3;
     u8 ret;
 
-    fp = (*(u16 **)D_80171CEC[arg1])[0];
-    v1 = (*(u16 **)D_80171CEC[arg1])[1];
+    fp = (*(u16 **)gKindTable[arg1])[0];
+    v1 = (*(u16 **)gKindTable[arg1])[1];
     s3 = D_8038A6F8;
     s0 = D_80389EF8;
     ret = 0;
@@ -133,7 +133,7 @@ s32 func_80377D68(func_80377D68_Obj *arg0, u16 arg1, s32 arg2, s32 arg3) {
         s3++;
         } while (i < arg0->unk94);
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     for (i = 0; i < arg0->unk94; i++) {
         func_80377D68_Gfx *g = D_8008DA88[i]->unk30;
 

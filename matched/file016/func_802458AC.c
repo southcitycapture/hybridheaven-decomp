@@ -1,16 +1,16 @@
 #include "common.h"
-struct func_80242F10_Inner {
+struct obj112Choose_Inner {
     u8 pad[4];
     f32 unk4;
 };
-struct func_80242F10_Outer {
+struct obj112Choose_Outer {
     u8 pad[0x2C];
-    struct func_80242F10_Inner *unk2C;
+    struct obj112Choose_Inner *unk2C;
 };
-extern struct func_80242F10_Outer *D_801BBCD0;
-extern void func_80020718(s32);
+extern struct obj112Choose_Outer *D_801BBCD0;
+extern void sndPlay(s32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 extern f32 func_801FD780(u8);
 void func_802467B0(f32 arg0, f32 arg1, s32 arg2, s32 arg3);
@@ -45,16 +45,16 @@ s32 func_802458AC(func_802458AC_Struct *arg0, s32 arg1) {
 
     arg0->unk40 = (f32) ((f64) arg0->unk40 + 0.22);
     if ((D_801BBCD0->unk2C->unk4 + 60.0f) <= arg0->unk94) {
-        func_80020718(0x65B);
+        sndPlay(0x65B);
         return 0;
     }
-    rnd = func_8012C6B4(0x32);
-    func_80129FB8(arg0->unk94, arg0->unk98, (f32) (((f64) rnd / 10.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x6E, 0x61, 0xA8, 0xA0, -2, (f32) (((f64) func_8012C6B4(0x1E) / 1000.0) + 0.26), 8, 0);
+    rnd = randInt(0x32);
+    func_80129FB8(arg0->unk94, arg0->unk98, (f32) (((f64) rnd / 10.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x6E, 0x61, 0xA8, 0xA0, -2, (f32) (((f64) randInt(0x1E) / 1000.0) + 0.26), 8, 0);
     if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 9.0f, 0x800, 1.0f, 1.0f, (u32) (func_801FD780(arg0->unk91) * 120.0f)) != 0) {
         func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 7);
         func_802467B0(arg0->unk94, arg0->unk98, *(s32 *)&arg0->unk9C, 0x3E2);
         DPRINT((hit));
-        func_80020718(0x65B);
+        sndPlay(0x65B);
         return 0;
     }
     return 1;

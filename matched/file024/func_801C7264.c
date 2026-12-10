@@ -17,7 +17,7 @@ extern u8 D_801CFDC0;
 extern void func_801C70E8(void *arg0, s32 arg1);
 
 void func_801C7264(s32 arg0, s32 arg1) {
-    void func_800058DC();
+    void gobjSetMidProc();
     s16 temp_v0;
     func_801C7264_StructInner *temp_v1;
 
@@ -27,7 +27,7 @@ void func_801C7264(s32 arg0, s32 arg1) {
     if (temp_v0 >= 0x100) {
         temp_v1->unkB = 0;
         D_801CCB00(D_801CFDA0, 0x229, D_801CD0E4[D_801CFDC0], &D_801CFDA0);
-        func_800058DC(arg0, func_801C70E8);
+        gobjSetMidProc(arg0, func_801C70E8);
         return;
     }
     temp_v1->unkB = (u8) temp_v0;

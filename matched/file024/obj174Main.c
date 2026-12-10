@@ -3,11 +3,11 @@ extern u8 D_801BBBF0[];
 extern u8 D_801CFDF0[];
 extern u8 D_801CFDF3;
 extern u8 D_801CFDF4;
-extern void func_80005700();
+extern void gobjDestroy();
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 s32 func_801CAD70(u8 arg0);
 
-extern void func_80020718();
+extern void sndPlay();
 extern u8 D_801CFDF1;
 extern u8 D_801CFDF2;
 extern u8 D_801CF724[];
@@ -29,7 +29,7 @@ void obj174Main(s32 arg0, s32 arg1) {
             goto call;
 c1:
             if (D_801CFDF3 != 0) {
-                func_80020718(0x506);
+                sndPlay(0x506);
                 v = D_801BBCE7;
                 goto call;
             }
@@ -38,7 +38,7 @@ c1:
             return;
 c2:
             if (D_801CFDF4 != 0) {
-                func_80020718(0x509);
+                sndPlay(0x509);
                 v = D_801BBCE7;
                 goto call;
             }
@@ -47,7 +47,7 @@ c2:
             return;
 c3:
             if (D_801CFDF4 != 0) {
-                func_80020718(0x340);
+                sndPlay(0x340);
                 v = D_801BBCE7;
                 goto call;
             }
@@ -56,7 +56,7 @@ c3:
             return;
 call:
             func_8001B204(0xF, 0xEF, 0x62, D_801CF724, 0, v - 1, 0);
-            func_80005700(arg0);
+            gobjDestroy(arg0);
             return;
         }
         i++;

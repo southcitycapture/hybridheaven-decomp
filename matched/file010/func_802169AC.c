@@ -1,9 +1,9 @@
 #include "common.h"
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 
 extern u8 func_80146088(s32, void *, s32, s16);
-extern void *D_80171CEC[];
-extern struct { u8 pad[0xC]; void *p; } D_80181A84;
+extern void *gKindTable[];
+extern struct { u8 pad[0xC]; void *p; } gSpriteDobjDesc;
 
 typedef struct func_802169AC_Struct {
     s16 f0, f2, f4, f6;
@@ -39,7 +39,7 @@ u8 func_802169AC(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16
     s.a = arg9;
     s.f10 = arg2 | 4;
     s.f12 = 0;
-    t = D_80171CEC[id];
+    t = gKindTable[id];
     s.f18 = **(u16 **)t;
     s.f1C = ((s32 *)((void **)t)[1])[arg11];
     s.f28 = arg5;
@@ -70,7 +70,7 @@ u8 func_802169AC(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16
     }
     s.f2E = arg7;
     s.f2C = arg8;
-    sp2B = func_80146088(arg0, (D_80181A84.p = &s, &D_80181A84), arg1, arg3);
-    func_80006214((void *)arg0);
+    sp2B = func_80146088(arg0, (gSpriteDobjDesc.p = &s, &gSpriteDobjDesc), arg1, arg3);
+    gobjCollectDobjs((void *)arg0);
     return sp2B;
 }

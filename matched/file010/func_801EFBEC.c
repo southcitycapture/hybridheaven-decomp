@@ -7,7 +7,7 @@ typedef struct func_801EFBEC_Struct {
     s32 unk5C;
 } func_801EFBEC_Struct;
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80011198();
 extern u8 D_801BBE1A[];
 extern s16 D_80216C10;
@@ -21,5 +21,5 @@ void func_801EFBEC(func_801EFBEC_Struct *arg0, void *arg1) {
     D_80216C10 = 0;
     func_80011198(arg1, temp, arg0, arg1);
     D_801BBE1A[6] = 1;
-    func_800058DC(arg0, func_801EFC50);
+    gobjSetMidProc(arg0, func_801EFC50);
 }

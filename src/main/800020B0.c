@@ -40,9 +40,9 @@ extern void joyUpdateRepeat();
 extern void osRecvMesg(void *, s32, s32);
 extern void osContStartReadData(void *);
 extern void osContGetReadData(void *);
-extern u8 func_80151BC4(void);
-extern s32 func_80151BFC();
-extern void func_801521C8();
+extern u8 demoGetMode(void);
+extern s32 demoGetRecordFlag();
+extern void demoJoyRecordFrame();
 extern OSContPad gJoyContPads[];
 extern u8 D_8005CE68[];
 extern Joy D_80089474[];
@@ -51,12 +51,12 @@ extern u8 D_801BBBF0[];
 #define gJoyContPads gJoyContPads__joyReadControllers
 #define D_80089474 D_80089474__joyReadControllers
 #define joyUpdateRepeat joyUpdateRepeat__joyReadControllers
-#define func_80151DA4 func_80151DA4__joyReadControllers
+#define demoJoyReadPad demoJoyReadPad__joyReadControllers
 
 
 
 extern void joyUpdateRepeat();
-extern void func_80151DA4(Joy *);
+extern void demoJoyReadPad(Joy *);
 extern OSContPad gJoyContPads[];
 extern Joy D_80089474[];
 
@@ -78,15 +78,15 @@ void joyReadControllers(void) {
         o->held = v;
         o->stickX = i->stick_x;
         o->stickY = i->stick_y;
-        if (i == gJoyContPads && func_80151BC4() == 2) if (*(u16 *)(D_801BBBF0 + 0x2C) == 5) {
-            if (func_80151BFC() == 0) {
-                func_80151DA4(o);
+        if (i == gJoyContPads && demoGetMode() == 2) if (*(u16 *)(D_801BBBF0 + 0x2C) == 5) {
+            if (demoGetRecordFlag() == 0) {
+                demoJoyReadPad(o);
                 s = o->pressed;
                 if (s & 0x4000) {
                     v = 1;
                 }
             } else {
-                func_801521C8();
+                demoJoyRecordFrame();
             }
         }
         s = o->stickX;
@@ -104,11 +104,11 @@ void joyReadControllers(void) {
 #undef gJoyContPads
 #undef D_80089474
 #undef joyUpdateRepeat
-#undef func_80151DA4
+#undef demoJoyReadPad
 
 extern u8 D_800692B0[];
 
-typedef struct func_80002364_Struct {
+typedef struct joySetRepeat_Struct {
     u8 pad[0x1D2];
     s16 unk1D2;
     s32 unk1D4;
@@ -116,12 +116,12 @@ typedef struct func_80002364_Struct {
     s16 unk1DC;
     s16 unk1DE;
     u8 unk1E0;
-} func_80002364_Struct;
+} joySetRepeat_Struct;
 
-void func_80002364(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
-    func_80002364_Struct *temp_v0;
+void joySetRepeat(s32 arg0, u16 arg1, u16 arg2, u8 arg3) {
+    joySetRepeat_Struct *temp_v0;
 
-    temp_v0 = (func_80002364_Struct *)(D_800692B0 + ((arg3 << 5) + 0x20000));
+    temp_v0 = (joySetRepeat_Struct *)(D_800692B0 + ((arg3 << 5) + 0x20000));
     temp_v0->unk1D8 = 0;
     temp_v0->unk1D4 = arg0;
     temp_v0->unk1DC = arg1;
@@ -151,7 +151,7 @@ void joyResetRepeat(s32 arg0) {
 
 
 
-void func_800023EC(void) {
+void joyResetRepeatAll(void) {
     s32 var_s0;
 
     var_s0 = 0;

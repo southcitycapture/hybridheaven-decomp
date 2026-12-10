@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 #define GF(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80133980(s32);
 extern void func_8013A1B4();
@@ -87,6 +87,6 @@ void func_80250334(func_80250334_Struct *arg0, func_80250334_StructB **arg1) {
         func_8011AAF4(D_80259DBC, 0x582, arg0, 0, 1, 0.0f, GF(0), GF(1), GF(2), 0.0f, GF(3), GF(4), GF(5), 0.0f, 35.0f, -1, -1);
         func_8013A1B4(arg1, D_80254B3C, 0xFFFFFF);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_802505C0);
+        gobjSetMidProc(arg0, func_802505C0);
     }
 }

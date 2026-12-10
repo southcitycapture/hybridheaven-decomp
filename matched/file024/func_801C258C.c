@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
+extern s16 dobjPulseColors(void *, s16, u8, u8, u8, u8, u8);
 extern void func_801C2684();
 
 typedef struct func_801C258C_Node {
@@ -18,11 +18,11 @@ void func_801C258C(func_801C258C_Arg0 *arg0, s32 arg1) {
     u8 i;
 
     n = *(func_801C258C_Node **)((u8 *)&D_801CFCF4 + 0x10);
-    func_801453CC((s32)n, 0x100, 0, 0xD, 1, 0xD, 1);
+    dobjPulseColors((s32)n, 0x100, 0, 0xD, 1, 0xD, 1);
     n = n->unk10;
     i = 0;
     do {
-        func_801453CC((s32)n, 0, 0, 0xD, 1, 0xD, 1);
+        dobjPulseColors((s32)n, 0, 0, 0xD, 1, 0xD, 1);
         i++;
         n = n->unk10;
     } while (i < 8);
@@ -30,7 +30,7 @@ void func_801C258C(func_801C258C_Arg0 *arg0, s32 arg1) {
     arg0->unk3C++;
     if (arg0->unk3C >= 0x10) {
         arg0->unk3C = 0;
-        func_80145390(0x1800);
-        func_800058DC((s32)arg0, (void *)func_801C2684);
+        dobjResetPulsePhases(0x1800);
+        gobjSetMidProc((s32)arg0, (void *)func_801C2684);
     }
 }

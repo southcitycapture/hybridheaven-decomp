@@ -2,7 +2,7 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 extern int D_8021AFC8;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 func_80010550(s32, void *);
 extern void func_800111E0(s32, void *);
 extern void func_80011258(s32, s32, u16);
@@ -15,7 +15,8 @@ extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
@@ -366,6 +367,6 @@ s32 arg3;
         break;
     }
     if (!(HH_GLOBAL->flags & 0x40)) {
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
     }
 }

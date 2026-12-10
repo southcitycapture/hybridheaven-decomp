@@ -6,10 +6,10 @@ extern void joyUpdateRepeat();
 extern void osRecvMesg(void *, s32, s32);
 extern void osContStartReadData(void *);
 extern void osContGetReadData(void *);
-extern u8 func_80151BC4(void);
-extern s32 func_80151BFC();
-extern void func_80151DA4(Joy *);
-extern void func_801521C8();
+extern u8 demoGetMode(void);
+extern s32 demoGetRecordFlag();
+extern void demoJoyReadPad(Joy *);
+extern void demoJoyRecordFrame();
 extern u8 gSiMesgQueue[];
 extern OSContPad gJoyContPads[];
 extern u8 D_8005CE68[];
@@ -34,15 +34,15 @@ void joyReadControllers(void) {
         o->held = v;
         o->stickX = i->stick_x;
         o->stickY = i->stick_y;
-        if (i == gJoyContPads && func_80151BC4() == 2) if (*(u16 *)(D_801BBBF0 + 0x2C) == 5) {
-            if (func_80151BFC() == 0) {
-                func_80151DA4(o);
+        if (i == gJoyContPads && demoGetMode() == 2) if (*(u16 *)(D_801BBBF0 + 0x2C) == 5) {
+            if (demoGetRecordFlag() == 0) {
+                demoJoyReadPad(o);
                 s = o->pressed;
                 if (s & 0x4000) {
                     v = 1;
                 }
             } else {
-                func_801521C8();
+                demoJoyRecordFrame();
             }
         }
         s = o->stickX;

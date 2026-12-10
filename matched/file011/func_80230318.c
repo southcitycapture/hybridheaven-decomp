@@ -22,7 +22,7 @@ void func_80230318(struct func_80231B28_Struct *arg0, struct func_80231B28_Struc
     if (arg1 == NULL) {
         arg1 = (struct func_80231B28_Struct *)D_801BC3D8;
     }
-    r = func_8022B640(10);
+    r = battleRand(10);
     if (A->unk2D8 == 0xD) {
         if (r < 8 || F < 30.0f) {
             A->unk2D9 = 1;

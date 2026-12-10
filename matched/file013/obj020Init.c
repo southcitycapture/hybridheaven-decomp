@@ -7,7 +7,7 @@ void obj020Init(struct obj020Init_Self *arg0, struct func_80240D94_Outer **arg1)
     struct func_80240D94_Inner *t;
     func_80005F6C(arg0, D_80164F40);
     func_80005F6C(arg0, D_80164F40);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     func_801264D4(arg0, 0, 676.3f, 0.0f, (334.8f), 0);
     func_801264D4(arg0, 1, 676.3f, 0.0f, (334.8f), 0);
     arg0->unk2C |= 0x20;
@@ -15,5 +15,5 @@ void obj020Init(struct obj020Init_Self *arg0, struct func_80240D94_Outer **arg1)
     func_8012C89C(arg0, 1, 0x80, 2);
     t = (*arg1)->unk30;
     t->unk8 = t->unk8 + 1.0;
-    func_800058DC(arg0, (void *)obj020Main);
+    gobjSetMidProc(arg0, (void *)obj020Main);
 }

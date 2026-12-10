@@ -85,7 +85,7 @@ typedef struct cpuMookManMove_StructE {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -223,8 +223,8 @@ void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
             arg0->unk90++;
             a1->unk328 = 3;
             a1->unk329 = 0;
-            sp24 = (f32)((f64)(func_8001EB64((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0);
-            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0)) - sp34) & 0x1FFF;
+            sp24 = (f32)((f64)(func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0);
+            a1->unk32A = (s16)(func_8001EF38(sp24, (f32)((f64)(func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0)) - sp34) & 0x1FFF;
             if (a1->flags.bits.f31 && a1->flags.bits.f28) {
                 arg0->unk92 = 4;
             }
@@ -245,7 +245,7 @@ void cpuMookManMove(cpuMookManMove_StructE *arg0, s32 arg1) {
             return;
         }
         if (v < 0x30) {
-            ang = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+            ang = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
             sp30->unk2 = 0x2000;
             sp30->unk6 = -func_8001EB64(ang) * 40.0f;
             sp30->unk8 = func_8001EAD0(ang) * 40.0f;

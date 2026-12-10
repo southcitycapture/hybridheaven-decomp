@@ -19,7 +19,7 @@ extern func_8001800C_Struct D_8008EC18[];
 extern s32 D_8008EE78;
 extern s32 D_8008EE7C;
 extern u8 D_8008EE81;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 s32 func_8001800C(u32 arg0);
 void func_800183D0(u32 arg0);
 void func_80018518(u32 arg0);
@@ -78,31 +78,31 @@ void func_80017BB8(s32 arg0, s32 arg1)
                     case 0:
                         break;
                     case 1:
-                        func_800058DC(arg0, func_80019410);
+                        gobjSetMidProc(arg0, func_80019410);
                         done = 1;
                         break;
                     case 2:
-                        func_800058DC(arg0, func_80019460);
+                        gobjSetMidProc(arg0, func_80019460);
                         done = 1;
                         break;
                     case 3:
-                        func_800058DC(arg0, func_800192F4);
+                        gobjSetMidProc(arg0, func_800192F4);
                         done = 1;
                         break;
                     case 4:
-                        func_800058DC(arg0, func_800192F4);
+                        gobjSetMidProc(arg0, func_800192F4);
                         done = 1;
                         break;
                     case 5:
-                        func_800058DC(arg0, func_80019898);
+                        gobjSetMidProc(arg0, func_80019898);
                         done = 1;
                         break;
                     case 6:
-                        func_800058DC(arg0, func_80019E0C);
+                        gobjSetMidProc(arg0, func_80019E0C);
                         done = 1;
                         break;
                     case 7:
-                        func_800058DC(arg0, func_8001922C);
+                        gobjSetMidProc(arg0, func_8001922C);
                         done = 1;
                         break;
                     case 8:
@@ -150,7 +150,7 @@ void func_80017BB8(s32 arg0, s32 arg1)
                 active = 0;
                 done = 1;
                 D_8008EC18[D_8008EBC2].unk6 = D_8008EC18[D_8008EBC2].unk0;
-                func_800058DC(arg0, func_8001A01C);
+                gobjSetMidProc(arg0, func_8001A01C);
                 break;
             case 7:
                 value = func_800189BC(op);

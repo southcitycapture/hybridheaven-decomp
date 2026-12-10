@@ -101,9 +101,9 @@ join:
 
 extern s32 D_801BBC10;
 
-#define func_8000469C func_8000469C__func_80004484
+#define fileLoad fileLoad__func_80004484
 #define DPRINT(args) ((void)(args))
-extern s32 func_8000469C(s32, s32);
+extern s32 fileLoad(s32, s32);
 
 /* stripped debug print: the call stays in the source, the print itself compiles to nothing */
 #define DPRINT(args) ((void)(args))
@@ -114,19 +114,19 @@ s32 func_80004484(s32 file, s32 dst) {
 
     dst = (D_801BBC10 + 7) & ~7;
     addr = dst;
-    size = func_8000469C(file, dst);
+    size = fileLoad(file, dst);
     dst += size;
     DPRINT((dst));
     return addr;
 }
 #undef DPRINT
-#undef func_8000469C
+#undef fileLoad
 
 
-extern s32 D_80089470;
+extern s32 gOverlayLoadPtr;
 
-#define func_8000469C func_8000469C__func_800044BC
-extern s32 func_8000469C(s32, s32);
+#define fileLoad fileLoad__func_800044BC
+extern s32 fileLoad(s32, s32);
 
 
 
@@ -134,12 +134,12 @@ s32 func_800044BC(s32 arg0) {
     s32 new_end;
     s32 temp_a1;
 
-    temp_a1 = (D_80089470 + 7) & ~7;
-    new_end = func_8000469C(arg0, temp_a1);
-    D_80089470 = new_end;
+    temp_a1 = (gOverlayLoadPtr + 7) & ~7;
+    new_end = fileLoad(arg0, temp_a1);
+    gOverlayLoadPtr = new_end;
     return temp_a1;
 }
-#undef func_8000469C
+#undef fileLoad
 
 
 s32 func_80004838(s32, s32);
@@ -160,13 +160,13 @@ s32 func_800044FC(s32 arg0) {
     return *(s32 *)((u8 *)&D_800892B0 + 0x42A8);
 }
 
-#define D_80037C5C D_80037C5C__func_80004560
+#define gFileRamRangeTable gFileRamRangeTable__func_80004560
 #define D_800892B0 D_800892B0__func_80004560
 #define D_8008D558 D_8008D558__func_80004560
 #define func_80004310_Struct func_80004310_Struct__func_80004560
 #define func_8001752C func_8001752C__func_80004560
 #define heapMalloc heapMalloc__func_80004560
-extern s32 D_80037C5C[];
+extern s32 gFileRamRangeTable[];
 typedef struct func_80004310_Struct {
     u8 pad[0x1BD];
     u8 unk1BD;
@@ -192,7 +192,7 @@ s32 func_80004560(s32 arg0) {
     func_80004560_StructEntry *entry;
 
     if (D_8008D558 == 0) {
-        entry = (func_80004560_StructEntry *) ((s32) &D_80037C5C[arg0 * 2] - 8);
+        entry = (func_80004560_StructEntry *) ((s32) &gFileRamRangeTable[arg0 * 2] - 8);
         ((func_80004560_StructState *) &D_800892B0)->data =
             heapMalloc(entry->end - entry->start);
         func_8001752C(arg0, ((func_80004560_StructState *) &D_800892B0)->data);
@@ -202,16 +202,16 @@ s32 func_80004560(s32 arg0) {
     }
     return ((func_80004560_StructState *) &D_800892B0)->data;
 }
-#undef D_80037C5C
+#undef gFileRamRangeTable
 #undef D_800892B0
 #undef D_8008D558
 #undef func_80004310_Struct
 #undef func_8001752C
 #undef heapMalloc
 
-extern s32 D_80037C5C[];
+extern s32 gFileRamRangeTable[];
 extern s32 heapMalloc();
-extern s32 func_8000469C(s32, s32);
+extern s32 fileLoad(s32, s32);
 extern void func_80016EAC();
 
 s32 func_800045E8(s32 arg0, s32 arg1) {
@@ -220,9 +220,9 @@ s32 func_800045E8(s32 arg0, s32 arg1) {
     if (arg0 == 0 || (u32)arg0 >= 0x271) {
         return 0;
     }
-    p = (s32 *)((s32)&D_80037C5C[arg0 * 2] - 8);
+    p = (s32 *)((s32)&gFileRamRangeTable[arg0 * 2] - 8);
     r = heapMalloc(p[1] - p[0], arg1);
-    func_8000469C(arg0, r);
+    fileLoad(arg0, r);
     func_80016EAC(arg0 & 0xFFFF, r, arg0);
     return r;
 }
@@ -231,17 +231,17 @@ s32 func_800045E8(s32 arg0, s32 arg1) {
 
 s32 func_80004664(s32 arg0, s32 arg1) {
     func_80016EAC((u16) arg0);
-    func_8000469C(arg0, arg1);
+    fileLoad(arg0, arg1);
     return arg1;
 }
 
-#define D_80038FE0 D_80038FE0__func_8000469C
-#define gFileLoaderBusy gFileLoaderBusy__func_8000469C
-#define dmaReadRom dmaReadRom__func_8000469C
-#define romDecode romDecode__func_8000469C
-#define osWritebackDCache osWritebackDCache__func_8000469C
-#define osInvalICache osInvalICache__func_8000469C
-#define osInvalDCache osInvalDCache__func_8000469C
+#define D_80038FE0 D_80038FE0__fileLoad
+#define gFileLoaderBusy gFileLoaderBusy__fileLoad
+#define dmaReadRom dmaReadRom__fileLoad
+#define romDecode romDecode__fileLoad
+#define osWritebackDCache osWritebackDCache__fileLoad
+#define osInvalICache osInvalICache__fileLoad
+#define osInvalDCache osInvalDCache__fileLoad
 extern s8 gFileLoaderBusy;
 extern void dmaReadRom(s32, s32, s32);
 extern void osWritebackDCache(u8 *, s32);
@@ -249,14 +249,14 @@ extern void osInvalICache(u8 *, s32);
 extern void osInvalDCache(u8 *, s32);
 
 
-typedef struct func_8000469C_StructRomTable {
+typedef struct fileLoad_StructRomTable {
     u8 header[0x10];
     s32 offsets[625];
-} func_8000469C_StructRomTable;
-extern func_8000469C_StructRomTable D_80038FE0;
+} fileLoad_StructRomTable;
+extern fileLoad_StructRomTable D_80038FE0;
 extern u8 *romDecode(u32 rom, u8 *dst, s32 size);
 
-s32 func_8000469C(s32 file, s32 arg1) {
+s32 fileLoad(s32 file, s32 arg1) {
     u32 rom;
     u32 size;
     u8 i = 16;
@@ -270,7 +270,7 @@ s32 func_8000469C(s32 file, s32 arg1) {
     }
     rom = D_80038FE0.offsets[(u32)file - 1] & 0x7FFFFFFF;
     size = (D_80038FE0.offsets[(u32)file - 1 + 1] & 0x7FFFFFFF) - rom;
-    end = ram + (D_80037C5C[((u32)file - 1) * 2 + 1] - D_80037C5C[((u32)file - 1) * 2]);
+    end = ram + (gFileRamRangeTable[((u32)file - 1) * 2 + 1] - gFileRamRangeTable[((u32)file - 1) * 2]);
     gFileLoaderBusy = 1;
     if (size != 0) {
         if (D_80038FE0.offsets[(u32)file - 1] & 0x80000000) {
@@ -383,7 +383,7 @@ s32 func_80004838(s32 file, s32 arg1) {
     }
     rom = D_80038FE0.offsets[(u32)file - 1] & 0x7FFFFFFF;
     size = (D_80038FE0.offsets[(u32)file - 1 + 1] & 0x7FFFFFFF) - rom;
-    end = RAM + (D_80037C5C[((u32)file - 1) * 2 + 1] - D_80037C5C[((u32)file - 1) * 2]);
+    end = RAM + (gFileRamRangeTable[((u32)file - 1) * 2 + 1] - gFileRamRangeTable[((u32)file - 1) * 2]);
     if (BUSY != 0) DPRINT(BUSY);
     BUSY = 1;
     if (ST->active == 0) {
@@ -738,7 +738,7 @@ u8 *func_80004EE8(s32 arg0, u8 *arg1)
     }
     return (u8 *)end;
   }
-  return (u8 *)func_8000469C(arg0, (s32)arg1);
+  return (u8 *)fileLoad(arg0, (s32)arg1);
 }
 #undef DPRINT
 #undef fileRomSize
@@ -831,7 +831,7 @@ s32 fileRamSize(s32 arg0)
     return 0;
   }
   new_var2 = 2 * arg0;
-  temp_v1 = (s32 *) (((new_var2 * 4) - 8) + ((s32) D_80037C5C));
+  temp_v1 = (s32 *) (((new_var2 * 4) - 8) + ((s32) gFileRamRangeTable));
   return temp_v1[1] - temp_v1[0];
 }
 
@@ -867,7 +867,7 @@ s32 func_80005204(s32 arg0) {
 
 
 
-s32 func_8000522C(s32 arg0, s32 arg1) {
+s32 resSegToAddr(s32 arg0, s32 arg1) {
     return func_8001703C(resFindFile(arg0 & 0xFFFF)) + (arg1 & 0xFFFFFF);
 }
 

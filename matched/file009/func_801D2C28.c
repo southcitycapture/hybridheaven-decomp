@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_8008DA88[];
-extern void func_800058DC(void *arg0, s32 arg1);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
+extern s32 gobjCollectDobjs(void *);
 extern f32 func_8002FC20(f32);
 extern void *func_8013A334(void *, void *, void *, u16);
 extern void func_801CD5E0(void *, void *, f32);
@@ -59,12 +59,12 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
 
     if (arg0->unkC->unk7C != 0) {
         s0 = (func_801D2C28_Vec *)*(s32 *)((u8 *)arg0->unkC->unk90 + 0x5C);
-        func_80006214(arg0->unkC->unk90);
+        gobjCollectDobjs(arg0->unkC->unk90);
         func_8013A334(sp, (s32)D_8008DA88, s0, 0x1A);
         arg0->unk54 = sp[0];
         arg0->unk58 = sp[1];
         arg0->unk5C = sp[2];
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
     }
     i = 0;
     p = arg1;
@@ -102,10 +102,10 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
     if (arg0->unkC->unk4C & 0x8000) {
         arg0->unkC->unk7D = 1;
         func_801CE5B0((void *)arg0, (s32 *)arg1);
-        func_800058DC(arg0, (s32)&func_801CE898);
+        gobjSetMidProc(arg0, (s32)&func_801CE898);
         return;
     }
     if (arg0->unkC->unk7D != 0) {
-        func_800058DC(arg0, (s32)&func_801D2F78);
+        gobjSetMidProc(arg0, (s32)&func_801D2F78);
     }
 }

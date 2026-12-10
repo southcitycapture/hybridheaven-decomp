@@ -7,8 +7,8 @@ typedef struct func_80383210_StructGlobal {
     u8 unk22;
 } func_80383210_StructGlobal;
 extern func_80383210_StructGlobal D_80240730;
-extern void func_800058DC(void *, s32);
-extern void func_801460C8(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void gobjSetMidProc(void *, s32);
+extern void dobjCreateFillRect2(void *, s8 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80381F40(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, u8 *a7);
 typedef struct func_80383210_Struct {
     u8 pad0[0x9C];
@@ -55,10 +55,10 @@ void func_80382DA0(struct func_80382DA0_Struct *arg0, s32 arg1) {
 
     if ((D_80240730.unk21 == 0) && (D_80240730.unk22 == 0)) {
         arg0->unkB0 = 0;
-        func_800058DC(arg0, func_803833A8);
+        gobjSetMidProc(arg0, func_803833A8);
         return;
     }
-    func_801460C8(arg0, &sp77, 0x24, 0x38, 0xF0, 0x8C, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
+    dobjCreateFillRect2(arg0, &sp77, 0x24, 0x38, 0xF0, 0x8C, 0xB, 0x20, 0x20, 0x20, 0x80, 2, 0x20, 0x20, 0x20, 0x40);
     i = 0;
     do {
         func_80382B2C(arg0, 0xF2, 0x5A, i & 0xFF, &sp77);
@@ -94,8 +94,8 @@ void func_80382DA0(struct func_80382DA0_Struct *arg0, s32 arg1) {
     arg0->unk9C = 0;
     arg0->unkB0 = 0xA;
     if (D_80240730.unk21 == 0) {
-        func_800058DC(arg0, func_803832F4);
+        gobjSetMidProc(arg0, func_803832F4);
         return;
     }
-    func_800058DC(arg0, func_80383210);
+    gobjSetMidProc(arg0, func_80383210);
 }

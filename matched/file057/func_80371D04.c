@@ -16,7 +16,7 @@ typedef struct func_80371D04_Struct {
     u8 pad78[0x7A - 0x78];
     u8 unk7A;
 } func_80371D04_Struct;
-extern void func_800058DC(void *a0, void *a1);
+extern void gobjSetMidProc(void *a0, void *a1);
 extern void *func_801CE1C8(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32, f32, s32);
 
 void func_80371D04(func_80371D04_Struct *arg0, s32 arg1)
@@ -31,6 +31,6 @@ void func_80371D04(func_80371D04_Struct *arg0, s32 arg1)
   if ((++arg0->unk7A) >= 5)
   {
     func_801CE1C8(arg0, 0xE, temp_fv1, temp_fa0, temp_fa1, 0xFF, 0x6F, 0, 0x60, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0x12, 0.05f, 0.05f, 0.05f, 1.0f, 1);
-    func_800058DC(arg0, &func_8037118C);
+    gobjSetMidProc(arg0, &func_8037118C);
   }
 }

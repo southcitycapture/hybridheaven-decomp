@@ -24,8 +24,8 @@ void obj082Init(void *arg0, s32 arg1) {
     func_80243C30(195.0f, 95.0f, -40.0f);
     func_80243C30(234.0f, 95.0f, 0.0f);
     if (func_80133A24(0x13D) == 0) {
-        func_800058DC(arg0, func_80241BC4);
+        gobjSetMidProc(arg0, func_80241BC4);
         return;
     }
-    func_800058DC(arg0, func_80241C34);
+    gobjSetMidProc(arg0, func_80241C34);
 }

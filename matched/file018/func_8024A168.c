@@ -59,9 +59,9 @@ typedef struct func_80249A58_StructTbl {
 extern struct func_80249A58_StructTbl D_8025C728[];
 extern s16 D_8025C7E2;
 #define N (arg0->unk24->unk2C)
-extern void func_80005700(void *);
-extern void func_800062F8(void *, s32);
-extern s32 func_8012C6B4(s32);
+extern void gobjDestroy(void *);
+extern void dobjSetPriority(void *, s32);
+extern s32 randInt(s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 typedef struct func_80246E60_StructGlobal {
     s32 unk0;
@@ -198,7 +198,7 @@ void func_8024A168(func_8024A168_StructA *arg0, func_8024A168_StructB *arg1) {
         D_8012D8C8(arg0, 0x3D0, 7, (f32)(k * 0.010), 2, k);
         arg1->o[k]->p->w24 = 0x60300;
         arg1->o[k]->p->w30 = (s32)D_80258FE0 | 0x40000000;
-        func_800062F8(arg1->o[k], 0x800005FF);
+        dobjSetPriority(arg1->o[k], 0x800005FF);
         arg1->o[k]->p->f18 = 0.1f;
         arg1->o[k]->p->f1C = 0.1f;
         arg1->o[k]->p->f20 = 0.1f;
@@ -209,9 +209,9 @@ void func_8024A168(func_8024A168_StructA *arg0, func_8024A168_StructB *arg1) {
         arg1->o[k]->p->b4C = 0xFF;
         arg1->o[k]->p->b4D = 0;
         arg1->o[k]->p->b4E = 0;
-        arg1->o[k]->p->f4 = arg1->o[1]->p->f4 + ((f32)func_8012C6B4(0xC8) - 100.0) / 5.0;
-        arg1->o[k]->p->f8 = (arg1->o[1]->p->f8 + 10.0f) + ((f32)func_8012C6B4(0xC8) - 100.0) / 5.0;
-        arg1->o[k]->p->fC = arg1->o[1]->p->fC + ((f32)func_8012C6B4(0xC8) - 100.0) / 5.0;
+        arg1->o[k]->p->f4 = arg1->o[1]->p->f4 + ((f32)randInt(0xC8) - 100.0) / 5.0;
+        arg1->o[k]->p->f8 = (arg1->o[1]->p->f8 + 10.0f) + ((f32)randInt(0xC8) - 100.0) / 5.0;
+        arg1->o[k]->p->fC = arg1->o[1]->p->fC + ((f32)randInt(0xC8) - 100.0) / 5.0;
         arg0->s96 = arg0->s96 + 1;
         if (arg0->s96 == 0xB) {
             arg0->s96 = 6;
@@ -254,7 +254,7 @@ void func_8024A168(func_8024A168_StructA *arg0, func_8024A168_StructB *arg1) {
             D_8012D8C8(arg0, 0x3D0, 10, 0.5f, 1, 5);
             arg1->o[5]->p->w24 = 0x80300;
             arg1->o[5]->p->w30 = (s32)D_80258FE0 | 0x40000000;
-            func_800062F8(arg1->o[5], 0x80000600);
+            dobjSetPriority(arg1->o[5], 0x80000600);
             arg1->o[5]->p->f18 = 0.2f;
             arg1->o[5]->p->f1C = 0.0f;
             arg1->o[5]->p->f20 = 0.2f;
@@ -271,7 +271,7 @@ void func_8024A168(func_8024A168_StructA *arg0, func_8024A168_StructB *arg1) {
         }
     }
     if (arg1->o[5]->p->b4B == 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         ((u8 *)D_8025C728)[arg0->s90 * 0x14] = 0;
     }
 }

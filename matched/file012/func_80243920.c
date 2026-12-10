@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 struct func_80243B4C_Struct_B { u8 pad[0xA1]; u8 unkA1; u8 pad2[3]; u8 unkA5; };
 struct func_80243B4C_Struct_C { u8 pad[0xC]; s16 unkC; };
 struct func_80243B4C_Struct {
@@ -95,10 +95,10 @@ u8 arg1;
         if (temp_a3 == arg1) {
             temp_a2->unkC = 0x100;
             if (arg1 == 2) {
-                func_800058DC((s32)arg0, (void *)func_80243C3C);
+                gobjSetMidProc((s32)arg0, (void *)func_80243C3C);
                 return;
             }
-            func_800058DC((s32)arg0, (void *)func_80243B4C);
+            gobjSetMidProc((s32)arg0, (void *)func_80243B4C);
             return;
         }
         if (temp_a3 < arg1) {

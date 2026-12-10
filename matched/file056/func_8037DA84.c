@@ -8,7 +8,7 @@ typedef struct { func_8037DA84_P v[6]; } func_8037DA84_SA;
 typedef struct { u16 *p[4]; } func_8037DA84_SB;
 typedef struct { u8 v[4][2]; } func_8037DA84_SC;
 typedef struct { u8 pad[0x91]; s8 k; } func_8037DA84_S;
-extern u8 func_80006214(void);
+extern u8 gobjCollectDobjs(void);
 extern func_8037DA84_SA D_80388C98;
 extern func_8037DA84_SB D_80388CB0;
 extern func_8037DA84_SB D_80388CC0;
@@ -36,7 +36,7 @@ void func_8037DA84(void *a0, void *a1) {
     d = D_80388CD0;
     b.p[2] = (u16 *)&s74;
     b.p[3] = (u16 *)&s74;
-    r = func_80006214();
+    r = gobjCollectDobjs();
     q = c.p[arg0->k];
     for (i = 0; i < 6; i = (i + 1) & 0xFF) {
         x = a.v[i].x + 0x1B;

@@ -15,7 +15,7 @@ typedef struct func_8012C97C_Struct {
     u16 *unk0;
     s32 *unk4;
 } func_8012C97C_Struct;
-extern func_8012C97C_Struct *D_80171CEC[];
+extern func_8012C97C_Struct *gKindTable[];
 extern int func_80005204(unsigned short);
 extern void resFindFile(u16, u8 *, u8 *, u8 *);
 
@@ -53,7 +53,7 @@ void func_8012D918(func_8012D918_StructA *arg0, u16 arg1, s32 arg2, u8 arg3, u8 
         destination = &((func_8012D918_StructSlots *)D_8008DA88[object_index]->unk30)->second;
     }
     resource_index = arg1;
-    resource = D_80171CEC[resource_index];
+    resource = gKindTable[resource_index];
     offset = resource->unk4[arg2];
     if ((offset & 0x0F000000) == 0x0D000000) {
         id = resource->unk0[1];

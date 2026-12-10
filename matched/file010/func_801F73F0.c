@@ -14,6 +14,6 @@ void func_801F73F0(func_801F74FC_Obj *arg0, s32 arg1) {
     }
     D_8013A334(sp40, arg1, (void *)sp4C, 6);
     if (D_801F3C90(arg0, 0.01f, (0.15f), *(s32 *)&D_8021B028, (&D_8021B028)[1], (&D_8021B028)[2], (0.15f), sp40[0], sp40[1], sp40[2], (0.15f), 50.0f) != 0) {
-        func_800058DC(arg0, (s32)func_801F5F5C);
+        gobjSetMidProc(arg0, (s32)func_801F5F5C);
     }
 }

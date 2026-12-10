@@ -9,7 +9,7 @@ typedef struct func_80366EC0_Struct {
     u8 unk392;
 } func_80366EC0_Struct;
 
-extern void func_800058DC(s32 arg0, void *arg1);
+extern void gobjSetMidProc(s32 arg0, void *arg1);
 extern s32 func_801DB6B8(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80225540(s32 arg0);
 extern void func_80366F88(s32 arg0, s32 arg1);
@@ -35,6 +35,6 @@ void func_80366EC0(s32 arg0, s32 arg1) {
             func_80366F88(arg0, arg1);
             return;
         }
-        func_800058DC(arg0, func_8036265C);
+        gobjSetMidProc(arg0, func_8036265C);
     }
 }

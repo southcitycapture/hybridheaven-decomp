@@ -53,9 +53,9 @@ typedef struct func_80249170_Ctx {
     u16 unk98;
 } func_80249170_Ctx;
 
-extern void *func_80005670(void *, s32 *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *gobjCreateChild(void *, s32 *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C784(void *, s32, s32);
 extern void func_8012CF8C(void *, s32 *, s32, s32);
 extern void func_80249960();
@@ -71,26 +71,26 @@ void func_80249170(func_80249170_Ctx *arg0, func_80249170_Args *arg1) {
 
     *(func_80249170_Copy *) sp30 = D_80164F40;
     sp30[1] =0x80000C00;
-    func_80005E44(arg0, sp30);
+    dobjCreate(arg0, sp30);
     sp30[1] =0x80000600;
-    func_80005E44(arg0, sp30);
+    dobjCreate(arg0, sp30);
     sp30[1] =0x80000600;
-    func_80005E44(arg0, sp30);
+    dobjCreate(arg0, sp30);
     sp30[1] =0x80000600;
-    func_80005E44(arg0, sp30);
+    dobjCreate(arg0, sp30);
     sp30[1] =0x80000600;
-    func_80005E44(arg0, sp30);
+    dobjCreate(arg0, sp30);
     sp30[1] =0x80000C00;
-    func_80005E44(arg0, sp30);
+    dobjCreate(arg0, sp30);
     sp30[1] =0x80000600;
-    func_80005E44(arg0, sp30);
+    dobjCreate(arg0, sp30);
     sp30[1] =0x80000C00;
-    func_80005E44(arg0, sp30);
+    dobjCreate(arg0, sp30);
     sp30[1] =0x80000C00;
-    func_80005E44(arg0, sp30);
-    func_80005E44(arg0, sp30);
-    func_80005E44(arg0, sp30);
-    func_80006214(arg0);
+    dobjCreate(arg0, sp30);
+    dobjCreate(arg0, sp30);
+    dobjCreate(arg0, sp30);
+    gobjCollectDobjs(arg0);
     arg1->unk0->unk30->unk30 = (s32) D_80258C48 | 0x40000000;
     arg1->unk0->unk30->unk24 = (s32) (arg1->unk0->unk30->unk24 | 0x4000);
     sp20[1] = (s32) D_80258C48 | 0x40000000;
@@ -200,6 +200,6 @@ void func_80249170(func_80249170_Ctx *arg0, func_80249170_Args *arg1) {
     arg0->unk94 = 0;
     arg0->unk96 = 0;
     arg0->unk98 = 0x5C;
-    func_80005670(arg0, D_80258C34);
-    func_800058DC(arg0, (void *) func_80249960);
+    gobjCreateChild(arg0, D_80258C34);
+    gobjSetMidProc(arg0, (void *) func_80249960);
 }

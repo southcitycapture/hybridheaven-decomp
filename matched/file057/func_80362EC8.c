@@ -33,7 +33,7 @@ void func_80362EC8(func_80362EC8_Struct *arg0, s32 arg1) {
         var_v0[0x32] = (var_v0[0x32] & 0xFFFC) | 2;
         var_v0[0x32] = var_v0[0x32] & 0x1F;
         var_v0[0x32] = var_v0[0x32] & 0xF3;
-        func_800058DC(arg0, func_80222708);
+        gobjSetMidProc(arg0, battleFighterEndAction);
         return;
     }
     var_v0[0x328] = 0;
@@ -52,5 +52,5 @@ void func_80362EC8(func_80362EC8_Struct *arg0, s32 arg1) {
         var_v0[0x32] = (var_v0[0x32] & 0xFF) | 0xC;
     }
     func_80011198((void *)arg1, sp24, arg0, (s32)temp_a3);
-    func_800058DC(arg0, func_80363018);
+    gobjSetMidProc(arg0, func_80363018);
 }

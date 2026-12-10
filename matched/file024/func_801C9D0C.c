@@ -1,5 +1,5 @@
 #include "common.h"
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 
 
 extern u8 D_801BBF0A[];
@@ -17,9 +17,9 @@ void func_801C9D0C(u8 *arg0, func_801C9D0C_Obj **arg1) {
         *(u16 *)(arg0 + 0x3C) = 0x64;
         v = 0xFF;
         if (D_801BBF0A[0x33] == 0) {
-            func_800058DC(arg0, func_801C9F24);
+            gobjSetMidProc(arg0, func_801C9F24);
         } else {
-            func_800058DC(arg0, func_801C9DF8);
+            gobjSetMidProc(arg0, func_801C9DF8);
         }
     }
     for (i = 0; i < 5; i++) {

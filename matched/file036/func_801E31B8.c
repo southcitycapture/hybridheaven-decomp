@@ -3,8 +3,8 @@
 extern s32 D_8038D850;
 extern s32 D_8038D854;
 extern u8 D_8038D88C[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 typedef struct func_801E31B8_Struct30 {
     u8 pad0[4];
@@ -25,8 +25,8 @@ typedef struct func_801E31B8_StructQ {
 s32 func_801E31B8(s32 arg0, s32 arg1) {
     func_801E31B8_StructQ ***pp;
 
-    func_80005E44(D_8038D850, D_8038D88C);
-    func_80006214(D_8038D850);
+    dobjCreate(D_8038D850, D_8038D88C);
+    gobjCollectDobjs(D_8038D850);
     func_8012C89C(D_8038D850, 0, 0xA1, 0);
     pp = (func_801E31B8_StructQ ***)&D_8038D854;
     (**pp)->unk30->unk4 = 0.0f;

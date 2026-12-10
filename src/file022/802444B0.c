@@ -2,7 +2,7 @@
 
 
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern f64 D_80252770;
 extern f64 D_80252778;
 extern f64 D_80252780;
@@ -48,80 +48,80 @@ void func_802444B0(u16 temp_a0) {
     s32 sp80;
 
     if ((temp_a0 >= 0x3C1) && !(temp_a0 & 3)) {
-        sp88 = func_8012C6B4(0x3E8);
-        sp8C = func_8012C6B4(0x3E8);
-        sp90 = func_8012C6B4(0x3E8);
-        size_random = func_8012C6B4(0x14);
+        sp88 = randInt(0x3E8);
+        sp8C = randInt(0x3E8);
+        sp90 = randInt(0x3E8);
+        size_random = randInt(0x14);
         func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 70.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 245.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xDC, -4, (f32) (((f64) size_random / 100.0) + 2.0), 0xA, 0);
-        sp88 = func_8012C6B4(0x3E8);
-        sp8C = func_8012C6B4(0x3E8);
-        sp90 = func_8012C6B4(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 50.0f), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-775.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 200.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 1.0), 9, 0);
-        sp88 = func_8012C6B4(0x3E8);
-        sp8C = func_8012C6B4(0x3E8);
-        sp90 = func_8012C6B4(0x3E8);
-        func_80129FB8((f32) ((f64) (sp88 - 0x1F4) / 10.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 250.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 1.0), 0, 0);
+        sp88 = randInt(0x3E8);
+        sp8C = randInt(0x3E8);
+        sp90 = randInt(0x3E8);
+        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 50.0f), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-775.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 200.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 9, 0);
+        sp88 = randInt(0x3E8);
+        sp8C = randInt(0x3E8);
+        sp90 = randInt(0x3E8);
+        func_80129FB8((f32) ((f64) (sp88 - 0x1F4) / 10.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x294) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 250.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 0, 0);
     }
     if ((temp_a0 < 0x3C0) && (temp_a0 >= 0x385) && !(temp_a0 & 3)) {
-        sp88 = func_8012C6B4(0x3E8);
-        sp8C = func_8012C6B4(0x3E8);
-        sp90 = func_8012C6B4(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 125.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-900.0) + ((f64) (temp_a0 - 0x348) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 230.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 1.0), 9, 0);
+        sp88 = randInt(0x3E8);
+        sp8C = randInt(0x3E8);
+        sp90 = randInt(0x3E8);
+        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 125.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-900.0) + ((f64) (temp_a0 - 0x348) / 5.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 230.0), 0.0f, 2.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 9, 0);
     }
     if ((temp_a0 >= 0x371) && !(temp_a0 & 1)) {
-        sp88 = func_8012C6B4(0x3E8);
-        sp8C = func_8012C6B4(0x3E8);
-        sp90 = func_8012C6B4(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 125.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x2E4) / 20.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 230.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -4, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 1.0), 9, 0);
+        sp88 = randInt(0x3E8);
+        sp8C = randInt(0x3E8);
+        sp90 = randInt(0x3E8);
+        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + 125.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-770.0) + ((f64) (temp_a0 - 0x2E4) / 20.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + 230.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -4, (f32) (((f64) randInt(0x14) / 100.0) + 1.0), 9, 0);
     }
     if ((temp_a0 >= 0x213) && !(temp_a0 & 1)) {
-        sp88 = func_8012C6B4(0x3E8);
-        sp8C = func_8012C6B4(0x3E8);
-        sp90 = func_8012C6B4(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 5.0) + (-245.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-730.0)), (f32) (((f64) (sp90 - 0x1F4) / 5.0) + 84.0), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 0.5), 8, 0);
-        sp88 = func_8012C6B4(0x3E8);
-        sp8C = func_8012C6B4(0x3E8);
-        sp90 = func_8012C6B4(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 5.0) + (-245.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-720.0)), (f32) (((f64) (sp90 - 0x1F4) / 5.0) + 84.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -2, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 0.3), 0xA, 0);
+        sp88 = randInt(0x3E8);
+        sp8C = randInt(0x3E8);
+        sp90 = randInt(0x3E8);
+        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 5.0) + (-245.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-730.0)), (f32) (((f64) (sp90 - 0x1F4) / 5.0) + 84.0), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 8, 0);
+        sp88 = randInt(0x3E8);
+        sp8C = randInt(0x3E8);
+        sp90 = randInt(0x3E8);
+        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 5.0) + (-245.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-720.0)), (f32) (((f64) (sp90 - 0x1F4) / 5.0) + 84.0), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -2, (f32) (((f64) randInt(0x14) / 100.0) + 0.3), 0xA, 0);
     }
     if ((temp_a0 >= 0x97) && !(temp_a0 & 3)) {
-        sp88 = func_8012C6B4(0x3E8);
-        sp8C = func_8012C6B4(0x3E8);
-        sp90 = func_8012C6B4(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + (-105.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-730.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + (-186.0)), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 0.5), 8, 0);
-        sp88 = func_8012C6B4(0x3E8);
-        sp8C = func_8012C6B4(0x3E8);
-        sp90 = func_8012C6B4(0x3E8);
-        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + -32.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-740.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + (-225.0)), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -2, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 0.3), 0xA, 0);
+        sp88 = randInt(0x3E8);
+        sp8C = randInt(0x3E8);
+        sp90 = randInt(0x3E8);
+        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + (-105.0)), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-730.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + (-186.0)), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 8, 0);
+        sp88 = randInt(0x3E8);
+        sp8C = randInt(0x3E8);
+        sp90 = randInt(0x3E8);
+        func_80129FB8((f32) (((f64) (sp88 - 0x1F4) / 10.0) + -32.0), (f32) (((f64) (sp8C - 0x1F4) / 50.0) + (-740.0)), (f32) (((f64) (sp90 - 0x1F4) / 10.0) + (-225.0)), 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xA0, -2, (f32) (((f64) randInt(0x14) / 100.0) + 0.3), 0xA, 0);
     }
     if ((temp_a0 >= 0x213) && (temp_a0 < 0x33E)) {
         if (!((temp_a0 + 0x28) & 0x40) && !(temp_a0 & 3)) {
-            func_80129FB8((-151.5f), (-750.0f), 98.0f, -6.0f, 1.0f, 1.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 0.5), 0xB, 0);
+            func_80129FB8((-151.5f), (-750.0f), 98.0f, -6.0f, 1.0f, 1.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
         }
         if (!(temp_a0 & 0x40) && !(temp_a0 & 3)) {
-            func_80129FB8(-181.0f, -700.0f, 0.0f, -6.0f, 1.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 0.5), 0xB, 0);
+            func_80129FB8(-181.0f, -700.0f, 0.0f, -6.0f, 1.0f, 0.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
         }
     }
     if (temp_a0 >= 0x1F5) {
         if ((temp_a0 & 0x40) && !(temp_a0 & 3)) {
-            func_80129FB8(-185.0f, -740.0f, -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 0.5), 0xB, 0);
+            func_80129FB8(-185.0f, -740.0f, -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
         }
     } else if ((temp_a0 >= 0x12D) && (temp_a0 < 0x1F4)) {
         if ((temp_a0 & 0x40) && !(temp_a0 & 3)) {
-            func_80129FB8(-185.0f, (-750.0f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + (0.8)), 3, 0);
+            func_80129FB8(-185.0f, (-750.0f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + (0.8)), 3, 0);
         }
     } else if ((temp_a0 >= 0x97) && (temp_a0 < 0xF0)) {
         if (!(temp_a0 & 3)) {
-            func_80129FB8(-185.0f, (-7.3e+02f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xE6, 0, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 0.5), 0xB, 0);
-            sp80 = func_8012C6B4(0x3E8);
-            temp_s0 = func_8012C6B4(0x3E8);
-            sp88 = func_8012C6B4(0x3E8);
-            sp8C = func_8012C6B4(0x14);
-            sp90 = func_8012C6B4(0x28);
-            func_80129FB8((f32) (((f64) (sp80 - 0x1F4) / 50.0) + -52.0), (f32) (((f64) (temp_s0 - 0x1F4) / 50.0) + (-740.0)), (f32) (((f64) (sp88 - 0x1F4) / 50.0) + (-245.0)), 0.0f, 0.0f, 0.0f, 0.0f, sp8C + 0xEB, sp90 + 0xC8, 0, 0xFF, 0, 0, 0xC8, -2, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + 0.3), 9, 0);
+            func_80129FB8(-185.0f, (-7.3e+02f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + 0.5), 0xB, 0);
+            sp80 = randInt(0x3E8);
+            temp_s0 = randInt(0x3E8);
+            sp88 = randInt(0x3E8);
+            sp8C = randInt(0x14);
+            sp90 = randInt(0x28);
+            func_80129FB8((f32) (((f64) (sp80 - 0x1F4) / 50.0) + -52.0), (f32) (((f64) (temp_s0 - 0x1F4) / 50.0) + (-740.0)), (f32) (((f64) (sp88 - 0x1F4) / 50.0) + (-245.0)), 0.0f, 0.0f, 0.0f, 0.0f, sp8C + 0xEB, sp90 + 0xC8, 0, 0xFF, 0, 0, 0xC8, -2, (f32) (((f64) randInt(0x14) / 100.0) + 0.3), 9, 0);
         }
         if (!(temp_a0 & 1)) {
-            func_80129FB8(-185.0f, (-7.5e+02f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) func_8012C6B4(0x14) / 100.0) + (0.8)), 3, 0);
+            func_80129FB8(-185.0f, (-7.5e+02f), -106.0f, -8.0f, 1.0f, -8.0f, 0.0f, 0xFF, 0xE6, 0, 0xFF, 0, 0, 0xE6, 0, (f32) (((f64) randInt(0x14) / 100.0) + (0.8)), 3, 0);
         }
     }
 }
@@ -142,9 +142,9 @@ void func_802444B0(u16 temp_a0) {
 #define D_8025291A D_8025291A__obj153Init
 #define D_8025291B D_8025291B__obj153Init
 #define D_8025291C D_8025291C__obj153Init
-#define func_800058DC func_800058DC__obj153Init
-#define func_80005E44 func_80005E44__obj153Init
-#define func_80006214 func_80006214__obj153Init
+#define gobjSetMidProc gobjSetMidProc__obj153Init
+#define dobjCreate dobjCreate__obj153Init
+#define gobjCollectDobjs gobjCollectDobjs__obj153Init
 #define func_8000C3B0 func_8000C3B0__obj153Init
 #define func_8012C784 func_8012C784__obj153Init
 #define obj153Main obj153Main__obj153Init
@@ -231,12 +231,12 @@ extern u8 D_80252919;
 extern s8 D_8025291A;
 extern s8 D_8025291B;
 extern s8 D_8025291C;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 extern u32 func_8000C3B0(obj153Init_StructNode *);
 extern void func_8012C784(s32, s32, u8);
 extern void obj153Main(s32, void *);
-extern void func_800058DC(s32, void (*)(void));
+extern void gobjSetMidProc(s32, void (*)(void));
 
 void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
     obj153Init_StructConfig configs[11];
@@ -252,8 +252,8 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
         switch (entry->type) {
         case 3:
             configs[i].b = 0x80000400;
-            func_80005E44(arg0, &configs[i]);
-            func_80006214(arg0);
+            dobjCreate(arg0, &configs[i]);
+            gobjCollectDobjs(arg0);
             arg1[i]->object->x = arg1[i]->object->y = arg1[i]->object->z = 0.0f;
             arg1[i]->object->angle = 0;
             arg1[i]->object->flags |= 0x100;
@@ -271,8 +271,8 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
             break;
         case 7:
             configs[i].b = 0x80000C00;
-            func_80005E44(arg0, &configs[i]);
-            func_80006214(arg0);
+            dobjCreate(arg0, &configs[i]);
+            gobjCollectDobjs(arg0);
             arg1[i]->object->x = arg1[i]->object->y = arg1[i]->object->z = 0.0f;
             arg1[i]->object->angle = 0;
             arg1[i]->object->model = (u32)D_8017AE98;
@@ -306,7 +306,7 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
     D_8025291A = D_801BBBF0.color6;
     D_8025291B = D_801BBBF0.color7;
     D_8025291C = D_801BBBF0.color8;
-    func_800058DC(arg0, obj153Main);
+    gobjSetMidProc(arg0, obj153Main);
 }
 #undef D_80164F40
 #undef D_8017AE98
@@ -324,9 +324,9 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
 #undef D_8025291A
 #undef D_8025291B
 #undef D_8025291C
-#undef func_800058DC
-#undef func_80005E44
-#undef func_80006214
+#undef gobjSetMidProc
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_8000C3B0
 #undef func_8012C784
 #undef obj153Main
@@ -355,7 +355,7 @@ void obj153Init(s32 arg0, obj153Init_StructNode **arg1) {
 #define D_80252914 D_80252914__obj153Main
 #define D_80252915 D_80252915__obj153Main
 #define D_80252916 D_80252916__obj153Main
-#define func_80020718 func_80020718__obj153Main
+#define sndPlay sndPlay__obj153Main
 #define func_8011AAF4 func_8011AAF4__obj153Main
 #define func_8012FE50 func_8012FE50__obj153Main
 #define func_80130264 func_80130264__obj153Main
@@ -414,7 +414,7 @@ extern u8 D_801BCB0E[];
 extern u8 D_801BCB0F[];
 
 #define D_802528E6 (((u16 *)D_802528D0)[11])
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s32 func_80130264();
@@ -442,7 +442,7 @@ extern s32 func_80242B3C(u16);
 #undef D_80252914
 #undef D_80252915
 #undef D_80252916
-#undef func_80020718
+#undef sndPlay
 #undef func_8011AAF4
 #undef func_8012FE50
 #undef func_80130264
@@ -468,7 +468,7 @@ extern s32 func_80242B3C(u16);
 #define D_80252914 D_80252914__obj153Main_4e33b63d
 #define D_80252915 D_80252915__obj153Main_4e33b63d
 #define D_80252916 D_80252916__obj153Main_4e33b63d
-#define func_80020718 func_80020718__obj153Main_4e33b63d
+#define sndPlay sndPlay__obj153Main_4e33b63d
 #define func_8011AAF4 func_8011AAF4__obj153Main_4e33b63d
 #define func_8012FE50 func_8012FE50__obj153Main_4e33b63d
 #define func_80130264 func_80130264__obj153Main_4e33b63d
@@ -519,7 +519,7 @@ extern u8 D_801BCB0E[];
 extern u8 D_801BCB0F[];
 
 #define D_802528E6 (((u16 *)D_802528D0)[11])
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s32 func_80130264();
@@ -554,10 +554,10 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                 func_801C3B10(0);
                 switch ((s32)D_802528E6) {
                 case 0x5A:
-                    func_80020718(0x271);
+                    sndPlay(0x271);
                     break;
                 case 0x96:
-                    func_80020718(0x272);
+                    sndPlay(0x272);
                     break;
                 case 0xBE:
                     D_802528D0[2] = 1;
@@ -569,14 +569,14 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     D_802528D0[9] = 1;
                     break;
                 case 0x140:
-                    func_80020718(0x272);
+                    sndPlay(0x272);
                     break;
                 case 0x154:
                     D_802528D0[0] = 1;
                     D_802528D0[7] = 1;
                     break;
                 case 0x1C0:
-                    func_80020718(0x272);
+                    sndPlay(0x272);
                     break;
                 case 0x212:
                     D_802528D0[1] = 1;
@@ -595,10 +595,10 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     D_802528D0[5] = 1;
                     break;
                 case 0x398:
-                    func_80020718(0x273);
+                    sndPlay(0x273);
                     break;
                 case 0x3C0:
-                    func_80020718(0x273);
+                    sndPlay(0x273);
                     break;
                 }
                 if (D_802528E6 < 0x1F4) {
@@ -719,7 +719,7 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                 }
                 func_8011AAF4(D_8025272C, 0x243, arg0, 0, 1, 10.0f, sp80, sp7C, sp78, 10.0f, sp74, fv1, sp6C, 0.0f, 35.0f, -1, -1);
                 if (D_802528E6++ == 0x3FC) {
-                    func_80020718(0x6BF);
+                    sndPlay(0x6BF);
                     ((obj153Main_StructG *)&D_801BBBF0)->h2 = 4;
                     func_8012FE50(0xF, 0x5D, 2, 2, 2);
                 }
@@ -741,7 +741,7 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
 #undef D_80252914
 #undef D_80252915
 #undef D_80252916
-#undef func_80020718
+#undef sndPlay
 #undef func_8011AAF4
 #undef func_8012FE50
 #undef func_80130264
@@ -771,7 +771,7 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
 #define D_80252914 D_80252914__obj153Main
 #define D_80252915 D_80252915__obj153Main
 #define D_80252916 D_80252916__obj153Main
-#define func_80020718 func_80020718__obj153Main
+#define sndPlay sndPlay__obj153Main
 #define func_8011AAF4 func_8011AAF4__obj153Main
 #define func_8012FE50 func_8012FE50__obj153Main
 #define func_80130264 func_80130264__obj153Main
@@ -809,7 +809,7 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
 #undef D_80252914
 #undef D_80252915
 #undef D_80252916
-#undef func_80020718
+#undef sndPlay
 #undef func_8011AAF4
 #undef func_8012FE50
 #undef func_80130264

@@ -8,7 +8,7 @@ typedef struct cpuBoneSkinManAttackThink_StructG {
 extern cpuBoneSkinManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 void cpuBoneSkinManChooseAttack(void *arg0, void *arg1, void *arg2);
 
 
@@ -66,7 +66,7 @@ void cpuBoneSkinManAttackThink(cpuBoneSkinManAttackThink_StructO *arg0, s32 arg1
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuBoneSkinManAttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a3, a2) != 0) {

@@ -49,6 +49,6 @@ void func_801D03F4(func_801CEC10_StructOuter *arg0, func_801D03F4_StructC **arg1
                 p->unk18 = t;
             } while (i < arg0->unk94);
         }
-        func_800058DC(arg0, (s32)func_801D0594);
+        gobjSetMidProc(arg0, (s32)func_801D0594);
     }
 }

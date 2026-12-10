@@ -40,17 +40,17 @@ void func_801D16BC(func_801D16BC_StructA *arg0, func_801D16BC_StructB **arg1) {
         i = 0;
         if (arg0->unk94 > 0) {
             do {
-                temp_fs1 = func_8012C6B4(0x14) / 20.0;
+                temp_fs1 = randInt(0x14) / 20.0;
                 p = arg1[i]->unk30;
-                p->unk4 += temp_fs3 * temp_fs1 + func_8012C6B4(0x14) / 20.0;
-                p->unkC += temp_fs4 * temp_fs1 + func_8012C6B4(0x14) / 20.0;
-                p->unk8 += func_8012C6B4(0x14) / 20.0;
-                p->unk20 *= func_8012C6B4(8) + 2.0;
+                p->unk4 += temp_fs3 * temp_fs1 + randInt(0x14) / 20.0;
+                p->unkC += temp_fs4 * temp_fs1 + randInt(0x14) / 20.0;
+                p->unk8 += randInt(0x14) / 20.0;
+                p->unk20 *= randInt(8) + 2.0;
                 i = (i + 1) & 0xFF;
                 p->unk1C = p->unk20;
                 p->unk18 = p->unk20;
             } while (i < arg0->unk94);
         }
-        func_800058DC(arg0, (s32)func_801CE7A8);
+        gobjSetMidProc(arg0, (s32)func_801CE7A8);
     }
 }

@@ -9,7 +9,7 @@ typedef struct func_8037BAEC_StructA930 {
     f32 unk8;
 } func_8037BAEC_StructA930;
 extern func_8037BAEC_StructA930 D_8038A930;
-void func_800058DC(void *, void *);
+void gobjSetMidProc(void *, void *);
 typedef struct func_8037A320_StructE {
     u32 w0;
     s16 h4;
@@ -56,7 +56,7 @@ typedef struct func_80379F04_StructB {
     u8 unk96;
     u8 unk97;
 } func_80379F04_StructB;
-extern func_80379F04_StructB *func_80005670(void *, void *);
+extern func_80379F04_StructB *gobjCreateChild(void *, void *);
 extern u32 D_802176F0;
 extern func_8037AA80_Struct D_803889C0;
 extern func_8037AA80_Struct D_803889CC;
@@ -66,7 +66,7 @@ extern func_8037AA80_Struct D_803889F0;
 extern func_8037AA80_Struct D_803889FC;
 extern func_8037AA80_Struct D_80388A08;
 extern func_8037AA80_Struct D_80388A14;
-extern u16 D_8017DC40[2];
+extern u16 gPlayerParams[2];
 extern s32 D_80011140(s32, s32, func_8037AA80_Struct, s32);
 
 #define CASE(n, D, K)                              \
@@ -96,7 +96,7 @@ void func_80379F04(func_80379F04_StructA *arg0, s32 arg1) {
     }
     p->h4 = 0;
     p->h6 = 0;
-    v0 = func_80005670(arg0, &D_802176F0);
+    v0 = gobjCreateChild(arg0, &D_802176F0);
     if (v0 != NULL) {
         v0->h94 = D_80388A68;
         v0->unk96 = 0;
@@ -106,13 +106,13 @@ void func_80379F04(func_80379F04_StructA *arg0, s32 arg1) {
     arg0->unk40 = D_8038A930.unk0;
     arg0->unk44 = D_8038A930.unk4;
     arg0->unk48 = D_8038A930.unk8;
-    if (D_80388A68 < D_8017DC40[1]) {
+    if (D_80388A68 < gPlayerParams[1]) {
         ((func_80379F04_StructW *) p)->w8 = 1.0f;
-        D_8017DC40[1] = (u16) (D_8017DC40[1] - D_80388A68);
+        gPlayerParams[1] = (u16) (gPlayerParams[1] - D_80388A68);
     } else {
         ((func_80379F04_StructW *) p)->w8 = 1.0f;
-        D_8017DC40[1] = 0;
+        gPlayerParams[1] = 0;
     }
     func_8013A28C(arg1, *p);
-    func_800058DC(arg0, &func_8037A320);
+    gobjSetMidProc(arg0, &func_8037A320);
 }

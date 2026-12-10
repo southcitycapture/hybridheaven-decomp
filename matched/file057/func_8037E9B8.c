@@ -33,5 +33,5 @@ void func_8037E9B8(struct func_8037E9B8_Struct *arg0, s32 arg1) {
     p->unkD = t2;
     G->unk4->unk30->unkC = t2;
     arg0->unkB0 = 0;
-    func_800058DC(arg0, func_8037EB58);
+    gobjSetMidProc(arg0, func_8037EB58);
 }

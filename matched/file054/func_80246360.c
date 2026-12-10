@@ -4,7 +4,7 @@
 extern void func_8012D918(void *, u16, s32, u8, u8);
 
 extern s16 D_802473C4[];
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 typedef struct func_80246360_Struct { u8 pad[0x3C]; u16 unk3C; } func_80246360_Struct;
 void func_80246360(func_80246360_Struct *arg0, s32 arg1) {
     s32 t = arg0->unk3C;
@@ -17,6 +17,6 @@ void func_80246360(func_80246360_Struct *arg0, s32 arg1) {
     if (v >= 0) {
         func_8012D918(arg0, 0x2DD, v, 0, 0);
     } else {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

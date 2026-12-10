@@ -48,7 +48,7 @@ extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 extern void func_801178E4(f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern void func_80243820();
+extern void obj035FightStart();
 extern func_802455D8_Params D_80163FEC;
 extern func_802455D8_Params D_80164404;
 extern func_802455D8_Params D_80164698;
@@ -80,7 +80,7 @@ void func_802455D8(func_802455D8_Obj *arg0, s32 arg1) {
     if (func_8012CE9C(arg1, child, D_802484DC, 0xA) == 0) {
         D_801BBBF0.unk194 = 2;
         D_801BBBF0.unk434 = 4;
-        func_800058DC(arg0, func_80243820);
+        gobjSetMidProc(arg0, obj035FightStart);
         child->unk78 = 1;
         kind = arg0->unk38->unk10 >> 0x18;
         if (kind == 3) goto L3;

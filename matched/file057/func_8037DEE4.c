@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 *D_8008DA88;
 extern u16 D_801BBC1C;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern s32 func_8037D320(void *, u8);
 
@@ -52,7 +52,7 @@ void func_8037DEE4(struct func_8037DEE4_Arg *arg0, s32 arg1) {
     }
     if (var_a0 < arg0->unkB0) {
         arg0->unkB0 = 8;
-        func_800058DC(arg0, func_8037E0A4);
+        gobjSetMidProc(arg0, func_8037E0A4);
         return;
     }
     if (var_v1 < arg0->unkB0) {

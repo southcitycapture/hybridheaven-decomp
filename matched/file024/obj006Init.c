@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_80164F30[];
-extern void func_800058DC(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012636C(void *, s32);
 extern void func_8012C784(void *, s32, s32);
 typedef struct obj006Main_S2 {
@@ -48,7 +48,7 @@ typedef struct obj006Init_Struct_A {
 typedef struct obj006Init_Struct_B {
     obj006Init_Struct_H *unk0, *unk4;
 } obj006Init_Struct_B;
-extern void *func_80005FAC(s32, void *, void *);
+extern void *dobjCreateChild(s32, void *, void *);
 extern s32 D_80005E44(void *, void *);
 extern u8 D_8017AE98[];
 extern u8 D_8017B558[];
@@ -59,8 +59,8 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     s32 r;
 
     r = D_80005E44(arg0, D_80164F30);
-    func_80005FAC(arg0, r, D_80164F30);
-    func_80006214(arg0);
+    dobjCreateChild(arg0, r, D_80164F30);
+    gobjCollectDobjs(arg0);
     func_8012636C(arg0, 0);
     k = (0.01f);
     arg1->unk0->unk2C->unk18 = k;
@@ -88,5 +88,5 @@ void obj006Init(obj006Init_Struct_A *arg0, obj006Init_Struct_B *arg1) {
     arg1->unk4->unk2C->unk1C = k;
     arg1->unk4->unk2C->unk20 = k;
     arg1->unk4->unk2C->unk30 = D_8017AE98;
-    func_800058DC((s32)arg0, obj006Main);
+    gobjSetMidProc((s32)arg0, obj006Main);
 }

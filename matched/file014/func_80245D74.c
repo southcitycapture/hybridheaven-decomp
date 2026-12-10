@@ -27,7 +27,7 @@ void func_80245D74(struct func_80245D74_StructObj *arg0, s32 arg1) {
     if (D_80010550(arg1, sp5C) != 0) {
         sp5C->unk78 = 1;
         arg0->unk3E = 0x19;
-        func_800058DC(arg0, func_802455D8);
+        gobjSetMidProc(arg0, func_802455D8);
         D_801BBD84 = 2;
     }
 }

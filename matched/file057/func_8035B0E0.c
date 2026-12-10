@@ -2,8 +2,8 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-void func_800058DC(void *arg0, void *arg1);
-void func_80020718(s32 arg0);
+void gobjSetMidProc(void *arg0, void *arg1);
+void sndPlay(s32 arg0);
 struct func_8035B270_S3 { u8 pad[4]; s32 f4; s32 f8; f32 fC; };
 struct func_8035B270_S2 { u8 pad[0x2C]; struct func_8035B270_S3 *f2C; };
 struct func_8035B270_S1 { u8 pad[0x24]; struct func_8035B270_S2 *f24; };
@@ -109,27 +109,27 @@ void func_8035B0E0(func_8035B0E0_Struct *arg0, s32 arg1) {
     if (state->unk2F8 != 0 && ++arg0->unk46 >= 10 && state->unk2F8 != 6) {
         switch (arg0->unk40) {
         case 1:
-            func_80020718(0x105);
-            func_800058DC(arg0, func_8035B270);
+            sndPlay(0x105);
+            gobjSetMidProc(arg0, func_8035B270);
             return;
         case 2:
-            func_80020718(0x106);
-            func_800058DC(arg0, func_8035B438);
+            sndPlay(0x106);
+            gobjSetMidProc(arg0, func_8035B438);
             return;
         case 3:
-            func_80020718(0x108);
-            func_800058DC(arg0, func_8035B9AC);
+            sndPlay(0x108);
+            gobjSetMidProc(arg0, func_8035B9AC);
             return;
         case 4:
             arg0->unk40 = 4;
-            func_80020718(0x109);
+            sndPlay(0x109);
             arg0->unk3C = 0;
-            func_800058DC(arg0, func_8035BD6C);
+            gobjSetMidProc(arg0, func_8035BD6C);
             return;
         case 0:
             break;
         }
-        func_80020718(0x107);
-        func_800058DC(arg0, func_8035B864);
+        sndPlay(0x107);
+        gobjSetMidProc(arg0, func_8035B864);
     }
 }

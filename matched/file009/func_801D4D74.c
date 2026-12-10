@@ -41,11 +41,11 @@ void func_801D4D74(func_801D4D74_StructA *arg0, func_801D4D74_StructC **arg1) {
         i = 0;
         if (arg0->unk94 > 0) {
             do {
-                v = func_8012C6B4(0x2000);
+                v = randInt(0x2000);
                 p = arg1[i]->unk30;
                 p->unk4 = func_8001EAD0(v) * 5.0 + arg0->unk6C;
                 p->unkC = func_8001EB64(v) * 5.0 + arg0->unk74;
-                p->unk8 = ((func_8012C6B4(0xF) - 7.0) / 10.0 + arg0->unk70) + (u32)i;
+                p->unk8 = ((randInt(0xF) - 7.0) / 10.0 + arg0->unk70) + (u32)i;
                 p->unk3E |= 1;
                 p->unk3D = (arg0->unk94 * 10) / 24;
                 if (i > 0) {
@@ -54,6 +54,6 @@ void func_801D4D74(func_801D4D74_StructA *arg0, func_801D4D74_StructC **arg1) {
                 i++;
             } while (i < arg0->unk94);
         }
-        func_800058DC(arg0, (s32)func_801D4F88);
+        gobjSetMidProc(arg0, (s32)func_801D4F88);
     }
 }

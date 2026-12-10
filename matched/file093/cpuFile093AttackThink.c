@@ -2,7 +2,7 @@
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_8038DD54[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 cpuFile093ChooseAttack();
 
 
@@ -73,7 +73,7 @@ void cpuFile093AttackThink(cpuFile093AttackThink_StructA *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = D_8038DD54;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (p->s2 < p->s0 / 5 && arg0->unkA0 != 0 && !(arg0->unk9A & 0x20)) {

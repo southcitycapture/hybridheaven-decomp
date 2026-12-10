@@ -25,8 +25,8 @@ void func_801FF588(struct func_801FF588_Struct *arg0, s32 arg1) {
         temp_v0_2(arg0, arg1);
     }
     if (arg0->unkA8 & 1) {
-        func_800058DC(arg0, func_801FF73C);
+        gobjSetMidProc(arg0, func_801FF73C);
         return;
     }
-    func_800058DC(arg0, func_801FF628);
+    gobjSetMidProc(arg0, func_801FF628);
 }

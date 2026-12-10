@@ -1,7 +1,7 @@
 /* starting point: obj094Init (file016), whose assembly is 96% the same as this function's */
 #include "context.h"
 extern struct func_802488E8_StructBBBF0 D_801BBBF0;
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 
 struct obj096Init_Obj {
     u8 pad0[0x2C];
@@ -51,13 +51,13 @@ struct obj096Init_Ent {
     struct obj096Init_Sub *unk4;
 };
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012636C(void *arg0, s32 arg1);
-extern void func_800062F8(void *arg0, u32 arg1);
+extern void dobjSetPriority(void *arg0, u32 arg1);
 extern s32 func_8000C3B0(void *arg0);
 extern void func_8012C89C(void *arg0, s32 arg1, u32 arg2, s32 arg3);
-extern s32 func_8000522C(u16 arg0, s32 arg1);
+extern s32 resSegToAddr(u16 arg0, s32 arg1);
 extern u8 D_80164F40[];
 extern void obj096Main();
 extern void func_80249250();
@@ -69,9 +69,9 @@ void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
 
     if (*(s32 *)((u8 *)&D_801BBBF0 + 0xE0) != 0) {
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
-            func_80005E44(arg0, D_80164F40);
+            dobjCreate(arg0, D_80164F40);
         }
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         arg0->unk2C = arg0->unk2C | 0xC20;
         func_8012636C(arg0, 0);
         arg1[1]->unk30->unk4 = (f32) ((f64) arg1[0]->unk30->unk4 + 60.0);
@@ -81,10 +81,10 @@ void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
             func_8012C89C(arg0, var_s0, arg0->unk38->unk18 >> 16, var_s0);
         }
-        temp_v0 = (struct obj096Init_Ent *) D_80171CEC[arg0->unk36];
-        arg0->unk74 = func_8000522C(*temp_v0->unk0, temp_v0->unk4->unk8);
+        temp_v0 = (struct obj096Init_Ent *) gKindTable[arg0->unk36];
+        arg0->unk74 = resSegToAddr(*temp_v0->unk0, temp_v0->unk4->unk8);
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
-            func_800062F8(arg1[var_s0], 0x80000C00);
+            dobjSetPriority(arg1[var_s0], 0x80000C00);
         }
         for (var_s0 = 0; var_s0 < 2; var_s0++) {
             arg1[var_s0]->unk30->unk24 = 0x13;
@@ -97,6 +97,6 @@ void obj096Init(struct obj096Init_Obj *arg0, struct obj096Init_Node **arg1) {
         }
         D_8024F518 = 0;
         func_80249250();
-        func_800058DC(arg0, obj096Main);
+        gobjSetMidProc(arg0, obj096Main);
     }
 }

@@ -6,8 +6,8 @@ typedef struct obj034Main_Struct {
     s16 unkA8;
 } obj034Main_Struct;
 
-extern void func_80005700(void *arg0);
-extern void func_80020718(s32 arg0);
+extern void gobjDestroy(void *arg0);
+extern void sndPlay(s32 arg0);
 extern s32 func_80126968(void);
 extern s32 func_80126CC0(void *arg0, void *arg1);
 extern s32 func_80133A24(s32 arg0);
@@ -16,12 +16,12 @@ extern void func_80127014();
 
 void obj034Main(void *arg0, s32 arg1) {
     if (func_80133A24(8) != 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         return;
     }
     if (func_80126CC0(arg0, func_80127014) != 0) {
         func_80126968();
-        func_80020718(7);
+        sndPlay(7);
         ((obj034Main_Struct *) arg0)->unkA8 = 0x1E;
         func_8013B570(arg0, 0x58, 2, 4, func_80242E44);
     }

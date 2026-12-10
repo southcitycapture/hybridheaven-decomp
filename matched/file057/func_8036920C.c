@@ -44,6 +44,6 @@ void func_8036920C(s32 arg0, s32 arg1) {
     }
     if (v1 < sp24->unk20) {
         func_800112B0(arg1, sp24->unk22);
-        func_800058DC(arg0, func_803693E4);
+        gobjSetMidProc(arg0, func_803693E4);
     }
 }

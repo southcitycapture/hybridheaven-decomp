@@ -13,7 +13,7 @@ struct func_8024102C_Struct {
     s32 g;
     s32 h;
 };
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3044();
 extern void func_80241094();
@@ -27,6 +27,6 @@ void func_8024102C(s32 arg0, s32 arg1) {
         sp18.d = 0x14;
         sp18.c = 1.0f;
         func_801C2F0C(3, &sp18);
-        func_800058DC(arg0, &func_80241094);
+        gobjSetMidProc(arg0, &func_80241094);
     }
 }

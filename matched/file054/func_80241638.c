@@ -51,7 +51,7 @@ void func_80241638(func_80241638_Struct *arg0, s32 arg1) {
                 func_800179B0(D_80246C10);
                 func_8015122C(D_80248804, D_802468D0, 5);
                 arg0->unk90 = 0;
-                func_800058DC(arg0, (void (*)(void))func_80241844);
+                gobjSetMidProc(arg0, (void (*)(void))func_80241844);
             }
         }
     }

@@ -25,9 +25,9 @@ class Shift(unittest.TestCase):
 
     def test_classify(self):
         before = {"mainSchedCreate": (0x80000460, ".main"), "D_80001000": (0x80001000, "ABS"), "B_80002000": (0x80002000, ".main_bss"),
-                  "func_80107830": (0x80107830, ".file008"), "D_80107840": (0x80107840, "ABS"), "odd": (0x80000500, ".main")}
+                  "bootSoundInit": (0x80107830, ".file008"), "D_80107840": (0x80107840, "ABS"), "odd": (0x80000500, ".main")}
         after = {"mainSchedCreate": (0x80000470, ".main"), "D_80001000": (0x80001000, "ABS"), "B_80002000": (0x80002010, ".main_bss"),
-                 "func_80107830": (0x80107830, ".file008"), "D_80107840": (0x80107840, "ABS"), "odd": (0x80000504, ".main")}
+                 "bootSoundInit": (0x80107830, ".file008"), "D_80107840": (0x80107840, "ABS"), "odd": (0x80000504, ".main")}
         self.assertEqual(SC.classify(before, after, {".main", ".main_bss"}, 0x80000460, 0x80100000, 0x10),
                          {"mainSchedCreate": "moved", "D_80001000": "pinned", "B_80002000": "moved", "odd": "other"})
 

@@ -35,8 +35,8 @@ struct obj120Init_Outer {
 extern struct obj120Init_Local D_80164F40;
 extern u8 D_801BBBF0[];
 extern s32 func_8000C3B0(void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001F74C(void *);
 extern void func_8012636C(void *, s32);
 extern s32 func_80126CC0(void *, void *);
@@ -53,8 +53,8 @@ void obj120Init(struct obj120Init_Obj *arg0, struct obj120Init_Outer **arg1) {
     if (func_80126CC0(arg0, &func_801FA870) != 0) {
         func_8001F74C(arg0);
         sp28.unk4 = 0x80000C00;
-        func_80005E44(arg0, &sp28);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp28);
+        gobjCollectDobjs(arg0);
         func_8012636C(arg0, 0);
         func_8012C784(arg0, 0, 0);
         (*arg1)->unk30->unk24 = 0x15;
@@ -68,6 +68,6 @@ void obj120Init(struct obj120Init_Obj *arg0, struct obj120Init_Outer **arg1) {
         (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
         (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
         (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
-        func_800058DC((s32) arg0, &obj120Main);
+        gobjSetMidProc((s32) arg0, &obj120Main);
     }
 }

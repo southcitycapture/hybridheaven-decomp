@@ -1,7 +1,7 @@
 #include "common.h"
-extern void func_80005700();
+extern void gobjDestroy();
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 
 
 extern f64 D_80389D80;
@@ -28,14 +28,14 @@ void func_80387230(func_80387230_Struct *arg0, s32 arg1) {
     if (!(sp84 % 2)) {
         range = 1000;
         half = range / 2;
-        func_80129FB8((f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, func_8012C6B4(0x28) + 0x8E, 0, 0x94, func_8012C6B4(0x28), 0, 0xB4, -4, (f32) (((f64) func_8012C6B4(0x14) / 1000.0) + 0.02), 0xD, 0);
+        func_80129FB8((f32) (((f64) (randInt(range) - half) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (randInt(range) - half) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (randInt(range) - half) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, randInt(0x28) + 0x8E, 0, 0x94, randInt(0x28), 0, 0xB4, -4, (f32) (((f64) randInt(0x14) / 1000.0) + 0.02), 0xD, 0);
     }
     if (!(sp84 % 4)) {
         range = 800;
         half = range / 2;
-        func_80129FB8((f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (func_8012C6B4(range) - half) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.200000003f, 0.0f, 0.0f, 0xFF, func_8012C6B4(0x28) + 0x8E, 0, 0x94, func_8012C6B4(0x28), 0, 0xB4, -4, (f32) (((f64) func_8012C6B4(0x28) / 1000.0) + 0.05), 0xD, 0);
+        func_80129FB8((f32) (((f64) (randInt(range) - half) / 100.0) + (f64) arg0->unk94), (f32) (((f64) (randInt(range) - half) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (randInt(range) - half) / 100.0) + (f64) arg0->unk9C), 0.0f, 0.200000003f, 0.0f, 0.0f, 0xFF, randInt(0x28) + 0x8E, 0, 0x94, randInt(0x28), 0, 0xB4, -4, (f32) (((f64) randInt(0x28) / 1000.0) + 0.05), 0xD, 0);
     }
     if (sp84 >= 5) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

@@ -1,5 +1,5 @@
 #include "context.h"
-void func_800058DC(s32, void *);
+void gobjSetMidProc(s32, void *);
 void func_800179B0(void *);
 extern s32 func_801C2F0C(u16, void *);
 s32 func_801C3044();
@@ -27,6 +27,6 @@ void func_80247A2C(s32 arg0, s32 arg1) {
         func_801C2F0C(3, (s16 *)&sp18);
         func_800179B0(D_80252A84);
         func_800208C4(0x7C);
-        func_800058DC(arg0, (void *)func_80247AAC);
+        gobjSetMidProc(arg0, (void *)func_80247AAC);
     }
 }

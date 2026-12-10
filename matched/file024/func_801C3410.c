@@ -8,7 +8,7 @@ void func_801C3410(struct func_801C3410_Struct *arg0, s32 *arg1) {
     if (func_801C1088(*arg1, arg0->unk90) != 0) {
         D_801CC8CC = 0;
         D_801CC8A4 = 0;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         return;
     }
     D_801CC8CC = 1;

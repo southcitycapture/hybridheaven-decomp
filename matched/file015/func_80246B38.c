@@ -5,7 +5,7 @@
 
 extern struct func_80246B38_StructA *D_801BBCD8;
 extern void func_80246C20();
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 
 void func_80246B38(struct func_80246B38_Struct *arg0, s32 arg1) {
     s32 temp_a1;
@@ -16,13 +16,13 @@ void func_80246B38(struct func_80246B38_Struct *arg0, s32 arg1) {
             func_801339D0(0x73);
             arg0->unk90 = 0;
             func_80011198(arg1, temp_a1);
-            func_80020718(0x667);
-            func_800058DC(arg0, func_80246C20);
+            sndPlay(0x667);
+            gobjSetMidProc(arg0, func_80246C20);
             return;
         }
         func_8013A1B4((void **)arg1, D_8025294C, 0xFFFFFF);
         if (D_801BBCD8->unk2C->unk38 < 500.0f) {
-            func_80020718(0x1B5);
+            sndPlay(0x1B5);
         }
     }
 }

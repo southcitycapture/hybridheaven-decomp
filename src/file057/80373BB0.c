@@ -18,8 +18,8 @@ extern u8 D_80387C50[];
 extern u8 D_80387C64[];
 extern u8 D_8038B59C[];
 extern u8 D_8038B604[];
-extern void func_80005700(s32);
-extern void func_800058DC(s32, void (*)(void));
+extern void gobjDestroy(s32);
+extern void gobjSetMidProc(s32, void (*)(void));
 extern void dmaReadRomBusy(u32, void *, u32);
 #define func_80373D14 func_80373D14__decl
 extern f32 func_80373D14(void *, f32 *, f32 *, s16 *, u16 *);
@@ -37,18 +37,18 @@ struct func_80373BF0_Struct {
     u8 pad[4];
     s32 *unk4;
 };
-extern struct func_80373BF0_Struct *D_80171CEC[];
+extern struct func_80373BF0_Struct *gKindTable[];
 
 
 s64 func_80373BB0(u16 arg0) {
-    return func_8000511C(**(u16 **)D_80171CEC[arg0], arg0);
+    return func_8000511C(**(u16 **)gKindTable[arg0], arg0);
 }
 
 
 
 
 s32 func_80373BF0(u16 arg0, u16 arg1) {
-    return D_80171CEC[arg0]->unk4[arg1];
+    return gKindTable[arg0]->unk4[arg1];
 }
 
 
@@ -473,7 +473,7 @@ typedef struct func_8037470C_StructGlobal {
 
 extern void *D_80005670(void *, s32 *);
 
-#define func_80005670 func_80005670__func_8037470C
+#define gobjCreateChild gobjCreateChild__func_8037470C
 #define func_80374F04_StructCam func_80374F04_StructCam__func_8037470C
 #define func_80374F04_StructCamOwner func_80374F04_StructCamOwner__func_8037470C
 #define func_80374F04_StructEnt func_80374F04_StructEnt__func_8037470C
@@ -561,7 +561,7 @@ typedef struct func_80374F04_StructPos {
     u8 pad10[2];
     s16 unk12;
 } func_80374F04_StructPos;
-extern void *func_80005670();
+extern void *gobjCreateChild();
 
 
 
@@ -574,7 +574,7 @@ void func_8037470C(func_80374F04_StructObj *arg0, u16 arg1, u16 arg2, f32 arg3) 
         var_a2 = D_801BC3D8;
     }
     if (G->unk1118 == NULL) {
-        NEW = func_80005670(arg0, D_80387C50, (func_80374F04_StructPos *)var_a2);
+        NEW = gobjCreateChild(arg0, D_80387C50, (func_80374F04_StructPos *)var_a2);
         if (NEW != NULL) {
             NEW->unk2C = arg0;
             *(u16 *)&G->unk1118->pad30[0] = arg1;
@@ -600,7 +600,7 @@ void func_8037470C(func_80374F04_StructObj *arg0, u16 arg1, u16 arg2, f32 arg3) 
 }
 #undef G
 #undef NEW
-#undef func_80005670
+#undef gobjCreateChild
 #undef func_80374F04_StructCam
 #undef func_80374F04_StructCamOwner
 #undef func_80374F04_StructEnt
@@ -664,7 +664,7 @@ void func_803748C0(s32 arg0) {
 
 void func_80374960(s32 arg0, s32 arg1) {
     func_803748C0(arg0);
-    func_800058DC(arg0, &func_80374B74);
+    gobjSetMidProc(arg0, &func_80374B74);
 }
 
 #undef func_80374994
@@ -791,7 +791,7 @@ s32 func_80374994(s32 arg0) {
 
 void func_80374B74(u64 arg0) {
     if (func_80374994(arg0) != 0) {
-        func_800058DC(*(s32 *)&arg0, &func_80374BAC);
+        gobjSetMidProc(*(s32 *)&arg0, &func_80374BAC);
     }
 }
 
@@ -807,7 +807,7 @@ void func_80374BAC(s32 arg0, s32 arg1) {
             var_a3 = 3;
         }
         func_8011AAF4(D_8038B59C, 0x1FC, arg0, var_a3, 1, 1.0f, *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x30), *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x34), *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x38), 1.0f, *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x3C), *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x40), *(f32 *)(*(u8 **)(*(u8 **)(D_801BBBF0 + 0xE8) + 0x2C) + 0x44), 1.0f, 35.0f, 1, 0);
-        func_800058DC(arg0, &func_80374CB8);
+        gobjSetMidProc(arg0, &func_80374CB8);
     }
 }
 
@@ -815,7 +815,7 @@ void func_80374BAC(s32 arg0, s32 arg1) {
 
 void func_80374CB8(s32 arg0, s32 arg1) {
     func_80374254();
-    func_80005700(arg0);
+    gobjDestroy(arg0);
 }
 
 
@@ -834,7 +834,7 @@ void func_80374CE4(s32 arg0, s32 arg1) {
     ptr = (struct func_80374CE4_Struct *)D_801BCC24.unkE4;
     if (ptr->unk42 == 0 && (s32)ptr->unk5E++ < (s32)ptr->unk5C) {
     } else {
-        func_800058DC(arg0, func_80374D3C);
+        gobjSetMidProc(arg0, func_80374D3C);
     }
 }
 
@@ -856,7 +856,7 @@ void func_80374D3C(s32 arg0, s32 arg1) {
 
     xf = (struct func_80374D3C_StructXform *)D_801BCC24.unkE4;
     if (func_8011AAF4(D_8038B604, 0x214, arg0, 0, 2, 1.0f, xf->unk60, xf->unk64, xf->unk68, 1.0f, xf->unk6C, xf->unk70, xf->unk74, 1.0f, xf->unk78, 1, 0) == 0) {
-        func_800058DC(arg0, func_80374BAC);
+        gobjSetMidProc(arg0, func_80374BAC);
     }
 }
 
@@ -1000,12 +1000,12 @@ typedef struct func_80374F04_StructSide {
 #define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
 
 #define func_80374DF0 func_80374DF0__decl471
-extern void *func_80005670(void *, s32 *);
+extern void *gobjCreateChild(void *, s32 *);
 
 #undef G
 #undef NEW
 #undef func_80374DF0
-#define func_80005670 func_80005670__func_80374F04
+#define gobjCreateChild gobjCreateChild__func_80374F04
 #define func_80374DF0 func_80374DF0__func_80374F04
 #define func_80374E88 func_80374E88__func_80374F04
 #define func_80374F04_StructCam func_80374F04_StructCam__func_80374F04
@@ -1116,7 +1116,7 @@ typedef struct func_80374F04_StructSide {
 #define G ((func_80374F04_StructGlobal *)D_801BBBF0)
 #define NEW (*(func_80374F04_StructNew **)(D_801BBBF0 + 0x1118))
 
-extern void *func_80005670();
+extern void *gobjCreateChild();
 
 void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
     func_80374F04_StructObj *opp;
@@ -1171,7 +1171,7 @@ void func_80374F04(func_80374F04_StructObj *arg0, f32 arg1) {
             if (r == 0) return;
 found:
             pos = arg0->unk24->unk2C;
-            NEW = func_80005670(arg0, D_80387C64, pos);
+            NEW = gobjCreateChild(arg0, D_80387C64, pos);
             if (NEW != NULL) {
                 NEW->unk2C = arg0;
                 NEW->unk34 = pos->unk4;
@@ -1208,7 +1208,7 @@ found:
 }
 #undef G
 #undef NEW
-#undef func_80005670
+#undef gobjCreateChild
 #undef func_80374DF0
 #undef func_80374E88
 #undef func_80374F04_StructCam
@@ -1253,7 +1253,7 @@ void func_8037532C(s32 arg0, s32 arg1) {
         ((struct func_8037532C_StructG *)D_801BBBF0)->unk1118->unk30 = a2[0];
         ((struct func_8037532C_StructG *)D_801BBBF0)->unk1118->unk32 = a2[1];
         func_8037488C(arg0);
-        func_800058DC(arg0, func_803753C4);
+        gobjSetMidProc(arg0, func_803753C4);
     }
 }
 
@@ -1287,13 +1287,13 @@ struct func_803753C4_G {
 };
 
 #undef func_80374994
-#define func_800058DC func_800058DC__func_803753C4
+#define gobjSetMidProc gobjSetMidProc__func_803753C4
 #define func_80374994 func_80374994__func_803753C4
 #define func_80374BAC func_80374BAC__func_803753C4
 #define func_80374CE4 func_80374CE4__func_803753C4
 #define func_80374E88 func_80374E88__func_803753C4
 #define func_8037532C func_8037532C__func_803753C4
-void func_800058DC(s32 arg0, void *arg1);            /* extern */
+void gobjSetMidProc(s32 arg0, void *arg1);            /* extern */
 s32 func_80374994(s32 arg0);
 extern void func_80374BAC();
 void func_80374CE4(s32 arg0, s32 arg1);
@@ -1348,10 +1348,10 @@ void func_803753C4(s32 arg0, s32 arg1) {
         if (t1->unk8 == NULL) {
             ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk5E = 0;
             if (t2[1] & 4) {
-                func_800058DC(arg0, func_80374CE4);
+                gobjSetMidProc(arg0, func_80374CE4);
                 return;
             }
-            func_800058DC(arg0, func_80374BAC);
+            gobjSetMidProc(arg0, func_80374BAC);
             return;
         }
         a2 = ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk4C;
@@ -1361,17 +1361,17 @@ void func_803753C4(s32 arg0, s32 arg1) {
         if (func_80374E88(a1, t1->unk8, a2) == 0) {
             ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk5E = 0;
             if (t2[1] & 4) {
-                func_800058DC(arg0, func_80374CE4);
+                gobjSetMidProc(arg0, func_80374CE4);
                 return;
             }
-            func_800058DC(arg0, func_80374BAC);
+            gobjSetMidProc(arg0, func_80374BAC);
             return;
         }
         ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk58 = t1->unk8;
-        func_800058DC(arg0, func_8037532C);
+        gobjSetMidProc(arg0, func_8037532C);
     }
 }
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef func_80374994
 #undef func_80374BAC
 #undef func_80374CE4

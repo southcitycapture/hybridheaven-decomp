@@ -14,8 +14,8 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
-extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
-extern u16 func_8012FF58();
+extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
+extern u16 roomGetStartRoom();
 extern void func_801FC830(f32, f32, f32, f32, s32);
 extern s32 func_801FD5BC(f32, f32, f32);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
@@ -155,7 +155,7 @@ state_done:
         temp_fa1 = arg0->unk98;
         temp_fa0 = arg0->unk94;
         temp_fv0_2 = arg0->unk9C;
-        if (func_80108590(temp_fa0, temp_fa1, temp_fv0_2, arg0->unk40 + temp_fa0, arg0->unk44 + temp_fa1, arg0->unk48 + temp_fv0_2)) {
+        if (colLineTestPlayer(temp_fa0, temp_fa1, temp_fv0_2, arg0->unk40 + temp_fa0, arg0->unk44 + temp_fa1, arg0->unk48 + temp_fv0_2)) {
             func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
             func_80212A28(A28(arg0));
             func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217CA0[(s32)func_80212A48(A28(arg0)) % 4]);
@@ -180,7 +180,7 @@ state_done:
     sp4C = func_8002FC20(arg0->unk48 * arg0->unk48 + arg0->unk40 * arg0->unk40);
     sp34 = func_8001EAD0(arg0->unkA2);
     sp38 = func_8001EB64(arg0->unkA2);
-    sp3C = func_8012FF58();
+    sp3C = roomGetStartRoom();
     if (func_801FD644(sp34 * sp4C + arg0->unk94, arg0->unk98, sp38 * sp4C + arg0->unk9C, 0.3f, arg0->unkA2, 1.0f, 1.0f, (u32)(func_801FD780(arg0->unk91) * (f32)(((s32)sp3C / 10) * 10 + 20)))) {
         func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, 30);
         func_80212A28(A28(arg0));

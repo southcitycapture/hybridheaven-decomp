@@ -23,7 +23,7 @@ struct func_801C3174_Global {
     f32 unk8;
 };
 
-extern void func_800058DC(void *a, void *b);
+extern void gobjSetMidProc(void *a, void *b);
 extern void func_801C31FC();
 extern struct func_801C3174_Global D_801E0B20;
 
@@ -41,5 +41,5 @@ void func_801C3174(struct func_801C3174_Obj *arg0, s32 arg1) {
     D_801E0B20.unk6 = 0x1100;
     D_801E0B20.unk8 = 1.0f;
     temp_v1->unk78 = 1;
-    func_800058DC(arg0, func_801C31FC);
+    gobjSetMidProc(arg0, func_801C31FC);
 }

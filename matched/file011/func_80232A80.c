@@ -50,7 +50,7 @@ u8 func_80232A80(void) {
     } else {
         var_v1_2 = 6;
     }
-    temp_v0 = (u8 *) &D_8017DC40 + var_v1_2 * 2;
+    temp_v0 = (u8 *) &gPlayerParams + var_v1_2 * 2;
     temp_a0 = *(u16 *) (temp_v0 + 0x8E);
     if ((s32) temp_a0 < 0xFFFF) {
         *(u16 *) (temp_v0 + 0x8E) = temp_a0 + 1;

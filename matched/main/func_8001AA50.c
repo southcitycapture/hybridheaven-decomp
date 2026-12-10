@@ -18,9 +18,9 @@ typedef struct func_8001ADD4_StructEnt {
     u8 pad[0x100];
 } func_8001ADD4_StructEnt;
 #define E8 ((func_8001ADD4_StructEnt *)D_8008EF70)
-extern void func_800058DC(s32, void (*)(void));
-extern void func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(s32, void (*)(void));
+extern void dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 typedef struct func_8001ADD4_StructOut {
     s16 s0;
     s16 s2;
@@ -92,10 +92,10 @@ void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
         E8[i].e = 0;
         *(func_8001AA50_StructTen *)&E8[i].f = a;
         *(func_8001AA50_StructHalfwords *)&E8[i].g = b;
-        func_80005E44(arg0, c.values[i >> 2]);
+        dobjCreate(arg0, c.values[i >> 2]);
     }
-    func_80005E44(arg0, D_8004444C);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_8004444C);
+    gobjCollectDobjs(arg0);
     for (i = 0; i != 28; i++) {
         arg1[i]->unk22 = 0;
         arg1[i]->unk2C->s0 = 0;
@@ -126,5 +126,5 @@ void func_8001AA50(s32 arg0, func_8001ADD4_StructObj **arg1)
     D_801077C0[1] = 0;
     D_801077C0[2] = 0;
     D_801077C0[3] = 0;
-    func_800058DC(arg0, (void (*)(void))func_8001B0B0);
+    gobjSetMidProc(arg0, (void (*)(void))func_8001B0B0);
 }

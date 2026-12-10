@@ -1,6 +1,6 @@
 #include "context.h"
 extern struct func_801C3174_Global D_801E0B20;
-extern void func_800058DC(void *a, void *b);
+extern void gobjSetMidProc(void *a, void *b);
 
 struct func_801C32EC_Sub {
     u8 pad[0x78];
@@ -41,5 +41,5 @@ void func_801C32EC(struct func_801C32EC_Obj *arg0, s32 arg1) {
     D_801E0B20.unk6 = 0x1100;
     D_801E0B20.unk8 = 1.0f;
     temp_v1->unk78 = 1;
-    func_800058DC(arg0, func_801C3374);
+    gobjSetMidProc(arg0, func_801C3374);
 }

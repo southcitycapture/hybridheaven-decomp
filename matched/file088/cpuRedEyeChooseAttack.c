@@ -22,8 +22,8 @@ struct cpuRedEyeChooseAttack_StructC {
 };
 
 void func_80229404(void *);
-void func_80229CE0(void *, void *, s32);
-s32 func_8022B640(s32);
+void battleCpuPickTechnique(void *, void *, s32);
+s32 battleRand(s32);
 
 void cpuRedEyeChooseAttack(void *arg0, void *arg1, void *arg2) {
     struct cpuRedEyeChooseAttack_StructA *a0;
@@ -38,10 +38,10 @@ void cpuRedEyeChooseAttack(void *arg0, void *arg1, void *arg2) {
     } else if ((a1->unk38 >> 0x1F) != 0) {
         a1->unk2D8 = 2;
         a0->unk9A = (s16) (a0->unk9A | 2);
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     } else {
         a1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 0);
+        battleCpuPickTechnique(arg0, arg1, 0);
     }
     a0->unkA1 = a1->unk2D8;
     a0->unkA2 = a1->unk2D9;

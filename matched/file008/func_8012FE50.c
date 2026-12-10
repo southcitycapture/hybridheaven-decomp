@@ -3,7 +3,7 @@
 extern int func_80005204(unsigned short);
 #endif
 extern u8 D_801BBBF0[];
-typedef struct func_801300E8_Struct {
+typedef struct camShakeUpdate_Struct {
     u8 pad0[0x30];
     u16 unk30;
     u8 pad32[0x324 - 0x32];
@@ -17,8 +17,8 @@ typedef struct func_801300E8_Struct {
     f32 unk1144;
     f32 unk1148;
     f32 unk114C;
-} func_801300E8_Struct;
-#define G ((func_801300E8_Struct *)D_801BBBF0)
+} camShakeUpdate_Struct;
+#define G ((camShakeUpdate_Struct *)D_801BBBF0)
 
 
 extern u8 D_8008D54C[];

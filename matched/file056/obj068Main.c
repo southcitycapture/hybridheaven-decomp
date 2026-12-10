@@ -51,7 +51,7 @@ typedef struct obj068Main_StructB { u8 pad[0x24]; s32 f24; u8 pad2[0x34]; func_8
 
 extern f32 D_803898E4;
 extern void func_801BF1A0(s32, void *);
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 
 void obj068Main(s32 arg0, s32 arg1) {
     f32 pos[4];
@@ -72,7 +72,7 @@ void obj068Main(s32 arg0, s32 arg1) {
             if ((f64)func_8002FC20(dz * dz + (dx * dx + dy * dy)) < 5.0) {
                 D_801BBBF0.unkEF0 |= 0x4000;
                 func_801BF1A0(0, &D_801BBBF0);
-                func_80005700(arg0);
+                gobjDestroy(arg0);
             }
         }
     }

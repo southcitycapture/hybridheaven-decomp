@@ -32,6 +32,6 @@ void func_8036FAA0(func_8036FAA0_StructActor *arg0) {
         result = (u16)func_80224F5C(arg0);
     }
     if (result == 0) {
-        func_800058DC(arg0, func_8036FB74);
+        gobjSetMidProc(arg0, func_8036FB74);
     }
 }

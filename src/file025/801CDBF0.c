@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC(s32 arg0, void *arg1);
+extern void gobjSetMidProc(s32 arg0, void *arg1);
 extern s32 D_801DABCC;
 void obj038Main(s32 arg0, s32 arg1);
 extern s32 D_801DAC48;
@@ -35,7 +35,7 @@ void obj038Init(s32 arg0, s32 arg1)
   D_801DABE8++;
   g->w1 = 0;
   g->w0 = 0xDF000000;
-  func_800058DC(arg0, (void *) obj038Main);
+  gobjSetMidProc(arg0, (void *) obj038Main);
 }
 
 
@@ -45,7 +45,7 @@ extern void func_801CDCD0();
 void obj038Main(s32 arg0, s32 arg1) {
     D_801DABCC = 1;
     if (func_801BF968() != 0) {
-        func_800058DC(arg0, func_801CDCD0);
+        gobjSetMidProc(arg0, func_801CDCD0);
     }
 }
 
@@ -129,7 +129,7 @@ void func_801CDE28(s32 arg0, s32 arg1) {
 void func_801CDE34(s32 arg0, s32 arg1) {
     s32 temp = D_801DAC48;
 
-    func_800058DC(temp, (void *) obj038Main);
+    gobjSetMidProc(temp, (void *) obj038Main);
 }
 
 

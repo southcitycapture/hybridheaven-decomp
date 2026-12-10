@@ -17,7 +17,7 @@ struct func_8022F680_Ret {
     u8 pad0[0x90];
     u8 unk90;
 };
-extern struct func_8022F680_Ret *func_80005670();
+extern struct func_8022F680_Ret *gobjCreateChild();
 extern s16 func_8022F630();
 extern f64 D_8023FAF8;
 extern f64 D_8023FB00;
@@ -48,11 +48,11 @@ void func_8022F680(s32 arg0, struct func_8022F680_Struct *arg1) {
     if ((arg1->unk2B8[4] < 0) && (arg1->unk2AC[4] == 0)) {
         arg1->unkA0 = 0x32;
         arg1->unk2AC[4] = func_8022F630(arg1, 4);
-        func_80005670(arg0, D_803896DC)->unk90 = 1;
+        gobjCreateChild(arg0, D_803896DC)->unk90 = 1;
     }
     if ((arg1->unk2B8[5] < 0) && (arg1->unk2AC[5] == 0)) {
         arg1->unkA0 = 0x32;
         arg1->unk2AC[5] = func_8022F630(arg1, 5);
-        func_80005670(arg0, D_803896DC)->unk90 = 1;
+        gobjCreateChild(arg0, D_803896DC)->unk90 = 1;
     }
 }

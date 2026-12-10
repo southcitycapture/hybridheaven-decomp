@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuMiGoaMoveInit();
 extern void cpuMiGoaAttackThinkInit();
-u32 D_8038D670[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuMiGoaMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuMiGoaAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D670[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuMiGoaMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuMiGoaAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500(u8 *);
 extern void cpuMiGoaMove();
 
 void cpuMiGoaMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &cpuMiGoaMove);
+    gobjSetMidProc(arg0, &cpuMiGoaMove);
 }
 
 extern u8 D_801BC03C[];
@@ -24,7 +24,7 @@ extern u8 D_801BC3D8[];
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 struct func_8038D4D8_Global;
 extern struct func_8038D4D8_Global D_801BBBF0;
@@ -194,7 +194,7 @@ void cpuMiGoaMove(struct cpuMiGoaMove_StructObj *arg0, s32 arg1) {
                 if (a2->unk6 >= 0x1C2) {
                     a3->unk2 = 0x2000;
                 }
-                v = (s16)(func_80228C20(arg0) + t1) & 0x1FFF;
+                v = (s16)(battleAngleToOpponent(arg0) + t1) & 0x1FFF;
                 a3->unk6 = -func_8001EB64(v) * 40.0f;
                 a3->unk8 = func_8001EAD0(v) * 40.0f;
                 if (a2->unk6 >= 0x1F4) {
@@ -219,12 +219,12 @@ extern void cpuMiGoaAttackThink();
 
 void cpuMiGoaAttackThinkInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &cpuMiGoaAttackThink);
+    gobjSetMidProc(arg0, &cpuMiGoaAttackThink);
 }
 
-#define D_801842A0 D_801842A0__cpuMiGoaAttackThink
+#define gTechTable gTechTable__cpuMiGoaAttackThink
 #define D_801BBCCC D_801BBCCC__cpuMiGoaAttackThink
-#define func_8012C6B4 func_8012C6B4__cpuMiGoaAttackThink
+#define randInt randInt__cpuMiGoaAttackThink
 #define func_8022DA7C func_8022DA7C__cpuMiGoaAttackThink
 #define func_8038D420 func_8038D420__cpuMiGoaAttackThink
 #define func_8038D420_StructObj func_8038D420_StructObj__cpuMiGoaAttackThink
@@ -236,8 +236,8 @@ struct func_8038D420_StructObj {
     s16 unk9A;
 };
 void func_8038D420(struct func_8038D420_StructObj *arg0, s32 arg1);
-extern s32 func_8012C6B4(s32);
-extern u8 D_801842A0[];
+extern s32 randInt(s32);
+extern u8 gTechTable[];
 extern s32 D_801BBCCC;
 
 struct cpuMiGoaAttackThink_O {
@@ -266,7 +266,7 @@ void cpuMiGoaAttackThink(cpuMiGoaAttackThink_Arg0 *arg0, s32 arg1) {
     temp_a1 = arg0->unkC;
     if (func_8022DA7C(temp_a1, arg0->unkC) != 0) {
         var_v1[0x2D8] = 0x13;
-        switch (func_8012C6B4(3)) {
+        switch (randInt(3)) {
         case 0:
             var_v1[0x2D9] = 5;
             break;
@@ -285,16 +285,16 @@ void cpuMiGoaAttackThink(cpuMiGoaAttackThink_Arg0 *arg0, s32 arg1) {
     } else {
         var_v1[0x2D8] = 1;
         var_v1[0x2D9] = 0x24;
-        *(s32 *) (var_v1 + 0x2D4) = (s32) &D_801842A0[var_v1[0x2D9] * 7 * 4];
+        *(s32 *) (var_v1 + 0x2D4) = (s32) &gTechTable[var_v1[0x2D9] * 7 * 4];
         ((u8 *) arg0)[0x92] = 1;
     }
     ((u8 *) arg0)[0xA1] = var_v1[0x2D8];
     ((u8 *) arg0)[0xA2] = var_v1[0x2D9];
-    func_800058DC((s32) arg0, func_8038D420);
+    gobjSetMidProc((s32) arg0, func_8038D420);
 }
-#undef D_801842A0
+#undef gTechTable
 #undef D_801BBCCC
-#undef func_8012C6B4
+#undef randInt
 #undef func_8022DA7C
 #undef func_8038D420
 #undef func_8038D420_StructObj
@@ -321,18 +321,18 @@ void func_8038D420(struct func_8038D420_StructObj *arg0, s32 arg1) {
     value = arg0->unkC;
     result = func_8022DA7C(value, arg0->unkC);
     if (D_801BCC21 == 6) {
-        func_800058DC((s32)arg0, func_8038D4D8);
+        gobjSetMidProc((s32)arg0, func_8038D4D8);
         return;
     }
     if ((result != 0) && !(arg0->unk9A & 0x80)) {
-        func_800058DC((s32)arg0, cpuMiGoaAttackThink);
+        gobjSetMidProc((s32)arg0, cpuMiGoaAttackThink);
         return;
     }
     if (result == 0) {
         flags = arg0->unk9A;
         if (flags & 0x80) {
             arg0->unk9A = flags ^ 0x80;
-            func_800058DC((s32)arg0, cpuMiGoaAttackThink);
+            gobjSetMidProc((s32)arg0, cpuMiGoaAttackThink);
         }
     }
 }
@@ -416,9 +416,9 @@ void func_8038D4D8(struct func_8038D4D8_Obj *arg0, s32 arg1) {
         if (var_v0 != D_801BBBF0.unk1030) {
             target->unk2D8 = arg0->unkA1;
             target->unk2D9 = arg0->unkA2;
-            func_800058DC((s32) arg0, (void *) func_8038D420);
+            gobjSetMidProc((s32) arg0, (void *) func_8038D420);
         } else {
-            func_800058DC((s32) arg0, (void *) cpuMiGoaAttackThink);
+            gobjSetMidProc((s32) arg0, (void *) cpuMiGoaAttackThink);
         }
     }
 }
@@ -479,16 +479,12 @@ void func_8038D584(struct func_8038D584_StructObj *arg0, struct func_8038D584_St
         arg0->state = 4;
         return;
     }
-    if (angle < 0x400) {
-        goto two;
-    }
-    if (angle <= 0xC00) {
+    if (angle >= 0x400 && angle <= 0xC00) {
         arg1->flag = other->flag = 0;
         arg0->state = 2;
         arg1->direction = 6;
         return;
     }
-two:
     arg1->flag = other->flag = 0;
     arg0->state = nstate;
     arg1->direction = 2;

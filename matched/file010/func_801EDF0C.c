@@ -51,11 +51,12 @@ typedef struct func_801E8BD0_G {
 #define P (g->unkE0->unk2C)
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 #define SUBV (*(func_801E74DC_Sub *)sub)
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 func_80010550(s32, void *);
 extern u16 func_80011140(s32, s32, func_801EFD14_Table, s32);
 extern f32 func_8001EAD0(s16);
@@ -127,13 +128,13 @@ typedef struct func_801EDF0C_Arg2 {
     func_801EDF0C_Sub unk1C;
 } func_801EDF0C_Arg2;
 extern func_801EFD14_Table D_80216BC0;
-extern s32 func_8011B254();
-extern s32 func_8011B260();
+extern s32 camGetMode();
+extern s32 camGetEventId();
 extern s32 func_801C7B18();
 extern void func_801E95D4(void *, s32, void *, u16, s32);
 extern void cam_operation1_selfview_main();
-extern void func_80118B70();
-extern void func_801190F4();
+extern void camOperation2Start();
+extern void camOperation3Start();
 #undef g
 #undef P
 #define g ((func_801E7C30_G *)&D_801BBBF0)
@@ -277,19 +278,19 @@ void func_801EDF0C(func_801EDF0C_Arg0 *arg0, s32 arg1, func_801EDF0C_Arg2 *arg2,
     case 0x1680051:
         g->unkEF0 &= 0xFDF7;
         if (stick->unk2 & 0x10) {
-            func_800058DC(arg0, func_801EFF78);
+            gobjSetMidProc(arg0, func_801EFF78);
             return;
         }
-        if ((stick->unk2 & 4) && (func_8011B260() == 0 || func_8011B254() == 2)) {
-            func_800058DC(arg0, cam_operation1_selfview_main);
+        if ((stick->unk2 & 4) && (camGetEventId() == 0 || camGetMode() == 2)) {
+            gobjSetMidProc(arg0, cam_operation1_selfview_main);
             return;
         }
-        if ((stick->unk2 & 2) && func_8011B260() == 0 && func_8011B254() == 2) {
-            func_800058DC(arg0, func_801190F4);
+        if ((stick->unk2 & 2) && camGetEventId() == 0 && camGetMode() == 2) {
+            gobjSetMidProc(arg0, camOperation3Start);
             return;
         }
-        if ((stick->unk2 & 1) && func_8011B260() == 0 && func_8011B254() == 2) {
-            func_800058DC(arg0, func_80118B70);
+        if ((stick->unk2 & 1) && camGetEventId() == 0 && camGetMode() == 2) {
+            gobjSetMidProc(arg0, camOperation2Start);
             return;
         }
         if ((stick->unk2 & 0x2000) && func_801C5A1C(P->unk4, P->unk8 + 1.0, P->unkC, P->unk4, P->unk8 - 3.0, P->unkC) != 0 && g->unk35A != 0x11 && g->unk35A != 0x28 && func_801C7B18() != 0) {

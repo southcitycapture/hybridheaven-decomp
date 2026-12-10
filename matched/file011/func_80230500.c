@@ -15,7 +15,7 @@ u16 func_80230500(s32 arg0, u8 arg1) {
     i = 0;
     if (r > 0) {
         do {
-            t = func_8022B640((u16)(200 / n + 0.5));
+            t = battleRand((u16)(200 / n + 0.5));
             i++;
             sum = sum + t;
         } while (i < n);

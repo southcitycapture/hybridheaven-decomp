@@ -33,7 +33,7 @@ typedef struct func_801F45E4_StructA1 {
 } func_801F45E4_StructA1;
 void func_801F45E4(func_801F45E4_StructA0 *arg0, func_801F45E4_StructA1 *arg1, f32 arg2, f32 arg3);
 
-extern void func_801477C4(void *, f32);
+extern void plVecScale(void *, f32);
 
 struct func_801F47EC_Struct {
     u8 pad[0x12];
@@ -47,7 +47,7 @@ s32 func_801F47EC(s32 arg0) {
     func_801F45E4_StructA1 sp34;
 
     func_801F45E4((func_801F45E4_StructA0 *)arg0, &sp34, ((func_801F45E4_Struct2C *)D_801BBCD0->unk2C)->unk4, ((func_801F45E4_Struct2C *)D_801BBCD0->unk2C)->unkC);
-    func_801477C4(&sp34, -1.0f);
+    plVecScale(&sp34, -1.0f);
     t = D_801F4658(&sp34);
     b = ((struct func_801F47EC_Struct *)D_801BBCD0->unk2C)->angle & 0x1FFF;
     a = t - b;

@@ -1,7 +1,8 @@
 #include "context.h"
 
 typedef struct func_801CA6C8_Struct {
-    u8 pad0[0x26];
+    u8 pad0[0x8];
+    u8 unk8[0x1E];      /* the text func_8001B204 prints (its format argument) */
     u8 unk26;
     u8 pad27;
     s16 unk28;
@@ -21,7 +22,7 @@ void func_801CA6C8(func_801CA6C8_Struct *arg0, s16 arg1, u8 arg2) {
         func_8001B204(arg0->unk26, 0, 0, D_801CF620);
         return;
     }
-    func_8001B204(arg0->unk26, arg0->unk28, temp_s0, (void *) ((u8 *) arg0 + 8), 0, (s32) arg2);
+    func_8001B204(arg0->unk26, arg0->unk28, temp_s0, arg0->unk8, 0, (s32) arg2);
     var_a3 = 0;
     if (temp_s0 < 0x78) {
         var_a3 = (temp_s0 - 0x78) & 0xFF;

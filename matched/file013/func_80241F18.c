@@ -17,6 +17,6 @@ void func_80241F18(struct func_80241F18_Struct *arg0, s32 arg1) {
         D_801BBBF0.unk194 = 1;
         D_801BBBF0.unkF10 = 0x02A80004;
         arg0->unk94 = 0xF;
-        func_800058DC(arg0, func_80241F88);
+        gobjSetMidProc(arg0, func_80241F88);
     }
 }

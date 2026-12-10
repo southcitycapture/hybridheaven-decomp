@@ -8,7 +8,7 @@ typedef struct func_802026C4_StructD {
 } func_802026C4_StructD;
 extern func_802026C4_StructD D_801BBBF0;
 extern void (*D_8021793C[])();
-extern void func_80020718();
+extern void sndPlay();
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80126944();
 extern s32 func_801FD5BC(f32, f32, f32);
@@ -68,7 +68,7 @@ void func_80202BF0(func_80202BF0_StructA *arg0, func_80202BF0_StructO **arg1) {
     switch (arg0->unk9E) {
 case 1:
     first = (arg0->unkA2++ == 0);
-    if (first) func_80020718(0x112);
+    if (first) sndPlay(0x112);
     left = arg1[1]->unk30;
     left->unk8 += arg0->unkAC;
     right = arg1[2]->unk30;
@@ -104,7 +104,7 @@ case 4:
     }
     goto done;
 case 3:
-    if (arg0->unkA2 == 0) func_80020718(0x113);
+    if (arg0->unkA2 == 0) sndPlay(0x113);
     left = arg1[1]->unk30;
     angle = left->unk10;
     if (angle < 0x471) {

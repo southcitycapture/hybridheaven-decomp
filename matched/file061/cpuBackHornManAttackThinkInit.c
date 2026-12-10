@@ -5,7 +5,7 @@ struct cpuBackHornManAttackThinkInit_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern void func_80229500();
 extern s32 cpuBackHornManChooseAttack();
 extern s32 D_801BBCCC;
@@ -29,5 +29,5 @@ void cpuBackHornManAttackThinkInit(struct cpuBackHornManAttackThinkInit_Struct *
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuBackHornManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuBackHornManAttackThink);
+    gobjSetMidProc(arg0, cpuBackHornManAttackThink);
 }

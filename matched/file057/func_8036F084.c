@@ -9,5 +9,5 @@ void func_8036F084(func_8036EA80_Actor *arg0, void *arg1) {
     *(s16 *)(s + 0x82) = 5;
     *(s16 *)(s + 0x80) = 3;
     func_80224AC4(arg0, 0);
-    func_800058DC(arg0, func_8036F0F0);
+    gobjSetMidProc(arg0, func_8036F0F0);
 }

@@ -33,16 +33,16 @@ typedef struct func_801D66D0_Struct {
 } func_801D66D0_Struct;
 
 extern void func_8012D844(void *, s32, s32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801D672C();
 
 void func_801D66D0(func_801D66D0_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
         func_8012D844(arg0, 0x28, 4);
-        func_800058DC(arg0, func_801D672C);
+        gobjSetMidProc(arg0, func_801D672C);
         return;
     }
-    func_800058DC(arg0, func_801D66D0);
+    gobjSetMidProc(arg0, func_801D66D0);
 }
 
 extern u8 D_801E1738;
@@ -58,7 +58,7 @@ extern s32 func_80010550(void *, void *);
 extern s32 func_80011140(void *, void *, func_801D672C_V, u32);
 extern s32 func_80129554(void *, s32, s32);
 extern void func_801D6B48(void *);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801D6B18(s32 arg0);
 struct func_801D69D8_Struct;
 extern struct func_801D69D8_Struct D_801E1748;
@@ -71,11 +71,11 @@ void func_801D672C(func_801D672C_O *arg0, func_801D672C_A *arg1) {
     func_801D672C_V *v;
     func_801D672C_P *p;
     if (func_801CC540() != 0) {
-        func_800058DC(arg0, D_801D672C);
+        gobjSetMidProc(arg0, D_801D672C);
         return;
     }
     if (D_801DB968 != 0) {
-        func_80006214((s32)arg0);
+        gobjCollectDobjs((s32)arg0);
         func_8013A28C(D_8008DA88, *(func_801D672C_W *)D_801DB968);
         p = arg0->unk5C;
         p->unk76 = 1;
@@ -162,7 +162,7 @@ extern void func_801C3370(s32, s32, f32, u8, s32, s32, s32, s32);
 
 void func_801D6A28(s32 arg0, s32 arg1, f32 arg2, u8 arg3, u8 arg4, s32 arg5) {
     if (arg0 != 0) {
-        func_80006214(D_801E1730);
+        gobjCollectDobjs(D_801E1730);
         func_801C3370(D_801E1730, arg1, arg2, arg3, (s32) arg4, 1, arg5, 0);
         D_801DB978 = 1;
         return;
@@ -196,7 +196,7 @@ void func_801D6AB8(s32 arg0) {
 extern s32 func_801C354C(s32);
 
 void func_801D6B18(s32 arg0) {
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     D_801DB978 = func_801C354C(arg0) == 0;
 }
 

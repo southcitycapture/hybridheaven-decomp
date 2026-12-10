@@ -1,7 +1,7 @@
 #include "common.h"
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void func_8001B204();
-extern s32 func_8013EA54();
+extern s32 pakSelectedArea();
 struct func_801C4018_Struct {
     u8 pad[0x3C];
     u16 unk3C;
@@ -37,10 +37,10 @@ void func_801C3F48(func_801C3F48_StructArg *arg0, func_801C3F48_StructObj **arg1
     if (alpha > 0xFF) {
         alpha = 0xFF;
         arg0->timer = 0x50;
-        func_800058DC((s32)arg0, (void *)func_801C4018);
+        gobjSetMidProc((s32)arg0, (void *)func_801C4018);
     }
     (*arg1)->inner->alpha = alpha;
-    value = ((u8 *)&table)[func_8013EA54()];
+    value = ((u8 *)&table)[pakSelectedArea()];
     if (value != 0) {
         func_8001B204(0, 0x7D0, 0x55, D_801CED98, 0, alpha, value);
     }

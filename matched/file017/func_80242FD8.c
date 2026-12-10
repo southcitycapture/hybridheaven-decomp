@@ -39,7 +39,7 @@ void func_80242FD8(u16 *arg0, struct func_80242FD8_S3 *arg1) {
         } else if (v == 0xC3) {
             func_8011AAF4(D_8025C58C, 0x3A1, arg0, 0, 1, 0.0f, 80.0f, -340.0f, 0.0f, 0.0f, 65.0f, (-343.0f), 0.0f, 0.0f, 20.0f, -1, -1);
             arg0[0x3C / 2] = 0;
-            func_800058DC(arg0, func_80243290);
+            gobjSetMidProc(arg0, func_80243290);
         }
     }
     func_80243CC0(arg0, (s32)arg1);

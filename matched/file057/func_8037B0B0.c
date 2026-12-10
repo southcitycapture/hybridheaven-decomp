@@ -18,6 +18,6 @@ void func_8037B0B0(void *arg0, s16 arg1, s16 arg2, s8 *arg3) {
     s.unk18 = *((struct func_8037AD08_Struct0 *)D_80172574)->unk0;
     s.unk1C = ((struct func_8037AD08_Struct0 *)D_80172574)->unk4[0x10];
     s.unk2E = s.unk2C = 0;
-    ((struct func_8037AD08_Struct2 *)&D_80181A84)->unkC = &s.unk0;
-    func_80146088(arg0, &D_80181A84, (s32)arg3);
+    ((struct func_8037AD08_Struct2 *)&gSpriteDobjDesc)->unkC = &s.unk0;
+    func_80146088(arg0, &gSpriteDobjDesc, (s32)arg3);
 }

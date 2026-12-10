@@ -16,7 +16,7 @@ the header CRC (CIC 6102) over 0x1000-0x101000.
 import argparse, json, os, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shift_build import Elf, HH
-import lzkn_enc, shift_fixup, shift_probe
+import lzkn_enc, shift_build, shift_fixup, shift_probe
 
 # the ROM file table D_80038FE0 (main): magic (16 bytes), then 625 words (start of file N, end of file 624)
 NFILES = 624
@@ -39,22 +39,8 @@ def crc6102(rom):
     return t6 ^ t4 ^ t3, t5 ^ t2 ^ t1
 
 
-def twin_warnings(pads):
-    """overlays that file011 reaches through one shared case (overlay_graph.json "switch") keep those objects at one
-    address only when padded alike: a ROM padding them differently is not expected to work"""
-    import shift_build
-    g = json.load(open("tools/hh/overlay_graph.json"))
-    pad = dict(pads); out = []
-    for sw in g.get("switch", []):
-        for grp in shift_build.switch_binds(sw)[1]:
-            if len({pad.get(s, 0) for s in grp}) > 1:
-                out.append("twins %s padded differently (%s)" % ("/".join(grp), ", ".join("%s+0x%X" % (s, pad.get(s, 0)) for s in grp)))
-    return out
-
-
 def link_padded(pads, tag=None):
     tag = tag or "rom%d" % os.getpid()
-    for w in twin_warnings(pads): print("shift_rom: warning:", w, file=sys.stderr)
     script, args = shift_probe.link_inputs("shift")
     for seg, n in pads:
         mark = "%s_TEXT_START = .;" % seg
@@ -83,7 +69,7 @@ def pack(elf_path, out):
     start = S["file001_ROM_START"]
     rom = bytearray(img[:start])
     # the table's place in the ROM: main is loaded from main_ROM_START to main's VRAM
-    tab = S["main_ROM_START"] + S["D_80038FE0"] - S["main_VRAM"]
+    tab = S["main_ROM_START"] + S[shift_build.symname("D_80038FE0")] - S["main_VRAM"]
     if tab is None or rom[tab:tab + 16] != b"Nisitenma-Ichigo": raise SystemExit("ROM file table not found")
     words = list(struct.unpack_from(">%dI" % (NFILES + 1), rom, tab + 0x10))
     pos = len(rom); stats = dict(changed=0)

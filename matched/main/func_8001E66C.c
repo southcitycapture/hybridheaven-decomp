@@ -6,8 +6,8 @@ struct func_8001EA48_Struct {
     u8 unk15D;
 };
 extern struct func_8001EA48_Struct D_801BBBF0;
-extern void func_800058DC(s32, void (*)(void));
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(s32, void (*)(void));
+extern s32 gobjCollectDobjs(void *);
 typedef struct func_8001E4C0_StructState {
     u8 pad[0x154];
     u16 unk154;
@@ -45,7 +45,7 @@ void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1) {
     s32 temp_a0;
     struct func_8001E87C_Sub *temp_v1;
 
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     temp_v1 = (*arg1)->unk30;
     temp_a0 = ++STATE.unk158;
     if (temp_a0 < (s32) STATE.unk154) {
@@ -61,6 +61,6 @@ void func_8001E66C(s32 arg0, struct func_8001E87C_Struct **arg1) {
         STATE.unk158 = 0;
         STATE.unk15D &= 0xF;
         STATE.unk15D |= 0x80;
-        func_800058DC(arg0, func_8001E768);
+        gobjSetMidProc(arg0, func_8001E768);
     }
 }

@@ -18,15 +18,15 @@ void func_8024951C(func_8024951C_StructA *arg0, func_8024951C_Obj **arg1) {
         arg0->unk2C |= 0x20;
         if (D_8025C6F0 != NULL) {
             sp34 = *(s32 *)(D_8025C6F0 + 0x5C);
-            func_80006214(D_8025C6F0);
+            gobjCollectDobjs(D_8025C6F0);
             func_8013A334(sp28, (s32)arg1, sp34, 6);
-            func_80006214(arg0);
+            gobjCollectDobjs(arg0);
         }
         func_8012C89C(arg0, 0, 3, 4);
         func_8012CF8C(arg0, (s32)(*arg1)->unk30 + 0x40, 0x3D0, 6);
         (*arg1)->unk30->unk24 = 0x60300;
         (*arg1)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
-        func_800062F8(*arg1, 0x80000600);
+        dobjSetPriority(*arg1, 0x80000600);
         k = 0.200000003f;
         (*arg1)->unk30->unk18 = k;
         (*arg1)->unk30->unk1C = k;
@@ -45,6 +45,6 @@ void func_8024951C(func_8024951C_StructA *arg0, func_8024951C_Obj **arg1) {
         arg0->unk92 = 2;
         arg0->unk94 = 0;
         func_80248D34((void *)arg0);
-        func_800058DC(arg0, func_80249704);
+        gobjSetMidProc(arg0, func_80249704);
     }
 }

@@ -37,7 +37,7 @@ void func_801D01DC(func_801D01DC_Struct *arg0, func_801D01DC_StructE **arg1) {
         if (c || (arg0->unkC->unk4C & 0x8000)) {
             func_801CBD70();
             func_801CE5B0((void *)arg0, (s32 *)arg1);
-            func_800058DC(arg0, (s32)func_801CE898);
+            gobjSetMidProc(arg0, (s32)func_801CE898);
         }
     }
 }

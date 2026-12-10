@@ -2,8 +2,8 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
-extern s32 func_8012C6B4(s32);
+extern void gobjSetMidProc(void *, s32);
+extern s32 randInt(s32);
 extern void func_80242874(arg0, arg1);
 
 
@@ -111,33 +111,33 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                     a->unk2D8 = 2;
                     if (((s32)(a->unk38 << 3) >> 31) == 0) {
                         cpuVsP1AttackThink_T9 t = D_80248F08;
-                        a->unk2D9 = t.b[func_8012C6B4(9)];
+                        a->unk2D9 = t.b[randInt(9)];
                         arg0->unk9A = 2;
                     } else if (((a->unk38 << 4) >> 30) == 1) {
                         cpuVsP1AttackThink_T3 t = D_80248F14;
-                        a->unk2D9 = t.b[func_8012C6B4(3)];
+                        a->unk2D9 = t.b[randInt(3)];
                         arg0->unk9A = 4;
                     }
                 } else {
                     if (a->unk6 >= 0xC8 && a->unk2BC >= 0 && a->unk2BE >= 0 && a->unk2C0 >= 0 && a->unk2C2 >= 0) {
                         a->unk2D8 = 0xA;
                         if (a->unk6 == a->unk4) {
-                            a->unk2D9 = func_8012C6B4(9) % 6;
+                            a->unk2D9 = randInt(9) % 6;
                             if (a->unk2D9 == 5) {
                                 a->unk2D9 = 2;
                             }
                         } else if (a->unk6 >= 0x190) {
-                            a->unk2D9 = func_8012C6B4(7) % 4;
+                            a->unk2D9 = randInt(7) % 4;
                             if (a->unk2D9 >= 2) {
                                 a->unk2D9 = a->unk2D9 + 1;
                             }
                         } else if (a->unk6 >= 0x12C) {
-                            a->unk2D9 = func_8012C6B4(3);
+                            a->unk2D9 = randInt(3);
                             if (a->unk2D9 == 2) {
                                 a->unk2D9 = 4;
                             }
                         } else {
-                            a->unk2D9 = func_8012C6B4(2);
+                            a->unk2D9 = randInt(2);
                         }
                     } else {
                         if (GAME->unkB90 < 10.0) {
@@ -154,7 +154,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                             }
                         }
                         if (a->unk2D8 == 0) {
-                            a->unk2D9 = func_8012C6B4(6) + 8;
+                            a->unk2D9 = randInt(6) + 8;
                             if (a->unk2BC < 0) {
                                 a->unk2D9 = a->unk2D9 | 1;
                             } else if (a->unk2BE < 0) {
@@ -162,7 +162,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
                             }
                         } else {
                             a->unk2D8 = 1;
-                            a->unk2D9 = func_8012C6B4(0x12) + 0xE;
+                            a->unk2D9 = randInt(0x12) + 0xE;
                             if (a->unk2C0 < 0) {
                                 a->unk2D9 = a->unk2D9 | 1;
                             } else if (a->unk2C2 < 0) {
@@ -176,7 +176,7 @@ void cpuVsP1AttackThink(cpuVsP1AttackThink_Obj *arg0, s32 arg1) {
         arg0->unkA1 = a->unk2D8;
         arg0->unkA2 = a->unk2D9;
         if (arg0->unk9A != 8) {
-            func_800058DC((s32)arg0, func_80242874);
+            gobjSetMidProc((s32)arg0, func_80242874);
         }
     }
 }

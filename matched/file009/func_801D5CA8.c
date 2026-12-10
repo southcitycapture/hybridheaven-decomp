@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_800058DC(void *arg0, s32 arg1);
-extern s32 func_8012C6B4(s32);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
+extern s32 randInt(s32);
 s32 func_801CE0E8(void *arg0, s8 *a1);
 extern void func_801CE898();
 u8 func_801D58B8(f32 arg0);
@@ -51,7 +51,7 @@ void func_801D5CA8(func_801D5CA8_Struct *arg0, func_801D5CA8_Obj **arg1) {
     flag = 0;
     arg0->unk94 = func_801D58B8(arg0->unk88);
     if (arg0->unk94 == 0) {
-        func_800058DC(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)func_801CE898);
         return;
     }
     if (func_801CE0E8(arg0, &flag) == 0) {
@@ -61,7 +61,7 @@ void func_801D5CA8(func_801D5CA8_Struct *arg0, func_801D5CA8_Obj **arg1) {
             if (arg0->unk94 > 0) {
             do {
                 out = arg1[i]->unk30;
-                out->unk3B = func_8012C6B4(8);
+                out->unk3B = randInt(8);
                 if (arg0->unk95 == 0x2F && i >= (u8)(u32)((f64)arg0->unk88 / 0.7) && !(i & 3)) {
                     out->unk48 = 0xFF;
                     out->unk49 = 0xFF;
@@ -75,6 +75,6 @@ void func_801D5CA8(func_801D5CA8_Struct *arg0, func_801D5CA8_Obj **arg1) {
             }
         }
         arg0->unk92 = timer;
-        func_800058DC(arg0, (s32)func_801D5ED0);
+        gobjSetMidProc(arg0, (s32)func_801D5ED0);
     }
 }

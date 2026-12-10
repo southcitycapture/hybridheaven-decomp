@@ -45,6 +45,7 @@ struct __amHandleFrameMsg_Struct {
     s32 unk54;
     void *unk58;
     void *unk5C;
+    s32 unk60;      /* the reply message (libultra audiomgr: AudioInfo.msg follows the task) */
 };
 
 extern void __clearAudioDMA(void);
@@ -105,7 +106,7 @@ s32 __amHandleFrameMsg(struct __amHandleFrameMsg_Struct *arg0, struct __amHandle
     t = (struct __amHandleFrameMsg_StructTask *) &arg0->unk8;
     t->next = NULL;
     t->msgQ = D_80091BD8.audioReplyMsgQ;
-    t->msg = (u8 *) arg0 + 0x60;
+    t->msg = &arg0->unk60;
     t->dataPtr = (s32) D_80091BD8.ACMDList[D_80047958];
     t->dataSize = ((cmdp - (s32) D_80091BD8.ACMDList[D_80047958]) >> 3) * 8;
     t->type = 2;

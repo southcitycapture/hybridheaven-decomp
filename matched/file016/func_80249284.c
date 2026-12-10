@@ -27,7 +27,7 @@ typedef struct func_80249284_StructE8 {
     func_80249284_StructPos *unk2C;
 } func_80249284_StructE8;
 extern void func_8001A804();
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern f32 func_8002FC20(f32);
 extern s32 func_8011AAF4(void *, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_80130264(void);
@@ -58,7 +58,7 @@ void func_80249284(void) {
         count = ((func_80249284_StructEnt *)D_80249DD0)[D_8024F520].unk1A;
         lo = hi & 0xf;
         hi = hi & 0xF0;
-        if (hi == 0x20) func_80020718(0x219);
+        if (hi == 0x20) sndPlay(0x219);
         if (hi == 0x10) {
             if (D_8024F522 == 0) {
                 if (func_80130264() != 0 && func_801302CC() != 0) {

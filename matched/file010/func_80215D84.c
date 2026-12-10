@@ -50,7 +50,7 @@ typedef struct {
     func_80215D84_Inner *unk30;
 } func_80215D84_Outer;
 extern void func_8012D918(void *, s32, s32, s32, s32);
-extern u16 func_8012FF58(void);
+extern u16 roomGetStartRoom(void);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 extern f32 func_801FD780(u8);
 s32 func_80215D84(func_8020FB98_Struct *arg0, func_80215D84_Outer **arg1) {
@@ -67,7 +67,7 @@ s32 func_80215D84(func_8020FB98_Struct *arg0, func_80215D84_Outer **arg1) {
         } else {
             d = 3.0;
         }
-        r = func_8012FF58();
+        r = roomGetStartRoom();
         hit = func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, d, arg0->unkA2, 1.0f, 1.0f,
                             func_801FD780(arg0->unk91) * ((r / 10) * 15 + 5));
         if (hit != 0) {

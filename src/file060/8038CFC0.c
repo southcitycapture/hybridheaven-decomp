@@ -1,35 +1,35 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuPineconeManMoveInit(s32 arg0, f32 arg1);
 extern void cpuPineconeManAttackThinkInit();
-u32 D_8038D800[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuPineconeManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuPineconeManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D800[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuPineconeManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuPineconeManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 extern void func_80229500();
 void cpuPineconeManMove();
 
-#define func_800058DC func_800058DC__cpuPineconeManMoveInit
+#define gobjSetMidProc gobjSetMidProc__cpuPineconeManMoveInit
 #define cpuPineconeManMove cpuPineconeManMove__cpuPineconeManMoveInit
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 
 void cpuPineconeManMove();
 
 #define DPRINT(args)
 
 void cpuPineconeManMoveInit(s32 arg0, f32 arg1) {
-extern void func_800058DC();
+extern void gobjSetMidProc();
     func_80229500(arg0);
     if (arg0 != 0) {
         DPRINT((arg0));
     }
-    func_800058DC(arg0, cpuPineconeManMove);
+    gobjSetMidProc(arg0, cpuPineconeManMove);
 }
 #undef DPRINT
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef cpuPineconeManMove
 
 #define D_801BBBF0 D_801BBBF0__cpuPineconeManMove
@@ -39,7 +39,7 @@ extern void func_800058DC();
 #define D_801BC3D8 D_801BC3D8__cpuPineconeManMove
 #define func_8001EAD0 func_8001EAD0__cpuPineconeManMove
 #define func_8001EB64 func_8001EB64__cpuPineconeManMove
-#define func_80228C20 func_80228C20__cpuPineconeManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuPineconeManMove
 #define func_80228D90 func_80228D90__cpuPineconeManMove
 #define func_80228FD0 func_80228FD0__cpuPineconeManMove
 #define func_802291FC func_802291FC__cpuPineconeManMove
@@ -123,7 +123,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern u32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_802291FC(void *, void *, void *, s32);
@@ -137,7 +137,7 @@ extern void func_802292D0(void *, void *);
 #undef GLOBAL
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -150,7 +150,7 @@ extern void func_802292D0(void *, void *);
 #define D_801BC3D8 D_801BC3D8__cpuPineconeManMove_7ecf9f40
 #define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_7ecf9f40
 #define func_8001EB64 func_8001EB64__cpuPineconeManMove_7ecf9f40
-#define func_80228C20 func_80228C20__cpuPineconeManMove_7ecf9f40
+#define battleAngleToOpponent battleAngleToOpponent__cpuPineconeManMove_7ecf9f40
 #define func_80228D90 func_80228D90__cpuPineconeManMove_7ecf9f40
 #define func_80228FD0 func_80228FD0__cpuPineconeManMove_7ecf9f40
 #define func_802291FC func_802291FC__cpuPineconeManMove_7ecf9f40
@@ -239,7 +239,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern u32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_802291FC(void *, void *, void *, s32);
@@ -253,7 +253,7 @@ extern void func_802292D0(void *, void *);
 #undef GLOBAL
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -271,7 +271,7 @@ extern void func_802292D0(void *, void *);
 #define D_801BC3D8 D_801BC3D8__cpuPineconeManMove_0ad0f531
 #define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_0ad0f531
 #define func_8001EB64 func_8001EB64__cpuPineconeManMove_0ad0f531
-#define func_80228C20 func_80228C20__cpuPineconeManMove_0ad0f531
+#define battleAngleToOpponent battleAngleToOpponent__cpuPineconeManMove_0ad0f531
 #define func_80228D90 func_80228D90__cpuPineconeManMove_0ad0f531
 #define func_80228FD0 func_80228FD0__cpuPineconeManMove_0ad0f531
 #define func_802291FC func_802291FC__cpuPineconeManMove_0ad0f531
@@ -361,7 +361,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern u32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_802291FC(void *, void *, void *, s32);
@@ -375,7 +375,7 @@ extern void func_802292D0(void *, void *);
 #undef GLOBAL
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -393,7 +393,7 @@ extern void func_802292D0(void *, void *);
 #define D_801BC3D8 D_801BC3D8__cpuPineconeManMove_45a346ba
 #define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_45a346ba
 #define func_8001EB64 func_8001EB64__cpuPineconeManMove_45a346ba
-#define func_80228C20 func_80228C20__cpuPineconeManMove_45a346ba
+#define battleAngleToOpponent battleAngleToOpponent__cpuPineconeManMove_45a346ba
 #define func_80228D90 func_80228D90__cpuPineconeManMove_45a346ba
 #define func_80228FD0 func_80228FD0__cpuPineconeManMove_45a346ba
 #define func_802291FC func_802291FC__cpuPineconeManMove_45a346ba
@@ -483,7 +483,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern u32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_802291FC(void *, void *, void *, s32);
@@ -591,7 +591,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
                                 return;
                             }
                             if (temp_v0_5 == 4) {
-                                temp_v1_2 = (s16) (func_80228C20(arg0) + sp32) & 0x1FFF;
+                                temp_v1_2 = (s16) (battleAngleToOpponent(arg0) + sp32) & 0x1FFF;
                                 angles[1] = temp_v1_2;
                                 trig_value = -func_8001EB64(temp_v1_2) * 80.0f;
                                 arg0 = (struct cpuPineconeManMove_StructArg *)(s32)*angle_ptr;
@@ -613,7 +613,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
                     var_a1->unk30.parts.byte = temp_v0_7 & 0xFFFC;
                 }
                 if (((u32) (arg0->unk9C & 0x3F) < 0xAU) || (GLOBAL.unkB90 > 30.0f)) {
-                    temp_v1_3 = func_80228C20(arg0) + sp32;
+                    temp_v1_3 = battleAngleToOpponent(arg0) + sp32;
                     sp2C->unk6 = (s16) (s32) (-func_8001EB64(temp_v1_3) * 80.0f);
                     sp2C->unk8 = (s16) (s32) (func_8001EAD0(temp_v1_3) * 80.0f);
                 }
@@ -629,7 +629,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
 #undef D_801BC3D8
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -648,7 +648,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
 #define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
 #define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_0ad0f531
 #define func_8001EB64 func_8001EB64__cpuPineconeManMove_0ad0f531
-#define func_80228C20 func_80228C20__cpuPineconeManMove_0ad0f531
+#define battleAngleToOpponent battleAngleToOpponent__cpuPineconeManMove_0ad0f531
 #define func_80228D90 func_80228D90__cpuPineconeManMove_0ad0f531
 #define func_80228FD0 func_80228FD0__cpuPineconeManMove_0ad0f531
 #define func_802291FC func_802291FC__cpuPineconeManMove_0ad0f531
@@ -667,7 +667,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
 #undef D_801BC3D8
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -686,7 +686,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
 #define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
 #define func_8001EAD0 func_8001EAD0__cpuPineconeManMove_7ecf9f40
 #define func_8001EB64 func_8001EB64__cpuPineconeManMove_7ecf9f40
-#define func_80228C20 func_80228C20__cpuPineconeManMove_7ecf9f40
+#define battleAngleToOpponent battleAngleToOpponent__cpuPineconeManMove_7ecf9f40
 #define func_80228D90 func_80228D90__cpuPineconeManMove_7ecf9f40
 #define func_80228FD0 func_80228FD0__cpuPineconeManMove_7ecf9f40
 #define func_802291FC func_802291FC__cpuPineconeManMove_7ecf9f40
@@ -705,7 +705,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
 #undef D_801BC3D8
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -724,7 +724,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
 #define GLOBAL (*(struct cpuPineconeManMove_StructGlobal *)&D_801BBBF0)
 #define func_8001EAD0 func_8001EAD0__cpuPineconeManMove
 #define func_8001EB64 func_8001EB64__cpuPineconeManMove
-#define func_80228C20 func_80228C20__cpuPineconeManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuPineconeManMove
 #define func_80228D90 func_80228D90__cpuPineconeManMove
 #define func_80228FD0 func_80228FD0__cpuPineconeManMove
 #define func_802291FC func_802291FC__cpuPineconeManMove
@@ -738,7 +738,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
 #undef D_801BC3D8
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -773,8 +773,8 @@ struct cpuPineconeManChooseAttack_Arg2 {
 };
 
 void func_802294BC(void *);
-void func_80229CE0(void *, void *, s32);
-s32 func_8022B640(s32);
+void battleCpuPickTechnique(void *, void *, s32);
+s32 battleRand(s32);
 
 void cpuPineconeManChooseAttack(struct cpuPineconeManChooseAttack_Arg0 *arg0, struct cpuPineconeManChooseAttack_Arg1 *arg1, struct cpuPineconeManChooseAttack_Arg2 *arg2)
 {
@@ -789,12 +789,12 @@ void cpuPineconeManChooseAttack(struct cpuPineconeManChooseAttack_Arg0 *arg0, st
     if (arg2->unk388 < 6)
   {
     arg1->unk2D8 = 1;
-    func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+    battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
   }
   else
   {
     arg1->unk2D8 = 1;
-    func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+    battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     arg0->unk93 = (arg0->unk92 = 0);
   }
   arg0->unkA1 = arg1->unk2D8;
@@ -816,7 +816,7 @@ extern s32 D_801BBCCC;
 void cpuPineconeManAttackThinkInit(struct cpuPineconeManAttackThinkInit_Struct *arg0, void *arg1) {
     void *var_a1;
     void *var_a2;
-    extern void func_800058DC();
+    extern void gobjSetMidProc();
 
     if (D_801BBCCC == arg0->unkC) {
         var_a1 = &D_801BC03C;
@@ -830,7 +830,7 @@ void cpuPineconeManAttackThinkInit(struct cpuPineconeManAttackThinkInit_Struct *
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuPineconeManChooseAttack((void *)arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuPineconeManAttackThink);
+    gobjSetMidProc(arg0, cpuPineconeManAttackThink);
 }
 
 struct cpuPineconeManAttackThink_StructA { u8 pad[0xC]; s32 unkC; u8 pad2[0x91-0x10]; u8 unk91; u8 pad3[0xA8-0x92]; u8 unkA8; u8 pad4[0xB0-0xA9]; void *unkB0; };
@@ -838,7 +838,7 @@ struct cpuPineconeManAttackThink_StructG { u8 pad[0xDC]; s32 unkDC; u8 pad2[0x10
 struct cpuPineconeManAttackThink_StructB { u8 pad[0x30]; union { u32 w; u16 h; } unk30; };
 extern struct cpuPineconeManAttackThink_StructG D_801BBBF0;
 extern u8 func_8022B3E0[];
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_8022AB58();
 
 void cpuPineconeManAttackThink(struct cpuPineconeManAttackThink_StructA *arg0, s32 arg1) {
@@ -860,7 +860,7 @@ void cpuPineconeManAttackThink(struct cpuPineconeManAttackThink_StructA *arg0, s
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuPineconeManAttackThink;
-        func_800058DC(arg0, func_8022B3E0, a2);
+        gobjSetMidProc(arg0, func_8022B3E0, a2);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {

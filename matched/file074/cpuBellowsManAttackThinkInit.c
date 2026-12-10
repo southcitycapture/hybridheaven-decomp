@@ -6,7 +6,7 @@ struct cpuBellowsManAttackThinkInit_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80229500();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
@@ -29,5 +29,5 @@ void cpuBellowsManAttackThinkInit(struct cpuBellowsManAttackThinkInit_Struct *ar
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuBellowsManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuBellowsManAttackThink);
+    gobjSetMidProc(arg0, cpuBellowsManAttackThink);
 }

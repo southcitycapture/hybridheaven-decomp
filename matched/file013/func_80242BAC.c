@@ -23,7 +23,7 @@ extern void func_80020744(s32);
 extern void func_80242C58();
 extern func_80242BAC_StructVec D_80245DF8;
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 void func_80242BAC(func_80242BAC_StructObj *arg0, s32 arg1) {
     func_80242BAC_StructData *sp24;
     s16 temp_v1;
@@ -37,7 +37,7 @@ void func_80242BAC(func_80242BAC_StructObj *arg0, s32 arg1) {
             func_80133980(11);
             sp24->unk78 = 1;
             func_80020744(0x338);
-            func_800058DC((s32)arg0, func_80242C58);
+            gobjSetMidProc((s32)arg0, func_80242C58);
         }
     }
 }

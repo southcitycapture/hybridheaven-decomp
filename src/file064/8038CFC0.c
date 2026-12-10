@@ -1,17 +1,17 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuPoisonSacManMoveInit();
 extern void cpuPoisonSacManAttackThinkInit();
-u32 D_8038DBF0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuPoisonSacManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuPoisonSacManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DBF0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuPoisonSacManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuPoisonSacManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
-extern s16 func_80228C20(void *);
+extern void gobjSetMidProc(void *, s32);
+extern s16 battleAngleToOpponent(void *);
 extern void func_80229500();
 extern void cpuPoisonSacManMove();
 
@@ -21,8 +21,8 @@ typedef struct cpuPoisonSacManMoveInit_Arg0 {
 } cpuPoisonSacManMoveInit_Arg0;
 void cpuPoisonSacManMoveInit(cpuPoisonSacManMoveInit_Arg0 *arg0, void *arg1) {
     func_80229500();
-    arg0->unk96 = func_80228C20(arg0);
-    func_800058DC(arg0, cpuPoisonSacManMove);
+    arg0->unk96 = battleAngleToOpponent(arg0);
+    gobjSetMidProc(arg0, cpuPoisonSacManMove);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuPoisonSacManMove
@@ -392,7 +392,7 @@ void cpuPoisonSacManMove(cpuPoisonSacManMove_StructActor *arg0, cpuPoisonSacManM
                     a1->u30.b[2] = a1->u30.b[2] & 0xFFFC;
                     *(u16 *)&sp50[2] = 0x8000;
                     arg0->unk91 = 0;
-                    arg0->unk96 = func_80228C20(arg0);
+                    arg0->unk96 = battleAngleToOpponent(arg0);
                     arg0->unkAC = 0;
                     return;
                 }
@@ -402,8 +402,8 @@ void cpuPoisonSacManMove(cpuPoisonSacManMove_StructActor *arg0, cpuPoisonSacManM
             arg0->unk90 = arg0->unk90 + 1;
             a1->unk328 = 3;
             a1->unk329 = 0;
-            sp40 = (func_8001EB64(func_80228C20(arg0) + 0x800) * 80.0f) / 20.0;
-            sp30 = (func_8001EAD0(func_80228C20(arg0) + 0x800) * 80.0f) / 20.0;
+            sp40 = (func_8001EB64(battleAngleToOpponent(arg0) + 0x800) * 80.0f) / 20.0;
+            sp30 = (func_8001EAD0(battleAngleToOpponent(arg0) + 0x800) * 80.0f) / 20.0;
             a1->unk32A = (s16)(func_8001EF38(sp40, sp30) - sp54) & 0x1FFF;
             if (a1->u38.b31 && a1->u38.b28) {
                 arg0->unk92 = 4;
@@ -426,7 +426,7 @@ void cpuPoisonSacManMove(cpuPoisonSacManMove_StructActor *arg0, cpuPoisonSacManM
             }
             arg0->unk98 = arg0->unk98 - 1;
             if (arg0->unk98 == 0) {
-                arg0->unk96 = func_80228C20(arg0);
+                arg0->unk96 = battleAngleToOpponent(arg0);
                 arg0->unkAC = 0;
             }
             return;
@@ -529,8 +529,8 @@ typedef struct cpuPoisonSacManChooseAttack_StructC {
     u8 unkA2;
 } cpuPoisonSacManChooseAttack_StructC;
 extern void func_802294BC(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 s32 cpuPoisonSacManChooseAttack(cpuPoisonSacManChooseAttack_StructC *arg0, cpuPoisonSacManChooseAttack_StructB *arg1, cpuPoisonSacManChooseAttack_StructA *arg2) {
     if ((*(f32 *)(D_801BC3D8 + 0x3A8) > 20.0f) && (arg2->unk9E == 0)) {
@@ -542,13 +542,13 @@ s32 cpuPoisonSacManChooseAttack(cpuPoisonSacManChooseAttack_StructC *arg0, cpuPo
     } else if ((arg1->unk38 >> 31) != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = 2;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
-    } else if ((func_8022B640(2) == 0) && (arg1->unk2 < (arg1->unk0 / 5))) {
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
+    } else if ((battleRand(2) == 0) && (arg1->unk2 < (arg1->unk0 / 5))) {
         arg1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 2);
+        battleCpuPickTechnique(arg0, arg1, 2);
     } else {
         arg1->unk2D8 = 1;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     }
     arg0->unkA1 = arg1->unk2D8;
     arg0->unkA2 = arg1->unk2D9;
@@ -586,7 +586,7 @@ void cpuPoisonSacManAttackThinkInit(cpuPoisonSacManAttackThinkInit_Struct *arg0,
     func_80229500(arg0, var_a1, var_a2);
     arg0->unk98 = 3;
     cpuPoisonSacManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuPoisonSacManAttackThink);
+    gobjSetMidProc(arg0, cpuPoisonSacManAttackThink);
 }
 #undef cpuPoisonSacManAttackThink
 
@@ -782,7 +782,7 @@ void cpuPoisonSacManAttackThink(arg0, arg1)
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuPoisonSacManAttackThink;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {

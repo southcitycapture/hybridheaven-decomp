@@ -1,5 +1,5 @@
 #include "common.h"
-extern void *func_80005670(void *, void *);
+extern void *gobjCreateChild(void *, void *);
 
 
 struct func_801CD228_StructNode {
@@ -36,7 +36,7 @@ void func_801CD228(void *arg0, struct func_801CD228_StructMid **arg1) {
     sp1C = (*arg1)->unk2C;
     resource = D_801E0D10;
     owner = arg0;
-    temp_v0 = func_80005670(owner, resource);
+    temp_v0 = gobjCreateChild(owner, resource);
     if (temp_v0 != NULL) {
         temp_v0->unk6C = sp1C->unk4;
         temp_v0->unk70 = sp1C->unk8;

@@ -17,5 +17,5 @@ void cpuFile062MoveInit(s32 arg0, s32 arg1)
     func_80229500();
     ((struct cpuFile062MoveInit_Struct *) arg0)->unk98 = 3;
   }
-  func_800058DC(new_var, &cpuFile062Move);
+  gobjSetMidProc(new_var, &cpuFile062Move);
 }

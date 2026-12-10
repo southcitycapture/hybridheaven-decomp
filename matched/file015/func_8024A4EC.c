@@ -30,6 +30,6 @@ void func_8024A4EC(s32 arg0, s32 arg1) {
         sp18.unk1A = 0x5A;
         func_801C2F0C(2, &sp18.unk0);
         func_800208C4(0x7C);
-        func_800058DC((void *)arg0, func_8024A588);
+        gobjSetMidProc((void *)arg0, func_8024A588);
     }
 }

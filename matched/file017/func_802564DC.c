@@ -27,6 +27,6 @@ void func_802564DC(s32 arg0, func_802564DC_StructA **arg1) {
     (*arg1)->unk30->unk4B += 2;
     if ((s32) (*arg1)->unk30->unk4B >= 0xFE) {
         (*arg1)->unk30->unk4B = 0xFF;
-        func_800058DC((void *) arg0, (void *) func_80256590);
+        gobjSetMidProc((void *) arg0, (void *) func_80256590);
     }
 }

@@ -9,33 +9,33 @@ const u8 D_803893C0[0x94] =
 
 
 
-extern void func_80005700(void *);
-extern s32 func_80149330(u8);
+extern void gobjDestroy(void *);
+extern s32 itemLoadModel(u8);
 extern u8 D_8038A90A;
 
 void func_80378340(s32 arg0, s32 arg1) {
-    if (func_80149330(D_8038A90A) != 0) {
-        func_80005700(arg0);
+    if (itemLoadModel(D_8038A90A) != 0) {
+        gobjDestroy(arg0);
     }
 }
 
 #define func_803784C0 func_803784C0__func_8037837C
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 
 extern void func_802169AC(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80145348(void *, s32, s32);
+extern void gobjSetLastDobjColors(void *, s32, s32);
 extern void func_803784C0(s32 arg0, s32 arg1);
 
 void func_8037837C(void *arg0, s32 arg1) {
     u8 sp47[4];
 
     func_802169AC(arg0, &sp47[3], 0x66, 0x50, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 0);
-    func_80145348(arg0, 2, 0);
+    gobjSetLastDobjColors(arg0, 2, 0);
     func_802169AC(arg0, &sp47[3], 0x76, 0x60, 0xA6, 0x80, 0x20, 0, 0, 0xFF, 0xCB, 1);
-    func_80145348(arg0, 2, 0);
+    gobjSetLastDobjColors(arg0, 2, 0);
     func_802169AC(arg0, &sp47[3], 0x66, 0xE0, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 2);
-    func_80145348(arg0, 2, 0);
-    func_800058DC(arg0, func_803784C0);
+    gobjSetLastDobjColors(arg0, 2, 0);
+    gobjSetMidProc(arg0, func_803784C0);
 }
 #undef func_803784C0
 
@@ -54,11 +54,11 @@ extern s32 func_800113D0(s32 *, u16 *);
 extern void func_80011198(s32, s32);
 extern void func_80011140();
 extern s32 func_80126A0C(s32, s32, s32);
-extern s32 func_80116E80(u16);
-extern s32 func_8014C068(u16);
-extern s32 func_8014C1F0(u16);
-extern s32 func_8014B3F0(s32);
-extern s32 func_80005670(s32, void *);
+extern s32 camera_create(u16);
+extern s32 itemObjIsBox(u16);
+extern s32 itemObjBoxGetStyle(u16);
+extern s32 itemObjGetKind(s32);
+extern s32 gobjCreateChild(s32, void *);
 extern void func_80376B80();
 extern void func_803787F0();
 extern u8 D_80388954[];
@@ -112,51 +112,51 @@ void func_803784CC(func_803784CC_Struct *arg0, s32 arg1) {
         D_8038A90A = 0;
         if (func_80126A0C((s32)arg0, 0xC1, 0) != 0) {
             func_800113D0(arg1, sp + 0x22);
-            func_80116E80(0x10);
+            camera_create(0x10);
             func_80011198(arg1, sp);
-            if (func_8014C068(*(u16 *)(G + 0x244)) != 0) {
-                v = func_8014C1F0(*(u16 *)(G + 0x244));
+            if (itemObjIsBox(*(u16 *)(G + 0x244)) != 0) {
+                v = itemObjBoxGetStyle(*(u16 *)(G + 0x244));
                 if (v != 0) {
                     if (v != 1) {
                         if (v == 2) {
                             *(u16 *)(G + 8) = *(u16 *)(G + 0x244);
                             CALL_80011140(arg1, sp, VEC(&D_80216B90), 0xA);
-                            func_800058DC((s32)arg0, func_80376B80);
+                            gobjSetMidProc((s32)arg0, func_80376B80);
                             return;
                         }
                         goto def;
                     }
                     CALL_80011140(arg1, sp, VEC(D_8038A904 = &D_80388994), 5);
-                    D_8038A90A = func_8014B3F0(*(u16 *)(G + 0x244)) & 0xFF;
-                    func_80005670((s32)arg0, D_80388954);
+                    D_8038A90A = itemObjGetKind(*(u16 *)(G + 0x244)) & 0xFF;
+                    gobjCreateChild((s32)arg0, D_80388954);
                     arg0->unk2C &= ~0x80;
-                    func_800058DC((s32)arg0, func_803787F0);
+                    gobjSetMidProc((s32)arg0, func_803787F0);
                     return;
                 }
 def:
                 CALL_80011140(arg1, sp, VEC(D_8038A904 = &D_8038897C), 5);
-                D_8038A90A = func_8014B3F0(*(u16 *)(G + 0x244)) & 0xFF;
-                func_80005670((s32)arg0, D_80388954);
+                D_8038A90A = itemObjGetKind(*(u16 *)(G + 0x244)) & 0xFF;
+                gobjCreateChild((s32)arg0, D_80388954);
                 arg0->unk2C &= ~0x80;
-                func_800058DC((s32)arg0, func_803787F0);
+                gobjSetMidProc((s32)arg0, func_803787F0);
                 return;
             }
             CALL_80011140(arg1, sp, VEC(D_8038A904 = &D_8038897C), 5);
             arg0->unk2C &= ~0x80;
-            func_800058DC((s32)arg0, func_803787F0);
+            gobjSetMidProc((s32)arg0, func_803787F0);
         }
     }
 }
 #undef func_803787F0
 
 
-extern s32 func_8014C0A8(u16);
+extern s32 itemObjBoxIsOpened(u16);
 extern u8 D_801BBE22[];
 extern void func_8037890C(s32 arg0, s32 arg1);
 
 void func_803787B0(s32 arg0, s32 arg1) {
-    if (func_8014C0A8(*(u16 *)&D_801BBE22[0x12]) == 0) {
-        func_800058DC(arg0, func_8037890C);
+    if (itemObjBoxIsOpened(*(u16 *)&D_801BBE22[0x12]) == 0) {
+        gobjSetMidProc(arg0, func_8037890C);
     }
 }
 
@@ -186,7 +186,7 @@ typedef struct func_803787F0_S0 {
     func_803787F0_S1 *unk5C;
 } func_803787F0_S0;
 
-extern s32 func_8014C138(u16);
+extern s32 itemObjBoxOpen(u16);
 
 void func_803787F0(func_803787F0_S0 *arg0, s32 arg1) {
     func_803787F0_S1 *s = arg0->unk5C;
@@ -201,11 +201,11 @@ void func_803787F0(func_803787F0_S0 *arg0, s32 arg1) {
     }
     if (*p == 0x0168003C || *p == 0x0168002D) {
         if (a != 0) {
-            if (func_8014C068(*(u16 *)((u8 *)&D_801BBBF0 + 0x244)) != 0) {
-                func_8014C138(*(u16 *)((u8 *)&D_801BBBF0 + 0x244));
-                func_800058DC((s32)arg0, func_803787B0);
+            if (itemObjIsBox(*(u16 *)((u8 *)&D_801BBBF0 + 0x244)) != 0) {
+                itemObjBoxOpen(*(u16 *)((u8 *)&D_801BBBF0 + 0x244));
+                gobjSetMidProc((s32)arg0, func_803787B0);
             } else {
-                func_800058DC((s32)arg0, func_8037890C);
+                gobjSetMidProc((s32)arg0, func_8037890C);
             }
         }
     }
@@ -251,11 +251,11 @@ const u8 D_803894C8[0x8] =
 #define D_803894FC D_803894FC__func_8037890C
 #define D_8038A90C D_8038A90C__func_8037890C
 #define func_80133980 func_80133980__func_8037890C
-#define func_8013D520 func_8013D520__func_8037890C
-#define func_8013D5F4 func_8013D5F4__func_8037890C
-#define func_80149580 func_80149580__func_8037890C
-#define func_8014B034 func_8014B034__func_8037890C
-#define func_8014B3B0 func_8014B3B0__func_8037890C
+#define itemAddCount itemAddCount__func_8037890C
+#define itemGetName itemGetName__func_8037890C
+#define itemHighlightCreate itemHighlightCreate__func_8037890C
+#define itemObjRemove itemObjRemove__func_8037890C
+#define itemObjSetKind itemObjSetKind__func_8037890C
 #define func_8014B4A0 func_8014B4A0__func_8037890C
 #define func_803787F0_S0 func_803787F0_S0__func_8037890C
 #define func_803787F0_S1 func_803787F0_S1__func_8037890C
@@ -298,12 +298,12 @@ extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern void func_80133980(s32);
 extern void D_8013A28C(s32, s32, s32, s32);
-extern s32 func_8013D520(u8, s32, s32);
-extern s32 func_8013D5F4(u8);
+extern s32 itemAddCount(u8, s32, s32);
+extern s32 itemGetName(u8);
 extern s32 D_801494A4(void *, u8, f32, f32, f32, s32);
-extern void func_80149580(s32, void *, u8);
-extern s32 func_8014B034(volatile u16, u16);
-extern s32 func_8014B3B0(u16, u8);
+extern void itemHighlightCreate(s32, void *, u8);
+extern s32 itemObjRemove(volatile u16, u16);
+extern s32 itemObjSetKind(u16, u8);
 extern s32 func_8014B4A0(u16, void *);
 extern func_8037890C_StructG *B_801BBCD8;
 extern u8 D_80388968[];
@@ -333,11 +333,11 @@ extern u8 func_80378CD8[];
 #undef D_803894C8
 #undef D_8038A90C
 #undef func_80133980
-#undef func_8013D520
-#undef func_8013D5F4
-#undef func_80149580
-#undef func_8014B034
-#undef func_8014B3B0
+#undef itemAddCount
+#undef itemGetName
+#undef itemHighlightCreate
+#undef itemObjRemove
+#undef itemObjSetKind
 #undef func_8014B4A0
 #undef func_803787F0_S0
 #undef func_803787F0_S1
@@ -358,11 +358,11 @@ extern u8 func_80378CD8[];
 #define D_803894C8 D_803894C8__func_8037890C_920f32c5
 #define D_8038A90C D_8038A90C__func_8037890C_920f32c5
 #define func_80133980 func_80133980__func_8037890C_920f32c5
-#define func_8013D520 func_8013D520__func_8037890C_920f32c5
-#define func_8013D5F4 func_8013D5F4__func_8037890C_920f32c5
-#define func_80149580 func_80149580__func_8037890C_920f32c5
-#define func_8014B034 func_8014B034__func_8037890C_920f32c5
-#define func_8014B3B0 func_8014B3B0__func_8037890C_920f32c5
+#define itemAddCount itemAddCount__func_8037890C_920f32c5
+#define itemGetName itemGetName__func_8037890C_920f32c5
+#define itemHighlightCreate itemHighlightCreate__func_8037890C_920f32c5
+#define itemObjRemove itemObjRemove__func_8037890C_920f32c5
+#define itemObjSetKind itemObjSetKind__func_8037890C_920f32c5
 #define func_8014B4A0 func_8014B4A0__func_8037890C_920f32c5
 #define func_803787F0_S0 func_803787F0_S0__func_8037890C_920f32c5
 #define func_803787F0_S1 func_803787F0_S1__func_8037890C_920f32c5
@@ -408,12 +408,12 @@ typedef struct func_8037890C_Vec {
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern void func_80133980(s32);
-extern s32 func_8013D520(u8, s32, s32);
-extern s32 func_8013D5F4(u8);
+extern s32 itemAddCount(u8, s32, s32);
+extern s32 itemGetName(u8);
 extern s32 D_801494A4(void *, u8, f32, f32, f32, s32);
-extern void func_80149580(s32, void *, u8);
-extern s32 func_8014B034(volatile u16, u16);
-extern s32 func_8014B3B0(u16, u8);
+extern void itemHighlightCreate(s32, void *, u8);
+extern s32 itemObjRemove(volatile u16, u16);
+extern s32 itemObjSetKind(u16, u8);
 extern s32 func_8014B4A0(u16, void *);
 extern func_8037890C_StructG *B_801BBCD8;
 extern u8 D_80388968[];
@@ -440,11 +440,11 @@ extern u8 func_80378CD8[];
 #undef D_803894C8
 #undef D_8038A90C
 #undef func_80133980
-#undef func_8013D520
-#undef func_8013D5F4
-#undef func_80149580
-#undef func_8014B034
-#undef func_8014B3B0
+#undef itemAddCount
+#undef itemGetName
+#undef itemHighlightCreate
+#undef itemObjRemove
+#undef itemObjSetKind
 #undef func_8014B4A0
 #undef func_803787F0_S0
 #undef func_803787F0_S1
@@ -466,12 +466,12 @@ extern u8 func_80378CD8[];
 #define D_8038A90C D_8038A90C__func_8037890C_cf134261
 #define func_80133980 func_80133980__func_8037890C_cf134261
 #define func_8013A28C func_8013A28C__func_8037890C_cf134261
-#define func_8013D520 func_8013D520__func_8037890C_cf134261
-#define func_8013D5F4 func_8013D5F4__func_8037890C_cf134261
-#define func_801494A4 func_801494A4__func_8037890C_cf134261
-#define func_80149580 func_80149580__func_8037890C_cf134261
-#define func_8014B034 func_8014B034__func_8037890C_cf134261
-#define func_8014B3B0 func_8014B3B0__func_8037890C_cf134261
+#define itemAddCount itemAddCount__func_8037890C_cf134261
+#define itemGetName itemGetName__func_8037890C_cf134261
+#define itemCreateModelById itemCreateModelById__func_8037890C_cf134261
+#define itemHighlightCreate itemHighlightCreate__func_8037890C_cf134261
+#define itemObjRemove itemObjRemove__func_8037890C_cf134261
+#define itemObjSetKind itemObjSetKind__func_8037890C_cf134261
 #define func_8014B4A0 func_8014B4A0__func_8037890C_cf134261
 #define func_803787F0_S0 func_803787F0_S0__func_8037890C_cf134261
 #define func_803787F0_S1 func_803787F0_S1__func_8037890C_cf134261
@@ -490,12 +490,14 @@ extern func_803794DC_StructG *D_801BBCD8;
 extern u8 D_80388968[];
 extern u8 D_803889B0;
 extern s32 D_8038A90C;
-extern s32 func_8013D5F4(u8);
+extern s32 itemGetName(u8);
 typedef struct func_803794DC_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x6];
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
@@ -504,8 +506,8 @@ typedef struct func_803794DC_StructA {
     u8 pad0[0x30];
     func_803794DC_StructB *unk30;
 } func_803794DC_StructA;
-extern func_803794DC_StructA *func_801494A4(s32, u8, f32, f32, f32, s32);
-extern void func_80149580(s32, void *, u8);
+extern func_803794DC_StructA *itemCreateModelById(s32, u8, f32, f32, f32, s32);
+extern void itemHighlightCreate(s32, void *, u8);
 extern s32 func_8014B4A0(u16, void *);
 typedef struct func_803787F0_S1 {
     u8 pad0[0x1C];
@@ -541,9 +543,9 @@ typedef struct func_8037890C_StructVec {
 extern void func_80133980(s32);
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_8013A28C(s32, func_8037890C_StructVec);
-extern s32 func_8013D520(u8, s32, s32);
-extern s32 func_8014B034(volatile u16, u16);
-extern s32 func_8014B3B0(u16, u8);
+extern s32 itemAddCount(u8, s32, s32);
+extern s32 itemObjRemove(volatile u16, u16);
+extern s32 itemObjSetKind(u16, u8);
 extern func_8037890C_StructVec D_80388988;
 extern func_8037890C_StructVec D_803889A0;
 extern const u8 D_80389454[];
@@ -573,17 +575,17 @@ void func_8037890C(s32 arg0, s32 arg1) {
     sp58 = 160.0f;
     sp54 = 120.0f;
     storage_id = *(u16 *)(D_801BBE22 + 0x12);
-    sp67 = (u8)func_8014B3F0(storage_id);
-    model = func_80005670(arg0, D_80388968);
+    sp67 = (u8)itemObjGetKind(storage_id);
+    model = gobjCreateChild(arg0, D_80388968);
     D_8038A90C = model;
     D_803889B0 = 0;
-    container_mode = func_8014C068(*(u16 *)(D_801BBE22 + 0x12));
+    container_mode = itemObjIsBox(*(u16 *)(D_801BBE22 + 0x12));
     if (container_mode != 0) {
         if ((sp67 & 0xFF) != 0) {
-            icon = (s32)func_801494A4(arg0, sp67, 225.0f, 80.0f, 0.0f, 1);
+            icon = (s32)itemCreateModelById(arg0, sp67, 225.0f, 80.0f, 0.0f, 1);
             D_8038A900 = icon;
             func_8014B4A0(*(u16 *)(D_801BBE22 + 0x12), sp34);
-            elevation_mode = func_8014C1F0(*(u16 *)(D_801BBE22 + 0x12));
+            elevation_mode = itemObjBoxGetStyle(*(u16 *)(D_801BBE22 + 0x12));
             if (!(elevation_mode & 0xFF)) {
                 D_80130E34(D_801BBCD8->unk2C, *(s32 *)&sp34[0], sp34[1] + 5.0f, *(s32 *)&sp34[2], &sp58, &sp54);
             } else {
@@ -601,27 +603,27 @@ void func_8037890C(s32 arg0, s32 arg1) {
             scale = ((func_8037890C_StructA *)D_8038A900)->unk30->unk20;
             ((func_8037890C_StructA *)D_8038A900)->unk30->unk1C = scale;
             ((func_8037890C_StructA *)D_8038A900)->unk30->unk18 = scale;
-            transfer_failed = func_8013D520(sp67, 1, 0);
+            transfer_failed = itemAddCount(sp67, 1, 0);
             if (transfer_failed != 0) {
                 D_8001B204(0xF, 0x7D0, 0xB0, D_80389454, 4, 0);
                 D_803889B0 = 1;
             } else {
-                item_name = func_8013D5F4(sp67);
+                item_name = itemGetName(sp67);
                 D_8001B204(0xF, 0x7D0, 0xB0, D_8038947C, 4, 0, item_name);
-                func_8014B3B0(*(u16 *)(D_801BBE22 + 0x12), 0);
+                itemObjSetKind(*(u16 *)(D_801BBE22 + 0x12), 0);
             }
-            func_80149580(arg0, (void *)D_8038A900, sp67);
+            itemHighlightCreate(arg0, (void *)D_8038A900, sp67);
         } else {
             D_8001B204(0xF, 0x7D0, 0xB0, D_80389484, 4, 0);
         }
     } else {
-        alternate_transfer_failed = func_8013D520(sp67, 1, 0);
+        alternate_transfer_failed = itemAddCount(sp67, 1, 0);
         if (alternate_transfer_failed != 0) {
             D_8001B204(0xF, 0x7D0, 0xB0, D_803894A0, 4, 0);
         } else {
-            alternate_item_name = func_8013D5F4(sp67);
+            alternate_item_name = itemGetName(sp67);
             D_8001B204(0xF, 0x7D0, 0xB0, D_803894C8, 4, 0, alternate_item_name);
-            func_8014B034(*(u16 *)(D_801BBE22 + 0x12), 0);
+            itemObjRemove(*(u16 *)(D_801BBE22 + 0x12), 0);
             if (sp67 == 0x26) {
                 func_80133980(0x272);
             }
@@ -632,7 +634,7 @@ void func_8037890C(s32 arg0, s32 arg1) {
     } else {
         func_8013A28C(arg1, D_803889A0);
     }
-    func_800058DC(arg0, func_80378CD8);
+    gobjSetMidProc(arg0, func_80378CD8);
 }
 #undef D_8001B204
 #undef D_80130E34
@@ -649,12 +651,12 @@ void func_8037890C(s32 arg0, s32 arg1) {
 #undef D_8038A90C
 #undef func_80133980
 #undef func_8013A28C
-#undef func_8013D520
-#undef func_8013D5F4
-#undef func_801494A4
-#undef func_80149580
-#undef func_8014B034
-#undef func_8014B3B0
+#undef itemAddCount
+#undef itemGetName
+#undef itemCreateModelById
+#undef itemHighlightCreate
+#undef itemObjRemove
+#undef itemObjSetKind
 #undef func_8014B4A0
 #undef func_803787F0_S0
 #undef func_803787F0_S1
@@ -677,11 +679,11 @@ void func_8037890C(s32 arg0, s32 arg1) {
 #define D_803894C8 D_803894C8__func_8037890C_920f32c5
 #define D_8038A90C D_8038A90C__func_8037890C_920f32c5
 #define func_80133980 func_80133980__func_8037890C_920f32c5
-#define func_8013D520 func_8013D520__func_8037890C_920f32c5
-#define func_8013D5F4 func_8013D5F4__func_8037890C_920f32c5
-#define func_80149580 func_80149580__func_8037890C_920f32c5
-#define func_8014B034 func_8014B034__func_8037890C_920f32c5
-#define func_8014B3B0 func_8014B3B0__func_8037890C_920f32c5
+#define itemAddCount itemAddCount__func_8037890C_920f32c5
+#define itemGetName itemGetName__func_8037890C_920f32c5
+#define itemHighlightCreate itemHighlightCreate__func_8037890C_920f32c5
+#define itemObjRemove itemObjRemove__func_8037890C_920f32c5
+#define itemObjSetKind itemObjSetKind__func_8037890C_920f32c5
 #define func_8014B4A0 func_8014B4A0__func_8037890C_920f32c5
 #define func_803787F0_S0 func_803787F0_S0__func_8037890C_920f32c5
 #define func_803787F0_S1 func_803787F0_S1__func_8037890C_920f32c5
@@ -704,11 +706,11 @@ void func_8037890C(s32 arg0, s32 arg1) {
 #undef D_803894C8
 #undef D_8038A90C
 #undef func_80133980
-#undef func_8013D520
-#undef func_8013D5F4
-#undef func_80149580
-#undef func_8014B034
-#undef func_8014B3B0
+#undef itemAddCount
+#undef itemGetName
+#undef itemHighlightCreate
+#undef itemObjRemove
+#undef itemObjSetKind
 #undef func_8014B4A0
 #undef func_803787F0_S0
 #undef func_803787F0_S1
@@ -732,11 +734,11 @@ void func_8037890C(s32 arg0, s32 arg1) {
 #define D_803894C8 D_803894C8__func_8037890C
 #define D_8038A90C D_8038A90C__func_8037890C
 #define func_80133980 func_80133980__func_8037890C
-#define func_8013D520 func_8013D520__func_8037890C
-#define func_8013D5F4 func_8013D5F4__func_8037890C
-#define func_80149580 func_80149580__func_8037890C
-#define func_8014B034 func_8014B034__func_8037890C
-#define func_8014B3B0 func_8014B3B0__func_8037890C
+#define itemAddCount itemAddCount__func_8037890C
+#define itemGetName itemGetName__func_8037890C
+#define itemHighlightCreate itemHighlightCreate__func_8037890C
+#define itemObjRemove itemObjRemove__func_8037890C
+#define itemObjSetKind itemObjSetKind__func_8037890C
 #define func_8014B4A0 func_8014B4A0__func_8037890C
 #define func_803787F0_S0 func_803787F0_S0__func_8037890C
 #define func_803787F0_S1 func_803787F0_S1__func_8037890C
@@ -757,11 +759,11 @@ void func_8037890C(s32 arg0, s32 arg1) {
 #undef D_803894FC
 #undef D_8038A90C
 #undef func_80133980
-#undef func_8013D520
-#undef func_8013D5F4
-#undef func_80149580
-#undef func_8014B034
-#undef func_8014B3B0
+#undef itemAddCount
+#undef itemGetName
+#undef itemHighlightCreate
+#undef itemObjRemove
+#undef itemObjSetKind
 #undef func_8014B4A0
 #undef func_803787F0_S0
 #undef func_803787F0_S1
@@ -772,11 +774,11 @@ void func_8037890C(s32 arg0, s32 arg1) {
 #define D_801BBCD0 D_801BBCD0__func_80378CD8
 #define D_801BBCD8 D_801BBCD8__func_80378CD8
 #define D_803889B0 D_803889B0__func_80378CD8
-#define func_80006088 func_80006088__func_80378CD8
-#define func_801170DC func_801170DC__func_80378CD8
-#define func_80149684 func_80149684__func_80378CD8
+#define dobjDestroy dobjDestroy__func_80378CD8
+#define camera_delete camera_delete__func_80378CD8
+#define itemHighlightDestroy itemHighlightDestroy__func_80378CD8
 #define func_8014B4A0 func_8014B4A0__func_80378CD8
-#define func_8014C194 func_8014C194__func_80378CD8
+#define itemObjBoxFinishOpen itemObjBoxFinishOpen__func_80378CD8
 #define func_803790F0 func_803790F0__func_80378CD8
 #define func_80379244_StructB func_80379244_StructB__func_80378CD8
 #define func_80379244_StructG func_80379244_StructG__func_80378CD8
@@ -807,7 +809,9 @@ typedef struct func_803794DC_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x6];
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
@@ -820,10 +824,10 @@ typedef struct func_803794DC_StructA {
 
 extern f32 D_80130E34(void *, f32, f32, f32, f32 *, f32 *);
 extern s32 D_8014C1F0(s32);
-extern s32 func_8014C194(unsigned int);
-extern void func_80006088(s32);
-extern void func_80149684();
-extern s32 func_801170DC(u16);
+extern s32 itemObjBoxFinishOpen(unsigned int);
+extern void dobjDestroy(s32);
+extern void itemHighlightDestroy();
+extern s32 camera_delete(u16);
 
 extern u8 D_803889B0;
 
@@ -835,11 +839,11 @@ extern u8 D_803889B0;
 #undef D_801BBCD8
 #undef D_803889B0
 #undef OBJ
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_8014B4A0
-#undef func_8014C194
+#undef itemObjBoxFinishOpen
 #undef func_803790F0
 #undef func_80379244_StructB
 #undef func_80379244_StructG
@@ -852,11 +856,11 @@ extern u8 D_803889B0;
 #define D_801BBCD8 D_801BBCD8__func_80378CD8_5f85621d
 #define D_803889B0 D_803889B0__func_80378CD8_5f85621d
 #define D_8038A910 D_8038A910__func_80378CD8_5f85621d
-#define func_80006088 func_80006088__func_80378CD8_5f85621d
-#define func_801170DC func_801170DC__func_80378CD8_5f85621d
-#define func_80149684 func_80149684__func_80378CD8_5f85621d
+#define dobjDestroy dobjDestroy__func_80378CD8_5f85621d
+#define camera_delete camera_delete__func_80378CD8_5f85621d
+#define itemHighlightDestroy itemHighlightDestroy__func_80378CD8_5f85621d
 #define func_8014B4A0 func_8014B4A0__func_80378CD8_5f85621d
-#define func_8014C194 func_8014C194__func_80378CD8_5f85621d
+#define itemObjBoxFinishOpen itemObjBoxFinishOpen__func_80378CD8_5f85621d
 #define func_803790F0 func_803790F0__func_80378CD8_5f85621d
 #define func_80379244_StructB func_80379244_StructB__func_80378CD8_5f85621d
 #define func_80379244_StructG func_80379244_StructG__func_80378CD8_5f85621d
@@ -890,7 +894,9 @@ typedef struct func_803794DC_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x6];
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
@@ -916,14 +922,14 @@ typedef struct func_80379690_StructA {
     func_80379690_StructB *unk30;
 } func_80379690_StructA;
 #define OBJ ((func_80379690_StructA *)D_8038A910)
-extern void func_80006088(s32);
-extern s32 func_801170DC(u16);
-extern void func_80149684();
+extern void dobjDestroy(s32);
+extern s32 camera_delete(u16);
+extern void itemHighlightDestroy();
 extern s32 func_8014B4A0(u16, void *);
 void func_803790F0(s32 arg0, s32 arg1);
 
 extern s32 D_8014C1F0(s32);
-extern s32 func_8014C194(unsigned int);
+extern s32 itemObjBoxFinishOpen(unsigned int);
 
 #undef OBJ
 #define OBJ ((func_803794DC_StructA *)D_8038A900)
@@ -940,7 +946,7 @@ void func_80378CD8(s32 arg0, s32 arg1) {
     sp44 = 160.0f;
     sp40 = 120.0f;
     if (D_8038A900 != 0) {
-        *(s16 *)((u8 *)OBJ->unk30 + 0x12) += 0x80;
+        OBJ->unk30->unk12 += 0x80;
         if (D_803889AC < 0x14) {
 #define k 0.85
             dx = (225.0f - OBJ->unk30->unk4) / 10.0f;
@@ -953,12 +959,12 @@ void func_80378CD8(s32 arg0, s32 arg1) {
         } else if (D_803889AC >= 0x33) {
             if (D_803889B0 != 0) {
                 func_8014B4A0(*(u16 *)(D_801BBE22 + 0x12), sp48);
-                if (!(func_8014C1F0(*(u16 *)(D_801BBE22 + 0x12)) & 0xFF)) {
+                if (!(itemObjBoxGetStyle(*(u16 *)(D_801BBE22 + 0x12)) & 0xFF)) {
                     D_80130E34(D_801BBCD8->unk2C, *(s32 *)&sp48[0], sp48[1] + 5.0f, *(s32 *)&sp48[2], &sp44, &sp40);
                 } else {
                     D_80130E34(D_801BBCD8->unk2C, *(s32 *)&sp48[0], sp48[1] + 15.0f, *(s32 *)&sp48[2], &sp44, &sp40);
                 }
-            } else if (!(func_8014C1F0(*(u16 *)(D_801BBE22 + 0x12)) & 0xFF)) {
+            } else if (!(itemObjBoxGetStyle(*(u16 *)(D_801BBE22 + 0x12)) & 0xFF)) {
                 D_80130E34(D_801BBCD8->unk2C, *(s32 *)&D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 8.0f, *(s32 *)&D_801BBCD0->unk2C->unkC, &sp44, &sp40);
             } else {
                 D_80130E34(D_801BBCD8->unk2C, *(s32 *)&D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 15.0f, *(s32 *)&D_801BBCD0->unk2C->unkC, &sp44, &sp40);
@@ -980,17 +986,17 @@ void func_80378CD8(s32 arg0, s32 arg1) {
             OBJ->unk30->unk20 = OBJ->unk30->unk20 * k;
         }
     } else {
-        func_800058DC(arg0, func_803790F0);
+        gobjSetMidProc(arg0, func_803790F0);
     }
     if (D_803889AC++ >= 0x47) {
         sp28 = func_803790F0;
-        func_80006088(D_8038A900);
-        func_80149684();
-        func_801170DC(0x10);
+        dobjDestroy(D_8038A900);
+        itemHighlightDestroy();
+        camera_delete(0x10);
         if (D_803889B0 != 0) {
-            func_8014C194(*(u16 *)(D_801BBE22 + 0x12));
+            itemObjBoxFinishOpen(*(u16 *)(D_801BBE22 + 0x12));
         }
-        func_800058DC(arg0, sp28);
+        gobjSetMidProc(arg0, sp28);
     }
 }
 #undef D_80130E34
@@ -999,11 +1005,11 @@ void func_80378CD8(s32 arg0, s32 arg1) {
 #undef D_801BBCD8
 #undef D_803889B0
 #undef D_8038A910
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_8014B4A0
-#undef func_8014C194
+#undef itemObjBoxFinishOpen
 #undef func_803790F0
 #undef func_80379244_StructB
 #undef func_80379244_StructG
@@ -1018,11 +1024,11 @@ void func_80378CD8(s32 arg0, s32 arg1) {
 #define D_801BBCD8 D_801BBCD8__func_80378CD8
 #define D_803889B0 D_803889B0__func_80378CD8
 #define OBJ ((func_803794DC_StructA *)D_8038A900)
-#define func_80006088 func_80006088__func_80378CD8
-#define func_801170DC func_801170DC__func_80378CD8
-#define func_80149684 func_80149684__func_80378CD8
+#define dobjDestroy dobjDestroy__func_80378CD8
+#define camera_delete camera_delete__func_80378CD8
+#define itemHighlightDestroy itemHighlightDestroy__func_80378CD8
 #define func_8014B4A0 func_8014B4A0__func_80378CD8
-#define func_8014C194 func_8014C194__func_80378CD8
+#define itemObjBoxFinishOpen itemObjBoxFinishOpen__func_80378CD8
 #define func_803790F0 func_803790F0__func_80378CD8
 #define func_80379244_StructB func_80379244_StructB__func_80378CD8
 #define func_80379244_StructG func_80379244_StructG__func_80378CD8
@@ -1035,11 +1041,11 @@ void func_80378CD8(s32 arg0, s32 arg1) {
 #undef D_801BBCD0
 #undef D_801BBCD8
 #undef D_803889B0
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_8014B4A0
-#undef func_8014C194
+#undef itemObjBoxFinishOpen
 #undef func_803790F0
 #undef func_80379244_StructB
 #undef func_80379244_StructG
@@ -1064,9 +1070,9 @@ void func_803790F0(s32 arg0, s32 arg1) {
     temp_a1 = *(s32 *)(arg0 + 0x5C);
     if (func_80010550(arg1, temp_a1) != 0) {
         func_8001B204(0xF, 0, 0, "");
-        func_80005700(D_8038A90C);
+        gobjDestroy(D_8038A90C);
         func_80011140(arg1, temp_a1, D_80216B90, 5);
-        func_800058DC(arg0, func_80379190);
+        gobjSetMidProc(arg0, func_80379190);
     }
 }
 
@@ -1107,7 +1113,7 @@ void func_80379190(func_80379190_Arg *arg0, s32 arg1) {
         func_8001F6FC();
         func_8001F74C(D_801BBCCC);
         func_80126E88(0xC1);
-        func_800058DC((s32) arg0, func_801E5010);
+        gobjSetMidProc((s32) arg0, func_801E5010);
     }
 }
 #undef D_801BBBF0
@@ -1131,7 +1137,7 @@ typedef struct func_80379244_StructA {
 } func_80379244_StructA;
 
 extern func_80379244_StructG *D_801BBCD0;
-extern u16 func_8014BC78(f32, f32, f32, f32);
+extern u16 itemObjFindNear(f32, f32, f32, f32);
 extern s32 func_8014B4A0(u16, void *);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_801ED72C(void *, s32, void *, u16);
@@ -1197,7 +1203,7 @@ void func_80379244(func_80379244_StructA *arg0, s32 arg1) {
 
     sp40 = arg0->unk5C;
     p = D_801BBCD0->unk2C;
-    v = func_8014BC78(p->unk4, p->unk8, p->unkC, 5.0f);
+    v = itemObjFindNear(p->unk4, p->unk8, p->unkC, 5.0f);
     h = v;
     if (v != 0) {
         *(u16 *)(D_801BBE22 + 0x12) = h;
@@ -1214,19 +1220,19 @@ void func_80379244(func_80379244_StructA *arg0, s32 arg1) {
             d = ABS(WRAP(a));
             if (d < 0x401) {
                 p->unk12 = t1;
-                func_800058DC((s32)arg0, func_803784CC);
+                gobjSetMidProc((s32)arg0, func_803784CC);
                 return;
             }
             func_801ED72C(arg0, arg1, sp40, 0);
-            func_800058DC((s32)arg0, func_801E5010);
+            gobjSetMidProc((s32)arg0, func_801E5010);
             return;
         }
         func_801ED72C(arg0, arg1, sp40, 0);
-        func_800058DC((s32)arg0, func_801E5010);
+        gobjSetMidProc((s32)arg0, func_801E5010);
         return;
     }
     func_801ED72C(arg0, arg1, sp40, 0);
-    func_800058DC((s32)arg0, func_801E5010);
+    gobjSetMidProc((s32)arg0, func_801E5010);
 }
 #undef ABS
 #undef WRAP
@@ -1286,7 +1292,9 @@ typedef struct func_803794DC_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x6];
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
@@ -1300,10 +1308,10 @@ typedef struct func_803794DC_StructG {
     s32 unk2C;
 } func_803794DC_StructG;
 
-extern func_803794DC_StructA *func_801494A4(s32, u8, f32, f32, f32, s32);
-extern void func_80149580(s32, void *, u8);
-extern s32 func_8013D5F4(u8);
-extern void func_80130E34(s32, s32, s32, s32, f32 *, f32 *);
+extern func_803794DC_StructA *itemCreateModelById(s32, u8, f32, f32, f32, s32);
+extern void itemHighlightCreate(s32, void *, u8);
+extern s32 itemGetName(u8);
+extern void camProjectScreen(s32, s32, s32, s32, f32 *, f32 *);
 extern func_803794DC_StructG *D_801BBCD8;
 extern u8 D_80388968[];
 extern s16 D_803889B4;
@@ -1319,11 +1327,11 @@ void func_803794DC(s32 arg0, s32 arg1) {
     u8 sp3F;
 
     if (func_80126A0C(arg0, 0xC1, 0) != 0) {
-        func_80116E80(0x10);
+        camera_create(0x10);
         D_803889B4 = 0;
         sp3F = *(u16 *)&D_8038A918 & 0xFF;
-        D_8038A910 = func_801494A4(arg0, sp3F, 225.0f, 80.0f, 0.0f, 1);
-        func_80130E34(D_801BBCD8->unk2C, *(s32 *)&D_8038A918.unk4, *(s32 *)&D_8038A918.unk8, *(s32 *)&D_8038A918.unkC, &sp44, &sp40);
+        D_8038A910 = itemCreateModelById(arg0, sp3F, 225.0f, 80.0f, 0.0f, 1);
+        camProjectScreen(D_801BBCD8->unk2C, *(s32 *)&D_8038A918.unk4, *(s32 *)&D_8038A918.unk8, *(s32 *)&D_8038A918.unkC, &sp44, &sp40);
         if (sp44 < 0.0f) {
             sp44 = 0.0f;
         }
@@ -1334,13 +1342,13 @@ void func_803794DC(s32 arg0, s32 arg1) {
         D_8038A910->unk30->unk8 = sp40;
         D_8038A910->unk30->unk20 = (0.013129999861121178f);
         D_8038A910->unk30->unk18 = D_8038A910->unk30->unk1C = D_8038A910->unk30->unk20;
-        func_80149580(arg0, D_8038A910, sp3F);
-        D_8038A90C = func_80005670(arg0, D_80388968);
+        itemHighlightCreate(arg0, D_8038A910, sp3F);
+        D_8038A90C = gobjCreateChild(arg0, D_80388968);
         {
             extern void func_8001B204();
-            func_8001B204(0xF, 0x7D0, 0xB0, D_803894F0, 4, 0, func_8013D5F4(sp3F));
+            func_8001B204(0xF, 0x7D0, 0xB0, D_803894F0, 4, 0, itemGetName(sp3F));
         }
-        func_800058DC(arg0, func_80379690);
+        gobjSetMidProc(arg0, func_80379690);
     }
 }
 #undef func_80379690
@@ -1352,9 +1360,9 @@ void func_803794DC(s32 arg0, s32 arg1) {
 #define D_80388994 D_80388994__func_80379690
 #define D_803894F8 D_803894F8__func_80379690
 #define D_8038A910 D_8038A910__func_80379690
-#define func_80006088 func_80006088__func_80379690
-#define func_801170DC func_801170DC__func_80379690
-#define func_80149684 func_80149684__func_80379690
+#define dobjDestroy dobjDestroy__func_80379690
+#define camera_delete camera_delete__func_80379690
+#define itemHighlightDestroy itemHighlightDestroy__func_80379690
 #define func_803790F0_Struct2 func_803790F0_Struct2__func_80379690
 #define func_80379190_Globals func_80379190_Globals__func_80379690
 #define func_803794DC_StructA func_803794DC_StructA__func_80379690
@@ -1375,7 +1383,9 @@ typedef struct func_803794DC_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x6];
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
@@ -1386,9 +1396,9 @@ typedef struct func_803794DC_StructA {
 } func_803794DC_StructA;
 extern func_803794DC_StructA *D_8038A910;
 #define OBJ ((func_803794DC_StructA *)D_8038A900)
-extern void func_80006088(s32);
-extern s32 func_801170DC(u16);
-extern void func_80149684();
+extern void dobjDestroy(s32);
+extern s32 camera_delete(u16);
+extern void itemHighlightDestroy();
 
 
 typedef struct func_80379690_StructB {
@@ -1443,9 +1453,9 @@ extern u8 D_80379690[];
 #undef D_8038A910
 #undef GB
 #undef OBJ
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_803790F0_Struct2
 #undef func_80379190_Globals
 #undef func_803794DC_StructA
@@ -1456,9 +1466,9 @@ extern u8 D_80379690[];
 #define D_80388994 D_80388994__func_80379690_2fa4672d
 #define D_803894F8 D_803894F8__func_80379690_2fa4672d
 #define D_8038A910 D_8038A910__func_80379690_2fa4672d
-#define func_80006088 func_80006088__func_80379690_2fa4672d
-#define func_801170DC func_801170DC__func_80379690_2fa4672d
-#define func_80149684 func_80149684__func_80379690_2fa4672d
+#define dobjDestroy dobjDestroy__func_80379690_2fa4672d
+#define camera_delete camera_delete__func_80379690_2fa4672d
+#define itemHighlightDestroy itemHighlightDestroy__func_80379690_2fa4672d
 #define func_803790F0_Struct2 func_803790F0_Struct2__func_80379690_2fa4672d
 #define func_80379190_Globals func_80379190_Globals__func_80379690_2fa4672d
 #define func_803794DC_StructA func_803794DC_StructA__func_80379690_2fa4672d
@@ -1484,7 +1494,9 @@ typedef struct func_803794DC_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x6];
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
@@ -1495,9 +1507,9 @@ typedef struct func_803794DC_StructA {
 } func_803794DC_StructA;
 extern func_803794DC_StructA *D_8038A910;
 #define OBJ ((func_803794DC_StructA *)D_8038A900)
-extern void func_80006088(s32);
-extern s32 func_801170DC(u16);
-extern void func_80149684();
+extern void dobjDestroy(s32);
+extern s32 camera_delete(u16);
+extern void itemHighlightDestroy();
 
 
 typedef struct func_80379690_StructB {
@@ -1551,9 +1563,9 @@ extern u8 D_80379690[];
 #undef D_8038A910
 #undef GB
 #undef OBJ
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_80379190_Globals
 #undef func_803794DC_StructA
 #undef func_803794DC_StructB
@@ -1567,9 +1579,9 @@ extern u8 D_80379690[];
 #define D_80379690 D_80379690__func_80379690_7ab87276
 #define D_803894F8 D_803894F8__func_80379690_7ab87276
 #define D_8038A910 D_8038A910__func_80379690_7ab87276
-#define func_80006088 func_80006088__func_80379690_7ab87276
-#define func_801170DC func_801170DC__func_80379690_7ab87276
-#define func_80149684 func_80149684__func_80379690_7ab87276
+#define dobjDestroy dobjDestroy__func_80379690_7ab87276
+#define camera_delete camera_delete__func_80379690_7ab87276
+#define itemHighlightDestroy itemHighlightDestroy__func_80379690_7ab87276
 #define func_80379190_Globals func_80379190_Globals__func_80379690_7ab87276
 #define func_803794DC_StructA func_803794DC_StructA__func_80379690_7ab87276
 #define func_803794DC_StructB func_803794DC_StructB__func_80379690_7ab87276
@@ -1588,7 +1600,9 @@ typedef struct func_803794DC_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x6];
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
@@ -1599,9 +1613,9 @@ typedef struct func_803794DC_StructA {
 } func_803794DC_StructA;
 extern func_803794DC_StructA *D_8038A910;
 #define OBJ ((func_803794DC_StructA *)D_8038A900)
-extern void func_80006088(s32);
-extern s32 func_801170DC(u16);
-extern void func_80149684();
+extern void dobjDestroy(s32);
+extern s32 camera_delete(u16);
+extern void itemHighlightDestroy();
 
 
 typedef struct func_80379690_StructB {
@@ -1654,9 +1668,9 @@ extern u8 D_80379690[];
 #undef D_8038A910
 #undef GB
 #undef OBJ
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_80379190_Globals
 #undef func_803794DC_StructA
 #undef func_803794DC_StructB
@@ -1669,9 +1683,9 @@ extern u8 D_80379690[];
 #define D_801BBBF0 D_801BBBF0__func_80379690_626b9c11
 #define D_80379690 D_80379690__func_80379690_626b9c11
 #define D_8038A910 D_8038A910__func_80379690_626b9c11
-#define func_80006088 func_80006088__func_80379690_626b9c11
-#define func_801170DC func_801170DC__func_80379690_626b9c11
-#define func_80149684 func_80149684__func_80379690_626b9c11
+#define dobjDestroy dobjDestroy__func_80379690_626b9c11
+#define camera_delete camera_delete__func_80379690_626b9c11
+#define itemHighlightDestroy itemHighlightDestroy__func_80379690_626b9c11
 #define func_80379190_Globals func_80379190_Globals__func_80379690_626b9c11
 #define func_803794DC_StructA func_803794DC_StructA__func_80379690_626b9c11
 #define func_803794DC_StructB func_803794DC_StructB__func_80379690_626b9c11
@@ -1690,7 +1704,9 @@ typedef struct func_803794DC_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x6];
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
@@ -1701,9 +1717,9 @@ typedef struct func_803794DC_StructA {
 } func_803794DC_StructA;
 extern func_803794DC_StructA *D_8038A910;
 #define OBJ ((func_803794DC_StructA *)D_8038A900)
-extern void func_80006088(s32);
-extern s32 func_801170DC(u16);
-extern void func_80149684();
+extern void dobjDestroy(s32);
+extern s32 camera_delete(u16);
+extern void itemHighlightDestroy();
 
 
 typedef struct func_80379690_StructB {
@@ -1782,16 +1798,16 @@ void func_80379690(s32 arg0, s32 arg1) {
             OBJ->unk30->unk20 = OBJ->unk30->unk20 * 0.85;
         }
     } else {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
     if (D_803889B4++ >= 0x47) {
         func_8001B204(0xF, 0, 0, "");
-        func_80005700(D_8038A90C);
-        func_80006088((s32)D_8038A910);
-        func_80149684();
-        func_801170DC(0x10);
+        gobjDestroy(D_8038A90C);
+        dobjDestroy((s32)D_8038A910);
+        itemHighlightDestroy();
+        camera_delete(0x10);
         func_80126E88(0xC1);
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 #undef OBJ
@@ -1802,9 +1818,9 @@ void func_80379690(s32 arg0, s32 arg1) {
 #undef D_801BBBF0
 #undef D_80379690
 #undef D_8038A910
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_80379190_Globals
 #undef func_803794DC_StructA
 #undef func_803794DC_StructB
@@ -1821,9 +1837,9 @@ void func_80379690(s32 arg0, s32 arg1) {
 #define D_8038A910 D_8038A910__func_80379690_7ab87276
 #define GB ((u8 *)&D_801BBBF0)
 #define OBJ ((func_80379690_StructA *)D_8038A910)
-#define func_80006088 func_80006088__func_80379690_7ab87276
-#define func_801170DC func_801170DC__func_80379690_7ab87276
-#define func_80149684 func_80149684__func_80379690_7ab87276
+#define dobjDestroy dobjDestroy__func_80379690_7ab87276
+#define camera_delete camera_delete__func_80379690_7ab87276
+#define itemHighlightDestroy itemHighlightDestroy__func_80379690_7ab87276
 #define func_80379190_Globals func_80379190_Globals__func_80379690_7ab87276
 #define func_803794DC_StructA func_803794DC_StructA__func_80379690_7ab87276
 #define func_803794DC_StructB func_803794DC_StructB__func_80379690_7ab87276
@@ -1841,9 +1857,9 @@ void func_80379690(s32 arg0, s32 arg1) {
 #undef D_80379690
 #undef D_803894F8
 #undef D_8038A910
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_80379190_Globals
 #undef func_803794DC_StructA
 #undef func_803794DC_StructB
@@ -1861,9 +1877,9 @@ void func_80379690(s32 arg0, s32 arg1) {
 #define D_8038A910 D_8038A910__func_80379690_2fa4672d
 #define GB ((u8 *)&D_801BBBF0)
 #define OBJ ((func_80379690_StructA *)D_8038A910)
-#define func_80006088 func_80006088__func_80379690_2fa4672d
-#define func_801170DC func_801170DC__func_80379690_2fa4672d
-#define func_80149684 func_80149684__func_80379690_2fa4672d
+#define dobjDestroy dobjDestroy__func_80379690_2fa4672d
+#define camera_delete camera_delete__func_80379690_2fa4672d
+#define itemHighlightDestroy itemHighlightDestroy__func_80379690_2fa4672d
 #define func_80379190_Globals func_80379190_Globals__func_80379690_2fa4672d
 #define func_803794DC_StructA func_803794DC_StructA__func_80379690_2fa4672d
 #define func_803794DC_StructB func_803794DC_StructB__func_80379690_2fa4672d
@@ -1882,9 +1898,9 @@ void func_80379690(s32 arg0, s32 arg1) {
 #undef D_80388994
 #undef D_803894F8
 #undef D_8038A910
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_803790F0_Struct2
 #undef func_80379190_Globals
 #undef func_803794DC_StructA
@@ -1904,9 +1920,9 @@ void func_80379690(s32 arg0, s32 arg1) {
 #define D_8038A910 D_8038A910__func_80379690
 #define GB ((u8 *)&D_801BBBF0)
 #define OBJ ((func_80379690_StructA *)D_8038A910)
-#define func_80006088 func_80006088__func_80379690
-#define func_801170DC func_801170DC__func_80379690
-#define func_80149684 func_80149684__func_80379690
+#define dobjDestroy dobjDestroy__func_80379690
+#define camera_delete camera_delete__func_80379690
+#define itemHighlightDestroy itemHighlightDestroy__func_80379690
 #define func_803790F0_Struct2 func_803790F0_Struct2__func_80379690
 #define func_80379190_Globals func_80379190_Globals__func_80379690
 #define func_803794DC_StructA func_803794DC_StructA__func_80379690
@@ -1921,9 +1937,9 @@ void func_80379690(s32 arg0, s32 arg1) {
 #undef D_80388994
 #undef D_803894F8
 #undef D_8038A910
-#undef func_80006088
-#undef func_801170DC
-#undef func_80149684
+#undef dobjDestroy
+#undef camera_delete
+#undef itemHighlightDestroy
 #undef func_803790F0_Struct2
 #undef func_80379190_Globals
 #undef func_803794DC_StructA

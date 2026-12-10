@@ -54,9 +54,9 @@ void func_80359F54(void *arg0, s32 arg1) {
     state->f30.b.bit0 = 0;
     state->f30.b.bit15 = 0;
     sp2C = other;
-    func_80006214(other);
+    gobjCollectDobjs(other);
     func_801CBE90(sp2C, D_8008DA88);
     func_800113D0(D_8008DA88, inner + 0x22);
-    func_80006214(arg0);
-    func_800058DC(arg0, state->ptr324);
+    gobjCollectDobjs(arg0);
+    gobjSetMidProc(arg0, state->ptr324);
 }

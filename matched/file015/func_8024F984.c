@@ -15,6 +15,6 @@ void func_8024F984(func_8024F984_Struct *arg0, s32 arg1) {
 
     temp_a1 = arg0->unk5C;
     if (func_80011140(arg1, temp_a1, D_80254AD0, 10) != 0) {
-        func_800058DC(arg0, func_8024F9F0);
+        gobjSetMidProc(arg0, func_8024F9F0);
     }
 }

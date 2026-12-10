@@ -64,7 +64,7 @@ void cpuItemManAttackThink(cpuItemManAttackThink_Obj *arg0, s32 arg1) {
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkAC = (void *)D_8038D9DC;
         arg0->unkB0 = (void *)D_8038D9DC;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (a1->unk0 / 5 >= a1->unk2 && !(arg0->unk9A & 0x20) && arg0->unkA0 != 0) {

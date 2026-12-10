@@ -81,7 +81,7 @@ extern f32 func_8001EB64(s16);
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
 extern s32 func_8022559C();
-extern s16 func_80228C20();
+extern s16 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_802290C8(void *, void *, u8, f32);
 extern s32 func_80229260();
@@ -133,7 +133,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
     if ((a1->f30_9 != 0) && (a1->f30_3 != 1)) {
         if ((GG.unk1031 >= 7) && (GG.unk1031 != 0xF)) {
             arg0->unk98 = 0;
-            arg0->unk92 = arg0->unk95 = *((u8 *)arg0 + 0x99);
+            arg0->unk92 = arg0->unk95 = arg0->unk98;
         }
         if (!(H30(a1) & 7) && (GG.unk1031 == 5) && (func_80229260(arg0, a1, sp38, 10) == 0)) {
             if (((fv = GG.unkB90) < 15.0) || (arg0->unk95 == 1)) {
@@ -220,7 +220,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                     arg0->unk91 = 0;
                     return;
                 }
-                sp20 = func_80228C20(arg0);
+                sp20 = battleAngleToOpponent(arg0);
                 ang = (arg0->unk9C & 0xFF) << 6;
                 a1s = (s16)(D_8001EAD0(ang) * 1024.0f + sp20 + sp3C) & 0x1FFF;
                 if (GG.unkB90 > 60.0f) {

@@ -13,6 +13,6 @@ void func_802412FC(struct func_80240D94_Self *arg0, struct obj019Main_StructP *a
   if (t == 0)
   {
     func_80020744(0x1C6);
-    func_800058DC(arg0, func_80241428);
+    gobjSetMidProc(arg0, func_80241428);
   }
 }

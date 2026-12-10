@@ -23,4 +23,7 @@ typedef struct Vec3s {
 #include "contpak.h"
 #include "gobj.h"
 #include "sched.h"
+#include "battle.h"
+#include "field.h"
+#include "gga/snd.h"
 #endif

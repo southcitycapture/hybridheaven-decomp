@@ -8,7 +8,7 @@ typedef struct cpuCloneMaleAttackThink_G {
 extern cpuCloneMaleAttackThink_G D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 typedef struct cpuCloneMaleChooseAttack_StructA {
     u8 pad0[0x92];
     u8 v92;
@@ -79,7 +79,7 @@ void cpuCloneMaleAttackThink(struct cpuCloneMaleAttackThink_Struct *arg0, s32 ar
     if (g->unk1031 == 7) {
         arg0->unkAC = D_8038DA54;
         arg0->unkB0 = D_8038DA54;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if ((a1->v2 < (a1->v0 / 5)) && !(arg0->unk9A & 0x20) && (arg0->unkA0 != 0)) {

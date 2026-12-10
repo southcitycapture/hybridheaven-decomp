@@ -31,10 +31,10 @@ void func_801CC484(struct func_801CC484_Struct1 *arg0, s32 arg1) {
     temp_v0->unk8 = temp_v0->unk8 + D_801CFE04;
     D_801CFE04 = (f32) ((f64) D_801CFE04 - (0.2));
     if (*(u8 *)&D_801CFE02 >= 3) {
-        func_800058DC((s32) arg0, func_80127014);
+        gobjSetMidProc((s32) arg0, func_80127014);
     }
     if ((f64) D_801CFE04 <= 0.0) {
         func_8013A28C(arg1, D_801CE6C4);
-        func_800058DC((s32) arg0, func_801CC574);
+        gobjSetMidProc((s32) arg0, func_801CC574);
     }
 }

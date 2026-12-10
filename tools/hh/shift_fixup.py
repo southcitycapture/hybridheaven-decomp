@@ -10,8 +10,8 @@ moves. shift_build.py lists them in build/shift/fixups.json, each as
 
 place and value are expressions over the linked ELF's symbols (`sym`, `sym + 0xN`, `sym - sym`, `0xN`), so they follow
 the objects they are anchored to. kind: word (32 bits), hi/lo (the immediate of a lui / ori pair, unsigned halves),
-ahi/alo (lui / addiu pair, %hi with carry), simm/uimm (a whole value in one addiu / ori immediate; fails if it does
-not fit). This script rewrites the ELF's loadable bytes in place. --check changes
+ahi/alo (lui / addiu pair, %hi with carry), li (a whole value in one `li rt, v`: addiu, ori or lui, as an assembler encodes it; fails if none
+can), j26 (a jal's target). This script rewrites the ELF's loadable bytes in place. --check changes
 nothing and fails if any fixup would change a byte: the unshifted shiftable link must already hold every value
 (`make SHIFT=1` runs it that way before applying, so a wrong fixup can never alter the matching-equal image).
 """
@@ -50,10 +50,15 @@ def encode(kind, old, v):
     if kind == "lo": return (old & 0xFFFF0000) | (v & 0xFFFF)
     if kind == "ahi": return (old & 0xFFFF0000) | (((v + 0x8000) >> 16) & 0xFFFF)
     if kind == "alo": return (old & 0xFFFF0000) | (v & 0xFFFF)
-    if kind in ("simm", "uimm"):                       # a whole value in one addiu / ori immediate: it must fit
-        if not 0 <= v <= (0x7FFF if kind == "simm" else 0xFFFF):
-            raise ValueError("0x%X does not fit the immediate of a single %s" % (v, "addiu" if kind == "simm" else "ori"))
-        return (old & 0xFFFF0000) | v
+    if kind == "li":
+        # `li rt, v` in one instruction, as an assembler encodes it: addiu rt, zero (v <= 0x7FFF; kept when the
+        # instruction was one), ori rt, zero (v <= 0xFFFF), lui rt (a multiple of 0x10000); else it fails
+        rt = (old >> 16) & 0x1F
+        if v <= 0x7FFF and old >> 26 == 0x09: return 0x24000000 | rt << 16 | v
+        if v <= 0xFFFF: return 0x34000000 | rt << 16 | v
+        if v & 0xFFFF == 0 and v <= 0xFFFF0000: return 0x3C000000 | rt << 16 | v >> 16
+        raise ValueError("0x%X: no single instruction loads it" % v)
+    if kind == "j26": return (old & 0xFC000000) | ((v >> 2) & 0x3FFFFFF)      # a jal's target (same 256 MB region)
     raise ValueError(kind)
 
 

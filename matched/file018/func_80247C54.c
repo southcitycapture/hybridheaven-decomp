@@ -65,7 +65,7 @@ void func_80247C54(void *arg0, s32 arg1) {
                         e->unkC = D_8025C714;
                         e->unk10 = D_8025C718;
                         e->unk0 = 1;
-                        func_800058DC(arg0, func_80247EB0);
+                        gobjSetMidProc(arg0, func_80247EB0);
                         return;
                     }
                 }

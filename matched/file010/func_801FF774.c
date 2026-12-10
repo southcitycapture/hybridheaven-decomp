@@ -10,6 +10,6 @@ extern s32 func_80126E88();
 
 void func_801FF774(struct func_801FF774_Struct *arg0, s32 arg1) {
     if (arg0->unkA2++ >= 4 && func_80126E88(D_8021774C[arg0->unk9F], arg0) != 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

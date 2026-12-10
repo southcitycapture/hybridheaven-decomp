@@ -1,9 +1,9 @@
 #include "common.h"
 typedef struct func_8024E43C_StructV { s32 w[4]; } func_8024E43C_StructV;
 extern func_8024E43C_StructV D_80164F40;
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_80010550(void **, s32, void **);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8012C89C(void *, s32, s32, s32);
@@ -69,8 +69,8 @@ void func_80251688(func_80251688_StructP *arg0, func_80251688_StructO **arg1) {
 
     v = D_80164F40;
     v.w[1] = 0x80000600;
-    func_80005E44(arg0, &v);
-    func_80006214(arg0);
+    dobjCreate(arg0, &v);
+    gobjCollectDobjs(arg0);
     arg0->f90 = 0.6f;
     arg0->f94 = 0.01f;
     arg0->f98 = 0.6f;
@@ -91,5 +91,5 @@ void func_80251688(func_80251688_StructP *arg0, func_80251688_StructO **arg1) {
     (*arg1)->p->b4C = 0x20;
     (*arg1)->p->b4D = 0x80;
     (*arg1)->p->b4E = 0xFF;
-    func_800058DC(arg0, func_80251884);
+    gobjSetMidProc(arg0, func_80251884);
 }

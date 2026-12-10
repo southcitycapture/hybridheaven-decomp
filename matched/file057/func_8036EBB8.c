@@ -1,7 +1,7 @@
 #include "context.h"
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-void func_800058DC(s32, void *);
+void gobjSetMidProc(s32, void *);
 typedef struct func_8036F898_StructA {
     u8 pad0[0xDC];
     void *unkDC;
@@ -85,15 +85,15 @@ typedef struct func_8036EBB8_Actor {
 
 #define DB ((func_8036EBB8_StructD *)&D_801BBBF0)
 
-extern s32 func_802233B0();
-extern void func_8022397C();
-extern s32 func_80006214();
+extern s32 battleFighterStartKnockOut();
+extern void battleFighterOpenDefenceCommand();
+extern s32 gobjCollectDobjs();
 extern u16 func_80011590(u16);
-extern void func_8013B808(void *, s32, s32);
+extern void modelPlayVoiceResetExtra(void *, s32, s32);
 extern void func_8036445C(void *, void *, u8, s32);
 extern void func_80372388(void *, s32);
 extern u8 D_8008DA88[];
-extern void func_80222708();
+extern void battleFighterEndAction();
 
 void func_8036EBB8(void *arg0, s32 arg1) {
     func_8036EBB8_Actor *other;
@@ -118,14 +118,14 @@ void func_8036EBB8(void *arg0, s32 arg1) {
     st = (arg0 == DB->unkDC) ? (func_8036EBB8_StructS *)D_801BC03C : (func_8036EBB8_StructS *)D_801BC3D8;
     st->unk392 = 0;
     if (st->unk2 <= 0 || st->b1 != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (DB->unk1031 == 0xF) {
         return;
     }
     if (st->b13 == 5) {
-        func_8022397C(arg0);
+        battleFighterOpenDefenceCommand(arg0);
         return;
     }
     sub = &obj->sub;
@@ -135,7 +135,7 @@ void func_8036EBB8(void *arg0, s32 arg1) {
         dist = obj->unk58;
     }
     if (sub->unk4 == func_80011590(sub->unk8 * 3.0f)) {
-        func_8013B808(arg0, arg1, 4);
+        modelPlayVoiceResetExtra(arg0, arg1, 4);
     }
     if (sub->unk4 >= func_80011590(sub->unk8 * 3.0f)) {
         if (func_80011590(sub->unk8 * 13.0f) >= sub->unk4) {
@@ -156,14 +156,14 @@ void func_8036EBB8(void *arg0, s32 arg1) {
             ang = (s16)ang;
             st2->unk320 = ((s16)(inner->unk12 - ang + 0x400) & 0x1FFF) / 2048;
             st2->unk2F8 = 4;
-            func_80006214(other, ofs, inner);
+            gobjCollectDobjs(other, ofs, inner);
             func_8036445C(other, D_8008DA88, st2->unk320, 1);
-            func_80006214(arg0);
+            gobjCollectDobjs(arg0);
             st->b27 = 2;
         }
     }
     if (func_80010550(arg1, obj) != 0) {
         st->b16 = 0;
-        func_800058DC((s32)arg0, func_80222708);
+        gobjSetMidProc((s32)arg0, battleFighterEndAction);
     }
 }

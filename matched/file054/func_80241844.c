@@ -34,6 +34,6 @@ void func_80241844(struct func_802410C8_Struct *arg0, s32 arg1)
     }
     func_8015122C(D_80248804, D_802468E8, 5);
     (*arg0).unk90 = new_var3;
-    func_800058DC(arg0, func_80241974);
+    gobjSetMidProc(arg0, func_80241974);
   }
 }

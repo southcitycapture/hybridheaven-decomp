@@ -1,49 +1,49 @@
 #include "common.h"
 
-#define D_80175BA0 D_80175BA0__func_8012A0F0
-#define D_80175BB4 D_80175BB4__func_8012A0F0
-#define D_80175BC8 D_80175BC8__func_8012A0F0
-#define D_80175BDC D_80175BDC__func_8012A0F0
-#define D_80175BF0 D_80175BF0__func_8012A0F0
-#define D_80175C04 D_80175C04__func_8012A0F0
-#define D_80175C18 D_80175C18__func_8012A0F0
-#define D_80175C2C D_80175C2C__func_8012A0F0
-#define func_800062F8 func_800062F8__func_8012A0F0
-#define func_8012C5F0 func_8012C5F0__func_8012A0F0
-#define func_8012C71C func_8012C71C__func_8012A0F0
+#define D_80175BA0 D_80175BA0__fxSpawn
+#define D_80175BB4 D_80175BB4__fxSpawn
+#define D_80175BC8 D_80175BC8__fxSpawn
+#define D_80175BDC D_80175BDC__fxSpawn
+#define D_80175BF0 D_80175BF0__fxSpawn
+#define D_80175C04 D_80175C04__fxSpawn
+#define D_80175C18 D_80175C18__fxSpawn
+#define D_80175C2C D_80175C2C__fxSpawn
+#define dobjSetPriority dobjSetPriority__fxSpawn
+#define objCreateSdata objCreateSdata__fxSpawn
+#define objSetScale objSetScale__fxSpawn
 
 
-typedef struct func_8012A0F0_StructData {
+typedef struct fxSpawn_StructData {
     s32 words[5];
-} func_8012A0F0_StructData;
-typedef struct func_8012A0F0_StructObj {
+} fxSpawn_StructData;
+typedef struct fxSpawn_StructObj {
     u8 pad[0x24];
     void *obj;
-} func_8012A0F0_StructObj;
-extern func_8012A0F0_StructData D_80175BA0;
-extern func_8012A0F0_StructData D_80175BB4;
-extern func_8012A0F0_StructData D_80175BC8;
-extern func_8012A0F0_StructData D_80175BDC;
-extern func_8012A0F0_StructData D_80175BF0;
-extern func_8012A0F0_StructData D_80175C04;
-extern func_8012A0F0_StructData D_80175C18;
-extern func_8012A0F0_StructData D_80175C2C;
-extern func_8012A0F0_StructObj *func_8012C5F0(s32, func_8012A0F0_StructData, s32, f32, f32, f32);
-extern void func_800062F8(void *, u32);
-extern void func_8012C71C(func_8012A0F0_StructObj *, s32);
+} fxSpawn_StructObj;
+extern fxSpawn_StructData D_80175BA0;
+extern fxSpawn_StructData D_80175BB4;
+extern fxSpawn_StructData D_80175BC8;
+extern fxSpawn_StructData D_80175BDC;
+extern fxSpawn_StructData D_80175BF0;
+extern fxSpawn_StructData D_80175C04;
+extern fxSpawn_StructData D_80175C18;
+extern fxSpawn_StructData D_80175C2C;
+extern fxSpawn_StructObj *objCreateSdata(s32, fxSpawn_StructData, s32, f32, f32, f32);
+extern void dobjSetPriority(void *, u32);
+extern void objSetScale(fxSpawn_StructObj *, s32);
 
 #define CREATE(data, count) \
-    result = func_8012C5F0(arg0, data, count, arg1, arg2, arg3); \
+    result = objCreateSdata(arg0, data, count, arg1, arg2, arg3); \
     if (result != NULL) { \
-        func_800062F8(result->obj, 0x80000300); \
-        func_8012C71C(result, arg4); \
+        dobjSetPriority(result->obj, 0x80000300); \
+        objSetScale(result, arg4); \
         return result; \
     } \
     break;
 
-func_8012A0F0_StructObj *func_8012A0F0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u32 arg5)
+fxSpawn_StructObj *fxSpawn(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, u32 arg5)
 {
-    func_8012A0F0_StructObj *result;
+    fxSpawn_StructObj *result;
     switch (arg5) {
     case 0: CREATE(D_80175BA0, 4)
     case 1: CREATE(D_80175BB4, 4)
@@ -65,27 +65,27 @@ func_8012A0F0_StructObj *func_8012A0F0(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s
 #undef D_80175C04
 #undef D_80175C18
 #undef D_80175C2C
-#undef func_800062F8
-#undef func_8012C5F0
-#undef func_8012C71C
+#undef dobjSetPriority
+#undef objCreateSdata
+#undef objSetScale
 
 #define D_801BBCD0 D_801BBCD0__func_8012A564
-#define func_8012A72C_Obj func_8012A72C_Obj__func_8012A564
-#define func_8012A72C_Vec func_8012A72C_Vec__func_8012A564
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012A564
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012A564
 #define func_8012AE54_StructArg func_8012AE54_StructArg__func_8012A564
 #define func_8012AE54_StructObj func_8012AE54_StructObj__func_8012A564
 #define func_8012AE54_StructVec func_8012AE54_StructVec__func_8012A564
-struct func_8012A72C_Vec {
+struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
 };
-struct func_8012A72C_Obj {
+struct objAngleToPlayer_Obj {
     u8 pad0[0x2C];
-    struct func_8012A72C_Vec *vec;
+    struct objAngleToPlayer_Vec *vec;
 };
-extern struct func_8012A72C_Obj *D_801BBCD0;
+extern struct objAngleToPlayer_Obj *D_801BBCD0;
 typedef struct func_8012AE54_StructVec {
     u8 pad0[4];
     f32 x;
@@ -104,28 +104,28 @@ typedef struct func_8012AE54_StructArg {
 
 
 #undef D_801BBCD0
-#undef func_8012A72C_Obj
-#undef func_8012A72C_Vec
+#undef objAngleToPlayer_Obj
+#undef objAngleToPlayer_Vec
 #undef func_8012AE54_StructArg
 #undef func_8012AE54_StructObj
 #undef func_8012AE54_StructVec
 #define D_801BBCD0 D_801BBCD0__func_8012A564_3d4a9eb5
-#define func_8012A72C_Obj func_8012A72C_Obj__func_8012A564_3d4a9eb5
-#define func_8012A72C_Vec func_8012A72C_Vec__func_8012A564_3d4a9eb5
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012A564_3d4a9eb5
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012A564_3d4a9eb5
 #define func_8012AE54_StructArg func_8012AE54_StructArg__func_8012A564_3d4a9eb5
 #define func_8012AE54_StructObj func_8012AE54_StructObj__func_8012A564_3d4a9eb5
 #define func_8012AE54_StructVec func_8012AE54_StructVec__func_8012A564_3d4a9eb5
-struct func_8012A72C_Vec {
+struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
 };
-struct func_8012A72C_Obj {
+struct objAngleToPlayer_Obj {
     u8 pad0[0x2C];
-    struct func_8012A72C_Vec *vec;
+    struct objAngleToPlayer_Vec *vec;
 };
-extern struct func_8012A72C_Obj *D_801BBCD0;
+extern struct objAngleToPlayer_Obj *D_801BBCD0;
 typedef struct func_8012AE54_StructVec {
     u8 pad0[4];
     f32 x;
@@ -169,36 +169,36 @@ s32 func_8012A564(func_8012AE54_StructArg *arg0, f32 arg1) {
     return 0;
 }
 #undef D_801BBCD0
-#undef func_8012A72C_Obj
-#undef func_8012A72C_Vec
+#undef objAngleToPlayer_Obj
+#undef objAngleToPlayer_Vec
 #undef func_8012AE54_StructArg
 #undef func_8012AE54_StructObj
 #undef func_8012AE54_StructVec
 #define D_801BBCD0 D_801BBCD0__func_8012A564
-#define func_8012A72C_Obj func_8012A72C_Obj__func_8012A564
-#define func_8012A72C_Vec func_8012A72C_Vec__func_8012A564
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012A564
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012A564
 #define func_8012AE54_StructArg func_8012AE54_StructArg__func_8012A564
 #define func_8012AE54_StructObj func_8012AE54_StructObj__func_8012A564
 #define func_8012AE54_StructVec func_8012AE54_StructVec__func_8012A564
 #undef D_801BBCD0
-#undef func_8012A72C_Obj
-#undef func_8012A72C_Vec
+#undef objAngleToPlayer_Obj
+#undef objAngleToPlayer_Vec
 #undef func_8012AE54_StructArg
 #undef func_8012AE54_StructObj
 #undef func_8012AE54_StructVec
 
 #define D_801BBCD0 D_801BBCD0__func_8012A630
-#define func_8012A72C_Obj func_8012A72C_Obj__func_8012A630
-#define func_8012A72C_Vec func_8012A72C_Vec__func_8012A630
-struct func_8012A72C_Vec {
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012A630
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012A630
+struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
 };
-struct func_8012A72C_Obj {
+struct objAngleToPlayer_Obj {
     u8 pad0[0x2C];
-    struct func_8012A72C_Vec *vec;
+    struct objAngleToPlayer_Vec *vec;
 };
 
 typedef struct func_8012A630_StructVec {
@@ -216,7 +216,7 @@ typedef struct func_8012A630_StructArg {
     func_8012A630_StructObj *obj;
 } func_8012A630_StructArg;
 
-extern struct func_8012A72C_Obj *D_801BBCD0;
+extern struct objAngleToPlayer_Obj *D_801BBCD0;
 
 s32 func_8012A630(arg0, arg1)
     func_8012A630_StructArg *arg0;
@@ -245,33 +245,33 @@ s32 func_8012A630(arg0, arg1)
     return 0;
 }
 #undef D_801BBCD0
-#undef func_8012A72C_Obj
-#undef func_8012A72C_Vec
+#undef objAngleToPlayer_Obj
+#undef objAngleToPlayer_Vec
 
 
-struct func_8012A72C_Vec {
+struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
 };
 
-struct func_8012A72C_Obj {
+struct objAngleToPlayer_Obj {
     u8 pad0[0x2C];
-    struct func_8012A72C_Vec *vec;
+    struct objAngleToPlayer_Vec *vec;
 };
 
-struct func_8012A72C_Arg {
+struct objAngleToPlayer_Arg {
     u8 pad0[0x24];
-    struct func_8012A72C_Obj *obj;
+    struct objAngleToPlayer_Obj *obj;
 };
 
-extern struct func_8012A72C_Obj *D_801BBCD0;
+extern struct objAngleToPlayer_Obj *D_801BBCD0;
 extern s16 func_8001EF38(f32, f32);
 
-void func_8012A72C(struct func_8012A72C_Arg *arg0) {
-    struct func_8012A72C_Vec *a;
-    struct func_8012A72C_Vec *b;
+void objAngleToPlayer(struct objAngleToPlayer_Arg *arg0) {
+    struct objAngleToPlayer_Vec *a;
+    struct objAngleToPlayer_Vec *b;
 
     a = D_801BBCD0->vec;
     b = arg0->obj->vec;
@@ -279,23 +279,23 @@ void func_8012A72C(struct func_8012A72C_Arg *arg0) {
 }
 
 
-typedef struct func_8012A774_Vec {
+typedef struct objTurnToAngle_Vec {
     u8 pad0[0x12];
     s16 unk12;
-} func_8012A774_Vec;
+} objTurnToAngle_Vec;
 
-typedef struct func_8012A774_Obj {
+typedef struct objTurnToAngle_Obj {
     u8 pad0[0x2C];
-    func_8012A774_Vec *unk2C;
-} func_8012A774_Obj;
+    objTurnToAngle_Vec *unk2C;
+} objTurnToAngle_Obj;
 
-typedef struct func_8012A774_Arg {
+typedef struct objTurnToAngle_Arg {
     u8 pad0[0x24];
-    func_8012A774_Obj *unk24;
-} func_8012A774_Arg;
+    objTurnToAngle_Obj *unk24;
+} objTurnToAngle_Arg;
 
-s32 func_8012A774(func_8012A774_Arg *arg0, s16 arg1, s16 arg2) {
-    func_8012A774_Vec *temp_v1;
+s32 objTurnToAngle(objTurnToAngle_Arg *arg0, s16 arg1, s16 arg2) {
+    objTurnToAngle_Vec *temp_v1;
     s16 temp_v0;
     s32 temp_a3;
     s32 var_a0;
@@ -424,7 +424,7 @@ s32 func_8012A7F4(func_8012A7F4_StructArg *arg0, f32 x, f32 z, s16 speed) {
 extern s32 func_8012A7F4(s32, s32, s32, s16);
 
 s32 func_8012A94C(s32 arg0, s16 arg1) {
-    struct func_8012A72C_Vec *temp_v0;
+    struct objAngleToPlayer_Vec *temp_v0;
 
     temp_v0 = D_801BBCD0->vec;
     return func_8012A7F4(arg0, *(s32 *)&temp_v0->x, *(s32 *)&temp_v0->y, arg1);
@@ -534,16 +534,16 @@ typedef struct func_8012AE54_StructObj {
     func_8012AE54_StructVec *unk30;
 } func_8012AE54_StructObj;
 
-typedef struct func_8012ACDC_StructArg {
+typedef struct objSetVelToPointXZ_StructArg {
     u8 pad0[0x24];
     func_8012AE54_StructObj *unk24;
     u8 pad1[0x18];
     f32 unk40;
     u8 pad2[4];
     f32 unk48;
-} func_8012ACDC_StructArg;
+} objSetVelToPointXZ_StructArg;
 
-s32 func_8012ACDC(func_8012ACDC_StructArg *arg0, f32 arg1, f32 arg2, f32 arg3) {
+s32 objSetVelToPointXZ(objSetVelToPointXZ_StructArg *arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 *px;
     f32 *py;
     f32 d;
@@ -627,19 +627,19 @@ void func_8012AEE0(func_8012AEE0_Arg *arg0, f32 arg1) {
 }
 
 #define D_801BBCD0 D_801BBCD0__func_8012AF88
-#define func_8012A72C_Obj func_8012A72C_Obj__func_8012AF88
-#define func_8012A72C_Vec func_8012A72C_Vec__func_8012AF88
-struct func_8012A72C_Vec {
+#define objAngleToPlayer_Obj objAngleToPlayer_Obj__func_8012AF88
+#define objAngleToPlayer_Vec objAngleToPlayer_Vec__func_8012AF88
+struct objAngleToPlayer_Vec {
     u8 pad0[4];
     f32 x;
     u8 pad1[4];
     f32 y;
 };
-struct func_8012A72C_Obj {
+struct objAngleToPlayer_Obj {
     u8 pad0[0x2C];
-    struct func_8012A72C_Vec *vec;
+    struct objAngleToPlayer_Vec *vec;
 };
-extern struct func_8012A72C_Obj *D_801BBCD0;
+extern struct objAngleToPlayer_Obj *D_801BBCD0;
 typedef struct T_func_801EFE0C_ret { /* size >= 0x18 */
     /* 0x000 */ u8 pad0[0x4];
     /* 0x004 */ f32 x; /* 182 uses */
@@ -685,34 +685,34 @@ s32 func_8012AF88(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u8
 #undef WRAP
 #undef ABS
 #undef D_801BBCD0
-#undef func_8012A72C_Obj
-#undef func_8012A72C_Vec
+#undef objAngleToPlayer_Obj
+#undef objAngleToPlayer_Vec
 
 
 
-#define D_80176020 D_80176020__func_8012B1E4
-#define D_801BC798 D_801BC798__func_8012B1E4
-#define D_801BC7D8 D_801BC7D8__func_8012B1E4
-#define D_801BC818 D_801BC818__func_8012B1E4
-#define D_801BC858 D_801BC858__func_8012B1E4
-#define D_801BC898 D_801BC898__func_8012B1E4
-#define D_801BC8D8 D_801BC8D8__func_8012B1E4
-#define D_801BC918 D_801BC918__func_8012B1E4
-#define func_80130C40 func_80130C40__func_8012B1E4
+#define gColProbeTable gColProbeTable__colObjCalcProbes
+#define D_801BC798 D_801BC798__colObjCalcProbes
+#define D_801BC7D8 D_801BC7D8__colObjCalcProbes
+#define D_801BC818 D_801BC818__colObjCalcProbes
+#define D_801BC858 D_801BC858__colObjCalcProbes
+#define D_801BC898 D_801BC898__colObjCalcProbes
+#define D_801BC8D8 D_801BC8D8__colObjCalcProbes
+#define D_801BC918 D_801BC918__colObjCalcProbes
+#define mathRot2D mathRot2D__colObjCalcProbes
 
 
-typedef struct func_8012B1E4_StructVec {
+typedef struct colObjCalcProbes_StructVec {
     u8 pad[4];
     f32 x, y, z;
     s16 unk10, angle;
-} func_8012B1E4_StructVec;
-typedef struct func_8012B1E4_StructObj {
+} colObjCalcProbes_StructVec;
+typedef struct colObjCalcProbes_StructObj {
     u8 pad[0x2C];
-    func_8012B1E4_StructVec *a, *b;
-} func_8012B1E4_StructObj;
-typedef struct func_8012B1E4_StructArg {
+    colObjCalcProbes_StructVec *a, *b;
+} colObjCalcProbes_StructObj;
+typedef struct colObjCalcProbes_StructArg {
     u8 pad[0x24];
-    func_8012B1E4_StructObj *obj;
+    colObjCalcProbes_StructObj *obj;
     u8 pad28[4];
     u32 flags;
     u8 pad30[0x1C];
@@ -720,11 +720,11 @@ typedef struct func_8012B1E4_StructArg {
     s8 y, z;
     u8 pad51[3];
     u32 mask;
-} func_8012B1E4_StructArg;
-typedef struct func_8012B1E4_StructEntry {
+} colObjCalcProbes_StructArg;
+typedef struct colObjCalcProbes_StructEntry {
     u16 flag, index;
-} func_8012B1E4_StructEntry;
-extern func_8012B1E4_StructEntry D_80176020[];
+} colObjCalcProbes_StructEntry;
+extern colObjCalcProbes_StructEntry gColProbeTable[];
 extern u32 D_801BC918;
 extern f32 D_801BC858[];
 extern f32 D_801BC898[];
@@ -732,17 +732,17 @@ extern f32 D_801BC8D8[];
 extern f32 D_801BC798[];
 extern f32 D_801BC7D8[];
 extern f32 D_801BC818[];
-extern void func_80130C40(s16, f32 *, f32 *);
+extern void mathRot2D(s16, f32 *, f32 *);
 
-void func_8012B1E4(func_8012B1E4_StructArg *arg0, s32 arg1)
+void colObjCalcProbes(colObjCalcProbes_StructArg *arg0, s32 arg1)
 {
     f32 *baseX, *baseY, *baseZ;
     s16 *angle;
-    func_8012B1E4_StructEntry *entry = D_80176020;
-    func_8012B1E4_StructObj *obj;
+    colObjCalcProbes_StructEntry *entry = gColProbeTable;
+    colObjCalcProbes_StructObj *obj;
     f32 x, y, z;
     f32 *outX, *outY, *outZ;
-    func_8012B1E4_StructVec *vec;
+    colObjCalcProbes_StructVec *vec;
     f32 divisor = 2.0f;
 
     if (arg0->flags & 0x100) {
@@ -829,7 +829,7 @@ void func_8012B1E4(func_8012B1E4_StructArg *arg0, s32 arg1)
                         z = arg0->z;
                         break;
                     }
-                    func_80130C40(-*angle, &x, &z);
+                    mathRot2D(-*angle, &x, &z);
                     outX[entry->index] = *baseX + x;
                     outY[entry->index] = *baseY + y;
                     outZ[entry->index] = *baseZ + z;
@@ -839,7 +839,7 @@ void func_8012B1E4(func_8012B1E4_StructArg *arg0, s32 arg1)
         }
     }
 }
-#undef D_80176020
+#undef gColProbeTable
 #undef D_801BC798
 #undef D_801BC7D8
 #undef D_801BC818
@@ -847,36 +847,36 @@ void func_8012B1E4(func_8012B1E4_StructArg *arg0, s32 arg1)
 #undef D_801BC898
 #undef D_801BC8D8
 #undef D_801BC918
-#undef func_80130C40
+#undef mathRot2D
 
 
-typedef struct func_8012B7C0_Vec {
+typedef struct colObjSavePos_Vec {
     u8 pad0[4];
     f32 x;
     f32 y;
     f32 z;
-} func_8012B7C0_Vec;
+} colObjSavePos_Vec;
 
-typedef struct func_8012B7C0_Obj {
+typedef struct colObjSavePos_Obj {
     u8 pad0[0x2C];
-    func_8012B7C0_Vec *vecA;
-    func_8012B7C0_Vec *vecB;
-} func_8012B7C0_Obj;
+    colObjSavePos_Vec *vecA;
+    colObjSavePos_Vec *vecB;
+} colObjSavePos_Obj;
 
-typedef struct func_8012B7C0_Arg {
+typedef struct colObjSavePos_Arg {
     u8 pad0[0x24];
-    func_8012B7C0_Obj *obj;
+    colObjSavePos_Obj *obj;
     u8 pad1[0x4];
     u32 flags;
     u8 pad2[0x48];
     f32 outX;
     f32 outY;
     f32 outZ;
-} func_8012B7C0_Arg;
+} colObjSavePos_Arg;
 
-void func_8012B7C0(func_8012B7C0_Arg *arg0) {
-    func_8012B7C0_Obj *temp_v0;
-    func_8012B7C0_Vec *var_v1;
+void colObjSavePos(colObjSavePos_Arg *arg0) {
+    colObjSavePos_Obj *temp_v0;
+    colObjSavePos_Vec *var_v1;
     f32 var_fv0;
     f32 var_fv1;
     f32 var_fa0;
@@ -905,10 +905,10 @@ void func_8012B7C0(func_8012B7C0_Arg *arg0) {
 
 extern s32 func_8010854C(f32, f32, f32, f32, f32, f32);
 
-#define func_8010854C func_8010854C__func_8012B81C
+#define func_8010854C func_8010854C__colSegmentHit
 extern s32 func_8010854C(f32, f32, f32, f32, f32, f32);
 
-s32 func_8012B81C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+s32 colSegmentHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     if (func_8010854C(arg0, arg1, arg2, arg3, arg4, arg5) != 0) {
         return 1;
     }
@@ -917,30 +917,30 @@ s32 func_8012B81C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
 #undef func_8010854C
 
 
-#define D_8012B81C D_8012B81C__func_8012B85C
-#define D_80176020 D_80176020__func_8012B85C
-#define D_801BBBF0 D_801BBBF0__func_8012B85C
-#define func_8012B1E4_StructArg func_8012B1E4_StructArg__func_8012B85C
-#define func_8012B1E4_StructEntry func_8012B1E4_StructEntry__func_8012B85C
-#define func_8012B1E4_StructObj func_8012B1E4_StructObj__func_8012B85C
-#define func_8012B1E4_StructVec func_8012B1E4_StructVec__func_8012B85C
-typedef struct func_8012B1E4_StructEntry {
+#define D_8012B81C D_8012B81C__colObjResolve
+#define gColProbeTable gColProbeTable__colObjResolve
+#define D_801BBBF0 D_801BBBF0__colObjResolve
+#define colObjCalcProbes_StructArg colObjCalcProbes_StructArg__colObjResolve
+#define colObjCalcProbes_StructEntry colObjCalcProbes_StructEntry__colObjResolve
+#define colObjCalcProbes_StructObj colObjCalcProbes_StructObj__colObjResolve
+#define colObjCalcProbes_StructVec colObjCalcProbes_StructVec__colObjResolve
+typedef struct colObjCalcProbes_StructEntry {
     u16 flag, index;
-} func_8012B1E4_StructEntry;
-extern func_8012B1E4_StructEntry D_80176020[];
+} colObjCalcProbes_StructEntry;
+extern colObjCalcProbes_StructEntry gColProbeTable[];
 extern u8 D_801BBBF0[];
-typedef struct func_8012B1E4_StructVec {
+typedef struct colObjCalcProbes_StructVec {
     u8 pad[4];
     f32 x, y, z;
     s16 unk10, angle;
-} func_8012B1E4_StructVec;
-typedef struct func_8012B1E4_StructObj {
+} colObjCalcProbes_StructVec;
+typedef struct colObjCalcProbes_StructObj {
     u8 pad[0x2C];
-    func_8012B1E4_StructVec *a, *b;
-} func_8012B1E4_StructObj;
-typedef struct func_8012B1E4_StructArg {
+    colObjCalcProbes_StructVec *a, *b;
+} colObjCalcProbes_StructObj;
+typedef struct colObjCalcProbes_StructArg {
     u8 pad[0x24];
-    func_8012B1E4_StructObj *obj;
+    colObjCalcProbes_StructObj *obj;
     u8 pad28[4];
     u32 flags;
     u8 pad30[0x1C];
@@ -948,11 +948,11 @@ typedef struct func_8012B1E4_StructArg {
     s8 y, z;
     u8 pad51[3];
     u32 mask;
-} func_8012B1E4_StructArg;
+} colObjCalcProbes_StructArg;
 
 
 extern s32 D_8012B81C(f32, f32, f32, f32, f32, f32);
-typedef struct func_8012B85C_StructData {
+typedef struct colObjResolve_StructData {
     u8 pad0[0x11E];
     s16 sx[9], sy[9], sz[9];
     u8 pad154[0x206];
@@ -964,9 +964,9 @@ typedef struct func_8012B85C_StructData {
     s32 result;
     u32 o30, o34, o38;
     s32 o3C;
-} func_8012B85C_StructData;
-#define B (*(func_8012B85C_StructData *)D_801BBBF0)
-s32 func_8012B85C(func_8012B1E4_StructArg *arg0)
+} colObjResolve_StructData;
+#define B (*(colObjResolve_StructData *)D_801BBBF0)
+s32 colObjResolve(colObjCalcProbes_StructArg *arg0)
 {
     f32 *coords[7];
 #define px coords[2]
@@ -979,7 +979,7 @@ s32 func_8012B85C(func_8012B1E4_StructArg *arg0)
     f32 divisor = 2.0f;
 
     B.result = 0;
-    entry = (u16 *)D_80176020;
+    entry = (u16 *)gColProbeTable;
     dx = dz = dy = 0.0f;
     if (arg0->obj != NULL) {
         vec = (s32)arg0->obj->a;
@@ -1055,18 +1055,18 @@ s32 func_8012B85C(func_8012B1E4_StructArg *arg0)
 #undef py
 #undef pz
 #undef D_8012B81C
-#undef D_80176020
+#undef gColProbeTable
 #undef D_801BBBF0
-#undef func_8012B1E4_StructArg
-#undef func_8012B1E4_StructEntry
-#undef func_8012B1E4_StructObj
-#undef func_8012B1E4_StructVec
+#undef colObjCalcProbes_StructArg
+#undef colObjCalcProbes_StructEntry
+#undef colObjCalcProbes_StructObj
+#undef colObjCalcProbes_StructVec
 
 extern u8 D_801BBBF0[];
 
-typedef struct func_8012BFA0_Struct {
+typedef struct colObjUpdate_Struct {
     u8 pad0[0x24];
-    func_8012A774_Obj *unk24;
+    objTurnToAngle_Obj *unk24;
     u8 pad28[4];
     s32 unk2C;
     s32 unk30;
@@ -1074,28 +1074,28 @@ typedef struct func_8012BFA0_Struct {
     f32 unk44;
     u8 pad48[0x10];
     s32 unk58;
-} func_8012BFA0_Struct;
+} colObjUpdate_Struct;
 
-extern s32 func_8012B85C();
+extern s32 colObjResolve();
 extern s32 D_8001EF38(f32, f32, void *);
 
-#define func_8012A774_Obj func_8012A774_Obj__func_8012BFA0
-#define func_8012A774_Vec func_8012A774_Vec__func_8012BFA0
-#define func_8012B85C func_8012B85C__func_8012BFA0
-#define func_8012BFA0_Struct func_8012BFA0_Struct__func_8012BFA0
-typedef struct func_8012A774_Vec {
+#define objTurnToAngle_Obj objTurnToAngle_Obj__colObjUpdate
+#define objTurnToAngle_Vec objTurnToAngle_Vec__colObjUpdate
+#define colObjResolve colObjResolve__colObjUpdate
+#define colObjUpdate_Struct colObjUpdate_Struct__colObjUpdate
+typedef struct objTurnToAngle_Vec {
     u8 pad0[0x12];
     s16 unk12;
-} func_8012A774_Vec;
-typedef struct func_8012A774_Obj {
+} objTurnToAngle_Vec;
+typedef struct objTurnToAngle_Obj {
     u8 pad0[0x2C];
-    func_8012A774_Vec *unk2C;
-} func_8012A774_Obj;
+    objTurnToAngle_Vec *unk2C;
+} objTurnToAngle_Obj;
 
 
-typedef struct func_8012BFA0_Struct {
+typedef struct colObjUpdate_Struct {
     u8 pad0[0x24];
-    func_8012A774_Obj *unk24;
+    objTurnToAngle_Obj *unk24;
     u8 pad28[4];
     s32 unk2C;
     s32 unk30;
@@ -1103,10 +1103,10 @@ typedef struct func_8012BFA0_Struct {
     f32 unk44;
     u8 pad48[0x10];
     s32 unk58;
-} func_8012BFA0_Struct;
-extern s16 func_8012B85C();
+} colObjUpdate_Struct;
+extern s16 colObjResolve();
 
-void func_8012BFA0(func_8012BFA0_Struct *arg0) {
+void colObjUpdate(colObjUpdate_Struct *arg0) {
     s16 r;
     u32 v;
     s32 y;
@@ -1120,7 +1120,7 @@ void func_8012BFA0(func_8012BFA0_Struct *arg0) {
         }
         arg0->unk30 &= ~4;
         arg0->unk30 &= ~0xD8;
-        r = func_8012B85C();
+        r = colObjResolve();
         v = r;
         arg0->unk58 = *(s32 *)(D_801BBBF0 + 0xD2C);
         if (r != 0) {
@@ -1149,15 +1149,15 @@ void func_8012BFA0(func_8012BFA0_Struct *arg0) {
         }
     }
 }
-#undef func_8012A774_Obj
-#undef func_8012A774_Vec
-#undef func_8012B85C
-#undef func_8012BFA0_Struct
+#undef objTurnToAngle_Obj
+#undef objTurnToAngle_Vec
+#undef colObjResolve
+#undef colObjUpdate_Struct
 
 
 s32 func_8010843C(f32, f32, s32, s32, f32, f32);
 
-void func_8012C148(f32 arg0, f32 arg1, s32 arg2, void *arg3, void *arg4, void *arg5) {
+void colSnapToGround(f32 arg0, f32 arg1, s32 arg2, void *arg3, void *arg4, void *arg5) {
     s32 *p2;
     f32 *p4;
     f32 *p5;
@@ -1175,31 +1175,31 @@ void func_8012C148(f32 arg0, f32 arg1, s32 arg2, void *arg3, void *arg4, void *a
 }
 
 
-typedef struct func_8012C1BC_Struct {
+typedef struct objDropToGround_Struct {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
     s32 unkC;
-} func_8012C1BC_Struct;
+} objDropToGround_Struct;
 
-typedef struct func_8012C1BC_Mid {
+typedef struct objDropToGround_Mid {
     u8 pad0[0x2C];
-    func_8012C1BC_Struct *unk2C;
-} func_8012C1BC_Mid;
+    objDropToGround_Struct *unk2C;
+} objDropToGround_Mid;
 
-typedef struct func_8012C1BC_Outer {
+typedef struct objDropToGround_Outer {
     u8 pad0[0x24];
-    func_8012C1BC_Mid *unk24;
-} func_8012C1BC_Outer;
+    objDropToGround_Mid *unk24;
+} objDropToGround_Outer;
 
 
-void func_8012C1BC(func_8012C1BC_Outer *arg0) {
-    func_8012C1BC_Struct *temp_v0;
+void objDropToGround(objDropToGround_Outer *arg0) {
+    objDropToGround_Struct *temp_v0;
 
     temp_v0 = arg0->unk24->unk2C;
     temp_v0->unk8 = temp_v0->unk8 - 20.0f;
     temp_v0 = arg0->unk24->unk2C;
-    func_8012C148(temp_v0->unk4, temp_v0->unk8 + 40.0f, temp_v0->unkC, &temp_v0->unk4, &temp_v0->unk8, &temp_v0->unkC);
+    colSnapToGround(temp_v0->unk4, temp_v0->unk8 + 40.0f, temp_v0->unkC, &temp_v0->unk4, &temp_v0->unk8, &temp_v0->unkC);
 }
 
 
@@ -1238,15 +1238,15 @@ typedef struct func_8012C228_StructEntry {
     s32 *unk4;
 } func_8012C228_StructEntry;
 
-extern func_8012C228_StructEntry *D_80171CEC[];
-extern s32 func_8000522C();
+extern func_8012C228_StructEntry *gKindTable[];
+extern s32 resSegToAddr();
 
 void func_8012C228(func_8012C228_StructArg *arg0, s32 arg1, s32 arg2) {
     func_8012C228_StructEntry *temp_v0;
 
     arg0->unk2C |= 0x800;
-    temp_v0 = D_80171CEC[arg1];
-    arg0->unk74 = func_8000522C(*temp_v0->unk0, temp_v0->unk4[arg2], arg2);
+    temp_v0 = gKindTable[arg1];
+    arg0->unk74 = resSegToAddr(*temp_v0->unk0, temp_v0->unk4[arg2], arg2);
     arg0->unk78 = arg0->unk24->unk30->unk4;
     arg0->unk7C = arg0->unk24->unk30->unk8;
     arg0->unk80 = arg0->unk24->unk30->unkC;
@@ -1305,20 +1305,20 @@ void obj003Main(s32 arg0, s32 arg1) {
 }
 
 
-extern void func_80005700();
+extern void gobjDestroy();
 
 void obj002Main(s32 arg0, s32 arg1) {
     s32 *p;
     p = &arg1;
-    func_80005700(arg0, *p);
+    gobjDestroy(arg0, *p);
 }
 
 
 
 
 
-/* hh-owned-pool func_8012A0F0 8018CE98 8018CEB8 */
-/* hh-owned-pool func_8012B1E4 8018CEB8 8018CF38 */
+/* hh-owned-pool fxSpawn 8018CE98 8018CEB8 */
+/* hh-owned-pool colObjCalcProbes 8018CEB8 8018CF38 */
 
 /* Readonly diagnostics, formerly D_8018CDF0.s. */
 const u8 D_8018CDF0[0xA8] =
@@ -1327,4 +1327,4 @@ const u8 D_8018CDF0[0xA8] =
     "\316\245\260\312\306\342\244\313\244\317\244\244\244\303\244\277\244\351 %f %f %f %f\n\000"
     "\300\265\314\314\244\313\315\350\244\306\244\244\244\353\244\253\244\316\245\306\245\271\245\310%x\n\000"
     "\300\265\314\314\244\362\270\376\244\244\244\306\244\244\244\353\244\253\245\306\245\271\245\310%x\n";
-/* hh-placed-function func_8012B85C */
+/* hh-placed-function colObjResolve */

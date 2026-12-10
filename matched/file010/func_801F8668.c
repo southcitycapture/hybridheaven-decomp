@@ -18,7 +18,7 @@ typedef struct func_801F8668_Obj {
 } func_801F8668_Obj;
 extern func_801F63E0_Struct3 D_80216F0C;
 void func_801F8760();
-extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
+extern void mathRotVecEuler(s32, u16, s32, f32 *, f32 *, f32 *);
 
 void func_801F8668(func_801F8668_Obj *arg0, s32 arg1) {
     s32 t5C;
@@ -29,12 +29,12 @@ void func_801F8668(func_801F8668_Obj *arg0, s32 arg1) {
     t5C = arg0->unk5C;
     if (D_8012CE9C(arg1, t5C, D_80216F0C, 0xA) == 0) {
         func_801F4620((func_801F4620_Struct *)&sp30, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.5f);
-        func_80130AA0(0, arg0->unk24->unk2C->unk12, 0, &sp30, &sp34, &sp38);
+        mathRotVecEuler(0, arg0->unk24->unk2C->unk12, 0, &sp30, &sp34, &sp38);
         arg0->unk3E = 3;
         arg0->unk40 = sp30;
         arg0->unk48 = sp38;
         arg0->unk3C = 0xA;
         arg0->unk44 = 2.0f;
-        func_800058DC(arg0, (s32)func_801F8760);
+        gobjSetMidProc(arg0, (s32)func_801F8760);
     }
 }

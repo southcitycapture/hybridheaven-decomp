@@ -1,7 +1,7 @@
 #include "common.h"
-extern void func_800058DC(void *arg0, s32 arg1);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern f32 func_8002FC20(f32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 s32 func_801CE0E8(void *arg0, s8 *a1);
 typedef struct func_801D0C1C_StructB {
     u8 pad0[0x4C];
@@ -53,11 +53,11 @@ void func_801D09F8(func_801D0C1C_StructA *arg0, func_801D0C1C_StructD **arg1) {
         z /= d;
         for (i = 0; i < arg0->unk94; i++) {
             p = arg1[i]->unk30;
-            r = (f32)func_8012C6B4(100) / 100.0 + 0.1;
-            p->unk4 += (x + (f32)(func_8012C6B4(200) - 100) / 1000.0) * r;
-            p->unk8 += (y + (f32)(func_8012C6B4(200) - 100) / 1000.0) * r;
-            p->unkC += (z + (f32)(func_8012C6B4(200) - 100) / 1000.0) * r;
+            r = (f32)randInt(100) / 100.0 + 0.1;
+            p->unk4 += (x + (f32)(randInt(200) - 100) / 1000.0) * r;
+            p->unk8 += (y + (f32)(randInt(200) - 100) / 1000.0) * r;
+            p->unkC += (z + (f32)(randInt(200) - 100) / 1000.0) * r;
         }
-        func_800058DC(arg0, (s32)func_801D0C1C);
+        gobjSetMidProc(arg0, (s32)func_801D0C1C);
     }
 }

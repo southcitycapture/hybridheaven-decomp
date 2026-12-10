@@ -1,7 +1,7 @@
 #include "common.h"
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8012C6B4();
+extern s32 randInt();
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 extern f32 func_801FD780(u8);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
@@ -98,10 +98,10 @@ s32 func_80214D20(struct func_80214D20_StructA0 *arg0, struct func_80214D20_Stru
         (*arg1)->unk30->unk4E = (u32)((f64)(u32)(*arg1)->unk30->unk4E * 0.5);
     }
     if (m == 0) {
-        random.x = func_8012C6B4(0xC8);
-        random.y = func_8012C6B4(0xC8);
-        random.z = func_8012C6B4(0xC8);
-        random.size = func_8012C6B4(0x28);
+        random.x = randInt(0xC8);
+        random.y = randInt(0xC8);
+        random.z = randInt(0xC8);
+        random.size = randInt(0x28);
         func_80129FB8((f32)(((f64)(random.x - 0x64) / 100.0) + (f64)arg0->unk94), (f32)(((f64)(random.y - 0x64) / 100.0) + (f64)arg0->unk98), (f32)(((f64)(random.z - 0x64) / 100.0) + (f64)arg0->unk9C), 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x34, 0x50, -6, (f32)(((f64)random.size / (1e+03)) + (0.15)), 9, 0);
     }
     if (!(sp90 % 4)) {

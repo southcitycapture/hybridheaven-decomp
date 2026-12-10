@@ -42,7 +42,7 @@ typedef struct func_802033F8_Struct {
     u8 *unkA4;
 } func_802033F8_Struct;
 
-extern void func_80020718();
+extern void sndPlay();
 
 void func_802033F8(func_802033F8_Struct *arg0, func_802033F8_StructC *arg1) {
     s32 v;
@@ -55,7 +55,7 @@ void func_802033F8(func_802033F8_Struct *arg0, func_802033F8_StructC *arg1) {
     {
         v = arg0->unkA2++;
         if (v == 0) {
-            func_80020718(0x1C2);
+            sndPlay(0x1C2);
         }
         if (v < 2) {
             d = func_8001EAD0(arg0->unk9C);
@@ -86,7 +86,7 @@ c3:
     {
         v = arg0->unkA2++;
         if (v == 0) {
-            func_80020718(0x1C1);
+            sndPlay(0x1C1);
             arg0->unk74 = func_8012C97C(0xCE, 8);
         }
         if (v < 0x14) {

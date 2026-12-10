@@ -20,7 +20,7 @@ struct func_801F5230_StructD {
 };
 
 extern s32 func_80126968(void);
-extern u16 func_8013B5B4(s32, volatile u16);
+extern u16 modelPlayVoice(s32, volatile u16);
 extern struct func_801F5230_StructD D_801BBBF0;
 
 void func_801F5230(struct func_801F5230_StructArg *arg0) {
@@ -29,7 +29,7 @@ void func_801F5230(struct func_801F5230_StructArg *arg0) {
     sp1C = arg0->unk5C;
     func_80126968();
     if (arg0->unkAF != 2) {
-        func_8013B5B4(arg0, 0);
+        modelPlayVoice(arg0, 0);
     }
     D_801BBBF0.unk190 = 1;
     D_801BBBF0.unk192 = 1;

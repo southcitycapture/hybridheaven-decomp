@@ -3,7 +3,7 @@
 extern s32 func_80151478(s32);
 extern s32 func_80151114();
 extern void func_80133980();
-extern void func_80005700();
+extern void gobjDestroy();
 
 typedef struct func_8024D19C_Struct {
     u8 pad[0x90];
@@ -18,6 +18,6 @@ void func_8024D19C(func_8024D19C_Struct *arg0, s32 arg1) {
         func_80151114(D_8025A2D4, arg0);
         func_80151114(D_8025A2D8);
         func_80133980(0x73);
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

@@ -44,6 +44,6 @@ void func_8024224C(struct func_8024224C_Obj *arg0, struct func_8024224C_Pair *ar
     arg0->unk94 = temp_a2 - 1;
     if (temp_a2 == 0) {
         arg0->unk94 = 0x1F;
-        func_800058DC(arg0, func_802422EC);
+        gobjSetMidProc(arg0, func_802422EC);
     }
 }

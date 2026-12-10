@@ -34,6 +34,6 @@ s32 func_801E39DC(s32 arg0, s32 arg1) {
         func_801C0EB0(4, 1);
         return 4;
     }
-    *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)(*(u8 **)((u8 *) func_801DAAF0.unk24 + 0x8) + 0x8) + 0x24) + 0x2C) + 0x8) = (f32) ((((f32) (func_80034C24(func_801C0F18(4, 1)) / 1000000.0) / 2.5f) * 13.0f) + -32.0f);
+    ((GObj *)func_801DAAF0.unk24)->child->child->dobjs->ndata->y = (f32) ((((f32) (func_80034C24(func_801C0F18(4, 1)) / 1000000.0) / 2.5f) * 13.0f) + -32.0f);
     return 3;
 }

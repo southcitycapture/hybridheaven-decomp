@@ -9,7 +9,7 @@ struct cpuAceKillerAttackThinkInit_Struct {
     u8 unk93;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
@@ -32,5 +32,5 @@ void cpuAceKillerAttackThinkInit(struct cpuAceKillerAttackThinkInit_Struct *arg0
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     cpuAceKillerChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuAceKillerAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuAceKillerAttackThink);
 }

@@ -29,5 +29,5 @@ void func_80366B30(func_80366B30_StructArg *arg0, s32 arg1) {
     var_v0[0x391] = 0;
     var_v0[0x393] = 0;
     func_80011198(arg1, temp_a3);
-    func_800058DC((s32)arg0, (void *)func_80366BF4);
+    gobjSetMidProc((s32)arg0, (void *)func_80366BF4);
 }

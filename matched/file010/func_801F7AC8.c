@@ -10,9 +10,9 @@ typedef struct func_801F7AC8_Struct {
 } func_801F7AC8_Struct;
 
 void func_801F7AC8(void *arg0, s32 arg1) {
-    func_80147AA8(0, 0x14, 0x14, 0x32);
-    func_80147AF0(0, 0x50, 0, 0);
+    lightSetAmbient(0, 0x14, 0x14, 0x32);
+    lightSetColor(0, 0x50, 0, 0);
     ((func_801F7AC8_Struct *)arg0)->unk94 = -0x1000;
     ((func_801F7AC8_Struct *)arg0)->unk3C = 0;
-    func_800058DC(arg0, (s32)func_801F7B2C);
+    gobjSetMidProc(arg0, (s32)func_801F7B2C);
 }

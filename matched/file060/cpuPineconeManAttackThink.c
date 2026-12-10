@@ -6,7 +6,7 @@ extern struct cpuPineconeManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC3D8[];
 extern u8 D_801BC03C[];
 extern u8 func_8022B3E0[];
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_8022AB58();
 
 void cpuPineconeManAttackThink(struct cpuPineconeManAttackThink_StructA *arg0, s32 arg1) {
@@ -28,7 +28,7 @@ void cpuPineconeManAttackThink(struct cpuPineconeManAttackThink_StructA *arg0, s
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuPineconeManAttackThink;
-        func_800058DC(arg0, func_8022B3E0, a2);
+        gobjSetMidProc(arg0, func_8022B3E0, a2);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {

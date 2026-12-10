@@ -26,9 +26,9 @@ struct func_80227484_List {
     struct func_80227484_Struct1 *e[1];
 };
 
-extern void func_801451C0();
-extern void func_80145310(void *, s32, s32);
-extern s32 func_801453CC();
+extern void dobjSetPaletteColor();
+extern void dobjSetPaletteColors(void *, s32, s32);
+extern s32 dobjPulseColors();
 extern u8 D_801BCC21;
 
 void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3 *arg1, s8 arg2) {
@@ -55,14 +55,14 @@ void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3
     }
     if (D_801BCC21 != 5 && a < b) {
         s0 = &arg0->e[idx];
-        func_801453CC(*s0, 0x100, (arg2 + 2) & 0xFF, 0x14, 0xE, 0x14, 0xE);
+        dobjPulseColors(*s0, 0x100, (arg2 + 2) & 0xFF, 0x14, 0xE, 0x14, 0xE);
     } else if (a < b) {
         s0 = &arg0->e[idx];
-        func_80145310(*s0, 0x14, 0x14);
+        dobjSetPaletteColors(*s0, 0x14, 0x14);
     } else {
         s0 = &arg0->e[idx];
-        func_801451C0(*s0, 0x14);
-        func_801453CC(*s0, 0x100, (arg2 + 2) & 0xFF, 0x22, 0x22, 0x14, 3);
+        dobjSetPaletteColor(*s0, 0x14);
+        dobjPulseColors(*s0, 0x100, (arg2 + 2) & 0xFF, 0x22, 0x22, 0x14, 3);
     }
     if (arg2 == 0) {
         v1 = &arg0->e[sp4E];
@@ -79,7 +79,7 @@ void func_80227484(struct func_80227484_List *arg0, struct func_80227484_Struct3
     a = (s32)(((f32)arg1->unk4A / (f32)arg1->unk8) * 80.0f);
     (*v1)->unk30->unk4 = a - c;
     (*v1)->unk30->unk0 = c + 0x40;
-    func_801451C0(*v1, 0x15, c);
+    dobjSetPaletteColor(*v1, 0x15, c);
     if (arg2 == 1) {
         (*s0)->unk30->unk0 = 0x100 - c;
         (*v1)->unk30->unk0 = (*s0)->unk30->unk0 - (*v1)->unk30->unk4;

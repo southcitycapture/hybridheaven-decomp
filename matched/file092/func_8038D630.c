@@ -26,7 +26,7 @@ struct func_8038D630_Struct2 {
     u8 unk396;
 };
 
-extern s32 func_8022B640();
+extern s32 battleRand();
 
 void func_8038D630(struct func_8038D630_Struct0 *arg0, struct func_8038D630_Struct1 *arg1, struct func_8038D630_Struct2 *arg2) {
     s32 temp_v0;
@@ -38,7 +38,7 @@ void func_8038D630(struct func_8038D630_Struct0 *arg0, struct func_8038D630_Stru
         arg0->unk9A = arg0->unk9A | 0x20;
     } else {
         arg1->unk2D8 = 0x13;
-        temp_v0 = func_8022B640(5, arg1);
+        temp_v0 = battleRand(5, arg1);
         if (temp_v0 == 0) {
             goto case0;
         }

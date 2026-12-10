@@ -41,12 +41,12 @@ extern struct func_801E5060_StructC *D_8038D8D0;
 s32 func_801E3BAC(s32 arg0, s32 arg1) {
     s32 i;
 
-    func_80005E44(D_8038D8CC, D_8038D88C);
+    dobjCreate(D_8038D8CC, D_8038D88C);
     for (i = 0; i != 4; i++) {
-        func_80005E44(D_8038D8CC, D_8038D89C);
+        dobjCreate(D_8038D8CC, D_8038D89C);
     }
-    func_80005E44(D_8038D8CC, D_8038D88C);
-    func_80006214(D_8038D8CC);
+    dobjCreate(D_8038D8CC, D_8038D88C);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x48A, 0);
     func_8012C89C(D_8038D8CC, 1, 0x48A, 1);
     func_8012C89C(D_8038D8CC, 2, 0x48A, 2);

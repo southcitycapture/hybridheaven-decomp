@@ -1,5 +1,5 @@
 #include "context.h"
-void func_800058DC(s32, void *);
+void gobjSetMidProc(s32, void *);
 void func_800179B0(void *);
 
 typedef struct obj059Main_Inner {
@@ -32,6 +32,6 @@ void obj059Main(s32 arg0, s32 arg1) {
         D_801BBBF0.inner->b = 0.0f;
         func_800179B0(D_80252A44);
         func_801FBB30();
-        func_800058DC(arg0, func_802478B4);
+        gobjSetMidProc(arg0, func_802478B4);
     }
 }

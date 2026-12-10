@@ -8,7 +8,7 @@ typedef struct func_8024388C_StructD {
 
 extern void func_8012636C(void *, s32);
 extern void func_8013A1B4();
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80243930();
 extern func_8024388C_StructD D_8017DC2C;
 
@@ -22,5 +22,5 @@ void func_8024388C(u8 *arg0, s32 arg1) {
     arg0[0x94] = 0;
     arg0[0x91] = 0;
     func_8013A1B4(arg1, D_8017DC2C, 0xE00000);
-    func_800058DC(arg0, (void *)func_80243930);
+    gobjSetMidProc(arg0, (void *)func_80243930);
 }

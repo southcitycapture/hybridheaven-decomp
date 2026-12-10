@@ -2,10 +2,10 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC();
+extern void gobjSetMidProc();
 #include "ctxfix.h"
 extern void func_80011198(s32, void *);
-extern void func_8013AE20(void *, s32, s32);
+extern void humanoidSetHandModels(void *, s32, s32);
 extern void func_803602D4();
 extern s32 D_8038CC14;
 extern void func_8036FAA0();
@@ -72,6 +72,6 @@ void func_8036F9B0(void *arg0, s32 arg1) {
     obj->unk84 = 0;
     self->unk2F4 = 0.0f;
     func_80011198(arg1, obj);
-    func_8013AE20(arg0, arg1, 0);
-    func_800058DC((s32) arg0, (void *) func_8036FAA0);
+    humanoidSetHandModels(arg0, arg1, 0);
+    gobjSetMidProc((s32) arg0, (void *) func_8036FAA0);
 }

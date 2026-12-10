@@ -6,7 +6,7 @@
 
 /* One controller's state. Four of them at D_80089474 (= D_800892B0 + 0x1C4, which joyInitControllers indexes).
  * Every field is named from the functions that write it: joyInitControllers (connected), joyReadControllers (held to
- * stickPressed), joySetRepeat = func_80002364 and joyUpdateRepeat (the repeat fields). */
+ * stickPressed), joySetRepeat (main 0x80002364) and joyUpdateRepeat (the repeat fields). */
 typedef struct Joy {
     /* 0x00 */ s16 connected;        /* osContInit answered and errno has no CONT_NO_RESPONSE_ERROR */
     /* 0x02 */ u16 held;             /* OSContPad.button this frame */

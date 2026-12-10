@@ -7,7 +7,7 @@ typedef struct func_801FEC58_Struct {
     u8 unkAB;
 } func_801FEC58_Struct;
 
-extern s8 func_80006214(void *);
+extern s8 gobjCollectDobjs(void *);
 extern s32 func_801FEAE0(void *, u8, s16, s16, s32, s8 *, u8);
 
 void func_801FEC58(arg0, arg1, arg2, arg3, arg4)
@@ -50,6 +50,6 @@ void func_801FEC58(arg0, arg1, arg2, arg3, arg4)
         arg0->unk90++;
     }
     func_801FEAE0(arg0, arg1, arg2, arg3, 0x20, &sp37, arg4);
-    arg0->unkAB = func_80006214(arg0);
+    arg0->unkAB = gobjCollectDobjs(arg0);
     arg0->unk90++;
 }

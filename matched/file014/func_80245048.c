@@ -18,7 +18,7 @@ void func_80245048(struct func_80245048_StructObj *arg0, s32 arg1)
 {
   struct func_80246478_Child *sp2C;
   u16 new_var;
- sp2C = arg0->unk5C; if (func_8012CE9C(arg1, sp2C, *((struct func_802438E4_Table *) (&D_802484C4)), 10) == 0) {
+ sp2C = arg0->unk5C; if (func_8012CE9C(arg1, sp2C, *((struct obj035Think_Table *) (&D_802484C4)), 10) == 0) {
     func_80010550(arg1, sp2C);
     new_var = (*arg0).unkA2--;
     if (new_var == 0)
@@ -41,7 +41,7 @@ void func_80245048(struct func_80245048_StructObj *arg0, s32 arg1)
         sp2C += 0;
         sp2C->unk78 = 1;
         func_801FBB30();
-        func_800058DC(arg0, func_80245144);
+        gobjSetMidProc(arg0, func_80245144);
       }
     }
   }

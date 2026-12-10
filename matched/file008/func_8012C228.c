@@ -35,15 +35,15 @@ typedef struct func_8012C228_StructEntry {
     s32 *unk4;
 } func_8012C228_StructEntry;
 
-extern func_8012C228_StructEntry *D_80171CEC[];
-extern s32 func_8000522C();
+extern func_8012C228_StructEntry *gKindTable[];
+extern s32 resSegToAddr();
 
 void func_8012C228(func_8012C228_StructArg *arg0, s32 arg1, s32 arg2) {
     func_8012C228_StructEntry *temp_v0;
 
     arg0->unk2C |= 0x800;
-    temp_v0 = D_80171CEC[arg1];
-    arg0->unk74 = func_8000522C(*temp_v0->unk0, temp_v0->unk4[arg2], arg2);
+    temp_v0 = gKindTable[arg1];
+    arg0->unk74 = resSegToAddr(*temp_v0->unk0, temp_v0->unk4[arg2], arg2);
     arg0->unk78 = arg0->unk24->unk30->unk4;
     arg0->unk7C = arg0->unk24->unk30->unk8;
     arg0->unk80 = arg0->unk24->unk30->unkC;

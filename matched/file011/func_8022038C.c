@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801BBCCC;
-struct func_8021F9C8_Struct {
+struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
     u8 pad1[0x30 - 0x4];
@@ -11,16 +11,16 @@ struct func_8021F9C8_Struct {
     u8 pad3[0x392 - 0x329];
     u8 unk392;
 };
-extern struct func_8021F9C8_Struct D_801BC03C;
-extern struct func_8021F9C8_Struct D_801BC3D8;
+extern struct battleFighterQuickStep_Struct D_801BC03C;
+extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern u8 D_8022560C(void *);
 extern s32 func_80010550(s32, s32);
-struct func_8021E52C_Struct {
+struct battleFighterTurnToOpponent_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_80011140(s32, s32, struct func_8021E52C_Struct, s32);
+extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
 extern void func_8013A28C();
 extern void func_802237B0(s32, s32);
 extern void func_80224E00(s32, s16);
@@ -31,7 +31,7 @@ struct func_8022038C_StructRotation { u8 pad[0x12]; s16 angle; };
 struct func_8022038C_StructNode { u8 pad[0x2C]; struct func_8022038C_StructRotation *rot; };
 struct func_8022038C_StructObject { struct func_8022038C_StructNode *node; u8 pad[0x58]; s32 data; };
 struct func_8022038C_StructValue {
-    union { struct func_8021E52C_Struct vec; struct { u8 pad[6]; u16 flags; } parts; } u;
+    union { struct battleFighterTurnToOpponent_Struct vec; struct { u8 pad[6]; u16 flags; } parts; } u;
 };
 struct func_8022038C_StructData { u8 pad[0x1C]; struct func_8022038C_StructValue value; };
 struct func_8022038C_StructFlags {
@@ -47,12 +47,12 @@ void func_8022038C(s32 arg0, s32 arg1, s16 arg2)
     s32 data;
     struct func_8022038C_StructFlags *flags;
     s16 turn;
-    struct func_8021E52C_Struct value;
+    struct battleFighterTurnToOpponent_Struct value;
     s16 diff;
     u8 mode;
     s16 delta;
     union { s32 turn2; struct func_8022038C_StructValue **ref; } local;
-    struct func_8021E52C_Struct other;
+    struct battleFighterTurnToOpponent_Struct other;
     struct func_8022038C_StructValue *ptr;
 
     rot = ((struct func_8022038C_StructObject *)arg1)->node->rot;

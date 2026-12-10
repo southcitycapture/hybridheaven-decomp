@@ -33,7 +33,7 @@ typedef struct {
     u8 pad2[0xC];
     func_80008B9C_Inner *p;
 } func_80008B9C_Struct;
-extern s32 func_8000671C();
+extern s32 gmtxAlloc();
 extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
 extern void func_80031F84(s32, s32, s32, s32, f32, f32, f32, f32);
 extern u8 D_800433E0[];
@@ -42,8 +42,8 @@ void func_80008B9C(func_80008B9C_Struct *arg0) {
     s32 sp34;
     s32 sp30;
 
-    sp34 = func_8000671C();
-    sp30 = func_8000671C();
+    sp34 = gmtxAlloc();
+    sp30 = gmtxAlloc();
     arg0->x1c = sp34;
     D_800892B0.arg = (func_80008F30_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);

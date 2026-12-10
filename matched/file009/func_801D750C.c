@@ -13,6 +13,6 @@ void func_801D750C(struct func_801D750C_Struct *arg0, s32 arg1) {
     if (D_801BBCDC[0xA] == 4) {
         arg0->unk91 |= 8;
         arg0->unk9E = 0x76;
-        func_80020718(8);
+        sndPlay(8);
     }
 }

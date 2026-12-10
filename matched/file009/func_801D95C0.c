@@ -9,7 +9,7 @@ struct func_801D95C0_Struct {
     u8 pad3C[0x90 - 0x3C];
     u8 unk90; u8 unk91; u8 pad92; u8 unk93; f32 unk94; s32 unk98;
 };
-extern s32 func_8014F330(void *);
+extern s32 doorIsPlayerTarget(void *);
 extern void func_801C3B7C(s32);
 
 s32 func_801D95C0(struct func_801D95C0_Struct *arg0, s32 arg1) {
@@ -17,7 +17,7 @@ s32 func_801D95C0(struct func_801D95C0_Struct *arg0, s32 arg1) {
     f32 t;
 
     if (func_80133A24(0x7F) != 0) {
-        func_80150314(arg0, 0x2A);
+        doorSetKind(arg0, 0x2A);
         arg0->unk91 = 0;
         arg0->unk98 = func_8012C97C(arg0->unk36, *(u16 *)(D_8018295A + arg0->unk90 * 0x14));
         return 0;
@@ -28,11 +28,11 @@ s32 func_801D95C0(struct func_801D95C0_Struct *arg0, s32 arg1) {
     if (arg0->unk93 != 3) goto end;
     goto c3;
 c0:
-    if (func_8014F330(arg0) != 0) {
+    if (doorIsPlayerTarget(arg0) != 0) {
         func_801C3B7C(0);
         arg0->unk93 = 1;
         arg0->unk94 = 0.0f;
-        func_80020718(0x122);
+        sndPlay(0x122);
     }
     goto end;
 c1:
@@ -47,11 +47,11 @@ c1:
     }
     goto end;
 c2:
-    if (func_8014F330(arg0) != 0) {
+    if (doorIsPlayerTarget(arg0) != 0) {
         func_801C3B7C(0);
         arg0->unk93 = 3;
         arg0->unk94 = 0.0f;
-        func_80020718(0x122);
+        sndPlay(0x122);
     }
     goto end;
 c3:

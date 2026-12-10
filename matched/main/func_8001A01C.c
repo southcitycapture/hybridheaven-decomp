@@ -17,6 +17,6 @@ void func_8001A01C(s32 arg0, s32 arg1) {
         func_8001C0B0(((func_8001A01C_Struct *)(D_8008ED28 + (u8)D_8008EE80 * 12))->unk2,
                       ((func_8001A01C_Struct *)(D_8008ED28 + (u8)D_8008EE80 * 12))->unk4,
                       D_8008EBE7, (u16)func_8001D394(D_8008EBE7, 0xA1FC));
-        func_800058DC(arg0, &func_8001A0A4);
+        gobjSetMidProc(arg0, &func_8001A0A4);
     }
 }

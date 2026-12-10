@@ -68,6 +68,6 @@ void func_802434E0(func_802434E0_Struct_A0 *arg0, func_802434E0_Struct_A1 *arg1)
         FF(0x1FC) = 5.4000001f;
         arg0->unk3C = 0;
         arg0->unkA0 = (-6.5999999f);
-        func_800058DC(arg0, (void (*)(void)) func_8024372C);
+        gobjSetMidProc(arg0, (void (*)(void)) func_8024372C);
     }
 }

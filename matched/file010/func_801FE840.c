@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC();
+extern void gobjSetMidProc();
 struct func_801FE5F0_Sub {
     u8 pad0[0x8];
     u8 unk8;
@@ -55,5 +55,5 @@ void func_801FE840(struct func_801FE5F0_Struct *arg0, struct func_801FE5F0_Obj *
         return;
     }
     arg0->unkB0 = 0;
-    func_800058DC(arg0, func_801FEA04);
+    gobjSetMidProc(arg0, func_801FEA04);
 }

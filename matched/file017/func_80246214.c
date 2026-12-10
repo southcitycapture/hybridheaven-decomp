@@ -13,7 +13,7 @@ typedef struct func_80246214_StructObj {
 
 extern func_80246214_StructGlobal *D_8025DDB0;
 extern void func_80246284(s32 arg0, s32 arg1);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80126944(void);
 extern s32 func_80133A24(u16);
 
@@ -29,6 +29,6 @@ void func_80246214(func_80246214_StructObj *arg0, s32 arg1)
   }
   if (arg0->unk3C++ >= 0x1E)
   {
-    func_800058DC(arg0, func_80246284);
+    gobjSetMidProc(arg0, func_80246284);
   }
 }

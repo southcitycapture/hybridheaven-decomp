@@ -113,7 +113,7 @@ extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern func_80358964_StructA *D_8038CC10;
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 void func_80358964(func_80358964_StructArg *arg0, s32 arg1);
 void func_80358A80(void *arg0, s32 arg1);
 void func_80358B50(func_80358B50_StructArg *arg0, s32 arg1);
@@ -142,25 +142,25 @@ void func_80358820(func_80358820_Arg *arg0, s32 arg1) {
         switch (D_8038CC10->unk30) {
         case 13:
         case 14:
-            func_800058DC(arg0, func_80358964);
+            gobjSetMidProc(arg0, func_80358964);
             break;
         case 15:
-            func_800058DC(arg0, func_80358A80);
+            gobjSetMidProc(arg0, func_80358A80);
             break;
         case 33:
         case 34:
-            func_800058DC(arg0, func_80358B50);
+            gobjSetMidProc(arg0, func_80358B50);
             break;
         case 19:
-            func_800058DC(arg0, func_80358C6C);
+            gobjSetMidProc(arg0, func_80358C6C);
             break;
         case 35:
         case 36:
         case 37:
-            func_800058DC(arg0, func_803591DC);
+            gobjSetMidProc(arg0, func_803591DC);
             break;
         default:
-            func_800058DC(arg0, func_80358A80);
+            gobjSetMidProc(arg0, func_80358A80);
             break;
         }
     }

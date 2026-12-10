@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern s32 func_801C11BC();
 extern void func_801C1A30();
 extern void func_801C17C8();
@@ -19,7 +19,7 @@ void func_801C1A30(s32 arg0, s32 arg1) {
         func_801C11BC(0x64);
     } else {
         ((func_801C1A30_Struct *) D_801CC8A4)->unk90 = 0x64;
-        func_800058DC(D_801CC8A4, (void *) func_801C33C8);
+        gobjSetMidProc(D_801CC8A4, (void *) func_801C33C8);
     }
-    func_800058DC(arg0, (void *) func_801C1A98);
+    gobjSetMidProc(arg0, (void *) func_801C1A98);
 }

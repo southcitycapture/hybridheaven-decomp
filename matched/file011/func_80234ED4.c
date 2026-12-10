@@ -14,7 +14,7 @@ struct func_802348C8_StructNode {
 };
 extern struct func_802348C8_StructNode **D_80240864;
 extern struct func_802348C8_StructNode **D_80240868;
-u8 func_80006214();
+u8 gobjCollectDobjs();
 void func_80234450(void);
 struct func_802348C8_StructArg {
     struct func_802348C8_StructNode *unk0;
@@ -94,23 +94,23 @@ void func_80234ED4(func_80234ED4_Struct *arg0, s32 *arg1, u8 *arg2, u8 arg3, u8 
     x = arg0->unkA2 * -0x118;
     y = (arg0->unkA3 * -9) + 9;
     func_80234450();
-    sp5E = func_80006214(arg0);
+    sp5E = gobjCollectDobjs(arg0);
     switch (arg4) {
     case 1:
         x -= 0x46;
-        sp5D = func_80006214(arg0);
+        sp5D = gobjCollectDobjs(arg0);
         for (i = 0; i < arg0->unkA3; i++) {
             D_8023448C(arg0, arg1, D_8023E400[arg3], x + i * 0x8C, 0, 1, 7);
         }
         func_80234D70((void *)arg0, (void *)arg1[sp5D]);
-        sp5D = func_80006214(arg0);
+        sp5D = gobjCollectDobjs(arg0);
         for (i = 0; i < arg0->unkA3; i++) {
             D_802345B0(arg0, arg1, arg2[i], x + i * 0x8C, 0, 1);
         }
         func_80234DD4((void *)arg0, (void *)arg1[sp5D]);
         break;
     case 2:
-        sp5D = func_80006214(arg0);
+        sp5D = gobjCollectDobjs(arg0);
         for (i = 0; i < arg0->unkA3; i++) {
             D_8023448C(arg0, arg1, D_8023E400[arg3], x, y + i * 0x12, 8, 9);
         }
@@ -126,7 +126,7 @@ void func_80234ED4(func_80234ED4_Struct *arg0, s32 *arg1, u8 *arg2, u8 arg3, u8 
         }
         break;
     case 3:
-        sp5D = func_80006214(arg0);
+        sp5D = gobjCollectDobjs(arg0);
         for (i = 0; i < arg0->unkA3; i++) {
             D_8023448C(arg0, arg1, D_8023E400[arg3], x, y + i * 0x12, 8, 9);
         }

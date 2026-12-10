@@ -1,12 +1,12 @@
 #include "common.h"
-struct func_802438E4_Table {
+struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern struct func_802438E4_Table D_802484DC;
+extern struct obj035Think_Table D_802484DC;
 extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
 typedef struct {
     u8 pad0[0x4];
     f32 unk4;
@@ -18,12 +18,12 @@ typedef struct {
     func_802455D8_Sub *unk2C;
 } func_802455D8_Mid;
 extern func_802455D8_Mid *D_801BBCD0;
-extern void func_800058DC();
+extern void gobjSetMidProc();
 
 extern const u8 D_8024AA2C[];
 extern const u8 D_8024AA64[];
 extern s16 D_801BBD84;
-extern void func_80243820();
+extern void obj035FightStart();
 extern s32 D_8013A334(f32 *, s32, void *, s32);
 typedef struct { u8 pad0[0x30]; f32 unk30; u8 pad1[4]; f32 unk38; } func_8024664C_Sub;
 typedef struct { u8 pad0[0x2C]; func_8024664C_Sub *unk2C; } func_8024664C_Mid;
@@ -40,6 +40,6 @@ void func_8024664C(func_8024664C_Obj *arg0, s32 arg1) {
     if (func_8012CE9C(arg1, sp64, D_802484DC, 0xA) == 0) {
         func_8011AAF4(D_8024AA64, 0x5D6, arg0, 2, 1, 4294967296.0f, arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 4.0f, D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 15.0f, D_801BBCD0->unk2C->unkC, 0.0f, 35.0f, -1, -1);
         D_801BBD84 = 2;
-        func_800058DC(arg0, func_80243820);
+        gobjSetMidProc(arg0, obj035FightStart);
     }
 }

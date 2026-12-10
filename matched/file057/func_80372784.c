@@ -24,8 +24,8 @@ typedef struct func_80372784_Struct {
     f32 unk70;
     f32 unk74;
 } func_80372784_Struct;
-extern s32 func_80006214(void *);
-extern void func_800058DC(void *a0, void *a1);
+extern s32 gobjCollectDobjs(void *);
+extern void gobjSetMidProc(void *a0, void *a1);
 void func_8037296C(struct func_8037296C_Struct *arg0, s32 arg1);
 
 void func_80372784(func_80372784_Struct *arg0, s32 arg1) {
@@ -34,9 +34,9 @@ void func_80372784(func_80372784_Struct *arg0, s32 arg1) {
     f32 scale;
 
     model = arg0->unkC;
-    func_80006214(model);
+    gobjCollectDobjs(model);
     v = func_80372654(arg0->unkC, D_8008DA88);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     arg0->unk6C = v.x;
     arg0->unk70 = v.y;
     arg0->unk74 = v.z;
@@ -44,5 +44,5 @@ void func_80372784(func_80372784_Struct *arg0, s32 arg1) {
     func_801CE1C8(arg0, 0x32, v.x, v.y, v.z, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0, 0x80, 0, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0x80, 2, 0x18, scale, scale, scale, 0.0f, 4);
     scale = 0.06f;
     func_801CE1C8(arg0, 0x31, v.x, v.y, v.z, 0xFF, 0, 0xFF, 0x40, 0xFF, 0xFF, 0, 0x80, 0, 0xFF, 0xFF, 0xC0, 0xFF, 0, 0xFF, 0x40, 1, 0x18, scale, scale, scale, 0.0f, 5);
-    func_800058DC(arg0, func_8037296C);
+    gobjSetMidProc(arg0, func_8037296C);
 }

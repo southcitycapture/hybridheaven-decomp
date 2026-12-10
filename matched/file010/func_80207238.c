@@ -38,7 +38,7 @@ struct func_80207238_Struct3 {
     s32 b;
 };
 extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern u8 D_80217B00[];
 extern f64 D_8021A808;
 extern f64 D_8021A810;
@@ -49,8 +49,8 @@ void func_80207238(struct func_80207238_Struct2 *arg0, struct func_80207238_Stru
 
     sp30 = D_80164F40;
     sp30.unk4 = 0x80000300;
-    func_80005E44(arg0, &sp30);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp30);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 4);
     func_8012D8C8(arg0, 1, 3, 2.0f, 0, 0);
     (*arg1)->unk30->unk24 = 0x60300;
@@ -58,7 +58,7 @@ void func_80207238(struct func_80207238_Struct2 *arg0, struct func_80207238_Stru
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    (*arg1)->unk30->unk18 = (f32)((f64)func_8012C6B4(0x32) / (1000.0) + (0.005));
+    (*arg1)->unk30->unk18 = (f32)((f64)randInt(0x32) / (1000.0) + (0.005));
     v1 = (*arg1)->unk30;
     v1->unk20 = v1->unk18;
     (*arg1)->unk30->unk1C = v1->unk18;

@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern u16 func_80010550(u32 **, void *);
 extern s32 func_800178E8(void);
 extern void func_800179B0(void *);
@@ -22,7 +22,7 @@ s32 arg1;
         if (func_800178E8() != 0) {
             func_8013A1B4(arg1, D_802534D0, 0xFFFFFF);
             func_800179B0(D_802538B8);
-            func_800058DC(arg0, func_8024ADE0);
+            gobjSetMidProc(arg0, func_8024ADE0);
         }
     }
 }

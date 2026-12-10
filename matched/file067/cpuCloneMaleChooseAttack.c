@@ -26,8 +26,8 @@ typedef struct cpuCloneMaleChooseAttack_StructC {
 } cpuCloneMaleChooseAttack_StructC;
 
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 void cpuCloneMaleChooseAttack(cpuCloneMaleChooseAttack_StructA *a, cpuCloneMaleChooseAttack_StructB *b, cpuCloneMaleChooseAttack_StructC *c) {
     if (b->v0 / 5 >= b->v2 && a->vA0 != 0) {
@@ -40,21 +40,21 @@ void cpuCloneMaleChooseAttack(cpuCloneMaleChooseAttack_StructA *a, cpuCloneMaleC
         a->v9A = 8;
     } else if (a->v92 == 0) {
         b->v2D8 = 0;
-        func_80229CE0(a, b, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(a, b, battleRand(2) & 0xFF);
         a->v93 = a->v92++;
     } else {
         s32 t = a->v92;
         if (a->v92 == 1) {
             b->v2D8 = 1;
-            func_80229CE0(a, b, func_8022B640(2) & 0xFF);
+            battleCpuPickTechnique(a, b, battleRand(2) & 0xFF);
             a->v93 = a->v92++;
         } else if (t == 2) {
             b->v2D8 = 0;
-            func_80229CE0(a, b, func_8022B640(2) & 0xFF);
+            battleCpuPickTechnique(a, b, battleRand(2) & 0xFF);
             a->v93 = a->v92++;
         } else if (t == 3) {
             b->v2D8 = 1;
-            func_80229CE0(a, b, func_8022B640(2) & 0xFF);
+            battleCpuPickTechnique(a, b, battleRand(2) & 0xFF);
             a->v93 = a->v92;
             a->v92 = 0;
         }

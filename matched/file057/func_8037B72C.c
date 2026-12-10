@@ -5,7 +5,7 @@ extern f32 func_8001EB64(s16);
 void func_8037B72C(struct func_8037AC58_Struct *arg0, s32 arg1) {
     f32 v;
     if (arg0->unkB0++ >= 0x41) {
-        func_80005700();
+        gobjDestroy();
         return;
     }
     if (func_8001EAD0((s16)((arg0->unkB0 << 8) + 0x800)) < 0.0f) {

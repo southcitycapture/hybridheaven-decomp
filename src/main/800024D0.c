@@ -121,7 +121,7 @@ void contPakRumbleUpdate(void)
     temp_s1 = (s32 *) ((u8 *) &gRumbleReady[0] + var_s3);
     if (((*var_s0) != 0) && ((*temp_s1) != 0))
     {
-      if (func_80002A94(var_s2 & 0xFF) != 0)
+      if (contPakRumbleInit(var_s2 & 0xFF) != 0)
       {
         *temp_s1 = 0;
         *var_s0 = 0;
@@ -142,24 +142,24 @@ void contPakRumbleUpdate(void)
 }
 
 
-s32 func_80002A94(s32);
+s32 contPakRumbleInit(s32);
 
 void contPakRumbleInitAll(void) {
     s32 var_s0;
 
     for (var_s0 = 0; var_s0 != 4; var_s0++) {
-        if (func_80002A94(var_s0 & 0xFF) == 0) {
+        if (contPakRumbleInit(var_s0 & 0xFF) == 0) {
             gRumbleReady[var_s0] = 1;
             gRumbleStopFrames[var_s0] = 3;
         }
     }
 }
 
-#define osMotorInit osMotorInit__func_80002A94
+#define osMotorInit osMotorInit__contPakRumbleInit
 extern s32 osMotorInit();
 
 
-s32 func_80002A94(arg0)
+s32 contPakRumbleInit(arg0)
 u8 arg0;
 {
     s32 ret;
@@ -193,7 +193,7 @@ u8 arg0;
 
 extern s32 __osMotorAccess(void *, s32, s32);
 
-s32 func_80002B44(u8 arg0) {
+s32 contPakRumbleStart(u8 arg0) {
     u32 temp_a2;
 
     temp_a2 = arg0 & 0xFF;
@@ -208,7 +208,7 @@ s32 func_80002B44(u8 arg0) {
 
 
 
-s32 func_80002BAC(u8 arg0) {
+s32 contPakRumbleStop(u8 arg0) {
     if (gRumbleReady[arg0] != 0) {
         gRumbleStopFrames[arg0] = 3;
     }

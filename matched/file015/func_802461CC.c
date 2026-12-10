@@ -1,7 +1,7 @@
 #include "common.h"
 extern void *D_8025A2A4;
-extern void func_800058DC(void *, s32);
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, s32);
+extern void sndPlay(s32);
 extern void func_80133980(s32);
 
 
@@ -42,7 +42,7 @@ void func_802461CC(func_802461CC_StructState *arg0, func_802461CC_StructObj **ar
     func_801C4058(arg0, 0.0f, 0.0f, 11);
     if (count >= 30) {
         if (count == 30) {
-            func_80020718(442);
+            sndPlay(442);
         }
         velocity = arg0->velocity;
         displacement = D_80258B80;
@@ -64,7 +64,7 @@ void func_802461CC(func_802461CC_StructState *arg0, func_802461CC_StructObj **ar
             arg1[0]->flag = 0;
             arg0->count = 0;
             func_80133980(115);
-            func_800058DC(arg0, func_80246388);
+            gobjSetMidProc(arg0, func_80246388);
         }
     }
 }

@@ -36,7 +36,7 @@ s32 func_80376300(s32 arg0) {
 #undef ABS
 #undef D_801BBBF0
 
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 
 typedef struct func_803763D4_StructEntry {
     u8 pad[9];
@@ -72,7 +72,7 @@ void func_803763D4(arg0)
     count = 0;
     for (i = 0; i < 14; i = (i + 1) & 0xFF) {
         if (arg0->flags[i * 6] == 1) {
-            entries[count] = &(*(func_803763D4_StructEntry (*)[14])D_801842A0)[i];
+            entries[count] = &(*(func_803763D4_StructEntry (*)[14])gTechTable)[i];
             count = (count + 1) & 0xFF;
         }
     }
@@ -119,7 +119,7 @@ void func_803764CC(func_803764CC_Arg0 *arg0) {
     count = 0;
     for (i = 0; i < 20; i++) {
         if (*((u8 *)arg0 + i * 6 + 0xFC) == 1) {
-            entries[count++] = (func_803764CC_StructEntry *)(D_801842A0 + i * 0x1C + 0x188);
+            entries[count++] = (func_803764CC_StructEntry *)(gTechTable + i * 0x1C + 0x188);
         }
     }
     D_8038CE18 = count;
@@ -177,8 +177,8 @@ void func_803765D4(func_803765D4_A *arg0) {
         want = 0;
     }
     for (i = 0; i < 20; i++) {
-        if (want == D_801842A0[i * 0x1C + 0x41C] && arg0->flags[i * 6] == 1) {
-            p = &D_801842A0[i * 0x1C];
+        if (want == gTechTable[i * 0x1C + 0x41C] && arg0->flags[i * 6] == 1) {
+            p = &gTechTable[i * 0x1C];
             entries[count] = p + 0x40C;
             count = (count + 1) & 0xFF;
         }
@@ -234,7 +234,7 @@ void func_80376708(arg0)
     count = 0;
     for (i = 0; i < 5; i++) {
         if (arg0->flags[i * 6] == 1) {
-            entries[count] = (func_80376708_StructEntry *)(D_801842A0 + i * 0x1C + 0x63C);
+            entries[count] = (func_80376708_StructEntry *)(gTechTable + i * 0x1C + 0x63C);
             count = (count + 1) & 0xFF;
         }
     }
@@ -286,7 +286,7 @@ void func_803767F4(arg0)
     count = 0;
     for (i = 0; i < 3; i++) {
         if (arg0->flags[i * 6] == 1) {
-            entries[count++] = (func_803767F4_StructEntry *)(D_801842A0 + i * 0x1C + 0x6C8);
+            entries[count++] = (func_803767F4_StructEntry *)(gTechTable + i * 0x1C + 0x6C8);
         }
     }
     D_8038CE18 = count;
@@ -395,10 +395,10 @@ void func_80376900(void *a0) {
         }
     }
     for (i = 0; i < 12; i++) {
-        if ((D_801842A0 + i * 0x1C)[0x72C] == type) {
+        if ((gTechTable + i * 0x1C)[0x72C] == type) {
             if (1 != arg0->flags[6 * i]) continue;
             n = count;
-            entries.items[n] = (func_803767F4_StructEntry *)(D_801842A0 + i * 0x1C + 0x71C);
+            entries.items[n] = (func_803767F4_StructEntry *)(gTechTable + i * 0x1C + 0x71C);
             count = n + 1;
         }
     }

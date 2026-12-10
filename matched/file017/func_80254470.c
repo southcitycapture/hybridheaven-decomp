@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern s32 func_80133A24(s32);
 typedef struct func_80253C20_Inner {
@@ -117,7 +117,7 @@ void func_80254470(func_80253C20_Ctx *arg0, func_80253C20_Args *arg1) {
     if (func_80133A24(0x13D) != 0) {
         arg0->unk90 = 0;
         arg0->unk2C = 0xC00;
-        func_800058DC(arg0, (void *) func_80254808);
+        gobjSetMidProc(arg0, (void *) func_80254808);
         return;
     }
     arg0->unk90++;

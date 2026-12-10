@@ -21,7 +21,7 @@ typedef struct func_801D35BC_Struct {
     u8 unk94;
 } func_801D35BC_Struct;
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_801D3060(f32 *, void *, func_801D35BC_StructObj **);
 extern void func_801D36C0();
 extern func_801D35BC_StructObj *D_8008DA88[];
@@ -41,9 +41,9 @@ void func_801D35BC(func_801D35BC_Struct *arg0, s32 arg1) {
         arg1 = 0;
         if ((s32)arg0->unk94 > 0) {
             do {
-                func_80006214(inner);
+                gobjCollectDobjs(inner);
                 func_801D3060(&pos.x, inner, D_8008DA88);
-                func_80006214(arg0);
+                gobjCollectDobjs(arg0);
                 dest = D_8008DA88[i]->unk30;
                 dest->x = pos.x;
                 dest->y = pos.y;
@@ -55,6 +55,6 @@ void func_801D35BC(func_801D35BC_Struct *arg0, s32 arg1) {
                 arg1 = i;
             } while (i < (s32)arg0->unk94);
         }
-        func_800058DC(arg0, (s32)func_801D36C0);
+        gobjSetMidProc(arg0, (s32)func_801D36C0);
     }
 }

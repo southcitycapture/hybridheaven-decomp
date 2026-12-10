@@ -52,7 +52,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(struct cpuBeastFireMove_StructO *, struct cpuBeastFireMove_StructB *);
+extern s32 battleAngleToOpponent(struct cpuBeastFireMove_StructO *, struct cpuBeastFireMove_StructB *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, u8);
 extern s32 func_802291FC(struct cpuBeastFireMove_StructO *, struct cpuBeastFireMove_StructB *, struct cpuBeastFireMove_StructA *, s32);
@@ -144,7 +144,7 @@ void cpuBeastFireMove(struct cpuBeastFireMove_StructO *arg0, s32 arg1) {
                     a1->flags.byte[2] &= 0xFFFC;
                 }
                 if ((arg0->unk9C & 0xFF) >= 0xC0) {
-                    h = (s16)(func_80228C20(arg0, a1) + sp34) & 0x1FFF;
+                    h = (s16)(battleAngleToOpponent(arg0, a1) + sp34) & 0x1FFF;
                     sp30->unk6 = -func_8001EB64(h) * 40.0f;
                     sp30->unk8 = func_8001EAD0(h) * 40.0f;
                     return;

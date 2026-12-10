@@ -10,8 +10,8 @@ struct func_801E48F0_Struct1 {
 };
 extern struct func_801E48F0_Struct1 *D_8038D8D0;
 typedef struct { s32 words[4]; } func_801E3CA4_Config;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 func_8012CF8C(s32, void *, s32, s32);
 
@@ -30,7 +30,9 @@ typedef struct func_801E3F20_StructT {
     u32 unk24;
     u8 pad28[8];
     u32 unk30;
-    u8 pad34[0x14];
+    u8 pad34[0xC];
+    s32 unk40;
+    u8 pad44[0x4];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
@@ -75,20 +77,20 @@ s32 func_801E3F20(s32 arg0, s32 arg1) {
     func_801E3F20_Cmd c2;
 
     for (i = 0; i < 2; i++) {
-        func_80005E44(D_8038D8CC, (func_801E3CA4_Config *)D_8038D88C);
+        dobjCreate(D_8038D8CC, (func_801E3CA4_Config *)D_8038D88C);
     }
     for (i = 0; i <= 0; i++) {
         c1.cfg = D_801E84E8;
-        func_80005E44(D_8038D8CC, &c1.cfg);
+        dobjCreate(D_8038D8CC, &c1.cfg);
     }
     for (i = 0; i < 2; i++) {
-        func_80005E44(D_8038D8CC, (func_801E3CA4_Config *)D_8038D89C);
+        dobjCreate(D_8038D8CC, (func_801E3CA4_Config *)D_8038D89C);
     }
     for (i = 0; i != 2; i++) {
         c2.cfg = D_801E84F8;
-        func_80005E44(D_8038D8CC, &c2.cfg);
+        dobjCreate(D_8038D8CC, &c2.cfg);
     }
-    func_80006214(D_8038D8CC);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x259, 0);
     func_8012C89C(D_8038D8CC, 1, 0x25D, 0);
     func_8012C89C(D_8038D8CC, 2, 0x43F, 0);
@@ -136,7 +138,7 @@ s32 func_801E3F20(s32 arg0, s32 arg1) {
     GG->unk10->unk30->unk1C = 0.25f;
     GG->unk10->unk30->unk20 = 0.2f;
     GG->unk10->unk30->unk30 = (u32)D_801D9408 | 0x40000000;
-    func_8012CF8C(D_8038D8CC, (u8 *)GG->unk10->unk30 + 0x40, 0x441, 0);
+    func_8012CF8C(D_8038D8CC, &GG->unk10->unk30->unk40, 0x441, 0);
     GG->unk10->unk30->unk24 |= 0x100;
     GG->unk10->unk30->unk48 = 0x75;
     GG->unk10->unk30->unk49 = 0xC7;
@@ -151,7 +153,7 @@ s32 func_801E3F20(s32 arg0, s32 arg1) {
     GG->unk14->unk30->unk1C = 11.0f;
     GG->unk14->unk30->unk20 = 1.0f;
     GG->unk14->unk30->unk30 = (u32)D_801D9408 | 0x40000000;
-    func_8012CF8C(D_8038D8CC, (u8 *)GG->unk14->unk30 + 0x40, 0x440, 0);
+    func_8012CF8C(D_8038D8CC, &GG->unk14->unk30->unk40, 0x440, 0);
     GG->unk14->unk30->unk24 |= 0x100;
     GG->unk14->unk30->unk48 = 0xFF;
     GG->unk14->unk30->unk49 = 0xFF;
@@ -165,7 +167,7 @@ s32 func_801E3F20(s32 arg0, s32 arg1) {
     GG->unk18->unk30->unk1C = 8.0f;
     GG->unk18->unk30->unk20 = 1.0f;
     GG->unk18->unk30->unk30 = (u32)D_801D9408 | 0x40000000;
-    func_8012CF8C(D_8038D8CC, (u8 *)GG->unk18->unk30 + 0x40, 0x440, 0);
+    func_8012CF8C(D_8038D8CC, &GG->unk18->unk30->unk40, 0x440, 0);
     GG->unk18->unk30->unk24 |= 0x100;
     GG->unk18->unk30->unk48 = 0xFF;
     GG->unk18->unk30->unk49 = 0xFF;

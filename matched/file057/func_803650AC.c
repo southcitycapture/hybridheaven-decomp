@@ -15,10 +15,10 @@ typedef struct func_803650AC_G {
     u8 unk1031;
 } func_803650AC_G;
 #define GG ((func_803650AC_G *)&D_801BBBF0)
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern s32 func_801DB6B8(s32 arg0, s32 arg1, s32 arg2);
-extern u8 func_80222E84[];
-extern s32 func_802233B0();
+extern u8 battleFighterDownWaitEnd[];
+extern s32 battleFighterStartKnockOut();
 extern void func_80224E00(s32, s16);
 extern void func_80225540(s32 arg0);
 extern void func_803602D4();
@@ -143,16 +143,16 @@ void func_803650AC(func_803650AC_Arg0 *arg0, s32 arg1) {
         }
         if (self->g == 0) {
             if (self->b != 0 || self->unk2 <= 0) {
-                func_802233B0(arg0, arg1);
+                battleFighterStartKnockOut(arg0, arg1);
             } else if (self->c == 1) {
                 func_803667C4((void *)arg0, arg1);
             } else if (self->c == 4 || self->unk396 != 0) {
                 func_80366B30((void *)arg0, arg1);
             } else {
-                func_800058DC((s32)arg0, func_8036265C);
+                gobjSetMidProc((s32)arg0, func_8036265C);
             }
         } else if (self->b != 0 || self->unk2 <= 0) {
-            func_800058DC((s32)arg0, func_80222E84);
+            gobjSetMidProc((s32)arg0, battleFighterDownWaitEnd);
         } else {
             func_80365FE0((u8 *)arg0, arg1);
         }

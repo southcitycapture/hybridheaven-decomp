@@ -56,5 +56,5 @@ case2:
 done:
     func_8001B204(5, 0x73, 0xA8, D_801CF07C);
     func_8001B204(6, 0, 0, D_801CF084);
-    func_800058DC(arg0, func_801C5378);
+    gobjSetMidProc(arg0, func_801C5378);
 }

@@ -23,10 +23,10 @@ typedef struct cpuHorseManChooseAttack_StructC {
     u8 unk2D9;
 } cpuHorseManChooseAttack_StructC;
 
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 void cpuHorseManChooseAttack(cpuHorseManChooseAttack_StructA *arg0, cpuHorseManChooseAttack_StructC *arg1, cpuHorseManChooseAttack_StructB *arg2) {
     if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
@@ -35,14 +35,14 @@ void cpuHorseManChooseAttack(cpuHorseManChooseAttack_StructA *arg0, cpuHorseManC
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = (s16) (arg0->unk9A | 2);
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
-    } else if (func_8012C6B4(3) == 0) {
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
+    } else if (randInt(3) == 0) {
         arg1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 0);
+        battleCpuPickTechnique(arg0, arg1, 0);
         arg0->unk92 = 0;
     } else {
         arg1->unk2D8 = 1;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
         arg0->unk92 = 1;
     }
     arg0->unkA1 = arg1->unk2D8;

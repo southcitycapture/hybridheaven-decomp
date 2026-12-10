@@ -6,13 +6,13 @@ extern u8 D_80388E98[];
 extern f32 D_80389B04;
 extern void func_8012D918(void *, s32, s32, s32, s32);
 
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 void func_80381D78(struct func_80381D78_A0 *arg0, struct func_80381D78_Out **arg1) {
     struct func_803813A8_Struct16 sp28;
     sp28 = D_80164F40;
     sp28.b = 0x80000300;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 2);
     func_8012D918(arg0, 1, 0, 0, 0);
     (*arg1)->unk30->unk24 = 0x300;
@@ -20,9 +20,9 @@ void func_80381D78(struct func_80381D78_A0 *arg0, struct func_80381D78_Out **arg
     (*arg1)->unk30->unk4 = arg0->unk94;
     (*arg1)->unk30->unk8 = arg0->unk98;
     (*arg1)->unk30->unkC = arg0->unk9C;
-    (*arg1)->unk30->unk10 = func_8012C6B4(0x2000);
-    (*arg1)->unk30->unk12 = func_8012C6B4(0x2000);
-    (*arg1)->unk30->unk14 = func_8012C6B4(0x2000);
+    (*arg1)->unk30->unk10 = randInt(0x2000);
+    (*arg1)->unk30->unk12 = randInt(0x2000);
+    (*arg1)->unk30->unk14 = randInt(0x2000);
     (*arg1)->unk30->unk18 = 0.00999999978f;
     (*arg1)->unk30->unk1C = 0.00999999978f;
     (*arg1)->unk30->unk20 = 0.00999999978f;

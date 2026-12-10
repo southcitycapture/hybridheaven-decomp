@@ -13,7 +13,7 @@ struct func_80384514_Struct {
 void func_80384514(struct func_80384514_Struct *arg0, s32 arg1) {
     s32 temp_v0;
     s32 var_s0;
-    extern void func_80005670();
+    extern void gobjCreateChild();
 
     temp_v0 = arg0->unkB0-- == 0;
     var_s0 = 0;
@@ -28,6 +28,6 @@ block_5:
         func_8001B204(var_s0 & 0xFF, 0, 0, D_8038CB10);
         var_s0 = (var_s0 + 1) & 0xFF;
     } while (var_s0 < 6);
-    func_80005670(arg0->unkC, D_80389B78);
-    func_80005700(arg0);
+    gobjCreateChild(arg0->unkC, D_80389B78);
+    gobjDestroy(arg0);
 }

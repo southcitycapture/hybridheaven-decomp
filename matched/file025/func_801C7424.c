@@ -13,8 +13,8 @@ typedef struct func_801C6580_Struct5 {
     func_801C6580_Struct4 *unk2C;
 } func_801C6580_Struct5;
 extern func_801C6580_Struct5 *D_801BBCD8;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
@@ -79,8 +79,8 @@ extern void D_800058DC(void *, void *, u32);
 void func_801C7424(func_801C6580_Struct *arg0, func_801C6580_Struct2 **arg1) {
     struct { f32 a; f32 z; f32 x; f32 d; } v;
 
-    func_80005E44(arg0, D_801DA5D8);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_801DA5D8);
+    gobjCollectDobjs(arg0);
     (*arg1)->unk30->unk30 = 0;
     (*arg1)->unk30->unk28 = D_801D9B60;
     (*arg1)->unk30->unk0 = 0;

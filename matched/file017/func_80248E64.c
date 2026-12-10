@@ -77,6 +77,6 @@ void func_80248E64(func_80248E64_StructObj *arg0, func_80248E64_StructHold **arg
         sp60.unkC = 0x14;
         sp60.unk8 = 1.0f;
         func_801C2F0C(3, &sp60);
-        func_800058DC(arg0, func_802490A4);
+        gobjSetMidProc(arg0, func_802490A4);
     }
 }

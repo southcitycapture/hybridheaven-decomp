@@ -10,19 +10,19 @@ typedef struct {
     func_802455D8_Sub *unk2C;
 } func_802455D8_Mid;
 extern func_802455D8_Mid *D_801BBCD0;
-struct func_802438E4_Table {
+struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern struct func_802438E4_Table D_8024850C;
+extern struct obj035Think_Table D_8024850C;
 extern s16 D_8024AB46;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern u16 func_80010454(u32 **, void *, u32);
 extern void func_80010550(s32, void *);
-extern s32 func_8012CF10(s32, void *, struct func_802438E4_Table, s32, s32);
+extern s32 func_8012CF10(s32, void *, struct obj035Think_Table, s32, s32);
 extern void *func_8013A334(void *, void *, void *, u16);
-struct func_80242890_Struct_Sub {
+struct obj035CheckEvents_Struct_Sub {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -30,15 +30,15 @@ struct func_80242890_Struct_Sub {
     u8 pad1[0x2];
     s16 unk12;
 };
-struct func_80242890_Struct_Mid {
+struct obj035CheckEvents_Struct_Mid {
     u8 pad0[0x2C];
-    struct func_80242890_Struct_Sub *unk2C;
+    struct obj035CheckEvents_Struct_Sub *unk2C;
 };
-struct func_80242890_Struct_Obj {
+struct obj035CheckEvents_Struct_Obj {
     u8 pad0[0x24];
-    struct func_80242890_Struct_Mid *unk24;
+    struct obj035CheckEvents_Struct_Mid *unk24;
 };
-s32 func_80242890(struct func_80242890_Struct_Obj *arg0);
+s32 obj035CheckEvents(struct obj035CheckEvents_Struct_Obj *arg0);
 extern void func_80244518();
 extern void func_8037BB4C(s16, f32, f32, s16);
 
@@ -65,7 +65,7 @@ void func_80244328(arg0, arg1)
 
     s.p = arg0->unk5C;
     func_80244328_Arg0 = arg0;
-    if (func_80242890((struct func_80242890_Struct_Obj *)arg0) != 0) return;
+    if (obj035CheckEvents((struct obj035CheckEvents_Struct_Obj *)arg0) != 0) return;
     func_8013A334(s.v, arg1, s.p, 0xC);
     o = func_80244328_Arg0;
     if (o->unk94 != 0) {
@@ -85,7 +85,7 @@ void func_80244328(arg0, arg1)
         if (((func_80244328_StructA1 *)arg1)->unk18->unk2C->unk6A != 0) {
             s.p->unk78 = 1;
             func_80244328_Arg0->unk94 = 0x40;
-            func_800058DC((void *)func_80244328_Arg0, func_80244518);
+            gobjSetMidProc((void *)func_80244328_Arg0, func_80244518);
         }
     }
 }

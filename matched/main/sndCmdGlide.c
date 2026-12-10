@@ -5,7 +5,7 @@ extern void *D_800CBDA4;
 
 /* GGA: sndCmdGlide */
 void sndCmdGlide(void) {
-    ((u8 *) D_800CBDA4)[0x8C] = 1;
-    *(s16 *) ((u8 *) D_800CBDA4 + 0x8A) = *D_800CBDA0;
+    ((SndTrack *)D_800CBDA4)->glideOn = 1;
+    ((SndTrack *)D_800CBDA4)->bendAmount = *D_800CBDA0;
     D_800CBDA0 += 1;
 }

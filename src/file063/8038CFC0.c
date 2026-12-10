@@ -2,13 +2,13 @@
 
 #define cpuFile063Move cpuFile063Move__cpuFile063MoveInit
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500(u8 *);
 extern void cpuFile063Move();
 
 void cpuFile063MoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &cpuFile063Move);
+    gobjSetMidProc(arg0, &cpuFile063Move);
 }
 #undef cpuFile063Move
 
@@ -94,7 +94,7 @@ extern u8 D_801BBCAC[];
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern s32 func_80228E5C();
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -205,7 +205,7 @@ void cpuFile063Move(cpuFile063Move_StructA *arg0, s32 arg1) {
                 if (a->u30.b.bf22 == 2) {
                     a->u30.b.bf22 = 0;
                 }
-                t = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+                t = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
                 if (D_801BBBF0.unkB90 > (35.0)) {
                     arg0->unk9A = 30;
                 }
@@ -248,8 +248,8 @@ struct cpuFile063ChooseAttack_Struct2 {
 };
 
 void func_80229404(void *arg0);
-void func_80229CE0(void *arg0, void *arg1, s32 arg2);
-s32 func_8022B640(s32 arg0);
+void battleCpuPickTechnique(void *arg0, void *arg1, s32 arg2);
+s32 battleRand(s32 arg0);
 
 void cpuFile063ChooseAttack(struct cpuFile063ChooseAttack_Struct0 *arg0, struct cpuFile063ChooseAttack_Struct1 *arg1, struct cpuFile063ChooseAttack_Struct2 *arg2) {
     if ((arg1->unk2 < ((s16) arg1->unk0 / 5)) && (arg0->unkA0 != 0)) {
@@ -263,19 +263,19 @@ void cpuFile063ChooseAttack(struct cpuFile063ChooseAttack_Struct0 *arg0, struct 
     } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg0->unk9A = (s16) (arg0->unk9A | 2);
         arg1->unk2D8 = 2U;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
-    } else if (func_8022B640(2) != 0) {
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
+    } else if (battleRand(2) != 0) {
         arg1->unk2D8 = 0U;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     } else {
         arg1->unk2D8 = 1U;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     }
     arg0->unkA1 = (u8) arg1->unk2D8;
     arg0->unkA2 = (u8) arg1->unk2D9;
 }
 
-#define func_800058DC func_800058DC__cpuFile063AttackThinkInit
+#define gobjSetMidProc gobjSetMidProc__cpuFile063AttackThinkInit
 #define cpuFile063ChooseAttack cpuFile063ChooseAttack__cpuFile063AttackThinkInit
 #define cpuFile063AttackThink cpuFile063AttackThink__cpuFile063AttackThinkInit
 
@@ -293,7 +293,7 @@ extern s32 D_801BBCCC;
 extern u8 cpuFile063AttackThink[];
 
 void cpuFile063ChooseAttack();
-void func_800058DC();
+void gobjSetMidProc();
 
 void cpuFile063AttackThinkInit(struct cpuFile063AttackThinkInit_Struct *arg0, s32 arg1) {
     u8 *var_a1;
@@ -313,9 +313,9 @@ void cpuFile063AttackThinkInit(struct cpuFile063AttackThinkInit_Struct *arg0, s3
     arg0->unk93 = 0;
     arg0->unkA0 = 3;
     cpuFile063ChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuFile063AttackThink);
+    gobjSetMidProc(arg0, cpuFile063AttackThink);
 }
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef cpuFile063ChooseAttack
 #undef cpuFile063AttackThink
 
@@ -377,7 +377,7 @@ void cpuFile063AttackThink(cpuFile063AttackThink_StructA *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuFile063AttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (a1->unk2 < a1->unk0 / 5 && arg0->unkA0 != 0 && !(arg0->unk9A & 0x20)) {

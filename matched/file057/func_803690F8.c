@@ -10,9 +10,9 @@ typedef struct func_803690F8_Struct {
 } func_803690F8_Struct;
 
 extern void func_80225540();
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void func_80365FE0(s32, s32);
-extern void func_80222E84();
+extern void battleFighterDownWaitEnd();
 extern void func_8036648C();
 
 void func_803690F8(s32 arg0, s32 arg1) {
@@ -34,13 +34,13 @@ void func_803690F8(s32 arg0, s32 arg1) {
         if (((var_v0->unk30 * 2) >> 0x1E) == 0) {
             *(u8 *) &var_v0->unk30 = (u8) ((*(u8 *) &var_v0->unk30 & 0xFF9F) | 0x20);
         }
-        func_800058DC(arg0, &func_80222E84);
+        gobjSetMidProc(arg0, &battleFighterDownWaitEnd);
         return;
     }
     var_v0->unk2FA = 0;
     *(u8 *) &var_v0->unk30 = (u8) (*(u8 *) &var_v0->unk30 & 0xFFFE);
     if ((var_v1->unk2 <= 0) || (((var_v1->unk30 * 2) >> 0x1E) != 0)) {
-        func_800058DC(arg0, &func_8036648C);
+        gobjSetMidProc(arg0, &func_8036648C);
         return;
     }
     func_80365FE0(arg0, arg1);

@@ -22,7 +22,7 @@ void func_802474E4(func_802474E4_Struct *arg0, s32 arg1) {
         temp_v1_2 = (arg0->unk24->unk2C->unk12 - func_8001EF38(D_801BBCD0->unk2C->unk4 - arg0->unk24->unk2C->unk4, D_801BBCD0->unk2C->unkC - arg0->unk24->unk2C->unkC)) & 0x1FFF & 0xFFFF;
         if ((temp_v1_2 < 0x200) || ((temp_v1_2 >= 0x1E01) && (temp_v1_2 < 0x1FFF))) {
             sp28->unk78 = 1;
-            func_800058DC(arg0, (void *)func_8024564C);
+            gobjSetMidProc(arg0, (void *)func_8024564C);
         }
         func_8012A94C(arg0, 0x40);
     }

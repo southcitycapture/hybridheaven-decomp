@@ -1,7 +1,7 @@
 #include "context.h"
 
 
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern func_801BFF20_Struct *D_801D8D60;
 
 extern s32 func_801C00B8(void);
@@ -17,6 +17,6 @@ void func_801BFF20(void) {
     func_801C0FA8();
     func_801C0A30();
     func_801C0C44();
-    func_80005700(D_801D8D60->unk8);
+    gobjDestroy(D_801D8D60->unk8);
     D_801D8D60->unk8 = 0;
 }

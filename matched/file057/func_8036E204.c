@@ -27,19 +27,19 @@ void func_8036E204(s32 arg0, s32 arg1) {
             return;
         }
         if ((*(u16 *)((u8 *)v0 + 0x30) & 7) == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         func_80224AC4(arg0, 0, a2, &D_801BBBF0);
         if ((a2->c == 0) || (a2->b != 0) || (a2->unk2 <= 0)) {
             func_80011198(arg1, sp44);
-            func_800058DC(arg0, func_8021E59C);
+            gobjSetMidProc(arg0, battleFighterControl);
             return;
         }
         sp30 = func_80225664(arg0, 0x019001C0);
         *(f32 *)&sp30.w[2] = (1.2f);
         if (func_80011140(arg1, sp44, sp30, 5) != 0) {
-            func_800058DC(arg0, func_8036E39C);
+            gobjSetMidProc(arg0, func_8036E39C);
         }
     }
 }

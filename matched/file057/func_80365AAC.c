@@ -19,11 +19,11 @@ typedef struct func_803650AC_G {
     u8 unk1031;
 } func_803650AC_G;
 #define GG ((func_803650AC_G *)&D_801BBBF0)
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern u16 func_80011590(s32);
 extern s32 func_801DB6B8(s32 arg0, s32 arg1, s32 arg2);
 extern u16 func_801DFE28(s32);
-extern u8 func_80222E84[];
+extern u8 battleFighterDownWaitEnd[];
 extern void func_80224E00(s32, s16);
 extern void func_80225540(s32 arg0);
 extern void func_80226710(void *, s32, f32);
@@ -129,9 +129,9 @@ void func_80365AAC(s32 arg0, void **arg1)
         func_80225540(arg0);
         p = (func_80365AAC_StructSub *) ((func_80365AAC_StructWord *) s)->word;
         if ((((u32) p << 1) >> 30) || (s->unk2 <= 0)) {
-            func_800058DC(arg0, func_80222E84);
+            gobjSetMidProc(arg0, battleFighterDownWaitEnd);
         } else if (!(((u32) p << 11) >> 30)) {
-            func_800058DC(arg0, func_8036265C);
+            gobjSetMidProc(arg0, func_8036265C);
         } else {
             func_80365FE0(arg0, (s32) arg1);
         }

@@ -12,7 +12,7 @@ typedef struct func_8012D7A8_Struct {
     s32 unk2C;
 } func_8012D7A8_Struct;
 
-extern void func_8012D40C(void *, s32);
+extern void dobjTexAnimStep(void *, s32);
 
 void func_8012D7A8(arg0)
     void *arg0;
@@ -27,7 +27,7 @@ void func_8012D7A8(arg0)
         var_s0 = obj->unk24;
         if (var_s0 != NULL) {
             do {
-                func_8012D40C(obj, var_s1 & 0xFF);
+                dobjTexAnimStep(obj, var_s1 & 0xFF);
                 var_s0 = var_s0->unk10;
                 var_s1 = (var_s1 + 1) & 0xFF;
             } while (var_s0 != NULL);

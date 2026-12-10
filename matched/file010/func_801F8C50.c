@@ -14,10 +14,10 @@ extern func_801F4AA0_Struct D_80216EE8;
 extern f32 D_8021B028;
 extern f32 D_8021B02C;
 extern f32 D_8021B030;
-void func_800058DC(void *, s32);                    /* extern */
+void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 func_80010550();
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
+extern void mathRotVecEuler(s32, u16, s32, f32 *, f32 *, f32 *);
 typedef struct func_801F5F5C_Inner {
     u8 pad0[0x14];
     s32 unk14;
@@ -34,7 +34,7 @@ void func_801F5F5C(func_801F5F5C_Struct *arg0, s32 arg1);
 struct func_801F8C50_Arg { u8 pad0[0x3C]; u16 unk3C; u8 pad1[0x1E]; s32 unk5C; };
 extern u8 D_80218A84[];
 extern f64 D_80218D10;
-extern void func_801477C4(void *, f32);
+extern void plVecScale(void *, f32);
 extern s32 func_801FA2E0();
 
 void func_801F8C50(struct func_801F8C50_Arg *arg0, s32 arg1) {
@@ -50,8 +50,8 @@ void func_801F8C50(struct func_801F8C50_Arg *arg0, s32 arg1) {
     (&D_8021B028)[0] = D_801BBCD8->unk2C->f30 - sp70[0];
     (&D_8021B028)[1] = D_801BBCD8->unk2C->f34 - sp70[1];
     (&D_8021B028)[2] = D_801BBCD8->unk2C->f38 - sp70[2];
-    func_801477C4(&D_8021B028, 1.01f);
-    func_80130AA0(0, 0x50, 0, &D_8021B028, &D_8021B02C, &D_8021B030);
+    plVecScale(&D_8021B028, 1.01f);
+    mathRotVecEuler(0, 0x50, 0, &D_8021B028, &D_8021B02C, &D_8021B030);
     x = sp70[0];
     y = sp70[1];
     z = sp70[2];
@@ -64,7 +64,7 @@ void func_801F8C50(struct func_801F8C50_Arg *arg0, s32 arg1) {
         func_80010550(arg1, sp7C);
         func_801FA2E0();
         if (arg0->unk3C-- == 0) {
-            func_800058DC(arg0, (s32)func_801F5F5C);
+            gobjSetMidProc(arg0, (s32)func_801F5F5C);
         }
     }
 }

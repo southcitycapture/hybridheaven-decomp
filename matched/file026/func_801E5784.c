@@ -15,9 +15,9 @@ extern struct func_801E5784_D func_801DAC30;
 #define OBJ (*(struct func_801E5784_S1 **)&D_801DAC4C)
 
 s32 func_801E5784(s32 arg0, s32 arg1) {
-    func_80005E44(func_801DAC30.u18, func_801DABDC + 0x14);
-    func_80005E44(func_801DAC30.u18, func_801DABDC + 0x24);
-    func_80006214(func_801DAC30.u18);
+    dobjCreate(func_801DAC30.u18, func_801DABDC + 0x14);
+    dobjCreate(func_801DAC30.u18, func_801DABDC + 0x24);
+    gobjCollectDobjs(func_801DAC30.u18);
     GP5784 = (struct func_801E5784_W *)D_801E0D10;
     {
         struct func_801E5784_W *_g = GP5784;

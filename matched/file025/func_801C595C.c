@@ -3,7 +3,7 @@
 #define LQ(p, l) p##_##l
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
-extern void func_80005700();
+extern void gobjDestroy();
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 struct func_801C2E9C_Struct {
     u8 pad0[0x30];
@@ -34,7 +34,7 @@ void func_801C595C(func_801C595C_Struct *arg0, struct func_801C2E9C_Struct **arg
         if (arg0->unkB0 >= 4) {
             arg0->unkB0 = 0;
             if (++arg0->unkA9 >= arg0->unkAA) {
-                func_80005700(arg0);
+                gobjDestroy(arg0);
             }
         }
         break;
@@ -44,7 +44,7 @@ void func_801C595C(func_801C595C_Struct *arg0, struct func_801C2E9C_Struct **arg
         if (arg0->unkB0 >= 4) {
             arg0->unkB0 = 0;
             if (++arg0->unkA9 >= arg0->unkAA) {
-                func_80005700(arg0);
+                gobjDestroy(arg0);
             }
         }
         break;
@@ -54,7 +54,7 @@ void func_801C595C(func_801C595C_Struct *arg0, struct func_801C2E9C_Struct **arg
         if (arg0->unkB0 >= 4) {
             arg0->unkB0 = 0;
             if (++arg0->unkA9 >= arg0->unkAA) {
-                func_80005700(arg0);
+                gobjDestroy(arg0);
             }
         }
         break;

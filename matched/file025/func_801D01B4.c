@@ -37,16 +37,16 @@ struct func_801D01B4_A0 {
     u8 pad[0x5C];
     struct func_801D01B4_In *unk5C;
 };
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801D01B4(struct func_801D01B4_A0 *arg0, struct func_801CEA50_O *arg1) {
     struct func_801CEA50_F3 *p;
 
     if (func_801CC540() != 0) {
-        func_800058DC(arg0, (void (*)(void))D_801D01B4);
+        gobjSetMidProc(arg0, (void (*)(void))D_801D01B4);
         return;
     }
     if (D_801DAF18 != 0) {
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8013A28C(D_8008DA88, *(struct func_801CEA50_S3 *)D_801DAF18);
         p = (struct func_801CEA50_F3 *)arg0->unk5C;
         ((struct func_801D01B4_In *)p)->unk76 = 1;

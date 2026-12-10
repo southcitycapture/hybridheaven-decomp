@@ -3,7 +3,7 @@
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 typedef struct func_80360EF8_Struct {
     s32 unk0;
     s32 unk4;
@@ -35,7 +35,7 @@ void func_80360EF8(s32 arg0, s32 arg1) {
     if (func_80224F5C(arg0, arg1) == 0) {
         func_802256E4(&sp18, arg0, 0x1D);
         func_8013A28C(arg1, sp18);
-        func_800058DC(arg0, (void (*)(void))func_80360F9C);
+        gobjSetMidProc(arg0, (void (*)(void))func_80360F9C);
     }
     state->unk392 = 0;
 }

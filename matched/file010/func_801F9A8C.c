@@ -9,7 +9,7 @@ struct func_801F3FFC_Node {
 };
 extern struct func_801F3FFC_Node *D_801BBCD0;
 extern void (*D_80216D10[])(void *, s32);
-void func_800058DC(void *, s32);                    /* extern */
+void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 func_80010550();
 typedef struct func_801F4170_Inner {
     u8 pad0[8];
@@ -52,6 +52,6 @@ void func_801F9A8C(struct func_801F9A8C_Arg *arg0, s32 arg1) {
             func_801F536C();
         }
         arg0->u44 = 0.0f;
-        func_800058DC(arg0, (s32)func_801F9BC8);
+        gobjSetMidProc(arg0, (s32)func_801F9BC8);
     }
 }

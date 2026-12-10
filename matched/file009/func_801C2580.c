@@ -38,7 +38,7 @@ extern void func_801C3BAC(u16);
 extern void func_801C3B2C(s32);
 extern void func_801C3BF0(void);
 extern u16 func_801C3B5C(void);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801E5010(void *, s32);
 extern void func_8013A1B4();
 extern void func_801C2820();
@@ -63,7 +63,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         func_801C3BF0();
         arg0->flags |= 0x40;
         func_801C3B5C();
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
         break;
     case 2:
         arg0->flags &= ~0x4000;
@@ -72,7 +72,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk6 = D_801BBBF0.second;
         param->unk8 = D_801BBBF0.value2;
         state->active = 1;
-        func_800058DC(arg0, func_801C2820);
+        gobjSetMidProc(arg0, func_801C2820);
         break;
     case 3:
         param->unk0 = D_801BBBF0.data;
@@ -80,7 +80,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk6 = D_801BBBF0.first;
         param->unk8 = D_801BBBF0.value;
         state->active = 1;
-        func_800058DC(arg0, func_801C29BC);
+        gobjSetMidProc(arg0, func_801C29BC);
         break;
     case 4:
         arg0->flags &= ~0x4000;
@@ -90,7 +90,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk8 = D_801BBBF0.value;
         state->active = 1;
         func_8013A1B4(arg1, *param, 0xFFFFFF);
-        func_800058DC(arg0, func_801C2A74);
+        gobjSetMidProc(arg0, func_801C2A74);
         break;
     case 5:
         param->unk0 = D_801BBBF0.data;
@@ -98,7 +98,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk6 = D_801BBBF0.first;
         param->unk8 = D_801BBBF0.value;
         state->active = 1;
-        func_800058DC(arg0, func_801C2B00);
+        gobjSetMidProc(arg0, func_801C2B00);
         break;
     case 6:
         arg0->flags &= ~0x4000;
@@ -107,12 +107,12 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk6 = D_801BBBF0.second;
         param->unk8 = D_801BBBF0.value2;
         state->active = 1;
-        func_800058DC(arg0, func_801C2C80);
+        gobjSetMidProc(arg0, func_801C2C80);
         break;
     default:
         func_801C3B10(0);
         func_801C3BAC(0);
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
         break;
     }
 }

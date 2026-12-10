@@ -2,9 +2,9 @@
 
 extern u8 D_80164F40[];
 extern u8 D_80250FA0[];
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001F74C();
 extern s32 func_80126CC0(s32, void *);
 extern void func_80126EAC();
@@ -34,8 +34,8 @@ typedef struct obj137Init_Outer {
     u8 pad0[0x30];
     obj137Init_Inner *unk30;
 } obj137Init_Outer;
-extern void func_802445E8();
-extern void func_80244720();
+extern void obj137WaitFlag1A6();
+extern void obj137AtBottom();
 void obj137Init(obj137Init_Arg0 *arg0, obj137Init_Outer **arg1) {
     obj137Init_Copy sp28;
 
@@ -44,7 +44,7 @@ void obj137Init(obj137Init_Arg0 *arg0, obj137Init_Outer **arg1) {
         sp28 = *(obj137Init_Copy *) D_80164F40;
         sp28.w[1] = 0x80000600;
         func_80005F6C(arg0, &sp28);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x502, 2);
         func_8012D918(arg0, 0x500, 4, 0, 0);
         (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x4100;
@@ -56,9 +56,9 @@ void obj137Init(obj137Init_Arg0 *arg0, obj137Init_Outer **arg1) {
         (*arg1)->unk30->unk4F = 0xFF;
         arg0->unk9C = 0.246000007f;
         if (func_80133A24(0x1A6) != 0) {
-            func_800058DC((s32) arg0, func_80244720);
+            gobjSetMidProc((s32) arg0, obj137AtBottom);
             return;
         }
-        func_800058DC((s32) arg0, func_802445E8);
+        gobjSetMidProc((s32) arg0, obj137WaitFlag1A6);
     }
 }

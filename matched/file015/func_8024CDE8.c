@@ -29,7 +29,7 @@ void func_8024CDE8(func_8024CDE8_Struct *arg0, s32 arg1) {
         func_800179B0(D_80253E2C);
         func_8015115C(D_8025A2D4, D_80253980);
         arg0->unk92 = 0;
-        func_80006214(arg0);
-        func_800058DC(arg0, func_8024CF30);
+        gobjCollectDobjs(arg0);
+        gobjSetMidProc(arg0, func_8024CF30);
     }
 }

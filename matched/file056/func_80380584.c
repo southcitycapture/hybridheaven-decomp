@@ -44,33 +44,33 @@ void func_80380584(struct func_80380584_Obj *arg0, s32 arg1) {
     }
     g = arg0->unkA4->unk4;
     if (g & 0x8000) {
-        func_801471DC(D_8038A9B0);
-        func_80147DCC(2);
+        dobjListDestroy(D_8038A9B0);
+        msgClearLinesFrom(2);
         D_8038A9B8 = (void *)func_8037DC30((s32)arg0, 0x78, 0x28);
         func_8001B204(2, 0x7D0, 0x28, D_80389A24, 0xFF, 0, D_80388C04[arg0->unk97]);
         if (arg0->unk97 < 2) {
             arg0->unk91 = 2;
             func_8037E630(arg0, arg1);
             func_80020744(0x104);
-            func_800058DC(arg0, func_80380778);
+            gobjSetMidProc(arg0, func_80380778);
             return;
         }
         func_8037E920(arg0, arg1);
         func_80020744(0x104);
-        func_800058DC(arg0, func_80380908);
+        gobjSetMidProc(arg0, func_80380908);
         return;
     }
     if (g & 0x4000) {
-        func_80147DCC(2);
+        msgClearLinesFrom(2);
         arg0->unk3C = 0;
         arg0->unk97 = 3;
-        func_801471DC((s32)D_8038A9B8);
-        func_800058DC(arg0, func_803804F0);
+        dobjListDestroy((s32)D_8038A9B8);
+        gobjSetMidProc(arg0, func_803804F0);
         return;
     }
     if (g & 0x1000) {
-        func_80148E44(arg0);
-        func_80148FC4(arg0, func_8014AB48, 4, 1);
+        itemMenuClear(arg0);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 4, 1);
         return;
     }
 end:

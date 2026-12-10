@@ -54,7 +54,7 @@ void cpuAlienBoss2AttackThink(cpuAlienBoss2AttackThink_StructO *arg0, void *arg1
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkAC = D_8038DA0C;
         arg0->unkB0 = D_8038DA0C;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (a1->flag && !(arg0->unk9A & 2)) {

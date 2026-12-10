@@ -28,7 +28,7 @@ struct func_80242C60_Cfg {
     s32 unk8;
 };
 extern struct func_80242C60_Cfg D_80258D8C;
-void func_800058DC(void *, void (*)());
+void gobjSetMidProc(void *, void (*)());
 extern s32 func_80010550();
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8012A94C(void *, s32);
@@ -85,7 +85,7 @@ void func_80243E0C(struct func_80243E0C_StructObj *arg0, s32 arg1) {
         angle = (arg0->unk24->unk2C->unk12 - func_8001EF38(pos0->unk4 - pos1->unk4, pos0->unkC - pos1->unkC)) & 0x1FFF & 0xFFFF;
         if (angle < 0x200 || (angle >= 0x1E01 && angle < 0x1FFF)) {
             sp20->unk78 = 1;
-            func_800058DC(arg0, func_80242E5C);
+            gobjSetMidProc(arg0, func_80242E5C);
         }
         func_8012A94C(arg0, 0x40);
     }

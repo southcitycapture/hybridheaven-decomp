@@ -1,6 +1,6 @@
 #include "common.h"
 extern struct func_802490EC_StructGlobal *D_8025DDD0;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80133A24(u16);
 extern void func_8024915C(s32 arg0, s32 arg1);
 
@@ -28,6 +28,6 @@ void func_802490EC(func_802490EC_StructObj *arg0, s32 arg1)
   }
   if (arg0->unk3C++ >= 0x1E)
   {
-    func_800058DC(arg0, func_8024915C);
+    gobjSetMidProc(arg0, func_8024915C);
   }
 }

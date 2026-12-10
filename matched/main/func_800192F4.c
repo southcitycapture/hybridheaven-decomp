@@ -28,7 +28,7 @@ void func_800192F4(s32 arg0, s32 arg1) {
         } else {
             D_8008EE82 = 0;
             D_8008EE83 = 1;
-            func_800058DC(arg0, func_800193E0);
+            gobjSetMidProc(arg0, func_800193E0);
         }
     }
 }

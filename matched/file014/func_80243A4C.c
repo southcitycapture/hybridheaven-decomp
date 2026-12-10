@@ -33,12 +33,12 @@ extern struct func_80243A4C_Mid *D_801BBCD0;
 extern struct func_80243A4C_Table D_802484DC;
 extern f32 D_8024AAD8;
 extern u8 func_80243B88[];
-extern s32 func_80242890();
+extern s32 obj035CheckEvents();
 extern s32 func_8012CE9C(s32, void *, struct func_80243A4C_Table, s32);
 extern void func_80010550(s32, void *);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_80127430(f32, f32, f32, u16, f32, f32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_8012A94C(s32, s16);
 
 void func_80243A4C(void *arg0, s32 arg1) {
@@ -48,7 +48,7 @@ void func_80243A4C(void *arg0, s32 arg1) {
 
     child = ((struct func_80243A4C_Obj *)arg0)->unk5C;
     obj = arg0;
-    if (func_80242890() == 0) {
+    if (obj035CheckEvents() == 0) {
         if (func_8012CE9C(arg1, child, D_802484DC, 0xA) == 0) {
             func_80010550(arg1, child);
             arg0 = D_801BBCD0->unk2C;
@@ -58,7 +58,7 @@ void func_80243A4C(void *arg0, s32 arg1) {
                 child->unk78 = 1;
                 t = (s32)obj->unk24->unk2C;
                 func_80127430(((struct func_80243A4C_Sub *)t)->unk4, ((struct func_80243A4C_Sub *)t)->unk8, ((struct func_80243A4C_Sub *)t)->unkC, 0x66A, 1.2f, 1.0f);
-                func_800058DC(obj, func_80243B88);
+                gobjSetMidProc(obj, func_80243B88);
             }
             func_8012A94C(obj, 0x40);
         }

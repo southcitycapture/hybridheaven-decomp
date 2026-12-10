@@ -19,7 +19,7 @@ struct func_801C8828_Struct {
 s32 func_801C8828(f32 arg0, f32 arg1, f32 arg2) {
     struct func_801C8828_Struct *temp_v0;
 
-    temp_v0 = func_80005670(D_8038D8CC, D_801DA724);
+    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA724);
     if (temp_v0 == NULL) {
         return 0;
     }

@@ -39,7 +39,7 @@ typedef struct func_801D3200_Struct {
     u8 unk94;
 } func_801D3200_Struct;
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801D3200(func_801D3200_Struct *arg0, s32 arg1) {
     void *s6;
     func_801D3200_StructB *s0;
@@ -53,21 +53,21 @@ void func_801D3200(func_801D3200_Struct *arg0, s32 arg1) {
         i = 0;
         if (arg0->unk94 > 0) {
             do {
-                func_80006214(s6);
+                gobjCollectDobjs(s6);
                 func_801D3060(sp5C, s6, D_8008DA88);
-                func_80006214(arg0);
+                gobjCollectDobjs(arg0);
                 s0 = ((func_801D3200_StructObj *)D_8008DA88[i])->unk30;
                 s0->unk4 = sp5C[0];
                 s0->unk8 = sp5C[1];
                 s0->unkC = sp5C[2];
-                s0->unk18 = s0->unk1C = s0->unk20 = (((f64)func_8012C6B4(0xA) + 5.0) * arg0->unk60) / 10.0;
-                s0->unk3B = func_8012C6B4(8);
+                s0->unk18 = s0->unk1C = s0->unk20 = (((f64)randInt(0xA) + 5.0) * arg0->unk60) / 10.0;
+                s0->unk3B = randInt(8);
                 if (i >= 2) {
                     ((func_801D3200_StructObj *)D_8008DA88[i])->unk22 = 0;
                 }
                 i++;
             } while (i < arg0->unk94);
         }
-        func_800058DC(arg0, (s32)func_801D337C);
+        gobjSetMidProc(arg0, (s32)func_801D337C);
     }
 }

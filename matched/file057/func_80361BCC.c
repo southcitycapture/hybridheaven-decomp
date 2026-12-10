@@ -1,5 +1,5 @@
 #include "common.h"
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 extern u16 func_80011590();
 extern void func_802237B0(void *arg0, s32 arg1);
 void func_8035FEC0(s32 arg0);
@@ -75,7 +75,7 @@ typedef struct func_80363340_StructActor {
 void func_803622EC(func_80363340_StructActor *obj, s32 arg1);
 extern void func_80364D2C();
 
-extern s32 func_8012C6B4();
+extern s32 randInt();
 extern void D_80367288(s32, s32, u8);
 extern void D_800112B0(s32, void *);
 extern void D_8013AE20(void *,s32,s32);
@@ -139,7 +139,7 @@ void func_80361BCC(func_80361BCC_StructObj *arg0, s32 arg1) {
     sp48 = func_8035FFA8(s);
     if (GL->unk1B != 0 && arg0->unk36 != 0x11D && GL->unk1118 == NULL &&
         (v = &sp58->unk1C, sp58->unk7C == sp48->unk10) && v->unk4 == 1 && s->unk300 >= 100) {
-        if (sp58->unk74 == 0 || sp58->unk74 == 1 || func_8012C6B4(3) <= 0) {
+        if (sp58->unk74 == 0 || sp58->unk74 == 1 || randInt(3) <= 0) {
             if (func_80360090(arg0, s->unk2D9) != 0) {
                 func_80374F04(arg0, 1.0f);
                 if (GL->unk1118 != NULL) GL->unk1118->unk5C = (u32)((f32)(u32)sp48->unk6 * v->unk8 + 5.0f);
@@ -157,13 +157,13 @@ void func_80361BCC(func_80361BCC_StructObj *arg0, s32 arg1) {
         if (attack = &sp58->unk1C, sp58->unk7C == sp48->unk10) {
             if (attack->unk4 < func_80011590((u16)(u32)((f32)(u32)sp48->unk6 * attack->unk8)) && s->unk300 < 100) {
                 D_800112B0(arg1, &attack->unk6);
-                func_800058DC(arg0, func_803621A8);
+                gobjSetMidProc(arg0, func_803621A8);
             }
         }
         if (sp4C->unk2D8 == 0xD && sp4C->unk2DB != 0) func_803673B4(arg0, arg1, 0xA);
         else {
             D_80367288(arg0, arg1, 0xF);
-            func_800058DC(sp5C, func_80364D2C);
+            gobjSetMidProc(sp5C, func_80364D2C);
         }
     }
     func_80360400(&s->unk314, (s32)arg0, arg1);
@@ -175,12 +175,12 @@ void func_80361BCC(func_80361BCC_StructObj *arg0, s32 arg1) {
             func_80361B50((s32)arg0, arg1, (void *)s);
             D_8013AE20(arg0, arg1, 0);
             func_80361B7C((void *)sp4C, (void *)sp58, (void *)sp48);
-            func_800058DC(arg0, func_803622EC);
+            gobjSetMidProc(arg0, func_803622EC);
         } else {
             sp58->unk84 = 2;
             sp58->unk80 = 2;
             sp58->unk7C = sp48->unk18;
-            func_800058DC(arg0, func_803622EC);
+            gobjSetMidProc(arg0, func_803622EC);
         }
     }
     s->unk392 = 4;

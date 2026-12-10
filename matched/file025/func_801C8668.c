@@ -14,14 +14,14 @@ struct func_801C8668_Struct {
     u16 unkB2;
 };
 
-extern void *func_80005670(s32, void *);
+extern void *gobjCreateChild(s32, void *);
 extern u8 D_801DA6F0[];
 extern s32 D_8038D8CC;
 
 s32 func_801C8668(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, u16 arg5) {
     struct func_801C8668_Struct *temp_v0;
 
-    temp_v0 = func_80005670((s32) D_8038D8CC, D_801DA6F0);
+    temp_v0 = gobjCreateChild((s32) D_8038D8CC, D_801DA6F0);
     if (temp_v0 == NULL) {
         return 0;
     }

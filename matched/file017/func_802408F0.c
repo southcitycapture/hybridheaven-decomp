@@ -29,8 +29,8 @@ struct func_802441AC_Struct {
     u8 unkF35;
 };
 extern struct func_802441AC_Struct D_801BBBF0;
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern s32 func_80133A24(u16);
@@ -84,7 +84,7 @@ void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
 
     sp28 = *(func_802408F0_Struct4 *)D_80164F40;
     sp28.a[1] = 0x80000900;
-    func_80005E44(arg0, &sp28);
+    dobjCreate(arg0, &sp28);
     D_80006214(arg0);
     (*arg1)->unk30->unk24 |= 0x400;
     (*arg1)->unk30->unk30 = (s32)D_8017AF90 | 0x40000000;
@@ -99,10 +99,10 @@ void func_802408F0(func_802408F0_StructP *arg0, func_802408F0_StructR **arg1) {
     func_8012C89C(arg0, 0, 0x305, 0);
     if (func_80133A24(arg0->unk9E) == 0) {
         func_8012D918(arg0, 0x2F8, 0x10, 0, 0);
-        func_800058DC(arg0, (void *)func_80240AA8);
+        gobjSetMidProc(arg0, (void *)func_80240AA8);
         return;
     }
     func_8012D918(arg0, 0x2F8, 9, 0, 0);
     (*arg1)->unk30->unk12 = (s16)((*arg1)->unk30->unk12 + 0x1000) & 0x1FFF;
-    func_800058DC(arg0, (void *)func_802411EC);
+    gobjSetMidProc(arg0, (void *)func_802411EC);
 }

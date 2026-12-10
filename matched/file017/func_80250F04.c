@@ -62,6 +62,6 @@ void func_80250F04(func_80250F04_StructA *arg0, func_80250F04_StructNode **arg1)
         p = func_801505AC(6); p->node->visible = 0; p->state = 0;
         func_80126880(8);
         arg0->flags &= ~0x800;
-        func_800058DC((s32)arg0, func_80251350);
+        gobjSetMidProc((s32)arg0, func_80251350);
     }
 }

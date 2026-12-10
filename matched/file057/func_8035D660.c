@@ -45,7 +45,7 @@ extern void D_8013A28C(s32, func_8035D660_Vec);
 extern u8 D_80385650[];
 extern void func_8035DD80();
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern u8 D_801BCC21;
 void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
     func_8035D660_Obj *sp4C;
@@ -76,26 +76,26 @@ void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
         a2 = (func_8035D660_Struct *)D_801BC3D8;
     }
     if (t0->unk2 <= 0 || t0->m30 != 0) {
-        func_802233B0(arg0, arg1);
-        func_80006214(sp4C);
-        func_8022310C(sp4C, (s32)D_8008DA88);
-        func_80006214(arg0);
+        battleFighterStartKnockOut(arg0, arg1);
+        gobjCollectDobjs(sp4C);
+        battleFighterStartBattleEnd(sp4C, (s32)D_8008DA88);
+        gobjCollectDobjs(arg0);
         return;
     }
     if (a2->unk2 <= 0 || a2->m30 != 0) {
-        func_80006214(sp4C);
-        func_802233B0(sp4C, D_8008DA88);
-        func_80006214(arg0);
-        func_8022310C(arg0, arg1);
+        gobjCollectDobjs(sp4C);
+        battleFighterStartKnockOut(sp4C, D_8008DA88);
+        gobjCollectDobjs(arg0);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (GL->unk1031 != 0xF) {
         sp33 = func_80010550(arg1, (s32)sp48);
-        func_80006214(sp4C);
+        gobjCollectDobjs(sp4C);
         v1 = (func_8035D660_Vec *)func_80010550((u32)D_8008DA88, (s32)sp44);
         sp33 += (s32)v1;
         func_8035DD80(sp4C, 1);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         if (sp33 == 2) {
             func_80225540(sp4C);
             t0->m38 = 0;
@@ -115,16 +115,16 @@ void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
                 ((u16 *)t1)[3] = ((u16 *)v1)[3] ^= 0x10;
             }
             D_8013A28C(arg1, *v1);
-            func_80006214(sp4C);
+            gobjCollectDobjs(sp4C);
             D_8013A28C((s32)D_8008DA88, *t1);
-            func_80006214(arg0);
+            gobjCollectDobjs(arg0);
             if (D_801BCC21 == 7 && t0->unk2D8 == 2) {
                 t0->unk2DA = 1;
                 func_80367914(arg0, arg1);
                 return;
             }
-            func_800058DC(arg0, (void *)D_8035DF80);
-            func_800058DC(sp4C, (void *)D_8035DF80);
+            gobjSetMidProc(arg0, (void *)D_8035DF80);
+            gobjSetMidProc(sp4C, (void *)D_8035DF80);
         }
     }
 }

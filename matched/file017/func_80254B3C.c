@@ -9,9 +9,9 @@ typedef struct { u8 pad[0x28]; } func_80254B3C_Node;
 typedef struct func_80254B3C_S { u8 pad[0x24]; struct func_80254B3C_T *unk24; } func_80254B3C_S;
 typedef struct func_80254B3C_T { u8 pad[0x30]; u8 *unk30; } func_80254B3C_T;
 extern s32 func_801518D4(u8, u8, s32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_802577B4(void *, void *);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern u8 D_801BBBF0[];
 void func_80254BFC(func_80254B3C_Ctx *arg0, u16 arg1);
 
@@ -23,7 +23,7 @@ void func_80254B3C(func_80254B3C_Ctx *arg0, func_80254B3C_S *arg1) {
     func_802577B4(arg0, arg1);
     if (sp24 >= 0xF) {
         if (sp24 == 0xF) {
-            func_80020718(0x192);
+            sndPlay(0x192);
         }
         p = arg1->unk24->unk30;
         if (p[0x4B] < 0x4C) {
@@ -34,6 +34,6 @@ void func_80254B3C(func_80254B3C_Ctx *arg0, func_80254B3C_S *arg1) {
         arg0->unk90 = 0;
         *(f32 *)(D_801BBBF0 + 0x1EC) = 166.0f;
         func_801518D4(0, 5, 0xF);
-        func_800058DC(arg0, func_80254BFC);
+        gobjSetMidProc(arg0, func_80254BFC);
     }
 }

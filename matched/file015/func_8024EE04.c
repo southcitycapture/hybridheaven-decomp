@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_8024EE60();
 
 typedef struct func_8024EE04_Inner {
@@ -27,6 +27,6 @@ void func_8024EE04(func_8024EE04_Arg0 *arg0, func_8024EE04_Outer **arg1) {
     if ((s32) temp_v0->unk4B >= 0xFB) {
         temp_v0->unk4B = 0xFF;
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_8024EE60);
+        gobjSetMidProc(arg0, func_8024EE60);
     }
 }

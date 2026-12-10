@@ -64,13 +64,13 @@ extern u8 D_80258758[];
 extern u8 D_802587F8[];
 extern u8 D_8017AF90[];
 extern u8 D_801BBBF0[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C();
 extern void func_8012D918();
 extern s32 func_8012C97C();
 extern void func_80244E2C();
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_80133A24();
 struct func_80244D1C_Struct;
 void func_80244D1C(struct func_80244D1C_Struct *arg0, void *arg1);
@@ -84,26 +84,26 @@ void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
     s32 sp2C;
 
     sp40 = D_80164F40;
-    func_80005E44(arg0, &sp40);
+    dobjCreate(arg0, &sp40);
     sp40.b = 0x80000900;
-    func_80005E44(arg0, &sp40);
+    dobjCreate(arg0, &sp40);
     sp40.b = 0x80000600;
-    func_80005E44(arg0, &sp40);
+    dobjCreate(arg0, &sp40);
     sp40.b = 0x80000600;
-    func_80005E44(arg0, &sp40);
+    dobjCreate(arg0, &sp40);
     sp40.b = 0x80000600;
-    func_80005E44(arg0, &sp40);
+    dobjCreate(arg0, &sp40);
     sp40.b = 0x80000600;
-    func_80005E44(arg0, &sp40);
+    dobjCreate(arg0, &sp40);
     sp40.b = 0x80000600;
-    func_80005E44(arg0, &sp40);
+    dobjCreate(arg0, &sp40);
     sp40.b = 0x80000600;
-    func_80005E44(arg0, &sp40);
+    dobjCreate(arg0, &sp40);
     sp40.b = 0x80000600;
-    func_80005E44(arg0, &sp40);
+    dobjCreate(arg0, &sp40);
     sp40.b = 0x80000600;
-    func_80005E44(arg0, &sp40);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp40);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 1, 0x2FB, 6);
     func_8012D918(arg0, 0x2F8, 0xA, 1, 0);
     arg1->o[1]->unk30->unk24 |= 0x4000;
@@ -254,8 +254,8 @@ void obj083Init(obj083Init_StructA0 *arg0, obj083Init_StructA1 *arg1) {
     if (func_80133A24(0x128) != 0 || func_80133A24(0x129) != 0 ||
         func_80133A24(0x12A) != 0 || func_80133A24(0x12B) != 0) {
         arg1->o[5 - arg0->unk92]->unk22 = 1;
-        func_800058DC(arg0, func_80244E2C);
+        gobjSetMidProc(arg0, func_80244E2C);
         return;
     }
-    func_800058DC(arg0, func_80244D1C);
+    gobjSetMidProc(arg0, func_80244D1C);
 }

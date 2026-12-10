@@ -12,9 +12,9 @@ typedef struct func_8036E780_State {
     u32 f : 2;
     u32 g : 3;
 } func_8036E780_State;
-extern void func_8022397C(void *);
+extern void battleFighterOpenDefenceCommand(void *);
 extern void func_80365FE0(void *, void *);
-extern u8 func_80222E84[];
+extern u8 battleFighterDownWaitEnd[];
 extern func_8036D30C_Anim D_80387B38;
 
 extern void func_8013A28C();
@@ -39,12 +39,12 @@ void func_8036E780(func_8036E780_Arg0 *arg0, struct func_80369C7C_Obj2 **arg1) {
     st->b = 1;
     st->a = 1;
     if (st->unk2 <= 0 || st->m != 0) {
-        func_800058DC((s32)arg0, func_80222E84);
+        gobjSetMidProc((s32)arg0, battleFighterDownWaitEnd);
         return;
     }
     if (*((u8 *)&D_801BBBF0 + 0x1031) != 0xF) {
         if (st->g == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         func_802237B0(arg0, 1);

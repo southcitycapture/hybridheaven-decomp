@@ -1,8 +1,8 @@
 #include "common.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80010550(s32, void *);
 extern s32 func_8012A94C(s32, s16);
-struct func_80242890_Struct_Sub {
+struct obj035CheckEvents_Struct_Sub {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -10,24 +10,24 @@ struct func_80242890_Struct_Sub {
     u8 pad1[0x2];
     s16 unk12;
 };
-struct func_80242890_Struct_Mid {
+struct obj035CheckEvents_Struct_Mid {
     u8 pad0[0x2C];
-    struct func_80242890_Struct_Sub *unk2C;
+    struct obj035CheckEvents_Struct_Sub *unk2C;
 };
-struct func_80242890_Struct_Obj {
+struct obj035CheckEvents_Struct_Obj {
     u8 pad0[0x24];
-    struct func_80242890_Struct_Mid *unk24;
+    struct obj035CheckEvents_Struct_Mid *unk24;
 };
-s32 func_80242890(struct func_80242890_Struct_Obj *arg0);
-struct func_802438E4_Child {
+s32 obj035CheckEvents(struct obj035CheckEvents_Struct_Obj *arg0);
+struct obj035Think_Child {
     u8 pad0[0x78];
     s16 unk78;
 };
-struct func_802438E4_Obj {
+struct obj035Think_Obj {
     u8 pad0[0x2C];
     u32 unk2C;
     u8 pad1[0x2C];
-    struct func_802438E4_Child *unk5C;
+    struct obj035Think_Child *unk5C;
 };
 typedef struct {
     u8 pad0[0x4];
@@ -44,7 +44,7 @@ struct func_80246478_Child {
     s16 unk78;
 };
 
-void func_802438E4(struct func_802438E4_Obj *arg0, s32 arg1);
+void obj035Think(struct obj035Think_Obj *arg0, s32 arg1);
 extern func_802455D8_Mid *D_801BBCD0;
 
 struct func_80244B3C_StructSub {
@@ -82,7 +82,7 @@ void func_80244B3C(struct func_80244B3C_StructObj *arg0, s32 arg1) {
     if (arg0->unk30 & 0x88) {
         arg0->unk94 = 0;
     }
-    if (func_80242890(arg0) == 0) {
+    if (obj035CheckEvents(arg0) == 0) {
         func_80010550(arg1, sp20);
         angle = arg0->unk94;
         if (angle != 0) {
@@ -95,7 +95,7 @@ void func_80244B3C(struct func_80244B3C_StructObj *arg0, s32 arg1) {
         angle = (arg0->unk24->unk2C->unk12 - direction) & 0x1FFF & 0xFFFF;
         if (angle < 0x200 || (angle >= 0x1E01 && angle < 0x1FFF)) {
             sp20->unk78 = 1;
-            func_800058DC(arg0, func_802438E4);
+            gobjSetMidProc(arg0, obj035Think);
         }
         func_8012A94C(arg0, 0x40);
     }

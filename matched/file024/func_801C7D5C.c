@@ -27,7 +27,7 @@ void func_801C7D5C(func_801C7D5C_Struct *arg0, s32 arg1) {
     u8 index;
     func_801C7D5C_StructInput *input;
     extern void func_8001B204();
-    extern void func_800058DC();
+    extern void gobjSetMidProc();
 
     index = arg0->unk90;
     input = (func_801C7D5C_StructInput *) (D_800692B0 + (index << 5) + 0x20000);
@@ -80,7 +80,7 @@ void func_801C7D5C(func_801C7D5C_Struct *arg0, s32 arg1) {
         func_801C5DAC((u8 *)arg0);
         if (D_801CFDB8[arg0->unk90] != 0) {
             func_80020744(0x104);
-            func_800058DC(arg0, func_801C813C);
+            gobjSetMidProc(arg0, func_801C813C);
             return;
         }
         func_80020744(0x300);
@@ -90,7 +90,7 @@ void func_801C7D5C(func_801C7D5C_Struct *arg0, s32 arg1) {
         D_801CD0CC = 1;
         func_80020744(0x104);
         arg0->unk3C = 0x14;
-        func_80020718(7);
-        func_800058DC(arg0, func_801C81C8);
+        sndPlay(7);
+        gobjSetMidProc(arg0, func_801C81C8);
     }
 }

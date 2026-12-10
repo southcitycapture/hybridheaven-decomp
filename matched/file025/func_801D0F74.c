@@ -34,7 +34,7 @@ struct func_801D1220_Struct {
     u16 unk4;
 };
 extern struct func_801D1220_Struct D_801E1348;
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 void func_801D12B8(void *arg0);
 
 
@@ -74,7 +74,7 @@ struct func_801D0F74_StructR {
     u8 pad[4];
     struct func_801D0F74_StructX *u4;
 };
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_801CC540();
 extern s32 func_80010550(void *, void *);
 extern s32 func_80011140(void *, void *, struct func_801D0F74_StructB, u32);
@@ -89,11 +89,11 @@ void func_801D0F74(struct func_801D0F74_StructT *arg0, struct func_801D0F74_Stru
     struct func_801D0F74_StructQ *q;
 
     if (func_801CC540() != 0) {
-        func_800058DC(arg0, D_801D0F74);
+        gobjSetMidProc(arg0, D_801D0F74);
         return;
     }
     if (D_801DB084 != 0) {
-        func_80006214((s32)arg0);
+        gobjCollectDobjs((s32)arg0);
         func_8013A28C(D_8008DA88, *(struct func_801D0F74_StructA *)D_801DB084);
         q = arg0->u5C;
         q->u76 = 1;

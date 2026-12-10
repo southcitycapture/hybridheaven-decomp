@@ -19,7 +19,7 @@ typedef struct func_80246E60_StructGlobal {
 } func_80246E60_StructGlobal;
 extern func_80246E60_StructGlobal D_80258F3C;
 extern u32 D_8025C708;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern s32 func_8012A564(void *, f32);
 extern s32 func_8012A94C(s32, s16);
@@ -170,14 +170,14 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
         if (func_8012A564(arg0, 2.7e+02f) == 0) {
             sp2C->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            func_800058DC(arg0, func_80246964);
+            gobjSetMidProc(arg0, func_80246964);
             return;
         }
     } else {
         if (func_8012A564(arg0, 6.3e+02f) == 0) {
             sp2C->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            func_800058DC(arg0, func_80246C5C);
+            gobjSetMidProc(arg0, func_80246C5C);
             return;
         }
     }
@@ -186,7 +186,7 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
             q = &D_8025C6F9;
             *q = 1;
             if ((u8)*q == 0) {
-                func_800058DC(arg0, func_80245A4C);
+                gobjSetMidProc(arg0, func_80245A4C);
                 goto l_end;
             }
             D_8025C708 = 1;
@@ -197,9 +197,9 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
                 sp2C->unk78 = 1;
                 arg0->unk2C &= ~0x80;
                 if (*(u16 *)((u8 *)&D_801BBBF0 + 0x30) & 1) {
-                    func_800058DC(arg0, func_80247FEC);
+                    gobjSetMidProc(arg0, func_80247FEC);
                 } else {
-                    func_800058DC(arg0, func_80247C54);
+                    gobjSetMidProc(arg0, func_80247C54);
                 }
                 return;
             }
@@ -215,7 +215,7 @@ void func_8024564C(func_80245B90_Struct *arg0, s32 arg1) {
             if (dx * dx + dz * dz < (2.25e+04f)) {
                 sp2C->unk78 = 1;
                 arg0->unk2C &= ~0x80;
-                func_800058DC(arg0, func_80247C54);
+                gobjSetMidProc(arg0, func_80247C54);
             }
         } else {
             D_8025C708 = 0;
@@ -225,13 +225,13 @@ l_end:
     if (func_8012A564(arg0, 54.0f) != 0) {
         sp2C->unk78 = 1;
         arg0->unk2C &= ~0x80;
-        func_800058DC(arg0, func_80246F24);
+        gobjSetMidProc(arg0, func_80246F24);
         return;
     }
     if (D_8025C6F8 != 0 && func_8012A564(arg0, 108.0f) != 0) {
         sp2C->unk78 = 1;
         arg0->unk2C &= ~0x80;
-        func_800058DC(arg0, func_802462CC);
+        gobjSetMidProc(arg0, func_802462CC);
         return;
     }
     func_8012A94C(arg0, 0x16);

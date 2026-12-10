@@ -109,14 +109,14 @@ typedef struct obj013Init_Struct_Arg {
     s32 unkC;
 } obj013Init_Struct_Arg;
 
-void func_800058DC();
-void func_8014C6F4();
-void func_8014D070();
-void func_8014D204();
+void gobjSetMidProc();
+void doorWaitPlayerReady();
+void doorOpenMain();
+void doorDestruct();
 extern s32 func_80126CC0(void *, void *);
 extern void func_8001F7D4(void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012636C(void *, s32);
 extern void func_8012C89C(void *, s32, s16, s32);
 extern void func_8001F74C(void *);
@@ -124,8 +124,8 @@ extern s32 func_8012C97C(u16, u16);
 extern obj013Init_Struct_Arg D_80164F40;
 extern u8 D_8017AF38[];
 extern u8 D_801826D8[];
-extern void (*D_80182268[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
-extern void (*D_80182694[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
+extern void (*gDoorSetupProcs[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
+extern void (*gDoorArrivalProcs[])(obj013Init_Struct *, obj013Init_Struct_Obj **);
 extern obj013Init_Struct_Table D_8018294C[];
 
 #define G ((obj013Init_Struct_G *)D_801BBBF0)
@@ -136,7 +136,7 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
     s32 j;
     s32 i;
 
-    if (func_80126CC0(arg0, func_8014D204) != 0) {
+    if (func_80126CC0(arg0, doorDestruct) != 0) {
         func_8001F7D4(arg0);
         arg0->unk90 = arg0->unk38->unk10 >> 24;
         arg0->unk91 = (arg0->unk38->unk10 >> 16) & 0xFF;
@@ -159,9 +159,9 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
         s = D_80164F40;
         s.unk4 = 0x80000C00;
         for (i = 0; list[i].unk0 != -1; i++) {
-            func_80005E44(arg0, &s);
+            dobjCreate(arg0, &s);
         }
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         for (i = 0; list[i].unk0 != -1; i++) {
             if (!(list[i].unk2 & 0x8000)) {
                 func_8012636C(arg0, i);
@@ -195,17 +195,17 @@ void obj013Init(obj013Init_Struct *arg0, obj013Init_Struct_Obj **arg1) {
             arg0->unk74 = func_8012C97C(arg0->unk36, D_8018294C[arg0->unk90].unkE);
         }
         if (arg0->unkA4 == G->unk3A6) {
-            if (D_80182694[(arg0->unk38->unk10 >> 8) & 0xFF] != NULL) {
-                D_80182694[(arg0->unk38->unk10 >> 8) & 0xFF](arg0, arg1);
+            if (gDoorArrivalProcs[(arg0->unk38->unk10 >> 8) & 0xFF] != NULL) {
+                gDoorArrivalProcs[(arg0->unk38->unk10 >> 8) & 0xFF](arg0, arg1);
             }
         }
         if (arg0->unk91 & 0x10) {
-            if (D_80182268[D_8018294C[arg0->unk90].unk4] != NULL) {
-                D_80182268[D_8018294C[arg0->unk90].unk4](arg0, arg1);
+            if (gDoorSetupProcs[D_8018294C[arg0->unk90].unk4] != NULL) {
+                gDoorSetupProcs[D_8018294C[arg0->unk90].unk4](arg0, arg1);
             }
-            func_800058DC((s32)arg0, func_8014D070);
+            gobjSetMidProc((s32)arg0, doorOpenMain);
         } else {
-            func_800058DC((s32)arg0, func_8014C6F4);
+            gobjSetMidProc((s32)arg0, doorWaitPlayerReady);
         }
     }
 }

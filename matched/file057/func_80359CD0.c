@@ -9,8 +9,8 @@ typedef struct func_80358964_StructA {
     s16 unk4C;
 } func_80358964_StructA;
 extern func_80358964_StructA *D_8038CC10;
-extern void func_80005700();
-void func_800058DC(void *arg0, void *arg1);
+extern void gobjDestroy();
+void gobjSetMidProc(void *arg0, void *arg1);
 struct func_80358A40_Struct {
     u8 pad[0x4C];
     u16 unk4C;
@@ -47,13 +47,13 @@ void func_80359CD0(void *arg0, s32 arg1) {
     if ((s32)((struct func_80358A40_Struct *)D_8038CC10)->unk4C >= 4) {
         v = other->unk64;
         if (v != 0) {
-            func_80005700(v, other, state, arg0);
+            gobjDestroy(v, other, state, arg0);
             other->unk64 = 0;
         }
         ((struct func_80358A40_Struct *)D_8038CC10)->unk4C |= 0x8000;
         g = GL_;
         g->unk1035 = 0;
-        func_800058DC(arg0, func_80359F54);
+        gobjSetMidProc(arg0, func_80359F54);
         *(void (**)(s32, s32))((u8 *)state + 0x324) = func_8035A038;
     }
 }

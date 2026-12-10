@@ -98,10 +98,10 @@ typedef struct func_8035CDA8_Globals {
 #define GL ((func_8035CDA8_Globals *)D_801BBBF0)
 #define WRAP13(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
-extern s32 func_802233B0();
+extern s32 battleFighterStartKnockOut();
 extern void func_802237B0(void *arg0, s32 arg1);
-extern s32 func_8022397C();
-extern void func_8022310C(void *arg0, s32 arg1);
+extern s32 battleFighterOpenDefenceCommand();
+extern void battleFighterStartBattleEnd(void *arg0, s32 arg1);
 extern s32 func_80010550(s32, s32);
 extern s32 func_80232008(void *);
 extern void func_802264D0(void *, s32);
@@ -111,7 +111,7 @@ extern void func_8035D3C8();
 extern void func_8035D9FC();
 extern void func_8035DF74();
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_800113D0(s32 *, u16 *);
 void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
     func_8035CDA8_Obj *other;
@@ -134,18 +134,18 @@ void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
     angA = (s16)(((arg0 == GL->unkDC) ? 0 : 0x1000) + GL->unkB98) & 0x1FFF;
     angB = other->unk24->unk2C->unk12;
     if (ent->unk2 <= 0 || ent->A != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (GL->unk1031 >= 10 && GL->unk1031 != 15) {
-        func_8022310C(arg0, arg1);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (GL->unk1031 == 15) {
         return;
     }
     if (ent->B == 5) {
-        func_8022397C(arg0);
+        battleFighterOpenDefenceCommand(arg0);
     } else {
     func_802237B0(arg0, 1);
     if (copy->unk4 == 2) {
@@ -188,12 +188,12 @@ void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
                 ent->J = opp->J;
             }
             func_80011198(arg1, sub);
-            func_80006214(other);
+            gobjCollectDobjs(other);
             func_80011198(D_8008DA88, otherSub);
-            func_800113D0(D_8008DA88, (u8 *)otherSub + 0x22);
-            func_80006214(arg0);
-            func_800058DC(arg0, func_8035D3C8);
-            func_800058DC(other, func_8035DF74);
+            func_800113D0(D_8008DA88, &otherSub->unk1C.unk6);
+            gobjCollectDobjs(arg0);
+            gobjSetMidProc(arg0, func_8035D3C8);
+            gobjSetMidProc(other, func_8035DF74);
             ent->unk2E8 = 0;
         } else {
             if (GL->unk1031 == 7 && ent->unk2D8 == 2) {
@@ -214,7 +214,7 @@ void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
             }
             func_8013A28C(arg1, *(func_8035CDA8_Words *)copy);
             ent->E ^= 1;
-            func_800058DC(arg0, func_8035D9FC);
+            gobjSetMidProc(arg0, func_8035D9FC);
             ent->unk2E8 = 0;
         }
         func_8035C910((func_8035C910_Struct *)arg1);

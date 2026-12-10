@@ -70,7 +70,7 @@ loop:
             func_8012C89C(arg0, i, 3, 4);
             arg1->objs[i]->unk30->unk24 = 0x60300;
             arg1->objs[i]->unk30->unk30 = (u32)D_80258FE0 | 0x40000000;
-            func_800062F8(arg1->objs[i], 0x80000600);
+            dobjSetPriority(arg1->objs[i], 0x80000600);
             func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, i);
             arg1->objs[i]->unk30->unk18 = 0.5f;
             arg1->objs[i]->unk30->unk1C = 0.5f;
@@ -107,6 +107,6 @@ loop:
             arg1->objs[1]->unk30->unk14 = 0;
         }
         func_80248D34((void *)arg0);
-        func_800058DC(arg0, func_8024B2FC);
+        gobjSetMidProc(arg0, func_8024B2FC);
     }
 }

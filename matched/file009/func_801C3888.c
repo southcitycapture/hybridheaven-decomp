@@ -55,13 +55,13 @@ void func_801C3888(func_801C3888_StructObj *arg0, s32 arg1) {
         G->unkEF0 &= 0xFFBF;
         G->unkDC->unk2C |= 0x40;
         arg0->unk54 = G->unkEFC;
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
     } else if (G->unk1DA == 1U) {
         temp_s1->unk78 = 1;
-        func_800058DC(arg0, func_801C3174);
+        gobjSetMidProc(arg0, func_801C3174);
     } else if (func_8012AE54(arg0, G->unk198, G->unk1A0, 3.0f) == 0) {
         temp_s1->unk78 = 1;
-        func_800058DC(arg0, func_801C3A1C);
+        gobjSetMidProc(arg0, func_801C3A1C);
     } else if (func_8012CE9C(arg1, (s32)temp_s1, D_801E0B20, 10) == 0) {
         func_80010550(arg1, temp_s1);
     }

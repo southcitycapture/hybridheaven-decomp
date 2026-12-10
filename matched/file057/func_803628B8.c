@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -24,7 +24,7 @@ typedef struct func_80362A54_Actor {
 } func_80362A54_Actor;
 void func_80362A54(func_80362A54_Actor *arg0, void **arg1);
 
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_802237B0(void *arg0, s32 arg1);
 
 typedef struct func_803628B8_StructNode {
@@ -115,7 +115,7 @@ void func_803628B8(func_803628B8_StructArg *arg0, s32 arg1) {
         }
         sub[0]->unk7C = D_80385E50[b];
     s->unk2D9 = func_80362820((func_80362758_Struct *)s, selection.form);
-    s->unk2D4 = &D_801842A0[s->unk2D9 * 0x1C];
+    s->unk2D4 = &gTechTable[s->unk2D9 * 0x1C];
     {
         selection.node = sub[0]->unk7C;
         selection.out = &sub[0]->unk1C;
@@ -129,6 +129,6 @@ void func_803628B8(func_803628B8_StructArg *arg0, s32 arg1) {
         func_8013A28C(arg1, *(func_80360EF8_Struct *)selection.out);
     }
     func_802237B0(arg0, 1);
-    func_800058DC(arg0, func_80362A54);
+    gobjSetMidProc(arg0, func_80362A54);
     }
 }

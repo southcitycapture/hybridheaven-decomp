@@ -19,7 +19,7 @@ struct func_801C2E20_StructBBBF0 {
     s16 unk1D4;
 };
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801C2580();
 extern s32 func_80011140(s32, s32, struct func_801C2E20_Struct10, s32);
 extern s32 func_801C3B48(s32);
@@ -32,13 +32,13 @@ void func_801C2E20(struct func_801C2E20_Struct0 *arg0, s32 arg1) {
     sp24 = arg0->unk5C;
     if (((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1B4 & 1) {
         ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1B4 = ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1B4 & 0xFFFE;
-        func_800058DC(arg0, &func_801C2580);
+        gobjSetMidProc(arg0, &func_801C2580);
         return;
     }
     ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12 = func_801FD284(((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12, ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1D4, 0.1f);
     if (func_80011140(arg1, sp24, D_801E0B10, 0x19) != 0) {
         func_801C3BAC(0);
         func_801C3B48(4);
-        func_800058DC(arg0, &func_801C2580);
+        gobjSetMidProc(arg0, &func_801C2580);
     }
 }

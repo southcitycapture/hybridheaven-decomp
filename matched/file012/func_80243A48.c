@@ -13,7 +13,7 @@ typedef struct {
     func_80243A48_Entry e[1];
 } func_80243A48_Struct;
 
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 
 void func_80243A48(func_80243A48_Struct *arg0, u16 arg1, s8 *arg2, s8 *arg3) {
     u8 i;
@@ -21,7 +21,7 @@ void func_80243A48(func_80243A48_Struct *arg0, u16 arg1, s8 *arg2, s8 *arg3) {
     s32 five;
     void *p;
 
-    p = D_801842A0 + arg1 * 28;
+    p = gTechTable + arg1 * 28;
     n = arg0->unk0;
     i = 0;
     while (i < n && arg0->e[i].unk4 != p) i++;

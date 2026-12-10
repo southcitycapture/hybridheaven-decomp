@@ -21,7 +21,7 @@ struct func_801FE5F0_Struct {
 };
 extern s32 (*D_802171F0[])();
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern void func_801FE700();
 
 void func_801FE5F0(struct func_801FE5F0_Struct *arg0, s32 arg1) {
@@ -49,7 +49,7 @@ void func_801FE5F0(struct func_801FE5F0_Struct *arg0, s32 arg1) {
     temp_v0_3 = arg0->unkB0;
     if (temp_v0_3 == 0) {
         arg0->unkB0 = 0;
-        func_800058DC(arg0, func_801FE700, var_a2);
+        gobjSetMidProc(arg0, func_801FE700, var_a2);
         return;
     }
     arg0->unkB0 = temp_v0_3 - 4;

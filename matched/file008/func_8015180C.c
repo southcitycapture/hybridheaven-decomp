@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 (*D_801832F0[])(void);
+extern s32 (*gMotionModelStateProcs[])(void);
 extern s32 func_8001F7B0();
 
 

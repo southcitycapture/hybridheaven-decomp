@@ -11,7 +11,7 @@ struct func_801FD7B4_Struct {
     f32 unkA0;
 };
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern void func_80129FB8(f32, f32, s32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 extern void func_801FC830(f32, f32, s32, f32, s32);
 extern void func_801FD884();
@@ -23,5 +23,5 @@ void func_801FD7B4(struct func_801FD7B4_Struct *arg0, s32 arg1) {
     func_801FC830(arg0->unk90, arg0->unk94, arg0->unk98, 150.0f, 0x3A8);
     arg0->unk3C = 0;
     arg0->unkA0 = 0.0f;
-    func_800058DC(arg0, func_801FD884);
+    gobjSetMidProc(arg0, func_801FD884);
 }

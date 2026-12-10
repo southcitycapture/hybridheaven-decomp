@@ -1,8 +1,8 @@
 #include "common.h"
 extern s8 D_801BBD54;
-extern void func_800058DC(s32, void (*)(void));
-void func_8013222C(void *arg0, s32 arg1);
-void func_8013234C(s32 arg0, s32 arg1);
+extern void gobjSetMidProc(s32, void (*)(void));
+void obj011StartSlide(void *arg0, s32 arg1);
+void wipeProcNop(s32 arg0, s32 arg1);
 
 
 typedef struct obj011Init_Struct30 {
@@ -37,8 +37,8 @@ typedef struct obj011Init_StructGlobal {
     u8 pad58[0x110];
     s16 unk168;
 } obj011Init_StructGlobal;
-extern s32 func_80005E44(void *, void *);
-extern s32 func_80006214(void *);
+extern s32 dobjCreate(void *, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern u8 D_80164F40[];
 extern u8 D_80178C94[];
@@ -53,12 +53,12 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
 
     D_801BBBF0.unk168 = 1;
     if (arg0->unk98 == 4) {
-        func_80005E44(D_801BBBF0.unk54, D_80178C94);
-        func_800058DC((s32)arg0, (void (*)(void))func_8013234C);
+        dobjCreate(D_801BBBF0.unk54, D_80178C94);
+        gobjSetMidProc((s32)arg0, (void (*)(void))wipeProcNop);
         return;
     }
-    if (func_80005E44(arg0, D_80164F40) != 0) {
-        func_80006214(arg0);
+    if (dobjCreate(arg0, D_80164F40) != 0) {
+        gobjCollectDobjs(arg0);
         (*arg1)->unk28 = 1;
         D_801BBD54 = 1;
         if (arg0->unk92 != 0) {
@@ -93,7 +93,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             arg0->unk24->unk30->unk8 = 7.0f;
             arg0->unk24->unk30->unkC = 60.0f;
             arg0->unk24->unk30->unk12 = 0x1000;
-            func_800058DC((s32)arg0, (void (*)(void))func_8013222C);
+            gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             return;
         }
         case1: {
@@ -101,7 +101,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk30->unk30 = (u32)D_8017AE58 | 0x40000000;
             (*arg1)->unk30->unk24 = 0;
             func_8012C89C(arg0, 0, 5, 2);
-            func_800058DC((s32)arg0, (void (*)(void))func_8013222C);
+            gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             arg0->unk24->unk30->unk4 = (f32)arg0->unk94;
             arg0->unk24->unk30->unk8 = 7.0f;
             arg0->unk24->unk30->unkC = 110.0f;
@@ -122,7 +122,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             arg0->unk24->unk30->unk8 = 7.0f;
             arg0->unk24->unk30->unkC = 60.0f;
             arg0->unk24->unk30->unk12 = 0x1000;
-            func_800058DC((s32)arg0, (void (*)(void))func_8013222C);
+            gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             return;
         }
         case3: {
@@ -130,7 +130,7 @@ void obj011Init(obj011Init_Struct *arg0, obj011Init_Struct24 **arg1) {
             (*arg1)->unk30->unk30 = (u32)D_8017AE58 | 0x40000000;
             (*arg1)->unk30->unk24 = 0;
             func_8012C89C(arg0, 0, 5, 3);
-            func_800058DC((s32)arg0, (void (*)(void))func_8013222C);
+            gobjSetMidProc((s32)arg0, (void (*)(void))obj011StartSlide);
             arg0->unk24->unk30->unk4 = (f32)-arg0->unk94;
             arg0->unk24->unk30->unk8 = 7.0f;
             arg0->unk24->unk30->unkC = 110.0f;

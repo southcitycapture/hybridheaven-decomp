@@ -23,6 +23,6 @@ void func_8024B444(struct func_8024B444_Struct *arg0, struct func_8024B444_Arg1 
         for (var_s0 = 0; var_s0 < func_801516CC(D_8025DDE0); var_s0++) {
             func_80151700(D_8025DDE0, var_s0 & 0xFF, D_8017BAD8);
         }
-        func_800058DC((s32)arg0, func_8024B524);
+        gobjSetMidProc((s32)arg0, func_8024B524);
     }
 }

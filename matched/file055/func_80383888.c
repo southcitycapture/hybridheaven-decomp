@@ -13,7 +13,7 @@ typedef struct func_80383888_Struct {
     /* 0xE */ u16 aE;
 } func_80383888_Struct;
 
-extern s32 func_8014B1A4(f32, f32, f32, s16, u16, u8, u16, u16, u8, u8);
+extern s32 itemObjSaveAddBox(f32, f32, f32, s16, u16, u8, u16, u16, u8, u8);
 extern struct func_80383888_Struct D_80384360[];
 extern u16 D_8038436A;
 
@@ -25,7 +25,7 @@ s32 func_80383888(u16 arg0) {
         i = 0;
         do {
             if ((u16)(D_80384360[i].aE / 10) == arg0) {
-                func_8014B1A4(D_80384360[i].a2, D_80384360[i].a4, D_80384360[i].a6, D_80384360[i].a8, D_80384360[i].aA, D_80384360[i].aC, D_80384360[i].aD, D_80384360[i].aE, D_80384360[i].a0, D_80384360[i].a1);
+                itemObjSaveAddBox(D_80384360[i].a2, D_80384360[i].a4, D_80384360[i].a6, D_80384360[i].a8, D_80384360[i].aA, D_80384360[i].aC, D_80384360[i].aD, D_80384360[i].aE, D_80384360[i].a0, D_80384360[i].a1);
                 n++;
             }
             i++;

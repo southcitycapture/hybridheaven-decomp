@@ -1,7 +1,7 @@
 #include "common.h"
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern s32 func_80133A24(s32);
 typedef struct func_8025799C_A0 { u8 pad0[0x90]; u16 unk90; u8 pad92[6]; f32 unk98; f32 unk9C; f32 unkA0; } func_8025799C_A0;
 typedef struct func_8025799C_In { u8 pad0[8]; f32 unk8; } func_8025799C_In;
@@ -21,6 +21,6 @@ void func_8025799C(func_8025799C_A0 *arg0, func_8025799C_A1 *arg1)
     }
     arg1->unk4->unk30->unk8 = arg0->unk9C;
     arg1->unk8->unk30->unk8 = arg0->unk9C;
-    sp3C = func_8012C6B4(0x2000);
+    sp3C = randInt(0x2000);
     func_80380F94((func_8001EAD0((s32) sp3C) * 7.0) + arg0->unk98, arg0->unk9C + 35.0f, (func_8001EB64((s32) sp3C) * 7.0) + arg0->unkA0, 0, 0.8f, 0.0, 5);
 }

@@ -1,18 +1,18 @@
 #include "common.h"
 
 
-typedef struct func_80123270_Struct {
+typedef struct camBattleGetPlayerStart_Struct {
     u8 pad0[0x32];
     s16 unk32;
     u8 pad1[0x198 - 0x34];
     f32 unk198;
     f32 unk19C;
     f32 unk1A0;
-} func_80123270_Struct;
+} camBattleGetPlayerStart_Struct;
 
-extern func_80123270_Struct D_801BBBF0;
+extern camBattleGetPlayerStart_Struct D_801BBBF0;
 
-void func_80123270(f32 *arg0, f32 *arg1, f32 *arg2, s16 *arg3) {
+void camBattleGetPlayerStart(f32 *arg0, f32 *arg1, f32 *arg2, s16 *arg3) {
     *arg0 = D_801BBBF0.unk198;
     *arg1 = D_801BBBF0.unk19C;
     *arg2 = D_801BBBF0.unk1A0;
@@ -24,7 +24,7 @@ f32 func_8001EAD0(s16);
 f32 func_8001EB64(s16);
 extern s16 D_801BBC22;
 
-void func_8012329C(f32 *arg0, f32 *arg1, f32 *arg2, s16 *arg3) {
+void camBattleGetEnemyStart(f32 *arg0, f32 *arg1, f32 *arg2, s16 *arg3) {
     s16 sp1E;
 
     sp1E = (s16) (0x1800 - D_801BBC22) & 0x1FFF;
@@ -44,19 +44,19 @@ extern f64 D_8018B3A0;
 extern u16 D_801BBC1C;
 
 
-#define D_801BBBF0 D_801BBBF0__func_80123360
-#define func_80123270_Struct func_80123270_Struct__func_80123360
-typedef struct func_80123270_Struct {
+#define D_801BBBF0 D_801BBBF0__camBattleFrameFighters
+#define camBattleGetPlayerStart_Struct camBattleGetPlayerStart_Struct__camBattleFrameFighters
+typedef struct camBattleGetPlayerStart_Struct {
     u8 pad0[0x32];
     s16 unk32;
     u8 pad1[0x198 - 0x34];
     f32 unk198;
     f32 unk19C;
     f32 unk1A0;
-} func_80123270_Struct;
-extern func_80123270_Struct D_801BBBF0;
+} camBattleGetPlayerStart_Struct;
+extern camBattleGetPlayerStart_Struct D_801BBBF0;
 
-void func_80123360(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 *arg6, f32 *arg7, f32 *arg8, f32 *arg9, f32 *arg10, f32 *arg11, s16 *arg12) {
+void camBattleFrameFighters(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 *arg6, f32 *arg7, f32 *arg8, f32 *arg9, f32 *arg10, f32 *arg11, s16 *arg12) {
     f64 midpoint_y;
     f32 delta_x;
     f32 sp38;
@@ -89,7 +89,7 @@ void func_80123360(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f
     }
 }
 #undef D_801BBBF0
-#undef func_80123270_Struct
+#undef camBattleGetPlayerStart_Struct
 
 
 
@@ -101,4 +101,4 @@ const u8 D_8018B2D0[0xC0] =
     "\305\250\244\316\275\351\264\374\260\314\303\326         = %f, %f, %f : %x\n\000"
     "\273\353\305\300\260\314\303\326\244\316\305\366\244\277\244\352\310\275\304\352\241\365\312\344\300\265\n\000"
     "\000\000\000";
-/* hh-owned-pool func_80123360 8018B390 8018B3A8 */
+/* hh-owned-pool camBattleFrameFighters 8018B390 8018B3A8 */

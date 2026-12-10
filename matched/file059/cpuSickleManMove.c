@@ -10,7 +10,7 @@ extern u8 D_801BBCAC[];
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
 extern s32 func_8022559C();
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_802291FC();
@@ -175,7 +175,7 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
                     }
                     func_80228FD0(arg0, sp34, 4);
                 } else if (state == 4) {
-                    sp3E = (s16)(func_80228C20(arg0) + sp3A) & 0x1FFF;
+                    sp3E = (s16)(battleAngleToOpponent(arg0) + sp3A) & 0x1FFF;
                     sp34->unk6 = -D_8001EB64(sp3E) * 80.0f;
                     sp34->unk8 = D_8001EAD0(sp3E) * 80.0f;
                     if (GB90 < 12.0) {
@@ -193,7 +193,7 @@ void cpuSickleManMove(cpuSickleManMove_StructP *arg0, s32 arg1) {
                 }
                 cooldown = arg0->unk98;
                 if (cooldown == 0) {
-                    sp3E = (s16)(func_80228C20(arg0) + sp3A) & 0x1FFF;
+                    sp3E = (s16)(battleAngleToOpponent(arg0) + sp3A) & 0x1FFF;
                     if (GB90 > 60.0f) {
                         arg0->unk9A = 0x1E;
                     }

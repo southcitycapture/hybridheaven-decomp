@@ -37,7 +37,7 @@ s32 func_80242AB8(u16 arg0);
 s32 func_80242B3C(u16 arg0);
 
 extern s16 D_801BCAE0;
-extern void func_80020718();
+extern void sndPlay();
 extern void func_801FBB30();
 extern void func_801C3B2C();
 extern void func_801C3B10();
@@ -69,7 +69,7 @@ void obj151Main(s32 arg0, obj151Main_Inner **arg1) {
             func_801C3B2C(0);
             func_801C3B10(0);
             if (D_802528A0[4] == 0x5A) {
-                func_80020718(0x270);
+                sndPlay(0x270);
             } else if (D_802528A0[4] == 0x12C) {
                 D_802528A0[3] = 1;
             } else if (D_802528A0[4] == 0x140) {

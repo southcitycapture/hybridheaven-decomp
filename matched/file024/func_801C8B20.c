@@ -18,7 +18,7 @@ typedef struct func_801C8B20_Arg {
     s16 unk96;
     s16 unk98;
 } func_801C8B20_Arg;
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern f32 func_8001EAD0(s16);
 extern f64 D_801CF3B8;
 
@@ -36,6 +36,6 @@ void func_801C8B20(func_801C8B20_Arg *arg0, func_801C8B20_Outer **arg1) {
     (*arg1)->unk30->unk49 = (u32) ((f64) ((func_8001EAD0(arg0->unk96) + 1.0f) * 255.0f) * 0.5);
     (*arg1)->unk30->unk4A = (u32) ((f64) ((func_8001EAD0(arg0->unk98) + 1.0f) * 255.0f) * 0.5);
     if (sp24 > 30.0f) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

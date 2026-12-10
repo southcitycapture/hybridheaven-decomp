@@ -37,6 +37,6 @@ void func_802414B0(void *arg0, void *arg1) {
         loc.pos[2] = 0.0f;
         loc.c = 1.5f;
         func_801C2F0C(2, loc.pos);
-        func_800058DC(obj, &func_80241574);
+        gobjSetMidProc(obj, &func_80241574);
     }
 }

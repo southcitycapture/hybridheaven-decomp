@@ -26,7 +26,7 @@ struct func_801DAE70_StructA {
 };
 
 extern s8 D_801E4A90;
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void func_801DAEE8();
 
 void func_801DAE70(s32 a0, s32 a1) {
@@ -38,5 +38,5 @@ void func_801DAE70(s32 a0, s32 a1) {
     a->unkE0->unk2C->unk8 = a->unk19C;
     a->unkE0->unk2C->unkC = a->unk1A0;
     a->unkE0->unk2C->unk12 = a->unk32;
-    func_800058DC(a0, func_801DAEE8);
+    gobjSetMidProc(a0, func_801DAEE8);
 }

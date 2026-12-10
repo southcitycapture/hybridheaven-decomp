@@ -1,47 +1,47 @@
 #include "common.h"
 
-#define D_8002FC20 D_8002FC20__func_8011CF90
-#define D_801636F8 D_801636F8__func_8011CF90
-#define D_80164E00 D_80164E00__func_8011CF90
-#define D_801BBBD0 D_801BBBD0__func_8011CF90
-#define D_801BBBD2 D_801BBBD2__func_8011CF90
-#define D_801BBBF0 D_801BBBF0__func_8011CF90
-#define func_8001EAD0 func_8001EAD0__func_8011CF90
-#define func_8001EB64 func_8001EB64__func_8011CF90
-#define func_8001EF38 func_8001EF38__func_8011CF90
-#define func_8002FC20 func_8002FC20__func_8011CF90
-#define func_801084C4 func_801084C4__func_8011CF90
-#define func_80119F9C func_80119F9C__func_8011CF90
+#define D_8002FC20 D_8002FC20__camManagerPushEye
+#define D_801636F8 D_801636F8__camManagerPushEye
+#define D_80164E00 D_80164E00__camManagerPushEye
+#define D_801BBBD0 D_801BBBD0__camManagerPushEye
+#define D_801BBBD2 D_801BBBD2__camManagerPushEye
+#define D_801BBBF0 D_801BBBF0__camManagerPushEye
+#define func_8001EAD0 func_8001EAD0__camManagerPushEye
+#define func_8001EB64 func_8001EB64__camManagerPushEye
+#define func_8001EF38 func_8001EF38__camManagerPushEye
+#define func_8002FC20 func_8002FC20__camManagerPushEye
+#define func_801084C4 func_801084C4__camManagerPushEye
+#define camGetViewAngles camGetViewAngles__camManagerPushEye
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern f32 D_8002FC20(f32, f32);
 extern s32 func_801084C4(f32, f32, f32, s32, f32, f32);
-extern void func_80119F9C(s16 *, s16 *);
+extern void camGetViewAngles(s16 *, s16 *);
 extern s32 D_801636F8;
 extern f32 D_80164E00;
 extern s16 D_801BBBD0;
 extern s16 D_801BBBD2;
-typedef struct func_8011CF90_StructPos {
+typedef struct camManagerPushEye_StructPos {
     u8 pad[0x30];
     f32 unk30, unk34, unk38;
-} func_8011CF90_StructPos;
-typedef struct func_8011CF90_StructObj {
+} camManagerPushEye_StructPos;
+typedef struct camManagerPushEye_StructObj {
     u8 pad[0x2C];
-    func_8011CF90_StructPos *unk2C;
-} func_8011CF90_StructObj;
-typedef struct func_8011CF90_StructGlobal {
+    camManagerPushEye_StructPos *unk2C;
+} camManagerPushEye_StructObj;
+typedef struct camManagerPushEye_StructGlobal {
     u8 pad[0xE8];
-    func_8011CF90_StructObj *unkE8;
+    camManagerPushEye_StructObj *unkE8;
     u8 pad2[0x368 - 0xEC];
     f32 unk368, unk36C, unk370;
     u8 pad3[0x380 - 0x374];
     f32 unk380, unk384, unk388;
-} func_8011CF90_StructGlobal;
-extern func_8011CF90_StructGlobal D_801BBBF0;
+} camManagerPushEye_StructGlobal;
+extern camManagerPushEye_StructGlobal D_801BBBF0;
 
-void func_8011CF90(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
+void camManagerPushEye(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     s16 spFE, spFC, spFA, spF8, spF6;
     s16 temp_a0;
     s32 temp_v0;
@@ -53,12 +53,12 @@ void func_8011CF90(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
     f32 sp94, sp90, sp8C, sp88, pad84, sp80, sp7C, pad78, sp74, sp70, pad6C, sp68; s32 bias;
     f32 sp60, sp5C, sp58, temp_fv1, sp50, sp4C;
     f32 padFA, temp_fv0, temp_fa1;
-    func_8011CF90_StructPos *temp_v1;
+    camManagerPushEye_StructPos *temp_v1;
     s32 sp38;
     s32 pad34;
     u32 mask;
 
-    func_80119F9C(&spFC, &spFA);
+    camGetViewAngles(&spFC, &spFA);
     temp_v1 = D_801BBBF0.unkE8->unk2C;
     D_8002FC20(((temp_v1->unk30 - arg0) * (temp_v1->unk30 - arg0)) + ((temp_v1->unk34 - arg1) * (temp_v1->unk34 - arg1)) + ((temp_v1->unk38 - arg2) * (temp_v1->unk38 - arg2)), temp_v1->unk34 - arg1);
     temp_v1  = D_801BBBF0.unkE8->unk2C;
@@ -427,7 +427,7 @@ void func_8011CF90(f32 arg0, f32 arg1, f32 arg2, s16 arg3, s16 arg4) {
 #undef func_8001EF38
 #undef func_8002FC20
 #undef func_801084C4
-#undef func_80119F9C
+#undef camGetViewAngles
 
 
 

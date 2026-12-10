@@ -2,9 +2,9 @@
 typedef struct { u8 pad0[4]; s32 b; u8 pad1[8]; } func_8024A610_V;
 extern func_8024A610_V D_80164F40;
 extern u8 D_801BBBF0[];
-extern void func_800058DC(s32, void (*)());
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(s32, void (*)());
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, u16);
 extern void func_8012CF8C(void *, s32 *, s32, s32);
 struct func_8024C794_Arg {
@@ -57,8 +57,8 @@ void func_8024C5B4(func_8024C5B4_StructCtx *arg0, func_8024C5B4_StructNode **arg
     func_8024A610_V sp20 = D_80164F40;
 
     sp20.b = 0x80000300;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 2);
     func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 0x4B3, 0);
     (*arg1)->unk30->unk24 |= 0x300;
@@ -81,5 +81,5 @@ void func_8024C5B4(func_8024C5B4_StructCtx *arg0, func_8024C5B4_StructNode **arg
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
     arg0->unk3C = 0;
     *(s16 *)&arg0->unk90 = 0;
-    func_800058DC((s32)arg0, func_8024C794);
+    gobjSetMidProc((s32)arg0, func_8024C794);
 }

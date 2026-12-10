@@ -23,7 +23,7 @@ void func_8024373C(func_8024373C_S *arg0, s32 arg1) {
         if (!((0.01) < (f64)((d < 0.0f) ? -d : d))) {
             func_8013A1B4(arg1, *(func_8024373C_V *)D_80246C64, 0x1FFFFF);
             func_80010550(arg1, a5c);
-            func_800058DC(arg0, func_802431C4);
+            gobjSetMidProc(arg0, func_802431C4);
         }
     }
 }

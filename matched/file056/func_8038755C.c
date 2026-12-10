@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_80005700();
+extern void gobjDestroy();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
@@ -29,6 +29,6 @@ void func_8038755C(struct func_8038755C_Struct *arg0, s32 arg1) {
     }
     if (timer >= 4) {
         func_80129FB8(arg0->unk94, arg0->unk98 + 3.0f, arg0->unk9C, 0.0f, 0.0f, 0.0f, 0.029999999329447746f, 0xFF, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0x64, -4, 0.10000000149011612f, 0xC, 0);
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

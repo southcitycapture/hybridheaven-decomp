@@ -12,11 +12,11 @@ typedef struct func_8037DD6C_Struct {
     func_8037DD6C_StructSub *unk30;
 } func_8037DD6C_Struct;
 extern func_8037DD6C_Struct *D_8038A9C4;
-extern void func_80006088();
+extern void dobjDestroy();
 s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2);
 s32 func_8037DCC8(void *arg0, s16 arg1, s16 arg2);
 
-extern void func_80147174(void *);
+extern void dobjListFadeOut(void *);
 
 #define func_8037DD6C_ABS(x) ((x) < 0.0f ? -(x) : (x))
 
@@ -42,15 +42,15 @@ s32 func_8037DD6C(arg0, arg1, arg2, arg3)
         }
     }
     sp20 = sp20 + sp1C;
-    func_80006088(arg1);
-    func_80006088(arg2);
+    dobjDestroy(arg1);
+    dobjDestroy(arg2);
     if (func_8037DD6C_ABS(sp1C) > 2.0f) {
         func_8037DC30((s32)arg0, speed, sp20);
         func_8037DCC8(arg0, speed, sp20);
     }
     handle = D_8038A9C4->unk10;
     if (handle != 0) {
-        func_80147174(handle);
+        dobjListFadeOut(handle);
         sp22 = 1;
     }
     D_8038A9B0 = func_8037DC30((s32)arg0, speed, sp20);

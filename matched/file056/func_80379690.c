@@ -10,7 +10,9 @@ typedef struct func_803794DC_StructB {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
-    u8 padC[0xC];
+    u8 padC[0x6];
+    s16 unk12;
+    u8 pad14[0x4];
     f32 unk18;
     f32 unk1C;
     f32 unk20;
@@ -22,13 +24,13 @@ typedef struct func_803794DC_StructA {
 extern func_803794DC_StructA *D_8038A910;
 extern s32 D_8038A900;
 #define OBJ ((func_803794DC_StructA *)D_8038A900)
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 
-extern void func_80006088(s32);
+extern void dobjDestroy(s32);
 extern void func_8001B204(s32, s32, s32, void *);
-extern s32 func_801170DC(u16);
+extern s32 camera_delete(u16);
 extern s32 func_80126E88(s32);
-extern void func_80149684();
+extern void itemHighlightDestroy();
 
 
 typedef struct func_80379690_StructB {
@@ -107,15 +109,15 @@ void func_80379690(s32 arg0, s32 arg1) {
             OBJ->unk30->unk20 = OBJ->unk30->unk20 * 0.85;
         }
     } else {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
     if (D_803889B4++ >= 0x47) {
         func_8001B204(0xF, 0, 0, "");
-        func_80005700(D_8038A90C);
-        func_80006088((s32)D_8038A910);
-        func_80149684();
-        func_801170DC(0x10);
+        gobjDestroy(D_8038A90C);
+        dobjDestroy((s32)D_8038A910);
+        itemHighlightDestroy();
+        camera_delete(0x10);
         func_80126E88(0xC1);
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

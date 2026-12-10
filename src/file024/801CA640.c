@@ -18,7 +18,8 @@ void func_801CA640(func_801CA640_Arg *arg0) {
 
 
 typedef struct func_801CA6C8_Struct {
-    u8 pad0[0x26];
+    u8 pad0[0x8];
+    u8 unk8[0x1E];      /* the text func_8001B204 prints (its format argument) */
     u8 unk26;
     u8 pad27;
     s16 unk28;
@@ -38,7 +39,7 @@ void func_801CA6C8(func_801CA6C8_Struct *arg0, s16 arg1, u8 arg2) {
         func_8001B204(arg0->unk26, 0, 0, D_801CF620);
         return;
     }
-    func_8001B204(arg0->unk26, arg0->unk28, temp_s0, (void *) ((u8 *) arg0 + 8), 0, (s32) arg2);
+    func_8001B204(arg0->unk26, arg0->unk28, temp_s0, arg0->unk8, 0, (s32) arg2);
     var_a3 = 0;
     if (temp_s0 < 0x78) {
         var_a3 = (temp_s0 - 0x78) & 0xFF;
@@ -49,12 +50,12 @@ void func_801CA6C8(func_801CA6C8_Struct *arg0, s16 arg1, u8 arg2) {
     func_8001B194(arg0->unk26, arg0->unk28, temp_s0, var_a3);
 }
 
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern void func_8001A804(u8, u8 *, ...);
-extern s32 func_80116E80(u16);
-extern s32 func_80126930(s32);
+extern s32 camera_create(u16);
+extern s32 battleSetActive(s32);
 
-extern void func_80002364();
+extern void joySetRepeat();
 extern u8 D_801CF624[];
 extern s16 D_801CFDE4;
 extern s8 D_801CFDE0;
@@ -63,15 +64,15 @@ extern s8 D_801CFDE2;
 extern void obj168Main();
 
 void obj168Init(s32 arg0, s32 arg1) {
-    func_80126930(0);
+    battleSetActive(0);
     D_801CFDE4 = 0;
     D_801CFDE0 = 0;
     D_801CFDE1 = 0;
     D_801CFDE2 = 0;
-    func_80116E80(0x100);
-    func_80002364(0x0C000C0C, 0xA, 2, 0);
+    camera_create(0x100);
+    joySetRepeat(0x0C000C0C, 0xA, 2, 0);
     func_8001A804(0, D_801CF624, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
-    func_800058DC(arg0, obj168Main);
+    gobjSetMidProc(arg0, obj168Main);
 }
 
 
@@ -80,8 +81,8 @@ typedef struct obj168Main_Struct {
     s16 unk28;
 } obj168Main_Struct;
 
-extern void func_80145348(s32, s32, s32);
-extern u8 func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void gobjSetLastDobjColors(s32, s32, s32);
+extern u8 dobjCreateSprite(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_801CF64C[];
 extern void func_801CAA20();
 
@@ -105,18 +106,18 @@ void obj168Main(s32 arg0, obj168Main_Struct **arg1) {
     i = 0;
     do {
         x = (i << 5) + 0x18;
-        func_80146208(arg0, &sp67, 0x66, (s16) x, 0x56, 0x20, 0x40, 0, 0, 0, 0x228, i);
-        func_80145348(arg0, 0xD, 0xD);
+        dobjCreateSprite(arg0, &sp67, 0x66, (s16) x, 0x56, 0x20, 0x40, 0, 0, 0, 0x228, i);
+        gobjSetLastDobjColors(arg0, 0xD, 0xD);
         i++;
     } while (i < 8);
     x = (i << 5) + 0x18;
-    func_80146208(arg0, &sp67, 0x66, (s16) x, 0x56, 0x10, 0x40, 0, 0, 0, 0x228, i);
-    func_80145348(arg0, 0xD, 0xD);
+    dobjCreateSprite(arg0, &sp67, 0x66, (s16) x, 0x56, 0x10, 0x40, 0, 0, 0, 0x228, i);
+    gobjSetLastDobjColors(arg0, 0xD, 0xD);
     for (i = 0; i < 9; i++) {
         arg1[i]->unk28 = 0x100;
     }
     func_8001A804(0, D_801CF64C, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
-    func_800058DC(arg0, func_801CAA20);
+    gobjSetMidProc(arg0, func_801CAA20);
 }
 #undef func_8001A804
 #undef obj168Main_Struct
@@ -128,7 +129,7 @@ extern void func_801CAA68();
 
 void func_801CAA20(s32 arg0, s32 arg1) {
     if (D_801BBBF0[0x164] == 0 && D_801BBBF0[0x17E] == 8) {
-        func_800058DC(arg0, func_801CAA68);
+        gobjSetMidProc(arg0, func_801CAA68);
     }
 }
 
@@ -174,7 +175,7 @@ void func_801CAA68(s32 arg0, s32 arg1) {
             }
         }
         if (*(u16 *)(D_800892B0 + 0x1C8) & 0xB000) {
-            func_800058DC(arg0, func_801CACF0);
+            gobjSetMidProc(arg0, func_801CACF0);
             return;
         }
     } else {
@@ -234,7 +235,7 @@ void func_801CACF0(s32 arg0, s32 arg1) {
     temp = D_801CE3DC + idx * 0x30;
     (*(void (**)())(temp + 4))(temp);
     joyResetRepeat(0);
-    func_800058DC(arg0, func_801CACE4);
+    gobjSetMidProc(arg0, func_801CACE4);
 }
 
 extern u16 D_80089474[];
@@ -260,9 +261,9 @@ extern u8 D_801CFDF3;
 extern u8 D_801CFDF4;
 #define obj174Main obj174Main__decl243
 extern u8 obj174Main[];
-extern void func_80005700();
+extern void gobjDestroy();
 
-extern s32 func_8013E620(void);
+extern s32 pakClearedDifficultyMask(void);
 void obj174Init(s32 arg0, s32 arg1) {
     u8 i;
     s32 r;
@@ -271,7 +272,7 @@ void obj174Init(s32 arg0, s32 arg1) {
         D_801CFDF0[i] = 0;
     }
     D_801BBCDC[0xB] = 0;
-    r = func_8013E620();
+    r = pakClearedDifficultyMask();
     if (r != 0) {
         r &= 0xF;
         if (r & 2) {
@@ -285,13 +286,13 @@ void obj174Init(s32 arg0, s32 arg1) {
             D_801CFDF4 = 0;
         }
         if (D_801CFDF3 | D_801CFDF4) {
-            func_800058DC(arg0, obj174Main);
+            gobjSetMidProc(arg0, obj174Main);
             return;
         }
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         return;
     }
-    func_80005700(arg0);
+    gobjDestroy(arg0);
 }
 #undef obj174Main
 
@@ -299,10 +300,10 @@ void obj174Init(s32 arg0, s32 arg1) {
 #define D_801CF724 D_801CF724__obj174Main
 #define D_801CFDF1 D_801CFDF1__obj174Main
 #define D_801CFDF2 D_801CFDF2__obj174Main
-#define func_80020718 func_80020718__obj174Main
+#define sndPlay sndPlay__obj174Main
 #define func_801CAD70 func_801CAD70__obj174Main
 s32 func_801CAD70(u8 arg0);
-extern void func_80020718();
+extern void sndPlay();
 extern u8 D_801CFDF1;
 extern u8 D_801CFDF2;
 extern u8 D_801CF724[];
@@ -324,7 +325,7 @@ void obj174Main(s32 arg0, s32 arg1) {
             goto call;
 c1:
             if (D_801CFDF3 != 0) {
-                func_80020718(0x506);
+                sndPlay(0x506);
                 v = D_801BBCE7;
                 goto call;
             }
@@ -333,7 +334,7 @@ c1:
             return;
 c2:
             if (D_801CFDF4 != 0) {
-                func_80020718(0x509);
+                sndPlay(0x509);
                 v = D_801BBCE7;
                 goto call;
             }
@@ -342,7 +343,7 @@ c2:
             return;
 c3:
             if (D_801CFDF4 != 0) {
-                func_80020718(0x340);
+                sndPlay(0x340);
                 v = D_801BBCE7;
                 goto call;
             }
@@ -351,7 +352,7 @@ c3:
             return;
 call:
             func_8001B204(0xF, 0xEF, 0x62, D_801CF724, 0, v - 1, 0);
-            func_80005700(arg0);
+            gobjDestroy(arg0);
             return;
         }
         i++;
@@ -361,7 +362,7 @@ call:
 #undef D_801CF724
 #undef D_801CFDF1
 #undef D_801CFDF2
-#undef func_80020718
+#undef sndPlay
 #undef func_801CAD70
 
 
@@ -369,10 +370,10 @@ extern u8 D_801CF738[];
 extern void obj183Main();
 
 void obj183Init(s32 arg0, s32 arg1) {
-    func_80126930(0);
-    func_80116E80(0x100);
+    battleSetActive(0);
+    camera_create(0x100);
     func_8001A804(0, D_801CF738, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
-    func_800058DC(arg0, obj183Main);
+    gobjSetMidProc(arg0, obj183Main);
 }
 
 
@@ -404,24 +405,24 @@ void obj183Main(s32 arg0, obj183Main_Struct **arg1) {
     i = 0;
     do {
         y = (i << 5) + 0x18;
-        func_80146208(arg0, &sp67, 0x66, (s16) y, 0x56, 0x20, 0x40, 0, 0, 0, 0x228, i);
-        func_80145348(arg0, 0xD, 0xD);
+        dobjCreateSprite(arg0, &sp67, 0x66, (s16) y, 0x56, 0x20, 0x40, 0, 0, 0, 0x228, i);
+        gobjSetLastDobjColors(arg0, 0xD, 0xD);
         i++;
     } while (i < 8);
     y = (i << 5) + 0x18;
-    func_80146208(arg0, &sp67, 0x66, (s16) y, 0x56, 0x10, 0x40, 0, 0, 0, 0x228, i);
-    func_80145348(arg0, 0xD, 0xD);
+    dobjCreateSprite(arg0, &sp67, 0x66, (s16) y, 0x56, 0x10, 0x40, 0, 0, 0, 0x228, i);
+    gobjSetLastDobjColors(arg0, 0xD, 0xD);
     for (i = 0; i < 9; i++) {
         arg1[i]->unk28 = 0x100;
     }
     func_8001A804(0, D_801CF760, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0xFF, 0, 0, 0, 0xFF);
-    func_800058DC(arg0, func_801CB27C);
+    gobjSetMidProc(arg0, func_801CB27C);
 }
 #undef func_8001A804
 #undef obj183Main_Struct
 #undef func_801CB27C
 
-extern s32 func_8013E620();
+extern s32 pakClearedDifficultyMask();
 void func_801CB550(s32 arg0, s32 arg1);
 extern u8 D_801BBC0D;
 extern u8 D_801CF788[], D_801CF79C[], D_801CF7C4[], D_801CF7E0[], D_801CF7F8[], D_801CF810[], D_801CF824[], D_801CF840[], D_801CF85C[], D_801CF878[], D_801CF894[], D_801CF8B4[], D_801CF8D0[], D_801CF8F4[], D_801CF910[];
@@ -430,7 +431,7 @@ void func_801CB27C(s32 arg0, s32 arg1) {
     s32 sp4C;
 
     if (D_801BBBF0[0x164] == 0 && D_801BBBF0[0x17E] == 8) {
-        sp4C = func_8013E620() & 0xF;
+        sp4C = pakClearedDifficultyMask() & 0xF;
         func_8001B204(0, 0x7D0, 0x50, D_801CF788, 4);
         func_8001A804(0, D_801CF79C, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0x80, 0, 0, 0, 0x80);
         if (D_801BBC0D == 0) goto c0;
@@ -462,7 +463,7 @@ void func_801CB27C(s32 arg0, s32 arg1) {
             func_8001B204(2, 0x7D0, 0x96, D_801CF910, 4);
         }
     end:
-        func_800058DC(arg0, func_801CB550);
+        gobjSetMidProc(arg0, func_801CB550);
     }
 }
 

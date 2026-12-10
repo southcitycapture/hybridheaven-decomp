@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_800058DC();
-extern void func_80020718(s32);
+extern void gobjSetMidProc();
+extern void sndPlay(s32);
 extern s32 func_80133A24(s32);
 extern s32 func_801C2F0C(u16, void *);
 typedef struct func_8024F4F0_Inner {
@@ -108,7 +108,7 @@ void func_80250C9C(func_80250C9C_Struct *a0, func_8024F4F0_Args *arg1) {
         arg1->unk10->unk22 = 0;
         arg1->unkC->unk22 = 0;
         arg1->unk0->unk30->unk30 = (u32)D_802592E0 | 0x40000000;
-        func_80020718(0x18A);
+        sndPlay(0x18A);
         sp24 = func_80133A24(0x135) == 0;
         sp28 = func_80133A24(0x134) == 0;
         sp2C = func_80133A24(0x133) == 0;
@@ -135,6 +135,6 @@ void func_80250C9C(func_80250C9C_Struct *a0, func_8024F4F0_Args *arg1) {
         sp38.a.ordered = 0x1100; sp38.b.ordered = 0x01B80032; sp38.c = 10.0f;
         func_801C2F0C(4, (s32)&sp38);
     end:
-        func_800058DC(arg0, func_80250F04);
+        gobjSetMidProc(arg0, func_80250F04);
     }
 }

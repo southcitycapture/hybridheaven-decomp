@@ -10,7 +10,7 @@ typedef struct func_80369094_Struct {
 } func_80369094_Struct;
 extern struct func_80369094_Struct D_801BC03C;
 extern struct func_80369094_Struct D_801BC3D8;
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 typedef struct func_80368284_Struct {
     s32 unk0;
     s32 unk4;
@@ -79,7 +79,7 @@ extern void func_803709D0();
 extern void func_802264D0(s32, s32);
 extern void func_8036B158(s32, s32);
 extern void func_80371DF4(s32, s32);
-extern void func_8013B808(s32, s32, s32);
+extern void modelPlayVoiceResetExtra(s32, s32, s32);
 extern s32 D_801DB6B8(s32, s32, s32);
 extern void D_80224E00(s32, s16);
 extern void D_802237B0(s32, s32);
@@ -124,7 +124,7 @@ void func_80368374(s32 arg0, s32 arg1) {
                 case 0x30:
                 case 0x31:
                     func_80368284(arg0, arg1, (s32)state, work, 0x1B, 0x3BC);
-                    func_8013B808(arg0, arg1, 2);
+                    modelPlayVoiceResetExtra(arg0, arg1, 2);
                     break;
                 case 0x4D:
                     if (otherstate->anim == 0x190008D || otherstate->anim == 0x190008E) {
@@ -166,14 +166,14 @@ void func_80368374(s32 arg0, s32 arg1) {
                     func_803709D0(arg0, ow->pos, 3);
                     func_802264D0(other, 0x3B8);
                     func_802254F8(arg0, 10, 7);
-                    func_8013B808(arg0, arg1, 2);
+                    modelPlayVoiceResetExtra(arg0, arg1, 2);
                     break;
                 default:
                     work->flag2FA = 1;
                     func_80371DF4(arg0, arg1);
                     func_803697AC((func_803697AC_StructActor *)arg0, arg1, 1);
                     func_802254F8(arg0, 30, 5);
-                    func_8013B808(arg0, arg1, 2);
+                    modelPlayVoiceResetExtra(arg0, arg1, 2);
                     break;
                 }
             } else if ((state->anim == 0x1900091 && state->frame == D_80011590(0x22)) ||
@@ -182,19 +182,19 @@ void func_80368374(s32 arg0, s32 arg1) {
                 func_80371DF4(arg0, arg1);
                 func_803697AC((func_803697AC_StructActor *)arg0, arg1, 0);
                 func_802254F8(arg0, 20, 3);
-                func_8013B808(arg0, arg1, 5);
+                modelPlayVoiceResetExtra(arg0, arg1, 5);
             } else if (state->anim == 0x1900116 && state->frame == D_80011590(0x19)) {
                 func_803682FC(arg0, arg1, (s32)state, work, 6);
-                func_8013B808(arg0, arg1, 5);
+                modelPlayVoiceResetExtra(arg0, arg1, 5);
             } else if (state->anim == 0x19001CC && D_80011590(0x14) == state->frame) {
                 func_803682FC(arg0, arg1, (s32)state, work, work->side == 3 ? 7 : 10);
-                func_8013B808(arg0, arg1, 5);
+                modelPlayVoiceResetExtra(arg0, arg1, 5);
             } else if (state->anim == 0x190014F && state->frame == D_80011590(0xF)) {
                 func_803682FC(arg0, arg1, (s32)state, work, work->side == 3 ? 0x11 : 0xE);
-                func_8013B808(arg0, arg1, 5);
+                modelPlayVoiceResetExtra(arg0, arg1, 5);
             } else if (state->anim == 0x19001D7 && D_80011590(0x16) == state->frame) {
                 func_80368284(arg0, arg1, (s32)state, work, 0x20, 0x27B);
-                func_8013B808(arg0, arg1, 5);
+                modelPlayVoiceResetExtra(arg0, arg1, 5);
             } else if ((state->anim == 0x19001D1 && state->frame == D_80011590(0x8C)) ||
                        (state->anim == 0x19001D7 && state->frame == D_80011590(0x24)) ||
                        (state->anim == 0x19001CF && state->frame == D_80011590(0x84))) {
@@ -213,23 +213,23 @@ void func_80368374(s32 arg0, s32 arg1) {
                 if (data->u.b.kind == 1) type = 6;
                 if (data->u.b.kind == 2) type = 1;
                 if (data->u.b.kind == 3) type = 4;
-                if (type != 0) func_8013B808(arg0, arg1, type);
+                if (type != 0) modelPlayVoiceResetExtra(arg0, arg1, type);
             }
         }
         pos = &work->pos;
         if (work->id == 0x4D) {
             func_8013A334(pos, arg1, (s32)state, work->side == 3 ? 0x11 : 0xE);
             if (state->anim == 0x190008E && D_80011590(2) == state->frame) {
-                func_8013B808(arg0, arg1, 1);
+                modelPlayVoiceResetExtra(arg0, arg1, 1);
             }
         } else if (work->id == 0x38) {
             if (state->anim == 0x1900149 && state->frame == D_80011590(0x26)) {
-                func_8013B808(arg0, arg1, 1);
+                modelPlayVoiceResetExtra(arg0, arg1, 1);
             }
         } else if (work->id == 0x4F) {
             func_8013A334(pos, arg1, (s32)state, work->side == 3 ? 8 : 11);
             if (state->frame == D_80011590(((func_80368374_StructData *)D_803677B0(work->id))->u.h.id2)) {
-                func_8013B808(arg0, arg1, 4);
+                modelPlayVoiceResetExtra(arg0, arg1, 4);
             }
         } else if (work->id == 0x3D) {
             if (state->anim == 0x1900111 && state->frame == D_80011590(0x21)) {
@@ -244,7 +244,7 @@ void func_80368374(s32 arg0, s32 arg1) {
         work->sa = 0;
         work->sc = 0;
         if (work->active == 1) {
-            func_800058DC(arg0, func_80369094);
+            gobjSetMidProc(arg0, func_80369094);
         } else {
             data = (func_80368374_StructData *)D_803677B0(work->id);
             if (work->side == 3) {
@@ -258,7 +258,7 @@ void func_80368374(s32 arg0, s32 arg1) {
             if (work->id == 0x36) {
                 work->side ^= 1;
             }
-            func_800058DC(arg0, func_8036265C);
+            gobjSetMidProc(arg0, func_8036265C);
         }
     }
 }

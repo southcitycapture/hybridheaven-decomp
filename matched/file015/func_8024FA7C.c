@@ -16,7 +16,7 @@ void func_8024FA7C(func_8024FA7C_Arg0 *arg0, void *arg1) {
     if (func_80010550(arg1, tmp, arg1) != 0) {
         if (func_800178E8() != 0) {
             func_80133980(0x77);
-            func_800058DC(arg0, &func_8024FAD8);
+            gobjSetMidProc(arg0, &func_8024FAD8);
         }
     }
 }

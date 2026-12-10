@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern s32 func_801BF6C4(s32);
 extern void func_801CC9FC(void);
 extern void func_801CCA44(void);
@@ -18,5 +18,5 @@ void obj041Init(s32 arg0, s32 arg1) {
     func_801CC9FC();
     func_801CCA44();
     func_801CCAB0();
-    func_800058DC(arg0, (void *)obj041Main);
+    gobjSetMidProc(arg0, (void *)obj041Main);
 }

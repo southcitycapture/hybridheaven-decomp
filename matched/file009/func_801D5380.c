@@ -28,7 +28,7 @@ typedef struct func_801D5380_StructE {
     u8 pad0[0x30];
     func_801D5380_StructB *unk30;
 } func_801D5380_StructE;
-extern void func_8012D40C(void *, s32);
+extern void dobjTexAnimStep(void *, s32);
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
 
@@ -49,7 +49,7 @@ void func_801D5380(func_801D5380_StructA *arg0, func_801D5380_StructE **arg1) {
             sc = (u32)s->unk3B * 0.125;
             D_801CD5E0(arg0, s, sc);
             D_801CD728(arg0, s, sc);
-            func_8012D40C(arg0, i & 0xFF);
+            dobjTexAnimStep(arg0, i & 0xFF);
         }
         t = arg0->unk92;
         c = arg0->unk90 < t;
@@ -59,7 +59,7 @@ void func_801D5380(func_801D5380_StructA *arg0, func_801D5380_StructE **arg1) {
         }
         if (arg0->unkC->unk4C & 0x8000) {
             func_801CE5B0((void *)arg0, (s32 *)arg1);
-            func_800058DC(arg0, (s32)func_801CE898);
+            gobjSetMidProc(arg0, (s32)func_801CE898);
         }
     }
 }

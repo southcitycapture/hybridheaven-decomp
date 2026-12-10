@@ -18,10 +18,10 @@ void func_80244714(struct func_80244714_StructObj *arg0, s32 arg1)
 {
   struct func_80244714_StructChild *temp_v1;
  do { temp_v1 = arg0->unk5C; } while (0);
-  if (func_80242890() == 0)
+  if (obj035CheckEvents() == 0)
   {
     arg0->unk2C |= 0x80;
     temp_v1->unk78 = 1;
-    func_800058DC(arg0, func_8024476C);
+    gobjSetMidProc(arg0, func_8024476C);
   }
 }

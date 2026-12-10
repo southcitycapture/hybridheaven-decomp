@@ -8,8 +8,8 @@ struct func_802070F4_Local {
 extern struct func_802070F4_Local D_80164F40;
 extern u8 D_8017AF90[];
 extern u8 D_801BBBF0[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
 
@@ -61,8 +61,8 @@ void func_80207E60(func_80207E60_StructArg0 *arg0, func_80207E60_StructOuter **a
 
     sp38 = D_80164F40;
     sp38.unk4 = 0x80000900;
-    func_80005E44(arg0, &sp38);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp38);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xD1, 0);
     k = 0.00999999978f;
     model = (*arg1)->unk30;

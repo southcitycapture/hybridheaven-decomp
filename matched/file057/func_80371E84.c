@@ -1,6 +1,6 @@
 #include "common.h"
 #define DPRINT(args) ((void)(args))
-extern void func_800058DC(void *a0, void *a1);
+extern void gobjSetMidProc(void *a0, void *a1);
 typedef s32 (*func_803714B4_Emitter)(void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32);
 extern s32 func_801CE330(void *a0, s32 a1, f32 a2, f32 a3, f32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, f32 a15, s32 a16);
 typedef struct func_80372094_Struct {
@@ -68,5 +68,5 @@ void func_80371E84(func_80371E84_Struct *arg0, s32 arg1) {
     }
     ret = func_801CE330(arg0, 0x13, fx, (f32)((f64)fy + 1.0), fz, v0, t0, 0, 0xFF, t1, t2, t3, 0, 1, 0xA, 0.234375f, 4);
     DPRINT((ret));
-    func_800058DC(arg0, (void *)func_80372094);
+    gobjSetMidProc(arg0, (void *)func_80372094);
 }

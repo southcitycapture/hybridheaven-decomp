@@ -1,5 +1,5 @@
 extern s32 D_80000000;
-extern void func_8023C084(void *arg0, s32 arg1);
+extern void battleCmdFailMarkInit(void *arg0, s32 arg1);
 extern const char D_802405EC[];
 extern const char D_802405F4[];
 extern const char D_802405FC[];
@@ -24,7 +24,7 @@ extern const char D_802406B4[];
 extern const char D_802406B8[];
 extern const char D_802406C0[];
 extern const char D_802406CC[];
-u32 D_8023E530[5] = { 0, (u32)&D_80000000, 0, (u32)func_8023C084, 0 };
+u32 D_8023E530[5] = { 0, (u32)&D_80000000, 0, (u32)battleCmdFailMarkInit, 0 };
 s32 D_8023E544 = 0;
 s32 D_8023E548 = 0x00020103;
 char *D_8023E54C[0x18] = { D_802405EC, D_802405F4, D_802405FC, D_80240604, D_80240608, D_8024060C, D_80240614, D_80240618, D_80240620, D_80240628, D_80240630, D_80240634, D_80240638, D_80240644, D_8024064C, D_80240654, D_8024065C, D_80240664, D_8024066C, D_80240674, D_802406B4, D_802406B8, D_802406C0, D_802406CC };

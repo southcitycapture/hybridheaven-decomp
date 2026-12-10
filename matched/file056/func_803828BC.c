@@ -1,6 +1,6 @@
 #include "common.h"
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 
@@ -20,9 +20,9 @@ void func_803828BC(struct func_803828BC_StructA *arg0, struct func_803828BC_Stru
   struct func_803828BC_StructLocal local;
   local.config = *(struct func_803828BC_StructV *)D_80164F40;
   local.config.b = 0x80000300;
-  func_80005E44(arg0, &local.config);
-  func_80005E44(arg0, &local.config);
-  func_80006214(arg0);
+  dobjCreate(arg0, &local.config);
+  dobjCreate(arg0, &local.config);
+  gobjCollectDobjs(arg0);
   func_8012C89C(arg0, 0, 3, 2);
   func_8012D918(arg0, 1, 0, 0, 0);
   arg1[0]->unk30->unk24 = 0x300;

@@ -1,6 +1,6 @@
 #include "context.h"
 void func_802467FC(void *arg0, s32 arg1);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_80010550(s32, s32);
 
 struct func_80246760_Obj {
@@ -33,8 +33,8 @@ void func_80246760(struct func_80246760_Obj *arg0, s32 arg1)
     if (flag == 0)
     {
       func_8013A1B4(arg1, D_80252958, 0xFFFFFF);
-      func_80020718(temp_v0);
-      func_800058DC(arg0, &func_802467FC);
+      sndPlay(temp_v0);
+      gobjSetMidProc(arg0, &func_802467FC);
     }
   }
 }

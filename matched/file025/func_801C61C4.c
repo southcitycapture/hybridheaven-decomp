@@ -15,9 +15,9 @@ typedef struct func_801C61C4_StructA {
     func_801C61C4_StructB *unk30;
 } func_801C61C4_StructA;
 
-extern s32 func_80005E44(s32, void *);
-extern void func_80006214(s32);
-extern void func_800058DC();
+extern s32 dobjCreate(s32, void *);
+extern void gobjCollectDobjs(s32);
+extern void gobjSetMidProc();
 extern u8 D_800892B0[];
 extern f32 D_801DA508;
 extern s32 D_801DA50C;
@@ -28,9 +28,9 @@ void func_801C61C4(s32 arg0, void **arg1)
 {
   long long new_var;
   u8 *p;
-  if (func_80005E44(arg0, D_801DA52C) != 0)
+  if (dobjCreate(arg0, D_801DA52C) != 0)
   {
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     p = D_800892B0;
     new_var = 0;
     ((func_801C61C4_StructA *) (*arg1))->unk30->unk30 = new_var;
@@ -42,6 +42,6 @@ void func_801C61C4(s32 arg0, void **arg1)
     *((s16 *) (p + 0xA4)) = 0;
     *((s16 *) (p + 0xA6)) = 1;
     D_801DA508 = 127.0f;
-    func_800058DC(arg0, func_801C6294, arg1);
+    gobjSetMidProc(arg0, func_801C6294, arg1);
   }
 }

@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-extern void func_800058DC(void *a, void *b);
+extern void gobjSetMidProc(void *a, void *b);
 extern void func_801C1B38();
 struct func_801C1B38_Sub {
     u8 pad[0x78];
@@ -76,12 +76,12 @@ void func_801C1A34(struct func_801C1B38_Obj *arg0, s32 arg1)
     g->timer = 0;
     g->mode = 2;
     switch (g->state) {
-    case 1: func_800058DC(arg0, func_801C1B38); break;
-    case 2: func_800058DC(arg0, func_801C2110); break;
-    case 3: func_800058DC(arg0, func_801C1EE0); break;
-    case 4: func_800058DC(arg0, func_801C2030); break;
-    case 5: func_800058DC(arg0, func_801C22A0); break;
-    case 6: func_800058DC(arg0, func_801C2494); break;
-    case 7: func_800058DC(arg0, func_801C1D90); break;
+    case 1: gobjSetMidProc(arg0, func_801C1B38); break;
+    case 2: gobjSetMidProc(arg0, func_801C2110); break;
+    case 3: gobjSetMidProc(arg0, func_801C1EE0); break;
+    case 4: gobjSetMidProc(arg0, func_801C2030); break;
+    case 5: gobjSetMidProc(arg0, func_801C22A0); break;
+    case 6: gobjSetMidProc(arg0, func_801C2494); break;
+    case 7: gobjSetMidProc(arg0, func_801C1D90); break;
     }
 }

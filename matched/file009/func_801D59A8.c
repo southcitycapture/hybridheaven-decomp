@@ -1,7 +1,7 @@
 #include "common.h"
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 
 
 typedef struct func_801D59A8_StructB {
@@ -41,10 +41,10 @@ void func_801D59A8(func_801D59A8_StructC *arg0, func_801D59A8_StructA **arg1, u8
         obj = arg1[arg2 + i]->unk30;
         obj->unk8 = arg5;
         step = 0x2000 / n;
-        angle = func_8012C6B4(step / 2) + ((i << 0xD) / n);
+        angle = randInt(step / 2) + ((i << 0xD) / n);
         obj->unk4 = func_8001EAD0(angle) * arg3 + arg4;
         obj->unkC = func_8001EB64(angle) * arg3 + arg6;
-        obj->unk20 *= ((0.1 * ((arg2 * 2) + 0x32)) * (func_8012C6B4(arg2) + 10.0)) / 10.0;
+        obj->unk20 *= ((0.1 * ((arg2 * 2) + 0x32)) * (randInt(arg2) + 10.0)) / 10.0;
         obj->unk18 = obj->unk1C = obj->unk20;
     }
     arg3 -= 0.7 * 6;

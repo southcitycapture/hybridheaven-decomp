@@ -60,7 +60,7 @@ void func_80007BD0(func_80007BD0_Struct *arg0, f32 *arg1) {
 #define D_800433E0 D_800433E0__func_80007DE4
 #define D_800892B0 D_800892B0__func_80007DE4
 #define D_8008D5BC D_8008D5BC__func_80007DE4
-#define func_8000671C func_8000671C__func_80007DE4
+#define gmtxAlloc gmtxAlloc__func_80007DE4
 #define gvpAlloc gvpAlloc__func_80007DE4
 #define func_80008F30_StructArg func_80008F30_StructArg__func_80007DE4
 #define func_80008F30_StructGfx func_80008F30_StructGfx__func_80007DE4
@@ -105,7 +105,7 @@ typedef struct {
     u8 pad2[0xC];
     func_80007DE4_StructIn *p;
 } func_80007DE4_StructA;
-extern s32 func_8000671C(void);
+extern s32 gmtxAlloc(void);
 extern func_80007DE4_StructV *gvpAlloc(void);
 extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
 extern void func_8002A2C8(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -118,8 +118,8 @@ void func_80007DE4(func_80007DE4_StructA *arg0) {
     s32 sp38;
     func_80007DE4_StructV *v;
 
-    sp3C = func_8000671C();
-    sp38 = func_8000671C();
+    sp3C = gmtxAlloc();
+    sp38 = gmtxAlloc();
     v = gvpAlloc();
     arg0->matrix = sp3C;
     D_800892B0.arg = (func_80008F30_StructArg *)arg0;
@@ -150,7 +150,7 @@ void func_80007DE4(func_80007DE4_StructA *arg0) {
 #undef D_800433E0
 #undef D_800892B0
 #undef D_8008D5BC
-#undef func_8000671C
+#undef gmtxAlloc
 #undef gvpAlloc
 #undef func_80008F30_StructArg
 #undef func_80008F30_StructGfx
@@ -202,7 +202,7 @@ void func_800080D4(func_80007BD0_Struct *arg0, func_800080D4_Src *arg1) {
 #define D_800433E0 D_800433E0__func_800082C4
 #define D_800892B0 D_800892B0__func_800082C4
 #define D_8008D5BC D_8008D5BC__func_800082C4
-#define func_8000671C func_8000671C__func_800082C4
+#define gmtxAlloc gmtxAlloc__func_800082C4
 #define func_80008F30_StructArg func_80008F30_StructArg__func_800082C4
 #define func_80008F30_StructGfx func_80008F30_StructGfx__func_800082C4
 #define func_80008F30_StructRect func_80008F30_StructRect__func_800082C4
@@ -247,7 +247,7 @@ typedef struct func_800082C4_StructObj {
     u8 pad2[0xC];
     func_800082C4_StructIn *p;
 } func_800082C4_StructObj;
-extern s32 func_8000671C(void);
+extern s32 gmtxAlloc(void);
 extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
 extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
 extern u8 D_800433E0[];
@@ -259,7 +259,7 @@ extern u8 D_800433E0[];
 #undef D_8008D5BC
 #undef GFX2
 #undef _SHIFTL
-#undef func_8000671C
+#undef gmtxAlloc
 #undef func_80008F30_StructArg
 #undef func_80008F30_StructGfx
 #undef func_80008F30_StructRect
@@ -269,7 +269,7 @@ extern u8 D_800433E0[];
 #define D_800433E0 D_800433E0__func_800082C4_179f990c
 #define D_800892B0 D_800892B0__func_800082C4_179f990c
 #define D_8008D5BC D_8008D5BC__func_800082C4_179f990c
-#define func_8000671C func_8000671C__func_800082C4_179f990c
+#define gmtxAlloc gmtxAlloc__func_800082C4_179f990c
 #define func_800082C4_StructIn func_800082C4_StructIn__func_800082C4_179f990c
 #define func_800082C4_StructObj func_800082C4_StructObj__func_800082C4_179f990c
 #define func_80008F30_StructArg func_80008F30_StructArg__func_800082C4_179f990c
@@ -299,14 +299,14 @@ typedef struct func_80008F30_StructGfx {
     u32 w1;
 } func_80008F30_StructGfx;
 extern func_80008F30_StructGfx *D_8008D5BC;
-extern s32 func_8000671C(void);
+extern s32 gmtxAlloc(void);
 extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
 extern void func_80029220(s32, void *, f32, f32, f32, f32, f32);
 
 
 typedef struct func_800082C4_StructIn {
     s16 a, b, c, d;
-    u8 pad[0x10];
+    u8 unk8[0x10];
     u16 persp;
     u8 pad2[2];
     f32 x1, x2, x3, x4, x5;
@@ -327,12 +327,12 @@ void func_800082C4(func_800082C4_StructObj *arg0) {
     s32 sp34;
     s32 sp30;
 
-    sp34 = func_8000671C();
-    sp30 = func_8000671C();
+    sp34 = gmtxAlloc();
+    sp30 = gmtxAlloc();
     arg0->matrix = sp34;
     D_800892B0.arg = (func_80008F30_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);
-    GFX2(D_8008D5BC++, 0xDC080008, (u8 *)arg0->p + 8);
+    GFX2(D_8008D5BC++, 0xDC080008, arg0->p->unk8);
     GFX2(D_8008D5BC++, 0xD9C0F9FA, 0);
     GFX2(D_8008D5BC++, 0xD7000000, 0);
     func_80029220(sp34, &arg0->p->persp, arg0->p->x1, arg0->p->x2, arg0->p->x3, arg0->p->x4, arg0->p->x5);
@@ -356,7 +356,7 @@ void func_800082C4(func_800082C4_StructObj *arg0) {
 #undef D_800433E0
 #undef D_800892B0
 #undef D_8008D5BC
-#undef func_8000671C
+#undef gmtxAlloc
 #undef func_800082C4_StructIn
 #undef func_800082C4_StructObj
 #undef func_80008F30_StructArg
@@ -370,7 +370,7 @@ void func_800082C4(func_800082C4_StructObj *arg0) {
 #define D_8008D5BC D_8008D5BC__func_800082C4
 #define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
-#define func_8000671C func_8000671C__func_800082C4
+#define gmtxAlloc gmtxAlloc__func_800082C4
 #define func_80008F30_StructArg func_80008F30_StructArg__func_800082C4
 #define func_80008F30_StructGfx func_80008F30_StructGfx__func_800082C4
 #define func_80008F30_StructRect func_80008F30_StructRect__func_800082C4
@@ -382,7 +382,7 @@ void func_800082C4(func_800082C4_StructObj *arg0) {
 #undef D_800433E0
 #undef D_800892B0
 #undef D_8008D5BC
-#undef func_8000671C
+#undef gmtxAlloc
 #undef func_80008F30_StructArg
 #undef func_80008F30_StructGfx
 #undef func_80008F30_StructRect
@@ -444,7 +444,7 @@ void func_800085A0(func_800085A0_S *arg0, f32 *arg1) {
 #define D_800433E0 D_800433E0__func_80008754
 #define D_800892B0 D_800892B0__func_80008754
 #define D_8008D5BC D_8008D5BC__func_80008754
-#define func_8000671C func_8000671C__func_80008754
+#define gmtxAlloc gmtxAlloc__func_80008754
 #define func_80008F30_StructArg func_80008F30_StructArg__func_80008754
 #define func_80008F30_StructGfx func_80008F30_StructGfx__func_80008754
 #define func_80008F30_StructRect func_80008F30_StructRect__func_80008754
@@ -473,14 +473,14 @@ typedef struct func_80008F30_StructGfx {
 } func_80008F30_StructGfx;
 extern func_80008F30_StructGfx *D_8008D5BC;
 #define GFX2(pkt, a, b) { func_80008F30_StructGfx *_g = (func_80008F30_StructGfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
-extern s32 func_8000671C(void);
+extern s32 gmtxAlloc(void);
 extern void func_8002A2C8(s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_80031F84(s32, s32, s32, s32, f32, f32, f32, f32);
 
 
 typedef struct func_80008754_StructIn {
     s16 a, b, c, d;
-    u8 pad[0x10];
+    u8 unk8[0x10];
     s32 v18, v1c, v20;
     f32 f24, f28, f2c, f30;
     f32 f34, f38, f3c, f40, f44, f48, f4c, f50, f54;
@@ -498,12 +498,12 @@ void func_80008754(func_80008754_StructObj *arg0) {
     s32 sp38;
     func_80008754_StructIn *in1;
 
-    sp3c = func_8000671C();
-    sp38 = func_8000671C();
+    sp3c = gmtxAlloc();
+    sp38 = gmtxAlloc();
     arg0->matrix = sp3c;
     D_800892B0.arg = (func_80008F30_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);
-    GFX2(D_8008D5BC++, 0xDC080008, (u32)((u8 *)arg0->p + 8));
+    GFX2(D_8008D5BC++, 0xDC080008, (u32)arg0->p->unk8);
     GFX2(D_8008D5BC++, 0xD9C0F9FA, 0);
     GFX2(D_8008D5BC++, 0xD7000000, 0);
     in1 = arg0->p;
@@ -525,7 +525,7 @@ void func_80008754(func_80008754_StructObj *arg0) {
 #undef D_800433E0
 #undef D_800892B0
 #undef D_8008D5BC
-#undef func_8000671C
+#undef gmtxAlloc
 #undef func_80008F30_StructArg
 #undef func_80008F30_StructGfx
 #undef func_80008F30_StructRect
@@ -586,7 +586,7 @@ void func_80008A0C(func_80008A0C_StructA *arg0, func_80008A0C_StructC *arg1) {
 #define D_800433E0 D_800433E0__func_80008B9C
 #define D_800892B0 D_800892B0__func_80008B9C
 #define D_8008D5BC D_8008D5BC__func_80008B9C
-#define func_8000671C func_8000671C__func_80008B9C
+#define gmtxAlloc gmtxAlloc__func_80008B9C
 #define func_80008F30_StructArg func_80008F30_StructArg__func_80008B9C
 #define func_80008F30_StructGfx func_80008F30_StructGfx__func_80008B9C
 #define func_80008F30_StructRect func_80008F30_StructRect__func_80008B9C
@@ -628,7 +628,7 @@ typedef struct {
     u8 pad2[0xC];
     func_80008B9C_Inner *p;
 } func_80008B9C_Struct;
-extern s32 func_8000671C();
+extern s32 gmtxAlloc();
 extern void func_80014B2C(s32, f32, f32, f32, s32, s32, s32);
 extern void func_80031F84(s32, s32, s32, s32, f32, f32, f32, f32);
 extern u8 D_800433E0[];
@@ -637,8 +637,8 @@ void func_80008B9C(func_80008B9C_Struct *arg0) {
     s32 sp34;
     s32 sp30;
 
-    sp34 = func_8000671C();
-    sp30 = func_8000671C();
+    sp34 = gmtxAlloc();
+    sp30 = gmtxAlloc();
     arg0->x1c = sp34;
     D_800892B0.arg = (func_80008F30_StructArg *)arg0;
     GFX2(D_8008D5BC++, 0xE7000000, 0);
@@ -667,7 +667,7 @@ void func_80008B9C(func_80008B9C_Struct *arg0) {
 #undef D_800433E0
 #undef D_800892B0
 #undef D_8008D5BC
-#undef func_8000671C
+#undef gmtxAlloc
 #undef func_80008F30_StructArg
 #undef func_80008F30_StructGfx
 #undef func_80008F30_StructRect

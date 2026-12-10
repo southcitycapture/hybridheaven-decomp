@@ -19,14 +19,14 @@ void func_8037036C(void *arg0, s32 arg1) {
     if (o->anim.frame == 0) {
         s[0x2DA] = 0;
         if (((u16 *)arg0)[0x36 / 2] == 0x11D) {
-            func_8013B808(arg0, arg1, 1);
+            modelPlayVoiceResetExtra(arg0, arg1, 1);
         }
         if (s[0x2D9] == 5) {
-            func_80020718(0x105);
+            sndPlay(0x105);
         } else if (s[0x2D9] == 6) {
-            func_80020718(0x106);
+            sndPlay(0x106);
         } else {
-            func_80020718(0x107);
+            sndPlay(0x107);
         }
         func_80372A48(arg0, arg1);
         *(s16 *)(s + 0x312) = 0x3C;
@@ -35,8 +35,8 @@ void func_8037036C(void *arg0, s32 arg1) {
     *(s16 *)(s + 0x312) -= 1;
     if (*(s16 *)(s + 0x312) == 0) {
         if (o->unkC >= 0x16) {
-            func_8013A1B4(arg1, func_8013BD84(arg0), 0x180000);
+            func_8013A1B4(arg1, modelGetExtraMotion(arg0), 0x180000);
         }
-        func_800058DC(arg0, func_8035C4C0);
+        gobjSetMidProc(arg0, func_8035C4C0);
     }
 }

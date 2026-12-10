@@ -3,7 +3,7 @@ typedef struct func_801CDCE4_StructResource {
     u8 pad[4];
     s32 *data;
 } func_801CDCE4_StructResource;
-extern func_801CDCE4_StructResource *D_80171CEC[];
+extern func_801CDCE4_StructResource *gKindTable[];
 typedef struct func_801CDCE4_StructPair {
     u16 id;
     u16 index;
@@ -44,8 +44,8 @@ typedef struct func_801D35BC_StructObj {
 } func_801D35BC_StructObj;
 
 extern u8 D_8008DA88[];
-extern void func_80006088(void *);
-extern s32 func_80006214(void *);
+extern void dobjDestroy(void *);
+extern s32 gobjCollectDobjs(void *);
 typedef struct func_801CDA0C_StructWork {
     f32 x, y, z;
     s16 rx, ry, rz;
@@ -100,7 +100,7 @@ s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
 
 #define in ((func_801CE1C8_StructB *)arg0)
     bits = in->unk96;
-    data = *(func_801CDCE4_StructPair **)D_80171CEC[arg1];
+    data = *(func_801CDCE4_StructPair **)gKindTable[arg1];
     desc = D_801E4890;
     work = D_801E4090;
     result = 0;
@@ -143,9 +143,9 @@ s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
         result = (u8)(result + bits);
         if (result != 0) {
             if (i > 0) {
-                func_80006214(in);
+                gobjCollectDobjs(in);
                 for (j = 0; j < i; j++) {
-                    func_80006088(((s32 *)D_8008DA88)[j]);
+                    dobjDestroy(((s32 *)D_8008DA88)[j]);
                 }
             }
             return result;
@@ -154,7 +154,7 @@ s32 func_801CDA0C(void *arg0, u16 arg1, s32 arg2, s32 arg3) {
         desc++;
     }
     i = 0;
-    func_80006214(in);
+    gobjCollectDobjs(in);
     for (entry = (struct func_801D35BC_StructObj **)D_8008DA88; i < in->unk94; i++, entry++) {
         out = (func_801CDA0C_StructOut *)(*entry)->unk30;
         out->texture = texture;

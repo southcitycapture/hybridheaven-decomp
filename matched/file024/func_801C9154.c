@@ -10,8 +10,8 @@ typedef struct func_801C9154_Struct {
     s16 unk98;
 } func_801C9154_Struct;
 
-extern void *func_80005670(s32, void *);
-extern s16 func_8012C6B4(s32);
+extern void *gobjCreateChild(s32, void *);
+extern s16 randInt(s32);
 extern u8 D_801CD164;
 extern u8 D_801CFD70;
 
@@ -23,13 +23,13 @@ void func_801C9154(s32 arg0, void *arg1) {
     for (var_s1 = 0; var_s1 < 4; var_s1++) {
         temp_s2 = &D_801CFD70 + var_s1;
         if (*temp_s2 == 0) {
-            temp_v0 = func_80005670(arg0, &D_801CD164);
+            temp_v0 = gobjCreateChild(arg0, &D_801CD164);
             if (temp_v0 != NULL) {
                 temp_v0->unk90 = var_s1;
-                temp_v0->unk91 = func_8012C6B4(0x28) + 0xA;
-                temp_v0->unk94 = func_8012C6B4(0xFF);
-                temp_v0->unk96 = func_8012C6B4(0xFF);
-                temp_v0->unk98 = func_8012C6B4(0xFF);
+                temp_v0->unk91 = randInt(0x28) + 0xA;
+                temp_v0->unk94 = randInt(0xFF);
+                temp_v0->unk96 = randInt(0xFF);
+                temp_v0->unk98 = randInt(0xFF);
             }
             *temp_s2 = 1;
         }

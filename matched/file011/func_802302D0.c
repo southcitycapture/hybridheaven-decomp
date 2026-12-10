@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 
 struct func_802302D0_Inner {
     u8 pad0[0x1A];
@@ -20,10 +20,10 @@ void func_802302D0(struct func_802302D0_Struct *arg0, struct func_802302D0_Struc
 
     flag = 1;
     if (arg0->unk2D4 == NULL) {
-        arg0->unk2D4 = (struct func_802302D0_Inner *) D_801842A0;
+        arg0->unk2D4 = (struct func_802302D0_Inner *) gTechTable;
     }
     if (arg1->unk2D4 == NULL) {
-        arg1->unk2D4 = (struct func_802302D0_Inner *) D_801842A0;
+        arg1->unk2D4 = (struct func_802302D0_Inner *) gTechTable;
     }
     arg1->unk2DA = flag;
     arg0->unk2DA = flag;

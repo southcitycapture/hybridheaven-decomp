@@ -8,7 +8,7 @@ struct cpuRedEyeAttackThinkInit_Struct {
     u8 unk93;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void cpuRedEyeChooseAttack(void *, void *, void *);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
@@ -32,5 +32,5 @@ void cpuRedEyeAttackThinkInit(struct cpuRedEyeAttackThinkInit_Struct *arg0, s32 
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     cpuRedEyeChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuRedEyeAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuRedEyeAttackThink);
 }

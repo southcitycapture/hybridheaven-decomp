@@ -3,10 +3,10 @@ extern u8 D_80389880[];
 typedef struct func_80380B30_SB { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[0x20]; u32 unk30; } func_80380B30_SB;
 typedef struct func_80380B30_SA { u8 pad[0x2C]; func_80380B30_SB *unk2C; } func_80380B30_SA;
 extern struct func_80380B30_SA *D_8038CFB4;
-extern void func_800058DC(void *, s32);
-extern s32 func_8012C6B4();
-extern void func_80147250(void *, s32, s32, s32, s32);
-extern void func_801472C0(void *, u8, u8, s32, s32);
+extern void gobjSetMidProc(void *, s32);
+extern s32 randInt();
+extern void dobjSetRGBA(void *, s32, s32, s32, s32);
+extern void dobjSetRGBA2(void *, u8, u8, s32, s32);
 typedef struct func_80380CD8_Struct2 {
     u8 pad0[4];
     f32 unk4;
@@ -51,7 +51,7 @@ void func_80380B30(func_80380B30_S *arg0, s32 arg1)
   s32 r;
 
   arg0->unk3E = 1;
-  r = func_8012C6B4(0x50);
+  r = randInt(0x50);
   k = 0.1;
   f = (f32) ((((f64) ((f32) r)) * 0.01) + 1.0);
   arg0->unk98 = f;
@@ -59,12 +59,12 @@ void func_80380B30(func_80380B30_S *arg0, s32 arg1)
   arg0->unk24->unk2C->unk30 = ((u32) D_80389880) | 0x40000000;
   arg0->unk40 = (f32) (((f64) (arg0->unk24->unk2C->unk4 - D_8038CFB4->unk2C->unk4)) * k);
   arg0->unk48 = (f32) (((f64) (arg0->unk24->unk2C->unkC - D_8038CFB4->unk2C->unkC)) * k);
-  arg0->unk90 = func_8012C6B4(0x300) + 0x100;
-  arg0->unk3C = func_8012C6B4(0x3C) + 0x1E;
+  arg0->unk90 = randInt(0x300) + 0x100;
+  arg0->unk3C = randInt(0x3C) + 0x1E;
   arg0->unk94 = (f32) (((f64) ((f32) arg0->unk3C)) * 0.3);
-  arg0->unk92 = func_8012C6B4(8);
-  c = func_8012C6B4(0x3C) + 0x8C;
-  func_80147250((s32) arg0->unk24, 0, 0, 0, 0xFF);
-  func_801472C0((s32) arg0->unk24, c, c, c & 0xFF, 0xFF);
-  func_800058DC(arg0, func_80380CD8);
+  arg0->unk92 = randInt(8);
+  c = randInt(0x3C) + 0x8C;
+  dobjSetRGBA((s32) arg0->unk24, 0, 0, 0, 0xFF);
+  dobjSetRGBA2((s32) arg0->unk24, c, c, c & 0xFF, 0xFF);
+  gobjSetMidProc(arg0, func_80380CD8);
 }

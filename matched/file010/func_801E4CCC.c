@@ -1,9 +1,9 @@
 #include "common.h"
 typedef struct { u16 *p0; s32 *p4; } func_801E4AA0_T;
-extern func_801E4AA0_T *D_80171CEC[];
+extern func_801E4AA0_T *gKindTable[];
 typedef struct { u8 pad[0xF32]; u8 b[4]; } func_801E4AA0_G;
 extern func_801E4AA0_G D_801BBBF0;
-extern s32 func_8000522C();
+extern s32 resSegToAddr();
 typedef struct { u8 pad0[4]; f32 f4; f32 f8; f32 fC; u8 pad10[2]; s16 s12; } func_801E4AA0_F;
 typedef struct { u8 pad0[0x30]; func_801E4AA0_F *p30; } func_801E4AA0_B;
 typedef struct { u8 pad0[0x10]; u32 w10; u32 w14; } func_801E4AA0_C;
@@ -30,10 +30,10 @@ void func_801E4CCC(func_801E4CCC_StructA *arg0, func_801E4CCC_StructOut arg1) {
     s32 result;
 
     if (((func_80126944() == 1) && (D_801BCC21 == 0xE)) || (func_80126944() != 1) || ((flags = (arg0->base.p38->w14 >> 16) & 0xFF) == 0)) {
-        result = func_8000522C(*D_80171CEC[arg0->base.h36]->p0, D_80171CEC[arg0->base.h36]->p4[arg0->base.p38->w14 >> 24]);
+        result = resSegToAddr(*gKindTable[arg0->base.h36]->p0, gKindTable[arg0->base.h36]->p4[arg0->base.p38->w14 >> 24]);
         arg0->base.w74 = result;
     } else {
-        result = func_8000522C(*D_80171CEC[arg0->base.h36]->p0, D_80171CEC[arg0->base.h36]->p4[flags]);
+        result = resSegToAddr(*gKindTable[arg0->base.h36]->p0, gKindTable[arg0->base.h36]->p4[flags]);
     }
     arg0->base.w74 = result;
     flags = arg0->base.p38->w10;

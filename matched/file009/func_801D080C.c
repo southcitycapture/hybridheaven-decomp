@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_800058DC(void *arg0, s32 arg1);
-extern s32 func_8012C6B4(s32);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
+extern s32 randInt(s32);
 s32 func_801CE0E8(void *arg0, s8 *a1);
 extern void func_801CE7A8();
 
@@ -46,7 +46,7 @@ void func_801D080C(func_801D080C_Arg *arg0, func_801D080C_Obj **arg1) {
             do {
                 d = arg1[i]->unk30;
                 j = i;
-                s2 = func_8012C6B4((0x2000 / arg0->unk94) / 2) + ((j << 13) / arg0->unk94);
+                s2 = randInt((0x2000 / arg0->unk94) / 2) + ((j << 13) / arg0->unk94);
                 fv = func_8001EB64(s2);
                 d->unk4 = d->unk4 + arg0->unk88 * fv * fs0;
                 d->unkC = d->unkC + arg0->unk88 * fv * fs1;
@@ -55,6 +55,6 @@ void func_801D080C(func_801D080C_Arg *arg0, func_801D080C_Obj **arg1) {
                 i++;
             } while (i < arg0->unk94);
         }
-        func_800058DC(arg0, (s32)func_801CE7A8);
+        gobjSetMidProc(arg0, (s32)func_801CE7A8);
     }
 }

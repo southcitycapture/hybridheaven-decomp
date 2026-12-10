@@ -24,7 +24,7 @@ union func_802264D0_StructTable { u16 values[2][2]; u32 alignment[2]; };
 union func_802264D0_StructOther { u16 value; u32 alignment; };
 extern union func_802264D0_StructTable D_8023C90C;
 extern void func_801DFCAC(s32, u8 *, u8 *);
-extern void func_80020718(u16);
+extern void sndPlay(u16);
 
 void func_802264D0(s32 arg0, u16 arg1)
 {
@@ -48,7 +48,7 @@ void func_802264D0(s32 arg0, u16 arg1)
     if (0xF6 == firstKind || 0xF4 == firstKind || 0xF5 == firstKind) {
         switch (arg1) {
         case 0x281:
-            func_80020718(0x22D);
+            sndPlay(0x22D);
         case 0x3B3:
         case 0x3B4:
         case 0x3B5:
@@ -92,5 +92,5 @@ void func_802264D0(s32 arg0, u16 arg1)
             break;
         }
     }
-    func_80020718(arg1);
+    sndPlay(arg1);
 }

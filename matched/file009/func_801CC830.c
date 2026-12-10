@@ -11,9 +11,9 @@ typedef struct func_801CC660_Struct {
     u16 unk4E;
 } func_801CC660_Struct;
 extern func_801CC660_Struct *D_801E4080;
-extern void func_800058DC(void *, void *);
-extern s32 func_80006214(void *);
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, void *);
+extern s32 gobjCollectDobjs(void *);
+extern void sndPlay(s32);
 extern void *func_8013A334(s32 *, u8 *, void *, s32);
 void func_801CC660(s32 arg0, s32 arg1);
 extern void *func_801CE330(void *, u8, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, u8, u8, u16, f32, u8);
@@ -32,14 +32,14 @@ void func_801CC830(u8 *arg0, s32 arg1) {
             D_801E4080->unk34, D_801E4080->unk35, D_801E4080->unk36,
             0xFF, D_801E4080->unk34, D_801E4080->unk35, D_801E4080->unk36,
             0, 1, 0x3C, 0.200000003f, 0xC);
-        func_80006214(*(void **)(arg0 + 0xC));
+        gobjCollectDobjs(*(void **)(arg0 + 0xC));
         func_8013A334(sp6C, D_8008DA88, sp78, 0x1B);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_801CE330(arg0, 2, *(f32 *)&sp6C[0], *(f32 *)&sp6C[1], *(f32 *)&sp6C[2],
             D_801E4080->unk34, D_801E4080->unk35, D_801E4080->unk36,
             0xFF, D_801E4080->unk34, D_801E4080->unk35, D_801E4080->unk36,
             0, 0x1E, 0x3C, 0.00999999978f, 9);
-        func_80020718(0x10A);
-        func_800058DC(arg0, func_801CC660);
+        sndPlay(0x10A);
+        gobjSetMidProc(arg0, func_801CC660);
     }
 }

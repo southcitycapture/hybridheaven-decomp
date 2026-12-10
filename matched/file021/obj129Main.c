@@ -19,12 +19,12 @@ extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_80127014();
 extern void func_8012E5B0(void *, s32);
 extern void func_8012E6BC(void *, s32);
-extern u8 func_80241FBC[];
+extern u8 obj129StartScript[];
 
 void obj129Main(obj129Main_Struct *arg0, s32 arg1) {
     if (func_80126CC0(arg0, func_80127014) != 0) {
         arg0->unk18 = func_8012E5B0;
         arg0->unk20 = func_8012E6BC;
-        func_8013B570(arg0, arg0->unk38->unk2, 2, 4, func_80241FBC);
+        func_8013B570(arg0, arg0->unk38->unk2, 2, 4, obj129StartScript);
     }
 }

@@ -42,7 +42,7 @@ void func_801C3260(func_801C3260_Struct *arg0, func_801C3260_Struct2 **arg1) {
     arg1[0]->unk30->unk8 = temp_v0->unk30->unk8 + (f32)temp_a1;
     arg1[0]->unk30->unkC = temp_v0->unk30->unkC + (f32)temp_a2;
     if (arg1[0]->unk30->unk8 < 0.0f) {
-        func_80005700(arg0, temp_a1, temp_a2);
+        gobjDestroy(arg0, temp_a1, temp_a2);
     }
     arg0->unk9C = arg0->unk9C + 1;
     arg0->unk9C = arg0->unk9C & 3;

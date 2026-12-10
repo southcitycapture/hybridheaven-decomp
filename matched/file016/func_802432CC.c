@@ -1,18 +1,18 @@
 #include "common.h"
-struct func_80242F10_Inner {
+struct obj112Choose_Inner {
     u8 pad[4];
     f32 unk4;
 };
-struct func_80242F10_Outer {
+struct obj112Choose_Outer {
     u8 pad[0x2C];
-    struct func_80242F10_Inner *unk2C;
+    struct obj112Choose_Inner *unk2C;
 };
-extern struct func_80242F10_Outer *D_801BBCD0;
+extern struct obj112Choose_Outer *D_801BBCD0;
 extern f32 D_8024F4F0;
-extern s32 func_80006214(void *);
-extern void func_80020718(s32);
+extern s32 gobjCollectDobjs(void *);
+extern void sndPlay(s32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern s32 func_8012C97C(s32, s32);
 extern void *func_801FD168(f32, f32, f32, f32, f32, f32, s16, s16, s16, u8, u8, s32);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
@@ -82,7 +82,7 @@ extern u8 D_8008DA88[];
 
 #define ZBITS(v) (*(s32 *)&(v))
 #define PLAYER ((func_802432CC_StructInner *)D_801BBCD0->unk2C)
-#define POINT(n) func_80006214((void *)actor); func_8013A334(&pos, D_8008DA88, *(s32 *)(actor + 0x5C), n); func_80006214(arg0)
+#define POINT(n) gobjCollectDobjs((void *)actor); func_8013A334(&pos, D_8008DA88, *(s32 *)(actor + 0x5C), n); gobjCollectDobjs(arg0)
 #define SOUND(n) func_802467B0(arg0->x, arg0->y, ZBITS(arg0->z), n)
 
 s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
@@ -136,7 +136,7 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
             arg0->state = 12;
             arg0->timer = 0;
             func_8015122C(actor, D_80249A04, 20);
-            func_80020718(7);
+            sndPlay(7);
             if (!D_80133A24(0xBE)) {
                 func_801C3B2C(2);
                 func_801C3B10(1);
@@ -153,23 +153,23 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
                 if (timer == 30) {
                     SOUND(0x3BF);
                 }
-                random = func_8012C6B4(40);
+                random = randInt(40);
                 func_80129FB8(arg0->x - 5.0f, arg0->y + 14.0, arg0->z + 4.0f,
                     -1.0f, -(random / 100.0 + 0.8), 1.0f, 0.0f,
                     255, 255, 255, 64, 64, 128, 160, -8,
-                    func_8012C6B4(50) / 1000.0 + 0.1, 11, 0);
-                random = func_8012C6B4(40);
+                    randInt(50) / 1000.0 + 0.1, 11, 0);
+                random = randInt(40);
                 func_80129FB8(arg0->x - 5.0f, arg0->y + 14.0, arg0->z - 4.0f,
                     -1.0f, -(random / 100.0 + 0.8), -1.0f, 0.0f,
                     255, 255, 255, 64, 64, 128, 160, -8,
-                    func_8012C6B4(50) / 1000.0 + 0.1, 11, 0);
+                    randInt(50) / 1000.0 + 0.1, 11, 0);
             }
         }
         if (timer >= 60) {
             arg0->state = 13;
             arg0->timer = 0;
             func_8015122C(actor, D_802499EC, 20);
-            func_80020718(62);
+            sndPlay(62);
             if (!D_80133A24(0xBE)) {
                 func_80133980(0xBD);
                 func_801C2F0C(1, 0);
@@ -260,9 +260,9 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
         if (!(timer % 2)) {
             func_80129FB8(pos.x + 6.0f, pos.y, pos.z, 0.0f, 0.0f, 0.0f, 0.0f,
                 255, 255, 255, 255, 0, 0, 160, -2, 0.15f, 9, 0);
-            random = func_8012C6B4(160);
+            random = randInt(160);
             func_801FD168(pos.x, pos.y, pos.z, random / 100.0 + 1.4,
-                -1.2f, (func_8012C6B4(180) - 90) / 100.0, 0, 0, 0, 13, 0, 0);
+                -1.2f, (randInt(180) - 90) / 100.0, 0, 0, 0, 13, 0, 0);
         }
         if (!(timer % 4)) {
             func_801FD168(pos.x, pos.y, pos.z, 6.0f, -0.4f, 0.0f, 0, 0, 0, 13, 0, 0);
@@ -332,17 +332,17 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
     case 7:
         timer = arg0->timer++;
         if (timer < 15) {
-            random = func_8012C6B4(40);
+            random = randInt(40);
             func_80129FB8(arg0->x - 7.0f, arg0->y + 25.0, arg0->z + 12.0f,
                 (random - 20) / 100.0, 0.0f, 1.5f, 0.0f, 255, 255, 255, 64, 64, 128, 160, -8,
-                func_8012C6B4(100) / 1000.0 + 0.13, 11, 0);
-            random = func_8012C6B4(40);
+                randInt(100) / 1000.0 + 0.13, 11, 0);
+            random = randInt(40);
             func_80129FB8(arg0->x - 7.0f, arg0->y + 25.0, arg0->z - 12.0f,
                 (random - 20) / 100.0, 0.0f, -1.5f, 0.0f, 255, 255, 255, 64, 64, 128, 160, -8,
-                func_8012C6B4(100) / 1000.0 + 0.13, 11, 0);
+                randInt(100) / 1000.0 + 0.13, 11, 0);
         }
         if (timer == 60) {
-            func_80020718(7);
+            sndPlay(7);
         }
         if (timer >= 90) {
             arg0->state = 8;
@@ -375,7 +375,7 @@ s32 func_802432CC(func_802432CC_StructObj *arg0, void **arg1)
     }
     hit = func_801FD68C(arg0);
     if (hit && arg0->state != 7 && arg0->state != 8) {
-        func_80020718(0x3A9);
+        sndPlay(0x3A9);
         func_80380F94(*(f32 *)(hit + 0x90), *(f32 *)(hit + 0x94), *(f32 *)(hit + 0x98), 0.0f, 0.0f, 0.0f, 17);
         if (--arg0->health == 0) {
             arg0->state = 7;

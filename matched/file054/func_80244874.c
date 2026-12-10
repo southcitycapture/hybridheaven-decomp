@@ -35,7 +35,7 @@ typedef struct func_80244874_Obj {
 
 void func_80246694(f32 arg0, f32 arg1, f32 arg2, f32 arg3);
 extern s32 func_80130264(void);
-extern void func_8013AE20(s32, void *, s32);
+extern void humanoidSetHandModels(s32, void *, s32);
 extern void func_80244E08();
 extern u8 D_80246888[];
 extern u8 D_802468C4[];
@@ -124,10 +124,10 @@ void func_80244874(func_80244874_Obj *arg0, func_80244874_Args *arg1) {
         arg1->unk10->unk30->unk10 = 0;
         arg1->unk10->unk30->unk12 = 0;
         arg1->unk10->unk30->unk14 = 0x182;
-        func_80006214((void *) D_80248804);
-        func_8013AE20(D_80248804, arg1, 0);
-        func_80006214(arg0);
+        gobjCollectDobjs((void *) D_80248804);
+        humanoidSetHandModels(D_80248804, arg1, 0);
+        gobjCollectDobjs(arg0);
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_80244E08);
+        gobjSetMidProc(arg0, func_80244E08);
     }
 }

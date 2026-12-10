@@ -1,9 +1,9 @@
 #include "common.h"
 
 extern u8 D_80164F40[];
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 typedef struct func_80241F48_Struct2 {
     s32 unk0;
@@ -23,7 +23,7 @@ extern void func_80242048();
 void func_80241F48(s32 arg0, func_80241F48_Struct0 *arg1) {
     func_80005F6C(arg0, D_80164F40);
     func_80005F6C(arg0, D_80164F40);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0x3C8, 2);
     arg1->unk0->unk30->unk4 = 50.0f;
     arg1->unk0->unk30->unk8 = 397.0f;
@@ -32,5 +32,5 @@ void func_80241F48(s32 arg0, func_80241F48_Struct0 *arg1) {
     arg1->unk4->unk30->unk4 = 50.0f;
     arg1->unk4->unk30->unk8 = 397.0f;
     arg1->unk4->unk30->unkC = 20.0f;
-    func_800058DC(arg0, func_80242048);
+    gobjSetMidProc(arg0, func_80242048);
 }

@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 extern u8 D_8038CEC0;
 typedef struct { u8 flag; u8 pad[3]; u8 *p; } func_803765D4_E;
 extern func_803765D4_E D_8038CEC4[];
@@ -29,7 +29,7 @@ void func_80376708(arg0)
     count = 0;
     for (i = 0; i < 5; i++) {
         if (arg0->flags[i * 6] == 1) {
-            entries[count] = (func_80376708_StructEntry *)(D_801842A0 + i * 0x1C + 0x63C);
+            entries[count] = (func_80376708_StructEntry *)(gTechTable + i * 0x1C + 0x63C);
             count = (count + 1) & 0xFF;
         }
     }

@@ -16,7 +16,7 @@ typedef struct func_80241AF0_StructBBBF0 {
     s32 unkF10;
 } func_80241AF0_StructBBBF0;
 extern struct func_80241AF0_StructBBBF0 D_801BBBF0;
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 void func_80241AF0(u8 *arg0, s32 arg1);
 
 
@@ -40,7 +40,7 @@ void func_802419B4(struct func_802419B4_Struct *arg0, s32 arg1) {
         D_801BBBF0.unkF00 = 0x1000;
         D_801BBBF0.unkF08 = 4.0f;
         arg0->unk94 = 0x14;
-        func_800058DC(arg0, func_80241AF0);
+        gobjSetMidProc(arg0, func_80241AF0);
         return;
     }
 }

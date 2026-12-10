@@ -5,7 +5,7 @@ struct cpuSickleManAttackThinkInit_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuSickleManChooseAttack(void *, void *, void *);
 extern s32 D_801BBCCC;
@@ -29,5 +29,5 @@ void cpuSickleManAttackThinkInit(struct cpuSickleManAttackThinkInit_Struct *arg0
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuSickleManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuSickleManAttackThink);
+    gobjSetMidProc(arg0, cpuSickleManAttackThink);
 }

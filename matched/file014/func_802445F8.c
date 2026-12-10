@@ -1,13 +1,13 @@
 #include "common.h"
-struct func_802438E4_Table {
+struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern struct func_802438E4_Table D_802484DC;
+extern struct obj035Think_Table D_802484DC;
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8012A94C(s32, s16);
-extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
 struct func_80244714_StructChild {
     u8 pad[0x78];
     s16 unk78;
@@ -47,8 +47,8 @@ struct func_80246478_Child {
 };
 extern u16 D_80010550(u32 **, void *);
 extern func_802455D8_Mid *D_801BBCD0;
-extern void func_800058DC();
-extern s32 func_80242890();
+extern void gobjSetMidProc();
+extern s32 obj035CheckEvents();
 
 struct func_802445F8_Struct {
     u8 pad0[0x24];
@@ -66,7 +66,7 @@ void func_802445F8(struct func_802445F8_Struct *arg0, s32 arg1) {
     struct func_80244B3C_StructSub *b;
 
     sp28 = arg0->unk5C;
-    if (func_80242890() == 0) {
+    if (obj035CheckEvents() == 0) {
         arg0->unk2C |= 0x80;
         if (func_8012CE9C(arg1, sp28, D_802484DC, 10) == 0) {
             D_80010550(arg1, sp28);
@@ -75,7 +75,7 @@ void func_802445F8(struct func_802445F8_Struct *arg0, s32 arg1) {
             v = (arg0->unk24->unk2C->unk12 - func_8001EF38(a->unk4 - b->unk4, a->unkC - b->unkC)) & 0x1FFF & 0xFFFF;
             if (v < 0x200 || (v > 0x1E00 && v < 0x1FFF)) {
                 sp28->unk78 = 1;
-                func_800058DC(arg0, func_80244714);
+                gobjSetMidProc(arg0, func_80244714);
             }
             func_8012A94C(arg0, 0x80);
         }

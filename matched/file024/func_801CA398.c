@@ -1,10 +1,10 @@
 #include "context.h"
 extern s32 D_801CD234;
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 void func_8001A804();
 void func_801CA45C(s32 arg0, s32 arg1);
 
-extern s32 func_80005670();
+extern s32 gobjCreateChild();
 extern u8 D_80044090[];
 struct func_801CA398_Struct {
     u8 pad[0x3C];
@@ -17,8 +17,8 @@ void func_801CA398(struct func_801CA398_Struct *arg0, s32 arg1) {
     temp_v0 = arg0->unk3C + 6;
     if (temp_v0 >= 0x100) {
         arg0->unk3C = 0xFF;
-        D_801CD234 = func_80005670(arg0, D_80044090);
-        func_800058DC(arg0, func_801CA45C);
+        D_801CD234 = gobjCreateChild(arg0, D_80044090);
+        gobjSetMidProc(arg0, func_801CA45C);
     } else {
         arg0->unk3C = (u16) temp_v0;
     }

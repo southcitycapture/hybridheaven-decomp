@@ -59,5 +59,5 @@ void func_80242D98(func_80242D98_Struct *arg0, s32 *arg1) {
     value = *arg1;
     temp_v0_2 = arg0->unk24->unk2C;
     func_8013E570(value, 0, temp_v0_2 + 4, temp_v0_2 + 8, temp_v0_2 + 0xC);
-    func_800058DC(arg0, func_80242E5C);
+    gobjSetMidProc(arg0, func_80242E5C);
 }

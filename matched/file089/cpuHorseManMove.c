@@ -55,7 +55,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16), func_8001EB64(s16);
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90(void *);
 extern s32 func_80229260();
 extern void func_802292D0(void *, void *);
@@ -87,7 +87,7 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
                         if (sp48->unk6 >= 0x64) sp4C->unk4 = 0x8000;
                         return;
                     } else {
-                        sp52 = (s16)(func_80228C20(arg0, &D_801BBBF0) + sp50) & 0x1FFF;
+                        sp52 = (s16)(battleAngleToOpponent(arg0, &D_801BBBF0) + sp50) & 0x1FFF;
                         sp4C->unk6 = (s32)(-func_8001EB64(sp52) * 80.0f);
                         sp4C->unk8 = (s32)(func_8001EAD0(sp52) * 80.0f);
                         arg0->unk92 = 1;
@@ -96,7 +96,7 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
                 } else {
                     arg0->unk92 = 0;
                     if (GG.unkB94 > 20.0f) {
-                        sp52 = (s16)(func_80228C20(arg0, &D_801BBBF0) + sp50) & 0x1FFF;
+                        sp52 = (s16)(battleAngleToOpponent(arg0, &D_801BBBF0) + sp50) & 0x1FFF;
                         if (arg0->unk98 == 0) {
                             sp4C->unk2 = 0x2000;
                             sp4C->unk6 = (s32)(-func_8001EB64(sp52) * 40.0f);
@@ -111,11 +111,11 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
                         if (GG.unkB94 > 14.0 && GG.unk30 % 10 == 0) sp54 = 0.0f; else sp54 = 1.0f;
 #define ANG(x) ((s16)((s16)(s32)(x) & 0x1FFF))
                         if (GG.unk30 & 0x100) {
-                            if (func_8010843C(p->unk4, p->unk8, p->unkC, p->unk4 + func_8001EB64(ANG((f32)func_80228C20(arg0, &D_801BBBF0) + 2048.0f * sp54)) * 20.0f, p->unk8, p->unkC + func_8001EAD0(ANG((f32)func_80228C20(arg0) + 2048.0f * sp54)) * 20.0f) == 0)
-                                sp52 = (s16)(s32)((f32)func_80228C20(arg0) + 2048.0f * sp54 + (f32)sp50) & 0x1FFF;
+                            if (func_8010843C(p->unk4, p->unk8, p->unkC, p->unk4 + func_8001EB64(ANG((f32)battleAngleToOpponent(arg0, &D_801BBBF0) + 2048.0f * sp54)) * 20.0f, p->unk8, p->unkC + func_8001EAD0(ANG((f32)battleAngleToOpponent(arg0) + 2048.0f * sp54)) * 20.0f) == 0)
+                                sp52 = (s16)(s32)((f32)battleAngleToOpponent(arg0) + 2048.0f * sp54 + (f32)sp50) & 0x1FFF;
                         } else {
-                            if (func_8010843C(p->unk4, p->unk8, p->unkC, p->unk4 + func_8001EB64(ANG((f32)func_80228C20(arg0, &D_801BBBF0) - 2048.0f * sp54)) * 20.0f, p->unk8, p->unkC + func_8001EAD0(ANG((f32)func_80228C20(arg0) - 2048.0f * sp54)) * 20.0f) == 0)
-                                sp52 = (s16)(s32)((f32)func_80228C20(arg0) + (-2048.0f * sp54) + (f32)sp50) & 0x1FFF;
+                            if (func_8010843C(p->unk4, p->unk8, p->unkC, p->unk4 + func_8001EB64(ANG((f32)battleAngleToOpponent(arg0, &D_801BBBF0) - 2048.0f * sp54)) * 20.0f, p->unk8, p->unkC + func_8001EAD0(ANG((f32)battleAngleToOpponent(arg0) - 2048.0f * sp54)) * 20.0f) == 0)
+                                sp52 = (s16)(s32)((f32)battleAngleToOpponent(arg0) + (-2048.0f * sp54) + (f32)sp50) & 0x1FFF;
                         }
                         arg1 = (s32)GG.unk30 % 256;
                         if (arg1 >= 0x91 && arg1 < 0x99) sp4C->unk4 = 0x4000;
@@ -150,7 +150,7 @@ void cpuHorseManMove(Obj *arg0, s32 arg1) {
                 if (v == w) {
                     if ((sp48->unk38 >> 31) != 0) { arg0->unk90 = 0x14; arg0->unk92 = 3; }
                     if ((sp48->unk32 & 3) == 2U) {
-                        sp52 = (s16)(func_80228C20(arg0) + sp50) & 0x1FFF;
+                        sp52 = (s16)(battleAngleToOpponent(arg0) + sp50) & 0x1FFF;
                         sp4C->unk6 = (s32)(-func_8001EB64(sp52) * 80.0f);
                         sp4C->unk8 = (s32)(func_8001EAD0(sp52) * 80.0f);
                         arg0->unk92 = 3;

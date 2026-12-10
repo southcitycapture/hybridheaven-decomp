@@ -2,8 +2,8 @@
 #define LP(p, l) LQ(p, l)
 #define LQ(p, l) p##_##l
 extern s32 D_8025DE10;
-extern void func_800058DC();
-extern s32 func_8012C6B4(s32);
+extern void gobjSetMidProc();
+extern s32 randInt(s32);
 extern s32 func_801C2F0C(u16, void *);
 extern void func_801C4058(void *, f32, f32, s32);
 extern void func_80253A80();
@@ -30,8 +30,8 @@ void func_80252C14(func_80252C14_Struct *arg0, void *arg1) {
     s = arg0->unk3C++;
     func_80253A80((void *)arg0, arg1);
     if (s < 0x3C && !(s % 2)) {
-        sp44 = func_8012C6B4(0x2000);
-        sp40 = (f32)((f64)func_8012C6B4(0x1E) / 10.0 + 2.0);
+        sp44 = randInt(0x2000);
+        sp40 = (f32)((f64)randInt(0x1E) / 10.0 + 2.0);
         func_80380F94((f32)((f64)(func_8001EAD0((s16)sp44) * sp40) + 150.0), 14.0f, (f32)((f64)(func_8001EB64((s16)sp44) * sp40) + 125.0), 0.0f, 0.400000006f, 0.0f, 5);
     }
     if (s < 0x78) {
@@ -42,6 +42,6 @@ void func_80252C14(func_80252C14_Struct *arg0, void *arg1) {
     }
     if (s >= 0x96 && func_801270C0(D_8025DE10) != 0) {
         func_801C2F0C(1, NULL);
-        func_800058DC(arg0, func_80252DBC);
+        gobjSetMidProc(arg0, func_80252DBC);
     }
 }

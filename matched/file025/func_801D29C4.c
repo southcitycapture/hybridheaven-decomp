@@ -15,8 +15,8 @@ struct func_801D17D0_Struct {
 
 void func_801D29C4(struct func_801D17D0_Struct *arg0, s32 arg1) {
     if (arg0->unk24 != 0) {
-        func_800058DC(arg0, (void (*)(void))func_801D2A0C);
+        gobjSetMidProc(arg0, (void (*)(void))func_801D2A0C);
         return;
     }
-    func_800058DC(arg0, (void (*)(void))D_801D29C4);
+    gobjSetMidProc(arg0, (void (*)(void))D_801D29C4);
 }

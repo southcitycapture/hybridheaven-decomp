@@ -1,34 +1,34 @@
 #include "common.h"
-typedef struct func_801262D4_Struct {
+typedef struct roomSpawnPlacements_Struct {
     s32 unk0;
     s32 unk4;
     u16 unk8;
     u8 padA[0x2];
     s16 * unkC;
-} func_801262D4_Struct;
-extern void (*D_80089470)(void);
+} roomSpawnPlacements_Struct;
+extern void (*gOverlayLoadPtr)(void);
 
 extern u8 D_80037744[];
 extern u8 D_8008D54C[];
 extern s32 D_8008D558[];
-extern u16 **D_80171CEC[];
-extern func_801262D4_Struct *gRoomTable[];
+extern u16 **gKindTable[];
+extern roomSpawnPlacements_Struct *gRoomTable[];
 extern u8 D_801BBBF0[];
-void func_801257DC(void);
-u16 func_80125808(u16 arg0);
+void fileStreamEnd(void);
+u16 fileEnsureLoaded(u16 arg0);
 extern s32 resCount(void);
 extern s32 func_80017014(s32);
 extern u16 func_8012FF4C(void);
-extern void func_80020718(u16);
-extern s32 func_80151B98(s32);
-extern s32 func_80151C08(u8);
-extern s32 func_80151C40(u8);
-extern s32 func_80151C34(void);
-extern void func_80152608(void);
-extern s32 func_80151BFC(void);
+extern void sndPlay(u16);
+extern s32 demoSetNextMode(s32);
+extern s32 demoSetRecordFlag(u8);
+extern s32 demoSetIndex(u8);
+extern s32 demoGetIndex(void);
+extern void paramInitKiosk(void);
+extern s32 demoGetRecordFlag(void);
 extern void func_801BF610(s32);
 extern void func_801BF61C(s32);
-extern s16 D_8017DC40;
+extern s16 gPlayerParams;
 extern s16 D_8017DC42;
 
 #define DPRINT(args) ((void)(args))
@@ -52,7 +52,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
     s32 cam;
     s16 *p;
     s16 *saved;
-    func_801262D4_Struct *obj;
+    roomSpawnPlacements_Struct *obj;
 
     obj = gRoomTable[arg0];
     if (D_8008D54C[0x25] == 0) {
@@ -70,7 +70,7 @@ s32 roomRunScript(u16 arg0, u16 arg1)
         switch (op) {
         case 15:
             p++;
-            if (!func_80017014(resCount()) && !func_80125808(*p)) {
+            if (!func_80017014(resCount()) && !fileEnsureLoaded(*p)) {
                 CUR = saved;
                 return 0;
             }
@@ -85,14 +85,14 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             p++;
             if (!func_80017014(resCount())) {
                 if (ST->flag == 0) {
-                    if (!func_80125808((*D_80171CEC[*p])[0] & 0x0FFFFFFF)) {
+                    if (!fileEnsureLoaded((*gKindTable[*p])[0] & 0x0FFFFFFF)) {
                         CUR = saved;
                         return 0;
                     }
                     ST->flag = 1;
                 }
                 if (ST->flag == 1) {
-                    if (!func_80125808((*D_80171CEC[*p])[1] & 0x0FFFFFFF)) {
+                    if (!fileEnsureLoaded((*gKindTable[*p])[1] & 0x0FFFFFFF)) {
                         CUR = saved;
                         return 0;
                     }
@@ -213,34 +213,34 @@ s32 roomRunScript(u16 arg0, u16 arg1)
             while (*++p != 0) {
                 if (9 != func_8012FF4C() && 24 != func_8012FF4C() &&
                     30 != func_8012FF4C() && 31 != func_8012FF4C() && 29 != func_8012FF4C()) {
-                    func_80020718(*p);
+                    sndPlay(*p);
                 }
             }
             break;
         case 19:
-            func_80151B98(2);
-            func_80151C08(p[1]);
-            func_80151C40(p[2]);
-            switch (func_80151C34()) {
+            demoSetNextMode(2);
+            demoSetRecordFlag(p[1]);
+            demoSetIndex(p[2]);
+            switch (demoGetIndex()) {
             case 2:
-                D_8017DC40 = 0x555;
+                gPlayerParams = 0x555;
                 D_8017DC42 = 0x555;
                 break;
             case 0:
             case 3:
-                func_80152608();
+                paramInitKiosk();
                 break;
             }
-            if (func_80151BFC() == 0) {
+            if (demoGetRecordFlag() == 0) {
                 switch (H(0x2C)) {
                 case 4:
-                    func_80020718(0x6D);
+                    sndPlay(0x6D);
                     break;
                 case 5:
                 case 10:
                 case 11:
                 case 15:
-                    func_80020718(0x6E);
+                    sndPlay(0x6E);
                     break;
                 }
             }
@@ -283,6 +283,6 @@ s32 roomRunScript(u16 arg0, u16 arg1)
         }
         p++;
     }
-    func_801257DC();
+    fileStreamEnd();
     return 1;
 }

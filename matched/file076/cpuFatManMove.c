@@ -96,7 +96,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_8022559C();
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -212,7 +212,7 @@ void cpuFatManMove(cpuFatManMove_StructA *arg0, s32 arg1) {
                     return;
                 }
                 if (((cpuFatManMove_StructG *)D_801BBBF0)->unkB90 > 30.0f || a->unk6 >= 100) {
-                    t = (s16)(func_80228C20(arg0) + sp3C) & 0x1FFF;
+                    t = (s16)(battleAngleToOpponent(arg0) + sp3C) & 0x1FFF;
                     sp38->unk6 = -func_8001EB64(t) * 40.0f;
                     sp38->unk8 = func_8001EAD0(t) * 40.0f;
                     return;
@@ -220,8 +220,8 @@ void cpuFatManMove(cpuFatManMove_StructA *arg0, s32 arg1) {
                 if (((cpuFatManMove_StructG *)D_801BBBF0)->unkB90 < 25.0f) {
                     a->unk328 = 3;
                     a->unk329 = 0;
-                    sp24 = func_8001EB64(func_80228C20(arg0) + 0x1000) * 80.0f / 20.0;
-                    a->unk32A = (s16)(func_8001EF38(sp24, func_8001EAD0(func_80228C20(arg0) + 0x1000) * 80.0f / 20.0) - sp3C) & 0x1FFF;
+                    sp24 = func_8001EB64(battleAngleToOpponent(arg0) + 0x1000) * 80.0f / 20.0;
+                    a->unk32A = (s16)(func_8001EF38(sp24, func_8001EAD0(battleAngleToOpponent(arg0) + 0x1000) * 80.0f / 20.0) - sp3C) & 0x1FFF;
                 }
             }
         }

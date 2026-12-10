@@ -17,6 +17,6 @@ void func_80374CE4(s32 arg0, s32 arg1) {
     ptr = (struct func_80374CE4_Struct *)D_801BCC24.unkE4;
     if (ptr->unk42 == 0 && (s32)ptr->unk5E++ < (s32)ptr->unk5C) {
     } else {
-        func_800058DC(arg0, func_80374D3C);
+        gobjSetMidProc(arg0, func_80374D3C);
     }
 }

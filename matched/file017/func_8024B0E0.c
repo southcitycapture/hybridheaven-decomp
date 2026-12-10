@@ -8,8 +8,8 @@ typedef struct func_8024B0E0_Struct {
 extern f64 D_8025CFE0;
 extern void D_8024CCC4();
 extern s32 D_8012C6B4(s32);
-extern void func_800058DC(s32, void (*)());
-extern void func_80020718(s32);
+extern void gobjSetMidProc(s32, void (*)());
+extern void sndPlay(s32);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
@@ -29,7 +29,7 @@ void func_8024B0E0(func_8024B0E0_Struct *arg0) {
     arg0->unk3C = s + 1;
     D_8024CCC4(arg0);
     if (s == 5) {
-        func_80020718(0x183);
+        sndPlay(0x183);
     }
     if (s < 0x19) {
         d = 10;
@@ -47,6 +47,6 @@ void func_8024B0E0(func_8024B0E0_Struct *arg0) {
     }
     if (s >= 0x28) {
         arg0->unk3C = 0;
-        func_800058DC((s32)arg0, func_8024B2A4);
+        gobjSetMidProc((s32)arg0, func_8024B2A4);
     }
 }

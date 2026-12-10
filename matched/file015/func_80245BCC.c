@@ -24,9 +24,9 @@ void func_80245BCC(void *arg0, s32 arg1) {
         sp18.unkC = 6;
         sp18.unk8 = 1.5f;
         func_801C2F0C(5, &sp18);
-        func_800058DC(D_8025A2A4, func_8024770C);
+        gobjSetMidProc(D_8025A2A4, func_8024770C);
         ((s16 *)arg0)[0x3C / 2] = 0;
-        func_800058DC(arg0, func_80245C60);
+        gobjSetMidProc(arg0, func_80245C60);
     }
     func_80246598(arg0, arg1);
 }

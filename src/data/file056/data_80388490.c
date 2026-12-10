@@ -4,7 +4,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80000000[];
-extern u8 D_8017DC40[];
 extern u8 D_8017DC42[];
 extern u8 D_8017DC48[];
 extern u8 D_8017DC50[];
@@ -116,6 +115,7 @@ extern void func_8038755C();
 extern void func_80387764();
 extern void func_803877F0();
 extern void func_80387ED0();
+extern u8 gPlayerParams[];
 extern void obj055Init();
 extern u32 D_8038850C[];
 extern u32 D_80388518[];
@@ -569,7 +569,7 @@ u32 D_80388C64[0x5] = {
 };
 
 u32 D_80388C78[0x4] = {
-    (u32)D_8017DC88, (u32)D_8017DC42, (u32)D_8017DC40, (u32)D_8017DC48,
+    (u32)D_8017DC88, (u32)D_8017DC42, (u32)gPlayerParams, (u32)D_8017DC48,
 };
 
 u32 D_80388C88[0x4] = {

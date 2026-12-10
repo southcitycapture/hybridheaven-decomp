@@ -54,6 +54,6 @@ c2:
     }
 end:
     if (arg0->unkC->unk6C != 0) {
-        func_800058DC(arg0, func_802415B8);
+        gobjSetMidProc(arg0, func_802415B8);
     }
 }

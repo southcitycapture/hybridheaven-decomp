@@ -10,14 +10,14 @@ struct func_8038DFDC_Struct1 {
     u8 pad2[0x32B];
     u8 unk333;
 };
-extern s32 func_8022B640();
+extern s32 battleRand();
 extern void func_8022A834(void *, void *);
 
 void func_8038DFDC(struct func_8038DFDC_Struct0 *arg0, struct func_8038DFDC_Struct1 *arg1) {
     s32 result;
     s32 two;
 
-    result = func_8022B640(3) & 0xFF;
+    result = battleRand(3) & 0xFF;
     if (result == 0) goto zero;
     if (result == 1) goto one;
     two = 2;

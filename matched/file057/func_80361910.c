@@ -60,8 +60,8 @@ typedef struct func_80361910_Arg4 {
     u8 pad34[0x2F8 - 0x34];
     u8 unk2F8;
 } func_80361910_Arg4;
-extern void func_8013AE20();
-extern void func_8013B808(void *, s32, u16);
+extern void humanoidSetHandModels();
+extern void modelPlayVoiceResetExtra(void *, s32, u16);
 
 void func_80361910(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4) {
     func_80361910_Arg2 *a2;
@@ -85,7 +85,7 @@ void func_80361910(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4) {
             if (((((func_80361910_Arg4 *) arg4)->unk30 * 2 >> 30) == 0) && (((func_80361910_Arg4 *) arg4)->unk2 > 0)) {
                 ((func_80361910_Arg4 *) arg4)->unk2F8 = 0;
             }
-            func_8013AE20(arg0, arg1, 1);
+            humanoidSetHandModels(arg0, arg1, 1);
             if ((a3->unk2D8 == 9) || (a3->unk2D8 == 0xA)) {
                 if (a3->unk375 >= a3->unk376) {
                     var_s0 = 4;
@@ -104,7 +104,7 @@ void func_80361910(void *arg0, s32 arg1, void *arg2, void *arg3, void *arg4) {
                 }
             }
             if (var_s0 != 0) {
-                func_8013B808(arg0, arg1, var_s0);
+                modelPlayVoiceResetExtra(arg0, arg1, var_s0);
             }
         }
     }

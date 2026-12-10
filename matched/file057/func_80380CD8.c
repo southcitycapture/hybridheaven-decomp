@@ -8,11 +8,11 @@ s32 func_80380140(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
 extern s32 D_80129FB8(f32, f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, f32, s32, s32);
 extern u8 D_80389818;
 extern void (*D_803897C0)(void *);
-extern void func_80005700();
+extern void gobjDestroy();
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_8012C6B4();
-extern void func_80147250(void *, s32, s32, s32, s32);
-extern void func_801472C0(void *, u8, u8, s32, s32);
+extern s32 randInt();
+extern void dobjSetRGBA(void *, s32, s32, s32, s32);
+extern void dobjSetRGBA2(void *, u8, u8, s32, s32);
 typedef struct func_80380CD8_Struct2 {
     u8 pad0[4];
     f32 unk4;
@@ -54,7 +54,7 @@ void func_80380CD8(func_80380CD8_Struct0 *arg0, s32 arg1)
   arg0->unk44 = arg0->unk44 - (((f32) arg0->unk3E) / 25.0);
   if ((arg0->unk44 + arg0->unk24->unk2C->unk8) < ((func_80380CD8_Struct2 *)D_8038CFB4->unk2C)->unk8)
   {
-    arg0->unk90 = (func_8012C6B4(0x300) - arg0->unk90) + 0x100;
+    arg0->unk90 = (randInt(0x300) - arg0->unk90) + 0x100;
     arg0->unk98 = arg0->unk98 * (0.8);
     arg0->unk44 = arg0->unk98;
   }
@@ -73,8 +73,8 @@ void func_80380CD8(func_80380CD8_Struct0 *arg0, s32 arg1)
   {
     maxAlpha = 0xFF;
     a = (maxAlpha * (arg0->unk94 - arg0->unk3C)) / arg0->unk94;
-    func_80147250((s32) arg0->unk24, (u8) (a * (0.7)), 0, 0, 0xFF);
-    func_801472C0((s32) arg0->unk24, a, a, a & 0xFF, 0xFF);
+    dobjSetRGBA((s32) arg0->unk24, (u8) (a * (0.7)), 0, 0, 0xFF);
+    dobjSetRGBA2((s32) arg0->unk24, a, a, a & 0xFF, 0xFF);
   }
   k = (0.6);
   x = arg0->unk40 * k;
@@ -83,7 +83,7 @@ void func_80380CD8(func_80380CD8_Struct0 *arg0, s32 arg1)
   z = arg0->unk48 * k;
   if (arg0->unk92 == (arg0->unk3C % 8))
   {
-    if (func_8012C6B4(5) == 0)
+    if (randInt(5) == 0)
     {
       func_80380140(arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, x, y, z, 1.0f, 0xC0, 0, 0, 0, 0, 0, 0x50, -1, (0.10000000149011612f), 0x13, 0);
     }
@@ -96,6 +96,6 @@ void func_80380CD8(func_80380CD8_Struct0 *arg0, s32 arg1)
   {
     D_80129FB8(arg0->unk24->unk2C->unk4, arg0->unk24->unk2C->unk8, arg0->unk24->unk2C->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0xFF, 0xA5, 0, 0xFF, 0, 0, 0xB0, -2, (0.11999999731779099f), 0, 0);
     D_80389818++;
-    func_80005700(arg0);
+    gobjDestroy(arg0);
   }
 }

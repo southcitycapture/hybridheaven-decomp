@@ -114,6 +114,67 @@ class Fields(unittest.TestCase):
         self.assertIn("*(u8 **)((u8 *)arg0 + 8) = 0;", new)
         self.assertIn("written here", left[0])
 
+    def test_shared_struct_members_are_named_not_added(self):
+        F.SHARED_TEXT = ("typedef struct Q { s32 a; s32 b; } Q;\ntypedef struct Sh { s16 msg; u8 pad2[2]; Q q; void *m[4]; f32 x; struct Sh *next; } Sh;\n"
+                         "extern Sh *gSh;\n")
+        F.SHARED = F.parse_structs(F.SHARED_TEXT)
+        for e in F.SHARED.values(): e["shared"] = True
+        try:
+            text = ("void f(Sh *arg0) {\n    g((u8 *)arg0 + 4, (u8 *)arg0 + 0xC, 4);\n    h(*(f32 *)((u8 *)arg0 + 0x1C), *(s32 *)((u8 *)arg0 + 8), *(void **)((u8 *)arg0 + 0x14));\n"
+                    "    k(*(s32 *)((u8 *)arg0 + 0x20), *(s16 *)((u8 *)gSh + 0), *(u8 *)((u8 *)arg0 + 2));\n}\n")
+            new, edits, done, left = conv(text)
+            self.assertEqual(edits, [])
+            self.assertIn("g(&arg0->q, arg0->m, 4);", new)
+            self.assertIn("h(arg0->x, arg0->q.b, arg0->m[2]);", new)
+            self.assertIn("k((s32)arg0->next, gSh->msg, *(u8 *)((u8 *)arg0 + 2));", new)
+            self.assertEqual(done, 7); self.assertIn("inside Sh.pad2", left[0])
+        finally:
+            F.SHARED, F.SHARED_TEXT = {}, ""
+
+    def test_views_of_globals_and_typed_chains(self):
+        # --view NAME=Type (the global is that shared struct) and NAME=Type* (an array of pointers to it); the chain
+        # goes on through the view the tool wrote, and a byte-pointer read keeps its type where arithmetic follows
+        F.SHARED_TEXT = ("typedef struct Nd { u8 pad0[4]; f32 x; f32 y; s16 rot; } Nd;\ntypedef struct Ob Ob;\n"
+                         "typedef void (*Proc)(Ob *o);\nstruct Ob { Ob *next; Ob *child; Proc run; Nd *nd; };\n")
+        F.SHARED = F.parse_structs(F.SHARED_TEXT)
+        F.SHARED["Ob"] = F.SHARED["struct Ob"]; F.KNOWN["Proc"] = (4, 4)
+        for e in F.SHARED.values(): e["shared"] = True
+        F.convert.views = {"gRoot": "Ob", "gList": "Ob*"}
+        try:
+            text = ("void f(void) {\n    *(s16 *)(*(u8 **)(*(u8 **)((u8 *)gRoot + 0x4) + 0xC) + 0xC) = 1;\n"
+                    "    *(f32 *)((u8 *)*(s32 *)((u8 *)*(s32 *)((u8 *)gRoot + 4) + 0xC) + 8) = 2.0f;\n"
+                    "    t = *(u8 **)(*(u8 **)((u8 *)gList + 8) + 0xC);\n}\n")
+            new, edits, done, left = conv(text)
+            self.assertEqual((edits, left), ([], []))
+            self.assertIn("    ((Ob *)gRoot)->child->nd->rot = 1;", new)
+            self.assertIn("    ((Ob *)gRoot)->child->nd->y = 2.0f;", new)
+            self.assertIn("    t = (u8 *)((Ob **)gList)[2]->nd;", new)
+        finally:
+            F.SHARED, F.SHARED_TEXT = {}, ""; F.convert.views = {}; F.KNOWN.pop("Proc", None)
+
+    def test_cast_view_keeps_the_declared_type(self):
+        # --cast: a word parameter bound by a prototype, a pointer to a struct only declared here, and an untyped global
+        # are read through a struct view of their own; the declaration stays
+        F.convert.cast = True
+        try:
+            new, edits, done, left = conv("struct g_Arg;\nvoid f(s32 arg0, struct g_Arg *arg1) {\n    *(s16 *)((u8 *)arg0 + 0x90) = 0;\n"
+                                          "    k(*(s32 *)((u8 *)arg0 + 0x5C), *(u16 *)((u8 *)arg1 + 0x3C), *(u16 *)((u8 *)D_8038CC10 + 0x4C));\n}\n")
+            self.assertEqual((done, left), (4, []))
+            self.assertIn("void f(s32 arg0, struct g_Arg *arg1) {", new)
+            self.assertIn("    ((f_Arg0 *)arg0)->unk90 = 0;", new)
+            self.assertIn("k(((f_Arg0 *)arg0)->unk5C, ((f_Arg1 *)arg1)->unk3C, ((f_D_8038CC10 *)D_8038CC10)->unk4C);", new)
+            self.assertIn("    s32 unk5C;\n    u8 pad60[0x30];\n    s16 unk90;\n} f_Arg0;", new)
+        finally:
+            F.convert.cast = False
+
+    def test_a_star_after_a_cast_is_a_dereference(self):
+        self.assertFalse(F._is_product("x = (u8 *)*", 11))
+        self.assertFalse(F._is_product("x = (u8)*", 9))
+        self.assertTrue(F._is_product("x = a *", 7))
+        self.assertTrue(F._is_product("x = (a) *", 9))
+        self.assertEqual(F.read_as("p = (u8 *)", 10, "s32", 0, "o->child"), "o->child")
+        self.assertEqual(F.read_as("p = ", 4, "u8", 1, "o->child"), "(u8 *)o->child")
+
     def test_layout(self):
         s = F.parse_structs("struct A { u8 a; s16 b; void (*fn)(void); f64 d; u8 pad[0x20 - 4]; };")
         fl, size, al = F.fields_of(s["struct A"], "struct A { u8 a; s16 b; void (*fn)(void); f64 d; u8 pad[0x20 - 4]; };", s)

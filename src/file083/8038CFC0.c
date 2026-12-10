@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuBeastInvisibleMoveInit();
 extern void cpuBeastInvisibleAttackThinkInit();
-u32 D_8038D8E0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuBeastInvisibleMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastInvisibleAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D8E0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBeastInvisibleMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastInvisibleAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuBeastInvisibleMove();
 
 void cpuBeastInvisibleMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &cpuBeastInvisibleMove);
+    gobjSetMidProc(arg0, &cpuBeastInvisibleMove);
 }
 
 extern u8 D_801BC03C[];
@@ -112,7 +112,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8022559C();
-extern s16 func_80228C20(void *);
+extern s16 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern void func_80228E5C(void *, void *, s32);
 extern void func_80228FD0(void *, void *, s32);
@@ -314,7 +314,7 @@ void cpuBeastInvisibleMove(cpuBeastInvisibleMove_StructA *arg0, s32 arg1) {
                     if (arg0->unk98 == 50) {
                         q->unk9C = 3;
                     }
-                    s = func_80228C20(arg0);
+                    s = battleAngleToOpponent(arg0);
                     t = (s16)(func_8001EAD0(arg0->unk9C << 7) * 1024.0f + s + ang) & 0x1FFF;
                     c->unk6 = -func_8001EB64(t) * 80.0f;
                     c->unk8 = func_8001EAD0(t) * 80.0f;
@@ -325,7 +325,7 @@ void cpuBeastInvisibleMove(cpuBeastInvisibleMove_StructA *arg0, s32 arg1) {
                     if (arg0->unk98 == 110) {
                         q->unk9C = 3;
                     }
-                    s = func_80228C20(arg0);
+                    s = battleAngleToOpponent(arg0);
                     t = (s16)(func_8001EAD0(arg0->unk9C << 7) * 1024.0f + s + 4096.0f + ang) & 0x1FFF;
                     c->unk6 = -func_8001EB64(t) * 80.0f;
                     c->unk8 = func_8001EAD0(t) * 80.0f;
@@ -370,8 +370,8 @@ typedef struct {
 } cpuBeastInvisibleChooseAttack_Struct2;
 
 void func_802294BC(void *);
-void func_80229CE0(void *, void *, s32);
-s32 func_8022B640(s32);
+void battleCpuPickTechnique(void *, void *, s32);
+s32 battleRand(s32);
 
 void cpuBeastInvisibleChooseAttack(cpuBeastInvisibleChooseAttack_Struct0 *arg0, cpuBeastInvisibleChooseAttack_Struct1 *arg1, cpuBeastInvisibleChooseAttack_Struct2 *arg2) {
     if ((arg1->unk2 < (arg1->unk0 / 5)) && (arg0->unkA0 != 0)) {
@@ -383,12 +383,12 @@ void cpuBeastInvisibleChooseAttack(cpuBeastInvisibleChooseAttack_Struct0 *arg0, 
         func_802294BC(arg1);
         arg0->unk9A = 8;
     } else {
-        if (func_8022B640(2) == 0) {
+        if (battleRand(2) == 0) {
             arg1->unk2D8 = 0U;
         } else {
             arg1->unk2D8 = 1U;
         }
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     }
     arg0->unkA1 = arg1->unk2D8;
     arg0->unkA2 = arg1->unk2D9;
@@ -422,7 +422,7 @@ void cpuBeastInvisibleAttackThinkInit(cpuBeastInvisibleAttackThinkInit_Struct *a
     func_80229500(arg0, var_a1, var_a2);
     arg0->unkA0 = 1;
     cpuBeastInvisibleChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuBeastInvisibleAttackThink);
+    gobjSetMidProc(arg0, cpuBeastInvisibleAttackThink);
 }
 
 
@@ -473,7 +473,7 @@ void cpuBeastInvisibleAttackThink(cpuBeastInvisibleAttackThink_StructA *arg0, s3
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = D_8038D718;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if ((a1->unk2 < (a1->unk0 / 5)) && (arg0->unkA0 != 0) && !(arg0->unk9A & 0x20)) {

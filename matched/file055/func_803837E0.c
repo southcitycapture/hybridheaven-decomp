@@ -12,7 +12,7 @@ typedef struct func_803837E0_Struct {
     /* 0xD */ u8 aD;
     /* 0xE */ u16 aE;
 } func_803837E0_Struct;
-extern s32 func_8014B1A4(f32, f32, f32, s16, u16, u8, u16, u16, u8, u8);
+extern s32 itemObjSaveAddBox(f32, f32, f32, s16, u16, u8, u16, u16, u8, u8);
 extern struct func_80383888_Struct D_80384360[];
 #define D_803837E0_Arr ((func_803837E0_Struct *)D_80384360)
 
@@ -20,7 +20,7 @@ void func_803837E0(void) {
     s32 i;
 
     for (i = 0; D_803837E0_Arr[i].aA != 0; i++) {
-        func_8014B1A4(D_803837E0_Arr[i].a2, D_803837E0_Arr[i].a4, D_803837E0_Arr[i].a6, D_803837E0_Arr[i].a8, D_803837E0_Arr[i].aA,
+        itemObjSaveAddBox(D_803837E0_Arr[i].a2, D_803837E0_Arr[i].a4, D_803837E0_Arr[i].a6, D_803837E0_Arr[i].a8, D_803837E0_Arr[i].aA,
                       D_803837E0_Arr[i].aC, D_803837E0_Arr[i].aD, D_803837E0_Arr[i].aE, D_803837E0_Arr[i].a0, D_803837E0_Arr[i].a1);
     }
 }

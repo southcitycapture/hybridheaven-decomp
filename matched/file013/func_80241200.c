@@ -1,7 +1,7 @@
 #include "common.h"
 extern void func_80020744(s32);
 extern void func_80133980(s32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 struct func_80241264_Struct;
 void func_80241264(struct func_80241264_Struct *arg0, s32 arg1);
 
@@ -33,5 +33,5 @@ void func_80241200(struct func_80241200_Obj *arg0, struct func_80241200_Outer *a
     }
     func_80020744(0x1C5);
     func_80133980(2);
-    func_800058DC(arg0, func_80241264);
+    gobjSetMidProc(arg0, func_80241264);
 }

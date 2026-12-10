@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *arg0, s32 arg1);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern void func_801CBD70(void);
 typedef struct func_801CE5B0_Struct {
     u8 pad[0x94];
@@ -45,6 +45,6 @@ void func_801D0164(func_801D0164_Struct *arg0, s32 arg1)
     arg0->unk92 = count + 1;
     if (exceeded) {
         arg0->unk92 = 0;
-        func_800058DC(arg0, (s32)func_801D01DC);
+        gobjSetMidProc(arg0, (s32)func_801D01DC);
     }
 }

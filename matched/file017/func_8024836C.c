@@ -26,7 +26,7 @@ typedef struct func_8024836C_Struct {
     u8 pad4C[0x92 - 0x4C];
     u8 unk92;
 } func_8024836C_Struct;
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_801C3B10(s32);
@@ -52,7 +52,7 @@ void func_8024836C(func_8024836C_Struct *arg0, s32 *arg1) {
     }
     if (sp50 >= 0x2D) {
         if (sp50 == 0x2D) {
-            func_80020718(0x14F);
+            sndPlay(0x14F);
         }
         i = 3 - arg0->unk92;
         v = ((func_8024836C_Struct **)arg1)[i]->unk30;
@@ -67,7 +67,7 @@ void func_8024836C(func_8024836C_Struct *arg0, s32 *arg1) {
             } else {
                 *(s16 *)(D_801BBBF0 + 6) = 0;
             }
-            func_80020718(0x65C);
+            sndPlay(0x65C);
             D_801BBBF0[0x3A6] = 0;
             *(u16 *)(D_801BBBF0 + 4) = 0x2F;
             func_8012FE50(0x1E, *(u16 *)(D_801BBBF0 + 4), 1, 1, 1);

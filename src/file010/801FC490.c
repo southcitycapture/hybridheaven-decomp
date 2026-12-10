@@ -2,12 +2,12 @@
 
 
 extern u16 D_801BBE08[];
-extern void func_800058DC(s32 arg0, void *arg1);
+extern void gobjSetMidProc(s32 arg0, void *arg1);
 extern void func_801FC4C0();
 
 void func_801FC490(s32 arg0, s32 arg1) {
     D_801BBE08[2] = 0;
-    func_800058DC(arg0, func_801FC4C0);
+    gobjSetMidProc(arg0, func_801FC4C0);
 }
 
 
@@ -20,7 +20,7 @@ typedef struct func_801FC4C0_Struct0 {
 void func_801FC4C0(func_801FC4C0_Struct0 arg0, s32 arg1) {
     void (*temp_v0)(void);
 
-    temp_v0 = D_80217120[*(u16 *)((u8 *)D_801BBE08 + 4)];
+    temp_v0 = D_80217120[D_801BBE08[2]];
     if (temp_v0 != NULL) {
         temp_v0();
     }
@@ -36,13 +36,13 @@ struct func_801FC504_Struct {
     u16 unk228;
 };
 
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern struct func_801FC504_Struct D_801BBBF0;
 
 void func_801FC504(s32 arg0) {
     D_801BBBF0.unk226 = D_801BBBF0.unk226 - 1;
     if (D_801BBBF0.unk226 == 0) {
-        func_80020718(D_801BBBF0.unk228);
+        sndPlay(D_801BBBF0.unk228);
         D_801BBBF0.unk224 = 0;
         D_801BBBF0.unk21C = 0;
     }
@@ -51,7 +51,7 @@ void func_801FC504(s32 arg0) {
 typedef struct func_801FCAE0_Struct2 {
     u8 pad0[0x30];
     f32 unk30;
-    u8 pad1[4];
+    f32 unk34;
     f32 unk38;
     f32 unk3C;
     u8 pad2[4];
@@ -77,7 +77,7 @@ extern f32 D_80218F60;
 typedef struct func_801FCAE0_Struct2 {
     u8 pad0[0x30];
     f32 unk30;
-    u8 pad1[4];
+    f32 unk34;
     f32 unk38;
     f32 unk3C;
     u8 pad2[4];
@@ -97,7 +97,7 @@ extern func_801FCAE0_Struct1 *D_801BBCD8;
 typedef struct func_801FCAE0_Struct2 {
     u8 pad0[0x30];
     f32 unk30;
-    u8 pad1[4];
+    f32 unk34;
     f32 unk38;
     f32 unk3C;
     u8 pad2[4];
@@ -186,7 +186,7 @@ s32 func_801FC720(u16 arg0, u16 arg1, s32 arg2) {
         return 1;
     }
     if (arg1 == 1) {
-        func_80020718(D_801BBBF0.unk228);
+        sndPlay(D_801BBBF0.unk228);
         D_801BBBF0.unk21C = 0;
         return 1;
     }
@@ -204,7 +204,7 @@ c2:
     D_801BBBF0.unk226 = arg2;
     if (1) goto end;
 c3:
-    func_80020718(D_801BBBF0.unk228);
+    sndPlay(D_801BBBF0.unk228);
     return 1;
 c5:
     D_801BBBF0.unk226 = arg2;
@@ -244,7 +244,7 @@ void func_801FC830(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
 
     s.angle = func_8001EF38(D_801BBCD8->unk2C->unk3C - D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk44 - D_801BBCD8->unk2C->unk38);
     s.vol = (s32)(func_8001EAD0((s16)(s.angle - func_8001EF38(arg0 - D_801BBCD8->unk2C->unk30, arg2 - D_801BBCD8->unk2C->unk38)) & 0x1FFF) * 63.0f + 64.0f);
-    fv0 = D_8012FFDC(arg0, arg1, arg2, D_801BBCD8->unk2C->unk30, *(f32 *)((u8 *)D_801BBCD8->unk2C + 0x34), D_801BBCD8->unk2C->unk38);
+    fv0 = D_8012FFDC(arg0, arg1, arg2, D_801BBCD8->unk2C->unk30, D_801BBCD8->unk2C->unk34, D_801BBCD8->unk2C->unk38);
     if (arg3 == 0.0f) {
         func_800207D0(arg4, s.vol, 0);
         return;

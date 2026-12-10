@@ -8,8 +8,8 @@ struct func_8022F680_Ret {
     u8 pad0[0x90];
     u8 unk90;
 };
-extern struct func_8022F680_Ret *func_80005670();
-s32 func_8022B640(u16);
+extern struct func_8022F680_Ret *gobjCreateChild();
+s32 battleRand(u16);
 struct func_8022DA7C_C { u8 pad[0x12]; s16 u12; };
 struct func_8022DA7C_B { u8 pad[0x2C]; struct func_8022DA7C_C *u2C; };
 struct func_8022DA7C_A { u8 pad[0x24]; struct func_8022DA7C_B *u24; };
@@ -27,8 +27,8 @@ void func_8022F248(struct func_8022F248_Struct *, u16);
 
 extern u8 D_8038972C[];
 extern u8 D_801842A5[];
-extern void func_80020718(s32);
-extern s32 func_8013D3F8(void *);
+extern void sndPlay(s32);
+extern s32 battleComboLinkBonus(void *);
 extern void func_8023011C(u16);
 
 #define BYTE(p,n) (((u8 *)(p))[n])
@@ -62,7 +62,7 @@ s32 func_80230DD4(s32 owner, u16 attack, u16 guard, u8 *self)
         f = FLOAT(other,0x2F4);
         damage = (s16)((f32)damage * f + 0.5);
         if (f <= 0.33333) {
-            effect = (u8 *)func_80005670(owner,D_8038972C);
+            effect = (u8 *)gobjCreateChild(owner,D_8038972C);
             BYTE(effect,0x90) = 1;
             damage /= 2;
         } else if (f >= 1.0) {
@@ -70,8 +70,8 @@ s32 func_80230DD4(s32 owner, u16 attack, u16 guard, u8 *self)
             if (UHALF(other,0x300) >= 100) {
                 if (((s8 *)other)[0x2D] % (64-((UHALF(other,0x302) < 20) ? 32 : 0)) == 0) {
                     damage = (s16)((f32)damage * 2.0 + 0.5);
-                    func_80005670(owner,D_8038972C)->unk90 = 0;
-                    func_80020718(0x21B);
+                    gobjCreateChild(owner,D_8038972C)->unk90 = 0;
+                    sndPlay(0x21B);
                 }
             }
         }
@@ -159,8 +159,8 @@ s32 func_80230DD4(s32 owner, u16 attack, u16 guard, u8 *self)
             break;
         }
     }
-    damage = (100 - func_8013D3F8(other)) * damage / 100;
-    damage += func_8022B640(damage / 10);
+    damage = (100 - battleComboLinkBonus(other)) * damage / 100;
+    damage += battleRand(damage / 10);
     fl = BYTE(D_801BBBF0,0x1033);
     if (fl & 7) damage = damage * (8 - fl) / 8;
     if (BYTE(self,0x2DB)) {
@@ -173,7 +173,7 @@ s32 func_80230DD4(s32 owner, u16 attack, u16 guard, u8 *self)
     func_8023011C(damage);
     HALF(self,0x40) = damage;
     UHALF(self,0x9A) = damage;
-    effect = (u8 *)func_80005670(owner,D_802176F0);
+    effect = (u8 *)gobjCreateChild(owner,D_802176F0);
     UHALF(effect,0x94) = damage;
     if (D_801BBBF0 == self - 0x44C) BYTE(effect,0x96) = 0;
     else BYTE(effect,0x96) = 1;

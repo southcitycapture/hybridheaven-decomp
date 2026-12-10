@@ -113,9 +113,9 @@ static const u8 hh_strings_801E39D4[] = {
     0xA3, 0xC6, 0xA3, 0xC6, 0xA5, 0xD5, 0xA5, 0xE9, 0xA5, 0xB0, 0xA5, 0xBB,
     0xA5, 0xC3, 0xA5, 0xC8, 0x0A, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
-#define func_800058DC func_800058DC__func_801DAC84
+#define gobjSetMidProc gobjSetMidProc__func_801DAC84
 #define func_801DAE70 func_801DAE70__func_801DAC84
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 void func_801DAE70(s32 a0, s32 a1);
 
 
@@ -169,9 +169,9 @@ void func_801DAC84(func_801DAC84_StructA *arg0, func_801DAC84_StructB **arg1)
         }
         (*p)->data->flags |= 2;
     }
-    func_800058DC((s32)arg0, func_801DAE70);
+    gobjSetMidProc((s32)arg0, func_801DAE70);
 }
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef func_801DAE70
 
 #define func_801DAEE8 func_801DAEE8__func_801DAE70
@@ -202,7 +202,7 @@ struct func_801DAE70_StructA {
 };
 
 extern s8 D_801E4A90;
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void func_801DAEE8();
 
 void func_801DAE70(s32 a0, s32 a1) {
@@ -214,7 +214,7 @@ void func_801DAE70(s32 a0, s32 a1) {
     a->unkE0->unk2C->unk8 = a->unk19C;
     a->unkE0->unk2C->unkC = a->unk1A0;
     a->unkE0->unk2C->unk12 = a->unk32;
-    func_800058DC(a0, func_801DAEE8);
+    gobjSetMidProc(a0, func_801DAEE8);
 }
 #undef func_801DAEE8
 
@@ -256,7 +256,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern struct func_801DB190_G D_800892B0;
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80108634(f32, f32, f32);
+extern s32 colPointTestMoving(f32, f32, f32);
 
 #define G ((struct func_801DAEE8_StructG *)D_801BBBF0)
 #define H ((struct func_801DAEE8_StructH *)&D_800892B0)
@@ -267,7 +267,7 @@ void func_801DAEE8(s32 arg0, s32 arg1) {
     f32 fv1;
     f32 fa1;
 
-    if (func_80108634(G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
+    if (colPointTestMoving(G->unkE0->unk2C->unk4, G->unkE0->unk2C->unk8, G->unkE0->unk2C->unkC) != 0) {
         G->unkE0->unk2C->unk4 = G->unk374;
         G->unkE0->unk2C->unk8 = G->unk378;
         G->unkE0->unk2C->unkC = G->unk37C;

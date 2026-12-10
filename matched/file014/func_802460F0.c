@@ -1,14 +1,14 @@
 #include "common.h"
 extern s32 D_80010550(s32, void *);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_8011AAF4(void *, s32, void *, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
-struct func_802438E4_Table {
+struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
 extern void *func_8013A334(void *, void *, void *, u16);
 struct func_80246478_Child {
     u8 pad0[0x78];
@@ -38,7 +38,7 @@ struct func_802460F0_Obj {
     s16 unkA0;
 };
 extern const u8 D_8024A984[];
-extern struct func_802438E4_Table D_802484E8;
+extern struct obj035Think_Table D_802484E8;
 extern f32 D_8024AB38__load_func_802460F0;
 extern u8 func_80246280[];
 
@@ -56,7 +56,7 @@ void func_802460F0(struct func_802460F0_Obj *arg0, s32 arg1) {
             c->unk78 = 1;
             s = arg0->unk24->unk2C;
             func_80127430(s->unk4, s->unk8, s->unkC, 0x66B, (1.2000000476837158f), 1.0f);
-            func_800058DC(arg0, func_80246280);
+            gobjSetMidProc(arg0, func_80246280);
         }
     }
 }

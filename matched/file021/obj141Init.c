@@ -2,11 +2,11 @@
 
 /* Exact context.h declarations for names used before the file declares them. */
 extern void func_8001F74C();
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern u8 D_80164F40[];
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
-extern void func_800062F8(void *, u32);
+extern s32 gobjCollectDobjs(void *);
+extern void dobjSetPriority(void *, u32);
 void func_8012C89C(void *, s32, s32, s32);
 extern void obj141Main();
 
@@ -36,11 +36,11 @@ extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 void obj141Init(s32 arg0, struct obj141Init_Outer **arg1) {
     func_8001F74C();
     func_80005F6C((void *) arg0, D_80164F40);
-    func_80006214((void *) arg0);
+    gobjCollectDobjs((void *) arg0);
     func_8012C89C((void *) arg0, 0, 0x501, 8);
     func_8012D8C8(arg0, 0x501, 9, 0.5f, 1, 0);
     (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x300;
-    func_800062F8(*arg1, 0x800003FF);
+    dobjSetPriority(*arg1, 0x800003FF);
     (*arg1)->unk30->unk30 = ((u32) D_80251040 | 0x40000000);
     (*arg1)->unk30->unk48 = 0xFF;
     (*arg1)->unk30->unk49 = 0xFF;
@@ -49,5 +49,5 @@ void obj141Init(s32 arg0, struct obj141Init_Outer **arg1) {
     (*arg1)->unk30->unk4D = 0xFF;
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4B = 0x78;
-    func_800058DC(arg0, (void *) obj141Main);
+    gobjSetMidProc(arg0, (void *) obj141Main);
 }

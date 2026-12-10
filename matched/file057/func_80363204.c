@@ -1,8 +1,8 @@
 #include "context.h"
 
-extern void func_8022310C(void *arg0, s32 arg1);
+extern void battleFighterStartBattleEnd(void *arg0, s32 arg1);
 extern s32 func_80224AC4();
-extern void func_80222708();
+extern void battleFighterEndAction();
 
 typedef struct func_80363204_Obj {
     u8 pad0[0x5C];
@@ -18,8 +18,8 @@ typedef struct func_80363204_Entry {
     u8 unk392;
 } func_80363204_Entry;
 
-extern s32 func_802233B0(s32, s32);
-extern void func_8022397C(void *);
+extern s32 battleFighterStartKnockOut(s32, s32);
+extern void battleFighterOpenDefenceCommand(void *);
 void func_80363204(void *arg0, s32 arg1) {
     s32 sp1C;
     func_80363204_Entry *var_v1;
@@ -31,22 +31,22 @@ void func_80363204(void *arg0, s32 arg1) {
         var_v1 = (func_80363204_Entry *) D_801BC3D8;
     }
     if ((var_v1->unk2 <= 0) || (((u32) (*(u32 *) var_v1->unk30 * 2) >> 0x1E) != 0)) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (((s32) D_801BBBF0[0x1031] >= 0xA) && (D_801BBBF0[0x1031] != 0xF)) {
-        func_8022310C(arg0, arg1);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (D_801BBBF0[0x1031] != 0xF) {
         func_80224AC4(arg0, 0);
         if ((*(u16 *) var_v1->unk30 & 7) == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         if (func_80010550(arg1, sp1C) != 0) {
             var_v1->unk30[2] = (u8) (var_v1->unk30[2] & 0xFF1F);
-            func_800058DC(arg0, (void *) func_80222708);
+            gobjSetMidProc(arg0, (void *) battleFighterEndAction);
         }
         var_v1->unk392 = 0;
     }

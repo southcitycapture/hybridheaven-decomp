@@ -20,7 +20,7 @@ extern u8 func_8038D8B8[];
 s32 func_801C80C8(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, u16 arg7) {
     func_801C80C8_Struct *temp_v1;
 
-    temp_v1 = func_80005670(*(s32 *)(func_8038D8B8 + 0x14), D_801DA6B0);
+    temp_v1 = gobjCreateChild(*(s32 *)(func_8038D8B8 + 0x14), D_801DA6B0);
     if (temp_v1 == NULL) {
         return 0;
     }

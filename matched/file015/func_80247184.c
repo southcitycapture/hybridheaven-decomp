@@ -15,5 +15,5 @@ void func_80247184(void *arg0, struct func_802466A4_Obj **arg1) {
     (*arg1)->unk2C->unk12 = 0;
     func_8013A1B4((void **)arg1, D_802529AC, 0xFFFFFF);
     ((struct func_80247184_Arg0 *)arg0)->unk92 = 0;
-    func_800058DC(arg0, (void *)func_8024723C);
+    gobjSetMidProc(arg0, (void *)func_8024723C);
 }

@@ -84,9 +84,9 @@ void func_8037D5BC(void) {
 }
 
 
-extern u8 func_80006214(void);
-extern void func_80145348(s32, s32, s32);
-extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
+extern u8 gobjCollectDobjs(void);
+extern void gobjSetLastDobjColors(s32, s32, s32);
+extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
 typedef struct func_8037D5C4_StructB { u8 pad[0x22]; u8 f22; } func_8037D5C4_StructB;
 
@@ -109,16 +109,16 @@ void func_8037D5C4(arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
 
     sp76 = 0;
     leadingDone = 0;
-    sp72 = func_80006214();
+    sp72 = gobjCollectDobjs();
     for (i = 0; i < 4; i++) {
         digit = arg2 % 10;
         digits[i] = digit;
         if (arg7 == 0) {
-            func_80146208(arg0, &sp76, 0x26, (s16)(arg3 - i * 6), arg4, 7, 8, digits[i] * 7, 0, 0xFF, 0x21D, 8);
+            dobjCreateSprite(arg0, &sp76, 0x26, (s16)(arg3 - i * 6), arg4, 7, 8, digits[i] * 7, 0, 0xFF, 0x21D, 8);
         } else if (arg7 == 1) {
-            func_80146208(arg0, &sp76, 0x66, (s16)(arg3 - i * 8), arg4, 8, 0xC, digits[i] * 8, 0, 0xFF, 0x21D, 9);
+            dobjCreateSprite(arg0, &sp76, 0x66, (s16)(arg3 - i * 8), arg4, 8, 0xC, digits[i] * 8, 0, 0xFF, 0x21D, 9);
         }
-        func_80145348(arg0, *((u8 *)&arg5 + 3), *((u8 *)&arg6 + 3));
+        gobjSetLastDobjColors(arg0, *((u8 *)&arg5 + 3), *((u8 *)&arg6 + 3));
         arg2 = arg2 / 10;
     }
     for (i = 0; i < 3; i++) {
@@ -148,8 +148,8 @@ void func_8037D82C(s32 arg0, s32 arg1) {
     sp40 = D_80388C78;
     func_8037D5C4(arg0, arg1, *sp40.ptr[0], 0x82, 0x45, 0x17, 0, 1);
     func_8037D5C4(arg0, arg1, *sp40.ptr[2], 0x82, 0x55, 0x19, 0, 1);
-    func_80146208(arg0, &bytes[3], 0x26, 0x62, 0x55, 8, 0xC, 0x50, 0, 0xFF, 0x21D, 9);
-    func_80145348(arg0, 0x19, 0);
+    dobjCreateSprite(arg0, &bytes[3], 0x26, 0x62, 0x55, 8, 0xC, 0x50, 0, 0xFF, 0x21D, 9);
+    gobjSetLastDobjColors(arg0, 0x19, 0);
     row = 1;
     if (row == 1) {
     func_8037D5C4(arg0, arg1, *sp40.ptr[1], 0x5A, 0x55, 0x19, 0, row++);
@@ -220,7 +220,7 @@ void func_8037DA84(void *a0, void *a1) {
     d = D_80388CD0;
     b.p[2] = (u16 *)&s74;
     b.p[3] = (u16 *)&s74;
-    r = func_80006214();
+    r = gobjCollectDobjs();
     q = c.p[arg0->k];
     for (i = 0; i < 6; i = (i + 1) & 0xFF) {
         x = a.v[i].x + 0x1B;
@@ -240,9 +240,9 @@ s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2) {
     s8 sp3F;
     u8 sp3E;
 
-    sp3E = func_80006214();
-    func_80146208(arg0, &sp3F, 0x66, arg1, arg2, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
-    func_80145348(arg0, 0x10, 0x11);
+    sp3E = gobjCollectDobjs();
+    dobjCreateSprite(arg0, &sp3F, 0x66, arg1, arg2, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
+    gobjSetLastDobjColors(arg0, 0x10, 0x11);
     return D_8008DA88[sp3E];
 }
 
@@ -257,9 +257,9 @@ s32 func_8037DCC8(func_8037DCC8_Arg0 *arg0, s16 arg1, s16 arg2) {
     u8 sp3F;
     u8 sp3E;
 
-    sp3E = func_80006214();
-    func_80146208((s32) arg0, &sp3F, 0x66, arg1, arg2, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[arg0->unk97]);
-    func_80145348((s32) arg0, 1, 0);
+    sp3E = gobjCollectDobjs();
+    dobjCreateSprite((s32) arg0, &sp3F, 0x66, arg1, arg2, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[arg0->unk97]);
+    gobjSetLastDobjColors((s32) arg0, 1, 0);
     return D_8008DA88[sp3E];
 }
 
@@ -278,11 +278,11 @@ typedef struct func_8037DD6C_Struct {
     func_8037DD6C_StructSub *unk30;
 } func_8037DD6C_Struct;
 extern func_8037DD6C_Struct *D_8038A9C4;
-extern void func_80006088();
+extern void dobjDestroy();
 s32 func_8037DC30(s32 arg0, s16 arg1, s16 arg2);
 s32 func_8037DCC8(void *arg0, s16 arg1, s16 arg2);
 
-extern void func_80147174(void *);
+extern void dobjListFadeOut(void *);
 
 #define func_8037DD6C_ABS(x) ((x) < 0.0f ? -(x) : (x))
 
@@ -308,15 +308,15 @@ s32 func_8037DD6C(arg0, arg1, arg2, arg3)
         }
     }
     sp20 = sp20 + sp1C;
-    func_80006088(arg1);
-    func_80006088(arg2);
+    dobjDestroy(arg1);
+    dobjDestroy(arg2);
     if (func_8037DD6C_ABS(sp1C) > 2.0f) {
         func_8037DC30((s32)arg0, speed, sp20);
         func_8037DCC8(arg0, speed, sp20);
     }
     handle = D_8038A9C4->unk10;
     if (handle != 0) {
-        func_80147174(handle);
+        dobjListFadeOut(handle);
         sp22 = 1;
     }
     D_8038A9B0 = func_8037DC30((s32)arg0, speed, sp20);
@@ -334,7 +334,7 @@ typedef struct func_8037DF24_Struct {
     s8 unk97;
 } func_8037DF24_Struct;
 
-extern void func_80145310(void *, s32, s32);
+extern void dobjSetPaletteColors(void *, s32, s32);
 
 void func_8037DF24(func_8037DF24_Struct *arg0) {
     s8 var_s2;
@@ -346,11 +346,11 @@ void func_8037DF24(func_8037DF24_Struct *arg0) {
     var_s2 = 0;
     do {
         if (var_s2 == arg0->unk97) {
-            func_80145310(var_s0, 0x10, 0x11);
-            func_80145310(var_s1, 1, 0);
+            dobjSetPaletteColors(var_s0, 0x10, 0x11);
+            dobjSetPaletteColors(var_s1, 1, 0);
         } else {
-            func_80145310(var_s0, 2, 0);
-            func_80145310(var_s1, 2, 0);
+            dobjSetPaletteColors(var_s0, 2, 0);
+            dobjSetPaletteColors(var_s1, 2, 0);
         }
         var_s2 += 1;
         var_s0 = var_s0->unk10;
@@ -391,10 +391,10 @@ void func_8037DFDC(struct func_8037DFDC_Obj *arg0) {
     for (var_s0 = 0; var_s0 < 5; var_s0++) {
         temp_s1 = var_s3->unk30;
         if (var_s0 == arg0->unk97) {
-            func_80145310(var_s2, 0x10, 0x11);
+            dobjSetPaletteColors(var_s2, 0x10, 0x11);
             func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D0, 0xFF, 0, D_80388C04[var_s0]);
         } else {
-            func_80145310(var_s2, 2, 0);
+            dobjSetPaletteColors(var_s2, 2, 0);
             func_8001B204((var_s0 + 2) & 0xFF, 0x7D0, temp_s1->unk2, D_803899D8, 0x82, 0, D_80388C04[var_s0]);
         }
         var_s2 = var_s2->unk10;
@@ -424,20 +424,20 @@ s32 func_8037E118(void *arg0, s32 arg1) {
 
     table = (s32 *)arg1;
     r = D_80006214(arg0);
-    func_80146208((s32)arg0, &sp5E, 0x26, 0x70, 0x25, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
-    func_80146208((s32)arg0, &sp5E, 0x66, 0x70, 0x28, 0x60, 0x10, 0, 0, 0xFF, 0x21E, 0);
-    func_80145348((s32)arg0, 1, 0);
+    dobjCreateSprite((s32)arg0, &sp5E, 0x26, 0x70, 0x25, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
+    dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x70, 0x28, 0x60, 0x10, 0, 0, 0xFF, 0x21E, 0);
+    gobjSetLastDobjColors((s32)arg0, 1, 0);
     D_8038A99C = table[r];
     r = D_80006214(arg0);
     for (i = 0; i < 4; i++) {
-        func_80146208((s32)arg0, &sp5E, 0x66, 0x78, i * 30 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
-        func_80145348((s32)arg0, 2, 0);
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x78, i * 30 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
+        gobjSetLastDobjColors((s32)arg0, 2, 0);
     }
     D_8038A9B0 = table[r];
     r = D_80006214(arg0);
     for (i = 0; i < 4; i++) {
-        func_80146208((s32)arg0, &sp5E, 0x66, 0x78, i * 30 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[i]);
-        func_80145348((s32)arg0, 2, 0);
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x78, i * 30 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[i]);
+        gobjSetLastDobjColors((s32)arg0, 2, 0);
     }
     D_8038A9B4 = table[r];
     func_8037DF24(arg0);
@@ -451,24 +451,24 @@ void func_8037E38C(void *arg0, s32 a1) {
     s16 sp5E;
     u8 sp5D;
     u8 i;
-    extern u8 func_80006214();
+    extern u8 gobjCollectDobjs();
 
-    func_80146208((s32)arg0, &sp5E, 0x66, 0x78, 0x28, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
-    func_80145348((s32)arg0, 0x10, 0x11);
-    D_8038A9B0 = (s32)arg1[func_80006214(arg0) - 1];
-    func_80146208((s32)arg0, &sp5E, 0x66, 0x78, 0x28, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[3]);
-    func_80145348((s32)arg0, 1, 0);
-    D_8038A9B4 = (s32)arg1[func_80006214(arg0) - 1];
-    sp5D = func_80006214(arg0);
+    dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x78, 0x28, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
+    gobjSetLastDobjColors((s32)arg0, 0x10, 0x11);
+    D_8038A9B0 = (s32)arg1[gobjCollectDobjs(arg0) - 1];
+    dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x78, 0x28, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[3]);
+    gobjSetLastDobjColors((s32)arg0, 1, 0);
+    D_8038A9B4 = (s32)arg1[gobjCollectDobjs(arg0) - 1];
+    sp5D = gobjCollectDobjs(arg0);
     for (i = 0; i < 5; i++) {
-        func_80146208((s32)arg0, &sp5E, 0x66, 0x78, i * 0x16 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
-        func_80145348((s32)arg0, 2, 0);
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x78, i * 0x16 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, 1);
+        gobjSetLastDobjColors((s32)arg0, 2, 0);
     }
     D_8038A9B8 = (void *)arg1[sp5D];
-    sp5D = func_80006214(arg0);
+    sp5D = gobjCollectDobjs(arg0);
     for (i = 0; i < 5; i++) {
-        func_80146208((s32)arg0, &sp5E, 0x66, 0x78, i * 0x16 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[i]);
-        (*(u8 **)(a1 + func_80006214(arg0) * 4 - 4))[0x22] = 0;
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x78, i * 0x16 + 0x4B, 0x50, 0x10, 0, 0, 0xFF, 0x21E, D_80388C00[i]);
+        (*(u8 **)(a1 + gobjCollectDobjs(arg0) * 4 - 4))[0x22] = 0;
     }
     D_8038A9BC = (void *)arg1[sp5D];
     func_8037DFDC(arg0);
@@ -489,8 +489,8 @@ typedef struct func_8037E630_Struct2 {
     u8 unk22;
 } func_8037E630_Struct2;
 
-extern s32 func_80146178();
-extern s32 func_8013D268(u8, u8, u8);
+extern s32 dobjCreateFillRect();
+extern s32 battleComboTechName(u8, u8, u8);
 extern u8 D_803899E0[];
 extern u8 D_803899EC[];
 extern s32 D_8001B204(u8, s16, s16, u8 *, ...);
@@ -503,23 +503,23 @@ void func_8037E630(func_8037E630_Struct *arg0, func_8037E630_Struct2 **arg1) {
     u8 j;
 
     D_8001B204(3, 0x7D0, 0x3B, D_803899E0, 1, arg0->unk91);
-    func_80146208((s32)arg0, &sp6E, 0xE6, 0x7E, 0x3F, 8, 8, 8, 0, 0xFF, 0x209, 6);
-    func_80145348((s32)arg0, 0x1A, 3);
+    dobjCreateSprite((s32)arg0, &sp6E, 0xE6, 0x7E, 0x3F, 8, 8, 8, 0, 0xFF, 0x209, 6);
+    gobjSetLastDobjColors((s32)arg0, 0x1A, 3);
     D_8038A9C0 = (struct func_8037EABC_Struct *)arg1[D_80006214(arg0) - 1];
     if (arg0->unk91 == 2) {
         arg1[D_80006214(arg0) - 1]->unk22 = 0;
     }
-    func_80146208((s32)arg0, &sp6E, 0x66, 0xBA, 0x3F, 8, 8, 0, 0, 0xFF, 0x209, 6);
-    func_80145348((s32)arg0, 0x1A, 3);
+    dobjCreateSprite((s32)arg0, &sp6E, 0x66, 0xBA, 0x3F, 8, 8, 0, 0, 0xFF, 0x209, 6);
+    gobjSetLastDobjColors((s32)arg0, 0x1A, 3);
     if (arg0->unk91 == 5) {
         arg1[D_80006214(arg0) - 1]->unk22 = 0;
     }
-    func_80146178(arg0, &sp6E, 0x50, 0x4B, 0xA0, 0x82, 2, 0, 0, 0, 0x66);
+    dobjCreateFillRect(arg0, &sp6E, 0x50, 0x4B, 0xA0, 0x82, 2, 0, 0, 0, 0x66);
     for (j = 0; arg0->unk91 > j; j++) {
         temp_s1 = j * 0x1A + 0x3C;
-        func_8001B204((u8)(j + 4), 0x7D0, temp_s1 + 0x13, D_803899EC, 0xFF, 0, func_8013D268(arg0->unk91, arg0->unk97, j));
-        func_80146208((s32)arg0, &sp6E, 0xE6, 0x9C, temp_s1 + 0x24, 8, 8, 0, 8, 0xFF, 0x209, 5);
-        func_80145348((s32)arg0, 0x19, 0xD);
+        func_8001B204((u8)(j + 4), 0x7D0, temp_s1 + 0x13, D_803899EC, 0xFF, 0, battleComboTechName(arg0->unk91, arg0->unk97, j));
+        dobjCreateSprite((s32)arg0, &sp6E, 0xE6, 0x9C, temp_s1 + 0x24, 8, 8, 0, 8, 0xFF, 0x209, 5);
+        gobjSetLastDobjColors((s32)arg0, 0x19, 0xD);
     }
     arg1[D_80006214(arg0) - 1]->unk22 = 0;
 }
@@ -533,13 +533,13 @@ void func_8037E920(void *arg0, s32 arg1) {
     u8 i;
     s32 s1;
 
-    func_80146178(arg0, &sp6E, 0x50, 0x4B, 0xA0, 0x82, 2, 0, 0, 0, 0x66);
+    dobjCreateFillRect(arg0, &sp6E, 0x50, 0x4B, 0xA0, 0x82, 2, 0, 0, 0, 0x66);
     for (i = 0; i < 5; i++) {
         s1 = i * 0x1A + 0x3C;
-        func_8001B204((u8)(i + 4), 0x7D0, s1 + 0x13, D_803899F4, 0xFF, 0, func_8013D268(5, ((func_8037E630_Struct *)arg0)->unk97, i));
-        func_80146208((s32)arg0, &sp6E, 0xE6, 0x9C, s1 + 0x24, 8, 8, 0, 8, 0xFF, 0x209, 5);
-        func_80145348((s32)arg0, 0x19, 0xD);
-        if (func_8013D268(5, ((func_8037E630_Struct *)arg0)->unk97, i + 1) == 0) break;
+        func_8001B204((u8)(i + 4), 0x7D0, s1 + 0x13, D_803899F4, 0xFF, 0, battleComboTechName(5, ((func_8037E630_Struct *)arg0)->unk97, i));
+        dobjCreateSprite((s32)arg0, &sp6E, 0xE6, 0x9C, s1 + 0x24, 8, 8, 0, 8, 0xFF, 0x209, 5);
+        gobjSetLastDobjColors((s32)arg0, 0x19, 0xD);
+        if (battleComboTechName(5, ((func_8037E630_Struct *)arg0)->unk97, i + 1) == 0) break;
     }
     ((func_8037E630_Struct2 **)arg1)[D_80006214(arg0) - 1]->unk22 = 0;
 }
@@ -555,24 +555,24 @@ struct func_8037EABC_Struct {
     s8 unk96;
 };
 
-extern s16 func_801453CC(void *, s16, u8, u8, u8, u8, u8);
+extern s16 dobjPulseColors(void *, s16, u8, u8, u8, u8, u8);
 
 void func_8037EABC(struct func_8037EABC_Struct *arg0) {
     struct func_8037EABC_Struct *temp_s0;
 
     temp_s0 = D_8038A9C0;
     temp_s0->unk22 = 1;
-    func_801453CC(temp_s0, 0x180, 0, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors(temp_s0, 0x180, 0, 0x1A, 1, 3, 0x1A);
     if (arg0->unk96 == 0) {
         temp_s0->unk22 = 0;
-        func_80145310(temp_s0, 0, 1);
+        dobjSetPaletteColors(temp_s0, 0, 1);
     }
     temp_s0 = temp_s0->unk10;
     temp_s0->unk22 = 1;
-    func_801453CC(temp_s0, 0, 0, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors(temp_s0, 0, 0, 0x1A, 1, 3, 0x1A);
     if (((s32) arg0->unk95 < 0xA) || (arg0->unk95 == (arg0->unk96 + 0xA))) {
         temp_s0->unk22 = 0;
-        func_80145310(temp_s0, 0, 1);
+        dobjSetPaletteColors(temp_s0, 0, 1);
     }
 }
 
@@ -592,7 +592,7 @@ typedef struct func_8037EBB0_StructEntry {
     u8 pad4[2];
 } func_8037EBB0_StructEntry;
 
-extern u8 *D_80184140[];
+extern u8 *gTechNames[];
 extern u8 D_803899FC[];
 extern u8 D_80389A08[];
 extern void B_8001B204(u8, ...);
@@ -618,7 +618,7 @@ void func_8037EBB0(void *arg0) {
     for (i = 0, idx = ((func_8037EBB0_Struct *)arg0)->unk96; i < 10; idx++, i++) {
         v = D_8038A960[idx];
         if ((s32)v < 0xFF && done == 0) {
-            func_8037D418(sp60, D_80184140[v], (u8)(s1 = ((func_8037EBB0_StructEntry *)D_80183CE0)[v].unk3));
+            func_8037D418(sp60, gTechNames[v], (u8)(s1 = ((func_8037EBB0_StructEntry *)D_80183CE0)[v].unk3));
             B_8001B204(j++, 0x37, (y << 16) >> 16, D_803899FC, 0xFF, 0, sp60, s1);
         } else {
             done = 1;
@@ -695,15 +695,15 @@ void func_8037EDF4(void *arg0) {
     s = (struct func_8037EDF4_Struct *)D_8038A9C8;
     for (i = 0; i < 6; i++) {
         if (D_8038A950[i] == 1) {
-            func_80145310(s, 0x10, 0x11);
+            dobjSetPaletteColors(s, 0x10, 0x11);
         } else {
-            func_80145310(s, 2, 0);
+            dobjSetPaletteColors(s, 2, 0);
         }
         s = s->unk10;
         if (D_8038A950[i] == 2U) {
-            func_80145310(s, 0x10, 0x11);
+            dobjSetPaletteColors(s, 0x10, 0x11);
         } else {
-            func_80145310(s, 2, 0);
+            dobjSetPaletteColors(s, 2, 0);
         }
         s = s->unk10;
         if (i == ((s8 *)arg0)[0x96]) {
@@ -769,7 +769,7 @@ struct func_8037F0C8_Struct {
 
 void func_8037F0C8(struct func_8037F0C8_Struct *arg0) {
     ((struct func_8037F0C8_Inner *) D_8038A9C0)->unk30->unk2 = (s16) ((arg0->unk96 * 0x14) + 0x4A);
-    func_801453CC(D_8038A9C0, 0x180, 0, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors(D_8038A9C0, 0x180, 0, 0x1A, 1, 3, 0x1A);
 }
 
 
@@ -938,7 +938,7 @@ void func_8037F3B4(void) {
 #define func_8037FCF8 func_8037FCF8__func_8037F42C
 extern s32 D_8038A9A0;
 extern void *D_8038A9A8;
-extern void func_800058DC(void *a0, void (*a1)());
+extern void gobjSetMidProc(void *a0, void (*a1)());
 extern s32 func_80126A0C(void *a0, s32 a1, s32 a2);
 void func_8037D9BC(s32 arg0, s32 arg1);
 void func_8037DA84(void *a0, void *a1);
@@ -981,7 +981,7 @@ extern func_8037F42C_B6 D_80388D4C;
 extern func_8037F42C_B32 D_80388D54;
 extern func_8037F42C_B8 D_80388D5C;
 extern u8 D_801BBCDC[];
-extern void func_801451C0(void *, s32);
+extern void dobjSetPaletteColor(void *, s32);
 extern void func_8037D82C(void *, void *);
 extern void D_80145348(s32, u8, u8);
 extern s32 D_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -1015,41 +1015,41 @@ void func_8037F42C(func_8037F42C_A *arg0, func_8037F42C_T **arg1) {
     if (func_80126A0C(arg0, 0x122, 0) != 0) {
         for (i = 0; i < 6; i++) {
 
-            func_80146208((s32)arg0, &spE6, 0x26, sp98.e[i].v[4], sp98.e[i].v[5] + 0x14, 0x30, 0x1A, 0, 0, 0xFF, 0x21D, 0);
-            func_80146208((s32)arg0, &spE6, 0x66, sp98.e[i].v[2], sp98.e[i].v[3] + 0x14, sp98.e[i].v[0], sp98.e[i].v[1], 0, 0, 0xFF, 0x21D, sp6C.v[i]);
+            dobjCreateSprite((s32)arg0, &spE6, 0x26, sp98.e[i].v[4], sp98.e[i].v[5] + 0x14, 0x30, 0x1A, 0, 0, 0xFF, 0x21D, 0);
+            dobjCreateSprite((s32)arg0, &spE6, 0x66, sp98.e[i].v[2], sp98.e[i].v[3] + 0x14, sp98.e[i].v[0], sp98.e[i].v[1], 0, 0, 0xFF, 0x21D, sp6C.v[i]);
             D_80145348((s32)arg0, 0xC, 0);
         }
         if (D_801BBCDC[8] != 0) {
-            func_80146208((s32)arg0, &spE6, 4, 0xD0, 0x5D, 0x20, 0x40, 0, 0, 0xFF, 0x21D, 0x1E);
-            func_80146208((s32)arg0, &spE6, 4, 0xD0, 0x9D, 0x20, 0x18, 0, 0, 0xFF, 0x21D, 0x1F);
+            dobjCreateSprite((s32)arg0, &spE6, 4, 0xD0, 0x5D, 0x20, 0x40, 0, 0, 0xFF, 0x21D, 0x1E);
+            dobjCreateSprite((s32)arg0, &spE6, 4, 0xD0, 0x9D, 0x20, 0x18, 0, 0, 0xFF, 0x21D, 0x1F);
         } else {
-            func_80146208((s32)arg0, &spE6, 4, 0xD0, 0x5D, 0x20, 0x40, 0, 0, 0xFF, 0x21D, 0x1C);
-            func_80146208((s32)arg0, &spE6, 4, 0xD0, 0x9D, 0x20, 0x18, 0, 0, 0xFF, 0x21D, 0x1D);
+            dobjCreateSprite((s32)arg0, &spE6, 4, 0xD0, 0x5D, 0x20, 0x40, 0, 0, 0xFF, 0x21D, 0x1C);
+            dobjCreateSprite((s32)arg0, &spE6, 4, 0xD0, 0x9D, 0x20, 0x18, 0, 0, 0xFF, 0x21D, 0x1D);
         }
-        func_80146208((s32)arg0, &spE6, 0x26, 0x29, 0x1E, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
-        func_80146208((s32)arg0, &spE6, 0x26, 0x39, 0x21, 0x40, 0x10, 0, 0, 0xFF, 0x21D, 0x16);
-        func_80146208((s32)arg0, &spE6, 0x26, 0x1B, 0x3B, 0x20, 0x40, 0, 0, 0xFF, 0x21D, 0x19);
-        func_80146208((s32)arg0, &spE6, 0x36, 0x3B, 0x3B, 0x40, 0x40, 0, 0, 0xFF, 0x21D, 0x1A);
-        func_80146208((s32)arg0, &spE6, 0x26, 0x7B, 0x3B, 0x20, 0x40, 0, 0, 0xFF, 0x21D, 0x1B);
+        dobjCreateSprite((s32)arg0, &spE6, 0x26, 0x29, 0x1E, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
+        dobjCreateSprite((s32)arg0, &spE6, 0x26, 0x39, 0x21, 0x40, 0x10, 0, 0, 0xFF, 0x21D, 0x16);
+        dobjCreateSprite((s32)arg0, &spE6, 0x26, 0x1B, 0x3B, 0x20, 0x40, 0, 0, 0xFF, 0x21D, 0x19);
+        dobjCreateSprite((s32)arg0, &spE6, 0x36, 0x3B, 0x3B, 0x40, 0x40, 0, 0, 0xFF, 0x21D, 0x1A);
+        dobjCreateSprite((s32)arg0, &spE6, 0x26, 0x7B, 0x3B, 0x20, 0x40, 0, 0, 0xFF, 0x21D, 0x1B);
         for (i = 0; i < 3; i++) {
             D_80146208((s32)arg0, &spE6, 0x66, 0x1F, i * 16 + 0x45, sp90.v[i], 0x10, 0, 0, 0xFF, sp7C.v[i][0], sp7C.v[i][1]);
-            func_80145348((s32)arg0, sp64.v[i][0], sp64.v[i][1]);
+            gobjSetLastDobjColors((s32)arg0, sp64.v[i][0], sp64.v[i][1]);
         }
         for (i = 0; i < 4; i++) {
-            func_80146208((s32)arg0, &spE6, 0x26, 0x1C, i * 16 + 0x82, 0x78, 0xE, 0, 0, 0xFF, 0x21D, 0xF);
-            func_80146208((s32)arg0, &spE6, 0x66, 0x23, i * 16 + 0x85, sp88.v[i], 8, 0, 0, 0xFF, 0x21D, sp78.v[i]);
-            func_80145348((s32)arg0, 5, 0);
+            dobjCreateSprite((s32)arg0, &spE6, 0x26, 0x1C, i * 16 + 0x82, 0x78, 0xE, 0, 0, 0xFF, 0x21D, 0xF);
+            dobjCreateSprite((s32)arg0, &spE6, 0x66, 0x23, i * 16 + 0x85, sp88.v[i], 8, 0, 0, 0xFF, 0x21D, sp78.v[i]);
+            gobjSetLastDobjColors((s32)arg0, 5, 0);
         }
-        func_80146208((s32)arg0, &spE6, 0x66, 0xDC, 0x14, 8, 8, 0, 0, 0xFF, 0x209, 5);
-        func_80145348((s32)arg0, 0x1A, 3);
-        func_80146208((s32)arg0, &spE6, 0xE6, 0xDC, 0x30, 8, 8, 0, 8, 0xFF, 0x209, 5);
-        func_80145348((s32)arg0, 0x1A, 3);
+        dobjCreateSprite((s32)arg0, &spE6, 0x66, 0xDC, 0x14, 8, 8, 0, 0, 0xFF, 0x209, 5);
+        gobjSetLastDobjColors((s32)arg0, 0x1A, 3);
+        dobjCreateSprite((s32)arg0, &spE6, 0xE6, 0xDC, 0x30, 8, 8, 0, 8, 0xFF, 0x209, 5);
+        gobjSetLastDobjColors((s32)arg0, 0x1A, 3);
         spE4 = D_80006214(arg0);
         D_80146208((s32)arg0, &spE6, 0x26, 0xBC, 0x1E, 0x48, 0x10, 0, 0, 0xFF, 0x21D, 0xE);
-        func_801451C0(D_8038A9A8 = arg1[spE4], 0);
+        dobjSetPaletteColor(D_8038A9A8 = arg1[spE4], 0);
         spE4 = D_80006214(arg0);
         for (i = 0; i < 4; i++) {
-            func_80146208((s32)arg0, &spE6, 0x26, 0xBC, 0x22, 0x48, 8, 0, 0, 0xFF, 0x21D, sp74.v[i]);
+            dobjCreateSprite((s32)arg0, &spE6, 0x26, 0xBC, 0x22, 0x48, 8, 0, 0, 0xFF, 0x21D, sp74.v[i]);
             D_80145348((s32)arg0, sp5C.v[i][0], sp5C.v[i][0]);
             v = D_80006214(arg0) - 1;
             if (arg0->unk91 == i) {
@@ -1064,7 +1064,7 @@ void func_8037F42C(func_8037F42C_A *arg0, func_8037F42C_T **arg1) {
         func_8037DA84(arg0, arg1);
         arg0->unk91 = 0;
         arg0->unk94 = 0;
-        func_800058DC(arg0, func_8037FCF8);
+        gobjSetMidProc(arg0, func_8037FCF8);
     }
 }
 #undef func_8037D82C
@@ -1092,14 +1092,14 @@ struct func_8037FCF8_Obj {
     struct func_8037FCF8_Sub *unkA4;
 };
 extern void func_80020744(s32);
-extern void func_80148C60(void *, s32, s32);
+extern void itemMenuShowPageTabs(void *, s32, s32);
 extern void func_8037DA84(void *, void *);
-extern void func_801498CC();
-extern void func_8014AB48();
-extern void func_80148E44(void *a0);
-extern void func_80148FC4(void *, s32, u8, u8);
+extern void pauseMenuBuild();
+extern void pauseMenuClose();
+extern void itemMenuClear(void *a0);
+extern void itemMenuSetProcDelayed(void *, s32, u8, u8);
 extern s32 func_8037FED4;
-extern void func_801471DC(s32 a0);
+extern void dobjListDestroy(s32 a0);
 
 void func_8037FCF8(struct func_8037FCF8_Obj *arg0, u8 *arg1) {
     struct func_8037FCF8_Sub *sub = arg0->unkA4;
@@ -1120,21 +1120,21 @@ void func_8037FCF8(struct func_8037FCF8_Obj *arg0, u8 *arg1) {
     if (old != arg0->unk91) {
         func_80020744(0x300);
     }
-    func_80148C60(arg0, D_8038A9A0, 4);
-    func_801453CC(D_8038A9A8, 0x100, 0, 0, 1, 0x22, 0x22);
+    itemMenuShowPageTabs(arg0, D_8038A9A0, 4);
+    dobjPulseColors(D_8038A9A8, 0x100, 0, 0, 1, 0x22, 0x22);
     if (arg0->unk94 != 0) {
-        func_801471DC(D_8038A9A4);
+        dobjListDestroy(D_8038A9A4);
         func_8037DA84(arg0, arg1);
         arg0->unk94 = 0;
     }
     if (sub->unk4 & 0x4000) {
-        func_801471DC(*(s32 *)(arg1 + 4));
-        func_80148FC4(arg0, func_801498CC, 3, 0);
+        dobjListDestroy(*(s32 *)(arg1 + 4));
+        itemMenuSetProcDelayed(arg0, pauseMenuBuild, 3, 0);
         return;
     }
     if (sub->unk4 & 0x1000) {
-        func_80148E44(arg0);
-        func_80148FC4(arg0, func_8014AB48, 3, 1);
+        itemMenuClear(arg0);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 3, 1);
     }
 }
 #undef func_8037DA84
@@ -1151,7 +1151,7 @@ extern s32 func_8037FED4;
 void func_8037FE88(void *arg0, s32 arg1) {
     if (func_80126A0C(arg0, 0x123, 0) != 0) {
         func_8037E118(arg0, arg1);
-        func_800058DC(arg0, (void (*)())&func_8037FED4);
+        gobjSetMidProc(arg0, (void (*)())&func_8037FED4);
     }
 }
 #undef func_8037E118
@@ -1229,12 +1229,12 @@ void func_8037FED4(func_8037FED4_Obj *arg0, s32 arg1) {
         goto block_17;
     }
     if (temp_v1->unk4 & 0x8000) {
-        func_80006088(D_8038A99C, temp_a1);
-        func_80006088(((s32 *)D_8038A99C)[4]);
+        dobjDestroy(D_8038A99C, temp_a1);
+        dobjDestroy(((s32 *)D_8038A99C)[4]);
         for (i = 0; i < 4; i++) {
             if (i != arg0->unk97) {
-                func_80006088(var_s1);
-                func_80006088(var_s2);
+                dobjDestroy(var_s1);
+                dobjDestroy(var_s2);
             } else {
                 D_8038A9C4 = ((func_8037DD6C_Struct **)var_s1)[5];
                 D_8038A9B0 = var_s1;
@@ -1245,17 +1245,17 @@ void func_8037FED4(func_8037FED4_Obj *arg0, s32 arg1) {
         }
         arg0->unk3C = 0;
         func_80020744(0x104);
-        func_800058DC(arg0, (void (*)())func_803800C4);
+        gobjSetMidProc(arg0, (void (*)())func_803800C4);
         return;
     }
     if (temp_v1->unk4 & 0x4000) {
         D_801471DC(D_8038A99C, temp_a1);
-        func_80148FC4(arg0, func_801498CC, 4, 0);
+        itemMenuSetProcDelayed(arg0, pauseMenuBuild, 4, 0);
         return;
     }
     if (temp_v1->unk4 & 0x1000) {
         D_80148E44(arg0, temp_a1);
-        func_80148FC4(arg0, func_8014AB48, 4, 1);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 4, 1);
         return;
     }
 block_17:
@@ -1294,12 +1294,12 @@ void func_803800C4(struct func_803800C4_Struct *arg0, s32 arg1) {
     if (func_8037DD6C(arg0, D_8038A9B0, D_8038A9B4, 0x28) == 0) {
         if (arg0->unk97 == 3) {
             arg0->unk97 = 0;
-            func_801471DC(D_8038A9B0);
+            dobjListDestroy(D_8038A9B0);
             func_8037E38C(arg0, arg1);
-            func_800058DC(arg0, func_80380584);
+            gobjSetMidProc(arg0, func_80380584);
             return;
         }
-        func_800058DC(arg0, func_80380168);
+        gobjSetMidProc(arg0, func_80380168);
     }
 }
 #undef func_8037DD6C
@@ -1317,26 +1317,26 @@ extern void func_803803E4();
 void func_80380168(s32 arg0, s32 *arg1) {
     s16 sp46;
     u8 sp45;
-    extern u8 func_80006214();
+    extern u8 gobjCollectDobjs();
 
-    sp45 = func_80006214();
-    func_80146208(arg0, &sp46, 0x66, 0x20, 0x3C, 0x100, 8, 0, 0, 0xFF, 0x21E, 6);
-    func_80145348(arg0, 1, 0);
-    func_80146208(arg0, &sp46, 0x76, 0x20, 0x44, 0x100, 0x88, 0, 0, 0xFF, 0x21E, 7);
-    func_80145348(arg0, 1, 0);
-    func_80146208(arg0, &sp46, 0x66, 0x20, 0xCC, 0x100, 8, 0, 0, 0xFF, 0x21E, 8);
-    func_80145348(arg0, 1, 0);
+    sp45 = gobjCollectDobjs();
+    dobjCreateSprite(arg0, &sp46, 0x66, 0x20, 0x3C, 0x100, 8, 0, 0, 0xFF, 0x21E, 6);
+    gobjSetLastDobjColors(arg0, 1, 0);
+    dobjCreateSprite(arg0, &sp46, 0x76, 0x20, 0x44, 0x100, 0x88, 0, 0, 0xFF, 0x21E, 7);
+    gobjSetLastDobjColors(arg0, 1, 0);
+    dobjCreateSprite(arg0, &sp46, 0x66, 0x20, 0xCC, 0x100, 8, 0, 0, 0xFF, 0x21E, 8);
+    gobjSetLastDobjColors(arg0, 1, 0);
     D_8038A9AC = arg1[sp45];
-    sp45 = func_80006214(arg0);
-    func_80146208(arg0, &sp46, 0x66, 0x29, 0x4A, 8, 8, 0, 0, 0xFF, 0x209, 5);
-    func_80145348(arg0, 0, 1);
-    func_80146208(arg0, &sp46, 0xE6, 0x29, 0xBE, 8, 8, 0, 8, 0xFF, 0x209, 5);
-    func_80145348(arg0, 0, 1);
+    sp45 = gobjCollectDobjs(arg0);
+    dobjCreateSprite(arg0, &sp46, 0x66, 0x29, 0x4A, 8, 8, 0, 0, 0xFF, 0x209, 5);
+    gobjSetLastDobjColors(arg0, 0, 1);
+    dobjCreateSprite(arg0, &sp46, 0xE6, 0x29, 0xBE, 8, 8, 0, 8, 0xFF, 0x209, 5);
+    gobjSetLastDobjColors(arg0, 0, 1);
     D_8038A9C0 = (struct func_8037EABC_Struct *) arg1[sp45];
     D_8038A9C0->unk10->unk22 = 0;
     D_8038A9C0->unk22 = D_8038A9C0->unk10->unk22;
     ((struct func_8037EABC_Struct *) arg0)->unk95 = func_8037ED08((void *) arg0);
-    func_800058DC((void *) arg0, func_803803E4);
+    gobjSetMidProc((void *) arg0, func_803803E4);
 }
 #undef func_8037ED08
 #undef func_803803E4
@@ -1352,7 +1352,7 @@ typedef struct func_803804F0_Struct {
     s8 unk97;
 } func_803804F0_Struct;
 void func_803804F0(func_803804F0_Struct *arg0, s32 arg1);
-extern void func_80147DCC(s32 a0);
+extern void msgClearLinesFrom(s32 a0);
 
 typedef struct func_803803E4_Struct {
     u8 pad0[0x3C];
@@ -1391,30 +1391,30 @@ void func_803803E4(func_803803E4_Struct *arg0, s32 arg1) {
     func_8037EABC((struct func_8037EABC_Struct *)arg0);
     var_v0 = sp24->unk4;
     if (var_v0 & 0x4000) {
-        func_80147DCC(2);
+        msgClearLinesFrom(2);
         arg0->unk3C = 0;
-        func_801471DC(D_8038A9AC);
-        func_800058DC(arg0, func_803804F0);
+        dobjListDestroy(D_8038A9AC);
+        gobjSetMidProc(arg0, func_803804F0);
         return;
     }
     if (var_v0 & 0x1000) {
-        func_80148E44(arg0);
-        func_80148FC4(arg0, func_8014AB48, 4, 1);
+        itemMenuClear(arg0);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 4, 1);
     }
 }
 #undef func_8037EABC
 #undef func_8037EBB0
 #undef func_803804F0
 
-#define func_800058DC func_800058DC__func_803804F0
-#define func_801471DC func_801471DC__func_803804F0
+#define gobjSetMidProc gobjSetMidProc__func_803804F0
+#define dobjListDestroy dobjListDestroy__func_803804F0
 #define func_8037DD6C func_8037DD6C__func_803804F0
 #define func_8037E118 func_8037E118__func_803804F0
 #define func_8037FED4 func_8037FED4__func_803804F0
 
 
-extern void func_800058DC(void *, s32);
-extern void func_801471DC(void *);
+extern void gobjSetMidProc(void *, s32);
+extern void dobjListDestroy(void *);
 extern s32 func_8037DD6C(void *, s32, s32, s16);
 extern s32 func_8037E118(void *, s32);
 extern s32 func_8037FED4;
@@ -1422,13 +1422,13 @@ extern s32 func_8037FED4;
 void func_803804F0(func_803804F0_Struct *arg0, s32 arg1) {
     arg0->unk3C = arg0->unk3C + 1;
     if (func_8037DD6C(arg0, D_8038A9B0, D_8038A9B4, (s16) ((arg0->unk97 * 0x1E) + 0x4B)) == 0) {
-        func_801471DC(D_8038A9B0);
+        dobjListDestroy(D_8038A9B0);
         func_8037E118(arg0, arg1);
-        func_800058DC(arg0, &func_8037FED4);
+        gobjSetMidProc(arg0, &func_8037FED4);
     }
 }
-#undef func_800058DC
-#undef func_801471DC
+#undef gobjSetMidProc
+#undef dobjListDestroy
 #undef func_8037DD6C
 #undef func_8037E118
 #undef func_8037FED4
@@ -1482,33 +1482,33 @@ void func_80380584(struct func_80380584_Obj *arg0, s32 arg1) {
     }
     g = arg0->unkA4->unk4;
     if (g & 0x8000) {
-        func_801471DC(D_8038A9B0);
-        func_80147DCC(2);
+        dobjListDestroy(D_8038A9B0);
+        msgClearLinesFrom(2);
         D_8038A9B8 = (void *)func_8037DC30((s32)arg0, 0x78, 0x28);
         func_8001B204(2, 0x7D0, 0x28, D_80389A24, 0xFF, 0, D_80388C04[arg0->unk97]);
         if (arg0->unk97 < 2) {
             arg0->unk91 = 2;
             func_8037E630(arg0, arg1);
             func_80020744(0x104);
-            func_800058DC(arg0, func_80380778);
+            gobjSetMidProc(arg0, func_80380778);
             return;
         }
         func_8037E920(arg0, arg1);
         func_80020744(0x104);
-        func_800058DC(arg0, func_80380908);
+        gobjSetMidProc(arg0, func_80380908);
         return;
     }
     if (g & 0x4000) {
-        func_80147DCC(2);
+        msgClearLinesFrom(2);
         arg0->unk3C = 0;
         arg0->unk97 = 3;
-        func_801471DC((s32)D_8038A9B8);
-        func_800058DC(arg0, func_803804F0);
+        dobjListDestroy((s32)D_8038A9B8);
+        gobjSetMidProc(arg0, func_803804F0);
         return;
     }
     if (g & 0x1000) {
-        func_80148E44(arg0);
-        func_80148FC4(arg0, func_8014AB48, 4, 1);
+        itemMenuClear(arg0);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 4, 1);
         return;
     }
 end:
@@ -1546,24 +1546,24 @@ void func_80380778(struct func_80380778_Obj *arg0, s32 arg1) {
     if (var_a2 != 0) {
         func_80020744(0x300);
         arg0->unk91 = arg0->unk91 + var_a2;
-        func_80147DCC(3);
-        func_801471DC((s32)D_8038A9C0);
+        msgClearLinesFrom(3);
+        dobjListDestroy((s32)D_8038A9C0);
         func_8037E630((func_8037E630_Struct *)arg0, (func_8037E630_Struct2 **)arg1);
     }
     temp_a0 = D_8038A9C0;
-    func_801453CC(temp_a0, 0x180, 0, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors(temp_a0, 0x180, 0, 0x1A, 1, 3, 0x1A);
     temp_a0 = temp_a0->unk10;
-    func_801453CC(temp_a0, 0, 0, 0x1A, 1, 3, 0x1A);
+    dobjPulseColors(temp_a0, 0, 0, 0x1A, 1, 3, 0x1A);
     if (sp3C->unk4 & 0x4000) {
-        func_801471DC((s32)D_8038A9B8);
-        func_80147DCC(2);
+        dobjListDestroy((s32)D_8038A9B8);
+        msgClearLinesFrom(2);
         func_8037E38C(arg0, arg1);
-        func_800058DC(arg0, func_80380584);
+        gobjSetMidProc(arg0, func_80380584);
         return;
     }
     if (sp3C->unk4 & 0x1000) {
-        func_80148E44(arg0);
-        func_80148FC4(arg0, func_8014AB48, 4, 1);
+        itemMenuClear(arg0);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 4, 1);
     }
 }
 
@@ -1585,15 +1585,15 @@ void func_80380908(struct func_80380908_Obj *arg0, s32 arg1) {
     temp_v0 = arg0->unkA4;
     temp_v1 = temp_v0->unk4;
     if (temp_v1 & 0x4000) {
-        func_801471DC((s32)D_8038A9B8);
-        func_80147DCC(2);
+        dobjListDestroy((s32)D_8038A9B8);
+        msgClearLinesFrom(2);
         func_8037E38C(arg0, arg1);
-        func_800058DC(arg0, func_80380584);
+        gobjSetMidProc(arg0, func_80380584);
         return;
     }
     if (temp_v1 & 0x1000) {
-        func_80148E44(arg0);
-        func_80148FC4(arg0, func_8014AB48, 4, 1);
+        itemMenuClear(arg0);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 4, 1);
     }
 }
 
@@ -1637,32 +1637,32 @@ void func_803809A4(u8 *arg0, s32 *arg1)
     u8 sp5D;
     s32 i;
     s32 j;
-extern u8 func_80006214();
+extern u8 gobjCollectDobjs();
 
     if (func_80126A0C(arg0, 0x124, 0) != 0) {
-        sp5D = func_80006214(arg0);
-        func_80146208((s32)arg0, &sp5E, 0x26, 0x70, 0x25, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
-        func_80146208((s32)arg0, &sp5E, 0x66, 0x80, 0x28, 0x40, 0x10, 0, 0, 0xFF, 0x21F, 0);
-        func_80145348((s32)arg0, 1, 0);
+        sp5D = gobjCollectDobjs(arg0);
+        dobjCreateSprite((s32)arg0, &sp5E, 0x26, 0x70, 0x25, 0x60, 0x14, 0, 0, 0xFF, 0x20E, 6);
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x80, 0x28, 0x40, 0x10, 0, 0, 0xFF, 0x21F, 0);
+        gobjSetLastDobjColors((s32)arg0, 1, 0);
         D_8038A99C = arg1[sp5D];
-        sp5D = func_80006214(arg0);
+        sp5D = gobjCollectDobjs(arg0);
         i = 0;
         j = 0;
 loop:
-        func_80146208((s32)arg0, &sp5E, 0x66, 0x94, (s16)((j * 0x14) + 0x46), 0x40, 0x10, 0, 0, 0xFF, 0x21F, 1);
-        func_80146208((s32)arg0, &sp5E, 0x66, 0xDA, (s16)((j * 0x14) + 0x46), 0x40, 0x10, 0, 0, 0xFF, 0x21F, 1);
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x94, (s16)((j * 0x14) + 0x46), 0x40, 0x10, 0, 0, 0xFF, 0x21F, 1);
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0xDA, (s16)((j * 0x14) + 0x46), 0x40, 0x10, 0, 0, 0xFF, 0x21F, 1);
         i = (i + 1) & 0xFF;
         j = i;
         if (i < 6) goto loop;
         D_8038A9C8 = arg1[sp5D];
-        func_80146208((s32)arg0, &sp5E, 0x66, 0x2A, 0x4A, 8, 8, 0, 0, 0xFF, 0x209, 6);
-        func_80145348((s32)arg0, 0x1A, 3);
-        D_8038A9C0 = (void *)arg1[func_80006214(arg0) - 1];
+        dobjCreateSprite((s32)arg0, &sp5E, 0x66, 0x2A, 0x4A, 8, 8, 0, 0, 0xFF, 0x209, 6);
+        gobjSetLastDobjColors((s32)arg0, 0x1A, 3);
+        D_8038A9C0 = (void *)arg1[gobjCollectDobjs(arg0) - 1];
         arg0[0x96] = 0;
         func_8037F3B4();
         func_8037EDF4(arg0);
         func_8037EF2C(arg0);
-        func_800058DC(arg0, func_80380C5C);
+        gobjSetMidProc(arg0, func_80380C5C);
     }
 }
 #undef D_8038A9C0
@@ -1733,12 +1733,12 @@ void func_80380C5C(func_80380C5C_Obj *arg0, s32 arg1) {
     func_8037F0C8((void *)arg0);
     func_8037F370((u8 *)arg0);
     if (sp24->unk4 & 0x4000) {
-        func_80147DCC(2);
-        func_801471DC(D_8038A99C);
-        func_80148FC4(arg0, func_801498CC, 5, 0);
+        msgClearLinesFrom(2);
+        dobjListDestroy(D_8038A99C);
+        itemMenuSetProcDelayed(arg0, pauseMenuBuild, 5, 0);
     } else if (sp24->unk4 & 0x1000) {
-        func_80148E44(arg0);
-        func_80148FC4(arg0, func_8014AB48, 5, 1);
+        itemMenuClear(arg0);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 5, 1);
     }
 }
 #undef func_8037EDF4
@@ -1751,18 +1751,18 @@ void func_80380C5C(func_80380C5C_Obj *arg0, s32 arg1) {
 
 #define func_80380E4C func_80380E4C__func_80380E10
 
-extern void *func_80005670(void *, s32 *);
-extern u8 D_80181D64[];
+extern void *gobjCreateChild(void *, s32 *);
+extern u8 gPauseMenuDesc[];
 extern void func_80380E4C(s32 arg0, s32 arg1);
 
 void func_80380E10(s32 arg0, s32 arg1) {
-    func_80005670(arg0, D_80181D64);
-    func_800058DC(arg0, func_80380E4C);
+    gobjCreateChild(arg0, gPauseMenuDesc);
+    gobjSetMidProc(arg0, func_80380E4C);
 }
 #undef func_80380E4C
 
 
-extern void func_80005700();
+extern void gobjDestroy();
 
 typedef struct func_80380E4C_Struct {
     u8 pad[8];
@@ -1772,7 +1772,7 @@ typedef struct func_80380E4C_Struct {
 void func_80380E4C(s32 arg0, s32 arg1) {
     if (((func_80380E4C_Struct *)arg0)->unk8 == 0) {
         D_80388C60 = 0;
-        func_80005700();
+        gobjDestroy();
         return;
     }
     return;

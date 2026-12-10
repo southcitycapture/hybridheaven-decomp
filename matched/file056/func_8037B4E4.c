@@ -10,7 +10,7 @@ struct func_8037BAEC_StructBBBF0;
 extern struct func_8037BAEC_StructBBBF0 D_801BBBF0;
 typedef struct func_8037B4E4_B { u8 pad[0xEF0]; u16 unkEF0; } func_8037B4E4_B;
 extern u8 func_801E5010[];
-void func_800058DC(void *, void *);
+void gobjSetMidProc(void *, void *);
 
 void func_8037B4E4(func_8037B4E4_O *arg0, s32 arg1) {
     func_8037B4E4_S *s = arg0->unk5C;
@@ -26,6 +26,6 @@ void func_8037B4E4(func_8037B4E4_O *arg0, s32 arg1) {
         D_80216BF8 = 0x5A;
         ((func_8037B4E4_B *)&D_801BBBF0)->unkEF0 |= 0x2000;
         ((func_8037B4E4_B *)&D_801BBBF0)->unkEF0 &= 0xEFFF;
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
     }
 }

@@ -37,8 +37,8 @@ extern s32 func_8015180C(void *, void *);
 void func_80243204(func_80243204_Struct *arg0, void *arg1) {
     s32 temp_v0;
 
-    func_80005E44(arg0, &D_80164F40);
-    func_80006214(arg0);
+    dobjCreate(arg0, &D_80164F40);
+    gobjCollectDobjs(arg0);
     temp_v0 = func_8015105C(0xF7);
     arg0->unkA8 = temp_v0;
     func_8015180C(temp_v0, arg0);

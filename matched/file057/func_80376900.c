@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
@@ -83,10 +83,10 @@ void func_80376900(void *a0) {
         }
     }
     for (i = 0; i < 12; i++) {
-        if ((D_801842A0 + i * 0x1C)[0x72C] == type) {
+        if ((gTechTable + i * 0x1C)[0x72C] == type) {
             if (1 != arg0->flags[6 * i]) continue;
             n = count;
-            entries.items[n] = (func_803767F4_StructEntry *)(D_801842A0 + i * 0x1C + 0x71C);
+            entries.items[n] = (func_803767F4_StructEntry *)(gTechTable + i * 0x1C + 0x71C);
             count = n + 1;
         }
     }

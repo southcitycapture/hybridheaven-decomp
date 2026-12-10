@@ -8,7 +8,7 @@ typedef struct func_8036F898_StructA {
 extern struct func_8036F898_StructA D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_802233B0();
+extern s32 battleFighterStartKnockOut();
 void func_8036EA3C(void *arg0, void *arg1);
 typedef struct func_8036EA80_Actor {
     u8 pad0[0x5C];
@@ -17,7 +17,7 @@ typedef struct func_8036EA80_Actor {
 void func_8036F084(func_8036EA80_Actor *arg0, void *arg1);
 void func_8036F348(void *arg0, s32 arg1);
 
-extern void func_8021FE14(void *, s32);
+extern void battleFighterZMove(void *, s32);
 
 typedef struct func_8036E960_Struct {
     u8 pad0[2];
@@ -39,7 +39,7 @@ void func_8036E960(void *arg0, s32 arg1) {
         state = (func_8036E960_Struct *)D_801BC3D8;
     }
     if (state->unk2 <= 0 || state->b1 != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (D_801BBBF0.unk1031 != 0xF) {
@@ -53,7 +53,7 @@ void func_8036E960(void *arg0, s32 arg1) {
         case 3:
             break;
         case 4:
-            func_8021FE14(arg0, arg1);
+            battleFighterZMove(arg0, arg1);
             return;
         case 5:
             func_8036F084((func_8036EA80_Actor *)arg0, (void *)arg1);

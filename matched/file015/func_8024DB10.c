@@ -23,7 +23,7 @@ struct func_8024D5DC_Struct_G {
     f32 unk1E8, unk1EC, unk1F0, unk1F4, unk1F8, unk1FC;
 };
 #define G (*(struct func_8024D5DC_Struct_G *)&D_801BBBF0)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 s32 func_800178E8();
 extern void func_800179B0(void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -78,7 +78,7 @@ void func_8024DB10(func_8024DB10_Struct *arg0, s32 arg1) {
             func_800179B0(D_802545D4);
             func_8015115C(D_8025A2E4, D_8025422C);
             arg0->unk90 = 0;
-            func_800058DC(arg0, func_8024DFA4);
+            gobjSetMidProc(arg0, func_8024DFA4);
             break;
         }
     }

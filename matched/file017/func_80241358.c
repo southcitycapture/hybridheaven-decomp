@@ -15,6 +15,6 @@ void func_80241358(struct func_80241358_Struct *arg0, void *arg1) {
         func_801C3B10(1);
         t = arg0->unk9C & 0x1FFF;
         func_8011AAF4(D_8025C228, 0x17E, arg0, 0, 1, 0.0f, func_8001EAD0(t) * 25.0f + arg0->unk90, arg0->unk94 + 20.0f, func_8001EB64(t) * 25.0f + arg0->unk98, 0.0f, arg0->unk90, arg0->unk94 + 15.0f, arg0->unk98, 0.0f, 35.0f, -1, -1);
-        func_800058DC(arg0, func_802414B0);
+        gobjSetMidProc(arg0, func_802414B0);
     }
 }

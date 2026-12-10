@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801636F4;
 extern u8 D_801BBB98[];
-typedef struct func_80117610_Struct {
+typedef struct camOperationClaim_Struct {
     u8 pad0[0x18E];
     u16 unk18E;
     u16 unk190;
@@ -9,8 +9,8 @@ typedef struct func_80117610_Struct {
     u16 unk1D8;
     u8 pad2[2];
     u16 unk1DC;
-} func_80117610_Struct;
-extern func_80117610_Struct D_801BBBF0;
+} camOperationClaim_Struct;
+extern camOperationClaim_Struct D_801BBBF0;
 extern void func_8001DFFC(s32, s32, s32, void *, s32, s32, s32, s32);
 
 

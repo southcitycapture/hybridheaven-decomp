@@ -9,8 +9,8 @@ struct func_801E4D04_StructOuter {
     struct func_801E4D04_StructInner *unkC;
 };
 extern struct func_801E4D04_StructOuter *D_8038D8D0;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 void *func_801BF6B0(s32 arg0);
 extern u8 func_8038D830[];
@@ -62,23 +62,23 @@ s32 func_801E361C(s32 arg0, s32 arg1) {
     if (result->unkC < 2) return 1;
     for (i = 0; i < 2; i++) {
         if (i == 1) { DPRINT((i)); }
-        func_80005E44(HANDLE, D_801EA6D8);
+        dobjCreate(HANDLE, D_801EA6D8);
     }
-    func_80005E44(HANDLE, D_801EA6E8);
-    func_80005E44(HANDLE, D_801EA6E8);
+    dobjCreate(HANDLE, D_801EA6E8);
+    dobjCreate(HANDLE, D_801EA6E8);
     list = func_8038D830 + 0x6C;
     if (list) { DPRINT((list)); }
     if (list) { DPRINT((list)); }
     i = 0;
     do {
-        func_80005E44(HANDLE, list);
+        dobjCreate(HANDLE, list);
         i++;
     } while (i < 2);
-    func_80005E44(HANDLE, list);
-    func_80005E44(HANDLE, list);
+    dobjCreate(HANDLE, list);
+    dobjCreate(HANDLE, list);
     anim = func_8038D830 + 0x5C;
-    func_80005E44(HANDLE, anim);
-    func_80006214(HANDLE);
+    dobjCreate(HANDLE, anim);
+    gobjCollectDobjs(HANDLE);
     func_8012C89C(HANDLE, 0, 0x466, 2);
     func_8012C89C(HANDLE, 1, 0x466, 3);
     func_8012C89C(HANDLE, 2, 0x466, 4);

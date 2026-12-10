@@ -11,8 +11,8 @@ typedef struct func_8024A4FC_Outer {
 } func_8024A4FC_Outer;
 extern func_8024A4FC_Outer *D_801BBCD0;
 extern const u8 D_8025CB70[];
-extern void func_800058DC(void *, s32);
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, s32);
+extern void sndPlay(s32);
 extern void func_800208C4(s32);
 extern s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_801C3B10(s32);
@@ -23,8 +23,8 @@ void func_80249EF8(void *arg0, s32 arg1) {
         func_8011AAF4(D_8025CB70, 0x25F, arg0, 0, 1, 0.0f, (-539.0f), -197.0f, -40.0f, 0.0f, (-610.0f), -179.0f, -5.0f, 0.0f, 55.0f, -1, -1);
         func_801C3B2C(2);
         func_801C3B10(1);
-        func_80020718(0x65D);
+        sndPlay(0x65D);
         func_800208C4(0x49);
-        func_800058DC(arg0, &func_80249FF4);
+        gobjSetMidProc(arg0, &func_80249FF4);
     }
 }

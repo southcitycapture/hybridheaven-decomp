@@ -34,8 +34,8 @@ typedef struct func_8036BBBC_Cur {
     void **unk8;
 } func_8036BBBC_Cur;
 extern func_8036BBBC_Cur *D_8038CC64;
-extern void func_800058DC(s32, void *);                    /* extern */
-extern void func_80006214(void *);
+extern void gobjSetMidProc(s32, void *);                    /* extern */
+extern void gobjCollectDobjs(void *);
 extern u16 func_80011590(u16);
 typedef struct func_8036BBBC_Tgt {
     u8 pad0[0x1C];
@@ -138,11 +138,11 @@ void func_8036BBBC(s32 arg0, s32 arg1) {
                 func_802254F8(arg0, 5, 7);
                 func_802254F8(sp50, 0xA, 6);
                 sp44->unk2F8 = 0;
-                func_80006214((void *)sp50);
+                gobjCollectDobjs((void *)sp50);
                 sp44->unk321 = func_80364340(sp50, D_8008DA88, sp34);
-                func_80006214((void *)arg0);
+                gobjCollectDobjs((void *)arg0);
                 D_80387AE0 = 0;
-                func_800058DC(sp50, func_8036BF18);
+                gobjSetMidProc(sp50, func_8036BF18);
             }
         }
     }
@@ -168,6 +168,6 @@ void func_8036BBBC(s32 arg0, s32 arg1) {
         if (sp4C->unk1C == (void *)0x01900110) {
             var_s0->f60 = var_s0->f60 ^ 1;
         }
-        func_800058DC(arg0, func_8036265C);
+        gobjSetMidProc(arg0, func_8036265C);
     }
 }

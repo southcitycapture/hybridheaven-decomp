@@ -38,7 +38,7 @@ struct func_8037AD08_Struct2 {
 };
 void func_80146088(void *a0, void *a1, s32 a2);
 extern struct func_8037B5A0_Struct0 *D_80172574;
-extern struct func_8037B5A0_Struct2 D_80181A84;
+extern struct func_8037B5A0_Struct2 gSpriteDobjDesc;
 
 void func_8037AD08(arg0, arg1, arg2, arg3, arg4)
     void *arg0; s16 arg1; s16 arg2; s32 arg3; s8 *arg4;
@@ -60,6 +60,6 @@ void func_8037AD08(arg0, arg1, arg2, arg3, arg4)
     arg3 &= 0xFF;
     s.unk1C = ((struct func_8037AD08_Struct0 *)D_80172574)->unk4[(u16)(arg3 + 0x12)];
     s.unk2E = s.unk2C = 0;
-    ((struct func_8037AD08_Struct2 *)&D_80181A84)->unkC = &s.unk0;
-    func_80146088(arg0, &D_80181A84, (s32)arg4);
+    ((struct func_8037AD08_Struct2 *)&gSpriteDobjDesc)->unkC = &s.unk0;
+    func_80146088(arg0, &gSpriteDobjDesc, (s32)arg4);
 }

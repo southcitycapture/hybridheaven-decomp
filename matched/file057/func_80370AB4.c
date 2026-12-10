@@ -23,7 +23,7 @@ typedef struct func_80370AB4_Obj {
     f32 unk88;
 } func_80370AB4_Obj;
 extern s32 D_801CE330(void *a0, s32 a1, f32 a2, f32 a3, f32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, f32 a15, s32 a16);
-extern void func_800058DC(void *a0, void *a1);
+extern void gobjSetMidProc(void *a0, void *a1);
 extern void func_80370E90(void *arg0, int arg1);
 
 void func_80370AB4(func_80370AB4_Obj *arg0, s32 arg1) {
@@ -74,6 +74,6 @@ void func_80370AB4(func_80370AB4_Obj *arg0, s32 arg1) {
         if (v >= 3) {
             D_801CE330(arg0, 0x10, x, y, z, 0xFF, 0x50, 0x50, 0x80, 0xFF, 0x50, 0x50, 0, 1, 0x1E, (0.1f), 1);
         }
-        func_800058DC(arg0, func_80370E90);
+        gobjSetMidProc(arg0, func_80370E90);
     }
 }

@@ -34,8 +34,8 @@ typedef struct func_801E2CA8_Struct1 {
 typedef struct func_801E2CA8_Vec {
     u64 v[2];
 } func_801E2CA8_Vec;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 D_8038D8CC;
 extern u8 D_801D9768[];
@@ -70,26 +70,26 @@ s32 func_801E2CA8(s32 arg0, s32 arg1) {
     sp48 = D_801E7250;
     sp38 = D_801E7260;
     sp28 = D_801E7270;
-    func_80005E44(D_8038D8CC, &sp88);
+    dobjCreate(D_8038D8CC, &sp88);
     goto l1;
 l1:
-    func_80005E44(D_8038D8CC, &sp88);
+    dobjCreate(D_8038D8CC, &sp88);
     goto l2;
 l2:
-    func_80005E44(D_8038D8CC, &sp88);
+    dobjCreate(D_8038D8CC, &sp88);
     goto l3;
 l3:
-    func_80005E44(D_8038D8CC, &sp88);
+    dobjCreate(D_8038D8CC, &sp88);
     goto l4;
 l4:
-    func_80005E44(D_8038D8CC, &sp88);
+    dobjCreate(D_8038D8CC, &sp88);
     goto l5;
 l5:
-    func_80005E44(D_8038D8CC, &sp88);
-    func_80005E44(D_8038D8CC, &sp58);
-    func_80005E44(D_8038D8CC, &sp48);
-    func_80005E44(D_8038D8CC, &sp48);
-    func_80006214(D_8038D8CC);
+    dobjCreate(D_8038D8CC, &sp88);
+    dobjCreate(D_8038D8CC, &sp58);
+    dobjCreate(D_8038D8CC, &sp48);
+    dobjCreate(D_8038D8CC, &sp48);
+    gobjCollectDobjs(D_8038D8CC);
     func_8012C89C(D_8038D8CC, 0, 0x470, 6);
     func_8012C89C(D_8038D8CC, 1, 0x470, 7);
     func_8012C89C(D_8038D8CC, 2, 0x470, 6);

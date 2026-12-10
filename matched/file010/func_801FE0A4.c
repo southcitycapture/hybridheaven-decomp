@@ -38,11 +38,11 @@ void func_801FE0A4(struct func_801FE0A4_Obj *arg0, struct func_801FE0A4_Mid **ar
         arg0->unkAA = func_80126A0C(arg0, 0x128, 0);
     }
     if (arg0->unkB0 == 0x32) {
-        func_80020718(0x82);
+        sndPlay(0x82);
     }
     if (arg1[arg0->unkAB + 1]->unk30->unkB == 0xFF) {
         arg0->unkB0 = 0;
-        func_800058DC(arg0, func_801FE250);
+        gobjSetMidProc(arg0, func_801FE250);
         return;
     }
     arg1[arg0->unkAB + 1]->unk30->unkB = (u32)(func_8001EAD0((s16)((arg0->unkB0++ << 6) / 4)) * 255.0f);

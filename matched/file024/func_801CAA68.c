@@ -4,7 +4,7 @@ extern s8 D_801CFDE0;
 extern s8 D_801CFDE1;
 extern s8 D_801CFDE2;
 extern s16 D_801CFDE4;
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern void func_8001A804(u8, u8 *, ...);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 void func_801CACF0(s32 arg0, s32 arg1);
@@ -43,7 +43,7 @@ void func_801CAA68(s32 arg0, s32 arg1) {
             }
         }
         if (*(u16 *)(D_800892B0 + 0x1C8) & 0xB000) {
-            func_800058DC(arg0, func_801CACF0);
+            gobjSetMidProc(arg0, func_801CACF0);
             return;
         }
     } else {

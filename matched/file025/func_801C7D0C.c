@@ -1,6 +1,6 @@
 #include "context.h"
 extern s32 D_8038D8CC;
-extern void *func_80005670(s32, void *);
+extern void *gobjCreateChild(s32, void *);
 extern void func_8038C4D8(s32, s32, s32 *);
 
 extern u8 D_801DA660[];
@@ -24,7 +24,7 @@ s32 func_801C7D0C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
 
     extern void func_8038C4D8();
 
-    temp_v0 = func_80005670(D_8038D8CC, D_801DA660);
+    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA660);
     if (temp_v0 == NULL) {
         return 0;
     }

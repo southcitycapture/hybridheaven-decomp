@@ -45,7 +45,7 @@ void cpuHornManAttackThink(cpuHornManAttackThink_Struct *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = (void *)cpuHornManAttackThink;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a1, a2, &D_801BBBF0) != 0) {

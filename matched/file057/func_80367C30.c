@@ -8,7 +8,7 @@ typedef struct func_80367C30_Struct {
 extern u8 D_801BBBF0[];
 extern u8 D_8008DA88[];
 
-s32 func_80006214();
+s32 gobjCollectDobjs();
 s32 func_80010550(void *, s32);
 extern void func_802237B0();
 void func_8035DD80(void *, s32);
@@ -28,9 +28,9 @@ void func_80367C30(func_80367C30_Struct *arg0, void *arg1) {
     sp24 = var_a2->unk5C;
     func_802237B0(arg0, 1, var_a2);
     func_802237B0(var_a2, 1);
-    func_80006214(var_a2);
+    gobjCollectDobjs(var_a2);
     func_80010550(D_8008DA88, sp24);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     if (func_80010550(arg1, sp28) != 0) {
         func_8035DD80(arg0, 0);
         func_80368020(arg0, arg1);

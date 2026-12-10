@@ -6,5 +6,5 @@ void obj038Main(s32 arg0, s32 arg1);
 void func_801CDE34(s32 arg0, s32 arg1) {
     s32 temp = D_801DAC48;
 
-    func_800058DC(temp, (void *) obj038Main);
+    gobjSetMidProc(temp, (void *) obj038Main);
 }

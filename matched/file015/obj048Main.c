@@ -1,14 +1,14 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_8000C3B0(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_80133A24(s32);
-extern u8 func_80242A54[];
-extern void func_8024315C(void *, s32);
-extern void func_8024443C(void *, s32);
+extern u8 obj058Actor30Message3[];
+extern void obj058Actor30Message7(void *, s32);
+extern void obj063Actor30Message3(void *, s32);
 
 typedef struct obj048Main_StructSub {
     u8 pad0[4];
@@ -30,15 +30,15 @@ typedef struct obj048Main_StructNode {
 
 typedef struct obj048Main_Vec { s32 w[4]; } obj048Main_Vec;
 extern obj048Main_Vec B_80164F40;
-extern void func_80240C00();
+extern void obj048WaitPlayer();
 
 void obj048Main(void *arg0, obj048Main_StructNode **arg1) {
     obj048Main_Vec sp28 = B_80164F40;
 
     sp28.w[1] = 0x80000C00;
-    func_80005E44(arg0, &sp28);
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0x286, 0);
     arg1[0]->unk30->unk24 = 0x13;
     arg1[0]->unk30->unk30 = func_8000C3B0(arg1[0]);
@@ -71,5 +71,5 @@ void obj048Main(void *arg0, obj048Main_StructNode **arg1) {
         arg1[0]->unk30->unk12 = -0x800;
         arg1[1]->unk30->unk12 = 0x800;
     }
-    func_800058DC(arg0, func_80240C00);
+    gobjSetMidProc(arg0, obj048WaitPlayer);
 }

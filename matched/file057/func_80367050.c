@@ -22,10 +22,10 @@ typedef struct func_80367050_StructS {
     u8 unk392;
 } func_80367050_StructS;
 extern u16 func_80011590(s32);
-extern void func_8013B808(void *, s32, s32);
+extern void modelPlayVoiceResetExtra(void *, s32, s32);
 extern void func_80226710(void *, s32, f32);
 extern void func_80371DF4(void *, s32);
-extern u8 func_80222E84[];
+extern u8 battleFighterDownWaitEnd[];
 
 void func_80367050(func_80367050_StructA *arg0, s32 arg1) {
     func_80367050_StructS *s;
@@ -42,11 +42,11 @@ void func_80367050(func_80367050_StructA *arg0, s32 arg1) {
     p = &b->unk1C;
     if (b->unk80 == 0) {
         if (p->unk0 == 0x0191009F && p->unk4 == func_80011590(1)) {
-            func_8013B808(arg0, arg1, 2);
+            modelPlayVoiceResetExtra(arg0, arg1, 2);
         } else if (p->unk0 == 0x019100A5) {
             if (p->unk4 == func_80011590(1)) {
                 func_80226710(arg0, 0x262, 1.0f);
-                func_8013B808(arg0, arg1, 5);
+                modelPlayVoiceResetExtra(arg0, arg1, 5);
                 s->unk2F8 = 3;
                 func_80371DF4(arg0, arg1);
             }
@@ -56,6 +56,6 @@ void func_80367050(func_80367050_StructA *arg0, s32 arg1) {
         func_80225540((s32)arg0);
         s->unk30 &= 0xFFFE;
         s->unk30 = (s->unk30 & 0x9F) | 0x20;
-        func_800058DC((s32)arg0, func_80222E84);
+        gobjSetMidProc((s32)arg0, battleFighterDownWaitEnd);
     }
 }

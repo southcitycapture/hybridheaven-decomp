@@ -3,9 +3,9 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_8022310C(void *arg0, s32 arg1);
-extern s32 func_802233B0();
-extern s32 func_8022397C();
+extern void battleFighterStartBattleEnd(void *arg0, s32 arg1);
+extern s32 battleFighterStartKnockOut();
+extern s32 battleFighterOpenDefenceCommand();
 
 typedef struct func_8035DF80_StructP {
     u8 pad0[0x2];
@@ -62,7 +62,7 @@ typedef struct func_8035DF80_StructG {
 
 #define GG ((func_8035DF80_StructG *)D_801BBBF0)
 extern void func_8022518C();
-extern void func_802237EC();
+extern void battleFighterOpenAttackCommand();
 extern void func_8035E290();
 extern void func_8035E438();
 extern void func_8035EF60();
@@ -86,12 +86,12 @@ other_player:
 player_selected:
     q = arg0 != focus ? (func_8035DF80_StructP *)D_801BC03C : (func_8035DF80_StructP *)D_801BC3D8;
     if (p->unk2 <= 0 || p->b29 != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     c = GG->unk1031;
     if (c >= 10 && c != 15) {
-        func_8022310C(arg0, arg1);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (c == 5 && !p->b31) {
@@ -103,7 +103,7 @@ player_selected:
         }
         if (p->b16 == 5) {
             p->unk328 = 0;
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         action = p->b25;
@@ -118,7 +118,7 @@ player_selected:
         if ((buttons & 0x8000) && p->f7 && q->f56 == 0 && (p->f4 != 1 || p->f2 != 2) &&
             p->unk6 >= 0x1F && q->unk2 != 0) {
             p->unk328 = 0;
-            func_802237EC(arg0);
+            battleFighterOpenAttackCommand(arg0);
             return;
         }
         if ((buttons & 0x10) && q->f56 == 0 && (p->f4 != 1 || p->f2 != 1)) {

@@ -80,21 +80,21 @@ extern u8 D_80163880;
 extern f32 D_80163884;
 extern u8 D_801638EC[];
 extern u8 D_801638FC[];
-extern void func_800058DC();
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc();
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001F74C();
-extern void func_8011A724();
-extern void func_8011A7FC();
-extern void func_8011AA0C();
+extern void camSetSlotInstant();
+extern void camChangeFinishInstant();
+extern void camMoveSmoothOrFinish();
 extern void func_8012C89C();
-void func_8010FA10(void *arg0, s32 arg1);
+void camDanjonSmoothSwitch(void *arg0, s32 arg1);
 extern void cam_danjon_main();
 
 #define G ((cam_danjon_init1_StructG *)D_801BBBF0)
 
 void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg1 *arg1) {
-    extern void func_80119F9C();
+    extern void camGetViewAngles();
     D_8016387C = 1;
     D_80163880 = 0;
     if (G->f2AC == 1) {
@@ -106,23 +106,23 @@ void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg
         D_80163870 = D_80163874 = D_80163878 = 0;
     }
     D_80163884 = 0.0f;
-    func_80005E44(arg0, D_801638EC);
-    func_80005E44(arg0, D_801638FC);
-    func_80005E44(arg0, D_801638FC);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_801638EC);
+    dobjCreate(arg0, D_801638FC);
+    dobjCreate(arg0, D_801638FC);
+    gobjCollectDobjs(arg0);
     arg1->f4->f22 = 0;
     arg1->f8->f22 = 0;
     G->f54 = arg0;
     G->fE4 = G->f54;
     G->fE8 = G->fE4->f24;
-    func_8011A724(0);
+    camSetSlotInstant(0);
     arg0->f9C = G->fE8->f2C->f3C;
     arg0->fA0 = G->fE8->f2C->f40;
     arg0->fA4 = G->fE8->f2C->f44;
     arg0->f90 = G->fE8->f2C->f30;
     arg0->f94 = G->fE8->f2C->f34;
     arg0->f98 = G->fE8->f2C->f38;
-    func_80119F9C(D_801BBAE8, D_801BBAEA);
+    camGetViewAngles(D_801BBAE8, D_801BBAEA);
     func_8012C89C(arg0, 1, 0xCA, 1);
     arg1->f4->f30->f20 = (0.005f);
     arg1->f4->f30->f18 = arg1->f4->f30->f1C = arg1->f4->f30->f20;
@@ -138,12 +138,12 @@ void cam_danjon_init1(cam_danjon_init1_StructA *arg0, cam_danjon_init1_StructArg
     G->fE8->f2C->f24 = G->f29C;
     G->fE8->f2C->f28 = G->f2A0;
     if (G->f2B5 == 1) {
-        func_8011A7FC();
-        func_800058DC(arg0, cam_danjon_main);
+        camChangeFinishInstant();
+        gobjSetMidProc(arg0, cam_danjon_main);
     } else if (G->f2B5 == 2) {
-        func_8011AA0C(arg0, func_8010FA10, cam_danjon_main);
+        camMoveSmoothOrFinish(arg0, camDanjonSmoothSwitch, cam_danjon_main);
     } else {
-        func_800058DC(arg0, cam_danjon_main);
+        gobjSetMidProc(arg0, cam_danjon_main);
     }
     func_8001F74C(arg0);
 }

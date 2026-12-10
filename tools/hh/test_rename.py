@@ -48,6 +48,23 @@ class Token(unittest.TestCase):
         self.assertIn("old func_800020B0 also", errs)
 
 
+class Reviews(unittest.TestCase):
+    def test_review_lines_follow_a_renamed_function(self):
+        rows = [dict(seg="file015", old="func_80242DCC", new="obj058Actor30Message5", kind="func", status="applied"),
+                dict(seg="file016", old="func_80242DCC", new="otherName", kind="func", status="deferred:x"),
+                dict(seg="file015", old="D_80242DCC", new="gData", kind="data", status="applied")]
+        text = ("seg\tfunc\trule\tdetail\tn\tverdict\treason\n"
+                "file015\tfunc_80242DCC\tdo-while-0\td\t3\tsuspect\tfunc_80242DCC is named in the reason\n"
+                "file016\tfunc_80242DCC\tdo-while-0\td\t1\tsuspect\tanother segment's function\n"
+                "file015\tD_80242DCC\tx\td\t1\tplausible\tnot a function row\n")
+        out = rename.review_sub(text, rows).split("\n")
+        self.assertEqual(out[1].split("\t")[:2], ["file015", "obj058Actor30Message5"])
+        self.assertIn("func_80242DCC is named in the reason", out[1])       # only the key column changes
+        self.assertEqual(out[2].split("\t")[1], "func_80242DCC")           # deferred row, other segment
+        self.assertEqual(out[3].split("\t")[1], "D_80242DCC")
+        self.assertEqual(rename.review_sub(rename.review_sub(text, rows), rows), rename.review_sub(text, rows))
+
+
 class Scoped(unittest.TestCase):
     def test_shared_slot_rows_stay_in_their_segment(self):
         # file059 and file060 share the CPU slot: func_8038CFC0 is a different function in each

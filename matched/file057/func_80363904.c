@@ -25,12 +25,12 @@ void func_80363904(func_80363904_Struct *arg0) {
         var_v1 = D_801BC3D8;
     }
     if ((temp_a2[0x84] == 2) && (var_a1[0x375] == 0) && ((var_v1[0x2D8] == 0xF) || (var_v1[0x2D8] == 0) || (var_v1[0x2D8] == 1))) {
-        func_800058DC(arg0, func_803639F0);
+        gobjSetMidProc(arg0, func_803639F0);
         return;
     }
     if ((var_a1[0x2D9] != 6) && (var_a1[0x2D9] != 7) && (var_a1[0x2D9] != 0x20) && (var_a1[0x2D9] != 0x21)) {
-        func_800058DC(arg0, func_80363D5C);
+        gobjSetMidProc(arg0, func_80363D5C);
         return;
     }
-    func_800058DC(arg0, func_803639F0);
+    gobjSetMidProc(arg0, func_803639F0);
 }

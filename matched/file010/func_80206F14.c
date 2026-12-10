@@ -52,7 +52,7 @@ struct func_80206F14_Outer {
     u8 pad0[0x30];
     struct func_80206F14_Struct *unk30;
 };
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern u8 D_80217A00[];
 extern s16 D_80217CAC;
 extern f32 D_8021A800;
@@ -63,8 +63,8 @@ void func_80206F14(struct func_80206F14_Arg0 *arg0, struct func_80206F14_Outer *
 
     sp28 = *(struct func_80206F14_Local *)&D_80164F40;
     ((s32 *)&sp28)[1] = 0x80000900;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xD4, 0);
     (*arg1)->unk30->unk30 = (s32)D_80217A00;
     (*arg1)->unk30->unk24 |= 0x300;
@@ -92,6 +92,6 @@ void func_80206F14(struct func_80206F14_Arg0 *arg0, struct func_80206F14_Outer *
     arg0->unk7C = arg0->unk98;
     arg0->unk80 = arg0->unk9C;
     arg0->unk86 = arg0->unkA2;
-    arg0->unk92 =func_8012C6B4(0x3C) + 0x1E;
+    arg0->unk92 =randInt(0x3C) + 0x1E;
     D_80217CAC = 0;
 }

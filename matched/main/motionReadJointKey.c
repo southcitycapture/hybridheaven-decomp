@@ -10,7 +10,7 @@ typedef struct motionReadJointKey_StructC {
 extern struct motionReadJointKey_StructC gMotionHeader;
 void dmaReadRomBusy(u32 a0, void *a1, s32 a2);
 s64 motionRomBase(s32 arg0);
-void func_8000E5D4(s32 arg0);
+void motionLoadHeader(s32 arg0);
 typedef struct func_8000E748_Struct {
     s32 unk0;
     u16 unk4;
@@ -46,7 +46,7 @@ void motionReadJointKey(func_8000E748_Struct arg0, u16 arg3, motionReadJointKey_
     u32 frame;
 
     base = motionRomBase(arg0.unk0);
-    func_8000E5D4(arg0.unk0);
+    motionLoadHeader(arg0.unk0);
     sp37 = D_800631ED;
     byte_count = 6 * sp37;
     func_8000E748(&arg0, &frames.current, &frames.next, &sp34, &sp32);

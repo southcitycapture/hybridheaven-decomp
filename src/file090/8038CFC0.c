@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuGoldfishManMoveInit();
 extern void cpuGoldfishManAttackThinkInit();
-u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuGoldfishManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuGoldfishManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuGoldfishManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuGoldfishManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500(u8 *);
 extern void cpuGoldfishManMove();
 
 void cpuGoldfishManMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &cpuGoldfishManMove);
+    gobjSetMidProc(arg0, &cpuGoldfishManMove);
 }
 
 extern u8 D_801BC03C[];
@@ -100,7 +100,7 @@ extern u8 D_801BBCAC[];
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern s32 func_80228E5C();
 extern s32 func_802291FC(void *, void *, void *, s32);
@@ -186,7 +186,7 @@ void cpuGoldfishManMove(cpuGoldfishManMove_StructA *arg0, s32 arg1) {
                     a->u30.b.bf22 = 0;
                 }
                 if ((arg0->unk9C & 0xFF) > 160) {
-                    t = (s16)(func_80228C20(arg0) + sp2C) & 0x1FFF;
+                    t = (s16)(battleAngleToOpponent(arg0) + sp2C) & 0x1FFF;
                     if (D_801BBBF0.unkB90 > 50.0f) {
                         arg0->unk9A = 30;
                     }
@@ -231,8 +231,8 @@ struct cpuGoldfishManChooseAttack_Struct2 {
 };
 
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 s32 cpuGoldfishManChooseAttack(struct cpuGoldfishManChooseAttack_Struct0 *arg0, struct cpuGoldfishManChooseAttack_Struct1 *arg1, struct cpuGoldfishManChooseAttack_Struct2 *arg2) {
     if ((f64) *(f32 *) &D_801BC3D8[0x3A8] > 15.0) {
@@ -244,13 +244,13 @@ s32 cpuGoldfishManChooseAttack(struct cpuGoldfishManChooseAttack_Struct0 *arg0, 
     } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2U;
         arg0->unk9A = (s16) (arg0->unk9A | 2);
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
-    } else if (func_8022B640(0xA) < 7) {
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
+    } else if (battleRand(0xA) < 7) {
         arg1->unk2D8 = 0U;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else {
         arg1->unk2D8 = 1U;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     }
     arg0->unkA1 = (u8) arg1->unk2D8;
     arg0->unkA2 = (u8) arg1->unk2D9;
@@ -289,7 +289,7 @@ void cpuGoldfishManAttackThinkInit(struct cpuGoldfishManAttackThinkInit_Struct *
     arg0->unk93 = 0;
     arg0->unk98 = 5;
     cpuGoldfishManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuGoldfishManAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuGoldfishManAttackThink);
 }
 #undef cpuGoldfishManAttackThink
 
@@ -386,7 +386,7 @@ void cpuGoldfishManAttackThink(cpuGoldfishManAttackThink_StructA *arg0, s32 arg1
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuGoldfishManAttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, p, q) != 0) {

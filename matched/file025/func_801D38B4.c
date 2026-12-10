@@ -18,7 +18,7 @@ extern s32 D_801DB388;
 extern s32 D_801DB390;
 extern s32 D_801E14A0;
 extern f32 D_801E14C8[3];
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 typedef struct func_801D3788_StructList {
     u8 pad[4];
     s32 entries;
@@ -84,7 +84,7 @@ s32 func_801D38B4(void) {
         frameCounter = 0;
         break;
     case 1:
-        func_80006214(D_801E14A0);
+        gobjCollectDobjs(D_801E14A0);
         list = ROOT()->list;
         entries = (s32 *)list->entries;
         for (i = 1; list->count > i; i++) {
@@ -112,7 +112,7 @@ s32 func_801D38B4(void) {
     case 2:
 #define p (D_801DB394 + i)
         D_801DB388 = 1;
-        func_80006214(D_801E14A0);
+        gobjCollectDobjs(D_801E14A0);
         for (i = 0; i != 24; i++) {
             if (OBJS[*p] != NULL) {
                 if (OBJS[*p]->matrix != NULL) {
@@ -138,7 +138,7 @@ s32 func_801D38B4(void) {
     case 3:
 #undef p
         t = (f32)frameCounter / 255.0f;
-        func_80006214(D_801E14A0);
+        gobjCollectDobjs(D_801E14A0);
         for (q = D_801DB394, k = 0; k != 24; q++, k++) {
             if (OBJS[*q] != NULL && OBJS[*q]->matrix != NULL) {
                 pos = (f32 *)((u8 *)D_801E14D8 + (u32)k * 12);
@@ -154,7 +154,7 @@ s32 func_801D38B4(void) {
         }
         break;
     case 4:
-        func_80006214(D_801E14A0);
+        gobjCollectDobjs(D_801E14A0);
         for (m = 0; m != 24; m += 2) {
             if ((obj = OBJS[D_801DB394[m]]) != NULL && obj->matrix != NULL) {
                 t = (f32)frameCounter / 30.0f;

@@ -8,7 +8,7 @@ struct cpuFile079AttackThink_G {
 extern struct cpuFile079AttackThink_G D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 struct cpuFile079ChooseAttack_StructA { u8 pad[0x30]; u32 pre:11; u32 f:2; u32 post:19; };
 struct cpuFile079ChooseAttack_StructC {
     u8 pad0[0x92]; u8 unk92; u8 unk93; u8 pad1[6]; s16 unk9A; u8 pad2[5]; u8 unkA1; u8 unkA2;
@@ -66,7 +66,7 @@ s32 arg1;
         }
         if (D_801BBBF0.unk1031 == 7) {
             arg0->unkB0 = (void *)cpuFile079AttackThink;
-            func_800058DC((s32)arg0, func_8022B3E0);
+            gobjSetMidProc((s32)arg0, func_8022B3E0);
             return;
         }
         if (((a1->unk30 << 27) >> 30) == 3) {

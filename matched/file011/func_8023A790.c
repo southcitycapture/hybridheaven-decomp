@@ -15,9 +15,9 @@ struct func_8023A2BC_Struct {
 extern struct func_8023A2BC_Struct D_80240880;
 #define B ((u8 *)&D_80240880)
 extern s32 D_8008DA88[];
-extern u8 func_80006214(s32);
+extern u8 gobjCollectDobjs(s32);
 extern void (*D_80216D10[])(void *, s32);
-extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
+extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 
 extern s32 D_8023E548;
 typedef struct func_8023A790_StructEntry {
@@ -36,16 +36,16 @@ void func_8023A790(s32 arg0) {
 
     off = B[0x20] * 4;
     colors = D_8023E548;
-    saved = func_80006214(arg0);
+    saved = gobjCollectDobjs(arg0);
     for (n = 0; n < 4; n++) {
     u8 r;
     u8 idx;
     q = ((func_8023A790_StructEntry *)(B + off + (s32)n))->value / 10;
     r = ((func_8023A790_StructEntry *)(B + off + (s32)n))->value % 10;
     q = (s32)q % 4;
-    idx = func_80006214(arg0);
-    func_80146208((void *)arg0, &output, 6, 0xE1, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[q]);
-    func_80146208((void *)arg0, &output, 6, 0xF2, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[r]);
+    idx = gobjCollectDobjs(arg0);
+    dobjCreateSprite((void *)arg0, &output, 6, 0xE1, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[q]);
+    dobjCreateSprite((void *)arg0, &output, 6, 0xF2, (s16)((s32)n * 0x14 + 0x51), 0x10, 0x10, 0, 0, 0xFF, 0x20B, ((u8 *)&colors)[r]);
     if (((func_8023A790_StructEntry *)(B + off + (s32)n))->active == 0) {
         ((u8 *)D_8008DA88[idx + 1])[0x22] = 0;
         ((u8 *)D_8008DA88[idx])[0x22] = ((u8 *)D_8008DA88[idx + 1])[0x22];

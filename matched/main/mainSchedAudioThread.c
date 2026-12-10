@@ -11,7 +11,8 @@ extern s32 func_80030FF0(void *a0);
 extern void func_800349E0();
 
 typedef struct mainSchedAudioThread_Struct {
-    u8 pad[0x50];
+    u8 pad[0x10];
+    u8 unk10[0x40];
     void *unk50;
     s32 unk54;
 } mainSchedAudioThread_Struct;
@@ -43,8 +44,8 @@ void mainSchedAudioThread(u8 *arg0) {
             }
         }
         *(void **)(arg0 + 0x890) = sp60;
-        func_80026B0C((u8 *)sp60 + 0x10);
-        func_80026C9C((u8 *)sp60 + 0x10);
+        func_80026B0C(sp60->unk10);
+        func_80026C9C(sp60->unk10);
         osRecvMesg(arg0 + 0xE8, &sp64, 1);
         *(s32 *)(arg0 + 0x890) = 0;
         if (*(s32 *)(arg0 + 0x894) != 0) {

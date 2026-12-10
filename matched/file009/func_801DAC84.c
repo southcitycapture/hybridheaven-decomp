@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 void func_801DAE70(s32 a0, s32 a1);
 
 
@@ -62,5 +62,5 @@ void func_801DAC84(func_801DAC84_StructA *arg0, func_801DAC84_StructB **arg1)
         }
         (*p)->data->flags |= 2;
     }
-    func_800058DC((s32)arg0, func_801DAE70);
+    gobjSetMidProc((s32)arg0, func_801DAE70);
 }

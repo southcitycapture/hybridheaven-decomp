@@ -28,7 +28,7 @@ void func_8024278C(struct func_8024278C_S0 *arg0, struct func_8024278C_SA *arg1)
     arg1->p0->p30->f8 = -450.0f;
     ((struct func_8024278C_SE *) D_801BBCD0)->p2C->f8 = -450.0f;
     func_802441AC();
-    func_80020718(0x6C5);
-    func_800058DC(arg0, func_802428B8);
+    sndPlay(0x6C5);
+    gobjSetMidProc(arg0, func_802428B8);
   }
 }

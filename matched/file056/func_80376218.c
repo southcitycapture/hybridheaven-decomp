@@ -43,7 +43,7 @@ struct func_80376218_Ptrs {
     s32 *unk4;
 };
 
-extern s32 func_8000522C(u16, s32);
+extern s32 resSegToAddr(u16, s32);
 extern void func_8012636C(void *, s32);
 extern struct func_80376218_Ptrs *D_8017201C;
 
@@ -56,7 +56,7 @@ void func_80376218(struct func_80376218_Struct *arg0, s32 arg1) {
     func_8012636C(arg0, 0);
     sp24->unk78 = 1;
     arg0->unk2C = arg0->unk2C | 0xC00;
-    arg0->unk74 = func_8000522C(*D_8017201C->unk0, *D_8017201C->unk4);
+    arg0->unk74 = resSegToAddr(*D_8017201C->unk0, *D_8017201C->unk4);
     temp_v1 = arg0->unk24;
     arg0->unk78 = temp_v1->unk2C->unk4;
     arg0->unk7C = temp_v1->unk2C->unk8;
@@ -64,5 +64,5 @@ void func_80376218(struct func_80376218_Struct *arg0, s32 arg1) {
     arg0->unk84 = 0;
     arg0->unk86 = temp_v1->unk2C->unk12;
     arg0->unk88 = 0;
-    func_800058DC(arg0, &func_803762E0);
+    gobjSetMidProc(arg0, &func_803762E0);
 }

@@ -1,10 +1,10 @@
 #include "common.h"
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500(u8 *);
 extern void cpuCloneMaleMove();
 
 void cpuCloneMaleMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &cpuCloneMaleMove);
+    gobjSetMidProc(arg0, &cpuCloneMaleMove);
 }

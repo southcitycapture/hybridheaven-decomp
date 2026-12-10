@@ -34,13 +34,13 @@ void func_80019CB4(s32 arg0, s32 arg1) {
         temp_t1 = temp_v0->unk1C;
         if ((temp_t1 >= temp_v1) || (temp_v1_2 = temp_v0->unk1E, temp_v1_2 >= temp_a0)) {
             func_8001A804(index & 0xFF, "wa fa", temp_a2, temp_a3);
-            func_800058DC(arg0, func_80017BB8);
+            gobjSetMidProc(arg0, func_80017BB8);
             return;
         }
         func_8001A804(index & 0xFF, "wa fa", temp_t1 >> 4, temp_v1_2 >> 4);
         return;
     case 1:
-        func_800058DC(arg0, func_80017BB8);
+        gobjSetMidProc(arg0, func_80017BB8);
         return;
     }
 }

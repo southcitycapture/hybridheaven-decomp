@@ -9,7 +9,7 @@ typedef struct func_80251504_StructGlobal {
     s16 unk4;
 } func_80251504_StructGlobal;
 
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern void func_80020744(s32);
 extern s32 func_801268CC(u16);
 extern s32 func_801270C0(s32);
@@ -33,6 +33,6 @@ void func_80251504(func_80251504_StructObj *arg0, s32 arg1) {
         D_801BBF90.unk4 = 0x7F;
         func_801268CC(0);
         func_80020744(7);
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

@@ -5,7 +5,7 @@ extern u8 D_801BC3D8[];
 
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s16 func_80228C20();
+extern s16 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -160,7 +160,7 @@ void cpuManInBlackMove(cpuManInBlackMove_StructA *arg0, s32 arg1) {
                             arg0->unk92 = 2;
                             return;
                         }
-                        sp26 = func_80228C20(arg0, a1);
+                        sp26 = battleAngleToOpponent(arg0, a1);
                         sp36 = (s16)(s32)((func_8001EAD0(arg0->unk9C << 7) * 1024.0f) + (f32)(sp26 + 0x1000) + (f32)sp34) & 0x1FFF;
                         sp30->unk6 = (s16)(s32)(-func_8001EB64(sp36) * 40.0f);
                         sp30->unk8 = (s16)(s32)(func_8001EAD0(sp36) * 40.0f);
@@ -214,7 +214,7 @@ void cpuManInBlackMove(cpuManInBlackMove_StructA *arg0, s32 arg1) {
                     arg0->unk91 = 0;
                     return;
                 }
-                sp36 = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+                sp36 = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
                 if (GG.unkB90 > 60.0f) {
                     arg0->unk9A = 0x1E;
                 }

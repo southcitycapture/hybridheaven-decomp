@@ -22,6 +22,6 @@ void func_80246C20(struct func_80246C20_Struct *arg0, s32 arg1) {
     func_80011140(arg1, t, D_80252970, 0xF);
     if (arg0->unk90++ >= 0x1E) {
         func_8013A1B4(arg1, D_8025297C, 0xFFFFFF);
-        func_800058DC(arg0, func_80246CDC);
+        gobjSetMidProc(arg0, func_80246CDC);
     }
 }

@@ -19,8 +19,8 @@ struct cpuAceKillerChooseAttack_Struct {
 };
 
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, u8);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, u8);
+extern s32 battleRand(s32);
 
 void cpuAceKillerChooseAttack(struct cpuAceKillerChooseAttack_Struct *arg0, struct cpuAceKillerChooseAttack_Struct *arg1, struct cpuAceKillerChooseAttack_Struct *arg2) {
     if (((arg2->unk30 << 0xB) >> 0x1E) != 0) {
@@ -29,14 +29,14 @@ void cpuAceKillerChooseAttack(struct cpuAceKillerChooseAttack_Struct *arg0, stru
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = arg0->unk9A | 2;
-        func_80229CE0(arg0, arg1, (u8) func_8022B640(2));
+        battleCpuPickTechnique(arg0, arg1, (u8) battleRand(2));
     } else {
-        if (func_8022B640(2) == 0) {
+        if (battleRand(2) == 0) {
             arg1->unk2D8 = 0;
         } else {
             arg1->unk2D8 = 1;
         }
-        func_80229CE0(arg0, arg1, (u8) func_8022B640(2));
+        battleCpuPickTechnique(arg0, arg1, (u8) battleRand(2));
         arg0->unk93 = arg0->unk92;
         arg0->unk92 = 0;
     }

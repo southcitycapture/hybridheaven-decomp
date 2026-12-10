@@ -10,7 +10,7 @@ void func_8037B680(struct func_8037EB58_Struct *arg0, s32 arg1) {
 
     sp1D = 0;
     if (D_801BBC1C != 0xA && D_801BBC1C != 0xB && arg0->unkA8 != 0) {
-        func_80005700();
+        gobjDestroy();
         return;
     }
     if (arg0->unkA8 == 0) {
@@ -21,7 +21,7 @@ void func_8037B680(struct func_8037EB58_Struct *arg0, s32 arg1) {
         b = 0xC9;
     }
     func_8037B5A0(arg0, a, b, (s32)&sp1D);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     arg0->unkB0 = 0;
-    func_800058DC(arg0, func_8037B72C);
+    gobjSetMidProc(arg0, func_8037B72C);
 }

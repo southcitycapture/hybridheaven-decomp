@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 extern s32 func_801FA624(u16);
 
 extern s32 D_802170B8;
@@ -22,7 +22,7 @@ void func_801FABC8(s32 arg0, struct func_801FABC8_Obj **arg1) {
     temp_fv0 = (f32) ((f64) temp_fv0 * (0.7));
     if ((f64) temp_fv0 < (0.001)) {
         D_802170B8 = 0;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         func_801FA624(0x12C);
         return;
     }

@@ -65,7 +65,7 @@ typedef struct {
 #define G ((cpuFile062Move_StructG *)D_801BBBF0)
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s16 func_80228C20(void *, void *);
+extern s16 battleAngleToOpponent(void *, void *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -185,7 +185,7 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
             arg0->unk98--;
         }
         if ((arg0->unk9C & 0x1F) < 10) {
-            ang = func_80228C20(arg0, a1) + sp32;
+            ang = battleAngleToOpponent(arg0, a1) + sp32;
             sp2C->unk6 = -func_8001EB64(ang) * 80.0f;
             sp2C->unk8 = func_8001EAD0(ang) * 80.0f;
         }

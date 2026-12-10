@@ -46,7 +46,7 @@ c0:
 c1:
     (*arg1)->unk30->unk4B = (*arg1)->unk30->unk4B - 0xA;
     if ((*arg1)->unk30->unk4B < 0xA) {
-        func_80005700();
+        gobjDestroy();
     }
 end:
     return;

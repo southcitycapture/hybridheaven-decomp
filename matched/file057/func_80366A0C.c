@@ -19,8 +19,8 @@ typedef struct func_80366A0C_G {
     u8 unk1031;
 } func_80366A0C_G;
 
-extern s32 func_802233B0();
-extern void func_80222450();
+extern s32 battleFighterStartKnockOut();
+extern void battleFighterReturnToReady();
 
 void func_80366A0C(func_803667C4_StructArg *arg0, s32 arg1) {
     func_80366A0C_Struct *v0;
@@ -41,15 +41,15 @@ void func_80366A0C(func_803667C4_StructArg *arg0, s32 arg1) {
     v0->unk392 = 0;
     if (((func_80366A0C_G *)&D_801BBBF0)->unk1031 != 0xF) {
         if (v0->unk2 <= 0 || v0->f1 != 0) {
-            func_802233B0(arg0, arg1, a2);
+            battleFighterStartKnockOut(arg0, arg1, a2);
             return;
         }
         if ((*(u16 *)((u8 *)v0 + 0x30) & 7) == 5U) {
-            func_8022397C(arg0, ((func_80366A0C_G *)&D_801BBBF0)->unk1031, a2);
+            battleFighterOpenDefenceCommand(arg0, ((func_80366A0C_G *)&D_801BBBF0)->unk1031, a2);
             return;
         }
         if (v0->f2 != 1 || a0->unk2 <= 0 || a0->f1 != 0) {
-            func_80222450(arg0, arg1, 5);
+            battleFighterReturnToReady(arg0, arg1, 5);
             return;
         }
         if (((func_80366A0C_G *)&D_801BBBF0)->unk1031 == 5) {

@@ -41,21 +41,21 @@ void func_801FB910(struct func_801FB910_Struct *arg0, s32 *arg1) {
     goto case4;
 case2:
     for (i = 0; i < 4; i++) {
-        func_80145310(arg1[i], 1, 1);
+        dobjSetPaletteColors(arg1[i], 1, 1);
     }
     goto end;
 case4:
     if (arg0->unkAF == 1) {
         for (i = 0; i < 4; i++) {
-            func_80145310(arg1[i], 3, 3);
+            dobjSetPaletteColors(arg1[i], 3, 3);
         }
     } else {
         for (j = 0; j < 4; j++) {
-            func_80145310(arg1[j], 0x1B, 0x1B);
+            dobjSetPaletteColors(arg1[j], 0x1B, 0x1B);
         }
     }
 end:
     if (arg0->unk90 >= 0x51) {
-        func_800058DC((s32)arg0, (void *)func_801FBA3C);
+        gobjSetMidProc((s32)arg0, (void *)func_801FBA3C);
     }
 }

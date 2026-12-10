@@ -24,7 +24,7 @@ void func_8037E7E4(struct func_8037E7E4_StructA *arg0, s32 arg1) {
     }
     ((struct func_8037E7E4_StructB *)D_8008DA88)->unk30[0xC] = ((struct func_8037E7E4_StructB *)D_8008DA88)->unk30[0xD] = ((struct func_8037E7E4_StructB *)D_8008DA88)->unk30[0xE] = 0;
     func_8037E438(arg0, 0x32, 0x50, arg0->unkA8, 9, &sp3F, 0);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     arg0->unkB0 = 0;
-    func_800058DC(arg0, func_8037E9B8);
+    gobjSetMidProc(arg0, func_8037E9B8);
 }

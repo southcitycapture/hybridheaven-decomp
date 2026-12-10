@@ -289,72 +289,33 @@ extern u8 D_80258E90[];
 extern u8 D_802596D0[];
 extern u8 D_8025A1C0[];
 extern u8 D_80388490[];
+extern void baseInitStage();
+extern void baseSelectSetup();
+extern void battleVsP1ModelMain();
+extern void camEventMain();
 extern void cam_battle_2p_init1();
 extern void cam_battle_init1();
+extern void cam_fix_chase_init1();
+extern void cam_fix_pan_init1();
 extern void cam_free2_init1();
-extern void func_80115390();
-extern void func_80115620();
-extern void func_80115B50();
-extern void func_8011B520();
-extern void func_80123850();
+extern void cam_rail_init1();
+extern void doorApproachFrontCamera();
+extern void doorElevatorRun();
+extern void doorElevatorSetup();
+extern void doorFrontCamInit();
+extern void doorOpenDoubleSlide();
+extern void doorOpenLift();
+extern void doorOpenLiftWaitEvent();
+extern void doorOpenSlide();
+extern void doorOpenSlideNoPassCamera();
+extern void doorOpenTripleLift();
+extern void doorPassCamInit();
+extern void doorPlaceArrivingPlayer();
 extern void func_80123934();
-extern void func_80123BF0();
-extern void func_80126F4C();
-extern void func_801277B0();
-extern void func_801277BC();
-extern void func_80127800();
-extern void func_80127924();
-extern void func_80127D70();
-extern void func_80127F78();
-extern void func_801280D4();
-extern void func_8012823C();
-extern void func_80128630();
-extern void func_8012899C();
-extern void func_80128D1C();
-extern void func_80128EB0();
-extern void func_80129C20();
-extern void func_8012E114();
-extern void func_8012E454();
 extern void func_8012E584();
 extern void func_8012E5B0();
 extern void func_8012E654();
 extern void func_8012E6BC();
-extern void func_80132358();
-extern void func_80132F18();
-extern void func_801390A0();
-extern void func_8013910C();
-extern void func_801391B0();
-extern void func_80139254();
-extern void func_8013B8E0();
-extern void func_8013BDD8();
-extern void func_8013BF04();
-extern void func_80147C7C();
-extern void func_80149014();
-extern void func_80149040();
-extern void func_80149178();
-extern void func_801491A4();
-extern void func_801491D0();
-extern void func_801491FC();
-extern void func_801496E4();
-extern void func_80149764();
-extern void func_80149880();
-extern void func_8014D254();
-extern void func_8014D2D0();
-extern void func_8014D2E0();
-extern void func_8014D6BC();
-extern void func_8014D978();
-extern void func_8014DF54();
-extern void func_8014E3C8();
-extern void func_8014ECD0();
-extern void func_8014F070();
-extern void func_8014FB38();
-extern void func_8014FEE0();
-extern void func_80150198();
-extern void func_80150D70();
-extern void func_80150EE4();
-extern void func_80150F7C();
-extern void func_80150FE8();
-extern void func_80151A88();
 extern void func_801CC830();
 extern void func_801D6AD0();
 extern void func_801D6BC4();
@@ -465,6 +426,25 @@ extern void func_80249854();
 extern void func_8024B758();
 extern void func_8024EACC();
 extern void func_80250F04();
+extern void fxParticleInit();
+extern void fxType0Init();
+extern void fxType1Init();
+extern void fxType2Init();
+extern void fxType3Init();
+extern void fxType4Init();
+extern void fxType5Init();
+extern void fxType6Init();
+extern void fxType7Init();
+extern void itemHighlightMain();
+extern void itemMenuBattleInit();
+extern void itemMenuReleaseBattleKinds();
+extern void itemMenuReleaseModels();
+extern void lightObjInit();
+extern void modelBuildProc();
+extern void motionModelLoad();
+extern void motionModelStateBlend();
+extern void motionModelStateBlendThenPlay();
+extern void motionModelStatePlay();
 extern void obj001Main();
 extern void obj002Main();
 extern void obj003Main();
@@ -474,13 +454,33 @@ extern void obj011Init();
 extern void obj013Init();
 extern void obj023Init();
 extern void obj024Init();
+extern void obj027Main();
 extern void obj029Main();
 extern void obj030Main();
 extern void obj042Init();
+extern void obj042PlayBgm();
+extern void obj042PlayBgmAtDoor();
+extern void obj042SpawnItem();
+extern void obj042SpawnItemBox();
 extern void obj052Init();
 extern void obj149Init();
 extern void obj152Init();
 extern void obj160Init();
+extern void objDestructReleaseKindFiles();
+extern void pauseMenuInit();
+extern void pauseReleaseBg();
+extern void pauseReleaseDownPage();
+extern void pauseReleaseLeftPage();
+extern void pauseReleaseRightPage();
+extern void plAft();
+extern void plPre();
+extern void roomLightInit();
+extern void roomMarkerIdle();
+extern void roomMarkerInit();
+extern void roomMarkerInitAtPos();
+extern void rumbleMgrInit();
+extern void wipeFadeInit();
+extern void wipeStripsInit();
 extern u32 D_801639A4[];
 extern u32 D_80163A38[];
 extern u32 D_80163AE4[];
@@ -3862,7 +3862,6 @@ extern u32 D_80181280[];
 extern u32 D_80181288[];
 extern u32 D_80181290[];
 extern u32 D_80181298[];
-extern u8 D_80181590[];
 extern u32 D_80181598[];
 extern u32 D_801815A8[];
 extern u32 D_801815B0[];
@@ -3874,9 +3873,7 @@ extern u32 D_801815F0[];
 extern u32 D_80181620[];
 extern u32 D_80181650[];
 extern u32 D_80181680[];
-extern u16 D_801817A0[];
 extern u32 D_80181860[];
-extern u16 D_80181900[];
 extern u32 D_801819C0[];
 extern u8 D_80181C28[];
 extern u32 D_80181C30[];
@@ -3904,6 +3901,9 @@ extern u32 D_801855C8[];
 extern u32 D_801855D8[];
 extern u32 D_801855E8[];
 extern u32 D_80185600[];
+extern u16 gHudGaugeDialVtx0[];
+extern u16 gHudGaugeDialVtx1[];
+extern u8 gLights[];
 
 u32 D_80163980[0x1] = {
     0x00000000,
@@ -3921,7 +3921,7 @@ u16 D_8016398C[0x2] = {
     0x0000, 0x0000,
 };
 
-u32 D_80163990[0x5] = {
+u32 gCamDescBattle[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_battle_init1,
     0x00000000,
 };
@@ -3974,7 +3974,7 @@ u32 D_80163A1C[0x2] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_80163A24[0x5] = {
+u32 gCamDescFree2[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_free2_init1,
     0x00000000,
 };
@@ -4016,8 +4016,8 @@ u32 D_80163AC4[0x3] = {
     0x00000037, 0x00000000, 0x00000000,
 };
 
-u32 D_80163AD0[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80115390,
+u32 gCamDescFixPan[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_fix_pan_init1,
     0x00000000,
 };
 
@@ -4044,8 +4044,8 @@ u32 D_80163B34[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_80163B40[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80115620,
+u32 gCamDescRail[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_rail_init1,
     0x00000000,
 };
 
@@ -4072,8 +4072,8 @@ u32 D_80163BA4[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_80163BB0[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80115B50,
+u32 gCamDescFixChase[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_fix_chase_init1,
     0x00000000,
 };
 
@@ -4112,7 +4112,7 @@ u32 D_80163C28[0x1] = {
     0x00000000,
 };
 
-u32 D_80163C2C[0x5] = {
+u32 gCamDescBattle2p[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_battle_2p_init1,
     0x00000000,
 };
@@ -4892,13 +4892,13 @@ u32 D_80164DA8[0x1] = {
     0x00000000,
 };
 
-u32 D_80164DAC[0x8] = {
+u32 gCamEventTable[0x8] = {
     (u32)D_80164DA8, (u32)D_80164D3C, (u32)D_80164D68, (u32)D_80164D70,
     (u32)D_80164D94, (u32)D_80164DA8, (u32)D_80164D9C, 0x00000000,
 };
 
-u32 D_80164DCC[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8011B520,
+u32 gCamEventDesc[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)camEventMain,
     0x00000000,
 };
 
@@ -4928,40 +4928,40 @@ u16 D_80164E20[0x12] = {
     0x0000, 0x0000,
 };
 
-u32 D_80164E44[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80123850,
+u32 gBaseSelectDesc[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)baseSelectSetup,
     0x00000000,
 };
 
-u32 D_80164E58[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80123BF0,
+u32 gBaseInitStageDesc[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)baseInitStage,
     0x00000000,
 };
 
-u32 D_80164E6C[0x5] = {
+u32 gBaseLoadStageDesc[0x5] = {
     0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80123934,
     0x00000000,
 };
 
-u32 D_80164E80[0x8] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80126F4C,
+u32 gDestructReleaseDesc[0x8] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)objDestructReleaseKindFiles,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_80164EA0[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80127924,
+u32 gRoomLightDesc[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)roomLightInit,
     0x00000000,
 };
 
-u32 D_80164EB4[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801277BC,
+u32 gRoomMarkerDesc[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)roomMarkerInit,
     0x00000000,
 };
 
-u32 D_80164EC8[0xA] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801277B0,
+u32 gRoomMarkerPosDescs[0xA] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)roomMarkerIdle,
     0x00000000, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_80127800, 0x00000000,
+    (u32)roomMarkerInitAtPos, 0x00000000,
 };
 
 u32 D_80164EF0[0x10] = {
@@ -17638,7 +17638,7 @@ u32 D_80171CE8[0x1] = {
     (u32)D_8016C610,
 };
 
-u32 D_80171CEC[0x1] = {
+u32 gKindTable[0x1] = {
     (u32)D_80170F58,
 };
 
@@ -19050,7 +19050,7 @@ u32 gRoomTable[0x12C] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u16 D_80175940[0x130] = {
+u16 gRoomStageKind[0x130] = {
     0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004,
     0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004,
     0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004, 0x0004,
@@ -19092,47 +19092,47 @@ u16 D_80175940[0x130] = {
 };
 
 u32 D_80175BA0[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80127D70,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType0Init,
     (u32)func_8012E654,
 };
 
 u32 D_80175BB4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80127F78,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType1Init,
     (u32)func_8012E654,
 };
 
 u32 D_80175BC8[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_801280D4,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType2Init,
     (u32)func_8012E654,
 };
 
 u32 D_80175BDC[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_8012823C,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType3Init,
     (u32)func_8012E654,
 };
 
 u32 D_80175BF0[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80128630,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType4Init,
     (u32)func_8012E654,
 };
 
 u32 D_80175C04[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_8012899C,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType5Init,
     (u32)func_8012E654,
 };
 
 u32 D_80175C18[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80128D1C,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType6Init,
     (u32)func_8012E654,
 };
 
 u32 D_80175C2C[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80128EB0,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxType7Init,
     (u32)func_8012E654,
 };
 
-u32 D_80175C40[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80129C20,
+u32 gParticleDesc[0x6] = {
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)fxParticleInit,
     (u32)func_8012E654, 0x00000000,
 };
 
@@ -19195,7 +19195,7 @@ u8 D_80175D94[0x4] = {
     0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_80175D98[0xA2] = {
+u32 gParticleTypes[0xA2] = {
     0x00740003, 0x00040001, 0x00010000, 0x00000000,
     (u32)D_80000300, 0x00060300, (u32)D_80175C58, 0x00740003,
     0x00040001, 0x00010000, 0x00000000, (u32)D_80000300,
@@ -19239,7 +19239,7 @@ u32 D_80175D98[0xA2] = {
     (u32)D_80175C58, 0x00000000,
 };
 
-u16 D_80176020[0x16] = {
+u16 gColProbeTable[0x16] = {
     0x0020, 0x0005, 0x0040, 0x0006, 0x0080, 0x0007, 0x0100, 0x0008,
     0x0001, 0x0000, 0x0002, 0x0001, 0x0004, 0x0002, 0x0008, 0x0003,
     0x0010, 0x0004, 0x0200, 0x0009, 0x0000, 0x0000,
@@ -19269,11 +19269,11 @@ u32 D_801760B0[0x1] = {
     0x00000000,
 };
 
-u8 D_801760B4[0xC] = {
+u8 gHiResVariant[0xC] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_801760C0[0xB8] = {
+u32 gPlacementTypeDescs[0xB8] = {
     (u32)D_8017604C, (u32)D_80176074, (u32)D_80176060, (u32)D_80216B70,
     (u32)D_801CC7E0, 0x801CC7F4, (u32)func_801CC830, (u32)D_8017BC30,
     (u32)D_80178BF0, 0x801CC81C, (u32)D_80178C10, 0x80216CB0,
@@ -19322,7 +19322,7 @@ u32 D_801760C0[0xB8] = {
     0x801CE660, 0x801CE674, 0x801CE624, 0x00000000,
 };
 
-u32 D_801763A0[0x1] = {
+u32 gMathSinTable[0x1] = {
     0x00000000,
 };
 
@@ -19458,7 +19458,7 @@ u32 D_801763A4[0x201] = {
     0x00000000,
 };
 
-u8 D_80176BA8[0x7F8] = {
+u8 gMathAtanTable[0x7F8] = {
     0x00, 0x01, 0x02, 0x03, 0x05, 0x06, 0x07, 0x08, 0x0A, 0x0B, 0x0C, 0x0E, 0x0F, 0x10, 0x11, 0x13,
     0x14, 0x15, 0x16, 0x18, 0x19, 0x1A, 0x1C, 0x1D, 0x1E, 0x1F, 0x21, 0x22, 0x23, 0x24, 0x26, 0x27,
     0x28, 0x2A, 0x2B, 0x2C, 0x2D, 0x2F, 0x30, 0x31, 0x32, 0x34, 0x35, 0x36, 0x38, 0x39, 0x3A, 0x3B,
@@ -19988,7 +19988,7 @@ u32 D_801783A4[0x202] = {
     0xFDFEFEFF, 0x00000000,
 };
 
-u16 D_80178BAC[0x22] = {
+u16 gMathAtanSteps[0x22] = {
     0x00CA, 0x0193, 0x025D, 0x0327, 0x03F3, 0x04C0, 0x058E, 0x065E,
     0x0730, 0x0804, 0x08DC, 0x09B6, 0x0A93, 0x0B74, 0x0C59, 0x0D42,
     0x0E30, 0x0F23, 0x101C, 0x111B, 0x1221, 0x132F, 0x1444, 0x1562,
@@ -20028,13 +20028,13 @@ u32 D_80178CA4[0x4] = {
     0x00000000, 0xFFFFFFFE, 0x00010001, (u32)D_80178C5C,
 };
 
-u32 D_80178CB4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80132358,
+u32 gWipeFadeDesc[0x5] = {
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)wipeFadeInit,
     0x00000000,
 };
 
-u32 D_80178CC8[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80132F18,
+u32 gWipeStripsDesc[0x6] = {
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)wipeStripsInit,
     0x00000000, 0x00000000,
 };
 
@@ -20523,7 +20523,7 @@ u32 D_80179708[0x4E2] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_8017AA90[0x4] = {
+u32 gFrameInterval[0x4] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
@@ -20571,7 +20571,7 @@ u32 D_8017AC10[0x5] = {
     (u32)func_8012E654,
 };
 
-u32 D_8017AC24[0x7] = {
+u32 gSignMessages[0x7] = {
     0x80255380, 0x802553D4, 0x8025542C, 0x80255484,
     0x802554CC, 0x00000000, 0x00000000,
 };
@@ -20600,8 +20600,8 @@ u32 D_8017ACCC[0x5] = {
     (u32)func_8012E654,
 };
 
-u32 D_8017ACE0[0x4] = {
-    (u32)func_801390A0, (u32)func_8013910C, (u32)func_801391B0, (u32)func_80139254,
+u32 gObj042Actions[0x4] = {
+    (u32)obj042PlayBgm, (u32)obj042SpawnItem, (u32)obj042SpawnItemBox, (u32)obj042PlayBgmAtDoor,
 };
 
 u32 D_8017ACF0[0x5A] = {
@@ -20976,12 +20976,12 @@ u32 D_8017BD74[0x7] = {
 };
 
 u32 D_8017BD90[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)func_8013BDD8,
+    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)obj027Main,
     0x00000000,
 };
 
 u32 D_8017BDA4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E114, (u32)func_8013BDD8,
+    0x00000000, (u32)D_80000000, (u32)plPre, (u32)obj027Main,
     0x00000000,
 };
 
@@ -20996,18 +20996,18 @@ u32 D_8017BDCC[0x5] = {
 };
 
 u32 D_8017BDE0[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E114, (u32)func_8013BF04,
-    (u32)func_8012E454,
+    0x00000000, (u32)D_80000000, (u32)plPre, (u32)battleVsP1ModelMain,
+    (u32)plAft,
 };
 
 u32 D_8017BDF4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)func_8013B8E0,
+    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)modelBuildProc,
     (u32)func_8012E6BC,
 };
 
 u32 D_8017BE08[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E114, (u32)func_8013B8E0,
-    (u32)func_8012E454,
+    0x00000000, (u32)D_80000000, (u32)plPre, (u32)modelBuildProc,
+    (u32)plAft,
 };
 
 u32 D_8017BE1C[0x13] = {
@@ -21651,8 +21651,8 @@ u16 D_8017D244[0x6] = {
     0x011D, 0x0002, 0x0000, 0xFFFF, 0x0001, 0x0002,
 };
 
-/* D_8017D252 = D_8017D250 + 0x2 (unaligned: IDO aligns C objects to 4) */
-u16 D_8017D250[0xB4] = {
+/* D_8017D252 = gKindVoiceTable + 0x2 (unaligned: IDO aligns C objects to 4) */
+u16 gKindVoiceTable[0xB4] = {
     0x0001, 0x0340, 0x0341, 0x0342, 0x0343, 0x0002, 0x0338, 0x0339,
     0x033A, 0x033B, 0x0003, 0x033C, 0x033D, 0x033E, 0x033F, 0x0004,
     0x0344, 0x0345, 0x0346, 0x0347, 0x0005, 0x0348, 0x0349, 0x034A,
@@ -21678,7 +21678,7 @@ u16 D_8017D250[0xB4] = {
     0x0000, 0x0000, 0x0000, 0x0000,
 };
 
-u16 D_8017D3B8[0x54] = {
+u16 gPlayerVoiceTable[0x54] = {
     0x0024, 0x056F, 0x056D, 0x056E, 0x0570, 0x056E, 0x0570, 0x0025,
     0x055B, 0x0559, 0x055A, 0x055C, 0x055A, 0x055C, 0x0026, 0x0646,
     0x0644, 0x0546, 0x0549, 0x0544, 0x054B, 0x0027, 0x0647, 0x0645,
@@ -21828,7 +21828,7 @@ u16 gLimbHitParts[0x1A] = {
     0x00A0, 0x0000,
 };
 
-u32 D_8017DBF4[0xB] = {
+u32 gSpeakerKinds[0xB] = {
     0x0003002D, 0x00040031, 0x00050032, 0x0007002E,
     0x00090030, 0x000C0057, 0x000D4057, 0x000A0058,
     0x000B0059, 0x000E0036, 0x00000000,
@@ -21843,8 +21843,8 @@ u32 D_8017DC2C[0x5] = {
     0x00000000,
 };
 
-/* D_8017DC42 = D_8017DC40 + 0x2 (unaligned: IDO aligns C objects to 4) */
-u16 D_8017DC40[0x24] = {
+/* D_8017DC42 = gPlayerParams + 0x2 (unaligned: IDO aligns C objects to 4) */
+u16 gPlayerParams[0x24] = {
     0x0064, 0x0064, 0x0000, 0x0000, 0x0064, 0x0000, 0x0000, 0x0001,
     0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001, 0x0001,
     0x0001, 0x0001, 0x0001, 0x0001, 0x0000, 0x0000, 0x0000, 0x0000,
@@ -21877,9 +21877,9 @@ u32 D_8017DCDC[0x28] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-/* D_8017DD7D = D_8017DD7C + 0x1 (unaligned: IDO aligns C objects to 4) */
-/* D_8017DD7E = D_8017DD7C + 0x2 (unaligned: IDO aligns C objects to 4) */
-u8 D_8017DD7C[0x8] = {
+/* D_8017DD7D = gBattleModeRecord + 0x1 (unaligned: IDO aligns C objects to 4) */
+/* D_8017DD7E = gBattleModeRecord + 0x2 (unaligned: IDO aligns C objects to 4) */
+u8 gBattleModeRecord[0x8] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
@@ -21901,7 +21901,7 @@ u32 D_8017DDA4[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-u8 D_8017DDB0[0x134] = {
+u8 gMatchCombos[0x134] = {
     0x54, 0x09, 0x08, 0x09, 0x08, 0x09, 0x00, 0x54, 0x03, 0x0A, 0x0D, 0x12, 0x15, 0x00, 0x54, 0x02,
     0x03, 0x0E, 0x0F, 0x1A, 0x00, 0x54, 0x11, 0x10, 0x17, 0x16, 0x1D, 0x00, 0x54, 0x12, 0x0D, 0x0C,
     0x05, 0x04, 0x00, 0x54, 0x10, 0x10, 0x0A, 0x0B, 0x0A, 0x00, 0x54, 0x08, 0x08, 0x10, 0x09, 0x09,
@@ -21924,40 +21924,40 @@ u8 D_8017DDB0[0x134] = {
     0x12, 0x05, 0x10, 0x00,
 };
 
-/* D_8017DEE5 = D_8017DEE4 + 0x1 (unaligned: IDO aligns C objects to 4) */
-u8 D_8017DEE4[0x8] = {
+/* D_8017DEE5 = gPresetCombos2 + 0x1 (unaligned: IDO aligns C objects to 4) */
+u8 gPresetCombos2[0x8] = {
     0x02, 0x10, 0x11, 0x00, 0x02, 0x00, 0x10, 0x00,
 };
 
-/* D_8017DEED = D_8017DEEC + 0x1 (unaligned: IDO aligns C objects to 4) */
-u8 D_8017DEEC[0xC] = {
+/* D_8017DEED = gPresetCombos3 + 0x1 (unaligned: IDO aligns C objects to 4) */
+u8 gPresetCombos3[0xC] = {
     0x03, 0x00, 0x10, 0x0F, 0x00, 0x03, 0x00, 0x11, 0x0F, 0x00, 0x00, 0x00,
 };
 
-/* D_8017DEF9 = D_8017DEF8 + 0x1 (unaligned: IDO aligns C objects to 4) */
-u8 D_8017DEF8[0xC] = {
+/* D_8017DEF9 = gPresetCombos4 + 0x1 (unaligned: IDO aligns C objects to 4) */
+u8 gPresetCombos4[0xC] = {
     0x04, 0x00, 0x10, 0x04, 0x0F, 0x00, 0x04, 0x00, 0x11, 0x04, 0x0F, 0x00,
 };
 
-/* D_8017DF05 = D_8017DF04 + 0x1 (unaligned: IDO aligns C objects to 4) */
-/* D_8017DF06 = D_8017DF04 + 0x2 (unaligned: IDO aligns C objects to 4) */
-u8 D_8017DF04[0x10] = {
+/* D_8017DF05 = gPresetCombos5 + 0x1 (unaligned: IDO aligns C objects to 4) */
+/* D_8017DF06 = gPresetCombos5 + 0x2 (unaligned: IDO aligns C objects to 4) */
+u8 gPresetCombos5[0x10] = {
     0x05, 0x00, 0x10, 0x04, 0x0B, 0x0F, 0x00, 0x05, 0x10, 0x11, 0x04, 0x12, 0x0F, 0x00, 0x00, 0x00,
 };
 
-/* D_8017DF1E = D_8017DF14 + 0xA (unaligned: IDO aligns C objects to 4) */
-u8 D_8017DF14[0x18] = {
+/* D_8017DF1E = gCustomCombosP1 + 0xA (unaligned: IDO aligns C objects to 4) */
+u8 gCustomCombosP1[0x18] = {
     0x02, 0x09, 0x10, 0x00, 0x00, 0x00, 0x00, 0x02, 0x08, 0x11, 0x00, 0x00, 0x00, 0x00, 0x02, 0x09,
     0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-u8 D_8017DF2C[0x24] = {
+u8 gCustomCombosP2[0x24] = {
     0x02, 0x09, 0x10, 0x00, 0x00, 0x00, 0x00, 0x02, 0x08, 0x11, 0x00, 0x00, 0x00, 0x00, 0x02, 0x09,
     0x11, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_8017DF50[0x1] = {
+u32 gItemNamePtrs[0x1] = {
     (u32)D_8018E390,
 };
 
@@ -22137,7 +22137,7 @@ u8 D_8017E000[0x4] = {
     0x80, 0x18, 0xE6, 0x7C,
 };
 
-u8 D_8017E004[0x16C] = {
+u8 gItemInventory[0x16C] = {
     0x80, 0x17, 0xDF, 0x50, 0x00, 0x00, 0x00, 0x00, 0x80, 0x17, 0xDF, 0x54, 0x00, 0x00, 0x00, 0x00,
     0x80, 0x17, 0xDF, 0x58, 0x00, 0x00, 0x00, 0x00, 0x80, 0x17, 0xDF, 0x5C, 0x00, 0x00, 0x00, 0x00,
     0x80, 0x17, 0xDF, 0x60, 0x00, 0x00, 0x00, 0x00, 0x80, 0x17, 0xDF, 0x64, 0x00, 0x00, 0x00, 0x00,
@@ -22163,7 +22163,7 @@ u8 D_8017E004[0x16C] = {
     0x80, 0x17, 0xE0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-u16 D_8017E170[0x14A] = {
+u16 gMapRoomOffsets[0x14A] = {
     0x0104, 0x0136, 0x0064, 0x0131, 0x0000, 0x01AC, 0xFF10, 0xFEA7,
     0x0016, 0xFE9B, 0xFDD5, 0x0222, 0xFF31, 0xFDD5, 0xFFA2, 0xFDDA,
     0x0000, 0xFFCC, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
@@ -22208,7 +22208,7 @@ u16 D_8017E170[0x14A] = {
     0x0000, 0x0000,
 };
 
-u16 D_8017E404[0x16] = {
+u16 gMapViewParams[0x16] = {
     0x0037, 0x0078, 0x0032, 0x0096, 0x0032, 0x0096, 0x005A, 0x006E,
     0x0032, 0x008C, 0x0041, 0x0087, 0x0037, 0x0078, 0x0032, 0x0096,
     0x0032, 0x0096, 0x0032, 0x00A0, 0x0037, 0x0078,
@@ -23447,7 +23447,7 @@ u32 D_801812F0[0x6] = {
     0xA8B41AA8, 0xC11BA8CE,
 };
 
-u32 D_80181308[0x58] = {
+u32 gPakBattleMsgs[0x58] = {
     (u32)D_8018E6C0, (u32)D_8018E6C4, (u32)D_8018E6C8, (u32)D_8018E6CC,
     (u32)D_8018E6D0, (u32)D_8018E6F4, (u32)D_8018E700, (u32)D_8018E70C,
     (u32)D_8018E710, (u32)D_8018E730, (u32)D_8018E73C, (u32)D_8018E740,
@@ -23484,7 +23484,7 @@ u32 D_80181478[0x2] = {
     (u32)D_801BEBD0, (u32)D_801BEBD1,
 };
 
-char D_80181480[0x10] = "HYBRID HEAVEN";
+char gPakHeaderMagic[0x10] = "HYBRID HEAVEN";
 
 char D_80181490[0x10] = "HYBRID HEAVEN";
 
@@ -23554,7 +23554,7 @@ u32 D_80181580[0x4] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u8 D_80181590[0x8] = {
+u8 gLights[0x8] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
@@ -23589,7 +23589,7 @@ u32 D_801815E0[0x4] = {
 u32 D_801815F0[0xC] = {
     0xE7000000, 0x00000000, 0xDB020000, 0x00000018,
     0xDB020000, 0x00000018, 0xDC08060A, (u32)D_80181598,
-    0xDC08090A, (u32)D_80181590, 0xDF000000, 0x00000000,
+    0xDC08090A, (u32)gLights, 0xDF000000, 0x00000000,
 };
 
 u32 D_80181620[0xC] = {
@@ -23610,7 +23610,7 @@ u32 D_80181680[0xC] = {
     0xDC08090A, (u32)D_801815D8, 0xDF000000, 0x00000000,
 };
 
-u32 D_801816B0[0x4] = {
+u32 gLightDls[0x4] = {
     (u32)D_801815F0, (u32)D_80181620, (u32)D_80181650, (u32)D_80181680,
 };
 
@@ -23634,7 +23634,7 @@ u32 D_80181720[0x20] = {
     0xE3001201, 0x00002000, 0xDE010000, (u32)D_80181860,
 };
 
-u16 D_801817A0[0x60] = {
+u16 gHudGaugeDialVtx0[0x60] = {
     0x002A, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x7FFF,
     0x0000, 0x002A, 0x0000, 0x0000, 0x0800, 0x0800, 0x0000, 0x7FFF,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0800, 0x0000, 0x0000, 0x7FFF,
@@ -23650,7 +23650,7 @@ u16 D_801817A0[0x60] = {
 };
 
 u32 D_80181860[0x8] = {
-    0x0100C018, (u32)D_801817A0, 0x06000204, 0x0006080A,
+    0x0100C018, (u32)gHudGaugeDialVtx0, 0x06000204, 0x0006080A,
     0x060C0E10, 0x00121416, 0xDF000000, 0x00000000,
 };
 
@@ -23665,7 +23665,7 @@ u32 D_80181880[0x20] = {
     0xE3001201, 0x00002000, 0xDE010000, (u32)D_801819C0,
 };
 
-u16 D_80181900[0x60] = {
+u16 gHudGaugeDialVtx1[0x60] = {
     0x002A, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x7FFF,
     0x0000, 0x002A, 0x0000, 0x0000, 0x0800, 0x0800, 0x0000, 0x7FFF,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0800, 0x0000, 0x0000, 0x7FFF,
@@ -23681,19 +23681,19 @@ u16 D_80181900[0x60] = {
 };
 
 u32 D_801819C0[0x8] = {
-    0x0100C018, (u32)D_80181900, 0x06000204, 0x0006080A,
+    0x0100C018, (u32)gHudGaugeDialVtx1, 0x06000204, 0x0006080A,
     0x060C0E10, 0x00121416, 0xDF000000, 0x00000000,
 };
 
-u8 D_801819E0[0x4] = {
+u8 gHudGaugeAlarmOn[0x4] = {
     0x00, 0x00, 0x00, 0x00,
 };
 
-u8 D_801819E4[0x4] = {
+u8 gHudGaugeAlarmMute[0x4] = {
     0x00, 0x00, 0x00, 0x00,
 };
 
-u8 D_801819E8[0x88] = {
+u8 gColorPalette[0x88] = {
     0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x90, 0x90, 0x90, 0xFF, 0xFF, 0x00, 0x00, 0xFF,
     0x90, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0x00, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0x00, 0xC0, 0x00, 0xFF,
     0x7D, 0x7D, 0x7D, 0xFF, 0x00, 0x7D, 0x00, 0xFF, 0xA0, 0x40, 0x00, 0xFF, 0xFF, 0x40, 0x00, 0xFF,
@@ -23705,12 +23705,12 @@ u8 D_801819E8[0x88] = {
     0x00, 0x00, 0xB0, 0xFF, 0x40, 0x00, 0x00, 0xFF,
 };
 
-u32 D_80181A70[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80147C7C,
+u32 gLightObjDesc[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)lightObjInit,
     0x00000000,
 };
 
-u32 D_80181A84[0x4] = {
+u32 gSpriteDobjDesc[0x4] = {
     0x00000000, 0x80000900, 0x0200000D, 0x00000000,
 };
 
@@ -23722,13 +23722,13 @@ u32 D_80181A98[0x2] = {
     0x010000FF, 0xFF000001,
 };
 
-u32 D_80181AA0[0x7] = {
-    0x00000000, (u32)func_80149014, (u32)func_80149040, (u32)func_80149178,
-    (u32)func_801491A4, (u32)func_801491D0, (u32)func_801491FC,
+u32 gPauseReleaseProcs[0x7] = {
+    0x00000000, (u32)pauseReleaseBg, (u32)itemMenuReleaseModels, (u32)pauseReleaseRightPage,
+    (u32)pauseReleaseLeftPage, (u32)pauseReleaseDownPage, (u32)itemMenuReleaseBattleKinds,
 };
 
-/* D_80181ABD = D_80181ABC + 0x1 (unaligned: IDO aligns C objects to 4) */
-u8 D_80181ABC[0x16C] = {
+/* D_80181ABD = gItemTable + 0x1 (unaligned: IDO aligns C objects to 4) */
+u8 gItemTable[0x16C] = {
     0x03, 0x01, 0x02, 0x0F, 0x00, 0x04, 0x03, 0x02, 0x02, 0x0F, 0x01, 0x04, 0x03, 0x03, 0x02, 0x0F,
     0x02, 0x04, 0x03, 0x04, 0x02, 0x0F, 0x03, 0x04, 0x02, 0x05, 0x02, 0x10, 0x00, 0x04, 0x02, 0x06,
     0x02, 0x10, 0x01, 0x04, 0x02, 0x07, 0x02, 0x10, 0x02, 0x04, 0x02, 0x08, 0x02, 0x10, 0x03, 0x04,
@@ -23786,22 +23786,30 @@ u32 D_80181CA8[0x2C] = {
     0xE3001201, 0x00002000, 0xDF000000, 0x00000000,
 };
 
-u8 D_80181D58[0x4] = {
+u8 gItemMenuLoaded[0x4] = {
     0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_80181D5C[0x1] = {
+u32 gItemPreviewDobj[0x1] = {
     0x00000000,
 };
 
-u32 D_80181D60[0xB] = {
-    0x00000000, 0x00000000, (u32)D_80000000, (u32)func_8012E584,
-    (u32)func_80149764, 0x00000000, 0x00000000, (u32)D_80000000,
-    0x00000000, (u32)func_80149880, 0x00000000,
+u32 gItemPreviewHiDobj[0x1] = {
+    0x00000000,
 };
 
-u32 D_80181D8C[0x6] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801496E4,
+u32 gPauseMenuDesc[0x5] = {
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)pauseMenuInit,
+    0x00000000,
+};
+
+u32 gItemMenuBattleDesc[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)itemMenuBattleInit,
+    0x00000000,
+};
+
+u32 gItemHighlightDesc[0x6] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)itemHighlightMain,
     0x00000000, 0x00000000,
 };
 
@@ -23809,12 +23817,12 @@ u16 D_80181DA4[0x2] = {
     0x0000, 0x0000,
 };
 
-u32 D_80181DA8[0x7] = {
+u32 gItemModelKindList[0x7] = {
     0x01140115, 0x01160117, 0x01180119, 0x011A011B,
     0x011C011D, 0x0121011E, 0x011F0120,
 };
 
-u32 D_80181DC4[0x17] = {
+u32 gItemModelKinds[0x17] = {
     0x00000114, 0x01140114, 0x01140115, 0x01150115,
     0x01150116, 0x01160116, 0x01160117, 0x01170117,
     0x01180118, 0x01180118, 0x0119011A, 0x0119011A,
@@ -23828,7 +23836,7 @@ u32 D_80181E20[0x8] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_80181E40[0x2D] = {
+u32 gItemObjHitSpheres[0x2D] = {
     0x00000000, (u32)D_80181E20, (u32)D_80181E20, (u32)D_80181E20,
     (u32)D_80181E20, (u32)D_80181E20, (u32)D_80181E20, (u32)D_80181E20,
     (u32)D_80181E20, (u32)D_80181E20, (u32)D_80181E20, (u32)D_80181E20,
@@ -23862,11 +23870,11 @@ u32 D_80181F74[0x8] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_80181F94[0x3] = {
+u32 gItemBoxHitSpheres[0x3] = {
     (u32)D_80181EF4, (u32)D_80181F44, (u32)D_80181F74,
 };
 
-u32 D_80181FA0[0x59] = {
+u32 gDoorIdleProcs[0x59] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
@@ -23892,35 +23900,35 @@ u32 D_80181FA0[0x59] = {
     0x00000000,
 };
 
-u32 D_80182104[0x59] = {
-    0x00000000, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, 0x00000000, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, 0x00000000,
-    (u32)func_801D6EC0, (u32)func_8014D254, 0x00000000, (u32)func_801D6F80,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, 0x00000000, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, 0x00000000, 0x00000000, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254, (u32)func_8014D254,
-    0x00000000, 0x00000000, (u32)func_8014D254, (u32)func_8014D254,
-    (u32)func_8014D254,
+u32 gDoorApproachProcs[0x59] = {
+    0x00000000, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, 0x00000000, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, 0x00000000,
+    (u32)func_801D6EC0, (u32)doorApproachFrontCamera, 0x00000000, (u32)func_801D6F80,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, 0x00000000, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, 0x00000000, 0x00000000, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    0x00000000, 0x00000000, (u32)doorApproachFrontCamera, (u32)doorApproachFrontCamera,
+    (u32)doorApproachFrontCamera,
 };
 
-u32 D_80182268[0x59] = {
+u32 gDoorSetupProcs[0x59] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x00000000, (u32)func_8014D2D0, 0x00000000, 0x00000000,
+    0x00000000, (u32)doorElevatorSetup, 0x00000000, 0x00000000,
     (u32)func_801D7040, (u32)func_801D7078, (u32)func_801D70BC, (u32)func_801D7108,
     0x00000000, 0x00000000, 0x00000000, (u32)func_801D714C,
     0x00000000, (u32)func_801D7174, (u32)func_801D71E4, (u32)func_801D7218,
@@ -23944,33 +23952,33 @@ u32 D_80182268[0x59] = {
     (u32)func_801D7EE4,
 };
 
-u32 D_801823CC[0x59] = {
-    0x00000000, (u32)func_8014D2E0, (u32)func_8014D6BC, (u32)func_8014D978,
-    (u32)func_8014DF54, (u32)func_8014E3C8, (u32)func_8014ECD0, (u32)func_8014F070,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_801D7F18,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_801D8250,
-    (u32)func_8014D2E0, (u32)func_8014D6BC, (u32)func_8014D2E0, (u32)func_8014D2E0,
-    (u32)func_8014D2E0, (u32)func_8014D6BC, (u32)func_8014D6BC, (u32)func_801D84F4,
-    (u32)func_801D8948, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_801D8D8C,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D978, (u32)func_8014D2E0,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0,
-    (u32)func_801D91D0, (u32)func_801D95C0, (u32)func_8014D2E0, (u32)func_8024B758,
-    (u32)func_8014D2E0, (u32)func_801D996C, (u32)func_801D996C, (u32)func_8014D2E0,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0,
-    (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0, (u32)func_8014D2E0,
-    (u32)func_8014D2E0, (u32)func_8014D6BC, (u32)func_8014D6BC, (u32)func_8014D6BC,
-    (u32)func_8014D6BC, (u32)func_801D9F00, (u32)func_801D9F00, (u32)func_8014D2E0,
-    (u32)func_8014D6BC, (u32)func_8014D6BC, (u32)func_8014D6BC, (u32)func_8014D6BC,
-    (u32)func_8014D6BC, (u32)func_8014D6BC, (u32)func_8014D6BC, (u32)func_8014D2E0,
-    (u32)func_801DA304, (u32)func_801DA304, (u32)func_8014D2E0, (u32)func_8014D2E0,
-    (u32)func_8014D2E0,
+u32 gDoorOpenProcs[0x59] = {
+    0x00000000, (u32)doorOpenSlide, (u32)doorOpenLift, (u32)doorOpenDoubleSlide,
+    (u32)doorOpenTripleLift, (u32)doorElevatorRun, (u32)doorOpenSlideNoPassCamera, (u32)doorOpenLiftWaitEvent,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)func_801D7F18,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)func_801D8250,
+    (u32)doorOpenSlide, (u32)doorOpenLift, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)doorOpenSlide, (u32)doorOpenLift, (u32)doorOpenLift, (u32)func_801D84F4,
+    (u32)func_801D8948, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)func_801D8D8C,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenDoubleSlide, (u32)doorOpenSlide,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)func_801D91D0, (u32)func_801D95C0, (u32)doorOpenSlide, (u32)func_8024B758,
+    (u32)doorOpenSlide, (u32)func_801D996C, (u32)func_801D996C, (u32)doorOpenSlide,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)doorOpenSlide, (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenLift,
+    (u32)doorOpenLift, (u32)func_801D9F00, (u32)func_801D9F00, (u32)doorOpenSlide,
+    (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenLift,
+    (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenLift, (u32)doorOpenSlide,
+    (u32)func_801DA304, (u32)func_801DA304, (u32)doorOpenSlide, (u32)doorOpenSlide,
+    (u32)doorOpenSlide,
 };
 
-u32 D_80182530[0x59] = {
+u32 gDoorAfterOpenProcs[0x59] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
     (u32)func_801DA758, (u32)func_801DA790, (u32)func_801DA7C8, 0x00000000,
@@ -23996,8 +24004,8 @@ u32 D_80182530[0x59] = {
     0x00000000,
 };
 
-u32 D_80182694[0x1] = {
-    (u32)func_8014FB38,
+u32 gDoorArrivalProcs[0x1] = {
+    (u32)doorPlaceArrivingPlayer,
 };
 
 u32 D_80182698[0x5] = {
@@ -24005,13 +24013,13 @@ u32 D_80182698[0x5] = {
     (u32)func_8012E654,
 };
 
-u32 D_801826AC[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_8014FEE0,
+u32 gDoorFrontCamDesc[0x5] = {
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)doorFrontCamInit,
     (u32)func_8012E654,
 };
 
-u32 D_801826C0[0x6] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80150198,
+u32 gDoorPassCamDesc[0x6] = {
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)doorPassCamInit,
     (u32)func_8012E654, 0x00000000,
 };
 
@@ -24019,7 +24027,7 @@ u32 D_801826D8[0x2] = {
     0xDF000000, 0x00000000,
 };
 
-u32 D_801826E0[0x15] = {
+u32 gMsgEnterCodeKey[0x15] = {
     0x00000000, 0xF000FC00, 0x00000000, 0xF102A3D0,
     0xA3ECA3E5, 0xA3E1A3F3, 0xA3E5A1A1, 0xA3E5A3EE,
     0xA3F4A3E5, 0xA3F2A1A1, 0xA3F4A3E8, 0xA3E5A1A1,
@@ -24028,7 +24036,7 @@ u32 D_801826E0[0x15] = {
     0xFFFFFFFF,
 };
 
-u32 D_80182734[0x23] = {
+u32 gMsgCodeExpired[0x23] = {
     0x00000000, 0xF000FC00, 0x00000000, 0xF104A3D4,
     0xA3E8A3E9, 0xA3F3A1A1, 0xA3E3A3EF, 0xA3E4A3E5,
     0xA1A1A3E9, 0xA3F3A1A1, 0xA3EEA3EF, 0xA1A1A3EC,
@@ -24379,21 +24387,21 @@ u16 D_80182958[0x4CC] = {
     0x0000, 0x0000, 0x0000, 0x0000,
 };
 
-u32 D_801832F0[0x4] = {
-    0x00000000, (u32)func_80150EE4, (u32)func_80150F7C, (u32)func_80150FE8,
+u32 gMotionModelStateProcs[0x4] = {
+    0x00000000, (u32)motionModelStatePlay, (u32)motionModelStateBlend, (u32)motionModelStateBlendThenPlay,
 };
 
-u32 D_80183300[0x8] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)func_80150D70,
+u32 gMotionModelDesc[0x8] = {
+    0x00000000, (u32)D_80000000, (u32)func_8012E5B0, (u32)motionModelLoad,
     (u32)func_8012E6BC, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u32 D_80183320[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80151A88,
+u32 gRumbleMgrDesc[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)rumbleMgrInit,
     0x00000000,
 };
 
-u16 D_80183334[0xE] = {
+u16 gRumblePatterns[0xE] = {
     0x8888, 0x9249, 0xAAAA, 0xDB6D, 0xEEEE, 0xF7BD, 0xFEFE, 0xFFFF,
     0xE6E6, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
@@ -24403,7 +24411,7 @@ u32 D_80183350[0x8] = {
     (u32)func_8012E654, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u16 D_80183370[0x4] = {
+u16 gDemoJoyFiles[0x4] = {
     0x0068, 0x0066, 0x0067, 0x0069,
 };
 
@@ -24434,7 +24442,7 @@ u16 D_80183378[0xC0] = {
     0x03E5, 0x1F00, 0x0097, 0x2300, 0x073F, 0x1B00, 0x0163, 0x1B00,
 };
 
-u32 D_801834F8[0x28] = {
+u32 gParamDefault[0x28] = {
     0x00640064, 0x00000000, 0x00640000, 0x00000001,
     0x00010001, 0x00010001, 0x00010001, 0x00010001,
     0x00010001, 0x00010001, 0x00000000, 0x00000000,
@@ -24498,7 +24506,7 @@ u32 D_801837DC[0x2] = {
     0x00000000, 0x00000000,
 };
 
-u32 D_801837E4[0x28] = {
+u32 gParamKioskDefault[0x28] = {
     0x06400640, 0x00000000, 0x01F40000, 0x00000005,
     0x000A000A, 0x000A000A, 0x000A000A, 0x000A000A,
     0x000A000A, 0x000A000A, 0x00000000, 0x00000000,
@@ -24558,7 +24566,7 @@ u32 D_80183AA0[0xC] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-u16 D_80183AD0[0x108] = {
+u16 gBattleCreatureTable[0x108] = {
     0x0051, 0x0000, 0x8019, 0x0D00, 0x008C, 0x0000, 0x0052, 0x0000,
     0x8019, 0x0D08, 0x008E, 0x0000, 0x0050, 0x0000, 0x8019, 0x0D10,
     0x008F, 0x0000, 0x0058, 0x0000, 0x8019, 0x0D18, 0x0090, 0x0000,
@@ -24671,7 +24679,7 @@ u8 D_801840E8[0x58] = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
 
-u32 D_80184140[0x1] = {
+u32 gTechNames[0x1] = {
     (u32)D_80190F20,
 };
 
@@ -25015,7 +25023,7 @@ u32 D_80184294[0x3] = {
     (u32)D_8019150C, 0x00000000, 0x00000000,
 };
 
-u8 D_801842A0[0x970] = {
+u8 gTechTable[0x970] = {
     0x80, 0x18, 0x41, 0x40, 0x00, 0x6E, 0x00, 0x0E, 0x00, 0x00, 0x00, 0x04, 0x00, 0x32, 0x00, 0x02,
     0x00, 0x01, 0x00, 0xC8, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x18, 0x41, 0x44,
     0x00, 0x69, 0x00, 0x0C, 0x00, 0x01, 0x01, 0x08, 0x00, 0x26, 0x00, 0x02, 0x00, 0x03, 0x00, 0xC8,

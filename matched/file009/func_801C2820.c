@@ -22,7 +22,7 @@ struct func_801C2820_S10 { s32 unk0; s32 unk4; s32 unk8; };
 struct func_801C2820_State { s32 done; s32 proximity; s32 saved; };
 extern s32 func_8012CE9C(s32, s32, struct func_801C2820_S10, s32);
 extern void func_801C3C3C(s32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_801C2580();
 extern void func_801C3BAC(u16);
 extern s32 func_801C3B48(s32);
@@ -37,7 +37,7 @@ void func_801C2820(struct func_801C2820_S0 *arg0, s32 arg1) {
     state.saved = arg0->unk5C;
     if (B->unk1B4 & 1) {
         B->unk1B4 = B->unk1B4 & 0xFFFE;
-        func_800058DC(arg0, func_801C2580);
+        gobjSetMidProc(arg0, func_801C2580);
         return;
     }
     arg0->unk24->unk2C->unk12 += B->unk1D0;
@@ -62,7 +62,7 @@ void func_801C2820(struct func_801C2820_S0 *arg0, s32 arg1) {
             arg0->unk48 = 0.0f;
             func_801C3BAC(0);
             func_801C3B48(4);
-            func_800058DC(arg0, func_801C2580);
+            gobjSetMidProc(arg0, func_801C2580);
         }
     }
 }

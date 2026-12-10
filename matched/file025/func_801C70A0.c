@@ -13,7 +13,7 @@ typedef struct func_801C6580_Struct5 {
     func_801C6580_Struct4 *unk2C;
 } func_801C6580_Struct5;
 extern func_801C6580_Struct5 *D_801BBCD8;
-extern void func_80005700();
+extern void gobjDestroy();
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
@@ -87,7 +87,7 @@ void func_801C70A0(func_801C70A0_Struct *arg0, func_801C6580_Struct2 **arg1) {
     temp = D_801BBCD8->unk2C;
     (*arg1)->unk30->unk10 = func_8001EF38(temp->unk40 - temp->unk34, distance) & 0x1FFF;
     if (++arg0->unkB0 > arg0->unkB2) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
     }
 }

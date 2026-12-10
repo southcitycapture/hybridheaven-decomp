@@ -2,9 +2,9 @@
 
 f32 func_8001EB64(s16);
 extern void (*D_80216D10[])(void *, s32);
-extern void func_80147AA8(s32, s32, s32, s32);
-extern void func_80147AF0(s32, s32, s32, s32);
-extern void func_80147C28(s32, s32, s32, s32);
+extern void lightSetAmbient(s32, s32, s32, s32);
+extern void lightSetColor(s32, s32, s32, s32);
+extern void lightSetDir(s32, s32, s32, s32);
 extern s32 func_801FA2E0();
 
 typedef struct {
@@ -52,9 +52,9 @@ void func_801F7DB4(func_801F7DB4_Struct *arg0, s32 arg1) {
     if (arg0->unk9A < -0x6E) {
         arg0->unk9A = -0x6E;
     }
-    func_80147AA8(0, sp2F, sp2E, sp2D);
-    func_80147AF0(0, sp2C, *(u8 *) &sp2B, 0);
-    func_80147C28(0, ((s8 *) &arg0->unk9A)[1], -0x64, -0x43);
+    lightSetAmbient(0, sp2F, sp2E, sp2D);
+    lightSetColor(0, sp2C, *(u8 *) &sp2B, 0);
+    lightSetDir(0, ((s8 *) &arg0->unk9A)[1], -0x64, -0x43);
     if (arg0->unk98 >= -0x7FF) {
         func_801FA2E0();
         arg0->unk3C = 2;

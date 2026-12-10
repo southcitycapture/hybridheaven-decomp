@@ -36,7 +36,7 @@ void func_80242A5C(struct func_80242A5C_StructSelf *arg0, struct func_80242A5C_S
         ((struct func_80242A5C_StructSub *)((struct func_802415DC_StructA *)D_801BBCD0)->unk2C)->unk8 = arg1->unk0->unk30->unk8;
         func_802441AC();
         arg0->unk3C = 0;
-        func_80020718(0x6C5);
-        func_800058DC(arg0, func_80242C3C);
+        sndPlay(0x6C5);
+        gobjSetMidProc(arg0, func_80242C3C);
     }
 }

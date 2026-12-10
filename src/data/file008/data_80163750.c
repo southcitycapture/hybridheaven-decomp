@@ -5,13 +5,13 @@ typedef unsigned char u8;
 
 extern u8 D_80000000[];
 extern u8 D_80164EF0[];
-extern void func_8010E680();
-extern void func_8010E890();
+extern void cam_fix_init1();
+extern void cam_free_init1();
 extern u32 D_80163764[];
 extern u32 D_801637E8[];
 
-u32 D_80163750[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8010E680,
+u32 gCamDescFix[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_fix_init1,
     0x00000000,
 };
 
@@ -38,11 +38,11 @@ u32 D_801637B4[0x3] = {
     0x00000000, 0x00000000, 0x00000000,
 };
 
-u16 D_801637C0[0x2] = {
+u16 gCamFreeYaw[0x2] = {
     0x0000, 0x0000,
 };
 
-u16 D_801637C4[0x2] = {
+u16 gCamFreePitch[0x2] = {
     0x0000, 0x0000,
 };
 
@@ -54,12 +54,12 @@ u32 D_801637CC[0x1] = {
     0x00000000,
 };
 
-u32 D_801637D0[0x1] = {
+u32 gCamFreeDist[0x1] = {
     0x00000000,
 };
 
-u32 D_801637D4[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8010E890,
+u32 gCamDescFree[0x5] = {
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)cam_free_init1,
     0x00000000,
 };
 

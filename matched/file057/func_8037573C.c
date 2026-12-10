@@ -15,10 +15,10 @@ typedef struct func_8037573C_Struct {
     u8 unk30;
     u8 unk31;
 } func_8037573C_Struct;
-extern func_8037573C_Struct *func_80005670(void *, void *);
+extern func_8037573C_Struct *gobjCreateChild(void *, void *);
 extern void *D_801BBCCC;
 extern u8 D_803883E0[];
-extern s32 func_801479A8(void *);
+extern s32 gobjClearDobjLights(void *);
 
 void func_8037573C(func_80375688_Struct *arg0, s32 arg1) {
     func_8037573C_Struct *t;
@@ -32,9 +32,9 @@ void func_8037573C(func_80375688_Struct *arg0, s32 arg1) {
     } else {
         visible = 1;
     }
-    func_801479A8(arg0);
+    gobjClearDobjLights(arg0);
     def = D_803883E0;
-    t = func_80005670(arg0, def);
+    t = gobjCreateChild(arg0, def);
     t->unk30 = visible;
     t->unk2C = arg0;
     t->unk31 = data->count;

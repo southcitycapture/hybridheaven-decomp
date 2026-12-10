@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuAceKillerMoveInit();
 extern void cpuAceKillerAttackThinkInit();
-u32 D_8038DB40[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuAceKillerMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuAceKillerAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DB40[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuAceKillerMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuAceKillerAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500(u8 *);
 extern void cpuAceKillerMove();
 
 void cpuAceKillerMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &cpuAceKillerMove);
+    gobjSetMidProc(arg0, &cpuAceKillerMove);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuAceKillerMove
@@ -27,7 +27,7 @@ void cpuAceKillerMoveInit(s32 arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuAceKillerMove
 #define func_8001EB64 func_8001EB64__cpuAceKillerMove
 #define func_8001EF38 func_8001EF38__cpuAceKillerMove
-#define func_80228C20 func_80228C20__cpuAceKillerMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuAceKillerMove
 #define func_80228D90 func_80228D90__cpuAceKillerMove
 #define func_80228E5C func_80228E5C__cpuAceKillerMove
 #define func_80229260 func_80229260__cpuAceKillerMove
@@ -62,7 +62,7 @@ struct cpuAceKillerMove_StructD {
 extern struct cpuAceKillerMove_StructD D_801BBBF0;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228E5C();
 extern s32 func_80229260();
@@ -101,7 +101,7 @@ typedef struct {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228E5C
 #undef func_80229260
@@ -114,7 +114,7 @@ typedef struct {
 #define func_8001EAD0 func_8001EAD0__cpuAceKillerMove_8115ac48
 #define func_8001EB64 func_8001EB64__cpuAceKillerMove_8115ac48
 #define func_8001EF38 func_8001EF38__cpuAceKillerMove_8115ac48
-#define func_80228C20 func_80228C20__cpuAceKillerMove_8115ac48
+#define battleAngleToOpponent battleAngleToOpponent__cpuAceKillerMove_8115ac48
 #define func_80228D90 func_80228D90__cpuAceKillerMove_8115ac48
 #define func_80228E5C func_80228E5C__cpuAceKillerMove_8115ac48
 #define func_80229260 func_80229260__cpuAceKillerMove_8115ac48
@@ -159,7 +159,7 @@ struct cpuAceKillerMove_StructD {
 };
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228E5C();
 extern s32 func_80229260();
@@ -243,8 +243,8 @@ void cpuAceKillerMove(struct cpuAceKillerMove_StructA *arg0, s32 arg1) {
                         arg0->unk9A = 1;
                         W(a1, 0x328, u8) = 3;
                         W(a1, 0x329, u8) = 0;
-                        sp3C = func_8001EB64(func_80228C20(arg0) + 0x1000) * 80.0f / 20.0;
-                        direction = (s16)(func_8001EF38(sp3C, func_8001EAD0(func_80228C20(arg0) + 0x1000) * 80.0f / 20.0) - sp34) & 0x1FFF;
+                        sp3C = func_8001EB64(battleAngleToOpponent(arg0) + 0x1000) * 80.0f / 20.0;
+                        direction = (s16)(func_8001EF38(sp3C, func_8001EAD0(battleAngleToOpponent(arg0) + 0x1000) * 80.0f / 20.0) - sp34) & 0x1FFF;
                         W(a1, 0x32A, s16) = direction;
                         return;
                     }
@@ -332,8 +332,8 @@ void cpuAceKillerMove(struct cpuAceKillerMove_StructA *arg0, s32 arg1) {
                             arg0->unk90 = arg0->unk90 + 1;
                             W(a1, 0x328, u8) = 3;
                             W(a1, 0x329, u8) = 0;
-                            sp3C = func_8001EB64(func_80228C20(arg0) + 0x800) * 80.0f / 20.0;
-                            direction = (s16)(func_8001EF38(sp3C, func_8001EAD0(func_80228C20(arg0) + 0x800) * 80.0f / 20.0) - sp34) & 0x1FFF;
+                            sp3C = func_8001EB64(battleAngleToOpponent(arg0) + 0x800) * 80.0f / 20.0;
+                            direction = (s16)(func_8001EF38(sp3C, func_8001EAD0(battleAngleToOpponent(arg0) + 0x800) * 80.0f / 20.0) - sp34) & 0x1FFF;
                             W(a1, 0x32A, s16) = direction;
                             if ((W(a1, 0x38, u32) >> 31) != 0 && BF(a1)->c3 != 0) {
                                 arg0->unk92 = 4;
@@ -359,7 +359,7 @@ void cpuAceKillerMove(struct cpuAceKillerMove_StructA *arg0, s32 arg1) {
                     ((struct cpuAceKillerMove_StructD *)&D_801BBBF0)->unkB94 > 45.0f) {
                     W(sp30, 2, s16) = 0x2000;
                 }
-                ang = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+                ang = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
                 W(sp30, 6, s16) = -func_8001EB64(ang) * 80.0f;
                 W(sp30, 8, s16) = func_8001EAD0(ang) * 80.0f;
             }
@@ -376,7 +376,7 @@ void cpuAceKillerMove(struct cpuAceKillerMove_StructA *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228E5C
 #undef func_80229260
@@ -395,7 +395,7 @@ void cpuAceKillerMove(struct cpuAceKillerMove_StructA *arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuAceKillerMove
 #define func_8001EB64 func_8001EB64__cpuAceKillerMove
 #define func_8001EF38 func_8001EF38__cpuAceKillerMove
-#define func_80228C20 func_80228C20__cpuAceKillerMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuAceKillerMove
 #define func_80228D90 func_80228D90__cpuAceKillerMove
 #define func_80228E5C func_80228E5C__cpuAceKillerMove
 #define func_80229260 func_80229260__cpuAceKillerMove
@@ -410,7 +410,7 @@ void cpuAceKillerMove(struct cpuAceKillerMove_StructA *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228E5C
 #undef func_80229260
@@ -436,8 +436,8 @@ struct cpuAceKillerChooseAttack_Struct {
 };
 
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, u8);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, u8);
+extern s32 battleRand(s32);
 
 void cpuAceKillerChooseAttack(struct cpuAceKillerChooseAttack_Struct *arg0, struct cpuAceKillerChooseAttack_Struct *arg1, struct cpuAceKillerChooseAttack_Struct *arg2) {
     if (((arg2->unk30 << 0xB) >> 0x1E) != 0) {
@@ -446,14 +446,14 @@ void cpuAceKillerChooseAttack(struct cpuAceKillerChooseAttack_Struct *arg0, stru
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = arg0->unk9A | 2;
-        func_80229CE0(arg0, arg1, (u8) func_8022B640(2));
+        battleCpuPickTechnique(arg0, arg1, (u8) battleRand(2));
     } else {
-        if (func_8022B640(2) == 0) {
+        if (battleRand(2) == 0) {
             arg1->unk2D8 = 0;
         } else {
             arg1->unk2D8 = 1;
         }
-        func_80229CE0(arg0, arg1, (u8) func_8022B640(2));
+        battleCpuPickTechnique(arg0, arg1, (u8) battleRand(2));
         arg0->unk93 = arg0->unk92;
         arg0->unk92 = 0;
     }
@@ -492,7 +492,7 @@ void cpuAceKillerAttackThinkInit(struct cpuAceKillerAttackThinkInit_Struct *arg0
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     cpuAceKillerChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuAceKillerAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuAceKillerAttackThink);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuAceKillerAttackThink
@@ -577,7 +577,7 @@ void cpuAceKillerAttackThink(struct cpuAceKillerAttackThink_Self *arg0, s32 arg1
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = (void *)D_8038D8A8;
-        func_800058DC((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a3, a2)) {

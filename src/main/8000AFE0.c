@@ -747,7 +747,7 @@ typedef struct func_8000BC78_Global {
     u8 pad0[0x4290];
     func_8000BC78_Vtx *vtx;
 } func_8000BC78_Global;
-extern func_8000BC78_Header *func_8000522C(u16, s32);
+extern func_8000BC78_Header *resSegToAddr(u16, s32);
 
 #define gVtxPtr (((func_8000BC78_Global *)D_800892B0)->vtx)
 
@@ -887,10 +887,10 @@ void func_8000BC78(func_8000BC78_Arg *arg0) {
     func_8000C4A8_StructCmd *gfx;
 
     if (arg0->unk2C != NULL) {
-        hdr = func_8000522C(arg0->unk2C->unk0, arg0->unk2C->unk28);
+        hdr = resSegToAddr(arg0->unk2C->unk0, arg0->unk2C->unk28);
         flags = arg0->unk2C->unk24;
     } else {
-        hdr = func_8000522C(arg0->unk30->unk0, arg0->unk30->unk28);
+        hdr = resSegToAddr(arg0->unk30->unk0, arg0->unk30->unk28);
         flags = arg0->unk30->unk24;
     }
     gDPSetTextureImage(D_8008D5BC++, 0, 2, 1, 0x04000000);
@@ -1251,7 +1251,7 @@ typedef struct dobjDraw_StructObj {
     dobjDraw_StructSub *unk2C, *unk30;
 } dobjDraw_StructObj;
 extern s32 func_80005204(u16);
-extern s32 func_8000671C(void);
+extern s32 gmtxAlloc(void);
 extern void func_8000BC78(dobjDraw_StructObj *);
 extern dobjDraw_StructGfx D_80043750, D_80043758;
 extern s32 D_801BCD48;
@@ -1372,7 +1372,7 @@ void dobjDraw(dobjDraw_StructObj *arg0) {
     dobjDraw_StructGfx *t0, *t5;
     dobjDraw_StructSub *t3;
     t5 = NULL; t1 = 0; a2 = 0; t0 = NULL;
-    arg0->unk1C = func_8000671C();
+    arg0->unk1C = gmtxAlloc();
     if (arg0->unk2C != NULL) t3 = arg0->unk2C; else t3 = arg0->unk30;
     if (arg0->unk2C != NULL) {
         if (arg0->unk2C->unk58 != 0) G2(0xDB060010, func_80005204(arg0->unk2C->unk58) + 0x80000000);

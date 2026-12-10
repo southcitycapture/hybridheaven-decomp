@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s32 func_801CC540();
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550(void *, void *);
 extern u8 D_801BC025[];
 extern u8 D_801D33EC[];
@@ -11,7 +11,7 @@ struct func_801D4068_StructA;
 extern struct func_801D3718_Struct D_801E14B8;
 extern u8 D_801E14A8;
 extern struct func_801D3788_StructObject *D_8008DA88[];
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801D3FD8(s32 arg0);
 void func_801D4068(struct func_801D4068_StructA *arg0);
 
@@ -29,11 +29,11 @@ void func_801D33EC(struct func_801D33EC_Struct2 *arg0, struct func_801D33EC_Stru
     struct func_801D33EC_Struct3 *q;
     if (D_801DB388 == 0) {
         if (func_801CC540() != 0) {
-            func_800058DC(arg0, D_801D33EC);
+            gobjSetMidProc(arg0, D_801D33EC);
             return;
         }
         if (D_801DB374 != 0) {
-            func_80006214((s32)arg0);
+            gobjCollectDobjs((s32)arg0);
             func_8013A28C(D_8008DA88, *(func_801D33EC_Struct0 *)D_801DB374);
             q = arg0->unk5C;
             q->unk76 = 1;

@@ -4,10 +4,10 @@
 #define D_8017E484 D_8017E484__obj052Init
 #define D_8017E494 D_8017E494__obj052Init
 #define D_801BBCCC D_801BBCCC__obj052Init
-#define D_801BEB50 D_801BEB50__obj052Init
-#define func_800058DC func_800058DC__obj052Init
-#define func_80005E44 func_80005E44__obj052Init
-#define func_80006214 func_80006214__obj052Init
+#define gMapMarkers gMapMarkers__obj052Init
+#define gobjSetMidProc gobjSetMidProc__obj052Init
+#define dobjCreate dobjCreate__obj052Init
+#define gobjCollectDobjs gobjCollectDobjs__obj052Init
 #define func_8012C784 func_8012C784__obj052Init
 #define func_8012C89C func_8012C89C__obj052Init
 #define func_801302CC func_801302CC__obj052Init
@@ -27,14 +27,14 @@ typedef struct T_D_8017E494 { /* size >= 0x10 */
     /* 0x00C */ f32 *unkC; /* 1 use */
 } T_D_8017E494;
 extern T_D_8017E494 D_8017E494;
-typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
+typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x63];
     /* 0x063 */ u8 unk63; /* 18 uses */
     /* 0x064 */ u8 pad64[0x50];
-} T_func_80107830_a0;
-extern struct T_func_80107830_a0 *D_801BBCCC;
-extern s32 D_801BEB50;
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
+} T_bootSoundInit_a0;
+extern struct T_bootSoundInit_a0 *D_801BBCCC;
+extern s32 gMapMarkers;
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 func_801302CC();
 void obj052Main(s32 arg0, s32 arg1);
 
@@ -67,8 +67,8 @@ typedef struct obj052Init_StructA {
     u8 pad23[0xD];
     obj052Init_StructB *unk30;
 } obj052Init_StructA;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 extern void func_8012C784(s32, s32, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 D_8017B3E0;
@@ -77,10 +77,10 @@ extern s32 D_8017B3E0;
 #undef D_8017E484
 #undef D_8017E494
 #undef D_801BBCCC
-#undef D_801BEB50
-#undef func_800058DC
-#undef func_80005E44
-#undef func_80006214
+#undef gMapMarkers
+#undef gobjSetMidProc
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_8012C784
 #undef func_8012C89C
 #undef func_801302CC
@@ -89,13 +89,13 @@ extern s32 D_8017B3E0;
 #define D_8017E484 D_8017E484__obj052Init_3411d235
 #define D_8017E494 D_8017E494__obj052Init_3411d235
 #define D_801BBCCC D_801BBCCC__obj052Init_3411d235
-#define D_801BEB50 D_801BEB50__obj052Init_3411d235
+#define gMapMarkers gMapMarkers__obj052Init_3411d235
 #define T_D_8016379C T_D_8016379C__obj052Init_3411d235
 #define T_D_8017E494 T_D_8017E494__obj052Init_3411d235
-#define T_func_80107830_a0 T_func_80107830_a0__obj052Init_3411d235
-#define func_800058DC func_800058DC__obj052Init_3411d235
-#define func_80005E44 func_80005E44__obj052Init_3411d235
-#define func_80006214 func_80006214__obj052Init_3411d235
+#define T_bootSoundInit_a0 T_bootSoundInit_a0__obj052Init_3411d235
+#define gobjSetMidProc gobjSetMidProc__obj052Init_3411d235
+#define dobjCreate dobjCreate__obj052Init_3411d235
+#define gobjCollectDobjs gobjCollectDobjs__obj052Init_3411d235
 #define func_8012C784 func_8012C784__obj052Init_3411d235
 #define func_8012C89C func_8012C89C__obj052Init_3411d235
 #define func_801302CC func_801302CC__obj052Init_3411d235
@@ -118,14 +118,14 @@ typedef struct T_D_8017E494 { /* size >= 0x10 */
     /* 0x00C */ f32 *unkC; /* 1 use */
 } T_D_8017E494;
 extern T_D_8017E494 D_8017E494;
-typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
+typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x63];
     /* 0x063 */ u8 unk63; /* 18 uses */
     /* 0x064 */ u8 pad64[0x50];
-} T_func_80107830_a0;
-extern struct T_func_80107830_a0 *D_801BBCCC;
-extern s32 D_801BEB50;
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
+} T_bootSoundInit_a0;
+extern struct T_bootSoundInit_a0 *D_801BBCCC;
+extern s32 gMapMarkers;
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
 extern s32 func_801302CC();
 void obj052Main(s32 arg0, s32 arg1);
 
@@ -158,8 +158,8 @@ typedef struct obj052Init_StructA {
     u8 pad23[0xD];
     obj052Init_StructB *unk30;
 } obj052Init_StructA;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 extern void func_8012C784(s32, s32, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern s32 D_8017B3E0;
@@ -170,13 +170,13 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
 
     sp54 = D_8017E494;
     if (D_801BBCCC->unk63 != 0) {
-        func_80005E44(arg0, &D_8017E484);
-        func_80005E44(arg0, &D_8017E484);
+        dobjCreate(arg0, &D_8017E484);
+        dobjCreate(arg0, &D_8017E484);
         for (i = 0; i < 3; i++) {
-            ((T_D_8017E494 *)&D_801BEB50)[i] = sp54;
-            func_80005E44(arg0, &D_8017E484);
+            ((T_D_8017E494 *)&gMapMarkers)[i] = sp54;
+            dobjCreate(arg0, &D_8017E484);
         }
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         arg1[0]->unk22 = 0;
         arg1[0]->unk30->unk30 = (s32)&D_8017B3E0 | 0x40000000;
         arg1[0]->unk30->unk24 |= 0x100;
@@ -230,20 +230,20 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
             arg1[i + 2]->unk30->unk20 = 0.3f;
             func_8012C89C(arg0, i + 2, 0x3F3, 0);
         }
-        func_800058DC(arg0, (void (*)(void))obj052Main);
+        gobjSetMidProc(arg0, (void (*)(void))obj052Main);
     }
 }
 #undef D_8017B3E0
 #undef D_8017E484
 #undef D_8017E494
 #undef D_801BBCCC
-#undef D_801BEB50
+#undef gMapMarkers
 #undef T_D_8016379C
 #undef T_D_8017E494
-#undef T_func_80107830_a0
-#undef func_800058DC
-#undef func_80005E44
-#undef func_80006214
+#undef T_bootSoundInit_a0
+#undef gobjSetMidProc
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_8012C784
 #undef func_8012C89C
 #undef func_801302CC
@@ -254,10 +254,10 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
 #define D_8017E484 D_8017E484__obj052Init
 #define D_8017E494 D_8017E494__obj052Init
 #define D_801BBCCC D_801BBCCC__obj052Init
-#define D_801BEB50 D_801BEB50__obj052Init
-#define func_800058DC func_800058DC__obj052Init
-#define func_80005E44 func_80005E44__obj052Init
-#define func_80006214 func_80006214__obj052Init
+#define gMapMarkers gMapMarkers__obj052Init
+#define gobjSetMidProc gobjSetMidProc__obj052Init
+#define dobjCreate dobjCreate__obj052Init
+#define gobjCollectDobjs gobjCollectDobjs__obj052Init
 #define func_8012C784 func_8012C784__obj052Init
 #define func_8012C89C func_8012C89C__obj052Init
 #define func_801302CC func_801302CC__obj052Init
@@ -266,10 +266,10 @@ void obj052Init(s32 arg0, obj052Init_StructA **arg1) {
 #undef D_8017E484
 #undef D_8017E494
 #undef D_801BBCCC
-#undef D_801BEB50
-#undef func_800058DC
-#undef func_80005E44
-#undef func_80006214
+#undef gMapMarkers
+#undef gobjSetMidProc
+#undef dobjCreate
+#undef gobjCollectDobjs
 #undef func_8012C784
 #undef func_8012C89C
 #undef func_801302CC
@@ -304,12 +304,12 @@ struct obj052Main_StructD {
     struct obj052Main_StructC *p26C;
 };
 
-extern void func_800058DC(s32 arg0, void (*arg1)(void));
-void func_8013DC38(s32 arg0, s32 arg1);
+extern void gobjSetMidProc(s32 arg0, void (*arg1)(void));
+void mapViewStart(s32 arg0, s32 arg1);
 extern s32 mainIsHiRes();
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
-extern s32 func_80116E80(u16);
+extern s32 camera_create(u16);
 extern s32 func_801302CC();
 extern struct obj052Main_StructD D_801BBBF0;
 extern f32 D_801BEB40;
@@ -324,7 +324,7 @@ void obj052Main(s32 arg0, s32 arg1) {
     D_801BEB48 = 0.0f;
     D_801BEB4C = 0;
     D_801BEB4E = 0;
-    func_80116E80(0x20);
+    camera_create(0x20);
     if (mainIsHiRes() == 0) {
         D_801BBBF0.p26C->p2C->x0 = 0xC5;
         D_801BBBF0.p26C->p2C->x2 = 0x8F;
@@ -352,28 +352,28 @@ void obj052Main(s32 arg0, s32 arg1) {
     D_801BBBF0.p26C->p2C->f48 = 0.0f;
     D_801BBBF0.p26C->p2C->f4C = func_8001EAD0(-0x800);
     D_801BBBF0.p26C->p2C->f54 = func_8001EB64(-0x800);
-    func_800058DC(arg0, (void (*)(void))func_8013DC38);
+    gobjSetMidProc(arg0, (void (*)(void))mapViewStart);
 }
 
 
-extern void func_8013DC60();
+extern void mapViewUpdate();
 
-void func_8013DC38(s32 arg0, s32 arg1) {
-    func_800058DC(arg0, func_8013DC60);
+void mapViewStart(s32 arg0, s32 arg1) {
+    gobjSetMidProc(arg0, mapViewUpdate);
 }
 
 
-#define D_8017E170 D_8017E170__func_8013DC60
-#define D_8017E404 D_8017E404__func_8013DC60
-#define D_801BBBF0 D_801BBBF0__func_8013DC60
-#define D_801BEB50 D_801BEB50__func_8013DC60
-#define func_8001F718 func_8001F718__func_8013DC60
-#define func_80108280 func_80108280__func_8013DC60
-#define func_80119F9C func_80119F9C__func_8013DC60
-#define func_80126944 func_80126944__func_8013DC60
-#define obj052Main_StructB obj052Main_StructB__func_8013DC60
-#define obj052Main_StructC obj052Main_StructC__func_8013DC60
-#define obj052Main_StructD obj052Main_StructD__func_8013DC60
+#define gMapRoomOffsets gMapRoomOffsets__mapViewUpdate
+#define gMapViewParams gMapViewParams__mapViewUpdate
+#define D_801BBBF0 D_801BBBF0__mapViewUpdate
+#define gMapMarkers gMapMarkers__mapViewUpdate
+#define func_8001F718 func_8001F718__mapViewUpdate
+#define roomGetAreaRoomCode roomGetAreaRoomCode__mapViewUpdate
+#define camGetViewAngles camGetViewAngles__mapViewUpdate
+#define func_80126944 func_80126944__mapViewUpdate
+#define obj052Main_StructB obj052Main_StructB__mapViewUpdate
+#define obj052Main_StructC obj052Main_StructC__mapViewUpdate
+#define obj052Main_StructD obj052Main_StructD__mapViewUpdate
 struct obj052Main_StructB {
     s16 x0;
     s16 x2;
@@ -402,10 +402,10 @@ struct obj052Main_StructD {
     struct obj052Main_StructC *p26C;
 };
 extern struct obj052Main_StructD D_801BBBF0;
-extern s32 D_801BEB50;
+extern s32 gMapMarkers;
 
 
-struct func_8013DC60_S30 {
+struct mapViewUpdate_S30 {
     u8 pad0[4];
     f32 f4;
     f32 f8;
@@ -413,71 +413,71 @@ struct func_8013DC60_S30 {
     s16 pad10;
     s16 s12;
 };
-struct func_8013DC60_Obj {
+struct mapViewUpdate_Obj {
     u8 pad0[0x22];
     u8 f22;
     u8 pad23[0xD];
-    struct func_8013DC60_S30 *p30;
+    struct mapViewUpdate_S30 *p30;
 };
-struct func_8013DC60_E {
+struct mapViewUpdate_E {
     u8 pad0[0x2C];
-    struct func_8013DC60_S30 *p2C;
+    struct mapViewUpdate_S30 *p2C;
 };
-struct func_8013DC60_F {
+struct mapViewUpdate_F {
     u8 pad0[0x44];
     f32 f44;
 };
-struct func_8013DC60_Ent {
+struct mapViewUpdate_Ent {
     s32 a;
     f32 *p4;
     f32 *p8;
     f32 *pC;
 };
-struct func_8013DC60_W {
+struct mapViewUpdate_W {
     u8 pad0[8];
     s32 f8;
 };
-struct func_8013DC60_P {
+struct mapViewUpdate_P {
     s16 x;
     s16 y;
 };
 extern s32 func_80126944();
 extern s32 func_8001F718();
-extern s32 func_80108280();
-extern void func_80119F9C(s16 *, s16 *);
-extern Vec3s D_8017E170[][10];
-extern struct func_8013DC60_P D_8017E404[];
+extern s32 roomGetAreaRoomCode();
+extern void camGetViewAngles(s16 *, s16 *);
+extern Vec3s gMapRoomOffsets[][10];
+extern struct mapViewUpdate_P gMapViewParams[];
 
 #define G(T, off) (*(T *)((u8 *)&D_801BBBF0 + (off)))
-#define E0 G(struct func_8013DC60_E *, 0xE0)
+#define E0 G(struct mapViewUpdate_E *, 0xE0)
 #define OBJ(i) arg1[i]
 #define CAM D_801BBBF0.p26C->p2C
 
 #undef CAM
-#undef D_8017E170
-#undef D_8017E404
+#undef gMapRoomOffsets
+#undef gMapViewParams
 #undef D_801BBBF0
-#undef D_801BEB50
+#undef gMapMarkers
 #undef E0
 #undef G
 #undef func_8001F718
-#undef func_80108280
-#undef func_80119F9C
+#undef roomGetAreaRoomCode
+#undef camGetViewAngles
 #undef func_80126944
 #undef obj052Main_StructB
 #undef obj052Main_StructC
 #undef obj052Main_StructD
-#define D_8017E170 D_8017E170__func_8013DC60_196d7d51
-#define D_8017E404 D_8017E404__func_8013DC60_196d7d51
-#define D_801BBBF0 D_801BBBF0__func_8013DC60_196d7d51
-#define D_801BEB50 D_801BEB50__func_8013DC60_196d7d51
-#define func_8001F718 func_8001F718__func_8013DC60_196d7d51
-#define func_80108280 func_80108280__func_8013DC60_196d7d51
-#define func_80119F9C func_80119F9C__func_8013DC60_196d7d51
-#define func_80126944 func_80126944__func_8013DC60_196d7d51
-#define obj052Main_StructB obj052Main_StructB__func_8013DC60_196d7d51
-#define obj052Main_StructC obj052Main_StructC__func_8013DC60_196d7d51
-#define obj052Main_StructD obj052Main_StructD__func_8013DC60_196d7d51
+#define gMapRoomOffsets gMapRoomOffsets__mapViewUpdate_196d7d51
+#define gMapViewParams gMapViewParams__mapViewUpdate_196d7d51
+#define D_801BBBF0 D_801BBBF0__mapViewUpdate_196d7d51
+#define gMapMarkers gMapMarkers__mapViewUpdate_196d7d51
+#define func_8001F718 func_8001F718__mapViewUpdate_196d7d51
+#define roomGetAreaRoomCode roomGetAreaRoomCode__mapViewUpdate_196d7d51
+#define camGetViewAngles camGetViewAngles__mapViewUpdate_196d7d51
+#define func_80126944 func_80126944__mapViewUpdate_196d7d51
+#define obj052Main_StructB obj052Main_StructB__mapViewUpdate_196d7d51
+#define obj052Main_StructC obj052Main_StructC__mapViewUpdate_196d7d51
+#define obj052Main_StructD obj052Main_StructD__mapViewUpdate_196d7d51
 struct obj052Main_StructB {
     s16 x0;
     s16 x2;
@@ -506,10 +506,10 @@ struct obj052Main_StructD {
     struct obj052Main_StructC *p26C;
 };
 extern struct obj052Main_StructD D_801BBBF0;
-extern s32 D_801BEB50;
+extern s32 gMapMarkers;
 
 
-struct func_8013DC60_StructPosition {
+struct mapViewUpdate_StructPosition {
     u8 pad0[4];
     f32 f4;
     f32 f8;
@@ -517,46 +517,46 @@ struct func_8013DC60_StructPosition {
     s16 pad10;
     s16 s12;
 };
-struct func_8013DC60_StructObject {
+struct mapViewUpdate_StructObject {
     u8 pad0[0x22];
     u8 f22;
     u8 pad23[0xD];
-    struct func_8013DC60_StructPosition *p30;
+    struct mapViewUpdate_StructPosition *p30;
 };
-struct func_8013DC60_StructEntity {
+struct mapViewUpdate_StructEntity {
     u8 pad0[0x2C];
-    struct func_8013DC60_StructPosition *p2C;
+    struct mapViewUpdate_StructPosition *p2C;
 };
-struct func_8013DC60_StructHeight {
+struct mapViewUpdate_StructHeight {
     u8 pad0[0x44];
     f32 f44;
 };
-struct func_8013DC60_StructEntry {
+struct mapViewUpdate_StructEntry {
     s32 a;
     f32 *p4;
     f32 *p8;
     f32 *pC;
 };
-struct func_8013DC60_StructWindow {
+struct mapViewUpdate_StructWindow {
     u8 pad0[8];
     s32 f8;
 };
-struct func_8013DC60_StructPair {
+struct mapViewUpdate_StructPair {
     s16 x;
     s16 y;
 };
 extern s32 func_80126944();
 extern s32 func_8001F718();
-extern s16 func_80108280(void);
-extern void func_80119F9C(s16 *, s16 *);
-extern Vec3s D_8017E170[][10];
-extern struct func_8013DC60_StructPair D_8017E404[];
+extern s16 roomGetAreaRoomCode(void);
+extern void camGetViewAngles(s16 *, s16 *);
+extern Vec3s gMapRoomOffsets[][10];
+extern struct mapViewUpdate_StructPair gMapViewParams[];
 
 #define G(T, off) (*(T *)((u8 *)&D_801BBBF0 + (off)))
-#define E0 G(struct func_8013DC60_StructEntity *, 0xE0)
+#define E0 G(struct mapViewUpdate_StructEntity *, 0xE0)
 #define CAM D_801BBBF0.p26C->p2C
 
-void func_8013DC60(u32 arg0, struct func_8013DC60_StructObject **arg1) {
+void mapViewUpdate(u32 arg0, struct mapViewUpdate_StructObject **arg1) {
     s32 i;
     u16 room;
     u16 sub;
@@ -577,14 +577,14 @@ void func_8013DC60(u32 arg0, struct func_8013DC60_StructObject **arg1) {
     if (G(u16, 0x18E) != 0) {
         return;
     }
-    if (G(struct func_8013DC60_StructWindow *, 0x58)->f8 != 0) {
+    if (G(struct mapViewUpdate_StructWindow *, 0x58)->f8 != 0) {
         return;
     }
     if ((G(u16, 0xA0) & 0x4000) && G(u8, 0x39F) == 0) {
         G(u8, 0x39C) = G(u8, 0x39C) + 1;
         G(u8, 0x39C) = G(u8, 0x39C) & 1;
     }
-    arg0 = func_80108280();
+    arg0 = roomGetAreaRoomCode();
     i = (s32)arg0 >> 8;
     sub = arg0 & 0xFF;
     if ((room = i) == 0 || sub == 0) {
@@ -597,24 +597,24 @@ void func_8013DC60(u32 arg0, struct func_8013DC60_StructObject **arg1) {
     arg1[0]->f22 = 1;
     arg1[1]->f22 = 1;
     if (func_801302CC() == 0) {
-        D_801BEB40 = (E0->p2C->f4 + D_8017E170[room - 1][sub - 1].x) * 0.1;
-        if (G(struct func_8013DC60_StructHeight *, 0xDC)->f44 == 0.0f) {
-            D_801BEB44 = E0->p2C->f8 + D_8017E170[room - 1][sub - 1].y;
+        D_801BEB40 = (E0->p2C->f4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.1;
+        if (G(struct mapViewUpdate_StructHeight *, 0xDC)->f44 == 0.0f) {
+            D_801BEB44 = E0->p2C->f8 + gMapRoomOffsets[room - 1][sub - 1].y;
         }
-        D_801BEB48 = (E0->p2C->fC + D_8017E170[room - 1][sub - 1].z) * 0.1;
+        D_801BEB48 = (E0->p2C->fC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.1;
         D_801BEB4C = E0->p2C->s12;
     } else {
-        D_801BEB40 = (E0->p2C->f4 + D_8017E170[room - 1][sub - 1].x) * 0.075;
-        if (G(struct func_8013DC60_StructHeight *, 0xDC)->f44 == 0.0f) {
-            D_801BEB44 = E0->p2C->f8 + D_8017E170[room - 1][sub - 1].y;
+        D_801BEB40 = (E0->p2C->f4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.075;
+        if (G(struct mapViewUpdate_StructHeight *, 0xDC)->f44 == 0.0f) {
+            D_801BEB44 = E0->p2C->f8 + gMapRoomOffsets[room - 1][sub - 1].y;
         }
-        D_801BEB48 = (E0->p2C->fC + D_8017E170[room - 1][sub - 1].z) * 0.075;
+        D_801BEB48 = (E0->p2C->fC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.075;
         D_801BEB4C = E0->p2C->s12;
     }
     if (G(u8, 0x17) == 1) {
         D_801BEB4E = 0x1800;
     } else {
-        func_80119F9C(&D_801BEB4E, &otherAngle);
+        camGetViewAngles(&D_801BEB4E, &otherAngle);
     }
     if (func_801302CC() == 0) {
         arg1[0]->p30->f4 = func_8001EB64((s16)(D_801BEB4E + 0xB80)) * 100.0f;
@@ -634,21 +634,21 @@ void func_8013DC60(u32 arg0, struct func_8013DC60_StructObject **arg1) {
         arg1[1]->p30->s12 = D_801BEB4C;
     }
     for (i = 0; i != 3; i++) {
-        if (((struct func_8013DC60_StructEntry *)&D_801BEB50)[i].a != 0) {
+        if (((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].a != 0) {
             arg1[i + 2]->f22 = 1;
             if (func_801302CC() == 0) {
-                arg1[i + 2]->p30->f4 = (*((struct func_8013DC60_StructEntry *)&D_801BEB50)[i].p4 + D_8017E170[room - 1][sub - 1].x) * 0.1 + func_8001EB64((s16)(D_801BEB4E + 0xB80)) * 100.0f;
-                arg1[i + 2]->p30->f8 = *((struct func_8013DC60_StructEntry *)&D_801BEB50)[i].p8 + D_8017E170[room - 1][sub - 1].y;
-                arg1[i + 2]->p30->fC = (*((struct func_8013DC60_StructEntry *)&D_801BEB50)[i].pC + D_8017E170[room - 1][sub - 1].z) * 0.1 + func_8001EAD0((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.1 + func_8001EB64((s16)(D_801BEB4E + 0xB80)) * 100.0f;
+                arg1[i + 2]->p30->f8 = *((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p8 + gMapRoomOffsets[room - 1][sub - 1].y;
+                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.1 + func_8001EAD0((s16)(D_801BEB4E + 0xB80)) * 100.0f;
             } else {
-                arg1[i + 2]->p30->f4 = (*((struct func_8013DC60_StructEntry *)&D_801BEB50)[i].p4 + D_8017E170[room - 1][sub - 1].x) * 0.075 + func_8001EB64((s16)(D_801BEB4E + 0xA00)) * 120.0f;
-                arg1[i + 2]->p30->f8 = *((struct func_8013DC60_StructEntry *)&D_801BEB50)[i].p8 + D_8017E170[room - 1][sub - 1].y;
-                arg1[i + 2]->p30->fC = (*((struct func_8013DC60_StructEntry *)&D_801BEB50)[i].pC + D_8017E170[room - 1][sub - 1].z) * 0.075 + func_8001EAD0((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+                arg1[i + 2]->p30->f4 = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p4 + gMapRoomOffsets[room - 1][sub - 1].x) * 0.075 + func_8001EB64((s16)(D_801BEB4E + 0xA00)) * 120.0f;
+                arg1[i + 2]->p30->f8 = *((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].p8 + gMapRoomOffsets[room - 1][sub - 1].y;
+                arg1[i + 2]->p30->fC = (*((struct mapViewUpdate_StructEntry *)&gMapMarkers)[i].pC + gMapRoomOffsets[room - 1][sub - 1].z) * 0.075 + func_8001EAD0((s16)(D_801BEB4E + 0xA00)) * 120.0f;
             }
         }
     }
-    CAM->f28 = D_8017E404[room - 1].x;
-    CAM->f2C = D_8017E404[room - 1].y;
+    CAM->f28 = gMapViewParams[room - 1].x;
+    CAM->f2C = gMapViewParams[room - 1].y;
     CAM->f34 = D_801BEB40 - 1.0f;
     CAM->f38 = D_801BEB44 - 100.0f;
     CAM->f3C = D_801BEB48;
@@ -669,50 +669,50 @@ void func_8013DC60(u32 arg0, struct func_8013DC60_StructObject **arg1) {
 #undef G
 #undef E0
 #undef CAM
-#undef D_8017E170
-#undef D_8017E404
+#undef gMapRoomOffsets
+#undef gMapViewParams
 #undef D_801BBBF0
-#undef D_801BEB50
+#undef gMapMarkers
 #undef func_8001F718
-#undef func_80108280
-#undef func_80119F9C
+#undef roomGetAreaRoomCode
+#undef camGetViewAngles
 #undef func_80126944
 #undef obj052Main_StructB
 #undef obj052Main_StructC
 #undef obj052Main_StructD
 #define CAM D_801BBBF0.p26C->p2C
-#define D_8017E170 D_8017E170__func_8013DC60
-#define D_8017E404 D_8017E404__func_8013DC60
-#define D_801BBBF0 D_801BBBF0__func_8013DC60
-#define D_801BEB50 D_801BEB50__func_8013DC60
-#define E0 G(struct func_8013DC60_E *, 0xE0)
+#define gMapRoomOffsets gMapRoomOffsets__mapViewUpdate
+#define gMapViewParams gMapViewParams__mapViewUpdate
+#define D_801BBBF0 D_801BBBF0__mapViewUpdate
+#define gMapMarkers gMapMarkers__mapViewUpdate
+#define E0 G(struct mapViewUpdate_E *, 0xE0)
 #define G(T, off) (*(T *)((u8 *)&D_801BBBF0 + (off)))
-#define func_8001F718 func_8001F718__func_8013DC60
-#define func_80108280 func_80108280__func_8013DC60
-#define func_80119F9C func_80119F9C__func_8013DC60
-#define func_80126944 func_80126944__func_8013DC60
-#define obj052Main_StructB obj052Main_StructB__func_8013DC60
-#define obj052Main_StructC obj052Main_StructC__func_8013DC60
-#define obj052Main_StructD obj052Main_StructD__func_8013DC60
+#define func_8001F718 func_8001F718__mapViewUpdate
+#define roomGetAreaRoomCode roomGetAreaRoomCode__mapViewUpdate
+#define camGetViewAngles camGetViewAngles__mapViewUpdate
+#define func_80126944 func_80126944__mapViewUpdate
+#define obj052Main_StructB obj052Main_StructB__mapViewUpdate
+#define obj052Main_StructC obj052Main_StructC__mapViewUpdate
+#define obj052Main_StructD obj052Main_StructD__mapViewUpdate
 #undef G
 #undef E0
 #undef OBJ
 #undef CAM
-#undef D_8017E170
-#undef D_8017E404
+#undef gMapRoomOffsets
+#undef gMapViewParams
 #undef D_801BBBF0
-#undef D_801BEB50
+#undef gMapMarkers
 #undef func_8001F718
-#undef func_80108280
-#undef func_80119F9C
+#undef roomGetAreaRoomCode
+#undef camGetViewAngles
 #undef func_80126944
 #undef obj052Main_StructB
 #undef obj052Main_StructC
 #undef obj052Main_StructD
 
 
-extern s32 D_801BEB50;
-extern s32 D_801BEB80;
+extern s32 gMapMarkers;
+extern s32 gPakDir1;
 
 struct func_8013E570_Struct {
     s32 unk0;
@@ -725,12 +725,12 @@ s32 func_8013E570(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   struct func_8013E570_Struct *var_v1;
   struct func_8013E570_Struct *var_v2;
- var_v1 = (struct func_8013E570_Struct *) (&D_801BEB50); var_v2 = (struct func_8013E570_Struct *) (&D_801BEB80); while (1) { if (var_v1->unk0 == 0) { var_v1->unkC = arg4;
+ var_v1 = (struct func_8013E570_Struct *) (&gMapMarkers); var_v2 = (struct func_8013E570_Struct *) (&gPakDir1); while (1) { if (var_v1->unk0 == 0) { var_v1->unkC = arg4;
       var_v1->unk0 = arg0;
       var_v1->unk4 = arg2;
       var_v1->unk8 = arg3;
       return 1;
-      var_v1 = (struct func_8013E570_Struct *) (&D_801BEB50);
+      var_v1 = (struct func_8013E570_Struct *) (&gMapMarkers);
     }
     var_v1++;
     if (var_v1 == var_v2)
@@ -744,7 +744,7 @@ s32 func_8013E570(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
 s32 func_8013E5C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 i;
-    struct func_8013E570_Struct *arr = (struct func_8013E570_Struct *)&D_801BEB50;
+    struct func_8013E570_Struct *arr = (struct func_8013E570_Struct *)&gMapMarkers;
 
     for (i = 0; i < 3; i++) {
         if (arg0 == arr[i].unk0) {
@@ -962,4 +962,4 @@ const u8 D_8018E67C[0x14] =
     "Impulse\241\270Unit\000\000\000"
     "\000\000\000";
 /* hh-owned-pool obj052Init 8018E690 8018E69C */
-/* hh-owned-pool func_8013DC60 8018E6A0 8018E6C0 */
+/* hh-owned-pool mapViewUpdate 8018E6A0 8018E6C0 */

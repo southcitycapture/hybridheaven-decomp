@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 D_80228C20(func_80228C20_StructArg *);
+extern s32 D_80228C20(battleAngleToOpponent_StructArg *);
 
 typedef struct func_802290C8_Struct {
     u8 pad0[0x9C];
@@ -30,9 +30,9 @@ void func_802290C8(func_802290C8_Struct *arg0, func_802290C8_StructOut *arg1, u8
         v1 = 0;
     }
     if (arg0->unk9C & arg2) {
-        a0 = (s16)(D_80228C20((func_80228C20_StructArg *)arg0) + v1 + a3 + 0x800) & 0x1FFF;
+        a0 = (s16)(D_80228C20((battleAngleToOpponent_StructArg *)arg0) + v1 + a3 + 0x800) & 0x1FFF;
     } else {
-        a0 = (s16)(D_80228C20((func_80228C20_StructArg *)arg0) + v1 + a3 - 0x800) & 0x1FFF;
+        a0 = (s16)(D_80228C20((battleAngleToOpponent_StructArg *)arg0) + v1 + a3 - 0x800) & 0x1FFF;
     }
     arg1->unk6 = -func_8001EB64(a0) * 40.0f;
     arg1->unk8 = func_8001EAD0(a0) * 40.0f;

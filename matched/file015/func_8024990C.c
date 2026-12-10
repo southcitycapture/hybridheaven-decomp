@@ -16,7 +16,7 @@ typedef struct func_8024990C_Obj {
 } func_8024990C_Obj;
 
 extern s32 func_80010550(s32, s32);
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_80249970();
 
 void func_8024990C(func_8024990C_Obj *arg0, func_8024990C_Inner **arg1) {
@@ -25,6 +25,6 @@ void func_8024990C(func_8024990C_Obj *arg0, func_8024990C_Inner **arg1) {
     tmp = arg0->unk5C;
     func_80010550(arg1, tmp);
     if (((*arg1)->unk2C)->unk4 >= 80.0f) {
-        func_800058DC(arg0, func_80249970);
+        gobjSetMidProc(arg0, func_80249970);
     }
 }

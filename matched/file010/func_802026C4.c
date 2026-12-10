@@ -58,11 +58,11 @@ void func_802026C4(func_802026C4_StructA *arg0, func_802026C4_StructO **arg1) {
 
     s = *(func_802026C4_StructS *)D_80164F40;
     s.unk4 = 0x80000C00;
-    func_80005E44(arg0, &s);
-    func_80005E44(arg0, &s);
-    func_80005E44(arg0, &s);
-    func_80005E44(arg0, &s);
-    func_80006214(arg0);
+    dobjCreate(arg0, &s);
+    dobjCreate(arg0, &s);
+    dobjCreate(arg0, &s);
+    dobjCreate(arg0, &s);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xCE, 4);
     arg1[0]->unk30->unk24 = 0x13;
     arg1[0]->unk30->unk30 = func_8000C3B0(arg1[0]);

@@ -11,6 +11,6 @@ struct func_80241264_Struct {
 void func_80241264(struct func_80241264_Struct *arg0, s32 arg1) {
     if (func_80133A24(3) != 0) {
         arg0->unk90 = 0x20;
-        func_800058DC(arg0, func_802412A8);
+        gobjSetMidProc(arg0, func_802412A8);
     }
 }

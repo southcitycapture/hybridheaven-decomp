@@ -5,7 +5,7 @@ typedef struct {
 } func_80011958_Gfx;
 extern func_80011958_Gfx *D_8008D5BC;
 extern s32 mainIsHiRes(void);
-extern s32 func_8000522C(u16, s32);
+extern s32 resSegToAddr(u16, s32);
 struct func_80013730_Struct1 {
     f32 unk0;
     f32 unk4;
@@ -111,8 +111,8 @@ void func_80013828(struct func_80013730_Struct0 *arg0) {
     if (x < 0) {
         x = arg0->unk2C->unk15 * arg0->unk2C->unk17 * 32 + x;
     }
-    p1 = (u8 *)func_8000522C(arg0->unk2C->unk1E, arg0->unk2C->unk20);
-    p2 = (u16 *)func_8000522C(arg0->unk2C->unk1E, arg0->unk2C->unk24);
+    p1 = (u8 *)resSegToAddr(arg0->unk2C->unk1E, arg0->unk2C->unk20);
+    p2 = (u16 *)resSegToAddr(arg0->unk2C->unk1E, arg0->unk2C->unk24);
 
     ty = x / 32;
     for (j = 0; j < 9; j++) {

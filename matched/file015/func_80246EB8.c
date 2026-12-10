@@ -5,7 +5,7 @@ struct func_802466A4_Vec {
     s32 z;
 };
 extern struct func_802466A4_Vec D_8025294C;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 func_80011140(s32, s32, struct func_802466A4_Vec, s32);
 extern void func_801339D0(s32);
 extern s32 func_80133A24(s32);
@@ -38,6 +38,6 @@ void func_80246EB8(func_80246EB8_Struct *arg0, s32 arg1) {
     if (func_80133A24(0x73) != 0) {
         func_801339D0(0x73);
         arg0->f90 = 0;
-        func_800058DC(arg0, func_80246F44);
+        gobjSetMidProc(arg0, func_80246F44);
     }
 }

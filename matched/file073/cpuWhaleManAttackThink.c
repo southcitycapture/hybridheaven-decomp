@@ -65,7 +65,7 @@ void cpuWhaleManAttackThink(struct cpuWhaleManAttackThink_Obj *arg0, struct cpuW
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = (void *)D_8038D98C;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {

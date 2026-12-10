@@ -14,7 +14,7 @@ extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s32 cpuGoldfishManChooseAttack();
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void cpuGoldfishManAttackThink(void *, s32);
 
 void cpuGoldfishManAttackThinkInit(struct cpuGoldfishManAttackThinkInit_Struct *arg0, s32 arg1) {
@@ -35,5 +35,5 @@ void cpuGoldfishManAttackThinkInit(struct cpuGoldfishManAttackThinkInit_Struct *
     arg0->unk93 = 0;
     arg0->unk98 = 5;
     cpuGoldfishManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuGoldfishManAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuGoldfishManAttackThink);
 }

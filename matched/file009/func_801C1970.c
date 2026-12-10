@@ -28,7 +28,7 @@ typedef struct func_801C2300_StructGlobal {
     u16 unkF0C;
 } func_801C2300_StructGlobal;
 #define G ((func_801C2300_StructGlobal *)D_801BBBF0)
-extern void func_800058DC(void *a, void *b);
+extern void gobjSetMidProc(void *a, void *b);
 struct func_801C1B38_Sub {
     u8 pad[0x78];
     s16 unk78;
@@ -56,23 +56,23 @@ void func_801C1970(void *arg0, s32 arg1)
         switch (G->unk190) {
         case 0:
         case 5:
-            func_800058DC(arg0, func_802488E8);
+            gobjSetMidProc(arg0, func_802488E8);
             break;
         case 1:
         case 4:
         case 6:
-            func_800058DC(arg0, func_801C1A34);
+            gobjSetMidProc(arg0, func_801C1A34);
             break;
         case 2:
             D_801BBBF0[0x230] = 0;
-            func_800058DC(arg0, func_801C2580);
+            gobjSetMidProc(arg0, func_801C2580);
             break;
         case 3:
-            func_800058DC(arg0, func_801C3070);
+            gobjSetMidProc(arg0, func_801C3070);
             break;
         }
     } else {
         G->unk18E = 0;
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
     }
 }

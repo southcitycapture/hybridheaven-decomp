@@ -14,7 +14,7 @@ extern s32 D_8008EE78;
 extern s8 D_8008EE80;
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80017BB8();
 void func_8001C0B0(u8, u16, u8, s32);
 s32 func_8001D394(u8, u16);
@@ -75,6 +75,6 @@ void func_8001A0A4(s32 arg0, s32 arg1) {
             D_8008EBEC = 1;
         }
         D_8008EE78 = TAB[CUR].unk8;
-        func_800058DC(arg0, func_80017BB8);
+        gobjSetMidProc(arg0, func_80017BB8);
     }
 }

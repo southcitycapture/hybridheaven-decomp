@@ -5,8 +5,8 @@ typedef struct func_80245588_StructObj {
 } func_80245588_StructObj;
 extern u8 D_801BBBF0[];
 extern s32 D_801C2F0C(s32, void *);
-extern void func_800058DC(void *, s32);
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3B5C();
@@ -83,8 +83,8 @@ void func_80245588(func_80245588_StructObj *arg0, s32 arg1)
         G->f1FC = D_80258AC4;
         func_8011AAF4(D_802587C0, 0x24C, arg0, 0, 1, 0.0f, G->f1E8, G->f1EC, G->f1F0, 0.0f, G->f1F4, G->f1F8, G->f1FC, 0.0f, 35.0f, -1, -1);
         arg0->counter = 0;
-        func_80020718(7);
-        func_800058DC(arg0, func_80245758);
+        sndPlay(7);
+        gobjSetMidProc(arg0, func_80245758);
       }
     }
   }

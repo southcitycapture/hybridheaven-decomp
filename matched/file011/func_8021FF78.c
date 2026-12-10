@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801BBCCC;
-struct func_8021F9C8_Struct {
+struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
     u8 pad1[0x30 - 0x4];
@@ -11,22 +11,22 @@ struct func_8021F9C8_Struct {
     u8 pad3[0x392 - 0x329];
     u8 unk392;
 };
-extern struct func_8021F9C8_Struct D_801BC03C;
-extern struct func_8021F9C8_Struct D_801BC3D8;
+extern struct battleFighterQuickStep_Struct D_801BC03C;
+extern struct battleFighterQuickStep_Struct D_801BC3D8;
 extern u8 D_8022560C(void *);
-struct func_8021E52C_Struct {
+struct battleFighterTurnToOpponent_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern struct func_8021E52C_Struct D_80225664(s32, s32);
+extern struct battleFighterTurnToOpponent_Struct D_80225664(s32, s32);
 extern s32 func_80010550(s32, s32);
-extern s32 func_80011140(s32, s32, struct func_8021E52C_Struct, s32);
+extern s32 func_80011140(s32, s32, struct battleFighterTurnToOpponent_Struct, s32);
 extern void func_8013A28C();
 extern void func_802237B0(s32, s32);
 extern void func_80224E00(s32, s16);
 
-extern struct func_8021E52C_Struct func_802256E4();
+extern struct battleFighterTurnToOpponent_Struct func_802256E4();
 
 struct func_8021FF78_StructRot {
     u8 pad[0x12];
@@ -67,7 +67,7 @@ void func_8021FF78(s32 arg0, s32 arg1)
     struct func_8021FF78_StructState *state;
     s32 turn;
     union {
-        struct func_8021E52C_Struct raw;
+        struct battleFighterTurnToOpponent_Struct raw;
         struct func_8021FF78_StructVector fields;
     } valueStorage;
 #define value valueStorage.raw
@@ -115,7 +115,7 @@ void func_8021FF78(s32 arg0, s32 arg1)
             rot->angle += angle;
             rot->angle &= 0x1FFF;
             func_80224E00(arg0, angle);
-            *(struct func_8021E52C_Struct *)dest = value;
+            *(struct battleFighterTurnToOpponent_Struct *)dest = value;
             func_8013A28C(arg1, value);
             func_80010550(arg1, (s32)cmd);
             return;

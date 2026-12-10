@@ -3,8 +3,8 @@ extern s32 D_8017AE98;
 extern u8 D_8038D840[];
 extern s32 D_8038D850;
 extern struct func_801E26A4_Node *D_8038D854;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 
 struct func_801E47A4_Data {
@@ -35,8 +35,8 @@ struct func_801E47A4_Node {
 s32 func_801E47A4(s32 arg0, s32 arg1) {
     struct func_801E47A4_Node **v;
 
-    func_80005E44(D_8038D850, D_8038D840);
-    func_80006214(D_8038D850);
+    dobjCreate(D_8038D850, D_8038D840);
+    gobjCollectDobjs(D_8038D850);
     func_8012C89C(D_8038D850, 0, 0x463, 0);
     v = &D_8038D854;
     (*v)->unk0->unk2C->unk4 = 0.0f;

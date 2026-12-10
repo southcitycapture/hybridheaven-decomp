@@ -16,7 +16,7 @@ struct obj085Init_StructG {
     u8 unkF32, unkF33, unkF34, unkF35;
 };
 extern struct obj085Init_StructG D_801BBBF0;
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_80133A24(u16);
 extern void func_801C3B10(s32);
@@ -59,7 +59,7 @@ void func_80246C0C(struct func_80246C0C_Obj *arg0, struct func_80246C0C_N **arg1
     }
     if (sp50 >= 0x2D) {
         if (sp50 == 0x2D) {
-            func_80020718(0x14F);
+            sndPlay(0x14F);
         }
         idx = 3 - arg0->unk92;
         t = arg1[idx]->unk30;
@@ -74,7 +74,7 @@ void func_80246C0C(struct func_80246C0C_Obj *arg0, struct func_80246C0C_N **arg1
             } else {
                 ((struct func_80246C0C_G *)&D_801BBBF0)->unk6 = 0;
             }
-            func_80020718(0x65C);
+            sndPlay(0x65C);
             ((struct func_80246C0C_G *)&D_801BBBF0)->unk3A6 = 0;
             ((struct func_80246C0C_G *)&D_801BBBF0)->unk4 = 0x2D;
             func_8012FE50(0x1E, ((struct func_80246C0C_G *)&D_801BBBF0)->unk4, 1, 1, 1);

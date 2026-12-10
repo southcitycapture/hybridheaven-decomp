@@ -36,7 +36,7 @@ The last line is a summary for a progress line. --baseline fails (exit 1) when a
 import argparse, collections, json, multiprocessing, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shift_build import Elf, HH, SYMFILES, ASSERT, SHN_ABS, parse_script, Graph
-import shift_fixup
+import shift_build, shift_fixup
 
 OUT = "build/shift/probe"
 RTYPE = {2: "R_MIPS_32", 4: "R_MIPS_26", 5: "R_MIPS_HI16", 6: "R_MIPS_LO16"}
@@ -58,14 +58,19 @@ def link_inputs(build):
 
 def link(script, args, tag):
     ld, elf = "%s/%s.ld" % (OUT, tag), "%s/%s.elf" % (OUT, tag)
-    open(ld, "w").write(script)
-    r = subprocess.run(["mips-linux-gnu-ld", "-T", ld] + args + ["--emit-relocs", "-o", elf], capture_output=True, text=True)
-    return (elf if r.returncode == 0 else None), r.stderr[-2000:]
+    def once(sc):
+        open(ld, "w").write(sc)
+        r = subprocess.run(["mips-linux-gnu-ld", "-T", ld] + args + ["--emit-relocs", "-o", elf], capture_output=True,
+                           text=True, timeout=600)
+        return (elf if r.returncode == 0 else None), r.stderr[-2000:]
+    return once(script)
 
 
 def name_kind(n):
-    if re.match(r'(func_|D_|B_)[0-9A-F]{8}__', n): return "alias"
-    if re.match(r'\w+__(func_|D_|B_|jtbl_)[0-9A-F]{8}', n): return "qualified"
+    if shift_build.split_qualified(n): return "qualified"
+    a, _, b = n.partition("__")
+    if b and shift_build.is_label(a) and shift_build.is_label(b): return "alias"     # srcbuild's X__func_Y
+    n = shift_build.addr_name(n)                       # a given name (symnames.py) counts as its address name
     for p in ("func_", "jtbl_", ".L", "D_", "B_"):
         if n.startswith(p): return p
     return "named"
@@ -101,7 +106,7 @@ def census(base, segs, script, firstwins, covered=frozenset()):
     for n, v, x, i in base.sym:
         if (i & 15) == 3 or not n: continue
         if x in sec_seg: labels[v].add(sec_seg[x])
-        elif x == SHN_ABS and re.match(r'(func_|D_|B_|jtbl_|\.L)[0-9A-F]{8}', n): labels[v].add("abs")
+        elif x == SHN_ABS and shift_build.is_label(n): labels[v].add("abs")
     F = collections.defaultdict(lambda: collections.Counter())           # owner segment -> category -> count
     D = collections.defaultdict(list)                                    # owner segment -> findings
     reloc_place = collections.defaultdict(set)
@@ -242,8 +247,7 @@ def main():
     todo = sorted(segs) if a.all or not a.segments else a.segments.split(",")
     G.update(script=script, args=args, base=base, segs=segs, refs=refs, region=region, fixups=fixups)
     jobs = [(s, p) for s in todo for p in pads]
-    with multiprocessing.get_context("fork").Pool(max(1, a.j)) as pool:
-        res = pool.map(pad_job, jobs, chunksize=1)
+    res = shift_build.pool_map(pad_job, jobs, a.j)
     R = collections.defaultdict(dict)
     for seg, pad, nf, found in res: R[seg][pad] = (nf, found)
     out = dict(build=a.build, pads=pads, segments={})

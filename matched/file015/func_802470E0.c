@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern void *D_8025A2A0;
 extern u16 D_80010550();
 
@@ -16,8 +16,8 @@ void func_802470E0(struct func_802470E0_Struct *arg0, s32 arg1) {
 
     D_80010550(arg1, t, arg0, arg1);
     if (arg0->unk90++ >= 0x28) {
-        func_80005700(D_8025A2A0);
-        func_80005700(D_8025A2A4);
+        gobjDestroy(D_8025A2A0);
+        gobjDestroy(D_8025A2A4);
         func_80133980(0x73);
     }
 }

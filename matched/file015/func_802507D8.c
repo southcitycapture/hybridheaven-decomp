@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80005700();
+extern void gobjDestroy();
 
 
 void func_802507D8(func_802507D8_Struct *arg0, void *arg1)
@@ -13,6 +13,6 @@ void func_802507D8(func_802507D8_Struct *arg0, void *arg1)
   temp_v0 = temp_v1 != 0;
   if (temp_v1 != 0)
   {
-    func_80005700();
+    gobjDestroy();
   }
 }

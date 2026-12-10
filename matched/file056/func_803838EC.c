@@ -35,7 +35,7 @@ case1:
     if (func_80133A24(0x13B) != 0) {
         (*arg1)->unk30->unk4B -= 2;
         if ((*arg1)->unk30->unk4B < 2) {
-            func_80005700(arg0);
+            gobjDestroy(arg0);
         }
     }
 end:;

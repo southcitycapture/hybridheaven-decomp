@@ -25,7 +25,7 @@ void func_802442FC(struct func_802442FC_Struct *arg0, s32 arg1) {
             D_8025C704 = 1;
             D_8025C6FA = 0;
             D_8025C6FD = 0;
-            func_800058DC(arg0, func_80242E5C);
+            gobjSetMidProc(arg0, func_80242E5C);
         }
         func_8012A94C(arg0, 0x40);
     }

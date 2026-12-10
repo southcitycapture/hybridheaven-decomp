@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuCloneFemaleMoveInit();
 extern void cpuCloneFemaleAttackThinkInit();
-u32 D_8038DCC0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuCloneFemaleMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuCloneFemaleAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DCC0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuCloneFemaleMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuCloneFemaleAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 extern s32 D_801BBCCC;
-extern s32 func_8022B640();
+extern s32 battleRand();
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_802294BC();
 extern void func_80229500(u8 *);
-extern void func_80229CE0();
+extern void battleCpuPickTechnique();
 extern void func_8022A834();
 extern void cpuCloneFemaleMove();
 extern void cpuCloneFemaleChooseAttack(void *, void *, void *);
@@ -40,7 +40,7 @@ void cpuCloneFemaleMoveInit(s32 arg0, s32 arg1)
     func_80229500();
     ((struct cpuCloneFemaleMoveInit_Struct *) arg0)->unk98 = 5;
   }
-  func_800058DC(new_var, &cpuCloneFemaleMove);
+  gobjSetMidProc(new_var, &cpuCloneFemaleMove);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuCloneFemaleMove
@@ -50,7 +50,7 @@ void cpuCloneFemaleMoveInit(s32 arg0, s32 arg1)
 #define func_8001EAD0 func_8001EAD0__cpuCloneFemaleMove
 #define func_8001EB64 func_8001EB64__cpuCloneFemaleMove
 #define func_8010843C func_8010843C__cpuCloneFemaleMove
-#define func_80228C20 func_80228C20__cpuCloneFemaleMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuCloneFemaleMove
 #define func_80228D90 func_80228D90__cpuCloneFemaleMove
 #define func_802291FC func_802291FC__cpuCloneFemaleMove
 #define func_802292D0 func_802292D0__cpuCloneFemaleMove
@@ -148,7 +148,7 @@ extern u8 D_801BBCAC;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 extern s32 func_802291FC(void *, void *, void *, s32);
 extern void func_802292D0(void *, void *);
@@ -211,7 +211,7 @@ void cpuCloneFemaleMove(struct cpuCloneFemaleMove_StructO *arg0, s32 arg1) {
                     }
                 }
                 if (G.unkB94 > 60.0f) {
-                    sp5E = (s16)(func_80228C20(arg0) + sp56) & 0x1FFF;
+                    sp5E = (s16)(battleAngleToOpponent(arg0) + sp56) & 0x1FFF;
                     sp50->unk6 = (s32)(-func_8001EB64(sp5E) * 80.0f);
                     sp50->unk8 = (s32)(func_8001EAD0(sp5E) * 80.0f);
                     return;
@@ -230,14 +230,14 @@ void cpuCloneFemaleMove(struct cpuCloneFemaleMove_StructO *arg0, s32 arg1) {
                 }
                 hi = G.unk30 % 160;
                 if (hi < 0x30) {
-                    if (func_8010843C(sp44->unk2C->unk4, sp44->unk2C->unk8, sp44->unk2C->unkC, (func_8001EB64((s16)((s16)(s32)((f32)func_80228C20(arg0) + 2048.0f * sp58) & 0x1FFF)) * 20.0f) + sp44->unk2C->unk4, sp44->unk2C->unk8, (func_8001EAD0((s16)((s16)(s32)((f32)func_80228C20(arg0) + 2048.0f * sp58) & 0x1FFF)) * 20.0f) + sp44->unk2C->unkC) == 0) {
-                        sp5E = (s16)(s32)((f32)func_80228C20(arg0) + 2048.0f * sp58 + (f32)sp56) & 0x1FFF;
+                    if (func_8010843C(sp44->unk2C->unk4, sp44->unk2C->unk8, sp44->unk2C->unkC, (func_8001EB64((s16)((s16)(s32)((f32)battleAngleToOpponent(arg0) + 2048.0f * sp58) & 0x1FFF)) * 20.0f) + sp44->unk2C->unk4, sp44->unk2C->unk8, (func_8001EAD0((s16)((s16)(s32)((f32)battleAngleToOpponent(arg0) + 2048.0f * sp58) & 0x1FFF)) * 20.0f) + sp44->unk2C->unkC) == 0) {
+                        sp5E = (s16)(s32)((f32)battleAngleToOpponent(arg0) + 2048.0f * sp58 + (f32)sp56) & 0x1FFF;
                         sp50->unk6 = (s32)(-func_8001EB64(sp5E) * 80.0f);
                         sp50->unk8 = (s32)(func_8001EAD0(sp5E) * 80.0f);
                     }
                 } else if ((hi >= 0x50) && (hi < 0x80)) {
-                    if (func_8010843C(sp44->unk2C->unk4, sp44->unk2C->unk8, sp44->unk2C->unkC, (func_8001EB64((s16)((s16)(s32)((f32)func_80228C20(arg0) - 2048.0f * sp58) & 0x1FFF)) * 20.0f) + sp44->unk2C->unk4, sp44->unk2C->unk8, (func_8001EAD0((s16)((s16)(s32)((f32)func_80228C20(arg0) - 2048.0f * sp58) & 0x1FFF)) * 20.0f) + sp44->unk2C->unkC) == 0) {
-                        sp5E = (s16)(s32)((f32)func_80228C20(arg0) + (-2048.0f * sp58) + (f32)sp56) & 0x1FFF;
+                    if (func_8010843C(sp44->unk2C->unk4, sp44->unk2C->unk8, sp44->unk2C->unkC, (func_8001EB64((s16)((s16)(s32)((f32)battleAngleToOpponent(arg0) - 2048.0f * sp58) & 0x1FFF)) * 20.0f) + sp44->unk2C->unk4, sp44->unk2C->unk8, (func_8001EAD0((s16)((s16)(s32)((f32)battleAngleToOpponent(arg0) - 2048.0f * sp58) & 0x1FFF)) * 20.0f) + sp44->unk2C->unkC) == 0) {
+                        sp5E = (s16)(s32)((f32)battleAngleToOpponent(arg0) + (-2048.0f * sp58) + (f32)sp56) & 0x1FFF;
                     }
                     sp50->unk6 = (s32)(-func_8001EB64(sp5E) * 80.0f);
                     sp50->unk8 = (s32)(func_8001EAD0(sp5E) * 80.0f);
@@ -314,7 +314,7 @@ void cpuCloneFemaleMove(struct cpuCloneFemaleMove_StructO *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_802291FC
 #undef func_802292D0
@@ -336,12 +336,12 @@ void cpuCloneFemaleChooseAttack(void *a0, void *a1, void *a2) {
         arg1->unk2D8 = 0xC;
         arg1->unk2D9 = 0x18;
     } else {
-        if (func_8022B640(2) == 0) {
+        if (battleRand(2) == 0) {
             arg1->unk2D8 = 0;
         } else {
             arg1->unk2D8 = 1;
         }
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     }
     arg0->unkA1 = arg1->unk2D8;
     arg0->unkA2 = arg1->unk2D9;
@@ -374,7 +374,7 @@ void cpuCloneFemaleAttackThinkInit(struct cpuCloneFemaleAttackThinkInit_Struct *
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     cpuCloneFemaleChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuCloneFemaleAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuCloneFemaleAttackThink);
 }
 
 #undef cpuCloneFemaleAttackThink
@@ -449,7 +449,7 @@ void cpuCloneFemaleAttackThink(struct cpuCloneFemaleAttackThink_StructObj *arg0,
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = D_8038DA4C;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, var_a1, var_a2) != 0) {

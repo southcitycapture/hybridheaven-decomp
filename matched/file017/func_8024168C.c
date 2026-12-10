@@ -21,8 +21,8 @@ extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32
 extern void func_80133980(u16);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern s32 func_801C2F0C(u16, void *);
-extern void func_80020718(s32);
-extern void func_800058DC(void *, void *);
+extern void sndPlay(s32);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80241784(s32, s32);
 
 typedef struct func_8024168C_Arg0 {
@@ -36,7 +36,7 @@ void func_8024168C(func_8024168C_Arg0 *arg0, s32 arg1) {
         func_80133980(arg0->unkA2);
         func_8012D918(arg0, 0x2F8, 9, 0, 0);
         func_801C2F0C(1, 0);
-        func_80020718(0x14E);
-        func_800058DC(arg0, (void *)func_80241784);
+        sndPlay(0x14E);
+        gobjSetMidProc(arg0, (void *)func_80241784);
     }
 }

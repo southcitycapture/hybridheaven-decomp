@@ -12,7 +12,7 @@ typedef struct func_80126B14_Struct {
 } func_80126B14_Struct;
 
 extern s32 D_8008D558[];
-extern u16 **D_80171CEC[];
+extern u16 **gKindTable[];
 
 s32 func_80126B14(func_80126B14_Struct *arg0, s32 arg1, u16 arg2, u16 arg3) {
     u16 a;
@@ -39,7 +39,7 @@ s32 func_80126B14(func_80126B14_Struct *arg0, s32 arg1, u16 arg2, u16 arg3) {
     }
     arg0->unk72 = arg2;
     if (arg0->unk8C == 0) {
-        a = D_80171CEC[arg3][0][0] & 0xFFFFFFF;
+        a = gKindTable[arg3][0][0] & 0xFFFFFFF;
         if (a != 0) {
             if (func_801267B8(a, 0x3000) != 1) {
                 D_801BBBF0.unk181 = 1;
@@ -49,7 +49,7 @@ s32 func_80126B14(func_80126B14_Struct *arg0, s32 arg1, u16 arg2, u16 arg3) {
         }
     }
     arg0->unk8C = arg1;
-    a = D_80171CEC[arg3][0][1] & 0xFFFFFFF;
+    a = gKindTable[arg3][0][1] & 0xFFFFFFF;
     if (a != 0) {
         if (func_801267B8(a, 0x3000) != 1) {
             D_801BBBF0.unk181 = 1;

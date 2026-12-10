@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801CE330(void *a0, s32 a1, f32 a2, f32 a3, f32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, s32 a11, s32 a12, s32 a13, s32 a14, f32 a15, s32 a16);
-extern void func_800058DC(void *a0, void *a1);
+extern void gobjSetMidProc(void *a0, void *a1);
 struct func_8037118C_Struct {
     u8 pad[0x4C];
     u16 unk4C;
@@ -52,7 +52,7 @@ void func_803714B4(func_803714B4_Struct *arg0, s32 arg1) {
         break;
     default:
         arg0->flags = 0x8000;
-        func_800058DC(arg0, cb);
+        gobjSetMidProc(arg0, cb);
     }
-    func_800058DC(arg0, cb);
+    gobjSetMidProc(arg0, cb);
 }

@@ -37,7 +37,7 @@ extern struct func_80241094_StructA *D_801BBCD0;
 extern s16 func_801FD284(s16, s16, f32);
 extern s32 func_801C3044();
 extern s32 func_801C2F0C(u16, void *);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 
 void func_80241094(struct func_80241094_StructC *arg0, void *arg1) {
     struct func_80241094_StructD sp18;
@@ -48,6 +48,6 @@ void func_80241094(struct func_80241094_StructC *arg0, void *arg1) {
         sp18.unk4 = 0x0168002D;
         sp18.unk8 = 3.0f;
         func_801C2F0C(4, &sp18);
-        func_800058DC(arg0, &func_80241144);
+        gobjSetMidProc(arg0, &func_80241144);
     }
 }

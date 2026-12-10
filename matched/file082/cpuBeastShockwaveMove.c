@@ -24,7 +24,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8022559C();
-extern s32 func_80228C20(void *, void *, void *);
+extern s32 battleAngleToOpponent(void *, void *, void *);
 extern s32 func_80228D90();
 extern s32 func_80228E5C();
 extern void func_802292D0(void *, void *);
@@ -122,7 +122,7 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                 if (a->u30.b.bf22 == 2) {
                     a->u30.b.bf22 = 0;
                 }
-                sp2E = (s16)(func_80228C20(arg0, a, &G) + sp2C) & 0x1FFF;
+                sp2E = (s16)(battleAngleToOpponent(arg0, a, &G) + sp2C) & 0x1FFF;
                 if (G.unkB90 < 45.0f && G.unkB90 > 25.0f && a->unk6 >= 100) {
                     if (func_80228D90(arg0, a, &G) != 0 && arg0->unkC->unk98 != 0 && b->u30.b.bf11 == 0) {
                         sp28->unk4 = 0x8000;

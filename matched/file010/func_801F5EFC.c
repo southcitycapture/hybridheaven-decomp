@@ -14,15 +14,15 @@ struct func_801F5EFC_StructOuter {
     struct func_801F5EFC_StructInner *unkC;
 };
 
-void func_80005700(void *);
-void func_800062F8(s32, s32);
-void func_80147450(void *);
+void gobjDestroy(void *);
+void dobjSetPriority(s32, s32);
+void gobjRestoreDobjDls(void *);
 extern s32 func_801FA570(void *);
 
 void func_801F5EFC(struct func_801F5EFC_StructOuter *arg0, s32 arg1) {
     func_801FA570(arg0->unkC->unkA8);
-    func_800062F8(arg0->unkC->unk24, 0x80000900);
-    func_80147450(arg0->unkC);
+    dobjSetPriority(arg0->unkC->unk24, 0x80000900);
+    gobjRestoreDobjDls(arg0->unkC);
     arg0->unkC->unkAD = 0;
-    func_80005700(arg0);
+    gobjDestroy(arg0);
 }

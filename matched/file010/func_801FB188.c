@@ -1,12 +1,12 @@
 #include "context.h"
 
 struct func_801FB2FC_Obj;
-extern void func_80005700(s32);
-extern void func_80145310(s32, s32, s32);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjDestroy(s32);
+extern void dobjSetPaletteColors(s32, s32, s32);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001F74C(void *);
-extern s32 func_800058DC(s32, void *);
+extern s32 gobjSetMidProc(s32, void *);
 void func_801FB2FC(s32 arg0, struct func_801FB2FC_Obj **arg1);
 
 struct func_801FB188_StructC { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
@@ -24,12 +24,12 @@ void func_801FB188(s32 arg0, struct func_801FB188_StructO **arg1) {
     f32 k;
     func_8001F74C((void *)arg0);
     if (D_801BBCDC != 0) {
-        func_80005E44((void *)arg0, &D_80164F40);
-        func_80006214((void *)arg0);
+        dobjCreate((void *)arg0, &D_80164F40);
+        gobjCollectDobjs((void *)arg0);
         func_8012C89C(arg0, 0, 0x225, 2);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (s32)D_80216F30 | 0x40000000;
-        func_80145310((s32)*arg1, 1, 0xD);
+        dobjSetPaletteColors((s32)*arg1, 1, 0xD);
         k = (0.30000001192092896f);
         (*arg1)->unk30->unk4 = ((struct func_801FB188_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk4;
         (*arg1)->unk30->unk8 = ((struct func_801FB188_StructG *)D_801BBBF0)->unkEC->unk24->unk2C->unk8 + (0.1);
@@ -39,7 +39,7 @@ void func_801FB188(s32 arg0, struct func_801FB188_StructO **arg1) {
         (*arg1)->unk30->unk20 = k;
         *(s16 *)((u8 *)(*arg1)->unk30 + 0x10) = -0x800;
     } else {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
-    func_800058DC(arg0, (void *)func_801FB2FC);
+    gobjSetMidProc(arg0, (void *)func_801FB2FC);
 }

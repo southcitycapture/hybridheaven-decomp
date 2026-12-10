@@ -5,7 +5,7 @@ struct cpuFile069AttackThinkInit_Struct {
     s32 unkC;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuFile069ChooseAttack(void *, void *, void *);
 extern s32 D_801BBCCC;
@@ -29,5 +29,5 @@ void cpuFile069AttackThinkInit(struct cpuFile069AttackThinkInit_Struct *arg0, vo
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuFile069ChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuFile069AttackThink);
+    gobjSetMidProc(arg0, cpuFile069AttackThink);
 }

@@ -34,7 +34,7 @@ void func_80386C0C(struct func_80386C0C_A *arg0, struct func_80386C0C_Out **arg1
     if (0xE - a < 0xA) {
         (*arg1)->unk30->unk4B -= 0x18;
         if ((*arg1)->unk30->unk4B < 0x18) {
-            func_80005700(arg0);
+            gobjDestroy(arg0);
         }
     }
 }

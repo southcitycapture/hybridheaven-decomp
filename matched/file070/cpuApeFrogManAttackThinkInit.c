@@ -8,7 +8,7 @@ struct cpuApeFrogManAttackThinkInit_Struct {
     u8 unk93;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 cpuApeFrogManChooseAttack();
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
@@ -32,5 +32,5 @@ void cpuApeFrogManAttackThinkInit(struct cpuApeFrogManAttackThinkInit_Struct *ar
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     cpuApeFrogManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuApeFrogManAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuApeFrogManAttackThink);
 }

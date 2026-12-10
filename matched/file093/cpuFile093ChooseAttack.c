@@ -25,10 +25,10 @@ struct cpuFile093ChooseAttack_StrB {
     u8 unk2D9;
     u8 pad2DA[0x2E0 - 0x2DA];
 };
-extern u32 func_8012C6B4(s32);
+extern u32 randInt(s32);
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 s32 cpuFile093ChooseAttack(struct cpuFile093ChooseAttack_StrA *arg0, struct cpuFile093ChooseAttack_StrB *arg1,
                   struct cpuFile093ChooseAttack_StrB *arg2) {
@@ -52,23 +52,23 @@ s32 cpuFile093ChooseAttack(struct cpuFile093ChooseAttack_StrA *arg0, struct cpuF
         arg1->unk2D8 = 2;
         arg0->unk9A |= 2;
         if (arg2->unk2 < 0x64) {
-            func_80229CE0(arg0, arg1, 2);
+            battleCpuPickTechnique(arg0, arg1, 2);
         } else {
-            func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+            battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
         }
     } else {
-        temp_v0 = func_8012C6B4(6);
+        temp_v0 = randInt(6);
         switch (temp_v0) {
         case 0:
         case 1:
             arg1->unk2D8 = 0;
-            func_80229CE0(arg0, arg1, 1);
+            battleCpuPickTechnique(arg0, arg1, 1);
             arg0->unk92 = 0;
             goto end;
         case 2:
         case 3:
             arg1->unk2D8 = 1;
-            func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+            battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
             arg0->unk92 = 1;
             goto end;
         case 4:
@@ -78,7 +78,7 @@ s32 cpuFile093ChooseAttack(struct cpuFile093ChooseAttack_StrA *arg0, struct cpuF
             goto end;
         case 5:
             arg1->unk2D8 = 2;
-            func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+            battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
             arg0->unk92 = 3;
             break;
         }

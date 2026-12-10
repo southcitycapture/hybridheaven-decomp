@@ -42,5 +42,5 @@ void func_80359858(func_80359858_StructArg *arg0, void *arg1) {
     func_80359698(arg0, arg1);
     func_801CBE90(arg0, arg1);
     func_800113D0(arg1, sp24 + 0x22);
-    func_800058DC(arg0, var_v0->unk324);
+    gobjSetMidProc(arg0, var_v0->unk324);
 }

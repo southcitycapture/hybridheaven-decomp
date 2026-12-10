@@ -23,8 +23,8 @@ struct cpuSickleManChooseAttack_Struct3 {
     u8 u2D9;
 };
 extern void func_802294BC(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 void cpuSickleManChooseAttack(void *arg0, void *arg1, void *arg2) {
     struct cpuSickleManChooseAttack_Struct1 *a0 = arg0;
@@ -35,10 +35,10 @@ void cpuSickleManChooseAttack(void *arg0, void *arg1, void *arg2) {
         a0->u9A = 8;
     } else if (a2->u385 < 8) {
         a1->u2D8 = 0;
-        func_80229CE0(a0, a1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(a0, a1, battleRand(2) & 0xFF);
     } else {
         a1->u2D8 = 0;
-        func_80229CE0(a0, a1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(a0, a1, battleRand(2) & 0xFF);
         a0->u93 = a0->u92 = 0;
     }
     a0->uA1 = a1->u2D8;

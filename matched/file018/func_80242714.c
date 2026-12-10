@@ -2,7 +2,7 @@
 
 struct func_80243D20_Top;
 extern struct func_80243D20_Top *D_8025C6F0;
-void func_800058DC(void *, void (*)());
+void gobjSetMidProc(void *, void (*)());
 extern void func_80020744(s16 arg0);
 extern void func_80243B94();
 extern void func_80243F68();
@@ -46,7 +46,7 @@ void *arg;
         dz = a->unkC - b->unkC;
         if (dx * dx + dz * dz < 3600.0f) {
             p->unk78 = 1;
-            func_800058DC(((struct func_80242714_Top *)arg), func_80243B94);
+            gobjSetMidProc(((struct func_80242714_Top *)arg), func_80243B94);
             return 1;
         }
     }
@@ -59,7 +59,7 @@ void *arg;
         if (D_8025C6E4 < (s32)(u8)D_8025C6FC) {
             func_80020744(0x279);
         }
-        func_800058DC(((struct func_80242714_Top *)arg), func_80243F68);
+        gobjSetMidProc(((struct func_80242714_Top *)arg), func_80243F68);
         return 1;
     }
     D_8025C6FD = 0;

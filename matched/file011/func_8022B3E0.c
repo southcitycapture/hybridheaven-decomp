@@ -43,7 +43,7 @@ typedef struct func_8022B3E0_StructArg {
     u8 pad4[0xB0 - 0xA9];
     void *unkB0;
 } func_8022B3E0_StructArg;
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 
 #define GG ((func_8022B3E0_StructG *)&D_801BBBF0)
 
@@ -67,6 +67,6 @@ void func_8022B3E0(func_8022B3E0_StructArg *arg0, s32 arg1) {
             arg0->unkA8 = 2;
             arg0->unk9A = 0;
         }
-        func_800058DC(arg0, arg0->unkB0);
+        gobjSetMidProc(arg0, arg0->unkB0);
     }
 }

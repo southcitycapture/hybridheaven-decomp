@@ -52,7 +52,7 @@ const u8 D_801E2560[0xC] =
 #define func_8002FC20 func_8002FC20__func_801BF1C0
 #define func_801084C4 func_801084C4__func_801BF1C0
 #define func_8011AAF4 func_8011AAF4__func_801BF1C0
-#define func_8011B260 func_8011B260__func_801BF1C0
+#define camGetEventId camGetEventId__func_801BF1C0
 #define func_80126944 func_80126944__func_801BF1C0
 #define func_801BF1A0 func_801BF1A0__func_801BF1C0
 #define func_801C5A1C func_801C5A1C__func_801BF1C0
@@ -121,7 +121,7 @@ f32 func_8001EB64(s16);
 f32 func_8002FC20(f32);
 s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-s32 func_8011B260(void);
+s32 camGetEventId(void);
 s32 func_80126944(void);
 extern s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern func_801BF1C0_Struct D_801BBBF0[];
@@ -194,7 +194,7 @@ extern u8 D_8021AFC8;
 #undef func_8002FC20
 #undef func_801084C4
 #undef func_8011AAF4
-#undef func_8011B260
+#undef camGetEventId
 #undef func_80126944
 #undef func_801BF1A0
 #undef func_801C5A1C
@@ -231,7 +231,7 @@ extern u8 D_8021AFC8;
 #define func_8002FC20 func_8002FC20__func_801BF1C0_a34c3a16
 #define func_801084C4 func_801084C4__func_801BF1C0_a34c3a16
 #define func_8011AAF4 func_8011AAF4__func_801BF1C0_a34c3a16
-#define func_8011B260 func_8011B260__func_801BF1C0_a34c3a16
+#define camGetEventId camGetEventId__func_801BF1C0_a34c3a16
 #define func_80126944 func_80126944__func_801BF1C0_a34c3a16
 #define func_801BF1A0 func_801BF1A0__func_801BF1C0_a34c3a16
 #define func_801BF1C0_Spl func_801BF1C0_Spl__func_801BF1C0_a34c3a16
@@ -306,7 +306,7 @@ f32 func_8001EB64(s16);
 f32 func_8002FC20(f32);
 s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-s32 func_8011B260(void);
+s32 camGetEventId(void);
 s32 func_80126944(void);
 s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern func_801BF1C0_Struct D_801BBBF0[];
@@ -366,7 +366,7 @@ void func_801BF1C0(void *arg0, s32 arg1) {
     f64 t;
 
     if (D_801BBBF0->unkDC != NULL && D_801BBBF0->unkDC->unk24 != 0 && D_801BBBF0->unkF5 != 0) {
-    if (func_8011B260() != 0) {
+    if (camGetEventId() != 0) {
         func_801BF1A0(0);
     }
     if (D_801BBBF0->unkBA2 != 0) {
@@ -832,7 +832,7 @@ void func_801BF1C0(void *arg0, s32 arg1) {
 #undef func_8002FC20
 #undef func_801084C4
 #undef func_8011AAF4
-#undef func_8011B260
+#undef camGetEventId
 #undef func_80126944
 #undef func_801BF1A0
 #undef func_801BF1C0_Spl
@@ -876,7 +876,7 @@ void func_801BF1C0(void *arg0, s32 arg1) {
 #define func_8002FC20 func_8002FC20__func_801BF1C0
 #define func_801084C4 func_801084C4__func_801BF1C0
 #define func_8011AAF4 func_8011AAF4__func_801BF1C0
-#define func_8011B260 func_8011B260__func_801BF1C0
+#define camGetEventId camGetEventId__func_801BF1C0
 #define func_80126944 func_80126944__func_801BF1C0
 #define func_801BF1A0 func_801BF1A0__func_801BF1C0
 #define func_801C5A1C func_801C5A1C__func_801BF1C0
@@ -915,7 +915,7 @@ void func_801BF1C0(void *arg0, s32 arg1) {
 #undef func_8002FC20
 #undef func_801084C4
 #undef func_8011AAF4
-#undef func_8011B260
+#undef camGetEventId
 #undef func_80126944
 #undef func_801BF1A0
 #undef func_801C5A1C

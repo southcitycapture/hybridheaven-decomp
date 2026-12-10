@@ -1,0 +1,70 @@
+#include "common.h"
+extern void gobjDestroy(void *);
+extern f32 func_8001EAD0(s16);
+extern f32 func_8001EB64(s16);
+
+
+typedef struct fxType7Main_StructC {
+    u8 pad0[0x18];
+    f32 unk18;
+    f32 unk1C;
+    u8 pad20[0x2A];
+    u8 unk4A;
+    u8 unk4B;
+} fxType7Main_StructC;
+typedef struct fxType7Main_StructB {
+    u8 pad0[0x30];
+    fxType7Main_StructC *unk30;
+} fxType7Main_StructB;
+typedef struct fxType7Main_StructA {
+    u8 pad0[0x24];
+    fxType7Main_StructB *unk24;
+    u8 pad28[0x6A];
+    s16 unk92;
+    f32 unk94;
+    u8 pad98[4];
+    f32 unk9C;
+} fxType7Main_StructA;
+void fxType7Main(fxType7Main_StructA *arg0, fxType7Main_StructB **arg1) {
+    f64 k;
+    f64 d;
+    f64 c2, k3, c3, d3;
+    f32 r;
+    if (arg0->unk94 < 1.0f) {
+        arg0->unk94 = arg0->unk94 + (0.01);
+    }
+    if (arg0->unk24->unk30->unk4A != 0) {
+        arg0->unk24->unk30->unk4A -= 5;
+    }
+    k = (0.0439453125);
+    arg0->unk92 += 0xA;
+    r = func_8001EAD0((s16)(arg0->unk92 / k));
+    k = (0.0439453125);
+    d = (0.002);
+    (*arg1)->unk30->unk18 = arg0->unk94 * ((0.02) + d * r);
+    if (arg0->unk9C != 0.0f) {
+        (*arg1)->unk30->unk4B -= 0x10;
+        r = func_8001EAD0((s16)(arg0->unk92 / k));
+        c2 = (0.05);
+        d = (0.002);
+        (*arg1)->unk30->unk18 = arg0->unk94 * (c2 + (0.01) * r);
+        (*arg1)->unk30->unk1C = arg0->unk94 * d + c2;
+        if ((*arg1)->unk30->unk4B < 0x80) {
+            gobjDestroy(arg0);
+        }
+    } else {
+        (*arg1)->unk30->unk4B = (*arg1)->unk30->unk4B - (3.4444444444444446);
+        r = func_8001EAD0((s16)(arg0->unk92 / k));
+        k3 = (0.0439453125);
+        c3 = (0.02);
+        d3 = (0.002);
+        (*arg1)->unk30->unk18 = arg0->unk94 * (c3 + d3 * r);
+        r = func_8001EB64((s16)(arg0->unk92 / k3));
+        c3 = (0.02);
+        d3 = (0.002);
+        (*arg1)->unk30->unk1C = arg0->unk94 * (c3 + d3 * r);
+        if ((*arg1)->unk30->unk4B < 0x20) {
+            gobjDestroy(arg0);
+        }
+    }
+}

@@ -76,8 +76,8 @@ struct func_801E38B4_Obj {
     struct func_801E38B4_Mid *m0, *m4, *m8, *mC, *m10, *m14, *m18, *m1C, *m20, *m24;
 };
 #define R ((struct func_801E38B4_Obj *)D_8038D8D0)
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012CF8C(s32, s32, s32, s32);
 extern void *func_801BF6B0();
@@ -91,21 +91,21 @@ s32 func_801E38B4(s32 arg0, s32 arg1) {
     if (((struct func_801E1E48_Struct *)func_801BF6B0(2))->unkC < 2) {
         return 1;
     }
-    func_80005E44(Q, temp_s1);
-    func_80005E44(Q, B);
-    func_80005E44(Q, D_801ECAD8);
-    func_80005E44(Q, D_801ECAF8);
+    dobjCreate(Q, temp_s1);
+    dobjCreate(Q, B);
+    dobjCreate(Q, D_801ECAD8);
+    dobjCreate(Q, D_801ECAF8);
     var_s0 = 0;
     do {
-        func_80005E44(Q, temp_s1);
+        dobjCreate(Q, temp_s1);
         var_s0 += 1;
     } while (var_s0 < 3);
     var_s0 = 0;
     do {
-        func_80005E44(Q, B);
+        dobjCreate(Q, B);
         var_s0 += 1;
     } while (var_s0 != 3);
-    func_80006214(Q);
+    gobjCollectDobjs(Q);
     func_8012C89C(Q, 0, 0x463, 2);
     func_8012C89C(Q, 1, 0x463, 3);
     func_8012C89C(Q, 2, 0x463, 4);

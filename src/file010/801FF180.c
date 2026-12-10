@@ -69,11 +69,11 @@ extern u8 D_80164F40[];
 extern u8 D_8017AD28[];
 extern void *D_80217870[];
 extern void *D_80217880[];
-extern void func_80005700();
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
-extern void func_80020718();
+extern void gobjDestroy();
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
+extern void sndPlay();
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012CF8C(void *, void *, s32, s32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -296,7 +296,7 @@ s32 func_801FF438(u8 *arg0, s32 arg1) {
 
     if (arg0 != NULL) {
         saved = arg0[0x9F];
-        func_80005700();
+        gobjDestroy();
         replacement = func_8012C4D0(D_801BBC2C, D_80217724, 3);
         replacement->unk9F = saved;
         return 1;
@@ -308,7 +308,7 @@ s32 func_801FF438(u8 *arg0, s32 arg1) {
 #undef func_801FF180_Struct
 #undef func_801FF438_Struct
 
-#define func_800058DC func_800058DC__func_801FF4C8
+#define gobjSetMidProc gobjSetMidProc__func_801FF4C8
 #define func_801FF52C func_801FF52C__func_801FF4C8
 #define func_801FF588 func_801FF588__func_801FF4C8
 
@@ -321,17 +321,17 @@ typedef struct func_801FF4C8_Struct {
 
 extern void func_801FF52C();
 extern void func_801FF588();
-void func_800058DC(void *self, void *fn);
+void gobjSetMidProc(void *self, void *fn);
 
 void func_801FF4C8(func_801FF4C8_Struct *arg0, s32 arg1) {
     if (D_8021774C[arg0->unk9F] == 0) {
-        func_800058DC(arg0, func_801FF588);
+        gobjSetMidProc(arg0, func_801FF588);
         return;
     }
     arg0->unkA8 = arg0->unkA8 | 4;
-    func_800058DC(arg0, func_801FF52C);
+    gobjSetMidProc(arg0, func_801FF52C);
 }
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef func_801FF52C
 #undef func_801FF588
 
@@ -344,7 +344,7 @@ typedef struct func_801FF52C_Arg0 {
 void func_801FF52C(func_801FF52C_Arg0 *arg0, s32 arg1) {
     if (func_80126A0C(arg0, D_8021774C[((u8 *) arg0)[0x9F]], 0) != 0) {
         arg0->unkA8 = arg0->unkA8 & 0xFFFB;
-        func_800058DC(arg0, &func_801FF588);
+        gobjSetMidProc(arg0, &func_801FF588);
     }
 }
 
@@ -374,10 +374,10 @@ void func_801FF588(struct func_801FF588_Struct *arg0, s32 arg1) {
         temp_v0_2(arg0, arg1);
     }
     if (arg0->unkA8 & 1) {
-        func_800058DC(arg0, func_801FF73C);
+        gobjSetMidProc(arg0, func_801FF73C);
         return;
     }
-    func_800058DC(arg0, func_801FF628);
+    gobjSetMidProc(arg0, func_801FF628);
 }
 
 
@@ -455,7 +455,7 @@ typedef struct func_801FF748_Struct {
 
 void func_801FF748(func_801FF748_Struct *arg0, s32 arg1) {
     arg0->unkA2 = 0;
-    func_800058DC(arg0, func_801FF774);
+    gobjSetMidProc(arg0, func_801FF774);
 }
 #undef func_801FF774
 
@@ -469,7 +469,7 @@ struct func_801FF774_Struct {
 
 void func_801FF774(struct func_801FF774_Struct *arg0, s32 arg1) {
     if (arg0->unkA2++ >= 4 && func_80126E88(D_8021774C[arg0->unk9F], arg0) != 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 
@@ -490,7 +490,7 @@ void func_801FF7DC(func_801FF7DC_Struct *arg0, s32 arg1) {
         if (temp_v0 != NULL) {
             temp_v0(arg0, arg1);
         }
-        func_800058DC(arg0, func_801FF83C);
+        gobjSetMidProc(arg0, func_801FF83C);
     }
 }
 #undef func_801FF83C
@@ -585,8 +585,8 @@ void func_801FF9C0(struct func_801FF9C0_StructA *arg0, struct func_801FF9C0_Stru
     struct func_801FF9C0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x20F, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -638,8 +638,8 @@ void func_801FFAB0(struct func_801FFAB0_StructA *arg0, struct func_801FFAB0_Stru
     struct func_801FFAB0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x20F, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -691,8 +691,8 @@ void func_801FFBA0(struct func_801FFBA0_StructA *arg0, struct func_801FFBA0_Stru
     struct func_801FFBA0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x20F, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -744,8 +744,8 @@ void func_801FFC90(struct func_801FFC90_StructA *arg0, struct func_801FFC90_Stru
     struct func_801FFC90_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x20F, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -797,8 +797,8 @@ void func_801FFD80(struct func_801FFD80_StructA *arg0, struct func_801FFD80_Stru
     struct func_801FFD80_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x210, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -850,8 +850,8 @@ void func_801FFE70(struct func_801FFE70_StructA *arg0, struct func_801FFE70_Stru
     struct func_801FFE70_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x210, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -903,8 +903,8 @@ void func_801FFF60(struct func_801FFF60_StructA *arg0, struct func_801FFF60_Stru
     struct func_801FFF60_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x210, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -956,8 +956,8 @@ void func_80200050(struct func_80200050_StructA *arg0, struct func_80200050_Stru
     struct func_80200050_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x210, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1009,8 +1009,8 @@ void func_80200140(struct func_80200140_StructA *arg0, struct func_80200140_Stru
     struct func_80200140_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x211, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1062,8 +1062,8 @@ void func_80200230(struct func_80200230_StructA *arg0, struct func_80200230_Stru
     struct func_80200230_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x211, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1115,8 +1115,8 @@ void func_80200320(struct func_80200320_StructA *arg0, struct func_80200320_Stru
     struct func_80200320_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x211, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1168,8 +1168,8 @@ void func_80200410(struct func_80200410_StructA *arg0, struct func_80200410_Stru
     struct func_80200410_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x211, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1221,8 +1221,8 @@ void func_80200500(struct func_80200500_StructA *arg0, struct func_80200500_Stru
     struct func_80200500_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x212, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1274,8 +1274,8 @@ void func_802005F0(struct func_802005F0_StructA *arg0, struct func_802005F0_Stru
     struct func_802005F0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x212, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1327,8 +1327,8 @@ void func_802006E0(struct func_802006E0_StructA *arg0, struct func_802006E0_Stru
     struct func_802006E0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x212, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1380,8 +1380,8 @@ void func_802007D0(struct func_802007D0_StructA *arg0, struct func_802007D0_Stru
     struct func_802007D0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x213, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1433,8 +1433,8 @@ void func_802008C0(struct func_802008C0_StructA *arg0, struct func_802008C0_Stru
     struct func_802008C0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x213, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1486,8 +1486,8 @@ void func_802009B0(struct func_802009B0_StructA *arg0, struct func_802009B0_Stru
     struct func_802009B0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x213, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1539,8 +1539,8 @@ void func_80200AA0(struct func_80200AA0_StructA *arg0, struct func_80200AA0_Stru
     struct func_80200AA0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x213, 6);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1592,8 +1592,8 @@ void func_80200B90(struct func_80200B90_StructA *arg0, struct func_80200B90_Stru
     struct func_80200B90_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x214, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1645,8 +1645,8 @@ void func_80200C80(struct func_80200C80_StructA *arg0, struct func_80200C80_Stru
     struct func_80200C80_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x215, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1698,8 +1698,8 @@ void func_80200D70(struct func_80200D70_StructA *arg0, struct func_80200D70_Stru
     struct func_80200D70_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x214, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1751,8 +1751,8 @@ void func_80200E60(struct func_80200E60_StructA *arg0, struct func_80200E60_Stru
     struct func_80200E60_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x215, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1804,8 +1804,8 @@ void func_80200F50(struct func_80200F50_StructA *arg0, struct func_80200F50_Stru
     struct func_80200F50_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x214, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1857,8 +1857,8 @@ void func_80201040(struct func_80201040_StructA *arg0, struct func_80201040_Stru
     struct func_80201040_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x215, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1910,8 +1910,8 @@ void func_80201130(struct func_80201130_StructA *arg0, struct func_80201130_Stru
     struct func_80201130_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x214, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -1963,8 +1963,8 @@ void func_80201220(struct func_80201220_StructA *arg0, struct func_80201220_Stru
     struct func_80201220_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x215, 3);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2016,8 +2016,8 @@ void func_80201310(struct func_80201310_StructA *arg0, struct func_80201310_Stru
     struct func_80201310_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x214, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2069,8 +2069,8 @@ void func_80201400(struct func_80201400_StructA *arg0, struct func_80201400_Stru
     struct func_80201400_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x215, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2122,8 +2122,8 @@ void func_802014F0(struct func_802014F0_StructA *arg0, struct func_802014F0_Stru
     struct func_802014F0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x216, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2175,8 +2175,8 @@ void func_802015E0(struct func_802015E0_StructA *arg0, struct func_802015E0_Stru
     struct func_802015E0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x216, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2228,8 +2228,8 @@ void func_802016D0(struct func_802016D0_StructA *arg0, struct func_802016D0_Stru
     struct func_802016D0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x216, 4);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2281,8 +2281,8 @@ void func_802017C0(struct func_802017C0_StructA *arg0, struct func_802017C0_Stru
     struct func_802017C0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x217, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2334,8 +2334,8 @@ void func_802018B0(struct func_802018B0_StructA *arg0, struct func_802018B0_Stru
     struct func_802018B0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x217, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2387,8 +2387,8 @@ void func_802019A0(struct func_802019A0_StructA *arg0, struct func_802019A0_Stru
     struct func_802019A0_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x218, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2440,8 +2440,8 @@ void func_80201A90(struct func_80201A90_StructA *arg0, struct func_80201A90_Stru
     struct func_80201A90_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x218, 1);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2493,8 +2493,8 @@ void func_80201B80(struct func_80201B80_StructA *arg0, struct func_80201B80_Stru
     struct func_80201B80_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x218, 2);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2546,8 +2546,8 @@ void func_80201C70(struct func_80201C70_StructA *arg0, struct func_80201C70_Stru
     struct func_80201C70_StructX *temp_v0;
 
     if (!(arg0->unkA8 & 1)) {
-        func_80005E44(arg0, D_80164F40);
-        func_80006214(arg0);
+        dobjCreate(arg0, D_80164F40);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x21B, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 0.00999999978f;
@@ -2789,10 +2789,10 @@ struct func_80201F74_StructActor {
 void func_80201F74(struct func_80201F74_StructActor *arg0, struct func_80201F74_StructObj **arg1) {
     struct func_80201F74_StructModel *v;
 
-    func_80005E44(arg0, D_80164F40);
-    func_80005E44(arg0, D_80164F40);
-    func_80005E44(arg0, D_80164F40);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, D_80164F40);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xCD, 0);
     arg1[0]->unk30->unk24 = 0x13;
     arg1[0]->unk30->unk30 = func_8000C3B0(arg1[0]);
@@ -2907,9 +2907,9 @@ typedef struct func_80202408_P {
 void func_80202408(func_80202408_P *arg0, func_80202408_C *arg1) {
     func_80202408_B *v;
     f32 f;
-    func_80005E44(arg0, D_80164F40);
-    func_80005E44(arg0, D_80164F40);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_80164F40);
+    dobjCreate(arg0, D_80164F40);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xCD, 3);
     arg1->unk0->unk30->unk24 = 0x13;
     arg1->unk0->unk30->unk30 = func_8000C3B0(arg1->unk0);
@@ -3008,11 +3008,11 @@ void func_802026C4(func_802026C4_StructA *arg0, func_802026C4_StructO **arg1) {
 
     s = *(func_802026C4_StructS *)D_80164F40;
     s.unk4 = 0x80000C00;
-    func_80005E44(arg0, &s);
-    func_80005E44(arg0, &s);
-    func_80005E44(arg0, &s);
-    func_80005E44(arg0, &s);
-    func_80006214(arg0);
+    dobjCreate(arg0, &s);
+    dobjCreate(arg0, &s);
+    dobjCreate(arg0, &s);
+    dobjCreate(arg0, &s);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xCE, 4);
     arg1[0]->unk30->unk24 = 0x13;
     arg1[0]->unk30->unk30 = func_8000C3B0(arg1[0]);
@@ -3164,7 +3164,7 @@ void func_80202BF0(func_80202BF0_StructA *arg0, func_80202BF0_StructO **arg1) {
     switch (arg0->unk9E) {
 case 1:
     first = (arg0->unkA2++ == 0);
-    if (first) func_80020718(0x112);
+    if (first) sndPlay(0x112);
     left = arg1[1]->unk30;
     left->unk8 += arg0->unkAC;
     right = arg1[2]->unk30;
@@ -3200,7 +3200,7 @@ case 4:
     }
     goto done;
 case 3:
-    if (arg0->unkA2 == 0) func_80020718(0x113);
+    if (arg0->unkA2 == 0) sndPlay(0x113);
     left = arg1[1]->unk30;
     angle = left->unk10;
     if (angle < 0x471) {
@@ -3338,7 +3338,7 @@ void func_80203254(struct func_80203254_Struct *arg0, struct func_80203254_Struc
   switch (arg0->unk9E) {
   case 1:
     if ((arg0->unkA2++) == 0) {
-      func_80020718(0x114);
+      sndPlay(0x114);
     }
     m = arg1->unk4->unk30;
     fv = m->unk8 + 0.4;
@@ -3352,7 +3352,7 @@ void func_80203254(struct func_80203254_Struct *arg0, struct func_80203254_Struc
     break;
   case 3:
     if ((arg0->unkA2++) == 0) {
-      func_80020718(0x115);
+      sndPlay(0x115);
     }
     m = arg1->unk4->unk30;
     fv = m->unk8 - 0.4;
@@ -3432,7 +3432,7 @@ void func_802033F8(func_802033F8_Struct *arg0, func_802033F8_StructC *arg1) {
     {
         v = arg0->unkA2++;
         if (v == 0) {
-            func_80020718(0x1C2);
+            sndPlay(0x1C2);
         }
         if (v < 2) {
             d = func_8001EAD0(arg0->unk9C);
@@ -3463,7 +3463,7 @@ c3:
     {
         v = arg0->unkA2++;
         if (v == 0) {
-            func_80020718(0x1C1);
+            sndPlay(0x1C1);
             arg0->unk74 = func_8012C97C(0xCE, 8);
         }
         if (v < 0x14) {

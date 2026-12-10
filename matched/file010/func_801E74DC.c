@@ -21,7 +21,8 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
@@ -65,7 +66,7 @@ caseA:
     func_8013A28C(arg1, *s);
     arg0->unk2C |= 0x60;
     arg0->unk2C &= ~0x80;
-    func_800111E0(arg1, (u8 *)s + 6);
+    func_800111E0(arg1, &s->unk6);
     if (D_8021AFB0 >= 6.0) {
         arg0->unk40 = func_8001EAD0(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;
         arg0->unk48 = func_8001EB64(D_801BBCD0->unk2C->unk12) * (D_8021AFB0 - 1.0) * 0.125;

@@ -4,7 +4,7 @@ typedef struct func_802521D0_Struct2 { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unk
 typedef struct func_802521D0_Struct1 { u8 pad[0x2C]; func_802521D0_Struct2 *unk2C; } func_802521D0_Struct1;
 typedef struct func_802521D0_Struct0 { u8 pad[0xE0]; func_802521D0_Struct1 *unkE0; } func_802521D0_Struct0;
 #define G ((func_802521D0_Struct0 *)D_801BBBF0)
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern f32 func_8001EAD0(s16);
 extern s32 func_80133A24(s32);
 typedef struct func_80251820_Inner {
@@ -106,6 +106,6 @@ void func_80257114(func_80251820_Ctx *arg0, func_80251820_Args *arg1) {
         ((func_80256CB0_StructI *)arg1->unk0->unk30)->unkC = G->unkE0->unk2C->unkC;
         ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk4B = 0xFF;
         ((func_80256CB0_StructI *)arg1->unk0->unk30)->unk20 = (f64)((func_80256CB0_StructI *)arg1->unk0->unk30)->unk20 * (0.2);
-        func_800058DC(arg0, func_80257418);
+        gobjSetMidProc(arg0, func_80257418);
     }
 }

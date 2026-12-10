@@ -49,7 +49,7 @@ typedef struct func_80363340_StructGlobals {
     func_80363340_StructEffect *unk1118;
 } func_80363340_StructGlobals;
 #define G ((func_80363340_StructGlobals *)D_801BBBF0)
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_802254F8(s32, u16, u8);
 void func_8035FEC0(s32 arg0);
 extern void *func_8035FFA8(void *arg0);
@@ -169,7 +169,7 @@ extern void func_80367288();
 extern void func_803673B4(void *, s32, s32);
 
 extern s32 func_801DB6B8(void *, s32, s32);
-extern void func_8013AE20(void *, s32, s32);
+extern void humanoidSetHandModels(void *, s32, s32);
 
 typedef struct func_803622EC_StructRet {
     u8 pad[2];
@@ -198,7 +198,7 @@ void func_803622EC(func_80363340_StructActor *obj, s32 arg1) {
             self->unk32C = 1;
             func_80361B50((s32)obj,arg1,(void *)self);
             func_802254F8(obj,5,(u8)(func_8036153C((void *)obj)*7.0f));
-            func_8013AE20(obj,arg1,0);
+            humanoidSetHandModels(obj,arg1,0);
             func_8035FEC0((s32)obj);
             other->unk320 = D_80360588((s32)obj,arg1);
             if (other->unk2D8 == 13 && other->unk2DB != 0) {
@@ -208,13 +208,13 @@ void func_803622EC(func_80363340_StructActor *obj, s32 arg1) {
                 if (obj == G->unkDC) target = G->unkEC;
                 else target = G->unkDC;
                 func_80367288(obj,arg1,15,target);
-                func_800058DC(target,func_80364D2C);
+                gobjSetMidProc(target,func_80364D2C);
             }
             func_80361B7C((void *)other,(void *)inner,(void *)ret);
         } else if (sub->unk0 == *ret->unk18 && sub->unk4 == 2) {
             inner->unk84 = 2;
             func_80361B50((s32)obj,arg1,(void *)self);
-            func_8013AE20(obj,arg1,0);
+            humanoidSetHandModels(obj,arg1,0);
             func_80360020((void *)obj,(void *)self);
             ((func_8036153C_StructC *)self)->unk2F4 = 0.0f;
             if (other->unk2D8 == 9 || other->unk2D8 == 10) {
@@ -233,7 +233,7 @@ void func_803622EC(func_80363340_StructActor *obj, s32 arg1) {
             arg1 = inner->unk84;
         }
         if (ret->unk2 & arg1) self->mode ^= 1;
-        func_800058DC(obj,func_8036265C);
+        gobjSetMidProc(obj,func_8036265C);
     }
     self->unk392 = 4;
 }

@@ -30,7 +30,7 @@ typedef struct func_801DBEE4_StructElem {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
-extern s32 func_80108480(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 extern f32 D_801E3D10;
 extern f64 D_801E3D18;
 
@@ -95,7 +95,7 @@ s32 func_801DBEE4(func_801DBEE4_StructArg *arg0, func_801DBEE4_StructElem **arg1
         z += dz;
         pos.y += 5.0;
         y += 5.0;
-        test = func_80108480(pos.x, pos.y, pos.z, x, y, z);
+        test = colLineTestBattle(pos.x, pos.y, pos.z, x, y, z);
         i++;
         if (test) {
             ex = *(f32 *)((u8 *)&D_801BBBF0 + 0x380) - pos.x;

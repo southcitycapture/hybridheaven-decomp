@@ -18,7 +18,7 @@ extern s32 D_80006214(void *);
 extern u8 D_801CDFAC[];
 extern u8 D_801E11A0;
 extern struct func_801CE2D0_Struct D_801E11B0;
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 D_801DAC54;
 extern u8 D_801E11C0;
 extern u8 D_801E11D0;
@@ -36,11 +36,11 @@ void func_801CDFAC(struct func_801CDFAC_Obj *arg0, struct func_801CDFAC_A *arg1)
     func_801CDFAC_V *p;
     struct func_801CDFAC_Obj2 *o;
     if (func_801CC540() != 0) {
-        func_800058DC(arg0, (void (*)(void))D_801CDFAC);
+        gobjSetMidProc(arg0, (void (*)(void))D_801CDFAC);
         return;
     }
     if (D_801DAC70 != 0) {
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8013A28C(&D_8008DA88, *(func_801CDFAC_W *)D_801DAC70);
         o = arg0->unk5C;
         o->unk76 = 1;

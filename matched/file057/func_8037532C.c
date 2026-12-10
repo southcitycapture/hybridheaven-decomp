@@ -30,6 +30,6 @@ void func_8037532C(s32 arg0, s32 arg1) {
         ((struct func_8037532C_StructG *)D_801BBBF0)->unk1118->unk30 = a2[0];
         ((struct func_8037532C_StructG *)D_801BBBF0)->unk1118->unk32 = a2[1];
         func_8037488C(arg0);
-        func_800058DC(arg0, func_803753C4);
+        gobjSetMidProc(arg0, func_803753C4);
     }
 }

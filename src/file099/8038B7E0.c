@@ -369,7 +369,7 @@ char *D_8038BD30[300] = {
 #define D_8038D324 D_8038D324__func_8038B7E0
 #define D_8038D338 D_8038D338__func_8038B7E0
 #define joyResetRepeat joyResetRepeat__func_8038B7E0
-#define func_800058DC func_800058DC__func_8038B7E0
+#define gobjSetMidProc gobjSetMidProc__func_8038B7E0
 #define func_8001B204 func_8001B204__func_8038B7E0
 #define func_80123934 func_80123934__func_8038B7E0
 #define func_80152230 func_80152230__func_8038B7E0
@@ -411,7 +411,7 @@ extern char D_8038D310[];
 extern char D_8038D324[];
 extern char D_8038D338[];
 extern void joyResetRepeat(s32);
-extern void func_800058DC(s32, void (*)(void));
+extern void gobjSetMidProc(s32, void (*)(void));
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_80152230(void);
 extern void func_80123934(s32, s32);
@@ -498,12 +498,12 @@ void func_8038B7E0(s32 arg0, s32 arg1) {
     if (D_800892B0.unk1C8 & 0x7000) {
         joyResetRepeat(0);
         func_80152230();
-        func_800058DC(arg0, func_80123934);
+        gobjSetMidProc(arg0, func_80123934);
     }
     if (D_800892B0.unk1C8 & 0x8000) {
         joyResetRepeat(0);
         func_80152230();
-        func_800058DC(arg0, func_80123934);
+        gobjSetMidProc(arg0, func_80123934);
     }
 }
 #undef D_800892B0
@@ -521,7 +521,7 @@ void func_8038B7E0(s32 arg0, s32 arg1) {
 #undef D_8038D324
 #undef D_8038D338
 #undef joyResetRepeat
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef func_8001B204
 #undef func_80123934
 #undef func_80152230

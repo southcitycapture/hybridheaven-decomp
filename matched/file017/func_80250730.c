@@ -19,8 +19,8 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_80251750();
 extern void func_801C4058(void *, f32, f32, s32);
-extern void func_800058DC();
-extern void func_80020718(s32);
+extern void gobjSetMidProc();
+extern void sndPlay(s32);
 void func_802508F0(struct func_802503CC_Struct *arg0, void *arg1);
 extern s32 func_8015115C(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -40,7 +40,7 @@ void func_80250730(struct func_802503CC_Struct__func_802504AC *arg0, func_802507
             sp5C = func_8001EB64(sp66);
             func_8011AAF4(D_8025D378, 0x362, arg0, 0, 1, 0.0f, (f32) ((f64) (sp58 * 100.0f) + 125.0), 45.0f, (f32) ((f64) (sp5C * 100.0f) + (-142.0)), 0.0f, 125.0f, 12.0f, -142.0f, 0.0f, 35.0f, -1, -1);
             func_8015115C(D_8025DE00, D_80259280);
-            func_80020718(0x227);
+            sndPlay(0x227);
         } else {
             func_801C4058(arg0, -0.15f, -0.25f, 0);
         }
@@ -48,7 +48,7 @@ void func_80250730(struct func_802503CC_Struct__func_802504AC *arg0, func_802507
         if (arg1->unk1C->unk30->unk4B >= 0xFC) {
             arg1->unk1C->unk22 = 0;
             arg0->unk3C = 0;
-            func_800058DC(arg0, func_802508F0);
+            gobjSetMidProc(arg0, func_802508F0);
         }
     }
 }

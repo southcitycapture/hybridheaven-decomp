@@ -23,11 +23,11 @@ struct func_80369C7C_Struct {
 extern struct func_80369C7C_Struct D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(s32, void *);                    /* extern */
-extern void func_80006214(void *);
+extern void gobjSetMidProc(s32, void *);                    /* extern */
+extern void gobjCollectDobjs(void *);
 extern u16 func_80011590(u16);
-extern void func_8013AE20(s32, s32, s32);
-extern u8 func_80222708[];
+extern void humanoidSetHandModels(s32, s32, s32);
+extern u8 battleFighterEndAction[];
 extern void func_802237B0(void *, s32);
 extern void func_803602D4(void *, s32);
 extern void func_80365FE0(void *, s32);
@@ -64,7 +64,7 @@ extern void func_802264D0(s32, u16);
 extern u16 func_802254F8(void *, s16, s32);
 extern void func_8035FEC0(s32);
 extern void func_803697AC(void *, s32, u8);
-extern s32 func_8013B808(void *, void *, s32);
+extern s32 modelPlayVoiceResetExtra(void *, void *, s32);
 extern s32 func_801DB480(void *, s32, f32, u8);
 extern void func_803709D0();
 void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
@@ -98,18 +98,18 @@ void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
             s0->unk2E8 = 0;
             s0->unk32C = 0;
             a3 = 0;
-            func_8013AE20((s32)arg0, (s32)arg1, 1);
+            humanoidSetHandModels((s32)arg0, (s32)arg1, 1);
             if (s0->unk2D9 == 0x40) s0->unk374 = 0;
             if (s0->unk300 >= 0x64) {
                 if (s0->unk302 == s0->unk8) a3 = 4;
                 else if ((f64)s0->unk302 > (f64)s0->unk8 * (0.8)) a3 = 1;
             }
-            if (a3 != 0) func_8013B808(arg0,arg1,a3 & 0xFFFF);
+            if (a3 != 0) modelPlayVoiceResetExtra(arg0,arg1,a3 & 0xFFFF);
         } else {
             end = func_80011590((u32)((f32)sp54->unk6 * sp2C->speed) & 0xFFFF);
             if ((end & 0xFFFFFFFFU) == sp2C->frame) {
                 s0->unk2DE = 0;
-                func_8013AE20((s32)arg0,(s32)arg1,0);
+                humanoidSetHandModels((s32)arg0,(s32)arg1,0);
                 if (s0->unk2E8 < 2) {
                     func_803602D4(arg0,(s32)arg1);
                     s0->unk2EC = 1.0f;
@@ -119,12 +119,12 @@ void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
                     else func_802264D0(arg0,0x3B6);
                     sp68->unk7C->unk8 = 0;
                     s0->unk374 = 0;
-                    func_80006214(sp6C);
+                    gobjCollectDobjs(sp6C);
                     flag_pointer = (u8 *)sp58 + 0x30;
                     *((u8 *)((u32)sp58 & 0xFFFFFFFFU) + 0x30) &= 0xFFFE;
                     *flag_pointer &= 0x7F;
                     func_80365FE0(sp6C,(s32)D_8008DA88);
-                    func_80006214(arg0);
+                    gobjCollectDobjs(arg0);
                 }
             }
         }
@@ -148,11 +148,11 @@ void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
                 s0->unk2EC = 1.0f;
                 func_803602D4(arg0,(s32)arg1);
             }
-            func_80006214(sp6C);
-            if (((sp58->flags << 1) >> 30) != 0 || s0->unk374 < 0) func_8013B808(sp6C,D_8008DA88,5);
-            else func_8013B808(sp6C,D_8008DA88,2);
+            gobjCollectDobjs(sp6C);
+            if (((sp58->flags << 1) >> 30) != 0 || s0->unk374 < 0) modelPlayVoiceResetExtra(sp6C,D_8008DA88,5);
+            else modelPlayVoiceResetExtra(sp6C,D_8008DA88,2);
             func_8036D30C((s32)sp6C,(struct func_80369C7C_Obj2 **)D_8008DA88);
-            func_80006214(arg0);
+            gobjCollectDobjs(arg0);
         }
     }
     func_8036C054((s32)&s0->unk314,(s32)arg0,(s32)arg1);
@@ -160,7 +160,7 @@ void func_8036CC5C(struct func_80369C7C_Obj1 *arg0, void *arg1) {
     else is_special = 0;
     if (func_801DB480(arg0,(s32)arg1,sp44,is_special) != 0) {
         if (sp54->unk2 != 0) ((Mode *)s0)->mode = ((s0->flags << 9) >> 30) ^ 1;
-        func_800058DC((s32)arg0,func_80222708);
+        gobjSetMidProc((s32)arg0,battleFighterEndAction);
     }
     if (s0->unk2D9 != 0x40) s0->unk392 = 3;
 }

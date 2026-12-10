@@ -44,7 +44,7 @@ struct func_8036A5AC_P {
 
 typedef struct func_8036A680_Arg { u8 pad[0x5C]; s32 unk5C; } func_8036A680_Arg;
 
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 s32 func_8036A680(func_8036A680_Arg *arg0, struct func_8036A5AC_P **arg1, f32 arg2, f32 arg3) {
     s32 sp7C;
     u8 *sp78;
@@ -74,7 +74,7 @@ s32 func_8036A680(func_8036A680_Arg *arg0, struct func_8036A5AC_P **arg1, f32 ar
         func_8013A28C(arg1, *(struct AnimT *)&sp4C);
     }
     if (d >= 2.0) {
-        ret = func_8012C6B4(5);
+        ret = randInt(5);
         s->unk4 += (f64)((dx / d) * (f32)(ret - 2)) * (0.1);
         dx = sp68.x - s->unk4;
         d = func_8002FC20(dx * dx + dz * dz);

@@ -37,7 +37,7 @@ void func_801F6534(func_801F6534_Struct *arg0, s32 arg1) {
         if (func_801F3FFC((struct func_801F3FFC_Arg *)arg0, (f32) arg0->unkAE) != 0) {
             arg0->unkAF = func_801F53E8((s32)arg0);
             func_801F5230((struct func_801F5230_StructArg *)arg0);
-            func_800058DC(arg0, (s32) func_801F70E0);
+            gobjSetMidProc(arg0, (s32) func_801F70E0);
             return;
         }
     }
@@ -46,10 +46,10 @@ void func_801F6534(func_801F6534_Struct *arg0, s32 arg1) {
             if (func_801F442C(arg0, (f32) arg0->unk9C) != 0) {
                 n = (func_801F6534_Pos *) D_801BBCD0->unk2C;
                 D_801F474C(arg0, arg0->unk90, n->unk4, n->unkC);
-                if (((arg0->unk3C++) % 60) == 0 && func_8012C6B4(3) < 2) {
+                if (((arg0->unk3C++) % 60) == 0 && randInt(3) < 2) {
                     sp2C->unk78 = 1;
                     func_801F3B6C((struct func_801F3B6C_A *)arg0);
-                    func_800058DC(arg0, (s32) func_801F671C);
+                    gobjSetMidProc(arg0, (s32) func_801F671C);
                 }
             } else {
                 arg0->unk3C = 0;

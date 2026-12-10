@@ -20,5 +20,5 @@ void func_801D2F78(func_801D2F78_StructOuter *arg0, s32 *arg1) {
         }
     }
     func_801CE5B0((func_801CE5B0_Struct *) arg0, arg1);
-    func_800058DC(arg0, (s32) func_801CE898);
+    gobjSetMidProc(arg0, (s32) func_801CE898);
 }

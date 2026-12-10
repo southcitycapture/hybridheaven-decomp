@@ -13,7 +13,7 @@ typedef struct func_803837E0_Struct {
     /* 0xD */ u8 aD;
     /* 0xE */ u16 aE;
 } func_803837E0_Struct;
-extern s32 func_8014B1A4(f32, f32, f32, s16, u16, u8, u16, u16, u8, u8);
+extern s32 itemObjSaveAddBox(f32, f32, f32, s16, u16, u8, u16, u16, u8, u8);
 extern struct func_80383888_Struct D_80384360[];
 #define D_803837E0_Arr ((func_803837E0_Struct *)D_80384360)
 
@@ -21,7 +21,7 @@ void func_803837E0(void) {
     s32 i;
 
     for (i = 0; D_803837E0_Arr[i].aA != 0; i++) {
-        func_8014B1A4(D_803837E0_Arr[i].a2, D_803837E0_Arr[i].a4, D_803837E0_Arr[i].a6, D_803837E0_Arr[i].a8, D_803837E0_Arr[i].aA,
+        itemObjSaveAddBox(D_803837E0_Arr[i].a2, D_803837E0_Arr[i].a4, D_803837E0_Arr[i].a6, D_803837E0_Arr[i].a8, D_803837E0_Arr[i].aA,
                       D_803837E0_Arr[i].aC, D_803837E0_Arr[i].aD, D_803837E0_Arr[i].aE, D_803837E0_Arr[i].a0, D_803837E0_Arr[i].a1);
     }
 }
@@ -50,7 +50,7 @@ s32 func_80383888(u16 arg0) {
         i = 0;
         do {
             if ((u16)(D_80384360[i].aE / 10) == arg0) {
-                func_8014B1A4(D_80384360[i].a2, D_80384360[i].a4, D_80384360[i].a6, D_80384360[i].a8, D_80384360[i].aA, D_80384360[i].aC, D_80384360[i].aD, D_80384360[i].aE, D_80384360[i].a0, D_80384360[i].a1);
+                itemObjSaveAddBox(D_80384360[i].a2, D_80384360[i].a4, D_80384360[i].a6, D_80384360[i].a8, D_80384360[i].aA, D_80384360[i].aC, D_80384360[i].aD, D_80384360[i].aE, D_80384360[i].a0, D_80384360[i].a1);
                 n++;
             }
             i++;

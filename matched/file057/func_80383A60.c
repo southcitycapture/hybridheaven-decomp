@@ -37,9 +37,9 @@ void func_80383A60(struct func_80383A60_Struct *arg0, s32 arg1) {
     u32 t;
 
     if (arg0->unkA9 == 6) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
-    func_80006214(arg0->unkC);
+    gobjCollectDobjs(arg0->unkC);
     if (arg0->unkB0 < 0x21) {
         ABSSIN(v, arg0);
         E1(arg0)->unk8 = (u32)(255.0f - v * 255.0f);
@@ -60,6 +60,6 @@ void func_80383A60(struct func_80383A60_Struct *arg0, s32 arg1) {
     }
     arg0->unkB0 = arg0->unkB0 + 1;
     if (arg0->unkB0 >= 0x21) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

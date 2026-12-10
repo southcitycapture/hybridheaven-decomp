@@ -23,7 +23,7 @@ typedef struct func_80240C58_StructA {
 } func_80240C58_StructA;
 extern func_80240C58_StructA *D_801BBCD8;
 extern u8 D_8025C1C0[];
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -48,6 +48,6 @@ void func_80240C58(s32 arg0, s32 arg1) {
     if (collision == 0) {
         func_8011AAF4(D_8025C1C0, 0xD8, (void *)arg0, 2, 1, 0.0f, D_801BBCD8->p->f30, D_801BBCD8->p->f34, D_801BBCD8->p->f38, 0.0f, D_801BBCD8->p->f3C, D_801BBCD8->p->f40, D_801BBCD8->p->f44, 0.0f, 35.0f, -1, -1);
         func_801C2F0C(1, 0);
-        func_800058DC((void *)arg0, (void *)func_80240DEC);
+        gobjSetMidProc((void *)arg0, (void *)func_80240DEC);
     }
 }

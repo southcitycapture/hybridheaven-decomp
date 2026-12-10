@@ -19,8 +19,8 @@ struct cpuBeastIceChooseAttack_StructOther {
     u8 unk396;
 };
 extern void func_802294BC(void *);
-extern s32 func_8022B640(s32);
-extern void func_80229CE0(void *, void *, s32);
+extern s32 battleRand(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
 
 #define OBJ ((struct cpuBeastIceChooseAttack_StructObj *)arg0)
 
@@ -34,9 +34,9 @@ void cpuBeastIceChooseAttack(void *arg0, void *arg1, void *arg2) {
     } else if (((u32)(other->unk30 << 11) >> 30) != 0) {
         func_802294BC(state);
         OBJ->unk9A |= 8;
-    } else if (func_8022B640(2) == 0) {
+    } else if (battleRand(2) == 0) {
         state->unk2D8 = 0;
-        func_80229CE0(arg0, state, 1);
+        battleCpuPickTechnique(arg0, state, 1);
     } else {
         state->unk2D8 = 1;
         state->unk2D9 = 0x23;

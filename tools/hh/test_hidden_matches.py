@@ -13,7 +13,7 @@ class TestHidden(unittest.TestCase):
         self.assertEqual(H.parse_score("score 614/614: code matches but the function's .rodata (jump table) differs"),
                          (1.0, True))
         self.assertEqual(H.parse_score('score 18/761 (size mine 0xBE4, target 0xB44)'), (18 / 761, False))
-        self.assertEqual(H.parse_score('MATCH\nfile011 func_80229CE0: regions'), (1.0, False))
+        self.assertEqual(H.parse_score('MATCH\nfile011 battleCpuPickTechnique: regions'), (1.0, False))
         self.assertEqual(H.parse_score(''), (None, False))
 
     def test_rank(self):

@@ -32,8 +32,8 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_8038CC62;
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
-extern void func_800058DC(s32, void *);                    /* extern */
-extern void func_80006214(void *);
+extern void gobjSetMidProc(s32, void *);                    /* extern */
+extern void gobjCollectDobjs(void *);
 extern void func_802237B0(void *, s32);
 s32 func_80369CF4(struct func_80369C7C_Obj1 *arg0, s16 arg1);
 s32 func_8036AA8C(void *arg0);
@@ -152,13 +152,13 @@ void func_8036AC14(struct func_80369C7C_Obj1 *arg0, struct func_80369C7C_Obj2 **
         if (s2->unk2D8 == 0xF && s2->unk2DB != 0) {
             s1->unk2DA = 0;
             s2->unk2DB = 1;
-            func_80006214(sp5C);
+            gobjCollectDobjs(sp5C);
             func_8036BA40(sp5C, D_8008DA88);
-            func_80006214(arg0);
-            func_800058DC((s32)arg0, func_8036B14C);
+            gobjCollectDobjs(arg0);
+            gobjSetMidProc((s32)arg0, func_8036B14C);
             return;
         }
-        func_800058DC((s32)arg0, func_8036B264);
+        gobjSetMidProc((s32)arg0, func_8036B264);
         if ((s2->unk2D8 == 0xE || s2->unk2D8 == 0xE) && s2->unk2DB != 0) {
             ready = func_8036AA8C(sp5C);
             if (ready != 0) {
@@ -166,9 +166,9 @@ void func_8036AC14(struct func_80369C7C_Obj1 *arg0, struct func_80369C7C_Obj2 **
                 if (inRange != 0) {
                     s1->unk2DA = 0;
                     s2->unk2DB = 1;
-                    func_80006214(sp5C);
+                    gobjCollectDobjs(sp5C);
                     func_8036D938((struct func_8036D938_StructArg *)sp5C, (s32)D_8008DA88);
-                    func_80006214(arg0);
+                    gobjCollectDobjs(arg0);
                     return;
                 }
             }
@@ -176,6 +176,6 @@ void func_8036AC14(struct func_80369C7C_Obj1 *arg0, struct func_80369C7C_Obj2 **
         func_80374F04(arg0, 1.0f);
         s1->unk2DA = 1;
         s2->unk2DB = 0;
-        func_800058DC((s32)sp5C, func_8036B264);
+        gobjSetMidProc((s32)sp5C, func_8036B264);
     }
 }

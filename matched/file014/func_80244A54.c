@@ -1,13 +1,13 @@
 #include "common.h"
 extern s32 D_80010550(s32, void *);
-struct func_802438E4_Table {
+struct obj035Think_Table {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-extern struct func_802438E4_Table D_802484DC;
-extern s32 func_8012C6B4(s32);
-extern s32 func_8012CE9C(s32, void *, struct func_802438E4_Table, s32);
+extern struct obj035Think_Table D_802484DC;
+extern s32 randInt(s32);
+extern s32 func_8012CE9C(s32, void *, struct obj035Think_Table, s32);
 struct func_80244B3C_StructSub {
     u8 pad0[4];
     f32 unk4;
@@ -46,8 +46,8 @@ typedef struct {
     func_802455D8_Sub *unk2C;
 } func_802455D8_Mid;
 extern func_802455D8_Mid *D_801BBCD0;
-extern void func_800058DC();
-extern s32 func_80242890();
+extern void gobjSetMidProc();
+extern s32 obj035CheckEvents();
 
 struct func_80244A54_Inner {
     u8 pad0[0x78];
@@ -79,13 +79,13 @@ void func_80244A54(struct func_80244A54_Struct *arg0, s32 arg1) {
 
     sp2C = arg0->unk5C;
     arg0->unk2C = arg0->unk2C | 0x80;
-    if (func_80242890() == 0 && func_8012CE9C(arg1, sp2C, D_802484DC, 0xA) == 0) {
+    if (obj035CheckEvents() == 0 && func_8012CE9C(arg1, sp2C, D_802484DC, 0xA) == 0) {
         D_80010550(arg1, sp2C);
         temp_v1 = ((struct func_80244A54_Mid *) D_801BBCD0)->unk2C;
         if (func_8012A988(arg0, ((s32 *) temp_v1)[1], ((s32 *) temp_v1)[3], 0x30, 0x1000) == 0) {
-            arg0->unk94 = func_8012C6B4(0x40) + 0x80;
+            arg0->unk94 = randInt(0x40) + 0x80;
             sp2C->unk78 = 1;
-            func_800058DC(arg0, func_80244B3C);
+            gobjSetMidProc(arg0, func_80244B3C);
         }
     }
 }

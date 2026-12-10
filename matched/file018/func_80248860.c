@@ -1,7 +1,7 @@
 #include "common.h"
 extern u32 D_8025C708;
 extern u8 D_8025C7E8;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_8024564C();
 
 
@@ -31,10 +31,10 @@ void func_80248860(func_80248860_Struct *arg0, s32 arg1)
     if (new_var2 == 0) {
         temp_a1->unk78 = 1;
         if (D_8025C7E8 != 0) {
-            func_800058DC(arg0, new_var);
+            gobjSetMidProc(arg0, new_var);
             return;
         }
         D_8025C708 = 1;
-        func_800058DC(arg0, &func_8024564C);
+        gobjSetMidProc(arg0, &func_8024564C);
     }
 }

@@ -13,7 +13,7 @@ void func_80242D00(void) {
     func_801293C8((s32)D_8008D5D4, 0.0f);
     temp_a0 = ((func_80242D00_Struct *)D_8008D5D4)->unk64;
     if (temp_a0 != NULL) {
-        func_80005700(temp_a0);
+        gobjDestroy(temp_a0);
         ((func_80242D00_Struct *)D_8008D5D4)->unk64 = NULL;
     }
 }

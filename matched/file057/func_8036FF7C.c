@@ -39,7 +39,7 @@ typedef struct func_8036FF7C_Vec {
     s32 z;
 } func_8036FF7C_Vec;
 
-extern func_8036FF7C_Vec func_8013BD84(void *);
+extern func_8036FF7C_Vec modelGetExtraMotion(void *);
 extern void func_8013A1B4();
 extern void func_8035C4C0();
 
@@ -71,12 +71,12 @@ void func_8036FF7C(void *arg0, s32 arg1) {
         } else {
             func_8035A734(arg0, arg1, (a->flags & 0x10) ? 0x1D : 0x1C);
         }
-        func_80020718(0x3A6);
+        sndPlay(0x3A6);
     }
     if (func_80010550(arg1, obj) != 0) {
         if (obj->unkC >= 0x16) {
-            func_8013A1B4(arg1, func_8013BD84(arg0), 0x180000);
+            func_8013A1B4(arg1, modelGetExtraMotion(arg0), 0x180000);
         }
-        func_800058DC((s32)arg0, func_8035C4C0);
+        gobjSetMidProc((s32)arg0, func_8035C4C0);
     }
 }

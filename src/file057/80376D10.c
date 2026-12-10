@@ -13,7 +13,7 @@ s32 func_80376D10(void) {
     return 0x63;
 }
 
-#define D_8017DC40 D_8017DC40__func_80376D48
+#define gPlayerParams gPlayerParams__func_80376D48
 #define D_801BBBF0 D_801BBBF0__func_80376D48
 #define D_801BC3D8 D_801BC3D8__func_80376D48
 #define D_801BC3E0 D_801BC3E0__func_80376D48
@@ -38,7 +38,7 @@ struct func_8037865C_Struct {
     u8 unk54;
     u8 unk55;
 };
-extern struct func_8037865C_Struct D_8017DC40;
+extern struct func_8037865C_Struct gPlayerParams;
 extern u8 D_801BBBF0[];
 extern u8 D_801BC3D8[];
 extern u8 D_80388410[];
@@ -125,7 +125,7 @@ struct func_80376D48_Tables {
     u16 unk882[99];
 };
 
-#define P (*(struct func_80376D48_Player *)&D_8017DC40)
+#define P (*(struct func_80376D48_Player *)&gPlayerParams)
 #define G (*(struct func_80376D48_Global *)D_801BBBF0)
 #define B (*(struct func_80376D48_Battle *)D_801BC3D8)
 #define T (*(struct func_80376D48_Tables *)D_80388410)
@@ -286,7 +286,7 @@ u8 func_80376D48(void) {
 #undef G
 #undef B
 #undef T
-#undef D_8017DC40
+#undef gPlayerParams
 #undef D_801BBBF0
 #undef D_801BC3D8
 #undef D_801BC3E0
@@ -839,14 +839,14 @@ struct func_8037865C_Struct {
     u8 unk54;
     u8 unk55;
 };
-extern struct func_8037865C_Struct D_8017DC40;
+extern struct func_8037865C_Struct gPlayerParams;
 
 void func_8037865C(void) {
     u8 v;
 
-    v = (u32) ((f64) ((f32) (D_8017DC40.unkA + D_8017DC40.unk52 + D_8017DC40.unk53 + D_8017DC40.unk54 + D_8017DC40.unk55 + D_8017DC40.unk4 + 6) / 6.0f) + 0.5);
-    if (D_8017DC40.unk48 < v) {
-        D_8017DC40.unk48 = v;
+    v = (u32) ((f64) ((f32) (gPlayerParams.unkA + gPlayerParams.unk52 + gPlayerParams.unk53 + gPlayerParams.unk54 + gPlayerParams.unk55 + gPlayerParams.unk4 + 6) / 6.0f) + 0.5);
+    if (gPlayerParams.unk48 < v) {
+        gPlayerParams.unk48 = v;
     }
 }
 
@@ -1158,10 +1158,10 @@ u8 func_80378D84(u8 arg0) {
 #undef D_8017DC94
 #undef D_8017DC95
 
-#define D_8017DC40 D_8017DC40__func_80378E3C
+#define gPlayerParams gPlayerParams__func_80378E3C
 #define func_80376D48_Player func_80376D48_Player__func_80378E3C
 #define func_8037865C_Struct func_8037865C_Struct__func_80378E3C
-#define P (*(struct func_80376D48_Player *)&D_8017DC40)
+#define P (*(struct func_80376D48_Player *)&gPlayerParams)
 struct func_8037865C_Struct {
     u8 pad4[4];
     u8 unk4;
@@ -1175,7 +1175,7 @@ struct func_8037865C_Struct {
     u8 unk54;
     u8 unk55;
 };
-extern struct func_8037865C_Struct D_8017DC40;
+extern struct func_8037865C_Struct gPlayerParams;
 struct func_80376D48_Player {
     u16 unk0;
     u16 unk2;
@@ -1201,7 +1201,7 @@ struct func_80376D48_Player {
     u8 unk54;
     u8 unk55;
 };
-#define P (*(struct func_80376D48_Player *)&D_8017DC40)
+#define P (*(struct func_80376D48_Player *)&gPlayerParams)
 
 
 u16 func_80378E3C(s32 arg0) {
@@ -1225,7 +1225,7 @@ u16 func_80378E3C(s32 arg0) {
     }
 }
 #undef P
-#undef D_8017DC40
+#undef gPlayerParams
 #undef func_80376D48_Player
 #undef func_8037865C_Struct
 

@@ -23,21 +23,21 @@ void obj149Init(struct obj149Init_Struct *arg0, s32 arg1) {
             arg0->unk94 = 843.0f;
             arg0->unk98 = -996.0f;
             arg0->unk9E = arg0->unk38->unk14;
-            func_800058DC(arg0, func_80137E10);
+            gobjSetMidProc(arg0, obj149FireTrail);
             break;
         case 1:
             arg0->unk94 = 843.0f;
             arg0->unk98 = -996.0f;
-            func_800058DC(arg0, func_801381D0);
+            gobjSetMidProc(arg0, obj149FireTrailSlow);
             break;
         case 2:
-            func_800058DC(arg0, func_801383CC);
+            gobjSetMidProc(arg0, obj149FireBurst);
             break;
         case 3:
-            func_800058DC(arg0, func_801387CC);
+            gobjSetMidProc(arg0, obj149FireA);
             break;
         case 4:
-            func_800058DC(arg0, func_80138B90);
+            gobjSetMidProc(arg0, obj149FireB);
             break;
         }
     }

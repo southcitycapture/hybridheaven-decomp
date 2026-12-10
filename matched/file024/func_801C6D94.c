@@ -13,13 +13,13 @@ extern u8 D_801CD0D0;
 extern void *D_801CFD78[];
 extern u8 *D_801CFD90[];
 extern void *D_801CFDA0;
-extern void func_80005700(void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(s32);
+extern void gobjDestroy(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(s32);
 extern void func_8001B204(s32, s32, s32, void *);
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_80147250(void *, s32, s32, s32, s32);
-extern void func_801472C0(void *, s32, s32, s32, s32);
+extern void dobjSetRGBA(void *, s32, s32, s32, s32);
+extern void dobjSetRGBA2(void *, s32, s32, s32, s32);
 typedef struct func_801C659C_Ret {
     u8 pad[0x90];
     u8 unk90;
@@ -49,7 +49,7 @@ typedef struct func_801C6D94_Struct {
     u8 pad[0x30];
     func_801C6D94_Struct30 *unk30;
 } func_801C6D94_Struct;
-extern void func_8014646C(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void dobjCreateSprite2Tex(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_801CCE00[];
 extern const u8 D_801CF2E4[];
 extern f32 D_801CF39C;
@@ -67,18 +67,18 @@ void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {
         if (D_801CFD78[(u32)k] == 0) {
             continue;
         }
-        func_80005700(D_801CFD78[(u32)k]);
+        gobjDestroy(D_801CFD78[(u32)k]);
     }
     func_8001B204(0, 0x7D0, 0x7C, D_801CF2E4);
-    func_8014646C(arg0, 0x2004, 0x80, 0x8D, 0x20, 0x20, 0x20, 0x20, 0, 0, 0, 0x229, 0xD, 0x229, 0xE);
-    D_801CFDA0 = arg1[func_80006214(arg0) - 1];
+    dobjCreateSprite2Tex(arg0, 0x2004, 0x80, 0x8D, 0x20, 0x20, 0x20, 0x20, 0, 0, 0, 0x229, 0xD, 0x229, 0xE);
+    D_801CFDA0 = arg1[gobjCollectDobjs(arg0) - 1];
     ((func_801C6D94_Struct *)D_801CFDA0)->unk30->unk34 = 2.0f;
     ((func_801C6D94_Struct *)D_801CFDA0)->unk30->unk38 = 2.0f;
-    temp_s4 = func_80006214(arg0);
+    temp_s4 = gobjCollectDobjs(arg0);
     for (i = k = 0; i < 2; i++) {
         spA0.unk8 = 0x10;
-        func_80005E44(arg0, &spA0);
-        func_80006214(arg0);
+        dobjCreate(arg0, &spA0);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, temp_s4 + i, 0x229, 3);
 #define p (&arg1[temp_s4 + i])
         (*p)->unk30->unk24 |= 0x300;
@@ -91,8 +91,8 @@ void func_801C6D94(s32 arg0, func_801C6D94_Struct **arg1) {
         (*p)->unk30->unk18 = temp_fs0;
         (*p)->unk30->unk1C = temp_fs0;
         (*p)->unk30->unk20 = temp_fs0;
-        func_80147250(*p, 0xFF, 0xCF, 0xCF, 0xFF);
-        func_801472C0(*p, 0xFF, 0x20, 0x20, 0xFF);
+        dobjSetRGBA(*p, 0xFF, 0xCF, 0xCF, 0xFF);
+        dobjSetRGBA2(*p, 0xFF, 0x20, 0x20, 0xFF);
     }
     D_801CFD90[0] = (u8 *)arg1[temp_s4];
     ((func_801C659C_Ret *)arg0)->unk90 = 1 - D_801CD0D0;

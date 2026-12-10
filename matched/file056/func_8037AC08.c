@@ -16,7 +16,7 @@ typedef struct func_8037A320_StructG {
 } func_8037A320_StructG;
 extern func_8037A320_StructG *D_801BBCD0;
 extern u8 D_80388A6C;
-void func_800058DC(void *, void *);
+void gobjSetMidProc(void *, void *);
 extern u16 func_80010550();
 typedef struct func_8037A320_StructE {
     u32 w0;
@@ -53,7 +53,7 @@ s32 func_8037B9F0(struct func_8037B9F0_StructB *arg0);
 
 
 typedef struct func_8037AC08_StructHolder { u8 pad[0x2C]; func_8037AC08_StructCam *unk2C; } func_8037AC08_StructHolder;
-typedef struct func_8037AC08_StructP { u8 pad[0x20]; u16 unk20; } func_8037AC08_StructP;
+typedef struct func_8037AC08_StructP { u8 pad[0x1C]; s32 unk1C; u16 unk20; } func_8037AC08_StructP;
 typedef struct func_8037AC08_StructO { u8 pad[0x30]; s32 unk30; u8 pad34[0xC]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; func_8037AC08_StructP *unk5C; } func_8037AC08_StructO;
 
 void func_8037AC08(func_8037AC08_StructO *arg0, s32 arg1) {
@@ -85,7 +85,7 @@ void func_8037AC08(func_8037AC08_StructO *arg0, s32 arg1) {
             } else {
                 func_801518D4(0, 3, 5);
             }
-            v = (u8 *)p + 0x1C;
+            v = (u8 *)&p->unk1C;
             if (D_80388A6C == 1 || D_80388A6C == 2) {
                 *(s32 *)v = 0x190006E;
             } else {
@@ -100,9 +100,9 @@ void func_8037AC08(func_8037AC08_StructO *arg0, s32 arg1) {
                 func_801CD228(arg0, arg1);
             }
             if (D_80388A6C == 1 || D_80388A6C == 2) {
-                func_800058DC(arg0, func_8037AEA8);
+                gobjSetMidProc(arg0, func_8037AEA8);
             } else {
-                func_800058DC(arg0, func_8037B118);
+                gobjSetMidProc(arg0, func_8037B118);
             }
         }
     }

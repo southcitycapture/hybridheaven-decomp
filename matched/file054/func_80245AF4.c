@@ -21,8 +21,8 @@ typedef struct func_802456C8_StructCamera {
 #define CAMERA ((func_802456C8_StructCamera *)&D_801BBBF0)
 extern u8 D_802468A0[];
 extern s32 D_80248800;
-extern void func_800058DC(void *, void (*)(void));
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, void (*)(void));
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8015115C(void *, void *);
 typedef struct func_80244874_Inner {
@@ -72,7 +72,7 @@ void func_80245AF4(struct func_80245AF4_Obj *arg0, func_80244874_Args *arg1) {
     }
     if (sp5C >= 0x2A) {
         if (sp5C == 0x2A) {
-            func_80020718(0x19F);
+            sndPlay(0x19F);
         }
         switch ((sp5C - 0x2A) % 12) {
         case 0:
@@ -104,6 +104,6 @@ void func_80245AF4(struct func_80245AF4_Obj *arg0, func_80244874_Args *arg1) {
         CAMERA->unk1FC = -140.6f;
         func_8015115C(D_80248800, D_802468A0);
         arg0->unk3C = 0;
-        func_800058DC(arg0, (void (*)(void)) func_80245E94);
+        gobjSetMidProc(arg0, (void (*)(void)) func_80245E94);
     }
 }

@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 
 extern void func_80243E2C(s32 arg0, s32 arg1);
 
@@ -22,6 +22,6 @@ void func_80243DDC(struct func_80243DDC_Struct *arg0, s32 arg1) {
     if (++arg0->unk42 >= 11) {
         arg0->unk42 = 0;
         inner->unk4 = 0x8000;
-        func_800058DC((s32)arg0, func_80243E2C);
+        gobjSetMidProc((s32)arg0, func_80243E2C);
     }
 }

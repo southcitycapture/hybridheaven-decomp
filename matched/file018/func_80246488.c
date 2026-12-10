@@ -15,7 +15,7 @@ typedef struct func_80246E60_StructGlobal {
 } func_80246E60_StructGlobal;
 extern struct func_80246E60_StructGlobal D_80258F48;
 extern s8 D_8025C704;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
@@ -97,7 +97,7 @@ void func_80246488(func_80246488_Struct *arg0, s32 arg1) {
                         sp78[0], sp78[1], sp78[2], 0.0f, 35.0f, -1, -1);
                     D_8025C704 = 0;
                     if (*(s32 *)D_801BBF7C == *(s32 *)D_8025C6F4) {
-                        func_800058DC(arg0, func_80246814);
+                        gobjSetMidProc(arg0, func_80246814);
                         return;
                     }
                 }
@@ -106,7 +106,7 @@ void func_80246488(func_80246488_Struct *arg0, s32 arg1) {
                 sp84->unk78 = 1;
                 func_80127430(N->x, N->y, *(s32 *)&N->z, 0x337, (1.2000000476837158f), 1.0f);
                 func_801300B0(2.0f, 0, 30, 0.7f, 5.0f);
-                func_800058DC(arg0, func_802472C8);
+                gobjSetMidProc(arg0, func_802472C8);
                 return;
             }
         }
@@ -116,12 +116,12 @@ void func_80246488(func_80246488_Struct *arg0, s32 arg1) {
         }
         if (arg0->timer-- == 0) {
             sp84->unk78 = 1;
-            func_800058DC(arg0, func_80247420);
+            gobjSetMidProc(arg0, func_80247420);
             return;
         }
         if (func_8012A564(arg0, 162.0f) == 0) {
             sp84->unk78 = 0;
-            func_800058DC(arg0, func_8024564C);
+            gobjSetMidProc(arg0, func_8024564C);
         }
     }
 }

@@ -48,7 +48,7 @@ typedef struct func_801C8914_Outer {
     struct func_801C88BC_StructV *unk5C;
 } func_801C8914_Outer;
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8013A28C(void *, struct func_801C8914_Struct);
 extern func_801C8914_Outer *D_801BBCCC;
 
@@ -57,7 +57,7 @@ void func_801C8914(void) {
     struct func_801C88BC_StructV *temp_v0;
 
     sp1C = D_801BBCCC->unk5C;
-    func_80006214(D_801BBCCC);
+    gobjCollectDobjs(D_801BBCCC);
     ((struct func_801C88BC_StructB *)((s32 *)D_801BBBF0)[0xDC / 4] )->unk2C = D_801E4058;
     EF0 = D_801E4040;
     temp_v0 = (struct func_801C88BC_StructV *)((u8 *)sp1C + 0x1C);

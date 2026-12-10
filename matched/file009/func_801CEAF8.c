@@ -59,6 +59,6 @@ void func_801CEAF8(func_801CEAF8_StructTop *arg0, func_801CEAF8_StructE **arg1) 
     if (func_801CE0E8(arg0, &sp1B) == 0) {
         dst = (*arg1)->unk30;
         dst->unk12 = arg0->unkC->unkC->unk24->unk2C->unk12;
-        func_800058DC(arg0, (s32) func_801CEB64);
+        gobjSetMidProc(arg0, (s32) func_801CEB64);
     }
 }

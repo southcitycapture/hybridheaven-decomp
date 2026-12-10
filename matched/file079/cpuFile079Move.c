@@ -15,7 +15,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -152,8 +152,8 @@ void cpuFile079Move(cpuFile079Move_StructP *arg0, s32 arg1) {
                     arg0->unk98 = 0x1E;
                     a1->unk328 = 3;
                     a1->unk329 = 0;
-                    sp3C = func_8001EB64((s16)(func_80228C20(arg0) + 0x1000)) * 80.0f / 20.0;
-                    cosine = func_8001EAD0((s16)(func_80228C20(arg0) + 0x1000)) * 80.0f / 20.0;
+                    sp3C = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1000)) * 80.0f / 20.0;
+                    cosine = func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1000)) * 80.0f / 20.0;
                     a1->unk32A = (s16)(func_8001EF38(sp3C, cosine) - sp34) & 0x1FFF;
                     return;
                 }
@@ -227,7 +227,7 @@ void cpuFile079Move(cpuFile079Move_StructP *arg0, s32 arg1) {
                 if ((B32(a1) & 3) == 2U) {
                     B32(a1) &= 0xFFFC;
                 }
-                sp36 = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+                sp36 = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
                 if (GB90 > 35.0) {
                     arg0->unk98 = 0xF;
                 }

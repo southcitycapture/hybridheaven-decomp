@@ -9,7 +9,7 @@ typedef struct func_803775C0_Struct {
 } func_803775C0_Struct;
 
 extern s32 func_8014B4A0(u16, void *);
-extern s32 func_8014C138(u16);
+extern s32 itemObjBoxOpen(u16);
 extern void func_80377644();
 
 void func_803775C0(s32 arg0, s32 arg1) {
@@ -19,6 +19,6 @@ void func_803775C0(s32 arg0, s32 arg1) {
     *(f32 *)(*(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE0) + 0x2C) + 0x4) = sp30.unk10;
     *(f32 *)(*(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE0) + 0x2C) + 0xC) = sp30.unk18;
     *(s16 *)(*(u8 **)(*(u8 **)((u8 *)&D_801BBBF0 + 0xE0) + 0x2C) + 0x12) = sp30.unk1C;
-    func_8014C138(D_801BBBF0.unk8);
-    func_800058DC(arg0, (void *)func_80377644);
+    itemObjBoxOpen(D_801BBBF0.unk8);
+    gobjSetMidProc(arg0, (void *)func_80377644);
 }

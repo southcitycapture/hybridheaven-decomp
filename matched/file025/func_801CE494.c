@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 
 struct func_801CE494_StructData {
     u8 pad[4];
@@ -35,7 +35,7 @@ void func_801CE494(s32 arg0) {
     struct func_801CE494_StructObj **slot;
     struct func_801CE494_StructData *temp_t0;
 
-    func_80006214((void *)D_801DAC50);
+    gobjCollectDobjs((void *)D_801DAC50);
     temp_t0 = ((struct func_801CE494_StructRoot *)D_801DAC50)->unk5C;
     p = temp_t0->unk4;
     for (i = 1; i < temp_t0->unkC; i++) {

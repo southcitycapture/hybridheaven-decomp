@@ -1,8 +1,8 @@
 #include "common.h"
 typedef struct func_801C2DB8_V { s32 a, b, c, d; } func_801C2DB8_V;
 extern func_801C2DB8_V D_80164F40;
-extern void func_800058DC(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_8000C3B0(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012D918(s32, s32, s32, u8, s32);
@@ -73,13 +73,13 @@ extern u8 D_801CC8D8[];
 #define D_801CF288 0.0700000003f
 #define D_801CF28C 0.009999999776f
 
-extern void *func_80005E44(s32, void *);
+extern void *dobjCreate(s32, void *);
 void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
     func_801C2DB8_V sp28;
 
     sp28 = D_80164F40;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C((s32)arg0, 0, 0x228, 0x2B);
     arg1->unk0->unk30->unk24 = 0x14;
     arg1->unk0->unk30->unk30 = func_8000C3B0(arg1->unk0);
@@ -90,8 +90,8 @@ void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
     arg1->unk0->unk30->unk1C = D_801CF27C;
     arg1->unk0->unk30->unk20 = D_801CF27C;
     arg1->unk0->unk30->unk12 = 0;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C((s32)arg0, 1, 0x228, 0x2C);
     arg1->unk4->unk30->unk24 = 0x14;
     arg1->unk4->unk30->unk30 = func_8000C3B0(arg1->unk4);
@@ -102,8 +102,8 @@ void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
     arg1->unk4->unk30->unk1C = D_801CF284;
     arg1->unk4->unk30->unk20 = D_801CF280;
     arg1->unk4->unk30->unk12 = 0x1800;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C((s32)arg0, 2, 0x228, 0x2D);
     func_8012D918((s32)arg0, 0x228, 0x2E, 2, 0);
     arg1->unk8->unk30->unk24 |= 0x4100;
@@ -124,5 +124,5 @@ void func_801C2A44(func_801C2A44_Arg0 *arg0, func_801C2A44_Arg1 *arg1) {
     arg1->unk8->unk30->unk4E = 0xFF;
     arg1->unk8->unk30->unk4F = 0xFF;
     arg0->unk3C = 0;
-    func_800058DC((s32)arg0, func_801C2D78);
+    gobjSetMidProc((s32)arg0, func_801C2D78);
 }

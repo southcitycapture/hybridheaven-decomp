@@ -1,7 +1,7 @@
 #include "common.h"
 extern u16 D_8038A8F8;
-extern void func_800058DC(void *, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, void *);
+extern s32 gobjCollectDobjs(void *);
 struct func_80378034_Sub {
     u8 pad[0x2C];
     u16 unk2C;
@@ -61,10 +61,10 @@ void func_80378064(struct func_80378064_Struct *arg0, struct func_80378064_Struc
     sp37 = 0;
     arg0->unk94 = 1;
     if (func_80377FC4(arg0, 0x371, 1, &sp37) != 0) {
-        func_800058DC(arg0, func_80378034);
+        gobjSetMidProc(arg0, func_80378034);
     }
     func_8012D814(arg0, 0x371, 0, 1.0f, 1);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     scale = 0.45;
     i = 0;
     if (arg0->unk94 > 0) {
@@ -78,5 +78,5 @@ void func_80378064(struct func_80378064_Struct *arg0, struct func_80378064_Struc
     }
     func_801CD924(arg0->unk78, arg0->unk79, arg0->unk7A, 0.8f);
     D_8038A8F8 = 0;
-    func_800058DC(arg0, func_80378190);
+    gobjSetMidProc(arg0, func_80378190);
 }

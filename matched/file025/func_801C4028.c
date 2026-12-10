@@ -25,7 +25,7 @@ typedef struct func_801C4028_Struct {
 } func_801C4028_Struct;
 s32 func_801C4028(s32 arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4, u16 arg5, u16 arg6, f32 arg7, f32 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u16 arg15) {
     func_801C4028_Struct *p;
-    p = func_80005670(D_8038D8CC, D_801DA2E0);
+    p = gobjCreateChild(D_8038D8CC, D_801DA2E0);
     if (p == NULL) {
         return 0;
     }

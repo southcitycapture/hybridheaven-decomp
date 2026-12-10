@@ -1,6 +1,6 @@
 #include "common.h"
 
-struct func_80242178_Struct {
+struct obj072StartScript_Struct {
     u8 pad0[0x40];
     s32 unk40;
     u8 pad1[0x1088 - 0x44];
@@ -8,9 +8,9 @@ struct func_80242178_Struct {
     u8 pad2[0x10A0 - 0x108C];
     s32 unk10A0;
 };
-extern struct func_80242178_Struct D_801BBBF0;
+extern struct obj072StartScript_Struct D_801BBBF0;
 extern u8 D_80258BE4[];
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern s32 func_801268F4(s32);
 extern s32 func_80203830(void *, s32);
 typedef struct obj115Init_StructA {
@@ -39,7 +39,7 @@ void obj115Init(s32 arg0, s32 arg1) {
         if (!((x * x + y * y + z * z) > 400.0f)) {
             func_801268F4(0);
             func_80203830(arg0, D_80258BE4);
-            func_800058DC(arg0, (void *)obj115Main);
+            gobjSetMidProc(arg0, (void *)obj115Main);
         }
     }
 }

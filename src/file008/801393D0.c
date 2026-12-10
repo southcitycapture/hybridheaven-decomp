@@ -24,15 +24,15 @@ const u8 D_8018DE20[0x134] =
 
 
 
-typedef struct func_801393D0_Struct {
+typedef struct humanoidFillTreeList_Struct {
     u16 id;
     u8 pad[2];
     void *data;
-} func_801393D0_Struct;
+} humanoidFillTreeList_Struct;
 
 extern u16 gHumanoidParents[];
 
-void func_801393D0(func_801393D0_Struct *arg0, u8 *arg1, u16 arg2) {
+void humanoidFillTreeList(humanoidFillTreeList_Struct *arg0, u8 *arg1, u16 arg2) {
     s32 i;
 
     for (i = 0; i < arg2; i++) {
@@ -42,23 +42,23 @@ void func_801393D0(func_801393D0_Struct *arg0, u8 *arg1, u16 arg2) {
     arg0->id = arg2;
 }
 
-extern u8 D_801BD960[];
+extern u8 gHumanoidNodeFlags[];
 
 extern void func_800279F0(void *a0, s32 a1);
 
-void func_801394CC(void) {
-    func_800279F0(&D_801BD960, 0x20);
+void humanoidNodeFlagsClear(void) {
+    func_800279F0(&gHumanoidNodeFlags, 0x20);
 }
 
 
-void func_801394F4(void) {
+void humanoidNodeFlagsSetAll(void) {
     s32 i;
     s32 j;
 
     for (i = 0; i < 8; i++) {
         j = 0;
         do {
-            D_801BD960[i * 4 + j] = 1;
+            gHumanoidNodeFlags[i * 4 + j] = 1;
             j++;
         } while (j < 4);
     }
@@ -66,41 +66,41 @@ void func_801394F4(void) {
 
 
 
-void func_80139528(s32 arg0) {
+void humanoidNodeFlagSet(s32 arg0) {
     s32 *unused = &arg0;
     arg0 &= 0xFF;
-    D_801BD960[arg0] = 1;
+    gHumanoidNodeFlags[arg0] = 1;
 }
 
 
-void func_80139544(s32 arg0) {
+void humanoidNodeFlagClear(s32 arg0) {
     s32 *p = &arg0;
     arg0 &= 0xFF;
-    D_801BD960[arg0] = 0;
+    gHumanoidNodeFlags[arg0] = 0;
 }
 
 
-typedef struct func_8013955C_StructVector {
+typedef struct humanoidInitNodeMotions_StructVector {
     s32 x;
     s32 y;
     f32 z;
-} func_8013955C_StructVector;
+} humanoidInitNodeMotions_StructVector;
 
-typedef struct func_8013955C_StructEntry {
+typedef struct humanoidInitNodeMotions_StructEntry {
     u8 pad[0x24];
-    func_8013955C_StructVector value;
+    humanoidInitNodeMotions_StructVector value;
     u8 pad30[0x10];
-} func_8013955C_StructEntry;
+} humanoidInitNodeMotions_StructEntry;
 
-extern func_8013955C_StructEntry D_801BCE60[];
+extern humanoidInitNodeMotions_StructEntry gHumanoidNodeDescs[];
 
-void func_8013955C(u16 arg0, func_8013955C_StructVector *arg1,
-                   func_8013955C_StructVector *arg2) {
-    func_8013955C_StructEntry *entry;
+void humanoidInitNodeMotions(u16 arg0, humanoidInitNodeMotions_StructVector *arg1,
+                   humanoidInitNodeMotions_StructVector *arg2) {
+    humanoidInitNodeMotions_StructEntry *entry;
     u16 i;
-    func_8013955C_StructVector *value;
+    humanoidInitNodeMotions_StructVector *value;
 
-    entry = D_801BCE60;
+    entry = gHumanoidNodeDescs;
     arg1->z = 1.0f;
     if (arg2 != NULL) {
         arg2->z = 1.0f;
@@ -116,16 +116,16 @@ void func_8013955C(u16 arg0, func_8013955C_StructVector *arg1,
     }
 }
 
-#define func_8002FC20 func_8002FC20__func_801395E4
+#define func_8002FC20 func_8002FC20__humanoidMeasureBody
 extern f32 func_8002FC20(f32);
 #define N(c, x, y) func_8002FC20(arg1->unk##c * arg1->unk##c + (arg1->unk##x * arg1->unk##x + arg1->unk##y * arg1->unk##y))
 
-typedef struct func_801395E4_StructA {
+typedef struct humanoidMeasureBody_StructA {
     u8 pad0[0x50];
     f32 unk50, unk54, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70;
-} func_801395E4_StructA;
+} humanoidMeasureBody_StructA;
 
-typedef struct func_801395E4_StructB {
+typedef struct humanoidMeasureBody_StructB {
     u8 pad0[4];
     f32 unk4;
     u8 padC[4];
@@ -146,9 +146,9 @@ typedef struct func_801395E4_StructB {
     f32 unk144, unk148, unk14C, unk150, unk154, unk158;
     u8 pad15C[0x1C];
     f32 unk178;
-} func_801395E4_StructB;
+} humanoidMeasureBody_StructB;
 
-void func_801395E4(func_801395E4_StructA *arg0, func_801395E4_StructB *arg1) {
+void humanoidMeasureBody(humanoidMeasureBody_StructA *arg0, humanoidMeasureBody_StructB *arg1) {
     f32 a, b;
     f32 v;
     f32 w;
@@ -185,44 +185,44 @@ void func_801395E4(func_801395E4_StructA *arg0, func_801395E4_StructB *arg1) {
 #undef func_8002FC20
 
 #define D_8008DA88 D_8008DA88__humanoidBuildSkeleton
-#define D_80171CEC D_80171CEC__humanoidBuildSkeleton
+#define gKindTable gKindTable__humanoidBuildSkeleton
 #define D_80171D8C D_80171D8C__humanoidBuildSkeleton
 #define D_8017BC50 D_8017BC50__humanoidBuildSkeleton
 #define D_8017BC58 D_8017BC58__humanoidBuildSkeleton
 #define D_801BBBF0 D_801BBBF0__humanoidBuildSkeleton
-#define D_801BCE60 D_801BCE60__humanoidBuildSkeleton
+#define gHumanoidNodeDescs gHumanoidNodeDescs__humanoidBuildSkeleton
 #define D_801BCEA4 D_801BCEA4__humanoidBuildSkeleton
-#define D_801BD660 D_801BD660__humanoidBuildSkeleton
-#define D_801BD860 D_801BD860__humanoidBuildSkeleton
-#define func_8000522C func_8000522C__humanoidBuildSkeleton
-#define func_80006214 func_80006214__humanoidBuildSkeleton
+#define gHumanoidNodeCmds gHumanoidNodeCmds__humanoidBuildSkeleton
+#define gHumanoidTreeList gHumanoidTreeList__humanoidBuildSkeleton
+#define resSegToAddr resSegToAddr__humanoidBuildSkeleton
+#define gobjCollectDobjs gobjCollectDobjs__humanoidBuildSkeleton
 #define dobjCreateTree dobjCreateTree__humanoidBuildSkeleton
 #define motionReadJointKey motionReadJointKey__humanoidBuildSkeleton
 #define func_80126944 func_80126944__humanoidBuildSkeleton
-#define func_801393D0 func_801393D0__humanoidBuildSkeleton
-#define func_801393D0_Struct func_801393D0_Struct__humanoidBuildSkeleton
-#define func_8013955C func_8013955C__humanoidBuildSkeleton
-#define func_8013955C_StructEntry func_8013955C_StructEntry__humanoidBuildSkeleton
-#define func_8013955C_StructVector func_8013955C_StructVector__humanoidBuildSkeleton
-#define func_801395E4 func_801395E4__humanoidBuildSkeleton
-typedef struct func_8013955C_StructVector {
+#define humanoidFillTreeList humanoidFillTreeList__humanoidBuildSkeleton
+#define humanoidFillTreeList_Struct humanoidFillTreeList_Struct__humanoidBuildSkeleton
+#define humanoidInitNodeMotions humanoidInitNodeMotions__humanoidBuildSkeleton
+#define humanoidInitNodeMotions_StructEntry humanoidInitNodeMotions_StructEntry__humanoidBuildSkeleton
+#define humanoidInitNodeMotions_StructVector humanoidInitNodeMotions_StructVector__humanoidBuildSkeleton
+#define humanoidMeasureBody humanoidMeasureBody__humanoidBuildSkeleton
+typedef struct humanoidInitNodeMotions_StructVector {
     s32 x;
     s32 y;
     f32 z;
-} func_8013955C_StructVector;
-typedef struct func_8013955C_StructEntry {
+} humanoidInitNodeMotions_StructVector;
+typedef struct humanoidInitNodeMotions_StructEntry {
     u8 pad[0x24];
-    func_8013955C_StructVector value;
+    humanoidInitNodeMotions_StructVector value;
     u8 pad30[0x10];
-} func_8013955C_StructEntry;
-extern func_8013955C_StructEntry D_801BCE60[];
-typedef struct func_801393D0_Struct {
+} humanoidInitNodeMotions_StructEntry;
+extern humanoidInitNodeMotions_StructEntry gHumanoidNodeDescs[];
+typedef struct humanoidFillTreeList_Struct {
     u16 id;
     u8 pad[2];
     void *data;
-} func_801393D0_Struct;
-void func_801393D0(func_801393D0_Struct *arg0, u8 *arg1, u16 arg2);
-extern void func_8013955C(u16 arg0, func_8013955C_StructVector *arg1, func_8013955C_StructVector *arg2);
+} humanoidFillTreeList_Struct;
+void humanoidFillTreeList(humanoidFillTreeList_Struct *arg0, u8 *arg1, u16 arg2);
+extern void humanoidInitNodeMotions(u16 arg0, humanoidInitNodeMotions_StructVector *arg1, humanoidInitNodeMotions_StructVector *arg2);
 
 
 typedef struct humanoidBuildSkeleton_StructOut {
@@ -240,7 +240,7 @@ typedef struct humanoidBuildSkeleton_StructNode {
     void *data;
     u16 id20;
     u8 pad22[2];
-    func_8013955C_StructVector value;
+    humanoidInitNodeMotions_StructVector value;
     Vec3f vec;
     u8 parent, parent2;
     u8 pad3E[2];
@@ -258,7 +258,7 @@ typedef struct humanoidBuildSkeleton_StructInput {
     s32 index, index14;
     u16 flags;
     u8 pad1A[2];
-    func_8013955C_StructVector v1C;
+    humanoidInitNodeMotions_StructVector v1C;
     u8 pad28[0xC];
     f32 f34;
     u8 pad38[0x18];
@@ -298,22 +298,22 @@ typedef struct humanoidBuildSkeleton_StructGlobal {
     u8 pad44C[0xAE6];
     u8 col[4];
 } humanoidBuildSkeleton_StructGlobal;
-extern humanoidBuildSkeleton_StructModel *D_80171CEC[];
+extern humanoidBuildSkeleton_StructModel *gKindTable[];
 extern humanoidBuildSkeleton_StructModel *D_80171D8C;
 extern u8 D_801BBBF0[];
 #define G (*(humanoidBuildSkeleton_StructGlobal *)D_801BBBF0)
-extern humanoidBuildSkeleton_StructCmd D_801BD660[];
-extern func_801393D0_Struct D_801BD860[];
+extern humanoidBuildSkeleton_StructCmd gHumanoidNodeCmds[];
+extern humanoidFillTreeList_Struct gHumanoidTreeList[];
 extern u8 D_8017BC50[];
 extern u8 D_8017BC58[];
 extern f32 D_801BCEA4;
 extern humanoidBuildSkeleton_StructObject *D_8008DA88[];
 extern s32 func_80126944(void);
-extern void motionReadJointKey(func_8013955C_StructVector, u32, humanoidBuildSkeleton_StructOut *);
-extern void *func_8000522C(u16, void *);
+extern void motionReadJointKey(humanoidInitNodeMotions_StructVector, u32, humanoidBuildSkeleton_StructOut *);
+extern void *resSegToAddr(u16, void *);
 extern s32 dobjCreateTree(s32, void *);
-extern s32 func_80006214(s32);
-extern void func_801395E4(void *, void *);
+extern s32 gobjCollectDobjs(s32);
+extern void humanoidMeasureBody(void *, void *);
 
 #define DPRINT(args) ((void)(args))
 
@@ -342,13 +342,13 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
     raw = input->model & 0xFFF;
     modelnum = raw;
     indices = input->indices;
-    model = D_80171CEC[modelnum];
+    model = gKindTable[modelnum];
     data = model->data;
     selected = data[input->index];
     id = model->ids[0];
     id2 = model->ids[1];
-    node = (humanoidBuildSkeleton_StructNode *)D_801BCE60;
-    cmd = D_801BD660;
+    node = (humanoidBuildSkeleton_StructNode *)gHumanoidNodeDescs;
+    cmd = gHumanoidNodeCmds;
     func_800279F0(&input->pad28, 12);
     input->owner = (void *)arg0;
     switch (G.mode) {
@@ -382,8 +382,8 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
     if (modelnum == 0x29 || modelnum == 0x2A || modelnum == 0x2B || modelnum == 0x2C) {
         special = D_80171D8C->data;
     }
-    func_8013955C(count, &input->v1C, (func_8013955C_StructVector *)arg2);
-    func_801393D0(D_801BD860, (u8 *)D_801BD660, count);
+    humanoidInitNodeMotions(count, &input->v1C, (humanoidInitNodeMotions_StructVector *)arg2);
+    humanoidFillTreeList(gHumanoidTreeList, (u8 *)gHumanoidNodeCmds, count);
     for (i = 0; i < count; i++) {
         if (i != 0) {
             node->parent = (u8)i - 1;
@@ -407,9 +407,9 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
                     node->data = data[indices[i]];
                 }
                 node->id20 = id2;
-                node->flags = D_801BD960[i] ? 0x40013 : 0x40015;
+                node->flags = gHumanoidNodeFlags[i] ? 0x40013 : 0x40015;
             }
-            values = func_8000522C(id, i * 12 + selected - 12);
+            values = resSegToAddr(id, i * 12 + selected - 12);
             node->scale.x = values[0];
             node->scale.y = values[1];
             node->scale.z = values[2];
@@ -437,16 +437,16 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
         cmd++;
     }
     input->f34 = D_801BCEA4;
-    if (dobjCreateTree(arg0, D_801BD860)) {
+    if (dobjCreateTree(arg0, gHumanoidTreeList)) {
         return 1;
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     objs = D_8008DA88;
     objs[1]->p2C->flags |= 0x40000000;
     if (input->index14 == 0xFFFF) {
         values = NULL;
     } else {
-        values = func_8000522C(id, data[input->index14]);
+        values = resSegToAddr(id, data[input->index14]);
     }
     if (values == NULL) {
         DPRINT((modelnum)); /* stripped: "b_kind %d ... no model hit data" */
@@ -468,8 +468,8 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
     }
     obj = objs[0]->p2C;
     obj->x = obj->y = obj->z = 0.01f;
-    values = func_8000522C(id, selected);
-    func_801395E4(input, values);
+    values = resSegToAddr(id, selected);
+    humanoidMeasureBody(input, values);
     if (input->kind == 0) {
         DPRINT((input->f50, input->f68, input->f6C)); /* stripped: height / arm / shoulder prints (the test is a guess) */
     }
@@ -488,32 +488,32 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
 #undef input
 #undef i
 #undef D_8008DA88
-#undef D_80171CEC
+#undef gKindTable
 #undef D_80171D8C
 #undef D_8017BC50
 #undef D_8017BC58
 #undef D_801BBBF0
-#undef D_801BCE60
+#undef gHumanoidNodeDescs
 #undef D_801BCEA4
-#undef D_801BD660
-#undef D_801BD860
-#undef func_8000522C
-#undef func_80006214
+#undef gHumanoidNodeCmds
+#undef gHumanoidTreeList
+#undef resSegToAddr
+#undef gobjCollectDobjs
 #undef dobjCreateTree
 #undef motionReadJointKey
 #undef func_80126944
-#undef func_801393D0
-#undef func_801393D0_Struct
-#undef func_8013955C
-#undef func_8013955C_StructEntry
-#undef func_8013955C_StructVector
-#undef func_801395E4
+#undef humanoidFillTreeList
+#undef humanoidFillTreeList_Struct
+#undef humanoidInitNodeMotions
+#undef humanoidInitNodeMotions_StructEntry
+#undef humanoidInitNodeMotions_StructVector
+#undef humanoidMeasureBody
 
 
 #define humanoidBuildSkeleton humanoidBuildSkeleton__decl167
 extern s32 humanoidBuildSkeleton(s32, void *, s32, u16);
 
-void func_8013A194(s32 a0, s32 a1, s32 a2) {
+void humanoidBuildSkeletonDefault(s32 a0, s32 a1, s32 a2) {
     humanoidBuildSkeleton(a0, a1, a2, 0x1000);
 }
 #undef humanoidBuildSkeleton
@@ -590,12 +590,12 @@ void func_8013A28C(s32 a0, func_8013A28C_Struct a1) {
     func_8013A1B4(a0, a1, 0x3FFFF);
 }
 
-typedef struct func_8013A7D4_Struct {
+typedef struct modelDebugMotionKeys_Struct {
     u32 x;
     u16 unk4;
     u16 unk6;
     f32 unk8;
-} func_8013A7D4_Struct;
+} modelDebugMotionKeys_Struct;
 
 typedef struct func_8013A2E0_Struct {
     s32 x;
@@ -604,13 +604,13 @@ typedef struct func_8013A2E0_Struct {
 } func_8013A2E0_Struct;
 
 
-void func_8013A2E0(s32 a0, struct func_8013A7D4_Struct arg1) {
+void func_8013A2E0(s32 a0, struct modelDebugMotionKeys_Struct arg1) {
     func_8013A1B4(a0, *(func_8013A2E0_Struct *)&arg1, 0xFFFFFF);
 }
 
-#define D_80171CEC D_80171CEC__func_8013A334
+#define gKindTable gKindTable__func_8013A334
 #define D_8017BCC0 D_8017BCC0__func_8013A334
-#define func_8000522C func_8000522C__func_8013A334
+#define resSegToAddr resSegToAddr__func_8013A334
 #define func_8000B67C func_8000B67C__func_8013A334
 
 
@@ -629,9 +629,9 @@ typedef struct func_8013A334_StructData {
     u16 *id;
     Vec3f **vectors;
 } func_8013A334_StructData;
-extern func_8013A334_StructData *D_80171CEC[];
+extern func_8013A334_StructData *gKindTable[];
 extern Vec3f D_8017BCC0;
-extern Vec3f *func_8000522C(u16, Vec3f *, Vec3f *, u16);
+extern Vec3f *resSegToAddr(u16, Vec3f *, Vec3f *, u16);
 extern void func_8000B67C(void *, f32 *);
 
 Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_StructInput *arg2, u16 arg3) {
@@ -647,10 +647,10 @@ Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_
     id = arg2->id & 0xFFF;
     if (arg1[0]->matrix == NULL) { *arg0 = result; return arg0; }
     if (arg3 >= 25) {
-        data = D_80171CEC[id];
+        data = gKindTable[id];
         vecs = data->vectors;
         base = vecs[arg2->index];
-        vec = *func_8000522C(*data->id, &base[(s32)arg3 - 1], base, arg3);
+        vec = *resSegToAddr(*data->id, &base[(s32)arg3 - 1], base, arg3);
         if (arg1[gHumanoidParents[arg3]]->matrix == NULL) { *arg0 = result; return arg0; }
         func_8000B67C(arg1[gHumanoidParents[arg3]]->matrix, &matrix[0][0]);
         result.x = matrix[0][0] * vec.x + matrix[1][0] * vec.y + matrix[2][0] * vec.z + matrix[3][0];
@@ -671,72 +671,72 @@ Vec3f *func_8013A334(Vec3f *arg0, func_8013A334_StructObj **arg1, func_8013A334_
     *arg0 = result;
     return arg0;
 }
-#undef D_80171CEC
+#undef gKindTable
 #undef D_8017BCC0
-#undef func_8000522C
+#undef resSegToAddr
 #undef func_8000B67C
 
-#define D_800692B0 D_800692B0__func_8013A5E8
-#define D_801BBE22 D_801BBE22__func_8013A5E8
-#define func_8001EAD0 func_8001EAD0__func_8013A5E8
-#define func_8001EB64 func_8001EB64__func_8013A5E8
-#define func_8001EF38 func_8001EF38__func_8013A5E8
+#define D_800692B0 D_800692B0__modelDebugStickMove
+#define D_801BBE22 D_801BBE22__modelDebugStickMove
+#define func_8001EAD0 func_8001EAD0__modelDebugStickMove
+#define func_8001EB64 func_8001EB64__modelDebugStickMove
+#define func_8001EF38 func_8001EF38__modelDebugStickMove
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern u8 D_800692B0[];
 extern s16 D_801BBE22;
 
-typedef struct func_8013A5E8_Struct {
+typedef struct modelDebugStickMove_Struct {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_8013A5E8_Struct;
+} modelDebugStickMove_Struct;
 
-typedef struct func_8013A5E8_Struct2 {
+typedef struct modelDebugStickMove_Struct2 {
     u8 pad0[0x1CA];
     s16 unk1CA;
     s16 unk1CC;
-} func_8013A5E8_Struct2;
+} modelDebugStickMove_Struct2;
 
 #undef D_800692B0
 #undef D_801BBE22
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#define D_800692B0 D_800692B0__func_8013A5E8_71600716
-#define D_801BBE22 D_801BBE22__func_8013A5E8_71600716
-#define func_8001EAD0 func_8001EAD0__func_8013A5E8_71600716
-#define func_8001EB64 func_8001EB64__func_8013A5E8_71600716
-#define func_8001EF38 func_8001EF38__func_8013A5E8_71600716
-#define func_8013A5E8_Struct func_8013A5E8_Struct__func_8013A5E8_71600716
-#define func_8013A5E8_Struct2 func_8013A5E8_Struct2__func_8013A5E8_71600716
+#define D_800692B0 D_800692B0__modelDebugStickMove_71600716
+#define D_801BBE22 D_801BBE22__modelDebugStickMove_71600716
+#define func_8001EAD0 func_8001EAD0__modelDebugStickMove_71600716
+#define func_8001EB64 func_8001EB64__modelDebugStickMove_71600716
+#define func_8001EF38 func_8001EF38__modelDebugStickMove_71600716
+#define modelDebugStickMove_Struct modelDebugStickMove_Struct__modelDebugStickMove_71600716
+#define modelDebugStickMove_Struct2 modelDebugStickMove_Struct2__modelDebugStickMove_71600716
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32, s16);
 extern u8 D_800692B0[];
 extern s16 D_801BBE22;
 
-typedef struct func_8013A5E8_Struct {
+typedef struct modelDebugStickMove_Struct {
     u8 pad0[4];
     f32 unk4;
     u8 pad8[4];
     f32 unkC;
     u8 pad10[2];
     s16 unk12;
-} func_8013A5E8_Struct;
+} modelDebugStickMove_Struct;
 
-typedef struct func_8013A5E8_Struct2 {
+typedef struct modelDebugStickMove_Struct2 {
     u8 pad0[0x1CA];
     s16 unk1CA;
     s16 unk1CC;
-} func_8013A5E8_Struct2;
+} modelDebugStickMove_Struct2;
 
-void func_8013A5E8(s32 arg0, u16 arg1) {
-    func_8013A5E8_Struct *v1;
+void modelDebugStickMove(s32 arg0, u16 arg1) {
+    modelDebugStickMove_Struct *v1;
     f32 fa0;
     f32 fa1;
     f32 s;
@@ -744,11 +744,11 @@ void func_8013A5E8(s32 arg0, u16 arg1) {
     f32 y;
     s16 a2;
     f32 fv0;
-    func_8013A5E8_Struct2 *p;
+    modelDebugStickMove_Struct2 *p;
 
-    v1 = *(func_8013A5E8_Struct **)((u8 *)*(void **)arg0 + 0x2C);
+    v1 = *(modelDebugStickMove_Struct **)((u8 *)*(void **)arg0 + 0x2C);
     a2 = (s16)(0x2800 - D_801BBE22) & 0x1FFF;
-    p = (func_8013A5E8_Struct2 *)((arg1 << 5) + 0x20000 + D_800692B0);
+    p = (modelDebugStickMove_Struct2 *)((arg1 << 5) + 0x20000 + D_800692B0);
     fa0 = -p->unk1CA / 20;
     fa1 = p->unk1CC / 20;
     if (((fa0 < 0.0f) ? -fa0 : fa0) >= 1.0 || ((fa1 < 0.0f) ? -fa1 : fa1) >= 1.0) {
@@ -767,13 +767,13 @@ void func_8013A5E8(s32 arg0, u16 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_8013A5E8_Struct
-#undef func_8013A5E8_Struct2
-#define D_800692B0 D_800692B0__func_8013A5E8
-#define D_801BBE22 D_801BBE22__func_8013A5E8
-#define func_8001EAD0 func_8001EAD0__func_8013A5E8
-#define func_8001EB64 func_8001EB64__func_8013A5E8
-#define func_8001EF38 func_8001EF38__func_8013A5E8
+#undef modelDebugStickMove_Struct
+#undef modelDebugStickMove_Struct2
+#define D_800692B0 D_800692B0__modelDebugStickMove
+#define D_801BBE22 D_801BBE22__modelDebugStickMove
+#define func_8001EAD0 func_8001EAD0__modelDebugStickMove
+#define func_8001EB64 func_8001EB64__modelDebugStickMove
+#define func_8001EF38 func_8001EF38__modelDebugStickMove
 #undef D_800692B0
 #undef D_801BBE22
 #undef func_8001EAD0
@@ -782,88 +782,88 @@ void func_8013A5E8(s32 arg0, u16 arg1) {
 
 
 
-typedef struct func_8013A7D4_Entry {
+typedef struct modelDebugMotionKeys_Entry {
     u16 id;
     u16 count;
     u16 unk4;
-} func_8013A7D4_Entry;
+} modelDebugMotionKeys_Entry;
 
-typedef struct func_8013A7D4_Input {
+typedef struct modelDebugMotionKeys_Input {
     u8 pad0[4];
     u16 buttons;
-} func_8013A7D4_Input;
+} modelDebugMotionKeys_Input;
 
-typedef struct func_8013A7D4_Sub2 {
+typedef struct modelDebugMotionKeys_Sub2 {
     u8 pad0[0x60];
     u16 unk60;
-} func_8013A7D4_Sub2;
+} modelDebugMotionKeys_Sub2;
 
-typedef struct func_8013A7D4_Sub1 {
+typedef struct modelDebugMotionKeys_Sub1 {
     u8 pad0[0x2C];
-    func_8013A7D4_Sub2 *unk2C;
-} func_8013A7D4_Sub1;
+    modelDebugMotionKeys_Sub2 *unk2C;
+} modelDebugMotionKeys_Sub1;
 
-typedef struct func_8013A7D4_Arg0 {
+typedef struct modelDebugMotionKeys_Arg0 {
     s32 unk0;
-    func_8013A7D4_Sub1 *unk4;
-} func_8013A7D4_Arg0;
+    modelDebugMotionKeys_Sub1 *unk4;
+} modelDebugMotionKeys_Arg0;
 
 extern void func_8000F2B8(s32, s32, s32, s32);
 extern void func_8001DFFC(u8, s16, s16, u8 *, ...);
-extern func_8013A7D4_Input D_80089474;
-extern func_8013A7D4_Entry D_801636B0[];
-extern func_8013A7D4_Entry D_801636E6[];
-extern func_8013A7D4_Entry D_801636EC[];
+extern modelDebugMotionKeys_Input D_80089474;
+extern modelDebugMotionKeys_Entry D_801636B0[];
+extern modelDebugMotionKeys_Entry D_801636E6[];
+extern modelDebugMotionKeys_Entry D_801636EC[];
 extern u8 D_8018DF54[];
 extern u8 D_8018DF68[];
 
-#define D_80089474 D_80089474__func_8013A7D4
-#define D_801636B0 D_801636B0__func_8013A7D4
-#define D_801636E6 D_801636E6__func_8013A7D4
-#define D_801636EC D_801636EC__func_8013A7D4
-#define func_8013A2E0 func_8013A2E0__func_8013A7D4
-#define func_8013A7D4_Arg0 func_8013A7D4_Arg0__func_8013A7D4
-#define func_8013A7D4_Entry func_8013A7D4_Entry__func_8013A7D4
-#define func_8013A7D4_Input func_8013A7D4_Input__func_8013A7D4
-#define func_8013A7D4_Sub1 func_8013A7D4_Sub1__func_8013A7D4
-#define func_8013A7D4_Sub2 func_8013A7D4_Sub2__func_8013A7D4
+#define D_80089474 D_80089474__modelDebugMotionKeys
+#define D_801636B0 D_801636B0__modelDebugMotionKeys
+#define D_801636E6 D_801636E6__modelDebugMotionKeys
+#define D_801636EC D_801636EC__modelDebugMotionKeys
+#define func_8013A2E0 func_8013A2E0__modelDebugMotionKeys
+#define modelDebugMotionKeys_Arg0 modelDebugMotionKeys_Arg0__modelDebugMotionKeys
+#define modelDebugMotionKeys_Entry modelDebugMotionKeys_Entry__modelDebugMotionKeys
+#define modelDebugMotionKeys_Input modelDebugMotionKeys_Input__modelDebugMotionKeys
+#define modelDebugMotionKeys_Sub1 modelDebugMotionKeys_Sub1__modelDebugMotionKeys
+#define modelDebugMotionKeys_Sub2 modelDebugMotionKeys_Sub2__modelDebugMotionKeys
 
 
-typedef struct func_8013A7D4_Entry {
+typedef struct modelDebugMotionKeys_Entry {
     u16 id;
     u16 count;
     u16 unk4;
-} func_8013A7D4_Entry;
+} modelDebugMotionKeys_Entry;
 
-typedef struct func_8013A7D4_Input {
+typedef struct modelDebugMotionKeys_Input {
     u8 pad0[4];
     u16 buttons;
-} func_8013A7D4_Input;
+} modelDebugMotionKeys_Input;
 
-typedef struct func_8013A7D4_Sub2 {
+typedef struct modelDebugMotionKeys_Sub2 {
     u8 pad0[0x60];
     u16 unk60;
-} func_8013A7D4_Sub2;
+} modelDebugMotionKeys_Sub2;
 
-typedef struct func_8013A7D4_Sub1 {
+typedef struct modelDebugMotionKeys_Sub1 {
     u8 pad0[0x2C];
-    func_8013A7D4_Sub2 *unk2C;
-} func_8013A7D4_Sub1;
+    modelDebugMotionKeys_Sub2 *unk2C;
+} modelDebugMotionKeys_Sub1;
 
-typedef struct func_8013A7D4_Arg0 {
+typedef struct modelDebugMotionKeys_Arg0 {
     s32 unk0;
-    func_8013A7D4_Sub1 *unk4;
-} func_8013A7D4_Arg0;
+    modelDebugMotionKeys_Sub1 *unk4;
+} modelDebugMotionKeys_Arg0;
 extern void func_8013A2E0();
-extern func_8013A7D4_Input D_80089474;
-extern func_8013A7D4_Entry D_801636B0[];
-extern func_8013A7D4_Entry D_801636E6[];
-extern func_8013A7D4_Entry D_801636EC[];
-void func_8013A7D4(func_8013A7D4_Arg0 *arg0, func_8013A7D4_Struct *arg1) {
+extern modelDebugMotionKeys_Input D_80089474;
+extern modelDebugMotionKeys_Entry D_801636B0[];
+extern modelDebugMotionKeys_Entry D_801636E6[];
+extern modelDebugMotionKeys_Entry D_801636EC[];
+void modelDebugMotionKeys(modelDebugMotionKeys_Arg0 *arg0, modelDebugMotionKeys_Struct *arg1) {
     u16 id;
     u16 count;
     s32 i;
-    func_8013A7D4_Entry *p;
+    modelDebugMotionKeys_Entry *p;
 extern void func_8013A28C();
 
     id = (u16)((arg1->x & 0xFFFF0000) >> 16);
@@ -968,54 +968,54 @@ extern void func_8013A28C();
 #undef D_801636E6
 #undef D_801636EC
 #undef func_8013A2E0
-#undef func_8013A7D4_Arg0
-#undef func_8013A7D4_Entry
-#undef func_8013A7D4_Input
-#undef func_8013A7D4_Sub1
-#undef func_8013A7D4_Sub2
+#undef modelDebugMotionKeys_Arg0
+#undef modelDebugMotionKeys_Entry
+#undef modelDebugMotionKeys_Input
+#undef modelDebugMotionKeys_Sub1
+#undef modelDebugMotionKeys_Sub2
 
 
 extern u16 func_80010550(u32 **, void *);
-#define func_8013A5E8 func_8013A5E8__decl413
-extern void func_8013A5E8(s32, s32);
+#define modelDebugStickMove modelDebugStickMove__decl413
+extern void modelDebugStickMove(s32, s32);
 
-typedef struct func_8013ADD4_Struct {
+typedef struct modelDebugMain_Struct {
     u8 pad0[0x5C];
     s32 unk5C;
-} func_8013ADD4_Struct;
+} modelDebugMain_Struct;
 
-void func_8013ADD4(func_8013ADD4_Struct *arg0, s32 arg1) {
+void modelDebugMain(modelDebugMain_Struct *arg0, s32 arg1) {
     s32 temp_a2;
 
     temp_a2 = arg0->unk5C;
     func_80010550(arg1, temp_a2);
-    func_8013A7D4((func_8013A7D4_Arg0 *)arg1, (func_8013A7D4_Struct *)(temp_a2 + 0x1C));
-    func_8013A5E8(arg1, 0);
+    modelDebugMotionKeys((modelDebugMotionKeys_Arg0 *)arg1, (modelDebugMotionKeys_Struct *)(temp_a2 + 0x1C));
+    modelDebugStickMove(arg1, 0);
 }
-#undef func_8013A5E8
+#undef modelDebugStickMove
 
 
-typedef struct func_8013AE20_StructTable { u16 v[12]; } func_8013AE20_StructTable;
-typedef struct func_8013AE20_StructId { u8 pad[14]; u16 id; } func_8013AE20_StructId;
-typedef struct func_8013AE20_StructInput { u8 pad[0x5C]; func_8013AE20_StructId *info; } func_8013AE20_StructInput;
-typedef struct func_8013AE20_StructValue { u8 pad[0x28]; s32 value; } func_8013AE20_StructValue;
-typedef struct func_8013AE20_StructNode { u8 pad[0x2C]; func_8013AE20_StructValue *next; } func_8013AE20_StructNode;
-typedef struct func_8013AE20_StructOutput { u8 pad[0x24]; func_8013AE20_StructNode *a; u8 pad28[8]; func_8013AE20_StructNode *b; } func_8013AE20_StructOutput;
-typedef struct func_8013AE20_StructResource { s32 unk0; s32 *data; } func_8013AE20_StructResource;
-extern func_8013AE20_StructResource *D_80171CF0[];
-extern func_8013AE20_StructTable D_8017BCCC, D_8017BCE4, D_8017BCFC, D_8017BD14;
-extern func_8013AE20_StructTable D_8017BD2C, D_8017BD44, D_8017BD5C, D_8017BD74;
+typedef struct humanoidSetHandModels_StructTable { u16 v[12]; } humanoidSetHandModels_StructTable;
+typedef struct humanoidSetHandModels_StructId { u8 pad[14]; u16 id; } humanoidSetHandModels_StructId;
+typedef struct humanoidSetHandModels_StructInput { u8 pad[0x5C]; humanoidSetHandModels_StructId *info; } humanoidSetHandModels_StructInput;
+typedef struct humanoidSetHandModels_StructValue { u8 pad[0x28]; s32 value; } humanoidSetHandModels_StructValue;
+typedef struct humanoidSetHandModels_StructNode { u8 pad[0x2C]; humanoidSetHandModels_StructValue *next; } humanoidSetHandModels_StructNode;
+typedef struct humanoidSetHandModels_StructOutput { u8 pad[0x24]; humanoidSetHandModels_StructNode *a; u8 pad28[8]; humanoidSetHandModels_StructNode *b; } humanoidSetHandModels_StructOutput;
+typedef struct humanoidSetHandModels_StructResource { s32 unk0; s32 *data; } humanoidSetHandModels_StructResource;
+extern humanoidSetHandModels_StructResource *D_80171CF0[];
+extern humanoidSetHandModels_StructTable D_8017BCCC, D_8017BCE4, D_8017BCFC, D_8017BD14;
+extern humanoidSetHandModels_StructTable D_8017BD2C, D_8017BD44, D_8017BD5C, D_8017BD74;
 
-void func_8013AE20(void *arg0, func_8013AE20_StructOutput *arg1, u8 arg2) {
-    func_8013AE20_StructId *info = ((func_8013AE20_StructInput *)arg0)->info;
-    func_8013AE20_StructTable spBC = D_8017BCCC;
-    func_8013AE20_StructTable spA4 = D_8017BCE4;
-    func_8013AE20_StructTable sp8C = D_8017BCFC;
-    func_8013AE20_StructTable sp74 = D_8017BD14;
-    func_8013AE20_StructTable sp5C = D_8017BD2C;
-    func_8013AE20_StructTable sp44 = D_8017BD44;
-    func_8013AE20_StructTable sp2C = D_8017BD5C;
-    func_8013AE20_StructTable sp14 = D_8017BD74;
+void humanoidSetHandModels(void *arg0, humanoidSetHandModels_StructOutput *arg1, u8 arg2) {
+    humanoidSetHandModels_StructId *info = ((humanoidSetHandModels_StructInput *)arg0)->info;
+    humanoidSetHandModels_StructTable spBC = D_8017BCCC;
+    humanoidSetHandModels_StructTable spA4 = D_8017BCE4;
+    humanoidSetHandModels_StructTable sp8C = D_8017BCFC;
+    humanoidSetHandModels_StructTable sp74 = D_8017BD14;
+    humanoidSetHandModels_StructTable sp5C = D_8017BD2C;
+    humanoidSetHandModels_StructTable sp44 = D_8017BD44;
+    humanoidSetHandModels_StructTable sp2C = D_8017BD5C;
+    humanoidSetHandModels_StructTable sp14 = D_8017BD74;
     u16 *table;
     u16 id;
     s32 *data;
@@ -1043,4 +1043,4 @@ selected:
 
 /* hh-layout-unit file008/801393D0 */
 /* hh-placed-function humanoidBuildSkeleton */
-/* hh-placed-function func_8013A7D4 */
+/* hh-placed-function modelDebugMotionKeys */

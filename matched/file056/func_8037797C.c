@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_8001F74C(void *);
@@ -12,7 +12,7 @@ struct func_8037797C_Ret { u8 pad[0x98]; u8 unk98; };
 extern struct func_8037797C_Mid *D_801BBCD0;
 extern f64 D_803893A8;
 extern struct func_8037797C_Ret *D_80377BA0(s32 arg0, u8 arg1, f32 arg2, f32 arg3, f32 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15, u8 arg16, u8 arg17, u8 arg18, u8 arg19, u8 arg20, u8 arg21, u16 arg22);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 void func_80377AF0(s32 arg0, s32 arg1);
 #define DPRINT(args) ((void)(args))
 void func_8037797C(struct func_8037797C_Struct *arg0, s32 arg1) {
@@ -25,8 +25,8 @@ void func_8037797C(struct func_8037797C_Struct *arg0, s32 arg1) {
     arg0->unk7A = 0;
     arg0->unk7B = 0;
     D_80377BA0((s32)arg0, 1, func_8001EAD0(D_801BBCD0->unk2C->unk12) * 0.35 + D_801BBCD0->unk2C->unk4, D_801BBCD0->unk2C->unk8 + 1.0, func_8001EB64(D_801BBCD0->unk2C->unk12) * 0.35 + D_801BBCD0->unk2C->unkC,0xFF, 0xFF, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0xFF, 0, 0xFF, 1, 0x28)->unk98 = 0;
-    func_80020718(0x10D);
-    func_800058DC(arg0, (void *)func_80377AF0);
+    sndPlay(0x10D);
+    gobjSetMidProc(arg0, (void *)func_80377AF0);
     DPRINT((pos));
     DPRINT((cs));
     DPRINT((sn));

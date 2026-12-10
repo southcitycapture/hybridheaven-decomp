@@ -1,12 +1,12 @@
 #include "common.h"
 
 
-extern u16 D_8017DC40;
+extern u16 gPlayerParams;
 
 s32 func_803879D0(u8 arg0, u16 arg1) {
     s32 temp_lo;
 
-    temp_lo = (D_8017DC40 * arg0) / 100;
+    temp_lo = (gPlayerParams * arg0) / 100;
     if (temp_lo < arg1) {
         return arg1;
     }
@@ -14,8 +14,8 @@ s32 func_803879D0(u8 arg0, u16 arg1) {
 }
 
 #define D_80388F00 D_80388F00__func_80387A20
-#define func_80005670 func_80005670__func_80387A20
-#define func_8022B640 func_8022B640__func_80387A20
+#define gobjCreateChild gobjCreateChild__func_80387A20
+#define battleRand battleRand__func_80387A20
 #define func_803879D0 func_803879D0__func_80387A20
 s32 func_803879D0(u8 arg0, u16 arg1);
 
@@ -40,34 +40,34 @@ typedef struct func_80387A20_StructStats {
     u16 boost46;
 } func_80387A20_StructStats;
 
-#define STATS ((func_80387A20_StructStats *)&D_8017DC40)
+#define STATS ((func_80387A20_StructStats *)&gPlayerParams)
 
 extern u8 D_80388F00[];
-extern func_80387A20_Struct *func_80005670(s32, s32);
-extern s32 func_8022B640(s32);
+extern func_80387A20_Struct *gobjCreateChild(s32, s32);
+extern s32 battleRand(s32);
 
 #define HEALTH_CASE(n, percent, limit) \
     amount = func_803879D0(percent, limit); \
-    ptr = func_80005670(arg0, (s32)D_80388F00); \
+    ptr = gobjCreateChild(arg0, (s32)D_80388F00); \
     if (amount < STATS->maximum - STATS->current) { ptr->amount = amount; } \
     else { ptr->amount = STATS->maximum - STATS->current; } \
     ptr->kind = n
 
 #define BOOST_CASE(n, field) \
-    ptr = func_80005670(arg0, (s32)D_80388F00); \
+    ptr = gobjCreateChild(arg0, (s32)D_80388F00); \
     ptr->kind = ptr->amount = 0; \
     ptr->boost = n; \
-    ptr->duration = (u16)(func_8022B640(5) + 16); \
+    ptr->duration = (u16)(battleRand(5) + 16); \
     STATS->field = STATS->field + ptr->duration
 
 #undef D_80388F00
 #undef STATS
-#undef func_80005670
-#undef func_8022B640
+#undef gobjCreateChild
+#undef battleRand
 #undef func_803879D0
 #define D_80388F00 D_80388F00__func_80387A20_51d8be94
-#define func_80005670 func_80005670__func_80387A20_51d8be94
-#define func_8022B640 func_8022B640__func_80387A20_51d8be94
+#define gobjCreateChild gobjCreateChild__func_80387A20_51d8be94
+#define battleRand battleRand__func_80387A20_51d8be94
 #define func_803879D0 func_803879D0__func_80387A20_51d8be94
 #define func_80387A20_Struct func_80387A20_Struct__func_80387A20_51d8be94
 #define func_80387A20_StructStats func_80387A20_StructStats__func_80387A20_51d8be94
@@ -95,11 +95,11 @@ typedef struct func_80387A20_StructStats {
     u16 boost46;
 } func_80387A20_StructStats;
 
-#define STATS ((func_80387A20_StructStats *)&D_8017DC40)
+#define STATS ((func_80387A20_StructStats *)&gPlayerParams)
 
 extern u8 D_80388F00[];
-extern func_80387A20_Struct *func_80005670(s32, s32);
-extern s32 func_8022B640(s32);
+extern func_80387A20_Struct *gobjCreateChild(s32, s32);
+extern s32 battleRand(s32);
 
 void func_80387A20(s32 arg0, u8 arg1) {
     func_80387A20_Struct *ptr;
@@ -108,7 +108,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
     switch (arg1) {
     case 1:
         amount = func_803879D0(25, 100);
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
         } else {
@@ -118,7 +118,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
         break;
     case 2:
         amount = func_803879D0(50, 500);
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
         } else {
@@ -128,7 +128,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
         break;
     case 3:
         amount = func_803879D0(75, 1000);
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
         } else {
@@ -137,13 +137,13 @@ void func_80387A20(s32 arg0, u8 arg1) {
         ptr->kind = 3;
         break;
     case 4:
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         ptr->amount = 0xFFFF;
         ptr->kind = 4;
         break;
     case 9:
         amount = func_803879D0(25, 100);
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
         } else {
@@ -153,7 +153,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
         break;
     case 10:
         amount = func_803879D0(50, 500);
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
         } else {
@@ -163,7 +163,7 @@ void func_80387A20(s32 arg0, u8 arg1) {
         break;
     case 11:
         amount = func_803879D0(75, 1000);
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         if (amount < STATS->maximum - STATS->current) {
             ptr->amount = amount;
         } else {
@@ -172,50 +172,50 @@ void func_80387A20(s32 arg0, u8 arg1) {
         ptr->kind = 11;
         break;
     case 12:
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         ptr->amount = 0xFFFF;
         ptr->kind = 12;
         break;
     case 16:
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         ptr->amount = ptr->kind = 0;
         ptr->boost = 1;
-        ptr->duration = (u16)(func_8022B640(5) + 16);
+        ptr->duration = (u16)(battleRand(5) + 16);
         STATS->boost40 = STATS->boost40 + ptr->duration;
         break;
     case 17:
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         ptr->amount = ptr->kind = 0;
         ptr->boost = 2;
-        ptr->duration = (u16)(func_8022B640(5) + 16);
+        ptr->duration = (u16)(battleRand(5) + 16);
         STATS->boost42 = STATS->boost42 + ptr->duration;
         break;
     case 18:
-        ptr = func_80005670(arg0, (s32)D_80388F00);
+        ptr = gobjCreateChild(arg0, (s32)D_80388F00);
         ptr->amount = ptr->kind = 0;
         ptr->boost = 3;
-        ptr->duration = (u16)(func_8022B640(5) + 16);
+        ptr->duration = (u16)(battleRand(5) + 16);
         STATS->boost46 = STATS->boost46 + ptr->duration;
     }
 }
 #undef STATS
 #undef D_80388F00
-#undef func_80005670
-#undef func_8022B640
+#undef gobjCreateChild
+#undef battleRand
 #undef func_803879D0
 #undef func_80387A20_Struct
 #undef func_80387A20_StructStats
 #define D_80388F00 D_80388F00__func_80387A20
-#define STATS ((func_80387A20_StructStats *)&D_8017DC40)
-#define func_80005670 func_80005670__func_80387A20
-#define func_8022B640 func_8022B640__func_80387A20
+#define STATS ((func_80387A20_StructStats *)&gPlayerParams)
+#define gobjCreateChild gobjCreateChild__func_80387A20
+#define battleRand battleRand__func_80387A20
 #define func_803879D0 func_803879D0__func_80387A20
 #undef STATS
 #undef HEALTH_CASE
 #undef BOOST_CASE
 #undef D_80388F00
-#undef func_80005670
-#undef func_8022B640
+#undef gobjCreateChild
+#undef battleRand
 #undef func_803879D0
 
 typedef struct func_80387DDC_Struct {
@@ -263,14 +263,14 @@ void func_80387DDC(s32 arg0, s16 arg1, s16 arg2, u8 arg3, s32 arg4) {
     func_80146088(arg0, &D_80388F14, arg4, arg3);
 }
 
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 void func_80387F10(s32 arg1, s32 arg2);
 
 s32 func_80126A0C(s32, s32, s32);
 
 void func_80387ED0(s32 arg0, void *arg1) {
     if (func_80126A0C(arg0, 0x12F, 0) != 0) {
-        func_800058DC(arg0, &func_80387F10);
+        gobjSetMidProc(arg0, &func_80387F10);
     }
 }
 
@@ -280,7 +280,7 @@ extern void func_80387F48();
 
 void func_80387F10(s32 arg1, s32 arg2) {
     if (D_801BCC25 == 1) {
-        func_800058DC(arg1, func_80387F48);
+        gobjSetMidProc(arg1, func_80387F48);
     }
 }
 
@@ -331,9 +331,9 @@ const u8 D_80389E70[0x20] =
 #define D_80389E44 D_80389E44__func_80387F48
 #define D_80389E4C D_80389E4C__func_80387F48
 #define D_80389E70 D_80389E70__func_80387F48
-#define func_80006214 func_80006214__func_80387F48
-#define func_80116E80 func_80116E80__func_80387F48
-#define func_8013D5F4 func_8013D5F4__func_80387F48
+#define gobjCollectDobjs gobjCollectDobjs__func_80387F48
+#define camera_create camera_create__func_80387F48
+#define itemGetName itemGetName__func_80387F48
 #define func_80388388 func_80388388__func_80387F48
 void func_80388388(void *arg0, s32 *arg1);
 
@@ -355,9 +355,9 @@ typedef struct func_80387F48_Struct {
     u8 pad9D[0x13];
     s32 unkB0;
 } func_80387F48_Struct;
-extern s32 func_80116E80(u16);
-extern s32 func_8013D5F4(u8);
-extern s32 func_80006214(void *);
+extern s32 camera_create(u16);
+extern s32 itemGetName(u8);
+extern s32 gobjCollectDobjs(void *);
 extern s32 D_8001B204();
 extern void D_80387DDC();
 extern const u8 D_80389DD0[];
@@ -380,7 +380,7 @@ void func_80387F48(func_80387F48_Struct *arg0, s32 arg1) {
     if (k) {
         return;
     }
-    func_80116E80(0x10);
+    camera_create(0x10);
     D_80387DDC(arg0, 0x2E, 0x33, 0, &sp47);
     D_80387DDC(arg0, 0x3E, 0x33, 1, &sp47);
     D_80387DDC(arg0, 0x4E, 0x33, 1, &sp47);
@@ -395,28 +395,28 @@ void func_80387F48(func_80387F48_Struct *arg0, s32 arg1) {
     D_80387DDC(arg0, 0xDE, 0x33, 1, &sp47);
     D_80387DDC(arg0, 0xEE, 0x33, 1, &sp47);
     D_80387DDC(arg0, 0xFE, 0x33, 2, &sp47);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     if (arg0->unk98 == 0) {
         goto zero;
     }
     k = arg0->unk98 - 1;
     switch (k) {
     case 0:
-        D_8001B204(3, 0x3A, 0x3F, D_80389DD0, 4, func_8013D5F4(0x10));
+        D_8001B204(3, 0x3A, 0x3F, D_80389DD0, 4, itemGetName(0x10));
         D_8001B204(4, 0x3A, 0x4B, D_80389DD8, 4, 2, arg0->unk9A);
         goto end;
     case 1:
-        D_8001B204(3, 0x3A, 0x3F, D_80389DF8, 4, func_8013D5F4(0x11));
+        D_8001B204(3, 0x3A, 0x3F, D_80389DF8, 4, itemGetName(0x11));
         D_8001B204(4, 0x3A, 0x4B, D_80389E00, 4, 2, arg0->unk9A);
         goto end;
     case 2:
-        D_8001B204(3, 0x3A, 0x3F, D_80389E20, 4, func_8013D5F4(0x12));
+        D_8001B204(3, 0x3A, 0x3F, D_80389E20, 4, itemGetName(0x12));
         D_8001B204(4, 0x3A, 0x4B, D_80389E28, 4, 2, arg0->unk9A);
         goto end;
     }
     goto end;
 zero:
-    D_8001B204(3, 0x3A, 0x3F, D_80389E44, 4, func_8013D5F4(arg0->unk92.b[1]));
+    D_8001B204(3, 0x3A, 0x3F, D_80389E44, 4, itemGetName(arg0->unk92.b[1]));
     switch (arg0->unk92.h) {
     case 4:
     case 0xC:
@@ -429,17 +429,17 @@ zero:
     if (arg0->unk90 != 0) {
         v = arg0->unk90;
         if (v == 0xFFFF) {
-            (&D_8017DC40)[1] = (&D_8017DC40)[0];
+            (&gPlayerParams)[1] = (&gPlayerParams)[0];
         } else {
-            (&D_8017DC40)[1] = (&D_8017DC40)[1] + v;
-            if ((&D_8017DC40)[0] < (&D_8017DC40)[1]) {
-                (&D_8017DC40)[1] = (&D_8017DC40)[0];
+            (&gPlayerParams)[1] = (&gPlayerParams)[1] + v;
+            if ((&gPlayerParams)[0] < (&gPlayerParams)[1]) {
+                (&gPlayerParams)[1] = (&gPlayerParams)[0];
             }
         }
     }
 end:
     arg0->unkB0 = 0x3C;
-    func_800058DC((s32)arg0, func_80388388);
+    gobjSetMidProc((s32)arg0, func_80388388);
 }
 #undef D_8001B204
 #undef D_80387DDC
@@ -452,15 +452,15 @@ end:
 #undef D_80389E44
 #undef D_80389E4C
 #undef D_80389E70
-#undef func_80006214
-#undef func_80116E80
-#undef func_8013D5F4
+#undef gobjCollectDobjs
+#undef camera_create
+#undef itemGetName
 #undef func_80388388
 
 
 void func_80388444();
 
-extern void func_80006088(s32);
+extern void dobjDestroy(s32);
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern u8 D_80389E90[];
 extern u8 D_80389E94[];
@@ -483,11 +483,11 @@ void func_80388388(func_80388388_Arg0 *arg0, s32 *arg1) {
         func_8001B204(4, 0, 0, "");
         var_s0 = 0xD;
         do {
-            func_80006088(arg1[var_s0]);
+            dobjDestroy(arg1[var_s0]);
             var_s0 -= 1;
         } while (var_s0 >= 0);
         arg0->unkB0 = 5;
-        func_800058DC((s32) arg0, (void *) func_80388444);
+        gobjSetMidProc((s32) arg0, (void *) func_80388444);
     }
 }
 #undef func_80388444
@@ -498,7 +498,7 @@ typedef struct func_80388444_Struct {
     s32 unkB0;
 } func_80388444_Struct;
 
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern s32 func_80126E88();
 
 void func_80388444(func_80388444_Struct *arg0, s32 arg1) {
@@ -508,7 +508,7 @@ void func_80388444(func_80388444_Struct *arg0, s32 arg1) {
     arg0->unkB0 = temp_v0 - 1;
     if (temp_v0 < 0) {
         func_80126E88(0x12F, arg0);
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }
 

@@ -14,7 +14,7 @@ s32 func_801E54A8(s32 arg0, s32 arg1) {
         return 0x25;
     }
     if ((func_801CE2D0(0x0190002B, 5) != 0) || (func_801CE2D0(0x0190002B, 9) != 0)) {
-        temp_v0 = *(u8 **)(*(u8 **)(*(u8 **)((u8 *)D_801DAB14 + 0x8) + 0x24) + 0x2C);
+        temp_v0 = (u8 *)((GObj *)D_801DAB14)->child->dobjs->ndata;
         func_8038D33C(*(f32 *)(temp_v0 + 0x4), *(f32 *)(temp_v0 + 0x8), *(s32 *)(temp_v0 + 0xC), 0x680, 1.2f, 1.0f);
     }
     return 0x24;

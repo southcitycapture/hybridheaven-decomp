@@ -19,6 +19,6 @@ void sndCmdWobble(void) {
     ((struct sndCmdWobble_Struct *) D_800CBDA4)->unk8D = 0;
     ((struct sndCmdWobble_Struct *) D_800CBDA4)->unk90 = (s16) ((struct sndCmdWobble_Struct *) D_800CBDA4)->unk8D;
     if (((struct sndCmdWobble_Struct *) D_800CBDA4)->unk92 == 0) {
-        *(s16 *) ((u8 *) D_800CBDA4 + 0x38) = 0;
+        ((SndTrack *)D_800CBDA4)->wobbleOffset = 0;
     }
 }

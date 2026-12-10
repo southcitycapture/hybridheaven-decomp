@@ -16,7 +16,8 @@ extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
@@ -50,7 +51,7 @@ void func_801E79B8(func_801E74DC_Arg0 *obj, s32 id, func_801E74DC_Arg2 *state, s
         func_8013A28C(id, *v);
         obj->unk2C |= 0x60;
         obj->unk2C &= ~0x80;
-        func_800111E0(id, (u8 *)v + 6);
+        func_800111E0(id, &v->unk6);
         sq = obj->unk48 * obj->unk48 + obj->unk40 * obj->unk40;
         len = func_8002FC20(sq);
         fs = (D_8021AFB0 - 1.0) / 6.0;
@@ -61,10 +62,10 @@ void func_801E79B8(func_801E74DC_Arg0 *obj, s32 id, func_801E74DC_Arg2 *state, s
         obj->unk48 = dz * fs;
         return;
     }
-    if (D_80011258(id, (u8 *)v + 6) == 0) {
+    if (D_80011258(id, &v->unk6) == 0) {
         v->unk0 = 0x01680040;
-        *(s16 *)((u8 *)v + 4) = 0;
-        *(s16 *)((u8 *)v + 6) = 0x1000;
+        v->unk4 = 0;
+        v->unk6 = 0x1000;
         func_8013A28C(id, *v);
         obj->unk2C &= ~0x80;
         sq = obj->unk48 * obj->unk48 + obj->unk40 * obj->unk40;

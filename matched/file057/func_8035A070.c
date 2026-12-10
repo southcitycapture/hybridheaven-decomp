@@ -42,5 +42,5 @@ void func_8035A070(func_8035A070_StructArg *arg0, s32 arg1) {
     }
     *dst = D_801BCD58;
     arg0->unkC->unk24->unk2C->unk34 = value;
-    func_800058DC(arg0, func_8035A120);
+    gobjSetMidProc(arg0, func_8035A120);
 }

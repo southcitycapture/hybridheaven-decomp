@@ -3,7 +3,8 @@ extern u8 D_801BBBF0[];
 extern s32 func_80010550(s32, void *);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);

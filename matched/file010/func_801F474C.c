@@ -1,6 +1,6 @@
 #include "common.h"
 
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void (*D_80216D10[])(void *, s32);
 
 
@@ -37,7 +37,7 @@ void func_801F474C(func_801F474C_Struct *arg0, s16 arg1, f32 arg2, f32 arg3) {
     } else {
         dir = 1;
     }
-    mul = func_8012C6B4(arg1);
+    mul = randInt(arg1);
     sum = sp28 + dir * mul;
     sp28 = sum;
     angle = sp28 & 0x1FFF;

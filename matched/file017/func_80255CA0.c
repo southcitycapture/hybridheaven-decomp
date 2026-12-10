@@ -1,8 +1,8 @@
 #include "common.h"
 extern s32 D_8025DE24;
-extern void func_800058DC(void *, void *);
-extern void func_80020718(s32);
-extern s32 func_8012C6B4(s32);
+extern void gobjSetMidProc(void *, void *);
+extern void sndPlay(s32);
+extern s32 randInt(s32);
 extern s32 func_801518D4(u8, u8, s32);
 extern s32 func_801C2F0C(u16, void *);
 typedef struct func_80255B30_A0 {
@@ -67,7 +67,7 @@ void func_80255CA0(func_80255B30_A0 *arg0, s32 arg1) {
     (*(func_80255CA0_Node **)arg1)->unk30->unk4 = arg0->unk98;
     (*(func_80255CA0_Node **)arg1)->unk30->unk8 = arg0->unk9C;
     (*(func_80255CA0_Node **)arg1)->unk30->unkC = arg0->unkA0;
-    func_80129FB8((f32) (((f64) (func_8012C6B4(0xC8) - 0x64) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (func_8012C6B4(0xC8) - 0x64) / 100.0) + (f64) arg0->unk9C + 3.0), (f32) (((f64) (func_8012C6B4(0xC8) - 0x64) / 100.0) + (f64) arg0->unkA0), 0.0f, (0.4f), 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0xA0, -2, (f32) (((f64) func_8012C6B4(0x64) / (1e+03)) + (0.07)), 3, 0);
+    func_80129FB8((f32) (((f64) (randInt(0xC8) - 0x64) / 100.0) + (f64) arg0->unk98), (f32) (((f64) (randInt(0xC8) - 0x64) / 100.0) + (f64) arg0->unk9C + 3.0), (f32) (((f64) (randInt(0xC8) - 0x64) / 100.0) + (f64) arg0->unkA0), 0.0f, (0.4f), 0.0f, 0.0f, 0xFF, 0xFF, 0xFF, 0x80, 0x80, 0x80, 0xA0, -2, (f32) (((f64) randInt(0x64) / (1e+03)) + (0.07)), 3, 0);
     arg0->unk98 = arg0->unk98 + arg0->unk40;
     arg0->unk9C = arg0->unk9C + arg0->unk44;
     arg0->unkA0 = arg0->unkA0 + arg0->unk48;
@@ -85,8 +85,8 @@ void func_80255CA0(func_80255B30_A0 *arg0, s32 arg1) {
         func_80380F94((temp_v1 = D_801BBCD0->inner)->x, temp_v1->y + 10.0f, temp_v1->z, 0.0f, 0.0f, 0.0f, 7);
         arg0->unk92 = 0;
         (*(func_80255CA0_Node **)arg1)->unk22 = 0;
-        func_80020718(0x191);
+        sndPlay(0x191);
         func_801518D4(0, 5, 9);
-        func_800058DC(arg0, func_80256034);
+        gobjSetMidProc(arg0, func_80256034);
     }
 }

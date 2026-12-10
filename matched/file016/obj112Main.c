@@ -1,15 +1,15 @@
 #include "common.h"
-struct func_80242F10_Inner {
+struct obj112Choose_Inner {
     u8 pad[4];
     f32 unk4;
 };
-struct func_80242F10_Outer {
+struct obj112Choose_Outer {
     u8 pad[0x2C];
-    struct func_80242F10_Inner *unk2C;
+    struct obj112Choose_Inner *unk2C;
 };
-extern struct func_80242F10_Outer *D_801BBCD0;
-void func_800058DC(void *, void *);
-void func_80242F10(void *arg0, void *arg1);
+extern struct obj112Choose_Outer *D_801BBCD0;
+void gobjSetMidProc(void *, void *);
+void obj112Choose(void *arg0, void *arg1);
 
 
 typedef struct obj112Main_Struct {
@@ -42,6 +42,6 @@ void obj112Main(obj112Main_Struct *arg0, s32 arg1) {
             func_8011AAF4(D_8024EC98, 0x37A, arg0, 0, 1, 0.0f, 395.0f, 320.0f, p->unkC + 130.0f, 0.0f, 395.0f, 270.0f, p->unkC + 50.0f, 0.2f, 35.0f, -1, -1);
         }
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_80242F10);
+        gobjSetMidProc(arg0, obj112Choose);
     }
 }

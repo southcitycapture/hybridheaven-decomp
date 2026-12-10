@@ -3,7 +3,8 @@ extern u8 D_801BBCD0__func_801E7274[], D_80216B9C__func_801E7274[];
 
 typedef struct func_801E7274_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E7274_Sub;
 typedef struct func_801E7274_Arg2 {
@@ -59,7 +60,7 @@ a:
     D_8013A28C(arg1, *p);
     arg0->unk2C = (arg0->unk2C | 0x60);
     arg0->unk2C = arg0->unk2C & ~0x80;
-    func_800111E0(arg1, (u8 *)p + 6);
+    func_800111E0(arg1, &p->unk6);
     arg0->unk40 = (f32)(((f64)func_8001EAD0(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
     arg0->unk48 = (f32)(((f64)func_8001EB64(GOUTER->unk2C->unk12) * ((f64)GSCALE - 1.0)) / 9.0);
     return;

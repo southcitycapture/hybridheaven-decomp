@@ -5,9 +5,9 @@
  * of load requests, each a list of (file, RAM) pairs, and a table of the files resident in RAM.
  * From the Goemon's Great Adventure decomp, CC0-1.0,
  * https://github.com/PandaPandel/Goemons-Great-Adventure-Decomp (same studio, KCE Osaka, and engine).
- * HH differences seen so far: 624 files (GGA 2576); fileLoad (main/func_8000469C) clears the busy
- * flag instead of restoring it. HH addresses: gFileRomTable = D_80038FE0, gFileRamRangeTable =
- * D_80037C5C, gFileLoaderBusy = gFileLoaderBusy; romDecode and dmaReadRom carry their GGA names.
+ * HH differences seen so far: 624 files (GGA 2576); fileLoad (main 0x8000469C) clears the busy
+ * flag instead of restoring it. HH addresses: gFileRomTable = D_80038FE0, gFileRamRangeTable at 0x80037C5C;
+ * gFileLoaderBusy, romDecode and dmaReadRom carry their GGA names.
  * Types only: the rest of HH still names symbols by address (queue/gga_names.tsv maps the functions). */
 
 #include "common.h"

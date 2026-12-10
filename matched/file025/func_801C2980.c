@@ -16,14 +16,14 @@ typedef struct func_801C2980_Struct {
     u16 unkA0;
 } func_801C2980_Struct;
 
-extern void *func_80005670(void *, void *);
+extern void *gobjCreateChild(void *, void *);
 extern void *D_8038D8CC;
 extern u8 D_801DA23C[];
 
 s32 func_801C2980(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6, s32 arg7, u16 arg8) {
     func_801C2980_Struct *temp_v0;
 
-    temp_v0 = func_80005670(D_8038D8CC, D_801DA23C);
+    temp_v0 = gobjCreateChild(D_8038D8CC, D_801DA23C);
     if (temp_v0 == NULL) {
         return 0;
     }

@@ -39,7 +39,7 @@ typedef struct func_80223ED4_StructG {
     func_80223ED4_StructUnit *unkF0;
 } func_80223ED4_StructG;
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80108480(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 extern f32 func_80223AB8(u8);
 extern void func_80223CB8(void *, void *);
 extern s32 func_80223DD0(struct func_80223DD0_Struct *, struct func_80223DD0_Struct *, struct func_80223DD0_Struct2 *, struct func_80223DD0_Struct2 *, f32, f32);
@@ -132,7 +132,7 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
     if (flag) {
         sp48 = s1->unk4 + (s0->unk4 - s1->unk4) * 1.1;
         sp44 = s1->unkC + (s0->unkC - s1->unkC) * 1.1;
-        if (!func_80108480(s0->unk4, s0->unk8, s0->unkC, sp48, s0->unk8, sp44)) {
+        if (!colLineTestBattle(s0->unk4, s0->unk8, s0->unkC, sp48, s0->unk8, sp44)) {
             s0->unk4 = sp48;
             s0->unkC = sp44;
             func_802237B0(sp8C, 1);
@@ -140,7 +140,7 @@ void func_80223ED4(struct func_802237B0_Arg *arg0, func_80223ED4_StructUnit **ar
     } else {
         sp48 = s0->unk4 + (s1->unk4 - s0->unk4) * 1.1;
         sp44 = s0->unkC + (s1->unkC - s0->unkC) * 1.1;
-        if (!func_80108480(s1->unk4, s1->unk8, s1->unkC, sp48, s1->unk8, sp44)) {
+        if (!colLineTestBattle(s1->unk4, s1->unk8, s1->unkC, sp48, s1->unk8, sp44)) {
             s1->unk4 = sp48;
             s1->unkC = sp44;
             func_802237B0(arg0, 1);

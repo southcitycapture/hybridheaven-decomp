@@ -20,7 +20,7 @@ extern void osRecvMesg(void *a0, void *a1, s32 a2);
 
 extern s32 D_80037354;
 extern s32 D_80037350;
-extern s32 func_80002BAC(s32);
+extern s32 contPakRumbleStop(s32);
 extern void osViSetYScale(f32);
 extern func_80000F9C_Struct *func_80034A70(void);
 extern s32 osAfterPreNMI();
@@ -45,7 +45,7 @@ void mainSchedEventThread(u8 *arg0) {
                     osViSetYScale(1.0f);
                     func_800295D0(1);
                     for (i = 0; i != 4; i++) {
-                        func_80002BAC(i & 0xFF);
+                        contPakRumbleStop(i & 0xFF);
                     }
                 } else if (D_80037354 >= 0x14 && D_80037350 == 1) {
                     if (osAfterPreNMI() == 0) {

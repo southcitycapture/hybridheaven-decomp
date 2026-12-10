@@ -9,7 +9,7 @@ void func_801D82B8(u8 arg0) {
     s32 i;
     func_801D766C_StructList *list;
 
-    func_80006214(D_801E17B0);
+    gobjCollectDobjs(D_801E17B0);
     list = ((func_801D766C_StructRoot *)D_801E17B0)->list;
     entries = list->entries;
     if (list->count < 2) {

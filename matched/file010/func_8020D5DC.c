@@ -16,7 +16,7 @@ extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_8012C6B4();
+extern s32 randInt();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -152,7 +152,7 @@ s32 func_8020D5DC(struct func_8020D5DC_StructA *a, struct func_8020D5DC_StructAr
             if (a->unkAC & 1) {
                 a->unkA6 = (s16)(s32)((f64)a->unkA6 * 0.6);
                 if ((f64)a->unkA6 < 0.01) {
-                    a->unkA6 = func_8012C6B4(0x38E) - 0x1C7;
+                    a->unkA6 = randInt(0x38E) - 0x1C7;
                 }
                 a->unkA2 = (s16)(a->unkA6 + a->unkA2) & 0x1FFF;
             }
@@ -170,7 +170,7 @@ s32 func_8020D5DC(struct func_8020D5DC_StructA *a, struct func_8020D5DC_StructAr
         break;
     case 4:
         a->unk48 = a->unk40 = 0.0f;
-        angle = (s16)(func_8012C6B4(0x555) + PL->inner->angle - 0x2AA) & 0x1FFF;
+        angle = (s16)(randInt(0x555) + PL->inner->angle - 0x2AA) & 0x1FFF;
         tx = func_8001EAD0((s16)angle) * 40.0f + PL->inner->x;
         tz = func_8001EB64((s16)angle) * 40.0f + PL->inner->z;
         angle = func_8001EF38(PL->inner->x - a->unk94, PL->inner->z - a->unk9C);

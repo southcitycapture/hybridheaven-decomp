@@ -15,8 +15,8 @@ struct obj169Main_Obj {
 extern s32 func_80126CC0(void *, void *);
 struct obj169Main_V { s32 a, b, c, d; };
 extern void func_80126EAC();
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8012C97C(s32, s32);
 extern struct obj169Main_V D_80164F40;
@@ -30,8 +30,8 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp20 = D_80164F40;
         sp20.b = 0x80000400;
-        func_80005E44(arg0, &sp20);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp20);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x4DA, 0);
         (*arg1)->unk30->unk24 |= 0x300;
         (*arg1)->unk30->unk30 = (u32)D_80217978 | 0x40000000;
@@ -57,6 +57,6 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
         arg0->unk86 = arg0->unk38->unkC;
         arg0->unk88 = 0;
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_80205A60);
+        gobjSetMidProc(arg0, func_80205A60);
     }
 }

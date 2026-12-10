@@ -35,6 +35,6 @@ void func_80249CF8(struct func_80249CF8_Obj *arg0, s32 arg1) {
         ((struct func_80249CF8_Bbf0 *)&D_801BBBF0)->unkE0->unk2C->unk4 = 100.0f;
         ((struct func_80249CF8_Bbf0 *)&D_801BBBF0)->unkE0->unk2C->unk8 = -200.0f;
         ((struct func_80249CF8_Bbf0 *)&D_801BBBF0)->unkE0->unk2C->unkC = -180.0f;
-        func_800058DC(arg0, func_80249DD0);
+        gobjSetMidProc(arg0, func_80249DD0);
     }
 }

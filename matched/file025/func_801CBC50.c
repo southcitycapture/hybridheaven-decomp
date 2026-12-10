@@ -8,7 +8,7 @@ typedef struct func_801CA274_StructE {
     func_801CA274_StructD *unk2C;
 } func_801CA274_StructE;
 extern struct func_801CA274_StructE *D_801BBCD8;
-extern void func_80005700(s32 arg0);
+extern void gobjDestroy(s32 arg0);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern void func_8012CF8C(void *, s32 *, s32, s32);
@@ -62,6 +62,6 @@ void func_801CBC50(func_801C7D0C_Struct *arg0, func_801CBC50_Outer **arg1)
     (*arg1)->unk30->unk10 = func_8001EF38(delta.y, delta.horizontalDistance) & 0x1FFF;
     arg0->unkB0 = arg0->unkB0 + 1;
     if (arg0->unkB0 >= arg0->unkB2) {
-        func_80005700((s32) arg0);
+        gobjDestroy((s32) arg0);
     }
 }

@@ -39,11 +39,11 @@ typedef struct obj157Init_A0 {
 extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 extern u8 D_80250310[];
 
-extern void func_800058DC(s32 arg0, void *arg1);
+extern void gobjSetMidProc(s32 arg0, void *arg1);
 void obj157Init(s32 arg0, obj157Init_S1 *arg1) {
     if (func_80133A24(0x1F2) != 0) {
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 9, 3);
         func_8012D8C8(arg0, 9, 0, 1.0f, 1, 0);
         arg1->unk0->unk30->unk24 |= 0x300;
@@ -61,8 +61,8 @@ void obj157Init(s32 arg0, obj157Init_S1 *arg1) {
         arg1->unk0->unk30->unk18 = 1.0f;
         arg1->unk0->unk30->unk1C = 1.0f;
         arg1->unk0->unk30->unk20 = 1.0f;
-        func_800062F8(arg1->unk0, 0x80000500);
+        dobjSetPriority(arg1->unk0, 0x80000500);
         ((obj157Init_A0 *)arg0)->unk92 = 0x80;
-        func_800058DC(arg0, obj157Main);
+        gobjSetMidProc(arg0, obj157Main);
     }
 }

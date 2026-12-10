@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_80010550(s32, s32, void *);
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
 extern void func_8013A28C(s32, func_8036EA80_Vec);
@@ -61,6 +61,6 @@ extern s32 func_80010550();
             anim.fields.w6 |= 0x100;
         }
         func_8013A28C(arg1, anim.vec);
-        func_800058DC(arg0, func_8036FF7C);
+        gobjSetMidProc(arg0, func_8036FF7C);
     }
 }

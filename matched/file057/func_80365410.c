@@ -10,7 +10,7 @@ extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_80386510[];
 extern u8 D_80386530[];
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void *func_8013A334(void *, void *, void *, u16);
 extern s32 func_801DB6B8(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_802254F8(s32, u16, u8);
@@ -37,7 +37,7 @@ typedef struct func_80365410_StructCtx {
 } Ctx;
 typedef struct func_80365410_StructGlobal { u8 pad0[0x35C]; f32 unk35C,unk360,unk364; u8 pad368[0x18]; f32 unk380,unk384,unk388; } Global;
 #define GL54 ((Global *)&D_801BBBF0)
-extern s32 func_80108480(f32,f32,f32,f32,f32,f32);
+extern s32 colLineTestBattle(f32,f32,f32,f32,f32,f32);
 extern s16 func_8001EF38(f32,f32);
 extern void func_801CCF88(s32,Vec3f,f32,f32,f32);
 extern u8 D_80386550[];
@@ -91,7 +91,7 @@ s32 func_80365410(s32 arg0_, s32 arg1_) {
     }
     delta.x=dest.x-state->unkA4;
     delta.z=dest.z-state->unkAC;
-    if (func_80108480(state->unkA4,dest.y,state->unkAC,pos->unk4+delta.x*1.1,dest.y,pos->unkC+delta.z*1.1)==0) {
+    if (colLineTestBattle(state->unkA4,dest.y,state->unkAC,pos->unk4+delta.x*1.1,dest.y,pos->unkC+delta.z*1.1)==0) {
         ctx->unk368=dest;
         return 0;
     }
@@ -139,6 +139,6 @@ s32 func_80365410(s32 arg0_, s32 arg1_) {
     func_80226710((void *)arg0_,0x30F,1.2f);
     func_802254F8(arg0_,10,4);
     func_801DB6B8(arg0_,arg1_,0);
-    func_800058DC(arg0_,func_80365AAC);
+    gobjSetMidProc(arg0_,func_80365AAC);
     return (u8)kind;
 }

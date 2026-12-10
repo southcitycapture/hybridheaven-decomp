@@ -47,7 +47,7 @@ struct func_8037B5A0_Struct3 {
 void func_80146088(void *a0, void *a1, s32 a2);
 
 extern struct func_8037B5A0_Struct0 *D_80172574;
-extern struct func_8037B5A0_Struct2 D_80181A84;
+extern struct func_8037B5A0_Struct2 gSpriteDobjDesc;
 
 void func_8037B5A0(void *arg0, s16 arg1, s16 arg2, s32 arg3)
 {
@@ -69,6 +69,6 @@ void func_8037B5A0(void *arg0, s16 arg1, s16 arg2, s32 arg3)
   sp24.unk1C = D_80172574->unk4->unk44;
   sp24.unk2E = 0;
   sp24.unk2C = 0;
-  D_80181A84.unkC = &sp24.unk0;
-  func_80146088(arg0, &D_80181A84, arg3);
+  gSpriteDobjDesc.unkC = &sp24.unk0;
+  func_80146088(arg0, &gSpriteDobjDesc, arg3);
 }

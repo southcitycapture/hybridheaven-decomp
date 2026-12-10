@@ -1,11 +1,11 @@
 #include "common.h"
 extern void D_801CD5E0(void *, void *, f32);
 extern void D_801CD728(void *, void *, f32);
-extern void func_800058DC(void *arg0, s32 arg1);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_8012C6B4(s32);
-extern void func_8012D40C(void *, s32);
+extern s32 randInt(s32);
+extern void dobjTexAnimStep(void *, s32);
 typedef struct func_801CE5B0_Struct {
     u8 pad[0x94];
     u8 unk94;
@@ -66,7 +66,7 @@ void func_801D4F88(func_801D4F88_StructA *arg0, func_801D4F88_StructB **arg1) {
                 arg1[i]->unk22 = 1;
                 s = arg1[i]->unk30;
                 if (s->unk3B == 7 && s->unk3C == 1) {
-                    r = func_8012C6B4(0x2000);
+                    r = randInt(0x2000);
                     s->unk4 = func_8001EAD0(r) * 5.0 + arg0->unk6C;
                     s->unkC = func_8001EB64(r) * 5.0 + arg0->unk74;
                     s->unk8 = s->unk8 + (f64)(u32)arg0->unk94;
@@ -74,7 +74,7 @@ void func_801D4F88(func_801D4F88_StructA *arg0, func_801D4F88_StructB **arg1) {
                 k = (f64)(u32)s->unk3B * 0.125;
                 D_801CD5E0(arg0, s, k);
                 D_801CD728(arg0, s, k);
-                func_8012D40C(arg0, (u8)i);
+                dobjTexAnimStep(arg0, (u8)i);
                 n = arg0->unk94;
             }
             i = (i + 1) & 0xFF;
@@ -83,6 +83,6 @@ void func_801D4F88(func_801D4F88_StructA *arg0, func_801D4F88_StructB **arg1) {
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
         func_801CE5B0((void *)arg0, (s32 *)arg1);
-        func_800058DC(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)func_801CE898);
     }
 }

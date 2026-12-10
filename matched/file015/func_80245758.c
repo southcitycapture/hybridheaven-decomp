@@ -40,12 +40,12 @@ void func_80245758(func_802453FC_StructA *arg0, s32 arg1) {
         D_801BBBF0.f1F8 = (D_80258ADC__load_func_80245758);
         D_801BBBF0.f1FC = D_80258AE0__load_func_80245758;
         func_8011AAF4(D_80258800, 0x271, arg0, 0, 1, 0.0f, D_801BBBF0.f1E8, D_801BBBF0.f1EC, D_801BBBF0.f1F0, 0.0f, D_801BBBF0.f1F4, D_801BBBF0.f1F8, D_801BBBF0.f1FC, 0.0f, 35.0f, -1, -1);
-        func_80020718(0x1B5);
+        sndPlay(0x1B5);
         func_800208C4(0x7C);
         func_80133980(0x77);
     }
     if (v >= 0x6E && D_8011AAF4(D_80258840, 0x27D, arg0, 0, 2, D_80258AE4__load_func_80245758, (D_80258AE8__load_func_80245758), (D_80258AEC__load_func_80245758), D_80258AF0__load_func_80245758, D_80258AF4__load_func_80245758, (D_80258AF8__load_func_80245758), (D_80258AFC__load_func_80245758), D_80258B00__load_func_80245758, 0.0f, 35.0f, -1, -1) == 0) {
         arg0->h3C = 0;
-        func_800058DC(arg0, func_80245988);
+        gobjSetMidProc(arg0, func_80245988);
     }
 }

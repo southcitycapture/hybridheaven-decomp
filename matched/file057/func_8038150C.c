@@ -98,6 +98,6 @@ void func_8038150C(struct func_803813C0_Struct *arg0, s32 arg1) {
     }
     func_8001B204(0x13, 0xAA, 0xC8, "PRESS %pB %pTO EXIT", 2, 0);
     if (*(u16 *)((u8 *)&D_801BBBF0 + 0xA0) & 0x4000) {
-        func_800058DC(arg0, func_80381E78);
+        gobjSetMidProc(arg0, func_80381E78);
     }
 }

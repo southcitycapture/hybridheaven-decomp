@@ -23,8 +23,8 @@ struct cpuBeastFireChooseAttack_StructGlobal {
     f32 unkB90;
 };
 extern void func_802294BC(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 extern struct cpuBeastFireChooseAttack_StructGlobal D_801BBBF0;
 
 void cpuBeastFireChooseAttack(void *arg0, void *arg1, void *arg2) {
@@ -46,11 +46,11 @@ void cpuBeastFireChooseAttack(void *arg0, void *arg1, void *arg2) {
         a->unk92 = 0;
     } else {
         b->unk2D8 = 1;
-        if (func_8022B640(2) == 0) {
+        if (battleRand(2) == 0) {
             b->unk2D9 = 0x23;
             a->unk92 = 0;
         } else {
-            func_80229CE0(a, b, 0);
+            battleCpuPickTechnique(a, b, 0);
             a->unk92 = 1;
         }
     }

@@ -40,7 +40,7 @@ void func_80242F50(struct func_80242F50_Self *arg0, struct func_80242F50_Obj *ar
         arg0->unk3C = 0;
         arg0->unk2C = 0x800;
         arg1->unk1C->unk22 = 1;
-        func_800058DC(arg0, func_80242FD8);
+        gobjSetMidProc(arg0, func_80242FD8);
     }
     func_80243CC0(arg0, temp_a2);
 }

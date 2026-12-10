@@ -2,8 +2,8 @@
 
 extern s32 func_80133A24(s32);
 extern u16 func_80010550();
-extern void func_800058DC(void *, void *);
-extern void func_802435AC();
+extern void gobjSetMidProc(void *, void *);
+extern void obj035IntroCamMove();
 
 void func_80243564(struct func_80244F98_Obj *arg0, s32 arg1) {
     struct func_80244F98_Child *child;
@@ -11,6 +11,6 @@ void func_80243564(struct func_80244F98_Obj *arg0, s32 arg1) {
     child = arg0->unk5C;
     func_80010550(arg1, child, arg1);
     if (func_80133A24(0x48) != 0) {
-        func_800058DC(arg0, func_802435AC);
+        gobjSetMidProc(arg0, obj035IntroCamMove);
     }
 }

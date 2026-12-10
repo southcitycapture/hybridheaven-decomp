@@ -8,13 +8,13 @@ typedef struct func_8036F898_StructA {
 extern struct func_8036F898_StructA D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_802233B0();
+extern s32 battleFighterStartKnockOut();
 typedef struct func_8036EA80_Actor {
     u8 pad0[0x5C];
     void *unk5C;
 } func_8036EA80_Actor;
 #include "ctxfix.h"
-extern void func_800058DC();
+extern void gobjSetMidProc();
 typedef struct func_8036EA80_Vec { s32 x; s32 y; s32 z; } func_8036EA80_Vec;
 typedef struct func_8036EA80_StructS {
     u8 pad0[2];
@@ -35,7 +35,7 @@ typedef struct func_8036EA80_StructS {
 } func_8036EA80_StructS;
 extern void *func_80225664(void *, s32, s32);
 extern s32 func_80011140(s32, void *, func_8036EA80_Vec, s32);
-extern void func_8022397C();
+extern void battleFighterOpenDefenceCommand();
 extern void func_8036EBB8();
 
 void func_8036EA80(void *arg0, s32 arg1) {
@@ -51,19 +51,19 @@ void func_8036EA80(void *arg0, s32 arg1) {
     }
     s->unk392 = 0;
     if ((s->unk2 <= 0) || (s->b1 != 0)) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (D_801BBBF0.unk1031 != 0xF) {
         if (s->b13 == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         s->b27 = 1;
         s->b16 = 1;
         func_80225664(&sp2C, arg0, 0x190013C);
         if (func_80011140(arg1, sp3C, sp2C, 6) != 0) {
-            func_800058DC((s32)arg0, func_8036EBB8);
+            gobjSetMidProc((s32)arg0, func_8036EBB8);
         }
     }
 }

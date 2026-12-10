@@ -12,7 +12,7 @@ typedef struct func_80243930_Struct {
     u8 pad93;
     u8 unk94;
 } func_80243930_Struct;
-extern s32 func_8012C6B4();
+extern s32 randInt();
 extern s32 func_80010550();
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
 extern void func_80243A70();
@@ -35,11 +35,11 @@ void func_80243930(func_80243930_Struct *arg0, s32 arg1) {
             c = arg0->unk94;
         }
         arg0->unk94 = c - 1;
-        if ((func_80242FD0((void *)arg0) != 0) && (func_8012C6B4(0x50) == 0)) {
-            arg0->unk92 = func_8012C6B4(0x78) + 0x3C;
+        if ((func_80242FD0((void *)arg0) != 0) && (randInt(0x50) == 0)) {
+            arg0->unk92 = randInt(0x78) + 0x3C;
             sp2C->unk78 = 1;
             D_80246CA8 = (0.66f);
-            func_800058DC(arg0, func_80243A70);
+            gobjSetMidProc(arg0, func_80243A70);
         }
     }
 }

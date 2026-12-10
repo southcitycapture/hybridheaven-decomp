@@ -39,6 +39,6 @@ void func_80241E64(struct func_80241E64_Self *arg0, struct func_80241E64_Msg *ar
     D_801BBBF0.unkF10 = 0x02A80003;
     D_801BBBF0.unkF0C = 0;
     D_801BBBF0.unkF00 = 0x1000;
-    func_800058DC(arg0, func_80241F18);
+    gobjSetMidProc(arg0, func_80241F18);
   }
 }

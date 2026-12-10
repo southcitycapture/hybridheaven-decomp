@@ -78,7 +78,7 @@ typedef struct cpuBackHornManMove_StructV {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -166,17 +166,17 @@ void cpuBackHornManMove(cpuBackHornManMove_StructP *arg0, s32 arg1) {
                 }
             } else if (e1->unk6 < 100) {
                 if (GLOB->unkB90 < 50.0f) {
-                    f = func_8001EB64((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
-                    g = func_8001EAD0((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
+                    f = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
+                    g = func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
                     {
                         cpuBackHornManMove_StructW *p = ((cpuBackHornManMove_StructV *)v)->unk2C;
                         x = p->unk4;
                         y = p->unk8;
                         z = p->unkC;
                         if (func_8010843C(x, y, z, f * 40.0f + x, y, g * 40.0f + z) != 0) {
-                            sp4E = (s16)((s16)(func_80228C20(arg0) + sp4C + 0x800) & 0x1FFF);
+                            sp4E = (s16)((s16)(battleAngleToOpponent(arg0) + sp4C + 0x800) & 0x1FFF);
                         } else {
-                            sp4E = (s16)((s16)(func_80228C20(arg0) + sp4C + 0x1000) & 0x1FFF);
+                            sp4E = (s16)((s16)(battleAngleToOpponent(arg0) + sp4C + 0x1000) & 0x1FFF);
                         }
                     }
                     o->unk6 = -func_8001EB64(sp4E) * 40.0f;
@@ -184,7 +184,7 @@ void cpuBackHornManMove(cpuBackHornManMove_StructP *arg0, s32 arg1) {
                 }
             } else if (GLOB->unkB90 > 10.0f && (arg0->unk9C & 0xFF) > 0x80) {
                 o->unk2 = 0x2000;
-                sp4E = func_80228C20(arg0) + sp4C;
+                sp4E = battleAngleToOpponent(arg0) + sp4C;
                 o->unk6 = -func_8001EB64(sp4E) * 40.0f;
                 o->unk8 = func_8001EAD0(sp4E) * 40.0f;
             }

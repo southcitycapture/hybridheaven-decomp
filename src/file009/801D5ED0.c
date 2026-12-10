@@ -20,7 +20,7 @@ typedef struct func_801D5ED0_Struct {
 } func_801D5ED0_Struct;
 
 extern u8 D_801CD500(s32, u8, f32);
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_8012D7A8();
 extern void func_801CE5B0();
 extern u8 func_801CE898[];
@@ -40,7 +40,7 @@ void func_801D5ED0(func_801D5ED0_Struct *arg0, func_801D5ED0_StructB **arg1) {
     }
     if (arg0->unk90 < arg0->unk92++ || (arg0->unkC->unk4C & 0x8000)) {
         func_801CE5B0(arg0, arg1);
-        func_800058DC(arg0, func_801CE898);
+        gobjSetMidProc(arg0, func_801CE898);
     }
 }
 
@@ -65,7 +65,7 @@ void func_801D5FE0(func_801D5FE0_StructOuter *arg0, s32 arg1) {
 
     temp_v0 = arg0->unkC;
     if (temp_v0->unk63 != 0 && temp_v0->unk24 != 0) {
-        func_800058DC(arg0, func_801D6024);
+        gobjSetMidProc(arg0, func_801D6024);
     }
 }
 #undef func_801D6024
@@ -85,11 +85,11 @@ extern u8 D_801E14C8[];
 
 #define func_801D6280 func_801D6280__decl83
 extern u8 func_801D6280[];
-extern void *func_80005E44();
-void func_800062F8(func_801D6024_E *, s32);
+extern void *dobjCreate();
+void dobjSetPriority(func_801D6024_E *, s32);
 
-extern void func_80005700(void *);
-extern s32 func_80006214(void *);
+extern void gobjDestroy(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801D6024(func_801D6024_A *arg0, func_801D6024_E **arg1) {
     func_801D6024_D *d = arg0->uC->u5C;
     f32 t;
@@ -97,11 +97,11 @@ void func_801D6024(func_801D6024_A *arg0, func_801D6024_E **arg1) {
     u8 a;
     func_801D6024_F *v;
 
-    if (func_80005E44(arg0, D_801E14B4, arg1, d) == 0) {
-        func_80005700(arg0);
+    if (dobjCreate(arg0, D_801E14B4, arg1, d) == 0) {
+        gobjDestroy(arg0);
         return;
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     k = 0.00999999978f;
     (*arg1)->u30->u2C = 0xE0;
     (*arg1)->u30->u4B = 0xC0;
@@ -124,7 +124,7 @@ void func_801D6024(func_801D6024_A *arg0, func_801D6024_E **arg1) {
         (*arg1)->u22 = 1;
     }
     arg0->u90 = -0.25f;
-    func_800062F8(*arg1, 0x80000A00);
+    dobjSetPriority(*arg1, 0x80000A00);
     if (arg0->uC->u24->u22 == 0) {
         arg0->uA0 = (d->uB0 - d->uBC) / 4.5;
         arg0->uA4 = (d->uB8 - d->uC4) / 4.5;
@@ -136,19 +136,19 @@ void func_801D6024(func_801D6024_A *arg0, func_801D6024_E **arg1) {
             arg0->uA4 = t;
         }
     }
-    func_800058DC(arg0, (s32)func_801D6280);
+    gobjSetMidProc(arg0, (s32)func_801D6280);
 }
 #undef func_801D6280
 
 #define D_8008DA88 D_8008DA88__func_801D6280
 #define D_801BBBF0 D_801BBBF0__func_801D6280
-#define func_80006214 func_80006214__func_801D6280
+#define gobjCollectDobjs gobjCollectDobjs__func_801D6280
 #define func_8001EAD0 func_8001EAD0__func_801D6280
 #define func_8001EB64 func_8001EB64__func_801D6280
 #define func_8010843C func_8010843C__func_801D6280
 #define func_80126944 func_80126944__func_801D6280
-#define func_80130F74 func_80130F74__func_801D6280
-#define func_801311F8 func_801311F8__func_801D6280
+#define mathVecNormalize mathVecNormalize__func_801D6280
+#define mathEulerOnNormal mathEulerOnNormal__func_801D6280
 
 typedef struct func_801D6280_StructP { u8 p[4]; f32 x,y,z; s16 rx,ry,rz; u8 q[2]; f32 sx,sz; u8 r[0x2B]; u8 alpha; } func_801D6280_StructP;
 typedef struct func_801D6280_StructN { u8 p[0x22]; u8 flag; u8 q[9]; func_801D6280_StructP *pos,*out; } func_801D6280_StructN;
@@ -160,13 +160,13 @@ typedef struct func_801D6280_StructO { u8 p[4]; func_801D6280_StructN *node; } f
 extern u8 D_801BBBF0[];
 #define global ((func_801D6280_StructG *)D_801BBBF0)
 extern func_801D6280_StructO D_8008DA88;
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80126944();
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
-extern s32 func_80130F74(f32 *);
-extern void func_801311F8(u16 *,f32 *,s32,s32,s32);
+extern s32 mathVecNormalize(f32 *);
+extern void mathEulerOnNormal(u16 *,f32 *,s32,s32,s32);
 void func_801D6280(func_801D6280_StructA *arg0, func_801D6280_StructN **arg1) {
     func_801D6280_StructB *bounds;
     func_801D6280_StructN *node;
@@ -242,18 +242,18 @@ void func_801D6280(func_801D6280_StructA *arg0, func_801D6280_StructN **arg1) {
             vec[0]=global->vec[0];
             vec[1]=global->vec[1];
             vec[2]=global->vec[2];
-            func_80130F74(vec);
+            mathVecNormalize(vec);
             ry=(arg0->inner->node->pos->ry >> 3)&0xFFFF;
-            func_801311F8(angles,vec,0,ry,0);
+            mathEulerOnNormal(angles,vec,0,ry,0);
             for (i=0; i<3; ) { p=&angles[i++]; *p=(u32)((f64)(u32)*p*0.3515625); }
             (*arg1)->out->rx=(s32)((angles[0]+0x10E)/0.0439453125);
             (*arg1)->out->ry=(s32)((f64)(u32)angles[1]/0.0439453125);
             (*arg1)->out->rz=(s32)((f64)(u32)angles[2]/0.0439453125);
             mode=func_80126944();
             if (mode==1 && bounds->flag != 0) {
-                func_80006214(arg0->inner);
+                gobjCollectDobjs(arg0->inner);
                 alpha=(D_8008DA88.node->pos->alpha*0xC0)/255;
-                func_80006214(arg0);
+                gobjCollectDobjs(arg0);
                 (*arg1)->out->alpha=alpha; return;
             }
             (*arg1)->out->alpha=0xC0; return;
@@ -265,11 +265,11 @@ void func_801D6280(func_801D6280_StructA *arg0, func_801D6280_StructN **arg1) {
 #undef global
 #undef D_8008DA88
 #undef D_801BBBF0
-#undef func_80006214
+#undef gobjCollectDobjs
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
 #undef func_80126944
-#undef func_80130F74
-#undef func_801311F8
+#undef mathVecNormalize
+#undef mathEulerOnNormal
 

@@ -31,8 +31,8 @@ struct obj162Init_Arg {
     f32 unk94;
 };
 struct obj162Init_Vec { s32 a, b, c, d; };
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern s32 func_8000C3B0(void *);
 extern u8 obj162Main[];
@@ -46,8 +46,8 @@ void obj162Init(struct obj162Init_Arg *arg0, struct obj162Init_Obj **arg1) {
     if (D_801BBCCC != 0) {
         sp28 = D_80164F40;
         sp28.b = 0x80000600;
-        func_80005E44(arg0, &sp28);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp28);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x294, 2);
         (*arg1)->unk30->unk24 |= 0x13;
         (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
@@ -66,8 +66,8 @@ void obj162Init(struct obj162Init_Arg *arg0, struct obj162Init_Obj **arg1) {
         (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
         arg0->unk94 = 0.0f;
         func_801FBB30(&D_801BBBF0);
-        func_80020718(0x1AD);
+        sndPlay(0x1AD);
         arg0->unk3C = 0;
-        func_800058DC(arg0, obj162Main);
+        gobjSetMidProc(arg0, obj162Main);
     }
 }

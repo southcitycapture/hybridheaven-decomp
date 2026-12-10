@@ -3,8 +3,8 @@ struct cpuArmoredBossChooseAttack_S0 { u8 pad0[0x9A]; s16 unk9A; u8 pad1[4]; u8 
 struct cpuArmoredBossChooseAttack_S1 { s16 unk0; s16 unk2; u8 pad0[0x34]; u32 f38:1; u32 pad38:31; u8 pad1[0x6A]; u8 unkA6; u8 pad2[0x231]; u8 unk2D8; u8 unk2D9; };
 struct cpuArmoredBossChooseAttack_S2 { u8 pad0[0x30]; u32 padb:11; u32 f30:2; u32 padc:19; };
 extern void func_80229404();
-extern void func_80229CE0();
-extern s32 func_8022B640();
+extern void battleCpuPickTechnique();
+extern s32 battleRand();
 
 s32 cpuArmoredBossChooseAttack(struct cpuArmoredBossChooseAttack_S0 *arg0, struct cpuArmoredBossChooseAttack_S1 *arg1, struct cpuArmoredBossChooseAttack_S2 *arg2) {
     s32 r;
@@ -23,23 +23,23 @@ s32 cpuArmoredBossChooseAttack(struct cpuArmoredBossChooseAttack_S0 *arg0, struc
     } else if (arg1->f38 != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A |= 2;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     } else {
-        r = func_8022B640(3);
+        r = battleRand(3);
         if (r == 0) goto c0;
         if (r != 1) goto cd;
         goto c1;
 c0:
         arg1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
         goto end;
 c1:
         arg1->unk2D8 = 1;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
         goto end;
 cd:
         arg1->unk2D8 = 2;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     }
 end:
     arg0->unkA1 = arg1->unk2D8;

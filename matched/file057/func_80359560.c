@@ -9,8 +9,8 @@ typedef struct func_80358964_StructA {
     s16 unk4C;
 } func_80358964_StructA;
 extern func_80358964_StructA *D_8038CC10;
-extern void *func_80005670(void *, void *);
-void func_800058DC(void *arg0, void *arg1);
+extern void *gobjCreateChild(void *, void *);
+void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_80359858();
 void func_8035991C(void *arg0, s32 arg1);
 typedef struct func_8035991C_Globals {
@@ -73,18 +73,18 @@ void func_80359560(void *arg0)
     case 15:
     case 33:
     case 34:
-        D_8038CC10 = func_80005670(arg0, D_80385540);
-        func_800058DC(arg0, func_803596BC);
+        D_8038CC10 = gobjCreateChild(arg0, D_80385540);
+        gobjSetMidProc(arg0, func_803596BC);
         break;
     case 19:
     case 35:
     case 36:
     case 37:
-        D_8038CC10 = func_80005670(other, D_80385540);
-        func_800058DC(arg0, func_8035991C);
+        D_8038CC10 = gobjCreateChild(other, D_80385540);
+        gobjSetMidProc(arg0, func_8035991C);
         break;
     default:
-        func_800058DC(arg0, func_80359858);
+        gobjSetMidProc(arg0, func_80359858);
         break;
     }
     D_8038CC10->unk30 = type;

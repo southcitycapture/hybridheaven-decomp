@@ -13,12 +13,12 @@ typedef struct func_8037DD6C_Struct {
     func_8037DD6C_StructSub *unk30;
 } func_8037DD6C_Struct;
 extern func_8037DD6C_Struct *D_8038A9C4;
-extern void func_800058DC(void *a0, void (*a1)());
-extern void func_80006088();
+extern void gobjSetMidProc(void *a0, void (*a1)());
+extern void dobjDestroy();
 extern void func_80020744(s32);
-extern void func_80148FC4(void *, s32, u8, u8);
-extern void func_801498CC();
-extern void func_8014AB48();
+extern void itemMenuSetProcDelayed(void *, s32, u8, u8);
+extern void pauseMenuBuild();
+extern void pauseMenuClose();
 typedef struct func_8037DF24_Struct {
     u8 pad0[0x10];
     struct func_8037DF24_Struct *unk10;
@@ -74,12 +74,12 @@ void func_8037FED4(func_8037FED4_Obj *arg0, s32 arg1) {
         goto block_17;
     }
     if (temp_v1->unk4 & 0x8000) {
-        func_80006088(D_8038A99C, temp_a1);
-        func_80006088(((s32 *)D_8038A99C)[4]);
+        dobjDestroy(D_8038A99C, temp_a1);
+        dobjDestroy(((s32 *)D_8038A99C)[4]);
         for (i = 0; i < 4; i++) {
             if (i != arg0->unk97) {
-                func_80006088(var_s1);
-                func_80006088(var_s2);
+                dobjDestroy(var_s1);
+                dobjDestroy(var_s2);
             } else {
                 D_8038A9C4 = ((func_8037DD6C_Struct **)var_s1)[5];
                 D_8038A9B0 = var_s1;
@@ -90,17 +90,17 @@ void func_8037FED4(func_8037FED4_Obj *arg0, s32 arg1) {
         }
         arg0->unk3C = 0;
         func_80020744(0x104);
-        func_800058DC(arg0, (void (*)())func_803800C4);
+        gobjSetMidProc(arg0, (void (*)())func_803800C4);
         return;
     }
     if (temp_v1->unk4 & 0x4000) {
         D_801471DC(D_8038A99C, temp_a1);
-        func_80148FC4(arg0, func_801498CC, 4, 0);
+        itemMenuSetProcDelayed(arg0, pauseMenuBuild, 4, 0);
         return;
     }
     if (temp_v1->unk4 & 0x1000) {
         D_80148E44(arg0, temp_a1);
-        func_80148FC4(arg0, func_8014AB48, 4, 1);
+        itemMenuSetProcDelayed(arg0, pauseMenuClose, 4, 1);
         return;
     }
 block_17:

@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuWhaleManMoveInit();
 extern void cpuWhaleManAttackThinkInit();
-u32 D_8038DC30[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuWhaleManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuWhaleManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DC30[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuWhaleManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuWhaleManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuWhaleManMove();
 
 void cpuWhaleManMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &cpuWhaleManMove);
+    gobjSetMidProc(arg0, &cpuWhaleManMove);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuWhaleManMove
@@ -27,7 +27,7 @@ void cpuWhaleManMoveInit(s32 arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuWhaleManMove
 #define func_8001EB64 func_8001EB64__cpuWhaleManMove
 #define func_8001EF38 func_8001EF38__cpuWhaleManMove
-#define func_80228C20 func_80228C20__cpuWhaleManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuWhaleManMove
 #define func_80228D90 func_80228D90__cpuWhaleManMove
 #define func_80228FD0 func_80228FD0__cpuWhaleManMove
 #define func_80229260 func_80229260__cpuWhaleManMove
@@ -112,7 +112,7 @@ extern struct cpuWhaleManMove_StructInput D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20(struct cpuWhaleManMove_StructObj *);
+extern s32 battleAngleToOpponent(struct cpuWhaleManMove_StructObj *);
 extern s32 func_80228D90(struct cpuWhaleManMove_StructObj *);
 extern void func_80228FD0(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructInput *, s32);
 extern s32 func_80229260(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructPlayer *, struct cpuWhaleManMove_StructInput *, s32);
@@ -126,7 +126,7 @@ extern void func_802292D0(struct cpuWhaleManMove_StructInput *, struct cpuWhaleM
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -140,7 +140,7 @@ extern void func_802292D0(struct cpuWhaleManMove_StructInput *, struct cpuWhaleM
 #define func_8001EAD0 func_8001EAD0__cpuWhaleManMove_c3496aac
 #define func_8001EB64 func_8001EB64__cpuWhaleManMove_c3496aac
 #define func_8001EF38 func_8001EF38__cpuWhaleManMove_c3496aac
-#define func_80228C20 func_80228C20__cpuWhaleManMove_c3496aac
+#define battleAngleToOpponent battleAngleToOpponent__cpuWhaleManMove_c3496aac
 #define func_80228D90 func_80228D90__cpuWhaleManMove_c3496aac
 #define func_80228FD0 func_80228FD0__cpuWhaleManMove_c3496aac
 #define func_80229260 func_80229260__cpuWhaleManMove_c3496aac
@@ -230,7 +230,7 @@ extern struct cpuWhaleManMove_StructInput D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20(struct cpuWhaleManMove_StructObj *);
+extern s32 battleAngleToOpponent(struct cpuWhaleManMove_StructObj *);
 extern s32 func_80228D90(struct cpuWhaleManMove_StructObj *);
 extern void func_80228FD0(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructInput *, s32);
 extern s32 func_80229260(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructPlayer *, struct cpuWhaleManMove_StructInput *, s32);
@@ -244,7 +244,7 @@ extern void func_802292D0(struct cpuWhaleManMove_StructInput *, struct cpuWhaleM
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -263,7 +263,7 @@ extern void func_802292D0(struct cpuWhaleManMove_StructInput *, struct cpuWhaleM
 #define func_8001EAD0 func_8001EAD0__cpuWhaleManMove_15f95fbf
 #define func_8001EB64 func_8001EB64__cpuWhaleManMove_15f95fbf
 #define func_8001EF38 func_8001EF38__cpuWhaleManMove_15f95fbf
-#define func_80228C20 func_80228C20__cpuWhaleManMove_15f95fbf
+#define battleAngleToOpponent battleAngleToOpponent__cpuWhaleManMove_15f95fbf
 #define func_80228D90 func_80228D90__cpuWhaleManMove_15f95fbf
 #define func_80228FD0 func_80228FD0__cpuWhaleManMove_15f95fbf
 #define func_80229260 func_80229260__cpuWhaleManMove_15f95fbf
@@ -354,7 +354,7 @@ extern struct cpuWhaleManMove_StructInput D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20(struct cpuWhaleManMove_StructObj *);
+extern s32 battleAngleToOpponent(struct cpuWhaleManMove_StructObj *);
 extern s32 func_80228D90(struct cpuWhaleManMove_StructObj *);
 extern void func_80228FD0(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructInput *, s32);
 extern s32 func_80229260(struct cpuWhaleManMove_StructObj *, struct cpuWhaleManMove_StructPlayer *, struct cpuWhaleManMove_StructInput *, s32);
@@ -459,8 +459,8 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
                         if (player->flag31 != 0 && player->flag28 == 0 && player->flag27 == 1) {
                             player->action = 3;
                             player->action2 = 0;
-                            x = (func_8001EB64((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0;
-                            player->actionAngle = (s16)(func_8001EF38(x, (func_8001EAD0((s16)(func_80228C20(arg0) + 0x800)) * 80.0f) / 20.0) - camera) & 0x1FFF;
+                            x = (func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0;
+                            player->actionAngle = (s16)(func_8001EF38(x, (func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f) / 20.0) - camera) & 0x1FFF;
                         }
                     } else if (arg0->state == 4) {
                         if (player->distance >= 100) {
@@ -495,17 +495,17 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
                     return;
                 }
                 if (player->distance >= 100) {
-                    angleValue = (s16)(func_80228C20(arg0) + camera) & 0x1FFF;
+                    angleValue = (s16)(battleAngleToOpponent(arg0) + camera) & 0x1FFF;
                     direction = angleValue;
                     input->x = -func_8001EB64(angleValue) * 80.0f;
                     input->y = func_8001EAD0(direction) * 80.0f;
                 } else if (D_801BBBF0.unkB90 < 25.0f && D_801BBBF0.unkB90 > 20.0f) {
-                    angleValue2 = (s16)(func_80228C20(arg0) + camera + 0x1000) & 0x1FFF;
+                    angleValue2 = (s16)(battleAngleToOpponent(arg0) + camera + 0x1000) & 0x1FFF;
                     direction = angleValue2;
                     input->x = -func_8001EB64(angleValue2) * 80.0f;
                     input->y = func_8001EAD0(direction) * 80.0f;
                 } else if (D_801BBBF0.unkB90 < 20.0f) {
-                    direction = (s16)(func_80228C20(arg0) + camera) & 0x1FFF;
+                    direction = (s16)(battleAngleToOpponent(arg0) + camera) & 0x1FFF;
                     input->x = -func_8001EB64(direction) * 80.0f;
                     input->y = func_8001EAD0(direction) * 80.0f;
                 } else {
@@ -523,7 +523,7 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -542,7 +542,7 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
 #define func_8001EAD0 func_8001EAD0__cpuWhaleManMove_c3496aac
 #define func_8001EB64 func_8001EB64__cpuWhaleManMove_c3496aac
 #define func_8001EF38 func_8001EF38__cpuWhaleManMove_c3496aac
-#define func_80228C20 func_80228C20__cpuWhaleManMove_c3496aac
+#define battleAngleToOpponent battleAngleToOpponent__cpuWhaleManMove_c3496aac
 #define func_80228D90 func_80228D90__cpuWhaleManMove_c3496aac
 #define func_80228FD0 func_80228FD0__cpuWhaleManMove_c3496aac
 #define func_80229260 func_80229260__cpuWhaleManMove_c3496aac
@@ -561,7 +561,7 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -580,7 +580,7 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
 #define func_8001EAD0 func_8001EAD0__cpuWhaleManMove
 #define func_8001EB64 func_8001EB64__cpuWhaleManMove
 #define func_8001EF38 func_8001EF38__cpuWhaleManMove
-#define func_80228C20 func_80228C20__cpuWhaleManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuWhaleManMove
 #define func_80228D90 func_80228D90__cpuWhaleManMove
 #define func_80228FD0 func_80228FD0__cpuWhaleManMove
 #define func_80229260 func_80229260__cpuWhaleManMove
@@ -594,7 +594,7 @@ void cpuWhaleManMove(struct cpuWhaleManMove_StructObj *arg0, s32 arg1)
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -626,9 +626,9 @@ struct cpuWhaleManChooseAttack_StructC {
     u8 unk396;
 };
 
-s32 func_8022B640(s32);
+s32 battleRand(s32);
 void func_802294BC(void *);
-void func_80229CE0(void *, void *, s32);
+void battleCpuPickTechnique(void *, void *, s32);
 extern u8 D_801BC3D8[];
 
 void cpuWhaleManChooseAttack(void *arg0, void *arg1, void *arg2) {
@@ -639,16 +639,16 @@ void cpuWhaleManChooseAttack(void *arg0, void *arg1, void *arg2) {
     if (((u32) a1->unk38 >> 0x1F) != 0) {
         a1->unk2D8 = 2;
         a0->unk9A = 2;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     } else if ((*(f32 *)(D_801BC3D8 + 0x3A8) > 25.0f) && (a2->unk396 == 0) && (a0->unk98 != 0)) {
         a1->unk2D8 = 0x13;
         a1->unk2D9 = 6;
     } else if (((u32) (a2->unk30 << 0xB) >> 0x1E) != 0) {
         func_802294BC(arg1);
         a0->unk9A = 8;
-    } else if (func_8022B640(2) == 0) {
+    } else if (battleRand(2) == 0) {
         a1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else {
         a1->unk2D8 = 1;
         a1->unk2D9 = 0x23;
@@ -687,7 +687,7 @@ void cpuWhaleManAttackThinkInit(cpuWhaleManAttackThinkInit_Struct *arg0, void *a
     func_80229500(arg0, var_a1, var_a2);
     arg0->unk98 = 4;
     cpuWhaleManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC((s32)arg0, cpuWhaleManAttackThink);
+    gobjSetMidProc((s32)arg0, cpuWhaleManAttackThink);
 }
 
 
@@ -755,7 +755,7 @@ void cpuWhaleManAttackThink(struct cpuWhaleManAttackThink_Obj *arg0, struct cpuW
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = (void *)D_8038D98C;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {

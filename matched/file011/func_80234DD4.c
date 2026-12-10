@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_801451C0(s32, s32);
+extern void dobjSetPaletteColor(s32, s32);
 
 typedef struct func_80234DD4_Struct {
     u8 pad[0xA9];
@@ -17,10 +17,10 @@ void func_80234DD4(func_80234DD4_Struct *arg0, func_80234DD4_Struct1 *arg1) {
 
     var_v0 = arg0->unkA9;
     if (!(var_v0 & 1)) {
-        func_801451C0(arg1->unk10, 2);
+        dobjSetPaletteColor(arg1->unk10, 2);
         var_v0 = arg0->unkA9;
     }
     if (!(var_v0 & 2)) {
-        func_801451C0((s32)arg1, 2);
+        dobjSetPaletteColor((s32)arg1, 2);
     }
 }

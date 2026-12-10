@@ -1,12 +1,12 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuHornManMoveInit();
 extern void cpuHornManAttackThinkInit();
-u32 D_8038DAC0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuHornManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuHornManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DAC0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuHornManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuHornManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 extern s32 D_801BBCCC;
@@ -14,7 +14,7 @@ extern s32 func_8022AB58();
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 func_8022B3E0[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void D_8038D744();
 extern void func_80229500();
 extern void func_8022A834();
@@ -126,7 +126,7 @@ void cpuHornManMoveInit(void *arg0, s32 arg1)
         DPRINT((arg0));
     }
     func_80229500();
-    func_800058DC(arg0, (void *)cpuHornManMove);
+    gobjSetMidProc(arg0, (void *)cpuHornManMove);
 }
 #undef DPRINT
 #undef cpuHornManMove
@@ -150,7 +150,7 @@ void cpuHornManMoveInit(void *arg0, s32 arg1)
 #define func_8001EAD0 func_8001EAD0__cpuHornManMove
 #define func_8001EB64 func_8001EB64__cpuHornManMove
 #define func_8010843C func_8010843C__cpuHornManMove
-#define func_80228C20 func_80228C20__cpuHornManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuHornManMove
 #define func_80228D90 func_80228D90__cpuHornManMove
 #define func_80228FD0 func_80228FD0__cpuHornManMove
 #define func_802291FC func_802291FC__cpuHornManMove
@@ -231,7 +231,7 @@ extern u8 D_801BBCAC[];
 f32 func_8001EAD0(s16);
 f32 func_8001EB64(s16);
 s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-s32 func_80228C20(void *);
+s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90(void *);
 void func_80228FD0(void *, void *, s32);
 s32 func_802291FC(void *, void *, void *, s32);
@@ -244,7 +244,7 @@ void func_802292D0(void *, void *);
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -255,7 +255,7 @@ void func_802292D0(void *, void *);
 #define func_8001EAD0 func_8001EAD0__cpuHornManMove_fa6528d7
 #define func_8001EB64 func_8001EB64__cpuHornManMove_fa6528d7
 #define func_8010843C func_8010843C__cpuHornManMove_fa6528d7
-#define func_80228C20 func_80228C20__cpuHornManMove_fa6528d7
+#define battleAngleToOpponent battleAngleToOpponent__cpuHornManMove_fa6528d7
 #define func_80228D90 func_80228D90__cpuHornManMove_fa6528d7
 #define func_80228FD0 func_80228FD0__cpuHornManMove_fa6528d7
 #define func_802291FC func_802291FC__cpuHornManMove_fa6528d7
@@ -339,7 +339,7 @@ extern u8 D_801BBCAC[];
 f32 func_8001EAD0(s16);
 f32 func_8001EB64(s16);
 s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-s32 func_80228C20(void *);
+s32 battleAngleToOpponent(void *);
 extern s32 func_80228D90();
 void func_80228FD0(void *, void *, s32);
 s32 func_802291FC(void *, void *, void *, s32);
@@ -431,17 +431,17 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
     }
     if (a1->unk6 < 0x64) {
         if (G.unkB90 < 50.0f && arg0->unk98 == 0) {
-            sp2C = func_8001EB64((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF);
-            if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + func_8001EAD0((s16)(func_80228C20(arg0) + 0x1000) & 0x1FFF) * 50.0f) == 0) {
-                sp4E = (s16)(func_80228C20(arg0) + sp4C + 0x1000) & 0x1FFF;
+            sp2C = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF);
+            if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1000) & 0x1FFF) * 50.0f) == 0) {
+                sp4E = (s16)(battleAngleToOpponent(arg0) + sp4C + 0x1000) & 0x1FFF;
             } else {
-                sp2C = func_8001EB64((s16)(func_80228C20(arg0) + 0x1800) & 0x1FFF);
-                if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + func_8001EAD0((s16)(func_80228C20(arg0) + 0x1800) & 0x1FFF) * 50.0f) == 0) {
-                    sp4E = (s16)(func_80228C20(arg0) + sp4C + 0x1800) & 0x1FFF;
+                sp2C = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x1800) & 0x1FFF);
+                if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x1800) & 0x1FFF) * 50.0f) == 0) {
+                    sp4E = (s16)(battleAngleToOpponent(arg0) + sp4C + 0x1800) & 0x1FFF;
                 } else {
-                    sp2C = func_8001EB64((s16)(func_80228C20(arg0) + 0x800) & 0x1FFF);
-                    if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + func_8001EAD0((s16)(func_80228C20(arg0) + 0x800) & 0x1FFF) * 50.0f) == 0) {
-                        sp4E = (s16)(func_80228C20(arg0) + sp4C + 0x800) & 0x1FFF;
+                    sp2C = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF);
+                    if (func_8010843C(q->unk4, q->unk8, q->unkC, sp2C * 50.0f + q->unk4, q->unk8, q->unkC + func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800) & 0x1FFF) * 50.0f) == 0) {
+                        sp4E = (s16)(battleAngleToOpponent(arg0) + sp4C + 0x800) & 0x1FFF;
                     }
                 }
             }
@@ -463,7 +463,7 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
             return;
         }
     }
-    s0 = (s16)(func_80228C20(arg0) + sp4C) & 0x1FFF;
+    s0 = (s16)(battleAngleToOpponent(arg0) + sp4C) & 0x1FFF;
     sp48[1] = 0x2000;
     sp48[3] = -func_8001EB64(s0) * 40.0f;
     sp48[4] = func_8001EAD0(s0) * 40.0f;
@@ -480,7 +480,7 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -497,7 +497,7 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
 #define func_8001EAD0 func_8001EAD0__cpuHornManMove
 #define func_8001EB64 func_8001EB64__cpuHornManMove
 #define func_8010843C func_8010843C__cpuHornManMove
-#define func_80228C20 func_80228C20__cpuHornManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuHornManMove
 #define func_80228D90 func_80228D90__cpuHornManMove
 #define func_80228FD0 func_80228FD0__cpuHornManMove
 #define func_802291FC func_802291FC__cpuHornManMove
@@ -512,7 +512,7 @@ void cpuHornManMove(cpuHornManMove_StructA *arg0, cpuHornManMove_StructO *arg1) 
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_802291FC
@@ -536,7 +536,7 @@ typedef struct cpuHornManChooseAttack_Arg1 {
 } cpuHornManChooseAttack_Arg1;
 
 extern void func_802294BC(void *a);
-extern void func_80229CE0(void *a, void *b, s32 c);
+extern void battleCpuPickTechnique(void *a, void *b, s32 c);
 
 void cpuHornManChooseAttack(void *arg0, void *arg1, void *arg2) {
     if (((u32) (((u32 *) arg2)[12] << 0xB) >> 0x1E) != 0) {
@@ -547,7 +547,7 @@ void cpuHornManChooseAttack(void *arg0, void *arg1, void *arg2) {
         ((cpuHornManChooseAttack_Arg1 *) arg1)->unk2D9 = 3;
     } else {
         ((cpuHornManChooseAttack_Arg1 *) arg1)->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     }
     ((cpuHornManChooseAttack_Struct *) arg0)->unkA1 = ((cpuHornManChooseAttack_Arg1 *) arg1)->unk2D8;
     ((cpuHornManChooseAttack_Struct *) arg0)->unkA2 = ((cpuHornManChooseAttack_Arg1 *) arg1)->unk2D9;
@@ -581,7 +581,7 @@ void cpuHornManAttackThinkInit(cpuHornManAttackThinkInit_Struct *arg0, void *arg
     func_80229500(arg0, var_a1, var_a2);
     arg0->unk98 = 3;
     cpuHornManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuHornManAttackThink);
+    gobjSetMidProc(arg0, cpuHornManAttackThink);
 }
 
 
@@ -627,7 +627,7 @@ void cpuHornManAttackThink(cpuHornManAttackThink_Struct *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = (void *)cpuHornManAttackThink;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a1, a2, &D_801BBBF0) != 0) {

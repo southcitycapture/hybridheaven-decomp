@@ -14,7 +14,7 @@ typedef struct func_8037769C_Glob {
 } func_8037769C_Glob;
 extern u16 func_80011140(s32, s32, func_8037769C_Glob, s32);
 extern struct func_8037769C_Glob D_80216B90;
-extern s32 func_8014C138(u16);
+extern s32 itemObjBoxOpen(u16);
 
 struct func_80376B80_Obj {
     u8 pad0[0x1C];
@@ -32,7 +32,7 @@ void func_80376B80(struct func_80376B80_Struct *arg0, s32 arg1) {
     temp_a1 = arg0->unk5C;
     func_80011140(arg1, temp_a1, D_80216B90, 0xA);
     if ((temp_a1->unk1C == 0x01680041) && (func_80126A0C(arg0, 0x1AB, 0) != 0)) {
-        func_8014C138(D_801BBBF8);
-        func_800058DC(arg0, (void *)func_80376C24);
+        itemObjBoxOpen(D_801BBBF8);
+        gobjSetMidProc(arg0, (void *)func_80376C24);
     }
 }

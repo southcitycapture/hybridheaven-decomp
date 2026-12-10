@@ -13,10 +13,10 @@ typedef struct func_801F4AFC_Struct {
     void *unkB0;
 } func_801F4AFC_Struct;
 
-extern s32 func_801478D4(void *, u8);
-extern void func_80147AA8(s32, s32, s32, s32);
-extern void func_80147AF0(s32, s32, s32, s32);
-extern void func_80147C28(s32, s32, s32, s32);
+extern s32 gobjSetModelLights(void *, u8);
+extern void lightSetAmbient(s32, s32, s32, s32);
+extern void lightSetColor(s32, s32, s32, s32);
+extern void lightSetDir(s32, s32, s32, s32);
 struct func_801F7554_Struct;
 struct func_801F75B0_Struct;
 extern void func_801F7554(struct func_801F7554_Struct *, s32);
@@ -44,20 +44,20 @@ void func_801F4AFC(func_801F4AFC_Struct *arg0, s32 arg1) {
     }
     case1:
     {
-        func_801478D4(arg0, 0);
-        func_80147AA8(0, 0x20, 0, 0);
-        func_80147AF0(0, 0, 0, 0);
-        func_80147C28(0, 0x43, -0x64, -0x43);
+        gobjSetModelLights(arg0, 0);
+        lightSetAmbient(0, 0x20, 0, 0);
+        lightSetColor(0, 0, 0, 0);
+        lightSetDir(0, 0x43, -0x64, -0x43);
         arg0->unkB0 = func_801F75B0;
         return;
     }
     case2:
     {
-        func_801478D4(arg0, 0);
-        func_80147AA8(0, 0x3C, 0x3C, 0x3C);
-        func_80147AF0(0, 0, 0, 0xC8);
+        gobjSetModelLights(arg0, 0);
+        lightSetAmbient(0, 0x3C, 0x3C, 0x3C);
+        lightSetColor(0, 0, 0, 0xC8);
         func_801F4620(&sp34, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 100.0f);
-        func_80147C28(0, 0, -0x64, 0);
+        lightSetDir(0, 0, -0x64, 0);
         arg0->unkB0 = func_801F832C;
     }
 }

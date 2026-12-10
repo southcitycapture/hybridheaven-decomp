@@ -8,8 +8,8 @@ typedef struct func_80252A54_A1 { u8 pad[0x1C]; func_80252A54_Nd *unk1C; } func_
 #define LQ(p,l) p##_##l
 extern u8 D_801BBBF0[];
 extern s32 D_8025DE10;
-extern void func_800058DC();
-extern void func_80020718(s32);
+extern void gobjSetMidProc();
+extern void sndPlay(s32);
 extern s32 func_801515B0(void *, s32, s32);
 extern s32 func_801516CC(s32);
 extern void func_801C4058(void *, f32, f32, s32);
@@ -46,7 +46,7 @@ void func_802527C0(func_802527C0_Obj *arg0, func_802527C0_A *arg1) {
     }
     if (sp38 >= 0x34) {
         if (sp38 == 0x34) {
-            func_80020718(0x186);
+            sndPlay(0x186);
         }
         if (!(sp38 % 4)) {
             func_80380F94(150.0f, 0.0f, 125.0f, 0.0f, 0.0f, 0.0f, 0xB);
@@ -82,7 +82,7 @@ void func_802527C0(func_802527C0_Obj *arg0, func_802527C0_A *arg1) {
             *(f32 *)&D_801BBBF0[0x29C] = 5.0f;
             *(f32 *)&D_801BBBF0[0x2A0] = 200.0f;
             arg0->unk3C = 0;
-            func_800058DC(arg0, func_80252A54);
+            gobjSetMidProc(arg0, func_80252A54);
         }
     }
 }

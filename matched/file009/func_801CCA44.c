@@ -12,7 +12,7 @@ typedef struct func_801CC660_Struct {
     u16 unk4E;
 } func_801CC660_Struct;
 extern func_801CC660_Struct *D_801E4080;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80126944(void);
 struct func_801CCD58_Inner {
     u8 pad0[0x7C];
@@ -125,6 +125,6 @@ void func_801CCA44(struct func_801CCA44_StructOuter *arg0, void *arg1)
                 p->unk7C = DATA;
             }
         }
-        func_800058DC(arg0, func_801CCD58);
+        gobjSetMidProc(arg0, func_801CCD58);
     }
 }

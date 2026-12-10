@@ -16,8 +16,8 @@ extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_8012C6B4();
-extern u16 func_8012FF58();
+extern s32 randInt();
+extern u16 roomGetStartRoom();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -110,7 +110,7 @@ struct func_80209698_Global {
     f32 unk360;
     f32 unk364;
 };
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80126944(void);
 extern s32 func_801FD4F4(s16, s16, s32);
@@ -153,8 +153,8 @@ s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **
                     arg0->unk92 = -0x88;
                 }
             } else {
-                arg0->unkAE = func_8012C6B4(0x14) + 5;
-                if (func_8012C6B4(2) == 0) {
+                arg0->unkAE = randInt(0x14) + 5;
+                if (randInt(2) == 0) {
                     arg0->unk92 = 0x88;
                 } else {
                     arg0->unk92 = -0x88;
@@ -168,9 +168,9 @@ s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **
             arg0->unkAE = 0;
             arg0->unk90 = 2;
             if (arg0->unkAC & 1) {
-                arg0->unk3C = func_8012C6B4(5) + 0x28;
+                arg0->unk3C = randInt(5) + 0x28;
             } else {
-                arg0->unk3C = func_8012C6B4(0x32) + 0x14;
+                arg0->unk3C = randInt(0x32) + 0x14;
             }
         }
         break;
@@ -214,7 +214,7 @@ s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **
                 arg1[2]->unk30->unk4B = 0x80;
                 if (arg0->unkAE == 0) {
                     arg0->unk90 = 2;
-                    arg0->unk3C = func_8012C6B4(0x32) + 0x14;
+                    arg0->unk3C = randInt(0x32) + 0x14;
                 } else {
                     arg0->unk90 = 4;
                 }
@@ -244,7 +244,7 @@ s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **
             arg1[2]->unk30->unk4B = 0x80;
             if (arg0->unkAE == 0) {
                 arg0->unk90 = 2;
-                arg0->unk3C = func_8012C6B4(0x32) + 0x14;
+                arg0->unk3C = randInt(0x32) + 0x14;
             } else {
                 arg0->unk90 = 4;
             }
@@ -323,7 +323,7 @@ s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **
                 func_801FD4F4(arg0->unkA2, ang, 0xCC) != 0) {
                 arg0->unk90 = 9;
                 arg0->unk3C = 0;
-                func_80020718(0x3CC);
+                sndPlay(0x3CC);
             }
         }
     }
@@ -332,7 +332,7 @@ s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **
         arg0->unkAC &= 0xFFDF;
         arg1[3]->unk22 = 0;
         t = func_801FD168(arg1[3]->unk30->unk4, arg1[3]->unk30->unk8, arg1[3]->unk30->unkC, 0.0f, 0.0f, 0.0f, 0, 0, 0,
-                          0x21, 0, func_8012FF58() / 10 * 20 + 20);
+                          0x21, 0, roomGetStartRoom() / 10 * 20 + 20);
         if (t != 0) {
             func_801FD260(t, arg0);
         }

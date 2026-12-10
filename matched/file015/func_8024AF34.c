@@ -25,7 +25,7 @@ struct func_8024AF34_A **arg1;
             func_8013A1B4(arg1, D_80253494, 0xFFFFFF);
             (*arg1)->unk2C->unk12 = 0x400;
             arg0->unk3C = 0;
-            func_800058DC(arg0, func_8024B024);
+            gobjSetMidProc(arg0, func_8024B024);
         }
     }
 }

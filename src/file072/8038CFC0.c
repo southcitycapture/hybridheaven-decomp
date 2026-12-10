@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuMuscleManMoveInit();
 extern void cpuMuscleManAttackThinkInit();
-u32 D_8038DA30[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuMuscleManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuMuscleManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DA30[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuMuscleManMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuMuscleManAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuMuscleManMove();
 
 void cpuMuscleManMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &cpuMuscleManMove);
+    gobjSetMidProc(arg0, &cpuMuscleManMove);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuMuscleManMove
@@ -28,7 +28,7 @@ void cpuMuscleManMoveInit(s32 arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuMuscleManMove
 #define func_8001EB64 func_8001EB64__cpuMuscleManMove
 #define func_8001EF38 func_8001EF38__cpuMuscleManMove
-#define func_80228C20 func_80228C20__cpuMuscleManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuMuscleManMove
 #define func_80228D90 func_80228D90__cpuMuscleManMove
 #define func_80228FD0 func_80228FD0__cpuMuscleManMove
 #define func_80229260 func_80229260__cpuMuscleManMove
@@ -50,7 +50,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -141,7 +141,7 @@ typedef struct cpuMuscleManMove_StructH {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -156,7 +156,7 @@ typedef struct cpuMuscleManMove_StructH {
 #define func_8001EAD0 func_8001EAD0__cpuMuscleManMove_b940ad72
 #define func_8001EB64 func_8001EB64__cpuMuscleManMove_b940ad72
 #define func_8001EF38 func_8001EF38__cpuMuscleManMove_b940ad72
-#define func_80228C20 func_80228C20__cpuMuscleManMove_b940ad72
+#define battleAngleToOpponent battleAngleToOpponent__cpuMuscleManMove_b940ad72
 #define func_80228D90 func_80228D90__cpuMuscleManMove_b940ad72
 #define func_80228FD0 func_80228FD0__cpuMuscleManMove_b940ad72
 #define func_80229260 func_80229260__cpuMuscleManMove_b940ad72
@@ -184,7 +184,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -275,7 +275,7 @@ typedef struct cpuMuscleManMove_StructH {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -296,7 +296,7 @@ typedef struct cpuMuscleManMove_StructH {
 #define func_8001EAD0 func_8001EAD0__cpuMuscleManMove_71d02830
 #define func_8001EB64 func_8001EB64__cpuMuscleManMove_71d02830
 #define func_8001EF38 func_8001EF38__cpuMuscleManMove_71d02830
-#define func_80228C20 func_80228C20__cpuMuscleManMove_71d02830
+#define battleAngleToOpponent battleAngleToOpponent__cpuMuscleManMove_71d02830
 #define func_80228D90 func_80228D90__cpuMuscleManMove_71d02830
 #define func_80228FD0 func_80228FD0__cpuMuscleManMove_71d02830
 #define func_80229260 func_80229260__cpuMuscleManMove_71d02830
@@ -324,7 +324,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -515,8 +515,8 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
                         arg0->unk90 = arg0->unk90 + 1;
                         a1->unk328 = 3;
                         a1->unk329 = 0;
-                        sp24 = func_8001EB64((s16)(func_80228C20(arg0) + 0x800)) * 80.0f / 20.0;
-                        a1->unk32A = (s16)(func_8001EF38(sp24, func_8001EAD0((s16)(func_80228C20(arg0) + 0x800)) * 80.0f / 20.0) - sp34) & 0x1FFF;
+                        sp24 = func_8001EB64((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f / 20.0;
+                        a1->unk32A = (s16)(func_8001EF38(sp24, func_8001EAD0((s16)(battleAngleToOpponent(arg0) + 0x800)) * 80.0f / 20.0) - sp34) & 0x1FFF;
                         if ((a1->f38_0 != 0) && a1->f38_3) {
                             arg0->unk92 = 4;
                         }
@@ -536,13 +536,13 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
                 }
                 v = arg0->unk9C & 0x3F;
                 if ((u32)v < 10) {
-                    a = func_80228C20(arg0) + sp34;
+                    a = battleAngleToOpponent(arg0) + sp34;
                     sp30->unk6 = -func_8001EB64(a) * 80.0f;
                     sp30->unk8 = func_8001EAD0(a) * 80.0f;
                     return;
                 }
                 if ((u32)v >= 0x31) {
-                    a = func_80228C20(arg0) + sp34;
+                    a = battleAngleToOpponent(arg0) + sp34;
                     sp30->unk2 = 0x2000;
                     sp30->unk6 = -func_8001EB64(a) * 40.0f;
                     sp30->unk8 = func_8001EAD0(a) * 40.0f;
@@ -563,7 +563,7 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -587,7 +587,7 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuMuscleManMove_b940ad72
 #define func_8001EB64 func_8001EB64__cpuMuscleManMove_b940ad72
 #define func_8001EF38 func_8001EF38__cpuMuscleManMove_b940ad72
-#define func_80228C20 func_80228C20__cpuMuscleManMove_b940ad72
+#define battleAngleToOpponent battleAngleToOpponent__cpuMuscleManMove_b940ad72
 #define func_80228D90 func_80228D90__cpuMuscleManMove_b940ad72
 #define func_80228FD0 func_80228FD0__cpuMuscleManMove_b940ad72
 #define func_80229260 func_80229260__cpuMuscleManMove_b940ad72
@@ -611,7 +611,7 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -635,7 +635,7 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuMuscleManMove
 #define func_8001EB64 func_8001EB64__cpuMuscleManMove
 #define func_8001EF38 func_8001EF38__cpuMuscleManMove
-#define func_80228C20 func_80228C20__cpuMuscleManMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuMuscleManMove
 #define func_80228D90 func_80228D90__cpuMuscleManMove
 #define func_80228FD0 func_80228FD0__cpuMuscleManMove
 #define func_80229260 func_80229260__cpuMuscleManMove
@@ -653,7 +653,7 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8001EF38
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -662,8 +662,8 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
 
 
 extern void func_80229404(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 void cpuMuscleManChooseAttack(u8 *arg0, u8 *arg1, u8 *arg2) {
     if (((*(u32 *) (arg2 + 0x30)) << 11) >> 30 != 0) {
@@ -672,13 +672,13 @@ void cpuMuscleManChooseAttack(u8 *arg0, u8 *arg1, u8 *arg2) {
     } else if ((*(u32 *) (arg1 + 0x38)) >> 31 != 0) {
         arg1[0x2D8] = 2;
         *(s16 *) (arg0 + 0x9A) = 2;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
-    } else if (func_8022B640(2) == 0) {
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
+    } else if (battleRand(2) == 0) {
         arg1[0x2D8] = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else {
         arg1[0x2D8] = 1;
-        func_80229CE0(arg0, arg1, 0);
+        battleCpuPickTechnique(arg0, arg1, 0);
     }
     arg0[0xA1] = arg1[0x2D8];
     arg0[0xA2] = arg1[0x2D9];
@@ -712,7 +712,7 @@ void cpuMuscleManAttackThinkInit(struct cpuMuscleManAttackThinkInit_Struct *arg0
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuMuscleManChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuMuscleManAttackThink);
+    gobjSetMidProc(arg0, cpuMuscleManAttackThink);
 }
 #undef cpuMuscleManAttackThink
 
@@ -789,7 +789,7 @@ void cpuMuscleManAttackThink(cpuMuscleManAttackThink_A *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = D_8038D7DC;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, p, &D_801BBBF0, q) != 0) {

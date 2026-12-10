@@ -45,8 +45,8 @@ void func_802079BC(func_802079BC_StructA *arg0, func_802079BC_StructO **arg1) {
 
     sp20 = D_80164F40;
     sp20.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 2);
     func_8012CF8C(arg0, (u8 *)(*arg1)->unk30 + 0x40, 1, 0);
     (*arg1)->unk30->unk24 |= 0x300;

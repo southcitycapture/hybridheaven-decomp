@@ -50,6 +50,6 @@ void func_803676B8(func_803676B8_Struct *arg0, func_803676B8_StructLink **arg1) 
     counter = &arg0->count;
     if ((pos->y <= arg0->parent->link->pos->y) ||
         (++*counter >= 0x97)) {
-        func_800058DC((s32)arg0, func_80367788);
+        gobjSetMidProc((s32)arg0, func_80367788);
     }
 }

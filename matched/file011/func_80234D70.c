@@ -15,10 +15,10 @@ void func_80234D70(func_80234D70_Struct *arg0, func_80234D70_Struct2 *arg1) {
 
     var_v0 = arg0->unkA9;
     if (!(var_v0 & 1)) {
-        func_80145310(arg1->unk10, 8, 9);
+        dobjSetPaletteColors(arg1->unk10, 8, 9);
         var_v0 = arg0->unkA9;
     }
     if (!(var_v0 & 2)) {
-        func_80145310((s32)arg1, 8, 9);
+        dobjSetPaletteColors((s32)arg1, 8, 9);
     }
 }

@@ -26,7 +26,7 @@ extern struct func_80369C7C_Struct D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern u8 D_8038CC62;
-extern void func_800058DC(s32, void *);                    /* extern */
+extern void gobjSetMidProc(s32, void *);                    /* extern */
 extern u16 func_80011590(u16);
 typedef struct func_8036BBBC_Tgt {
     u8 pad0[0x1C];
@@ -121,7 +121,7 @@ typedef struct func_8036B264_State {
     u8 unk374;
 } func_8036B264_State;
 extern void func_80371A40();
-extern void func_8013B808(void *, s32, s32);
+extern void modelPlayVoiceResetExtra(void *, s32, s32);
 extern void func_803697AC(void *, s32, s32);
 extern void func_800112B0(s32, void *);
 extern u8 D_8017BC58[];
@@ -176,7 +176,7 @@ void func_8036B264(func_8036B264_Arg *arg0, s32 arg1) {
                 }
                 D_802254F8(arg0, 10, 6);
                 if (D_8038CC62 != 0) {
-                    func_8013B808(arg0, arg1, (s0->b1 != 0 || D_8038CC62 >= 2) ? 5 : 2);
+                    modelPlayVoiceResetExtra(arg0, arg1, (s0->b1 != 0 || D_8038CC62 >= 2) ? 5 : 2);
                 }
                 func_8036B158((func_8036B158_Struct *)arg0, arg1);
             } else if (sp50->unk1C == a1->unk8->unk0 && sp50->unk20 == func_80011590(t0->unk8)) {
@@ -192,7 +192,7 @@ void func_8036B264(func_8036B264_Arg *arg0, s32 arg1) {
         s0->b16 = 0;
         s0->unk374 = 0;
         if (s0->b19 == 1) {
-            func_800058DC((s32)arg0, func_8036B7EC);
+            gobjSetMidProc((s32)arg0, func_8036B7EC);
             return;
         }
         t0 = (func_8036B264_Info *)func_803698D0(s0);
@@ -203,7 +203,7 @@ void func_8036B264(func_8036B264_Arg *arg0, s32 arg1) {
         }
         (*(struct func_80369C7C_Obj2 **)arg1)->unk2C->unk12 += v1;
         (*(struct func_80369C7C_Obj2 **)arg1)->unk2C->unk12 &= 0x1FFF;
-        func_800058DC((s32)arg0, func_8036265C);
+        gobjSetMidProc((s32)arg0, func_8036265C);
         return;
     }
     if (!s0->b19) {
@@ -218,7 +218,7 @@ void func_8036B264(func_8036B264_Arg *arg0, s32 arg1) {
             }
             if (sp50->unk1C == a1b->unk0 && func_80011590(10) < sp50->unk20) {
                 func_800112B0(arg1, sp50->unk22);
-                func_800058DC((s32)arg0, func_8036B6D4);
+                gobjSetMidProc((s32)arg0, func_8036B6D4);
             }
         }
     }

@@ -16,13 +16,13 @@ extern s32 func_8001EF38(f32, f32);
 typedef struct { u8 pad0[0x4]; f32 unk4; f32 unk8; f32 unkC; u8 pad10[8]; f32 unk18; f32 unk1C; f32 unk20; } cam_free2_init1_S4;
 typedef struct { u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; cam_free2_init1_S4 *unk30; } cam_free2_init1_S5;
 typedef struct { u8 pad0[4]; cam_free2_init1_S5 *unk4; } cam_free2_init1_S1;
-void func_80114980(s32 arg0, s32 arg1);
-extern void func_801152B8(void);
-extern void func_80119F9C(s16 *, s16 *);
-extern void func_8011A0F0(s16 *);
-extern s32 func_8011A1B8(u8);
-extern void func_8011A7FC();
-extern void func_8011AA0C(s32, void (*)(s32, s32), void (*)());
+void camFree2SmoothSwitch(s32 arg0, s32 arg1);
+extern void camFree2AnglesFromView(void);
+extern void camGetViewAngles(s16 *, s16 *);
+extern void camGetRoll(s16 *);
+extern s32 camera_set_position(u8);
+extern void camChangeFinishInstant();
+extern void camMoveSmoothOrFinish(s32, void (*)(s32, s32), void (*)());
 
 
 typedef struct cam_free2_main_StructP {
@@ -144,18 +144,18 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
     X.unkE8->unk2C->unk28 = X.unk2A0;
     if (X.unk2AD != 0) {
         if (X.unk2B5 == 1) {
-            func_8011A1B8(1);
-            func_801152B8();
-            func_8011A7FC();
+            camera_set_position(1);
+            camFree2AnglesFromView();
+            camChangeFinishInstant();
         } else if (X.unk2B5 == 2) {
-            func_8011AA0C(arg0, func_80114980, cam_free2_main);
+            camMoveSmoothOrFinish(arg0, camFree2SmoothSwitch, cam_free2_main);
             return;
         } else {
             X.unk2AD = 0;
             X.unk2B5 = 0;
         }
     }
-    func_8011A0F0(&D_80163A18);
+    camGetRoll(&D_80163A18);
     func_8001DFFC(0, 0x14, 0x14, D_8018828C);
     func_8001DFFC(1, 0x14, 0x1E, D_801882AC);
     func_8001DFFC(2, 0x14, 0x1E, D_801882B0);
@@ -306,7 +306,7 @@ void cam_free2_main(s32 arg0, cam_free2_init1_S1 *arg1) {
     arg1->unk4->unk30->unkC = X.unkE8->unk2C->unk44;
     p = X.unkE8->unk2C;
     X.unk232 = func_8001EF38(p->unk44 - p->unk38, p->unk3C - p->unk30);
-    func_80119F9C(&D_80163A10, &D_80163A14);
+    camGetViewAngles(&D_80163A10, &D_80163A14);
     p = X.unkE8->unk2C;
     D_8011A148(D_80163A10, D_80163A14, D_80163A18, &p->unk48, &p->unk4C, &p->unk50);
     if (X.unk80 & 0x20) {

@@ -8,7 +8,7 @@ extern func_801EFD14_Table D_80216B9C;
 extern u16 D_80216BF0;
 extern s16 D_80216BF8;
 extern f32 D_8021AFB0;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern s32 func_80010550(s32, void *);
 extern u16 func_80011140(s32, s32, func_801EFD14_Table, s32);
 extern s32 func_800113D0(s32 *, u16 *);
@@ -16,13 +16,14 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern void cam_operation1_selfview_main();
-extern void func_80118B70();
-extern void func_801190F4();
-extern s32 func_8011B254();
-extern s32 func_8011B260();
+extern void camOperation2Start();
+extern void camOperation3Start();
+extern s32 camGetMode();
+extern s32 camGetEventId();
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
@@ -41,7 +42,8 @@ typedef struct func_801E7274_Arg0 {
 } func_801E7274_Arg0;
 typedef struct func_801E7274_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E7274_Sub;
 typedef struct func_801E7274_Arg2 {
@@ -263,8 +265,8 @@ typedef struct func_801E5010_Arg0 {
 extern func_801E5010_G D_801BBBF0__g;
 #define GG (&D_801BBBF0__g)
 #define PP5 (GG->unkE0->unk2C)
-extern s32 func_80002BAC(u8);
-extern void *func_80005670(void *, s32 *);
+extern s32 contPakRumbleStop(u8);
+extern void *gobjCreateChild(void *, s32 *);
 extern void func_8001F6E4(void);
 extern void func_801CC9B0();
 extern void func_801C89D8(void);
@@ -275,7 +277,7 @@ extern void D_801EDF0C();
 extern s32 D_801F1888(void);
 extern s32 func_80216550();
 extern s32 func_8011AAF4(void *file, s32 line, void *owner, s32 mode, s32 operation, f32 a5, f32 a6, f32 a7, f32 a8, f32 a9, f32 a10, f32 a11, f32 a12, f32 a13, f32 a14, s32 a15, s32 a16);
-extern u8 D_80181D64[];
+extern u8 gPauseMenuDesc[];
 extern const char D_80218120[];
 extern u8 D_801E4010;
 extern s16 D_80216BF4;
@@ -333,7 +335,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                           arg0->unk40 + GG->unkE8->unk2C->unk3C, arg0->unk44 + GG->unkE8->unk2C->unk40, arg0->unk48 + GG->unkE8->unk2C->unk44,
                           0.0f, 35.0f, -1, -1);
         }
-        func_800058DC(arg0, func_8037B64C);
+        gobjSetMidProc(arg0, func_8037B64C);
         return;
     }
     if (GG->unkEF0 & 1) {
@@ -341,7 +343,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         return;
     }
     if (GG->unkEF0 & 0x4000) {
-        func_800058DC(arg0, func_8037D0F8);
+        gobjSetMidProc(arg0, func_8037D0F8);
         return;
     }
     if (GG->unkEF8 != 0 && GG->unk190 != 2) {
@@ -351,12 +353,12 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         if (GG->unkEF0 & 0x100) {
             done = func_801EF6F8(arg0, arg1, spC4);
             if (done != 0) {
-                func_800058DC(arg0, func_8037BE10);
+                gobjSetMidProc(arg0, func_8037BE10);
             }
         } else {
             GG->unkEF0 = GG->unkEF0 & 0xF0F1;
             GG->unkEF0 = GG->unkEF0 | 0x20;
-            func_800058DC(arg0, func_8037BE10);
+            gobjSetMidProc(arg0, func_8037BE10);
         }
         return;
     }
@@ -367,7 +369,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         if (done != 0) {
             func_801BF1A0(0);
             GG->unk18E++;
-            func_800058DC(arg0, func_801C1970);
+            gobjSetMidProc(arg0, func_801C1970);
             return;
         }
         GG->unk230 = 1;
@@ -393,11 +395,11 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
                 if (anim->unk0 == 0x1680015 || anim->unk0 == 0x1680017) {
                     if (GG->unk182 == 0 && GG->unk187 == 0) {
                         GG->unkEF0 = GG->unkEF0 | 0x10;
-                        func_80005670(arg0, D_80181D64);
+                        gobjCreateChild(arg0, gPauseMenuDesc);
                         func_8001F6E4();
                         GG->unk230 = 1;
                         for (i = 0; i < 4; i++) {
-                            func_80002BAC(i);
+                            contPakRumbleStop(i);
                         }
                     }
                     return;
@@ -405,11 +407,11 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
             } else {
                 if (GG->unk182 == 0 && GG->unk187 == 0) {
                     GG->unkEF0 = GG->unkEF0 | 0x10;
-                    func_80005670(arg0, D_80181D64);
+                    gobjCreateChild(arg0, gPauseMenuDesc);
                     func_8001F6E4();
                     GG->unk230 = 1;
                     for (i = 0; i < 4; i++) {
-                        func_80002BAC(i);
+                        contPakRumbleStop(i);
                     }
                 }
                 return;
@@ -417,7 +419,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         }
     }
     if ((GG->unkEF0 & 0x1000) && !(GG->unkEF0 & 0x2000) && GG->unk18E == 0) {
-        func_800058DC(arg0, func_80379970);
+        gobjSetMidProc(arg0, func_80379970);
         return;
     }
     GG->unkEF0 = GG->unkEF0 & 0xEFFF;
@@ -612,28 +614,28 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
         if (spB8->unk2 & 0x10) {
             arg0->unk48 = 0.0f;
             arg0->unk40 = 0.0f;
-            func_800058DC(arg0, func_801EFF78);
+            gobjSetMidProc(arg0, func_801EFF78);
             return;
         }
-        if ((spB8->unk2 & 4) && (func_8011B260() == 0 || func_8011B254() == 2)) {
+        if ((spB8->unk2 & 4) && (camGetEventId() == 0 || camGetMode() == 2)) {
             arg0->unk2C = arg0->unk2C & ~0x80;
             arg0->unk48 = 0.0f;
             arg0->unk40 = 0.0f;
-            func_800058DC(arg0, cam_operation1_selfview_main);
+            gobjSetMidProc(arg0, cam_operation1_selfview_main);
             return;
         }
-        if ((spB8->unk2 & 2) && func_8011B260() == 0 && func_8011B254() == 2) {
+        if ((spB8->unk2 & 2) && camGetEventId() == 0 && camGetMode() == 2) {
             arg0->unk2C = arg0->unk2C & ~0x80;
             arg0->unk48 = 0.0f;
             arg0->unk40 = 0.0f;
-            func_800058DC(arg0, func_801190F4);
+            gobjSetMidProc(arg0, camOperation3Start);
             return;
         }
-        if ((spB8->unk2 & 1) && func_8011B260() == 0 && func_8011B254() == 2) {
+        if ((spB8->unk2 & 1) && camGetEventId() == 0 && camGetMode() == 2) {
             arg0->unk2C = arg0->unk2C & ~0x80;
             arg0->unk48 = 0.0f;
             arg0->unk40 = 0.0f;
-            func_800058DC(arg0, func_80118B70);
+            gobjSetMidProc(arg0, camOperation2Start);
             return;
         }
         if (D_8021AFB0 > 1.0) {
@@ -658,7 +660,7 @@ void func_801E5010(func_801E5010_Arg0 *arg0, s32 arg1) {
             if ((d < 0 ? -d : d) < 0x300) {
                 turn = func_80216550(d, ang);
                 if (turn != 0) {
-                    func_800058DC(arg0, func_803784CC);
+                    gobjSetMidProc(arg0, func_803784CC);
                     return;
                 }
             }

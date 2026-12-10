@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 struct func_8024EE04_Outer;
 extern void func_8024EE04();
 
@@ -17,12 +17,12 @@ void func_8024ED80(s32 arg0, s32 arg1) {
 
     if (func_80133A24(0x77) != 0) {
         func_801339D0(0x77);
-        func_80020718(0x172);
+        sndPlay(0x172);
         sp18.unk0 = 0x1000;
         sp18.unk4 = 0x01900016;
         sp18.unkC = 0x14;
         sp18.unk8 = 1.0f;
         func_801C2F0C(5, (f32 *) &sp18);
-        func_800058DC((void *) arg0, (void *) func_8024EE04);
+        gobjSetMidProc((void *) arg0, (void *) func_8024EE04);
     }
 }

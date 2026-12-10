@@ -59,7 +59,7 @@ blk:
                 *(f32 *)((u8 *)&D_801BBBF0 + 0xF04) = one;
                 *(f32 *)((u8 *)&D_801BBBF0 + 0xF08) = one;
                 sp24->unk78 = 1;
-                func_800058DC(arg0, func_8037644C);
+                gobjSetMidProc(arg0, func_8037644C);
             }
         }
     }

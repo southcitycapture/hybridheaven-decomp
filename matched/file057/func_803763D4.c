@@ -34,7 +34,7 @@ void func_803763D4(arg0)
     count = 0;
     for (i = 0; i < 14; i = (i + 1) & 0xFF) {
         if (arg0->flags[i * 6] == 1) {
-            entries[count] = &(*(func_803763D4_StructEntry (*)[14])D_801842A0)[i];
+            entries[count] = &(*(func_803763D4_StructEntry (*)[14])gTechTable)[i];
             count = (count + 1) & 0xFF;
         }
     }

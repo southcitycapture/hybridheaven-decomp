@@ -1,7 +1,7 @@
 #include "common.h"
 #include "common.h"
-extern void func_800058DC();
-extern void func_80020718(s32);
+extern void gobjSetMidProc();
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_801518D4(u8, u8, s32);
 extern s32 func_801C2F0C(u16, void *);
@@ -20,7 +20,7 @@ void func_80254808(func_80254808_Struct *arg0, func_80254808_StructB *arg1) {
     func_802577B4(arg0, arg1);
     if (t >= 0x3C) {
         if (t == 0x3C) {
-            func_80020718(0x193);
+            sndPlay(0x193);
             func_801518D4(0, 1, 0x3C);
             func_801C2F0C(0, NULL);
         } else if (t == 0x3D) {
@@ -46,7 +46,7 @@ void func_80254808(func_80254808_Struct *arg0, func_80254808_StructB *arg1) {
             arg0->unk90 = 0;
             arg1->unk24->unk22 = 1;
             func_801518D4(0, 0, 0x1E);
-            func_800058DC(arg0, func_80254B3C);
+            gobjSetMidProc(arg0, func_80254B3C);
         }
     }
 }

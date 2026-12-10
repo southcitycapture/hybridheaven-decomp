@@ -9,9 +9,9 @@ typedef struct func_8035C4C0_Struct {
 extern s32 D_801BBCCC;
 extern s32 D_8038CC10;
 extern void *D_8038CC14;
-extern void func_8013AE20();
-extern void func_800058DC();
-extern void func_80222708();
+extern void humanoidSetHandModels();
+extern void gobjSetMidProc();
+extern void battleFighterEndAction();
 
 void func_8035C4C0(s32 arg0, s32 arg1) {
     u8 *v0;
@@ -44,7 +44,7 @@ void func_8035C4C0(s32 arg0, s32 arg1) {
     v0[0x30] &= 0xFF7F;
     v0[0x30] &= 0xFE;
     v0[0x31] &= 0x7F;
-    func_8013AE20((void *)arg0, arg1, 0, a3);
+    humanoidSetHandModels((void *)arg0, arg1, 0, a3);
     v0[0x394] = 1;
     if (v0[0x2DA] != 0 || (a3[0x2D8] != 0 && a3[0x2D8] != 1 && a3[0x2D8] != 9 && a3[0x2D8] != 0xA && a3[0x2D8] != 0xF && a3[0x2D8] != 0xD)) {
         a3[0x31] &= 0xFFF8;
@@ -56,5 +56,5 @@ void func_8035C4C0(s32 arg0, s32 arg1) {
     if (p != NULL) {
         p->unk4C |= 0x8000;
     }
-    func_800058DC((void *)arg0, func_80222708);
+    gobjSetMidProc((void *)arg0, battleFighterEndAction);
 }

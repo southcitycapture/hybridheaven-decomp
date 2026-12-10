@@ -10,7 +10,7 @@ typedef struct cpuPoisonSacManAttackThink_StructG {
 extern cpuPoisonSacManAttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 typedef struct cpuPoisonSacManChooseAttack_StructA {
     u8 pad0[0x30];
     u32 unk30;
@@ -95,7 +95,7 @@ void cpuPoisonSacManAttackThink(arg0, arg1)
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuPoisonSacManAttackThink;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {

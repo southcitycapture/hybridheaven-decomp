@@ -24,7 +24,7 @@ struct cpuBellowsManMove_StructG {
 extern struct cpuBellowsManMove_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 void cpuBellowsManChooseAttack(u8 *arg0, u8 *arg1, u8 *arg2);
 
 
@@ -83,7 +83,7 @@ void cpuBellowsManAttackThink(cpuBellowsManAttackThink_StructA *arg0, s32 arg1) 
     }
     if (status == 7) {
         arg0->unkB0 = D_8038D9D0;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a3, a2) != 0) {

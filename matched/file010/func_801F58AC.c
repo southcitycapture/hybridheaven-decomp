@@ -1,11 +1,11 @@
 #include "context.h"
-void func_800058DC(void *, s32);                    /* extern */
-void func_800062F8(s32, s32);
+void gobjSetMidProc(void *, s32);                    /* extern */
+void dobjSetPriority(s32, s32);
 extern void (*D_80216D10[])(void *, s32);
 
 extern void func_8001F74C(void *);
-extern void func_801473F4(void *p);
-extern void func_8014753C(void *p, s32 v);
+extern void gobjSaveDobjFlags(void *p);
+extern void gobjOverrideDobjDls(void *p, s32 v);
 extern s32 func_801FA410(void *);
 extern s32 func_801FA600(s32 v);
 extern u8 D_80216DE0[];
@@ -34,11 +34,11 @@ void func_801F58AC(struct func_801F58AC_Obj *arg0, s32 arg1) {
     sp24 = arg0->unkC->unkA8;
     func_8001F74C(arg0);
     arg0->unkC->unkAD = 1;
-    func_801473F4(arg0->unkC);
-    func_800062F8(arg0->unkC->unk24, 0x800002FE);
-    func_8014753C(arg0->unkC, (s32) D_80216DE0 | 0x40000000);
+    gobjSaveDobjFlags(arg0->unkC);
+    dobjSetPriority(arg0->unkC->unk24, 0x800002FE);
+    gobjOverrideDobjDls(arg0->unkC, (s32) D_80216DE0 | 0x40000000);
     arg0->unk3C = func_801FA600(sp24) * 0x1E;
     D_8021B0C0 = -0x800;
     func_801FA410(sp24);
-    func_800058DC(arg0, (s32) func_801F5960);
+    gobjSetMidProc(arg0, (s32) func_801F5960);
 }

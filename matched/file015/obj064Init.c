@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80133A24(s32);
 extern void func_8024EF28(s32 arg0, s32 arg1);
 
@@ -17,10 +17,10 @@ void obj064Init(obj064Init_Struct *arg0, s32 arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         D_8025A2F0 = arg0;
         if (func_80133A24(0x7A) != 0) {
-            func_800058DC(arg0, func_8024EF28);
+            gobjSetMidProc(arg0, func_8024EF28);
             return;
         }
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_8024E43C);
+        gobjSetMidProc(arg0, func_8024E43C);
     }
 }

@@ -42,7 +42,7 @@ typedef struct obj106Main_Step {
 } obj106Main_Step;
 extern obj106Main_Step D_80249958[20];
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern s32 func_80150584(void);
 extern s32 func_801C3DC8(s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern s32 func_801C42DC(u8, u8, u8, u8, u8, u8, s8, s8, s8, u8, u8, u8, s8, s8, s8, u8, u8, u8, u8, f32, f32, u8, f32);
@@ -115,9 +115,9 @@ void obj106Main(obj106Main_StructSelf *arg0, obj106Main_StructObj **arg1) {
     }
     (*arg1)->unk30->unk4D = sp8C * 0.5;
     if (arg0->unk90-- == 0) {
-        arg0->unk90 = func_8012C6B4(0x19) + 5;
-        sp80 = func_8012C6B4(2) % 2;
-        func_80241F1C(func_8012C6B4(0xFA) - 0x55, 230.0f, sp80 * 0x5A - 0x154, 0.0f, func_8012C6B4(0x28) / 10.0 + 3.0, (func_8012C6B4(0xA) - 5) / 100.0);
+        arg0->unk90 = randInt(0x19) + 5;
+        sp80 = randInt(2) % 2;
+        func_80241F1C(randInt(0xFA) - 0x55, 230.0f, sp80 * 0x5A - 0x154, 0.0f, randInt(0x28) / 10.0 + 3.0, (randInt(0xA) - 5) / 100.0);
     }
     if (arg0->unk92-- == 0) {
         idx = arg0->unk9D++;

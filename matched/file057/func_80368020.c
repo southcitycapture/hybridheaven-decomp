@@ -73,10 +73,10 @@ void func_80368020(void *arg0, void *arg1) {
     }
     func_80225664(&tmp, (s32)arg0, lo);
     D_8013A28C((s32)arg1, tmp);
-    func_800058DC((s32)arg0, func_80367C30);
-    func_80006214(other);
+    gobjSetMidProc((s32)arg0, func_80367C30);
+    gobjCollectDobjs(other);
     func_80225664(&tmp, other, hi);
     D_8013A28C((s32)D_8008DA88, tmp);
-    func_80006214(arg0);
-    func_800058DC(other, func_80367C24);
+    gobjCollectDobjs(arg0);
+    gobjSetMidProc(other, func_80367C24);
 }

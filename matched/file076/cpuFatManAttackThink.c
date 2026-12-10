@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 typedef struct cpuFatManMove_StructU {
     u8 pad0[0x1C];
     s32 unk1C;
@@ -101,7 +101,7 @@ void cpuFatManAttackThink(cpuFatManAttackThink_StructA *arg0, s32 arg1) {
     }
     if (G->unk1031 == 7) {
         arg0->unkB0 = cpuFatManAttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {

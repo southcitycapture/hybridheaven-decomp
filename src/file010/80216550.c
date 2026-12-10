@@ -64,11 +64,11 @@ typedef struct {
     u8 pad23[0x30 - 0x23];
     func_80215D84_Inner *unk30;
 } func_80215D84_Outer;
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern s16 func_8001EF38(f32, f32);
 extern u8 func_80146088(s32, void *, s32, s16);
 extern u8 D_801BBBF0[];
-extern void *D_80171CEC[];
+extern void *gKindTable[];
 
 #undef func_8020FB98_Struct
 #undef func_80215D84_Inner
@@ -80,12 +80,12 @@ extern void *D_80171CEC[];
 
 #define D_801BBCD0 D_801BBCD0__func_80216550
 #define func_8013D4A0 func_8013D4A0__func_80216550
-#define func_8014B3F0 func_8014B3F0__func_80216550
+#define itemObjGetKind itemObjGetKind__func_80216550
 #define func_8014B4A0 func_8014B4A0__func_80216550
-#define func_8014BC78 func_8014BC78__func_80216550
-#define func_8014C068 func_8014C068__func_80216550
-#define func_8014C0A8 func_8014C0A8__func_80216550
-#define func_8014C1F0 func_8014C1F0__func_80216550
+#define itemObjFindNear itemObjFindNear__func_80216550
+#define itemObjIsBox itemObjIsBox__func_80216550
+#define itemObjBoxIsOpened itemObjBoxIsOpened__func_80216550
+#define itemObjBoxGetStyle itemObjBoxGetStyle__func_80216550
 #define func_8020C39C_StructInner func_8020C39C_StructInner__func_80216550
 #define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80216550
 struct func_8020C39C_StructInner {
@@ -105,12 +105,12 @@ struct func_80216550_Struct2 {
     u8 pad0[0x244];
     u16 unk244;
 };
-extern s32 func_8014B3F0(u16);
+extern s32 itemObjGetKind(u16);
 extern s32 func_8014B4A0(u16, void *);
-extern s32 func_8014BC78(f32, f32, f32, f32);
-extern s32 func_8014C068(u16);
-extern s32 func_8014C0A8(u16);
-extern s32 func_8014C1F0(u16);
+extern s32 itemObjFindNear(f32, f32, f32, f32);
+extern s32 itemObjIsBox(u16);
+extern s32 itemObjBoxIsOpened(u16);
+extern s32 itemObjBoxGetStyle(u16);
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -119,22 +119,22 @@ extern s32 func_8014C1F0(u16);
 #undef D_801BBCD0
 #undef WRAP
 #undef func_8013D4A0
-#undef func_8014B3F0
+#undef itemObjGetKind
 #undef func_8014B4A0
-#undef func_8014BC78
-#undef func_8014C068
-#undef func_8014C0A8
-#undef func_8014C1F0
+#undef itemObjFindNear
+#undef itemObjIsBox
+#undef itemObjBoxIsOpened
+#undef itemObjBoxGetStyle
 #undef func_8020C39C_StructInner
 #undef func_8020C39C_StructPlayer
 #define D_801BBCD0 D_801BBCD0__func_80216550_b7bfe0b5
 #define func_8013D4A0 func_8013D4A0__func_80216550_b7bfe0b5
-#define func_8014B3F0 func_8014B3F0__func_80216550_b7bfe0b5
+#define itemObjGetKind itemObjGetKind__func_80216550_b7bfe0b5
 #define func_8014B4A0 func_8014B4A0__func_80216550_b7bfe0b5
-#define func_8014BC78 func_8014BC78__func_80216550_b7bfe0b5
-#define func_8014C068 func_8014C068__func_80216550_b7bfe0b5
-#define func_8014C0A8 func_8014C0A8__func_80216550_b7bfe0b5
-#define func_8014C1F0 func_8014C1F0__func_80216550_b7bfe0b5
+#define itemObjFindNear itemObjFindNear__func_80216550_b7bfe0b5
+#define itemObjIsBox itemObjIsBox__func_80216550_b7bfe0b5
+#define itemObjBoxIsOpened itemObjBoxIsOpened__func_80216550_b7bfe0b5
+#define itemObjBoxGetStyle itemObjBoxGetStyle__func_80216550_b7bfe0b5
 #define func_8020C39C_StructInner func_8020C39C_StructInner__func_80216550_b7bfe0b5
 #define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80216550_b7bfe0b5
 #define func_80216550_Struct2 func_80216550_Struct2__func_80216550_b7bfe0b5
@@ -156,12 +156,12 @@ struct func_80216550_Struct2 {
     u16 unk244;
 };
 extern s32 func_8013D4A0(u8);
-extern s32 func_8014B3F0(u16);
+extern s32 itemObjGetKind(u16);
 extern s32 func_8014B4A0(u16, void *);
-extern s32 func_8014BC78(f32, f32, f32, f32);
-extern s32 func_8014C068(u16);
-extern s32 func_8014C0A8(u16);
-extern s32 func_8014C1F0(u16);
+extern s32 itemObjFindNear(f32, f32, f32, f32);
+extern s32 itemObjIsBox(u16);
+extern s32 itemObjBoxIsOpened(u16);
+extern s32 itemObjBoxGetStyle(u16);
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
@@ -180,11 +180,11 @@ s32 func_80216550(void) {
     s16 d;
 
     o = D_801BBCD0->inner;
-    v = func_8014BC78(o->x, o->y, o->z, 5.0f);
+    v = itemObjFindNear(o->x, o->y, o->z, 5.0f);
     h = v;
     if (v != 0) {
         ((struct func_80216550_Struct2 *)D_801BBBF0)->unk244 = h;
-        k = func_8014B3F0(((struct func_80216550_Struct2 *)D_801BBBF0)->unk244);
+        k = itemObjGetKind(((struct func_80216550_Struct2 *)D_801BBBF0)->unk244);
         if (k != 0) {
         func_8014B4A0(h, pos);
         o = D_801BBCD0->inner;
@@ -193,13 +193,13 @@ s32 func_80216550(void) {
             ang = (s16)(0x1800 - func_8001EF38(o->z - pos[2], o->x - pos[0])) & 0x1FFF;
             o = D_801BBCD0->inner;
             o->angle = o->angle & 0x1FFF;
-            if (func_8014C068(h) != 0) {
-                if (func_8014C0A8(h) == 0) {
+            if (itemObjIsBox(h) != 0) {
+                if (itemObjBoxIsOpened(h) == 0) {
                 o = D_801BBCD0->inner;
                 d = ABS(WRAP((s16)(o->angle - ang)));
                 if (d < 0x401) {
                     o->angle = ang;
-                    if ((u8)func_8014C1F0(h) == 2) {
+                    if ((u8)itemObjBoxGetStyle(h) == 2) {
                         return 2;
                     }
                     return 1;
@@ -216,16 +216,16 @@ s32 func_80216550(void) {
         }
     } else {
     o = D_801BBCD0->inner;
-    v = func_8014BC78(o->x, o->y, o->z, 8.0f);
+    v = itemObjFindNear(o->x, o->y, o->z, 8.0f);
     h = v;
     if (v != 0) {
         *(u16 *)(D_801BBBF0 + 0x244) = h;
-        farKind = func_8014B3F0(*(u16 *)(D_801BBBF0 + 0x244));
+        farKind = itemObjGetKind(*(u16 *)(D_801BBBF0 + 0x244));
         if ((farKind & 0xFF) != 0) {
-            if (func_8014C068(h) != 0) {
-                farType = func_8014C1F0(h);
+            if (itemObjIsBox(h) != 0) {
+                farType = itemObjBoxGetStyle(h);
                 if (farType == 2) {
-                    if (func_8014C0A8(h) == 0) {
+                    if (itemObjBoxIsOpened(h) == 0) {
         func_8014B4A0(h, pos);
         o = D_801BBCD0->inner;
         farDistance = ABS(o->y - pos[1]);
@@ -253,12 +253,12 @@ s32 func_80216550(void) {
 #undef ABS
 #undef D_801BBCD0
 #undef func_8013D4A0
-#undef func_8014B3F0
+#undef itemObjGetKind
 #undef func_8014B4A0
-#undef func_8014BC78
-#undef func_8014C068
-#undef func_8014C0A8
-#undef func_8014C1F0
+#undef itemObjFindNear
+#undef itemObjIsBox
+#undef itemObjBoxIsOpened
+#undef itemObjBoxGetStyle
 #undef func_8020C39C_StructInner
 #undef func_8020C39C_StructPlayer
 #undef func_80216550_Struct2
@@ -266,29 +266,29 @@ s32 func_80216550(void) {
 #define D_801BBCD0 D_801BBCD0__func_80216550
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define func_8013D4A0 func_8013D4A0__func_80216550
-#define func_8014B3F0 func_8014B3F0__func_80216550
+#define itemObjGetKind itemObjGetKind__func_80216550
 #define func_8014B4A0 func_8014B4A0__func_80216550
-#define func_8014BC78 func_8014BC78__func_80216550
-#define func_8014C068 func_8014C068__func_80216550
-#define func_8014C0A8 func_8014C0A8__func_80216550
-#define func_8014C1F0 func_8014C1F0__func_80216550
+#define itemObjFindNear itemObjFindNear__func_80216550
+#define itemObjIsBox itemObjIsBox__func_80216550
+#define itemObjBoxIsOpened itemObjBoxIsOpened__func_80216550
+#define itemObjBoxGetStyle itemObjBoxGetStyle__func_80216550
 #define func_8020C39C_StructInner func_8020C39C_StructInner__func_80216550
 #define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80216550
 #undef WRAP
 #undef ABS
 #undef D_801BBCD0
 #undef func_8013D4A0
-#undef func_8014B3F0
+#undef itemObjGetKind
 #undef func_8014B4A0
-#undef func_8014BC78
-#undef func_8014C068
-#undef func_8014C0A8
-#undef func_8014C1F0
+#undef itemObjFindNear
+#undef itemObjIsBox
+#undef itemObjBoxIsOpened
+#undef itemObjBoxGetStyle
 #undef func_8020C39C_StructInner
 #undef func_8020C39C_StructPlayer
 
 
-extern struct { u8 pad[0xC]; void *p; } D_80181A84;
+extern struct { u8 pad[0xC]; void *p; } gSpriteDobjDesc;
 
 typedef struct func_802169AC_Struct {
     s16 f0, f2, f4, f6;
@@ -341,7 +341,7 @@ u8 func_802169AC(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16
     s.a = arg9;
     s.f10 = arg2 | 4;
     s.f12 = 0;
-    t = D_80171CEC[id];
+    t = gKindTable[id];
     s.f18 = **(u16 **)t;
     s.f1C = ((s32 *)((void **)t)[1])[arg11];
     s.f28 = arg5;
@@ -372,7 +372,7 @@ u8 func_802169AC(s32 arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16
     }
     s.f2E = arg7;
     s.f2C = arg8;
-    sp2B = func_80146088(arg0, (D_80181A84.p = &s, &D_80181A84), arg1, arg3);
-    func_80006214((void *)arg0);
+    sp2B = func_80146088(arg0, (gSpriteDobjDesc.p = &s, &gSpriteDobjDesc), arg1, arg3);
+    gobjCollectDobjs((void *)arg0);
     return sp2B;
 }

@@ -1,6 +1,6 @@
 #include "context.h"
 extern func_8024090C_Struct D_801BBBF0;
-extern void func_800058DC(s32 arg0, void *arg1);
+extern void gobjSetMidProc(s32 arg0, void *arg1);
 
 typedef struct obj155Init_Struct {
     u8 pad0[0x40];
@@ -42,7 +42,7 @@ void obj155Init(s32 arg0, s32 arg1) {
             func_80203830(arg0, D_80250054);
             ((obj155Init_Struct *) &D_801BBBF0)->unk1100 = arg0;
             ((obj155Init_Struct *) &D_801BBBF0)->unk10A0 = ((obj155Init_Struct *) &D_801BBBF0)->unk40;
-            func_800058DC((void *) arg0, (void *) obj155Main);
+            gobjSetMidProc((void *) arg0, (void *) obj155Main);
         }
     }
 }

@@ -20,7 +20,7 @@ typedef struct func_8001800C_Struct {
 } func_8001800C_Struct;
 extern func_8001800C_Struct D_8008EC18[];
 extern u8 D_8008EE81;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80018C9C(u8);
 void func_80019CB4(s32 arg0, s32 arg1);
 extern void func_8001A804(s32, void *, s32, s32, s32, s32, s32);
@@ -107,5 +107,5 @@ extern void func_8001A804();
         SET_PARAMS(D_8008EBC2 & 0xFF, "px py sx sy sf wr wg wb fr fg fb wa fa", E->x,E->y,E->sx,E->sy,E->sf,wr,wg,wb,fr,fg,fb,(u8)E->wa,(u8)E->fa);
         break;
     }
-    func_800058DC(arg0, (void *)func_80019CB4);
+    gobjSetMidProc(arg0, (void *)func_80019CB4);
 }

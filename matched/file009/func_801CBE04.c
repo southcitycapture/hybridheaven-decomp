@@ -20,9 +20,9 @@ struct func_801CBE04_Node {
     struct func_801CBE04_Sub *unk2C;
 };
 
-extern s32 func_80116E80(u16);
+extern s32 camera_create(u16);
 extern void func_801CBDBC(void *, void **, s32);
-extern s32 func_801479A8(void *);
+extern s32 gobjClearDobjLights(void *);
 extern void func_801CBD70(void);
 extern u8 D_8017B768[];
 extern u8 D_801E0CB8[];
@@ -31,9 +31,9 @@ void func_801CBE04(struct func_801CBE04_Outer *arg0, void **arg1) {
     struct func_801CBE04_Inner *sp1C;
 
     sp1C = arg0->unk5C;
-    func_80116E80(0x40);
+    camera_create(0x40);
     func_801CBDBC(arg0, arg1, 0x40);
-    func_801479A8(arg0);
+    gobjClearDobjLights(arg0);
     func_801CBD70();
     ((struct func_801CBE04_Node *)*arg1)->unk2C->unk34 = D_801E0CB8;
     ((struct func_801CBE04_Node *)arg1[sp1C->unkC - 1])->unk2C->unk34 = D_8017B768;

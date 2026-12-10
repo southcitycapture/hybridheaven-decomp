@@ -31,6 +31,6 @@ void func_801D2BC4(func_801D2BC4_Struct *arg0, s32 arg1) {
     arg0->unk5C = temp_v0->unk88;
     arg0->unk94 = 1;
     if (func_801CE0E8(arg0, &sp1F) == 0) {
-        func_800058DC(arg0, (s32) func_801D2C28);
+        gobjSetMidProc(arg0, (s32) func_801D2C28);
     }
 }

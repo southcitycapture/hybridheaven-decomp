@@ -18,9 +18,9 @@ typedef struct func_80249A58_StructTbl {
     u8 pad1[0x13];
 } func_80249A58_StructTbl;
 extern struct func_80249A58_StructTbl D_8025C728[];
-extern void func_80005700(void *);
-extern void func_800062F8(void *, s32);
-extern s32 func_8012C6B4(s32);
+extern void gobjDestroy(void *);
+extern void dobjSetPriority(void *, s32);
+extern s32 randInt(s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 typedef struct func_802491C4_StructNode {
     u8 pad[4];
@@ -137,7 +137,7 @@ void func_8024BCE4(func_8024BCE4_A0 *arg0, func_8024BCE4_Obj **arg1) {
         D_8012D8C8(arg0, 0x3D0, 7, i * 0.010, 2, i);
         arg1[i]->unk30->unk24 = 0x60300;
         arg1[i]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
-        func_800062F8(arg1[i], 0x800005FF);
+        dobjSetPriority(arg1[i], 0x800005FF);
         arg1[i]->unk30->unk18 = 0.1f;
         arg1[i]->unk30->unk1C = 0.1f;
         arg1[i]->unk30->unk20 = 0.1f;
@@ -148,9 +148,9 @@ void func_8024BCE4(func_8024BCE4_A0 *arg0, func_8024BCE4_Obj **arg1) {
         arg1[i]->unk30->unk4C = 0xFF;
         arg1[i]->unk30->unk4D = 0;
         arg1[i]->unk30->unk4E = 0;
-        arg1[i]->unk30->unk4 = arg1[1]->unk30->unk4 + ((f32)func_8012C6B4(0xC8) - 100.0) / 5.0;
-        arg1[i]->unk30->unk8 = (arg1[1]->unk30->unk8 + 10.0f) + ((f32)func_8012C6B4(0xC8) - 100.0) / 5.0;
-        arg1[i]->unk30->unkC = arg1[1]->unk30->unkC + ((f32)func_8012C6B4(0xC8) - 100.0) / 5.0;
+        arg1[i]->unk30->unk4 = arg1[1]->unk30->unk4 + ((f32)randInt(0xC8) - 100.0) / 5.0;
+        arg1[i]->unk30->unk8 = (arg1[1]->unk30->unk8 + 10.0f) + ((f32)randInt(0xC8) - 100.0) / 5.0;
+        arg1[i]->unk30->unkC = arg1[1]->unk30->unkC + ((f32)randInt(0xC8) - 100.0) / 5.0;
         arg0->unk96++;
         if (arg0->unk96 == 0xB) {
             arg0->unk96 = 6;
@@ -185,7 +185,7 @@ void func_8024BCE4(func_8024BCE4_A0 *arg0, func_8024BCE4_Obj **arg1) {
             D_8012D8C8(arg0, 0x3D0, 0xA, 0.5f, 1, 5);
             arg1[5]->unk30->unk24 = 0x80300;
             arg1[5]->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
-            func_800062F8(arg1[5], 0x80000600);
+            dobjSetPriority(arg1[5], 0x80000600);
             arg1[5]->unk30->unk18 = 0.2f;
             arg1[5]->unk30->unk1C = 0.0f;
             arg1[5]->unk30->unk20 = 0.2f;
@@ -202,7 +202,7 @@ void func_8024BCE4(func_8024BCE4_A0 *arg0, func_8024BCE4_Obj **arg1) {
         }
     }
     if (arg1[5]->unk30->unk4B == 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         ((func_8024BCE4_Tbl *)D_8025C728)[arg0->unk90].unk0 = 0;
     }
 }

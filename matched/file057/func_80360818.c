@@ -1,9 +1,9 @@
 #include "common.h"
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC();
+extern void gobjSetMidProc();
 void func_803602D4(s32 arg0, s32 arg1);
 void func_80360AA8(void *arg0, s32 arg1);
 extern void func_80360D0C();
@@ -123,7 +123,7 @@ void func_80360818(s32 arg0, s32 arg1) {
     if (G_80360818->unk2C == 10 && (flags->unk2 & 4)) {
         if (data->unkC >= 0x18 && state->unk2D8 == 1) {
             state->unk2D9 = 0x23;
-            state->unk2D4 = &((func_80360818_StructTable *)D_801842A0)[state->unk2D9];
+            state->unk2D4 = &((func_80360818_StructTable *)gTechTable)[state->unk2D9];
         }
         if (ARG_80360818->unk36 == 0xF3 || ARG_80360818->unk36 == 0x149) {
             state->unk391 = 1;
@@ -152,7 +152,7 @@ void func_80360818(s32 arg0, s32 arg1) {
             G_80360818->unk1030 = 1;
         }
         state->unk2DD = 1;
-        func_800058DC(ARG_80360818, func_80360AA8);
+        gobjSetMidProc(ARG_80360818, func_80360AA8);
         return;
     }
     if (ARG_80360818 == G_80360818->unkDC) {
@@ -161,8 +161,8 @@ void func_80360818(s32 arg0, s32 arg1) {
         G_80360818->unk1030 = 1;
     }
     if (state->unk391 != 0) {
-        func_800058DC(ARG_80360818, func_80360D0C);
+        gobjSetMidProc(ARG_80360818, func_80360D0C);
         return;
     }
-    func_800058DC(ARG_80360818, func_8036104C);
+    gobjSetMidProc(ARG_80360818, func_8036104C);
 }

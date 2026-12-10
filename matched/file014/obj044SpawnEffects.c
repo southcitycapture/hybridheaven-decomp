@@ -1,0 +1,129 @@
+#include "common.h"
+extern void gobjSetMidProc(void *, void *);
+extern void sndPlay(u16);
+extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
+extern s32 randInt(s32);
+struct obj044Pause_StructArg0 {
+    u8 pad0_[0x2C];
+    s32 unk2C;
+    u8 pad30[0xC];
+    u16 unk3C;
+    u8 unk3E;
+    u8 pad3F[0x1];
+    f32 unk40;
+    f32 unk44;
+    f32 unk48;
+    u8 pad4C[0x50];
+    s16 unk9C;
+    u8 pad9E[0x2];
+    f32 unkA0;
+};
+struct obj044Fall_StructV {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    s16 unk10;
+    s16 unk12;
+};
+struct obj044Fall_StructP {
+    u8 pad0[0x30];
+    struct obj044Fall_StructV *unk30;
+};
+struct obj044Fall_Struct {
+    u8 pad0[0x24];
+    struct obj044Fall_StructP *unk24;
+    u8 pad28[4];
+    s32 unk2C;
+    u8 pad30[0xC];
+    u16 unk3C;
+    u8 pad3E[2];
+    f32 unk40;
+    f32 unk44;
+    f32 unk48;
+    u8 pad4C[0x74 - 0x4C];
+    s32 unk74;
+    f32 unk78;
+    f32 unk7C;
+    f32 unk80;
+    s16 unk84;
+    s16 unk86;
+    s16 unk88;
+    u8 pad8A[0x9C - 0x8A];
+    u16 unk9C;
+};
+void obj044Fall(struct obj044Fall_Struct *arg0, s32 arg1);
+void obj044ShakeCamera();
+struct obj044ShakeCamera_StructC { u8 pad[0xA0]; f32 unkA0; };
+extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
+
+
+void obj044SpawnEffects(struct obj044Pause_StructArg0 *arg0, s32 arg1) {
+    s32 t;
+    f32 sp70;
+    f32 var_fa1;
+    s32 sp68;
+    f32 zero;
+    s32 sp60;
+
+    zero = 0;
+    sp68 = arg0->unk3C++;
+    obj044ShakeCamera((struct obj044ShakeCamera_StructC *)arg0, sp68);
+    if ((sp68 < 0x5A) && !(sp68 % 2)) {
+        t = randInt(3);
+        if (t != 0) {
+            if (t != 1) {
+                if (t != 2) goto def;
+                goto c2;
+            }
+            goto c1;
+        }
+        sp70 = 30.0f;
+        var_fa1 = (f32)(f64)(f32)randInt(0xA);
+        goto join;
+    c1:
+        sp70 = (f32)((f64)(f32)randInt(0xA) + 30.0);
+        var_fa1 = 10.0f;
+        goto join;
+    c2:
+        sp70 = 40.0f;
+        var_fa1 = (f32)(f64)(f32)randInt(0xA);
+        goto join;
+    def:
+        sp70 = 35.0f;
+        var_fa1 = 5.0f;
+    join:
+        sp60 = randInt(0x32);
+        func_80129FB8(sp70,var_fa1, 310.0f, zero, zero, zero, zero, 0x60, 0x60, 0x60, 0x40, 0x40, 0x40, 0xFF, -6, (f32)(((f64)sp60 / 1000.0) + 0.05), randInt(1), 0);
+    }
+    if (sp68 == 0x1E) {
+        sndPlay(0x147);
+        arg0->unkA0 = 2.0f;
+        func_80380F94(30.0f, 1.5f, 310.0f, zero, zero, zero, 0xC);
+        func_80380F94(40.0f, 1.5f, 310.0f, zero, zero, zero, 0xC);
+    }
+    if (sp68 == 0x2A) {
+        sndPlay(0x147);
+        arg0->unkA0 = 2.0f;
+        func_80380F94(30.0f, 8.0f, 310.0f, zero, zero, zero, 0xC);
+    }
+    if (sp68 == 0x30) {
+        sndPlay(0x147);
+        func_80380F94(40.0f, 8.0f, 310.0f, zero, zero, zero, 0xC);
+    }
+    if (sp68 == 0x36) {
+        sndPlay(0x147);
+        arg0->unkA0 = 12.0f;
+        func_80380F94(35.0f, 5.0f, 310.0f, zero, zero, zero, 0xD);
+    }
+    if (sp68 >= 0x38) {
+        arg0->unk2C = 0x60;
+        arg0->unk3E = 5;
+        arg0->unk40 = zero;
+        arg0->unk44 = 2.5f;
+        arg0->unk48 = (-2.79999995f);
+        arg0->unk3C = 0;
+        arg0->unk9C = 0;
+        gobjSetMidProc(arg0, obj044Fall);
+    }
+}

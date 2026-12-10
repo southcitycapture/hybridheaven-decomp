@@ -5,7 +5,7 @@ typedef struct func_801C1EE0_StructB00 {
     u16 unk6;
     f32 unk8;
 } func_801C1EE0_StructB00;
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern func_801C1EE0_StructB00 D_801E0B00;
 extern s32 func_80010550();
 extern u8 D_801BBBF0[];
@@ -72,11 +72,11 @@ block_4:
     func_80010550(arg1, sp24);
     G->unk196 = 1;
     if (G->unk194 == 1) {
-        func_800058DC(arg0, func_801C1A34);
+        gobjSetMidProc(arg0, func_801C1A34);
         return;
     }
     if (G->unk192 == 7) {
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
         return;
     }
     if (G->unk194 == 2) {
@@ -85,6 +85,6 @@ block_4:
         G->unkEF0 &= 0xFFBF;
         G->unkDC->unk2C |= 0x40;
         arg0->unk54 = G->unkEFC;
-        func_800058DC(arg0, func_801E5010);
+        gobjSetMidProc(arg0, func_801E5010);
     }
 }

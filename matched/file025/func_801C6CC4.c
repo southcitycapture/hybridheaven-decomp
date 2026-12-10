@@ -1,5 +1,5 @@
 #include "common.h"
-extern void *func_80005670(void *, void *);
+extern void *gobjCreateChild(void *, void *);
 extern u8 func_8038D8B8[];
 
 
@@ -24,7 +24,7 @@ typedef struct func_801C6CC4_Struct {
 s32 func_801C6CC4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6, s32 arg7)
 {
   func_801C6CC4_Struct *temp_v0;
-  temp_v0 = func_80005670((void *) *((s32 *) (func_8038D8B8 + 0x14)), D_801DA580);
+  temp_v0 = gobjCreateChild((void *) *((s32 *) (func_8038D8B8 + 0x14)), D_801DA580);
   if (temp_v0 == NULL)
   {
     return 0;

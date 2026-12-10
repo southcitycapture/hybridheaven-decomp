@@ -8,17 +8,17 @@ typedef struct func_801C3334_StructInner {
     s16 unk28;
 } func_801C3334_StructInner;
 
-extern s32 func_80116E80(u16);
-extern s32 func_80146178(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
-extern s32 func_80006214(void *);
+extern s32 camera_create(u16);
+extern s32 dobjCreateFillRect(s32, s32, s16, s16, s16, s16, u16, u8, u8, u8, u8);
+extern s32 gobjCollectDobjs(void *);
 
 void func_801C3334(s32 arg0, func_801C3334_StructInner **arg1) {
     u8 sp3F;
 
-    func_80116E80(0x800);
-    func_80146178(arg0, &sp3F, 0, 0, 0x140, 0xF0, 2, 0, 0, 0, 0);
-    func_80006214(arg0);
+    camera_create(0x800);
+    dobjCreateFillRect(arg0, &sp3F, 0, 0, 0x140, 0xF0, 2, 0, 0, 0, 0);
+    gobjCollectDobjs(arg0);
     (*arg1)->unk28 = 0x800;
     D_801CC8A4 = arg0;
-    func_800058DC(arg0, (void *)func_801C33C8);
+    gobjSetMidProc(arg0, (void *)func_801C33C8);
 }

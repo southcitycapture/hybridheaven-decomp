@@ -124,7 +124,7 @@ typedef struct func_8035DD80_StructObj {
 } func_8035DD80_StructObj;
 extern void func_803711E8(void *, s32, s32);
 
-extern s32 func_80006214();
+extern s32 gobjCollectDobjs();
 
 void func_8035E89C(func_8035CDA8_Obj *arg0, s32 arg1, s16 arg2) {
     func_8035CDA8_Obj *other;
@@ -228,9 +228,9 @@ void func_8035E89C(func_8035CDA8_Obj *arg0, s32 arg1, s16 arg2) {
                 otherCopy->unk6 ^= 0x10;
             }
             otherCopy->unk8 = 1.0f;
-            func_80006214(other);
+            gobjCollectDobjs(other);
             func_8013A28C((s32) D_8008DA88, *(func_8035E438_Vec *) otherCopy);
-            func_80006214(arg0);
+            gobjCollectDobjs(arg0);
         } else if (ent->I == 2) {
             func_8035DD80((func_8035DD80_StructObj *) arg0, 1);
         }
@@ -254,9 +254,9 @@ void func_8035E89C(func_8035CDA8_Obj *arg0, s32 arg1, s16 arg2) {
             otherCopy->unk6 ^= 0x10;
         }
         otherCopy->unk8 = 1.0f;
-        func_80006214(other);
+        gobjCollectDobjs(other);
         func_8013A28C((s32) D_8008DA88, *(func_8035E438_Vec *) otherCopy);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         break;
     default:
         sp58 = *(func_8035F544_Copy *) D_80385650;

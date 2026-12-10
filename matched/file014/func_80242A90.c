@@ -3,7 +3,7 @@
 #define ZP(p, l) ZQ(p, l)
 #define ZQ(p, l) p##_##l
 #define ZP(p, l) ZQ(p, l)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80133A24(s32);
 void obj035Main(s32 arg0, s32 arg1);
 struct func_80246478_Child {
@@ -30,7 +30,7 @@ struct func_80246478_Obj {
     s16 unk9E;
     s16 unkA0;
 };
-void func_802433EC(struct func_80246478_Obj *arg0, s32 arg1);
+void obj035WaitFlag47(struct func_80246478_Obj *arg0, s32 arg1);
 struct func_80245048_StructInfo {
     u8 pad[0x10];
     u32 unk10;
@@ -154,10 +154,10 @@ void func_80242A90(struct func_80242A90_Struct *arg0, s32 arg1) {
         switch (arg0->unk38->unk10 >> 24) {
         case 0:
             if (func_80133A24(0x47) != 0) {
-                func_800058DC(arg0, (void *)obj035Main);
+                gobjSetMidProc(arg0, (void *)obj035Main);
                 return;
             }
-            func_8013B570(arg0, 0xF8, 2, 4, (void *)func_802433EC);
+            func_8013B570(arg0, 0xF8, 2, 4, (void *)obj035WaitFlag47);
 
             break;
         case 1:

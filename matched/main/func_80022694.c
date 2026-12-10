@@ -34,6 +34,6 @@ void func_80022694(void) {
             sndStopTrack(i);
         }
         i++;
-        entry = (u32 *)((u8 *)entry + 0xD8);
+        entry = (u32 *)((SndTrack *)entry + 1);
     } while (i != 0x14);
 }

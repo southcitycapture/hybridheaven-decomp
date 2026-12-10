@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 D_80037C5C[];
+extern s32 gFileRamRangeTable[];
 
 /* GGA: fileRamSize */
 s32 fileRamSize(s32 arg0)
@@ -14,6 +14,6 @@ s32 fileRamSize(s32 arg0)
     return 0;
   }
   new_var2 = 2 * arg0;
-  temp_v1 = (s32 *) (((new_var2 * 4) - 8) + ((s32) D_80037C5C));
+  temp_v1 = (s32 *) (((new_var2 * 4) - 8) + ((s32) gFileRamRangeTable));
   return temp_v1[1] - temp_v1[0];
 }

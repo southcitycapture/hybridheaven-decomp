@@ -121,6 +121,6 @@ void func_80253220(func_80253220_StructObject *arg0, func_80252FC0_StructArgs *a
         entity->state = 0;
         func_80126880(0x10);
         arg0->flags &= ~0x800;
-        func_800058DC(arg0, func_80253680);
+        gobjSetMidProc(arg0, func_80253680);
     }
 }

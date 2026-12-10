@@ -36,8 +36,8 @@ extern struct obj088Init_Glob D_801BBBF0;
 struct func_80246B40_StructObj;
 void func_80246B40(struct func_80246B40_StructObj *arg0, s32 arg1);
 extern void func_8012D918(s32, s32, s32, s32, s32);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C();
 extern s32 func_8012C97C(s32, s32);
 extern void *func_80241854(f32, f32, f32, u16, u16, u16, u16);
@@ -51,22 +51,22 @@ void obj088Init(struct obj088Init_StructA *arg0, struct obj088Init_StructN **arg
     u32 sp30;
 
     sp = *(struct obj088Init_Sq *)D_80164F40;
-    func_80005E44(arg0, &sp);
+    dobjCreate(arg0, &sp);
     sp.b = 0x80000900;
-    func_80005E44(arg0, &sp);
+    dobjCreate(arg0, &sp);
     sp.b = 0x80000600;
-    func_80005E44(arg0, &sp);
+    dobjCreate(arg0, &sp);
     sp.b = 0x80000600;
-    func_80005E44(arg0, &sp);
+    dobjCreate(arg0, &sp);
     sp.b = 0x80000C00;
-    func_80005E44(arg0, &sp);
+    dobjCreate(arg0, &sp);
     sp.b = 0x80000C00;
-    func_80005E44(arg0, &sp);
+    dobjCreate(arg0, &sp);
     sp.b = 0x80000600;
-    func_80005E44(arg0, &sp);
+    dobjCreate(arg0, &sp);
     sp.b = 0x80000600;
-    func_80005E44(arg0, &sp);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 1, 0x2FD, 6);
     func_8012D918((s32)arg0, 0x2F8, 0xA, 1, 0);
     arg1[1]->unk30->unk24 |= 0x4000;
@@ -179,8 +179,8 @@ void obj088Init(struct obj088Init_StructA *arg0, struct obj088Init_StructN **arg
     }
     if (func_80133A24(0x128) != 0 || func_80133A24(0x129) != 0) {
         arg1[3 - arg0->unk92]->unk22 = 1;
-        func_800058DC(arg0, func_80246C0C);
+        gobjSetMidProc(arg0, func_80246C0C);
         return;
     }
-    func_800058DC(arg0, (void *)func_80246B40);
+    gobjSetMidProc(arg0, (void *)func_80246B40);
 }

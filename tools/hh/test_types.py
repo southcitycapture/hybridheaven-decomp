@@ -39,6 +39,12 @@ def acc(facts):
     return {(k, o, op) for (k, o, op) in facts.acc}
 
 
+
+# file008 0x80117610 (it sets gw+0x18E/+0x190 when +0x18E is 0) under its current name: symbol_names.tsv renames it,
+# so the tests look it up instead of hardcoding its address name.
+import symnames as _SN
+F8_CLAIM = next((n for n, a in _SN.ADDRESSES.items() if a == 0x80117610 and n in _SN.FUNC_NAMES), "func_%08X" % 0x80117610)
+
 class MinerTests(unittest.TestCase):
     def test_param_global_and_pointer_chain(self):
         f = mine_text(asm("func_80001000", """
@@ -260,14 +266,14 @@ class DatabaseTests(unittest.TestCase):
 
     def test_context_types_compacts_and_respects_existing_declarations(self):
         base = "#include \"common.h\"\nextern s32 D_801BBBF0;\n"
-        text = T.context_types("file008", "func_80117610", base)
+        text = T.context_types("file008", F8_CLAIM, base)
         self.assertIn("typedef struct T_D_801BBBF0 {", text)
         self.assertIn("compacted", text)
         self.assertNotIn("extern T_D_801BBBF0 D_801BBBF0;", text)        # declared above: a note, not a redeclaration
         self.assertIn("D_801BBBF0: recovered as T_D_801BBBF0", text)
         ok, err = self.cc(base + text + "char z[(sizeof(T_D_801BBBF0) >= 0x1154 && (int)&((T_D_801BBBF0 *)0)->unk18E == 0x18E) ? 1 : -1];\n")
         self.assertTrue(ok, err[:500])
-        text2 = T.context_types("file008", "func_80117610", "#include \"common.h\"\n")
+        text2 = T.context_types("file008", F8_CLAIM, "#include \"common.h\"\n")
         self.assertIn("extern T_D_801BBBF0 D_801BBBF0;", text2)
 
     def test_typed_attempt_freezes_its_types(self):
@@ -275,13 +281,13 @@ class DatabaseTests(unittest.TestCase):
         import srcbuild as S
         td = tempfile.mkdtemp()
         try:
-            open(os.path.join(td, "context.h"), "w").write(S.typed_context("file008", "func_80117610"))
+            open(os.path.join(td, "context.h"), "w").write(S.typed_context("file008", F8_CLAIM))
             open(os.path.join(td, "attempt.c"), "w").write(
                 '#include "context.h"\n#define GS ((T_D_801BBBF0 *)&D_801BBBF0)\n'
-                's32 func_80117610(s32 arg0) {\n    if (GS->unk18E == 0) {\n        GS->unk18E = 1;\n'
+                's32 ' + F8_CLAIM + '(s32 arg0) {\n    if (GS->unk18E == 0) {\n        GS->unk18E = 1;\n'
                 '        GS->unk190 = 3;\n        GS->unk1D8 = 1;\n        GS->unk1DC = 0;\n        return 1;\n    }\n'
                 '    return 0;\n}\n')
-            snippet = R.read_attempt("file008", "func_80117610", os.path.join(td, "attempt.c"))
+            snippet = R.read_attempt("file008", F8_CLAIM, os.path.join(td, "attempt.c"))
         finally:
             shutil.rmtree(td)
         self.assertIn("typedef struct T_D_801BBBF0 {", snippet)     # the registry entry carries the type it used
@@ -290,10 +296,10 @@ class DatabaseTests(unittest.TestCase):
     def test_srcbuild_context_types_flag(self):
         py = os.path.join(HH, ".venv/bin/python")
         env = dict(os.environ); env.pop("TYPES", None)
-        plain = subprocess.run([py, "tools/hh/srcbuild.py", "context", "file008", "func_80117610"], cwd=HH, env=env,
+        plain = subprocess.run([py, "tools/hh/srcbuild.py", "context", "file008", F8_CLAIM], cwd=HH, env=env,
                                capture_output=True, text=True).stdout
         env["TYPES"] = "1"
-        typed = subprocess.run([py, "tools/hh/srcbuild.py", "context", "file008", "func_80117610"], cwd=HH, env=env,
+        typed = subprocess.run([py, "tools/hh/srcbuild.py", "context", "file008", F8_CLAIM], cwd=HH, env=env,
                                capture_output=True, text=True).stdout
         self.assertNotIn("TYPES=1", plain)
         self.assertTrue(typed.startswith(plain))

@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_801BBCCC;
-struct func_8021F9C8_Struct {
+struct battleFighterQuickStep_Struct {
     u8 pad0[0x2];
     s16 unk2;
     u8 pad1[0x30 - 0x4];
@@ -11,8 +11,8 @@ struct func_8021F9C8_Struct {
     u8 pad3[0x392 - 0x329];
     u8 unk392;
 };
-extern struct func_8021F9C8_Struct D_801BC03C;
-extern struct func_8021F9C8_Struct D_801BC3D8;
+extern struct battleFighterQuickStep_Struct D_801BC03C;
+extern struct battleFighterQuickStep_Struct D_801BC3D8;
 
 
 struct func_80221CA0_Struct {

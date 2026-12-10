@@ -1,55 +1,55 @@
 #include "common.h"
 
 
-extern u8 D_801819E8[];
+extern u8 gColorPalette[];
 
-typedef struct func_801451C0_StructA {
+typedef struct dobjSetPaletteColor_StructA {
     u8 pad0[0x2A];
     u16 unk2A;
     u8 pad1[4];
     void *unk30;
-} func_801451C0_StructA;
+} dobjSetPaletteColor_StructA;
 
-typedef struct func_801451C0_StructB {
+typedef struct dobjSetPaletteColor_StructB {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_801451C0_StructB;
+} dobjSetPaletteColor_StructB;
 
-typedef struct func_801451C0_StructC {
+typedef struct dobjSetPaletteColor_StructC {
     u8 pad0[8];
     u8 unk8;
     u8 unk9;
     u8 unkA;
     u8 unkB;
-} func_801451C0_StructC;
+} dobjSetPaletteColor_StructC;
 
-void func_801451C0(func_801451C0_StructA *arg0, u8 arg1) {
+void dobjSetPaletteColor(dobjSetPaletteColor_StructA *arg0, u8 arg1) {
     s32 idx;
     u8 *entry;
 
     idx = arg1;
     if (arg0->unk2A == 0xC) {
-        entry = &D_801819E8[idx * 4];
-        ((func_801451C0_StructB *) arg0->unk30)->unk48 = entry[0];
-        ((func_801451C0_StructB *) arg0->unk30)->unk49 = entry[1];
-        ((func_801451C0_StructB *) arg0->unk30)->unk4A = entry[2];
-        ((func_801451C0_StructB *) arg0->unk30)->unk4B = entry[3];
+        entry = &gColorPalette[idx * 4];
+        ((dobjSetPaletteColor_StructB *) arg0->unk30)->unk48 = entry[0];
+        ((dobjSetPaletteColor_StructB *) arg0->unk30)->unk49 = entry[1];
+        ((dobjSetPaletteColor_StructB *) arg0->unk30)->unk4A = entry[2];
+        ((dobjSetPaletteColor_StructB *) arg0->unk30)->unk4B = entry[3];
         return;
     }
     if (arg0->unk2A == 0xD) {
-        entry = &D_801819E8[idx * 4];
-        ((func_801451C0_StructC *) arg0->unk30)->unk8 = entry[0];
-        ((func_801451C0_StructC *) arg0->unk30)->unk9 = entry[1];
-        ((func_801451C0_StructC *) arg0->unk30)->unkA = entry[2];
-        ((func_801451C0_StructC *) arg0->unk30)->unkB = entry[3];
+        entry = &gColorPalette[idx * 4];
+        ((dobjSetPaletteColor_StructC *) arg0->unk30)->unk8 = entry[0];
+        ((dobjSetPaletteColor_StructC *) arg0->unk30)->unk9 = entry[1];
+        ((dobjSetPaletteColor_StructC *) arg0->unk30)->unkA = entry[2];
+        ((dobjSetPaletteColor_StructC *) arg0->unk30)->unkB = entry[3];
     }
 }
 
 
-typedef struct func_80145268_Obj {
+typedef struct dobjSetPaletteColor2_Obj {
     u8 pad0[0xC];
     u8 unkC;
     u8 unkD;
@@ -60,22 +60,22 @@ typedef struct func_80145268_Obj {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80145268_Obj;
+} dobjSetPaletteColor2_Obj;
 
-typedef struct func_80145268_Struct {
+typedef struct dobjSetPaletteColor2_Struct {
     u8 pad0[0x2A];
     u16 unk2A;
     u8 pad1[4];
-    func_80145268_Obj *unk30;
-} func_80145268_Struct;
+    dobjSetPaletteColor2_Obj *unk30;
+} dobjSetPaletteColor2_Struct;
 
-void func_80145268(s32 arg0, u8 arg1) {
-    func_80145268_Struct *a0 = (func_80145268_Struct *) arg0;
+void dobjSetPaletteColor2(s32 arg0, u8 arg1) {
+    dobjSetPaletteColor2_Struct *a0 = (dobjSetPaletteColor2_Struct *) arg0;
     u8 *temp_v0;
 
     arg1 = arg1 & 0xFF;
     if (a0->unk2A == 0xC) {
-        temp_v0 = (arg1 * 4) + D_801819E8;
+        temp_v0 = (arg1 * 4) + gColorPalette;
         a0->unk30->unk4C = temp_v0[0];
         a0->unk30->unk4D = temp_v0[1];
         a0->unk30->unk4E = temp_v0[2];
@@ -83,7 +83,7 @@ void func_80145268(s32 arg0, u8 arg1) {
         return;
     }
     if (a0->unk2A == 0xD) {
-        temp_v0 = (arg1 * 4) + D_801819E8;
+        temp_v0 = (arg1 * 4) + gColorPalette;
         a0->unk30->unkC = temp_v0[0];
         a0->unk30->unkD = temp_v0[1];
         a0->unk30->unkE = temp_v0[2];
@@ -93,78 +93,78 @@ void func_80145268(s32 arg0, u8 arg1) {
 
 
 
-void func_80145310(func_801451C0_StructA *arg0, u8 arg1, u8 arg2) {
-    func_801451C0(arg0, arg1);
-    func_80145268((s32)arg0, arg2);
+void dobjSetPaletteColors(dobjSetPaletteColor_StructA *arg0, u8 arg1, u8 arg2) {
+    dobjSetPaletteColor(arg0, arg1);
+    dobjSetPaletteColor2((s32)arg0, arg2);
 }
 
 
-extern func_801451C0_StructA *D_8008DA88[];
+extern dobjSetPaletteColor_StructA *D_8008DA88[];
 extern s32 D_80006214(void *);
 
-void func_80145348(void *arg0, u8 arg1, u8 arg2) {
-    func_80145310(D_8008DA88[(u8)(D_80006214(arg0) - 1)], arg1, arg2);
+void gobjSetLastDobjColors(void *arg0, u8 arg1, u8 arg2) {
+    dobjSetPaletteColors(D_8008DA88[(u8)(D_80006214(arg0) - 1)], arg1, arg2);
 }
 
 
-extern s16 D_801BEC88[];
+extern s16 gDobjPulsePhase[];
 
 
 
-void func_80145390(s16 arg0) {
+void dobjResetPulsePhases(s16 arg0) {
     s32 i;
 
     for (i = 0; i < 5; i = (i + 1) & 0xFF) {
-        D_801BEC88[i] = arg0;
+        gDobjPulsePhase[i] = arg0;
     }
 }
 
-#define D_8001EAD0 D_8001EAD0__func_801453CC
+#define D_8001EAD0 D_8001EAD0__dobjPulseColors
 extern f32 D_8001EAD0(s16);
 
 
-typedef struct func_801453CC_StructColor {
+typedef struct dobjPulseColors_StructColor {
     u8 r, g, b, a;
-} func_801453CC_StructColor;
+} dobjPulseColors_StructColor;
 
-typedef struct func_801453CC_StructObj {
+typedef struct dobjPulseColors_StructObj {
     u8 pad0[8];
     u8 r0, g0, b0, a0;
     u8 r1, g1, b1, a1;
     u8 pad1[0x38];
     u8 r2, g2, b2, a2;
     u8 r3, g3, b3, a3;
-} func_801453CC_StructObj;
+} dobjPulseColors_StructObj;
 
-typedef struct func_801453CC_StructArg {
+typedef struct dobjPulseColors_StructArg {
     u8 pad0[0x2A];
     u16 type;
     u8 pad1[4];
-    func_801453CC_StructObj *obj;
-} func_801453CC_StructArg;
+    dobjPulseColors_StructObj *obj;
+} dobjPulseColors_StructArg;
 
-s16 func_801453CC(func_801453CC_StructArg *arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+s16 dobjPulseColors(dobjPulseColors_StructArg *arg0, s16 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
     u8 r0, g0, b0;
     u8 r1, g1, b1;
     u8 r2, g2, b2;
     u8 r3, g3, b3;
     f32 factor;
 
-    r0 = ((func_801453CC_StructColor *)D_801819E8)[arg3].r;
-    g0 = ((func_801453CC_StructColor *)D_801819E8)[arg3].g;
-    b0 = ((func_801453CC_StructColor *)D_801819E8)[arg3].b;
-    r1 = ((func_801453CC_StructColor *)D_801819E8)[arg4].r;
-    g1 = ((func_801453CC_StructColor *)D_801819E8)[arg4].g;
-    b1 = ((func_801453CC_StructColor *)D_801819E8)[arg4].b;
-    r2 = ((func_801453CC_StructColor *)D_801819E8)[arg5].r;
-    g2 = ((func_801453CC_StructColor *)D_801819E8)[arg5].g;
-    b2 = ((func_801453CC_StructColor *)D_801819E8)[arg5].b;
-    r3 = ((func_801453CC_StructColor *)D_801819E8)[arg6].r;
-    g3 = ((func_801453CC_StructColor *)D_801819E8)[arg6].g;
-    b3 = ((func_801453CC_StructColor *)D_801819E8)[arg6].b;
-    D_801BEC88[arg2] += arg1;
-    D_801BEC88[arg2] &= 0x1FFF;
-    factor = (D_8001EAD0(D_801BEC88[arg2]) + 1.0) * 0.5;
+    r0 = ((dobjPulseColors_StructColor *)gColorPalette)[arg3].r;
+    g0 = ((dobjPulseColors_StructColor *)gColorPalette)[arg3].g;
+    b0 = ((dobjPulseColors_StructColor *)gColorPalette)[arg3].b;
+    r1 = ((dobjPulseColors_StructColor *)gColorPalette)[arg4].r;
+    g1 = ((dobjPulseColors_StructColor *)gColorPalette)[arg4].g;
+    b1 = ((dobjPulseColors_StructColor *)gColorPalette)[arg4].b;
+    r2 = ((dobjPulseColors_StructColor *)gColorPalette)[arg5].r;
+    g2 = ((dobjPulseColors_StructColor *)gColorPalette)[arg5].g;
+    b2 = ((dobjPulseColors_StructColor *)gColorPalette)[arg5].b;
+    r3 = ((dobjPulseColors_StructColor *)gColorPalette)[arg6].r;
+    g3 = ((dobjPulseColors_StructColor *)gColorPalette)[arg6].g;
+    b3 = ((dobjPulseColors_StructColor *)gColorPalette)[arg6].b;
+    gDobjPulsePhase[arg2] += arg1;
+    gDobjPulsePhase[arg2] &= 0x1FFF;
+    factor = (D_8001EAD0(gDobjPulsePhase[arg2]) + 1.0) * 0.5;
     if (arg0->type == 0xC) {
         if (arg3 != 0x22) {
             arg0->obj->r2 = (u32)((f32)(r1 - r0) * factor + (f32)(u32)r0);
@@ -188,33 +188,33 @@ s16 func_801453CC(func_801453CC_StructArg *arg0, s16 arg1, u8 arg2, u8 arg3, u8 
             arg0->obj->b1 = (u32)((f32)(b3 - b2) * factor + (f32)(u32)b2);
         }
     }
-    return D_801BEC88[arg2];
+    return gDobjPulsePhase[arg2];
 }
 #undef D_8001EAD0
 
-#define func_8001EAD0 func_8001EAD0__func_80145E78
+#define func_8001EAD0 func_8001EAD0__dobjPulseAlpha
 
 
-typedef struct func_80145E78_StructObj {
+typedef struct dobjPulseAlpha_StructObj {
     u8 pad0[0xB];
     u8 unkB;
     u8 pad1[0x3F];
     u8 unk4B;
-} func_80145E78_StructObj;
-typedef struct func_80145E78_Struct {
+} dobjPulseAlpha_StructObj;
+typedef struct dobjPulseAlpha_Struct {
     u8 pad0[0x2A];
     u16 unk2A;
     u8 pad1[4];
-    func_80145E78_StructObj *unk30;
-} func_80145E78_Struct;
+    dobjPulseAlpha_StructObj *unk30;
+} dobjPulseAlpha_Struct;
 extern f32 func_8001EAD0();
 
-s16 func_80145E78(func_80145E78_Struct *arg0, s16 arg1, s32 arg2)
+s16 dobjPulseAlpha(dobjPulseAlpha_Struct *arg0, s16 arg1, s32 arg2)
 {
   f32 new_var;
-  D_801BEC88[arg2 & 0xFF] += arg1;
-  D_801BEC88[arg2 & 0xFF] &= 0x1FFF;
-  new_var = (f32) ((((f64) func_8001EAD0(D_801BEC88[arg2 & 0xFF], arg1, arg2 & 0xFF, arg0)) + 1.0) * 0.5);
+  gDobjPulsePhase[arg2 & 0xFF] += arg1;
+  gDobjPulsePhase[arg2 & 0xFF] &= 0x1FFF;
+  new_var = (f32) ((((f64) func_8001EAD0(gDobjPulsePhase[arg2 & 0xFF], arg1, arg2 & 0xFF, arg0)) + 1.0) * 0.5);
   if (arg0->unk2A == 0xC)
   {
     arg0->unk30->unk4B = (u32) (255.0f * new_var);
@@ -224,7 +224,7 @@ s16 func_80145E78(func_80145E78_Struct *arg0, s16 arg1, s32 arg2)
   {
     arg0->unk30->unkB = (u32) (255.0f * new_var);
   }
-  return D_801BEC88[arg2 & 0xFF];
+  return gDobjPulsePhase[arg2 & 0xFF];
 }
 #undef func_8001EAD0
 
@@ -244,7 +244,7 @@ s32 func_80146088(arg0, arg1, arg2)
 }
 
 
-typedef struct func_801460C8_Struct {
+typedef struct dobjCreateFillRect2_Struct {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -261,21 +261,21 @@ typedef struct func_801460C8_Struct {
     u8 unk12;
     u8 unk13;
     u8 pad14[0x24];
-} func_801460C8_Struct;
+} dobjCreateFillRect2_Struct;
 
-typedef struct func_801460C8_Global {
+typedef struct dobjCreateFillRect2_Global {
     u8 pad0[0xC];
     void *unkC;
-} func_801460C8_Global;
+} dobjCreateFillRect2_Global;
 
-struct func_80146178_Global;
-extern struct func_80146178_Global D_80181A84;
+struct dobjCreateFillRect_Global;
+extern struct dobjCreateFillRect_Global gSpriteDobjDesc;
 extern s32 D_80146088(s32, void *, s32);
 
-#define D_80181A84 D_80181A84__func_801460C8
-#define func_80146178_Global func_80146178_Global__func_801460C8
-#define func_80146178_Struct func_80146178_Struct__func_801460C8
-typedef struct func_80146178_Struct {
+#define gSpriteDobjDesc gSpriteDobjDesc__dobjCreateFillRect2
+#define dobjCreateFillRect_Global dobjCreateFillRect_Global__dobjCreateFillRect2
+#define dobjCreateFillRect_Struct dobjCreateFillRect_Struct__dobjCreateFillRect2
+typedef struct dobjCreateFillRect_Struct {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -292,17 +292,17 @@ typedef struct func_80146178_Struct {
     u8 unk12;
     u8 unk13;
     u8 pad14[0x24];
-} func_80146178_Struct;
-typedef struct func_80146178_Global {
+} dobjCreateFillRect_Struct;
+typedef struct dobjCreateFillRect_Global {
     u8 pad0[0xC];
-    func_80146178_Struct *unkC;
-} func_80146178_Global;
+    dobjCreateFillRect_Struct *unkC;
+} dobjCreateFillRect_Global;
 
 
-extern func_80146178_Global D_80181A84;
+extern dobjCreateFillRect_Global gSpriteDobjDesc;
 
-void func_801460C8(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u16 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u16 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15) {
-    func_80146178_Struct s;
+void dobjCreateFillRect2(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u16 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10, u16 arg11, u8 arg12, u8 arg13, u8 arg14, u8 arg15) {
+    dobjCreateFillRect_Struct s;
     s32 alpha;
 
     s.unk0 = arg2;
@@ -318,15 +318,15 @@ void func_801460C8(s32 arg0, s32 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, u
     alpha = arg15; s.unk12 = arg14; s.unk13 = alpha;
     s.unkC = arg6;
     s.unkE = arg11;
-    D_80181A84.unkC = &s;
-    D_80146088(arg0, &D_80181A84, arg1);
+    gSpriteDobjDesc.unkC = &s;
+    D_80146088(arg0, &gSpriteDobjDesc, arg1);
 }
-#undef D_80181A84
-#undef func_80146178_Global
-#undef func_80146178_Struct
+#undef gSpriteDobjDesc
+#undef dobjCreateFillRect_Global
+#undef dobjCreateFillRect_Struct
 
 
-typedef struct func_80146178_Struct {
+typedef struct dobjCreateFillRect_Struct {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -338,21 +338,21 @@ typedef struct func_80146178_Struct {
     u8 pad0[4];
     s16 unkC;
     s16 unkE;
-} func_80146178_Struct;
+} dobjCreateFillRect_Struct;
 
-typedef struct func_80146178_Global {
+typedef struct dobjCreateFillRect_Global {
     u8 pad0[0xC];
-    func_80146178_Struct *unkC;
-} func_80146178_Global;
+    dobjCreateFillRect_Struct *unkC;
+} dobjCreateFillRect_Global;
 
 
-#define D_80181A84 D_80181A84__func_80146178
-#define func_80146088 func_80146088__func_80146178
-#define func_80146178_Global func_80146178_Global__func_80146178
-#define func_80146178_Struct func_80146178_Struct__func_80146178
+#define gSpriteDobjDesc gSpriteDobjDesc__dobjCreateFillRect
+#define func_80146088 func_80146088__dobjCreateFillRect
+#define dobjCreateFillRect_Global dobjCreateFillRect_Global__dobjCreateFillRect
+#define dobjCreateFillRect_Struct dobjCreateFillRect_Struct__dobjCreateFillRect
 
 
-typedef struct func_80146178_Struct {
+typedef struct dobjCreateFillRect_Struct {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -369,18 +369,18 @@ typedef struct func_80146178_Struct {
     u8 unk12;
     u8 unk13;
     u8 pad14[0x24];
-} func_80146178_Struct;
+} dobjCreateFillRect_Struct;
 
-typedef struct func_80146178_Global {
+typedef struct dobjCreateFillRect_Global {
     u8 pad0[0xC];
-    func_80146178_Struct *unkC;
-} func_80146178_Global;
+    dobjCreateFillRect_Struct *unkC;
+} dobjCreateFillRect_Global;
 
-extern func_80146178_Global D_80181A84;
+extern dobjCreateFillRect_Global gSpriteDobjDesc;
 extern s32 func_80146088();
 
-s32 func_80146178(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11) {
-    func_80146178_Struct sp1C;
+s32 dobjCreateFillRect(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u8 arg8, u8 arg9, u8 arg10, u8 arg11) {
+    dobjCreateFillRect_Struct sp1C;
 
     sp1C.unk0 = arg3;
     sp1C.unk2 = arg4;
@@ -392,20 +392,20 @@ s32 func_80146178(s32 arg1, s32 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u1
     sp1C.unkB = arg11;
     sp1C.unkC = arg7 & 2;
     sp1C.unkE = 0;
-    D_80181A84.unkC = &sp1C;
-    return func_80146088(arg1, &D_80181A84, arg2, arg4);
+    gSpriteDobjDesc.unkC = &sp1C;
+    return func_80146088(arg1, &gSpriteDobjDesc, arg2, arg4);
 }
-#undef D_80181A84
+#undef gSpriteDobjDesc
 #undef func_80146088
-#undef func_80146178_Global
-#undef func_80146178_Struct
+#undef dobjCreateFillRect_Global
+#undef dobjCreateFillRect_Struct
 
-#define D_80171CEC D_80171CEC__func_80146208
-#define func_80006214 func_80006214__func_80146208
-#define func_80146178_Struct func_80146178_Struct__func_80146208
-#define func_80146208 func_80146208_decl
-extern s32 func_80006214(void *);
-typedef struct func_80146178_Struct {
+#define gKindTable gKindTable__dobjCreateSprite
+#define gobjCollectDobjs gobjCollectDobjs__dobjCreateSprite
+#define dobjCreateFillRect_Struct dobjCreateFillRect_Struct__dobjCreateSprite
+#define dobjCreateSprite dobjCreateSprite_decl
+extern s32 gobjCollectDobjs(void *);
+typedef struct dobjCreateFillRect_Struct {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -417,10 +417,10 @@ typedef struct func_80146178_Struct {
     u8 pad0[4];
     s16 unkC;
     s16 unkE;
-} func_80146178_Struct;
-#undef func_80146208
+} dobjCreateFillRect_Struct;
+#undef dobjCreateSprite
 
-typedef struct func_80146208_StructData {
+typedef struct dobjCreateSprite_StructData {
     s16 x, y, w, h;
     u8 r, g, b, a;
     u8 pad0[4];
@@ -433,24 +433,24 @@ typedef struct func_80146208_StructData {
     s16 width, height;
     u16 v, u;
     s16 w2, h2;
-} func_80146208_StructData;
-typedef struct func_80146208_StructEntry {
+} dobjCreateSprite_StructData;
+typedef struct dobjCreateSprite_StructEntry {
     u16 *format;
     void **images;
-} func_80146208_StructEntry;
-extern func_80146208_StructEntry *D_80171CEC[];
+} dobjCreateSprite_StructEntry;
+extern dobjCreateSprite_StructEntry *gKindTable[];
 
-#undef D_80171CEC
-#undef func_80006214
-#undef func_80146178_Struct
-#define D_80171CEC D_80171CEC__func_80146208_bdd722bd
-#define D_80181A84 D_80181A84__func_80146208_bdd722bd
-#define func_80006214 func_80006214__func_80146208_bdd722bd
-#define func_80146178_Global func_80146178_Global__func_80146208_bdd722bd
-#define func_80146178_Struct func_80146178_Struct__func_80146208_bdd722bd
-#define func_80146208_StructData func_80146208_StructData__func_80146208_bdd722bd
-#define func_80146208_StructEntry func_80146208_StructEntry__func_80146208_bdd722bd
-typedef struct func_80146178_Struct {
+#undef gKindTable
+#undef gobjCollectDobjs
+#undef dobjCreateFillRect_Struct
+#define gKindTable gKindTable__dobjCreateSprite_bdd722bd
+#define gSpriteDobjDesc gSpriteDobjDesc__dobjCreateSprite_bdd722bd
+#define gobjCollectDobjs gobjCollectDobjs__dobjCreateSprite_bdd722bd
+#define dobjCreateFillRect_Global dobjCreateFillRect_Global__dobjCreateSprite_bdd722bd
+#define dobjCreateFillRect_Struct dobjCreateFillRect_Struct__dobjCreateSprite_bdd722bd
+#define dobjCreateSprite_StructData dobjCreateSprite_StructData__dobjCreateSprite_bdd722bd
+#define dobjCreateSprite_StructEntry dobjCreateSprite_StructEntry__dobjCreateSprite_bdd722bd
+typedef struct dobjCreateFillRect_Struct {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -462,16 +462,16 @@ typedef struct func_80146178_Struct {
     u8 pad0[4];
     s16 unkC;
     s16 unkE;
-} func_80146178_Struct;
-typedef struct func_80146178_Global {
+} dobjCreateFillRect_Struct;
+typedef struct dobjCreateFillRect_Global {
     u8 pad0[0xC];
-    func_80146178_Struct *unkC;
-} func_80146178_Global;
-extern struct func_80146178_Global D_80181A84;
-extern s32 func_80006214(void *);
+    dobjCreateFillRect_Struct *unkC;
+} dobjCreateFillRect_Global;
+extern struct dobjCreateFillRect_Global gSpriteDobjDesc;
+extern s32 gobjCollectDobjs(void *);
 
 
-typedef struct func_80146208_StructData {
+typedef struct dobjCreateSprite_StructData {
     s16 x, y, w, h;
     u8 r, g, b, a;
     u8 pad0[4];
@@ -485,17 +485,17 @@ typedef struct func_80146208_StructData {
     u16 v, u;
     s16 w2, h2;
     u8 pad4[8];
-} func_80146208_StructData;
-typedef struct func_80146208_StructEntry {
+} dobjCreateSprite_StructData;
+typedef struct dobjCreateSprite_StructEntry {
     u16 *format;
     void **images;
-} func_80146208_StructEntry;
-extern func_80146208_StructEntry *D_80171CEC[];
+} dobjCreateSprite_StructEntry;
+extern dobjCreateSprite_StructEntry *gKindTable[];
 
-u8 func_80146208(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, u16 arg11) {
-    func_80146208_StructData data;
+u8 dobjCreateSprite(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, u16 arg11) {
+    dobjCreateSprite_StructData data;
     u8 result;
-    func_80146208_StructEntry *entry;
+    dobjCreateSprite_StructEntry *entry;
     s32 v;
     s32 w;
 
@@ -510,7 +510,7 @@ u8 func_80146208(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16
     data.zero = 0;
     data.w2 = arg5;
     data.h2 = arg6;
-    entry = D_80171CEC[w];
+    entry = gKindTable[w];
     data.format = *entry->format;
     data.image = entry->images[arg11];
     data.width = arg5;
@@ -571,29 +571,29 @@ u8 func_80146208(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16
 end:
     data.u = arg7;
     data.v = arg8;
-    D_80181A84.unkC = (func_80146178_Struct *)&data;
-    result = D_80146088(arg0, &D_80181A84, (s32)arg1);
-    func_80006214((void *)arg0);
+    gSpriteDobjDesc.unkC = (dobjCreateFillRect_Struct *)&data;
+    result = D_80146088(arg0, &gSpriteDobjDesc, (s32)arg1);
+    gobjCollectDobjs((void *)arg0);
     return result;
 }
-#undef D_80171CEC
-#undef D_80181A84
-#undef func_80006214
-#undef func_80146178_Global
-#undef func_80146178_Struct
-#undef func_80146208_StructData
-#undef func_80146208_StructEntry
-#define D_80171CEC D_80171CEC__func_80146208
-#define func_80006214 func_80006214__func_80146208
-#define func_80146178_Struct func_80146178_Struct__func_80146208
-#undef D_80171CEC
-#undef func_80006214
-#undef func_80146178_Struct
+#undef gKindTable
+#undef gSpriteDobjDesc
+#undef gobjCollectDobjs
+#undef dobjCreateFillRect_Global
+#undef dobjCreateFillRect_Struct
+#undef dobjCreateSprite_StructData
+#undef dobjCreateSprite_StructEntry
+#define gKindTable gKindTable__dobjCreateSprite
+#define gobjCollectDobjs gobjCollectDobjs__dobjCreateSprite
+#define dobjCreateFillRect_Struct dobjCreateFillRect_Struct__dobjCreateSprite
+#undef gKindTable
+#undef gobjCollectDobjs
+#undef dobjCreateFillRect_Struct
 
 
 extern u8 D_80171CF0[];
 
-typedef struct func_8014646C_Struct {
+typedef struct dobjCreateSprite2Tex_Struct {
     s16 unk0, unk2, unk4, unk6;
     u8 unk8, unk9, unkA, unkB;
     u8 pad0[4];
@@ -609,24 +609,24 @@ typedef struct func_8014646C_Struct {
     s16 unk28, unk2A;
     u16 unk2C, unk2E;
     s16 unk30, unk32;
-} func_8014646C_Struct;
+} dobjCreateSprite2Tex_Struct;
 
 #define TAB(i) (*(s32 ***)(D_80171CF0 + (i) * 4 - 4))
 
-typedef struct func_8014646C_Arg {
+typedef struct dobjCreateSprite2Tex_Arg {
     u16 unk0;
     u16 unk2;
-} func_8014646C_Arg;
+} dobjCreateSprite2Tex_Arg;
 
 #undef TAB
-#define D_80181A84 D_80181A84__func_8014646C
-#define func_80005E44 func_80005E44__func_8014646C
-#define func_80006214 func_80006214__func_8014646C
-#define func_80146178_Global func_80146178_Global__func_8014646C
-#define func_80146178_Struct func_80146178_Struct__func_8014646C
-#define func_8014646C_Arg func_8014646C_Arg__func_8014646C
-#define func_8014646C_Struct func_8014646C_Struct__func_8014646C
-typedef struct func_80146178_Struct {
+#define gSpriteDobjDesc gSpriteDobjDesc__dobjCreateSprite2Tex
+#define dobjCreate dobjCreate__dobjCreateSprite2Tex
+#define gobjCollectDobjs gobjCollectDobjs__dobjCreateSprite2Tex
+#define dobjCreateFillRect_Global dobjCreateFillRect_Global__dobjCreateSprite2Tex
+#define dobjCreateFillRect_Struct dobjCreateFillRect_Struct__dobjCreateSprite2Tex
+#define dobjCreateSprite2Tex_Arg dobjCreateSprite2Tex_Arg__dobjCreateSprite2Tex
+#define dobjCreateSprite2Tex_Struct dobjCreateSprite2Tex_Struct__dobjCreateSprite2Tex
+typedef struct dobjCreateFillRect_Struct {
     s16 unk0;
     s16 unk2;
     s16 unk4;
@@ -638,18 +638,18 @@ typedef struct func_80146178_Struct {
     u8 pad0[4];
     s16 unkC;
     s16 unkE;
-} func_80146178_Struct;
-typedef struct func_80146178_Global {
+} dobjCreateFillRect_Struct;
+typedef struct dobjCreateFillRect_Global {
     u8 pad0[0xC];
-    func_80146178_Struct *unkC;
-} func_80146178_Global;
-extern struct func_80146178_Global D_80181A84;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+    dobjCreateFillRect_Struct *unkC;
+} dobjCreateFillRect_Global;
+extern struct dobjCreateFillRect_Global gSpriteDobjDesc;
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 
 
 
-typedef struct func_8014646C_Struct {
+typedef struct dobjCreateSprite2Tex_Struct {
     s16 unk0, unk2, unk4, unk6;
     u8 unk8, unk9, unkA, unkB;
     u8 pad0[4];
@@ -666,17 +666,17 @@ typedef struct func_8014646C_Struct {
     u16 unk2C, unk2E;
     s16 unk30, unk32;
     s32 unk34, unk38;
-} func_8014646C_Struct;
+} dobjCreateSprite2Tex_Struct;
 
 #define TAB(i) (*(s32 ***)(D_80171CF0 + (i) * 4 - 4))
 
-typedef struct func_8014646C_Arg {
+typedef struct dobjCreateSprite2Tex_Arg {
     u16 unk0;
     u16 unk2;
-} func_8014646C_Arg;
+} dobjCreateSprite2Tex_Arg;
 
-void func_8014646C(s32 arg0, func_8014646C_Arg arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, u16 arg8, u16 arg9, u8 arg10, u16 arg11, u16 arg12, u16 arg13, u16 arg14) {
-    func_8014646C_Struct sp;
+void dobjCreateSprite2Tex(s32 arg0, dobjCreateSprite2Tex_Arg arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, s16 arg7, u16 arg8, u16 arg9, u8 arg10, u16 arg11, u16 arg12, u16 arg13, u16 arg14) {
+    dobjCreateSprite2Tex_Struct sp;
 
     sp.unk4 = arg4;
     sp.unk30 = arg4;
@@ -695,34 +695,34 @@ void func_8014646C(s32 arg0, func_8014646C_Arg arg1, s16 arg2, s16 arg3, s16 arg
     sp.unk2A = (sp.unk28 = arg6, arg7);
     sp.unk2E = arg8;
     sp.unk2C = arg9;
-    D_80181A84.unkC = (func_80146178_Struct *)&sp;
-    func_80005E44(arg0, &D_80181A84);
-    func_80006214(arg0);
+    gSpriteDobjDesc.unkC = (dobjCreateFillRect_Struct *)&sp;
+    dobjCreate(arg0, &gSpriteDobjDesc);
+    gobjCollectDobjs(arg0);
 }
 #undef TAB
-#undef D_80181A84
-#undef func_80005E44
-#undef func_80006214
-#undef func_80146178_Global
-#undef func_80146178_Struct
-#undef func_8014646C_Arg
-#undef func_8014646C_Struct
+#undef gSpriteDobjDesc
+#undef dobjCreate
+#undef gobjCollectDobjs
+#undef dobjCreateFillRect_Global
+#undef dobjCreateFillRect_Struct
+#undef dobjCreateSprite2Tex_Arg
+#undef dobjCreateSprite2Tex_Struct
 #define TAB(i) (*(s32 ***)(D_80171CF0 + (i) * 4 - 4))
 #undef TAB
 
-#define func_80146208 func_80146208__decl287
-extern u8 func_80146208(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
-typedef struct func_801465A0_StructO { u8 pad[0x22]; u8 unk22; } func_801465A0_StructO;
-typedef struct func_801465A0_StructA { u8 pad[0xC]; func_801465A0_StructO *unkC[1]; } func_801465A0_StructA;
-#undef func_80146208
-#define func_80146208 func_80146208__func_801465A0
-#define func_801465A0_StructA func_801465A0_StructA__func_801465A0
-#define func_801465A0_StructO func_801465A0_StructO__func_801465A0
-u8 func_80146208(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, volatile u16 arg11);
+#define dobjCreateSprite dobjCreateSprite__decl287
+extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
+typedef struct hudCreateNumber_StructO { u8 pad[0x22]; u8 unk22; } hudCreateNumber_StructO;
+typedef struct hudCreateNumber_StructA { u8 pad[0xC]; hudCreateNumber_StructO *unkC[1]; } hudCreateNumber_StructA;
+#undef dobjCreateSprite
+#define dobjCreateSprite dobjCreateSprite__hudCreateNumber
+#define hudCreateNumber_StructA hudCreateNumber_StructA__hudCreateNumber
+#define hudCreateNumber_StructO hudCreateNumber_StructO__hudCreateNumber
+u8 dobjCreateSprite(s32 arg0, s8 *arg1, u16 arg2, s16 arg3, s16 arg4, s16 arg5, s16 arg6, u16 arg7, u16 arg8, u8 arg9, u16 arg10, volatile u16 arg11);
 
-typedef struct func_801465A0_StructO { u8 pad[0x22]; u8 unk22; } func_801465A0_StructO;
-typedef struct func_801465A0_StructA { u8 pad[0xC]; func_801465A0_StructO *unkC[1]; } func_801465A0_StructA;
-void func_801465A0(s32 arg0, s32 arg1, u16 arg2, s16 arg3, s16 arg4) {
+typedef struct hudCreateNumber_StructO { u8 pad[0x22]; u8 unk22; } hudCreateNumber_StructO;
+typedef struct hudCreateNumber_StructA { u8 pad[0xC]; hudCreateNumber_StructO *unkC[1]; } hudCreateNumber_StructA;
+void hudCreateNumber(s32 arg0, s32 arg1, u16 arg2, s16 arg3, s16 arg4) {
     u8 i;
     s8 sp76;
     u8 v1;
@@ -734,51 +734,51 @@ void func_801465A0(s32 arg0, s32 arg1, u16 arg2, s16 arg3, s16 arg4) {
     v1 = D_80006214((void *)arg0);
     for (i = 0; i < 4; i++) {
         digits[i] = arg2 % 10;
-        func_80146208(arg0, &sp76, 0x26, arg3 - i * 7, arg4, 8, 8, digits[i] * 8, 0, 0xFF, 0x209, 3);
+        dobjCreateSprite(arg0, &sp76, 0x26, arg3 - i * 7, arg4, 8, 8, digits[i] * 8, 0, 0xFF, 0x209, 3);
         arg2 /= 10;
     }
     for (i = 0; i < 3; i++) {
         if (digits[3 - i] == 0 && flag == 0) {
-            ((func_801465A0_StructA *)arg1)->unkC[v1 - i]->unk22 = 0;
+            ((hudCreateNumber_StructA *)arg1)->unkC[v1 - i]->unk22 = 0;
         } else {
             flag = 1;
         }
     }
 }
-#undef func_80146208
-#undef func_801465A0_StructA
-#undef func_801465A0_StructO
-#define func_80146208 func_80146208__decl287
-#undef func_80146208
+#undef dobjCreateSprite
+#undef hudCreateNumber_StructA
+#undef hudCreateNumber_StructO
+#define dobjCreateSprite dobjCreateSprite__decl287
+#undef dobjCreateSprite
 
 
-typedef struct func_8014677C_StructB {
+typedef struct hudSetNumber_StructB {
     u8 pad0[0x2E];
     s16 unk2E;
-} func_8014677C_StructB;
-typedef struct func_8014677C_StructA {
+} hudSetNumber_StructB;
+typedef struct hudSetNumber_StructA {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_8014677C_StructB *unk30;
-} func_8014677C_StructA;
+    hudSetNumber_StructB *unk30;
+} hudSetNumber_StructA;
 
-#define func_8014677C_StructA func_8014677C_StructA__func_8014677C
-#define func_8014677C_StructB func_8014677C_StructB__func_8014677C
+#define hudSetNumber_StructA hudSetNumber_StructA__hudSetNumber
+#define hudSetNumber_StructB hudSetNumber_StructB__hudSetNumber
 
 
-typedef struct func_8014677C_StructB {
+typedef struct hudSetNumber_StructB {
     u8 pad0[0x2E];
     s16 unk2E;
-} func_8014677C_StructB;
-typedef struct func_8014677C_StructA {
+} hudSetNumber_StructB;
+typedef struct hudSetNumber_StructA {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_8014677C_StructB *unk30;
-} func_8014677C_StructA;
+    hudSetNumber_StructB *unk30;
+} hudSetNumber_StructA;
 
-void func_8014677C(func_8014677C_StructA **arg0, u16 arg1, u16 arg2) {
+void hudSetNumber(hudSetNumber_StructA **arg0, u16 arg1, u16 arg2) {
     u8 i;
     u8 d[10];
     u8 seen;
@@ -798,33 +798,33 @@ void func_8014677C(func_8014677C_StructA **arg0, u16 arg1, u16 arg2) {
         }
     }
 }
-#undef func_8014677C_StructA
-#undef func_8014677C_StructB
+#undef hudSetNumber_StructA
+#undef hudSetNumber_StructB
 
 
 
 
-#define D_8008DA88 D_8008DA88__func_80146894
-#define D_80172510 D_80172510__func_80146894
-#define D_801816C0 D_801816C0__func_80146894
-#define D_80181720 D_80181720__func_80146894
-#define D_80181880 D_80181880__func_80146894
-#define D_8018F990 D_8018F990__func_80146894
-#define D_8018F994 D_8018F994__func_80146894
-#define D_8018F998 D_8018F998__func_80146894
-#define func_80006214 func_80006214__func_80146894
-#define func_801451C0_StructA func_801451C0_StructA__func_80146894
-typedef struct func_801451C0_StructA {
+#define D_8008DA88 D_8008DA88__hudGaugeCreateDial
+#define D_80172510 D_80172510__hudGaugeCreateDial
+#define D_801816C0 D_801816C0__hudGaugeCreateDial
+#define D_80181720 D_80181720__hudGaugeCreateDial
+#define D_80181880 D_80181880__hudGaugeCreateDial
+#define D_8018F990 D_8018F990__hudGaugeCreateDial
+#define D_8018F994 D_8018F994__hudGaugeCreateDial
+#define D_8018F998 D_8018F998__hudGaugeCreateDial
+#define gobjCollectDobjs gobjCollectDobjs__hudGaugeCreateDial
+#define dobjSetPaletteColor_StructA dobjSetPaletteColor_StructA__hudGaugeCreateDial
+typedef struct dobjSetPaletteColor_StructA {
     u8 pad0[0x2A];
     u16 unk2A;
     u8 pad1[4];
     void *unk30;
-} func_801451C0_StructA;
-extern func_801451C0_StructA *D_8008DA88[];
-extern s32 func_80006214(void *);
+} dobjSetPaletteColor_StructA;
+extern dobjSetPaletteColor_StructA *D_8008DA88[];
+extern s32 gobjCollectDobjs(void *);
 
 
-typedef struct func_80146894_StructData {
+typedef struct hudGaugeCreateDial_StructData {
     f32 x, y, z;
     s16 a, b, c;
     u8 pad[2];
@@ -835,18 +835,18 @@ typedef struct func_80146894_StructData {
     u16 id2;
     u8 pad3[14];
     f32 sx, sy, sz;
-} func_80146894_StructData;
-typedef struct func_80146894_StructHeader {
+} hudGaugeCreateDial_StructData;
+typedef struct hudGaugeCreateDial_StructHeader {
     s32 a, b;
     s16 c, d;
-    func_80146894_StructData *data;
-} func_80146894_StructHeader;
-typedef struct func_80146894_StructObj {
+    hudGaugeCreateDial_StructData *data;
+} hudGaugeCreateDial_StructHeader;
+typedef struct hudGaugeCreateDial_StructObj {
     u8 pad[0x30];
     s32 ptr;
     u8 pad2[0x14];
     u8 r, g, b, a, r2, g2, b2;
-} func_80146894_StructObj;
+} hudGaugeCreateDial_StructObj;
 extern void **D_80172510;
 extern u8 D_801816C0[];
 extern u8 D_80181720[];
@@ -863,32 +863,32 @@ extern f32 D_8018F998;
 #undef D_8018F990
 #undef D_8018F994
 #undef D_8018F998
-#undef func_80006214
-#undef func_801451C0_StructA
-#define D_8008DA88 D_8008DA88__func_80146894_c30fe157
-#define D_80172510 D_80172510__func_80146894_c30fe157
-#define D_801816C0 D_801816C0__func_80146894_c30fe157
-#define D_80181720 D_80181720__func_80146894_c30fe157
-#define D_80181880 D_80181880__func_80146894_c30fe157
-#define D_8018F990 D_8018F990__func_80146894_c30fe157
-#define D_8018F994 D_8018F994__func_80146894_c30fe157
-#define D_8018F998 D_8018F998__func_80146894_c30fe157
-#define func_80006214 func_80006214__func_80146894_c30fe157
-#define func_801451C0_StructA func_801451C0_StructA__func_80146894_c30fe157
-#define func_80146894_StructData func_80146894_StructData__func_80146894_c30fe157
-#define func_80146894_StructHeader func_80146894_StructHeader__func_80146894_c30fe157
-#define func_80146894_StructObj func_80146894_StructObj__func_80146894_c30fe157
-typedef struct func_801451C0_StructA {
+#undef gobjCollectDobjs
+#undef dobjSetPaletteColor_StructA
+#define D_8008DA88 D_8008DA88__hudGaugeCreateDial_c30fe157
+#define D_80172510 D_80172510__hudGaugeCreateDial_c30fe157
+#define D_801816C0 D_801816C0__hudGaugeCreateDial_c30fe157
+#define D_80181720 D_80181720__hudGaugeCreateDial_c30fe157
+#define D_80181880 D_80181880__hudGaugeCreateDial_c30fe157
+#define D_8018F990 D_8018F990__hudGaugeCreateDial_c30fe157
+#define D_8018F994 D_8018F994__hudGaugeCreateDial_c30fe157
+#define D_8018F998 D_8018F998__hudGaugeCreateDial_c30fe157
+#define gobjCollectDobjs gobjCollectDobjs__hudGaugeCreateDial_c30fe157
+#define dobjSetPaletteColor_StructA dobjSetPaletteColor_StructA__hudGaugeCreateDial_c30fe157
+#define hudGaugeCreateDial_StructData hudGaugeCreateDial_StructData__hudGaugeCreateDial_c30fe157
+#define hudGaugeCreateDial_StructHeader hudGaugeCreateDial_StructHeader__hudGaugeCreateDial_c30fe157
+#define hudGaugeCreateDial_StructObj hudGaugeCreateDial_StructObj__hudGaugeCreateDial_c30fe157
+typedef struct dobjSetPaletteColor_StructA {
     u8 pad0[0x2A];
     u16 unk2A;
     u8 pad1[4];
     void *unk30;
-} func_801451C0_StructA;
-extern func_801451C0_StructA *D_8008DA88[];
-extern s32 func_80006214(void *);
+} dobjSetPaletteColor_StructA;
+extern dobjSetPaletteColor_StructA *D_8008DA88[];
+extern s32 gobjCollectDobjs(void *);
 
 
-typedef struct func_80146894_StructData {
+typedef struct hudGaugeCreateDial_StructData {
     f32 x, y, z;
     s16 a, b, c;
     u8 pad[2];
@@ -899,25 +899,25 @@ typedef struct func_80146894_StructData {
     u16 id2;
     u8 pad3[14];
     f32 sx, sy, sz;
-} func_80146894_StructData;
+} hudGaugeCreateDial_StructData;
 
-typedef struct func_80146894_StructHeader {
+typedef struct hudGaugeCreateDial_StructHeader {
     s32 a, b;
     s16 c, d;
-    func_80146894_StructData *data;
-} func_80146894_StructHeader;
+    hudGaugeCreateDial_StructData *data;
+} hudGaugeCreateDial_StructHeader;
 
-typedef struct func_80146894_StructRequest {
-    func_80146894_StructHeader header;
-    func_80146894_StructData data;
-} func_80146894_StructRequest;
+typedef struct hudGaugeCreateDial_StructRequest {
+    hudGaugeCreateDial_StructHeader header;
+    hudGaugeCreateDial_StructData data;
+} hudGaugeCreateDial_StructRequest;
 
-typedef struct func_80146894_StructObj {
+typedef struct hudGaugeCreateDial_StructObj {
     u8 pad[0x30];
     s32 ptr;
     u8 pad2[0x14];
     u8 r, g, b, a, r2, g2, b2;
-} func_80146894_StructObj;
+} hudGaugeCreateDial_StructObj;
 
 extern void **D_80172510;
 extern u8 D_801816C0[];
@@ -933,34 +933,34 @@ extern f32 D_8018F998;
 #undef D_80181720
 #undef D_80181880
 #undef D_8018F990
-#undef func_80006214
-#undef func_801451C0_StructA
-#undef func_80146894_StructData
-#undef func_80146894_StructHeader
-#undef func_80146894_StructObj
-#define D_8008DA88 D_8008DA88__func_80146894_ef64a404
-#define D_80172510 D_80172510__func_80146894_ef64a404
-#define D_801816C0 D_801816C0__func_80146894_ef64a404
-#define D_80181720 D_80181720__func_80146894_ef64a404
-#define D_80181880 D_80181880__func_80146894_ef64a404
-#define D_8018F990 D_8018F990__func_80146894_ef64a404
-#define func_80006214 func_80006214__func_80146894_ef64a404
-#define func_801451C0_StructA func_801451C0_StructA__func_80146894_ef64a404
-#define func_80146894_StructData func_80146894_StructData__func_80146894_ef64a404
-#define func_80146894_StructHeader func_80146894_StructHeader__func_80146894_ef64a404
-#define func_80146894_StructObj func_80146894_StructObj__func_80146894_ef64a404
-#define func_80146894_StructRequest func_80146894_StructRequest__func_80146894_ef64a404
-typedef struct func_801451C0_StructA {
+#undef gobjCollectDobjs
+#undef dobjSetPaletteColor_StructA
+#undef hudGaugeCreateDial_StructData
+#undef hudGaugeCreateDial_StructHeader
+#undef hudGaugeCreateDial_StructObj
+#define D_8008DA88 D_8008DA88__hudGaugeCreateDial_ef64a404
+#define D_80172510 D_80172510__hudGaugeCreateDial_ef64a404
+#define D_801816C0 D_801816C0__hudGaugeCreateDial_ef64a404
+#define D_80181720 D_80181720__hudGaugeCreateDial_ef64a404
+#define D_80181880 D_80181880__hudGaugeCreateDial_ef64a404
+#define D_8018F990 D_8018F990__hudGaugeCreateDial_ef64a404
+#define gobjCollectDobjs gobjCollectDobjs__hudGaugeCreateDial_ef64a404
+#define dobjSetPaletteColor_StructA dobjSetPaletteColor_StructA__hudGaugeCreateDial_ef64a404
+#define hudGaugeCreateDial_StructData hudGaugeCreateDial_StructData__hudGaugeCreateDial_ef64a404
+#define hudGaugeCreateDial_StructHeader hudGaugeCreateDial_StructHeader__hudGaugeCreateDial_ef64a404
+#define hudGaugeCreateDial_StructObj hudGaugeCreateDial_StructObj__hudGaugeCreateDial_ef64a404
+#define hudGaugeCreateDial_StructRequest hudGaugeCreateDial_StructRequest__hudGaugeCreateDial_ef64a404
+typedef struct dobjSetPaletteColor_StructA {
     u8 pad0[0x2A];
     u16 unk2A;
     u8 pad1[4];
     void *unk30;
-} func_801451C0_StructA;
-extern func_801451C0_StructA *D_8008DA88[];
-extern s32 func_80006214(void *);
+} dobjSetPaletteColor_StructA;
+extern dobjSetPaletteColor_StructA *D_8008DA88[];
+extern s32 gobjCollectDobjs(void *);
 
 
-typedef struct func_80146894_StructData {
+typedef struct hudGaugeCreateDial_StructData {
     f32 x, y, z;
     s16 a, b, c;
     u8 pad[2];
@@ -971,34 +971,34 @@ typedef struct func_80146894_StructData {
     u16 id2;
     u8 pad3[14];
     f32 sx, sy, sz;
-} func_80146894_StructData;
+} hudGaugeCreateDial_StructData;
 
-typedef struct func_80146894_StructHeader {
+typedef struct hudGaugeCreateDial_StructHeader {
     s32 a, b;
     s16 c, d;
-    func_80146894_StructData *data;
-} func_80146894_StructHeader;
+    hudGaugeCreateDial_StructData *data;
+} hudGaugeCreateDial_StructHeader;
 
-typedef struct func_80146894_StructRequest {
-    func_80146894_StructHeader header;
-    func_80146894_StructData data;
-} func_80146894_StructRequest;
+typedef struct hudGaugeCreateDial_StructRequest {
+    hudGaugeCreateDial_StructHeader header;
+    hudGaugeCreateDial_StructData data;
+} hudGaugeCreateDial_StructRequest;
 
-typedef struct func_80146894_StructObj {
+typedef struct hudGaugeCreateDial_StructObj {
     u8 pad[0x30];
     s32 ptr;
     u8 pad2[0x14];
     u8 r, g, b, a, r2, g2, b2;
-} func_80146894_StructObj;
+} hudGaugeCreateDial_StructObj;
 
 extern void **D_80172510;
 extern u8 D_801816C0[];
 extern u8 D_80181720[];
 extern u8 D_80181880[];
 extern const f32 D_8018F990[];
-u8 func_80146894(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg5) {
+u8 hudGaugeCreateDial(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg5) {
     u16 *p;
-    func_80146894_StructRequest request;
+    hudGaugeCreateDial_StructRequest request;
     s32 red, green, blue;
     u8 *image;
     f32 imageScale;
@@ -1041,19 +1041,19 @@ u8 func_80146894(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg5) {
     request.header.d = 0xC;
     request.header.data = &request.data;
     result = D_80146088((s32)arg0, &request.header, (s32)arg2);
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     if (result == 0) {
         red = 0;
         green = 0x60;
         blue = 0xFF;
         textureAddress = (s32)D_801816C0 | 0x40000000;
-        ((func_80146894_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->ptr = textureAddress;
-        ((func_80146894_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->r = red;
-        ((func_80146894_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->g = green;
-        ((func_80146894_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->b = blue;
-        ((func_80146894_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->r2 = red / 2;
-        ((func_80146894_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->g2 = green / 2;
-        ((func_80146894_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->b2 = blue / 2;
+        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->ptr = textureAddress;
+        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->r = red;
+        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->g = green;
+        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->b = blue;
+        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->r2 = red / 2;
+        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->g2 = green / 2;
+        ((hudGaugeCreateDial_StructObj *)D_8008DA88[*arg2 - 1]->unk30)->b2 = blue / 2;
     }
     return result;
 }
@@ -1063,23 +1063,23 @@ u8 func_80146894(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg5) {
 #undef D_80181720
 #undef D_80181880
 #undef D_8018F990
-#undef func_80006214
-#undef func_801451C0_StructA
-#undef func_80146894_StructData
-#undef func_80146894_StructHeader
-#undef func_80146894_StructObj
-#undef func_80146894_StructRequest
-#define D_8008DA88 D_8008DA88__func_80146894_c30fe157
-#define D_80172510 D_80172510__func_80146894_c30fe157
-#define D_801816C0 D_801816C0__func_80146894_c30fe157
-#define D_80181720 D_80181720__func_80146894_c30fe157
-#define D_80181880 D_80181880__func_80146894_c30fe157
-#define D_8018F990 D_8018F990__func_80146894_c30fe157
-#define func_80006214 func_80006214__func_80146894_c30fe157
-#define func_801451C0_StructA func_801451C0_StructA__func_80146894_c30fe157
-#define func_80146894_StructData func_80146894_StructData__func_80146894_c30fe157
-#define func_80146894_StructHeader func_80146894_StructHeader__func_80146894_c30fe157
-#define func_80146894_StructObj func_80146894_StructObj__func_80146894_c30fe157
+#undef gobjCollectDobjs
+#undef dobjSetPaletteColor_StructA
+#undef hudGaugeCreateDial_StructData
+#undef hudGaugeCreateDial_StructHeader
+#undef hudGaugeCreateDial_StructObj
+#undef hudGaugeCreateDial_StructRequest
+#define D_8008DA88 D_8008DA88__hudGaugeCreateDial_c30fe157
+#define D_80172510 D_80172510__hudGaugeCreateDial_c30fe157
+#define D_801816C0 D_801816C0__hudGaugeCreateDial_c30fe157
+#define D_80181720 D_80181720__hudGaugeCreateDial_c30fe157
+#define D_80181880 D_80181880__hudGaugeCreateDial_c30fe157
+#define D_8018F990 D_8018F990__hudGaugeCreateDial_c30fe157
+#define gobjCollectDobjs gobjCollectDobjs__hudGaugeCreateDial_c30fe157
+#define dobjSetPaletteColor_StructA dobjSetPaletteColor_StructA__hudGaugeCreateDial_c30fe157
+#define hudGaugeCreateDial_StructData hudGaugeCreateDial_StructData__hudGaugeCreateDial_c30fe157
+#define hudGaugeCreateDial_StructHeader hudGaugeCreateDial_StructHeader__hudGaugeCreateDial_c30fe157
+#define hudGaugeCreateDial_StructObj hudGaugeCreateDial_StructObj__hudGaugeCreateDial_c30fe157
 #undef D_8008DA88
 #undef D_80172510
 #undef D_801816C0
@@ -1088,21 +1088,21 @@ u8 func_80146894(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg5) {
 #undef D_8018F990
 #undef D_8018F994
 #undef D_8018F998
-#undef func_80006214
-#undef func_801451C0_StructA
-#undef func_80146894_StructData
-#undef func_80146894_StructHeader
-#undef func_80146894_StructObj
-#define D_8008DA88 D_8008DA88__func_80146894
-#define D_80172510 D_80172510__func_80146894
-#define D_801816C0 D_801816C0__func_80146894
-#define D_80181720 D_80181720__func_80146894
-#define D_80181880 D_80181880__func_80146894
-#define D_8018F990 D_8018F990__func_80146894
-#define D_8018F994 D_8018F994__func_80146894
-#define D_8018F998 D_8018F998__func_80146894
-#define func_80006214 func_80006214__func_80146894
-#define func_801451C0_StructA func_801451C0_StructA__func_80146894
+#undef gobjCollectDobjs
+#undef dobjSetPaletteColor_StructA
+#undef hudGaugeCreateDial_StructData
+#undef hudGaugeCreateDial_StructHeader
+#undef hudGaugeCreateDial_StructObj
+#define D_8008DA88 D_8008DA88__hudGaugeCreateDial
+#define D_80172510 D_80172510__hudGaugeCreateDial
+#define D_801816C0 D_801816C0__hudGaugeCreateDial
+#define D_80181720 D_80181720__hudGaugeCreateDial
+#define D_80181880 D_80181880__hudGaugeCreateDial
+#define D_8018F990 D_8018F990__hudGaugeCreateDial
+#define D_8018F994 D_8018F994__hudGaugeCreateDial
+#define D_8018F998 D_8018F998__hudGaugeCreateDial
+#define gobjCollectDobjs gobjCollectDobjs__hudGaugeCreateDial
+#define dobjSetPaletteColor_StructA dobjSetPaletteColor_StructA__hudGaugeCreateDial
 #undef D_8008DA88
 #undef D_80172510
 #undef D_801816C0
@@ -1111,69 +1111,69 @@ u8 func_80146894(void *arg0, s32 arg1, u8 *arg2, f32 arg3, f32 arg4, s8 arg5) {
 #undef D_8018F990
 #undef D_8018F994
 #undef D_8018F998
-#undef func_80006214
-#undef func_801451C0_StructA
+#undef gobjCollectDobjs
+#undef dobjSetPaletteColor_StructA
 
 
-extern f32 D_801BEC60[];
+extern f32 gHudGaugeEased[];
 
 
 
-f32 func_80146A9C(s16 *arg0, u8 arg1)
+f32 hudGaugeEase(s16 *arg0, u8 arg1)
 {
   f32 *temp_v0;
   float new_var;
-  temp_v0 = &D_801BEC60[arg1];
+  temp_v0 = &gHudGaugeEased[arg1];
   ;
   new_var = ((f32) arg0[1]) - (*temp_v0);
   *temp_v0 = (*temp_v0) + (new_var / (1.0f / 0.125f));
   return *temp_v0;
 }
 
-extern u8 D_801819E4;
+extern u8 gHudGaugeAlarmMute;
 
 
-void func_80146AE4(s32 arg0) {
+void hudGaugeSetAlarmMute(s32 arg0) {
     s32 *p = &arg0;
-    D_801819E4 = arg0;
+    gHudGaugeAlarmMute = arg0;
 }
 
-extern u8 D_801819E0;
+extern u8 gHudGaugeAlarmOn;
 
 
-void func_80146AF4(s32 arg0) {
+void hudGaugeSetAlarmOn(s32 arg0) {
     s32 *p = &arg0;
-    D_801819E0 = arg0;
+    gHudGaugeAlarmOn = arg0;
 }
 
 
 extern void func_80020744(s32 arg0);
 
-void func_80146B04(void) {
+void hudGaugeStopAlarm(void) {
     func_80020744(0x648);
-    func_80146AE4(1);
+    hudGaugeSetAlarmMute(1);
 }
 
 extern u16 D_801BBC1C;
 
 extern s32 func_80126944(void);
 
-void func_80146B2C(u8 arg0) {
-    if (D_801819E4 != 1 && (D_801BBC1C == 4 || D_801BBC1C == 5) && func_80126944() == 1) {
-        if (arg0 == 1 && D_801819E0 == 0) {
+void hudGaugeUpdateAlarm(u8 arg0) {
+    if (gHudGaugeAlarmMute != 1 && (D_801BBC1C == 4 || D_801BBC1C == 5) && func_80126944() == 1) {
+        if (arg0 == 1 && gHudGaugeAlarmOn == 0) {
             func_80020744(0x57C);
-            func_80146AF4(1);
+            hudGaugeSetAlarmOn(1);
             return;
         }
-        if (arg0 == 0 && D_801819E0 == 1) {
+        if (arg0 == 0 && gHudGaugeAlarmOn == 1) {
             func_80020744(0x648);
-            func_80146AF4(0);
+            hudGaugeSetAlarmOn(0);
         }
     }
 }
 
 
-typedef struct func_80146BE0_Obj {
+typedef struct hudGaugeSetColor_Obj {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
@@ -1182,22 +1182,22 @@ typedef struct func_80146BE0_Obj {
     s8 unk4C;
     s8 unk4D;
     s8 unk4E;
-} func_80146BE0_Obj;
+} hudGaugeSetColor_Obj;
 
-typedef struct func_80146BE0_Struct {
+typedef struct hudGaugeSetColor_Struct {
     u8 pad0[0x30];
-    func_80146BE0_Obj *unk30;
-} func_80146BE0_Struct;
+    hudGaugeSetColor_Obj *unk30;
+} hudGaugeSetColor_Struct;
 
-void func_80146BE0(s16 arg0, func_80146BE0_Struct *arg1) {
+void hudGaugeSetColor(s16 arg0, hudGaugeSetColor_Struct *arg1) {
     if (arg0 >= 0x800) {
-        func_801451C0((void *) arg1, 0x1C);
+        dobjSetPaletteColor((void *) arg1, 0x1C);
     } else if (arg0 >= 0x400 && arg0 < 0x800) {
-        func_80146B2C(0);
-        func_801451C0((void *) arg1, 5);
+        hudGaugeUpdateAlarm(0);
+        dobjSetPaletteColor((void *) arg1, 5);
     } else if (arg0 >= 0 && arg0 < 0x400) {
-        func_80146B2C(1);
-        func_801451C0((void *) arg1, 3);
+        hudGaugeUpdateAlarm(1);
+        dobjSetPaletteColor((void *) arg1, 3);
     }
     arg1->unk30->unk4C = arg1->unk30->unk48 / 2;
     arg1->unk30->unk4D = arg1->unk30->unk49 / 2;
@@ -1205,12 +1205,12 @@ void func_80146BE0(s16 arg0, func_80146BE0_Struct *arg1) {
 }
 
 
-#define D_8001EAD0 D_8001EAD0__func_80146CD4
-#define D_801817A0 D_801817A0__func_80146CD4
-#define D_80181900 D_80181900__func_80146CD4
-#define D_80181A94 D_80181A94__func_80146CD4
-#define D_80181A98 D_80181A98__func_80146CD4
-#define func_8001EB64 func_8001EB64__func_80146CD4
+#define D_8001EAD0 D_8001EAD0__hudGaugeSetDial
+#define gHudGaugeDialVtx0 gHudGaugeDialVtx0__hudGaugeSetDial
+#define gHudGaugeDialVtx1 gHudGaugeDialVtx1__hudGaugeSetDial
+#define D_80181A94 D_80181A94__hudGaugeSetDial
+#define D_80181A98 D_80181A98__hudGaugeSetDial
+#define func_8001EB64 func_8001EB64__hudGaugeSetDial
 typedef struct T_D_80181A98 { /* size >= 0x8 */
     /* 0x000 */ s32 unk0; /* 1 use */
     /* 0x004 */ s32 unk4; /* 1 use */
@@ -1220,11 +1220,11 @@ extern T_D_80181A98 D_80181A98;
 
 typedef struct {
     u8 b[4];
-} func_80146CD4_Struct4;
+} hudGaugeSetDial_Struct4;
 typedef union {
     s8 v[4][2];
     T_D_80181A98 w;
-} func_80146CD4_Struct8;
+} hudGaugeSetDial_Struct8;
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -1232,23 +1232,23 @@ typedef struct {
     s16 unk8;
     s16 unkA;
     u8 padC[4];
-} func_80146CD4_Struct;
+} hudGaugeSetDial_Struct;
 
 extern f32 D_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern func_80146CD4_Struct D_801817A0[];
-extern func_80146CD4_Struct D_80181900[];
-extern func_80146CD4_Struct4 D_80181A94;
+extern hudGaugeSetDial_Struct gHudGaugeDialVtx0[];
+extern hudGaugeSetDial_Struct gHudGaugeDialVtx1[];
+extern hudGaugeSetDial_Struct4 D_80181A94;
 
-void func_80146CD4(s16 ang, s8 arg1) {
-    func_80146CD4_Struct *base;
+void hudGaugeSetDial(s16 ang, s8 arg1) {
+    hudGaugeSetDial_Struct *base;
     s32 i;
     f32 f;
     f32 s;
     f32 c;
     f32 r;
-    func_80146CD4_Struct4 idx;
-    func_80146CD4_Struct8 vals;
+    hudGaugeSetDial_Struct4 idx;
+    hudGaugeSetDial_Struct8 vals;
     s32 t;
     s32 v;
 
@@ -1256,9 +1256,9 @@ void func_80146CD4(s16 ang, s8 arg1) {
     vals.w = D_80181A98;
     ang = 0x2000 - ang;
     if (arg1 == 0) {
-        base = D_801817A0;
+        base = gHudGaugeDialVtx0;
     } else {
-        base = D_80181900;
+        base = gHudGaugeDialVtx1;
     }
     i = 0;
     do {
@@ -1315,19 +1315,19 @@ void func_80146CD4(s16 ang, s8 arg1) {
     } while (i != 4);
 }
 #undef D_8001EAD0
-#undef D_801817A0
-#undef D_80181900
+#undef gHudGaugeDialVtx0
+#undef gHudGaugeDialVtx1
 #undef D_80181A94
 #undef D_80181A98
 #undef func_8001EB64
 
 
-struct func_801470E8_Obj {
+struct dobjArraySetVisible_Obj {
     u8 pad0[0x22];
     u8 unk22;
 };
 
-void func_801470E8(struct func_801470E8_Obj **arg0, u8 arg1, u8 arg2, u8 arg3) {
+void dobjArraySetVisible(struct dobjArraySetVisible_Obj **arg0, u8 arg1, u8 arg2, u8 arg3) {
     s8 var_v0;
 
     for (var_v0 = arg1; var_v0 < arg1 + arg2; var_v0++) {
@@ -1336,14 +1336,14 @@ void func_801470E8(struct func_801470E8_Obj **arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 
-typedef struct func_80147148_Node {
+typedef struct dobjListSetVisible_Node {
     u8 pad0[0x10];
-    struct func_80147148_Node *unk10;
+    struct dobjListSetVisible_Node *unk10;
     u8 pad1[0xE];
     u8 unk22;
-} func_80147148_Node;
+} dobjListSetVisible_Node;
 
-void func_80147148(func_80147148_Node *arg0, s8 arg1) {
+void dobjListSetVisible(dobjListSetVisible_Node *arg0, s8 arg1) {
     s8 var_v0;
 
     var_v0 = arg1;
@@ -1356,43 +1356,43 @@ void func_80147148(func_80147148_Node *arg0, s8 arg1) {
 }
 
 
-struct func_80147174_Obj {
+struct dobjListFadeOut_Obj {
     u8 pad0[0xB];
     u8 unkB;
 };
 
-struct func_80147174_Struct {
+struct dobjListFadeOut_Struct {
     u8 pad0[0x10];
-    struct func_80147174_Struct *unk10;
+    struct dobjListFadeOut_Struct *unk10;
     u8 pad1[0x1C];
-    struct func_80147174_Obj *unk30;
+    struct dobjListFadeOut_Obj *unk30;
 };
 
-extern void func_80006088();
+extern void dobjDestroy();
 
-void func_80147174(struct func_80147174_Struct *arg0) {
+void dobjListFadeOut(struct dobjListFadeOut_Struct *arg0) {
     u8 sp1F;
 
     arg0->unk30->unkB = arg0->unk30->unkB - 0x14;
     sp1F = arg0->unk30->unkB;
     if (arg0->unk10 != NULL) {
-        func_80147174(arg0->unk10);
+        dobjListFadeOut(arg0->unk10);
     }
     if ((s32) sp1F < 0x14) {
-        func_80006088(arg0);
+        dobjDestroy(arg0);
     }
 }
 
 
-struct func_801471DC_Node {
+struct dobjListDestroy_Node {
     u8 pad0[0x10];
-    struct func_801471DC_Node *unk10;
+    struct dobjListDestroy_Node *unk10;
 };
 
-void func_801471DC(struct func_801471DC_Node *arg0) {
+void dobjListDestroy(struct dobjListDestroy_Node *arg0) {
     if (arg0 != NULL) {
         do {
-            func_80006088(arg0);
+            dobjDestroy(arg0);
             arg0 = arg0->unk10;
         } while (arg0 != NULL);
     }
@@ -1400,23 +1400,23 @@ void func_801471DC(struct func_801471DC_Node *arg0) {
 
 
 
-typedef struct func_80147218_Arg0 {
+typedef struct gobjDestroyDobjs_Arg0 {
     u8 pad0[0x24];
     s32 unk24;
-} func_80147218_Arg0;
-s32 func_80147218(func_80147218_Arg0 *arg0) {
+} gobjDestroyDobjs_Arg0;
+s32 gobjDestroyDobjs(gobjDestroyDobjs_Arg0 *arg0) {
     s32 temp_a1;
 
     temp_a1 = arg0->unk24;
     if (temp_a1 != 0) {
-        func_801471DC(temp_a1);
+        dobjListDestroy(temp_a1);
         return 1;
     }
     return 0;
 }
 
 
-struct func_80147250_Obj {
+struct dobjSetRGBA_Obj {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
@@ -1424,14 +1424,14 @@ struct func_80147250_Obj {
     u8 unk4B;
 };
 
-struct func_80147250_Struct {
+struct dobjSetRGBA_Struct {
     u8 pad0[0x2C];
-    struct func_80147250_Obj *unk2C;
-    struct func_80147250_Obj *unk30;
+    struct dobjSetRGBA_Obj *unk2C;
+    struct dobjSetRGBA_Obj *unk30;
 };
 
-void func_80147250(struct func_80147250_Struct *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
-    struct func_80147250_Obj *temp_v0;
+void dobjSetRGBA(struct dobjSetRGBA_Struct *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
+    struct dobjSetRGBA_Obj *temp_v0;
 
     temp_v0 = arg0->unk2C;
     if (temp_v0 != NULL) {
@@ -1448,21 +1448,21 @@ void func_80147250(struct func_80147250_Struct *arg0, u8 arg1, u8 arg2, u8 arg3,
 }
 
 
-typedef struct func_801472C0_Obj {
+typedef struct dobjSetRGBA2_Obj {
     u8 pad0[0x4C];
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_801472C0_Obj;
+} dobjSetRGBA2_Obj;
 
-typedef struct func_801472C0_Struct {
+typedef struct dobjSetRGBA2_Struct {
     u8 pad0[0x2C];
-    func_801472C0_Obj *unk2C;
-    func_801472C0_Obj *unk30;
-} func_801472C0_Struct;
+    dobjSetRGBA2_Obj *unk2C;
+    dobjSetRGBA2_Obj *unk30;
+} dobjSetRGBA2_Struct;
 
-void func_801472C0(func_801472C0_Struct *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
+void dobjSetRGBA2(dobjSetRGBA2_Struct *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
     if (arg0->unk2C != NULL) {
         arg0->unk2C->unk4C = arg1;
         arg0->unk2C->unk4D = arg2;
@@ -1477,20 +1477,20 @@ void func_801472C0(func_801472C0_Struct *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg
 }
 
 
-typedef struct func_80147330_StructNode {
+typedef struct gobjDebugCountDobjs_StructNode {
     u8 pad[0x10];
-    struct func_80147330_StructNode *unk10;
-} func_80147330_StructNode;
+    struct gobjDebugCountDobjs_StructNode *unk10;
+} gobjDebugCountDobjs_StructNode;
 
-typedef struct func_80147330_StructArg {
+typedef struct gobjDebugCountDobjs_StructArg {
     u8 pad[0x24];
-    func_80147330_StructNode *unk24;
-} func_80147330_StructArg;
+    gobjDebugCountDobjs_StructNode *unk24;
+} gobjDebugCountDobjs_StructArg;
 
 extern u16 D_80089474[];
 
-void func_80147330(func_80147330_StructArg *arg0) {
-    func_80147330_StructNode *var_v0;
+void gobjDebugCountDobjs(gobjDebugCountDobjs_StructArg *arg0) {
+    gobjDebugCountDobjs_StructNode *var_v0;
     u8 var_v1;
 
     var_v0 = arg0->unk24;
@@ -1503,79 +1503,79 @@ void func_80147330(func_80147330_StructArg *arg0) {
     }
 }
 
-#define func_80147250_Obj func_80147250_Obj__func_80147370
-#define func_80147250_Struct func_80147250_Struct__func_80147370
-struct func_80147250_Obj {
+#define dobjSetRGBA_Obj dobjSetRGBA_Obj__gobjSetDobjsRGBA
+#define dobjSetRGBA_Struct dobjSetRGBA_Struct__gobjSetDobjsRGBA
+struct dobjSetRGBA_Obj {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
 };
-struct func_80147250_Struct {
+struct dobjSetRGBA_Struct {
     u8 pad0[0x2C];
-    struct func_80147250_Obj *unk2C;
-    struct func_80147250_Obj *unk30;
+    struct dobjSetRGBA_Obj *unk2C;
+    struct dobjSetRGBA_Obj *unk30;
 };
 
-struct func_80147370_StructNode {
+struct gobjSetDobjsRGBA_StructNode {
     u8 pad[0x10];
-    struct func_80147370_StructNode *next;
+    struct gobjSetDobjsRGBA_StructNode *next;
 };
 
-struct func_80147370_StructArg {
+struct gobjSetDobjsRGBA_StructArg {
     u8 pad[0x24];
-    struct func_80147370_StructNode *head;
+    struct gobjSetDobjsRGBA_StructNode *head;
 };
 
-void func_80147370(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
-    struct func_80147370_StructNode *node;
+void gobjSetDobjsRGBA(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4) {
+    struct gobjSetDobjsRGBA_StructNode *node;
 
-    node = ((struct func_80147370_StructArg *)arg0)->head;
+    node = ((struct gobjSetDobjsRGBA_StructArg *)arg0)->head;
     while (node != NULL) {
-        func_80147250((struct func_80147250_Struct *)node, arg1, arg2, arg3, arg4);
+        dobjSetRGBA((struct dobjSetRGBA_Struct *)node, arg1, arg2, arg3, arg4);
         node = node->next;
     }
 }
-#undef func_80147250_Obj
-#undef func_80147250_Struct
+#undef dobjSetRGBA_Obj
+#undef dobjSetRGBA_Struct
 
-extern s32 D_801BEC98[];
+extern s32 gDobjSavedFlags[];
 
-struct func_801473F4_Struct0;
-struct func_801473F4_Struct1;
-struct func_801473F4_Struct2;
-struct func_801473F4_Struct3;
+struct gobjSaveDobjFlags_Struct0;
+struct gobjSaveDobjFlags_Struct1;
+struct gobjSaveDobjFlags_Struct2;
+struct gobjSaveDobjFlags_Struct3;
 
-struct func_801473F4_Struct0 {
+struct gobjSaveDobjFlags_Struct0 {
     u8 pad0[0x24];
-    struct func_801473F4_Struct1 *unk24;
+    struct gobjSaveDobjFlags_Struct1 *unk24;
     u8 pad1[0x34];
-    struct func_801473F4_Struct3 *unk5C;
+    struct gobjSaveDobjFlags_Struct3 *unk5C;
 };
 
-struct func_801473F4_Struct3 {
+struct gobjSaveDobjFlags_Struct3 {
     u8 pad0[0x4];
     s32 *unk4;
 };
 
-struct func_801473F4_Struct1 {
+struct gobjSaveDobjFlags_Struct1 {
     u8 pad0[0x10];
-    struct func_801473F4_Struct1 *unk10;
+    struct gobjSaveDobjFlags_Struct1 *unk10;
     u8 pad1[0x18];
-    struct func_801473F4_Struct2 *unk2C;
+    struct gobjSaveDobjFlags_Struct2 *unk2C;
 };
 
-struct func_801473F4_Struct2 {
+struct gobjSaveDobjFlags_Struct2 {
     u8 pad0[0x24];
     s32 unk24;
 };
 
-void func_801473F4(struct func_801473F4_Struct0 *arg0) {
-    struct func_801473F4_Struct3 *var_v0;
+void gobjSaveDobjFlags(struct gobjSaveDobjFlags_Struct0 *arg0) {
+    struct gobjSaveDobjFlags_Struct3 *var_v0;
     s32 *var_v1;
     u8 var_a2;
-    struct func_801473F4_Struct1 *var_a1;
+    struct gobjSaveDobjFlags_Struct1 *var_a1;
 
     var_v0 = arg0->unk5C;
     var_v1 = var_v0->unk4;
@@ -1584,7 +1584,7 @@ void func_801473F4(struct func_801473F4_Struct0 *arg0) {
     if (var_a1 != NULL) {
         do {
             if (var_v1[var_a2] >= 0) {
-                D_801BEC98[var_a2] = var_a1->unk2C->unk24;
+                gDobjSavedFlags[var_a2] = var_a1->unk2C->unk24;
             }
             var_a1 = var_a1->unk10;
             var_a2++;
@@ -1593,68 +1593,68 @@ void func_801473F4(struct func_801473F4_Struct0 *arg0) {
 }
 
 
-struct func_80147450_Sub {
+struct gobjRestoreDobjDls_Sub {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad1[0x08];
     s32 unk30;
 };
 
-struct func_80147450_Obj {
+struct gobjRestoreDobjDls_Obj {
     u8 pad0[0x10];
-    struct func_80147450_Obj *unk10;
+    struct gobjRestoreDobjDls_Obj *unk10;
     u8 pad1[0x18];
-    struct func_80147450_Sub *unk2C;
+    struct gobjRestoreDobjDls_Sub *unk2C;
 };
 
-struct func_80147450_Flags {
+struct gobjRestoreDobjDls_Flags {
     s32 pad0;
     s32 *unk4;
 };
 
-struct func_80147450_Top {
+struct gobjRestoreDobjDls_Top {
     u8 pad0[0x24];
-    struct func_80147450_Obj *unk24;
+    struct gobjRestoreDobjDls_Obj *unk24;
     u8 pad1[0x34];
-    struct func_80147450_Flags *unk5C;
+    struct gobjRestoreDobjDls_Flags *unk5C;
 };
 
 s32 func_8000C3B0(void *);                          /* extern */
-#define func_80147370 func_80147370__decl831
-extern void func_80147370(void *, u8, u8, u8, u8);
+#define gobjSetDobjsRGBA gobjSetDobjsRGBA__decl831
+extern void gobjSetDobjsRGBA(void *, u8, u8, u8, u8);
 
-#undef func_80147370
-#define func_80147370 func_80147370__func_80147450
-void func_80147370(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
+#undef gobjSetDobjsRGBA
+#define gobjSetDobjsRGBA gobjSetDobjsRGBA__gobjRestoreDobjDls
+void gobjSetDobjsRGBA(void *arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
 
 
-struct func_80147450_StructSub {
+struct gobjRestoreDobjDls_StructSub {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad1[8];
     s32 unk30;
 };
-struct func_80147450_StructObj {
+struct gobjRestoreDobjDls_StructObj {
     u8 pad0[0x10];
-    struct func_80147450_StructObj *next;
+    struct gobjRestoreDobjDls_StructObj *next;
     u8 pad1[0x18];
-    struct func_80147450_StructSub *sub;
+    struct gobjRestoreDobjDls_StructSub *sub;
 };
-struct func_80147450_StructFlags {
+struct gobjRestoreDobjDls_StructFlags {
     u8 pad[4];
     s32 *values;
 };
-struct func_80147450_StructTop {
+struct gobjRestoreDobjDls_StructTop {
     u8 pad0[0x24];
-    struct func_80147450_StructObj *first;
+    struct gobjRestoreDobjDls_StructObj *first;
     u8 pad1[0x34];
-    struct func_80147450_StructFlags *flags;
+    struct gobjRestoreDobjDls_StructFlags *flags;
 };
 
-void func_80147450(struct func_80147450_StructTop *arg0)
+void gobjRestoreDobjDls(struct gobjRestoreDobjDls_StructTop *arg0)
 {
-    struct func_80147450_StructObj *obj;
-    struct func_80147450_StructFlags *flags;
+    struct gobjRestoreDobjDls_StructObj *obj;
+    struct gobjRestoreDobjDls_StructFlags *flags;
     s32 *values;
     u8 index;
 
@@ -1665,7 +1665,7 @@ void func_80147450(struct func_80147450_StructTop *arg0)
     if (obj != NULL) {
         do {
             if (values[index] >= 0) {
-                obj->sub->unk24 = D_801BEC98[index];
+                obj->sub->unk24 = gDobjSavedFlags[index];
                 if (1 == index) {
                     obj->sub->unk30 = func_8000C3B0(obj) | 0x40000000;
                 } else {
@@ -1676,42 +1676,42 @@ void func_80147450(struct func_80147450_StructTop *arg0)
             index++;
         } while (obj != NULL);
     }
-    func_80147370(arg0, 0xFF, 0xFF, 0xFF, 0xFF);
+    gobjSetDobjsRGBA(arg0, 0xFF, 0xFF, 0xFF, 0xFF);
 }
-#undef func_80147370
-#define func_80147370 func_80147370__decl831
+#undef gobjSetDobjsRGBA
+#define gobjSetDobjsRGBA gobjSetDobjsRGBA__decl831
 
 
-struct func_8014753C_Inner {
+struct gobjOverrideDobjDls_Inner {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad1[8];
     s32 unk30;
 };
 
-struct func_8014753C_Node {
+struct gobjOverrideDobjDls_Node {
     u8 pad0[0x10];
-    struct func_8014753C_Node *unk10;
+    struct gobjOverrideDobjDls_Node *unk10;
     u8 pad1[0x18];
-    struct func_8014753C_Inner *unk2C;
+    struct gobjOverrideDobjDls_Inner *unk2C;
 };
 
-struct func_8014753C_Table {
+struct gobjOverrideDobjDls_Table {
     u8 pad0[4];
     s32 *unk4;
 };
 
-struct func_8014753C_Arg0 {
+struct gobjOverrideDobjDls_Arg0 {
     u8 pad0[0x24];
-    struct func_8014753C_Node *unk24;
+    struct gobjOverrideDobjDls_Node *unk24;
     u8 pad1[0x34];
-    struct func_8014753C_Table *unk5C;
+    struct gobjOverrideDobjDls_Table *unk5C;
 };
 
-void func_8014753C(struct func_8014753C_Arg0 *arg0, s32 arg1)
+void gobjOverrideDobjDls(struct gobjOverrideDobjDls_Arg0 *arg0, s32 arg1)
 {
-  struct func_8014753C_Node *var_a2;
-  struct func_8014753C_Table *temp_v0;
+  struct gobjOverrideDobjDls_Node *var_a2;
+  struct gobjOverrideDobjDls_Table *temp_v0;
   s32 *temp_v1;
   u32 var_a3;
   temp_v0 = arg0->unk5C;
@@ -1736,7 +1736,7 @@ void func_8014753C(struct func_8014753C_Arg0 *arg0, s32 arg1)
 
 
 
-s32 func_80147598(void) {
+s32 gameIsBattleMode(void) {
     if ((D_801BBC1C == 0xA) || (D_801BBC1C == 0xB)) {
         return 1;
     }
@@ -1767,10 +1767,10 @@ s32 func_801475C8(Vec3f *arg0) {
 }
 #undef func_8002FC20
 
-#define func_8002FC20 func_8002FC20__func_801476E0
+#define func_8002FC20 func_8002FC20__plVecDist
 
 extern f32 func_8002FC20(f32);
-f32 func_801476E0(Vec3f *a, Vec3f *b) {
+f32 plVecDist(Vec3f *a, Vec3f *b) {
     f32 dx = a->x - b->x;
     f32 dy = a->y - b->y;
     f32 dz = a->z - b->z;
@@ -1794,7 +1794,7 @@ void plVecAdd(f32 *arg0, f32 *arg1, f32 *arg2) {
 #define func_801475C8 func_801475C8__decl1134
 s32 func_801475C8(void *);
 
-void func_80147768(void *arg0, f32 arg1) {
+void plVecSetLength(void *arg0, f32 arg1) {
     func_801475C8(arg0);
     ((f32 *) arg0)[0] = ((f32 *) arg0)[0] * arg1;
     ((f32 *) arg0)[1] = ((f32 *) arg0)[1] * arg1;
@@ -1803,13 +1803,13 @@ void func_80147768(void *arg0, f32 arg1) {
 #undef func_801475C8
 
 
-typedef struct func_801477C4_Struct {
+typedef struct plVecScale_Struct {
     f32 unk0;
     f32 unk4;
     f32 unk8;
-} func_801477C4_Struct;
+} plVecScale_Struct;
 
-void func_801477C4(func_801477C4_Struct *arg0, f32 arg1) {
+void plVecScale(plVecScale_Struct *arg0, f32 arg1) {
     arg0->unk0 = arg0->unk0 * arg1;
     arg0->unk4 = arg0->unk4 * arg1;
     arg0->unk8 = arg0->unk8 * arg1;
@@ -1817,7 +1817,7 @@ void func_801477C4(func_801477C4_Struct *arg0, f32 arg1) {
 
 
 
-void func_801477F8(s32 arg0, s32 arg1, s32 arg2)
+void plAssert(s32 arg0, s32 arg1, s32 arg2)
 {
   u32 var_v0;
   if (arg0 == 0)
@@ -1839,27 +1839,27 @@ void func_801477F8(s32 arg0, s32 arg1, s32 arg2)
 
 
 extern u8 D_8017B768[];
-extern u32 D_801816B0[];
+extern u32 gLightDls[];
 
-struct func_80147828_Inner {
+struct gobjSetDobjLights_Inner {
     u8 pad0[0x34];
     u32 unk34;
 };
 
-struct func_80147828_Node {
+struct gobjSetDobjLights_Node {
     u8 pad0[0x10];
-    struct func_80147828_Node *unk10;
+    struct gobjSetDobjLights_Node *unk10;
     u8 pad1[0x18];
-    struct func_80147828_Inner *unk2C;
+    struct gobjSetDobjLights_Inner *unk2C;
 };
 
-struct func_80147828_Owner {
+struct gobjSetDobjLights_Owner {
     u8 pad0[0x24];
-    struct func_80147828_Node *unk24;
+    struct gobjSetDobjLights_Node *unk24;
 };
 
-s32 func_80147828(struct func_80147828_Owner *arg0, u8 arg1, u8 arg2, u8 arg3) {
-    struct func_80147828_Node *var_v1;
+s32 gobjSetDobjLights(struct gobjSetDobjLights_Owner *arg0, u8 arg1, u8 arg2, u8 arg3) {
+    struct gobjSetDobjLights_Node *var_v1;
     u8 var_v0;
 
     var_v0 = 0;
@@ -1868,7 +1868,7 @@ s32 func_80147828(struct func_80147828_Owner *arg0, u8 arg1, u8 arg2, u8 arg3) {
         if (var_v1 != NULL) {
             do {
                 if (var_v0 == arg2) {
-                    var_v1->unk2C->unk34 = D_801816B0[arg1] | 0x40000000;
+                    var_v1->unk2C->unk34 = gLightDls[arg1] | 0x40000000;
                 }
                 if (var_v0 == arg3) {
                     var_v1->unk2C->unk34 = (u32) D_8017B768 | 0x40000000;
@@ -1883,22 +1883,22 @@ s32 func_80147828(struct func_80147828_Owner *arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 
-typedef struct func_801478D4_Inner {
+typedef struct gobjSetModelLights_Inner {
     u8 pad0[0xC];
     u16 unkC;
-} func_801478D4_Inner;
+} gobjSetModelLights_Inner;
 
-typedef struct func_801478D4_Struct {
+typedef struct gobjSetModelLights_Struct {
     u8 pad0[0x5C];
-    func_801478D4_Inner *unk5C;
-} func_801478D4_Struct;
+    gobjSetModelLights_Inner *unk5C;
+} gobjSetModelLights_Struct;
 
-s32 func_801478D4(func_801478D4_Struct *arg0, u8 arg1) {
-    func_801478D4_Inner *inner;
+s32 gobjSetModelLights(gobjSetModelLights_Struct *arg0, u8 arg1) {
+    gobjSetModelLights_Inner *inner;
 
     if (arg0 != NULL) {
         inner = arg0->unk5C;
-        if (func_80147828((struct func_80147828_Owner *) arg0, arg1, 0, (inner->unkC - 1) & 0xFF) != 0) {
+        if (gobjSetDobjLights((struct gobjSetDobjLights_Owner *) arg0, arg1, 0, (inner->unkC - 1) & 0xFF) != 0) {
             return 1;
         }
     }
@@ -1907,19 +1907,19 @@ s32 func_801478D4(func_801478D4_Struct *arg0, u8 arg1) {
 
 
 
-struct func_80147924_Obj { u8 pad[0x34]; u32 unk34; };
-struct func_80147924_Node {
+struct gobjResetDobjLights_Obj { u8 pad[0x34]; u32 unk34; };
+struct gobjResetDobjLights_Node {
     u8 pad0[0x10];
-    struct func_80147924_Node *unk10;
+    struct gobjResetDobjLights_Node *unk10;
     u8 pad1[0x18];
-    struct func_80147924_Obj *unk2C;
+    struct gobjResetDobjLights_Obj *unk2C;
 };
-struct func_80147924_Struct { u8 pad[0x24]; struct func_80147924_Node *unk24; };
+struct gobjResetDobjLights_Struct { u8 pad[0x24]; struct gobjResetDobjLights_Node *unk24; };
 
-s32 func_80147924(struct func_80147924_Struct *arg0, u8 arg1, u8 arg2)
+s32 gobjResetDobjLights(struct gobjResetDobjLights_Struct *arg0, u8 arg1, u8 arg2)
 {
     u8 i = 0;
-    struct func_80147924_Node *n;
+    struct gobjResetDobjLights_Node *n;
     if (arg0 != NULL) {
         n = arg0->unk24;
         if (n != NULL) {
@@ -1938,25 +1938,25 @@ s32 func_80147924(struct func_80147924_Struct *arg0, u8 arg1, u8 arg2)
 }
 
 
-struct func_801479A8_Sub {
+struct gobjClearDobjLights_Sub {
     u8 pad0[0x34];
     s32 unk34;
 };
 
-struct func_801479A8_Node {
+struct gobjClearDobjLights_Node {
     u8 pad0[0x10];
-    struct func_801479A8_Node *unk10;
+    struct gobjClearDobjLights_Node *unk10;
     u8 pad1[0x18];
-    struct func_801479A8_Sub *unk2C;
+    struct gobjClearDobjLights_Sub *unk2C;
 };
 
-struct func_801479A8_Arg {
+struct gobjClearDobjLights_Arg {
     u8 pad0[0x24];
-    struct func_801479A8_Node *unk24;
+    struct gobjClearDobjLights_Node *unk24;
 };
 
-s32 func_801479A8(struct func_801479A8_Arg *arg0) {
-    struct func_801479A8_Node *var_v0;
+s32 gobjClearDobjLights(struct gobjClearDobjLights_Arg *arg0) {
+    struct gobjClearDobjLights_Node *var_v0;
 
     if (arg0 != NULL) {
         var_v0 = arg0->unk24;
@@ -1972,7 +1972,7 @@ s32 func_801479A8(struct func_801479A8_Arg *arg0) {
 }
 
 
-struct func_801479E0_Struct {
+struct lightObjCreate_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -1980,21 +1980,21 @@ struct func_801479E0_Struct {
     s32 unk10;
 };
 
-struct func_801479E0_Obj {
+struct lightObjCreate_Obj {
     u8 pad[0x10];
     s32 unk10;
     u8 pad2[0x7C];
     s32 unk90;
 };
 
-void *func_8012C4D0(s32, struct func_801479E0_Struct, s32);
-extern struct func_801479E0_Struct D_80181A70;
+void *func_8012C4D0(s32, struct lightObjCreate_Struct, s32);
+extern struct lightObjCreate_Struct gLightObjDesc;
 extern s32 D_801BBC2C;
 
-s32 func_801479E0(s32 arg0) {
-    struct func_801479E0_Obj *temp_v0;
+s32 lightObjCreate(s32 arg0) {
+    struct lightObjCreate_Obj *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, D_80181A70, 3);
+    temp_v0 = func_8012C4D0(D_801BBC2C, gLightObjDesc, 3);
     if (temp_v0 != NULL) {
         temp_v0->unk90 = arg0;
         temp_v0->unk10 = 1;
@@ -2004,27 +2004,27 @@ s32 func_801479E0(s32 arg0) {
 }
 
 
-void func_80005700(s32 arg0);
+void gobjDestroy(s32 arg0);
 s32 gobjFind(s32 arg0);
 
-s32 func_80147A6C(void) {
+s32 lightObjDestroy(void) {
     s32 temp_v0;
 
     temp_v0 = gobjFind(1);
     if (temp_v0 != 0) {
-        func_80005700(temp_v0);
+        gobjDestroy(temp_v0);
         return 1;
     }
     return 0;
 }
 
 
-extern u8 D_80181590[];
+extern u8 gLights[];
 
 
 
 
-void func_80147AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void lightSetAmbient(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (&arg0 == NULL) {
         arg0 = 0;
     }
@@ -2038,18 +2038,18 @@ void func_80147AA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         arg3 = 0;
     }
     arg0 = arg0 & 0xFF;
-    (D_80181590 + arg0 * 24)[4] = arg1;
-    (D_80181590 + arg0 * 24)[0] = arg1;
-    (D_80181590 + arg0 * 24)[5] = arg2;
-    (D_80181590 + arg0 * 24)[1] = arg2;
-    (D_80181590 + arg0 * 24)[6] = arg3;
-    (D_80181590 + arg0 * 24)[2] = arg3;
+    (gLights + arg0 * 24)[4] = arg1;
+    (gLights + arg0 * 24)[0] = arg1;
+    (gLights + arg0 * 24)[5] = arg2;
+    (gLights + arg0 * 24)[1] = arg2;
+    (gLights + arg0 * 24)[6] = arg3;
+    (gLights + arg0 * 24)[2] = arg3;
 }
 
 
 
 
-typedef struct func_80147AF0_Struct {
+typedef struct lightSetColor_Struct {
     u8 pad0[8];
     u8 a8;
     u8 a9;
@@ -2059,12 +2059,12 @@ typedef struct func_80147AF0_Struct {
     u8 aD;
     u8 aE;
     u8 pad2[9];
-} func_80147AF0_Struct;
+} lightSetColor_Struct;
 
-void func_80147AF0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
-    func_80147AF0_Struct *entry;
+void lightSetColor(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
+    lightSetColor_Struct *entry;
 
-    entry = (func_80147AF0_Struct *)(arg0 * 0x18 + D_80181590);
+    entry = (lightSetColor_Struct *)(arg0 * 0x18 + gLights);
     entry->aC = arg1;
     entry->a8 = arg1;
     entry->aD = arg2;
@@ -2074,20 +2074,20 @@ void func_80147AF0(u8 arg0, u8 arg1, u8 arg2, u8 arg3) {
 }
 
 
-void func_80147B38(u8 arg0, s8 arg1, s8 arg2, s8 arg3) {
+void lightAddAmbient(u8 arg0, s8 arg1, s8 arg2, s8 arg3) {
     u8 *p;
 
-    p = D_80181590 + arg0 * 0x18;
+    p = gLights + arg0 * 0x18;
     p[0] = p[4] += arg1;
     p[1] = p[5] += arg2;
     p[2] = p[6] += arg3;
 }
 
 
-void func_80147BB0(u8 arg0, s8 arg1, s8 arg2, s8 arg3) {
+void lightAddColor(u8 arg0, s8 arg1, s8 arg2, s8 arg3) {
     u8 *temp_v0;
 
-    temp_v0 = D_80181590 + arg0 * 0x18;
+    temp_v0 = gLights + arg0 * 0x18;
     temp_v0[0x8] = (temp_v0[0xC] += arg1);
     temp_v0[0x9] = (temp_v0[0xD] += arg2);
     temp_v0[0xA] = (temp_v0[0xE] += arg3);
@@ -2095,15 +2095,15 @@ void func_80147BB0(u8 arg0, s8 arg1, s8 arg2, s8 arg3) {
 
 
 
-struct func_80147C28_Struct {
+struct lightSetDir_Struct {
     u8 pad0[0x10];
     s8 unk10;
     s8 unk11;
     s8 unk12;
 };
 
-void func_80147C28(s32 arg0, s8 arg1, s8 arg2, s8 arg3) {
-    struct func_80147C28_Struct *temp_v0;
+void lightSetDir(s32 arg0, s8 arg1, s8 arg2, s8 arg3) {
+    struct lightSetDir_Struct *temp_v0;
 
     if (&arg0 == NULL) {
         arg0 = 0;
@@ -2118,63 +2118,63 @@ void func_80147C28(s32 arg0, s8 arg1, s8 arg2, s8 arg3) {
         arg3 = 0;
     }
     arg0 = arg0 & 0xFF;
-    temp_v0 = (struct func_80147C28_Struct *) (D_80181590 + arg0 * 24);
+    temp_v0 = (struct lightSetDir_Struct *) (gLights + arg0 * 24);
     temp_v0->unk10 = arg1;
     temp_v0->unk11 = arg2;
     temp_v0->unk12 = arg3;
 }
 
 
-extern void func_800058DC(void *a0, void *a1);
-#define func_80005E44 func_80005E44__decl1023
-extern void *func_80005E44(s32, void *);
-#define func_80006214 func_80006214__decl1024
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *a0, void *a1);
+#define dobjCreate dobjCreate__decl1023
+extern void *dobjCreate(s32, void *);
+#define gobjCollectDobjs gobjCollectDobjs__decl1024
+extern s32 gobjCollectDobjs(void *);
 extern u8 D_80164F40[];
 extern u8 D_801815F0[];
-extern void func_80147D48(s32 arg0, s32 arg1);
+extern void lightObjIdle(s32 arg0, s32 arg1);
 
-struct func_80147C7C_Struct {
+struct lightObjInit_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
 
-struct func_80147C7C_Arg0 {
+struct lightObjInit_Arg0 {
     u8 pad0[0x90];
     s32 unk90;
 };
 
-struct func_80147C7C_Node {
+struct lightObjInit_Node {
     u8 pad0[0x30];
     void *unk30;
 };
 
-struct func_80147C7C_Arg1 {
-    struct func_80147C7C_Node *unk0;
-    struct func_80147C7C_Node *unk4;
+struct lightObjInit_Arg1 {
+    struct lightObjInit_Node *unk0;
+    struct lightObjInit_Node *unk4;
 };
 
-void func_80147C7C(struct func_80147C7C_Arg0 *arg0, struct func_80147C7C_Arg1 *arg1) {
-    struct func_80147C7C_Struct sp20;
+void lightObjInit(struct lightObjInit_Arg0 *arg0, struct lightObjInit_Arg1 *arg1) {
+    struct lightObjInit_Struct sp20;
 
-    sp20 = *(struct func_80147C7C_Struct *) D_80164F40;
+    sp20 = *(struct lightObjInit_Struct *) D_80164F40;
     sp20.unk4 = arg0->unk90 + 1;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
-    ((struct func_80147C7C_Node *) arg1->unk0->unk30)->unk30 = D_801815F0;
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
+    ((struct lightObjInit_Node *) arg1->unk0->unk30)->unk30 = D_801815F0;
     sp20.unk4 = arg0->unk90 - 1;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
-    ((struct func_80147C7C_Node *) arg1->unk4->unk30)->unk30 = D_8017B768;
-    func_800058DC(arg0, (void *) func_80147D48);
-#undef func_80005E44
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
+    ((struct lightObjInit_Node *) arg1->unk4->unk30)->unk30 = D_8017B768;
+    gobjSetMidProc(arg0, (void *) lightObjIdle);
+#undef dobjCreate
 }
-#undef func_80006214
+#undef gobjCollectDobjs
 
 
-void func_80147D48(s32 arg0, s32 arg1) {
+void lightObjIdle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -2201,4 +2201,4 @@ const u8 D_8018F840[0x150] =
 
 /* Readonly objects, formerly frozen rodata_801451C0. */
 const f32 D_8018F990[1] = { 0.6499999761581421f };
-/* hh-owned-pool func_80146894 8018F994 8018F99C */
+/* hh-owned-pool hudGaugeCreateDial 8018F994 8018F99C */

@@ -1,5 +1,5 @@
 #include "context.h"
-extern struct func_802438E4_Table D_802484A0;
+extern struct obj035Think_Table D_802484A0;
 extern const u8 D_8024A8DC[];
 extern f32 D_8024AB24;
 extern f32 D_8024AB28;
@@ -17,7 +17,7 @@ void func_80245BF8(struct func_80245B2C_Obj *arg0, s32 arg1) {
         if ((func_8011AAF4(D_8024A8DC, 0x519, arg0, 0, 1, 4294967296.0f, 144.0f, ((-146.5f)), ((-334.5f)), 4.0f, sp58.x, sp58.y, sp58.z, 0.0f, 35.0f, -1, -1) == 0) && (arg0->unk30 & 4)) {
             func_80127430(((f32 *)((struct func_80246478_Obj *)arg0)->unk24->unk2C)[1], ((f32 *)((struct func_80246478_Obj *)arg0)->unk24->unk2C)[2], ((s32 *)((struct func_80246478_Obj *)arg0)->unk24->unk2C)[3], 0x13D, (1.2000000476837158f), 1.0f);
             c->unk78 = 1;
-            func_800058DC(arg0, func_80245D74);
+            gobjSetMidProc(arg0, func_80245D74);
         }
     }
 }

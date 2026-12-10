@@ -18,10 +18,10 @@ struct func_801FA8A0_Obj {
 
 extern s32 func_80126B14(void *, void *, u16, s32);
 extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
-extern void func_80145390(s32);
+extern void dobjResetPulsePhases(s32);
 extern u8 D_80216F30[];
 extern void func_8012C89C(s32, s32, s32, s32);
-extern void func_80145310(s32, s32, s32);
+extern void dobjSetPaletteColors(s32, s32, s32);
 struct func_801FAAA4_Struct;
 void func_801FAAA4(struct func_801FAAA4_Struct *arg0, s32 arg1);
 
@@ -32,8 +32,8 @@ void func_801FA8A0(struct func_801FA8A0_Obj *arg0, struct func_801FA8A0_Outer **
     if (func_80126B14(arg0, func_80126EAC,arg0->unk72, 0x227) != 0) {
         func_8001F74C(arg0);
         sp28.unk4 =0x80000600;
-        func_80005E44(arg0, &sp28);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp28);
+        gobjCollectDobjs(arg0);
         func_8012C89C((s32)arg0, 0, 0x227, 2);
         func_8012D8C8(arg0, 0x227, 1, 0.1f, 1, 0);
         (*arg1)->unk30->unk24 |= 0x300;
@@ -47,10 +47,10 @@ void func_801FA8A0(struct func_801FA8A0_Obj *arg0, struct func_801FA8A0_Outer **
         (*arg1)->unk30->unk10 = 0;
         (*arg1)->unk30->unk12 = ((struct func_801FA8A0_G *)D_802170B0)->unk24->unk30->unk12;
         (*arg1)->unk30->unk14 = 0;
-        func_80145310((s32)*arg1, 3, 3);
+        dobjSetPaletteColors((s32)*arg1, 3, 3);
         (*arg1)->unk30->unk4B = 0x96;
         arg0->unk92 = -0x800;
-        func_80145390(0x1800);
-        func_800058DC((s32)arg0, func_801FAAA4);
+        dobjResetPulsePhases(0x1800);
+        gobjSetMidProc((s32)arg0, func_801FAAA4);
     }
 }

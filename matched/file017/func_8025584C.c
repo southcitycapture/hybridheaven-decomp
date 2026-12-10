@@ -1,12 +1,12 @@
 #include "common.h"
 extern s32 D_8025DE24;
-extern s32 func_80005670();
-extern void func_800058DC(void *, void *);
+extern s32 gobjCreateChild();
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 typedef struct func_80255B30_A0 {
     u8 pad0[0x40]; f32 unk40; f32 unk44; f32 unk48;
     u8 pad4C[0x92 - 0x4C]; u16 unk92; u8 pad94[4];
@@ -46,11 +46,11 @@ void func_8025584C(func_8025584C_Struct *arg0, void *arg1) {
     if (sp70 < 0x3C) {
         func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10navidemo.c", 0x4F8, arg0, 0, 2, 0.8f, -91.0f, 21.0f, -8.0f, 4294967296.0f, 1.0f, 11.0f, 4.0f, zero, 55.0f, -1, -1);
         if ((sp70 % 6) == 0) {
-            randomAngle = func_8012C6B4(0x2000);
+            randomAngle = randInt(0x2000);
             temp_fv0 = (f32) randomAngle;
             sp74 = temp_fv0;
             sp64 = func_8001EAD0((s16) (s32) temp_fv0);
-            sp68 = func_8012C6B4(0xB4);
+            sp68 = randInt(0xB4);
             func_80380F94((f32) (((f64) sp64 * 5.0) + (f64) arg0->unk98), (f32) (((((f64) (f32) sp68 / 10.0) + (f64) arg0->unk9C) - 9.0) + 43.0), (f32) (((f64) func_8001EB64((s16) (s32) sp74) * 5.0) + (f64) arg0->unkA0), zero, zero, zero, 6);
         }
     }
@@ -58,8 +58,8 @@ void func_8025584C(func_8025584C_Struct *arg0, void *arg1) {
         func_80133980(0x13B);
         func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a05_s10navidemo.c", 0x509, arg0, 0, 1, zero, -90.0f, 12.0f, -30.0f, zero, -43.0f, 15.0f, 15.0f, zero, 55.0f, -1, -1);
         arg0->unk92 = 0;
-        D_8025DE24 = func_80005670(arg0, D_8025975C);
-        func_80020718(0x18F);
-        func_800058DC(arg0, func_80255B30);
+        D_8025DE24 = gobjCreateChild(arg0, D_8025975C);
+        sndPlay(0x18F);
+        gobjSetMidProc(arg0, func_80255B30);
     }
 }

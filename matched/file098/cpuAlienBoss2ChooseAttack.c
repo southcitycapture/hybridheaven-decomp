@@ -1,7 +1,7 @@
 #include "context.h"
 extern void func_802294BC();
-extern void func_80229CE0();
-extern s32 func_8022B640();
+extern void battleCpuPickTechnique();
+extern s32 battleRand();
 typedef struct cpuAlienBoss2ChooseAttack_StructA {
     u8 pad0[0x9A];
     s16 unk9A;
@@ -31,7 +31,7 @@ s32 cpuAlienBoss2ChooseAttack(cpuAlienBoss2ChooseAttack_StructA *arg0, cpuAlienB
     if (arg1->flag != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = arg0->unk9A | 2;
-        func_80229CE0(arg0, arg1, (u8)func_8022B640(2));
+        battleCpuPickTechnique(arg0, arg1, (u8)battleRand(2));
     } else if ((arg1->unk2 < (arg1->unk0 / 5)) && (arg0->unkA0 != 0)) {
         arg1->unk2D8 = 0xB;
         arg1->unk2D9 = 3;
@@ -42,13 +42,13 @@ s32 cpuAlienBoss2ChooseAttack(cpuAlienBoss2ChooseAttack_StructA *arg0, cpuAlienB
         arg0->unk9A = 8;
     } else if ((f64)*(f32 *)(&D_801BC3D8 + 0x3A8) > 20.0) {
         arg1->unk2D8 = 0x13;
-        arg1->unk2D9 = func_8022B640(5);
-    } else if (func_8022B640(2) == 0) {
+        arg1->unk2D9 = battleRand(5);
+    } else if (battleRand(2) == 0) {
         arg1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else {
         arg1->unk2D8 = 1;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     }
     arg0->unkA1 = arg1->unk2D8;
     arg0->unkA2 = arg1->unk2D9;

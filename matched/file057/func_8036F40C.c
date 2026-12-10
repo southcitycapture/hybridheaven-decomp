@@ -18,12 +18,12 @@ void func_8036F40C(arg0, arg1)
     b = (u8 *)s;
     a3 = ((func_8036EBB8_Actor *)arg0)->unk5C;
     if (s->unk2 <= 0 || s->b1 != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (D_801BBBF0.unk1031 != 0xF) {
         if ((*(u16 *)(b + 0x30) & 7) == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         b[0x390] = 2;

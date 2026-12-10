@@ -17,10 +17,10 @@ extern s32 func_80126A0C(s32, s32, s32);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern void func_8012D918(s32, s32, s32, u8, s32);
 extern s32 func_8000C3B0(void *);
-extern void func_801451C0(void *, s32);
+extern void dobjSetPaletteColor(void *, s32);
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801C2DB8(s32 arg0, func_801C2DB8_O **A) {
     func_801C2DB8_V spE8;
     func_801C2DB8_Tab sp5C;
@@ -31,8 +31,8 @@ void func_801C2DB8(s32 arg0, func_801C2DB8_O **A) {
     if (func_80126A0C(arg0, 0x74, 0) != 0) {
         i = 0;
         do {
-            func_80005E44((void *)arg0, &spE8);
-            func_80006214((void *)arg0);
+            dobjCreate((void *)arg0, &spE8);
+            gobjCollectDobjs((void *)arg0);
             func_8012C89C(arg0, i, 3, 4);
             func_8012D918(arg0, 0x228, 0x2F, i, 0);
             A[i]->unk30->unk24 = 0x12;
@@ -44,10 +44,10 @@ void func_801C2DB8(s32 arg0, func_801C2DB8_O **A) {
             A[i]->unk30->unk1C = sp5C.r[i].f[4];
             A[i]->unk30->unk20 = 0.009999999776482582f;
             A[i]->unk30->unk12 = 0x800;
-            func_801451C0(A[i], 3);
+            dobjSetPaletteColor(A[i], 3);
             i++;
         } while (i < 7);
-        func_80145390(0);
-        func_800058DC(arg0, func_801C2FDC);
+        dobjResetPulsePhases(0);
+        gobjSetMidProc(arg0, func_801C2FDC);
     }
 }

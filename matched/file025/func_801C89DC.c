@@ -1,5 +1,5 @@
 #include "common.h"
-extern void *func_80005670(s32, void *);
+extern void *gobjCreateChild(s32, void *);
 extern u8 func_8038D8B8[];
 
 
@@ -23,7 +23,7 @@ s32 func_801C89DC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, u1
     func_801C89DC_Struct *temp_v0;
     f32 duration;
 
-    temp_v0 = func_80005670(*(s32 *)(func_8038D8B8 + 0x14), D_801DA760);
+    temp_v0 = gobjCreateChild(*(s32 *)(func_8038D8B8 + 0x14), D_801DA760);
     if (temp_v0 == NULL) {
         return 0;
     }

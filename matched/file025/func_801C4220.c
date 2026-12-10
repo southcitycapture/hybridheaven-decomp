@@ -61,8 +61,8 @@ void func_801C4220(func_801C4220_Struct *arg0, func_801C4220_Struct2 **arg1)
   u16 new_var;
   new_var = arg0->unkB2;
   D_801DA2F8 = D_801DA234[new_var];
-  func_80005E44(arg0, D_801DA2F4);
-  func_80006214(arg0);
+  dobjCreate(arg0, D_801DA2F4);
+  gobjCollectDobjs(arg0);
   func_8012C89C(arg0, 0, 0xA7, 0);
   func_8012CF8C(arg0, ((u8 *) (*arg1)->unk30) + 0x40, 0x2DD, 0);
   (*arg1)->unk30->unk4 = arg0->unk90;
@@ -84,5 +84,5 @@ void func_801C4220(func_801C4220_Struct *arg0, func_801C4220_Struct2 **arg1)
   (*arg1)->unk30->unk1C = (arg0->unkA7 * 0.0625f) * 1.5f;
   (*arg1)->unk30->unk20 = 1.0f;
   (*arg1)->unk30->unk30 = ((s32) D_801D8FA0) | 0x40000000;
-  func_800058DC(arg0, (void *) func_801C44F4);
+  gobjSetMidProc(arg0, (void *) func_801C44F4);
 }

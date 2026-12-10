@@ -12,13 +12,13 @@ struct func_801F3FFC_Node {
 extern struct func_801F3FFC_Node *D_801BBCD0;
 extern s32 D_801F3C90(void *, f32, f32, s32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void *D_8021AFE4;
-extern s32 func_80005670();
-void func_800058DC(void *, s32);                    /* extern */
+extern s32 gobjCreateChild();
+void gobjSetMidProc(void *, s32);                    /* extern */
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern void func_80130AA0(s32, u16, s32, f32 *, f32 *, f32 *);
+extern void mathRotVecEuler(s32, u16, s32, f32 *, f32 *, f32 *);
 extern void plVecAdd(f32 *, f32 *, f32 *);
-extern void func_80147AA8(s32, s32, s32, s32);
-extern void func_80147AF0(s32, s32, s32, s32);
+extern void lightSetAmbient(s32, s32, s32, s32);
+extern void lightSetColor(s32, s32, s32, s32);
 typedef struct func_801F4620_Struct {
     f32 unk0;
     f32 unk4;
@@ -66,8 +66,8 @@ void func_801F7638(func_801F7638_StructObj *arg0, s32 arg1) {
     if (arg0->timer >= 80) {
         arg0->timer = 80;
     }
-    func_80147AF0(0, arg0->timer & 0xFF, 0, 0);
-    func_80147AA8(0, 20, 20, 50);
+    lightSetColor(0, arg0->timer & 0xFF, 0, 0);
+    lightSetAmbient(0, 20, 20, 50);
     D_8013A334(&vec.unk0, arg1, data, 6);
     y = (0.15f);
     if (D_801F3C90(arg0, 0.3f, y,
@@ -76,20 +76,20 @@ void func_801F7638(func_801F7638_StructObj *arg0, s32 arg1) {
                    ((func_801F7638_StructPos *)D_801BBCD0->unk2C)->z, y,
                    vec.unk0, vec.unk4, vec.unk8, y, 30.0f) != 0) {
         func_801F4620(&vec2, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 10.0f);
-        func_80130AA0(0, arg0->mid->pos->angle, 0, &vec2.unk0, &vec2.unk4, &vec2.unk8);
-        func_80130AA0(0, 0x31C, 0, &vec2.unk0, &vec2.unk4, &vec2.unk8);
+        mathRotVecEuler(0, arg0->mid->pos->angle, 0, &vec2.unk0, &vec2.unk4, &vec2.unk8);
+        mathRotVecEuler(0, 0x31C, 0, &vec2.unk0, &vec2.unk4, &vec2.unk8);
         y = arg0->mid->pos->y + 8.0f;
         vec2.unk0 += arg0->mid->pos->x.f;
         vec2.unk4 += y;
         vec2.unk8 += arg0->mid->pos->z;
         func_801F4620(&vec3, vec2.unk0, vec2.unk4, vec2.unk8,
                       arg0->mid->pos->x.f, y, arg0->mid->pos->z);
-        func_80130AA0(0, 0x5B, 0, &vec3.unk0, &vec3.unk4, &vec3.unk8);
+        mathRotVecEuler(0, 0x5B, 0, &vec3.unk0, &vec3.unk4, &vec3.unk8);
         plVecAdd(&vec2.unk0, &vec3.unk0, &vec3.unk0);
         func_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x6CF,
                       arg0, 0, 1, 3.0f, vec2.unk0, vec2.unk4, vec2.unk8, 3.0f,
                       vec3.unk0, vec3.unk4 - 2.0f, vec3.unk8, 0.0f, 35.0f, -1, -1);
-        D_8021AFE4 = (void *)func_80005670(arg0, D_80216E68);
-        func_800058DC(arg0, (s32)func_801F7928);
+        D_8021AFE4 = (void *)gobjCreateChild(arg0, D_80216E68);
+        gobjSetMidProc(arg0, (s32)func_801F7928);
     }
 }

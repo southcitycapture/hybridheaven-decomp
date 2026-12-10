@@ -15,7 +15,7 @@ struct func_802432D4_Struct_A {
     struct func_802432D4_Struct_M *m;
 };
 
-void func_8024345C(s32 arg0, s32 arg1);
+void obj139WaitFlag1A2(s32 arg0, s32 arg1);
 
 void func_802432D4(s32 arg0, struct func_802432D4_Struct_A *arg1) {
     arg1->m->p->a += 1;
@@ -44,6 +44,6 @@ void func_802432D4(s32 arg0, struct func_802432D4_Struct_A *arg1) {
     }
     if (arg1->m->p->a == 0x82 && arg1->m->p->b == 2 && arg1->m->p->c == 2 &&
         ((u8 *)&D_801BBBF0)[0xF23] == 0x96 && ((u8 *)&D_801BBBF0)[0xF24] == 2 && ((u8 *)&D_801BBBF0)[0xF25] == 2) {
-        func_800058DC(arg0, (void *)func_8024345C);
+        gobjSetMidProc(arg0, (void *)obj139WaitFlag1A2);
     }
 }

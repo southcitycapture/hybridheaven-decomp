@@ -2,10 +2,10 @@
 extern u8 D_801BBBF0[];
 extern void D_801C4058(void *, f32, f32, s32);
 extern s32 D_8025DE00;
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_801515B0(void *, u8, u8);
 extern s32 func_801516CC(s32);
 typedef struct func_8024F4F0_Inner {
@@ -136,7 +136,7 @@ void func_802504AC(func_8024FB5C_Ctx *arg0, func_8024F4F0_Args *arg1) {
     }
     if (*framep >= 0x34) {
         if (*framep == 0x34) {
-            func_80020718(0x186);
+            sndPlay(0x186);
         }
         if ((u32)(*framep % 4) < 1U) {
             func_80380F94(125.0f, 0.0f, -142.0f, 0.0f, 0.0f, 0.0f, 0xB);
@@ -172,7 +172,7 @@ void func_802504AC(func_8024FB5C_Ctx *arg0, func_8024F4F0_Args *arg1) {
             G.unk29C = 5.0f;
             G.unk2A0 = 200.0f;
             arg0->unk3C = 0;
-            func_800058DC(arg0, func_80250730);
+            gobjSetMidProc(arg0, func_80250730);
         }
     }
 }

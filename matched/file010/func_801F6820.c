@@ -40,7 +40,7 @@ extern s32 func_801C3B3C();
 extern s32 func_801F3FFC(void *, f32);
 extern s32 func_801F53E8();
 extern void func_801F5230();
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_801F70E0();
 extern s32 func_801F55EC();
 extern s32 func_801F442C(void *, f32);
@@ -58,7 +58,7 @@ void func_801F6820(struct func_801F6820_Struct *arg0, s32 arg1) {
         if (func_801F3FFC(arg0, arg0->unkAE) != 0) {
             arg0->unkAF = func_801F53E8((s32)arg0);
             func_801F5230(arg0);
-            func_800058DC(arg0, (s32)func_801F70E0);
+            gobjSetMidProc(arg0, (s32)func_801F70E0);
             return;
         }
     }

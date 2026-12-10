@@ -16,6 +16,6 @@ void func_80245244(struct func_80245244_Obj *arg0, s32 arg1) {
     if (D_801BBFAC[0x78] != 2) {
         child->unk78 = 1;
         arg0->unk94 = arg0->unkA4;
-        func_800058DC(arg0, func_80245290);
+        gobjSetMidProc(arg0, func_80245290);
     }
 }

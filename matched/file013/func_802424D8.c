@@ -9,7 +9,7 @@ extern u8 func_802425F4[];
 
 void func_802424D8(struct func_802424D8_S *arg0, struct func_802424D8_R *arg1) {
     struct func_802424D8_C *c;
-    extern void func_800058DC();
+    extern void gobjSetMidProc();
     extern void func_80133980();
     c = ((struct func_802424D8_R2 *)arg1)->unk8->unk30;
     c->unkC = c->unkC + (0.16666666666666666);
@@ -32,6 +32,6 @@ void func_802424D8(struct func_802424D8_S *arg0, struct func_802424D8_R *arg1) {
         arg1->unk0->unk22 = 0;
         arg1->unk4->unk22 = 0;
         arg1->unk8->unk22 = 0;
-        func_800058DC(arg0, func_802425F4, arg1);
+        gobjSetMidProc(arg0, func_802425F4, arg1);
     }
 }

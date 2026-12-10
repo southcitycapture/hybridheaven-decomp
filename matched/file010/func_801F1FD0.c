@@ -44,7 +44,7 @@ typedef struct {
     obj012Main_StructE0 *unkE0;
 } obj012Main_StructG;
 #define GG ((obj012Main_StructG *)&D_801BBBF0)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 void func_801F28C4(s32 arg0, s32 arg1);
 void func_801F38B8(f32 arg0);
 
@@ -108,7 +108,7 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
     if (func_8012AAE8(arg0, n->unk4, y, n->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5f;
         ((func_801F1FD0_StructMid *)D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
-        func_800058DC((void *)arg0, func_801F28C4);
+        gobjSetMidProc((void *)arg0, func_801F28C4);
     } else {
         GG->unkE0->unk2C->unk8 = (arg0->unkA0 + arg0->unk24->unk30->unk8) + 1.0;
     }

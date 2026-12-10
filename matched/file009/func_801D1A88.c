@@ -35,7 +35,7 @@ void func_801D1A88(func_801D1A88_Struct *arg0, func_801D1A88_StructA **arg1) {
     fs1 = func_8001EAD0(arg0->unk98);
     sp53 = 0;
     if (func_801CE0E8(arg0, &sp53) == 0) {
-        s4 = func_8012C6B4(0x2000);
+        s4 = randInt(0x2000);
         for (i = 0; i < arg0->unk94; i++) {
             s2 = i << 13;
             s0 = arg1[i]->unk30;
@@ -45,6 +45,6 @@ void func_801D1A88(func_801D1A88_Struct *arg0, func_801D1A88_StructA **arg1) {
             v = func_8001EAD0((s16)(s2 / arg0->unk94 + s4));
             s0->unk8 = s0->unk8 + arg0->unk88 * v;
         }
-        func_800058DC(arg0, (s32)func_801CE7A8);
+        gobjSetMidProc(arg0, (s32)func_801CE7A8);
     }
 }

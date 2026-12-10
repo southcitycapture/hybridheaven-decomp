@@ -38,7 +38,7 @@ extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s16 func_8012C6B4(s32);
+extern s16 randInt(s32);
 extern f32 func_8012FFDC(f32, f32, f32, f32, f32, f32);
 extern s32 func_80150584(void);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
@@ -64,7 +64,7 @@ void obj109Main(obj109Main_Struct *arg0, s32 arg1) {
     f32 sc[2];
 
     if ((arg0->unk38->unk10 >> 0x18) != 2 && arg0->unk94 == 0 && func_80150584() == 0) {
-        func_80020718(0x1A0);
+        sndPlay(0x1A0);
         arg0->unk94 = 1;
     }
     if ((arg0->unk38->unk10 >> 0x18) != 2) {
@@ -77,11 +77,11 @@ void obj109Main(obj109Main_Struct *arg0, s32 arg1) {
     }
     if ((arg0->unk38->unk10 >> 0x18) != 2) {
         if (!(arg0->unk3C++ & 1)) {
-            sp76 = func_8012C6B4(0x2000);
-            sp7C = func_8012C6B4(0x3E8) / 100.0;
+            sp76 = randInt(0x2000);
+            sp7C = randInt(0x3E8) / 100.0;
             sc[0] = func_8001EAD0((s32)sp76);
             sc[1] = func_8001EB64((s32)sp76);
-            r = func_8012C6B4(0x46);
+            r = randInt(0x46);
             func_80129FB8(sc[0] * sp7C + POS(unk6), arg0->unk90 + POS(unk8) + 4.0, sc[1] * sp7C + POS(unkA), 0.0f, 0.800000012f, 0.0f, 0.0f, 0x38, 0x26, 0, 0x32, 0x32, 0x32, 0xB4, -4, r / 1000.0 + 0.15, 0xB, 0);
         }
     }

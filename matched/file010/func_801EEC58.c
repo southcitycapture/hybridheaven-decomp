@@ -52,7 +52,8 @@ extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 extern void func_8013A28C(s32, func_801E74DC_Sub);
@@ -113,8 +114,8 @@ typedef struct func_801EEC58_StructAngles {
 
 #define G (*(func_801EEC58_StructGlobal *)&D_801BBBF0)
 #define P G.obj->pos
-extern s32 func_80130F74(f32 *);
-extern void func_801311F8(u16 *, f32 *, s32, u16, s32);
+extern s32 mathVecNormalize(f32 *);
+extern void mathEulerOnNormal(u16 *, f32 *, s32, u16, s32);
 
 void func_801EEC58(func_801EEC58_StructArg *arg0, s32 arg1, func_801E74DC_Arg2 *arg2, u16 arg3) {
     func_801EEC58_StructAngles angles;
@@ -184,9 +185,9 @@ void func_801EEC58(func_801EEC58_StructArg *arg0, s32 arg1, func_801E74DC_Arg2 *
             if (V0 == 0.0 && V2 == 0.0) {
                 arg0->x = arg0->x * 0.95;
                 arg0->z = arg0->z * 0.95;
-                func_80011380(arg1, (u16 *)((u8 *)anim + 6));
+                func_80011380(arg1, &anim->unk6);
             } else {
-                func_800113D0(arg1, (u8 *)anim + 6);
+                func_800113D0(arg1, &anim->unk6);
             }
             if (V0 == 0.0 && V2 == 0.0) {
                 if (arg0->z*arg0->z + arg0->x*arg0->x < 0.01) {
@@ -202,8 +203,8 @@ void func_801EEC58(func_801EEC58_StructArg *arg0, s32 arg1, func_801E74DC_Arg2 *
                     return;
                 }
             }
-            func_80130F74(vec);
-            func_801311F8(rot, vec, 0, (P->ry >> 3) & 0xFFFF, 0);
+            mathVecNormalize(vec);
+            mathEulerOnNormal(rot, vec, 0, (P->ry >> 3) & 0xFFFF, 0);
             for (i = 0; ; ) {
                 rotp = &rot[i++];
                 *rotp = (f64)(u32)*rotp * 0.3515625;

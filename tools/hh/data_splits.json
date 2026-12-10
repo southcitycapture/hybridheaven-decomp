@@ -11,7 +11,7 @@
       "0x80163740",
       "0x10"
     ],
-    "function": "func_8010DD4C"
+    "function": "camChangeMain"
   },
   "file008/8010F6E0": {
     "span": [
@@ -32,7 +32,7 @@
       "0x80163840",
       "0x30"
     ],
-    "function": "func_8010EA78"
+    "function": "cam_free_main"
   },
   "file012/80242D80": {
     "span": [
@@ -144,9 +144,9 @@
       "0x3B0"
     ],
     "storage": "tools/hh/data_storage/file011/8023A210.c",
-    "function": "func_8023BA64",
+    "function": "battleCmdCButtonLevelChange",
     "after": {
-      "func_8023BA64": "tools/hh/data_storage/file011/8023A210.after_8023BA64.c"
+      "battleCmdCButtonLevelChange": "tools/hh/data_storage/file011/8023A210.after_8023BA64.c"
     }
   },
   "file057/8037AAC0": {

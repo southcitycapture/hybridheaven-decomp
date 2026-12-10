@@ -19,7 +19,7 @@ typedef struct func_80246E60_StructGlobal {
     s32 unk8;
 } func_80246E60_StructGlobal;
 extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern s32 func_80244AB0();
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -56,7 +56,7 @@ void func_802472C8(func_802472C8_StructO *arg0, s32 arg1) {
         if ((func_8012CE9C(arg1, sp5C, D_80258F6C, 0xA) == 0) && (func_80010550(arg1, sp5C) != 0)) {
             sp5C->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            func_800058DC(arg0, func_80247420);
+            gobjSetMidProc(arg0, func_80247420);
         }
     }
 }

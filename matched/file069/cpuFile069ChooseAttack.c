@@ -1,8 +1,8 @@
 #include "context.h"
 
 extern void func_802294BC(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 typedef struct cpuFile069ChooseAttack_StructA {
     u8 pad0[0x9A];
@@ -37,17 +37,17 @@ void cpuFile069ChooseAttack(void *arg0, void *arg1, void *arg2) {
     } else if ((b->unk38 >> 31) != 0) {
         b->unk2D8 = 2;
         a->unk9A = 2;
-        func_80229CE0(a, b, 1);
+        battleCpuPickTechnique(a, b, 1);
     } else if ((*(f32 *)(D_801BC3D8 + 0x3A8) > 30.0f) && !(b->unkA6 & 4)) {
         b->unk2D8 = 11;
         b->unk2D9 = 31;
         a->unk9A |= 0x100;
-    } else if ((func_8022B640(2) == 0) && (b->unk2 < b->unk0 / 5)) {
+    } else if ((battleRand(2) == 0) && (b->unk2 < b->unk0 / 5)) {
         b->unk2D8 = 0;
-        func_80229CE0(a, b, 2);
+        battleCpuPickTechnique(a, b, 2);
     } else {
         b->unk2D8 = 1;
-        func_80229CE0(a, b, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(a, b, battleRand(2) & 0xFF);
     }
     a->unkA1 = b->unk2D8;
     a->unkA2 = b->unk2D9;

@@ -51,8 +51,8 @@ extern u8 func_801CB450[];
 void func_801CB22C(func_801CB22C_StructP *arg0, func_801CB22C_StructA **arg1) {
     f32 k;
 
-    func_80005E44((s32)arg0, D_801DA9F0);
-    func_80006214((s32)arg0);
+    dobjCreate((s32)arg0, D_801DA9F0);
+    gobjCollectDobjs((s32)arg0);
     (*arg1)->unk30->unk30 = 0;
     (*arg1)->unk30->unk28 = D_801D9B60;
     (*arg1)->unk30->unk0 = 0;
@@ -74,5 +74,5 @@ void func_801CB22C(func_801CB22C_StructP *arg0, func_801CB22C_StructA **arg1) {
     (*arg1)->unk30->unk4D = 0xFF;
     (*arg1)->unk30->unk4E = 0xFF;
     (*arg1)->unk30->unk4F = 0xFF;
-    func_800058DC((s32)arg0, (void (*)(void))func_801CB450);
+    gobjSetMidProc((s32)arg0, (void (*)(void))func_801CB450);
 }

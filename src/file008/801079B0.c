@@ -8,13 +8,13 @@ extern void resClearTable(void);
 extern s32 func_80016E40(s32);
 extern void heapInit(void *, s32);
 extern void func_80020744(s32);
-extern void func_80133AAC(s32);
+extern void gameSetFrameInterval(s32);
 extern u8 D_8038DC70[];
 extern u8 D_8038DC84[];
 extern u8 D_8038F800[];
 extern u8 func_801BF1A0[];
 
-void func_801079B0(s32 arg0, s32 arg1) {
+void bootStartLogo(s32 arg0, s32 arg1) {
     func_80020744(1);
     heapInit(func_801BF1A0, D_8038F800 - func_801BF1A0);
     resClearTable();
@@ -23,6 +23,6 @@ void func_801079B0(s32 arg0, s32 arg1) {
     func_80004484(0x37);
     gobjCreate(D_8038DC84);
     gobjCreate(D_8038DC70);
-    func_80133AAC(-1);
+    gameSetFrameInterval(-1);
 }
 

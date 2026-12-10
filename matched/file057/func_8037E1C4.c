@@ -33,7 +33,7 @@ struct func_8037E1C4_Obj {
 
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 s32 func_8037D320(void *, u8);
-extern void func_80005700();
+extern void gobjDestroy();
 void func_8037E1C4(struct func_8037E1C4_Obj *arg0, s32 arg1) {
 
     ((struct func_8037E1C4_Table **)&D_8008DA88)[0]->unk30->unkB = (s8)((s32)(arg0->unkB0 * 0xFF) / (s32)arg0->unkA4);
@@ -52,6 +52,6 @@ void func_8037E1C4(struct func_8037E1C4_Obj *arg0, s32 arg1) {
         func_8001B204(arg0->unkA9, 0, 0x64, "");
         func_8001B204(arg0->unkAA, 0, 0x64, "");
         arg0->unkC[0xAE] = 1;
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

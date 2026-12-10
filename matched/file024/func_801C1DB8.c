@@ -2,9 +2,9 @@
 extern u16 gExpansionPak;
 extern u8 D_801BBC0D;
 extern u8 D_801CC8C4;
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void func_8001B204();
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 s32 func_801C1334(void);
 u16 func_801C1340(void);
 
@@ -61,22 +61,22 @@ s32 arg1;
             switch (D_801CC8C4) {
             case 0:
                 D_801BBC0D = 0;
-                func_800058DC((s32)arg0, (void *)func_801C3940);
+                gobjSetMidProc((s32)arg0, (void *)func_801C3940);
                 break;
             case 1:
                 joyResetRepeat(0);
-                func_80020718(8);
-                func_800058DC((s32)arg0, (void *)func_801C3CDC);
+                sndPlay(8);
+                gobjSetMidProc((s32)arg0, (void *)func_801C3CDC);
                 break;
             case 2:
-                func_800058DC((s32)arg0, (void *)func_801C40F8);
+                gobjSetMidProc((s32)arg0, (void *)func_801C40F8);
                 break;
             case 3:
-                func_800058DC((s32)arg0, (void *)func_801C4960);
+                gobjSetMidProc((s32)arg0, (void *)func_801C4960);
                 break;
             case 4:
                 if (gExpansionPak & 1) {
-                    func_800058DC((s32)arg0, (void *)func_801C5108);
+                    gobjSetMidProc((s32)arg0, (void *)func_801C5108);
                 }
                 break;
             case 5:
@@ -86,7 +86,7 @@ s32 arg1;
                     var_s0++;
                 } while (var_s0 != 6);
                 func_801BF1A0();
-                func_800058DC((s32)arg0, (void *)func_801C2050);
+                gobjSetMidProc((s32)arg0, (void *)func_801C2050);
                 break;
             default:
                 D_801CC8C4 = 0;
@@ -95,9 +95,9 @@ s32 arg1;
         }
         if (arg0->unk3C--) {
         } else {
-            func_80020718(8);
+            sndPlay(8);
             func_801C5A00();
-            func_800058DC((s32)arg0, (void *)func_801C2050);
+            gobjSetMidProc((s32)arg0, (void *)func_801C2050);
         }
     }
 }

@@ -37,7 +37,7 @@ extern char D_8038D310[];
 extern char D_8038D324[];
 extern char D_8038D338[];
 extern void joyResetRepeat(s32);
-extern void func_800058DC(s32, void (*)(void));
+extern void gobjSetMidProc(s32, void (*)(void));
 extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_80152230(void);
 extern void func_80123934(s32, s32);
@@ -124,11 +124,11 @@ void func_8038B7E0(s32 arg0, s32 arg1) {
     if (D_800892B0.unk1C8 & 0x7000) {
         joyResetRepeat(0);
         func_80152230();
-        func_800058DC(arg0, func_80123934);
+        gobjSetMidProc(arg0, func_80123934);
     }
     if (D_800892B0.unk1C8 & 0x8000) {
         joyResetRepeat(0);
         func_80152230();
-        func_800058DC(arg0, func_80123934);
+        gobjSetMidProc(arg0, func_80123934);
     }
 }

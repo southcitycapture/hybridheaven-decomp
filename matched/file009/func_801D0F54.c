@@ -1,6 +1,6 @@
 #include "common.h"
-extern void func_800058DC(void *arg0, s32 arg1);
-extern s32 func_8012C6B4(s32);
+extern void gobjSetMidProc(void *arg0, s32 arg1);
+extern s32 randInt(s32);
 s32 func_801CE0E8(void *arg0, s8 *a1);
 typedef struct func_801D1080_StructD {
     u8 pad0[0x4C];
@@ -61,12 +61,12 @@ void func_801D0F54(func_801D0F54_Struct *arg0, func_801D0F54_StructEntry **arg1)
         if ((s32)arg0->unk94 > 0) {
             do {
             data = arg1[i]->unk30;
-            data->unk4 += (f64)(func_8012C6B4(200) - 100) / 500.0;
-            data->unk8 += (f64)(func_8012C6B4(200) - 100) / 500.0;
-            data->unkC += (f64)(func_8012C6B4(200) - 100) / 500.0;
+            data->unk4 += (f64)(randInt(200) - 100) / 500.0;
+            data->unk8 += (f64)(randInt(200) - 100) / 500.0;
+            data->unkC += (f64)(randInt(200) - 100) / 500.0;
             i++;
             } while (i < (s32)arg0->unk94);
         }
-        func_800058DC(arg0, (s32)func_801D1080);
+        gobjSetMidProc(arg0, (s32)func_801D1080);
     }
 }

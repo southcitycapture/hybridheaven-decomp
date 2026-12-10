@@ -20,13 +20,13 @@ extern void func_80020744(s32);
 extern void func_80127014();
 extern void func_8012E5B0(void *, s32);
 extern void func_8012E6BC(void *, s32);
-extern void func_802411D0();
+extern void obj128StartScript();
 
 void obj128Main(struct obj128Main_Struct *arg0, s32 arg1) {
     if (func_80126CC0(arg0, (void *)func_80127014) != 0) {
         arg0->unk18 = (void *)func_8012E5B0;
         arg0->unk20 = (void *)func_8012E6BC;
-        func_8013B570(arg0, arg0->unk38->unk2, 2, 4, (void *)func_802411D0);
+        func_8013B570(arg0, arg0->unk38->unk2, 2, 4, (void *)obj128StartScript);
         func_80020744(0x5C4);
     }
 }

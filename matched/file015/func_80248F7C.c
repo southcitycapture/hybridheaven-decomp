@@ -37,11 +37,11 @@ typedef struct func_80248F7C_G {
     u8 b204, b205, b206, b207, b208, b209, b20A;
 } func_80248F7C_G;
 #define GG ((func_80248F7C_G *)&D_801BBBF0)
-extern void func_80005700(void *);
-extern void func_800058DC(void *, void *);
+extern void gobjDestroy(void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_80129FB8(f32, f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, u8, u8, u8, s8, f32, u8, u8);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern void func_80133980(s32);
 extern s32 func_801C2F0C(u16, void *);
 extern s32 func_801C3044();
@@ -93,7 +93,7 @@ void func_80248F7C(func_80248F7C_A0 *arg0, func_80248F7C_A1 *arg1) {
         arg1->unk8->unk30->h10 -= 0x111;
         arg1->unk8->unk30->h14 -= 0x2D;
         if (t % 8 == 4) {
-            func_80129FB8(arg1->unk8->unk30->f4, arg1->unk8->unk30->f8, arg1->unk8->unk30->fC, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x50, -2, func_8012C6B4(0xA) / 100.0 + 0.2, 0xC, 0);
+            func_80129FB8(arg1->unk8->unk30->f4, arg1->unk8->unk30->f8, arg1->unk8->unk30->fC, 0.0f, 0.0f, 0.0f, 0.0f, 0x4B, 0x4B, 0x4B, 0x32, 0x32, 0x32, 0x50, -2, randInt(0xA) / 100.0 + 0.2, 0xC, 0);
         }
     }
     if (t == 0) {
@@ -109,7 +109,7 @@ void func_80248F7C(func_80248F7C_A0 *arg0, func_80248F7C_A1 *arg1) {
         func_80380F94(100.0f, -170.0f, -260.0f, 0.0f, 0.0f, 0.0f, 0xB);
     }
     if (t < 0x18 && !(t % 2)) {
-        func_80380F94(func_8012C6B4(0x3C) + 0x46, func_8012C6B4(0x1E) - 0xC8, func_8012C6B4(0x3C) - 0x122, 0.0f, 0.0f, 0.0f, 0x1E);
+        func_80380F94(randInt(0x3C) + 0x46, randInt(0x1E) - 0xC8, randInt(0x3C) - 0x122, 0.0f, 0.0f, 0.0f, 0x1E);
     }
     if (t == 0x1E || t == 0x28) {
         func_801DFAA4(GG->unkDC, 1);
@@ -127,7 +127,7 @@ void func_80248F7C(func_80248F7C_A0 *arg0, func_80248F7C_A1 *arg1) {
         l.c = 2.0f;
         func_801C2F0C(4, &l);
         GG->unkE0->unk2C->h12 = 0x1000;
-        func_80005700(D_8025A2B0);
+        gobjDestroy(D_8025A2B0);
     }
     if (t >= 0x3A) {
         if (t == 0x3A) {
@@ -147,7 +147,7 @@ void func_80248F7C(func_80248F7C_A0 *arg0, func_80248F7C_A1 *arg1) {
             l.d = 0xF;
             l.c = 1.0f;
             func_801C2F0C(3, &l);
-            func_800058DC(arg0, func_8024965C);
+            gobjSetMidProc(arg0, func_8024965C);
         }
     }
 }

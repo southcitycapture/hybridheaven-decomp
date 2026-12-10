@@ -25,8 +25,8 @@ struct cpuFile063ChooseAttack_Struct2 {
 };
 
 void func_80229404(void *arg0);
-void func_80229CE0(void *arg0, void *arg1, s32 arg2);
-s32 func_8022B640(s32 arg0);
+void battleCpuPickTechnique(void *arg0, void *arg1, s32 arg2);
+s32 battleRand(s32 arg0);
 
 void cpuFile063ChooseAttack(struct cpuFile063ChooseAttack_Struct0 *arg0, struct cpuFile063ChooseAttack_Struct1 *arg1, struct cpuFile063ChooseAttack_Struct2 *arg2) {
     if ((arg1->unk2 < ((s16) arg1->unk0 / 5)) && (arg0->unkA0 != 0)) {
@@ -40,13 +40,13 @@ void cpuFile063ChooseAttack(struct cpuFile063ChooseAttack_Struct0 *arg0, struct 
     } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
         arg0->unk9A = (s16) (arg0->unk9A | 2);
         arg1->unk2D8 = 2U;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
-    } else if (func_8022B640(2) != 0) {
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
+    } else if (battleRand(2) != 0) {
         arg1->unk2D8 = 0U;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     } else {
         arg1->unk2D8 = 1U;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     }
     arg0->unkA1 = (u8) arg1->unk2D8;
     arg0->unkA2 = (u8) arg1->unk2D9;

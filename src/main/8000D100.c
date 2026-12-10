@@ -119,7 +119,7 @@ typedef struct func_8000D1CC_View {
 } func_8000D1CC_View;
 
 extern s32 func_80005204(u16);
-extern func_8000D1CC_Elem *func_8000522C(u16, s32);
+extern func_8000D1CC_Elem *resSegToAddr(u16, s32);
 extern void func_8000D638(s16, s16, s16, s16, s32, s32, s32, s32, s32, s32);
 extern u8 D_80043760[];
 extern u8 D_80043778[];
@@ -130,7 +130,7 @@ extern func_8000D1CC_Gfx *D_8008D5BC;
 #undef _SHIFTL
 #define D_800892B0 D_800892B0__func_8000D1CC
 #define D_8008D5BC D_8008D5BC__func_8000D1CC
-#define func_8000522C func_8000522C__func_8000D1CC
+#define resSegToAddr resSegToAddr__func_8000D1CC
 #define func_8000D100_StructArg0 func_8000D100_StructArg0__func_8000D1CC
 #define func_8000D100_StructOut func_8000D100_StructOut__func_8000D1CC
 #define func_8000D1CC_Gfx func_8000D1CC_Gfx__func_8000D1CC
@@ -187,7 +187,7 @@ typedef struct func_8000D1CC_StructView {
     u8 pad[0x1b4];
     s16 left, top, right, bottom;
 } View;
-extern Elem *func_8000522C(u16, s32);
+extern Elem *resSegToAddr(u16, s32);
 extern void func_8000D638(s16, s16, s16, s16, u8, u8, u8, u8, s32, u8);
 extern View D_800892B0;
 #define DL(a,b) { func_8000D1CC_Gfx *g = D_8008D5BC++; g->words.w0 = (a); g->words.w1 = (u32)(b); }
@@ -216,7 +216,7 @@ void func_8000D1CC(func_8000D100_StructArg0 *arg0) {
     DL(0xE6000000, 0)
     DL(0xF0000000, 0x073FC000)
     DL(0xE7000000, 0)
-    e = func_8000522C(arg0->unk2C->unk26, arg0->unk2C->unk2C);
+    e = resSegToAddr(arg0->unk2C->unk26, arg0->unk2C->unk2C);
     n = e->image;
     k = e->flip;
     while (n--) {
@@ -250,7 +250,7 @@ void func_8000D1CC(func_8000D100_StructArg0 *arg0) {
 #undef _SHIFTL
 #undef D_800892B0
 #undef D_8008D5BC
-#undef func_8000522C
+#undef resSegToAddr
 #undef func_8000D100_StructArg0
 #undef func_8000D100_StructOut
 #undef func_8000D1CC_Gfx

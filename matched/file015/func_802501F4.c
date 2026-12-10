@@ -18,6 +18,6 @@ void func_802501F4(func_8024F984_Struct *arg0, s32 arg1) {
         GF(5) = 449.899994f;
         func_8011AAF4(D_80259D3C, 0x54D, arg0, 0, 1, 0.0f, GF(0), GF(1), GF(2), 0.0f, GF(3), GF(4), GF(5), 0.0f, 35.0f, -1, -1);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_80250334);
+        gobjSetMidProc(arg0, func_80250334);
     }
 }

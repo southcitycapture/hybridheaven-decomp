@@ -13,13 +13,13 @@ struct func_8037865C_Struct {
     u8 unk54;
     u8 unk55;
 };
-extern struct func_8037865C_Struct D_8017DC40;
+extern struct func_8037865C_Struct gPlayerParams;
 
 void func_8037865C(void) {
     u8 v;
 
-    v = (u32) ((f64) ((f32) (D_8017DC40.unkA + D_8017DC40.unk52 + D_8017DC40.unk53 + D_8017DC40.unk54 + D_8017DC40.unk55 + D_8017DC40.unk4 + 6) / 6.0f) + 0.5);
-    if (D_8017DC40.unk48 < v) {
-        D_8017DC40.unk48 = v;
+    v = (u32) ((f64) ((f32) (gPlayerParams.unkA + gPlayerParams.unk52 + gPlayerParams.unk53 + gPlayerParams.unk54 + gPlayerParams.unk55 + gPlayerParams.unk4 + 6) / 6.0f) + 0.5);
+    if (gPlayerParams.unk48 < v) {
+        gPlayerParams.unk48 = v;
     }
 }

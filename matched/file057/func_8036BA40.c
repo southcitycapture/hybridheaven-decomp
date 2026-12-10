@@ -32,8 +32,8 @@ typedef struct func_8036BBBC_Cur {
     void **unk8;
 } func_8036BBBC_Cur;
 extern func_8036BBBC_Cur *D_8038CC64;
-extern void func_800058DC(s32, void *);                    /* extern */
-extern void func_8013B808(void *, s32, s32);
+extern void gobjSetMidProc(s32, void *);                    /* extern */
+extern void modelPlayVoiceResetExtra(void *, s32, s32);
 extern void func_802237B0(void *, s32);
 void func_8036BBBC(s32 arg0, s32 arg1);
 
@@ -105,7 +105,7 @@ void func_8036BA40(void *arg0, void *arg1) {
     }
     promoted = mode;
     if ((u32)promoted != 0U) {
-        func_8013B808(object, (s32)arg1, promoted);
+        modelPlayVoiceResetExtra(object, (s32)arg1, promoted);
     }
-    func_800058DC((s32)object, func_8036BBBC);
+    gobjSetMidProc((s32)object, func_8036BBBC);
 }

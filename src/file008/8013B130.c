@@ -10,7 +10,7 @@ void func_8013B130(void) {
 
 
 
-s32 func_8013B158(void) {
+s32 modelsFindFree(void) {
     s32 var_v1;
 
     for (var_v1 = 0; var_v1 < 0x14; var_v1 = (var_v1 + 1) & 0xFF) {
@@ -22,15 +22,15 @@ s32 func_8013B158(void) {
 }
 
 
-struct func_8013B19C_Struct {
+struct skeletonSetupFind_Struct {
     u8 pad[4];
     u16 unk4;
     u8 pad6[0x1A];
 };
 
-extern struct func_8013B19C_Struct gSkeletonSetups[];
+extern struct skeletonSetupFind_Struct gSkeletonSetups[];
 
-s32 func_8013B19C(u16 arg0) {
+s32 skeletonSetupFind(u16 arg0) {
     u8 i;
 
     i = 0;
@@ -44,14 +44,14 @@ s32 func_8013B19C(u16 arg0) {
 }
 
 
-struct func_8013B208_Struct {
+struct modelsFree_Struct {
     u8 pad[0x60];
     u8 unk60;
 };
 
 extern u8 D_801BD980[];
 
-s32 func_8013B208(struct func_8013B208_Struct *arg0) {
+s32 modelsFree(struct modelsFree_Struct *arg0) {
     u8 temp_v0;
 
     temp_v0 = arg0->unk60;
@@ -63,56 +63,56 @@ s32 func_8013B208(struct func_8013B208_Struct *arg0) {
     return 1;
 }
 
-#define D_80089474 D_80089474__func_8013B268
-#define D_8017BDF4 D_8017BDF4__func_8013B268
-#define D_8017BE08 D_8017BE08__func_8013B268
-#define D_8017D08C D_8017D08C__func_8013B268
-#define gSkeletonSetups gSkeletonSetups__func_8013B268
-#define D_801BBBF0 D_801BBBF0__func_8013B268
-#define D_801BBC8C D_801BBC8C__func_8013B268
-#define D_801BBCAC D_801BBCAC__func_8013B268
-#define D_801BC034 D_801BC034__func_8013B268
-#define D_801BC038 D_801BC038__func_8013B268
-#define T_D_801BBBF0 T_D_801BBBF0__func_8013B268
-#define T_func_80107830_a0 T_func_80107830_a0__func_8013B268
-#define T_func_8012636C_a0 T_func_8012636C_a0__func_8013B268
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__func_8013B268
-#define func_80005670 func_80005670__func_8013B268
-#define func_800058DC func_800058DC__func_8013B268
-#define func_80126944 func_80126944__func_8013B268
-#define func_8013B158 func_8013B158__func_8013B268
-#define func_8013B19C func_8013B19C__func_8013B268
-#define func_8013B19C_Struct func_8013B19C_Struct__func_8013B268
-#define func_8013B8E0 func_8013B8E0__func_8013B268
-#define func_8013B8E0_StructO func_8013B8E0_StructO__func_8013B268
-#define func_8013B8E0_StructT func_8013B8E0_StructT__func_8013B268
-#define func_8013BCD8 func_8013BCD8__func_8013B268
-#define func_8013BCD8_Obj func_8013BCD8_Obj__func_8013B268
-#define func_8013BCD8_Struct func_8013BCD8_Struct__func_8013B268
+#define D_80089474 D_80089474__modelCreateEx
+#define D_8017BDF4 D_8017BDF4__modelCreateEx
+#define D_8017BE08 D_8017BE08__modelCreateEx
+#define D_8017D08C D_8017D08C__modelCreateEx
+#define gSkeletonSetups gSkeletonSetups__modelCreateEx
+#define D_801BBBF0 D_801BBBF0__modelCreateEx
+#define D_801BBC8C D_801BBC8C__modelCreateEx
+#define D_801BBCAC D_801BBCAC__modelCreateEx
+#define D_801BC034 D_801BC034__modelCreateEx
+#define D_801BC038 D_801BC038__modelCreateEx
+#define T_D_801BBBF0 T_D_801BBBF0__modelCreateEx
+#define T_bootSoundInit_a0 T_bootSoundInit_a0__modelCreateEx
+#define T_func_8012636C_a0 T_func_8012636C_a0__modelCreateEx
+#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelCreateEx
+#define gobjCreateChild gobjCreateChild__modelCreateEx
+#define gobjSetMidProc gobjSetMidProc__modelCreateEx
+#define func_80126944 func_80126944__modelCreateEx
+#define modelsFindFree modelsFindFree__modelCreateEx
+#define skeletonSetupFind skeletonSetupFind__modelCreateEx
+#define skeletonSetupFind_Struct skeletonSetupFind_Struct__modelCreateEx
+#define modelBuildProc modelBuildProc__modelCreateEx
+#define modelBuildProc_StructO modelBuildProc_StructO__modelCreateEx
+#define modelBuildProc_StructT modelBuildProc_StructT__modelCreateEx
+#define modelDefaultNextProc modelDefaultNextProc__modelCreateEx
+#define modelDefaultNextProc_Obj modelDefaultNextProc_Obj__modelCreateEx
+#define modelDefaultNextProc_Struct modelDefaultNextProc_Struct__modelCreateEx
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
-struct func_8013B19C_Struct {
+struct skeletonSetupFind_Struct {
     u8 pad[4];
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct gSkeletonSetups[];
+extern struct skeletonSetupFind_Struct gSkeletonSetups[];
 extern u8 D_801BBBF0[];
-typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
+typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
-    /* 0x024 */ struct T_func_801451C0_a0 *mid; /* 369 uses */
+    /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
     /* 0x028 */ u8 pad28[0x8C];
-} T_func_80107830_a0;
+} T_bootSoundInit_a0;
 typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x4];
     /* 0x032 */ s16 unk32; /* 18 uses */
     /* 0x034 */ u8 pad34[0xA8];
-    /* 0x0DC */ struct T_func_80107830_a0 *inner; /* 406 uses */
-    /* 0x0E0 */ struct T_func_801451C0_a0 *unkE0; /* 1028 uses */
+    /* 0x0DC */ struct T_bootSoundInit_a0 *inner; /* 406 uses */
+    /* 0x0E0 */ struct T_dobjSetPaletteColor_a0 *unkE0; /* 1028 uses */
     /* 0x0E4 */ u8 padE4[0x8];
-    /* 0x0EC */ struct T_func_80107830_a0 *unkEC; /* 117 uses */
-    /* 0x0F0 */ struct T_func_801451C0_a0 *unkF0; /* 24 uses */
+    /* 0x0EC */ struct T_bootSoundInit_a0 *unkEC; /* 117 uses */
+    /* 0x0F0 */ struct T_dobjSetPaletteColor_a0 *unkF0; /* 24 uses */
     /* 0x0F4 */ u8 padF4[0x1];
     /* 0x0F5 */ u8 unkF5; /* 19 uses */
     /* 0x0F6 */ u8 padF6[0xA2];
@@ -130,11 +130,11 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields
     /* 0x112C */ u8 pad112C[0x28];
 } T_D_801BBBF0;
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
-extern s32 func_80005670(void *, void *);
-extern void func_800058DC(void *, void *);
+extern s32 gobjCreateChild(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80126944(void);
-s32 func_8013B158(void);
-s32 func_8013B19C(u16 arg0);
+s32 modelsFindFree(void);
+s32 skeletonSetupFind(u16 arg0);
 typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xC];
     /* 0x00C */ u16 count; /* 91 uses */
@@ -154,7 +154,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x018 */ s32 unk18; /* 1 use */
     /* 0x01C */ u8 pad1C[0x4];
     /* 0x020 */ s32 unk20; /* 1 use */
-    /* 0x024 */ struct T_func_8012C9C0_ret *unk24; /* 88 uses */
+    /* 0x024 */ struct T_objApplyVelocity_ret *unk24; /* 88 uses */
     /* 0x028 */ u8 pad28[0x4];
     /* 0x02C */ s32 unk2C; /* 33 uses */
     /* 0x030 */ s32 unk30; /* 30 uses */
@@ -180,11 +180,11 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x061 */ u8 unk61; /* 2 uses */
     /* 0x062 */ u8 pad62[0x1];
     /* 0x063 */ u8 unk63; /* 2 uses */
-    /* 0x064 */ struct T_func_8010E680_a0 *unk64; /* 3 uses */
+    /* 0x064 */ struct T_cam_fix_init1_a0 *unk64; /* 3 uses */
     /* 0x068 */ u8 pad68[0x8];
     /* 0x070 */ u16 unk70; /* 2 uses */
     /* 0x072 */ u8 pad72[0x2];
-    /* 0x074 */ struct T_func_801395E4_a1_elem *unk74; /* 11 uses */
+    /* 0x074 */ struct T_humanoidMeasureBody_a1_elem *unk74; /* 11 uses */
     /* 0x078 */ f32 unk78; /* 7 uses */
     /* 0x07C */ f32 unk7C; /* 7 uses */
     /* 0x080 */ f32 unk80; /* 7 uses */
@@ -201,7 +201,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x0A4 */ u8 padA4[0xB];
     /* 0x0AF */ u8 unkAF; /* 1 use */
 } T_func_8012636C_a0;
-typedef struct func_8013B8E0_StructT {
+typedef struct modelBuildProc_StructT {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -210,19 +210,19 @@ typedef struct func_8013B8E0_StructT {
     s16 unk12;
     u8 pad14[0x58];
     u16 unk6C;
-} func_8013B8E0_StructT;
-typedef struct func_8013B8E0_StructO {
+} modelBuildProc_StructT;
+typedef struct modelBuildProc_StructO {
     u8 pad[0x2C];
-    func_8013B8E0_StructT *unk2C;
-} func_8013B8E0_StructO;
-void func_8013B8E0(T_func_8012636C_a0 *arg0, func_8013B8E0_StructO **arg1);
-struct func_8013BCD8_Struct {
+    modelBuildProc_StructT *unk2C;
+} modelBuildProc_StructO;
+void modelBuildProc(T_func_8012636C_a0 *arg0, modelBuildProc_StructO **arg1);
+struct modelDefaultNextProc_Struct {
     u8 pad[0x18];
     u16 unk18;
     u8 pad1a[0x83];
     u8 unk9D;
 };
-struct func_8013BCD8_Obj {
+struct modelDefaultNextProc_Obj {
     u8 pad[0x3F];
     u8 unk3F;
     u8 pad40[0xF];
@@ -230,13 +230,13 @@ struct func_8013BCD8_Obj {
     u8 pad50[4];
     s32 unk54;
     u8 pad58[4];
-    struct func_8013BCD8_Struct *unk5C;
+    struct modelDefaultNextProc_Struct *unk5C;
 };
-void func_8013BCD8(struct func_8013BCD8_Obj *arg0, s32 arg1);
+void modelDefaultNextProc(struct modelDefaultNextProc_Obj *arg0, s32 arg1);
 
 
-typedef struct func_8013B268_Vec { s32 x, y, z; } func_8013B268_Vec;
-typedef struct func_8013B268_Entry {
+typedef struct modelCreateEx_Vec { s32 x, y, z; } modelCreateEx_Vec;
+typedef struct modelCreateEx_Entry {
     s32 unk0;
     u16 unk4, unk6;
     s32 unk8, unkC;
@@ -246,8 +246,8 @@ typedef struct func_8013B268_Entry {
     s32 unk18;
     u16 unk1C;
     u8 pad1E[2];
-} func_8013B268_Entry;
-typedef struct func_8013B268_Data {
+} modelCreateEx_Entry;
+typedef struct modelCreateEx_Data {
     u8 pad0[4];
     s32 unk4;
     u8 pad8[4];
@@ -255,15 +255,15 @@ typedef struct func_8013B268_Data {
     s32 unk10, unk14;
     u8 pad18[2];
     u16 unk1A;
-    func_8013B268_Vec unk1C;
+    modelCreateEx_Vec unk1C;
     u8 pad28[0x4C];
     u8 unk74, unk75;
     u8 pad76[0x26];
     u8 unk9C, unk9D;
     u16 unk9E, unkA0;
     u8 padA2[0x3E];
-} func_8013B268_Data;
-typedef struct func_8013B268_Obj {
+} modelCreateEx_Data;
+typedef struct modelCreateEx_Obj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[6];
@@ -273,16 +273,16 @@ typedef struct func_8013B268_Obj {
     u8 pad4F[5];
     s32 unk54;
     u8 pad58[4];
-    func_8013B268_Data *unk5C;
+    modelCreateEx_Data *unk5C;
     u8 unk60, unk61, unk62, unk63;
     void *unk64, *unk68;
     u8 pad6C[4];
     u16 unk70;
-} func_8013B268_Obj;
+} modelCreateEx_Obj;
 
 extern u8 D_8017BE08[];
 extern u8 D_8017BDF4[];
-extern func_8013B268_Vec D_8017D08C;
+extern modelCreateEx_Vec D_8017D08C;
 extern void *D_801BC034;
 extern void *D_801BC038;
 extern u8 D_801BBC8C[];
@@ -301,75 +301,75 @@ extern u8 D_80089474[];
 #undef D_801BC038
 #undef G
 #undef T_D_801BBBF0
-#undef T_func_80107830_a0
+#undef T_bootSoundInit_a0
 #undef T_func_8012636C_a0
 #undef T_func_8012CE9C_a1
-#undef func_80005670
-#undef func_800058DC
+#undef gobjCreateChild
+#undef gobjSetMidProc
 #undef func_80126944
-#undef func_8013B158
-#undef func_8013B19C
-#undef func_8013B19C_Struct
-#undef func_8013B8E0
-#undef func_8013B8E0_StructO
-#undef func_8013B8E0_StructT
-#undef func_8013BCD8
-#undef func_8013BCD8_Obj
-#undef func_8013BCD8_Struct
-#define D_80089474 D_80089474__func_8013B268_a4fe2a34
-#define D_8017BDF4 D_8017BDF4__func_8013B268_a4fe2a34
-#define D_8017BE08 D_8017BE08__func_8013B268_a4fe2a34
-#define D_8017D08C D_8017D08C__func_8013B268_a4fe2a34
-#define gSkeletonSetups gSkeletonSetups__func_8013B268_a4fe2a34
-#define D_801BBBF0 D_801BBBF0__func_8013B268_a4fe2a34
-#define D_801BBC8C D_801BBC8C__func_8013B268_a4fe2a34
-#define D_801BBCAC D_801BBCAC__func_8013B268_a4fe2a34
-#define D_801BC034 D_801BC034__func_8013B268_a4fe2a34
-#define D_801BC038 D_801BC038__func_8013B268_a4fe2a34
-#define T_D_801BBBF0 T_D_801BBBF0__func_8013B268_a4fe2a34
-#define T_func_80107830_a0 T_func_80107830_a0__func_8013B268_a4fe2a34
-#define T_func_8012636C_a0 T_func_8012636C_a0__func_8013B268_a4fe2a34
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__func_8013B268_a4fe2a34
-#define func_80005670 func_80005670__func_8013B268_a4fe2a34
-#define func_800058DC func_800058DC__func_8013B268_a4fe2a34
-#define func_80126944 func_80126944__func_8013B268_a4fe2a34
-#define func_8013B158 func_8013B158__func_8013B268_a4fe2a34
-#define func_8013B19C func_8013B19C__func_8013B268_a4fe2a34
-#define func_8013B19C_Struct func_8013B19C_Struct__func_8013B268_a4fe2a34
-#define func_8013B268_Data func_8013B268_Data__func_8013B268_a4fe2a34
-#define func_8013B268_Entry func_8013B268_Entry__func_8013B268_a4fe2a34
-#define func_8013B268_Obj func_8013B268_Obj__func_8013B268_a4fe2a34
-#define func_8013B268_Vec func_8013B268_Vec__func_8013B268_a4fe2a34
-#define func_8013B8E0 func_8013B8E0__func_8013B268_a4fe2a34
-#define func_8013B8E0_StructO func_8013B8E0_StructO__func_8013B268_a4fe2a34
-#define func_8013B8E0_StructT func_8013B8E0_StructT__func_8013B268_a4fe2a34
-#define func_8013BCD8 func_8013BCD8__func_8013B268_a4fe2a34
-#define func_8013BCD8_Obj func_8013BCD8_Obj__func_8013B268_a4fe2a34
-#define func_8013BCD8_Struct func_8013BCD8_Struct__func_8013B268_a4fe2a34
+#undef modelsFindFree
+#undef skeletonSetupFind
+#undef skeletonSetupFind_Struct
+#undef modelBuildProc
+#undef modelBuildProc_StructO
+#undef modelBuildProc_StructT
+#undef modelDefaultNextProc
+#undef modelDefaultNextProc_Obj
+#undef modelDefaultNextProc_Struct
+#define D_80089474 D_80089474__modelCreateEx_a4fe2a34
+#define D_8017BDF4 D_8017BDF4__modelCreateEx_a4fe2a34
+#define D_8017BE08 D_8017BE08__modelCreateEx_a4fe2a34
+#define D_8017D08C D_8017D08C__modelCreateEx_a4fe2a34
+#define gSkeletonSetups gSkeletonSetups__modelCreateEx_a4fe2a34
+#define D_801BBBF0 D_801BBBF0__modelCreateEx_a4fe2a34
+#define D_801BBC8C D_801BBC8C__modelCreateEx_a4fe2a34
+#define D_801BBCAC D_801BBCAC__modelCreateEx_a4fe2a34
+#define D_801BC034 D_801BC034__modelCreateEx_a4fe2a34
+#define D_801BC038 D_801BC038__modelCreateEx_a4fe2a34
+#define T_D_801BBBF0 T_D_801BBBF0__modelCreateEx_a4fe2a34
+#define T_bootSoundInit_a0 T_bootSoundInit_a0__modelCreateEx_a4fe2a34
+#define T_func_8012636C_a0 T_func_8012636C_a0__modelCreateEx_a4fe2a34
+#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelCreateEx_a4fe2a34
+#define gobjCreateChild gobjCreateChild__modelCreateEx_a4fe2a34
+#define gobjSetMidProc gobjSetMidProc__modelCreateEx_a4fe2a34
+#define func_80126944 func_80126944__modelCreateEx_a4fe2a34
+#define modelsFindFree modelsFindFree__modelCreateEx_a4fe2a34
+#define skeletonSetupFind skeletonSetupFind__modelCreateEx_a4fe2a34
+#define skeletonSetupFind_Struct skeletonSetupFind_Struct__modelCreateEx_a4fe2a34
+#define modelCreateEx_Data modelCreateEx_Data__modelCreateEx_a4fe2a34
+#define modelCreateEx_Entry modelCreateEx_Entry__modelCreateEx_a4fe2a34
+#define modelCreateEx_Obj modelCreateEx_Obj__modelCreateEx_a4fe2a34
+#define modelCreateEx_Vec modelCreateEx_Vec__modelCreateEx_a4fe2a34
+#define modelBuildProc modelBuildProc__modelCreateEx_a4fe2a34
+#define modelBuildProc_StructO modelBuildProc_StructO__modelCreateEx_a4fe2a34
+#define modelBuildProc_StructT modelBuildProc_StructT__modelCreateEx_a4fe2a34
+#define modelDefaultNextProc modelDefaultNextProc__modelCreateEx_a4fe2a34
+#define modelDefaultNextProc_Obj modelDefaultNextProc_Obj__modelCreateEx_a4fe2a34
+#define modelDefaultNextProc_Struct modelDefaultNextProc_Struct__modelCreateEx_a4fe2a34
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
-struct func_8013B19C_Struct {
+struct skeletonSetupFind_Struct {
     u8 pad[4];
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct gSkeletonSetups[];
+extern struct skeletonSetupFind_Struct gSkeletonSetups[];
 extern u8 D_801BBBF0[];
-typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
+typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
-    /* 0x024 */ struct T_func_801451C0_a0 *mid; /* 369 uses */
+    /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
     /* 0x028 */ u8 pad28[0x8C];
-} T_func_80107830_a0;
+} T_bootSoundInit_a0;
 typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x4];
     /* 0x032 */ s16 unk32; /* 18 uses */
     /* 0x034 */ u8 pad34[0xA8];
-    /* 0x0DC */ struct T_func_80107830_a0 *inner; /* 406 uses */
-    /* 0x0E0 */ struct T_func_801451C0_a0 *unkE0; /* 1028 uses */
+    /* 0x0DC */ struct T_bootSoundInit_a0 *inner; /* 406 uses */
+    /* 0x0E0 */ struct T_dobjSetPaletteColor_a0 *unkE0; /* 1028 uses */
     /* 0x0E4 */ u8 padE4[0x8];
-    /* 0x0EC */ struct T_func_80107830_a0 *unkEC; /* 117 uses */
-    /* 0x0F0 */ struct T_func_801451C0_a0 *unkF0; /* 24 uses */
+    /* 0x0EC */ struct T_bootSoundInit_a0 *unkEC; /* 117 uses */
+    /* 0x0F0 */ struct T_dobjSetPaletteColor_a0 *unkF0; /* 24 uses */
     /* 0x0F4 */ u8 padF4[0x1];
     /* 0x0F5 */ u8 unkF5; /* 19 uses */
     /* 0x0F6 */ u8 padF6[0xA2];
@@ -387,11 +387,11 @@ typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields
     /* 0x112C */ u8 pad112C[0x28];
 } T_D_801BBBF0;
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
-extern s32 func_80005670(void *, void *);
-extern void func_800058DC(void *, void *);
+extern s32 gobjCreateChild(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80126944(void);
-s32 func_8013B158(void);
-s32 func_8013B19C(u16 arg0);
+s32 modelsFindFree(void);
+s32 skeletonSetupFind(u16 arg0);
 typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 5 of 64 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0xC];
     /* 0x00C */ u16 count; /* 91 uses */
@@ -411,7 +411,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x018 */ s32 unk18; /* 1 use */
     /* 0x01C */ u8 pad1C[0x4];
     /* 0x020 */ s32 unk20; /* 1 use */
-    /* 0x024 */ struct T_func_8012C9C0_ret *unk24; /* 88 uses */
+    /* 0x024 */ struct T_objApplyVelocity_ret *unk24; /* 88 uses */
     /* 0x028 */ u8 pad28[0x4];
     /* 0x02C */ s32 unk2C; /* 33 uses */
     /* 0x030 */ s32 unk30; /* 30 uses */
@@ -437,11 +437,11 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x061 */ u8 unk61; /* 2 uses */
     /* 0x062 */ u8 pad62[0x1];
     /* 0x063 */ u8 unk63; /* 2 uses */
-    /* 0x064 */ struct T_func_8010E680_a0 *unk64; /* 3 uses */
+    /* 0x064 */ struct T_cam_fix_init1_a0 *unk64; /* 3 uses */
     /* 0x068 */ u8 pad68[0x8];
     /* 0x070 */ u16 unk70; /* 2 uses */
     /* 0x072 */ u8 pad72[0x2];
-    /* 0x074 */ struct T_func_801395E4_a1_elem *unk74; /* 11 uses */
+    /* 0x074 */ struct T_humanoidMeasureBody_a1_elem *unk74; /* 11 uses */
     /* 0x078 */ f32 unk78; /* 7 uses */
     /* 0x07C */ f32 unk7C; /* 7 uses */
     /* 0x080 */ f32 unk80; /* 7 uses */
@@ -458,7 +458,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x0A4 */ u8 padA4[0xB];
     /* 0x0AF */ u8 unkAF; /* 1 use */
 } T_func_8012636C_a0;
-typedef struct func_8013B8E0_StructT {
+typedef struct modelBuildProc_StructT {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -467,19 +467,19 @@ typedef struct func_8013B8E0_StructT {
     s16 unk12;
     u8 pad14[0x58];
     u16 unk6C;
-} func_8013B8E0_StructT;
-typedef struct func_8013B8E0_StructO {
+} modelBuildProc_StructT;
+typedef struct modelBuildProc_StructO {
     u8 pad[0x2C];
-    func_8013B8E0_StructT *unk2C;
-} func_8013B8E0_StructO;
-void func_8013B8E0(T_func_8012636C_a0 *arg0, func_8013B8E0_StructO **arg1);
-struct func_8013BCD8_Struct {
+    modelBuildProc_StructT *unk2C;
+} modelBuildProc_StructO;
+void modelBuildProc(T_func_8012636C_a0 *arg0, modelBuildProc_StructO **arg1);
+struct modelDefaultNextProc_Struct {
     u8 pad[0x18];
     u16 unk18;
     u8 pad1a[0x83];
     u8 unk9D;
 };
-struct func_8013BCD8_Obj {
+struct modelDefaultNextProc_Obj {
     u8 pad[0x3F];
     u8 unk3F;
     u8 pad40[0xF];
@@ -487,16 +487,16 @@ struct func_8013BCD8_Obj {
     u8 pad50[4];
     s32 unk54;
     u8 pad58[4];
-    struct func_8013BCD8_Struct *unk5C;
+    struct modelDefaultNextProc_Struct *unk5C;
 };
-void func_8013BCD8(struct func_8013BCD8_Obj *arg0, s32 arg1);
+void modelDefaultNextProc(struct modelDefaultNextProc_Obj *arg0, s32 arg1);
 
 
-typedef struct func_8013B268_StructVec {
+typedef struct modelCreateEx_StructVec {
     s32 x, y, z;
-} func_8013B268_Vec;
+} modelCreateEx_Vec;
 
-typedef struct func_8013B268_StructEntry {
+typedef struct modelCreateEx_StructEntry {
     s32 unk0;
     u16 unk4, unk6;
     s32 unk8, unkC;
@@ -506,9 +506,9 @@ typedef struct func_8013B268_StructEntry {
     s32 unk18;
     u16 unk1C;
     u8 pad1E[2];
-} func_8013B268_Entry;
+} modelCreateEx_Entry;
 
-typedef struct func_8013B268_StructData {
+typedef struct modelCreateEx_StructData {
     u8 pad0[4];
     s32 unk4;
     u8 pad8[4];
@@ -516,16 +516,16 @@ typedef struct func_8013B268_StructData {
     s32 unk10, unk14;
     u8 pad18[2];
     u16 unk1A;
-    func_8013B268_Vec unk1C;
+    modelCreateEx_Vec unk1C;
     u8 pad28[0x4C];
     u8 unk74, unk75;
     u8 pad76[0x26];
     u8 unk9C, unk9D;
     u16 unk9E, unkA0;
     u8 padA2[0x3E];
-} func_8013B268_Data;
+} modelCreateEx_Data;
 
-typedef struct func_8013B268_StructObj {
+typedef struct modelCreateEx_StructObj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[6];
@@ -535,46 +535,46 @@ typedef struct func_8013B268_StructObj {
     u8 pad4F[5];
     s32 unk54;
     u8 pad58[4];
-    func_8013B268_Data *unk5C;
+    modelCreateEx_Data *unk5C;
     u8 unk60, unk61, unk62, unk63;
     void *unk64, *unk68;
     u8 pad6C[4];
     u16 unk70;
-} func_8013B268_Obj;
+} modelCreateEx_Obj;
 
 extern u8 D_8017BE08[];
 extern u8 D_8017BDF4[];
-extern func_8013B268_Vec D_8017D08C;
+extern modelCreateEx_Vec D_8017D08C;
 extern void *D_801BC034;
 extern void *D_801BC038;
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern u8 D_80089474[];
 
-func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 arg3, void *arg4, u16 arg5)
+modelCreateEx_Obj *modelCreateEx(modelCreateEx_Obj *arg0, u16 arg1, u8 arg2, u8 arg3, void *arg4, u16 arg5)
 {
     s32 temp;
-    func_8013B268_Data *data;
-    func_8013B268_Obj *obj;
+    modelCreateEx_Data *data;
+    modelCreateEx_Obj *obj;
     u8 source, index;
     s16 missing = 0xFF;
-#define entry ((func_8013B268_Entry *)&gSkeletonSetups[source])
+#define entry ((modelCreateEx_Entry *)&gSkeletonSetups[source])
 
-    index = func_8013B158();
-    source = temp = func_8013B19C(arg1);
+    index = modelsFindFree();
+    source = temp = skeletonSetupFind(arg1);
     if (index == missing || missing == temp) return NULL;
     if ((arg2 & 0xF) == 2 || (arg2 & 0xF) == 0) {
         obj = arg0;
-        func_800058DC(obj, func_8013B8E0);
+        gobjSetMidProc(obj, modelBuildProc);
     } else if (arg2 & 0x80) {
-        obj = (func_8013B268_Obj *)func_80005670(arg0, D_8017BE08);
+        obj = (modelCreateEx_Obj *)gobjCreateChild(arg0, D_8017BE08);
     } else {
-        obj = (func_8013B268_Obj *)func_80005670(arg0, D_8017BDF4);
+        obj = (modelCreateEx_Obj *)gobjCreateChild(arg0, D_8017BDF4);
     }
     if (obj != NULL) {
         obj->unk36 = arg1 & 0xFFF;
         D_801BEB00[index] = 1;
-        data = &((func_8013B268_Data *)D_801BD980)[index];
+        data = &((modelCreateEx_Data *)D_801BD980)[index];
         data->unkC = entry->unk10;
         data->unkE = arg1;
         data->unk4 = entry->unk0;
@@ -599,13 +599,13 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
         }
         switch (arg3) {
         case 0:
-            *(func_8013B268_Obj **)(D_801BBBF0 + 0xDC) = obj;
+            *(modelCreateEx_Obj **)(D_801BBBF0 + 0xDC) = obj;
             D_801BC034 = data;
             obj->unk68 = D_801BBC8C;
             obj->unk2C |= 0x3E0;
             break;
         case 2:
-            *(func_8013B268_Obj **)(D_801BBBF0 + 0xDC) = obj;
+            *(modelCreateEx_Obj **)(D_801BBBF0 + 0xDC) = obj;
             D_801BC034 = data;
             obj->unk68 = D_801BBC8C;
             arg0->unk2C |= 0x3E0;
@@ -613,7 +613,7 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
             break;
         case 1:
         case 3:
-            *(func_8013B268_Obj **)(D_801BBBF0 + 0xEC) = obj;
+            *(modelCreateEx_Obj **)(D_801BBBF0 + 0xEC) = obj;
             D_801BC038 = data;
             obj->unk68 = D_801BBCAC;
             obj->unk54 |= 0x1E1;
@@ -628,7 +628,7 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
         obj->unk4D = 18;
         obj->unk4E = 10;
         if (arg4) obj->unk64 = arg4;
-        else obj->unk64 = func_8013BCD8;
+        else obj->unk64 = modelDefaultNextProc;
         obj->unk70 = arg5;
     }
     return obj;
@@ -646,52 +646,52 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
 #undef D_801BC034
 #undef D_801BC038
 #undef T_D_801BBBF0
-#undef T_func_80107830_a0
+#undef T_bootSoundInit_a0
 #undef T_func_8012636C_a0
 #undef T_func_8012CE9C_a1
-#undef func_80005670
-#undef func_800058DC
+#undef gobjCreateChild
+#undef gobjSetMidProc
 #undef func_80126944
-#undef func_8013B158
-#undef func_8013B19C
-#undef func_8013B19C_Struct
-#undef func_8013B268_Data
-#undef func_8013B268_Entry
-#undef func_8013B268_Obj
-#undef func_8013B268_Vec
-#undef func_8013B8E0
-#undef func_8013B8E0_StructO
-#undef func_8013B8E0_StructT
-#undef func_8013BCD8
-#undef func_8013BCD8_Obj
-#undef func_8013BCD8_Struct
-#define D_80089474 D_80089474__func_8013B268
-#define D_8017BDF4 D_8017BDF4__func_8013B268
-#define D_8017BE08 D_8017BE08__func_8013B268
-#define D_8017D08C D_8017D08C__func_8013B268
-#define gSkeletonSetups gSkeletonSetups__func_8013B268
-#define D_801BBBF0 D_801BBBF0__func_8013B268
-#define D_801BBC8C D_801BBC8C__func_8013B268
-#define D_801BBCAC D_801BBCAC__func_8013B268
-#define D_801BC034 D_801BC034__func_8013B268
-#define D_801BC038 D_801BC038__func_8013B268
+#undef modelsFindFree
+#undef skeletonSetupFind
+#undef skeletonSetupFind_Struct
+#undef modelCreateEx_Data
+#undef modelCreateEx_Entry
+#undef modelCreateEx_Obj
+#undef modelCreateEx_Vec
+#undef modelBuildProc
+#undef modelBuildProc_StructO
+#undef modelBuildProc_StructT
+#undef modelDefaultNextProc
+#undef modelDefaultNextProc_Obj
+#undef modelDefaultNextProc_Struct
+#define D_80089474 D_80089474__modelCreateEx
+#define D_8017BDF4 D_8017BDF4__modelCreateEx
+#define D_8017BE08 D_8017BE08__modelCreateEx
+#define D_8017D08C D_8017D08C__modelCreateEx
+#define gSkeletonSetups gSkeletonSetups__modelCreateEx
+#define D_801BBBF0 D_801BBBF0__modelCreateEx
+#define D_801BBC8C D_801BBC8C__modelCreateEx
+#define D_801BBCAC D_801BBCAC__modelCreateEx
+#define D_801BC034 D_801BC034__modelCreateEx
+#define D_801BC038 D_801BC038__modelCreateEx
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
-#define T_D_801BBBF0 T_D_801BBBF0__func_8013B268
-#define T_func_80107830_a0 T_func_80107830_a0__func_8013B268
-#define T_func_8012636C_a0 T_func_8012636C_a0__func_8013B268
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__func_8013B268
-#define func_80005670 func_80005670__func_8013B268
-#define func_800058DC func_800058DC__func_8013B268
-#define func_80126944 func_80126944__func_8013B268
-#define func_8013B158 func_8013B158__func_8013B268
-#define func_8013B19C func_8013B19C__func_8013B268
-#define func_8013B19C_Struct func_8013B19C_Struct__func_8013B268
-#define func_8013B8E0 func_8013B8E0__func_8013B268
-#define func_8013B8E0_StructO func_8013B8E0_StructO__func_8013B268
-#define func_8013B8E0_StructT func_8013B8E0_StructT__func_8013B268
-#define func_8013BCD8 func_8013BCD8__func_8013B268
-#define func_8013BCD8_Obj func_8013BCD8_Obj__func_8013B268
-#define func_8013BCD8_Struct func_8013BCD8_Struct__func_8013B268
+#define T_D_801BBBF0 T_D_801BBBF0__modelCreateEx
+#define T_bootSoundInit_a0 T_bootSoundInit_a0__modelCreateEx
+#define T_func_8012636C_a0 T_func_8012636C_a0__modelCreateEx
+#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelCreateEx
+#define gobjCreateChild gobjCreateChild__modelCreateEx
+#define gobjSetMidProc gobjSetMidProc__modelCreateEx
+#define func_80126944 func_80126944__modelCreateEx
+#define modelsFindFree modelsFindFree__modelCreateEx
+#define skeletonSetupFind skeletonSetupFind__modelCreateEx
+#define skeletonSetupFind_Struct skeletonSetupFind_Struct__modelCreateEx
+#define modelBuildProc modelBuildProc__modelCreateEx
+#define modelBuildProc_StructO modelBuildProc_StructO__modelCreateEx
+#define modelBuildProc_StructT modelBuildProc_StructT__modelCreateEx
+#define modelDefaultNextProc modelDefaultNextProc__modelCreateEx
+#define modelDefaultNextProc_Obj modelDefaultNextProc_Obj__modelCreateEx
+#define modelDefaultNextProc_Struct modelDefaultNextProc_Struct__modelCreateEx
 #undef G
 #undef entry
 #undef D_80089474
@@ -705,21 +705,21 @@ func_8013B268_Obj *func_8013B268(func_8013B268_Obj *arg0, u16 arg1, u8 arg2, u8 
 #undef D_801BC034
 #undef D_801BC038
 #undef T_D_801BBBF0
-#undef T_func_80107830_a0
+#undef T_bootSoundInit_a0
 #undef T_func_8012636C_a0
 #undef T_func_8012CE9C_a1
-#undef func_80005670
-#undef func_800058DC
+#undef gobjCreateChild
+#undef gobjSetMidProc
 #undef func_80126944
-#undef func_8013B158
-#undef func_8013B19C
-#undef func_8013B19C_Struct
-#undef func_8013B8E0
-#undef func_8013B8E0_StructO
-#undef func_8013B8E0_StructT
-#undef func_8013BCD8
-#undef func_8013BCD8_Obj
-#undef func_8013BCD8_Struct
+#undef modelsFindFree
+#undef skeletonSetupFind
+#undef skeletonSetupFind_Struct
+#undef modelBuildProc
+#undef modelBuildProc_StructO
+#undef modelBuildProc_StructT
+#undef modelDefaultNextProc
+#undef modelDefaultNextProc_Obj
+#undef modelDefaultNextProc_Struct
 
 #define func_8013B570 func_8013B570_ctx
 #undef func_8013B570
@@ -733,40 +733,40 @@ void *func_8013B570(void *arg0, u16 arg1, u8 arg2, u8 arg3, s32 arg4) {
 extern void *D_8013B570(void *, u16, s32, s32, s32);
 #define func_8013B570 D_8013B570
 
-#define D_8017D250 D_8017D250__func_8013B5B4
-#define D_8017D252 D_8017D252__func_8013B5B4
-#define D_8017D3B8 D_8017D3B8__func_8013B5B4
-#define func_801DC9C4 func_801DC9C4__func_8013B5B4
-#define func_801DFE00 func_801DFE00__func_8013B5B4
+#define gKindVoiceTable gKindVoiceTable__modelPlayVoice
+#define D_8017D252 D_8017D252__modelPlayVoice
+#define gPlayerVoiceTable gPlayerVoiceTable__modelPlayVoice
+#define func_801DC9C4 func_801DC9C4__modelPlayVoice
+#define func_801DFE00 func_801DFE00__modelPlayVoice
 
 
-struct func_8013B5B4_StructPos { u8 pad[4]; f32 x, y, z; };
-struct func_8013B5B4_StructMid { u8 pad[0x2C]; struct func_8013B5B4_StructPos *pos; };
-struct func_8013B5B4_StructId { u8 pad[0x1A]; u16 id; };
-struct func_8013B5B4_StructObj {
+struct modelPlayVoice_StructPos { u8 pad[4]; f32 x, y, z; };
+struct modelPlayVoice_StructMid { u8 pad[0x2C]; struct modelPlayVoice_StructPos *pos; };
+struct modelPlayVoice_StructId { u8 pad[0x1A]; u16 id; };
+struct modelPlayVoice_StructObj {
     u8 pad[0x24];
-    struct func_8013B5B4_StructMid *mid;
+    struct modelPlayVoice_StructMid *mid;
     u8 pad2[0x34];
-    struct func_8013B5B4_StructId *info;
+    struct modelPlayVoice_StructId *info;
 };
 extern s32 func_801DFE00(s32, s32, s32);
 extern void func_801DC9C4(Vec3f, u16, f32);
-extern u16 D_8017D250[][5];
+extern u16 gKindVoiceTable[][5];
 extern u16 D_8017D252[][5];
-extern u16 D_8017D3B8[][7];
+extern u16 gPlayerVoiceTable[][7];
 
-u16 func_8013B5B4(s32 arg0, volatile u16 arg1) {
+u16 modelPlayVoice(s32 arg0, volatile u16 arg1) {
     u16 *src;
     u16 id;
     u16 result;
     s32 i;
-    struct func_8013B5B4_StructId *info;
+    struct modelPlayVoice_StructId *info;
     Vec3f pos;
-    struct func_8013B5B4_StructPos *p;
+    struct modelPlayVoice_StructPos *p;
     s32 a1;
 
     i = 0;
-    info = ((struct func_8013B5B4_StructObj *)arg0)->info;
+    info = ((struct modelPlayVoice_StructObj *)arg0)->info;
     id = info->id;
     a1 = arg1;
     if (id < 0x24) {
@@ -778,8 +778,8 @@ u16 func_8013B5B4(s32 arg0, volatile u16 arg1) {
             }
             if (a1 == 4 || a1 == 6) { arg1 = a1 = 1; }
             else if (a1 == 5) { arg1 = 2; a1 = 2; }
-            while (D_8017D250[i][0] != 0) {
-                if (id == D_8017D250[i][0]) break;
+            while (gKindVoiceTable[i][0] != 0) {
+                if (id == gKindVoiceTable[i][0]) break;
                 i++;
             }
             result = D_8017D252[i][a1];
@@ -790,15 +790,15 @@ u16 func_8013B5B4(s32 arg0, volatile u16 arg1) {
         if (id == 0x26 || id == 0x28 || id == 0x2B || id == 0x2D) {
             if (func_801DFE00(arg0, a1, id)) id++;
         }
-        while (D_8017D3B8[i][0] != 0) {
-            if (id == D_8017D3B8[i][0]) break;
+        while (gPlayerVoiceTable[i][0] != 0) {
+            if (id == gPlayerVoiceTable[i][0]) break;
             i++;
         }
         src = (u16 *)&arg0 + 3;
-        result = D_8017D3B8[i][*src];
+        result = gPlayerVoiceTable[i][*src];
     }
     if (result != 0) {
-        p = ((struct func_8013B5B4_StructObj *)arg0)->mid->pos;
+        p = ((struct modelPlayVoice_StructObj *)arg0)->mid->pos;
         pos.x = p->x;
         pos.y = p->y;
         pos.z = p->z;
@@ -806,25 +806,25 @@ u16 func_8013B5B4(s32 arg0, volatile u16 arg1) {
     }
     return result;
 }
-#undef D_8017D250
+#undef gKindVoiceTable
 #undef D_8017D252
-#undef D_8017D3B8
+#undef gPlayerVoiceTable
 #undef func_801DC9C4
 #undef func_801DFE00
 
 
-#define func_8013B5B4 func_8013B5B4__decl739
-extern u16 func_8013B5B4(s32, volatile u16);
-extern void func_8013C7F8(s32 arg0, s32 arg1, u8 arg2);
+#define modelPlayVoice modelPlayVoice__decl739
+extern u16 modelPlayVoice(s32, volatile u16);
+extern void humanoidSetNode19Motion(s32 arg0, s32 arg1, u8 arg2);
 
-void func_8013B808(s32 arg0, s32 arg1, u16 arg2) {
-    func_8013C7F8(arg0, arg1, 1);
-    func_8013B5B4(arg0, arg2);
+void modelPlayVoiceResetExtra(s32 arg0, s32 arg1, u16 arg2) {
+    humanoidSetNode19Motion(arg0, arg1, 1);
+    modelPlayVoice(arg0, arg2);
 }
-#undef func_8013B5B4
+#undef modelPlayVoice
 
 
-struct func_8013B83C_Target {
+struct modelSetPosFromPlacement_Target {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -833,12 +833,12 @@ struct func_8013B83C_Target {
     s16 unk12;
 };
 
-struct func_8013B83C_Obj {
+struct modelSetPosFromPlacement_Obj {
     u8 pad[0x2C];
-    struct func_8013B83C_Target *unk2C;
+    struct modelSetPosFromPlacement_Target *unk2C;
 };
 
-struct func_8013B83C_Inner {
+struct modelSetPosFromPlacement_Inner {
     s16 pad[3];
     s16 unk6;
     s16 unk8;
@@ -846,20 +846,20 @@ struct func_8013B83C_Inner {
     s16 unkC;
 };
 
-struct func_8013B83C_Mid {
+struct modelSetPosFromPlacement_Mid {
     u8 pad[0x38];
-    struct func_8013B83C_Inner *unk38;
+    struct modelSetPosFromPlacement_Inner *unk38;
 };
 
-struct func_8013B83C_Outer {
+struct modelSetPosFromPlacement_Outer {
     u8 pad[0xC];
-    struct func_8013B83C_Mid *unkC;
+    struct modelSetPosFromPlacement_Mid *unkC;
 };
 
-extern struct func_8013B83C_Obj *D_8008DA88[];
+extern struct modelSetPosFromPlacement_Obj *D_8008DA88[];
 
-void func_8013B83C(struct func_8013B83C_Outer *arg0, s32 arg1) {
-    struct func_8013B83C_Inner *temp_v0;
+void modelSetPosFromPlacement(struct modelSetPosFromPlacement_Outer *arg0, s32 arg1) {
+    struct modelSetPosFromPlacement_Inner *temp_v0;
 
     temp_v0 = arg0->unkC->unk38;
     D_8008DA88[arg1]->unk2C->unk4 = (f32) ((f64) (f32) temp_v0->unk6 / 10.0);
@@ -868,31 +868,31 @@ void func_8013B83C(struct func_8013B83C_Outer *arg0, s32 arg1) {
     D_8008DA88[arg1]->unk2C->unk12 = temp_v0->unkC;
 }
 
-#define D_8017D1D4 D_8017D1D4__func_8013B8E0
-#define D_8017D244 D_8017D244__func_8013B8E0
-#define gSkeletonSetups gSkeletonSetups__func_8013B8E0
-#define gLimbHitParts gLimbHitParts__func_8013B8E0
-#define D_801BBBF0 D_801BBBF0__func_8013B8E0
-#define D_801E1460 D_801E1460__func_8013B8E0
-#define func_80005670 func_80005670__func_8013B8E0
-#define func_80005700 func_80005700__func_8013B8E0
-#define func_800058DC func_800058DC__func_8013B8E0
-#define func_8012636C func_8012636C__func_8013B8E0
-#define func_8012B1E4 func_8012B1E4__func_8013B8E0
-#define func_8012D844 func_8012D844__func_8013B8E0
-#define func_8012D894 func_8012D894__func_8013B8E0
-#define func_801394CC func_801394CC__func_8013B8E0
-#define func_80139528 func_80139528__func_8013B8E0
-#define humanoidBuildSkeleton humanoidBuildSkeleton__func_8013B8E0
-#define func_8013B19C func_8013B19C__func_8013B8E0
-#define func_8013B19C_Struct func_8013B19C_Struct__func_8013B8E0
-#define func_8013B83C func_8013B83C__func_8013B8E0
-#define func_8013B83C_Inner func_8013B83C_Inner__func_8013B8E0
-#define func_8013B83C_Mid func_8013B83C_Mid__func_8013B8E0
-#define func_8013B83C_Outer func_8013B83C_Outer__func_8013B8E0
-#define func_8013C6FC func_8013C6FC__func_8013B8E0
-#define func_8013C6FC_Struct func_8013C6FC_Struct__func_8013B8E0
-#define func_8013C6FC_StructInner func_8013C6FC_StructInner__func_8013B8E0
+#define D_8017D1D4 D_8017D1D4__modelBuildProc
+#define D_8017D244 D_8017D244__modelBuildProc
+#define gSkeletonSetups gSkeletonSetups__modelBuildProc
+#define gLimbHitParts gLimbHitParts__modelBuildProc
+#define D_801BBBF0 D_801BBBF0__modelBuildProc
+#define D_801E1460 D_801E1460__modelBuildProc
+#define gobjCreateChild gobjCreateChild__modelBuildProc
+#define gobjDestroy gobjDestroy__modelBuildProc
+#define gobjSetMidProc gobjSetMidProc__modelBuildProc
+#define func_8012636C func_8012636C__modelBuildProc
+#define colObjCalcProbes colObjCalcProbes__modelBuildProc
+#define func_8012D844 func_8012D844__modelBuildProc
+#define func_8012D894 func_8012D894__modelBuildProc
+#define humanoidNodeFlagsClear humanoidNodeFlagsClear__modelBuildProc
+#define humanoidNodeFlagSet humanoidNodeFlagSet__modelBuildProc
+#define humanoidBuildSkeleton humanoidBuildSkeleton__modelBuildProc
+#define skeletonSetupFind skeletonSetupFind__modelBuildProc
+#define skeletonSetupFind_Struct skeletonSetupFind_Struct__modelBuildProc
+#define modelSetPosFromPlacement modelSetPosFromPlacement__modelBuildProc
+#define modelSetPosFromPlacement_Inner modelSetPosFromPlacement_Inner__modelBuildProc
+#define modelSetPosFromPlacement_Mid modelSetPosFromPlacement_Mid__modelBuildProc
+#define modelSetPosFromPlacement_Outer modelSetPosFromPlacement_Outer__modelBuildProc
+#define humanoidSetNode22To24Motion humanoidSetNode22To24Motion__modelBuildProc
+#define humanoidSetNode22To24Motion_Struct humanoidSetNode22To24Motion_Struct__modelBuildProc
+#define humanoidSetNode22To24Motion_StructInner humanoidSetNode22To24Motion_StructInner__modelBuildProc
 extern u16 D_8017D1D4[];
 typedef struct T_D_8017D244 { /* size >= 0x6 */
     /* 0x000 */ u16 unk0; /* 1 use */
@@ -900,12 +900,12 @@ typedef struct T_D_8017D244 { /* size >= 0x6 */
     /* 0x004 */ u16 unk4; /* 1 use */
 } T_D_8017D244;
 extern T_D_8017D244 D_8017D244;
-struct func_8013B19C_Struct {
+struct skeletonSetupFind_Struct {
     u8 pad[4];
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct gSkeletonSetups[];
+extern struct skeletonSetupFind_Struct gSkeletonSetups[];
 extern u16 gLimbHitParts[];
 extern u8 D_801BBBF0[];
 typedef struct T_D_80162DD0 { /* size >= 0x14 */
@@ -940,22 +940,22 @@ typedef struct T_gSkeletonSetups_elem { /* size 0x20 */
     /* 0x01C */ u16 unk1C; /* 1 use */
     /* 0x01E */ u8 pad1E[0x2];
 } T_gSkeletonSetups_elem;
-typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
+typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
-    /* 0x024 */ struct T_func_801451C0_a0 *mid; /* 369 uses */
+    /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
     /* 0x028 */ u8 pad28[0x8C];
-} T_func_80107830_a0;
+} T_bootSoundInit_a0;
 typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x4];
     /* 0x032 */ s16 unk32; /* 18 uses */
     /* 0x034 */ u8 pad34[0xA8];
-    /* 0x0DC */ struct T_func_80107830_a0 *inner; /* 406 uses */
-    /* 0x0E0 */ struct T_func_801451C0_a0 *unkE0; /* 1028 uses */
+    /* 0x0DC */ struct T_bootSoundInit_a0 *inner; /* 406 uses */
+    /* 0x0E0 */ struct T_dobjSetPaletteColor_a0 *unkE0; /* 1028 uses */
     /* 0x0E4 */ u8 padE4[0x8];
-    /* 0x0EC */ struct T_func_80107830_a0 *unkEC; /* 117 uses */
-    /* 0x0F0 */ struct T_func_801451C0_a0 *unkF0; /* 24 uses */
+    /* 0x0EC */ struct T_bootSoundInit_a0 *unkEC; /* 117 uses */
+    /* 0x0F0 */ struct T_dobjSetPaletteColor_a0 *unkF0; /* 24 uses */
     /* 0x0F4 */ u8 padF4[0x1];
     /* 0x0F5 */ u8 unkF5; /* 19 uses */
     /* 0x0F6 */ u8 padF6[0xA2];
@@ -991,7 +991,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x018 */ s32 unk18; /* 1 use */
     /* 0x01C */ u8 pad1C[0x4];
     /* 0x020 */ s32 unk20; /* 1 use */
-    /* 0x024 */ struct T_func_8012C9C0_ret *unk24; /* 88 uses */
+    /* 0x024 */ struct T_objApplyVelocity_ret *unk24; /* 88 uses */
     /* 0x028 */ u8 pad28[0x4];
     /* 0x02C */ s32 unk2C; /* 33 uses */
     /* 0x030 */ s32 unk30; /* 30 uses */
@@ -1017,11 +1017,11 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x061 */ u8 unk61; /* 2 uses */
     /* 0x062 */ u8 pad62[0x1];
     /* 0x063 */ u8 unk63; /* 2 uses */
-    /* 0x064 */ struct T_func_8010E680_a0 *unk64; /* 3 uses */
+    /* 0x064 */ struct T_cam_fix_init1_a0 *unk64; /* 3 uses */
     /* 0x068 */ u8 pad68[0x8];
     /* 0x070 */ u16 unk70; /* 2 uses */
     /* 0x072 */ u8 pad72[0x2];
-    /* 0x074 */ struct T_func_801395E4_a1_elem *unk74; /* 11 uses */
+    /* 0x074 */ struct T_humanoidMeasureBody_a1_elem *unk74; /* 11 uses */
     /* 0x078 */ f32 unk78; /* 7 uses */
     /* 0x07C */ f32 unk7C; /* 7 uses */
     /* 0x080 */ f32 unk80; /* 7 uses */
@@ -1038,41 +1038,41 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x0A4 */ u8 padA4[0xB];
     /* 0x0AF */ u8 unkAF; /* 1 use */
 } T_func_8012636C_a0;
-extern void func_80005700(s32);
-extern void func_800058DC(void *, void *);
+extern void gobjDestroy(s32);
+extern void gobjSetMidProc(void *, void *);
 extern void func_8012D844(void *, u16, u16);
 extern void func_8012D894(void *, u16, u16);
-s32 func_8013B19C(u16 arg0);
-struct func_8013B83C_Inner {
+s32 skeletonSetupFind(u16 arg0);
+struct modelSetPosFromPlacement_Inner {
     s16 pad[3];
     s16 unk6;
     s16 unk8;
     s16 unkA;
     s16 unkC;
 };
-struct func_8013B83C_Mid {
+struct modelSetPosFromPlacement_Mid {
     u8 pad[0x38];
-    struct func_8013B83C_Inner *unk38;
+    struct modelSetPosFromPlacement_Inner *unk38;
 };
-struct func_8013B83C_Outer {
+struct modelSetPosFromPlacement_Outer {
     u8 pad[0xC];
-    struct func_8013B83C_Mid *unkC;
+    struct modelSetPosFromPlacement_Mid *unkC;
 };
-void func_8013B83C(struct func_8013B83C_Outer *arg0, s32 arg1);
-struct func_8013C6FC_StructInner {
+void modelSetPosFromPlacement(struct modelSetPosFromPlacement_Outer *arg0, s32 arg1);
+struct humanoidSetNode22To24Motion_StructInner {
     u8 pad[0xC];
     u16 unkC;
 };
-struct func_8013C6FC_Struct {
+struct humanoidSetNode22To24Motion_Struct {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad1[0x24];
-    struct func_8013C6FC_StructInner *unk5C;
+    struct humanoidSetNode22To24Motion_StructInner *unk5C;
 };
-void func_8013C6FC(struct func_8013C6FC_Struct *arg0, s32 arg1, u8 arg2);
+void humanoidSetNode22To24Motion(struct humanoidSetNode22To24Motion_Struct *arg0, s32 arg1, u8 arg2);
 
 
-typedef struct func_8013B8E0_StructT {
+typedef struct modelBuildProc_StructT {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1081,17 +1081,17 @@ typedef struct func_8013B8E0_StructT {
     s16 unk12;
     u8 pad14[0x58];
     u16 unk6C;
-} func_8013B8E0_StructT;
+} modelBuildProc_StructT;
 
-typedef struct func_8013B8E0_StructO {
+typedef struct modelBuildProc_StructO {
     u8 pad[0x2C];
-    func_8013B8E0_StructT *unk2C;
-} func_8013B8E0_StructO;
-extern s32 func_80005670(void *, void *);
+    modelBuildProc_StructT *unk2C;
+} modelBuildProc_StructO;
+extern s32 gobjCreateChild(void *, void *);
 extern void func_8012636C(void *, s32);
-extern void func_8012B1E4(void *, s32);
-extern void func_801394CC(void);
-extern void func_80139528(s32);
+extern void colObjCalcProbes(void *, s32);
+extern void humanoidNodeFlagsClear(void);
+extern void humanoidNodeFlagSet(s32);
 extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
@@ -1103,81 +1103,81 @@ extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 #undef D_801BBBF0
 #undef D_801E1460
 #undef G
-#undef func_80005670
-#undef func_80005700
-#undef func_800058DC
+#undef gobjCreateChild
+#undef gobjDestroy
+#undef gobjSetMidProc
 #undef func_8012636C
-#undef func_8012B1E4
+#undef colObjCalcProbes
 #undef func_8012D844
 #undef func_8012D894
-#undef func_801394CC
-#undef func_80139528
+#undef humanoidNodeFlagsClear
+#undef humanoidNodeFlagSet
 #undef humanoidBuildSkeleton
-#undef func_8013B19C
-#undef func_8013B19C_Struct
-#undef func_8013B83C
-#undef func_8013B83C_Inner
-#undef func_8013B83C_Mid
-#undef func_8013B83C_Outer
-#undef func_8013C6FC
-#undef func_8013C6FC_Struct
-#undef func_8013C6FC_StructInner
-#define D_8017D1D4 D_8017D1D4__func_8013B8E0_9809c7c4
-#define D_8017D244 D_8017D244__func_8013B8E0_9809c7c4
-#define gSkeletonSetups gSkeletonSetups__func_8013B8E0_9809c7c4
-#define gLimbHitParts gLimbHitParts__func_8013B8E0_9809c7c4
-#define D_801BBBF0 D_801BBBF0__func_8013B8E0_9809c7c4
-#define D_801E1460 D_801E1460__func_8013B8E0_9809c7c4
-#define T_D_801BBBF0 T_D_801BBBF0__func_8013B8E0_9809c7c4
-#define T_func_80107830_a0 T_func_80107830_a0__func_8013B8E0_9809c7c4
-#define T_func_8012636C_a0 T_func_8012636C_a0__func_8013B8E0_9809c7c4
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__func_8013B8E0_9809c7c4
-#define func_80005670 func_80005670__func_8013B8E0_9809c7c4
-#define func_80005700 func_80005700__func_8013B8E0_9809c7c4
-#define func_800058DC func_800058DC__func_8013B8E0_9809c7c4
-#define func_8012636C func_8012636C__func_8013B8E0_9809c7c4
-#define func_8012B1E4 func_8012B1E4__func_8013B8E0_9809c7c4
-#define func_8012D844 func_8012D844__func_8013B8E0_9809c7c4
-#define func_8012D894 func_8012D894__func_8013B8E0_9809c7c4
-#define func_801394CC func_801394CC__func_8013B8E0_9809c7c4
-#define func_80139528 func_80139528__func_8013B8E0_9809c7c4
-#define humanoidBuildSkeleton humanoidBuildSkeleton__func_8013B8E0_9809c7c4
-#define func_8013B19C func_8013B19C__func_8013B8E0_9809c7c4
-#define func_8013B19C_Struct func_8013B19C_Struct__func_8013B8E0_9809c7c4
-#define func_8013B83C func_8013B83C__func_8013B8E0_9809c7c4
-#define func_8013B83C_Inner func_8013B83C_Inner__func_8013B8E0_9809c7c4
-#define func_8013B83C_Mid func_8013B83C_Mid__func_8013B8E0_9809c7c4
-#define func_8013B83C_Outer func_8013B83C_Outer__func_8013B8E0_9809c7c4
-#define func_8013B8E0_StructO func_8013B8E0_StructO__func_8013B8E0_9809c7c4
-#define func_8013B8E0_StructT func_8013B8E0_StructT__func_8013B8E0_9809c7c4
-#define func_8013C6FC func_8013C6FC__func_8013B8E0_9809c7c4
-#define func_8013C6FC_Struct func_8013C6FC_Struct__func_8013B8E0_9809c7c4
-#define func_8013C6FC_StructInner func_8013C6FC_StructInner__func_8013B8E0_9809c7c4
+#undef skeletonSetupFind
+#undef skeletonSetupFind_Struct
+#undef modelSetPosFromPlacement
+#undef modelSetPosFromPlacement_Inner
+#undef modelSetPosFromPlacement_Mid
+#undef modelSetPosFromPlacement_Outer
+#undef humanoidSetNode22To24Motion
+#undef humanoidSetNode22To24Motion_Struct
+#undef humanoidSetNode22To24Motion_StructInner
+#define D_8017D1D4 D_8017D1D4__modelBuildProc_9809c7c4
+#define D_8017D244 D_8017D244__modelBuildProc_9809c7c4
+#define gSkeletonSetups gSkeletonSetups__modelBuildProc_9809c7c4
+#define gLimbHitParts gLimbHitParts__modelBuildProc_9809c7c4
+#define D_801BBBF0 D_801BBBF0__modelBuildProc_9809c7c4
+#define D_801E1460 D_801E1460__modelBuildProc_9809c7c4
+#define T_D_801BBBF0 T_D_801BBBF0__modelBuildProc_9809c7c4
+#define T_bootSoundInit_a0 T_bootSoundInit_a0__modelBuildProc_9809c7c4
+#define T_func_8012636C_a0 T_func_8012636C_a0__modelBuildProc_9809c7c4
+#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelBuildProc_9809c7c4
+#define gobjCreateChild gobjCreateChild__modelBuildProc_9809c7c4
+#define gobjDestroy gobjDestroy__modelBuildProc_9809c7c4
+#define gobjSetMidProc gobjSetMidProc__modelBuildProc_9809c7c4
+#define func_8012636C func_8012636C__modelBuildProc_9809c7c4
+#define colObjCalcProbes colObjCalcProbes__modelBuildProc_9809c7c4
+#define func_8012D844 func_8012D844__modelBuildProc_9809c7c4
+#define func_8012D894 func_8012D894__modelBuildProc_9809c7c4
+#define humanoidNodeFlagsClear humanoidNodeFlagsClear__modelBuildProc_9809c7c4
+#define humanoidNodeFlagSet humanoidNodeFlagSet__modelBuildProc_9809c7c4
+#define humanoidBuildSkeleton humanoidBuildSkeleton__modelBuildProc_9809c7c4
+#define skeletonSetupFind skeletonSetupFind__modelBuildProc_9809c7c4
+#define skeletonSetupFind_Struct skeletonSetupFind_Struct__modelBuildProc_9809c7c4
+#define modelSetPosFromPlacement modelSetPosFromPlacement__modelBuildProc_9809c7c4
+#define modelSetPosFromPlacement_Inner modelSetPosFromPlacement_Inner__modelBuildProc_9809c7c4
+#define modelSetPosFromPlacement_Mid modelSetPosFromPlacement_Mid__modelBuildProc_9809c7c4
+#define modelSetPosFromPlacement_Outer modelSetPosFromPlacement_Outer__modelBuildProc_9809c7c4
+#define modelBuildProc_StructO modelBuildProc_StructO__modelBuildProc_9809c7c4
+#define modelBuildProc_StructT modelBuildProc_StructT__modelBuildProc_9809c7c4
+#define humanoidSetNode22To24Motion humanoidSetNode22To24Motion__modelBuildProc_9809c7c4
+#define humanoidSetNode22To24Motion_Struct humanoidSetNode22To24Motion_Struct__modelBuildProc_9809c7c4
+#define humanoidSetNode22To24Motion_StructInner humanoidSetNode22To24Motion_StructInner__modelBuildProc_9809c7c4
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
 extern u16 D_8017D1D4[];
-struct func_8013B19C_Struct {
+struct skeletonSetupFind_Struct {
     u8 pad[4];
     u16 unk4;
     u8 pad6[0x1A];
 };
-extern struct func_8013B19C_Struct gSkeletonSetups[];
+extern struct skeletonSetupFind_Struct gSkeletonSetups[];
 extern u8 D_801BBBF0[];
-typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
+typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x24];
-    /* 0x024 */ struct T_func_801451C0_a0 *mid; /* 369 uses */
+    /* 0x024 */ struct T_dobjSetPaletteColor_a0 *mid; /* 369 uses */
     /* 0x028 */ u8 pad28[0x8C];
-} T_func_80107830_a0;
+} T_bootSoundInit_a0;
 typedef struct T_D_801BBBF0 { /* size >= 0x1154; compacted: the 16 of 458 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x2C];
     /* 0x02C */ u16 unk2C; /* 68 uses */
     /* 0x02E */ u8 pad2E[0x4];
     /* 0x032 */ s16 unk32; /* 18 uses */
     /* 0x034 */ u8 pad34[0xA8];
-    /* 0x0DC */ struct T_func_80107830_a0 *inner; /* 406 uses */
-    /* 0x0E0 */ struct T_func_801451C0_a0 *unkE0; /* 1028 uses */
+    /* 0x0DC */ struct T_bootSoundInit_a0 *inner; /* 406 uses */
+    /* 0x0E0 */ struct T_dobjSetPaletteColor_a0 *unkE0; /* 1028 uses */
     /* 0x0E4 */ u8 padE4[0x8];
-    /* 0x0EC */ struct T_func_80107830_a0 *unkEC; /* 117 uses */
-    /* 0x0F0 */ struct T_func_801451C0_a0 *unkF0; /* 24 uses */
+    /* 0x0EC */ struct T_bootSoundInit_a0 *unkEC; /* 117 uses */
+    /* 0x0F0 */ struct T_dobjSetPaletteColor_a0 *unkF0; /* 24 uses */
     /* 0x0F4 */ u8 padF4[0x1];
     /* 0x0F5 */ u8 unkF5; /* 19 uses */
     /* 0x0F6 */ u8 padF6[0xA2];
@@ -1214,7 +1214,7 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x018 */ s32 unk18; /* 1 use */
     /* 0x01C */ u8 pad1C[0x4];
     /* 0x020 */ s32 unk20; /* 1 use */
-    /* 0x024 */ struct T_func_8012C9C0_ret *unk24; /* 88 uses */
+    /* 0x024 */ struct T_objApplyVelocity_ret *unk24; /* 88 uses */
     /* 0x028 */ u8 pad28[0x4];
     /* 0x02C */ s32 unk2C; /* 33 uses */
     /* 0x030 */ s32 unk30; /* 30 uses */
@@ -1240,11 +1240,11 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x061 */ u8 unk61; /* 2 uses */
     /* 0x062 */ u8 pad62[0x1];
     /* 0x063 */ u8 unk63; /* 2 uses */
-    /* 0x064 */ struct T_func_8010E680_a0 *unk64; /* 3 uses */
+    /* 0x064 */ struct T_cam_fix_init1_a0 *unk64; /* 3 uses */
     /* 0x068 */ u8 pad68[0x8];
     /* 0x070 */ u16 unk70; /* 2 uses */
     /* 0x072 */ u8 pad72[0x2];
-    /* 0x074 */ struct T_func_801395E4_a1_elem *unk74; /* 11 uses */
+    /* 0x074 */ struct T_humanoidMeasureBody_a1_elem *unk74; /* 11 uses */
     /* 0x078 */ f32 unk78; /* 7 uses */
     /* 0x07C */ f32 unk7C; /* 7 uses */
     /* 0x080 */ f32 unk80; /* 7 uses */
@@ -1261,29 +1261,29 @@ typedef struct T_func_8012636C_a0 { /* size >= 0xB0 */
     /* 0x0A4 */ u8 padA4[0xB];
     /* 0x0AF */ u8 unkAF; /* 1 use */
 } T_func_8012636C_a0;
-extern s32 func_80005670(void *, void *);
-extern void func_80005700(s32);
-extern void func_800058DC(void *, void *);
+extern s32 gobjCreateChild(void *, void *);
+extern void gobjDestroy(s32);
+extern void gobjSetMidProc(void *, void *);
 extern void func_8012D844(void *, u16, u16);
 extern void func_8012D894(void *, u16, u16);
-s32 func_8013B19C(u16 arg0);
-struct func_8013B83C_Inner {
+s32 skeletonSetupFind(u16 arg0);
+struct modelSetPosFromPlacement_Inner {
     s16 pad[3];
     s16 unk6;
     s16 unk8;
     s16 unkA;
     s16 unkC;
 };
-struct func_8013B83C_Mid {
+struct modelSetPosFromPlacement_Mid {
     u8 pad[0x38];
-    struct func_8013B83C_Inner *unk38;
+    struct modelSetPosFromPlacement_Inner *unk38;
 };
-struct func_8013B83C_Outer {
+struct modelSetPosFromPlacement_Outer {
     u8 pad[0xC];
-    struct func_8013B83C_Mid *unkC;
+    struct modelSetPosFromPlacement_Mid *unkC;
 };
-void func_8013B83C(struct func_8013B83C_Outer *arg0, s32 arg1);
-typedef struct func_8013B8E0_StructT {
+void modelSetPosFromPlacement(struct modelSetPosFromPlacement_Outer *arg0, s32 arg1);
+typedef struct modelBuildProc_StructT {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1292,31 +1292,31 @@ typedef struct func_8013B8E0_StructT {
     s16 unk12;
     u8 pad14[0x58];
     u16 unk6C;
-} func_8013B8E0_StructT;
-typedef struct func_8013B8E0_StructO {
+} modelBuildProc_StructT;
+typedef struct modelBuildProc_StructO {
     u8 pad[0x2C];
-    func_8013B8E0_StructT *unk2C;
-} func_8013B8E0_StructO;
-struct func_8013C6FC_StructInner {
+    modelBuildProc_StructT *unk2C;
+} modelBuildProc_StructO;
+struct humanoidSetNode22To24Motion_StructInner {
     u8 pad[0xC];
     u16 unkC;
 };
-struct func_8013C6FC_Struct {
+struct humanoidSetNode22To24Motion_Struct {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad1[0x24];
-    struct func_8013C6FC_StructInner *unk5C;
+    struct humanoidSetNode22To24Motion_StructInner *unk5C;
 };
-void func_8013C6FC(struct func_8013C6FC_Struct *arg0, s32 arg1, u8 arg2);
+void humanoidSetNode22To24Motion(struct humanoidSetNode22To24Motion_Struct *arg0, s32 arg1, u8 arg2);
 
 
-typedef struct func_8013B8E0_StructPair {
+typedef struct modelBuildProc_StructPair {
     u16 unk0;
     u8 pad2[2];
     u16 unk4;
-} func_8013B8E0_StructPair;
+} modelBuildProc_StructPair;
 
-typedef struct func_8013B8E0_StructEntry {
+typedef struct modelBuildProc_StructEntry {
     s32 unk0;
     u16 unk4;
     u16 unk6;
@@ -1325,56 +1325,56 @@ typedef struct func_8013B8E0_StructEntry {
     u8 unk10;
     u8 unk11;
     u8 pad12[2];
-    func_8013B8E0_StructPair *unk14;
+    modelBuildProc_StructPair *unk14;
     s32 unk18;
     u16 unk1C;
     u8 pad1E[2];
-} func_8013B8E0_StructEntry;
+} modelBuildProc_StructEntry;
 
-typedef struct func_8013B8E0_StructSelection {
+typedef struct modelBuildProc_StructSelection {
     s32 index;
-    func_8013B8E0_StructEntry *setupEntry;
-} func_8013B8E0_StructSelection;
+    modelBuildProc_StructEntry *setupEntry;
+} modelBuildProc_StructSelection;
 
-extern func_8013B8E0_StructPair D_8017D244;
+extern modelBuildProc_StructPair D_8017D244;
 extern u16 gLimbHitParts[];
 extern u8 D_801E1460[];
 extern void func_8012636C(void *, s32);
-extern void func_8012B1E4(void *, s32);
-extern void func_801394CC(void);
-extern void func_80139528(s32);
+extern void colObjCalcProbes(void *, s32);
+extern void humanoidNodeFlagsClear(void);
+extern void humanoidNodeFlagSet(s32);
 extern s32 humanoidBuildSkeleton(void *, void *, s32, u16);
 
-void func_8013B8E0(T_func_8012636C_a0 *arg0, func_8013B8E0_StructO **arg1) {
-    func_8013B8E0_StructSelection selection;
-    func_8013B8E0_StructEntry *e;
+void modelBuildProc(T_func_8012636C_a0 *arg0, modelBuildProc_StructO **arg1) {
+    modelBuildProc_StructSelection selection;
+    modelBuildProc_StructEntry *e;
     s32 gameMode;
     u16 sp26;
     s32 mode;
     u8 i;
     T_func_8012CE9C_a1 *obj;
-    func_8013B8E0_StructT *v1;
-    func_8013B8E0_StructPair *p;
+    modelBuildProc_StructT *v1;
+    modelBuildProc_StructPair *p;
 
     obj = arg0->obj;
     sp26 = arg0->unk70;
-    selection.index = func_8013B19C(arg0->unk36);
-    e = (func_8013B8E0_StructEntry *)&gSkeletonSetups[selection.index];
-    func_801394CC();
+    selection.index = skeletonSetupFind(arg0->unk36);
+    e = (modelBuildProc_StructEntry *)&gSkeletonSetups[selection.index];
+    humanoidNodeFlagsClear();
     mode = e->unk11;
     if (mode != 0) {
         if (mode != 1) {
             if (mode != 2) goto zero;
-            func_80139528(0x13);
+            humanoidNodeFlagSet(0x13);
         }
-        func_80139528(6);
+        humanoidNodeFlagSet(6);
         selection.setupEntry = e;
     } else {
 zero:
         selection.setupEntry = e;
     }
     if (humanoidBuildSkeleton(arg0, obj, selection.setupEntry->unk18, sp26) != 0) {
-        func_80005700((s32)arg0);
+        gobjDestroy((s32)arg0);
         return;
     }
     v1 = (*arg1)->unk2C;
@@ -1393,7 +1393,7 @@ zero:
         if ((arg0->unk61 & 0xF) == 2) {
             func_8012636C(arg0, 0);
         } else if ((arg0->unk61 & 0xF) == 3) {
-            func_8013B83C((void *)arg0, 0);
+            modelSetPosFromPlacement((void *)arg0, 0);
         }
         if (obj->mode == 2) {
             G->unkF5 = 1;
@@ -1409,7 +1409,7 @@ zero:
         obj->unkA0 = 1;
     }
     if (obj->unkE == 0x141 || obj->unkE == 0x142) {
-        func_8012D894(arg0, ((func_8013B8E0_StructPair *)D_8017D1D4)->unk0, ((func_8013B8E0_StructPair *)D_8017D1D4)->unk4);
+        func_8012D894(arg0, ((modelBuildProc_StructPair *)D_8017D1D4)->unk0, ((modelBuildProc_StructPair *)D_8017D1D4)->unk4);
         obj->unkA0 = 1;
     }
     if (obj->mode == 0 || obj->mode == 2) {
@@ -1418,7 +1418,7 @@ zero:
     } else if (obj->mode == 1 || obj->mode == 3) {
         G->unkF0 = G->unkEC->mid;
         G->unk231 = 1;
-        func_8012B1E4(arg0, 0);
+        colObjCalcProbes(arg0, 0);
     }
     for (i = 0; i < obj->count; i++) {
         arg1[i]->unk2C->unk6C = gLimbHitParts[i];
@@ -1430,14 +1430,14 @@ zero:
     }
     arg0->unk70 = 0;
     arg0->unk63 = 1;
-    func_800058DC(arg0, arg0->unk64);
+    gobjSetMidProc(arg0, arg0->unk64);
     arg0->unk64 = 0;
     gameMode = G->unk2C;
     if (gameMode == 4 || gameMode == 10 || gameMode == 11 || gameMode == 15 || gameMode == 5) {
-        arg0->unk64 = (void *)func_80005670(arg0, D_801E1460);
+        arg0->unk64 = (void *)gobjCreateChild(arg0, D_801E1460);
     }
-    func_8013C7F8((s32)arg0, (s32)arg1, 0);
-    func_8013C6FC((void *)arg0, (s32)arg1, 1);
+    humanoidSetNode19Motion((s32)arg0, (s32)arg1, 0);
+    humanoidSetNode22To24Motion((void *)arg0, (s32)arg1, 1);
 }
 #undef G
 #undef D_8017D1D4
@@ -1447,56 +1447,56 @@ zero:
 #undef D_801BBBF0
 #undef D_801E1460
 #undef T_D_801BBBF0
-#undef T_func_80107830_a0
+#undef T_bootSoundInit_a0
 #undef T_func_8012636C_a0
 #undef T_func_8012CE9C_a1
-#undef func_80005670
-#undef func_80005700
-#undef func_800058DC
+#undef gobjCreateChild
+#undef gobjDestroy
+#undef gobjSetMidProc
 #undef func_8012636C
-#undef func_8012B1E4
+#undef colObjCalcProbes
 #undef func_8012D844
 #undef func_8012D894
-#undef func_801394CC
-#undef func_80139528
+#undef humanoidNodeFlagsClear
+#undef humanoidNodeFlagSet
 #undef humanoidBuildSkeleton
-#undef func_8013B19C
-#undef func_8013B19C_Struct
-#undef func_8013B83C
-#undef func_8013B83C_Inner
-#undef func_8013B83C_Mid
-#undef func_8013B83C_Outer
-#undef func_8013B8E0_StructO
-#undef func_8013B8E0_StructT
-#undef func_8013C6FC
-#undef func_8013C6FC_Struct
-#undef func_8013C6FC_StructInner
-#define D_8017D1D4 D_8017D1D4__func_8013B8E0
-#define D_8017D244 D_8017D244__func_8013B8E0
-#define gSkeletonSetups gSkeletonSetups__func_8013B8E0
-#define gLimbHitParts gLimbHitParts__func_8013B8E0
-#define D_801BBBF0 D_801BBBF0__func_8013B8E0
-#define D_801E1460 D_801E1460__func_8013B8E0
+#undef skeletonSetupFind
+#undef skeletonSetupFind_Struct
+#undef modelSetPosFromPlacement
+#undef modelSetPosFromPlacement_Inner
+#undef modelSetPosFromPlacement_Mid
+#undef modelSetPosFromPlacement_Outer
+#undef modelBuildProc_StructO
+#undef modelBuildProc_StructT
+#undef humanoidSetNode22To24Motion
+#undef humanoidSetNode22To24Motion_Struct
+#undef humanoidSetNode22To24Motion_StructInner
+#define D_8017D1D4 D_8017D1D4__modelBuildProc
+#define D_8017D244 D_8017D244__modelBuildProc
+#define gSkeletonSetups gSkeletonSetups__modelBuildProc
+#define gLimbHitParts gLimbHitParts__modelBuildProc
+#define D_801BBBF0 D_801BBBF0__modelBuildProc
+#define D_801E1460 D_801E1460__modelBuildProc
 #define G ((T_D_801BBBF0 *)D_801BBBF0)
-#define func_80005670 func_80005670__func_8013B8E0
-#define func_80005700 func_80005700__func_8013B8E0
-#define func_800058DC func_800058DC__func_8013B8E0
-#define func_8012636C func_8012636C__func_8013B8E0
-#define func_8012B1E4 func_8012B1E4__func_8013B8E0
-#define func_8012D844 func_8012D844__func_8013B8E0
-#define func_8012D894 func_8012D894__func_8013B8E0
-#define func_801394CC func_801394CC__func_8013B8E0
-#define func_80139528 func_80139528__func_8013B8E0
-#define humanoidBuildSkeleton humanoidBuildSkeleton__func_8013B8E0
-#define func_8013B19C func_8013B19C__func_8013B8E0
-#define func_8013B19C_Struct func_8013B19C_Struct__func_8013B8E0
-#define func_8013B83C func_8013B83C__func_8013B8E0
-#define func_8013B83C_Inner func_8013B83C_Inner__func_8013B8E0
-#define func_8013B83C_Mid func_8013B83C_Mid__func_8013B8E0
-#define func_8013B83C_Outer func_8013B83C_Outer__func_8013B8E0
-#define func_8013C6FC func_8013C6FC__func_8013B8E0
-#define func_8013C6FC_Struct func_8013C6FC_Struct__func_8013B8E0
-#define func_8013C6FC_StructInner func_8013C6FC_StructInner__func_8013B8E0
+#define gobjCreateChild gobjCreateChild__modelBuildProc
+#define gobjDestroy gobjDestroy__modelBuildProc
+#define gobjSetMidProc gobjSetMidProc__modelBuildProc
+#define func_8012636C func_8012636C__modelBuildProc
+#define colObjCalcProbes colObjCalcProbes__modelBuildProc
+#define func_8012D844 func_8012D844__modelBuildProc
+#define func_8012D894 func_8012D894__modelBuildProc
+#define humanoidNodeFlagsClear humanoidNodeFlagsClear__modelBuildProc
+#define humanoidNodeFlagSet humanoidNodeFlagSet__modelBuildProc
+#define humanoidBuildSkeleton humanoidBuildSkeleton__modelBuildProc
+#define skeletonSetupFind skeletonSetupFind__modelBuildProc
+#define skeletonSetupFind_Struct skeletonSetupFind_Struct__modelBuildProc
+#define modelSetPosFromPlacement modelSetPosFromPlacement__modelBuildProc
+#define modelSetPosFromPlacement_Inner modelSetPosFromPlacement_Inner__modelBuildProc
+#define modelSetPosFromPlacement_Mid modelSetPosFromPlacement_Mid__modelBuildProc
+#define modelSetPosFromPlacement_Outer modelSetPosFromPlacement_Outer__modelBuildProc
+#define humanoidSetNode22To24Motion humanoidSetNode22To24Motion__modelBuildProc
+#define humanoidSetNode22To24Motion_Struct humanoidSetNode22To24Motion_Struct__modelBuildProc
+#define humanoidSetNode22To24Motion_StructInner humanoidSetNode22To24Motion_StructInner__modelBuildProc
 #undef G
 #undef D_8017D1D4
 #undef D_8017D244
@@ -1504,33 +1504,33 @@ zero:
 #undef gLimbHitParts
 #undef D_801BBBF0
 #undef D_801E1460
-#undef func_80005670
-#undef func_80005700
-#undef func_800058DC
+#undef gobjCreateChild
+#undef gobjDestroy
+#undef gobjSetMidProc
 #undef func_8012636C
-#undef func_8012B1E4
+#undef colObjCalcProbes
 #undef func_8012D844
 #undef func_8012D894
-#undef func_801394CC
-#undef func_80139528
+#undef humanoidNodeFlagsClear
+#undef humanoidNodeFlagSet
 #undef humanoidBuildSkeleton
-#undef func_8013B19C
-#undef func_8013B19C_Struct
-#undef func_8013B83C
-#undef func_8013B83C_Inner
-#undef func_8013B83C_Mid
-#undef func_8013B83C_Outer
-#undef func_8013C6FC
-#undef func_8013C6FC_Struct
-#undef func_8013C6FC_StructInner
+#undef skeletonSetupFind
+#undef skeletonSetupFind_Struct
+#undef modelSetPosFromPlacement
+#undef modelSetPosFromPlacement_Inner
+#undef modelSetPosFromPlacement_Mid
+#undef modelSetPosFromPlacement_Outer
+#undef humanoidSetNode22To24Motion
+#undef humanoidSetNode22To24Motion_Struct
+#undef humanoidSetNode22To24Motion_StructInner
 
-struct func_8013BCD8_Struct {
+struct modelDefaultNextProc_Struct {
     u8 pad[0x18];
     u16 unk18;
     u8 pad1a[0x83];
     u8 unk9D;
 };
-struct func_8013BCD8_Obj {
+struct modelDefaultNextProc_Obj {
     u8 pad[0x3F];
     u8 unk3F;
     u8 pad40[0xF];
@@ -1538,14 +1538,14 @@ struct func_8013BCD8_Obj {
     u8 pad50[4];
     s32 unk54;
     u8 pad58[4];
-    struct func_8013BCD8_Struct *unk5C;
+    struct modelDefaultNextProc_Struct *unk5C;
 };
 extern u8 D_801BBBF0[];
-extern u8 func_8013ADD4[];
-extern u8 func_8021D8D0[];
-extern void func_800058DC(void *, void *);
-void func_8013BCD8(struct func_8013BCD8_Obj *arg0, s32 arg1) {
-    struct func_8013BCD8_Struct *s = arg0->unk5C;
+extern u8 modelDebugMain[];
+extern u8 battleFighterInit[];
+extern void gobjSetMidProc(void *, void *);
+void modelDefaultNextProc(struct modelDefaultNextProc_Obj *arg0, s32 arg1) {
+    struct modelDefaultNextProc_Struct *s = arg0->unk5C;
     s->unk9D = 2;
     if ((s->unk18 & 0x3000) == 0x1000) {
         if (*(void **)(D_801BBBF0 + 0xDC) == (void *)arg0) {
@@ -1553,45 +1553,45 @@ void func_8013BCD8(struct func_8013BCD8_Obj *arg0, s32 arg1) {
             arg0->unk4F = 1;
             arg0->unk54 = *(s32 *)(D_801BBBF0 + 0xEFC) = 0xE7F;
         }
-        func_800058DC(arg0, func_8021D8D0);
+        gobjSetMidProc(arg0, battleFighterInit);
         return;
     }
-    func_800058DC(arg0, func_8013ADD4);
+    gobjSetMidProc(arg0, modelDebugMain);
 }
 
 
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 
-void func_8013BD58(s32 arg0, s32 arg1) {
-    func_8013B208((struct func_8013B208_Struct *) arg0);
-    func_80005700(arg0);
+void modelDestroy(s32 arg0, s32 arg1) {
+    modelsFree((struct modelsFree_Struct *) arg0);
+    gobjDestroy(arg0);
 }
 
 
 
-struct func_8013BD84_Struct {
+struct modelGetExtraMotion_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
 
-struct func_8013BD84_Entry {
-    struct func_8013BD84_Struct *unk0;
+struct modelGetExtraMotion_Entry {
+    struct modelGetExtraMotion_Struct *unk0;
     u8 pad[0x1C];
 };
 
-extern struct func_8013BD84_Entry D_8017D478[];
+extern struct modelGetExtraMotion_Entry D_8017D478[];
 
-struct func_8013BD84_Struct *func_8013BD84(struct func_8013BD84_Struct *arg0, void *arg1) {
-    struct func_8013BD84_Struct *temp_v1;
+struct modelGetExtraMotion_Struct *modelGetExtraMotion(struct modelGetExtraMotion_Struct *arg0, void *arg1) {
+    struct modelGetExtraMotion_Struct *temp_v1;
 
     temp_v1 = arg0;
-    *temp_v1 = *D_8017D478[func_8013B19C(((u16 *)arg1)[0x36 / 2])].unk0;
+    *temp_v1 = *D_8017D478[skeletonSetupFind(((u16 *)arg1)[0x36 / 2])].unk0;
     return temp_v1;
 }
 
 
-struct func_8013BDD8_Struct {
+struct obj027Main_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[6];
@@ -1603,7 +1603,7 @@ struct func_8013BDD8_Struct {
 };
 
 
-void func_8013BDD8(struct func_8013BDD8_Struct *arg0, s32 arg1) {
+void obj027Main(struct obj027Main_Struct *arg0, s32 arg1) {
     arg0->unk2C = 0;
     arg0->unk4C = 0xA;
     arg0->unk4D = 0x12;
@@ -1659,7 +1659,7 @@ void obj030Main(struct obj030Main_Struct *arg0, s32 arg1) {
 }
 
 
-struct func_8013BF04_Struct {
+struct battleVsP1ModelMain_Struct {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad1[0x3E - 0x38];
@@ -1670,16 +1670,16 @@ struct func_8013BF04_Struct {
     u8 unk4F;
 };
 
-extern void func_8013BF54();
+extern void battleVsP1FighterStart();
 
-void func_8013BF04(struct func_8013BF04_Struct *arg0, s32 arg1) {
+void battleVsP1ModelMain(struct battleVsP1ModelMain_Struct *arg0, s32 arg1) {
     arg0->unk4D = 0x12;
     arg0->unk3E = 5;
     arg0->unk4F = 1;
-    func_8013B570(arg0, arg0->unk36, 2, 0, (s32)func_8013BF54);
+    func_8013B570(arg0, arg0->unk36, 2, 0, (s32)battleVsP1FighterStart);
 }
 
-struct func_8013BF54_Struct {
+struct battleVsP1FighterStart_Struct {
     u8 pad[0x2C];
     u32 unk2C;
     u8 pad2[0xF];
@@ -1691,7 +1691,7 @@ struct func_8013BF54_Struct {
 };
 extern void func_801C4A5C(void *, s32);
 
-void func_8013BF54(struct func_8013BF54_Struct *arg0, s32 arg1)
+void battleVsP1FighterStart(struct battleVsP1FighterStart_Struct *arg0, s32 arg1)
 {
   u8 *g = D_801BBBF0;
   arg0->unk3F = 0;
@@ -1699,13 +1699,13 @@ void func_8013BF54(struct func_8013BF54_Struct *arg0, s32 arg1)
   arg0->unk54 = (*((s32 *) (g + 0xEFC)) = 0xE7F);
   arg0->unk2C |= 0x3E0;
   func_801C4A5C(arg0, 0);
-  func_800058DC(arg0, func_8021D8D0);
+  gobjSetMidProc(arg0, battleFighterInit);
 }
 
 
-struct func_8013BFB8_Struct { u8 pad0[0x5C]; struct func_8013BFB8_Struct2 *unk5C; };
-struct func_8013BFB8_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
-extern s32 func_8012C6B4(s32);
+struct modelFaceIdle_Struct { u8 pad0[0x5C]; struct modelFaceIdle_Struct2 *unk5C; };
+struct modelFaceIdle_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
+extern s32 randInt(s32);
 extern void func_8012D844(void *, u16, u16);
 extern void func_8012D894(void *, u16, u16);
 extern u16 D_8017D1D4[];
@@ -1713,18 +1713,18 @@ extern u16 D_8017D1D6;
 extern u16 D_8017D1DC[];
 extern u16 D_801BBC20;
 
-#define func_8013BFB8_Struct func_8013BFB8_Struct__func_8013BFB8
-#define func_8013BFB8_Struct2 func_8013BFB8_Struct2__func_8013BFB8
-struct func_8013BFB8_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
-struct func_8013BFB8_Struct { u8 pad0[0x5C]; struct func_8013BFB8_Struct2 *unk5C; };
+#define modelFaceIdle_Struct modelFaceIdle_Struct__modelFaceIdle
+#define modelFaceIdle_Struct2 modelFaceIdle_Struct2__modelFaceIdle
+struct modelFaceIdle_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
+struct modelFaceIdle_Struct { u8 pad0[0x5C]; struct modelFaceIdle_Struct2 *unk5C; };
 
-void func_8013BFB8(struct func_8013BFB8_Struct *arg0, u16 *arg1) {
+void modelFaceIdle(struct modelFaceIdle_Struct *arg0, u16 *arg1) {
     s32 secondaryRoll;
     u16 sp2A;
     s32 sp24;
     s32 v0;
     u8 v1;
-    struct func_8013BFB8_Struct2 *s0;
+    struct modelFaceIdle_Struct2 *s0;
 
     s0 = arg0->unk5C;
     sp2A = s0->unkE;
@@ -1735,17 +1735,17 @@ void func_8013BFB8(struct func_8013BFB8_Struct *arg0, u16 *arg1) {
         }
     } else {
         if (D_801BBC20 & 1) return;
-        sp24 = func_8012C6B4(0x2BC);
+        sp24 = randInt(0x2BC);
         if ((arg1[1] & 0x100) && sp24 >= 0x119 && sp24 < 0x12D) {
             func_8012D844(arg0, arg1[0], arg1[3]);
-            s0->unk9E = func_8012C6B4(0xA) + 5;
+            s0->unk9E = randInt(0xA) + 5;
         }
         v0 = arg1[1] & 0xFF;
         if (v0 != 0) {
             v1 = (sp24 / 20) & 0xFF;
             if (v1 < v0) {
                 func_8012D844(arg0, arg1[0], arg1[4 + v1]);
-                s0->unk9E = func_8012C6B4(0xA) + 5;
+                s0->unk9E = randInt(0xA) + 5;
             }
         }
     }
@@ -1756,25 +1756,25 @@ void func_8013BFB8(struct func_8013BFB8_Struct *arg0, u16 *arg1) {
                 func_8012D894(arg0, D_8017D1D4[0], D_8017D1D4[2]);
             }
         } else if (D_801BBC20 & 1) {
-            secondaryRoll = func_8012C6B4(0x2BC);
+            secondaryRoll = randInt(0x2BC);
             if (secondaryRoll < 0x28) {
-                func_8012D894(arg0, arg1[0], D_8017D1DC[func_8012C6B4(D_8017D1D6 & 0xFF) & 0xFF]);
-                s0->unkA0 = func_8012C6B4(0xA) + 5;
+                func_8012D894(arg0, arg1[0], D_8017D1DC[randInt(D_8017D1D6 & 0xFF) & 0xFF]);
+                s0->unkA0 = randInt(0xA) + 5;
             }
         }
     }
 }
-#undef func_8013BFB8_Struct
-#undef func_8013BFB8_Struct2
+#undef modelFaceIdle_Struct
+#undef modelFaceIdle_Struct2
 
 
-#define func_8013BFB8_Struct func_8013BFB8_Struct__func_8013C184
-#define func_8013BFB8_Struct2 func_8013BFB8_Struct2__func_8013C184
-struct func_8013BFB8_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
-struct func_8013BFB8_Struct { u8 pad0[0x5C]; struct func_8013BFB8_Struct2 *unk5C; };
+#define modelFaceIdle_Struct modelFaceIdle_Struct__modelFaceBlink
+#define modelFaceIdle_Struct2 modelFaceIdle_Struct2__modelFaceBlink
+struct modelFaceIdle_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
+struct modelFaceIdle_Struct { u8 pad0[0x5C]; struct modelFaceIdle_Struct2 *unk5C; };
 
-void func_8013C184(struct func_8013BFB8_Struct *arg0, u16 *arg1) {
-    struct func_8013BFB8_Struct2 *temp_v1;
+void modelFaceBlink(struct modelFaceIdle_Struct *arg0, u16 *arg1) {
+    struct modelFaceIdle_Struct2 *temp_v1;
     
 
     temp_v1 = arg0->unk5C;
@@ -1783,33 +1783,33 @@ void func_8013C184(struct func_8013BFB8_Struct *arg0, u16 *arg1) {
             func_8012D844(arg0, arg1[0], arg1[2]);
         }
     } else if ((arg1[1] & 0x100) && (D_801BBC20 & 1)) {
-        if (func_8012C6B4(0x2BC) < 0x14) {
+        if (randInt(0x2BC) < 0x14) {
             func_8012D844(arg0, arg1[0], arg1[3]);
-            temp_v1->unk9E = func_8012C6B4(0xA) + 5;
+            temp_v1->unk9E = randInt(0xA) + 5;
         }
     }
 }
-#undef func_8013BFB8_Struct
-#undef func_8013BFB8_Struct2
+#undef modelFaceIdle_Struct
+#undef modelFaceIdle_Struct2
 
 
-struct func_8013C244_Pair { u16 a; u16 b; };
-struct func_8013C244_Tbl { struct func_8013C244_Pair e[11]; };
-struct func_8013C244_In { u8 pad[0xE]; u16 unkE; };
-struct func_8013C244_Obj { u8 pad[0x5C]; struct func_8013C244_In *unk5C; };
-extern struct func_8013C244_Tbl D_8017DBF4;
+struct modelIsSpeaker_Pair { u16 a; u16 b; };
+struct modelIsSpeaker_Tbl { struct modelIsSpeaker_Pair e[11]; };
+struct modelIsSpeaker_In { u8 pad[0xE]; u16 unkE; };
+struct modelIsSpeaker_Obj { u8 pad[0x5C]; struct modelIsSpeaker_In *unk5C; };
+extern struct modelIsSpeaker_Tbl gSpeakerKinds;
 extern u16 D_801BBF3E;
 
-s32 func_8013C244(struct func_8013C244_Obj *arg0) {
-    struct func_8013C244_In *q;
+s32 modelIsSpeaker(struct modelIsSpeaker_Obj *arg0) {
+    struct modelIsSpeaker_In *q;
     s32 g;
-    struct func_8013C244_Tbl t;
+    struct modelIsSpeaker_Tbl t;
     u16 v;
     s32 i;
 
     q = arg0->unk5C;
     v = q->unkE;
-    t = D_8017DBF4;
+    t = gSpeakerKinds;
     g = D_801BBF3E;
     if (g == 1) {
         if (v == 0x29 || v == 0x2A || v == 0x2B || v == 0x2C) {
@@ -1848,33 +1848,33 @@ s32 func_8013C244(struct func_8013C244_Obj *arg0) {
     return 1;
 }
 
-#define func_8013BFB8_Struct func_8013BFB8_Struct__func_8013C3CC
-#define func_8013BFB8_Struct2 func_8013BFB8_Struct2__func_8013C3CC
-#define func_8013C244 func_8013C244__func_8013C3CC
-#define func_8013C244_In func_8013C244_In__func_8013C3CC
-#define func_8013C244_Obj func_8013C244_Obj__func_8013C3CC
-struct func_8013BFB8_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
-struct func_8013BFB8_Struct { u8 pad0[0x5C]; struct func_8013BFB8_Struct2 *unk5C; };
-struct func_8013C244_In { u8 pad[0xE]; u16 unkE; };
-struct func_8013C244_Obj { u8 pad[0x5C]; struct func_8013C244_In *unk5C; };
-s32 func_8013C244(struct func_8013C244_Obj *arg0);
+#define modelFaceIdle_Struct modelFaceIdle_Struct__modelFaceTalk
+#define modelFaceIdle_Struct2 modelFaceIdle_Struct2__modelFaceTalk
+#define modelIsSpeaker modelIsSpeaker__modelFaceTalk
+#define modelIsSpeaker_In modelIsSpeaker_In__modelFaceTalk
+#define modelIsSpeaker_Obj modelIsSpeaker_Obj__modelFaceTalk
+struct modelFaceIdle_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
+struct modelFaceIdle_Struct { u8 pad0[0x5C]; struct modelFaceIdle_Struct2 *unk5C; };
+struct modelIsSpeaker_In { u8 pad[0xE]; u16 unkE; };
+struct modelIsSpeaker_Obj { u8 pad[0x5C]; struct modelIsSpeaker_In *unk5C; };
+s32 modelIsSpeaker(struct modelIsSpeaker_Obj *arg0);
 
 
-typedef struct func_8013C3CC_G {
+typedef struct modelFaceTalk_G {
     u8 pad0[0x34E];
     u16 unk34E;
     u16 unk350;
-} func_8013C3CC_G;
+} modelFaceTalk_G;
 
-s32 func_8013C3CC(void *arg0, u16 *arg1)
+s32 modelFaceTalk(void *arg0, u16 *arg1)
 {
-    struct func_8013BFB8_Struct2 *inner;
+    struct modelFaceIdle_Struct2 *inner;
     u16 id;
     u8 result;
 
-    inner = ((struct func_8013BFB8_Struct *)arg0)->unk5C;
+    inner = ((struct modelFaceIdle_Struct *)arg0)->unk5C;
     id = inner->unkE;
-    switch (((func_8013C3CC_G *)D_801BBBF0)->unk350) {
+    switch (((modelFaceTalk_G *)D_801BBBF0)->unk350) {
     case 0x10:
         result = 4;
         break;
@@ -1893,8 +1893,8 @@ s32 func_8013C3CC(void *arg0, u16 *arg1)
         result = 2;
         break;
     }
-    if ((((func_8013C3CC_G *)D_801BBBF0)->unk34E == 0) ||
-        (func_8013C244((struct func_8013C244_Obj *)arg0) == 0)) {
+    if ((((modelFaceTalk_G *)D_801BBBF0)->unk34E == 0) ||
+        (modelIsSpeaker((struct modelIsSpeaker_Obj *)arg0) == 0)) {
         result = 2;
         inner->unkA0 = 1;
     } else if (--inner->unkA0 != 0) {
@@ -1912,26 +1912,26 @@ s32 func_8013C3CC(void *arg0, u16 *arg1)
     }
     return result;
 }
-#undef func_8013BFB8_Struct
-#undef func_8013BFB8_Struct2
-#undef func_8013C244
-#undef func_8013C244_In
-#undef func_8013C244_Obj
+#undef modelFaceIdle_Struct
+#undef modelFaceIdle_Struct2
+#undef modelIsSpeaker
+#undef modelIsSpeaker_In
+#undef modelIsSpeaker_Obj
 
 
 extern s32 func_80126944(void);
 extern f64 D_8018E288;
 extern f64 D_8018E290;
 extern void *D_801BBCCC;
-struct func_8013C52C_Struct {
+struct modelFaceByHp_Struct {
     s16 unk0;
     s16 unk2;
 };
-extern struct func_8013C52C_Struct D_801BC03C;
-extern struct func_8013C52C_Struct D_801BC3D8;
+extern struct modelFaceByHp_Struct D_801BC03C;
+extern struct modelFaceByHp_Struct D_801BC3D8;
 
-void func_8013C52C(void *arg0, u16 *arg1) {
-    struct func_8013C52C_Struct *ptr;
+void modelFaceByHp(void *arg0, u16 *arg1) {
+    struct modelFaceByHp_Struct *ptr;
     s32 index;
 
     if (func_80126944() != 1) {
@@ -1949,18 +1949,18 @@ void func_8013C52C(void *arg0, u16 *arg1) {
     func_8012D844(arg0, *arg1, arg1[index]);
 }
 
-#define D_8013BFB8 D_8013BFB8__func_8013C608
-#define D_8013C184 D_8013C184__func_8013C608
-#define D_8013C52C D_8013C52C__func_8013C608
-#define D_8017D474 D_8017D474__func_8013C608
-#define D_801BCAE0 D_801BCAE0__func_8013C608
-#define T_func_80107830_a0 T_func_80107830_a0__func_8013C608
-#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__func_8013C608
-#define func_8013B19C func_8013B19C__func_8013C608
-#define func_8013BFB8_Struct func_8013BFB8_Struct__func_8013C608
-#define func_8013BFB8_Struct2 func_8013BFB8_Struct2__func_8013C608
-#define func_8013C184 func_8013C184__func_8013C608
-#define func_8013C3CC func_8013C3CC__func_8013C608
+#define D_8013BFB8 D_8013BFB8__modelFaceUpdate
+#define D_8013C184 D_8013C184__modelFaceUpdate
+#define D_8013C52C D_8013C52C__modelFaceUpdate
+#define D_8017D474 D_8017D474__modelFaceUpdate
+#define D_801BCAE0 D_801BCAE0__modelFaceUpdate
+#define T_bootSoundInit_a0 T_bootSoundInit_a0__modelFaceUpdate
+#define T_func_8012CE9C_a1 T_func_8012CE9C_a1__modelFaceUpdate
+#define skeletonSetupFind skeletonSetupFind__modelFaceUpdate
+#define modelFaceIdle_Struct modelFaceIdle_Struct__modelFaceUpdate
+#define modelFaceIdle_Struct2 modelFaceIdle_Struct2__modelFaceUpdate
+#define modelFaceBlink modelFaceBlink__modelFaceUpdate
+#define modelFaceTalk modelFaceTalk__modelFaceUpdate
 typedef struct T_D_8017D474_elem { /* size 0x20 */
     /* 0x000 */ u16 *unk0; /* 1 use */
     /* 0x004 */ u8 pad4[0x1C];
@@ -1972,24 +1972,24 @@ typedef struct T_func_8012CE9C_a1 { /* size >= 0xE0; compacted: the 2 of 64 fiel
     /* 0x09D */ u8 unk9D; /* 2 uses */
     /* 0x09E */ u8 pad9E[0x42];
 } T_func_8012CE9C_a1;
-typedef struct T_func_80107830_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
+typedef struct T_bootSoundInit_a0 { /* size >= 0xB4; compacted: the 1 of 53 fields this function uses (full type: include/types/main.h) */
     /* 0x000 */ u8 pad0[0x5C];
     /* 0x05C */ struct T_func_8012CE9C_a1 *anim; /* 532 uses */
     /* 0x060 */ u8 pad60[0x54];
-} T_func_80107830_a0;
-s32 func_8013B19C(u16 arg0);
-struct func_8013BFB8_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
-struct func_8013BFB8_Struct { u8 pad0[0x5C]; struct func_8013BFB8_Struct2 *unk5C; };
-void func_8013C184(struct func_8013BFB8_Struct *arg0, u16 *arg1);
+} T_bootSoundInit_a0;
+s32 skeletonSetupFind(u16 arg0);
+struct modelFaceIdle_Struct2 { u8 pad0[0xE]; u16 unkE; u8 pad1[0x8E]; u16 unk9E; u16 unkA0; };
+struct modelFaceIdle_Struct { u8 pad0[0x5C]; struct modelFaceIdle_Struct2 *unk5C; };
+void modelFaceBlink(struct modelFaceIdle_Struct *arg0, u16 *arg1);
 
 extern u16 D_801BCAE0;
 extern T_D_8017D474_elem D_8017D474[];
-extern s32 func_8013C3CC(void *arg0, u16 *arg1);
+extern s32 modelFaceTalk(void *arg0, u16 *arg1);
 extern void D_8013C52C(void *, u16 *, u16);
 extern void D_8013BFB8(void *, u16 *, u16);
 extern void D_8013C184(void *, u16 *, u16);
 
-void func_8013C608(T_func_80107830_a0 *arg0) {
+void modelFaceUpdate(T_bootSoundInit_a0 *arg0) {
     T_func_8012CE9C_a1 *v;
     s32 i;
     u16 *a;
@@ -1999,7 +1999,7 @@ void func_8013C608(T_func_80107830_a0 *arg0) {
     t = v->unkE;
     if (!(D_801BCAE0 & 0x10)) {
         if ((u32)t != 0) {
-            i = func_8013B19C(t);
+            i = skeletonSetupFind(t);
             if (i != 0xFF) {
                 a = D_8017D474[i].unk0;
                 if (a != NULL) {
@@ -2015,8 +2015,8 @@ void func_8013C608(T_func_80107830_a0 *arg0) {
                         D_8013C184(arg0, a, t);
                         return;
                     }
-                    if (func_8013C3CC(arg0, a) == 2) {
-                        func_8013C184((void *)arg0, a);
+                    if (modelFaceTalk(arg0, a) == 2) {
+                        modelFaceBlink((void *)arg0, a);
                     }
                 }
             }
@@ -2028,64 +2028,64 @@ void func_8013C608(T_func_80107830_a0 *arg0) {
 #undef D_8013C52C
 #undef D_8017D474
 #undef D_801BCAE0
-#undef T_func_80107830_a0
+#undef T_bootSoundInit_a0
 #undef T_func_8012CE9C_a1
-#undef func_8013B19C
-#undef func_8013BFB8_Struct
-#undef func_8013BFB8_Struct2
-#undef func_8013C184
-#undef func_8013C3CC
+#undef skeletonSetupFind
+#undef modelFaceIdle_Struct
+#undef modelFaceIdle_Struct2
+#undef modelFaceBlink
+#undef modelFaceTalk
 
 
-struct func_8013C6FC_StructInner {
+struct humanoidSetNode22To24Motion_StructInner {
     u8 pad[0xC];
     u16 unkC;
 };
-struct func_8013C6FC_Struct {
+struct humanoidSetNode22To24Motion_Struct {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad1[0x24];
-    struct func_8013C6FC_StructInner *unk5C;
+    struct humanoidSetNode22To24Motion_StructInner *unk5C;
 };
-extern struct func_8013BD84_Struct D_8017DC20;
+extern struct modelGetExtraMotion_Struct D_8017DC20;
 extern void func_8013A1B4();
 
-#define D_8017D478 D_8017D478__func_8013C6FC
-#define D_8017DC20 D_8017DC20__func_8013C6FC
-#define func_8013B19C func_8013B19C__func_8013C6FC
-#define func_8013BD84_Entry func_8013BD84_Entry__func_8013C6FC
-#define func_8013BD84_Struct func_8013BD84_Struct__func_8013C6FC
-#define func_8013C6FC_Struct func_8013C6FC_Struct__func_8013C6FC
-#define func_8013C6FC_StructInner func_8013C6FC_StructInner__func_8013C6FC
-struct func_8013BD84_Struct {
+#define D_8017D478 D_8017D478__humanoidSetNode22To24Motion
+#define D_8017DC20 D_8017DC20__humanoidSetNode22To24Motion
+#define skeletonSetupFind skeletonSetupFind__humanoidSetNode22To24Motion
+#define modelGetExtraMotion_Entry modelGetExtraMotion_Entry__humanoidSetNode22To24Motion
+#define modelGetExtraMotion_Struct modelGetExtraMotion_Struct__humanoidSetNode22To24Motion
+#define humanoidSetNode22To24Motion_Struct humanoidSetNode22To24Motion_Struct__humanoidSetNode22To24Motion
+#define humanoidSetNode22To24Motion_StructInner humanoidSetNode22To24Motion_StructInner__humanoidSetNode22To24Motion
+struct modelGetExtraMotion_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-struct func_8013BD84_Entry {
-    struct func_8013BD84_Struct *unk0;
+struct modelGetExtraMotion_Entry {
+    struct modelGetExtraMotion_Struct *unk0;
     u8 pad[0x1C];
 };
-extern struct func_8013BD84_Entry D_8017D478[];
-struct func_8013C6FC_StructInner {
+extern struct modelGetExtraMotion_Entry D_8017D478[];
+struct humanoidSetNode22To24Motion_StructInner {
     u8 pad[0xC];
     u16 unkC;
 };
-struct func_8013C6FC_Struct {
+struct humanoidSetNode22To24Motion_Struct {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad1[0x24];
-    struct func_8013C6FC_StructInner *unk5C;
+    struct humanoidSetNode22To24Motion_StructInner *unk5C;
 };
 
 
-extern struct func_8013BD84_Struct D_8017DC20;
-extern s32 func_8013B19C(u16 arg0);
+extern struct modelGetExtraMotion_Struct D_8017DC20;
+extern s32 skeletonSetupFind(u16 arg0);
 
-void func_8013C6FC(struct func_8013C6FC_Struct *arg0, s32 arg1, u8 arg2) {
-    struct func_8013C6FC_StructInner *inner;
+void humanoidSetNode22To24Motion(struct humanoidSetNode22To24Motion_Struct *arg0, s32 arg1, u8 arg2) {
+    struct humanoidSetNode22To24Motion_StructInner *inner;
     u32 objectId;
-    struct func_8013BD84_Struct sp2C;
+    struct modelGetExtraMotion_Struct sp2C;
     s32 index;
     u8 useDefault;
 
@@ -2099,7 +2099,7 @@ void func_8013C6FC(struct func_8013C6FC_Struct *arg0, s32 arg1, u8 arg2) {
                 sp2C.unk0 = 0x019100B3;
             }
         } else {
-            index = func_8013B19C(arg0->unk36);
+            index = skeletonSetupFind(arg0->unk36);
             sp2C = *D_8017D478[index].unk0;
         }
         func_8013A1B4(arg1, sp2C, 0xE00000);
@@ -2107,90 +2107,90 @@ void func_8013C6FC(struct func_8013C6FC_Struct *arg0, s32 arg1, u8 arg2) {
 }
 #undef D_8017D478
 #undef D_8017DC20
-#undef func_8013B19C
-#undef func_8013BD84_Entry
-#undef func_8013BD84_Struct
-#undef func_8013C6FC_Struct
-#undef func_8013C6FC_StructInner
+#undef skeletonSetupFind
+#undef modelGetExtraMotion_Entry
+#undef modelGetExtraMotion_Struct
+#undef humanoidSetNode22To24Motion_Struct
+#undef humanoidSetNode22To24Motion_StructInner
 
-#define func_8013C7F8 func_8013C7F8_ctx
-#undef func_8013C7F8
+#define humanoidSetNode19Motion humanoidSetNode19Motion_ctx
+#undef humanoidSetNode19Motion
 
-struct func_8013C7F8_Leaf {
+struct humanoidSetNode19Motion_Leaf {
     u8 pad[0x4C];
     s32 unk4C;
 };
-struct func_8013C7F8_Inner {
+struct humanoidSetNode19Motion_Inner {
     u8 pad0[4];
-    struct func_8013C7F8_Leaf *unk4;
+    struct humanoidSetNode19Motion_Leaf *unk4;
     u8 pad1[4];
     u16 unkC;
 };
-struct func_8013C7F8_Obj {
+struct humanoidSetNode19Motion_Obj {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad1[0x24];
-    struct func_8013C7F8_Inner *unk5C;
+    struct humanoidSetNode19Motion_Inner *unk5C;
 };
-extern struct func_8013BD84_Struct D_8017DC2C;
+extern struct modelGetExtraMotion_Struct D_8017DC2C;
 
-#define D_8017D478 D_8017D478__func_8013C7F8
-#define D_8017DC2C D_8017DC2C__func_8013C7F8
-#define func_8013B19C func_8013B19C__func_8013C7F8
-#define func_8013BD84_Entry func_8013BD84_Entry__func_8013C7F8
-#define func_8013BD84_Struct func_8013BD84_Struct__func_8013C7F8
-#define func_8013C7F8_Inner func_8013C7F8_Inner__func_8013C7F8
-#define func_8013C7F8_Leaf func_8013C7F8_Leaf__func_8013C7F8
-#define func_8013C7F8_Obj func_8013C7F8_Obj__func_8013C7F8
-struct func_8013BD84_Struct {
+#define D_8017D478 D_8017D478__humanoidSetNode19Motion
+#define D_8017DC2C D_8017DC2C__humanoidSetNode19Motion
+#define skeletonSetupFind skeletonSetupFind__humanoidSetNode19Motion
+#define modelGetExtraMotion_Entry modelGetExtraMotion_Entry__humanoidSetNode19Motion
+#define modelGetExtraMotion_Struct modelGetExtraMotion_Struct__humanoidSetNode19Motion
+#define humanoidSetNode19Motion_Inner humanoidSetNode19Motion_Inner__humanoidSetNode19Motion
+#define humanoidSetNode19Motion_Leaf humanoidSetNode19Motion_Leaf__humanoidSetNode19Motion
+#define humanoidSetNode19Motion_Obj humanoidSetNode19Motion_Obj__humanoidSetNode19Motion
+struct modelGetExtraMotion_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
 };
-struct func_8013BD84_Entry {
-    struct func_8013BD84_Struct *unk0;
+struct modelGetExtraMotion_Entry {
+    struct modelGetExtraMotion_Struct *unk0;
     u8 pad[0x1C];
 };
-extern struct func_8013BD84_Entry D_8017D478[];
-s32 func_8013B19C(u16 arg0);
+extern struct modelGetExtraMotion_Entry D_8017D478[];
+s32 skeletonSetupFind(u16 arg0);
 
 
-struct func_8013C7F8_Leaf {
+struct humanoidSetNode19Motion_Leaf {
     u8 pad[0x4C];
     s32 unk4C;
 };
-struct func_8013C7F8_Inner {
+struct humanoidSetNode19Motion_Inner {
     u8 pad0[4];
-    struct func_8013C7F8_Leaf *unk4;
+    struct humanoidSetNode19Motion_Leaf *unk4;
     u8 pad1[4];
     u16 unkC;
 };
-struct func_8013C7F8_Obj {
+struct humanoidSetNode19Motion_Obj {
     u8 pad0[0x36];
     u16 unk36;
     u8 pad1[0x24];
-    struct func_8013C7F8_Inner *unk5C;
+    struct humanoidSetNode19Motion_Inner *unk5C;
 };
-struct func_8013C7F8_Local {
-    struct func_8013BD84_Struct s;
+struct humanoidSetNode19Motion_Local {
+    struct modelGetExtraMotion_Struct s;
     s32 unkC;
     s32 unk10;
 };
-extern struct func_8013BD84_Struct D_8017DC2C;
+extern struct modelGetExtraMotion_Struct D_8017DC2C;
 
-void func_8013C7F8(s32 arg0, s32 arg1, u8 arg2) {
-    struct func_8013C7F8_Local loc;
+void humanoidSetNode19Motion(s32 arg0, s32 arg1, u8 arg2) {
+    struct humanoidSetNode19Motion_Local loc;
     u16 temp_a0;
-    struct func_8013C7F8_Inner *temp_v0;
+    struct humanoidSetNode19Motion_Inner *temp_v0;
 
-    temp_v0 = ((struct func_8013C7F8_Obj *)arg0)->unk5C;
+    temp_v0 = ((struct humanoidSetNode19Motion_Obj *)arg0)->unk5C;
     if (temp_v0->unkC >= 0x14 && temp_v0->unk4->unk4C >= 0) {
-        temp_a0 = ((struct func_8013C7F8_Obj *)arg0)->unk36;
+        temp_a0 = ((struct humanoidSetNode19Motion_Obj *)arg0)->unk36;
         if ((temp_a0 & 0xFFF) != 0x57) {
             if (arg2 != 0) {
                 loc.s = D_8017DC2C;
             } else {
-                loc.s = *D_8017D478[func_8013B19C(temp_a0)].unk0;
+                loc.s = *D_8017D478[skeletonSetupFind(temp_a0)].unk0;
             }
             func_8013A1B4(arg1, loc.s, 0x40000);
         }
@@ -2198,12 +2198,12 @@ void func_8013C7F8(s32 arg0, s32 arg1, u8 arg2) {
 }
 #undef D_8017D478
 #undef D_8017DC2C
-#undef func_8013B19C
-#undef func_8013BD84_Entry
-#undef func_8013BD84_Struct
-#undef func_8013C7F8_Inner
-#undef func_8013C7F8_Leaf
-#undef func_8013C7F8_Obj
+#undef skeletonSetupFind
+#undef modelGetExtraMotion_Entry
+#undef modelGetExtraMotion_Struct
+#undef humanoidSetNode19Motion_Inner
+#undef humanoidSetNode19Motion_Leaf
+#undef humanoidSetNode19Motion_Obj
 
 
 extern u16 D_8017DCDC;
@@ -2230,6 +2230,6 @@ const u8 D_8018DFD0[0x160] =
     "\245\342\245\307\245\353\244\316\275\351\264\374\272\302\311\270\244\362\245\273\245\303\245\310 \000\000\000"
     "x = %f y = %f z = %f ry = %0x\n\000\000"
     "\261\306\244\362\272\356\244\352\244\336\244\271\n\000\000";
-/* hh-owned-pool func_8013B268 8018E130 8018E144 */
-/* hh-owned-pool func_8013C3CC 8018E144 8018E288 */
-/* hh-owned-pool func_8013C52C 8018E288 8018E298 */
+/* hh-owned-pool modelCreateEx 8018E130 8018E144 */
+/* hh-owned-pool modelFaceTalk 8018E144 8018E288 */
+/* hh-owned-pool modelFaceByHp 8018E288 8018E298 */

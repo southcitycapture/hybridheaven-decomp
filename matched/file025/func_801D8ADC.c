@@ -24,7 +24,7 @@ struct func_801D8ADC_StructRoot {
 };
 extern u8 D_801DA138[];
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_801D8ADC(u8 arg0) {
     s32 offset;
     s32 *entry;
@@ -32,7 +32,7 @@ void func_801D8ADC(u8 arg0) {
     struct func_801D8ADC_StructList *list;
     struct func_801D8ADC_StructData *data;
 
-    func_80006214(D_801E1BB0);
+    gobjCollectDobjs(D_801E1BB0);
     list = ((struct func_801D8ADC_StructRoot *)D_801E1BB0)->list;
     entry = list->entries;
     offset = 1;

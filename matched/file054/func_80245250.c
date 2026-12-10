@@ -41,6 +41,6 @@ void func_80245250(func_80245250_Struct *arg0, s32 arg1) {
         FF(0x1FC) = (-140.699997f);
         func_800179B0(D_80247244);
         arg0->unk3C = 0;
-        func_800058DC(arg0, (void (*)(void))func_8024541C);
+        gobjSetMidProc(arg0, (void (*)(void))func_8024541C);
     }
 }

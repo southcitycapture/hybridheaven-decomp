@@ -20,8 +20,8 @@ struct func_801F57EC_Struct {
 };
 
 void func_801F4AA0();                               /* extern */
-extern s32 func_80005670();
-void func_800058DC(void *, s32);                    /* extern */
+extern s32 gobjCreateChild();
+void gobjSetMidProc(void *, s32);                    /* extern */
 s32 func_801F5490(void *);                          /* extern */
 s32 func_801F5524(void *);                          /* extern */
 void func_801F5574(void *, s32);                    /* extern */
@@ -41,7 +41,7 @@ void func_801F57EC(struct func_801F57EC_Struct *arg0, s32 arg1) {
     if ((func_801F5490(arg0) != 0) && (func_801F5524(arg0) == 0) && (sp27 != 2)) {
         func_801F5574(arg0, 1);
         arg0->unk24->unk22 = 0;
-        func_80005670(arg0, D_80216E54);
+        gobjCreateChild(arg0, D_80216E54);
     }
-    func_800058DC(arg0, arg0->unkB0);
+    gobjSetMidProc(arg0, arg0->unkB0);
 }

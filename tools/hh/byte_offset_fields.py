@@ -1,6 +1,6 @@
 """byte_offset_fields.py: turn `(u8 *)base + N` accesses into struct fields where the struct is known. (12-09, Fable soft review 2)
 
-    byte_offset_fields.py [--dry] [-v] [--json LEFT.json] [SEG/FUNC ...]     default: every function with a byte-offset access
+    byte_offset_fields.py [--dry] [-v] [--cast] [--json LEFT.json] [--view NAME=Type[*] ...] [SEG/FUNC ...]     default: every function with a byte-offset access
                                                            --json: what was left, [seg, func, reason]
 
 rule_check's soft `byte-offset` rule lists accesses written as byte arithmetic; byte_offset_check.py shows that as a
@@ -21,7 +21,11 @@ import sys, os, re, json, collections, tempfile
 HH = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../.."))
 sys.path.insert(0, os.path.join(HH, "tools/hh"))
 import byte_offset_check as B
-ACCESS, CAST_PTR, _back, _fwd, _open_of = B.ACCESS, B.CAST_PTR, B._back, B._fwd, B._open_of
+CAST_PTR, _back, _fwd, _open_of = B.CAST_PTR, B._back, B._fwd, B._open_of
+# byte_offset_check's ACCESS, whose base may also start with a typed view this tool wrote: `((GObj *)D_801DAB14)->child`,
+# `((DObj **)D_8038D8D0)[1]->sdata`
+HEAD = r'\(\((?:struct\s+)?\w+ \*+\)&?\w+\)(?:\[\d+\])?'
+ACCESS = re.compile(r'\(\s*(?P<byte>u8|s8|char|unsigned\s+char)\s*\*\s*\)\s*((?:%s(?:->[\w>.-]+)?)|[\w>.-]+)\s*(\)?)\s*\+\s*(0x[0-9A-Fa-f]+|\d+)' % HEAD)
 srcbuild = None       # loaded by main(): importing it reads the build tree
 
 
@@ -62,7 +66,7 @@ def parse_structs(text):
         body = (m.end(), i - 1)
         t = re.match(r'\s*(\w+)?\s*;', text[i:])
         if not t: continue
-        e = dict(start=m.start(), end=i + t.end(), body=body, tag=m.group(2), alias=t.group(1) if m.group(1) else None, text=text[m.start():i + t.end()])
+        e = dict(start=m.start(), end=i + t.end(), body=body, tag=m.group(2), alias=t.group(1) if m.group(1) else None, text=text[m.start():i + t.end()], src=text)
         if m.group(2): out['struct ' + m.group(2)] = e
         if m.group(1) and t.group(1): out[t.group(1)] = e
     return out
@@ -136,8 +140,64 @@ def _layout(body, base, text, structs, union=False):
 
 def fields_of(e, text, structs):
     """[(offset, size, type, ptr, name, dims, span-in-text)], total size, align; Bail when something is not understood"""
-    a, b = e['body']
+    a, b = e['body']; text = e.get('src', text)
     return _layout(text[a:b], a, text, structs)
+
+
+SHARED = {}; SHARED_TEXT = ''       # the structs of include/ (common.h and what it includes): read, never edited
+
+
+def load_shared(root):
+    """the shared headers' struct definitions and declarations, comments removed"""
+    global SHARED, SHARED_TEXT
+    seen = []; out = []
+    def take(name):
+        p = os.path.join(root, 'include', name)
+        if name in seen or not os.path.exists(p): return
+        seen.append(name)
+        s = re.sub(r'/\*.*?\*/', ' ', open(p).read(), flags=re.S)
+        for inc in re.findall(r'(?m)^\s*#\s*include\s+"([^"]+)"', s): take(inc)
+        out.append(s)
+    take('common.h')
+    SHARED_TEXT = '\n'.join(out); SHARED = parse_structs(SHARED_TEXT)
+    for m in re.finditer(r'(?m)^\s*typedef\s+struct\s+(\w+)\s+(\w+)\s*;', SHARED_TEXT):      # `typedef struct GObj GObj;`
+        if 'struct ' + m.group(1) in SHARED and m.group(2) not in SHARED: SHARED[m.group(2)] = SHARED['struct ' + m.group(1)]
+    for m in re.finditer(r'(?m)^\s*typedef\s+[\w\s\*]+?\(\s*\*\s*(\w+)\s*\)\s*\(', SHARED_TEXT):      # `typedef void (*GObjProc)(...);`
+        if m.group(1) not in SHARED: KNOWN[m.group(1)] = (4, 4)
+    for e in SHARED.values(): e['shared'] = True
+    for m in re.finditer(r'(?m)^\s*typedef\s+((?:unsigned\s+|signed\s+|struct\s+)?\w+)\s*(\**)\s*(\w+)\s*;', SHARED_TEXT):
+        base, stars, name = ' '.join(m.group(1).split()), m.group(2), m.group(3)       # `typedef void *OSMesg;`, `typedef u32 OSPri;`
+        if name in SHARED or name in BASIC: continue
+        if stars: KNOWN[name] = (4, 4)
+        elif base in BASIC: KNOWN[name] = (BASIC[base], BASIC[base])
+
+
+def shared_field(ty, n, ft, fptr, kind, structs, depth=0):
+    """the member path (`name`, `name[2]`, `name.sub`) of shared struct `ty` that an access of type ft at offset n
+    names, and whether it is an array (its name is already an address); OtherWord / Bail when none does"""
+    fl, size, al = fields_of(structs[ty], '', structs)
+    for off, sz, fty, ptr, name, dims, sp in fl:
+        if not (off <= n < off + sz): continue
+        if re.match(r'pad[0-9A-Fa-f]*$', name): raise Bail('offset 0x%X is inside %s.%s (padding: the member is not known)' % (n, ty, name))
+        if fty in ('(bits)', '(nested)'): raise Bail('offset 0x%X is in %s %s of %s' % (n, fty, name, ty))
+        esz = sz
+        for x in dims: esz //= x
+        same = (ptr == fptr and fty == ft)
+        if off == n and not dims:
+            if kind == 'addr' or same: return name, False
+            if not ptr and fty in structs and depth < 4:                  # the first member of a nested struct
+                sub, arr = shared_field(fty, 0, ft, fptr, kind, structs, depth + 1); return name + '.' + sub, arr
+            if kind == 'deref' and sz == 4 and (ptr or fty in ('s32', 'u32')) and (fptr or ft in ('s32', 'u32')): raise OtherWord(name)
+            raise Bail('%s.%s is %s%s, read as %s%s' % (ty, name, fty, '*' * ptr, ft, '*' * fptr))
+        if dims:
+            if off == n and kind in ('addr', 'ptr') and (kind == 'addr' or same): return name, True
+            if len(dims) == 1 and (n - off) % esz == 0 and same and kind == 'deref': return '%s[%d]' % (name, (n - off) // esz), False
+            if len(dims) == 1 and (n - off) % esz == 0 and kind == 'addr': return '%s[%d]' % (name, (n - off) // esz), False
+            raise Bail('offset 0x%X is inside %s.%s' % (n, ty, name))
+        if not ptr and fty in structs and depth < 4:
+            sub, arr = shared_field(fty, n - off, ft, fptr, kind, structs, depth + 1); return name + '.' + sub, arr
+        raise Bail('offset 0x%X is inside %s.%s' % (n, ty, name))
+    raise Bail('%s has no member at 0x%X' % (ty, n))
 
 def sizeof(ty, structs, text, depth=0):
     if ty in BASIC: return BASIC[ty], min(BASIC[ty], 8) if BASIC[ty] != 8 else 8
@@ -171,12 +231,30 @@ def accesses(defn):
                 if o >= 0 and CAST_PTR.fullmatch(cast) and cast[:-1].split() != ['void']:
                     ftype, a, b = cast[:-1].rstrip(), o, eb
                     s = _back(defn, o)
-                    if s > 0 and defn[s - 1] == '*' and not re.search(r'[\w)\]]\s*\*$', defn[:s]): a, kind = s - 1, 'deref'
+                    if s > 0 and defn[s - 1] == '*' and not _is_product(defn, s): a, kind = s - 1, 'deref'
                     else: kind = 'ptr'
-            elif p > 0 and defn[p - 1] == '*' and not re.search(r'[\w)\]]\s*\*$', defn[:p - 1]):
+            elif p > 0 and defn[p - 1] == '*' and not _is_product(defn, p):
                 a, b, kind = p - 1, eb, 'deref'            # `*((u8 *)B + N)`: a byte field
         out.append((a, b, base, n, ' '.join(ftype.split()), kind))
     return out
+
+def read_as(defn, a, ft, fptr, expr):
+    """expr (a word of another pointer type) as the access read it: `(u8 *)expr`, or expr alone where a byte-pointer
+    cast already stands before it (`(u8 *)*(s32 *)((u8 *)p + 8) + 0x24` -> `(u8 *)p->child + 0x24`)"""
+    if re.search(r'\(\s*(?:u8|s8|char|unsigned\s+char)\s*\*\s*\)\s*$', defn[:a]): return expr
+    return '(%s)%s' % ((ft + ' ' + '*' * fptr) if fptr else ft, expr)
+
+
+def _is_product(defn, s):
+    """the `*` at s - 1 multiplies (it follows a value), and is not a dereference after a cast like `(u8 *)*p`"""
+    m = re.search(r'[\w)\]]\s*\*$', defn[:s])
+    if not m: return False
+    if defn[m.start()] == ')':
+        o = _open_of(defn, m.start())
+        c = defn[o + 1:m.start()].strip() if o >= 0 else ''
+        if CAST_PTR.fullmatch(c) or ' '.join(c.split()) in BASIC: return False
+    return True
+
 
 def decl_type(name, defn, pretext):
     """(type text, pointer depth, where: 'param'|'local'|'extern', (start, end) of the type text in defn or None)"""
@@ -194,11 +272,23 @@ def decl_type(name, defn, pretext):
     if m and m.group(1) not in ('return', 'goto', 'case', 'else'): return ' '.join(m.group(1).split()), len(m.group(2)), 'local', None
     ms = list(re.finditer(r'(?m)^\s*extern\s+' + pat + r'\s*;', pretext))
     if ms: return ' '.join(ms[-1].group(1).split()), len(ms[-1].group(2)), 'extern', None
+    ms = list(re.finditer(r'(?m)^\s*extern\s+' + pat + r'\s*;', SHARED_TEXT))
+    if ms: return ' '.join(ms[-1].group(1).split()), len(ms[-1].group(2)), 'extern', None
     return None
 
 def base_type(base, defn, pretext, structs, text):
     """the struct type name the base expression points to, for `id` and `id->f->g` chains"""
     parts = re.split(r'->', base)
+    hm = re.fullmatch(r'\(\(((?:struct\s+)?\w+) (\*+)\)&?\w+\)(\[\d+\])?', parts[0])
+    if hm and all(re.fullmatch(r'\w+', p) for p in parts[1:]):        # a typed view: its cast is the type
+        ty, ptr, d = ' '.join(hm.group(1).split()), len(hm.group(2)) - (1 if hm.group(3) else 0), (None, None, 'view', None)
+        for f in parts[1:]:
+            if ptr != 1 or ty not in structs: raise Bail('%s is not a struct pointer (%s)' % (base, ty))
+            fl, _, _ = fields_of(structs[ty], text, structs)
+            hit = [x for x in fl if x[4] == f]
+            if not hit or hit[0][5]: raise Bail('field ' + f)
+            ty, ptr = hit[0][2], hit[0][3]
+        return ty, ptr, d
     if not all(re.fullmatch(r'\w+', p) for p in parts): raise Bail('base expression ' + base)
     mm = list(re.finditer(r'(?m)^[ \t]*#[ \t]*define[ \t]+%s\b(.*)$' % re.escape(parts[0]), pretext + '\n' + defn))
     if mm:
@@ -340,19 +430,18 @@ def convert(seg, fn, text, verbose=False, srcpre=''):
         progressed = False
         for a, b, base, n, ftype, kind in acc:
             whole = pre + '\n' + defn
-            structs = parse_structs(pre)
-            fptr = ftype.count('*'); ft = ftype.replace('*', '').strip()
+            structs = dict(SHARED); structs.update(parse_structs(pre))
+            fptr = ftype.count('*'); ft = ftype.replace('*', '').strip(); isarr = False
             try:
-                redecl = None
+                redecl = None; want = None
                 if kind == 'addr':
                     # the callee's own definition says what it is given: `f(s32 *arg1)` makes `f(.., (u8 *)p + N)` an s32
-                    cs = call_site(defn, a); want = None
+                    cs = call_site(defn, a)
                     if cs and cs[0] in getattr(convert, 'callees', {}):
                         ps = convert.callees[cs[0]]
                         if ps is not None and cs[1] < len(ps) and ps[cs[1]] and ps[cs[1]].endswith(' *') and ps[cs[1]][:-2] in ADDR_OK: want = ps[cs[1]][:-2]
-                    if not want: raise Bail('an address with no type (`(u8 *)p + N` passed on): the field type is not known')
-                    ft, fptr = want, 0
-                    dl = [l for l in pre.split('\n') if re.match(r'\s*(?:extern\s+)?[\w\s\*]*?\b%s\s*\(' % re.escape(cs[0]), l) and l.rstrip().endswith(';')]
+                    if want: ft, fptr = want, 0
+                    dl = [] if not want else [l for l in pre.split('\n') if re.match(r'\s*(?:extern\s+)?[\w\s\*]*?\b%s\s*\(' % re.escape(cs[0]), l) and l.rstrip().endswith(';')]
                     if len(dl) > 1: raise Bail('%s is declared twice' % cs[0])
                     if dl:
                         nl = retype_param(dl[0], cs[1], want)
@@ -360,8 +449,31 @@ def convert(seg, fn, text, verbose=False, srcpre=''):
                         if nl != dl[0] and not re.search(r'\(\s*\)\s*;', dl[0]): redecl = (dl[0], nl)
                 if ft.startswith('struct ') or ft in structs or ft in BASIC or ft in KNOWN or ft in parse_structs(srcpre) or (ft == 'void' and fptr): pass
                 else: raise Bail('field type ' + ft)
-                ty, ptr, d = base_type(base, defn, pre, structs, pre)
-                if ty in structs and ptr == 1:
+                view = getattr(convert, 'views', {}).get(base)
+                if view and view.endswith('*'):
+                    # --view NAME=Type*: the global is an array of pointers to that struct (`DObj **`): a word read at
+                    # N is element N / 4
+                    if kind != 'deref' or n % 4 or not (fptr or ft in ('s32', 'u32')): raise Bail('%s is %s*: not a pointer read' % (base, view))
+                    defn = defn[:a] + read_as(defn, a, ft, fptr, '((%s*)%s)[%d]' % (view[:-1].rstrip() + ' *', base, n // 4)) + defn[b:]; done += 1; progressed = True
+                    break
+                if view:        # --view NAME=Type: the global is that shared struct, whatever this unit declares it as
+                    ty, ptr, d = view, 1, (None, None, 'view', None)
+                else:
+                    glob = getattr(convert, 'cast', False) and re.fullmatch(r'(?:D|func)_[0-9A-F]{8}', base)
+                    try: ty, ptr, d = base_type(base, defn, pre, structs, pre)
+                    except Bail:
+                        if not glob: raise
+                        ty, ptr = None, 0
+                    if glob and not (ptr == 1 and (ty in structs or ty in parse_structs(srcpre))):
+                        # --cast: a global whose declaration gives no struct (a word, `void *`, `u8 []`): read through a
+                        # struct view of its own, `((func_X_D_8038CFB0 *)D_8038CFB0)->unk5C`
+                        ty, ptr, d = 'void', 1, (None, None, 'param', None)
+                if ty in structs and ptr == 1 and structs[ty].get('shared'):
+                    fname, isarr = shared_field(ty, n, ft, fptr, kind, structs)
+                    if view: base = '((%s *)%s)' % (view, base)
+                elif kind == 'addr' and not want:
+                    raise Bail('an address with no type (`(u8 *)p + N` passed on): the field type is not known')
+                elif ty in structs and ptr == 1:
                     e = structs[ty]
                     newdef, fname = add_field(e, pre, structs, n, ft, fptr)
                     if newdef is not None:
@@ -373,31 +485,49 @@ def convert(seg, fn, text, verbose=False, srcpre=''):
                     newdef, fname = add_field(e, srcpre, ss, n, ft, fptr)
                     if newdef is not None:
                         edits.append((e['text'], newdef)); srcpre = replace_struct(srcpre, e['text'], newdef)[0]
-                elif ((ty == 'void' and ptr == 1) or (ty in ('s32', 'u32') and ptr == 0)) and d[2] in ('local', 'param') and d[3] and re.fullmatch(r'\w+', base):
+                elif ((ty == 'void' and ptr == 1) or (ty in ('s32', 'u32') and ptr == 0) or
+                      (getattr(convert, 'cast', False) and ptr == 1 and ty not in structs and ty not in BASIC and ty not in parse_structs(srcpre))) \
+                        and d[2] in ('local', 'param') and (d[3] or getattr(convert, 'cast', False)) and re.fullmatch(r'\w+', base):
+                    # (--cast also: a pointer to a struct that is only declared here, `struct func_Y_Arg;`)
                     # a void pointer or a word of the function's own that is dereferenced: give it a struct type
                     sname = '%s_%s' % (fn, base[0].upper() + base[1:])
+                    cast = getattr(convert, 'cast', False)
+                    if cast and sname in created:
+                        # --cast: the word keeps its declared type and is read through `((func_X_Arg0 *)arg0)`
+                        ss = dict(structs); ss.update(parse_structs(pre)); e = ss[sname]
+                        base = '((%s *)%s)' % (sname, base)
+                        newdef, fname = add_field(e, pre, ss, n, ft, fptr)
+                        if newdef is not None: pre = pre.replace(e['text'], newdef)
+                        expr = '%s->%s' % (base, fname)
+                        if kind != 'deref': expr = '&' + expr
+                        defn = defn[:a] + expr + defn[b:]; done += 1; progressed = True
+                        break
                     if sname in structs or re.search(r'\b%s\b' % sname, whole): raise Bail('type name %s taken' % sname)
                     fsize, fal = (4, 4) if fptr else sizeof(ft, structs, pre)
                     if n % fal: raise Bail('unaligned')
                     sdef = 'typedef struct %s {\n%s    %s%s;\n} %s;' % (sname, '    u8 pad0[0x%X];\n' % n if n else '', (ft + ' ' + '*' * fptr) if fptr else ft + ' ', 'unk%X' % n, sname)
                     pre = pre.rstrip('\n') + '\n\n' + sdef + '\n'; created.append(sname)
-                    s, e_ = d[3]
-                    defn2 = defn[:s] + sname + ' *' + defn[e_:]; shift = len(sname) + 2 - (e_ - s)
-                    if s < a: a += shift; b += shift
-                    defn = defn2; fname = 'unk%X' % n
+                    fname = 'unk%X' % n
+                    if cast: base = '((%s *)%s)' % (sname, base)
+                    else:
+                        s, e_ = d[3]
+                        defn2 = defn[:s] + sname + ' *' + defn[e_:]; shift = len(sname) + 2 - (e_ - s)
+                        if s < a: a += shift; b += shift
+                        defn = defn2
                 else: raise Bail('%s is %s%s' % (base, ty, '*' * ptr))
             except OtherWord as ex:
+                if getattr(convert, 'views', {}).get(base) and not convert.views[base].endswith('*'): base = '((%s *)%s)' % (convert.views[base], base)
                 # read the field the struct has, converted as the access reads it: `(s32)p->unkC`, the same load
                 if kind != 'deref' or re.match(r'\s*(=(?!=)|[-+*/%&|^]=|<<=|>>=|\+\+|--)', defn[b:]) or re.search(r'(\+\+|--)\s*$', defn[:a]):
                     left.append('%s + 0x%X: field %s has another word type and is written here' % (base, n, ex)); continue
-                defn = defn[:a] + '(%s)%s->%s' % ((ft + ' ' + '*' * fptr) if fptr else ft, base, ex) + defn[b:]; done += 1; progressed = True
+                defn = defn[:a] + read_as(defn, a, ft, fptr, '%s->%s' % (base, ex)) + defn[b:]; done += 1; progressed = True
                 break
             except Bail as ex:
                 left.append('%s + 0x%X: %s' % (base, n, ex)); continue
             if redecl:
                 pre = pre.replace(redecl[0], redecl[1]); decl_edits.append(redecl)
             expr = '%s->%s' % (base, fname)
-            if kind != 'deref': expr = '&' + expr
+            if kind != 'deref' and not isarr: expr = '&' + expr
             # `*(&x)` left by an outer star
             defn = defn[:a] + expr + defn[b:]; done += 1; progressed = True
             break
@@ -416,7 +546,11 @@ def main():
     srcbuild = S; sys.argv = argv
     a = sys.argv[1:]; dry = '--dry' in a; verbose = '-v' in a
     if '--json' in a: del a[a.index('--json'):a.index('--json') + 2]
-    a = [x for x in a if x not in ('--dry', '-v')]
+    convert.views = {}
+    while '--view' in a:
+        i = a.index('--view'); k, v = a[i + 1].split('='); convert.views[k] = v; del a[i:i + 2]
+    convert.cast = '--cast' in a       # a word or void pointer keeps its declared type; the struct is a cast view of it
+    a = [x for x in a if x not in ('--dry', '-v', '--cast')]
     reg = srcbuild.registry()
     if a: todo = [tuple(x.split('/')) for x in a]
     else:
@@ -424,7 +558,7 @@ def main():
         for (seg, fn), t in sorted(reg.items()):
             s = span(t, fn)
             if s and ACCESS.search('\n'.join(t.split('\n')[s[0]:s[1]])): todo.append((seg, fn))
-    stats = collections.Counter(); leftall = []
+    stats = collections.Counter(); leftall = []; load_shared(HH)
     convert.callees = {f: params_of(t, f) for (s, f), t in reg.items()}
     for seg, fn in todo:
         if seg == 'file011' or (seg, srcbuild.file_of(seg, fn)) in (('main', '800020B0'), ('main', '800024D0')): continue

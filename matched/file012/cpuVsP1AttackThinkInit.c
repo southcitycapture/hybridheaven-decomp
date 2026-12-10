@@ -10,7 +10,7 @@ struct cpuVsP1AttackThinkInit_Struct {
     u8 unkA0;
 };
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void cpuVsP1AttackThink(void *, s32);
 
 void cpuVsP1AttackThinkInit(struct cpuVsP1AttackThinkInit_Struct *arg0, s32 arg1) {
@@ -18,5 +18,5 @@ void cpuVsP1AttackThinkInit(struct cpuVsP1AttackThinkInit_Struct *arg0, s32 arg1
     arg0->unk93 = 0;
     arg0->unk9A = 0;
     arg0->unkA0 = 3;
-    func_800058DC(arg0, cpuVsP1AttackThink);
+    gobjSetMidProc(arg0, cpuVsP1AttackThink);
 }

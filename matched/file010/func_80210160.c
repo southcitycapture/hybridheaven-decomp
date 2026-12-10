@@ -15,9 +15,9 @@ extern u16 D_80217C70[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
-extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
-extern s32 func_8012C6B4();
-extern u16 func_8012FF58();
+extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
+extern s32 randInt();
+extern u16 roomGetStartRoom();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -158,10 +158,10 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
                 if (func_801C3D20(arg0->unk94, arg0->unk9C, 100.0f) != 0 &&
                     (height = arg0->unk98) - 40.0f <= D_801BBCD0->inner->y &&
                     D_801BBCD0->inner->y < height + 20.0f &&
-                    func_80108590(arg0->unk94, height + 1.0, arg0->unk9C, D_801BBCD0->inner->x, height + 1.0, D_801BBCD0->inner->z) == 0) {
+                    colLineTestPlayer(arg0->unk94, height + 1.0, arg0->unk9C, D_801BBCD0->inner->x, height + 1.0, D_801BBCD0->inner->z) == 0) {
                     arg0->unk90 = 4;
-                    arg0->unk3C = func_8012C6B4(9);
-                    arg0->unk92 = func_8012C6B4(0x111) + 0x16;
+                    arg0->unk3C = randInt(9);
+                    arg0->unk92 = randInt(0x111) + 0x16;
                     func_80212A28((struct func_80212A28_Struct__func_80212A28 *)arg0);
                     if (func_80133A24(0x287) == 0) {
                         func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217C98[func_80212A48((struct func_80212A28_Struct *)arg0) % 3]);
@@ -169,12 +169,12 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
                 } else {
                     arg0->unk90 = 5;
                     arg0->unk3C = 0;
-                    arg0->unk92 = func_8012C6B4(0x111) - 0x88;
+                    arg0->unk92 = randInt(0x111) - 0x88;
                 }
             } else {
                 arg0->unk90 = 4;
-                arg0->unk3C = func_8012C6B4(9);
-                arg0->unk92 = func_8012C6B4(0xCC) + 0x16;
+                arg0->unk3C = randInt(9);
+                arg0->unk92 = randInt(0xCC) + 0x16;
                 func_80212A28((struct func_80212A28_Struct__func_80212A28 *)arg0);
                 if (func_80133A24(0x287) == 0) {
                     func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217C98[func_80212A48((struct func_80212A28_Struct *)arg0) % 3]);
@@ -187,7 +187,7 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
         arg0->unk40 = 2.0 * func_8001EAD0(arg0->unkA2);
         arg0->unk48 = 2.0 * func_8001EB64(arg0->unkA2);
         sp30 = func_8001EAD0(arg0->unkA2);
-        if (func_80108590(arg0->unk94, arg0->unk98 + 0.1, arg0->unk9C, sp30 * 4.0 + arg0->unk94, arg0->unk98 + 0.1, func_8001EB64(arg0->unkA2) * 4.0 + arg0->unk9C) != 0) {
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98 + 0.1, arg0->unk9C, sp30 * 4.0 + arg0->unk94, arg0->unk98 + 0.1, func_8001EB64(arg0->unkA2) * 4.0 + arg0->unk9C) != 0) {
             arg0->unk40 = 0.0f;
             arg0->unk48 = 0.0;
         }
@@ -198,7 +198,7 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
             arg0->unk48 = 0.0;
         }
         if (!(arg0->unkAC & 2)) {
-            if (func_80108590(arg0->unk94, arg0->unk98 + 0.5, arg0->unk9C, arg0->unk94, arg0->unk98 - 0.6, arg0->unk9C) == 0) {
+            if (colLineTestPlayer(arg0->unk94, arg0->unk98 + 0.5, arg0->unk9C, arg0->unk94, arg0->unk98 - 0.6, arg0->unk9C) == 0) {
                 arg0->unk90 = 6;
                 arg0->unk3C = 0;
                 arg0->unk40 = arg0->unk40 * 0.5;
@@ -216,7 +216,7 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
     case 6:
         arg0->unk44 = arg0->unk44 - 0.2;
         arg0->unkA4 = func_801FD3EC(arg0->unkA4, 0, 0xE3);
-        if (func_80108590(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, arg0->unk98 - 0.6, arg0->unk9C) != 0) {
+        if (colLineTestPlayer(arg0->unk94, arg0->unk98 - arg0->unk44, arg0->unk9C, arg0->unk94, arg0->unk98 - 0.6, arg0->unk9C) != 0) {
             arg0->unk90 = 2;
             arg0->unk98 = D_801BBF74;
             arg0->unkA4 = 0;
@@ -229,7 +229,7 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
         if (arg0->unkA6 >= 0x2000) {
             arg0->unk90 = 2;
             arg0->unk3C = 0;
-            arg0->unkA6 = func_8012C6B4(0xA3);
+            arg0->unkA6 = randInt(0xA3);
         }
         goto common;
     case 7:
@@ -255,7 +255,7 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
                 func_801FC830(arg0->unk94, arg0->unk98, arg0->unk9C, 400.0f, D_80217C70[func_80212A48((struct func_80212A28_Struct *)arg0) % 3]);
             }
             if (func_80150584() == 0) {
-                sp38 = func_8012FF58();
+                sp38 = roomGetStartRoom();
                 kind = arg0->unk91;
                 if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 10.5f, (s16)(D_801BBCD0->inner->angle + 0x1000) & 0x1FFF, 2.0f, 0.4f, func_801FD780(kind) * (f32)((((s32)sp38 / 10) * 10) + 20)) != 0) {
                     func_80380F94(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0, 0.0, 0.0, 2);
@@ -296,7 +296,7 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
                     arg0->unkA6 = 0;
                     func_80380F94(arg0->unk94, arg0->unk98 + 1.0f, arg0->unk9C, 0.0, 0.0, 0.0, 0x10);
                     if (arg0->unkAC & 2) {
-                        if (func_80108590(arg0->unk94, arg0->unk98 + 0.5, arg0->unk9C, arg0->unk94, arg0->unk98 - 0.6, arg0->unk9C) == 0) {
+                        if (colLineTestPlayer(arg0->unk94, arg0->unk98 + 0.5, arg0->unk9C, arg0->unk94, arg0->unk98 - 0.6, arg0->unk9C) == 0) {
                             arg0->unk90 = 6;
                             arg0->unk3C = 0;
                             arg0->unkAC = arg0->unkAC & 0xFFFD;

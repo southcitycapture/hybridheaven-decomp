@@ -1,24 +1,24 @@
 #include "common.h"
-typedef struct func_8013955C_StructVector {
+typedef struct humanoidInitNodeMotions_StructVector {
     s32 x;
     s32 y;
     f32 z;
-} func_8013955C_StructVector;
-typedef struct func_8013955C_StructEntry {
+} humanoidInitNodeMotions_StructVector;
+typedef struct humanoidInitNodeMotions_StructEntry {
     u8 pad[0x24];
-    func_8013955C_StructVector value;
+    humanoidInitNodeMotions_StructVector value;
     u8 pad30[0x10];
-} func_8013955C_StructEntry;
-extern func_8013955C_StructEntry D_801BCE60[];
-extern u8 D_801BD960[];
+} humanoidInitNodeMotions_StructEntry;
+extern humanoidInitNodeMotions_StructEntry gHumanoidNodeDescs[];
+extern u8 gHumanoidNodeFlags[];
 extern void func_800279F0(void *a0, s32 a1);
-typedef struct func_801393D0_Struct {
+typedef struct humanoidFillTreeList_Struct {
     u16 id;
     u8 pad[2];
     void *data;
-} func_801393D0_Struct;
-void func_801393D0(func_801393D0_Struct *arg0, u8 *arg1, u16 arg2);
-extern void func_8013955C(u16 arg0, func_8013955C_StructVector *arg1, func_8013955C_StructVector *arg2);
+} humanoidFillTreeList_Struct;
+void humanoidFillTreeList(humanoidFillTreeList_Struct *arg0, u8 *arg1, u16 arg2);
+extern void humanoidInitNodeMotions(u16 arg0, humanoidInitNodeMotions_StructVector *arg1, humanoidInitNodeMotions_StructVector *arg2);
 
 
 typedef struct humanoidBuildSkeleton_StructOut {
@@ -36,7 +36,7 @@ typedef struct humanoidBuildSkeleton_StructNode {
     void *data;
     u16 id20;
     u8 pad22[2];
-    func_8013955C_StructVector value;
+    humanoidInitNodeMotions_StructVector value;
     Vec3f vec;
     u8 parent, parent2;
     u8 pad3E[2];
@@ -54,7 +54,7 @@ typedef struct humanoidBuildSkeleton_StructInput {
     s32 index, index14;
     u16 flags;
     u8 pad1A[2];
-    func_8013955C_StructVector v1C;
+    humanoidInitNodeMotions_StructVector v1C;
     u8 pad28[0xC];
     f32 f34;
     u8 pad38[0x18];
@@ -94,22 +94,22 @@ typedef struct humanoidBuildSkeleton_StructGlobal {
     u8 pad44C[0xAE6];
     u8 col[4];
 } humanoidBuildSkeleton_StructGlobal;
-extern humanoidBuildSkeleton_StructModel *D_80171CEC[];
+extern humanoidBuildSkeleton_StructModel *gKindTable[];
 extern humanoidBuildSkeleton_StructModel *D_80171D8C;
 extern u8 D_801BBBF0[];
 #define G (*(humanoidBuildSkeleton_StructGlobal *)D_801BBBF0)
-extern humanoidBuildSkeleton_StructCmd D_801BD660[];
-extern func_801393D0_Struct D_801BD860[];
+extern humanoidBuildSkeleton_StructCmd gHumanoidNodeCmds[];
+extern humanoidFillTreeList_Struct gHumanoidTreeList[];
 extern u8 D_8017BC50[];
 extern u8 D_8017BC58[];
 extern f32 D_801BCEA4;
 extern humanoidBuildSkeleton_StructObject *D_8008DA88[];
 extern s32 func_80126944(void);
-extern void motionReadJointKey(func_8013955C_StructVector, u32, humanoidBuildSkeleton_StructOut *);
-extern void *func_8000522C(u16, void *);
+extern void motionReadJointKey(humanoidInitNodeMotions_StructVector, u32, humanoidBuildSkeleton_StructOut *);
+extern void *resSegToAddr(u16, void *);
 extern s32 dobjCreateTree(s32, void *);
-extern s32 func_80006214(s32);
-extern void func_801395E4(void *, void *);
+extern s32 gobjCollectDobjs(s32);
+extern void humanoidMeasureBody(void *, void *);
 
 #define DPRINT(args) ((void)(args))
 
@@ -138,13 +138,13 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
     raw = input->model & 0xFFF;
     modelnum = raw;
     indices = input->indices;
-    model = D_80171CEC[modelnum];
+    model = gKindTable[modelnum];
     data = model->data;
     selected = data[input->index];
     id = model->ids[0];
     id2 = model->ids[1];
-    node = (humanoidBuildSkeleton_StructNode *)D_801BCE60;
-    cmd = D_801BD660;
+    node = (humanoidBuildSkeleton_StructNode *)gHumanoidNodeDescs;
+    cmd = gHumanoidNodeCmds;
     func_800279F0(&input->pad28, 12);
     input->owner = (void *)arg0;
     switch (G.mode) {
@@ -178,8 +178,8 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
     if (modelnum == 0x29 || modelnum == 0x2A || modelnum == 0x2B || modelnum == 0x2C) {
         special = D_80171D8C->data;
     }
-    func_8013955C(count, &input->v1C, (func_8013955C_StructVector *)arg2);
-    func_801393D0(D_801BD860, (u8 *)D_801BD660, count);
+    humanoidInitNodeMotions(count, &input->v1C, (humanoidInitNodeMotions_StructVector *)arg2);
+    humanoidFillTreeList(gHumanoidTreeList, (u8 *)gHumanoidNodeCmds, count);
     for (i = 0; i < count; i++) {
         if (i != 0) {
             node->parent = (u8)i - 1;
@@ -203,9 +203,9 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
                     node->data = data[indices[i]];
                 }
                 node->id20 = id2;
-                node->flags = D_801BD960[i] ? 0x40013 : 0x40015;
+                node->flags = gHumanoidNodeFlags[i] ? 0x40013 : 0x40015;
             }
-            values = func_8000522C(id, i * 12 + selected - 12);
+            values = resSegToAddr(id, i * 12 + selected - 12);
             node->scale.x = values[0];
             node->scale.y = values[1];
             node->scale.z = values[2];
@@ -233,16 +233,16 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
         cmd++;
     }
     input->f34 = D_801BCEA4;
-    if (dobjCreateTree(arg0, D_801BD860)) {
+    if (dobjCreateTree(arg0, gHumanoidTreeList)) {
         return 1;
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     objs = D_8008DA88;
     objs[1]->p2C->flags |= 0x40000000;
     if (input->index14 == 0xFFFF) {
         values = NULL;
     } else {
-        values = func_8000522C(id, data[input->index14]);
+        values = resSegToAddr(id, data[input->index14]);
     }
     if (values == NULL) {
         DPRINT((modelnum)); /* stripped: "b_kind %d ... no model hit data" */
@@ -264,8 +264,8 @@ s32 humanoidBuildSkeleton(s32 arg0, humanoidBuildSkeleton_StructInput *arg1, s32
     }
     obj = objs[0]->p2C;
     obj->x = obj->y = obj->z = 0.01f;
-    values = func_8000522C(id, selected);
-    func_801395E4(input, values);
+    values = resSegToAddr(id, selected);
+    humanoidMeasureBody(input, values);
     if (input->kind == 0) {
         DPRINT((input->f50, input->f68, input->f6C)); /* stripped: height / arm / shoulder prints (the test is a guess) */
     }

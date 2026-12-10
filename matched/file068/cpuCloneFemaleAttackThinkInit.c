@@ -8,7 +8,7 @@ struct cpuCloneFemaleAttackThinkInit_Struct {
     u8 unk93;
 };
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void cpuCloneFemaleChooseAttack(void *a0, void *a1, void *a2);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C;
@@ -32,5 +32,5 @@ void cpuCloneFemaleAttackThinkInit(struct cpuCloneFemaleAttackThinkInit_Struct *
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     cpuCloneFemaleChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuCloneFemaleAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuCloneFemaleAttackThink);
 }

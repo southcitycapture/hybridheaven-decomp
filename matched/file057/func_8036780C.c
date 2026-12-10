@@ -17,7 +17,7 @@ extern u8 D_80387254;
 extern u8 D_801BBBF0[];
 extern struct func_80369094_Struct D_801BC03C;
 extern struct func_80369094_Struct D_801BC3D8;
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 
 void func_8036780C(s32 arg0, s32 arg1) {
     s32 other;
@@ -44,10 +44,10 @@ void func_8036780C(s32 arg0, s32 arg1) {
     v1->bf = v0->bf;
     if (v1->unk2DA != 0 || v0->unk2D8 == 0x12) {
         func_80374F04(arg0, 1.0f);
-        func_800058DC(arg0, func_80368374);
-        func_800058DC(other, func_80368374);
+        gobjSetMidProc(arg0, func_80368374);
+        gobjSetMidProc(other, func_80368374);
         return;
     }
-    func_800058DC(arg0, func_8036920C);
-    func_800058DC(other, func_8036920C);
+    gobjSetMidProc(arg0, func_8036920C);
+    gobjSetMidProc(other, func_8036920C);
 }

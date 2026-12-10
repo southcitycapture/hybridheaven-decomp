@@ -11,17 +11,17 @@ typedef union obj122Init_Union_Quad {
 } obj122Init_Union_Quad;
 extern obj122Init_Union_Quad D_80164F40;
 #define POS(f) ((f32)arg0->unk38->f / 10.0)
-extern void func_800058DC(void *arg0, void *arg1);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *arg0, void *arg1);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern void func_8001F74C(s32);
 extern s32 func_80126CC0(void *, void *);
 extern u8 func_80126EAC[];
-extern s16 func_8012C6B4(s32);
+extern s16 randInt(s32);
 extern void func_8012C89C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_80241420(void *arg0, s32 arg1);
+void obj104PlayerAct6(void *arg0, s32 arg1);
 typedef struct obj109Main_Struct_Obj {
     u8 pad0[0x6];
     s16 unk6;
@@ -70,7 +70,7 @@ extern void func_8012D8C8(void *, s32, s32, f32, s32, s32);
 extern u8 D_802442D8[];
 
 #define CAM(i) arg1[i]->unk30
-#define GETR r = func_8012C6B4(0x2000)
+#define GETR r = randInt(0x2000)
 #define ARG1 r
 
 void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
@@ -86,9 +86,9 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
         sp88 = D_80164F40;
         sp88.w.unk4 = 0x80000300;
         for (i = 0; i < 0xE; i++) {
-            func_80005E44((s32)arg0, &sp88);
+            dobjCreate((s32)arg0, &sp88);
         }
-        func_80006214((s32)arg0);
+        gobjCollectDobjs((s32)arg0);
         for (i = 0; i < 0xE; i++) {
             func_8012C89C(arg0, i, 0x4B2, 0);
             func_8012D8C8(arg0, 0x4B2, 1, 1.0f, 1, i);
@@ -111,7 +111,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
             CAM(0)->unk8 = POS(unk8) + 17.0;
             CAM(0)->unkC = POS(unkA);
             for (i = 1; i < 6; i++) {
-                v = func_8012C6B4(0x32) / 1000.0 + 0.2;
+                v = randInt(0x32) / 1000.0 + 0.2;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -121,7 +121,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unkC = func_8001EB64(r) * 10.0f + POS(unkA);
             }
             for (i = 6; i != 0xE; i++) {
-                v = func_8012C6B4(0x32) / 1000.0 + 0.1;
+                v = randInt(0x32) / 1000.0 + 0.1;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -141,7 +141,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
             CAM(0)->unk8 = POS(unk8) + 8.0;
             CAM(0)->unkC = POS(unkA);
             for (i = 1; i < 6; i++) {
-                v = func_8012C6B4(0x1E) / 1000.0 + 0.12;
+                v = randInt(0x1E) / 1000.0 + 0.12;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -151,7 +151,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unkC = func_8001EB64(r) * 7.0f + POS(unkA);
             }
             for (i = 6; i != 0xE; i++) {
-                v = func_8012C6B4(0x1E) / 1000.0 + 0.06;
+                v = randInt(0x1E) / 1000.0 + 0.06;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -171,7 +171,7 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
             CAM(0)->unk8 = POS(unk8);
             CAM(0)->unkC = POS(unkA);
             for (i = 1; i < 6; i++) {
-                v = func_8012C6B4(0x14) / 1000.0 + 0.05;
+                v = randInt(0x14) / 1000.0 + 0.05;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
@@ -181,12 +181,12 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
                 CAM(i)->unkC = func_8001EB64(r) * 6.0f + POS(unkA);
             }
             for (i = 6; i != 0xE; i++) {
-                v = func_8012C6B4(0x14) / 1000.0 + 0.03;
+                v = randInt(0x14) / 1000.0 + 0.03;
                 CAM(i)->unk20 = v;
                 CAM(i)->unk1C = v;
                 CAM(i)->unk18 = v;
-                r = func_8012C6B4(0x2000);
-                m = func_8012C6B4(0x3C) / 10.0 + 10.0;
+                r = randInt(0x2000);
+                m = randInt(0x3C) / 10.0 + 10.0;
                 t = r;
                 CAM(i)->unk4 = func_8001EAD0(t) * m + POS(unk6);
                 CAM(i)->unk8 = POS(unk8);
@@ -197,6 +197,6 @@ void obj109Init(obj109Main_Struct *arg0, obj109Init_Struct_Outer **arg1) {
             break;
         }
         arg0->unk94 = 0;
-        func_800058DC(arg0, obj109Main);
+        gobjSetMidProc(arg0, obj109Main);
     }
 }

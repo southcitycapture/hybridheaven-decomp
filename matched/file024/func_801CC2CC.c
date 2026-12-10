@@ -18,5 +18,5 @@ void func_801CC2CC(struct func_801CC2CC_Struct1 *arg0, s32 arg1) {
     temp_v0->unk78 = 1;
     func_8013A28C(arg1, D_801CE688);
     func_80010550(arg1, temp_v0);
-    func_800058DC((s32)arg0, (void *)func_801CC344);
+    gobjSetMidProc((s32)arg0, (void *)func_801CC344);
 }

@@ -1,5 +1,5 @@
 #include "context.h"
 
 void func_80025B10(void) {
-    D_800CBDA0 = *(u8 **)((u8 *)D_800CBDA4 + 0x6C);
+    D_800CBDA0 = ((SndTrack *)D_800CBDA4)->mark;
 }

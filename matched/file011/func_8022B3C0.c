@@ -1,9 +1,9 @@
 #include "common.h"
 
-extern void func_80005700();
+extern void gobjDestroy();
 
 void func_8022B3C0(s32 arg0, s32 arg1) {
     s32 *p;
     p = &arg1;
-    func_80005700(arg0, *p);
+    gobjDestroy(arg0, *p);
 }

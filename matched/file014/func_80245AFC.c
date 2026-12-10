@@ -31,5 +31,5 @@ void func_80245B2C(struct func_80245B2C_Obj *arg0, s32 arg1);
 
 void func_80245AFC(struct func_80245B2C_Obj *arg0, s32 arg1) {
     arg0->unkA2 = 0x20;
-    func_800058DC(arg0, func_80245B2C);
+    gobjSetMidProc(arg0, func_80245B2C);
 }

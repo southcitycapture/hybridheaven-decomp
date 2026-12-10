@@ -10,7 +10,7 @@ typedef struct {
 extern cpuMachineMan1AttackThink_StructG D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 void cpuMachineMan1ChooseAttack(void *a0, void *a1, void *a2);
 
 
@@ -68,7 +68,7 @@ void cpuMachineMan1AttackThink(cpuMachineMan1AttackThink_StructA *arg0, s32 arg1
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuMachineMan1AttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, p, q) != 0) {

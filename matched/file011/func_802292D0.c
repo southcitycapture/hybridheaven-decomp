@@ -20,7 +20,6 @@ void func_802292D0(func_802292D0_StructArg0 *arg0, func_802292D0_StructArg1 *arg
     u8 raw;
     s32 k;
     s32 t;
-    s32 one;
     u32 b;
     u32 a;
 
@@ -32,8 +31,7 @@ void func_802292D0(func_802292D0_StructArg0 *arg0, func_802292D0_StructArg1 *arg
         if (k >= 0xE) {
             b = 1;
         }
-        one = 1;
-        if (one == D_801842A9[raw].value || D_801842A9[raw].value == 3) {
+        if (D_801842A9[raw].value == 1 || D_801842A9[raw].value == 3) {
             a = 1;
         }
         t = arg1->unk332;

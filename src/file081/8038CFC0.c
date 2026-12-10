@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuBeastIceMoveInit();
 extern void cpuBeastIceAttackThinkInit();
-u32 D_8038D7F0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuBeastIceMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastIceAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D7F0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBeastIceMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastIceAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500(u8 *);
 extern void cpuBeastIceMove();
 
 void cpuBeastIceMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &cpuBeastIceMove);
+    gobjSetMidProc(arg0, &cpuBeastIceMove);
 }
 
 
@@ -80,7 +80,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *, void *);
+extern s32 battleAngleToOpponent(void *, void *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -258,7 +258,7 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
             arg0->unk98 = arg0->unk98 - 1;
         }
         if ((arg0->unk9C & 0x7F) < 0x3F) {
-            ang = func_80228C20(arg0, a1) + sp34;
+            ang = battleAngleToOpponent(arg0, a1) + sp34;
             sp30->unk6 = -func_8001EB64(ang) * 80.0f;
             sp30->unk8 = func_8001EAD0(ang) * 80.0f;
         }
@@ -276,8 +276,8 @@ void cpuBeastIceMove(struct cpuBeastIceMove_StructObj *arg0, void *arg1) {
 
 #define D_8038D45C D_8038D45C__cpuBeastIceChooseAttack
 #define func_802294BC func_802294BC__cpuBeastIceChooseAttack
-#define func_80229CE0 func_80229CE0__cpuBeastIceChooseAttack
-#define func_8022B640 func_8022B640__cpuBeastIceChooseAttack
+#define battleCpuPickTechnique battleCpuPickTechnique__cpuBeastIceChooseAttack
+#define battleRand battleRand__cpuBeastIceChooseAttack
 #define cpuBeastIceChooseAttack cpuBeastIceChooseAttack_decl
 #undef cpuBeastIceChooseAttack
 
@@ -300,8 +300,8 @@ struct cpuBeastIceChooseAttack_StructOther {
     u8 unk396;
 };
 extern void func_802294BC(void *);
-extern s32 func_8022B640(s32);
-extern void func_80229CE0(void *, void *, s32);
+extern s32 battleRand(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
 
 #define OBJ ((struct cpuBeastIceChooseAttack_StructObj *)arg0)
 
@@ -315,9 +315,9 @@ void cpuBeastIceChooseAttack(void *arg0, void *arg1, void *arg2) {
     } else if (((u32)(other->unk30 << 11) >> 30) != 0) {
         func_802294BC(state);
         OBJ->unk9A |= 8;
-    } else if (func_8022B640(2) == 0) {
+    } else if (battleRand(2) == 0) {
         state->unk2D8 = 0;
-        func_80229CE0(arg0, state, 1);
+        battleCpuPickTechnique(arg0, state, 1);
     } else {
         state->unk2D8 = 1;
         state->unk2D9 = 0x23;
@@ -331,8 +331,8 @@ extern void D_8038D45C(void *, void *, void *);
 #undef OBJ
 #undef D_8038D45C
 #undef func_802294BC
-#undef func_80229CE0
-#undef func_8022B640
+#undef battleCpuPickTechnique
+#undef battleRand
 
 
 struct cpuBeastIceAttackThinkInit_Struct {
@@ -366,7 +366,7 @@ void cpuBeastIceAttackThinkInit(struct cpuBeastIceAttackThinkInit_Struct *arg0, 
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     cpuBeastIceChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC((s32)arg0, (void *)cpuBeastIceAttackThink);
+    gobjSetMidProc((s32)arg0, (void *)cpuBeastIceAttackThink);
 }
 #undef cpuBeastIceAttackThink
 
@@ -412,7 +412,7 @@ extern u8 func_8022B3E0[];
 #define D_801BBBF0 D_801BBBF0__cpuBeastIceAttackThink
 #define D_801BC03C D_801BC03C__cpuBeastIceAttackThink
 #define D_801BC3D8 D_801BC3D8__cpuBeastIceAttackThink
-#define func_800058DC func_800058DC__cpuBeastIceAttackThink
+#define gobjSetMidProc gobjSetMidProc__cpuBeastIceAttackThink
 #define cpuBeastIceChooseAttack cpuBeastIceChooseAttack__cpuBeastIceAttackThink
 #define cpuBeastIceAttackThink_StructA cpuBeastIceAttackThink_StructA__cpuBeastIceAttackThink
 #define cpuBeastIceAttackThink_StructB cpuBeastIceAttackThink_StructB__cpuBeastIceAttackThink
@@ -452,7 +452,7 @@ struct cpuBeastIceAttackThink_StructGlobal {
     u8 padB94[0x1031 - 0xB94];
     u8 unk1031;
 };
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void cpuBeastIceChooseAttack();
 extern struct cpuBeastIceAttackThink_StructGlobal D_801BBBF0;
 extern struct cpuBeastIceAttackThink_StructB D_801BC03C;
@@ -486,7 +486,7 @@ void cpuBeastIceAttackThink(struct cpuBeastIceAttackThink_StructObj *arg0, void 
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuBeastIceAttackThink;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, var_a1, var_a2) != 0) {
@@ -523,7 +523,7 @@ void cpuBeastIceAttackThink(struct cpuBeastIceAttackThink_StructObj *arg0, void 
 #undef D_801BBBF0
 #undef D_801BC03C
 #undef D_801BC3D8
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef cpuBeastIceChooseAttack
 #undef cpuBeastIceAttackThink_StructA
 #undef cpuBeastIceAttackThink_StructB

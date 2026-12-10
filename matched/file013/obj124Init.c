@@ -32,7 +32,7 @@ typedef struct obj124Init_StructR {
 } obj124Init_StructR;
 struct obj124Main_Struct;
 void obj124Main(struct obj124Main_Struct *arg0, s32 arg1);
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern void func_8001F74C(void *);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_80133A24(s32);
@@ -43,7 +43,7 @@ void obj124Init(obj124Init_StructQ *arg0, s32 arg1) {
     obj124Init_StructB *b;
     t = ((obj124Init_StructR *)arg0)->unk38->unk14 & 0xFFFF;
     if (t != 0 && func_80133A24(t) != 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         return;
     }
     func_8001F74C(arg0);
@@ -53,6 +53,6 @@ void obj124Init(obj124Init_StructQ *arg0, s32 arg1) {
         arg0->unk94 = (f32)b->unk8 / 10.0;
         arg0->unk98 = (f32)b->unkA / 10.0;
         arg0->unk3C = 0;
-        func_800058DC(arg0, obj124Main);
+        gobjSetMidProc(arg0, obj124Main);
     }
 }

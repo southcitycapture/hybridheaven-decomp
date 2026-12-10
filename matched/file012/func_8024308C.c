@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 struct func_80243454_S2C {
     u8 pad0[0x1C];
     void *unk1C;
@@ -78,18 +78,18 @@ void func_8024308C(struct func_8024308C_Struct *arg0, s32 arg1) {
         case 16:
         case 17:
         case 18:
-            func_800058DC((s32)arg0, (void *)func_80243174);
+            gobjSetMidProc((s32)arg0, (void *)func_80243174);
             return;
         case 11:
         case 12:
-            func_800058DC((s32)arg0, (void *)func_80243454);
+            gobjSetMidProc((s32)arg0, (void *)func_80243454);
             return;
         default:
             if (func_802242D0(arg0->unkC) != 0) {
-                func_800058DC((s32)arg0, (void *)func_802438A4);
+                gobjSetMidProc((s32)arg0, (void *)func_802438A4);
                 return;
             }
-            func_800058DC((s32)arg0, (void *)func_80243D8C);
+            gobjSetMidProc((s32)arg0, (void *)func_80243D8C);
             break;
         }
     }

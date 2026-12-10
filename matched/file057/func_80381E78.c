@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 
 
 extern void func_8001B204();
@@ -8,8 +8,8 @@ extern const u8 D_8038C9DC[];
 extern const u8 D_8038C9E0[];
 extern const u8 D_8038C9E4[];
 extern const u8 D_8038C9E8[];
-extern u8 func_8021BF74[];
-extern u8 func_8021C198[];
+extern u8 battleMgrStepMain[];
+extern u8 battleMgrStepSelect[];
 
 void func_80381E78(struct func_80381E78_Struct *arg0, s32 arg1) {
     func_8001B204(0x10, 0x1C, 0x9E, D_8038C9DC);
@@ -17,10 +17,10 @@ void func_80381E78(struct func_80381E78_Struct *arg0, s32 arg1) {
     func_8001B204(0x12, 0x1C, 0xAC, D_8038C9E4);
     func_8001B204(0x13, 0x1C, 0xAC, D_8038C9E8);
     if (arg0->unk94 == 0) {
-        func_800058DC(arg0->unkA4, func_8021BF74);
+        gobjSetMidProc(arg0->unkA4, battleMgrStepMain);
     } else {
-        func_800058DC(arg0->unkA4, func_8021C198);
+        gobjSetMidProc(arg0->unkA4, battleMgrStepSelect);
     }
     func_8001F6FC();
-    func_80005700(arg0);
+    gobjDestroy(arg0);
 }

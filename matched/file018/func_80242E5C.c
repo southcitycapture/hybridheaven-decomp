@@ -29,19 +29,19 @@ void func_80242E5C(func_80242E5C_Struct *arg0, s32 arg1) {
         if (func_8012A564(arg0, 234.0f) == 0) {
             (*pp)->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            func_800058DC(arg0, func_80242FE0);
+            gobjSetMidProc(arg0, func_80242FE0);
             return;
         }
         if (func_8012A564(arg0, 54.0f) != 0) {
             (*pp)->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            func_800058DC(arg0, func_802437C4);
+            gobjSetMidProc(arg0, func_802437C4);
             return;
         }
         if (func_8012A564(arg0, 162.0f) != 0) {
             (*pp)->unk78 = 1;
             arg0->unk2C &= ~0x80;
-            func_800058DC(arg0, func_80242FE0);
+            gobjSetMidProc(arg0, func_80242FE0);
             return;
         }
         func_8012A94C(arg0, 0x16);

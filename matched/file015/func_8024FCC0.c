@@ -17,7 +17,7 @@ struct func_8024EACC_Glob {
 };
 extern struct func_8024EACC_Glob D_801BBBF0;
 #define GG(i) (*(f32 *)((u8 *)&D_801BBBF0 + 0x1E8 + 4 * (i)))
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_800179B0(void *);
 extern void func_8013A1B4();
 typedef struct func_8024EF6C_Vec {
@@ -58,6 +58,6 @@ void func_8024FCC0(func_8024FCC0_Struct *arg0, s32 arg1) {
     }
     if ((D_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/a03_s08showdowndemo.c", 0x4E5, arg0, 0, 2, 0.12f, GG(0), (-115.4f), GG(2), 0.12f, GG(3), -114.5f, GG(5), 0.0f, 35.0f, -1, -1) == 0) && (v1 >= 0x1F) && (sp5C != 0)) {
         func_8013A1B4(arg1, D_80254B18, 0xFFFFFF);
-        func_800058DC(arg0, func_8024FE38);
+        gobjSetMidProc(arg0, func_8024FE38);
     }
 }

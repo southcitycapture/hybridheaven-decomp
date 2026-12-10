@@ -1,6 +1,6 @@
 #include "common.h"
 #include "common.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 
 typedef struct func_80241D7C_Struct_Inner {
     u8 pad0[0x12];
@@ -43,5 +43,5 @@ void func_80241D7C(func_80241D7C_Struct_Arg0 *arg0, func_80241D7C_Struct_Arg1 *a
   }
   arg0->unk94 = 7;
   func_800179B0(D_802456C0);
-  func_800058DC(arg0, func_80241E64);
+  gobjSetMidProc(arg0, func_80241E64);
 }

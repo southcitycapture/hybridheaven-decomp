@@ -20,7 +20,7 @@ struct func_80242E58_Table {
     u8 unk2D9;
 };
 
-extern void *func_80005670(void *, void *);
+extern void *gobjCreateChild(void *, void *);
 extern s32 D_801BBCCC;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
@@ -30,7 +30,7 @@ void *func_80242E58(void *arg0) {
     struct func_80242E58_Table *var_v1;
     struct func_80242E58_Struct *temp_v0;
 
-    temp_v0 = func_80005670(arg0, D_80248F20);
+    temp_v0 = gobjCreateChild(arg0, D_80248F20);
     if (temp_v0 != NULL) {
         if ((s32) arg0 == D_801BBCCC) {
             var_v1 = (struct func_80242E58_Table *) D_801BC03C;

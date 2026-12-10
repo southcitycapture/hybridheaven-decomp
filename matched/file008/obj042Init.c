@@ -3,11 +3,11 @@
 struct obj042Init_Inner { u8 pad[0x10]; u32 unk10; };
 struct obj042Init_Struct { u8 pad[0x38]; struct obj042Init_Inner *unk38; };
 
-extern void func_80005700();
-extern void func_800058DC();
+extern void gobjDestroy();
+extern void gobjSetMidProc();
 extern s32 func_8012FF4C();
 extern s16 D_801BBE1A;
-extern u8 D_801BBF96;
+extern u8 gEntryDoor;
 extern void obj042Main();
 
 void obj042Init(struct obj042Init_Struct *arg0, void *arg1)
@@ -16,22 +16,22 @@ void obj042Init(struct obj042Init_Struct *arg0, void *arg1)
   char new_var;
   if ((((arg0->unk38->unk10 >> 16) & 0xFFFF) & 1) && ((func_8012FF4C(arg0) == 9) || (func_8012FF4C(arg0) == 0x18)))
   {
-    func_80005700(arg0);
+    gobjDestroy(arg0);
     return;
   }
   temp_v0 = arg0->unk38->unk10;
   new_var = temp_v0 >> 16;
-  if ((new_var & 2) && ((temp_v0 & 0xFF) != D_801BBF96))
+  if ((new_var & 2) && ((temp_v0 & 0xFF) != gEntryDoor))
   {
-    func_80005700(arg0);
+    gobjDestroy(arg0);
     return;
   }
   if ((temp_v0 >> 24) >= 4)
   {
-    func_80005700(arg0);
+    gobjDestroy(arg0);
  
     return;
   }
   D_801BBE1A = 0;
-  func_800058DC(arg0, obj042Main);
+  gobjSetMidProc(arg0, obj042Main);
 }

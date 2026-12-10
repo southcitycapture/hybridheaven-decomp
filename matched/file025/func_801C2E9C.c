@@ -1,7 +1,7 @@
 #include "context.h"
 extern void func_8012CF8C(void *arg0, u8 *arg1, s32 arg2, s32 arg3);
 
-extern void func_80005700();
+extern void gobjDestroy();
 
 
 
@@ -17,6 +17,6 @@ void func_801C2E9C(struct func_801C2E9C_Struct2 *arg0, struct func_801C2E9C_Stru
   *((temp_t8)) = temp_t9;
   if (temp_t0 >= 4)
   {
-    func_80005700(arg0);
+    gobjDestroy(arg0);
   }
 }

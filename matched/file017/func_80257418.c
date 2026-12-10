@@ -17,7 +17,7 @@ struct func_80257418_Struct0 {
     struct func_80257418_Struct30 *unk30;
 };
 
-extern void func_80005700();
+extern void gobjDestroy();
 void func_80257418(s32 arg0, struct func_80257418_Struct0 **arg1) {
     struct func_80257418_Struct30 *temp_v0;
     f64 temp_f0;
@@ -32,6 +32,6 @@ void func_80257418(s32 arg0, struct func_80257418_Struct0 **arg1) {
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk4B = (u8) (temp_v0->unk4B - 8);
     if ((s32) (*arg1)->unk30->unk4B < 8) {
-        func_80005700(arg0, (void **) arg1);
+        gobjDestroy(arg0, (void **) arg1);
     }
 }

@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 struct cpuMachineMan3Move_StructG {
     u8 pad0[0xDC]; s32 unkDC; u8 pad1[0x232 - 0xE0]; s16 unk232;
     u8 pad2[0xB90 - 0x234]; f32 unkB90; u8 pad3[0x1031 - 0xB94]; u8 unk1031;
@@ -53,7 +53,7 @@ void cpuMachineMan3AttackThink(struct cpuMachineMan3AttackThink_StructA *arg0, s
     }
     if (((struct cpuMachineMan3Move_StructG *)D_801BBBF0)->unk1031 == 7) {
         arg0->unkB0 = (void *)cpuMachineMan3AttackThink;
-        func_800058DC((s32)arg0, (void *)func_8022B3E0);
+        gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a1, a2) != 0) {

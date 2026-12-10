@@ -27,14 +27,14 @@ struct obj176Init_StructArg0 {
     s32 unkAC;
 };
 
-extern s32 func_80116E80(u16);
-extern s32 func_80126930(s32);
-extern u8 func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_80006214(void *);
+extern s32 camera_create(u16);
+extern s32 battleSetActive(s32);
+extern u8 dobjCreateSprite(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 gobjCollectDobjs(void *);
 extern u8 D_80044434[];
 extern void obj176Main();
-extern void func_800058DC(void *, void *);
-extern void *func_80005670(void *, s32 *);
+extern void gobjSetMidProc(void *, void *);
+extern void *gobjCreateChild(void *, s32 *);
 
 void obj176Init(void *arg0, struct obj176Init_Struct **arg1) {
     u8 sp5F;
@@ -42,17 +42,17 @@ void obj176Init(void *arg0, struct obj176Init_Struct **arg1) {
     struct obj176Init_Struct30 *q;
     u8 c;
 
-    func_80126930(0);
-    func_80005670(arg0, D_80044434);
-    func_80116E80(0x80);
-    func_80116E80(0x100);
+    battleSetActive(0);
+    gobjCreateChild(arg0, D_80044434);
+    camera_create(0x80);
+    camera_create(0x100);
     ((struct obj176Init_StructArg0 *) arg0)->unk90 = 0;
     ((struct obj176Init_StructArg0 *) arg0)->unkAC = 0;
     for (i = 0; i < 8; i++) {
-        func_80146208(arg0, &sp5F, 0x66, (s16) ((i << 5) + 0x18), 0x56, 0x20, 0x40, 0, 0, 0, 0x228, i);
+        dobjCreateSprite(arg0, &sp5F, 0x66, (s16) ((i << 5) + 0x18), 0x56, 0x20, 0x40, 0, 0, 0, 0x228, i);
     }
-    func_80146208(arg0, &sp5F, 0x66, (s16) ((i << 5) + 0x18), 0x56, 0x10, 0x40, 0, 0, 0, 0x228, i);
-    func_80006214(arg0);
+    dobjCreateSprite(arg0, &sp5F, 0x66, (s16) ((i << 5) + 0x18), 0x56, 0x10, 0x40, 0, 0, 0, 0x228, i);
+    gobjCollectDobjs(arg0);
     for (i = 0; i < 9; i++) {
         arg1[i]->unk28 = 0x100;
         arg1[i]->unk30->unkD = 0;
@@ -68,7 +68,7 @@ void obj176Init(void *arg0, struct obj176Init_Struct **arg1) {
         q = arg1[i]->unk30;
         q->unkB = q->unkF;
     }
-    func_800058DC(arg0, &obj176Main);
+    gobjSetMidProc(arg0, &obj176Main);
 }
 
 #define D_80089474 D_80089474__obj176Main
@@ -261,7 +261,7 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct 
         }
         if (D_80089474.buttons & 0x8000) {
             if (arg0->unk90 == 0) {
-                func_800058DC(arg0, func_801CBBEC);
+                gobjSetMidProc(arg0, func_801CBBEC);
                 return;
             }
             func_8001B204(0, 0, 0, D_801CFA6C);
@@ -275,10 +275,10 @@ void obj176Main(struct obj176Init_StructArg0 *arg0, struct func_801CBCE8_Struct 
                 i = (i + 1) & 0xFF;
             } while (i < 9);
             func_8037D508();
-            func_800058DC(arg0, func_801CBB88);
+            gobjSetMidProc(arg0, func_801CBB88);
         }
     } else {
-        if ((301 <= arg0->unkAC++) || (D_80089474.buttons & 0x4000)) func_800058DC(arg0, func_801CBBEC);
+        if ((301 <= arg0->unkAC++) || (D_80089474.buttons & 0x4000)) gobjSetMidProc(arg0, func_801CBBEC);
     }
 }
 #undef D_80089474
@@ -367,7 +367,7 @@ void func_801CBB88(void *arg0, void **arg1) {
             ((u8 *)arg1[i])[0x22] = 1;
             i = (i + 1) & 0xFF;
         } while (i < 9);
-        func_800058DC(arg0, obj176Main);
+        gobjSetMidProc(arg0, obj176Main);
     }
 }
 
@@ -379,31 +379,31 @@ extern void func_801CBD54();
 
 void func_801CBBEC(void *arg0, void *arg1) {
     if (D_8017DD93 != 0) {
-        func_80005670(arg0, D_80044090);
-        func_800058DC(arg0, func_801CBC48);
+        gobjCreateChild(arg0, D_80044090);
+        gobjSetMidProc(arg0, func_801CBC48);
         return;
     }
-    func_800058DC(arg0, func_801CBD54);
+    gobjSetMidProc(arg0, func_801CBD54);
 }
 
 extern u8 D_801BBBF0[];
 extern void func_80142570(void);
 extern void func_801CBCE8();
 
-extern void func_8013EA94(void);
+extern void pakSaveMenuInit(void);
 extern void func_8001A804(u8, u8 *, ...);
 extern u8 D_801CFAAC[];
 
 void func_801CBC48(s32 arg0, s32 arg1) {
     func_80142570();
-    func_8013EA94();
+    pakSaveMenuInit();
     func_8001A804(8, D_801CFAAC, 8, 8, 0x130, 0xE0, 8, 0, 0, 0, 0x80, 0, 0, 0, 0x80);
     D_801BBBF0[0] = 1;
-    func_800058DC(arg0, func_801CBCE8);
+    gobjSetMidProc(arg0, func_801CBCE8);
 }
 
 
-extern s32 func_8013EB2C(void);
+extern s32 pakSaveMenuUpdate(void);
 
 struct func_801CBCE8_Struct {
     u8 pad[0x22];
@@ -422,7 +422,7 @@ struct func_801CBCE8_Struct {
 void func_801CBCE8(s32 arg0, struct func_801CBCE8_Struct **arg1)
 {
   u8 i;
-  if (func_8013EB2C() != 0)
+  if (pakSaveMenuUpdate() != 0)
   {
     func_80142570();
     i = 0;
@@ -432,22 +432,22 @@ void func_801CBCE8(s32 arg0, struct func_801CBCE8_Struct **arg1)
       i++;
     }
     while (i < 9);
-    func_800058DC((void *) arg0, func_801CBD54);
+    gobjSetMidProc((void *) arg0, func_801CBD54);
   }
 }
 #undef func_801CBCE8_Struct
 #undef func_801CBD54
 
 
-extern void func_80005700(s32);
+extern void gobjDestroy(s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
-extern s8 D_8017DD7C;
+extern s8 gBattleModeRecord;
 
 void func_801CBD54(s32 arg0, s32 arg1)
 {
   u32 count;
   s8 *ptr;
- count = 0; ptr = &D_8017DD7C; do { count = (count + 1) & 0xFF; *ptr = 0; ptr++; } while (count < 0x28U); func_8012FE50(0xE, 0x73, 1, 1, 0);
-  func_80005700(arg0);
+ count = 0; ptr = &gBattleModeRecord; do { count = (count + 1) & 0xFF; *ptr = 0; ptr++; } while (count < 0x28U); func_8012FE50(0xE, 0x73, 1, 1, 0);
+  gobjDestroy(arg0);
 }
 

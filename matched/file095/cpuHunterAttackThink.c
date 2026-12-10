@@ -10,7 +10,7 @@ typedef struct cpuHunterAttackThink_Glob {
 extern cpuHunterAttackThink_Glob D_801BBBF0;
 extern u8 D_801BC03C;
 extern u8 D_801BC3D8;
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 typedef struct cpuHunterChooseAttack_StructA {
     u8 pad0[0x92];
     u8 unk92;
@@ -74,7 +74,7 @@ void cpuHunterAttackThink(cpuHunterAttackThink_Struct *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = (s32)cpuHunterAttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0); return;
+        gobjSetMidProc((s32)arg0, func_8022B3E0); return;
     }
     if ((a->unk2 < a->unk0 / 5) && (arg0->unkA0 != 0) && !(arg0->unk9A & 0x20)) {
         CALL(); return;

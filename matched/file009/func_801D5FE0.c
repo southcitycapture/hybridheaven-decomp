@@ -12,7 +12,7 @@ typedef struct func_801D5FE0_StructOuter {
     func_801D5FE0_StructInner *unkC;
 } func_801D5FE0_StructOuter;
 
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_801D6024();
 
 void func_801D5FE0(func_801D5FE0_StructOuter *arg0, s32 arg1) {
@@ -20,6 +20,6 @@ void func_801D5FE0(func_801D5FE0_StructOuter *arg0, s32 arg1) {
 
     temp_v0 = arg0->unkC;
     if (temp_v0->unk63 != 0 && temp_v0->unk24 != 0) {
-        func_800058DC(arg0, func_801D6024);
+        gobjSetMidProc(arg0, func_801D6024);
     }
 }

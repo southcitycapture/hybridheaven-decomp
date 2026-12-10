@@ -6,16 +6,16 @@ typedef unsigned char u8;
 extern u8 D_80000000[];
 extern u8 D_8023F3CC[];
 extern u8 D_8023F3D4[];
+extern void battleCmdCountFrames();
+extern void battleCmdDimmerInit();
+extern void battleCmdFreeComboNextInit();
+extern void battleCmdWaitRequest();
+extern void battleCreatureSoundTimer();
+extern void battleExitReleaseFiles();
+extern void battleGaugeInit();
+extern void battleItemManDropInit();
+extern void battleMgrStart();
 extern void func_8021B150();
-extern void func_8021B1A8();
-extern void func_8021D53C();
-extern void func_802267E8();
-extern void func_80228484();
-extern void func_8022B518();
-extern void func_80236CC0();
-extern void func_802377CC();
-extern void func_80238484();
-extern void func_80239FA0();
 extern u32 D_8023C2E0[];
 extern u32 D_8023C378[];
 extern u32 D_8023C410[];
@@ -28,7 +28,7 @@ extern u32 D_8023C7A0[];
 extern u32 D_8023C838[];
 
 u32 D_8023C250[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8021B1A8,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleMgrStart,
     (u32)func_8021B150,
 };
 
@@ -37,7 +37,7 @@ u8 D_8023C264[0x4] = {
 };
 
 u32 D_8023C268[0x6] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8021D53C,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleExitReleaseFiles,
     0x00000000, 0x00000000,
 };
 
@@ -207,7 +207,7 @@ u32 D_8023C8D0[0xA] = {
 };
 
 u32 D_8023C8F8[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_802267E8,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleCreatureSoundTimer,
     0x00000000,
 };
 
@@ -221,7 +221,7 @@ u8 D_8023C920[0x4] = {
 };
 
 u32 D_8023C924[0x7] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80228484,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleGaugeInit,
     0x00000000, 0x00000000, 0x00000000,
 };
 
@@ -639,7 +639,7 @@ u16 D_8023C940[0xCD0] = {
 };
 
 u32 D_8023E2E0[0x8] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_8022B518,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleItemManDropInit,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
@@ -710,17 +710,17 @@ u32 D_8023E3C0[0x1] = {
 };
 
 u32 D_8023E3C4[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80236CC0,
-    (u32)func_80239FA0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleCmdWaitRequest,
+    (u32)battleCmdCountFrames,
 };
 
 u32 D_8023E3D8[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80238484,
-    (u32)func_80239FA0,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleCmdFreeComboNextInit,
+    (u32)battleCmdCountFrames,
 };
 
 u32 D_8023E3EC[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_802377CC,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)battleCmdDimmerInit,
     0x00000000,
 };
 

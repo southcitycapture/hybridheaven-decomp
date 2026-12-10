@@ -6,13 +6,13 @@ typedef struct func_80383414_Struct { u8 pad0[0xC]; void *unkC; u8 pad10[0x99]; 
 void func_80383414(func_80383414_Struct *arg0, s32 arg1) {
     f32 v;
     u32 t;
-    void func_80005700();
+    void gobjDestroy();
     f32 func_8001EAD0(s16);
 
     if (arg0->unkA9 == 6) {
-        func_80005700();
+        gobjDestroy();
     }
-    func_80006214(arg0->unkC);
+    gobjCollectDobjs(arg0->unkC);
     if (arg0->unkB0 < 0x21) {
         ((func_80383414_StructB *)D_8008DA88[1 + arg0->unkA9])->unk30[8] = 0xFF;
         if (func_8001EAD0((s16)(arg0->unkB0 << 7)) < 0.0f) { v = -func_8001EAD0((s16)(arg0->unkB0 << 7)); } else { v = func_8001EAD0((s16)(arg0->unkB0 << 7)); }
@@ -33,6 +33,6 @@ void func_80383414(func_80383414_Struct *arg0, s32 arg1) {
     }
     arg0->unkB0 = arg0->unkB0 + 1;
     if (arg0->unkB0 >= 0x21) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
     }
 }

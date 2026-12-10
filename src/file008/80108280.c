@@ -1,11 +1,11 @@
-#define func_80108868 func_80108868__merge_frozen
+#define colLineNearestHit colLineNearestHit__merge_frozen
 #include "common.h"
 
-extern s32 D_801BBAD0;
+extern s32 gColRoomMesh;
 
-struct func_80108280_StructB { u8 pad0[8]; struct func_80108280_StructA *head; };
-struct func_80108280_StructA {
-    struct func_80108280_StructA *next;
+struct roomGetAreaRoomCode_StructB { u8 pad0[8]; struct roomGetAreaRoomCode_StructA *head; };
+struct roomGetAreaRoomCode_StructA {
+    struct roomGetAreaRoomCode_StructA *next;
     u8 pad4[0x20];
     s32 f24;
     u8 pad28[4];
@@ -13,22 +13,22 @@ struct func_80108280_StructA {
     u8 pad30[0x44];
     u8 *f74;
 };
-struct func_80108280_StructC {
+struct roomGetAreaRoomCode_StructC {
     u8 pad0[4];
     u16 f4;
     u8 pad6[0x4A];
-    struct func_80108280_StructB *f50;
+    struct roomGetAreaRoomCode_StructB *f50;
 };
-extern struct func_80108280_StructC D_801BBBF0;
-extern s32 func_8012FF58();
+extern struct roomGetAreaRoomCode_StructC D_801BBBF0;
+extern s32 roomGetStartRoom();
 
-s32 func_80108280(void)
+s32 roomGetAreaRoomCode(void)
 {
-  struct func_80108280_StructA *s0;
+  struct roomGetAreaRoomCode_StructA *s0;
   s32 a0;
   s32 s1;
   u8 *p;
-  D_801BBAD0 = 0;
+  gColRoomMesh = 0;
   s0 = D_801BBBF0.f50->head;
   a0 = 0;
   if (s0 != 0)
@@ -40,9 +40,9 @@ s32 func_80108280(void)
         p = s0->f74;
         if (((p != 0) && (s0->f2C & 0x800)) && (s0->f74[0] == 0xFD))
         {
-          D_801BBAD0 = (s32) s0;
-          s1 = func_8012FF58(a0) & 0xFFFF;
-          a0 = (((func_8012FF58() % 10) + ((s1 / 10) << 8)) + 0x101) & 0xFFFF;
+          gColRoomMesh = (s32) s0;
+          s1 = roomGetStartRoom(a0) & 0xFFFF;
+          a0 = (((roomGetStartRoom() % 10) + ((s1 / 10) << 8)) + 0x101) & 0xFFFF;
           if (D_801BBBF0.f4 >= 0x64)
           {
             a0 = 0;
@@ -56,19 +56,19 @@ s32 func_80108280(void)
   return a0;
 }
 
-s32 func_80108664(s32 arg0);
-extern void (*D_801BBAD4)(void);
+s32 colFilterAll(s32 arg0);
+extern void (*gColSurfaceFilter)(void);
 
-extern s32 func_80108868(f32, f32, f32, f32, f32, f32);
+extern s32 colLineNearestHit(f32, f32, f32, f32, f32, f32);
 extern s32 D_801BBF7C;
 
-s32 func_801083BC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+s32 colLineTestRoomMesh(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     s32 var_v1;
 
-    func_80108280();
-    D_801BBAD4 = func_80108664;
-    var_v1 = func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
-    if (D_801BBF7C != D_801BBAD0) {
+    roomGetAreaRoomCode();
+    gColSurfaceFilter = colFilterAll;
+    var_v1 = colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
+    if (D_801BBF7C != gColRoomMesh) {
         var_v1 = 0;
     }
     return var_v1;
@@ -79,237 +79,237 @@ s32 func_801083BC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
 
 
 s32 func_8010843C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    D_801BBAD4 = func_80108664;
-    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
+    gColSurfaceFilter = colFilterAll;
+    return colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
-s32 func_80108670(s32 arg0);
-s32 func_80108670(s32 arg0);
+s32 colFilterBattle(s32 arg0);
+s32 colFilterBattle(s32 arg0);
 
 
 
 
-s32 func_80108480(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    D_801BBAD4 = func_80108670;
-    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
+s32 colLineTestBattle(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+    gColSurfaceFilter = colFilterBattle;
+    return colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
-s32 func_801086C4(s32 arg0);
-s32 func_801086C4(s32 arg0);
+s32 colFilterCamera(s32 arg0);
+s32 colFilterCamera(s32 arg0);
 
 
 
 
 s32 func_801084C4(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    D_801BBAD4 = func_801086C4;
-    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
+    gColSurfaceFilter = colFilterCamera;
+    return colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
-#define func_80108718 func_80108718__decl114
-s32 func_80108718(s32 arg0);
-#define func_80108718 func_80108718__decl115
-s32 func_80108718(s32 arg0);
+#define colFilterCamAvoid colFilterCamAvoid__decl114
+s32 colFilterCamAvoid(s32 arg0);
+#define colFilterCamAvoid colFilterCamAvoid__decl115
+s32 colFilterCamAvoid(s32 arg0);
 
-#undef func_80108718
-s32 func_80108718(u8 arg0);
+#undef colFilterCamAvoid
+s32 colFilterCamAvoid(u8 arg0);
 
-#undef func_80108718
+#undef colFilterCamAvoid
 
 
-s32 func_80108508(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    D_801BBAD4 = func_80108718;
-    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
+s32 colLineTestCamAvoid(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+    gColSurfaceFilter = colFilterCamAvoid;
+    return colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
 }
-#define func_80108718 func_80108718__decl115
-#undef func_80108718
+#define colFilterCamAvoid colFilterCamAvoid__decl115
+#undef colFilterCamAvoid
 
-s32 func_8010876C(s32 arg0);
-s32 func_8010876C(s32 arg0);
+s32 colFilterEnemy(s32 arg0);
+s32 colFilterEnemy(s32 arg0);
 
 
 
 
 s32 func_8010854C(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    D_801BBAD4 = func_8010876C;
-    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
+    gColSurfaceFilter = colFilterEnemy;
+    return colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
-s32 func_801087C0(s32 arg0);
-s32 func_801087C0(s32 arg0);
+s32 colFilterPlayer(s32 arg0);
+s32 colFilterPlayer(s32 arg0);
 
 
 
-s32 func_80108590(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
-    D_801BBAD4 = func_801087C0;
-    return func_80108868(arg0, arg1, arg2, arg3, arg4, arg5);
+s32 colLineTestPlayer(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+    gColSurfaceFilter = colFilterPlayer;
+    return colLineNearestHit(arg0, arg1, arg2, arg3, arg4, arg5);
 }
 
 
-#define func_8010A1AC func_8010A1AC__decl168
-extern s32 func_8010A1AC(u8, f32, f32, f32, f32, f32, f32);
-#define func_80108814 func_80108814__decl159
-extern s32 func_80108814(u8);
+#define colLineAnyHitSided colLineAnyHitSided__decl168
+extern s32 colLineAnyHitSided(u8, f32, f32, f32, f32, f32, f32);
+#define colFilterAnyHit colFilterAnyHit__decl159
+extern s32 colFilterAnyHit(u8);
 
-s32 func_801085D4(u8 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
-    D_801BBAD4 = func_80108814;
-    return func_8010A1AC(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
+s32 colLineAnyHit(u8 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
+    gColSurfaceFilter = colFilterAnyHit;
+    return colLineAnyHitSided(arg0, arg1, arg2, arg3, arg4, arg5, arg6);
 }
-#undef func_8010A1AC
-#undef func_80108814
+#undef colLineAnyHitSided
+#undef colFilterAnyHit
 
 
-#define func_80109560 func_80109560__decl179
-extern s32 func_80109560(f32, f32);
+#define colPointTestMovingCore colPointTestMovingCore__decl179
+extern s32 colPointTestMovingCore(f32, f32);
 
-s32 func_80108634(f32 arg0, f32 arg1, s32 arg2) {
-    D_801BBAD4 = (void (*)(void)) func_80108664;
-    return func_80109560(arg0, arg1);
+s32 colPointTestMoving(f32 arg0, f32 arg1, s32 arg2) {
+    gColSurfaceFilter = (void (*)(void)) colFilterAll;
+    return colPointTestMovingCore(arg0, arg1);
 }
-#undef func_80109560
+#undef colPointTestMovingCore
 
 
-s32 func_80108664(s32 arg0) {
+s32 colFilterAll(s32 arg0) {
     return 1;
 }
 
-#define D_80163530 D_80163530__func_80108670
+#define gColSkipBattle gColSkipBattle__colFilterBattle
 
-extern u8 D_80163530[];
+extern u8 gColSkipBattle[];
 
-#undef D_80163530
-#define D_80163530 D_80163530__func_80108670_03fa71b3
+#undef gColSkipBattle
+#define gColSkipBattle gColSkipBattle__colFilterBattle_03fa71b3
 
 
-extern u8 D_80163530[];
+extern u8 gColSkipBattle[];
 
-s32 func_80108670(s32 arg0) {
+s32 colFilterBattle(s32 arg0) {
     s32 i;
     s32 *p = &arg0;
 
     arg0 = (u8)*p;
-    for (i = 0; D_80163530[i] != 0xFF; i++) {
-        if ((arg0 & 0x3F) == D_80163530[i]) {
+    for (i = 0; gColSkipBattle[i] != 0xFF; i++) {
+        if ((arg0 & 0x3F) == gColSkipBattle[i]) {
             return 0;
         }
     }
     return 1;
 }
-#undef D_80163530
-#define D_80163530 D_80163530__func_80108670
-#undef D_80163530
+#undef gColSkipBattle
+#define gColSkipBattle gColSkipBattle__colFilterBattle
+#undef gColSkipBattle
 
-#define D_80163570 D_80163570__func_801086C4
+#define gColSkipCamera gColSkipCamera__colFilterCamera
 
-extern u8 D_80163570[];
+extern u8 gColSkipCamera[];
 
-#undef D_80163570
-#define D_80163570 D_80163570__func_801086C4_a45cab9e
+#undef gColSkipCamera
+#define gColSkipCamera gColSkipCamera__colFilterCamera_a45cab9e
 
 
-extern u8 D_80163570[];
+extern u8 gColSkipCamera[];
 
-s32 func_801086C4(s32 arg0) {
+s32 colFilterCamera(s32 arg0) {
     s32 i;
     s32 *value = &arg0;
 
     *value = (u8)*value;
-    for (i = 0; D_80163570[i] != 0xFF; i++) {
-        if ((arg0 & 0x3F) == D_80163570[i]) {
+    for (i = 0; gColSkipCamera[i] != 0xFF; i++) {
+        if ((arg0 & 0x3F) == gColSkipCamera[i]) {
             return 0;
         }
     }
     return 1;
 }
-#undef D_80163570
-#define D_80163570 D_80163570__func_801086C4
-#undef D_80163570
+#undef gColSkipCamera
+#define gColSkipCamera gColSkipCamera__colFilterCamera
+#undef gColSkipCamera
 
-#define D_801635B0 D_801635B0__func_80108718
+#define gColSkipCamAvoid gColSkipCamAvoid__colFilterCamAvoid
 
-extern u8 D_801635B0[];
+extern u8 gColSkipCamAvoid[];
 
-s32 func_80108718(u8 arg0) {
+s32 colFilterCamAvoid(u8 arg0) {
     s32 i;
 
-    for (i = 0; D_801635B0[i] != 0xFF; i++) {
-        if ((arg0 & 0x3F) == D_801635B0[i]) {
+    for (i = 0; gColSkipCamAvoid[i] != 0xFF; i++) {
+        if ((arg0 & 0x3F) == gColSkipCamAvoid[i]) {
             return 0;
         }
     }
     return 1;
 }
-#undef D_801635B0
+#undef gColSkipCamAvoid
 
-#define D_801635F0 D_801635F0__func_8010876C
+#define gColSkipEnemy gColSkipEnemy__colFilterEnemy
 
-extern u8 D_801635F0[];
+extern u8 gColSkipEnemy[];
 
-s32 func_8010876C(s32 arg0) {
-    s32 i;
-
-    arg0 = *(u32 *)&arg0 & 0xFF;
-    for (i = 0; D_801635F0[i] != 0xFF; i++) {
-        if ((arg0 & 0x3F) == D_801635F0[i]) {
-            return 0;
-        }
-    }
-    return 1;
-}
-#undef D_801635F0
-
-#define D_80163630 D_80163630__func_801087C0
-
-extern u8 D_80163630[];
-
-s32 func_801087C0(s32 arg0) {
+s32 colFilterEnemy(s32 arg0) {
     s32 i;
 
     arg0 = *(u32 *)&arg0 & 0xFF;
-    for (i = 0; D_80163630[i] != 0xFF; i++) {
-        if ((arg0 & 0x3F) == D_80163630[i]) {
+    for (i = 0; gColSkipEnemy[i] != 0xFF; i++) {
+        if ((arg0 & 0x3F) == gColSkipEnemy[i]) {
             return 0;
         }
     }
     return 1;
 }
-#undef D_80163630
+#undef gColSkipEnemy
 
-#define D_80163670 D_80163670__func_80108814
+#define gColSkipPlayer gColSkipPlayer__colFilterPlayer
 
-extern u8 D_80163670[];
+extern u8 gColSkipPlayer[];
 
-s32 func_80108814(u8 arg0) {
+s32 colFilterPlayer(s32 arg0) {
     s32 i;
 
-    for (i = 0; D_80163670[i] != 0xFF; i++) {
-        if ((arg0 & 0x3F) == D_80163670[i]) {
+    arg0 = *(u32 *)&arg0 & 0xFF;
+    for (i = 0; gColSkipPlayer[i] != 0xFF; i++) {
+        if ((arg0 & 0x3F) == gColSkipPlayer[i]) {
             return 0;
         }
     }
     return 1;
 }
-#undef D_80163670
+#undef gColSkipPlayer
 
-#undef func_80108868
-#define B_801BBBF0 B_801BBBF0__func_80108868
-#define D_801BBBF0 D_801BBBF0__func_80108868
-#define D_801BBF68 D_801BBF68__func_80108868
-#define D_801BBF6C D_801BBF6C__func_80108868
-#define func_8001EAD0 func_8001EAD0__func_80108868
-#define func_8001EB64 func_8001EB64__func_80108868
-#define func_80108280_StructA func_80108280_StructA__func_80108868
-#define func_80108280_StructB func_80108280_StructB__func_80108868
-#define func_80108280_StructC func_80108280_StructC__func_80108868
-#define func_8010ACF8 func_8010ACF8__func_80108868
-#define func_8010ACF8_StructArg func_8010ACF8_StructArg__func_80108868
-#define func_8010ACF8_StructNode func_8010ACF8_StructNode__func_80108868
-#define func_8010B4D8 func_8010B4D8__func_80108868
-#define func_8010B4D8_Struct func_8010B4D8_Struct__func_80108868
-#define func_8010B634 func_8010B634__func_80108868
-#define func_8010B634_Struct func_8010B634_Struct__func_80108868
+#define gColSkipAnyHit gColSkipAnyHit__colFilterAnyHit
+
+extern u8 gColSkipAnyHit[];
+
+s32 colFilterAnyHit(u8 arg0) {
+    s32 i;
+
+    for (i = 0; gColSkipAnyHit[i] != 0xFF; i++) {
+        if ((arg0 & 0x3F) == gColSkipAnyHit[i]) {
+            return 0;
+        }
+    }
+    return 1;
+}
+#undef gColSkipAnyHit
+
+#undef colLineNearestHit
+#define B_801BBBF0 B_801BBBF0__colLineNearestHit
+#define D_801BBBF0 D_801BBBF0__colLineNearestHit
+#define D_801BBF68 D_801BBF68__colLineNearestHit
+#define D_801BBF6C D_801BBF6C__colLineNearestHit
+#define func_8001EAD0 func_8001EAD0__colLineNearestHit
+#define func_8001EB64 func_8001EB64__colLineNearestHit
+#define roomGetAreaRoomCode_StructA roomGetAreaRoomCode_StructA__colLineNearestHit
+#define roomGetAreaRoomCode_StructB roomGetAreaRoomCode_StructB__colLineNearestHit
+#define roomGetAreaRoomCode_StructC roomGetAreaRoomCode_StructC__colLineNearestHit
+#define colLineTestTree colLineTestTree__colLineNearestHit
+#define colLineTestTree_StructArg colLineTestTree_StructArg__colLineNearestHit
+#define colLineTestTree_StructNode colLineTestTree_StructNode__colLineNearestHit
+#define colHitPointBackoff colHitPointBackoff__colLineNearestHit
+#define colHitPointBackoff_Struct colHitPointBackoff_Struct__colLineNearestHit
+#define colPushOutOfPlane colPushOutOfPlane__colLineNearestHit
+#define colPushOutOfPlane_Struct colPushOutOfPlane_Struct__colLineNearestHit
 /* All six parameters are floats; context.h still declares arg2/arg3 as s32, so its prototype is renamed here. */
-struct func_80108280_StructA {
-    struct func_80108280_StructA *next;
+struct roomGetAreaRoomCode_StructA {
+    struct roomGetAreaRoomCode_StructA *next;
     u8 pad4[0x20];
     s32 f24;
     u8 pad28[4];
@@ -317,84 +317,84 @@ struct func_80108280_StructA {
     u8 pad30[0x44];
     u8 *f74;
 };
-struct func_80108280_StructB { u8 pad0[8]; struct func_80108280_StructA *head; };
-struct func_80108280_StructC {
+struct roomGetAreaRoomCode_StructB { u8 pad0[8]; struct roomGetAreaRoomCode_StructA *head; };
+struct roomGetAreaRoomCode_StructC {
     u8 pad0[4];
     u16 f4;
     u8 pad6[0x4A];
-    struct func_80108280_StructB *f50;
+    struct roomGetAreaRoomCode_StructB *f50;
 };
-extern struct func_80108280_StructC D_801BBBF0;
-typedef struct func_8010ACF8_StructNode {
+extern struct roomGetAreaRoomCode_StructC D_801BBBF0;
+typedef struct colLineTestTree_StructNode {
     u8 type;
     u8 pad1[3];
     s16 next;
     u8 pad6[2];
     s16 min[3];
     s16 max[3];
-} func_8010ACF8_StructNode;
-typedef struct func_8010ACF8_StructArg {
-    func_8010ACF8_StructNode *node;
+} colLineTestTree_StructNode;
+typedef struct colLineTestTree_StructArg {
+    colLineTestTree_StructNode *node;
     f32 a[3];
     f32 b[3];
     u8 pad1C[4];
     f32 distance;
-} func_8010ACF8_StructArg;
-s32 func_8010ACF8(func_8010ACF8_StructArg *arg0);
+} colLineTestTree_StructArg;
+s32 colLineTestTree(colLineTestTree_StructArg *arg0);
 typedef struct {
     u8 pad0[4];
     f32 f4, f8, fC, f10, f14, f18;
     u8 pad1c[8];
     f32 f24, f28, f2C, f30;
-} func_8010B4D8_Struct;
-void func_8010B4D8(func_8010B4D8_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3);
+} colHitPointBackoff_Struct;
+void colHitPointBackoff(colHitPointBackoff_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 typedef struct {
     u8 pad0[0x10];
     f32 x10, x14, x18;
     u8 pad1c[8];
     f32 x24, x28, x2C, x30;
-} func_8010B634_Struct;
-void func_8010B634(func_8010B634_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3);
+} colPushOutOfPlane_Struct;
+void colPushOutOfPlane(colPushOutOfPlane_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 
 
-typedef struct func_80108868_StructTransform {
+typedef struct colLineNearestHit_StructTransform {
     u8 pad[4];
     f32 unk4, unk8, unkC;
     s16 unk10, unk12, unk14;
-} func_80108868_StructTransform;
-typedef struct func_80108868_StructObject {
+} colLineNearestHit_StructTransform;
+typedef struct colLineNearestHit_StructObject {
     u8 pad[0x2C];
-    func_80108868_StructTransform *unk2C, *unk30;
-} func_80108868_StructObject;
-typedef struct func_80108868_StructState {
+    colLineNearestHit_StructTransform *unk2C, *unk30;
+} colLineNearestHit_StructObject;
+typedef struct colLineNearestHit_StructState {
     u8 pad0[0x50];
-    struct func_80108280_StructB *f50;
+    struct roomGetAreaRoomCode_StructB *f50;
     u8 pad[0x35A - 0x54];
     u8 unk35A, unk35B;
     f32 unk35C, unk360, unk364, unk368, unk36C, unk370;
     f32 unk374, unk378, unk37C, unk380, unk384, unk388;
-    struct func_80108280_StructA *unk38C;
-} func_80108868_StructState;
-typedef struct func_80108868_StructQuery {
+    struct roomGetAreaRoomCode_StructA *unk38C;
+} colLineNearestHit_StructState;
+typedef struct colLineNearestHit_StructQuery {
     u8 *node;
     f32 a[3], b[3];
     u8 type, pad[3];
     f32 t, n0, n1, n2;
     u8 tail[4];
-} func_80108868_StructQuery;
+} colLineNearestHit_StructQuery;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 D_801BBF68;
 extern f32 D_801BBF6C;
 /* D_801BBBF0 with its full layout (context.h only declares the first 0x54 bytes). */
-extern func_80108868_StructState B_801BBBF0;
+extern colLineNearestHit_StructState B_801BBBF0;
 #define G B_801BBBF0
-#define obj ((func_80108868_StructObject *)item->f24)
+#define obj ((colLineNearestHit_StructObject *)item->f24)
 
-s32 func_80108868(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
+s32 colLineNearestHit(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
     s32 hit;
-    struct func_80108280_StructA *item;
-    func_80108868_StructQuery q;
+    struct roomGetAreaRoomCode_StructA *item;
+    colLineNearestHit_StructQuery q;
     f32 x, y, z;
     f32 tx, ty, tz;
     f32 px, py, pz;
@@ -452,15 +452,15 @@ s32 func_80108868(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
                         q.b[0] = arg3 - px;
                         q.b[1] = arg4 - py;
                         q.b[2] = arg5 - pz;
-                        if (func_8010ACF8((func_8010ACF8_StructArg *)&q) != 0) {
+                        if (colLineTestTree((colLineTestTree_StructArg *)&q) != 0) {
                             hit = 1;
                             if (q.t < nearest) {
                                 nearest = q.t;
-                                func_8010B634((func_8010B634_Struct *)&q, &x, &y, &z);
+                                colPushOutOfPlane((colPushOutOfPlane_Struct *)&q, &x, &y, &z);
                                 G.unk374 = x + px;
                                 G.unk378 = y + py;
                                 G.unk37C = z + pz;
-                                func_8010B4D8((func_8010B4D8_Struct *)&q, &x, &y, &z);
+                                colHitPointBackoff((colHitPointBackoff_Struct *)&q, &x, &y, &z);
                                 outx = x + px;
                                 outy = y + py;
                                 outz = z + pz;
@@ -500,7 +500,7 @@ s32 func_80108868(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
                         q.b[0] = m00 * arg3 + m01 * arg4 + sy * arg5 + tx;
                         q.b[1] = m10 * arg3 + m11 * arg4 + m12 * arg5 + ty;
                         q.b[2] = m20 * arg3 + m21 * arg4 + m22 * arg5 + tz;
-                        if (func_8010ACF8((func_8010ACF8_StructArg *)&q) != 0) {
+                        if (colLineTestTree((colLineTestTree_StructArg *)&q) != 0) {
                             hit = 1;
                             if (q.t < nearest) {
 
@@ -519,11 +519,11 @@ s32 func_80108868(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
                                 m21 = cx * sy * cz + sx * sz;
                                 m20 = sx * sy * cz - cx * sz;
                                 m11 = cx * sy * sz - sx * cz;
-                                func_8010B634((func_8010B634_Struct *)&q, &x, &y, &z);
+                                colPushOutOfPlane((colPushOutOfPlane_Struct *)&q, &x, &y, &z);
                                 G.unk374 = m01 * x + m20 * y + m21 * z + px;
                                 D_801BBF68 = m12 * x + m10 * y + m11 * z + py;
                                 D_801BBF6C = -sy * x + m00 * y + m22 * z + pz;
-                                func_8010B4D8((func_8010B4D8_Struct *)&q, &x, &y, &z);
+                                colHitPointBackoff((colHitPointBackoff_Struct *)&q, &x, &y, &z);
                                 outx = m01 * x + m20 * y + m21 * z + px;
                                 outy = m12 * x + m10 * y + m11 * z + py;
                                 outz = -sy * x + m00 * y + m22 * z + pz;
@@ -599,7 +599,7 @@ s32 func_80108868(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
                             q.b[1] = m10 * G.unk374 + m11 * G.unk378 + m12 * G.unk37C + ty;
                             q.b[2] = m20 * G.unk374 + m21 * G.unk378 + m22 * G.unk37C + tz;
                         }
-                        if (func_8010ACF8((func_8010ACF8_StructArg *)&q) != 0) {
+                        if (colLineTestTree((colLineTestTree_StructArg *)&q) != 0) {
                             G.unk374 = outx;
                             G.unk378 = outy;
                             G.unk37C = outz;
@@ -631,44 +631,44 @@ s32 func_80108868(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5) {
 #undef D_801BBF6C
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80108280_StructA
-#undef func_80108280_StructB
-#undef func_80108280_StructC
-#undef func_8010ACF8
-#undef func_8010ACF8_StructArg
-#undef func_8010ACF8_StructNode
-#undef func_8010B4D8
-#undef func_8010B4D8_Struct
-#undef func_8010B634
-#undef func_8010B634_Struct
-#define func_80108868 func_80108868__merge_frozen
+#undef roomGetAreaRoomCode_StructA
+#undef roomGetAreaRoomCode_StructB
+#undef roomGetAreaRoomCode_StructC
+#undef colLineTestTree
+#undef colLineTestTree_StructArg
+#undef colLineTestTree_StructNode
+#undef colHitPointBackoff
+#undef colHitPointBackoff_Struct
+#undef colPushOutOfPlane
+#undef colPushOutOfPlane_Struct
+#define colLineNearestHit colLineNearestHit__merge_frozen
 
-#define D_801BBBF0 D_801BBBF0__func_80109560
-#define D_801BBF50 D_801BBF50__func_80109560
-#define D_801BBF54 D_801BBF54__func_80109560
-#define D_801BBF64 D_801BBF64__func_80109560
-#define D_801BBF68 D_801BBF68__func_80109560
-#define D_801BBF6C D_801BBF6C__func_80109560
-#define D_801BBF70 D_801BBF70__func_80109560
-#define D_801BBF74 D_801BBF74__func_80109560
-#define D_801BBF78 D_801BBF78__func_80109560
-#define func_8001EAD0 func_8001EAD0__func_80109560
-#define func_8001EB64 func_8001EB64__func_80109560
-#define func_80108280_StructA func_80108280_StructA__func_80109560
-#define func_80108280_StructB func_80108280_StructB__func_80109560
-#define func_80108280_StructC func_80108280_StructC__func_80109560
-#define func_80108718 func_80108718__func_80109560
-#define func_80108814 func_80108814__func_80109560
-#define func_8010ACF8 func_8010ACF8__func_80109560
-#define func_8010ACF8_StructArg func_8010ACF8_StructArg__func_80109560
-#define func_8010ACF8_StructNode func_8010ACF8_StructNode__func_80109560
-#define func_8010B4D8 func_8010B4D8__func_80109560
-#define func_8010B4D8_Struct func_8010B4D8_Struct__func_80109560
-#define func_8010B634 func_8010B634__func_80109560
-#define func_80108718 func_80108718_early
-#define func_80108814 func_80108814_early
-struct func_80108280_StructA {
-    struct func_80108280_StructA *next;
+#define D_801BBBF0 D_801BBBF0__colPointTestMovingCore
+#define D_801BBF50 D_801BBF50__colPointTestMovingCore
+#define D_801BBF54 D_801BBF54__colPointTestMovingCore
+#define D_801BBF64 D_801BBF64__colPointTestMovingCore
+#define D_801BBF68 D_801BBF68__colPointTestMovingCore
+#define D_801BBF6C D_801BBF6C__colPointTestMovingCore
+#define D_801BBF70 D_801BBF70__colPointTestMovingCore
+#define D_801BBF74 D_801BBF74__colPointTestMovingCore
+#define D_801BBF78 D_801BBF78__colPointTestMovingCore
+#define func_8001EAD0 func_8001EAD0__colPointTestMovingCore
+#define func_8001EB64 func_8001EB64__colPointTestMovingCore
+#define roomGetAreaRoomCode_StructA roomGetAreaRoomCode_StructA__colPointTestMovingCore
+#define roomGetAreaRoomCode_StructB roomGetAreaRoomCode_StructB__colPointTestMovingCore
+#define roomGetAreaRoomCode_StructC roomGetAreaRoomCode_StructC__colPointTestMovingCore
+#define colFilterCamAvoid colFilterCamAvoid__colPointTestMovingCore
+#define colFilterAnyHit colFilterAnyHit__colPointTestMovingCore
+#define colLineTestTree colLineTestTree__colPointTestMovingCore
+#define colLineTestTree_StructArg colLineTestTree_StructArg__colPointTestMovingCore
+#define colLineTestTree_StructNode colLineTestTree_StructNode__colPointTestMovingCore
+#define colHitPointBackoff colHitPointBackoff__colPointTestMovingCore
+#define colHitPointBackoff_Struct colHitPointBackoff_Struct__colPointTestMovingCore
+#define colPushOutOfPlane colPushOutOfPlane__colPointTestMovingCore
+#define colFilterCamAvoid colFilterCamAvoid_early
+#define colFilterAnyHit colFilterAnyHit_early
+struct roomGetAreaRoomCode_StructA {
+    struct roomGetAreaRoomCode_StructA *next;
     u8 pad4[0x20];
     s32 f24;
     u8 pad28[4];
@@ -676,75 +676,75 @@ struct func_80108280_StructA {
     u8 pad30[0x44];
     u8 *f74;
 };
-struct func_80108280_StructB { u8 pad0[8]; struct func_80108280_StructA *head; };
-struct func_80108280_StructC {
+struct roomGetAreaRoomCode_StructB { u8 pad0[8]; struct roomGetAreaRoomCode_StructA *head; };
+struct roomGetAreaRoomCode_StructC {
     u8 pad0[4];
     u16 f4;
     u8 pad6[0x4A];
-    struct func_80108280_StructB *f50;
+    struct roomGetAreaRoomCode_StructB *f50;
 };
-extern struct func_80108280_StructC D_801BBBF0;
-s32 func_80108718(s32 arg0);
-extern void func_80108814();
-typedef struct func_8010ACF8_StructNode {
+extern struct roomGetAreaRoomCode_StructC D_801BBBF0;
+s32 colFilterCamAvoid(s32 arg0);
+extern void colFilterAnyHit();
+typedef struct colLineTestTree_StructNode {
     u8 type;
     u8 pad1[3];
     s16 next;
     u8 pad6[2];
     s16 min[3];
     s16 max[3];
-} func_8010ACF8_StructNode;
-typedef struct func_8010ACF8_StructArg {
-    func_8010ACF8_StructNode *node;
+} colLineTestTree_StructNode;
+typedef struct colLineTestTree_StructArg {
+    colLineTestTree_StructNode *node;
     f32 a[3];
     f32 b[3];
     u8 pad1C[4];
     f32 distance;
-} func_8010ACF8_StructArg;
-s32 func_8010ACF8(func_8010ACF8_StructArg *arg0);
+} colLineTestTree_StructArg;
+s32 colLineTestTree(colLineTestTree_StructArg *arg0);
 typedef struct {
     u8 pad0[4];
     f32 f4, f8, fC, f10, f14, f18;
     u8 pad1c[8];
     f32 f24, f28, f2C, f30;
-} func_8010B4D8_Struct;
-void func_8010B4D8(func_8010B4D8_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3);
+} colHitPointBackoff_Struct;
+void colHitPointBackoff(colHitPointBackoff_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3);
 
 
-typedef struct func_80109560_StructB {
+typedef struct colPointTestMovingCore_StructB {
     u8 pad0[4];
     f32 x, y, z;
     s16 rx, ry, rz;
-} func_80109560_StructB;
+} colPointTestMovingCore_StructB;
 
-typedef struct func_80109560_StructA {
+typedef struct colPointTestMovingCore_StructA {
     u8 pad0[0x2C];
-    func_80109560_StructB *b2C;
-    func_80109560_StructB *b30;
-} func_80109560_StructA;
+    colPointTestMovingCore_StructB *b2C;
+    colPointTestMovingCore_StructB *b30;
+} colPointTestMovingCore_StructA;
 
-typedef struct func_80109560_StructN {
-    struct func_80109560_StructN *next;
+typedef struct colPointTestMovingCore_StructN {
+    struct colPointTestMovingCore_StructN *next;
     u8 pad4[0x20];
-    func_80109560_StructA *unk24;
+    colPointTestMovingCore_StructA *unk24;
     u8 pad28[4];
     s32 flags;
     u8 pad30[0x44];
     s32 unk74;
     f32 px, py, pz;
     s16 rx, ry, rz;
-} func_80109560_StructN;
+} colPointTestMovingCore_StructN;
 
-typedef struct func_80109560_StructG {
+typedef struct colPointTestMovingCore_StructG {
     u8 pad0[0x50];
-    struct func_80108280_StructB *unk50;
+    struct roomGetAreaRoomCode_StructB *unk50;
     u8 pad54[0x306];
     u8 unk35A, unk35B;
     f32 f35C, f360, f364, f368, f36C, f370, f374, f378, f37C, f380, f384, f388;
-    func_80109560_StructN *unk38C;
-} func_80109560_StructG;
+    colPointTestMovingCore_StructN *unk38C;
+} colPointTestMovingCore_StructG;
 
-#define G_ ((func_80109560_StructG *)&D_801BBBF0)
+#define G_ ((colPointTestMovingCore_StructG *)&D_801BBBF0)
 
 extern f32 D_801BBF50;
 extern f32 D_801BBF54;
@@ -756,15 +756,15 @@ extern f32 D_801BBF74;
 extern f32 D_801BBF78;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void func_8010B634(func_8010B4D8_Struct *, f32 *, f32 *, f32 *);
+extern void colPushOutOfPlane(colHitPointBackoff_Struct *, f32 *, f32 *, f32 *);
 
 #define ABS(x) ((x) > 0.0f ? (x) : -(x))
 
-s32 func_80109560(f32 arg0, f32 arg1, f32 arg2) {
+s32 colPointTestMovingCore(f32 arg0, f32 arg1, f32 arg2) {
     s32 ret;
-    func_80109560_StructN *n;
-    func_8010B4D8_Struct s1;
-    func_8010B4D8_Struct s2;
+    colPointTestMovingCore_StructN *n;
+    colHitPointBackoff_Struct s1;
+    colHitPointBackoff_Struct s2;
     f32 dx, dy, dz;
     f32 px, py, pz;
     f32 wx, wy, wz;
@@ -794,7 +794,7 @@ s32 func_80109560(f32 arg0, f32 arg1, f32 arg2) {
     G_->f380 = 0.0f;
     G_->f384 = 0.0f;
     G_->f388 = 0.0f;
-    for (n = (func_80109560_StructN *)G_->unk50->head; n != NULL; n = n->next) {
+    for (n = (colPointTestMovingCore_StructN *)G_->unk50->head; n != NULL; n = n->next) {
         if (n->unk24 == NULL || n->unk74 == 0 || !(n->flags & 0x800)) {
             continue;
         }
@@ -890,14 +890,14 @@ s32 func_80109560(f32 arg0, f32 arg1, f32 arg2) {
                 s1.f14 = oy;
                 s1.f18 = oz;
 
-                if (func_8010ACF8((func_8010ACF8_StructArg *)&s1) != 0) {
+                if (colLineTestTree((colLineTestTree_StructArg *)&s1) != 0) {
                     ret = 1;
                     G_->unk35A = s1.pad1c[0] & 0x3F;
                     G_->unk35B = s1.pad1c[0] >> 6;
                     nx = s1.f24;
                     ny = s1.f28;
                     nz = s1.f2C;
-                    func_8010B634(&s1, &ox, &oy, &oz);
+                    colPushOutOfPlane(&s1, &ox, &oy, &oz);
                     *(s32 *)s2.pad0 = n->unk74;
                     s2.f4 = lx;
                     s2.f8 = ly;
@@ -905,13 +905,13 @@ s32 func_80109560(f32 arg0, f32 arg1, f32 arg2) {
                     s2.f10 = ox;
                     s2.f14 = oy;
                     s2.f18 = oz;
-                    if (func_8010ACF8((func_8010ACF8_StructArg *)&s2) != 0) {
+                    if (colLineTestTree((colLineTestTree_StructArg *)&s2) != 0) {
                         G_->unk35A = s2.pad1c[0] & 0x3F;
                         G_->unk35B = s2.pad1c[0] >> 6;
                         nx = s2.f24;
                         ny = s2.f28;
                         nz = s2.f2C;
-                        func_8010B4D8(&s1, &ox, &oy, &oz);
+                        colHitPointBackoff(&s1, &ox, &oy, &oz);
                     }
                     sx = func_8001EAD0(rx);
                     cx = func_8001EB64(rx);
@@ -932,7 +932,7 @@ s32 func_80109560(f32 arg0, f32 arg1, f32 arg2) {
                     G_->f368 = G_->f374 - arg0;
                     G_->f36C = G_->f378 - arg1;
                     G_->f370 = G_->f37C - arg2;
-                    func_8010B4D8(&s1, &ox, &oy, &oz);
+                    colHitPointBackoff(&s1, &ox, &oy, &oz);
                     D_801BBF70 = m00 * ox + m01 * oy + m10 * oz + bx;
                     D_801BBF74 = m11 * ox + m12 * oy + m20 * oz + by;
                     D_801BBF78 = -sy * ox + sx * cy * oy + cx * cy * oz + bz;
@@ -966,31 +966,31 @@ s32 func_80109560(f32 arg0, f32 arg1, f32 arg2) {
 #undef D_801BBF78
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80108280_StructA
-#undef func_80108280_StructB
-#undef func_80108280_StructC
-#undef func_80108718
-#undef func_80108814
-#undef func_8010ACF8
-#undef func_8010ACF8_StructArg
-#undef func_8010ACF8_StructNode
-#undef func_8010B4D8
-#undef func_8010B4D8_Struct
-#undef func_8010B634
+#undef roomGetAreaRoomCode_StructA
+#undef roomGetAreaRoomCode_StructB
+#undef roomGetAreaRoomCode_StructC
+#undef colFilterCamAvoid
+#undef colFilterAnyHit
+#undef colLineTestTree
+#undef colLineTestTree_StructArg
+#undef colLineTestTree_StructNode
+#undef colHitPointBackoff
+#undef colHitPointBackoff_Struct
+#undef colPushOutOfPlane
 
-#define D_801BBC40 D_801BBC40__func_8010A1AC
-#define func_8001EAD0 func_8001EAD0__func_8010A1AC
-#define func_8001EB64 func_8001EB64__func_8010A1AC
-#define func_80108280_StructA func_80108280_StructA__func_8010A1AC
-#define func_80108280_StructB func_80108280_StructB__func_8010A1AC
-#define func_8010AF98 func_8010AF98__func_8010A1AC
-#define func_8010AF98_Arg func_8010AF98_Arg__func_8010A1AC
-#define func_8010AF98_Node func_8010AF98_Node__func_8010A1AC
-#define func_8010B238 func_8010B238__func_8010A1AC
-#define func_8010B238_Arg func_8010B238_Arg__func_8010A1AC
-#define func_8010B238_Node func_8010B238_Node__func_8010A1AC
-struct func_80108280_StructA {
-    struct func_80108280_StructA *next;
+#define D_801BBC40 D_801BBC40__colLineAnyHitSided
+#define func_8001EAD0 func_8001EAD0__colLineAnyHitSided
+#define func_8001EB64 func_8001EB64__colLineAnyHitSided
+#define roomGetAreaRoomCode_StructA roomGetAreaRoomCode_StructA__colLineAnyHitSided
+#define roomGetAreaRoomCode_StructB roomGetAreaRoomCode_StructB__colLineAnyHitSided
+#define colAnyHitTreeFront colAnyHitTreeFront__colLineAnyHitSided
+#define colAnyHitTreeFront_Arg colAnyHitTreeFront_Arg__colLineAnyHitSided
+#define colAnyHitTreeFront_Node colAnyHitTreeFront_Node__colLineAnyHitSided
+#define colAnyHitTreeBoth colAnyHitTreeBoth__colLineAnyHitSided
+#define colAnyHitTreeBoth_Arg colAnyHitTreeBoth_Arg__colLineAnyHitSided
+#define colAnyHitTreeBoth_Node colAnyHitTreeBoth_Node__colLineAnyHitSided
+struct roomGetAreaRoomCode_StructA {
+    struct roomGetAreaRoomCode_StructA *next;
     u8 pad4[0x20];
     s32 f24;
     u8 pad28[4];
@@ -998,7 +998,7 @@ struct func_80108280_StructA {
     u8 pad30[0x44];
     u8 *f74;
 };
-struct func_80108280_StructB { u8 pad0[8]; struct func_80108280_StructA *head; };
+struct roomGetAreaRoomCode_StructB { u8 pad0[8]; struct roomGetAreaRoomCode_StructA *head; };
 typedef struct {
     u8 type;
     u8 pad1[3];
@@ -1006,13 +1006,13 @@ typedef struct {
     u8 pad6[2];
     s16 min[3];
     s16 max[3];
-} func_8010AF98_Node;
+} colAnyHitTreeFront_Node;
 typedef struct {
-    func_8010AF98_Node *node;
+    colAnyHitTreeFront_Node *node;
     f32 a[3];
     f32 b[3];
-} func_8010AF98_Arg;
-s32 func_8010AF98(func_8010AF98_Arg *arg0);
+} colAnyHitTreeFront_Arg;
+s32 colAnyHitTreeFront(colAnyHitTreeFront_Arg *arg0);
 typedef struct {
     u8 type;
     u8 pad1[3];
@@ -1020,52 +1020,52 @@ typedef struct {
     u8 pad6[2];
     s16 min[3];
     s16 max[3];
-} func_8010B238_Node;
+} colAnyHitTreeBoth_Node;
 typedef struct {
-    func_8010B238_Node *node;
+    colAnyHitTreeBoth_Node *node;
     f32 a[3];
     f32 b[3];
-} func_8010B238_Arg;
-s32 func_8010B238(func_8010B238_Arg *arg0);
+} colAnyHitTreeBoth_Arg;
+s32 colAnyHitTreeBoth(colAnyHitTreeBoth_Arg *arg0);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-struct func_8010A1AC_StructTransform {
+struct colLineAnyHitSided_StructTransform {
     u8 pad[4];
     f32 x, y, z;
     s16 rx, ry, rz;
 };
-struct func_8010A1AC_StructData {
+struct colLineAnyHitSided_StructData {
     u8 pad[0x2C];
-    struct func_8010A1AC_StructTransform *base, *current;
+    struct colLineAnyHitSided_StructTransform *base, *current;
 };
-struct func_8010A1AC_StructArg {
-    func_8010AF98_Node *node;
+struct colLineAnyHitSided_StructArg {
+    colAnyHitTreeFront_Node *node;
     f32 a[3];
     f32 b[3];
     u8 pad[0x10];
 };
-extern struct func_80108280_StructB *D_801BBC40;
+extern struct roomGetAreaRoomCode_StructB *D_801BBC40;
 
-#define func_8010A1AC_TRANSLATE(seg, px, py, pz) do { (seg).a[0] = x0 - (px); (seg).a[1] = y0 - (py); (seg).a[2] = z0 - (pz); (seg).b[0] = x1 - (px); (seg).b[1] = y1 - (py); (seg).b[2] = z1 - (pz); } while (0)
+#define colLineAnyHitSided_TRANSLATE(seg, px, py, pz) do { (seg).a[0] = x0 - (px); (seg).a[1] = y0 - (py); (seg).a[2] = z0 - (pz); (seg).b[0] = x1 - (px); (seg).b[1] = y1 - (py); (seg).b[2] = z1 - (pz); } while (0)
 
-s32 func_8010A1AC(u8 arg0, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
+s32 colLineAnyHitSided(u8 arg0, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
     f32 sa, ca, sb, cb, sc, cc;
     f32 m00, m01;
-    func_8010AF98_Arg first;
+    colAnyHitTreeFront_Arg first;
     f32 m02, m10;
-    struct func_8010A1AC_StructArg second;
+    struct colLineAnyHitSided_StructArg second;
     f32 tx, ty, tz;
     f32 px, py, pz;
     s16 rx, ry, rz, t;
     s32 found;
-    struct func_8010A1AC_StructData *data;
-    struct func_80108280_StructA *node;
-    struct func_8010A1AC_StructTransform *xf;
+    struct colLineAnyHitSided_StructData *data;
+    struct roomGetAreaRoomCode_StructA *node;
+    struct colLineAnyHitSided_StructTransform *xf;
     f32 m11, m12, m20, m21, m22;
     f32 pad1, pad2, pad3, pad4, pad5;
 
     for (node = D_801BBC40->head, found = 0; node != NULL && found == 0; node = node->next) {
-        data = (struct func_8010A1AC_StructData *)node->f24;
+        data = (struct colLineAnyHitSided_StructData *)node->f24;
         if (data != NULL && node->f74 != NULL && (node->f2C & 0x800)) {
             xf = data->current;
             if (xf != NULL) {
@@ -1084,9 +1084,9 @@ s32 func_8010A1AC(u8 arg0, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
                 ry = xf->ry;
                 rz = xf->rz;
             }
-            first.node = (func_8010AF98_Node *)node->f74;
+            first.node = (colAnyHitTreeFront_Node *)node->f74;
             if (rx == 0 && ry == 0 && rz == 0) {
-                func_8010A1AC_TRANSLATE(first, px, py, pz);
+                colLineAnyHitSided_TRANSLATE(first, px, py, pz);
             } else {
                 t = -rx;
                 sa = func_8001EAD0(t);
@@ -1115,47 +1115,47 @@ s32 func_8010A1AC(u8 arg0, f32 x0, f32 y0, f32 z0, f32 x1, f32 y1, f32 z1) {
                 first.b[1] = m10 * x1 + m11 * y1 + m12 * z1 + ty;
                 first.b[2] = m20 * x1 + m21 * y1 + m22 * z1 + tz;
             }
-            second.node = (func_8010AF98_Node *)node->f74;
+            second.node = (colAnyHitTreeFront_Node *)node->f74;
             second.a[0] = first.b[0];
             second.a[1] = first.b[1];
             second.a[2] = first.b[2];
             second.b[0] = first.a[0];
             second.b[1] = first.a[1];
             second.b[2] = first.a[2];
-            if ((arg0 & 0x11) == 1 && func_8010AF98(&first) != 0) {
+            if ((arg0 & 0x11) == 1 && colAnyHitTreeFront(&first) != 0) {
                 return 1;
             }
-            if ((arg0 & 0x11) == 0x10 && func_8010AF98((func_8010AF98_Arg *)&second) != 0) {
+            if ((arg0 & 0x11) == 0x10 && colAnyHitTreeFront((colAnyHitTreeFront_Arg *)&second) != 0) {
                 return 1;
             }
-            if ((arg0 & 0x11) == 0x11 && func_8010B238((func_8010B238_Arg *)&first) != 0) {
+            if ((arg0 & 0x11) == 0x11 && colAnyHitTreeBoth((colAnyHitTreeBoth_Arg *)&first) != 0) {
                 return 1;
             }
         }
     }
     return 0;
 }
-#undef func_8010A1AC_TRANSLATE
+#undef colLineAnyHitSided_TRANSLATE
 #undef D_801BBC40
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80108280_StructA
-#undef func_80108280_StructB
-#undef func_8010AF98
-#undef func_8010AF98_Arg
-#undef func_8010AF98_Node
-#undef func_8010B238
-#undef func_8010B238_Arg
-#undef func_8010B238_Node
+#undef roomGetAreaRoomCode_StructA
+#undef roomGetAreaRoomCode_StructB
+#undef colAnyHitTreeFront
+#undef colAnyHitTreeFront_Arg
+#undef colAnyHitTreeFront_Node
+#undef colAnyHitTreeBoth
+#undef colAnyHitTreeBoth_Arg
+#undef colAnyHitTreeBoth_Node
 
 
 
-struct func_8010A6A0_StructNode {
+struct colSegmentBoxDistSq_StructNode {
     u8 pad[8];
     s16 min[3], max[3];
 };
-struct func_8010A6A0_StructArg {
-    struct func_8010A6A0_StructNode *node;
+struct colSegmentBoxDistSq_StructArg {
+    struct colSegmentBoxDistSq_StructNode *node;
     Vec3f a, b;
 };
 
@@ -1190,7 +1190,7 @@ struct func_8010A6A0_StructArg {
 #define BY arg0->b.y
 #define BZ arg0->b.z
 
-f32 func_8010A6A0(struct func_8010A6A0_StructArg *arg0) {
+f32 colSegmentBoxDistSq(struct colSegmentBoxDistSq_StructArg *arg0) {
     f32 denom, numer;
     f32 best;
     f32 t, p, ratio, dist;
@@ -1227,53 +1227,53 @@ f32 func_8010A6A0(struct func_8010A6A0_StructArg *arg0) {
 #undef BY
 #undef BZ
 
-#define colRayCast colRayCast__func_8010ACF8
-#define func_80108718 func_80108718_ctx38
-#define func_80108814 func_80108814_ctx48
+#define colRayCast colRayCast__colLineTestTree
+#define colFilterCamAvoid colFilterCamAvoid_ctx38
+#define colFilterAnyHit colFilterAnyHit_ctx48
 
-typedef struct func_8010ACF8_StructNode {
+typedef struct colLineTestTree_StructNode {
     u8 type;
     u8 pad1[3];
     s16 next;
     u8 pad6[2];
     s16 min[3];
     s16 max[3];
-} func_8010ACF8_StructNode;
+} colLineTestTree_StructNode;
 
-typedef struct func_8010ACF8_StructArg {
-    func_8010ACF8_StructNode *node;
+typedef struct colLineTestTree_StructArg {
+    colLineTestTree_StructNode *node;
     f32 a[3];
     f32 b[3];
     u8 pad1C[4];
     f32 distance;
-} func_8010ACF8_StructArg;
+} colLineTestTree_StructArg;
 extern s32 colRayCast();
 
 #undef colRayCast
-#define func_8010ACF8_StructArg func_8010ACF8_StructArg__func_8010ACF8_1562c122
-#define func_8010ACF8_StructNode func_8010ACF8_StructNode__func_8010ACF8_1562c122
-#define colRayCast colRayCast__func_8010ACF8_1562c122
+#define colLineTestTree_StructArg colLineTestTree_StructArg__colLineTestTree_1562c122
+#define colLineTestTree_StructNode colLineTestTree_StructNode__colLineTestTree_1562c122
+#define colRayCast colRayCast__colLineTestTree_1562c122
 
 
-typedef struct func_8010ACF8_StructNode {
+typedef struct colLineTestTree_StructNode {
     u8 type;
     u8 pad1[3];
     s16 next;
     u8 pad6[2];
     s16 min[3];
     s16 max[3];
-} func_8010ACF8_StructNode;
+} colLineTestTree_StructNode;
 
-typedef struct func_8010ACF8_StructArg {
-    func_8010ACF8_StructNode *node;
+typedef struct colLineTestTree_StructArg {
+    colLineTestTree_StructNode *node;
     f32 a[3];
     f32 b[3];
     u8 pad1C[4];
     f32 distance;
-} func_8010ACF8_StructArg;
+} colLineTestTree_StructArg;
 extern s32 colRayCast();
 
-s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
+s32 colLineTestTree(colLineTestTree_StructArg *arg0)
 {
     s32 result;
     f32 firstX, secondX, firstY, secondY, firstZ;
@@ -1281,8 +1281,8 @@ s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
     f32 secondZ;
     s16 maxX, minZ, maxY;
     s32 maxZ;
-    func_8010ACF8_StructNode *node;
-    func_8010ACF8_StructNode *start;
+    colLineTestTree_StructNode *node;
+    colLineTestTree_StructNode *start;
 
     arg0->distance = 2147483648.0f;
     result = 0;
@@ -1339,12 +1339,12 @@ s32 func_8010ACF8(func_8010ACF8_StructArg *arg0)
     }
     return result;
 }
-#undef func_8010ACF8_StructArg
-#undef func_8010ACF8_StructNode
+#undef colLineTestTree_StructArg
+#undef colLineTestTree_StructNode
 #undef colRayCast
-#define colRayCast colRayCast__func_8010ACF8
-#undef func_80108718
-#undef func_80108814
+#define colRayCast colRayCast__colLineTestTree
+#undef colFilterCamAvoid
+#undef colFilterAnyHit
 #undef colRayCast
 
 
@@ -1355,18 +1355,18 @@ typedef struct {
     u8 pad6[2];
     s16 min[3];
     s16 max[3];
-} func_8010AF98_Node;
+} colAnyHitTreeFront_Node;
 
 typedef struct {
-    func_8010AF98_Node *node;
+    colAnyHitTreeFront_Node *node;
     f32 a[3];
     f32 b[3];
-} func_8010AF98_Arg;
+} colAnyHitTreeFront_Arg;
 
-extern s32 func_8010C21C();
+extern s32 colAnyHitTrisFront();
 
-s32 func_8010AF98(func_8010AF98_Arg *arg0) {
-    func_8010AF98_Node *base;
+s32 colAnyHitTreeFront(colAnyHitTreeFront_Arg *arg0) {
+    colAnyHitTreeFront_Node *base;
     s32 i;
     s32 stride;
     s16 x0, y0, z0, x1, y1, z1;
@@ -1404,12 +1404,12 @@ s32 func_8010AF98(func_8010AF98_Arg *arg0) {
                 arg0->node = &base[i];
                 stride = base[i].next;
                 arg0->node = &base[stride];
-                if (func_8010C21C(arg0) != 0) {
+                if (colAnyHitTrisFront(arg0) != 0) {
                     return 1;
                 }
             }
         }
-    } else if (func_8010C21C(arg0) != 0) {
+    } else if (colAnyHitTrisFront(arg0) != 0) {
         return 1;
     }
     return 0;
@@ -1423,18 +1423,18 @@ typedef struct {
     u8 pad6[2];
     s16 min[3];
     s16 max[3];
-} func_8010B238_Node;
+} colAnyHitTreeBoth_Node;
 
 typedef struct {
-    func_8010B238_Node *node;
+    colAnyHitTreeBoth_Node *node;
     f32 a[3];
     f32 b[3];
-} func_8010B238_Arg;
+} colAnyHitTreeBoth_Arg;
 
-extern s32 func_8010CC68();
+extern s32 colAnyHitTrisBoth();
 
-s32 func_8010B238(func_8010B238_Arg *arg0) {
-    func_8010B238_Node *base;
+s32 colAnyHitTreeBoth(colAnyHitTreeBoth_Arg *arg0) {
+    colAnyHitTreeBoth_Node *base;
     s32 i;
     s32 stride;
     s16 x0, y0, z0, x1, y1, z1;
@@ -1472,12 +1472,12 @@ s32 func_8010B238(func_8010B238_Arg *arg0) {
                 arg0->node = &base[i];
                 stride = base[i].next;
                 arg0->node = &base[stride];
-                if (func_8010CC68(arg0) != 0) {
+                if (colAnyHitTrisBoth(arg0) != 0) {
                     return 1;
                 }
             }
         }
-    } else if (func_8010CC68(arg0) != 0) {
+    } else if (colAnyHitTrisBoth(arg0) != 0) {
         return 1;
     }
     return 0;
@@ -1489,11 +1489,11 @@ typedef struct {
     f32 f4, f8, fC, f10, f14, f18;
     u8 pad1c[8];
     f32 f24, f28, f2C, f30;
-} func_8010B4D8_Struct;
+} colHitPointBackoff_Struct;
 
 extern f32 func_8002FC20(f32);
 
-void func_8010B4D8(func_8010B4D8_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void colHitPointBackoff(colHitPointBackoff_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     f32 dx, dy, dz, len, t, den, pa, pb, k;
 
     dx = arg0->f10 - arg0->f4;
@@ -1508,7 +1508,7 @@ void func_8010B4D8(func_8010B4D8_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3) 
     *arg3 = (arg0->fC + dz * t) - dz / k;
 }
 
-#define func_8002FC20 func_8002FC20__func_8010B634
+#define func_8002FC20 func_8002FC20__colPushOutOfPlane
 
 
 typedef struct {
@@ -1516,10 +1516,10 @@ typedef struct {
     f32 x10, x14, x18;
     u8 pad1c[8];
     f32 x24, x28, x2C, x30;
-} func_8010B634_Struct;
+} colPushOutOfPlane_Struct;
 extern f32 func_8002FC20(f32, f32);
 
-void func_8010B634(func_8010B634_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
+void colPushOutOfPlane(colPushOutOfPlane_Struct *arg0, f32 *arg1, f32 *arg2, f32 *arg3) {
     f32 sq;
     f32 t;
     f32 d;
@@ -1754,7 +1754,7 @@ s32 colRayCast(colRayCast_StructArg *arg0) {
             }
             if (!(maxx < (f32)lo0) && !((f32)hi0 < minx) && !(maxy < (f32)lo1) && !((f32)hi1 < miny) &&
                 !(maxz < (f32)lo2) && !((f32)hi2 < minz) &&
-                ((s32 (*)(u8, s16 *))D_801BBAD4)(arg0->node[offset].type, p) != 0) {
+                ((s32 (*)(u8, s16 *))gColSurfaceFilter)(arg0->node[offset].type, p) != 0) {
                 nx = e1y * e2z - e2y * e1z;
                 ny = e2x * e1z - e1x * e2z;
                 nz = e1x * e2y - e2x * e1y;
@@ -1914,16 +1914,16 @@ typedef struct {
     u8 type;
     u8 pad1;
     s16 v[9];
-} func_8010C21C_Node;
+} colAnyHitTrisFront_Node;
 
 
 typedef struct {
-    func_8010C21C_Node *node;
+    colAnyHitTrisFront_Node *node;
     Vec3f a;
     Vec3f b;
-} func_8010C21C_Arg;
+} colAnyHitTrisFront_Arg;
 
-s32 func_8010C21C(func_8010C21C_Arg *arg0) {
+s32 colAnyHitTrisFront(colAnyHitTrisFront_Arg *arg0) {
     s32 off;
     f32 nx;
     f32 ny;
@@ -2059,7 +2059,7 @@ s32 func_8010C21C(func_8010C21C_Arg *arg0) {
         }
         if (!(maxx < (f32)lo0) && !((f32)hi0 < minx) && !(maxy < (f32)lo1) && !((f32)hi1 < miny) &&
             !(maxz < (f32)lo2) && !((f32)hi2 < minz) &&
-            ((s32 (*)(u8, s16 *))D_801BBAD4)(arg0->node[off].type, p) != 0) {
+            ((s32 (*)(u8, s16 *))gColSurfaceFilter)(arg0->node[off].type, p) != 0) {
         nx = e1y * e2z - e2y * e1z;
         ny = e2x * e1z - e1x * e2z;
         nz = e1x * e2y - e2x * e1y;
@@ -2179,16 +2179,16 @@ typedef struct {
     u8 type;
     u8 pad1;
     s16 v[9];
-} func_8010CC68_Node;
+} colAnyHitTrisBoth_Node;
 
 
 typedef struct {
-    func_8010CC68_Node *node;
+    colAnyHitTrisBoth_Node *node;
     Vec3f a;
     Vec3f b;
-} func_8010CC68_Arg;
+} colAnyHitTrisBoth_Arg;
 
-s32 func_8010CC68(func_8010CC68_Arg *arg0) {
+s32 colAnyHitTrisBoth(colAnyHitTrisBoth_Arg *arg0) {
     s32 off;
     f32 nx;
     f32 ny;
@@ -2321,7 +2321,7 @@ s32 func_8010CC68(func_8010CC68_Arg *arg0) {
         }
         if (!(maxx < (f32)lo0) && !((f32)hi0 < minx) && !(maxy < (f32)lo1) && !((f32)hi1 < miny) &&
             !(maxz < (f32)lo2) && !((f32)hi2 < minz) &&
-            ((s32 (*)(u8, s16 *))D_801BBAD4)(arg0->node[off].type, p) != 0) {
+            ((s32 (*)(u8, s16 *))gColSurfaceFilter)(arg0->node[off].type, p) != 0) {
         nx = e1y * e2z - e2y * e1z;
         ny = e2x * e1z - e1x * e2z;
         nz = e1x * e2y - e2x * e1y;
@@ -2457,4 +2457,4 @@ s32 func_8010CC68(func_8010CC68_Arg *arg0) {
 #undef e2z
 
 
-#undef func_80108868
+#undef colLineNearestHit

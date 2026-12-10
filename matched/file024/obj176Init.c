@@ -26,14 +26,14 @@ struct obj176Init_StructArg0 {
     s32 unkAC;
 };
 
-extern s32 func_80116E80(u16);
-extern s32 func_80126930(s32);
-extern u8 func_80146208(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 func_80006214(void *);
+extern s32 camera_create(u16);
+extern s32 battleSetActive(s32);
+extern u8 dobjCreateSprite(s32, void *, s32, s16, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 gobjCollectDobjs(void *);
 extern u8 D_80044434[];
 extern void obj176Main();
-extern void func_800058DC(void *, void *);
-extern void *func_80005670(void *, s32 *);
+extern void gobjSetMidProc(void *, void *);
+extern void *gobjCreateChild(void *, s32 *);
 
 void obj176Init(void *arg0, struct obj176Init_Struct **arg1) {
     u8 sp5F;
@@ -41,17 +41,17 @@ void obj176Init(void *arg0, struct obj176Init_Struct **arg1) {
     struct obj176Init_Struct30 *q;
     u8 c;
 
-    func_80126930(0);
-    func_80005670(arg0, D_80044434);
-    func_80116E80(0x80);
-    func_80116E80(0x100);
+    battleSetActive(0);
+    gobjCreateChild(arg0, D_80044434);
+    camera_create(0x80);
+    camera_create(0x100);
     ((struct obj176Init_StructArg0 *) arg0)->unk90 = 0;
     ((struct obj176Init_StructArg0 *) arg0)->unkAC = 0;
     for (i = 0; i < 8; i++) {
-        func_80146208(arg0, &sp5F, 0x66, (s16) ((i << 5) + 0x18), 0x56, 0x20, 0x40, 0, 0, 0, 0x228, i);
+        dobjCreateSprite(arg0, &sp5F, 0x66, (s16) ((i << 5) + 0x18), 0x56, 0x20, 0x40, 0, 0, 0, 0x228, i);
     }
-    func_80146208(arg0, &sp5F, 0x66, (s16) ((i << 5) + 0x18), 0x56, 0x10, 0x40, 0, 0, 0, 0x228, i);
-    func_80006214(arg0);
+    dobjCreateSprite(arg0, &sp5F, 0x66, (s16) ((i << 5) + 0x18), 0x56, 0x10, 0x40, 0, 0, 0, 0x228, i);
+    gobjCollectDobjs(arg0);
     for (i = 0; i < 9; i++) {
         arg1[i]->unk28 = 0x100;
         arg1[i]->unk30->unkD = 0;
@@ -67,5 +67,5 @@ void obj176Init(void *arg0, struct obj176Init_Struct **arg1) {
         q = arg1[i]->unk30;
         q->unkB = q->unkF;
     }
-    func_800058DC(arg0, &obj176Main);
+    gobjSetMidProc(arg0, &obj176Main);
 }

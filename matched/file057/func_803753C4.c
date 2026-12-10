@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-void func_800058DC(s32 arg0, void *arg1);            /* extern */
+void gobjSetMidProc(s32 arg0, void *arg1);            /* extern */
 s32 func_80374994(s32 arg0);
 extern void func_80374BAC();
 void func_80374CE4(s32 arg0, s32 arg1);
@@ -57,10 +57,10 @@ void func_803753C4(s32 arg0, s32 arg1) {
         if (t1->unk8 == NULL) {
             ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk5E = 0;
             if (t2[1] & 4) {
-                func_800058DC(arg0, func_80374CE4);
+                gobjSetMidProc(arg0, func_80374CE4);
                 return;
             }
-            func_800058DC(arg0, func_80374BAC);
+            gobjSetMidProc(arg0, func_80374BAC);
             return;
         }
         a2 = ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk4C;
@@ -70,13 +70,13 @@ void func_803753C4(s32 arg0, s32 arg1) {
         if (func_80374E88(a1, t1->unk8, a2) == 0) {
             ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk5E = 0;
             if (t2[1] & 4) {
-                func_800058DC(arg0, func_80374CE4);
+                gobjSetMidProc(arg0, func_80374CE4);
                 return;
             }
-            func_800058DC(arg0, func_80374BAC);
+            gobjSetMidProc(arg0, func_80374BAC);
             return;
         }
         ((struct func_803753C4_StructG *)D_801BBBF0)->unk1118->unk58 = t1->unk8;
-        func_800058DC(arg0, func_8037532C);
+        gobjSetMidProc(arg0, func_8037532C);
     }
 }

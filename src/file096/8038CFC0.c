@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuJerryMoveInit();
 extern void cpuJerryAttackThinkInit();
-u32 D_8038DBC0[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuJerryMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuJerryAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038DBC0[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuJerryMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuJerryAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuJerryMove();
 
 void cpuJerryMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &cpuJerryMove);
+    gobjSetMidProc(arg0, &cpuJerryMove);
 }
 
 #define D_8001EAD0 D_8001EAD0__cpuJerryMove
@@ -29,7 +29,7 @@ void cpuJerryMoveInit(s32 arg0, s32 arg1) {
 #define func_8001EAD0 func_8001EAD0__cpuJerryMove
 #define func_8001EB64 func_8001EB64__cpuJerryMove
 #define func_8022559C func_8022559C__cpuJerryMove
-#define func_80228C20 func_80228C20__cpuJerryMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuJerryMove
 #define func_80228D90 func_80228D90__cpuJerryMove
 #define func_802290C8 func_802290C8__cpuJerryMove
 #define func_80229260 func_80229260__cpuJerryMove
@@ -116,7 +116,7 @@ extern f32 func_8001EB64(s16);
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
 extern s32 func_8022559C();
-extern s16 func_80228C20();
+extern s16 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_802290C8(void *, void *, u8, f32);
 extern s32 func_80229260();
@@ -168,7 +168,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
     if ((a1->f30_9 != 0) && (a1->f30_3 != 1)) {
         if ((GG.unk1031 >= 7) && (GG.unk1031 != 0xF)) {
             arg0->unk98 = 0;
-            arg0->unk92 = arg0->unk95 = *((u8 *)arg0 + 0x99);
+            arg0->unk92 = arg0->unk95 = arg0->unk98;
         }
         if (!(H30(a1) & 7) && (GG.unk1031 == 5) && (func_80229260(arg0, a1, sp38, 10) == 0)) {
             if (((fv = GG.unkB90) < 15.0) || (arg0->unk95 == 1)) {
@@ -255,7 +255,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
                     arg0->unk91 = 0;
                     return;
                 }
-                sp20 = func_80228C20(arg0);
+                sp20 = battleAngleToOpponent(arg0);
                 ang = (arg0->unk9C & 0xFF) << 6;
                 a1s = (s16)(D_8001EAD0(ang) * 1024.0f + sp20 + sp3C) & 0x1FFF;
                 if (GG.unkB90 > 60.0f) {
@@ -292,7 +292,7 @@ void cpuJerryMove(cpuJerryMove_StructP *arg0, s32 arg1) {
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8022559C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_802290C8
 #undef func_80229260
@@ -328,8 +328,8 @@ typedef struct cpuJerryChooseAttack_StructC {
 } cpuJerryChooseAttack_StructC;
 
 extern void func_802294BC(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 s32 cpuJerryChooseAttack(cpuJerryChooseAttack_StructA *x0, cpuJerryChooseAttack_StructB *x1, cpuJerryChooseAttack_StructC *arg2) {
     cpuJerryChooseAttack_StructA *arg0 = x0;
@@ -350,21 +350,21 @@ s32 cpuJerryChooseAttack(cpuJerryChooseAttack_StructA *x0, cpuJerryChooseAttack_
     } else if ((arg1->unk38 >> 0x1F) != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = arg0->unk9A | 2;
-        func_80229CE0(arg0, arg1, 0);
+        battleCpuPickTechnique(arg0, arg1, 0);
     } else if (20.0f < *(f32 *)((u8 *)&D_801BC3D8 + 0x3A8)) {
         arg1->unk2D8 = 0xC;
-        if (func_8022B640(5) != 0) {
+        if (battleRand(5) != 0) {
             arg1->unk2D9 = 0x1A;
         } else {
             arg1->unk2D9 = 0x1B;
         }
-    } else if (func_8022B640(2) == 0) {
+    } else if (battleRand(2) == 0) {
         arg1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
         arg0->unk93 = arg0->unk92 = 0;
     } else {
         arg1->unk2D8 = 1;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
         arg0->unk93 = arg0->unk92 = 1;
     }
     arg0->unkA1 = arg1->unk2D8;
@@ -400,11 +400,11 @@ void cpuJerryAttackThinkInit(cpuJerryAttackThinkInit_Struct *arg0, void *arg1) {
     func_80229500(arg0, var_a1, var_a2);
     arg0->unkA0 = 5;
     cpuJerryChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuJerryAttackThink);
+    gobjSetMidProc(arg0, cpuJerryAttackThink);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuJerryAttackThink
-#define func_800058DC func_800058DC__cpuJerryAttackThink
+#define gobjSetMidProc gobjSetMidProc__cpuJerryAttackThink
 #define func_8022AB58 func_8022AB58__cpuJerryAttackThink
 #define func_8022B3E0 func_8022B3E0__cpuJerryAttackThink
 #define cpuJerryChooseAttack cpuJerryChooseAttack__cpuJerryAttackThink
@@ -499,7 +499,7 @@ extern u8 func_8022B3E0[];
 extern s32 func_8022AB58();
 
 extern s32 cpuJerryChooseAttack();
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
 {
   cpuJerryAttackThink_A *a1;
@@ -537,7 +537,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
   if (D_801BBBF0[0x1031] == 7)
   {
     arg0->unkB0 = (s32) cpuJerryAttackThink;
-    func_800058DC((s32) arg0, func_8022B3E0);
+    gobjSetMidProc((s32) arg0, func_8022B3E0);
     return;
   }
   if (((a1->unk2 < (a1->unk0 / 5)) && (arg0->unkA0 != 0)) && (!(arg0->unk9A & 0x20)))
@@ -609,7 +609,7 @@ void cpuJerryAttackThink(cpuJerryAttackThink_Struct *arg0, s32 arg1)
 #define func_8022AB58 func_8022AB58__cpuJerryAttackThink
 #define func_8022B3E0 func_8022B3E0__cpuJerryAttackThink
 #undef D_801BBBF0
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef func_8022AB58
 #undef func_8022B3E0
 #undef cpuJerryChooseAttack

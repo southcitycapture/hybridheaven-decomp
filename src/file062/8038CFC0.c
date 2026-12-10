@@ -2,16 +2,16 @@
 
 extern f64 D_8038DB80;
 extern s32 D_801BBCCC;
-extern s32 func_8022B640();
+extern s32 battleRand();
 extern s32 cpuFile062ChooseAttack();
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 #define cpuFile062AttackThink cpuFile062AttackThink__decl
 extern u8 cpuFile062AttackThink[];
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_80229404(void *);
 extern void func_80229500();
-extern void func_80229CE0(void *, void *, s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
 extern void func_8022A834();
 extern void cpuFile062Move();
 
@@ -32,7 +32,7 @@ void cpuFile062MoveInit(s32 arg0, s32 arg1)
     func_80229500();
     ((struct cpuFile062MoveInit_Struct *) arg0)->unk98 = 3;
   }
-  func_800058DC(new_var, &cpuFile062Move);
+  gobjSetMidProc(new_var, &cpuFile062Move);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuFile062Move
@@ -41,7 +41,7 @@ void cpuFile062MoveInit(s32 arg0, s32 arg1)
 #define D_8038DB78 D_8038DB78__cpuFile062Move
 #define func_8001EAD0 func_8001EAD0__cpuFile062Move
 #define func_8001EB64 func_8001EB64__cpuFile062Move
-#define func_80228C20 func_80228C20__cpuFile062Move
+#define battleAngleToOpponent battleAngleToOpponent__cpuFile062Move
 #define func_80228D90 func_80228D90__cpuFile062Move
 #define func_80228FD0 func_80228FD0__cpuFile062Move
 #define func_80229260 func_80229260__cpuFile062Move
@@ -124,7 +124,7 @@ extern f64 D_8038DB78;
 #undef G
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -134,7 +134,7 @@ extern f64 D_8038DB78;
 #define D_801BBCAC D_801BBCAC__cpuFile062Move_f2ce9e79
 #define func_8001EAD0 func_8001EAD0__cpuFile062Move_f2ce9e79
 #define func_8001EB64 func_8001EB64__cpuFile062Move_f2ce9e79
-#define func_80228C20 func_80228C20__cpuFile062Move_f2ce9e79
+#define battleAngleToOpponent battleAngleToOpponent__cpuFile062Move_f2ce9e79
 #define func_80228D90 func_80228D90__cpuFile062Move_f2ce9e79
 #define func_80228FD0 func_80228FD0__cpuFile062Move_f2ce9e79
 #define func_80229260 func_80229260__cpuFile062Move_f2ce9e79
@@ -220,7 +220,7 @@ extern u8 D_801BBCAC[];
 #undef G
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -235,7 +235,7 @@ extern u8 D_801BBCAC[];
 #define D_801BBCAC D_801BBCAC__cpuFile062Move_148a2cb1
 #define func_8001EAD0 func_8001EAD0__cpuFile062Move_148a2cb1
 #define func_8001EB64 func_8001EB64__cpuFile062Move_148a2cb1
-#define func_80228C20 func_80228C20__cpuFile062Move_148a2cb1
+#define battleAngleToOpponent battleAngleToOpponent__cpuFile062Move_148a2cb1
 #define func_80228D90 func_80228D90__cpuFile062Move_148a2cb1
 #define func_80228FD0 func_80228FD0__cpuFile062Move_148a2cb1
 #define func_80229260 func_80229260__cpuFile062Move_148a2cb1
@@ -309,7 +309,7 @@ typedef struct {
 #define G ((cpuFile062Move_StructG *)D_801BBBF0)
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s16 func_80228C20(void *, void *);
+extern s16 battleAngleToOpponent(void *, void *);
 extern s32 func_80228D90();
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
@@ -429,7 +429,7 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
             arg0->unk98--;
         }
         if ((arg0->unk9C & 0x1F) < 10) {
-            ang = func_80228C20(arg0, a1) + sp32;
+            ang = battleAngleToOpponent(arg0, a1) + sp32;
             sp2C->unk6 = -func_8001EB64(ang) * 80.0f;
             sp2C->unk8 = func_8001EAD0(ang) * 80.0f;
         }
@@ -441,7 +441,7 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
 #undef D_801BBCAC
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -457,7 +457,7 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
 #define G ((cpuFile062Move_StructG *)D_801BBBF0)
 #define func_8001EAD0 func_8001EAD0__cpuFile062Move_f2ce9e79
 #define func_8001EB64 func_8001EB64__cpuFile062Move_f2ce9e79
-#define func_80228C20 func_80228C20__cpuFile062Move_f2ce9e79
+#define battleAngleToOpponent battleAngleToOpponent__cpuFile062Move_f2ce9e79
 #define func_80228D90 func_80228D90__cpuFile062Move_f2ce9e79
 #define func_80228FD0 func_80228FD0__cpuFile062Move_f2ce9e79
 #define func_80229260 func_80229260__cpuFile062Move_f2ce9e79
@@ -473,7 +473,7 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
 #undef D_801BBCAC
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -489,7 +489,7 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
 #define G ((cpuFile062Move_StructG *)D_801BBBF0)
 #define func_8001EAD0 func_8001EAD0__cpuFile062Move
 #define func_8001EB64 func_8001EB64__cpuFile062Move
-#define func_80228C20 func_80228C20__cpuFile062Move
+#define battleAngleToOpponent battleAngleToOpponent__cpuFile062Move
 #define func_80228D90 func_80228D90__cpuFile062Move
 #define func_80228FD0 func_80228FD0__cpuFile062Move
 #define func_80229260 func_80229260__cpuFile062Move
@@ -501,7 +501,7 @@ void cpuFile062Move(cpuFile062Move_StructA *arg0, s32 arg1) {
 #undef D_8038DB78
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228D90
 #undef func_80228FD0
 #undef func_80229260
@@ -517,13 +517,13 @@ s32 cpuFile062ChooseAttack(u8 *arg0, u8 *arg1, u8 *arg2) {
     } else if ((*(u32 *)(arg1 + 0x38) >> 31) != 0) {
         arg1[0x2D8] = 2;
         *(s16 *)(arg0 + 0x9A) |= 2;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else if ((*(f32 *)(D_801BC3D8 + 0x3A8) > 25.0f) && (((f64)*(s16 *)arg2 * (0.8)) < (f64)*(s16 *)(arg2 + 2))) {
         arg1[0x2D8] = 0x13;
         arg1[0x2D9] = 2;
     } else {
         arg1[0x2D8] = 1;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     }
     arg0[0xA1] = arg1[0x2D8];
     arg0[0xA2] = arg1[0x2D9];
@@ -552,7 +552,7 @@ void cpuFile062AttackThinkInit(struct cpuFile062AttackThinkInit_Struct *arg0, vo
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuFile062ChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuFile062AttackThink);
+    gobjSetMidProc(arg0, cpuFile062AttackThink);
 }
 
 #undef cpuFile062AttackThink
@@ -670,7 +670,7 @@ void cpuFile062AttackThink(struct cpuFile062AttackThink_StructA *arg0, s32 arg1)
     if (D_801BBBF0[0x1031] == 7) {
         arg0->unkAC = D_8038D784;
         arg0->unkB0 = D_8038D784;
-        func_800058DC(arg0, func_8022B3E0);
+        gobjSetMidProc(arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, var_a3, var_a2)) {

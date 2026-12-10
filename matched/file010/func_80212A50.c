@@ -23,10 +23,10 @@ void func_80212A50(F_A0 *arg0, F_Out **arg1)
   s32 v;
   sp30 = D_80164F40;
   sp30.unk4 = 0x80000900;
-  func_80005E44(arg0, &sp30);
+  dobjCreate(arg0, &sp30);
   sp30.unk4 = 0x80000600;
-  func_80005E44(arg0, &sp30);
-  func_80006214(arg0);
+  dobjCreate(arg0, &sp30);
+  gobjCollectDobjs(arg0);
   func_8012C89C(arg0, 0, 0xD9, 0);
   arg1[0]->unk30->unk24 = 0x13;
   arg1[0]->unk30->unk30 = ((s32) D_8017AF90) | 0x40000000;

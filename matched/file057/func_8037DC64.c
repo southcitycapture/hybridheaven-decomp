@@ -31,6 +31,6 @@ void func_8037DC64(struct func_8037DC64_Struct *arg0, s32 arg1) {
         } else {
             arg0->unkB0 = arg0->unkA4 = 0x10;
         }
-        func_800058DC(arg0, func_8037E1C4);
+        gobjSetMidProc(arg0, func_8037E1C4);
     }
 }

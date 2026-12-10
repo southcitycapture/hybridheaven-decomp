@@ -16,7 +16,7 @@ typedef struct func_80256590_StructA {
 } func_80256590_StructA;
 
 s32 func_80133A24(s32);
-extern void func_80005700();
+extern void gobjDestroy();
 extern u8 *D_8025DE20;
 extern u8 D_801BBBF0[];
 
@@ -28,7 +28,7 @@ void func_80256590(s32 arg0, void **arg1) {
     if (func_80133A24(0x13A) != 0) {
         (*(func_80256590_StructA **)arg1)->unk30->unk4B -= 2;
         if ((*(func_80256590_StructA **)arg1)->unk30->unk4B < 2) {
-            func_80005700(arg0, arg1);
+            gobjDestroy(arg0, arg1);
         }
     }
 }

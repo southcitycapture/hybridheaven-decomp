@@ -12,7 +12,7 @@ typedef struct func_801C9328_Struct {
     f32 unk9C;
 } func_801C9328_Struct;
 
-extern f32 func_801476E0(f32 *, func_801C9234_Struct *);
+extern f32 plVecDist(f32 *, func_801C9234_Struct *);
 extern f64 D_801CF3D8;
 
 void func_801C9328(func_801C9328_Struct *arg0, s32 arg1) {
@@ -20,7 +20,7 @@ void func_801C9328(func_801C9328_Struct *arg0, s32 arg1) {
     u8 *s1;
     u8 buf[3];
     u8 i;
-extern void func_800058DC();
+extern void gobjSetMidProc();
 
     s0 = D_801CD0A0[arg0->unk90].unk0;
     s1 = D_801CD0A0[arg0->unk90].unk4;
@@ -29,7 +29,7 @@ extern void func_800058DC();
     ((s8 *)s1)[8] = -((s8 *)s0)[8];
     ((s8 *)s1)[9] = ((s8 *)s0)[9];
     ((s8 *)s1)[10] = ((s8 *)s0)[10];
-    arg0->unk9C = 140.0f / func_801476E0(D_801CD094, &D_801CFD10[arg0->unk90]);
+    arg0->unk9C = 140.0f / plVecDist(D_801CD094, &D_801CFD10[arg0->unk90]);
     buf[0] = (u32)(arg0->unk9C * arg0->unk94);
     buf[1] = (u32)(arg0->unk9C * arg0->unk96);
     buf[2] = (u32)(arg0->unk9C * arg0->unk98);
@@ -37,6 +37,6 @@ extern void func_800058DC();
         s0[i] = s1[i] = buf[i];
     }
     if (arg0->unk9C < (0.1)) {
-        func_800058DC(arg0, func_801C9678);
+        gobjSetMidProc(arg0, func_801C9678);
     }
 }

@@ -9,5 +9,5 @@ typedef struct func_801FF748_Struct {
 
 void func_801FF748(func_801FF748_Struct *arg0, s32 arg1) {
     arg0->unkA2 = 0;
-    func_800058DC(arg0, func_801FF774);
+    gobjSetMidProc(arg0, func_801FF774);
 }

@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void func_801C28E4();
 
 
@@ -30,7 +30,7 @@ void func_801C27DC(s32 arg0, func_801C27DC_StructOuter **arg1) {
         value -= (s32)step;
     } else {
         value = 0x14;
-        func_800058DC(arg0, func_801C28E4);
+        gobjSetMidProc(arg0, func_801C28E4);
     }
     counters.n = 0;
     for (counters.i = 0; counters.i < 3; counters.i++) {

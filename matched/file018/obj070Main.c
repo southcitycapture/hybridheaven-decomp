@@ -22,7 +22,7 @@ extern obj070Main_Struct2 D_8024F768;
 extern s32 D_801BCCF0;
 extern void func_8012E5B0(void *, s32);
 extern void func_8012E6BC(void *, s32);
-extern void func_80241EB0();
+extern void obj070StartScript();
 extern s32 func_8012C4D0(s32, obj070Main_Struct2, s32);
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 
@@ -35,6 +35,6 @@ void obj070Main(s32 arg0, s32 arg1) {
         D_801BCCF0 = func_8012C4D0(arg0, D_8024F768, 5);
         self->unk18 = (void *)func_8012E5B0;
         self->unk20 = (void *)func_8012E6BC;
-        func_8013B570(arg0, self->unk38->unk2, 2, 4, (void *)func_80241EB0);
+        func_8013B570(arg0, self->unk38->unk2, 2, 4, (void *)obj070StartScript);
     }
 }

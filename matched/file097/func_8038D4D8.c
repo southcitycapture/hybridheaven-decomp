@@ -18,7 +18,7 @@ struct func_8038D4D8_Global {
 extern struct func_8038D4D8_Global D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void cpuMiGoaAttackThink();
 struct func_8038D420_StructObj {
     u8 pad0[0xC];
@@ -54,9 +54,9 @@ void func_8038D4D8(struct func_8038D4D8_Obj *arg0, s32 arg1) {
         if (var_v0 != D_801BBBF0.unk1030) {
             target->unk2D8 = arg0->unkA1;
             target->unk2D9 = arg0->unkA2;
-            func_800058DC((s32) arg0, (void *) func_8038D420);
+            gobjSetMidProc((s32) arg0, (void *) func_8038D420);
         } else {
-            func_800058DC((s32) arg0, (void *) cpuMiGoaAttackThink);
+            gobjSetMidProc((s32) arg0, (void *) cpuMiGoaAttackThink);
         }
     }
 }

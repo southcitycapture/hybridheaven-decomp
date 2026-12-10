@@ -11,8 +11,8 @@ struct func_801FA570_Struct {
 
 s32 func_801FA570(struct func_801FA570_Struct *arg0) {
     if (arg0 != NULL) {
-        func_800058DC(arg0->unkAC, (void *) func_801FABC8);
-        func_800058DC(arg0->unkB0, (void *) func_801FAE34);
+        gobjSetMidProc(arg0->unkAC, (void *) func_801FABC8);
+        gobjSetMidProc(arg0->unkB0, (void *) func_801FAE34);
         return 1;
     }
     return 0;

@@ -290,7 +290,7 @@ s32 func_80375A04(void *arg0) {
 #define func_8002FC20 func_8002FC20__func_80375B6C
 #define func_8010843C func_8010843C__func_80375B6C
 #define func_8011AAF4 func_8011AAF4__func_80375B6C
-#define func_8012C6B4 func_8012C6B4__func_80375B6C
+#define randInt randInt__func_80375B6C
 extern u8 D_801BBBF0[];
 
 
@@ -322,7 +322,7 @@ extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern u8 D_80388F60[];
 extern u8 D_80388FA0[];
 
@@ -334,7 +334,7 @@ extern u8 D_80388FA0[];
 #undef func_8002FC20
 #undef func_8010843C
 #undef func_8011AAF4
-#undef func_8012C6B4
+#undef randInt
 #define D_801BBBF0 D_801BBBF0__func_80375B6C_d7dbaf1b
 #define D_80388F60 D_80388F60__func_80375B6C_d7dbaf1b
 #define D_80388FA0 D_80388FA0__func_80375B6C_d7dbaf1b
@@ -343,7 +343,7 @@ extern u8 D_80388FA0[];
 #define func_8002FC20 func_8002FC20__func_80375B6C_d7dbaf1b
 #define func_8010843C func_8010843C__func_80375B6C_d7dbaf1b
 #define func_8011AAF4 func_8011AAF4__func_80375B6C_d7dbaf1b
-#define func_8012C6B4 func_8012C6B4__func_80375B6C_d7dbaf1b
+#define randInt randInt__func_80375B6C_d7dbaf1b
 #define func_80375B6C_StructArg func_80375B6C_StructArg__func_80375B6C_d7dbaf1b
 #define func_80375B6C_StructGlobal func_80375B6C_StructGlobal__func_80375B6C_d7dbaf1b
 #define func_80375B6C_StructMid func_80375B6C_StructMid__func_80375B6C_d7dbaf1b
@@ -390,7 +390,7 @@ extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_8011AAF4(u8 *, s32, s32, u8, u8, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 extern u8 D_80388F60[];
 extern u8 D_80388FA0[];
 
@@ -416,7 +416,7 @@ s32 func_80375B6C(func_80375B6C_StructArg *arg0, u8 arg1) {
     func_80375B6C_StructArg *actor = arg0;
 
     count = 0;
-    angle = func_8012C6B4(0x20) << 8;
+    angle = randInt(0x20) << 8;
     dx = (player = actor->mid->pos,
           other = ((func_80375B6C_StructGlobal *)&D_801BBBF0)->mid->pos,
           player->x - other->x);
@@ -429,7 +429,7 @@ s32 func_80375B6C(func_80375B6C_StructArg *arg0, u8 arg1) {
         var_fv1 = 20.0f;
     }
     *distancePtr = var_fv1;
-    *distancePtr += (f32)func_8012C6B4(0xA);
+    *distancePtr += (f32)randInt(0xA);
     destZ = &v[4];
 loop_3:
     switch (mode) {
@@ -454,7 +454,7 @@ generic:
         var_fs1 = (f32)(((f64)(other->y + player->y) * 0.5) + 15.0);
         var_fs2 = (f32)((f64)(other->z + player->z) * 0.5);
         var_fs4 = (*distancePtr * func_8001EAD0(angle)) + var_fs0;
-        v[5] = (f32)((f64)((f32)func_8012C6B4(0xA) + var_fs1) - 5.0);
+        v[5] = (f32)((f64)((f32)randInt(0xA) + var_fs1) - 5.0);
         *destZ = (*distancePtr * func_8001EB64(angle)) + var_fs2;
         break;
     }
@@ -480,7 +480,7 @@ generic:
 #undef func_8002FC20
 #undef func_8010843C
 #undef func_8011AAF4
-#undef func_8012C6B4
+#undef randInt
 #undef func_80375B6C_StructArg
 #undef func_80375B6C_StructGlobal
 #undef func_80375B6C_StructMid
@@ -493,7 +493,7 @@ generic:
 #define func_8002FC20 func_8002FC20__func_80375B6C
 #define func_8010843C func_8010843C__func_80375B6C
 #define func_8011AAF4 func_8011AAF4__func_80375B6C
-#define func_8012C6B4 func_8012C6B4__func_80375B6C
+#define randInt randInt__func_80375B6C
 #undef D_801BBBF0
 #undef D_80388F60
 #undef D_80388FA0
@@ -502,7 +502,7 @@ generic:
 #undef func_8002FC20
 #undef func_8010843C
 #undef func_8011AAF4
-#undef func_8012C6B4
+#undef randInt
 
 #define D_801BBBF0 D_801BBBF0__func_80375F98
 #define D_801BBCD0 D_801BBCD0__func_80375F98
@@ -596,8 +596,8 @@ struct obj055Init_Struct {
     struct obj055Init_Sub *unk38;
 };
 
-extern void func_80005700(void *);
-extern void func_800058DC(void *, void *);
+extern void gobjDestroy(void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_8001F74C(void *);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_80133A24(s32);
@@ -622,12 +622,12 @@ void obj055Init(struct obj055Init_Struct *arg0, s32 arg1)
     u16 id = arg0->unk38->unk18 & 0xFFFF;
 
     if (id != 0 && func_80133A24(id) != 0) {
-        func_80005700((s32)arg0);
+        gobjDestroy((s32)arg0);
         return;
     }
     func_8001F74C(arg0);
     if (func_80126CC0(arg0, func_80127014) != 0) {
-        func_800058DC(arg0, obj055Main);
+        gobjSetMidProc(arg0, obj055Main);
     }
 }
 #undef obj055Init_Struct

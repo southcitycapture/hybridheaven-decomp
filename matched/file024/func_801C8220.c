@@ -11,9 +11,9 @@ typedef struct func_801C8220_StructCopy {
     u16 data[57];
 } func_801C8220_StructCopy;
 extern s32 func_80126A0C(void *, u16, s32);
-extern void *func_8013B268(void *, u16, u8, u8, void *, u16);
-extern u16 func_80152980(u8, u8);
-extern u16 **D_80171CEC[];
+extern void *modelCreateEx(void *, u16, u8, u8, void *, u16);
+extern u16 battleModeGetCreature(u8, u8);
+extern u16 **gKindTable[];
 extern u16 D_801CD0C0[];
 extern u8 D_801CD0C4[];
 extern func_801C8220_StructCopy D_801CD1A0;
@@ -26,9 +26,9 @@ void func_801C8220(func_801C8220_Struct *arg0, s32 arg1)
     s32 ok;
     u16 saved;
 
-    saved = D_801CFDAC[arg0->unk90] = func_80152980(arg0->unk90, D_801CFDA8[arg0->unk90]);
-    ok = func_80126A0C(arg0, **D_80171CEC[saved], 0);
+    saved = D_801CFDAC[arg0->unk90] = battleModeGetCreature(arg0->unk90, D_801CFDA8[arg0->unk90]);
+    ok = func_80126A0C(arg0, **gKindTable[saved], 0);
     if (ok) {
-        func_8013B268(arg0, saved, 0, D_801CD0C4[arg0->unk90], func_801C8328, D_801CD0C0[arg0->unk90]);
+        modelCreateEx(arg0, saved, 0, D_801CD0C4[arg0->unk90], func_801C8328, D_801CD0C0[arg0->unk90]);
     }
 }

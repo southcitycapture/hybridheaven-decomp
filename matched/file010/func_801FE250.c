@@ -8,7 +8,7 @@ struct func_801FE5F0_Struct {
 void func_801FE5F0(struct func_801FE5F0_Struct *arg0, s32 arg1);
 
 extern void func_801FDCD0(void *, s32, s32, s32, s32, s32, s32, s8 *);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 
 void func_801FE250(struct func_801FE250_Struct *arg0, struct func_801FE250_Obj **arg1) {
     s8 sp3F;
@@ -31,10 +31,10 @@ void func_801FE250(struct func_801FE250_Struct *arg0, struct func_801FE250_Obj *
         func_801FDCD0(arg0, 0xC0, 0x5A, 0xFF, 0xFF, 0xFF, 5, &sp3F);
         func_801FDCD0(arg0, 0xE0, 0x5A, 0xFF, 0xFF, 0xFF, 6, &sp3F);
         func_801FDCD0(arg0, 0x100, 0x5A, 0xFF, 0xFF, 0xFF, 7, &sp3F);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         arg1[arg0->unkAB]->unk30->unk4 = 0x140;
         arg1[arg0->unkAB]->unk30->unk6 = 0x100;
         arg0->unkB0 = 0xF0;
-        func_800058DC(arg0, func_801FE5F0);
+        gobjSetMidProc(arg0, func_801FE5F0);
     }
 }

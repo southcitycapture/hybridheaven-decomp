@@ -16,7 +16,7 @@ extern u8 D_801BC3D8[];
 extern u8 cpuFile063AttackThink[];
 
 void cpuFile063ChooseAttack();
-void func_800058DC();
+void gobjSetMidProc();
 
 void cpuFile063AttackThinkInit(struct cpuFile063AttackThinkInit_Struct *arg0, s32 arg1) {
     u8 *var_a1;
@@ -36,5 +36,5 @@ void cpuFile063AttackThinkInit(struct cpuFile063AttackThinkInit_Struct *arg0, s3
     arg0->unk93 = 0;
     arg0->unkA0 = 3;
     cpuFile063ChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuFile063AttackThink);
+    gobjSetMidProc(arg0, cpuFile063AttackThink);
 }

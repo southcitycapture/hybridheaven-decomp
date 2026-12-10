@@ -7,9 +7,9 @@ struct func_8022811C_Glob {
     u8 unkF;
 };
 extern struct func_8022811C_Glob D_801BEC68;
-extern void func_80146BE0(s16, s32);
-extern void func_80146CD4(s16, s32);
-extern s32 func_80147598();
+extern void hudGaugeSetColor(s16, s32);
+extern void hudGaugeSetDial(s16, s32);
+extern s32 gameIsBattleMode();
 u8 func_802269CC(void);
 struct func_80227484_Struct2 {
     s16 unk0;
@@ -52,8 +52,8 @@ struct func_80227A80_Inner { s16 unk0; s16 unk2; s16 unk4; };
 struct func_80227A80_Outer { u8 pad[0x30]; struct func_80227A80_Inner *unk30; };
 void func_80227A80(u8 *arg0, struct func_80227A80_Outer *arg1, struct func_80227A80_Outer *arg2, u8 arg3);
 
-extern void func_8014677C(void *, u8, u16);
-extern f32 func_80146A9C(void *, u8);
+extern void hudSetNumber(void *, u8, u16);
+extern f32 hudGaugeEase(void *, u8);
 
 struct func_80227D44_StructState {
     s16 unk0;
@@ -180,13 +180,13 @@ void func_80227D44(void *arg0, void *arg1, void *arg2) {
     }
     func_80227A80((u8 *) state, (struct func_80227A80_Outer *) sp3C, (struct func_80227A80_Outer *) sp38, (u8) sp2D);
     func_802277A0(arg0, (func_802277A0_Ent **) arg1, (func_802277A0_Struct *) state);
-    if (func_80147598() != 0) {
-        sp32 = (s16) ((func_80146A9C(state, (u8) sp2D) / (f32) state->unk0) * 8192.0f);
-        func_80146CD4(sp32, sp2D);
-        func_80146BE0(sp32, sp34);
+    if (gameIsBattleMode() != 0) {
+        sp32 = (s16) ((hudGaugeEase(state, (u8) sp2D) / (f32) state->unk0) * 8192.0f);
+        hudGaugeSetDial(sp32, sp2D);
+        hudGaugeSetColor(sp32, sp34);
     }
-    if ((sp2D == 0) && (func_80147598() == 0)) {
-        func_8014677C(arg1, ((u8 *) &D_801BEC68)[sp30], state->unk46);
-        func_8014677C(arg1, ((u8 *) &D_801BEC68)[sp2E], (u16) state->unk0);
+    if ((sp2D == 0) && (gameIsBattleMode() == 0)) {
+        hudSetNumber(arg1, ((u8 *) &D_801BEC68)[sp30], state->unk46);
+        hudSetNumber(arg1, ((u8 *) &D_801BEC68)[sp2E], (u16) state->unk0);
     }
 }

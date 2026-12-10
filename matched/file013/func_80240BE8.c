@@ -12,6 +12,6 @@ void func_80240BE8(s32 arg0, s32 arg1) {
         *(s16 *)((u8 *)&D_801BBBF0 + 0xF0C) = 0;
         *(s16 *)((u8 *)&D_801BBBF0 + 0xF00) = 0x1000;
         *(f32 *)((u8 *)&D_801BBBF0 + 0xF08) = 6.5f;
-        func_800058DC((void *)arg0, (void *)func_80240D00);
+        gobjSetMidProc((void *)arg0, (void *)func_80240D00);
     }
 }

@@ -11,7 +11,7 @@ struct func_8024D2A4_Top {
     struct func_8024D2A4_Sub *unkDC;
 };
 extern struct func_8024D2A4_Top D_801BBBF0;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void func_8001E978(void *, s32, s32, s32, s32, s32, s32, s32);
 struct func_8024DF34_Struct {
     u8 pad[0x90];
@@ -58,6 +58,6 @@ void func_8024DDA0(func_8024DDA0_Struct *arg0, s32 arg1) {
         D_80089354 = 0;
         func_8001E978(arg0, 0xFF, 0xFF, 0xFF, 8, 0, 2, 0);
         arg0->unk90 = 0;
-        func_800058DC(arg0, func_8024DF34);
+        gobjSetMidProc(arg0, func_8024DF34);
     }
 }

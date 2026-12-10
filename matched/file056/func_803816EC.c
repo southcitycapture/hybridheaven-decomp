@@ -13,14 +13,14 @@ struct func_803816EC_StructArg0 {
 extern u8 D_80388E98[];
 extern f32 D_80389AEC;
 
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 void func_803816EC(struct func_803816EC_StructArg0 *arg0, struct func_803813A8_StructOut **arg1) {
     struct func_803813A8_Struct16 sp28;
 
     sp28 = D_80164F40;
     sp28.b = 0x80000600;
-    func_80005E44(arg0, &sp28);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp28);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0x4B2, 0);
     func_8012D814(arg0, 0x4B2, 1, 1.0f, 1);
     (*arg1)->unk30->unk24 = 0x60300;
@@ -39,6 +39,6 @@ void func_803816EC(struct func_803816EC_StructArg0 *arg0, struct func_803813A8_S
     (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
     arg0->unkA8 = 0;
-    arg0->unk3C = func_8012C6B4(4) + 4;
+    arg0->unk3C = randInt(4) + 4;
     arg0->unkA6 = 0;
 }

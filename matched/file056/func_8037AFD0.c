@@ -12,7 +12,7 @@ typedef struct func_8037A320_StructG {
 extern func_8037A320_StructG *D_801BBCD0;
 typedef struct func_8037AA80_Struct { s32 a; s32 b; s32 c; } func_8037AA80_Struct;
 extern func_8037AA80_Struct D_80388A5C;
-void func_800058DC(void *, void *);
+void gobjSetMidProc(void *, void *);
 extern u16 func_80010550();
 extern u16 func_80011140(s32, s32, func_8037AA80_Struct, s32);
 typedef struct func_8037A6F4_StructP {
@@ -55,6 +55,6 @@ void func_8037AFD0(func_8037A6F4_StructO *arg0, s32 arg1) {
     result = func_80010550(arg1, (s32)*pp, (s32)p);
     if (func_8037B9F0((func_8037B9F0_StructB *)arg0) == 0 && result != 0) {
         func_80011140(arg1, (s32)saved, D_80388A5C, 10);
-        func_800058DC(arg0, func_8037B08C);
+        gobjSetMidProc(arg0, func_8037B08C);
     }
 }

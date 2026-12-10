@@ -6,7 +6,7 @@ typedef struct func_8035B650_StructB {
     f32 unkC;
 } func_8035B650_StructB;
 typedef struct func_8035B650_StructA func_8035B650_StructA;
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_801CE4D4(void *arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, f32 arg17, s32 arg18);
 typedef struct func_8035B438_StructC {
     u8 pad[4];
@@ -46,6 +46,6 @@ void func_8035B438(func_8035B438_Struct *arg0, s32 arg1) {
         func_801CE4D4(arg0, 0x2D, v->unk4, v->unk8, v->unkC, 0xFF, 0xFF, 0xFF, 0x80, 0, 0x80, 0xA0, 0xC0, 0xFF, 0, 1, 0x1E, 0.00999999978f, 4);
         func_801CE4D4(arg0, 0x24, v->unk4, v->unk8, v->unkC, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0x80, 0xA0, 0xC0, 0xFF, 0, 1, 0x28, 0.00999999978f, 4);
         arg0->unk3E = 0;
-        func_800058DC(arg0, func_8035B650);
+        gobjSetMidProc(arg0, func_8035B650);
     }
 }

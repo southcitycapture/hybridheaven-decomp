@@ -34,7 +34,7 @@ extern struct func_80249A58_StructTbl D_8025C728[];
 extern u8 D_8025C7E8;
 #define LQ(p,l) p##_##l
 #define LP(p,l) LQ(p,l)
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 typedef struct func_80247C54_Struct5 {
@@ -140,6 +140,6 @@ void func_80248484(func_80248484_Struct *arg0, s32 arg1) {
     t = arg0->unk90;
     arg0->unk90 = t - 1;
     if (t == 0) {
-        func_800058DC(arg0, func_80248738);
+        gobjSetMidProc(arg0, func_80248738);
     }
 }

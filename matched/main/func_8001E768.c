@@ -6,7 +6,7 @@ struct func_8001EA48_Struct {
     u8 unk15D;
 };
 extern struct func_8001EA48_Struct D_801BBBF0;
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 struct func_8001E87C_Sub {
     u8 pad[0xB];
     s8 unkB;
@@ -23,7 +23,7 @@ struct func_8001E87C_Struct {
 extern s16 D_80089354;
 void func_8001E830(s32 arg0, s32 arg1);
 void func_8001E87C(s32 arg0, struct func_8001E87C_Struct **arg1);
-extern void func_800058DC(s32, void (*)(void));
+extern void gobjSetMidProc(s32, void (*)(void));
 
 struct func_8001E768_Struct {
     u8 pad[0x154];
@@ -37,17 +37,17 @@ struct func_8001E768_Struct {
 void func_8001E768(void *arg0, struct func_8001E87C_Struct **arg1) {
     if ((((struct func_8001E768_Struct *)&D_801BBBF0)->unk15D & 0xF) == 1) {
         D_80089354 = 2;
-        func_800058DC(arg0, func_8001E830);
+        gobjSetMidProc(arg0, func_8001E830);
         return;
     }
     if (((struct func_8001E768_Struct *)&D_801BBBF0)->unk156 != 0) {
         if (++((struct func_8001E768_Struct *)&D_801BBBF0)->unk158 >= (s32)((struct func_8001E768_Struct *)&D_801BBBF0)->unk156) {
-            func_80006214((s32)arg0);
+            gobjCollectDobjs((s32)arg0);
             (*arg1)->unk30->unk10 = 0x1002;
             ((struct func_8001E768_Struct *)&D_801BBBF0)->unk158 = ((struct func_8001E768_Struct *)&D_801BBBF0)->unk154;
             ((struct func_8001E768_Struct *)&D_801BBBF0)->unk15D &= 0xF;
             ((struct func_8001E768_Struct *)&D_801BBBF0)->unk15D |= 0xA0;
-            func_800058DC(arg0, func_8001E87C);
+            gobjSetMidProc(arg0, func_8001E87C);
         }
     }
 }

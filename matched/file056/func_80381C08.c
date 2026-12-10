@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_80164F40[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 struct func_803813A8_Struct16 { s32 a, b, c, d; };
 struct func_803813A8_StructIn {
@@ -39,8 +39,8 @@ void func_80381C08(struct func_80381C08_Struct *arg0, struct func_803813A8_Struc
     struct { struct func_803813A8_Struct16 a; } sp;
     sp.a = *(struct func_803813A8_Struct16 *)D_80164F40;
     sp.a.b =0x80000300;
-    func_80005E44(arg0, &sp.a);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp.a);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 3);
     
     (*arg1)->unk30->unk24 = 0x300;

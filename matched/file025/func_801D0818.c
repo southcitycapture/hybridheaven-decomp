@@ -16,11 +16,11 @@ void func_801D0818(struct func_801D0818_Obj *arg0, s32 arg1) {
     struct func_801D0818_Struct *s;
     struct func_801D0818_In *q;
     if (func_801CC540() != 0) {
-        func_800058DC(arg0, D_801D0818);
+        gobjSetMidProc(arg0, D_801D0818);
         return;
     }
     if (D_801DAFD8 != 0) {
-        func_80006214((s32)arg0);
+        gobjCollectDobjs((s32)arg0);
         func_8013A28C(&D_8008DA88, *(struct func_801D0818_Struct *)D_801DAFD8);
         q = arg0->p;
         q->f = 1;

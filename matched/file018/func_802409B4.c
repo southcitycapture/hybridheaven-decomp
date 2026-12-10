@@ -6,7 +6,7 @@ typedef struct obj070Main_Struct2 {
     s32 unkC;
     s32 unk10;
 } obj070Main_Struct2;
-struct func_80242178_Struct {
+struct obj072StartScript_Struct {
     u8 pad0[0x40];
     s32 unk40;
     u8 pad1[0x1088 - 0x44];
@@ -24,14 +24,14 @@ typedef struct func_802409B4_Arg {
 } func_802409B4_Arg;
 extern s32 func_8012C4D0();
 
-extern s32 func_80005670();
+extern s32 gobjCreateChild();
 extern void func_8001F74C();
 extern void func_8012E5B0(void *, s32);
 extern void func_8012E6BC(void *, s32);
 extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern s32 func_80203830(void *, s32);
-void func_80240B80(s32 arg0, s32 arg1);
-extern struct func_80242178_Struct D_801BBBF0;
+void obj071ScriptBegin(s32 arg0, s32 arg1);
+extern struct obj072StartScript_Struct D_801BBBF0;
 extern func_802409B4_Arg D_8024F740;
 extern func_802409B4_Arg D_8024F754;
 extern u8 D_8024F718[];
@@ -85,7 +85,7 @@ void func_802409B4(func_802409B4_Struct *arg0, s32 arg1) {
     func_80203830((s32)arg0, D_8024FAC4);
     arg0->unk18 = func_8012E5B0;
     arg0->unk20 = func_8012E6BC;
-    func_8013B570(arg0, arg0->unk38->unk2, 2, 3, func_80240B80);
+    func_8013B570(arg0, arg0->unk38->unk2, 2, 3, obj071ScriptBegin);
     G->unk10B8 = arg0;
     G->unk10A0 = G->unk40;
     G->unk1088 = func_8012C4D0((s32)arg0, D_8024F740, 3);
@@ -96,11 +96,11 @@ void func_802409B4(func_802409B4_Struct *arg0, s32 arg1) {
     O(G->unk10D0)->unk90 = arg0->unk72;
     O(G->unk10D0)->unk35 = G->unk104;
     G->unk104++;
-    G->unk1100 = func_80005670(G->unk44, D_8024F718);
+    G->unk1100 = gobjCreateChild(G->unk44, D_8024F718);
     O(G->unk1100)->unk90 = arg0->unk72;
     O(G->unk1100)->unk35 = G->unk104;
     G->unk104++;
-    G->unk1104 = func_80005670(arg0, D_8024F72C);
+    G->unk1104 = gobjCreateChild(arg0, D_8024F72C);
     O(G->unk1104)->unk35 = G->unk104;
     G->unk104++;
 }

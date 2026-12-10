@@ -12,7 +12,7 @@ typedef struct func_803839E8_StructA {
     func_803839E8_StructB *f2C;
 } func_803839E8_StructA;
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_8001F430(s32);
 extern void func_80020744(s32);
 extern void osViSetSpecialFeatures(s32, void *);
@@ -23,8 +23,8 @@ extern s32 D_8038DBB4;
 extern s32 D_8038DBC4;
 
 void func_803839E8(s32 arg0, func_803839E8_StructA **arg1) {
-    func_80005E44(arg0, D_80164F30);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_80164F30);
+    gobjCollectDobjs(arg0);
     D_8038DDC4 = (void *)func_8001F430(0x178);
     (*arg1)->f2C->f28 = (u32)D_8038DDC4 | 0x40000000;
     (*arg1)->f2C->f0 = 0;
@@ -40,5 +40,5 @@ void func_803839E8(s32 arg0, func_803839E8_StructA **arg1) {
     D_8038DBCC = 0;
     D_8038DBD4 = 0;
     func_80383E54(0, D_8038DDC4);
-    func_800058DC((void *)arg0, func_80383AD4);
+    gobjSetMidProc((void *)arg0, func_80383AD4);
 }

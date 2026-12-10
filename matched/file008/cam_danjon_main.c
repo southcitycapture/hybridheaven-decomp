@@ -28,10 +28,10 @@ typedef struct cam_danjon_init1_StructArg1 {
     cam_danjon_init1_StructB *f4;
     cam_danjon_init1_StructB *f8;
 } cam_danjon_init1_StructArg1;
-void func_8010FA10(void *arg0, s32 arg1);
-extern void func_8011A724();
-extern void func_8011A7FC();
-extern void func_8011AA0C();
+void camDanjonSmoothSwitch(void *arg0, s32 arg1);
+extern void camSetSlotInstant();
+extern void camChangeFinishInstant();
+extern void camMoveSmoothOrFinish();
 
 
 
@@ -124,17 +124,17 @@ extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern s32 func_801084C4(f32, f32, f32, f32, f32, f32);
-extern void func_801130D0(void);
-extern void func_80117650(f32, f32, f32, f32, f32, f32);
-/* context.h declares three parameters for func_80119F9C; this function passes two. */
-extern void func_80119F9C(void *, void *);
-extern void func_8011A0F0(s16 *);
-extern void func_8011A148(s16, s16, s16, f32 *, f32 *, f32 *);
-extern void func_8011B474(s16, f32, f32, f32 *, f32 *);
-extern void func_8011BC20(f32, f32, f32, s16, s32, s32, s32);
-extern void func_8011CF90(f32, f32, f32, s16, s32);
-extern void func_8011E480(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
-extern void func_80121220(f32, f32);
+extern void camDanjonMotionSwitchStub(void);
+extern void camDebugWallDistance(f32, f32, f32, f32, f32, f32);
+/* context.h declares three parameters for camGetViewAngles; this function passes two. */
+extern void camGetViewAngles(void *, void *);
+extern void camGetRoll(s16 *);
+extern void camUpFromRoll(s16, s16, s16, f32 *, f32 *, f32 *);
+extern void camRotateXZ(s16, f32, f32, f32 *, f32 *);
+extern void camPushEyeSides(f32, f32, f32, s16, s32, s32, s32);
+extern void camManagerPushEye(f32, f32, f32, s16, s32);
+extern void camFitEyeAt(s16, s16, f32 *, f32 *, f32 *, f32 *, f32 *, f32 *);
+extern void camAvoidWallsRotate(f32, f32);
 extern s32 D_801636F4;
 extern s32 D_801636F8[];
 #define DBG D_801636F4
@@ -257,7 +257,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
     sp14C = GG->unkDC->unk5C;
     DP((0)); /* "------------S------------------S------------ process(cam_danjon)\n" */
     if (DBG != 0) {
-        func_801130D0();
+        camDanjonMotionSwitchStub();
     }
     CAM->unk24 = GG->unk29C;
     CAM->unk28 = GG->unk2A0;
@@ -265,11 +265,11 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
         DP((GG->unk2B5)); /* 201 */
         if (GG->unk2B5 == 1) {
             DP((0)); /* 202 */
-            func_8011A724(1);
-            func_8011A7FC();
+            camSetSlotInstant(1);
+            camChangeFinishInstant();
         } else if (GG->unk2B5 == 2) {
             DP((0)); /* 203 */
-            func_8011AA0C(arg0, func_8010FA10, cam_danjon_main);
+            camMoveSmoothOrFinish(arg0, camDanjonSmoothSwitch, cam_danjon_main);
             return;
         } else {
             DP((GG->unk2B5)); /* 204 */
@@ -317,7 +317,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
             f2 = 0;
             aheadDist = func_8002FC20(SQ(CAM->unk3C - PL->unk4) + SQ(f2) + SQ(CAM->unk44 - PL->unkC));
             DPRINT((aheadDist));
-            func_8011A0F0(&sp1D2);
+            camGetRoll(&sp1D2);
             /* Vanished conditional print: leaves the dead 2.0 load, and its `!a & !b` test (same idiom as
                the door-flag test below) is what makes cfe create a second int temp before the first f32
                one (call-result temp at 0x94). The operands are not recoverable; these are a guess. */
@@ -594,7 +594,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     arg1->f8->f30->f8 = CAM->unk40;
                     arg1->f8->f30->fC = CAM->unk44;
                     spEC = (f64) func_8001EB64((s16) ((sp1D0 - sp1D6) + 0x800)) * (18.0 * ((f64) sp1B4 / 75.0));
-                    func_8011B474((s16) (0x800 - sp1D6), spEC, 0.0f, &spE4, &spE0);
+                    camRotateXZ((s16) (0x800 - sp1D6), spEC, 0.0f, &spE4, &spE0);
                     ox = PL->unk4 + spE4;
                     oz = PL->unkC + spE0;
                     arg1->f8->f30->f4 = ox;
@@ -735,12 +735,12 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                 if (D_80163894 != 0) {
                     DP((0)); /* 76 */
                     if (sp157 == 0) {
-                        func_8011CF90(arg0->unk90, arg0->unk94, arg0->unk98, (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
+                        camManagerPushEye(arg0->unk90, arg0->unk94, arg0->unk98, (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
                     }
                 } else {
                     DP((0)); /* 77 */
                     if (sp157 == 0) {
-                        func_8011BC20(arg0->unk90, arg0->unk94, arg0->unk98, sp1D6, (s32) sp1D4, (s32) (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
+                        camPushEyeSides(arg0->unk90, arg0->unk94, arg0->unk98, sp1D6, (s32) sp1D4, (s32) (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
                     }
                 }
             } else if (D_80163934 != 0) {
@@ -750,7 +750,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                 spC0 = CAM->unk3C;
                 spBC = CAM->unk40;
                 spB8 = CAM->unk44;
-                func_8011E480(sp1D6, sp1D4, &spCC, &spC8, &spC4, &spC0, &spBC, &spB8);
+                camFitEyeAt(sp1D6, sp1D4, &spCC, &spC8, &spC4, &spC0, &spBC, &spB8);
                 spB4 = (f32) ((6.5 * (f64) func_8001EB64(sp1D4) * (f64) func_8001EB64(sp1D6)) + (f64) spCC);
                 spB0 = (f32) (((f64) func_8001EAD0(sp1D4) * 6.5) + (f64) spC8);
                 boomZ = (f32) ((6.5 * (f64) func_8001EB64(sp1D4) * (f64) func_8001EAD0(sp1D6)) + (f64) spC4);
@@ -763,7 +763,7 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                 CAM->unk30 = (f32) (((f64) (spCC - (arg0->unk90)) / 2.0) + (f64) (arg0->unk90));
                 CAM->unk34 = spC8;
                 CAM->unk38 = (f32) (((f64) (spC4 - (arg0->unk98)) / 2.0) + (f64) (arg0->unk98));
-                func_80117650(CAM->unk30, CAM->unk34, CAM->unk38, CAM->unk3C, CAM->unk40, CAM->unk44);
+                camDebugWallDistance(CAM->unk30, CAM->unk34, CAM->unk38, CAM->unk3C, CAM->unk40, CAM->unk44);
                 DP((PDIS)); /* 80 */
                 if ((f64) PDIS < 8.6) {
                     DPRINT((0)); /* 81 */
@@ -778,12 +778,12 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     sp1AC = CAM->unk30;
                     sp1A8 = CAM->unk34;
                     sp1A4 = CAM->unk38;
-                    func_80119F9C(D_801BBAE8, D_801BBAEA);
+                    camGetViewAngles(D_801BBAE8, D_801BBAEA);
                 }
                 prevCamDist = CDIS;
                 if (D_80163934 == 0) {
                     if (((sp14C->unk1C) != 0x01680049) && ((sp14C->unk1C) != 0x0168004A) && ((sp14C->unk1C) != 0x0168004B)) {
-                        func_80121220(sp1C8, sp1C4);
+                        camAvoidWallsRotate(sp1C8, sp1C4);
                     }
                 }
                 DP((prevCamDist, CDIS, CDIS - prevCamDist)); /* 84 */
@@ -791,23 +791,23 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
                     if (D_80163894 != 0) {
                         DP((0)); /* 85 */
                         if (sp157 == 0) {
-                            func_8011CF90(sp1AC, sp1A8, sp1A4, (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
+                            camManagerPushEye(sp1AC, sp1A8, sp1A4, (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
                         }
                     } else {
                         DP((0)); /* 86 */
                         if (sp157 == 0) {
-                            func_8011BC20(sp1AC, sp1A8, sp1A4, sp1D6, (s32) sp1D4, (s32) (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
+                            camPushEyeSides(sp1AC, sp1A8, sp1A4, sp1D6, (s32) sp1D4, (s32) (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
                         }
                     }
                 } else if (D_80163894 != 0) {
                     DP((0)); /* 87 */
                     if (sp157 == 0) {
-                        func_8011CF90(arg0->unk90, arg0->unk94, arg0->unk98, (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
+                        camManagerPushEye(arg0->unk90, arg0->unk94, arg0->unk98, (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
                     }
                 } else {
                     DP((0)); /* 88 */
                     if (sp157 == 0) {
-                        func_8011BC20(arg0->unk90, arg0->unk94, arg0->unk98, sp1D6, (s32) sp1D4, (s32) (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
+                        camPushEyeSides(arg0->unk90, arg0->unk94, arg0->unk98, sp1D6, (s32) sp1D4, (s32) (*(s16 *)D_801BBAE8), (s32) (*(s16 *)D_801BBAEA));
                     }
                 }
             }
@@ -882,12 +882,12 @@ void cam_danjon_main(X *arg0, cam_danjon_init1_StructArg1 *arg1) {
             arg0->unk90 = CAM->unk30;
             arg0->unk94 = CAM->unk34;
             arg0->unk98 = CAM->unk38;
-            func_80119F9C(D_801BBAE8, D_801BBAEA);
+            camGetViewAngles(D_801BBAE8, D_801BBAEA);
             D_80163918 = PL->unk4;
             D_8016391C = PL->unk8;
             D_80163920 = PL->unkC;
-            func_80119F9C(&sp1D6, &sp1D4);
-            func_8011A148(sp1D6, sp1D4, sp1D2, &CAM->unk48, &CAM->unk4C, &CAM->unk50);
+            camGetViewAngles(&sp1D6, &sp1D4);
+            camUpFromRoll(sp1D6, sp1D4, sp1D2, &CAM->unk48, &CAM->unk4C, &CAM->unk50);
         }
     }
 }

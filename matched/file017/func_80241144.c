@@ -28,8 +28,8 @@ struct func_802441AC_Struct {
     u8 unkF35;
 };
 extern struct func_802441AC_Struct D_801BBBF0;
-extern void func_800058DC(void *, void *);
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, void *);
+extern void sndPlay(s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern void func_80133980(u16);
@@ -55,7 +55,7 @@ void func_80241144(func_80241144_Struct *arg0, s32 arg1) {
         *((u8 *)&D_801BBBF0 + 0x3A6) = 0;
         *(u16 *)((u8 *)&D_801BBBF0 + 4) = arg0->unkA4;
         func_8012FE50(9, *(u16 *)((u8 *)&D_801BBBF0 + 4), 1, 1, 1);
-        func_80020718(0x14E);
-        func_800058DC(arg0, func_802411EC);
+        sndPlay(0x14E);
+        gobjSetMidProc(arg0, func_802411EC);
     }
 }

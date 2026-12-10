@@ -13,25 +13,25 @@ struct obj145Main_Struct0 {
     u16 unk90;
 };
 #define A ((struct obj145Main_Struct0 *)arg0)
-typedef struct func_8024345C_Inner2 {
+typedef struct obj139WaitFlag1A2_Inner2 {
     u8 pad0[0x22];
     u8 unk22;
-} func_8024345C_Inner2;
-typedef struct func_8024345C_Inner {
+} obj139WaitFlag1A2_Inner2;
+typedef struct obj139WaitFlag1A2_Inner {
     u8 pad0[0x24];
-    struct func_8024345C_Inner2 *unk24;
-} func_8024345C_Inner;
-typedef struct func_8024345C_Struct {
+    struct obj139WaitFlag1A2_Inner2 *unk24;
+} obj139WaitFlag1A2_Inner;
+typedef struct obj139WaitFlag1A2_Struct {
     u8 pad0[0xF23];
     u8 unkF23;
     u8 unkF24;
     u8 unkF25;
     u8 pad1[0x1044 - 0xF26];
-    struct func_8024345C_Inner *unk1044;
-} func_8024345C_Struct;
-extern struct func_8024345C_Struct D_801BBBF0;
+    struct obj139WaitFlag1A2_Inner *unk1044;
+} obj139WaitFlag1A2_Struct;
+extern struct obj139WaitFlag1A2_Struct D_801BBBF0;
 #define B(n) (((u8 *)&D_801BBBF0)[n])
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
 extern s32 func_80133A24(s32 arg0);
 struct obj145Main_Struct3 {
@@ -74,6 +74,6 @@ void obj145Main(s32 arg0, struct obj145Main_Struct2 **arg1) {
         B(0xF21) = 0x33;
         B(0xF22) = 2;
         A->unk90 = 0x1E;
-        func_800058DC(arg0, func_802453E0);
+        gobjSetMidProc(arg0, func_802453E0);
     }
 }

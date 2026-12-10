@@ -1,8 +1,8 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 extern s32 D_8025A290;
-extern void func_800058DC();
-extern void func_80244998(arg0, arg1);
+extern void gobjSetMidProc();
+extern void obj171PlaceActor(arg0, arg1);
 
 
 struct obj171Main_Struct {
@@ -23,6 +23,6 @@ void obj171Main(s32 arg0, s32 arg1) {
         p = (struct obj171Main_Struct *)D_801BBBF0;
         p->a = 1;
         p->b = 1;
-        func_800058DC(arg0, func_80244998, 1);
+        gobjSetMidProc(arg0, obj171PlaceActor, 1);
     }
 }

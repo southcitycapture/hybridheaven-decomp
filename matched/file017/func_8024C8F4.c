@@ -10,8 +10,8 @@ void func_8024C8F4(s32 arg0, func_8024A610_Node **arg1) {
 
     sp28 = D_80164F40;
     sp28.b = 0x80000600;
-    func_80005E44((void *) arg0, &sp28);
-    func_80006214((void *) arg0);
+    dobjCreate((void *) arg0, &sp28);
+    gobjCollectDobjs((void *) arg0);
     func_8012C89C((void *) arg0, 0, 0x4B2, 0);
     func_8012D814(arg0, 0x4B2, 1, 1.0f, 1);
     (*arg1)->unk30->unk24 = 0x60300;
@@ -26,5 +26,5 @@ void func_8024C8F4(s32 arg0, func_8024A610_Node **arg1) {
     (*arg1)->unk30->unk4C = D_801BBBF0[0x208];
     (*arg1)->unk30->unk4D = D_801BBBF0[0x209];
     (*arg1)->unk30->unk4E = D_801BBBF0[0x20A];
-    func_800058DC(arg0, func_8024CA74);
+    gobjSetMidProc(arg0, func_8024CA74);
 }

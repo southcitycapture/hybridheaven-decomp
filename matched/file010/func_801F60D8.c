@@ -13,7 +13,7 @@ typedef struct func_801F74FC_Obj {
     s32 unk5C;
 } func_801F74FC_Obj;
 void func_801F74FC(func_801F74FC_Obj *arg0, s32 arg1);
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 
 typedef struct func_801F60D8_Obj {
     u8 pad0[0x3C];
@@ -44,14 +44,14 @@ void func_801F60D8(func_801F60D8_Obj *arg0, s32 arg1) {
 
     if (func_801F5630() && func_801F55EC((func_801F55EC_Struct *)arg0)) {
         sp2C->unk78 = 1;
-        func_800058DC(arg0, (s32)func_801F74FC);
+        gobjSetMidProc(arg0, (s32)func_801F74FC);
         return;
     }
     if (func_801C3B3C() == 0) {
         if (func_801F3FFC((struct func_801F3FFC_Arg *)arg0, (f32)arg0->unkAE) != 0) {
             arg0->unkAF = func_801F53E8((s32)arg0);
             func_801F5230((struct func_801F5230_StructArg *)arg0);
-            func_800058DC(arg0, (s32)func_801F70E0);
+            gobjSetMidProc(arg0, (s32)func_801F70E0);
             return;
         }
     }
@@ -61,10 +61,10 @@ void func_801F60D8(func_801F60D8_Obj *arg0, s32 arg1) {
             if (arg0->unk93 != 0) {
                 q = D_801BBCD0->unk2C;
                 D_801F474C(arg0, arg0->unk90, q->unk4, q->unkC);
-                if ((arg0->unk3C++ % 60) == 0 && func_8012C6B4(3) < 2) {
+                if ((arg0->unk3C++ % 60) == 0 && randInt(3) < 2) {
                     sp2C->unk78 = 1;
                     func_801F3B6C(arg0);
-                    func_800058DC(arg0, (s32)func_801F62DC);
+                    gobjSetMidProc(arg0, (s32)func_801F62DC);
                 }
             } else {
                 func_801F42E4((func_801F42E4_Struct *)arg0, arg0->unk9A);

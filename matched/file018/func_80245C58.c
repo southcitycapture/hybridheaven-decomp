@@ -5,7 +5,7 @@ typedef struct func_80246E60_StructGlobal {
     s32 unk8;
 } func_80246E60_StructGlobal;
 extern struct func_80246E60_StructGlobal D_80258F48;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern s32 func_8012CE9C(s32, void *, func_80246E60_StructGlobal, s32);
 typedef struct func_80244AB0_Node {
@@ -99,7 +99,7 @@ void func_80245C58(func_80245C58_Struct *arg0, s32 arg1) {
         b = 350.0f - x;
     }
     if (b + a < 40.0f) {
-        func_800058DC(arg0, func_80245D78);
+        gobjSetMidProc(arg0, func_80245D78);
     } else {
         return;
     }

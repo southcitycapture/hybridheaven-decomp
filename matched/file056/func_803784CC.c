@@ -5,11 +5,11 @@ extern s32 func_800113D0(s32 *, u16 *);
 extern void func_80011198(s32, s32);
 extern void func_80011140();
 extern s32 func_80126A0C(s32, s32, s32);
-extern s32 func_80116E80(u16);
-extern s32 func_8014C068(u16);
-extern s32 func_8014C1F0(u16);
-extern s32 func_8014B3F0(s32);
-extern s32 func_80005670(s32, void *);
+extern s32 camera_create(u16);
+extern s32 itemObjIsBox(u16);
+extern s32 itemObjBoxGetStyle(u16);
+extern s32 itemObjGetKind(s32);
+extern s32 gobjCreateChild(s32, void *);
 extern void func_80376B80();
 extern void func_803787F0();
 extern u8 D_80388954[];
@@ -64,38 +64,38 @@ void func_803784CC(func_803784CC_Struct *arg0, s32 arg1) {
         D_8038A90A = 0;
         if (func_80126A0C((s32)arg0, 0xC1, 0) != 0) {
             func_800113D0(arg1, sp + 0x22);
-            func_80116E80(0x10);
+            camera_create(0x10);
             func_80011198(arg1, sp);
-            if (func_8014C068(*(u16 *)(G + 0x244)) != 0) {
-                v = func_8014C1F0(*(u16 *)(G + 0x244));
+            if (itemObjIsBox(*(u16 *)(G + 0x244)) != 0) {
+                v = itemObjBoxGetStyle(*(u16 *)(G + 0x244));
                 if (v != 0) {
                     if (v != 1) {
                         if (v == 2) {
                             *(u16 *)(G + 8) = *(u16 *)(G + 0x244);
                             CALL_80011140(arg1, sp, VEC(&D_80216B90), 0xA);
-                            func_800058DC((s32)arg0, func_80376B80);
+                            gobjSetMidProc((s32)arg0, func_80376B80);
                             return;
                         }
                         goto def;
                     }
                     CALL_80011140(arg1, sp, VEC(D_8038A904 = &D_80388994), 5);
-                    D_8038A90A = func_8014B3F0(*(u16 *)(G + 0x244)) & 0xFF;
-                    func_80005670((s32)arg0, D_80388954);
+                    D_8038A90A = itemObjGetKind(*(u16 *)(G + 0x244)) & 0xFF;
+                    gobjCreateChild((s32)arg0, D_80388954);
                     arg0->unk2C &= ~0x80;
-                    func_800058DC((s32)arg0, func_803787F0);
+                    gobjSetMidProc((s32)arg0, func_803787F0);
                     return;
                 }
 def:
                 CALL_80011140(arg1, sp, VEC(D_8038A904 = &D_8038897C), 5);
-                D_8038A90A = func_8014B3F0(*(u16 *)(G + 0x244)) & 0xFF;
-                func_80005670((s32)arg0, D_80388954);
+                D_8038A90A = itemObjGetKind(*(u16 *)(G + 0x244)) & 0xFF;
+                gobjCreateChild((s32)arg0, D_80388954);
                 arg0->unk2C &= ~0x80;
-                func_800058DC((s32)arg0, func_803787F0);
+                gobjSetMidProc((s32)arg0, func_803787F0);
                 return;
             }
             CALL_80011140(arg1, sp, VEC(D_8038A904 = &D_8038897C), 5);
             arg0->unk2C &= ~0x80;
-            func_800058DC((s32)arg0, func_803787F0);
+            gobjSetMidProc((s32)arg0, func_803787F0);
         }
     }
 }

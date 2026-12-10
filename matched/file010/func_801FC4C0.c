@@ -10,7 +10,7 @@ typedef struct func_801FC4C0_Struct0 {
 void func_801FC4C0(func_801FC4C0_Struct0 arg0, s32 arg1) {
     void (*temp_v0)(void);
 
-    temp_v0 = D_80217120[*(u16 *)((u8 *)D_801BBE08 + 4)];
+    temp_v0 = D_80217120[D_801BBE08[2]];
     if (temp_v0 != NULL) {
         temp_v0();
     }

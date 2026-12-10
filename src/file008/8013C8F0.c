@@ -1,30 +1,30 @@
 #include "common.h"
 
-#define D_8017DEE4 D_8017DEE4__func_8013C8F0
-#define D_8017DEEC D_8017DEEC__func_8013C8F0
-#define D_8017DEF8 D_8017DEF8__func_8013C8F0
-#define D_8017DF04 D_8017DF04__func_8013C8F0
-#define D_8017DF14 D_8017DF14__func_8013C8F0
-#define D_8017DF2C D_8017DF2C__func_8013C8F0
-#define D_801842A0 D_801842A0__func_8013C8F0
-#define D_801BBBF0 D_801BBBF0__func_8013C8F0
-#define func_8013CC10_Struct func_8013CC10_Struct__func_8013C8F0
-typedef struct func_8013CC10_Struct {
+#define gPresetCombos2 gPresetCombos2__battleComboCanUse
+#define gPresetCombos3 gPresetCombos3__battleComboCanUse
+#define gPresetCombos4 gPresetCombos4__battleComboCanUse
+#define gPresetCombos5 gPresetCombos5__battleComboCanUse
+#define gCustomCombosP1 gCustomCombosP1__battleComboCanUse
+#define gCustomCombosP2 gCustomCombosP2__battleComboCanUse
+#define gTechTable gTechTable__battleComboCanUse
+#define D_801BBBF0 D_801BBBF0__battleComboCanUse
+#define battleComboFindMatch_Struct battleComboFindMatch_Struct__battleComboCanUse
+typedef struct battleComboFindMatch_Struct {
     u8 value;
     u8 data[6];
-} func_8013CC10_Struct;
-extern func_8013CC10_Struct D_8017DF14[];
-extern func_8013CC10_Struct D_8017DF2C[];
-extern u8 D_801842A0[];
+} battleComboFindMatch_Struct;
+extern battleComboFindMatch_Struct gCustomCombosP1[];
+extern battleComboFindMatch_Struct gCustomCombosP2[];
+extern u8 gTechTable[];
 extern u8 D_801BBBF0[];
 
 
-extern u8 D_8017DEE4[][4];
-extern u8 D_8017DEEC[][5];
-extern u8 D_8017DEF8[][6];
-extern u8 D_8017DF04[][7];
+extern u8 gPresetCombos2[][4];
+extern u8 gPresetCombos3[][5];
+extern u8 gPresetCombos4[][6];
+extern u8 gPresetCombos5[][7];
 
-typedef struct func_8013C8F0_Struct {
+typedef struct battleComboCanUse_Struct {
     u8 pad[6];
     s16 unk6;
     u8 pad2[0x2BC - 8];
@@ -32,49 +32,49 @@ typedef struct func_8013C8F0_Struct {
     s16 unk2BE;
     s16 unk2C0;
     s16 unk2C2;
-} func_8013C8F0_Struct;
+} battleComboCanUse_Struct;
 
-typedef struct func_8013C8F0_Entry {
+typedef struct battleComboCanUse_Entry {
     u8 pad[9];
     u8 kind;
     u8 pad2[0x12];
-} func_8013C8F0_Entry;
+} battleComboCanUse_Entry;
 
-#undef D_8017DEE4
-#undef D_8017DEEC
-#undef D_8017DEF8
-#undef D_8017DF04
-#undef D_8017DF14
-#undef D_8017DF2C
-#undef D_801842A0
+#undef gPresetCombos2
+#undef gPresetCombos3
+#undef gPresetCombos4
+#undef gPresetCombos5
+#undef gCustomCombosP1
+#undef gCustomCombosP2
+#undef gTechTable
 #undef D_801BBBF0
-#undef func_8013CC10_Struct
-#define D_8017DEE4 D_8017DEE4__func_8013C8F0_421c9fc0
-#define D_8017DEEC D_8017DEEC__func_8013C8F0_421c9fc0
-#define D_8017DEF8 D_8017DEF8__func_8013C8F0_421c9fc0
-#define D_8017DF04 D_8017DF04__func_8013C8F0_421c9fc0
-#define D_8017DF14 D_8017DF14__func_8013C8F0_421c9fc0
-#define D_8017DF2C D_8017DF2C__func_8013C8F0_421c9fc0
-#define D_801842A0 D_801842A0__func_8013C8F0_421c9fc0
-#define D_801BBBF0 D_801BBBF0__func_8013C8F0_421c9fc0
-#define func_8013C8F0_Entry func_8013C8F0_Entry__func_8013C8F0_421c9fc0
-#define func_8013C8F0_Struct func_8013C8F0_Struct__func_8013C8F0_421c9fc0
-#define func_8013CC10_Struct func_8013CC10_Struct__func_8013C8F0_421c9fc0
-extern u8 D_8017DEE4[][4];
-extern u8 D_8017DEEC[][5];
-extern u8 D_8017DEF8[][6];
-extern u8 D_8017DF04[][7];
-typedef struct func_8013CC10_Struct {
+#undef battleComboFindMatch_Struct
+#define gPresetCombos2 gPresetCombos2__battleComboCanUse_421c9fc0
+#define gPresetCombos3 gPresetCombos3__battleComboCanUse_421c9fc0
+#define gPresetCombos4 gPresetCombos4__battleComboCanUse_421c9fc0
+#define gPresetCombos5 gPresetCombos5__battleComboCanUse_421c9fc0
+#define gCustomCombosP1 gCustomCombosP1__battleComboCanUse_421c9fc0
+#define gCustomCombosP2 gCustomCombosP2__battleComboCanUse_421c9fc0
+#define gTechTable gTechTable__battleComboCanUse_421c9fc0
+#define D_801BBBF0 D_801BBBF0__battleComboCanUse_421c9fc0
+#define battleComboCanUse_Entry battleComboCanUse_Entry__battleComboCanUse_421c9fc0
+#define battleComboCanUse_Struct battleComboCanUse_Struct__battleComboCanUse_421c9fc0
+#define battleComboFindMatch_Struct battleComboFindMatch_Struct__battleComboCanUse_421c9fc0
+extern u8 gPresetCombos2[][4];
+extern u8 gPresetCombos3[][5];
+extern u8 gPresetCombos4[][6];
+extern u8 gPresetCombos5[][7];
+typedef struct battleComboFindMatch_Struct {
     u8 value;
     u8 data[6];
-} func_8013CC10_Struct;
-extern func_8013CC10_Struct D_8017DF14[];
-extern func_8013CC10_Struct D_8017DF2C[];
-extern u8 D_801842A0[];
+} battleComboFindMatch_Struct;
+extern battleComboFindMatch_Struct gCustomCombosP1[];
+extern battleComboFindMatch_Struct gCustomCombosP2[];
+extern u8 gTechTable[];
 extern u8 D_801BBBF0[];
 
 #define DPRINT(args) ((void)(args))
-typedef struct func_8013C8F0_Struct {
+typedef struct battleComboCanUse_Struct {
     u8 pad[6];
     s16 unk6;
     u8 pad2[0x2BC - 8];
@@ -82,15 +82,15 @@ typedef struct func_8013C8F0_Struct {
     s16 unk2BE;
     s16 unk2C0;
     s16 unk2C2;
-} func_8013C8F0_Struct;
+} battleComboCanUse_Struct;
 
-typedef struct func_8013C8F0_Entry {
+typedef struct battleComboCanUse_Entry {
     u8 pad[9];
     u8 kind;
     u8 pad2[0x12];
-} func_8013C8F0_Entry;
+} battleComboCanUse_Entry;
 
-s32 func_8013C8F0(func_8013C8F0_Struct *arg0, u8 arg1) {
+s32 battleComboCanUse(battleComboCanUse_Struct *arg0, u8 arg1) {
     u8 count;
     u8 i;
     u8 j;
@@ -108,31 +108,31 @@ s32 func_8013C8F0(func_8013C8F0_Struct *arg0, u8 arg1) {
         if (selection != 5) goto done;
         goto c5;
 c2:
-        ptr = &D_8017DEE4[arg1][1];
+        ptr = &gPresetCombos2[arg1][1];
         if (1) goto done;
 c3:
-        ptr = &D_8017DEEC[arg1][1];
+        ptr = &gPresetCombos3[arg1][1];
         if (1) goto done;
 c4:
-        ptr = &D_8017DEF8[arg1][1];
+        ptr = &gPresetCombos4[arg1][1];
         if (1) goto done;
 c5:
-        ptr = &D_8017DF04[arg1][1];
+        ptr = &gPresetCombos5[arg1][1];
         if (1) goto done;
     } else {
         owner = (u8 *)arg0 - 0x44C;
         if (owner == D_801BBBF0) {
             k = arg1 * 7;
-            count = ((u8 *)D_8017DF14)[k - 14];
+            count = ((u8 *)gCustomCombosP1)[k - 14];
         } else {
             k = arg1 * 7;
-            count = ((u8 *)D_8017DF2C)[k - 14];
+            count = ((u8 *)gCustomCombosP2)[k - 14];
         }
         if (owner == D_801BBBF0) {
-            ptr = k - 13 + (u8 *)D_8017DF14;
+            ptr = k - 13 + (u8 *)gCustomCombosP1;
             if (1) goto done;
         } else {
-            ptr = k - 13 + (u8 *)D_8017DF2C;
+            ptr = k - 13 + (u8 *)gCustomCombosP2;
             if (1) goto done;
         }
     }
@@ -142,25 +142,25 @@ done:
     }
     if (arg0->unk2BC < 0) {
         for (i = 0; i < count; i++) {
-            if (D_801842A0[ptr[i] * 0x1C + 9] == 0) {
+            if (gTechTable[ptr[i] * 0x1C + 9] == 0) {
                 return 0;
             }
         }
     } else if (arg0->unk2BE < 0) {
         for (j = 0; j < count; j++) {
-            if (D_801842A0[ptr[j] * 0x1C + 9] == 1) {
+            if (gTechTable[ptr[j] * 0x1C + 9] == 1) {
                 return 0;
             }
         }
     } else if (arg0->unk2C0 < 0) {
         for (i = 0; i < count; i++) {
-            if (D_801842A0[ptr[i] * 0x1C + 9] == 2) {
+            if (gTechTable[ptr[i] * 0x1C + 9] == 2) {
                 return 0;
             }
         }
     } else if (arg0->unk2C2 < 0) {
         for (i = 0; i < count; i++) {
-            if (3 == D_801842A0[ptr[i] * 0x1C + 9]) {
+            if (3 == gTechTable[ptr[i] * 0x1C + 9]) {
                 return 0;
             }
         }
@@ -174,48 +174,48 @@ done:
     return 0;
 }
 #undef DPRINT
-#undef D_8017DEE4
-#undef D_8017DEEC
-#undef D_8017DEF8
-#undef D_8017DF04
-#undef D_8017DF14
-#undef D_8017DF2C
-#undef D_801842A0
+#undef gPresetCombos2
+#undef gPresetCombos3
+#undef gPresetCombos4
+#undef gPresetCombos5
+#undef gCustomCombosP1
+#undef gCustomCombosP2
+#undef gTechTable
 #undef D_801BBBF0
-#undef func_8013C8F0_Entry
-#undef func_8013C8F0_Struct
-#undef func_8013CC10_Struct
-#define D_8017DEE4 D_8017DEE4__func_8013C8F0
-#define D_8017DEEC D_8017DEEC__func_8013C8F0
-#define D_8017DEF8 D_8017DEF8__func_8013C8F0
-#define D_8017DF04 D_8017DF04__func_8013C8F0
-#define D_8017DF14 D_8017DF14__func_8013C8F0
-#define D_8017DF2C D_8017DF2C__func_8013C8F0
-#define D_801842A0 D_801842A0__func_8013C8F0
-#define D_801BBBF0 D_801BBBF0__func_8013C8F0
-#define func_8013CC10_Struct func_8013CC10_Struct__func_8013C8F0
-#undef D_8017DEE4
-#undef D_8017DEEC
-#undef D_8017DEF8
-#undef D_8017DF04
-#undef D_8017DF14
-#undef D_8017DF2C
-#undef D_801842A0
+#undef battleComboCanUse_Entry
+#undef battleComboCanUse_Struct
+#undef battleComboFindMatch_Struct
+#define gPresetCombos2 gPresetCombos2__battleComboCanUse
+#define gPresetCombos3 gPresetCombos3__battleComboCanUse
+#define gPresetCombos4 gPresetCombos4__battleComboCanUse
+#define gPresetCombos5 gPresetCombos5__battleComboCanUse
+#define gCustomCombosP1 gCustomCombosP1__battleComboCanUse
+#define gCustomCombosP2 gCustomCombosP2__battleComboCanUse
+#define gTechTable gTechTable__battleComboCanUse
+#define D_801BBBF0 D_801BBBF0__battleComboCanUse
+#define battleComboFindMatch_Struct battleComboFindMatch_Struct__battleComboCanUse
+#undef gPresetCombos2
+#undef gPresetCombos3
+#undef gPresetCombos4
+#undef gPresetCombos5
+#undef gCustomCombosP1
+#undef gCustomCombosP2
+#undef gTechTable
 #undef D_801BBBF0
-#undef func_8013CC10_Struct
+#undef battleComboFindMatch_Struct
 
 
-typedef struct func_8013CC10_Struct {
+typedef struct battleComboFindMatch_Struct {
     u8 value;
     u8 data[6];
-} func_8013CC10_Struct;
+} battleComboFindMatch_Struct;
 
-extern func_8013CC10_Struct D_8017DDB0[];
-extern func_8013CC10_Struct D_8017DF14[];
-extern func_8013CC10_Struct D_8017DF2C[];
+extern battleComboFindMatch_Struct gMatchCombos[];
+extern battleComboFindMatch_Struct gCustomCombosP1[];
+extern battleComboFindMatch_Struct gCustomCombosP2[];
 extern u8 D_801BBBF0[];
 
-u8 func_8013CC10(void *arg0, u8 arg1, u8 arg2) {
+u8 battleComboFindMatch(void *arg0, u8 arg1, u8 arg2) {
     u8 count = 0;
     u8 *data;
     u8 i;
@@ -223,15 +223,15 @@ u8 func_8013CC10(void *arg0, u8 arg1, u8 arg2) {
     u8 value;
 
     if (arg0 == D_801BBBF0 + 0x44C) {
-        data = D_8017DF14[arg2].data;
+        data = gCustomCombosP1[arg2].data;
     } else {
-        data = D_8017DF2C[arg2].data;
+        data = gCustomCombosP2[arg2].data;
     }
     if (arg1 >= 4) {
         for (i = 0; i < 44; i++) {
-            value = D_8017DDB0[i].value;
+            value = gMatchCombos[i].value;
             for (j = 0; j < 5; j++) {
-                if (data[j] == D_8017DDB0[i].data[j]) {
+                if (data[j] == gMatchCombos[i].data[j]) {
                     count++;
                 }
             }
@@ -244,15 +244,15 @@ u8 func_8013CC10(void *arg0, u8 arg1, u8 arg2) {
     return 0;
 }
 
-#define D_8017DEE4 D_8017DEE4__func_8013CD04
-#define D_8017DEEC D_8017DEEC__func_8013CD04
-#define D_8017DEF8 D_8017DEF8__func_8013CD04
-#define D_8017DF04 D_8017DF04__func_8013CD04
-#define D_8017DF14 D_8017DF14__func_8013CD04
-#define D_8017DF2C D_8017DF2C__func_8013CD04
-#define D_801842A0 D_801842A0__func_8013CD04
-#define func_8013CC10 func_8013CC10__func_8013CD04
-extern u8 D_801842A0[];
+#define gPresetCombos2 gPresetCombos2__battleComboStart
+#define gPresetCombos3 gPresetCombos3__battleComboStart
+#define gPresetCombos4 gPresetCombos4__battleComboStart
+#define gPresetCombos5 gPresetCombos5__battleComboStart
+#define gCustomCombosP1 gCustomCombosP1__battleComboStart
+#define gCustomCombosP2 gCustomCombosP2__battleComboStart
+#define gTechTable gTechTable__battleComboStart
+#define battleComboFindMatch battleComboFindMatch__battleComboStart
+extern u8 gTechTable[];
 
 
 typedef struct {
@@ -270,47 +270,47 @@ typedef struct {
     u8 unk37D;
     u8 pad37E[2];
     u8 *unk380;
-} func_8013CD04_Struct;
+} battleComboStart_Struct;
 
-s8 func_8013CC10(func_8013CD04_Struct *, u8, u8);
-extern u8 D_8017DEE4[][4];
-extern u8 D_8017DEEC[][5];
-extern u8 D_8017DEF8[][6];
-extern u8 D_8017DF04[][7];
-extern u8 D_8017DF14[][7];
-extern u8 D_8017DF2C[][7];
+s8 battleComboFindMatch(battleComboStart_Struct *, u8, u8);
+extern u8 gPresetCombos2[][4];
+extern u8 gPresetCombos3[][5];
+extern u8 gPresetCombos4[][6];
+extern u8 gPresetCombos5[][7];
+extern u8 gCustomCombosP1[][7];
+extern u8 gCustomCombosP2[][7];
 
-#undef D_8017DEE4
-#undef D_8017DEEC
-#undef D_8017DEF8
-#undef D_8017DF04
-#undef D_8017DF14
-#undef D_8017DF2C
-#undef D_801842A0
-#undef func_8013CC10
-#define D_8017DEE4 D_8017DEE4__func_8013CD04_8021f13e
-#define D_8017DEEC D_8017DEEC__func_8013CD04_8021f13e
-#define D_8017DEF8 D_8017DEF8__func_8013CD04_8021f13e
-#define D_8017DF04 D_8017DF04__func_8013CD04_8021f13e
-#define D_8017DF14 D_8017DF14__func_8013CD04_8021f13e
-#define D_8017DF2C D_8017DF2C__func_8013CD04_8021f13e
-#define D_801842A0 D_801842A0__func_8013CD04_8021f13e
-#define func_8013CC10 func_8013CC10__func_8013CD04_8021f13e
-#define func_8013CC10_Struct func_8013CC10_Struct__func_8013CD04_8021f13e
-#define func_8013CD04_Struct func_8013CD04_Struct__func_8013CD04_8021f13e
-extern u8 D_8017DEE4[][4];
-extern u8 D_8017DEEC[][5];
-extern u8 D_8017DEF8[][6];
-extern u8 D_8017DF04[][7];
-typedef struct func_8013CC10_Struct {
+#undef gPresetCombos2
+#undef gPresetCombos3
+#undef gPresetCombos4
+#undef gPresetCombos5
+#undef gCustomCombosP1
+#undef gCustomCombosP2
+#undef gTechTable
+#undef battleComboFindMatch
+#define gPresetCombos2 gPresetCombos2__battleComboStart_8021f13e
+#define gPresetCombos3 gPresetCombos3__battleComboStart_8021f13e
+#define gPresetCombos4 gPresetCombos4__battleComboStart_8021f13e
+#define gPresetCombos5 gPresetCombos5__battleComboStart_8021f13e
+#define gCustomCombosP1 gCustomCombosP1__battleComboStart_8021f13e
+#define gCustomCombosP2 gCustomCombosP2__battleComboStart_8021f13e
+#define gTechTable gTechTable__battleComboStart_8021f13e
+#define battleComboFindMatch battleComboFindMatch__battleComboStart_8021f13e
+#define battleComboFindMatch_Struct battleComboFindMatch_Struct__battleComboStart_8021f13e
+#define battleComboStart_Struct battleComboStart_Struct__battleComboStart_8021f13e
+extern u8 gPresetCombos2[][4];
+extern u8 gPresetCombos3[][5];
+extern u8 gPresetCombos4[][6];
+extern u8 gPresetCombos5[][7];
+typedef struct battleComboFindMatch_Struct {
     u8 value;
     u8 data[6];
-} func_8013CC10_Struct;
-extern func_8013CC10_Struct D_8017DF14[];
-extern func_8013CC10_Struct D_8017DF2C[];
-u8 func_8013CC10(void *arg0, u8 arg1, u8 arg2);
+} battleComboFindMatch_Struct;
+extern battleComboFindMatch_Struct gCustomCombosP1[];
+extern battleComboFindMatch_Struct gCustomCombosP2[];
+u8 battleComboFindMatch(void *arg0, u8 arg1, u8 arg2);
 
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 
 
 typedef struct {
@@ -328,25 +328,25 @@ typedef struct {
     u8 unk37D;
     u8 pad37E[2];
     u8 *unk380;
-} func_8013CD04_Struct;
+} battleComboStart_Struct;
 
 
-s32 func_8013CD04(func_8013CD04_Struct *arg0, u8 arg1, u8 arg2) {
+s32 battleComboStart(battleComboStart_Struct *arg0, u8 arg1, u8 arg2) {
     s32 r;
-    func_8013CC10_Struct *tbl;
+    battleComboFindMatch_Struct *tbl;
     s32 idx;
     s32 j;
     u8 n;
 
-    if (arg0 == (func_8013CD04_Struct *)(D_801BBBF0 + 0x7E8) && arg1 >= 2) {
+    if (arg0 == (battleComboStart_Struct *)(D_801BBBF0 + 0x7E8) && arg1 >= 2) {
         idx = arg1;
     } else {
         idx = arg1;
     }
-    if (arg0 == (func_8013CD04_Struct *)(D_801BBBF0 + 0x44C)) {
-        tbl = &D_8017DF14[idx - 2];
+    if (arg0 == (battleComboStart_Struct *)(D_801BBBF0 + 0x44C)) {
+        tbl = &gCustomCombosP1[idx - 2];
     } else {
-        tbl = &D_8017DF2C[idx - 2];
+        tbl = &gCustomCombosP2[idx - 2];
     }
     arg0->unk375 = 0;
     arg0->unk377 = arg2;
@@ -354,27 +354,27 @@ s32 func_8013CD04(func_8013CD04_Struct *arg0, u8 arg1, u8 arg2) {
         if (idx < 2) {
             if (arg0->unk6 == 500) {
                 arg0->unk376 = 4;
-                arg0->unk380 = &D_8017DF04[arg1][1];
+                arg0->unk380 = &gPresetCombos5[arg1][1];
                 for (j = 0; j < 5; j = (j + 1) & 0xFF) {
-                    arg0->unk378[j] = D_8017DF04[arg1][j + 1];
+                    arg0->unk378[j] = gPresetCombos5[arg1][j + 1];
                 }
             } else if (arg0->unk6 >= 400) {
                 arg0->unk376 = 3;
-                arg0->unk380 = &D_8017DEF8[arg1][1];
+                arg0->unk380 = &gPresetCombos4[arg1][1];
                 for (j = 0; j < 4; j = (j + 1) & 0xFF) {
-                    arg0->unk378[j] = D_8017DEF8[arg1][j + 1];
+                    arg0->unk378[j] = gPresetCombos4[arg1][j + 1];
                 }
             } else if (arg0->unk6 >= 300) {
                 arg0->unk376 = 2;
-                arg0->unk380 = &D_8017DEEC[arg1][1];
+                arg0->unk380 = &gPresetCombos3[arg1][1];
                 for (j = 0; j < 3; j = (j + 1) & 0xFF) {
-                    arg0->unk378[j] = D_8017DEEC[arg1][j + 1];
+                    arg0->unk378[j] = gPresetCombos3[arg1][j + 1];
                 }
             } else if (arg0->unk6 >= 200) {
                 arg0->unk376 = 1;
-                arg0->unk380 = &D_8017DEE4[arg1][1];
+                arg0->unk380 = &gPresetCombos2[arg1][1];
                 for (j = 0; j < 2; j = (j + 1) & 0xFF) {
-                    arg0->unk378[j] = D_8017DEE4[arg1][j + 1];
+                    arg0->unk378[j] = gPresetCombos2[arg1][j + 1];
                 }
             }
         } else {
@@ -384,7 +384,7 @@ s32 func_8013CD04(func_8013CD04_Struct *arg0, u8 arg1, u8 arg2) {
             for (j = 0; j < tbl->value; j = (j + 1) & 0xFF) {
                 arg0->unk378[j] = arg0->unk380[j];
             }
-            r = func_8013CC10(arg0, arg0->unk376, n);
+            r = battleComboFindMatch(arg0, arg0->unk376, n);
             if (r != 0) {
                 tbl->data[5] = r & 0xFF;
                 arg0->unk37D = r;
@@ -392,7 +392,7 @@ s32 func_8013CD04(func_8013CD04_Struct *arg0, u8 arg1, u8 arg2) {
             }
         }
         arg0->unk2D9 = *arg0->unk380;
-        arg0->unk2D4 = D_801842A0 + arg0->unk2D9 * 0x1C;
+        arg0->unk2D4 = gTechTable + arg0->unk2D9 * 0x1C;
     } else {
         if (arg0->unk6 == 500) {
             arg0->unk376 = 4;
@@ -407,40 +407,40 @@ s32 func_8013CD04(func_8013CD04_Struct *arg0, u8 arg1, u8 arg2) {
         }
         arg0->unk380 = arg0->unk378;
         *arg0->unk380 = arg0->unk2D9;
-        arg0->unk2D4 = D_801842A0 + arg0->unk2D9 * 0x1C;
+        arg0->unk2D4 = gTechTable + arg0->unk2D9 * 0x1C;
     }
     return 1;
 }
-#undef D_8017DEE4
-#undef D_8017DEEC
-#undef D_8017DEF8
-#undef D_8017DF04
-#undef D_8017DF14
-#undef D_8017DF2C
-#undef D_801842A0
-#undef func_8013CC10
-#undef func_8013CC10_Struct
-#undef func_8013CD04_Struct
-#define D_8017DEE4 D_8017DEE4__func_8013CD04
-#define D_8017DEEC D_8017DEEC__func_8013CD04
-#define D_8017DEF8 D_8017DEF8__func_8013CD04
-#define D_8017DF04 D_8017DF04__func_8013CD04
-#define D_8017DF14 D_8017DF14__func_8013CD04
-#define D_8017DF2C D_8017DF2C__func_8013CD04
-#define D_801842A0 D_801842A0__func_8013CD04
-#define func_8013CC10 func_8013CC10__func_8013CD04
-#undef D_8017DEE4
-#undef D_8017DEEC
-#undef D_8017DEF8
-#undef D_8017DF04
-#undef D_8017DF14
-#undef D_8017DF2C
-#undef D_801842A0
-#undef func_8013CC10
+#undef gPresetCombos2
+#undef gPresetCombos3
+#undef gPresetCombos4
+#undef gPresetCombos5
+#undef gCustomCombosP1
+#undef gCustomCombosP2
+#undef gTechTable
+#undef battleComboFindMatch
+#undef battleComboFindMatch_Struct
+#undef battleComboStart_Struct
+#define gPresetCombos2 gPresetCombos2__battleComboStart
+#define gPresetCombos3 gPresetCombos3__battleComboStart
+#define gPresetCombos4 gPresetCombos4__battleComboStart
+#define gPresetCombos5 gPresetCombos5__battleComboStart
+#define gCustomCombosP1 gCustomCombosP1__battleComboStart
+#define gCustomCombosP2 gCustomCombosP2__battleComboStart
+#define gTechTable gTechTable__battleComboStart
+#define battleComboFindMatch battleComboFindMatch__battleComboStart
+#undef gPresetCombos2
+#undef gPresetCombos3
+#undef gPresetCombos4
+#undef gPresetCombos5
+#undef gCustomCombosP1
+#undef gCustomCombosP2
+#undef gTechTable
+#undef battleComboFindMatch
 
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 
-struct func_8013D09C_Struct {
+struct battleComboNext_Struct {
     u8 pad[0x2D4];
     u8 *unk2D4;
     u8 pad2[1];
@@ -453,30 +453,30 @@ struct func_8013D09C_Struct {
     u8 *unk380;
 };
 
-void func_8013D09C(struct func_8013D09C_Struct *arg0) {
+void battleComboNext(struct battleComboNext_Struct *arg0) {
     u8 t;
     if (arg0->unk377 == 0) {
         arg0->unk375 = arg0->unk375 + 1;
         arg0->unk380 = arg0->unk380 + 1;
         t = *arg0->unk380;
         arg0->unk2D9 = t;
-        arg0->unk2D4 = D_801842A0 + (arg0->unk2D9 & 0xFF) * 0x1C;
+        arg0->unk2D4 = gTechTable + (arg0->unk2D9 & 0xFF) * 0x1C;
         return;
     }
     arg0->unk375 = arg0->unk375 + 1;
     arg0->unk380 = arg0->unk380 + 1;
     *arg0->unk380 = arg0->unk2D9;
-    arg0->unk2D4 = D_801842A0 + arg0->unk2D9 * 0x1C;
+    arg0->unk2D4 = gTechTable + arg0->unk2D9 * 0x1C;
 }
 
 
-struct func_8013D134_Struct {
+struct battleComboEndAtStep_Struct {
     u8 pad[0x375];
     u8 unk375;
     u8 unk376;
 };
 
-void func_8013D134(struct func_8013D134_Struct *arg0) {
+void battleComboEndAtStep(struct battleComboEndAtStep_Struct *arg0) {
     arg0->unk376 = arg0->unk375;
 }
 
@@ -484,7 +484,7 @@ void func_8013D134(struct func_8013D134_Struct *arg0) {
 extern u8 D_8018E2FC[];
 extern u8 D_8018E300[];
 
-u8 *func_8013D140(s32 arg0) {
+u8 *battleTechIconChar(s32 arg0) {
     s32 *p = &arg0;
 
     arg0 &= 0xFF;
@@ -494,64 +494,64 @@ u8 *func_8013D140(s32 arg0) {
     return D_8018E300;
 }
 
-#define D_8017DF14 D_8017DF14__func_8013D16C
-#define D_8017DF2C D_8017DF2C__func_8013D16C
-#define D_801BEB20 D_801BEB20__func_8013D16C
-#define func_8013CC10_Struct func_8013CC10_Struct__func_8013D16C
-#define func_8013D140 func_8013D140__func_8013D16C
-typedef struct func_8013CC10_Struct {
+#define gCustomCombosP1 gCustomCombosP1__battleComboIconString
+#define gCustomCombosP2 gCustomCombosP2__battleComboIconString
+#define gComboIconStrings gComboIconStrings__battleComboIconString
+#define battleComboFindMatch_Struct battleComboFindMatch_Struct__battleComboIconString
+#define battleTechIconChar battleTechIconChar__battleComboIconString
+typedef struct battleComboFindMatch_Struct {
     u8 value;
     u8 data[6];
-} func_8013CC10_Struct;
-extern func_8013CC10_Struct D_8017DF14[];
-extern func_8013CC10_Struct D_8017DF2C[];
-u8 *func_8013D140(s32 arg0);
+} battleComboFindMatch_Struct;
+extern battleComboFindMatch_Struct gCustomCombosP1[];
+extern battleComboFindMatch_Struct gCustomCombosP2[];
+u8 *battleTechIconChar(s32 arg0);
 
 
-extern u8 D_801BEB20[][6];
+extern u8 gComboIconStrings[][6];
 
-u8 *func_8013D16C(u8 arg0, u8 *arg1) {
+u8 *battleComboIconString(u8 arg0, u8 *arg1) {
     u8 *p;
     u8 i;
 
     if (arg1 == D_801BBBF0 + 0x44C) {
-        p = (u8 *)&D_8017DF14[arg0];
+        p = (u8 *)&gCustomCombosP1[arg0];
     } else {
-        p = (u8 *)&D_8017DF2C[arg0];
+        p = (u8 *)&gCustomCombosP2[arg0];
     }
     for (i = 0; i < *p; i++) {
-        D_801BEB20[arg0][i] = *func_8013D140(p[i + 1]);
+        gComboIconStrings[arg0][i] = *battleTechIconChar(p[i + 1]);
     }
-    D_801BEB20[arg0][i] = 0;
-    return D_801BEB20[arg0];
+    gComboIconStrings[arg0][i] = 0;
+    return gComboIconStrings[arg0];
 }
-#undef D_8017DF14
-#undef D_8017DF2C
-#undef D_801BEB20
-#undef func_8013CC10_Struct
-#undef func_8013D140
+#undef gCustomCombosP1
+#undef gCustomCombosP2
+#undef gComboIconStrings
+#undef battleComboFindMatch_Struct
+#undef battleTechIconChar
 
-#define D_8017DEE5 D_8017DEE5__func_8013D268
-#define D_8017DEED D_8017DEED__func_8013D268
-#define D_8017DEF9 D_8017DEF9__func_8013D268
-#define D_8017DF05 D_8017DF05__func_8013D268
-#define D_8017DF14 D_8017DF14__func_8013D268
-#define D_80184140 D_80184140__func_8013D268
-#define func_8013CC10_Struct func_8013CC10_Struct__func_8013D268
-typedef struct func_8013CC10_Struct {
+#define D_8017DEE5 D_8017DEE5__battleComboTechName
+#define D_8017DEED D_8017DEED__battleComboTechName
+#define D_8017DEF9 D_8017DEF9__battleComboTechName
+#define D_8017DF05 D_8017DF05__battleComboTechName
+#define gCustomCombosP1 gCustomCombosP1__battleComboTechName
+#define gTechNames gTechNames__battleComboTechName
+#define battleComboFindMatch_Struct battleComboFindMatch_Struct__battleComboTechName
+typedef struct battleComboFindMatch_Struct {
     u8 value;
     u8 data[6];
-} func_8013CC10_Struct;
-extern func_8013CC10_Struct D_8017DF14[];
+} battleComboFindMatch_Struct;
+extern battleComboFindMatch_Struct gCustomCombosP1[];
 
 
 extern u8 D_8017DEE5[];
 extern u8 D_8017DEED[];
 extern u8 D_8017DEF9[];
 extern u8 D_8017DF05[];
-extern s32 D_80184140[];
+extern s32 gTechNames[];
 
-s32 func_8013D268(u8 a, u8 b, u8 c) {
+s32 battleComboTechName(u8 a, u8 b, u8 c) {
     if (a >= 6) return 0;
     if (a < 2) return 0;
     if (c >= a) return 0;
@@ -561,28 +561,28 @@ s32 func_8013D268(u8 a, u8 b, u8 c) {
         if (a == 4) goto l4;
         if (a != 5) goto d;
         goto l5;
-l2:     return D_80184140[D_8017DEE5[(u32)b * 4 + (u32)c]];
-l3:     return D_80184140[D_8017DEED[(u32)b * 5 + (u32)c]];
-l4:     return D_80184140[D_8017DEF9[(u32)b * 6 + (u32)c]];
-l5:     return D_80184140[D_8017DF05[(u32)b * 7 + (u32)c]];
+l2:     return gTechNames[D_8017DEE5[(u32)b * 4 + (u32)c]];
+l3:     return gTechNames[D_8017DEED[(u32)b * 5 + (u32)c]];
+l4:     return gTechNames[D_8017DEF9[(u32)b * 6 + (u32)c]];
+l5:     return gTechNames[D_8017DF05[(u32)b * 7 + (u32)c]];
 d:      return 0;
     }
-    if (c >= D_8017DF14[b - 2].value) return 0;
-    return D_80184140[D_8017DF14[b - 2].data[c]];
+    if (c >= gCustomCombosP1[b - 2].value) return 0;
+    return gTechNames[gCustomCombosP1[b - 2].data[c]];
 }
 #undef D_8017DEE5
 #undef D_8017DEED
 #undef D_8017DEF9
 #undef D_8017DF05
-#undef D_8017DF14
-#undef D_80184140
-#undef func_8013CC10_Struct
+#undef gCustomCombosP1
+#undef gTechNames
+#undef battleComboFindMatch_Struct
 
 
 
 
 
-typedef struct func_8013D3F8_Struct {
+typedef struct battleComboLinkBonus_Struct {
   u8 pad0[0x2D8];
   u8 unk2D8;
   u8 pad2D9[0x375 - 0x2D9];
@@ -590,10 +590,10 @@ typedef struct func_8013D3F8_Struct {
   u8 pad376;
   u8 unk377[1];
   u8 unk378[1];
-} func_8013D3F8_Struct;
+} battleComboLinkBonus_Struct;
 
 
-s32 func_8013D3F8(func_8013D3F8_Struct *arg0)
+s32 battleComboLinkBonus(battleComboLinkBonus_Struct *arg0)
 {
   s32 var_v1;
   u8 temp_v0;
@@ -608,8 +608,8 @@ s32 func_8013D3F8(func_8013D3F8_Struct *arg0)
     return 0;
   }
   temp_a1 = temp_v0_2;
-  temp_a2 = &D_801842A0[arg0->unk377[temp_a1] * 0x1C];
-  temp_a3 = &D_801842A0[arg0->unk378[temp_v0_2] * 0x1C];
+  temp_a2 = &gTechTable[arg0->unk377[temp_a1] * 0x1C];
+  temp_a3 = &gTechTable[arg0->unk378[temp_v0_2] * 0x1C];
   if (temp_a2[0x1A] == temp_a3[0x1A])
   {
     var_v1 = 5;

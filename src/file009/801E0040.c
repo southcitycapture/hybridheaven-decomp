@@ -7,7 +7,7 @@ const u8 D_801E3FB0[0x58] =
 
 extern void func_8001F74C();
 extern void func_8001F75C();
-extern void func_80005700();
+extern void gobjDestroy();
 extern u16 D_801BCAE0;
 
 typedef struct func_801E0040_StructB {
@@ -62,7 +62,7 @@ void func_801E0040(func_801E0040_StructA *arg0, func_801E0040_StructC **arg1) {
     if (v >= 0x100) v = 0xFF;
     (*arg1)->p->b4B = v;
     if ((arg0->flags & 0x20) || v == 0) {
-        func_80005700(arg0, arg1);
+        gobjDestroy(arg0, arg1);
     }
 }
 
@@ -116,7 +116,7 @@ void func_801E0198(func_801E0198_Obj *arg0, func_801E0198_Outer **arg1) {
     }
     (*arg1)->sub->b = (u8) var_v1;
     if ((arg0->flags & 0x20) || (var_v1 == 0)) {
-        func_80005700(arg0, arg1);
+        gobjDestroy(arg0, arg1);
     }
 }
 
@@ -148,8 +148,8 @@ typedef struct { s32 a[5]; } func_801E0648_S5;
 extern func_801E0648_S5 D_801E2070;
 typedef struct { u16 u0, u2, u4, u6, u8; u8 pad[6]; s32 u10, u14, u18; } func_801E0648_E;
 extern func_801E0648_E D_801E2118[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 resFindFile(u16);
 extern void *func_8012C4D0(s32, func_801E0648_S5, s32);
 extern void func_8012C89C(void *, s32, u16, u16);
@@ -192,8 +192,8 @@ s32 func_801E02DC(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
         obj->s3C = 0;
         sp3C = D_80164F40;
         sp3C.a[1] = D_801E2118[arg16].u10;
-        func_80005E44(obj, &sp3C);
-        func_80006214(obj);
+        dobjCreate(obj, &sp3C);
+        gobjCollectDobjs(obj);
         obj->mid->inner->f4 = arg0;
         obj->mid->inner->f8 = arg1;
         obj->mid->inner->fC = arg2;
@@ -263,8 +263,8 @@ s32 func_801E0648(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f3
             o->f2C |= 0x60;
             sp3C = D_80164F40;
             sp3C.a[1] = D_801E2118[arg8].u10;
-            func_80005E44(o, &sp3C);
-            func_80006214(o);
+            dobjCreate(o, &sp3C);
+            gobjCollectDobjs(o);
             o->m->in->f4 = arg0;
             o->m->in->f8 = arg1;
             o->m->in->fC = arg2;

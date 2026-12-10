@@ -7,7 +7,7 @@ struct func_8021DEA8_Actor {
     u8 pad22[0x5C - 0x22];
     struct func_8021DEA8_Actor *unk5C;
 };
-struct func_80220F60_Struct {
+struct battleFighterStartCommand11_Struct {
     u8 pad0[0xDC];
     s32 unkDC;
     u8 pad1[0xEC - 0xE0];
@@ -15,7 +15,7 @@ struct func_80220F60_Struct {
     u8 pad2[0x1031 - 0xF0];
     u8 unk1031;
 };
-extern struct func_80220F60_Struct D_801BBBF0;
+extern struct battleFighterStartCommand11_Struct D_801BBBF0;
 extern u8 D_8022560C(void *);
 
 

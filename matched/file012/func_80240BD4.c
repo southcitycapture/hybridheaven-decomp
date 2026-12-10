@@ -3,7 +3,7 @@ typedef struct func_80240BD4_StructA { u8 pad[0x20]; u16 w20; u8 pad22[2]; f32 f
 typedef struct func_80240BD4_StructB { u8 pad[8]; u8 b8; u8 b9; } func_80240BD4_StructB;
 extern s32 func_80010550(s32 a0, void *a1);
 extern u16 func_80011590(u16 a0);
-extern void func_8013B808(void *a0, s32 a1, u8 a2);
+extern void modelPlayVoiceResetExtra(void *a0, s32 a1, u8 a2);
 extern void func_80226710(void *, u16, f32);
 extern u8 D_80248C48[];
 extern u16 D_80249500;
@@ -23,10 +23,10 @@ void func_80240BD4(func_802408F0_Struct *arg0, s32 arg1) {
         } else if ((D_80249500 == 6) || (D_80249500 == 7)) {
             func_80226710(arg0, 0x5D7, 1.0f);
         } else {
-            func_8013B808(arg0, arg1, sb->b9);
+            modelPlayVoiceResetExtra(arg0, arg1, sb->b9);
         }
     }
     if (func_80010550(arg1, sa) != 0) {
-        func_800058DC(arg0, (void *)func_80240D98);
+        gobjSetMidProc(arg0, (void *)func_80240D98);
     }
 }

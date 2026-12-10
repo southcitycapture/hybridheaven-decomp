@@ -43,6 +43,6 @@ void func_802453FC(func_802453FC_StructA *arg0, s32 arg1) {
         func_8011AAF4(D_80258780, 0x218, arg0, 0, 1, 0.0f, D_801BBBF0.f1E8, D_801BBBF0.f1EC, D_801BBBF0.f1F0, 0.0f, D_801BBBF0.f1F4, D_801BBBF0.f1F8, D_801BBBF0.f1FC, 0.0f, 35.0f, -1, -1);
         func_801FBB30();
         arg0->h3C = 0;
-        func_800058DC(arg0, func_80245588);
+        gobjSetMidProc(arg0, func_80245588);
     }
 }

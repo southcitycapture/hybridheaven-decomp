@@ -10,13 +10,13 @@ typedef struct func_801D6280_StructO { u8 p[4]; func_801D6280_StructN *node; } f
 extern u8 D_801BBBF0[];
 #define global ((func_801D6280_StructG *)D_801BBBF0)
 extern func_801D6280_StructO D_8008DA88;
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_80126944();
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
-extern s32 func_80130F74(f32 *);
-extern void func_801311F8(u16 *,f32 *,s32,s32,s32);
+extern s32 mathVecNormalize(f32 *);
+extern void mathEulerOnNormal(u16 *,f32 *,s32,s32,s32);
 void func_801D6280(func_801D6280_StructA *arg0, func_801D6280_StructN **arg1) {
     func_801D6280_StructB *bounds;
     func_801D6280_StructN *node;
@@ -92,18 +92,18 @@ void func_801D6280(func_801D6280_StructA *arg0, func_801D6280_StructN **arg1) {
             vec[0]=global->vec[0];
             vec[1]=global->vec[1];
             vec[2]=global->vec[2];
-            func_80130F74(vec);
+            mathVecNormalize(vec);
             ry=(arg0->inner->node->pos->ry >> 3)&0xFFFF;
-            func_801311F8(angles,vec,0,ry,0);
+            mathEulerOnNormal(angles,vec,0,ry,0);
             for (i=0; i<3; ) { p=&angles[i++]; *p=(u32)((f64)(u32)*p*0.3515625); }
             (*arg1)->out->rx=(s32)((angles[0]+0x10E)/0.0439453125);
             (*arg1)->out->ry=(s32)((f64)(u32)angles[1]/0.0439453125);
             (*arg1)->out->rz=(s32)((f64)(u32)angles[2]/0.0439453125);
             mode=func_80126944();
             if (mode==1 && bounds->flag != 0) {
-                func_80006214(arg0->inner);
+                gobjCollectDobjs(arg0->inner);
                 alpha=(D_8008DA88.node->pos->alpha*0xC0)/255;
-                func_80006214(arg0);
+                gobjCollectDobjs(arg0);
                 (*arg1)->out->alpha=alpha; return;
             }
             (*arg1)->out->alpha=0xC0; return;

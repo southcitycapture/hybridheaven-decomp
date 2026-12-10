@@ -65,7 +65,7 @@ typedef struct func_80241C34_StructCamOwner {
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern void func_8012CF8C(void *, void *, s32, s32);
 extern void func_801FBB30(void);
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern void func_8012C89C(void *, s32, s32, s32);
 void func_802441AC(void);
 extern struct func_802441AC_Struct D_801BBBF0;
@@ -100,22 +100,22 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
 
     sp70 = *(func_80241C34_StructCmd *)D_80164F40;
     sp70.unk4 = 0x80000900;
-    func_80005E44(arg0, &sp70);
+    dobjCreate(arg0, &sp70);
     sp70.unk4 = 0x80000900;
-    func_80005E44(arg0, &sp70);
+    dobjCreate(arg0, &sp70);
     sp70.unk4 = 0x80000900;
-    func_80005E44(arg0, &sp70);
+    dobjCreate(arg0, &sp70);
     sp70.unk4 = 0x80000900;
-    func_80005E44(arg0, &sp70);
+    dobjCreate(arg0, &sp70);
     sp70.unk4 = 0x80000300;
-    func_80005E44(arg0, &sp70);
+    dobjCreate(arg0, &sp70);
     sp70.unk4 = 0x80000900;
-    func_80005E44(arg0, &sp70);
+    dobjCreate(arg0, &sp70);
     sp70.unk4 = 0x80000900;
-    func_80005E44(arg0, &sp70);
+    dobjCreate(arg0, &sp70);
     sp70.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp70);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp70);
+    gobjCollectDobjs(arg0);
 
     func_8012C89C(arg0, 0, 0x303, 0);
     arg1[0]->unk30->unk24 |= 0x400;
@@ -227,7 +227,7 @@ void func_80241C34(func_80241C34_StructSelf *arg0, func_80241C34_StructNode **ar
     func_8011AAF4(D_8025C324, 0x214, arg0, 0, 1, 0.0f, -65.0f, (-2361.0f), 15.0f, 0.0f, -76.0f, (-2370.0f), 0.0f, 0.0f, 35.0f, -1, -1);
     func_802441AC();
     func_801FBB30();
-    func_80020718(0x194);
-    func_80020718(0x6C6);
-    func_800058DC(arg0, func_8024245C);
+    sndPlay(0x194);
+    sndPlay(0x6C6);
+    gobjSetMidProc(arg0, func_8024245C);
 }

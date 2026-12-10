@@ -17,7 +17,7 @@ typedef struct func_8022B4A4_StructEntry {
     u32 unk30;
 } func_8022B4A4_StructEntry;
 
-extern void func_80005700();
+extern void gobjDestroy();
 extern func_8022B4A4_StructBase D_801BBBF0;
 extern func_8022B4A4_StructEntry D_801BC03C;
 extern func_8022B4A4_StructEntry D_801BC3D8;
@@ -31,6 +31,6 @@ void func_8022B4A4(func_8022B4A4_StructArg *arg0, s32 arg1) {
         var_v0 = &D_801BC3D8;
     }
     if ((((var_v0->unk30 * 2) >> 0x1E) != 0) || (D_801BBBF0.unk1031 == 0xE)) {
-        func_80005700();
+        gobjDestroy();
     }
 }

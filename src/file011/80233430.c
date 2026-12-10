@@ -54,7 +54,7 @@ const u8 D_8023FCF0[0x778] =
 #define func_8001DFFC func_8001DFFC__func_80233430
 #define func_8001EAD0 func_8001EAD0__func_80233430
 #define func_8001EB64 func_8001EB64__func_80233430
-#define func_801085D4 func_801085D4__func_80233430
+#define colLineAnyHit colLineAnyHit__func_80233430
 
 
 typedef struct func_80233430_StructB {
@@ -71,12 +71,12 @@ extern u8 D_8023E390;
 #define direction D_8023E390
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern void *func_801085D4(s32, f32, f32, f32, f32, f32, f32);
+extern void *colLineAnyHit(s32, f32, f32, f32, f32, f32, f32);
 extern void func_8001DFFC(s32, s32, s32, char *, ...);
 
 #define POS D_801BBCD8->unk2C
 #define PROJECT(n,a) x##n = POS->x - func_8001EB64(a)*arg1; z##n = POS->z - func_8001EAD0(a)*arg1
-#define PROBE(n) p##n = func_801085D4(1,POS->x,POS->y,POS->z,x##n,arg2,z##n)
+#define PROBE(n) p##n = colLineAnyHit(1,POS->x,POS->y,POS->z,x##n,arg2,z##n)
 #define SELECT(p,a) if (p == NULL) { *arg4 = a; }
 #define MARK(n) (direction == n ? "*" : " ")
 #define CLEAR(a,b,c) (a == NULL && b == NULL && c == NULL)
@@ -297,5 +297,5 @@ void func_80233430(s16 arg0, f32 arg1, f32 arg2, s32 arg3, s16 *arg4) {
 #undef func_8001DFFC
 #undef func_8001EAD0
 #undef func_8001EB64
-#undef func_801085D4
+#undef colLineAnyHit
 

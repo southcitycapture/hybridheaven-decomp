@@ -102,6 +102,8 @@ class Script(unittest.TestCase):
         self.assertIn("    .file009 file008_VRAM_END :", out)
         self.assertIn("    .file057 (0x8038F7E0 - __shift_alloc_file057) :", out)    # top of memory: TOP - allocation
         self.assertIn("__shift_alloc_file057 = MAX(0x36FC0, ALIGN(SIZEOF(.file057) + SIZEOF(.file058), 0x10));", out)
+        self.assertIn("__shift_alloc_file099 = MAX(0x4000, (ALIGN(SIZEOF(.file099), 0x10) > 0xFFFF ? "
+                      "ALIGN(ALIGN(SIZEOF(.file099), 0x10), 0x10000) : ALIGN(SIZEOF(.file099), 0x10)));", out)
         self.assertIn("    .file058 file057_VRAM_END :", out)
         self.assertIn("__shift_region_file002 = ALIGN(main_VRAM_END, 0x40);", out)
         self.assertIn('__shift_capacity_file058 = ASSERT(file058_VRAM_END <= 0x8038F7E0', out)
@@ -120,9 +122,12 @@ class Script(unittest.TestCase):
         self.assertEqual(SF.encode("lo", 0x35290DC0, 0x80DC0), 0x35290DC0)
         self.assertEqual(SF.encode("ahi", 0x3C080000, 0x8005DBD0), 0x3C088006)    # %hi carries
         self.assertEqual(SF.encode("word", 0, 0x80001234), 0x80001234)
-        self.assertEqual(SF.encode("simm", 0x24044000, 0x4400), 0x24044400)        # li a0, size (addiu)
-        self.assertEqual(SF.encode("uimm", 0x3404C000, 0xC400), 0x3404C400)        # li a0, size (ori)
-        self.assertRaises(ValueError, SF.encode, "simm", 0x24044000, 0x8000)      # no longer fits one addiu
+        self.assertEqual(SF.encode("li", 0x24044000, 0x4400), 0x24044400)          # li a0, size: addiu kept
+        self.assertEqual(SF.encode("li", 0x24044000, 0x8000), 0x34048000)          # past 0x7FFF: ori a0, zero
+        self.assertEqual(SF.encode("li", 0x3404C000, 0xC400), 0x3404C400)          # ori stays ori
+        self.assertEqual(SF.encode("li", 0x3404C000, 0x20000), 0x3C040002)         # a multiple of 0x10000: lui a0
+        self.assertRaises(ValueError, SF.encode, "li", 0x24044000, 0x10010)       # no single instruction
+        self.assertEqual(SF.encode("j26", 0x0C000000, 0x8038D9D8), 0x0C0E3676)     # jal target
 
     def test_graph_proven(self):
         g = SB.Graph(json.load(open(os.path.join(SB.HH, "tools/hh/overlay_graph.json"))))
@@ -221,15 +226,17 @@ class Built(unittest.TestCase):
         if newer: self.skipTest("build/shift/fixups.json is older than %s: stale image, run make SHIFT=1" % ", ".join(newer))
         why = {f["why"] for f in json.load(open(fj))}
         self.assertIn("table (D_801D8C00 index 10) file025->file036", why)       # cutscene k is file026 + k
-        self.assertIn("table (D_801760C0 index 164) file008->file054", why)      # a descriptor: room 64's objects
-        self.assertIn("table (D_801760C0 index 6) file008->file024", why)        # data, not file009's function
+        self.assertIn("table (gPlacementTypeDescs index 164) file008->file054", why)      # a descriptor: room 64's objects
+        self.assertIn("table (gPlacementTypeDescs index 6) file008->file024", why)        # data, not file009's function
         self.assertIn("table (gRoomTable index 0) file008->file013", why)        # room 0's script
         self.assertIn("table (gRoomTable index 101) file008->file023", why)      # into the data-only file023
         self.assertIn("self pointer (file023 is data)", why)                     # its own table, in the stage slot
         self.assertIn("ram table file023 start", why)
-        self.assertIn("table (D_801760C0 index 38) file008->file100", why)        # {0x9090, 0x80000000, 0, file100 func}
-        for seg, fn in (("file055", "func_801079B0"), ("file056", "func_8021D624"), ("file057", "func_8021B200"),
-                        ("file099", "func_801237AC"), ("file100", "func_801256C4")):
+        self.assertIn("table (gPlacementTypeDescs index 38) file008->file100", why)
+        self.assertIn("switch case site file011->file073 (D_8038DC30)", why)     # case 0xF0's own site, not file058's
+        self.assertIn("switch case site file011->file071 (func_8038D9D8)", why)  # case 0x5C's jal        # {0x9090, 0x80000000, 0, file100 func}
+        for seg, fn in (("file055", "bootStartLogo"), ("file056", "battleExitAllocFieldSlot"), ("file057", "battleMgrAllocMotionSlot"),
+                        ("file099", "baseInitFromSelect"), ("file100", "roomLoadStageExtraFile")):
             self.assertIn("allocation size of %s in %s" % (seg, fn), why)      # the loader's literal, from the link
 
     def test_play_expand(self):

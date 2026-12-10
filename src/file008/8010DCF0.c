@@ -1,54 +1,54 @@
 #include "common.h"
 
 
-extern s32 func_80005670(void *, void *);
-extern void func_800058DC(void *, void *);
+extern s32 gobjCreateChild(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern u8 D_8016372C[];
 extern u8 D_80163718[];
 extern s32 D_801BBE3C;
 extern s32 D_801BBE40;
-extern void func_8010DD4C(s32 arg0, s32 arg1);
+extern void camChangeMain(s32 arg0, s32 arg1);
 
-void func_8010DCF0(void *arg0, s32 arg1) {
-    D_801BBE3C = func_80005670(arg0, D_8016372C);
-    D_801BBE40 = func_80005670(arg0, D_80163718);
-    func_800058DC(arg0, func_8010DD4C);
+void camChangeInit(void *arg0, s32 arg1) {
+    D_801BBE3C = gobjCreateChild(arg0, D_8016372C);
+    D_801BBE40 = gobjCreateChild(arg0, D_80163718);
+    gobjSetMidProc(arg0, camChangeMain);
 }
 
-#define D_801636F0 D_801636F0__func_8010DD4C
-#define D_801636F4 D_801636F4__func_8010DD4C
-#define D_801636F8 D_801636F8__func_8010DD4C
-#define D_801636FC D_801636FC__func_8010DD4C
-#define D_80163700 D_80163700__func_8010DD4C
-#define D_80163750 D_80163750__func_8010DD4C
-#define D_801637D4 D_801637D4__func_8010DD4C
-#define D_801638A0 D_801638A0__func_8010DD4C
-#define D_80163990 D_80163990__func_8010DD4C
-#define D_80163A24 D_80163A24__func_8010DD4C
-#define D_80163AD0 D_80163AD0__func_8010DD4C
-#define D_80163B40 D_80163B40__func_8010DD4C
-#define D_80163BB0 D_80163BB0__func_8010DD4C
-#define D_80163C2C D_80163C2C__func_8010DD4C
-#define D_801BBBF0 D_801BBBF0__func_8010DD4C
-#define D_801BBF0A D_801BBF0A__func_8010DD4C
-#define gobjReplace gobjReplace__func_8010DD4C
-#define func_8001EAD0 func_8001EAD0__func_8010DD4C
-#define func_8001EB64 func_8001EB64__func_8010DD4C
-#define func_8010843C func_8010843C__func_8010DD4C
-#define func_8010E668 func_8010E668__func_8010DD4C
-#define func_8011A0F0 func_8011A0F0__func_8010DD4C
-void func_8010E668(s32 arg0, s32 arg1);
+#define D_801636F0 D_801636F0__camChangeMain
+#define D_801636F4 D_801636F4__camChangeMain
+#define D_801636F8 D_801636F8__camChangeMain
+#define D_801636FC D_801636FC__camChangeMain
+#define D_80163700 D_80163700__camChangeMain
+#define gCamDescFix gCamDescFix__camChangeMain
+#define gCamDescFree gCamDescFree__camChangeMain
+#define gCamDescDanjon gCamDescDanjon__camChangeMain
+#define gCamDescBattle gCamDescBattle__camChangeMain
+#define gCamDescFree2 gCamDescFree2__camChangeMain
+#define gCamDescFixPan gCamDescFixPan__camChangeMain
+#define gCamDescRail gCamDescRail__camChangeMain
+#define gCamDescFixChase gCamDescFixChase__camChangeMain
+#define gCamDescBattle2p gCamDescBattle2p__camChangeMain
+#define D_801BBBF0 D_801BBBF0__camChangeMain
+#define D_801BBF0A D_801BBF0A__camChangeMain
+#define gobjReplace gobjReplace__camChangeMain
+#define func_8001EAD0 func_8001EAD0__camChangeMain
+#define func_8001EB64 func_8001EB64__camChangeMain
+#define func_8010843C func_8010843C__camChangeMain
+#define camChangeNoCallback camChangeNoCallback__camChangeMain
+#define camGetRoll camGetRoll__camChangeMain
+void camChangeNoCallback(s32 arg0, s32 arg1);
 
 
-typedef struct func_8010DD4C_StructObj {
+typedef struct camChangeMain_StructObj {
     u8 pad0[0x1C];
     void (*callback)(s32, s32);
     u8 pad20[0xC];
     f32 *data;
-} func_8010DD4C_StructObj;
+} camChangeMain_StructObj;
 
 
-typedef struct func_8010DD4C_StructState {
+typedef struct camChangeMain_StructState {
     u8 pad0[0x32];
     s16 angle;                                  /* 0x32 */
     u8 pad34[0x4C];
@@ -56,13 +56,13 @@ typedef struct func_8010DD4C_StructState {
     u8 pad82[0x1C];
     u16 held;                                   /* 0x9E */
     u8 padA0[0x40];
-    func_8010DD4C_StructObj *obj;               /* 0xE0 */
+    camChangeMain_StructObj *obj;               /* 0xE0 */
     u8 padE4[4];
-    func_8010DD4C_StructObj *camera;            /* 0xE8 */
+    camChangeMain_StructObj *camera;            /* 0xE8 */
     u8 padEC[0xAC];
     Vec3f pos;                                 /* 0x198 */
     u8 pad1A4[0xA8];
-    func_8010DD4C_StructObj *controller;        /* 0x24C */
+    camChangeMain_StructObj *controller;        /* 0x24C */
     u8 pad250[0x48];
     u8 active;                                  /* 0x298 */
     u8 pad299;
@@ -87,28 +87,28 @@ typedef struct func_8010DD4C_StructState {
     u8 target;                                  /* 0x3A6 */
     u8 pad3A7;
     Vec3f tpos;                                /* 0x3A8 */
-} func_8010DD4C_StructState;
+} camChangeMain_StructState;
 
-extern func_8010DD4C_StructState D_801BBBF0;
+extern camChangeMain_StructState D_801BBBF0;
 extern u8 D_801636F0;
 extern u8 D_801636F4;
 extern u8 D_801636F8;
 extern u8 D_801636FC;
 extern u8 D_80163700;
-extern u8 D_80163750[];
-extern u8 D_801637D4[];
-extern u8 D_801638A0[];
-extern u8 D_80163990[];
-extern u8 D_80163A24[];
-extern u8 D_80163AD0[];
-extern u8 D_80163B40[];
-extern u8 D_80163BB0[];
-extern u8 D_80163C2C[];
+extern u8 gCamDescFix[];
+extern u8 gCamDescFree[];
+extern u8 gCamDescDanjon[];
+extern u8 gCamDescBattle[];
+extern u8 gCamDescFree2[];
+extern u8 gCamDescFixPan[];
+extern u8 gCamDescRail[];
+extern u8 gCamDescFixChase[];
+extern u8 gCamDescBattle2p[];
 extern u8 D_801BBF0A[];
 extern f32 func_8001EB64(s16);
 extern f32 func_8001EAD0(s16);
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern void func_8011A0F0(void *);
+extern void camGetRoll(void *);
 extern void gobjReplace(void *, void *);
 
 #define S D_801BBBF0
@@ -119,7 +119,7 @@ extern void gobjReplace(void *, void *);
     S.at[0][0] = S.at[0][1]; S.at[1][0] = S.at[1][1]; S.at[2][0] = S.at[2][1]; \
     S.zoom[0] = S.zoom[1]; S.rot[0] = S.rot[1]
 
-void func_8010DD4C(s32 arg0, s32 arg1)
+void camChangeMain(s32 arg0, s32 arg1)
 {
     static s8 D_80163740 = 2;
     static s8 D_80163744 = -1;
@@ -227,24 +227,24 @@ void func_8010DD4C(s32 arg0, s32 arg1)
             S.at[1][0] = S.camera->data[16];
             S.at[2][0] = S.camera->data[17];
             S.zoom[0] = S.camera->data[7];
-            func_8011A0F0(D_801BBF0A);
+            camGetRoll(D_801BBF0A);
         }
     }
     S.mode = D_80163740;
     switch (D_80163740) {
     case -1:
-        S.controller->callback = func_8010E668;
+        S.controller->callback = camChangeNoCallback;
         S.requested = 0;
         break;
-    case 0: gobjReplace(S.controller, D_80163750); break;
-    case 1: gobjReplace(S.controller, D_801637D4); break;
-    case 2: gobjReplace(S.controller, D_801638A0); break;
-    case 3: gobjReplace(S.controller, D_80163990); break;
-    case 4: gobjReplace(S.controller, D_80163A24); break;
-    case 5: gobjReplace(S.controller, D_80163AD0); break;
-    case 6: gobjReplace(S.controller, D_80163B40); break;
-    case 7: gobjReplace(S.controller, D_80163BB0); break;
-    case 8: gobjReplace(S.controller, D_80163C2C); break;
+    case 0: gobjReplace(S.controller, gCamDescFix); break;
+    case 1: gobjReplace(S.controller, gCamDescFree); break;
+    case 2: gobjReplace(S.controller, gCamDescDanjon); break;
+    case 3: gobjReplace(S.controller, gCamDescBattle); break;
+    case 4: gobjReplace(S.controller, gCamDescFree2); break;
+    case 5: gobjReplace(S.controller, gCamDescFixPan); break;
+    case 6: gobjReplace(S.controller, gCamDescRail); break;
+    case 7: gobjReplace(S.controller, gCamDescFixChase); break;
+    case 8: gobjReplace(S.controller, gCamDescBattle2p); break;
     default:
         (void)D_80163740;
         break;
@@ -261,26 +261,26 @@ void func_8010DD4C(s32 arg0, s32 arg1)
 #undef D_801636F8
 #undef D_801636FC
 #undef D_80163700
-#undef D_80163750
-#undef D_801637D4
-#undef D_801638A0
-#undef D_80163990
-#undef D_80163A24
-#undef D_80163AD0
-#undef D_80163B40
-#undef D_80163BB0
-#undef D_80163C2C
+#undef gCamDescFix
+#undef gCamDescFree
+#undef gCamDescDanjon
+#undef gCamDescBattle
+#undef gCamDescFree2
+#undef gCamDescFixPan
+#undef gCamDescRail
+#undef gCamDescFixChase
+#undef gCamDescBattle2p
 #undef D_801BBBF0
 #undef D_801BBF0A
 #undef gobjReplace
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8010843C
-#undef func_8010E668
-#undef func_8011A0F0
+#undef camChangeNoCallback
+#undef camGetRoll
 
 
-void func_8010E668(s32 arg0, s32 arg1) {
+void camChangeNoCallback(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;

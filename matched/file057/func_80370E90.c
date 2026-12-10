@@ -1,7 +1,7 @@
 #include "common.h"
 
 extern void func_8037118C();
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern void *func_801CE1C8(void *, int, f32, f32, f32, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, int, f32, f32, f32, f32, int);
 
 typedef struct func_80370E90_StructObj {
@@ -45,7 +45,7 @@ void func_80370E90(void *arg0, int arg1) {
         break;
     default:
         ((func_80370E90_StructObj *)arg0)->unk4C = 0x8000;
-        func_800058DC(arg0, func_8037118C);
+        gobjSetMidProc(arg0, func_8037118C);
         return;
     }
     func_801CE1C8(arg0, 0xE, x, y, z, r, g, b, a, r2, 0, b2, a, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0x18, 0.05f, 0.05f, 0.05f, 1.5f, 1);
@@ -55,5 +55,5 @@ void func_80370E90(void *arg0, int arg1) {
     if (v >= 3) {
         func_801CE1C8(arg0, 0xE, x, y, z, 0xE0, 0, 0, 0x80, 0xFF, 0, 0, 0x80, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0x18, 0.05f, 0.05f, 0.05f, 5.0f, 1);
     }
-    func_800058DC(arg0, func_8037118C);
+    gobjSetMidProc(arg0, func_8037118C);
 }

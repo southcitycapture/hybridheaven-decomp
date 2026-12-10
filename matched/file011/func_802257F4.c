@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 func_80108480(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 void func_80225724(f32 *arg0, f32 *arg1);
 
 
@@ -26,7 +26,7 @@ s32 func_802257F4(s32 arg0_, s16 arg1, s16 arg2) {
     sp4C = (f32) ((f64) arg0->unk8 + 10.0);
     sp48 = D_8001EAD0(arg0->unk12);
     sp44 = D_8001EB64(arg0->unk12);
-    if (func_80108480(arg0->unk4 + sp44 * (f32) arg1, sp4C, arg0->unkC - sp48 * (f32) arg1, arg0->unk4 + sp44 * (f32) arg2, sp4C, arg0->unkC - sp48 * (f32) arg2)) {
+    if (colLineTestBattle(arg0->unk4 + sp44 * (f32) arg1, sp4C, arg0->unkC - sp48 * (f32) arg1, arg0->unk4 + sp44 * (f32) arg2, sp4C, arg0->unkC - sp48 * (f32) arg2)) {
         t = (f32) (s16) (arg1 - arg2);
         sp40 = t * sp44;
         sp3C = -sp48 * t;

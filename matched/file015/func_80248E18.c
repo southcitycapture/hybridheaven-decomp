@@ -14,8 +14,8 @@ struct func_8024A434_StructBBF0 {
 extern struct func_8024A434_StructBBF0 D_801BBBF0;
 #define G(o) (*(f32 *)((u8 *)&D_801BBBF0 + (o)))
 #define P(T, o) (*(T *)((u8 *)arg0 + (o)))
-extern void func_800058DC(void *, void *);
-extern void func_80020718(s32);
+extern void gobjSetMidProc(void *, void *);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 s32 func_80133A24(s32);
 extern s32 func_801518D4(u8, u8, s32);
@@ -37,9 +37,9 @@ void func_80248E18(void *arg0, s32 arg1) {
                 P(u16, 0x3C) = 0;
                 P(f32, 0x94) = 4.0f;
                 P(f32, 0x98) = 4.0f;
-                func_80020718(0x1BC);
+                sndPlay(0x1BC);
                 func_801518D4(0, 6, 0xF);
-                func_800058DC(arg0, (void *)func_80248F7C);
+                gobjSetMidProc(arg0, (void *)func_80248F7C);
             }
         }
     }

@@ -8,11 +8,11 @@ extern s16 D_801BBD82;
 extern s16 D_801BBD84;
 extern s32 D_801268F4(s32);
 extern s32 D_80135E60(void *, f32, s32, f32);
-extern s32 D_8017AC24[];
+extern s32 gSignMessages[];
 extern s32 func_800178E8();
 extern s32 func_8001EF38(f32, f32);
 extern s32 func_80126CC0(s32, void *);
-extern s32 func_80135E60(void *, f32, s32, f32);
+extern s32 obj024PlayerInFront(void *, f32, s32, f32);
 extern s32 func_8013D4A0(s32, s32);
 extern s32 func_80150584();
 extern s8 D_801BBC06;
@@ -21,89 +21,89 @@ extern u8 D_80217F5C[];
 extern u8 D_80217FB0[];
 extern u8 func_80126EAC[];
 extern void obj024Main();
-extern void func_80005700(s32 arg0);
-extern void func_800058DC();
+extern void gobjDestroy(s32 arg0);
+extern void gobjSetMidProc();
 extern void func_800179B0();
 extern void func_80020744();
 extern s32 func_801268F4(s32);
 extern void func_80133980(u32 arg0);
-extern void func_80135E54();
-extern void func_80136000();
-extern void func_801362DC();
-extern void func_80136354();
-extern void func_801363C8();
-extern void func_8013643C();
-extern void func_801364B4();
-extern void func_801364F4();
-extern void func_801367C8(u8 *arg0, void *arg1);
-extern void func_80136840();
-extern void func_80136898();
-extern void func_80136900();
-extern void func_80136978(s32 arg0, s32 arg1);
-extern void func_801369B8();
-extern void func_80136C68(s32 arg0, s32 arg1);
-extern void func_80136D7C(s32 arg0, s32 arg1);
+extern void obj024TriggerDone();
+extern void obj024PanelWait();
+extern void obj024PanelStartUse();
+extern void obj024PanelUse();
+extern void obj024PanelEnd();
+extern void obj024PanelWaitLeave();
+extern void obj024PanelRelease();
+extern void obj024Panel2Wait();
+extern void obj024Panel2StartUse(u8 *arg0, void *arg1);
+extern void obj024Panel2Use();
+extern void obj024Panel2End();
+extern void obj024Panel2WaitLeave();
+extern void obj024Panel2Release(s32 arg0, s32 arg1);
+extern void obj024SignWait();
+extern void obj024SignRelease(s32 arg0, s32 arg1);
+extern void obj024ViewZoneIdle(s32 arg0, s32 arg1);
 
 
 
 void obj024Init(s32 arg0, s32 arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
-        func_800058DC(arg0, obj024Main);
+        gobjSetMidProc(arg0, obj024Main);
     }
 }
 
 #define D_80164F40 D_80164F40__obj024Main
-#define D_80171CEC D_80171CEC__obj024Main
+#define gKindTable gKindTable__obj024Main
 #define D_8017AE98 D_8017AE98__obj024Main
 #define D_801BBBF0 D_801BBBF0__obj024Main
-#define func_8000522C func_8000522C__obj024Main
+#define resSegToAddr resSegToAddr__obj024Main
 #define func_80005F6C func_80005F6C__obj024Main
-#define func_80006214 func_80006214__obj024Main
+#define gobjCollectDobjs gobjCollectDobjs__obj024Main
 #define func_8000C3B0 func_8000C3B0__obj024Main
 #define func_8012636C func_8012636C__obj024Main
 #define func_8012C784 func_8012C784__obj024Main
-#define func_80135DD8 func_80135DD8__obj024Main
-#define func_80135DE4 func_80135DE4__obj024Main
-#define func_80135DE4_Struct func_80135DE4_Struct__obj024Main
-#define func_80135DE4_StructInner func_80135DE4_StructInner__obj024Main
-#define func_801362DC_StructBBBF0 func_801362DC_StructBBBF0__obj024Main
-#define func_80136CA8 func_80136CA8__obj024Main
-#define func_80136CA8_Struct func_80136CA8_Struct__obj024Main
-#define func_80136CA8_StructInner func_80136CA8_StructInner__obj024Main
-#define func_80136DC4 func_80136DC4__obj024Main
-typedef struct func_801362DC_StructBBBF0 {
+#define obj024Idle obj024Idle__obj024Main
+#define obj024TriggerMain obj024TriggerMain__obj024Main
+#define obj024TriggerMain_Struct obj024TriggerMain_Struct__obj024Main
+#define obj024TriggerMain_StructInner obj024TriggerMain_StructInner__obj024Main
+#define obj024PanelStartUse_StructBBBF0 obj024PanelStartUse_StructBBBF0__obj024Main
+#define obj024ViewZoneMain obj024ViewZoneMain__obj024Main
+#define obj024ViewZoneMain_Struct obj024ViewZoneMain_Struct__obj024Main
+#define obj024ViewZoneMain_StructInner obj024ViewZoneMain_StructInner__obj024Main
+#define obj024ViewZoneUnload obj024ViewZoneUnload__obj024Main
+typedef struct obj024PanelStartUse_StructBBBF0 {
     u8 pad0[0xF00];
     s16 unkF00;
     u8 pad1[0x6];
     f32 unkF08;
     u8 pad2[0x4];
     s32 unkF10;
-} func_801362DC_StructBBBF0;
-extern func_801362DC_StructBBBF0 D_801BBBF0;
-extern void func_80135DD8(s32 arg0, s32 arg1);
-typedef struct func_80135DE4_StructInner {
+} obj024PanelStartUse_StructBBBF0;
+extern obj024PanelStartUse_StructBBBF0 D_801BBBF0;
+extern void obj024Idle(s32 arg0, s32 arg1);
+typedef struct obj024TriggerMain_StructInner {
     u8 pad0[0x14];
     u32 unk14;
-} func_80135DE4_StructInner;
-typedef struct func_80135DE4_Struct {
+} obj024TriggerMain_StructInner;
+typedef struct obj024TriggerMain_Struct {
     u8 pad0[0x38];
-    func_80135DE4_StructInner *unk38;
+    obj024TriggerMain_StructInner *unk38;
     u8 pad1[0x54];
     u16 unk90;
-} func_80135DE4_Struct;
-extern void func_80135DE4(func_80135DE4_Struct *arg0, s32 arg1);
-typedef struct func_80136CA8_StructInner {
+} obj024TriggerMain_Struct;
+extern void obj024TriggerMain(obj024TriggerMain_Struct *arg0, s32 arg1);
+typedef struct obj024ViewZoneMain_StructInner {
     u8 pad[0x10];
     s32 unk10;
     u32 unk14;
     u32 unk18;
-} func_80136CA8_StructInner;
-typedef struct func_80136CA8_Struct {
+} obj024ViewZoneMain_StructInner;
+typedef struct obj024ViewZoneMain_Struct {
     u8 pad[0x38];
-    func_80136CA8_StructInner *unk38;
-} func_80136CA8_Struct;
-extern void func_80136CA8(func_80136CA8_Struct *arg0, s32 arg1);
-extern void func_80136DC4(s32 arg0, s32 arg1);
+    obj024ViewZoneMain_StructInner *unk38;
+} obj024ViewZoneMain_Struct;
+extern void obj024ViewZoneMain(obj024ViewZoneMain_Struct *arg0, s32 arg1);
+extern void obj024ViewZoneUnload(s32 arg0, s32 arg1);
 
 
 typedef struct obj024Main_StructPos {
@@ -126,17 +126,17 @@ typedef struct obj024Main_StructAnim { u16 *unk0; struct obj024Main_StructAnimDa
 extern u8 D_80164F40[];
 extern u8 D_3000210[];
 extern u8 D_8017AE98[];
-extern obj024Main_StructAnim *D_80171CEC[];
+extern obj024Main_StructAnim *gKindTable[];
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012636C(void *, s32);
 extern void func_8012C784(void *, s32, s32);
 extern s32 func_8000C3B0(void *);
-extern s32 func_8000522C(u16, s32);
+extern s32 resSegToAddr(u16, s32);
 
 #define INIT_ANIM() \
         func_80005F6C(arg0, D_80164F40); \
-        func_80006214(arg0); \
+        gobjCollectDobjs(arg0); \
         func_8012C784(arg0, 0, 2); \
         (*arg1)->unk30->unk24 = 0x13; \
         (*arg1)->unk30->unk30 = func_8000C3B0(*arg1); \
@@ -146,8 +146,8 @@ extern s32 func_8000522C(u16, s32);
         (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35]; \
         func_8012636C(arg0, 0); \
         arg0->unk2C |= 0xC00; \
-        anim = D_80171CEC[arg0->unk36]; \
-        arg0->unk74 = func_8000522C(*anim->unk0, anim->unk4->unkC); \
+        anim = gKindTable[arg0->unk36]; \
+        arg0->unk74 = resSegToAddr(*anim->unk0, anim->unk4->unkC); \
         arg0->unk78 = arg0->unk24->p30->x; \
         arg0->unk7C = arg0->unk24->p30->y; \
         arg0->unk80 = arg0->unk24->p30->z; \
@@ -161,7 +161,7 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
     switch (arg0->unk38->unk10 >> 24) {
     case 0:
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         *(s16 *)arg0->unk24->p30 = 0x73;
         ((obj024Main_StructModel *)arg0->unk24->p30)->unk28 = D_3000210;
         arg0->unk90 = arg0->unk38->unk10;
@@ -172,15 +172,15 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         (*arg1)->unk30->unk30 = (s32)D_8017AE98;
         func_8012636C(arg0, 0);
         (*arg1)->unk22 = 0;
-        func_800058DC(arg0, func_80135DE4);
+        gobjSetMidProc(arg0, obj024TriggerMain);
         return;
     case 4:
-        arg0->unk8C = func_80136DC4;
-        func_800058DC(arg0, func_80136CA8);
+        arg0->unk8C = obj024ViewZoneUnload;
+        gobjSetMidProc(arg0, obj024ViewZoneMain);
         return;
     case 1:
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8012C784(arg0, 0, 2);
         (*arg1)->unk30->unk24 = 0x13;
         (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
@@ -190,28 +190,28 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
         func_8012636C(arg0, 0);
         arg0->unk2C |= 0xC00;
-        anim = D_80171CEC[arg0->unk36];
-        arg0->unk74 = func_8000522C(*anim->unk0, anim->unk4->unkC);
+        anim = gKindTable[arg0->unk36];
+        arg0->unk74 = resSegToAddr(*anim->unk0, anim->unk4->unkC);
         arg0->unk78 = arg0->unk24->p30->x;
         arg0->unk7C = arg0->unk24->p30->y;
         arg0->unk80 = arg0->unk24->p30->z;
         arg0->unk84 = 0;
         arg0->unk86 = arg0->unk24->p30->ang;
         arg0->unk88 = 0;
-        func_800058DC(arg0, func_80136000);
+        gobjSetMidProc(arg0, obj024PanelWait);
         return;
     case 2:
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         *(s16 *)arg0->unk24->p30 = 0x73;
         ((obj024Main_StructModel *)arg0->unk24->p30)->unk28 = D_3000210;
         func_8012636C(arg0, 0);
         (*arg1)->unk22 = 0;
-        func_800058DC(arg0, func_801369B8);
+        gobjSetMidProc(arg0, obj024SignWait);
         return;
     case 3:
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8012C784(arg0, 0, 2);
         (*arg1)->unk30->unk24 = 0x13;
         (*arg1)->unk30->unk30 = func_8000C3B0(*arg1);
@@ -221,42 +221,42 @@ void obj024Main(obj024Main_StructObj *arg0, obj024Main_StructHolder **arg1) {
         (*arg1)->unk30->unk4F = ((u8 *)&D_801BBBF0)[0xF35];
         func_8012636C(arg0, 0);
         arg0->unk2C |= 0xC00;
-        anim = D_80171CEC[arg0->unk36];
-        arg0->unk74 = func_8000522C(*anim->unk0, anim->unk4->unkC);
+        anim = gKindTable[arg0->unk36];
+        arg0->unk74 = resSegToAddr(*anim->unk0, anim->unk4->unkC);
         arg0->unk78 = arg0->unk24->p30->x;
         arg0->unk7C = arg0->unk24->p30->y;
         arg0->unk80 = arg0->unk24->p30->z;
         arg0->unk84 = 0;
         arg0->unk86 = arg0->unk24->p30->ang;
         arg0->unk88 = 0;
-        func_800058DC(arg0, func_801364F4);
+        gobjSetMidProc(arg0, obj024Panel2Wait);
         return;
     }
-    func_800058DC(arg0, func_80135DD8);
+    gobjSetMidProc(arg0, obj024Idle);
 }
 #undef INIT_ANIM
 #undef D_80164F40
-#undef D_80171CEC
+#undef gKindTable
 #undef D_8017AE98
 #undef D_801BBBF0
-#undef func_8000522C
+#undef resSegToAddr
 #undef func_80005F6C
-#undef func_80006214
+#undef gobjCollectDobjs
 #undef func_8000C3B0
 #undef func_8012636C
 #undef func_8012C784
-#undef func_80135DD8
-#undef func_80135DE4
-#undef func_80135DE4_Struct
-#undef func_80135DE4_StructInner
-#undef func_801362DC_StructBBBF0
-#undef func_80136CA8
-#undef func_80136CA8_Struct
-#undef func_80136CA8_StructInner
-#undef func_80136DC4
+#undef obj024Idle
+#undef obj024TriggerMain
+#undef obj024TriggerMain_Struct
+#undef obj024TriggerMain_StructInner
+#undef obj024PanelStartUse_StructBBBF0
+#undef obj024ViewZoneMain
+#undef obj024ViewZoneMain_Struct
+#undef obj024ViewZoneMain_StructInner
+#undef obj024ViewZoneUnload
 
 
-void func_80135DD8(s32 arg0, s32 arg1) {
+void obj024Idle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -264,29 +264,29 @@ void func_80135DD8(s32 arg0, s32 arg1) {
 }
 
 
-typedef struct func_80135DE4_StructInner {
+typedef struct obj024TriggerMain_StructInner {
     u8 pad0[0x14];
     u32 unk14;
-} func_80135DE4_StructInner;
+} obj024TriggerMain_StructInner;
 
-typedef struct func_80135DE4_Struct {
+typedef struct obj024TriggerMain_Struct {
     u8 pad0[0x38];
-    func_80135DE4_StructInner *unk38;
+    obj024TriggerMain_StructInner *unk38;
     u8 pad1[0x54];
     u16 unk90;
-} func_80135DE4_Struct;
+} obj024TriggerMain_Struct;
 
-s32 func_8012A630(func_80135DE4_Struct *arg0, f32 arg1);
+s32 func_8012A630(obj024TriggerMain_Struct *arg0, f32 arg1);
 
-void func_80135DE4(func_80135DE4_Struct *arg0, s32 arg1) {
+void obj024TriggerMain(obj024TriggerMain_Struct *arg0, s32 arg1) {
     if (func_8012A630(arg0, (f32) (arg0->unk90 * 0xA)) != 0) {
         func_80133980(arg0->unk38->unk14 >> 0x10);
-        func_800058DC(arg0, func_80135E54);
+        gobjSetMidProc(arg0, obj024TriggerDone);
     }
 }
 
 
-void func_80135E54(s32 arg0, s32 arg1) {
+void obj024TriggerDone(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -294,74 +294,74 @@ void func_80135E54(s32 arg0, s32 arg1) {
 }
 
 
-typedef struct func_80135E60_Inner { u8 pad0[4]; f32 x; u8 pad8[4]; f32 z; u8 pad10[2]; s16 ang; } func_80135E60_Inner;
-typedef struct func_80135E60_Mid { u8 pad0[0x30]; func_80135E60_Inner *p30; } func_80135E60_Mid;
-typedef struct func_80135E60_Obj { u8 pad0[0x24]; func_80135E60_Mid *p24; u8 pad28[4]; func_80135E60_Inner *p2C; } func_80135E60_Obj;
-extern func_80135E60_Obj *D_801BBCD0;
-#define O ((func_80135E60_Obj *)a0)
+typedef struct obj024PlayerInFront_Inner { u8 pad0[4]; f32 x; u8 pad8[4]; f32 z; u8 pad10[2]; s16 ang; } obj024PlayerInFront_Inner;
+typedef struct obj024PlayerInFront_Mid { u8 pad0[0x30]; obj024PlayerInFront_Inner *p30; } obj024PlayerInFront_Mid;
+typedef struct obj024PlayerInFront_Obj { u8 pad0[0x24]; obj024PlayerInFront_Mid *p24; u8 pad28[4]; obj024PlayerInFront_Inner *p2C; } obj024PlayerInFront_Obj;
+extern obj024PlayerInFront_Obj *D_801BBCD0;
+#define O ((obj024PlayerInFront_Obj *)a0)
 
 #undef O
-#define D_801BBCD0 D_801BBCD0__func_80135E60
-#define func_8012A630 func_8012A630__func_80135E60
-#define func_80135DE4_Struct func_80135DE4_Struct__func_80135E60
-#define func_80135DE4_StructInner func_80135DE4_StructInner__func_80135E60
-#define func_80135E60_Inner func_80135E60_Inner__func_80135E60
-#define func_80135E60_Mid func_80135E60_Mid__func_80135E60
-#define func_80135E60_Obj func_80135E60_Obj__func_80135E60
-#define O ((func_80135E60_Obj *)a0)
-typedef struct func_80135DE4_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj024PlayerInFront
+#define func_8012A630 func_8012A630__obj024PlayerInFront
+#define obj024TriggerMain_Struct obj024TriggerMain_Struct__obj024PlayerInFront
+#define obj024TriggerMain_StructInner obj024TriggerMain_StructInner__obj024PlayerInFront
+#define obj024PlayerInFront_Inner obj024PlayerInFront_Inner__obj024PlayerInFront
+#define obj024PlayerInFront_Mid obj024PlayerInFront_Mid__obj024PlayerInFront
+#define obj024PlayerInFront_Obj obj024PlayerInFront_Obj__obj024PlayerInFront
+#define O ((obj024PlayerInFront_Obj *)a0)
+typedef struct obj024TriggerMain_StructInner {
     u8 pad0[0x14];
     u32 unk14;
-} func_80135DE4_StructInner;
-typedef struct func_80135DE4_Struct {
+} obj024TriggerMain_StructInner;
+typedef struct obj024TriggerMain_Struct {
     u8 pad0[0x38];
-    func_80135DE4_StructInner *unk38;
+    obj024TriggerMain_StructInner *unk38;
     u8 pad1[0x54];
     u16 unk90;
-} func_80135DE4_Struct;
-typedef struct func_80135E60_Inner { u8 pad0[4]; f32 x; u8 pad8[4]; f32 z; u8 pad10[2]; s16 ang; } func_80135E60_Inner;
-typedef struct func_80135E60_Mid { u8 pad0[0x30]; func_80135E60_Inner *p30; } func_80135E60_Mid;
-typedef struct func_80135E60_Obj { u8 pad0[0x24]; func_80135E60_Mid *p24; u8 pad28[4]; func_80135E60_Inner *p2C; } func_80135E60_Obj;
-extern func_80135E60_Obj *D_801BBCD0;
-#define O ((func_80135E60_Obj *)a0)
+} obj024TriggerMain_Struct;
+typedef struct obj024PlayerInFront_Inner { u8 pad0[4]; f32 x; u8 pad8[4]; f32 z; u8 pad10[2]; s16 ang; } obj024PlayerInFront_Inner;
+typedef struct obj024PlayerInFront_Mid { u8 pad0[0x30]; obj024PlayerInFront_Inner *p30; } obj024PlayerInFront_Mid;
+typedef struct obj024PlayerInFront_Obj { u8 pad0[0x24]; obj024PlayerInFront_Mid *p24; u8 pad28[4]; obj024PlayerInFront_Inner *p2C; } obj024PlayerInFront_Obj;
+extern obj024PlayerInFront_Obj *D_801BBCD0;
+#define O ((obj024PlayerInFront_Obj *)a0)
 
 #undef D_801BBCD0
 #undef O
 #undef func_8012A630
-#undef func_80135DE4_Struct
-#undef func_80135DE4_StructInner
-#undef func_80135E60_Inner
-#undef func_80135E60_Mid
-#undef func_80135E60_Obj
-#define D_801BBCD0 D_801BBCD0__func_80135E60_2a93be5b
-#define func_8012A630 func_8012A630__func_80135E60_2a93be5b
-#define func_80135DE4_Struct func_80135DE4_Struct__func_80135E60_2a93be5b
-#define func_80135DE4_StructInner func_80135DE4_StructInner__func_80135E60_2a93be5b
-#define func_80135E60_Inner func_80135E60_Inner__func_80135E60_2a93be5b
-#define func_80135E60_Mid func_80135E60_Mid__func_80135E60_2a93be5b
-#define func_80135E60_Obj func_80135E60_Obj__func_80135E60_2a93be5b
-typedef struct func_80135DE4_StructInner {
+#undef obj024TriggerMain_Struct
+#undef obj024TriggerMain_StructInner
+#undef obj024PlayerInFront_Inner
+#undef obj024PlayerInFront_Mid
+#undef obj024PlayerInFront_Obj
+#define D_801BBCD0 D_801BBCD0__obj024PlayerInFront_2a93be5b
+#define func_8012A630 func_8012A630__obj024PlayerInFront_2a93be5b
+#define obj024TriggerMain_Struct obj024TriggerMain_Struct__obj024PlayerInFront_2a93be5b
+#define obj024TriggerMain_StructInner obj024TriggerMain_StructInner__obj024PlayerInFront_2a93be5b
+#define obj024PlayerInFront_Inner obj024PlayerInFront_Inner__obj024PlayerInFront_2a93be5b
+#define obj024PlayerInFront_Mid obj024PlayerInFront_Mid__obj024PlayerInFront_2a93be5b
+#define obj024PlayerInFront_Obj obj024PlayerInFront_Obj__obj024PlayerInFront_2a93be5b
+typedef struct obj024TriggerMain_StructInner {
     u8 pad0[0x14];
     u32 unk14;
-} func_80135DE4_StructInner;
-typedef struct func_80135DE4_Struct {
+} obj024TriggerMain_StructInner;
+typedef struct obj024TriggerMain_Struct {
     u8 pad0[0x38];
-    func_80135DE4_StructInner *unk38;
+    obj024TriggerMain_StructInner *unk38;
     u8 pad1[0x54];
     u16 unk90;
-} func_80135DE4_Struct;
-s32 func_8012A630(func_80135DE4_Struct *arg0, f32 arg1);
+} obj024TriggerMain_Struct;
+s32 func_8012A630(obj024TriggerMain_Struct *arg0, f32 arg1);
 
-typedef struct func_80135E60_Inner { u8 pad0[4]; f32 x; u8 pad8[4]; f32 z; u8 pad10[2]; s16 ang; } func_80135E60_Inner;
-typedef struct func_80135E60_Mid { u8 pad0[0x30]; func_80135E60_Inner *p30; } func_80135E60_Mid;
-typedef struct func_80135E60_Obj { u8 pad0[0x24]; func_80135E60_Mid *p24; u8 pad28[4]; func_80135E60_Inner *p2C; } func_80135E60_Obj;
-extern func_80135E60_Obj *D_801BBCD0;
+typedef struct obj024PlayerInFront_Inner { u8 pad0[4]; f32 x; u8 pad8[4]; f32 z; u8 pad10[2]; s16 ang; } obj024PlayerInFront_Inner;
+typedef struct obj024PlayerInFront_Mid { u8 pad0[0x30]; obj024PlayerInFront_Inner *p30; } obj024PlayerInFront_Mid;
+typedef struct obj024PlayerInFront_Obj { u8 pad0[0x24]; obj024PlayerInFront_Mid *p24; u8 pad28[4]; obj024PlayerInFront_Inner *p2C; } obj024PlayerInFront_Obj;
+extern obj024PlayerInFront_Obj *D_801BBCD0;
 #define DPRINT(args) ((void)(args))
-typedef struct func_80135E60_Ofs { f32 x; f32 z; } func_80135E60_Ofs;
-#define O ((func_80135E60_Obj *)a0)
+typedef struct obj024PlayerInFront_Ofs { f32 x; f32 z; } obj024PlayerInFront_Ofs;
+#define O ((obj024PlayerInFront_Obj *)a0)
 
-s32 func_80135E60(void *a0, f32 arg1, s32 arg2, f32 arg3) {
-    func_80135E60_Ofs ofs;
+s32 obj024PlayerInFront(void *a0, f32 arg1, s32 arg2, f32 arg3) {
+    obj024PlayerInFront_Ofs ofs;
     f32 s;
     s16 d;
     s32 v;
@@ -400,68 +400,68 @@ s32 func_80135E60(void *a0, f32 arg1, s32 arg2, f32 arg3) {
 #undef O
 #undef D_801BBCD0
 #undef func_8012A630
-#undef func_80135DE4_Struct
-#undef func_80135DE4_StructInner
-#undef func_80135E60_Inner
-#undef func_80135E60_Mid
-#undef func_80135E60_Obj
-#define D_801BBCD0 D_801BBCD0__func_80135E60
-#define O ((func_80135E60_Obj *)a0)
-#define func_8012A630 func_8012A630__func_80135E60
-#define func_80135DE4_Struct func_80135DE4_Struct__func_80135E60
-#define func_80135DE4_StructInner func_80135DE4_StructInner__func_80135E60
-#define func_80135E60_Inner func_80135E60_Inner__func_80135E60
-#define func_80135E60_Mid func_80135E60_Mid__func_80135E60
-#define func_80135E60_Obj func_80135E60_Obj__func_80135E60
+#undef obj024TriggerMain_Struct
+#undef obj024TriggerMain_StructInner
+#undef obj024PlayerInFront_Inner
+#undef obj024PlayerInFront_Mid
+#undef obj024PlayerInFront_Obj
+#define D_801BBCD0 D_801BBCD0__obj024PlayerInFront
+#define O ((obj024PlayerInFront_Obj *)a0)
+#define func_8012A630 func_8012A630__obj024PlayerInFront
+#define obj024TriggerMain_Struct obj024TriggerMain_Struct__obj024PlayerInFront
+#define obj024TriggerMain_StructInner obj024TriggerMain_StructInner__obj024PlayerInFront
+#define obj024PlayerInFront_Inner obj024PlayerInFront_Inner__obj024PlayerInFront
+#define obj024PlayerInFront_Mid obj024PlayerInFront_Mid__obj024PlayerInFront
+#define obj024PlayerInFront_Obj obj024PlayerInFront_Obj__obj024PlayerInFront
 #undef O
 #undef D_801BBCD0
 #undef func_8012A630
-#undef func_80135DE4_Struct
-#undef func_80135DE4_StructInner
-#undef func_80135E60_Inner
-#undef func_80135E60_Mid
-#undef func_80135E60_Obj
-#define O ((func_80135E60_Obj *)a0)
+#undef obj024TriggerMain_Struct
+#undef obj024TriggerMain_StructInner
+#undef obj024PlayerInFront_Inner
+#undef obj024PlayerInFront_Mid
+#undef obj024PlayerInFront_Obj
+#define O ((obj024PlayerInFront_Obj *)a0)
 
-typedef struct func_801361C8_StructInner {
+typedef struct obj024PanelReady_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_801361C8_StructInner;
-typedef struct func_801361C8_Struct {
+} obj024PanelReady_StructInner;
+typedef struct obj024PanelReady_Struct {
     u8 pad0[0x38];
-    func_801361C8_StructInner *unk38;
-} func_801361C8_Struct;
-void func_801361C8(func_801361C8_Struct *arg0, s32 arg1);
-typedef struct func_801362DC_StructBBBF0 {
+    obj024PanelReady_StructInner *unk38;
+} obj024PanelReady_Struct;
+void obj024PanelReady(obj024PanelReady_Struct *arg0, s32 arg1);
+typedef struct obj024PanelStartUse_StructBBBF0 {
     u8 pad0[0xF00];
     s16 unkF00;
     u8 pad1[0x6];
     f32 unkF08;
     u8 pad2[0x4];
     s32 unkF10;
-} func_801362DC_StructBBBF0;
-extern func_801362DC_StructBBBF0 D_801BBBF0;
+} obj024PanelStartUse_StructBBBF0;
+extern obj024PanelStartUse_StructBBBF0 D_801BBBF0;
 
 
-typedef struct func_80136000_StructPos {
+typedef struct obj024PanelWait_StructPos {
     u8 pad[4];
     f32 x;
     u8 pad8[4];
     f32 z;
     u8 pad10[2];
     s16 angle;
-} func_80136000_StructPos;
-typedef struct func_80136000_StructLink {
+} obj024PanelWait_StructPos;
+typedef struct obj024PanelWait_StructLink {
     u8 pad[0x30];
-    func_80136000_StructPos *pos;
-} func_80136000_StructLink;
-typedef struct func_80136000_Struct {
+    obj024PanelWait_StructPos *pos;
+} obj024PanelWait_StructLink;
+typedef struct obj024PanelWait_Struct {
     u8 pad[0x24];
-    func_80136000_StructLink *link;
+    obj024PanelWait_StructLink *link;
     u8 pad28[0x10];
-    func_801361C8_StructInner *data;
-} func_80136000_Struct;
-typedef struct func_80136000_StructGlobal {
+    obj024PanelReady_StructInner *data;
+} obj024PanelWait_Struct;
+typedef struct obj024PanelWait_StructGlobal {
     u8 pad[0x192];
     s16 state;
     u8 pad194[4];
@@ -478,56 +478,56 @@ typedef struct func_80136000_StructGlobal {
     s32 flags;
     f32 x2;
     f32 z2;
-} func_80136000_StructGlobal;
+} obj024PanelWait_StructGlobal;
 
-#define D_801BBBF0 D_801BBBF0__func_80136000
-#define func_80135E60 func_80135E60__func_80136000
-#define func_80136000_Struct func_80136000_Struct__func_80136000
-#define func_80136000_StructGlobal func_80136000_StructGlobal__func_80136000
-#define func_80136000_StructLink func_80136000_StructLink__func_80136000
-#define func_80136000_StructPos func_80136000_StructPos__func_80136000
-#define func_801361C8 func_801361C8__func_80136000
-#define func_801361C8_Struct func_801361C8_Struct__func_80136000
-#define func_801361C8_StructInner func_801361C8_StructInner__func_80136000
-#define func_801362DC_StructBBBF0 func_801362DC_StructBBBF0__func_80136000
-extern s32 func_80135E60(void *, f32, s32, f32);
-typedef struct func_801361C8_StructInner {
+#define D_801BBBF0 D_801BBBF0__obj024PanelWait
+#define obj024PlayerInFront obj024PlayerInFront__obj024PanelWait
+#define obj024PanelWait_Struct obj024PanelWait_Struct__obj024PanelWait
+#define obj024PanelWait_StructGlobal obj024PanelWait_StructGlobal__obj024PanelWait
+#define obj024PanelWait_StructLink obj024PanelWait_StructLink__obj024PanelWait
+#define obj024PanelWait_StructPos obj024PanelWait_StructPos__obj024PanelWait
+#define obj024PanelReady obj024PanelReady__obj024PanelWait
+#define obj024PanelReady_Struct obj024PanelReady_Struct__obj024PanelWait
+#define obj024PanelReady_StructInner obj024PanelReady_StructInner__obj024PanelWait
+#define obj024PanelStartUse_StructBBBF0 obj024PanelStartUse_StructBBBF0__obj024PanelWait
+extern s32 obj024PlayerInFront(void *, f32, s32, f32);
+typedef struct obj024PanelReady_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_801361C8_StructInner;
-typedef struct func_801361C8_Struct {
+} obj024PanelReady_StructInner;
+typedef struct obj024PanelReady_Struct {
     u8 pad0[0x38];
-    func_801361C8_StructInner *unk38;
-} func_801361C8_Struct;
-void func_801361C8(func_801361C8_Struct *arg0, s32 arg1);
-typedef struct func_801362DC_StructBBBF0 {
+    obj024PanelReady_StructInner *unk38;
+} obj024PanelReady_Struct;
+void obj024PanelReady(obj024PanelReady_Struct *arg0, s32 arg1);
+typedef struct obj024PanelStartUse_StructBBBF0 {
     u8 pad0[0xF00];
     s16 unkF00;
     u8 pad1[0x6];
     f32 unkF08;
     u8 pad2[0x4];
     s32 unkF10;
-} func_801362DC_StructBBBF0;
-extern func_801362DC_StructBBBF0 D_801BBBF0;
-typedef struct func_80136000_StructPos {
+} obj024PanelStartUse_StructBBBF0;
+extern obj024PanelStartUse_StructBBBF0 D_801BBBF0;
+typedef struct obj024PanelWait_StructPos {
     u8 pad[4];
     f32 x;
     u8 pad8[4];
     f32 z;
     u8 pad10[2];
     s16 angle;
-} func_80136000_StructPos;
-typedef struct func_80136000_StructLink {
+} obj024PanelWait_StructPos;
+typedef struct obj024PanelWait_StructLink {
     u8 pad[0x30];
-    func_80136000_StructPos *pos;
-} func_80136000_StructLink;
-typedef struct func_80136000_Struct {
+    obj024PanelWait_StructPos *pos;
+} obj024PanelWait_StructLink;
+typedef struct obj024PanelWait_Struct {
     u8 pad[0x24];
-    func_80136000_StructLink *link;
+    obj024PanelWait_StructLink *link;
     u8 pad28[0x10];
-    func_801361C8_StructInner *data;
-} func_80136000_Struct;
-typedef struct func_80136000_StructGlobal {
+    obj024PanelReady_StructInner *data;
+} obj024PanelWait_Struct;
+typedef struct obj024PanelWait_StructGlobal {
     u8 pad[0x192];
     s16 state;
     u8 pad194[4];
@@ -544,44 +544,44 @@ typedef struct func_80136000_StructGlobal {
     s32 flags;
     f32 x2;
     f32 z2;
-} func_80136000_StructGlobal;
+} obj024PanelWait_StructGlobal;
 
-void func_80136000(func_80136000_Struct *arg0, s32 arg1)
+void obj024PanelWait(obj024PanelWait_Struct *arg0, s32 arg1)
 {
-  if (func_80135E60(arg0, (f32) ((arg0->data->unk10 >> 16) & 0xFF), 0, 5.0f))
+  if (obj024PlayerInFront(arg0, (f32) ((arg0->data->unk10 >> 16) & 0xFF), 0, 5.0f))
   {
     func_801268F4(0);
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->state = 5;
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->x = (func_8001EAD0(arg0->link->pos->angle) * 7.0) + arg0->link->pos->x;
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->z = (func_8001EB64(arg0->link->pos->angle) * 7.0) + arg0->link->pos->z;
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->x2 = (func_8001EAD0(arg0->link->pos->angle) * (-5.0)) + arg0->link->pos->x;
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->z2 = (func_8001EB64(arg0->link->pos->angle) * (-5.0)) + arg0->link->pos->z;
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->value = (0.3f);
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->flags = 0x0168003E;
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->zero = 0;
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->mode = 0x1100;
-    ((func_80136000_StructGlobal *) (&D_801BBBF0))->scale = 1.0f;
-    func_800058DC(arg0, func_801361C8);
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->state = 5;
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->x = (func_8001EAD0(arg0->link->pos->angle) * 7.0) + arg0->link->pos->x;
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->z = (func_8001EB64(arg0->link->pos->angle) * 7.0) + arg0->link->pos->z;
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->x2 = (func_8001EAD0(arg0->link->pos->angle) * (-5.0)) + arg0->link->pos->x;
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->z2 = (func_8001EB64(arg0->link->pos->angle) * (-5.0)) + arg0->link->pos->z;
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->value = (0.3f);
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->flags = 0x0168003E;
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->zero = 0;
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->mode = 0x1100;
+    ((obj024PanelWait_StructGlobal *) (&D_801BBBF0))->scale = 1.0f;
+    gobjSetMidProc(arg0, obj024PanelReady);
   }
 }
 #undef D_801BBBF0
-#undef func_80135E60
-#undef func_80136000_Struct
-#undef func_80136000_StructGlobal
-#undef func_80136000_StructLink
-#undef func_80136000_StructPos
-#undef func_801361C8
-#undef func_801361C8_Struct
-#undef func_801361C8_StructInner
-#undef func_801362DC_StructBBBF0
+#undef obj024PlayerInFront
+#undef obj024PanelWait_Struct
+#undef obj024PanelWait_StructGlobal
+#undef obj024PanelWait_StructLink
+#undef obj024PanelWait_StructPos
+#undef obj024PanelReady
+#undef obj024PanelReady_Struct
+#undef obj024PanelReady_StructInner
+#undef obj024PanelStartUse_StructBBBF0
 
 
 
 
 
-void func_801361C8(func_801361C8_Struct *arg0, s32 arg1) {
-    if (func_80135E60(arg0, (f32) ((arg0->unk38->unk10 >> 16) & 0xFF), 1, 8.0f) == 0) {
-        func_800058DC(arg0, &func_801364B4);
+void obj024PanelReady(obj024PanelReady_Struct *arg0, s32 arg1) {
+    if (obj024PlayerInFront(arg0, (f32) ((arg0->unk38->unk10 >> 16) & 0xFF), 1, 8.0f) == 0) {
+        gobjSetMidProc(arg0, &obj024PanelRelease);
         return;
     }
     if (D_801BBD86 == 1) {
@@ -589,20 +589,20 @@ void func_801361C8(func_801361C8_Struct *arg0, s32 arg1) {
             D_801BBD82 = 1;
             func_800179B0(&D_80217F5C);
             func_80020744(0x3DB);
-            func_800058DC(arg0, &func_801363C8);
+            gobjSetMidProc(arg0, &obj024PanelEnd);
             return;
         }
         func_800179B0(&D_80217F5C);
         func_80020744(0x3DB);
         D_801BBC06 = (arg0->unk38->unk10 >> 8) & 0xFF;
-        func_800058DC(arg0, &func_801362DC);
+        gobjSetMidProc(arg0, &obj024PanelStartUse);
     }
 }
 
 
 
 
-void func_801362DC(u8 *arg0, void *arg1) {
+void obj024PanelStartUse(u8 *arg0, void *arg1) {
     if (func_800178E8() != 0) {
         *(s16 *)((u8 *)&D_801BBBF0 + 0x194) = 1;
         *(s16 *)((u8 *)&D_801BBBF0 + 0x192) = 4;
@@ -610,18 +610,18 @@ void func_801362DC(u8 *arg0, void *arg1) {
         D_801BBBF0.unkF00 = 0x1000;
         D_801BBBF0.unkF08 = 3.0f;
         *(s16 *)(arg0 + 0x90) = 0x40;
-        func_800058DC(arg0, func_80136354);
+        gobjSetMidProc(arg0, obj024PanelUse);
     }
 }
 
 
-struct func_80136354_Struct {
+struct obj024PanelUse_Struct {
     u8 pad[0x90];
     s16 unk90;
 };
 
 
-void func_80136354(struct func_80136354_Struct *arg0, s32 arg1) {
+void obj024PanelUse(struct obj024PanelUse_Struct *arg0, s32 arg1) {
     s16 var_v0;
 
     var_v0 = arg0->unk90;
@@ -633,157 +633,157 @@ void func_80136354(struct func_80136354_Struct *arg0, s32 arg1) {
     if (var_v0 == 0) {
         func_800179B0(D_80217FB0);
         func_80020744(0x3DC);
-        func_800058DC(arg0, func_801363C8);
+        gobjSetMidProc(arg0, obj024PanelEnd);
     }
 }
 
 
 
-void func_801363C8(s32 arg0, s32 arg1) {
+void obj024PanelEnd(s32 arg0, s32 arg1) {
     if (func_800178E8() != 0) {
         func_80020744(0x3DE);
         *(s16 *)((u8 *)&D_801BBBF0 + 0x194) = 1;
         D_801BBBF0.unkF10 = 0x02A80003;
         D_801BBBF0.unkF00 = 0x1000;
         D_801BBBF0.unkF08 = 3.0f;
-        func_800058DC((void *)arg0, (void *)func_8013643C);
+        gobjSetMidProc((void *)arg0, (void *)obj024PanelWaitLeave);
     }
 }
 
 
-typedef struct func_8013643C_StructInner {
+typedef struct obj024PanelWaitLeave_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_8013643C_StructInner;
+} obj024PanelWaitLeave_StructInner;
 
-typedef struct func_8013643C_Struct {
+typedef struct obj024PanelWaitLeave_Struct {
     u8 pad0[0x38];
-    func_8013643C_StructInner *unk38;
-} func_8013643C_Struct;
+    obj024PanelWaitLeave_StructInner *unk38;
+} obj024PanelWaitLeave_Struct;
 
 
-#define func_800058DC func_800058DC__func_8013643C
-#define func_8012A630 func_8012A630__func_8013643C
-#define func_80135DE4_Struct func_80135DE4_Struct__func_8013643C
-#define func_80135DE4_StructInner func_80135DE4_StructInner__func_8013643C
-#define func_80136000 func_80136000__func_8013643C
-#define func_80136000_Struct func_80136000_Struct__func_8013643C
-#define func_80136000_StructLink func_80136000_StructLink__func_8013643C
-#define func_80136000_StructPos func_80136000_StructPos__func_8013643C
-#define func_801361C8_StructInner func_801361C8_StructInner__func_8013643C
-#define func_8013643C_Struct func_8013643C_Struct__func_8013643C
-#define func_8013643C_StructInner func_8013643C_StructInner__func_8013643C
-void func_800058DC(void *arg0, void *arg1);
-typedef struct func_80135DE4_StructInner {
+#define gobjSetMidProc gobjSetMidProc__obj024PanelWaitLeave
+#define func_8012A630 func_8012A630__obj024PanelWaitLeave
+#define obj024TriggerMain_Struct obj024TriggerMain_Struct__obj024PanelWaitLeave
+#define obj024TriggerMain_StructInner obj024TriggerMain_StructInner__obj024PanelWaitLeave
+#define obj024PanelWait obj024PanelWait__obj024PanelWaitLeave
+#define obj024PanelWait_Struct obj024PanelWait_Struct__obj024PanelWaitLeave
+#define obj024PanelWait_StructLink obj024PanelWait_StructLink__obj024PanelWaitLeave
+#define obj024PanelWait_StructPos obj024PanelWait_StructPos__obj024PanelWaitLeave
+#define obj024PanelReady_StructInner obj024PanelReady_StructInner__obj024PanelWaitLeave
+#define obj024PanelWaitLeave_Struct obj024PanelWaitLeave_Struct__obj024PanelWaitLeave
+#define obj024PanelWaitLeave_StructInner obj024PanelWaitLeave_StructInner__obj024PanelWaitLeave
+void gobjSetMidProc(void *arg0, void *arg1);
+typedef struct obj024TriggerMain_StructInner {
     u8 pad0[0x14];
     u32 unk14;
-} func_80135DE4_StructInner;
-typedef struct func_80135DE4_Struct {
+} obj024TriggerMain_StructInner;
+typedef struct obj024TriggerMain_Struct {
     u8 pad0[0x38];
-    func_80135DE4_StructInner *unk38;
+    obj024TriggerMain_StructInner *unk38;
     u8 pad1[0x54];
     u16 unk90;
-} func_80135DE4_Struct;
-s32 func_8012A630(func_80135DE4_Struct *arg0, f32 arg1);
-typedef struct func_80136000_StructPos {
+} obj024TriggerMain_Struct;
+s32 func_8012A630(obj024TriggerMain_Struct *arg0, f32 arg1);
+typedef struct obj024PanelWait_StructPos {
     u8 pad[4];
     f32 x;
     u8 pad8[4];
     f32 z;
     u8 pad10[2];
     s16 angle;
-} func_80136000_StructPos;
-typedef struct func_80136000_StructLink {
+} obj024PanelWait_StructPos;
+typedef struct obj024PanelWait_StructLink {
     u8 pad[0x30];
-    func_80136000_StructPos *pos;
-} func_80136000_StructLink;
-typedef struct func_801361C8_StructInner {
+    obj024PanelWait_StructPos *pos;
+} obj024PanelWait_StructLink;
+typedef struct obj024PanelReady_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_801361C8_StructInner;
-typedef struct func_80136000_Struct {
+} obj024PanelReady_StructInner;
+typedef struct obj024PanelWait_Struct {
     u8 pad[0x24];
-    func_80136000_StructLink *link;
+    obj024PanelWait_StructLink *link;
     u8 pad28[0x10];
-    func_801361C8_StructInner *data;
-} func_80136000_Struct;
-void func_80136000(func_80136000_Struct *arg0, s32 arg1);
+    obj024PanelReady_StructInner *data;
+} obj024PanelWait_Struct;
+void obj024PanelWait(obj024PanelWait_Struct *arg0, s32 arg1);
 
 
-typedef struct func_8013643C_StructInner {
+typedef struct obj024PanelWaitLeave_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_8013643C_StructInner;
+} obj024PanelWaitLeave_StructInner;
 
-typedef struct func_8013643C_Struct {
+typedef struct obj024PanelWaitLeave_Struct {
     u8 pad0[0x38];
-    func_8013643C_StructInner *unk38;
-} func_8013643C_Struct;
+    obj024PanelWaitLeave_StructInner *unk38;
+} obj024PanelWaitLeave_Struct;
 
 
-void func_8013643C(func_8013643C_Struct *arg0, s32 arg1)
+void obj024PanelWaitLeave(obj024PanelWaitLeave_Struct *arg0, s32 arg1)
 {
   D_801BBD84 = 2;
   if (func_8012A630(arg0, (f32) (((((u32) arg0->unk38->unk10) >> 0x10) & 0xFF) + 0x1E)) == 0)
   {
-    func_800058DC(arg0, &func_80136000);
+    gobjSetMidProc(arg0, &obj024PanelWait);
   }
 }
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef func_8012A630
-#undef func_80135DE4_Struct
-#undef func_80135DE4_StructInner
-#undef func_80136000
-#undef func_80136000_Struct
-#undef func_80136000_StructLink
-#undef func_80136000_StructPos
-#undef func_801361C8_StructInner
-#undef func_8013643C_Struct
-#undef func_8013643C_StructInner
+#undef obj024TriggerMain_Struct
+#undef obj024TriggerMain_StructInner
+#undef obj024PanelWait
+#undef obj024PanelWait_Struct
+#undef obj024PanelWait_StructLink
+#undef obj024PanelWait_StructPos
+#undef obj024PanelReady_StructInner
+#undef obj024PanelWaitLeave_Struct
+#undef obj024PanelWaitLeave_StructInner
 
 
 
-void func_801364B4(s32 arg0, s32 arg1) {
+void obj024PanelRelease(s32 arg0, s32 arg1) {
     *(u16 *)((u8 *)&D_801BBBF0 + 0x194) = 2;
     if (*(u16 *)((u8 *)&D_801BBBF0 + 0x18E) == 0) {
-        func_800058DC((void *)arg0, (void *)func_80136000);
+        gobjSetMidProc((void *)arg0, (void *)obj024PanelWait);
     }
 }
 
-#define func_801366BC func_801366BC__func_801364F4
-#define func_801366BC_Struct func_801366BC_Struct__func_801364F4
-#define func_801366BC_StructInner func_801366BC_StructInner__func_801364F4
-typedef struct func_801366BC_StructInner {
+#define obj024Panel2Ready obj024Panel2Ready__obj024Panel2Wait
+#define obj024Panel2Ready_Struct obj024Panel2Ready_Struct__obj024Panel2Wait
+#define obj024Panel2Ready_StructInner obj024Panel2Ready_StructInner__obj024Panel2Wait
+typedef struct obj024Panel2Ready_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_801366BC_StructInner;
-typedef struct func_801366BC_Struct {
+} obj024Panel2Ready_StructInner;
+typedef struct obj024Panel2Ready_Struct {
     u8 pad0[0x38];
-    func_801366BC_StructInner *unk38;
-} func_801366BC_Struct;
-extern void func_801366BC(func_801366BC_Struct *arg0, s32 arg1);
+    obj024Panel2Ready_StructInner *unk38;
+} obj024Panel2Ready_Struct;
+extern void obj024Panel2Ready(obj024Panel2Ready_Struct *arg0, s32 arg1);
 
 extern f32 D_8018DB6C;
 
-typedef struct func_801364F4_StructPos {
+typedef struct obj024Panel2Wait_StructPos {
     u8 pad[4];
     f32 x;
     u8 pad8[4];
     f32 z;
     u8 pad10[2];
     s16 angle;
-} func_801364F4_StructPos;
-typedef struct func_801364F4_StructLink {
+} obj024Panel2Wait_StructPos;
+typedef struct obj024Panel2Wait_StructLink {
     u8 pad[0x30];
-    func_801364F4_StructPos *pos;
-} func_801364F4_StructLink;
-typedef struct func_801364F4_Struct {
+    obj024Panel2Wait_StructPos *pos;
+} obj024Panel2Wait_StructLink;
+typedef struct obj024Panel2Wait_Struct {
     u8 pad[0x24];
-    func_801364F4_StructLink *link;
+    obj024Panel2Wait_StructLink *link;
     u8 pad28[0x10];
-    func_801361C8_StructInner *data;
-} func_801364F4_Struct;
-typedef struct func_801364F4_StructGlobal {
+    obj024PanelReady_StructInner *data;
+} obj024Panel2Wait_Struct;
+typedef struct obj024Panel2Wait_StructGlobal {
     u8 pad[0x192];
     s16 state;
     u8 pad194[4];
@@ -800,48 +800,48 @@ typedef struct func_801364F4_StructGlobal {
     s32 flags;
     f32 x2;
     f32 z2;
-} func_801364F4_StructGlobal;
+} obj024Panel2Wait_StructGlobal;
 
-#undef func_801366BC
-#undef func_801366BC_Struct
-#undef func_801366BC_StructInner
-#define func_80135E60 func_80135E60__func_801364F4_8cf26fb3
-#define func_801364F4_Struct func_801364F4_Struct__func_801364F4_8cf26fb3
-#define func_801364F4_StructGlobal func_801364F4_StructGlobal__func_801364F4_8cf26fb3
-#define func_801364F4_StructLink func_801364F4_StructLink__func_801364F4_8cf26fb3
-#define func_801364F4_StructPos func_801364F4_StructPos__func_801364F4_8cf26fb3
-#define func_801366BC func_801366BC__func_801364F4_8cf26fb3
-#define func_801366BC_Struct func_801366BC_Struct__func_801364F4_8cf26fb3
-#define func_801366BC_StructInner func_801366BC_StructInner__func_801364F4_8cf26fb3
-typedef struct func_801366BC_StructInner {
+#undef obj024Panel2Ready
+#undef obj024Panel2Ready_Struct
+#undef obj024Panel2Ready_StructInner
+#define obj024PlayerInFront obj024PlayerInFront__obj024Panel2Wait_8cf26fb3
+#define obj024Panel2Wait_Struct obj024Panel2Wait_Struct__obj024Panel2Wait_8cf26fb3
+#define obj024Panel2Wait_StructGlobal obj024Panel2Wait_StructGlobal__obj024Panel2Wait_8cf26fb3
+#define obj024Panel2Wait_StructLink obj024Panel2Wait_StructLink__obj024Panel2Wait_8cf26fb3
+#define obj024Panel2Wait_StructPos obj024Panel2Wait_StructPos__obj024Panel2Wait_8cf26fb3
+#define obj024Panel2Ready obj024Panel2Ready__obj024Panel2Wait_8cf26fb3
+#define obj024Panel2Ready_Struct obj024Panel2Ready_Struct__obj024Panel2Wait_8cf26fb3
+#define obj024Panel2Ready_StructInner obj024Panel2Ready_StructInner__obj024Panel2Wait_8cf26fb3
+typedef struct obj024Panel2Ready_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_801366BC_StructInner;
-typedef struct func_801366BC_Struct {
+} obj024Panel2Ready_StructInner;
+typedef struct obj024Panel2Ready_Struct {
     u8 pad0[0x38];
-    func_801366BC_StructInner *unk38;
-} func_801366BC_Struct;
-extern void func_801366BC(func_801366BC_Struct *arg0, s32 arg1);
-extern s32 func_80135E60(void *, f32, s32, f32);
-typedef struct func_801364F4_StructPos {
+    obj024Panel2Ready_StructInner *unk38;
+} obj024Panel2Ready_Struct;
+extern void obj024Panel2Ready(obj024Panel2Ready_Struct *arg0, s32 arg1);
+extern s32 obj024PlayerInFront(void *, f32, s32, f32);
+typedef struct obj024Panel2Wait_StructPos {
     u8 pad[4];
     f32 x;
     u8 pad8[4];
     f32 z;
     u8 pad10[2];
     s16 angle;
-} func_801364F4_StructPos;
-typedef struct func_801364F4_StructLink {
+} obj024Panel2Wait_StructPos;
+typedef struct obj024Panel2Wait_StructLink {
     u8 pad[0x30];
-    func_801364F4_StructPos *pos;
-} func_801364F4_StructLink;
-typedef struct func_801364F4_Struct {
+    obj024Panel2Wait_StructPos *pos;
+} obj024Panel2Wait_StructLink;
+typedef struct obj024Panel2Wait_Struct {
     u8 pad[0x24];
-    func_801364F4_StructLink *link;
+    obj024Panel2Wait_StructLink *link;
     u8 pad28[0x10];
-    func_801361C8_StructInner *data;
-} func_801364F4_Struct;
-typedef struct func_801364F4_StructGlobal {
+    obj024PanelReady_StructInner *data;
+} obj024Panel2Wait_Struct;
+typedef struct obj024Panel2Wait_StructGlobal {
     u8 pad[0x192];
     s16 state;
     u8 pad194[4];
@@ -858,55 +858,55 @@ typedef struct func_801364F4_StructGlobal {
     s32 flags;
     f32 x2;
     f32 z2;
-} func_801364F4_StructGlobal;
+} obj024Panel2Wait_StructGlobal;
 
-void func_801364F4(func_801364F4_Struct *arg0, s32 arg1)
+void obj024Panel2Wait(obj024Panel2Wait_Struct *arg0, s32 arg1)
 {
-  if (func_80135E60(arg0, (f32) ((arg0->data->unk10 >> 16) & 0xFF), 0, 8.0f))
+  if (obj024PlayerInFront(arg0, (f32) ((arg0->data->unk10 >> 16) & 0xFF), 0, 8.0f))
   {
     func_801268F4(0);
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->state = 5;
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->x = (func_8001EAD0(arg0->link->pos->angle) * 10.0) + arg0->link->pos->x;
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->z = (func_8001EB64(arg0->link->pos->angle) * 10.0) + arg0->link->pos->z;
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->x2 = (func_8001EAD0(arg0->link->pos->angle) * (-8.0)) + arg0->link->pos->x;
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->z2 = (func_8001EB64(arg0->link->pos->angle) * (-8.0)) + arg0->link->pos->z;
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->value = (0.3f);
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->flags = 0x0168003E;
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->zero = 0;
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->mode = 0x1100;
-    ((func_801364F4_StructGlobal *) (&D_801BBBF0))->scale = 1.0f;
-    func_800058DC(arg0, func_801366BC);
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->state = 5;
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->x = (func_8001EAD0(arg0->link->pos->angle) * 10.0) + arg0->link->pos->x;
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->z = (func_8001EB64(arg0->link->pos->angle) * 10.0) + arg0->link->pos->z;
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->x2 = (func_8001EAD0(arg0->link->pos->angle) * (-8.0)) + arg0->link->pos->x;
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->z2 = (func_8001EB64(arg0->link->pos->angle) * (-8.0)) + arg0->link->pos->z;
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->value = (0.3f);
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->flags = 0x0168003E;
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->zero = 0;
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->mode = 0x1100;
+    ((obj024Panel2Wait_StructGlobal *) (&D_801BBBF0))->scale = 1.0f;
+    gobjSetMidProc(arg0, obj024Panel2Ready);
   }
 }
-#undef func_80135E60
-#undef func_801364F4_Struct
-#undef func_801364F4_StructGlobal
-#undef func_801364F4_StructLink
-#undef func_801364F4_StructPos
-#undef func_801366BC
-#undef func_801366BC_Struct
-#undef func_801366BC_StructInner
-#define func_801366BC func_801366BC__func_801364F4
-#define func_801366BC_Struct func_801366BC_Struct__func_801364F4
-#define func_801366BC_StructInner func_801366BC_StructInner__func_801364F4
-#undef func_801366BC
-#undef func_801366BC_Struct
-#undef func_801366BC_StructInner
+#undef obj024PlayerInFront
+#undef obj024Panel2Wait_Struct
+#undef obj024Panel2Wait_StructGlobal
+#undef obj024Panel2Wait_StructLink
+#undef obj024Panel2Wait_StructPos
+#undef obj024Panel2Ready
+#undef obj024Panel2Ready_Struct
+#undef obj024Panel2Ready_StructInner
+#define obj024Panel2Ready obj024Panel2Ready__obj024Panel2Wait
+#define obj024Panel2Ready_Struct obj024Panel2Ready_Struct__obj024Panel2Wait
+#define obj024Panel2Ready_StructInner obj024Panel2Ready_StructInner__obj024Panel2Wait
+#undef obj024Panel2Ready
+#undef obj024Panel2Ready_Struct
+#undef obj024Panel2Ready_StructInner
 
 
-typedef struct func_801366BC_StructInner {
+typedef struct obj024Panel2Ready_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_801366BC_StructInner;
+} obj024Panel2Ready_StructInner;
 
-typedef struct func_801366BC_Struct {
+typedef struct obj024Panel2Ready_Struct {
     u8 pad0[0x38];
-    func_801366BC_StructInner *unk38;
-} func_801366BC_Struct;
+    obj024Panel2Ready_StructInner *unk38;
+} obj024Panel2Ready_Struct;
 
-void func_801366BC(func_801366BC_Struct *arg0, s32 arg1) {
-    if (func_80135E60(arg0, (f32) ((arg0->unk38->unk10 >> 16) & 0xFF), 1, 8.0f) == 0) {
-        func_800058DC(arg0, &func_80136978);
+void obj024Panel2Ready(obj024Panel2Ready_Struct *arg0, s32 arg1) {
+    if (obj024PlayerInFront(arg0, (f32) ((arg0->unk38->unk10 >> 16) & 0xFF), 1, 8.0f) == 0) {
+        gobjSetMidProc(arg0, &obj024Panel2Release);
         return;
     }
     if (D_801BBD86 == 1) {
@@ -914,27 +914,27 @@ void func_801366BC(func_801366BC_Struct *arg0, s32 arg1) {
             D_801BBD82 = 1;
             func_800179B0(&D_80217F5C);
             func_80020744(0x3DB);
-            func_800058DC(arg0, &func_80136898);
+            gobjSetMidProc(arg0, &obj024Panel2End);
             return;
         }
         func_800179B0(&D_80217F5C);
         D_801BBC06 = (arg0->unk38->unk10 >> 8) & 0xFF;
-        func_800058DC(arg0, &func_801367C8);
+        gobjSetMidProc(arg0, &obj024Panel2StartUse);
     }
 }
 
 
-typedef struct func_801367C8_StructBBBF0 {
+typedef struct obj024Panel2StartUse_StructBBBF0 {
     u8 pad0[0xF00];
     s16 unkF00;
     u8 pad1[0x6];
     f32 unkF08;
     u8 pad2[0x4];
     s32 unkF10;
-} func_801367C8_StructBBBF0;
+} obj024Panel2StartUse_StructBBBF0;
 
 
-void func_801367C8(u8 *arg0, void *arg1) {
+void obj024Panel2StartUse(u8 *arg0, void *arg1) {
     if (func_800178E8() != 0) {
         *(s16 *)((u8 *)&D_801BBBF0 + 0x194) = 1;
         *(s16 *)((u8 *)&D_801BBBF0 + 0x192) = 4;
@@ -942,18 +942,18 @@ void func_801367C8(u8 *arg0, void *arg1) {
         D_801BBBF0.unkF00 = 0x1000;
         D_801BBBF0.unkF08 = 3.0f;
         *(s16 *)(arg0 + 0x90) = 0x40;
-        func_800058DC(arg0, func_80136840);
+        gobjSetMidProc(arg0, obj024Panel2Use);
     }
 }
 
 
-typedef struct func_80136840_Struct {
+typedef struct obj024Panel2Use_Struct {
     u8 pad[0x90];
     s16 unk90;
-} func_80136840_Struct;
+} obj024Panel2Use_Struct;
 
 
-void func_80136840(func_80136840_Struct *arg0, s32 arg1) {
+void obj024Panel2Use(obj024Panel2Use_Struct *arg0, s32 arg1) {
     s16 temp_v0;
 
     temp_v0 = arg0->unk90;
@@ -961,143 +961,143 @@ void func_80136840(func_80136840_Struct *arg0, s32 arg1) {
     if (temp_v0 == 0) {
         func_800179B0(D_80217FB0);
         func_80020744(0x3DC);
-        func_800058DC(arg0, func_80136898);
+        gobjSetMidProc(arg0, obj024Panel2End);
     }
 }
 
 
 
-void func_80136898(s32 arg0, void *arg1) {
+void obj024Panel2End(s32 arg0, void *arg1) {
     if (func_800178E8() != 0) {
         *(s16 *)&D_801BBBF0.pad0[0x194] = 1;
         D_801BBBF0.unkF10 = 0x02A80003;
         D_801BBBF0.unkF00 = 0x1000;
         D_801BBBF0.unkF08 = 3.0f;
-        func_800058DC((void *)arg0, (void *)&func_80136900);
+        gobjSetMidProc((void *)arg0, (void *)&obj024Panel2WaitLeave);
     }
 }
 
 
-typedef struct func_80136900_StructInner {
+typedef struct obj024Panel2WaitLeave_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_80136900_StructInner;
+} obj024Panel2WaitLeave_StructInner;
 
-typedef struct func_80136900_Struct {
+typedef struct obj024Panel2WaitLeave_Struct {
     u8 pad0[0x38];
-    func_80136900_StructInner *unk38;
-} func_80136900_Struct;
+    obj024Panel2WaitLeave_StructInner *unk38;
+} obj024Panel2WaitLeave_Struct;
 
 
-#define func_800058DC func_800058DC__func_80136900
-#define func_8012A630 func_8012A630__func_80136900
-#define func_80135DE4_Struct func_80135DE4_Struct__func_80136900
-#define func_80135DE4_StructInner func_80135DE4_StructInner__func_80136900
-#define func_801361C8_StructInner func_801361C8_StructInner__func_80136900
-#define func_801364F4 func_801364F4__func_80136900
-#define func_801364F4_Struct func_801364F4_Struct__func_80136900
-#define func_801364F4_StructLink func_801364F4_StructLink__func_80136900
-#define func_801364F4_StructPos func_801364F4_StructPos__func_80136900
-#define func_80136900_Struct func_80136900_Struct__func_80136900
-#define func_80136900_StructInner func_80136900_StructInner__func_80136900
-void func_800058DC(void *arg0, void *arg1);
-typedef struct func_80135DE4_StructInner {
+#define gobjSetMidProc gobjSetMidProc__obj024Panel2WaitLeave
+#define func_8012A630 func_8012A630__obj024Panel2WaitLeave
+#define obj024TriggerMain_Struct obj024TriggerMain_Struct__obj024Panel2WaitLeave
+#define obj024TriggerMain_StructInner obj024TriggerMain_StructInner__obj024Panel2WaitLeave
+#define obj024PanelReady_StructInner obj024PanelReady_StructInner__obj024Panel2WaitLeave
+#define obj024Panel2Wait obj024Panel2Wait__obj024Panel2WaitLeave
+#define obj024Panel2Wait_Struct obj024Panel2Wait_Struct__obj024Panel2WaitLeave
+#define obj024Panel2Wait_StructLink obj024Panel2Wait_StructLink__obj024Panel2WaitLeave
+#define obj024Panel2Wait_StructPos obj024Panel2Wait_StructPos__obj024Panel2WaitLeave
+#define obj024Panel2WaitLeave_Struct obj024Panel2WaitLeave_Struct__obj024Panel2WaitLeave
+#define obj024Panel2WaitLeave_StructInner obj024Panel2WaitLeave_StructInner__obj024Panel2WaitLeave
+void gobjSetMidProc(void *arg0, void *arg1);
+typedef struct obj024TriggerMain_StructInner {
     u8 pad0[0x14];
     u32 unk14;
-} func_80135DE4_StructInner;
-typedef struct func_80135DE4_Struct {
+} obj024TriggerMain_StructInner;
+typedef struct obj024TriggerMain_Struct {
     u8 pad0[0x38];
-    func_80135DE4_StructInner *unk38;
+    obj024TriggerMain_StructInner *unk38;
     u8 pad1[0x54];
     u16 unk90;
-} func_80135DE4_Struct;
-s32 func_8012A630(func_80135DE4_Struct *arg0, f32 arg1);
-typedef struct func_801361C8_StructInner {
+} obj024TriggerMain_Struct;
+s32 func_8012A630(obj024TriggerMain_Struct *arg0, f32 arg1);
+typedef struct obj024PanelReady_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_801361C8_StructInner;
-typedef struct func_801364F4_StructPos {
+} obj024PanelReady_StructInner;
+typedef struct obj024Panel2Wait_StructPos {
     u8 pad[4];
     f32 x;
     u8 pad8[4];
     f32 z;
     u8 pad10[2];
     s16 angle;
-} func_801364F4_StructPos;
-typedef struct func_801364F4_StructLink {
+} obj024Panel2Wait_StructPos;
+typedef struct obj024Panel2Wait_StructLink {
     u8 pad[0x30];
-    func_801364F4_StructPos *pos;
-} func_801364F4_StructLink;
-typedef struct func_801364F4_Struct {
+    obj024Panel2Wait_StructPos *pos;
+} obj024Panel2Wait_StructLink;
+typedef struct obj024Panel2Wait_Struct {
     u8 pad[0x24];
-    func_801364F4_StructLink *link;
+    obj024Panel2Wait_StructLink *link;
     u8 pad28[0x10];
-    func_801361C8_StructInner *data;
-} func_801364F4_Struct;
-void func_801364F4(func_801364F4_Struct *arg0, s32 arg1);
+    obj024PanelReady_StructInner *data;
+} obj024Panel2Wait_Struct;
+void obj024Panel2Wait(obj024Panel2Wait_Struct *arg0, s32 arg1);
 
 
-typedef struct func_80136900_StructInner {
+typedef struct obj024Panel2WaitLeave_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_80136900_StructInner;
+} obj024Panel2WaitLeave_StructInner;
 
-typedef struct func_80136900_Struct {
+typedef struct obj024Panel2WaitLeave_Struct {
     u8 pad0[0x38];
-    func_80136900_StructInner *unk38;
-} func_80136900_Struct;
+    obj024Panel2WaitLeave_StructInner *unk38;
+} obj024Panel2WaitLeave_Struct;
 
 
-void func_80136900(func_80136900_Struct *arg0, s32 arg1)
+void obj024Panel2WaitLeave(obj024Panel2WaitLeave_Struct *arg0, s32 arg1)
 {
   D_801BBD84 = 2;
   if (func_8012A630(arg0, (f32) (((arg0->unk38->unk10 >> 0x10) & 0xFF) + 0x1E)) == 0)
   {
-    func_800058DC(arg0, &func_801364F4);
+    gobjSetMidProc(arg0, &obj024Panel2Wait);
   }
 }
-#undef func_800058DC
+#undef gobjSetMidProc
 #undef func_8012A630
-#undef func_80135DE4_Struct
-#undef func_80135DE4_StructInner
-#undef func_801361C8_StructInner
-#undef func_801364F4
-#undef func_801364F4_Struct
-#undef func_801364F4_StructLink
-#undef func_801364F4_StructPos
-#undef func_80136900_Struct
-#undef func_80136900_StructInner
+#undef obj024TriggerMain_Struct
+#undef obj024TriggerMain_StructInner
+#undef obj024PanelReady_StructInner
+#undef obj024Panel2Wait
+#undef obj024Panel2Wait_Struct
+#undef obj024Panel2Wait_StructLink
+#undef obj024Panel2Wait_StructPos
+#undef obj024Panel2WaitLeave_Struct
+#undef obj024Panel2WaitLeave_StructInner
 
 
 
-void func_80136978(s32 arg0, s32 arg1) {
+void obj024Panel2Release(s32 arg0, s32 arg1) {
     *(u16 *)((u8 *)&D_801BBBF0 + 0x194) = 2;
     if (*(u16 *)((u8 *)&D_801BBBF0 + 0x18E) == 0) {
-        func_800058DC((void *)arg0, (void *)func_801364F4);
+        gobjSetMidProc((void *)arg0, (void *)obj024Panel2Wait);
     }
 }
 
 
 
-typedef struct func_801369B8_Inner {
+typedef struct obj024SignWait_Inner {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad1[0x4];
     f32 unkC;
     u8 pad2[0x2];
     s16 unk12;
-} func_801369B8_Inner;
-typedef struct func_801369B8_Mid {
+} obj024SignWait_Inner;
+typedef struct obj024SignWait_Mid {
     u8 pad0[0x30];
-    func_801369B8_Inner *unk30;
-} func_801369B8_Mid;
-typedef struct func_801369B8_Struct {
+    obj024SignWait_Inner *unk30;
+} obj024SignWait_Mid;
+typedef struct obj024SignWait_Struct {
     u8 pad0[0x24];
-    func_801369B8_Mid *unk24;
+    obj024SignWait_Mid *unk24;
     u8 pad1[0x10];
-    func_801361C8_StructInner *unk38;
-} func_801369B8_Struct;
-typedef struct func_801369B8_Bss {
+    obj024PanelReady_StructInner *unk38;
+} obj024SignWait_Struct;
+typedef struct obj024SignWait_Bss {
     u8 pad0[0x192];
     s16 unk192;
     u8 pad1[4];
@@ -1114,36 +1114,36 @@ typedef struct func_801369B8_Bss {
     s32 unkF10;
     f32 unkF14;
     f32 unkF18;
-} func_801369B8_Bss;
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
+} obj024SignWait_Bss;
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
 
-void func_80136B0C(func_801361C8_Struct *arg0, s32 arg1);
+void obj024SignReady(obj024PanelReady_Struct *arg0, s32 arg1);
 
 #undef B
-#define func_801369B8_Bss func_801369B8_Bss__func_801369B8
-#define func_801369B8_Inner func_801369B8_Inner__func_801369B8
-#define func_801369B8_Mid func_801369B8_Mid__func_801369B8
-#define func_801369B8_Struct func_801369B8_Struct__func_801369B8
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
-typedef struct func_801369B8_Inner {
+#define obj024SignWait_Bss obj024SignWait_Bss__obj024SignWait
+#define obj024SignWait_Inner obj024SignWait_Inner__obj024SignWait
+#define obj024SignWait_Mid obj024SignWait_Mid__obj024SignWait
+#define obj024SignWait_Struct obj024SignWait_Struct__obj024SignWait
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
+typedef struct obj024SignWait_Inner {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad1[0x4];
     f32 unkC;
     u8 pad2[0x2];
     s16 unk12;
-} func_801369B8_Inner;
-typedef struct func_801369B8_Mid {
+} obj024SignWait_Inner;
+typedef struct obj024SignWait_Mid {
     u8 pad0[0x30];
-    func_801369B8_Inner *unk30;
-} func_801369B8_Mid;
-typedef struct func_801369B8_Struct {
+    obj024SignWait_Inner *unk30;
+} obj024SignWait_Mid;
+typedef struct obj024SignWait_Struct {
     u8 pad0[0x24];
-    func_801369B8_Mid *unk24;
+    obj024SignWait_Mid *unk24;
     u8 pad1[0x10];
-    func_801361C8_StructInner *unk38;
-} func_801369B8_Struct;
-typedef struct func_801369B8_Bss {
+    obj024PanelReady_StructInner *unk38;
+} obj024SignWait_Struct;
+typedef struct obj024SignWait_Bss {
     u8 pad0[0x192];
     s16 unk192;
     u8 pad1[4];
@@ -1160,39 +1160,39 @@ typedef struct func_801369B8_Bss {
     s32 unkF10;
     f32 unkF14;
     f32 unkF18;
-} func_801369B8_Bss;
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
+} obj024SignWait_Bss;
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
 
 
 #undef B
-#undef func_801369B8_Bss
-#undef func_801369B8_Inner
-#undef func_801369B8_Mid
-#undef func_801369B8_Struct
-#define func_801369B8_Bss func_801369B8_Bss__func_801369B8_2fe21b9d
-#define func_801369B8_Inner func_801369B8_Inner__func_801369B8_2fe21b9d
-#define func_801369B8_Mid func_801369B8_Mid__func_801369B8_2fe21b9d
-#define func_801369B8_Struct func_801369B8_Struct__func_801369B8_2fe21b9d
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
-typedef struct func_801369B8_Inner {
+#undef obj024SignWait_Bss
+#undef obj024SignWait_Inner
+#undef obj024SignWait_Mid
+#undef obj024SignWait_Struct
+#define obj024SignWait_Bss obj024SignWait_Bss__obj024SignWait_2fe21b9d
+#define obj024SignWait_Inner obj024SignWait_Inner__obj024SignWait_2fe21b9d
+#define obj024SignWait_Mid obj024SignWait_Mid__obj024SignWait_2fe21b9d
+#define obj024SignWait_Struct obj024SignWait_Struct__obj024SignWait_2fe21b9d
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
+typedef struct obj024SignWait_Inner {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad1[0x4];
     f32 unkC;
     u8 pad2[0x2];
     s16 unk12;
-} func_801369B8_Inner;
-typedef struct func_801369B8_Mid {
+} obj024SignWait_Inner;
+typedef struct obj024SignWait_Mid {
     u8 pad0[0x30];
-    func_801369B8_Inner *unk30;
-} func_801369B8_Mid;
-typedef struct func_801369B8_Struct {
+    obj024SignWait_Inner *unk30;
+} obj024SignWait_Mid;
+typedef struct obj024SignWait_Struct {
     u8 pad0[0x24];
-    func_801369B8_Mid *unk24;
+    obj024SignWait_Mid *unk24;
     u8 pad1[0x10];
-    func_801361C8_StructInner *unk38;
-} func_801369B8_Struct;
-typedef struct func_801369B8_Bss {
+    obj024PanelReady_StructInner *unk38;
+} obj024SignWait_Struct;
+typedef struct obj024SignWait_Bss {
     u8 pad0[0x192];
     s16 unk192;
     u8 pad1[4];
@@ -1209,64 +1209,64 @@ typedef struct func_801369B8_Bss {
     s32 unkF10;
     f32 unkF14;
     f32 unkF18;
-} func_801369B8_Bss;
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
+} obj024SignWait_Bss;
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
 
 
 #undef B
-#undef func_801369B8_Bss
-#undef func_801369B8_Inner
-#undef func_801369B8_Mid
-#undef func_801369B8_Struct
-#define D_801BBBF0 D_801BBBF0__func_801369B8_b93ce036
-#define func_800058DC func_800058DC__func_801369B8_b93ce036
-#define func_801361C8_Struct func_801361C8_Struct__func_801369B8_b93ce036
-#define func_801361C8_StructInner func_801361C8_StructInner__func_801369B8_b93ce036
-#define func_801362DC_StructBBBF0 func_801362DC_StructBBBF0__func_801369B8_b93ce036
-#define func_801369B8_Bss func_801369B8_Bss__func_801369B8_b93ce036
-#define func_801369B8_Inner func_801369B8_Inner__func_801369B8_b93ce036
-#define func_801369B8_Mid func_801369B8_Mid__func_801369B8_b93ce036
-#define func_801369B8_Struct func_801369B8_Struct__func_801369B8_b93ce036
-#define func_80136B0C func_80136B0C__func_801369B8_b93ce036
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
-typedef struct func_801362DC_StructBBBF0 {
+#undef obj024SignWait_Bss
+#undef obj024SignWait_Inner
+#undef obj024SignWait_Mid
+#undef obj024SignWait_Struct
+#define D_801BBBF0 D_801BBBF0__obj024SignWait_b93ce036
+#define gobjSetMidProc gobjSetMidProc__obj024SignWait_b93ce036
+#define obj024PanelReady_Struct obj024PanelReady_Struct__obj024SignWait_b93ce036
+#define obj024PanelReady_StructInner obj024PanelReady_StructInner__obj024SignWait_b93ce036
+#define obj024PanelStartUse_StructBBBF0 obj024PanelStartUse_StructBBBF0__obj024SignWait_b93ce036
+#define obj024SignWait_Bss obj024SignWait_Bss__obj024SignWait_b93ce036
+#define obj024SignWait_Inner obj024SignWait_Inner__obj024SignWait_b93ce036
+#define obj024SignWait_Mid obj024SignWait_Mid__obj024SignWait_b93ce036
+#define obj024SignWait_Struct obj024SignWait_Struct__obj024SignWait_b93ce036
+#define obj024SignReady obj024SignReady__obj024SignWait_b93ce036
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
+typedef struct obj024PanelStartUse_StructBBBF0 {
     u8 pad0[0xF00];
     s16 unkF00;
     u8 pad1[0x6];
     f32 unkF08;
     u8 pad2[0x4];
     s32 unkF10;
-} func_801362DC_StructBBBF0;
-extern func_801362DC_StructBBBF0 D_801BBBF0;
-void func_800058DC(void *arg0, void *arg1);
-typedef struct func_801361C8_StructInner {
+} obj024PanelStartUse_StructBBBF0;
+extern obj024PanelStartUse_StructBBBF0 D_801BBBF0;
+void gobjSetMidProc(void *arg0, void *arg1);
+typedef struct obj024PanelReady_StructInner {
     u8 pad0[0x10];
     u32 unk10;
-} func_801361C8_StructInner;
-typedef struct func_801361C8_Struct {
+} obj024PanelReady_StructInner;
+typedef struct obj024PanelReady_Struct {
     u8 pad0[0x38];
-    func_801361C8_StructInner *unk38;
-} func_801361C8_Struct;
+    obj024PanelReady_StructInner *unk38;
+} obj024PanelReady_Struct;
 
-typedef struct func_801369B8_Inner {
+typedef struct obj024SignWait_Inner {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad1[0x4];
     f32 unkC;
     u8 pad2[0x2];
     s16 unk12;
-} func_801369B8_Inner;
-typedef struct func_801369B8_Mid {
+} obj024SignWait_Inner;
+typedef struct obj024SignWait_Mid {
     u8 pad0[0x30];
-    func_801369B8_Inner *unk30;
-} func_801369B8_Mid;
-typedef struct func_801369B8_Struct {
+    obj024SignWait_Inner *unk30;
+} obj024SignWait_Mid;
+typedef struct obj024SignWait_Struct {
     u8 pad0[0x24];
-    func_801369B8_Mid *unk24;
+    obj024SignWait_Mid *unk24;
     u8 pad1[0x10];
-    func_801361C8_StructInner *unk38;
-} func_801369B8_Struct;
-typedef struct func_801369B8_Bss {
+    obj024PanelReady_StructInner *unk38;
+} obj024SignWait_Struct;
+typedef struct obj024SignWait_Bss {
     u8 pad0[0x192];
     s16 unk192;
     u8 pad1[4];
@@ -1283,12 +1283,12 @@ typedef struct func_801369B8_Bss {
     s32 unkF10;
     f32 unkF14;
     f32 unkF18;
-} func_801369B8_Bss;
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
+} obj024SignWait_Bss;
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
 
-void func_80136B0C(func_801361C8_Struct *arg0, s32 arg1);
+void obj024SignReady(obj024PanelReady_Struct *arg0, s32 arg1);
 
-void func_801369B8(func_801369B8_Struct *arg0, s32 arg1) {
+void obj024SignWait(obj024SignWait_Struct *arg0, s32 arg1) {
     if (D_80135E60(arg0, (f32)((arg0->unk38->unk10 >> 16) & 0xFF), 0, 0.0f) != 0) {
         D_801268F4(0);
         B->unk192 = 5;
@@ -1301,96 +1301,96 @@ void func_801369B8(func_801369B8_Struct *arg0, s32 arg1) {
         B->unkF10 = 0x0168003E;
         B->unkF0C = 0;
         B->unkF00 = 0x1100;
-        func_800058DC(arg0, func_80136B0C);
+        gobjSetMidProc(arg0, obj024SignReady);
     }
 }
 #undef B
 #undef D_801BBBF0
-#undef func_800058DC
-#undef func_801361C8_Struct
-#undef func_801361C8_StructInner
-#undef func_801362DC_StructBBBF0
-#undef func_801369B8_Bss
-#undef func_801369B8_Inner
-#undef func_801369B8_Mid
-#undef func_801369B8_Struct
-#undef func_80136B0C
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
-#define func_801369B8_Bss func_801369B8_Bss__func_801369B8_2fe21b9d
-#define func_801369B8_Inner func_801369B8_Inner__func_801369B8_2fe21b9d
-#define func_801369B8_Mid func_801369B8_Mid__func_801369B8_2fe21b9d
-#define func_801369B8_Struct func_801369B8_Struct__func_801369B8_2fe21b9d
+#undef gobjSetMidProc
+#undef obj024PanelReady_Struct
+#undef obj024PanelReady_StructInner
+#undef obj024PanelStartUse_StructBBBF0
+#undef obj024SignWait_Bss
+#undef obj024SignWait_Inner
+#undef obj024SignWait_Mid
+#undef obj024SignWait_Struct
+#undef obj024SignReady
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
+#define obj024SignWait_Bss obj024SignWait_Bss__obj024SignWait_2fe21b9d
+#define obj024SignWait_Inner obj024SignWait_Inner__obj024SignWait_2fe21b9d
+#define obj024SignWait_Mid obj024SignWait_Mid__obj024SignWait_2fe21b9d
+#define obj024SignWait_Struct obj024SignWait_Struct__obj024SignWait_2fe21b9d
 #undef B
-#undef func_801369B8_Bss
-#undef func_801369B8_Inner
-#undef func_801369B8_Mid
-#undef func_801369B8_Struct
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
-#define func_801369B8_Bss func_801369B8_Bss__func_801369B8
-#define func_801369B8_Inner func_801369B8_Inner__func_801369B8
-#define func_801369B8_Mid func_801369B8_Mid__func_801369B8
-#define func_801369B8_Struct func_801369B8_Struct__func_801369B8
+#undef obj024SignWait_Bss
+#undef obj024SignWait_Inner
+#undef obj024SignWait_Mid
+#undef obj024SignWait_Struct
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
+#define obj024SignWait_Bss obj024SignWait_Bss__obj024SignWait
+#define obj024SignWait_Inner obj024SignWait_Inner__obj024SignWait
+#define obj024SignWait_Mid obj024SignWait_Mid__obj024SignWait
+#define obj024SignWait_Struct obj024SignWait_Struct__obj024SignWait
 #undef B
-#undef func_801369B8_Bss
-#undef func_801369B8_Inner
-#undef func_801369B8_Mid
-#undef func_801369B8_Struct
-#define B ((func_801369B8_Bss *)&D_801BBBF0)
+#undef obj024SignWait_Bss
+#undef obj024SignWait_Inner
+#undef obj024SignWait_Mid
+#undef obj024SignWait_Struct
+#define B ((obj024SignWait_Bss *)&D_801BBBF0)
 
 
-typedef struct func_80136B0C_StructState {
+typedef struct obj024SignReady_StructState {
     u8 pad[0x192];
     u16 unk192;
     u16 unk194;
     u16 unk196;
-} func_80136B0C_StructState;
+} obj024SignReady_StructState;
 
-void func_80136BE0(func_801361C8_Struct *arg0, s32 arg1);
+void obj024SignWaitLeave(obj024PanelReady_Struct *arg0, s32 arg1);
 
-void func_80136B0C(func_801361C8_Struct *arg0, s32 arg1) {
+void obj024SignReady(obj024PanelReady_Struct *arg0, s32 arg1) {
     if (D_80135E60(arg0, (f32)((arg0->unk38->unk10 >> 16) & 0xFF), 1, 0.0f) == 0) {
-        func_800058DC(arg0, func_80136C68);
+        gobjSetMidProc(arg0, obj024SignRelease);
         return;
     }
-    if (((func_80136B0C_StructState *)&D_801BBBF0)->unk196 == 1) {
-        ((func_80136B0C_StructState *)&D_801BBBF0)->unk192 = 1;
-        func_800179B0(D_8017AC24[(arg0->unk38->unk10 >> 8) & 0xFF]);
-        func_800058DC(arg0, func_80136BE0);
+    if (((obj024SignReady_StructState *)&D_801BBBF0)->unk196 == 1) {
+        ((obj024SignReady_StructState *)&D_801BBBF0)->unk192 = 1;
+        func_800179B0(gSignMessages[(arg0->unk38->unk10 >> 8) & 0xFF]);
+        gobjSetMidProc(arg0, obj024SignWaitLeave);
     }
 }
 
-void func_80136BE0(func_801361C8_Struct *arg0, s32 arg1) {
+void obj024SignWaitLeave(obj024PanelReady_Struct *arg0, s32 arg1) {
     if (func_800178E8() != 0) {
         D_801BBD84 = 2;
         if (func_8012A630((void *)arg0, (f32)(((arg0->unk38->unk10 >> 0x10) & 0xFF) + 0x14)) == 0) {
-            func_800058DC(arg0, (void *)func_801369B8);
+            gobjSetMidProc(arg0, (void *)obj024SignWait);
         }
     }
 }
 
 
 
-void func_80136C68(s32 arg0, s32 arg1) {
+void obj024SignRelease(s32 arg0, s32 arg1) {
     *(u16 *)((u8 *)&D_801BBBF0 + 0x194) = 2;
     if (*(u16 *)((u8 *)&D_801BBBF0 + 0x18E) == 0) {
-        func_800058DC((void *)arg0, (void *)func_801369B8);
+        gobjSetMidProc((void *)arg0, (void *)obj024SignWait);
     }
 }
 
 
-typedef struct func_80136CA8_StructInner {
+typedef struct obj024ViewZoneMain_StructInner {
     u8 pad[0x10];
     s32 unk10;
     u32 unk14;
     u32 unk18;
-} func_80136CA8_StructInner;
+} obj024ViewZoneMain_StructInner;
 
-typedef struct func_80136CA8_Struct {
+typedef struct obj024ViewZoneMain_Struct {
     u8 pad[0x38];
-    func_80136CA8_StructInner *unk38;
-} func_80136CA8_Struct;
+    obj024ViewZoneMain_StructInner *unk38;
+} obj024ViewZoneMain_Struct;
 
-typedef struct func_80136CA8_StructGlobal {
+typedef struct obj024ViewZoneMain_StructGlobal {
     u8 pad0[0x110];
     u16 unk110;
     u8 pad1[0x18A];
@@ -1402,26 +1402,26 @@ typedef struct func_80136CA8_StructGlobal {
     u8 unkF35;
     u8 pad3[0x12];
     u8 unkF48;
-} func_80136CA8_StructGlobal;
+} obj024ViewZoneMain_StructGlobal;
 
-void func_80136CA8(func_80136CA8_Struct *arg0, s32 arg1) {
+void obj024ViewZoneMain(obj024ViewZoneMain_Struct *arg0, s32 arg1) {
     if (func_80150584() != 0) {
-        ((func_80136CA8_StructGlobal *)&D_801BBBF0)->unk29C = ((func_80136CA8_StructGlobal *)&D_801BBBF0)->unk2A4;
-        ((func_80136CA8_StructGlobal *)&D_801BBBF0)->unk2A0 = ((func_80136CA8_StructGlobal *)&D_801BBBF0)->unk2A8;
-        ((func_80136CA8_StructGlobal *)&D_801BBBF0)->unkF35 = ((func_80136CA8_StructGlobal *)&D_801BBBF0)->unkF48;
+        ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk29C = ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk2A4;
+        ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk2A0 = ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk2A8;
+        ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unkF35 = ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unkF48;
         return;
     }
-    ((func_80136CA8_StructGlobal *)&D_801BBBF0)->unkF35 = ((u32)arg0->unk38->unk10 >> 16) & 0xFF;
-    ((func_80136CA8_StructGlobal *)&D_801BBBF0)->unk29C = (f32)arg0->unk38->unk14;
-    ((func_80136CA8_StructGlobal *)&D_801BBBF0)->unk2A0 = (f32)arg0->unk38->unk18;
-    if (((func_80136CA8_StructGlobal *)&D_801BBBF0)->unk110 == 1) {
-        func_800058DC(arg0, func_80136D7C);
+    ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unkF35 = ((u32)arg0->unk38->unk10 >> 16) & 0xFF;
+    ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk29C = (f32)arg0->unk38->unk14;
+    ((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk2A0 = (f32)arg0->unk38->unk18;
+    if (((obj024ViewZoneMain_StructGlobal *)&D_801BBBF0)->unk110 == 1) {
+        gobjSetMidProc(arg0, obj024ViewZoneIdle);
     }
 }
 
 
 
-void func_80136D7C(s32 arg0, s32 arg1) {
+void obj024ViewZoneIdle(s32 arg0, s32 arg1) {
     u8 *base;
 
     if (func_80150584() != 0) {
@@ -1433,7 +1433,7 @@ void func_80136D7C(s32 arg0, s32 arg1) {
 }
 
 
-typedef struct func_80136DC4_Struct {
+typedef struct obj024ViewZoneUnload_Struct {
     u8 pad0[0x29C];
     f32 unk29C;
     f32 unk2A0;
@@ -1443,16 +1443,16 @@ typedef struct func_80136DC4_Struct {
     u8 unkF35;
     u8 pad2[0x12];
     u8 unkF48;
-} func_80136DC4_Struct;
+} obj024ViewZoneUnload_Struct;
 
 
-void func_80136DC4(s32 arg0, s32 arg1) {
-    func_80136DC4_Struct *ptr = (func_80136DC4_Struct *)&D_801BBBF0;
+void obj024ViewZoneUnload(s32 arg0, s32 arg1) {
+    obj024ViewZoneUnload_Struct *ptr = (obj024ViewZoneUnload_Struct *)&D_801BBBF0;
 
     ptr->unk29C = ptr->unk2A4;
     ptr->unk2A0 = ptr->unk2A8;
     ptr->unkF35 = ptr->unkF48;
-    func_80005700(arg0);
+    gobjDestroy(arg0);
 }
 
 

@@ -13,12 +13,12 @@ typedef struct motionReadJointKey_StructC {
 extern struct motionReadJointKey_StructC gMotionHeader;
 void dmaReadRomBusy(u32 a0, void *a1, s32 a2);
 s64 motionRomBase(s32 arg0);
-typedef struct func_8000E5D4_Struct {
+typedef struct motionLoadHeader_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_8000E5D4_Struct;
+} motionLoadHeader_Struct;
 f32 func_8000F3D8(f32 arg0);
 typedef struct func_80010884_Key {
     s32 unk0;
@@ -83,7 +83,7 @@ void func_8000F458(u32 **arg0, void *arg1) {
     base = motionRomBase(a->key.unk0);
     kp = &a->key;
     duration = D_8000E748(kp, &frame, (s32 *)&blend, (s32)&mode, &count);
-    dmaReadRomBusy(((s64)((u16)frame * 24 + ((func_8000E5D4_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 0x30);
+    dmaReadRomBusy(((s64)((u16)frame * 24 + ((motionLoadHeader_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 0x30);
     s2->x = D_800631B0[1].x - D_800631B0[0].x;
     s2->z = D_800631B0[1].z - D_800631B0[0].z;
     height = D_800631B0[1].y;
@@ -109,7 +109,7 @@ void func_8000F458(u32 **arg0, void *arg1) {
                     if (index == end) {
                         a->pos = D_800631B0[0];
                     } else {
-                        dmaReadRomBusy(((s64)(end * 24 + ((func_8000E5D4_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 12);
+                        dmaReadRomBusy(((s64)(end * 24 + ((motionLoadHeader_Struct *)&gMotionHeader)->unk4) & 0xFFFFFF) + base, D_800631B0, 12);
                         a->pos = D_800631B0[0];
                     }
                 }
@@ -118,7 +118,7 @@ void func_8000F458(u32 **arg0, void *arg1) {
             if (!((u32)frame & 0xFFFF)) {
                 a->pos = D_800631B0[0];
             } else {
-                dmaReadRomBusy(((s64)((func_8000E5D4_Struct *)&gMotionHeader)->unk4 & 0xFFFFFF) + base, D_800631B0, 12);
+                dmaReadRomBusy(((s64)((motionLoadHeader_Struct *)&gMotionHeader)->unk4 & 0xFFFFFF) + base, D_800631B0, 12);
                 a->pos = D_800631B0[0];
             }
         }

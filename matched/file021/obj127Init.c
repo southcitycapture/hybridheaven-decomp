@@ -7,7 +7,7 @@ extern f32 D_80256F90;
 extern f32 D_80256F94;
 void obj127Main(s32 arg0, s32 arg1);
 
-#define GG ((struct func_80240CF8_G *)&D_801BBBF0)
+#define GG ((struct obj126WaitPlayer_G *)&D_801BBBF0)
 
 void obj127Init(s32 arg0, s32 arg1) {
     f32 t;
@@ -27,6 +27,6 @@ void obj127Init(s32 arg0, s32 arg1) {
         GG->fF10 = 0x0168003E;
         GG->fF0C = 0;
         GG->fF00 = 0x1100;
-        func_800058DC((void *)arg0, (void *)obj127Main);
+        gobjSetMidProc((void *)arg0, (void *)obj127Main);
     }
 }

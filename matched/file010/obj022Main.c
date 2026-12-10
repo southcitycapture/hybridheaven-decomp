@@ -61,7 +61,7 @@ extern void *func_8013B570(void *, u16, u8, u8, s32);
 extern void func_801FA0B0(u16, u8);
 extern void func_801FA220(void *);
 extern s32 D_8021AFE0;
-void func_80005700(void *);
+void gobjDestroy(void *);
 struct func_801F57EC_Struct;
 void func_801F57EC(struct func_801F57EC_Struct *arg0, s32 arg1);
 void func_801FA074(s32 arg0, s32 arg1);
@@ -69,7 +69,7 @@ void func_801FA074(s32 arg0, s32 arg1);
 void obj022Main(obj022Main_Struct *arg0, s32 arg1) {
     D_8021AFE0 = (s32)arg0;
     if ((arg0->unk38->unk14 & 0xFFFF) != 0 && func_80133A24(arg0->unk38->unk14 & 0xFFFF) != 0) {
-        func_80005700(arg0);
+        gobjDestroy(arg0);
         return;
     }
     func_801FA220(arg0);
@@ -79,7 +79,7 @@ void obj022Main(obj022Main_Struct *arg0, s32 arg1) {
         }
         if (func_801F54B8((void *)arg0) != 0) {
             if (func_801F54EC((void *)arg0) != 0) {
-                func_80005700(arg0);
+                gobjDestroy(arg0);
                 return;
             }
         } else {

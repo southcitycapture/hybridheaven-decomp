@@ -41,12 +41,12 @@ void func_80366648(s32 arg0, s32 arg1) {
     p = ((func_80366648_StructO *)arg0)->unk5C;
     a->unk392 = 0;
     if (a->unk2 <= 0) {
-        func_800058DC(arg0, func_80222E84);
+        gobjSetMidProc(arg0, battleFighterDownWaitEnd);
         return;
     }
     if (((u8 *)&D_801BBBF0)[0x1031] != 0xF) {
         if ((*(u16 *)&a->unk30 & 7) == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         v = p->unk1C;
@@ -62,7 +62,7 @@ void func_80366648(s32 arg0, s32 arg1) {
         }
         if (func_801DB6B8(arg0, arg1, 0) != 0) {
             func_802237B0(arg0, 0);
-            func_800058DC(arg0, func_8036265C);
+            gobjSetMidProc(arg0, func_8036265C);
         }
     }
 }

@@ -67,6 +67,6 @@ void func_801D3D5C(func_801D3D5C_Object *arg0, func_801D3D5C_Entry **arg1) {
     arg0->unk92 = (u16) (temp_v0 + 1);
     if (temp_v1 || (arg0->unkC->unk4C & 0x8000)) {
         func_801CE5B0((func_801CE5B0_Struct *) arg0, (s32 *) arg1);
-        func_800058DC(arg0, (s32) func_801CE898);
+        gobjSetMidProc(arg0, (s32) func_801CE898);
     }
 }

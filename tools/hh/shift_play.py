@@ -36,6 +36,8 @@ and the PNGs must be byte-identical, except frames the script lists on 'nondet' 
 import argparse, concurrent.futures, glob, hashlib, os, re, shutil, struct, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shift_build import Elf, HH
+import shift_build
+RESULT_TIMEOUT = 3 * 3600          # per run (the emulator has its own EMU_TIMEOUT): a hung run fails the suite
 
 OUT = "build/shift/play"
 SCRIPTS = "tools/hh/play"
@@ -54,8 +56,9 @@ def expand(text, S):
     def addr(tok):
         m = re.fullmatch(r"@(\w+)(?:\+(0x[0-9A-Fa-f]+|\d+))?", tok)
         if not m: return tok
-        if m.group(1) not in S: raise SystemExit("unknown symbol %s" % m.group(1))
-        return "%08X" % ((S[m.group(1)] + int(m.group(2) or "0", 0)) & 0xFFFFFFFF)
+        n = shift_build.symname(m.group(1))           # an address name the tree may have renamed (symnames)
+        if n not in S: raise SystemExit("unknown symbol %s" % m.group(1))
+        return "%08X" % ((S[n] + int(m.group(2) or "0", 0)) & 0xFFFFFFFF)
     out = []
     for line in text.split("\n"):
         w = line.split()
@@ -258,10 +261,10 @@ def main():
         again = {(s, k): ex.submit(play, "build/hybridheaven.z64", "build/hybridheaven.elf", s, "%s/calib/%s_%d" % (OUT, s, k),
                                    "build/hhplay/sigs.txt") for s in scripts for k in range(a.calibrate)}
         for s in scripts:
-            r = refs[s].result(); frames = shot_frames(s); bad = set(); st = {r[1]}
+            r = refs[s].result(timeout=RESULT_TIMEOUT); frames = shot_frames(s); bad = set(); st = {r[1]}
             loads = {watch_log("%s/matching/%s" % (OUT, s))}
             for k in range(a.calibrate):
-                g = again[(s, k)].result(); st.add(g[1]); loads.add(watch_log("%s/calib/%s_%d" % (OUT, s, k)))
+                g = again[(s, k)].result(timeout=RESULT_TIMEOUT); st.add(g[1]); loads.add(watch_log("%s/calib/%s_%d" % (OUT, s, k)))
                 bad |= {f for f, m in zip(frames, compare(r[0], g[0], frames, set())) if m == "x"}
             bad = sorted(bad)
             open("%s/%s.nondet" % (OUT, s), "w").write(" ".join(map(str, bad)) + "\n")
@@ -269,7 +272,7 @@ def main():
                   "/".join(sorted(st)), a.calibrate + 1, "the same" if len(loads) == 1 else "DIFFER", bad or "none"))
         return 0
     if a.coverage:
-        for s in scripts: refs[s].result()
+        for s in scripts: refs[s].result(timeout=RESULT_TIMEOUT)
         coverage(scripts)
         return 0
     jobs = []   # (label, rom, elf)
@@ -308,16 +311,16 @@ def main():
     variant_of = {s: s.rpartition("_")[0] for s in scripts if not os.path.exists("%s/%s.txt" % (SCRIPTS, s))}
     common = {}
     for s, b in variant_of.items():
-        if refs[s].result(): common[b] = common.get(b, loaded(s)) & loaded(s)
+        if refs[s].result(timeout=RESULT_TIMEOUT): common[b] = common.get(b, loaded(s)) & loaded(s)
     def rundir(lab, s):
         t = lab.replace(" ", "_").replace(":", "_").replace("+", "__")
         if len(t) > 120: t = t[:100] + "_" + hashlib.sha1(t.encode()).hexdigest()[:10]   # long sets stay apart
         return "%s/%s/%s" % (OUT, t, s)
     futs = {(lab, s): ex.submit(play, rom, elf, s, rundir(lab, s), sigs.get(lab, "build/hhplay/sigs.txt"))
-            for lab, rom, elf in jobs for s in scripts if (refs[s].result() and wanted(lab, s))}
+            for lab, rom, elf in jobs for s in scripts if (refs[s].result(timeout=RESULT_TIMEOUT) and wanted(lab, s))}
     bad = 0
     for (lab, s), f in futs.items():
-        f.result()
+        f.result(timeout=RESULT_TIMEOUT)
         bad += not verdict(lab, s, rundir(lab, s))
     for lab, rom, elf in jobs:
         if elf != "build/hybridheaven.elf" and not a.keep: os.remove(elf)
@@ -325,4 +328,9 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except concurrent.futures.TimeoutError:
+        # a run that outlived its emulator timeout: fail now, without waiting for the stuck thread
+        print("shift_play: a run did not finish within %ds: FAILED" % RESULT_TIMEOUT, file=sys.stderr, flush=True)
+        os._exit(2)

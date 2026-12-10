@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuRedEyeMoveInit();
 extern void cpuRedEyeAttackThinkInit();
-u32 D_8038D980[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuRedEyeMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuRedEyeAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D980[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuRedEyeMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuRedEyeAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500(u8 *);
 extern void cpuRedEyeMove();
 
 void cpuRedEyeMoveInit(s32 arg0, s32 arg1) {
     func_80229500(arg0);
-    func_800058DC(arg0, &cpuRedEyeMove);
+    gobjSetMidProc(arg0, &cpuRedEyeMove);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuRedEyeMove
@@ -26,7 +26,7 @@ void cpuRedEyeMoveInit(s32 arg0, s32 arg1) {
 #define D_801BC3D8 D_801BC3D8__cpuRedEyeMove
 #define func_8001EAD0 func_8001EAD0__cpuRedEyeMove
 #define func_8022559C func_8022559C__cpuRedEyeMove
-#define func_80228C20 func_80228C20__cpuRedEyeMove
+#define battleAngleToOpponent battleAngleToOpponent__cpuRedEyeMove
 #define func_80228E5C func_80228E5C__cpuRedEyeMove
 #define func_80229260 func_80229260__cpuRedEyeMove
 #define func_802292D0 func_802292D0__cpuRedEyeMove
@@ -67,7 +67,7 @@ extern Input D_801BBC8C[];
 extern Input D_801BBCAC[];
 extern f32 func_8001EAD0(s16), func_8001EB64(s16);
 extern u8 func_8022559C(s32);
-extern s32 func_80228C20(void *), func_80228D90(void *);
+extern s32 battleAngleToOpponent(void *), func_80228D90(void *);
 extern void func_80228E5C(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *,void *);
@@ -140,7 +140,7 @@ far:
                 if (a->phase == 1) a->phase = 2;
                 byte = self->flags.byte[2];
                 if ((byte & 3) == 2U) self->flags.byte[2] = byte & 0xfffc;
-                direction = (s16)(angle + func_80228C20(a)) & 0x1fff;
+                direction = (s16)(angle + battleAngleToOpponent(a)) & 0x1fff;
                 if ((G->range > 35.0f && ((u32)self->flags.half[1] >> 13) == 3) || G->range > 60.0f) {
                     in->held = 0x2000;
                     in->x = (s32)(-func_8001EB64(direction)*40.0f);
@@ -164,7 +164,7 @@ far:
 #undef D_801BC3D8
 #undef func_8001EAD0
 #undef func_8022559C
-#undef func_80228C20
+#undef battleAngleToOpponent
 #undef func_80228E5C
 #undef func_80229260
 #undef func_802292D0
@@ -193,8 +193,8 @@ struct cpuRedEyeChooseAttack_StructC {
 };
 
 void func_80229404(void *);
-void func_80229CE0(void *, void *, s32);
-s32 func_8022B640(s32);
+void battleCpuPickTechnique(void *, void *, s32);
+s32 battleRand(s32);
 
 void cpuRedEyeChooseAttack(void *arg0, void *arg1, void *arg2) {
     struct cpuRedEyeChooseAttack_StructA *a0;
@@ -209,10 +209,10 @@ void cpuRedEyeChooseAttack(void *arg0, void *arg1, void *arg2) {
     } else if ((a1->unk38 >> 0x1F) != 0) {
         a1->unk2D8 = 2;
         a0->unk9A = (s16) (a0->unk9A | 2);
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     } else {
         a1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 0);
+        battleCpuPickTechnique(arg0, arg1, 0);
     }
     a0->unkA1 = a1->unk2D8;
     a0->unkA2 = a1->unk2D9;
@@ -249,7 +249,7 @@ void cpuRedEyeAttackThinkInit(struct cpuRedEyeAttackThinkInit_Struct *arg0, s32 
     arg0->unk92 = 0;
     arg0->unk93 = 0;
     cpuRedEyeChooseAttack(arg0, var_a1, var_a2);
-    func_800058DC(arg0, (void *)cpuRedEyeAttackThink);
+    gobjSetMidProc(arg0, (void *)cpuRedEyeAttackThink);
 }
 
 #define D_801BBBF0 D_801BBBF0__cpuRedEyeAttackThink
@@ -323,7 +323,7 @@ void cpuRedEyeAttackThink(cpuRedEyeAttackThink_StructA *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = D_8038D724;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, a, b) != 0) {

@@ -33,6 +33,6 @@ void func_802556EC(func_802556EC_Ctx *arg0, func_802556EC_Args *arg1) {
         func_80133980(0x13A);
         arg1->unk8->unk30->unk4B = 0xFF;
         arg0->unk92 = 0;
-        func_800058DC(arg0, func_8025584C);
+        gobjSetMidProc(arg0, func_8025584C);
     }
 }

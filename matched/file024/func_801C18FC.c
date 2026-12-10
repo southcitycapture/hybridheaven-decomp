@@ -33,6 +33,6 @@ void func_801C18FC(func_801C18FC_Struct *arg0, s32 arg1) {
         } else {
             func_8001B204(5, 0x7D0, 0x9E, D_801CEC14, 6);
         }
-        func_800058DC((s32) arg0, func_801C1DB8);
+        gobjSetMidProc((s32) arg0, func_801C1DB8);
     }
 }

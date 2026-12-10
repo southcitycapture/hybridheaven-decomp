@@ -13,7 +13,7 @@ void contPakRumbleUpdate(void)
     temp_s1 = (s32 *) ((u8 *) &gRumbleReady[0] + var_s3);
     if (((*var_s0) != 0) && ((*temp_s1) != 0))
     {
-      if (func_80002A94(var_s2 & 0xFF) != 0)
+      if (contPakRumbleInit(var_s2 & 0xFF) != 0)
       {
         *temp_s1 = 0;
         *var_s0 = 0;

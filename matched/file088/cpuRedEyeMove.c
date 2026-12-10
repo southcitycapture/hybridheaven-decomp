@@ -35,7 +35,7 @@ extern Input D_801BBC8C[];
 extern Input D_801BBCAC[];
 extern f32 func_8001EAD0(s16), func_8001EB64(s16);
 extern u8 func_8022559C(s32);
-extern s32 func_80228C20(void *), func_80228D90(void *);
+extern s32 battleAngleToOpponent(void *), func_80228D90(void *);
 extern void func_80228E5C(void *, void *, s32);
 extern s32 func_80229260(void *, void *, void *, s32);
 extern void func_802292D0(void *,void *);
@@ -108,7 +108,7 @@ far:
                 if (a->phase == 1) a->phase = 2;
                 byte = self->flags.byte[2];
                 if ((byte & 3) == 2U) self->flags.byte[2] = byte & 0xfffc;
-                direction = (s16)(angle + func_80228C20(a)) & 0x1fff;
+                direction = (s16)(angle + battleAngleToOpponent(a)) & 0x1fff;
                 if ((G->range > 35.0f && ((u32)self->flags.half[1] >> 13) == 3) || G->range > 60.0f) {
                     in->held = 0x2000;
                     in->x = (s32)(-func_8001EB64(direction)*40.0f);

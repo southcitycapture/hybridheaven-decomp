@@ -1,9 +1,9 @@
 #include "common.h"
 extern u8 D_80164F40[];
 extern u8 D_80388E98[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
-extern s32 func_8012C6B4(s32);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
+extern s32 randInt(s32);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012CF8C(void *, s32, s32, s32);
 struct func_80380F94_Struct {
@@ -56,8 +56,8 @@ void func_803820EC(struct func_80380F94_Struct *arg0, struct func_803813A8_Struc
 
     sp20 = *(struct func_803813A8_Struct16 *) D_80164F40;
     sp20.b = 0x80000600;
-    func_80005E44(arg0, &sp20);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp20);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 0);
     func_8012CF8C(arg0, (s32) (*arg1)->unk30 + 0x40, 0x374, 0);
     (*arg1)->unk30->unk24 = 0x60300;
@@ -70,8 +70,8 @@ void func_803820EC(struct func_80380F94_Struct *arg0, struct func_803813A8_Struc
     (*arg1)->unk30->unk49 = 0xFF;
     (*arg1)->unk30->unk4A = 0xFF;
     (*arg1)->unk30->unk4B = 0;
-    (*arg1)->unk30->unk4C = func_8012C6B4(0xBF) + 0x40;
-    (*arg1)->unk30->unk4D = func_8012C6B4(0xBF) + 0x40;
-    (*arg1)->unk30->unk4E = func_8012C6B4(0xBF) + 0x40;
-    arg0->unkA0 = func_8012C6B4(0x2000);
+    (*arg1)->unk30->unk4C = randInt(0xBF) + 0x40;
+    (*arg1)->unk30->unk4D = randInt(0xBF) + 0x40;
+    (*arg1)->unk30->unk4E = randInt(0xBF) + 0x40;
+    arg0->unkA0 = randInt(0x2000);
 }

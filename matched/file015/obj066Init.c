@@ -27,7 +27,7 @@ typedef struct obj066Init_Arg0 {
     s16 unk3C;
 } obj066Init_Arg0;
 
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 void func_8024C2F4(s32 arg0, s32 arg1);
 void func_8024BDE8(void *arg0, void **arg1);
 extern s32 func_80126CC0(void *, void *);
@@ -38,8 +38,8 @@ typedef struct obj066Init_Struct4 {
 extern obj066Init_Struct4 D_80164F40;
 extern u8 D_8017AD28[];
 extern u8 D_801BC3D8[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 
 void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
@@ -49,13 +49,13 @@ void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         if (func_80133A24(0x7D) != 0) {
-            func_800058DC(arg0, func_8024C2F4);
+            gobjSetMidProc(arg0, func_8024C2F4);
             return;
         }
         sp = D_80164F40;
         sp.w[1] = 0x80000C00;
-        func_80005E44(arg0, &sp);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x260, 0);
         (*arg1)->unk30->unk30 = D_8017AD28;
         (*arg1)->unk30->unk20 = 1.0f;
@@ -70,6 +70,6 @@ void obj066Init(obj066Init_Arg0 *arg0, obj066Init_StructA **arg1) {
         (*arg1)->unk22 = 0;
         arg0->unk3C = 0;
         D_801BC3D8[0x3BA] = 1;
-        func_800058DC(arg0, func_8024BDE8);
+        gobjSetMidProc(arg0, func_8024BDE8);
     }
 }

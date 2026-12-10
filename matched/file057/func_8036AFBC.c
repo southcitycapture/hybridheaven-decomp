@@ -38,6 +38,6 @@ void func_8036AFBC(s32 arg0, s32 arg1) {
         t = func_80225664(arg0, 0x01900017);
     }
     if (func_80011140(arg1, sp44, t, 5) != 0) {
-        func_800058DC(arg0, func_8036B0D4);
+        gobjSetMidProc(arg0, func_8036B0D4);
     }
 }

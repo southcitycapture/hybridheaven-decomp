@@ -78,7 +78,7 @@ extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
-extern s32 func_80228C20(void *);
+extern s32 battleAngleToOpponent(void *);
 extern u32 func_80228D90(void *);
 extern void func_80228FD0(void *, void *, s32);
 extern s32 func_802291FC(void *, void *, void *, s32);
@@ -186,7 +186,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
                                 return;
                             }
                             if (temp_v0_5 == 4) {
-                                temp_v1_2 = (s16) (func_80228C20(arg0) + sp32) & 0x1FFF;
+                                temp_v1_2 = (s16) (battleAngleToOpponent(arg0) + sp32) & 0x1FFF;
                                 angles[1] = temp_v1_2;
                                 trig_value = -func_8001EB64(temp_v1_2) * 80.0f;
                                 arg0 = (struct cpuPineconeManMove_StructArg *)(s32)*angle_ptr;
@@ -208,7 +208,7 @@ void cpuPineconeManMove(struct cpuPineconeManMove_StructArg *arg0, s32 arg1) {
                     var_a1->unk30.parts.byte = temp_v0_7 & 0xFFFC;
                 }
                 if (((u32) (arg0->unk9C & 0x3F) < 0xAU) || (GLOBAL.unkB90 > 30.0f)) {
-                    temp_v1_3 = func_80228C20(arg0) + sp32;
+                    temp_v1_3 = battleAngleToOpponent(arg0) + sp32;
                     sp2C->unk6 = (s16) (s32) (-func_8001EB64(temp_v1_3) * 80.0f);
                     sp2C->unk8 = (s16) (s32) (func_8001EAD0(temp_v1_3) * 80.0f);
                 }

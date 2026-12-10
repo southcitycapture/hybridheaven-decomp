@@ -21,9 +21,9 @@ typedef struct obj053Init_StructState {
     f32 x, y, z, scale;
 } obj053Init_StructState;
 typedef struct obj053Init_StructMsg { s32 a, b, c, d; } obj053Init_StructMsg;
-extern void *func_80005670(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *gobjCreateChild(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void *func_8000C3B0(void *);
 extern s32 func_80126CC0(void *, void *);
 extern void func_80126EAC(void *, s32);
@@ -57,25 +57,25 @@ void obj053Init(obj053Init_StructState *arg0, obj053Init_StructObj **arg1) {
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         if (func_80133A24(0x74) == 0) {
-            D_8025A2A0 = func_80005670(arg0, D_80252924);
-            D_8025A2A4 = func_80005670(arg0, D_80252938);
+            D_8025A2A0 = gobjCreateChild(arg0, D_80252924);
+            D_8025A2A4 = gobjCreateChild(arg0, D_80252938);
             arg0->x = -300.0f;
             arg0->y = -125.0f;
             arg0->z = 378.0f;
             arg0->scale = D_80258A5C__load_obj053Init;
             msg = D_80164F40;
             msg.b = 0x80000C00;
-            func_80005E44(arg0, &msg);
-            func_80005E44(arg0, &msg);
-            func_80005E44(arg0, &msg);
-            func_80005E44(arg0, &msg);
-            func_80005E44(arg0, &msg);
+            dobjCreate(arg0, &msg);
+            dobjCreate(arg0, &msg);
+            dobjCreate(arg0, &msg);
+            dobjCreate(arg0, &msg);
+            dobjCreate(arg0, &msg);
             msg.b = 0x80000600;
-            func_80005E44(arg0, &msg);
+            dobjCreate(arg0, &msg);
             msg.b = 0x80000C00;
-            func_80005E44(arg0, &msg);
-            func_80005E44(arg0, &msg);
-            func_80006214(arg0);
+            dobjCreate(arg0, &msg);
+            dobjCreate(arg0, &msg);
+            gobjCollectDobjs(arg0);
             func_8012C89C(arg0, 0, 0x2D2, 0);
             arg1[0]->p->data = D_8017AD28;
             SCALE(0)
@@ -144,9 +144,9 @@ void obj053Init(obj053Init_StructState *arg0, obj053Init_StructObj **arg1) {
             arg1[7]->p->ry = 0;
             func_801339D0(0x73);
             func_801339D0(0x77);
-            func_800058DC(arg0, func_802453FC);
+            gobjSetMidProc(arg0, func_802453FC);
             return;
         }
-        func_800058DC(arg0, func_802453F0);
+        gobjSetMidProc(arg0, func_802453F0);
     }
 }

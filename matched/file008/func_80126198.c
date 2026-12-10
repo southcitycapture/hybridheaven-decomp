@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-extern void (*D_80089470)(void);
+extern void (*gOverlayLoadPtr)(void);
 
 
 #define DPRINT(args) ((void)(args))
@@ -41,7 +41,7 @@ typedef struct func_80126198_G {
 extern u8 D_80037744[];
 extern func_80126198_Args *B_801760C0[];
 extern func_80126198_Obj *D_8012C4D0(void *arg0, func_80126198_Args arg1, s32 arg2);
-extern void func_8012C778(s32);
+extern void debugHalt(s32);
 
 void func_80126198(arg0, arg1)
 func_80126198_Entry *arg0;
@@ -75,7 +75,7 @@ u16 arg1;
           }
           else
           {
-            func_8012C778(1);
+            debugHalt(1);
           }
           if (D_80037744[0] != 0)
           {

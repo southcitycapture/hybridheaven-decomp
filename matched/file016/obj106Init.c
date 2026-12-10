@@ -36,9 +36,9 @@ struct obj106Init_Self {
 };
 
 extern s32 func_80126CC0(void *, void *);
-extern void func_800058DC(void *, void *);
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001F74C(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D918(void *, s32, s32, s32, s32);
@@ -53,8 +53,8 @@ void obj106Init(void *arg0, struct obj106Init_Obj **arg1) {
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         sp28 = D_80164F40;
         sp28.unk4 = 0x80000900;
-        func_80005E44(arg0, &sp28);
-        func_80006214(arg0);
+        dobjCreate(arg0, &sp28);
+        gobjCollectDobjs(arg0);
         func_8012C89C(arg0, 0, 0x39D, 3);
         func_8012D918(arg0, 0x398, 0, 0, 0);
         (*arg1)->unk30->unk24 = (*arg1)->unk30->unk24 | 0x4100;
@@ -69,6 +69,6 @@ void obj106Init(void *arg0, struct obj106Init_Obj **arg1) {
         ((struct obj106Init_Self *) arg0)->unk9D = 0;
         ((struct obj106Init_Self *) arg0)->unk94 = 0;
         func_8001F74C(arg0);
-        func_800058DC(arg0, obj106Main);
+        gobjSetMidProc(arg0, obj106Main);
     }
 }

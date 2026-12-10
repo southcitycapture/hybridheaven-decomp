@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 struct func_801CD1CC_Struct {
     u8 pad[0x4C];
     u16 unk4C;
@@ -33,5 +33,5 @@ void func_801CCFEC(struct func_801CCFEC_Struct *arg0, s32 arg1) {
     if (o != NULL) o->unk98 = sp82;
     o = func_801CE1C8(arg0, 0x17, effect.x, effect.y, effect.z, 0xFF, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0, 0, 0, 0, 0, 0, 0, 0, sp82, 1, 0xA, 0.15625f, 0.15625f, 0.15625f, 0.0f, 4);
     if (o != NULL) o->unk98 = sp82;
-    func_800058DC(arg0, func_801CD1CC);
+    gobjSetMidProc(arg0, func_801CD1CC);
 }

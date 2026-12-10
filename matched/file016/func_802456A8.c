@@ -7,8 +7,8 @@ typedef struct obj110Init_Struct3 {
 } obj110Init_Struct3;
 extern obj110Init_Struct3 D_80164F40;
 extern u8 D_80249A58[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 void func_8012C89C(void *, s32, s32, s32);
 
 
@@ -29,8 +29,8 @@ void func_802456A8(func_802456A8_Arg *arg0, func_802456A8_Outer **arg1) {
     func_802456A8_Frame sp;
     sp.s = D_80164F40;
     sp.s.unk4 = 0x80000600;
-    func_80005E44(arg0, &sp.s);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp.s);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 0xCF, 7);
     (*arg1)->p->u24 |= 0x300;
     (*arg1)->p->u30 = (s32)D_80249A58 | 0x40000000;

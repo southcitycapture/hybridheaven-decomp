@@ -2,7 +2,7 @@
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 
 
 typedef struct cpuFile069AttackThink_StructP {
@@ -72,7 +72,7 @@ void cpuFile069AttackThink(cpuFile069AttackThink_StructA *arg0, void *arg1) {
     }
     if (gState.unk1031 == 7) {
         arg0->unkB0 = cpuFile069AttackThink;
-        func_800058DC((s32)arg0, func_8022B3E0);
+        gobjSetMidProc((s32)arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, p, c, D_801BBBF0) != 0) {

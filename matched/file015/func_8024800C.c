@@ -18,6 +18,6 @@ void func_8024800C(s32 arg0, s32 arg1) {
         sp18.b = 0x03480017;
         sp18.c = 3.0f;
         func_801C2F0C(4, &sp18.a);
-        func_800058DC(arg0, func_8024806C);
+        gobjSetMidProc(arg0, func_8024806C);
     }
 }

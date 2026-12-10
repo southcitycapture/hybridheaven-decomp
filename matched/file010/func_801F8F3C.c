@@ -9,7 +9,7 @@ struct func_801F3FFC_Node {
 };
 extern struct func_801F3FFC_Node *D_801BBCD0;
 extern void (*D_80216D10[])(void *, s32);
-void func_800058DC(void *, s32);                    /* extern */
+void gobjSetMidProc(void *, s32);                    /* extern */
 
 extern void *func_8013A334(void *, void *, void *, u16);
 void func_801F91C0(u8 *arg0, s32 arg1);
@@ -57,6 +57,6 @@ void func_801F8F3C(func_801F8F3C_Obj *arg0, s32 arg1) {
     }
     hit = D_8011AAF4("/hdisk1/u/nu64/rz011_usa/main/game/source/enemy/wanderer.c", 0x856, arg0, 0, 2, 3.0f, P->unk4, P->unk8 + 20.0f, P->unkC, 3.0f, sp60[0], sp60[1], sp60[2], 0.0f, 35.0f, -1, -1);
     if (hit == 0 && arg0->unk92 == 0) {
-        func_800058DC(arg0, (s32)func_801F91C0);
+        gobjSetMidProc(arg0, (s32)func_801F91C0);
     }
 }

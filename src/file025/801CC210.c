@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern s32 func_801BF6C4(s32);
 extern void func_801CC9FC(void);
 extern void func_801CCA44(void);
@@ -19,7 +19,7 @@ void obj041Init(s32 arg0, s32 arg1) {
     func_801CC9FC();
     func_801CCA44();
     func_801CCAB0();
-    func_800058DC(arg0, (void *)obj041Main);
+    gobjSetMidProc(arg0, (void *)obj041Main);
 }
 
 
@@ -31,7 +31,7 @@ void obj041Main(s32 arg0, s32 arg1) {
     D_801DAABC = 1;
     if (func_801BF968() != 0) {
         func_8013B130();
-        func_800058DC(arg0, func_801CC2C8);
+        gobjSetMidProc(arg0, func_801CC2C8);
     }
 }
 
@@ -537,7 +537,7 @@ void func_801CCCC8(s32 arg0, s32 arg1) {
 void func_801CCCD4(s32 arg0, s32 arg1) {
     s32 temp = D_801DAB14;
 
-    func_800058DC(temp, (void *) obj041Main);
+    gobjSetMidProc(temp, (void *) obj041Main);
 }
 
 

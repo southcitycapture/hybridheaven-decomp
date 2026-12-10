@@ -18,8 +18,8 @@ typedef struct func_80249A58_StructTbl {
     u8 pad1[0x13];
 } func_80249A58_StructTbl;
 extern func_80249A58_StructTbl D_8025C728[];
-extern void func_800058DC(void *, void *);
-extern void func_800062F8(void *, s32);
+extern void gobjSetMidProc(void *, void *);
+extern void dobjSetPriority(void *, s32);
 extern s32 func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D8C8(s32, s32, s32, f32, s32, s32);
 typedef struct func_80249A58_StructArg0 {
@@ -133,7 +133,7 @@ void func_80249704(func_80249704_StructArg0 *arg0, func_80249704_StructObj **arg
             p = (func_80249704_StructObj **)((u8 *)arg1 + i * 4);
             (*p)->unk30->unk24 = 0x60300;
             (*p)->unk30->unk30 = (s32)D_80258FE0 | 0x40000000;
-            func_800062F8(*p, 0x80000600);
+            dobjSetPriority(*p, 0x80000600);
             func_8012D8C8(arg0, 0x3D0, 7, 0.45f, 2, i);
             (*p)->unk30->unk18 = 0.5f;
             (*p)->unk30->unk1C = 0.5f;
@@ -155,6 +155,6 @@ void func_80249704(func_80249704_StructArg0 *arg0, func_80249704_StructObj **arg
         }
     } else {
         D_8025C728[arg0->unk90].unk0 = 2;
-        func_800058DC(arg0, (void *)func_80249A58);
+        gobjSetMidProc(arg0, (void *)func_80249A58);
     }
 }

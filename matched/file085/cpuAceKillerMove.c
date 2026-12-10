@@ -35,7 +35,7 @@ struct cpuAceKillerMove_StructD {
 };
 extern u8 D_801BBC8C[];
 extern u8 D_801BBCAC[];
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228E5C();
 extern s32 func_80229260();
@@ -119,8 +119,8 @@ void cpuAceKillerMove(struct cpuAceKillerMove_StructA *arg0, s32 arg1) {
                         arg0->unk9A = 1;
                         W(a1, 0x328, u8) = 3;
                         W(a1, 0x329, u8) = 0;
-                        sp3C = func_8001EB64(func_80228C20(arg0) + 0x1000) * 80.0f / 20.0;
-                        direction = (s16)(func_8001EF38(sp3C, func_8001EAD0(func_80228C20(arg0) + 0x1000) * 80.0f / 20.0) - sp34) & 0x1FFF;
+                        sp3C = func_8001EB64(battleAngleToOpponent(arg0) + 0x1000) * 80.0f / 20.0;
+                        direction = (s16)(func_8001EF38(sp3C, func_8001EAD0(battleAngleToOpponent(arg0) + 0x1000) * 80.0f / 20.0) - sp34) & 0x1FFF;
                         W(a1, 0x32A, s16) = direction;
                         return;
                     }
@@ -208,8 +208,8 @@ void cpuAceKillerMove(struct cpuAceKillerMove_StructA *arg0, s32 arg1) {
                             arg0->unk90 = arg0->unk90 + 1;
                             W(a1, 0x328, u8) = 3;
                             W(a1, 0x329, u8) = 0;
-                            sp3C = func_8001EB64(func_80228C20(arg0) + 0x800) * 80.0f / 20.0;
-                            direction = (s16)(func_8001EF38(sp3C, func_8001EAD0(func_80228C20(arg0) + 0x800) * 80.0f / 20.0) - sp34) & 0x1FFF;
+                            sp3C = func_8001EB64(battleAngleToOpponent(arg0) + 0x800) * 80.0f / 20.0;
+                            direction = (s16)(func_8001EF38(sp3C, func_8001EAD0(battleAngleToOpponent(arg0) + 0x800) * 80.0f / 20.0) - sp34) & 0x1FFF;
                             W(a1, 0x32A, s16) = direction;
                             if ((W(a1, 0x38, u32) >> 31) != 0 && BF(a1)->c3 != 0) {
                                 arg0->unk92 = 4;
@@ -235,7 +235,7 @@ void cpuAceKillerMove(struct cpuAceKillerMove_StructA *arg0, s32 arg1) {
                     ((struct cpuAceKillerMove_StructD *)&D_801BBBF0)->unkB94 > 45.0f) {
                     W(sp30, 2, s16) = 0x2000;
                 }
-                ang = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+                ang = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
                 W(sp30, 6, s16) = -func_8001EB64(ang) * 80.0f;
                 W(sp30, 8, s16) = func_8001EAD0(ang) * 80.0f;
             }

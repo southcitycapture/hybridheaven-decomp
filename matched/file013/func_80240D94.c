@@ -1,5 +1,5 @@
 #include "context.h"
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern void func_80240DF4(void *, void *, s32);
 
 struct func_80240D94_Inner {
@@ -27,6 +27,6 @@ void func_80240D94(struct func_80240D94_Self *arg0, struct func_80240D94_Outer *
     arg0->unk90 = temp_v1 - 1;
     if (temp_v1 == 0) {
         arg0->unk90 = 0x64;
-        func_800058DC(arg0, func_80240DF4);
+        gobjSetMidProc(arg0, func_80240DF4);
     }
 }

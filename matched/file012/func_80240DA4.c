@@ -8,7 +8,7 @@ typedef struct func_80240DA4_SG { u8 pad[0x2C]; func_80240DA4_SE *p2C; } func_80
 typedef struct func_80240DA4_SD { u8 pad[0x2C]; void *p2C; u8 pad30[4]; f32 f34, f38, f3C; s16 s40, s42; f32 f44, f48; u8 b4C; u8 pad4D[3]; f32 f50; s32 w54; s32 w58; s16 s5C, s5E; f32 f60, f64, f68, f6C, f70, f74, f78; } func_80240DA4_SD;
 typedef struct func_80240DA4_SF { u8 pad[0xE8]; func_80240DA4_SG *pE8; u8 padEC[0x1118-0xEC]; func_80240DA4_SD *p1118; } func_80240DA4_SF;
 
-extern func_80240DA4_SD *func_80005670();
+extern func_80240DA4_SD *gobjCreateChild();
 extern f32 func_8001EAD0();
 extern f32 func_8001EB64();
 extern s32 func_80374E48();
@@ -21,7 +21,7 @@ void func_80240DA4(func_80240DA4_SC *arg0, s32 arg1, f32 arg2, s32 arg3) {
     func_80240DA4_SB *t;
     if (G->p1118 == NULL && func_80374E48(arg0, arg1, 0) != 0) {
         t = arg0->p24->p2C;
-        v = func_80005670(arg0, D_80248DA8);
+        v = gobjCreateChild(arg0, D_80248DA8);
         G->p1118 = v;
         if (v != NULL) {
             v->p2C = arg0;

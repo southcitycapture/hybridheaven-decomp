@@ -33,6 +33,6 @@ void obj165Main(obj165Main_Arg0 *arg0, s32 arg1) {
         func_8015115C(D_80248804, D_802468C4);
         func_8011AAF4(D_80247460, 0x2CC, arg0, 0, 1, z, (D_8024810C__load), 2.5f, (D_8024810C__load), z, (D_80248110__load), D_80248114__load, D_80248118__load, z, 35.0f, -1, -1);
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_80241024);
+        gobjSetMidProc(arg0, func_80241024);
     }
 }

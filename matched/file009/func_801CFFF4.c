@@ -32,7 +32,7 @@ void func_801CFFF4(func_801CE1C8_StructB *arg0, s32 **arg1) {
             q = *(func_801CE1C8_StructA **)((u8 *)arg0 + 0xC);
             arg0->unk92 = 0;
             q->unk4C++;
-            func_800058DC(arg0, (s32)&func_801D0164);
+            gobjSetMidProc(arg0, (s32)&func_801D0164);
         }
     }
 }

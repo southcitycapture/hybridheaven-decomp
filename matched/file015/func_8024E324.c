@@ -5,7 +5,7 @@ struct func_8024E324_Struct {
     u16 unk90;
 };
 
-extern void func_80005700(void *);
+extern void gobjDestroy(void *);
 extern s32 func_80151114();
 extern s32 func_80151478(s32);
 extern void func_8024E3B0(s32, s32);
@@ -20,7 +20,7 @@ void func_8024E324(struct func_8024E324_Struct *volatile arg0, s32 arg1) {
     if (ptr->unk90++ >= 0x3C) {
         func_80151114(D_8025A2E4, ptr);
         func_80133980(0x77);
-        func_80005700(arg0);
-        func_800058DC(arg0, (void *)func_8024E3B0);
+        gobjDestroy(arg0);
+        gobjSetMidProc(arg0, (void *)func_8024E3B0);
     }
 }

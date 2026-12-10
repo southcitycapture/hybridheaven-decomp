@@ -8,7 +8,7 @@ typedef struct motionReadJointKey_StructC {
     u8 unkC;
 } motionReadJointKey_StructC;
 extern struct motionReadJointKey_StructC gMotionHeader;
-void func_8000E5D4(s32 arg0);
+void motionLoadHeader(s32 arg0);
 typedef struct func_8000E748_Struct {
     s32 unk0;
     u16 unk4;
@@ -27,7 +27,7 @@ f32 func_8000E748(func_8000E748_Struct *arg0, f32 *arg1, f32 *arg2, s16 *arg3, u
     f32 max;
     s32 v;
 
-    func_8000E5D4(arg0->unk0);
+    motionLoadHeader(arg0->unk0);
     *arg4 = (u32)((f32)(u32)(((func_8000E748_StructD *)&gMotionHeader)->unkA & 0xFFFF7FFF & 0xFFFF) * arg0->unk8 * 1.00000000000000000001 + 0.5);
     *arg3 = *arg4 | (((func_8000E748_StructD *)&gMotionHeader)->unkA & 0x8000);
     v = *arg4;

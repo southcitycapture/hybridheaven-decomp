@@ -1,7 +1,7 @@
 #include "common.h"
 extern s32 D_801BBC10;
 
-extern s32 func_8000469C(s32, s32);
+extern s32 fileLoad(s32, s32);
 
 /* stripped debug print: the call stays in the source, the print itself compiles to nothing */
 #define DPRINT(args) ((void)(args))
@@ -12,7 +12,7 @@ s32 func_80004484(s32 file, s32 dst) {
 
     dst = (D_801BBC10 + 7) & ~7;
     addr = dst;
-    size = func_8000469C(file, dst);
+    size = fileLoad(file, dst);
     dst += size;
     DPRINT((dst));
     return addr;

@@ -66,7 +66,7 @@ f32 func_8001EB64(s16);
 f32 func_8002FC20(f32);
 s32 func_801084C4(f32, f32, f32, f32, f32, f32);
 s32 func_8011AAF4(void *, s32, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
-s32 func_8011B260(void);
+s32 camGetEventId(void);
 s32 func_80126944(void);
 s32 func_801C5A1C(f32, f32, f32, f32, f32, f32);
 extern func_801BF1C0_Struct D_801BBBF0[];
@@ -129,7 +129,7 @@ void func_801BF1C0(void *arg0, s32 arg1) {
     f64 t;
 
     if (D_801BBBF0->unkDC != NULL && D_801BBBF0->unkDC->unk24 != 0 && D_801BBBF0->unkF5 != 0) {
-    if (func_8011B260() != 0) {
+    if (camGetEventId() != 0) {
         func_801BF1A0(0);
     }
     if (D_801BBBF0->unkBA2 != 0) {

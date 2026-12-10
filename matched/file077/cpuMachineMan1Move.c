@@ -17,7 +17,7 @@ extern u8 D_801BBCAC[];
 extern f32 D_8001EAD0(s16);
 extern f32 D_8001EB64(s16);
 extern s32 func_8022559C();
-extern s32 func_80228C20();
+extern s32 battleAngleToOpponent();
 extern s32 func_80228D90();
 extern void func_80228FD0();
 extern s32 func_80229260();
@@ -204,7 +204,7 @@ void cpuMachineMan1Move(cpuMachineMan1Move_StructP *arg0, s32 arg1) {
                     arg0->unk91 = 0;
                     return;
                 }
-                sp36 = (s16)(func_80228C20(arg0) + sp34) & 0x1FFF;
+                sp36 = (s16)(battleAngleToOpponent(arg0) + sp34) & 0x1FFF;
                 if (GG.unkB90 > 50.0f) {
                     arg0->unk9A = 0x14;
                 }

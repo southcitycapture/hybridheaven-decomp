@@ -6,10 +6,10 @@ struct func_80358A40_Struct {
     u16 unk4E;
 };
 
-extern void func_80005700();
+extern void gobjDestroy();
 
 void func_80358A40(struct func_80358A40_Struct *arg0, s32 arg1) {
     if (arg0->unk4C >= arg0->unk4E + 0x8001) {
-        func_80005700();
+        gobjDestroy();
     }
 }

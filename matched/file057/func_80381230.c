@@ -44,6 +44,6 @@ void func_80381230(func_80381230_StructA *arg0, func_80381230_StructC **arg1)
   }
   if ((arg0->unk30 & 0x20) || (var_v0 == 0))
   {
-    func_80005700();
+    gobjDestroy();
   }
 }

@@ -2,10 +2,10 @@
 
 extern u8 D_80164F40[];
 extern u8 D_80250F40[];
-extern void func_800058DC(s32, void *);
+extern void gobjSetMidProc(s32, void *);
 extern void *func_80005F6C(s32, void *);
-extern s32 func_80006214(void *);
-extern void func_800062F8(void *, u32);
+extern s32 gobjCollectDobjs(void *);
+extern void dobjSetPriority(void *, u32);
 extern void func_8001F74C();
 extern void func_8012636C(void *, s32);
 extern s32 func_80126CC0(s32, void *);
@@ -53,15 +53,15 @@ typedef struct obj135Init_Arg1 {
     obj135Init_Mid *unk4;
     obj135Init_Mid *unk8;
 } obj135Init_Arg1;
-void func_802440B4(s32 arg0, struct func_802440B4_Outer *arg1);
-extern void func_80244458();
+void obj135WaitFlag1A5(s32 arg0, struct obj135WaitFlag1A5_Outer *arg1);
+extern void obj135Destroy();
 void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
     func_8001F74C();
     if (func_80126CC0((s32)arg0, func_80126EAC) != 0) {
         func_80005F6C(arg0, D_80164F40);
         func_80005F6C(arg0, D_80164F40);
         func_80005F6C(arg0, D_80164F40);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         func_8012636C(arg0, 0);
 
         arg1->unk0->unk30->unk24 |= 0x60300;
@@ -73,7 +73,7 @@ void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
         arg1->unk0->unk30->unk4D = 0xFF;
         arg1->unk0->unk30->unk4E = 0xFF;
         arg1->unk0->unk30->unk4B = 0x55;
-        func_800062F8(arg1->unk0, 0x80000500);
+        dobjSetPriority(arg1->unk0, 0x80000500);
         func_8012C89C(arg0, 0, 3, 4);
         func_8012D918(arg0, 0x502, 6, 0, 0);
         arg1->unk0->unk30->unk18 = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0;
@@ -89,7 +89,7 @@ void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
         arg1->unk4->unk30->unk4D = 0xFF;
         arg1->unk4->unk30->unk4E = 0xFF;
         arg1->unk4->unk30->unk4B = 0x55;
-        func_800062F8(arg1->unk4, 0x80000500);
+        dobjSetPriority(arg1->unk4, 0x80000500);
         func_8012C89C(arg0, 1, 3, 4);
         func_8012D918(arg0, 0x502, 6, 1, 0);
         arg1->unk4->unk30->unk18 = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0;
@@ -108,7 +108,7 @@ void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
         arg1->unk8->unk30->unk4D = 0xFF;
         arg1->unk8->unk30->unk4E = 0xFF;
         arg1->unk8->unk30->unk4B = 0x55;
-        func_800062F8(arg1->unk8, 0x80000500);
+        dobjSetPriority(arg1->unk8, 0x80000500);
         func_8012C89C(arg0, 2, 3, 4);
         func_8012D918(arg0, 0x502, 6, 2, 0);
         arg1->unk8->unk30->unk18 = (f32)((u32)(arg0->unk38->unk10 >> 16) & 0xFF) / 200.0;
@@ -122,9 +122,9 @@ void obj135Init(obj135Init_Arg0 *arg0, obj135Init_Arg1 *arg1) {
         arg1->unk4->unk22 = 0;
         arg1->unk8->unk22 = 0;
         if (func_80133A24(0x1A5) != 0) {
-            func_800058DC((s32)arg0, func_80244458);
+            gobjSetMidProc((s32)arg0, obj135Destroy);
         } else {
-            func_800058DC((s32)arg0, func_802440B4);
+            gobjSetMidProc((s32)arg0, obj135WaitFlag1A5);
         }
     }
 }

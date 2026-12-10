@@ -12,7 +12,7 @@ typedef struct func_803709D0_StructGlobal {
 extern func_803709D0_StructGlobal D_801BBBF0;
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern f32 func_8001EAD0(s32);
 extern f32 func_8001EB64(s32);
 extern void *func_8013A334(void *, void *, void *, u16);
@@ -82,7 +82,7 @@ void func_803711E8(void *arg0, void *arg1, u8 arg2) {
     other5C = other->unk5C;
     switch (arg2) {
     case 0:
-        func_80006214(other);
+        gobjCollectDobjs(other);
         if (((func_803711E8_StructState *)state)->flag == 0) {
             func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1A);
         } else {
@@ -95,7 +95,7 @@ void func_803711E8(void *arg0, void *arg1, u8 arg2) {
         func_8013A334(&direction.x, (s32)arg1, (s32)player5C, 9);
         break;
     case 3:
-        func_80006214(other);
+        gobjCollectDobjs(other);
         if (((func_803711E8_StructState *)state)->flag == 1) {
             func_8013A334(&pos.x, (s32)D_8008DA88, (s32)other5C, 0x1A);
             direction.x = func_8001EB64((*(func_803711E8_StructSource **)D_8008DA88)->unk2C->unk12);
@@ -109,7 +109,7 @@ void func_803711E8(void *arg0, void *arg1, u8 arg2) {
         break;
     case 4:
         func_8013A334(&pos.x, (s32)arg1, (s32)player5C, 0x20);
-        func_80006214(other);
+        gobjCollectDobjs(other);
         func_8013A334(&direction.x, (s32)D_8008DA88, (s32)other5C, 0x20);
         pos.x = (pos.x + direction.x) * 0.5;
         pos.y = (pos.y + direction.y) * 0.5;
@@ -118,7 +118,7 @@ void func_803711E8(void *arg0, void *arg1, u8 arg2) {
     default:
         return;
     }
-    func_80006214(arg0);
+    gobjCollectDobjs(arg0);
     result = D_80005670(arg0, D_80387BC4);
     if (result != NULL) {
         result->unk6C = pos.x;

@@ -11,7 +11,9 @@ per-function types, `_ro_func_X` blocks): `gJoyContPads__joyReadControllers`, `j
   - the text of src/**/*.c, matched/*/*.c, include/**/*.h and tools/hh/{bss,data}_storage files;
   - the names of registry snippets (matched/SEG/OLD.c -> matched/SEG/NEW.c);
   - string values in tools/hh/*.json that are exactly OLD or start with OLD followed by `__` / `@`;
-  - the named block of symbol_addrs.txt (rewritten from the table), so `make setup` disassembles asm/ under NEW.
+  - the named block of symbol_addrs.txt (rewritten from the table), so `make setup` disassembles asm/ under NEW;
+  - the function column of docs/SOFT_REVIEWED.tsv (a review line is keyed by segment and function name: left under
+    OLD it goes stale, and the function's hits count as unreviewed).
 Not rewritten: history (queue/, matched_rejected/, docs/ reports, contrib/tasks.json), test fixtures. After --apply:
 `make setup && make`, then the gates (docs/NAMING.md section 5).
 """
@@ -87,6 +89,22 @@ def json_sub(obj, rows):
                 obj = token(o).sub(r["new"], obj)
         return obj
     return obj
+
+
+REVIEWS = os.path.join(HH, "docs/SOFT_REVIEWED.tsv")
+
+
+def review_sub(text, rows):
+    """docs/SOFT_REVIEWED.tsv with the function column (2nd) of every line of a renamed function under its new name.
+    A line belongs to a row when its segment and function are the row's segment and old name."""
+    names = {(r["seg"], r["old"]): r["new"] for r in rows if r["status"] == "applied" and r["kind"] == "func"}
+    out = []
+    for line in text.split("\n"):
+        f = line.split("\t")
+        if len(f) >= 2 and (f[0], f[1]) in names:
+            f[1] = names[(f[0], f[1])]; line = "\t".join(f)
+        out.append(line)
+    return "\n".join(out)
 
 
 def seg_rom(seg, addr):
@@ -245,6 +263,9 @@ def apply(rows):
         if n != d:
             indent = 1 if raw.startswith("{\n ") and not raw.startswith("{\n  ") else (2 if raw.startswith(("{\n  ", "[\n  ")) else None)
             open(f, "w").write(json.dumps(n, indent=indent) + ("\n" if raw.endswith("\n") else "")); changed += 1
+    if os.path.exists(REVIEWS):
+        t = open(REVIEWS).read(); n = review_sub(t, todo)
+        if n != t: open(REVIEWS, "w").write(n); changed += 1
     moved = 0
     for r in todo:
         for p in glob.glob(os.path.join(HH, "matched/*/%s.c" % r["old"])):
@@ -316,6 +337,8 @@ def check(rows):
             errs.append("deferred %s -> %s: %s already appears in the tree" % (r["old"], r["new"], r["new"]))
     if with_block(open(SYMS).read(), rows) != open(SYMS).read():
         errs.append("symbol_addrs.txt's named block differs from the table (run --apply)")
+    if os.path.exists(REVIEWS) and review_sub(open(REVIEWS).read(), applied) != open(REVIEWS).read():
+        errs.append("docs/SOFT_REVIEWED.tsv names a renamed function by its old name (run --apply)")
     lib = lib_symbols()
     for r in rows:
         m = re.match(r"ultralib(?:-ref)?:\w+/[0-9A-F]+", r["evidence"])

@@ -1,6 +1,6 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-extern void func_800058DC(void *arg0, void *arg1);
+extern void gobjSetMidProc(void *arg0, void *arg1);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -207,6 +207,6 @@ void func_8024EA0C(func_8024EA0C_StructArg *arg0, func_8024D030_Args *arg1) {
         entity->unk74 = 0;
         func_80126880(4);
         arg0->unk2C &= ~0x800;
-        func_800058DC(arg0, func_8024EE8C);
+        gobjSetMidProc(arg0, func_8024EE8C);
     }
 }

@@ -15,15 +15,15 @@ typedef struct func_801F42E4_Struct {
     s16 unk98;
 } func_801F42E4_Struct;
 
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 void func_801F42E4(func_801F42E4_Struct *arg0, u16 arg1) {
     s16 sp26;
     s16 y;
 
     arg0->unk98 = arg0->unk98 + 1;
     if ((arg0->unk98 % 100) == 0) {
-        sp26 = (f64)func_8012C6B4(arg1) - arg1 * 0.5;
-        y = (f64)func_8012C6B4(arg1) - arg1 * 0.5;
+        sp26 = (f64)randInt(arg1) - arg1 * 0.5;
+        y = (f64)randInt(arg1) - arg1 * 0.5;
         arg0->unk94 = (f64)arg0->unk38->unk6 / 10.0 + (f64)sp26;
         arg0->unk96 = (f64)arg0->unk38->unkA / 10.0 + (f64)y;
     }

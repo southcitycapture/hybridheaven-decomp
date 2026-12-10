@@ -1,6 +1,6 @@
 #include "common.h"
 extern s32 D_802588F0;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
@@ -86,6 +86,6 @@ void func_80245F8C(struct func_80245F8C_StructO *arg0, struct func_80245F8C_Stru
         sp60.scale = 1.0f;
         sp60.duration = 0x14;
         func_801C2F0C(3, &sp60);
-        func_800058DC(arg0, func_802461CC);
+        gobjSetMidProc(arg0, func_802461CC);
     }
 }

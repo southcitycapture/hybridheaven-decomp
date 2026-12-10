@@ -13,6 +13,6 @@ void func_8024F24C(func_8024F24C_Struct *arg0, void **arg1) {
     s32 v = arg0->unk5C;
     if ((func_80010550(arg1, v) != 0) && (func_800178E8() != 0)) {
         func_8013A1B4(arg1, D_80254ADC, 0xFFFFFF);
-        func_800058DC(arg0, func_8024F2D4);
+        gobjSetMidProc(arg0, func_8024F2D4);
     }
 }

@@ -16,7 +16,7 @@ struct func_80247AAC_StructState {
     f32 a, b, c, d, e, f;
 };
 #define S ((struct func_80247AAC_StructState *)&D_801BBBF0)
-void func_800058DC(s32, void *);
+void gobjSetMidProc(s32, void *);
 s32 func_801C3044();
 struct func_80247AAC_StructParams {
     s16 a;
@@ -48,6 +48,6 @@ void func_80247AAC(func_80247AAC_Arg0 *arg0, s32 arg1) {
         S->d = (-413.5f);
         S->e = (-154.199997f);
         S->f = 201.100006f;
-        func_800058DC(arg0, func_80247B60);
+        gobjSetMidProc(arg0, func_80247B60);
     }
 }

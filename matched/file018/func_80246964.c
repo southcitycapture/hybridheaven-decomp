@@ -23,7 +23,7 @@ typedef struct func_80246E60_StructGlobal {
 } func_80246E60_StructGlobal;
 extern func_80246E60_StructGlobal D_80258F3C;
 extern u32 D_8025C708;
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern s32 func_8001EF38(f32, f32);
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
@@ -92,10 +92,10 @@ void func_80246964(func_80246964_Struct *arg0, s32 arg1) {
                 *(s16 *)(sp2C + 0x78) = 1;
                 effect.x = arg0->unk24->unk2C->unk4;
                 effect.y = arg0->unk24->unk2C->unk8;
-                effect.z = *(s32 *)((u8 *)arg0->unk24->unk2C + 0xC);
+                effect.z = *(s32 *)&arg0->unk24->unk2C->unkC;
                 effect.effectId = 0x66A;
                 func_80127430(effect.x, effect.y, effect.z, effect.effectId, 1.79999995f, 1.0f);
-                func_800058DC(arg0, func_80246AA8);
+                gobjSetMidProc(arg0, func_80246AA8);
             }
             func_8012A94C(arg0, 0x40);
         }

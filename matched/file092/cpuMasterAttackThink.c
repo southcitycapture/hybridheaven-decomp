@@ -46,7 +46,7 @@ void cpuMasterAttackThink(struct cpuMasterAttackThink_Struct *arg0, s32 arg1) {
     }
     if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = cpuMasterAttackThink;
-        func_800058DC(arg0, func_8022B3E0, var_a2);
+        gobjSetMidProc(arg0, func_8022B3E0, var_a2);
         return;
     }
     if ((var_a1->unk2 < (var_a1->unk0 / 5)) && (arg0->unkA0 != 0) && !(arg0->unk9A & 0x20) && ((((*(u32 *)&var_a1->unk30) << 0x1B) >> 0x1E) == 0)) {

@@ -3,8 +3,8 @@ extern f32 D_801BBF74;
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s16 func_8001EF38(f32, f32);
-extern s32 func_80108590(f32, f32, f32, f32, f32, f32);
-extern s32 func_8012C6B4();
+extern s32 colLineTestPlayer(f32, f32, f32, f32, f32, f32);
+extern s32 randInt();
 extern s32 func_80150584();
 extern s32 func_801C3D20(f32, f32, f32);
 extern void func_801FC830(f32, f32, f32, f32, s32);
@@ -75,7 +75,7 @@ s32 func_8020EB94(func_8020FB98_Struct *arg0, struct func_8020EB94_StructArg1 *a
    arg0->unkA2=func_801FD284(arg0->unkA2,sp5E,0.2f);
    if(func_801FD4F4(arg0->unkA2,sp5E,45)!=0) {
     sp50=func_8001EAD0(arg0->unkA2);
-    if(func_80108590((f32)((f64)sp50+arg0->unk94),(f32)((f64)arg0->unk98+5.0),(f32)((f64)func_8001EB64(arg0->unkA2)+arg0->unk9C),D_801BBCD0__func_8020EB94->inner->x,(f32)((f64)D_801BBCD0__func_8020EB94->inner->y+0.5),D_801BBCD0__func_8020EB94->inner->z)==0) { arg0->unk90=15; arg0->unk3C=0; }
+    if(colLineTestPlayer((f32)((f64)sp50+arg0->unk94),(f32)((f64)arg0->unk98+5.0),(f32)((f64)func_8001EB64(arg0->unkA2)+arg0->unk9C),D_801BBCD0__func_8020EB94->inner->x,(f32)((f64)D_801BBCD0__func_8020EB94->inner->y+0.5),D_801BBCD0__func_8020EB94->inner->z)==0) { arg0->unk90=15; arg0->unk3C=0; }
     else { arg0->unk90=2; arg0->unk3C=0; }
    }
   }
@@ -93,7 +93,7 @@ s32 func_8020EB94(func_8020FB98_Struct *arg0, struct func_8020EB94_StructArg1 *a
   goto reload;
  case 15:
   if(!(sp58%4)) {
-   r=func_8012C6B4(0x555); sp5E=(arg0->unkA2+r)-0x2AA;
+   r=randInt(0x555); sp5E=(arg0->unkA2+r)-0x2AA;
    sp48=func_8001EAD0((s16)arg0->unkA2); sp4C=func_8001EB64(arg0->unkA2);
    sp40=(s16)sp5E; sp50=func_8001EAD0(sp40);
    r=func_801FD168((f32)((f64)sp48*7.8+arg0->unk94),arg0->unk98+12.0f,(f32)((f64)sp4C*7.8+arg0->unk9C),(f32)(f64)sp50,0.0f,(f32)(f64)func_8001EB64(sp40),0,0,0,0x17,1,0);
@@ -116,7 +116,7 @@ reload:
  default:
 common:
   if(arg0->unk90!=7 && arg0->unk90!=0 && !(arg0->unkAC&2)) {
-   if(func_80108590(arg0->unk94,arg0->unk98-arg0->unk44,arg0->unk9C,arg0->unk94,(f32)((f64)arg0->unk98-0.6),arg0->unk9C)!=0 && D_801BBF44[6]!=0x16) {
+   if(colLineTestPlayer(arg0->unk94,arg0->unk98-arg0->unk44,arg0->unk9C,arg0->unk94,(f32)((f64)arg0->unk98-0.6),arg0->unk9C)!=0 && D_801BBF44[6]!=0x16) {
     if((f64)arg0->unk44<=-3.8) {
      func_801FC830(arg0->unk94,arg0->unk98,arg0->unk9C,400.0f,0x1FE);
      func_80380F94(arg0->unk94,arg0->unk98,arg0->unk9C,0.0f,0.0f,0.0f,0x1F);

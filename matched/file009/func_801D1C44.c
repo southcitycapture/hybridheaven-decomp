@@ -28,10 +28,10 @@ void func_801D1C44(func_801CDF5C_Struct *arg0, func_801D1C44_StructA **arg1) {
     sp68 = func_8001EAD0(temp_s0);
     sp63 = 0;
     if (func_801CDF5C(arg0, (s32)&sp63) != 0) {
-        func_800058DC(arg0, (s32)func_801CE898);
+        gobjSetMidProc(arg0, (s32)func_801CE898);
         return;
     }
-    temp_s3 = func_8012C6B4(0x2000);
+    temp_s3 = randInt(0x2000);
     i = 0;
     if (arg0->unk94 > 0) {
         j = 0;
@@ -48,5 +48,5 @@ void func_801D1C44(func_801CDF5C_Struct *arg0, func_801D1C44_StructA **arg1) {
             j = i;
         } while (i < arg0->unk94);
     }
-    func_800058DC(arg0, (s32)func_801CE7A8);
+    gobjSetMidProc(arg0, (s32)func_801CE7A8);
 }

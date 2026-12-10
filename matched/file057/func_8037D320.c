@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern u8 *func_8013D5F4(u8);
-extern u8 *D_80184140[];
+extern u8 *itemGetName(u8);
+extern u8 *gTechNames[];
 
 struct func_8037D320_Struct {
     u8 pad91[0x91];
@@ -29,17 +29,17 @@ s32 func_8037D320(void *arg0, u8 arg1)
 
     if (arg1 == 0) {
         if (A->unk93 == 0xB || A->unk93 == 0xC) {
-            result = func_8013D5F4(A->unk94);
+            result = itemGetName(A->unk94);
         } else if (A->unk93 == 0x13) {
             result = tab[A->unk93 - 0xB];
         } else {
-            result = D_80184140[A->unk94];
+            result = gTechNames[A->unk94];
         }
     } else if (A->unk95 != 0 || A->unk91 == 0 || A->unk91 == 1 || A->unk91 == 2 || A->unk91 == 0xA || A->unk91 == 9) {
         if (A->unk91 == 0x13) {
             result = "\243\323\243\320\243\305\243\303\243\311\243\301\243\314";
         } else {
-            result = D_80184140[A->unk92];
+            result = gTechNames[A->unk92];
         }
     } else if (A->unkAC != 0 || A->unk91 - 0xB == 9) {
         if (A->unkAD != 0 && A->unk91 == 0xE) {

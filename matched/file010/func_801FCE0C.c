@@ -28,17 +28,17 @@ void func_801FCE0C(struct func_801FCE0C_Struct *arg0) {
     if (fn != NULL) {
         if (fn() == 0) {
             if (arg0->unk36 == 0) {
-                func_80005700(arg0);
+                gobjDestroy(arg0);
                 return;
             }
-            func_800058DC(arg0, func_801FCF14);
+            gobjSetMidProc(arg0, func_801FCF14);
             return;
         }
         if (func_801FD5BC(arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
             if (arg0->unk36 == 0) {
-                func_80005700(arg0);
+                gobjDestroy(arg0);
             } else {
-                func_800058DC(arg0, func_801FCF14);
+                gobjSetMidProc(arg0, func_801FCF14);
             }
         }
         if (func_80150584() == 0) {

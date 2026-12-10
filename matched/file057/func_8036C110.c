@@ -34,8 +34,8 @@ extern func_8036C110_Struct_State D_801BC03C;
 extern func_8036C110_Struct_State D_801BC3D8;
 extern u8 D_8008DA88[];
 extern s8 D_8038CC61;
-extern void func_800058DC(s32, void *);
-extern void func_80006214(void *);
+extern void gobjSetMidProc(s32, void *);
+extern void gobjCollectDobjs(void *);
 extern s32 func_80011140(s32, s32, func_8036D9F8_Struct3, s32);
 extern void func_80011198(s32, s32);
 extern func_8036D9F8_Struct3 func_802256E4(void *, s32);
@@ -87,7 +87,7 @@ void func_8036C110(func_8036C110_Arg *arg0, s32 arg1) {
     animIndex = 0;
     anim = func_802256E4(arg0, animIndex);
     func_80011140(arg1, model, anim, 1);
-    func_800058DC((s32)arg0, func_8036C67C);
+    gobjSetMidProc((s32)arg0, func_8036C67C);
     type = otherState->unk30_f;
     if (type == 2) {
         otherAnim = 0x01900018;
@@ -96,11 +96,11 @@ void func_8036C110(func_8036C110_Arg *arg0, s32 arg1) {
     } else {
         otherAnim = 0x01900017;
     }
-    func_80006214(other);
+    gobjCollectDobjs(other);
     otherBuf = D_8008DA88;
     func_80011198((s32)otherBuf, otherModel);
     anim = D_80225664((s32)other, otherAnim);
     D_8013A28C(otherBuf, anim);
-    func_80006214(arg0);
-    func_800058DC((s32)other, func_8036B0D4);
+    gobjCollectDobjs(arg0);
+    gobjSetMidProc((s32)other, func_8036B0D4);
 }

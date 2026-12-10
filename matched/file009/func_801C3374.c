@@ -12,6 +12,6 @@ void func_801C3374(struct func_801C3174_Obj *arg0, s32 arg1) {
     if (func_8012CE9C(arg1, temp_a1, D_801E0B20, 0xA) == 0) {
         func_80010550(arg1, temp_a1);
         *(s16 *) (D_801BBDA0 + 0x2C) = 1;
-        func_800058DC(arg0, func_801C33FC);
+        gobjSetMidProc(arg0, func_801C33FC);
     }
 }

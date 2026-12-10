@@ -11,7 +11,7 @@ struct dobjCreateWithPriority_Arg {
 };
 
 extern s32 dobjAllocData(void *, u16);
-extern void func_80006088(void *);
+extern void dobjDestroy(void *);
 extern void gobjAttachDobj(s32, void *);
 extern void *dobjAlloc(void *, u32);
 extern s32 dobjInit(void *, void *);
@@ -27,7 +27,7 @@ void *dobjCreateWithPriority(s32 arg0, void *arg1, s32 arg2) {
         }
         gobjAttachDobj(arg0, temp_v0);
         if (dobjInit(temp_v0, arg1) != 0) {
-            func_80006088(temp_v0);
+            dobjDestroy(temp_v0);
             return NULL;
         }
         temp_v0->unkC = 0;

@@ -1,22 +1,22 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
 extern s32 D_80000000;
-extern void func_8022B350();
+extern void battleCpuClearPad();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void cpuBeastShockwaveMoveInit();
 extern void cpuBeastShockwaveAttackThinkInit();
-u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)func_8022B350, (u32)cpuBeastShockwaveMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastShockwaveAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
+u32 D_8038D970[0xC] = { 0, (u32)&D_80000000, (u32)battleCpuClearPad, (u32)cpuBeastShockwaveMoveInit, (u32)func_8022B394, 0, (u32)&D_80000000, 0, (u32)cpuBeastShockwaveAttackThinkInit, (u32)func_8022B4A4, 0, 0 };
 /* hh-data-storage end */
 
 
-extern void func_800058DC(void *, s32);
+extern void gobjSetMidProc(void *, s32);
 extern void func_80229500();
 extern void cpuBeastShockwaveMove();
 
 void cpuBeastShockwaveMoveInit(s32 arg0, s32 arg1) {
     func_80229500();
-    func_800058DC(arg0, &cpuBeastShockwaveMove);
+    gobjSetMidProc(arg0, &cpuBeastShockwaveMove);
 }
 
 extern u8 D_801BC03C[];
@@ -115,7 +115,7 @@ extern u8 D_801BBCAC[];
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern s32 func_8022559C();
-extern s32 func_80228C20(void *, void *, void *);
+extern s32 battleAngleToOpponent(void *, void *, void *);
 extern s32 func_80228D90();
 extern s32 func_80228E5C();
 extern void func_802292D0(void *, void *);
@@ -345,7 +345,7 @@ void cpuBeastShockwaveMove(cpuBeastShockwaveMove_StructA *arg0, s32 arg1) {
                 if (a->u30.b.bf22 == 2) {
                     a->u30.b.bf22 = 0;
                 }
-                sp2E = (s16)(func_80228C20(arg0, a, &G) + sp2C) & 0x1FFF;
+                sp2E = (s16)(battleAngleToOpponent(arg0, a, &G) + sp2C) & 0x1FFF;
                 if (G.unkB90 < 45.0f && G.unkB90 > 25.0f && a->unk6 >= 100) {
                     if (func_80228D90(arg0, a, &G) != 0 && arg0->unkC->unk98 != 0 && b->u30.b.bf11 == 0) {
                         sp28->unk4 = 0x8000;
@@ -423,8 +423,8 @@ struct cpuBeastShockwaveChooseAttack_StructC {
 };
 
 void func_802294BC(void *);
-void func_80229CE0(void *, void *, s32);
-s32 func_8022B640(s32);
+void battleCpuPickTechnique(void *, void *, s32);
+s32 battleRand(s32);
 
 void cpuBeastShockwaveChooseAttack(void *arg0, void *arg1, void *arg2) {
     struct cpuBeastShockwaveChooseAttack_StructA *a0;
@@ -440,12 +440,12 @@ void cpuBeastShockwaveChooseAttack(void *arg0, void *arg1, void *arg2) {
     } else if (((u32) (a2->unk30 << 0xB) >> 0x1E) != 0) {
         func_802294BC(arg1);
         a0->unk9A = 8;
-    } else if (func_8022B640(2) == 0) {
+    } else if (battleRand(2) == 0) {
         a1->unk2D8 = 0;
-        func_80229CE0(arg0, arg1, 1);
+        battleCpuPickTechnique(arg0, arg1, 1);
     } else {
         a1->unk2D8 = 1;
-        func_80229CE0(arg0, arg1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
     }
     a0->unkA1 = a1->unk2D8;
     a0->unkA2 = a1->unk2D9;
@@ -480,7 +480,7 @@ void cpuBeastShockwaveAttackThinkInit(struct cpuBeastShockwaveAttackThinkInit_St
     func_80229500(arg0, var_a1, var_a2);
     cpuBeastShockwaveChooseAttack(arg0, var_a1, var_a2);
     arg0->unk98 = 5;
-    func_800058DC(arg0, cpuBeastShockwaveAttackThink);
+    gobjSetMidProc(arg0, cpuBeastShockwaveAttackThink);
 }
 #undef cpuBeastShockwaveAttackThink
 
@@ -586,7 +586,7 @@ void cpuBeastShockwaveAttackThink(struct cpuBeastShockwaveAttackThink_StructObj 
     }
     if (G.unk1031 == 7) {
         arg0->unkB0 = cpuBeastShockwaveAttackThink;
-        func_800058DC((s32) arg0, func_8022B3E0);
+        gobjSetMidProc((s32) arg0, func_8022B3E0);
         return;
     }
     if (func_8022AB58(arg0, var_a1, var_a2) != 0) {

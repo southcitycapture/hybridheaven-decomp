@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_80002364(u32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_800058DC();
+extern void joySetRepeat(u32 a0, s32 a1, s32 a2, s32 a3);
+extern void gobjSetMidProc();
 extern void func_801FEA74();
 
 typedef struct func_801FEA04_Struct {
@@ -21,9 +21,9 @@ void func_801FEA04(func_801FEA04_Struct *arg0, s32 arg1)
   temp_v0 = 0;
   if (flag != temp_v0)
   {
-    func_80002364(0x0C000C00, 0xA, 3, 0);
+    joySetRepeat(0x0C000C00, 0xA, 3, 0);
     arg0->unkB0 = 0;
     arg0->unk90 = 0;
-    func_800058DC(arg0, func_801FEA74);
+    gobjSetMidProc(arg0, func_801FEA74);
   }
 }

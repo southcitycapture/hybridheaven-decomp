@@ -21,16 +21,16 @@ extern u8 D_801DB64C[];
 #define FUNC_801EBB64_C (*(struct func_801EBB64_StructNode **)(func_801DAE70 - 0x35C))
 
 s32 func_801EBB64(s32 arg0, s32 arg1) {
-    func_80005670(FUNC_801EBB64_A, D_801DB300);
-    func_80005670(FUNC_801EBB64_B->next, D_801DB320);
-    func_80005670(FUNC_801EBB64_C->next->next, D_801DB340);
+    gobjCreateChild(FUNC_801EBB64_A, D_801DB300);
+    gobjCreateChild(FUNC_801EBB64_B->next, D_801DB320);
+    gobjCreateChild(FUNC_801EBB64_C->next->next, D_801DB340);
     func_801CFD28(0);
     func_801CFD34(0);
-    func_80005670(FUNC_801EBB64_A->next->next->next, func_801DAE70 + 0x48);
-    func_80005670(FUNC_801EBB64_B->next->next->next->next, D_801DB150);
+    gobjCreateChild(FUNC_801EBB64_A->next->next->next, func_801DAE70 + 0x48);
+    gobjCreateChild(FUNC_801EBB64_B->next->next->next->next, D_801DB150);
     func_801D517C(0);
     func_801D5188(0);
-    func_80005670(FUNC_801EBB64_C->next->next->next->next->next, D_801DB64C);
+    gobjCreateChild(FUNC_801EBB64_C->next->next->next->next->next, D_801DB64C);
     func_801CC530();
     return 2;
 }

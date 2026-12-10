@@ -13,9 +13,9 @@ typedef struct func_8035C4C0_Struct {
 extern s32 D_801BBCCC;
 extern s32 D_8038CC10;
 extern void *D_8038CC14;
-extern void func_8013AE20();
-extern void func_800058DC();
-extern void func_80222708();
+extern void humanoidSetHandModels();
+extern void gobjSetMidProc();
+extern void battleFighterEndAction();
 
 void func_8035C4C0(s32 arg0, s32 arg1) {
     u8 *v0;
@@ -48,7 +48,7 @@ void func_8035C4C0(s32 arg0, s32 arg1) {
     v0[0x30] &= 0xFF7F;
     v0[0x30] &= 0xFE;
     v0[0x31] &= 0x7F;
-    func_8013AE20((void *)arg0, arg1, 0, a3);
+    humanoidSetHandModels((void *)arg0, arg1, 0, a3);
     v0[0x394] = 1;
     if (v0[0x2DA] != 0 || (a3[0x2D8] != 0 && a3[0x2D8] != 1 && a3[0x2D8] != 9 && a3[0x2D8] != 0xA && a3[0x2D8] != 0xF && a3[0x2D8] != 0xD)) {
         a3[0x31] &= 0xFFF8;
@@ -60,7 +60,7 @@ void func_8035C4C0(s32 arg0, s32 arg1) {
     if (p != NULL) {
         p->unk4C |= 0x8000;
     }
-    func_800058DC((void *)arg0, func_80222708);
+    gobjSetMidProc((void *)arg0, battleFighterEndAction);
 }
 
 #define D_801BBBF0 D_801BBBF0__func_8035C638
@@ -253,7 +253,7 @@ void func_8035C638(func_8035C638_Arg *arg0) {
         a1->unk370 = 0.0f;
         a1->unk368 = 0.0f;
     }
-    func_800058DC(s0, func_8035C7E8);
+    gobjSetMidProc(s0, func_8035C7E8);
 }
 #undef G8
 #undef D_801BBBF0
@@ -428,7 +428,7 @@ void func_8035C98C(func_8035C98C_Obj *arg0, void *arg1)
     void *data = arg0->unk5C;
 
     func_80011198(arg1, (s32)(u64)data, arg0, data);
-    func_800058DC(arg0, func_8035C9D0);
+    gobjSetMidProc(arg0, func_8035C9D0);
 }
 #undef func_80011198
 #undef func_8035C9D0
@@ -523,9 +523,9 @@ void func_8035C9D0(func_8035C9D0_Obj *arg0, func_8035C910_Struct *arg1) {
     struct {
         func_8035C9D0_Copy d;
     } v;
-    extern s32 func_802233B0();
-    extern s32 func_8022397C();
-    extern void func_8022310C();
+    extern s32 battleFighterStartKnockOut();
+    extern s32 battleFighterOpenDefenceCommand();
+    extern void battleFighterStartBattleEnd();
     extern void func_802237B0();
     extern void func_8035CDA8();
 
@@ -544,16 +544,16 @@ void func_8035C9D0(func_8035C9D0_Obj *arg0, func_8035C910_Struct *arg1) {
     t1 = o->unk24->unk2C->unk12;
     v.d = D_8038565C;
     if (t->unk2 <= 0 || t->A != 0) {
-        func_802233B0(arg0, arg1, GL9, a3);
+        battleFighterStartKnockOut(arg0, arg1, GL9, a3);
         return;
     }
     if (GL9->unk1031 >= 10 && GL9->unk1031 != 0xF) {
-        func_8022310C(arg0, arg1, GL9, a3);
+        battleFighterStartBattleEnd(arg0, arg1, GL9, a3);
         return;
     }
     if (GL9->unk1031 != 0xF) {
         if (t->B == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         func_802237B0(arg0, 1, GL9, a3);
@@ -587,7 +587,7 @@ void func_8035C9D0(func_8035C9D0_Obj *arg0, func_8035C910_Struct *arg1) {
             }
             t->unk2EC = t->unk308;
             t->unk2E8 = 0;
-            func_800058DC(arg0, func_8035CDA8);
+            gobjSetMidProc(arg0, func_8035CDA8);
         }
         t->unk392 = 4;
     }
@@ -695,9 +695,9 @@ typedef struct func_8035CDA8_Globals {
 #define GL ((func_8035CDA8_Globals *)D_801BBBF0)
 #define WRAP13(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
-extern s32 func_802233B0();
+extern s32 battleFighterStartKnockOut();
 extern void func_802237B0(void *arg0, s32 arg1);
-extern void func_8022310C(void *arg0, s32 arg1);
+extern void battleFighterStartBattleEnd(void *arg0, s32 arg1);
 extern s32 func_80010550(s32, s32);
 extern s32 func_80232008(void *);
 extern void func_802264D0(void *, s32);
@@ -707,7 +707,7 @@ extern void func_8035D3C8();
 extern void func_8035D9FC();
 extern void func_8035DF74();
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_800113D0(s32 *, u16 *);
 void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
     func_8035CDA8_Obj *other;
@@ -730,18 +730,18 @@ void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
     angA = (s16)(((arg0 == GL->unkDC) ? 0 : 0x1000) + GL->unkB98) & 0x1FFF;
     angB = other->unk24->unk2C->unk12;
     if (ent->unk2 <= 0 || ent->A != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (GL->unk1031 >= 10 && GL->unk1031 != 15) {
-        func_8022310C(arg0, arg1);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (GL->unk1031 == 15) {
         return;
     }
     if (ent->B == 5) {
-        func_8022397C(arg0);
+        battleFighterOpenDefenceCommand(arg0);
     } else {
     func_802237B0(arg0, 1);
     if (copy->unk4 == 2) {
@@ -784,12 +784,12 @@ void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
                 ent->J = opp->J;
             }
             func_80011198(arg1, sub);
-            func_80006214(other);
+            gobjCollectDobjs(other);
             func_80011198(D_8008DA88, otherSub);
-            func_800113D0(D_8008DA88, (u8 *)otherSub + 0x22);
-            func_80006214(arg0);
-            func_800058DC(arg0, func_8035D3C8);
-            func_800058DC(other, func_8035DF74);
+            func_800113D0(D_8008DA88, &otherSub->unk1C.unk6);
+            gobjCollectDobjs(arg0);
+            gobjSetMidProc(arg0, func_8035D3C8);
+            gobjSetMidProc(other, func_8035DF74);
             ent->unk2E8 = 0;
         } else {
             if (GL->unk1031 == 7 && ent->unk2D8 == 2) {
@@ -810,7 +810,7 @@ void func_8035CDA8(func_8035CDA8_Obj *arg0, s32 arg1) {
             }
             func_8013A28C(arg1, *(func_8035CDA8_Words *)copy);
             ent->E ^= 1;
-            func_800058DC(arg0, func_8035D9FC);
+            gobjSetMidProc(arg0, func_8035D9FC);
             ent->unk2E8 = 0;
         }
         func_8035C910((func_8035C910_Struct *)arg1);
@@ -861,7 +861,7 @@ extern func_8035F544_Copy D_80385674;
 extern void func_8035DD80();
 extern void func_8035D660();
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 typedef struct func_8035D3C8_Sp54 {
     u8 pad0[0x5C];
     s32 unk5C;
@@ -900,17 +900,17 @@ void func_8035D3C8(func_8035D3C8_Arg0 *arg0, s32 arg1) {
     sp38 = D_80385668;
     sp2C = D_80385674;
     if ((((func_8035D3C8_Hw *)var_v1)->unk2 <= 0) || (((func_8035D3C8_StructBF *)var_v1)->bf2 != 0)) {
-        func_802233B0(arg0, arg1);
-        func_80006214(sp54);
-        func_8022310C(sp54, (s32)D_8008DA88);
-        func_80006214(arg0);
+        battleFighterStartKnockOut(arg0, arg1);
+        gobjCollectDobjs(sp54);
+        battleFighterStartBattleEnd(sp54, (s32)D_8008DA88);
+        gobjCollectDobjs(arg0);
         return;
     }
     if ((((func_8035D3C8_Hw *)var_v0)->unk2 <= 0) || (((func_8035D3C8_StructBF *)var_v0)->bf2 != 0)) {
-        func_80006214(sp54);
-        func_802233B0(sp54, D_8008DA88);
-        func_80006214(arg0);
-        func_8022310C(arg0, arg1);
+        gobjCollectDobjs(sp54);
+        battleFighterStartKnockOut(sp54, D_8008DA88);
+        gobjCollectDobjs(arg0);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (((func_8035F544_Globals *)D_801BBBF0)->unk1031 != 0xF) {
@@ -925,12 +925,12 @@ void func_8035D3C8(func_8035D3C8_Arg0 *arg0, s32 arg1) {
             ((u16 *)&sp2C)[3] = ((u16 *)&sp38)[3] = ((u16 *)&sp2C)[3] ^ 0x10;
         }
         sp2B = func_80011140(arg1, temp_a1, sp38, 3);
-        func_80006214(sp54);
+        gobjCollectDobjs(sp54);
         sp2B += func_80011140((s32)D_8008DA88, sp4C, sp2C, 3);
         func_8035DD80(sp54, 1);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         if (sp2B == 2) {
-            func_800058DC(arg0, func_8035D660);
+            gobjSetMidProc(arg0, func_8035D660);
         }
     }
 }
@@ -982,7 +982,7 @@ extern void D_8035DF80(void *, s32);
 extern void D_8013A28C(s32, func_8035D660_Vec);
 extern u8 D_80385650[];
 
-extern s32 func_80006214(void *);
+extern s32 gobjCollectDobjs(void *);
 void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
     func_8035D660_Obj *sp4C;
     func_8035D660_Sub *sp48;
@@ -1012,26 +1012,26 @@ void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
         a2 = (func_8035D660_Struct *)D_801BC3D8;
     }
     if (t0->unk2 <= 0 || t0->m30 != 0) {
-        func_802233B0(arg0, arg1);
-        func_80006214(sp4C);
-        func_8022310C(sp4C, (s32)D_8008DA88);
-        func_80006214(arg0);
+        battleFighterStartKnockOut(arg0, arg1);
+        gobjCollectDobjs(sp4C);
+        battleFighterStartBattleEnd(sp4C, (s32)D_8008DA88);
+        gobjCollectDobjs(arg0);
         return;
     }
     if (a2->unk2 <= 0 || a2->m30 != 0) {
-        func_80006214(sp4C);
-        func_802233B0(sp4C, D_8008DA88);
-        func_80006214(arg0);
-        func_8022310C(arg0, arg1);
+        gobjCollectDobjs(sp4C);
+        battleFighterStartKnockOut(sp4C, D_8008DA88);
+        gobjCollectDobjs(arg0);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (GL->unk1031 != 0xF) {
         sp33 = func_80010550(arg1, (s32)sp48);
-        func_80006214(sp4C);
+        gobjCollectDobjs(sp4C);
         v1 = (func_8035D660_Vec *)func_80010550((u32)D_8008DA88, (s32)sp44);
         sp33 += (s32)v1;
         func_8035DD80(sp4C, 1);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         if (sp33 == 2) {
             func_80225540(sp4C);
             t0->m38 = 0;
@@ -1051,28 +1051,28 @@ void func_8035D660(func_8035D660_Obj *arg0, s32 arg1) {
                 ((u16 *)t1)[3] = ((u16 *)v1)[3] ^= 0x10;
             }
             D_8013A28C(arg1, *v1);
-            func_80006214(sp4C);
+            gobjCollectDobjs(sp4C);
             D_8013A28C((s32)D_8008DA88, *t1);
-            func_80006214(arg0);
+            gobjCollectDobjs(arg0);
             if (D_801BCC21 == 7 && t0->unk2D8 == 2) {
                 t0->unk2DA = 1;
                 func_80367914(arg0, arg1);
                 return;
             }
-            func_800058DC(arg0, (void *)D_8035DF80);
-            func_800058DC(sp4C, (void *)D_8035DF80);
+            gobjSetMidProc(arg0, (void *)D_8035DF80);
+            gobjSetMidProc(sp4C, (void *)D_8035DF80);
         }
     }
 }
 
-#define func_800058DC func_800058DC__func_8035D9FC
-#define func_80222708 func_80222708__func_8035D9FC
-#define func_802233B0 func_802233B0__func_8035D9FC
-#define func_8022397C func_8022397C__func_8035D9FC
-void func_800058DC(void *arg0, void *arg1);
-extern s32 func_802233B0(s32, s32);
-extern void func_8022397C(void *arg0);
-extern void func_80222708(s32, s32);
+#define gobjSetMidProc gobjSetMidProc__func_8035D9FC
+#define battleFighterEndAction battleFighterEndAction__func_8035D9FC
+#define battleFighterStartKnockOut battleFighterStartKnockOut__func_8035D9FC
+#define battleFighterOpenDefenceCommand battleFighterOpenDefenceCommand__func_8035D9FC
+void gobjSetMidProc(void *arg0, void *arg1);
+extern s32 battleFighterStartKnockOut(s32, s32);
+extern void battleFighterOpenDefenceCommand(void *arg0);
+extern void battleFighterEndAction(s32, s32);
 
 typedef struct func_8035D9FC_Entry {
     u8 pad0[2];
@@ -1110,16 +1110,16 @@ void func_8035D9FC(func_8035D9FC_Arg0 *arg0, s32 arg1) {
         e = (func_8035D9FC_Entry *)D_801BC3D8;
     }
     if (e->unk2 <= 0 || e->f1 != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (D_801BBBF0[0x1031] >= 0xA && D_801BBBF0[0x1031] != 0xF) {
-        func_8022310C(arg0, arg1);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (D_801BBBF0[0x1031] != 0xF) {
         if (e->f5 == 5) {
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         func_802237B0(arg0, 1);
@@ -1129,21 +1129,21 @@ void func_8035D9FC(func_8035D9FC_Arg0 *arg0, s32 arg1) {
             e->b38_0 = 0;
             e->b38_2 = 0;
             e->b38_1 = 0;
-            func_800058DC(arg0, func_80222708);
+            gobjSetMidProc(arg0, battleFighterEndAction);
         }
         e->unk392 = 0;
     }
 }
-#undef func_800058DC
-#undef func_80222708
-#undef func_802233B0
-#undef func_8022397C
+#undef gobjSetMidProc
+#undef battleFighterEndAction
+#undef battleFighterStartKnockOut
+#undef battleFighterOpenDefenceCommand
 
 #undef GL
 #define func_8001EAD0 func_8001EAD0__func_8035DB6C
 #define func_8001EB64 func_8001EB64__func_8035DB6C
 #define func_8002FC20 func_8002FC20__func_8035DB6C
-#define func_80108480 func_80108480__func_8035DB6C
+#define colLineTestBattle colLineTestBattle__func_8035DB6C
 #define func_8035CDA8_Copy func_8035CDA8_Copy__func_8035DB6C
 #define func_8035CDA8_Globals func_8035CDA8_Globals__func_8035DB6C
 #define func_8035CDA8_Leaf func_8035CDA8_Leaf__func_8035DB6C
@@ -1217,13 +1217,13 @@ typedef struct func_8035DB6C_StructO {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32, f32, void *);
-extern s32 func_80108480(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 
 #undef GL
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8002FC20
-#undef func_80108480
+#undef colLineTestBattle
 #undef func_8035CDA8_Copy
 #undef func_8035CDA8_Globals
 #undef func_8035CDA8_Leaf
@@ -1233,7 +1233,7 @@ extern s32 func_80108480(f32, f32, f32, f32, f32, f32);
 #define func_8001EAD0 func_8001EAD0__func_8035DB6C_16696139
 #define func_8001EB64 func_8001EB64__func_8035DB6C_16696139
 #define func_8002FC20 func_8002FC20__func_8035DB6C_16696139
-#define func_80108480 func_80108480__func_8035DB6C_16696139
+#define colLineTestBattle colLineTestBattle__func_8035DB6C_16696139
 #define func_8035CDA8_Copy func_8035CDA8_Copy__func_8035DB6C_16696139
 #define func_8035CDA8_Globals func_8035CDA8_Globals__func_8035DB6C_16696139
 #define func_8035CDA8_Leaf func_8035CDA8_Leaf__func_8035DB6C_16696139
@@ -1308,7 +1308,7 @@ typedef struct func_8035DB6C_StructO {
 extern f32 func_8001EAD0(s16);
 extern f32 func_8001EB64(s16);
 extern f32 func_8002FC20(f32, f32, void *);
-extern s32 func_80108480(f32, f32, f32, f32, f32, f32);
+extern s32 colLineTestBattle(f32, f32, f32, f32, f32, f32);
 
 void func_8035DB6C(func_8035DB6C_StructO *arg0, s16 arg1, f32 arg2, f32 arg3, u8 arg4) {
     f64 margin;
@@ -1346,13 +1346,13 @@ void func_8035DB6C(func_8035DB6C_StructO *arg0, s16 arg1, f32 arg2, f32 arg3, u8
     }
     sp3C = s1->unk4 + z * sp30 + x * sp34;
     arg2 = s1->unkC + z * sp34 - x * sp30;
-    if (func_80108480(s0->unk4, s0->unk8, s0->unkC, sp3C, s0->unk8, arg2) == 0) {
+    if (colLineTestBattle(s0->unk4, s0->unk8, s0->unkC, sp3C, s0->unk8, arg2) == 0) {
         s0->unk4 = sp3C;
         s0->unkC = arg2;
     } else {
         sp3C = s0->unk4 - (sp3C - s1->unk4);
         arg2 = s0->unkC - (arg2 - s1->unkC);
-        if (func_80108480(s1->unk4, s1->unk8, s1->unkC, sp3C, s1->unk8, arg2) == 0) {
+        if (colLineTestBattle(s1->unk4, s1->unk8, s1->unkC, sp3C, s1->unk8, arg2) == 0) {
             s1->unk4 = sp3C;
             s1->unkC = arg2;
         }
@@ -1362,7 +1362,7 @@ void func_8035DB6C(func_8035DB6C_StructO *arg0, s16 arg1, f32 arg2, f32 arg3, u8
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8002FC20
-#undef func_80108480
+#undef colLineTestBattle
 #undef func_8035CDA8_Copy
 #undef func_8035CDA8_Globals
 #undef func_8035CDA8_Leaf
@@ -1376,7 +1376,7 @@ void func_8035DB6C(func_8035DB6C_StructO *arg0, s16 arg1, f32 arg2, f32 arg3, u8
 #define func_8001EAD0 func_8001EAD0__func_8035DB6C
 #define func_8001EB64 func_8001EB64__func_8035DB6C
 #define func_8002FC20 func_8002FC20__func_8035DB6C
-#define func_80108480 func_80108480__func_8035DB6C
+#define colLineTestBattle colLineTestBattle__func_8035DB6C
 #define func_8035CDA8_Copy func_8035CDA8_Copy__func_8035DB6C
 #define func_8035CDA8_Globals func_8035CDA8_Globals__func_8035DB6C
 #define func_8035CDA8_Leaf func_8035CDA8_Leaf__func_8035DB6C
@@ -1387,7 +1387,7 @@ void func_8035DB6C(func_8035DB6C_StructO *arg0, s16 arg1, f32 arg2, f32 arg3, u8
 #undef func_8001EAD0
 #undef func_8001EB64
 #undef func_8002FC20
-#undef func_80108480
+#undef colLineTestBattle
 #undef func_8035CDA8_Copy
 #undef func_8035CDA8_Globals
 #undef func_8035CDA8_Leaf
@@ -1547,7 +1547,7 @@ void func_8035DF74(s32 arg0, s32 arg1) {
     *p1 = arg1;
 }
 
-#define func_802237EC func_802237EC__func_8035DF80
+#define battleFighterOpenAttackCommand battleFighterOpenAttackCommand__func_8035DF80
 #define func_8022518C func_8022518C__func_8035DF80
 #define func_8035E290 func_8035E290__func_8035DF80
 #define func_8035E438 func_8035E438__func_8035DF80
@@ -1610,7 +1610,7 @@ typedef struct func_8035DF80_StructG {
 
 #define GG ((func_8035DF80_StructG *)D_801BBBF0)
 extern void func_8022518C();
-extern void func_802237EC();
+extern void battleFighterOpenAttackCommand();
 extern void func_8035E290();
 extern void func_8035E438();
 extern void func_8035EF60();
@@ -1621,14 +1621,14 @@ extern void func_8035F994();
 #undef b25
 #undef b29
 #undef b31
-#undef func_802237EC
+#undef battleFighterOpenAttackCommand
 #undef func_8022518C
 #undef func_8035E290
 #undef func_8035E438
 #undef func_8035EF60
 #undef func_8035F994
 #undef hi
-#define func_802237EC func_802237EC__func_8035DF80_6ee66b1a
+#define battleFighterOpenAttackCommand battleFighterOpenAttackCommand__func_8035DF80_6ee66b1a
 #define func_8022518C func_8022518C__func_8035DF80_6ee66b1a
 #define func_8035DF80_StructG func_8035DF80_StructG__func_8035DF80_6ee66b1a
 #define func_8035DF80_StructObj func_8035DF80_StructObj__func_8035DF80_6ee66b1a
@@ -1695,7 +1695,7 @@ typedef struct func_8035DF80_StructG {
 
 #define GG ((func_8035DF80_StructG *)D_801BBBF0)
 extern void func_8022518C();
-extern void func_802237EC();
+extern void battleFighterOpenAttackCommand();
 extern void func_8035E290();
 extern void func_8035E438();
 extern void func_8035EF60();
@@ -1719,12 +1719,12 @@ other_player:
 player_selected:
     q = arg0 != focus ? (func_8035DF80_StructP *)D_801BC03C : (func_8035DF80_StructP *)D_801BC3D8;
     if (p->unk2 <= 0 || p->b29 != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     c = GG->unk1031;
     if (c >= 10 && c != 15) {
-        func_8022310C(arg0, arg1);
+        battleFighterStartBattleEnd(arg0, arg1);
         return;
     }
     if (c == 5 && !p->b31) {
@@ -1736,7 +1736,7 @@ player_selected:
         }
         if (p->b16 == 5) {
             p->unk328 = 0;
-            func_8022397C(arg0);
+            battleFighterOpenDefenceCommand(arg0);
             return;
         }
         action = p->b25;
@@ -1751,7 +1751,7 @@ player_selected:
         if ((buttons & 0x8000) && p->f7 && q->f56 == 0 && (p->f4 != 1 || p->f2 != 2) &&
             p->unk6 >= 0x1F && q->unk2 != 0) {
             p->unk328 = 0;
-            func_802237EC(arg0);
+            battleFighterOpenAttackCommand(arg0);
             return;
         }
         if ((buttons & 0x10) && q->f56 == 0 && (p->f4 != 1 || p->f2 != 1)) {
@@ -1776,7 +1776,7 @@ player_selected:
 #undef b16
 #undef hi
 #undef GG
-#undef func_802237EC
+#undef battleFighterOpenAttackCommand
 #undef func_8022518C
 #undef func_8035DF80_StructG
 #undef func_8035DF80_StructObj
@@ -1791,7 +1791,7 @@ player_selected:
 #define b25 u30.w.b25
 #define b29 u30.w.b29
 #define b31 u30.w.b31
-#define func_802237EC func_802237EC__func_8035DF80
+#define battleFighterOpenAttackCommand battleFighterOpenAttackCommand__func_8035DF80
 #define func_8022518C func_8022518C__func_8035DF80
 #define func_8035E290 func_8035E290__func_8035DF80
 #define func_8035E438 func_8035E438__func_8035DF80
@@ -1804,7 +1804,7 @@ player_selected:
 #undef b16
 #undef hi
 #undef GG
-#undef func_802237EC
+#undef battleFighterOpenAttackCommand
 #undef func_8022518C
 #undef func_8035E290
 #undef func_8035E438
@@ -2204,7 +2204,7 @@ void func_8035E438(func_8035E438_Obj *arg0, s32 arg1) {
 #undef GL
 #undef WRAP13
 #undef func_8035DD80
-#define func_80006214 func_80006214__func_8035E89C
+#define gobjCollectDobjs gobjCollectDobjs__func_8035E89C
 #define func_80011140 func_80011140__func_8035E89C
 #define func_8013A28C func_8013A28C__func_8035E89C
 #define func_8035CDA8_Copy func_8035CDA8_Copy__func_8035E89C
@@ -2338,7 +2338,7 @@ typedef struct func_8035DD80_StructObj {
     u8 pad28[0x5C - 0x28];
     func_8035DD80_StructF *unk5C;
 } func_8035DD80_StructObj;
-extern s32 func_80006214();
+extern s32 gobjCollectDobjs();
 
 void func_8035E89C(func_8035CDA8_Obj *arg0, s32 arg1, s16 arg2) {
     func_8035CDA8_Obj *other;
@@ -2442,9 +2442,9 @@ void func_8035E89C(func_8035CDA8_Obj *arg0, s32 arg1, s16 arg2) {
                 otherCopy->unk6 ^= 0x10;
             }
             otherCopy->unk8 = 1.0f;
-            func_80006214(other);
+            gobjCollectDobjs(other);
             func_8013A28C((s32) D_8008DA88, *(func_8035E438_Vec *) otherCopy);
-            func_80006214(arg0);
+            gobjCollectDobjs(arg0);
         } else if (ent->I == 2) {
             func_8035DD80((func_8035DD80_StructObj *) arg0, 1);
         }
@@ -2468,9 +2468,9 @@ void func_8035E89C(func_8035CDA8_Obj *arg0, s32 arg1, s16 arg2) {
             otherCopy->unk6 ^= 0x10;
         }
         otherCopy->unk8 = 1.0f;
-        func_80006214(other);
+        gobjCollectDobjs(other);
         func_8013A28C((s32) D_8008DA88, *(func_8035E438_Vec *) otherCopy);
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         break;
     default:
         sp58 = *(func_8035F544_Copy *) D_80385650;
@@ -2487,7 +2487,7 @@ void func_8035E89C(func_8035CDA8_Obj *arg0, s32 arg1, s16 arg2) {
 }
 #undef GL
 #undef WRAP13
-#undef func_80006214
+#undef gobjCollectDobjs
 #undef func_80011140
 #undef func_8013A28C
 #undef func_8035CDA8_Copy

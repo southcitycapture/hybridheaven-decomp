@@ -1,5 +1,5 @@
 #include "common.h"
-extern u8 D_8017DD7C;
+extern u8 gBattleModeRecord;
 extern u8 D_8017DD7D;
 extern u8 *D_8008DA88;
 typedef struct func_8037EEC4_Inner { u8 pad[0xC]; u8 c; u8 d; u8 e; } func_8037EEC4_Inner;
@@ -16,8 +16,8 @@ typedef struct func_8037EEC4_Struct {
     s16 unkB0;
 } func_8037EEC4_Struct;
 
-extern void func_800058DC(void *, s32);
-extern s32 func_80006214(void *);
+extern void gobjSetMidProc(void *, s32);
+extern s32 gobjCollectDobjs(void *);
 extern f32 func_8001EAD0(s16);
 extern s32 func_8037E438(void *, s32, s32, u8, s32, s8 *, s32);
 extern void func_8037F3D4(s32, s32);
@@ -28,7 +28,7 @@ void func_8037F170(func_8037EEC4_Struct *arg0, u8 *limit) {
     s8 sp42;
     f32 value;
 
-    limit = arg0->unkA8 == 0 ? &D_8017DD7C : &D_8017DD7D;
+    limit = arg0->unkA8 == 0 ? &gBattleModeRecord : &D_8017DD7D;
     sp42 = 0;
     if (arg0->unkB0 < 4) {
         if (func_8001EAD0((s16)(arg0->unkB0 << 10)) < 0.0f) {
@@ -49,9 +49,9 @@ void func_8037F170(func_8037EEC4_Struct *arg0, u8 *limit) {
         if (side < *limit % 10) {
             side = arg0->unkA8;
             func_8037E438(arg0, 0x32, 0x50, side, 0xB, &sp42, arg0->unk90++);
-            arg0->unkAB = func_80006214(arg0);
+            arg0->unkAB = gobjCollectDobjs(arg0);
         } else {
-            func_800058DC(arg0, func_8037F3D4);
+            gobjSetMidProc(arg0, func_8037F3D4);
         }
     }
 }

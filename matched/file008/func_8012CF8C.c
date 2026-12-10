@@ -3,7 +3,7 @@ typedef struct func_8012C97C_Struct {
     u16 *unk0;
     s32 *unk4;
 } func_8012C97C_Struct;
-extern func_8012C97C_Struct *D_80171CEC[];
+extern func_8012C97C_Struct *gKindTable[];
 extern int func_80005204(unsigned short);
 
 
@@ -20,7 +20,7 @@ s32 arg3;
     s32 sp20;
     u16 sp1E;
 
-    t = D_80171CEC[arg2];
+    t = gKindTable[arg2];
     sp20 = t->unk4[arg3];
     if ((sp20 & 0x0F000000) == 0x0D000000) {
         sp1E = t->unk0[1];

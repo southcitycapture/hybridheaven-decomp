@@ -23,7 +23,7 @@ typedef struct func_80248DE0_StructCBC {
 } func_80248DE0_StructCBC;
 extern u16 func_80011140(s32, s32, func_80248DE0_StructCBC, s32);
 extern void func_800111E0();
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 struct func_80248F3C_Struct3 {
     s32 unk0;
     s32 unk4;
@@ -60,7 +60,7 @@ void func_80248970(struct func_80248970_StructArg *arg0, s32 arg1) {
     }
     if ((item->unk0 == 0x03480027) && (item->unk4 == 0x19) && (D_8024F518 == 4)) {
         D_8024F518 = 5;
-        func_80020718(0x218);
+        sndPlay(0x218);
     }
     if (TABLE[INDEX].p == NULL) {
         if (D_8024F518 == 4) {

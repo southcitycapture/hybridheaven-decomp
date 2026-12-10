@@ -517,16 +517,16 @@ extern s32 D_8038D850;
 extern struct func_801E2FCC_Struct1 *D_8038D854;
 extern struct func_801E2FCC_V D_801E615C;
 extern u8 D_8017AE98[];
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 
 s32 func_801E2FCC(s32 arg0, s32 arg1) {
     struct func_801E2FCC_V sp18;
     sp18 = D_801E615C;
-    func_80005E44(D_8038D850, D_8038D840);
-    func_80005E44(D_8038D850, &sp18);
-    func_80006214(D_8038D850);
+    dobjCreate(D_8038D850, D_8038D840);
+    dobjCreate(D_8038D850, &sp18);
+    gobjCollectDobjs(D_8038D850);
     func_8012C89C(D_8038D850, 0, 0x2DB, 0);
     func_8012C89C(D_8038D850, 1, 0x2DB, 1);
     D_8038D854->u0->u2C->f4 = 0.0f;
@@ -875,7 +875,7 @@ s32 func_801E3678(s32 arg0, s32 arg1) {
 }
 
 
-extern void *func_80005670(void *, s32 *);
+extern void *gobjCreateChild(void *, s32 *);
 extern void func_801CC530(void);
 extern void func_801D517C(s32 a0);
 extern void func_801D5188(s32 a0);
@@ -884,11 +884,11 @@ extern u8 D_801DB64C[];
 extern u8 func_801DAAF0[];
 
 s32 func_801E3744(s32 arg0, s32 arg1) {
-    func_80005670(*(void **)(func_801DAAF0 + 0x24), func_801DAC30 + 0x2C);
+    gobjCreateChild(*(void **)(func_801DAAF0 + 0x24), func_801DAC30 + 0x2C);
     func_801D517C(0);
     func_801D5188(0);
-    func_80005670(*(void **)(*(u8 **)(func_801DAAF0 + 0x24) + 0x8), D_801DB64C);
-    func_80005670(*(void **)(*(u8 **)(*(u8 **)(func_801DAAF0 + 0x24) + 0x8) + 0x8), D_801DB300);
+    gobjCreateChild(*(void **)(*(u8 **)(func_801DAAF0 + 0x24) + 0x8), D_801DB64C);
+    gobjCreateChild(*(void **)(*(u8 **)(*(u8 **)(func_801DAAF0 + 0x24) + 0x8) + 0x8), D_801DB300);
     func_801CC530();
     return 2;
 }
@@ -1195,7 +1195,7 @@ s32 func_801E3F10(s32 arg0, s32 arg1) {
 extern s32 D_801E625C;
 
 s32 func_801E3F3C(s32 arg0, s32 arg1) {
-    *(f32 *)(*(u8 **)(*(u8 **)(*(u8 **)((u8 *)D_801DAB14 + 0x0 + 0x8) + 0x24) + 0x2C) + 0x8) = 0.0f;
+    ((GObj *)D_801DAB14)->child->dobjs->ndata->y = 0.0f;
     if (func_801C0B8C(0x4C4B40) != 0) {
         D_801E625C = 0;
         return 0x17;

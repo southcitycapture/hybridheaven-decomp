@@ -8,136 +8,136 @@ extern s32 func_8001F7B0();
 extern s32 func_8013A1B4();
 extern s32 func_801517CC();
 extern void *D_8008D5D4;
-extern void func_80005700();
-extern void func_800058DC(void *arg0, void *arg1);
-extern s32 func_80006214(void *);
+extern void gobjDestroy();
+extern void gobjSetMidProc(void *arg0, void *arg1);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8001F790(void *);
 extern void func_80126EAC(void *, s32);
-extern void func_80150DB4();
+extern void motionModelSetup();
 
 
 s32 func_8013B570(void *arg0, u16 arg1, s32 arg2, s32 arg3, void *arg4);
 
-typedef struct func_80150D70_Struct {
+typedef struct motionModelLoad_Struct {
     u8 pad[0x92];
     u16 unk92;
-} func_80150D70_Struct;
+} motionModelLoad_Struct;
 
-#define func_8001F74C func_8001F74C__func_80150D70
-#define func_80150D70_Struct func_80150D70_Struct__func_80150D70
-#define func_80150DB4 func_80150DB4__func_80150D70
-#define func_80150DB4_StructObject func_80150DB4_StructObject__func_80150D70
-#define func_80150DB4_StructValues func_80150DB4_StructValues__func_80150D70
-extern s32 (*D_801832F0[])(void);
-typedef struct func_80150DB4_StructValues {
+#define func_8001F74C func_8001F74C__motionModelLoad
+#define motionModelLoad_Struct motionModelLoad_Struct__motionModelLoad
+#define motionModelSetup motionModelSetup__motionModelLoad
+#define motionModelSetup_StructObject motionModelSetup_StructObject__motionModelLoad
+#define motionModelSetup_StructValues motionModelSetup_StructValues__motionModelLoad
+extern s32 (*gMotionModelStateProcs[])(void);
+typedef struct motionModelSetup_StructValues {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad1[0x14];
     s32 flags;
-} func_80150DB4_StructValues;
-typedef struct func_80150DB4_StructObject {
+} motionModelSetup_StructValues;
+typedef struct motionModelSetup_StructObject {
     u8 pad[0x2C];
-    func_80150DB4_StructValues *values;
-} func_80150DB4_StructObject;
+    motionModelSetup_StructValues *values;
+} motionModelSetup_StructObject;
 
 
 extern void func_8001F74C(void *);
-extern void func_80150DB4();
+extern void motionModelSetup();
 
-typedef struct func_80150D70_Struct {
+typedef struct motionModelLoad_Struct {
     u8 pad[0x92];
     u16 unk92;
-} func_80150D70_Struct;
+} motionModelLoad_Struct;
 
-s32 func_80150D70(func_80150D70_Struct *arg0, func_80150DB4_StructObject **arg1)
+s32 motionModelLoad(motionModelLoad_Struct *arg0, motionModelSetup_StructObject **arg1)
 {
     u16 id;
 
     func_8001F74C(arg0);
     id = arg0->unk92;
-    return func_8013B570(arg0, id, 0, 3, func_80150DB4);
+    return func_8013B570(arg0, id, 0, 3, motionModelSetup);
 }
 #undef func_8001F74C
-#undef func_80150D70_Struct
-#undef func_80150DB4
-#undef func_80150DB4_StructObject
-#undef func_80150DB4_StructValues
+#undef motionModelLoad_Struct
+#undef motionModelSetup
+#undef motionModelSetup_StructObject
+#undef motionModelSetup_StructValues
 
-typedef struct func_80150E60_Struct {
+typedef struct motionModelMain_Struct {
     u8 pad[0x91];
     u8 unk91;
-} func_80150E60_Struct;
-extern s32 (*D_801832F0[])(void);
-void func_80150E60(func_80150E60_Struct *arg0);
+} motionModelMain_Struct;
+extern s32 (*gMotionModelStateProcs[])(void);
+void motionModelMain(motionModelMain_Struct *arg0);
 
-typedef struct func_80150DB4_StructData {
+typedef struct motionModelSetup_StructData {
     u8 pad[0xC];
     u16 count;
-} func_80150DB4_StructData;
+} motionModelSetup_StructData;
 
-typedef struct func_80150DB4_StructState {
+typedef struct motionModelSetup_StructState {
     u8 pad0[0x40];
     f32 x, y, z;
     u8 pad1[0x10];
-    func_80150DB4_StructData *data;
+    motionModelSetup_StructData *data;
     u8 pad2[0x30];
     u8 flag0, flag1;
-} func_80150DB4_StructState;
+} motionModelSetup_StructState;
 
-typedef struct func_80150DB4_StructValues {
+typedef struct motionModelSetup_StructValues {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad1[0x14];
     s32 flags;
-} func_80150DB4_StructValues;
+} motionModelSetup_StructValues;
 
-typedef struct func_80150DB4_StructObject {
+typedef struct motionModelSetup_StructObject {
     u8 pad[0x2C];
-    func_80150DB4_StructValues *values;
-} func_80150DB4_StructObject;
+    motionModelSetup_StructValues *values;
+} motionModelSetup_StructObject;
 
-#define func_80150DB4_StructData func_80150DB4_StructData__func_80150DB4
-#define func_80150DB4_StructObject func_80150DB4_StructObject__func_80150DB4
-#define func_80150DB4_StructState func_80150DB4_StructState__func_80150DB4
-#define func_80150DB4_StructValues func_80150DB4_StructValues__func_80150DB4
-#define func_80150E60 func_80150E60__func_80150DB4
-#define func_80150E60_Struct func_80150E60_Struct__func_80150DB4
+#define motionModelSetup_StructData motionModelSetup_StructData__motionModelSetup
+#define motionModelSetup_StructObject motionModelSetup_StructObject__motionModelSetup
+#define motionModelSetup_StructState motionModelSetup_StructState__motionModelSetup
+#define motionModelSetup_StructValues motionModelSetup_StructValues__motionModelSetup
+#define motionModelMain motionModelMain__motionModelSetup
+#define motionModelMain_Struct motionModelMain_Struct__motionModelSetup
 
-typedef struct func_80150E60_Struct {
+typedef struct motionModelMain_Struct {
     u8 pad[0x91];
     u8 unk91;
-} func_80150E60_Struct;
-void func_80150E60(func_80150E60_Struct *arg0);
+} motionModelMain_Struct;
+void motionModelMain(motionModelMain_Struct *arg0);
 
-typedef struct func_80150DB4_StructValues {
+typedef struct motionModelSetup_StructValues {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad1[0x14];
     s32 flags;
-} func_80150DB4_StructValues;
+} motionModelSetup_StructValues;
 
-typedef struct func_80150DB4_StructObject {
+typedef struct motionModelSetup_StructObject {
     u8 pad[0x2C];
-    func_80150DB4_StructValues *values;
-} func_80150DB4_StructObject;
+    motionModelSetup_StructValues *values;
+} motionModelSetup_StructObject;
 
-typedef struct func_80150DB4_StructData {
+typedef struct motionModelSetup_StructData {
     u8 pad[0xC];
     u16 count;
-} func_80150DB4_StructData;
+} motionModelSetup_StructData;
 
-typedef struct func_80150DB4_StructState {
+typedef struct motionModelSetup_StructState {
     u8 pad0[0x40];
     f32 x, y, z;
     u8 pad1[0x10];
-    func_80150DB4_StructData *data;
+    motionModelSetup_StructData *data;
     u8 pad2[0x30];
     u8 flag0, flag1;
-} func_80150DB4_StructState;
+} motionModelSetup_StructState;
 
-void func_80150DB4(func_80150DB4_StructState *arg0, func_80150DB4_StructObject **arg1) {
+void motionModelSetup(motionModelSetup_StructState *arg0, motionModelSetup_StructObject **arg1) {
     s32 i;
-    func_80150DB4_StructData *data;
+    motionModelSetup_StructData *data;
 
     data = arg0->data;
     (*arg1)->values->x = 0.0f;
@@ -151,22 +151,22 @@ void func_80150DB4(func_80150DB4_StructState *arg0, func_80150DB4_StructObject *
     for (i = 0; i < (s32)data->count; i++) {
         arg1[i]->values->flags |= 0x100;
     }
-    func_800058DC(arg0, func_80150E60);
+    gobjSetMidProc(arg0, motionModelMain);
 }
-#undef func_80150DB4_StructData
-#undef func_80150DB4_StructObject
-#undef func_80150DB4_StructState
-#undef func_80150DB4_StructValues
-#undef func_80150E60
-#undef func_80150E60_Struct
+#undef motionModelSetup_StructData
+#undef motionModelSetup_StructObject
+#undef motionModelSetup_StructState
+#undef motionModelSetup_StructValues
+#undef motionModelMain
+#undef motionModelMain_Struct
 
 
 
 
-void func_80150E60(func_80150E60_Struct *arg0) {
+void motionModelMain(motionModelMain_Struct *arg0) {
     s32 (*temp_v0)(void);
 
-    temp_v0 = D_801832F0[arg0->unk91];
+    temp_v0 = gMotionModelStateProcs[arg0->unk91];
     if ((temp_v0 != NULL) && (temp_v0() == 0)) {
         arg0->unk91 = 0;
     }
@@ -174,36 +174,36 @@ void func_80150E60(func_80150E60_Struct *arg0) {
 
 
 
-typedef struct func_80150EA8_Struct {
+typedef struct motionModelWaitDestroy_Struct {
     u8 pad[0x3C];
     u16 unk3C;
-} func_80150EA8_Struct;
+} motionModelWaitDestroy_Struct;
 
-void func_80150EA8(func_80150EA8_Struct *arg0, s32 arg1) {
+void motionModelWaitDestroy(motionModelWaitDestroy_Struct *arg0, s32 arg1) {
     if (arg0->unk3C++ >= 0x1E) {
-        func_80005700();
+        gobjDestroy();
     }
 }
 
 
-typedef struct func_80150EE4_Vec {
+typedef struct motionModelStatePlay_Vec {
     s32 x;
     s32 y;
     s32 z;
-} func_80150EE4_Vec;
+} motionModelStatePlay_Vec;
 
-typedef struct func_80150EE4_Struct {
+typedef struct motionModelStatePlay_Struct {
     u8 pad0[0x5C];
     s32 unk5C;
     u8 pad1[0x90 - 0x60];
     u8 unk90;
     u8 unk91;
     u8 pad2[0x98 - 0x92];
-    func_80150EE4_Vec unk98;
-} func_80150EE4_Struct;
+    motionModelStatePlay_Vec unk98;
+} motionModelStatePlay_Struct;
 
 
-s32 func_80150EE4(func_80150EE4_Struct *arg0, s32 arg1) {
+s32 motionModelStatePlay(motionModelStatePlay_Struct *arg0, s32 arg1) {
     if (arg0->unk90 & 2) {
         func_8013A1B4(arg1, arg0->unk98, 0xFFFFFF);
         arg0->unk90 = (u8) (arg0->unk90 & 0xFFFD);
@@ -216,13 +216,13 @@ s32 func_80150EE4(func_80150EE4_Struct *arg0, s32 arg1) {
 }
 
 
-typedef struct func_80150F7C_StructVec {
+typedef struct motionModelStateBlend_StructVec {
     s32 x;
     s32 y;
     s32 z;
-} func_80150F7C_StructVec;
+} motionModelStateBlend_StructVec;
 
-typedef struct func_80150F7C_Struct {
+typedef struct motionModelStateBlend_Struct {
     u8 pad0[0x5C];
     s32 unk5C;
     u8 pad1[0x91 - 0x60];
@@ -230,11 +230,11 @@ typedef struct func_80150F7C_Struct {
     u8 pad2[2];
     u16 unk94;
     u8 pad3[2];
-    func_80150F7C_StructVec unk98;
-} func_80150F7C_Struct;
+    motionModelStateBlend_StructVec unk98;
+} motionModelStateBlend_Struct;
 
 
-s32 func_80150F7C(func_80150F7C_Struct *arg0, s32 arg1) {
+s32 motionModelStateBlend(motionModelStateBlend_Struct *arg0, s32 arg1) {
     if (func_80011140(arg1, arg0->unk5C, arg0->unk98, arg0->unk94) != 0) {
         arg0->unk91 = 0;
         return 0;
@@ -242,7 +242,7 @@ s32 func_80150F7C(func_80150F7C_Struct *arg0, s32 arg1) {
     return 1;
 }
 
-typedef struct func_80150FE8_Struct {
+typedef struct motionModelStateBlendThenPlay_Struct {
     u8 pad0[0x5C];
     s32 unk5C;
     u8 pad1[0x90 - 0x60];
@@ -251,9 +251,9 @@ typedef struct func_80150FE8_Struct {
     u16 unk92;
     u16 unk94;
     u8 pad2[2];
-    func_80150EE4_Vec unk98;
-} func_80150FE8_Struct;
-s32 func_80150FE8(func_80150FE8_Struct *arg0, s32 arg1)
+    motionModelStatePlay_Vec unk98;
+} motionModelStateBlendThenPlay_Struct;
+s32 motionModelStateBlendThenPlay(motionModelStateBlendThenPlay_Struct *arg0, s32 arg1)
 {
   if (func_80011140(arg1, arg0->unk5C, arg0->unk98, arg0->unk94) != 0)
   {
@@ -286,12 +286,12 @@ typedef struct func_8015105C_Vals {
 } func_8015105C_Vals;
 
 extern func_8015105C_Struct *func_8012C4D0(s32, func_8015105C_Vals, s32);
-extern func_8015105C_Vals D_80183300;
+extern func_8015105C_Vals gMotionModelDesc;
 
 func_8015105C_Struct *func_8015105C(u16 arg0) {
     func_8015105C_Struct *temp_v0;
 
-    temp_v0 = func_8012C4D0(D_801BBC2C, D_80183300, 1);
+    temp_v0 = func_8012C4D0(D_801BBC2C, gMotionModelDesc, 1);
     if (temp_v0 != NULL) {
         func_8001F790(temp_v0);
         temp_v0->unk2C = temp_v0->unk2C | 0x20;
@@ -316,7 +316,7 @@ typedef struct func_80151114_Struct {
 s32 func_80151114(func_80151114_Struct *arg0) {
     if ((arg0 != NULL) && (func_8001F7B0() != 0)) {
         arg0->unk3C = 0;
-        func_800058DC(arg0, func_80150EA8);
+        gobjSetMidProc(arg0, motionModelWaitDestroy);
         return 1;
     }
     return 0;
@@ -393,12 +393,12 @@ s32 func_8015122C(func_8015122C_Struct *arg0, func_8015122C_V *arg1, u16 arg2) {
 }
 
 
-typedef struct func_80151294_Struct {
+typedef struct motionModelStop_Struct {
     u8 pad[0x91];
     u8 unk91;
-} func_80151294_Struct;
+} motionModelStop_Struct;
 
-s32 func_80151294(func_80151294_Struct *arg0) {
+s32 motionModelStop(motionModelStop_Struct *arg0) {
     if (func_801517CC() != 0) {
         arg0->unk91 = 0;
         return 1;
@@ -447,7 +447,7 @@ s32 func_8015133C(func_801512CC_Struct *arg0, f32 *arg1) {
 }
 
 
-s32 func_801513A8(func_801512CC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
+s32 motionModelAddPos(func_801512CC_Struct *arg0, f32 arg1, f32 arg2, f32 arg3) {
     func_801512CC_Vec *temp_v1;
 
     if (func_801517CC() != 0) {
@@ -611,9 +611,9 @@ s32 func_801515B0(func_801515B0_Struct0 *arg0, u8 arg1, u8 arg2) {
 
     sp1C = arg0->unk5C;
     if ((func_801517CC((void *)arg0) != 0) && ((s32) arg1 < (s32) sp1C->unkC)) {
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         ((func_801515B0_Struct1 **)D_8008DA88)[arg1]->unk2C->unk4B = arg2;
-        func_80006214(D_8008D5D4);
+        gobjCollectDobjs(D_8008D5D4);
         return 1;
     }
     return 0;
@@ -621,35 +621,35 @@ s32 func_801515B0(func_801515B0_Struct0 *arg0, u8 arg1, u8 arg2) {
 
 
 
-typedef struct func_80151640_StructValue {
+typedef struct motionModelGetPartAlpha_StructValue {
     u8 pad[0x4B];
     u8 unk4B;
-} func_80151640_StructValue;
+} motionModelGetPartAlpha_StructValue;
 
-typedef struct func_80151640_StructCount {
+typedef struct motionModelGetPartAlpha_StructCount {
     u8 pad[0xC];
     u16 unkC;
-} func_80151640_StructCount;
+} motionModelGetPartAlpha_StructCount;
 
-typedef struct func_80151640_StructObject {
+typedef struct motionModelGetPartAlpha_StructObject {
     u8 pad[0x5C];
-    func_80151640_StructCount *unk5C;
-} func_80151640_StructObject;
+    motionModelGetPartAlpha_StructCount *unk5C;
+} motionModelGetPartAlpha_StructObject;
 
-typedef struct func_80151640_StructMid {
+typedef struct motionModelGetPartAlpha_StructMid {
     u8 pad[0x2C];
-    func_80151640_StructValue *unk2C;
-} func_80151640_StructMid;
+    motionModelGetPartAlpha_StructValue *unk2C;
+} motionModelGetPartAlpha_StructMid;
 
-u16 func_80151640(void *arg0, u8 arg1) {
-    func_80151640_StructCount *sp1C;
+u16 motionModelGetPartAlpha(void *arg0, u8 arg1) {
+    motionModelGetPartAlpha_StructCount *sp1C;
     u8 sp1B;
 
-    sp1C = ((func_80151640_StructObject *)arg0)->unk5C;
+    sp1C = ((motionModelGetPartAlpha_StructObject *)arg0)->unk5C;
     if ((func_801517CC(arg0) != 0) && ((s32)arg1 < (s32)sp1C->unkC)) {
-        func_80006214(arg0);
-        sp1B = ((func_80151640_StructMid **)D_8008DA88)[arg1]->unk2C->unk4B;
-        func_80006214(D_8008D5D4);
+        gobjCollectDobjs(arg0);
+        sp1B = ((motionModelGetPartAlpha_StructMid **)D_8008DA88)[arg1]->unk2C->unk4B;
+        gobjCollectDobjs(D_8008D5D4);
         return sp1B;
     }
     return 0xFFFF;
@@ -693,9 +693,9 @@ s32 func_80151700(func_801516CC_Struct0 *arg0, u8 arg1, s32 arg2) {
 
     sp1C = arg0->unk5C;
     if ((func_801517CC(arg0) != 0) && ((s32) arg1 < (s32) sp1C->unkC)) {
-        func_80006214(arg0);
+        gobjCollectDobjs(arg0);
         D_8008DA88[arg1]->unk2C->unk30 = arg2;
-        func_80006214(D_8008D5D4);
+        gobjCollectDobjs(D_8008D5D4);
         return 1;
     }
     return 0;

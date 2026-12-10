@@ -12,8 +12,8 @@ typedef struct func_80369094_Struct {
 extern struct func_80369094_Struct D_801BC03C;
 extern struct func_80369094_Struct D_801BC3D8;
 extern u8 D_80387254;
-extern void func_800058DC(s32, void *);
-s32 func_80006214();
+extern void gobjSetMidProc(s32, void *);
+s32 gobjCollectDobjs();
 extern s32 func_8000E634(void *);
 extern void func_800112B0(s32, void *);
 func_80369094_Struct *func_803677B0(u8);
@@ -79,7 +79,7 @@ typedef struct func_80367914_Globals {
 
 #define GL ((func_80367914_Globals *)D_801BBBF0)
 
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 
 void func_80367914(func_80367C30_Struct *arg0, s32 arg1) {
     s32 other;
@@ -116,19 +116,19 @@ extern s32 func_80011258(s32 *, u16 *);
         t = v1->unk2D9;
         if (t < 0x39 || t >= 0x3E) {
             v1->unk2D9 = 0x39;
-            v1->unk2D4 = D_801842A0 + v1->unk2D9 * 0x1C;
+            v1->unk2D4 = gTechTable + v1->unk2D9 * 0x1C;
         }
     } else {
         t = v1->unk2D9;
         if (t < 0x25 || (t >= 0x39 && t < 0x4D) || t >= 0x4F) {
             v1->unk2D9 = 0x26;
-            v1->unk2D4 = D_801842A0 + v1->unk2D9 * 0x1C;
+            v1->unk2D4 = gTechTable + v1->unk2D9 * 0x1C;
         }
     }
     rec = (func_80367914_Record *)func_803677B0(v1->unk2D9);
     if (rec->unk0 != v1->unk2D9) {
         v1->unk2D9 = rec->unk0;
-        v1->unk2D4 = D_801842A0 + v1->unk2D9 * 0x1C;
+        v1->unk2D4 = gTechTable + v1->unk2D9 * 0x1C;
     }
     v1->unk2FA = 0;
     a3->unk2FA = 0;
@@ -154,17 +154,17 @@ extern s32 func_80011258(s32 *, u16 *);
     case 0x19000A4:
     case 0x19000A5:
         func_80011258(arg1, &copy->unk6);
-        func_80006214(other);
+        gobjCollectDobjs(other);
         func_80011258(D_8008DA88, &otherSub->unk1C.unk6);
-        func_80006214((s32)arg0);
+        gobjCollectDobjs((s32)arg0);
         if ((s32)copy->unk4 < (func_8000E634(copy) / 2)) {
             func_800112B0(arg1, &copy->unk6);
-            func_80006214(other);
+            gobjCollectDobjs(other);
             func_800112B0((s32)D_8008DA88, &otherSub->unk1C.unk6);
-            func_80006214((s32)arg0);
+            gobjCollectDobjs((s32)arg0);
         }
-        func_800058DC((s32)arg0, func_80367C30);
-        func_800058DC(other, func_80367C24);
+        gobjSetMidProc((s32)arg0, func_80367C30);
+        gobjSetMidProc(other, func_80367C24);
         return;
     default:
         func_80368020(arg0, (void *)arg1);

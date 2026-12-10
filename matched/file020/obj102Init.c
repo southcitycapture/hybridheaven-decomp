@@ -10,8 +10,8 @@ typedef union obj122Init_Union_Quad {
     s64 align;
     obj122Init_Struct_Quad w;
 } obj122Init_Union_Quad;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern obj122Init_Union_Quad D_80164F40;
 
 struct obj102Init_Inner {
@@ -51,8 +51,8 @@ struct obj102Init_Arg0 {
     s16 unk86;
     s16 unk88;
 };
-void func_80241214(s32 arg0, s32 arg1);
-void func_80240CF8(void *arg0, s32 arg1);
+void obj102Idle(s32 arg0, s32 arg1);
+void obj102WaitPlayer(void *arg0, s32 arg1);
 extern s32 func_80126CC0(void *, void *);
 extern s32 func_80133A24(s32);
 extern s32 func_8012C97C(s32, s32);
@@ -65,19 +65,19 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
 
     if (func_80126CC0(arg0, func_80126EAC) != 0) {
         if (func_80133A24(0x16E) != 0) {
-            func_800058DC(arg0, func_80241214);
+            gobjSetMidProc(arg0, obj102Idle);
             return;
         }
         sp38 = *(struct obj102Init_Quad *)&D_80164F40;
         sp38.unk4 = 0x80000300;
-        func_80005E44((s32)arg0, &sp38);
+        dobjCreate((s32)arg0, &sp38);
         sp38.unk4 = 0x80000300;
-        func_80005E44((s32)arg0, &sp38);
+        dobjCreate((s32)arg0, &sp38);
         sp38.unk4 = 0x80000600;
-        func_80005E44((s32)arg0, &sp38);
+        dobjCreate((s32)arg0, &sp38);
         sp38.unk4 = 0x80000600;
-        func_80005E44((s32)arg0, &sp38);
-        func_80006214((s32)arg0);
+        dobjCreate((s32)arg0, &sp38);
+        gobjCollectDobjs((s32)arg0);
         func_8012C89C(arg0, 0, 0x284, 1);
         arg1[0]->unk30->unk24 |= 0x100;
         arg1[0]->unk30->unk30 = (s32)D_8017B608 | 0x40000000;
@@ -126,6 +126,6 @@ void obj102Init(struct obj102Init_Arg0 *arg0, struct obj102Init_Outer **arg1) {
         arg0->unk84 = 0;
         arg0->unk86 = 0;
         arg0->unk88 = 0;
-        func_800058DC(arg0, func_80240CF8);
+        gobjSetMidProc(arg0, obj102WaitPlayer);
     }
 }

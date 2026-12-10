@@ -1,7 +1,7 @@
 #include "common.h"
 
-extern void func_800058DC(void *, void *);
-extern void func_80243B88();
+extern void gobjSetMidProc(void *, void *);
+extern void obj161WaitPlayer();
 
 typedef struct obj161Main_Struct {
     u8 pad[0x3C];
@@ -14,6 +14,6 @@ void obj161Main(obj161Main_Struct *arg0, void *arg1)
 {
     if (arg0->unk3C++ >= 0x3C) {
         D_801BBFAC[0x78] = 1;
-        func_800058DC(arg0, func_80243B88);
+        gobjSetMidProc(arg0, obj161WaitPlayer);
     }
 }

@@ -38,7 +38,7 @@ void func_80019E7C(s32 arg0, s32 arg1) {
             p->unk22 = 0;
             p->unk24 = 0;
             func_8001A804(i & 0xFF, "sx sy sf wa fa", 0, 0, 0, 0, 0);
-            func_800058DC(arg0, func_80017BB8);
+            gobjSetMidProc(arg0, func_80017BB8);
             return;
         }
         {
@@ -48,7 +48,7 @@ void func_80019E7C(s32 arg0, s32 arg1) {
         return;
     case 1:
         func_8001A804(D_8008EBC3, "sx sy sf wa fa", 0, 0, 0, 0, 0);
-        func_800058DC(arg0, func_80017BB8);
+        gobjSetMidProc(arg0, func_80017BB8);
         return;
     }
 }

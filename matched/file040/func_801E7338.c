@@ -20,6 +20,6 @@ s32 func_801E7338(s32 arg0, s32 arg1)
   temp_ret = func_801C0F18(4, 1);
   time = 4.0f;
   new_var = func_80034C24(temp_ret);
-  *((f32 *) ((*((u8 **) ((*((u8 **) ((*((u8 **) ((*((u8 **) ((*((u8 **) (((u8 *) func_801DAAF0) + 0x24))) + 8))) + 8))) + 0x24))) + 0x2C))) + 8)) = (f32) (((268.0f - D_801E846C) * (((f32) (new_var / 1000000.0)) / time)) + D_801E846C);
+  ((GObj **)func_801DAAF0)[9]->child->child->dobjs->ndata->y = (f32) (((268.0f - D_801E846C) * (((f32) (new_var / 1000000.0)) / time)) + D_801E846C);
   return 7;
 }

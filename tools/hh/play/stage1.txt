@@ -1,0 +1,28 @@
+# A stretch of the first stage played from power-on, no warps: new game as in newgame.txt (title, Game start, the
+# subway, the ladder through the hatch), then on through the door to the catwalk, past the flying drone, to the
+# searchlight drone by the next door, fought in the field (A: punches; it hits back, the HP display drops), and right
+# into the next area (file013 with 009/010/011/056 throughout). Input only.
+watch 30
+shot 1800,2100,2400,2700,3000,3300,3600,3900,4200,4500,4800,5100,5400,5700,6060,6120,6180,6240,6300,6360,6420,6480,6540,6600,6660,6720,6780,6840,6900,6960,7020,7080,7140,7200,7260,7320,7380
+1900 S for 6
+2000 A for 6
+every 2200 2900 100 A for 6
+3100 S for 6
+3200 - 0 80
+3640 -
+3660 A for 6
+3700 A 0 80 for 6
+3720 - 0 80
+4400 A for 6
+4420 - 0 80
+5000 - 80 0
+5300 - -80 0
+5600 - 0 -80
+6000 -
+6020 - 0 80
+6900 A for 6
+6960 A for 6
+7020 A for 6
+7100 - 80 0
+7300 -
+end 7410

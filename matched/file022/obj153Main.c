@@ -29,7 +29,7 @@ extern u8 D_801BCB0F[];
 
 #define D_802528E6 (((u16 *)D_802528D0)[11])
 
-extern void func_80020718(s32);
+extern void sndPlay(s32);
 extern s32 func_8011AAF4(void *, s32, s32, u8, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32, f32, s32, s32);
 extern s32 func_8012FE50(u8, u16, u8, u8, u8);
 extern s32 func_80130264();
@@ -64,10 +64,10 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                 func_801C3B10(0);
                 switch ((s32)D_802528E6) {
                 case 0x5A:
-                    func_80020718(0x271);
+                    sndPlay(0x271);
                     break;
                 case 0x96:
-                    func_80020718(0x272);
+                    sndPlay(0x272);
                     break;
                 case 0xBE:
                     D_802528D0[2] = 1;
@@ -79,14 +79,14 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     D_802528D0[9] = 1;
                     break;
                 case 0x140:
-                    func_80020718(0x272);
+                    sndPlay(0x272);
                     break;
                 case 0x154:
                     D_802528D0[0] = 1;
                     D_802528D0[7] = 1;
                     break;
                 case 0x1C0:
-                    func_80020718(0x272);
+                    sndPlay(0x272);
                     break;
                 case 0x212:
                     D_802528D0[1] = 1;
@@ -105,10 +105,10 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                     D_802528D0[5] = 1;
                     break;
                 case 0x398:
-                    func_80020718(0x273);
+                    sndPlay(0x273);
                     break;
                 case 0x3C0:
-                    func_80020718(0x273);
+                    sndPlay(0x273);
                     break;
                 }
                 if (D_802528E6 < 0x1F4) {
@@ -229,7 +229,7 @@ void obj153Main(s32 arg0, obj153Init_StructNode **arg1) {
                 }
                 func_8011AAF4(D_8025272C, 0x243, arg0, 0, 1, 10.0f, sp80, sp7C, sp78, 10.0f, sp74, fv1, sp6C, 0.0f, 35.0f, -1, -1);
                 if (D_802528E6++ == 0x3FC) {
-                    func_80020718(0x6BF);
+                    sndPlay(0x6BF);
                     ((obj153Main_StructG *)&D_801BBBF0)->h2 = 4;
                     func_8012FE50(0xF, 0x5D, 2, 2, 2);
                 }

@@ -11,7 +11,7 @@ typedef struct func_8024D384_Struct {
 } func_8024D384_Struct;
 
 s32 func_800178E8();
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_801C2F0C(u16, void *);
 s32 func_801C2FF8();
 extern f32 D_80259A68;
@@ -31,6 +31,6 @@ void func_8024D384(s32 arg0, s32 arg1) {
         sp18.d = 0;
         sp18.e = 0xFA;
         func_801C2F0C(2, (f32 *)&sp18);
-        func_800058DC(arg0, func_8024D424);
+        gobjSetMidProc(arg0, func_8024D424);
     }
 }

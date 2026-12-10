@@ -47,7 +47,7 @@ extern const u8 D_8018F16C[];
 extern const u8 D_8018F184[];
 extern const u8 D_8018F194[];
 
-void func_801426B0(void) {
+void pakLoadMenuDrawFrame(void) {
     func_80142570();
     func_8001B204(7, 0x7D0, 0x1C, D_8018F16C, 3);
     func_8001B204(0xB, 0x26, 0x30, D_8018F184);
@@ -72,7 +72,7 @@ extern const u8 D_8018F1BC[];
 extern const u8 D_8018F1D4[];
 extern const u8 D_8018F1E4[];
 
-void func_80142778(void) {
+void pakSaveMenuDrawFrame(void) {
     func_80142570();
     func_8001B204(7, 0x7D0, 0x1C, D_8018F1BC, 3);
     func_8001B204(0xB, 0x26, 0x30, D_8018F1D4);
@@ -111,7 +111,7 @@ extern const u8 D_8018F27C[];
 extern const u8 D_8018F2A4[];
 extern const u8 D_8018F2CC[];
 
-void func_80142840(void) {
+void pakBattleLoadDrawFrame(void) {
     func_80142570();
     func_8001B204(7, 0x7D0, 0x1C, D_8018F20C, 3);
     func_8001B204(0xB, 0x26, 0x30, D_8018F230);
@@ -139,14 +139,14 @@ extern const u8 D_8018F2F4[];
 extern const u8 D_8018F30C[];
 extern const u8 D_8018F33C[];
 
-void func_80142A58(void) {
+void pakEditMenuDrawFrame(void) {
     func_80142570();
     func_8001B204(7, 0x7D0, 0x1C, D_8018F2F4, 3);
     func_8001B204(0xB, 0x26, 0x30, D_8018F30C, 1);
     func_8001A804(6, D_8018F33C, 0x20, 0x42, 0x7A, 0x5C, 1, 0x40, 0x40, 0x40, 0x80, 0x90, 0x90, 0x90, 0x80);
 }
 
-struct func_80142B28_Struct { u8 b[4]; };
+struct pakSlotHighlight_Struct { u8 b[4]; };
 /* Readonly diagnostics, formerly frozen rodata_80142570_8018F16C. */
 const u8 D_8018F364[0xC] =
     "fr fg fb fa";
@@ -163,11 +163,11 @@ const u8 D_8018F37C[0xC] =
 const u8 D_8018F388[0xC] =
     "fr fg fb fa";
 
-extern struct func_80142B28_Struct D_801814B0;
+extern struct pakSlotHighlight_Struct D_801814B0;
 extern const u8 D_8018F364[], D_8018F370[], D_8018F37C[], D_8018F388[];
 
-void func_80142B28(u8 arg0, u8 arg1) {
-    struct func_80142B28_Struct sp2C;
+void pakSlotHighlight(u8 arg0, u8 arg1) {
+    struct pakSlotHighlight_Struct sp2C;
     extern void func_8001A804();
 
     sp2C = D_801814B0;
@@ -251,7 +251,7 @@ const u8 D_8018F448[0xC] =
 extern const u8 D_8018F394[], D_8018F3A0[], D_8018F3AC[], D_8018F3B8[], D_8018F3C4[], D_8018F3D0[], D_8018F3DC[], D_8018F3E8[];
 extern const u8 D_8018F3F4[], D_8018F400[], D_8018F40C[], D_8018F418[], D_8018F424[], D_8018F430[], D_8018F43C[], D_8018F448[];
 
-void func_80142C50(u8 arg0, u8 arg1) {
+void pakSlotHighlight4(u8 arg0, u8 arg1) {
     s32 v;
     extern void func_8001A804();
     v = arg0 * 2 + arg1;
@@ -287,25 +287,25 @@ end:
     return;
 }
 
-typedef struct func_80142F2C_Struct { u8 b[2][2]; } func_80142F2C_Struct;
-extern func_80142F2C_Struct D_801814B4;
+typedef struct pakSlotUnhighlight_Struct { u8 b[2][2]; } pakSlotUnhighlight_Struct;
+extern pakSlotUnhighlight_Struct D_801814B4;
 extern u8 D_8018F454[];
 extern u8 D_8018F460[];
 
-#define D_801814B4 D_801814B4__func_80142F2C
-#define func_80142F2C_Struct func_80142F2C_Struct__func_80142F2C
-typedef struct func_80142F2C_Struct { u8 b[2][2]; } func_80142F2C_Struct;
-extern func_80142F2C_Struct D_801814B4;
-void func_80142F2C(u8 arg0) {
+#define D_801814B4 D_801814B4__pakSlotUnhighlight
+#define pakSlotUnhighlight_Struct pakSlotUnhighlight_Struct__pakSlotUnhighlight
+typedef struct pakSlotUnhighlight_Struct { u8 b[2][2]; } pakSlotUnhighlight_Struct;
+extern pakSlotUnhighlight_Struct D_801814B4;
+void pakSlotUnhighlight(u8 arg0) {
 extern void func_8001A804();
-    func_80142F2C_Struct sp24;
+    pakSlotUnhighlight_Struct sp24;
 
     sp24 = D_801814B4;
     func_8001A804(sp24.b[arg0 & 1][0], "fr fg fb fa", 0x80, 0x80, 0x80, 0x80);
     func_8001A804(sp24.b[arg0 & 1][1], "fr fg fb fa", 0x80, 0x80, 0x80, 0x80);
 }
 #undef D_801814B4
-#undef func_80142F2C_Struct
+#undef pakSlotUnhighlight_Struct
 
 
 extern u8 D_8018F46C[];
@@ -313,7 +313,7 @@ extern u8 D_8018F478[];
 extern u8 D_8018F484[];
 extern u8 D_8018F490[];
 
-void func_80142FC4(void) {
+void pakSlotUnhighlightAll(void) {
 extern void func_8001A804();
 
     func_8001A804(1, "fr fg fb fa", 0x80, 0x80, 0x80, 0x80);
@@ -322,52 +322,52 @@ extern void func_8001A804();
     func_8001A804(4, "fr fg fb fa", 0x80, 0x80, 0x80, 0x80);
 }
 
-#define D_801814B8 D_801814B8__func_8014307C
-#define D_8018F49C D_8018F49C__func_8014307C
-#define D_8018F4A0 D_8018F4A0__func_8014307C
-#define D_8018F4A4 D_8018F4A4__func_8014307C
-#define D_8018F4B4 D_8018F4B4__func_8014307C
-#define D_8018F4C4 D_8018F4C4__func_8014307C
-#define D_8018F4C8 D_8018F4C8__func_8014307C
-#define D_8018F4CC D_8018F4CC__func_8014307C
-#define D_8018F4D0 D_8018F4D0__func_8014307C
-#define D_8018F4E0 D_8018F4E0__func_8014307C
-#define D_8018F4F0 D_8018F4F0__func_8014307C
-#define D_8018F4F4 D_8018F4F4__func_8014307C
-#define D_8018F4F8 D_8018F4F8__func_8014307C
-#define D_8018F4FC D_8018F4FC__func_8014307C
-#define D_8018F50C D_8018F50C__func_8014307C
-#define D_8018F51C D_8018F51C__func_8014307C
-#define D_8018F520 D_8018F520__func_8014307C
-#define D_8018F524 D_8018F524__func_8014307C
-#define D_8018F528 D_8018F528__func_8014307C
-#define D_8018F538 D_8018F538__func_8014307C
-#define D_8018F548 D_8018F548__func_8014307C
-#define D_8018F54C D_8018F54C__func_8014307C
-#define D_8018F550 D_8018F550__func_8014307C
-#define D_8018F554 D_8018F554__func_8014307C
-#define D_8018F564 D_8018F564__func_8014307C
-#define D_8018F574 D_8018F574__func_8014307C
-#define D_8018F578 D_8018F578__func_8014307C
-#define D_8018F57C D_8018F57C__func_8014307C
-#define D_8018F580 D_8018F580__func_8014307C
-#define D_8018F590 D_8018F590__func_8014307C
-#define D_8018F5A0 D_8018F5A0__func_8014307C
-#define D_8018F5A4 D_8018F5A4__func_8014307C
-#define D_8018F5A8 D_8018F5A8__func_8014307C
-#define D_8018F5AC D_8018F5AC__func_8014307C
-#define D_8018F5BC D_8018F5BC__func_8014307C
-#define D_8018F5CC D_8018F5CC__func_8014307C
-#define D_8018F5D0 D_8018F5D0__func_8014307C
-#define D_8018F5D4 D_8018F5D4__func_8014307C
-#define D_8018F5D8 D_8018F5D8__func_8014307C
-#define D_8018F5E8 D_8018F5E8__func_8014307C
-#define D_8018F5F8 D_8018F5F8__func_8014307C
-#define D_8018F5FC D_8018F5FC__func_8014307C
-#define D_8018F600 D_8018F600__func_8014307C
-#define D_8018F604 D_8018F604__func_8014307C
-#define D_8018F614 D_8018F614__func_8014307C
-#define func_8014456C func_8014456C__func_8014307C
+#define D_801814B8 D_801814B8__pakDrawDirectory
+#define D_8018F49C D_8018F49C__pakDrawDirectory
+#define D_8018F4A0 D_8018F4A0__pakDrawDirectory
+#define D_8018F4A4 D_8018F4A4__pakDrawDirectory
+#define D_8018F4B4 D_8018F4B4__pakDrawDirectory
+#define D_8018F4C4 D_8018F4C4__pakDrawDirectory
+#define D_8018F4C8 D_8018F4C8__pakDrawDirectory
+#define D_8018F4CC D_8018F4CC__pakDrawDirectory
+#define D_8018F4D0 D_8018F4D0__pakDrawDirectory
+#define D_8018F4E0 D_8018F4E0__pakDrawDirectory
+#define D_8018F4F0 D_8018F4F0__pakDrawDirectory
+#define D_8018F4F4 D_8018F4F4__pakDrawDirectory
+#define D_8018F4F8 D_8018F4F8__pakDrawDirectory
+#define D_8018F4FC D_8018F4FC__pakDrawDirectory
+#define D_8018F50C D_8018F50C__pakDrawDirectory
+#define D_8018F51C D_8018F51C__pakDrawDirectory
+#define D_8018F520 D_8018F520__pakDrawDirectory
+#define D_8018F524 D_8018F524__pakDrawDirectory
+#define D_8018F528 D_8018F528__pakDrawDirectory
+#define D_8018F538 D_8018F538__pakDrawDirectory
+#define D_8018F548 D_8018F548__pakDrawDirectory
+#define D_8018F54C D_8018F54C__pakDrawDirectory
+#define D_8018F550 D_8018F550__pakDrawDirectory
+#define D_8018F554 D_8018F554__pakDrawDirectory
+#define D_8018F564 D_8018F564__pakDrawDirectory
+#define D_8018F574 D_8018F574__pakDrawDirectory
+#define D_8018F578 D_8018F578__pakDrawDirectory
+#define D_8018F57C D_8018F57C__pakDrawDirectory
+#define D_8018F580 D_8018F580__pakDrawDirectory
+#define D_8018F590 D_8018F590__pakDrawDirectory
+#define D_8018F5A0 D_8018F5A0__pakDrawDirectory
+#define D_8018F5A4 D_8018F5A4__pakDrawDirectory
+#define D_8018F5A8 D_8018F5A8__pakDrawDirectory
+#define D_8018F5AC D_8018F5AC__pakDrawDirectory
+#define D_8018F5BC D_8018F5BC__pakDrawDirectory
+#define D_8018F5CC D_8018F5CC__pakDrawDirectory
+#define D_8018F5D0 D_8018F5D0__pakDrawDirectory
+#define D_8018F5D4 D_8018F5D4__pakDrawDirectory
+#define D_8018F5D8 D_8018F5D8__pakDrawDirectory
+#define D_8018F5E8 D_8018F5E8__pakDrawDirectory
+#define D_8018F5F8 D_8018F5F8__pakDrawDirectory
+#define D_8018F5FC D_8018F5FC__pakDrawDirectory
+#define D_8018F600 D_8018F600__pakDrawDirectory
+#define D_8018F604 D_8018F604__pakDrawDirectory
+#define D_8018F614 D_8018F614__pakDrawDirectory
+#define func_8014456C func_8014456C__pakDrawDirectory
 extern void func_8014456C(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 
 
@@ -416,7 +416,7 @@ extern u8 D_8018F600[];
 extern u8 D_8018F604[];
 extern u8 D_8018F614[];
 
-typedef struct func_8014307C_StructE {
+typedef struct pakDrawDirectory_StructE {
     u8 p0;
     u8 a;
     u8 p2;
@@ -424,20 +424,20 @@ typedef struct func_8014307C_StructE {
     s16 c;
     u16 d;
     u16 e;
-} func_8014307C_StructE;
-typedef struct func_8014307C_Struct {
-    func_8014307C_StructE e[2];
-} func_8014307C_Struct;
-extern func_8014307C_Struct D_801814B8;
+} pakDrawDirectory_StructE;
+typedef struct pakDrawDirectory_Struct {
+    pakDrawDirectory_StructE e[2];
+} pakDrawDirectory_Struct;
+extern pakDrawDirectory_Struct D_801814B8;
 
 #undef D_801814B8
 #undef func_8014456C
-#define D_801814B8 D_801814B8__func_8014307C_2469fc1a
-#define func_8014307C_Struct func_8014307C_Struct__func_8014307C_2469fc1a
-#define func_8014307C_StructE func_8014307C_StructE__func_8014307C_2469fc1a
-#define func_8014456C func_8014456C__func_8014307C_2469fc1a
+#define D_801814B8 D_801814B8__pakDrawDirectory_2469fc1a
+#define pakDrawDirectory_Struct pakDrawDirectory_Struct__pakDrawDirectory_2469fc1a
+#define pakDrawDirectory_StructE pakDrawDirectory_StructE__pakDrawDirectory_2469fc1a
+#define func_8014456C func_8014456C__pakDrawDirectory_2469fc1a
 extern void func_8014456C(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-typedef struct func_8014307C_StructE {
+typedef struct pakDrawDirectory_StructE {
     u8 p0;
     u8 a;
     u8 p2;
@@ -445,17 +445,17 @@ typedef struct func_8014307C_StructE {
     s16 c;
     u16 d;
     u16 e;
-} func_8014307C_StructE;
-typedef struct func_8014307C_Struct {
-    func_8014307C_StructE e[2];
-} func_8014307C_Struct;
-extern func_8014307C_Struct D_801814B8;
+} pakDrawDirectory_StructE;
+typedef struct pakDrawDirectory_Struct {
+    pakDrawDirectory_StructE e[2];
+} pakDrawDirectory_Struct;
+extern pakDrawDirectory_Struct D_801814B8;
 
-void func_8014307C(u8 arg0, u8 arg1, u8 *arg2) {
+void pakDrawDirectory(u8 arg0, u8 arg1, u8 *arg2) {
 extern void func_8001A804();
     s32 i;
-    func_8014307C_Struct sp50;
-    func_8014307C_StructE *p;
+    pakDrawDirectory_Struct sp50;
+    pakDrawDirectory_StructE *p;
 
     sp50 = D_801814B8;
     p = &sp50.e[arg0 & 1];
@@ -562,11 +562,11 @@ extern void func_8001A804();
     }
 }
 #undef D_801814B8
-#undef func_8014307C_Struct
-#undef func_8014307C_StructE
+#undef pakDrawDirectory_Struct
+#undef pakDrawDirectory_StructE
 #undef func_8014456C
-#define D_801814B8 D_801814B8__func_8014307C
-#define func_8014456C func_8014456C__func_8014307C
+#define D_801814B8 D_801814B8__pakDrawDirectory
+#define func_8014456C func_8014456C__pakDrawDirectory
 #undef D_801814B8
 #undef D_8018F49C
 #undef D_8018F4A0
@@ -616,21 +616,21 @@ extern void func_8001A804();
 
 extern void func_8014456C(s32 a0, s16 a1, s16 a2, u8 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 
-typedef struct func_801439C0_StructE {
+typedef struct pakRedrawSlots_StructE {
     u8 p0;
     u8 a;
     u8 p2;
     u8 b;
     s16 c;
     u8 pad[4];
-} func_801439C0_StructE;
-typedef struct func_801439C0_Struct {
-    func_801439C0_StructE e[2];
-} func_801439C0_Struct;
-extern func_801439C0_Struct D_801814CC;
+} pakRedrawSlots_StructE;
+typedef struct pakRedrawSlots_Struct {
+    pakRedrawSlots_StructE e[2];
+} pakRedrawSlots_Struct;
+extern pakRedrawSlots_Struct D_801814CC;
 
-void func_801439C0(u8 arg0, u8 arg1, u8 *arg2) {
-    func_801439C0_Struct sp;
+void pakRedrawSlots(u8 arg0, u8 arg1, u8 *arg2) {
+    pakRedrawSlots_Struct sp;
 
     sp = D_801814CC;
     if (arg1 == 1) {
@@ -640,103 +640,103 @@ void func_801439C0(u8 arg0, u8 arg1, u8 *arg2) {
 }
 
 
-extern void func_80143C08(s32 arg0);
-extern void func_80143E38(u8 *arg0);
-extern void func_8014405C(s32 arg0);
-extern void func_8014428C(u8 *arg0);
-extern u8 D_801BEC50;
+extern void pakScrollLeftDownStart(s32 arg0);
+extern void pakScrollLeftUpStart(u8 *arg0);
+extern void pakScrollRightDownStart(s32 arg0);
+extern void pakScrollRightUpStart(u8 *arg0);
+extern u8 gPakScrollMode;
 
-void func_80143AC4(u8 arg0, u8 arg1, s32 arg2) {
+void pakScrollStart(u8 arg0, u8 arg1, s32 arg2) {
     s32 temp;
 
-    temp = (D_801BEC50 = arg0 * 2 + arg1);
+    temp = (gPakScrollMode = arg0 * 2 + arg1);
     if (temp == 0) goto case0;
     if (temp == 1) goto case1;
     if (temp == 2) goto case2;
     if (temp != 3) goto end;
     goto case3;
 case0:
-    func_80143C08(arg2);
+    pakScrollLeftDownStart(arg2);
     goto end;
 case1:
-    func_80143E38((u8 *)arg2);
+    pakScrollLeftUpStart((u8 *)arg2);
     goto end;
 case2:
-    func_8014405C(arg2);
+    pakScrollRightDownStart(arg2);
     goto end;
 case3:
-    func_8014428C((u8 *)arg2);
+    pakScrollRightUpStart((u8 *)arg2);
 end:
     ;
 }
 
 
-s32 func_80143D38();
-s32 func_80143F5C();
-s32 func_8014418C();
-s32 func_801443B0();
+s32 pakScrollLeftDownStep();
+s32 pakScrollLeftUpStep();
+s32 pakScrollRightDownStep();
+s32 pakScrollRightUpStep();
 
-u8 func_80143B5C(void) {
+u8 pakScrollStep(void) {
     u8 var_v1;
 
     var_v1 = 0;
-    if (D_801BEC50 == 0) {
+    if (gPakScrollMode == 0) {
         goto case0;
     }
-    if (D_801BEC50 == 1) {
+    if (gPakScrollMode == 1) {
         goto case1;
     }
-    if (D_801BEC50 == 2) {
+    if (gPakScrollMode == 2) {
         goto case2;
     }
-    if (D_801BEC50 != 3) {
+    if (gPakScrollMode != 3) {
         goto done;
     }
     goto case3;
 case0:
-    if (func_80143D38() != 0) {
+    if (pakScrollLeftDownStep() != 0) {
         var_v1 = 1;
     }
     goto done;
 case1:
-    if (func_80143F5C() != 0) {
+    if (pakScrollLeftUpStep() != 0) {
         var_v1 = 1;
     }
     goto done;
 case2:
-    if (func_8014418C() != 0) {
+    if (pakScrollRightDownStep() != 0) {
         var_v1 = 1;
     }
     goto done;
 case3:
-    if (func_801443B0() != 0) {
+    if (pakScrollRightUpStep() != 0) {
         var_v1 = 1;
     }
 done:
     return var_v1;
 }
 
-extern s16 D_801BEC52;
+extern s16 gPakScrollOffset;
 void func_80144A4C(s32 a0, s16 a1, s16 a2, s32 a3, s32 a4);
 
-typedef struct func_80143C08_Struct {
+typedef struct pakScrollLeftDownStart_Struct {
     s16 a;
     s16 b;
     s16 c;
     s16 d;
     s16 e;
     s16 f;
-} func_80143C08_Struct;
+} pakScrollLeftDownStart_Struct;
 
-extern func_80143C08_Struct D_801814E0;
+extern pakScrollLeftDownStart_Struct D_801814E0;
 
-void func_80143C08(s32 arg0)
+void pakScrollLeftDownStart(s32 arg0)
 {
   u8 *sp3C;
-  func_80143C08_Struct sp40;
+  pakScrollLeftDownStart_Struct sp40;
   sp40 = D_801814E0;
   sp3C = (u8 *) (arg0 - 0x10);
-  D_801BEC52 = 6;
+  gPakScrollOffset = 6;
   func_8014456C(5, sp40.a, sp40.b, *sp3C, *((u8 *) (arg0 - 0xE)), *((u8 *) (arg0 - 0xD)), *((u16 *) (arg0 - 0xC)), *((u8 *) (arg0 - 0xA)), *((u8 *) (arg0 - 0x9)));
   sp3C = (u8 *) (arg0 - ((unsigned int) 0x10));
   func_8014456C(1, sp40.c, sp40.d, sp3C[8], sp3C[0xA], sp3C[0xB], *((u16 *) (sp3C + 0xC)), sp3C[0xE], sp3C[0xF]);
@@ -745,35 +745,35 @@ void func_80143C08(s32 arg0)
 }
 
 
-typedef struct func_80143D38_StructWords {
+typedef struct pakScrollLeftDownStep_StructWords {
     s32 w0;
     s32 w1;
     s32 w2;
-} func_80143D38_StructWords;
+} pakScrollLeftDownStep_StructWords;
 
-extern func_80143D38_StructWords D_801814EC;
-void func_801444B0(s32 a0);
+extern pakScrollLeftDownStep_StructWords D_801814EC;
+void pakSlotBoxHide(s32 a0);
 
-s32 func_80143D38(void) {
+s32 pakScrollLeftDownStep(void) {
     union {
-        func_80143D38_StructWords w;
+        pakScrollLeftDownStep_StructWords w;
         s16 h[6];
     } sp;
 
     sp.w = D_801814EC;
-    D_801BEC52 += 8;
-    func_80144A4C(5, sp.h[0], (s16) (sp.h[1] - D_801BEC52), 0x42, 0x9E);
-    func_80144A4C(1, sp.h[2], (s16) (sp.h[3] - D_801BEC52), 0x42, 0x9E);
-    func_80144A4C(2, sp.h[4], (s16) (sp.h[5] - D_801BEC52), 0x42, 0x9E);
-    if (D_801BEC52 >= 0x2E) {
-        func_801444B0(5);
+    gPakScrollOffset += 8;
+    func_80144A4C(5, sp.h[0], (s16) (sp.h[1] - gPakScrollOffset), 0x42, 0x9E);
+    func_80144A4C(1, sp.h[2], (s16) (sp.h[3] - gPakScrollOffset), 0x42, 0x9E);
+    func_80144A4C(2, sp.h[4], (s16) (sp.h[5] - gPakScrollOffset), 0x42, 0x9E);
+    if (gPakScrollOffset >= 0x2E) {
+        pakSlotBoxHide(5);
         return 1;
     }
     return 0;
 }
 
 
-typedef struct func_80143E38_StructHalves {
+typedef struct pakScrollLeftUpStart_StructHalves {
     s16 x0;
     s16 y0;
     s16 x1;
@@ -781,21 +781,21 @@ typedef struct func_80143E38_StructHalves {
     s16 x2;
     s16 y2;
     s32 pad;
-} func_80143E38_StructHalves;
+} pakScrollLeftUpStart_StructHalves;
 
-typedef struct func_80143E38_StructWords {
+typedef struct pakScrollLeftUpStart_StructWords {
     s32 w0;
     s32 w1;
     s32 w2;
-} func_80143E38_StructWords;
+} pakScrollLeftUpStart_StructWords;
 
-extern func_80143E38_StructWords D_801814F8;
+extern pakScrollLeftUpStart_StructWords D_801814F8;
 
-void func_80143E38(u8 *arg0) {
-    func_80143E38_StructHalves sp38;
+void pakScrollLeftUpStart(u8 *arg0) {
+    pakScrollLeftUpStart_StructHalves sp38;
 
-    *(func_80143E38_StructWords *) &sp38 = D_801814F8;
-    D_801BEC52 = 6;
+    *(pakScrollLeftUpStart_StructWords *) &sp38 = D_801814F8;
+    gPakScrollOffset = 6;
     func_8014456C(1, sp38.x0, sp38.y0, arg0[0], arg0[2], arg0[3], ((u16 *) arg0)[2], arg0[6], arg0[7]);
     func_80144A4C(1, sp38.x0, sp38.y0, 0x42, 0x9E);
     func_8014456C(2, sp38.x1, sp38.y1, arg0[8], arg0[0xA], arg0[0xB], ((u16 *) arg0)[6], arg0[0xE], arg0[0xF]);
@@ -803,51 +803,51 @@ void func_80143E38(u8 *arg0) {
 }
 
 
-typedef struct func_80143F5C_Struct {
+typedef struct pakScrollLeftUpStep_Struct {
     s16 x0;
     s16 y0;
     s16 x1;
     s16 y1;
     s16 x2;
     s16 y2;
-} func_80143F5C_Struct;
+} pakScrollLeftUpStep_Struct;
 
-extern func_80143F5C_Struct D_80181504;
+extern pakScrollLeftUpStep_Struct D_80181504;
 
-s32 func_80143F5C(void) {
-    func_80143F5C_Struct sp;
+s32 pakScrollLeftUpStep(void) {
+    pakScrollLeftUpStep_Struct sp;
 
     sp = D_80181504;
-    D_801BEC52 += 8;
-    func_80144A4C(1, sp.x0, (s16) (sp.y0 + D_801BEC52), 0x42, 0x9E);
-    func_80144A4C(2, sp.x1, (s16) (sp.y1 + D_801BEC52), 0x42, 0x9E);
-    func_80144A4C(5, sp.x2, (s16) (sp.y2 + D_801BEC52), 0x42, 0x9E);
-    if (D_801BEC52 >= 0x2E) {
-        func_801444B0(5);
+    gPakScrollOffset += 8;
+    func_80144A4C(1, sp.x0, (s16) (sp.y0 + gPakScrollOffset), 0x42, 0x9E);
+    func_80144A4C(2, sp.x1, (s16) (sp.y1 + gPakScrollOffset), 0x42, 0x9E);
+    func_80144A4C(5, sp.x2, (s16) (sp.y2 + gPakScrollOffset), 0x42, 0x9E);
+    if (gPakScrollOffset >= 0x2E) {
+        pakSlotBoxHide(5);
         return 1;
     }
     return 0;
 }
 
 
-typedef struct func_8014405C_Struct {
+typedef struct pakScrollRightDownStart_Struct {
     s16 a;
     s16 b;
     s16 c;
     s16 d;
     s16 e;
     s16 f;
-} func_8014405C_Struct;
+} pakScrollRightDownStart_Struct;
 
-extern func_8014405C_Struct D_80181510;
+extern pakScrollRightDownStart_Struct D_80181510;
 
-void func_8014405C(s32 arg0)
+void pakScrollRightDownStart(s32 arg0)
 {
   u8 *sp3C;
-  func_8014405C_Struct sp40;
+  pakScrollRightDownStart_Struct sp40;
   sp40 = D_80181510;
   sp3C = (u8 *) (arg0 - 0x10);
-  D_801BEC52 = 6;
+  gPakScrollOffset = 6;
   func_8014456C(5, sp40.a, sp40.b, *sp3C, *((u8 *) (arg0 - 0xE)), *((u8 *) (arg0 - 0xD)), *((u16 *) (arg0 - 0xC)), *((u8 *) (arg0 - 0xA)), *((u8 *) (arg0 - 0x9)));
   sp3C = (u8 *) (arg0 - ((unsigned int) 0x10));
   func_8014456C(3, sp40.c, sp40.d, sp3C[8], sp3C[0xA], sp3C[0xB], *((u16 *) (sp3C + 0xC)), sp3C[0xE], sp3C[0xF]);
@@ -856,34 +856,34 @@ void func_8014405C(s32 arg0)
 }
 
 
-typedef struct func_8014418C_StructWords {
+typedef struct pakScrollRightDownStep_StructWords {
     s32 w0;
     s32 w1;
     s32 w2;
-} func_8014418C_StructWords;
+} pakScrollRightDownStep_StructWords;
 
-extern func_8014418C_StructWords D_8018151C;
+extern pakScrollRightDownStep_StructWords D_8018151C;
 
-s32 func_8014418C(void) {
+s32 pakScrollRightDownStep(void) {
     union {
-        func_8014418C_StructWords w;
+        pakScrollRightDownStep_StructWords w;
         s16 h[6];
     } sp;
 
     sp.w = D_8018151C;
-    D_801BEC52 += 8;
-    func_80144A4C(5, sp.h[0], (s16) (sp.h[1] - D_801BEC52), 0x42, 0x9E);
-    func_80144A4C(3, sp.h[2], (s16) (sp.h[3] - D_801BEC52), 0x42, 0x9E);
-    func_80144A4C(4, sp.h[4], (s16) (sp.h[5] - D_801BEC52), 0x42, 0x9E);
-    if (D_801BEC52 >= 0x2E) {
-        func_801444B0(5);
+    gPakScrollOffset += 8;
+    func_80144A4C(5, sp.h[0], (s16) (sp.h[1] - gPakScrollOffset), 0x42, 0x9E);
+    func_80144A4C(3, sp.h[2], (s16) (sp.h[3] - gPakScrollOffset), 0x42, 0x9E);
+    func_80144A4C(4, sp.h[4], (s16) (sp.h[5] - gPakScrollOffset), 0x42, 0x9E);
+    if (gPakScrollOffset >= 0x2E) {
+        pakSlotBoxHide(5);
         return 1;
     }
     return 0;
 }
 
 
-typedef struct func_8014428C_StructHalves {
+typedef struct pakScrollRightUpStart_StructHalves {
     s16 x0;
     s16 y0;
     s16 x1;
@@ -891,21 +891,21 @@ typedef struct func_8014428C_StructHalves {
     s16 x2;
     s16 y2;
     s32 pad;
-} func_8014428C_StructHalves;
+} pakScrollRightUpStart_StructHalves;
 
-typedef struct func_8014428C_StructWords {
+typedef struct pakScrollRightUpStart_StructWords {
     s32 w0;
     s32 w1;
     s32 w2;
-} func_8014428C_StructWords;
+} pakScrollRightUpStart_StructWords;
 
-extern func_8014428C_StructWords D_80181528;
+extern pakScrollRightUpStart_StructWords D_80181528;
 
-void func_8014428C(u8 *arg0) {
-    func_8014428C_StructHalves sp38;
+void pakScrollRightUpStart(u8 *arg0) {
+    pakScrollRightUpStart_StructHalves sp38;
 
-    *(func_8014428C_StructWords *) &sp38 = D_80181528;
-    D_801BEC52 = 6;
+    *(pakScrollRightUpStart_StructWords *) &sp38 = D_80181528;
+    gPakScrollOffset = 6;
     func_8014456C(3, sp38.x0, sp38.y0, arg0[0], arg0[2], arg0[3], ((u16 *) arg0)[2], arg0[6], arg0[7]);
     func_80144A4C(3, sp38.x0, sp38.y0, 0x42, 0x9E);
     func_8014456C(4, sp38.x1, sp38.y1, arg0[8], arg0[0xA], arg0[0xB], ((u16 *) arg0)[6], arg0[0xE], arg0[0xF]);
@@ -913,27 +913,27 @@ void func_8014428C(u8 *arg0) {
 }
 
 
-typedef struct func_801443B0_Struct {
+typedef struct pakScrollRightUpStep_Struct {
     s16 x0;
     s16 y0;
     s16 x1;
     s16 y1;
     s16 x2;
     s16 y2;
-} func_801443B0_Struct;
+} pakScrollRightUpStep_Struct;
 
-extern func_801443B0_Struct D_80181534;
+extern pakScrollRightUpStep_Struct D_80181534;
 
-s32 func_801443B0(void) {
-    func_801443B0_Struct sp;
+s32 pakScrollRightUpStep(void) {
+    pakScrollRightUpStep_Struct sp;
 
     sp = D_80181534;
-    D_801BEC52 += 8;
-    func_80144A4C(3, sp.x0, (s16) (sp.y0 + D_801BEC52), 0x42, 0x9E);
-    func_80144A4C(4, sp.x1, (s16) (sp.y1 + D_801BEC52), 0x42, 0x9E);
-    func_80144A4C(5, sp.x2, (s16) (sp.y2 + D_801BEC52), 0x42, 0x9E);
-    if (D_801BEC52 >= 0x2E) {
-        func_801444B0(5);
+    gPakScrollOffset += 8;
+    func_80144A4C(3, sp.x0, (s16) (sp.y0 + gPakScrollOffset), 0x42, 0x9E);
+    func_80144A4C(4, sp.x1, (s16) (sp.y1 + gPakScrollOffset), 0x42, 0x9E);
+    func_80144A4C(5, sp.x2, (s16) (sp.y2 + gPakScrollOffset), 0x42, 0x9E);
+    if (gPakScrollOffset >= 0x2E) {
+        pakSlotBoxHide(5);
         return 1;
     }
     return 0;
@@ -946,7 +946,7 @@ extern u8 D_8018F638[];
 extern u8 D_8018F63C[];
 extern u8 D_8018F640[];
 
-void func_801444B0(s32 a0) {
+void pakSlotBoxHide(s32 a0) {
     s32 temp_s0;
     u8 *arg;
 extern void func_8001A804();
@@ -1235,9 +1235,9 @@ u8 a0; s16 a1; s16 a2; s16 a3; s16 a4;
 #undef D_8018F7D4
 #undef func_8001B194
 
-void func_80144C40(u8 **arg0) { typedef struct { u16 a; u8 b; u8 c; u16 d; } func_80144C40_StructDelta; typedef struct { u8 b[0x9C]; u16 h; } func_80144C40_StructA; typedef struct { u8 b[7]; } func_80144C40_StructB; typedef struct { u8 a; u8 pad; u16 h; u8 c; u8 pad2; } func_80144C40_StructC; typedef struct { u8 pad[4]; u8 b; u8 pad2[3]; } func_80144C40_StructD; typedef struct { u8 pad[2]; u8 b; } func_80144C40_StructE; extern func_80144C40_StructDelta func_80181580; extern func_80144C40_StructDelta func_8017DDA4; extern func_80144C40_StructB func_8017DF14[]; extern func_80144C40_StructD func_8017E004[]; extern func_80144C40_StructC func_80183CE0[]; extern u8 func_8017DC40[]; extern u8 func_8017DD7C[];
+void savePackPlayerData(u8 **arg0) { typedef struct { u16 a; u8 b; u8 c; u16 d; } savePackPlayerData_StructDelta; typedef struct { u8 b[0x9C]; u16 h; } savePackPlayerData_StructA; typedef struct { u8 b[7]; } savePackPlayerData_StructB; typedef struct { u8 a; u8 pad; u16 h; u8 c; u8 pad2; } savePackPlayerData_StructC; typedef struct { u8 pad[4]; u8 b; u8 pad2[3]; } savePackPlayerData_StructD; typedef struct { u8 pad[2]; u8 b; } savePackPlayerData_StructE; extern savePackPlayerData_StructDelta func_80181580; extern savePackPlayerData_StructDelta func_8017DDA4; extern savePackPlayerData_StructB func_8017DF14[]; extern savePackPlayerData_StructD func_8017E004[]; extern savePackPlayerData_StructC func_80183CE0[]; extern u8 func_8017DC40[]; extern u8 func_8017DD7C[];
     u8 i;
-    func_80144C40_StructDelta temp;
+    savePackPlayerData_StructDelta temp;
 
     temp = func_80181580;
     *(u16 *)(func_8017DC40 + 0x9C) += func_8017DDA4.a;
@@ -1245,7 +1245,7 @@ void func_80144C40(u8 **arg0) { typedef struct { u16 a; u8 b; u8 c; u16 d; } fun
     func_8017DC40[0x89] += func_8017DDA4.c;
     *(u16 *)(func_8017DC40 + 0x8A) += func_8017DDA4.d;
     func_8017DDA4 = temp;
-    *(func_80144C40_StructA *)*arg0 = *(func_80144C40_StructA *)func_8017DC40;
+    *(savePackPlayerData_StructA *)*arg0 = *(savePackPlayerData_StructA *)func_8017DC40;
     *arg0 += 0x9E;
     for (i = 0; i < 0x56; i++) {
         **arg0 = func_80183CE0[i].a;
@@ -1260,97 +1260,97 @@ void func_80144C40(u8 **arg0) { typedef struct { u16 a; u8 b; u8 c; u16 d; } fun
         *arg0 += 1;
     }
     for (i = 0; i < 3; i++) {
-        *(func_80144C40_StructB *)*arg0 = func_8017DF14[i];
+        *(savePackPlayerData_StructB *)*arg0 = func_8017DF14[i];
         *arg0 += 7;
     }
     for (i = 0; i < 6; i++) {
-        **arg0 = ((func_80144C40_StructE *)(func_8017DD7C + i))->b;
+        **arg0 = ((savePackPlayerData_StructE *)(func_8017DD7C + i))->b;
         *arg0 += 1;
     }
 }
 
 
-typedef struct { u8 b[0x9C]; u16 h; } func_80144E68_StructA;
-typedef struct { u8 b[7]; } func_80144E68_StructB;
-typedef struct { u8 a; u8 pad; u16 h; u8 c; u8 pad2; } func_80144E68_StructC;
-typedef struct { u8 pad[4]; u8 b; u8 pad2[3]; } func_80144E68_StructD;
-typedef struct { u8 pad[2]; u8 b; } func_80144E68_StructE;
+typedef struct { u8 b[0x9C]; u16 h; } saveUnpackPlayerData_StructA;
+typedef struct { u8 b[7]; } saveUnpackPlayerData_StructB;
+typedef struct { u8 a; u8 pad; u16 h; u8 c; u8 pad2; } saveUnpackPlayerData_StructC;
+typedef struct { u8 pad[4]; u8 b; u8 pad2[3]; } saveUnpackPlayerData_StructD;
+typedef struct { u8 pad[2]; u8 b; } saveUnpackPlayerData_StructE;
 
-extern u8 D_8017DC40[];
-extern u8 D_8017DD7C[];
-extern func_80144E68_StructB D_8017DF14[];
-extern func_80144E68_StructD D_8017E004[];
-extern func_80144E68_StructC D_80183CE0[];
+extern u8 gPlayerParams[];
+extern u8 gBattleModeRecord[];
+extern saveUnpackPlayerData_StructB gCustomCombosP1[];
+extern saveUnpackPlayerData_StructD gItemInventory[];
+extern saveUnpackPlayerData_StructC D_80183CE0[];
 
-#define D_8017DF14 D_8017DF14__func_80144E68
-#define D_8017E004 D_8017E004__func_80144E68
-#define D_80183CE0 D_80183CE0__func_80144E68
-#define func_80144E68_StructA func_80144E68_StructA__func_80144E68
-#define func_80144E68_StructB func_80144E68_StructB__func_80144E68
-#define func_80144E68_StructC func_80144E68_StructC__func_80144E68
-#define func_80144E68_StructD func_80144E68_StructD__func_80144E68
-#define func_80144E68_StructE func_80144E68_StructE__func_80144E68
+#define gCustomCombosP1 gCustomCombosP1__saveUnpackPlayerData
+#define gItemInventory gItemInventory__saveUnpackPlayerData
+#define D_80183CE0 D_80183CE0__saveUnpackPlayerData
+#define saveUnpackPlayerData_StructA saveUnpackPlayerData_StructA__saveUnpackPlayerData
+#define saveUnpackPlayerData_StructB saveUnpackPlayerData_StructB__saveUnpackPlayerData
+#define saveUnpackPlayerData_StructC saveUnpackPlayerData_StructC__saveUnpackPlayerData
+#define saveUnpackPlayerData_StructD saveUnpackPlayerData_StructD__saveUnpackPlayerData
+#define saveUnpackPlayerData_StructE saveUnpackPlayerData_StructE__saveUnpackPlayerData
 extern u8 D_80183CE0[];
 
 
-typedef struct { u8 b[0x9C]; u16 h; } func_80144E68_StructA;
-typedef struct { u8 b[7]; } func_80144E68_StructB;
-typedef struct { u8 a; u8 pad; u16 h; u8 c; u8 pad2; } func_80144E68_StructC;
-typedef struct { u8 pad[4]; u8 b; u8 pad2[3]; } func_80144E68_StructD;
-typedef struct { u8 pad[2]; u8 b; } func_80144E68_StructE;
+typedef struct { u8 b[0x9C]; u16 h; } saveUnpackPlayerData_StructA;
+typedef struct { u8 b[7]; } saveUnpackPlayerData_StructB;
+typedef struct { u8 a; u8 pad; u16 h; u8 c; u8 pad2; } saveUnpackPlayerData_StructC;
+typedef struct { u8 pad[4]; u8 b; u8 pad2[3]; } saveUnpackPlayerData_StructD;
+typedef struct { u8 pad[2]; u8 b; } saveUnpackPlayerData_StructE;
 
-extern func_80144E68_StructB D_8017DF14[];
-extern func_80144E68_StructD D_8017E004[];
+extern saveUnpackPlayerData_StructB gCustomCombosP1[];
+extern saveUnpackPlayerData_StructD gItemInventory[];
 
-void func_80144E68(u8 **arg0) {
+void saveUnpackPlayerData(u8 **arg0) {
     u8 i;
 
-    *(func_80144E68_StructA *)D_8017DC40 = *(func_80144E68_StructA *)*arg0;
+    *(saveUnpackPlayerData_StructA *)gPlayerParams = *(saveUnpackPlayerData_StructA *)*arg0;
     *arg0 += 0x9E;
     for (i = 0; i < 0x56; i++) {
-        ((func_80144E68_StructC *)D_80183CE0)[i].a = *(*arg0)++;
-        ((func_80144E68_StructC *)D_80183CE0)[i].h = *(*arg0)++;
-        ((func_80144E68_StructC *)D_80183CE0)[i].c = *(*arg0)++;
+        ((saveUnpackPlayerData_StructC *)D_80183CE0)[i].a = *(*arg0)++;
+        ((saveUnpackPlayerData_StructC *)D_80183CE0)[i].h = *(*arg0)++;
+        ((saveUnpackPlayerData_StructC *)D_80183CE0)[i].c = *(*arg0)++;
     }
     for (i = 0; i < 0x2D; i++) {
-        D_8017E004[i].b = *(*arg0)++;
+        gItemInventory[i].b = *(*arg0)++;
     }
     for (i = 0; i < 3; i++) {
-        D_8017DF14[i] = *(func_80144E68_StructB *)*arg0;
+        gCustomCombosP1[i] = *(saveUnpackPlayerData_StructB *)*arg0;
         *arg0 += 7;
     }
     for (i = 0; i < 6; i++) {
-        ((func_80144E68_StructE *)(D_8017DD7C + i))->b = *(*arg0)++;
+        ((saveUnpackPlayerData_StructE *)(gBattleModeRecord + i))->b = *(*arg0)++;
     }
 }
-#undef D_8017DF14
-#undef D_8017E004
+#undef gCustomCombosP1
+#undef gItemInventory
 #undef D_80183CE0
-#undef func_80144E68_StructA
-#undef func_80144E68_StructB
-#undef func_80144E68_StructC
-#undef func_80144E68_StructD
-#undef func_80144E68_StructE
+#undef saveUnpackPlayerData_StructA
+#undef saveUnpackPlayerData_StructB
+#undef saveUnpackPlayerData_StructC
+#undef saveUnpackPlayerData_StructD
+#undef saveUnpackPlayerData_StructE
 
-#define D_80183CE0 D_80183CE0__func_80145014
+#define D_80183CE0 D_80183CE0__saveUnpackP2Data
 
-typedef struct func_80145014_StructA { s16 b[0x4F]; } func_80145014_StructA;
-typedef struct func_80145014_StructB { u8 a; u8 pad; u16 b; u8 c; } func_80145014_StructB;
-typedef struct func_80145014_StructC { u8 b[7]; } func_80145014_StructC;
+typedef struct saveUnpackP2Data_StructA { s16 b[0x4F]; } saveUnpackP2Data_StructA;
+typedef struct saveUnpackP2Data_StructB { u8 a; u8 pad; u16 b; u8 c; } saveUnpackP2Data_StructB;
+typedef struct saveUnpackP2Data_StructC { u8 b[7]; } saveUnpackP2Data_StructC;
 
 extern u8 D_8017DCDE[];
-extern func_80145014_StructC D_8017DF2C[];
+extern saveUnpackP2Data_StructC gCustomCombosP2[];
 extern u8 D_80183CE0[];
 extern u8 D_801BBBF0[];
 
-void func_80145014(u8 **arg0) {
+void saveUnpackP2Data(u8 **arg0) {
     u8 i;
-    func_80145014_StructB *p;
+    saveUnpackP2Data_StructB *p;
 
-    *(func_80145014_StructA *)D_8017DCDE = *(func_80145014_StructA *)*arg0;
+    *(saveUnpackP2Data_StructA *)D_8017DCDE = *(saveUnpackP2Data_StructA *)*arg0;
     *arg0 += 0x9E;
     for (i = 0; i < 0x56; i++) {
-        p = (func_80145014_StructB *)(D_80183CE0 + 0x204) + i;
+        p = (saveUnpackP2Data_StructB *)(D_80183CE0 + 0x204) + i;
         p->a = *(*arg0)++;
         p->b = *(*arg0)++;
         p->c = *(*arg0)++;
@@ -1359,26 +1359,26 @@ void func_80145014(u8 **arg0) {
         (D_801BBBF0 + 0xB20)[i] = *(*arg0)++;
     }
     for (i = 0; i < 3; i++) {
-        D_8017DF2C[i] = *(func_80145014_StructC *)*arg0;
+        gCustomCombosP2[i] = *(saveUnpackP2Data_StructC *)*arg0;
         *arg0 += 7;
     }
     for (i = 0; i < 6; i++) {
-        (D_8017DD7C + 8)[i] = *(*arg0)++;
+        (gBattleModeRecord + 8)[i] = *(*arg0)++;
     }
 }
 #undef D_80183CE0
 
 
 
-/* hh-owned-pool func_8014307C 8018F7E4 8018F824 */
+/* hh-owned-pool pakDrawDirectory 8018F7E4 8018F824 */
 
 
 
 
 
 /* hh-placed-function func_80142570 */
-/* hh-placed-function func_80142F2C */
-/* hh-placed-function func_80142FC4 */
-/* hh-placed-function func_8014307C */
-/* hh-placed-function func_801444B0 */
+/* hh-placed-function pakSlotUnhighlight */
+/* hh-placed-function pakSlotUnhighlightAll */
+/* hh-placed-function pakDrawDirectory */
+/* hh-placed-function pakSlotBoxHide */
 /* hh-layout-unit file008/80142570 */

@@ -48,7 +48,7 @@ void func_802459C8(func_802459C8_StructObj *arg0, s32 arg1) {
         data.unk8 = 4.0f;
         func_801C2F0C(4, &data);
         func_801C3B5C();
-        func_80020718(0x667);
-        func_800058DC(arg0, func_80245BCC);
+        sndPlay(0x667);
+        gobjSetMidProc(arg0, func_80245BCC);
     }
 }

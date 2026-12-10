@@ -39,5 +39,5 @@ void func_80366F88(s32 arg0, s32 arg1) {
     }
     temp_a1->unk82 = 5;
     temp_a1->unk80 = 3;
-    func_800058DC(arg0, (void *) func_80367050);
+    gobjSetMidProc(arg0, (void *) func_80367050);
 }

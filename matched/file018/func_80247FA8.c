@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 
 
 typedef struct func_80247FA8_StructInner {
@@ -22,5 +22,5 @@ void func_80247FA8(func_80247FA8_Struct *arg0, s32 arg1)
         return;
     }
     temp_a2->unk78 = 1;
-    func_800058DC(arg0, func_8024564C);
+    gobjSetMidProc(arg0, func_8024564C);
 }

@@ -3,10 +3,10 @@ typedef struct func_80360EF8_Struct { int unk0; int unk4; int unk8; } func_80360
 extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
-void func_800058DC(void *arg0, void *arg1);
+void gobjSetMidProc(void *arg0, void *arg1);
 extern s32 func_80010550(s32, s32);
 extern void func_8013A28C(s32, func_80360EF8_Struct);
-extern s32 func_802233B0();
+extern s32 battleFighterStartKnockOut();
 extern void func_802237B0(void *arg0, s32 arg1);
 typedef struct func_8035CDA8_Obj { u8 pad[0x5C]; s32 unk5C; } func_8035CDA8_Obj;
 typedef struct func_8035CDA8_Words { s32 unk0; s32 unk4; s32 unk8; } func_8035CDA8_Words;
@@ -79,7 +79,7 @@ void func_8035FCF8(func_8035CDA8_Obj *arg0, s32 *arg1) {
         v = (func_8035FCF8_StructV *)D_801BC3D8;
     }
     if (v->unk2 <= 0 || v->f30b != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if (((func_8035FCF8_Glob *)D_801BBBF0)->unk1031 != 0xF) {
@@ -104,7 +104,7 @@ void func_8035FCF8(func_8035CDA8_Obj *arg0, s32 *arg1) {
             }
             func_8013A28C((s32)arg1, *(func_80360EF8_Struct *)t0);
             func_80010550((s32)arg1, (s32)sp1C);
-            func_800058DC(arg0, func_8035DF80);
+            gobjSetMidProc(arg0, func_8035DF80);
         }
     }
 }

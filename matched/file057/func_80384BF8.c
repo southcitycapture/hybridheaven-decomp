@@ -28,7 +28,7 @@ void func_80384BF8(s32 a0, s32 a1) {
     u8 sp4F;
     s32 c;
 
-    func_8001B204(0, 0x486, 0xB0, "%m%p%s", 4, 0, func_8013D5F4(((func_80384BF8_Arg *)a0)->unkA1));
+    func_8001B204(0, 0x486, 0xB0, "%m%p%s", 4, 0, itemGetName(((func_80384BF8_Arg *)a0)->unkA1));
     func_802169AC(a0, &sp4F, 0x66, 0x50, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 0);
     func_802169AC(a0, &sp4F, 0x76, 0x60, 0xA6, 0x80, 0x20, 0, 0, 0xFF, 0xCB, 1);
     func_802169AC(a0, &sp4F, 0x66, 0xE0, 0xA6, 0x10, 0x20, 0, 0, 0xFF, 0xCB, 2);
@@ -47,5 +47,5 @@ void func_80384BF8(s32 a0, s32 a1) {
     G(2)->unk30->unkC = 0;
     G(2)->unk30->unkD = G(2)->unk30->unkE = G(2)->unk30->unkC;
     ((func_80384BF8_Arg *)a0)->unkB0 = 0x3C;
-    func_800058DC(a0, func_80384E4C);
+    gobjSetMidProc(a0, func_80384E4C);
 }

@@ -4,7 +4,7 @@ extern u8 D_801BBBF0[];
 extern u8 D_801BC03C[];
 extern u8 D_801BC3D8[];
 extern s8 D_80360588(s32, s32);
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern s32 func_801DB480(void *, s32, f32, u8);
 extern void func_802237B0();
 extern s32 func_802254F8(s32, u16, u8);
@@ -202,7 +202,7 @@ void func_80363340(func_80363340_StructActor *arg0, s32 arg1) {
         if (opponent->unk2D8 == 13 && opponent->unk2DB != 0) {
             func_803673B4(arg0, arg1, 10);
         } else {
-            func_800058DC(other, func_80364D2C);
+            gobjSetMidProc(other, func_80364D2C);
         }
     }
     func_80360400(&state->unk314, (s32)arg0, arg1);
@@ -223,7 +223,7 @@ void func_80363340(func_80363340_StructActor *arg0, s32 arg1) {
             func_802254F8(arg0, 5, power2);
             func_80361B7C((func_80361B7C_StructA *)opponent, (func_80361B7C_StructB *)sub, (func_80361B7C_StructC *)value);
             if (opponent->bits30 != 0 || opponent->unk2 <= 0 || state->unk375 >= state->unk376) {
-                func_800058DC(arg0, func_803622EC);
+                gobjSetMidProc(arg0, func_803622EC);
             } else {
                 func_80363904((func_80363904_Struct *)arg0);
             }
@@ -234,7 +234,7 @@ void func_80363340(func_80363340_StructActor *arg0, s32 arg1) {
             sub->unk7C = *(s32 *)((u8 *)value + 0x18);
             sub->unk84 = mode;
             if (opponent->bits30 != 0 || opponent->unk2 <= 0 || state->unk375 >= state->unk376) {
-                func_800058DC(arg0, func_803622EC);
+                gobjSetMidProc(arg0, func_803622EC);
             } else {
                 func_80363904((func_80363904_Struct *)arg0);
             }

@@ -1,7 +1,7 @@
 #include "context.h"
 extern void func_802294BC(void *);
-extern void func_80229CE0(void *, void *, s32);
-extern s32 func_8022B640(s32);
+extern void battleCpuPickTechnique(void *, void *, s32);
+extern s32 battleRand(s32);
 
 struct cpuFile079ChooseAttack_StructA { u8 pad[0x30]; u32 pre:11; u32 f:2; u32 post:19; };
 struct cpuFile079ChooseAttack_StructB { u8 pad[0x38]; u32 top:1; };
@@ -18,26 +18,26 @@ s32 cpuFile079ChooseAttack(struct cpuFile079ChooseAttack_StructC *a0, struct cpu
     } else if (((struct cpuFile079ChooseAttack_StructB *)a1)->top) {
         a1->unk2D8 = 2;
         a0->unk9A |= 2;
-        func_80229CE0(a0, a1, func_8022B640(2) & 0xFF);
+        battleCpuPickTechnique(a0, a1, battleRand(2) & 0xFF);
     } else {
         v = a0->unk92;
         t = v;
         if (!v) {
             a1->unk2D8 = 1;
-            func_80229CE0(a0, a1, 1);
+            battleCpuPickTechnique(a0, a1, 1);
             a0->unk93 = a0->unk92++;
         } else if (v == 1) {
             a1->unk2D8 = 2;
-            func_80229CE0(a0, a1, func_8022B640(2) & 0xFF);
+            battleCpuPickTechnique(a0, a1, battleRand(2) & 0xFF);
             a0->unk93 = a0->unk92++;
         } else {
             if (t == 2) {
                 a1->unk2D8 = 1;
-                func_80229CE0(a0, a1, 1);
+                battleCpuPickTechnique(a0, a1, 1);
                 a0->unk93 = a0->unk92++;
             } else if (t == 3) {
                 a1->unk2D8 = 1;
-                func_80229CE0(a0, a1, 1);
+                battleCpuPickTechnique(a0, a1, 1);
                 a0->unk93 = a0->unk92;
                 a0->unk92 = 0;
             }

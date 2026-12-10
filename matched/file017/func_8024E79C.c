@@ -31,7 +31,7 @@ void func_8024E79C(struct func_8024E79C_Struct *ctx, func_8024D030_Args *arg1) {
         arg1->unk0->unk30->unk30 = (u32)D_802590C0 | 0x40000000;
         arg1->unk10->unk30->unk30 = (u32)D_802590C0 | 0x40000000;
         arg1->unkC->unk30->unk30 = (u32)D_802590C0 | 0x40000000;
-        func_80020718(0x18A);
+        sndPlay(0x18A);
         a = func_80133A24(0x135) == 0;
         b = func_80133A24(0x134) == 0;
         c = func_80133A24(0x133) == 0;
@@ -66,6 +66,6 @@ void func_8024E79C(struct func_8024E79C_Struct *ctx, func_8024D030_Args *arg1) {
         sp.c = 10.0f;
         func_801C2F0C(4, (s32)&sp);
     end:
-        func_800058DC(arg0, func_8024EA0C);
+        gobjSetMidProc(arg0, func_8024EA0C);
     }
 }

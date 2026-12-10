@@ -54,7 +54,8 @@ typedef struct func_801E7C30_G {
 #define P (g->unkE0->unk2C)
 typedef struct func_801E74DC_Sub {
     s32 unk0;
-    s32 unk4;
+    s16 unk4;
+    u16 unk6;
     f32 unk8;
 } func_801E74DC_Sub;
 #define SUBV (*(func_801E74DC_Sub *)sub)

@@ -44,10 +44,10 @@ typedef struct cam_operation2_init_Struct3 {
 extern const u8 D_80189758[];
 extern f32 D_801BBBB8;
 extern void D_80117F64();
-extern void func_800058DC();
-extern void func_80117650(f32, f32, f32, f32, f32, f32);
+extern void gobjSetMidProc();
+extern void camDebugWallDistance(f32, f32, f32, f32, f32, f32);
 extern void cam_operation1_selfview_init(void *, void *);
-extern struct func_8011913C_Struct1 *D_801BBCD0;
+extern struct cam_operation3_main_Struct1 *D_801BBCD0;
 extern u8 func_801E5010[];
 extern u8 func_80379970[];
 
@@ -67,19 +67,19 @@ void cam_operation2_init(cam_operation2_init_Struct0 *arg0) {
     arg0->unk24->unk22 = 0;
     if (G_80118768->unkEF0 & 0x1000) {
         arg0->unk24->unk22 = 1;
-        func_80117C0C((s32) arg0);
-        func_800058DC(arg0, func_80379970);
+        camChangeToDefault((s32) arg0);
+        gobjSetMidProc(arg0, func_80379970);
         return;
     }
     if (!(G_80118768->unk9E & 4) || (D_801BBBF0.unk18E != 0) || !(arg0->unk30 & 4)) {
         arg0->unk24->unk22 = 1;
-        func_80117C0C((s32) arg0);
-        func_800058DC(arg0, func_801E5010);
+        camChangeToDefault((s32) arg0);
+        gobjSetMidProc(arg0, func_801E5010);
         return;
     }
     D_80117F64(arg0);
     cam_operation1_selfview_init(D_801BBB90, D_801BBB92);
-    func_801182F4(YAW_80118768, PITCH_80118768, &sp84, &sp80, &sp7C, &sp78, &sp74, &sp70);
+    camSelfviewEyeAt(YAW_80118768, PITCH_80118768, &sp84, &sp80, &sp7C, &sp78, &sp74, &sp70);
     sp6C = 7.5 * func_8001EB64(PITCH_80118768) * func_8001EB64(YAW_80118768) + sp84;
     sp68 = (f32) (((f64) func_8001EAD0(PITCH_80118768) * 7.5) + (f64) sp80);
     sp64 = 7.5 * func_8001EB64(PITCH_80118768) * func_8001EAD0(YAW_80118768) + sp7C;
@@ -99,7 +99,7 @@ void cam_operation2_init(cam_operation2_init_Struct0 *arg0) {
     sp90 = sp78;
     sp8C = sp74;
     sp88 = sp70;
-    func_80117650(sp9C, sp80, sp94, sp78, sp74, sp70);
-    func_8011AAF4(D_80189758, 0x20B, (s32) arg0, 0, 1, 10.0f, sp9C, sp98, sp94, 10.0f, sp90, sp8C, sp88, 0.0f, ((struct func_80117C0C_Struct0 *) D_801BBCD8)->unk2C->unk1C, -1, -1);
+    camDebugWallDistance(sp9C, sp80, sp94, sp78, sp74, sp70);
+    func_8011AAF4(D_80189758, 0x20B, (s32) arg0, 0, 1, 10.0f, sp9C, sp98, sp94, 10.0f, sp90, sp8C, sp88, 0.0f, ((struct camChangeToDefault_Struct0 *) D_801BBCD8)->unk2C->unk1C, -1, -1);
     ((cam_operation2_init_Struct1 *) D_801BBCD0)->unk2C->unk12 = (s16) (0x800 - YAW_80118768) & 0x1FFF;
 }

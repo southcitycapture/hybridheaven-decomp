@@ -11,7 +11,7 @@ typedef struct func_803764CC_StructOutput {
     func_803764CC_StructEntry *entry;
 } func_803764CC_StructOutput;
 
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 extern u8 D_8038CE18;
 extern struct func_803767F4_StructOutput D_8038CE1C[];
 
@@ -30,7 +30,7 @@ void func_803764CC(func_803764CC_Arg0 *arg0) {
     count = 0;
     for (i = 0; i < 20; i++) {
         if (*((u8 *)arg0 + i * 6 + 0xFC) == 1) {
-            entries[count++] = (func_803764CC_StructEntry *)(D_801842A0 + i * 0x1C + 0x188);
+            entries[count++] = (func_803764CC_StructEntry *)(gTechTable + i * 0x1C + 0x188);
         }
     }
     D_8038CE18 = count;

@@ -1,7 +1,7 @@
 #include "context.h"
 
 extern s32 func_8001B204(s32, s32, s16, void *, ...);
-extern void func_80147D60(s32);
+extern void msgClearLines(s32);
 extern const u8 D_802405E0[];
 extern const u8 D_802405E8[];
 #define B ((u8 *)&D_80240880)
@@ -12,7 +12,7 @@ void func_8023A9D8(u8 arg0) {
     s32 i;
     s32 j;
 
-    func_80147D60(8);
+    msgClearLines(8);
     p = B + idx;
     for (i = 0, j = 0; i < 4; j = i) {
         u8 *e = p + j;

@@ -18,7 +18,7 @@ typedef struct func_803767F4_StructArg {
     u8 flags[18];
 } func_803767F4_StructArg;
 
-extern u8 D_801842A0[];
+extern u8 gTechTable[];
 extern u8 D_8038CE18;
 extern struct func_803767F4_StructOutput D_8038CE1C[];
 
@@ -33,7 +33,7 @@ void func_803767F4(arg0)
     count = 0;
     for (i = 0; i < 3; i++) {
         if (arg0->flags[i * 6] == 1) {
-            entries[count++] = (func_803767F4_StructEntry *)(D_801842A0 + i * 0x1C + 0x6C8);
+            entries[count++] = (func_803767F4_StructEntry *)(gTechTable + i * 0x1C + 0x6C8);
         }
     }
     D_8038CE18 = count;

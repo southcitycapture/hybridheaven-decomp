@@ -61,8 +61,8 @@ typedef struct func_801C6580_Struct5 {
     func_801C6580_Struct4 *unk2C;
 } func_801C6580_Struct5;
 
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern s32 func_8001EF38(f32, f32);
 extern f32 func_8002FC20(f32);
 extern f32 func_801C78F8(void);
@@ -76,8 +76,8 @@ void func_801C6580(func_801C6580_Struct *arg0, func_801C6580_Struct2 **arg1) {
     f32 dx;
     f32 dz;
 
-    func_80005E44(arg0, D_801DA550);
-    func_80006214(arg0);
+    dobjCreate(arg0, D_801DA550);
+    gobjCollectDobjs(arg0);
     (*arg1)->unk30->unk30 = 0;
     (*arg1)->unk30->unk28 = D_801D9908;
     (*arg1)->unk30->unk0 = 0;
@@ -111,5 +111,5 @@ void func_801C6580(func_801C6580_Struct *arg0, func_801C6580_Struct2 **arg1) {
     (*arg1)->unk30->unk4D = (u32)arg0->unk94;
     (*arg1)->unk30->unk4E = (u32)arg0->unk98;
     arg0->unk9C = 0.0f;
-    func_800058DC(arg0, func_801C699C);
+    gobjSetMidProc(arg0, func_801C699C);
 }

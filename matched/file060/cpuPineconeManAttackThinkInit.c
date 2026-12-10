@@ -13,7 +13,7 @@ extern s32 D_801BBCCC;
 void cpuPineconeManAttackThinkInit(struct cpuPineconeManAttackThinkInit_Struct *arg0, void *arg1) {
     void *var_a1;
     void *var_a2;
-    extern void func_800058DC();
+    extern void gobjSetMidProc();
 
     if (D_801BBCCC == arg0->unkC) {
         var_a1 = &D_801BC03C;
@@ -27,5 +27,5 @@ void cpuPineconeManAttackThinkInit(struct cpuPineconeManAttackThinkInit_Struct *
     }
     func_80229500(arg0, var_a1, var_a2);
     cpuPineconeManChooseAttack((void *)arg0, var_a1, var_a2);
-    func_800058DC(arg0, cpuPineconeManAttackThink);
+    gobjSetMidProc(arg0, cpuPineconeManAttackThink);
 }

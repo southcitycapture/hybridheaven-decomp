@@ -42,9 +42,9 @@ void func_80243D20(struct func_80243D20_Struct *arg0, s32 arg1) {
         func_80010550(arg1, sp2C);
         temp_v1 = D_8025C6F0->unk24->unk2C;
         if (func_8012A988(arg0, temp_v1->unk4, temp_v1->unkC, 0x30, 0x1000) == 0) {
-            arg0->unk94 = (s16) (func_8012C6B4(0x40) + 0x80);
+            arg0->unk94 = (s16) (randInt(0x40) + 0x80);
             sp2C->unk78 = 1;
-            func_800058DC(arg0, func_80243E0C);
+            gobjSetMidProc(arg0, func_80243E0C);
         }
     }
 }

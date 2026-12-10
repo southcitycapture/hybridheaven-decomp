@@ -1,9 +1,9 @@
 #include "common.h"
 extern u8 D_80246C64[];
-extern void func_800058DC(void *, void *);
+extern void gobjSetMidProc(void *, void *);
 extern s32 func_80010550();
 extern void func_80127430(f32, f32, s32, s32, f32, f32);
-extern s32 func_8012C6B4();
+extern s32 randInt();
 void func_80242F80(void *, void *);
 typedef struct func_80242FD0_StructB {
     u8 pad0[4];
@@ -137,15 +137,15 @@ void func_802431C4(func_802431C4_Struct *arg0, s32 arg1) {
         arg0->unk96 = 0;
         sp44->unk78 = 1;
         arg0->unk98 = (s32)arg0->unk24->unk2C->unk4;
-        func_800058DC(arg0, func_8024342C);
+        gobjSetMidProc(arg0, func_8024342C);
         return;
     }
     if ((func_80242FD0((void *)arg0) != 0) && (arg0->unkA0 == 0)) {
         func_80242F80(arg0, D_80246C64 + 0x18);
         arg0->unk98 = (s32)arg0->unk24->unk2C->unk4;
-        arg0->unk92 = func_8012C6B4(0x78) + 0x3C;
+        arg0->unk92 = randInt(0x78) + 0x3C;
         sp44->unk78 = 1;
         sp44->unk76 = 1;
-        func_800058DC(arg0, func_80243578);
+        gobjSetMidProc(arg0, func_80243578);
     }
 }

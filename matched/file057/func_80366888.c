@@ -43,20 +43,20 @@ void func_80366888(func_803667C4_StructArg *arg0, s32 arg1) {
         return;
     }
     if (v->unk2 <= 0 || v->u30.b.f1 != 0) {
-        func_802233B0(arg0, arg1);
+        battleFighterStartKnockOut(arg0, arg1);
         return;
     }
     if ((v->u30.h & 7) == 5) {
-        func_8022397C(arg0);
+        battleFighterOpenDefenceCommand(arg0);
         return;
     }
     if (v->u30.b.f2 != 1 || o->unk2 <= 0 || o->u30.b.f1 != 0) {
-        func_80222450(arg0, arg1, 5);
+        battleFighterReturnToReady(arg0, arg1, 5);
         return;
     }
     func_80225664(&sp30, arg0, 0x01900073, arg1);
     ((u16 *)&sp30)[3] |= 0x100;
     if (func_80011140(arg1, (s32)sp44, sp30, 5) != 0) {
-        func_800058DC((s32)arg0, func_80366A0C);
+        gobjSetMidProc((s32)arg0, func_80366A0C);
     }
 }

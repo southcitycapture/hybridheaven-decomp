@@ -38,20 +38,20 @@ extern struct func_803813A8_Struct16 D_80164F40;
 extern u8 D_80175C58[];
 extern f64 D_80389AD8;
 extern f64 D_80389AE0;
-extern void *func_80005E44(s32, void *);
-extern s32 func_80006214(void *);
+extern void *dobjCreate(s32, void *);
+extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(void *, s32, s32, s32);
 extern void func_8012D814(void *, s32, s32, f32, s32);
 
-extern s32 func_8012C6B4(s32);
+extern s32 randInt(s32);
 void func_803813A8(struct func_803813A8_StructA *arg0, struct func_803813A8_StructOut **arg1) {
     struct func_803813A8_Struct16 sp30;
     f32 t;
 
     sp30 = D_80164F40;
     sp30.b = 0x80000300;
-    func_80005E44(arg0, &sp30);
-    func_80006214(arg0);
+    dobjCreate(arg0, &sp30);
+    gobjCollectDobjs(arg0);
     func_8012C89C(arg0, 0, 3, 2);
     func_8012D814(arg0, 0x4B1, 0, 1.0f, 1);
     (*arg1)->unk30->unk24 |= 0x60300;
@@ -66,7 +66,7 @@ void func_803813A8(struct func_803813A8_StructA *arg0, struct func_803813A8_Stru
     (*arg1)->unk30->unk4C = 0xFF;
     (*arg1)->unk30->unk4D = 0x1A;
     (*arg1)->unk30->unk4E = 0x40;
-    t = (f32)func_8012C6B4(0x96) / (1000.0) + (0.05);
+    t = (f32)randInt(0x96) / (1000.0) + (0.05);
     (*arg1)->unk30->unk18 = t;
     (*arg1)->unk30->unk1C = t;
     (*arg1)->unk30->unk20 = t;

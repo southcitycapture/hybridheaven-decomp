@@ -1,5 +1,5 @@
 #include "common.h"
-extern void func_800058DC();
+extern void gobjSetMidProc();
 extern u8 func_80126EAC[];
 extern s32 (*D_802171F0[])();
 extern s32 func_80133A24();
@@ -56,7 +56,7 @@ void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
         flag = (u16)(bits >> 16);
         if ((flag & 4) && id != 0 &&
             (bits = bits % 1U + (u32)id, func_80133A24(bits, (void *)upper) != 0)) {
-                    func_800058DC(arg0, func_801FCF14);
+                    gobjSetMidProc(arg0, func_801FCF14);
                     return;
         }
         inner = arg0->unk38;
@@ -76,6 +76,6 @@ void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
         arg0->unkA6 = 0;
         arg0->unkAC = (u16)((u32)inner->src10 >> 16);
         arg0->unkA8 = inner->src14;
-        func_800058DC(arg0, func_801FCD4C);
+        gobjSetMidProc(arg0, func_801FCD4C);
     }
 }
