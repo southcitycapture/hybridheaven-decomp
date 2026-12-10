@@ -2,7 +2,7 @@
 
 extern void func_8012CF8C(s32, void *, s32, s32);
 extern u8 D_8038D8B8[];
-extern func_801E33BC_Struct1 **D_8038D8D0;
+extern demo10Cut0Task3Thread0Act1_Struct1 **D_8038D8D0;
 extern s32 D_801E4D0C;
 extern s32 D_801E4D10;
 

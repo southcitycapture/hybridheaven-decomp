@@ -82,7 +82,7 @@ extern void func_8037775C();
 extern void func_80377AF0(s32 arg0, s32 arg1);
 extern void func_80377B18();
 #define func_80377D68 func_80377D68__decl
-extern s32 func_80377D68(s32, u16, s32);
+extern s32 func_80377D68(s32, u16, s32, s32);
 extern void func_80378034();
 extern void func_80379498(s32, s32, f32, s32, f32, f32);
 
@@ -2368,11 +2368,11 @@ struct func_80377FC4_Struct {
 
 extern struct func_80377FC4_Struct *gKindTable[];
 
-s32 func_80377FC4(s32 arg0, u16 arg1, volatile u16 arg2) {
+s32 func_80377FC4(s32 arg0, u16 arg1, u16 arg2, s32 arg3) {
     s32 *temp;
 
     temp = gKindTable[arg1]->unk4;
-    return func_80377D68(arg0, arg1, temp[arg2]);
+    return func_80377D68(arg0, arg1, temp[arg2], arg3);
 }
 
 #define gobjSetMidProc gobjSetMidProc__func_80378010
@@ -2446,7 +2446,7 @@ struct func_80378190_Ctx {
     u16 unk92;
 };
 void func_80378190(struct func_80378190_Ctx *arg0, void **arg1);
-extern s32 func_80377FC4(s32, u16, volatile u16);
+extern s32 func_80377FC4(s32, u16, u16, s32);
 extern void func_8012D814(s32, s32, s32, f32, s32);
 extern void func_801CD924(u8, u8, u8, f32);
 

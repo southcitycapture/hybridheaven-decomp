@@ -1,0 +1,27 @@
+#include "common.h"
+
+extern u8 D_801DAB14[];
+typedef struct demo18Cut0Task4Thread1Act53_StructF { u8 pad[4]; f32 unk4; f32 unk8; f32 unkC; } demo18Cut0Task4Thread1Act53_StructF;
+typedef struct demo18Cut0Task4Thread1Act53_StructA { u8 pad[0x2C]; demo18Cut0Task4Thread1Act53_StructF *unk2C; } demo18Cut0Task4Thread1Act53_StructA;
+typedef struct demo18Cut0Task4Thread1Act53_StructB { u8 pad[0x24]; demo18Cut0Task4Thread1Act53_StructA *unk24; } demo18Cut0Task4Thread1Act53_StructB;
+typedef struct demo18Cut0Task4Thread1Act53_StructC { u8 pad[8]; demo18Cut0Task4Thread1Act53_StructB *unk8; } demo18Cut0Task4Thread1Act53_StructC;
+typedef struct demo18Cut0Task4Thread1Act53_StructR { u8 pad[8]; demo18Cut0Task4Thread1Act53_StructC *unk8; } demo18Cut0Task4Thread1Act53_StructR;
+#define ROOT (*(demo18Cut0Task4Thread1Act53_StructR **)D_801DAB14)
+#define CH ROOT->unk8->unk8->unk24->unk2C
+extern f32 D_801ECFF8;
+extern s32 func_801C1088(s32, s32, s32);
+extern void func_801C10D8(s32, s32);
+extern s32 func_801C1134(s32, s32);
+s32 demo18Cut0Task4Thread1Act53(s32 arg0, s32 arg1) {
+    f32 t;
+
+    t = (f32)(u32)func_801C1134(4, 1) / 25.0f;
+    CH->unk4 = 6.40000916f * t + (-137.300003f);
+    CH->unk8 = ((-18.7000008f) - D_801ECFF8) * t + D_801ECFF8;
+    CH->unkC = (-2.80000114f) * t + 32.2000008f;
+    if (func_801C1088(4, 1, 0x19) != 0) {
+        func_801C10D8(4, 1);
+        return 0x36;
+    }
+    return 0x35;
+}

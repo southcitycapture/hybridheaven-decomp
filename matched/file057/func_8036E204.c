@@ -26,7 +26,7 @@ void func_8036E204(s32 arg0, s32 arg1) {
             D_802233B0(arg0, arg1, a2, &D_801BBBF0);
             return;
         }
-        if ((*(u16 *)((u8 *)v0 + 0x30) & 7) == 5) {
+        if (v0->d == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }

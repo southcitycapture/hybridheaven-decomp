@@ -1,7 +1,7 @@
 #include "common.h"
 
 
-extern s32 func_801BF6C4(s32);
+extern s32 demoTaskInit(s32);
 extern s32 func_8038D1A0(s32 arg0, s32 arg1);
 extern s32 D_8038DB8C;
 extern s32 D_8038DB90;
@@ -11,7 +11,7 @@ extern s32 D_8038E110;
 void func_8038CA40(void) {
     D_8038E110 = 0;
     func_8038D1A0(D_8038DB90, D_8038DB94);
-    func_801BF6C4(7);
+    demoTaskInit(7);
     D_8038E110 = 1;
     D_8038DB8C = 0;
 }
@@ -64,7 +64,7 @@ extern s32 D_8038E138;
 extern f32 D_8038E13C;
 extern s32 D_8038E140;
 
-void func_8038CB60(f32 arg0, s32 arg1) {
+void demoTalkStart(f32 arg0, s32 arg1) {
     D_8038E134 = 0x65C816;
     D_8038E138 = 0;
     D_8038E13C = arg0;
@@ -79,7 +79,7 @@ void func_8038CB60(f32 arg0, s32 arg1) {
 #undef func_8038CC28
 
 
-void func_8038CBF0(void) {
+void demoTalkUpdate(void) {
     ((void (*)(void))D_8038E128[D_8038E138])();
 }
 

@@ -18,7 +18,7 @@ extern u8 D_80044220[];
 extern u8 D_80044434[];
 extern u8 D_800447F0[];
 extern u8 gCamChangeDesc[];
-extern void func_8038B7E0(void);
+extern void levelSelectProc(void);
 
 void baseSelectSetup(s32 arg0, s32 arg1) {
     s8 var_v0;
@@ -37,5 +37,5 @@ void baseSelectSetup(s32 arg0, s32 arg1) {
     gobjCreateChild(arg0, D_80044220);
     joySetRepeat(0x0C000C0C, 0xA, 2, 0);
     func_80020744(1);
-    gobjSetMidProc(arg0, func_8038B7E0);
+    gobjSetMidProc(arg0, levelSelectProc);
 }

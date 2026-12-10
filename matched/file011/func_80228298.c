@@ -12,7 +12,7 @@ void func_80228298(void *arg0) {
         k = 1;
     }
     for (i = 0; i < 4; i++) {
-        if (i * 100 + 100 < *(s16 *)((u8 *)arg0 + 6)) {
+        if (i * 100 + 100 < ((BattleFighter *)arg0)->power) {
             (D_802407C8 + k * 4)[i] = 1;
         } else {
             (D_802407C8 + k * 4)[i] = 0;

@@ -22,19 +22,19 @@ typedef struct func_801F54EC_Struct {
     func_801F54EC_SubStruct *unk38;
 } func_801F54EC_Struct;
 s32 func_801F54EC(func_801F54EC_Struct *arg0);
-struct func_801F57EC_Struct24 {
+struct obj022ModelReady_Struct24 {
     u8 pad[0x22];
     u8 unk22;
 };
-struct func_801F57EC_Struct38 {
+struct obj022ModelReady_Struct38 {
     u8 pad[0x18];
     u32 unk18;
 };
-struct func_801F57EC_Struct {
+struct obj022ModelReady_Struct {
     u8 pad0[0x24];
-    struct func_801F57EC_Struct24 *unk24;
+    struct obj022ModelReady_Struct24 *unk24;
     u8 pad1[0x10];
-    struct func_801F57EC_Struct38 *unk38;
+    struct obj022ModelReady_Struct38 *unk38;
     u8 pad2[0x74];
     s32 unkB0;
 };
@@ -62,8 +62,8 @@ extern void func_801FA0B0(u16, u8);
 extern void func_801FA220(void *);
 extern s32 D_8021AFE0;
 void gobjDestroy(void *);
-struct func_801F57EC_Struct;
-void func_801F57EC(struct func_801F57EC_Struct *arg0, s32 arg1);
+struct obj022ModelReady_Struct;
+void obj022ModelReady(struct obj022ModelReady_Struct *arg0, s32 arg1);
 void func_801FA074(s32 arg0, s32 arg1);
 
 void obj022Main(obj022Main_Struct *arg0, s32 arg1) {
@@ -93,6 +93,6 @@ void obj022Main(obj022Main_Struct *arg0, s32 arg1) {
 extern void func_8001F74C(arg0);
             func_8001F74C(arg0);
         }
-        func_8013B570(arg0, arg0->unk38->unk2, 2, 3, func_801F57EC);
+        func_8013B570(arg0, arg0->unk38->unk2, 2, 3, obj022ModelReady);
     }
 }

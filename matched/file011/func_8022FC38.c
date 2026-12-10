@@ -7,9 +7,14 @@ typedef struct func_8022FC38_Struct {
     u8 pad8[2];
     s16 unkA;
     u8 padC[0x30 - 0xC];
-    u32 unk30_0 : 11;
-    u32 unk30_11 : 2;
-    u32 unk30_13 : 19;
+    union {
+        struct {
+            u32 unk30_0 : 11;
+            u32 unk30_11 : 2;
+            u32 unk30_13 : 19;
+        } f;
+        u16 h[2];       /* the low half's top three bits are read with a halfword load */
+    } u30;
     u8 pad34[0x38 - 0x34];
     u32 unk38_0 : 1;
     u32 unk38_1 : 2;
@@ -61,7 +66,6 @@ typedef struct func_8022FC38_G {
 } func_8022FC38_G;
 
 #define GG ((func_8022FC38_G *)D_801BBBF0)
-
 extern u16 func_8022559C(s32, func_8022FC38_Struct *, u8 *, u8 *);
 
 void func_8022FC38(func_8022FC38_Struct *arg0) {
@@ -87,13 +91,13 @@ void func_8022FC38(func_8022FC38_Struct *arg0) {
     r = func_8022559C(id, arg0, D_801BBBF0, other);
     if (arg0->unkA6 & 0x40) {
         speed = 1;
-    } else if (arg0->unk30_11 != 0) {
+    } else if (arg0->u30.f.unk30_11 != 0) {
         speed = 1;
     } else if (arg0->unk38_1 == 1 || arg0->unk38_1 == 2 || ((func_8022FC38_Struct *)other)->unk38_1 == 2) {
         speed = -3;
     } else if (arg0->unk38_0 != 0) {
         speed = 2;
-    } else if ((((u32)*(u16 *)((u8 *)arg0 + 0x32) >> 13) == 4 || r == 0x16 || r == 0x1B || r == 0x1C) &&
+    } else if ((((u32)arg0->u30.h[1] >> 13) == 4 || r == 0x16 || r == 0x1B || r == 0x1C) &&
                ((t->unk36 != 0xF5 && t->unk36 != 0xF6 && t->unk36 != 0x56 && t->unk36 != 0x147 &&
                  t->unk36 != 0x5A && t->unk36 != 0x5B) || GG->unk2C == 10)) {
         speed = 8;

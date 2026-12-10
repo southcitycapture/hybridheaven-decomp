@@ -1702,8 +1702,12 @@ def _settle(seg, cfile, snips, td, hoist, legacy=False):
 def fn_body(text, name):
     """The definition of `name` in C text (signature line to its closing brace), whitespace-normalized; None if absent."""
     lines = text.splitlines()
+    # a registered function whose name is neither an address name nor a row of the names table (`main`, named by the
+    # linker script) is still a definition here: unseen, existing_ok found main/80001060's body "different" as soon
+    # as the unit changed, re-rendered it, and the render (which cannot place main's .bss) evicted `main` (12-09)
+    own = None if re.match(FUNC + "$", name) else re.compile(r"^(?!extern\b)[A-Za-z_][\w\s\*]*?\b(%s)\s*\([^;]*$" % re.escape(name))
     for i, l in enumerate(lines):
-        m = DEFN.match(l) or KR_DEFN.match(l)
+        m = DEFN.match(l) or KR_DEFN.match(l) or (own and own.match(l))
         if m and m.group(1) == name:
             out, depth, opened = [], 0, False
             for l2 in lines[i:]:

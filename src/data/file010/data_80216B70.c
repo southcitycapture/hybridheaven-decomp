@@ -14,7 +14,6 @@ extern void func_801F4C4C();
 extern void func_801F4D30();
 extern void func_801F5078();
 extern void func_801F5104();
-extern void func_801F58AC();
 extern void func_801F7AC8();
 extern void func_801FA6B0();
 extern void func_801FA8A0();
@@ -29,7 +28,6 @@ extern void func_801FC490();
 extern void func_801FC504();
 extern void func_801FC558();
 extern void func_801FC6AC();
-extern void func_801FCD4C();
 extern void func_801FD7B4();
 extern void func_801FEE94();
 extern void func_801FF4C8();
@@ -88,65 +86,6 @@ extern void func_80202BE8();
 extern void func_80202BF0();
 extern void func_80203254();
 extern void func_802033F8();
-extern void func_80206190();
-extern void func_80206598();
-extern void func_802067F4();
-extern void func_80206944();
-extern void func_80206AB0();
-extern void func_80206C50();
-extern void func_80206F14();
-extern void func_802070F4();
-extern void func_80207238();
-extern void func_802073EC();
-extern void func_80207654();
-extern void func_80207808();
-extern void func_80207814();
-extern void func_802079BC();
-extern void func_80207B80();
-extern void func_80207E60();
-extern void func_80207FF0();
-extern void func_8020829C();
-extern void func_80208548();
-extern void func_802087F4();
-extern void func_80208B18();
-extern void func_80208CA4();
-extern void func_80208E30();
-extern void func_80209004();
-extern void func_802091D8();
-extern void func_802093AC();
-extern void func_80209698();
-extern void func_8020A7D4();
-extern void func_8020BCE0();
-extern void func_8020C030();
-extern void func_8020C0A0();
-extern void func_8020C150();
-extern void func_8020C39C();
-extern void func_8020C61C();
-extern void func_8020CBC0();
-extern void func_8020D358();
-extern void func_8020D5DC();
-extern void func_8020E7C0();
-extern void func_8020E81C();
-extern void func_8020EAA0();
-extern void func_8020EAE4();
-extern void func_8020EB94();
-extern void func_8020F4D4();
-extern void func_8020FB98();
-extern void func_80210160();
-extern void func_802113B4();
-extern void func_80211760();
-extern void func_802119A8();
-extern void func_80211E34();
-extern void func_80212A50();
-extern void func_80212CF8();
-extern void func_80212EAC();
-extern void func_80213044();
-extern void func_80213430();
-extern void func_80213594();
-extern void func_80214D20();
-extern void func_80215604();
-extern void func_80215D84();
-extern void func_80216188();
 extern void func_80245838();
 extern void func_8024587C();
 extern void func_802458AC();
@@ -154,9 +93,70 @@ extern void func_802460E0();
 extern void obj012Init();
 extern void obj017Init();
 extern void obj022Main();
+extern void obj022TintInit();
 extern void obj026Init();
 extern void obj050Init();
 extern void obj054Init();
+extern void obj054Kind00Start();
+extern void obj054Kind00Step();
+extern void obj054Kind01Start();
+extern void obj054Kind01Step();
+extern void obj054Kind02Step();
+extern void obj054Kind03Start();
+extern void obj054Kind03Step();
+extern void obj054Kind04Start();
+extern void obj054Kind04Step();
+extern void obj054Kind05Start();
+extern void obj054Kind05Step();
+extern void obj054Kind06Start();
+extern void obj054Kind06Step();
+extern void obj054Kind07Start();
+extern void obj054Kind07Step();
+extern void obj054Kind15Start();
+extern void obj054Kind15Step();
+extern void obj054Kind16Start();
+extern void obj054Kind16Step();
+extern void obj054Kind17Start();
+extern void obj054Kind17Step();
+extern void obj054Kind18Start();
+extern void obj054Kind18Step();
+extern void obj054Kind19Start();
+extern void obj054Kind19Step();
+extern void obj054Kind20Start();
+extern void obj054Kind20Step();
+extern void obj054Kind21Start();
+extern void obj054Kind21Step();
+extern void obj054Kind22Start();
+extern void obj054Kind22Step();
+extern void obj054Kind23Start();
+extern void obj054Kind23Step();
+extern void obj054Kind24Start();
+extern void obj054Kind24Step();
+extern void obj054Kind25Start();
+extern void obj054Kind26Start();
+extern void obj054Kind27Start();
+extern void obj054Kind27Step();
+extern void obj054Kind28Start();
+extern void obj054Kind28Step();
+extern void obj054Kind29Start();
+extern void obj054Kind29Step();
+extern void obj054Kind30Start();
+extern void obj054Kind30Step();
+extern void obj054Kind31Start();
+extern void obj054Kind31Step();
+extern void obj054Kind32Start();
+extern void obj054Kind32Step();
+extern void obj054Kind33Start();
+extern void obj054Kind33Step();
+extern void obj054Kind34Start();
+extern void obj054Kind35Start();
+extern void obj054Kind35Step();
+extern void obj054Kind36Start();
+extern void obj054Kind37Start();
+extern void obj054Kind38Start();
+extern void obj054Kind38Step();
+extern void obj054Kind39Step();
+extern void obj054Start();
 extern void obj056Init();
 extern void obj120Init();
 extern void obj169Init();
@@ -310,7 +310,7 @@ u32 D_80216DE0[0x1D] = {
 };
 
 u32 D_80216E54[0x5] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_801F58AC,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)obj022TintInit,
     0x00000000,
 };
 
@@ -473,35 +473,35 @@ u32 D_80217120[0xC] = {
 };
 
 u32 D_80217150[0x28] = {
-    (u32)func_80206190, (u32)func_80206598, 0x00000000, (u32)func_802067F4,
-    (u32)func_80206944, (u32)func_80206AB0, (u32)func_80206C50, (u32)func_80206F14,
+    (u32)obj054Kind00Start, (u32)obj054Kind01Start, 0x00000000, (u32)obj054Kind03Start,
+    (u32)obj054Kind04Start, (u32)obj054Kind05Start, (u32)obj054Kind06Start, (u32)obj054Kind07Start,
     0x80243204, 0x80244CA8, 0x802452F4, 0x802456A8,
-    (u32)func_8024587C, 0x80245B20, 0x80245F8C, (u32)func_802070F4,
-    (u32)func_80207238, (u32)func_802073EC, (u32)func_80207654, (u32)func_80207808,
-    (u32)func_80207814, (u32)func_802079BC, (u32)func_80207B80, (u32)func_80207E60,
-    (u32)func_80207FF0, (u32)func_8020829C, (u32)func_80208548, (u32)func_80212A50,
-    (u32)func_80212CF8, (u32)func_80212EAC, (u32)func_80213044, (u32)func_80213430,
-    (u32)func_802087F4, (u32)func_80208B18, (u32)func_80208CA4, (u32)func_80208E30,
-    (u32)func_80209004, (u32)func_802091D8, (u32)func_802093AC, (u32)func_802073EC,
+    (u32)func_8024587C, 0x80245B20, 0x80245F8C, (u32)obj054Kind15Start,
+    (u32)obj054Kind16Start, (u32)obj054Kind17Start, (u32)obj054Kind18Start, (u32)obj054Kind19Start,
+    (u32)obj054Kind20Start, (u32)obj054Kind21Start, (u32)obj054Kind22Start, (u32)obj054Kind23Start,
+    (u32)obj054Kind24Start, (u32)obj054Kind25Start, (u32)obj054Kind26Start, (u32)obj054Kind27Start,
+    (u32)obj054Kind28Start, (u32)obj054Kind29Start, (u32)obj054Kind30Start, (u32)obj054Kind31Start,
+    (u32)obj054Kind32Start, (u32)obj054Kind33Start, (u32)obj054Kind34Start, (u32)obj054Kind35Start,
+    (u32)obj054Kind36Start, (u32)obj054Kind37Start, (u32)obj054Kind38Start, (u32)obj054Kind17Start,
 };
 
 u32 D_802171F0[0x2D] = {
-    (u32)func_80209698, (u32)func_8020A7D4, (u32)func_8020BCE0, (u32)func_8020C030,
-    (u32)func_8020C0A0, (u32)func_8020C150, (u32)func_8020C39C, (u32)func_8020C61C,
+    (u32)obj054Kind00Step, (u32)obj054Kind01Step, (u32)obj054Kind02Step, (u32)obj054Kind03Step,
+    (u32)obj054Kind04Step, (u32)obj054Kind05Step, (u32)obj054Kind06Step, (u32)obj054Kind07Step,
     0x802432CC, 0x80244ED8, 0x802454C8, (u32)func_80245838,
-    (u32)func_802458AC, 0x80245CC0, (u32)func_802460E0, (u32)func_8020CBC0,
-    (u32)func_8020D358, (u32)func_8020D5DC, (u32)func_8020E7C0, (u32)func_8020E81C,
-    (u32)func_8020EAA0, (u32)func_8020EAE4, (u32)func_8020EB94, (u32)func_8020F4D4,
-    (u32)func_8020FB98, (u32)func_8020FB98, (u32)func_8020FB98, (u32)func_80213594,
-    (u32)func_80214D20, (u32)func_80215604, (u32)func_80215D84, (u32)func_80216188,
-    (u32)func_80210160, (u32)func_802113B4, (u32)func_802113B4, (u32)func_80211760,
-    (u32)func_80211760, (u32)func_80211760, (u32)func_802119A8, (u32)func_80211E34,
+    (u32)func_802458AC, 0x80245CC0, (u32)func_802460E0, (u32)obj054Kind15Step,
+    (u32)obj054Kind16Step, (u32)obj054Kind17Step, (u32)obj054Kind18Step, (u32)obj054Kind19Step,
+    (u32)obj054Kind20Step, (u32)obj054Kind21Step, (u32)obj054Kind22Step, (u32)obj054Kind23Step,
+    (u32)obj054Kind24Step, (u32)obj054Kind24Step, (u32)obj054Kind24Step, (u32)obj054Kind27Step,
+    (u32)obj054Kind28Step, (u32)obj054Kind29Step, (u32)obj054Kind30Step, (u32)obj054Kind31Step,
+    (u32)obj054Kind32Step, (u32)obj054Kind33Step, (u32)obj054Kind33Step, (u32)obj054Kind35Step,
+    (u32)obj054Kind35Step, (u32)obj054Kind35Step, (u32)obj054Kind38Step, (u32)obj054Kind39Step,
     0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj054Init,
     (u32)func_8012E654,
 };
 
 u32 D_802172A4[0x5] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_801FCD4C,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj054Start,
     (u32)func_8012E654,
 };
 

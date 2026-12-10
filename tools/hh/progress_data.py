@@ -19,6 +19,7 @@ from elftools.elf.elffile import ELFFile
 DATA_SECTIONS = (".data", ".rodata")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import not_c
+from progress_code import source_kind, MICROCODE_ARRAYS
 LIBRARY = json.load(open(os.path.join(not_c.HH, "tools/hh/libultra.json")))
 
 
@@ -158,11 +159,50 @@ def compiler_ranges(src, obj, out, cc):
     return ranges
 
 
-def data_measures(measures, total, matched):
+def data_measures(measures, total, matched, complete=0):
+    """complete: the matched bytes of fully linked units (12-10; was always 0). Never more than matched."""
+    assert 0 <= complete <= matched <= total, (complete, matched, total)
     # uint64 fields in objdiff's JSON/protobuf schema are decimal strings.
     measures.update(total_data=str(total), matched_data=str(matched),
                     matched_data_percent=100.0 * matched / total if total else 100.0,
-                    complete_data="0", complete_data_percent=0.0 if total else 100.0)
+                    complete_data=str(complete), complete_data_percent=100.0 * complete / total if total else 100.0)
+
+
+def split_ranges(ranges, spans):
+    """(inside, outside): the parts of ranges [(start, end)] inside / outside the spans [(start, end)]."""
+    inside, outside = [], []
+    for start, end in ranges:
+        cuts = sorted((max(a, start), min(b, end)) for a, b in spans if a < end and b > start)
+        pos = start
+        for a, b in cuts:
+            if pos < a:
+                outside.append((pos, a))
+            inside.append((a, b))
+            pos = max(pos, b)
+        if pos < end:
+            outside.append((pos, end))
+    return inside, outside
+
+
+def symbol_spans(path, section, names):
+    """[(start, end)] of the named objects in an object file's section (each must exist, sized)."""
+    with open(path, "rb") as f:
+        elf = ELFFile(f)
+        index = elf.get_section_index(section)
+        found = {s.name: (s["st_value"], s["st_value"] + s["st_size"]) for s in elf.get_section_by_name(".symtab").iter_symbols()
+                 if s["st_shndx"] == index and s.name in names and s["st_size"]}
+    assert set(found) == set(names), "%s: missing %s" % (path, sorted(set(names) - set(found)))
+    return sorted(found.values())
+
+
+def data_unit_complete(source, total, matched):
+    """A unit without functions (a data-only C file from data_to_c.py, or an SDK .s data file) is fully linked when it
+    includes no asm and every one of its data bytes is credited. source None: a unit with no game C source."""
+    return total > 0 and matched == total and not (source and re.search(r"\b(?:GLOBAL_ASM|INCLUDE_ASM)\b", source))
+
+
+def unit_category(seg):
+    return "main" if seg in ("main", "entry") else "overlays"
 
 
 def compare_ranges(ranges, linked, original, rom_start):
@@ -215,14 +255,16 @@ def update_report(report, libfiles, out, cc):
              "objects": [], "segments": []}
     # Data-only C units (data_to_c.py) have no functions, so objdiff has no unit for them: add one per linked
     # object, measured exactly like any other C object below (compiler bytes, compared with the original ROM).
+    # Likewise an SDK unit with data but no text (libm_vals.s, data_only in libultra.json): measured as its kind.
     named = {"build/src/" + unit["name"] + ".o" for unit in report["units"]}
     for obj in sorted({obj for obj, _ in inputs} - named):
-        if not obj.startswith("build/src/data/"):
-            continue
         name = obj[len("build/src/"):-len(".o")]
-        report["units"].append({"name": name, "measures": {"total_units": 1}, "sections": [],
-                                "metadata": {"progress_categories": ["main" if inputs[next(
-                                    (obj, k) for k in DATA_SECTIONS if (obj, k) in inputs)][0] == "main" else "overlays"]}})
+        if not obj.startswith("build/src/data/") and name not in libfiles:
+            continue
+        seg = inputs[next((obj, k) for k in DATA_SECTIONS if (obj, k) in inputs)][0]
+        report["units"].append({"name": name, "measures": {"total_units": 1}, "sections": [], "metadata": {
+            "progress_categories": [unit_category(seg), source_kind(LIBRARY.get(name))], "data_only": True}})
+    extra = []
     for unit in report["units"]:
         name = unit["name"]
         obj = "build/src/" + name + ".o"
@@ -230,21 +272,35 @@ def update_report(report, libfiles, out, cc):
         if any((obj, kind) in inputs for kind in DATA_SECTIONS):
             assert os.stat(obj).st_mtime_ns <= link_time, "link is older than " + obj + "; run make"
             if name in libfiles:
-                # libultra.json lists C translation units built directly, with
-                # no asm-processor injection (unlike the game objects).
-                # Sections an assembled SDK .s part contributes are original assembly, not C (tools/hh/not_c.py):
-                # no credit; a section both kinds of part fill would need a split this accounting does not make.
+                # libultra.json lists units built directly from the SDK's own source, with no asm-processor
+                # injection (unlike the game objects): C, or original .s (12-10: credited, in the unit's
+                # original_asm category, never as C). source_kind refuses a unit mixing the two, so every byte of
+                # its sections is of the unit's kind; the sidecar must agree for an .s unit.
+                kind_of = source_kind(LIBRARY[name])
                 asm = not_c.asm_sections(name, LIBRARY[name])
-                assert all(asm.get(kind, 0) in (0, inputs[obj, kind][2]) for kind in DATA_SECTIONS if (obj, kind) in inputs), \
-                    name + ": a data section mixes C and assembled SDK parts"
-                ranges = {kind: [(0, inputs[obj, kind][2])] for kind in DATA_SECTIONS
-                          if (obj, kind) in inputs and not asm.get(kind)}
+                assert all(asm.get(kind, 0) == (inputs[obj, kind][2] if kind_of in ("original_asm", "handwritten_asm") else 0)
+                           for kind in DATA_SECTIONS if (obj, kind) in inputs), name + ": section sizes disagree with " + kind_of
+                ranges = {kind: [(0, inputs[obj, kind][2])] for kind in DATA_SECTIONS if (obj, kind) in inputs}
             else:
                 ranges = compiler_ranges("src/" + name + ".c", obj, out + "/data/" + name, cc)
         total = matched = 0
+        micro = MICROCODE_ARRAYS.get(name)     # (section, [array names]): those bytes go to their own unit
+        micro_total = micro_good = 0
         sections = {s["name"]: s for s in unit.get("sections", [])}
         for kind in DATA_SECTIONS:
             count = good = 0
+            if micro and kind == micro[0]:
+                assert (obj, kind) in inputs, name + ": no " + kind
+                spans = symbol_spans(obj, kind, micro[1])
+                inside, ranges[kind] = split_ranges(ranges.get(kind, []), spans)
+                seg, address, _ = inputs[obj, kind]
+                offset = address - segments[seg]["vram"]
+                linked = segments[seg]["bytes"][offset:offset + inputs[obj, kind][2]]
+                micro_total = sum(b - a for a, b in spans)
+                micro_good, records = compare_ranges(inside, linked, original, segments[seg]["rom"] + offset)
+                segments[seg]["matched"] += micro_good
+                audit["objects"].append({"name": name + ":microcode_array", "section": kind, "size": micro_total,
+                                         "matched": micro_good, "c_ranges": records})
             if (obj, kind) in inputs:
                 seg, address, count = inputs[obj, kind]
                 layout = segments[seg]
@@ -257,6 +313,8 @@ def update_report(report, libfiles, out, cc):
                 good, records = compare_ranges(ranges.get(kind, []), linked, original, layout["rom"] + offset)
                 layout["assigned"][kind] += count
                 layout["matched"] += good
+                if micro and kind == micro[0]:
+                    count -= micro_total       # the arrays' bytes are measured in the microcode_array unit
                 audit["objects"].append({"name": name, "section": kind, "size": count,
                                          "matched": good, "c_ranges": records})
             total += count
@@ -268,7 +326,21 @@ def update_report(report, libfiles, out, cc):
                     unit.setdefault("sections", []).append(section)
                 section["size"] = str(count)
                 section["fuzzy_match_percent"] = 100.0 * good / count if count else 100.0
-        data_measures(unit["measures"], total, matched)
+        if unit["metadata"].pop("data_only", False) or name.startswith("data/"):
+            source = None if name in libfiles else Path("src/" + name + ".c").read_text(errors="replace")
+            unit["metadata"]["complete"] = data_unit_complete(source, total + micro_total, matched + micro_good)
+        complete = matched if unit["metadata"].get("complete") else 0
+        data_measures(unit["measures"], total, matched, complete)
+        if micro:
+            measures = {"total_units": 1}
+            done = unit["metadata"]["complete"] and micro_good == micro_total
+            data_measures(measures, micro_total, micro_good, micro_good if done else 0)
+            extra.append({"name": name + ":microcode_array", "measures": measures,
+                          "sections": [{"name": micro[0], "size": str(micro_total),
+                                        "fuzzy_match_percent": 100.0 * micro_good / micro_total, "metadata": {}}],
+                          "metadata": {"progress_categories": [unit["metadata"]["progress_categories"][0], "microcode_array"],
+                                       "complete": done}})
+    report["units"] += extra
 
     for seg, layout in sorted(segments.items()):
         residual = {kind: layout["total"][kind] - layout["assigned"][kind] for kind in DATA_SECTIONS}
@@ -284,12 +356,15 @@ def update_report(report, libfiles, out, cc):
         report["units"].append({"name": seg + "/data", "measures": measures,
                                 "sections": [{"name": kind, "size": str(size), "metadata": {}}
                                              for kind, size in residual.items() if size],
-                                "metadata": {"progress_categories": ["main" if seg in ("main", "entry") else "overlays"]}})
+                                "metadata": {"progress_categories": [unit_category(seg), "disassembly"],
+                                             "complete": False}})
     for group, members in [(report, report["units"])] + [
             (category, [u for u in report["units"] if category["id"] in u["metadata"]["progress_categories"]])
             for category in report["categories"]]:
         data_measures(group["measures"], sum(int(u["measures"]["total_data"]) for u in members),
-                      sum(int(u["measures"]["matched_data"]) for u in members))
+                      sum(int(u["measures"]["matched_data"]) for u in members),
+                      sum(int(u["measures"]["complete_data"]) for u in members))
         group["measures"]["total_units"] = len(members)
+        group["measures"]["complete_units"] = sum(1 for u in members if u["metadata"].get("complete"))
     with open(out + "/data-audit.json", "w") as f:
         json.dump(audit, f, indent=2)

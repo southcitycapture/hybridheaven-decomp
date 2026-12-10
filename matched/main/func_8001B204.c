@@ -24,7 +24,7 @@ void func_8001DBC8(s32 arg0, u8 arg1, s8 *arg2);
 
 
 typedef struct func_8001B204_Tbl { u16 a[96]; } func_8001B204_Tbl;
-typedef struct func_8001B204_S10 { u16 a[5]; } func_8001B204_S10;
+typedef struct func_8001B204_S10 { u8 b8; u8 b9; u16 a[4]; } func_8001B204_S10;
 typedef struct func_8001B204_S8 { u16 a[4]; } func_8001B204_S8;
 typedef struct func_8001B204_Ent {
     u8 f0;
@@ -32,8 +32,8 @@ typedef struct func_8001B204_Ent {
     s16 s2;
     s16 s4;
     u16 s6;
-    u8 b8;
-    u8 pad[0x111];
+    func_8001B204_S10 hdr;          /* D_80044608's 10 bytes; its first byte is also stored alone */
+    func_8001B204_S8 cells[33];     /* 8 bytes per character: func_8001BC04's record */
 } func_8001B204_Ent;
 
 extern func_8001B204_Tbl D_80044548;
@@ -53,7 +53,7 @@ extern func_8001B204_Ent D_8008EF70__e[];
             ch = (*s++ + (c << 8)) & 0xFFFF; \
         } \
         CASEEXTRA \
-        if (func_8001BC04(arg0, x, (func_8001BC04_Struct *)((u8 *)&ENT[arg0] + 0x12 + j * 8), ch) != 0) { \
+        if (func_8001BC04(arg0, x, (func_8001BC04_Struct *)&ENT[arg0].cells[j], ch) != 0) { \
             r = (r + D_80090E4D) & 0xFFFF; \
         } \
         c = *s++; \
@@ -101,8 +101,8 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
         e->s2 = 0;
         e->s4 = 0;
         e->s6 = 0;
-        *(func_8001B204_S10 *)((u8 *)e + 8) = s58;
-        *(func_8001B204_S8 *)((u8 *)e + 0x12) = s50;
+        e->hdr = s58;
+        e->cells[0] = s50;
     } else {
         c = *arg3;
         i = 0;
@@ -115,7 +115,7 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
                     } else {
                         i++; ch = (arg3[i] + (c << 8)) & 0xFFFF;
                     }
-                    if (func_8001BC04(arg0, x, (func_8001BC04_Struct *)((u8 *)&ENT[arg0] + 0x12 + j * 8), ch) != 0) {
+                    if (func_8001BC04(arg0, x, (func_8001BC04_Struct *)&ENT[arg0].cells[j], ch) != 0) {
                         r = (r + D_80090E4D) & 0xFFFF;
                     }
                     j++;
@@ -188,7 +188,7 @@ s32 func_8001B204(u8 arg0, s16 arg1, s16 arg2, u8 *arg3, ...) {
         e->f1 = 1;
         e->s4 = arg2;
         e->s6 = sp12A;
-        e->b8 = sp129;
+        e->hdr.b8 = sp129;
         if (e->s2 == 0x7D0) {
             if (x >= 0x101) {
                 x = (x - D_80090E4C) & 0xFFFF;

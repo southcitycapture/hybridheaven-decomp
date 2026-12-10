@@ -1,6 +1,6 @@
 #include "common.h"
 extern s16 D_801BBBF4;
-typedef s32 (*func_801C0464_Fn)(s32, s32);
+typedef s32 (*demoRunTaskActs_Fn)(s32, s32);
 extern s32 D_801D8CE4;
 extern s32 func_8012FE50(s32, u16, s32, s32, s32);
 extern void (*D_801D8D28[])(void);

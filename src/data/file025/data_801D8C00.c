@@ -14,13 +14,13 @@ extern u8 D_801DE240[];
 extern u8 D_801DE438[];
 extern u8 D_801DE630[];
 extern u8 D_8038C974[];
+extern void demo01Cut0Task3Thread2Act11();
+extern void demo01Cut0Task4Thread2Act54Hold();
 extern void func_801BF1A0();
 extern void func_801CC350();
 extern void func_801CD03C();
 extern void func_801CDD3C();
-extern void func_801E3DEC();
 extern void func_801E4F60();
-extern void func_801E761C();
 extern void func_8038B8CC();
 extern void func_8038BAA8();
 extern void func_8038BD48();
@@ -43,15 +43,15 @@ u32 D_801D8C74[0x1C] = {
     0x801E9198, 0x801E88C4, 0x801E4EC8, 0x801E6B3C,
     0x801E6DF4, 0x801EACEC, 0x801E84E4, 0x801E84B8,
     (u32)func_801E4F60, 0x801E9E34, 0x801ED518, 0x801E882C,
-    0x801EAF00, (u32)func_801E3DEC, 0x801EA1F4, 0x801E7450,
-    0x801E3AF4, (u32)func_801E761C, 0x801E5924, 0x801E96C8,
+    0x801EAF00, (u32)demo01Cut0Task3Thread2Act11, 0x801EA1F4, 0x801E7450,
+    0x801E3AF4, (u32)demo01Cut0Task4Thread2Act54Hold, 0x801E5924, 0x801E96C8,
 };
 
 u32 D_801D8CE4[0x1] = {
     0x00000000,
 };
 
-u32 D_801D8CE8[0x1] = {
+u32 gDemoCut[0x1] = {
     0x00000000,
 };
 
@@ -79,7 +79,7 @@ u32 D_801D8D00[0x1] = {
     0x00000000,
 };
 
-u32 D_801D8D04[0x9] = {
+u32 gDemoTasks[0x9] = {
     (u32)D_801DD670, (u32)D_801DD868, (u32)D_801DDA60, (u32)D_801DDC58,
     (u32)D_801DDE50, (u32)D_801DE048, (u32)D_801DE240, (u32)D_801DE438,
     (u32)D_801DE630,

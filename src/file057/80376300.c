@@ -348,7 +348,8 @@ typedef struct func_80376900_StructArg {
     u8 unk2D8;
 } func_80376900_StructArg;
 
-typedef struct func_80376900_StructBf {
+typedef struct func_80376900_StructBf {     /* a fighter (D_801BC03C / D_801BC3D8): the stance bits of its flag word */
+    u8 pad0[0x30];
     u32 pad : 11;
     u32 mode : 2;
     u32 rest : 19;
@@ -377,7 +378,7 @@ void func_80376900(void *a0) {
         ra = (u8 *)((struct func_80376300_Struct *)D_801BBBF0)->unkDC;
     }
     out = (func_803767F4_StructOutput *)((self == D_801BBBF0) ? &D_801BC3D8 : &D_801BC03C);
-    if (((func_80376900_StructBf *)((u8 *)out + 0x30))->mode == 1) {
+    if (((func_80376900_StructBf *)out)->mode == 1) {
         if (func_80376300((s32)arg0) != 0) {
             type = 9;
             arg0->unk2D8 = 5;

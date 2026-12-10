@@ -1,0 +1,16 @@
+#include "common.h"
+
+typedef struct demo07Cut1Task4Thread1Act21_Struct {
+    u8 pad[0xC];
+    s32 unkC;
+} demo07Cut1Task4Thread1Act21_Struct;
+
+extern demo07Cut1Task4Thread1Act21_Struct *demoGetTask(s32);
+extern s32 demoSyncDone(void);
+
+s32 demo07Cut1Task4Thread1Act21(s32 arg0, s32 arg1) {
+    if ((demoGetTask(7)->unkC < 0x22) || (demoSyncDone() == 0)) {
+        return 0x15;
+    }
+    return 0x16;
+}

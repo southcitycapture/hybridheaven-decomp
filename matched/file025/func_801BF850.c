@@ -8,7 +8,7 @@ typedef struct func_801BF850_Struct {
 } func_801BF850_Struct;
 
 extern s32 func_801C00FC(s32, void *);
-extern s32 func_801C0464(s32, void *);
+extern s32 demoRunTaskActs(s32, void *);
 
 extern s32 func_801C0640(s32, u8 *);
 extern s32 func_801C06C0(s32, u8 *);
@@ -31,7 +31,7 @@ s32 func_801BF850(void (**arg0)(), s32 arg1, func_801BF850_Struct *arg2) {
     if (v != 0x50000) goto ldef;
     goto l5;
 l1:
-    func_801C0464(arg1, arg2);
+    demoRunTaskActs(arg1, arg2);
     goto out;
 l2:
     func_801C0640(arg1, (u8 *)arg2);

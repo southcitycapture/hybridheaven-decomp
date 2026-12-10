@@ -1,0 +1,32 @@
+#include "context.h"
+
+struct demo22Cut0Task3Thread8Act6_Struct_B {
+    u8 pad0[0x30];
+    u8 *unk30;
+};
+struct demo22Cut0Task3Thread8Act6_Struct_A {
+    u8 pad0[0x2C];
+    struct demo22Cut0Task3Thread8Act6_Struct_B *unk2C;
+};
+struct demo22Cut0Task3Thread8Act6_Struct_C {
+    u8 pad0[0x4B];
+    s8 unk4B;
+    u8 pad1[0x4F - 0x4C];
+    s8 unk4F;
+};
+
+s32 demo22Cut0Task3Thread8Act6(s32 arg0, s32 arg1) {
+    u32 temp_v1;
+    f32 q;
+
+    if (func_801C1088(3, 8, 0x1E) != 0) {
+        func_801C10D8(3, 8);
+        return 7;
+    }
+    q = (f32) func_801C1134(3, 8) / 30.0f;
+    temp_v1 = (u32) (127.0f * q);
+    ((struct demo22Cut0Task3Thread8Act6_Struct_C *) ((struct demo22Cut0Task3Thread8Act6_Struct_A *) D_8038D8D0)->unk2C->unk30)->unk4B = (s8) temp_v1;
+    ((struct demo22Cut0Task3Thread8Act6_Struct_C *) ((struct demo22Cut0Task3Thread8Act6_Struct_A *) D_8038D8D0)->unk2C->unk30)->unk4F = (s8) temp_v1;
+    func_801E685C();
+    return 6;
+}

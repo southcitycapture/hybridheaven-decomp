@@ -52,3 +52,45 @@ def lib_symbol_names(symbols):
         r = (size > 0, bind == "STB_GLOBAL")
         if value not in names or r > rank[value]: names[value], rank[value] = name, r
     return names
+
+
+# Source kinds (12-10, owner decision): every report unit is in exactly one, as a progress category, so the report
+# shows what each share of the measures is built from. Splat disassembly never counts: it has its own kind.
+SOURCE_KINDS = [
+    {"id": "c", "name": "Built from C"},
+    {"id": "microcode_array", "name": "RSP microcode written as u32 arrays in C (counted; not decompiled C)"},
+    {"id": "original_asm", "name": "Original assembly, not C (ultralib's own .s source)"},
+    {"id": "handwritten_asm", "name": "Hand-written assembly matching an SDK binary object; no source exists "
+                                      "(RSP boot microcode, cannot be C)"},
+    {"id": "original_binary", "name": "Original binary objects (not C)"},
+    {"id": "disassembly", "name": "Splat disassembly and padding (never counted)"},
+]
+
+
+def source_kind(entry):
+    """Kind of a unit built from tools/hh/libultra.json `entry` (None: a game C unit). Every part must be one kind:
+    .s parts -> original_asm (handwritten_asm when the repo wrote them: "handwritten": true, src/asm_sdk/),
+    .o/.bin parts (an SDK binary object linked as shipped) -> original_binary, else c."""
+    if entry is None:
+        return "c"
+    kinds = set()
+    for part in [entry] + entry.get("additional", []):
+        src = part["src"]
+        kinds.add(("handwritten_asm" if part.get("handwritten") else "original_asm") if src.endswith(".s")
+                  else "original_binary" if src.endswith((".o", ".bin")) else "c")
+    if len(kinds) != 1:
+        raise ValueError("unit mixes source kinds %s: split it so each unit is built from one kind" % sorted(kinds))
+    return kinds.pop()
+
+
+# What 100% means, one sentence (progress.py's text output and the README's progress section print it)
+SCOPE = ("100% counts only bytes built from C or from assembly or binary source, each in its own labelled category: "
+         "c (decompiled C), microcode_array (RSP microcode kept as u32 arrays in C), original_asm (ultralib's own .s), "
+         "handwritten_asm (rspboot, hand-written to match an SDK binary object with no source), original_binary; "
+         "bytes still built from splat disassembly (category disassembly) never count.")
+
+
+# Data-only C units whose named arrays are RSP microcode text (data_to_c.py u32 words; FULL_C.md "For the reviewer"):
+# {unit: (section, [array names])}. Those bytes are measured as their own unit, <unit>:microcode_array, in the
+# microcode_array category: counted as before, but never shown as decompiled C (owner ruling 12-10).
+MICROCODE_ARRAYS = {"data/main/data_800351A0": (".data", ["D_800351A0", "D_80036530"])}

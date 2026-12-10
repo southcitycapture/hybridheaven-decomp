@@ -31,9 +31,21 @@ class InventoryTests(unittest.TestCase):
                          [('file025', 'func_801E27E4', 'instructions')])
 
 
+def renamed_attempt(test, work, old, new):
+    """a worker's saved attempt from before round 5's rename, copied to a scratch dir with OLD renamed to NEW"""
+    import shutil
+    td = tempfile.mkdtemp(dir='build'); test.addCleanup(shutil.rmtree, td, True)
+    dst = os.path.join(td, os.path.basename(work))
+    shutil.copytree(work, dst, symlinks=True)
+    for f in Path(dst).glob('*'):
+        if f.is_file() and not f.is_symlink() and f.suffix in ('.c', '.h'):
+            f.write_text(re.sub(r'\b%s\b' % old, new, f.read_text(encoding='latin-1')), encoding='latin-1')
+    return os.path.join(dst, 'attempt.c')
+
+
 class LayoutTests(unittest.TestCase):
     def test_one_neighbour_can_fill_two_disjoint_readonly_gaps(self):
-        seg, cf, fn = 'file026', '801E1BE0', 'func_801E8BE4'
+        seg, cf, fn = 'file026', '801E1BE0', 'demo00Cut2Task0Thread0Act20Wait'   # func_801E8BE4
         # A frozen snapshot of the unit as it was while planned (12-08: the live source is plan-free and has no gaps).
         original = Path(FROZEN_FILE026).read_text()
         first, owners = rodata_owned.fill_named_gap(F.S, seg, cf, original, 0x801FC518, 0x801FC540)
@@ -48,8 +60,8 @@ class LayoutTests(unittest.TestCase):
     def test_whole_file_pool_repartition_preserves_mixed_named_and_literal_loads(self):
         # This last ASM entry formerly had no suffix donor. Later C neighbours
         # must emit their own constants before the target pool can be released.
-        seg, cf, name = 'file032', '801E1BF0', 'func_801E22BC'
-        source = 'queue/finish1/work/func_801E22BC@file032/attempt.c'
+        seg, cf, name = 'file032', '801E1BF0', 'demo06Cut0Task0Thread0Act21Camera'   # func_801E22BC
+        source = renamed_attempt(self, 'queue/finish1/work/func_801E22BC@file032', 'func_801E22BC', name)
         snippet = F.U.read_saved(seg, name, source)
         snippet, _ = symfix_literals.corrected(F.S, seg, name, source, snippet)
         # A frozen snapshot of the unit (its readonly bytes as one blob), so the live source can be unfrozen.
@@ -64,7 +76,7 @@ class LayoutTests(unittest.TestCase):
                 proposed = rodata_owned.repartition(F.S, seg, cf, candidate)
                 self.assertIsNotNone(proposed)
                 self.assertEqual(F.R.verify(seg, cf, proposed, names, td), (True, 'ok'))
-                self.assertIn('/* hh-owned-pool func_801E22BC 801EB8AC 801EB8C4 */', proposed)
+                self.assertIn('/* hh-owned-pool demo06Cut0Task0Thread0Act21Camera 801EB8AC 801EB8C4 */', proposed)
                 # A prefix data error must still fail the exact whole-file gate.
                 bad = proposed
                 match = re.search(r'(static const unsigned char rodata_\w+\[\] = \{\s*)0x([0-9A-F]{2})', bad)
@@ -86,8 +98,8 @@ class LayoutTests(unittest.TestCase):
             self.assertTrue(all(batch.values()))
 
     def test_partial_pool_keeps_named_late_constants_outside_emitted_range(self):
-        seg, name = 'file032', 'func_801E22BC'
-        source = 'queue/finish1/work/func_801E22BC@file032/attempt.c'
+        seg, name = 'file032', 'demo06Cut0Task0Thread0Act21Camera'   # func_801E22BC
+        source = renamed_attempt(self, 'queue/finish1/work/func_801E22BC@file032', 'func_801E22BC', name)
         snippet = F.U.read_saved(seg, name, source)
         fixed, _ = symfix_literals.corrected(F.S, seg, name, source, snippet)
         path = next(e[1] for e in F.S.entries(seg, '801E1BF0') if e[0] == name)

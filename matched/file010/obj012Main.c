@@ -2,31 +2,31 @@
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
 extern s32 func_801518D4(u8, u8, s32);
-extern struct func_801F38B8_Base D_801BBBF0;
-struct func_801F38B8_Node {
+extern struct liftMoveAttached_Base D_801BBBF0;
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
 
 typedef struct {
@@ -70,10 +70,10 @@ typedef struct {
     s16 unk90;
 } obj012Main_Arg0;
 
-extern void func_801F1FD0();
-extern void func_801F2438();
-extern void func_801F2A20();
-extern void func_801F2B44();
+extern void obj012RideToEnd();
+extern void obj012RideToStart();
+extern void obj012MoveToEnd();
+extern void obj012MoveToStart();
 
 #define GG ((obj012Main_StructG *)&D_801BBBF0)
 
@@ -87,7 +87,7 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
     cur = arg0->unk24->unk30->unk8;
     if (cur == (f32)p->unk8 / 10.0 + 0.5) {
         if ((f32)arg0->unk90 < GG->unkE0->unk2C->unk8) {
-            gobjSetMidProc((s32)arg0, func_801F2A20);
+            gobjSetMidProc((s32)arg0, obj012MoveToEnd);
             return;
         }
         if (arg0 == GG->unk24) {
@@ -100,13 +100,13 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
                 sndPlay(0x1FA);
             }
             func_801518D4(0, 7, 6);
-            gobjSetMidProc((s32)arg0, func_801F1FD0);
+            gobjSetMidProc((s32)arg0, obj012RideToEnd);
             return;
         }
     }
     if (cur == (f32)(s16)(p->unk10 >> 16) + 0.5) {
         if (GG->unkE0->unk2C->unk8 < (f32)arg0->unk90) {
-            gobjSetMidProc((s32)arg0, func_801F2B44);
+            gobjSetMidProc((s32)arg0, obj012MoveToStart);
             return;
         }
         if (arg0 == GG->unk24) {
@@ -119,7 +119,7 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
                 sndPlay(0x1FA);
             }
             func_801518D4(0, 7, 6);
-            gobjSetMidProc((s32)arg0, func_801F2438);
+            gobjSetMidProc((s32)arg0, obj012RideToStart);
         }
     }
 }

@@ -12,7 +12,7 @@ struct func_801FD68C_Struct {
     f32 unk10;
 };
 
-void *func_801FD68C(struct func_801FCE0C_Struct *arg0) {
+void *func_801FD68C(struct obj054Run_Struct *arg0) {
     u16 t;
     void *r;
     struct func_801FD68C_Struct *s1;

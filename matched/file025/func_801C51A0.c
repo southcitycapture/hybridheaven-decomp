@@ -37,8 +37,14 @@ typedef struct func_801C51A0_StructOut {
 } func_801C51A0_StructOut;
 extern u8 D_801DF7A0[];
 
+typedef struct func_801C51A0_Slot {     /* size 0x348: D_801DF7A0 + index * 0x348 */
+    s32 flip;               /* which of the two buffer sets was written last */
+    u8 pad4[4];
+    u8 vtx[2][0x60];        /* 0x08, 0x68: the vertices this function writes */
+    u8 dl[2][0x140];        /* 0xC8, 0x208: given to the node's +0x28 */
+} func_801C51A0_Slot;
 void func_801C51A0(func_801C51A0_StructArg *arg0, func_801C51A0_StructObj **arg1) {
-    s32 *base;
+    func_801C51A0_Slot *base;
     func_801C51A0_StructOut *out;
     s32 index;
     func_801C51A0_StructRet *(*fn0)();
@@ -49,15 +55,15 @@ void func_801C51A0(func_801C51A0_StructArg *arg0, func_801C51A0_StructObj **arg1
     Vec3f pos2;
 
     index = arg0->index;
-    base = (s32 *)(D_801DF7A0 + index * 0x348);
-    if (*base == 0) {
-        *base = 1;
-        out = (func_801C51A0_StructOut *)((u8 *)base + 0x68);
-        (*arg1)->unk30->unk28 = (u8 *)base + 0x208;
+    base = (func_801C51A0_Slot *)(D_801DF7A0 + index * 0x348);
+    if (base->flip == 0) {
+        base->flip = 1;
+        out = (func_801C51A0_StructOut *)base->vtx[1];
+        (*arg1)->unk30->unk28 = base->dl[1];
     } else {
-        *base = 0;
-        out = (func_801C51A0_StructOut *)((u8 *)base + 8);
-        (*arg1)->unk30->unk28 = (u8 *)base + 0xC8;
+        base->flip = 0;
+        out = (func_801C51A0_StructOut *)base->vtx[0];
+        (*arg1)->unk30->unk28 = base->dl[0];
     }
     fn0 = arg0->unkA4;
     fn1 = arg0->unkAC;

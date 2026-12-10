@@ -40,7 +40,10 @@ gate=$(.venv/bin/python tools/swarm/review_gate.py 2>&1) || leak="${leak:+$leak
 }$gate"
 [ -n "$leak" ] && echo "refused (disassembly in published paths, a reserved function in C, or stale review lines):
 $leak" >> build/merge_make.log
-if [ -z "$leak" ] && grep -q 'z64: OK' build/merge_make.log && .venv/bin/python -m unittest discover -s tools/hh -p 'test_*.py' 2>&1 | tail -1 | grep -q '^OK'; then
+# the shiftable link before the tests: tests that read build/shift (test_indexed_fixups) must see this tree's image;
+# HH_GATE=1 makes them fail, not skip, on a missing or stale one (12-09)
+if [ -z "$leak" ] && grep -q 'z64: OK' build/merge_make.log && make SHIFT=1 -j8 > build/merge_shift.log 2>&1 \
+   && HH_GATE=1 .venv/bin/python -m unittest discover -s tools/hh -p 'test_*.py' 2>&1 | tail -1 | grep -q '^OK'; then
   git commit -q -m "$MSG
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
@@ -48,6 +51,7 @@ Claude-Session: https://claude.ai/code/session_012QMfxWK1cnmK7U8jmgxKKK" && git 
   .venv/bin/python tools/hh/progress.py 2>&1 | grep -E '^(code|data|fully)'
 else
   echo "ROM, tests, publish scan or review table FAILED: rolling back to $OLD"; grep -A4 "^refused" build/merge_make.log
-  .venv/bin/python -m unittest discover -s tools/hh -p 'test_*.py' 2>&1 | grep -E '^(FAIL|ERROR):' | head -5
+  tail -2 build/merge_shift.log
+  HH_GATE=1 .venv/bin/python -m unittest discover -s tools/hh -p 'test_*.py' 2>&1 | grep -E '^(FAIL|ERROR):' | head -5
   git merge --abort 2>/dev/null; git reset -q --keep "$OLD"; regen; make -j8 2>&1 | tail -1
 fi

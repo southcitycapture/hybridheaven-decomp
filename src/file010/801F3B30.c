@@ -2346,7 +2346,7 @@ void func_801F5698(void) {
 void func_801F56A0(void) {
 }
 
-#define func_801F57EC func_801F57EC__obj022Main
+#define obj022ModelReady obj022ModelReady__obj022Main
 #define func_801FA074 func_801FA074__obj022Main
 
 typedef struct obj022Main_Sub {
@@ -2371,11 +2371,11 @@ extern void func_801FA0B0(u16, u8);
 extern void func_801FA220(void *);
 extern s32 D_8021AFE0;
 void gobjDestroy(void *);
-struct func_801F57EC_Struct;
-void func_801F57EC(struct func_801F57EC_Struct *arg0, s32 arg1);
+struct obj022ModelReady_Struct;
+void obj022ModelReady(struct obj022ModelReady_Struct *arg0, s32 arg1);
 void func_801FA074(s32 arg0, s32 arg1);
 
-#undef func_801F57EC
+#undef obj022ModelReady
 #undef func_801FA074
 #define func_8001F74C func_8001F74C__obj022Main_8f2a3384
 #define func_801F3B5C func_801F3B5C__obj022Main_8f2a3384
@@ -2388,10 +2388,10 @@ void func_801FA074(s32 arg0, s32 arg1);
 #define func_801F54EC_SubStruct func_801F54EC_SubStruct__obj022Main_8f2a3384
 #define obj022Main_Struct obj022Main_Struct__obj022Main_8f2a3384
 #define obj022Main_Sub obj022Main_Sub__obj022Main_8f2a3384
-#define func_801F57EC func_801F57EC__obj022Main_8f2a3384
-#define func_801F57EC_Struct func_801F57EC_Struct__obj022Main_8f2a3384
-#define func_801F57EC_Struct24 func_801F57EC_Struct24__obj022Main_8f2a3384
-#define func_801F57EC_Struct38 func_801F57EC_Struct38__obj022Main_8f2a3384
+#define obj022ModelReady obj022ModelReady__obj022Main_8f2a3384
+#define obj022ModelReady_Struct obj022ModelReady_Struct__obj022Main_8f2a3384
+#define obj022ModelReady_Struct24 obj022ModelReady_Struct24__obj022Main_8f2a3384
+#define obj022ModelReady_Struct38 obj022ModelReady_Struct38__obj022Main_8f2a3384
 #define func_801FA074 func_801FA074__obj022Main_8f2a3384
 extern void func_8001F74C(void *);
 void func_801F3B5C(s32 arg0);
@@ -2414,19 +2414,19 @@ typedef struct func_801F54EC_Struct {
     func_801F54EC_SubStruct *unk38;
 } func_801F54EC_Struct;
 s32 func_801F54EC(func_801F54EC_Struct *arg0);
-struct func_801F57EC_Struct24 {
+struct obj022ModelReady_Struct24 {
     u8 pad[0x22];
     u8 unk22;
 };
-struct func_801F57EC_Struct38 {
+struct obj022ModelReady_Struct38 {
     u8 pad[0x18];
     u32 unk18;
 };
-struct func_801F57EC_Struct {
+struct obj022ModelReady_Struct {
     u8 pad0[0x24];
-    struct func_801F57EC_Struct24 *unk24;
+    struct obj022ModelReady_Struct24 *unk24;
     u8 pad1[0x10];
-    struct func_801F57EC_Struct38 *unk38;
+    struct obj022ModelReady_Struct38 *unk38;
     u8 pad2[0x74];
     s32 unkB0;
 };
@@ -2447,8 +2447,8 @@ typedef struct obj022Main_Struct {
     u8 pad3C[0x6C];
     void *unkA8;
 } obj022Main_Struct;
-struct func_801F57EC_Struct;
-void func_801F57EC(struct func_801F57EC_Struct *arg0, s32 arg1);
+struct obj022ModelReady_Struct;
+void obj022ModelReady(struct obj022ModelReady_Struct *arg0, s32 arg1);
 void func_801FA074(s32 arg0, s32 arg1);
 
 void obj022Main(obj022Main_Struct *arg0, s32 arg1) {
@@ -2478,7 +2478,7 @@ void obj022Main(obj022Main_Struct *arg0, s32 arg1) {
 extern void func_8001F74C(arg0);
             func_8001F74C(arg0);
         }
-        func_8013B570(arg0, arg0->unk38->unk2, 2, 3, func_801F57EC);
+        func_8013B570(arg0, arg0->unk38->unk2, 2, 3, obj022ModelReady);
     }
 }
 #undef func_8001F74C
@@ -2492,35 +2492,35 @@ extern void func_8001F74C(arg0);
 #undef func_801F54EC_SubStruct
 #undef obj022Main_Struct
 #undef obj022Main_Sub
-#undef func_801F57EC
-#undef func_801F57EC_Struct
-#undef func_801F57EC_Struct24
-#undef func_801F57EC_Struct38
+#undef obj022ModelReady
+#undef obj022ModelReady_Struct
+#undef obj022ModelReady_Struct24
+#undef obj022ModelReady_Struct38
 #undef func_801FA074
-#define func_801F57EC func_801F57EC__obj022Main
+#define obj022ModelReady obj022ModelReady__obj022Main
 #define func_801FA074 func_801FA074__obj022Main
-#undef func_801F57EC
+#undef obj022ModelReady
 #undef func_801FA074
 
-#define func_801F4AA0 func_801F4AA0__func_801F57EC
-#define func_801F5490 func_801F5490__func_801F57EC
-#define func_801F5524 func_801F5524__func_801F57EC
+#define func_801F4AA0 func_801F4AA0__obj022ModelReady
+#define func_801F5490 func_801F5490__obj022ModelReady
+#define func_801F5524 func_801F5524__obj022ModelReady
 
-struct func_801F57EC_Struct24 {
+struct obj022ModelReady_Struct24 {
     u8 pad[0x22];
     u8 unk22;
 };
 
-struct func_801F57EC_Struct38 {
+struct obj022ModelReady_Struct38 {
     u8 pad[0x18];
     u32 unk18;
 };
 
-struct func_801F57EC_Struct {
+struct obj022ModelReady_Struct {
     u8 pad0[0x24];
-    struct func_801F57EC_Struct24 *unk24;
+    struct obj022ModelReady_Struct24 *unk24;
     u8 pad1[0x10];
-    struct func_801F57EC_Struct38 *unk38;
+    struct obj022ModelReady_Struct38 *unk38;
     u8 pad2[0x74];
     s32 unkB0;
 };
@@ -2535,7 +2535,7 @@ void func_801F5574(void *, s32);                    /* extern */
 
 extern u8 D_80216E54[];
 
-void func_801F57EC(struct func_801F57EC_Struct *arg0, s32 arg1) {
+void obj022ModelReady(struct obj022ModelReady_Struct *arg0, s32 arg1) {
     u8 sp27;
 
     sp27 = (u8) (arg0->unk38->unk18 >> 0x18);
@@ -2556,7 +2556,7 @@ void func_801F57EC(struct func_801F57EC_Struct *arg0, s32 arg1) {
 #undef func_801F5490
 #undef func_801F5524
 
-#define func_801F5960 func_801F5960__func_801F58AC
+#define obj022TintDelay obj022TintDelay__obj022TintInit
 void dobjSetPriority(s32, s32);
 
 extern void func_8001F74C(void *);
@@ -2566,9 +2566,9 @@ extern s32 func_801FA410(void *);
 extern s32 func_801FA600(s32 v);
 extern u8 D_80216DE0[];
 extern s16 D_8021B0C0;
-extern void func_801F5960();
+extern void obj022TintDelay();
 
-struct func_801F58AC_Sub {
+struct obj022TintInit_Sub {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad28[0xA8 - 0x28];
@@ -2577,14 +2577,14 @@ struct func_801F58AC_Sub {
     u8 unkAD;
 };
 
-struct func_801F58AC_Obj {
+struct obj022TintInit_Obj {
     u8 pad0[0xC];
-    struct func_801F58AC_Sub *unkC;
+    struct obj022TintInit_Sub *unkC;
     u8 pad10[0x3C - 0x10];
     s16 unk3C;
 };
 
-void func_801F58AC(struct func_801F58AC_Obj *arg0, s32 arg1) {
+void obj022TintInit(struct obj022TintInit_Obj *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unkC->unkA8;
@@ -2596,13 +2596,13 @@ void func_801F58AC(struct func_801F58AC_Obj *arg0, s32 arg1) {
     arg0->unk3C = func_801FA600(sp24) * 0x1E;
     D_8021B0C0 = -0x800;
     func_801FA410(sp24);
-    gobjSetMidProc(arg0, (s32) func_801F5960);
+    gobjSetMidProc(arg0, (s32) obj022TintDelay);
 }
-#undef func_801F5960
+#undef obj022TintDelay
 
 void func_80020744(s32);
 
-struct func_801F5960_Struct {
+struct obj022TintDelay_Struct {
     u8 pad[0x3C];
     u16 unk3C;
 };
@@ -2610,7 +2610,7 @@ struct func_801F5960_Struct {
 #define func_801F59B8 func_801F59B8__decl1356
 extern void func_801F59B8(void *, s32);
 
-void func_801F5960(struct func_801F5960_Struct *arg0, s32 arg1) {
+void obj022TintDelay(struct obj022TintDelay_Struct *arg0, s32 arg1) {
     if (arg0->unk3C-- == 0) {
         arg0->unk3C = 0x3C;
         func_80020744(0x1D8);
@@ -2885,7 +2885,7 @@ void func_801F59B8(struct func_801F5BAC_Struct *arg0, s32 arg1) {
 #undef func_801FCA4C
 #undef func_801FCAE0
 
-#define func_801F5EFC func_801F5EFC__func_801F5BAC
+#define obj022TintEnd obj022TintEnd__func_801F5BAC
 
 struct func_801F5BAC_Node { u8 pad0[4]; f32 unk4; f32 unk8; f32 unkC; };
 struct func_801F5BAC_Mid {
@@ -2905,7 +2905,7 @@ struct func_801F5BAC_Struct { u8 pad0[0xC]; struct func_801F5BAC_In *unkC; u8 pa
 extern void gobjSetDobjsRGBA(void *, s32, s32, s32, s32);
 extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);
-void func_801F5EFC();
+void obj022TintEnd();
 extern s32 func_8012A94C(s32, s16);
 
 void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1) {
@@ -2923,13 +2923,13 @@ void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     func_801FCAE0(x, y, z, 0x1D8);
     arg0->unk3C = arg0->unk3C - 1;
     if (arg0->unk3C == 0) {
-        gobjSetMidProc(arg0, (s32)func_801F5EFC);
+        gobjSetMidProc(arg0, (s32)obj022TintEnd);
     }
 }
-#undef func_801F5EFC
+#undef obj022TintEnd
 
 
-struct func_801F5EFC_StructInner {
+struct obj022TintEnd_StructInner {
     u8 pad0[0x24];
     s32 unk24;
     u8 pad1[0xA8 - 0x28];
@@ -2938,15 +2938,15 @@ struct func_801F5EFC_StructInner {
     u8 unkAD;
 };
 
-struct func_801F5EFC_StructOuter {
+struct obj022TintEnd_StructOuter {
     u8 pad0[0xC];
-    struct func_801F5EFC_StructInner *unkC;
+    struct obj022TintEnd_StructInner *unkC;
 };
 
 void gobjRestoreDobjDls(void *);
 extern s32 func_801FA570(void *);
 
-void func_801F5EFC(struct func_801F5EFC_StructOuter *arg0, s32 arg1) {
+void obj022TintEnd(struct obj022TintEnd_StructOuter *arg0, s32 arg1) {
     func_801FA570(arg0->unkC->unkA8);
     dobjSetPriority(arg0->unkC->unk24, 0x80000900);
     gobjRestoreDobjDls(arg0->unkC);

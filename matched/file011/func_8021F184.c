@@ -27,7 +27,9 @@ extern void func_8013A28C();
 typedef struct {
     u8 pad0[0xE];
     u16 unkE;
-    u8 pad10[0x74 - 0x10];
+    u8 pad10[0x12];
+    u16 unk22;
+    u8 pad24[0x50];
     u8 unk74;
     u8 pad75[0x9C - 0x75];
     u8 unk9C;

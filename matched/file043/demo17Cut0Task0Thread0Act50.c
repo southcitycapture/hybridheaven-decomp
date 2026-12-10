@@ -1,0 +1,8 @@
+#include "context.h"
+
+s32 demo17Cut0Task0Thread0Act50(s32 arg0, s32 arg1) {
+    if (((s32 *)demoGetTask(7))[3] < 0x5D || demoSyncDone() == 0) {
+        return 0x32;
+    }
+    return 0x33;
+}

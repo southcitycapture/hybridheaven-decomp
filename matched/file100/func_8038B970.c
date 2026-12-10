@@ -1,6 +1,6 @@
 #include "context.h"
 
-extern s32 func_801BF6C4(s32);
+extern s32 demoTaskInit(s32);
 extern void func_8038BB6C(void);
 extern void gobjSetMidProc(s32 arg0, void *arg1);
 extern void func_8038B9DC(s32 arg0, s32 arg1);
@@ -15,7 +15,7 @@ void func_8038B970(s32 arg0, s32 arg1) {
     D_8038D8CC = 0;
     D_8038D8D0 = 0;
     D_8038D870 = D_8038D874 = 0;
-    func_801BF6C4(3);
+    demoTaskInit(3);
     func_8038BB6C();
     gobjSetMidProc(arg0, &func_8038B9DC);
 }

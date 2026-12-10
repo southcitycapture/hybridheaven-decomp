@@ -1,8 +1,8 @@
 #include "context.h"
 extern s32 D_801ECB90;
 extern s32 D_801ECB94;
-extern struct func_801E4EE0_Obj *D_8038D8D0;
-struct func_801E4EE0_Leaf {
+extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+struct demo18Cut0Task3Thread7Act5_Leaf {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -12,17 +12,17 @@ struct func_801E4EE0_Leaf {
     u8 pad2[0x4B - 0x14];
     u8 unk4B;
 };
-struct func_801E4EE0_Mid {
+struct demo18Cut0Task3Thread7Act5_Mid {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad1[0x30 - 0x23];
-    struct func_801E4EE0_Leaf *unk30;
+    struct demo18Cut0Task3Thread7Act5_Leaf *unk30;
 };
-struct func_801E4EE0_Obj {
+struct demo18Cut0Task3Thread7Act5_Obj {
     u8 pad0[0x10];
     u8 *unk10;
     u8 pad14[0x8];
-    struct func_801E4EE0_Mid *unk1C;
+    struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
 };
 
 struct func_801E45B8_StructLeaf {

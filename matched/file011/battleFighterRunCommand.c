@@ -36,6 +36,8 @@ struct battleFighterDefenceSettle_StructB {
 typedef struct {
     u8 pad0[0xE];
     u16 unkE;
+    u8 pad10[0x12];
+    u16 unk22;      /* func_80011258/func_800113D0 take its address as their u16 * */
 } battleFighterRunCommand_StructData;
 typedef struct {
     u8 pad0[0x2];
@@ -209,7 +211,7 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
         }
     case 13:
     case 17:
-        vec = (u8 *)data + 0x22;
+        vec = &data->unk22;
         func_80011258(arg1, vec);
         func_800113D0(arg1, vec);
         gobjSetMidProc(arg0, battleFighterDefenceSettle);
@@ -233,7 +235,7 @@ void battleFighterRunCommand(s32 arg0, s32 arg1) {
             func_80365FE0(arg0, arg1);
             return;
         }
-        vec = (u8 *)data + 0x22;
+        vec = &data->unk22;
         func_80011258(arg1, vec);
         func_800113D0(arg1, vec);
         gobjSetMidProc(arg0, battleFighterDefenceSettle);

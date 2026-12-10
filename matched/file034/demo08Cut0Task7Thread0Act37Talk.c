@@ -1,0 +1,10 @@
+#include "common.h"
+
+s32 demoTalkUpdate(void);
+
+s32 demo08Cut0Task7Thread0Act37Talk(s32 arg0, s32 arg1) {
+    if (demoTalkUpdate() != 0) {
+        return 0x26;
+    }
+    return 0x25;
+}

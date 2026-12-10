@@ -1,0 +1,5 @@
+#include "context.h"
+
+s32 demo04Cut0Task4Thread0Act24Goto25(s32 arg0, s32 arg1) {
+    return 25;
+}

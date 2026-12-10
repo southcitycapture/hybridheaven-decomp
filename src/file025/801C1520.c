@@ -2,7 +2,7 @@
 
 extern u8 D_801DEBF0__func_801C1520[];
 extern s32 D_801D8DB0;
-extern struct func_801C157C_Struct D_801DED70[];
+extern struct func_801C157C_Struct gDemoSyncList[];
 
 struct func_801C1520_Struct {
     s32 unk0;
@@ -46,11 +46,11 @@ loop_1:
         D_801D8DB0 += 1;
     } else {
         i++;
-        if (D_801DED70 != &D_801DEBF0[i]) {
+        if (gDemoSyncList != &D_801DEBF0[i]) {
             goto loop_1;
         }
     }
-    func_801C1834(D_801DED70, arg1);
+    func_801C1834(gDemoSyncList, arg1);
 }
 #undef func_801C1834
 

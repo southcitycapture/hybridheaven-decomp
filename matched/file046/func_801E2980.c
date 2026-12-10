@@ -4,7 +4,7 @@
 extern s32 D_801EA628;
 extern s32 D_801EA62C;
 extern s32 D_801EA630;
-void *func_801BF6B0(s32 arg0);
+void *demoGetTask(s32 arg0);
 extern void func_801CCE88(s32, s32, s32, s32);
 
 
@@ -93,7 +93,7 @@ s32 func_801E2980() {
     }
     break;
     }
-    if (*(s32 *)((u8 *)func_801BF6B0(3) + 0xC) >= 2) {
+    if (*(s32 *)((u8 *)demoGetTask(3) + 0xC) >= 2) {
         D_80006214(*(s32 *)(func_8038D8B8 + 0x14));
         sw = D_801EA628;
         switch (sw) {

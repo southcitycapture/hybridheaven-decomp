@@ -1,2 +1,2 @@
-s32 (*D_801F4764[13])(s32, s32) = { func_801EBD18, func_801EBD70, func_801EBDC4, func_801EBE3C, func_801EBE90, func_801EBEE4, func_801EBF3C, func_801EBF90, func_801EBFE4, func_801EC00C, func_801EC0B8, func_801EC10C, func_801EC11C };
+s32 (*D_801F4764[13])(s32, s32) = { demo01Cut2Task0Thread0Act0Camera, demo01Cut2Task0Thread0Act1, demo01Cut2Task0Thread0Act2Camera, demo01Cut2Task0Thread0Act3, demo01Cut2Task0Thread0Act4, demo01Cut2Task0Thread0Act5Camera, demo01Cut2Task0Thread0Act6, demo01Cut2Task0Thread0Act7, demo01Cut2Task0Thread0Act8Camera, demo01Cut2Task0Thread0Act9Camera, demo01Cut2Task0Thread0Act10, demo01Cut2Task0Thread0Act11Goto12, demo01Cut2Task0Thread0Act12Hold };
 void *D_801F4798[2] = { D_801F4764, 0 };

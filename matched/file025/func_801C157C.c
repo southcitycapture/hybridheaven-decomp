@@ -9,7 +9,7 @@ struct func_801C157C_Struct {
 extern void func_801C1834();
 extern s32 D_801D8DB0;
 extern struct func_801C157C_Struct D_801DEBF0[];
-extern struct func_801C157C_Struct D_801DED70[];
+extern struct func_801C157C_Struct gDemoSyncList[];
 
 void func_801C157C(s32 arg0, s32 arg1) {
     s32 i;
@@ -23,9 +23,9 @@ loop_1:
         D_801D8DB0 += 1;
     } else {
         i++;
-        if (D_801DED70 != &D_801DEBF0[i]) {
+        if (gDemoSyncList != &D_801DEBF0[i]) {
             goto loop_1;
         }
     }
-    func_801C1834(D_801DED70, arg1);
+    func_801C1834(gDemoSyncList, arg1);
 }

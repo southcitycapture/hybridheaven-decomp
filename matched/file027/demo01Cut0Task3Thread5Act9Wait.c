@@ -1,0 +1,42 @@
+#include "common.h"
+
+typedef struct demo01Cut0Task3Thread0Act10_Struct3 {
+    u8 pad0[8];
+    f32 unk8;
+} demo01Cut0Task3Thread0Act10_Struct3;
+typedef struct demo01Cut0Task3Thread0Act10_Struct2 {
+    u8 pad0[0x30];
+    demo01Cut0Task3Thread0Act10_Struct3 *unk30;
+} demo01Cut0Task3Thread0Act10_Struct2;
+typedef struct demo01Cut0Task3Thread0Act10_Struct1 {
+    demo01Cut0Task3Thread0Act10_Struct2 *unk0;
+} demo01Cut0Task3Thread0Act10_Struct1;
+extern struct demo01Cut0Task3Thread0Act10_Struct1 *D_8038D8D0;
+extern f64 func_80034C24();
+extern u64 func_801C0B2C();
+extern s32 demoTimeElapsed(u64);
+struct demo01Cut0Task3Thread5Act9Wait_Leaf {
+    u8 pad0[0x12];
+    s16 unk12;
+};
+struct demo01Cut0Task3Thread5Act9Wait_Mid {
+    u8 pad0[0x30];
+    struct demo01Cut0Task3Thread5Act9Wait_Leaf *unk30;
+};
+struct demo01Cut0Task3Thread5Act9Wait_Top {
+    u8 pad0[0x14];
+    struct demo01Cut0Task3Thread5Act9Wait_Mid *unk14;
+};
+s32 demo01Cut0Task3Thread5Act9Wait(s32 arg0, s32 arg1) {
+    u64 temp_ret;
+
+    if (demoTimeElapsed(0x14FB180) != 0) {
+        return 0xA;
+    }
+    if (demoTimeElapsed(0xC65D40) != 0) {
+        temp_ret = func_801C0B2C();
+        ((struct demo01Cut0Task3Thread5Act9Wait_Top *)D_8038D8D0)->unk14->unk30->unk12 =
+            (s16)(s32)(((f32)(((f64)func_80034C24(temp_ret) / 1000000.0) - 13.0) / 9.0f) * 180.0f * 2048.0f / 90.0f);
+    }
+    return 9;
+}

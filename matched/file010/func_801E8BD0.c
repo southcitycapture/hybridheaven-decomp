@@ -160,7 +160,7 @@ void func_801E8BD0(void *a0, s32 arg1, void *a2, u16 arg3, void *a4) {
             sub->unk4 = 1; sub->unk6 = 0;
             func_8013A28C(arg1, *(func_801E74DC_Sub *)sub);
             arg0->unk40 = 0.0f; arg0->unk48 = 0.0f; arg0->unk44 = 0.0f;
-            func_801E4F60(*(u16 *)((u8 *)g + 0xEFE)); func_80010550(arg1, arg2); return;
+            func_801E4F60((u16)g->unkEFC); func_80010550(arg1, arg2); return;
         }
         if (arg0->unk44 < 0.0f) D_80216BF0 += 1;
         if (!(g->unkEF0 & 8)) return;

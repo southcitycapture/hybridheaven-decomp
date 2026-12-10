@@ -11,6 +11,7 @@ per-function types, `_ro_func_X` blocks): `gJoyContPads__joyReadControllers`, `j
   - the text of src/**/*.c, matched/*/*.c, include/**/*.h and tools/hh/{bss,data}_storage files;
   - the names of registry snippets (matched/SEG/OLD.c -> matched/SEG/NEW.c);
   - string values in tools/hh/*.json that are exactly OLD or start with OLD followed by `__` / `@`;
+    for a function of a shared RAM slot (a row scoped to its segment) only under a top-level key `SEG/UNIT`;
   - the named block of symbol_addrs.txt (rewritten from the table), so `make setup` disassembles asm/ under NEW;
   - the function column of docs/SOFT_REVIEWED.tsv (a review line is keyed by segment and function name: left under
     OLD it goes stale, and the function's hits count as unreviewed).
@@ -35,9 +36,19 @@ def load(path=TABLE):
         f = line.rstrip("\n").split("\t")
         if len(f) != 7: raise SystemExit("%s:%d: expected 7 tab-separated columns, got %d" % (path, n, len(f)))
         seg, addr, old, new, kind, status, evidence = f
-        rows.append(dict(seg=seg, addr=int(addr, 16), old=old, new=new, kind=kind, status=status,
+        seg, *users = seg.split("+")    # "file099+file008": file008's own files also use this scoped row's name
+        rows.append(dict(seg=seg, users=users, addr=int(addr, 16), old=old, new=new, kind=kind, status=status,
                          evidence=evidence, line=n))
     return rows
+
+
+STRUCTURAL = "structural: "
+
+
+def structural(r):
+    """a name that says where a function sits (a table position: the cutscene acts' demoNNCut..Act..), not what it
+    does; its evidence starts with "structural: " so counts of names stay honest (rename --check prints both)"""
+    return r["evidence"].startswith(STRUCTURAL)
 
 
 def token(old):
@@ -51,11 +62,11 @@ _ALL = {}
 def sub_all(text, rows):
     """every OLD token renamed in one pass (one alternation; a table of hundreds of rows over the tree)"""
     key = id(rows)
-    if key not in _ALL:
+    if key not in _ALL or _ALL[key][2] is not rows:   # the list is kept, so its id is not reused by another list
         new = {r["old"]: r["new"] for r in rows}
         alt = "|".join(re.escape(o) for o in sorted(new, key=len, reverse=True))
-        _ALL[key] = (re.compile(r"(?<![A-Za-z0-9])(?:%s)(?![A-Za-z0-9])" % alt) if new else None, new)
-    rx, new = _ALL[key]
+        _ALL[key] = (re.compile(r"(?<![A-Za-z0-9])(?:%s)(?![A-Za-z0-9])" % alt) if new else None, new, rows)
+    rx, new, _ = _ALL[key]
     return rx.sub(lambda m: new[m.group(0)], text) if rx else text
 
 
@@ -91,20 +102,16 @@ def json_sub(obj, rows):
     return obj
 
 
-REVIEWS = os.path.join(HH, "docs/SOFT_REVIEWED.tsv")
-
-
-def review_sub(text, rows):
-    """docs/SOFT_REVIEWED.tsv with the function column (2nd) of every line of a renamed function under its new name.
-    A line belongs to a row when its segment and function are the row's segment and old name."""
-    names = {(r["seg"], r["old"]): r["new"] for r in rows if r["status"] == "applied" and r["kind"] == "func"}
-    out = []
-    for line in text.split("\n"):
-        f = line.split("\t")
-        if len(f) >= 2 and (f[0], f[1]) in names:
-            f[1] = names[(f[0], f[1])]; line = "\t".join(f)
-        out.append(line)
-    return "\n".join(out)
+def json_seg_sub(obj, by_seg):
+    """a table keyed by unit ("file027/801E1BE0": data_splits.json) takes its segment's scoped rows in that entry
+    (12-09: the 45 act names in file027's .data split "after" map kept their address names, and rerender_check
+    dropped the function that owns the split)"""
+    if not isinstance(obj, dict): return obj
+    out = {}
+    for k, v in obj.items():
+        m = re.match(r"(\w+)/[0-9A-F]{8}$", k)
+        out[k] = json_sub(v, by_seg[m.group(1)]) if m and m.group(1) in by_seg else v
+    return out
 
 
 def seg_rom(seg, addr):
@@ -133,20 +140,28 @@ def scoped(r):
     return bool(slot) and sum(1 for v in seg_rom.segs.values() if v.get("slot") == slot) > 1
 
 
-SEG_DIR = re.compile(r"^(?:src/data|src|matched|tools/hh/bss_storage|tools/hh/data_storage)/(\w+)/")
+SEG_DIR = re.compile(r"^(?:(?:src/data|src|matched|tools/hh/bss_storage|tools/hh/data_storage)/(\w+)/|include/types/(file\d+)\.h$)")
 
 
 def seg_of(path):
-    """the segment whose own file this is (src/SEG/..., src/data/SEG/..., matched/SEG/..., tools/hh/*_storage/SEG/...),
+    """the segment whose own file this is (src/SEG/..., src/data/SEG/..., matched/SEG/..., tools/hh/*_storage/SEG/...,
+    include/types/SEG.h, the segment's generated extern types),
     or None for shared files (include/, queue/not_c.tsv, tests)"""
     m = SEG_DIR.match(os.path.relpath(path, HH))
-    return m.group(1) if m else None
+    return (m.group(1) or m.group(2)) if m else None
+
+
+def segs_of(r):
+    """the segments whose own files a scoped row renames: its own, and the USERS written after it in the seg column
+    ("file099+file008": file008's func_80123850 starts the level select in file099, whose address name file100 also
+    defines, so neither a global nor a file099-only rename is right)"""
+    return [r["seg"]] + list(r.get("users", ()))
 
 
 def rows_for(path, rows):
-    """the rows that apply to a file: every unscoped row, and the scoped rows of its own segment"""
+    """the rows that apply to a file: every unscoped row, and the scoped rows of its own segment (or that list it)"""
     seg = seg_of(path)
-    return [r for r in rows if not scoped(r) or r["seg"] == seg]
+    return [r for r in rows if not scoped(r) or seg in segs_of(r)]
 
 
 def named_block(rows):
@@ -198,22 +213,67 @@ def plan(rows):
     return out
 
 
-def collisions(rows):
+def block_names(text):
+    """{(name, address)} of symbol_addrs.txt's named block: the names an earlier --apply gave"""
+    if BEGIN not in text: return set()
+    a = text.index(BEGIN); b = text.index(END, a)
+    return {(m.group(1), int(m.group(2), 16)) for m in re.finditer(r"^(\w+) = 0x([0-9A-Fa-f]+);", text[a:b], re.M)}
+
+
+def resumable(rows, block):
+    """rows an earlier --apply already gave (their name is in symbol_addrs.txt's named block at their address): in a
+    tree where they are half applied (a merge brought in files with the old name, a run stopped part way) the new
+    name already appearing is the same symbol, not a collision, so --apply finishes them"""
+    return [r for r in rows if (r["new"], r["addr"]) in block]
+
+
+def collisions(rows, texts=None, block=None):
     """new names already used in the tree for something else (before the rename): for each row whose OLD still
     appears in code (a name left only in queue/not_c.tsv is not a symbol), files that use NEW outside comments
-    and strings (strings may print it: "picDecode: unknown format")"""
+    and strings (strings may print it: "picDecode: unknown format"). Rows already in the named block (resumable)
+    are not checked."""
     todo = [r for r in rows if r["status"] == "applied"]
-    texts = {f: open(f, encoding="latin-1").read() for f in text_files() if "/queue/" not in f}
+    if texts is None:
+        texts = {f: open(f, encoding="latin-1").read() for f in text_files() if "/queue/" not in f}
+    if block is None: block = block_names(open(SYMS).read())
     whole = tokens("\n".join(texts.values()))
-    pending = [r for r in todo if (r["old"] in seg_tokens(r["seg"]) if scoped(r) else r["old"] in whole)]
+    segtok = {}
+    def own(r):
+        k = tuple(segs_of(r))
+        if k not in segtok:
+            for g in k:
+                if g not in segtok: segtok[g] = tokens("\n".join(t for f, t in texts.items() if seg_of(f) == g))
+            segtok[k] = set().union(*(segtok[g] for g in k))
+        return segtok[k]
+    pending = [r for r in todo if (r["old"] in own(r) if scoped(r) else r["old"] in whole)]
+    done = {id(r) for r in resumable(pending, block)}
+    pending = [r for r in pending if id(r) not in done]
     if not pending: return []
-    errs = []
-    alt = re.compile(r"\b(%s)\b" % "|".join(re.escape(r["new"]) for r in pending))
+    errs = overlapping(pending)
+    new = {r["new"] for r in pending}    # a set lookup per word: an alternation of 10,000 names is minutes per run
     for f, t in texts.items():
         if os.path.basename(f).startswith("test_"): continue   # fixtures: names as data (test_progress_code's nm lists)
         t = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"', " ", t, flags=re.S)
-        for n in sorted(set(alt.findall(t))):
+        for n in sorted(new.intersection(re.findall(r"\b\w+\b", t))):
             errs.append("%s: %s already appears (would merge two symbols)" % (os.path.relpath(f, HH), n))
+    return errs
+
+
+def overlapping(rows, snippets=None):
+    """rows that rename everywhere (not scoped to a slot) whose address name is also a function of another segment:
+    file010 (0x801E4AA0..0x8021B14F) has a slot of its own, but the cutscene overlays load over part of its range,
+    so file028 has its own func_801F59B8; the row would rename that one too, in text but not its snippet"""
+    if snippets is None:
+        snippets = {}
+        for p in glob.glob(os.path.join(HH, "matched/*/*.c")):
+            snippets.setdefault(os.path.basename(p)[:-2], set()).add(p.split("/")[-2])
+    errs = []
+    for r in rows:
+        if r["kind"] != "func" or scoped(r): continue
+        others = sorted(snippets.get(r["old"], set()) - {r["seg"]})
+        if others:
+            errs.append("%s %s: %s is also a function of %s (overlapping RAM): the row would rename it there"
+                        % (r["seg"], r["new"], r["old"], ", ".join(others)))
     return errs
 
 
@@ -252,29 +312,31 @@ def apply(rows):
     glob_rows = [r for r in todo if not scoped(r)]
     by_seg = {}
     for r in todo:
-        if scoped(r): by_seg.setdefault(r["seg"], []).append(r)
+        if scoped(r):
+            for g in segs_of(r): by_seg.setdefault(g, []).append(r)
     for f in text_files():
         seg = seg_of(f)
         t = open(f, encoding="latin-1").read(); n = sub_all(t, glob_rows)
         if seg in by_seg: n = sub_all(n, by_seg[seg])
         if n != t: open(f, "w", encoding="latin-1").write(n); changed += 1
     for f in json_files():
-        raw = open(f).read(); d = json.loads(raw); n = json_sub(d, glob_rows)
+        raw = open(f).read(); d = json.loads(raw); n = json_seg_sub(json_sub(d, glob_rows), by_seg)
         if n != d:
             indent = 1 if raw.startswith("{\n ") and not raw.startswith("{\n  ") else (2 if raw.startswith(("{\n  ", "[\n  ")) else None)
             open(f, "w").write(json.dumps(n, indent=indent) + ("\n" if raw.endswith("\n") else "")); changed += 1
-    if os.path.exists(REVIEWS):
-        t = open(REVIEWS).read(); n = review_sub(t, todo)
-        if n != t: open(REVIEWS, "w").write(n); changed += 1
-    moved = 0
+    moved = 0; pairs = []
     for r in todo:
         for p in glob.glob(os.path.join(HH, "matched/*/%s.c" % r["old"])):
             seg = p.split("/")[-2]
             if r["seg"] != seg: continue
             q = os.path.join(os.path.dirname(p), r["new"] + ".c")
             if os.path.exists(q): raise SystemExit("%s exists" % q)
-            if subprocess.run(["git", "-C", HH, "mv", p, q], capture_output=True).returncode: os.rename(p, q)
+            os.rename(p, q); pairs += [p, q]
             moved += 1
+    for i in range(0, len(pairs), 400):     # one git add per 400 paths, not a git mv per file (10,000 moves: minutes, not an hour)
+        subprocess.run(["git", "-C", HH, "add", "-A", "--"] + pairs[i:i + 400], capture_output=True)
+    n = sync_reviews(todo)
+    if n: print("rename: %d docs/SOFT_REVIEWED.tsv lines renamed" % n)
     syms = with_block(open(SYMS).read(), rows)      # read before opening for writing (which truncates)
     open(SYMS, "w").write(syms)
     print("rename: %d rows; %d files rewritten, %d snippets renamed; symbol_addrs.txt named block: %d lines"
@@ -324,14 +386,68 @@ def seg_tokens(seg):
     return _SEG[("t", seg)]
 
 
+REVIEWS = os.path.join(HH, "docs/SOFT_REVIEWED.tsv")
+
+
+def review_names(rows):
+    """{(seg or None, old): new} for applied rows: a scoped row's segments, None for a global row"""
+    m = {}
+    for r in rows:
+        if r["status"] != "applied" or r.get("kind", "func") != "func": continue
+        for g in (segs_of(r) if scoped(r) else [None]): m[(g, r["old"])] = r["new"]
+    return m
+
+
+def review_sub(text, rows):
+    """docs/SOFT_REVIEWED.tsv's text with the func column (2nd) of each line of a renamed function under its new
+    name: a scoped row's own (and user) segments' lines, a global row's lines in any segment. Only that column
+    changes (a reason may quote the old name)."""
+    m = review_names(rows); out = []
+    for l in text.split("\n"):
+        f = l.split("\t")
+        if len(f) > 2 and not l.startswith("#"):
+            new = m.get((f[0], f[1])) or m.get((None, f[1]))
+            if new: f[1] = new; l = "\t".join(f)
+        out.append(l)
+    return "\n".join(out)
+
+
+def sync_reviews(rows, path=REVIEWS):
+    """docs/SOFT_REVIEWED.tsv follows the renames: a line naming the old name is a stale review line, and
+    tools/swarm/review_gate.py refuses the merge (12-09: round 5 left 79 such lines); returns the lines changed"""
+    if not os.path.exists(path): return 0
+    t = open(path, encoding="utf-8").read(); n = review_sub(t, rows)
+    if n == t: return 0
+    open(path, "w", encoding="utf-8").write(n)
+    return sum(1 for a, b in zip(t.split("\n"), n.split("\n")) if a != b)
+
+
 def check(rows):
     errs = validate(rows)
     applied = [r for r in rows if r["status"] == "applied"]
     for r in applied:
         if scoped(r):
-            if r["old"] in seg_tokens(r["seg"]):
-                errs.append("%s still appears in %s (run --apply)" % (r["old"], r["seg"]))
+            for g in segs_of(r):
+                if r["old"] in seg_tokens(g): errs.append("%s still appears in %s (run --apply)" % (r["old"], g))
         elif exists(r["old"]): errs.append("%s still appears in the tree (run --apply)" % r["old"])
+    by_seg = {}
+    for r in applied:
+        if scoped(r):
+            for g in segs_of(r): by_seg.setdefault(g, set()).add(r["old"])
+    if os.path.exists(REVIEWS):
+        m = review_names(rows)
+        for i, l in enumerate(open(REVIEWS, encoding="utf-8"), 1):
+            f = l.split("\t")
+            if len(f) > 2 and not l.startswith("#") and ((f[0], f[1]) in m or (None, f[1]) in m):
+                errs.append("docs/SOFT_REVIEWED.tsv:%d: %s %s was renamed (run --apply)" % (i, f[0], f[1]))
+    for f in json_files():
+        d = json.load(open(f))
+        if not isinstance(d, dict): continue
+        for k, v in d.items():
+            m = re.match(r"(\w+)/[0-9A-F]{8}$", k)
+            if m and m.group(1) in by_seg:
+                for o in sorted(by_seg[m.group(1)] & tokens(json.dumps(v))):
+                    errs.append("%s: %s's entry still names %s (run --apply)" % (os.path.basename(f), k, o))
     for r in rows:
         if r["status"].startswith("deferred:") and exists(r["new"], code_only=True):
             errs.append("deferred %s -> %s: %s already appears in the tree" % (r["old"], r["new"], r["new"]))
@@ -348,8 +464,10 @@ def check(rows):
             errs.append("symbol_names.tsv:%d: evidence %s, but the objects define %s at 0x%08X"
                         % (r["line"], m.group(0), got and "%s (%s)" % got, r["addr"]))
     for e in errs: print(e)
-    print("rename --check: %d rows (%d applied, %d deferred), %s" % (
-        len(rows), len(applied), len(rows) - len(applied), "%d problems" % len(errs) if errs else "ok"))
+    st = sum(1 for r in applied if structural(r))
+    print("rename --check: %d rows (%d applied: %d semantic, %d structural; %d deferred), %s" % (
+        len(rows), len(applied), len(applied) - st, st, len(rows) - len(applied),
+        "%d problems" % len(errs) if errs else "ok"))
     return not errs
 
 

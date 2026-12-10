@@ -1,5 +1,5 @@
 #include "context.h"
-void func_80242E44(s32 arg0, s32 arg1);
+void obj034StartScript(s32 arg0, s32 arg1);
 
 typedef struct obj034Main_Struct {
     u8 pad0[0xA8];
@@ -23,6 +23,6 @@ void obj034Main(void *arg0, s32 arg1) {
         func_80126968();
         sndPlay(7);
         ((obj034Main_Struct *) arg0)->unkA8 = 0x1E;
-        func_8013B570(arg0, 0x58, 2, 4, func_80242E44);
+        func_8013B570(arg0, 0x58, 2, 4, obj034StartScript);
     }
 }

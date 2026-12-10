@@ -3,7 +3,9 @@ struct func_8036DF48_Struct {
     u8 pad0[2];
     s16 unk2;
     u8 pad4[0x2C];
-    u32 a:1, b:2, p:8, c:2, d:3, rest:16;
+    u32 a:1, b:2, p:8, c:2;
+    u16 d:3;        /* the command request: read as a halfword */
+    u16 rest;
 };
 extern void func_8036DD64(s32 *, s32, void *);
 extern s32 battleFighterStartKnockOut();

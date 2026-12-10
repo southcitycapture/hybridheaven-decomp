@@ -7,7 +7,9 @@ typedef struct func_80366A0C_Struct {
     u32 b0 : 1;
     u32 f1 : 2;
     u32 f2 : 4;
-    u32 rest : 25;
+    u32 unk30_b16 : 6;
+    u16 request : 3;    /* read as a halfword */
+    u16 rest;
     u8 pad34[0x392 - 0x34];
     u8 unk392;
 } func_80366A0C_Struct;
@@ -44,7 +46,7 @@ void func_80366A0C(func_803667C4_StructArg *arg0, s32 arg1) {
             battleFighterStartKnockOut(arg0, arg1, a2);
             return;
         }
-        if ((*(u16 *)((u8 *)v0 + 0x30) & 7) == 5U) {
+        if (v0->request == 5U) {
             battleFighterOpenDefenceCommand(arg0, ((func_80366A0C_G *)&D_801BBBF0)->unk1031, a2);
             return;
         }

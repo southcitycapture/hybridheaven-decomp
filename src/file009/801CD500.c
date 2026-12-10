@@ -2896,7 +2896,7 @@ void func_801CFFF4(func_801CE1C8_StructB *arg0, s32 **arg1) {
     }
     D_801CD924(arg0->unk78[0], arg0->unk78[1], arg0->unk78[2], (f32)(r * 0.8));
     {
-        func_801CE1C8_StructA *q = *(func_801CE1C8_StructA **)((u8 *)arg0 + 0xC);
+        func_801CE1C8_StructA *q = (func_801CE1C8_StructA *)((GObj *)arg0)->parent;
         s32 c = q->unk4C;
         if (c & 0x8000) {
             q->unk4C = c + 1;
@@ -2908,7 +2908,7 @@ void func_801CFFF4(func_801CE1C8_StructB *arg0, s32 **arg1) {
         c = (s32)arg0->unk90 < (s32)(u32)q;
         arg0->unk92 = (u32)q + 1;
         if (c) {
-            q = *(func_801CE1C8_StructA **)((u8 *)arg0 + 0xC);
+            q = (func_801CE1C8_StructA *)((GObj *)arg0)->parent;
             arg0->unk92 = 0;
             q->unk4C++;
             gobjSetMidProc(arg0, (s32)&func_801D0164);
@@ -5270,7 +5270,7 @@ typedef struct func_801D2C28_StructIn {
     u8 unk7C;
     u8 unk7D;
     u8 pad7E[0x90 - 0x7E];
-    struct func_801D2C28_Struct *unk90;
+    struct func_801D2C28_Target *unk90;
 } func_801D2C28_StructIn;
 typedef struct func_801D2C28_Vec {
     u8 pad0[4];
@@ -5371,11 +5371,14 @@ void func_801D2F78(func_801D2F78_StructOuter *arg0, s32 *arg1);
 
 typedef struct func_801D2C28_StructIn {
     u8 pad0[0x4C]; u16 unk4C; u8 pad4E[0x2E]; u8 unk7C, unk7D;
-    u8 pad7E[0x12]; struct func_801D2C28_Struct *unk90;
+    u8 pad7E[0x12]; struct func_801D2C28_Target *unk90;
 } func_801D2C28_StructIn;
 typedef struct func_801D2C28_Vec {
     u8 pad0[4]; f32 unk4, unk8, unkC;
 } func_801D2C28_Vec;
+typedef struct func_801D2C28_Target {
+    u8 pad0[0x5C]; func_801D2C28_Vec *unk5C;
+} func_801D2C28_Target;
 typedef struct func_801D2C28_Elem {
     u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; func_801D2C28_Vec *unk30;
 } func_801D2C28_Elem;
@@ -5395,7 +5398,7 @@ void func_801D2C28(func_801D2C28_Struct *arg0, func_801D2C28_Elem **arg1) {
     f32 distanceSquared;
 
     if (arg0->unkC->unk7C != 0) {
-        s0 = (func_801D2C28_Vec *)*(s32 *)((u8 *)arg0->unkC->unk90 + 0x5C);
+        s0 = arg0->unkC->unk90->unk5C;
         gobjCollectDobjs(arg0->unkC->unk90);
         func_8013A334(sp, (s32)D_8008DA88, s0, 0x1A);
         arg0->unk54 = sp[0];

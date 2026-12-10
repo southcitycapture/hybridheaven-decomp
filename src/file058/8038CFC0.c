@@ -86,7 +86,7 @@ typedef struct cpuItemManMove_Pl {
     u32 b2 : 2;
     u32 b3 : 2;
     u32 b4 : 2;
-    u32 b5 : 3;
+    u16 b5 : 3;     /* the command request: read as a halfword */
     u32 b6 : 6;
     u32 b7 : 2;
     u32 b8 : 8;
@@ -213,7 +213,7 @@ typedef struct cpuItemManMove_Pl {
     u32 b2 : 2;
     u32 b3 : 2;
     u32 b4 : 2;
-    u32 b5 : 3;
+    u16 b5 : 3;     /* the command request: read as a halfword */
     u32 b6 : 6;
     u32 b7 : 2;
     u32 b8 : 8;
@@ -272,7 +272,7 @@ void cpuItemManMove(cpuItemManMove_Self *arg0, s32 arg1) {
         if (G->unk1031 >= 7 && G->unk1031 != 0xF) {
             arg0->unk92 = arg0->unk95 = 0;
         }
-        if (G->unk1031 == 5 && !(*(u16 *)((u8 *)self + 0x30) & 7) && func_802291FC(arg0, self, sp40, 0x1E) == 0) {
+        if (G->unk1031 == 5 && !self->b5 && func_802291FC(arg0, self, sp40, 0x1E) == 0) {
             if ((G->unkB90 < 15.0 || arg0->unk95 == 1) && (self->unk0 / 5 < self->unk2 || arg0->unkC->unkA0 == 0)) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = 1;

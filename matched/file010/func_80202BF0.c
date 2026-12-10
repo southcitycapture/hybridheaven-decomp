@@ -11,7 +11,7 @@ extern void (*D_8021793C[])();
 extern void sndPlay();
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 func_80126944();
-extern s32 func_801FD5BC(f32, f32, f32);
+extern s32 obj054OutOfRange(f32, f32, f32);
 
 
 typedef struct func_80202BF0_StructA {
@@ -153,7 +153,7 @@ done:
                 arg0->unk44 = 0.0f;
             } else {
                 if (arg0->unk44 > -4.0) arg0->unk44 -= 0.15;
-                if (func_801FD5BC(arg0->unk90, arg0->unk94, arg0->unk98)) {
+                if (obj054OutOfRange(arg0->unk90, arg0->unk94, arg0->unk98)) {
                     *sp34 &= 0xFFDF;
                     arg0->unk44 = 0.0f;
                 }

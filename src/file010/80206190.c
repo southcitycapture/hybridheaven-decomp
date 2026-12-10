@@ -57,7 +57,7 @@ extern s32 randInt(s32);
 extern s32 func_8012C97C(s32, s32);
 extern s32 func_80150584();
 extern s32 func_801FD168(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern s32 func_801FD5BC(f32, f32, f32);
+extern s32 obj054OutOfRange(f32, f32, f32);
 extern s32 func_801FD644(f32, f32, f32, f32, s32, f32, f32, u32);
 extern u16 D_80217C70[];
 extern u16 roomGetStartRoom(void);
@@ -90,7 +90,7 @@ extern s32 func_801FDB3C(s32);
 extern void func_80380F94(f32, f32, f32, f32, f32, f32, s32);
 
 
-struct func_80206190_Inner {
+struct obj054Kind00Start_Inner {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -108,16 +108,16 @@ struct func_80206190_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80206190_Outer {
+struct obj054Kind00Start_Outer {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    struct func_80206190_Inner *unk30;
+    struct obj054Kind00Start_Inner *unk30;
 };
-struct func_80206190_Arg1 {
-    struct func_80206190_Outer *o[4];
+struct obj054Kind00Start_Arg1 {
+    struct obj054Kind00Start_Outer *o[4];
 };
-struct func_80206190_Arg0 {
+struct obj054Kind00Start_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[2];
@@ -133,30 +133,30 @@ struct func_80206190_Arg0 {
     u8 padA8[4];
     u8 unkAC;
 };
-struct func_80206190_Local {
+struct obj054Kind00Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_802070F4_Local;
-extern struct func_802070F4_Local D_80164F40;
+struct obj054Kind15Start_Local;
+extern struct obj054Kind15Start_Local D_80164F40;
 
-#define D_80164F40 D_80164F40__func_80206190
-#define func_80206190_Arg0 func_80206190_Arg0__func_80206190
-#define func_80206190_Arg1 func_80206190_Arg1__func_80206190
-#define func_80206190_Inner func_80206190_Inner__func_80206190
-#define func_80206190_Local func_80206190_Local__func_80206190
-#define func_80206190_Outer func_80206190_Outer__func_80206190
-#define func_802070F4_Local func_802070F4_Local__func_80206190
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind00Start
+#define obj054Kind00Start_Arg0 obj054Kind00Start_Arg0__obj054Kind00Start
+#define obj054Kind00Start_Arg1 obj054Kind00Start_Arg1__obj054Kind00Start
+#define obj054Kind00Start_Inner obj054Kind00Start_Inner__obj054Kind00Start
+#define obj054Kind00Start_Local obj054Kind00Start_Local__obj054Kind00Start
+#define obj054Kind00Start_Outer obj054Kind00Start_Outer__obj054Kind00Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind00Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
 
-struct func_80206190_Inner {
+struct obj054Kind00Start_Inner {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -174,16 +174,16 @@ struct func_80206190_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80206190_Outer {
+struct obj054Kind00Start_Outer {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0xD];
-    struct func_80206190_Inner *unk30;
+    struct obj054Kind00Start_Inner *unk30;
 };
-struct func_80206190_Arg1 {
-    struct func_80206190_Outer *o[4];
+struct obj054Kind00Start_Arg1 {
+    struct obj054Kind00Start_Outer *o[4];
 };
-struct func_80206190_Arg0 {
+struct obj054Kind00Start_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[2];
@@ -199,19 +199,19 @@ struct func_80206190_Arg0 {
     u8 padA8[4];
     u8 unkAC;
 };
-struct func_80206190_Local {
+struct obj054Kind00Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_802070F4_Local;
-extern struct func_802070F4_Local D_80164F40;
-void func_80206190(struct func_80206190_Arg0 *arg0, struct func_80206190_Arg1 *arg1) {
-    struct func_80206190_Local sp30;
+struct obj054Kind15Start_Local;
+extern struct obj054Kind15Start_Local D_80164F40;
+void obj054Kind00Start(struct obj054Kind00Start_Arg0 *arg0, struct obj054Kind00Start_Arg1 *arg1) {
+    struct obj054Kind00Start_Local sp30;
     f32 t;
 
-    sp30 = *(struct func_80206190_Local *)&D_80164F40;
+    sp30 = *(struct obj054Kind00Start_Local *)&D_80164F40;
     sp30.unk4 = 0x80000900;
     dobjCreate(arg0, &sp30);
     dobjCreate(arg0, &sp30);
@@ -282,21 +282,21 @@ void func_80206190(struct func_80206190_Arg0 *arg0, struct func_80206190_Arg1 *a
     arg0->unk48 = 0.0f;
 }
 #undef D_80164F40
-#undef func_80206190_Arg0
-#undef func_80206190_Arg1
-#undef func_80206190_Inner
-#undef func_80206190_Local
-#undef func_80206190_Outer
-#undef func_802070F4_Local
+#undef obj054Kind00Start_Arg0
+#undef obj054Kind00Start_Arg1
+#undef obj054Kind00Start_Inner
+#undef obj054Kind00Start_Local
+#undef obj054Kind00Start_Outer
+#undef obj054Kind15Start_Local
 
 
-struct func_80206598_Local {
+struct obj054Kind01Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_80206598_Inner {
+struct obj054Kind01Start_Inner {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -310,11 +310,11 @@ struct func_80206598_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80206598_Outer {
+struct obj054Kind01Start_Outer {
     u8 pad0[0x30];
-    struct func_80206598_Inner *unk30;
+    struct obj054Kind01Start_Inner *unk30;
 };
-struct func_80206598_Arg0 {
+struct obj054Kind01Start_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[2];
@@ -325,27 +325,27 @@ struct func_80206598_Arg0 {
     s16 unkA2;
 };
 
-#define D_80164F40 D_80164F40__func_80206598
-#define randInt randInt__func_80206598
-#define func_80206598_Arg0 func_80206598_Arg0__func_80206598
-#define func_80206598_Inner func_80206598_Inner__func_80206598
-#define func_80206598_Local func_80206598_Local__func_80206598
-#define func_80206598_Outer func_80206598_Outer__func_80206598
-#define func_802070F4_Local func_802070F4_Local__func_80206598
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind01Start
+#define randInt randInt__obj054Kind01Start
+#define obj054Kind01Start_Arg0 obj054Kind01Start_Arg0__obj054Kind01Start
+#define obj054Kind01Start_Inner obj054Kind01Start_Inner__obj054Kind01Start
+#define obj054Kind01Start_Local obj054Kind01Start_Local__obj054Kind01Start
+#define obj054Kind01Start_Outer obj054Kind01Start_Outer__obj054Kind01Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind01Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
 
-struct func_80206598_Local {
+struct obj054Kind01Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_80206598_Inner {
+struct obj054Kind01Start_Inner {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -359,11 +359,11 @@ struct func_80206598_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80206598_Outer {
+struct obj054Kind01Start_Outer {
     u8 pad0[0x30];
-    struct func_80206598_Inner *unk30;
+    struct obj054Kind01Start_Inner *unk30;
 };
-struct func_80206598_Arg0 {
+struct obj054Kind01Start_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[2];
@@ -373,30 +373,30 @@ struct func_80206598_Arg0 {
     u8 pad4C[0xA2 - 0x4C];
     s16 unkA2;
 };
-extern struct func_802070F4_Local D_80164F40;
+extern struct obj054Kind15Start_Local D_80164F40;
 extern s32 randInt();
 #undef D_80164F40
 #undef randInt
-#undef func_80206598_Arg0
-#undef func_80206598_Inner
-#undef func_80206598_Local
-#undef func_80206598_Outer
-#undef func_802070F4_Local
-#define D_80164F40 D_80164F40__func_80206598_5a69144f
-#define randInt randInt__func_80206598_5a69144f
-#define func_80206598_Arg0 func_80206598_Arg0__func_80206598_5a69144f
-#define func_80206598_Inner func_80206598_Inner__func_80206598_5a69144f
-#define func_80206598_Local func_80206598_Local__func_80206598_5a69144f
-#define func_80206598_Outer func_80206598_Outer__func_80206598_5a69144f
-#define func_802070F4_Local func_802070F4_Local__func_80206598_5a69144f
-struct func_802070F4_Local {
+#undef obj054Kind01Start_Arg0
+#undef obj054Kind01Start_Inner
+#undef obj054Kind01Start_Local
+#undef obj054Kind01Start_Outer
+#undef obj054Kind15Start_Local
+#define D_80164F40 D_80164F40__obj054Kind01Start_5a69144f
+#define randInt randInt__obj054Kind01Start_5a69144f
+#define obj054Kind01Start_Arg0 obj054Kind01Start_Arg0__obj054Kind01Start_5a69144f
+#define obj054Kind01Start_Inner obj054Kind01Start_Inner__obj054Kind01Start_5a69144f
+#define obj054Kind01Start_Local obj054Kind01Start_Local__obj054Kind01Start_5a69144f
+#define obj054Kind01Start_Outer obj054Kind01Start_Outer__obj054Kind01Start_5a69144f
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind01Start_5a69144f
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
-struct func_80206598_Inner {
+extern struct obj054Kind15Start_Local D_80164F40;
+struct obj054Kind01Start_Inner {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -410,19 +410,19 @@ struct func_80206598_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80206598_Outer {
+struct obj054Kind01Start_Outer {
     u8 pad0[0x30];
-    struct func_80206598_Inner *unk30;
+    struct obj054Kind01Start_Inner *unk30;
 };
 
 
-struct func_80206598_Local {
+struct obj054Kind01Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_80206598_Arg0 {
+struct obj054Kind01Start_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[2];
@@ -433,10 +433,10 @@ struct func_80206598_Arg0 {
     s16 unkA2;
 };
 extern s32 randInt();
-void func_80206598(struct func_80206598_Arg0 *arg0, struct func_80206598_Outer **arg1) {
-    struct func_80206598_Local loc;
+void obj054Kind01Start(struct obj054Kind01Start_Arg0 *arg0, struct obj054Kind01Start_Outer **arg1) {
+    struct obj054Kind01Start_Local loc;
 
-    loc = *(struct func_80206598_Local *)&D_80164F40;
+    loc = *(struct obj054Kind01Start_Local *)&D_80164F40;
     loc.unk4 = 0x80000900;
     dobjCreate(arg0, &loc);
     dobjCreate(arg0, &loc);
@@ -468,25 +468,25 @@ void func_80206598(struct func_80206598_Arg0 *arg0, struct func_80206598_Outer *
 }
 #undef D_80164F40
 #undef randInt
-#undef func_80206598_Arg0
-#undef func_80206598_Inner
-#undef func_80206598_Local
-#undef func_80206598_Outer
-#undef func_802070F4_Local
-#define D_80164F40 D_80164F40__func_80206598
-#define randInt randInt__func_80206598
-#define func_80206598_Arg0 func_80206598_Arg0__func_80206598
-#define func_80206598_Inner func_80206598_Inner__func_80206598
-#define func_80206598_Local func_80206598_Local__func_80206598
-#define func_80206598_Outer func_80206598_Outer__func_80206598
-#define func_802070F4_Local func_802070F4_Local__func_80206598
+#undef obj054Kind01Start_Arg0
+#undef obj054Kind01Start_Inner
+#undef obj054Kind01Start_Local
+#undef obj054Kind01Start_Outer
+#undef obj054Kind15Start_Local
+#define D_80164F40 D_80164F40__obj054Kind01Start
+#define randInt randInt__obj054Kind01Start
+#define obj054Kind01Start_Arg0 obj054Kind01Start_Arg0__obj054Kind01Start
+#define obj054Kind01Start_Inner obj054Kind01Start_Inner__obj054Kind01Start
+#define obj054Kind01Start_Local obj054Kind01Start_Local__obj054Kind01Start
+#define obj054Kind01Start_Outer obj054Kind01Start_Outer__obj054Kind01Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind01Start
 #undef D_80164F40
 #undef randInt
-#undef func_80206598_Arg0
-#undef func_80206598_Inner
-#undef func_80206598_Local
-#undef func_80206598_Outer
-#undef func_802070F4_Local
+#undef obj054Kind01Start_Arg0
+#undef obj054Kind01Start_Inner
+#undef obj054Kind01Start_Local
+#undef obj054Kind01Start_Outer
+#undef obj054Kind15Start_Local
 
 
 typedef struct {
@@ -506,19 +506,19 @@ typedef struct {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_802067F4_Inner;
+} obj054Kind03Start_Inner;
 
 typedef struct {
     u8 pad0[0x30];
-    func_802067F4_Inner *unk30;
-} func_802067F4_Outer;
+    obj054Kind03Start_Inner *unk30;
+} obj054Kind03Start_Outer;
 
 typedef struct {
     u8 pad0[0xA0];
     u16 unkA0;
     u16 unkA2;
     u16 unkA4;
-} func_802067F4_Arg0;
+} obj054Kind03Start_Arg0;
 
 
 typedef struct {
@@ -526,21 +526,21 @@ typedef struct {
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_802067F4_Local;
+} obj054Kind03Start_Local;
 
-#define D_80164F40 D_80164F40__func_802067F4
-#define func_802067F4_Arg0 func_802067F4_Arg0__func_802067F4
-#define func_802067F4_Inner func_802067F4_Inner__func_802067F4
-#define func_802067F4_Local func_802067F4_Local__func_802067F4
-#define func_802067F4_Outer func_802067F4_Outer__func_802067F4
-#define func_802070F4_Local func_802070F4_Local__func_802067F4
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind03Start
+#define obj054Kind03Start_Arg0 obj054Kind03Start_Arg0__obj054Kind03Start
+#define obj054Kind03Start_Inner obj054Kind03Start_Inner__obj054Kind03Start
+#define obj054Kind03Start_Local obj054Kind03Start_Local__obj054Kind03Start
+#define obj054Kind03Start_Outer obj054Kind03Start_Outer__obj054Kind03Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind03Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 typedef struct {
     u8 pad0[0x10];
@@ -559,30 +559,30 @@ typedef struct {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_802067F4_Inner;
+} obj054Kind03Start_Inner;
 
 typedef struct {
     u8 pad0[0x30];
-    func_802067F4_Inner *unk30;
-} func_802067F4_Outer;
+    obj054Kind03Start_Inner *unk30;
+} obj054Kind03Start_Outer;
 
 typedef struct {
     u8 pad0[0xA0];
     u16 unkA0;
     u16 unkA2;
     u16 unkA4;
-} func_802067F4_Arg0;
+} obj054Kind03Start_Arg0;
 typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_802067F4_Local;
+} obj054Kind03Start_Local;
 
-void func_802067F4(func_802067F4_Arg0 *arg0, func_802067F4_Outer **arg1) {
-    func_802067F4_Local sp20;
+void obj054Kind03Start(obj054Kind03Start_Arg0 *arg0, obj054Kind03Start_Outer **arg1) {
+    obj054Kind03Start_Local sp20;
 
-    sp20 = *(func_802067F4_Local *) &D_80164F40;
+    sp20 = *(obj054Kind03Start_Local *) &D_80164F40;
     sp20.unk4 = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
@@ -601,11 +601,11 @@ void func_802067F4(func_802067F4_Arg0 *arg0, func_802067F4_Outer **arg1) {
     (*arg1)->unk30->unk14 = arg0->unkA4;
 }
 #undef D_80164F40
-#undef func_802067F4_Arg0
-#undef func_802067F4_Inner
-#undef func_802067F4_Local
-#undef func_802067F4_Outer
-#undef func_802070F4_Local
+#undef obj054Kind03Start_Arg0
+#undef obj054Kind03Start_Inner
+#undef obj054Kind03Start_Local
+#undef obj054Kind03Start_Outer
+#undef obj054Kind15Start_Local
 
 
 typedef struct {
@@ -625,19 +625,19 @@ typedef struct {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_80206944_Inner;
+} obj054Kind04Start_Inner;
 
 typedef struct {
     u8 pad0[0x30];
-    func_80206944_Inner *unk30;
-} func_80206944_Outer;
+    obj054Kind04Start_Inner *unk30;
+} obj054Kind04Start_Outer;
 
 typedef struct {
     u8 pad0[0xA0];
     u16 unkA0;
     u16 unkA2;
     u16 unkA4;
-} func_80206944_Arg0;
+} obj054Kind04Start_Arg0;
 
 
 typedef struct {
@@ -645,15 +645,15 @@ typedef struct {
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_80206944_Local;
+} obj054Kind04Start_Local;
 
-#define D_80164F40 D_80164F40__func_80206944
-#define func_80206944_Arg0 func_80206944_Arg0__func_80206944
-#define func_80206944_Inner func_80206944_Inner__func_80206944
-#define func_80206944_Local func_80206944_Local__func_80206944
-#define func_80206944_Outer func_80206944_Outer__func_80206944
-#define func_802070F4_Local func_802070F4_Local__func_80206944
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind04Start
+#define obj054Kind04Start_Arg0 obj054Kind04Start_Arg0__obj054Kind04Start
+#define obj054Kind04Start_Inner obj054Kind04Start_Inner__obj054Kind04Start
+#define obj054Kind04Start_Local obj054Kind04Start_Local__obj054Kind04Start
+#define obj054Kind04Start_Outer obj054Kind04Start_Outer__obj054Kind04Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind04Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -677,32 +677,32 @@ typedef struct {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_80206944_Inner;
+} obj054Kind04Start_Inner;
 
 typedef struct {
     u8 pad0[0x30];
-    func_80206944_Inner *unk30;
-} func_80206944_Outer;
+    obj054Kind04Start_Inner *unk30;
+} obj054Kind04Start_Outer;
 
 typedef struct {
     u8 pad0[0xA0];
     u16 unkA0;
     u16 unkA2;
     u16 unkA4;
-} func_80206944_Arg0;
-extern struct func_802070F4_Local D_80164F40;
+} obj054Kind04Start_Arg0;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_80206944_Local;
+} obj054Kind04Start_Local;
 
-void func_80206944(func_80206944_Arg0 *arg0, func_80206944_Outer **arg1) {
-    func_80206944_Local sp20;
+void obj054Kind04Start(obj054Kind04Start_Arg0 *arg0, obj054Kind04Start_Outer **arg1) {
+    obj054Kind04Start_Local sp20;
 
-    sp20 = *(func_80206944_Local *) &D_80164F40;
+    sp20 = *(obj054Kind04Start_Local *) &D_80164F40;
     sp20.unk4 = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
@@ -722,11 +722,11 @@ void func_80206944(func_80206944_Arg0 *arg0, func_80206944_Outer **arg1) {
     (*arg1)->unk30->unk14 = arg0->unkA4;
 }
 #undef D_80164F40
-#undef func_80206944_Arg0
-#undef func_80206944_Inner
-#undef func_80206944_Local
-#undef func_80206944_Outer
-#undef func_802070F4_Local
+#undef obj054Kind04Start_Arg0
+#undef obj054Kind04Start_Inner
+#undef obj054Kind04Start_Local
+#undef obj054Kind04Start_Outer
+#undef obj054Kind15Start_Local
 
 
 typedef struct {
@@ -749,12 +749,12 @@ typedef struct {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_80206AB0_Inner;
+} obj054Kind05Start_Inner;
 
 typedef struct {
     u8 pad0[0x30];
-    func_80206AB0_Inner *unk30;
-} func_80206AB0_Outer;
+    obj054Kind05Start_Inner *unk30;
+} obj054Kind05Start_Outer;
 
 typedef struct {
     u8 pad0[0x94];
@@ -764,7 +764,7 @@ typedef struct {
     u16 unkA0;
     u16 unkA2;
     u16 unkA4;
-} func_80206AB0_Arg0;
+} obj054Kind05Start_Arg0;
 
 
 typedef struct {
@@ -772,15 +772,15 @@ typedef struct {
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_80206AB0_Local;
+} obj054Kind05Start_Local;
 
-#define D_80164F40 D_80164F40__func_80206AB0
-#define func_80206AB0_Arg0 func_80206AB0_Arg0__func_80206AB0
-#define func_80206AB0_Inner func_80206AB0_Inner__func_80206AB0
-#define func_80206AB0_Local func_80206AB0_Local__func_80206AB0
-#define func_80206AB0_Outer func_80206AB0_Outer__func_80206AB0
-#define func_802070F4_Local func_802070F4_Local__func_80206AB0
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind05Start
+#define obj054Kind05Start_Arg0 obj054Kind05Start_Arg0__obj054Kind05Start
+#define obj054Kind05Start_Inner obj054Kind05Start_Inner__obj054Kind05Start
+#define obj054Kind05Start_Local obj054Kind05Start_Local__obj054Kind05Start
+#define obj054Kind05Start_Outer obj054Kind05Start_Outer__obj054Kind05Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind05Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -807,12 +807,12 @@ typedef struct {
     u8 unk49;
     u8 unk4A;
     u8 unk4B;
-} func_80206AB0_Inner;
+} obj054Kind05Start_Inner;
 
 typedef struct {
     u8 pad0[0x30];
-    func_80206AB0_Inner *unk30;
-} func_80206AB0_Outer;
+    obj054Kind05Start_Inner *unk30;
+} obj054Kind05Start_Outer;
 
 typedef struct {
     u8 pad0[0x94];
@@ -822,20 +822,20 @@ typedef struct {
     u16 unkA0;
     u16 unkA2;
     u16 unkA4;
-} func_80206AB0_Arg0;
-extern struct func_802070F4_Local D_80164F40;
+} obj054Kind05Start_Arg0;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 typedef struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
-} func_80206AB0_Local;
+} obj054Kind05Start_Local;
 
-void func_80206AB0(func_80206AB0_Arg0 *arg0, func_80206AB0_Outer **arg1) {
-    func_80206AB0_Local sp20;
+void obj054Kind05Start(obj054Kind05Start_Arg0 *arg0, obj054Kind05Start_Outer **arg1) {
+    obj054Kind05Start_Local sp20;
 
-    sp20 = *(func_80206AB0_Local *) &D_80164F40;
+    sp20 = *(obj054Kind05Start_Local *) &D_80164F40;
     sp20.unk4 = 0x80000600;
     dobjCreate(arg0, &sp20);
     gobjCollectDobjs(arg0);
@@ -858,21 +858,21 @@ void func_80206AB0(func_80206AB0_Arg0 *arg0, func_80206AB0_Outer **arg1) {
     (*arg1)->unk30->unk14 = arg0->unkA4;
 }
 #undef D_80164F40
-#undef func_80206AB0_Arg0
-#undef func_80206AB0_Inner
-#undef func_80206AB0_Local
-#undef func_80206AB0_Outer
-#undef func_802070F4_Local
+#undef obj054Kind05Start_Arg0
+#undef obj054Kind05Start_Inner
+#undef obj054Kind05Start_Local
+#undef obj054Kind05Start_Outer
+#undef obj054Kind15Start_Local
 
-#define D_80164F40 D_80164F40__func_80206C50
-#define func_802070F4_Local func_802070F4_Local__func_80206C50
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind06Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind06Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 
 typedef struct {
@@ -896,11 +896,11 @@ typedef struct {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80206C50_Inner;
+} obj054Kind06Start_Inner;
 typedef struct {
     u8 pad0[0x30];
-    func_80206C50_Inner *unk30;
-} func_80206C50_Outer;
+    obj054Kind06Start_Inner *unk30;
+} obj054Kind06Start_Outer;
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -918,17 +918,17 @@ typedef struct {
     f32 unk9C;
     u8 padA0[2];
     u16 unkA2;
-} func_80206C50_Arg0;
+} obj054Kind06Start_Arg0;
 typedef struct {
-    func_80206C50_Outer *unk0;
-    func_80206C50_Outer *unk4;
-} func_80206C50_Arg1;
+    obj054Kind06Start_Outer *unk0;
+    obj054Kind06Start_Outer *unk4;
+} obj054Kind06Start_Arg1;
 
 
 #define SETUP(o) o->unk30->unk24 |= 0x400; o->unk30->unk30 = (s32) D_8017AF90 | 0x40000000; o->unk30->unk18 = 0.01f; o->unk30->unk1C = 0.01f; o->unk30->unk20 = 0.01f; o->unk30->unk4C = D_801BBBF0[0xF32]; o->unk30->unk4D = D_801BBBF0[0xF33]; o->unk30->unk4E = D_801BBBF0[0xF34]; o->unk30->unk4F = D_801BBBF0[0xF35]; o->unk30->unk4 = arg0->unk94; o->unk30->unk8 = arg0->unk98; o->unk30->unkC = arg0->unk9C; o->unk30->unk12 = arg0->unkA2;
-void func_80206C50(func_80206C50_Arg0 *arg0, func_80206C50_Arg1 *arg1)
+void obj054Kind06Start(obj054Kind06Start_Arg0 *arg0, obj054Kind06Start_Arg1 *arg1)
 {
-    struct func_802070F4_Local sp28;
+    struct obj054Kind15Start_Local sp28;
 
     sp28 = D_80164F40;
     sp28.unk4 = 0x80000600;
@@ -951,15 +951,15 @@ void func_80206C50(func_80206C50_Arg0 *arg0, func_80206C50_Arg1 *arg1)
 }
 #undef SETUP
 #undef D_80164F40
-#undef func_802070F4_Local
+#undef obj054Kind15Start_Local
 
-struct func_80206F14_Local {
+struct obj054Kind07Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_80206F14_Arg0 {
+struct obj054Kind07Start_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x74 - 0x30];
@@ -978,7 +978,7 @@ struct func_80206F14_Arg0 {
     u8 padA0[2];
     u16 unkA2;
 };
-struct func_80206F14_Struct {
+struct obj054Kind07Start_Struct {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1002,16 +1002,16 @@ struct func_80206F14_Struct {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80206F14_Outer {
+struct obj054Kind07Start_Outer {
     u8 pad0[0x30];
-    struct func_80206F14_Struct *unk30;
+    struct obj054Kind07Start_Struct *unk30;
 };
 
-void func_80206F14(struct func_80206F14_Arg0 *arg0, struct func_80206F14_Outer **arg1) {
-    struct func_80206F14_Local sp28;
+void obj054Kind07Start(struct obj054Kind07Start_Arg0 *arg0, struct obj054Kind07Start_Outer **arg1) {
+    struct obj054Kind07Start_Local sp28;
     f32 temp;
 
-    sp28 = *(struct func_80206F14_Local *)&D_80164F40;
+    sp28 = *(struct obj054Kind07Start_Local *)&D_80164F40;
     ((s32 *)&sp28)[1] = 0x80000900;
     dobjCreate(arg0, &sp28);
     gobjCollectDobjs(arg0);
@@ -1047,13 +1047,13 @@ void func_80206F14(struct func_80206F14_Arg0 *arg0, struct func_80206F14_Outer *
 }
 
 
-struct func_802070F4_Local {
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-struct func_802070F4_Inner {
+struct obj054Kind15Start_Inner {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -1067,11 +1067,11 @@ struct func_802070F4_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_802070F4_Outer {
+struct obj054Kind15Start_Outer {
     u8 pad0[0x30];
-    struct func_802070F4_Inner *unk30;
+    struct obj054Kind15Start_Inner *unk30;
 };
-struct func_802070F4_Arg0 {
+struct obj054Kind15Start_Arg0 {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x54];
@@ -1079,10 +1079,10 @@ struct func_802070F4_Arg0 {
 };
 
 
-void func_802070F4(void *arg0, struct func_802070F4_Outer **arg1) {
-    struct func_802070F4_Local sp28;
+void obj054Kind15Start(void *arg0, struct obj054Kind15Start_Outer **arg1) {
+    struct obj054Kind15Start_Local sp28;
     f32 temp_fv0;
-    struct func_802070F4_Inner *temp_v0;
+    struct obj054Kind15Start_Inner *temp_v0;
 
     sp28 = D_80164F40;
     sp28.unk4 = 0x80000900;
@@ -1102,12 +1102,12 @@ void func_802070F4(void *arg0, struct func_802070F4_Outer **arg1) {
     (*arg1)->unk30->unk4D = D_801BBBF0[0xF33];
     (*arg1)->unk30->unk4E = D_801BBBF0[0xF34];
     (*arg1)->unk30->unk4F = D_801BBBF0[0xF35];
-    ((struct func_802070F4_Arg0 *) arg0)->unk3C = 0;
-    ((struct func_802070F4_Arg0 *) arg0)->unk92 = 0;
+    ((struct obj054Kind15Start_Arg0 *) arg0)->unk3C = 0;
+    ((struct obj054Kind15Start_Arg0 *) arg0)->unk92 = 0;
 }
 
 
-struct func_80207238_Struct1 {
+struct obj054Kind16Start_Struct1 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1128,11 +1128,11 @@ struct func_80207238_Struct1 {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_80207238_Struct0 {
+struct obj054Kind16Start_Struct0 {
     u8 pad0[0x30];
-    struct func_80207238_Struct1 *unk30;
+    struct obj054Kind16Start_Struct1 *unk30;
 };
-struct func_80207238_Struct2 {
+struct obj054Kind16Start_Struct2 {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x94 - 0x3E];
@@ -1140,14 +1140,14 @@ struct func_80207238_Struct2 {
     f32 unk98;
     f32 unk9C;
 };
-struct func_80207238_Struct3 {
-    struct func_802070F4_Local a;
+struct obj054Kind16Start_Struct3 {
+    struct obj054Kind15Start_Local a;
     s32 b;
 };
 
-void func_80207238(struct func_80207238_Struct2 *arg0, struct func_80207238_Struct0 **arg1) {
-    struct func_802070F4_Local sp30;
-    struct func_80207238_Struct1 *v1;
+void obj054Kind16Start(struct obj054Kind16Start_Struct2 *arg0, struct obj054Kind16Start_Struct0 **arg1) {
+    struct obj054Kind15Start_Local sp30;
+    struct obj054Kind16Start_Struct1 *v1;
 
     sp30 = D_80164F40;
     sp30.unk4 = 0x80000300;
@@ -1175,7 +1175,7 @@ void func_80207238(struct func_80207238_Struct2 *arg0, struct func_80207238_Stru
 }
 
 
-struct func_802073EC_Struct_I {
+struct obj054Kind17Start_Struct_I {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -1193,11 +1193,11 @@ struct func_802073EC_Struct_I {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_802073EC_Struct_O {
+struct obj054Kind17Start_Struct_O {
     u8 pad0[0x30];
-    struct func_802073EC_Struct_I *unk30;
+    struct obj054Kind17Start_Struct_I *unk30;
 };
-struct func_802073EC_Struct_A {
+struct obj054Kind17Start_Struct_A {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x91 - 0x3E];
@@ -1209,8 +1209,8 @@ struct func_802073EC_Struct_A {
     u8 unkAC;
 };
 
-void func_802073EC(struct func_802073EC_Struct_A *arg0, struct func_802073EC_Struct_O **arg1) {
-    struct func_802070F4_Local sp28;
+void obj054Kind17Start(struct obj054Kind17Start_Struct_A *arg0, struct obj054Kind17Start_Struct_O **arg1) {
+    struct obj054Kind15Start_Local sp28;
     f32 k;
     f32 f;
 
@@ -1281,11 +1281,11 @@ typedef struct {
     u8 u49;
     u8 u4A;
     u8 u4B;
-} func_80207654_StructI;
+} obj054Kind18Start_StructI;
 typedef struct {
     u8 pad0[0x30];
-    func_80207654_StructI *u30;
-} func_80207654_StructO;
+    obj054Kind18Start_StructI *u30;
+} obj054Kind18Start_StructO;
 typedef struct {
     u8 pad0[0x94];
     f32 u94;
@@ -1296,11 +1296,11 @@ typedef struct {
     u16 uA4;
     u8 padA6[2];
     s32 uA8;
-} func_80207654_StructA;
+} obj054Kind18Start_StructA;
 
-#define func_80207654_StructA func_80207654_StructA__func_80207654
-#define func_80207654_StructI func_80207654_StructI__func_80207654
-#define func_80207654_StructO func_80207654_StructO__func_80207654
+#define obj054Kind18Start_StructA obj054Kind18Start_StructA__obj054Kind18Start
+#define obj054Kind18Start_StructI obj054Kind18Start_StructI__obj054Kind18Start
+#define obj054Kind18Start_StructO obj054Kind18Start_StructO__obj054Kind18Start
 typedef struct {
     u8 pad0[4];
     f32 u4;
@@ -1321,11 +1321,11 @@ typedef struct {
     u8 u49;
     u8 u4A;
     u8 u4B;
-} func_80207654_StructI;
+} obj054Kind18Start_StructI;
 typedef struct {
     u8 pad0[0x30];
-    func_80207654_StructI *u30;
-} func_80207654_StructO;
+    obj054Kind18Start_StructI *u30;
+} obj054Kind18Start_StructO;
 typedef struct {
     u8 pad0[0x94];
     f32 u94;
@@ -1336,10 +1336,10 @@ typedef struct {
     u16 uA4;
     u8 padA6[2];
     s32 uA8;
-} func_80207654_StructA;
+} obj054Kind18Start_StructA;
 
-void func_80207654(func_80207654_StructA *arg0, func_80207654_StructO **arg1) {
-    struct func_802070F4_Local sp20;
+void obj054Kind18Start(obj054Kind18Start_StructA *arg0, obj054Kind18Start_StructO **arg1) {
+    struct obj054Kind15Start_Local sp20;
 
     sp20 = D_80164F40;
     sp20.unk4 = 0x80000600;
@@ -1370,19 +1370,19 @@ void func_80207654(func_80207654_StructA *arg0, func_80207654_StructO **arg1) {
     (*arg1)->u30->u4A = 0;
     (*arg1)->u30->u4B = 0xC0;
 }
-#undef func_80207654_StructA
-#undef func_80207654_StructI
-#undef func_80207654_StructO
+#undef obj054Kind18Start_StructA
+#undef obj054Kind18Start_StructI
+#undef obj054Kind18Start_StructO
 
 
-void func_80207808(s32 arg0, s32 arg1) {
+void obj054Kind19Start(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
     *p1 = arg1;
 }
 
-typedef struct { s32 w[4]; } func_80207814_Struct;
+typedef struct { s32 w[4]; } obj054Kind20Start_Struct;
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -1400,17 +1400,17 @@ typedef struct {
     s32 unk30;
     u8 pad34[0x48 - 0x34];
     u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E;
-} func_80207814_Inner;
-typedef struct { u8 pad0[0x30]; func_80207814_Inner *unk30; } func_80207814_Outer;
+} obj054Kind20Start_Inner;
+typedef struct { u8 pad0[0x30]; obj054Kind20Start_Inner *unk30; } obj054Kind20Start_Outer;
 typedef struct {
     u8 pad0[0x94];
     f32 unk94, unk98, unk9C;
     u16 unkA0, unkA2, unkA4;
-} func_80207814_Arg0;
+} obj054Kind20Start_Arg0;
 
-void func_80207814(func_80207814_Arg0 *arg0, func_80207814_Outer **arg1) {
-    func_80207814_Struct sp;
-    sp = *(func_80207814_Struct *)&D_80164F40;
+void obj054Kind20Start(obj054Kind20Start_Arg0 *arg0, obj054Kind20Start_Outer **arg1) {
+    obj054Kind20Start_Struct sp;
+    sp = *(obj054Kind20Start_Struct *)&D_80164F40;
     sp.w[1] = 0x80000600;
     dobjCreate(arg0, &sp);
     gobjCollectDobjs(arg0);
@@ -1458,11 +1458,11 @@ typedef struct {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
-} func_802079BC_StructI;
+} obj054Kind21Start_StructI;
 typedef struct {
     u8 pad0[0x30];
-    func_802079BC_StructI *unk30;
-} func_802079BC_StructO;
+    obj054Kind21Start_StructI *unk30;
+} obj054Kind21Start_StructO;
 typedef struct {
     u8 pad0[0x94];
     f32 unk94;
@@ -1471,10 +1471,10 @@ typedef struct {
     u16 unkA0;
     u16 unkA2;
     u16 unkA4;
-} func_802079BC_StructA;
+} obj054Kind21Start_StructA;
 
-void func_802079BC(func_802079BC_StructA *arg0, func_802079BC_StructO **arg1) {
-    struct func_802070F4_Local sp20;
+void obj054Kind21Start(obj054Kind21Start_StructA *arg0, obj054Kind21Start_StructO **arg1) {
+    struct obj054Kind15Start_Local sp20;
 
     sp20 = D_80164F40;
     sp20.unk4 = 0x80000600;
@@ -1502,18 +1502,18 @@ void func_802079BC(func_802079BC_StructA *arg0, func_802079BC_StructO **arg1) {
     (*arg1)->unk30->unk14 = arg0->unkA4;
 }
 
-#define D_80164F40 D_80164F40__func_80207B80
-#define func_802070F4_Local func_802070F4_Local__func_80207B80
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind22Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind22Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 
-typedef struct func_80207B80_StructI {
+typedef struct obj054Kind22Start_StructI {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -1533,15 +1533,15 @@ typedef struct func_80207B80_StructI {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80207B80_StructI;
+} obj054Kind22Start_StructI;
 typedef struct {
     u8 pad0[0x30];
-    func_80207B80_StructI *unk30;
-} func_80207B80_StructM;
+    obj054Kind22Start_StructI *unk30;
+} obj054Kind22Start_StructM;
 typedef struct {
-    func_80207B80_StructM *unk0;
-    func_80207B80_StructM *unk4;
-} func_80207B80_StructO;
+    obj054Kind22Start_StructM *unk0;
+    obj054Kind22Start_StructM *unk4;
+} obj054Kind22Start_StructO;
 typedef struct {
     u8 pad0[0x2C];
     u32 unk2C;
@@ -1560,11 +1560,11 @@ typedef struct {
     f32 unk9C;
     u8 padA0[2];
     u16 unkA2;
-} func_80207B80_Struct;
+} obj054Kind22Start_Struct;
 
-void func_80207B80(func_80207B80_Struct *arg0, func_80207B80_StructO *arg1)
+void obj054Kind22Start(obj054Kind22Start_Struct *arg0, obj054Kind22Start_StructO *arg1)
 {
-  struct func_802070F4_Local sp28;
+  struct obj054Kind15Start_Local sp28;
   sp28 = D_80164F40;
   sp28.unk4 = 0x80000900;
   dobjCreate(arg0, &sp28);
@@ -1594,7 +1594,7 @@ void func_80207B80(func_80207B80_Struct *arg0, func_80207B80_StructO *arg1)
   arg0->unk86 = arg0->unkA2;
 }
 #undef D_80164F40
-#undef func_802070F4_Local
+#undef obj054Kind15Start_Local
 
 typedef struct {
     u8 pad0[0x4];
@@ -1613,11 +1613,11 @@ typedef struct {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80207E60_Inner;
+} obj054Kind23Start_Inner;
 typedef struct {
     u8 pad0[0x30];
-    func_80207E60_Inner *unk30;
-} func_80207E60_Outer;
+    obj054Kind23Start_Inner *unk30;
+} obj054Kind23Start_Outer;
 typedef struct {
     u8 pad0[0x90];
     u8 unk90;
@@ -1628,20 +1628,20 @@ typedef struct {
     f32 unk9C;
     u8 padA0[0xAC - 0xA0];
     u8 unkAC;
-} func_80207E60_Arg0;
+} obj054Kind23Start_Arg0;
 
-#define D_80164F40 D_80164F40__func_80207E60
-#define func_802070F4_Local func_802070F4_Local__func_80207E60
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind23Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind23Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 
-typedef struct func_80207E60_StructInner {
+typedef struct obj054Kind23Start_StructInner {
     u8 pad0[0x4];
     f32 unk4;
     f32 unk8;
@@ -1658,14 +1658,14 @@ typedef struct func_80207E60_StructInner {
     u8 unk4D;
     u8 unk4E;
     u8 unk4F;
-} func_80207E60_StructInner;
+} obj054Kind23Start_StructInner;
 
-typedef struct func_80207E60_StructOuter {
+typedef struct obj054Kind23Start_StructOuter {
     u8 pad0[0x30];
-    func_80207E60_StructInner *unk30;
-} func_80207E60_StructOuter;
+    obj054Kind23Start_StructInner *unk30;
+} obj054Kind23Start_StructOuter;
 
-typedef struct func_80207E60_StructArg0 {
+typedef struct obj054Kind23Start_StructArg0 {
     u8 pad0[0x90];
     u8 unk90;
     u8 pad91;
@@ -1675,11 +1675,11 @@ typedef struct func_80207E60_StructArg0 {
     f32 unk9C;
     u8 padA0[0xAC - 0xA0];
     u8 unkAC;
-} func_80207E60_StructArg0;
+} obj054Kind23Start_StructArg0;
 
-void func_80207E60(func_80207E60_StructArg0 *arg0, func_80207E60_StructOuter **arg1) {
-    struct func_802070F4_Local sp38;
-    func_80207E60_StructInner *model;
+void obj054Kind23Start(obj054Kind23Start_StructArg0 *arg0, obj054Kind23Start_StructOuter **arg1) {
+    struct obj054Kind15Start_Local sp38;
+    obj054Kind23Start_StructInner *model;
     f32 k;
     f32 x;
     f32 y;
@@ -1712,25 +1712,25 @@ void func_80207E60(func_80207E60_StructArg0 *arg0, func_80207E60_StructOuter **a
     func_801FC830(x, y, arg0->unk9C, 400.0f, 0x316);
 }
 #undef D_80164F40
-#undef func_802070F4_Local
+#undef obj054Kind15Start_Local
 
 
 
-#define B_801BBBF0 B_801BBBF0__func_80207FF0
-#define D_80006214 D_80006214__func_80207FF0
-#define D_80164F40 D_80164F40__func_80207FF0
-#define D_8021A840 D_8021A840__func_80207FF0
-#define func_802070F4_Local func_802070F4_Local__func_80207FF0
-struct func_802070F4_Local {
+#define B_801BBBF0 B_801BBBF0__obj054Kind24Start
+#define D_80006214 D_80006214__obj054Kind24Start
+#define D_80164F40 D_80164F40__obj054Kind24Start
+#define D_8021A840 D_8021A840__obj054Kind24Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind24Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 
-struct func_80207FF0_StructInner {
+struct obj054Kind24Start_StructInner {
     u8 pad0[0x10];
     u16 unk10;
     u16 unk12;
@@ -1753,16 +1753,16 @@ struct func_80207FF0_StructInner {
     u8 unk4F;
 };
 
-struct func_80207FF0_StructOuter {
+struct obj054Kind24Start_StructOuter {
     u8 pad0[0x30];
-    struct func_80207FF0_StructInner *unk30;
+    struct obj054Kind24Start_StructInner *unk30;
 };
 
-struct func_80207FF0_StructArg1 {
-    struct func_80207FF0_StructOuter *o[4];
+struct obj054Kind24Start_StructArg1 {
+    struct obj054Kind24Start_StructOuter *o[4];
 };
 
-struct func_80207FF0_StructArg0 {
+struct obj054Kind24Start_StructArg0 {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x3C - 0x30];
@@ -1783,8 +1783,8 @@ extern f32 D_8021A840;
 extern u8 B_801BBBF0[];
 extern s32 D_80006214(void *);
 
-void func_80207FF0(struct func_80207FF0_StructArg0 *arg0, struct func_80207FF0_StructArg1 *arg1) {
-    struct func_802070F4_Local local;
+void obj054Kind24Start(struct obj054Kind24Start_StructArg0 *arg0, struct obj054Kind24Start_StructArg1 *arg1) {
+    struct obj054Kind15Start_Local local;
 
     local = D_80164F40;
     local.unk4 = 0x80000900;
@@ -1834,25 +1834,25 @@ void func_80207FF0(struct func_80207FF0_StructArg0 *arg0, struct func_80207FF0_S
 #undef D_80006214
 #undef D_80164F40
 #undef D_8021A840
-#undef func_802070F4_Local
+#undef obj054Kind15Start_Local
 
 
 
-#define B_801BBBF0 B_801BBBF0__func_8020829C
-#define D_80006214 D_80006214__func_8020829C
-#define D_80164F40 D_80164F40__func_8020829C
-#define D_8021A84C D_8021A84C__func_8020829C
-#define func_802070F4_Local func_802070F4_Local__func_8020829C
-struct func_802070F4_Local {
+#define B_801BBBF0 B_801BBBF0__obj054Kind25Start
+#define D_80006214 D_80006214__obj054Kind25Start
+#define D_80164F40 D_80164F40__obj054Kind25Start
+#define D_8021A84C D_8021A84C__obj054Kind25Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind25Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 
-struct func_8020829C_StructInner {
+struct obj054Kind25Start_StructInner {
     u8 pad0[0x10];
     u16 unk10;
     u16 unk12;
@@ -1875,16 +1875,16 @@ struct func_8020829C_StructInner {
     u8 unk4F;
 };
 
-struct func_8020829C_StructOuter {
+struct obj054Kind25Start_StructOuter {
     u8 pad0[0x30];
-    struct func_8020829C_StructInner *unk30;
+    struct obj054Kind25Start_StructInner *unk30;
 };
 
-struct func_8020829C_StructArg1 {
-    struct func_8020829C_StructOuter *o[4];
+struct obj054Kind25Start_StructArg1 {
+    struct obj054Kind25Start_StructOuter *o[4];
 };
 
-struct func_8020829C_StructArg0 {
+struct obj054Kind25Start_StructArg0 {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x3C - 0x30];
@@ -1905,8 +1905,8 @@ extern f32 D_8021A84C;
 extern u8 B_801BBBF0[];
 extern s32 D_80006214(void *);
 
-void func_8020829C(struct func_8020829C_StructArg0 *arg0, struct func_8020829C_StructArg1 *arg1) {
-    struct func_802070F4_Local local;
+void obj054Kind25Start(struct obj054Kind25Start_StructArg0 *arg0, struct obj054Kind25Start_StructArg1 *arg1) {
+    struct obj054Kind15Start_Local local;
 
     local = D_80164F40;
     local.unk4 = 0x80000900;
@@ -1956,21 +1956,21 @@ void func_8020829C(struct func_8020829C_StructArg0 *arg0, struct func_8020829C_S
 #undef D_80006214
 #undef D_80164F40
 #undef D_8021A84C
-#undef func_802070F4_Local
+#undef obj054Kind15Start_Local
 
-#define D_80006214 D_80006214__func_80208548
-#define D_80164F40 D_80164F40__func_80208548
-#define func_802070F4_Local func_802070F4_Local__func_80208548
-struct func_802070F4_Local {
+#define D_80006214 D_80006214__obj054Kind26Start
+#define D_80164F40 D_80164F40__obj054Kind26Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind26Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 
-struct func_80208548_StructInner {
+struct obj054Kind26Start_StructInner {
     u8 pad0[0x10];
     u16 unk10, unk12, unk14;
     u8 pad16[2];
@@ -1981,11 +1981,11 @@ struct func_80208548_StructInner {
     u8 pad34[0x14];
     u8 unk48, unk49, unk4A, unk4B, unk4C, unk4D, unk4E, unk4F;
 };
-struct func_80208548_StructOuter {
+struct obj054Kind26Start_StructOuter {
     u8 pad0[0x30];
-    struct func_80208548_StructInner *unk30;
+    struct obj054Kind26Start_StructInner *unk30;
 };
-struct func_80208548_StructArg {
+struct obj054Kind26Start_StructArg {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0xC];
@@ -2001,8 +2001,8 @@ struct func_80208548_StructArg {
 };
 extern s32 D_80006214(void *);
 
-void func_80208548(struct func_80208548_StructArg *arg0, struct func_80208548_StructOuter **arg1) {
-    struct func_802070F4_Local sp20 = D_80164F40;
+void obj054Kind26Start(struct obj054Kind26Start_StructArg *arg0, struct obj054Kind26Start_StructOuter **arg1) {
+    struct obj054Kind15Start_Local sp20 = D_80164F40;
 
     sp20.unk4 = 0x80000900;
     dobjCreate(arg0, &sp20);
@@ -2049,9 +2049,9 @@ void func_80208548(struct func_80208548_StructArg *arg0, struct func_80208548_St
 }
 #undef D_80006214
 #undef D_80164F40
-#undef func_802070F4_Local
+#undef obj054Kind15Start_Local
 
-struct func_802087F4_Struct1 {
+struct obj054Kind32Start_Struct1 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2075,15 +2075,15 @@ struct func_802087F4_Struct1 {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_802087F4_Struct2 {
+struct obj054Kind32Start_Struct2 {
     u8 pad0[0x30];
-    struct func_802087F4_Struct1 *unk30;
+    struct obj054Kind32Start_Struct1 *unk30;
 };
-struct func_802087F4_Struct3 {
-    struct func_802087F4_Struct2 *unk0;
-    struct func_802087F4_Struct2 *unk4;
+struct obj054Kind32Start_Struct3 {
+    struct obj054Kind32Start_Struct2 *unk0;
+    struct obj054Kind32Start_Struct2 *unk4;
 };
-struct func_802087F4_Struct4 {
+struct obj054Kind32Start_Struct4 {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x94 - 0x3E];
@@ -2095,20 +2095,20 @@ struct func_802087F4_Struct4 {
     u16 unkA4;
     s16 unkA6;
 };
-struct func_802087F4_Struct6 {
+struct obj054Kind32Start_Struct6 {
     s32 a, b, c, d;
 };
-struct func_802087F4_Struct5 {
+struct obj054Kind32Start_Struct5 {
     s32 a, b, c;
 };
 
-#define func_802087F4_Struct1 func_802087F4_Struct1__func_802087F4
-#define func_802087F4_Struct2 func_802087F4_Struct2__func_802087F4
-#define func_802087F4_Struct3 func_802087F4_Struct3__func_802087F4
-#define func_802087F4_Struct4 func_802087F4_Struct4__func_802087F4
-#define func_802087F4_Struct5 func_802087F4_Struct5__func_802087F4
-#define func_802087F4_Struct6 func_802087F4_Struct6__func_802087F4
-struct func_802087F4_Struct1 {
+#define obj054Kind32Start_Struct1 obj054Kind32Start_Struct1__obj054Kind32Start
+#define obj054Kind32Start_Struct2 obj054Kind32Start_Struct2__obj054Kind32Start
+#define obj054Kind32Start_Struct3 obj054Kind32Start_Struct3__obj054Kind32Start
+#define obj054Kind32Start_Struct4 obj054Kind32Start_Struct4__obj054Kind32Start
+#define obj054Kind32Start_Struct5 obj054Kind32Start_Struct5__obj054Kind32Start
+#define obj054Kind32Start_Struct6 obj054Kind32Start_Struct6__obj054Kind32Start
+struct obj054Kind32Start_Struct1 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2132,15 +2132,15 @@ struct func_802087F4_Struct1 {
     u8 unk4D;
     u8 unk4E;
 };
-struct func_802087F4_Struct2 {
+struct obj054Kind32Start_Struct2 {
     u8 pad0[0x30];
-    struct func_802087F4_Struct1 *unk30;
+    struct obj054Kind32Start_Struct1 *unk30;
 };
-struct func_802087F4_Struct3 {
-    struct func_802087F4_Struct2 *unk0;
-    struct func_802087F4_Struct2 *unk4;
+struct obj054Kind32Start_Struct3 {
+    struct obj054Kind32Start_Struct2 *unk0;
+    struct obj054Kind32Start_Struct2 *unk4;
 };
-struct func_802087F4_Struct4 {
+struct obj054Kind32Start_Struct4 {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x94 - 0x3E];
@@ -2152,17 +2152,17 @@ struct func_802087F4_Struct4 {
     u16 unkA4;
     s16 unkA6;
 };
-struct func_802087F4_Struct6 {
+struct obj054Kind32Start_Struct6 {
     s32 a, b, c, d;
 };
-struct func_802087F4_Struct5 {
+struct obj054Kind32Start_Struct5 {
     s32 a, b, c;
 };
 
-void func_802087F4(struct func_802087F4_Struct4 *arg0, struct func_802087F4_Struct3 *arg1)
+void obj054Kind32Start(struct obj054Kind32Start_Struct4 *arg0, struct obj054Kind32Start_Struct3 *arg1)
 {
-  struct func_802087F4_Struct6 sp;
-  sp = *((struct func_802087F4_Struct6 *) (&D_80164F40));
+  struct obj054Kind32Start_Struct6 sp;
+  sp = *((struct obj054Kind32Start_Struct6 *) (&D_80164F40));
   sp.b = 0x80000400;
   dobjCreate(arg0, &sp);
   sp.b = 0x80000400;
@@ -2194,25 +2194,25 @@ void func_802087F4(struct func_802087F4_Struct4 *arg0, struct func_802087F4_Stru
   arg0->unk3C = 0;
   arg0->unkA6 = randInt(0xA3);
 }
-#undef func_802087F4_Struct1
-#undef func_802087F4_Struct2
-#undef func_802087F4_Struct3
-#undef func_802087F4_Struct4
-#undef func_802087F4_Struct5
-#undef func_802087F4_Struct6
+#undef obj054Kind32Start_Struct1
+#undef obj054Kind32Start_Struct2
+#undef obj054Kind32Start_Struct3
+#undef obj054Kind32Start_Struct4
+#undef obj054Kind32Start_Struct5
+#undef obj054Kind32Start_Struct6
 
-#define D_80164F40 D_80164F40__func_80208B18
-#define func_802070F4_Local func_802070F4_Local__func_80208B18
-#define func_80208E30_Inner func_80208E30_Inner__func_80208B18
-#define func_80208E30_Outer func_80208E30_Outer__func_80208B18
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind33Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind33Start
+#define obj054Kind35Start_Inner obj054Kind35Start_Inner__obj054Kind33Start
+#define obj054Kind35Start_Outer obj054Kind35Start_Outer__obj054Kind33Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
-struct func_80208E30_Inner {
+extern struct obj054Kind15Start_Local D_80164F40;
+struct obj054Kind35Start_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2233,12 +2233,12 @@ struct func_80208E30_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80208E30_Outer {
+struct obj054Kind35Start_Outer {
     u8 pad0[0x30];
-    struct func_80208E30_Inner *unk30;
+    struct obj054Kind35Start_Inner *unk30;
 };
 
-struct func_80208B18_StructArg {
+struct obj054Kind33Start_StructArg {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[0x94 - 0x3E];
@@ -2250,8 +2250,8 @@ struct func_80208B18_StructArg {
     u16 unkA4;
 };
 
-void func_80208B18(struct func_80208B18_StructArg *arg0, struct func_80208E30_Outer **arg1) {
-    struct func_802070F4_Local sp20;
+void obj054Kind33Start(struct obj054Kind33Start_StructArg *arg0, struct obj054Kind35Start_Outer **arg1) {
+    struct obj054Kind15Start_Local sp20;
 
     sp20 = D_80164F40;
     sp20.unk4 = 0x80000900;
@@ -2276,24 +2276,24 @@ void func_80208B18(struct func_80208B18_StructArg *arg0, struct func_80208E30_Ou
     arg0->unk3C = 0;
 }
 #undef D_80164F40
-#undef func_802070F4_Local
-#undef func_80208E30_Inner
-#undef func_80208E30_Outer
+#undef obj054Kind15Start_Local
+#undef obj054Kind35Start_Inner
+#undef obj054Kind35Start_Outer
 
 
 
-#define D_80164F40 D_80164F40__func_80208CA4
-#define func_802070F4_Local func_802070F4_Local__func_80208CA4
-#define func_80208E30_Inner func_80208E30_Inner__func_80208CA4
-#define func_80208E30_Outer func_80208E30_Outer__func_80208CA4
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind34Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind34Start
+#define obj054Kind35Start_Inner obj054Kind35Start_Inner__obj054Kind34Start
+#define obj054Kind35Start_Outer obj054Kind35Start_Outer__obj054Kind34Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
-struct func_80208E30_Inner {
+extern struct obj054Kind15Start_Local D_80164F40;
+struct obj054Kind35Start_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2314,14 +2314,14 @@ struct func_80208E30_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80208E30_Outer {
+struct obj054Kind35Start_Outer {
     u8 pad0[0x30];
-    struct func_80208E30_Inner *unk30;
+    struct obj054Kind35Start_Inner *unk30;
 };
 
 
 
-struct func_80208CA4_StructArg {
+struct obj054Kind34Start_StructArg {
     u8 pad0[0x3C];
     s16 unk3C;
     u8 pad3E[0x94 - 0x3E];
@@ -2329,8 +2329,8 @@ struct func_80208CA4_StructArg {
     u16 unkA0, unkA2, unkA4;
 };
 
-void func_80208CA4(struct func_80208CA4_StructArg *arg0, struct func_80208E30_Outer **arg1) {
-    struct func_802070F4_Local local;
+void obj054Kind34Start(struct obj054Kind34Start_StructArg *arg0, struct obj054Kind35Start_Outer **arg1) {
+    struct obj054Kind15Start_Local local;
 
     local = D_80164F40;
     local.unk4 = 0x80000900;
@@ -2355,19 +2355,19 @@ void func_80208CA4(struct func_80208CA4_StructArg *arg0, struct func_80208E30_Ou
     arg0->unk3C = 0;
 }
 #undef D_80164F40
-#undef func_802070F4_Local
-#undef func_80208E30_Inner
-#undef func_80208E30_Outer
+#undef obj054Kind15Start_Local
+#undef obj054Kind35Start_Inner
+#undef obj054Kind35Start_Outer
 
 
-struct func_80208E30_Local {
+struct obj054Kind35Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
 
-struct func_80208E30_Inner {
+struct obj054Kind35Start_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2389,12 +2389,12 @@ struct func_80208E30_Inner {
     u8 unk4F;
 };
 
-struct func_80208E30_Outer {
+struct obj054Kind35Start_Outer {
     u8 pad0[0x30];
-    struct func_80208E30_Inner *unk30;
+    struct obj054Kind35Start_Inner *unk30;
 };
 
-struct func_80208E30_Arg0 {
+struct obj054Kind35Start_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x3C - 0x30];
@@ -2420,8 +2420,8 @@ struct func_80208E30_Arg0 {
 };
 
 
-void func_80208E30(struct func_80208E30_Arg0 *arg0, struct func_80208E30_Outer **arg1) {
-    struct func_802070F4_Local sp28;
+void obj054Kind35Start(struct obj054Kind35Start_Arg0 *arg0, struct obj054Kind35Start_Outer **arg1) {
+    struct obj054Kind15Start_Local sp28;
     s32 temp_v1;
     f32 temp_f0;
 
@@ -2462,14 +2462,14 @@ void func_80208E30(struct func_80208E30_Arg0 *arg0, struct func_80208E30_Outer *
 }
 
 
-struct func_80209004_Local {
+struct obj054Kind36Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
 
-struct func_80209004_Inner {
+struct obj054Kind36Start_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2491,12 +2491,12 @@ struct func_80209004_Inner {
     u8 unk4F;
 };
 
-struct func_80209004_Outer {
+struct obj054Kind36Start_Outer {
     u8 pad0[0x30];
-    struct func_80209004_Inner *unk30;
+    struct obj054Kind36Start_Inner *unk30;
 };
 
-struct func_80209004_Arg0 {
+struct obj054Kind36Start_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x3C - 0x30];
@@ -2522,8 +2522,8 @@ struct func_80209004_Arg0 {
 };
 
 
-void func_80209004(struct func_80209004_Arg0 *arg0, struct func_80209004_Outer **arg1) {
-    struct func_802070F4_Local sp28;
+void obj054Kind36Start(struct obj054Kind36Start_Arg0 *arg0, struct obj054Kind36Start_Outer **arg1) {
+    struct obj054Kind15Start_Local sp28;
     s32 temp_v1;
     f32 temp_f0;
 
@@ -2564,14 +2564,14 @@ void func_80209004(struct func_80209004_Arg0 *arg0, struct func_80209004_Outer *
 }
 
 
-struct func_802091D8_Local {
+struct obj054Kind37Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
 
-struct func_802091D8_Inner {
+struct obj054Kind37Start_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2593,12 +2593,12 @@ struct func_802091D8_Inner {
     u8 unk4F;
 };
 
-struct func_802091D8_Outer {
+struct obj054Kind37Start_Outer {
     u8 pad0[0x30];
-    struct func_802091D8_Inner *unk30;
+    struct obj054Kind37Start_Inner *unk30;
 };
 
-struct func_802091D8_Arg0 {
+struct obj054Kind37Start_Arg0 {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad30[0x3C - 0x30];
@@ -2624,8 +2624,8 @@ struct func_802091D8_Arg0 {
 };
 
 
-void func_802091D8(struct func_802091D8_Arg0 *arg0, struct func_802091D8_Outer **arg1) {
-    struct func_802070F4_Local sp28;
+void obj054Kind37Start(struct obj054Kind37Start_Arg0 *arg0, struct obj054Kind37Start_Outer **arg1) {
+    struct obj054Kind15Start_Local sp28;
     s32 temp_v1;
     f32 temp_f0;
 
@@ -2667,18 +2667,18 @@ void func_802091D8(struct func_802091D8_Arg0 *arg0, struct func_802091D8_Outer *
 
 
 
-#define D_80164F40 D_80164F40__func_802093AC
-#define func_802070F4_Local func_802070F4_Local__func_802093AC
-struct func_802070F4_Local {
+#define D_80164F40 D_80164F40__obj054Kind38Start
+#define obj054Kind15Start_Local obj054Kind15Start_Local__obj054Kind38Start
+struct obj054Kind15Start_Local {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
 };
-extern struct func_802070F4_Local D_80164F40;
+extern struct obj054Kind15Start_Local D_80164F40;
 
 
-struct func_802093AC_StructInner {
+struct obj054Kind38Start_StructInner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2703,14 +2703,14 @@ struct func_802093AC_StructInner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_802093AC_StructOuter {
-    struct func_802093AC_StructInner *unk30_pad[0x30 / 4];
+struct obj054Kind38Start_StructOuter {
+    struct obj054Kind38Start_StructInner *unk30_pad[0x30 / 4];
 };
-struct func_802093AC_StructItem {
+struct obj054Kind38Start_StructItem {
     u8 pad0[0x30];
-    struct func_802093AC_StructInner *unk30;
+    struct obj054Kind38Start_StructInner *unk30;
 };
-struct func_802093AC_StructArg0 {
+struct obj054Kind38Start_StructArg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[0x94 - 0x3E];
@@ -2724,10 +2724,10 @@ struct func_802093AC_StructArg0 {
     s32 unkA8;
 };
 
-void func_802093AC(struct func_802093AC_StructArg0 *arg0, struct func_802093AC_StructItem **arg1)
+void obj054Kind38Start(struct obj054Kind38Start_StructArg0 *arg0, struct obj054Kind38Start_StructItem **arg1)
 {
   {
-    struct func_802070F4_Local sp20 = D_80164F40;
+    struct obj054Kind15Start_Local sp20 = D_80164F40;
     sp20.unk4 = 0x80000900;
     dobjCreate(arg0, &sp20);
     sp20.unk4 = 0x80000600;
@@ -2771,35 +2771,35 @@ void func_802093AC(struct func_802093AC_StructArg0 *arg0, struct func_802093AC_S
   }
 }
 #undef D_80164F40
-#undef func_802070F4_Local
+#undef obj054Kind15Start_Local
 
 
 
-#define D_801BBCD0 D_801BBCD0__func_80209698
-#define D_801BCAE0 D_801BCAE0__func_80209698
-#define sndPlay sndPlay__func_80209698
-#define func_8010843C func_8010843C__func_80209698
-#define func_80126944 func_80126944__func_80209698
-#define randInt randInt__func_80209698
-#define roomGetStartRoom roomGetStartRoom__func_80209698
-#define func_801C3D20 func_801C3D20__func_80209698
-#define func_801FCF98 func_801FCF98__func_80209698
-#define func_801FD4F4 func_801FD4F4__func_80209698
-#define func_801FD68C func_801FD68C__func_80209698
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80209698
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80209698
-#define func_8020FB98_Struct func_8020FB98_Struct__func_80209698
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind00Step
+#define D_801BCAE0 D_801BCAE0__obj054Kind00Step
+#define sndPlay sndPlay__obj054Kind00Step
+#define func_8010843C func_8010843C__obj054Kind00Step
+#define func_80126944 func_80126944__obj054Kind00Step
+#define randInt randInt__obj054Kind00Step
+#define roomGetStartRoom roomGetStartRoom__obj054Kind00Step
+#define func_801C3D20 func_801C3D20__obj054Kind00Step
+#define func_801FCF98 func_801FCF98__obj054Kind00Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind00Step
+#define func_801FD68C func_801FD68C__obj054Kind00Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind00Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind00Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind00Step
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern s32 randInt();
 extern u16 roomGetStartRoom();
 extern s32 func_801C3D20(f32, f32, f32);
@@ -2832,12 +2832,12 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 
 
-struct func_80209698_Inner {
+struct obj054Kind00Step_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -2852,13 +2852,13 @@ struct func_80209698_Inner {
     u8 pad24[0x4B - 0x24];
     u8 unk4B;
 };
-struct func_80209698_Outer {
+struct obj054Kind00Step_Outer {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    struct func_80209698_Inner *unk30;
+    struct obj054Kind00Step_Inner *unk30;
 };
-struct func_80209698_Arg0 {
+struct obj054Kind00Step_Arg0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -2882,7 +2882,7 @@ struct func_80209698_Arg0 {
     s16 unkAE;
     u8 unkB0;
 };
-struct func_80209698_Global {
+struct obj054Kind00Step_Global {
     u8 pad0[0x35C];
     f32 unk35C;
     f32 unk360;
@@ -2894,7 +2894,7 @@ extern s32 func_80126944(void);
 extern s32 func_801FD4F4(s16, s16, s32);
 extern u16 D_801BCAE0;
 
-s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **arg1) {
+s32 obj054Kind00Step(struct obj054Kind00Step_Arg0 *arg0, struct obj054Kind00Step_Outer **arg1) {
     s32 b;
     f32 dx;
     f32 dz;
@@ -3080,8 +3080,8 @@ s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **
         }
         if (func_8010843C(arg0->unk94, arg0->unk98, arg0->unk9C, func_8001EAD0(ang) * d + arg0->unk94, arg0->unk98,
                           func_8001EB64(ang) * d + arg0->unk9C) != 0) {
-            ang = func_8001EF38(((struct func_80209698_Global *)D_801BBBF0)->unk35C,
-                                ((struct func_80209698_Global *)D_801BBBF0)->unk364);
+            ang = func_8001EF38(((struct obj054Kind00Step_Global *)D_801BBBF0)->unk35C,
+                                ((struct obj054Kind00Step_Global *)D_801BBBF0)->unk364);
             arg0->unk40 = (f64)func_8001EAD0(ang);
             arg0->unk48 = (f64)func_8001EB64(ang);
         }
@@ -3117,7 +3117,7 @@ s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **
         func_80129FB8(arg1[3]->unk30->unk4, arg1[3]->unk30->unk8, arg1[3]->unk30->unkC, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0,
                       0xC8, 0xC8, 0xC8, 0x8C, -6, 0.03f, 1, 0);
     }
-    hit = func_801FD68C((func_8020FB98_Struct *)arg0);
+    hit = func_801FD68C((obj054Kind24Step_Struct *)arg0);
     if (hit != 0) {
         if (arg0->unk90 != 7 && arg0->unk90 != 0) {
             arg0->unkB0--;
@@ -3179,30 +3179,30 @@ s32 func_80209698(struct func_80209698_Arg0 *arg0, struct func_80209698_Outer **
 #undef func_801FCF98
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 
 
 
-#define B_801BBBF0 B_801BBBF0__func_8020A7D4
-#define B_801BBCD0 B_801BBCD0__func_8020A7D4
-#define D_8017B710 D_8017B710__func_8020A7D4
-#define D_80217C68 D_80217C68__func_8020A7D4
-#define dobjSetPriority dobjSetPriority__func_8020A7D4
-#define func_8001EF38 func_8001EF38__func_8020A7D4
-#define func_8010843C func_8010843C__func_8020A7D4
-#define randInt randInt__func_8020A7D4
-#define roomGetStartRoom roomGetStartRoom__func_8020A7D4
-#define func_801C3D20 func_801C3D20__func_8020A7D4
-#define func_801FCF98 func_801FCF98__func_8020A7D4
-#define func_801FD284 func_801FD284__func_8020A7D4
-#define func_801FD4F4 func_801FD4F4__func_8020A7D4
-#define func_801FD68C func_801FD68C__func_8020A7D4
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020A7D4
-#define func_80212A28 func_80212A28__func_8020A7D4
-#define func_80212A28_Struct func_80212A28_Struct__func_8020A7D4
-#define func_80212A48 func_80212A48__func_8020A7D4
+#define B_801BBBF0 B_801BBBF0__obj054Kind01Step
+#define B_801BBCD0 B_801BBCD0__obj054Kind01Step
+#define D_8017B710 D_8017B710__obj054Kind01Step
+#define D_80217C68 D_80217C68__obj054Kind01Step
+#define dobjSetPriority dobjSetPriority__obj054Kind01Step
+#define func_8001EF38 func_8001EF38__obj054Kind01Step
+#define func_8010843C func_8010843C__obj054Kind01Step
+#define randInt randInt__obj054Kind01Step
+#define roomGetStartRoom roomGetStartRoom__obj054Kind01Step
+#define func_801C3D20 func_801C3D20__obj054Kind01Step
+#define func_801FCF98 func_801FCF98__obj054Kind01Step
+#define func_801FD284 func_801FD284__obj054Kind01Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind01Step
+#define func_801FD68C func_801FD68C__obj054Kind01Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind01Step
+#define func_80212A28 func_80212A28__obj054Kind01Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind01Step
+#define func_80212A48 func_80212A48__obj054Kind01Step
 extern s32 randInt();
 extern u16 roomGetStartRoom();
 extern s32 func_801C3D20(f32, f32, f32);
@@ -3235,9 +3235,9 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -3246,26 +3246,26 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
 
-typedef struct func_8020A7D4_StructA {
+typedef struct obj054Kind01Step_StructA {
     u8 pad0[0x3C]; u16 timer; u8 pad3E[2];
     f32 vx, vy, vz; u8 pad4C[0x44];
     u8 state, kind; s16 turn; f32 x, y, z;
     u16 ax; s16 angle; u16 az; u8 padA6[6];
     u8 flags; u8 padAD[3]; u8 health;
-} func_8020A7D4_StructA;
-typedef struct func_8020A7D4_StructI {
+} obj054Kind01Step_StructA;
+typedef struct obj054Kind01Step_StructI {
     u8 pad0[4]; f32 x,y,z; s16 ax,ay,az; u8 pad16[2];
     f32 sx,sy,sz; s32 flags; u8 pad28[8]; s32 data;
     u8 pad34[0x14]; u8 r,g,b,a,r2,g2,b2,a2;
-} func_8020A7D4_StructI;
-typedef struct func_8020A7D4_StructO {
+} obj054Kind01Step_StructI;
+typedef struct obj054Kind01Step_StructO {
     u8 pad0[0x22]; u8 visible; u8 pad23[9];
-    func_8020A7D4_StructI *pos;
-    func_8020A7D4_StructI *model;
-} func_8020A7D4_StructO;
+    obj054Kind01Step_StructI *pos;
+    obj054Kind01Step_StructI *model;
+} obj054Kind01Step_StructO;
 extern u8 D_8017B710[];
 extern u8 B_801BBBF0[];
-extern func_8020A7D4_StructO *B_801BBCD0;
+extern obj054Kind01Step_StructO *B_801BBCD0;
 extern u16 D_80217C68[];
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
 extern s16 func_8001EF38(f32,f32);
@@ -3314,31 +3314,31 @@ extern void dobjSetPriority(void *,s32);
 #undef func_801FD284
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020FB98_Struct
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define B_801BBBF0 B_801BBBF0__func_8020A7D4_1343dc0a
-#define B_801BBCD0 B_801BBCD0__func_8020A7D4_1343dc0a
-#define D_8017B710 D_8017B710__func_8020A7D4_1343dc0a
-#define D_80217C68 D_80217C68__func_8020A7D4_1343dc0a
-#define dobjSetPriority dobjSetPriority__func_8020A7D4_1343dc0a
-#define func_8001EF38 func_8001EF38__func_8020A7D4_1343dc0a
-#define func_8010843C func_8010843C__func_8020A7D4_1343dc0a
-#define randInt randInt__func_8020A7D4_1343dc0a
-#define roomGetStartRoom roomGetStartRoom__func_8020A7D4_1343dc0a
-#define func_801C3D20 func_801C3D20__func_8020A7D4_1343dc0a
-#define func_801FCF98 func_801FCF98__func_8020A7D4_1343dc0a
-#define func_801FD284 func_801FD284__func_8020A7D4_1343dc0a
-#define func_801FD4F4 func_801FD4F4__func_8020A7D4_1343dc0a
-#define func_801FD68C func_801FD68C__func_8020A7D4_1343dc0a
-#define func_8020A7D4_StructA func_8020A7D4_StructA__func_8020A7D4_1343dc0a
-#define func_8020A7D4_StructI func_8020A7D4_StructI__func_8020A7D4_1343dc0a
-#define func_8020A7D4_StructO func_8020A7D4_StructO__func_8020A7D4_1343dc0a
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020A7D4_1343dc0a
-#define func_80212A28 func_80212A28__func_8020A7D4_1343dc0a
-#define func_80212A28_Struct func_80212A28_Struct__func_8020A7D4_1343dc0a
-#define func_80212A48 func_80212A48__func_8020A7D4_1343dc0a
+#define B_801BBBF0 B_801BBBF0__obj054Kind01Step_1343dc0a
+#define B_801BBCD0 B_801BBCD0__obj054Kind01Step_1343dc0a
+#define D_8017B710 D_8017B710__obj054Kind01Step_1343dc0a
+#define D_80217C68 D_80217C68__obj054Kind01Step_1343dc0a
+#define dobjSetPriority dobjSetPriority__obj054Kind01Step_1343dc0a
+#define func_8001EF38 func_8001EF38__obj054Kind01Step_1343dc0a
+#define func_8010843C func_8010843C__obj054Kind01Step_1343dc0a
+#define randInt randInt__obj054Kind01Step_1343dc0a
+#define roomGetStartRoom roomGetStartRoom__obj054Kind01Step_1343dc0a
+#define func_801C3D20 func_801C3D20__obj054Kind01Step_1343dc0a
+#define func_801FCF98 func_801FCF98__obj054Kind01Step_1343dc0a
+#define func_801FD284 func_801FD284__obj054Kind01Step_1343dc0a
+#define func_801FD4F4 func_801FD4F4__obj054Kind01Step_1343dc0a
+#define func_801FD68C func_801FD68C__obj054Kind01Step_1343dc0a
+#define obj054Kind01Step_StructA obj054Kind01Step_StructA__obj054Kind01Step_1343dc0a
+#define obj054Kind01Step_StructI obj054Kind01Step_StructI__obj054Kind01Step_1343dc0a
+#define obj054Kind01Step_StructO obj054Kind01Step_StructO__obj054Kind01Step_1343dc0a
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind01Step_1343dc0a
+#define func_80212A28 func_80212A28__obj054Kind01Step_1343dc0a
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind01Step_1343dc0a
+#define func_80212A48 func_80212A48__obj054Kind01Step_1343dc0a
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -3368,9 +3368,9 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -3383,26 +3383,26 @@ extern u16 roomGetStartRoom();
 extern s32 func_801C3D20(f32, f32, f32);
 
 
-typedef struct func_8020A7D4_StructA {
+typedef struct obj054Kind01Step_StructA {
     u8 pad0[0x3C]; u16 timer; u8 pad3E[2];
     f32 vx, vy, vz; u8 pad4C[0x44];
     u8 state, kind; s16 turn; f32 x, y, z;
     u16 ax; s16 angle; u16 az; u8 padA6[6];
     u8 flags; u8 padAD[3]; u8 health;
-} func_8020A7D4_StructA;
-typedef struct func_8020A7D4_StructI {
+} obj054Kind01Step_StructA;
+typedef struct obj054Kind01Step_StructI {
     u8 pad0[4]; f32 x,y,z; s16 ax,ay,az; u8 pad16[2];
     f32 sx,sy,sz; s32 flags; u8 pad28[8]; s32 data;
     u8 pad34[0x14]; u8 r,g,b,a,r2,g2,b2,a2;
-} func_8020A7D4_StructI;
-typedef struct func_8020A7D4_StructO {
+} obj054Kind01Step_StructI;
+typedef struct obj054Kind01Step_StructO {
     u8 pad0[0x22]; u8 visible; u8 pad23[9];
-    func_8020A7D4_StructI *pos;
-    func_8020A7D4_StructI *model;
-} func_8020A7D4_StructO;
+    obj054Kind01Step_StructI *pos;
+    obj054Kind01Step_StructI *model;
+} obj054Kind01Step_StructO;
 extern u8 D_8017B710[];
 extern u8 B_801BBBF0[];
-extern func_8020A7D4_StructO *B_801BBCD0;
+extern obj054Kind01Step_StructO *B_801BBCD0;
 extern u16 D_80217C68[];
 extern s32 func_8010843C(f32,f32,f32,f32,f32,f32);
 extern s16 func_8001EF38(f32,f32);
@@ -3451,28 +3451,28 @@ extern void dobjSetPriority(void *,s32);
 #undef func_801FD284
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020FB98_Struct
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define B_801BBBF0 B_801BBBF0__func_8020A7D4_79045e83
-#define B_801BBCD0 B_801BBCD0__func_8020A7D4_79045e83
-#define D_8017B710 D_8017B710__func_8020A7D4_79045e83
-#define D_80217C68 D_80217C68__func_8020A7D4_79045e83
-#define dobjSetPriority dobjSetPriority__func_8020A7D4_79045e83
-#define func_8001EF38 func_8001EF38__func_8020A7D4_79045e83
-#define func_8010843C func_8010843C__func_8020A7D4_79045e83
-#define randInt randInt__func_8020A7D4_79045e83
-#define roomGetStartRoom roomGetStartRoom__func_8020A7D4_79045e83
-#define func_801C3D20 func_801C3D20__func_8020A7D4_79045e83
-#define func_801FCF98 func_801FCF98__func_8020A7D4_79045e83
-#define func_801FD284 func_801FD284__func_8020A7D4_79045e83
-#define func_801FD4F4 func_801FD4F4__func_8020A7D4_79045e83
-#define func_801FD68C func_801FD68C__func_8020A7D4_79045e83
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020A7D4_79045e83
-#define func_80212A28 func_80212A28__func_8020A7D4_79045e83
-#define func_80212A28_Struct func_80212A28_Struct__func_8020A7D4_79045e83
-#define func_80212A48 func_80212A48__func_8020A7D4_79045e83
+#define B_801BBBF0 B_801BBBF0__obj054Kind01Step_79045e83
+#define B_801BBCD0 B_801BBCD0__obj054Kind01Step_79045e83
+#define D_8017B710 D_8017B710__obj054Kind01Step_79045e83
+#define D_80217C68 D_80217C68__obj054Kind01Step_79045e83
+#define dobjSetPriority dobjSetPriority__obj054Kind01Step_79045e83
+#define func_8001EF38 func_8001EF38__obj054Kind01Step_79045e83
+#define func_8010843C func_8010843C__obj054Kind01Step_79045e83
+#define randInt randInt__obj054Kind01Step_79045e83
+#define roomGetStartRoom roomGetStartRoom__obj054Kind01Step_79045e83
+#define func_801C3D20 func_801C3D20__obj054Kind01Step_79045e83
+#define func_801FCF98 func_801FCF98__obj054Kind01Step_79045e83
+#define func_801FD284 func_801FD284__obj054Kind01Step_79045e83
+#define func_801FD4F4 func_801FD4F4__obj054Kind01Step_79045e83
+#define func_801FD68C func_801FD68C__obj054Kind01Step_79045e83
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind01Step_79045e83
+#define func_80212A28 func_80212A28__obj054Kind01Step_79045e83
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind01Step_79045e83
+#define func_80212A48 func_80212A48__obj054Kind01Step_79045e83
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -3502,10 +3502,10 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
 extern u16 func_801FD284(s16, s16, f32);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -3572,7 +3572,7 @@ extern void dobjSetPriority(void *,s32);
     b[1]->model->sz = 1.0f; b[1]->model->sx = b[1]->model->sy = b[1]->model->sz; \
     dobjSetPriority(b[1],0x80000A00)
 
-s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
+s32 obj054Kind01Step(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 {
     s16 angle;
     f32 dx, dz;
@@ -3753,28 +3753,28 @@ s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 #undef func_801FD284
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020FB98_Struct
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define B_801BBBF0 B_801BBBF0__func_8020A7D4_1343dc0a
-#define B_801BBCD0 B_801BBCD0__func_8020A7D4_1343dc0a
-#define D_8017B710 D_8017B710__func_8020A7D4_1343dc0a
-#define D_80217C68 D_80217C68__func_8020A7D4_1343dc0a
-#define dobjSetPriority dobjSetPriority__func_8020A7D4_1343dc0a
-#define func_8001EF38 func_8001EF38__func_8020A7D4_1343dc0a
-#define func_8010843C func_8010843C__func_8020A7D4_1343dc0a
-#define randInt randInt__func_8020A7D4_1343dc0a
-#define roomGetStartRoom roomGetStartRoom__func_8020A7D4_1343dc0a
-#define func_801C3D20 func_801C3D20__func_8020A7D4_1343dc0a
-#define func_801FCF98 func_801FCF98__func_8020A7D4_1343dc0a
-#define func_801FD284 func_801FD284__func_8020A7D4_1343dc0a
-#define func_801FD4F4 func_801FD4F4__func_8020A7D4_1343dc0a
-#define func_801FD68C func_801FD68C__func_8020A7D4_1343dc0a
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020A7D4_1343dc0a
-#define func_80212A28 func_80212A28__func_8020A7D4_1343dc0a
-#define func_80212A28_Struct func_80212A28_Struct__func_8020A7D4_1343dc0a
-#define func_80212A48 func_80212A48__func_8020A7D4_1343dc0a
+#define B_801BBBF0 B_801BBBF0__obj054Kind01Step_1343dc0a
+#define B_801BBCD0 B_801BBCD0__obj054Kind01Step_1343dc0a
+#define D_8017B710 D_8017B710__obj054Kind01Step_1343dc0a
+#define D_80217C68 D_80217C68__obj054Kind01Step_1343dc0a
+#define dobjSetPriority dobjSetPriority__obj054Kind01Step_1343dc0a
+#define func_8001EF38 func_8001EF38__obj054Kind01Step_1343dc0a
+#define func_8010843C func_8010843C__obj054Kind01Step_1343dc0a
+#define randInt randInt__obj054Kind01Step_1343dc0a
+#define roomGetStartRoom roomGetStartRoom__obj054Kind01Step_1343dc0a
+#define func_801C3D20 func_801C3D20__obj054Kind01Step_1343dc0a
+#define func_801FCF98 func_801FCF98__obj054Kind01Step_1343dc0a
+#define func_801FD284 func_801FD284__obj054Kind01Step_1343dc0a
+#define func_801FD4F4 func_801FD4F4__obj054Kind01Step_1343dc0a
+#define func_801FD68C func_801FD68C__obj054Kind01Step_1343dc0a
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind01Step_1343dc0a
+#define func_80212A28 func_80212A28__obj054Kind01Step_1343dc0a
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind01Step_1343dc0a
+#define func_80212A48 func_80212A48__obj054Kind01Step_1343dc0a
 #undef A7D4_RESTORE
 #undef A7D4_FLASH
 #undef A7D4_FINISH
@@ -3792,31 +3792,31 @@ s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 #undef func_801FD284
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020A7D4_StructA
-#undef func_8020A7D4_StructI
-#undef func_8020A7D4_StructO
-#undef func_8020FB98_Struct
+#undef obj054Kind01Step_StructA
+#undef obj054Kind01Step_StructI
+#undef obj054Kind01Step_StructO
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define B_801BBBF0 B_801BBBF0__func_8020A7D4
-#define B_801BBCD0 B_801BBCD0__func_8020A7D4
-#define D_8017B710 D_8017B710__func_8020A7D4
-#define D_80217C68 D_80217C68__func_8020A7D4
-#define dobjSetPriority dobjSetPriority__func_8020A7D4
-#define func_8001EF38 func_8001EF38__func_8020A7D4
-#define func_8010843C func_8010843C__func_8020A7D4
-#define randInt randInt__func_8020A7D4
-#define roomGetStartRoom roomGetStartRoom__func_8020A7D4
-#define func_801C3D20 func_801C3D20__func_8020A7D4
-#define func_801FCF98 func_801FCF98__func_8020A7D4
-#define func_801FD284 func_801FD284__func_8020A7D4
-#define func_801FD4F4 func_801FD4F4__func_8020A7D4
-#define func_801FD68C func_801FD68C__func_8020A7D4
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020A7D4
-#define func_80212A28 func_80212A28__func_8020A7D4
-#define func_80212A28_Struct func_80212A28_Struct__func_8020A7D4
-#define func_80212A48 func_80212A48__func_8020A7D4
+#define B_801BBBF0 B_801BBBF0__obj054Kind01Step
+#define B_801BBCD0 B_801BBCD0__obj054Kind01Step
+#define D_8017B710 D_8017B710__obj054Kind01Step
+#define D_80217C68 D_80217C68__obj054Kind01Step
+#define dobjSetPriority dobjSetPriority__obj054Kind01Step
+#define func_8001EF38 func_8001EF38__obj054Kind01Step
+#define func_8010843C func_8010843C__obj054Kind01Step
+#define randInt randInt__obj054Kind01Step
+#define roomGetStartRoom roomGetStartRoom__obj054Kind01Step
+#define func_801C3D20 func_801C3D20__obj054Kind01Step
+#define func_801FCF98 func_801FCF98__obj054Kind01Step
+#define func_801FD284 func_801FD284__obj054Kind01Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind01Step
+#define func_801FD68C func_801FD68C__obj054Kind01Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind01Step
+#define func_80212A28 func_80212A28__obj054Kind01Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind01Step
+#define func_80212A48 func_80212A48__obj054Kind01Step
 #undef RESTORE
 #undef FLASH
 #undef FINISH
@@ -3834,13 +3834,13 @@ s32 func_8020A7D4(func_8020CRAWLER_StructA *a, func_8020CRAWLER_StructO **b)
 #undef func_801FD284
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020FB98_Struct
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
 
 
-struct func_8020BCE0_Struct {
+struct obj054Kind02Step_Struct {
     u8 pad0[0x40];
     f32 unk40;
     f32 unk44;
@@ -3857,11 +3857,11 @@ struct func_8020BCE0_Struct {
 };
 
 
-#define roomGetStartRoom roomGetStartRoom__func_8020BCE0
-#define func_8020BCE0_Struct func_8020BCE0_Struct__func_8020BCE0
+#define roomGetStartRoom roomGetStartRoom__obj054Kind02Step
+#define obj054Kind02Step_Struct obj054Kind02Step_Struct__obj054Kind02Step
 
 
-struct func_8020BCE0_Struct {
+struct obj054Kind02Step_Struct {
     u8 pad0[0x40];
     f32 unk40;
     f32 unk44;
@@ -3878,13 +3878,13 @@ struct func_8020BCE0_Struct {
 };
 extern u16 roomGetStartRoom();
 
-s32 func_8020BCE0(struct func_8020BCE0_Struct *arg0, s32 arg1) {
+s32 obj054Kind02Step(struct obj054Kind02Step_Struct *arg0, s32 arg1) {
     u16 sp60[8];
     s32 r;
     f32 z;
 
     z = 0.0f;
-    if (func_801FD5BC(arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
+    if (obj054OutOfRange(arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
         return 0;
     }
     if (func_80150584() == 0) {
@@ -3911,10 +3911,10 @@ s32 func_8020BCE0(struct func_8020BCE0_Struct *arg0, s32 arg1) {
     return 1;
 }
 #undef roomGetStartRoom
-#undef func_8020BCE0_Struct
+#undef obj054Kind02Step_Struct
 
 
-s32 func_8020C030(u8 *arg0, u8 **arg1) {
+s32 obj054Kind03Step(u8 *arg0, u8 **arg1) {
     u8 *temp_v0;
 
     *(f32 *) (*(u8 **) (*arg1 + 0x30) + 0x4) = *(f32 *) (arg0 + 0x94);
@@ -3930,7 +3930,7 @@ s32 func_8020C030(u8 *arg0, u8 **arg1) {
 
 
 
-struct func_8020C0A0_Inner {
+struct obj054Kind04Step_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -3942,21 +3942,21 @@ struct func_8020C0A0_Inner {
     u8 unk4B;
 };
 
-struct func_8020C0A0_Outer {
+struct obj054Kind04Step_Outer {
     u8 pad0[0x30];
-    struct func_8020C0A0_Inner *unk30;
+    struct obj054Kind04Step_Inner *unk30;
 };
 
-struct func_8020C0A0_Arg0 {
+struct obj054Kind04Step_Arg0 {
     u8 pad0[0x94];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
 };
 
-s32 func_8020C0A0(struct func_8020C0A0_Arg0 *arg0, struct func_8020C0A0_Outer **arg1) {
+s32 obj054Kind04Step(struct obj054Kind04Step_Arg0 *arg0, struct obj054Kind04Step_Outer **arg1) {
     f64 k;
-    struct func_8020C0A0_Inner *temp_v0;
+    struct obj054Kind04Step_Inner *temp_v0;
 
     k = (0.005);
     temp_v0 = (*arg1)->unk30;
@@ -3974,13 +3974,13 @@ s32 func_8020C0A0(struct func_8020C0A0_Arg0 *arg0, struct func_8020C0A0_Outer **
     return 1;
 }
 
-struct func_8020C150_In { u8 pad0[0x18]; f32 unk18; f32 unk1C; };
-struct func_8020C150_Out { u8 pad0[0x30]; struct func_8020C150_In *unk30; };
-struct func_8020C150_A0 { u8 pad0[0x3C]; u16 unk3C; u8 pad3E[0x90-0x3E]; u8 unk90; u8 pad91[3]; f32 unk94; f32 unk98; f32 unk9C; };
+struct obj054Kind05Step_In { u8 pad0[0x18]; f32 unk18; f32 unk1C; };
+struct obj054Kind05Step_Out { u8 pad0[0x30]; struct obj054Kind05Step_In *unk30; };
+struct obj054Kind05Step_A0 { u8 pad0[0x3C]; u16 unk3C; u8 pad3E[0x90-0x3E]; u8 unk90; u8 pad91[3]; f32 unk94; f32 unk98; f32 unk9C; };
 
-s32 func_8020C150(struct func_8020C150_A0 *arg0, struct func_8020C150_Out **arg1) {
+s32 obj054Kind05Step(struct obj054Kind05Step_A0 *arg0, struct obj054Kind05Step_Out **arg1) {
     s32 st;
-    struct func_8020C150_In *p;
+    struct obj054Kind05Step_In *p;
     if ((st = arg0->unk90) == 2) goto c2;
     if (st != 4) goto def;
     goto c4;
@@ -4015,23 +4015,23 @@ def:
     return 1;
 }
 
-#define D_801BBCD0 D_801BBCD0__func_8020C39C
-#define D_80217CB0 D_80217CB0__func_8020C39C
-#define func_801C3D20 func_801C3D20__func_8020C39C
+#define D_801BBCD0 D_801BBCD0__obj054Kind06Step
+#define D_80217CB0 D_80217CB0__obj054Kind06Step
+#define func_801C3D20 func_801C3D20__obj054Kind06Step
 
-struct func_8020C39C_StructInner {
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructOuter {
+struct obj054Kind06Step_StructOuter {
     u8 pad0[0x22];
     u8 active;
     u8 pad23[0xD];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-struct func_8020C39C_StructActor {
+struct obj054Kind06Step_StructActor {
     u8 pad0[0x3C];
     u16 timer;
     u8 pad3E[0x52];
@@ -4039,17 +4039,17 @@ struct func_8020C39C_StructActor {
     u8 pad91[3];
     f32 x, y, z;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern u16 D_80217CB0[];
 extern s32 func_801C3D20(f32, f32, f32);
 
-s32 func_8020C39C(struct func_8020C39C_StructActor *arg0, struct func_8020C39C_StructOuter **arg1) {
+s32 obj054Kind06Step(struct obj054Kind06Step_StructActor *arg0, struct obj054Kind06Step_StructOuter **arg1) {
     s32 old;
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
     s32 state;
 
     state = arg0->state;
@@ -4098,27 +4098,27 @@ end:
 #undef D_80217CB0
 #undef func_801C3D20
 
-#define D_801BBCD0 D_801BBCD0__func_8020C61C
-#define randInt randInt__func_8020C61C
-#define func_801C3B94 func_801C3B94__func_8020C61C
-#define func_801C3BA0 func_801C3BA0__func_8020C61C
-#define func_80206598_Inner func_80206598_Inner__func_8020C61C
-#define func_80206598_Outer func_80206598_Outer__func_8020C61C
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020C61C
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020C61C
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind07Step
+#define randInt randInt__obj054Kind07Step
+#define func_801C3B94 func_801C3B94__obj054Kind07Step
+#define func_801C3BA0 func_801C3BA0__obj054Kind07Step
+#define obj054Kind01Start_Inner obj054Kind01Start_Inner__obj054Kind07Step
+#define obj054Kind01Start_Outer obj054Kind01Start_Outer__obj054Kind07Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind07Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind07Step
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern s32 randInt();
-struct func_80206598_Inner {
+struct obj054Kind01Start_Inner {
     u8 pad0[0x18];
     f32 unk18;
     f32 unk1C;
@@ -4132,13 +4132,13 @@ struct func_80206598_Inner {
     u8 unk4E;
     u8 unk4F;
 };
-struct func_80206598_Outer {
+struct obj054Kind01Start_Outer {
     u8 pad0[0x30];
-    struct func_80206598_Inner *unk30;
+    struct obj054Kind01Start_Inner *unk30;
 };
 
 
-struct func_8020C61C_StructActor {
+struct obj054Kind07Step_StructActor {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[0x52];
@@ -4154,8 +4154,8 @@ extern void func_801C3B94(s32);
 
 #define COUNT (*(u16 *)&D_80217CAC)
 
-s32 func_8020C61C(struct func_8020C61C_StructActor *arg0, struct func_80206598_Outer **arg1) {
-    struct func_8020C61C_StructRandom { s32 x, z; } random;
+s32 obj054Kind07Step(struct obj054Kind07Step_StructActor *arg0, struct obj054Kind01Start_Outer **arg1) {
+    struct obj054Kind07Step_StructRandom { s32 x, z; } random;
 
     switch (arg0->unk90) {
     case 2:
@@ -4207,41 +4207,41 @@ s32 func_8020C61C(struct func_8020C61C_StructActor *arg0, struct func_80206598_O
 #undef randInt
 #undef func_801C3B94
 #undef func_801C3BA0
-#undef func_80206598_Inner
-#undef func_80206598_Outer
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
+#undef obj054Kind01Start_Inner
+#undef obj054Kind01Start_Outer
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
 
 
 
-#define D_801BBCD0 D_801BBCD0__func_8020CBC0
-#define D_80217C78 D_80217C78__func_8020CBC0
-#define D_80217C80 D_80217C80__func_8020CBC0
-#define sndPlay sndPlay__func_8020CBC0
-#define randInt randInt__func_8020CBC0
-#define roomGetStartRoom roomGetStartRoom__func_8020CBC0
-#define func_801C3D20 func_801C3D20__func_8020CBC0
-#define func_801FCF98 func_801FCF98__func_8020CBC0
-#define func_801FD3EC func_801FD3EC__func_8020CBC0
-#define func_801FD4F4 func_801FD4F4__func_8020CBC0
-#define func_801FD68C func_801FD68C__func_8020CBC0
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020CBC0
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020CBC0
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020CBC0
-#define func_80212A28 func_80212A28__func_8020CBC0
-#define func_80212A28_Struct func_80212A28_Struct__func_8020CBC0
-#define func_80212A48 func_80212A48__func_8020CBC0
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind15Step
+#define D_80217C78 D_80217C78__obj054Kind15Step
+#define D_80217C80 D_80217C80__obj054Kind15Step
+#define sndPlay sndPlay__obj054Kind15Step
+#define randInt randInt__obj054Kind15Step
+#define roomGetStartRoom roomGetStartRoom__obj054Kind15Step
+#define func_801C3D20 func_801C3D20__obj054Kind15Step
+#define func_801FCF98 func_801FCF98__obj054Kind15Step
+#define func_801FD3EC func_801FD3EC__obj054Kind15Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind15Step
+#define func_801FD68C func_801FD68C__obj054Kind15Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind15Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind15Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind15Step
+#define func_80212A28 func_80212A28__obj054Kind15Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind15Step
+#define func_80212A48 func_80212A48__obj054Kind15Step
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern void sndPlay(s32);
 extern s32 randInt();
 extern u16 roomGetStartRoom();
@@ -4275,10 +4275,10 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
 extern s16 func_801FD3EC(s16, s16, s16);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -4287,18 +4287,18 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
 
-struct func_8020CBC0_StructA {
+struct obj054Kind15Step_StructA {
     u8 pad0[0x3C]; u16 timer; u8 pad3E[2];
     f32 vx, vy, vz; u8 pad4C[0x44];
     u8 state; u8 pad91; s16 duration;
     f32 x, y, z; u16 ax, ay, az; u8 padA6[6]; u8 flags;
 };
-struct func_8020CBC0_StructI {
+struct obj054Kind15Step_StructI {
     u8 pad0[4]; f32 x, y, z; u16 ax, ay, az;
 };
-struct func_8020CBC0_StructO {
+struct obj054Kind15Step_StructO {
     u8 pad0[0x22]; u8 active; u8 pad23[0xD];
-    struct func_8020CBC0_StructI *p;
+    struct obj054Kind15Step_StructI *p;
 };
 extern u16 D_80217C78[];
 extern u16 D_80217C80[];
@@ -4315,43 +4315,43 @@ extern s32 func_801FD4F4(s16, s16, s32);
 #undef func_801FD3EC
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define D_801BBCD0 D_801BBCD0__func_8020CBC0_3f0097cb
-#define D_80217C78 D_80217C78__func_8020CBC0_3f0097cb
-#define D_80217C80 D_80217C80__func_8020CBC0_3f0097cb
-#define sndPlay sndPlay__func_8020CBC0_3f0097cb
-#define randInt randInt__func_8020CBC0_3f0097cb
-#define roomGetStartRoom roomGetStartRoom__func_8020CBC0_3f0097cb
-#define func_801C3D20 func_801C3D20__func_8020CBC0_3f0097cb
-#define func_801FCF98 func_801FCF98__func_8020CBC0_3f0097cb
-#define func_801FD3EC func_801FD3EC__func_8020CBC0_3f0097cb
-#define func_801FD4F4 func_801FD4F4__func_8020CBC0_3f0097cb
-#define func_801FD68C func_801FD68C__func_8020CBC0_3f0097cb
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020CBC0_3f0097cb
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020CBC0_3f0097cb
-#define func_8020CBC0_StructA func_8020CBC0_StructA__func_8020CBC0_3f0097cb
-#define func_8020CBC0_StructI func_8020CBC0_StructI__func_8020CBC0_3f0097cb
-#define func_8020CBC0_StructO func_8020CBC0_StructO__func_8020CBC0_3f0097cb
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020CBC0_3f0097cb
-#define func_80212A28 func_80212A28__func_8020CBC0_3f0097cb
-#define func_80212A28_Struct func_80212A28_Struct__func_8020CBC0_3f0097cb
-#define func_80212A48 func_80212A48__func_8020CBC0_3f0097cb
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind15Step_3f0097cb
+#define D_80217C78 D_80217C78__obj054Kind15Step_3f0097cb
+#define D_80217C80 D_80217C80__obj054Kind15Step_3f0097cb
+#define sndPlay sndPlay__obj054Kind15Step_3f0097cb
+#define randInt randInt__obj054Kind15Step_3f0097cb
+#define roomGetStartRoom roomGetStartRoom__obj054Kind15Step_3f0097cb
+#define func_801C3D20 func_801C3D20__obj054Kind15Step_3f0097cb
+#define func_801FCF98 func_801FCF98__obj054Kind15Step_3f0097cb
+#define func_801FD3EC func_801FD3EC__obj054Kind15Step_3f0097cb
+#define func_801FD4F4 func_801FD4F4__obj054Kind15Step_3f0097cb
+#define func_801FD68C func_801FD68C__obj054Kind15Step_3f0097cb
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind15Step_3f0097cb
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind15Step_3f0097cb
+#define obj054Kind15Step_StructA obj054Kind15Step_StructA__obj054Kind15Step_3f0097cb
+#define obj054Kind15Step_StructI obj054Kind15Step_StructI__obj054Kind15Step_3f0097cb
+#define obj054Kind15Step_StructO obj054Kind15Step_StructO__obj054Kind15Step_3f0097cb
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind15Step_3f0097cb
+#define func_80212A28 func_80212A28__obj054Kind15Step_3f0097cb
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind15Step_3f0097cb
+#define func_80212A48 func_80212A48__obj054Kind15Step_3f0097cb
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern void sndPlay(s32);
 extern s32 randInt();
 extern u16 roomGetStartRoom();
@@ -4385,10 +4385,10 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
 extern s16 func_801FD3EC(s16, s16, s16);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -4396,24 +4396,24 @@ struct func_80212A28_Struct {
 void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
-struct func_8020CBC0_StructA {
+struct obj054Kind15Step_StructA {
     u8 pad0[0x3C]; u16 timer; u8 pad3E[2];
     f32 vx, vy, vz; u8 pad4C[0x44];
     u8 state; u8 pad91; s16 duration;
     f32 x, y, z; u16 ax, ay, az; u8 padA6[6]; u8 flags;
 };
-struct func_8020CBC0_StructI {
+struct obj054Kind15Step_StructI {
     u8 pad0[4]; f32 x, y, z; u16 ax, ay, az;
 };
-struct func_8020CBC0_StructO {
+struct obj054Kind15Step_StructO {
     u8 pad0[0x22]; u8 active; u8 pad23[0xD];
-    struct func_8020CBC0_StructI *p;
+    struct obj054Kind15Step_StructI *p;
 };
 extern u16 D_80217C78[];
 extern u16 D_80217C80[];
 extern s32 func_801FD4F4(s16, s16, s32);
 
-s32 func_8020CBC0(struct func_8020CBC0_StructA *a, struct func_8020CBC0_StructO **b)
+s32 obj054Kind15Step(struct obj054Kind15Step_StructA *a, struct obj054Kind15Step_StructO **b)
 {
     s32 divisor1;
     s32 hit;
@@ -4547,32 +4547,32 @@ s32 func_8020CBC0(struct func_8020CBC0_StructA *a, struct func_8020CBC0_StructO 
 #undef func_801FD3EC
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020CBC0_StructA
-#undef func_8020CBC0_StructI
-#undef func_8020CBC0_StructO
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind15Step_StructA
+#undef obj054Kind15Step_StructI
+#undef obj054Kind15Step_StructO
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define D_801BBCD0 D_801BBCD0__func_8020CBC0
-#define D_80217C78 D_80217C78__func_8020CBC0
-#define D_80217C80 D_80217C80__func_8020CBC0
-#define sndPlay sndPlay__func_8020CBC0
-#define randInt randInt__func_8020CBC0
-#define roomGetStartRoom roomGetStartRoom__func_8020CBC0
-#define func_801C3D20 func_801C3D20__func_8020CBC0
-#define func_801FCF98 func_801FCF98__func_8020CBC0
-#define func_801FD3EC func_801FD3EC__func_8020CBC0
-#define func_801FD4F4 func_801FD4F4__func_8020CBC0
-#define func_801FD68C func_801FD68C__func_8020CBC0
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020CBC0
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020CBC0
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020CBC0
-#define func_80212A28 func_80212A28__func_8020CBC0
-#define func_80212A28_Struct func_80212A28_Struct__func_8020CBC0
-#define func_80212A48 func_80212A48__func_8020CBC0
+#define D_801BBCD0 D_801BBCD0__obj054Kind15Step
+#define D_80217C78 D_80217C78__obj054Kind15Step
+#define D_80217C80 D_80217C80__obj054Kind15Step
+#define sndPlay sndPlay__obj054Kind15Step
+#define randInt randInt__obj054Kind15Step
+#define roomGetStartRoom roomGetStartRoom__obj054Kind15Step
+#define func_801C3D20 func_801C3D20__obj054Kind15Step
+#define func_801FCF98 func_801FCF98__obj054Kind15Step
+#define func_801FD3EC func_801FD3EC__obj054Kind15Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind15Step
+#define func_801FD68C func_801FD68C__obj054Kind15Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind15Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind15Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind15Step
+#define func_80212A28 func_80212A28__obj054Kind15Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind15Step
+#define func_80212A48 func_80212A48__obj054Kind15Step
 #undef D_801BBCD0
 #undef D_80217C78
 #undef D_80217C80
@@ -4584,15 +4584,15 @@ s32 func_8020CBC0(struct func_8020CBC0_StructA *a, struct func_8020CBC0_StructO 
 #undef func_801FD3EC
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
 
 
-struct func_8020D358_Struct_In {
+struct obj054Kind16Step_Struct_In {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -4604,11 +4604,11 @@ struct func_8020D358_Struct_In {
     u8 pad24[0x4B - 0x24];
     u8 unk4B;
 };
-struct func_8020D358_Struct_Out {
+struct obj054Kind16Step_Struct_Out {
     u8 pad0[0x30];
-    struct func_8020D358_Struct_In *unk30;
+    struct obj054Kind16Step_Struct_In *unk30;
 };
-struct func_8020D358_Struct_A0 {
+struct obj054Kind16Step_Struct_A0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -4625,12 +4625,12 @@ struct func_8020D358_Struct_A0 {
     s32 unkA8;
 };
 
-#define func_8020D358_Struct_A0 func_8020D358_Struct_A0__func_8020D358
-#define func_8020D358_Struct_In func_8020D358_Struct_In__func_8020D358
-#define func_8020D358_Struct_Out func_8020D358_Struct_Out__func_8020D358
+#define obj054Kind16Step_Struct_A0 obj054Kind16Step_Struct_A0__obj054Kind16Step
+#define obj054Kind16Step_Struct_In obj054Kind16Step_Struct_In__obj054Kind16Step
+#define obj054Kind16Step_Struct_Out obj054Kind16Step_Struct_Out__obj054Kind16Step
 
 
-struct func_8020D358_Struct_In {
+struct obj054Kind16Step_Struct_In {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -4642,11 +4642,11 @@ struct func_8020D358_Struct_In {
     u8 pad24[0x4B - 0x24];
     u8 unk4B;
 };
-struct func_8020D358_Struct_Out {
+struct obj054Kind16Step_Struct_Out {
     u8 pad0[0x30];
-    struct func_8020D358_Struct_In *unk30;
+    struct obj054Kind16Step_Struct_In *unk30;
 };
-struct func_8020D358_Struct_A0 {
+struct obj054Kind16Step_Struct_A0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -4663,7 +4663,7 @@ struct func_8020D358_Struct_A0 {
     s32 unkA8;
 };
 
-s32 func_8020D358(struct func_8020D358_Struct_A0 *arg0, struct func_8020D358_Struct_Out **arg1) {
+s32 obj054Kind16Step(struct obj054Kind16Step_Struct_A0 *arg0, struct obj054Kind16Step_Struct_Out **arg1) {
     f32 dist;
     s32 sp38;
     f32 t;
@@ -4695,40 +4695,40 @@ s32 func_8020D358(struct func_8020D358_Struct_A0 *arg0, struct func_8020D358_Str
     (*arg1)->unk30->unkC = arg0->unk9C;
     return 1;
 }
-#undef func_8020D358_Struct_A0
-#undef func_8020D358_Struct_In
-#undef func_8020D358_Struct_Out
+#undef obj054Kind16Step_Struct_A0
+#undef obj054Kind16Step_Struct_In
+#undef obj054Kind16Step_Struct_Out
 
-#define D_801BBCD0 D_801BBCD0__func_8020D5DC
-#define D_801BBF44 D_801BBF44__func_8020D5DC
-#define D_801BBF54 D_801BBF54__func_8020D5DC
-#define D_801BCAE0 D_801BCAE0__func_8020D5DC
-#define D_80217C88 D_80217C88__func_8020D5DC
-#define D_80217C90 D_80217C90__func_8020D5DC
-#define func_8010843C func_8010843C__func_8020D5DC
-#define randInt randInt__func_8020D5DC
-#define func_801C3D20 func_801C3D20__func_8020D5DC
-#define func_801FCF98 func_801FCF98__func_8020D5DC
-#define func_801FD284 func_801FD284__func_8020D5DC
-#define func_801FD4F4 func_801FD4F4__func_8020D5DC
-#define func_801FD68C func_801FD68C__func_8020D5DC
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020D5DC
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020D5DC
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020D5DC
-#define func_80212A28 func_80212A28__func_8020D5DC
-#define func_80212A28_Struct func_80212A28_Struct__func_8020D5DC
-#define func_80212A48 func_80212A48__func_8020D5DC
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind17Step
+#define D_801BBF44 D_801BBF44__obj054Kind17Step
+#define D_801BBF54 D_801BBF54__obj054Kind17Step
+#define D_801BCAE0 D_801BCAE0__obj054Kind17Step
+#define D_80217C88 D_80217C88__obj054Kind17Step
+#define D_80217C90 D_80217C90__obj054Kind17Step
+#define func_8010843C func_8010843C__obj054Kind17Step
+#define randInt randInt__obj054Kind17Step
+#define func_801C3D20 func_801C3D20__obj054Kind17Step
+#define func_801FCF98 func_801FCF98__obj054Kind17Step
+#define func_801FD284 func_801FD284__obj054Kind17Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind17Step
+#define func_801FD68C func_801FD68C__obj054Kind17Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind17Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind17Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind17Step
+#define func_80212A28 func_80212A28__obj054Kind17Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind17Step
+#define func_80212A48 func_80212A48__obj054Kind17Step
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern u16 D_801BCAE0;
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
 extern s32 randInt();
@@ -4762,10 +4762,10 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
 extern s32 func_801FD4F4(s16, s16, s32);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -4774,7 +4774,7 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
 
-struct func_8020D5DC_StructInner {
+struct obj054Kind17Step_StructInner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -4787,21 +4787,21 @@ struct func_8020D5DC_StructInner {
     u8 unk49;
     u8 unk4A;
 };
-struct func_8020D5DC_StructOuter {
+struct obj054Kind17Step_StructOuter {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    struct func_8020D5DC_StructInner *unk30;
+    struct obj054Kind17Step_StructInner *unk30;
 };
-struct func_8020D5DC_StructArg1 {
-    struct func_8020D5DC_StructOuter *unk0;
-    struct func_8020D5DC_StructOuter *unk4;
+struct obj054Kind17Step_StructArg1 {
+    struct obj054Kind17Step_StructOuter *unk0;
+    struct obj054Kind17Step_StructOuter *unk4;
 };
-struct func_8020D5DC_StructPl {
+struct obj054Kind17Step_StructPl {
     u8 pad0[0x2C];
-    struct func_8020D5DC_StructInner *unk2C;
+    struct obj054Kind17Step_StructInner *unk2C;
 };
-struct func_8020D5DC_StructA {
+struct obj054Kind17Step_StructA {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -4833,7 +4833,7 @@ extern u16 func_801FD284(s16, s16, f32);
 
 #define PL D_801BBCD0
 
-s32 func_8020D5DC(struct func_8020D5DC_StructA *a, struct func_8020D5DC_StructArg1 *arg1) {
+s32 obj054Kind17Step(struct obj054Kind17Step_StructA *a, struct obj054Kind17Step_StructArg1 *arg1) {
     s32 obj;
     s32 hit;
     f32 tx;
@@ -5095,26 +5095,26 @@ s32 func_8020D5DC(struct func_8020D5DC_StructA *a, struct func_8020D5DC_StructAr
 #undef func_801FD284
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
 
 
 
-struct func_8020E7C0_Inner {
+struct obj054Kind18Step_Inner {
     u8 pad0[0x4B];
     u8 unk4B;
 };
 
-struct func_8020E7C0_Outer {
+struct obj054Kind18Step_Outer {
     u8 pad0[0x30];
-    struct func_8020E7C0_Inner *unk30;
+    struct obj054Kind18Step_Inner *unk30;
 };
 
-s32 func_8020E7C0(s32 arg0, struct func_8020E7C0_Outer **arg1) {
+s32 obj054Kind18Step(s32 arg0, struct obj054Kind18Step_Outer **arg1) {
     if (D_801BBD76 != 0) {
         return 0;
     }
@@ -5141,9 +5141,9 @@ typedef struct {
     u16 unkA0;
     u16 unkA2;
     u16 unkA4;
-} func_8020E81C_Struct;
+} obj054Kind19Step_Struct;
 
-#define func_8020E81C_Struct func_8020E81C_Struct__func_8020E81C
+#define obj054Kind19Step_Struct obj054Kind19Step_Struct__obj054Kind19Step
 
 typedef struct {
     u8 pad0[0x40];
@@ -5159,16 +5159,16 @@ typedef struct {
     u16 unkA0;
     u16 unkA2;
     u16 unkA4;
-} func_8020E81C_Struct;
+} obj054Kind19Step_Struct;
 
-s32 func_8020E81C(func_8020E81C_Struct *arg0, s32 arg1) {
+s32 obj054Kind19Step(obj054Kind19Step_Struct *arg0, s32 arg1) {
     u16 sp40[8];
     s32 temp_v0;
 
     if (func_80150584() != 0) {
         return 0;
     }
-    if (func_801FD5BC(arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
+    if (obj054OutOfRange(arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
         return 0;
     }
     temp_v0 = func_801FD168(arg0->unk94, arg0->unk98, arg0->unk9C, 0.0f, 0.0f, 0.0f, arg0->unkA0, arg0->unkA2, arg0->unkA4, 0x14, 0, 0);
@@ -5187,11 +5187,11 @@ s32 func_8020E81C(func_8020E81C_Struct *arg0, s32 arg1) {
     }
     return 1;
 }
-#undef func_8020E81C_Struct
+#undef obj054Kind19Step_Struct
 
 
-s32 func_8020EAA0(s32 arg0, struct func_8020C0A0_Outer **arg1) {
-    struct func_8020C0A0_Inner *temp_v0;
+s32 obj054Kind20Step(s32 arg0, struct obj054Kind04Step_Outer **arg1) {
+    struct obj054Kind04Step_Inner *temp_v0;
 
     temp_v0 = (*arg1)->unk30;
     temp_v0->unk4B = (u8) (temp_v0->unk4B - 0x10);
@@ -5203,7 +5203,7 @@ s32 func_8020EAA0(s32 arg0, struct func_8020C0A0_Outer **arg1) {
 
 
 
-struct func_8020EAE4_Inner {
+struct obj054Kind21Step_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -5215,22 +5215,22 @@ struct func_8020EAE4_Inner {
     u8 unk4B;
 };
 
-struct func_8020EAE4_Outer {
+struct obj054Kind21Step_Outer {
     u8 pad0[0x30];
-    struct func_8020EAE4_Inner *unk30;
+    struct obj054Kind21Step_Inner *unk30;
 };
 
-struct func_8020EAE4_Arg0 {
+struct obj054Kind21Step_Arg0 {
     u8 pad0[0x94];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
 };
 
-#define func_8020EAE4_Arg0 func_8020EAE4_Arg0__func_8020EAE4
-#define func_8020EAE4_Inner func_8020EAE4_Inner__func_8020EAE4
-#define func_8020EAE4_Outer func_8020EAE4_Outer__func_8020EAE4
-struct func_8020EAE4_Inner {
+#define obj054Kind21Step_Arg0 obj054Kind21Step_Arg0__obj054Kind21Step
+#define obj054Kind21Step_Inner obj054Kind21Step_Inner__obj054Kind21Step
+#define obj054Kind21Step_Outer obj054Kind21Step_Outer__obj054Kind21Step
+struct obj054Kind21Step_Inner {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -5242,21 +5242,21 @@ struct func_8020EAE4_Inner {
     u8 unk4B;
 };
 
-struct func_8020EAE4_Outer {
+struct obj054Kind21Step_Outer {
     u8 pad0[0x30];
-    struct func_8020EAE4_Inner *unk30;
+    struct obj054Kind21Step_Inner *unk30;
 };
 
-struct func_8020EAE4_Arg0 {
+struct obj054Kind21Step_Arg0 {
     u8 pad0[0x94];
     f32 unk94;
     f32 unk98;
     f32 unk9C;
 };
 
-s32 func_8020EAE4(struct func_8020EAE4_Arg0 *arg0, struct func_8020EAE4_Outer **arg1) {
+s32 obj054Kind21Step(struct obj054Kind21Step_Arg0 *arg0, struct obj054Kind21Step_Outer **arg1) {
     f64 k;
-    struct func_8020EAE4_Inner *temp_v0;
+    struct obj054Kind21Step_Inner *temp_v0;
 
     k = (0.01);
     temp_v0 = (*arg1)->unk30;
@@ -5273,20 +5273,20 @@ s32 func_8020EAE4(struct func_8020EAE4_Arg0 *arg0, struct func_8020EAE4_Outer **
     }
     return 1;
 }
-#undef func_8020EAE4_Arg0
-#undef func_8020EAE4_Inner
-#undef func_8020EAE4_Outer
+#undef obj054Kind21Step_Arg0
+#undef obj054Kind21Step_Inner
+#undef obj054Kind21Step_Outer
 
-#define D_801BBF44 D_801BBF44__func_8020EB94
-#define D_80217CBC D_80217CBC__func_8020EB94
-#define randInt randInt__func_8020EB94
-#define func_801C3D20 func_801C3D20__func_8020EB94
-#define func_801FCF98 func_801FCF98__func_8020EB94
-#define func_801FD284 func_801FD284__func_8020EB94
-#define func_801FD3EC func_801FD3EC__func_8020EB94
-#define func_801FD4F4 func_801FD4F4__func_8020EB94
-#define func_801FD68C func_801FD68C__func_8020EB94
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020EB94
+#define D_801BBF44 D_801BBF44__obj054Kind22Step
+#define D_80217CBC D_80217CBC__obj054Kind22Step
+#define randInt randInt__obj054Kind22Step
+#define func_801C3D20 func_801C3D20__obj054Kind22Step
+#define func_801FCF98 func_801FCF98__obj054Kind22Step
+#define func_801FD284 func_801FD284__obj054Kind22Step
+#define func_801FD3EC func_801FD3EC__obj054Kind22Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind22Step
+#define func_801FD68C func_801FD68C__obj054Kind22Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind22Step
 extern s32 randInt();
 extern s32 func_801C3D20(f32, f32, f32);
 typedef struct {
@@ -5318,20 +5318,20 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
 extern s16 func_801FD3EC(s16, s16, s16);
 extern s32 func_801FD4F4(s16, s16, s32);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 extern s16 func_801FD284(s16, s16, f32);
 extern s32 D_80217CBC[];
 extern u8 D_801BBF44[];
-struct func_8020EB94_StructInner { u8 pad0[4]; f32 unk4,unk8,unkC; u16 unk10,unk12,unk14; };
-struct func_8020EB94_StructOuter { u8 pad0[0x22]; u8 unk22; u8 pad23[13]; struct func_8020EB94_StructInner *unk30; };
-struct func_8020EB94_Vec { u8 pad0[4]; f32 x, y, z; };
-struct func_8020EB94_Player { u8 pad0[0x2C]; struct func_8020EB94_Vec *inner; };
-extern struct func_8020EB94_Player *D_801BBCD0__func_8020EB94;
-struct func_8020EB94_StructArg1 { struct func_8020EB94_StructOuter *unk0,*unk4; };
+struct obj054Kind22Step_StructInner { u8 pad0[4]; f32 unk4,unk8,unkC; u16 unk10,unk12,unk14; };
+struct obj054Kind22Step_StructOuter { u8 pad0[0x22]; u8 unk22; u8 pad23[13]; struct obj054Kind22Step_StructInner *unk30; };
+struct obj054Kind22Step_Vec { u8 pad0[4]; f32 x, y, z; };
+struct obj054Kind22Step_Player { u8 pad0[0x2C]; struct obj054Kind22Step_Vec *inner; };
+extern struct obj054Kind22Step_Player *D_801BBCD0__obj054Kind22Step;
+struct obj054Kind22Step_StructArg1 { struct obj054Kind22Step_StructOuter *unk0,*unk4; };
 #undef D_801BBF44
 #undef D_80217CBC
 #undef randInt
@@ -5341,23 +5341,23 @@ struct func_8020EB94_StructArg1 { struct func_8020EB94_StructOuter *unk0,*unk4; 
 #undef func_801FD3EC
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020FB98_Struct
-#define D_801BBCD0__func_8020EB94 D_801BBCD0__func_8020EB94__func_8020EB94_ccf65252
-#define D_801BBF44 D_801BBF44__func_8020EB94_ccf65252
-#define D_80217CBC D_80217CBC__func_8020EB94_ccf65252
-#define randInt randInt__func_8020EB94_ccf65252
-#define func_801C3D20 func_801C3D20__func_8020EB94_ccf65252
-#define func_801FCF98 func_801FCF98__func_8020EB94_ccf65252
-#define func_801FD284 func_801FD284__func_8020EB94_ccf65252
-#define func_801FD3EC func_801FD3EC__func_8020EB94_ccf65252
-#define func_801FD4F4 func_801FD4F4__func_8020EB94_ccf65252
-#define func_801FD68C func_801FD68C__func_8020EB94_ccf65252
-#define func_8020EB94_Player func_8020EB94_Player__func_8020EB94_ccf65252
-#define func_8020EB94_StructArg1 func_8020EB94_StructArg1__func_8020EB94_ccf65252
-#define func_8020EB94_StructInner func_8020EB94_StructInner__func_8020EB94_ccf65252
-#define func_8020EB94_StructOuter func_8020EB94_StructOuter__func_8020EB94_ccf65252
-#define func_8020EB94_Vec func_8020EB94_Vec__func_8020EB94_ccf65252
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020EB94_ccf65252
+#undef obj054Kind24Step_Struct
+#define D_801BBCD0__obj054Kind22Step D_801BBCD0__obj054Kind22Step__obj054Kind22Step_ccf65252
+#define D_801BBF44 D_801BBF44__obj054Kind22Step_ccf65252
+#define D_80217CBC D_80217CBC__obj054Kind22Step_ccf65252
+#define randInt randInt__obj054Kind22Step_ccf65252
+#define func_801C3D20 func_801C3D20__obj054Kind22Step_ccf65252
+#define func_801FCF98 func_801FCF98__obj054Kind22Step_ccf65252
+#define func_801FD284 func_801FD284__obj054Kind22Step_ccf65252
+#define func_801FD3EC func_801FD3EC__obj054Kind22Step_ccf65252
+#define func_801FD4F4 func_801FD4F4__obj054Kind22Step_ccf65252
+#define func_801FD68C func_801FD68C__obj054Kind22Step_ccf65252
+#define obj054Kind22Step_Player obj054Kind22Step_Player__obj054Kind22Step_ccf65252
+#define obj054Kind22Step_StructArg1 obj054Kind22Step_StructArg1__obj054Kind22Step_ccf65252
+#define obj054Kind22Step_StructInner obj054Kind22Step_StructInner__obj054Kind22Step_ccf65252
+#define obj054Kind22Step_StructOuter obj054Kind22Step_StructOuter__obj054Kind22Step_ccf65252
+#define obj054Kind22Step_Vec obj054Kind22Step_Vec__obj054Kind22Step_ccf65252
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind22Step_ccf65252
 extern s32 randInt();
 extern s32 func_801C3D20(f32, f32, f32);
 typedef struct {
@@ -5389,32 +5389,32 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
 extern s16 func_801FD3EC(s16, s16, s16);
 extern s32 func_801FD4F4(s16, s16, s32);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 extern s16 func_801FD284(s16, s16, f32);
 extern s32 D_80217CBC[];
 extern u8 D_801BBF44[];
-struct func_8020EB94_StructInner { u8 pad0[4]; f32 unk4,unk8,unkC; u16 unk10,unk12,unk14; };
-struct func_8020EB94_StructOuter { u8 pad0[0x22]; u8 unk22; u8 pad23[13]; struct func_8020EB94_StructInner *unk30; };
-struct func_8020EB94_Vec { u8 pad0[4]; f32 x, y, z; };
-struct func_8020EB94_Player { u8 pad0[0x2C]; struct func_8020EB94_Vec *inner; };
-extern struct func_8020EB94_Player *D_801BBCD0__func_8020EB94;
-struct func_8020EB94_StructArg1 { struct func_8020EB94_StructOuter *unk0,*unk4; };
-s32 func_8020EB94(func_8020FB98_Struct *arg0, struct func_8020EB94_StructArg1 *arg1) {
+struct obj054Kind22Step_StructInner { u8 pad0[4]; f32 unk4,unk8,unkC; u16 unk10,unk12,unk14; };
+struct obj054Kind22Step_StructOuter { u8 pad0[0x22]; u8 unk22; u8 pad23[13]; struct obj054Kind22Step_StructInner *unk30; };
+struct obj054Kind22Step_Vec { u8 pad0[4]; f32 x, y, z; };
+struct obj054Kind22Step_Player { u8 pad0[0x2C]; struct obj054Kind22Step_Vec *inner; };
+extern struct obj054Kind22Step_Player *D_801BBCD0__obj054Kind22Step;
+struct obj054Kind22Step_StructArg1 { struct obj054Kind22Step_StructOuter *unk0,*unk4; };
+s32 obj054Kind22Step(obj054Kind24Step_Struct *arg0, struct obj054Kind22Step_StructArg1 *arg1) {
  s16 sp40; s32 sp60; u16 sp5E; s32 sp58; s32 r;
  f32 sp50,sp4C,sp48;
  sp58=arg0->unk3C; arg0->unk3C++;
  switch(arg0->unk90) {
  case 2:
   if(func_80150584()!=0) { goto reload; } else if(func_801C3D20(arg0->unk94,arg0->unk9C,250.0f)!=0) {
-   if(arg0->unk98-20.0f<=D_801BBCD0__func_8020EB94->inner->y && D_801BBCD0__func_8020EB94->inner->y<arg0->unk98+25.0f) { arg0->unk90=4; arg0->unk3C=0; }
+   if(arg0->unk98-20.0f<=D_801BBCD0__obj054Kind22Step->inner->y && D_801BBCD0__obj054Kind22Step->inner->y<arg0->unk98+25.0f) { arg0->unk90=4; arg0->unk3C=0; }
   }
   goto reload;
  case 4:
-  sp5E=func_8001EF38(D_801BBCD0__func_8020EB94->inner->x-arg0->unk94,D_801BBCD0__func_8020EB94->inner->z-arg0->unk9C);
+  sp5E=func_8001EF38(D_801BBCD0__obj054Kind22Step->inner->x-arg0->unk94,D_801BBCD0__obj054Kind22Step->inner->z-arg0->unk9C);
   if(!(arg0->unkAC&1)) {
    arg0->unkA2=func_801FD3EC(arg0->unkA2,sp5E,45);
    if(func_801FD4F4(arg0->unkA2,sp5E,45)!=0) { arg0->unk90=9; arg0->unk3C=0; }
@@ -5422,7 +5422,7 @@ s32 func_8020EB94(func_8020FB98_Struct *arg0, struct func_8020EB94_StructArg1 *a
    arg0->unkA2=func_801FD284(arg0->unkA2,sp5E,0.2f);
    if(func_801FD4F4(arg0->unkA2,sp5E,45)!=0) {
     sp50=func_8001EAD0(arg0->unkA2);
-    if(colLineTestPlayer((f32)((f64)sp50+arg0->unk94),(f32)((f64)arg0->unk98+5.0),(f32)((f64)func_8001EB64(arg0->unkA2)+arg0->unk9C),D_801BBCD0__func_8020EB94->inner->x,(f32)((f64)D_801BBCD0__func_8020EB94->inner->y+0.5),D_801BBCD0__func_8020EB94->inner->z)==0) { arg0->unk90=15; arg0->unk3C=0; }
+    if(colLineTestPlayer((f32)((f64)sp50+arg0->unk94),(f32)((f64)arg0->unk98+5.0),(f32)((f64)func_8001EB64(arg0->unkA2)+arg0->unk9C),D_801BBCD0__obj054Kind22Step->inner->x,(f32)((f64)D_801BBCD0__obj054Kind22Step->inner->y+0.5),D_801BBCD0__obj054Kind22Step->inner->z)==0) { arg0->unk90=15; arg0->unk3C=0; }
     else { arg0->unk90=2; arg0->unk3C=0; }
    }
   }
@@ -5502,7 +5502,7 @@ common:
   return 1;
  }
 }
-#undef D_801BBCD0__func_8020EB94
+#undef D_801BBCD0__obj054Kind22Step
 #undef D_801BBF44
 #undef D_80217CBC
 #undef randInt
@@ -5512,22 +5512,22 @@ common:
 #undef func_801FD3EC
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020EB94_Player
-#undef func_8020EB94_StructArg1
-#undef func_8020EB94_StructInner
-#undef func_8020EB94_StructOuter
-#undef func_8020EB94_Vec
-#undef func_8020FB98_Struct
-#define D_801BBF44 D_801BBF44__func_8020EB94
-#define D_80217CBC D_80217CBC__func_8020EB94
-#define randInt randInt__func_8020EB94
-#define func_801C3D20 func_801C3D20__func_8020EB94
-#define func_801FCF98 func_801FCF98__func_8020EB94
-#define func_801FD284 func_801FD284__func_8020EB94
-#define func_801FD3EC func_801FD3EC__func_8020EB94
-#define func_801FD4F4 func_801FD4F4__func_8020EB94
-#define func_801FD68C func_801FD68C__func_8020EB94
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020EB94
+#undef obj054Kind22Step_Player
+#undef obj054Kind22Step_StructArg1
+#undef obj054Kind22Step_StructInner
+#undef obj054Kind22Step_StructOuter
+#undef obj054Kind22Step_Vec
+#undef obj054Kind24Step_Struct
+#define D_801BBF44 D_801BBF44__obj054Kind22Step
+#define D_80217CBC D_80217CBC__obj054Kind22Step
+#define randInt randInt__obj054Kind22Step
+#define func_801C3D20 func_801C3D20__obj054Kind22Step
+#define func_801FCF98 func_801FCF98__obj054Kind22Step
+#define func_801FD284 func_801FD284__obj054Kind22Step
+#define func_801FD3EC func_801FD3EC__obj054Kind22Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind22Step
+#define func_801FD68C func_801FD68C__obj054Kind22Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind22Step
 #undef D_801BBF44
 #undef D_80217CBC
 #undef randInt
@@ -5537,29 +5537,29 @@ common:
 #undef func_801FD3EC
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020FB98_Struct
+#undef obj054Kind24Step_Struct
 
-#define D_801BBCD0 D_801BBCD0__func_8020F4D4
-#define D_80217CA0 D_80217CA0__func_8020F4D4
-#define roomGetStartRoom roomGetStartRoom__func_8020F4D4
-#define func_801FD68C func_801FD68C__func_8020F4D4
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020F4D4
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020F4D4
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020F4D4
-#define func_80212A28 func_80212A28__func_8020F4D4
-#define func_80212A28_Struct func_80212A28_Struct__func_8020F4D4
-#define func_80212A48 func_80212A48__func_8020F4D4
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind23Step
+#define D_80217CA0 D_80217CA0__obj054Kind23Step
+#define roomGetStartRoom roomGetStartRoom__obj054Kind23Step
+#define func_801FD68C func_801FD68C__obj054Kind23Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind23Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind23Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind23Step
+#define func_80212A28 func_80212A28__obj054Kind23Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind23Step
+#define func_80212A48 func_80212A48__obj054Kind23Step
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern u16 roomGetStartRoom();
 typedef struct {
     u8 pad0[0x2C];
@@ -5590,8 +5590,8 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -5600,7 +5600,7 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
 
-typedef struct func_8020F4D4_StructA {
+typedef struct obj054Kind23Step_StructA {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -5612,16 +5612,16 @@ typedef struct func_8020F4D4_StructA {
     u16 unkA0, unkA2, unkA4;
     u8 padA6[10];
     u8 unkB0;
-} func_8020F4D4_StructA;
-typedef struct func_8020F4D4_StructI {
+} obj054Kind23Step_StructA;
+typedef struct obj054Kind23Step_StructI {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     u16 unk10, unk12, unk14;
-} func_8020F4D4_StructI;
-typedef struct func_8020F4D4_StructO {
+} obj054Kind23Step_StructI;
+typedef struct obj054Kind23Step_StructO {
     u8 pad0[0x30];
-    func_8020F4D4_StructI *unk30;
-} func_8020F4D4_StructO;
+    obj054Kind23Step_StructI *unk30;
+} obj054Kind23Step_StructO;
 extern u16 D_80217CA0[];
 
 #define A28(p) ((struct func_80212A28_Struct *)(p))
@@ -5631,36 +5631,36 @@ extern u16 D_80217CA0[];
 #undef D_80217CA0
 #undef roomGetStartRoom
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define D_801BBCD0 D_801BBCD0__func_8020F4D4_9fd28926
-#define D_80217CA0 D_80217CA0__func_8020F4D4_9fd28926
-#define roomGetStartRoom roomGetStartRoom__func_8020F4D4_9fd28926
-#define func_801FD68C func_801FD68C__func_8020F4D4_9fd28926
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020F4D4_9fd28926
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020F4D4_9fd28926
-#define func_8020F4D4_StructA func_8020F4D4_StructA__func_8020F4D4_9fd28926
-#define func_8020F4D4_StructI func_8020F4D4_StructI__func_8020F4D4_9fd28926
-#define func_8020F4D4_StructO func_8020F4D4_StructO__func_8020F4D4_9fd28926
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020F4D4_9fd28926
-#define func_80212A28 func_80212A28__func_8020F4D4_9fd28926
-#define func_80212A28_Struct func_80212A28_Struct__func_8020F4D4_9fd28926
-#define func_80212A48 func_80212A48__func_8020F4D4_9fd28926
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind23Step_9fd28926
+#define D_80217CA0 D_80217CA0__obj054Kind23Step_9fd28926
+#define roomGetStartRoom roomGetStartRoom__obj054Kind23Step_9fd28926
+#define func_801FD68C func_801FD68C__obj054Kind23Step_9fd28926
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind23Step_9fd28926
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind23Step_9fd28926
+#define obj054Kind23Step_StructA obj054Kind23Step_StructA__obj054Kind23Step_9fd28926
+#define obj054Kind23Step_StructI obj054Kind23Step_StructI__obj054Kind23Step_9fd28926
+#define obj054Kind23Step_StructO obj054Kind23Step_StructO__obj054Kind23Step_9fd28926
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind23Step_9fd28926
+#define func_80212A28 func_80212A28__obj054Kind23Step_9fd28926
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind23Step_9fd28926
+#define func_80212A48 func_80212A48__obj054Kind23Step_9fd28926
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern u16 roomGetStartRoom();
 typedef struct {
     u8 pad0[0x2C];
@@ -5691,8 +5691,8 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -5701,7 +5701,7 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
 
-typedef struct func_8020F4D4_StructA {
+typedef struct obj054Kind23Step_StructA {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -5713,16 +5713,16 @@ typedef struct func_8020F4D4_StructA {
     u16 unkA0, unkA2, unkA4;
     u8 padA6[10];
     u8 unkB0;
-} func_8020F4D4_StructA;
-typedef struct func_8020F4D4_StructI {
+} obj054Kind23Step_StructA;
+typedef struct obj054Kind23Step_StructI {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     u16 unk10, unk12, unk14;
-} func_8020F4D4_StructI;
-typedef struct func_8020F4D4_StructO {
+} obj054Kind23Step_StructI;
+typedef struct obj054Kind23Step_StructO {
     u8 pad0[0x30];
-    func_8020F4D4_StructI *unk30;
-} func_8020F4D4_StructO;
+    obj054Kind23Step_StructI *unk30;
+} obj054Kind23Step_StructO;
 extern u16 D_80217CA0[];
 
 #define A28(p) ((struct func_80212A28_Struct *)(p))
@@ -5732,39 +5732,39 @@ extern u16 D_80217CA0[];
 #undef D_80217CA0
 #undef roomGetStartRoom
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020F4D4_StructA
-#undef func_8020F4D4_StructI
-#undef func_8020F4D4_StructO
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind23Step_StructA
+#undef obj054Kind23Step_StructI
+#undef obj054Kind23Step_StructO
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define D_801BBCD0 D_801BBCD0__func_8020F4D4_de483ccb
-#define D_80217CA0 D_80217CA0__func_8020F4D4_de483ccb
-#define roomGetStartRoom roomGetStartRoom__func_8020F4D4_de483ccb
-#define func_801FD68C func_801FD68C__func_8020F4D4_de483ccb
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020F4D4_de483ccb
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020F4D4_de483ccb
-#define func_8020F4D4_StructA func_8020F4D4_StructA__func_8020F4D4_de483ccb
-#define func_8020F4D4_StructI func_8020F4D4_StructI__func_8020F4D4_de483ccb
-#define func_8020F4D4_StructO func_8020F4D4_StructO__func_8020F4D4_de483ccb
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020F4D4_de483ccb
-#define func_80212A28 func_80212A28__func_8020F4D4_de483ccb
-#define func_80212A28_Struct func_80212A28_Struct__func_8020F4D4_de483ccb
-#define func_80212A48 func_80212A48__func_8020F4D4_de483ccb
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind23Step_de483ccb
+#define D_80217CA0 D_80217CA0__obj054Kind23Step_de483ccb
+#define roomGetStartRoom roomGetStartRoom__obj054Kind23Step_de483ccb
+#define func_801FD68C func_801FD68C__obj054Kind23Step_de483ccb
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind23Step_de483ccb
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind23Step_de483ccb
+#define obj054Kind23Step_StructA obj054Kind23Step_StructA__obj054Kind23Step_de483ccb
+#define obj054Kind23Step_StructI obj054Kind23Step_StructI__obj054Kind23Step_de483ccb
+#define obj054Kind23Step_StructO obj054Kind23Step_StructO__obj054Kind23Step_de483ccb
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind23Step_de483ccb
+#define func_80212A28 func_80212A28__obj054Kind23Step_de483ccb
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind23Step_de483ccb
+#define func_80212A48 func_80212A48__obj054Kind23Step_de483ccb
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern u16 roomGetStartRoom();
 typedef struct {
     u8 pad0[0x2C];
@@ -5795,8 +5795,8 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -5804,7 +5804,7 @@ struct func_80212A28_Struct {
 void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
-typedef struct func_8020F4D4_StructA {
+typedef struct obj054Kind23Step_StructA {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -5816,21 +5816,21 @@ typedef struct func_8020F4D4_StructA {
     u16 unkA0, unkA2, unkA4;
     u8 padA6[10];
     u8 unkB0;
-} func_8020F4D4_StructA;
-typedef struct func_8020F4D4_StructI {
+} obj054Kind23Step_StructA;
+typedef struct obj054Kind23Step_StructI {
     u8 pad0[4];
     f32 unk4, unk8, unkC;
     u16 unk10, unk12, unk14;
-} func_8020F4D4_StructI;
-typedef struct func_8020F4D4_StructO {
+} obj054Kind23Step_StructI;
+typedef struct obj054Kind23Step_StructO {
     u8 pad0[0x30];
-    func_8020F4D4_StructI *unk30;
-} func_8020F4D4_StructO;
+    obj054Kind23Step_StructI *unk30;
+} obj054Kind23Step_StructO;
 extern u16 D_80217CA0[];
 
 #define A28(p) ((struct func_80212A28_Struct *)(p))
 
-s32 func_8020F4D4(func_8020F4D4_StructA *arg0, func_8020F4D4_StructO **arg1) {
+s32 obj054Kind23Step(obj054Kind23Step_StructA *arg0, obj054Kind23Step_StructO **arg1) {
     struct {
         u8 pad0[4];
         f32 v34, v38;
@@ -5854,7 +5854,7 @@ s32 func_8020F4D4(func_8020F4D4_StructA *arg0, func_8020F4D4_StructO **arg1) {
     f32 temp_fa1;
     f32 temp_fv0_2;
     s32 temp_v0_4;
-    struct func_8020C39C_StructInner *temp_v0_2;
+    struct obj054Kind06Step_StructInner *temp_v0_2;
 
     sp48 = arg0->unk3C++;
     if (arg0->unk90 != 2) {
@@ -5886,7 +5886,7 @@ state_nine:
         }
     }
 state_done:
-    if (func_801FD5BC(arg0->unk94, arg0->unk98, arg0->unk9C)) return 0;
+    if (obj054OutOfRange(arg0->unk94, arg0->unk98, arg0->unk9C)) return 0;
     arg0->unkA0 = (s16)(0x2000 - func_8001EF38(arg0->unk44, func_8002FC20(arg0->unk48 * arg0->unk48 + arg0->unk40 * arg0->unk40))) & 0x1FFF;
     arg0->unkA2 = func_8001EF38(arg0->unk40, arg0->unk48);
     if (arg0->unk92 >= 4) {
@@ -5948,29 +5948,29 @@ state_done:
 #undef D_80217CA0
 #undef roomGetStartRoom
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020F4D4_StructA
-#undef func_8020F4D4_StructI
-#undef func_8020F4D4_StructO
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind23Step_StructA
+#undef obj054Kind23Step_StructI
+#undef obj054Kind23Step_StructO
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
 #define A28(p) ((struct func_80212A28_Struct *)(p))
-#define D_801BBCD0 D_801BBCD0__func_8020F4D4_9fd28926
-#define D_80217CA0 D_80217CA0__func_8020F4D4_9fd28926
-#define roomGetStartRoom roomGetStartRoom__func_8020F4D4_9fd28926
-#define func_801FD68C func_801FD68C__func_8020F4D4_9fd28926
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020F4D4_9fd28926
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020F4D4_9fd28926
-#define func_8020F4D4_StructA func_8020F4D4_StructA__func_8020F4D4_9fd28926
-#define func_8020F4D4_StructI func_8020F4D4_StructI__func_8020F4D4_9fd28926
-#define func_8020F4D4_StructO func_8020F4D4_StructO__func_8020F4D4_9fd28926
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020F4D4_9fd28926
-#define func_80212A28 func_80212A28__func_8020F4D4_9fd28926
-#define func_80212A28_Struct func_80212A28_Struct__func_8020F4D4_9fd28926
-#define func_80212A48 func_80212A48__func_8020F4D4_9fd28926
+#define D_801BBCD0 D_801BBCD0__obj054Kind23Step_9fd28926
+#define D_80217CA0 D_80217CA0__obj054Kind23Step_9fd28926
+#define roomGetStartRoom roomGetStartRoom__obj054Kind23Step_9fd28926
+#define func_801FD68C func_801FD68C__obj054Kind23Step_9fd28926
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind23Step_9fd28926
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind23Step_9fd28926
+#define obj054Kind23Step_StructA obj054Kind23Step_StructA__obj054Kind23Step_9fd28926
+#define obj054Kind23Step_StructI obj054Kind23Step_StructI__obj054Kind23Step_9fd28926
+#define obj054Kind23Step_StructO obj054Kind23Step_StructO__obj054Kind23Step_9fd28926
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind23Step_9fd28926
+#define func_80212A28 func_80212A28__obj054Kind23Step_9fd28926
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind23Step_9fd28926
+#define func_80212A48 func_80212A48__obj054Kind23Step_9fd28926
 #undef sp52
 #undef sp4C
 #undef sp48
@@ -5982,26 +5982,26 @@ state_done:
 #undef D_80217CA0
 #undef roomGetStartRoom
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020F4D4_StructA
-#undef func_8020F4D4_StructI
-#undef func_8020F4D4_StructO
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind23Step_StructA
+#undef obj054Kind23Step_StructI
+#undef obj054Kind23Step_StructO
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
 #define A28(p) ((struct func_80212A28_Struct *)(p))
-#define D_801BBCD0 D_801BBCD0__func_8020F4D4
-#define D_80217CA0 D_80217CA0__func_8020F4D4
-#define roomGetStartRoom roomGetStartRoom__func_8020F4D4
-#define func_801FD68C func_801FD68C__func_8020F4D4
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_8020F4D4
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_8020F4D4
-#define func_8020FB98_Struct func_8020FB98_Struct__func_8020F4D4
-#define func_80212A28 func_80212A28__func_8020F4D4
-#define func_80212A28_Struct func_80212A28_Struct__func_8020F4D4
-#define func_80212A48 func_80212A48__func_8020F4D4
+#define D_801BBCD0 D_801BBCD0__obj054Kind23Step
+#define D_80217CA0 D_80217CA0__obj054Kind23Step
+#define roomGetStartRoom roomGetStartRoom__obj054Kind23Step
+#define func_801FD68C func_801FD68C__obj054Kind23Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind23Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind23Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind23Step
+#define func_80212A28 func_80212A28__obj054Kind23Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind23Step
+#define func_80212A48 func_80212A48__obj054Kind23Step
 #undef sp52
 #undef sp4C
 #undef sp48
@@ -6013,9 +6013,9 @@ state_done:
 #undef D_80217CA0
 #undef roomGetStartRoom
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
@@ -6033,14 +6033,14 @@ typedef struct {
     u8 unk48;
     u8 pad49;
     u8 unk4A;
-} func_8020FB98_Inner;
+} obj054Kind24Step_Inner;
 
 typedef struct {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_8020FB98_Inner *unk30;
-} func_8020FB98_Outer;
+    obj054Kind24Step_Inner *unk30;
+} obj054Kind24Step_Outer;
 
 typedef struct {
     u8 pad0[0x2C];
@@ -6071,12 +6071,12 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
+} obj054Kind24Step_Struct;
 
-extern void func_801FCF98(func_8020FB98_Struct *);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 
-s32 func_8020FB98(func_8020FB98_Struct *arg0, func_8020FB98_Outer **arg1) {
+s32 obj054Kind24Step(obj054Kind24Step_Struct *arg0, obj054Kind24Step_Outer **arg1) {
     s16 ang;
     s32 ret;
     s32 idx;
@@ -6161,31 +6161,31 @@ s32 func_8020FB98(func_8020FB98_Struct *arg0, func_8020FB98_Outer **arg1) {
     return 1;
 }
 
-#define D_801BBCD0 D_801BBCD0__func_80210160
-#define D_80217C98 D_80217C98__func_80210160
-#define randInt randInt__func_80210160
-#define roomGetStartRoom roomGetStartRoom__func_80210160
-#define func_801C3D20 func_801C3D20__func_80210160
-#define func_801FCF98 func_801FCF98__func_80210160
-#define func_801FD3EC func_801FD3EC__func_80210160
-#define func_801FD68C func_801FD68C__func_80210160
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80210160
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80210160
-#define func_8020FB98_Struct func_8020FB98_Struct__func_80210160
-#define func_80212A28 func_80212A28__func_80210160
-#define func_80212A28_Struct func_80212A28_Struct__func_80210160
-#define func_80212A48 func_80212A48__func_80210160
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind32Step
+#define D_80217C98 D_80217C98__obj054Kind32Step
+#define randInt randInt__obj054Kind32Step
+#define roomGetStartRoom roomGetStartRoom__obj054Kind32Step
+#define func_801C3D20 func_801C3D20__obj054Kind32Step
+#define func_801FCF98 func_801FCF98__obj054Kind32Step
+#define func_801FD3EC func_801FD3EC__obj054Kind32Step
+#define func_801FD68C func_801FD68C__obj054Kind32Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind32Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind32Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind32Step
+#define func_80212A28 func_80212A28__obj054Kind32Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind32Step
+#define func_80212A48 func_80212A48__obj054Kind32Step
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern s32 randInt();
 extern u16 roomGetStartRoom();
 extern s32 func_801C3D20(f32, f32, f32);
@@ -6218,9 +6218,9 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -6229,14 +6229,14 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
 
-typedef struct func_80210160_StructL {
+typedef struct obj054Kind32Step_StructL {
     u8 pad0[0x10];
     s16 unk10;
     s16 unk12;
     s16 unk14;
-} func_80210160_StructL;
+} obj054Kind32Step_StructL;
 
-typedef struct func_80210160_StructI {
+typedef struct obj054Kind32Step_StructI {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -6252,21 +6252,21 @@ typedef struct func_80210160_StructI {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
-} func_80210160_StructI;
+} obj054Kind32Step_StructI;
 
-typedef struct func_80210160_StructO {
+typedef struct obj054Kind32Step_StructO {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_80210160_StructI *unk30;
-} func_80210160_StructO;
+    obj054Kind32Step_StructI *unk30;
+} obj054Kind32Step_StructO;
 
-typedef struct func_80210160_StructA1 {
-    func_80210160_StructO *unk0;
-    func_80210160_StructO *unk4;
-} func_80210160_StructA1;
+typedef struct obj054Kind32Step_StructA1 {
+    obj054Kind32Step_StructO *unk0;
+    obj054Kind32Step_StructO *unk4;
+} obj054Kind32Step_StructA1;
 
-typedef struct func_80210160_StructA0 {
+typedef struct obj054Kind32Step_StructA0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -6288,7 +6288,7 @@ typedef struct func_80210160_StructA0 {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_80210160_StructA0;
+} obj054Kind32Step_StructA0;
 
 extern u16 D_80217C98[];
 extern s16 func_801FD3EC(s16, s16, s16);
@@ -6301,42 +6301,42 @@ extern s16 func_801FD3EC(s16, s16, s16);
 #undef func_801FCF98
 #undef func_801FD3EC
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define D_801BBCD0 D_801BBCD0__func_80210160_f79bdf7c
-#define D_80217C98 D_80217C98__func_80210160_f79bdf7c
-#define randInt randInt__func_80210160_f79bdf7c
-#define roomGetStartRoom roomGetStartRoom__func_80210160_f79bdf7c
-#define func_80133A24 func_80133A24__func_80210160_f79bdf7c
-#define func_801C3D20 func_801C3D20__func_80210160_f79bdf7c
-#define func_801FCF98 func_801FCF98__func_80210160_f79bdf7c
-#define func_801FD3EC func_801FD3EC__func_80210160_f79bdf7c
-#define func_801FD68C func_801FD68C__func_80210160_f79bdf7c
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80210160_f79bdf7c
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80210160_f79bdf7c
-#define func_8020FB98_Struct func_8020FB98_Struct__func_80210160_f79bdf7c
-#define func_80210160_StructA0 func_80210160_StructA0__func_80210160_f79bdf7c
-#define func_80210160_StructA1 func_80210160_StructA1__func_80210160_f79bdf7c
-#define func_80210160_StructI func_80210160_StructI__func_80210160_f79bdf7c
-#define func_80210160_StructO func_80210160_StructO__func_80210160_f79bdf7c
-#define func_80212A28 func_80212A28__func_80210160_f79bdf7c
-#define func_80212A28_Struct func_80212A28_Struct__func_80210160_f79bdf7c
-#define func_80212A48 func_80212A48__func_80210160_f79bdf7c
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind32Step_f79bdf7c
+#define D_80217C98 D_80217C98__obj054Kind32Step_f79bdf7c
+#define randInt randInt__obj054Kind32Step_f79bdf7c
+#define roomGetStartRoom roomGetStartRoom__obj054Kind32Step_f79bdf7c
+#define func_80133A24 func_80133A24__obj054Kind32Step_f79bdf7c
+#define func_801C3D20 func_801C3D20__obj054Kind32Step_f79bdf7c
+#define func_801FCF98 func_801FCF98__obj054Kind32Step_f79bdf7c
+#define func_801FD3EC func_801FD3EC__obj054Kind32Step_f79bdf7c
+#define func_801FD68C func_801FD68C__obj054Kind32Step_f79bdf7c
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind32Step_f79bdf7c
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind32Step_f79bdf7c
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind32Step_f79bdf7c
+#define obj054Kind32Step_StructA0 obj054Kind32Step_StructA0__obj054Kind32Step_f79bdf7c
+#define obj054Kind32Step_StructA1 obj054Kind32Step_StructA1__obj054Kind32Step_f79bdf7c
+#define obj054Kind32Step_StructI obj054Kind32Step_StructI__obj054Kind32Step_f79bdf7c
+#define obj054Kind32Step_StructO obj054Kind32Step_StructO__obj054Kind32Step_f79bdf7c
+#define func_80212A28 func_80212A28__obj054Kind32Step_f79bdf7c
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind32Step_f79bdf7c
+#define func_80212A48 func_80212A48__obj054Kind32Step_f79bdf7c
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern s32 randInt();
 extern u16 roomGetStartRoom();
 extern s32 func_801C3D20(f32, f32, f32);
@@ -6369,10 +6369,10 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
 extern s16 func_801FD3EC(s16, s16, s16);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -6381,7 +6381,7 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
 
-typedef struct func_80210160_StructI {
+typedef struct obj054Kind32Step_StructI {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -6397,21 +6397,21 @@ typedef struct func_80210160_StructI {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
-} func_80210160_StructI;
+} obj054Kind32Step_StructI;
 
-typedef struct func_80210160_StructO {
+typedef struct obj054Kind32Step_StructO {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_80210160_StructI *unk30;
-} func_80210160_StructO;
+    obj054Kind32Step_StructI *unk30;
+} obj054Kind32Step_StructO;
 
-typedef struct func_80210160_StructA1 {
-    func_80210160_StructO *unk0;
-    func_80210160_StructO *unk4;
-} func_80210160_StructA1;
+typedef struct obj054Kind32Step_StructA1 {
+    obj054Kind32Step_StructO *unk0;
+    obj054Kind32Step_StructO *unk4;
+} obj054Kind32Step_StructA1;
 
-typedef struct func_80210160_StructA0 {
+typedef struct obj054Kind32Step_StructA0 {
     u8 pad0[0x3C];
     u16 unk3C;
     u8 pad3E[2];
@@ -6433,12 +6433,12 @@ typedef struct func_80210160_StructA0 {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_80210160_StructA0;
+} obj054Kind32Step_StructA0;
 
 extern u16 D_80217C98[];
 extern s32 func_80133A24(s32);
 
-s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
+s32 obj054Kind32Step(obj054Kind32Step_StructA0 *arg0, obj054Kind32Step_StructA1 *arg1) {
     u8 temp_v1;
     f32 player_y;
     s32 sp44;
@@ -6558,7 +6558,7 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
             arg1->unk0->unk22 = 0;
             arg1->unk4->unk22 = 0;
             arg0->unk90 = 0;
-            func_801FCF98((func_8020FB98_Struct *)arg0);
+            func_801FCF98((obj054Kind24Step_Struct *)arg0);
             return 0;
         }
         goto common;
@@ -6581,7 +6581,7 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
             arg1->unk0->unk22 = 0;
             arg1->unk4->unk22 = 0;
             arg0->unk90 = 0;
-            func_801FCF98((func_8020FB98_Struct *)arg0);
+            func_801FCF98((obj054Kind24Step_Struct *)arg0);
         }
         goto common;
     default:
@@ -6595,7 +6595,7 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
             arg1->unk4->unk30->unk4A = func_8001EAD0((s16)(arg0->unkA6 * 0x78) & 0x1FFF) * 63.0f + 192.0f;
             arg0->unkA6 = arg0->unkA6 + 1;
         }
-        sp44 = func_801FD68C((func_8020FB98_Struct *)arg0);
+        sp44 = func_801FD68C((obj054Kind24Step_Struct *)arg0);
         if (sp44 != 0) {
             if (arg0->unk90 != 8 && arg0->unk90 != 0) {
                 arg0->unkB0 = arg0->unkB0 - 1;
@@ -6657,30 +6657,30 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
 #undef func_801FCF98
 #undef func_801FD3EC
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
-#undef func_80210160_StructA0
-#undef func_80210160_StructA1
-#undef func_80210160_StructI
-#undef func_80210160_StructO
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
+#undef obj054Kind32Step_StructA0
+#undef obj054Kind32Step_StructA1
+#undef obj054Kind32Step_StructI
+#undef obj054Kind32Step_StructO
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define D_801BBCD0 D_801BBCD0__func_80210160
-#define D_80217C98 D_80217C98__func_80210160
-#define randInt randInt__func_80210160
-#define roomGetStartRoom roomGetStartRoom__func_80210160
-#define func_801C3D20 func_801C3D20__func_80210160
-#define func_801FCF98 func_801FCF98__func_80210160
-#define func_801FD3EC func_801FD3EC__func_80210160
-#define func_801FD68C func_801FD68C__func_80210160
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80210160
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80210160
-#define func_8020FB98_Struct func_8020FB98_Struct__func_80210160
-#define func_80212A28 func_80212A28__func_80210160
-#define func_80212A28_Struct func_80212A28_Struct__func_80210160
-#define func_80212A48 func_80212A48__func_80210160
+#define D_801BBCD0 D_801BBCD0__obj054Kind32Step
+#define D_80217C98 D_80217C98__obj054Kind32Step
+#define randInt randInt__obj054Kind32Step
+#define roomGetStartRoom roomGetStartRoom__obj054Kind32Step
+#define func_801C3D20 func_801C3D20__obj054Kind32Step
+#define func_801FCF98 func_801FCF98__obj054Kind32Step
+#define func_801FD3EC func_801FD3EC__obj054Kind32Step
+#define func_801FD68C func_801FD68C__obj054Kind32Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind32Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind32Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind32Step
+#define func_80212A28 func_80212A28__obj054Kind32Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind32Step
+#define func_80212A48 func_80212A48__obj054Kind32Step
 #undef D_801BBCD0
 #undef D_80217C98
 #undef randInt
@@ -6689,15 +6689,15 @@ s32 func_80210160(func_80210160_StructA0 *arg0, func_80210160_StructA1 *arg1) {
 #undef func_801FCF98
 #undef func_801FD3EC
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
 
 
-typedef struct func_802113B4_Struct {
+typedef struct obj054Kind33Step_Struct {
     u8 pad0[0x40];
     f32 unk40;
     f32 unk44;
@@ -6713,15 +6713,15 @@ typedef struct func_802113B4_Struct {
     u16 unkA4;
     u8 padA6[0xA8 - 0xA6];
     s32 unkA8;
-} func_802113B4_Struct;
+} obj054Kind33Step_Struct;
 
 struct func_80212A28_Struct;
 void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
-s32 func_802113B4(func_802113B4_Struct *arg0, func_8020FB98_Outer **arg1) {
+s32 obj054Kind33Step(obj054Kind33Step_Struct *arg0, obj054Kind24Step_Outer **arg1) {
     arg0->unk44 = arg0->unk44 - (0.15);
-    if (func_801FD5BC(arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
+    if (obj054OutOfRange(arg0->unk94, arg0->unk98, arg0->unk9C) != 0) {
         return 0;
     }
     if (func_801FD644(arg0->unk94, arg0->unk98, arg0->unk9C, 0.6f, arg0->unkA2, 0.5f, 1.0f, func_801FD780(arg0->unk91) * arg0->unkA8) != 0) {
@@ -6748,11 +6748,11 @@ s32 func_802113B4(func_802113B4_Struct *arg0, func_8020FB98_Outer **arg1) {
 
 
 
-#define func_801FCF98 func_801FCF98__func_80211760
-#define func_801FD68C func_801FD68C__func_80211760
-#define func_8020FB98_Inner func_8020FB98_Inner__func_80211760
-#define func_8020FB98_Outer func_8020FB98_Outer__func_80211760
-#define func_8020FB98_Struct func_8020FB98_Struct__func_80211760
+#define func_801FCF98 func_801FCF98__obj054Kind35Step
+#define func_801FD68C func_801FD68C__obj054Kind35Step
+#define obj054Kind24Step_Inner obj054Kind24Step_Inner__obj054Kind35Step
+#define obj054Kind24Step_Outer obj054Kind24Step_Outer__obj054Kind35Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind35Step
 typedef struct {
     u8 pad0[0x2C];
     s32 unk2C;
@@ -6782,9 +6782,9 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 typedef struct {
     u8 pad0[4];
     f32 unk4;
@@ -6797,17 +6797,17 @@ typedef struct {
     u8 unk48;
     u8 pad49;
     u8 unk4A;
-} func_8020FB98_Inner;
+} obj054Kind24Step_Inner;
 typedef struct {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_8020FB98_Inner *unk30;
-} func_8020FB98_Outer;
+    obj054Kind24Step_Inner *unk30;
+} obj054Kind24Step_Outer;
 
 
 
-s32 func_80211760(func_8020FB98_Struct *arg0, func_8020FB98_Outer **arg1) {
+s32 obj054Kind35Step(obj054Kind24Step_Struct *arg0, obj054Kind24Step_Outer **arg1) {
     s32 ret;
     s32 sp40;
     s32 sp3C;
@@ -6866,9 +6866,9 @@ dflt:
 }
 #undef func_801FCF98
 #undef func_801FD68C
-#undef func_8020FB98_Inner
-#undef func_8020FB98_Outer
-#undef func_8020FB98_Struct
+#undef obj054Kind24Step_Inner
+#undef obj054Kind24Step_Outer
+#undef obj054Kind24Step_Struct
 
 
 typedef struct {
@@ -6884,24 +6884,24 @@ typedef struct {
     s32 unkA8;
     u8 padAC[0xB0 - 0xAC];
     u8 unkB0;
-} func_802119A8_Struct;
+} obj054Kind38Step_Struct;
 
 typedef struct {
     u8 pad0[0x48];
     u8 unk48;
     u8 unk49;
     u8 unk4A;
-} func_802119A8_Inner;
+} obj054Kind38Step_Inner;
 
 typedef struct {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_802119A8_Inner *unk30;
-} func_802119A8_Outer;
+    obj054Kind38Step_Inner *unk30;
+} obj054Kind38Step_Outer;
 
 
-s32 func_802119A8(func_802119A8_Struct *arg0, func_802119A8_Outer **arg1) {
+s32 obj054Kind38Step(obj054Kind38Step_Struct *arg0, obj054Kind38Step_Outer **arg1) {
     s32 v;
     s32 ret;
     s32 t;
@@ -6927,7 +6927,7 @@ c7:
         arg0->unk90 = 0;
         arg1[0]->unk22 = 0;
         arg1[1]->unk22 = 0;
-        func_801FCF98((func_8020FB98_Struct *)arg0);
+        func_801FCF98((obj054Kind24Step_Struct *)arg0);
         return 0;
     }
 block:
@@ -6936,7 +6936,7 @@ block:
     arg1[1]->unk30->unk49 = (func_8001EAD0(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 1];
     arg1[1]->unk30->unk4A = (func_8001EAD0(ang) * (0.3) + (0.7)) * (u32)D_802179D8[arg0->unkA8 * 4 + 2];
     if (arg0->unk90 != 7 && arg0->unk90 != 0) {
-        ret = func_801FD68C((func_8020FB98_Struct *)arg0);
+        ret = func_801FD68C((obj054Kind24Step_Struct *)arg0);
         if (ret != 0) {
             if (--arg0->unkB0 == 0) {
                 arg0->unk90 = 7;
@@ -6954,34 +6954,34 @@ block:
 
 
 
-#define D_801BBCD0 D_801BBCD0__func_80211E34
-#define D_801BBF44 D_801BBF44__func_80211E34
-#define D_801BBF54 D_801BBF54__func_80211E34
-#define D_80217C88 D_80217C88__func_80211E34
-#define D_80217C90 D_80217C90__func_80211E34
-#define randInt randInt__func_80211E34
-#define func_801C3D20 func_801C3D20__func_80211E34
-#define func_801FCF98 func_801FCF98__func_80211E34
-#define func_801FD284 func_801FD284__func_80211E34
-#define func_801FD4F4 func_801FD4F4__func_80211E34
-#define func_801FD68C func_801FD68C__func_80211E34
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80211E34
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80211E34
-#define func_8020FB98_Struct func_8020FB98_Struct__func_80211E34
-#define func_80212A28 func_80212A28__func_80211E34
-#define func_80212A28_Struct func_80212A28_Struct__func_80211E34
-#define func_80212A48 func_80212A48__func_80211E34
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind39Step
+#define D_801BBF44 D_801BBF44__obj054Kind39Step
+#define D_801BBF54 D_801BBF54__obj054Kind39Step
+#define D_80217C88 D_80217C88__obj054Kind39Step
+#define D_80217C90 D_80217C90__obj054Kind39Step
+#define randInt randInt__obj054Kind39Step
+#define func_801C3D20 func_801C3D20__obj054Kind39Step
+#define func_801FCF98 func_801FCF98__obj054Kind39Step
+#define func_801FD284 func_801FD284__obj054Kind39Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind39Step
+#define func_801FD68C func_801FD68C__obj054Kind39Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind39Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind39Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind39Step
+#define func_80212A28 func_80212A28__obj054Kind39Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind39Step
+#define func_80212A48 func_80212A48__obj054Kind39Step
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern s32 randInt();
 extern s32 func_801C3D20(f32, f32, f32);
 typedef struct {
@@ -7013,10 +7013,10 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
 extern s32 func_801FD4F4(s16, s16, s32);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -7025,24 +7025,24 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 
 
-typedef struct func_80211E34_StructA {
+typedef struct obj054Kind39Step_StructA {
     u8 pad0[0x3C]; u16 unk3C; u8 pad3E[2];
     f32 unk40, unk44, unk48;
     u8 pad4C[0x44]; u8 unk90, unk91; s16 unk92;
     f32 unk94, unk98, unk9C;
     u16 unkA0, unkA2, unkA4; u8 padA6[6]; u8 unkAC;
     u8 padAD[3]; u8 unkB0;
-} func_80211E34_StructA;
-typedef struct func_80211E34_StructI {
+} obj054Kind39Step_StructA;
+typedef struct obj054Kind39Step_StructI {
     u8 pad0[4]; f32 unk4, unk8, unkC; u16 unk10, unk12, unk14;
     u8 pad16[0x32]; u8 unk48, unk49, unk4A;
-} func_80211E34_StructI;
-typedef struct func_80211E34_StructO {
-    u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; func_80211E34_StructI *unk30;
-} func_80211E34_StructO;
-typedef struct func_80211E34_StructB {
-    func_80211E34_StructO *unk0, *unk4;
-} func_80211E34_StructB;
+} obj054Kind39Step_StructI;
+typedef struct obj054Kind39Step_StructO {
+    u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; obj054Kind39Step_StructI *unk30;
+} obj054Kind39Step_StructO;
+typedef struct obj054Kind39Step_StructB {
+    obj054Kind39Step_StructO *unk0, *unk4;
+} obj054Kind39Step_StructB;
 extern s16 func_801FD284(s16, s16, f32);
 extern f32 D_801BBF44[];
 extern f32 D_801BBF54;
@@ -7060,44 +7060,44 @@ extern u16 D_80217C90[];
 #undef func_801FD284
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define D_801BBCD0 D_801BBCD0__func_80211E34_9ffefb07
-#define D_801BBF44 D_801BBF44__func_80211E34_9ffefb07
-#define D_801BBF54 D_801BBF54__func_80211E34_9ffefb07
-#define D_80217C88 D_80217C88__func_80211E34_9ffefb07
-#define D_80217C90 D_80217C90__func_80211E34_9ffefb07
-#define randInt randInt__func_80211E34_9ffefb07
-#define func_801C3D20 func_801C3D20__func_80211E34_9ffefb07
-#define func_801FCF98 func_801FCF98__func_80211E34_9ffefb07
-#define func_801FD284 func_801FD284__func_80211E34_9ffefb07
-#define func_801FD4F4 func_801FD4F4__func_80211E34_9ffefb07
-#define func_801FD68C func_801FD68C__func_80211E34_9ffefb07
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80211E34_9ffefb07
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80211E34_9ffefb07
-#define func_8020FB98_Struct func_8020FB98_Struct__func_80211E34_9ffefb07
-#define func_80211E34_StructA func_80211E34_StructA__func_80211E34_9ffefb07
-#define func_80211E34_StructB func_80211E34_StructB__func_80211E34_9ffefb07
-#define func_80211E34_StructI func_80211E34_StructI__func_80211E34_9ffefb07
-#define func_80211E34_StructO func_80211E34_StructO__func_80211E34_9ffefb07
-#define func_80212A28 func_80212A28__func_80211E34_9ffefb07
-#define func_80212A28_Struct func_80212A28_Struct__func_80211E34_9ffefb07
-#define func_80212A48 func_80212A48__func_80211E34_9ffefb07
-struct func_8020C39C_StructInner {
+#define D_801BBCD0 D_801BBCD0__obj054Kind39Step_9ffefb07
+#define D_801BBF44 D_801BBF44__obj054Kind39Step_9ffefb07
+#define D_801BBF54 D_801BBF54__obj054Kind39Step_9ffefb07
+#define D_80217C88 D_80217C88__obj054Kind39Step_9ffefb07
+#define D_80217C90 D_80217C90__obj054Kind39Step_9ffefb07
+#define randInt randInt__obj054Kind39Step_9ffefb07
+#define func_801C3D20 func_801C3D20__obj054Kind39Step_9ffefb07
+#define func_801FCF98 func_801FCF98__obj054Kind39Step_9ffefb07
+#define func_801FD284 func_801FD284__obj054Kind39Step_9ffefb07
+#define func_801FD4F4 func_801FD4F4__obj054Kind39Step_9ffefb07
+#define func_801FD68C func_801FD68C__obj054Kind39Step_9ffefb07
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind39Step_9ffefb07
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind39Step_9ffefb07
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind39Step_9ffefb07
+#define obj054Kind39Step_StructA obj054Kind39Step_StructA__obj054Kind39Step_9ffefb07
+#define obj054Kind39Step_StructB obj054Kind39Step_StructB__obj054Kind39Step_9ffefb07
+#define obj054Kind39Step_StructI obj054Kind39Step_StructI__obj054Kind39Step_9ffefb07
+#define obj054Kind39Step_StructO obj054Kind39Step_StructO__obj054Kind39Step_9ffefb07
+#define func_80212A28 func_80212A28__obj054Kind39Step_9ffefb07
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind39Step_9ffefb07
+#define func_80212A48 func_80212A48__obj054Kind39Step_9ffefb07
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern f32 D_801BBF44[];
 extern f32 D_801BBF54;
 extern u16 D_80217C88[];
@@ -7132,11 +7132,11 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
-extern void func_801FCF98(func_8020FB98_Struct *);
+} obj054Kind24Step_Struct;
+extern void func_801FCF98(obj054Kind24Step_Struct *);
 extern s16 func_801FD284(s16,s16,f32);
 extern s32 func_801FD4F4(s16, s16, s32);
-extern s32 func_801FD68C(func_8020FB98_Struct *);
+extern s32 func_801FD68C(obj054Kind24Step_Struct *);
 struct func_80212A28_Struct {
     u8 pad0[0xAD];
     u8 unkAD;
@@ -7145,26 +7145,26 @@ void func_80212A28(struct func_80212A28_Struct *arg0);
 u8 func_80212A48(struct func_80212A28_Struct *arg0);
 extern s32 randInt();
 
-typedef struct func_80211E34_StructA {
+typedef struct obj054Kind39Step_StructA {
     u8 pad0[0x3C]; u16 unk3C; u8 pad3E[2];
     f32 unk40, unk44, unk48;
     u8 pad4C[0x44]; u8 unk90, unk91; s16 unk92;
     f32 unk94, unk98, unk9C;
     u16 unkA0, unkA2, unkA4; u8 padA6[6]; u8 unkAC;
     u8 padAD[3]; u8 unkB0;
-} func_80211E34_StructA;
-typedef struct func_80211E34_StructI {
+} obj054Kind39Step_StructA;
+typedef struct obj054Kind39Step_StructI {
     u8 pad0[4]; f32 unk4, unk8, unkC; u16 unk10, unk12, unk14;
     u8 pad16[0x32]; u8 unk48, unk49, unk4A;
-} func_80211E34_StructI;
-typedef struct func_80211E34_StructO {
-    u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; func_80211E34_StructI *unk30;
-} func_80211E34_StructO;
-typedef struct func_80211E34_StructB {
-    func_80211E34_StructO *unk0, *unk4;
-} func_80211E34_StructB;
+} obj054Kind39Step_StructI;
+typedef struct obj054Kind39Step_StructO {
+    u8 pad0[0x22]; u8 unk22; u8 pad23[0xD]; obj054Kind39Step_StructI *unk30;
+} obj054Kind39Step_StructO;
+typedef struct obj054Kind39Step_StructB {
+    obj054Kind39Step_StructO *unk0, *unk4;
+} obj054Kind39Step_StructB;
 
-s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
+s32 obj054Kind39Step(obj054Kind39Step_StructA *arg0, obj054Kind39Step_StructB *arg1) {
     s32 hit;
     s32 sp78;
     f32 sp74, sp70;
@@ -7331,33 +7331,33 @@ s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
 #undef func_801FD284
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
-#undef func_80211E34_StructA
-#undef func_80211E34_StructB
-#undef func_80211E34_StructI
-#undef func_80211E34_StructO
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
+#undef obj054Kind39Step_StructA
+#undef obj054Kind39Step_StructB
+#undef obj054Kind39Step_StructI
+#undef obj054Kind39Step_StructO
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
-#define D_801BBCD0 D_801BBCD0__func_80211E34
-#define D_801BBF44 D_801BBF44__func_80211E34
-#define D_801BBF54 D_801BBF54__func_80211E34
-#define D_80217C88 D_80217C88__func_80211E34
-#define D_80217C90 D_80217C90__func_80211E34
-#define randInt randInt__func_80211E34
-#define func_801C3D20 func_801C3D20__func_80211E34
-#define func_801FCF98 func_801FCF98__func_80211E34
-#define func_801FD284 func_801FD284__func_80211E34
-#define func_801FD4F4 func_801FD4F4__func_80211E34
-#define func_801FD68C func_801FD68C__func_80211E34
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80211E34
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80211E34
-#define func_8020FB98_Struct func_8020FB98_Struct__func_80211E34
-#define func_80212A28 func_80212A28__func_80211E34
-#define func_80212A28_Struct func_80212A28_Struct__func_80211E34
-#define func_80212A48 func_80212A48__func_80211E34
+#define D_801BBCD0 D_801BBCD0__obj054Kind39Step
+#define D_801BBF44 D_801BBF44__obj054Kind39Step
+#define D_801BBF54 D_801BBF54__obj054Kind39Step
+#define D_80217C88 D_80217C88__obj054Kind39Step
+#define D_80217C90 D_80217C90__obj054Kind39Step
+#define randInt randInt__obj054Kind39Step
+#define func_801C3D20 func_801C3D20__obj054Kind39Step
+#define func_801FCF98 func_801FCF98__obj054Kind39Step
+#define func_801FD284 func_801FD284__obj054Kind39Step
+#define func_801FD4F4 func_801FD4F4__obj054Kind39Step
+#define func_801FD68C func_801FD68C__obj054Kind39Step
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__obj054Kind39Step
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__obj054Kind39Step
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind39Step
+#define func_80212A28 func_80212A28__obj054Kind39Step
+#define func_80212A28_Struct func_80212A28_Struct__obj054Kind39Step
+#define func_80212A48 func_80212A48__obj054Kind39Step
 #undef D_801BBCD0
 #undef D_801BBF44
 #undef D_801BBF54
@@ -7369,9 +7369,9 @@ s32 func_80211E34(func_80211E34_StructA *arg0, func_80211E34_StructB *arg1) {
 #undef func_801FD284
 #undef func_801FD4F4
 #undef func_801FD68C
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
-#undef func_8020FB98_Struct
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
+#undef obj054Kind24Step_Struct
 #undef func_80212A28
 #undef func_80212A28_Struct
 #undef func_80212A48
@@ -7617,38 +7617,38 @@ u8 func_80212A48(struct func_80212A28_Struct *arg0) {
 
 
 
-/* hh-owned-pool func_80206C50 8021A7F8 8021A800 */
-/* hh-owned-pool func_80206F14 8021A800 8021A804 */
-/* hh-owned-pool func_802070F4 8021A804 8021A808 */
-/* hh-owned-pool func_80207238 8021A808 8021A818 */
-/* hh-owned-pool func_802073EC 8021A818 8021A820 */
-/* hh-owned-pool func_80207654 8021A820 8021A824 */
-/* hh-owned-pool func_80207814 8021A824 8021A82C */
-/* hh-owned-pool func_802079BC 8021A82C 8021A834 */
-/* hh-owned-pool func_80207B80 8021A834 8021A83C */
-/* hh-owned-pool func_80207E60 8021A83C 8021A840 */
-/* hh-owned-pool func_80207FF0 8021A840 8021A84C */
-/* hh-owned-pool func_8020829C 8021A84C 8021A858 */
-/* hh-owned-pool func_80208548 8021A858 8021A864 */
-/* hh-owned-pool func_802087F4 8021A864 8021A86C */
-/* hh-owned-pool func_80208B18 8021A86C 8021A870 */
-/* hh-owned-pool func_80208CA4 8021A870 8021A874 */
-/* hh-owned-pool func_80208E30 8021A874 8021A878 */
-/* hh-owned-pool func_80209004 8021A878 8021A87C */
-/* hh-owned-pool func_802091D8 8021A87C 8021A880 */
-/* hh-owned-pool func_802093AC 8021A880 8021A888 */
-/* hh-owned-pool func_80209698 8021A888 8021A944 */
-/* hh-owned-pool func_8020A7D4 8021A944 8021A9F0 */
-/* hh-owned-pool func_8020BCE0 8021A9F0 8021A9F8 */
-/* hh-owned-pool func_8020C0A0 8021A9F8 8021AA00 */
-/* hh-owned-pool func_8020C150 8021AA00 8021AA40 */
-/* hh-owned-pool func_8020C39C 8021AA40 8021AA44 */
-/* hh-owned-pool func_8020C61C 8021AA44 8021AA58 */
-/* hh-owned-pool func_8020CBC0 8021AA58 8021AA98 */
-/* hh-owned-pool func_8020EB94 8021ABB0 8021AC08 */
-/* hh-owned-pool func_8020F4D4 8021AC08 8021AC38 */
-/* hh-owned-pool func_8020FB98 8021AC38 8021AC48 */
-/* hh-owned-pool func_80210160 8021AC48 8021ACC0 */
+/* hh-owned-pool obj054Kind06Start 8021A7F8 8021A800 */
+/* hh-owned-pool obj054Kind07Start 8021A800 8021A804 */
+/* hh-owned-pool obj054Kind15Start 8021A804 8021A808 */
+/* hh-owned-pool obj054Kind16Start 8021A808 8021A818 */
+/* hh-owned-pool obj054Kind17Start 8021A818 8021A820 */
+/* hh-owned-pool obj054Kind18Start 8021A820 8021A824 */
+/* hh-owned-pool obj054Kind20Start 8021A824 8021A82C */
+/* hh-owned-pool obj054Kind21Start 8021A82C 8021A834 */
+/* hh-owned-pool obj054Kind22Start 8021A834 8021A83C */
+/* hh-owned-pool obj054Kind23Start 8021A83C 8021A840 */
+/* hh-owned-pool obj054Kind24Start 8021A840 8021A84C */
+/* hh-owned-pool obj054Kind25Start 8021A84C 8021A858 */
+/* hh-owned-pool obj054Kind26Start 8021A858 8021A864 */
+/* hh-owned-pool obj054Kind32Start 8021A864 8021A86C */
+/* hh-owned-pool obj054Kind33Start 8021A86C 8021A870 */
+/* hh-owned-pool obj054Kind34Start 8021A870 8021A874 */
+/* hh-owned-pool obj054Kind35Start 8021A874 8021A878 */
+/* hh-owned-pool obj054Kind36Start 8021A878 8021A87C */
+/* hh-owned-pool obj054Kind37Start 8021A87C 8021A880 */
+/* hh-owned-pool obj054Kind38Start 8021A880 8021A888 */
+/* hh-owned-pool obj054Kind00Step 8021A888 8021A944 */
+/* hh-owned-pool obj054Kind01Step 8021A944 8021A9F0 */
+/* hh-owned-pool obj054Kind02Step 8021A9F0 8021A9F8 */
+/* hh-owned-pool obj054Kind04Step 8021A9F8 8021AA00 */
+/* hh-owned-pool obj054Kind05Step 8021AA00 8021AA40 */
+/* hh-owned-pool obj054Kind06Step 8021AA40 8021AA44 */
+/* hh-owned-pool obj054Kind07Step 8021AA44 8021AA58 */
+/* hh-owned-pool obj054Kind15Step 8021AA58 8021AA98 */
+/* hh-owned-pool obj054Kind22Step 8021ABB0 8021AC08 */
+/* hh-owned-pool obj054Kind23Step 8021AC08 8021AC38 */
+/* hh-owned-pool obj054Kind24Step 8021AC38 8021AC48 */
+/* hh-owned-pool obj054Kind32Step 8021AC48 8021ACC0 */
 
 
 
@@ -7667,15 +7667,15 @@ u8 func_80212A48(struct func_80212A28_Struct *arg0) {
 
 
 
-/* hh-placed-function func_80206190 */
-/* hh-placed-function func_80206598 */
-/* hh-placed-function func_802067F4 */
-/* hh-placed-function func_80206944 */
-/* hh-placed-function func_80206AB0 */
-/* hh-placed-function func_8020D358 */
-/* hh-placed-function func_8020D5DC */
-/* hh-placed-function func_8020E81C */
-/* hh-placed-function func_8020EAE4 */
-/* hh-placed-function func_802113B4 */
-/* hh-placed-function func_802119A8 */
-/* hh-placed-function func_80211E34 */
+/* hh-placed-function obj054Kind00Start */
+/* hh-placed-function obj054Kind01Start */
+/* hh-placed-function obj054Kind03Start */
+/* hh-placed-function obj054Kind04Start */
+/* hh-placed-function obj054Kind05Start */
+/* hh-placed-function obj054Kind16Step */
+/* hh-placed-function obj054Kind17Step */
+/* hh-placed-function obj054Kind19Step */
+/* hh-placed-function obj054Kind21Step */
+/* hh-placed-function obj054Kind33Step */
+/* hh-placed-function obj054Kind38Step */
+/* hh-placed-function obj054Kind39Step */

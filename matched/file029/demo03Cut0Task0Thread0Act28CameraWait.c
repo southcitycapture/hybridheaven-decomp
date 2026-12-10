@@ -1,0 +1,11 @@
+#include "common.h"
+
+extern void func_8038BED4();
+
+s32 demo03Cut0Task0Thread0Act28CameraWait(s32 arg0, s32 arg1) {
+    if (demoTimeElapsed(0x5572FF) != 0) {
+        func_8038BED4();
+        return 0x1D;
+    }
+    return 0x1C;
+}

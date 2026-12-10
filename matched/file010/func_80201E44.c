@@ -1,7 +1,7 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
 extern s32 func_8010843C(f32, f32, f32, f32, f32, f32);
-extern s32 func_801FD5BC(f32, f32, f32);
+extern s32 obj054OutOfRange(f32, f32, f32);
 typedef struct func_80202BF0_StructD {
     u8 pad0[0x35A];
     u8 unk35A;
@@ -29,7 +29,7 @@ extern f64 D_80219600;
 
 void func_80201E44(func_80201E44_Struct *arg0, s32 arg1)
 {
-    if (func_801FD5BC(arg0->unk90, arg0->unk94, arg0->unk98) != 0) {
+    if (obj054OutOfRange(arg0->unk90, arg0->unk94, arg0->unk98) != 0) {
         arg0->unk40 = 0.0f;
         arg0->unk44 = 0.0f;
         arg0->unk48 = 0.0f;
@@ -43,7 +43,7 @@ void func_80201E44(func_80201E44_Struct *arg0, s32 arg1)
             arg0->unk44 = 0.0f;
         }
     }
-    if (func_801FD5BC(arg0->unk90, arg0->unk94, arg0->unk98) != 0) {
+    if (obj054OutOfRange(arg0->unk90, arg0->unk94, arg0->unk98) != 0) {
         arg0->unkA8 = arg0->unkA8 & 0xFFF7;
         arg0->unk44 = 0.0f;
     }

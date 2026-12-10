@@ -1,16 +1,16 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-struct func_8020C39C_StructInner {
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 extern s16 func_8001EF38(f32, f32);
 
 
@@ -33,7 +33,7 @@ s32 func_80216550(void) {
     u16 h;
     s32 v;
     f32 pos[3];
-    struct func_8020C39C_StructInner *o;
+    struct obj054Kind06Step_StructInner *o;
     s16 ang;
     s16 farDistance;
     u8 farKind;

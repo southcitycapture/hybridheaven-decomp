@@ -1,5 +1,5 @@
 #include "common.h"
-extern s32 D_801DED70[];
+extern s32 gDemoSyncList[];
 s32 func_801C1CF0(s32 arg0, s32 arg1, s32 arg2);
 
 
@@ -14,7 +14,7 @@ typedef struct {
     s32 active;
 } func_801C1998_Struct;
 
-#define func_801C1998_Entries ((func_801C1998_Struct *) D_801DED70)
+#define func_801C1998_Entries ((func_801C1998_Struct *) gDemoSyncList)
 
 void func_801C1998(s32 arg0, ...)
 {

@@ -4,333 +4,333 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern u8 D_80164EF0[];
+extern void demo19Cut0Task0Thread0Act0Camera();
+extern void demo19Cut0Task0Thread0Act1();
+extern void demo19Cut0Task0Thread0Act2Goto3();
+extern void demo19Cut0Task0Thread0Act3Goto4();
+extern void demo19Cut0Task0Thread0Act4Goto5();
+extern void demo19Cut0Task0Thread0Act5Goto6();
+extern void demo19Cut0Task0Thread0Act6Goto7();
+extern void demo19Cut0Task0Thread0Act7CameraWait();
+extern void demo19Cut0Task0Thread0Act8Hold();
+extern void demo19Cut0Task1Thread0Act0();
+extern void demo19Cut0Task1Thread0Act1();
+extern void demo19Cut0Task1Thread0Act2();
+extern void demo19Cut0Task1Thread0Act3();
+extern void demo19Cut0Task1Thread0Act4();
+extern void demo19Cut0Task1Thread0Act5();
+extern void demo19Cut0Task1Thread1Act0();
+extern void demo19Cut0Task1Thread1Act1Goto2();
+extern void demo19Cut0Task1Thread1Act2Goto3();
+extern void demo19Cut0Task1Thread1Act3Goto4();
+extern void demo19Cut0Task1Thread1Act4Goto5();
+extern void demo19Cut0Task1Thread1Act5Hold();
+extern void demo19Cut0Task2Thread0Act0();
+extern void demo19Cut0Task2Thread0Act1();
+extern void demo19Cut0Task2Thread0Act2Goto3();
+extern void demo19Cut0Task2Thread0Act3Goto4();
+extern void demo19Cut0Task2Thread0Act4Goto5();
+extern void demo19Cut0Task2Thread0Act5Hold();
+extern void demo19Cut0Task3Thread0Act0();
+extern void demo19Cut0Task3Thread0Act1();
+extern void demo19Cut0Task3Thread0Act2Goto3();
+extern void demo19Cut0Task3Thread0Act3Goto4();
+extern void demo19Cut0Task3Thread0Act4Goto5();
+extern void demo19Cut0Task3Thread0Act5Hold();
+extern void demo19Cut0Task3Thread1Act0();
+extern void demo19Cut0Task3Thread1Act1();
+extern void demo19Cut0Task3Thread1Act2Goto3();
+extern void demo19Cut0Task3Thread1Act3Goto4();
+extern void demo19Cut0Task3Thread1Act4Goto5();
+extern void demo19Cut0Task3Thread1Act5Hold();
+extern void demo19Cut0Task3Thread2Act0();
+extern void demo19Cut0Task3Thread2Act1();
+extern void demo19Cut0Task3Thread2Act2();
+extern void demo19Cut0Task3Thread2Act3();
+extern void demo19Cut0Task3Thread2Act4();
+extern void demo19Cut0Task3Thread2Act5();
+extern void demo19Cut0Task3Thread3Act0();
+extern void demo19Cut0Task3Thread3Act1Goto2();
+extern void demo19Cut0Task3Thread3Act2Goto3();
+extern void demo19Cut0Task3Thread3Act3Goto4();
+extern void demo19Cut0Task3Thread3Act4Hold();
+extern void demo19Cut0Task3Thread4Act0();
+extern void demo19Cut0Task3Thread4Act1Goto2();
+extern void demo19Cut0Task3Thread4Act2Goto3();
+extern void demo19Cut0Task3Thread4Act3Goto4();
+extern void demo19Cut0Task3Thread4Act4Hold();
+extern void demo19Cut0Task3Thread5Act0();
+extern void demo19Cut0Task3Thread5Act1Goto2();
+extern void demo19Cut0Task3Thread5Act2Goto3();
+extern void demo19Cut0Task3Thread5Act3Goto4();
+extern void demo19Cut0Task3Thread5Act4Hold();
+extern void demo19Cut0Task4Thread0Act0();
+extern void demo19Cut0Task4Thread0Act1();
+extern void demo19Cut0Task4Thread0Act10();
+extern void demo19Cut0Task4Thread0Act11Goto12();
+extern void demo19Cut0Task4Thread0Act12Goto13();
+extern void demo19Cut0Task4Thread0Act13Goto14();
+extern void demo19Cut0Task4Thread0Act14Goto15();
+extern void demo19Cut0Task4Thread0Act15Goto16();
+extern void demo19Cut0Task4Thread0Act16();
+extern void demo19Cut0Task4Thread0Act17();
+extern void demo19Cut0Task4Thread0Act18();
+extern void demo19Cut0Task4Thread0Act19();
+extern void demo19Cut0Task4Thread0Act2();
+extern void demo19Cut0Task4Thread0Act20Hold();
+extern void demo19Cut0Task4Thread0Act3Goto4();
+extern void demo19Cut0Task4Thread0Act4Wait();
+extern void demo19Cut0Task4Thread0Act5();
+extern void demo19Cut0Task4Thread0Act6();
+extern void demo19Cut0Task4Thread0Act7Wait();
+extern void demo19Cut0Task4Thread0Act8();
+extern void demo19Cut0Task4Thread0Act9Goto10();
+extern void demo19Cut0Task4Thread1Act0();
+extern void demo19Cut0Task4Thread1Act1();
+extern void demo19Cut0Task4Thread1Act10Goto11();
+extern void demo19Cut0Task4Thread1Act11Hold();
+extern void demo19Cut0Task4Thread1Act2Goto3();
+extern void demo19Cut0Task4Thread1Act3Goto4();
+extern void demo19Cut0Task4Thread1Act4Goto5();
+extern void demo19Cut0Task4Thread1Act5();
+extern void demo19Cut0Task4Thread1Act6();
+extern void demo19Cut0Task4Thread1Act7();
+extern void demo19Cut0Task4Thread1Act8();
+extern void demo19Cut0Task4Thread1Act9();
+extern void demo19Cut0Task6Thread0Act0Wait();
+extern void demo19Cut0Task6Thread0Act1Goto2();
+extern void demo19Cut0Task6Thread0Act2Goto3();
+extern void demo19Cut0Task6Thread0Act3Goto4();
+extern void demo19Cut0Task6Thread0Act4Goto5();
+extern void demo19Cut0Task6Thread0Act5Goto6();
+extern void demo19Cut0Task6Thread0Act6Wait();
+extern void demo19Cut0Task6Thread0Act7();
+extern void demo19Cut0Task6Thread0Act8Hold();
+extern void demo19Cut0Task6Thread0Act9Hold();
+extern void demo19Cut0Task7Thread0Act0Goto1();
+extern void demo19Cut0Task7Thread0Act10Goto11();
+extern void demo19Cut0Task7Thread0Act11Hold();
+extern void demo19Cut0Task7Thread0Act1Goto2();
+extern void demo19Cut0Task7Thread0Act2();
+extern void demo19Cut0Task7Thread0Act3();
+extern void demo19Cut0Task7Thread0Act4Talk();
+extern void demo19Cut0Task7Thread0Act5Talk();
+extern void demo19Cut0Task7Thread0Act6();
+extern void demo19Cut0Task7Thread0Act7();
+extern void demo19Cut0Task7Thread0Act8();
+extern void demo19Cut0Task7Thread0Act9();
+extern void demo19Cut1Task0Thread0Act0Camera();
+extern void demo19Cut1Task0Thread0Act10Goto11();
+extern void demo19Cut1Task0Thread0Act11Goto12();
+extern void demo19Cut1Task0Thread0Act12Hold();
+extern void demo19Cut1Task0Thread0Act1Goto2();
+extern void demo19Cut1Task0Thread0Act2Goto3();
+extern void demo19Cut1Task0Thread0Act3();
+extern void demo19Cut1Task0Thread0Act4Camera();
+extern void demo19Cut1Task0Thread0Act5();
+extern void demo19Cut1Task0Thread0Act6();
+extern void demo19Cut1Task0Thread0Act7Camera();
+extern void demo19Cut1Task0Thread0Act8();
+extern void demo19Cut1Task0Thread0Act9Goto10();
+extern void demo19Cut1Task1Thread0Act0();
+extern void demo19Cut1Task1Thread0Act1();
+extern void demo19Cut1Task1Thread0Act2Goto3();
+extern void demo19Cut1Task1Thread0Act3Goto4();
+extern void demo19Cut1Task1Thread0Act4Goto5();
+extern void demo19Cut1Task1Thread0Act5Hold();
+extern void demo19Cut1Task1Thread1Act0();
+extern void demo19Cut1Task1Thread1Act1Goto2();
+extern void demo19Cut1Task1Thread1Act2Goto3();
+extern void demo19Cut1Task1Thread1Act3Goto4();
+extern void demo19Cut1Task1Thread1Act4Goto5();
+extern void demo19Cut1Task1Thread1Act5Hold();
+extern void demo19Cut1Task2Thread0Act0();
+extern void demo19Cut1Task2Thread0Act1();
+extern void demo19Cut1Task2Thread0Act2Goto3();
+extern void demo19Cut1Task2Thread0Act3Goto4();
+extern void demo19Cut1Task2Thread0Act4Goto5();
+extern void demo19Cut1Task2Thread0Act5Hold();
+extern void demo19Cut1Task3Thread0Act0();
+extern void demo19Cut1Task3Thread0Act1();
+extern void demo19Cut1Task3Thread0Act2Goto3();
+extern void demo19Cut1Task3Thread0Act3Goto4();
+extern void demo19Cut1Task3Thread0Act4Goto5();
+extern void demo19Cut1Task3Thread0Act5Hold();
+extern void demo19Cut1Task3Thread1Act0();
+extern void demo19Cut1Task3Thread1Act1();
+extern void demo19Cut1Task3Thread1Act2Goto3();
+extern void demo19Cut1Task3Thread1Act3Goto4();
+extern void demo19Cut1Task3Thread1Act4Goto5();
+extern void demo19Cut1Task3Thread1Act5Hold();
+extern void demo19Cut1Task3Thread2Act0();
+extern void demo19Cut1Task3Thread2Act1();
+extern void demo19Cut1Task3Thread2Act2Goto3();
+extern void demo19Cut1Task3Thread2Act3();
+extern void demo19Cut1Task3Thread2Act4Goto5();
+extern void demo19Cut1Task3Thread2Act5Hold();
+extern void demo19Cut1Task3Thread3Act0();
+extern void demo19Cut1Task3Thread3Act1Goto2();
+extern void demo19Cut1Task3Thread3Act2Goto3();
+extern void demo19Cut1Task3Thread3Act3Goto4();
+extern void demo19Cut1Task3Thread3Act4Hold();
+extern void demo19Cut1Task3Thread4Act0();
+extern void demo19Cut1Task3Thread4Act1Goto2();
+extern void demo19Cut1Task3Thread4Act2Goto3();
+extern void demo19Cut1Task3Thread4Act3Goto4();
+extern void demo19Cut1Task3Thread4Act4Hold();
+extern void demo19Cut1Task3Thread5Act0();
+extern void demo19Cut1Task3Thread5Act1Goto2();
+extern void demo19Cut1Task3Thread5Act2Goto3();
+extern void demo19Cut1Task3Thread5Act3Goto4();
+extern void demo19Cut1Task3Thread5Act4Hold();
+extern void demo19Cut1Task4Thread0Act0();
+extern void demo19Cut1Task4Thread0Act1();
+extern void demo19Cut1Task4Thread0Act10();
+extern void demo19Cut1Task4Thread0Act11();
+extern void demo19Cut1Task4Thread0Act12Hold();
+extern void demo19Cut1Task4Thread0Act2();
+extern void demo19Cut1Task4Thread0Act3Goto4();
+extern void demo19Cut1Task4Thread0Act4Goto5();
+extern void demo19Cut1Task4Thread0Act5Goto6();
+extern void demo19Cut1Task4Thread0Act6Goto7();
+extern void demo19Cut1Task4Thread0Act7Goto8();
+extern void demo19Cut1Task4Thread0Act8Goto9();
+extern void demo19Cut1Task4Thread0Act9Wait();
+extern void demo19Cut1Task4Thread1Act0();
+extern void demo19Cut1Task4Thread1Act1();
+extern void demo19Cut1Task4Thread1Act10();
+extern void demo19Cut1Task4Thread1Act11Goto12();
+extern void demo19Cut1Task4Thread1Act12Goto13();
+extern void demo19Cut1Task4Thread1Act13Goto14();
+extern void demo19Cut1Task4Thread1Act14();
+extern void demo19Cut1Task4Thread1Act15Goto16();
+extern void demo19Cut1Task4Thread1Act16Hold();
+extern void demo19Cut1Task4Thread1Act2Goto3();
+extern void demo19Cut1Task4Thread1Act3Goto4();
+extern void demo19Cut1Task4Thread1Act4Goto5();
+extern void demo19Cut1Task4Thread1Act5();
+extern void demo19Cut1Task4Thread1Act6();
+extern void demo19Cut1Task4Thread1Act7();
+extern void demo19Cut1Task4Thread1Act8();
+extern void demo19Cut1Task4Thread1Act9();
+extern void demo19Cut1Task4Thread2Act0();
+extern void demo19Cut1Task4Thread2Act1();
+extern void demo19Cut1Task4Thread2Act10();
+extern void demo19Cut1Task4Thread2Act11();
+extern void demo19Cut1Task4Thread2Act12();
+extern void demo19Cut1Task4Thread2Act13();
+extern void demo19Cut1Task4Thread2Act14();
+extern void demo19Cut1Task4Thread2Act15();
+extern void demo19Cut1Task4Thread2Act16();
+extern void demo19Cut1Task4Thread2Act17();
+extern void demo19Cut1Task4Thread2Act18();
+extern void demo19Cut1Task4Thread2Act19();
+extern void demo19Cut1Task4Thread2Act20();
+extern void demo19Cut1Task4Thread2Act21Goto22();
+extern void demo19Cut1Task4Thread2Act22();
+extern void demo19Cut1Task4Thread2Act23();
+extern void demo19Cut1Task4Thread2Act24();
+extern void demo19Cut1Task4Thread2Act25Goto26();
+extern void demo19Cut1Task4Thread2Act26Hold();
+extern void demo19Cut1Task4Thread2Act2Goto3();
+extern void demo19Cut1Task4Thread2Act3Goto4();
+extern void demo19Cut1Task4Thread2Act4Goto5();
+extern void demo19Cut1Task4Thread2Act5();
+extern void demo19Cut1Task4Thread2Act6();
+extern void demo19Cut1Task4Thread2Act7();
+extern void demo19Cut1Task4Thread2Act8();
+extern void demo19Cut1Task4Thread2Act9();
+extern void demo19Cut1Task4Thread3Act0();
+extern void demo19Cut1Task4Thread3Act1();
+extern void demo19Cut1Task4Thread3Act10();
+extern void demo19Cut1Task4Thread3Act11();
+extern void demo19Cut1Task4Thread3Act12();
+extern void demo19Cut1Task4Thread3Act13();
+extern void demo19Cut1Task4Thread3Act14();
+extern void demo19Cut1Task4Thread3Act15();
+extern void demo19Cut1Task4Thread3Act16Goto17();
+extern void demo19Cut1Task4Thread3Act17Goto18();
+extern void demo19Cut1Task4Thread3Act18Goto19();
+extern void demo19Cut1Task4Thread3Act19();
+extern void demo19Cut1Task4Thread3Act20Goto21();
+extern void demo19Cut1Task4Thread3Act21Hold();
+extern void demo19Cut1Task4Thread3Act2Goto3();
+extern void demo19Cut1Task4Thread3Act3Goto4();
+extern void demo19Cut1Task4Thread3Act4Goto5();
+extern void demo19Cut1Task4Thread3Act5();
+extern void demo19Cut1Task4Thread3Act6Goto7();
+extern void demo19Cut1Task4Thread3Act7Goto8();
+extern void demo19Cut1Task4Thread3Act8Goto9();
+extern void demo19Cut1Task4Thread3Act9();
+extern void demo19Cut1Task6Thread0Act0Wait();
+extern void demo19Cut1Task6Thread0Act1();
+extern void demo19Cut1Task6Thread0Act2Goto3();
+extern void demo19Cut1Task6Thread0Act3Goto4();
+extern void demo19Cut1Task6Thread0Act4Goto5();
+extern void demo19Cut1Task6Thread0Act5Goto6();
+extern void demo19Cut1Task6Thread0Act6Wait();
+extern void demo19Cut1Task6Thread0Act7();
+extern void demo19Cut1Task6Thread0Act8Hold();
+extern void demo19Cut1Task6Thread0Act9Hold();
+extern void demo19Cut1Task7Thread0Act0Goto1();
+extern void demo19Cut1Task7Thread0Act10();
+extern void demo19Cut1Task7Thread0Act11();
+extern void demo19Cut1Task7Thread0Act12();
+extern void demo19Cut1Task7Thread0Act13();
+extern void demo19Cut1Task7Thread0Act14();
+extern void demo19Cut1Task7Thread0Act15();
+extern void demo19Cut1Task7Thread0Act16();
+extern void demo19Cut1Task7Thread0Act17();
+extern void demo19Cut1Task7Thread0Act18Talk();
+extern void demo19Cut1Task7Thread0Act19Talk();
+extern void demo19Cut1Task7Thread0Act1Goto2();
+extern void demo19Cut1Task7Thread0Act2();
+extern void demo19Cut1Task7Thread0Act20();
+extern void demo19Cut1Task7Thread0Act21();
+extern void demo19Cut1Task7Thread0Act22();
+extern void demo19Cut1Task7Thread0Act23();
+extern void demo19Cut1Task7Thread0Act24();
+extern void demo19Cut1Task7Thread0Act25();
+extern void demo19Cut1Task7Thread0Act26Talk();
+extern void demo19Cut1Task7Thread0Act27Talk();
+extern void demo19Cut1Task7Thread0Act28();
+extern void demo19Cut1Task7Thread0Act29();
+extern void demo19Cut1Task7Thread0Act3();
+extern void demo19Cut1Task7Thread0Act30();
+extern void demo19Cut1Task7Thread0Act31();
+extern void demo19Cut1Task7Thread0Act32();
+extern void demo19Cut1Task7Thread0Act33();
+extern void demo19Cut1Task7Thread0Act34Talk();
+extern void demo19Cut1Task7Thread0Act35Talk();
+extern void demo19Cut1Task7Thread0Act36();
+extern void demo19Cut1Task7Thread0Act37();
+extern void demo19Cut1Task7Thread0Act38();
+extern void demo19Cut1Task7Thread0Act39();
+extern void demo19Cut1Task7Thread0Act40();
+extern void demo19Cut1Task7Thread0Act41();
+extern void demo19Cut1Task7Thread0Act42Talk();
+extern void demo19Cut1Task7Thread0Act43Talk();
+extern void demo19Cut1Task7Thread0Act44();
+extern void demo19Cut1Task7Thread0Act45();
+extern void demo19Cut1Task7Thread0Act46();
+extern void demo19Cut1Task7Thread0Act47();
+extern void demo19Cut1Task7Thread0Act48();
+extern void demo19Cut1Task7Thread0Act49();
+extern void demo19Cut1Task7Thread0Act4Talk();
+extern void demo19Cut1Task7Thread0Act50Talk();
+extern void demo19Cut1Task7Thread0Act51Talk();
+extern void demo19Cut1Task7Thread0Act52();
+extern void demo19Cut1Task7Thread0Act53();
+extern void demo19Cut1Task7Thread0Act54();
+extern void demo19Cut1Task7Thread0Act55();
+extern void demo19Cut1Task7Thread0Act56Goto57();
+extern void demo19Cut1Task7Thread0Act57Hold();
+extern void demo19Cut1Task7Thread0Act5Talk();
+extern void demo19Cut1Task7Thread0Act6();
+extern void demo19Cut1Task7Thread0Act7();
+extern void demo19Cut1Task7Thread0Act8();
+extern void demo19Cut1Task7Thread0Act9();
 extern u8 entrypoint[];
-extern void func_801E1BE0();
-extern void func_801E1C94();
-extern void func_801E20E0();
-extern void func_801E20F0();
-extern void func_801E2100();
-extern void func_801E2110();
-extern void func_801E2120();
-extern void func_801E2130();
-extern void func_801E2244();
-extern void func_801E2254();
-extern void func_801E247C();
-extern void func_801E2540();
-extern void func_801E2568();
-extern void func_801E2590();
-extern void func_801E25B8();
-extern void func_801E25E0();
-extern void func_801E2620();
-extern void func_801E2630();
-extern void func_801E2640();
-extern void func_801E2650();
-extern void func_801E2660();
-extern void func_801E2670();
-extern void func_801E26A4();
-extern void func_801E279C();
-extern void func_801E27AC();
-extern void func_801E27BC();
-extern void func_801E27CC();
-extern void func_801E27DC();
-extern void func_801E2818();
-extern void func_801E2DC8();
-extern void func_801E2DD8();
-extern void func_801E2DE8();
-extern void func_801E2DF8();
-extern void func_801E2E08();
-extern void func_801E2E54();
-extern void func_801E2E78();
-extern void func_801E2E88();
-extern void func_801E2E98();
-extern void func_801E2EA8();
-extern void func_801E2EB8();
-extern void func_801E3030();
-extern void func_801E3054();
-extern void func_801E307C();
-extern void func_801E30A4();
-extern void func_801E30CC();
-extern void func_801E30F4();
-extern void func_801E3138();
-extern void func_801E3148();
-extern void func_801E3158();
-extern void func_801E3168();
-extern void func_801E3178();
-extern void func_801E31BC();
-extern void func_801E31CC();
-extern void func_801E31DC();
-extern void func_801E31EC();
-extern void func_801E31FC();
-extern void func_801E3240();
-extern void func_801E3250();
-extern void func_801E3260();
-extern void func_801E3270();
-extern void func_801E3280();
-extern void func_801E3314();
-extern void func_801E337C();
-extern void func_801E3440();
-extern void func_801E3450();
-extern void func_801E34B4();
-extern void func_801E350C();
-extern void func_801E35A8();
-extern void func_801E35E4();
-extern void func_801E3698();
-extern void func_801E36A8();
-extern void func_801E3710();
-extern void func_801E3720();
-extern void func_801E3730();
-extern void func_801E3740();
-extern void func_801E3750();
-extern void func_801E3760();
-extern void func_801E37A0();
-extern void func_801E37E8();
-extern void func_801E3840();
-extern void func_801E3898();
-extern void func_801E38A8();
-extern void func_801E38EC();
-extern void func_801E39C8();
-extern void func_801E39D8();
-extern void func_801E39E8();
-extern void func_801E39F8();
-extern void func_801E3A4C();
-extern void func_801E3A9C();
-extern void func_801E3AFC();
-extern void func_801E3BC0();
-extern void func_801E3C14();
-extern void func_801E3C24();
-extern void func_801E3C34();
-extern void func_801E3C70();
-extern void func_801E3C80();
-extern void func_801E3C90();
-extern void func_801E3CA0();
-extern void func_801E3CB0();
-extern void func_801E3CC0();
-extern void func_801E3D34();
-extern void func_801E3D5C();
-extern void func_801E3D6C();
-extern void func_801E3D7C();
-extern void func_801E3D8C();
-extern void func_801E3D9C();
-extern void func_801E3DEC();
-extern void func_801E3E1C();
-extern void func_801E3E50();
-extern void func_801E3E80();
-extern void func_801E3EA8();
-extern void func_801E3EF8();
-extern void func_801E3F28();
-extern void func_801E3F50();
-extern void func_801E3F60();
-extern void func_801E3F70();
-extern void func_801E3FEC();
-extern void func_801E3FFC();
-extern void func_801E400C();
-extern void func_801E4060();
-extern void func_801E4270();
-extern void func_801E42C4();
-extern void func_801E4318();
-extern void func_801E4504();
-extern void func_801E4558();
-extern void func_801E4568();
-extern void func_801E4578();
-extern void func_801E4588();
-extern void func_801E4598();
-extern void func_801E45DC();
-extern void func_801E46A0();
-extern void func_801E46B0();
-extern void func_801E46C0();
-extern void func_801E46D0();
-extern void func_801E46E0();
-extern void func_801E4720();
-extern void func_801E4730();
-extern void func_801E4740();
-extern void func_801E4750();
-extern void func_801E4760();
-extern void func_801E4770();
-extern void func_801E47A4();
-extern void func_801E489C();
-extern void func_801E48AC();
-extern void func_801E48BC();
-extern void func_801E48CC();
-extern void func_801E48DC();
-extern void func_801E4918();
-extern void func_801E4E54();
-extern void func_801E4E64();
-extern void func_801E4E74();
-extern void func_801E4E84();
-extern void func_801E4E94();
-extern void func_801E4EE0();
-extern void func_801E4F04();
-extern void func_801E4F14();
-extern void func_801E4F24();
-extern void func_801E4F34();
-extern void func_801E4F44();
-extern void func_801E4F90();
-extern void func_801E4FB4();
-extern void func_801E4FC4();
-extern void func_801E4FE4();
-extern void func_801E4FF4();
-extern void func_801E5004();
-extern void func_801E5048();
-extern void func_801E5058();
-extern void func_801E5068();
-extern void func_801E5078();
-extern void func_801E5088();
-extern void func_801E50CC();
-extern void func_801E50DC();
-extern void func_801E50EC();
-extern void func_801E50FC();
-extern void func_801E510C();
-extern void func_801E5150();
-extern void func_801E5160();
-extern void func_801E5170();
-extern void func_801E5180();
-extern void func_801E5190();
-extern void func_801E527C();
-extern void func_801E5320();
-extern void func_801E53E8();
-extern void func_801E53F8();
-extern void func_801E5408();
-extern void func_801E5418();
-extern void func_801E5428();
-extern void func_801E5438();
-extern void func_801E5448();
-extern void func_801E54A8();
-extern void func_801E5508();
-extern void func_801E5648();
-extern void func_801E5658();
-extern void func_801E569C();
-extern void func_801E5774();
-extern void func_801E5784();
-extern void func_801E5794();
-extern void func_801E57A4();
-extern void func_801E57F8();
-extern void func_801E5848();
-extern void func_801E58A8();
-extern void func_801E5970();
-extern void func_801E59C4();
-extern void func_801E5A18();
-extern void func_801E5A28();
-extern void func_801E5A38();
-extern void func_801E5A48();
-extern void func_801E5A9C();
-extern void func_801E5AAC();
-extern void func_801E5ABC();
-extern void func_801E5B00();
-extern void func_801E5BE8();
-extern void func_801E5BF8();
-extern void func_801E5C08();
-extern void func_801E5C18();
-extern void func_801E5C6C();
-extern void func_801E5CB4();
-extern void func_801E5D14();
-extern void func_801E5DD0();
-extern void func_801E5E24();
-extern void func_801E5E78();
-extern void func_801E5EC0();
-extern void func_801E5F20();
-extern void func_801E5FDC();
-extern void func_801E6030();
-extern void func_801E6084();
-extern void func_801E60CC();
-extern void func_801E612C();
-extern void func_801E61E8();
-extern void func_801E623C();
-extern void func_801E6290();
-extern void func_801E62A0();
-extern void func_801E62EC();
-extern void func_801E63A8();
-extern void func_801E63FC();
-extern void func_801E640C();
-extern void func_801E641C();
-extern void func_801E6460();
-extern void func_801E6558();
-extern void func_801E6568();
-extern void func_801E6578();
-extern void func_801E6588();
-extern void func_801E65DC();
-extern void func_801E65EC();
-extern void func_801E65FC();
-extern void func_801E660C();
-extern void func_801E6660();
-extern void func_801E66B4();
-extern void func_801E66FC();
-extern void func_801E675C();
-extern void func_801E6818();
-extern void func_801E686C();
-extern void func_801E68C0();
-extern void func_801E68D0();
-extern void func_801E68E0();
-extern void func_801E68F0();
-extern void func_801E6944();
-extern void func_801E6954();
-extern void func_801E6964();
-extern void func_801E69EC();
-extern void func_801E6A1C();
-extern void func_801E6A2C();
-extern void func_801E6A3C();
-extern void func_801E6A4C();
-extern void func_801E6A5C();
-extern void func_801E6AEC();
-extern void func_801E6B14();
-extern void func_801E6B24();
-extern void func_801E6B34();
-extern void func_801E6B44();
-extern void func_801E6B54();
-extern void func_801E6BA4();
-extern void func_801E6BD4();
-extern void func_801E6C08();
-extern void func_801E6C38();
-extern void func_801E6C60();
-extern void func_801E6CB0();
-extern void func_801E6CE0();
-extern void func_801E6D08();
-extern void func_801E6D58();
-extern void func_801E6D88();
-extern void func_801E6DB0();
-extern void func_801E6E00();
-extern void func_801E6E30();
-extern void func_801E6E58();
-extern void func_801E6EA8();
-extern void func_801E6ED8();
-extern void func_801E6F0C();
-extern void func_801E6F3C();
-extern void func_801E6F64();
-extern void func_801E6FB4();
-extern void func_801E6FE4();
-extern void func_801E700C();
-extern void func_801E705C();
-extern void func_801E708C();
-extern void func_801E70C0();
-extern void func_801E70F0();
-extern void func_801E7118();
-extern void func_801E7168();
-extern void func_801E7198();
-extern void func_801E71C0();
-extern void func_801E7228();
-extern void func_801E7258();
-extern void func_801E728C();
-extern void func_801E72BC();
-extern void func_801E72E4();
-extern void func_801E734C();
-extern void func_801E737C();
-extern void func_801E73A4();
-extern void func_801E740C();
-extern void func_801E743C();
-extern void func_801E7470();
-extern void func_801E74A0();
-extern void func_801E74C8();
-extern void func_801E7530();
-extern void func_801E7560();
-extern void func_801E7588();
-extern void func_801E75EC();
-extern void func_801E761C();
-extern void func_801E7650();
-extern void func_801E7680();
-extern void func_801E76A8();
-extern void func_801E770C();
-extern void func_801E773C();
-extern void func_801E7764();
-extern void func_801E7774();
 extern u32 D_801E8058[];
 extern u32 D_801E807C[];
 extern u32 D_801E808C[];
@@ -600,9 +600,9 @@ u32 D_801E8054[0x1] = {
 };
 
 u32 D_801E8058[0x9] = {
-    (u32)func_801E1BE0, (u32)func_801E1C94, (u32)func_801E20E0, (u32)func_801E20F0,
-    (u32)func_801E2100, (u32)func_801E2110, (u32)func_801E2120, (u32)func_801E2130,
-    (u32)func_801E2244,
+    (u32)demo19Cut0Task0Thread0Act0Camera, (u32)demo19Cut0Task0Thread0Act1, (u32)demo19Cut0Task0Thread0Act2Goto3, (u32)demo19Cut0Task0Thread0Act3Goto4,
+    (u32)demo19Cut0Task0Thread0Act4Goto5, (u32)demo19Cut0Task0Thread0Act5Goto6, (u32)demo19Cut0Task0Thread0Act6Goto7, (u32)demo19Cut0Task0Thread0Act7CameraWait,
+    (u32)demo19Cut0Task0Thread0Act8Hold,
 };
 
 u32 D_801E807C[0x2] = {
@@ -618,13 +618,13 @@ u32 D_801E8088[0x1] = {
 };
 
 u32 D_801E808C[0x6] = {
-    (u32)func_801E2254, (u32)func_801E247C, (u32)func_801E2540, (u32)func_801E2568,
-    (u32)func_801E2590, (u32)func_801E25B8,
+    (u32)demo19Cut0Task1Thread0Act0, (u32)demo19Cut0Task1Thread0Act1, (u32)demo19Cut0Task1Thread0Act2, (u32)demo19Cut0Task1Thread0Act3,
+    (u32)demo19Cut0Task1Thread0Act4, (u32)demo19Cut0Task1Thread0Act5,
 };
 
 u32 D_801E80A4[0x6] = {
-    (u32)func_801E25E0, (u32)func_801E2620, (u32)func_801E2630, (u32)func_801E2640,
-    (u32)func_801E2650, (u32)func_801E2660,
+    (u32)demo19Cut0Task1Thread1Act0, (u32)demo19Cut0Task1Thread1Act1Goto2, (u32)demo19Cut0Task1Thread1Act2Goto3, (u32)demo19Cut0Task1Thread1Act3Goto4,
+    (u32)demo19Cut0Task1Thread1Act4Goto5, (u32)demo19Cut0Task1Thread1Act5Hold,
 };
 
 u32 D_801E80BC[0x3] = {
@@ -632,8 +632,8 @@ u32 D_801E80BC[0x3] = {
 };
 
 u32 D_801E80C8[0x6] = {
-    (u32)func_801E2670, (u32)func_801E26A4, (u32)func_801E279C, (u32)func_801E27AC,
-    (u32)func_801E27BC, (u32)func_801E27CC,
+    (u32)demo19Cut0Task2Thread0Act0, (u32)demo19Cut0Task2Thread0Act1, (u32)demo19Cut0Task2Thread0Act2Goto3, (u32)demo19Cut0Task2Thread0Act3Goto4,
+    (u32)demo19Cut0Task2Thread0Act4Goto5, (u32)demo19Cut0Task2Thread0Act5Hold,
 };
 
 u32 D_801E80E0[0x2] = {
@@ -653,8 +653,8 @@ u32 D_801E8108[0x4] = {
 };
 
 u32 D_801E8118[0x6] = {
-    (u32)func_801E27DC, (u32)func_801E2818, (u32)func_801E2DC8, (u32)func_801E2DD8,
-    (u32)func_801E2DE8, (u32)func_801E2DF8,
+    (u32)demo19Cut0Task3Thread0Act0, (u32)demo19Cut0Task3Thread0Act1, (u32)demo19Cut0Task3Thread0Act2Goto3, (u32)demo19Cut0Task3Thread0Act3Goto4,
+    (u32)demo19Cut0Task3Thread0Act4Goto5, (u32)demo19Cut0Task3Thread0Act5Hold,
 };
 
 u32 D_801E8130[0x1] = {
@@ -666,8 +666,8 @@ u32 D_801E8134[0x1] = {
 };
 
 u32 D_801E8138[0x6] = {
-    (u32)func_801E2E08, (u32)func_801E2E54, (u32)func_801E2E78, (u32)func_801E2E88,
-    (u32)func_801E2E98, (u32)func_801E2EA8,
+    (u32)demo19Cut0Task3Thread1Act0, (u32)demo19Cut0Task3Thread1Act1, (u32)demo19Cut0Task3Thread1Act2Goto3, (u32)demo19Cut0Task3Thread1Act3Goto4,
+    (u32)demo19Cut0Task3Thread1Act4Goto5, (u32)demo19Cut0Task3Thread1Act5Hold,
 };
 
 u32 D_801E8150[0x1] = {
@@ -679,23 +679,23 @@ u32 D_801E8154[0x1] = {
 };
 
 u32 D_801E8158[0x6] = {
-    (u32)func_801E2EB8, (u32)func_801E3030, (u32)func_801E3054, (u32)func_801E307C,
-    (u32)func_801E30A4, (u32)func_801E30CC,
+    (u32)demo19Cut0Task3Thread2Act0, (u32)demo19Cut0Task3Thread2Act1, (u32)demo19Cut0Task3Thread2Act2, (u32)demo19Cut0Task3Thread2Act3,
+    (u32)demo19Cut0Task3Thread2Act4, (u32)demo19Cut0Task3Thread2Act5,
 };
 
 u32 D_801E8170[0x5] = {
-    (u32)func_801E30F4, (u32)func_801E3138, (u32)func_801E3148, (u32)func_801E3158,
-    (u32)func_801E3168,
+    (u32)demo19Cut0Task3Thread3Act0, (u32)demo19Cut0Task3Thread3Act1Goto2, (u32)demo19Cut0Task3Thread3Act2Goto3, (u32)demo19Cut0Task3Thread3Act3Goto4,
+    (u32)demo19Cut0Task3Thread3Act4Hold,
 };
 
 u32 D_801E8184[0x5] = {
-    (u32)func_801E3178, (u32)func_801E31BC, (u32)func_801E31CC, (u32)func_801E31DC,
-    (u32)func_801E31EC,
+    (u32)demo19Cut0Task3Thread4Act0, (u32)demo19Cut0Task3Thread4Act1Goto2, (u32)demo19Cut0Task3Thread4Act2Goto3, (u32)demo19Cut0Task3Thread4Act3Goto4,
+    (u32)demo19Cut0Task3Thread4Act4Hold,
 };
 
 u32 D_801E8198[0x5] = {
-    (u32)func_801E31FC, (u32)func_801E3240, (u32)func_801E3250, (u32)func_801E3260,
-    (u32)func_801E3270,
+    (u32)demo19Cut0Task3Thread5Act0, (u32)demo19Cut0Task3Thread5Act1Goto2, (u32)demo19Cut0Task3Thread5Act2Goto3, (u32)demo19Cut0Task3Thread5Act3Goto4,
+    (u32)demo19Cut0Task3Thread5Act4Hold,
 };
 
 u32 D_801E81AC[0x7] = {
@@ -704,12 +704,12 @@ u32 D_801E81AC[0x7] = {
 };
 
 u32 D_801E81C8[0x15] = {
-    (u32)func_801E3280, (u32)func_801E3314, (u32)func_801E337C, (u32)func_801E3440,
-    (u32)func_801E3450, (u32)func_801E34B4, (u32)func_801E350C, (u32)func_801E35A8,
-    (u32)func_801E35E4, (u32)func_801E3698, (u32)func_801E36A8, (u32)func_801E3710,
-    (u32)func_801E3720, (u32)func_801E3730, (u32)func_801E3740, (u32)func_801E3750,
-    (u32)func_801E3760, (u32)func_801E37A0, (u32)func_801E37E8, (u32)func_801E3840,
-    (u32)func_801E3898,
+    (u32)demo19Cut0Task4Thread0Act0, (u32)demo19Cut0Task4Thread0Act1, (u32)demo19Cut0Task4Thread0Act2, (u32)demo19Cut0Task4Thread0Act3Goto4,
+    (u32)demo19Cut0Task4Thread0Act4Wait, (u32)demo19Cut0Task4Thread0Act5, (u32)demo19Cut0Task4Thread0Act6, (u32)demo19Cut0Task4Thread0Act7Wait,
+    (u32)demo19Cut0Task4Thread0Act8, (u32)demo19Cut0Task4Thread0Act9Goto10, (u32)demo19Cut0Task4Thread0Act10, (u32)demo19Cut0Task4Thread0Act11Goto12,
+    (u32)demo19Cut0Task4Thread0Act12Goto13, (u32)demo19Cut0Task4Thread0Act13Goto14, (u32)demo19Cut0Task4Thread0Act14Goto15, (u32)demo19Cut0Task4Thread0Act15Goto16,
+    (u32)demo19Cut0Task4Thread0Act16, (u32)demo19Cut0Task4Thread0Act17, (u32)demo19Cut0Task4Thread0Act18, (u32)demo19Cut0Task4Thread0Act19,
+    (u32)demo19Cut0Task4Thread0Act20Hold,
 };
 
 u32 D_801E821C[0x1] = {
@@ -717,9 +717,9 @@ u32 D_801E821C[0x1] = {
 };
 
 u32 D_801E8220[0xC] = {
-    (u32)func_801E38A8, (u32)func_801E38EC, (u32)func_801E39C8, (u32)func_801E39D8,
-    (u32)func_801E39E8, (u32)func_801E39F8, (u32)func_801E3A4C, (u32)func_801E3A9C,
-    (u32)func_801E3AFC, (u32)func_801E3BC0, (u32)func_801E3C14, (u32)func_801E3C24,
+    (u32)demo19Cut0Task4Thread1Act0, (u32)demo19Cut0Task4Thread1Act1, (u32)demo19Cut0Task4Thread1Act2Goto3, (u32)demo19Cut0Task4Thread1Act3Goto4,
+    (u32)demo19Cut0Task4Thread1Act4Goto5, (u32)demo19Cut0Task4Thread1Act5, (u32)demo19Cut0Task4Thread1Act6, (u32)demo19Cut0Task4Thread1Act7,
+    (u32)demo19Cut0Task4Thread1Act8, (u32)demo19Cut0Task4Thread1Act9, (u32)demo19Cut0Task4Thread1Act10Goto11, (u32)demo19Cut0Task4Thread1Act11Hold,
 };
 
 u32 D_801E8250[0x3] = {
@@ -727,9 +727,9 @@ u32 D_801E8250[0x3] = {
 };
 
 u32 D_801E825C[0xA] = {
-    (u32)func_801E3C34, (u32)func_801E3C70, (u32)func_801E3C80, (u32)func_801E3C90,
-    (u32)func_801E3CA0, (u32)func_801E3CB0, (u32)func_801E3CC0, (u32)func_801E3D34,
-    (u32)func_801E3D5C, (u32)func_801E3D6C,
+    (u32)demo19Cut0Task6Thread0Act0Wait, (u32)demo19Cut0Task6Thread0Act1Goto2, (u32)demo19Cut0Task6Thread0Act2Goto3, (u32)demo19Cut0Task6Thread0Act3Goto4,
+    (u32)demo19Cut0Task6Thread0Act4Goto5, (u32)demo19Cut0Task6Thread0Act5Goto6, (u32)demo19Cut0Task6Thread0Act6Wait, (u32)demo19Cut0Task6Thread0Act7,
+    (u32)demo19Cut0Task6Thread0Act8Hold, (u32)demo19Cut0Task6Thread0Act9Hold,
 };
 
 u32 D_801E8284[0x2] = {
@@ -745,9 +745,9 @@ u32 D_801E8298[0x3] = {
 };
 
 u32 D_801E82A4[0xC] = {
-    (u32)func_801E3D7C, (u32)func_801E3D8C, (u32)func_801E3D9C, (u32)func_801E3DEC,
-    (u32)func_801E3E1C, (u32)func_801E3E50, (u32)func_801E3E80, (u32)func_801E3EA8,
-    (u32)func_801E3EF8, (u32)func_801E3F28, (u32)func_801E3F50, (u32)func_801E3F60,
+    (u32)demo19Cut0Task7Thread0Act0Goto1, (u32)demo19Cut0Task7Thread0Act1Goto2, (u32)demo19Cut0Task7Thread0Act2, (u32)demo19Cut0Task7Thread0Act3,
+    (u32)demo19Cut0Task7Thread0Act4Talk, (u32)demo19Cut0Task7Thread0Act5Talk, (u32)demo19Cut0Task7Thread0Act6, (u32)demo19Cut0Task7Thread0Act7,
+    (u32)demo19Cut0Task7Thread0Act8, (u32)demo19Cut0Task7Thread0Act9, (u32)demo19Cut0Task7Thread0Act10Goto11, (u32)demo19Cut0Task7Thread0Act11Hold,
 };
 
 u32 D_801E82D4[0x2] = {
@@ -761,10 +761,10 @@ u32 D_801E82DC[0x9] = {
 };
 
 u32 D_801E8300[0xD] = {
-    (u32)func_801E3F70, (u32)func_801E3FEC, (u32)func_801E3FFC, (u32)func_801E400C,
-    (u32)func_801E4060, (u32)func_801E4270, (u32)func_801E42C4, (u32)func_801E4318,
-    (u32)func_801E4504, (u32)func_801E4558, (u32)func_801E4568, (u32)func_801E4578,
-    (u32)func_801E4588,
+    (u32)demo19Cut1Task0Thread0Act0Camera, (u32)demo19Cut1Task0Thread0Act1Goto2, (u32)demo19Cut1Task0Thread0Act2Goto3, (u32)demo19Cut1Task0Thread0Act3,
+    (u32)demo19Cut1Task0Thread0Act4Camera, (u32)demo19Cut1Task0Thread0Act5, (u32)demo19Cut1Task0Thread0Act6, (u32)demo19Cut1Task0Thread0Act7Camera,
+    (u32)demo19Cut1Task0Thread0Act8, (u32)demo19Cut1Task0Thread0Act9Goto10, (u32)demo19Cut1Task0Thread0Act10Goto11, (u32)demo19Cut1Task0Thread0Act11Goto12,
+    (u32)demo19Cut1Task0Thread0Act12Hold,
 };
 
 u32 D_801E8334[0x2] = {
@@ -780,13 +780,13 @@ u32 D_801E8340[0x1] = {
 };
 
 u32 D_801E8344[0x6] = {
-    (u32)func_801E4598, (u32)func_801E45DC, (u32)func_801E46A0, (u32)func_801E46B0,
-    (u32)func_801E46C0, (u32)func_801E46D0,
+    (u32)demo19Cut1Task1Thread0Act0, (u32)demo19Cut1Task1Thread0Act1, (u32)demo19Cut1Task1Thread0Act2Goto3, (u32)demo19Cut1Task1Thread0Act3Goto4,
+    (u32)demo19Cut1Task1Thread0Act4Goto5, (u32)demo19Cut1Task1Thread0Act5Hold,
 };
 
 u32 D_801E835C[0x6] = {
-    (u32)func_801E46E0, (u32)func_801E4720, (u32)func_801E4730, (u32)func_801E4740,
-    (u32)func_801E4750, (u32)func_801E4760,
+    (u32)demo19Cut1Task1Thread1Act0, (u32)demo19Cut1Task1Thread1Act1Goto2, (u32)demo19Cut1Task1Thread1Act2Goto3, (u32)demo19Cut1Task1Thread1Act3Goto4,
+    (u32)demo19Cut1Task1Thread1Act4Goto5, (u32)demo19Cut1Task1Thread1Act5Hold,
 };
 
 u32 D_801E8374[0x3] = {
@@ -794,8 +794,8 @@ u32 D_801E8374[0x3] = {
 };
 
 u32 D_801E8380[0x6] = {
-    (u32)func_801E4770, (u32)func_801E47A4, (u32)func_801E489C, (u32)func_801E48AC,
-    (u32)func_801E48BC, (u32)func_801E48CC,
+    (u32)demo19Cut1Task2Thread0Act0, (u32)demo19Cut1Task2Thread0Act1, (u32)demo19Cut1Task2Thread0Act2Goto3, (u32)demo19Cut1Task2Thread0Act3Goto4,
+    (u32)demo19Cut1Task2Thread0Act4Goto5, (u32)demo19Cut1Task2Thread0Act5Hold,
 };
 
 u32 D_801E8398[0x2] = {
@@ -815,8 +815,8 @@ u32 D_801E83C0[0x4] = {
 };
 
 u32 D_801E83D0[0x6] = {
-    (u32)func_801E48DC, (u32)func_801E4918, (u32)func_801E4E54, (u32)func_801E4E64,
-    (u32)func_801E4E74, (u32)func_801E4E84,
+    (u32)demo19Cut1Task3Thread0Act0, (u32)demo19Cut1Task3Thread0Act1, (u32)demo19Cut1Task3Thread0Act2Goto3, (u32)demo19Cut1Task3Thread0Act3Goto4,
+    (u32)demo19Cut1Task3Thread0Act4Goto5, (u32)demo19Cut1Task3Thread0Act5Hold,
 };
 
 u32 D_801E83E8[0x1] = {
@@ -828,8 +828,8 @@ u32 D_801E83EC[0x1] = {
 };
 
 u32 D_801E83F0[0x6] = {
-    (u32)func_801E4E94, (u32)func_801E4EE0, (u32)func_801E4F04, (u32)func_801E4F14,
-    (u32)func_801E4F24, (u32)func_801E4F34,
+    (u32)demo19Cut1Task3Thread1Act0, (u32)demo19Cut1Task3Thread1Act1, (u32)demo19Cut1Task3Thread1Act2Goto3, (u32)demo19Cut1Task3Thread1Act3Goto4,
+    (u32)demo19Cut1Task3Thread1Act4Goto5, (u32)demo19Cut1Task3Thread1Act5Hold,
 };
 
 u32 D_801E8408[0x1] = {
@@ -841,23 +841,23 @@ u32 D_801E840C[0x1] = {
 };
 
 u32 D_801E8410[0x6] = {
-    (u32)func_801E4F44, (u32)func_801E4F90, (u32)func_801E4FB4, (u32)func_801E4FC4,
-    (u32)func_801E4FE4, (u32)func_801E4FF4,
+    (u32)demo19Cut1Task3Thread2Act0, (u32)demo19Cut1Task3Thread2Act1, (u32)demo19Cut1Task3Thread2Act2Goto3, (u32)demo19Cut1Task3Thread2Act3,
+    (u32)demo19Cut1Task3Thread2Act4Goto5, (u32)demo19Cut1Task3Thread2Act5Hold,
 };
 
 u32 D_801E8428[0x5] = {
-    (u32)func_801E5004, (u32)func_801E5048, (u32)func_801E5058, (u32)func_801E5068,
-    (u32)func_801E5078,
+    (u32)demo19Cut1Task3Thread3Act0, (u32)demo19Cut1Task3Thread3Act1Goto2, (u32)demo19Cut1Task3Thread3Act2Goto3, (u32)demo19Cut1Task3Thread3Act3Goto4,
+    (u32)demo19Cut1Task3Thread3Act4Hold,
 };
 
 u32 D_801E843C[0x5] = {
-    (u32)func_801E5088, (u32)func_801E50CC, (u32)func_801E50DC, (u32)func_801E50EC,
-    (u32)func_801E50FC,
+    (u32)demo19Cut1Task3Thread4Act0, (u32)demo19Cut1Task3Thread4Act1Goto2, (u32)demo19Cut1Task3Thread4Act2Goto3, (u32)demo19Cut1Task3Thread4Act3Goto4,
+    (u32)demo19Cut1Task3Thread4Act4Hold,
 };
 
 u32 D_801E8450[0x5] = {
-    (u32)func_801E510C, (u32)func_801E5150, (u32)func_801E5160, (u32)func_801E5170,
-    (u32)func_801E5180,
+    (u32)demo19Cut1Task3Thread5Act0, (u32)demo19Cut1Task3Thread5Act1Goto2, (u32)demo19Cut1Task3Thread5Act2Goto3, (u32)demo19Cut1Task3Thread5Act3Goto4,
+    (u32)demo19Cut1Task3Thread5Act4Hold,
 };
 
 u32 D_801E8464[0x7] = {
@@ -870,10 +870,10 @@ u32 D_801E8480[0x1] = {
 };
 
 u32 D_801E8484[0xD] = {
-    (u32)func_801E5190, (u32)func_801E527C, (u32)func_801E5320, (u32)func_801E53E8,
-    (u32)func_801E53F8, (u32)func_801E5408, (u32)func_801E5418, (u32)func_801E5428,
-    (u32)func_801E5438, (u32)func_801E5448, (u32)func_801E54A8, (u32)func_801E5508,
-    (u32)func_801E5648,
+    (u32)demo19Cut1Task4Thread0Act0, (u32)demo19Cut1Task4Thread0Act1, (u32)demo19Cut1Task4Thread0Act2, (u32)demo19Cut1Task4Thread0Act3Goto4,
+    (u32)demo19Cut1Task4Thread0Act4Goto5, (u32)demo19Cut1Task4Thread0Act5Goto6, (u32)demo19Cut1Task4Thread0Act6Goto7, (u32)demo19Cut1Task4Thread0Act7Goto8,
+    (u32)demo19Cut1Task4Thread0Act8Goto9, (u32)demo19Cut1Task4Thread0Act9Wait, (u32)demo19Cut1Task4Thread0Act10, (u32)demo19Cut1Task4Thread0Act11,
+    (u32)demo19Cut1Task4Thread0Act12Hold,
 };
 
 u32 D_801E84B8[0x1] = {
@@ -881,11 +881,11 @@ u32 D_801E84B8[0x1] = {
 };
 
 u32 D_801E84BC[0x11] = {
-    (u32)func_801E5658, (u32)func_801E569C, (u32)func_801E5774, (u32)func_801E5784,
-    (u32)func_801E5794, (u32)func_801E57A4, (u32)func_801E57F8, (u32)func_801E5848,
-    (u32)func_801E58A8, (u32)func_801E5970, (u32)func_801E59C4, (u32)func_801E5A18,
-    (u32)func_801E5A28, (u32)func_801E5A38, (u32)func_801E5A48, (u32)func_801E5A9C,
-    (u32)func_801E5AAC,
+    (u32)demo19Cut1Task4Thread1Act0, (u32)demo19Cut1Task4Thread1Act1, (u32)demo19Cut1Task4Thread1Act2Goto3, (u32)demo19Cut1Task4Thread1Act3Goto4,
+    (u32)demo19Cut1Task4Thread1Act4Goto5, (u32)demo19Cut1Task4Thread1Act5, (u32)demo19Cut1Task4Thread1Act6, (u32)demo19Cut1Task4Thread1Act7,
+    (u32)demo19Cut1Task4Thread1Act8, (u32)demo19Cut1Task4Thread1Act9, (u32)demo19Cut1Task4Thread1Act10, (u32)demo19Cut1Task4Thread1Act11Goto12,
+    (u32)demo19Cut1Task4Thread1Act12Goto13, (u32)demo19Cut1Task4Thread1Act13Goto14, (u32)demo19Cut1Task4Thread1Act14, (u32)demo19Cut1Task4Thread1Act15Goto16,
+    (u32)demo19Cut1Task4Thread1Act16Hold,
 };
 
 u32 D_801E8500[0x1] = {
@@ -893,13 +893,13 @@ u32 D_801E8500[0x1] = {
 };
 
 u32 D_801E8504[0x1B] = {
-    (u32)func_801E5ABC, (u32)func_801E5B00, (u32)func_801E5BE8, (u32)func_801E5BF8,
-    (u32)func_801E5C08, (u32)func_801E5C18, (u32)func_801E5C6C, (u32)func_801E5CB4,
-    (u32)func_801E5D14, (u32)func_801E5DD0, (u32)func_801E5E24, (u32)func_801E5E78,
-    (u32)func_801E5EC0, (u32)func_801E5F20, (u32)func_801E5FDC, (u32)func_801E6030,
-    (u32)func_801E6084, (u32)func_801E60CC, (u32)func_801E612C, (u32)func_801E61E8,
-    (u32)func_801E623C, (u32)func_801E6290, (u32)func_801E62A0, (u32)func_801E62EC,
-    (u32)func_801E63A8, (u32)func_801E63FC, (u32)func_801E640C,
+    (u32)demo19Cut1Task4Thread2Act0, (u32)demo19Cut1Task4Thread2Act1, (u32)demo19Cut1Task4Thread2Act2Goto3, (u32)demo19Cut1Task4Thread2Act3Goto4,
+    (u32)demo19Cut1Task4Thread2Act4Goto5, (u32)demo19Cut1Task4Thread2Act5, (u32)demo19Cut1Task4Thread2Act6, (u32)demo19Cut1Task4Thread2Act7,
+    (u32)demo19Cut1Task4Thread2Act8, (u32)demo19Cut1Task4Thread2Act9, (u32)demo19Cut1Task4Thread2Act10, (u32)demo19Cut1Task4Thread2Act11,
+    (u32)demo19Cut1Task4Thread2Act12, (u32)demo19Cut1Task4Thread2Act13, (u32)demo19Cut1Task4Thread2Act14, (u32)demo19Cut1Task4Thread2Act15,
+    (u32)demo19Cut1Task4Thread2Act16, (u32)demo19Cut1Task4Thread2Act17, (u32)demo19Cut1Task4Thread2Act18, (u32)demo19Cut1Task4Thread2Act19,
+    (u32)demo19Cut1Task4Thread2Act20, (u32)demo19Cut1Task4Thread2Act21Goto22, (u32)demo19Cut1Task4Thread2Act22, (u32)demo19Cut1Task4Thread2Act23,
+    (u32)demo19Cut1Task4Thread2Act24, (u32)demo19Cut1Task4Thread2Act25Goto26, (u32)demo19Cut1Task4Thread2Act26Hold,
 };
 
 u32 D_801E8570[0x1] = {
@@ -907,12 +907,12 @@ u32 D_801E8570[0x1] = {
 };
 
 u32 D_801E8574[0x16] = {
-    (u32)func_801E641C, (u32)func_801E6460, (u32)func_801E6558, (u32)func_801E6568,
-    (u32)func_801E6578, (u32)func_801E6588, (u32)func_801E65DC, (u32)func_801E65EC,
-    (u32)func_801E65FC, (u32)func_801E660C, (u32)func_801E6660, (u32)func_801E66B4,
-    (u32)func_801E66FC, (u32)func_801E675C, (u32)func_801E6818, (u32)func_801E686C,
-    (u32)func_801E68C0, (u32)func_801E68D0, (u32)func_801E68E0, (u32)func_801E68F0,
-    (u32)func_801E6944, (u32)func_801E6954,
+    (u32)demo19Cut1Task4Thread3Act0, (u32)demo19Cut1Task4Thread3Act1, (u32)demo19Cut1Task4Thread3Act2Goto3, (u32)demo19Cut1Task4Thread3Act3Goto4,
+    (u32)demo19Cut1Task4Thread3Act4Goto5, (u32)demo19Cut1Task4Thread3Act5, (u32)demo19Cut1Task4Thread3Act6Goto7, (u32)demo19Cut1Task4Thread3Act7Goto8,
+    (u32)demo19Cut1Task4Thread3Act8Goto9, (u32)demo19Cut1Task4Thread3Act9, (u32)demo19Cut1Task4Thread3Act10, (u32)demo19Cut1Task4Thread3Act11,
+    (u32)demo19Cut1Task4Thread3Act12, (u32)demo19Cut1Task4Thread3Act13, (u32)demo19Cut1Task4Thread3Act14, (u32)demo19Cut1Task4Thread3Act15,
+    (u32)demo19Cut1Task4Thread3Act16Goto17, (u32)demo19Cut1Task4Thread3Act17Goto18, (u32)demo19Cut1Task4Thread3Act18Goto19, (u32)demo19Cut1Task4Thread3Act19,
+    (u32)demo19Cut1Task4Thread3Act20Goto21, (u32)demo19Cut1Task4Thread3Act21Hold,
 };
 
 u32 D_801E85CC[0x5] = {
@@ -921,9 +921,9 @@ u32 D_801E85CC[0x5] = {
 };
 
 u32 D_801E85E0[0xA] = {
-    (u32)func_801E6964, (u32)func_801E69EC, (u32)func_801E6A1C, (u32)func_801E6A2C,
-    (u32)func_801E6A3C, (u32)func_801E6A4C, (u32)func_801E6A5C, (u32)func_801E6AEC,
-    (u32)func_801E6B14, (u32)func_801E6B24,
+    (u32)demo19Cut1Task6Thread0Act0Wait, (u32)demo19Cut1Task6Thread0Act1, (u32)demo19Cut1Task6Thread0Act2Goto3, (u32)demo19Cut1Task6Thread0Act3Goto4,
+    (u32)demo19Cut1Task6Thread0Act4Goto5, (u32)demo19Cut1Task6Thread0Act5Goto6, (u32)demo19Cut1Task6Thread0Act6Wait, (u32)demo19Cut1Task6Thread0Act7,
+    (u32)demo19Cut1Task6Thread0Act8Hold, (u32)demo19Cut1Task6Thread0Act9Hold,
 };
 
 u32 D_801E8608[0x2] = {
@@ -995,21 +995,21 @@ u32 D_801E86F4[0x9] = {
 };
 
 u32 D_801E8718[0x3A] = {
-    (u32)func_801E6B34, (u32)func_801E6B44, (u32)func_801E6B54, (u32)func_801E6BA4,
-    (u32)func_801E6BD4, (u32)func_801E6C08, (u32)func_801E6C38, (u32)func_801E6C60,
-    (u32)func_801E6CB0, (u32)func_801E6CE0, (u32)func_801E6D08, (u32)func_801E6D58,
-    (u32)func_801E6D88, (u32)func_801E6DB0, (u32)func_801E6E00, (u32)func_801E6E30,
-    (u32)func_801E6E58, (u32)func_801E6EA8, (u32)func_801E6ED8, (u32)func_801E6F0C,
-    (u32)func_801E6F3C, (u32)func_801E6F64, (u32)func_801E6FB4, (u32)func_801E6FE4,
-    (u32)func_801E700C, (u32)func_801E705C, (u32)func_801E708C, (u32)func_801E70C0,
-    (u32)func_801E70F0, (u32)func_801E7118, (u32)func_801E7168, (u32)func_801E7198,
-    (u32)func_801E71C0, (u32)func_801E7228, (u32)func_801E7258, (u32)func_801E728C,
-    (u32)func_801E72BC, (u32)func_801E72E4, (u32)func_801E734C, (u32)func_801E737C,
-    (u32)func_801E73A4, (u32)func_801E740C, (u32)func_801E743C, (u32)func_801E7470,
-    (u32)func_801E74A0, (u32)func_801E74C8, (u32)func_801E7530, (u32)func_801E7560,
-    (u32)func_801E7588, (u32)func_801E75EC, (u32)func_801E761C, (u32)func_801E7650,
-    (u32)func_801E7680, (u32)func_801E76A8, (u32)func_801E770C, (u32)func_801E773C,
-    (u32)func_801E7764, (u32)func_801E7774,
+    (u32)demo19Cut1Task7Thread0Act0Goto1, (u32)demo19Cut1Task7Thread0Act1Goto2, (u32)demo19Cut1Task7Thread0Act2, (u32)demo19Cut1Task7Thread0Act3,
+    (u32)demo19Cut1Task7Thread0Act4Talk, (u32)demo19Cut1Task7Thread0Act5Talk, (u32)demo19Cut1Task7Thread0Act6, (u32)demo19Cut1Task7Thread0Act7,
+    (u32)demo19Cut1Task7Thread0Act8, (u32)demo19Cut1Task7Thread0Act9, (u32)demo19Cut1Task7Thread0Act10, (u32)demo19Cut1Task7Thread0Act11,
+    (u32)demo19Cut1Task7Thread0Act12, (u32)demo19Cut1Task7Thread0Act13, (u32)demo19Cut1Task7Thread0Act14, (u32)demo19Cut1Task7Thread0Act15,
+    (u32)demo19Cut1Task7Thread0Act16, (u32)demo19Cut1Task7Thread0Act17, (u32)demo19Cut1Task7Thread0Act18Talk, (u32)demo19Cut1Task7Thread0Act19Talk,
+    (u32)demo19Cut1Task7Thread0Act20, (u32)demo19Cut1Task7Thread0Act21, (u32)demo19Cut1Task7Thread0Act22, (u32)demo19Cut1Task7Thread0Act23,
+    (u32)demo19Cut1Task7Thread0Act24, (u32)demo19Cut1Task7Thread0Act25, (u32)demo19Cut1Task7Thread0Act26Talk, (u32)demo19Cut1Task7Thread0Act27Talk,
+    (u32)demo19Cut1Task7Thread0Act28, (u32)demo19Cut1Task7Thread0Act29, (u32)demo19Cut1Task7Thread0Act30, (u32)demo19Cut1Task7Thread0Act31,
+    (u32)demo19Cut1Task7Thread0Act32, (u32)demo19Cut1Task7Thread0Act33, (u32)demo19Cut1Task7Thread0Act34Talk, (u32)demo19Cut1Task7Thread0Act35Talk,
+    (u32)demo19Cut1Task7Thread0Act36, (u32)demo19Cut1Task7Thread0Act37, (u32)demo19Cut1Task7Thread0Act38, (u32)demo19Cut1Task7Thread0Act39,
+    (u32)demo19Cut1Task7Thread0Act40, (u32)demo19Cut1Task7Thread0Act41, (u32)demo19Cut1Task7Thread0Act42Talk, (u32)demo19Cut1Task7Thread0Act43Talk,
+    (u32)demo19Cut1Task7Thread0Act44, (u32)demo19Cut1Task7Thread0Act45, (u32)demo19Cut1Task7Thread0Act46, (u32)demo19Cut1Task7Thread0Act47,
+    (u32)demo19Cut1Task7Thread0Act48, (u32)demo19Cut1Task7Thread0Act49, (u32)demo19Cut1Task7Thread0Act50Talk, (u32)demo19Cut1Task7Thread0Act51Talk,
+    (u32)demo19Cut1Task7Thread0Act52, (u32)demo19Cut1Task7Thread0Act53, (u32)demo19Cut1Task7Thread0Act54, (u32)demo19Cut1Task7Thread0Act55,
+    (u32)demo19Cut1Task7Thread0Act56Goto57, (u32)demo19Cut1Task7Thread0Act57Hold,
 };
 
 u32 D_801E8800[0x2] = {

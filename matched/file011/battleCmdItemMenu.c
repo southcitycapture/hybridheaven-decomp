@@ -72,7 +72,7 @@ typedef struct battleCmdItemMenu_Struct {
     u8 pad4[2];
     s8 unkA5;
     u8 pad5[4];
-    u8 unkAA;
+    s8 unkAA;
 } battleCmdItemMenu_Struct;
 extern void dobjListSetVisible(s32, s32);
 extern void itemMenuSetProcDelayed(void *, void (*)(struct battleCmdItemScreenOpen_Struct *, s32), s32, s32);
@@ -82,7 +82,6 @@ extern void D_80234724(struct battleCmdComboSlotSelect_Struct *, s32, s32);
 void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
     battleCmdItemMenu_StructInput *input;
     s8 state;
-    s32 two;
 
     state = arg0->unkA2;
     input = arg0->unk94;
@@ -98,7 +97,6 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
                 state = arg0->unkA5;
-                two = 2;
                 switch (state) {
                     case 0:
                         arg0->unkAA = 0;
@@ -107,7 +105,7 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
                         arg0->unkAA = 1;
                         break;
                     case 2:
-                        arg0->unkAA = two;
+                        arg0->unkAA = 2;
                         break;
                 }
             }

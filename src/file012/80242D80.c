@@ -1,4 +1,4 @@
-#define func_802436A4 func_802436A4__merge_frozen
+#define cpuPadGridMove cpuPadGridMove__merge_frozen
 #include "common.h"
 
 
@@ -31,12 +31,12 @@ void func_80242D80(void) {
 }
 
 
-struct func_80242E30_Struct {
+struct cpuPadClear_Struct {
     u8 pad0[0x34];
     s16 *unk34;
 };
 
-void func_80242E30(struct func_80242E30_Struct *arg0, s32 arg1)
+void cpuPadClear(struct cpuPadClear_Struct *arg0, s32 arg1)
 {
   s16 *temp_v0;
   s16 temp_t8;
@@ -133,22 +133,22 @@ const u8 D_802491F0[0x240] =
     "\245\255\245\343\245\363\245\273\245\353 B\n\000\000\000"
     "A\262\241\244\267 \272\307\275\252\267\350\304\352\n";
 
-#define gTechTable gTechTable__func_80242ED4
-#define D_801BBBF0 D_801BBBF0__func_80242ED4
-#define D_80248480 D_80248480__func_80242ED4
-#define D_80248F20 D_80248F20__func_80242ED4
-#define gobjSetMidProc gobjSetMidProc__func_80242ED4
-#define battleCallCpuOverlay battleCallCpuOverlay__func_80242ED4
-#define func_80242D80_Struct func_80242D80_Struct__func_80242ED4
-#define func_80242E30 func_80242E30__func_80242ED4
-#define func_80242E30_Struct func_80242E30_Struct__func_80242ED4
-#define func_80242E58 func_80242E58__func_80242ED4
-#define func_8024308C func_8024308C__func_80242ED4
-#define func_8024308C_Struct func_8024308C_Struct__func_80242ED4
-#define func_8024308C_StructTable func_8024308C_StructTable__func_80242ED4
-#define func_80243E2C func_80243E2C__func_80242ED4
+#define gTechTable gTechTable__cpuPadInit
+#define D_801BBBF0 D_801BBBF0__cpuPadInit
+#define D_80248480 D_80248480__cpuPadInit
+#define D_80248F20 D_80248F20__cpuPadInit
+#define gobjSetMidProc gobjSetMidProc__cpuPadInit
+#define battleCallCpuOverlay battleCallCpuOverlay__cpuPadInit
+#define func_80242D80_Struct func_80242D80_Struct__cpuPadInit
+#define cpuPadClear cpuPadClear__cpuPadInit
+#define cpuPadClear_Struct cpuPadClear_Struct__cpuPadInit
+#define func_80242E58 func_80242E58__cpuPadInit
+#define cpuPadDispatch cpuPadDispatch__cpuPadInit
+#define cpuPadDispatch_Struct cpuPadDispatch_Struct__cpuPadInit
+#define cpuPadDispatch_StructTable cpuPadDispatch_StructTable__cpuPadInit
+#define cpuPadEnd cpuPadEnd__cpuPadInit
 extern f32 D_80248480;
-/* lastopen study 2026-12-06 (Fable 5.2). (source: queue/blastFableFinal best.c minus its #define alias, which was a hard decl-alias hit) rule_check: no hits. Standalone needs the alias (context declares D_80248F20 as u8[]): with it 109/110, only the jump-table address. infile today: FAIL "unplaced writable storage: .data=0x20"; dry run with data span 0x80248F20+0x20, function func_80242ED4 -> ACC named-isolate (same case as file014 func_80242A90 / D_80248480). */
+/* lastopen study 2026-12-06 (Fable 5.2). (source: queue/blastFableFinal best.c minus its #define alias, which was a hard decl-alias hit) rule_check: no hits. Standalone needs the alias (context declares D_80248F20 as u8[]): with it 109/110, only the jump-table address. infile today: FAIL "unplaced writable storage: .data=0x20"; dry run with data span 0x80248F20+0x20, function cpuPadInit -> ACC named-isolate (same case as file014 func_80242A90 / D_80248480). */
 extern u8 gTechTable[];
 struct func_80242D80_Struct {
     u8 pad[4];
@@ -156,32 +156,32 @@ struct func_80242D80_Struct {
 };
 extern struct func_80242D80_Struct D_801BBBF0;
 extern void gobjSetMidProc(void *, s32);
-struct func_80242E30_Struct {
+struct cpuPadClear_Struct {
     u8 pad0[0x34];
     s16 *unk34;
 };
-void func_80242E30(struct func_80242E30_Struct *arg0, s32 arg1);
+void cpuPadClear(struct cpuPadClear_Struct *arg0, s32 arg1);
 void *func_80242E58(void *arg0);
-struct func_8024308C_StructTable {
+struct cpuPadDispatch_StructTable {
     u8 pad[0x2D8];
     u8 unk2D8;
     u8 unk2D9;
 };
-struct func_8024308C_Struct {
+struct cpuPadDispatch_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x28];
-    struct func_8024308C_StructTable *unk38;
+    struct cpuPadDispatch_StructTable *unk38;
     u16 unk3C;
     s16 unk3E;
     u8 pad40[2];
     u8 unk42;
 };
-void func_8024308C(struct func_8024308C_Struct *arg0, s32 arg1);
-extern void func_80243E2C(s32 arg0, s32 arg1);
+void cpuPadDispatch(struct cpuPadDispatch_Struct *arg0, s32 arg1);
+extern void cpuPadEnd(s32 arg0, s32 arg1);
 
 
-struct func_80242ED4_StructBits {
+struct cpuPadInit_StructBits {
     u8 pad0[0x30];
     u32 pad30 : 11;
     u32 f19 : 2;
@@ -189,7 +189,7 @@ struct func_80242ED4_StructBits {
     u32 unk38;
 };
 
-struct func_80242ED4_StructTable {
+struct cpuPadInit_StructTable {
     u8 pad0[0x30];
     u16 unk30;
     u8 pad32[0x2A2];
@@ -198,60 +198,60 @@ struct func_80242ED4_StructTable {
     u8 unk2D9;
 };
 
-struct func_80242ED4_StructActor {
+struct cpuPadInit_StructActor {
     u8 pad0[0xA5];
     u8 unkA5;
 };
 
-struct func_80242ED4_StructFlags {
+struct cpuPadInit_StructFlags {
     u8 pad0[0x30];
     union {
         u16 unk30;
-        struct func_80242ED4_StructFlagBytes {
+        struct cpuPadInit_StructFlagBytes {
             u8 high;
             unsigned char low7 : 1;
         } bytes;
     } flags;
 };
 
-struct func_80242ED4_Struct {
+struct cpuPadInit_Struct {
     u8 pad0[0x2C];
-    struct func_80242ED4_StructActor *unk2C;
+    struct cpuPadInit_StructActor *unk2C;
     u8 pad30[8];
-    struct func_80242ED4_StructTable *unk38;
+    struct cpuPadInit_StructTable *unk38;
     u8 pad3C[4];
     u8 unk40;
     u8 unk41;
     u8 unk42;
     u8 unk43;
 };
-extern void battleCallCpuOverlay(struct func_80242ED4_StructActor *, struct func_80242ED4_StructTable *, struct func_80242ED4_Struct *);
+extern void battleCallCpuOverlay(struct cpuPadInit_StructActor *, struct cpuPadInit_StructTable *, struct cpuPadInit_Struct *);
 
-void func_80242ED4(struct func_80242ED4_Struct *arg0, u8 arg1);
+void cpuPadInit(struct cpuPadInit_Struct *arg0, u8 arg1);
 
 /* The object definition that registers this function (ROM 0x80248F20, 0x20 bytes; func_80242E58 passes it to
-   gobjCreateChild). as1 schedules func_80242ED4 differently once its address has been emitted as data earlier in the
+   gobjCreateChild). as1 schedules cpuPadInit differently once its address has been emitted as data earlier in the
    same file: without this definition `move a0,a3` lands after the `lb` instead of in the `bne` delay slot and the
    default case's `li 0xD` is hoisted above the switch. Same case as file014 func_80242A90 / D_80248480. */
-struct func_80242ED4_StructDef {
+struct cpuPadInit_StructDef {
     s32 unk0;
     u32 unk4;
     void (*unk8)();
-    void (*unkC)(struct func_80242ED4_Struct *, u8);
+    void (*unkC)(struct cpuPadInit_Struct *, u8);
     s32 unk10;
     s32 unk14;
     s32 unk18;
     s32 unk1C;
 };
-extern struct func_80242ED4_StructDef D_80248F20;
-struct func_80242ED4_StructDef D_80248F20 = {
-    0, 0x80000000, func_80242E30, func_80242ED4, 0, 0, 0, 0
+extern struct cpuPadInit_StructDef D_80248F20;
+struct cpuPadInit_StructDef D_80248F20 = {
+    0, 0x80000000, cpuPadClear, cpuPadInit, 0, 0, 0, 0
 };
 
-void func_80242ED4(struct func_80242ED4_Struct *arg0, u8 arg1)
+void cpuPadInit(struct cpuPadInit_Struct *arg0, u8 arg1)
 {
-    struct func_80242ED4_StructActor *b;
-    struct func_80242ED4_StructTable *a1;
+    struct cpuPadInit_StructActor *b;
+    struct cpuPadInit_StructTable *a1;
     void *p;
 
     a1 = arg0->unk38;
@@ -267,32 +267,32 @@ void func_80242ED4(struct func_80242ED4_Struct *arg0, u8 arg1)
             p = D_801BC03C;
         }
 
-        if (!((struct func_80242ED4_StructFlags *) p)->flags.bytes.low7) {
-            if (!(((struct func_80242ED4_StructFlags *) p)->flags.unk30 & 7)) {
-                gobjSetMidProc((s32) arg0, (void *) func_80243E2C);
+        if (!((struct cpuPadInit_StructFlags *) p)->flags.bytes.low7) {
+            if (!(((struct cpuPadInit_StructFlags *) p)->flags.unk30 & 7)) {
+                gobjSetMidProc((s32) arg0, (void *) cpuPadEnd);
             }
             return;
         }
         battleCallCpuOverlay(b, a1, arg0);
             switch (b->unkA5) {
             case 0:
-                if (((struct func_80242ED4_StructBits *) a1)->unk38 >> 31) {
+                if (((struct cpuPadInit_StructBits *) a1)->unk38 >> 31) {
                     a1->unk2D8 = 0x12;
-                } else if (((struct func_80242ED4_StructBits *) a1)->f19 != 0) {
+                } else if (((struct cpuPadInit_StructBits *) a1)->f19 != 0) {
                     a1->unk2D8 = 0xE;
                 } else {
                     a1->unk2D8 = 0xD;
                 }
                 break;
             case 1:
-                if (((struct func_80242ED4_StructBits *) a1)->unk38 >> 31) {
+                if (((struct cpuPadInit_StructBits *) a1)->unk38 >> 31) {
                     a1->unk2D8 = 0x10;
                 } else {
                     a1->unk2D8 = 0xF;
                 }
                 break;
             case 2:
-                if (((struct func_80242ED4_StructBits *) a1)->unk38 >> 31) {
+                if (((struct cpuPadInit_StructBits *) a1)->unk38 >> 31) {
                     a1->unk2D8 = 0x11;
                 } else {
                     a1->unk2D8 = 0xE;
@@ -309,7 +309,7 @@ void func_80242ED4(struct func_80242ED4_Struct *arg0, u8 arg1)
 
         b->unkA5 = 0;
 finish:
-    gobjSetMidProc((s32) arg0, (void *) func_8024308C);
+    gobjSetMidProc((s32) arg0, (void *) cpuPadDispatch);
 }
 #undef gTechTable
 #undef D_801BBBF0
@@ -318,91 +318,91 @@ finish:
 #undef gobjSetMidProc
 #undef battleCallCpuOverlay
 #undef func_80242D80_Struct
-#undef func_80242E30
-#undef func_80242E30_Struct
+#undef cpuPadClear
+#undef cpuPadClear_Struct
 #undef func_80242E58
-#undef func_8024308C
-#undef func_8024308C_Struct
-#undef func_8024308C_StructTable
-#undef func_80243E2C
+#undef cpuPadDispatch
+#undef cpuPadDispatch_Struct
+#undef cpuPadDispatch_StructTable
+#undef cpuPadEnd
 
-#define gobjSetMidProc gobjSetMidProc__func_8024308C
-#define func_802242D0 func_802242D0__func_8024308C
-#define func_80243454 func_80243454__func_8024308C
-#define func_80243454_S2C func_80243454_S2C__func_8024308C
-#define func_80243454_S34 func_80243454_S34__func_8024308C
-#define func_80243454_Struct func_80243454_Struct__func_8024308C
-#define func_802438A4 func_802438A4__func_8024308C
-#define func_802438A4_S2C func_802438A4_S2C__func_8024308C
-#define func_802438A4_S34 func_802438A4_S34__func_8024308C
-#define func_802438A4_Struct func_802438A4_Struct__func_8024308C
-#define func_80243D8C func_80243D8C__func_8024308C
-#define func_80243D8C_Struct func_80243D8C_Struct__func_8024308C
+#define gobjSetMidProc gobjSetMidProc__cpuPadDispatch
+#define func_802242D0 func_802242D0__cpuPadDispatch
+#define cpuPadWaitTopMenu cpuPadWaitTopMenu__cpuPadDispatch
+#define cpuPadWaitTopMenu_S2C cpuPadWaitTopMenu_S2C__cpuPadDispatch
+#define cpuPadWaitTopMenu_S34 cpuPadWaitTopMenu_S34__cpuPadDispatch
+#define cpuPadWaitTopMenu_Struct cpuPadWaitTopMenu_Struct__cpuPadDispatch
+#define cpuPadOpenList cpuPadOpenList__cpuPadDispatch
+#define cpuPadOpenList_S2C cpuPadOpenList_S2C__cpuPadDispatch
+#define cpuPadOpenList_S34 cpuPadOpenList_S34__cpuPadDispatch
+#define cpuPadOpenList_Struct cpuPadOpenList_Struct__cpuPadDispatch
+#define cpuPadPressB cpuPadPressB__cpuPadDispatch
+#define cpuPadPressB_Struct cpuPadPressB_Struct__cpuPadDispatch
 extern void gobjSetMidProc(void *, s32);
-struct func_80243454_S2C {
+struct cpuPadWaitTopMenu_S2C {
     u8 pad0[0x1C];
     void *unk1C;
 };
-struct func_80243454_S34 {
+struct cpuPadWaitTopMenu_S34 {
     u8 pad0[0xC];
     s16 unkC;
 };
-struct func_80243454_Struct {
+struct cpuPadWaitTopMenu_Struct {
     u8 pad0[0x2C];
-    struct func_80243454_S2C *unk2C;
+    struct cpuPadWaitTopMenu_S2C *unk2C;
     u8 pad30[4];
-    struct func_80243454_S34 *unk34;
+    struct cpuPadWaitTopMenu_S34 *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
-void func_80243454(struct func_80243454_Struct *arg0, s32 arg1);
-struct func_802438A4_S2C {
+void cpuPadWaitTopMenu(struct cpuPadWaitTopMenu_Struct *arg0, s32 arg1);
+struct cpuPadOpenList_S2C {
     u8 pad0[0x1C];
     void *unk1C;
 };
-struct func_802438A4_S34 {
+struct cpuPadOpenList_S34 {
     u8 pad0[0xC];
     s16 unkC;
 };
-struct func_802438A4_Struct {
+struct cpuPadOpenList_Struct {
     u8 pad0[0x2C];
-    struct func_802438A4_S2C *unk2C;
+    struct cpuPadOpenList_S2C *unk2C;
     u8 pad30[4];
-    struct func_802438A4_S34 *unk34;
+    struct cpuPadOpenList_S34 *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
-void func_802438A4(struct func_802438A4_Struct *arg0, s32 arg1);
-struct func_80243D8C_Struct {
+void cpuPadOpenList(struct cpuPadOpenList_Struct *arg0, s32 arg1);
+struct cpuPadPressB_Struct {
     u8 pad0[0x34];
     u16 *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
-void func_80243D8C(struct func_80243D8C_Struct *arg0, s32 arg1);
+void cpuPadPressB(struct cpuPadPressB_Struct *arg0, s32 arg1);
 
 
-struct func_8024308C_StructTable {
+struct cpuPadDispatch_StructTable {
     u8 pad[0x2D8];
     u8 unk2D8;
     u8 unk2D9;
 };
 
-struct func_8024308C_Struct {
+struct cpuPadDispatch_Struct {
     u8 pad0[0xC];
     s32 unkC;
     u8 pad10[0x28];
-    struct func_8024308C_StructTable *unk38;
+    struct cpuPadDispatch_StructTable *unk38;
     u16 unk3C;
     s16 unk3E;
     u8 pad40[2];
     u8 unk42;
 };
 extern s32 func_802242D0(s32);
-extern void func_80243174(arg0, arg1);
+extern void cpuPadStick(arg0, arg1);
 
-void func_8024308C(struct func_8024308C_Struct *arg0, s32 arg1) {
-    struct func_8024308C_StructTable *table = arg0->unk38;
+void cpuPadDispatch(struct cpuPadDispatch_Struct *arg0, s32 arg1) {
+    struct cpuPadDispatch_StructTable *table = arg0->unk38;
     u16 *value = &arg0->unk3C;
 
     arg0->unk42++;
@@ -417,110 +417,110 @@ void func_8024308C(struct func_8024308C_Struct *arg0, s32 arg1) {
         case 16:
         case 17:
         case 18:
-            gobjSetMidProc((s32)arg0, (void *)func_80243174);
+            gobjSetMidProc((s32)arg0, (void *)cpuPadStick);
             return;
         case 11:
         case 12:
-            gobjSetMidProc((s32)arg0, (void *)func_80243454);
+            gobjSetMidProc((s32)arg0, (void *)cpuPadWaitTopMenu);
             return;
         default:
             if (func_802242D0(arg0->unkC) != 0) {
-                gobjSetMidProc((s32)arg0, (void *)func_802438A4);
+                gobjSetMidProc((s32)arg0, (void *)cpuPadOpenList);
                 return;
             }
-            gobjSetMidProc((s32)arg0, (void *)func_80243D8C);
+            gobjSetMidProc((s32)arg0, (void *)cpuPadPressB);
             break;
         }
     }
 }
 #undef gobjSetMidProc
 #undef func_802242D0
-#undef func_80243454
-#undef func_80243454_S2C
-#undef func_80243454_S34
-#undef func_80243454_Struct
-#undef func_802438A4
-#undef func_802438A4_S2C
-#undef func_802438A4_S34
-#undef func_802438A4_Struct
-#undef func_80243D8C
-#undef func_80243D8C_Struct
+#undef cpuPadWaitTopMenu
+#undef cpuPadWaitTopMenu_S2C
+#undef cpuPadWaitTopMenu_S34
+#undef cpuPadWaitTopMenu_Struct
+#undef cpuPadOpenList
+#undef cpuPadOpenList_S2C
+#undef cpuPadOpenList_S34
+#undef cpuPadOpenList_Struct
+#undef cpuPadPressB
+#undef cpuPadPressB_Struct
 
-#define D_801BBBF0 D_801BBBF0__func_80243174
-#define gobjSetMidProc gobjSetMidProc__func_80243174
-#define func_80242D80_Struct func_80242D80_Struct__func_80243174
-#define func_802432F8 func_802432F8__func_80243174
-#define func_802432F8_Struct func_802432F8_Struct__func_80243174
-#define func_80243DDC func_80243DDC__func_80243174
-#define func_80243E2C func_80243E2C__func_80243174
+#define D_801BBBF0 D_801BBBF0__cpuPadStick
+#define gobjSetMidProc gobjSetMidProc__cpuPadStick
+#define func_80242D80_Struct func_80242D80_Struct__cpuPadStick
+#define cpuPadPressAWait cpuPadPressAWait__cpuPadStick
+#define cpuPadPressAWait_Struct cpuPadPressAWait_Struct__cpuPadStick
+#define cpuPadPressA cpuPadPressA__cpuPadStick
+#define cpuPadEnd cpuPadEnd__cpuPadStick
 struct func_80242D80_Struct {
     u8 pad[4];
     u16 unk4;
 };
 extern struct func_80242D80_Struct D_801BBBF0;
 extern void gobjSetMidProc(void *, s32);
-struct func_802432F8_Struct {
+struct cpuPadPressAWait_Struct {
     u8 pad0[0x34];
     u16 *unk34;
     u8 pad38[9];
     u8 unk41;
     u8 unk42;
 };
-void func_802432F8(struct func_802432F8_Struct *arg0, s32 arg1);
-extern void func_80243DDC();
-extern void func_80243E2C(s32 arg0, s32 arg1);
+void cpuPadPressAWait(struct cpuPadPressAWait_Struct *arg0, s32 arg1);
+extern void cpuPadPressA();
+extern void cpuPadEnd(s32 arg0, s32 arg1);
 
 
-union func_80243174_StructFlags {
+union cpuPadStick_StructFlags {
     u32 word;
     struct { u16 high; u8 byte2; u8 low; } part;
 };
-struct func_80243174_StructState {
+struct cpuPadStick_StructState {
     u8 pad0[0x30];
-    union func_80243174_StructFlags flags;
+    union cpuPadStick_StructFlags flags;
     u8 pad34[4];
     u32 unk38;
 };
-struct func_80243174_StructOther {
+struct cpuPadStick_StructOther {
     u8 pad0[0x31];
     unsigned char unk31:1;
     u8 pad32[0x2A6];
     u8 unk2D8;
 };
-struct func_80243174_StructOutput {
+struct cpuPadStick_StructOutput {
     u8 pad0[6];
     s16 unk6, unk8;
 };
-struct func_80243174_Struct {
+struct cpuPadStick_Struct {
     u8 pad0[0x34];
-    struct func_80243174_StructOutput *unk34;
-    struct func_80243174_StructState *unk38;
+    struct cpuPadStick_StructOutput *unk34;
+    struct cpuPadStick_StructState *unk38;
     u16 unk3C;
     u8 pad3E[4];
     u8 unk42;
 };
 
-void func_80243174(arg0, arg1)
-struct func_80243174_Struct *arg0;
+void cpuPadStick(arg0, arg1)
+struct cpuPadStick_Struct *arg0;
 u16 arg1;
 {
-    struct func_80243174_StructState *state;
-    struct func_80243174_StructOutput *output;
-    struct func_80243174_StructOther *other;
+    struct cpuPadStick_StructState *state;
+    struct cpuPadStick_StructOutput *output;
+    struct cpuPadStick_StructOther *other;
     s32 copied;
     u8 *counter = &arg0->unk42;
     output = arg0->unk34;
     arg1 = arg0->unk3C;
     state = arg0->unk38;
-    if (state == (struct func_80243174_StructState *)((u8 *)&D_801BBBF0 + 0x44C)) {
-        other = (struct func_80243174_StructOther *)D_801BC3D8;
+    if (state == (struct cpuPadStick_StructState *)((u8 *)&D_801BBBF0 + 0x44C)) {
+        other = (struct cpuPadStick_StructOther *)D_801BC3D8;
     } else {
-        other = (struct func_80243174_StructOther *)D_801BC03C;
+        other = (struct cpuPadStick_StructOther *)D_801BC03C;
     }
     if ((u8)(state->flags.part.high & 4)) {
       if (other->unk31) {
         if ((other->unk2D8 == 11) || (1 == ((state->flags.word << 3) >> 28)) || (((state->flags.word << 3) >> 28) == 4) || (1 == ((u32)state->flags.part.low >> 7))) {
-            gobjSetMidProc((s32)arg0, (void *)func_80243E2C);
+            gobjSetMidProc((s32)arg0, (void *)cpuPadEnd);
         } else {
           copied = arg1;
           *counter = *counter + 1;
@@ -547,10 +547,10 @@ u16 arg1;
                 break;
             }
             if ((copied == 14) && ((state->unk38 >> 31) == 0)) {
-                gobjSetMidProc((s32)arg0, (void *)func_802432F8);
+                gobjSetMidProc((s32)arg0, (void *)cpuPadPressAWait);
                 return;
             }
-            gobjSetMidProc((s32)arg0, (void *)func_80243DDC);
+            gobjSetMidProc((s32)arg0, (void *)cpuPadPressA);
           }
         }
       }
@@ -559,14 +559,14 @@ u16 arg1;
 #undef D_801BBBF0
 #undef gobjSetMidProc
 #undef func_80242D80_Struct
-#undef func_802432F8
-#undef func_802432F8_Struct
-#undef func_80243DDC
-#undef func_80243E2C
+#undef cpuPadPressAWait
+#undef cpuPadPressAWait_Struct
+#undef cpuPadPressA
+#undef cpuPadEnd
 
-#define func_8024334C func_8024334C__func_802432F8
+#define cpuPadPick8 cpuPadPick8__cpuPadPressAWait
 
-struct func_802432F8_Struct {
+struct cpuPadPressAWait_Struct {
     u8 pad0[0x34];
     u16 *unk34;
     u8 pad38[9];
@@ -574,115 +574,115 @@ struct func_802432F8_Struct {
     u8 unk42;
 };
 
-extern void func_8024334C();
+extern void cpuPadPick8();
 
-#undef func_8024334C
-#define gobjSetMidProc gobjSetMidProc__func_802432F8_d0f68935
-#define func_802432F8_Struct func_802432F8_Struct__func_802432F8_d0f68935
-#define func_8024334C func_8024334C__func_802432F8_d0f68935
+#undef cpuPadPick8
+#define gobjSetMidProc gobjSetMidProc__cpuPadPressAWait_d0f68935
+#define cpuPadPressAWait_Struct cpuPadPressAWait_Struct__cpuPadPressAWait_d0f68935
+#define cpuPadPick8 cpuPadPick8__cpuPadPressAWait_d0f68935
 extern void gobjSetMidProc(void *, s32);
 
 
-struct func_802432F8_Struct {
+struct cpuPadPressAWait_Struct {
     u8 pad0[0x34];
     u16 *unk34;
     u8 pad38[9];
     u8 unk41;
     u8 unk42;
 };
-extern void func_8024334C();
+extern void cpuPadPick8();
 
-void func_802432F8(struct func_802432F8_Struct *arg0, s32 arg1) {
+void cpuPadPressAWait(struct cpuPadPressAWait_Struct *arg0, s32 arg1) {
     u16 *temp_v0 = arg0->unk34;
 
     if (++arg0->unk42 >= 0x15) {
         arg0->unk42 = 0;
         arg0->unk41 = 0;
         temp_v0[2] = 0x8000;
-        gobjSetMidProc((s32)arg0, func_8024334C);
+        gobjSetMidProc((s32)arg0, cpuPadPick8);
     }
 }
 #undef gobjSetMidProc
-#undef func_802432F8_Struct
-#undef func_8024334C
-#define func_8024334C func_8024334C__func_802432F8
-#undef func_8024334C
+#undef cpuPadPressAWait_Struct
+#undef cpuPadPick8
+#define cpuPadPick8 cpuPadPick8__cpuPadPressAWait
+#undef cpuPadPick8
 
-#define func_80243DDC func_80243DDC__func_8024334C
+#define cpuPadPressA cpuPadPressA__cpuPadPick8
 
-struct func_8024334C_S38 {
+struct cpuPadPick8_S38 {
     u8 pad0[0x30];
     u32 pad30 : 11;
     u32 f30 : 2;
 };
-struct func_8024334C_S2C {
+struct cpuPadPick8_S2C {
     u8 pad0[0xA5];
     u8 unkA5;
 };
-struct func_8024334C_S34 {
+struct cpuPadPick8_S34 {
     u8 pad0[0xC];
     s16 unkC;
 };
-struct func_8024334C_Struct {
+struct cpuPadPick8_Struct {
     u8 pad0[0x2C];
-    struct func_8024334C_S2C *unk2C;
-    struct func_8024334C_S34 *unk30;
-    struct func_8024334C_S34 *unk34;
-    struct func_8024334C_S38 *unk38;
+    struct cpuPadPick8_S2C *unk2C;
+    struct cpuPadPick8_S34 *unk30;
+    struct cpuPadPick8_S34 *unk34;
+    struct cpuPadPick8_S38 *unk38;
     u8 pad3C[2];
     u16 unk3E;
     u8 pad40;
     u8 unk41;
     u8 unk42;
 };
-extern void func_80243DDC();
+extern void cpuPadPressA();
 
-#undef func_80243DDC
-#define gobjSetMidProc gobjSetMidProc__func_8024334C_0678cdf4
-#define func_8024334C_S2C func_8024334C_S2C__func_8024334C_0678cdf4
-#define func_8024334C_S34 func_8024334C_S34__func_8024334C_0678cdf4
-#define func_8024334C_S38 func_8024334C_S38__func_8024334C_0678cdf4
-#define func_8024334C_Struct func_8024334C_Struct__func_8024334C_0678cdf4
-#define func_80243DDC func_80243DDC__func_8024334C_0678cdf4
+#undef cpuPadPressA
+#define gobjSetMidProc gobjSetMidProc__cpuPadPick8_0678cdf4
+#define cpuPadPick8_S2C cpuPadPick8_S2C__cpuPadPick8_0678cdf4
+#define cpuPadPick8_S34 cpuPadPick8_S34__cpuPadPick8_0678cdf4
+#define cpuPadPick8_S38 cpuPadPick8_S38__cpuPadPick8_0678cdf4
+#define cpuPadPick8_Struct cpuPadPick8_Struct__cpuPadPick8_0678cdf4
+#define cpuPadPressA cpuPadPressA__cpuPadPick8_0678cdf4
 extern s32 gobjSetMidProc(s32, void *);
 
 
-struct func_8024334C_S38 {
+struct cpuPadPick8_S38 {
     u8 pad0[0x30];
     u32 pad30 : 11;
     u32 f30 : 2;
 };
-struct func_8024334C_S2C {
+struct cpuPadPick8_S2C {
     u8 pad0[0xA5];
     u8 unkA5;
 };
-struct func_8024334C_S34 {
+struct cpuPadPick8_S34 {
     u8 pad0[0xC];
     s16 unkC;
 };
-struct func_8024334C_Struct {
+struct cpuPadPick8_Struct {
     u8 pad0[0x2C];
-    struct func_8024334C_S2C *unk2C;
-    struct func_8024334C_S34 *unk30;
-    struct func_8024334C_S34 *unk34;
-    struct func_8024334C_S38 *unk38;
+    struct cpuPadPick8_S2C *unk2C;
+    struct cpuPadPick8_S34 *unk30;
+    struct cpuPadPick8_S34 *unk34;
+    struct cpuPadPick8_S38 *unk38;
     u8 pad3C[2];
     u16 unk3E;
     u8 pad40;
     u8 unk41;
     u8 unk42;
 };
-extern void func_80243DDC();
+extern void cpuPadPressA();
 
-void func_8024334C(struct func_8024334C_Struct *arg0, s32 arg1)
+void cpuPadPick8(struct cpuPadPick8_Struct *arg0, s32 arg1)
 {
-  struct func_8024334C_S34 *a2 = arg0->unk34;
-  struct func_8024334C_S2C *s2c = arg0->unk2C;
+  struct cpuPadPick8_S34 *a2 = arg0->unk34;
+  struct cpuPadPick8_S2C *s2c = arg0->unk2C;
   u8 t0 = s2c->unkA5;
-  struct func_8024334C_S38 *s38 = arg0->unk38;
+  struct cpuPadPick8_S38 *s38 = arg0->unk38;
   u16 v1 = arg0->unk3E;
   u8 *p42;
-  struct func_8024334C_S38 *new_var;
+  struct cpuPadPick8_S38 *new_var;
   u8 *p41;
   s32 d;
 extern s32 gobjSetMidProc();
@@ -696,7 +696,7 @@ extern s32 gobjSetMidProc();
     (*p41)++;
     if ((*p41) >= 7)
     {
-      gobjSetMidProc((s32) arg0, func_80243DDC, a2, p42);
+      gobjSetMidProc((s32) arg0, cpuPadPressA, a2, p42);
       return;
     }
     if (new_var->f30 != 0)
@@ -710,7 +710,7 @@ extern s32 gobjSetMidProc();
     if (t0 == v1)
     {
       *p42 = 0;
-      gobjSetMidProc((s32) arg0, func_80243DDC, a2, p42);
+      gobjSetMidProc((s32) arg0, cpuPadPressA, a2, p42);
       return;
     }
     d = ((v1 - t0) + 8) % 8;
@@ -723,60 +723,60 @@ extern s32 gobjSetMidProc();
   }
 }
 #undef gobjSetMidProc
-#undef func_8024334C_S2C
-#undef func_8024334C_S34
-#undef func_8024334C_S38
-#undef func_8024334C_Struct
-#undef func_80243DDC
-#define func_80243DDC func_80243DDC__func_8024334C
-#undef func_80243DDC
+#undef cpuPadPick8_S2C
+#undef cpuPadPick8_S34
+#undef cpuPadPick8_S38
+#undef cpuPadPick8_Struct
+#undef cpuPadPressA
+#define cpuPadPressA cpuPadPressA__cpuPadPick8
+#undef cpuPadPressA
 
-#define func_802434C0 func_802434C0__func_80243454
+#define cpuPadItemPage cpuPadItemPage__cpuPadWaitTopMenu
 
 extern u8 battleCmdTopMenu[];
-void func_802434C0();
+void cpuPadItemPage();
 
-struct func_80243454_S2C {
+struct cpuPadWaitTopMenu_S2C {
     u8 pad0[0x1C];
     void *unk1C;
 };
 
-struct func_80243454_S34 {
+struct cpuPadWaitTopMenu_S34 {
     u8 pad0[0xC];
     s16 unkC;
 };
 
-struct func_80243454_Struct {
+struct cpuPadWaitTopMenu_Struct {
     u8 pad0[0x2C];
-    struct func_80243454_S2C *unk2C;
+    struct cpuPadWaitTopMenu_S2C *unk2C;
     u8 pad30[4];
-    struct func_80243454_S34 *unk34;
+    struct cpuPadWaitTopMenu_S34 *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
 
 extern void gobjSetMidProc(void *, s32);
-void func_80243454(struct func_80243454_Struct *arg0, s32 arg1) {
-    struct func_80243454_S2C *a = arg0->unk2C;
+void cpuPadWaitTopMenu(struct cpuPadWaitTopMenu_Struct *arg0, s32 arg1) {
+    struct cpuPadWaitTopMenu_S2C *a = arg0->unk2C;
     u8 *p = &arg0->unk42;
-    struct func_80243454_S34 *v1 = arg0->unk34;
+    struct cpuPadWaitTopMenu_S34 *v1 = arg0->unk34;
 
     if (a->unk1C == (void *)battleCmdTopMenu) {
         if (++*p >= 0x15) {
             *p = 0;
             v1->unkC = 0x200;
-            gobjSetMidProc((s32)arg0, (void *)func_802434C0);
+            gobjSetMidProc((s32)arg0, (void *)cpuPadItemPage);
         }
     }
 }
-#undef func_802434C0
+#undef cpuPadItemPage
 
-#define func_80243538 func_80243538__func_802434C0
-extern u8 func_802436A4[];
-extern void func_80243538();
-struct func_802434C0_Struct { u8 pad0[0x34]; u8 *unk34; u8 pad38[6]; u16 unk3E; u8 pad40[2]; u8 unk42; };
+#define cpuPadItemPage2 cpuPadItemPage2__cpuPadItemPage
+extern u8 cpuPadGridMove[];
+extern void cpuPadItemPage2();
+struct cpuPadItemPage_Struct { u8 pad0[0x34]; u8 *unk34; u8 pad38[6]; u16 unk3E; u8 pad40[2]; u8 unk42; };
 extern void gobjSetMidProc(void *, s32);
-void func_802434C0(struct func_802434C0_Struct *arg0, s32 arg1) {
+void cpuPadItemPage(struct cpuPadItemPage_Struct *arg0, s32 arg1) {
     u8 *v0 = arg0->unk34;
     u16 v1 = arg0->unk3E;
     arg0->unk42 = arg0->unk42 + 1;
@@ -784,17 +784,17 @@ void func_802434C0(struct func_802434C0_Struct *arg0, s32 arg1) {
         arg0->unk42 = 0;
         if (v1 < 0x14) {
             *(u16 *)(v0 + 4) = 0x8000;
-            gobjSetMidProc((s32)arg0, func_802436A4);
+            gobjSetMidProc((s32)arg0, cpuPadGridMove);
         } else {
             *(u16 *)(v0 + 0xC) = 0x400;
-            gobjSetMidProc((s32)arg0, func_80243538);
+            gobjSetMidProc((s32)arg0, cpuPadItemPage2);
         }
     }
 }
-#undef func_80243538
+#undef cpuPadItemPage2
 
 
-struct func_80243538_Struct {
+struct cpuPadItemPage2_Struct {
     u8 pad0[0x34];
     u16 *unk34;
     u8 pad38[0xA];
@@ -802,42 +802,42 @@ struct func_80243538_Struct {
 };
 
 
-#undef func_802436A4
-#define gobjSetMidProc gobjSetMidProc__func_80243538
-#define func_80243538_Struct func_80243538_Struct__func_80243538
-#define func_802436A4 func_802436A4__func_80243538
+#undef cpuPadGridMove
+#define gobjSetMidProc gobjSetMidProc__cpuPadItemPage2
+#define cpuPadItemPage2_Struct cpuPadItemPage2_Struct__cpuPadItemPage2
+#define cpuPadGridMove cpuPadGridMove__cpuPadItemPage2
 extern void gobjSetMidProc(void *, s32);
-extern u8 func_802436A4[];
+extern u8 cpuPadGridMove[];
 
 
-struct func_80243538_StructInner {
+struct cpuPadItemPage2_StructInner {
     u8 pad0[4];
     u16 unk4;
 };
 
-struct func_80243538_Struct {
+struct cpuPadItemPage2_Struct {
     u8 pad0[0x34];
-    struct func_80243538_StructInner *unk34;
+    struct cpuPadItemPage2_StructInner *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
 
-void func_80243538(struct func_80243538_Struct *arg0, s32 arg1) {
-    struct func_80243538_StructInner *inner = arg0->unk34;
+void cpuPadItemPage2(struct cpuPadItemPage2_Struct *arg0, s32 arg1) {
+    struct cpuPadItemPage2_StructInner *inner = arg0->unk34;
 
     if (++arg0->unk42 >= 0x15) {
         arg0->unk42 = 0;
         inner->unk4 = 0x8000;
-        gobjSetMidProc((s32)arg0, (void *)func_802436A4);
+        gobjSetMidProc((s32)arg0, (void *)cpuPadGridMove);
     }
 }
 #undef gobjSetMidProc
-#undef func_80243538_Struct
-#undef func_802436A4
-#define func_802436A4 func_802436A4__merge_frozen
+#undef cpuPadItemPage2_Struct
+#undef cpuPadGridMove
+#define cpuPadGridMove cpuPadGridMove__merge_frozen
 
 
-void func_80243588(u16 arg0, s8 *arg1, s8 *arg2) {
+void cpuPadGridCell(u16 arg0, s8 *arg1, s8 *arg2) {
     s32 t;
 
     if ((arg0 == 0) || (arg0 >= 0x26)) {
@@ -877,63 +877,63 @@ void func_80243588(u16 arg0, s8 *arg1, s8 *arg2) {
     *arg2 = 4;
 }
 
-#undef func_802436A4
-#define D_80243588 D_80243588__func_802436A4
-#define gobjSetMidProc gobjSetMidProc__func_802436A4
-#define func_80243DDC func_80243DDC__func_802436A4
+#undef cpuPadGridMove
+#define D_80243588 D_80243588__cpuPadGridMove
+#define gobjSetMidProc gobjSetMidProc__cpuPadGridMove
+#define cpuPadPressA cpuPadPressA__cpuPadGridMove
 extern void gobjSetMidProc(void *, s32);
-extern void func_80243DDC();
+extern void cpuPadPressA();
 
 
-typedef struct func_802436A4_Struct {
+typedef struct cpuPadGridMove_Struct {
     u8 pad0[0xC];
     s16 unkC;
-} func_802436A4_Struct_B;
+} cpuPadGridMove_Struct_B;
 
-typedef struct func_802436A4_Struct_A {
+typedef struct cpuPadGridMove_Struct_A {
     u8 pad0[0x34];
-    func_802436A4_Struct_B *unk34;
+    cpuPadGridMove_Struct_B *unk34;
     u8 pad38[6];
     u16 unk3E;
     u8 unk40;
     u8 unk41;
     u8 unk42;
-} func_802436A4_Struct_A;
+} cpuPadGridMove_Struct_A;
 
 extern void D_80243588(u16, s8 *, s8 *);
 
 #undef D_80243588
 #undef gobjSetMidProc
-#undef func_80243DDC
-#define D_80243588 D_80243588__func_802436A4_91252cb7
-#define gobjSetMidProc gobjSetMidProc__func_802436A4_91252cb7
-#define func_802436A4_Struct func_802436A4_Struct__func_802436A4_91252cb7
-#define func_802436A4_Struct_A func_802436A4_Struct_A__func_802436A4_91252cb7
-#define func_802436A4_Struct_B func_802436A4_Struct_B__func_802436A4_91252cb7
-#define func_80243DDC func_80243DDC__func_802436A4_91252cb7
+#undef cpuPadPressA
+#define D_80243588 D_80243588__cpuPadGridMove_91252cb7
+#define gobjSetMidProc gobjSetMidProc__cpuPadGridMove_91252cb7
+#define cpuPadGridMove_Struct cpuPadGridMove_Struct__cpuPadGridMove_91252cb7
+#define cpuPadGridMove_Struct_A cpuPadGridMove_Struct_A__cpuPadGridMove_91252cb7
+#define cpuPadGridMove_Struct_B cpuPadGridMove_Struct_B__cpuPadGridMove_91252cb7
+#define cpuPadPressA cpuPadPressA__cpuPadGridMove_91252cb7
 extern void gobjSetMidProc(void *, s32);
-extern void func_80243DDC();
+extern void cpuPadPressA();
 
 
-typedef struct func_802436A4_Struct {
+typedef struct cpuPadGridMove_Struct {
     u8 pad0[0xC];
     s16 unkC;
-} func_802436A4_Struct_B;
+} cpuPadGridMove_Struct_B;
 
-typedef struct func_802436A4_Struct_A {
+typedef struct cpuPadGridMove_Struct_A {
     u8 pad0[0x34];
-    func_802436A4_Struct_B *unk34;
+    cpuPadGridMove_Struct_B *unk34;
     u8 pad38[6];
     u16 unk3E;
     u8 unk40;
     u8 unk41;
     u8 unk42;
-} func_802436A4_Struct_A;
+} cpuPadGridMove_Struct_A;
 
-extern void D_80243588(u16, u8 *, u8 *, func_802436A4_Struct_A *);
+extern void D_80243588(u16, u8 *, u8 *, cpuPadGridMove_Struct_A *);
 
-void func_802436A4(func_802436A4_Struct_A *arg0, s32 arg1) {
-    func_802436A4_Struct_B *b;
+void cpuPadGridMove(cpuPadGridMove_Struct_A *arg0, s32 arg1) {
+    cpuPadGridMove_Struct_B *b;
     u8 *p;
     u8 *q1;
     u8 *q2;
@@ -974,49 +974,49 @@ void func_802436A4(func_802436A4_Struct_A *arg0, s32 arg1) {
             return;
         }
         *p = 0;
-        gobjSetMidProc((s32)arg0, (void *)func_80243DDC);
+        gobjSetMidProc((s32)arg0, (void *)cpuPadPressA);
     }
   }
 }
 #undef D_80243588
 #undef gobjSetMidProc
-#undef func_802436A4_Struct
-#undef func_802436A4_Struct_A
-#undef func_802436A4_Struct_B
-#undef func_80243DDC
-#define D_80243588 D_80243588__func_802436A4
-#define gobjSetMidProc gobjSetMidProc__func_802436A4
-#define func_80243DDC func_80243DDC__func_802436A4
+#undef cpuPadGridMove_Struct
+#undef cpuPadGridMove_Struct_A
+#undef cpuPadGridMove_Struct_B
+#undef cpuPadPressA
+#define D_80243588 D_80243588__cpuPadGridMove
+#define gobjSetMidProc gobjSetMidProc__cpuPadGridMove
+#define cpuPadPressA cpuPadPressA__cpuPadGridMove
 #undef D_80243588
 #undef gobjSetMidProc
-#undef func_80243DDC
-#define func_802436A4 func_802436A4__merge_frozen
+#undef cpuPadPressA
+#define cpuPadGridMove cpuPadGridMove__merge_frozen
 
 
-struct func_802438A4_S2C {
+struct cpuPadOpenList_S2C {
     u8 pad0[0x1C];
     void *unk1C;
 };
-struct func_802438A4_S34 {
+struct cpuPadOpenList_S34 {
     u8 pad0[0xC];
     s16 unkC;
 };
-struct func_802438A4_Struct {
+struct cpuPadOpenList_Struct {
     u8 pad0[0x2C];
-    struct func_802438A4_S2C *unk2C;
+    struct cpuPadOpenList_S2C *unk2C;
     u8 pad30[4];
-    struct func_802438A4_S34 *unk34;
+    struct cpuPadOpenList_S34 *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
 extern void func_8022696C();
-#define func_80243920 func_80243920__decl544
-extern u8 func_80243920[];
+#define cpuPadPickMenu cpuPadPickMenu__decl544
+extern u8 cpuPadPickMenu[];
 
 extern void gobjSetMidProc(void *, s32);
-void func_802438A4(struct func_802438A4_Struct *arg0, s32 arg1) {
-    struct func_802438A4_S2C *s = arg0->unk2C;
-    struct func_802438A4_S34 *p = arg0->unk34;
+void cpuPadOpenList(struct cpuPadOpenList_Struct *arg0, s32 arg1) {
+    struct cpuPadOpenList_S2C *s = arg0->unk2C;
+    struct cpuPadOpenList_S34 *p = arg0->unk34;
     u8 *c = &arg0->unk42;
 
     if (s->unk1C !=(void *)battleCmdTopMenu) {
@@ -1027,28 +1027,28 @@ void func_802438A4(struct func_802438A4_Struct *arg0, s32 arg1) {
     if (*c >= 0x15) {
         *c = 0;
         p->unkC = 0x100;
-        gobjSetMidProc((s32)arg0, func_80243920);
+        gobjSetMidProc((s32)arg0, cpuPadPickMenu);
     }
 }
-#undef func_80243920
+#undef cpuPadPickMenu
 
-#define D_8038CD70 D_8038CD70__func_80243920
-#define D_8038CE18 D_8038CE18__func_80243920
-#define D_8038CEC0 D_8038CEC0__func_80243920
-#define gobjSetMidProc gobjSetMidProc__func_80243920
-#define func_80243B4C func_80243B4C__func_80243920
-#define func_80243B4C_Struct func_80243B4C_Struct__func_80243920
-#define func_80243B4C_Struct_B func_80243B4C_Struct_B__func_80243920
-#define func_80243B4C_Struct_C func_80243B4C_Struct_C__func_80243920
-#define func_80243C3C func_80243C3C__func_80243920
+#define D_8038CD70 D_8038CD70__cpuPadPickMenu
+#define D_8038CE18 D_8038CE18__cpuPadPickMenu
+#define D_8038CEC0 D_8038CEC0__cpuPadPickMenu
+#define gobjSetMidProc gobjSetMidProc__cpuPadPickMenu
+#define cpuPadListMove cpuPadListMove__cpuPadPickMenu
+#define cpuPadListMove_Struct cpuPadListMove_Struct__cpuPadPickMenu
+#define cpuPadListMove_Struct_B cpuPadListMove_Struct_B__cpuPadPickMenu
+#define cpuPadListMove_Struct_C cpuPadListMove_Struct_C__cpuPadPickMenu
+#define cpuPadRow2 cpuPadRow2__cpuPadPickMenu
 extern void gobjSetMidProc(void *, s32);
-struct func_80243B4C_Struct_B { u8 pad[0xA1]; u8 unkA1; u8 pad2[3]; u8 unkA5; };
-struct func_80243B4C_Struct_C { u8 pad[0xC]; s16 unkC; };
-struct func_80243B4C_Struct {
+struct cpuPadListMove_Struct_B { u8 pad[0xA1]; u8 unkA1; u8 pad2[3]; u8 unkA5; };
+struct cpuPadListMove_Struct_C { u8 pad[0xC]; s16 unkC; };
+struct cpuPadListMove_Struct {
     u8 pad0[0x2C];
-    struct func_80243B4C_Struct_B *unk2C;
+    struct cpuPadListMove_Struct_B *unk2C;
     u8 pad30[4];
-    struct func_80243B4C_Struct_C *unk34;
+    struct cpuPadListMove_Struct_C *unk34;
     u8 pad38[0x3E - 0x38];
     u16 unk3E;
     u8 pad40[2];
@@ -1056,27 +1056,27 @@ struct func_80243B4C_Struct {
     u8 pad43;
     s32 unk44;
 };
-void func_80243B4C(struct func_80243B4C_Struct *arg0, s32 arg1);
+void cpuPadListMove(struct cpuPadListMove_Struct *arg0, s32 arg1);
 
-#undef func_80243920
-#undef func_80243C3C
-extern void func_80243C3C();
+#undef cpuPadPickMenu
+#undef cpuPadRow2
+extern void cpuPadRow2();
 
-struct func_80243920_StructB {
+struct cpuPadPickMenu_StructB {
     u8 pad[0xA5];
     u8 unkA5;
 };
 
-struct func_80243920_StructC {
+struct cpuPadPickMenu_StructC {
     u8 pad[0xC];
     s16 unkC;
 };
 
-struct func_80243920_Struct {
+struct cpuPadPickMenu_Struct {
     u8 pad0[0x2C];
-    struct func_80243920_StructB *unk2C;
+    struct cpuPadPickMenu_StructB *unk2C;
     u8 pad30[4];
-    struct func_80243920_StructC *unk34;
+    struct cpuPadPickMenu_StructC *unk34;
     u8 pad38[4];
     u16 unk3C;
     u8 pad3E[4];
@@ -1089,12 +1089,12 @@ extern u8 D_8038CD70[];
 extern u8 D_8038CE18[];
 extern u8 D_8038CEC0[];
 
-void func_80243920(arg0, arg1)
-struct func_80243920_Struct *arg0;
+void cpuPadPickMenu(arg0, arg1)
+struct cpuPadPickMenu_Struct *arg0;
 u8 arg1;
 {
-    struct func_80243920_StructB *temp_v0;
-    struct func_80243920_StructC *temp_a2;
+    struct cpuPadPickMenu_StructB *temp_v0;
+    struct cpuPadPickMenu_StructC *temp_a2;
     u16 temp_v1;
     u8 temp_a3;
 
@@ -1137,10 +1137,10 @@ u8 arg1;
         if (temp_a3 == arg1) {
             temp_a2->unkC = 0x100;
             if (arg1 == 2) {
-                gobjSetMidProc((s32)arg0, (void *)func_80243C3C);
+                gobjSetMidProc((s32)arg0, (void *)cpuPadRow2);
                 return;
             }
-            gobjSetMidProc((s32)arg0, (void *)func_80243B4C);
+            gobjSetMidProc((s32)arg0, (void *)cpuPadListMove);
             return;
         }
         if (temp_a3 < arg1) {
@@ -1154,30 +1154,30 @@ u8 arg1;
 #undef D_8038CE18
 #undef D_8038CEC0
 #undef gobjSetMidProc
-#undef func_80243B4C
-#undef func_80243B4C_Struct
-#undef func_80243B4C_Struct_B
-#undef func_80243B4C_Struct_C
-#undef func_80243C3C
+#undef cpuPadListMove
+#undef cpuPadListMove_Struct
+#undef cpuPadListMove_Struct_B
+#undef cpuPadListMove_Struct_C
+#undef cpuPadRow2
 
-#define gTechTable gTechTable__func_80243A48
+#define gTechTable gTechTable__cpuPadListCell
 
 
 typedef struct {
     u8 unk0;
     u8 pad1[3];
     void *unk4;
-} func_80243A48_Entry;
+} cpuPadListCell_Entry;
 
 typedef struct {
     u8 unk0;
     u8 pad1[3];
-    func_80243A48_Entry e[1];
-} func_80243A48_Struct;
+    cpuPadListCell_Entry e[1];
+} cpuPadListCell_Struct;
 
 extern u8 gTechTable[];
 
-void func_80243A48(func_80243A48_Struct *arg0, u16 arg1, s8 *arg2, s8 *arg3) {
+void cpuPadListCell(cpuPadListCell_Struct *arg0, u16 arg1, s8 *arg2, s8 *arg3) {
     u8 i;
     u8 n;
     s32 five;
@@ -1198,33 +1198,33 @@ void func_80243A48(func_80243A48_Struct *arg0, u16 arg1, s8 *arg2, s8 *arg3) {
 }
 #undef gTechTable
 
-#define gobjSetMidProc gobjSetMidProc__func_80243B4C
-#define func_80243A48 func_80243A48__func_80243B4C
-#define func_80243A48_Entry func_80243A48_Entry__func_80243B4C
-#define func_80243A48_Struct func_80243A48_Struct__func_80243B4C
-#define func_80243DDC func_80243DDC__func_80243B4C
+#define gobjSetMidProc gobjSetMidProc__cpuPadListMove
+#define cpuPadListCell cpuPadListCell__cpuPadListMove
+#define cpuPadListCell_Entry cpuPadListCell_Entry__cpuPadListMove
+#define cpuPadListCell_Struct cpuPadListCell_Struct__cpuPadListMove
+#define cpuPadPressA cpuPadPressA__cpuPadListMove
 extern void gobjSetMidProc(void *, s32);
 typedef struct {
     u8 unk0;
     u8 pad1[3];
     void *unk4;
-} func_80243A48_Entry;
+} cpuPadListCell_Entry;
 typedef struct {
     u8 unk0;
     u8 pad1[3];
-    func_80243A48_Entry e[1];
-} func_80243A48_Struct;
-void func_80243A48(func_80243A48_Struct *arg0, u16 arg1, s8 *arg2, s8 *arg3);
-extern void func_80243DDC();
+    cpuPadListCell_Entry e[1];
+} cpuPadListCell_Struct;
+void cpuPadListCell(cpuPadListCell_Struct *arg0, u16 arg1, s8 *arg2, s8 *arg3);
+extern void cpuPadPressA();
 
 
-struct func_80243B4C_Struct_B { u8 pad[0xA1]; u8 unkA1; u8 pad2[3]; u8 unkA5; };
-struct func_80243B4C_Struct_C { u8 pad[0xC]; s16 unkC; };
-struct func_80243B4C_Struct {
+struct cpuPadListMove_Struct_B { u8 pad[0xA1]; u8 unkA1; u8 pad2[3]; u8 unkA5; };
+struct cpuPadListMove_Struct_C { u8 pad[0xC]; s16 unkC; };
+struct cpuPadListMove_Struct {
     u8 pad0[0x2C];
-    struct func_80243B4C_Struct_B *unk2C;
+    struct cpuPadListMove_Struct_B *unk2C;
     u8 pad30[4];
-    struct func_80243B4C_Struct_C *unk34;
+    struct cpuPadListMove_Struct_C *unk34;
     u8 pad38[0x3E - 0x38];
     u16 unk3E;
     u8 pad40[2];
@@ -1233,9 +1233,9 @@ struct func_80243B4C_Struct {
     s32 unk44;
 };
 
-void func_80243B4C(struct func_80243B4C_Struct *arg0, s32 arg1) {
-    struct func_80243B4C_Struct_B *b = arg0->unk2C;
-    struct func_80243B4C_Struct_C *c = arg0->unk34;
+void cpuPadListMove(struct cpuPadListMove_Struct *arg0, s32 arg1) {
+    struct cpuPadListMove_Struct_B *b = arg0->unk2C;
+    struct cpuPadListMove_Struct_C *c = arg0->unk34;
     u8 *p = &arg0->unk42;
     s32 s = arg0->unk44;
     u16 h = arg0->unk3E;
@@ -1249,7 +1249,7 @@ void func_80243B4C(struct func_80243B4C_Struct *arg0, s32 arg1) {
     arg0->unk42 = arg0->unk42 + 1;
     if (arg0->unk42 >= 0x15) {
         *p = 0;
-        func_80243A48((func_80243A48_Struct *)s, h, (s8 *)&sp2B, (s8 *)&sp2A);
+        cpuPadListCell((cpuPadListCell_Struct *)s, h, (s8 *)&sp2B, (s8 *)&sp2A);
         if (sp2C != sp2B) {
             c->unkC = 0x100;
             return;
@@ -1263,111 +1263,111 @@ void func_80243B4C(struct func_80243B4C_Struct *arg0, s32 arg1) {
             c->unkC = 0x800;
             return;
         }
-        gobjSetMidProc((s32)arg0, (void *)func_80243DDC);
+        gobjSetMidProc((s32)arg0, (void *)cpuPadPressA);
     }
 }
 #undef gobjSetMidProc
-#undef func_80243A48
-#undef func_80243A48_Entry
-#undef func_80243A48_Struct
-#undef func_80243DDC
+#undef cpuPadListCell
+#undef cpuPadListCell_Entry
+#undef cpuPadListCell_Struct
+#undef cpuPadPressA
 
-#define func_80243CA4 func_80243CA4__func_80243C3C
+#define cpuPadRow2Enter cpuPadRow2Enter__cpuPadRow2
 
-struct func_80243CA4_Struct;
-void func_80243CA4(struct func_80243CA4_Struct *arg0, s32 arg1);
-struct func_80243C3C_B { u8 pad[0xA5]; u8 unkA5; };
-struct func_80243C3C_C { u8 pad[0xC]; s16 unkC; };
-struct func_80243C3C_Struct {
+struct cpuPadRow2Enter_Struct;
+void cpuPadRow2Enter(struct cpuPadRow2Enter_Struct *arg0, s32 arg1);
+struct cpuPadRow2_B { u8 pad[0xA5]; u8 unkA5; };
+struct cpuPadRow2_C { u8 pad[0xC]; s16 unkC; };
+struct cpuPadRow2_Struct {
     u8 pad0[0x2C];
-    struct func_80243C3C_B *unk2C;
+    struct cpuPadRow2_B *unk2C;
     u8 pad30[4];
-    struct func_80243C3C_C *unk34;
+    struct cpuPadRow2_C *unk34;
     u8 pad38[0x42 - 0x38];
     u8 unk42;
 };
 
 extern void gobjSetMidProc(void *, s32);
-void func_80243C3C(arg0, arg1)
-struct func_80243C3C_Struct *arg0;
+void cpuPadRow2(arg0, arg1)
+struct cpuPadRow2_Struct *arg0;
 u8 arg1;
 {
-    struct func_80243C3C_B *b = arg0->unk2C;
-    struct func_80243C3C_C *c = arg0->unk34;
+    struct cpuPadRow2_B *b = arg0->unk2C;
+    struct cpuPadRow2_C *c = arg0->unk34;
 
     arg1 = b->unkA5;
     arg0->unk42 = arg0->unk42 + 1;
     if (arg0->unk42 >= 0x10) {
         arg0->unk42 = 0;
         if (arg1 == 1) {
-            gobjSetMidProc((s32)arg0, (void *)func_80243CA4);
+            gobjSetMidProc((s32)arg0, (void *)cpuPadRow2Enter);
         } else {
             c->unkC = 0x400;
         }
     }
 }
-#undef func_80243CA4
+#undef cpuPadRow2Enter
 
 
-struct func_80243CA4_Struct {
+struct cpuPadRow2Enter_Struct {
     u8 pad0[0x34];
     s16 *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
 
-extern void func_80243CF4();
+extern void cpuPadRow2Pick();
 
-#define gobjSetMidProc gobjSetMidProc__func_80243CA4
-#define func_80243CA4_Struct func_80243CA4_Struct__func_80243CA4
-#define func_80243CF4 func_80243CF4__func_80243CA4
+#define gobjSetMidProc gobjSetMidProc__cpuPadRow2Enter
+#define cpuPadRow2Enter_Struct cpuPadRow2Enter_Struct__cpuPadRow2Enter
+#define cpuPadRow2Pick cpuPadRow2Pick__cpuPadRow2Enter
 extern void gobjSetMidProc(void *, s32);
 
 
-struct func_80243CA4_Inner {
+struct cpuPadRow2Enter_Inner {
     u8 pad0[0xC];
     s16 unkC;
 };
 
-struct func_80243CA4_Struct {
+struct cpuPadRow2Enter_Struct {
     u8 pad0[0x34];
-    struct func_80243CA4_Inner *unk34;
+    struct cpuPadRow2Enter_Inner *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
-extern void func_80243CF4();
+extern void cpuPadRow2Pick();
 
-void func_80243CA4(struct func_80243CA4_Struct *arg0, s32 arg1) {
-    struct func_80243CA4_Inner *inner;
+void cpuPadRow2Enter(struct cpuPadRow2Enter_Struct *arg0, s32 arg1) {
+    struct cpuPadRow2Enter_Inner *inner;
 
     inner = arg0->unk34;
     if (++arg0->unk42 >= 0xB) {
         arg0->unk42 = 0;
         inner->unkC = 0x100;
-        gobjSetMidProc((s32)arg0, func_80243CF4);
+        gobjSetMidProc((s32)arg0, cpuPadRow2Pick);
     }
 }
 #undef gobjSetMidProc
-#undef func_80243CA4_Struct
-#undef func_80243CF4
+#undef cpuPadRow2Enter_Struct
+#undef cpuPadRow2Pick
 
-#define func_80243DDC func_80243DDC__func_80243CF4
-#define func_80243DDC_Struct func_80243DDC_Struct__func_80243CF4
-struct func_80243DDC_Struct {
+#define cpuPadPressA cpuPadPressA__cpuPadRow2Pick
+#define cpuPadPressA_Struct cpuPadPressA_Struct__cpuPadRow2Pick
+struct cpuPadPressA_Struct {
     u8 pad0[0x34];
     u16 *unk34;
     u8 pad38[0x42 - 0x38];
     u8 unk42;
 };
-extern void func_80243DDC(struct func_80243DDC_Struct *arg0, s32 arg1);
+extern void cpuPadPressA(struct cpuPadPressA_Struct *arg0, s32 arg1);
 
-struct func_80243CF4_B { u8 pad[0xA5]; u8 unkA5; };
-struct func_80243CF4_C { u8 pad[0xC]; s16 unkC; };
-struct func_80243CF4_Struct {
+struct cpuPadRow2Pick_B { u8 pad[0xA5]; u8 unkA5; };
+struct cpuPadRow2Pick_C { u8 pad[0xC]; s16 unkC; };
+struct cpuPadRow2Pick_Struct {
     u8 pad0[0x2C];
-    struct func_80243CF4_B *unk2C;
+    struct cpuPadRow2Pick_B *unk2C;
     u8 pad30[4];
-    struct func_80243CF4_C *unk34;
+    struct cpuPadRow2Pick_C *unk34;
     u8 pad38[0x3E - 0x38];
     u16 unk3E;
     u8 pad40[2];
@@ -1375,10 +1375,10 @@ struct func_80243CF4_Struct {
 };
 
 extern void gobjSetMidProc(void *, s32);
-void func_80243CF4(struct func_80243CF4_Struct *arg0, s32 arg1)
+void cpuPadRow2Pick(struct cpuPadRow2Pick_Struct *arg0, s32 arg1)
 {
-    struct func_80243CF4_B *b = arg0->unk2C;
-    struct func_80243CF4_C *c = arg0->unk34;
+    struct cpuPadRow2Pick_B *b = arg0->unk2C;
+    struct cpuPadRow2Pick_C *c = arg0->unk34;
     u16 w = arg0->unk3E;
     u8 v = b->unkA5;
     u8 *p = &arg0->unk42;
@@ -1386,7 +1386,7 @@ void func_80243CF4(struct func_80243CF4_Struct *arg0, s32 arg1)
     if (*p > 0x14) {
         *p = 0;
         if (w == v) {
-            gobjSetMidProc((s32)arg0, (void *)func_80243DDC);
+            gobjSetMidProc((s32)arg0, (void *)cpuPadPressA);
         } else if (w > v) {
             *p = 10;
             c->unkC = 0x400;
@@ -1396,102 +1396,102 @@ void func_80243CF4(struct func_80243CF4_Struct *arg0, s32 arg1)
         }
     }
 }
-#undef func_80243DDC
-#undef func_80243DDC_Struct
+#undef cpuPadPressA
+#undef cpuPadPressA_Struct
 
-#define func_80243E2C func_80243E2C__func_80243D8C
+#define cpuPadEnd cpuPadEnd__cpuPadPressB
 
-extern void func_80243E2C(s32 arg0, s32 arg1);
-struct func_80243D8C_Struct {
+extern void cpuPadEnd(s32 arg0, s32 arg1);
+struct cpuPadPressB_Struct {
     u8 pad0[0x34];
     u16 *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
 
-#undef func_80243E2C
-#define gobjSetMidProc gobjSetMidProc__func_80243D8C_dfa9ab00
-#define func_80243D8C_Struct func_80243D8C_Struct__func_80243D8C_dfa9ab00
-#define func_80243E2C func_80243E2C__func_80243D8C_dfa9ab00
+#undef cpuPadEnd
+#define gobjSetMidProc gobjSetMidProc__cpuPadPressB_dfa9ab00
+#define cpuPadPressB_Struct cpuPadPressB_Struct__cpuPadPressB_dfa9ab00
+#define cpuPadEnd cpuPadEnd__cpuPadPressB_dfa9ab00
 extern void gobjSetMidProc(void *, s32);
-struct func_80243D8C_Struct {
+struct cpuPadPressB_Struct {
     u8 pad0[0x34];
     u16 *unk34;
     u8 pad38[0xA];
     u8 unk42;
 };
-extern void func_80243E2C(s32 arg0, s32 arg1);
+extern void cpuPadEnd(s32 arg0, s32 arg1);
 
 
-void func_80243D8C(struct func_80243D8C_Struct *arg0, s32 arg1) {
+void cpuPadPressB(struct cpuPadPressB_Struct *arg0, s32 arg1) {
     u16 *regs = arg0->unk34;
 
     if (++arg0->unk42 >= 0x15) {
         arg0->unk42 = 0;
         *(regs + 2) = 0x4000;
-        gobjSetMidProc((s32)arg0, func_80243E2C);
+        gobjSetMidProc((s32)arg0, cpuPadEnd);
     }
 }
 #undef gobjSetMidProc
-#undef func_80243D8C_Struct
-#undef func_80243E2C
-#define func_80243E2C func_80243E2C__func_80243D8C
-#undef func_80243E2C
+#undef cpuPadPressB_Struct
+#undef cpuPadEnd
+#define cpuPadEnd cpuPadEnd__cpuPadPressB
+#undef cpuPadEnd
 
-#define func_80243E2C func_80243E2C__func_80243DDC
+#define cpuPadEnd cpuPadEnd__cpuPadPressA
 
-extern void func_80243E2C(s32 arg0, s32 arg1);
+extern void cpuPadEnd(s32 arg0, s32 arg1);
 
-struct func_80243DDC_Struct {
+struct cpuPadPressA_Struct {
     u8 pad0[0x34];
     u16 *unk34;
     u8 pad38[0x42 - 0x38];
     u8 unk42;
 };
 
-#undef func_80243E2C
-#define gobjSetMidProc gobjSetMidProc__func_80243DDC_74c09e8f
-#define func_80243DDC_Struct func_80243DDC_Struct__func_80243DDC_74c09e8f
-#define func_80243E2C func_80243E2C__func_80243DDC_74c09e8f
+#undef cpuPadEnd
+#define gobjSetMidProc gobjSetMidProc__cpuPadPressA_74c09e8f
+#define cpuPadPressA_Struct cpuPadPressA_Struct__cpuPadPressA_74c09e8f
+#define cpuPadEnd cpuPadEnd__cpuPadPressA_74c09e8f
 extern void gobjSetMidProc(void *, s32);
-extern void func_80243E2C(s32 arg0, s32 arg1);
+extern void cpuPadEnd(s32 arg0, s32 arg1);
 
-struct func_80243DDC_Inner {
+struct cpuPadPressA_Inner {
     u16 pad0[2];
     u16 unk4;
 };
 
-struct func_80243DDC_Struct {
+struct cpuPadPressA_Struct {
     u8 pad0[0x34];
-    struct func_80243DDC_Inner *unk34;
+    struct cpuPadPressA_Inner *unk34;
     u8 pad38[0x42 - 0x38];
     u8 unk42;
 };
 
-void func_80243DDC(struct func_80243DDC_Struct *arg0, s32 arg1) {
-    struct func_80243DDC_Inner *inner;
+void cpuPadPressA(struct cpuPadPressA_Struct *arg0, s32 arg1) {
+    struct cpuPadPressA_Inner *inner;
 
     inner = arg0->unk34;
     if (++arg0->unk42 >= 11) {
         arg0->unk42 = 0;
         inner->unk4 = 0x8000;
-        gobjSetMidProc((s32)arg0, func_80243E2C);
+        gobjSetMidProc((s32)arg0, cpuPadEnd);
     }
 }
 #undef gobjSetMidProc
-#undef func_80243DDC_Struct
-#undef func_80243E2C
-#define func_80243E2C func_80243E2C__func_80243DDC
-#undef func_80243E2C
+#undef cpuPadPressA_Struct
+#undef cpuPadEnd
+#define cpuPadEnd cpuPadEnd__cpuPadPressA
+#undef cpuPadEnd
 
 
 extern void gobjDestroy();
 
-void func_80243E2C(s32 arg0, s32 arg1) {
+void cpuPadEnd(s32 arg0, s32 arg1) {
     s32 *p;
     p = &arg1;
     gobjDestroy(arg0, *p);
 }
 
 
-#undef func_802436A4
+#undef cpuPadGridMove

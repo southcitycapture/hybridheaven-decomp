@@ -7,9 +7,9 @@ struct func_8022EE7C_Inner {
     u8 unkA;
 };
 struct func_8022EE7C_Struct {
-    u8 pad0[0xAA];
-    s16 unkAA[1];
-    u8 pad1[0x2D4 - 0xAC];
+    u8 pad0[0xA8];
+    BattleTechSkill techSkill[0x56];
+    u8 pad1[0x2D4 - 0x2AC];
     struct func_8022EE7C_Inner *unk2D4;
     u8 pad2[0x300 - 0x2D8];
     u16 unk300;
@@ -42,7 +42,7 @@ void func_8022EE7C(s32 arg0, struct func_8022EE7C_Struct *arg1) {
     in = arg1->unk2D4;
     if (in->unk8 != 0) {
         v = in->unk8;
-        t = *(s16 *)((u8 *)arg1 + 0xAA + in->unkA * 6);
+        t = arg1->techSkill[in->unkA].skill;
         if (t < 0) {
             a = -t;
         } else {

@@ -13,6 +13,6 @@ typedef struct func_801C00FC_StructObject {
 
 s32 func_801C00FC(s32 arg0, void *arg1) {
     *(func_801C00FC_StructValue *) arg1 =
-        ((func_801C00FC_StructObject *) D_801D8D04[arg0])->value;
+        ((func_801C00FC_StructObject *) gDemoTasks[arg0])->value;
     return 1;
 }

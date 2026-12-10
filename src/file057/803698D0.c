@@ -3988,7 +3988,7 @@ typedef struct func_8036D30C_State {
     u8 pad0[0x30];
     u32 b30_7 : 1;
     u32 b30_pad : 6;
-    u32 b30_0 : 1;
+    u8 b30_0 : 1;       /* written as a byte */
     u32 b31_7 : 1;
     u32 b31_65 : 2;
     u32 b31_43 : 2;
@@ -4233,7 +4233,7 @@ void func_8036DB90(struct func_8036D9F8_Arg *arg0, s32 arg1) {
     anim = D_80387B20;
     func_802237B0(arg0, 1);
     if (func_80010550(arg1, obj)) {
-        *((u8 *)state + 0x30) &= 0xFFFE;
+        state->b30_0 = 0;
         state->b30_7 = 0;
         state->b31_65 = 0;
         state->b38_7 = 0;
@@ -4378,7 +4378,9 @@ struct func_8036DF48_Struct {
     u8 pad0[2];
     s16 unk2;
     u8 pad4[0x2C];
-    u32 a:1, b:2, p:8, c:2, d:3, rest:16;
+    u32 a:1, b:2, p:8, c:2;
+    u16 d:3;        /* the command request: read as a halfword */
+    u16 rest;
 };
 
 void func_8036DF48(s32 arg0, s32 arg1) {
@@ -4427,7 +4429,9 @@ struct func_8036DF48_Struct {
     u8 pad0[2];
     s16 unk2;
     u8 pad4[0x2C];
-    u32 a:1, b:2, p:8, c:2, d:3, rest:16;
+    u32 a:1, b:2, p:8, c:2;
+    u16 d:3;        /* the command request: read as a halfword */
+    u16 rest;
 };
 extern void func_8036E204(s32 arg0, s32 arg1);
 
@@ -4499,7 +4503,7 @@ void func_8036E204(s32 arg0, s32 arg1) {
             D_802233B0(arg0, arg1, a2, &D_801BBBF0);
             return;
         }
-        if ((*(u16 *)((u8 *)v0 + 0x30) & 7) == 5) {
+        if (v0->d == 5) {
             battleFighterOpenDefenceCommand(arg0);
             return;
         }

@@ -5634,6 +5634,15 @@ typedef struct func_80363340_StructState {
 
 #define G ((func_80363340_StructGlobals *)D_801BBBF0)
 
+typedef struct func_80363340_StructMove {    /* what func_8035FFA8 returns */
+    s32 unk0;
+    u16 unk4;
+    u16 unk6;
+    f32 unk8;
+    u8 padC[0xC];
+    s32 unk18;
+} func_80363340_StructMove;
+
 void func_80363340(func_80363340_StructActor *arg0, s32 arg1) {
     func_80363340_StructFlags *flags;
     func_80363340_StructActor *other;
@@ -5641,7 +5650,7 @@ void func_80363340(func_80363340_StructActor *arg0, s32 arg1) {
     s32 power;
     s32 power2;
     func_80363340_StructState *opponent;
-    func_80363340_StructValue *value;
+    func_80363340_StructMove *value;
     s32 hit;
     f32 speed;
     s32 mode;
@@ -5720,7 +5729,7 @@ void func_80363340(func_80363340_StructActor *arg0, s32 arg1) {
             func_80360020((func_80360020_Struct0 *)arg0, (func_80360020_Struct1 *)state);
             mode = 2;
             sub->unk80 = mode;
-            sub->unk7C = *(s32 *)((u8 *)value + 0x18);
+            sub->unk7C = value->unk18;
             sub->unk84 = mode;
             if (opponent->bits30 != 0 || opponent->unk2 <= 0 || state->unk375 >= state->unk376) {
                 gobjSetMidProc(arg0, func_803622EC);

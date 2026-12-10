@@ -25,13 +25,13 @@ extern void func_801C3BAC(u16);
 extern s32 func_801C3BBC();
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
 extern u8 D_801BBDA0[];
-struct func_801C2E20_Struct10 {
+struct playerAct6Turn_Struct10 {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 };
-extern struct func_801C2E20_Struct10 D_801E0B10;
+extern struct playerAct6Turn_Struct10 D_801E0B10;
 
 s32 func_801C2F0C(u16 arg0, void *arg1) {
     struct func_801C2F0C_Struct20 *src;

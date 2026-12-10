@@ -1,12 +1,12 @@
 #include "common.h"
 extern u8 D_801BBBF0[];
-typedef struct func_801C1C1C_StructDC {
+typedef struct playerRequest1Run_StructDC {
     u8 pad0[0x2C];
     s32 unk2C;
-} func_801C1C1C_StructDC;
-typedef struct func_801C2300_StructGlobal {
+} playerRequest1Run_StructDC;
+typedef struct playerRequest5Walk_StructGlobal {
     u8 pad0[0xDC];
-    func_801C1C1C_StructDC *unkDC;
+    playerRequest1Run_StructDC *unkDC;
     u8 pad1[0x18E - 0xE0];
     u16 unk18E;
     u16 unk190;
@@ -26,14 +26,14 @@ typedef struct func_801C2300_StructGlobal {
     s32 unkF04;
     u8 pad8[4];
     u16 unkF0C;
-} func_801C2300_StructGlobal;
-#define G ((func_801C2300_StructGlobal *)D_801BBBF0)
+} playerRequest5Walk_StructGlobal;
+#define G ((playerRequest5Walk_StructGlobal *)D_801BBBF0)
 extern void gobjSetMidProc(void *a, void *b);
-struct func_801C1B38_Sub {
+struct playerRequest1Stand_Sub {
     u8 pad[0x78];
     s16 unk78;
 };
-struct func_801C1B38_Obj {
+struct playerRequest1Stand_Obj {
     u8 pad0[0x2C];
     s32 unk2C;
     u8 pad1[0x10];
@@ -41,13 +41,13 @@ struct func_801C1B38_Obj {
     f32 unk44;
     f32 unk48;
     u8 pad2[0x10];
-    struct func_801C1B38_Sub *unk5C;
+    struct playerRequest1Stand_Sub *unk5C;
 };
-void func_801C1A34(struct func_801C1B38_Obj *arg0, s32 arg1);
+void playerRequestDispatch(struct playerRequest1Stand_Obj *arg0, s32 arg1);
 extern void func_801E5010();
 extern void func_802488E8();
-extern void func_801C2580();
-extern void func_801C3070();
+extern void playerActDispatch();
+extern void playerEventDispatch();
 
 void func_801C1970(void *arg0, s32 arg1)
 {
@@ -61,14 +61,14 @@ void func_801C1970(void *arg0, s32 arg1)
         case 1:
         case 4:
         case 6:
-            gobjSetMidProc(arg0, func_801C1A34);
+            gobjSetMidProc(arg0, playerRequestDispatch);
             break;
         case 2:
             D_801BBBF0[0x230] = 0;
-            gobjSetMidProc(arg0, func_801C2580);
+            gobjSetMidProc(arg0, playerActDispatch);
             break;
         case 3:
-            gobjSetMidProc(arg0, func_801C3070);
+            gobjSetMidProc(arg0, playerEventDispatch);
             break;
         }
     } else {

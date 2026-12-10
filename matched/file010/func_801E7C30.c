@@ -215,7 +215,7 @@ void func_801E7C30(func_801E7C30_Arg0 *arg0, s32 arg1, func_801E7C30_Arg2 *arg2,
             sub->unk8 = 1.0f;
             func_8013A28C(arg1, SUBV);
             func_80010550(arg1, arg2);
-            func_801E4F60(*(u16 *)((u8 *)g + 0xEFE));
+            func_801E4F60((u16)g->unkEFC);
             if (D_80216C08 == 2) {
                 arg0->unk2C &= ~0x80;
                 return;

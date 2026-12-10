@@ -8,6 +8,11 @@ struct battleFighterKnockOutFall_Struct {
     u8 pad22[2];
     f32 unk24;
 };
+/* the fighter's flag word at +0x30 (BattleFighter.unk30) as this function writes it: its top byte (bit 0 here is flag bit 24) */
+struct battleFighterKnockOutFall_Flags {
+    u8 pad0[0x30];
+    u8 unk30;
+};
 void battleFighterKnockOutFall(s32 arg0, s32 arg1) {
     struct battleFighterKnockOutFall_Struct *s0;
     struct battleFighterQuickStep_Struct *s2;
@@ -25,7 +30,7 @@ void battleFighterKnockOutFall(s32 arg0, s32 arg1) {
             func_803697AC(arg0, arg1, 1);
         }
         if (func_80010550(arg1, (s32)s0) != 0) {
-            *(u8 *)((u8 *)s2 + 0x30) = (u8)(*(u8 *)((u8 *)s2 + 0x30) & 0xFFFE);
+            ((struct battleFighterKnockOutFall_Flags *)s2)->unk30 = (u8)(((struct battleFighterKnockOutFall_Flags *)s2)->unk30 & 0xFFFE);
             gobjSetMidProc(arg0, battleFighterDownWaitEnd);
         }
         s2->unk392 = 0;

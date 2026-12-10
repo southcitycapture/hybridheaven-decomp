@@ -1,0 +1,20 @@
+#include "common.h"
+s32 demoTimeElapsed(u64 time);
+extern s32 func_801CC470(s32, s32, u16, u16, f32);
+
+
+extern s32 D_801E87B0;
+
+s32 demo09Cut0Task4Thread4Act4Wait(s32 arg0, s32 arg1) {
+    switch (D_801E87B0) {
+    case 0:
+        if (demoTimeElapsed(0x02EDB713) != 0) {
+            func_801CC470(4, 0x03480090, 0, 0x100, 3.0f);
+            D_801E87B0 = 1;
+        }
+        break;
+    case 1:
+        break;
+    }
+    return 4;
+}

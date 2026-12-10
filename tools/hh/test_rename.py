@@ -65,6 +65,30 @@ class Reviews(unittest.TestCase):
         self.assertEqual(rename.review_sub(rename.review_sub(text, rows), rows), rename.review_sub(text, rows))
 
 
+class SegmentJson(unittest.TestCase):
+    def test_a_scoped_row_renames_its_own_units_records_only(self):
+        r = dict(seg="file012", old="func_80242ED4", new="cpuPadInit", kind="func", status="applied")
+        d = {"file012/80242D80": {"span": ["0x80248F20", "0x20"], "function": "func_80242ED4"},
+             "file014/80242890": {"span": ["0x0", "0x4"], "function": "func_80242ED4"},      # another overlay's function
+             "list": ["func_80242ED4"]}
+        out = rename.json_seg_sub(d, {"file012": [r]})
+        self.assertEqual(out["file012/80242D80"]["function"], "cpuPadInit")
+        self.assertEqual(out["file012/80242D80"]["span"], ["0x80248F20", "0x20"])
+        self.assertEqual(out["file014/80242890"]["function"], "func_80242ED4")
+        self.assertEqual(out["list"], ["func_80242ED4"])
+        self.assertEqual(rename.json_seg_sub(out, {"file012": [r]}), out)
+
+
+class Overlapping(unittest.TestCase):
+    def test_a_global_row_whose_address_name_another_segment_has_is_refused(self):
+        r = dict(seg="file010", old="func_801F59B8", new="obj022TintFlicker", kind="func", status="applied")
+        errs = rename.overlapping([r], {"func_801F59B8": {"file010", "file028"}})
+        self.assertEqual(len(errs), 1); self.assertIn("file028", errs[0])
+        self.assertEqual(rename.overlapping([r], {"func_801F59B8": {"file010"}}), [])
+        d = dict(r, kind="data")
+        self.assertEqual(rename.overlapping([d], {"func_801F59B8": {"file010", "file028"}}), [])
+
+
 class Scoped(unittest.TestCase):
     def test_shared_slot_rows_stay_in_their_segment(self):
         # file059 and file060 share the CPU slot: func_8038CFC0 is a different function in each
@@ -77,8 +101,74 @@ class Scoped(unittest.TestCase):
         self.assertEqual(rename.seg_of(own), "file059")
         self.assertEqual(rename.seg_of(os.path.join(rename.HH, "src/data/file059/x.c")), "file059")
         self.assertIsNone(rename.seg_of(os.path.join(rename.HH, "include/common.h")))
+        self.assertEqual(rename.seg_of(os.path.join(rename.HH, "include/types/file025.h")), "file025")
         self.assertEqual(rename.rows_for(own, [r]), [r])
         self.assertEqual(rename.rows_for(other, [r]), [])
+
+
+class Users(unittest.TestCase):
+    def test_user_segment_takes_the_scoped_name(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False) as f:
+            f.write("file099+file008\t8038B7E0\tfunc_8038B7E0\tlevelSelectMain\tfunc\tapplied\ttest\n")
+        r, = rename.load(f.name); os.unlink(f.name)
+        self.assertEqual((r["seg"], r["users"]), ("file099", ["file008"]))
+        self.assertTrue(rename.scoped(r))
+        H = rename.HH
+        for path, want in (("matched/file099/func_8038B7E0.c", True), ("matched/file008/func_80123850.c", True),
+                           ("matched/file100/func_8038B7E0.c", False), ("src/main/x.c", False)):
+            self.assertEqual(rename.rows_for(os.path.join(H, path), [r]) == [r], want, path)
+
+
+class SegKeyedJson(unittest.TestCase):
+    def test_unit_keyed_entry_takes_its_segments_rows(self):
+        r = row("func_801EACEC", "demo01Act1", 0x801EACEC, seg="file027")
+        d = {"file027/801E1BE0": {"after": {"func_801EACEC": "x"}}, "file028/801E1BE0": {"after": {"func_801EACEC": "y"}}}
+        out = rename.json_seg_sub(d, {"file027": [r]})
+        self.assertEqual(out["file027/801E1BE0"]["after"], {"demo01Act1": "x"})
+        self.assertEqual(out["file028/801E1BE0"]["after"], {"func_801EACEC": "y"})
+
+    def test_structural_tag(self):
+        self.assertTrue(rename.structural(dict(row("func_1", "demo00Cut0Task0Thread0Act0", 0), evidence="structural: data")))
+        self.assertFalse(rename.structural(row("func_1", "joyRead", 0)))
+
+
+class ReviewsScoped(unittest.TestCase):
+    def test_review_lines_follow_scoped_and_global_rows(self):
+        import tempfile
+        rows = [dict(row("func_8038CFC0", "cpuX", 0x8038CFC0, seg="file059"), users=[]),
+                dict(row("func_800021B4", "joyRead", 0x800021B4), users=[])]
+        with tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8") as f:
+            f.write("# h\nfile059\tfunc_8038CFC0\tr\t*\t1\tdebt\tx\nfile060\tfunc_8038CFC0\tr\t*\t1\tdebt\tx\n"
+                    "main\tfunc_800021B4\tr\t*\t1\tdebt\tx\n")
+        self.assertEqual(rename.sync_reviews(rows, f.name), 2)
+        got = [l.split("\t")[1] for l in open(f.name, encoding="utf-8").read().split("\n")[1:] if l]
+        os.unlink(f.name)
+        self.assertEqual(got, ["cpuX", "func_8038CFC0", "joyRead"])
+
+
+class Resume(unittest.TestCase):
+    """--apply on a half-renamed tree (after a merge brought in a file with the old name)"""
+    def setUp(self):
+        self.r = row("func_800021B4", "joyReadControllers", 0x800021B4)
+        self.texts = {os.path.join(rename.HH, "src/main/a.c"): "void joyReadControllers(void) {}\n",
+                      os.path.join(rename.HH, "matched/main/b.c"): "void func_800021B4(void);\n"}
+
+    def test_half_applied_row_resumes(self):
+        block = rename.block_names(rename.with_block("", [self.r]))
+        self.assertIn(("joyReadControllers", 0x800021B4), block)
+        self.assertEqual(rename.collisions([self.r], self.texts, block), [])
+        out = {f: rename.sub_all(t, [self.r]) for f, t in self.texts.items()}
+        self.assertTrue(all("func_800021B4" not in t for t in out.values()))
+
+    def test_new_row_still_collides(self):
+        # not in the named block: the name already in the tree is another symbol
+        errs = rename.collisions([self.r], self.texts, set())
+        self.assertTrue(errs and "would merge two symbols" in errs[0], errs)
+
+    def test_block_address_must_match(self):
+        other = row("func_800021B4", "joyReadControllers", 0x800021B4)
+        self.assertEqual(rename.resumable([other], {("joyReadControllers", 0x80002000)}), [])
 
 
 class Names(unittest.TestCase):

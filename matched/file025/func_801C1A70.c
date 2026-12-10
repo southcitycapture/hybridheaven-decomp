@@ -12,8 +12,8 @@ void func_801C1A70(s32 arg0, s32 arg1) {
 
     i = 0;
 loop:
-    if (arg0 == ((func_801C1A70_Struct *)D_801DED70)[i].a && arg1 == ((func_801C1A70_Struct *)D_801DED70)[i].b) {
-        ((func_801C1A70_Struct *)D_801DED70)[i].d = 0;
+    if (arg0 == ((func_801C1A70_Struct *)gDemoSyncList)[i].a && arg1 == ((func_801C1A70_Struct *)gDemoSyncList)[i].b) {
+        ((func_801C1A70_Struct *)gDemoSyncList)[i].d = 0;
         return;
     }
     i++;

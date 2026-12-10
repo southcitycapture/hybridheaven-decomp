@@ -2,9 +2,10 @@
 
 queue/not_c.tsv has one row per function: segment, function, reason (tab separated, '#' comments). Nothing listed
 there is ever credited as C or offered to a model:
-  - progress.py leaves them out of the C code measure and reports them on their own "original assembly" line:
-    the ones built from .s source (a libultra.json part whose src ends in .s: ultralib's own file, or a hand-written
-    src/asm_sdk/ file marked "handwritten") are counted there, and a "disassembly" line counts the rest (goal: 0)
+  - progress.py never counts them as C. The ones built from .s source (a libultra.json part whose src ends in .s:
+    ultralib's own file, or a hand-written src/asm_sdk/ file marked "handwritten") count in the report under their
+    own category, original_asm (ultralib .s) or handwritten_asm (src/asm_sdk/) (12-10, owner decision), and on the "original assembly" line; one still built from
+    splat disassembly never counts (the "disassembly" line; goal: 0)
   - the pickers / inventories (pick.py, pick_filters.unavailable, hq_tasks.py, score_attempts.py, terra_wave.sh)
     skip them, so no model run is spent on them again
   - merge_rodata.functions (the loop's "C identities") leaves them out

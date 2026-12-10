@@ -24,7 +24,18 @@ def same_function(original, linked, expected, actual, placement, reported_size):
             and not any(linked[off + size:off + emitted]))
 
 
-def corrections(report, inputs, sources):
+def assembled_range(original, linked, expected, placement):
+    """A function inside a unit assembled whole from original .s source (progress_code kinds original_asm, handwritten_asm): every
+    byte of the unit's .text is from that source, so the proof is placement and bytes only. Needed where the .s
+    labels split the code differently from splat (exceptasm.s: __osExceptionPreamble + __osException is one splat
+    function), so no symbol of the object spans the function."""
+    off, size, vram = expected
+    base, extent = placement
+    return (size > 0 and base <= vram and vram + size <= base + extent and 0 <= off <= len(linked) - size
+            and linked[off:off + size] == original[off:off + size])
+
+
+def corrections(report, inputs, sources, assembled_units=()):
     import srcbuild as S
 
     build = Path('build')
@@ -51,6 +62,16 @@ def corrections(report, inputs, sources):
         # object. Libultra units are built exclusively from C; their objdiff
         # object is the actual object with verified address-based renames.
         c_names = S.defined_functions(sources[key]) if not lib else set()
+        if key in assembled_units:
+            origin = {n: (off, size, vram) for n, _, off, size, vram in S.entries(seg, cf)}
+            for f in unit['functions']:
+                n = f['name']
+                if f.get('fuzzy_match_percent', 0) < 100 and n in origin and int(f['size']) == origin[n][1] \
+                        and assembled_range(S.IMG, linked, origin[n], placements[key]):
+                    changes[key, n] = {'unit': key, 'function': n, 'size': origin[n][1], 'expanded_offset':
+                                       hex(origin[n][0]), 'raw_objdiff_percent': f.get('fuzzy_match_percent', 0),
+                                       'source': 'assembly'}
+            continue
         candidates = [f for f in unit['functions'] if (seg, f['name']) not in blocked
                       and f.get('fuzzy_match_percent', 0) < 100
                       and (f['name'] in c_names or (lib and f.get('fuzzy_match_percent', 0) > 0))]

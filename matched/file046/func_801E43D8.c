@@ -1,17 +1,17 @@
 #include "common.h"
 extern s32 D_801EA73C;
 extern s32 D_801EA740;
-struct func_801E4D04_StructInner {
+struct demo20Cut0Task3Thread3Act2_StructInner {
     u8 pad[0x22];
     u8 flag;
 };
-struct func_801E4D04_StructOuter {
+struct demo20Cut0Task3Thread3Act2_StructOuter {
     u8 pad[0x8];
     u8 *unk8;
-    struct func_801E4D04_StructInner *unkC;
+    struct demo20Cut0Task3Thread3Act2_StructInner *unkC;
 };
-extern struct func_801E4D04_StructOuter *D_8038D8D0;
-void *func_801BF6B0(s32 arg0);
+extern struct demo20Cut0Task3Thread3Act2_StructOuter *D_8038D8D0;
+void *demoGetTask(s32 arg0);
 extern void func_801CCE50(s32, s32, s32);
 extern void func_801CCE88(s32, s32, s32, s32);
 extern void func_801CCEC8(s32, s32, s32, s32);
@@ -38,7 +38,7 @@ s32 func_801E43D8() {
     t = (f32)v / 60.0f;
     opacity = (u32)(255.0f * t);
     ((func_801E43D8_StructA *)D_8038D8D0)->unk4->unk30->unk4B = opacity;
-    if (((func_801E43D8_StructR *)func_801BF6B0(0))->unkC > 0) {
+    if (((func_801E43D8_StructR *)demoGetTask(0))->unkC > 0) {
         a1 = (u32)(215.0f * t + 40.0f) & 0xFF;
         red = (u32)(87.0f * t + 40.0f) & 0xFF;
         blue = a1 & 0xFF;

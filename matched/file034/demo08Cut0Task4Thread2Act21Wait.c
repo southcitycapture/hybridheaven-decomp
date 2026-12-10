@@ -1,0 +1,10 @@
+#include "context.h"
+
+s32 demo08Cut0Task4Thread2Act21Wait(s32 arg0, s32 arg1) {
+    if (demoTimeElapsed(0x7A1200) != 0) {
+        func_801CC470(2, 0x02A80024, 0, 0x1100, 5.0f);
+        func_801C1000(4, 2);
+        return 0x16;
+    }
+    return 0x15;
+}

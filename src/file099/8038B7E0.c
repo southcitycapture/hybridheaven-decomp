@@ -300,7 +300,7 @@ extern const char D_8038D294[];
 extern const char D_8038D29C[];
 extern const char D_8038D2A4[];
 extern const char D_8038D2AC[];
-char *D_8038BD30[300] = {
+char *levelSelectRoomNames[300] = {
     D_8038C1E0, D_8038C1EC, D_8038C1F8, D_8038C204, D_8038C210, D_8038C21C,
     D_8038C228, D_8038C230, D_8038C238, D_8038C240, D_8038C248, D_8038C250,
     D_8038C258, D_8038C260, D_8038C268, D_8038C270, D_8038C278, D_8038C280,
@@ -354,52 +354,52 @@ char *D_8038BD30[300] = {
 };
 /* hh-data-storage end */
 
-#define D_800892B0 D_800892B0__func_8038B7E0
-#define D_80089474 D_80089474__func_8038B7E0
-#define D_801BBBF0 D_801BBBF0__func_8038B7E0
-#define D_8038BD30 D_8038BD30__func_8038B7E0
-#define D_8038D2B4 D_8038D2B4__func_8038B7E0
-#define D_8038D2C4 D_8038D2C4__func_8038B7E0
-#define D_8038D2D4 D_8038D2D4__func_8038B7E0
-#define D_8038D2E8 D_8038D2E8__func_8038B7E0
-#define D_8038D2EC D_8038D2EC__func_8038B7E0
-#define D_8038D2F0 D_8038D2F0__func_8038B7E0
-#define D_8038D300 D_8038D300__func_8038B7E0
-#define D_8038D310 D_8038D310__func_8038B7E0
-#define D_8038D324 D_8038D324__func_8038B7E0
-#define D_8038D338 D_8038D338__func_8038B7E0
-#define joyResetRepeat joyResetRepeat__func_8038B7E0
-#define gobjSetMidProc gobjSetMidProc__func_8038B7E0
-#define func_8001B204 func_8001B204__func_8038B7E0
-#define func_80123934 func_80123934__func_8038B7E0
-#define func_80152230 func_80152230__func_8038B7E0
+#define D_800892B0 D_800892B0__levelSelectProc
+#define D_80089474 D_80089474__levelSelectProc
+#define D_801BBBF0 D_801BBBF0__levelSelectProc
+#define levelSelectRoomNames levelSelectRoomNames__levelSelectProc
+#define D_8038D2B4 D_8038D2B4__levelSelectProc
+#define D_8038D2C4 D_8038D2C4__levelSelectProc
+#define D_8038D2D4 D_8038D2D4__levelSelectProc
+#define D_8038D2E8 D_8038D2E8__levelSelectProc
+#define D_8038D2EC D_8038D2EC__levelSelectProc
+#define D_8038D2F0 D_8038D2F0__levelSelectProc
+#define D_8038D300 D_8038D300__levelSelectProc
+#define D_8038D310 D_8038D310__levelSelectProc
+#define D_8038D324 D_8038D324__levelSelectProc
+#define D_8038D338 D_8038D338__levelSelectProc
+#define joyResetRepeat joyResetRepeat__levelSelectProc
+#define gobjSetMidProc gobjSetMidProc__levelSelectProc
+#define func_8001B204 func_8001B204__levelSelectProc
+#define func_80123934 func_80123934__levelSelectProc
+#define func_80152230 func_80152230__levelSelectProc
 
 
-typedef struct func_8038B7E0_StructState {
+typedef struct levelSelectProc_StructState {
     u8 pad0[2];
     u16 unk2;
     u16 unk4;
     u8 pad6[0x2E];
     u16 unk34;
     u16 unk36;
-} func_8038B7E0_StructState;
+} levelSelectProc_StructState;
 
-typedef struct func_8038B7E0_StructInput {
+typedef struct levelSelectProc_StructInput {
     u8 pad0[0x1C8];
     u16 unk1C8;
     u8 pad1CA[6];
     u16 unk1D0;
-} func_8038B7E0_StructInput;
+} levelSelectProc_StructInput;
 
-typedef struct func_8038B7E0_StructInput2 {
+typedef struct levelSelectProc_StructInput2 {
     u8 pad0[4];
     u16 unk4;
-} func_8038B7E0_StructInput2;
+} levelSelectProc_StructInput2;
 
-extern func_8038B7E0_StructState D_801BBBF0;
-extern func_8038B7E0_StructInput D_800892B0;
-extern func_8038B7E0_StructInput2 D_80089474;
-extern char *D_8038BD30[];
+extern levelSelectProc_StructState D_801BBBF0;
+extern levelSelectProc_StructInput D_800892B0;
+extern levelSelectProc_StructInput2 D_80089474;
+extern char *levelSelectRoomNames[];
 extern char D_8038D2B4[];
 extern char D_8038D2C4[];
 extern char D_8038D2D4[];
@@ -416,7 +416,7 @@ extern s32 func_8001B204(u8, s16, s16, u8 *, ...);
 extern void func_80152230(void);
 extern void func_80123934(s32, s32);
 
-void func_8038B7E0(s32 arg0, s32 arg1) {
+void levelSelectProc(s32 arg0, s32 arg1) {
     if (D_801BBBF0.unk36 == 0) {
         func_8001B204(0, 0x64, 0x50, D_8038D2B4);
         if (((D_800892B0.unk1C8 & 0x800) || (D_800892B0.unk1D0 & 0x800)) && (D_801BBBF0.unk4 != 0)) {
@@ -450,7 +450,7 @@ void func_8038B7E0(s32 arg0, s32 arg1) {
     if (((D_800892B0.unk1C8 & 0x100) || (D_800892B0.unk1D0 & 0x100)) && ((s32) D_801BBBF0.unk36 > 0)) {
         D_801BBBF0.unk36 = D_801BBBF0.unk36 - 1;
     }
-    func_8001B204(1, 0x50, 0x64, D_8038D2E8, D_8038BD30[D_801BBBF0.unk4]);
+    func_8001B204(1, 0x50, 0x64, D_8038D2E8, levelSelectRoomNames[D_801BBBF0.unk4]);
     func_8001B204(2, 0x8C, 0x78, D_8038D2EC, D_801BBBF0.unk4);
     if (D_801BBBF0.unk34 == 0) {
         func_8001B204(3, 0x64, 0x28, D_8038D2F0);
@@ -509,7 +509,7 @@ void func_8038B7E0(s32 arg0, s32 arg1) {
 #undef D_800892B0
 #undef D_80089474
 #undef D_801BBBF0
-#undef D_8038BD30
+#undef levelSelectRoomNames
 #undef D_8038D2B4
 #undef D_8038D2C4
 #undef D_8038D2D4
@@ -1726,7 +1726,7 @@ const char D_8038D2A4[0x8] =
 const char D_8038D2AC[0x8] =
     "EMPTY\000\000";
 
-/* Readonly diagnostics func_8038B7E0 prints (formerly the readonly part of its asm). */
+/* Readonly diagnostics levelSelectProc prints (formerly the readonly part of its asm). */
 const char D_8038D2B4[0x10] =
     "STAGE SELECT 1\000";
 const char D_8038D2C4[0x10] =

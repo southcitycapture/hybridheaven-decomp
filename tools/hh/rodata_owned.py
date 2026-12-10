@@ -393,7 +393,7 @@ def emitted_range(S, path, name, snippet):
         if obj is None:
             return None
         refs = addrfix.mine_refs(obj, name) or {}
-        target = addrfix.target_refs(path, int(name[-8:], 16))
+        target = addrfix.target_refs(path, symnames.address(name))
         spans = []
         items = S._ro_items(S._rd(path))
         for offset, (_, symbol, _) in refs.items():

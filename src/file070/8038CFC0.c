@@ -330,12 +330,24 @@ struct cpuApeFrogManChooseAttack_StructA {
 
 struct cpuApeFrogManChooseAttack_StructB {
     u8 pad0[0x30];
-    s32 unk30;
+    u32 unk30_b29 : 3;   /* the fighter's flag word (battle.h unk30) */
+    u32 stun : 4;
+    u32 unk30_b23 : 2;
+    u32 stance : 2;
+    u32 pick : 2;
+    u32 unk30_lo : 19;
 };
 
 struct cpuApeFrogManChooseAttack_StructC {
-    u8 pad0[0x38];
-    s32 unk38;
+    u8 pad0[0x30];
+    u16 unk30_hi : 13;
+    u16 request : 3;     /* bits 16-18 of the flag word: the command request */
+    u8 pad32[6];
+    u32 f0 : 1;
+    u32 f1 : 1;
+    u32 f2 : 1;
+    u32 f3 : 1;
+    u32 unk38_lo : 28;
     u8 pad1[0xA6 - 0x3C];
     u8 unkA6;
     u8 pad2[0x2D8 - 0xA7];
@@ -348,10 +360,10 @@ extern void battleCpuPickTechnique();
 extern s32 battleRand();
 
 s32 cpuApeFrogManChooseAttack(struct cpuApeFrogManChooseAttack_StructA *arg0, struct cpuApeFrogManChooseAttack_StructC *arg1, struct cpuApeFrogManChooseAttack_StructB *arg2) {
-    if (((u32) (arg2->unk30 << 0xB) >> 0x1E) != 0) {
+    if (arg2->pick != 0) {
         func_80229404(arg1);
         arg0->unk9A = arg0->unk9A | 8;
-    } else if (((u32) arg1->unk38 >> 0x1F) != 0) {
+    } else if (arg1->f0 != 0) {
         arg1->unk2D8 = 2;
         arg0->unk9A = arg0->unk9A | 2;
         battleCpuPickTechnique(arg0, arg1, battleRand(2) & 0xFF);
@@ -404,11 +416,22 @@ void cpuApeFrogManAttackThinkInit(struct cpuApeFrogManAttackThinkInit_Struct *ar
     gobjSetMidProc(arg0, (void *)cpuApeFrogManAttackThink);
 }
 
-extern u8 D_801BBBF0[];
+#define D_801BBBF0 D_801BBBF0__cpuApeFrogManAttackThink
+struct cpuApeFrogManAttackThink_StructG {
+    u8 pad0[0xDC];
+    s32 unkDC;
+    u8 padE0[0xB90 - 0xE0];
+    f32 unkB90;
+    u8 padB94[0x1031 - 0xB94];
+    u8 unk1031;
+};
+extern struct cpuApeFrogManAttackThink_StructG D_801BBBF0;
 extern s32 func_8022AB58();
 extern void func_8022B3E0();
 struct cpuApeFrogManAttackThink_Struct {
-    u8 pad0[0x91];
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 pad10[0x81];
     u8 unk91;
     u8 unk92;
     u8 unk93;
@@ -434,11 +457,23 @@ struct cpuApeFrogManChooseAttack_StructA {
 };
 struct cpuApeFrogManChooseAttack_StructB {
     u8 pad0[0x30];
-    s32 unk30;
+    u32 unk30_b29 : 3;   /* the fighter's flag word (battle.h unk30) */
+    u32 stun : 4;
+    u32 unk30_b23 : 2;
+    u32 stance : 2;
+    u32 pick : 2;
+    u32 unk30_lo : 19;
 };
 struct cpuApeFrogManChooseAttack_StructC {
-    u8 pad0[0x38];
-    s32 unk38;
+    u8 pad0[0x30];
+    u16 unk30_hi : 13;
+    u16 request : 3;     /* bits 16-18 of the flag word: the command request */
+    u8 pad32[6];
+    u32 f0 : 1;
+    u32 f1 : 1;
+    u32 f2 : 1;
+    u32 f3 : 1;
+    u32 unk38_lo : 28;
     u8 pad1[0xA6 - 0x3C];
     u8 unkA6;
     u8 pad2[0x2D8 - 0xA7];
@@ -448,7 +483,9 @@ struct cpuApeFrogManChooseAttack_StructC {
 s32 cpuApeFrogManChooseAttack(struct cpuApeFrogManChooseAttack_StructA *arg0, struct cpuApeFrogManChooseAttack_StructC *arg1, struct cpuApeFrogManChooseAttack_StructB *arg2);
 
 struct cpuApeFrogManAttackThink_Struct {
-    u8 pad0[0x91];
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 pad10[0x81];
     u8 unk91;
     u8 unk92;
     u8 unk93;
@@ -463,21 +500,19 @@ struct cpuApeFrogManAttackThink_Struct {
 void cpuApeFrogManAttackThink(struct cpuApeFrogManAttackThink_Struct *arg0, s32 arg1) {
     struct cpuApeFrogManChooseAttack_StructC *a3;
     struct cpuApeFrogManChooseAttack_StructB *a2;
-    s32 v0;
-    u32 v1;
 
-    a3 = (*(s32 *)(D_801BBBF0 + 0xDC) == *(s32 *)((u8 *)arg0 + 0xC)) ? (struct cpuApeFrogManChooseAttack_StructC *)&D_801BC03C : (struct cpuApeFrogManChooseAttack_StructC *)D_801BC3D8;
-    a2 = (*(s32 *)(D_801BBBF0 + 0xDC) == *(s32 *)((u8 *)arg0 + 0xC)) ? (struct cpuApeFrogManChooseAttack_StructB *)D_801BC3D8 : (struct cpuApeFrogManChooseAttack_StructB *)&D_801BC03C;
+    a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructC *)&D_801BC03C : (struct cpuApeFrogManChooseAttack_StructC *)D_801BC3D8;
+    a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (struct cpuApeFrogManChooseAttack_StructB *)D_801BC3D8 : (struct cpuApeFrogManChooseAttack_StructB *)&D_801BC03C;
     if (arg0->unkA8 == 2) {
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         arg0->unkA8 = 0;
         return;
     }
-    if ((*(u16 *)((u8 *)a3 + 0x30) & 7) || (D_801BBBF0[0x1031] == 6)) {
+    if (a3->request || (D_801BBBF0.unk1031 == 6)) {
         arg0->unkA8 = 1;
         return;
     }
-    if (D_801BBBF0[0x1031] == 7) {
+    if (D_801BBBF0.unk1031 == 7) {
         arg0->unkB0 = (void *)cpuApeFrogManAttackThink;
         gobjSetMidProc((s32)arg0, (void *)func_8022B3E0);
         return;
@@ -487,38 +522,34 @@ void cpuApeFrogManAttackThink(struct cpuApeFrogManAttackThink_Struct *arg0, s32 
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    if (*(f32 *)(D_801BBBF0 + 0xB90) > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 0x10)) {
+    if (D_801BBBF0.unkB90 > 30.0f && !(arg0->unk9A & 0x100) && !(a3->unkA6 & 0x10)) {
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    if (*(f32 *)(D_801BBBF0 + 0xB90) < 30.0f && (arg0->unk9A & 0x100)) {
+    if (D_801BBBF0.unkB90 < 30.0f && (arg0->unk9A & 0x100)) {
         arg0->unk9A = 0;
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    v0 = a2->unk30;
-    v1 = ((u32)v0 << 11) >> 30;
-    if (v1 != 0 || 2 == (((u32)v0 << 3) >> 28)) {
+    if (a2->pick != 0 || a2->stun == 2) {
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    if (v1 == 0 && 2 != (((u32)v0 << 3) >> 28) && (arg0->unk9A & 8)) {
+    if (a2->pick == 0 && a2->stun != 2 && (arg0->unk9A & 8)) {
         arg0->unk9A = 0;
         arg0->unk92 = arg0->unk93;
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    v0 = a3->unk38;
-    v1 = (u32)v0 >> 31;
-    if (v1 != 0 && !(((u32)v0 << 3) >> 31) && !(arg0->unk9A & 2)) {
+    if (a3->f0 && !a3->f3 && !(arg0->unk9A & 2)) {
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    if (v1 != 0 && (((u32)v0 << 3) >> 31) && !(arg0->unk9A & 4)) {
+    if (a3->f0 && a3->f3 && !(arg0->unk9A & 4)) {
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
         return;
     }
-    if (v1 == 0 && (arg0->unk9A & 6)) {
+    if (!a3->f0 && (arg0->unk9A & 6)) {
         arg0->unk9A = 0;
         arg0->unk92 = arg0->unk93;
         cpuApeFrogManChooseAttack((void *)arg0, a3, a2);
@@ -529,6 +560,7 @@ void cpuApeFrogManAttackThink(struct cpuApeFrogManAttackThink_Struct *arg0, s32 
 #undef cpuApeFrogManChooseAttack_StructB
 #undef cpuApeFrogManChooseAttack_StructC
 #undef cpuApeFrogManAttackThink_Struct
+#undef D_801BBBF0
 
 
 extern void func_8022A824();

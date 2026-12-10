@@ -82,12 +82,12 @@ class RegionTests(unittest.TestCase):
 
     def test_real_source_and_json_cli(self):
         source = R.W.HH/'docs/sol/task7-file099-attempt.c'
-        report = R.check_source('func_8038B7E0', 'file099', source)
+        report = R.check_source('levelSelectProc', 'file099', source)
         self.assertGreater(len(report['regions']), 1)
         self.assertTrue(report['link_resolved'])
         self.assertIn('region 1 (lines ', R.human(report, 1))
         proc = subprocess.run([sys_executable(), str(R.W.HH/'tools/hh/regions.py'),
-            'func_8038B7E0', 'file099', '--json'], capture_output=True, text=True, check=True)
+            'levelSelectProc', 'file099', '--json'], capture_output=True, text=True, check=True)
         data = json.loads(proc.stdout)
         self.assertTrue(all(r['status'] == 'target' for r in data['regions']))
         self.assertEqual([r['start'] for r in data['regions']], [r['start'] for r in report['regions']])
@@ -103,7 +103,7 @@ class RegionTests(unittest.TestCase):
             path = Path(td)/'bad.c'
             path.write_text('this is not valid C\n')
             with patch.object(R.tempfile, 'TemporaryDirectory', side_effect=track), self.assertRaises(SystemExit):
-                R.check_source('func_8038B7E0', 'file099', path)
+                R.check_source('levelSelectProc', 'file099', path)
         self.assertTrue(created)
         self.assertTrue(all(not p.exists() for p in created))
 
@@ -112,7 +112,7 @@ class RegionTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=R.W.HH/'build') as td:
             env = dict(os.environ, HH_ROOT=str(R.W.HH), REGIONS='1', TWIN='', THEORY='')
             subprocess.run(['bash', str(R.W.HH/'tools/swarm/prep2.sh'),
-                'func_8038B7E0', 'file099', td], env=env, check=True, capture_output=True)
+                'levelSelectProc', 'file099', td], env=env, check=True, capture_output=True)
             prompt = (Path(td)/'prompt.md').read_text()
             self.assertIn('Fixed target regions', prompt)
             self.assertIn('Skeleton first', prompt)
@@ -141,9 +141,9 @@ class RegionTests(unittest.TestCase):
             return obj, errors
         with tempfile.TemporaryDirectory(dir=R.W.HH/'build') as td:
             path = Path(td)/'japanese.c'
-            path.write_text('char *func_8038B7E0(void) { return "日本"; }\n')
+            path.write_text('char *levelSelectProc(void) { return "日本"; }\n')
             with patch.object(srcbuild, 'compile_file', side_effect=capture):
-                R.check_source('func_8038B7E0', 'file099', path)
+                R.check_source('levelSelectProc', 'file099', path)
         self.assertIn('日本'.encode('euc-jp')+b'\0', pools[0])
         self.assertNotIn('日本'.encode('utf-8'), pools[0])
 

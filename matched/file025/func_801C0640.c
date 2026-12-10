@@ -9,7 +9,7 @@ s32 func_801C0640(s32 arg0, u8 *arg1) {
     u8 *temp_v0;
 
     temp_v1 = *(u16 *)(arg1 + 4);
-    temp_v0 = *(u8 **)((u8 *)D_801D8D04 + arg0 * 4) + temp_v1 * 0x18;
+    temp_v0 = *(u8 **)((u8 *)gDemoTasks + arg0 * 4) + temp_v1 * 0x18;
     *(s32 *)(temp_v0 + 0x10) = *(s32 *)(temp_v0 + 0xC);
     sp20.unk0 = 0x80040000;
     sp20.unk4 = 0;

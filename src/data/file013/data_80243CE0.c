@@ -9,14 +9,14 @@ extern void func_8012E5B0();
 extern void func_8012E654();
 extern void func_8012E6BC();
 extern void func_802408F0();
-extern void func_80242780();
 extern void func_80242D00();
 extern void func_80242D50();
-extern void func_80242D7C();
 extern void obj018Init();
+extern void obj019ChildInit();
 extern void obj020Init();
 extern void obj033Init();
 extern void obj034Main();
+extern void obj034ScriptPlacePlayer();
 extern void obj045Main();
 extern void obj124Init();
 extern u32 D_80244034[];
@@ -625,7 +625,7 @@ u32 D_80245D7C[0xA] = {
 };
 
 u32 D_80245DA4[0xC] = {
-    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)func_80242780,
+    0x00000000, (u32)D_80000000, (u32)func_8012E584, (u32)obj019ChildInit,
     (u32)func_8012E654, 0x00000000, 0x00000000, 0x00000000,
     (u32)D_80000000, (u32)func_8012E5B0, (u32)obj033Init, (u32)func_8012E6BC,
 };
@@ -682,7 +682,7 @@ u32 D_80245E78[0x37B] = {
     0x00000000, 0x00000000, 0x00000007, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x12340038,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    (u32)func_80242D7C, 0x00000000, 0x00000000, 0x00000000,
+    (u32)obj034ScriptPlacePlayer, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x12340014, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000064, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x12340024,

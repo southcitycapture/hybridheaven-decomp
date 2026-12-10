@@ -1,2 +1,2 @@
-s32 (*D_801F4834[3])(s32, s32) = { func_801EC9A0, func_801EC9E4, func_801EC9F4 };
+s32 (*D_801F4834[3])(s32, s32) = { demo01Cut2Task3Thread7Act0, demo01Cut2Task3Thread7Act1Goto2, demo01Cut2Task3Thread7Act2Hold };
 void *D_801F4840[9] = { D_801F47DC, D_801F47EC, D_801F47F8, D_801F4804, D_801F4810, D_801F481C, D_801F4828, D_801F4834, 0 };

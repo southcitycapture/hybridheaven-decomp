@@ -1,9 +1,0 @@
-#include "common.h"
-
-extern void D_8038BD88(f32, f32, f32);
-extern void func_8038BD50(f32, f32, f32);
-s32 func_801E2254(s32 arg0, s32 arg1) {
-    func_8038BD50(10.8999996f, 0.5f, 25.2f);
-    D_8038BD88(28.6000004f, 10.1000004f, -10.3f);
-    return 0x11;
-}

@@ -30,13 +30,14 @@ extern void func_8036265C();
 extern void gobjSetMidProc(s32, void *);
 void func_803690F8(s32 arg0, s32 arg1);
 
+typedef struct func_80368E58_Node { u8 pad0[0x1C]; func_80368E58_Struct unk1C; } func_80368E58_Node;
 void func_80368E58(arg0, arg1, arg2, arg3)
 s32 arg0;
 s32 arg1;
 s16 arg2;
 u8 arg3;
 {
-    func_80368E58_Struct *sp54;
+    func_80368E58_Node *sp54;
     func_80368E58_StructV *v;
     s32 cur;
     func_80368E58_Struct sp40;
@@ -44,7 +45,7 @@ u8 arg3;
     func_80368E58_Struct *dst;
     s16 a1;
 
-    sp54 = (func_80368E58_Struct *)((func_80367C30_Struct *)arg0)->unk5C;
+    sp54 = (func_80368E58_Node *)((func_80367C30_Struct *)arg0)->unk5C;
     cur = D_801BBCCC;
     if (arg0 == cur) {
         v = (func_80368E58_StructV *)&D_801BC03C;
@@ -58,8 +59,8 @@ u8 arg3;
     } else {
         a1 = arg2;
     }
-    (*(func_80368E58_Obj **)((u8 *)*(s32 **)arg1 + 0x2C))->unk12 += a1;
-    (*(func_80368E58_Obj **)((u8 *)*(s32 **)arg1 + 0x2C))->unk12 &= 0x1FFF;
+    (*(DObj **)arg1)->ndata->rotY += a1;
+    (*(DObj **)arg1)->ndata->rotY &= 0x1FFF;
     func_80224E00(arg0, a1, arg2);
     v->g = arg3;
     if (v->g == 0) {
@@ -70,7 +71,7 @@ u8 arg3;
             ((u16 *)&sp40)[3] ^= 0x10;
         }
     }
-    dst = (func_80368E58_Struct *)((u8 *)sp54 + 0x1C);
+    dst = &sp54->unk1C;
     *dst = sp40;
     func_8013A28C(arg1, *dst);
     func_80010550((void *)arg1, (s32)sp54);

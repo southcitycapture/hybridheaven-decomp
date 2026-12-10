@@ -8,11 +8,33 @@ import unittest
 
 from elftools.elf.elffile import ELFFile
 
-from progress_code import source_units, target_source, unit_complete, c_only_source, lib_symbol_names
-from progress_linked import same_function
+from progress_code import source_units, target_source, unit_complete, c_only_source, lib_symbol_names, source_kind, SOURCE_KINDS
+from progress_linked import same_function, assembled_range
 
 
 class CodeProgressTests(unittest.TestCase):
+    def test_source_kind_labels_every_unit_and_refuses_mixes(self):
+        self.assertEqual(source_kind(None), "c")                                   # a game C unit
+        self.assertEqual(source_kind({"src": "src/os/sendmesg.c"}), "c")             # ultralib C
+        self.assertEqual(source_kind({"src": "src/os/setsr.s", "additional": [{"src": "src/os/getsr.s"}]}), "original_asm")
+        self.assertEqual(source_kind({"src": "src/asm_sdk/rspboot.s", "handwritten": True}), "handwritten_asm")
+        with self.assertRaisesRegex(ValueError, "mixes"):           # SDK .s and hand-written .s in one unit
+            source_kind({"src": "src/os/a.s", "additional": [{"src": "src/asm_sdk/b.s", "handwritten": True}]})
+        self.assertEqual(source_kind({"src": "PR/rspboot.o"}), "original_binary")
+        with self.assertRaisesRegex(ValueError, "mixes"):
+            source_kind({"src": "src/os/a.c", "additional": [{"src": "src/os/b.s"}]})
+        self.assertEqual([k["id"] for k in SOURCE_KINDS], ["c", "microcode_array", "original_asm", "handwritten_asm",
+                                                         "original_binary", "disassembly"])
+
+    def test_assembled_range_needs_placement_and_bytes(self):
+        original = b"\0" * 16 + b"ASMCODE!" * 4 + b"\0" * 16
+        expected = (16, 32, 0x80000010)                     # expanded offset, size, vram
+        self.assertTrue(assembled_range(original, original, expected, (0x80000000, 64)))
+        self.assertFalse(assembled_range(original, original, expected, (0x80000000, 40)))   # runs past the unit
+        self.assertFalse(assembled_range(original, original, expected, (0x80000020, 64)))   # starts before the unit
+        self.assertFalse(assembled_range(original, original[:20] + b"x" + original[21:], expected, (0x80000000, 64)))
+        self.assertFalse(assembled_range(original, original, (16, 0, 0x80000010), (0x80000000, 64)))
+
     def test_library_weak_aliases_yield_to_the_sized_symbol(self):
         # ultralib sinf.c: `#pragma weak fsin = __sinf`, `#pragma weak sinf = __sinf` (main/80029280)
         syms = [('fsin', 0, 0, 'STB_WEAK'), ('__osSpRawStartDma', 448, 132, 'STB_GLOBAL'), ('__sinf', 0, 448, 'STB_GLOBAL'),

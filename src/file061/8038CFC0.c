@@ -39,10 +39,12 @@ typedef struct cpuBackHornManMove_StructE {
     u8 padC[0x30 - 0xC];
     u32 a : 3;
     u32 f3 : 4;
-    u32 gap : 2;
+    u8 b24 : 1;         /* read as a byte */
+    u32 b23 : 1;
     u32 b : 2;
     u32 f11 : 2;
-    u32 rest : 19;
+    u16 request : 3;    /* read as a halfword */
+    u16 rest;
     u32 pad34;
     u32 g0 : 1;
     u32 g1 : 2;
@@ -138,10 +140,12 @@ typedef struct cpuBackHornManMove_StructE {
     u8 padC[0x30 - 0xC];
     u32 a : 3;
     u32 f3 : 4;
-    u32 gap : 2;
+    u8 b24 : 1;         /* read as a byte */
+    u32 b23 : 1;
     u32 b : 2;
     u32 f11 : 2;
-    u32 rest : 19;
+    u16 request : 3;    /* read as a halfword */
+    u16 rest;
     u32 pad34;
     u32 g0 : 1;
     u32 g1 : 2;
@@ -228,10 +232,9 @@ void cpuBackHornManMove(cpuBackHornManMove_StructP *arg0, s32 arg1) {
     if (e1->b != 0 && e1->f3 != 1) {
         if (GLOB->unk1031 >= 7 && GLOB->unk1031 != 0xF) {
             arg0->unk98 = 0;
-            arg0->unk95 = ((u8 *)&arg0->unk98)[1];
-            arg0->unk92 = ((u8 *)&arg0->unk98)[1];
+            arg0->unk92 = arg0->unk95 = arg0->unk98;
         }
-        if (GLOB->unk1031 == 5 && e2->f11 == 0 && !(*(u16 *)((u8 *)e1 + 0x30) & 7) && func_80229260(arg0, e1, o, 10) == 0) {
+        if (GLOB->unk1031 == 5 && e2->f11 == 0 && !e1->request && func_80229260(arg0, e1, o, 10) == 0) {
             if (((((f64)GLOB->unkB90 < 15.0) || arg0->unk92 != 0) && (e1->unk4 / 5 < e1->unk6 || e2->unk38B < 10)) || e2->f3 != 0) {
                 if (arg0->unk92 == 0) {
                     arg0->unk92 = 1;
@@ -262,7 +265,7 @@ void cpuBackHornManMove(cpuBackHornManMove_StructP *arg0, s32 arg1) {
                         arg0->unk92 = 3;
                         return;
                     }
-                    if (e1->g0 == 0 && !(((u8 *)e1)[0x30] & 1)) {
+                    if (e1->g0 == 0 && !e1->b24) {
                         arg0->unk92 = 4;
                     }
                 } else if (arg0->unk92 == 3) {

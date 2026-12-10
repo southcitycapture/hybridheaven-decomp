@@ -10,11 +10,11 @@ extern void cpuVsP1MoveInit();
 extern void func_8022B394();
 extern void func_8022B4A4();
 extern void func_80240F44();
-extern void func_80241340();
 extern void obj177Init();
 extern void obj178Init();
 extern void obj179Init();
 extern void obj180Init();
+extern void vsColorSeqInit();
 extern u32 D_80244620[];
 extern u32 D_80244700[];
 extern u32 D_802447E0[];
@@ -1737,7 +1737,7 @@ u32 D_80248E6C[0x3] = {
 };
 
 u32 D_80248E78[0x24] = {
-    0x00000000, (u32)D_80000000, 0x00000000, (u32)func_80241340,
+    0x00000000, (u32)D_80000000, 0x00000000, (u32)vsColorSeqInit,
     0x00000000, 0x00000000, (u32)D_80000000, 0x00000000,
     (u32)obj177Init, 0x00000000, 0x00000000, (u32)D_80000000,
     0x00000000, (u32)obj178Init, 0x00000000, 0x00000000,

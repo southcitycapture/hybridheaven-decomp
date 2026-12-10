@@ -2,32 +2,32 @@
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 extern u8 D_80164F40[];
 extern u32 *gKindTable[];
-struct func_801F38B8_Node {
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 extern s32 resSegToAddr(u16, s32);
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);

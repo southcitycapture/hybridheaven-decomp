@@ -34,7 +34,7 @@ extern void func_801C0FA8();
 extern void func_801C117C();
 extern void func_801C13C0();
 extern void func_801C1520();
-extern void func_801C1860();
+extern void demoSyncReset();
 extern void func_801C1D60();
 extern void func_801C1FD0();
 extern void func_8038BC00();
@@ -57,7 +57,7 @@ void obj036Main(s32 arg0, s32 arg1) {
     func_801C00B8();
     func_801C13C0();
     func_801C1520();
-    func_801C1860();
+    demoSyncReset();
     func_801C1FD0();
     func_801C117C();
     func_801C1D60();
@@ -207,7 +207,7 @@ void func_801BF61C(s32 arg0) {
     D_801D8CE4 = arg0;
 }
 
-extern s32 D_801D8D04[];
+extern s32 gDemoTasks[];
 
 typedef struct func_801BF628_Struct {
     s32 data[126];
@@ -217,52 +217,52 @@ s32 func_801BF628(s32 arg0, func_801BF628_Struct *arg1) {
     if (arg0 >= 9) {
         return 0;
     }
-    *arg1 = *(func_801BF628_Struct *)D_801D8D04[arg0];
+    *arg1 = *(func_801BF628_Struct *)gDemoTasks[arg0];
     return 1;
 }
 
 
 
-s32 func_801BF680(s32 arg0, s32 *arg1) {
+s32 demoGetTaskPtr(s32 arg0, s32 *arg1) {
     s32 off;
 
     off = arg0 * 4;
     if (arg0 >= 9) {
         return 0;
     }
-    *arg1 = *(s32 *)((u8 *)D_801D8D04 + off);
+    *arg1 = *(s32 *)((u8 *)gDemoTasks + off);
     return 1;
 }
 
 
 
-s32 func_801BF6B0(s32 arg0) {
-    return D_801D8D04[arg0];
+s32 demoGetTask(s32 arg0) {
+    return gDemoTasks[arg0];
 }
 
 
-typedef struct func_801BF6C4_StructElem {
+typedef struct demoTaskInit_StructElem {
     s32 a;
     s32 b;
     s32 c;
     u8 pad[0xC];
-} func_801BF6C4_StructElem;
+} demoTaskInit_StructElem;
 
-typedef struct func_801BF6C4_StructObj {
+typedef struct demoTaskInit_StructObj {
     s32 unk0;
     s32 pad4;
-    func_801BF6C4_StructElem elems[20];
+    demoTaskInit_StructElem elems[20];
     s32 unk1E8;
     s16 unk1EC;
     s16 pad1EE;
     s32 unk1F0;
-} func_801BF6C4_StructObj;
+} demoTaskInit_StructObj;
 
-s32 func_801BF6C4(s32 arg0) {
-    func_801BF6C4_StructObj **entry;
+s32 demoTaskInit(s32 arg0) {
+    demoTaskInit_StructObj **entry;
     s32 i;
 
-    entry = (func_801BF6C4_StructObj **)&D_801D8D04[arg0];
+    entry = (demoTaskInit_StructObj **)&gDemoTasks[arg0];
     (*entry)->unk0 = arg0;
     for (i = 0; i < 20; i++) {
         (*entry)->elems[i].a = arg0;
@@ -295,13 +295,13 @@ s32 func_801BF7A0(arg0, arg1)
     func_801BF7A0_StructObject *object;
 
     if (arg1.flags & 0x80000000) {
-        entry = (func_801BF7A0_StructObject **) &D_801D8D04[arg0];
+        entry = (func_801BF7A0_StructObject **) &gDemoTasks[arg0];
         (*entry)->data = arg1;
         object = *entry;
         object->data.flags &= 0x7FFF0000;
         return 1;
     }
-    object = (func_801BF7A0_StructObject *) D_801D8D04[arg0];
+    object = (func_801BF7A0_StructObject *) gDemoTasks[arg0];
     if (object->data.flags < arg1.flags) {
         object->data = arg1;
         return 1;
@@ -318,8 +318,8 @@ typedef struct func_801BF850_Struct {
 } func_801BF850_Struct;
 
 extern s32 func_801C00FC(s32, void *);
-#define func_801C0464 func_801C0464__decl317
-extern s32 func_801C0464(s32, void *);
+#define demoRunTaskActs demoRunTaskActs__decl317
+extern s32 demoRunTaskActs(s32, void *);
 
 extern s32 func_801C0640(s32, u8 *);
 extern s32 func_801C06C0(s32, u8 *);
@@ -342,7 +342,7 @@ s32 func_801BF850(void (**arg0)(), s32 arg1, func_801BF850_Struct *arg2) {
     if (v != 0x50000) goto ldef;
     goto l5;
 l1:
-    func_801C0464(arg1, arg2);
+    demoRunTaskActs(arg1, arg2);
     goto out;
 l2:
     func_801C0640(arg1, (u8 *)arg2);
@@ -362,7 +362,7 @@ out:
     return 1;
     return ret;
 }
-#undef func_801C0464
+#undef demoRunTaskActs
 
 
 
@@ -385,10 +385,10 @@ s32 func_801BF974(s32 arg0) {
 }
 
 
-extern s32 D_801D8CE8;
+extern s32 gDemoCut;
 
 void func_801BF9A4(s32 arg0) {
-    D_801D8CE8 = arg0;
+    gDemoCut = arg0;
 }
 
 
@@ -453,7 +453,7 @@ typedef struct func_801BFAA0_Struct {
     func_801BFAA0_Args args;
 } func_801BFAA0_Struct;
 
-#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + D_801D8CE8))
+#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + gDemoCut))
 
 extern s32 D_801BF7A0();
 
@@ -489,7 +489,7 @@ typedef struct func_801BFAA0_Struct {
     func_801BFAA0_Args args;
 } func_801BFAA0_Struct;
 
-#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + D_801D8CE8))
+#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + gDemoCut))
 
 extern s32 D_801BF7A0();
 
@@ -506,7 +506,7 @@ s32 func_801BFAA0(void) {
         t = (*TBL + D_801D8CF0)->time;
         v = (t & 0x80000000) ? 1 : 0;
         if (v == 0) {
-            if (func_801C0B8C(t) != 0) {
+            if (demoTimeElapsed(t) != 0) {
                 do {
                     m = 1;
                     for (i = 0; i != 9; i++) {
@@ -518,10 +518,10 @@ s32 func_801BFAA0(void) {
                         m <<= 1;
                     }
                     D_801D8CF0 = D_801D8CF0 + 1;
-                } while (func_801C0B8C((*TBL + D_801D8CF0)->time) != 0);
+                } while (demoTimeElapsed((*TBL + D_801D8CF0)->time) != 0);
                 return 1;
             }
-        } else if (func_801C0B8C(t & 0x7FFFFFFF) != 0) {
+        } else if (demoTimeElapsed(t & 0x7FFFFFFF) != 0) {
             func_801BFF20();
             D_801D8CF4 = (*TBL + D_801D8CF0)->flags;
             func_801BFFAC();
@@ -541,7 +541,7 @@ s32 func_801BFAA0(void) {
 #undef func_801BFFAC
 #define D_801BF7A0 D_801BF7A0__func_801BFAA0
 #define D_801D8C00 D_801D8C00__func_801BFAA0
-#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + D_801D8CE8))
+#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + gDemoCut))
 #define func_801BFF20 func_801BFF20__func_801BFAA0
 #define func_801BFFAC func_801BFFAC__func_801BFAA0
 #undef TBL
@@ -565,21 +565,21 @@ s32 func_801BFD00(void) {
     s32 r;
     s64 t;
 
-    r = func_801C2024(D_801D8CE4, D_801D8CE8);
+    r = func_801C2024(D_801D8CE4, gDemoCut);
     if (r != -1) {
-        if (func_801C218C(D_801D8CE4, D_801D8CE8) != 0) {
-            func_801C233C(D_801D8CE4, D_801D8CE8, D_801D8D04);
+        if (func_801C218C(D_801D8CE4, gDemoCut) != 0) {
+            func_801C233C(D_801D8CE4, gDemoCut, gDemoTasks);
             func_801C1FE8();
             func_801C1520();
-            if (func_801C2024(D_801D8CE4, D_801D8CE8) == 0) {
+            if (func_801C2024(D_801D8CE4, gDemoCut) == 0) {
                 func_801C0A30();
                 func_801C0C44();
             }
             return 1;
         }
         if (r == 0) {
-            t = func_801C2058(D_801D8CE4, D_801D8CE8);
-            if (t != 0 && func_801C0B8C(t) != 0) {
+            t = func_801C2058(D_801D8CE4, gDemoCut);
+            if (t != 0 && demoTimeElapsed(t) != 0) {
                 func_801C1FE8();
                 return 1;
             }
@@ -588,9 +588,9 @@ s32 func_801BFD00(void) {
         return 1;
     }
     func_801BFF20();
-    D_801D8CF4 = func_801C2090(D_801D8CE4, D_801D8CE8);
+    D_801D8CF4 = func_801C2090(D_801D8CE4, gDemoCut);
     func_801BFFAC();
-    D_801D8CF8 = func_801C2000(D_801D8CE4, D_801D8CE8) == 0;
+    D_801D8CF8 = func_801C2000(D_801D8CE4, gDemoCut) == 0;
     return 0;
 }
 
@@ -612,7 +612,7 @@ void func_801BFE60(void)
   sp34 = D_801D8D68;
   var_s1 = 1;
   var_s0 = 0;
-  temp_s3 = func_801C2090(D_801D8CE4, D_801D8CE8);
+  temp_s3 = func_801C2090(D_801D8CE4, gDemoCut);
   do
   {
     if (temp_s3 & var_s1)
@@ -637,7 +637,7 @@ void func_801BFF20(void) {
     func_801C00B8();
     func_801C13C0();
     func_801C1520();
-    func_801C1860();
+    demoSyncReset();
     func_801C1FD0();
     func_801C117C();
     func_801C1D60();
@@ -652,7 +652,7 @@ void func_801BFF20(void) {
 
 
 void func_801BFFAC(void) {
-    D_801D8CE8 += 1;
+    gDemoCut += 1;
     D_801D8CF0 = 0;
 }
 
@@ -704,7 +704,7 @@ s32 func_801C00B8(void) {
 
     i = 0;
     do {
-        func_801BF6C4(i);
+        demoTaskInit(i);
         i += 1;
     } while (i != 9);
     return 1;
@@ -724,7 +724,7 @@ typedef struct func_801C00FC_StructObject {
 
 s32 func_801C00FC(s32 arg0, void *arg1) {
     *(func_801C00FC_StructValue *) arg1 =
-        ((func_801C00FC_StructObject *) D_801D8D04[arg0])->value;
+        ((func_801C00FC_StructObject *) gDemoTasks[arg0])->value;
     return 1;
 }
 
@@ -797,10 +797,10 @@ void func_801C0254(void) {
     func_801BFF20();
     D_801D8CF8 = 1;
     if (D_801DE828 != 0) {
-        D_801D8CF4 = ((func_801C0254_Struct *)((s32 *)D_801D8C00[D_801D8CE4])[D_801D8CE8])[D_801D8CF0].unk8;
+        D_801D8CF4 = ((func_801C0254_Struct *)((s32 *)D_801D8C00[D_801D8CE4])[gDemoCut])[D_801D8CF0].unk8;
         return;
     }
-    D_801D8CF4 = func_801C2090(D_801D8CE4, D_801D8CE8);
+    D_801D8CF4 = func_801C2090(D_801D8CE4, gDemoCut);
 }
 
 
@@ -895,11 +895,11 @@ void func_801C0438(void) {
 
 
 
-#define D_801D8C74 D_801D8C74__func_801C0464
-#define func_801BF850_Struct func_801BF850_Struct__func_801C0464
-#define func_801C157C func_801C157C__func_801C0464
-#define func_801C1780 func_801C1780__func_801C0464
-#define func_801C20C4 func_801C20C4__func_801C0464
+#define D_801D8C74 D_801D8C74__demoRunTaskActs
+#define func_801BF850_Struct func_801BF850_Struct__demoRunTaskActs
+#define func_801C157C func_801C157C__demoRunTaskActs
+#define func_801C1780 func_801C1780__demoRunTaskActs
+#define func_801C20C4 func_801C20C4__demoRunTaskActs
 typedef struct func_801BF850_Struct {
     u32 unk0;
     u16 unk4;
@@ -908,28 +908,28 @@ typedef struct func_801BF850_Struct {
 } func_801BF850_Struct;
 
 
-typedef s32 (*func_801C0464_Fn)(s32, s32);
-typedef struct func_801C0464_Struct {
+typedef s32 (*demoRunTaskActs_Fn)(s32, s32);
+typedef struct demoRunTaskActs_Struct {
     u8 pad[0xC];
     s32 unkC;
     u8 pad2[8];
-} func_801C0464_Struct;
+} demoRunTaskActs_Struct;
 extern void func_801C157C(s32, s32);
 extern s32 func_801C1780(s32, s32);
 extern s32 func_801C20C4(void *, s32, s32, s32, s32, s32);
-extern func_801C0464_Fn ****D_801D8C74[];
+extern demoRunTaskActs_Fn ****D_801D8C74[];
 
 #undef D_801D8C74
 #undef func_801BF850_Struct
 #undef func_801C157C
 #undef func_801C1780
 #undef func_801C20C4
-#define D_801D8C74 D_801D8C74__func_801C0464_c3b5be82
-#define func_801BF850_Struct func_801BF850_Struct__func_801C0464_c3b5be82
-#define func_801C0464_Struct func_801C0464_Struct__func_801C0464_c3b5be82
-#define func_801C157C func_801C157C__func_801C0464_c3b5be82
-#define func_801C1780 func_801C1780__func_801C0464_c3b5be82
-#define func_801C20C4 func_801C20C4__func_801C0464_c3b5be82
+#define D_801D8C74 D_801D8C74__demoRunTaskActs_c3b5be82
+#define func_801BF850_Struct func_801BF850_Struct__demoRunTaskActs_c3b5be82
+#define demoRunTaskActs_Struct demoRunTaskActs_Struct__demoRunTaskActs_c3b5be82
+#define func_801C157C func_801C157C__demoRunTaskActs_c3b5be82
+#define func_801C1780 func_801C1780__demoRunTaskActs_c3b5be82
+#define func_801C20C4 func_801C20C4__demoRunTaskActs_c3b5be82
 typedef struct func_801BF850_Struct {
     u32 unk0;
     u16 unk4;
@@ -937,37 +937,37 @@ typedef struct func_801BF850_Struct {
     s32 unk8;
 } func_801BF850_Struct;
 
-typedef struct func_801C0464_Struct {
+typedef struct demoRunTaskActs_Struct {
     u8 pad[0xC];
     s32 unkC;
     u8 pad2[8];
-} func_801C0464_Struct;
+} demoRunTaskActs_Struct;
 extern void func_801C157C(s32, s32);
 extern s32 func_801C1780(s32, s32);
 extern s32 func_801C20C4(void *, s32, s32, s32, s32, s32);
-extern func_801C0464_Fn ****D_801D8C74[];
+extern demoRunTaskActs_Fn ****D_801D8C74[];
 
-s32 func_801C0464(s32 arg0, func_801BF850_Struct *arg1) {
-    func_801C0464_Fn **tbl;
+s32 demoRunTaskActs(s32 arg0, func_801BF850_Struct *arg1) {
+    demoRunTaskActs_Fn **tbl;
     s32 r;
     s32 ok;
     s32 sp68;
     s32 i;
 
-    tbl = D_801D8C74[D_801D8CE4][D_801D8CE8][arg0];
+    tbl = D_801D8C74[D_801D8CE4][gDemoCut][arg0];
     if (tbl != NULL) {
-        for (i = 0; (tbl = (func_801C0464_Fn **)D_801D8C74[D_801D8CE4][D_801D8CE8][arg0][i]) != NULL; i++) {
-            r = D_801D8C74[D_801D8CE4][D_801D8CE8][arg0][i][((func_801C0464_Struct *)D_801D8D04[arg0])[i].unkC](arg1->unk4, arg1->unk8);
+        for (i = 0; (tbl = (demoRunTaskActs_Fn **)D_801D8C74[D_801D8CE4][gDemoCut][arg0][i]) != NULL; i++) {
+            r = D_801D8C74[D_801D8CE4][gDemoCut][arg0][i][((demoRunTaskActs_Struct *)gDemoTasks[arg0])[i].unkC](arg1->unk4, arg1->unk8);
             if (D_801DE828 != 0) {
-                ((func_801C0464_Struct *)D_801D8D04[arg0])[i].unkC = r;
-            } else if (func_801C2024(D_801D8CE4, D_801D8CE8) != -1) {
-                ok = func_801C20C4(&sp68, D_801D8CE4, D_801D8CE8, arg0, i, r);
+                ((demoRunTaskActs_Struct *)gDemoTasks[arg0])[i].unkC = r;
+            } else if (func_801C2024(D_801D8CE4, gDemoCut) != -1) {
+                ok = func_801C20C4(&sp68, D_801D8CE4, gDemoCut, arg0, i, r);
                 if (ok != 0) {
                     if (func_801C1780(arg0, i) == 0) {
                         func_801C157C(arg0, i);
                     }
                 } else {
-                    ((func_801C0464_Struct *)D_801D8D04[arg0])[i].unkC = r;
+                    ((demoRunTaskActs_Struct *)gDemoTasks[arg0])[i].unkC = r;
                 }
             }
         }
@@ -977,15 +977,15 @@ s32 func_801C0464(s32 arg0, func_801BF850_Struct *arg1) {
 }
 #undef D_801D8C74
 #undef func_801BF850_Struct
-#undef func_801C0464_Struct
+#undef demoRunTaskActs_Struct
 #undef func_801C157C
 #undef func_801C1780
 #undef func_801C20C4
-#define D_801D8C74 D_801D8C74__func_801C0464
-#define func_801BF850_Struct func_801BF850_Struct__func_801C0464
-#define func_801C157C func_801C157C__func_801C0464
-#define func_801C1780 func_801C1780__func_801C0464
-#define func_801C20C4 func_801C20C4__func_801C0464
+#define D_801D8C74 D_801D8C74__demoRunTaskActs
+#define func_801BF850_Struct func_801BF850_Struct__demoRunTaskActs
+#define func_801C157C func_801C157C__demoRunTaskActs
+#define func_801C1780 func_801C1780__demoRunTaskActs
+#define func_801C20C4 func_801C20C4__demoRunTaskActs
 #undef D_801D8C74
 #undef func_801BF850_Struct
 #undef func_801C157C
@@ -1001,7 +1001,7 @@ s32 func_801C0640(s32 arg0, u8 *arg1) {
     u8 *temp_v0;
 
     temp_v1 = *(u16 *)(arg1 + 4);
-    temp_v0 = *(u8 **)((u8 *)D_801D8D04 + arg0 * 4) + temp_v1 * 0x18;
+    temp_v0 = *(u8 **)((u8 *)gDemoTasks + arg0 * 4) + temp_v1 * 0x18;
     *(s32 *)(temp_v0 + 0x10) = *(s32 *)(temp_v0 + 0xC);
     sp20.unk0 = 0x80040000;
     sp20.unk4 = 0;
@@ -1023,7 +1023,7 @@ s32 func_801C06C0(s32 arg0, u8 *arg1) {
     u8 *temp_v0;
 
     temp_v1 = *(u16 *)(arg1 + 4);
-    temp_v0 = (u8 *)D_801D8D04[arg0] + temp_v1 * 0x18;
+    temp_v0 = (u8 *)gDemoTasks[arg0] + temp_v1 * 0x18;
     *(s32 *)(temp_v0 + 0xC) = *(s32 *)(temp_v0 + 0x10);
     sp20.unk0 = 0x80010000;
     sp20.unk4 = 0;

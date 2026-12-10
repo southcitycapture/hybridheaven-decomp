@@ -646,7 +646,13 @@ struct cpuPigManAttackThink_StructG {
 };
 struct cpuPigManAttackThink_StructB {
     u8 pad0[0x30];
-    u32 unk30;
+    u32 unk30_b29 : 3;
+    u32 stun : 4;
+    u32 unk30_b23 : 2;
+    u32 stance : 2;
+    u32 pick : 2;
+    u16 request : 3;
+    u16 unk32;
     u32 pad34;
     u32 f0:1;
     u32 f1:1;
@@ -705,7 +711,13 @@ struct cpuPigManAttackThink_StructG {
 };
 struct cpuPigManAttackThink_StructB {
     u8 pad0[0x30];
-    u32 unk30;
+    u32 unk30_b29 : 3;
+    u32 stun : 4;
+    u32 unk30_b23 : 2;
+    u32 stance : 2;
+    u32 pick : 2;
+    u16 request : 3;
+    u16 unk32;
     u32 pad34;
     u32 f0:1;
     u32 f1:1;
@@ -730,8 +742,6 @@ extern struct cpuPigManAttackThink_StructG D_801BBBF0;
 void cpuPigManAttackThink(struct cpuPigManAttackThink_StructA *arg0, s32 arg1) {
     B *a3;
     B *a2;
-    u32 v;
-    u32 hi;
 
     a3 = (D_801BBBF0.unkDC == arg0->unkC) ? (B *)&D_801BC03C : (B *)D_801BC3D8;
     a2 = (D_801BBBF0.unkDC == arg0->unkC) ? (B *)D_801BC3D8 : (B *)&D_801BC03C;
@@ -740,7 +750,7 @@ void cpuPigManAttackThink(struct cpuPigManAttackThink_StructA *arg0, s32 arg1) {
         arg0->unkA8 = 0;
         return;
     }
-    if ((*(u16 *)((u8 *)a3 + 0x30) & 7) || D_801BBBF0.unk1031 == 6) {
+    if (a3->request || D_801BBBF0.unk1031 == 6) {
         arg0->unkA8 = 1;
         return;
     }
@@ -763,13 +773,11 @@ void cpuPigManAttackThink(struct cpuPigManAttackThink_StructA *arg0, s32 arg1) {
         CALL();
         return;
     }
-    v = a2->unk30;
-    hi = (v << 11) >> 30;
-    if (hi != 0 || (v << 3) >> 28 == 2) {
+    if (a2->pick != 0 || a2->stun == 2) {
         CALL();
         return;
     }
-    if (hi == 0 && (v << 3) >> 28 != 2 && (arg0->unk9A & 8)) {
+    if (a2->pick == 0 && a2->stun != 2 && (arg0->unk9A & 8)) {
         {
             arg0->unk92 = arg0->unk93;
             arg0->unk9A ^= 8;

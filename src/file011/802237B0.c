@@ -1344,10 +1344,14 @@ void func_80225540(s32 a0) {
 
 extern s32 *D_8023C8D0[];
 
-s32 func_80225560(void *arg0, u8 arg1) {
+typedef struct func_80225560_Arg0 {
+    u8 pad0[0x5C];
+    u8 *unk5C;
+} func_80225560_Arg0;
+s32 func_80225560(func_80225560_Arg0 *arg0, u8 arg1) {
     u8 *var_v1;
 
-    var_v1 = *(u8 **)((u8 *)arg0 + 0x5C);
+    var_v1 = arg0->unk5C;
     
     if (arg1 >= 0x26) {
         arg1 = 0;

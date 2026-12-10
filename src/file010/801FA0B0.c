@@ -56,7 +56,7 @@ extern s16 dobjPulseColors(void *, s16, u8, u8, u8, u8, u8);
 extern u8 dobjCreateSprite(s32, s8 *, u16, s16, s16, s16, s16, u16, u16, u8, u16, volatile u16);
 extern void func_801FA0B0(u16, u8);
 extern void obj120Main(s32 arg0, s32 arg1);
-extern void func_801FA870(s32 arg0, s32 arg1);
+extern void obj120Release(s32 arg0, s32 arg1);
 extern void func_801FAAB8();
 extern void func_801FABC8();
 extern void func_801FAE08();
@@ -499,7 +499,7 @@ void obj120Init(struct obj120Init_Obj *arg0, struct obj120Init_Outer **arg1) {
     sp28 = D_80164F40;
     D_802170B0 = (s32) arg0;
     arg0->unk10 = 2;
-    if (func_80126CC0(arg0, &func_801FA870) != 0) {
+    if (func_80126CC0(arg0, &obj120Release) != 0) {
         func_8001F74C(arg0);
         sp28.unk4 = 0x80000C00;
         dobjCreate(arg0, &sp28);
@@ -536,7 +536,7 @@ void obj120Main(s32 arg0, s32 arg1) {
 
 
 
-void func_801FA870(s32 arg0, s32 arg1) {
+void obj120Release(s32 arg0, s32 arg1) {
     D_802170B0 = 0;
     gobjSetMidProc(arg0, func_80126EAC);
 }

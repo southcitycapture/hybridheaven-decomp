@@ -3,8 +3,8 @@ extern void func_801264D4(void *, s32, f32, f32, f32, s32);
 void obj020Main(u8 *arg0, void *arg1);
 struct obj020Init_Self { u8 pad[0x2C]; s32 unk2C; };
 extern u8 D_80164F40[];
-void obj020Init(struct obj020Init_Self *arg0, struct func_80240D94_Outer **arg1) {
-    struct func_80240D94_Inner *t;
+void obj020Init(struct obj020Init_Self *arg0, struct obj019Part0Rise_Outer **arg1) {
+    struct obj019Part0Rise_Inner *t;
     func_80005F6C(arg0, D_80164F40);
     func_80005F6C(arg0, D_80164F40);
     gobjCollectDobjs(arg0);

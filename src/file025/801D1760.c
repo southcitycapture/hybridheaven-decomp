@@ -309,7 +309,7 @@ void func_801D1C90(func_801D1C90_StructObject *arg0, func_801D1C90_StructObject 
     if (arg0->unk24 != 0) {
         if (D_801DB1B8 != 0) {
             D_801DB1B4 = (u8 *)dobjCreateChild(arg0, arg1->unk30, D_801DB1A0);
-            *(s32 *)((u8 *)OBJ->unk2C + 0x28) = (s32)(*(func_801D1C90_StructSource **)(D_80171CF0 + 0x10E0))->unk4[1];
+            OBJ->unk2C->unk28 = (s32)(*(func_801D1C90_StructSource **)(D_80171CF0 + 0x10E0))->unk4[1];
             OBJ->unk2C->unk0 = *(*(func_801D1C90_StructSource **)(D_80171CF0 + 0x10E0))->unk0;
             OBJ->unk2C->unk2C = (*(func_801D1C90_StructSource **)(D_80171CF0 + 0x10E0))->unk0[1];
             OBJ->unk2C->unk4 = 0.0f;

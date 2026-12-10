@@ -8,7 +8,7 @@ extern void func_801C0FA8();
 extern void func_801C117C();
 extern void func_801C13C0();
 extern void func_801C1520();
-extern void func_801C1860();
+extern void demoSyncReset();
 extern void func_801C1D60();
 extern void func_801C1FD0();
 extern void func_8038BC00();
@@ -31,7 +31,7 @@ void obj036Main(s32 arg0, s32 arg1) {
     func_801C00B8();
     func_801C13C0();
     func_801C1520();
-    func_801C1860();
+    demoSyncReset();
     func_801C1FD0();
     func_801C117C();
     func_801C1D60();

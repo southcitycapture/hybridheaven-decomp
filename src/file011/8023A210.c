@@ -1206,10 +1206,34 @@ typedef struct battleCmdCButtonTechListSetup_Ent {
     u8 pad1[7];
 } battleCmdCButtonTechListSetup_Ent;
 
+#undef battleCmdCButtonTechListSetup_Ent
+#undef func_8023A398
+#undef func_8023A790
+#undef func_8023B2E8
+#define battleCmdCButtonTechListSetup_Ent battleCmdCButtonTechListSetup_Ent__battleCmdCButtonTechListSetup_feab4837
+#define func_8023A398 func_8023A398__battleCmdCButtonTechListSetup_feab4837
+#define func_8023A790 func_8023A790__battleCmdCButtonTechListSetup_feab4837
+#define func_8023B2E8 func_8023B2E8__battleCmdCButtonTechListSetup_feab4837
+extern void func_8023A790(s32);
+extern void func_8023B2E8(void);
+extern s8 func_8023A398(void *, s32);
+
+typedef struct battleCmdCButtonTechListSetup_Ent {
+    u8 unk0;
+    u8 pad1[7];
+} battleCmdCButtonTechListSetup_Ent;
+
+/* arg1: a count byte (also stored at B + 0x23), then 8-byte entries from +4 */
+typedef struct battleCmdCButtonTechListSetup_List {
+    u8 count;
+    u8 pad1[3];
+    battleCmdCButtonTechListSetup_Ent ents[1];
+} battleCmdCButtonTechListSetup_List;
+
 void battleCmdCButtonTechListSetup(void *arg0, void *arg1) {
     s32 v;
     s32 i;
-    u8 *data;
+    battleCmdCButtonTechListSetup_Ent *data;
 
     D_80240880.unk6A = D_80240880.unk6B = 0xFF;
     *(void **)(B + 0xC) = arg1;
@@ -1219,9 +1243,9 @@ void battleCmdCButtonTechListSetup(void *arg0, void *arg1) {
     i = 0;
     B[0x22] = (v - 1) / 4;
     if (v > 0) {
-        data = (u8 *)arg1 + 4;
+        data = ((battleCmdCButtonTechListSetup_List *)arg1)->ents;
         do {
-            B[0x38 + i] = ((battleCmdCButtonTechListSetup_Ent *)data)[i].unk0;
+            B[0x38 + i] = data[i].unk0;
             B[0x51 + i] = func_8024402C(func_8023A398(arg0, i & 0xFF));
             i = (i + 1) & 0xFF;
         } while (i < B[0x23]);
@@ -1232,6 +1256,14 @@ void battleCmdCButtonTechListSetup(void *arg0, void *arg1) {
     func_8023B2E8();
     func_8023A790((s32)arg0);
 }
+#undef battleCmdCButtonTechListSetup_Ent
+#undef func_8023A398
+#undef func_8023A790
+#undef func_8023B2E8
+#define battleCmdCButtonTechListSetup_Ent battleCmdCButtonTechListSetup_Ent__battleCmdCButtonTechListSetup
+#define func_8023A398 func_8023A398__battleCmdCButtonTechListSetup
+#define func_8023A790 func_8023A790__battleCmdCButtonTechListSetup
+#define func_8023B2E8 func_8023B2E8__battleCmdCButtonTechListSetup
 #undef B
 #undef func_8023A398
 #undef func_8023A790
@@ -1778,13 +1810,17 @@ extern void func_80376BE4(void *);
 extern void battleCmdDecide();
 extern u8 gTechTable[];
 
-void battleCmdCButtonAttackChosen(void *arg0, void *arg1) {
+typedef struct battleCmdCButtonAttackChosen_Arg0 {
+    u8 pad0[0x98];
+    struct battleCmdCButtonAttackChosen_StructB *unk98;
+} battleCmdCButtonAttackChosen_Arg0;
+void battleCmdCButtonAttackChosen(battleCmdCButtonAttackChosen_Arg0 *arg0, void *arg1) {
     s8 temp_v0;
     struct battleCmdCButtonAttackChosen_StructB *sp18;
     u8 *cfg;
 
     cfg = (u8 *) &D_80240880;
-    sp18 = *(struct battleCmdCButtonAttackChosen_StructB **) ((u8 *) arg0 + 0x98);
+    sp18 = arg0->unk98;
     temp_v0 = func_80243E50(cfg[0x1B], ((s32) (cfg[0x1C] - 1) / 2) & 0xFF, cfg[0x1D], cfg[0x1E]);
     sp18->unk2D4 = (void *) ((temp_v0 * 0x1C) + gTechTable);
     sp18->unk2D9 = temp_v0;

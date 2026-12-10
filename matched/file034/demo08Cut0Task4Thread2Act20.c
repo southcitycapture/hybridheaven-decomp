@@ -1,0 +1,53 @@
+#include "common.h"
+struct demo08Cut0Task4Thread1Act5_StructC {
+    u8 pad0[4];
+    f32 unk4;
+    f32 unk8;
+    s32 unkC;
+};
+struct demo08Cut0Task4Thread1Act5_StructB {
+    u8 pad0[0x2C];
+    struct demo08Cut0Task4Thread1Act5_StructC *unk2C;
+};
+struct demo08Cut0Task4Thread1Act5_StructA {
+    u8 pad0[8];
+    struct demo08Cut0Task4Thread1Act5_StructA *unk8;
+    u8 pad1[0x18];
+    struct demo08Cut0Task4Thread1Act5_StructB *unk24;
+};
+extern struct demo08Cut0Task4Thread1Act5_StructA *D_801DAB14;
+extern s32 func_801C1088(s32, s32, s32);
+extern void func_801C10D8(s32, s32);
+extern u32 func_801C1134(s32, s32);
+s32 func_801D0408(void);
+typedef struct demo08Cut0Task4Thread2Act20_StructLeaf {
+    u8 pad[4];
+    f32 unk4;
+    u8 pad8[4];
+    f32 unkC;
+} demo08Cut0Task4Thread2Act20_StructLeaf;
+typedef struct demo08Cut0Task4Thread2Act20_StructB {
+    u8 pad[0x2C];
+    demo08Cut0Task4Thread2Act20_StructLeaf *unk2C;
+} demo08Cut0Task4Thread2Act20_StructB;
+typedef struct demo08Cut0Task4Thread2Act20_StructA {
+    u8 pad[8];
+    struct demo08Cut0Task4Thread2Act20_StructA *unk8;
+    u8 padC[0x18];
+    demo08Cut0Task4Thread2Act20_StructB *unk24;
+} demo08Cut0Task4Thread2Act20_StructA;
+
+s32 demo08Cut0Task4Thread2Act20(s32 arg0, s32 arg1) {
+    f32 temp_fv0;
+    demo08Cut0Task4Thread2Act20_StructA **root;
+
+    if ((func_801C1088(4, 2, 0x37) != 0) && (func_801D0408() != 0)) {
+        func_801C10D8(4, 2);
+        return 0x15;
+    }
+    temp_fv0 = (f32)func_801C1134(4, 2) / 55.0f;
+    root = (demo08Cut0Task4Thread2Act20_StructA **)&D_801DAB14;
+    (*root)->unk8->unk8->unk8->unk24->unk2C->unk4 = (-1.9000015f) * temp_fv0 + (-54.1f);
+    (*root)->unk8->unk8->unk8->unk24->unk2C->unkC = 1.5f * temp_fv0 + (297.2f);
+    return 0x14;
+}

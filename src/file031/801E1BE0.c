@@ -1,10 +1,10 @@
 #include "common.h"
 
 extern void func_8038BED4(void);
-extern s32 func_801C0B8C(u64);
+extern s32 demoTimeElapsed(u64);
 
-s32 func_801E1BE0(s32 arg0, s32 arg1) {
-    if (func_801C0B8C(0) != 0) {
+s32 demo05Cut0Task0Thread0Act0CameraWait(s32 arg0, s32 arg1) {
+    if (demoTimeElapsed(0) != 0) {
         func_8038BED4();
         return 1;
     }
@@ -23,7 +23,7 @@ extern f32 D_801E2E08;
 extern f32 D_801E2E0C;
 extern f32 D_801E2E10;
 
-s32 func_801E1C28(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task0Thread0Act1Camera(s32 arg0, s32 arg1) {
     if (func_8038BEF8(0.0f, 4.5f, 78.7f, 113.2f, (13.7f), (44.9f), (94.1f), 30.0f, (7.9f), (57.8f), (-22.3f), (15.7f), (37.3f), (-17.6f)) != 0) {
         return 2;
     }
@@ -31,12 +31,12 @@ s32 func_801E1C28(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E1CEC(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task0Thread0Act2Goto3(s32 arg0, s32 arg1) {
     return 3;
 }
 
 
-void func_8038BD50(f32, f32, f32);
+void demoCamSetEye(f32, f32, f32);
 void D_8038BD88(f32, f32, f32);
 extern f32 D_801E2E14;
 extern f32 D_801E2E18;
@@ -44,33 +44,33 @@ extern f32 D_801E2E1C;
 extern f32 D_801E2E20;
 
 
-s32 func_801E1CFC(s32 arg0, s32 arg1) {
-    func_8038BD50((16.4f), (2.7f), -0.6f);
+s32 demo05Cut0Task0Thread0Act3Camera(s32 arg0, s32 arg1) {
+    demoCamSetEye((16.4f), (2.7f), -0.6f);
     D_8038BD88((0.8f), (11.7f), -42.2f);
     return 4;
 }
 
-struct func_801E27E0_Struct {
+struct demo05Cut0Task6Thread0Act3_Struct {
     u8 pad0[0xC];
     s32 unkC;
 };
-extern struct func_801E27E0_Struct *func_801BF6B0(s32);
-s32 func_801C1B1C();
+extern struct demo05Cut0Task6Thread0Act3_Struct *demoGetTask(s32);
+s32 demoSyncDone();
 
-s32 func_801E1D58(s32 arg0, s32 arg1) {
-    if ((((s32 *)func_801BF6B0(7))[3] < 4) || (func_801C1B1C() == 0)) {
+s32 demo05Cut0Task0Thread0Act4(s32 arg0, s32 arg1) {
+    if ((((s32 *)demoGetTask(7))[3] < 4) || (demoSyncDone() == 0)) {
         return 4;
     }
     return 5;
 }
 
 
-s32 func_801E1DAC(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task0Thread0Act5Goto6(s32 arg0, s32 arg1) {
     return 6;
 }
 
 
-s32 func_801E1DBC(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task0Thread0Act6Hold(s32 arg0, s32 arg1) {
     return 6;
 }
 
@@ -80,7 +80,7 @@ extern s32 D_801CCF48(s32, void *);
 extern s32 D_801DABB8;
 extern s32 D_801DABBC;
 
-s32 func_801E1DCC(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task1Thread0Act0(s32 arg0, s32 arg1) {
     func_801CD044();
     D_801CCF48(D_801DABB8, D_801DABBC);
     return 1;
@@ -92,7 +92,7 @@ extern void func_801CCE50(u8, u8, u8);
 extern void func_801CCE88(s32, u8, u8, u8);
 extern void func_801CCEC8(s32, s8, s8, s8);
 
-s32 func_801E1E08(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task1Thread0Act1(s32 arg0, s32 arg1) {
     func_801CCE0C(2);
     func_801CCE88(0, 0xE5, 0x98, 0x70);
     func_801CCEC8(0, 0x22, -0xC, 0x1F);
@@ -103,22 +103,22 @@ s32 func_801E1E08(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E1E94(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task1Thread0Act2Goto3(s32 arg0, s32 arg1) {
     return 3;
 }
 
 
-s32 func_801E1EA4(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task1Thread0Act3Goto4(s32 arg0, s32 arg1) {
     return 4;
 }
 
 
-s32 func_801E1EB4(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task1Thread0Act4Goto5(s32 arg0, s32 arg1) {
     return 5;
 }
 
 
-s32 func_801E1EC4(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task1Thread0Act5Hold(s32 arg0, s32 arg1) {
     return 5;
 }
 
@@ -126,13 +126,13 @@ extern s32 func_801C2420(s32, void *);
 
 extern u8 func_8038DD54[];
 
-s32 func_801E1ED4(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task2Thread0Act0(s32 arg0, s32 arg1) {
     func_801C2420(0x43A, func_8038DD54 + 0x14);
     return 1;
 }
 
 
-struct func_801E1F08_StructR {
+struct demo05Cut0Task2Thread0Act1_StructR {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -147,13 +147,13 @@ struct func_801E1F08_StructR {
     void *unk30;
 };
 
-struct func_801E1F08_StructQ {
+struct demo05Cut0Task2Thread0Act1_StructQ {
     u8 pad0[0x2C];
-    struct func_801E1F08_StructR *unk2C;
+    struct demo05Cut0Task2Thread0Act1_StructR *unk2C;
 };
 
-struct func_801E1F08_StructP {
-    struct func_801E1F08_StructQ *unk0;
+struct demo05Cut0Task2Thread0Act1_StructP {
+    struct demo05Cut0Task2Thread0Act1_StructQ *unk0;
 };
 
 extern void *dobjCreate(s32, void *);
@@ -161,10 +161,10 @@ extern s32 gobjCollectDobjs(void *);
 extern void func_8012C89C(s32, s32, s32, s32);
 extern u8 func_8038D830[];
 extern s32 func_8038D850;
-extern struct func_801E1F08_StructP *func_8038D854;
+extern struct demo05Cut0Task2Thread0Act1_StructP *func_8038D854;
 extern u8 D_8017AE98[];
 
-s32 func_801E1F08(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task2Thread0Act1(s32 arg0, s32 arg1) {
     dobjCreate(func_8038D850, func_8038D830);
     gobjCollectDobjs(func_8038D850);
     func_8012C89C(func_8038D850, 0, 0x43A, 0);
@@ -180,22 +180,22 @@ s32 func_801E1F08(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E2000(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task2Thread0Act2Goto3(s32 arg0, s32 arg1) {
     return 3;
 }
 
 
-s32 func_801E2010(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task2Thread0Act3Goto4(s32 arg0, s32 arg1) {
     return 4;
 }
 
 
-s32 func_801E2020(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task2Thread0Act4Goto5(s32 arg0, s32 arg1) {
     return 5;
 }
 
 
-s32 func_801E2030(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task2Thread0Act5Hold(s32 arg0, s32 arg1) {
     return 5;
 }
 
@@ -210,7 +210,7 @@ extern s32 func_801CC318(void);
 extern s32 func_801CC458(s32, s32);
 extern s32 func_801CC4C0(s32, s32);
 
-s32 func_801E2040(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread0Act0(s32 arg0, s32 arg1) {
     func_801C2420(0x29, D_801E0A48);
     func_801CC318();
     func_801CC458(0, func_801DAC30 + 0x40);
@@ -235,7 +235,7 @@ extern u8 D_801DB300[];
 extern u8 D_801DAD14[];
 extern u8 func_801DAAF0[];
 
-s32 func_801E210C(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread0Act1(s32 arg0, s32 arg1) {
     gobjCreateChild(*(void **)(func_801DAAF0 + 0x24), func_801DAC30 + 0x2C);
     func_801CEDBC(0);
     func_801CEDC8(0);
@@ -246,7 +246,7 @@ s32 func_801E210C(s32 arg0, s32 arg1) {
 }
 
 
-struct func_801E2190_Struct2C {
+struct demo05Cut0Task4Thread0Act2_Struct2C {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -255,26 +255,26 @@ struct func_801E2190_Struct2C {
     s16 unk12;
 };
 
-struct func_801E2190_StructC {
+struct demo05Cut0Task4Thread0Act2_StructC {
     u8 pad0[0x2C];
-    struct func_801E2190_Struct2C *unk2C;
+    struct demo05Cut0Task4Thread0Act2_Struct2C *unk2C;
 };
 
-struct func_801E2190_StructB {
+struct demo05Cut0Task4Thread0Act2_StructB {
     u8 pad0[0x24];
-    struct func_801E2190_StructC *unk24;
+    struct demo05Cut0Task4Thread0Act2_StructC *unk24;
 };
 
-struct func_801E2190_StructA {
+struct demo05Cut0Task4Thread0Act2_StructA {
     u8 pad0[8];
-    struct func_801E2190_StructB *unk8;
+    struct demo05Cut0Task4Thread0Act2_StructB *unk8;
 };
 
-extern struct func_801E2190_StructA *D_801DAB14;
+extern struct demo05Cut0Task4Thread0Act2_StructA *D_801DAB14;
 extern s32 func_801CC470(s32, s32, u16, u16, f32);
 
-s32 func_801E2190(s32 arg0, s32 arg1) {
-    struct func_801E2190_StructC *temp_v0;
+s32 demo05Cut0Task4Thread0Act2(s32 arg0, s32 arg1) {
+    struct demo05Cut0Task4Thread0Act2_StructC *temp_v0;
 
     temp_v0 = D_801DAB14->unk8->unk24;
     if (temp_v0 != NULL) {
@@ -289,34 +289,34 @@ s32 func_801E2190(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E2258(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread0Act3Goto4(s32 arg0, s32 arg1) {
     return 4;
 }
 
 
-s32 func_801E2268(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread0Act4Goto5(s32 arg0, s32 arg1) {
     return 5;
 }
 
 
-s32 func_801E2278(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread0Act5Goto6(s32 arg0, s32 arg1) {
     return 6;
 }
 
 
-s32 func_801E2288(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread0Act6Goto7(s32 arg0, s32 arg1) {
     return 7;
 }
 
 
-s32 func_801E2298(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread0Act7Hold(s32 arg0, s32 arg1) {
     return 7;
 }
 
 
 extern s32 func_801BF628(s32, void *);
 
-s32 func_801E22A8(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread1Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
     func_801BF628(4, buf);
@@ -327,7 +327,7 @@ s32 func_801E22A8(s32 arg0, s32 arg1) {
 }
 
 
-struct func_801E22EC_Struct2C {
+struct demo05Cut0Task4Thread1Act1_Struct2C {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -336,35 +336,35 @@ struct func_801E22EC_Struct2C {
     s16 unk12;
 };
 
-struct func_801E22EC_Struct24 {
+struct demo05Cut0Task4Thread1Act1_Struct24 {
     u8 pad0[0x2C];
-    struct func_801E22EC_Struct2C *unk2C;
+    struct demo05Cut0Task4Thread1Act1_Struct2C *unk2C;
 };
 
-struct func_801E22EC_Struct8 {
+struct demo05Cut0Task4Thread1Act1_Struct8 {
     u8 pad0[0x24];
-    struct func_801E22EC_Struct24 *unk24;
+    struct demo05Cut0Task4Thread1Act1_Struct24 *unk24;
 };
 
-struct func_801E22EC_StructA {
+struct demo05Cut0Task4Thread1Act1_StructA {
     u8 pad0[8];
-    struct func_801E22EC_Struct8 *unk8;
+    struct demo05Cut0Task4Thread1Act1_Struct8 *unk8;
 };
 
-struct func_801E22EC_StructB {
+struct demo05Cut0Task4Thread1Act1_StructB {
     u8 pad0[8];
-    struct func_801E22EC_StructA *unk8;
+    struct demo05Cut0Task4Thread1Act1_StructA *unk8;
 };
 
-s32 func_801E22EC(s32 arg0, s32 arg1) {
-    struct func_801E22EC_Struct24 *temp_v0;
+s32 demo05Cut0Task4Thread1Act1(s32 arg0, s32 arg1) {
+    struct demo05Cut0Task4Thread1Act1_Struct24 *temp_v0;
 
-    temp_v0 = ((struct func_801E22EC_StructB *)D_801DAB14)->unk8->unk8->unk24;
+    temp_v0 = ((struct demo05Cut0Task4Thread1Act1_StructB *)D_801DAB14)->unk8->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = 0.0f;
-        ((struct func_801E22EC_StructB *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ((struct func_801E22EC_StructB *)D_801DAB14)->unk8->unk8->unk24->unk2C->unkC = -45.0f;
-        ((struct func_801E22EC_StructB *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0;
+        ((struct demo05Cut0Task4Thread1Act1_StructB *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
+        ((struct demo05Cut0Task4Thread1Act1_StructB *)D_801DAB14)->unk8->unk8->unk24->unk2C->unkC = -45.0f;
+        ((struct demo05Cut0Task4Thread1Act1_StructB *)D_801DAB14)->unk8->unk8->unk24->unk2C->unk12 = 0;
         func_801CC470(1, 0x02A8005C, 0, 0x100, 10.0f);
         return 2;
     }
@@ -372,33 +372,33 @@ s32 func_801E22EC(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E23B8(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread1Act2Goto3(s32 arg0, s32 arg1) {
     return 3;
 }
 
 
-s32 func_801E23C8(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread1Act3Goto4(s32 arg0, s32 arg1) {
     return 4;
 }
 
 
-s32 func_801E23D8(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread1Act4Goto5(s32 arg0, s32 arg1) {
     return 5;
 }
 
 
-s32 func_801E23E8(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread1Act5Goto6(s32 arg0, s32 arg1) {
     return 6;
 }
 
 
-s32 func_801E23F8(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread1Act6Hold(s32 arg0, s32 arg1) {
     return 6;
 }
 
 
 
-s32 func_801E2408(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread2Act0(s32 arg0, s32 arg1) {
     s32 buf[0x7E];
 
     func_801BF628(4, buf);
@@ -409,7 +409,7 @@ s32 func_801E2408(s32 arg0, s32 arg1) {
 }
 
 
-struct func_801E244C_Struct1 {
+struct demo05Cut0Task4Thread2Act1_Struct1 {
     u8 pad0[4];
     f32 unk4;
     f32 unk8;
@@ -418,32 +418,32 @@ struct func_801E244C_Struct1 {
     s16 unk12;
 };
 
-struct func_801E244C_Struct2 {
+struct demo05Cut0Task4Thread2Act1_Struct2 {
     u8 pad0[0x2C];
-    struct func_801E244C_Struct1 *unk2C;
+    struct demo05Cut0Task4Thread2Act1_Struct1 *unk2C;
 };
 
-struct func_801E244C_Struct0 {
+struct demo05Cut0Task4Thread2Act1_Struct0 {
     u8 pad0[8];
-    struct func_801E244C_Struct0 *unk8;
+    struct demo05Cut0Task4Thread2Act1_Struct0 *unk8;
     u8 pad1[0x18];
-    struct func_801E244C_Struct2 *unk24;
+    struct demo05Cut0Task4Thread2Act1_Struct2 *unk24;
 };
 
 
-s32 func_801E244C(s32 arg0, s32 arg1) {
-    struct func_801E244C_Struct2 *temp_v0;
-    struct func_801E244C_Struct0 **ptr;
+s32 demo05Cut0Task4Thread2Act1(s32 arg0, s32 arg1) {
+    struct demo05Cut0Task4Thread2Act1_Struct2 *temp_v0;
+    struct demo05Cut0Task4Thread2Act1_Struct0 **ptr;
 
-    ptr = (struct func_801E244C_Struct0 **)&D_801DAB14;
+    ptr = (struct demo05Cut0Task4Thread2Act1_Struct0 **)&D_801DAB14;
     temp_v0 = (*ptr)->unk8->unk8->unk8->unk24;
     if (temp_v0 != NULL) {
         temp_v0->unk2C->unk4 = -4.0f;
-        ptr = (struct func_801E244C_Struct0 **)&D_801DAB14;
+        ptr = (struct demo05Cut0Task4Thread2Act1_Struct0 **)&D_801DAB14;
         (*ptr)->unk8->unk8->unk8->unk24->unk2C->unk8 = 0.0f;
-        ptr = (struct func_801E244C_Struct0 **)&D_801DAB14;
+        ptr = (struct demo05Cut0Task4Thread2Act1_Struct0 **)&D_801DAB14;
         (*ptr)->unk8->unk8->unk8->unk24->unk2C->unkC = -39.0f;
-        ptr = (struct func_801E244C_Struct0 **)&D_801DAB14;
+        ptr = (struct demo05Cut0Task4Thread2Act1_Struct0 **)&D_801DAB14;
         (*ptr)->unk8->unk8->unk8->unk24->unk2C->unk12 = 0xC71;
         func_801CC470(2, 0x0320001A, 0, 0x100, 10.0f);
         return 2;
@@ -452,12 +452,12 @@ s32 func_801E244C(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E2534(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread2Act2Goto3(s32 arg0, s32 arg1) {
     return 3;
 }
 
 
-s32 func_801E2544(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread2Act3Goto4(s32 arg0, s32 arg1) {
     return 4;
 }
 
@@ -465,7 +465,7 @@ s32 func_801E2544(s32 arg0, s32 arg1) {
 extern s32 func_801CC4D8(s32, s32, u16, u16, f32);
 extern s32 D_801E2C00;
 
-s32 func_801E2554(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread2Act4(s32 arg0, s32 arg1) {
     func_801CC4D8(2, 0x03200021, 0, 0, 30.0f);
     D_801E2C00 = 0;
     return 5;
@@ -475,7 +475,7 @@ s32 func_801E2554(s32 arg0, s32 arg1) {
 extern s32 func_801D2C00();
 extern s32 func_801D2C10();
 
-s32 func_801E25A0(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread2Act5(s32 arg0, s32 arg1) {
     s32 state;
 
     state = D_801E2C00;
@@ -516,25 +516,25 @@ ret5:
 }
 
 
-struct func_801E26A4_Struct {
+struct demo05Cut0Task4Thread2Act6_Struct {
     u8 pad0[0xC];
     s32 unkC;
 };
 
-s32 func_801E26A4(s32 arg0, s32 arg1) {
-    if ((((struct func_801E26A4_Struct *)func_801BF6B0(7))->unkC < 4) || (func_801C1B1C() == 0)) {
+s32 demo05Cut0Task4Thread2Act6(s32 arg0, s32 arg1) {
+    if ((((struct demo05Cut0Task4Thread2Act6_Struct *)demoGetTask(7))->unkC < 4) || (demoSyncDone() == 0)) {
         return 6;
     }
     return 7;
 }
 
 
-s32 func_801E26F8(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread2Act7Goto8(s32 arg0, s32 arg1) {
     return 8;
 }
 
 
-s32 func_801E2708(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task4Thread2Act8Hold(s32 arg0, s32 arg1) {
     return 8;
 }
 
@@ -544,11 +544,11 @@ extern s16 D_80089354;
 extern u8 D_801BBD54;
 extern s32 D_801D8D60;
 
-s32 func_801E2718(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task6Thread0Act0Wait(s32 arg0, s32 arg1) {
     if (D_801BBD54 != 0) {
         return 0;
     }
-    if (func_801C0B8C(0xF4240) != 0) {
+    if (demoTimeElapsed(0xF4240) != 0) {
         D_80089354 = 0;
         D_8038C97C(D_801D8D60, 0, 0, 0, 0x1E, 0, 2);
         return 1;
@@ -558,7 +558,7 @@ s32 func_801E2718(s32 arg0, s32 arg1) {
 
 
 
-s32 func_801E27A0(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task6Thread0Act1(s32 arg0, s32 arg1) {
     if (D_801BBD54 != 0) {
         return 1;
     }
@@ -567,15 +567,15 @@ s32 func_801E27A0(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E27D0(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task6Thread0Act2Goto3(s32 arg0, s32 arg1) {
     return 3;
 }
 
 
 
 
-s32 func_801E27E0(s32 arg0, s32 arg1) {
-    if (func_801BF6B0(7)->unkC >= 6) {
+s32 demo05Cut0Task6Thread0Act3(s32 arg0, s32 arg1) {
+    if (demoGetTask(7)->unkC >= 6) {
         return 4;
     }
     return 3;
@@ -583,7 +583,7 @@ s32 func_801E27E0(s32 arg0, s32 arg1) {
 
 extern void func_8038D28C(s32 arg0);
 
-s32 func_801E2820(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task6Thread0Act4(s32 arg0, s32 arg1) {
     if (D_801BBD54 != 0) {
         return 0x4;
     }
@@ -595,7 +595,7 @@ s32 func_801E2820(s32 arg0, s32 arg1) {
 
 
 
-s32 func_801E2894(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task6Thread0Act5(s32 arg0, s32 arg1) {
     if (D_801BBD54 != 0) {
         return 5;
     }
@@ -603,87 +603,87 @@ s32 func_801E2894(s32 arg0, s32 arg1) {
 }
 
 
-s32 func_801E28BC(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task6Thread0Act6Goto7(s32 arg0, s32 arg1) {
     return 7;
 }
 
 
-s32 func_801E28CC(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task6Thread0Act7Hold(s32 arg0, s32 arg1) {
     return 7;
 }
 
 
-s32 func_801E28DC(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task7Thread0Act0Goto1(s32 arg0, s32 arg1) {
     return 1;
 }
 
 
-void func_8038CB60(f32 arg0, void *arg1);
+void demoTalkStart(f32 arg0, void *arg1);
 extern u8 D_801E2A30[];
 
-s32 func_801E28EC(s32 arg0, s32 arg1) {
-    func_8038CB60(0.0f, D_801E2A30);
+s32 demo05Cut0Task7Thread0Act1Talk(s32 arg0, s32 arg1) {
+    demoTalkStart(0.0f, D_801E2A30);
     return 2;
 }
 
 
-s32 func_8038CBF0(void);
+s32 demoTalkUpdate(void);
 
-s32 func_801E2920(s32 arg0, s32 arg1) {
-    if (func_8038CBF0() != 0) {
+s32 demo05Cut0Task7Thread0Act2Talk(s32 arg0, s32 arg1) {
+    if (demoTalkUpdate() != 0) {
         return 0x3;
     }
     return 0x2;
 }
 
 
-typedef struct func_801E2950_Struct {
+typedef struct demo05Cut0Task7Thread0Act3_Struct {
     s32 unk0;
     s32 unk4;
     s32 unk8;
     s32 unkC;
     s32 unk10;
     s32 unk14;
-} func_801E2950_Struct;
+} demo05Cut0Task7Thread0Act3_Struct;
 
-extern s32 func_801C18CC(s32, void *);
-extern func_801E2950_Struct D_801E2C60;
+extern s32 demoSyncSet(s32, void *);
+extern demo05Cut0Task7Thread0Act3_Struct D_801E2C60;
 
-s32 func_801E2950(s32 arg0, s32 arg1) {
-    func_801E2950_Struct sp18;
+s32 demo05Cut0Task7Thread0Act3(s32 arg0, s32 arg1) {
+    demo05Cut0Task7Thread0Act3_Struct sp18;
 
     sp18 = D_801E2C60;
-    func_801C18CC(2, &sp18);
+    demoSyncSet(2, &sp18);
     return 4;
 }
 
 
 
-s32 func_801E29B8(s32 arg0, s32 arg1) {
-    if (func_801C1B1C() == 0) {
+s32 demo05Cut0Task7Thread0Act4(s32 arg0, s32 arg1) {
+    if (demoSyncDone() == 0) {
         return 0x4;
     }
     return 0x5;
 }
 
-extern s32 func_801C1974();
+extern s32 demoSyncClear();
 
-s32 func_801E29E8(s32 arg0, s32 arg1) {
-    func_801C1974();
+s32 demo05Cut0Task7Thread0Act5(s32 arg0, s32 arg1) {
+    demoSyncClear();
     return 0x6;
 }
 
 
-s32 func_801E2A10(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task7Thread0Act6Goto7(s32 arg0, s32 arg1) {
     return 7;
 }
 
 
-s32 func_801E2A20(s32 arg0, s32 arg1) {
+s32 demo05Cut0Task7Thread0Act7Hold(s32 arg0, s32 arg1) {
     return 7;
 }
 
 
 /* Original readonly objects; named loads retain their original addresses. */
-/* hh-owned-pool func_801E1C28 801E2DF0 801E2E14 */
-/* hh-owned-pool func_801E1CFC 801E2E14 801E2E24 */
+/* hh-owned-pool demo05Cut0Task0Thread0Act1Camera 801E2DF0 801E2E14 */
+/* hh-owned-pool demo05Cut0Task0Thread0Act3Camera 801E2E14 801E2E24 */

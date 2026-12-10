@@ -159,13 +159,15 @@ Gates, run on a clean rebuild for every commit (about 6 minutes for a full set, 
 make setup && make clean && make                        # ROM OK
 SRCBUILD_JOBS=4 python3 tools/hh/srcbuild.py all         # 0 rejected, and git status shows nothing rewritten
 python3 tools/hh/rule_check.py                           # 0 hard
-python3 -m unittest discover -s tools/hh -p 'test_*.py'
+make SHIFT=1                                             # identical images, unexplained 0 (before the tests: they read build/shift)
+HH_GATE=1 python3 -m unittest discover -s tools/hh -p 'test_*.py'   # HH_GATE: a stale or missing build/shift fails, not skips
 python3 tools/hh/registry_decls.py                       # five zero counts (master has 3 drifted lines in file011/file025)
 python3 tools/hh/registry_bodies.py                      # 0 differ
 python3 tools/hh/rerender_check.py --jobs 4 UNITS...     # every touched unit ok
-make SHIFT=1                                             # identical images, unexplained 0
 python3 tools/hh/rename.py --check
 ```
+
+`tools/hh/gates.sh OUTDIR [UNITS...]` runs these in this order (after `make setup`) and writes `OUTDIR/summary`.
 
 ## 6. Making it scale
 
@@ -286,13 +288,61 @@ now renames such a row only in its own segment's files (`src/SEG`, `src/data/SEG
 (file008, include/) is deferred: the scoped rename would leave that reference behind. Test fixtures that name such
 a function by address (test_wall, test_symfix) are updated by hand.
 
-**Not named this round.** The cutscene scenes: file025 runs `D_801D8C74[scene][cut][thread][task][act]` state
+**Not named this round** (both done in round 5, 6e). The cutscene scenes: file025 runs `D_801D8C74[scene][cut][task][thread][act]` state
 tables (Konami's words in its asserts: hTask, nThread, nActNo), which hold about 9,900 functions of the 28 scene
 overlays. Names from table positions alone (`demo05Cut1Thread2Act3`) would be mechanical; they wait for a reason
 per function. The level select (file099) is a single proc that file008 names by address; renaming it in its slot
 would leave file008's reference.
 
-## 6e. Branch `opus-battle`: the deferred rows, file011's battle system
+## 6e. Round 5 (branch `opus-names5`): the 28 cutscenes, their engine, the level select
+
+| Batch | Names | Evidence |
+|---|---|---|
+| 5a: gates and rename.py | - | `tools/hh/gates.sh` links build/shift before the tests, which run with `HH_GATE=1` (a test that reads build/shift fails instead of skipping on a missing or stale image); `merge_reviewed.sh` does the same. `rename.py --apply` finishes a half-applied tree: a row whose new name is already in symbol_addrs.txt's named block at its address is not a collision |
+| 5b: cutscene acts (file026-053) | 9,907 applied, 2 deferred (named from file010) | file025 `demoRunTaskActs` calls `D_801D8C74[scene][cut][task][thread][act]` and keeps the act number each function returns: `demo<scene>Cut<c>Task<t>Thread<h>Act<a>` from the table position, plus what the body does: `Hold` (returns its own act: the thread stops there), `Goto<n>` (only returns n), `Camera` (demoCamSetEye or the camera object's eye/at), `Talk` (demoTalkStart/Update), `Wait` (demoTimeElapsed) |
+| 5c: cutscene engine and camera (file025, file100) | 10 | the act tables' callers and the file100 helpers (`democamera.c`); the AUDIO_TEXT_PIC.md lead for `demoTalkStart` checked against the C |
+| 5e: cutscene sync | 8 | `demoSyncSet` copies {task, thread, act} triples into `gDemoSyncList`, `demoSyncDone` is 1 when every listed thread has reached its act (`demoThreadAtAct`), `demoSyncClear`/`demoSyncReset` empty it: the scenes' way of waiting for each other's threads (about 1,300 act calls) |
+| 5d: level select | 2 | file099's single proc (`levelSelectProc`, installed by file008 `baseSelectSetup`, named on master from base.c's strings; my `levelSelectInit` row was dropped for it), `levelSelectRoomNames` |
+
+**rename.py, users of a scoped row.** The seg column may list segments after a `+`
+(`file099+file008`, `file025+file026+...+file053`): the row is scoped to its own segment's slot but also renames
+the files of the listed segments, which call it by address (file008 starts the level select; the 28 scene overlays
+call the engine in file025 and the camera helpers in file100). `include/types/SEG.h` now counts as SEG's own file.
+
+The act names are positional with a verb where the body shows one; 4,500 acts have no verb yet (their bodies call
+file025 helpers such as `func_801CC470`/`func_801CC4D8` and `func_801BF628` that still need names; acts named before 5e keep their verbs, and a Sync verb needs a row renaming the act name itself). Renaming those
+helpers will make the next pass a matter of re-running the classifier (the rows are generated from the act tables read
+out of build/expanded.bin).
+
+By hand, outside the files a scoped row reaches: `include/functions.h` (the u64 prototype of `demoTimeElapsed`:
+without it the 28 scenes compile the call with the wrong argument registers and file028 outgrows its slot),
+`tools/swarm/prep*.sh` (rewrite m2c's `demoTimeElapsed(0, X)`), the frozen units in `tools/hh/fixtures/` and
+`docs/sol/task7-file099-attempt.c` (test inputs), and `test_symfix`'s saved worker attempt (copied and renamed in a
+scratch dir). `rodata_owned.emitted_range` took a function's address from its name's last 8 characters; it now asks
+`symnames.address`.
+
+**Semantic and structural names.** A row whose evidence starts with `structural: ` names a position (the 9,907
+cutscene acts: scene, cut, task, thread, act), not a behaviour, even when a verb from the body is appended;
+`rename --check` prints the two counts apart (after round 5: 944 semantic, 9,907 structural).
+
+**Unit-keyed JSON.** `tools/hh/data_splits.json` is keyed by unit (`file027/801E1BE0`); a scoped row now renames
+inside its own segment's entries (`json_seg_sub`) and `--check` looks there too. Before the fix, file027's .data
+split kept 45 act address names in its `after` map and rerender_check dropped `func_801EF550`, the split's owner.
+
+**The review table.** `docs/SOFT_REVIEWED.tsv` keys its lines by (seg, func); round 5's first commits left 79 of
+them naming renamed acts (stale: tools/swarm/review_gate.py refuses such a merge). `rename.py --apply` now renames
+that column too (scoped rows only in their segments' lines), `--check` reports a line still naming an old name,
+and `tools/hh/gates.sh` runs review_gate on rule_check's output.
+
+**Merging master into a renamed branch.** git's rename detection pairs the renamed snippets by similarity, and the
+cutscene acts are near copies of each other: the merge of 24ae8a9baf put 11 master snippets under the wrong act
+names (registry_bodies: "no definition found in the snippet"; rerender would drop them). After such a merge,
+rebuild each changed snippet from master's `matched/SEG/OLD.c` with the rows applied, not from git's pairing.
+
+Acts by verb: 2,357 Goto, 997 Hold, 923 Wait, 467 Camera, 441 Talk, 198 CameraWait, 1 TalkWait, 4,523 without one.
+
+Table after round 5: 10,907 rows, 10,851 applied, 56 deferred.
+## 6f. Branch `opus-battle`: the deferred rows, file011's battle system
 
 **Deferred rows applied (23).** file011 was off-limits while the shiftable build changed it; with that merged, the
 rows that waited for it were applied: `fileLoad`, `gFileRamRangeTable`, `sndPlay`, `joySetRepeat`,
@@ -475,6 +525,46 @@ include/field.h documents these structures, each with its evidence:
 - the field-side offsets of gGameWork (D_801BBBF0).
 
 Size checks pin the fixed sizes. The snippets do not use the types yet.
+
+## 6h. Round 6 (branch `fable-soft7`): area 1, the battle-mode pad driver, field objects, player requests
+
+220 function rows: file013 61, file012 28, file010 93, file009 38. Table after the merge with `opus-field`: 2683 rows, 2550 applied, 133 deferred.
+
+- **file013 (area 1, `device/alarm.c`).** The same vocabulary as 6g. obj018/obj019/obj020 are the three objects of
+  the opening sequence and hand over to each other through event flags 1-4 (`obj020WaitFlag3`, set by
+  `obj018Part2SlideBack`); states are named by what they move (`Part1Rise`, `PartsGrow`), by the camera line they
+  hold (`CamLine230`) or by the player request they start. obj045 has two variants picked by its record
+  (`obj045AInit`, `obj045BInit`).
+- **file012 (battle mode).** The child object of descriptor D_80248F20 plays the CPU's command on the menus by
+  writing button words to a pad record (obj+0x34): `cpuPadInit` asks the CPU overlay (battleCallCpuOverlay),
+  `cpuPadDispatch` picks a path by the command kind at fighter +0x2D8, and the `cpuPad*` states press one button
+  every 11 to 31 frames until the parent's cursor is on the wanted entry (`cpuPadGridMove`, `cpuPadListMove`,
+  `cpuPadPick8`), then `cpuPadPressA`. Button values are named only where they are the N64 layout's A and B
+  (0x8000, 0x4000); the direction values stay as numbers in the reasons. `vsColorSeq*`: the colour sequences
+  obj177-179 start. Not named: the functions file011 calls (func_802408F0, func_80242B2C, func_80242E58,
+  func_80243E50, func_8024402C: file012 shares its slot with the areas, so a rename would leave file011's reference
+  behind) and the demo-play code around them.
+- **file010 (field objects).** The two lifts (obj012, obj050: `RideToEnd`/`RideToStart` with the player on them,
+  `MoveToEnd`/`MoveToStart` without, `WaitPlayerOff`), obj022's tint child, obj056 (the screen that counts
+  D_8017DDA4 up and leaves through room 0x73), obj169, and obj054: a generic object whose kind (obj+0x91) picks a
+  start function from D_80217150 and a step function from D_802171F0. The 59 `obj054Kind<N>Start/Step` names
+  are those table entries and say nothing yet about what each kind is; kinds 8-14 point into the area overlays.
+- **file009 (the player).** Three request interfaces drive the player from scripts, each with its own dispatcher
+  and parameter block: `playerRequest*` (number at D_801BBBF0+0x192, written by the area objects with +0x194 = 1;
+  D_801E0B00), `playerAct*` (func_801C2F0C; D_801E0B10) and `playerEvent*` (number at +0x1D8; D_801E0B20).
+  func_801C1970 chooses between them by the mode at +0x190. Not named: func_801C1970 and the accessors
+  func_801C2F0C .. func_801C3DC8, which other segments call (file009 shares its slot with the cutscene overlays).
+
+**Two tool gaps found by the gates.**
+- `tools/hh/data_splits.json` names the function that owns a unit's .data span. rename.py rewrote such values
+  only for rows that rename everywhere; for a slot-scoped row (file012 func_80242ED4 -> cpuPadInit) the old name
+  stayed, the span lost its claimant and rerender_check dropped a function of the unit. rename.py now applies a
+  scoped row to the JSON records under its segment's `SEG/UNIT` keys.
+- file010 has a slot of its own, so its rows rename everywhere, but the cutscene overlays load over part of its
+  address range: file028 has its own func_801F3430, func_801F59B8, func_801F5BAC, func_801FA074 and func_801FC830.
+  Five rows renamed those too (in text, not their snippets; srcbuild rejected them and the link failed). The rows
+  are dropped and `rename.py` now refuses such a row (`overlapping`). Those five file010 functions stay unnamed
+  until rows can be scoped by address range rather than by slot.
 
 ## 7. Estimate for the whole game
 

@@ -26,7 +26,9 @@ extern void func_8013A28C();
 typedef struct {
     u8 pad0[0xE];
     u16 unkE;
-    u8 pad10[0x74 - 0x10];
+    u8 pad10[0x12];
+    u16 unk22;
+    u8 pad24[0x50];
     u8 unk74;
     u8 pad75[0x9C - 0x75];
     u8 unk9C;
@@ -69,9 +71,14 @@ struct func_8021ECD4_StructActor {
 };
 struct func_8021ECD4_StructState {
     u8 pad[0x30];
-    u32 top : 9;
-    u32 mode : 2;
-    u32 rest : 21;
+    union {
+        struct {
+            u32 top : 9;
+            u32 mode : 2;
+            u32 rest : 21;
+        } f;
+        u8 b[4];        /* byte 2's top three bits are cleared with a byte store */
+    } u30;
     u8 pad34[0x2F9-0x34];
     u8 initial;
 };
@@ -103,8 +110,8 @@ void func_8021ECD4(void *arg0, s32 arg1) {
     } else {
         state = (struct func_8021ECD4_StructState *)&D_801BC3D8;
     }
-    if (state->mode == 0) {
-        state->mode = state->initial + 2;
+    if (state->u30.f.mode == 0) {
+        state->u30.f.mode = state->initial + 2;
     }
     func_802256E4(&value, (s32)arg0, 0);
     ((u16 *)&value)[3] |= 0x100;
@@ -142,18 +149,18 @@ extern void func_800112B0();
         if (func_80010550(arg1, data)) {
             angle = 0;
             if (action == 6) {
-                state->mode ^= 1;
+                state->u30.f.mode ^= 1;
                 angle = 0x1000;
                 func_802256E4(&value, (s32)arg0, 0);
             } else if (action == 4) {
-                if (state->mode == 3) angle = 0x800;
+                if (state->u30.f.mode == 3) angle = 0x800;
                 else angle = 0x1800;
             } else if (action == 5) {
-                if (state->mode == 3) angle = 0x1800;
+                if (state->u30.f.mode == 3) angle = 0x1800;
                 else angle = 0x800;
             } else if (action == 9 || action == 8 || action == 7) {
-                if (*(u16 *)(data + 0x22) & 0x10) state->mode = 3;
-                else state->mode = 2;
+                if (*(u16 *)(data + 0x22) & 0x10) state->u30.f.mode = 3;
+                else state->u30.f.mode = 2;
                 func_802256E4(&value, (s32)arg0, 0);
             }
             xform = (*(struct func_8021ECD4_StructNode **)arg1)->transform;
@@ -163,7 +170,7 @@ extern void func_800112B0();
             func_80224E00((s32)arg0, angle);
             func_8013A28C(arg1, value);
             func_80010550(arg1, data);
-            *(u8 *)((u8 *)state + 0x32) &= ~0xE0;
+            state->u30.b[2] &= ~0xE0;
             if (*(u16 *)(flags + 4) & 0x4000) battleFighterStartStanceSwitch((battleFighterControl_Actor *)arg0, (struct battleFighterStartStanceSwitch_Struct0 **)arg1);
         }
         break;
@@ -174,7 +181,7 @@ extern void func_800112B0();
         if (func_80010550(arg1, data)) {
             func_8013A28C(arg1, value);
             func_80010550(arg1, data);
-            *(u8 *)((u8 *)state + 0x32) &= ~0xE0;
+            state->u30.b[2] &= ~0xE0;
         }
         if (*(u16 *)(flags + 4) & 0x4000) battleFighterStartStanceSwitch((battleFighterControl_Actor *)arg0, (struct battleFighterStartStanceSwitch_Struct0 **)arg1);
         break;
@@ -182,7 +189,7 @@ extern void func_800112B0();
         func_802237B0((s32)arg0, 0);
         func_80010550(arg1, data);
         func_800111E0(arg1, (void *)(data + 0x22));
-        *(u8 *)((u8 *)state + 0x32) &= ~0xE0;
+        state->u30.b[2] &= ~0xE0;
         if (*(u16 *)(flags + 4) & 0x4000) {
             battleFighterStartStanceSwitch((battleFighterControl_Actor *)arg0, (struct battleFighterStartStanceSwitch_Struct0 **)arg1);
         } else if (func_80224B64((s32)arg0)) {

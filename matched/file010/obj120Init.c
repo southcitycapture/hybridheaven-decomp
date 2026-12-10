@@ -1,7 +1,7 @@
 #include "context.h"
 void obj120Main(s32 arg0, s32 arg1);
 extern s32 D_802170B0;
-void func_801FA870(s32 arg0, s32 arg1);
+void obj120Release(s32 arg0, s32 arg1);
 
 struct obj120Init_Local {
     s32 unk0;
@@ -50,7 +50,7 @@ void obj120Init(struct obj120Init_Obj *arg0, struct obj120Init_Outer **arg1) {
     sp28 = D_80164F40;
     D_802170B0 = (s32) arg0;
     arg0->unk10 = 2;
-    if (func_80126CC0(arg0, &func_801FA870) != 0) {
+    if (func_80126CC0(arg0, &obj120Release) != 0) {
         func_8001F74C(arg0);
         sp28.unk4 = 0x80000C00;
         dobjCreate(arg0, &sp28);

@@ -18,6 +18,7 @@ extern u8 D_801E0BF8[];
 extern u8 D_801E0C08[];
 extern u8 D_801E0C18[];
 extern u8 D_801E0C28[];
+extern void demo01Cut0Task7Thread0Act55();
 extern void func_8012E584();
 extern void func_8012E654();
 extern void func_801C2A1C();
@@ -81,7 +82,6 @@ extern void func_801D6650();
 extern void func_801D6C80();
 extern void func_801D7250();
 extern void func_801D8700();
-extern void func_801E93B0();
 extern void obj037Init();
 extern void obj038Init();
 extern void obj041Init();
@@ -152,7 +152,7 @@ extern u32 D_801DC85C[];
 u32 D_801D8DF0[0x1C] = {
     0x00000000, 0x801F55A0, 0x802086C0, 0x801E6870,
     0x801EC460, 0x801E2DE8, 0x801EB7F8, 0x801F44D8,
-    (u32)func_801E93B0, 0x00000000, 0x00000000, 0x00000000,
+    (u32)demo01Cut0Task7Thread0Act55, 0x00000000, 0x00000000, 0x00000000,
     0x801E6FC0, 0x801EB038, 0x00000000, 0x801E86A0,
     0x00000000, 0x801E9FD0, 0x801EDA80, 0x801E8C20,
     0x801EB298, 0x00000000, 0x801EA418, 0x801E7620,

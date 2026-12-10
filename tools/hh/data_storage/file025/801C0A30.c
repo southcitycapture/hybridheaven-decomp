@@ -1,4 +1,4 @@
-u64 D_801D8D80 = 0;
+u64 gDemoStartTime = 0;
 u64 D_801D8D88 = 0;
 s32 D_801D8D90 = 0;
 s32 D_801D8D94 = 0;

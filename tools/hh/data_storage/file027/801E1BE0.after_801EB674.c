@@ -1,1 +1,1 @@
-s32 (*D_801F4690[5])(s32, s32) = { func_801EB600, func_801EB644, func_801EB654, func_801EB664, func_801EB674 };
+s32 (*D_801F4690[5])(s32, s32) = { demo01Cut1Task3Thread4Act0, demo01Cut1Task3Thread4Act1Goto2, demo01Cut1Task3Thread4Act2Goto3, demo01Cut1Task3Thread4Act3Goto4, demo01Cut1Task3Thread4Act4Hold };

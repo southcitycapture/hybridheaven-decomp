@@ -18,42 +18,42 @@
 #define obj012Main_Struct38 obj012Main_Struct38__obj012Init
 #define obj012Main_StructE0 obj012Main_StructE0__obj012Init
 #define obj012Main_StructF obj012Main_StructF__obj012Init
-#define func_801F38B8_Base func_801F38B8_Base__obj012Init
-#define func_801F38B8_Hi func_801F38B8_Hi__obj012Init
-#define func_801F38B8_Lo func_801F38B8_Lo__obj012Init
-#define func_801F38B8_Mid func_801F38B8_Mid__obj012Init
-#define func_801F38B8_Node func_801F38B8_Node__obj012Init
-#define func_801F38B8_Obj func_801F38B8_Obj__obj012Init
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012Init
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012Init
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012Init
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012Init
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012Init
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012Init
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 extern u8 D_80164F40[];
 extern u32 *gKindTable[];
-struct func_801F38B8_Node {
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 extern s32 resSegToAddr(u16, s32);
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
@@ -175,12 +175,12 @@ extern u8 D_8017B608[];
 #undef obj012Main_Struct38
 #undef obj012Main_StructE0
 #undef obj012Main_StructF
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 #define D_80164F40 D_80164F40__obj012Init_e009af44
 #define gKindTable gKindTable__obj012Init_e009af44
 #define D_8017B608 D_8017B608__obj012Init_e009af44
@@ -204,42 +204,42 @@ extern u8 D_8017B608[];
 #define obj012Main_Struct38 obj012Main_Struct38__obj012Init_e009af44
 #define obj012Main_StructE0 obj012Main_StructE0__obj012Init_e009af44
 #define obj012Main_StructF obj012Main_StructF__obj012Init_e009af44
-#define func_801F38B8_Base func_801F38B8_Base__obj012Init_e009af44
-#define func_801F38B8_Hi func_801F38B8_Hi__obj012Init_e009af44
-#define func_801F38B8_Lo func_801F38B8_Lo__obj012Init_e009af44
-#define func_801F38B8_Mid func_801F38B8_Mid__obj012Init_e009af44
-#define func_801F38B8_Node func_801F38B8_Node__obj012Init_e009af44
-#define func_801F38B8_Obj func_801F38B8_Obj__obj012Init_e009af44
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012Init_e009af44
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012Init_e009af44
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012Init_e009af44
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012Init_e009af44
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012Init_e009af44
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012Init_e009af44
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 extern u8 D_80164F40[];
 extern u32 *gKindTable[];
-struct func_801F38B8_Node {
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 extern s32 resSegToAddr(u16, s32);
 extern void gobjSetMidProc(void *, void *);
 extern void *dobjCreate(s32, void *);
@@ -422,12 +422,12 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #undef obj012Main_Struct38
 #undef obj012Main_StructE0
 #undef obj012Main_StructF
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define BASE ((u8 *)&D_801BBBF0)
 #define D_80164F40 D_80164F40__obj012Init
@@ -448,12 +448,12 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #define obj012Main_Struct38 obj012Main_Struct38__obj012Init
 #define obj012Main_StructE0 obj012Main_StructE0__obj012Init
 #define obj012Main_StructF obj012Main_StructF__obj012Init
-#define func_801F38B8_Base func_801F38B8_Base__obj012Init
-#define func_801F38B8_Hi func_801F38B8_Hi__obj012Init
-#define func_801F38B8_Lo func_801F38B8_Lo__obj012Init
-#define func_801F38B8_Mid func_801F38B8_Mid__obj012Init
-#define func_801F38B8_Node func_801F38B8_Node__obj012Init
-#define func_801F38B8_Obj func_801F38B8_Obj__obj012Init
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012Init
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012Init
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012Init
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012Init
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012Init
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012Init
 #undef ABS
 #undef BASE
 #undef d
@@ -476,56 +476,56 @@ void obj012Init(obj012Init_Arg0 *arg0, obj012Init_Mid **arg1) {
 #undef obj012Main_Struct38
 #undef obj012Main_StructE0
 #undef obj012Main_StructF
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 
 #define D_801BBBF0 D_801BBBF0__obj012Main
 #define gobjSetMidProc gobjSetMidProc__obj012Main
 #define sndPlay sndPlay__obj012Main
 #define func_801518D4 func_801518D4__obj012Main
-#define func_801F1FD0 func_801F1FD0__obj012Main
-#define func_801F2438 func_801F2438__obj012Main
-#define func_801F2A20 func_801F2A20__obj012Main
-#define func_801F2B44 func_801F2B44__obj012Main
-#define func_801F38B8_Base func_801F38B8_Base__obj012Main
-#define func_801F38B8_Hi func_801F38B8_Hi__obj012Main
-#define func_801F38B8_Lo func_801F38B8_Lo__obj012Main
-#define func_801F38B8_Mid func_801F38B8_Mid__obj012Main
-#define func_801F38B8_Node func_801F38B8_Node__obj012Main
-#define func_801F38B8_Obj func_801F38B8_Obj__obj012Main
+#define obj012RideToEnd obj012RideToEnd__obj012Main
+#define obj012RideToStart obj012RideToStart__obj012Main
+#define obj012MoveToEnd obj012MoveToEnd__obj012Main
+#define obj012MoveToStart obj012MoveToStart__obj012Main
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012Main
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012Main
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012Main
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012Main
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012Main
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012Main
 #define obj012Main D_801F1D74
 extern void gobjSetMidProc(void *, void *);
 extern void sndPlay(s32);
 extern s32 func_801518D4(u8, u8, s32);
-extern struct func_801F38B8_Base D_801BBBF0;
-struct func_801F38B8_Node {
+extern struct liftMoveAttached_Base D_801BBBF0;
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
 #undef obj012Main
 
@@ -569,10 +569,10 @@ typedef struct {
     u8 pad3C[0x54];
     s16 unk90;
 } obj012Main_Arg0;
-extern void func_801F1FD0();
-extern void func_801F2438();
-extern void func_801F2A20();
-extern void func_801F2B44();
+extern void obj012RideToEnd();
+extern void obj012RideToStart();
+extern void obj012MoveToEnd();
+extern void obj012MoveToStart();
 
 #define GG ((obj012Main_StructG *)&D_801BBBF0)
 
@@ -586,7 +586,7 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
     cur = arg0->unk24->unk30->unk8;
     if (cur == (f32)p->unk8 / 10.0 + 0.5) {
         if ((f32)arg0->unk90 < GG->unkE0->unk2C->unk8) {
-            gobjSetMidProc((s32)arg0, func_801F2A20);
+            gobjSetMidProc((s32)arg0, obj012MoveToEnd);
             return;
         }
         if (arg0 == GG->unk24) {
@@ -599,13 +599,13 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
                 sndPlay(0x1FA);
             }
             func_801518D4(0, 7, 6);
-            gobjSetMidProc((s32)arg0, func_801F1FD0);
+            gobjSetMidProc((s32)arg0, obj012RideToEnd);
             return;
         }
     }
     if (cur == (f32)(s16)(p->unk10 >> 16) + 0.5) {
         if (GG->unkE0->unk2C->unk8 < (f32)arg0->unk90) {
-            gobjSetMidProc((s32)arg0, func_801F2B44);
+            gobjSetMidProc((s32)arg0, obj012MoveToStart);
             return;
         }
         if (arg0 == GG->unk24) {
@@ -618,7 +618,7 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
                 sndPlay(0x1FA);
             }
             func_801518D4(0, 7, 6);
-            gobjSetMidProc((s32)arg0, func_801F2438);
+            gobjSetMidProc((s32)arg0, obj012RideToStart);
         }
     }
 }
@@ -627,63 +627,63 @@ void obj012Main(obj012Main_Arg0 *arg0, s32 arg1) {
 #undef gobjSetMidProc
 #undef sndPlay
 #undef func_801518D4
-#undef func_801F1FD0
-#undef func_801F2438
-#undef func_801F2A20
-#undef func_801F2B44
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef obj012RideToEnd
+#undef obj012RideToStart
+#undef obj012MoveToEnd
+#undef obj012MoveToStart
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 
-#define D_801BBBF0 D_801BBBF0__func_801F1FD0
-#define D_801BBCD0 D_801BBCD0__func_801F1FD0
-#define D_8021AFD0 D_8021AFD0__func_801F1FD0
-#define gobjSetMidProc gobjSetMidProc__func_801F1FD0
-#define func_8012AAE8 func_8012AAE8__func_801F1FD0
-#define obj012Init_Data obj012Init_Data__func_801F1FD0
-#define obj012Main_StructE0 obj012Main_StructE0__func_801F1FD0
-#define obj012Main_StructF obj012Main_StructF__func_801F1FD0
-#define obj012Main_StructG obj012Main_StructG__func_801F1FD0
-#define func_801F28C4 func_801F28C4__func_801F1FD0
-#define func_801F38B8 func_801F38B8__func_801F1FD0
-#define func_801F38B8_Base func_801F38B8_Base__func_801F1FD0
-#define func_801F38B8_Hi func_801F38B8_Hi__func_801F1FD0
-#define func_801F38B8_Lo func_801F38B8_Lo__func_801F1FD0
-#define func_801F38B8_Mid func_801F38B8_Mid__func_801F1FD0
-#define func_801F38B8_Node func_801F38B8_Node__func_801F1FD0
-#define func_801F38B8_Obj func_801F38B8_Obj__func_801F1FD0
+#define D_801BBBF0 D_801BBBF0__obj012RideToEnd
+#define D_801BBCD0 D_801BBCD0__obj012RideToEnd
+#define D_8021AFD0 D_8021AFD0__obj012RideToEnd
+#define gobjSetMidProc gobjSetMidProc__obj012RideToEnd
+#define func_8012AAE8 func_8012AAE8__obj012RideToEnd
+#define obj012Init_Data obj012Init_Data__obj012RideToEnd
+#define obj012Main_StructE0 obj012Main_StructE0__obj012RideToEnd
+#define obj012Main_StructF obj012Main_StructF__obj012RideToEnd
+#define obj012Main_StructG obj012Main_StructG__obj012RideToEnd
+#define obj012Arrive obj012Arrive__obj012RideToEnd
+#define liftMoveAttached liftMoveAttached__obj012RideToEnd
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToEnd
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012RideToEnd
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012RideToEnd
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012RideToEnd
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToEnd
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToEnd
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define GG ((obj012Main_StructG *)&D_801BBBF0)
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-struct func_801F38B8_Node {
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
 typedef struct {
@@ -713,22 +713,22 @@ typedef struct {
 #define d ((obj012Init_Data *)x)
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
-void func_801F28C4(s32 arg0, s32 arg1);
-void func_801F38B8(f32 arg0);
+void obj012Arrive(s32 arg0, s32 arg1);
+void liftMoveAttached(f32 arg0);
 
 #undef d
-typedef struct { u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC; u8 pad10[2]; s16 unk12; } func_801F1FD0_StructNode;
-typedef struct { u8 pad0[0x2C]; func_801F1FD0_StructNode *unk2C; } func_801F1FD0_StructMid;
-typedef struct { u8 pad0[0xE0]; func_801F1FD0_StructMid *unkE0; } func_801F1FD0_StructG;
-typedef struct { u8 pad0[0x30]; func_801F1FD0_StructNode *unk30; } func_801F1FD0_StructHi;
-typedef struct { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; s32 unk14; u32 unk18; } func_801F1FD0_StructS38;
+typedef struct { u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC; u8 pad10[2]; s16 unk12; } obj012RideToEnd_StructNode;
+typedef struct { u8 pad0[0x2C]; obj012RideToEnd_StructNode *unk2C; } obj012RideToEnd_StructMid;
+typedef struct { u8 pad0[0xE0]; obj012RideToEnd_StructMid *unkE0; } obj012RideToEnd_StructG;
+typedef struct { u8 pad0[0x30]; obj012RideToEnd_StructNode *unk30; } obj012RideToEnd_StructHi;
+typedef struct { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; s32 unk14; u32 unk18; } obj012RideToEnd_StructS38;
 typedef struct {
-    u8 pad0[0x24]; func_801F1FD0_StructHi *unk24; u8 pad28[0x10]; func_801F1FD0_StructS38 *unk38;
+    u8 pad0[0x24]; obj012RideToEnd_StructHi *unk24; u8 pad28[0x10]; obj012RideToEnd_StructS38 *unk38;
     u8 pad3C[0x64]; f32 unkA0; f32 unkA4;
-} func_801F1FD0_StructObj;
-typedef struct { func_801F1FD0_StructHi *unk0; func_801F1FD0_StructHi *unk4; } func_801F1FD0_StructArg1;
-typedef struct { u8 pad0[0x24]; s32 unk24; } func_801F1FD0_StructRawObj;
-#define GG ((func_801F1FD0_StructG *)&D_801BBBF0)
+} obj012RideToEnd_StructObj;
+typedef struct { obj012RideToEnd_StructHi *unk0; obj012RideToEnd_StructHi *unk4; } obj012RideToEnd_StructArg1;
+typedef struct { u8 pad0[0x24]; s32 unk24; } obj012RideToEnd_StructRawObj;
+#define GG ((obj012RideToEnd_StructG *)&D_801BBBF0)
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 
 #undef ABS
@@ -741,67 +741,67 @@ typedef struct { u8 pad0[0x24]; s32 unk24; } func_801F1FD0_StructRawObj;
 #undef obj012Main_StructE0
 #undef obj012Main_StructF
 #undef obj012Main_StructG
-#undef func_801F28C4
-#undef func_801F38B8
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
-#define D_801BBBF0 D_801BBBF0__func_801F1FD0_32e32476
-#define D_801BBCD0 D_801BBCD0__func_801F1FD0_32e32476
-#define D_8021AFD0 D_8021AFD0__func_801F1FD0_32e32476
-#define gobjSetMidProc gobjSetMidProc__func_801F1FD0_32e32476
-#define func_8012AAE8 func_8012AAE8__func_801F1FD0_32e32476
-#define obj012Main_StructE0 obj012Main_StructE0__func_801F1FD0_32e32476
-#define obj012Main_StructF obj012Main_StructF__func_801F1FD0_32e32476
-#define obj012Main_StructG obj012Main_StructG__func_801F1FD0_32e32476
-#define func_801F1FD0_StructArg1 func_801F1FD0_StructArg1__func_801F1FD0_32e32476
-#define func_801F1FD0_StructG func_801F1FD0_StructG__func_801F1FD0_32e32476
-#define func_801F1FD0_StructHi func_801F1FD0_StructHi__func_801F1FD0_32e32476
-#define func_801F1FD0_StructMid func_801F1FD0_StructMid__func_801F1FD0_32e32476
-#define func_801F1FD0_StructNode func_801F1FD0_StructNode__func_801F1FD0_32e32476
-#define func_801F1FD0_StructObj func_801F1FD0_StructObj__func_801F1FD0_32e32476
-#define func_801F1FD0_StructRawObj func_801F1FD0_StructRawObj__func_801F1FD0_32e32476
-#define func_801F1FD0_StructS38 func_801F1FD0_StructS38__func_801F1FD0_32e32476
-#define func_801F28C4 func_801F28C4__func_801F1FD0_32e32476
-#define func_801F38B8 func_801F38B8__func_801F1FD0_32e32476
-#define func_801F38B8_Base func_801F38B8_Base__func_801F1FD0_32e32476
-#define func_801F38B8_Hi func_801F38B8_Hi__func_801F1FD0_32e32476
-#define func_801F38B8_Lo func_801F38B8_Lo__func_801F1FD0_32e32476
-#define func_801F38B8_Mid func_801F38B8_Mid__func_801F1FD0_32e32476
-#define func_801F38B8_Node func_801F38B8_Node__func_801F1FD0_32e32476
-#define func_801F38B8_Obj func_801F38B8_Obj__func_801F1FD0_32e32476
+#undef obj012Arrive
+#undef liftMoveAttached
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
+#define D_801BBBF0 D_801BBBF0__obj012RideToEnd_32e32476
+#define D_801BBCD0 D_801BBCD0__obj012RideToEnd_32e32476
+#define D_8021AFD0 D_8021AFD0__obj012RideToEnd_32e32476
+#define gobjSetMidProc gobjSetMidProc__obj012RideToEnd_32e32476
+#define func_8012AAE8 func_8012AAE8__obj012RideToEnd_32e32476
+#define obj012Main_StructE0 obj012Main_StructE0__obj012RideToEnd_32e32476
+#define obj012Main_StructF obj012Main_StructF__obj012RideToEnd_32e32476
+#define obj012Main_StructG obj012Main_StructG__obj012RideToEnd_32e32476
+#define obj012RideToEnd_StructArg1 obj012RideToEnd_StructArg1__obj012RideToEnd_32e32476
+#define obj012RideToEnd_StructG obj012RideToEnd_StructG__obj012RideToEnd_32e32476
+#define obj012RideToEnd_StructHi obj012RideToEnd_StructHi__obj012RideToEnd_32e32476
+#define obj012RideToEnd_StructMid obj012RideToEnd_StructMid__obj012RideToEnd_32e32476
+#define obj012RideToEnd_StructNode obj012RideToEnd_StructNode__obj012RideToEnd_32e32476
+#define obj012RideToEnd_StructObj obj012RideToEnd_StructObj__obj012RideToEnd_32e32476
+#define obj012RideToEnd_StructRawObj obj012RideToEnd_StructRawObj__obj012RideToEnd_32e32476
+#define obj012RideToEnd_StructS38 obj012RideToEnd_StructS38__obj012RideToEnd_32e32476
+#define obj012Arrive obj012Arrive__obj012RideToEnd_32e32476
+#define liftMoveAttached liftMoveAttached__obj012RideToEnd_32e32476
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToEnd_32e32476
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012RideToEnd_32e32476
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012RideToEnd_32e32476
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012RideToEnd_32e32476
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToEnd_32e32476
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToEnd_32e32476
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define GG ((obj012Main_StructG *)&D_801BBBF0)
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-struct func_801F38B8_Node {
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
 typedef struct {
@@ -821,25 +821,25 @@ typedef struct {
 } obj012Main_StructG;
 #define GG ((obj012Main_StructG *)&D_801BBBF0)
 extern void gobjSetMidProc(void *, void *);
-void func_801F28C4(s32 arg0, s32 arg1);
-void func_801F38B8(f32 arg0);
+void obj012Arrive(s32 arg0, s32 arg1);
+void liftMoveAttached(f32 arg0);
 
-typedef struct { u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC; u8 pad10[2]; s16 unk12; } func_801F1FD0_StructNode;
-typedef struct { u8 pad0[0x2C]; func_801F1FD0_StructNode *unk2C; } func_801F1FD0_StructMid;
-typedef struct { u8 pad0[0xE0]; func_801F1FD0_StructMid *unkE0; } func_801F1FD0_StructG;
-typedef struct { u8 pad0[0x30]; func_801F1FD0_StructNode *unk30; } func_801F1FD0_StructHi;
-typedef struct { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; s32 unk14; u32 unk18; } func_801F1FD0_StructS38;
-typedef struct { u8 pad0[0x24]; func_801F1FD0_StructHi *unk24; u8 pad28[0x10]; func_801F1FD0_StructS38 *unk38; u8 pad3C[0x64]; f32 unkA0; f32 unkA4; } func_801F1FD0_StructObj;
-typedef struct { func_801F1FD0_StructHi *unk0; func_801F1FD0_StructHi *unk4; } func_801F1FD0_StructArg1;
-typedef struct { u8 pad0[0x24]; s32 unk24; } func_801F1FD0_StructRawObj;
+typedef struct { u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC; u8 pad10[2]; s16 unk12; } obj012RideToEnd_StructNode;
+typedef struct { u8 pad0[0x2C]; obj012RideToEnd_StructNode *unk2C; } obj012RideToEnd_StructMid;
+typedef struct { u8 pad0[0xE0]; obj012RideToEnd_StructMid *unkE0; } obj012RideToEnd_StructG;
+typedef struct { u8 pad0[0x30]; obj012RideToEnd_StructNode *unk30; } obj012RideToEnd_StructHi;
+typedef struct { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; s32 unk14; u32 unk18; } obj012RideToEnd_StructS38;
+typedef struct { u8 pad0[0x24]; obj012RideToEnd_StructHi *unk24; u8 pad28[0x10]; obj012RideToEnd_StructS38 *unk38; u8 pad3C[0x64]; f32 unkA0; f32 unkA4; } obj012RideToEnd_StructObj;
+typedef struct { obj012RideToEnd_StructHi *unk0; obj012RideToEnd_StructHi *unk4; } obj012RideToEnd_StructArg1;
+typedef struct { u8 pad0[0x24]; s32 unk24; } obj012RideToEnd_StructRawObj;
 #undef GG
-#define GG ((func_801F1FD0_StructG *)&D_801BBBF0)
+#define GG ((obj012RideToEnd_StructG *)&D_801BBBF0)
 extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 
-void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1) {
-    func_801F1FD0_StructS38 *s;
-    func_801F1FD0_StructNode *m;
-    func_801F1FD0_StructNode *n;
+void obj012RideToEnd(obj012RideToEnd_StructObj *arg0, obj012RideToEnd_StructArg1 *arg1) {
+    obj012RideToEnd_StructS38 *s;
+    obj012RideToEnd_StructNode *m;
+    obj012RideToEnd_StructNode *n;
     f64 y;
     f32 spd;
     f32 cur;
@@ -870,7 +870,7 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
     } else {
         s = arg0->unk38;
         y = (f64)(f32)(s16)(s->unk10 >> 16) + 0.5f;
-        n = ((func_801F1FD0_StructHi *)((func_801F1FD0_StructRawObj *)arg0)->unk24)->unk30;
+        n = ((obj012RideToEnd_StructHi *)((obj012RideToEnd_StructRawObj *)arg0)->unk24)->unk30;
         if (y - n->unk8 < arg0->unkA4) {
             spd = (f32)(s->unk10 & 0xFFFF);
             cur = arg0->unkA0;
@@ -883,8 +883,8 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
     }
     if (func_8012AAE8(arg0, n->unk4, y, n->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5f;
-        ((func_801F1FD0_StructMid *)D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
-        gobjSetMidProc((void *)arg0, func_801F28C4);
+        ((obj012RideToEnd_StructMid *)D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
+        gobjSetMidProc((void *)arg0, obj012Arrive);
     } else {
         GG->unkE0->unk2C->unk8 = (arg0->unkA0 + arg0->unk24->unk30->unk8) + 1.0;
     }
@@ -910,7 +910,7 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
     if ((arg0->unk38->unk18 >> 8) & 0xFF) {
         arg1->unk4->unk30->unk8 = arg1->unk0->unk30->unk8;
     }
-    func_801F38B8(arg0->unk24->unk30->unk8);
+    liftMoveAttached(arg0->unk24->unk30->unk8);
 }
 #undef ABS
 #undef D_801BBBF0
@@ -921,40 +921,40 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
 #undef obj012Main_StructE0
 #undef obj012Main_StructF
 #undef obj012Main_StructG
-#undef func_801F1FD0_StructArg1
-#undef func_801F1FD0_StructG
-#undef func_801F1FD0_StructHi
-#undef func_801F1FD0_StructMid
-#undef func_801F1FD0_StructNode
-#undef func_801F1FD0_StructObj
-#undef func_801F1FD0_StructRawObj
-#undef func_801F1FD0_StructS38
-#undef func_801F28C4
-#undef func_801F38B8
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef obj012RideToEnd_StructArg1
+#undef obj012RideToEnd_StructG
+#undef obj012RideToEnd_StructHi
+#undef obj012RideToEnd_StructMid
+#undef obj012RideToEnd_StructNode
+#undef obj012RideToEnd_StructObj
+#undef obj012RideToEnd_StructRawObj
+#undef obj012RideToEnd_StructS38
+#undef obj012Arrive
+#undef liftMoveAttached
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-#define D_801BBBF0 D_801BBBF0__func_801F1FD0
-#define D_801BBCD0 D_801BBCD0__func_801F1FD0
-#define D_8021AFD0 D_8021AFD0__func_801F1FD0
-#define GG ((func_801F1FD0_StructG *)&D_801BBBF0)
-#define gobjSetMidProc gobjSetMidProc__func_801F1FD0
-#define func_8012AAE8 func_8012AAE8__func_801F1FD0
-#define obj012Main_StructE0 obj012Main_StructE0__func_801F1FD0
-#define obj012Main_StructF obj012Main_StructF__func_801F1FD0
-#define obj012Main_StructG obj012Main_StructG__func_801F1FD0
-#define func_801F28C4 func_801F28C4__func_801F1FD0
-#define func_801F38B8 func_801F38B8__func_801F1FD0
-#define func_801F38B8_Base func_801F38B8_Base__func_801F1FD0
-#define func_801F38B8_Hi func_801F38B8_Hi__func_801F1FD0
-#define func_801F38B8_Lo func_801F38B8_Lo__func_801F1FD0
-#define func_801F38B8_Mid func_801F38B8_Mid__func_801F1FD0
-#define func_801F38B8_Node func_801F38B8_Node__func_801F1FD0
-#define func_801F38B8_Obj func_801F38B8_Obj__func_801F1FD0
+#define D_801BBBF0 D_801BBBF0__obj012RideToEnd
+#define D_801BBCD0 D_801BBCD0__obj012RideToEnd
+#define D_8021AFD0 D_8021AFD0__obj012RideToEnd
+#define GG ((obj012RideToEnd_StructG *)&D_801BBBF0)
+#define gobjSetMidProc gobjSetMidProc__obj012RideToEnd
+#define func_8012AAE8 func_8012AAE8__obj012RideToEnd
+#define obj012Main_StructE0 obj012Main_StructE0__obj012RideToEnd
+#define obj012Main_StructF obj012Main_StructF__obj012RideToEnd
+#define obj012Main_StructG obj012Main_StructG__obj012RideToEnd
+#define obj012Arrive obj012Arrive__obj012RideToEnd
+#define liftMoveAttached liftMoveAttached__obj012RideToEnd
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToEnd
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012RideToEnd
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012RideToEnd
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012RideToEnd
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToEnd
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToEnd
 #undef ABS
 #undef GG
 #undef D_801BBBF0
@@ -966,84 +966,84 @@ void func_801F1FD0(func_801F1FD0_StructObj *arg0, func_801F1FD0_StructArg1 *arg1
 #undef obj012Main_StructE0
 #undef obj012Main_StructF
 #undef obj012Main_StructG
-#undef func_801F28C4
-#undef func_801F38B8
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef obj012Arrive
+#undef liftMoveAttached
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 
-#define D_801BBBF0 D_801BBBF0__func_801F2438
-#define D_801BBCD0 D_801BBCD0__func_801F2438
-#define D_8021AFD0 D_8021AFD0__func_801F2438
-#define gobjSetMidProc gobjSetMidProc__func_801F2438
-#define func_8012AAE8 func_8012AAE8__func_801F2438
-#define func_801F28C4 func_801F28C4__func_801F2438
-#define func_801F38B8 func_801F38B8__func_801F2438
-#define func_801F38B8_Base func_801F38B8_Base__func_801F2438
-#define func_801F38B8_Hi func_801F38B8_Hi__func_801F2438
-#define func_801F38B8_Lo func_801F38B8_Lo__func_801F2438
-#define func_801F38B8_Mid func_801F38B8_Mid__func_801F2438
-#define func_801F38B8_Node func_801F38B8_Node__func_801F2438
-#define func_801F38B8_Obj func_801F38B8_Obj__func_801F2438
-struct func_801F38B8_Node {
+#define D_801BBBF0 D_801BBBF0__obj012RideToStart
+#define D_801BBCD0 D_801BBCD0__obj012RideToStart
+#define D_8021AFD0 D_8021AFD0__obj012RideToStart
+#define gobjSetMidProc gobjSetMidProc__obj012RideToStart
+#define func_8012AAE8 func_8012AAE8__obj012RideToStart
+#define obj012Arrive obj012Arrive__obj012RideToStart
+#define liftMoveAttached liftMoveAttached__obj012RideToStart
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToStart
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012RideToStart
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012RideToStart
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012RideToStart
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToStart
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToStart
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 extern s32 D_801BBCD0;
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
-void func_801F28C4(s32 arg0, s32 arg1);
-void func_801F38B8(f32 arg0);
+void obj012Arrive(s32 arg0, s32 arg1);
+void liftMoveAttached(f32 arg0);
 
 
-struct func_801F2438_StructPos {
+struct obj012RideToStart_StructPos {
     u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC;
     u8 pad10[2]; s16 unk12;
 };
-struct func_801F2438_StructMid {
-    u8 pad0[0x30]; struct func_801F2438_StructPos *unk30;
+struct obj012RideToStart_StructMid {
+    u8 pad0[0x30]; struct obj012RideToStart_StructPos *unk30;
 };
-struct func_801F2438_StructData {
+struct obj012RideToStart_StructData {
     u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; u32 unk14; u32 unk18;
 };
-struct func_801F2438_StructObj {
-    u8 pad0[0x24]; struct func_801F2438_StructMid *unk24;
-    u8 pad28[0x10]; struct func_801F2438_StructData *unk38;
+struct obj012RideToStart_StructObj {
+    u8 pad0[0x24]; struct obj012RideToStart_StructMid *unk24;
+    u8 pad28[0x10]; struct obj012RideToStart_StructData *unk38;
     u8 pad3C[0x64]; f32 unkA0; f32 unkA4;
 };
-struct func_801F2438_StructPair {
-    struct func_801F2438_StructMid *unk0, *unk4;
+struct obj012RideToStart_StructPair {
+    struct obj012RideToStart_StructMid *unk0, *unk4;
 };
-struct func_801F2438_StructGlobalMid {
-    u8 pad0[0x2C]; struct func_801F2438_StructPos *unk2C;
+struct obj012RideToStart_StructGlobalMid {
+    u8 pad0[0x2C]; struct obj012RideToStart_StructPos *unk2C;
 };
 extern s8 D_8021AFD0;
-#define POS ((struct func_801F2438_StructPos *)D_801BBBF0.unkE0->unk2C)
+#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -1055,90 +1055,90 @@ extern s8 D_8021AFD0;
 #undef POS
 #undef gobjSetMidProc
 #undef func_8012AAE8
-#undef func_801F28C4
-#undef func_801F38B8
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
-#define D_801BBBF0 D_801BBBF0__func_801F2438_9e8f80e5
-#define D_801BBCD0 D_801BBCD0__func_801F2438_9e8f80e5
-#define D_8021AFD0 D_8021AFD0__func_801F2438_9e8f80e5
-#define gobjSetMidProc gobjSetMidProc__func_801F2438_9e8f80e5
-#define func_8012AAE8 func_8012AAE8__func_801F2438_9e8f80e5
-#define func_801F2438_StructData func_801F2438_StructData__func_801F2438_9e8f80e5
-#define func_801F2438_StructGlobalMid func_801F2438_StructGlobalMid__func_801F2438_9e8f80e5
-#define func_801F2438_StructMid func_801F2438_StructMid__func_801F2438_9e8f80e5
-#define func_801F2438_StructObj func_801F2438_StructObj__func_801F2438_9e8f80e5
-#define func_801F2438_StructPair func_801F2438_StructPair__func_801F2438_9e8f80e5
-#define func_801F2438_StructPos func_801F2438_StructPos__func_801F2438_9e8f80e5
-#define func_801F28C4 func_801F28C4__func_801F2438_9e8f80e5
-#define func_801F38B8 func_801F38B8__func_801F2438_9e8f80e5
-#define func_801F38B8_Base func_801F38B8_Base__func_801F2438_9e8f80e5
-#define func_801F38B8_Hi func_801F38B8_Hi__func_801F2438_9e8f80e5
-#define func_801F38B8_Lo func_801F38B8_Lo__func_801F2438_9e8f80e5
-#define func_801F38B8_Mid func_801F38B8_Mid__func_801F2438_9e8f80e5
-#define func_801F38B8_Node func_801F38B8_Node__func_801F2438_9e8f80e5
-#define func_801F38B8_Obj func_801F38B8_Obj__func_801F2438_9e8f80e5
+#undef obj012Arrive
+#undef liftMoveAttached
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
+#define D_801BBBF0 D_801BBBF0__obj012RideToStart_9e8f80e5
+#define D_801BBCD0 D_801BBCD0__obj012RideToStart_9e8f80e5
+#define D_8021AFD0 D_8021AFD0__obj012RideToStart_9e8f80e5
+#define gobjSetMidProc gobjSetMidProc__obj012RideToStart_9e8f80e5
+#define func_8012AAE8 func_8012AAE8__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructData obj012RideToStart_StructData__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructGlobalMid obj012RideToStart_StructGlobalMid__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructMid obj012RideToStart_StructMid__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructObj obj012RideToStart_StructObj__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructPair obj012RideToStart_StructPair__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructPos obj012RideToStart_StructPos__obj012RideToStart_9e8f80e5
+#define obj012Arrive obj012Arrive__obj012RideToStart_9e8f80e5
+#define liftMoveAttached liftMoveAttached__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToStart_9e8f80e5
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-struct func_801F38B8_Node {
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 extern s32 D_801BBCD0;
 extern void gobjSetMidProc(void *, void *);
 extern s32 func_8012AAE8(void *, f32, f32, f32, f32);
-void func_801F28C4(s32 arg0, s32 arg1);
-void func_801F38B8(f32 arg0);
+void obj012Arrive(s32 arg0, s32 arg1);
+void liftMoveAttached(f32 arg0);
 
 
-struct func_801F2438_StructPos {
+struct obj012RideToStart_StructPos {
     u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC;
     u8 pad10[2]; s16 unk12;
 };
-struct func_801F2438_StructMid {
-    u8 pad0[0x30]; struct func_801F2438_StructPos *unk30;
+struct obj012RideToStart_StructMid {
+    u8 pad0[0x30]; struct obj012RideToStart_StructPos *unk30;
 };
-struct func_801F2438_StructData {
+struct obj012RideToStart_StructData {
     u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; u32 unk14; u32 unk18;
 };
-struct func_801F2438_StructObj {
-    u8 pad0[0x24]; struct func_801F2438_StructMid *unk24;
-    u8 pad28[0x10]; struct func_801F2438_StructData *unk38;
+struct obj012RideToStart_StructObj {
+    u8 pad0[0x24]; struct obj012RideToStart_StructMid *unk24;
+    u8 pad28[0x10]; struct obj012RideToStart_StructData *unk38;
     u8 pad3C[0x64]; f32 unkA0; f32 unkA4;
 };
-struct func_801F2438_StructPair {
-    struct func_801F2438_StructMid *unk0, *unk4;
+struct obj012RideToStart_StructPair {
+    struct obj012RideToStart_StructMid *unk0, *unk4;
 };
-struct func_801F2438_StructGlobalMid {
-    u8 pad0[0x2C]; struct func_801F2438_StructPos *unk2C;
+struct obj012RideToStart_StructGlobalMid {
+    u8 pad0[0x2C]; struct obj012RideToStart_StructPos *unk2C;
 };
 extern s8 D_8021AFD0;
-#define POS ((struct func_801F2438_StructPos *)D_801BBBF0.unkE0->unk2C)
+#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -1150,108 +1150,108 @@ extern s8 D_8021AFD0;
 #undef POS
 #undef gobjSetMidProc
 #undef func_8012AAE8
-#undef func_801F2438_StructData
-#undef func_801F2438_StructGlobalMid
-#undef func_801F2438_StructMid
-#undef func_801F2438_StructObj
-#undef func_801F2438_StructPair
-#undef func_801F2438_StructPos
-#undef func_801F28C4
-#undef func_801F38B8
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
-#define D_801BBBF0 D_801BBBF0__func_801F2438_a542b686
-#define D_801BBCD0 D_801BBCD0__func_801F2438_a542b686
-#define D_8021AFD0 D_8021AFD0__func_801F2438_a542b686
-#define gobjSetMidProc gobjSetMidProc__func_801F2438_a542b686
-#define func_8012AAE8 func_8012AAE8__func_801F2438_a542b686
-#define func_801F2438_StructData func_801F2438_StructData__func_801F2438_a542b686
-#define func_801F2438_StructGlobalMid func_801F2438_StructGlobalMid__func_801F2438_a542b686
-#define func_801F2438_StructMid func_801F2438_StructMid__func_801F2438_a542b686
-#define func_801F2438_StructObj func_801F2438_StructObj__func_801F2438_a542b686
-#define func_801F2438_StructPair func_801F2438_StructPair__func_801F2438_a542b686
-#define func_801F2438_StructPos func_801F2438_StructPos__func_801F2438_a542b686
-#define func_801F28C4 func_801F28C4__func_801F2438_a542b686
-#define func_801F38B8 func_801F38B8__func_801F2438_a542b686
-#define func_801F38B8_Base func_801F38B8_Base__func_801F2438_a542b686
-#define func_801F38B8_Hi func_801F38B8_Hi__func_801F2438_a542b686
-#define func_801F38B8_Lo func_801F38B8_Lo__func_801F2438_a542b686
-#define func_801F38B8_Mid func_801F38B8_Mid__func_801F2438_a542b686
-#define func_801F38B8_Node func_801F38B8_Node__func_801F2438_a542b686
-#define func_801F38B8_Obj func_801F38B8_Obj__func_801F2438_a542b686
+#undef obj012RideToStart_StructData
+#undef obj012RideToStart_StructGlobalMid
+#undef obj012RideToStart_StructMid
+#undef obj012RideToStart_StructObj
+#undef obj012RideToStart_StructPair
+#undef obj012RideToStart_StructPos
+#undef obj012Arrive
+#undef liftMoveAttached
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
+#define D_801BBBF0 D_801BBBF0__obj012RideToStart_a542b686
+#define D_801BBCD0 D_801BBCD0__obj012RideToStart_a542b686
+#define D_8021AFD0 D_8021AFD0__obj012RideToStart_a542b686
+#define gobjSetMidProc gobjSetMidProc__obj012RideToStart_a542b686
+#define func_8012AAE8 func_8012AAE8__obj012RideToStart_a542b686
+#define obj012RideToStart_StructData obj012RideToStart_StructData__obj012RideToStart_a542b686
+#define obj012RideToStart_StructGlobalMid obj012RideToStart_StructGlobalMid__obj012RideToStart_a542b686
+#define obj012RideToStart_StructMid obj012RideToStart_StructMid__obj012RideToStart_a542b686
+#define obj012RideToStart_StructObj obj012RideToStart_StructObj__obj012RideToStart_a542b686
+#define obj012RideToStart_StructPair obj012RideToStart_StructPair__obj012RideToStart_a542b686
+#define obj012RideToStart_StructPos obj012RideToStart_StructPos__obj012RideToStart_a542b686
+#define obj012Arrive obj012Arrive__obj012RideToStart_a542b686
+#define liftMoveAttached liftMoveAttached__obj012RideToStart_a542b686
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToStart_a542b686
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012RideToStart_a542b686
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012RideToStart_a542b686
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012RideToStart_a542b686
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToStart_a542b686
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToStart_a542b686
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
-struct func_801F38B8_Node {
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 extern void gobjSetMidProc(void *, void *);
-void func_801F28C4(s32 arg0, s32 arg1);
-void func_801F38B8(f32 arg0);
+void obj012Arrive(s32 arg0, s32 arg1);
+void liftMoveAttached(f32 arg0);
 
 
-struct func_801F2438_StructPos {
+struct obj012RideToStart_StructPos {
     u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC;
     u8 pad10[2]; s16 unk12;
 };
-struct func_801F2438_StructMid {
-    u8 pad0[0x30]; struct func_801F2438_StructPos *unk30;
+struct obj012RideToStart_StructMid {
+    u8 pad0[0x30]; struct obj012RideToStart_StructPos *unk30;
 };
-struct func_801F2438_StructData {
+struct obj012RideToStart_StructData {
     u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; u32 unk14; u32 unk18;
 };
-struct func_801F2438_StructObj {
-    u8 pad0[0x24]; struct func_801F2438_StructMid *unk24;
-    u8 pad28[0x10]; struct func_801F2438_StructData *unk38;
+struct obj012RideToStart_StructObj {
+    u8 pad0[0x24]; struct obj012RideToStart_StructMid *unk24;
+    u8 pad28[0x10]; struct obj012RideToStart_StructData *unk38;
     u8 pad3C[0x64]; f32 unkA0; f32 unkA4;
 };
-struct func_801F2438_StructPair {
-    struct func_801F2438_StructMid *unk0, *unk4;
+struct obj012RideToStart_StructPair {
+    struct obj012RideToStart_StructMid *unk0, *unk4;
 };
-struct func_801F2438_StructGlobalMid {
-    u8 pad0[0x2C]; struct func_801F2438_StructPos *unk2C;
+struct obj012RideToStart_StructGlobalMid {
+    u8 pad0[0x2C]; struct obj012RideToStart_StructPos *unk2C;
 };
 extern s32 D_801BBCD0;
 extern s8 D_8021AFD0;
 extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
-#define POS ((struct func_801F2438_StructPos *)D_801BBBF0.unkE0->unk2C)
+#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
 
-void func_801F2438(struct func_801F2438_StructObj *arg0, struct func_801F2438_StructPair *arg1) {
+void obj012RideToStart(struct obj012RideToStart_StructObj *arg0, struct obj012RideToStart_StructPair *arg1) {
     f32 rate;
     f32 speed;
     f32 low;
     s32 temp_t0;
     s16 temp_t1;
     s16 temp_v0;
-    struct func_801F2438_StructData *temp_v1;
-    struct func_801F2438_StructPos *var_a2;
+    struct obj012RideToStart_StructData *temp_v1;
+    struct obj012RideToStart_StructPos *var_a2;
     u32 value;
 
     if (arg0->unkA4 == 0.0) {
@@ -1278,8 +1278,8 @@ void func_801F2438(struct func_801F2438_StructObj *arg0, struct func_801F2438_St
     }
     if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, (f32)((f32)temp_v1->unk8 / 10.0 + 0.5), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = (f32)arg0->unk38->unk8 / 10.0 + 0.5;
-        (*(struct func_801F2438_StructGlobalMid **)&D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
-        gobjSetMidProc(arg0, func_801F28C4);
+        (*(struct obj012RideToStart_StructGlobalMid **)&D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
+        gobjSetMidProc(arg0, obj012Arrive);
     } else {
         POS->unk8 = (arg0->unk24->unk30->unk8 - arg0->unkA0) + 1.0;
     }
@@ -1303,7 +1303,7 @@ void func_801F2438(struct func_801F2438_StructObj *arg0, struct func_801F2438_St
     if ((arg0->unk38->unk18 >> 8) & 0xFF) {
         arg1->unk4->unk30->unk8 = arg1->unk0->unk30->unk8 - 2.0;
     }
-    func_801F38B8(arg0->unk24->unk30->unk8);
+    liftMoveAttached(arg0->unk24->unk30->unk8);
 }
 #undef ABS
 #undef POS
@@ -1313,42 +1313,42 @@ void func_801F2438(struct func_801F2438_StructObj *arg0, struct func_801F2438_St
 #undef D_8021AFD0
 #undef gobjSetMidProc
 #undef func_8012AAE8
-#undef func_801F2438_StructData
-#undef func_801F2438_StructGlobalMid
-#undef func_801F2438_StructMid
-#undef func_801F2438_StructObj
-#undef func_801F2438_StructPair
-#undef func_801F2438_StructPos
-#undef func_801F28C4
-#undef func_801F38B8
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef obj012RideToStart_StructData
+#undef obj012RideToStart_StructGlobalMid
+#undef obj012RideToStart_StructMid
+#undef obj012RideToStart_StructObj
+#undef obj012RideToStart_StructPair
+#undef obj012RideToStart_StructPos
+#undef obj012Arrive
+#undef liftMoveAttached
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-#define D_801BBBF0 D_801BBBF0__func_801F2438_9e8f80e5
-#define D_801BBCD0 D_801BBCD0__func_801F2438_9e8f80e5
-#define D_8021AFD0 D_8021AFD0__func_801F2438_9e8f80e5
-#define POS ((struct func_801F2438_StructPos *)D_801BBBF0.unkE0->unk2C)
-#define gobjSetMidProc gobjSetMidProc__func_801F2438_9e8f80e5
-#define func_8012AAE8 func_8012AAE8__func_801F2438_9e8f80e5
-#define func_801F2438_StructData func_801F2438_StructData__func_801F2438_9e8f80e5
-#define func_801F2438_StructGlobalMid func_801F2438_StructGlobalMid__func_801F2438_9e8f80e5
-#define func_801F2438_StructMid func_801F2438_StructMid__func_801F2438_9e8f80e5
-#define func_801F2438_StructObj func_801F2438_StructObj__func_801F2438_9e8f80e5
-#define func_801F2438_StructPair func_801F2438_StructPair__func_801F2438_9e8f80e5
-#define func_801F2438_StructPos func_801F2438_StructPos__func_801F2438_9e8f80e5
-#define func_801F28C4 func_801F28C4__func_801F2438_9e8f80e5
-#define func_801F38B8 func_801F38B8__func_801F2438_9e8f80e5
-#define func_801F38B8_Base func_801F38B8_Base__func_801F2438_9e8f80e5
-#define func_801F38B8_Hi func_801F38B8_Hi__func_801F2438_9e8f80e5
-#define func_801F38B8_Lo func_801F38B8_Lo__func_801F2438_9e8f80e5
-#define func_801F38B8_Mid func_801F38B8_Mid__func_801F2438_9e8f80e5
-#define func_801F38B8_Node func_801F38B8_Node__func_801F2438_9e8f80e5
-#define func_801F38B8_Obj func_801F38B8_Obj__func_801F2438_9e8f80e5
+#define D_801BBBF0 D_801BBBF0__obj012RideToStart_9e8f80e5
+#define D_801BBCD0 D_801BBCD0__obj012RideToStart_9e8f80e5
+#define D_8021AFD0 D_8021AFD0__obj012RideToStart_9e8f80e5
+#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
+#define gobjSetMidProc gobjSetMidProc__obj012RideToStart_9e8f80e5
+#define func_8012AAE8 func_8012AAE8__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructData obj012RideToStart_StructData__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructGlobalMid obj012RideToStart_StructGlobalMid__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructMid obj012RideToStart_StructMid__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructObj obj012RideToStart_StructObj__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructPair obj012RideToStart_StructPair__obj012RideToStart_9e8f80e5
+#define obj012RideToStart_StructPos obj012RideToStart_StructPos__obj012RideToStart_9e8f80e5
+#define obj012Arrive obj012Arrive__obj012RideToStart_9e8f80e5
+#define liftMoveAttached liftMoveAttached__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToStart_9e8f80e5
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToStart_9e8f80e5
 #undef ABS
 #undef POS
 #undef ANG
@@ -1357,36 +1357,36 @@ void func_801F2438(struct func_801F2438_StructObj *arg0, struct func_801F2438_St
 #undef D_8021AFD0
 #undef gobjSetMidProc
 #undef func_8012AAE8
-#undef func_801F2438_StructData
-#undef func_801F2438_StructGlobalMid
-#undef func_801F2438_StructMid
-#undef func_801F2438_StructObj
-#undef func_801F2438_StructPair
-#undef func_801F2438_StructPos
-#undef func_801F28C4
-#undef func_801F38B8
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef obj012RideToStart_StructData
+#undef obj012RideToStart_StructGlobalMid
+#undef obj012RideToStart_StructMid
+#undef obj012RideToStart_StructObj
+#undef obj012RideToStart_StructPair
+#undef obj012RideToStart_StructPos
+#undef obj012Arrive
+#undef liftMoveAttached
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 #define ANG(x) (((x) & 0x1000) ? (((x) & 0x1FFF) - 0x2000) : ((x) & 0x1FFF))
-#define D_801BBBF0 D_801BBBF0__func_801F2438
-#define D_801BBCD0 D_801BBCD0__func_801F2438
-#define D_8021AFD0 D_8021AFD0__func_801F2438
-#define POS ((struct func_801F2438_StructPos *)D_801BBBF0.unkE0->unk2C)
-#define gobjSetMidProc gobjSetMidProc__func_801F2438
-#define func_8012AAE8 func_8012AAE8__func_801F2438
-#define func_801F28C4 func_801F28C4__func_801F2438
-#define func_801F38B8 func_801F38B8__func_801F2438
-#define func_801F38B8_Base func_801F38B8_Base__func_801F2438
-#define func_801F38B8_Hi func_801F38B8_Hi__func_801F2438
-#define func_801F38B8_Lo func_801F38B8_Lo__func_801F2438
-#define func_801F38B8_Mid func_801F38B8_Mid__func_801F2438
-#define func_801F38B8_Node func_801F38B8_Node__func_801F2438
-#define func_801F38B8_Obj func_801F38B8_Obj__func_801F2438
+#define D_801BBBF0 D_801BBBF0__obj012RideToStart
+#define D_801BBCD0 D_801BBCD0__obj012RideToStart
+#define D_8021AFD0 D_8021AFD0__obj012RideToStart
+#define POS ((struct obj012RideToStart_StructPos *)D_801BBBF0.unkE0->unk2C)
+#define gobjSetMidProc gobjSetMidProc__obj012RideToStart
+#define func_8012AAE8 func_8012AAE8__obj012RideToStart
+#define obj012Arrive obj012Arrive__obj012RideToStart
+#define liftMoveAttached liftMoveAttached__obj012RideToStart
+#define liftMoveAttached_Base liftMoveAttached_Base__obj012RideToStart
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj012RideToStart
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj012RideToStart
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj012RideToStart
+#define liftMoveAttached_Node liftMoveAttached_Node__obj012RideToStart
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj012RideToStart
 #undef POS
 #undef ANG
 #undef ABS
@@ -1395,39 +1395,39 @@ void func_801F2438(struct func_801F2438_StructObj *arg0, struct func_801F2438_St
 #undef D_8021AFD0
 #undef gobjSetMidProc
 #undef func_8012AAE8
-#undef func_801F28C4
-#undef func_801F38B8
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef obj012Arrive
+#undef liftMoveAttached
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 
 
 extern void gobjSetMidProc(s32, void *);
 extern void sndPlay(s32);
 extern s32 func_801518D4(u8, u8, s32);
-extern void func_801F290C();
+extern void obj012WaitPlayerOff();
 
-void func_801F28C4(s32 arg0, s32 arg1) {
+void obj012Arrive(s32 arg0, s32 arg1) {
     sndPlay(0x1FC);
     func_801518D4(0, 7, 6);
-    gobjSetMidProc(arg0, func_801F290C);
+    gobjSetMidProc(arg0, obj012WaitPlayerOff);
 }
 
-struct func_801F290C_S { u8 pad0[0x4]; f32 f4; u8 pad8[4]; f32 fC; };
-struct func_801F290C_A { u8 pad0[0x14]; u32 u14; };
-struct func_801F290C_B { u8 pad0[0x30]; struct func_801F290C_S *u30; };
-struct func_801F290C_O { u8 pad0[0x24]; struct func_801F290C_B *u24; u8 pad28[0x10]; struct func_801F290C_A *u38; u8 pad3C_[0x64]; f32 unkA0; f32 unkA4; };
-struct func_801F290C_G { u8 pad0[0x24]; s32 u24; u8 u28; u8 pad29[0xB7]; struct { u8 pad[0x2C]; struct func_801F290C_S *u2C; } *uE0; };
-struct func_801F38B8_Base;
-extern struct func_801F38B8_Base D_801BBBF0;
-#define G ((struct func_801F290C_G *)&D_801BBBF0)
+struct obj012WaitPlayerOff_S { u8 pad0[0x4]; f32 f4; u8 pad8[4]; f32 fC; };
+struct obj012WaitPlayerOff_A { u8 pad0[0x14]; u32 u14; };
+struct obj012WaitPlayerOff_B { u8 pad0[0x30]; struct obj012WaitPlayerOff_S *u30; };
+struct obj012WaitPlayerOff_O { u8 pad0[0x24]; struct obj012WaitPlayerOff_B *u24; u8 pad28[0x10]; struct obj012WaitPlayerOff_A *u38; u8 pad3C_[0x64]; f32 unkA0; f32 unkA4; };
+struct obj012WaitPlayerOff_G { u8 pad0[0x24]; s32 u24; u8 u28; u8 pad29[0xB7]; struct { u8 pad[0x2C]; struct obj012WaitPlayerOff_S *u2C; } *uE0; };
+struct liftMoveAttached_Base;
+extern struct liftMoveAttached_Base D_801BBBF0;
+#define G ((struct obj012WaitPlayerOff_G *)&D_801BBBF0)
 #define obj012Main obj012Main__decl30
 extern u8 obj012Main[];
-void func_801F290C(struct func_801F290C_O *arg0, s32 arg1) {
-    struct func_801F290C_S *v0;
+void obj012WaitPlayerOff(struct obj012WaitPlayerOff_O *arg0, s32 arg1) {
+    struct obj012WaitPlayerOff_S *v0;
     u32 v1;
     f64 r;
     G->u24 = 0;
@@ -1446,36 +1446,36 @@ void func_801F290C(struct func_801F290C_O *arg0, s32 arg1) {
 #undef obj012Main
 
 
-struct func_801F2A20_Struct30 {
+struct obj012MoveToEnd_Struct30 {
     u8 pad0[4];
     s32 unk4;
     f32 unk8;
     s32 unkC;
 };
-struct func_801F2A20_Struct24 {
+struct obj012MoveToEnd_Struct24 {
     u8 pad0[0x30];
-    struct func_801F2A20_Struct30 *unk30;
+    struct obj012MoveToEnd_Struct30 *unk30;
 };
-struct func_801F2A20_Struct38 {
+struct obj012MoveToEnd_Struct38 {
     u8 pad0[0x10];
     u32 unk10;
     u8 pad14[4];
     u32 unk18;
 };
-struct func_801F2A20_Arg0 {
+struct obj012MoveToEnd_Arg0 {
     u8 pad0[0x24];
-    struct func_801F2A20_Struct24 *unk24;
+    struct obj012MoveToEnd_Struct24 *unk24;
     u8 pad28[0x10];
-    struct func_801F2A20_Struct38 *unk38;
+    struct obj012MoveToEnd_Struct38 *unk38;
 };
-struct func_801F2A20_Arg1 {
-    struct func_801F2A20_Struct24 *unk0;
-    struct func_801F2A20_Struct24 *unk4;
+struct obj012MoveToEnd_Arg1 {
+    struct obj012MoveToEnd_Struct24 *unk0;
+    struct obj012MoveToEnd_Struct24 *unk4;
 };
 extern s32 func_8012AAE8(void *, s32, f32, s32, f32);
 
-void func_801F2A20(struct func_801F2A20_Arg0 *arg0, struct func_801F2A20_Arg1 *arg1) {
-    struct func_801F2A20_Struct30 *p;
+void obj012MoveToEnd(struct obj012MoveToEnd_Arg0 *arg0, struct obj012MoveToEnd_Arg1 *arg1) {
+    struct obj012MoveToEnd_Struct30 *p;
     u32 v;
 
     p = arg0->unk24->unk30;
@@ -1491,17 +1491,17 @@ void func_801F2A20(struct func_801F2A20_Arg0 *arg0, struct func_801F2A20_Arg1 *a
 }
 
 
-struct func_801F2B44_Struct1 {
+struct obj012MoveToStart_Struct1 {
     u8 pad0[4];
     s32 unk4;
     u8 pad8[4];
     s32 unkC;
 };
-struct func_801F2B44_Struct2 {
+struct obj012MoveToStart_Struct2 {
     u8 pad0[8];
     f32 unk8;
 };
-struct func_801F2B44_Struct3 {
+struct obj012MoveToStart_Struct3 {
     u8 pad0[8];
     s16 unk8;
     u8 padA[6];
@@ -1509,57 +1509,57 @@ struct func_801F2B44_Struct3 {
     u8 pad14[4];
     u32 unk18;
 };
-struct func_801F2B44_Struct4 {
+struct obj012MoveToStart_Struct4 {
     u8 pad0[0x30];
     void *unk30;
 };
-struct func_801F2B44_Struct0 {
+struct obj012MoveToStart_Struct0 {
     u8 pad0[0x24];
-    struct func_801F2B44_Struct4 *unk24;
+    struct obj012MoveToStart_Struct4 *unk24;
     u8 pad28[0x10];
-    struct func_801F2B44_Struct3 *unk38;
+    struct obj012MoveToStart_Struct3 *unk38;
 };
 
-void func_801F2B44(struct func_801F2B44_Struct0 *arg0, void *arg1) {
-    struct func_801F2B44_Struct1 *v = (struct func_801F2B44_Struct1 *)arg0->unk24->unk30;
+void obj012MoveToStart(struct obj012MoveToStart_Struct0 *arg0, void *arg1) {
+    struct obj012MoveToStart_Struct1 *v = (struct obj012MoveToStart_Struct1 *)arg0->unk24->unk30;
     if (func_8012AAE8(arg0, v->unk4, (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5), v->unkC, (f32)(arg0->unk38->unk10 & 0xFFFF)) == 0) {
-        ((struct func_801F2B44_Struct2 *)arg0->unk24->unk30)->unk8 = (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5);
+        ((struct obj012MoveToStart_Struct2 *)arg0->unk24->unk30)->unk8 = (f32)(((f64)(f32)arg0->unk38->unk8 / 10.0) + 0.5);
         gobjSetMidProc((s32)arg0, obj012Main);
     }
     if ((arg0->unk38->unk18 >> 8) & 0xFF) {
         void **p = (void **)arg1;
-        ((struct func_801F2B44_Struct2 *)((struct func_801F2B44_Struct4 *)p[1])->unk30)->unk8 = ((struct func_801F2B44_Struct2 *)((struct func_801F2B44_Struct4 *)p[0])->unk30)->unk8;
+        ((struct obj012MoveToStart_Struct2 *)((struct obj012MoveToStart_Struct4 *)p[1])->unk30)->unk8 = ((struct obj012MoveToStart_Struct2 *)((struct obj012MoveToStart_Struct4 *)p[0])->unk30)->unk8;
     }
 }
 
-struct func_801F38B8_Node {
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
 
 struct obj050Init_Struct3 { u8 pad0[0x8]; s16 unk8; u8 pad9[2]; u8 pad1[0x4]; u32 unk10; u8 pad2[4]; u32 unk18; };
-struct obj050Init_Struct2 { u8 pad0[0x30]; struct func_801F38B8_Node *unk30; };
+struct obj050Init_Struct2 { u8 pad0[0x30]; struct liftMoveAttached_Node *unk30; };
 struct obj050Init_Struct1 { u8 pad0[0x24]; s32 unk24; u8 pad1[4]; u32 unk2C; };
 struct obj050Init_Struct0 {
     u8 pad0[0x24];
@@ -1579,7 +1579,7 @@ struct obj050Init_Struct0 {
     f32 unkA0;
     f32 unkA4;
 };
-struct obj050Init_Struct4 { u8 pad0[0x30]; struct func_801F38B8_Node *unk30; };
+struct obj050Init_Struct4 { u8 pad0[0x30]; struct liftMoveAttached_Node *unk30; };
 struct obj050Init_Struct5 { u8 pad0[0x24]; s32 unk24; u8 pad28[8]; s32 unk30; u8 pad34[0x18]; u8 unk4C; u8 unk4D; u8 unk4E; u8 unk4F; };
 struct obj050Init_Struct6 { struct obj050Init_Struct5 *pad0[0xC]; };
 struct obj050Init_Struct7 { u8 pad0[0x30]; struct obj050Init_Struct5 *unk30; };
@@ -1636,22 +1636,22 @@ void obj050Init(struct obj050Init_Struct0 *arg0, struct obj050Init_Struct7 **arg
 }
 #undef obj050Main
 
-#define func_801F2FF0 func_801F2FF0__obj050Main
-#define func_801F3610 func_801F3610__obj050Main
-#define func_801F38B8_Hi func_801F38B8_Hi__obj050Main
-#define func_801F38B8_Node func_801F38B8_Node__obj050Main
-struct func_801F38B8_Node {
+#define obj050RideToStart obj050RideToStart__obj050Main
+#define obj050MoveToEnd obj050MoveToEnd__obj050Main
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj050Main
+#define liftMoveAttached_Node liftMoveAttached_Node__obj050Main
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-extern void func_801F3610();
-extern void func_801F2FF0();
+extern void obj050MoveToEnd();
+extern void obj050RideToStart();
 struct obj050Main_Struct2 { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; u32 unk14; };
-struct obj050Main_Struct1 { u8 pad0[0x24]; struct func_801F38B8_Hi *unk24; u8 pad28[0x10]; struct obj050Main_Struct2 *unk38; };
+struct obj050Main_Struct1 { u8 pad0[0x24]; struct liftMoveAttached_Hi *unk24; u8 pad28[0x10]; struct obj050Main_Struct2 *unk38; };
 struct obj050Main_StructD { u8 pad0[4]; u16 unk4; u8 pad6[0x1E]; void *unk24; u8 unk28; };
 #define B ((struct obj050Main_StructD *)&D_801BBBF0)
 void obj050Main(struct obj050Main_Struct1 *arg0, s32 arg1) {
@@ -1662,82 +1662,82 @@ void obj050Main(struct obj050Main_Struct1 *arg0, s32 arg1) {
         if (B->unk4 != 0xD) {
             sndPlay(0x1FA);
         }
-        gobjSetMidProc((s32)arg0, func_801F3610);
+        gobjSetMidProc((s32)arg0, obj050MoveToEnd);
         return;
     }
     if (t == (f64)(f32)(s16)(arg0->unk38->unk10 >> 16) + 0.5 && (void *)arg0 == B->unk24) {
         sndPlay(0x1FA);
         func_801518D4(0, 7, 6);
-        gobjSetMidProc((s32)arg0, func_801F2FF0);
+        gobjSetMidProc((s32)arg0, obj050RideToStart);
     }
 }
 #undef B
-#undef func_801F2FF0
-#undef func_801F3610
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Node
+#undef obj050RideToStart
+#undef obj050MoveToEnd
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Node
 
-#define D_801BBBF0 D_801BBBF0__func_801F2FF0
-#define D_8021AFD0 D_8021AFD0__func_801F2FF0
-#define gobjSetMidProc gobjSetMidProc__func_801F2FF0
-#define func_801F3430 func_801F3430__func_801F2FF0
-#define func_801F38B8 func_801F38B8__func_801F2FF0
-#define func_801F38B8_Base func_801F38B8_Base__func_801F2FF0
-#define func_801F38B8_Hi func_801F38B8_Hi__func_801F2FF0
-#define func_801F38B8_Lo func_801F38B8_Lo__func_801F2FF0
-#define func_801F38B8_Mid func_801F38B8_Mid__func_801F2FF0
-#define func_801F38B8_Node func_801F38B8_Node__func_801F2FF0
-#define func_801F38B8_Obj func_801F38B8_Obj__func_801F2FF0
+#define D_801BBBF0 D_801BBBF0__obj050RideToStart
+#define D_8021AFD0 D_8021AFD0__obj050RideToStart
+#define gobjSetMidProc gobjSetMidProc__obj050RideToStart
+#define func_801F3430 func_801F3430__obj050RideToStart
+#define liftMoveAttached liftMoveAttached__obj050RideToStart
+#define liftMoveAttached_Base liftMoveAttached_Base__obj050RideToStart
+#define liftMoveAttached_Hi liftMoveAttached_Hi__obj050RideToStart
+#define liftMoveAttached_Lo liftMoveAttached_Lo__obj050RideToStart
+#define liftMoveAttached_Mid liftMoveAttached_Mid__obj050RideToStart
+#define liftMoveAttached_Node liftMoveAttached_Node__obj050RideToStart
+#define liftMoveAttached_Obj liftMoveAttached_Obj__obj050RideToStart
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 #define ABS(x) ((x) < 0 ? -(x) : (x))
-struct func_801F38B8_Node {
+struct liftMoveAttached_Node {
     u8 pad0[0x8];
     f32 unk8;
 };
-struct func_801F38B8_Mid {
+struct liftMoveAttached_Mid {
     u8 pad0[0x2C];
-    struct func_801F38B8_Node *unk2C;
+    struct liftMoveAttached_Node *unk2C;
 };
-struct func_801F38B8_Hi {
+struct liftMoveAttached_Hi {
     u8 pad0[0x30];
-    struct func_801F38B8_Node *unk30;
+    struct liftMoveAttached_Node *unk30;
 };
-struct func_801F38B8_Lo {
+struct liftMoveAttached_Lo {
     u8 pad0[0x24];
-    struct func_801F38B8_Hi *unk24;
+    struct liftMoveAttached_Hi *unk24;
 };
-struct func_801F38B8_Obj {
+struct liftMoveAttached_Obj {
     u8 pad0[0x64];
-    struct func_801F38B8_Lo *unk64;
+    struct liftMoveAttached_Lo *unk64;
 };
-struct func_801F38B8_Base {
+struct liftMoveAttached_Base {
     u8 pad0[0xDC];
-    struct func_801F38B8_Obj *unkDC;
-    struct func_801F38B8_Mid *unkE0;
+    struct liftMoveAttached_Obj *unkDC;
+    struct liftMoveAttached_Mid *unkE0;
 };
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 extern s8 D_8021AFD0;
 extern void gobjSetMidProc(void *, void *);
 void func_801F3430(void *arg0, void *arg1);
-void func_801F38B8(f32 arg0);
+void liftMoveAttached(f32 arg0);
 
 
-struct func_801F2FF0_StructPos { u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC; u8 pad10[2]; s16 unk12; };
-struct func_801F2FF0_StructMid { u8 pad0[0x30]; struct func_801F2FF0_StructPos *unk30; };
-struct func_801F2FF0_StructData { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; s32 unk14; };
-struct func_801F2FF0_StructObj { u8 pad0[0x24]; struct func_801F2FF0_StructMid *unk24; u8 pad28[0x10]; struct func_801F2FF0_StructData *unk38; u8 pad3C[0x64]; f32 unkA0; f32 unkA4; };
-struct func_801F2FF0_StructGlobal { u8 pad0[0x2C]; struct func_801F2FF0_StructPos *unk2C; };
+struct obj050RideToStart_StructPos { u8 pad0[4]; s32 unk4; f32 unk8; s32 unkC; u8 pad10[2]; s16 unk12; };
+struct obj050RideToStart_StructMid { u8 pad0[0x30]; struct obj050RideToStart_StructPos *unk30; };
+struct obj050RideToStart_StructData { u8 pad0[8]; s16 unk8; u8 padA[6]; u32 unk10; s32 unk14; };
+struct obj050RideToStart_StructObj { u8 pad0[0x24]; struct obj050RideToStart_StructMid *unk24; u8 pad28[0x10]; struct obj050RideToStart_StructData *unk38; u8 pad3C[0x64]; f32 unkA0; f32 unkA4; };
+struct obj050RideToStart_StructGlobal { u8 pad0[0x2C]; struct obj050RideToStart_StructPos *unk2C; };
 
 #define WRAP(x) (((x) & 0x1000) ? ((x) & 0x1FFF) - 0x2000 : ((x) & 0x1FFF))
 #define ABS(x) (((x) < 0) ? -(x) : (x))
 #define H(d) ((f32)(d)->unk8 / 10.0 + 0.5)
 #define SPD(d) ((f32)((d)->unk10 & 0xFFFF))
-#define P ((struct func_801F2FF0_StructPos *) D_801BBBF0.unkE0->unk2C)
+#define P ((struct obj050RideToStart_StructPos *) D_801BBBF0.unkE0->unk2C)
 
-void func_801F2FF0(struct func_801F2FF0_StructObj *arg0, s32 arg1) {
+void obj050RideToStart(struct obj050RideToStart_StructObj *arg0, s32 arg1) {
     s16 temp_t1;
     s16 temp_v0_2;
-    struct func_801F2FF0_StructData *d;
+    struct obj050RideToStart_StructData *d;
 
     if (arg0->unkA4 == 0.0) {
         d = arg0->unk38;
@@ -1757,7 +1757,7 @@ void func_801F2FF0(struct func_801F2FF0_StructObj *arg0, s32 arg1) {
     }
     if (func_8012AAE8(arg0, arg0->unk24->unk30->unk4, H(d), arg0->unk24->unk30->unkC, arg0->unkA0) == 0) {
         arg0->unk24->unk30->unk8 = H(arg0->unk38);
-        ((struct func_801F2FF0_StructGlobal *) D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
+        ((struct obj050RideToStart_StructGlobal *) D_801BBCD0)->unk2C->unk8 = arg0->unk24->unk30->unk8 + 1.0;
         gobjSetMidProc(arg0, func_801F3430);
     } else {
         D_801BBBF0.unkE0->unk2C->unk8 = (arg0->unk24->unk30->unk8 - arg0->unkA0) + 1.0;
@@ -1776,7 +1776,7 @@ void func_801F2FF0(struct func_801F2FF0_StructObj *arg0, s32 arg1) {
         P->unk12 = temp_t1;
         D_8021AFD0 = 0;
     }
-    func_801F38B8(arg0->unk24->unk30->unk8);
+    liftMoveAttached(arg0->unk24->unk30->unk8);
 }
 #undef ABS
 #undef WRAP
@@ -1787,17 +1787,17 @@ void func_801F2FF0(struct func_801F2FF0_StructObj *arg0, s32 arg1) {
 #undef D_8021AFD0
 #undef gobjSetMidProc
 #undef func_801F3430
-#undef func_801F38B8
-#undef func_801F38B8_Base
-#undef func_801F38B8_Hi
-#undef func_801F38B8_Lo
-#undef func_801F38B8_Mid
-#undef func_801F38B8_Node
-#undef func_801F38B8_Obj
+#undef liftMoveAttached
+#undef liftMoveAttached_Base
+#undef liftMoveAttached_Hi
+#undef liftMoveAttached_Lo
+#undef liftMoveAttached_Mid
+#undef liftMoveAttached_Node
+#undef liftMoveAttached_Obj
 
 
 extern u16 D_801BBBF4;
-extern void func_801F34FC();
+extern void obj050WaitPlayerOff();
 
 typedef struct func_801F3430_Arg0 {
     u8 pad0[0x24];
@@ -1815,13 +1815,13 @@ void func_801F3430(func_801F3430_Arg0 *arg0, void *arg1) {
         sndPlay(0x1FC);
         func_801518D4(0, 7, 6);
     }
-    gobjSetMidProc(arg0, func_801F34FC);
+    gobjSetMidProc(arg0, obj050WaitPlayerOff);
 }
 
 
-void func_801F34FC(struct func_801F290C_O *arg0, s32 arg1) {
-    struct func_801F290C_S *s;
-    struct func_801F290C_S *p;
+void obj050WaitPlayerOff(struct obj012WaitPlayerOff_O *arg0, s32 arg1) {
+    struct obj012WaitPlayerOff_S *s;
+    struct obj012WaitPlayerOff_S *p;
     f64 r;
     f64 x;
     f64 c;
@@ -1841,11 +1841,11 @@ void func_801F34FC(struct func_801F290C_O *arg0, s32 arg1) {
     gobjSetMidProc((s32)arg0, obj050Main);
 }
 
-#define gobjSetMidProc gobjSetMidProc__func_801F3610
-#define func_801F2A20_Struct30 func_801F2A20_Struct30__func_801F3610
-#define func_801F3430 func_801F3430__func_801F3610
+#define gobjSetMidProc gobjSetMidProc__obj050MoveToEnd
+#define obj012MoveToEnd_Struct30 obj012MoveToEnd_Struct30__obj050MoveToEnd
+#define func_801F3430 func_801F3430__obj050MoveToEnd
 extern void gobjSetMidProc(void *, void *);
-struct func_801F2A20_Struct30 {
+struct obj012MoveToEnd_Struct30 {
     u8 pad0[4];
     s32 unk4;
     f32 unk8;
@@ -1854,28 +1854,28 @@ struct func_801F2A20_Struct30 {
 void func_801F3430(void *arg0, void *arg1);
 
 
-struct func_801F3610_S38 {
+struct obj050MoveToEnd_S38 {
     u8 pad0[8];
     s16 unk8;
     u8 padA[6];
     u32 unk10;
 };
-struct func_801F3610_S24 {
+struct obj050MoveToEnd_S24 {
     u8 pad0[0x30];
-    struct func_801F2A20_Struct30 *unk30;
+    struct obj012MoveToEnd_Struct30 *unk30;
 };
-struct func_801F3610_Arg {
+struct obj050MoveToEnd_Arg {
     u8 pad0[0x24];
-    struct func_801F3610_S24 *unk24;
+    struct obj050MoveToEnd_S24 *unk24;
     u8 pad28[0x10];
-    struct func_801F3610_S38 *unk38;
+    struct obj050MoveToEnd_S38 *unk38;
     u8 pad3C[0x64];
     f32 unkA0;
     f32 unkA4;
 };
 
-void func_801F3610(struct func_801F3610_Arg *arg0, s32 arg1) {
-    struct func_801F3610_S38 *v1;
+void obj050MoveToEnd(struct obj050MoveToEnd_Arg *arg0, s32 arg1) {
+    struct obj050MoveToEnd_S38 *v1;
     f32 a;
     f32 u;
     f32 q;
@@ -1908,7 +1908,7 @@ void func_801F3610(struct func_801F3610_Arg *arg0, s32 arg1) {
     }
 }
 #undef gobjSetMidProc
-#undef func_801F2A20_Struct30
+#undef obj012MoveToEnd_Struct30
 #undef func_801F3430
 
 
@@ -1919,8 +1919,8 @@ void func_801F3610(struct func_801F3610_Arg *arg0, s32 arg1) {
 
 
 
-void func_801F38B8(f32 arg0) {
-    struct func_801F38B8_Lo *temp_v0;
+void liftMoveAttached(f32 arg0) {
+    struct liftMoveAttached_Lo *temp_v0;
 
     temp_v0 = D_801BBBF0.unkDC->unk64;
     if (temp_v0 != NULL) {

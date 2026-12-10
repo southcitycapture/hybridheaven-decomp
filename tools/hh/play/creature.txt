@@ -1,5 +1,6 @@
 # A creature battle against each opponent kind but 0x51 (battle.txt's, file059): battle.txt's input to frame 4400,
-# with the opponent's kind held at $V over frames 3452-3479, so that file011's func_8022AF94 loads that kind's
+# with the opponent's kind held at $V over frames 3424-3479 (from the frame after the creature object exists, so
+# file011's func_8022CAFC takes the kind's own stats at 3438: docs/CREATURE_HANGS.md), so that file011's func_8022AF94 loads that kind's
 # creature overlay at 3480 (0x50 -> file058, 0x52 -> file060, ...; with 0x51 the 41 kinds load the 41 files 058-098)
 # and the battle runs its code (file011's func_80229524 makes the kind's objects from the overlay's descriptors,
 # func_8022ABD8 calls its entry). The 'enemy' poke is a debug jump like 'warp'; the opponent's model stays the same.
@@ -13,7 +14,7 @@ shot 3500,3600,3700,3800,3900,4000,4100,4200,4300,4400
 2200 - 0 -80 for 8
 2260 A for 6
 every 2400 3500 200 A for 6
-enemy 3452 3479 $V
+enemy 3424 3479 $V
 every 3700 4400 50 A 0 80 for 8
 every 3725 4400 50 A for 6
 end 4410

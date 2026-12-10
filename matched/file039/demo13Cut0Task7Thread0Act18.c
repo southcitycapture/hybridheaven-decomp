@@ -1,0 +1,10 @@
+#include "common.h"
+
+s32 demoSyncDone();
+
+s32 demo13Cut0Task7Thread0Act18(s32 arg0, s32 arg1) {
+    if (demoSyncDone() == 0) {
+        return 0x12;
+    }
+    return 0x13;
+}

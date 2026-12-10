@@ -19,13 +19,13 @@ s32 func_801BF7A0(arg0, arg1)
     func_801BF7A0_StructObject *object;
 
     if (arg1.flags & 0x80000000) {
-        entry = (func_801BF7A0_StructObject **) &D_801D8D04[arg0];
+        entry = (func_801BF7A0_StructObject **) &gDemoTasks[arg0];
         (*entry)->data = arg1;
         object = *entry;
         object->data.flags &= 0x7FFF0000;
         return 1;
     }
-    object = (func_801BF7A0_StructObject *) D_801D8D04[arg0];
+    object = (func_801BF7A0_StructObject *) gDemoTasks[arg0];
     if (object->data.flags < arg1.flags) {
         object->data = arg1;
         return 1;

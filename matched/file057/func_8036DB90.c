@@ -19,7 +19,7 @@ void func_8036DB90(struct func_8036D9F8_Arg *arg0, s32 arg1) {
     anim = D_80387B20;
     func_802237B0(arg0, 1);
     if (func_80010550(arg1, obj)) {
-        *((u8 *)state + 0x30) &= 0xFFFE;
+        state->b30_0 = 0;
         state->b30_7 = 0;
         state->b31_65 = 0;
         state->b38_7 = 0;

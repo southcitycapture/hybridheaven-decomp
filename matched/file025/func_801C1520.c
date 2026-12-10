@@ -1,7 +1,7 @@
 #include "context.h"
 extern u8 D_801DEBF0__func_801C1520[];
 extern s32 D_801D8DB0;
-extern struct func_801C157C_Struct D_801DED70[];
+extern struct func_801C157C_Struct gDemoSyncList[];
 
 struct func_801C1520_Struct {
     s32 unk0;

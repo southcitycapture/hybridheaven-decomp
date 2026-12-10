@@ -560,8 +560,8 @@ def main():
             if s and ACCESS.search('\n'.join(t.split('\n')[s[0]:s[1]])): todo.append((seg, fn))
     stats = collections.Counter(); leftall = []; load_shared(HH)
     convert.callees = {f: params_of(t, f) for (s, f), t in reg.items()}
-    for seg, fn in todo:
-        if seg == 'file011' or (seg, srcbuild.file_of(seg, fn)) in (('main', '800020B0'), ('main', '800024D0')): continue
+    for seg, fn in todo:      # file011 only when named (it was another branch's segment when this ran over all)
+        if (seg == 'file011' and not a) or (seg, srcbuild.file_of(seg, fn)) in (('main', '800020B0'), ('main', '800024D0')): continue
         q = snippet_path(seg, fn); text = open(q).read()
         cf = srcbuild.file_of(seg, fn); p = 'src/%s/%s.c' % (seg, cf); src = open(p).read(); ssp0 = span(src, fn)
         if ssp0 is None: print(seg, fn, 'LEFT', ['no plain definition in src']); stats['none'] += 1; continue

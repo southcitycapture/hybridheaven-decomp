@@ -14,13 +14,18 @@ extern void func_80376BE4(void *);
 extern void battleCmdDecide();
 extern u8 gTechTable[];
 
-void battleCmdCButtonAttackChosen(void *arg0, void *arg1) {
+typedef struct battleCmdCButtonAttackChosen_Arg0 {
+    u8 pad0[0x98];
+    struct battleCmdCButtonAttackChosen_StructB *unk98;
+} battleCmdCButtonAttackChosen_Arg0;
+
+void battleCmdCButtonAttackChosen(battleCmdCButtonAttackChosen_Arg0 *arg0, void *arg1) {
     s8 temp_v0;
     struct battleCmdCButtonAttackChosen_StructB *sp18;
     u8 *cfg;
 
     cfg = (u8 *) &D_80240880;
-    sp18 = *(struct battleCmdCButtonAttackChosen_StructB **) ((u8 *) arg0 + 0x98);
+    sp18 = arg0->unk98;
     temp_v0 = func_80243E50(cfg[0x1B], ((s32) (cfg[0x1C] - 1) / 2) & 0xFF, cfg[0x1D], cfg[0x1E]);
     sp18->unk2D4 = (void *) ((temp_v0 * 0x1C) + gTechTable);
     sp18->unk2D9 = temp_v0;

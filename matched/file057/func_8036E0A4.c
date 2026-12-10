@@ -12,7 +12,9 @@ struct func_8036DF48_Struct {
     u8 pad0[2];
     s16 unk2;
     u8 pad4[0x2C];
-    u32 a:1, b:2, p:8, c:2, d:3, rest:16;
+    u32 a:1, b:2, p:8, c:2;
+    u16 d:3;        /* the command request: read as a halfword */
+    u16 rest;
 };
 void func_8036E204(s32 arg0, s32 arg1);
 extern s32 func_8036A680(s32, s32, s32, s32);

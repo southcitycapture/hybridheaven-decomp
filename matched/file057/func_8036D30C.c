@@ -21,7 +21,7 @@ typedef struct func_8036D30C_State {
     u8 pad0[0x30];
     u32 b30_7 : 1;
     u32 b30_pad : 6;
-    u32 b30_0 : 1;
+    u8 b30_0 : 1;       /* written as a byte */
     u32 b31_7 : 1;
     u32 b31_65 : 2;
     u32 b31_43 : 2;

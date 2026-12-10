@@ -1,15 +1,15 @@
 #include "context.h"
-extern struct func_801E4D04_StructOuter *D_8038D8D0;
+extern struct demo20Cut0Task3Thread3Act2_StructOuter *D_8038D8D0;
 extern s32 D_801EA708;
 extern s32 D_801EA70C;
-struct func_801E4D04_StructInner {
+struct demo20Cut0Task3Thread3Act2_StructInner {
     u8 pad[0x22];
     u8 flag;
 };
-struct func_801E4D04_StructOuter {
+struct demo20Cut0Task3Thread3Act2_StructOuter {
     u8 pad[0x8];
     u8 *unk8;
-    struct func_801E4D04_StructInner *unkC;
+    struct demo20Cut0Task3Thread3Act2_StructInner *unkC;
 };
 
 struct func_801E40BC_StructLeaf {

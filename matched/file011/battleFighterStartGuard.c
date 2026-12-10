@@ -126,7 +126,13 @@ struct battleFighterDefenceSettle_StructS {
     u8 unk2F1;
     u8 pad2F2[0x2F9 - 0x2F2];
     u8 unk2F9;
-    u8 pad2FA[0x391 - 0x2FA];
+    u8 pad2FA[0x6B];
+    u8 unk365;
+    u8 pad366[0x2];
+    f32 unk368;
+    f32 unk36C;
+    f32 unk370;
+    u8 pad374[0x1D];
     u8 unk391;
     u8 unk392;
     u8 unk393;
@@ -172,10 +178,10 @@ void battleFighterStartGuard(s32 arg0, s32 arg1) {
             return;
         }
         p->unk2F1 = 0;
-        *(u8 *)((u8 *)p + 0x365) = 0;
-        *(f32 *)((u8 *)p + 0x370) = 0.0f;
-        *(f32 *)((u8 *)p + 0x36C) = 0.0f;
-        *(f32 *)((u8 *)p + 0x368) = 0.0f;
+        p->unk365 = 0;
+        p->unk370 = 0.0f;
+        p->unk36C = 0.0f;
+        p->unk368 = 0.0f;
         if (((battleFighterControl_Player *)p)->unk30.f.c == 0) {
             ((struct battleFighterDefenceFace_Struct *)p)->u30.b.f = p->unk2F9 + 2;
         }

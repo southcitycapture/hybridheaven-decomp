@@ -1,12 +1,12 @@
 #include "common.h"
 /* hh-data-storage begin (tools/hh/data_splits.json) */
-struct func_801C2E20_Struct10 {
+struct playerAct6Turn_Struct10 {
     s32 unk0;
     s16 unk4;
     u16 unk6;
     f32 unk8;
 };
-struct func_801C2E20_Struct10 D_801E0B10 = { 0x01900000, 0, 0x1100, 1.0f };
+struct playerAct6Turn_Struct10 D_801E0B10 = { 0x01900000, 0, 0x1100, 1.0f };
 /* hh-data-storage end */
 
 /* Readonly diagnostics, formerly D_801E2710.s. */
@@ -26,35 +26,35 @@ const u8 D_801E2710[0x21C] =
     "\264\335\266\266\245\307\245\342\274\302\271\324 : %d\n\000\000"
     "\245\327\245\354\245\244\245\344\241\274\244\254\245\307\245\342\274\302\271\324\276\365\302\326\244\313\244\312\244\303\244\306\244\244\244\336\244\273\244\363\n\000\000";
 
-#define D_801BBBF0 D_801BBBF0__func_801C2580
-#define gobjSetMidProc gobjSetMidProc__func_801C2580
-#define func_8013A1B4 func_8013A1B4__func_801C2580
-#define func_801C2820 func_801C2820__func_801C2580
-#define func_801C29BC func_801C29BC__func_801C2580
-#define func_801C2A74 func_801C2A74__func_801C2580
-#define func_801C2B00 func_801C2B00__func_801C2580
-#define func_801C2C80 func_801C2C80__func_801C2580
-#define func_801C3B10 func_801C3B10__func_801C2580
-#define func_801C3B2C func_801C3B2C__func_801C2580
-#define func_801C3B5C func_801C3B5C__func_801C2580
-#define func_801C3BAC func_801C3BAC__func_801C2580
-#define func_801C3BBC func_801C3BBC__func_801C2580
-#define func_801C3BF0 func_801C3BF0__func_801C2580
-#define func_801E5010 func_801E5010__func_801C2580
+#define D_801BBBF0 D_801BBBF0__playerActDispatch
+#define gobjSetMidProc gobjSetMidProc__playerActDispatch
+#define func_8013A1B4 func_8013A1B4__playerActDispatch
+#define playerAct2Walk playerAct2Walk__playerActDispatch
+#define playerAct3Motion playerAct3Motion__playerActDispatch
+#define playerAct4Motion playerAct4Motion__playerActDispatch
+#define playerAct5Motion playerAct5Motion__playerActDispatch
+#define playerAct6Walk playerAct6Walk__playerActDispatch
+#define func_801C3B10 func_801C3B10__playerActDispatch
+#define func_801C3B2C func_801C3B2C__playerActDispatch
+#define func_801C3B5C func_801C3B5C__playerActDispatch
+#define func_801C3BAC func_801C3BAC__playerActDispatch
+#define func_801C3BBC func_801C3BBC__playerActDispatch
+#define func_801C3BF0 func_801C3BF0__playerActDispatch
+#define func_801E5010 func_801E5010__playerActDispatch
 /* Fable 5.2 12-06 (parked trio unparked): the unit owns its .data object (tools/hh/data_storage/file009/); reached through a local pointer. */
-extern struct func_801C2E20_Struct10 D_801E0B10;
+extern struct playerAct6Turn_Struct10 D_801E0B10;
 
-struct func_801C2580_State {
+struct playerActDispatch_State {
     u8 pad[0x78];
     s16 active;
 };
-struct func_801C2580_Object {
+struct playerActDispatch_Object {
     u8 pad[0x2C];
     u32 flags;
     u8 pad30[0x2C];
-    struct func_801C2580_State *state;
+    struct playerActDispatch_State *state;
 };
-struct func_801C2580_Config {
+struct playerActDispatch_Config {
     u8 pad[0x1B8];
     u16 first;
     u8 pad1BA[2];
@@ -67,7 +67,7 @@ struct func_801C2580_Config {
     u8 pad1D0[0x10];
     f32 unk1E0;
 };
-extern struct func_801C2580_Config D_801BBBF0;
+extern struct playerActDispatch_Config D_801BBBF0;
 extern s32 func_801C3BBC(void);
 extern void func_801C3B10(s32);
 extern void func_801C3BAC(u16);
@@ -77,15 +77,15 @@ extern u16 func_801C3B5C(void);
 extern void gobjSetMidProc(void *, void *);
 extern void func_801E5010(void *, s32);
 extern void func_8013A1B4();
-extern void func_801C2820();
-extern void func_801C29BC();
-extern void func_801C2A74();
-extern void func_801C2B00();
-extern void func_801C2C80();
+extern void playerAct2Walk();
+extern void playerAct3Motion();
+extern void playerAct4Motion();
+extern void playerAct5Motion();
+extern void playerAct6Walk();
 
-void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
-    struct func_801C2580_State *state;
-    struct func_801C2E20_Struct10 *param = &D_801E0B10;
+void playerActDispatch(struct playerActDispatch_Object *arg0, s32 arg1) {
+    struct playerActDispatch_State *state;
+    struct playerAct6Turn_Struct10 *param = &D_801E0B10;
 
     state = arg0->state;
     switch (func_801C3BBC()) {
@@ -108,7 +108,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk6 = D_801BBBF0.second;
         param->unk8 = D_801BBBF0.value2;
         state->active = 1;
-        gobjSetMidProc(arg0, func_801C2820);
+        gobjSetMidProc(arg0, playerAct2Walk);
         break;
     case 3:
         param->unk0 = D_801BBBF0.data;
@@ -116,7 +116,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk6 = D_801BBBF0.first;
         param->unk8 = D_801BBBF0.value;
         state->active = 1;
-        gobjSetMidProc(arg0, func_801C29BC);
+        gobjSetMidProc(arg0, playerAct3Motion);
         break;
     case 4:
         arg0->flags &= ~0x4000;
@@ -126,7 +126,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk8 = D_801BBBF0.value;
         state->active = 1;
         func_8013A1B4(arg1, *param, 0xFFFFFF);
-        gobjSetMidProc(arg0, func_801C2A74);
+        gobjSetMidProc(arg0, playerAct4Motion);
         break;
     case 5:
         param->unk0 = D_801BBBF0.data;
@@ -134,7 +134,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk6 = D_801BBBF0.first;
         param->unk8 = D_801BBBF0.value;
         state->active = 1;
-        gobjSetMidProc(arg0, func_801C2B00);
+        gobjSetMidProc(arg0, playerAct5Motion);
         break;
     case 6:
         arg0->flags &= ~0x4000;
@@ -143,7 +143,7 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
         param->unk6 = D_801BBBF0.second;
         param->unk8 = D_801BBBF0.value2;
         state->active = 1;
-        gobjSetMidProc(arg0, func_801C2C80);
+        gobjSetMidProc(arg0, playerAct6Walk);
         break;
     default:
         func_801C3B10(0);
@@ -155,11 +155,11 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
 #undef D_801BBBF0
 #undef gobjSetMidProc
 #undef func_8013A1B4
-#undef func_801C2820
-#undef func_801C29BC
-#undef func_801C2A74
-#undef func_801C2B00
-#undef func_801C2C80
+#undef playerAct2Walk
+#undef playerAct3Motion
+#undef playerAct4Motion
+#undef playerAct5Motion
+#undef playerAct6Walk
 #undef func_801C3B10
 #undef func_801C3B2C
 #undef func_801C3B5C
@@ -168,38 +168,38 @@ void func_801C2580(struct func_801C2580_Object *arg0, s32 arg1) {
 #undef func_801C3BF0
 #undef func_801E5010
 
-struct func_801C2820_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
-struct func_801C2820_S24 { u8 pad0[0x2C]; struct func_801C2820_S2C *unk2C; };
-struct func_801C2820_S0 { u8 pad0[0x24]; struct func_801C2820_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
-struct func_801C2820_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; s32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
+struct playerAct2Walk_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
+struct playerAct2Walk_S24 { u8 pad0[0x2C]; struct playerAct2Walk_S2C *unk2C; };
+struct playerAct2Walk_S0 { u8 pad0[0x24]; struct playerAct2Walk_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
+struct playerAct2Walk_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; s32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
 extern void func_8012A7F4(void *, s32, s32, s32);
 extern s32 func_8012AE54(void *, s32, s32, f32);
 extern void func_8012AEE0(void *, f32);
-struct func_801C2820_S10 { s32 unk0; s32 unk4; s32 unk8; };
-extern s32 func_8012CE9C(s32, s32, struct func_801C2820_S10, s32);
+struct playerAct2Walk_S10 { s32 unk0; s32 unk4; s32 unk8; };
+extern s32 func_8012CE9C(s32, s32, struct playerAct2Walk_S10, s32);
 extern void func_801C3C3C(s32);
 extern void gobjSetMidProc(void *, void *);
-extern void func_801C2580();
+extern void playerActDispatch();
 extern void func_801C3BAC(u16);
 extern s32 func_801C3B48(s32);
 extern s32 func_80010550(s32, s32);
-extern struct func_801C2E20_Struct10 D_801E0B10;
+extern struct playerAct6Turn_Struct10 D_801E0B10;
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
-#define B ((struct func_801C2820_SB *)&D_801BBBF0)
+#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
 
 #undef B
-#define D_801BBBF0 D_801BBBF0__func_801C2820
-#define D_801E0B10 D_801E0B10__func_801C2820
-#define func_8012CE9C func_8012CE9C__func_801C2820
-#define func_801C2820_S0 func_801C2820_S0__func_801C2820
-#define func_801C2820_S10 func_801C2820_S10__func_801C2820
-#define func_801C2820_S24 func_801C2820_S24__func_801C2820
-#define func_801C2820_S2C func_801C2820_S2C__func_801C2820
-#define func_801C2820_SB func_801C2820_SB__func_801C2820
-#define func_801C2E20_Struct10 func_801C2E20_Struct10__func_801C2820
-#define func_801C2F0C_StructBBBF0 func_801C2F0C_StructBBBF0__func_801C2820
-#define B ((struct func_801C2820_SB *)&D_801BBBF0)
-struct func_801C2E20_Struct10 {
+#define D_801BBBF0 D_801BBBF0__playerAct2Walk
+#define D_801E0B10 D_801E0B10__playerAct2Walk
+#define func_8012CE9C func_8012CE9C__playerAct2Walk
+#define playerAct2Walk_S0 playerAct2Walk_S0__playerAct2Walk
+#define playerAct2Walk_S10 playerAct2Walk_S10__playerAct2Walk
+#define playerAct2Walk_S24 playerAct2Walk_S24__playerAct2Walk
+#define playerAct2Walk_S2C playerAct2Walk_S2C__playerAct2Walk
+#define playerAct2Walk_SB playerAct2Walk_SB__playerAct2Walk
+#define playerAct6Turn_Struct10 playerAct6Turn_Struct10__playerAct2Walk
+#define func_801C2F0C_StructBBBF0 func_801C2F0C_StructBBBF0__playerAct2Walk
+#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
+struct playerAct6Turn_Struct10 {
     s32 unk0;
     s32 unk4;
     s32 unk8;
@@ -211,31 +211,31 @@ struct func_801C2F0C_StructBBBF0 {
     f32 unk1E0;
 };
 
-struct func_801C2820_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
-struct func_801C2820_S24 { u8 pad0[0x2C]; struct func_801C2820_S2C *unk2C; };
-struct func_801C2820_S0 { u8 pad0[0x24]; struct func_801C2820_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
-struct func_801C2820_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; f32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
-struct func_801C2820_S10 { s32 unk0; s32 unk4; s32 unk8; };
-struct func_801C2820_State { s32 done; s32 proximity; s32 saved; };
-extern s32 func_8012CE9C(s32, s32, struct func_801C2820_S10, s32);
-extern struct func_801C2E20_Struct10 D_801E0B10;
+struct playerAct2Walk_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
+struct playerAct2Walk_S24 { u8 pad0[0x2C]; struct playerAct2Walk_S2C *unk2C; };
+struct playerAct2Walk_S0 { u8 pad0[0x24]; struct playerAct2Walk_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
+struct playerAct2Walk_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; f32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
+struct playerAct2Walk_S10 { s32 unk0; s32 unk4; s32 unk8; };
+struct playerAct2Walk_State { s32 done; s32 proximity; s32 saved; };
+extern s32 func_8012CE9C(s32, s32, struct playerAct2Walk_S10, s32);
+extern struct playerAct6Turn_Struct10 D_801E0B10;
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
-#define B ((struct func_801C2820_SB *)&D_801BBBF0)
+#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
 
-void func_801C2820(struct func_801C2820_S0 *arg0, s32 arg1) {
-    struct func_801C2820_State state;
+void playerAct2Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
+    struct playerAct2Walk_State state;
 
     state.saved = arg0->unk5C;
     if (B->unk1B4 & 1) {
         B->unk1B4 = B->unk1B4 & 0xFFFE;
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
     arg0->unk24->unk2C->unk12 += B->unk1D0;
     func_8012A7F4(arg0, B->unk1B8, B->unk1BC, 0x80);
     func_8012AEE0(arg0, B->unk1C0);
     arg0->unk24->unk2C->unk12 -= B->unk1D0;
-    if (func_8012CE9C(arg1, state.saved, *(struct func_801C2820_S10 *)&D_801E0B10, 0xA) == 0) {
+    if (func_8012CE9C(arg1, state.saved, *(struct playerAct2Walk_S10 *)&D_801E0B10, 0xA) == 0) {
         func_80010550(arg1, state.saved);
         state.done = 0;
         if (B->unk1D2 != 0) {
@@ -253,7 +253,7 @@ void func_801C2820(struct func_801C2820_S0 *arg0, s32 arg1) {
             arg0->unk48 = 0.0f;
             func_801C3BAC(0);
             func_801C3B48(4);
-            gobjSetMidProc(arg0, func_801C2580);
+            gobjSetMidProc(arg0, playerActDispatch);
         }
     }
 }
@@ -261,20 +261,20 @@ void func_801C2820(struct func_801C2820_S0 *arg0, s32 arg1) {
 #undef D_801BBBF0
 #undef D_801E0B10
 #undef func_8012CE9C
-#undef func_801C2820_S0
-#undef func_801C2820_S10
-#undef func_801C2820_S24
-#undef func_801C2820_S2C
-#undef func_801C2820_SB
-#undef func_801C2E20_Struct10
+#undef playerAct2Walk_S0
+#undef playerAct2Walk_S10
+#undef playerAct2Walk_S24
+#undef playerAct2Walk_S2C
+#undef playerAct2Walk_SB
+#undef playerAct6Turn_Struct10
 #undef func_801C2F0C_StructBBBF0
-#define B ((struct func_801C2820_SB *)&D_801BBBF0)
+#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
 
-struct func_801C2E20_Struct0 {
+struct playerAct6Turn_Struct0 {
     u8 pad0[0x5C];
     s32 unk5C;
 };
-extern s32 func_80011140(s32, s32, struct func_801C2E20_Struct10, s32);
+extern s32 func_80011140(s32, s32, struct playerAct6Turn_Struct10, s32);
 struct func_801C2F0C_StructBBBF0 {
     u8 pad0[0x1B4];
     u16 unk1B4;
@@ -282,111 +282,111 @@ struct func_801C2F0C_StructBBBF0 {
     f32 unk1E0;
 };
 
-struct func_801C29BC_StructBBBF0 {
+struct playerAct3Motion_StructBBBF0 {
     u8 pad[0x1C4];
     u16 unk1C4;
 };
 
-void func_801C29BC(struct func_801C2E20_Struct0 *arg0, s32 arg1) {
+void playerAct3Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unk5C;
     if (D_801BBBF0.unk1B4 & 1) {
         D_801BBBF0.unk1B4 &= 0xFFFE;
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
     if (func_80011140(arg1, sp24, D_801E0B10,
-            ((struct func_801C29BC_StructBBBF0 *)&D_801BBBF0)->unk1C4) != 0) {
+            ((struct playerAct3Motion_StructBBBF0 *)&D_801BBBF0)->unk1C4) != 0) {
         func_801C3BAC(0);
         func_801C3B48(4);
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
     }
 }
 
 
-void func_801C2A74(struct func_801C2E20_Struct0 *arg0, s32 arg1) {
+void playerAct4Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     s32 temp = arg0->unk5C;
     if (D_801BBBF0.unk1B4 & 1) {
         D_801BBBF0.unk1B4 = D_801BBBF0.unk1B4 & 0xFFFE;
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
     if (func_80010550(arg1, temp) != 0) {
         func_801C3BAC(0);
         func_801C3B48(4);
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
     }
 }
 
-#define func_801C2BDC func_801C2BDC__func_801C2B00
+#define playerAct5End playerAct5End__playerAct5Motion
 
 extern void func_8013A1B4();
-extern void func_801C2BDC();
+extern void playerAct5End();
 
-void func_801C2B00(struct func_801C2E20_Struct0 *arg0, s32 arg1) {
+void playerAct5Motion(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unk5C;
     if (D_801BBBF0.unk1B4 & 1) {
         D_801BBBF0.unk1B4 &= 0xFFFE;
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
     if (func_80011140(arg1, sp24, D_801E0B10,
                      *(u16 *)((u8 *)&D_801BBBF0 + 0x1C4)) != 0) {
         func_8013A1B4(arg1, D_801E0B10, 0xFFFFFF);
-        gobjSetMidProc(arg0, func_801C2BDC);
+        gobjSetMidProc(arg0, playerAct5End);
     }
 }
-#undef func_801C2BDC
+#undef playerAct5End
 
 
 
-#define func_801C2E20_Struct0 func_801C2E20_Struct0__func_801C2BDC
-struct func_801C2E20_Struct0 {
+#define playerAct6Turn_Struct0 playerAct6Turn_Struct0__playerAct5End
+struct playerAct6Turn_Struct0 {
     u8 pad0[0x5C];
     s32 unk5C;
 };
 
-void func_801C2BDC(struct func_801C2E20_Struct0 *arg0, s32 arg1)
+void playerAct5End(struct playerAct6Turn_Struct0 *arg0, s32 arg1)
 {
     s32 temp_a2;
 
     temp_a2 = arg0->unk5C;
     if (D_801BBBF0.unk1B4 & 1) {
         D_801BBBF0.unk1B4 &= 0xFFFE;
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
     if (func_80010550(arg1, temp_a2) != 0) {
         func_801C3BAC(0);
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
         func_801C3BAC(0);
         func_801C3B48(4);
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
     }
 }
-#undef func_801C2E20_Struct0
+#undef playerAct6Turn_Struct0
 
 #undef B
-#define D_801BBBF0 D_801BBBF0__func_801C2C80
-#define func_8012CE9C func_8012CE9C__func_801C2C80
-#define func_801C2580 func_801C2580__func_801C2C80
-#define func_801C2820_S0 func_801C2820_S0__func_801C2C80
-#define func_801C2820_S10 func_801C2820_S10__func_801C2C80
-#define func_801C2820_S24 func_801C2820_S24__func_801C2C80
-#define func_801C2820_S2C func_801C2820_S2C__func_801C2C80
-#define func_801C2820_SB func_801C2820_SB__func_801C2C80
-#define func_801C2E20 func_801C2E20__func_801C2C80
-#define func_801C2F0C_StructBBBF0 func_801C2F0C_StructBBBF0__func_801C2C80
+#define D_801BBBF0 D_801BBBF0__playerAct6Walk
+#define func_8012CE9C func_8012CE9C__playerAct6Walk
+#define playerActDispatch playerActDispatch__playerAct6Walk
+#define playerAct2Walk_S0 playerAct2Walk_S0__playerAct6Walk
+#define playerAct2Walk_S10 playerAct2Walk_S10__playerAct6Walk
+#define playerAct2Walk_S24 playerAct2Walk_S24__playerAct6Walk
+#define playerAct2Walk_S2C playerAct2Walk_S2C__playerAct6Walk
+#define playerAct2Walk_SB playerAct2Walk_SB__playerAct6Walk
+#define playerAct6Turn playerAct6Turn__playerAct6Walk
+#define func_801C2F0C_StructBBBF0 func_801C2F0C_StructBBBF0__playerAct6Walk
 /* Fable 5.2 12-06 (parked trio unparked): the unit owns its .data object (tools/hh/data_storage/file009/); reached through a local pointer. */
-struct func_801C2820_S10 { s32 unk0; s32 unk4; s32 unk8; };
-extern s32 func_8012CE9C(s32, s32, struct func_801C2820_S10, s32);
-extern void func_801C2580();
-struct func_801C2820_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
-struct func_801C2820_S24 { u8 pad0[0x2C]; struct func_801C2820_S2C *unk2C; };
-struct func_801C2820_S0 { u8 pad0[0x24]; struct func_801C2820_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
+struct playerAct2Walk_S10 { s32 unk0; s32 unk4; s32 unk8; };
+extern s32 func_8012CE9C(s32, s32, struct playerAct2Walk_S10, s32);
+extern void playerActDispatch();
+struct playerAct2Walk_S2C { u8 pad0[4]; f32 unk4; u8 pad8[4]; f32 unkC; u8 pad10[2]; s16 unk12; };
+struct playerAct2Walk_S24 { u8 pad0[0x2C]; struct playerAct2Walk_S2C *unk2C; };
+struct playerAct2Walk_S0 { u8 pad0[0x24]; struct playerAct2Walk_S24 *unk24; u8 pad28[0x18]; f32 unk40; f32 unk44; f32 unk48; u8 pad4C[0x10]; s32 unk5C; };
 struct func_801C2F0C_StructBBBF0 {
     u8 pad0[0x1B4];
     u16 unk1B4;
@@ -394,26 +394,26 @@ struct func_801C2F0C_StructBBBF0 {
     f32 unk1E0;
 };
 
-struct func_801C2820_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; f32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
+struct playerAct2Walk_SB { u8 pad0[0x1B4]; u16 unk1B4; u8 pad1B6[2]; s32 unk1B8; s32 unk1BC; f32 unk1C0; u8 pad1C4[0xC]; u16 unk1D0; u16 unk1D2; };
 extern struct func_801C2F0C_StructBBBF0 D_801BBBF0;
-#define B ((struct func_801C2820_SB *)&D_801BBBF0)
-extern void func_801C2E20();
-void func_801C2C80(struct func_801C2820_S0 *arg0, s32 arg1) {
+#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
+extern void playerAct6Turn();
+void playerAct6Walk(struct playerAct2Walk_S0 *arg0, s32 arg1) {
     s32 sp34;
-    struct func_801C2E20_Struct10 *param = &D_801E0B10;
+    struct playerAct6Turn_Struct10 *param = &D_801E0B10;
     s32 sp2C;
 
     sp34 = arg0->unk5C;
     if (B->unk1B4 & 1) {
         B->unk1B4 = B->unk1B4 & 0xFFFE;
-        gobjSetMidProc(arg0, func_801C2580);
+        gobjSetMidProc(arg0, playerActDispatch);
         return;
     }
     arg0->unk24->unk2C->unk12 += B->unk1D0;
     func_8012A7F4(arg0, B->unk1B8, B->unk1BC, 0x80);
     func_8012AEE0(arg0, B->unk1C0);
     arg0->unk24->unk2C->unk12 -= B->unk1D0;
-    if (func_8012CE9C(arg1, sp34, *(struct func_801C2820_S10 *)param, 10) == 0) {
+    if (func_8012CE9C(arg1, sp34, *(struct playerAct2Walk_S10 *)param, 10) == 0) {
         func_80010550(arg1, sp34);
         sp2C = 0;
         if (B->unk1D2 != 0) {
@@ -430,35 +430,35 @@ void func_801C2C80(struct func_801C2820_S0 *arg0, s32 arg1) {
             arg0->unk48 = 0.0f;
             param->unk0 = 0x01680041;
             param->unk6 = 0;
-            gobjSetMidProc(arg0, func_801C2E20);
+            gobjSetMidProc(arg0, playerAct6Turn);
         }
     }
 }
 #undef B
 #undef D_801BBBF0
 #undef func_8012CE9C
-#undef func_801C2580
-#undef func_801C2820_S0
-#undef func_801C2820_S10
-#undef func_801C2820_S24
-#undef func_801C2820_S2C
-#undef func_801C2820_SB
-#undef func_801C2E20
+#undef playerActDispatch
+#undef playerAct2Walk_S0
+#undef playerAct2Walk_S10
+#undef playerAct2Walk_S24
+#undef playerAct2Walk_S2C
+#undef playerAct2Walk_SB
+#undef playerAct6Turn
 #undef func_801C2F0C_StructBBBF0
-#define B ((struct func_801C2820_SB *)&D_801BBBF0)
+#define B ((struct playerAct2Walk_SB *)&D_801BBBF0)
 
 
-struct func_801C2E20_Struct12 {
+struct playerAct6Turn_Struct12 {
     u8 pad0[0x12];
     s16 unk12;
 };
-struct func_801C2E20_Struct2C {
+struct playerAct6Turn_Struct2C {
     u8 pad0[0x2C];
-    struct func_801C2E20_Struct12 *unk2C;
+    struct playerAct6Turn_Struct12 *unk2C;
 };
-struct func_801C2E20_StructBBBF0 {
+struct playerAct6Turn_StructBBBF0 {
     u8 pad0[0xE0];
-    struct func_801C2E20_Struct2C *unkE0;
+    struct playerAct6Turn_Struct2C *unkE0;
     u8 pad1[0x1B4 - 0xE4];
     u16 unk1B4;
     u8 pad2[0x1D4 - 0x1B6];
@@ -467,20 +467,20 @@ struct func_801C2E20_StructBBBF0 {
 
 extern s16 func_801FD284(s16, s16, f32);
 
-void func_801C2E20(struct func_801C2E20_Struct0 *arg0, s32 arg1) {
+void playerAct6Turn(struct playerAct6Turn_Struct0 *arg0, s32 arg1) {
     s32 sp24;
 
     sp24 = arg0->unk5C;
-    if (((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1B4 & 1) {
-        ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1B4 = ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1B4 & 0xFFFE;
-        gobjSetMidProc(arg0, &func_801C2580);
+    if (((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unk1B4 & 1) {
+        ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unk1B4 = ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unk1B4 & 0xFFFE;
+        gobjSetMidProc(arg0, &playerActDispatch);
         return;
     }
-    ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12 = func_801FD284(((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12, ((struct func_801C2E20_StructBBBF0 *) &D_801BBBF0)->unk1D4, 0.1f);
+    ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12 = func_801FD284(((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unkE0->unk2C->unk12, ((struct playerAct6Turn_StructBBBF0 *) &D_801BBBF0)->unk1D4, 0.1f);
     if (func_80011140(arg1, sp24, D_801E0B10, 0x19) != 0) {
         func_801C3BAC(0);
         func_801C3B48(4);
-        gobjSetMidProc(arg0, &func_801C2580);
+        gobjSetMidProc(arg0, &playerActDispatch);
     }
 }
 

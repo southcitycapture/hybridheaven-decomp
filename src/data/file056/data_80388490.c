@@ -40,7 +40,6 @@ extern u8 D_803899C8[];
 extern u8 D_803899CC[];
 extern void func_8012E584();
 extern void func_8012E654();
-extern void func_80241FEC();
 extern void func_80376B44();
 extern void func_8037797C();
 extern void func_80378010();
@@ -116,6 +115,7 @@ extern void func_80387764();
 extern void func_803877F0();
 extern void func_80387ED0();
 extern u8 gPlayerParams[];
+extern void obj018Count2();
 extern void obj055Init();
 extern u32 D_8038850C[];
 extern u32 D_80388518[];
@@ -164,7 +164,7 @@ u32 D_803884B8[0x15] = {
     0x80243CE0, 0x80244368, 0x8024478C, 0x80244AEC,
     0x80244D7C, 0x80244EDC, 0x80240A80, 0x80240B00,
     0x80240C6C, 0x80241048, 0x802414F4, 0x802418F4,
-    0x80241EBC, (u32)func_80241FEC, 0x80242178, 0x802422F4,
+    0x80241EBC, (u32)obj018Count2, 0x80242178, 0x802422F4,
     0x802424F0, 0x8024270C, 0x01910019, 0x00000100,
     0x40C00000,
 };

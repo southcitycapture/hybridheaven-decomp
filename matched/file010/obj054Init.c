@@ -3,7 +3,7 @@ extern void gobjSetMidProc();
 extern u8 func_80126EAC[];
 extern s32 (*D_802171F0[])();
 extern s32 func_80133A24();
-struct func_801FCD4C_Struct {
+struct obj054Start_Struct {
     u8 pad0[0x38];
     s32 unk38;
     u8 pad1[0x91 - 0x3C];
@@ -11,8 +11,8 @@ struct func_801FCD4C_Struct {
     u8 pad2[0xB0 - 0x92];
     u8 unkB0;
 };
-void func_801FCD4C(struct func_801FCD4C_Struct *arg0, s32 arg1);
-void func_801FCF14(u8 *arg0, void *arg1);
+void obj054Start(struct obj054Start_Struct *arg0, s32 arg1);
+void obj054EndStart(u8 *arg0, void *arg1);
 
 
 struct obj054Init_Struct {
@@ -56,7 +56,7 @@ void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
         flag = (u16)(bits >> 16);
         if ((flag & 4) && id != 0 &&
             (bits = bits % 1U + (u32)id, func_80133A24(bits, (void *)upper) != 0)) {
-                    gobjSetMidProc(arg0, func_801FCF14);
+                    gobjSetMidProc(arg0, obj054EndStart);
                     return;
         }
         inner = arg0->unk38;
@@ -76,6 +76,6 @@ void obj054Init(struct obj054Init_Struct *arg0, s32 arg1) {
         arg0->unkA6 = 0;
         arg0->unkAC = (u16)((u32)inner->src10 >> 16);
         arg0->unkA8 = inner->src14;
-        gobjSetMidProc(arg0, func_801FCD4C);
+        gobjSetMidProc(arg0, obj054Start);
     }
 }

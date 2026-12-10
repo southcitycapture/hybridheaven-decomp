@@ -8,7 +8,7 @@ extern s32 func_801BF7A0();
 
 extern s32 func_801C2090(s32, s32);
 extern s32 D_801D8CE4;
-extern s32 D_801D8CE8;
+extern s32 gDemoCut;
 extern struct func_801C0640_Struct D_801D8D68;
 
 void func_801BFE60(void)
@@ -20,7 +20,7 @@ void func_801BFE60(void)
   sp34 = D_801D8D68;
   var_s1 = 1;
   var_s0 = 0;
-  temp_s3 = func_801C2090(D_801D8CE4, D_801D8CE8);
+  temp_s3 = func_801C2090(D_801D8CE4, gDemoCut);
   do
   {
     if (temp_s3 & var_s1)

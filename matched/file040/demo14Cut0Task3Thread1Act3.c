@@ -1,0 +1,17 @@
+#include "common.h"
+
+extern void **D_8038D8D0;
+extern f64 func_80034C24();
+extern s32 func_801C0DE4(s32, s32, f32);
+extern void func_801C0EB0(s32 a0, s32 a1);
+extern u64 func_801C0F18(s32 a0, s32 a1);
+extern void func_8038D28C(s32 a0);
+s32 demo14Cut0Task3Thread1Act3(s32 arg0, s32 arg1) {
+    if (func_801C0DE4(3, 1, 9.033333f) != 0) {
+        func_801C0EB0(3, 1);
+        func_8038D28C(0x243);
+        return 4;
+    }
+    ((DObj **)D_8038D8D0)[1]->sdata->y = (f32) ((((f32) (func_80034C24(func_801C0F18(3, 1)) / 1000000.0)) / 9.03333282f) * -120.0f + 145.0f);
+    return 3;
+}

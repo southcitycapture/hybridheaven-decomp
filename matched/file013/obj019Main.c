@@ -27,8 +27,8 @@ extern void *gobjCreateChild(void *, s32 *);
 extern void *func_80005F6C(s32, void *);
 extern s32 gobjCollectDobjs(void *);
 extern void func_8012636C();
-struct func_80240B84_Struct;
-extern void func_80240B84(struct func_80240B84_Struct *arg0, s32 arg1);
+struct obj019WaitPlayerNear_Struct;
+extern void obj019WaitPlayerNear(struct obj019WaitPlayerNear_Struct *arg0, s32 arg1);
 extern s32 D_801BBC30[];
 extern s32 D_801BBC40;
 extern u8 D_80245D68[], D_80245D7C[], D_80245DA4[], D_80164F40[], D_8017B388[], D_8017B7F8[];
@@ -62,5 +62,5 @@ void obj019Main(s32 arg0, struct obj019Main_StructP *arg1) {
         extern void func_80133980();
         func_80133980(4);
     }
-    gobjSetMidProc((void *)arg0, (void *)func_80240B84);
+    gobjSetMidProc((void *)arg0, (void *)obj019WaitPlayerNear);
 }

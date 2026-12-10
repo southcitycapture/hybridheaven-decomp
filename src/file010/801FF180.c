@@ -63,7 +63,7 @@ extern s32 func_80126E88();
 extern s32 func_8012C97C(s32, s32);
 extern s32 func_801C3D20(f32, f32, f32);
 extern s32 func_801C3D90();
-extern s32 func_801FD5BC(f32, f32, f32);
+extern s32 obj054OutOfRange(f32, f32, f32);
 extern u16 D_8021774C[];
 extern u8 D_80164F40[];
 extern u8 D_8017AD28[];
@@ -2679,7 +2679,7 @@ typedef struct func_80201E44_Struct {
 
 void func_80201E44(func_80201E44_Struct *arg0, s32 arg1)
 {
-    if (func_801FD5BC(arg0->unk90, arg0->unk94, arg0->unk98) != 0) {
+    if (obj054OutOfRange(arg0->unk90, arg0->unk94, arg0->unk98) != 0) {
         arg0->unk40 = 0.0f;
         arg0->unk44 = 0.0f;
         arg0->unk48 = 0.0f;
@@ -2693,7 +2693,7 @@ void func_80201E44(func_80201E44_Struct *arg0, s32 arg1)
             arg0->unk44 = 0.0f;
         }
     }
-    if (func_801FD5BC(arg0->unk90, arg0->unk94, arg0->unk98) != 0) {
+    if (obj054OutOfRange(arg0->unk90, arg0->unk94, arg0->unk98) != 0) {
         arg0->unkA8 = arg0->unkA8 & 0xFFF7;
         arg0->unk44 = 0.0f;
     }
@@ -3249,7 +3249,7 @@ done:
                 arg0->unk44 = 0.0f;
             } else {
                 if (arg0->unk44 > -4.0) arg0->unk44 -= 0.15;
-                if (func_801FD5BC(arg0->unk90, arg0->unk94, arg0->unk98)) {
+                if (obj054OutOfRange(arg0->unk90, arg0->unk94, arg0->unk98)) {
                     *sp34 &= 0xFFDF;
                     arg0->unk44 = 0.0f;
                 }

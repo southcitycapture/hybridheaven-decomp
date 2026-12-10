@@ -18,12 +18,12 @@ void func_80370884(void *arg0, s32 arg1) {
 
     a = (d == p) ? (func_8036F898_StructB *)D_801BC03C : (func_8036F898_StructB *)D_801BC3D8;
     b = (d != p) ? (func_8036F898_StructB *)D_801BC03C : (func_8036F898_StructB *)D_801BC3D8;
-    if ((D_801BBBF0.unk1031 >= 0xB && D_801BBBF0.unk1031 != 0xF) || a->unk2 <= 0 || ((a->unk30 << 1) >> 30) != 0 || b->unk2 <= 0 || ((b->unk30 << 1) >> 30) != 0) {
+    if ((D_801BBBF0.unk1031 >= 0xB && D_801BBBF0.unk1031 != 0xF) || a->unk2 <= 0 || a->ko != 0 || b->unk2 <= 0 || b->ko != 0) {
         sndPlay(0x6B8);
         gobjSetMidProc((s32)arg0, func_803709A8);
         return;
     }
-    if (a->unk390 != 5 || ((a->unk30 << 27) >> 30) != 2) {
+    if (a->unk390 != 5 || a->unk33_b3 != 2) {
         sndPlay(0x6B8);
         gobjSetMidProc((s32)arg0, func_8037073C);
         return;

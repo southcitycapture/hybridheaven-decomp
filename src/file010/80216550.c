@@ -5,18 +5,18 @@ const u8 D_8021AF80[0x30] =
     "\245\273\241\274\245\326\241\252\241\252\n\000"
     "\300\270\245\242\245\244\245\306\245\340\241\252\n\000\000";
 /* Declarations shared with file010/80212A50. */
-#define func_8020FB98_Struct func_8020FB98_Struct__func_80215D84_444f7f5d
-#define func_80215D84_Inner func_80215D84_Inner__func_80215D84_444f7f5d
-#define func_80215D84_Outer func_80215D84_Outer__func_80215D84_444f7f5d
-struct func_8020C39C_StructInner {
+#define obj054Kind24Step_Struct obj054Kind24Step_Struct__obj054Kind30Step_444f7f5d
+#define obj054Kind30Step_Inner obj054Kind30Step_Inner__obj054Kind30Step_444f7f5d
+#define obj054Kind30Step_Outer obj054Kind30Step_Outer__obj054Kind30Step_444f7f5d
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
 typedef struct {
     u8 pad0[0x2C];
@@ -47,7 +47,7 @@ typedef struct {
     u8 unkAC;
     u8 padAD[0xB0 - 0xAD];
     u8 unkB0;
-} func_8020FB98_Struct;
+} obj054Kind24Step_Struct;
 typedef struct {
     u8 pad0[8];
     f32 unk8;
@@ -57,26 +57,26 @@ typedef struct {
     f32 unk20;
     u8 pad24[0x4B - 0x24];
     u8 unk4B;
-} func_80215D84_Inner;
+} obj054Kind30Step_Inner;
 typedef struct {
     u8 pad0[0x22];
     u8 unk22;
     u8 pad23[0x30 - 0x23];
-    func_80215D84_Inner *unk30;
-} func_80215D84_Outer;
+    obj054Kind30Step_Inner *unk30;
+} obj054Kind30Step_Outer;
 extern s32 gobjCollectDobjs(void *);
 extern s16 func_8001EF38(f32, f32);
 extern u8 func_80146088(s32, void *, s32, s16);
 extern u8 D_801BBBF0[];
 extern void *gKindTable[];
 
-#undef func_8020FB98_Struct
-#undef func_80215D84_Inner
-#undef func_80215D84_Outer
-#define func_80215D84_Inner func_80215D84_Inner__func_80215D84
-#define func_80215D84_Outer func_80215D84_Outer__func_80215D84
-#undef func_80215D84_Inner
-#undef func_80215D84_Outer
+#undef obj054Kind24Step_Struct
+#undef obj054Kind30Step_Inner
+#undef obj054Kind30Step_Outer
+#define obj054Kind30Step_Inner obj054Kind30Step_Inner__obj054Kind30Step
+#define obj054Kind30Step_Outer obj054Kind30Step_Outer__obj054Kind30Step
+#undef obj054Kind30Step_Inner
+#undef obj054Kind30Step_Outer
 
 #define D_801BBCD0 D_801BBCD0__func_80216550
 #define func_8013D4A0 func_8013D4A0__func_80216550
@@ -86,19 +86,19 @@ extern void *gKindTable[];
 #define itemObjIsBox itemObjIsBox__func_80216550
 #define itemObjBoxIsOpened itemObjBoxIsOpened__func_80216550
 #define itemObjBoxGetStyle itemObjBoxGetStyle__func_80216550
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80216550
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80216550
-struct func_8020C39C_StructInner {
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__func_80216550
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__func_80216550
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 
 
 struct func_80216550_Struct2 {
@@ -125,8 +125,8 @@ extern s32 itemObjBoxGetStyle(u16);
 #undef itemObjIsBox
 #undef itemObjBoxIsOpened
 #undef itemObjBoxGetStyle
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
 #define D_801BBCD0 D_801BBCD0__func_80216550_b7bfe0b5
 #define func_8013D4A0 func_8013D4A0__func_80216550_b7bfe0b5
 #define itemObjGetKind itemObjGetKind__func_80216550_b7bfe0b5
@@ -135,20 +135,20 @@ extern s32 itemObjBoxGetStyle(u16);
 #define itemObjIsBox itemObjIsBox__func_80216550_b7bfe0b5
 #define itemObjBoxIsOpened itemObjBoxIsOpened__func_80216550_b7bfe0b5
 #define itemObjBoxGetStyle itemObjBoxGetStyle__func_80216550_b7bfe0b5
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80216550_b7bfe0b5
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80216550_b7bfe0b5
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__func_80216550_b7bfe0b5
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__func_80216550_b7bfe0b5
 #define func_80216550_Struct2 func_80216550_Struct2__func_80216550_b7bfe0b5
-struct func_8020C39C_StructInner {
+struct obj054Kind06Step_StructInner {
     u8 pad0[4];
     f32 x, y, z;
     u8 pad10[2];
     s16 angle;
 };
-struct func_8020C39C_StructPlayer {
+struct obj054Kind06Step_StructPlayer {
     u8 pad0[0x2C];
-    struct func_8020C39C_StructInner *inner;
+    struct obj054Kind06Step_StructInner *inner;
 };
-extern struct func_8020C39C_StructPlayer *D_801BBCD0;
+extern struct obj054Kind06Step_StructPlayer *D_801BBCD0;
 
 
 struct func_80216550_Struct2 {
@@ -170,7 +170,7 @@ s32 func_80216550(void) {
     u16 h;
     s32 v;
     f32 pos[3];
-    struct func_8020C39C_StructInner *o;
+    struct obj054Kind06Step_StructInner *o;
     s16 ang;
     s16 farDistance;
     u8 farKind;
@@ -259,8 +259,8 @@ s32 func_80216550(void) {
 #undef itemObjIsBox
 #undef itemObjBoxIsOpened
 #undef itemObjBoxGetStyle
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
 #undef func_80216550_Struct2
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 #define D_801BBCD0 D_801BBCD0__func_80216550
@@ -272,8 +272,8 @@ s32 func_80216550(void) {
 #define itemObjIsBox itemObjIsBox__func_80216550
 #define itemObjBoxIsOpened itemObjBoxIsOpened__func_80216550
 #define itemObjBoxGetStyle itemObjBoxGetStyle__func_80216550
-#define func_8020C39C_StructInner func_8020C39C_StructInner__func_80216550
-#define func_8020C39C_StructPlayer func_8020C39C_StructPlayer__func_80216550
+#define obj054Kind06Step_StructInner obj054Kind06Step_StructInner__func_80216550
+#define obj054Kind06Step_StructPlayer obj054Kind06Step_StructPlayer__func_80216550
 #undef WRAP
 #undef ABS
 #undef D_801BBCD0
@@ -284,8 +284,8 @@ s32 func_80216550(void) {
 #undef itemObjIsBox
 #undef itemObjBoxIsOpened
 #undef itemObjBoxGetStyle
-#undef func_8020C39C_StructInner
-#undef func_8020C39C_StructPlayer
+#undef obj054Kind06Step_StructInner
+#undef obj054Kind06Step_StructPlayer
 
 
 extern struct { u8 pad[0xC]; void *p; } gSpriteDobjDesc;

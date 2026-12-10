@@ -51,7 +51,7 @@ void func_8038D584(struct func_8038D584_StructObj *arg0, struct func_8038D584_St
     }
     if (angle >= 0x400 && angle <= 0xC00) {
         arg1->flag = other->flag = 0;
-        arg0->state = 2;
+        arg0->state = nstate;
         arg1->direction = 6;
         return;
     }

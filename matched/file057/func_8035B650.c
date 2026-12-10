@@ -14,7 +14,7 @@ typedef struct func_8035B650_Struct {
 } func_8035B650_Struct;
 void func_8035B650(func_8035B650_StructA *arg0, s32 arg1)
 {
-  func_8035B650_StructB *v = *((func_8035B650_StructB **) (((u8 *) arg0->unkC->unk24) + 0x2C));
+  func_8035B650_StructB *v = (func_8035B650_StructB *) ((DObj *) arg0->unkC->unk24)->ndata;
   s32 t;
   s32 c;
   if (((func_8035B650_Struct *) D_8038CC14)->unk31 == 1)

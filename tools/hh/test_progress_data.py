@@ -2,7 +2,7 @@
 import unittest
 from types import SimpleNamespace
 
-from progress_data import assembly_mask, c_ranges, compare_ranges, data_measures
+from progress_data import assembly_mask, c_ranges, compare_ranges, data_measures, data_unit_complete, split_ranges
 
 
 def asm_function(regular=None, late=(), table=0):
@@ -55,6 +55,32 @@ class DataProgressTests(unittest.TestCase):
         self.assertEqual(measures["total_data"], "200")
         self.assertEqual(measures["matched_data"], "10")
         self.assertEqual(measures["matched_data_percent"], 5.0)
+
+        self.assertEqual(measures["complete_data"], "0")
+
+    def test_complete_data_is_the_credited_bytes_of_fully_linked_units(self):
+        measures = {}
+        data_measures(measures, 200, 150, 150)
+        self.assertEqual((measures["complete_data"], measures["complete_data_percent"]), ("150", 75.0))
+        with self.assertRaises(AssertionError):         # never more than what is matched
+            data_measures({}, 200, 100, 150)
+        data_measures(measures, 0, 0, 0)
+        self.assertEqual(measures["complete_data_percent"], 100.0)
+
+    def test_data_only_unit_complete_only_without_asm_and_fully_credited(self):
+        self.assertTrue(data_unit_complete("u32 D_80000000[] = { 1 };\n", 4, 4))
+        self.assertTrue(data_unit_complete(None, 16, 16))                      # SDK .s data unit (libm_vals.s)
+        self.assertFalse(data_unit_complete("u32 D_80000000[] = { 1 };\n", 8, 4))
+        self.assertFalse(data_unit_complete('#pragma GLOBAL_ASM("asm/x.s")\nu32 a = 1;\n', 4, 4))
+        self.assertFalse(data_unit_complete(None, 0, 0))
+
+
+    def test_microcode_arrays_split_out_of_their_unit_exactly(self):
+        inside, outside = split_ranges([(0, 100), (120, 200)], [(0, 40), (40, 60), (150, 300)])
+        self.assertEqual(inside, [(0, 40), (40, 60), (150, 200)])
+        self.assertEqual(outside, [(60, 100), (120, 150)])
+        self.assertEqual(split_ranges([(0, 8)], []), ([], [(0, 8)]))
+        self.assertEqual(split_ranges([], [(0, 8)]), ([], []))   # uncredited array bytes stay uncredited
 
 
 if __name__ == "__main__":

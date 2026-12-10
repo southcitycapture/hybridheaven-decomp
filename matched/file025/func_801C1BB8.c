@@ -1,8 +1,8 @@
 #include "context.h"
 
-extern s32 D_801D8DC0;
+extern s32 gDemoSyncCount;
 
 s32 func_801C1BB8(void) {
 
-    return (D_801D8DC0 != 0) ? 1 : 0;
+    return (gDemoSyncCount != 0) ? 1 : 0;
 }

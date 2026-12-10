@@ -78,7 +78,10 @@ typedef struct cpuMuscleManMove_StructS {
     u32 f30_7:2;
     u32 f30_9:2;
     u32 f30_11:2;
-    u32 f30_13:19;
+    u16 f30_13:3;       /* the command request: read as a halfword */
+    u8 f32_2:6;
+    u8 f32_0:2;         /* read and written as a byte */
+    u8 pad33;
     u8 pad34[4];
     u32 f38_0:1;
     u32 f38_1:2;
@@ -120,14 +123,8 @@ typedef struct cpuMuscleManMove_StructO {
     s16 unk8;
 } cpuMuscleManMove_StructO;
 
-typedef struct cpuMuscleManMove_StructH {
-    u16 hi13 : 13;
-    u16 lo3 : 3;
-} cpuMuscleManMove_StructH;
 
 #define GG (*(cpuMuscleManMove_StructG *)&D_801BBBF0)
-#define B32(p) (*((u8 *)(p) + 0x32))
-#define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
 #undef B32
 #undef D_801BBBF0
@@ -212,7 +209,10 @@ typedef struct cpuMuscleManMove_StructS {
     u32 f30_7:2;
     u32 f30_9:2;
     u32 f30_11:2;
-    u32 f30_13:19;
+    u16 f30_13:3;       /* the command request: read as a halfword */
+    u8 f32_2:6;
+    u8 f32_0:2;         /* read and written as a byte */
+    u8 pad33;
     u8 pad34[4];
     u32 f38_0:1;
     u32 f38_1:2;
@@ -254,14 +254,8 @@ typedef struct cpuMuscleManMove_StructO {
     s16 unk8;
 } cpuMuscleManMove_StructO;
 
-typedef struct cpuMuscleManMove_StructH {
-    u16 hi13 : 13;
-    u16 lo3 : 3;
-} cpuMuscleManMove_StructH;
 
 #define GG (*(cpuMuscleManMove_StructG *)&D_801BBBF0)
-#define B32(p) (*((u8 *)(p) + 0x32))
-#define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
 #undef B32
 #undef D_801BBBF0
@@ -352,7 +346,10 @@ typedef struct cpuMuscleManMove_StructS {
     u32 f30_7:2;
     u32 f30_9:2;
     u32 f30_11:2;
-    u32 f30_13:19;
+    u16 f30_13:3;       /* the command request: read as a halfword */
+    u8 f32_2:6;
+    u8 f32_0:2;         /* read and written as a byte */
+    u8 pad33;
     u8 pad34[4];
     u32 f38_0:1;
     u32 f38_1:2;
@@ -394,14 +391,8 @@ typedef struct cpuMuscleManMove_StructO {
     s16 unk8;
 } cpuMuscleManMove_StructO;
 
-typedef struct cpuMuscleManMove_StructH {
-    u16 hi13 : 13;
-    u16 lo3 : 3;
-} cpuMuscleManMove_StructH;
 
 #define GG (*(cpuMuscleManMove_StructG *)&D_801BBBF0)
-#define B32(p) (*((u8 *)(p) + 0x32))
-#define H30(p) (*(u16 *)((u8 *)(p) + 0x30))
 
 void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
     s16 a;
@@ -432,7 +423,7 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
         if ((GG.unk1031 >= 7) && (GG.unk1031 != 0xF)) {
             arg0->unk92 = arg0->unk95 = 0;
         }
-        if ((GG.unk1031 == 5) && (((cpuMuscleManMove_StructH *)((u8 *)a1 + 0x30))->lo3 == 0) && (func_80229260(arg0, a1, sp30, 10) == 0)) {
+        if ((GG.unk1031 == 5) && (a1->f30_13 == 0) && (func_80229260(arg0, a1, sp30, 10) == 0)) {
             if (((fv = GG.unkB90) < 15.0) || (arg0->unk95 == 1)) {
                 if (arg0->unk95 == 0) {
                     arg0->unk95 = 1;
@@ -483,10 +474,10 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
                             arg0->unk90 = 0;
                             arg0->unk92 = 3;
                         }
-                        if ((B32(a1) & 3) == 2U) {
+                        if (a1->f32_0 == 2U) {
                             arg0->unk92 = 4;
                         }
-                        if ((B32(a1) & 3) == 0) {
+                        if (a1->f32_0 == 0) {
                             arg0->unk92 = 1;
                         }
                     } else if (arg0->unk92 == 3) {
@@ -504,7 +495,7 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
                         }
                     } else if (arg0->unk92 == 4) {
                         if ((a1->unk6 >= 0x64) && (func_80228D90(arg0) != 0)) {
-                            B32(a1) = B32(a1) & 0xFFFC;
+                            a1->f32_0 = 0;
                             sp30->unk4 = 0x8000;
                             arg0->unk91 = 0;
                             return;
@@ -530,9 +521,8 @@ void cpuMuscleManMove(cpuMuscleManMove_StructP *arg0, s32 arg1) {
                 if (arg0->unk91 == 1) {
                     arg0->unk91 = 2;
                 }
-                v = B32(a1);
-                if ((v & 3) == 2U) {
-                    B32(a1) = v & 0xFFFC;
+                if (a1->f32_0 == 2U) {
+                    a1->f32_0 = 0;
                 }
                 v = arg0->unk9C & 0x3F;
                 if ((u32)v < 10) {

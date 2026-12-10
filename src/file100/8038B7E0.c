@@ -8,7 +8,7 @@ extern s32 D_8038D850;
 extern s32 D_8038D854;
 extern s32 D_8038DD60;
 
-extern s32 func_801BF6C4(s32);
+extern s32 demoTaskInit(s32);
 void gobjSetMidProc(s32 arg0, void *arg1);
 extern void func_8038B838(s32 arg0, s32 arg1);
 void func_8038B8FC(void);
@@ -17,7 +17,7 @@ void func_8038B7E0(s32 arg0, s32 arg1) {
     D_8038DD60 = 0;
     D_8038D850 = 0;
     D_8038D854 = 0;
-    func_801BF6C4(2);
+    demoTaskInit(2);
     func_8038B8FC();
     gobjSetMidProc(arg0, func_8038B838);
 }
@@ -115,7 +115,7 @@ void func_8038B970(s32 arg0, s32 arg1) {
     D_8038D8CC = 0;
     D_8038D8D0 = 0;
     D_8038D870 = D_8038D874 = 0;
-    func_801BF6C4(3);
+    demoTaskInit(3);
     func_8038BB6C();
     gobjSetMidProc(arg0, &func_8038B9DC);
 }
@@ -272,7 +272,7 @@ void func_8038BC00(void) {
     D_8038DB48 = 0;
     D_8038DB4C = 0;
     func_8038C548(D_8038DB50, D_8038DB54);
-    func_801BF6C4(0);
+    demoTaskInit(0);
     D_8038D8F0 = 0;
     for (i = 0; i < 2; i++) {
         (&D_8038E070)[i * 16 + 4] = 0;
@@ -337,27 +337,27 @@ s32 func_8038BD48(void) {
 }
 
 
-struct func_8038BD50_StructB {
+struct demoCamSetEye_StructB {
     u8 pad[0x30];
     f32 unk30;
     f32 unk34;
     f32 unk38;
 };
 
-struct func_8038BD50_StructA {
+struct demoCamSetEye_StructA {
     u8 pad[0x2C];
-    struct func_8038BD50_StructB *unk2C;
+    struct demoCamSetEye_StructB *unk2C;
 };
 
-struct func_8038BD50_StructG {
+struct demoCamSetEye_StructG {
     u8 pad[0xE8];
-    struct func_8038BD50_StructA *unkE8;
+    struct demoCamSetEye_StructA *unkE8;
 };
 
-void func_8038BD50(f32 arg0, f32 arg1, f32 arg2) {
-    ((struct func_8038BD50_StructG *) &D_801BBBF0)->unkE8->unk2C->unk30 = arg0;
-    ((struct func_8038BD50_StructG *) &D_801BBBF0)->unkE8->unk2C->unk34 = arg1;
-    ((struct func_8038BD50_StructG *) &D_801BBBF0)->unkE8->unk2C->unk38 = arg2;
+void demoCamSetEye(f32 arg0, f32 arg1, f32 arg2) {
+    ((struct demoCamSetEye_StructG *) &D_801BBBF0)->unkE8->unk2C->unk30 = arg0;
+    ((struct demoCamSetEye_StructG *) &D_801BBBF0)->unkE8->unk2C->unk34 = arg1;
+    ((struct demoCamSetEye_StructG *) &D_801BBBF0)->unkE8->unk2C->unk38 = arg2;
 }
 
 

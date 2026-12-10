@@ -3,7 +3,7 @@
 
 extern u8 D_80248DC0[][3];
 
-void func_80241010(u8 *arg0, u8 *arg1, u8 *arg2, u8 arg3) {
+void vsColorGet(u8 *arg0, u8 *arg1, u8 *arg2, u8 arg3) {
     u8 *temp_v0;
 
     if (arg3 >= 9) {
@@ -20,7 +20,7 @@ void func_80241010(u8 *arg0, u8 *arg1, u8 *arg2, u8 arg3) {
 
 
 
-void func_80241054(void *arg0, void *arg1, void *arg2, u8 arg3, u8 arg4, f32 arg5) {
+void vsColorBlend(void *arg0, void *arg1, void *arg2, u8 arg3, u8 arg4, f32 arg5) {
     u8 index4;
     if (arg3 >= 9) {
         arg3 = 0;
@@ -35,7 +35,7 @@ void func_80241054(void *arg0, void *arg1, void *arg2, u8 arg3, u8 arg4, f32 arg
 }
 
 
-struct func_80241304_Struct {
+struct vsColorSeqCreate_Struct {
     u8 pad[0x2C];
     s32 unk2C;
 };
@@ -43,8 +43,8 @@ struct func_80241304_Struct {
 extern void *gobjCreateChild(s32 arg0, void *arg1);
 extern u8 D_80248E78[];
 
-void *func_80241304(s32 arg0, s32 arg1) {
-    struct func_80241304_Struct *temp_v0;
+void *vsColorSeqCreate(s32 arg0, s32 arg1) {
+    struct vsColorSeqCreate_Struct *temp_v0;
 
     temp_v0 = gobjCreateChild(arg0, D_80248E78);
     if (temp_v0 != NULL) {
@@ -54,44 +54,44 @@ void *func_80241304(s32 arg0, s32 arg1) {
 }
 
 
-typedef struct func_80241340_Struct {
+typedef struct vsColorSeqInit_Struct {
     u8 pad0[0x2C];
     s32 unk2C;
     s32 unk30;
     u8 unk34;
     u8 unk35;
-} func_80241340_Struct;
+} vsColorSeqInit_Struct;
 
 extern void gobjSetMidProc(void *, s32);
-extern void func_80241378();
+extern void vsColorSeqRun();
 
-void func_80241340(func_80241340_Struct *arg0, s32 arg1) {
+void vsColorSeqInit(vsColorSeqInit_Struct *arg0, s32 arg1) {
     arg0->unk34 = 0;
     arg0->unk35 = 0;
     arg0->unk30 = arg0->unk2C;
-    gobjSetMidProc(arg0, func_80241378);
+    gobjSetMidProc(arg0, vsColorSeqRun);
 }
 
 extern u8 D_801BCAE0[];
-extern void func_802415B8(s32, s32);
-extern void func_80241054(void *, void *, void *, u8, u8, f32);
-struct func_80241378_Struct2 { u8 pad[0x6C]; u8 unk6C; };
-typedef struct func_80241378_Data {
+extern void vsColorSeqEnd(s32, s32);
+extern void vsColorBlend(void *, void *, void *, u8, u8, f32);
+struct vsColorSeqRun_Struct2 { u8 pad[0x6C]; u8 unk6C; };
+typedef struct vsColorSeqRun_Data {
     u8 unk0, unk1, unk2, unk3, unk4;
     u8 pad[3];
     u8 *unk8;
-} func_80241378_Data;
-typedef struct func_80241378_Struct {
+} vsColorSeqRun_Data;
+typedef struct vsColorSeqRun_Struct {
     u8 pad0[0xC];
-    struct func_80241378_Struct2 *unkC;
+    struct vsColorSeqRun_Struct2 *unkC;
     u8 pad1[0x20];
-    func_80241378_Data *unk30;
+    vsColorSeqRun_Data *unk30;
     u8 unk34;
     u8 unk35;
-} func_80241378_Struct;
+} vsColorSeqRun_Struct;
 
-void func_80241378(func_80241378_Struct *arg0, s32 arg1) {
-    func_80241378_Data *s1;
+void vsColorSeqRun(vsColorSeqRun_Struct *arg0, s32 arg1) {
+    vsColorSeqRun_Data *s1;
     u8 *v1;
     f32 f;
 
@@ -101,9 +101,9 @@ void func_80241378(func_80241378_Struct *arg0, s32 arg1) {
     if (arg0->unk35 == 1) goto c1;
     if (arg0->unk35 == 2) goto c2;
 c0:
-    func_80241010(D_801BCAE0 + 0x30, D_801BCAE0 + 0x31, D_801BCAE0 + 0x32, s1->unk0);
-    func_80241010(D_801BCAE0 + 0x33, D_801BCAE0 + 0x34, D_801BCAE0 + 0x35, s1->unk1);
-    func_80241010(D_801BCAE0 + 0x39, D_801BCAE0 + 0x3A, D_801BCAE0 + 0x3B, s1->unk2);
+    vsColorGet(D_801BCAE0 + 0x30, D_801BCAE0 + 0x31, D_801BCAE0 + 0x32, s1->unk0);
+    vsColorGet(D_801BCAE0 + 0x33, D_801BCAE0 + 0x34, D_801BCAE0 + 0x35, s1->unk1);
+    vsColorGet(D_801BCAE0 + 0x39, D_801BCAE0 + 0x3A, D_801BCAE0 + 0x3B, s1->unk2);
     arg0->unk34 = 0;
     arg0->unk35 = arg0->unk35 + 1;
 c1:
@@ -115,31 +115,31 @@ c1:
     goto end;
 c2:
     f = ((f64)(u32)arg0->unk34 + 1.0) / ((f64)(u32)s1->unk4 + 1.0);
-    func_80241054(D_801BCAE0 + 0x30, D_801BCAE0 + 0x31, D_801BCAE0 + 0x32, s1->unk0, v1[0], f);
-    func_80241054(D_801BCAE0 + 0x33, D_801BCAE0 + 0x34, D_801BCAE0 + 0x35, s1->unk1, v1[1], f);
-    func_80241054(D_801BCAE0 + 0x39, D_801BCAE0 + 0x3A, D_801BCAE0 + 0x3B, s1->unk2, v1[2], f);
+    vsColorBlend(D_801BCAE0 + 0x30, D_801BCAE0 + 0x31, D_801BCAE0 + 0x32, s1->unk0, v1[0], f);
+    vsColorBlend(D_801BCAE0 + 0x33, D_801BCAE0 + 0x34, D_801BCAE0 + 0x35, s1->unk1, v1[1], f);
+    vsColorBlend(D_801BCAE0 + 0x39, D_801BCAE0 + 0x3A, D_801BCAE0 + 0x3B, s1->unk2, v1[2], f);
     arg0->unk34 = arg0->unk34 + 1;
     if (arg0->unk34 >= s1->unk4) {
         arg0->unk34 = 0;
         arg0->unk35 = 0;
-        arg0->unk30 = (func_80241378_Data *)v1;
+        arg0->unk30 = (vsColorSeqRun_Data *)v1;
     }
 end:
     if (arg0->unkC->unk6C != 0) {
-        gobjSetMidProc(arg0, func_802415B8);
+        gobjSetMidProc(arg0, vsColorSeqEnd);
     }
 }
 
 
 extern void gobjDestroy();
 
-void func_802415B8(s32 arg0, s32 arg1) {
+void vsColorSeqEnd(s32 arg0, s32 arg1) {
     s32 *p;
     p = &arg1;
     gobjDestroy(arg0, *p);
 }
 
-void func_80241640(s32 arg0, s32 arg1);
+void obj177Idle(s32 arg0, s32 arg1);
 extern struct obj180Main_Struct D_801BBBF0;
 struct obj180Main_Struct {
     u8 pad[0xF26];
@@ -168,11 +168,11 @@ void obj177Init(s32 arg0, s32 arg1)
   g->unkF2C = -0x40;
   g->unkF2D = -0x40;
   g->unkF2E = -0xF;
- func_80241304(arg0, (s32) D_80248DDC); gobjSetMidProc(arg0, &func_80241640);
+ vsColorSeqCreate(arg0, (s32) D_80248DDC); gobjSetMidProc(arg0, &obj177Idle);
 }
 
 
-void func_80241640(s32 arg0, s32 arg1) {
+void obj177Idle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;
@@ -202,7 +202,7 @@ void obj178Init(s32 arg0, s32 arg1)
   g->unkF2C = -0x40;
   g->unkF2D = -0x40;
   g->unkF2E = -0x1A;
- func_80241304(arg0, (s32) D_80248E3C); gobjSetMidProc(arg0, &func_80241640);
+ vsColorSeqCreate(arg0, (s32) D_80248E3C); gobjSetMidProc(arg0, &obj177Idle);
 }
 
 
@@ -228,7 +228,7 @@ void obj179Init(s32 arg0, s32 arg1)
   g->unkF2C = -0x40;
   g->unkF2D = -0x40;
   g->unkF2E = -0x1A;
- func_80241304(arg0, (s32) D_80248E54); gobjSetMidProc(arg0, &func_80241640);
+ vsColorSeqCreate(arg0, (s32) D_80248E54); gobjSetMidProc(arg0, &obj177Idle);
 }
 
 void obj180Main(s32 arg0, s32 arg1);

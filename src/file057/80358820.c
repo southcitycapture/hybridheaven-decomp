@@ -1405,21 +1405,29 @@ typedef struct func_80359858_StructArg {
     u8 *unk5C;
 } func_80359858_StructArg;
 
-typedef struct func_80359858_StructFlags {
-    u8 pad[0x30];
+typedef struct func_80359858_StructWord {
+    u32 word;
+} func_80359858_StructWord;
+
+typedef struct func_80359858_StructBits {    /* the flag word, copied whole and cleared by the byte */
     u8 top : 1;
     u8 mid : 6;
     u8 bottom : 1;
     u8 high : 1;
     u8 middle : 4;
     u8 low : 3;
-    u8 pad32[0x324 - 0x32];
+    u32 rest : 16;
+} func_80359858_StructBits;
+
+typedef struct func_80359858_StructFlags {
+    u8 pad[0x30];
+    func_80359858_StructBits unk30;
+    func_80359858_StructBits unk34;
+    func_80359858_StructWord unk38;
+    func_80359858_StructWord unk3C;
+    u8 pad40[0x324 - 0x40];
     void *unk324;
 } func_80359858_StructFlags;
-
-typedef struct func_80359858_StructWord {
-    u32 word;
-} func_80359858_StructWord;
 
 void func_80359858(func_80359858_StructArg *arg0, void *arg1) {
     u8 *sp24;
@@ -1431,12 +1439,12 @@ void func_80359858(func_80359858_StructArg *arg0, void *arg1) {
     } else {
         var_v0 = (func_80359858_StructFlags *)D_801BC3D8;
     }
-    *(func_80359858_StructWord *)((u8 *)var_v0 + 0x30) = *(func_80359858_StructWord *)((u8 *)var_v0 + 0x34);
-    *(func_80359858_StructWord *)((u8 *)var_v0 + 0x38) = *(func_80359858_StructWord *)((u8 *)var_v0 + 0x3C);
-    var_v0->low = 0;
-    var_v0->top = 0;
-    var_v0->bottom = 0;
-    var_v0->high = 0;
+    var_v0->unk30 = var_v0->unk34;
+    var_v0->unk38 = var_v0->unk3C;
+    var_v0->unk30.low = 0;
+    var_v0->unk30.top = 0;
+    var_v0->unk30.bottom = 0;
+    var_v0->unk30.high = 0;
     func_80359698(arg0, arg1);
     func_801CBE90(arg0, arg1);
     func_800113D0(arg1, sp24 + 0x22);
@@ -1732,6 +1740,10 @@ typedef struct func_80359CD0_StructGlobals {
 
 #define GL_ ((func_80359CD0_StructGlobals *)D_801BBBF0)
 
+typedef struct func_80359CD0_Fighter {
+    u8 pad0[0x324];
+    void (*unk324)(s32, s32);   /* func_80359858 hands this to gobjSetMidProc */
+} func_80359CD0_Fighter;
 void func_80359CD0(void *arg0, s32 arg1) {
     func_80359CD0_StructObj *other;
     func_80359CD0_StructGlobals *g;
@@ -1750,7 +1762,7 @@ void func_80359CD0(void *arg0, s32 arg1) {
         g = GL_;
         g->unk1035 = 0;
         gobjSetMidProc(arg0, func_80359F54);
-        *(void (**)(s32, s32))((u8 *)state + 0x324) = func_8035A038;
+        ((func_80359CD0_Fighter *)state)->unk324 = func_8035A038;
     }
 }
 #undef GL_
@@ -3345,7 +3357,7 @@ typedef struct func_8035B650_Struct {
 } func_8035B650_Struct;
 void func_8035B650(func_8035B650_StructA *arg0, s32 arg1)
 {
-  func_8035B650_StructB *v = *((func_8035B650_StructB **) (((u8 *) arg0->unkC->unk24) + 0x2C));
+  func_8035B650_StructB *v = (func_8035B650_StructB *) ((DObj *) arg0->unkC->unk24)->ndata;
   s32 t;
   s32 c;
   if (((func_8035B650_Struct *) D_8038CC14)->unk31 == 1)

@@ -585,8 +585,8 @@ struct cpuFile062AttackThink_StructB {
     u32 c25 : 4;
     u32 c21 : 4;
     u32 c19 : 2;
-    u32 c16 : 3;
-    u32 c0 : 16;
+    u16 c16 : 3;    /* the command request, read as a halfword */
+    u16 c0;
     u8 pad1[4];
     u32 b31 : 1;
     u32 b30 : 2;
@@ -633,8 +633,8 @@ struct cpuFile062AttackThink_StructB {
     u32 c25 : 4;
     u32 c21 : 4;
     u32 c19 : 2;
-    u32 c16 : 3;
-    u32 c0 : 16;
+    u16 c16 : 3;    /* the command request, read as a halfword */
+    u16 c0;
     u8 pad1[4];
     u32 b31 : 1;
     u32 b30 : 2;
@@ -663,7 +663,7 @@ void cpuFile062AttackThink(struct cpuFile062AttackThink_StructA *arg0, s32 arg1)
         arg0->unkA8 = 0;
         return;
     }
-    if ((*(u16 *)((u8 *)var_a3 + 0x30) & 7) || D_801BBBF0[0x1031] == 6) {
+    if (var_a3->c16 || D_801BBBF0[0x1031] == 6) {
         arg0->unkA8 = 1;
         return;
     }

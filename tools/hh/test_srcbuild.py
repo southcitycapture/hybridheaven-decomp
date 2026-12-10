@@ -394,6 +394,14 @@ void func_80000020(void) {}
         self.assertTrue(self.check_source(source, asm_ok={"func_80000000"}))
 
 
+class FnBodyTests(unittest.TestCase):
+    def test_a_function_named_outside_the_names_table_is_found(self):
+        text = "extern void main(void);\nvoid main(void) {\n    boot();\n}\nvoid func_80001234(void) {\n}\n"
+        self.assertEqual(S.fn_body(text, "main"), "void main(void) { boot(); }")
+        self.assertEqual(S.fn_body(text, "func_80001234"), "void func_80001234(void) { }")
+        self.assertIsNone(S.fn_body(text, "boot"))
+
+
 class ExactLinkTests(unittest.TestCase):
     def test_default_linker_crash_without_rodata_uses_exact_fallback(self):
         run = subprocess.run

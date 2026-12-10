@@ -517,20 +517,51 @@ typedef struct battleCmdAvailability_StructInner {
     u32 unk38;
 } battleCmdAvailability_StructInner;
 
+#define battleCmdAvailability_StructInner battleCmdAvailability_StructInner__battleCmdAvailability
+#define battleCmdTopMenuInit_Struct battleCmdTopMenuInit_Struct__battleCmdAvailability
+typedef struct battleCmdTopMenuInit_Struct {
+    u8 pad[0xA2];
+    s8 unkA2;
+    u8 pad2;
+    s8 unkA4;
+    u8 pad3[3];
+    u8 unkA8;
+    u8 unkA9;
+} battleCmdTopMenuInit_Struct;
+
+struct battleCmdTopMenuInit_Struct;
+
+typedef struct battleCmdAvailability_StructInner {
+    u8 pad[0x33];
+    s8 unk33 : 1;
+    u8 pad2[4];
+    u32 unk38;
+} battleCmdAvailability_StructInner;
+
+/* the command window object (battleCmdTopMenuInit_Struct) as this function reads it */
+typedef struct battleCmdAvailability_Obj {
+    u8 pad0[0x98];
+    battleCmdAvailability_StructInner *unk98;
+    u8 pad9C[0xA8 - 0x9C];
+    u8 unkA8;
+} battleCmdAvailability_Obj;
+
 s32 battleCmdAvailability(struct battleCmdTopMenuInit_Struct *arg0) {
     u8 var_v1;
     battleCmdAvailability_StructInner *temp_v0;
 
-    temp_v0 = *(battleCmdAvailability_StructInner **)((u8 *)arg0 + 0x98);
+    temp_v0 = ((battleCmdAvailability_Obj *)arg0)->unk98;
     var_v1 = 0;
     if ((temp_v0->unk38 >> 31) == 0) {
         var_v1 = 2;
     }
-    if ((((u8 *)arg0)[0xA8] != 0) && !temp_v0->unk33) {
+    if ((((battleCmdAvailability_Obj *)arg0)->unkA8 != 0) && !temp_v0->unk33) {
         var_v1 = (var_v1 | 1) & 0xFF;
     }
     return var_v1;
 }
+#undef battleCmdAvailability_StructInner
+#undef battleCmdTopMenuInit_Struct
 
 
 struct func_80234D2C_StructPart {
@@ -3013,10 +3044,122 @@ extern void itemMenuSetProcDelayed(void *, void (*)(struct battleCmdItemScreenOp
 extern s32 D_80235D48(func_80235D48_Struct *);
 extern void D_80234724(struct battleCmdComboSlotSelect_Struct *, s32, s32);
 
+#undef D_80234724
+#undef D_80235D48
+#undef battleCmdComboSlotSelect_Part
+#undef battleCmdComboSlotSelect_Struct
+#undef battleCmdDimmerCreate
+#undef battleCmdItemScreenOpen
+#undef battleCmdItemScreenOpen_Struct
+#undef battleCmdTopMenu
+#undef dobjListSetVisible
+#undef func_80235394
+#undef func_80235D48_Inner
+#undef func_80235D48_Struct
+#undef func_80236408
+#undef func_80236408_Struct
+#undef func_80236A3C
+#undef func_80236BC8
+#undef itemMenuSetProcDelayed
+#define D_80234724 D_80234724__battleCmdItemMenu_d4699c08
+#define D_80235D48 D_80235D48__battleCmdItemMenu_d4699c08
+#define battleCmdComboSlotSelect_Part battleCmdComboSlotSelect_Part__battleCmdItemMenu_d4699c08
+#define battleCmdComboSlotSelect_Struct battleCmdComboSlotSelect_Struct__battleCmdItemMenu_d4699c08
+#define battleCmdDimmerCreate battleCmdDimmerCreate__battleCmdItemMenu_d4699c08
+#define battleCmdItemMenu_Struct battleCmdItemMenu_Struct__battleCmdItemMenu_d4699c08
+#define battleCmdItemMenu_StructInput battleCmdItemMenu_StructInput__battleCmdItemMenu_d4699c08
+#define battleCmdItemScreenOpen battleCmdItemScreenOpen__battleCmdItemMenu_d4699c08
+#define battleCmdItemScreenOpen_Struct battleCmdItemScreenOpen_Struct__battleCmdItemMenu_d4699c08
+#define battleCmdTopMenu battleCmdTopMenu__battleCmdItemMenu_d4699c08
+#define dobjListSetVisible dobjListSetVisible__battleCmdItemMenu_d4699c08
+#define func_80235394 func_80235394__battleCmdItemMenu_d4699c08
+#define func_80235D48_Inner func_80235D48_Inner__battleCmdItemMenu_d4699c08
+#define func_80235D48_Struct func_80235D48_Struct__battleCmdItemMenu_d4699c08
+#define func_80236408 func_80236408__battleCmdItemMenu_d4699c08
+#define func_80236408_Struct func_80236408_Struct__battleCmdItemMenu_d4699c08
+#define func_80236A3C func_80236A3C__battleCmdItemMenu_d4699c08
+#define func_80236BC8 func_80236BC8__battleCmdItemMenu_d4699c08
+#define itemMenuSetProcDelayed itemMenuSetProcDelayed__battleCmdItemMenu_d4699c08
+typedef struct battleCmdComboSlotSelect_Part {
+    u8 pad0[4];
+    u16 unk4;
+    u8 pad1[6];
+    u16 unkC;
+} battleCmdComboSlotSelect_Part;
+typedef struct battleCmdComboSlotSelect_Struct {
+    u8 pad0[0x94];
+    battleCmdComboSlotSelect_Part *unk94;
+    u8 pad1[0xA];
+    s8 unkA2;
+    s8 unkA3;
+    s8 unkA4;
+    s8 unkA5;
+    u8 pad2[6];
+    u16 unkAC;
+} battleCmdComboSlotSelect_Struct;
+void func_80235394(struct battleCmdComboSlotSelect_Struct *arg0, s32 arg1, s32 arg2);
+typedef struct func_80235D48_Inner {
+    u8 pad[0xC];
+    u16 unkC;
+} func_80235D48_Inner;
+typedef struct func_80235D48_Struct {
+    u8 pad[0x94];
+    func_80235D48_Inner *unk94;
+    u8 pad2[0xA4 - 0x98];
+    s8 unkA4;
+    s8 unkA5;
+} func_80235D48_Struct;
+typedef struct func_80236408_Struct {
+    u8 pad[0xA3];
+    s8 unkA3;
+} func_80236408_Struct;
+void func_80236408(func_80236408_Struct *arg0, s32 arg1);
+void func_80236A3C(void);
+void func_80236BC8(s32 arg0);
+s32 battleCmdDimmerCreate(void);
+extern void battleCmdTopMenu();
+struct battleCmdItemScreenOpen_Struct {
+    u8 pad0[0x91];
+    s8 unk91;
+    u8 pad1[0x6];
+    s32 unk98;
+    s32 unk9C;
+    u8 pad2[0xA];
+    s8 unkAA;
+};
+void battleCmdItemScreenOpen(struct battleCmdItemScreenOpen_Struct *arg0, s32 arg1);
+
+
+typedef struct battleCmdItemMenu_StructInput {
+    u8 pad0[4];
+    u16 unk4;
+    u8 pad1[6];
+    u16 unkC;
+} battleCmdItemMenu_StructInput;
+
+typedef struct battleCmdItemMenu_Struct {
+    u8 pad0[8];
+    s32 unk8;
+    u8 pad1[0x18];
+    s32 unk24;
+    u8 pad2[0x6C];
+    battleCmdItemMenu_StructInput *unk94;
+    u8 pad3[9];
+    s8 unkA1;
+    s8 unkA2;
+    u8 pad4[2];
+    s8 unkA5;
+    u8 pad5[4];
+    s8 unkAA;
+} battleCmdItemMenu_Struct;
+extern void dobjListSetVisible(s32, s32);
+extern void itemMenuSetProcDelayed(void *, void (*)(struct battleCmdItemScreenOpen_Struct *, s32), s32, s32);
+extern s32 D_80235D48(func_80235D48_Struct *);
+extern void D_80234724(struct battleCmdComboSlotSelect_Struct *, s32, s32);
+
 void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
     battleCmdItemMenu_StructInput *input;
     s8 state;
-    s32 two;
 
     state = arg0->unkA2;
     input = arg0->unk94;
@@ -3032,7 +3175,6 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
                 func_80020744(0x300);
                 arg0->unkA2 = 1;
                 state = arg0->unkA5;
-                two = 2;
                 switch (state) {
                     case 0:
                         arg0->unkAA = 0;
@@ -3041,7 +3183,7 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
                         arg0->unkAA = 1;
                         break;
                     case 2:
-                        arg0->unkAA = two;
+                        arg0->unkAA = 2;
                         break;
                 }
             }
@@ -3062,6 +3204,42 @@ void battleCmdItemMenu(battleCmdItemMenu_Struct *arg0, s32 arg1) {
         itemMenuSetProcDelayed(arg0, battleCmdItemScreenOpen, 6, 0);
     }
 }
+#undef D_80234724
+#undef D_80235D48
+#undef battleCmdComboSlotSelect_Part
+#undef battleCmdComboSlotSelect_Struct
+#undef battleCmdDimmerCreate
+#undef battleCmdItemMenu_Struct
+#undef battleCmdItemMenu_StructInput
+#undef battleCmdItemScreenOpen
+#undef battleCmdItemScreenOpen_Struct
+#undef battleCmdTopMenu
+#undef dobjListSetVisible
+#undef func_80235394
+#undef func_80235D48_Inner
+#undef func_80235D48_Struct
+#undef func_80236408
+#undef func_80236408_Struct
+#undef func_80236A3C
+#undef func_80236BC8
+#undef itemMenuSetProcDelayed
+#define D_80234724 D_80234724__battleCmdItemMenu
+#define D_80235D48 D_80235D48__battleCmdItemMenu
+#define battleCmdComboSlotSelect_Part battleCmdComboSlotSelect_Part__battleCmdItemMenu
+#define battleCmdComboSlotSelect_Struct battleCmdComboSlotSelect_Struct__battleCmdItemMenu
+#define battleCmdDimmerCreate battleCmdDimmerCreate__battleCmdItemMenu
+#define battleCmdItemScreenOpen battleCmdItemScreenOpen__battleCmdItemMenu
+#define battleCmdItemScreenOpen_Struct battleCmdItemScreenOpen_Struct__battleCmdItemMenu
+#define battleCmdTopMenu battleCmdTopMenu__battleCmdItemMenu
+#define dobjListSetVisible dobjListSetVisible__battleCmdItemMenu
+#define func_80235394 func_80235394__battleCmdItemMenu
+#define func_80235D48_Inner func_80235D48_Inner__battleCmdItemMenu
+#define func_80235D48_Struct func_80235D48_Struct__battleCmdItemMenu
+#define func_80236408 func_80236408__battleCmdItemMenu
+#define func_80236408_Struct func_80236408_Struct__battleCmdItemMenu
+#define func_80236A3C func_80236A3C__battleCmdItemMenu
+#define func_80236BC8 func_80236BC8__battleCmdItemMenu
+#define itemMenuSetProcDelayed itemMenuSetProcDelayed__battleCmdItemMenu
 #undef D_80234724
 #undef D_80235D48
 #undef dobjListSetVisible

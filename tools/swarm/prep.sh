@@ -7,7 +7,7 @@ cp "$(find "$HH/asm/nonmatchings/$SEG" -name "$FUNC.s" | head -1)" "$W/target.s"
 { echo '#include "common.h"'; echo; "$HH/.venv/bin/python" "$HH/tools/m2c/m2c.py" "$W/target.s" 2>&1; } > "$W/draft.c" || true
 cp "$HH/include/functions.h" "$W/known.h"
 # apply confirmed facts to the draft (see include/functions.h)
-sed -i -E 's/func_801C0B8C\((0|NULL), /func_801C0B8C(/g; /^[^(]*func_801C0B8C\([^)]*\);/d' "$W/draft.c"
+sed -i -E 's/demoTimeElapsed\((0|NULL), /demoTimeElapsed(/g; /^[^(]*demoTimeElapsed\([^)]*\);/d' "$W/draft.c"
 cat > "$W/check" <<EOC
 #!/bin/bash
 # compile attempt.c and compare $FUNC with the original ROM

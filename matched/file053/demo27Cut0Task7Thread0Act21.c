@@ -1,0 +1,7 @@
+#include "context.h"
+extern s32 demoSyncClear();
+
+s32 demo27Cut0Task7Thread0Act21(s32 arg0, s32 arg1) {
+    demoSyncClear();
+    return 0x16;
+}

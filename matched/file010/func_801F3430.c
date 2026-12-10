@@ -4,7 +4,7 @@ extern void gobjSetMidProc(s32, void *);
 extern void sndPlay(s32);
 extern s32 func_801518D4(u8, u8, s32);
 extern u16 D_801BBBF4;
-extern void func_801F34FC();
+extern void obj050WaitPlayerOff();
 
 typedef struct func_801F3430_Arg0 {
     u8 pad0[0x24];
@@ -23,5 +23,5 @@ void func_801F3430(func_801F3430_Arg0 *arg0, void *arg1) {
         sndPlay(0x1FC);
         func_801518D4(0, 7, 6);
     }
-    gobjSetMidProc(arg0, func_801F34FC);
+    gobjSetMidProc(arg0, obj050WaitPlayerOff);
 }

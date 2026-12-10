@@ -1,14 +1,14 @@
 #include "common.h"
 
-extern s32 D_801D8DC0;
+extern s32 gDemoSyncCount;
 extern s32 D_801D8DD0;
 extern s32 D_801D8DD4;
 extern s32 D_801D8DD8;
 extern s32 D_801D8DDC;
-extern s32 D_801DED70[];
+extern s32 gDemoSyncList[];
 extern s32 D_801DEF70[];
 extern s32 func_8001B204();
-extern s32 func_801C1C90(s32, s32, s32);                   /* extern */
+extern s32 demoThreadAtAct(s32, s32, s32);                   /* extern */
 extern s32 func_801C1E94();
 extern s32 func_801C1F4C();
 extern u16 D_80089474[];
@@ -18,58 +18,58 @@ extern u64 func_80026F58(u64, u64);
 extern u64 func_801C0C08();
 extern u8 D_801DCF20[];
 extern u8 D_801DCF3C[];
-extern void func_801C1860(void);
+extern void demoSyncReset(void);
 extern void func_801C1D3C(void);                           /* extern */
 
 
 
 
 
-void func_801C1860(void) {
+void demoSyncReset(void) {
     s32 i;
 
-    D_801D8DC0 = 0;
+    gDemoSyncCount = 0;
     for (i = 0; i < 32; i++) {
-        D_801DED70[i * 4] = -1;
-        D_801DED70[i * 4 + 1] = -1;
-        D_801DED70[i * 4 + 2] = -1;
-        D_801DED70[i * 4 + 3] = 0;
+        gDemoSyncList[i * 4] = -1;
+        gDemoSyncList[i * 4 + 1] = -1;
+        gDemoSyncList[i * 4 + 2] = -1;
+        gDemoSyncList[i * 4 + 3] = 0;
     }
 }
 
 
-typedef struct func_801C18CC_StructInput {
+typedef struct demoSyncSet_StructInput {
     s32 x;
     s32 y;
     s32 z;
-} func_801C18CC_StructInput;
+} demoSyncSet_StructInput;
 
-typedef struct func_801C18CC_StructOut {
+typedef struct demoSyncSet_StructOut {
     s32 x;
     s32 y;
     s32 z;
     s32 w;
-} func_801C18CC_StructOut;
+} demoSyncSet_StructOut;
 
 extern s32 func_801C1CF0(s32, s32, s32);
-s32 func_801C18CC(s32 arg0, func_801C18CC_StructInput *arg1) {
+s32 demoSyncSet(s32 arg0, demoSyncSet_StructInput *arg1) {
     s32 i;
 
     for (i = 0; i < arg0; i++) {
-        ((func_801C18CC_StructOut *)D_801DED70)[i].x = arg1[i].x;
-        ((func_801C18CC_StructOut *)D_801DED70)[i].y = arg1[i].y;
-        ((func_801C18CC_StructOut *)D_801DED70)[i].z = arg1[i].z;
-        ((func_801C18CC_StructOut *)D_801DED70)[i].w = 0;
+        ((demoSyncSet_StructOut *)gDemoSyncList)[i].x = arg1[i].x;
+        ((demoSyncSet_StructOut *)gDemoSyncList)[i].y = arg1[i].y;
+        ((demoSyncSet_StructOut *)gDemoSyncList)[i].z = arg1[i].z;
+        ((demoSyncSet_StructOut *)gDemoSyncList)[i].w = 0;
         func_801C1CF0(arg1->x, arg1->y, arg1->z);
     }
-    D_801D8DC0 = arg0;
+    gDemoSyncCount = arg0;
     return 1;
 }
 
 
 
-s32 func_801C1974(void) {
-    func_801C1860();
+s32 demoSyncClear(void) {
+    demoSyncReset();
     return 1;
 }
 
@@ -89,7 +89,7 @@ typedef struct {
     s32 active;
 } func_801C1998_Struct;
 
-#define func_801C1998_Entries ((func_801C1998_Struct *) D_801DED70)
+#define func_801C1998_Entries ((func_801C1998_Struct *) gDemoSyncList)
 
 void func_801C1998(s32 arg0, ...)
 {
@@ -121,8 +121,8 @@ void func_801C1A2C(s32 arg0, s32 arg1) {
 
     i = 0;
 loop:
-    if (arg0 == ((func_801C1A2C_Struct *)D_801DED70)[i].first && arg1 == ((func_801C1A2C_Struct *)D_801DED70)[i].second) {
-        ((func_801C1A2C_Struct *)D_801DED70)[i].active = 1;
+    if (arg0 == ((func_801C1A2C_Struct *)gDemoSyncList)[i].first && arg1 == ((func_801C1A2C_Struct *)gDemoSyncList)[i].second) {
+        ((func_801C1A2C_Struct *)gDemoSyncList)[i].active = 1;
         return;
     }
     i++;
@@ -144,8 +144,8 @@ void func_801C1A70(s32 arg0, s32 arg1) {
 
     i = 0;
 loop:
-    if (arg0 == ((func_801C1A70_Struct *)D_801DED70)[i].a && arg1 == ((func_801C1A70_Struct *)D_801DED70)[i].b) {
-        ((func_801C1A70_Struct *)D_801DED70)[i].d = 0;
+    if (arg0 == ((func_801C1A70_Struct *)gDemoSyncList)[i].a && arg1 == ((func_801C1A70_Struct *)gDemoSyncList)[i].b) {
+        ((func_801C1A70_Struct *)gDemoSyncList)[i].d = 0;
         return;
     }
     i++;
@@ -161,7 +161,7 @@ s32 func_801C1AB4(void)
   s32 a;
   s32 r;
   a = 1;
- p = D_801DED70; do {
+ p = gDemoSyncList; do {
     if ((p[0] != (-1)) && (p[1] != (-1)))
     {
       a &= p[3];
@@ -177,20 +177,20 @@ s32 func_801C1AB4(void)
 
 
 
-s32 func_801C1B1C(void)
+s32 demoSyncDone(void)
 {
   s32 *var_s0;
   s32 *var_s3;
   s32 var_s2;
   var_s2 = 1;
- if (D_801D8DC0 == 0) { return 0; } var_s0 = D_801DED70; var_s3 = D_801DEF70;
+ if (gDemoSyncCount == 0) { return 0; } var_s0 = gDemoSyncList; var_s3 = D_801DEF70;
   do
   {
     if (var_s0[0] != (-1))
     {
       if (var_s0[1] != (-1))
       {
-        var_s2 &= func_801C1C90(var_s0[0], var_s0[1], var_s0[2]);
+        var_s2 &= demoThreadAtAct(var_s0[0], var_s0[1], var_s0[2]);
       }
     }
     var_s0 += 4;
@@ -204,7 +204,7 @@ s32 func_801C1B1C(void)
 
 s32 func_801C1BB8(void) {
 
-    return (D_801D8DC0 != 0) ? 1 : 0;
+    return (gDemoSyncCount != 0) ? 1 : 0;
 }
 
 
@@ -218,7 +218,7 @@ s32 func_801C1BDC(s32 arg0, s32 arg1) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        if (arg0 == ((func_801C1BDC_Struct *)D_801DED70)[i].a && arg1 == ((func_801C1BDC_Struct *)D_801DED70)[i].b) {
+        if (arg0 == ((func_801C1BDC_Struct *)gDemoSyncList)[i].a && arg1 == ((func_801C1BDC_Struct *)gDemoSyncList)[i].b) {
             return 1;
         }
     }
@@ -228,21 +228,21 @@ s32 func_801C1BDC(s32 arg0, s32 arg1) {
 
 
 s32 func_801C1C84(void) {
-    return D_801D8DC0;
+    return gDemoSyncCount;
 }
 
 
-/* Same signature as context.h's func_801BF680, spelled with the struct tag so it
+/* Same signature as context.h's demoGetTaskPtr, spelled with the struct tag so it
    works before the typedef func_801C1CF0_Struct is declared later in the source file. */
 struct func_801C1CF0_Struct;
-extern s32 func_801BF680(s32, s32 *);
+extern s32 demoGetTaskPtr(s32, s32 *);
 
-s32 func_801C1C90(s32 arg0, s32 arg1, s32 arg2) {
+s32 demoThreadAtAct(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp24;
     s32 temp_v1;
     s32 var_v0;
 
-    func_801BF680(arg0, (struct func_801C1CF0_Struct **)&sp24);
+    demoGetTaskPtr(arg0, (struct func_801C1CF0_Struct **)&sp24);
     temp_v1 = *(s32 *)((u8 *)sp24 + (arg1 * 0x18) + 0xC);
     var_v0 = arg2 + 1;
     return (arg2 == temp_v1) || (var_v0 == temp_v1);
@@ -260,7 +260,7 @@ s32 func_801C1CF0(s32 arg0, s32 arg1, s32 arg2) {
     func_801C1CF0_Struct *sp1C;
     s32 off;
 
-    func_801BF680(arg0, &sp1C);
+    demoGetTaskPtr(arg0, &sp1C);
     off = arg1 * 0x18;
     return arg2 >= ((func_801C1CF0_Struct *)((u8 *)sp1C + off))->unkC;
 }
@@ -270,7 +270,7 @@ void func_801C1D3C(void) {
     s32 *p;
     do {
         i++;
-        p = &D_801DED70[i * 16];
+        p = &gDemoSyncList[i * 16];
     } while ((u32)&D_801DEF70 != (u32)p);
 }
 

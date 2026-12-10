@@ -36,6 +36,10 @@ typedef struct func_80359CD0_StructGlobals {
 
 #define GL_ ((func_80359CD0_StructGlobals *)D_801BBBF0)
 
+typedef struct func_80359CD0_Fighter {
+    u8 pad0[0x324];
+    void (*unk324)(s32, s32);   /* func_80359858 hands this to gobjSetMidProc */
+} func_80359CD0_Fighter;
 void func_80359CD0(void *arg0, s32 arg1) {
     func_80359CD0_StructObj *other;
     func_80359CD0_StructGlobals *g;
@@ -54,6 +58,6 @@ void func_80359CD0(void *arg0, s32 arg1) {
         g = GL_;
         g->unk1035 = 0;
         gobjSetMidProc(arg0, func_80359F54);
-        *(void (**)(s32, s32))((u8 *)state + 0x324) = func_8035A038;
+        ((func_80359CD0_Fighter *)state)->unk324 = func_8035A038;
     }
 }

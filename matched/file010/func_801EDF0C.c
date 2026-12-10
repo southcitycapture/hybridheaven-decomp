@@ -213,7 +213,7 @@ void func_801EDF0C(func_801EDF0C_Arg0 *arg0, s32 arg1, func_801EDF0C_Arg2 *arg2,
             sub->unk6 = 0;
             func_8013A28C(arg1, SUBV);
             func_80010550(arg1, arg2);
-            func_801E4F60(*(u16 *)((u8 *)g + 0xEFE));
+            func_801E4F60((u16)g->unkEFC);
             arg0->unk2C |= 0x80;
             return;
         }

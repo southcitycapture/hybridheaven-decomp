@@ -165,7 +165,8 @@ class Script(unittest.TestCase):
         self.assertEqual(SP.name_kind("osSendMesg"), "named")
 
 
-@unittest.skipUnless(os.path.exists(os.path.join(SB.HH, "build/shift/report.json")), "no shiftable build (make SHIFT=1)")
+@unittest.skipUnless(os.path.exists(os.path.join(SB.HH, "build/shift/report.json")) or os.environ.get("HH_GATE"),
+                     "no shiftable build (make SHIFT=1)")   # HH_GATE: the gate links it first, so a missing image fails
 class Built(unittest.TestCase):
     """the outputs of the last `make SHIFT=1`"""
     def setUp(self):
@@ -218,12 +219,17 @@ class Built(unittest.TestCase):
 
     def test_indexed_fixups(self):
         fj = os.path.join(self.d, "fixups.json")
-        if not os.path.exists(fj): self.skipTest("no shiftable link")
+        if not os.path.exists(fj):
+            if os.environ.get("HH_GATE"): self.fail("no build/shift/fixups.json (HH_GATE: the gate links build/shift first)")
+            self.skipTest("no shiftable link")
         # the reasons name tables by their symbols: an image linked before the last rename or graph change carries the
         # old names, so it is not evidence either way (the gates run the tests before they relink build/shift)
         inputs = [os.path.join(SB.HH, p) for p in ("symbol_addrs.txt", "tools/hh/overlay_graph.json", "tools/hh/shift_build.py")]
         newer = [os.path.relpath(p, SB.HH) for p in inputs if os.path.exists(p) and os.path.getmtime(p) > os.path.getmtime(fj)]
-        if newer: self.skipTest("build/shift/fixups.json is older than %s: stale image, run make SHIFT=1" % ", ".join(newer))
+        if newer:
+            msg = "build/shift/fixups.json is older than %s: stale image, run make SHIFT=1" % ", ".join(newer)
+            if os.environ.get("HH_GATE"): self.fail(msg + " (HH_GATE: the gate relinks build/shift before the tests)")
+            self.skipTest(msg)
         why = {f["why"] for f in json.load(open(fj))}
         self.assertIn("table (D_801D8C00 index 10) file025->file036", why)       # cutscene k is file026 + k
         self.assertIn("table (gPlacementTypeDescs index 164) file008->file054", why)      # a descriptor: room 64's objects

@@ -16,8 +16,8 @@ extern void func_801293C8(s32 arg0, f32 arg1);
 extern s32 func_80203830(void *, s32);
 extern s32 func_8020394C(void);
 extern s32 func_802039B0(void *, void *);
-extern void func_80242E44(s32 arg0, s32 arg1);
-extern void func_80242E90();
+extern void obj034StartScript(s32 arg0, s32 arg1);
+extern void obj034ScriptRun();
 
 
 typedef struct func_80242D00_Struct {
@@ -45,61 +45,61 @@ void func_80242D50(void) {
 }
 
 
-typedef struct func_80242D7C_StructB {
+typedef struct obj034ScriptPlacePlayer_StructB {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad8[0x4];
     f32 unkC;
-} func_80242D7C_StructB;
+} obj034ScriptPlacePlayer_StructB;
 
-typedef struct func_80242D7C_StructA {
+typedef struct obj034ScriptPlacePlayer_StructA {
     u8 pad0[0x2C];
-    func_80242D7C_StructB *unk2C;
-} func_80242D7C_StructA;
+    obj034ScriptPlacePlayer_StructB *unk2C;
+} obj034ScriptPlacePlayer_StructA;
 
-typedef struct func_80242D7C_StructC {
+typedef struct obj034ScriptPlacePlayer_StructC {
     u8 pad0[0xE0];
-    func_80242D7C_StructA *unkE0;
+    obj034ScriptPlacePlayer_StructA *unkE0;
     u8 pad1[0xB9A - 0xE4];
     u16 unkB9A;
-} func_80242D7C_StructC;
+} obj034ScriptPlacePlayer_StructC;
 
-extern func_80242D7C_StructC D_801BBBF0;
+extern obj034ScriptPlacePlayer_StructC D_801BBBF0;
 
-#define D_801BBBF0 D_801BBBF0__func_80242D7C
-#define func_80242D7C_StructA func_80242D7C_StructA__func_80242D7C
-#define func_80242D7C_StructB func_80242D7C_StructB__func_80242D7C
-#define func_80242D7C_StructC func_80242D7C_StructC__func_80242D7C
+#define D_801BBBF0 D_801BBBF0__obj034ScriptPlacePlayer
+#define obj034ScriptPlacePlayer_StructA obj034ScriptPlacePlayer_StructA__obj034ScriptPlacePlayer
+#define obj034ScriptPlacePlayer_StructB obj034ScriptPlacePlayer_StructB__obj034ScriptPlacePlayer
+#define obj034ScriptPlacePlayer_StructC obj034ScriptPlacePlayer_StructC__obj034ScriptPlacePlayer
 
-typedef struct func_80242D7C_StructB {
+typedef struct obj034ScriptPlacePlayer_StructB {
     u8 pad0[0x4];
     f32 unk4;
     u8 pad8[0x4];
     f32 unkC;
-} func_80242D7C_StructB;
+} obj034ScriptPlacePlayer_StructB;
 
-typedef struct func_80242D7C_StructA {
+typedef struct obj034ScriptPlacePlayer_StructA {
     u8 pad0[0x2C];
-    func_80242D7C_StructB *unk2C;
-} func_80242D7C_StructA;
+    obj034ScriptPlacePlayer_StructB *unk2C;
+} obj034ScriptPlacePlayer_StructA;
 
-typedef struct func_80242D7C_StructC {
+typedef struct obj034ScriptPlacePlayer_StructC {
     u8 pad0[0xE0];
-    func_80242D7C_StructA *unkE0;
+    obj034ScriptPlacePlayer_StructA *unkE0;
     u8 pad1[0xB9A - 0xE4];
     u16 unkB9A;
-} func_80242D7C_StructC;
+} obj034ScriptPlacePlayer_StructC;
 
-extern func_80242D7C_StructC D_801BBBF0;
-void func_80242D7C(void) {
+extern obj034ScriptPlacePlayer_StructC D_801BBBF0;
+void obj034ScriptPlacePlayer(void) {
     D_801BBBF0.unkE0->unk2C->unk4 = (537.0f);
     D_801BBBF0.unkE0->unk2C->unkC = -328.0f;
     D_801BBBF0.unkB9A = 0;
 }
 #undef D_801BBBF0
-#undef func_80242D7C_StructA
-#undef func_80242D7C_StructB
-#undef func_80242D7C_StructC
+#undef obj034ScriptPlacePlayer_StructA
+#undef obj034ScriptPlacePlayer_StructB
+#undef obj034ScriptPlacePlayer_StructC
 
 
 typedef struct obj034Main_Struct {
@@ -118,56 +118,56 @@ void obj034Main(void *arg0, s32 arg1) {
         func_80126968();
         sndPlay(7);
         ((obj034Main_Struct *) arg0)->unkA8 = 0x1E;
-        func_8013B570(arg0, 0x58, 2, 4, func_80242E44);
+        func_8013B570(arg0, 0x58, 2, 4, obj034StartScript);
     }
 }
 
 
 
-void func_80242E44(s32 arg0, s32 arg1) {
+void obj034StartScript(s32 arg0, s32 arg1) {
     func_80203830(arg0, D_80245E78);
     D_801BCC78 = arg0;
     func_8020394C();
-    gobjSetMidProc(arg0, func_80242E90);
+    gobjSetMidProc(arg0, obj034ScriptRun);
 }
 
 
-typedef struct func_80242E90_StructB {
+typedef struct obj034ScriptRun_StructB {
     u8 pad[4];
     f32 x, y, z;
-} func_80242E90_StructB;
-typedef struct func_80242E90_StructA {
+} obj034ScriptRun_StructB;
+typedef struct obj034ScriptRun_StructA {
     u8 pad[0x2C];
-    func_80242E90_StructB *data;
-} func_80242E90_StructA;
-typedef struct func_80242E90_StructC {
+    obj034ScriptRun_StructB *data;
+} obj034ScriptRun_StructA;
+typedef struct obj034ScriptRun_StructC {
     u8 pad[0x24];
-    func_80242E90_StructA *data;
+    obj034ScriptRun_StructA *data;
     u8 pad28[0x80];
     u16 timer;
-} func_80242E90_StructC;
+} obj034ScriptRun_StructC;
 
 
-#define func_80242E90_StructA func_80242E90_StructA__func_80242E90
-#define func_80242E90_StructB func_80242E90_StructB__func_80242E90
-#define func_80242E90_StructC func_80242E90_StructC__func_80242E90
+#define obj034ScriptRun_StructA obj034ScriptRun_StructA__obj034ScriptRun
+#define obj034ScriptRun_StructB obj034ScriptRun_StructB__obj034ScriptRun
+#define obj034ScriptRun_StructC obj034ScriptRun_StructC__obj034ScriptRun
 
-typedef struct func_80242E90_StructB {
+typedef struct obj034ScriptRun_StructB {
     u8 pad[4];
     f32 x, y, z;
-} func_80242E90_StructB;
-typedef struct func_80242E90_StructA {
+} obj034ScriptRun_StructB;
+typedef struct obj034ScriptRun_StructA {
     u8 pad[0x2C];
-    func_80242E90_StructB *data;
-} func_80242E90_StructA;
-typedef struct func_80242E90_StructC {
+    obj034ScriptRun_StructB *data;
+} obj034ScriptRun_StructA;
+typedef struct obj034ScriptRun_StructC {
     u8 pad[0x24];
-    func_80242E90_StructA *data;
+    obj034ScriptRun_StructA *data;
     u8 pad28[0x80];
     u16 timer;
-} func_80242E90_StructC;
+} obj034ScriptRun_StructC;
 
-void func_80242E90(func_80242E90_StructC *arg0, s32 arg1) {
+void obj034ScriptRun(obj034ScriptRun_StructC *arg0, s32 arg1) {
     u8 *temp_v0 = (u8 *)&D_801BBBF0;
     u16 temp_t8;
     s32 temp_v1;
@@ -185,10 +185,10 @@ void func_80242E90(func_80242E90_StructC *arg0, s32 arg1) {
     }
     func_802039B0(arg0, arg1);
 }
-#undef func_80242E90_StructA
-#undef func_80242E90_StructB
-#undef func_80242E90_StructC
+#undef obj034ScriptRun_StructA
+#undef obj034ScriptRun_StructB
+#undef obj034ScriptRun_StructC
 
 
 /* Original readonly objects; named loads retain their original addresses. */
-/* hh-owned-pool func_80242D7C 80249B30 80249B34 */
+/* hh-owned-pool obj034ScriptPlacePlayer 80249B30 80249B34 */

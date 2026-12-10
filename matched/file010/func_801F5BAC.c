@@ -20,7 +20,7 @@ extern void func_801FCA4C(f32, f32, f32, f32, s32);
 extern void func_801FCAE0(f32, f32, f32, s32);
 extern f64 D_80218CB0;
 extern f64 D_80218CB8;
-void func_801F5EFC();
+void obj022TintEnd();
 extern s32 func_8012A94C(s32, s16);
 
 void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1) {
@@ -38,6 +38,6 @@ void func_801F5BAC(struct func_801F5BAC_Struct *arg0, s32 arg1) {
     func_801FCAE0(x, y, z, 0x1D8);
     arg0->unk3C = arg0->unk3C - 1;
     if (arg0->unk3C == 0) {
-        gobjSetMidProc(arg0, (s32)func_801F5EFC);
+        gobjSetMidProc(arg0, (s32)obj022TintEnd);
     }
 }

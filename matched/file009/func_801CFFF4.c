@@ -17,7 +17,7 @@ void func_801CFFF4(func_801CE1C8_StructB *arg0, s32 **arg1) {
     }
     D_801CD924(arg0->unk78[0], arg0->unk78[1], arg0->unk78[2], (f32)(r * 0.8));
     {
-        func_801CE1C8_StructA *q = *(func_801CE1C8_StructA **)((u8 *)arg0 + 0xC);
+        func_801CE1C8_StructA *q = (func_801CE1C8_StructA *)((GObj *)arg0)->parent;
         s32 c = q->unk4C;
         if (c & 0x8000) {
             q->unk4C = c + 1;
@@ -29,7 +29,7 @@ void func_801CFFF4(func_801CE1C8_StructB *arg0, s32 **arg1) {
         c = (s32)arg0->unk90 < (s32)(u32)q;
         arg0->unk92 = (u32)q + 1;
         if (c) {
-            q = *(func_801CE1C8_StructA **)((u8 *)arg0 + 0xC);
+            q = (func_801CE1C8_StructA *)((GObj *)arg0)->parent;
             arg0->unk92 = 0;
             q->unk4C++;
             gobjSetMidProc(arg0, (s32)&func_801D0164);

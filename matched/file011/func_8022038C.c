@@ -39,12 +39,17 @@ struct func_8022038C_StructFlags {
     union { u32 word; struct { u32 pad:9; u32 mode:2; u32 rest:21; } bits; u8 bytes[4]; } flags;
 };
 extern s32 func_80011328(s32 *, u16 *);
-extern void func_800111E0(s32, void *);
+extern void func_800111E0(s32, u16 *);
+
+typedef struct func_8022038C_Data {
+    u8 pad0[0x22];
+    u16 unk22;
+} func_8022038C_Data;
 
 void func_8022038C(s32 arg0, s32 arg1, s16 arg2)
 {
     struct func_8022038C_StructRotation *rot;
-    s32 data;
+    func_8022038C_Data *data;
     struct func_8022038C_StructFlags *flags;
     s16 turn;
     struct battleFighterTurnToOpponent_Struct value;
@@ -100,7 +105,7 @@ void func_8022038C(s32 arg0, s32 arg1, s16 arg2)
         else if (diff > 0x100) rot->angle = (s16)(rot->angle - 0x100) & 0x1FFF;
         else rot->angle = arg2 & 0x1FFF;
         func_80010550(arg1, data);
-        func_800111E0(arg1, (u8 *)data + 0x22);
+        func_800111E0(arg1, &data->unk22);
         flags->flags.bytes[2] = (flags->flags.bytes[2] & ~0xE0) | 0x80;
         break;
     case 4: case 5: case 6:

@@ -1,9 +1,9 @@
 #include "context.h"
 
 /* context.h declarations used by this function (same types, struct body stays in context.h) */
-struct func_80241AF0_StructBBBF0;
-extern struct func_80241AF0_StructBBBF0 D_801BBBF0;
-void func_80241AF0(u8 *arg0, s32 arg1);
+struct obj018PlayerAct2_StructBBBF0;
+extern struct obj018PlayerAct2_StructBBBF0 D_801BBBF0;
+void obj018PlayerAct2(u8 *arg0, s32 arg1);
 
 extern f32 D_80249AD4;
 
@@ -58,6 +58,6 @@ void func_80241A38(struct func_80241A38_Obj *arg0, s32 arg1) {
         ((struct func_80241A38_Bbbf0 *)&D_801BBBF0)->unkF0C = 0;
         ((struct func_80241A38_Bbbf0 *)&D_801BBBF0)->unkF00 = 0x1000;
         arg0->unk94 = 0x64;
-        gobjSetMidProc(arg0, (void *)func_80241AF0);
+        gobjSetMidProc(arg0, (void *)obj018PlayerAct2);
     }
 }

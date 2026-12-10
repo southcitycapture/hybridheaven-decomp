@@ -2,7 +2,7 @@
 
 extern s32 D_801D8C00[];
 extern s32 D_801D8CE4;
-extern s32 D_801D8CE8;
+extern s32 gDemoCut;
 extern s32 D_801D8CF0;
 extern s32 D_801D8CF4;
 extern s32 D_801D8CF8;
@@ -26,7 +26,7 @@ typedef struct func_801BFAA0_Struct {
     func_801BFAA0_Args args;
 } func_801BFAA0_Struct;
 
-#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + D_801D8CE8))
+#define TBL ((func_801BFAA0_Struct **)((s32 *)D_801D8C00[D_801D8CE4] + gDemoCut))
 
 extern s32 D_801BF7A0();
 
@@ -43,7 +43,7 @@ s32 func_801BFAA0(void) {
         t = (*TBL + D_801D8CF0)->time;
         v = (t & 0x80000000) ? 1 : 0;
         if (v == 0) {
-            if (func_801C0B8C(t) != 0) {
+            if (demoTimeElapsed(t) != 0) {
                 do {
                     m = 1;
                     for (i = 0; i != 9; i++) {
@@ -55,10 +55,10 @@ s32 func_801BFAA0(void) {
                         m <<= 1;
                     }
                     D_801D8CF0 = D_801D8CF0 + 1;
-                } while (func_801C0B8C((*TBL + D_801D8CF0)->time) != 0);
+                } while (demoTimeElapsed((*TBL + D_801D8CF0)->time) != 0);
                 return 1;
             }
-        } else if (func_801C0B8C(t & 0x7FFFFFFF) != 0) {
+        } else if (demoTimeElapsed(t & 0x7FFFFFFF) != 0) {
             func_801BFF20();
             D_801D8CF4 = (*TBL + D_801D8CF0)->flags;
             func_801BFFAC();

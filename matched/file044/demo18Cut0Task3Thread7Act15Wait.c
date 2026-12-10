@@ -1,0 +1,39 @@
+#include "common.h"
+
+struct demo18Cut0Task3Thread7Act5_Leaf {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad1[0x2];
+    s16 unk12;
+    u8 pad2[0x4B - 0x14];
+    u8 unk4B;
+};
+struct demo18Cut0Task3Thread7Act5_Mid {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad1[0x30 - 0x23];
+    struct demo18Cut0Task3Thread7Act5_Leaf *unk30;
+};
+struct demo18Cut0Task3Thread7Act5_Obj {
+    u8 pad0[0x10];
+    u8 *unk10;
+    u8 pad14[0x8];
+    struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
+};
+extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+extern void func_801C1000(s32, s32);                       /* extern */
+s32 demo18Cut0Task3Thread7Act15Wait(s32 arg0, s32 arg1) {
+    if (demoTimeElapsed(0x118C2F) != 0) {
+        D_8038D8D0->unk1C->unk30->unk4 = 42.7999992f;
+        D_8038D8D0->unk1C->unk30->unk8 = 11.6999998f;
+        D_8038D8D0->unk1C->unk30->unkC = 1.70000005f;
+        D_8038D8D0->unk1C->unk30->unk12 = 0x878;
+        D_8038D8D0->unk1C->unk30->unk4B = 0xFF;
+        D_8038D8D0->unk1C->unk22 = 1;
+        func_801C1000(3, 7);
+        return 0x10;
+    }
+    return 0xF;
+}

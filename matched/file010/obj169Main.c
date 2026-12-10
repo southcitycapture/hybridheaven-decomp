@@ -22,7 +22,7 @@ extern s32 func_8012C97C(s32, s32);
 extern struct obj169Main_V D_80164F40;
 extern u8 D_80217978[];
 extern u8 D_802179D8[];
-extern void func_80205A60();
+extern void obj169Glow();
 
 void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
     struct obj169Main_V sp20;
@@ -57,6 +57,6 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
         arg0->unk86 = arg0->unk38->unkC;
         arg0->unk88 = 0;
         arg0->unk3C = 0;
-        gobjSetMidProc(arg0, func_80205A60);
+        gobjSetMidProc(arg0, obj169Glow);
     }
 }

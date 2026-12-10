@@ -1,7 +1,7 @@
 #include "common.h"
 
 /* hh-data-storage begin (tools/hh/data_splits.json) */
-u64 D_801D8D80 = 0;
+u64 gDemoStartTime = 0;
 u64 D_801D8D88 = 0;
 s32 D_801D8D90 = 0;
 s32 D_801D8D94 = 0;
@@ -20,7 +20,7 @@ extern s32 func_801C1284();
 extern s32 func_801C133C();
 extern u16 D_80089474[];
 extern u32 D_801D8DA8;
-extern u64 D_801D8D80;
+extern u64 gDemoStartTime;
 extern u64 D_801D8D88;
 extern u64 D_801D8DA0;
 extern u64 func_80026E58(u64, u64);                        /* extern */
@@ -34,7 +34,7 @@ extern const u8 D_801DCE90[];
 
 void func_801C0A30(void) {
     D_801D8D88 = 0;
-    D_801D8D80 = func_801C0C08();
+    gDemoStartTime = func_801C0C08();
 }
 
 
@@ -53,7 +53,7 @@ extern u64 func_801C0C08(void);
 u64 func_801C0AE4(void) {
     u64 temp;
 
-    temp = func_801C0C08() - D_801D8D80;
+    temp = func_801C0C08() - gDemoStartTime;
     return temp;
 }
 #undef func_801C0C08
@@ -65,19 +65,19 @@ u64 func_801C0B2C(void) {
     u64 temp;
 
     temp = func_801C0C08();
-    temp = func_80026F58(temp - D_801D8D80, 0x40);
+    temp = func_80026F58(temp - gDemoStartTime, 0x40);
     return func_80026E58(temp, 0xBB8);
 }
 
 
 
-s32 func_801C0B8C(u64 arg0) {
+s32 demoTimeElapsed(u64 arg0) {
     u64 temp_ret;
     u64 temp_ret_2;
     u64 temp_ret_3;
 
     temp_ret = func_801C0C08();
-    temp_ret_2 = func_80026F58(temp_ret - D_801D8D80, 0x40);
+    temp_ret_2 = func_80026F58(temp_ret - gDemoStartTime, 0x40);
     temp_ret_3 = func_80026E58(temp_ret_2, 0xBB8);
     return arg0 <= temp_ret_3;
 }

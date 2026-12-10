@@ -1,0 +1,70 @@
+#include "common.h"
+struct demo18Cut0Task3Thread7Act5_Leaf {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad1[0x2];
+    s16 unk12;
+    u8 pad2[0x4B - 0x14];
+    u8 unk4B;
+};
+struct demo18Cut0Task3Thread7Act5_Mid {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad1[0x30 - 0x23];
+    struct demo18Cut0Task3Thread7Act5_Leaf *unk30;
+};
+struct demo18Cut0Task3Thread7Act5_Obj {
+    u8 pad0[0x10];
+    u8 *unk10;
+    u8 pad14[0x8];
+    struct demo18Cut0Task3Thread7Act5_Mid *unk1C;
+};
+extern struct demo18Cut0Task3Thread7Act5_Obj *D_8038D8D0;
+extern s32 func_801C1088(s32, s32, s32);
+extern void func_801C10D8(s32, s32);
+extern s32 func_801C1134(s32, s32);
+typedef struct demo18Cut0Task3Thread8Act17Wait_Leaf {
+    u8 pad0[0x4];
+    f32 unk4;
+    f32 unk8;
+    f32 unkC;
+    u8 pad1[0x2];
+    s16 unk12;
+    u8 pad2[0x18 - 0x14];
+    f32 unk18;
+    f32 unk1C;
+    u8 pad3[0x4B - 0x20];
+    u8 unk4B;
+} demo18Cut0Task3Thread8Act17Wait_Leaf;
+typedef struct demo18Cut0Task3Thread8Act17Wait_Mid {
+    u8 pad0[0x22];
+    u8 unk22;
+    u8 pad1[0x30 - 0x23];
+    demo18Cut0Task3Thread8Act17Wait_Leaf *unk30;
+} demo18Cut0Task3Thread8Act17Wait_Mid;
+typedef struct demo18Cut0Task3Thread8Act17Wait_Obj {
+    u8 pad0[0x20];
+    demo18Cut0Task3Thread8Act17Wait_Mid *unk20;
+} demo18Cut0Task3Thread8Act17Wait_Obj;
+
+
+s32 demo18Cut0Task3Thread8Act18(s32 arg0, s32 arg1) {
+    f32 ratio;
+    f32 scale;
+    f32 alpha;
+
+    if (func_801C1088(3, 8, 10) != 0) {
+        func_801C10D8(3, 8);
+        ((demo18Cut0Task3Thread8Act17Wait_Obj *)D_8038D8D0)->unk20->unk22 = 0;
+        return 0x13;
+    }
+    ratio = (f32)(u32)func_801C1134(3, 8) / 10.0f;
+    scale = 19.0f * ratio + 1.0f;
+    alpha = -255.0f * ratio + 255.0f;
+    ((demo18Cut0Task3Thread8Act17Wait_Obj *)D_8038D8D0)->unk20->unk30->unk18 = scale;
+    ((demo18Cut0Task3Thread8Act17Wait_Obj *)D_8038D8D0)->unk20->unk30->unk1C = scale;
+    ((demo18Cut0Task3Thread8Act17Wait_Obj *)D_8038D8D0)->unk20->unk30->unk4B = (u32)alpha;
+    return 0x12;
+}

@@ -123,8 +123,7 @@ void cpuOrtegaMove(s32 arg0, s32 arg1) {
     if ((a1->bd != 0) && (a1->bb != 1)) {
         if ((D_801BBBF0.unk1031 >= 7) && (D_801BBBF0.unk1031 != 0xF)) {
             A0->unk98 = 0;
-            A0->unk95 = ((cpuOrtegaMove_Arg0 *)arg0)->unk99;
-            A0->unk92 = ((cpuOrtegaMove_Arg0 *)arg0)->unk99;
+            A0->unk92 = A0->unk95 = A0->unk98;
         }
         if ((D_801BBBF0.unk1031 == 5) && !a1->bf && (func_80229260(A0, a1, sp38, 4) == 0)) {
             f64 fv0 = (f64)G.unkB90;

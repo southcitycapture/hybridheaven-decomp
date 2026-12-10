@@ -18,9 +18,8 @@ struct battleFighterDefenceSettle_StructR {
     f32 unk8;
 };
 struct battleFighterDefenceSettle_StructP {
-    u8 pad0[0x22];
-    u16 unk22;
-    f32 unk24;
+    u8 pad0[0x1C];
+    struct battleFighterDefenceSettle_StructR unk1C;    /* v = &a->unk1C; its +6 is read as a flag word */
 };
 struct battleFighterDefenceSettle_StructM {
     u8 pad0[0x12];
@@ -53,12 +52,17 @@ struct battleFighterDefenceSettle_StructS {
     u8 unk2F1;
     u8 pad2F2[0x2F9 - 0x2F2];
     u8 unk2F9;
-    u8 pad2FA[0x391 - 0x2FA];
+    u8 pad2FA[0x6B];
+    u8 unk365;
+    u8 pad366[0x2];
+    f32 unk368;
+    f32 unk36C;
+    f32 unk370;
+    u8 pad374[0x1D];
     u8 unk391;
     u8 unk392;
     u8 unk393;
 };
-
 extern void func_80366278();
 extern u8 D_8022560C(void *);
 extern void func_800112B0();
@@ -87,7 +91,7 @@ void battleFighterDefenceSettle(s32 arg0, struct battleFighterDefenceSettle_Stru
         p = (void *)&D_801BC3D8;
     }
     a = ((struct battleFighterDefenceSettle_StructA *)arg0)->unk5C;
-    v = (void *)((u8 *)a + 0x1C);
+    v = &a->unk1C;
     m = (*arg1)->unk2C;
     p->unk392 = 0;
     if (D_801BBBF0.unk1031 != 0xF) {
@@ -141,17 +145,17 @@ void battleFighterDefenceSettle(s32 arg0, struct battleFighterDefenceSettle_Stru
                 sp34 = 0x1000;
                 p->u30.f.m ^= 1;
             } else if (t == 4) {
-                sp34 = (a->unk22 & 0x10) ? 0x800 : 0x1800;
+                sp34 = (a->unk1C.unk6 & 0x10) ? 0x800 : 0x1800;
             } else if (t == 5) {
-                sp34 = (a->unk22 & 0x10) ? 0x1800 : 0x800;
+                sp34 = (a->unk1C.unk6 & 0x10) ? 0x1800 : 0x800;
             } else if (t == 0xA || t == 0xC || t == 0xB) {
-                if (a->unk22 & 0x10) {
+                if (a->unk1C.unk6 & 0x10) {
                     p->u30.f.m = 2;
                 } else {
                     p->u30.f.m = 3;
                 }
             } else if (t == 9 || t == 8 || t == 7) {
-                if (a->unk22 & 0x10) {
+                if (a->unk1C.unk6 & 0x10) {
                     p->u30.f.m = 3;
                 } else {
                     p->u30.f.m = 2;

@@ -78,7 +78,7 @@ class WallTests(unittest.TestCase):
         off, size, vram, asm = W.T.find_func('obj096Main', seg='file016')
         targets = W.target_table_targets(Path(asm).read_text(), off, size, vram)
         self.assertEqual(len(targets), 13)
-        row = dict(func='func_8038B7E0', seg='file099', size=1348)
+        row = dict(func='levelSelectProc', seg='file099', size=1348)
         r = W.check_source(row, str(W.HH/'docs/sol/task7-file099-attempt.c'))
         self.assertEqual(r['class'], 'registers_schedule')
         self.assertEqual(r['details']['matching_words'], 317)

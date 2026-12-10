@@ -704,7 +704,7 @@ class LinkedSizeTests(unittest.TestCase):
         self.assertIsNone(self.check(b"\0" * 0x6880, 0x20, (0x6880, 0x20)))
 
     def test_rodata_owned_by_a_neighbour_is_a_linked_size_change(self):
-        # file010/80205720.c + func_80205A60: rodata 0x60 fits the yaml extent, but the committed object has 0x20
+        # file010/80205720.c + obj169Glow: rodata 0x60 fits the yaml extent, but the committed object has 0x20
         # because 80203830.c emits the strings; the ROM grew by 64 bytes
         self.assertIn("linked size changes", self.check(b"\0" * 0xA70, 0x60, (0xA70, 0x20)))
 

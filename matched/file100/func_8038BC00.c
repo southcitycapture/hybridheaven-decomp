@@ -7,7 +7,7 @@ extern s32 D_8038DB4C;
 extern s32 D_8038DB50;
 extern s32 D_8038DB54;
 extern s32 D_8038E070;
-extern s32 func_801BF6C4(s32);
+extern s32 demoTaskInit(s32);
 void func_8038BE98(f32 arg0);
 s32 func_8038C548(s32 arg0, s32 arg1);
 
@@ -20,7 +20,7 @@ void func_8038BC00(void) {
     D_8038DB48 = 0;
     D_8038DB4C = 0;
     func_8038C548(D_8038DB50, D_8038DB54);
-    func_801BF6C4(0);
+    demoTaskInit(0);
     D_8038D8F0 = 0;
     for (i = 0; i < 2; i++) {
         (&D_8038E070)[i * 16 + 4] = 0;

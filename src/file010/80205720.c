@@ -43,7 +43,7 @@ void obj169Init(struct obj169Init_Struct *arg0, void *arg1) {
 #define func_80126EAC func_80126EAC__obj169Main
 #define func_8012C89C func_8012C89C__obj169Main
 #define func_8012C97C func_8012C97C__obj169Main
-#define func_80205A60 func_80205A60__obj169Main
+#define obj169Glow obj169Glow__obj169Main
 
 struct obj169Main_Struct1 { u8 pad[0x30]; struct obj169Main_Struct2 *unk30; };
 struct obj169Main_Struct2 {
@@ -67,7 +67,7 @@ extern s32 func_8012C97C(s32, s32);
 extern struct obj169Main_V D_80164F40;
 extern u8 D_80217978[];
 extern u8 D_802179D8[];
-extern void func_80205A60();
+extern void obj169Glow();
 
 void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
     struct obj169Main_V sp20;
@@ -102,7 +102,7 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
         arg0->unk86 = arg0->unk38->unkC;
         arg0->unk88 = 0;
         arg0->unk3C = 0;
-        gobjSetMidProc(arg0, func_80205A60);
+        gobjSetMidProc(arg0, obj169Glow);
     }
 }
 #undef D_80164F40
@@ -114,20 +114,20 @@ void obj169Main(struct obj169Main_Obj *arg0, struct obj169Main_Struct1 **arg1) {
 #undef func_80126EAC
 #undef func_8012C89C
 #undef func_8012C97C
-#undef func_80205A60
+#undef obj169Glow
 #define obj169Main obj169Main__decl
 
-#define D_802179D8 D_802179D8__func_80205A60
-#define func_8001EAD0 func_8001EAD0__func_80205A60
-#define func_801FC830 func_801FC830__func_80205A60
-#define func_80206118 func_80206118__func_80205A60
-extern void func_80206118(void *arg0, void **arg1);
+#define D_802179D8 D_802179D8__obj169Glow
+#define func_8001EAD0 func_8001EAD0__obj169Glow
+#define func_801FC830 func_801FC830__obj169Glow
+#define obj169FadeOut obj169FadeOut__obj169Glow
+extern void obj169FadeOut(void *arg0, void **arg1);
 
-struct func_80205A60_Pos { u8 pad[4]; f32 x, y; s32 z; };
-struct func_80205A60_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
-struct func_80205A60_Mid { u8 pad[0x30]; struct func_80205A60_Out *unk30; };
-struct func_80205A60_Inner { u8 pad[0x10]; u32 unk10; };
-struct func_80205A60_Obj { u8 pad[0x38]; struct func_80205A60_Inner *unk38; u16 unk3C; };
+struct obj169Glow_Pos { u8 pad[4]; f32 x, y; s32 z; };
+struct obj169Glow_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
+struct obj169Glow_Mid { u8 pad[0x30]; struct obj169Glow_Out *unk30; };
+struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
+struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
 extern f32 func_8001EAD0(s16);
 extern u8 D_802179D8[];
 extern void func_801FC830(f32, f32, f32, f32, u16);
@@ -135,29 +135,29 @@ extern void func_801FC830(f32, f32, f32, f32, u16);
 #undef D_802179D8
 #undef func_8001EAD0
 #undef func_801FC830
-#undef func_80206118
-#define D_802179D8 D_802179D8__func_80205A60_7938ba68
-#define func_8001EAD0 func_8001EAD0__func_80205A60_7938ba68
-#define func_801FC830 func_801FC830__func_80205A60_7938ba68
-#define func_80205A60_Inner func_80205A60_Inner__func_80205A60_7938ba68
-#define func_80205A60_Mid func_80205A60_Mid__func_80205A60_7938ba68
-#define func_80205A60_Obj func_80205A60_Obj__func_80205A60_7938ba68
-#define func_80205A60_Out func_80205A60_Out__func_80205A60_7938ba68
-#define func_80205A60_Pos func_80205A60_Pos__func_80205A60_7938ba68
-#define func_80206118 func_80206118__func_80205A60_7938ba68
-void func_80206118(void *arg0, void **arg1);
+#undef obj169FadeOut
+#define D_802179D8 D_802179D8__obj169Glow_7938ba68
+#define func_8001EAD0 func_8001EAD0__obj169Glow_7938ba68
+#define func_801FC830 func_801FC830__obj169Glow_7938ba68
+#define obj169Glow_Inner obj169Glow_Inner__obj169Glow_7938ba68
+#define obj169Glow_Mid obj169Glow_Mid__obj169Glow_7938ba68
+#define obj169Glow_Obj obj169Glow_Obj__obj169Glow_7938ba68
+#define obj169Glow_Out obj169Glow_Out__obj169Glow_7938ba68
+#define obj169Glow_Pos obj169Glow_Pos__obj169Glow_7938ba68
+#define obj169FadeOut obj169FadeOut__obj169Glow_7938ba68
+void obj169FadeOut(void *arg0, void **arg1);
 
 
-struct func_80205A60_Pos { u8 pad[4]; f32 x, y; f32 z; };
-struct func_80205A60_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
-struct func_80205A60_Mid { u8 pad[0x30]; struct func_80205A60_Out *unk30; };
-struct func_80205A60_Inner { u8 pad[0x10]; u32 unk10; };
-struct func_80205A60_Obj { u8 pad[0x38]; struct func_80205A60_Inner *unk38; u16 unk3C; };
+struct obj169Glow_Pos { u8 pad[4]; f32 x, y; f32 z; };
+struct obj169Glow_Out { u8 pad[0x48]; u8 c0, c1, c2; u8 pad2; u8 d0, d1, d2; };
+struct obj169Glow_Mid { u8 pad[0x30]; struct obj169Glow_Out *unk30; };
+struct obj169Glow_Inner { u8 pad[0x10]; u32 unk10; };
+struct obj169Glow_Obj { u8 pad[0x38]; struct obj169Glow_Inner *unk38; u16 unk3C; };
 extern f32 func_8001EAD0(s16);
 extern u8 D_802179D8[];
 extern void func_801FC830(f32, f32, f32, f32, u16);
 
-void func_80205A60(struct func_80205A60_Obj *arg0, struct func_80205A60_Mid **arg1) {
+void obj169Glow(struct obj169Glow_Obj *arg0, struct obj169Glow_Mid **arg1) {
     u8 sp2F;
     u8 sp2E;
     u8 sp2D;
@@ -184,50 +184,50 @@ extern s32 func_80133A24();
     (*arg1)->unk30->d2 = (*arg1)->unk30->c2;
     arg0->unk3C = arg0->unk3C + 1;
     if (func_80133A24(arg0->unk38->unk10 >> 16)) {
-        struct func_80205A60_Pos *q = (void *)(*arg1)->unk30;
+        struct obj169Glow_Pos *q = (void *)(*arg1)->unk30;
         func_801FC830(q->x, q->y, q->z, 600.0f, 0x154);
-        gobjSetMidProc(arg0, (void *)func_80206118);
+        gobjSetMidProc(arg0, (void *)obj169FadeOut);
     }
 }
 #undef D_802179D8
 #undef func_8001EAD0
 #undef func_801FC830
-#undef func_80205A60_Inner
-#undef func_80205A60_Mid
-#undef func_80205A60_Obj
-#undef func_80205A60_Out
-#undef func_80205A60_Pos
-#undef func_80206118
-#define D_802179D8 D_802179D8__func_80205A60
-#define func_8001EAD0 func_8001EAD0__func_80205A60
-#define func_801FC830 func_801FC830__func_80205A60
-#define func_80206118 func_80206118__func_80205A60
+#undef obj169Glow_Inner
+#undef obj169Glow_Mid
+#undef obj169Glow_Obj
+#undef obj169Glow_Out
+#undef obj169Glow_Pos
+#undef obj169FadeOut
+#define D_802179D8 D_802179D8__obj169Glow
+#define func_8001EAD0 func_8001EAD0__obj169Glow
+#define func_801FC830 func_801FC830__obj169Glow
+#define obj169FadeOut obj169FadeOut__obj169Glow
 #undef D_802179D8
 #undef func_8001EAD0
 #undef func_801FC830
-#undef func_80206118
+#undef obj169FadeOut
 
 
-struct func_80206118_Struct2 { u8 pad[0x4B]; u8 unk4B; };
-struct func_80206118_Struct1 { u8 pad[0x22]; u8 unk22; u8 pad2[0x30 - 0x23]; struct func_80206118_Struct2 *unk30; };
-struct func_80206118_Struct0 { u8 pad[0x2C]; s32 unk2C; };
+struct obj169FadeOut_Struct2 { u8 pad[0x4B]; u8 unk4B; };
+struct obj169FadeOut_Struct1 { u8 pad[0x22]; u8 unk22; u8 pad2[0x30 - 0x23]; struct obj169FadeOut_Struct2 *unk30; };
+struct obj169FadeOut_Struct0 { u8 pad[0x2C]; s32 unk2C; };
 
-extern void func_80206180();
+extern void obj169Idle();
 
-void func_80206118(void *arg0, void **arg1) {
-    struct func_80206118_Struct2 *temp_v0;
+void obj169FadeOut(void *arg0, void **arg1) {
+    struct obj169FadeOut_Struct2 *temp_v0;
 
-    temp_v0 = ((struct func_80206118_Struct1 *) *arg1)->unk30;
+    temp_v0 = ((struct obj169FadeOut_Struct1 *) *arg1)->unk30;
     temp_v0->unk4B = temp_v0->unk4B - 4;
-    if (((struct func_80206118_Struct1 *) *arg1)->unk30->unk4B < 8) {
-        ((struct func_80206118_Struct0 *) arg0)->unk2C &= ~0x800;
-        ((struct func_80206118_Struct1 *) *arg1)->unk22 = 0;
-        gobjSetMidProc(arg0, func_80206180);
+    if (((struct obj169FadeOut_Struct1 *) *arg1)->unk30->unk4B < 8) {
+        ((struct obj169FadeOut_Struct0 *) arg0)->unk2C &= ~0x800;
+        ((struct obj169FadeOut_Struct1 *) *arg1)->unk22 = 0;
+        gobjSetMidProc(arg0, obj169Idle);
     }
 }
 
 
-void func_80206180(s32 arg0, s32 arg1) {
+void obj169Idle(s32 arg0, s32 arg1) {
     s32 *p0 = &arg0;
     s32 *p1 = &arg1;
     *p0 = arg0;

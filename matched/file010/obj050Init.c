@@ -1,8 +1,8 @@
 #include "context.h"
-extern struct func_801F38B8_Base D_801BBBF0;
+extern struct liftMoveAttached_Base D_801BBBF0;
 
 struct obj050Init_Struct3 { u8 pad0[0x8]; s16 unk8; u8 pad9[2]; u8 pad1[0x4]; u32 unk10; u8 pad2[4]; u32 unk18; };
-struct obj050Init_Struct2 { u8 pad0[0x30]; struct func_801F38B8_Node *unk30; };
+struct obj050Init_Struct2 { u8 pad0[0x30]; struct liftMoveAttached_Node *unk30; };
 struct obj050Init_Struct1 { u8 pad0[0x24]; s32 unk24; u8 pad1[4]; u32 unk2C; };
 struct obj050Init_Struct0 {
     u8 pad0[0x24];
@@ -22,7 +22,7 @@ struct obj050Init_Struct0 {
     f32 unkA0;
     f32 unkA4;
 };
-struct obj050Init_Struct4 { u8 pad0[0x30]; struct func_801F38B8_Node *unk30; };
+struct obj050Init_Struct4 { u8 pad0[0x30]; struct liftMoveAttached_Node *unk30; };
 struct obj050Init_Struct5 { u8 pad0[0x24]; s32 unk24; u8 pad28[8]; s32 unk30; u8 pad34[0x18]; u8 unk4C; u8 unk4D; u8 unk4E; u8 unk4F; };
 struct obj050Init_Struct6 { struct obj050Init_Struct5 *pad0[0xC]; };
 struct obj050Init_Struct7 { u8 pad0[0x30]; struct obj050Init_Struct5 *unk30; };

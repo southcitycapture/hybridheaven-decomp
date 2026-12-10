@@ -19,7 +19,16 @@ typedef struct cpuAlienBoss2Move_StructS {
     s16 unk6;
     s16 unk8;
     u8 pad0A[0x26];
-    u32 w30;
+    u32 f30_0:3;        /* 0x30: the fighter's flag word (battle.h unk30), by the width of each access */
+    u32 stun:4;
+    u8 f30_7:1;
+    u32 f30_8:1;
+    u32 stance:2;
+    u32 pick:2;
+    u16 request:3;
+    u8 f32_2:6;
+    u8 f32_0:2;
+    u8 pad33;
     u8 pad34[4];
     u32 flag:1;
     u32 x:2;
@@ -95,9 +104,6 @@ extern s32 func_80229260();
 extern void func_802292D0();
 
 #define GG ((cpuAlienBoss2Move_StructG *)&D_801BBBF0)
-#define W30(p) ((p)->w30)
-#define B30(p) (*((u8 *)(p) + 0x30))
-#define B32(p) (*((u8 *)(p) + 0x32))
 #define TOP(p) ((p)->flag)
 
 void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
@@ -129,10 +135,10 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
     if (arg0->unk91 == 1 && GG->unk1031 == 7) {
         arg0->unk91 = 2;
     }
-    if (((W30(s1) << 9) >> 30) == 0) {
+    if (s1->stance == 0) {
         return;
     }
-    if (((W30(s1) << 3) >> 28) == 1) {
+    if (s1->stun == 1) {
         return;
     }
     if (GG->unk1031 >= 7 && GG->unk1031 != 0xF) {
@@ -142,7 +148,7 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
     if (GG->unk1031 != 5) {
         return;
     }
-    if (*(u16 *)((u8 *)s1 + 0x30) & 7) {
+    if (s1->request) {
         return;
     }
     if (func_80229260(arg0, s1, sp30, 10) != 0) {
@@ -158,7 +164,7 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
             arg0->unk95 = arg0->unk92 = 0;
             return;
         }
-        if ((((W30(t1) << 11) >> 30) != 0 && t1->unk312 >= 0xB) || ((W30(t1) << 3) >> 28) == 2) {
+        if ((t1->pick != 0 && t1->unk312 >= 0xB) || t1->stun == 2) {
             if (s1->unk6 >= 0x64) {
                 *(u16 *)(sp30 + 4) = 0x8000;
             }
@@ -205,10 +211,10 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
                 arg0->unk92 = 3;
                 arg0->unk90 = 0;
             }
-            if ((B32(s1) & 3) == 2U) {
+            if (s1->f32_0 == 2U) {
                 arg0->unk92 = 4;
             }
-            if ((B32(s1) & 3) == 0) {
+            if (s1->f32_0 == 0) {
                 arg0->unk92 = 1;
             }
             return;
@@ -221,14 +227,14 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
                     return;
                 }
             }
-            if (TOP(s1) == 0 && !(B30(s1) & 1)) {
+            if (TOP(s1) == 0 && !s1->f30_7) {
                 arg0->unk92 = 1;
             }
             return;
         }
         if (arg0->unk92 == 4) {
             if (s1->unk6 >= 0x64 && func_80228D90(arg0) != 0) {
-                B32(s1) &= 0xFFFC;
+                s1->f32_0 = 0;
                 *(u16 *)(sp30 + 4) = 0x8000;
                 arg0->unk91 = 0;
                 if (s1->unk6 == s1->unk4 && TOP(s1) == 0) {
@@ -258,8 +264,8 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
     if (arg0->unk91 == 1) {
         arg0->unk91 = 2;
     }
-    if ((B32(s1) & 3) == 2U) {
-        B32(s1) &= 0xFFFC;
+    if (s1->f32_0 == 2U) {
+        s1->f32_0 = 0;
     }
     if (GG->unkB90 > 60.0f) {
         arg0->unk98 = 0x14;
@@ -287,7 +293,4 @@ void cpuAlienBoss2Move(cpuAlienBoss2Move_StructP *arg0, s32 arg1) {
 }
 
 #undef GG
-#undef W30
-#undef B30
-#undef B32
 #undef TOP

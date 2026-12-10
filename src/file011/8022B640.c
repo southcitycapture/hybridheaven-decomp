@@ -2005,6 +2005,33 @@ struct func_8022EE7C_Dst {
     u8 unk2DB;
 };
 
+#define func_8022EE7C_Dst func_8022EE7C_Dst__func_8022EE7C
+#define func_8022EE7C_Inner func_8022EE7C_Inner__func_8022EE7C
+#define func_8022EE7C_Struct func_8022EE7C_Struct__func_8022EE7C
+
+struct func_8022EE7C_Inner {
+    u8 pad0[8];
+    u8 unk8;
+    u8 pad9;
+    u8 unkA;
+};
+struct func_8022EE7C_Struct {
+    u8 pad0[0xA8];
+    BattleTechSkill techSkill[0x56];
+    u8 pad1[0x2D4 - 0x2AC];
+    struct func_8022EE7C_Inner *unk2D4;
+    u8 pad2[0x300 - 0x2D8];
+    u16 unk300;
+};
+struct func_8022EE7C_Dst {
+    u8 pad0[0xA];
+    s16 unkA;
+    u8 pad1[0x42 - 0xC];
+    s16 unk42;
+    u8 pad2[0x2DB - 0x44];
+    u8 unk2DB;
+};
+
 void func_8022EE7C(s32 arg0, struct func_8022EE7C_Struct *arg1) {
     struct func_8022EE7C_Dst *dst;
     struct func_8022EE7C_Inner *in;
@@ -2022,7 +2049,7 @@ void func_8022EE7C(s32 arg0, struct func_8022EE7C_Struct *arg1) {
     in = arg1->unk2D4;
     if (in->unk8 != 0) {
         v = in->unk8;
-        t = *(s16 *)((u8 *)arg1 + 0xAA + in->unkA * 6);
+        t = arg1->techSkill[in->unkA].skill;
         if (t < 0) {
             a = -t;
         } else {
@@ -2043,6 +2070,9 @@ void func_8022EE7C(s32 arg0, struct func_8022EE7C_Struct *arg1) {
         dst->unk42 = m;
     }
 }
+#undef func_8022EE7C_Dst
+#undef func_8022EE7C_Inner
+#undef func_8022EE7C_Struct
 
 
 struct func_8022F0E0_Struct {
@@ -2638,6 +2668,82 @@ typedef struct func_8022FC38_G {
 
 extern u16 func_8022559C(s32, func_8022FC38_Struct *, u8 *, u8 *);
 
+#undef GG
+#define func_8022559C func_8022559C__func_8022FC38
+#define func_8022FC38_E func_8022FC38_E__func_8022FC38
+#define func_8022FC38_G func_8022FC38_G__func_8022FC38
+#define func_8022FC38_M func_8022FC38_M__func_8022FC38
+#define func_8022FC38_N func_8022FC38_N__func_8022FC38
+#define func_8022FC38_Struct func_8022FC38_Struct__func_8022FC38
+
+typedef struct func_8022FC38_Struct {
+    u8 pad0[4];
+    s16 unk4;
+    s16 unk6;
+    u8 pad8[2];
+    s16 unkA;
+    u8 padC[0x30 - 0xC];
+    union {
+        struct {
+            u32 unk30_0 : 11;
+            u32 unk30_11 : 2;
+            u32 unk30_13 : 19;
+        } f;
+        u16 h[2];       /* the low half's top three bits are read with a halfword load */
+    } u30;
+    u8 pad34[0x38 - 0x34];
+    u32 unk38_0 : 1;
+    u32 unk38_1 : 2;
+    u32 unk38_3 : 29;
+    u8 pad3C[0x5E - 0x3C];
+    u16 unk5E;
+    u8 pad60[0x62 - 0x60];
+    u16 unk62;
+    u8 pad64[0x66 - 0x64];
+    u16 unk66;
+    u8 pad68[0xA6 - 0x68];
+    u8 unkA6;
+    u8 padA7[0x30E - 0xA7];
+    u16 unk30E;
+    u8 pad310[0x398 - 0x310];
+    u8 unk398;
+} func_8022FC38_Struct;
+
+typedef struct func_8022FC38_E {
+    u8 pad0[0x36];
+    u16 unk36;
+    u8 pad38[0x74 - 0x38];
+    u8 unk74;
+    u8 unk75;
+} func_8022FC38_E;
+
+typedef struct func_8022FC38_N {
+    u8 pad0[0x1C];
+    s32 unk1C;
+} func_8022FC38_N;
+
+typedef struct func_8022FC38_M {
+    u8 pad0[0x5C];
+    func_8022FC38_N *unk5C;
+} func_8022FC38_M;
+
+typedef struct func_8022FC38_G {
+    u8 pad0[0x2C];
+    u16 unk2C;
+    u8 pad2E[2];
+    u16 unk30;
+    u8 pad32[0xDC - 0x32];
+    func_8022FC38_M *unkDC;
+    u8 padE0[0xEC - 0xE0];
+    func_8022FC38_M *unkEC;
+    u8 padF0[0x444 - 0xF0];
+    func_8022FC38_E *unk444;
+    func_8022FC38_E *unk448;
+} func_8022FC38_G;
+
+#define GG ((func_8022FC38_G *)D_801BBBF0)
+extern u16 func_8022559C(s32, func_8022FC38_Struct *, u8 *, u8 *);
+
 void func_8022FC38(func_8022FC38_Struct *arg0) {
     u8 *other;
     s32 id;
@@ -2661,13 +2767,13 @@ void func_8022FC38(func_8022FC38_Struct *arg0) {
     r = func_8022559C(id, arg0, D_801BBBF0, other);
     if (arg0->unkA6 & 0x40) {
         speed = 1;
-    } else if (arg0->unk30_11 != 0) {
+    } else if (arg0->u30.f.unk30_11 != 0) {
         speed = 1;
     } else if (arg0->unk38_1 == 1 || arg0->unk38_1 == 2 || ((func_8022FC38_Struct *)other)->unk38_1 == 2) {
         speed = -3;
     } else if (arg0->unk38_0 != 0) {
         speed = 2;
-    } else if ((((u32)*(u16 *)((u8 *)arg0 + 0x32) >> 13) == 4 || r == 0x16 || r == 0x1B || r == 0x1C) &&
+    } else if ((((u32)arg0->u30.h[1] >> 13) == 4 || r == 0x16 || r == 0x1B || r == 0x1C) &&
                ((t->unk36 != 0xF5 && t->unk36 != 0xF6 && t->unk36 != 0x56 && t->unk36 != 0x147 &&
                  t->unk36 != 0x5A && t->unk36 != 0x5B) || GG->unk2C == 10)) {
         speed = 8;
@@ -2713,6 +2819,14 @@ void func_8022FC38(func_8022FC38_Struct *arg0) {
         }
     }
 }
+#undef GG
+#undef func_8022559C
+#undef func_8022FC38_E
+#undef func_8022FC38_G
+#undef func_8022FC38_M
+#undef func_8022FC38_N
+#undef func_8022FC38_Struct
+#define GG ((func_8022FC38_G *)D_801BBBF0)
 
 
 struct func_8022FFFC_Struct {
