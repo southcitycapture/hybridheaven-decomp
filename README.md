@@ -31,24 +31,33 @@ good tooling get on real work, what each model is good at, and what it costs.
 
 100% counts only bytes built from C or from assembly or binary source, each in its own labelled category: c (decompiled C), microcode_array (RSP microcode kept as u32 arrays in C), original_asm (ultralib's own .s), handwritten_asm (rspboot, hand-written to match an SDK binary object with no source), original_binary; bytes still built from splat disassembly (category disassembly) never count.
 
-_Updated 2026-12-10 19:54 UTC by the publishing loop._
+_Updated 2026-12-11 02:25 UTC by the publishing loop._
 
 ![Progress over time, with the Christmas forecast](docs/img/progress.svg)
 
-- **Every byte of code builds from source.** The game's C is matched function by function; the SDK's hand-written
-  assembly routines are built from assembly source and reported separately, never counted as C.
+**Technically complete.** Every one of the game's 15,938 functions builds from source, and the ROM is byte-identical.
+
+- **Every byte of code builds from source.** The game's C is matched function by function. The 26 SDK routines Nintendo
+  wrote in assembly are built from that assembly source, and 2 tiny RSP boot routines that ship with no source at all
+  are hand-written assembly. Each kind is its own labelled row in the table above, never counted as C.
 - **"Matched" means honest C.** Every function must compile byte for byte inside its real file, and known compiler
-  tricks ("fakematches") are refused at the door. Functions that landed before a rule existed are being repaired.
+  tricks ("fakematches") are refused at the door: 0 functions carry one. Softer patterns are allowed only with a
+  written review, and the handful that may still hide a trick are listed with what was tried.
   Details: [docs/HONESTY.md](docs/HONESTY.md).
-- **What is left** is a short, mapped list: most of it within a few instructions of matching, plus a handful of large
-  functions whose structure still needs rebuilding.
+- **Code can move.** A second build (`make SHIFT=1`) links the same code with every address resolved by symbol, so
+  functions and files can grow. Padded builds are played through scripted gameplay and compared with the original.
+- **What "technically" means:** the bytes are all there, but not every function reads like code a person would write
+  yet, and most names are still addresses. Cleanup and naming continue.
 
 | Milestone | When |
 |---|---|
 | ~~90% of code~~ | 2026-11-18 |
 | ~~All six giant functions (4-14 KB)~~ | 2026-11-22 |
 | ~~95% of code~~ | 2026-11-27 |
-| **Christmas 2026** | **98-100%** of code as honest C |
+| ~~All of the game's C matched~~ | 2026-12-07 |
+| ~~100% of code built from source~~ | 2026-12-10 |
+| ~~Clean code: every questionable pattern fixed or given a documented verdict~~ | 2026-12-10 |
+| Naming | ongoing |
 
 ## What we've learned
 
