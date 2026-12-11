@@ -31,7 +31,7 @@ good tooling get on real work, what each model is good at, and what it costs.
 
 100% counts only bytes built from C or from assembly or binary source, each in its own labelled category: c (decompiled C), microcode_array (RSP microcode kept as u32 arrays in C), original_asm (ultralib's own .s), handwritten_asm (rspboot, hand-written to match an SDK binary object with no source), original_binary; bytes still built from splat disassembly (category disassembly) never count.
 
-_Updated 2026-12-11 08:58 UTC by the publishing loop._
+_Updated 2026-12-11 15:20 UTC by the publishing loop._
 
 ![Progress over time, with the Christmas forecast](docs/img/progress.svg)
 
